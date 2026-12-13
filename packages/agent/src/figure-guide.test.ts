@@ -182,6 +182,23 @@ describe("the figure guide", () => {
         ["Balls", 360],
       ])
     })
+
+    it("frames the balls through a lens in a later agent call", { timeout: scriptLimits.ms }, async () => {
+      const lens = /\n```\n([\s\S]*?)\n```\n/.exec(studio.split("## Shoot through a lens")[1] ?? "")?.[1]
+      expect(lens).toBeDefined()
+      const answer = await inspect(`${lens!}\n;get({target}).origin.props.camera`)
+      expect(answer.ok, JSON.stringify(answer.fields).slice(0, 600)).toBe(true)
+      expect(answer.fields.problems).toEqual([])
+      expect(answer.fields.result).toEqual({
+        azimuth: 35,
+        elevation: 42,
+        lens: 85,
+        target: "Balls",
+        zoom: 0.6,
+        aperture: 4,
+        focus: "Balls",
+      })
+    })
   })
 
   it("shows two poses of a machine across slides with a crossfade", { timeout: scriptLimits.ms }, async () => {
