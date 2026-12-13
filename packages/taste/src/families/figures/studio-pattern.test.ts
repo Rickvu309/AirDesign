@@ -40,7 +40,7 @@ describe("studio surface patterns", () => {
 
   it("shows a different patch of leather when the camera circles a sphere", () => {
     const sphere = { shape: { kind: "sphere", radius: 2, segments: 48 } }
-    const patch = (azimuth: number, pattern?: object) => draw(pattern, { finish: "plastic" }, sphere, azimuth)
+    const patch = (azimuth: number, pattern?: object) => draw(pattern, { finish: "chrome" }, sphere, azimuth)
     const leather = { kind: "leather", pitch: 0.35 }
     expect(differences(patch(0), patch(90))).toBeLessThan(30)
     expect(differences(patch(0, leather), patch(90, leather))).toBeGreaterThan(10000)
