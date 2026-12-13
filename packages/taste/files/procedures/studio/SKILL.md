@@ -125,6 +125,23 @@ insert({kind:"block",block:"figure",parent:slide,studio:{materials:[{name:"Steel
 - A `thread` rises `length` from z 0. Give `size` (M3, M4, M5, M6, M8, M10, M12, M14, M16, M20, M24) or `diameter` and `pitch`. Try `internal:true` with `outside` radius or `hand:"left"`.
 - A `fastener` takes `size` and `form`. `hex nut` and `washer` rise from z 0. `hex bolt` and `socket screw` extend `length` below the head at z 0. Threads auto-align. `thread:false` saves triangles.
 
+## Explain across slides
+
+Show a machine in steps, one slide each, with the same `studio`, `parts` and `groups`. Change only `camera`, `pose`, `highlight` and `pins`. Give each later slide `transition: { kind: "smartMove", ms: 900 }`. Present mode and the guest link then move the model from one slide's pose to the next, and every export shows each slide's own pose. Add one slide per call. This second slide pulls the rotor out.
+
+`pose.parts` moves a part or group: `[{ on: "Rotor", offset: [0, 0, 30], turn: [0, 0, 90] }]`. `turn` is degrees about x, y and z through the group's centre, or through `about: [x, y, z]`.
+
+```
+const materials = [{ name: "steel", finish: "steel" }, { name: "copper", finish: "copper" }];
+const parts = [
+  { name: "Stator", material: "steel", shape: { kind: "cylinder", radius: 20, bore: 12, height: 30, segments: 64 } },
+  { name: "Rotor", material: "copper", shape: { kind: "cylinder", radius: 11, height: 30, segments: 64 } },
+];
+const slide = insert({ kind: "slide", transition: { kind: "smartMove", ms: 900 } });
+const pose = { apart: 0, parts: [{ on: "Rotor", offset: [0, 0, 36] }] };
+insert({ kind: "block", block: "figure", parent: slide, studio: { materials }, parts, pose, highlight: "Rotor" });
+```
+
 ## Frame and check
 
 List each `group` in `groups` with the offset `apart` it travels at `pose.apart` 1, in its real direction of removal. Change `pose`, `camera` or `highlight` across slides.

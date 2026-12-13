@@ -83,8 +83,8 @@ const motor = {
   ],
 }
 
-function stepped(first: object, second: object) {
-  const figure = (props: object) => ({
+function stepped(first: doom.Props["origin"]["props"], second: doom.Props["origin"]["props"]) {
+  const figure = (props: doom.Props["origin"]["props"]) => ({
     type: "frame" as const,
     name: "Motor",
     props: { ...box, origin: { block: "figure", props } },
