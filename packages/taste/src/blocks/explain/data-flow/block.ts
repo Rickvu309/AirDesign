@@ -2,7 +2,15 @@ import { BlockPropertyError, counts, filled, items, quote } from "../../../tree/
 import type { LayoutFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { dfdBox, dfdRoles, drawDfd, type DfdLink, type DfdPart } from "../../../families/flows/index.js"
+import {
+  dfdBox,
+  dfdRoles,
+  drawDfd,
+  tabbedField,
+  tabSize,
+  type DfdLink,
+  type DfdPart,
+} from "../../../families/flows/index.js"
 import type { ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 
@@ -162,26 +170,6 @@ function unsupported(block: string) {
   }
 }
 
-function notation(kit: Kit): LayoutFrame {
-  return {
-    type: "frame",
-    name: "Notation key",
-    props: { sizing: { w: "fill", h: "hug" }, layout: { mode: "column", padding: flat, gap: 0, align: "top-left" } },
-    children: [
-      kit.part("label", {
-        name: "Shape key",
-        text: "Rectangle: external entity    Numbered oval: process    Open parallel lines: store",
-        size: "caption",
-      }),
-      kit.part("label", {
-        name: "Flow and level key",
-        text: "Arrow: named payload    Open end: parent interface    Tint: diagram level",
-        size: "caption",
-      }),
-    ],
-  }
-}
-
 const compact = (kit: Kit) => kit.number("{sizing.dataFlow.stacked}") > 0
 
 const minimumHeight = (elements: readonly Element[], kit: Kit) =>
@@ -273,16 +261,28 @@ export const dataFlow = defineBlock({
       reservePorts: true,
       minRows: 2,
     })
-    const panel = (name: string, title: string, drawing: LayoutFrame) =>
-      kit.part(
-        "panel",
-        { name, title, density: "compact" },
-        {
-          box: dfdBox(0, 0, width, 0),
-          sizing: { w: "fixed", h: "hug" },
-          children: [drawing],
-        },
-      )
+    const panel = (name: string, title: string, detailLine: string, drawing: LayoutFrame) => {
+      const drawn = drawing.props?.box
+      const h = typeof drawn === "object" ? Number(drawn.h) : 0
+      const tab = tabSize(title, detailLine, kit).h
+      return {
+        type: "frame" as const,
+        name: `${name} place`,
+        props: { box: dfdBox(0, 0, width, tab + h + 2 * inset), sizing: { w: "fixed", h: "fixed" } as const },
+        children: [
+          tabbedField(
+            {
+              name,
+              label: title,
+              detail: detailLine,
+              rect: { x: 0, y: 0, w: width, h: tab + h + 2 * inset },
+              children: [{ ...drawing, props: { ...drawing.props, box: dfdBox(inset, inset, width - 2 * inset, h) } }],
+            },
+            kit,
+          ),
+        ],
+      }
+    }
     const contentWidth = stack ? width : width * 2 + gap
     return {
       type: "frame",
@@ -311,11 +311,10 @@ export const dataFlow = defineBlock({
                 layout: { mode: stack ? "column" : "row", padding: flat, gap, align: "top-left" },
               },
               children: [
-                panel("Parent panel", "Parent diagram", overview.drawing),
-                panel("Child panel", `Process ${number} expanded: ${focus}`, detail.drawing),
+                panel("Parent panel", "Context", "", overview.drawing),
+                panel("Child panel", `Process ${number}`, `${focus}, expanded`, detail.drawing),
               ],
             },
-            notation(kit),
           ],
         },
       ],

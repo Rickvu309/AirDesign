@@ -1,6 +1,5 @@
-import { filled, items, keysOf } from "../../../tree/index.js"
-import type { Child, LayoutFrame } from "../../../tree/index.js"
-import { fixedFacts } from "../../../tree/index.js"
+import { drawBlock, filled, items, keysOf } from "../../../tree/index.js"
+import type { LayoutFrame } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import {
   dfdBox,
@@ -35,6 +34,20 @@ type Rect = Point & { readonly w: number; readonly h: number }
 
 const centerOf = ({ x, y, w, h }: Rect): Point => ({ x: x + w / 2, y: y + h / 2 })
 
+const rule = (name: string, { x, y, h }: Rect, dash: "solid" | "dash") =>
+  drawBlock({
+    type: "shape",
+    name,
+    props: {
+      box: dfdBox(x, y, 0, h),
+      sizing: fixed,
+      geometry: { kind: "path", d: "M0 0V1" },
+      fills: [],
+      strokes: [{ kind: "solid", color: { var: "text2" } }],
+      stroke: { weight: "{stroke.thin}", align: "center", dash },
+    },
+  })
+
 export const threatModel = defineBlock({
   name: "threat-model",
   evidence: ["Security threats where data crosses a trust boundary"],
@@ -67,10 +80,7 @@ export const threatModel = defineBlock({
     const pinGap = kit.number("{sizing.threatModel.pinGap}")
     const pinOffset = kit.number("{sizing.threatModel.pinOffset}")
     const wideGrid = kit.number("{sizing.threatModel.gridColumns}")
-    const keyBelow = kit.number("{sizing.threatModel.keyBelow}") > 0
     const bodyW = kit.number("{layout.region.body.w}")
-    const keyGap = kit.number("{sizing.threatModel.keyGap}")
-    const keyW = kit.number("{sizing.threatModel.keyWidth}")
     const labelInset = kit.number("{sizing.threatModel.labelInset}")
     const labelWidth = kit.number("{sizing.threatModel.labelWidth}")
     const zoneOf = (name: string) => parts.get(name)!.zone
@@ -91,7 +101,7 @@ export const threatModel = defineBlock({
       const start = line.from.x + sign * labelInset
       return { x: (start + near) / 2, y: (line.from.y + line.to.y) / 2, w: Math.abs(near - start) }
     }
-    const drawingWidth = keyBelow ? bodyW : bodyW - keyGap - keyW
+    const drawingWidth = bodyW
     const { drawing, nodes, flows } = drawDfd(kit, {
       name: "Data flows",
       parts: all,
@@ -126,13 +136,12 @@ export const threatModel = defineBlock({
       return { left: Math.min(...members) - cellW / 2, right: Math.max(...members) + cellW / 2 }
     })
     const boundaries = spans.slice(1).map((span, index) => (spans[index]!.right + span.left) / 2)
-    const lineW = kit.number("{sizing.threatModel.boundaryWidth}")
     const zoneLabelH = kit.number("{sizing.threatModel.zoneLabel}")
     const zoneLabels = zones.map((zone, index) => {
       const { left, right } = spans[index]!
       return kit.part(
         "label",
-        { name: `Zone: ${zone}`, text: zone, size: "caption", align: "center", emphasis: "muted" },
+        { name: `Zone: ${zone}`, text: zone, size: "small", align: "left", emphasis: "muted" },
         { box: dfdBox(left, 0, right - left, zoneLabelH), sizing: fixed },
       )
     })
@@ -151,7 +160,7 @@ export const threatModel = defineBlock({
       const above = partner !== undefined && horizontal && line.from.y < flows.get(dfdLinkName(partner))!.from.y
       const offset = pin / 2 + pinGap
       if (horizontal) {
-        const x = crossing ? crossingX(link, nodes) : middle.x
+        const x = crossing ? crossingX(link, nodes) + Math.sign(line.to.x - line.from.x) * offset : middle.x
         return { x, y: middle.y + (above ? -offset : offset) }
       }
       const left = partner !== undefined && line.from.x < flows.get(dfdLinkName(partner))!.from.x
@@ -163,7 +172,7 @@ export const threatModel = defineBlock({
       const { x, y } = centres[index]!
       return kit.part(
         "marker-number",
-        { name: `Pin: ${keys[index]!}`, number },
+        { name: `Pin: ${keys[index]!}`, number, emphasis: "emphasised" },
         { box: dfdBox(x - pin / 2, y - pin / 2, pin, pin), sizing: fixed },
       )
     })
@@ -185,105 +194,87 @@ export const threatModel = defineBlock({
       const stops = [0, ...cuts.flat(), height]
       const pieces = stops.flatMap((top, at) => (at % 2 === 0 && stops[at + 1]! > top ? [[top, stops[at + 1]!]] : []))
       return pieces.map(([top, bottom], piece) =>
-        kit.part(
-          "line",
-          {
-            name: `Trust boundary: ${zones[index]!} | ${zones[index + 1]!}${piece === 0 ? "" : ` (${String(piece + 1)})`}`,
-            points: [
-              [fixedFacts.half, 0],
-              [fixedFacts.half, 1],
-            ],
-            dash: "dash",
-          },
-          { box: dfdBox(x - lineW / 2, top!, lineW, bottom! - top!), sizing: fixed },
+        rule(
+          `Trust boundary: ${zones[index]!} | ${zones[index + 1]!}${piece === 0 ? "" : ` (${String(piece + 1)})`}`,
+          { x, y: top!, w: 0, h: bottom! - top! },
+          "dash",
         ),
       )
+    })
+    const words = ({ kind, says, response }: Pinned) => [`**${kind}:** ${says}`, response].filter(Boolean).join("\n")
+    const calloutW = kit.number("{sizing.threatModel.calloutWidth}")
+    const reach = kit.number("{space.300}")
+    const middle = drawn / 2
+    const above = threats.map((_, index) => centres[index]!.y < middle)
+    const space = kit.number("{space.300}")
+    const widths = new Map<number, number>()
+    const lefts = new Map<number, number>()
+    for (const top of [true, false]) {
+      const order = threats
+        .map((_, index) => index)
+        .filter((index) => above[index] === top)
+        .toSorted((a, b) => centres[a]!.x - centres[b]!.x)
+      const w = Math.min(calloutW, (drawingWidth - (order.length - 1) * space) / Math.max(1, order.length))
+      let next = 0
+      for (const index of order) {
+        const left = Math.max(next, Math.min(centres[index]!.x - pin / 2, drawingWidth - w))
+        lefts.set(index, left)
+        widths.set(index, w)
+        next = left + w + space
+      }
+      let limit = drawingWidth
+      for (const index of order.toReversed()) {
+        const left = Math.max(0, Math.min(lefts.get(index)!, limit - w))
+        lefts.set(index, left)
+        limit = left - space
+      }
+    }
+    const tallest = (top: boolean) =>
+      Math.max(
+        0,
+        ...threats.flatMap(({ pin: pinned }, index) =>
+          above[index] === top ? [kit.labelSize(words(pinned), "caption", widths.get(index)).h] : [],
+        ),
+      )
+    const topBand = tallest(true) === 0 ? 0 : tallest(true) + reach
+    const bottomBand = tallest(false) === 0 ? 0 : tallest(false) + reach
+    const callouts = threats.flatMap(({ pin: pinned }, index) => {
+      const top = above[index]!
+      const left = lefts.get(index)!
+      const calloutW = widths.get(index)!
+      const said = words(pinned)
+      const h = kit.labelSize(said, "caption", calloutW).h
+      const centre = centres[index]!
+      const pinEdge = topBand + centre.y + (top ? -pin / 2 : pin / 2)
+      const textTop = top ? topBand - reach - h : topBand + height + reach
+      const leaderX = Math.max(left, Math.min(centre.x, left + calloutW))
+      const from = top ? textTop + h : pinEdge
+      const to = top ? pinEdge : textTop
+      return [
+        kit.part(
+          "label",
+          { name: `Threat: ${keys[index]!}`, text: said, size: "caption" },
+          { box: dfdBox(left, textTop, calloutW, h), sizing: fixed },
+        ),
+        rule(`Threat: ${keys[index]!} leader`, { x: leaderX, y: from, w: 0, h: Math.max(0, to - from) }, "solid"),
+      ]
     })
     const diagram: LayoutFrame = {
       type: "frame",
       name: "Threat model drawing",
-      props: { box: dfdBox(0, 0, drawingWidth, height), sizing: fixed, layout: { mode: "none" } },
+      props: {
+        box: dfdBox(0, 0, drawingWidth, topBand + height + bottomBand),
+        sizing: fixed,
+        layout: { mode: "none" },
+      },
       children: [
         {
           ...drawing,
-          props: { ...drawing.props, box: dfdBox(0, 0, drawingWidth, height) },
+          props: { ...drawing.props, box: dfdBox(0, topBand, drawingWidth, height) },
           children: [...boundaryLines, ...zoneLabels, ...drawing.children, ...pins],
         },
+        ...callouts,
       ],
-    }
-    const entry = ({ number, kind, says, response }: Pinned, key: string): Child => ({
-      type: "frame",
-      name: `Threat: ${key}`,
-      props: {
-        sizing: { w: "fill", h: "hug" },
-        layout: { mode: "row", padding: flat, gap: kit.number("{sizing.threatModel.entryGap}"), align: "top-left" },
-      },
-      children: [
-        kit.part("marker-number", { name: "Pin", number }),
-        kit.part(
-          "label",
-          {
-            name: "Words",
-            text: [keyBelow ? `**${kind}:** ${says}` : `**${kind}**\n${says}`, response].filter(Boolean).join("\n"),
-            size: "caption",
-          },
-          { sizing: { w: "fill", h: "hug" } },
-        ),
-      ],
-    })
-    const rowGap = kit.number("{sizing.threatModel.keyRowGap}")
-    const threatKey: LayoutFrame = keyBelow
-      ? {
-          type: "frame",
-          name: "Threat key",
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: {
-              mode: "grid",
-              columns: [{ fr: 1 }, { fr: 1 }],
-              rows: threats.filter((_, index) => index % 2 === 0).map(() => "hug" as const),
-              gap: rowGap,
-              padding: flat,
-            },
-          },
-          children: threats.map(({ pin: pinned }, index) => entry(pinned, keys[index]!)),
-        }
-      : {
-          type: "frame",
-          name: "Threat key",
-          props: {
-            box: dfdBox(0, 0, keyW, 0),
-            sizing: { w: "fixed", h: "hug" },
-            layout: { mode: "column", padding: flat, gap: rowGap, align: "top-left" },
-          },
-          children: threats.map(({ pin: pinned }, index) => entry(pinned, keys[index]!)),
-        }
-    const kinds = new Set(all.map(({ type }) => type))
-    const shapes = [
-      ...(kinds.has("entity") ? ["Rectangle: external entity"] : []),
-      "Oval: numbered process",
-      ...(kinds.has("store") ? ["Parallel lines: data store"] : []),
-    ]
-    const marks = ["Arrow: data flow", "Dashed line: trust boundary", "Filled disc: threat number"]
-    const notation = kit.part(
-      "label",
-      {
-        name: "Notation key",
-        text: [shapes, marks].map((line) => line.join("    ")).join("\n"),
-        size: "caption",
-        emphasis: "muted",
-      },
-      { box: dfdBox(0, 0, drawingWidth, 0), sizing: { w: "fixed", h: "hug" } },
-    )
-    const drawingColumn: LayoutFrame = {
-      type: "frame",
-      name: "Drawing and notation",
-      props: {
-        box: dfdBox(0, 0, drawingWidth, 0),
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", padding: flat, gap: kit.number("{sizing.threatModel.rowGap}"), align: "top-left" },
-      },
-      children: [diagram, notation],
     }
     return {
       type: "frame",
@@ -293,18 +284,7 @@ export const threatModel = defineBlock({
         sizing: { w: "fixed", h: "hug" },
         layout: { mode: "column", padding: flat, gap: kit.number("{sizing.threatModel.rowGap}"), align: "top-left" },
       },
-      children: [
-        kit.part("header", { name: "Heading", text: heading, size: "small" }),
-        {
-          type: "frame",
-          name: "Threat model body",
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: { mode: keyBelow ? "column" : "row", padding: flat, gap: keyGap, align: "top-left" },
-          },
-          children: [drawingColumn, threatKey],
-        },
-      ],
+      children: [kit.part("header", { name: "Heading", text: heading, size: "small" }), diagram],
     }
   },
 })
