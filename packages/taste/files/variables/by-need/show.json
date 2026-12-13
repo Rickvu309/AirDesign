@@ -94,6 +94,8 @@
     "sizing.cardGrid.minimum.w": 1200,
     "sizing.caseCard.minimum.pair.w": 1160,
     "sizing.caseCard.minimum.w": 560,
+    "sizing.character.minimum.h": 200,
+    "sizing.character.minimum.w": 120,
     "sizing.codeBlock.minimum.h": 336,
     "sizing.codeBlock.minimum.w": 1000,
     "sizing.codeBlock.notes": 328,

@@ -1,4 +1,4 @@
-import { limits, pathLimit, pathSegments, type Point } from "@airdesign/doom"
+import { limits, pathLimit, pathSegments, type Point, splinePath, taperedPath } from "@airdesign/doom"
 
 import { charged, handBackIfDrawn } from "./call-budget.js"
 
@@ -6,28 +6,6 @@ export type Segment = ReturnType<typeof pathSegments>[number]
 type Box = { x: number; y: number; w: number; h: number }
 type Path = { box: Box; d: string }
 type Sample = Point & { width: number }
-
-function tangent(points: readonly Point[], i: number) {
-  const a = points[Math.max(i - 1, 0)]!
-  const b = points[Math.min(i + 1, points.length - 1)]!
-  const length = Math.hypot(b.x - a.x, b.y - a.y) || 1
-  return { x: (b.x - a.x) / length, y: (b.y - a.y) / length }
-}
-
-function spline(points: readonly Point[]): Segment[] {
-  return points.slice(1).map((to, i) => {
-    const a = points[i]!
-    const span = Math.hypot(to.x - a.x, to.y - a.y) / 3
-    const from = tangent(points, i)
-    const end = tangent(points, i + 1)
-    return {
-      kind: "cubic",
-      c1: { x: a.x + span * from.x, y: a.y + span * from.y },
-      c2: { x: to.x - span * end.x, y: to.y - span * end.y },
-      to,
-    }
-  })
-}
 
 function ink(raw: unknown[]): Segment[] {
   const samples: Sample[] = []
@@ -42,22 +20,9 @@ function ink(raw: unknown[]): Segment[] {
     samples.push({ x, y, width })
   }
   if (samples.length < 2) return []
-  if (size === 2) return [{ kind: "move", to: samples[0]! }, ...spline(samples)]
+  if (size === 2) return [{ kind: "move", to: samples[0]! }, ...splinePath(samples)]
   if (samples.every((p) => p.width === 0)) return []
-  const edge = (side: number) =>
-    samples.map((p, i) => {
-      const t = tangent(samples, i)
-      return { x: p.x - (side * t.y * p.width) / 2, y: p.y + (side * t.x * p.width) / 2 }
-    })
-  const left = edge(1)
-  const right = edge(-1).reverse()
-  return [
-    { kind: "move", to: left[0]! },
-    ...spline(left),
-    { kind: "line", to: right[0]! },
-    ...spline(right),
-    { kind: "close" },
-  ]
+  return taperedPath(samples)
 }
 
 export function segmentsOf(d: unknown, points: unknown): readonly Segment[] {

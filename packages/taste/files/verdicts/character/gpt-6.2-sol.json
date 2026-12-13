@@ -1,0 +1,71 @@
+{
+  "block": "character",
+  "definition": "sha256:e1214fdcf5ed6ad79c78992145988e22e8041e9f702e4a19b6aa241c0af6b506",
+  "checklist": "sha256:4aaed9c3eb47fd427efb7b77c12e7e618c8220524454885035dc056ba957efd8",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-13",
+  "images": {
+    "house": "sha256:94ad196bfbd723b7a39b6bf46df42fac6e1f317feacd33e3d550f4e7fec6d10d"
+  },
+  "answers": {
+    "house": {
+      "character-head-count": {
+        "answer": "yes",
+        "evidence": "The teen-looking figure is about 6.5 heads tall. The chin sits near y=402 and the estimated skull crown beneath the hair near y=303, giving a roughly 99-pixel head against roughly 646 pixels down to the sole."
+      },
+      "character-head-unit": {
+        "answer": "yes",
+        "evidence": "Both rounded elbow joins sit just above the skirt waistband, and both wrist seams sit about a head lower, across the upper skirt at the implied crotch level."
+      },
+      "character-joints-bend": {
+        "answer": "yes",
+        "evidence": "In the single front-facing stance, the forearms continue nearly straight from the upper arms at the rounded elbow joins, and the shins descend from the skirt hem to the shoes without a visible backward kink at either knee."
+      },
+      "character-line-weight": {
+        "answer": "yes",
+        "evidence": "The dark strokes around the shoulders, outer arms, skirt and shins are visibly thicker than the neckline, bow details, elbow seams and finger marks."
+      },
+      "character-limbs-joined": {
+        "answer": "yes",
+        "evidence": "Both shoulder caps meet the torso contour, the elbow seams reach both edges of each arm, and the skirt bridges the hips to both leg outlines at the hem without visible gaps."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:5143367fa3be5c1d85ac23292e74e6df3808271a960c192d7ffceb6f2dd991d9",
+      "checklist": "sha256:ba44c90a66adb7e746108609c438b73b76a5a8119759ae8790089145b77be459",
+      "images": {
+        "house": "sha256:9da4ef82185fcb086cdc28c6aaba6dc62d725a9e39b0cba91e2a8069bf486145"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "character-head-count": {
+            "answer": "no",
+            "evidence": "The single youthful figure measures about six crown-to-chin units from the top of the bob to the bottom of the shoes, short of the six and a half expected for a teen."
+          },
+          "character-head-unit": {
+            "answer": "yes",
+            "evidence": "The rounded elbow seams sit just above the blouse-to-skirt waistline, and both glove cuffs line up with the estimated crotch level under the upper skirt."
+          },
+          "character-joints-bend": {
+            "answer": "yes",
+            "evidence": "In the single front-facing stance, each forearm continues down from its sleeve without a reverse kink, and both legs descend to the shoes without a visible backward knee bend."
+          },
+          "character-line-weight": {
+            "answer": "yes",
+            "evidence": "The dark stroke along the sleeves, outside edges of the skirt, and calves is several times thicker than the neckline, waist seam, and finger marks."
+          },
+          "character-limbs-joined": {
+            "answer": "yes",
+            "evidence": "Both sleeve tops touch the blouse at the shoulders, the upper- and lower-arm contours meet at each rounded elbow seam, and the lower legs emerge directly from the skirt hem with continuous edges to the shoes."
+          }
+        }
+      }
+    }
+  ]
+}

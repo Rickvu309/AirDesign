@@ -1,0 +1,102 @@
+import { type PathSegment, pathLimit, pathSegments } from "@airdesign/doom"
+import { type TemplateNode, type TemplateProps, drawBlock, originBox } from "../../tree/index.js"
+import { mangaFacts as f } from "./facts.js"
+import { type Paint, type Stroke, isShape } from "./ink.js"
+
+type Fill = Exclude<NonNullable<TemplateProps["fills"]>[number], string>
+type Bounds = readonly [number, number, number, number]
+
+const solid = (color: "text" | "background", opacity?: `{${string}}`): Fill =>
+  opacity === undefined ? { kind: "solid", color: { var: color } } : { kind: "solid", color: { var: color }, opacity }
+const paints: Readonly<Record<Paint, readonly Fill[]>> = {
+  ink: [solid("text")],
+  paper: [solid("background")],
+  tone: [solid("background"), solid("text", "{opacity.300}")],
+  shade: [solid("background"), solid("text", "{opacity.650}")],
+}
+
+const pointsOf = (segments: readonly PathSegment[]) =>
+  segments.flatMap((s) => (s.kind === "close" ? [] : s.kind === "cubic" ? [s.c1, s.c2, s.to] : [s.to]))
+
+function boundsOf(segments: readonly PathSegment[]): Bounds {
+  const points = pointsOf(segments)
+  const across = points.map((p) => p.x)
+  const down = points.map((p) => p.y)
+  return [Math.min(...across), Math.min(...down), Math.max(...across), Math.max(...down)]
+}
+
+const meets = ([a0, a1, a2, a3]: Bounds, [b0, b1, b2, b3]: Bounds) => a0 < b2 && b0 < a2 && a1 < b3 && b1 < a3
+const keyOf = (s: Stroke) => `${s.fill ?? ""}/${s.stroke ?? ""}/${String(s.width ?? 0)}`
+const figure = (value: number) => {
+  const text = String(Math.round(value * f.rounding) / f.rounding)
+  return text.startsWith("0.") ? text.slice(1) : text
+}
+const charsOf = (segments: readonly PathSegment[]) =>
+  segments.reduce((sum, s) => sum + (s.kind === "cubic" ? f.cubicChars : s.kind === "close" ? 1 : f.pointChars), 0)
+const lineOf = (line: number | undefined) => Math.max(f.thinnest, Math.round((line ?? 1) * f.hundredths) / f.hundredths)
+const spanOf = (low: number, high: number) => Math.max(high - low, f.smallest)
+
+type Group = {
+  readonly first: Stroke
+  readonly shapes: Bounds[]
+  readonly paths: (readonly PathSegment[])[]
+  chars: number
+}
+
+function grouped(strokes: readonly Stroke[]): readonly Group[] {
+  const groups: Group[] = []
+  for (const stroke of strokes) {
+    const segments = pathSegments(stroke.d)
+    if (segments.length < 2) continue
+    const bounds = boundsOf(segments)
+    const chars = charsOf(segments)
+    const last = groups.at(-1)
+    const fits =
+      last !== undefined &&
+      keyOf(last.first) === keyOf(stroke) &&
+      last.chars + chars < pathLimit - f.pathRoom &&
+      !(isShape(stroke) && stroke.name !== "Contour" && last.shapes.some((each) => meets(each, bounds)))
+    if (fits) {
+      last.paths.push(segments)
+      last.shapes.push(bounds)
+      last.chars += chars
+    } else groups.push({ first: stroke, shapes: [bounds], paths: [segments], chars })
+  }
+  return groups
+}
+
+export function characterLayers(strokes: readonly Stroke[]): readonly TemplateNode[] {
+  const seen = new Map<string, number>()
+  return grouped(strokes).map(({ first, paths }) => {
+    const count = (seen.get(first.name) ?? 0) + 1
+    seen.set(first.name, count)
+    const [x0, y0, x1, y1] = boundsOf(paths.flat())
+    const [across, down] = [spanOf(x0, x1), spanOf(y0, y1)]
+    const at = (p: { readonly x: number; readonly y: number }) =>
+      `${figure((p.x - x0) / across)} ${figure((p.y - y0) / down)}`
+    const d = paths
+      .flat()
+      .map((s) => {
+        if (s.kind === "close") return "Z"
+        if (s.kind === "cubic") return `C${at(s.c1)} ${at(s.c2)} ${at(s.to)}`
+        return `${s.kind === "move" ? "M" : "L"}${at(s.to)}`
+      })
+      .join("")
+    const line =
+      first.stroke === undefined
+        ? {}
+        : { stroke: { weight: lineOf(first.width), align: "center", dash: "solid" } as const }
+    return drawBlock({
+      type: "shape",
+      name: count === 1 ? first.name : `${first.name} ${String(count)}`,
+      props: {
+        geometry: { kind: "path", d },
+        box: { ...originBox(across, down), x: x0, y: y0 },
+        absolute: true,
+        fills: first.fill === undefined ? [] : paints[first.fill],
+        strokes: first.stroke === undefined ? [] : [solid(first.stroke === "ink" ? "text" : "background")],
+        ...line,
+      },
+    })
+  })
+}

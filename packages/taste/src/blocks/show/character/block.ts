@@ -1,0 +1,157 @@
+import { type Property, choice, columnFrame, drawBlock, list, number, originBox } from "../../../tree/index.js"
+import { BlockPropertyError } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
+import {
+  type CharacterSpec,
+  type Fields,
+  buildNames,
+  characterCaps,
+  characterLayers,
+  drawCharacter,
+  expressionNames,
+  eyeStyles,
+  hairInks,
+  hairStyles,
+  handShapes,
+  markNames,
+  outfitNames,
+  poseJoints,
+  poseNames,
+  shots,
+} from "../../../families/manga/index.js"
+
+const isObject = (value: unknown): value is Fields =>
+  typeof value === "object" && value !== null && !Array.isArray(value)
+const inRange = (value: unknown, most: number) =>
+  typeof value === "number" && Number.isFinite(value) && Math.abs(value) <= most
+const named = (value: unknown, names: readonly string[]) => typeof value === "string" && names.includes(value)
+
+const lookNames = {
+  build: buildNames,
+  hair: hairStyles,
+  eyes: eyeStyles,
+  outfit: outfitNames,
+  hairInk: hairInks,
+} as const
+const lookDefault = { build: "teen", hair: "bob", eyes: "round", outfit: "school", hairInk: "black" } as const
+const look: Property<Readonly<Record<string, string>>> = {
+  type: `{ ${Object.entries(lookNames)
+    .map(([key, names]) => `${key}: ${names.join(" | ")}`)
+    .join(", ")} }, each optional`,
+  default: lookDefault,
+  accepts: (value): value is Readonly<Record<string, string>> =>
+    isObject(value) &&
+    Object.entries(value).every(
+      ([key, each]) => Object.hasOwn(lookNames, key) && named(each, lookNames[key as keyof typeof lookNames]),
+    ),
+}
+
+const isJoints = (value: unknown) =>
+  isObject(value) &&
+  Object.keys(value).length <= characterCaps.joints &&
+  Object.entries(value).every(
+    ([key, each]) =>
+      named(key, poseJoints) &&
+      Array.isArray(each) &&
+      each.length === characterCaps.axes &&
+      each.every((angle) => inRange(angle, characterCaps.angle)),
+  )
+const isHands = (value: unknown) =>
+  isObject(value) &&
+  Object.entries(value).every(([key, each]) => (key === "left" || key === "right") && named(each, handShapes))
+const pose: Property<string | Fields> = {
+  type: `${poseNames.join(" | ")}, or { name?, joints?: { joint: [forward, twist, out] degrees }, hands?: { left?, right?: ${handShapes.join(" | ")} } } with joints ${poseJoints.join(", ")}`,
+  default: "stand",
+  accepts: (value): value is string | Fields =>
+    named(value, poseNames) ||
+    (isObject(value) &&
+      Object.keys(value).every((key) => key === "name" || key === "joints" || key === "hands") &&
+      (value.name === undefined || named(value.name, poseNames)) &&
+      (value.joints === undefined || isJoints(value.joints)) &&
+      (value.hands === undefined || isHands(value.hands))),
+}
+
+const view: Property<Readonly<Record<string, number>>> = {
+  type: "{ turn: -360 to 360, tilt: -60 to 60, lean: -45 to 45 } in degrees, each optional",
+  default: { turn: 0, tilt: 0, lean: 0 },
+  accepts: (value): value is Readonly<Record<string, number>> =>
+    isObject(value) &&
+    Object.entries(value).every(
+      ([key, each]) =>
+        (key === "turn" && inRange(each, characterCaps.turn)) ||
+        (key === "tilt" && inRange(each, characterCaps.tilt)) ||
+        (key === "lean" && inRange(each, characterCaps.lean)),
+    ),
+}
+
+const gaze: Property<readonly number[]> = {
+  type: "[x, y], each -1 to 1: where the eyes look, [0, 0] straight ahead",
+  default: [0, 0],
+  accepts: (value): value is readonly number[] =>
+    Array.isArray(value) && value.length === 2 && value.every((each) => inRange(each, characterCaps.gaze)),
+}
+
+const guidance = [
+  'Draw a manga person in one line: insert({ kind: "block", block: "character", parent: panel, box, look: { build, hair, eyes, outfit, hairInk }, pose: "walk", view: { turn: 35, tilt: -10 }, shot: "full", expression: "smile" }). Every prop has a default, so the block alone draws a standing teen.',
+  "Keep look the same in every panel and the same person appears. Change pose, view, shot, expression and gaze per panel. turn 0 faces the reader, 90 shows the profile, 180 the back; tilt above 0 looks down on the person. shot crops to face, bust, waist, knees or full.",
+  'Redraw in place with update({ target, props: { expression: "angry", pose: "point" } }). A pose is a name or { name, joints: { rightShoulder: [80, 0, 20] } } in degrees, forward, twist and out from the named pose. marks adds blush, sweat or anger to the face.',
+].join("\n\n")
+
+export const character = defineBlock({
+  name: "character",
+  evidence: ["A clip or a sequence of scenes"],
+  layout: "plot",
+  purpose: "Draw a manga person in clean ink with a build, hair, outfit, pose, view and expression.",
+  guidance,
+  minimum: { w: "{sizing.character.minimum.w}", h: "{sizing.character.minimum.h}" },
+  props: {
+    look,
+    pose,
+    view,
+    shot: choice(shots, "full"),
+    expression: choice(expressionNames, "neutral"),
+    gaze,
+    marks: list(choice(markNames, "blush"), [], characterCaps.marks),
+    light: number(
+      45,
+      "the light's direction in degrees, 0 from the right, 90 from above",
+      (value) => Math.abs(value) <= characterCaps.turn,
+    ),
+  },
+  variants: [],
+  fitWidth: true,
+  fitHeight: true,
+  build: (props, kit, _form, width, height) => {
+    const w = width ?? kit.number("{layout.region.body.w}")
+    const h = height ?? kit.number("{layout.region.body.h}")
+    const posed: Fields = typeof props.pose === "string" ? { name: props.pose } : props.pose
+    const spec: CharacterSpec = {
+      look: { ...lookDefault, ...props.look } as CharacterSpec["look"],
+      pose: {
+        name: (posed.name ?? "stand") as CharacterSpec["pose"]["name"],
+        joints: (posed.joints ?? {}) as CharacterSpec["pose"]["joints"],
+        hands: (posed.hands ?? {}) as NonNullable<CharacterSpec["pose"]["hands"]>,
+      },
+      view: { turn: 0, tilt: 0, lean: 0, ...props.view },
+      shot: props.shot,
+      expression: props.expression,
+      gaze: [props.gaze[0] ?? 0, props.gaze[1] ?? 0],
+      marks: props.marks,
+      light: props.light,
+    }
+    const layers = characterLayers(drawCharacter(spec, { w, h }))
+    if (layers.length > characterCaps.layers)
+      throw new BlockPropertyError(
+        "look",
+        `character: this character draws ${String(layers.length)} layers and a character holds ${String(characterCaps.layers)}`,
+      )
+    const drawing = columnFrame(
+      "Character",
+      { box: originBox(w, h), sizing: { w: "fixed", h: "fixed" }, clip: true },
+      layers,
+    )
+    return columnFrame("Character block", { box: originBox(w, h), sizing: { w: "fixed", h: "fixed" } }, [
+      drawBlock(drawing),
+    ])
+  },
+})

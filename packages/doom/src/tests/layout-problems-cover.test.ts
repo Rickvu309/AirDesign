@@ -151,3 +151,19 @@ describe("layout problems: what may cover the slide without a word of its own", 
     ])
   })
 })
+
+describe("layout problems: a frame that clips", () => {
+  it("keeps a child it clips from running past the slide's edge, and still names an unclipped one", () => {
+    const holder = (clip: boolean) =>
+      found([
+        {
+          type: "frame",
+          name: "holder",
+          props: { box: spot(100, 600, 400, 400), clip },
+          children: [block("legs", 200, 900, { box: spot(100, 200, 200, 900), absolute: true, ...filled })],
+        },
+      ])
+    expect(holder(true).problems).toEqual([])
+    expect(holder(false).problems).toMatchObject([{ code: "off-slide", past: 620 }])
+  })
+})

@@ -63,6 +63,7 @@ Paint
 Para
 Paragraphs
 Parts
+PathSegment
 PictureProblem
 PixelSize
 PlacedBox
@@ -312,6 +313,7 @@ slideOf
 slideShape
 slidesOf
 solveLayout
+splinePath
 spotAlong
 staleBindings
 storedFace
@@ -321,6 +323,7 @@ styleWrite
 surfaceOf
 svgSignature
 svgToInk
+taperedPath
 textArea
 textFont
 textFromMarkdown

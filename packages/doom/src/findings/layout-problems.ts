@@ -156,7 +156,7 @@ function place(slide: Slide, node: Resolved, x: number, y: number, ancestors: re
     : painted(node)
       ? union(paintedArea(node, box).map((area) => mapRect(chain, area)))
       : union(laid.flatMap((kid) => (kid.content === null ? kid.inks : [kid.content])))
-  const bounds = union([frame, ...inks, ...laid.map((kid) => kid.bounds)]) ?? frame
+  const bounds = node.clip ? frame : (union([frame, ...inks, ...laid.map((kid) => kid.bounds)]) ?? frame)
   judgeOwn(slide, node, box, measured)
   judgeHeld(slide, node, box, laid)
   return { node, box, inks, content, bounds }

@@ -1,0 +1,85 @@
+{
+  "name": "character",
+  "kind": "block",
+  "layout": "plot",
+  "job": "Draw a person in clean ink as ordinary layers, set by build, hair, outfit, pose, view and expression, so the same person appears in every panel of a page.",
+  "references": [
+    {
+      "title": "Andrew Loomis, Figure Drawing for All It's Worth (1943), the proportion charts",
+      "url": "https://archive.org/details/loomis-figure-drawing-for-all-its-worth",
+      "what was measured": "Read as a summary, not measured: the average adult is drawn about 7.5 heads tall, the idealized figure 8 and the heroic about 8.5. The block's adult build is 7.5 heads."
+    },
+    {
+      "title": "Andrew Loomis, Figure Drawing for All It's Worth (1943), proportions at different ages",
+      "url": "https://archive.org/details/loomis-figure-drawing-for-all-its-worth",
+      "what was measured": "Read as a summary, not measured: a young child is drawn about 4 to 5 heads tall and the head count rises with age toward the adult figure. The block's child build is 5 heads and its teen 6.5."
+    },
+    {
+      "title": "Wikipedia, Body proportions",
+      "url": "https://en.wikipedia.org/wiki/Body_proportions",
+      "what was measured": "Read as a summary, not measured: figure drawing commonly uses the head as the unit of height, with the average adult about 7.5 heads and the crotch near half the height. The block measures every bone in heads."
+    }
+  ],
+  "rules": [
+    {
+      "id": "character-head-count",
+      "rule": "Counting one head from the top of the skull to the chin, with the hair left out, does a full figure stand about 5 heads tall as a child, 6.5 as a teen and 7.5 as an adult?",
+      "source": {
+        "id": "LOOMIS-FIGURE",
+        "section": "proportion charts"
+      },
+      "basis": "references"
+    },
+    {
+      "id": "character-head-unit",
+      "rule": "With the arms hanging, do the elbows sit near the waist and the wrists near the crotch, as the head-unit canon places them?",
+      "source": {
+        "id": "LOOMIS-FIGURE",
+        "section": "proportion charts"
+      },
+      "basis": "references"
+    },
+    {
+      "id": "character-joints-bend",
+      "rule": "Do elbows and knees bend only in flexion, never past straight, in every pose?",
+      "source": {
+        "id": "WIKI-TERMS-OF-MOTION",
+        "section": "Flexion and extension"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "character-line-weight",
+      "rule": "Is the outer silhouette inked heavier than the lines inside the figure, so the figure reads at a glance?",
+      "source": {
+        "id": "WIKI-INKING",
+        "section": "Line weight"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "character-limbs-joined",
+      "rule": "Does every limb meet the body as one closed outline, with no gap or loose end at a shoulder, hip, elbow or knee?",
+      "source": {
+        "id": "WIKI-INKING",
+        "section": "Line art: closed outlines"
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "No props",
+      "expected": "Draw a standing teen facing the reader, full figure, neutral face."
+    },
+    {
+      "case": "A crop smaller than the figure",
+      "expected": "Scale the figure evenly to the shot's joints and hide what falls outside the box; never stretch it."
+    },
+    {
+      "case": "An unknown pose, look or expression name",
+      "expected": "Refuse and list the names the block knows."
+    }
+  ],
+  "measures": []
+}
