@@ -40,7 +40,11 @@ export const boundary = definePart({
     const ink = useZoneHeading ? emphasis : "muted"
     const named = textLayer(
       { name: `${name} name`, text: name, emphasis: ink },
-      { style: useZoneHeading && emphasis === "muted" ? "caption" : "label", alignV: "center" },
+      {
+        ...(outline === "band" ? { case: "upper" as const } : {}),
+        style: useZoneHeading && emphasis === "muted" ? "caption" : "label",
+        alignV: "center",
+      },
     )
     const labeled = !useZoneHeading || name.trim() !== ""
     if (outline === "zone" || outline === "titled" || outline === "band") {
@@ -63,14 +67,21 @@ export const boundary = definePart({
           padding: framed
             ? { t: zone.inset, r: zone.inset, b: zone.inset, l: zone.inset }
             : outline === "band"
-              ? { ...noPadding, t: zone.gap }
+              ? { ...noPadding, t: zone.gap, b: zone.gap }
               : noPadding,
           align: framed ? "top-left" : "top-center",
         },
         [...(labeled || icon !== "" ? [heading] : []), columnFrame(`${name} parts`, { sizing: hugging }, content)],
       )
       if (outline === "band")
-        return { ...frame, props: { ...frame.props, fills: [{ kind: "solid", color: { var: "background2" } }] } }
+        return {
+          ...frame,
+          props: {
+            ...frame.props,
+            radius: "{radius.xlarge}",
+            fills: [{ kind: "solid", color: { var: "background2" } }],
+          },
+        }
       return framed ? { ...frame, props: { ...frame.props, strokes, stroke } } : frame
     }
     const frame = rowFrame(

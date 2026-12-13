@@ -122,8 +122,10 @@ export function zoneArrows(
     stacked,
     emphasised = [],
     spread = false,
+    tiled = false,
   }: {
     readonly spread?: boolean
+    readonly tiled?: boolean
     readonly cables: readonly Cable[]
     readonly parts: readonly { readonly name: string; readonly layer: string }[]
     readonly layers: readonly string[]
@@ -174,7 +176,10 @@ export function zoneArrows(
   for (const used of ports.values()) used.sort((a, b) => a.other - b.other)
   const along = (card: string, own: number, other: number, index: number) => {
     const used = ports.get(portKey(card, own, other))!
-    return used.length === 1 ? undefined : (used.findIndex((port) => port.index === index) + 1) / (used.length + 1)
+    if (used.length === 1) return undefined
+    const slot = used.findIndex((port) => port.index === index)
+    const inset = tiled ? 1 / fixedFacts.thirdsInWhole : 1
+    return (slot + inset) / (used.length - 1 + 2 * inset)
   }
   const padding = stacked === undefined ? 0 : kit.number("{space.300}")
   const routed = fixed ? gutterLanes(ranks, gutters, step, padding) : undefined
@@ -188,6 +193,7 @@ export function zoneArrows(
       to: keyFor(to),
       label,
       direction,
+      ...(tiled ? { treatment: "path" } : {}),
       ...(emphasised.some((name, at) => name === to && emphasised[at - 1] === from) ? { emphasis: "emphasised" } : {}),
     })
     let channels = routed?.[index]

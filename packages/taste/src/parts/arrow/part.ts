@@ -24,7 +24,7 @@ export const arrow = definePart({
     to: text(""),
     direction: choice(directions, "right"),
     emphasis,
-    treatment: choice(["connector", "axis-head", "axis-corner"], "connector"),
+    treatment: choice(["connector", "path", "axis-head", "axis-corner"], "connector"),
     heads: choice(["none", "one", "both"], "one"),
     label: text(""),
     ends: choice(lineEnds, "touch"),
@@ -62,7 +62,7 @@ export const arrow = definePart({
     _content,
     kit,
   ) => {
-    if (treatment !== "connector") {
+    if (treatment === "axis-corner" || treatment === "axis-head") {
       const { size, path, color, stem } = axisHead
       const d =
         treatment === "axis-corner"
@@ -85,6 +85,7 @@ export const arrow = definePart({
       { ...props, heads: heads === "both" ? "both" : "one" },
       {
         ...look,
+        ...(treatment === "path" ? { weights: { ...look.weights, default: look.weights.muted } } : {}),
         route,
         ...(heads === "none" ? { weights: { ...look.weights, default: stemWeight } } : {}),
         ...(message === "" ? {} : { route: "straight", dash: message === "reply" ? "dash" : "solid" }),
@@ -101,11 +102,19 @@ export const arrow = definePart({
     )
     const text = line.props?.text
     if (props.emphasis !== "emphasised" || typeof text !== "object") return line
+    const split = text.chars.indexOf("\n")
+    const spans =
+      treatment === "path" && text.spans.length === 0
+        ? [
+            { end: split > 0 ? split : text.chars.length, bold: true, color: { var: look.colors.emphasised } },
+            ...(split > 0 ? [{ end: text.chars.length, color: { var: look.colors.muted } }] : []),
+          ]
+        : text.spans.map((span) => ({ ...span, color: { var: look.colors.emphasised } }))
     return {
       ...line,
       props: {
         ...line.props,
-        text: { ...text, spans: text.spans.map((span) => ({ ...span, color: { var: look.colors.emphasised } })) },
+        text: { ...text, spans },
       },
     }
   },

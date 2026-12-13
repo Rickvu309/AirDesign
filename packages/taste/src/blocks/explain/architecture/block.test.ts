@@ -173,14 +173,32 @@ describe("the architecture block", () => {
         }
       })
 
+  it("attaches the route to the symbols and keeps their captions below the line", () => {
+    const drawing = layersOf("architecture", style("technical")!.theme, formats[0]!)
+    const layer = (name: string) => drawing.find((layer) => layer.name === name)!
+    const route = layer("Mobile app to Orders API")
+    expect(route.ends).toEqual([layer("Mobile app").id, layer("Orders API").id])
+    for (const name of ["Mobile app", "Orders API", "Ledger"]) {
+      const tile = layer(name).box
+      expect(tile.w).toEqual(tile.h)
+      expect(tile.y).toBeLessThan(route.box.y)
+      expect(tile.y + tile.h).toBeGreaterThan(route.box.y)
+      expect(layer(`${name} words`).box.y).toBeGreaterThan(tile.y + tile.h)
+    }
+    expect(route.stroke).toBeGreaterThan(layer("Web shop to Orders API").stroke!)
+    const active = layers({})
+    expect(active.look("Mobile app").fills).toEqual([{ kind: "solid", color: { var: "accent1" } }])
+    expect(active.look("Mobile app icon").strokes).toEqual([{ kind: "solid", color: { var: "background" } }])
+  })
+
   it("groups clients and stores in quiet bands and saves dashed borders for zones", () => {
     const drawing = layers({})
     for (const name of ["Clients", "Services", "Data"]) {
       expect(drawing.look(name).fills).toEqual([{ kind: "solid", color: { var: "background2" } }])
       expect(drawing.look(name).stroke?.dash).not.toBe("dash")
     }
-    expect(drawing.look("Web shop").fills).toEqual(drawing.look("Clients").fills)
-    expect(drawing.look("Orders DB").fills).toEqual(drawing.look("Data").fills)
+    expect(drawing.look("Web shop").fills).toEqual([{ kind: "solid", color: { var: "background" } }])
+    expect(drawing.look("Orders DB").fills).toEqual(drawing.look("Web shop").fills)
   })
 
   it("shades the parts on a column slide's path and draws only its links, caller to receiver, emphasised", () => {

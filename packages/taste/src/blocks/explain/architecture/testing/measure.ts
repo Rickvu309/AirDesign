@@ -1,6 +1,18 @@
 import { isText, type Layer, type TextLayer } from "../../../../testing/layers.js"
 import { commonest } from "../../../../testing/measures/marks.js"
 
+const components = (layers: readonly Layer[]) => {
+  const byId = new Map(layers.map((layer) => [layer.id, layer]))
+  const componentId = (id: string) => {
+    const target = byId.get(id)
+    const parent = byId.get(target?.parent ?? "")
+    return parent && target && parent.name === `${target.name} component` ? parent.id : id
+  }
+  return layers.map((layer) =>
+    layer.ends ? { ...layer, ends: [componentId(layer.ends[0]), componentId(layer.ends[1])] as const } : layer,
+  )
+}
+
 const elementNames = (layers: readonly Layer[]): readonly TextLayer[] => {
   const linked = new Set(layers.flatMap(({ ends }) => ends ?? []))
   return layers.filter(
@@ -11,10 +23,11 @@ const elementNames = (layers: readonly Layer[]): readonly TextLayer[] => {
 
 export const architecture = {
   "architecture-element-name-size": (layers: readonly Layer[], slide: { readonly h: number }) => {
-    const size = commonest(elementNames(layers).map(({ fontSize }) => fontSize))
+    const size = commonest(elementNames(components(layers)).map(({ fontSize }) => fontSize))
     return size === undefined ? [] : [(size * 1080) / slide.h]
   },
-  "architecture-link-gap": (layers: readonly Layer[]) => {
+  "architecture-link-gap": (raw: readonly Layer[]) => {
+    const layers = components(raw)
     const names = elementNames(layers)
     const size = commonest(names.map(({ fontSize }) => fontSize))
     const elements = new Set(names.map(({ id, parent, name }) => (name.endsWith(" words") ? parent : id)))
