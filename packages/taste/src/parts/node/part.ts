@@ -12,7 +12,7 @@ export const flowTones = ["accent1", "accent2", "accent3", "accent4", "accent5",
 
 export const kinds = ["step", "decision", "start", "end"] as const
 
-const outlines = ["solid", "dashed"] as const
+const outlines = ["solid", "dashed", "hollow"] as const
 
 export const lightNode = { color: "accent1", opacity: "{part.node.done}", weight: "{part.node.weight}" } as const
 
@@ -84,6 +84,7 @@ export const node = definePart({
       symbol: "{part.node.symbol}",
       title: "{part.node.title}",
       radius: "{radius.large}",
+      outline: "{stroke.thin}",
       tileInset: "{space.250}",
       gap: "{part.node.icon.gap}",
       stroke: "{stroke.icon}",
@@ -215,14 +216,17 @@ export const node = definePart({
       : titleText
     const written = typeof detailText === "object" ? textAfter(title, detailText) : title
     const dashed = line === "dashed"
+    const hollow = line === "hollow"
     const ringed =
       emphasis === "emphasised"
         ? { color: outline, weight }
-        : !step
-          ? { color: border, weight: borders[kind] }
-          : dashed
-            ? { color: border, weight: borders.dashed }
-            : undefined
+        : hollow
+          ? { color: border, weight: service.outline }
+          : !step
+            ? { color: border, weight: borders[kind] }
+            : dashed
+              ? { color: border, weight: borders.dashed }
+              : undefined
     const shaped: TemplateNode = {
       ...layer,
       props: {
@@ -237,13 +241,15 @@ export const node = definePart({
           ...(step && detailKind !== "duration" ? { padding: { t: padding, r: padding, b: padding, l: padding } } : {}),
         },
         ...(step ? {} : { geometry: shapes[kind] }),
-        fills: [
-          {
-            kind: "solid",
-            color: { var: selected ? "accent1" : fills[tone] },
-            ...(tone === "light" ? { opacity: light } : tone === "soft" ? { opacity: soft } : {}),
-          },
-        ],
+        fills: hollow
+          ? []
+          : [
+              {
+                kind: "solid",
+                color: { var: selected ? "accent1" : fills[tone] },
+                ...(tone === "light" ? { opacity: light } : tone === "soft" ? { opacity: soft } : {}),
+              },
+            ],
         strokes: ringed === undefined ? [] : [{ kind: "solid", color: { var: ringed.color } }],
         stroke: { weight: ringed?.weight ?? weight, align: "inside", dash: dashed ? "dash" : "solid" },
       },

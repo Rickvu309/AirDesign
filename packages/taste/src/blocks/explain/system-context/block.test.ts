@@ -20,6 +20,19 @@ it("introduces one library system with four directed and individually labelled r
   expect(layers.filter(({ name, hasArrowhead }) => name.startsWith("Key:") && hasArrowhead)).toHaveLength(1)
 })
 
+it("distinguishes external cards from the filled system by their outline in the drawing and key", () => {
+  const layers = layersOf("system-context", theme, wide)
+  const find = (name: string) => layers.find((layer) => layer.name === name)!
+  const outside = find("Key: Outside the system swatch")
+  expect(outside.stroke).toBeGreaterThan(0)
+  for (const name of ["Neighbour: Librarian", "Neighbour: Email service"]) {
+    expect(find(name).stroke).toBe(outside.stroke)
+    expect(find(name).filled).toBe(outside.filled)
+  }
+  expect(find("System in scope").filled).toBe(true)
+  expect(outside.filled).toBeFalsy()
+})
+
 it("refuses a generic relationship without inventing an interaction", () => {
   expect(() =>
     block(
