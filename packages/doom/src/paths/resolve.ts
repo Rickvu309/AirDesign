@@ -134,6 +134,20 @@ function pieces(edges: readonly Edge[], cuts: number[][]): Edge[] {
   return out
 }
 
+function planar(raw: readonly Edge[]): Edge[] {
+  let edges = raw
+  for (let round = 0; round < 8; round++) {
+    const cuts = edges.map((): number[] => [])
+    const cell = cellSize(edges)
+    crossings(edges, cuts, cell)
+    snaps(edges, cuts, cell)
+    const split = pieces(edges, cuts)
+    if (split.length === edges.length) break
+    edges = split
+  }
+  return [...edges]
+}
+
 function merge(edges: readonly Edge[], owners: number): Merged[] {
   const map = new Map<number, Map<number, Merged>>()
   for (const e of edges) {
@@ -247,11 +261,7 @@ export function resolve(operands: readonly (readonly Ring[])[], inside: (w: Int3
       }
     }
   })
-  const cuts = raw.map((): number[] => [])
-  const cell = cellSize(raw)
-  crossings(raw, cuts, cell)
-  snaps(raw, cuts, cell)
-  const edges = merge(pieces(raw, cuts), operands.length)
+  const edges = merge(planar(raw), operands.length)
   const counts = windings(edges, operands.length, cellSize(edges))
   const ids = new Map<number, number>()
   const xy: number[] = []
