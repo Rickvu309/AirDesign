@@ -1,6 +1,6 @@
 import { counts } from "../../tree/index.js"
 import { figureCaps } from "./facts.js"
-import { boolean, isBoolean } from "./mesh-boolean.js"
+import { boolean, checkBooleanWork, isBoolean } from "./mesh-boolean.js"
 import { triangulate, type Vertex } from "./mesh.js"
 import { machined } from "./mesh-machine.js"
 import { isSculpt, sculpt } from "./mesh-sculpt.js"
@@ -16,7 +16,7 @@ export const meshBudget = counts({
   ny: 4,
   nz: 5,
 })
-const entries = new Map<string, Float64Array>()
+const entries = new Map<string, { mesh: Float64Array; work: number }>()
 let triangles = 0,
   bytes = 0
 
@@ -41,23 +41,20 @@ function keyOf(shape: unknown): string | undefined {
   }
 }
 
-const drawShape = (shape: unknown, emit: Parameters<typeof triangulate>[1], phase = 0): void =>
-  isBoolean(shape)
-    ? boolean(shape, emit, (part, each) => drawShape(part, each, phase))
-    : isSculpt(shape)
-      ? sculpt(shape, emit)
-      : (machined(shape, phase) ?? triangulate)(shape, emit)
-
 function full(): never {
   return fail("parts", "a studio scene holds 120,000 triangles. Reduce resolution, segments or repeat count")
 }
 
-export function trianglesOf(shape: unknown, room: number, phase = 0): Float64Array {
+export function trianglesOf(shape: unknown, room: number, phase = 0, budget = { used: 0 }): Float64Array {
   const json = keyOf(shape)
   const key = json === undefined || !phase ? json : `${String(phase)}:${json}`
   const found = key === undefined ? undefined : entries.get(key)
   const limit = room * meshBudget.triangle
-  if (found) return found.length <= limit ? found : full()
+  if (found) {
+    budget.used += found.work
+    checkBooleanWork(budget.used)
+    return found.mesh.length <= limit ? found.mesh : full()
+  }
   let record = new Float64Array(Math.min(meshBudget.first, room) * meshBudget.triangle)
   let used = 0
   const write = ({ p, n }: Vertex) => {
@@ -68,21 +65,24 @@ export function trianglesOf(shape: unknown, room: number, phase = 0): Float64Arr
     record[used++] = n[1]
     record[used++] = n[2]
   }
-  drawShape(
-    shape,
-    (a, b, c) => {
-      if (used === limit) full()
-      if (used === record.length) {
-        const grown = new Float64Array(Math.min(limit, used * 2))
-        grown.set(record)
-        record = grown
-      }
-      write(a)
-      write(b)
-      write(c)
-    },
-    phase,
-  )
+  const emit: Parameters<typeof triangulate>[1] = (a, b, c) => {
+    if (used === limit) full()
+    if (used === record.length) {
+      const grown = new Float64Array(Math.min(limit, used * 2))
+      grown.set(record)
+      record = grown
+    }
+    write(a)
+    write(b)
+    write(c)
+  }
+  const draw = (part: unknown, each: typeof emit) =>
+    isSculpt(part) ? sculpt(part, each) : (machined(part, phase) ?? triangulate)(part, each)
+  let work = 0
+  if (isBoolean(shape)) {
+    work = boolean(shape, emit, draw, budget.used)
+    budget.used += work
+  } else draw(shape, emit)
   const result = used === record.length ? record : record.slice(0, used)
   if (key !== undefined) {
     const count = used / meshBudget.triangle
@@ -95,7 +95,7 @@ export function trianglesOf(shape: unknown, room: number, phase = 0): Float64Arr
       triangles = 0
       bytes = 0
     }
-    entries.set(key, result)
+    entries.set(key, { mesh: result, work })
     triangles += count
     bytes += key.length
   }

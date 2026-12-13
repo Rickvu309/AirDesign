@@ -185,6 +185,7 @@ function flatGroup(group: readonly Face[], emit: Emit, idOf: (p: Point) => numbe
     for (let at = 0; at < triangles.length; at += figureFacts.triple) {
       const [a, b, c] = [corners[triangles[at]!]!, corners[triangles[at + 1]!]!, corners[triangles[at + 2]!]!]
       const facing = dot3(cross(sub(b.p, a.p), sub(c.p, a.p)), n)
+      if (Math.abs(facing) <= flatFacts.area * flatFacts.area) return false
       total += Math.abs(facing) / 2
       placed.push(facing < 0 ? [a, c, b] : [a, b, c])
     }
