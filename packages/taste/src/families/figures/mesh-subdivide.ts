@@ -3,20 +3,22 @@ import type { Point } from "./camera.js"
 import { figureFacts } from "./facts.js"
 import { type Emit, dot3, length, meshFacts, radiansPer, refuse, sub } from "./mesh-math.js"
 
-export const smoothFacts = counts({
+const smoothFacts = counts({
   mostLevels: 4,
   mostTriangles: 120_000,
   mostTurn: 180,
   quad: 4,
   split: 4,
   sharpEnds: 2,
-  edgeShare: 8,
-  rimShare: 6,
+  edgeParts: 8,
+  rimParts: 6,
   loopEdge: 3,
-  loopRim: 4,
   valenceThree: 3,
-  threeWeight: 16,
+  threeBeta: 0.1875,
+  ringBeta: 0.375,
 })
+
+const xyz = figureFacts.triple
 
 type Mesh = { at: Float64Array; faces: number[][]; sharp: Set<number> }
 
@@ -100,46 +102,46 @@ function trianglesAfter(faces: readonly (readonly number[])[], levels: number) {
   return 2 * faces.reduce((sum, face) => sum + face.length, 0) * smoothFacts.split ** (levels - 1)
 }
 
-const point = (at: Float64Array, index: number): Point => [at[3 * index]!, at[3 * index + 1]!, at[3 * index + 2]!]
+const point = (at: Float64Array, index: number): Point => [at[xyz * index]!, at[xyz * index + 1]!, at[xyz * index + 2]!]
 
 function catmullClark({ at, faces, sharp }: Mesh): Mesh {
-  const count = at.length / 3
+  const count = at.length / xyz
   const edges = edgesOf(count, faces)
   const edgeCount = edges.ends.length / 2
-  const next = new Float64Array(3 * (count + edgeCount + faces.length))
+  const next = new Float64Array(xyz * (count + edgeCount + faces.length))
   const facePoint = (f: number) => count + edgeCount + f
   faces.forEach((face, f) => {
     for (const v of face)
-      for (let axis = 0; axis < 3; axis++) next[3 * facePoint(f) + axis]! += at[3 * v + axis]! / face.length
+      for (let axis = 0; axis < xyz; axis++) next[xyz * facePoint(f) + axis]! += at[xyz * v + axis]! / face.length
   })
   const hard = (edge: number) =>
     edges.faces[edge]!.length < 2 || sharp.has(edgeKey(edges.ends[2 * edge]!, edges.ends[2 * edge + 1]!, count))
   const valence = new Float64Array(count)
   const creased = new Float64Array(count)
-  const rims = new Float64Array(3 * count)
-  const mids = new Float64Array(3 * count)
-  const around = new Float64Array(3 * count)
+  const rims = new Float64Array(xyz * count)
+  const mids = new Float64Array(xyz * count)
+  const around = new Float64Array(xyz * count)
   const faceCount = new Float64Array(count)
   for (let edge = 0; edge < edgeCount; edge++) {
     const a = edges.ends[2 * edge]!
     const b = edges.ends[2 * edge + 1]!
     const owners = edges.faces[edge]!
     const sharpEdge = hard(edge)
-    const target = 3 * (count + edge)
-    for (let axis = 0; axis < 3; axis++) {
-      const half = (at[3 * a + axis]! + at[3 * b + axis]!) / 2
+    const target = xyz * (count + edge)
+    for (let axis = 0; axis < xyz; axis++) {
+      const half = (at[xyz * a + axis]! + at[xyz * b + axis]!) / 2
       next[target + axis] = sharpEdge
         ? half
-        : (at[3 * a + axis]! +
-            at[3 * b + axis]! +
-            next[3 * facePoint(owners[0]!) + axis]! +
-            next[3 * facePoint(owners[1]!) + axis]!) /
+        : (at[xyz * a + axis]! +
+            at[xyz * b + axis]! +
+            next[xyz * facePoint(owners[0]!) + axis]! +
+            next[xyz * facePoint(owners[1]!) + axis]!) /
           smoothFacts.quad
-      mids[3 * a + axis]! += half
-      mids[3 * b + axis]! += half
+      mids[xyz * a + axis]! += half
+      mids[xyz * b + axis]! += half
       if (sharpEdge) {
-        rims[3 * a + axis]! += at[3 * b + axis]!
-        rims[3 * b + axis]! += at[3 * a + axis]!
+        rims[xyz * a + axis]! += at[xyz * b + axis]!
+        rims[xyz * b + axis]! += at[xyz * a + axis]!
       }
     }
     valence[a]!++
@@ -152,19 +154,19 @@ function catmullClark({ at, faces, sharp }: Mesh): Mesh {
   faces.forEach((face, f) => {
     for (const v of face) {
       faceCount[v]!++
-      for (let axis = 0; axis < 3; axis++) around[3 * v + axis]! += next[3 * facePoint(f) + axis]!
+      for (let axis = 0; axis < xyz; axis++) around[xyz * v + axis]! += next[xyz * facePoint(f) + axis]!
     }
   })
   for (let v = 0; v < count; v++) {
     const n = valence[v]!
-    for (let axis = 0; axis < 3; axis++) {
-      const here = at[3 * v + axis]!
-      next[3 * v + axis] =
+    for (let axis = 0; axis < xyz; axis++) {
+      const here = at[xyz * v + axis]!
+      next[xyz * v + axis] =
         creased[v]! > smoothFacts.sharpEnds || !n
           ? here
           : creased[v] === smoothFacts.sharpEnds
-            ? (smoothFacts.rimShare * here + rims[3 * v + axis]!) / smoothFacts.edgeShare
-            : (around[3 * v + axis]! / faceCount[v]! + (2 * mids[3 * v + axis]!) / n + (n - 3) * here) / n
+            ? (smoothFacts.rimParts * here + rims[xyz * v + axis]!) / smoothFacts.edgeParts
+            : (around[xyz * v + axis]! / faceCount[v]! + (2 * mids[xyz * v + axis]!) / n + (n - xyz) * here) / n
     }
   }
   const edgeAt = (a: number, b: number) => count + edges.index.get(edgeKey(a, b, count))!
@@ -176,7 +178,7 @@ function catmullClark({ at, faces, sharp }: Mesh): Mesh {
       made.push([v, edgeAt(v, after), facePoint(f), edgeAt(before, v)])
     })
   })
-  return { at: next, faces: made, sharp: splitSharp(edges, sharp, count, next.length / 3) }
+  return { at: next, faces: made, sharp: splitSharp(edges, sharp, count, next.length / xyz) }
 }
 
 function splitSharp(edges: Edges, sharp: Set<number>, count: number, total: number) {
@@ -192,34 +194,35 @@ function splitSharp(edges: Edges, sharp: Set<number>, count: number, total: numb
 }
 
 function loop({ at, faces, sharp }: Mesh): Mesh {
-  const count = at.length / 3
+  const count = at.length / xyz
   const edges = edgesOf(count, faces)
   const edgeCount = edges.ends.length / 2
-  const next = new Float64Array(3 * (count + edgeCount))
+  const next = new Float64Array(xyz * (count + edgeCount))
   const hard = (edge: number) =>
     edges.faces[edge]!.length < 2 || sharp.has(edgeKey(edges.ends[2 * edge]!, edges.ends[2 * edge + 1]!, count))
   const opposite = (f: number, a: number, b: number) => faces[f]!.find((v) => v !== a && v !== b)!
   const valence = new Float64Array(count)
   const creased = new Float64Array(count)
-  const ring = new Float64Array(3 * count)
-  const rims = new Float64Array(3 * count)
+  const ring = new Float64Array(xyz * count)
+  const rims = new Float64Array(xyz * count)
   for (let edge = 0; edge < edgeCount; edge++) {
     const a = edges.ends[2 * edge]!
     const b = edges.ends[2 * edge + 1]!
     const owners = edges.faces[edge]!
     const sharpEdge = hard(edge)
     const far = sharpEdge ? [] : owners.map((f) => opposite(f, a, b))
-    for (let axis = 0; axis < 3; axis++) {
-      const pa = at[3 * a + axis]!
-      const pb = at[3 * b + axis]!
-      next[3 * (count + edge) + axis] = sharpEdge
+    for (let axis = 0; axis < xyz; axis++) {
+      const pa = at[xyz * a + axis]!
+      const pb = at[xyz * b + axis]!
+      next[xyz * (count + edge) + axis] = sharpEdge
         ? (pa + pb) / 2
-        : (smoothFacts.loopEdge * (pa + pb) + at[3 * far[0]! + axis]! + at[3 * far[1]! + axis]!) / smoothFacts.edgeShare
-      ring[3 * a + axis]! += pb
-      ring[3 * b + axis]! += pa
+        : (smoothFacts.loopEdge * (pa + pb) + at[xyz * far[0]! + axis]! + at[xyz * far[1]! + axis]!) /
+          smoothFacts.edgeParts
+      ring[xyz * a + axis]! += pb
+      ring[xyz * b + axis]! += pa
       if (sharpEdge) {
-        rims[3 * a + axis]! += pb
-        rims[3 * b + axis]! += pa
+        rims[xyz * a + axis]! += pb
+        rims[xyz * b + axis]! += pa
       }
     }
     valence[a]!++
@@ -231,18 +234,15 @@ function loop({ at, faces, sharp }: Mesh): Mesh {
   }
   for (let v = 0; v < count; v++) {
     const n = valence[v]!
-    const beta =
-      n === smoothFacts.valenceThree
-        ? smoothFacts.loopEdge / smoothFacts.threeWeight
-        : smoothFacts.loopEdge / (smoothFacts.edgeShare * n)
-    for (let axis = 0; axis < 3; axis++) {
-      const here = at[3 * v + axis]!
-      next[3 * v + axis] =
+    const beta = n === smoothFacts.valenceThree ? smoothFacts.threeBeta : smoothFacts.ringBeta / n
+    for (let axis = 0; axis < xyz; axis++) {
+      const here = at[xyz * v + axis]!
+      next[xyz * v + axis] =
         creased[v]! > smoothFacts.sharpEnds || !n
           ? here
           : creased[v] === smoothFacts.sharpEnds
-            ? (smoothFacts.rimShare * here + rims[3 * v + axis]!) / smoothFacts.edgeShare
-            : here * (1 - n * beta) + beta * ring[3 * v + axis]!
+            ? (smoothFacts.rimParts * here + rims[xyz * v + axis]!) / smoothFacts.edgeParts
+            : here * (1 - n * beta) + beta * ring[xyz * v + axis]!
     }
   }
   const edgeAt = (a: number, b: number) => count + edges.index.get(edgeKey(a, b, count))!
@@ -253,7 +253,7 @@ function loop({ at, faces, sharp }: Mesh): Mesh {
     const ca = edgeAt(c, a)
     made.push([a, ab, ca], [b, bc, ab], [c, ca, bc], [ab, bc, ca])
   }
-  return { at: next, faces: made, sharp: splitSharp(edges, sharp, count, next.length / 3) }
+  return { at: next, faces: made, sharp: splitSharp(edges, sharp, count, next.length / xyz) }
 }
 
 function find(parent: Int32Array, at: number): number {
@@ -268,28 +268,28 @@ function find(parent: Int32Array, at: number): number {
 }
 
 function shade({ at, faces, sharp }: Mesh, turn: number, emit: Emit) {
-  const count = at.length / 3
+  const count = at.length / xyz
   const tris: number[] = []
   for (const face of faces)
     for (let slot = 1; slot + 1 < face.length; slot++) tris.push(face[0]!, face[slot]!, face[slot + 1]!)
-  const total = tris.length / 3
+  const total = tris.length / xyz
   const normals = new Float64Array(tris.length)
   for (let t = 0; t < total; t++) {
-    const [a, b, c] = [point(at, tris[3 * t]!), point(at, tris[3 * t + 1]!), point(at, tris[3 * t + 2]!)]
+    const [a, b, c] = [point(at, tris[xyz * t]!), point(at, tris[xyz * t + 1]!), point(at, tris[xyz * t + 2]!)]
     const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]]
     const v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]]
-    normals[3 * t] = u[1]! * v[2]! - u[2]! * v[1]!
-    normals[3 * t + 1] = u[2]! * v[0]! - u[0]! * v[2]!
-    normals[3 * t + 2] = u[0]! * v[1]! - u[1]! * v[0]!
+    normals[xyz * t] = u[1]! * v[2]! - u[2]! * v[1]!
+    normals[xyz * t + 1] = u[2]! * v[0]! - u[0]! * v[2]!
+    normals[xyz * t + 2] = u[0]! * v[1]! - u[1]! * v[0]!
   }
-  const size = (t: number) => Math.hypot(normals[3 * t]!, normals[3 * t + 1]!, normals[3 * t + 2]!) || 1
+  const size = (t: number) => Math.hypot(normals[xyz * t]!, normals[xyz * t + 1]!, normals[xyz * t + 2]!) || 1
   const least = Math.cos(turn * radiansPer) - figureFacts.slack
   const parent = Int32Array.from({ length: tris.length }, (_, at) => at)
   const seen = new Map<number, number>()
   for (let t = 0; t < total; t++)
-    for (let slot = 0; slot < 3; slot++) {
-      const a = tris[3 * t + slot]!
-      const b = tris[3 * t + ((slot + 1) % 3)]!
+    for (let slot = 0; slot < xyz; slot++) {
+      const a = tris[xyz * t + slot]!
+      const b = tris[xyz * t + ((slot + 1) % xyz)]!
       const id = edgeKey(a, b, count)
       const other = seen.get(id)
       if (other === undefined) {
@@ -298,36 +298,36 @@ function shade({ at, faces, sharp }: Mesh, turn: number, emit: Emit) {
       }
       if (sharp.has(id)) continue
       const facing =
-        (normals[3 * t]! * normals[3 * other]! +
-          normals[3 * t + 1]! * normals[3 * other + 1]! +
-          normals[3 * t + 2]! * normals[3 * other + 2]!) /
+        (normals[xyz * t]! * normals[xyz * other]! +
+          normals[xyz * t + 1]! * normals[xyz * other + 1]! +
+          normals[xyz * t + 2]! * normals[xyz * other + 2]!) /
         (size(t) * size(other))
       if (facing < least) continue
       for (const v of [a, b]) {
-        const mine = 3 * t + tris.slice(3 * t, 3 * t + 3).indexOf(v)
-        const theirs = 3 * other + tris.slice(3 * other, 3 * other + 3).indexOf(v)
+        const mine = xyz * t + tris.slice(xyz * t, xyz * t + xyz).indexOf(v)
+        const theirs = xyz * other + tris.slice(xyz * other, xyz * other + xyz).indexOf(v)
         parent[find(parent, mine)] = find(parent, theirs)
       }
     }
-  const sums = new Float64Array(3 * tris.length)
+  const sums = new Float64Array(xyz * tris.length)
   for (let corner = 0; corner < tris.length; corner++) {
     const root = find(parent, corner)
-    const t = Math.floor(corner / 3)
-    const slot = corner - 3 * t
+    const t = Math.floor(corner / xyz)
+    const slot = corner - xyz * t
     const here = point(at, tris[corner]!)
-    const one = sub(point(at, tris[3 * t + ((slot + 1) % 3)]!), here)
-    const two = sub(point(at, tris[3 * t + ((slot + 2) % 3)]!), here)
+    const one = sub(point(at, tris[xyz * t + ((slot + 1) % xyz)]!), here)
+    const two = sub(point(at, tris[xyz * t + ((slot + 2) % xyz)]!), here)
     const spread = Math.acos(Math.max(-1, Math.min(1, dot3(one, two) / (length(one) * length(two) || 1))))
     const weight = spread / size(t)
-    for (let axis = 0; axis < 3; axis++) sums[3 * root + axis]! += normals[3 * t + axis]! * weight
+    for (let axis = 0; axis < xyz; axis++) sums[xyz * root + axis]! += normals[xyz * t + axis]! * weight
   }
   const vertex = (corner: number) => {
     const root = find(parent, corner)
-    const n: Point = [sums[3 * root]!, sums[3 * root + 1]!, sums[3 * root + 2]!]
+    const n: Point = [sums[xyz * root]!, sums[xyz * root + 1]!, sums[xyz * root + 2]!]
     const reach = Math.hypot(...n) || 1
     return { p: point(at, tris[corner]!), n: [n[0] / reach, n[1] / reach, n[2] / reach] as Point }
   }
-  for (let t = 0; t < total; t++) emit(vertex(3 * t), vertex(3 * t + 1), vertex(3 * t + 2))
+  for (let t = 0; t < total; t++) emit(vertex(xyz * t), vertex(xyz * t + 1), vertex(xyz * t + 2))
 }
 
 export function smoothMesh(
