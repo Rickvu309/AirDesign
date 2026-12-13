@@ -15,7 +15,10 @@ export function protocolKey(links: readonly ZoneLink[], bold = false) {
 }
 
 export function litPath<L extends ZoneLink>(path: readonly string[], links: readonly L[]) {
-  const named = path.map((name) => name.trim())
+  const ends = new Set(links.flatMap(({ from, to }) => [from.trim(), to.trim()]))
+  const first = links[0]
+  const absent = path.length > 0 && !path.some((name) => ends.has(name.trim()))
+  const named = absent && first !== undefined ? [first.from.trim(), first.to.trim()] : path.map((name) => name.trim())
   const onPath = ({ from, to }: ZoneLink) =>
     named.some((name, at) => at > 0 && name === to.trim() && named[at - 1] === from.trim())
   const lit = new Set(links.filter(onPath).flatMap(({ from, to }) => [from.trim(), to.trim()]))
