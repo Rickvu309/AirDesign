@@ -255,7 +255,20 @@ function taller(input: RowsInput, laid: Rows, kit: Kit): Rows {
   }
 }
 
-export function rowsLayout(input: RowsInput, kit: Kit): Rows {
+export function rowsLayout(input: RowsInput, given: Kit): Rows {
+  const row = input.above === true
+  const kit: Kit = row
+    ? Object.assign(Object.create(given) as Kit, {
+        number: (reference: `{${string}}`) =>
+          given.number(
+            reference === "{sizing.rows.text.w}"
+              ? "{sizing.rows.row.text.w}"
+              : reference === "{sizing.rows.short}"
+                ? "{sizing.rows.row.short}"
+                : reference,
+          ),
+      })
+    : given
   try {
     return fitted(input, kit)
   } catch (error) {
@@ -326,7 +339,9 @@ function rowsOnce(
       })
     : []
   const people = outsiders.filter((part) => !sinks.includes(part))
-  const peopleHeight = Math.max(0, ...people.map((part) => cardHeight(part, width, kit)))
+  const ownWidth = (part: ZonePart) =>
+    above ? Math.min(width, cardWidthOf([part], kit) + kit.number("{space.100}")) : width
+  const peopleHeight = Math.max(0, ...people.map((part) => cardHeight(part, ownWidth(part), kit)))
   const peopleBand = people.length === 0 ? 0 : peopleHeight + gap.people
   const space = (count: number) => count * inner + Math.max(0, count - 1) * gap.column
   const outsideRow = (count: number) => count * width + Math.max(0, count - 1) * gap.column
@@ -542,7 +557,7 @@ function rowsOnce(
       const x =
         target === undefined ? spaced[index]! : pair ? target + (twin === 0 ? -1 : 1) * (tileSide + apart) : target
       const crowded = target !== undefined && people.some((_, at) => at > index && personTargets[at] === target)
-      const own = above ? Math.min(width, cardWidthOf([part], kit) + kit.number("{space.100}")) : width
+      const own = ownWidth(part)
       const flip = tileSide > 0 && target !== undefined && (crowded || x + own > reach)
       return { part, flip, w: own, x: flip ? x + tileSide - own : x }
     })
@@ -565,12 +580,12 @@ function rowsOnce(
   const zonesBottom = bottom
   if (sinks.length > 0) {
     const y = zonesBottom + gap.people
-    const h = Math.max(...sinks.map((part) => cardHeight(part, width, kit)))
+    const h = Math.max(...sinks.map((part) => cardHeight(part, ownWidth(part), kit)))
     let next = 0
     const placed = sinks
       .map((part) => {
         const target = cardBoxes.get(partnersOf(part)[0]!)!
-        const own = Math.min(width, cardWidthOf([part], kit) + kit.number("{space.100}"))
+        const own = ownWidth(part)
         const flip = tileSide > 0 && target.x + own > reach
         return { part, own, flip, x: flip ? target.x + tileSide - own : target.x }
       })

@@ -12,7 +12,7 @@ visible_to: []
 public:
   runtime: [index.ts]
   testing: [testing.ts]
-max_public_names: 34
+max_public_names: 35
 max_lines: 1520
 layout: ["*.ts"]
 door:
@@ -24,6 +24,7 @@ door:
     rows-poster.ts: [RowsForm, RowsSize, fitPoster, rowsFormOf, rowsSize]
     rows-view.ts:
       [
+        chainOf,
         fittingKey,
         keyLines,
         keySeparator,

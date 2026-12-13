@@ -44,6 +44,31 @@ export function kindAndTechnology(
   return [shown ? sentence(type.trim()) : "", technology.trim()].filter(Boolean).join(", ")
 }
 
+export function chainOf<P extends { readonly name: string }>(
+  parts: readonly P[],
+  links: readonly { readonly from: string; readonly to: string }[],
+): readonly P[] | undefined {
+  const named = new Map(parts.map((part) => [part.name.trim(), part]))
+  const edges = links.filter(({ from, to }) => named.has(from.trim()) && named.has(to.trim()))
+  if (parts.length < 2 || edges.length !== parts.length - 1) return undefined
+  const next = new Map<string, string[]>()
+  for (const { from, to } of edges) {
+    next.set(from.trim(), [...(next.get(from.trim()) ?? []), to.trim()])
+    next.set(to.trim(), [...(next.get(to.trim()) ?? []), from.trim()])
+  }
+  if ([...named.keys()].some((name) => (next.get(name)?.length ?? 0) > 2 || !next.has(name))) return undefined
+  const ends = [...named.keys()].filter((name) => next.get(name)!.length === 1)
+  const start = ends.find((name) => edges.some(({ from }) => from.trim() === name)) ?? ends[0]
+  if (start === undefined) return undefined
+  const order = [start]
+  while (order.length < parts.length) {
+    const step = next.get(order.at(-1)!)!.find((name) => !order.includes(name))
+    if (step === undefined) return undefined
+    order.push(step)
+  }
+  return order.map((name) => named.get(name)!)
+}
+
 export const keyLines = (marks: string, protocols: string) => [marks, protocols].filter(Boolean).join("\n")
 
 export const wholeEntries = (entries: readonly string[]) =>
