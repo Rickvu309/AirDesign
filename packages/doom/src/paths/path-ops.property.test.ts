@@ -1,4 +1,4 @@
-import { pathArea } from "./testing/path-area.js"
+import { areaIdentities, pathArea } from "./testing/path-area.js"
 import fc from "fast-check"
 import { expect, it } from "vitest"
 import { pathSegments } from "../layout/index.js"
@@ -30,8 +30,6 @@ function distance(p: Point, a: Point, b: Point) {
 const clear = (p: Point, rings: readonly (readonly Point[])[], margin: number) =>
   rings.every((ring) => ring.every((a, i) => distance(p, a, ring[(i + 1) % ring.length]!) > margin))
 
-const near = (a: number, b: number) => expect(Math.abs(a - b)).toBeLessThan(0.02)
-
 const expected: Record<PathOperation, (a: boolean, b: boolean) => boolean> = {
   union: (a, b) => a || b,
   intersect: (a, b) => a && b,
@@ -61,17 +59,11 @@ for (const integer of [true, false])
     )
   })
 
-it("keeps the area identities: union plus intersection is the sum, and the parts add up", () => {
+it("keeps the area identities within the drawing tolerance along every outline", () => {
   fc.assert(
     fc.property(shape(true), shape(true), (a, b) => {
-      const [da, db] = [written(a), written(b)]
-      const [areaA, areaB] = [pathArea(da), pathArea(db)]
-      const union = pathArea(combinePaths("union", [da, db]))
-      const both = pathArea(combinePaths("intersect", [da, db]))
-      near(union + both, areaA + areaB)
-      near(pathArea(combinePaths("subtract", [da, db])) + both, areaA)
-      near(pathArea(combinePaths("exclude", [da, db])), union - both)
-      near(pathArea(clipPath(da, db)) + pathArea(clipPath(da, db, { keep: "outside" })), areaA)
+      for (const { gap, allowed } of areaIdentities(written(a), written(b), 1e-3))
+        expect(Math.abs(gap)).toBeLessThanOrEqual(allowed)
     }),
     { numRuns: 100 },
   )

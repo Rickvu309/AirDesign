@@ -1,7 +1,7 @@
-import { pathArea } from "./testing/path-area.js"
+import { areaIdentities, pathArea } from "./testing/path-area.js"
 import { describe, expect, it } from "vitest"
 import { pathSegments } from "../layout/index.js"
-import { subpathsOf } from "./flatten.js"
+import { subpathsOf, windingAt } from "./flatten.js"
 import { clipPath, combinePaths, offsetPath, pathIslands, simplifyPath } from "./path-ops.js"
 
 const square = (x: number, y: number, s: number) => `M${x} ${y}H${x + s}V${y + s}H${x}Z`
@@ -42,6 +42,26 @@ describe("combinePaths", () => {
     expect(pathArea(combinePaths("intersect", [star, square(45, 40, 10)]))).toBeCloseTo(100)
     expect(pathIslands(combinePaths("union", [star]))).toHaveLength(1)
   })
+
+  it("keeps every piece where many edges meet near one corner", () => {
+    const pairs = [
+      ["M8 4L0 8L0 0L0 0Z", "M12 5L0 2L4 10L8 4L0 5L0 0Z"],
+      ["M3 8L1 8L1 7ZM6 4L1 7L7 0L0 0L0 0L0 0Z", "M0 9L3 3L0 0L0 0L3 4ZM12 0L0 0L0 0L0 0Z"],
+      ["M1 5L9 12L3 10L6 11ZM1 0L1 0L1 0Z", "M11 10L1 12L1 0L1 0L1 0ZM1 0L1 6L2 0Z"],
+      ["M8 10L2 7L0 0L0 0ZM7 11L2 6L0 0L0 0L0 0Z", "M10 5L4 8L5 0L12 0Z"],
+    ]
+    for (const [a, b] of pairs) {
+      const union = pathArea(combinePaths("union", [a!, b!]))
+      const both = pathArea(combinePaths("intersect", [a!, b!]))
+      expect(pathArea(combinePaths("exclude", [a!, b!]))).toBeCloseTo(union - both, 2)
+    }
+  })
+
+  it("loses area only within the tolerance along a long thin corner", () => {
+    const a = "M11 5L0 1L0 0Z"
+    const b = "M0 10L6 3L6 0L12 11L5 2L0 0L0 0ZM0 0L0 0L0 0Z"
+    for (const { gap, allowed } of areaIdentities(a, b, 1e-3)) expect(Math.abs(gap)).toBeLessThanOrEqual(allowed)
+  })
 })
 
 describe("offsetPath", () => {
@@ -77,6 +97,14 @@ describe("offsetPath", () => {
       return turn < -0.9 * Math.hypot(b.x - a.x, b.y - a.y) * Math.hypot(c.x - b.x, c.y - b.y)
     })
     expect(reversals).toEqual([])
+  })
+
+  it("outlines a stroke far shorter than its width as a full dot", () => {
+    const dot = (d: string, half: number) => subpathsOf(pathSegments(offsetPath(d, half)), 1e-3).map((s) => s.points)
+    expect(windingAt(dot("M0 0L0 2.2569870805622116e-7L0 0L0 5e-324", 1.1284934287603332), { x: 0, y: 0 })).not.toBe(0)
+    const tiny = "M0 0L5e-324 0L0 1e-323L5.0000002305150566e-8 1.2500556192604509e-14"
+    expect(windingAt(dot(tiny, 0.5), { x: 0, y: 2e-8 })).not.toBe(0)
+    expect(pathArea(offsetPath(tiny, 0.5))).toBeCloseTo(Math.PI / 4, 2)
   })
 })
 
