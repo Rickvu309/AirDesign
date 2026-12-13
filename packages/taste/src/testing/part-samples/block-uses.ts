@@ -22,7 +22,6 @@ export const blockUses: Readonly<Record<string, BlockUse>> = {
     },
   },
   classifier: { block: "class-diagram" },
-  "dfd-symbol": { block: "data-flow" },
   "git-commit": { block: "git-graph" },
   "git-tag": { block: "git-graph" },
   "state-notation": { block: "state-machine" },
