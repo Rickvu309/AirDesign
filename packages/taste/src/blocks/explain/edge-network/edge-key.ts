@@ -15,7 +15,7 @@ export const nextRoles = {
   origin: [],
 } satisfies Record<Role, readonly Role[]>
 
-export const roleMarks = {
+const roleMarks = {
   viewer: { part: "map-pin", props: { label: "", emphasis: "muted" } },
   pop: { part: "point", props: { shape: "circle", fill: "ring", tone: "ink" } },
   "regional-cache": { part: "point", props: { shape: "square", tone: "ink" } },
