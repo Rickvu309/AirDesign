@@ -61,7 +61,13 @@ function spline(path: readonly Point[]): readonly Point[] {
   return out
 }
 
-export function tube(path: readonly Point[], radius: number, segments: number, emit: Emit, smooth: boolean) {
+export type TubeFrames = {
+  readonly points: readonly Point[]
+  readonly tangents: readonly Point[]
+  readonly around: readonly (readonly Point[])[]
+}
+
+export function tubeFrames(path: readonly Point[], segments: number, smooth: boolean): TubeFrames {
   for (let at = 0; at < path.length; at++) {
     if (at > 0 && length(sub(path[at]!, path[at - 1]!)) < figureFacts.smallest)
       refuse(`this tube has two neighbouring points closer than ${String(figureFacts.smallest)}: remove one`)
@@ -74,15 +80,20 @@ export function tube(path: readonly Point[], radius: number, segments: number, e
   const first = tangents[0]!
   let side = unit(cross(first, Math.abs(first[2]) < figureFacts.plainLimit ? [0, 0, 1] : [1, 0, 0]))
   const turn = (2 * Math.PI) / segments
-  const rings = points.map((centre, at) => {
-    const along = tangents[at]!
+  const around = tangents.map((along) => {
     side = unit(sub(side, scale(along, dot3(along, side))))
     const up = cross(along, side)
-    return Array.from({ length: segments + 1 }, (_, step): Vertex => {
-      const n = add(scale(side, Math.cos(step * turn)), scale(up, Math.sin(step * turn)))
-      return { p: add(centre, scale(n, radius)), n }
-    })
+    return Array.from({ length: segments + 1 }, (_, step) =>
+      add(scale(side, Math.cos(step * turn)), scale(up, Math.sin(step * turn))),
+    )
   })
+  return { points, tangents, around }
+}
+
+export function tube({ points, tangents, around }: TubeFrames, radius: number, emit: Emit) {
+  const last = points.length - 1
+  const segments = around[0]!.length - 1
+  const rings = around.map((ring, at) => ring.map((n): Vertex => ({ p: add(points[at]!, scale(n, radius)), n })))
   for (let at = 0; at < last; at++)
     for (let step = 0; step < segments; step++)
       quad(emit, rings[at]![step]!, rings[at]![step + 1]!, rings[at + 1]![step + 1]!, rings[at + 1]![step]!)

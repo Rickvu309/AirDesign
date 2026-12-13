@@ -21,7 +21,8 @@ import { loft } from "./mesh-loft.js"
 import { machineKinds } from "./mesh-machine.js"
 import { cylinderBands, helix, latheBands, revolve, sphereBands, torusBands } from "./mesh-revolve.js"
 import { smoothFields, smoothMesh, wantsSmooth } from "./mesh-subdivide.js"
-import { extrude, tube } from "./mesh-sweep.js"
+import { hollowTube, thinnestWall, walledProfile } from "./mesh-hollow.js"
+import { extrude, tube, tubeFrames } from "./mesh-sweep.js"
 
 export type { Vertex } from "./mesh-math.js"
 
@@ -32,9 +33,9 @@ const fields: Readonly<Record<string, readonly string[]>> = {
   cylinder: ["radius", "height", "bore", "bevel", "segments", "sweep"],
   sphere: ["radius", "segments", "sweep"],
   torus: ["radius", "tube", "segments", "sweep"],
-  lathe: ["profile", "segments", "sweep"],
+  lathe: ["profile", "segments", "sweep", "wall"],
   helix: ["radius", "tube", "height", "turns", "segments"],
-  tube: ["points", "radius", "segments", "smooth"],
+  tube: ["points", "radius", "segments", "smooth", "wall"],
   extrude: ["outline", "height", "holes", "bevel", "chamfer"],
   loft: ["sections", "power", "segments"],
   mesh: ["vertices", "faces", "normals", ...smoothFields],
@@ -179,9 +180,11 @@ function cylinder(shape: Shape, emit: Emit) {
 }
 
 function lathe(shape: Shape, emit: Emit) {
-  const profile = pairs(list(shape, "profile", figureFacts.triple, meshFacts.mostOutline, 2))
+  const open = shape.wall !== undefined
+  const profile = pairs(list(shape, "profile", open ? 2 : figureFacts.triple, meshFacts.mostOutline, 2))
   if (profile.some(([, r]) => r < 0)) refuse("a lathe profile gives each point as [z, r] with r at least 0")
-  revolve(latheBands(profile), segmentsOf(shape, meshFacts.roundSegments), emit, sweepOf(shape))
+  const loop = open ? walledProfile(profile, measure(shape, "wall", thinnestWall)) : profile
+  revolve(latheBands(loop), segmentsOf(shape, meshFacts.roundSegments), emit, sweepOf(shape))
 }
 
 function torus(shape: Shape, emit: Emit) {
@@ -310,18 +313,20 @@ const makers: Readonly<Record<string, (shape: Shape, emit: Emit) => void>> = {
     const segments = segmentsOf(shape, meshFacts.roundSegments)
     revolve(sphereBands(measure(shape, "radius"), segments), segments, emit, sweepOf(shape))
   },
-  tube: (shape, emit) =>
-    tube(
+  tube: (shape, emit) => {
+    const frames = tubeFrames(
       points(list(shape, "points", 2, meshFacts.mostPath, figureFacts.triple)),
-      measure(shape, "radius"),
       segmentsOf(shape, meshFacts.tubeSegments),
-      emit,
       shape.smooth === undefined
         ? true
         : typeof shape.smooth === "boolean"
           ? shape.smooth
           : refuse("tube smooth is true or false"),
-    ),
+    )
+    const radius = measure(shape, "radius")
+    if (shape.wall === undefined) tube(frames, radius, emit)
+    else hollowTube(frames, radius, measure(shape, "wall"), emit)
+  },
   extrude: (shape, emit) => edged(shape, emit),
 }
 
