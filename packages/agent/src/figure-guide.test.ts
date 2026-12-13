@@ -150,6 +150,54 @@ describe("the figure guide", () => {
     }
   })
 
+  it("teaches the shipping loop before the field sample, inside half the skill cap", () => {
+    expect(Buffer.byteLength(studio)).toBeLessThanOrEqual(12_000)
+    const at = studio.indexOf("## Reach a figure worth shipping")
+    expect(at).toBeGreaterThanOrEqual(0)
+    expect(at).toBeLessThan(studio.indexOf("## Draw a detailed component"))
+    const section = studio.slice(at, studio.indexOf("## Draw a detailed component"))
+    for (const line of ["`study`", "`products`", "sweep", "`problems`", "screenshot", "before its finish"]) {
+      expect(section, line).toContain(line)
+    }
+    expect(section).not.toContain("—")
+    expect(section).not.toContain("·")
+  })
+
+  it(
+    "cuts the shell and gives the decisive part its teeth from the shipping loop",
+    { timeout: scriptLimits.ms },
+    async () => {
+      const section = studio.split("## Reach a figure worth shipping")[1]?.split("\n## ")[0] ?? ""
+      const script = /\n```\n([\s\S]*?)\n```\n/.exec(section)?.[1]
+      expect(script).toBeDefined()
+      const send = await newDeck()
+      const made = await send(`
+        const slide=insert({kind:"slide"});
+        insert({kind:"block",block:"figure",parent:slide,studio:{materials:[{name:"Steel",finish:"steel"}]},parts:[
+          {name:"Shell",material:"Steel",shape:{kind:"cylinder",radius:18,height:24,segments:48}},
+          {name:"Tooth",material:"Steel",at:[0,31.5,0],shape:{kind:"cylinder",radius:4,height:8,segments:24}}
+        ]});
+      `)
+      expect(made.ok, JSON.stringify(made.fields).slice(0, 600)).toBe(true)
+      const edited = await send(`const target = ${JSON.stringify(made.fields.result)};\n${script!}`)
+      expect(edited.ok, JSON.stringify(edited.fields).slice(0, 800)).toBe(true)
+      expect(edited.fields.result).toEqual([])
+      const saved = await send(`
+        const p=get({target:${JSON.stringify(made.fields.result)}}).origin.props;
+        const shell=p.parts.find(part=>part.name==="Shell").shape;
+        const tooth=p.parts.find(part=>part.name==="Tooth").shape;
+        [shell.sweep, tooth.kind, tooth.teeth, p.camera, p.pins]
+      `)
+      expect(saved.fields.result).toEqual([
+        220,
+        "gear",
+        16,
+        { azimuth: 24, elevation: 16 },
+        [{ on: "Tooth", label: "Meshing teeth" }],
+      ])
+    },
+  )
+
   describe("the studio bearing", () => {
     const section = studio.split("## Draw a detailed component")[1]?.split("\n## ")[0] ?? ""
     const examples = [...section.matchAll(/\n```\n([\s\S]*?)\n```\n/g)].map((match) => match[1]!)
