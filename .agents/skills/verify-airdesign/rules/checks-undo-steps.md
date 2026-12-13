@@ -36,3 +36,16 @@ This copies Figma for a deleted frame; for a frame that now sits inside the laye
 - `NeverCoversTheirs`: a turn never moves a layer the other tab moved last.
 
 Leaves out: steps that move several layers (`invert.test.ts`), steps that make or delete a frame (undo-frames), the slide and F as drop targets, property writes (undo-steps), offline undo (undo-offline), and agent runs (`invert-run.test.ts`).
+
+## picture-later
+
+Run `pnpm check:specs picture-later`.
+
+A studio figure's turn is saved at release with its picture marked waiting, and its print lands later as an edit that follows the turn.
+
+- `TurnKept`: the deck holds the pose of the person's last act. A print never writes a pose, and an undo of a turn puts the pose back even after its print landed, because the print joins the turn's undo step.
+- `PictureTrue`: a picture that does not wait shows the pose the deck holds.
+- `StepsArePersons`: a print never makes an undo step of its own.
+- `Settles`: once no print is in flight in an open editor, or after an editor opened later, no picture waits.
+
+Leaves out: the live canvas the person sees while the print draws, more than one turn per tab, prints of other figures, and an editor that opens while this tab's print draws (it draws the waiting picture too, and this tab's undo of the turn then answers that someone changed it).

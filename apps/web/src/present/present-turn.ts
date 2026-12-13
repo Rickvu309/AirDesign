@@ -1,5 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { useLayoutEffect, useRef, useState, type RefObject } from "react"
+import { warmDraws } from "@/editing/figure-draws"
 import { presentCopy } from "@/copy/present-copy"
 import {
   type FigurePose,
@@ -59,6 +60,7 @@ export function usePresentTurns(
     let open = true
     const loaded = (failure: string) => {
       if (asked !== undefined) return asked
+      warmDraws()
       setNotice(presentCopy.turnLoading)
       asked = loadFigures().then((done) => {
         if (!done) asked = undefined

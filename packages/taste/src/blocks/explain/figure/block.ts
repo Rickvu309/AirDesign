@@ -19,8 +19,11 @@ import {
   type Scene,
   type Studio,
   readStudio,
-  liveStudio,
+  drawStudio,
+  keepStudio,
+  keptStudio,
   paintStudio,
+  placeStudio,
   figureCaps,
   liveFigure,
   paintFigure,
@@ -48,7 +51,9 @@ const listed = <T extends Fields>(list: Property<readonly T[]>): Property<readon
   accepts: (value): value is readonly T[] => Array.isArray(value) && value.every(isObject),
 })
 
-function litOf(scene: Scene | Studio) {
+type Lit = Scene | Pick<Studio, "pins" | "lit" | "measures">
+
+function litOf(scene: Lit) {
   if ("lit" in scene) return scene.lit
   const seen = seenAs(scene)
   const lit = new Set(
@@ -57,7 +62,7 @@ function litOf(scene: Scene | Studio) {
   return (on: string) => lit.has(on)
 }
 
-const labelsOf = (kit: Kit, scene: Scene | Studio) => {
+const labelsOf = (kit: Kit, scene: Lit) => {
   const w = kit.number("{sizing.figure.label.w}")
   const lit = litOf(scene)
   return {
@@ -95,7 +100,12 @@ const leastOf = (
   return { w, h: Math.ceil(labels + headerOf(title.trim(), subtitle.trim(), kit, w)) }
 }
 
-const marksOf = (kit: Kit, scene: Scene | Studio) =>
+type Live = Extract<ReturnType<typeof drawStudio>, { kind: "live" }>
+
+const isLive = (drawn: unknown): drawn is Live =>
+  typeof drawn === "object" && drawn !== null && "kind" in drawn && drawn.kind === "live"
+
+const marksOf = (kit: Kit, scene: Lit) =>
   "measures" in scene && scene.measures.length
     ? {
         dimensions: {
@@ -113,7 +123,7 @@ const marksOf = (kit: Kit, scene: Scene | Studio) =>
       }
     : {}
 
-const looks = (kit: Kit, scene: Scene | Studio) => ({
+const looks = (kit: Kit, scene: Lit) => ({
   ...marksOf(kit, scene),
   labels: labelsOf(kit, scene),
   pad: kit.number("{sizing.figure.pad}"),
@@ -200,7 +210,7 @@ export const figure = defineBlock({
   fitHeight: true,
   build: ({ title, subtitle, ...scene }, kit, _form, width, height): LayoutFrame => {
     const { studio, ...technical } = scene
-    const read = Object.keys(studio).length ? readStudio(scene) : readScene(technical)
+    const read = Object.keys(studio).length ? (keptStudio(scene) ?? readStudio(scene)) : readScene(technical)
     const gap = kit.number("{space.300}")
     const w = width ?? kit.number("{layout.region.body.w}")
     const header = chartHeader({ title: title.trim(), subtitle: subtitle.trim() }, kit)
@@ -269,10 +279,20 @@ export const figure = defineBlock({
       title.trim() === "" && subtitle.trim() === "" ? [drawing] : [header, drawing],
     )
   },
-  sketch: ({ title: _title, subtitle: _subtitle, ...scene }, kit, theme, { w, h, rough }) => {
+  draw: ({ title: _title, subtitle: _subtitle, ...scene }, quality) =>
+    Object.keys(scene.studio).length ? drawStudio(readStudio(scene), quality) : undefined,
+  keep: keepStudio,
+  sketch: ({ title: _title, subtitle: _subtitle, ...scene }, kit, theme, { w, h, rough, drawn }) => {
+    if (isLive(drawn))
+      return placeStudio(drawn, {
+        w,
+        h,
+        ...looks(kit, { pins: drawn.labels, lit: (on) => drawn.lit.includes(on), measures: drawn.measures }),
+      })
     const { studio, ...technical } = scene
     const read = Object.keys(studio).length ? readStudio(scene) : readScene(technical)
-    if ("lit" in read) return liveStudio(read, { w, h, ...looks(kit, read) }, rough === true)
+    if ("lit" in read)
+      return placeStudio(drawStudio(read, rough === true ? "drag" : "view"), { w, h, ...looks(kit, read) })
     return liveFigure(
       read,
       { w, h, ...looks(kit, read) },

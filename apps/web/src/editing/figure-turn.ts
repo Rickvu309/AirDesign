@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { type Sketch, propsAt, sketchAt } from "@airdesign/taste"
 import { loadBlocks, unloadedBlocks } from "@airdesign/taste/browser"
 import { arrowOf } from "@/lib/gestures"
+import { drawingOf, liveLanes, warmDraws } from "./figure-draws"
 
 export type FigurePose = {
   readonly azimuth: number
@@ -37,6 +38,9 @@ export function poseOf(view: doom.Doom, block: doom.NodeId): FigurePose | undefi
   }
   return { azimuth: camera.azimuth, elevation: camera.elevation, ...pose }
 }
+
+export const isStudio = (origin: doom.Props["origin"]): boolean =>
+  unloadedBlocks([origin.block]).length === 0 && Object.keys(Object(propsAt(origin).studio)).length > 0
 
 export const loadFigures = (): Promise<boolean> =>
   loadBlocks([figureBlock]).then(
@@ -75,11 +79,6 @@ export function stepped(pose: FigurePose, key: string): FigurePose {
     azimuth: wrapped(pose.azimuth + turn * turnStops.step),
     elevation: tilted(pose.elevation + tilt * turnStops.tilt),
   }
-}
-
-const keptParts = ({ pose }: Saved) => {
-  const parts = typeof pose === "object" && pose !== null && "parts" in pose ? pose.parts : undefined
-  return parts === undefined ? {} : { parts }
 }
 
 export const afterPaint = (done: () => void) => requestAnimationFrame(() => requestAnimationFrame(done))
@@ -143,24 +142,18 @@ function named(view: doom.Doom, block: doom.NodeId, name: string) {
 export function liveFigure(root: ParentNode, view: doom.Doom, block: doom.NodeId): LiveFigure | undefined {
   const origin = doom.propOf(view.nodes.get(block), "origin")
   const figure = named(view, block, "Figure")
-  if (origin === undefined || figure === undefined || unloadedBlocks([origin.block]).length > 0) return undefined
+  const start = poseOf(view, block)
+  if (origin === undefined || figure === undefined || start === undefined) return undefined
   const frame = layerIn(root, figure)
-  if (frame === null) return undefined
+  const context = document.createElement("canvas").getContext("2d")
+  if (frame === null || context === null) return undefined
   const exact = (side: "left" | "top" | "width" | "height") => Number.parseFloat(frame.style[side]) || 0
   const size = { w: exact("width"), h: exact("height") }
+  if (size.w === 0) return undefined
   const deck = doom.deckOf(view)
-  const sketchOf = (pose?: FigurePose, rough = false) =>
-    sketchAt(
-      pose === undefined ? origin : { ...origin, props: { ...origin.props, ...poseProps(pose, origin.props) } },
-      deck,
-      {
-        ...size,
-        rough,
-      },
-    )
-  const first = sketchOf()
-  const context = document.createElement("canvas").getContext("2d")
-  if (first === undefined || context === null || size.w === 0) return undefined
+  const studio = isStudio(origin)
+  if (studio) warmDraws()
+  const posed = (pose: FigurePose) => ({ ...origin, props: { ...origin.props, ...poseProps(pose, origin.props) } })
   const { canvas } = context
   canvas.setAttribute("data-figure-live", block)
   Object.assign(canvas.style, {
@@ -172,23 +165,49 @@ export function liveFigure(root: ParentNode, view: doom.Doom, block: doom.NodeId
     pointerEvents: "none",
   })
   frame.after(canvas)
-  frame.style.visibility = "hidden"
-  turning.set(frame, (turning.get(frame) ?? 0) + 1)
-  const scale = (frame.getBoundingClientRect().width / size.w) * window.devicePixelRatio
-  const draw = (sketch: Sketch, rough = false) => {
+  let open = true
+  let shown = false
+  let flying = 0
+  let sent = 0
+  let painted = 0
+  let wanted: { readonly pose: FigurePose; readonly rough: boolean } | null = null
+  const show = (sketch: Sketch, rough: boolean) => {
+    const scale = (frame.getBoundingClientRect().width / size.w) * window.devicePixelRatio
     const [w, h] = [Math.round(size.w * scale), Math.round(size.h * scale)]
     if (canvas.width !== w || canvas.height !== h) [canvas.width, canvas.height] = [w, h]
     paintSketch(context, sketch, size, rough)
+    if (shown) return
+    shown = true
+    frame.style.visibility = "hidden"
+    turning.set(frame, (turning.get(frame) ?? 0) + 1)
   }
-  draw(first)
+  const ask = () => {
+    if (!open || flying >= (studio ? liveLanes : 1) || wanted === null) return
+    const { pose, rough } = wanted
+    wanted = null
+    flying += 1
+    const at = posed(pose)
+    const order = (sent += 1)
+    void (studio ? drawingOf(at, rough ? "drag" : "view") : Promise.resolve(undefined)).then((drawn) => {
+      flying -= 1
+      if (open && order > painted) {
+        painted = order
+        const sketch = sketchAt(at, deck, { ...size, rough, ...(drawn === undefined ? {} : { drawn }) })
+        if (sketch !== undefined) show(sketch, rough)
+      }
+      ask()
+    })
+  }
   return {
-    start: { ...first.camera, apart: first.apart, ...keptParts(origin.props) },
+    start,
     draw: (pose, rough = false) => {
-      const sketch = sketchOf(pose, rough)
-      if (sketch !== undefined) draw(sketch, rough)
+      wanted = { pose, rough }
+      ask()
     },
     end: () => {
+      open = false
       canvas.remove()
+      if (!shown) return
       const left = (turning.get(frame) ?? 1) - 1
       turning.set(frame, left)
       if (left === 0) frame.style.visibility = ""

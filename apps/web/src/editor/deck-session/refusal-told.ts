@@ -39,6 +39,7 @@ export function toldDeck(
   deck: DoomDeck,
   tell: (text: string) => void = tellRefusal,
   detach: DetachTell = tellDetach,
+  turnedFrom: (client: DoomDeck, turned: { readonly before: doom.Doom; readonly once: string }) => void = () => {},
 ): DoomDeck {
   const told = (refusal: doom.Refusal) => tell(refusalText(deck.view(), refusal))
   let shown: { readonly step: string | undefined } | null = null
@@ -65,6 +66,7 @@ export function toldDeck(
     if (!turned.ok && turned.reason === "changed") tell(changed)
     const [name] = turned.ok ? unlinkedBlocks(before, deck.view()) : []
     if (name !== undefined) detach.unlinked?.(name)
+    if (turned.ok) turnedFrom(wrapped, { before, once: turned.once })
     return turned
   }
   const wrapped: DoomDeck = {

@@ -104,6 +104,21 @@ const person = {
   },
   setRadius: (tab, world) =>
     pushed(tab.deck.push([{ node: named(tab.code, "card"), prop: "radius", value: 3 + world.step }])),
+  turn: (tab, world) => {
+    const result = tab.deck.push([
+      { node: named(tab.code, "title"), prop: "text", value: tab.code.deck.words(`turned ${String(world.step)}`) },
+    ])
+    if (result.ok && "once" in result) world.turned = result.once
+    return pushed(result)
+  },
+  drawn: (tab, world) =>
+    world.turned === undefined
+      ? { ok: false, why: "nothing turned" }
+      : pushed(
+          tab.deck.push([{ node: named(tab.code, "card"), prop: "name", value: `drawn ${String(world.step)}` }], {
+            follows: world.turned,
+          }),
+        ),
   undo: (tab) => tab.deck.undo(),
   redo: (tab) => tab.deck.redo(),
   undoRun: async (tab, world) => {

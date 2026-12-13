@@ -11,13 +11,13 @@
       "file": "packages/catalog/src/doom-wire.ts",
       "names": ["decode"],
       "digest": "d52943588027",
-      "blob": "47c489b901b57f8dd11fe8e8d6ab85c7bdaf40d6"
+      "blob": "1e1208604706fd9215cf59089ef9bc72139338ca"
     },
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "2c81a827cfdf",
-      "blob": "02b5a0b9f57d314cb913b1dd432e3ee3b8ae6ec3"
+      "digest": "30154df296cd",
+      "blob": "b6c87470fc86ef8842db59fa7bdfb426eae15296"
     },
     {
       "file": "packages/live/src/doom-deck-open.ts",

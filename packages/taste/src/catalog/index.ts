@@ -47,7 +47,7 @@ import { fillStops } from "./fill-stops.js"
 import { definitionOf, savedProps } from "./block-lookup.js"
 import { sentWords } from "./sent-words.js"
 import { drawnOnce } from "./drawn-once.js"
-export { propsAt, sketchAt } from "./block-sketch.js"
+export { drawingAt, keptDrawing, propsAt, sketchAt } from "./block-sketch.js"
 import { checkJoins, resolved } from "./template-joins.js"
 
 export { blockDefinitions, definitionNamed, isRetired, loadBlocks, unloadedBlocks } from "./block-names.js"

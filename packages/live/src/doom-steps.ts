@@ -64,6 +64,14 @@ export function recordStep(steps: Step[], step: Step, canJoin: boolean) {
   } else steps.push(step)
 }
 
+export function joinStep(steps: Step[], follows: string, made: Pick<Step, "writes"> & { readonly once: string }) {
+  const at = steps.findLastIndex((step) => step.onces.includes(follows))
+  const step = steps[at]
+  if (step === undefined) return false
+  steps[at] = { ...step, onces: [...step.onces, made.once], writes: [...step.writes, ...made.writes] }
+  return true
+}
+
 export function heldBySteps(steps: readonly Step[]): Set<string> {
   const held = new Set<string>()
   for (const { before, writes } of steps)

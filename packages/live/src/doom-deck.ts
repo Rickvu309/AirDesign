@@ -26,7 +26,7 @@ import { pressFromLog } from "./press-before.js"
 import { caughtUpTo, offline, reachOf } from "./doom-reach.js"
 import { watchNewer } from "./doom-newer.js"
 import { dropNotices, lostBlockEdits, setAsideBy } from "./doom-set-aside.js"
-import { forgetSteps, heldBySteps, recordStep, relaySteps, type Step, topStep } from "./doom-steps.js"
+import { forgetSteps, heldBySteps, joinStep, recordStep, relaySteps, type Step, topStep } from "./doom-steps.js"
 import { statusOf, type DeckStatus } from "./doom-status.js"
 import { keepDoom, type DoomStorage } from "./doom-storage.js"
 import { openAsk } from "./open-ask.js"
@@ -502,8 +502,13 @@ export function connected(
       now,
       own,
       fromTitle ? (made) => appliedOn(now, followedEdit(now, made)) : () => landing.after,
+      pushing?.follows,
     )
     if (!pushed.ok) return pushed
+    if (pushing?.follows !== undefined) {
+      if (!joinStep(undoSteps, pushing.follows, pushed)) joinStep(redoSteps, pushing.follows, pushed)
+      return { ok: true, once: pushed.once, saved: pushed.saved }
+    }
     const follow = named.length === 0 ? undefined : followName(named, by, pushed.once)
     const writes = follow?.ok === true ? [...pushed.writes, ...follow.writes] : pushed.writes
     const onces = follow?.ok === true ? [pushed.once, follow.once] : [pushed.once]

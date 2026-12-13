@@ -80,6 +80,7 @@ export type DoomDeck = DoomView & {
       readonly step?: string
       readonly read?: doom.Doom
       readonly seen?: doom.Doom
+      readonly follows?: string
     },
   ): Pushed
   undo(): Turned
