@@ -121,6 +121,7 @@ function labelForms(words: readonly string[], kit: Kit) {
     ...words
       .slice(1)
       .map((_, index) => [words.slice(0, index + 1).join(" "), words.slice(index + 1).join(" ")].join("\n")),
+    ...(words.length > 2 ? [words.join("\n")] : []),
   ]
   return lines.map((text) => ({ text, ...kit.labelSize(text) }))
 }
