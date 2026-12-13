@@ -8,6 +8,7 @@ import { blocks, guide, guides, needs } from "./index.js"
 import { definitions } from "./catalog/block-list.js"
 import { families } from "./families/kit/index.js"
 import { jobMap } from "./families/kit/index.js"
+import { fixedFacts } from "./tree/index.js"
 
 const filesDir = fileURLToPath(new URL("../files", import.meta.url))
 const blockCases = blocks()
@@ -108,8 +109,14 @@ describe("guides", () => {
     const markdown = guide(detail)?.markdown
     expect(markdown).toContain("Minimum box")
     expect(markdown).toContain("Default box")
-    for (const [key, { type, default: value }] of Object.entries(props))
-      expect(markdown).toContain(`- \`${key}\` (${type}). Default \`${JSON.stringify(value)}\`.`)
+    for (const [key, { type, default: value }] of Object.entries(props)) {
+      const said = JSON.stringify(value)
+      const shown =
+        Array.isArray(value) && said.length > fixedFacts.guideDefaultChars
+          ? `a sample of ${String(value.length)} items; the first is \`${JSON.stringify(value[0])}\``
+          : `\`${said}\``
+      expect(markdown).toContain(`- \`${key}\` (${type}). Default ${shown}.`)
+    }
   })
 
   it("serves each kit piece as its line from the kit guide, with the copy call that places it", () => {
