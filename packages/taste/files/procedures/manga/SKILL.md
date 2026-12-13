@@ -3,102 +3,87 @@ name: manga
 description: "Run when drawing manga or comics with editable panels, characters, effects and dialogue."
 ---
 
-# Draw a page
+# Draw a manga page
 
-Plan one action per panel. Follow the requested reading direction. In a right-to-left page start at the upper right, move left, then drop a row. Sketch the balloons first so the reader reaches the speaker before the reply. Keep a clear strip of paper between panels.
+Each element is one line of data drawn as editable ink. Work in this order.
 
-Mix a distant view to establish the setting, a gesture, an insert of the clue, a tight reaction and a wide reveal. Change the rhythm to fit the story. Give the foreground a heavier contour, fine interior lines and a few solid black shadows. Leave highlights white.
+1. **Plan** one beat per panel, 4 to 6 a page: a wide shot for the place, a close-up reaction, an insert, a wide reveal. The turn gets the largest panel.
+2. **Lay out** with `page`. A row is `{share, w:[...]}`: its height share and its panels' widths in reading order, right to left unless `rtl:false`. `slant` tilts a row's gutters for speed; `bleed:true` runs a row to the page edge. Each panel is a frame masked to its outline, with `w`, `h` and local coordinates. Call `borders` after the art, before the words.
+3. **Place** a `backdrop` behind each panel set somewhere: street, alley, classroom, bedroom, corridor, rooftop, station or skyline. Camera height 1.6 is eye level, 0.3 a heroic low view, 20 a bird's view; lens 20 is dramatic, 50 calm. `time:"night"` darkens the sky.
+4. **Cast** each person with one `look` reused in every panel. Per beat change `pose` (27 names such as sprint, armsCrossed, think, bow), `view` (`turn` 0 faces the reader, 90 shows the profile), `shot` (face, bust, waist, knees, full), `expression`, `gaze` and `marks` (blush, sweat, anger, vein, tears, gloom). Turn faces toward the next panel.
+5. **Letter** with one `balloon` per line, read in order before its reply: speech, thought, shout, whisper, radio or narration. `say` points the tail at a spot in panel fractions; aim beside the head so it never crosses hair or face. `then` joins a second balloon for the same speaker. Put a `sound-effect` at its source, clear of faces and balloons.
+6. **Detail** with `draw`. `shapes({query})` lists shapes and their parameters in marks, face, cloth, nature, elements and city; place one with `{shape:{kind,at:[x,y],size,turn,flip}}`. `shade` screens an outline with dots, hatch or speed lines; `burst` fills it with focus, burst, flash, shock, sparkle or gloom rays around a clear centre.
+7. **Check** with `screenshot` at reading size: faces clear of busy art, no word touching a balloon edge, panels read in order.
 
-Read `manga-ink` for screentones, curved hatching, tracing art and ink detail.
+Read `manga-ink` for hand-drawn ink, screentones, hatching and tracing art.
 
-## Draw with shapes
+## A page to adapt
 
-Reach for a shape before drawing coordinates. `shapes({query:"tree",category?})` lists detailed shapes and the parameters each one takes. Place one as a path: `{shape:{kind,at:[x,y],size,turn,flip,...params},fill:ink}`. `at` is its anchor, `size` its larger side, `turn` clockwise degrees, and `flip:true` mirrors it. `fill` recolours the ink and paper stays paper.
-
-## A working panel
-
-Adapt this script in `airdesign_execute`. It adds a slide. Use an existing slide id instead when adding to a page. For a new portrait deck only, start with `variables({size:{w:pageWidth,h:pageHeight}});`. Size affects the whole deck. Put each panel in its own frame. Its paths and text use local coordinates. The last path outlines the panel.
+Run this in `airdesign_execute`. It sets a portrait page size, so on an existing deck drop the `variables` line and use its size. `part` boxes are fractions of the panel.
 
 ```
-const slide = insert({ kind: "slide", fill: "background" });
-const ink = "text", paper = "background";
-const box = (x, y, w, h) => ({ x, y, w, h });
-const panel = (name, area, paths, words = []) => {
-  const parent = insert({ kind: "frame", name, parent: slide, box: area, clip: true });
-  const { w, h } = area;
-  const border = { name: "Border", d: "M1 1h" + (w-2) + "v" + (h-2) + "H1Z", stroke: ink, strokeWidth: 2 };
-  const art = draw({ parent, name: name + " ink", paths: [...paths, border] });
-  const letters = [];
-  for (const line of words) {
-    letters.push(insert({ parent, kind: "path", name: "Balloon", fill: paper, stroke: ink, strokeWidth: 2, textStyle: "caption", align: "center", alignV: "center", weight: "Bold", color: ink, lineHeight: 1.1, ...line }));
+const W = 840, H = 1188, ink = "text", paper = "background";
+variables({ size: { w: W, h: H } });
+const slide = insert({ kind: "slide", fill: paper });
+const page = (rows, { margin = 30, gap = 12, slant = 0, rtl = true } = {}) => {
+  const share = rows.reduce((t, r) => t + r.share, 0), tall = H - 2 * margin - gap * (rows.length - 1), cells = [];
+  let top = margin;
+  for (const row of rows) {
+    const side = row.bleed ? 0 : margin, wide = W - 2 * side, h = tall * row.share / share, tilt = row.slant ?? slant;
+    const w = rtl ? [...row.w].reverse() : row.w, sum = w.reduce((t, v) => t + v, 0), line = [];
+    let x = side;
+    w.forEach((v, i) => {
+      const a = x + (i ? gap / 2 : 0), b = x + wide * v / sum - (i < w.length - 1 ? gap / 2 : 0);
+      const s = i ? tilt : 0, e = i < w.length - 1 ? tilt : 0;
+      line.push([[a + s, top], [b + e, top], [b - e, top + h], [a - s, top + h]]);
+      x += wide * v / sum;
+    });
+    cells.push(...(rtl ? line.reverse() : line));
+    top += h + gap;
   }
-  return { parent, art, letters };
+  return cells.map((quad, i) => {
+    const xs = quad.map((q) => q[0]), x = Math.min(...xs), y = quad[0][1], w = Math.max(...xs) - x, h = quad[2][1] - y;
+    const frame = insert({ kind: "frame", name: "Panel " + (i + 1), parent: slide, box: { x, y, w, h }, clip: true });
+    const d = "M" + quad.map(([qx, qy]) => [(qx - x) / w, (qy - y) / h]).join("L") + "Z";
+    insert({ kind: "path", name: "Mask", parent: frame, box: { x: 0, y: 0, w, h }, d, fill: paper, mask: true });
+    return { frame, w, h, d };
+  });
 };
-const shade = (d, kind, pitch, width, endWidth = width, angle = 0) => ({
-  name: "Tone", d, tone: { kind, pitch, width, endWidth, angle }, fill: ink
-});
-const burst = (d, center, radius, count, width, kind = "focus") => ({
-  name: kind === "focus" ? "Focus lines" : kind, d, fill: ink, tone: { kind, center, radius, count, width }
-});
-const balloon = ({x,y,w,h}, [tx,ty], text, size) => {
-  const cx=x+w/2, cy=y+h/2, a=Math.atan2((ty-cy)/h,(tx-cx)/w);
-  const l=Math.min(x,tx), t=Math.min(y,ty), r=Math.max(x+w,tx), b=Math.max(y+h,ty);
-  const W=r-l, H=b-t;
-  const pt=(u,v)=>((u-l)/W)+" "+((v-t)/H);
-  const rim=k=>pt(cx+w/2*Math.cos(k),cy+h/2*Math.sin(k));
-  const d="M"+rim(a+.14)+"A"+w/2/W+" "+h/2/H+" 0 1 1 "+rim(a-.14)+"L"+pt(tx,ty)+"Z";
-  return { d, text, size, box: box(l,t,W,H), padding: {
-    l:x-l+w*.15, r:r-x-w+w*.15, t:y-t+h*.15, b:b-y-h+h*.15
-  }};
-};
-const voice = (area, text, size, style) => {
-  const { x, y, w, h } = area;
-  const n = style === "radio" ? 24 : 13;
-  const at = (i, r) => {
-    const a = i*2*Math.PI/n;
-    return (0.5+0.5*r*Math.cos(a))+" "+(0.5+0.5*r*Math.sin(a));
-  };
-  let d = "M"+at(0,0.88);
-  for (let i = 0; i < n; i++) {
-    if (style === "shout") d += "L"+at(i+0.5,1)+" "+at(i+1,0.88);
-    else d += "Q"+at(i+0.5,style === "radio" ? 0.88+0.09*(i%2 ? 1 : -1) : 1.08)+" "+at(i+1,0.88);
-  }
-  return { d:d+"Z", text, size, box:area, padding:{l:w*.17,r:w*.17,t:h*.2,b:h*.2} };
-};
-const call = voice(box(324,16,212,166),"AI ĐÓ?",28,"radio");
-const scene = panel("Signal",box(42,48,560,350),[
-  shade("M0 0H560V224Q430 89 262 85T0 112Z","dots",12,7,1,12),
-  burst("M4 4H556V346H4Z",[205,180],83,96,5),
-  { name: "Lid", points: [[124,184,0],[190,145,11],[270,169,1]], fill: ink },
-  { name: "Iris", d: "M175 151Q172 212 211 209Q238 204 231 151Q199 142 175 151Z", fill: ink },
-  { name: "Light", d: "M187 163a8 8 0 1 0 16 0a8 8 0 1 0-16 0Z", fill: paper },
-  { d: "M147 204Q194 229 246 203", stroke: ink },
-  { name: "Hatching", marks: [
-    [[140,216,0],[193,231,1.8],[238,218,0]],
-    [[160,238,0],[181,244,0.5],[205,244,0.5],[225,238,0]]
-  ], between: 5, fill: ink },
-], [call,balloon(box(20,245,126,94),[159,246],"Ơ…",28)]);
-scene;
+const borders = (panels) => panels.map((p) => insert({ kind: "path", name: "Border", parent: p.frame, box: { x: 0, y: 0, w: p.w, h: p.h }, d: p.d, stroke: ink, strokeWidth: 6 }));
+const part = (p, x, y, w, h) => ({ x: p.w * x, y: p.h * y, w: p.w * w, h: p.h * h });
+const add = (p, block, box, props) => insert({ kind: "block", block, parent: p.frame, box: part(p, ...box), ...props });
+const say = (p, box, text, style, mouth) => add(p, "balloon", box, { text, style,
+  tail: mouth ? [p.w * (mouth[0] - box[0]), p.h * (mouth[1] - box[1])] : [] });
+const all = (p) => "M0 0H" + p.w + "V" + p.h + "H0Z";
+const shade = (d, kind, pitch, width, endWidth = width, angle = 0) => ({ name: "Tone", d, fill: ink, tone: { kind, pitch, width, endWidth, angle } });
+const burst = (d, center, radius, count, width, kind = "focus") => ({ name: "Effect", d, fill: ink, tone: { kind, center, radius, count, width } });
+const mai = { build: "teen", hair: "ponytail", eyes: "round", outfit: "school", hairInk: "black" };
+const teacher = { ...mai, build: "adult", hair: "short", eyes: "sharp", outfit: "casual" };
+const panels = page([{ share: 3, w: [1] }, { share: 4, w: [3, 2], slant: 24 }, { share: 4, w: [3, 2] }]);
+const [p1, p2, p3, p4, p5] = panels;
+add(p1, "backdrop", [0, 0, 1, 1], { setting: "street", camera: { height: 1.6, lens: 24 } });
+draw({ parent: p1.frame, paths: [[0.42, 0.3], [0.88, 0.18], [0.93, 0.6]].map(([x, y], i) => ({ shape: { kind: "sakura-petal", at: [p1.w * x, p1.h * y], size: 30, turn: i * 70, seed: i }, fill: ink })) });
+add(p1, "character", [0.5, 0.15, 0.3, 0.85], { look: mai, pose: "run", view: { turn: -40 }, expression: "worried" });
+draw({ parent: p2.frame, paths: [burst(all(p2), [p2.w * 0.7, p2.h * 0.7], p2.h * 0.25, 90, 6),
+  { shape: { kind: "sweat", at: [p2.w * 0.4, p2.h * 0.75], size: 30, turn: -20 }, fill: ink }] });
+add(p2, "character", [0.45, 0.4, 0.5, 0.6], { look: mai, shot: "bust", expression: "shocked", marks: ["sweat"] });
+add(p3, "backdrop", [0, 0, 1, 1], { setting: "corridor", camera: { height: 1.2, lens: 20 } });
+draw({ parent: p3.frame, paths: [shade(all(p3), "speed", 10, 2, 0.5, 180),
+  { shape: { kind: "dust-puff-edge", at: [p3.w * 0.22, p3.h * 0.9], size: 110, direction: -1, intensity: 0.7 }, fill: ink }] });
+add(p3, "character", [0.05, 0.1, 0.9, 0.9], { look: mai, pose: "sprint", view: { turn: 70 }, shot: "knees", expression: "determined" });
+add(p4, "backdrop", [0, 0, 1, 1], { setting: "classroom", camera: { height: 1.4, lens: 28 } });
+add(p4, "character", [0.45, 0.15, 0.55, 0.85], { look: teacher, pose: "armsCrossed", view: { turn: 25 }, shot: "waist", expression: "angry" });
+add(p5, "character", [0.25, 0.42, 0.75, 0.58], { look: mai, shot: "face", expression: "embarrassed", marks: ["blush"], gaze: [-0.6, 0.3] });
+borders(panels);
+say(p1, [0.03, 0.05, 0.3, 0.34], "Thứ Hai, 7 giờ 58.", "narration");
+add(p1, "sound-effect", [0.15, 0.6, 0.3, 0.25], { text: "TẠCH TẠCH", arc: 10, grow: 1.4 });
+say(p2, [0.02, 0.02, 0.96, 0.68], "TRỄ RỒI!", "shout", [0.42, 0.72]);
+say(p4, [0.02, 0.02, 0.6, 0.64], "Mai! Lại trễ nữa à?", "speech", [0.66, 0.34]);
+add(p4, "sound-effect", [0.05, 0.72, 0.35, 0.22], { text: "RẦM!", jitter: 0.5 });
+const sorry = say(p5, [0.04, 0.02, 0.92, 0.62], "Dạ… em xin lỗi cô.", "whisper", [0.22, 0.78]);
+({ slide, panels: panels.map((p) => p.frame), sorry });
 ```
 
-## Effects and marks
+## Revise
 
-Pass a sixth argument to `burst`: burst (impact), flash (white star in black), shock (jagged rays), sparkle (stars) or gloom (hanging lines spanning twice the radius). The closed outline clips the rays. Radius keeps the centre clear and width sets the thick end. Leave quiet paper where the next balloon goes.
-
-Add `{shape:{kind:"sweat",at:[x,y],size:36,turn:10},fill:ink}` at its centre, turned clockwise in degrees. Other kinds: vein, blush, heart, note, steam, zzz, exclaim, question, tears, sparkle and spiral.
-
-## Draw a recurring character
-
-Choose one distinctive hairline, eye shape and prop, and repeat them at every angle. In the wide shot the silhouette and pose alone should identify the character. In the medium shot turn the jaw and ear together and wrap locks around the skull. Use solid hair shadows with a broken band of tapered white reflections. Group folds toward a bent joint or tension point. A gripping hand shows its thumb on the far side of the object from the fingertips.
-
-For an eye close-up draw the lid arc, let the upper lid cover the iris, then add a darker pupil, short radial strokes on the lower rim, the lashes' cast shadow and a sharp white reflection. Keep gaze and light consistent across both eyes. Set `burst` behind the face.
-
-## Balloons and lettering
-
-Each balloon carries live text. Recompute its padding with `balloon` when you resize it or move the tail. Put the tail tip halfway to the mouth. Use `voice` with "radio", "thought" or "shout" for ripples, scallops or spikes. Leave room for accents and break lines at phrases. Set sound effects on their own text layers or draw their outlines by hand. No letter may touch a balloon edge.
-
-## Finish
-
-- Repeat `panel` with a fresh box for each beat. Draw far scenery first, then silhouettes, ink, highlights and balloon outlines. Keep art inside the border. PowerPoint keeps the paths but drops frame clipping, so use PDF for a fixed page.
-- Change words with `update({target:scene.letters[0],text:"Ở ĐÂY!"})`. Keep each panel's returned ids. To revise an ink layer use its id and `scene.art.space` as in `execute`.
-- Check at phone width: essential contours stay at least one displayed pixel thick, faces and props stand clear of dense backgrounds. Inspect the page with `screenshot` before finishing.
+`update({target, props})` redraws a block in place: a new expression, pose or camera, or a translation such as `update({target: sorry, props: {text: "Sorry, ma'am."}})`; a balloon refits its words. PowerPoint drops masks, so export a finished page to PDF.
