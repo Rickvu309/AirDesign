@@ -7,7 +7,7 @@ const pick = counts({ settle: 0.35, inner: 0.8, maxAspect: 200, least: 2 })
 export const faceId = (part: number, copy: number) => copy * span + part
 export const partAt = (pixel: number) => (pixel % span) - 1
 
-export type Mask = { ids: Uint32Array; width: number; height: number }
+type Mask = { ids: Uint32Array; width: number; height: number }
 
 type Seen = {
   pixel: number
