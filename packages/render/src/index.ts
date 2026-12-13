@@ -17,3 +17,4 @@ export {
 export { IconPreview } from "./icon-art.js"
 export { loadIcon, paintedIcon, useIcons } from "./icon-nodes.js"
 export { fetchServed, fontsFor, installedFaces } from "./font-load.js"
+export { shownAsset } from "./node-fills.js"

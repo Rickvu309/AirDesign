@@ -41,7 +41,7 @@ function pictures(copy: Held): readonly string[] {
     for (const each of node === undefined ? [] : [node, ...doom.descendantsOf(copy.view, root)]) {
       const painted = each as { readonly fills?: readonly doom.Paint[]; readonly strokes?: readonly doom.Paint[] }
       for (const paint of [...(painted.fills ?? []), ...(painted.strokes ?? [])])
-        if (paint.kind === "image") found.add(paint.asset)
+        if (paint.kind === "image" && doom.embeddedPng(paint.asset) === null) found.add(paint.asset)
     }
   }
   return [...found]

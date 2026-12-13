@@ -705,6 +705,9 @@ importers:
       '@airdesign/fonts':
         specifier: workspace:*
         version: link:../fonts
+      fflate:
+        specifier: 0.8.3
+        version: 0.8.3
     devDependencies:
       oxlint:
         specifier: ^1.90.0

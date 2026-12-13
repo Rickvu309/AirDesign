@@ -1,0 +1,250 @@
+import type { Point } from "./camera.js"
+import { figureFacts } from "./facts.js"
+import {
+  type Emit,
+  type Pair,
+  type Vertex,
+  add,
+  creaseCos,
+  cross,
+  dot3,
+  length,
+  meshFacts,
+  quad,
+  refuse,
+  scale,
+  sub,
+  unit,
+} from "./mesh-math.js"
+import { cylinderBands, latheBands, revolve, sphereBands, torusBands } from "./mesh-revolve.js"
+import { extrude, tube } from "./mesh-sweep.js"
+
+export type { Vertex } from "./mesh-math.js"
+
+type Shape = Readonly<Record<string, unknown>>
+
+const fields: Readonly<Record<string, readonly string[]>> = {
+  box: ["size", "bevel"],
+  cylinder: ["radius", "height", "bore", "bevel", "segments"],
+  sphere: ["radius", "segments"],
+  torus: ["radius", "tube", "segments"],
+  lathe: ["profile", "segments"],
+  tube: ["points", "radius", "segments", "smooth"],
+  extrude: ["outline", "height"],
+  mesh: ["vertices", "faces", "normals"],
+}
+
+const isShape = (value: unknown): value is Shape => typeof value === "object" && value !== null && !Array.isArray(value)
+
+function measure(shape: Shape, key: string, least: number = figureFacts.smallest): number {
+  const value = shape[key]
+  if (typeof value !== "number" || !Number.isFinite(value) || value < least || value > figureFacts.reach)
+    refuse(`a ${String(shape.kind)} needs ${key} as a number from ${String(least)} to ${String(figureFacts.reach)}`)
+  return value
+}
+
+const optional = (shape: Shape, key: string) => (shape[key] === undefined ? 0 : measure(shape, key, 0))
+
+function segmentsOf(shape: Shape, fallback: number): number {
+  const value = shape.segments
+  if (value === undefined) return fallback
+  if (
+    typeof value !== "number" ||
+    !Number.isInteger(value) ||
+    value < meshFacts.fewestSegments ||
+    value > meshFacts.mostSegments
+  )
+    refuse(
+      `a ${String(shape.kind)} needs segments as a whole number from ${String(meshFacts.fewestSegments)} to ${String(meshFacts.mostSegments)}`,
+    )
+  return value
+}
+
+function coordinate(value: unknown): number {
+  if (typeof value !== "number" || !Number.isFinite(value) || Math.abs(value) > figureFacts.reach)
+    refuse(`give each coordinate as a number from -${String(figureFacts.reach)} to ${String(figureFacts.reach)}`)
+  return value
+}
+
+function list(shape: Shape, key: string, fewest: number, most: number, width: number): readonly (readonly number[])[] {
+  const value = shape[key]
+  if (!Array.isArray(value) || value.length < fewest || value.length > most)
+    refuse(`a ${String(shape.kind)} needs ${key} as a list of ${String(fewest)} to ${String(most)} entries`)
+  return value.map((entry: unknown) => {
+    if (!Array.isArray(entry) || entry.length !== width)
+      refuse(`give each entry of a ${String(shape.kind)}'s ${key} as ${String(width)} numbers`)
+    return entry.map(coordinate)
+  })
+}
+
+const pairs = (rows: readonly (readonly number[])[]) => rows.map((row): Pair => [row[0]!, row[1]!])
+const points = (rows: readonly (readonly number[])[]) => rows.map((row): Point => [row[0]!, row[1]!, row[2]!])
+
+function box(shape: Shape, emit: Emit) {
+  const size = shape.size
+  if (
+    !Array.isArray(size) ||
+    size.length !== figureFacts.triple ||
+    !size.every(
+      (side: unknown) => typeof side === "number" && side >= figureFacts.smallest && side <= figureFacts.reach,
+    )
+  )
+    refuse(
+      `a box needs size as [width, depth, height], each from ${String(figureFacts.smallest)} to ${String(figureFacts.reach)}`,
+    )
+  const halves = (size as readonly number[]).map((side) => side / 2)
+  const bevel = optional(shape, "bevel")
+  if (bevel > Math.min(...halves)) refuse("a box's bevel can be at most half its smallest side")
+  const inner = halves.map((half) => half - bevel)
+  const steps = bevel > 0 ? meshFacts.bevelSteps / 2 : 0
+  const slopes = Array.from({ length: steps }, (_, at) => Math.tan(((steps - at) * Math.PI) / 4 / steps))
+  const across = (edge: number): readonly Pair[] => [
+    ...slopes.map((t): Pair => [-edge, -t]),
+    ...(edge > 0
+      ? ([
+          [-edge, 0],
+          [edge, 0],
+        ] as const)
+      : ([[0, 0]] as const)),
+    ...[...slopes].reverse().map((t): Pair => [edge, t]),
+  ]
+  for (let axis = 0; axis < figureFacts.triple; axis++) {
+    const u = (axis + 1) % figureFacts.triple
+    const v = (axis + 2) % figureFacts.triple
+    const us = across(inner[u]!)
+    const vs = across(inner[v]!)
+    for (const sign of [-1, 1]) {
+      const at = ([cu, tu]: Pair, [cv, tv]: Pair): Vertex => {
+        const centre = [0, 0, 0]
+        const toward = [0, 0, 0]
+        centre[axis] = sign * inner[axis]!
+        toward[axis] = sign
+        centre[u] = cu
+        toward[u] = tu
+        centre[v] = cv
+        toward[v] = tv
+        const n = unit([toward[0]!, toward[1]!, toward[2]!])
+        return { p: add([centre[0]!, centre[1]!, centre[2]!], scale(n, bevel)), n }
+      }
+      for (let i = 0; i + 1 < us.length; i++)
+        for (let j = 0; j + 1 < vs.length; j++)
+          quad(emit, at(us[i]!, vs[j]!), at(us[i + 1]!, vs[j]!), at(us[i + 1]!, vs[j + 1]!), at(us[i]!, vs[j + 1]!))
+    }
+  }
+}
+
+function cylinder(shape: Shape, emit: Emit) {
+  const radius = measure(shape, "radius")
+  const height = measure(shape, "height")
+  const bore = optional(shape, "bore")
+  const bevel = optional(shape, "bevel")
+  if (bore >= radius - figureFacts.smallest) refuse("a cylinder's bore must be narrower than its radius")
+  const room = Math.min(height / 2, bore > 0 ? (radius - bore) / 2 : radius)
+  if (bevel > room) refuse(`a cylinder's bevel can be at most half its height and half its wall, here ${String(room)}`)
+  revolve(cylinderBands(radius, height, bore, bevel), segmentsOf(shape, meshFacts.roundSegments), emit)
+}
+
+function lathe(shape: Shape, emit: Emit) {
+  const profile = pairs(list(shape, "profile", figureFacts.triple, meshFacts.mostOutline, 2))
+  if (profile.some(([, r]) => r < 0)) refuse("a lathe profile gives each point as [z, r] with r at least 0")
+  revolve(latheBands(profile), segmentsOf(shape, meshFacts.roundSegments), emit)
+}
+
+function torus(shape: Shape, emit: Emit) {
+  const radius = measure(shape, "radius")
+  const thickness = measure(shape, "tube")
+  if (thickness >= radius) refuse("a torus needs its tube thinner than its radius")
+  const segments = segmentsOf(shape, meshFacts.roundSegments)
+  revolve(torusBands(radius, thickness, segments), segments, emit)
+}
+
+function wired(shape: Shape, emit: Emit) {
+  const vertices = points(list(shape, "vertices", figureFacts.triple, meshFacts.mostVertices, figureFacts.triple))
+  const faces = shape.faces
+  if (!Array.isArray(faces) || faces.length < 1 || faces.length > meshFacts.mostFaces)
+    refuse(`a mesh needs faces as a list of 1 to ${String(meshFacts.mostFaces)} entries`)
+  const corners = faces.map((entry: unknown) => {
+    if (
+      !Array.isArray(entry) ||
+      entry.length !== figureFacts.triple ||
+      !entry.every((at: unknown) => Number.isInteger(at) && (at as number) >= 0 && (at as number) < vertices.length)
+    )
+      refuse(`give each mesh face as 3 vertex numbers from 0 to ${String(vertices.length - 1)}`)
+    const [a, b, c] = entry as readonly number[]
+    return [a!, b!, c!] as const
+  })
+  const facing = corners.map(([a, b, c]) => {
+    const n = cross(sub(vertices[b]!, vertices[a]!), sub(vertices[c]!, vertices[a]!))
+    if (length(n) < figureFacts.smallest ** 2)
+      refuse("a mesh face has no area: give each face three points that are not in a line")
+    return n
+  })
+  const given =
+    shape.normals === undefined
+      ? undefined
+      : points(list(shape, "normals", vertices.length, vertices.length, figureFacts.triple))
+  if (given?.some((n) => length(n) < figureFacts.smallest)) refuse("give each mesh normal a direction, not [0, 0, 0]")
+  const normalOf = given ? (at: number) => unit(given[at]!) : creased(vertices.length, corners, facing)
+  corners.forEach((corner, index) => {
+    const [a, b, c] = corner.map((at, slot): Vertex => ({ p: vertices[at]!, n: normalOf(at, index, slot) }))
+    emit(a!, b!, c!)
+  })
+}
+
+function creased(count: number, corners: readonly (readonly number[])[], facing: readonly Point[]) {
+  const groups: { seed: Point; sum: Point }[][] = Array.from({ length: count }, () => [])
+  const chosen = corners.map((corner, index) =>
+    corner.map((at) => {
+      const seed = unit(facing[index]!)
+      const group = groups[at]!.find((each) => dot3(each.seed, seed) >= creaseCos)
+      if (group) {
+        group.sum = add(group.sum, facing[index]!)
+        return group
+      }
+      const made = { seed, sum: facing[index]! }
+      groups[at]!.push(made)
+      return made
+    }),
+  )
+  return (_: number, index: number, slot: number) => unit(chosen[index]![slot]!.sum)
+}
+
+const makers: Readonly<Record<string, (shape: Shape, emit: Emit) => void>> = {
+  box,
+  cylinder,
+  lathe,
+  torus,
+  mesh: wired,
+  sphere: (shape, emit) => {
+    const segments = segmentsOf(shape, meshFacts.roundSegments)
+    revolve(sphereBands(measure(shape, "radius"), segments), segments, emit)
+  },
+  tube: (shape, emit) =>
+    tube(
+      points(list(shape, "points", 2, meshFacts.mostPath, figureFacts.triple)),
+      measure(shape, "radius"),
+      segmentsOf(shape, meshFacts.tubeSegments),
+      emit,
+      shape.smooth === undefined
+        ? true
+        : typeof shape.smooth === "boolean"
+          ? shape.smooth
+          : refuse("tube smooth is true or false"),
+    ),
+  extrude: (shape, emit) =>
+    extrude(
+      pairs(list(shape, "outline", figureFacts.triple, meshFacts.mostOutline, 2)),
+      measure(shape, "height"),
+      emit,
+    ),
+}
+
+export function triangulate(raw: unknown, emit: (a: Vertex, b: Vertex, c: Vertex) => void): void {
+  if (!isShape(raw)) refuse("give each shape as an object with a kind")
+  const kind = raw.kind
+  const known = typeof kind === "string" && Object.hasOwn(fields, kind) ? fields[kind] : undefined
+  if (!known) refuse(`a shape's kind is one of ${Object.keys(fields).join(", ")}`)
+  const stray = Object.keys(raw).find((key) => key !== "kind" && !known.includes(key))
+  if (stray !== undefined) refuse(`a ${String(kind)} takes ${known.join(", ")}, not ${stray}`)
+  makers[kind as string]!(raw, emit)
+}

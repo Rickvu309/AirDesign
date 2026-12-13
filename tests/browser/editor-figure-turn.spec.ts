@@ -1,3 +1,4 @@
+import { testTheme } from "@airdesign/doom/testing"
 import { expect, type Page } from "@playwright/test"
 import { editorCopy } from "../../apps/web/src/copy/editor-copy"
 import { presentCopy } from "../../apps/web/src/copy/present-copy"
@@ -9,12 +10,12 @@ test.use({ viewport: { width: 1600, height: 1000 } })
 
 const mod = process.platform === "darwin" ? "Meta" : "Control"
 
-async function placeFigure(stack: Stack, opened: Opened): Promise<string> {
+async function placeFigure(stack: Stack, opened: Opened, props: object = {}): Promise<string> {
   const blocks = await stack.toolBlocks(
     "airdesign_execute",
     {
       deck: opened.deck,
-      script: `const slide = insert({ kind: "slide" }); insert({ kind: "block", block: "figure", parent: slide })`,
+      script: `const slide = insert({ kind: "slide" }); insert({ kind: "block", block: "figure", parent: slide,...${JSON.stringify(props)} })`,
     },
     opened.cookie,
   )
@@ -144,4 +145,47 @@ test("in present mode a drag turns the figure for this viewer only, and a click 
   await page.keyboard.press("ArrowLeft")
   await page.keyboard.press("ArrowLeft")
   await expect(page.locator("[data-figure-live]")).toHaveCount(0)
+})
+
+test("studio draws the new angle on the live canvas and retains the model through undo", async ({
+  page,
+  context,
+  stack,
+}) => {
+  covers("turn", "undo")
+  const opened = await openEditor(page, context, stack)
+  const props = {
+    studio: { materials: [{ name: "Metal", color: testTheme.colors.accent1, metalness: 0.8 }] },
+    parts: [
+      { name: "Collar", material: "Metal", shape: { kind: "cylinder", radius: 6, bore: 2, height: 3, bevel: 0.35 } },
+    ],
+    camera: { azimuth: 32, elevation: 20 },
+  }
+  const figure = await placeFigure(stack, opened, props)
+  const frame = page.locator(`[data-slide-box] [data-node="${figure}"]`)
+  const box = await frame.boundingBox()
+  if (!box) throw new Error("no studio drawing")
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+  await page.getByRole("button", { name: editorCopy.panelDesign, exact: true }).click()
+  const handle = await page.locator('[data-figure-row] [data-control="angle"] span').first().boundingBox()
+  if (!handle) throw new Error("no angle control")
+  await page.mouse.move(handle.x + 4, handle.y + handle.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(handle.x + 50, handle.y + handle.height / 2, { steps: 3 })
+  const canvas = page.locator(`canvas[data-figure-live="${figure}"]`)
+  await expect(canvas).toBeVisible()
+  expect(
+    await canvas.evaluate((el: HTMLCanvasElement) =>
+      el
+        .getContext("2d")!
+        .getImageData(0, 0, el.width, el.height)
+        .data.some((v) => v !== 0),
+    ),
+  ).toBe(true)
+  await page.mouse.up()
+  await expect.poll(() => cameraOf(stack, opened, figure)).not.toEqual(props.camera)
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur())
+  await page.keyboard.press(`${mod}+z`)
+  await expect.poll(() => cameraOf(stack, opened, figure)).toEqual(props.camera)
+  expect((await savedNode(stack, opened, figure))?.origin).toMatchObject({ props })
 })

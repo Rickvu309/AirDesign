@@ -58,6 +58,19 @@ describe("pictures", () => {
     expect([at(25, 50), at(75, 50)]).toEqual([red, blue])
   })
 
+  it("paints an embedded PNG from its own bytes without asking for an asset", async () => {
+    const png = await halfRed()
+    const asset = `data:image/png;base64,${btoa(String.fromCharCode(...png))}`
+    const asked: string[] = []
+    const { at } = await show(
+      [node("figure", { box: box(0, 0, 100, 100), fills: [solid(blueHex), image(asset)] })],
+      [],
+      { asset: (name) => (asked.push(name), Promise.resolve(undefined)) },
+    )
+    expect(asked).toEqual([])
+    expect([at(25, 50), at(75, 50)]).toEqual([red, blue])
+  })
+
   it("recolors a picture through its own transparency", async () => {
     const png = await halfRed()
     const { at } = await show(

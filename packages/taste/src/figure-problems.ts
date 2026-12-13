@@ -55,6 +55,8 @@ export function figureProblems(doom: Doom, slides: readonly NodeId[]): readonly 
   const sized = { tail: Number(sizes[markSizes.tail]), dot: Number(sizes[markSizes.dot]) }
   return figures.flatMap(({ node, slide }) => {
     const given = propOf(node, "origin")!.props as Readonly<Record<string, unknown>>
+    if (given.studio && typeof given.studio === "object" && Object.keys(given.studio).length)
+      return hiddenLabels(doom, node.id, given.pins)
     const raw = Object.fromEntries(sceneKeys.map((key) => [key, given[key] ?? props[key]!.default]))
     const title = [titleOf(doom, slide), given.title].filter((each) => typeof each === "string").join(" ")
     try {

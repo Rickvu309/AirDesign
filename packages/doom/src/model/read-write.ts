@@ -1,4 +1,5 @@
 import { bytesOf, limits } from "./limits.js"
+import { embeddedPngLimits } from "./embedded-png.js"
 import { type NodeId, readNodeId, readRev } from "./ids.js"
 import { type NodeType, type PropName, type WriteKey, accepts, nodeTypes, props } from "./props.js"
 import { Reject, boolean, list, object, reject, rejected, words, literal } from "./read-kit.js"
@@ -166,14 +167,15 @@ export function readWriteIn(raw: unknown, lookup: Lookup): Write | Refusal {
   }
   const value = readValue(key, cell, found.value)
   if (isRefusal(value)) return refuse(value.refused, node, key)
+  const room = key === "fills" ? limits.row + embeddedPngLimits.chars : limits.row
   const surelySmall =
     value === null ||
     typeof value === "number" ||
     typeof value === "boolean" ||
     (typeof value === "string" && value.length < 10_000) ||
     smallValueProps.has(key) ||
-    underBytes(value, limits.row) > 0
-  if (!surelySmall && bytesOf(JSON.stringify(value)) >= limits.row) return refuse("limit", node, key)
+    underBytes(value, room) > 0
+  if (!surelySmall && bytesOf(JSON.stringify(value)) >= room) return refuse("limit", node, key)
   return { ...made, value }
 }
 

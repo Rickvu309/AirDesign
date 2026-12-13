@@ -1,6 +1,6 @@
 import { copiesOf } from "./copy-writes.js"
 import type { Author, Doom, Edit, Node, Write } from "../model/index.js"
-import { childrenOf, deckNode, descendantsOf, parentOf } from "../model/index.js"
+import { embeddedPng, childrenOf, deckNode, descendantsOf, parentOf } from "../model/index.js"
 import type { NodeId } from "../model/index.js"
 import type { Paint } from "../model/index.js"
 import type { PropName } from "../model/index.js"
@@ -69,6 +69,7 @@ export function deckPictures(source: Doom): readonly DeckPicture[] {
     if (node.type === "slide") continue
     const painted = node as { readonly fills?: readonly Paint[]; readonly name?: string }
     for (const asset of imagesIn(painted.fills)) {
+      if (embeddedPng(asset)) continue
       const name = painted.name ?? ""
       const held = found.get(asset)
       if (held === undefined || (held.name === "" && name !== "")) found.set(asset, { asset, name, node: node.id })

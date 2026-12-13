@@ -1,4 +1,4 @@
-import { type Hex, mediaAlpha } from "@airdesign/doom"
+import { type Hex, embeddedPng, mediaAlpha } from "@airdesign/doom"
 import { keepMedia } from "@airdesign/live"
 import { useEffect, useState } from "react"
 import { pictureColor, readPicture } from "@/editing/picture-file"
@@ -41,5 +41,6 @@ export function useShownPicture(deck: string, asset: string | undefined): ShownP
       if (made !== null) URL.revokeObjectURL(made)
     }
   }, [deck, asset])
+  if (asset !== undefined && embeddedPng(asset) !== null) return { url: asset, alpha: true }
   return asset !== undefined && shown?.asset === asset ? shown : null
 }

@@ -1,4 +1,4 @@
-import type * as doom from "@airdesign/doom"
+import * as doom from "@airdesign/doom"
 import type { PdfIcon, PdfInput } from "./input.js"
 import { isJpeg, type Jpeg, readJpeg } from "./jpeg.js"
 import { kindIcons } from "./kind-paint.js"
@@ -154,7 +154,7 @@ export async function loadLibrary(objects: PdfObjects, input: PdfInput): Promise
   const icons = new Map<string, PdfIcon | null>()
   await Promise.all([
     ...[...needs].map(async ([asset, need]) => {
-      const bytes = await input.asset(asset)
+      const bytes = doom.embeddedPng(asset) ?? (await input.asset(asset))
       const picture = bytes === undefined ? undefined : await loadPicture(bytes, need, input)
       if (picture !== undefined) pictures.set(asset, picture)
     }),

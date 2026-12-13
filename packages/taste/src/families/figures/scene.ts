@@ -95,7 +95,7 @@ const grouped = (value: number) => String(value).replace(/\B(?=(\d{3})+(?!\d))/g
 
 type Read<T> = (value: unknown, where: string) => T
 
-const number =
+export const number =
   (low: number, high: number, whole = false): Read<number> =>
   (value, where) =>
     typeof value === "number" &&
@@ -106,7 +106,7 @@ const number =
       ? value
       : fail("parts", `${where} is ${whole ? "a whole number" : "a number"} from ${grouped(low)} to ${grouped(high)}`)
 const size = number(f.smallest, reach)
-const triple =
+export const triple =
   (each: Read<number>): Read<Triple> =>
   (value, where) =>
     Array.isArray(value) && value.length === f.triple
@@ -124,10 +124,10 @@ const named =
     typeof value === "string" && value.length <= f.nameLength && nameRule.test(value)
       ? value
       : fail(field, `${where} is ${nameWords}; ${quote(String(value))} is not`)
-const nameOf = named("parts")
+export const nameOf = named("parts")
 
 const shared = { name: nameOf, tone: choice(tones) }
-const place = triple(number(-reach, reach))
+export const place = triple(number(-reach, reach))
 const groupPlace: Read<Triple> = (value, where) => {
   try {
     return place(value, where)
@@ -271,7 +271,7 @@ function pipeOf(pipe: Pipe, bendless: boolean, label: string): Pipe {
   return { ...pipe, bend }
 }
 
-function readCamera(raw: unknown): Camera {
+export function readCamera(raw: unknown): Camera {
   if (raw === undefined) return { azimuth: f.startAzimuth, elevation: f.startElevation }
   if (!isRecord(raw)) return fail("camera", "camera is { azimuth, elevation } in degrees")
   exact(raw, "camera", ["azimuth", "elevation"], "camera takes azimuth and elevation in degrees")
@@ -285,7 +285,7 @@ function readCamera(raw: unknown): Camera {
   }
 }
 
-function readPose(raw: unknown) {
+export function readPose(raw: unknown) {
   if (raw === undefined) return { apart: 0 }
   if (isRecord(raw)) exact(raw, "pose", ["apart"], "pose takes apart, a number from 0 to 1")
   const apart = isRecord(raw) ? raw.apart : undefined
@@ -294,7 +294,7 @@ function readPose(raw: unknown) {
   return { apart }
 }
 
-function readGroups(raw: unknown): readonly Group[] {
+export function readGroups(raw: unknown): readonly Group[] {
   if (raw === undefined) return []
   if (!Array.isArray(raw) || raw.length > figureCaps.groups)
     return fail("groups", `groups is a list of up to ${String(figureCaps.groups)} { name, apart: [x, y, z] }`)

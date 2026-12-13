@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { deckExportRoute } from "@airdesign/catalog"
-import { fellBackFonts, prepareDoomFonts, SlidePaint, useDoomSlide } from "@airdesign/render"
+import { fellBackFonts, prepareDoomFonts, shownAsset, SlidePaint, useDoomSlide } from "@airdesign/render"
 import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import { propOf } from "@airdesign/doom"
@@ -151,7 +151,7 @@ export function PrintSheet({
     () => (slide: doom.NodeId, made: Painted) => setPainted((was) => new Map(was).set(slide, made)),
   )
   const pictures = [...painted.values()].flatMap(picturesOf)
-  const urls = pictures.map(assetUrl)
+  const urls = pictures.map((asset) => shownAsset(assetUrl, asset))
   const settled = painted.size === slides.length && urls.every((url) => url !== undefined)
   useEffect(() => {
     calls.current = {

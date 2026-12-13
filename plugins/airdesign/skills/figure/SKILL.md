@@ -5,6 +5,50 @@ description: "Run when a slide explains how something works: draw a real machine
 
 # Figure
 
+## Draw a detailed component
+
+Use `studio` for a product view with true colors, polished edges, recesses, intersecting surfaces and shadows. Keep dimensions in one unit. The block keeps the scene so you can edit parts, rotate it and pull groups apart. The slide holds a transparent image with separate text and leaders. The technical drawing rules below, including one lit part, apply when you omit `studio`.
+
+Here is an open radial bearing. Both races have through holes. Eight balls run between the races. The cage and seals are omitted to show the path.
+
+```js
+const slide = insert({ kind: "slide" })
+const steel = { name: "Steel", color: "#B4C1CD", metalness: 0.93, roughness: 0.28 }
+const chrome = { name: "Chrome", color: "#E6E9EF", metalness: 1, roughness: 0.12 }
+const race = (name, radius, bore) => ({
+  name,
+  material: "Steel",
+  shape: { kind: "cylinder", radius, bore, height: 8, bevel: 0.4, segments: 80 },
+})
+const bearing = {
+  camera: { azimuth: 35, elevation: 42 },
+  studio: { materials: [steel, chrome], light: [-0.5, -0.8, 0.65], exposure: 1 },
+  parts: [
+    race("Outer race", 18, 14),
+    race("Inner race", 8, 5),
+    {
+      name: "Balls",
+      material: "Chrome",
+      shape: { kind: "sphere", radius: 3, segments: 32 },
+      at: [11, 0, 0],
+      repeat: { count: 8, turn: 45 },
+    },
+  ],
+  pins: [
+    { on: "Outer race", label: "Outer race" },
+    { on: "Balls", label: "Rolling elements" },
+  ],
+}
+insert({ kind: "block", block: "figure", parent: slide, ...bearing })
+```
+
+- Give each part a distinct `name`, a `material` name and a `shape`. The material takes a six-digit hex `color`, optional `metalness` and `roughness` from 0 to 1 and `emission` from 0 to 8. Low roughness gives sharp reflections. Light points toward the source in screen coordinates [right, down, toward viewer]. Exposure ranges from 0.1 to 4.
+- Shapes use local coordinates with z up. A `box` takes `size:[width,depth,height]` and optional `bevel`. A `cylinder` takes `radius,height` and optional inner radius `bore` and `bevel`. Both start centered. A `sphere` takes `radius`. A `torus` takes centerline `radius` and cross-section radius `tube`.
+- Revolve a closed `lathe` profile of `[z,radius]` pairs around z for a stepped hollow flange. Use `extrude` with a simple `outline` of [x,y] pairs and `height` for a tooth or bracket. Route a `tube` through `points` of [x,y,z] with a `radius`. Set `smooth:false` for an exact polyline. On round shapes use `segments` from 8 to 128. Save high counts for visible curves.
+- Supply any other shape as `{kind:"mesh",vertices:[[x,y,z],...],faces:[[0,1,2],...]}` with zero-based triangle indices. Supply one unit vector per vertex in `normals` for smooth shading.
+- Each part can take `scale`, then `rotate` in degrees around x, y, z in order, then `at` for translation. All are triples. Use `repeat:{count,turn,center,step}` to rotate each successive copy by `turn` degrees around world z through `center`, then add `step` per copy. Count includes the first. Center and step default to [0,0,0].
+- Use the same camera, pins, groups, pose and highlight as a technical drawing. A highlight keeps the chosen material and mutes other parts. Check the resulting view for hidden labels and correct fit. Keep within 200 part entries, 64 materials, 65,535 bytes of block props and 120,000 triangles including copies.
+
 ## The one idea
 
 **The object is the explanation.** Invent a real machine whose working is the idea, built from many small parts, and light the one part to watch.
@@ -59,7 +103,7 @@ Parts that come off together share a `group`. List each group once in `groups` w
 - **Every line ends on something.** Ticks live on a dial or a scale the machine has. Words go in `pins`.
 - **Parts meet flush, never sunk in.** Compute each position from the part it rests on, never by eye: a box's top is `at[2] + size[2]`, a cylinder's `at[2] + height`. Two walls of a tray run full length and the other two fit between them; a pipe starts at the face it meets. Meshing gears are cylinders whose centres sit the sum of their radii from each other. A shaft through a housing is the pieces that show; a plate with a hole is four plates around what passes. Nothing wraps a round part: a collar or washer stacks above or below it, and a ring, spring or sleeve takes the rod's place over its length.
 
-## What the block cannot do yet
+## Limits of technical drawings
 
 Nothing tilts but a pipe's legs. No hollow parts: a tray or tank is a floor and four walls. No coil springs: a spring is thin stacked cylinders. Show steps as slides of one figure with a new `pose`, `camera` or `highlight`.
 

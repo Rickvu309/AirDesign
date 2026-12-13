@@ -122,8 +122,9 @@ function unstoredPicture(part: doom.Doom, writes: readonly doom.Write[]): doom.R
   for (const { node, prop, value } of writes) {
     if (prop !== "fills" && prop !== "strokes") continue
     const held = new Set(picturesOf(doom.propOf(part.nodes.get(node), prop)))
-    if (picturesOf(value).some((asset) => readStoredPicture(asset) === undefined && !held.has(asset)))
-      return { refused: "shape", node, prop, field: "asset" }
+    const unstored = (asset: string) =>
+      readStoredPicture(asset) === undefined && doom.embeddedPng(asset) === null && !held.has(asset)
+    if (picturesOf(value).some(unstored)) return { refused: "shape", node, prop, field: "asset" }
   }
   return undefined
 }
