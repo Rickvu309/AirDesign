@@ -1,7 +1,7 @@
-import { architectureInk } from "../architecture-ink.js"
 import { paletteColorVars } from "@airdesign/doom"
 import { choice, emphasis, emphases, text } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
+import { architectureInk } from "../line-layer.js"
 import { originBox } from "../../tree/index.js"
 
 export const swatch = definePart({

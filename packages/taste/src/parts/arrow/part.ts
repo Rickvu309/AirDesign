@@ -1,8 +1,7 @@
-import { architectureInk } from "../architecture-ink.js"
 import { choice, emphasis, emphases, text } from "../../tree/index.js"
 import { fixedFacts } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
-import { directions, landings, lineEnds, lineLayer } from "../line-layer.js"
+import { architectureInk, directions, landings, lineEnds, lineLayer } from "../line-layer.js"
 import { originBox } from "../../tree/index.js"
 
 const ports = { thirds: fixedFacts.thirdsInWhole }

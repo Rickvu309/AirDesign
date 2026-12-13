@@ -3,6 +3,11 @@ import { type ColorVar, type Geometry, type NodeId, textFromMarkdown } from "@ai
 import type { Emphasis } from "../tree/index.js"
 import type { TemplateNode } from "../tree/index.js"
 
+export const architectureInk = {
+  color: "accent2",
+  weight: "{stroke.heavy}",
+  outline: "{stroke.thin}",
+} as const
 export const directions = [
   "right",
   "left",
