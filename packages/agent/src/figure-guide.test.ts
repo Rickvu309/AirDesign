@@ -190,9 +190,9 @@ describe("the figure guide", () => {
       expect(made.ok, JSON.stringify(made.fields).slice(0, 600)).toBe(true)
       expect(made.fields.problems).toEqual([])
       const saved = await send(
-        `const p = get({target:${JSON.stringify(made.fields.result)}}).origin.props; [p.parts[0].shape.kind,p.studio.materials[0].finish,p.studio.ground]`,
+        `const p = get({target:${JSON.stringify(made.fields.result)}}).origin.props; [p.parts[0].shape.kind,p.studio.materials[0].finish,p.studio.ground,p.studio.materials[1].pattern]`,
       )
-      expect(saved.fields.result).toEqual(["loft", "glass", 0.5])
+      expect(saved.fields.result).toEqual(["loft", "glass", 0.5, { kind: "knurl", pitch: 0.8, bump: 0.7 }])
     },
   )
 
