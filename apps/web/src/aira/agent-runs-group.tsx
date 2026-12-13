@@ -49,23 +49,25 @@ const sameRows = (held: readonly Row[], next: readonly Row[]) =>
       row.name === next[at]!.name,
   )
 
+type RedoAnswer = Redoable & { readonly attempted?: true }
+
 type Turning = "undoing" | "redoing" | { readonly note: string }
 
 const noteClass = "text-[length:var(--type-caption)] leading-[var(--leading-dense)] text-pretty text-muted-foreground"
 
-function redoNote(view: doom.Doom, found: Redoable | undefined): string | undefined {
+function redoNote(view: doom.Doom, found: RedoAnswer | undefined): string | undefined {
   if (found === undefined || found.ok) return undefined
   if (found.reason === "changed") return redoBlocked(found.changed.map((id) => layerLabel(view, id)))
   if (found.reason === "expired") return agentRunsCopy.redoTooOld(doom.limits.undoDays)
   if (found.reason === "unavailable") return agentRunsCopy.redoUnavailable
-  return undefined
+  return found.attempted && found.reason !== "nothing" ? agentRunsCopy.redoFailed : undefined
 }
 
 export function AgentRunsGroup({ deck, now }: { readonly deck: RunsDeck; readonly now: number }) {
   const rows = useDoomSlice(deck, rowsOf, sameRows)
   const [times, setTimes] = useState<ReadonlyMap<string, number>>(new Map())
   const [reads, setReads] = useState<ReadonlyMap<string, RunRead>>(new Map())
-  const [redos, setRedos] = useState<ReadonlyMap<string, Redoable>>(new Map())
+  const [redos, setRedos] = useState<ReadonlyMap<string, RedoAnswer>>(new Map())
   const [turning, setTurning] = useState<ReadonlyMap<string, Turning>>(new Map())
   const ids = rows.map((row) => row.id).join(" ")
   const undone = rows
@@ -133,20 +135,9 @@ export function AgentRunsGroup({ deck, now }: { readonly deck: RunsDeck; readonl
   async function redo(run: string) {
     mark(run, "redoing")
     const redone = await deck.redoRun(run)
-    if (redone.ok) {
-      mark(run, undefined)
-      return
-    }
-    setRedos((held) => new Map(held).set(run, redone))
-    const said = redoNote(deck.view(), redone)
-    mark(
-      run,
-      said !== undefined
-        ? { note: said }
-        : redone.reason === "nothing"
-          ? undefined
-          : { note: agentRunsCopy.redoFailed },
-    )
+    mark(run, undefined)
+    if (!redone.ok && deck.view().runs.get(run)?.undone)
+      setRedos((held) => new Map(held).set(run, { ...redone, attempted: true }))
   }
 
   return (

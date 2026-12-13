@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
-import type { Redoable } from "@airdesign/live"
+import type { DoomDeck, Redoable } from "@airdesign/live"
 import { act } from "react"
 import { afterAll, afterEach, expect, it, vi } from "vitest"
 
@@ -26,7 +26,7 @@ for (const [name, value] of Object.entries({
 const { createRoot } = await import("react-dom/client")
 const { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } = await import("@/components/ui/dropdown-menu")
 const { AgentRunsGroup } = await import("@/aira/agent-runs-group")
-const { agentRunRead, redoBlocked } = await import("@/copy/agent-runs-copy")
+const { agentRunRead, agentRunsCopy, redoBlocked } = await import("@/copy/agent-runs-copy")
 
 let unmount = () => {}
 
@@ -101,7 +101,7 @@ function deckOf(
       turned(run, true)
       return { ok: true, once: "u", saved: Promise.resolve(), kept: [], left: [], waiting: [] } as const
     }),
-    redoRun: vi.fn(async (run: string) => {
+    redoRun: vi.fn<DoomDeck["redoRun"]>(async (run: string) => {
       turned(run, false)
       return { ok: true, once: "r", saved: Promise.resolve() } as const
     }),
@@ -199,4 +199,18 @@ it("forgets why an earlier undo could not be redone once the run comes back, and
   await act(async () => answer({ ok: true }))
   expect(note()).toBeNull()
   expect(action("codex", "redo")?.hasAttribute("data-disabled")).toBe(false)
+})
+
+it("clears a failed redo message when another writer brings the run back", async () => {
+  const deck = deckOf(stopped(ran(grown.doom, "codex", "Codex", title), "codex"))
+  const page = await mount(deck)
+  const note = () => page().querySelector('[data-agent-run="codex"] [data-agent-run-note]')
+  await act(async () => action("codex", "undo")!.click())
+  deck.redoRun.mockResolvedValueOnce({ ok: false, reason: "offline" })
+  await act(async () => action("codex", "redo")!.click())
+  expect(note()?.textContent).toBe(agentRunsCopy.redoFailed)
+  expect(action("codex", "redo")?.hasAttribute("data-disabled")).toBe(false)
+  await act(async () => void (await deck.redoRun("codex")))
+  expect(action("codex", "undo")).not.toBeNull()
+  expect(note()).toBeNull()
 })
