@@ -13,7 +13,7 @@ const sphere = (environment?: unknown, material: object = { finish: "chrome" }, 
 const draw = (...args: Parameters<typeof sphere>) => rasterize(sphere(...args), "drag").bitmap
 const center = ({ width, height, pixels }: ReturnType<typeof draw>) => {
   const at = 4 * (Math.floor(height / 2) * width + Math.floor(width / 2))
-  return [...pixels.slice(at, at + 3)]
+  return [pixels[at]!, pixels[at + 1]!, pixels[at + 2]!] as const
 }
 
 describe("studio environment", () => {
@@ -30,12 +30,12 @@ describe("studio environment", () => {
     const environment = { intensity: 0, lights: [panel] }
     for (const material of [{ finish: "chrome" }, { finish: "glass", color: white }, { color: white }]) {
       const [r, g, b] = center(draw(environment, material))
-      expect(r).toBeGreaterThan(g!)
-      expect(g).toBeGreaterThan(b!)
+      expect(r).toBeGreaterThan(g)
+      expect(g).toBeGreaterThan(b)
       expect(center(draw({ intensity: 0 }, material))).toEqual([0, 0, 0])
     }
     const red = (size: number, roughness: number) =>
-      center(draw({ intensity: 0, lights: [{ ...panel, size }] }, { finish: "chrome", roughness }))[0]!
+      center(draw({ intensity: 0, lights: [{ ...panel, size }] }, { finish: "chrome", roughness }))[0]
     expect(red(0.1, 0)).toBeGreaterThan(red(0.1, 0.7))
     expect(red(0.7, 0.7)).toBeGreaterThan(red(0.1, 0.7))
   })
@@ -45,14 +45,14 @@ describe("studio environment", () => {
     expect(Math.min(...bright)).toBeGreaterThan(200)
     expect(Math.max(...center(draw({}, { color: testTheme.colors.text })))).toBeLessThan(75)
     const glow = { color: white, emission: 0.25 }
-    expect(center(draw({ intensity: 0 }, glow, 2))[0]).toBeGreaterThan(center(draw({ intensity: 0 }, glow))[0]!)
+    expect(center(draw({ intensity: 0 }, glow, 2))[0]).toBeGreaterThan(center(draw({ intensity: 0 }, glow))[0])
   })
   it("rolls off intense colours without clipping away their hue", () => {
     const glow = { color: testTheme.colors.accent5, emission: 2 }
     const [red, green, blue] = center(draw({ intensity: 0 }, glow))
     expect(red).toBeLessThan(255)
-    expect(red! - green!).toBeGreaterThan(100)
-    expect(green! - blue!).toBeGreaterThan(15)
+    expect(red - green).toBeGreaterThan(100)
+    expect(green - blue).toBeGreaterThan(15)
   })
   it.each([
     [null, "environment"],

@@ -28,7 +28,7 @@ function panel(direction: Point, width: number, height: number, power: number, e
 
 const rooms = {
   softbox: {
-    floor: 0.132,
+    floor: 0.21,
     horizon: 0.042,
     sky: 0.34,
     key: counts({ width: 0.42, height: 0.16, power: 8.7 }),
@@ -38,8 +38,8 @@ const rooms = {
       panel([-1, -0.21, -0.07], 0.095, 0.68, 3.5, 0.055, warm),
       panel([0.52, -0.12, 0.84], 0.11, 0.63, 1.9, 0.105, cool),
       panel([0.43, -0.4, -1], 0.48, 0.105, 1.45, 0.09),
-      panel([-0.45, 0.42, 0.82], 0.34, 0.15, 0.76, 0.12),
-      panel([-0.64, -0.07, 0.75], 0.035, 0.54, 1.75, 0.045),
+      panel([-0.35, 0.48, 0.82], 0.6, 0.19, 1.5, 0.13),
+      panel([-0.64, -0.07, 0.75], 0.065, 0.54, 2.6, 0.065),
     ],
   },
   dark: {
