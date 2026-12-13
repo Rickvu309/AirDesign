@@ -1,0 +1,28 @@
+{
+  "block": "system-context",
+  "definition": "sha256:c8f15858d242f6266b05bb4583d87ff5549ef85ca83136a8b43de13606380c30",
+  "checklist": "sha256:a4ec1312ef2012a6a82fb6bb0c6f7396bb11a3f3c4123c0fa9579f85eeef05c6",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-13",
+  "images": {
+    "house": "sha256:1fae428f05ecb125bf638f9f71216b27f757f908c28406c083574d9435b3d552"
+  },
+  "answers": {
+    "house": {
+      "system-context-key": {
+        "answer": "yes",
+        "evidence": "One bottom-left key explains every notation used on the Library Loans diagram: a thick dark-navy outlined rectangle for 'System in scope' (matching the central Library Loans box), a thin slate-grey outlined rectangle for 'Outside the system' (matching Library catalogue, Library member, Librarian, and Email service), and a solid slate-grey line with a filled triangular arrowhead for 'Direction of interaction' (matching all four labelled connector arrows); no other box colours, border or line styles, arrowheads, or acronyms appear on the drawing."
+      }
+    }
+  },
+  "decisions": {
+    "system-context-key": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "gpt-6.2-sol", "gemini-4-neon-xhigh"],
+      "reason": "The key explains the scope borders and the interactions. Each icon is identified beside the symbol, and the slide has no acronyms."
+    }
+  }
+}

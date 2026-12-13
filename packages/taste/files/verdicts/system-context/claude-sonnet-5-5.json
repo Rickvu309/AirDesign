@@ -1,6 +1,6 @@
 {
   "block": "system-context",
-  "definition": "sha256:36118902474441958a6d4c83a153eb543a9432795c93d7f68873ce3689c6653a",
+  "definition": "sha256:c8f15858d242f6266b05bb4583d87ff5549ef85ca83136a8b43de13606380c30",
   "checklist": "sha256:a4ec1312ef2012a6a82fb6bb0c6f7396bb11a3f3c4123c0fa9579f85eeef05c6",
   "judge": {
     "vendor": "anthropic",
@@ -8,93 +8,13 @@
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:2419abd37e23ba02cced85410764b3377b8513ce9332e4d1b70fce3d86dc3b38"
+    "house": "sha256:1fae428f05ecb125bf638f9f71216b27f757f908c28406c083574d9435b3d552"
   },
   "answers": {
     "house": {
-      "system-context-one-system": {
-        "answer": "yes",
-        "evidence": "Library Loans is the centre box with a thick navy border; Library member, Librarian, Library catalogue and Email service surround it."
-      },
-      "system-context-direct-neighbours": {
-        "answer": "yes",
-        "evidence": "All four outer boxes have a line straight to Library Loans, none linked to each other."
-      },
-      "system-context-level": {
-        "answer": "yes",
-        "evidence": "Only two kinds of box appear, Person and Software system; no protocol, technology or internal module is named anywhere."
-      },
-      "system-context-element-type": {
-        "answer": "yes",
-        "evidence": "Each box has a bold name, a short responsibility ('Borrows books', 'Lists books') and a type line reading Person or Software system."
-      },
-      "system-context-scope-title": {
-        "answer": "yes",
-        "evidence": "Title 'Library Loans system context' names the diagram type and the system in scope, in the top left."
-      },
       "system-context-key": {
         "answer": "yes",
-        "evidence": "One key row under the diagram explains the thick navy box 'System in scope', the thin grey box 'Outside the system' and the arrow 'Direction of interaction'; no acronyms are used."
-      },
-      "system-context-relationship": {
-        "answer": "yes",
-        "evidence": "Four single-headed lines labelled 'Renews books in', 'Records returns in', 'Queries stock in' and 'Sends due dates to', each reading correctly along its arrow."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every box opens with a bold name: Library catalogue, Library member, Library Loans, Librarian, Email service."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Last line of each box states the type explicitly: Person for member and librarian, Software system for the other three."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Middle line gives the job at a glance: 'Tracks book loans', 'Sends notices', 'Lists books', 'Borrows books', 'Helps borrowers'."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "No containers or components: the five boxes are two Person boxes and three Software system boxes, none with a technology line."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "The only meaningful distinction is the thick navy border on Library Loans against thin grey borders; the key row explains both ('System in scope', 'Outside the system')."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Colour is used the same way throughout: navy only on the in-scope Library Loans border, grey on all four outside boxes."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Bold names and descriptions are near-black on white; grey type lines ('Software system', 'Person') are mid-dark grey on white, above 4.5:1 by eye."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Title 'Library Loans system context' gives scope (Library Loans) and diagram type (system context)."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Title is bold near-black navy on white, very high contrast, large text."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "Boxes are named in place with their type; the key only covers what no in-place label says, namely the thick border for scope and the arrow meaning, and it has just three entries."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack with a separate key: five boxes joined by four arrows, no stacked segments."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The key row at bottom left (navy swatch, grey swatch, arrow, with text) has no enclosing frame."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Swatches differ by border weight and shape glyph (thick box, thin box, arrow) and each has a text label beside it, so colour is not the only cue."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Key text 'System in scope', 'Outside the system', 'Direction of interaction' is dark navy-grey on white, well above 4.5:1 by eye."
+        "evidence": "One legend row under the Library Loans diagram shows a thick navy box labelled 'System in scope', a thin grey box labelled 'Outside the system', and a grey arrow labelled 'Direction of interaction'. That covers the only encodings that carry meaning here (border weight and colour, arrowhead). All lines are solid and all shapes are rectangles. The icons are not in the key, but each box states its kind in text ('Person', 'Software system'). The drawing has no acronyms."
       }
     }
   },
@@ -578,6 +498,279 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:36118902474441958a6d4c83a153eb543a9432795c93d7f68873ce3689c6653a",
+      "checklist": "sha256:a4ec1312ef2012a6a82fb6bb0c6f7396bb11a3f3c4123c0fa9579f85eeef05c6",
+      "images": {
+        "house": "sha256:2419abd37e23ba02cced85410764b3377b8513ce9332e4d1b70fce3d86dc3b38"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "system-context-one-system": {
+            "answer": "yes",
+            "evidence": "Library Loans is the centre box with a thick navy border; Library member, Librarian, Library catalogue and Email service surround it."
+          },
+          "system-context-direct-neighbours": {
+            "answer": "yes",
+            "evidence": "All four outer boxes have a line straight to Library Loans, none linked to each other."
+          },
+          "system-context-level": {
+            "answer": "yes",
+            "evidence": "Only two kinds of box appear, Person and Software system; no protocol, technology or internal module is named anywhere."
+          },
+          "system-context-element-type": {
+            "answer": "yes",
+            "evidence": "Each box has a bold name, a short responsibility ('Borrows books', 'Lists books') and a type line reading Person or Software system."
+          },
+          "system-context-scope-title": {
+            "answer": "yes",
+            "evidence": "Title 'Library Loans system context' names the diagram type and the system in scope, in the top left."
+          },
+          "system-context-key": {
+            "answer": "yes",
+            "evidence": "One key row under the diagram explains the thick navy box 'System in scope', the thin grey box 'Outside the system' and the arrow 'Direction of interaction'; no acronyms are used."
+          },
+          "system-context-relationship": {
+            "answer": "yes",
+            "evidence": "Four single-headed lines labelled 'Renews books in', 'Records returns in', 'Queries stock in' and 'Sends due dates to', each reading correctly along its arrow."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every box opens with a bold name: Library catalogue, Library member, Library Loans, Librarian, Email service."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Last line of each box states the type explicitly: Person for member and librarian, Software system for the other three."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Middle line gives the job at a glance: 'Tracks book loans', 'Sends notices', 'Lists books', 'Borrows books', 'Helps borrowers'."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "No containers or components: the five boxes are two Person boxes and three Software system boxes, none with a technology line."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "The only meaningful distinction is the thick navy border on Library Loans against thin grey borders; the key row explains both ('System in scope', 'Outside the system')."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Colour is used the same way throughout: navy only on the in-scope Library Loans border, grey on all four outside boxes."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Bold names and descriptions are near-black on white; grey type lines ('Software system', 'Person') are mid-dark grey on white, above 4.5:1 by eye."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Title 'Library Loans system context' gives scope (Library Loans) and diagram type (system context)."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Title is bold near-black navy on white, very high contrast, large text."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Boxes are named in place with their type; the key only covers what no in-place label says, namely the thick border for scope and the arrow meaning, and it has just three entries."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key: five boxes joined by four arrows, no stacked segments."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key row at bottom left (navy swatch, grey swatch, arrow, with text) has no enclosing frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Swatches differ by border weight and shape glyph (thick box, thin box, arrow) and each has a text label beside it, so colour is not the only cue."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key text 'System in scope', 'Outside the system', 'Direction of interaction' is dark navy-grey on white, well above 4.5:1 by eye."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "house",
+          "rule": "system-context-one-system",
+          "reasons": [
+            "This review covered the former context layout without software icons. Independent full reviews cover the new drawing, with a fresh third review for the key."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "system-context-direct-neighbours",
+          "reasons": [
+            "This review covered the former context layout without software icons. Independent full reviews cover the new drawing, with a fresh third review for the key."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "system-context-level",
+          "reasons": [
+            "This review covered the former context layout without software icons. Independent full reviews cover the new drawing, with a fresh third review for the key."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "system-context-element-type",
+          "reasons": [
+            "This review covered the former context layout without software icons. Independent full reviews cover the new drawing, with a fresh third review for the key."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "system-context-scope-title",
+          "reasons": [
+            "This review covered the former context layout without software icons. Independent full reviews cover the new drawing, with a fresh third review for the key."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "system-context-key",
+          "reasons": [
+            "This review covered the former context layout without software icons. Independent full reviews cover the new drawing, with a fresh third review for the key."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "system-context-relationship",
+          "reasons": [
+            "This review covered the former context layout without software icons. Independent full reviews cover the new drawing, with a fresh third review for the key."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "node-name",
+          "reasons": [
+            "This review covered the former context layout without software icons. Independent full reviews cover the new drawing, with a fresh third review for the key."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "node-type",
+          "reasons": [
+            "This review covered the former context layout without software icons. Independent full reviews cover the new drawing, with a fresh third review for the key."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "node-responsibility",
+          "reasons": [
+            "This review covered the former context layout without software icons. Independent full reviews cover the new drawing, with a fresh third review for the key."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "node-technology",
+          "reasons": [
+            "This review covered the former context layout without software icons. Independent full reviews cover the new drawing, with a fresh third review for the key."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "node-shape",
+          "reasons": [
+            "This review covered the former context layout without software icons. Independent full reviews cover the new drawing, with a fresh third review for the key."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "node-colour",
+          "reasons": [
+            "This review covered the former context layout without software icons. Independent full reviews cover the new drawing, with a fresh third review for the key."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "node-contrast",
+          "reasons": [
+            "This review covered the former context layout without software icons. Independent full reviews cover the new drawing, with a fresh third review for the key."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "header-scope",
+          "reasons": [
+            "This review covered the former context layout without software icons. Independent full reviews cover the new drawing, with a fresh third review for the key."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "header-contrast",
+          "reasons": [
+            "This review covered the former context layout without software icons. Independent full reviews cover the new drawing, with a fresh third review for the key."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "legend-only-if-needed",
+          "reasons": [
+            "This review covered the former context layout without software icons. Independent full reviews cover the new drawing, with a fresh third review for the key."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "legend-stack-order",
+          "reasons": [
+            "This review covered the former context layout without software icons. Independent full reviews cover the new drawing, with a fresh third review for the key."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "legend-unboxed",
+          "reasons": [
+            "This review covered the former context layout without software icons. Independent full reviews cover the new drawing, with a fresh third review for the key."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "legend-second-cue",
+          "reasons": [
+            "This review covered the former context layout without software icons. Independent full reviews cover the new drawing, with a fresh third review for the key."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "legend-contrast",
+          "reasons": [
+            "This review covered the former context layout without software icons. Independent full reviews cover the new drawing, with a fresh third review for the key."
+          ],
+          "settledBy": []
+        }
+      ]
     }
-  ]
+  ],
+  "decisions": {
+    "system-context-key": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "gpt-6.2-sol", "claude-sonnet-5-5"],
+      "reason": "The scope borders and arrow are keyed. Each icon sits beside the name and type of the person or software system it represents."
+    }
+  }
 }
