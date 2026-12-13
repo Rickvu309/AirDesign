@@ -33,15 +33,6 @@ function rule(name: string, from: { x: number; y: number }, to: { x: number; y: 
   })
 }
 
-function stem(name: string, x: number, top: number, bottom: number, half: number): readonly Child[] {
-  const [left, right] = [x - half, x + half]
-  return [
-    rule(`${name} left`, { x: left, y: top }, { x: left, y: bottom }, 1),
-    rule(`${name} right`, { x: right, y: top }, { x: right, y: bottom }, 1),
-    rule(`${name} foot`, { x: left, y: bottom }, { x: right, y: bottom }, 1),
-  ]
-}
-
 export function tokenRoute(
   {
     parts,
@@ -275,39 +266,46 @@ export function tokenRoute(
     const right = Math.min(width, high + reach, after === undefined ? width : (high + after.low) / 2 - reach / 2)
     const y = top + kit.number("{space.075}")
     const h = headH + gap / 2
-    return [
-      drawBlock({
-        type: "frame",
-        name: `${key(zone.name)} boundary`,
-        props: {
-          box: box({ x: left, y, w: right - left, h }),
-          sizing: fixed,
-          layout: { mode: "none" },
-          fills: [],
-          strokes: [{ kind: "solid", color: { var: "text2" } }],
-          stroke: { weight: "{stroke.thin}", align: "center", dash: "solid" },
-        },
-        children: held.map(({ part, said, flip, rect }) =>
-          serviceMark(
-            {
-              name: key(part.name),
-              words: said,
-              icon: functionalSymbol(part.icon ?? "", part.type, part.name, part.technology, part.does),
-              look: lit.has(part.name.trim()) ? "path" : "plain",
-              rect: { ...rect, x: rect.x - left, y: rect.y - y },
-              flip,
-            },
-            tiled,
-          ),
+    const ceiling = fenceTop - kit.number("{space.050}")
+    const floor = y + h
+    const half = circle / 2 + kit.number("{space.100}")
+    const stems = held.map(({ part }) => centre.get(part.name.trim())!).toSorted((one, two) => one - two)
+    const name = key(zone.name)
+    const lone = held.length === 1 && held[0]!.flip
+    const edges = [
+      [`${name} boundary`, { x: left, y: ceiling }, { x: right, y: ceiling }],
+      [`${name} boundary left`, { x: left, y: ceiling }, { x: left, y: floor }],
+      [`${name} boundary right`, { x: right, y: ceiling }, { x: right, y: floor }],
+      ...[left, ...stems.flatMap((x) => [x - half, x + half]), right]
+        .flatMap((x, index, all) => (index % 2 === 0 ? [[x, all[index + 1]!] as const] : []))
+        .map(
+          ([from, to], index) =>
+            [`${name} boundary base ${String(index + 1)}`, { x: from, y: floor }, { x: to, y: floor }] as const,
         ),
-      }),
-      ...held.flatMap(({ part }) =>
-        stem(
-          `${key(part.name)} domain`,
-          centre.get(part.name.trim())!,
-          y + h,
-          bottom,
-          circle / 2 + kit.number("{space.100}"),
+      ...stems.flatMap((x, index) => [
+        [`${name} stem ${String(index + 1)} left`, { x: x - half, y: floor }, { x: x - half, y: bottom }] as const,
+        [`${name} stem ${String(index + 1)} right`, { x: x + half, y: floor }, { x: x + half, y: bottom }] as const,
+        [`${name} stem ${String(index + 1)} foot`, { x: x - half, y: bottom }, { x: x + half, y: bottom }] as const,
+      ]),
+    ] as const
+    return [
+      ...edges.map(([named, from, to]) => rule(named, from, to, 1)),
+      kit.part(
+        "label",
+        { name, text: zone.name.trim(), size: "small", align: lone ? "right" : "left", emphasis: "muted" },
+        { box: box({ x: left + pad / 2, y: fenceTop, w: right - left - pad, h: label }), sizing: fixed },
+      ),
+      ...held.map(({ part, said, flip, rect }) =>
+        serviceMark(
+          {
+            name: key(part.name),
+            words: said,
+            icon: functionalSymbol(part.icon ?? "", part.type, part.name, part.technology, part.does),
+            look: lit.has(part.name.trim()) ? "path" : "plain",
+            rect,
+            flip,
+          },
+          tiled,
         ),
       ),
     ]
@@ -320,28 +318,6 @@ export function tokenRoute(
       ink.lifeline,
     ),
   )
-  const fences = zones.flatMap((zone) => {
-    const members = ranked.filter(({ layer }) => layer.trim() === zone.name.trim())
-    if (members.length === 0) return []
-    const last = members.includes(ranked.at(-1)!) && ranked.length > 1
-    const first = Math.min(...members.map(({ name }) => centre.get(name.trim())!)) - tile / 2
-    const tail = members.at(-1)!.name
-    const left = last && members.length === 1 ? finish - (spacing.at(-1) ?? width) + pad : first
-    const right = last ? finish : centre.get(tail.trim())! + (after(tail) ?? width) - pad
-    return [
-      kit.part(
-        "label",
-        {
-          name: key(zone.name),
-          text: zone.name.trim(),
-          size: "small",
-          align: last && members.length === 1 ? "right" : "left",
-          emphasis: "muted",
-        },
-        { box: box({ x: left, y: fenceTop, w: right - left, h: label }), sizing: fixed },
-      ),
-    ]
-  })
   if (links.length === 0) refuse("links", "link the participants that exchange tokens")
   return {
     type: "frame",
@@ -358,7 +334,6 @@ export function tokenRoute(
         { name: "Scope", text: caption, size: "caption", emphasis: "muted" },
         { box: box({ x: 0, y: titleH, w: width, h: captionH }), sizing: fixed },
       ),
-      ...fences,
       ...lifelines,
       ...heads,
       ...routes,
