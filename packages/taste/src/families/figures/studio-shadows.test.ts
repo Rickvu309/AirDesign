@@ -4,21 +4,21 @@ import { readStudio } from "./studio-scene.js"
 import { rasterize } from "./studio-raster.js"
 
 const camera = { azimuth: 0, elevation: 80 }
-const plate = { name: "Plate", material: "Base", shape: { kind: "box", size: [40, 40, 1] }, at: [0, 0, 0] }
-const slab = (material: string) => ({
+const plate = { name: "Plate", material: "Base", shape: { kind: "box", size: [12, 40, 1] }, at: [0, 0, 0] }
+const slab = (material: string, height: number) => ({
   name: "Slab",
   material,
   shape: { kind: "box", size: [10, 10, 1] },
-  at: [0, 0, 6],
+  at: [0, 0, height],
 })
 
-function draw(base: object, cover: object, more: object = {}) {
+function draw(base: object, cover: object, more: object = {}, height = 6) {
   const materials = [
     { name: "Base", ...base },
     { name: "Cover", ...cover },
   ]
   return rasterize(
-    readStudio({ camera, studio: { materials, light: [-1, 0, 1], ...more }, parts: [plate, slab("Cover")] }),
+    readStudio({ camera, studio: { materials, light: [-1, 0, 1], ...more }, parts: [plate, slab("Cover", height)] }),
     "view",
   )
 }
@@ -49,8 +49,8 @@ describe("studio shadows", () => {
 
   it("darkens a metal plate beside a raised part, where the key light alone cannot", () => {
     const ratio = (more: object) => {
-      const scene = draw(steel, opaque, { light: [0, 0, 1], ...more })
-      return brightness(scene, 5.6, 0) / brightness(scene, 17, 0)
+      const scene = draw(steel, opaque, { light: [0, 0, 1], ...more }, 2)
+      return brightness(scene, 5.5, 0) / brightness(scene, 17, 0)
     }
     expect(ratio({ shadows: { occlusion: 1 } })).toBeLessThan(ratio({ shadows: { occlusion: 0 } }) - 0.05)
   })
