@@ -108,6 +108,22 @@ insert({kind:"block",block:"figure",parent:slide,studio:{materials:[{name:"Skin"
 - `blend` softens joints over a distance (default 0). Override it per primitive. `subtract:true` carves prior solids.
 - `resolution` sets 16 to 96 cells along the longest side (default 48). Keep details at least two cells wide.
 
+## Gears and fasteners
+
+```
+const slide = insert({kind:"slide"});
+const gear = (teeth, hub) => ({kind:"gear",module:2,teeth,width:10,bore:5,hub});
+const nut = {kind:"fastener",form:"hex nut",size:"M8"};
+const part = (name, shape, at) => ({name,material:"Steel",shape,at});
+insert({kind:"block",block:"figure",parent:slide,studio:{materials:[{name:"Steel",finish:"steel"}]},
+  parts:[part("Pinion",gear(12),[0,0,0]),part("Wheel",gear(29,[24,6]),[41,0,0]),
+    part("Bolt",{...nut,form:"hex bolt",length:30},[0,40,5]),part("Nut",nut,[0,40,-20])]});
+```
+
+- A `gear` centred on z takes `module`, `teeth` 6 to 200, `width`, `bore`, `hub:[diameter,length]`, `pressure` 14.5 to 30 and `helix` -45 to 45 degrees. Put its mate at x = module * (sum of teeth) / 2, turned 180 / its teeth degrees when they are even. Helical mates take opposite `helix`.
+- A `thread` rises `length` from z 0 with `size` M3 to M24, or `diameter` and `pitch`. Add `internal:true` and `outside` for a sleeve, `hand:"left"` to reverse.
+- A `fastener` takes `form` (hex bolt, socket screw, hex nut, washer) and `size`. A bolt's head sits on z 0, its shank runs `length` down. `thread:false` saves triangles. A nut fits whole pitches from its bolt.
+
 ## Frame and check
 
 List each `group` in `groups` with the offset `apart` it travels at `pose.apart` 1, in its real direction of removal. Change `pose`, `camera` or `highlight` across slides.
