@@ -27,7 +27,7 @@ Work in millimetres, z up. End shafts flush at housing faces. Space gear centres
 
 List each `group` in `groups` with the offset `apart` it travels at `pose.apart` 1, in its real direction of removal. Change `pose`, `camera` or `highlight` across slides.
 
-Camera `azimuth` 40 looks from +x+y, 125 from -x+y. `elevation` runs 10 to 80, usually 30, 45 for a dial.
+Camera `azimuth` 40 looks from +x+y, 125 from -x+y. `elevation` runs 10 to 80, usually 30, 45 for a dial. A studio camera also takes `lens` 12 to 400 mm, `target` part, `zoom` 0.1 to 10, `aperture` 1 to 32 and `focus` part or distance.
 
 1. Check `findings({ kind: 'block', block: 'figure', ...figure })`.
 2. After the cover, insert a slide with the claim in a text with `textStyle: 'title'`. Give the figure no `title` or `box`. It takes as much of the body as is free.
