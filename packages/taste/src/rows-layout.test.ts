@@ -98,7 +98,7 @@ describe("C4 rows", () => {
           expect(routes).toHaveLength(links.length)
           expect(lanes.size).toBe(links.length)
           const beside = layers[0]!.children.filter(({ id }) =>
-            /label$/u.test(doom.propOf(grown.doom.nodes.get(id as doom.NodeId), "name") ?? ""),
+            (doom.propOf(grown.doom.nodes.get(id as doom.NodeId), "name") ?? "").endsWith("label"),
           ).length
           for (const route of routes) {
             expect(route.arrows).toEqual(["none", "triangle"])
@@ -205,15 +205,15 @@ describe("C4 gutter limits", () => {
   }
   const { theme } = styles[0]!
   const { size } = formats[0]!
-  const withSays = (says: string) => ({
+  const withMail = (says: string) => ({
     ...props,
-    links: props.links.map((each) => (each.to === "Reservation database" ? { ...each, says } : each)),
+    links: props.links.map((each) => (each.to === "Mail relay" ? { ...each, says } : each)),
   })
 
-  it("names the order that clears a blocked link, and a two-word label clears its own link", () => {
+  it("sets a called system below its caller and names the label too long for that gutter", () => {
     expect(() => block("container-view", props, { theme, size })).toThrow(
-      /List elements in this order, keeping every link: Musician, Reservation database, Booking app, Mail relay/,
+      /shorten "Sends confirmations" on Booking app to Mail relay to two words of 10 characters or fewer/,
     )
-    expect(() => block("container-view", withSays("Saves rows"), { theme, size })).not.toThrow(/shorten "Saves rows"/)
+    expect(() => block("container-view", withMail("Sends mail"), { theme, size })).not.toThrow()
   })
 })

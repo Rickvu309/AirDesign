@@ -17,14 +17,6 @@ function said(name: string, props: Props): string | undefined {
   }
 }
 
-const reordered = (props: Props, note: string) => {
-  const order = /in this order, keeping every link: (.*?)(?:\.|$)/mu.exec(note)![1]!.split(", ")
-  const elements = [...(props.elements as Entry[])].sort(
-    (a, b) => order.indexOf(String(a.name)) - order.indexOf(String(b.name)),
-  )
-  return { ...props, elements }
-}
-
 const componentView: Props = {
   finding: "Every invoice request is taxed before it is saved",
   zones: [
@@ -401,32 +393,19 @@ const requestPath: Props = {
 }
 
 describe("architecture refusals name the exact change", () => {
-  it("orders C4 cards so a link that skips a card routes", () => {
-    const note = said("component-view", componentView)!
-    expect(note).toContain(
-      'there is no clear gutter for "Tax check to Invoice totals": Accounts app to Invoice intake skips Tax check',
-    )
-    expect(note).toContain(
-      "List elements in this order, keeping every link: Tax check, Invoice intake, Invoice totals, Invoice store",
-    )
-    expect(said("component-view", reordered(componentView, note))).toBeUndefined()
+  it("orders a C4 chain itself so a link never skips a card", () => {
+    expect(said("component-view", componentView)).toBeUndefined()
   })
 
-  it("adds the cut a reordered C4 view still needs to fit the slide", () => {
+  it("names the overflow of a C4 view that its own order cannot fit", () => {
     const crowded = {
       ...sends,
       elements: (sends.elements as Entry[]).map((each) =>
         each.name === "Booking app" ? { ...each, does: "Takes reservations from bands" } : each,
       ),
     }
-    const note = said("container-view", crowded)!
-    expect(note).toContain("Booking app to Mail relay skips Reservation store")
-    expect(note).toContain(
-      "keeping every link: Musician, Reservation store, Booking app, Mail relay. That order is a little too tall: cut ",
-    )
-    const next = said("container-view", reordered(crowded, note))!
-    expect(next).toMatch(
-      /needs \d+ px of height and a slide's body holds 680 px\. Over by \d+ px\. Cheapest cut that fits: /u,
+    expect(said("container-view", crowded)).toMatch(
+      /needs \d+ px of height and a slide's body holds 680 px\. Over by \d+ px\./u,
     )
   })
 
