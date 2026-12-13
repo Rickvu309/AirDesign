@@ -2,7 +2,7 @@ import { figureCaps } from "./facts.js"
 import { counts } from "../../tree/index.js"
 
 const span = figureCaps.parts + 1
-const pick = counts({ settle: 0.35, inner: 0.8, sliver: 0.005, least: 2 })
+const pick = counts({ settle: 0.35, inner: 0.8, maxAspect: 200, least: 2 })
 
 export const faceId = (part: number, copy: number) => copy * span + part
 export const partAt = (pixel: number) => (pixel % span) - 1
@@ -97,7 +97,7 @@ export function anchors(mask: Mask, parts: readonly number[]) {
   if (!parts.length) return new Map<number, number>()
   const wanted = new Set(parts)
   const { depth, seen } = clearance(mask, wanted)
-  const least = Math.max(pick.least, Math.max(mask.width, mask.height) * pick.sliver)
+  const least = Math.max(pick.least, Math.max(mask.width, mask.height) / pick.maxAspect)
   return new Map(
     [...wanted].flatMap((part) => {
       const copies = seen.filter((s) => partAt(s.pixel) === part).sort((a, b) => a.pixel - b.pixel)
