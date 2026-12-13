@@ -1,14 +1,14 @@
 import type { Emit } from "./mesh-math.js"
 import { refuse } from "./mesh-math.js"
 import { fastener } from "./mesh-fastener.js"
-import { gear } from "./mesh-gear.js"
+import { gearFields, gears } from "./mesh-gear-forms.js"
 import type { Shape } from "./mesh-machine-kit.js"
 import { thread } from "./mesh-thread.js"
 
 const machines: Readonly<
   Record<string, readonly [readonly string[], (shape: Shape, emit: Emit, phase: number) => void]>
 > = {
-  gear: [["module", "teeth", "width", "bore", "hub", "pressure", "helix"], gear],
+  gear: [gearFields, gears],
   thread: [["size", "diameter", "pitch", "length", "internal", "outside", "hand", "segments"], thread],
   fastener: [["form", "size", "length", "thread", "segments"], fastener],
 }
