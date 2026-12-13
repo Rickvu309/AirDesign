@@ -3,6 +3,7 @@ import { annotatedPicture } from "../../blocks/show/annotated-picture/block.js"
 import { apiExample } from "../../blocks/show/api-example/block.js"
 import { cardGrid } from "../../blocks/show/card-grid/block.js"
 import { caseCard } from "../../blocks/show/case-card/block.js"
+import { character } from "../../blocks/show/character/block.js"
 import { codeBlock } from "../../blocks/show/code-block/block.js"
 import { contact } from "../../blocks/show/contact/block.js"
 import { conversation } from "../../blocks/show/conversation/block.js"
@@ -34,6 +35,7 @@ export const show = inNeed("show", [
   apiExample,
   cardGrid,
   caseCard,
+  character,
   codeBlock,
   contact,
   conversation,

@@ -303,6 +303,7 @@ export function checkHandEdit(
 }
 
 const places: ReadonlySet<string> = new Set([
+  "character gaze",
   "do-and-dont headings",
   "pros-and-cons headings",
   "trade-off-scale levels",
@@ -313,6 +314,7 @@ const withoutRepeatedItemText: ReadonlySet<string> = new Set([
   "business-model-canvas",
   "callout-box",
   "candlestick",
+  "character",
   "customer-quote",
   "definition",
   "five-forces",

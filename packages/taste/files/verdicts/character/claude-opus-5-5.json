@@ -1,0 +1,103 @@
+{
+  "block": "character",
+  "definition": "sha256:e1214fdcf5ed6ad79c78992145988e22e8041e9f702e4a19b6aa241c0af6b506",
+  "checklist": "sha256:4aaed9c3eb47fd427efb7b77c12e7e618c8220524454885035dc056ba957efd8",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-13",
+  "images": {
+    "house": "sha256:94ad196bfbd723b7a39b6bf46df42fac6e1f317feacd33e3d550f4e7fec6d10d"
+  },
+  "answers": {
+    "house": {
+      "character-head-count": {
+        "answer": "yes",
+        "evidence": "Under the bob the skull runs from about y 302 to the pointed chin at y 402, roughly 100 px; the black shoes end near y 948, close to 6.5 heads."
+      },
+      "character-head-unit": {
+        "answer": "yes",
+        "evidence": "The elbow seams cross both arms near y 545, a little above the skirt's gathered waist at about 570, and the mitten hands end near y 718, in the upper half of the skirt."
+      },
+      "character-joints-bend": {
+        "answer": "yes",
+        "evidence": "The forearms tilt a few degrees outward and forward from the elbows and the shins drop straight from under the hem; no elbow or knee reverses."
+      },
+      "character-line-weight": {
+        "answer": "yes",
+        "evidence": "A heavy navy contour rings the hair, rounded shoulders, arms, skirt and shoes, while the bust line, elbow seams, collar V and lower eyelids are hairline strokes."
+      },
+      "character-limbs-joined": {
+        "answer": "yes",
+        "evidence": "Each sleeve rises into a smooth rounded shoulder cap that meets the bodice in one closed curve, and the legs leave the skirt hem as closed tubes with no loose ends."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:5143367fa3be5c1d85ac23292e74e6df3808271a960c192d7ffceb6f2dd991d9",
+      "checklist": "sha256:ba44c90a66adb7e746108609c438b73b76a5a8119759ae8790089145b77be459",
+      "images": {
+        "house": "sha256:9da4ef82185fcb086cdc28c6aaba6dc62d725a9e39b0cba91e2a8069bf486145"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "character-head-count": {
+            "answer": "yes",
+            "evidence": "The standing teen measures about 660 px from hair top to shoe soles against a skull of about 100 px, roughly 6.5 heads."
+          },
+          "character-head-unit": {
+            "answer": "yes",
+            "evidence": "With both arms hanging, the elbow joint lines sit at about y 540 just above the skirt waistband at 565, and the hands hang level with the skirt's upper third where the crotch falls."
+          },
+          "character-joints-bend": {
+            "answer": "yes",
+            "evidence": "Both elbows bend slightly forward and both knees stay straight under the skirt; no joint folds backwards."
+          },
+          "character-line-weight": {
+            "answer": "yes",
+            "evidence": "A thick dark contour runs round the whole figure, while the chest seam, arm joint arcs, collar and lower lids are drawn in hairline strokes."
+          },
+          "character-limbs-joined": {
+            "answer": "yes",
+            "evidence": "Arms meet the shoulders and legs leave the skirt hem as closed outlines; each joint shows a fine overlap arc rather than a gap."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:798f89fb484722e4dfc0e3fa9f18b4927b311134bef1d5365734b0c5a4d0a857",
+      "checklist": "sha256:4aaed9c3eb47fd427efb7b77c12e7e618c8220524454885035dc056ba957efd8",
+      "images": {
+        "house": "sha256:9a3f2ea32f34a3a1b927a44975f9ba916ea72fda2a8596bb2e5467803bfcf217"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "character-head-count": {
+            "answer": "yes",
+            "evidence": "The skull crown sits just under the hair top near y 300 and the chin near y 402, one head of about 102 px; the shoe soles reach y 948, about 6.4 heads, a teen."
+          },
+          "character-head-unit": {
+            "answer": "yes",
+            "evidence": "The elbow arcs at about y 545 sit just above the skirt waistband at 570, and the mitten hands hang to about y 685, in the skirt's upper half where the crotch would fall."
+          },
+          "character-joints-bend": {
+            "answer": "yes",
+            "evidence": "Both forearms angle slightly forward of the upper arms and both shins run straight down from the skirt; nothing folds backwards."
+          },
+          "character-line-weight": {
+            "answer": "yes",
+            "evidence": "The outline round hair, arms, skirt and legs is a thick navy line, while the bust seam, sleeve arcs, collar and ribbon edges are hairlines."
+          },
+          "character-limbs-joined": {
+            "answer": "yes",
+            "evidence": "Each upper arm grows out of the shoulder as one closed shape with a fine arc where it overlaps the chest, and each leg leaves the skirt hem with no gap."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -196,6 +196,7 @@ door:
         MeasureLayout,
         MeasureProbe,
         Outline,
+        PathSegment,
         PlacedBox,
         Site,
         adjustDefaults,
@@ -229,7 +230,9 @@ door:
         siteSpot,
         slideBackground,
         solveLayout,
+        splinePath,
         spotAlong,
+        taperedPath,
         textArea,
         textLooks,
       ]

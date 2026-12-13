@@ -1,0 +1,19 @@
+dependencies: [packages/doom, packages/taste/src/tree]
+enforce_folder_privacy: true
+visible_to: []
+public: [index.ts]
+max_public_names: 24
+max_lines: 1100
+layout: ["*.ts", "*.json", "testing/*.ts"]
+door:
+  index.ts:
+    character.ts: [BuildName, CharacterSpec, Fields, Look, Shot, buildNames, characterCaps, drawCharacter, shots]
+    ink.ts: [Stroke]
+    view.ts: [View, project]
+    layers.ts: [characterLayers]
+    head.ts: [expressionNames, eyeStyles, markNames]
+    hair.ts: [hairInks, hairStyles]
+    hands.ts: [handShapes]
+    poses.ts: [poseNames]
+    outfits.ts: [outfitNames]
+    skeleton.ts: [poseJoints]

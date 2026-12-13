@@ -1,0 +1,96 @@
+import * as doom from "@airdesign/doom"
+import { describe, expect, it } from "vitest"
+
+import { block, formats, styles } from "../../../index.js"
+import { poseNames, shots } from "../../../families/manga/index.js"
+
+const neutral = styles.find(({ id }) => id === "neutral")!.theme
+const size = formats[0]!.size
+
+const tree = (props: object) => block("character", props, { theme: neutral, size, room: { w: 220, h: 400 } })
+const refusal = (props: object) => {
+  try {
+    tree(props)
+  } catch (error) {
+    return (error as Error).message
+  }
+  return "accepted"
+}
+type Node = { readonly type?: string; readonly children?: readonly Node[] }
+const shapes = (node: Node): number =>
+  node.type === "shape" ? 1 : (node.children ?? []).reduce((sum, each) => sum + shapes(each), 0)
+
+type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
+function laid(props: object, room: { readonly w: number; readonly h: number }) {
+  const grown = doom.doomFromTree({
+    theme: neutral,
+    size,
+    slides: [{ children: [block("character", props, { theme: neutral, size, room })] }],
+  })
+  const boxes = new Map<string, Box>()
+  const walk = (nodes: readonly doom.Resolved[], at: { readonly x: number; readonly y: number }) => {
+    for (const node of nodes) {
+      const own = { x: at.x + node.box.x, y: at.y + node.box.y, w: node.box.w, h: node.box.h }
+      const name = doom.propOf(grown.doom.nodes.get(node.id as doom.NodeId)!, "name") ?? ""
+      if (!boxes.has(name)) boxes.set(name, own)
+      walk(node.children, own)
+    }
+  }
+  walk(doom.resolveSlide(grown.doom, grown.slides[0]!, doom.measureWith({})), { x: 0, y: 0 })
+  return boxes
+}
+
+describe("the character's framing", () => {
+  for (const room of [
+    { w: 700, h: 1000 },
+    { w: 1200, h: 700 },
+    { w: 800, h: 800 },
+  ])
+    it(`keeps the head round and crops to the shot in a ${String(room.w)} by ${String(room.h)} box`, () => {
+      const full = laid({ shot: "full" }, room)
+      const bust = laid({ shot: "bust" }, room)
+      const face = laid({ shot: "face" }, room)
+      for (const boxes of [full, bust, face]) {
+        expect(boxes.get("Character")).toMatchObject({ w: room.w, h: room.h })
+        const head = boxes.get("Head")!
+        expect(head.w / head.h).toBeGreaterThan(0.7)
+        expect(head.w / head.h).toBeLessThan(1)
+      }
+      const height = (boxes: Map<string, Box>) => boxes.get("Head")!.h
+      expect(height(bust)).toBeGreaterThan(height(full) * 2)
+      expect(height(face)).toBeGreaterThan(height(bust))
+      expect(height(face)).toBeGreaterThan(Math.min(room.w, room.h) * 0.3)
+    })
+})
+
+describe("the character", () => {
+  it("draws a standing teen from no props", () => {
+    expect(shapes(tree({}))).toBeGreaterThan(20)
+  })
+
+  it("stays under its layer cap for every pose and shot", () => {
+    const marks = ["blush", "sweat", "anger"]
+    for (const pose of poseNames) expect(shapes(tree({ pose, view: { turn: 35 }, marks }))).toBeLessThanOrEqual(120)
+    for (const shot of shots) expect(shapes(tree({ shot, view: { turn: -45 }, marks }))).toBeLessThanOrEqual(120)
+  })
+
+  it("refuses unknown names and lists the names it knows", () => {
+    expect(refusal({ expression: "smug" })).toMatch(/neutral, smile, laugh, angry/)
+    expect(refusal({ pose: "dance" })).toMatch(/stand \| walk \| run \| sit \| point/)
+    expect(refusal({ look: { hair: "mohawk" } })).toMatch(/hair: bob \| short \| long/)
+    expect(refusal({ pose: { joints: { tail: [0, 0, 0] } } })).toMatch(/joints pelvis, spine/)
+    expect(refusal({ view: { turn: 400 } })).toMatch(/turn: -360 to 360/)
+    expect(refusal({ pose: { name: "walk", joints: { rightShoulder: [80, 0, 20] }, hands: { right: "point" } } })).toBe(
+      "accepted",
+    )
+  })
+
+  it("keeps its box when an update changes the expression and pose", () => {
+    const first = tree({ expression: "smile", pose: "walk" })
+    const next = tree({ expression: "angry", pose: "point" })
+    expect(JSON.stringify(next)).not.toEqual(JSON.stringify(first))
+    const box = (node: unknown) => JSON.stringify(node).match(/"box":\{[^}]*\}/)?.[0]
+    expect(box(next)).toEqual(box(first))
+    expect(box(first)).toMatch(/"w":220,"h":400/)
+  })
+})

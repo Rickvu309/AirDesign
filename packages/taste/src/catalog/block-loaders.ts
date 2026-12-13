@@ -217,6 +217,7 @@ export const blockLoaders = {
     "api-example": () => import("../blocks/show/api-example/block.js"),
     "card-grid": () => import("../blocks/show/card-grid/block.js"),
     "case-card": () => import("../blocks/show/case-card/block.js"),
+    character: () => import("../blocks/show/character/block.js"),
     "code-block": () => import("../blocks/show/code-block/block.js"),
     contact: () => import("../blocks/show/contact/block.js"),
     conversation: () => import("../blocks/show/conversation/block.js"),

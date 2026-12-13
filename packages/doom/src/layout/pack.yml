@@ -19,7 +19,8 @@ door:
     measure.ts: [Measure, MeasureLayout, MeasureProbe, charsByFace, measureWith, measureWithLayout, textLooks]
     outline.ts: [Outline, ellipsePath, outlineOf, roundedRectPath, segmentsPath]
     path-fades.ts: [FadeStep, pathFadeSteps]
-    path-segments.ts: [pathSegments]
+    path-segments.ts: [PathSegment, pathSegments]
+    path-taper.ts: [splinePath, taperedPath]
     place-slide.ts: [Bounds, PlacedBox, boundsOf, cornersOf, placeBox, placeBoxes, placeSlide]
     preset-geometry.ts:
       [Site, adjustDefaults, boxAroundWords, presetHolds, presetOutline, shapeGeometry, shapeNames, siteSpot, textArea]
