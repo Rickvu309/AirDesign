@@ -68,7 +68,7 @@
     },
     {
       "id": "capability-map-three-levels",
-      "rule": "Can the reader follow three levels of enclosure from each named domain through a capability to its nested subcapabilities?",
+      "rule": "Can the reader follow three levels from each named domain, which heads its column, through each capability field to the subcapabilities it holds?",
       "source": {
         "id": "G4-ESTATE-SAP-BUSINESS",
         "section": "Business Capability Map: SAP’s three-level hierarchy uses domain, area and capability; AirDesign names the bottom two levels capability and subcapability."
