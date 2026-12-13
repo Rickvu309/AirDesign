@@ -1,12 +1,12 @@
 dependencies: [packages/doom, packages/taste/src/tree]
 enforce_folder_privacy: true
 public: [index.ts]
-max_public_names: 12
+max_public_names: 14
 max_lines: 320
 layout: ["*.ts"]
 door:
   index.ts:
-    construction.ts: [shapes]
+    construction.ts: [shapes, ribbon]
     found.ts: [found, Found]
     placed.ts: [placed, Placed, Refused]
     shape-def.ts: [Paint, Param, ShapeDef, Stroke, Values]

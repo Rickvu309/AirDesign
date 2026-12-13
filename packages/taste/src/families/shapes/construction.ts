@@ -3,7 +3,7 @@ import type { ShapeDef, Stroke } from "./shape-def.js"
 const r = (value: number) => Math.round(value * 100) / 100
 const pair = (x: number, y: number) => String(r(x)) + " " + String(r(y))
 
-function ribbon(points: readonly (readonly [number, number, number])[]): string {
+export function ribbon(points: readonly (readonly [number, number, number])[]): string {
   const side = (sign: number) =>
     points.map(([x, y, w], i) => {
       const [ax, ay] = points[Math.max(i - 1, 0)]!
