@@ -126,7 +126,7 @@ describe("a block's checklist", () => {
     const ids = (name: string) => checklistOf(name).map(({ id }) => id)
     expect(ids("calendar-heat-map")).toContain("legend-contrast")
     expect(ids("calendar-heat-map")).not.toContain("legend-second-cue")
-    expect(ids("architecture")).toContain("legend-second-cue")
+    expect(ids("bubble")).toContain("legend-second-cue")
   })
 
   it("holds the block card's rules, then the rules of the carded parts it draws with", () => {
