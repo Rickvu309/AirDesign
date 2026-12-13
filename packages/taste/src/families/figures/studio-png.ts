@@ -29,6 +29,9 @@ const near = counts({
   gain: 0.75,
   step: 1.02,
   slack: 1.01,
+  gentle: 1.35,
+  smooth: 1,
+  firm: 2,
 })
 
 const table = Uint32Array.from({ length: png.alphabet }, (_, i) => {
@@ -94,9 +97,13 @@ export function fitted(raster: Raster, limit: number, shrink: (raster: Raster, f
   const exact = encoded(raster)
   if (exact.length <= limit) return exact
   const over = exact.length / limit
+  if (over <= near.gentle) {
+    const gentle = encoded(nearLossless(raster, near.smooth), near.level)
+    if (gentle.length <= limit) return gentle
+  }
   let factor = over > near.skipFullAbove ? Math.sqrt(over * near.gain) : 1
   for (;;) {
-    const asset = encoded(nearLossless(factor > 1 ? shrink(raster, factor) : raster), near.level)
+    const asset = encoded(nearLossless(factor > 1 ? shrink(raster, factor) : raster, near.firm), near.level)
     if (asset.length <= limit) return asset
     factor *= Math.max(near.step, Math.sqrt(asset.length / limit) * near.slack)
   }
@@ -133,7 +140,7 @@ function busyness({ width, height, pixels }: Raster) {
   return blurred(blurred(curve, width, height, 1, width), height, width, width, 1)
 }
 
-export function nearLossless(raster: Raster): Raster {
+export function nearLossless(raster: Raster, floor = 0): Raster {
   const { width, height, pixels } = raster
   const out = new Uint8ClampedArray(pixels)
   const busy = busyness(raster)
@@ -142,7 +149,7 @@ export function nearLossless(raster: Raster): Raster {
     for (let x = 0; x < width; x++) {
       const i = (y * width + x) * png.word
       if (pixels[i + png.alpha] !== png.mask) continue
-      const allowed = Math.min(near.tolerance, Math.floor(busy[y * width + x]! / near.busy))
+      const allowed = Math.max(floor, Math.min(near.tolerance, Math.floor(busy[y * width + x]! / near.busy)))
       if (allowed <= 0) continue
       const step = 2 * allowed + 1
       for (let c = 0; c < png.alpha; c++) {

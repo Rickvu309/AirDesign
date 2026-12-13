@@ -1,3 +1,4 @@
+import { embeddedPngLimits } from "@airdesign/doom"
 import { counts } from "../../tree/index.js"
 import type { Point } from "./camera.js"
 import { type Faces, stride } from "./studio-scene.js"
@@ -9,9 +10,8 @@ const layout = counts({ id: 18, vertex: 6, nx: 3, ny: 4, nz: 5 })
 
 export const pixelCenter = 1 / 2
 export const sampling = counts({
-  maxSide: 2100,
-  oversample: 1.6,
-  pixels: 2400000,
+  maxSide: embeddedPngLimits.side - 1,
+  pixels: 1600000,
   minArea: 1e-10,
   clipAfter: 12,
   steps: 80_000_000,
@@ -51,20 +51,30 @@ function extent(faces: Faces, { u, v }: Basis) {
   return { x0, y0, x1, y1 }
 }
 
-export function sweep(faces: Faces, basis: Basis, resolution: number, clear?: Float32Array, around?: Bounds) {
+export function sweep(
+  faces: Faces,
+  basis: Basis,
+  resolution: number,
+  clear?: Float32Array,
+  around?: Bounds,
+  shift: readonly [number, number] = [0, 0],
+) {
   const { u, v, direction: w } = basis
-  const { x0, x1, y0, y1 } = cover(extent(faces, basis), around)
-  const span = Math.max(x1 - x0, y1 - y0)
+  const bounds = cover(extent(faces, basis), around)
+  const { x1, y1 } = bounds
+  const span = Math.max(x1 - bounds.x0, y1 - bounds.y0)
   if (!(span > 0)) return fail("parts", "the studio model has no visible extent")
   const scale =
       (resolution === 0
         ? Math.min(
             sampling.maxSide,
-            Math.sqrt((sampling.pixels * span) / Math.max(Math.min(x1 - x0, y1 - y0), span / 2)),
+            Math.sqrt((sampling.pixels * span) / Math.max(Math.min(x1 - bounds.x0, y1 - bounds.y0), span / 2)),
           )
         : resolution) / span,
-    width = Math.max(1, Math.ceil((x1 - x0) * scale)),
-    height = Math.max(1, Math.ceil((y1 - y0) * scale))
+    width = Math.max(1, Math.ceil((x1 - bounds.x0) * scale)),
+    height = Math.max(1, Math.ceil((y1 - bounds.y0) * scale))
+  const x0 = bounds.x0 + shift[0] / scale,
+    y0 = bounds.y0 + shift[1] / scale
   const sampleCount = width * height
   const depth = new Float32Array(sampleCount).fill(-Infinity)
   const visible = basis === camera
