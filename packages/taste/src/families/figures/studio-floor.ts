@@ -113,30 +113,32 @@ export function contact(map: Footprint, camera: Camera, strength: number, key?: 
     y1: along(lower + 1) * sinE - ground * cosE,
   }
   const paint = (pass: Pass, pixels: Uint8ClampedArray) => {
-    for (let y = 0, i = 0; y < pass.height; y++) {
-      const screenY = pass.y0 + (y + 1 / 2) / pass.scale
-      const depth = (ground + screenY * cosE) / sinE
-      const row = (screenY * sinE + depth * cosE - map.y0) * map.scale - 1 / 2 + pad
-      const r = Math.floor(row),
-        fy = row - r
-      for (let x = 0; x < pass.width; x++, i++) {
-        if (pass.ids[i] || r < 0 || r + 1 >= height) continue
-        const col = (pass.x0 + (x + 1 / 2) / pass.scale - map.x0) * map.scale - 1 / 2 + pad
-        const c = Math.floor(col),
-          fx = col - c
-        if (c < 0 || c + 1 >= width) continue
-        const at = r * width + c
-        const value =
-          (shade[at]! * (1 - fx) + shade[at + 1]! * fx) * (1 - fy) +
-          (shade[at + width]! * (1 - fx) + shade[at + width + 1]! * fx) * fy
-        const start = i * contactShadow.channels
-        const alpha = pixels[start + contactShadow.alpha]!
-        const combined = alpha + value * (contactShadow.max - alpha)
-        if (alpha && combined > alpha) {
-          for (let j = 0; j < contactShadow.alpha; j++) pixels[start + j] = (pixels[start + j]! * alpha) / combined
-        }
-        pixels[start + contactShadow.alpha] = combined
+    for (let y = 0; y < pass.height; y++) paintRow(pass, pixels, y)
+  }
+  const paintRow = (pass: Pass, pixels: Uint8ClampedArray, y: number) => {
+    let i = y * pass.width
+    const screenY = pass.y0 + (y + 1 / 2) / pass.scale
+    const depth = (ground + screenY * cosE) / sinE
+    const row = (screenY * sinE + depth * cosE - map.y0) * map.scale - 1 / 2 + pad
+    const r = Math.floor(row),
+      fy = row - r
+    for (let x = 0; x < pass.width; x++, i++) {
+      if (pass.ids[i] || r < 0 || r + 1 >= height) continue
+      const col = (pass.x0 + (x + 1 / 2) / pass.scale - map.x0) * map.scale - 1 / 2 + pad
+      const c = Math.floor(col),
+        fx = col - c
+      if (c < 0 || c + 1 >= width) continue
+      const at = r * width + c
+      const value =
+        (shade[at]! * (1 - fx) + shade[at + 1]! * fx) * (1 - fy) +
+        (shade[at + width]! * (1 - fx) + shade[at + width + 1]! * fx) * fy
+      const start = i * contactShadow.channels
+      const alpha = pixels[start + contactShadow.alpha]!
+      const combined = alpha + value * (contactShadow.max - alpha)
+      if (alpha && combined > alpha) {
+        for (let j = 0; j < contactShadow.alpha; j++) pixels[start + j] = (pixels[start + j]! * alpha) / combined
       }
+      pixels[start + contactShadow.alpha] = combined
     }
   }
   return { bounds, paint }

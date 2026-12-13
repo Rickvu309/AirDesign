@@ -15,6 +15,8 @@ const png = counts({
   batch: 8192,
   quick: 2,
   alpha: 3,
+  bytesPerGroup: 3,
+  charsPerGroup: 4,
 })
 
 const near = counts({
@@ -51,21 +53,35 @@ function predict(left: number, above: number, corner: number) {
   return dl <= da && dl <= dc ? left : da <= dc ? above : corner
 }
 
-export function encoded({ width, height, pixels }: Raster, level: 2 | 6 = png.quick) {
+function filtered(pixels: Uint8ClampedArray, scan: Uint8Array, stride: number, y: number) {
+  let to = y * (stride + 1)
+  scan[to++] = png.paeth
+  for (let x = 0; x < stride; x++) {
+    const i = y * stride + x
+    const left = x >= png.word ? pixels[i - png.word]! : 0
+    const above = y ? pixels[i - stride]! : 0
+    const corner = y && x >= png.word ? pixels[i - stride - png.word]! : 0
+    scan[to++] = pixels[i]! - predict(left, above, corner)
+  }
+}
+
+const prefix = "data:image/png;base64,"
+
+type Packed = { width: number; height: number; zip: Uint8Array }
+
+function packed({ width, height, pixels }: Raster, level: 2 | 6 = png.quick): Packed {
   const stride = pixels.length / height
   const scan = new Uint8Array((stride + 1) * height)
-  for (let y = 0; y < height; y++) {
-    let to = y * (stride + 1)
-    scan[to++] = png.paeth
-    for (let x = 0; x < stride; x++) {
-      const i = y * stride + x
-      const left = x >= png.word ? pixels[i - png.word]! : 0
-      const above = y ? pixels[i - stride]! : 0
-      const corner = y && x >= png.word ? pixels[i - stride - png.word]! : 0
-      scan[to++] = pixels[i]! - predict(left, above, corner)
-    }
-  }
-  const zip = zlibSync(scan, { level })
+  for (let y = 0; y < height; y++) filtered(pixels, scan, stride, y)
+  return { width, height, zip: zlibSync(scan, { level }) }
+}
+
+const sizeOf = ({ zip }: Packed) =>
+  prefix.length + png.charsPerGroup * Math.ceil((png.overhead + zip.length) / png.bytesPerGroup)
+
+export const encoded = (raster: Raster, level: 2 | 6 = png.quick) => written(packed(raster, level))
+
+function written({ width, height, zip }: Packed) {
   const out = new Uint8Array(png.overhead + zip.length)
   const view = new DataView(out.buffer)
   out.set([png.start, ...new TextEncoder().encode("PNG\r\n\x1a\n")])
@@ -92,32 +108,32 @@ export function encoded({ width, height, pixels }: Raster, level: 2 | 6 = png.qu
   chunk("IEND", new Uint8Array())
   let text = ""
   for (let i = 0; i < out.length; i += png.batch) text += String.fromCharCode(...out.subarray(i, i + png.batch))
-  return "data:image/png;base64," + btoa(text)
+  return prefix + btoa(text)
 }
 
 export function fitted(raster: Raster, limit: number, shrink: (raster: Raster, factor: number) => Raster) {
-  const exact = encoded(raster)
-  if (exact.length <= limit) return exact
-  const over = exact.length / limit
+  const exact = packed(raster)
+  if (sizeOf(exact) <= limit) return written(exact)
+  const over = sizeOf(exact) / limit
   if (over <= near.gentle) {
     const smooth = nearLossless(raster, near.smooth)
-    const quick = over <= near.quickGentle ? encoded(smooth) : undefined
-    if (quick && quick.length <= limit) return quick
-    const gentle = encoded(smooth, near.level)
-    if (gentle.length <= limit) return gentle
+    const quick = over <= near.quickGentle ? packed(smooth) : undefined
+    if (quick && sizeOf(quick) <= limit) return written(quick)
+    const gentle = packed(smooth, near.level)
+    if (sizeOf(gentle) <= limit) return written(gentle)
   }
   let factor = over > near.skipFullAbove ? Math.sqrt(over * near.gain) : 1
   for (;;) {
-    const asset = encoded(nearLossless(factor > 1 ? shrink(raster, factor) : raster, near.firm), near.level)
-    if (asset.length <= limit) return asset
+    const asset = packed(nearLossless(factor > 1 ? shrink(raster, factor) : raster, near.firm), near.level)
+    if (sizeOf(asset) <= limit) return written(asset)
     const penalty = factor > 1 ? 1 : near.resample
-    factor *= Math.max(near.step, Math.sqrt((asset.length / limit) * penalty) * near.slack)
+    factor *= Math.max(near.step, Math.sqrt((sizeOf(asset) / limit) * penalty) * near.slack)
   }
 }
 
 function blurred(from: Float32Array, along: number, across: number, step: number, jump: number) {
   const to = new Float32Array(from.length)
-  for (let b = 0; b < across; b++)
+  const line = (b: number) => {
     for (let a = 0; a < along; a++) {
       const lo = Math.max(0, a - near.reach),
         hi = Math.min(along - 1, a + near.reach)
@@ -125,6 +141,8 @@ function blurred(from: Float32Array, along: number, across: number, step: number
       for (let k = lo; k <= hi; k++) sum += from[b * jump + k * step]!
       to[b * jump + a * step] = sum / (hi - lo + 1)
     }
+  }
+  for (let b = 0; b < across; b++) line(b)
   return to
 }
 
@@ -135,7 +153,7 @@ function busyness({ width, height, pixels }: Raster) {
     luma[i] = near.red * pixels[at]! + near.green * pixels[at + 1]! + near.blue * pixels[at + 2]!
   }
   const curve = new Float32Array(luma.length)
-  for (let y = 0; y < height; y++)
+  const row = (y: number) => {
     for (let x = 0; x < width; x++) {
       const i = y * width + x,
         c = luma[i]!
@@ -143,6 +161,8 @@ function busyness({ width, height, pixels }: Raster) {
         Math.abs(2 * c - (x ? luma[i - 1]! : c) - (x + 1 < width ? luma[i + 1]! : c)) +
         Math.abs(2 * c - (y ? luma[i - width]! : c) - (y + 1 < height ? luma[i + width]! : c))
     }
+  }
+  for (let y = 0; y < height; y++) row(y)
   return blurred(blurred(curve, width, height, 1, width), height, width, width, 1)
 }
 
@@ -151,7 +171,7 @@ export function nearLossless(raster: Raster, floor = 0): Raster {
   const out = new Uint8ClampedArray(pixels)
   const busy = floor < near.tolerance ? busyness(raster) : undefined
   const stride = pixels.length / height
-  for (let y = 0; y < height; y++)
+  const row = (y: number) => {
     for (let x = 0; x < width; x++) {
       const i = (y * width + x) * png.word
       if (pixels[i + png.alpha] !== png.mask) continue
@@ -171,5 +191,7 @@ export function nearLossless(raster: Raster, floor = 0): Raster {
         out[i + c] = Math.abs(r - v) <= allowed && r >= 0 && r <= png.mask ? r : v
       }
     }
+  }
+  for (let y = 0; y < height; y++) row(y)
   return { width, height, pixels: out }
 }

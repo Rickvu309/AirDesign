@@ -29,45 +29,72 @@ export function edges(pass: Pass) {
   const { width, height } = pass
   const seam = new Uint8Array(width * height)
   const differ = (i: number, j: number) => !same(pass, i, pass, j) || facing(pass, i, pass, j) < rook.crease
-  for (let y = 0, i = 0; y < height; y++)
-    for (let x = 0; x < width; x++, i++) {
+  const row = (y: number) => {
+    for (let x = 0, i = y * width; x < width; x++, i++) {
       if (x + 1 < width && differ(i, i + 1)) seam[i] = seam[i + 1] = 1
       if (y + 1 < height && differ(i, i + width)) seam[i] = seam[i + width] = 1
     }
+  }
+  for (let y = 0; y < height; y++) row(y)
   return seam
 }
 
 export function antialias(pass: Pass, seam: Uint8Array, image: Raster, sweepAt: (shift: Shift) => Pass): Raster {
-  const { width, height } = pass
+  const { width, height, ids, front, normals, glassNormals } = pass
   const count = width * height
   const base = image.pixels
   const sum = new Float32Array(count * pixel.channels)
-  for (const shift of shifts) {
-    const sub = sweepAt(shift)
-    for (let y = 0, i = 0; y < height; y++)
-      for (let x = 0; x < width; x++, i++) {
-        if (!seam[i]) continue
-        let best = i,
-          score = -Infinity
-        for (let dy = -1; dy <= 1; dy++) {
-          if (y + dy < 0 || y + dy >= height) continue
-          for (let dx = -1; dx <= 1; dx++) {
-            if (x + dx < 0 || x + dx >= width) continue
-            const j = i + dy * width + dx
-            if (!same(sub, i, pass, j)) continue
-            const fit = facing(sub, i, pass, j) - (dx * dx + dy * dy) * Number.EPSILON
-            if (fit > score) {
-              score = fit
-              best = j
-            }
+  const glassy = front.length > 0
+  const spots: number[] = [],
+    starts = new Int32Array(height + 1)
+  for (let i = 0; i < count; i++) if (seam[i]) spots.push(i)
+  for (let y = 0, k = 0; y <= height; y++) {
+    while (k < spots.length && spots[k]! < y * width) k++
+    starts[y] = k
+  }
+  const row = (sub: Pass, y: number) => {
+    for (let k = starts[y]!; k < starts[y + 1]!; k++) {
+      const i = spots[k]!,
+        x = i - y * width
+      const id = sub.ids[i]!,
+        glass = glassy ? sub.front[i]! : 0
+      const p = i * pixel.rgb
+      const n0 = sub.normals[p]!,
+        n1 = sub.normals[p + 1]!,
+        n2 = sub.normals[p + 2]!
+      const g0 = glass ? sub.glassNormals[p]! : 0,
+        g1 = glass ? sub.glassNormals[p + 1]! : 0,
+        g2 = glass ? sub.glassNormals[p + 2]! : 0
+      let best = i,
+        score = -Infinity
+      for (let dy = -1; dy <= 1; dy++) {
+        if (y + dy < 0 || y + dy >= height) continue
+        for (let dx = -1; dx <= 1; dx++) {
+          if (x + dx < 0 || x + dx >= width) continue
+          const j = i + dy * width + dx
+          if (id !== ids[j] || (glassy && glass !== front[j])) continue
+          const q = j * pixel.rgb
+          const solid = id ? n0 * normals[q]! + n1 * normals[q + 1]! + n2 * normals[q + 2]! : 1
+          const facing = glass
+            ? Math.min(solid, g0 * glassNormals[q]! + g1 * glassNormals[q + 1]! + g2 * glassNormals[q + 2]!)
+            : solid
+          const fit = facing - (dx * dx + dy * dy) * Number.EPSILON
+          if (fit > score) {
+            score = fit
+            best = j
           }
         }
-        const from = best * pixel.channels,
-          at = i * pixel.channels,
-          alpha = base[from + pixel.alpha]!
-        for (let c = 0; c < pixel.rgb; c++) sum[at + c] = sum[at + c]! + base[from + c]! * alpha
-        sum[at + pixel.alpha] = sum[at + pixel.alpha]! + alpha
       }
+      const from = best * pixel.channels,
+        at = i * pixel.channels,
+        alpha = base[from + pixel.alpha]!
+      for (let c = 0; c < pixel.rgb; c++) sum[at + c] = sum[at + c]! + base[from + c]! * alpha
+      sum[at + pixel.alpha] = sum[at + pixel.alpha]! + alpha
+    }
+  }
+  for (const shift of shifts) {
+    const sub = sweepAt(shift)
+    for (let y = 0; y < height; y++) row(sub, y)
   }
   const out = new Uint8ClampedArray(base)
   for (let i = 0; i < count; i++) {

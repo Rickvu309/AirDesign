@@ -64,7 +64,7 @@ function maps(faces: Faces, camera: Camera, clear?: Float32Array, cut?: Cut) {
     const across = corners.map((c) => c[0] * u[0] + c[1] * u[1] + c[2] * u[2]),
       along = corners.map((c) => c[0] * v[0] + c[1] * v[1] + c[2] * v[2])
     const known = { x0: Math.min(...across), x1: Math.max(...across), y0: Math.min(...along), y1: Math.max(...along) }
-    const map = sweep(faces, { u, v, direction: w }, sky.resolution, clear, undefined, undefined, undefined, known, cut)
+    const map = sweep(faces, { u, v, direction: w }, sky.resolution, clear, undefined, known, cut)
     return { u, v, w, ...map, push: sky.push / map.scale }
   })
 }
@@ -132,25 +132,26 @@ function smooth(
   const copy = new Float32Array(field.length)
   const pass = (count: number, lines: number, cell: (line: number, k: number) => number) => {
     copy.set(field)
-    for (let line = 0; line < lines; line++) {
-      for (let k = 0; k < count; k++) {
-        const home = cell(line, k)
-        if (!owner[home]) continue
-        let a = 0,
-          b = 0,
-          total = 0
-        for (let d = -sky.blur; d <= sky.blur; d++) {
-          if (k + d < 0 || k + d >= count) continue
-          const other = cell(line, k + d)
-          if (owner[other] !== owner[home] || Math.abs(level[other]! - level[home]!) > tolerance) continue
-          const weight = sky.blur + 1 - Math.abs(d)
-          a += weight * copy[other * 2]!
-          b += weight * copy[other * 2 + 1]!
-          total += weight
-        }
-        field[home * 2] = a / total
-        field[home * 2 + 1] = b / total
+    for (let line = 0; line < lines; line++) run(count, line, cell)
+  }
+  const run = (count: number, line: number, cell: (line: number, k: number) => number) => {
+    for (let k = 0; k < count; k++) {
+      const home = cell(line, k)
+      if (!owner[home]) continue
+      let a = 0,
+        b = 0,
+        total = 0
+      for (let d = -sky.blur; d <= sky.blur; d++) {
+        if (k + d < 0 || k + d >= count) continue
+        const other = cell(line, k + d)
+        if (owner[other] !== owner[home] || Math.abs(level[other]! - level[home]!) > tolerance) continue
+        const weight = sky.blur + 1 - Math.abs(d)
+        a += weight * copy[other * 2]!
+        b += weight * copy[other * 2 + 1]!
+        total += weight
       }
+      field[home * 2] = a / total
+      field[home * 2 + 1] = b / total
     }
   }
   pass(cols, rows, (r, c) => r * cols + c)
