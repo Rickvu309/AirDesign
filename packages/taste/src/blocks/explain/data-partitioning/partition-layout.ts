@@ -191,7 +191,13 @@ export function partitionLayout(
                 : [
                     kit.part(
                       "label",
-                      { name: "Load", text: load, size: "heading", align: "center", emphasis: "emphasised" },
+                      {
+                        name: "Load",
+                        text: load,
+                        size: kit.labelSize(`**${load}**`, "heading").w <= cellW - 2 * inset ? "heading" : "subheading",
+                        align: "center",
+                        emphasis: "emphasised",
+                      },
                       { sizing: { w: "fill", h: "hug" } },
                     ),
                   ]),
