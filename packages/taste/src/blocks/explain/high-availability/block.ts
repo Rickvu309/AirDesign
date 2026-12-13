@@ -125,6 +125,7 @@ export const highAvailability = defineBlock({
     `Name the region and two availability zones. Give each tier a layer named after its serving group, such as a web Auto Scaling group, with one part per zone and that zone in \`zone\`; its frame spans the zones. Put the load balancer in the first layer with no zone, linked to a replica in each zone, and say in its links how health checks route traffic. Name the failed zone in \`lost\` and give the surviving route in \`path\`, from the load balancer. Let the title say how health checks move traffic. Up to ${String(limits.layers)} layers and ${String(limits.parts)} parts on a slide. Size auto moves a larger system to a wide-slide poster of up to ${String(poster.zones)} zones, ${String(poster.layers)} layers and ${String(poster.parts)} parts; give each part a does line and write the says of the surviving-route links as verb phrases.`,
   ].join("\n\n"),
   layout: "graph",
+  fitWidth: true,
   formOf,
   fill: (props, kit) => (formOf(props) === "poster" ? posterFills(kit) : slideFills(kit)),
   minimum: (props) =>
@@ -150,7 +151,7 @@ export const highAvailability = defineBlock({
   variants: [],
   spacing: { "gap.group": "{space.100}" },
   advice: "Use shorter link labels, fewer parts, or split it across slides.",
-  build: (input, kit) => {
+  build: (input, kit, _form, room) => {
     const { title, region, elements, zones: raw, lost, links, path } = input
     const zones = raw.map((zone) => zone.trim())
     const failed = lost.trim()
@@ -195,7 +196,7 @@ export const highAvailability = defineBlock({
         kit,
       )
     }
-    const width = kit.number("{layout.region.body.w}")
+    const width = room ?? kit.number("{layout.region.body.w}")
     const titled = title.trim() !== ""
     const gap = kit.number("{gap.group}")
     const above = titled ? Math.ceil(kit.labelSize(`**${title.trim()}**`, "body", width).h) + gap : 0

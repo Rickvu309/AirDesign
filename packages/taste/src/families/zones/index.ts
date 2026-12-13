@@ -9,6 +9,7 @@ export {
   posterSizes,
   posterText,
   stepsPanel,
+  zoneLook,
 } from "./poster-marks.js"
 export { type Boxed, type Rect, routeLinks } from "./poster-routes.js"
 export {

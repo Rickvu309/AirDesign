@@ -8,6 +8,8 @@ import {
   posterIcon,
   posterSizes,
   posterText,
+  bareCard,
+  outlinedCard,
   shadedCard,
   tintedCard,
   stepsPanel,
@@ -15,7 +17,7 @@ import {
 } from "./poster-marks.js"
 import { routeLinks, type Boxed, type Rect } from "./poster-routes.js"
 import type { Band } from "./zone-bands.js"
-import { type CardText } from "../labels/index.js"
+import { type CardText, labelledWords } from "../labels/index.js"
 import type { Channel, ZoneLink } from "./zone-links.js"
 import type { Member } from "./zone-column-room.js"
 import type { Refuse, ZonePart } from "./zone-layout.js"
@@ -33,7 +35,8 @@ type Shape = (part: ZonePart) => { readonly words: string; readonly height: numb
 function cardWords(
   part: ZonePart,
   kit: Kit,
-  { cardWidth, cardHeight, inset, iconSide, iconAbove }: PosterSizes,
+  { cardWidth, cardHeight, inset, iconSide, iconAbove, flat }: PosterSizes,
+  cards: CardText,
   above: boolean,
 ) {
   const marked = (part.icon?.trim() ?? "") !== ""
@@ -41,7 +44,7 @@ function cardWords(
   const icon = marked && !above ? iconSide + inset / 2 : 0
   const width = cardWidth - inset - icon
   const shown = shownName(part).trim()
-  const kind = ""
+  const kind = cards === "labelled" && !flat ? labelledWords({ ...part, name: shown }, { kit, width }).context : ""
   const joined = joinLastWords(shown)
   const pair = joined.slice(joined.lastIndexOf(" ") + 1)
   const tall = (words: string) => kit.labelSize(`**${words}**`, "caption", width).h
@@ -137,7 +140,11 @@ function compose(
             icon,
             words: node.words,
             above,
-            ...(shaded.includes(name) ? { look: shadedCard } : onTint ? { look: tintedCard } : {}),
+            ...(shaded.includes(name)
+              ? { look: sizes.flat ? outlinedCard : shadedCard }
+              : onTint
+                ? { look: sizes.flat ? bareCard : tintedCard }
+                : {}),
           },
           sizes,
         )
@@ -162,8 +169,10 @@ function compose(
           ...(tinted.has(node.name)
             ? { fills: [{ kind: "solid", color: { var: lightNode.color }, opacity: "{opacity.100}" }] }
             : {
-                strokes: [{ kind: "solid", color: { var: "text2" }, opacity: boundaryInk }],
-                stroke: { weight: "{stroke.thin}", dash: "solid", align: "inside" },
+                strokes: [{ kind: "solid", color: { var: "text2" }, ...(sizes.flat ? { opacity: boundaryInk } : {}) }],
+                stroke: sizes.flat
+                  ? { weight: "{stroke.thin}", dash: "solid", align: "inside" }
+                  : { weight: "{stroke.hairline}", dash: "dash", align: "inside" },
               }),
         },
         children: [
@@ -265,7 +274,7 @@ export function posterLayout(
   const sizes = posterSizes(kit)
   const { page, gap, stepsWidth } = sizes
   const steps = numbered ?? (emphasise ? [] : pathSteps(path, links, refuse))
-  const shapeOf = (part: ZonePart) => cardWords(part, kit, sizes, iconsAbove)
+  const shapeOf = (part: ZonePart) => cardWords(part, kit, sizes, cardText, iconsAbove)
   const tallest = iconsAbove ? Math.max(...parts.map((part) => shapeOf(part).height)) : 0
   const shape: Shape = (part) => (iconsAbove ? { ...shapeOf(part), height: tallest } : shapeOf(part))
   const below = stepColumns !== undefined && steps.length > 0

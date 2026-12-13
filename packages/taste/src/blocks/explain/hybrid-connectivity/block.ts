@@ -226,7 +226,6 @@ export const hybridConnectivity = defineBlock({
     const showIcons = kit.number("{sizing.hybridConnectivity.icons}") > 0
     const { child } = zoneLayout(
       {
-        anatomy: true,
         parts: showIcons ? parts : parts.map((part) => ({ ...part, icon: "" })),
         zones: showIcons ? zones : zones.map((zone) => ({ ...zone, icon: "" })),
         links,

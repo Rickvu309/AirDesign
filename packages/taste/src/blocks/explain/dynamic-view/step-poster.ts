@@ -150,14 +150,14 @@ export function stepPoster(
   const { spots, root } = placesOf(parts, steps, most)
   const columns = Math.max(...[...spots.values()].map(({ column }) => column)) + 1
   const rows = [...new Set([...spots.values()].map(({ row }) => row))].toSorted((a, b) => a - b)
-  const tile = serviceLook(kit, "spacious").tile
+  const tile = serviceLook(kit, "compact").tile
   const byName = new Map(parts.map((part) => [part.name.trim(), part]))
   const wordsOf = (name: string) => {
     const part = byName.get(name)!
     return { name: names.get(name)!, does: part.does.trim(), technology: "", icon: part.icon?.trim() ?? "" }
   }
   const cardW = Math.floor(width / columns) - kit.number("{space.300}")
-  const cardH = Math.max(...parts.map((part) => serviceHeight(kit, wordsOf(part.name.trim()), "spacious", cardW)))
+  const cardH = Math.max(...parts.map((part) => serviceHeight(kit, wordsOf(part.name.trim()), "compact", cardW)))
   const rowY = (row: number) =>
     rows.length === 1
       ? Math.round((height - cardH) / 2)
@@ -178,8 +178,8 @@ export function stepPoster(
         1.1 *
           Math.max(
             tile,
-            kit.labelSize(words.name, "heading").w,
-            words.does === "" ? 0 : kit.labelSize(words.does, "body2").w,
+            kit.labelSize(`**${words.name}**`, "body").w,
+            words.does === "" ? 0 : kit.labelSize(words.does, "caption").w,
           ),
       ),
     )
@@ -189,12 +189,12 @@ export function stepPoster(
       key: keyFor(name),
       words,
       state: "path",
-      form: "spacious",
+      form: "compact",
       place: { box: { ...originBox(own, cardH), x, y }, sizing: { w: "fixed", h: "fixed" }, absolute: true },
       attach: "tile",
     })
     const [mark, text] = (card.children ?? []) as readonly TemplateNode[]
-    const gap = serviceLook(kit, "spacious").gap
+    const gap = serviceLook(kit, "compact").gap
     cards.push(
       drawBlock({
         ...mark!,
@@ -259,7 +259,10 @@ export function stepPoster(
     const endX = b.x
     const endY = b.y + b.h / 2
     const level = Math.abs(startY - endY) < 1
-    const channel = Math.round(startX + kit.number("{space.500}"))
+    const sent = boxes.get(from)!
+    const channel = Math.round(
+      Math.max(startX + kit.number("{space.300}"), sent.x + sent.w + kit.number("{space.150}")),
+    )
     const first = level ? 0 : channel - startX
     const rise = Math.abs(endY - startY)
     const last = level ? endX - startX : endX - channel
@@ -268,10 +271,10 @@ export function stepPoster(
     const said = Math.max(
       ...[`**${step.does.trim()}**`, over].map((words) => Math.ceil(kit.labelSize(words, "caption").w * 1.1) + 2),
     )
-    const clear = kit.number("{space.300}")
+    const clear = kit.number("{space.150}")
     const center = {
       x: Math.max(
-        (level ? startX : channel) + said / 2 + clear,
+        (level && sending.length === 1 ? startX : channel) + said / 2 + clear,
         Math.min(endX - last / 2, boxes.get(to)!.x - said / 2 - clear),
       ),
       y: endY,

@@ -1,3 +1,4 @@
+import { zoneLook } from "../../../families/zones/index.js"
 import { slideFills } from "../../../families/zones/index.js"
 import { choice, counts, filled, items } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -181,7 +182,7 @@ export const dynamicView = defineBlock({
         return does === undefined ? link : { ...link, says: does }
       })
       return zonePosterPage(
-        kit,
+        zoneLook(kit),
         "Dynamic view poster",
         [
           { text: title, size: "heading" },

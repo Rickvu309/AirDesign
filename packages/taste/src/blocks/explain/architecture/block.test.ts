@@ -34,7 +34,7 @@ const layers = (props: object) => {
           paint.kind === "solid" &&
           typeof paint.color === "object" &&
           "var" in paint.color &&
-          paint.color.var === "accent2",
+          (paint.color.var === "accent1" || paint.color.var === "accent2"),
       ) ??
         false),
     look,
@@ -70,9 +70,8 @@ describe("the architecture block", () => {
     const labels = flows.map(({ from, to }) => doom.propOf(chart.node(`${from} to ${to}`)!, "text")?.chars ?? "")
     expect(labels.filter((label) => label !== "")).toEqual(["Sends readings", "Forwards readings", "Pushes recipes"])
     const drawing = tree({ elements: line, links: flows, path: [] })
-    expect(drawing).toContain("Key: Call or data flow entry")
+    expect(drawing).not.toContain("Key:")
     expect(drawing).not.toContain("protocol")
-    expect(drawing).not.toContain("Key: Layer")
   })
 
   it("keeps the protocol alongside the action without adding brackets", () => {
@@ -80,7 +79,7 @@ describe("the architecture block", () => {
     const chart = drawn("architecture", { elements: line, links, path: [] })
     expect(chart.problems()).toEqual([])
     expect(chart.text("PLC to Gateway").chars).toBe("Sends readings via OPC UA")
-    expect(tree({ elements: line, links, path: [] })).toContain("Key: Call or data flow entry")
+    expect(tree({ elements: line, links, path: [] })).not.toContain("Key:")
   })
 
   it("refuses a self link and a same-layer link across a part, and refuses 200 links fast", () => {
@@ -193,11 +192,12 @@ describe("the architecture block", () => {
       expect(route.box.y).toBeCloseTo(tile.y + tile.h / 2)
       expect(tile.y).toBeLessThan(route.box.y)
       expect(tile.y + tile.h).toBeGreaterThan(route.box.y)
-      expect(layer(`${name} words`).box.y).toBeGreaterThan(tile.y + tile.h)
+      expect(layer(`${name} words`).box.y).toBeGreaterThanOrEqual(tile.y + tile.h)
+      expect(layer(`${name} name`).box.y).toBeGreaterThan(tile.y + tile.h)
     }
     expect(route.stroke).toBeGreaterThan(0)
-    expect(route.stroke).toEqual(layer("Web shop to Orders API").stroke)
-    expect(route.stroke).toEqual(layer("Orders API to Orders DB").stroke)
+    expect(layer("Web shop to Orders API").stroke).toBeLessThan(route.stroke!)
+    expect(layer("Web shop to Orders API").stroke).toEqual(layer("Orders API to Orders DB").stroke)
     const active = layers({})
     expect(active.look("Mobile app").fills).toEqual([{ kind: "solid", color: { var: "text" } }])
     expect(route.chars).toBe("Places orders\nHTTPS")
@@ -205,18 +205,22 @@ describe("the architecture block", () => {
     expect(layer("Orders API to Orders DB").chars).toBe("Writes orders\nSQL")
     const protocol = drawn("architecture", {}).text("Orders API to Ledger").spans.at(-1)
     expect(protocol?.color).toEqual({ var: "text2" })
-    expect(protocol?.font).toBeTruthy()
+    expect(protocol?.font).toBeUndefined()
     expect(active.look("Mobile app icon").strokes).toEqual([{ kind: "solid", color: { var: "background" } }])
   })
 
-  it("groups clients and stores in quiet bands and saves dashed borders for zones", () => {
+  it("groups clients and stores in tabbed fields, leaves a lone part unframed and draws no dashed border", () => {
     const drawing = layers({})
-    for (const name of ["Clients", "Services", "Data"]) {
-      expect(drawing.look(name).fills).toEqual([{ kind: "solid", color: { var: "background2" } }])
-      expect(drawing.look(name).strokes ?? []).toEqual([])
-      expect(drawing.look(name).stroke?.dash).not.toBe("dash")
+    for (const name of ["Clients", "Data"]) {
+      for (const piece of [`${name} tab`, `${name} field`]) {
+        expect(drawing.look(piece).fills).toEqual([{ kind: "solid", color: { var: "background2" } }])
+        expect(drawing.look(piece).strokes ?? []).toEqual([])
+      }
+      expect(drawing.has(`${name} name`)).toBe(true)
     }
-    expect(drawing.look("Web shop").fills).toEqual([])
+    expect(drawing.look("Services field").fills).toEqual([])
+    expect(drawing.has("Services tab")).toBe(false)
+    expect(drawing.look("Web shop").fills).toEqual([{ kind: "solid", color: { var: "background" } }])
     expect(drawing.look("Orders DB").fills).toEqual(drawing.look("Web shop").fills)
   })
 
@@ -236,7 +240,7 @@ describe("the architecture block", () => {
     expect(drawing.lit("Recipes to PLC")).toBe(false)
   })
 
-  it("draws a zoned slide's path unbroken and keys it as a network zone", () => {
+  it("draws a zoned slide's path unbroken with no key", () => {
     const elements = [
       { ...part("Front end", "Public subnet", "Shows orders"), icon: "globe" },
       { ...part("Orders API", "Private subnet", "Prices orders"), icon: "aws/ecs" },
@@ -259,28 +263,13 @@ describe("the architecture block", () => {
     expect(drawing.lit("Reports")).toBe(false)
     for (const name of ["Front end to Orders API", "Orders API to Orders DB"]) expect(drawing.lit(name)).toBe(true)
     expect(drawing.lit("Orders API to Reports")).toBe(false)
-    expect(drawing.has("Key: Network zone entry")).toBe(true)
-    expect(drawing.has("Key: Call or data flow entry")).toBe(true)
-    expect(drawing.has("Key: Layer entry")).toBe(false)
+    expect(drawing.names(/"Key/)).toBe(false)
   })
 
-  it("keys the filled and hollow symbols and the shared arrow style", () => {
-    const drawing = layers({})
-    expect(drawing.lit("Key: Part on the path swatch")).toBe(true)
-    expect(drawing.look("Key: Part on the path swatch")).toEqual(drawing.look("Mobile app"))
-    expect(drawing.look("Key: Other part swatch")).toEqual(drawing.look("Web shop"))
-    expect(drawing.look("Key: Path link swatch line")).toEqual(drawing.look("Mobile app to Orders API"))
-    expect(drawing.look("Key: Layer swatch").fills).toEqual(drawing.look("Clients").fills)
-    expect(drawing.look("Key: Layer swatch").stroke).toEqual(drawing.look("Clients").stroke)
-    expect(drawing.look("Key: Call or data flow swatch line")).toEqual(drawing.look("Web shop to Orders API"))
-    expect(drawing.has("Key: Call or data flow entry")).toBe(true)
-    const single = layers({ elements: line.slice(1, 3), links: [flows[1]], path: ["PLC", "Gateway"] })
-    expect(single.lit("Key: Call or data flow swatch line")).toBe(true)
-    expect(single.has("Key: Other part entry")).toBe(false)
-    const plain = layers({ elements: line, links: flows, path: ["Tablet", "PLC"] })
-    expect(plain.has("Key: Call or data flow entry")).toBe(true)
-    expect(plain.names(/protocol/)).toBe(false)
-    expect(layers({ path: [] }).names(/on the path/)).toBe(false)
+  it("explains its marks in place on the visual notation and keeps the key in classic", () => {
+    for (const props of [{}, { elements: line, links: flows, path: ["Tablet", "PLC"] }, { path: [] }])
+      expect(layers(props).names(/"Key/)).toBe(false)
+    expect(layers({ notation: "classic" }).names(/"Key/)).toBe(true)
   })
 
   it("keeps the numbered steps on a poster", () => {

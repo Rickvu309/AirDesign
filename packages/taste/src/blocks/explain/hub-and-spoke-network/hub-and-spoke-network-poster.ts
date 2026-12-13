@@ -1,3 +1,4 @@
+import { zoneLook } from "../../../families/zones/index.js"
 import { counts, quote } from "../../../tree/index.js"
 import type { LayoutFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
@@ -46,7 +47,7 @@ export function hubPoster(
     { mark: "route", words: "Thick line: the route" },
   ]
   return zonePosterPage(
-    kit,
+    zoneLook(kit),
     "Hub and spoke network poster",
     [
       { text: title, size: "heading" },

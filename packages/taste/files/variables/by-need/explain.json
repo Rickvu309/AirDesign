@@ -756,14 +756,15 @@
     "sizing.zoneService.besideTile": 72,
     "sizing.zoneService.tab": 52,
     "sizing.zoneService.narrow": 260,
-    "sizing.zoneService.posterIcon": 32,
+    "sizing.zoneService.posterIcon": 28,
     "sizing.zoneService.pad": 24,
     "sizing.zoneService.rowGap": 16,
     "sizing.zoneService.posterColumns": 4,
     "sizing.zoneService.badge": 44,
     "color.zoneService.badge": "accent1",
     "sizing.zoneService.stepWords": 49,
-    "color.zoneService.muted": "text2"
+    "color.zoneService.muted": "text2",
+    "sizing.zoneService.posterLook": 0
   },
   "wide": {
     "sizing.edgeNetwork.default.w": 1680,
@@ -889,7 +890,7 @@
     "sizing.referenceStack.rail": 184,
     "sizing.referenceStack.icons": 0,
     "sizing.hpcCluster.role": 340,
-    "sizing.zoneService.tile": 104,
-    "sizing.zoneService.compactTile": 96
+    "sizing.zoneService.tile": 96,
+    "sizing.zoneService.compactTile": 88
   }
 }

@@ -3,162 +3,162 @@
   "unit": "block/architecture",
   "looks": {
     "clinical.contrast.standard": {
-      "data": "sha256:893257de35b096fbe9f2d8ea8de62083e337298d3d6a1203d71dc191e9ed8ab0",
+      "data": "sha256:e2174749221502effd534a346a1de231b7574e9f9c190068e8936d11c146b634",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "clinical.contrast.wide": {
-      "data": "sha256:b63378e1d6b13ef0ec6edf857b51a05b7074bd6adb5c3a684c20defbbcdcb88d",
+      "data": "sha256:1453b865b4205f4b7be9cc061d5a039f18cb21518105da4b2706167cade1d4a5",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "clinical.dense.standard": {
-      "data": "sha256:e7d1b86bb03ef820f50c965fd5d898e35e9084825fb31d352fca5069113766fb",
+      "data": "sha256:a5747e9d2ed78710059b24f9d510ee4f883aee4ab4d2a2ceb443ebe4e50a02e5",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "clinical.dense.wide": {
-      "data": "sha256:4868105ea2bfc210c0fbbdabbfcdd719842e502283f1adb54ab4874adbddb6be",
+      "data": "sha256:cd92efbead50306d0904bc92e79ecdd3bda1790e4067003fa1a338099acee950",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "clinical.standard": {
-      "data": "sha256:e7d1b86bb03ef820f50c965fd5d898e35e9084825fb31d352fca5069113766fb",
+      "data": "sha256:d9f7350c31970c7614bd8e2c337e5bc05dc9832e2169bc7463ce190d8d757cd5",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "clinical.wide": {
-      "data": "sha256:4868105ea2bfc210c0fbbdabbfcdd719842e502283f1adb54ab4874adbddb6be",
+      "data": "sha256:ef4e5fc9074510a56de82d2f9ee683924f5426f219b47850fa80574ee94f305e",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "consulting.dense.standard": {
-      "data": "sha256:7de79039222c0167e7cb43c4fa09bb19fcb97dd502a85301f83e10909663cf28",
+      "data": "sha256:8e18ce67f1af21bc4fd64f8a6abf42dd207b4b6219bb9f231d2bef633288179c",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "consulting.dense.wide": {
-      "data": "sha256:8ded35220b9964480b8de1e99a3419c5c9bef704ebdafcbd445a58e0a8f62f1b",
+      "data": "sha256:fc459347e2bbf1ba42b302b091e634e10f10a619856b37f20e74c07c3c805ddb",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "consulting.standard": {
-      "data": "sha256:7de79039222c0167e7cb43c4fa09bb19fcb97dd502a85301f83e10909663cf28",
+      "data": "sha256:9d2f8d80caed5671801cb32542f4cdf41d9f892b100ac08920f411735bc40a2a",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "consulting.wide": {
-      "data": "sha256:8ded35220b9964480b8de1e99a3419c5c9bef704ebdafcbd445a58e0a8f62f1b",
+      "data": "sha256:439757c84f45d94b8ce7db53b10ade59937066cc41530625f2c12668408919e7",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "editorial.research.standard": {
-      "data": "sha256:0d8e68ca413bb2fe3d9f007eec98fa03e5bf27a0da37d63659a56c452f653ee7",
+      "data": "sha256:64d3a78cca89878172cbbc74dba196bc24070b34d8fc882dd6c1a961a1572a9f",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "editorial.research.wide": {
-      "data": "sha256:16e4c711958605f3d2751ec24e48940a617d9276e555c044afe92a1e3ef24f91",
+      "data": "sha256:853460601882cac6c7574b4451d1aed3297c1b878f486d650cd87fef83d23e70",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "editorial.standard": {
-      "data": "sha256:0d8e68ca413bb2fe3d9f007eec98fa03e5bf27a0da37d63659a56c452f653ee7",
+      "data": "sha256:bd04a502d6f9632eaf32461d94b958764bb7d5e5ca13c77c6108b79271e1f99c",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "editorial.wide": {
-      "data": "sha256:16e4c711958605f3d2751ec24e48940a617d9276e555c044afe92a1e3ef24f91",
+      "data": "sha256:4fa09158117dc46c5a82427fb0ef9e72d253783ad7150a29b312a6d9d40fa51f",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "house.standard": {
-      "data": "sha256:1c929a04fc8007d2b95ce7a2d1a51a5b3f362ba27d4ea7b0e5b0164dca041c1b",
+      "data": "sha256:76f5fd74862f5c2f76409db3b421514015b67bbb08612055afa8008af844086a",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "house.wide": {
-      "data": "sha256:3c819b9d4e8afc2976be32cfdbe7a832fd5dcbec62b09116196305a9e65e7b04",
+      "data": "sha256:93caaccba843055a519050bc1b468a09d5853b822c1d1967a8641b6f7cbf4db8",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "midnight.briefing.standard": {
-      "data": "sha256:5bc85c57ad203fd057d022209b998bcb2ccbc1b302347e1fac76c1cfa5374d98",
+      "data": "sha256:1dd178c6385d8e959db25217c7343c505ee3b72139d43d8958ccf4792e0abfb3",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "midnight.briefing.wide": {
-      "data": "sha256:450f7033c6c53694e3bd336884ff0f8b2ac4bfcea127c9580c7814de69942abb",
+      "data": "sha256:a43f08b736922eb93a7be93cdd9b4e3d0c7303c91c25d618e6bab23d84db7a3b",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "midnight.growth.standard": {
-      "data": "sha256:2087033f56293c97a3894f06e681eed74cdc1b07db4d88db0dea45f3452c0ad9",
+      "data": "sha256:dd352bb8c78df629309e1f02aeac287ea1a61aa6876f60b641b7dd8a9bdcdacc",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "midnight.growth.wide": {
-      "data": "sha256:dac11c48195f823ee689042dd71d734b3669a4ee7c52a8b80d93b048f9511a2b",
+      "data": "sha256:3bf83f53a89351037da6f2db79e5ae8b1ad6018fc9f731f50e729be45a0a4b33",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "midnight.standard": {
-      "data": "sha256:5bc85c57ad203fd057d022209b998bcb2ccbc1b302347e1fac76c1cfa5374d98",
+      "data": "sha256:babceb4981cb48845f7ed1e4f2fcbb7ab3ff16f93e0e42aff94966f0ef9cd629",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "midnight.wide": {
-      "data": "sha256:450f7033c6c53694e3bd336884ff0f8b2ac4bfcea127c9580c7814de69942abb",
+      "data": "sha256:7cd9a45b3c5bd048f8fdd88117bf434dcbda7617d7f769eabf8dd4df7c637268",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "neutral.calm.standard": {
-      "data": "sha256:036fcc6833b7b1dee4b5ec74bbb9b865d5c52f1339f06dcc62e6565b5c38ebef",
+      "data": "sha256:62aa077cda9f5ed4c10019939cc17caceca0eb034ec65ae8ed570d4c94632d57",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "neutral.calm.wide": {
-      "data": "sha256:16a9d1a4b93fefc725dd1031b4a449dd58679c43027868fb5c389a8e269fc541",
+      "data": "sha256:05b1cfc9a753b2db7b16e4ccf355bb1c68aa4ad0252ababd658e582f48da873d",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "neutral.dense.standard": {
-      "data": "sha256:d4323eee2107490205191b8e4c730c5b7f4fdcd6e79063564e71cb5cf77016ad",
+      "data": "sha256:8b383368b9079e5d21188f83f9749f803552244dfcb84fdb351304dec19f1293",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "neutral.dense.wide": {
-      "data": "sha256:c95c2e7c813f9dee9d9642c7cf9d1ad588b52f33012f270bb790607238437574",
+      "data": "sha256:d8d42e857f657aa54e5db7a3fcf75505b74ad17f4c7d1dd010e68970dd185661",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "neutral.standard": {
-      "data": "sha256:d4323eee2107490205191b8e4c730c5b7f4fdcd6e79063564e71cb5cf77016ad",
+      "data": "sha256:f2373bae23b4702557318d866e6adca39a7b98b4299c809591c68ff549f4efe5",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "neutral.wide": {
-      "data": "sha256:c95c2e7c813f9dee9d9642c7cf9d1ad588b52f33012f270bb790607238437574",
+      "data": "sha256:7035e7daa00665b8cc67e92ba4a1e9870d791b9b3af44ba4178f0fd17ae86a1c",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "technical.dense.standard": {
-      "data": "sha256:4feaf78939070a5b2e30d087c3a8da4ea02953e4b3ab7567b070ae7754104a66",
+      "data": "sha256:a471e0dfed239323eea1b270e0b0e0c544f89b16608bf7a144a366ccefc1867e",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "technical.dense.wide": {
-      "data": "sha256:3db5d246253a1e0f8319dd2c7103e7bd0da85c0d15fd79307792db2d8cf1fe77",
+      "data": "sha256:bb2c37997ba44dad67afd818f02aaf9f93123d885a878b48c71c6e20f3ae5290",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "technical.standard": {
-      "data": "sha256:4feaf78939070a5b2e30d087c3a8da4ea02953e4b3ab7567b070ae7754104a66",
+      "data": "sha256:9e422d41e0f2040d92b7bdb6cecd4c67ab1d379456a941de2ac428bb329c01ba",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "technical.wide": {
-      "data": "sha256:3db5d246253a1e0f8319dd2c7103e7bd0da85c0d15fd79307792db2d8cf1fe77",
+      "data": "sha256:3b6a9dff67483019c8a678f92c56bc03fc09bccb342f4390e4722614cfdef2ac",
       "by": "no judge",
       "at": "2026-12-13"
     }
@@ -166,163 +166,163 @@
   "cases": {
     "zoned": {
       "clinical.contrast.standard": {
-        "data": "sha256:9888e9de8111039063edeacb7d52ce88da397b4b8427785a24030a41810a7231",
-        "by": "Use each slide style's card corners, with square boxes in House",
+        "data": "sha256:32af3b73668ee040abce150c8f2e2bf24a4602b8ce6378e6a0ccf2f9fab21e5a",
+        "by": "no judge",
         "at": "2026-12-13"
       },
       "clinical.contrast.wide": {
-        "data": "sha256:838a730cccbb0ccea7562d55cd4d5ea3d60759aa5a84937da9db614b0942ac8b",
-        "by": "Use each slide style's card corners, with square boxes in House",
+        "data": "sha256:90a57b9ccb89b67b83be2e53c3dea46054bd263f96b7a57046af03148ff90711",
+        "by": "no judge",
         "at": "2026-12-13"
       },
       "clinical.dense.standard": {
-        "data": "sha256:da00b7570f8611975a3aa5784933e6330803d28cea9a8beba6ad94447d85ed4d",
-        "by": "Use each slide style's card corners, with square boxes in House",
+        "data": "sha256:bbe3273b78535b4993f9c67bfb2f3ee743a13da968917b36bba9e176e908cfae",
+        "by": "no judge",
         "at": "2026-12-13"
       },
       "clinical.dense.wide": {
-        "data": "sha256:46619b01fbcdb5d53f514486d13fe3d8e6c98bc5e413f8c2340b50171de94c04",
-        "by": "Use each slide style's card corners, with square boxes in House",
+        "data": "sha256:cae5df15840a66ff079c62a11fbfe016e1fbe45403ada8032aec45fb9f0af9d5",
+        "by": "no judge",
         "at": "2026-12-13"
       },
       "clinical.standard": {
-        "data": "sha256:da00b7570f8611975a3aa5784933e6330803d28cea9a8beba6ad94447d85ed4d",
-        "by": "Use each slide style's card corners, with square boxes in House",
+        "data": "sha256:8bb4f9ae3b2ccc0259f51146cf4eed739eba56ea8709124b0737883761651826",
+        "by": "no judge",
         "at": "2026-12-13"
       },
       "clinical.wide": {
-        "data": "sha256:46619b01fbcdb5d53f514486d13fe3d8e6c98bc5e413f8c2340b50171de94c04",
-        "by": "Use each slide style's card corners, with square boxes in House",
+        "data": "sha256:fdc2edb477304f615943225a51f581fd91e90acdebc5d959d20841b9cfee34a5",
+        "by": "no judge",
         "at": "2026-12-13"
       },
       "consulting.dense.standard": {
-        "data": "sha256:07eea8a746d2c36e1586d1e44d8dcd49ee9b322112cf848e00bce4d501b1c9bd",
-        "by": "Use each slide style's card corners, with square boxes in House",
+        "data": "sha256:36d902bbc065de88a07b77643ea472f446b3d55219ca519f196b68f3cebc3d84",
+        "by": "no judge",
         "at": "2026-12-13"
       },
       "consulting.dense.wide": {
-        "data": "sha256:a2934d56b88938b21b40de76d8c2052d5153e96c98bbd4cd49b95be7d140efdb",
-        "by": "Use each slide style's card corners, with square boxes in House",
+        "data": "sha256:ab2089074534d5a5c11e568f8376f26e12e8b74974934c70ebedab0f0b652eef",
+        "by": "no judge",
         "at": "2026-12-13"
       },
       "consulting.standard": {
-        "data": "sha256:07eea8a746d2c36e1586d1e44d8dcd49ee9b322112cf848e00bce4d501b1c9bd",
-        "by": "Use each slide style's card corners, with square boxes in House",
+        "data": "sha256:f74a20f43a20f198f1d1429db0866d657ef24189cabcaf3a11a7530110796c8a",
+        "by": "no judge",
         "at": "2026-12-13"
       },
       "consulting.wide": {
-        "data": "sha256:a2934d56b88938b21b40de76d8c2052d5153e96c98bbd4cd49b95be7d140efdb",
-        "by": "Use each slide style's card corners, with square boxes in House",
+        "data": "sha256:dd5f1e6f193dcd5f171c03a3dbcdd09ee8201d591106801a38056ec4672c464a",
+        "by": "no judge",
         "at": "2026-12-13"
       },
       "editorial.research.standard": {
-        "data": "sha256:5b9d21d70be37eb8e075d41fecf7274faad7e11b57dbaf978a663c9ee470f663",
-        "by": "Use each slide style's card corners, with square boxes in House",
+        "data": "sha256:16b366cc46e160d4696117b12e716e89ab8c84bf347c32ddfd0a3676600febee",
+        "by": "no judge",
         "at": "2026-12-13"
       },
       "editorial.research.wide": {
-        "data": "sha256:7a79689a734540be69b7316df21173e319436e7fb4e429a886586dd4fc776d12",
-        "by": "Use each slide style's card corners, with square boxes in House",
+        "data": "sha256:2869e844b5bd1010572c27e9b60a954fbca154848962672e6cc6e3d894a099bf",
+        "by": "no judge",
         "at": "2026-12-13"
       },
       "editorial.standard": {
-        "data": "sha256:5b9d21d70be37eb8e075d41fecf7274faad7e11b57dbaf978a663c9ee470f663",
-        "by": "Use each slide style's card corners, with square boxes in House",
+        "data": "sha256:2e2f7907ce06eb7e47ea0c4eb16ad92c913f06fe679bee8eeb13c94570a9f4d2",
+        "by": "no judge",
         "at": "2026-12-13"
       },
       "editorial.wide": {
-        "data": "sha256:7a79689a734540be69b7316df21173e319436e7fb4e429a886586dd4fc776d12",
-        "by": "Use each slide style's card corners, with square boxes in House",
+        "data": "sha256:3bad74f5800fb3522cef2b5755f20deb4d8b11b15b81e2cd27f8e0049bb03e01",
+        "by": "no judge",
         "at": "2026-12-13"
       },
       "house.standard": {
-        "data": "sha256:57a4deb4e087b4a68231001a6c94ee19b4a857a25b1970a36c00f4f90a8d0924",
-        "by": "Use each slide style's card corners, with square boxes in House",
+        "data": "sha256:6301f9bfd088cf96d1459f9e11af38a1d087f1c7ef0e0c1c6520d9ddf3a9d452",
+        "by": "no judge",
         "at": "2026-12-13"
       },
       "house.wide": {
-        "data": "sha256:ecefda8a61ea714e719881c8688fb3b91dcf41ed2a98726f3b93754eaf3e95e9",
-        "by": "Use each slide style's card corners, with square boxes in House",
+        "data": "sha256:9f65e827df91678b722c8cf57e5af5b084529c2b1acfd66c4cbc50b2bdb35fb8",
+        "by": "no judge",
         "at": "2026-12-13"
       },
       "midnight.briefing.standard": {
-        "data": "sha256:6af888f96d6cc7ef651b6e53e4e346264dd6e9c740953506a389bafeec72687e",
-        "by": "Use each slide style's card corners, with square boxes in House",
+        "data": "sha256:51b891ebf2e980b4c03c61221a6df9e6171a4e4cab0886db16178b3e31af6beb",
+        "by": "no judge",
         "at": "2026-12-13"
       },
       "midnight.briefing.wide": {
-        "data": "sha256:c3d4137a0d2c9cab116460d519b0d03d333e388b1837e6e939e28a9b9d6be709",
-        "by": "Use each slide style's card corners, with square boxes in House",
+        "data": "sha256:368c7986145c8cb67feab92094435cac87a042a164af9ac57ceb67e239bb9e32",
+        "by": "no judge",
         "at": "2026-12-13"
       },
       "midnight.growth.standard": {
-        "data": "sha256:56db918c998b6112fbe726a74ad993f4629c836753d6c60c9e666ee3bccb2757",
-        "by": "Use each slide style's card corners, with square boxes in House",
+        "data": "sha256:fdefb446851cbdcdf4aa148db456bd04bc97cf72d6b54dd8990e10c99ad8b34d",
+        "by": "no judge",
         "at": "2026-12-13"
       },
       "midnight.growth.wide": {
-        "data": "sha256:349dda7ea95f8580ffdc7fa4ee7640d3715cb9e98a8141a80525710cb34172b6",
-        "by": "Use each slide style's card corners, with square boxes in House",
+        "data": "sha256:1e6c2fcc3a4142551f13a0497e64c7be8b06512d64316642d639ff146e46911e",
+        "by": "no judge",
         "at": "2026-12-13"
       },
       "midnight.standard": {
-        "data": "sha256:6af888f96d6cc7ef651b6e53e4e346264dd6e9c740953506a389bafeec72687e",
-        "by": "Use each slide style's card corners, with square boxes in House",
+        "data": "sha256:0d144a6a7d82992cf264cc8217c338a89644fac1afff85e42cb9129496a76fb3",
+        "by": "no judge",
         "at": "2026-12-13"
       },
       "midnight.wide": {
-        "data": "sha256:c3d4137a0d2c9cab116460d519b0d03d333e388b1837e6e939e28a9b9d6be709",
-        "by": "Use each slide style's card corners, with square boxes in House",
+        "data": "sha256:344bf533f16d0734f5774213cd553f05d11dcc8920dbed15791dbeb162385b38",
+        "by": "no judge",
         "at": "2026-12-13"
       },
       "neutral.calm.standard": {
-        "data": "sha256:f3de591d288de7244716f097d10e4c32a776b63612703a128cd7b16ff56e33f1",
-        "by": "Use one arrow weight for every call and match the key to both part outlines",
+        "data": "sha256:9679ee8468cbf78ac48266a203d231596697522d1506a94fb2ad9d80acb1fb6b",
+        "by": "no judge",
         "at": "2026-12-13"
       },
       "neutral.calm.wide": {
-        "data": "sha256:4faa79a8fbddb8af214a12550b938f95c26e34a194b62811cb4406f45f773c8f",
-        "by": "Use one arrow weight for every call and match the key to both part outlines",
+        "data": "sha256:19669f33a3fb69224f9ae12abde9d2eb65311726589be7b685d134a16d2c8103",
+        "by": "no judge",
         "at": "2026-12-13"
       },
       "neutral.dense.standard": {
-        "data": "sha256:3e31ab1c42e79f0af1829d39ed68d1c68ad78cef3eecc52777ec85835e7bab13",
-        "by": "Use one arrow weight for every call and match the key to both part outlines",
+        "data": "sha256:d5f85b4cf3aa9c77982aaf8a6c1d1fe0c671e7844829b1ac0880aa206d8398a9",
+        "by": "no judge",
         "at": "2026-12-13"
       },
       "neutral.dense.wide": {
-        "data": "sha256:cbb2d62cc7b48e4973c441d8ea862d57155a20d257a054675127350babc12412",
-        "by": "Use one arrow weight for every call and match the key to both part outlines",
+        "data": "sha256:338bdf0b3bf38b8c57199cb87a461a198aded7df670edbb529f8612634111412",
+        "by": "no judge",
         "at": "2026-12-13"
       },
       "neutral.standard": {
-        "data": "sha256:3e31ab1c42e79f0af1829d39ed68d1c68ad78cef3eecc52777ec85835e7bab13",
-        "by": "Use one arrow weight for every call and match the key to both part outlines",
+        "data": "sha256:d4f6d6dcdd03171206a892d06765f93bfa3b5d1d20af1ec3abd06f7add3768d4",
+        "by": "no judge",
         "at": "2026-12-13"
       },
       "neutral.wide": {
-        "data": "sha256:cbb2d62cc7b48e4973c441d8ea862d57155a20d257a054675127350babc12412",
-        "by": "Use one arrow weight for every call and match the key to both part outlines",
+        "data": "sha256:3650362ce9eb3792679fbe21492dda10264ea5f55ae15c025504d53f568786fa",
+        "by": "no judge",
         "at": "2026-12-13"
       },
       "technical.dense.standard": {
-        "data": "sha256:82cda3771c8bb63e29f52d6d57a207754f2ca77076719a061b6247b04e70fecf",
-        "by": "Use each slide style's card corners, with square boxes in House",
+        "data": "sha256:2d25b3545f6f2529c641aa692ebed056521a418713abe03ccd2630f5dcdd2e4c",
+        "by": "no judge",
         "at": "2026-12-13"
       },
       "technical.dense.wide": {
-        "data": "sha256:d43d90b2652ba44b0f42dc937c3221298e3c294d04e9e7f728368c13e92e744d",
-        "by": "Use each slide style's card corners, with square boxes in House",
+        "data": "sha256:3c4f4db4e21d9655241be1d2bc74005d636ab600e0ce8f30299d4d4c1e96ce82",
+        "by": "no judge",
         "at": "2026-12-13"
       },
       "technical.standard": {
-        "data": "sha256:82cda3771c8bb63e29f52d6d57a207754f2ca77076719a061b6247b04e70fecf",
-        "by": "Use each slide style's card corners, with square boxes in House",
+        "data": "sha256:53ad780ce85abb40861bc068da94724c7ffe6fa605471b7cd6365edbbf44fd91",
+        "by": "no judge",
         "at": "2026-12-13"
       },
       "technical.wide": {
-        "data": "sha256:d43d90b2652ba44b0f42dc937c3221298e3c294d04e9e7f728368c13e92e744d",
-        "by": "Use each slide style's card corners, with square boxes in House",
+        "data": "sha256:2f1697f2a3bacb257f7bc52fbb8f6dd4453a1a64042a58336c7bbc5eea0893ef",
+        "by": "no judge",
         "at": "2026-12-13"
       }
     }

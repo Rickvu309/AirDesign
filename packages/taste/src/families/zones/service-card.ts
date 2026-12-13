@@ -154,6 +154,8 @@ export function serviceCard(
       props: {
         ...place,
         ...grown(place),
+        strokes: [{ kind: "solid", color: { var: "background" }, opacity: 0 }],
+        stroke: { weight: 0, align: "inside", dash: "solid" },
         layout: { mode: "row", gap: look.gap, padding: noPadding, align: "center-left" },
       },
       children: [
