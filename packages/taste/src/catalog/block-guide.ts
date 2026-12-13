@@ -2,8 +2,15 @@ import type { Theme, Variables } from "@airdesign/doom"
 import type { Kit } from "../parts/index.js"
 import { guideVariantMinimums, resolvedMinimum } from "./block-minimums.js"
 import type { definitions } from "./block-list.js"
+import { fixedFacts } from "../tree/index.js"
 
 type Definition = (typeof definitions)[number]
+
+function defaultOf(value: unknown) {
+  const said = JSON.stringify(value)
+  if (said.length <= fixedFacts.guideDefaultChars || !Array.isArray(value) || value.length < 2) return `\`${said}\``
+  return `a sample of ${String(value.length)} items; the first is \`${JSON.stringify(value[0])}\``
+}
 
 export function guideOf(
   definition: Definition,
@@ -23,7 +30,7 @@ export function guideOf(
   const width = sizing?.w === "hug" ? "fits the content" : measure(box?.w)
   const height = sizing?.h === "hug" ? "fits the content" : measure(box?.h)
   const properties = Object.entries(definition.props).map(
-    ([key, { type, default: value }]) => `- \`${key}\` (${type}). Default \`${JSON.stringify(value)}\`.`,
+    ([key, { type, default: value }]) => `- \`${key}\` (${type}). Default ${defaultOf(value)}.`,
   )
   const variants = definition.variants.length === 0 ? [] : ["", `Variants: ${definition.variants.join(", ")}.`]
   const guidance = definition.guidance === undefined ? [] : ["", definition.guidance]

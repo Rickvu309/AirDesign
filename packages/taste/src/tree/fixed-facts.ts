@@ -10,6 +10,7 @@ export const fixedFacts = facts({
   labelTouch: 4,
   labelTouchEstimated: 1,
   refusalEchoChars: 40,
+  guideDefaultChars: 2_000,
   refusalLeadMarks: 3,
   quotedWordChars: 100,
   hexRadix: 16,
