@@ -309,6 +309,42 @@ describe("the figure guide", () => {
     },
   )
 
+  const models = [
+    "heart",
+    "brain",
+    "eye",
+    "hip",
+    "cell",
+    "flower",
+    "volcano",
+    "strata",
+    "motor",
+    "transformer",
+    "optics",
+  ]
+  it.each(models)("draws every label in the %s study recipe", { timeout: scriptLimits.ms }, async (model) => {
+    const name = `study-${model}`
+    expect(studio).toContain(name)
+    const page = guide(name)
+    expect(page?.listed).toBe(false)
+    expect(page?.files[0]?.size).toBeLessThanOrEqual(12_000)
+    const script = /\n```\n([\s\S]*?)\n```/.exec(page!.markdown)?.[1]
+    expect(script).toBeDefined()
+    const send = await newDeck()
+    const made = await send(script!)
+    expect(made.ok, JSON.stringify(made.fields).slice(0, 900)).toBe(true)
+    expect(made.fields.problems).toEqual([])
+    const saved = await send(`
+      const figure = get({target:${JSON.stringify(made.fields.result)}});
+      const labels = figure.origin.props.pins.map(pin => pin.label);
+      [labels.sort(), figure.nodes.map(node => node.text).filter(Boolean).sort()]
+    `)
+    expect(saved.ok, JSON.stringify(saved.fields).slice(0, 900)).toBe(true)
+    const [labels, visible] = saved.fields.result as string[][]
+    expect(labels!.length).toBeGreaterThanOrEqual(3)
+    expect(visible).toEqual(labels)
+  })
+
   it("draws its worked example as sent, a machine of 30 or more parts with one lit", async () => {
     const example = /\n```\n([\s\S]*?)\n```\n/.exec(markdown.split("## A worked example")[1] ?? "")?.[1]
     expect(example, "the worked example holds a code block").toBeDefined()
