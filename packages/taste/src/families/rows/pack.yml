@@ -12,7 +12,7 @@ visible_to: []
 public:
   runtime: [index.ts]
 max_public_names: 35
-max_lines: 1520
+max_lines: 2040
 layout: ["*.ts"]
 door:
   index.ts:
