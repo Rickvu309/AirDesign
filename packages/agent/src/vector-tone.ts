@@ -1,6 +1,6 @@
 import { limits, type Point } from "@airdesign/doom"
-import { charged, handBackIfDrawn } from "./call-budget.js"
-import { packMarks, type Segment } from "./vector-path.js"
+import { charged } from "./call-budget.js"
+import { packPasses, type Segment } from "./vector-path.js"
 
 const kinds = ["dots", "diamonds", "stipple", "dashes", "hatch", "crosshatch", "speed"]
 const keys = ["kind", "pitch", "width", "endWidth", "angle"]
@@ -174,14 +174,5 @@ export async function toneLayers(curve: readonly Segment[], tone: Tone) {
     return count
   })
   if (first === undefined) return
-  const layers = []
-  for (const pass of [marks.slice(0, first), marks.slice(first)]) {
-    for (let i = 0; i < pass.length; i += 128) {
-      await handBackIfDrawn()
-      const parts = charged(() => packMarks(pass.slice(i, i + 128)))
-      if (!parts.length) return
-      layers.push(...parts)
-    }
-  }
-  return layers
+  return packPasses([marks.slice(0, first), marks.slice(first)])
 }

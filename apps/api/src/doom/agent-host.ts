@@ -41,7 +41,8 @@ import { accountLimitsOf, type AccountLimits } from "../platform/account-limits.
 import { roomForCopies, roomForDeck } from "./account-room.js"
 import { findLogos, type LogoFinder } from "./brand-logo.js"
 import { imageUploadLink } from "./image-upload.js"
-import { dropMedia, keepMedia, storedMedia, storedPixelSize } from "./media.js"
+import { dropMedia, keepMedia, mediaView, storedMedia, storedPixelSize } from "./media.js"
+import { busy, drawSvg } from "../platform/svg-draw.js"
 import type { RedactTemplate } from "./redact-template.js"
 import { findTemplates, getTemplate, useTemplate } from "./templates.js"
 import { agentSharing } from "./agent-sharing.js"
@@ -52,6 +53,8 @@ import { crossing, noteRead, noteTemplates, reachOf, type Reach } from "./agent-
 import { shownLogoAddress } from "../platform/logo-dev.js"
 
 const measureBudget = 2_500
+
+const traceSides = { least: 16, most: 1_600 } as const
 
 const refusal = (kind: Exclude<DoomRefusal["refusal"], "edit">): DoomRefusal => ({ ok: false, refusal: kind })
 
@@ -410,6 +413,16 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
         return await found
       } finally {
         fetching.delete(found)
+      }
+    },
+    traceImage: async (deck, asset, size) => {
+      if (!Number.isInteger(size) || size < traceSides.least || size > traceSides.most) return undefined
+      try {
+        const bytes = await mediaView(db, { deck, sha256: asset }, email, deps.originals, limits.stored)
+        if (bytes === undefined || bytes === busy) return bytes
+        return await drawSvg(email, { bytes, density: 72, width: size, height: size, fit: "inside" })
+      } catch {
+        return undefined
       }
     },
     uploadLink: async (deck) => {

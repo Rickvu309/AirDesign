@@ -6,6 +6,7 @@ import type {
   FeedbackResult,
   person,
   SlideFormat,
+  StoredPicture,
   TabSelection,
   ShareAsk,
   TemplateSummary,
@@ -79,6 +80,10 @@ export type UploadLink =
   | { readonly ok: true; readonly url: string; readonly expires: string }
   | { readonly ok: false; readonly refusal: "owner" | "server" }
 
+export type Traced = { readonly rgba: Uint8Array; readonly width: number; readonly height: number }
+
+export type TraceResult = Traced | "busy" | "spent" | undefined
+
 export type PersonAsk = NonNullable<ReturnType<typeof person.ask>>
 
 export type Crossing =
@@ -127,6 +132,7 @@ export type DeckHost = {
   readonly images?: (deck: DeckId, names: readonly string[]) => Promise<NamedImages>
   readonly releaseImages?: (deck: DeckId) => Promise<void>
   readonly uploadLink?: (deck: DeckId) => Promise<UploadLink>
+  readonly traceImage?: (deck: DeckId, asset: StoredPicture, size: number) => Promise<TraceResult>
   readonly measure?: (
     folds: readonly doom.Doom[],
     layers?: readonly doom.NodeId[],

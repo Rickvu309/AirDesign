@@ -3,8 +3,9 @@ import { placementRules } from "@airdesign/taste"
 import { doomRefused, refused } from "../answer.js"
 import { handBackIfDrawn } from "../call-budget.js"
 import { defineOperation, type OperationContext } from "../operation.js"
-import { markLayers, pieces, segmentsOf } from "../vector-path.js"
+import { brushLayers, markLayers, pieces, segmentsOf } from "../vector-path.js"
 import { readTone, toneLayers } from "../vector-tone.js"
+import { traceLayers } from "../vector-trace.js"
 
 type Fields = Record<string, unknown>
 const object = (v: unknown): v is Fields => typeof v === "object" && v !== null && !Array.isArray(v)
@@ -42,6 +43,130 @@ function placement(at: OperationContext, viewBox: unknown, box: unknown) {
   return { x: x + (w - width * scale) / 2 - left * scale, y: y + (h - height * scale) / 2 - top * scale, scale }
 }
 
+async function pathLayers(at: OperationContext, field: string, item: unknown, scale: number) {
+  if (!object(item)) return invalid(at, field, "Give a path with d, points, marks or trace and its paint.")
+  const { d, points, marks, between, tone, trace, target, ...look } = item
+  const extra = Object.keys(look).find((k) => !looks.has(k))
+  if (extra)
+    return invalid(at, field + "." + extra, "Give path paint and a name. The drawing determines each layer's box.")
+  if (
+    trace !== undefined &&
+    (marks !== undefined ||
+      target !== undefined ||
+      d !== undefined ||
+      points !== undefined ||
+      tone !== undefined ||
+      Object.keys(look).some((k) => !["fill", "name"].includes(k)) ||
+      typeof look.fill === "object")
+  )
+    return invalid(at, field + ".trace", "Use trace with just a name and a solid ink fill.")
+  const brushes = Array.isArray(marks) && Array.isArray(marks[0])
+  if (between !== undefined && !brushes)
+    return invalid(at, field + ".between", "Use between with two or more pressure strokes in marks.")
+  if (brushes && Object.keys(look).some((k) => !["fill", "name", "opacity"].includes(k)))
+    return invalid(at, field + ".marks", "Use fill to paint pressure strokes.")
+  if (
+    marks !== undefined &&
+    (target !== undefined ||
+      d !== undefined ||
+      points !== undefined ||
+      !Array.isArray(marks) ||
+      !marks.length ||
+      (!brushes && !marks.every((mark) => typeof mark === "string")))
+  )
+    return invalid(
+      at,
+      field + ".marks",
+      "Give marks as independent SVG strings or pressure strokes, without d, points or target.",
+    )
+  if (
+    (typeof d === "string" && d.length > doom.limits.row) ||
+    (marks &&
+      (marks.length > doom.limits.svgElements ||
+        (!brushes && marks.reduce((total: number, mark: string) => total + mark.length, 0) > doom.limits.row))) ||
+    (Array.isArray(points) && points.length > doom.limits.svgElements)
+  )
+    return at.refuse(refused("limit", { field, note: "Split this path into smaller sections." }))
+  const curve = marks || trace !== undefined ? [] : segmentsOf(d, points)
+  if (!marks && trace === undefined && !curve.length)
+    return invalid(
+      at,
+      field,
+      "Give either complete SVG path commands starting with M or at least two [x,y] or [x,y,width] points. Use nonnegative widths throughout.",
+    )
+  const pattern = readTone(tone)
+  if (
+    tone !== undefined &&
+    (!pattern ||
+      typeof d !== "string" ||
+      target !== undefined ||
+      Object.keys(look).some((k) => !["fill", "name", "opacity"].includes(k)))
+  )
+    return invalid(
+      at,
+      field + ".tone",
+      "Use a closed d, fill and tone with kind, pitch, width and optional endWidth and angle. Keep widths below the pitch. See manga.",
+    )
+  const open = marks
+    ? !brushes && !marks.every((mark: string) => /[zZ]\s*$/.test(mark))
+    : curve.at(-1)?.kind !== "close"
+  if (target === undefined && look.fill === undefined && look.stroke === undefined) {
+    if (open && !pattern && trace === undefined) look.stroke = "text"
+    else look.fill = "text"
+  }
+  if (
+    target === undefined &&
+    (look.fill === undefined || look.fill === "none") &&
+    (look.stroke === undefined || look.stroke === "none")
+  )
+    return invalid(at, field, "Give the path a fill or stroke.")
+  if (look.stroke !== undefined && look.stroke !== "none" && look.strokeWidth === undefined && target === undefined)
+    look.strokeWidth = 2
+  if (typeof look.strokeWidth === "number") look.strokeWidth *= scale
+
+  if (trace !== undefined) {
+    const layers = await traceLayers(at, trace)
+    if (typeof layers === "string") return invalid(at, field + ".trace", layers)
+    return { layers, look, target }
+  }
+  if (pattern) {
+    const layers = await toneLayers(curve, pattern)
+    if (!layers)
+      return invalid(
+        at,
+        field + ".tone",
+        "Close each contour with Z and simplify the outline or increase pitch to stay within 10000 marks.",
+      )
+    if (!layers.length) return invalid(at, field + ".tone", "No marks fit inside the outline. Reduce pitch or width.")
+    return { layers, look, target }
+  }
+  if (marks) {
+    const layers = brushes ? await brushLayers(marks, between) : markLayers(marks)
+    if (!layers)
+      return invalid(
+        at,
+        field + ".marks",
+        "Give visible [x,y,width] strokes. For between, use a nonnegative integer and match point counts and direction. Keep the total within 10000 points after blending.",
+      )
+    if (!layers.length)
+      return invalid(at, field + ".marks", "Each mark must be a complete visible SVG path that fits one layer.")
+    return { layers, look, target }
+  }
+  const layers = pieces(
+    curve,
+    target === undefined && (look.fill === undefined || look.fill === "none") && look.stroke !== undefined,
+  )
+  if (!layers.length)
+    return invalid(
+      at,
+      field,
+      "Use marks for independent SVG paths. Split large fills or redraws into visible shapes that fit " +
+        String(doom.pathLimit) +
+        " normalized characters each.",
+    )
+  return { layers, look, target }
+}
+
 export const draw = defineOperation({
   name: "draw",
   fields: ["parent", "paths", "viewBox", "box", "name"],
@@ -63,93 +188,7 @@ export const draw = defineOperation({
     for (const [i, item] of paths.entries()) {
       await handBackIfDrawn()
       const field = "paths[" + String(i) + "]"
-      if (!object(item)) return invalid(at, field, "Give a path with d or points and its paint.")
-      const { d, points, marks, tone, target, ...look } = item
-      const extra = Object.keys(look).find((k) => !looks.has(k))
-      if (extra)
-        return invalid(at, field + "." + extra, "Give path paint and a name. The drawing determines each layer's box.")
-      if (
-        marks !== undefined &&
-        (target !== undefined ||
-          d !== undefined ||
-          points !== undefined ||
-          !Array.isArray(marks) ||
-          !marks.length ||
-          !marks.every((mark) => typeof mark === "string"))
-      )
-        return invalid(
-          at,
-          field + ".marks",
-          "Give independent SVG paths as an array of strings, without d, points or target.",
-        )
-      if (
-        (typeof d === "string" && d.length > doom.limits.row) ||
-        (marks &&
-          (marks.length > doom.limits.svgElements ||
-            marks.reduce((total: number, mark: string) => total + mark.length, 0) > doom.limits.row)) ||
-        (Array.isArray(points) && points.length > doom.limits.svgElements)
-      )
-        return at.refuse(refused("limit", { field, note: "Split this path into smaller sections." }))
-      const curve = marks ? [] : segmentsOf(d, points)
-      if (!marks && !curve.length)
-        return invalid(
-          at,
-          field,
-          "Give either complete SVG path commands starting with M or at least two [x,y] or [x,y,width] points. Use nonnegative widths throughout.",
-        )
-      const pattern = readTone(tone)
-      if (
-        tone !== undefined &&
-        (!pattern ||
-          typeof d !== "string" ||
-          target !== undefined ||
-          Object.keys(look).some((k) => !["fill", "name", "opacity"].includes(k)))
-      )
-        return invalid(
-          at,
-          field + ".tone",
-          "Use a closed d, fill and tone with kind, pitch, width and optional endWidth and angle. Keep widths below the pitch. See manga.",
-        )
-      const open = marks ? !marks.every((mark: string) => /[zZ]\s*$/.test(mark)) : curve.at(-1)?.kind !== "close"
-      if (target === undefined && look.fill === undefined && look.stroke === undefined) {
-        if (open && !pattern) look.stroke = "text"
-        else look.fill = "text"
-      }
-      if (
-        target === undefined &&
-        (look.fill === undefined || look.fill === "none") &&
-        (look.stroke === undefined || look.stroke === "none")
-      )
-        return invalid(at, field, "Give the path a fill or stroke.")
-      if (look.stroke !== undefined && look.stroke !== "none" && look.strokeWidth === undefined && target === undefined)
-        look.strokeWidth = 2
-      if (typeof look.strokeWidth === "number") look.strokeWidth *= scale
-      const layers = pattern
-        ? await toneLayers(curve, pattern)
-        : marks
-          ? markLayers(marks)
-          : pieces(
-              curve,
-              target === undefined && (look.fill === undefined || look.fill === "none") && look.stroke !== undefined,
-            )
-      if (!layers)
-        return invalid(
-          at,
-          field + ".tone",
-          "Close each contour with Z and simplify the outline or increase pitch to stay within 10000 marks.",
-        )
-      if (pattern && !layers.length)
-        return invalid(at, field + ".tone", "No marks fit inside the outline. Reduce pitch or width.")
-      if (!layers.length && marks)
-        return invalid(at, field + ".marks", "Each mark must be a complete visible SVG path that fits one layer.")
-      if (!layers.length)
-        return invalid(
-          at,
-          field,
-          "Use marks for independent SVG paths. Split large fills or redraws into visible shapes that fit " +
-            String(doom.pathLimit) +
-            " normalized characters each.",
-        )
+      const { layers, look, target } = await pathLayers(at, field, item, scale)
       if (children.length + layers.length >= doom.limits.elements)
         return at.refuse(refused("limit", { field, note: "Split this drawing into fewer layers." }))
       const existing = target === undefined ? undefined : at.node(target, "target")
@@ -169,6 +208,7 @@ export const draw = defineOperation({
         )
 
       for (const part of layers) {
+        await handBackIfDrawn()
         const b = part.box
         const path = {
           ...look,

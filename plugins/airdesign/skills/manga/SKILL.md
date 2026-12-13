@@ -72,6 +72,10 @@ const scene = panel("Signal",box(42,48,560,350),[
   { name: "Iris", d: "M175 151Q172 212 211 209Q238 204 231 151Q199 142 175 151Z", fill: ink },
   { name: "Light", d: "M187 163a8 8 0 1 0 16 0a8 8 0 1 0-16 0Z", fill: paper },
   { d: "M147 204Q194 229 246 203", stroke: ink },
+  { name: "Hatching", marks: [
+    [[140,216,0],[193,231,1.8],[238,218,0]],
+    [[160,238,0],[192,246,0.5],[225,238,0]]
+  ], between: 5, fill: ink },
   call.outline
 ], [call.line]);
 scene;
@@ -94,6 +98,22 @@ Choose pitch (row spacing) and width (line thickness or dot diameter) in the sam
 | Wind pointing left  | `gust,"speed",6,3,1,180`             |
 
 The pattern starts at each outline's bounds. Use one compound outline for matching grain across disconnected pieces. Use a solid fill and a single tapered highlight for narrow areas where even one mark will not fit. Avoid layering two dot pitches, which can form distracting bands. Use hatch for large shadows. Dots cost more layers. Keep each field under 10,000 marks and check the page at reading size.
+
+## Engrave a surface
+
+At thumbnail size, separate paper, midtones and black. Reserve the brightest edge for the story beat. Leave a sliver of paper between dark silhouettes. Step back after each pass. If the eye disappears, lift the surrounding detail before adding more ink.
+
+Bend hatching around the form. See Hatching above. Give `marks` a list of strokes, each with [x,y,width] points. Set `between` to the number of extra strokes between each pair. Match point counts, direction and landmarks. Both bend and pressure blend. Put guides closer together in shadow. At a crease, end one field and start another. Without blending, lengths can vary. Keep under 10,000 points after expansion and use a common fill.
+
+Give dark materials different marks. Break a white reflection into short dashes on metal. Pull sweeping white tapers down a black fold. Split a feather into a shaft and two fans of fine barbs. Keep distant masonry pale and thin. Put the last sharp accents on the face.
+
+## Trace existing ink
+
+For a requested conversion of approved art, use its stored image hash in this deck. To bring in a local sheet, get an `uploadLink`, POST the image bytes to its URL and use the returned image hash. A reference for mood alone stays outside the drawing. Trace unlettered art and add live words separately.
+
+Use `{trace:{image,box:area,size:960,threshold:128},fill:"text"}` in paths. The image fits centred inside area. Size sets the larger dimension in pixels (16–1600). Pixels darker than threshold (1–255) become ink on transparent paper. Start small. To keep shadow detail, use the same image, box and size in three paths, painting threshold 191 with "text+66", 118 with "text+32", then 56 with "text". Use at most four passes per execution. Adjust to your scan.
+
+A trace creates editable tiles of contours. For separate subjects, trace separate crops. Dense pages can use thousands of the deck's 5,000 layers. For a screenshot without an open AirDesign tab, keep the whole slide within 1,500 layers. Group same-paint strokes into marks, or reduce size or passes. Check fine gaps, gradients and tile edges at reading size and close up. For print, compare with the original at the intended size.
 
 ## Draw a recurring character
 

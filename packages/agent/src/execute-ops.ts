@@ -32,6 +32,7 @@ export type Plan = {
   readonly pictures: Map<string, doom.Natural>
   readonly found: Map<string, NamedImage>
   images: number
+  traced: number
   view: doom.Doom
   ops: number
   read: boolean
@@ -150,6 +151,7 @@ export function newPlan(
     pictures,
     found: new Map(),
     images: 0,
+    traced: 0,
     view: opened.fold,
     ops: 0,
     read: false,
@@ -163,6 +165,8 @@ export function newPlan(
     ahead,
   }
 }
+
+const tracesPerCall = 4
 
 type Nodes = { readonly view: { readonly nodes: ReadonlyMap<doom.NodeId, doom.Node> } }
 
@@ -375,6 +379,11 @@ export function contextOf(plan: Plan, op: number, verb: Verb): OperationContext 
       laidOnce(view ?? plan, plan.host, plan.opened.deck, view ?? plan.view, slides, holds),
     fetches: plan.host.images !== undefined,
     images: (names, field) => fetched(plan, op, verb, names, field),
+    traceImage: async (asset, size) => {
+      if (plan.traced >= tracesPerCall) return "many"
+      plan.traced += 1
+      return plan.host.traceImage?.(plan.opened.deck, asset, size)
+    },
     pictures: async (nodes) => {
       await knowPictures(plan.host, plan.opened.deck, plan.view, nodes, plan.pictures)
       return plan.pictures
