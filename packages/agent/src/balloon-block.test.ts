@@ -54,7 +54,25 @@ describe("an agent letters a panel with balloons", () => {
     expect(JSON.stringify(set.fields)).toContain("off-font")
   })
 
-  it("relettering refits the balloon, and undo brings back the first words", async () => {
+  it("lands in a bench-sized box and refuses only a box too small, naming it and offering a shorter line", async () => {
+    const by = agent()
+    const { deck } = (await by.execute('createDeck({ style: "consulting" })')).fields
+    const at = (box: string, text: string) =>
+      by.execute(
+        `insert({ kind: "block", block: "balloon", parent: get().slides[0], box: ${box}, text: "${text}", style: "thought", tail: [100, 260] })`,
+        deck,
+      )
+    expect((await at("{ x: 40, y: 40, w: 300, h: 180 }", "Thought")).fields).toMatchObject({ ok: true })
+    const small = JSON.stringify(
+      (await at("{ x: 40, y: 40, w: 120, h: 60 }", "Mỗi năm vào đêm này, biển lại đưa mẹ về.")).fields,
+    )
+    expect(small, small).toMatch(
+      /balloon(: give a box| is) at least \d{1,7} px (wide|tall)\.( Give box\.[wh] of \d{1,7} or more\.)? Or shorten the line\./,
+    )
+    expect(small, small).not.toMatch(/items/)
+  })
+
+  it("relettering refits the words in the filled balloon, and undo brings back the first words", async () => {
     const by = agent()
     const { deck } = (await by.execute('createDeck({ style: "consulting" })')).fields
     const lettered = await by.execute(panel, deck)
@@ -69,7 +87,9 @@ describe("an agent letters a panel with balloons", () => {
     )
     expect(relettered.fields).toMatchObject({ ok: true })
     expect(words(by.saved(), id)).toEqual(["Em đợi lâu chưa? Anh xin lỗi, tàu đến trễ."])
-    expect(outline(by.saved(), id).box.w * outline(by.saved(), id).box.h).toBeGreaterThan(before.w * before.h)
+    const lines = doom.descendantsOf(by.saved(), id).flatMap((node) => doom.propOf(node, "text")?.chars ?? [])
+    expect(lines.join("").split("\n").length).toBeGreaterThan(1)
+    expect(outline(by.saved(), id).box.w).toBeGreaterThan(380 * 0.6)
     expect((await by.undo(deck, relettered.fields.runId)).fields).toMatchObject({ ok: true })
     expect(words(by.saved(), id)).toEqual(["Anh đến muộn rồi."])
     expect(outline(by.saved(), id).box).toEqual(before)

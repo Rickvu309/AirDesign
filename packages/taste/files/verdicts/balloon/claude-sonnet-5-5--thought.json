@@ -1,7 +1,7 @@
 {
   "block": "balloon",
   "variant": "thought",
-  "definition": "sha256:8d048f63a1900f345c9b244e0066615639cf0925b7565a52f6329fd5e4e3c4a0",
+  "definition": "sha256:db4c17ee1b4a813d83111dfe476695f11dce54774d41ef37c6220c7af9338219",
   "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
   "judge": {
     "vendor": "anthropic",
@@ -9,42 +9,132 @@
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:0b5bf319ca2468b70b14fbdd54e2c82c844b19cc668b7119830907e06a047212"
+    "house": "sha256:8d187d07d28043bb1dadf2588bcd9a7e2388735e8a6265ea1f75d9fa211007ed"
   },
   "answers": {
     "house": {
       "balloon-tail-to-speaker": {
         "answer": "n/a",
-        "evidence": "No tailed balloon: the cloud has no tapered tail leaving the outline; its link to the thinker is three detached circles at the lower right."
+        "evidence": "No pointed tail: the scalloped cloud ends in a trail of three small separate circles at its lower right instead of a tapered tail."
       },
       "balloon-thought-bubbles": {
         "answer": "yes",
-        "evidence": "Scalloped cloud trails three separate circles down and right, roughly 24px, 16px and 11px across, shrinking steadily toward the thinker below and away from the cloud."
+        "evidence": "Scalloped cloud with three separate circles trailing down and right from its lower right, shrinking in size from about 25px to 17px to 12px, so they get smaller away from the cloud toward the thinker."
       },
       "balloon-whisper-dashed": {
         "answer": "n/a",
-        "evidence": "No whispered line: the scalloped cloud outline is a continuous thin solid stroke, no dashes."
+        "evidence": "No whisper: the cloud outline is thin and solid, with no dashes, around 'Liệu cô ấy có nhớ mình không?'."
       },
       "balloon-shout-burst": {
         "answer": "n/a",
-        "evidence": "No shout: the cloud has soft rounded scallops with a thin outline, no spikes."
+        "evidence": "No shout: the outline is made of rounded scallops with a thin stroke, not sharp spikes."
       },
       "balloon-radio-spiky": {
         "answer": "n/a",
-        "evidence": "No radio or phone voice: the outline is rounded scallops and there is no zigzag tail."
+        "evidence": "No radio or phone voice: the cloud has soft round bumps and no zigzag tail; the trail is three circles."
       },
       "balloon-caption-box": {
         "answer": "n/a",
-        "evidence": "No narration box: the shape is a cloud of rounded lobes holding 'Liệu cô ấy có nhớ mình không?', not a rectangle."
+        "evidence": "No narration box: the shape is a lobed cloud, not a rectangle."
       },
       "balloon-stacked-beats": {
         "answer": "n/a",
-        "evidence": "A single thought cloud with two text lines; no second joined balloon."
+        "evidence": "One cloud holds a single two-line thought, so there are no two joined balloons."
       },
       "balloon-no-hyphens": {
         "answer": "yes",
-        "evidence": "Breaks fall between words: 'Liệu cô ấy có' then 'nhớ mình không?'; nothing is hyphenated."
+        "evidence": "Lines break between words as 'Liệu cô ấy có' / 'nhớ mình không?'; no word is split and there is no hyphen."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:8d048f63a1900f345c9b244e0066615639cf0925b7565a52f6329fd5e4e3c4a0",
+      "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
+      "images": {
+        "house": "sha256:0b5bf319ca2468b70b14fbdd54e2c82c844b19cc668b7119830907e06a047212"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "balloon-tail-to-speaker": {
+            "answer": "n/a",
+            "evidence": "No tailed balloon: the cloud has no tapered tail leaving the outline; its link to the thinker is three detached circles at the lower right."
+          },
+          "balloon-thought-bubbles": {
+            "answer": "yes",
+            "evidence": "Scalloped cloud trails three separate circles down and right, roughly 24px, 16px and 11px across, shrinking steadily toward the thinker below and away from the cloud."
+          },
+          "balloon-whisper-dashed": {
+            "answer": "n/a",
+            "evidence": "No whispered line: the scalloped cloud outline is a continuous thin solid stroke, no dashes."
+          },
+          "balloon-shout-burst": {
+            "answer": "n/a",
+            "evidence": "No shout: the cloud has soft rounded scallops with a thin outline, no spikes."
+          },
+          "balloon-radio-spiky": {
+            "answer": "n/a",
+            "evidence": "No radio or phone voice: the outline is rounded scallops and there is no zigzag tail."
+          },
+          "balloon-caption-box": {
+            "answer": "n/a",
+            "evidence": "No narration box: the shape is a cloud of rounded lobes holding 'Liệu cô ấy có nhớ mình không?', not a rectangle."
+          },
+          "balloon-stacked-beats": {
+            "answer": "n/a",
+            "evidence": "A single thought cloud with two text lines; no second joined balloon."
+          },
+          "balloon-no-hyphens": {
+            "answer": "yes",
+            "evidence": "Breaks fall between words: 'Liệu cô ấy có' then 'nhớ mình không?'; nothing is hyphenated."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:4a9cade1bc513d1fd832ef2bd856e501c58f8459931eb4fb2eae4d27446e9007",
+      "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
+      "images": {
+        "house": "sha256:e16519bef37546f8c5fcfc008da6c018a5f2ade46d09718c9aaabd5a152d2cf7"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "balloon-tail-to-speaker": {
+            "answer": "n/a",
+            "evidence": "No tail: the scalloped cloud has no pointed tail, only a trail of three separate small circles at lower right."
+          },
+          "balloon-thought-bubbles": {
+            "answer": "yes",
+            "evidence": "Scalloped cloud with three separate circles trailing off its lower right, shrinking in size from about 24px to 16px to 11px (640,901 then 665,918 then 685,934) as they move away from the cloud toward the thinker."
+          },
+          "balloon-whisper-dashed": {
+            "answer": "n/a",
+            "evidence": "No whisper: the cloud and the circles are drawn with a solid thin outline, not dashed."
+          },
+          "balloon-shout-burst": {
+            "answer": "n/a",
+            "evidence": "No shout: the outline is a soft, rounded scalloped cloud with a thin stroke and no spikes."
+          },
+          "balloon-radio-spiky": {
+            "answer": "n/a",
+            "evidence": "Not a radio or phone voice: this is a private thought drawn as a cloud of about 14 rounded scallops in a hairline navy outline, trailed by three small circles at lower right."
+          },
+          "balloon-caption-box": {
+            "answer": "n/a",
+            "evidence": "No narration box: the element is a rounded cloud, not a rectangle."
+          },
+          "balloon-stacked-beats": {
+            "answer": "n/a",
+            "evidence": "Only one cloud balloon is shown, so there are no two joined balloons."
+          },
+          "balloon-no-hyphens": {
+            "answer": "yes",
+            "evidence": "Lines 'Liệu cô ấy có' and 'nhớ mình không?' break between words, with no hyphenated split inside a word."
+          }
+        }
+      }
+    }
+  ]
 }

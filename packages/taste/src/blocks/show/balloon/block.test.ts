@@ -24,6 +24,7 @@ const ask = (more: object = {}) => ({
   style: "speech" as const,
   tail: undefined,
   size: 26,
+  least: 18,
   ...more,
 })
 
@@ -63,17 +64,25 @@ const refusal = (props: object, box = room) => {
 
 describe("a balloon fits its words", () => {
   it.each(["speech", "thought", "shout", "whisper", "radio", "narration"])(
-    "keeps every %s outline inside its box",
+    "keeps every %s outline inside its box and fills it",
     (kind) => {
-      const { strokes } = lettered({ style: kind, tail: [400, 360] })
-      for (const { bounds } of strokes) {
-        expect(bounds.x).toBeGreaterThanOrEqual(-1)
-        expect(bounds.y).toBeGreaterThanOrEqual(-1)
-        expect(bounds.x + bounds.w).toBeLessThanOrEqual(room.w + 1)
-        expect(bounds.y + bounds.h).toBeLessThanOrEqual(room.h + 1)
-      }
+      const { strokes } = lettered({ style: kind })
+      const { x, y, w, h } = strokes[0]!.bounds
+      expect(x).toBeGreaterThanOrEqual(-1)
+      expect(y).toBeGreaterThanOrEqual(-1)
+      expect(x + w).toBeLessThanOrEqual(room.w + 1)
+      expect(y + h).toBeLessThanOrEqual(room.h + 1)
+      expect(Math.max(w / room.w, h / room.h)).toBeGreaterThan(0.94)
+      expect(Math.min(w / room.w, h / room.h)).toBeGreaterThan(0.6)
     },
   )
+
+  it("sets the words as large as the box allows, down to the smallest lettering", () => {
+    expect(lettered({ text: "Hả?" }).letters[0]!.size).toBe(26)
+    const small = lettered({}, { w: 250, h: 170 }).letters[0]!
+    expect(small.size).toBeLessThan(26)
+    expect(small.size).toBeGreaterThanOrEqual(18)
+  })
 
   it("centres the words and keeps every line corner inside the oval with room to spare", () => {
     const { letters, strokes } = lettered()
@@ -114,12 +123,11 @@ describe("a balloon fits its words", () => {
 })
 
 describe("a balloon too small for its words", () => {
-  it("says how many characters fit", () => {
-    expect(letterBalloon(ask({ text: `${words} ${words}` }), { w: 240, h: 200 }, look)).toEqual({
-      refused: "text",
-      fits: 53,
-      of: 107,
-    })
+  it("names the box the words need at the smallest lettering", () => {
+    const got = letterBalloon(ask({ text: `${words} ${words}` }), { w: 160, h: 100 }, look)
+    expect(got).toMatchObject({ refused: "box" })
+    const { need } = got as { need: { w: number; h: number } }
+    expect("refused" in letterBalloon(ask({ text: `${words} ${words}` }), need, look)).toBe(false)
   })
 })
 
@@ -135,23 +143,69 @@ describe("a tail points at the speaker", () => {
     [1, -1],
   ] as const
 
-  it.each(directions)("leaves the balloon toward a mouth at %i, %i and stops by halfway inside the box", (dx, dy) => {
+  it.each(directions)("runs the tail to a mouth at %i, %i inside the box and ends just short of it", (dx, dy) => {
     const box = { w: 520, h: 440 }
-    const mouth = [box.w / 2 + dx * 360, box.h / 2 + dy * 320] as const
+    for (const style of ["speech", "shout", "whisper", "radio"]) {
+      const mouth = [box.w / 2 + dx * (box.w / 2 - 12), box.h / 2 + dy * (box.h / 2 - 12)] as const
+      const { strokes } = lettered({ text: "Anh đến muộn rồi.", tail: mouth, style }, box)
+      const tip = strokes[0]!.tip!
+      expect(Math.hypot(mouth[0] - tip[0], mouth[1] - tip[1])).toBeLessThanOrEqual(26)
+    }
+  })
+
+  it.each(["speech", "thought", "shout", "whisper", "radio"])(
+    "gives up room in the box for a %s tail toward a mouth past it",
+    (kind) => {
+      const box = { w: 300, h: 180 }
+      const middle = (more: object) => {
+        const { rect } = lettered({ text: "Speech", style: kind, ...more }, box).letters[0]!
+        return rect.y + rect.h / 2
+      }
+      expect(middle({ tail: [150, 260] })).toBeLessThan(middle({}) - 20)
+      const { strokes } = lettered({ text: "Speech", style: kind, tail: [150, 260] }, box)
+      expect(Math.max(...strokes.map(({ bounds }) => bounds.y + bounds.h))).toBeGreaterThan(box.h - 8)
+    },
+  )
+
+  it.each([
+    [{ w: 400, h: 120 }, "SHOUT!", "shout"],
+    [{ w: 300, h: 110 }, "Thought", "thought"],
+    [{ w: 260, h: 150 }, "You're too slow!", "shout"],
+  ] as const)("sets smaller words in a shallow %o box to keep room for the tail", (box, text, kind) => {
+    const { strokes, letters } = lettered(
+      { text, style: kind, size: kind === "shout" ? 36 : 28, tail: [box.w / 2, box.h + 80] },
+      box,
+    )
+    const bottom = ({ bounds }: { bounds: { y: number; h: number } }) => bounds.y + bounds.h
+    if (kind === "thought") {
+      expect(strokes).toHaveLength(4)
+      expect(bottom(strokes[3]!) - bottom(strokes[0]!)).toBeGreaterThan(10)
+    } else expect(strokes[0]!.tip![1] - bottom({ bounds: letters[0]!.rect })).toBeGreaterThan(30)
+  })
+
+  it.each(directions)("runs the tail to the box edge toward a mouth at %i, %i outside it", (dx, dy) => {
+    const box = { w: 520, h: 440 }
+    const mouth = [box.w / 2 + dx * 600, box.h / 2 + dy * 500] as const
     const { strokes, letters } = lettered({ text: "Anh đến muộn rồi.", tail: mouth }, box)
+    const tip = strokes[0]!.tip!
     const { rect } = letters[0]!
     const centre = [rect.x + rect.w / 2, rect.y + rect.h / 2] as const
-    const tip = strokes[0]!.tip!
     const toward = Math.atan2(mouth[1] - centre[1], mouth[0] - centre[0])
     const along = Math.atan2(tip[1] - centre[1], tip[0] - centre[0])
     expect(Math.abs(Math.atan2(Math.sin(toward - along), Math.cos(toward - along)))).toBeLessThan(0.45)
-    expect(Math.hypot(mouth[0] - tip[0], mouth[1] - tip[1])).toBeGreaterThan(
-      Math.hypot(mouth[0] - centre[0], mouth[1] - centre[1]) * 0.3,
-    )
-    expect(tip[0]).toBeGreaterThanOrEqual(0)
-    expect(tip[0]).toBeLessThanOrEqual(box.w)
-    expect(tip[1]).toBeGreaterThanOrEqual(0)
-    expect(tip[1]).toBeLessThanOrEqual(box.h)
+    const fromEdge = Math.min(tip[0], box.w - tip[0], tip[1], box.h - tip[1])
+    expect(fromEdge).toBeGreaterThanOrEqual(0)
+    expect(fromEdge).toBeLessThanOrEqual(6)
+  })
+
+  it("keeps room inside the box for a tail to a mouth inside it", () => {
+    const box = { w: 400, h: 300 }
+    const mouth = [200, 300] as const
+    const { strokes } = lettered({ text: "Speech", tail: mouth }, box)
+    const tip = strokes[0]!.tip!
+    const bottom = strokes[0]!.bounds.y + strokes[0]!.bounds.h
+    expect(Math.hypot(mouth[0] - tip[0], mouth[1] - tip[1])).toBeLessThanOrEqual(26)
+    expect(bottom).toBeLessThanOrEqual(box.h + 1)
   })
 
   it("zigzags a radio tail in alternating bends that narrow to the tip", () => {
@@ -191,10 +245,10 @@ describe("a tail points at the speaker", () => {
   })
 
   it("draws no tail without a mouth and none on narration", () => {
-    const plain = lettered().strokes[0]!.bounds
+    expect(lettered().strokes[0]!.tip).toBeUndefined()
     const caption = lettered({ style: "narration", tail: [400, 360] }).strokes
     expect(caption).toHaveLength(1)
-    expect(lettered({ tail: [400, 360] }).strokes[0]!.bounds.w).toBeGreaterThan(plain.w)
+    expect(caption[0]!.tip).toBeUndefined()
   })
 
   it("joins a second beat with a neck", () => {
@@ -221,14 +275,67 @@ describe("the balloon block", () => {
   })
 
   it("refits when the words change", () => {
-    const short = drawn({ text: "Hả?" })[0]!
-    const long = drawn({ text: words })[0]!
+    const short = drawn({ text: "Hả?" }, {})[0]!
+    const long = drawn({ text: words }, {})[0]!
     expect(long.plot.x[1]! - long.plot.x[0]!).toBeGreaterThan(short.plot.x[1]! - short.plot.x[0]!)
     expect(long.text!.chars).not.toBe(short.text!.chars)
   })
 
-  it("asks for the box its words need", () => {
-    expect(refusal({ text: words }, { w: 120, h: 80 }).message).toMatch(/^balloon: give a box at least \d+ px wide/)
+  it("refuses a box too small at the smallest lettering, naming its width and offering a shorter line", () => {
+    const error = refusal({ text: words }, { w: 120, h: 80 })
+    expect(error.message).toMatch(/^balloon: give a box at least \d{1,7} px wide\. Or shorten the line\.$/)
+  })
+
+  it.each([
+    [{ w: 300, h: 180 }, "Speech", "speech", [150, 260]],
+    [{ w: 300, h: 180 }, "Thought", "thought", [100, 260]],
+    [{ w: 260, h: 200 }, "SHOUT!", "shout", [50, 280]],
+    [{ w: 300, h: 180 }, "whisper...", "whisper", [200, 260]],
+    [{ w: 360, h: 140 }, "That night, it rained.", "narration", []],
+    [{ w: 300, h: 180 }, "Radio check.", "radio", [300, 260]],
+    [{ w: 400, h: 120 }, "SHOUT!", "shout", [50, 280]],
+    [{ w: 300, h: 110 }, "Thought", "thought", [100, 260]],
+    [{ w: 250, h: 150 }, "You're too slow!", "shout", [300, 200]],
+  ] as const)("lands in %o and fills it", (box, text, kind, tail) => {
+    const { theme } = style("neutral")!
+    const tree = block("balloon", { text, style: kind, tail }, { theme, size: formats[0]!.size, room: box })
+    const sizing = (tree.props as { sizing: { minW: number; minH: number } }).sizing
+    expect(sizing.minW).toBeLessThanOrEqual(box.w)
+    expect(sizing.minH).toBeLessThanOrEqual(box.h)
+    const [outline] = drawn({ text, style: kind, tail }, box)
+    const [w, h] = [outline!.plot.x[1]! - outline!.plot.x[0]!, outline!.plot.y[1]! - outline!.plot.y[0]!]
+    expect(Math.max(w / box.w, h / box.h)).toBeGreaterThan(0.6)
+  })
+
+  it.each(["speech", "thought", "shout", "whisper", "radio", "narration"])(
+    "draws a %s balloon in its own smallest box, at readable lettering",
+    (kind) => {
+      const { theme } = style("neutral")!
+      const props = { text: words, style: kind, tail: [40, 400] }
+      const sizing = (
+        block("balloon", props, { theme, size: formats[0]!.size, room: room }).props as {
+          sizing: { minW: number; minH: number }
+        }
+      ).sizing
+      const least = drawn(props, { w: sizing.minW, h: sizing.minH })
+      expect(least[0]!.text!.spans[0]!.size).toBeGreaterThanOrEqual(24)
+    },
+  )
+
+  it("lowers the smallest box to what the words need at the smallest lettering", () => {
+    const { theme } = style("neutral")!
+    const tree = block(
+      "balloon",
+      { text: "Thought", style: "thought", tail: [100, 260] },
+      {
+        theme,
+        size: formats[0]!.size,
+        room: { w: 300, h: 180 },
+      },
+    )
+    const sizing = (tree.props as { sizing: { minW: number; minH: number } }).sizing
+    expect(sizing.minH).toBeLessThan(90)
+    expect(sizing.minW).toBeLessThan(150)
   })
 
   it("refuses a beat longer than a balloon holds", () => {

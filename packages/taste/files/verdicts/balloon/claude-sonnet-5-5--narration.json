@@ -1,7 +1,7 @@
 {
   "block": "balloon",
   "variant": "narration",
-  "definition": "sha256:6b9d62d8eb6f8375a7bd29ff25bddb5200d2ba3628d02da40232e09c052b7bb2",
+  "definition": "sha256:d0a87b98cf556f05ad94257d888b73ff6fd111ac71685780d8d326bc1a601af9",
   "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
   "judge": {
     "vendor": "anthropic",
@@ -9,42 +9,132 @@
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:94edaccfb8b90d2c709a1b8714ac6f347de93fdd32e901edc92ef7a9e99acd03"
+    "house": "sha256:4d331bc944d2e22a3e9d08d1b87005c0c36c5741f289c382091c9a0de79b9030"
   },
   "answers": {
     "house": {
       "balloon-tail-to-speaker": {
         "answer": "n/a",
-        "evidence": "No tail: the narration is a plain rectangle with four square corners and nothing leaving its outline."
+        "evidence": "No tail: the only shape is a tall thin rectangle with four straight sides and nothing projecting from its edges."
       },
       "balloon-thought-bubbles": {
         "answer": "n/a",
-        "evidence": "No thought cloud: the container is a rectangle with a navy border, no scallops and no circles."
+        "evidence": "No thought cloud is present: the single tall rectangle at left has four sharp 90-degree corners and a thin navy border, and no scalloped edge or small trailing circles."
       },
       "balloon-whisper-dashed": {
         "answer": "n/a",
-        "evidence": "No whispered line: the rectangle border is solid and continuous around 'Mỗi năm, vào đêm này...'."
+        "evidence": "No whisper line is present: the caption rectangle's border is one unbroken thin navy line, and the text 'Mỗi năm, vào đêm này...' is narration set in a plain box."
       },
       "balloon-shout-burst": {
         "answer": "n/a",
-        "evidence": "No shout: the box has straight edges and square corners, no spikes."
+        "evidence": "No shout balloon is present: the caption rectangle at left has four straight sides and a hairline-weight navy border, with no jagged burst points."
       },
       "balloon-radio-spiky": {
         "answer": "n/a",
-        "evidence": "No phone or radio balloon here: the only shape is a plain rectangle with four straight navy edges around 'Mỗi năm, vào đêm này...', nothing jagged and nothing zigzag."
+        "evidence": "No radio or phone voice is present: the only element is a narration rectangle with smooth straight edges, with a plain empty white area around it and nothing zigzag."
       },
       "balloon-caption-box": {
         "answer": "yes",
-        "evidence": "Narration is a squared rectangular box (about 168 by 90px) with a solid navy border and no tail of any kind, text 'Mỗi năm, vào đêm này...' inside."
+        "evidence": "Narration is a sharp-cornered rectangle (about 225x675px) with a thin dark border and no tail, holding 'Mỗi năm, vào đêm này...'."
       },
       "balloon-stacked-beats": {
         "answer": "n/a",
-        "evidence": "Only one caption box on the slide; no second joined balloon for a speaker."
+        "evidence": "One narration box with a single two-line text block, so there are no two joined balloons."
       },
       "balloon-no-hyphens": {
         "answer": "yes",
-        "evidence": "Wraps as 'Mỗi năm, vào' / 'đêm này...'; the break is between words and no word is hyphenated."
+        "evidence": "Breaks fall between words as 'Mỗi năm, vào' / 'đêm này...'; the ellipsis is punctuation, not a hyphen, and no word is split."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:6b9d62d8eb6f8375a7bd29ff25bddb5200d2ba3628d02da40232e09c052b7bb2",
+      "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
+      "images": {
+        "house": "sha256:94edaccfb8b90d2c709a1b8714ac6f347de93fdd32e901edc92ef7a9e99acd03"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "balloon-tail-to-speaker": {
+            "answer": "n/a",
+            "evidence": "No tail: the narration is a plain rectangle with four square corners and nothing leaving its outline."
+          },
+          "balloon-thought-bubbles": {
+            "answer": "n/a",
+            "evidence": "No thought cloud: the container is a rectangle with a navy border, no scallops and no circles."
+          },
+          "balloon-whisper-dashed": {
+            "answer": "n/a",
+            "evidence": "No whispered line: the rectangle border is solid and continuous around 'Mỗi năm, vào đêm này...'."
+          },
+          "balloon-shout-burst": {
+            "answer": "n/a",
+            "evidence": "No shout: the box has straight edges and square corners, no spikes."
+          },
+          "balloon-radio-spiky": {
+            "answer": "n/a",
+            "evidence": "No phone or radio balloon here: the only shape is a plain rectangle with four straight navy edges around 'Mỗi năm, vào đêm này...', nothing jagged and nothing zigzag."
+          },
+          "balloon-caption-box": {
+            "answer": "yes",
+            "evidence": "Narration is a squared rectangular box (about 168 by 90px) with a solid navy border and no tail of any kind, text 'Mỗi năm, vào đêm này...' inside."
+          },
+          "balloon-stacked-beats": {
+            "answer": "n/a",
+            "evidence": "Only one caption box on the slide; no second joined balloon for a speaker."
+          },
+          "balloon-no-hyphens": {
+            "answer": "yes",
+            "evidence": "Wraps as 'Mỗi năm, vào' / 'đêm này...'; the break is between words and no word is hyphenated."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:2e74e5a09568a16bb147afcf320fb2c2f338c92598d13149b8f2938d1f27b9de",
+      "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
+      "images": {
+        "house": "sha256:a904be2c8d0bc0b8ec83e838b633eba5c6a5b63c2fdaaffd5687759f6aff9c3b"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "balloon-tail-to-speaker": {
+            "answer": "n/a",
+            "evidence": "No tail: the tall rectangular caption box has four straight sides and no pointed tail anywhere."
+          },
+          "balloon-thought-bubbles": {
+            "answer": "n/a",
+            "evidence": "Not a thought cloud: the shape is a plain tall navy-outlined rectangle at far left (x 123-347, y 283-956) with four straight sides and square corners, holding 'Mỗi năm, vào đêm này...'."
+          },
+          "balloon-whisper-dashed": {
+            "answer": "n/a",
+            "evidence": "No whisper: the rectangle border is a solid thin line, not dashed."
+          },
+          "balloon-shout-burst": {
+            "answer": "n/a",
+            "evidence": "No shout: the box has straight edges and a thin stroke with no spikes."
+          },
+          "balloon-radio-spiky": {
+            "answer": "n/a",
+            "evidence": "Not a radio or phone voice: the narration box has four straight solid edges drawn in a thin navy line, with a calm sentence of narration inside."
+          },
+          "balloon-caption-box": {
+            "answer": "yes",
+            "evidence": "Narration 'Mỗi năm, vào đêm này...' sits in a sharp-cornered rectangle at the left (about 224x675px, tall and narrow) with no tail at all."
+          },
+          "balloon-stacked-beats": {
+            "answer": "n/a",
+            "evidence": "Only one caption box is shown, so there are no two joined balloons from one speaker."
+          },
+          "balloon-no-hyphens": {
+            "answer": "yes",
+            "evidence": "Lines 'Mỗi năm, vào' and 'đêm này...' break between words, with no hyphen inside a word."
+          }
+        }
+      }
+    }
+  ]
 }

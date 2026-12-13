@@ -71,6 +71,7 @@ function computeListed(definition: Definition, variables: Variables, theme: Them
     purpose,
     layout,
     ...(fills === undefined ? {} : { fills }),
+    ...(definition.advice === undefined ? {} : { advice: definition.advice }),
     minimum: minimum(forms.at(-1)!),
     forms: forms.map((form) => ({ form, minimum: minimum(form) })),
     props: Object.fromEntries(
@@ -313,7 +314,7 @@ function fitted(definition: Definition, raw: unknown, room: Room, given: Deck, a
     if (width > minimum.w)
       throw new BlockPropertyError(
         "box.w",
-        `${definition.name}: give a box at least ${px(width)} wide for these items. ${definition.advice ?? "Use fewer items."}`,
+        `${definition.name}: give a box at least ${px(width)} wide. ${definition.advice ?? "Use fewer items."}`,
       )
   }
   if (laid === undefined) return tree

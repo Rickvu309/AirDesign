@@ -105,7 +105,10 @@ export const character = defineBlock({
   layout: "plot",
   purpose: "Draw a manga person in clean ink with a build, hair, outfit, pose, view and expression.",
   guidance,
-  minimum: { w: "{sizing.character.minimum.w}", h: "{sizing.character.minimum.h}" },
+  minimum: ({ shot }) =>
+    shot === "face" || shot === "bust"
+      ? { w: "{sizing.character.minimum.closeW}", h: "{sizing.character.minimum.closeH}" }
+      : { w: "{sizing.character.minimum.w}", h: "{sizing.character.minimum.h}" },
   props: {
     look,
     pose,

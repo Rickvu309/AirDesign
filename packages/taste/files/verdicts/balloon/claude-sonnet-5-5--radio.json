@@ -1,7 +1,7 @@
 {
   "block": "balloon",
   "variant": "radio",
-  "definition": "sha256:5e4fc4137b7a17fdf592fd725a0fabd547ca0aa8b7d3294fedd625e94944df44",
+  "definition": "sha256:535b5971f1293ecfc0451c50d4c1d2631fd342fcad0e0444564dea3b27e700f0",
   "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
   "judge": {
     "vendor": "anthropic",
@@ -9,42 +9,132 @@
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:3c4825f3073d917d7cc97a7b0da72bf2a460f4ae01a228dc56cfbb1bb3c10a3f"
+    "house": "sha256:cbfa6b37fc93b4c2f209b5ac1adc000f763b91d15d7d94a802db5783feba9cc9"
   },
   "answers": {
     "house": {
       "balloon-tail-to-speaker": {
         "answer": "yes",
-        "evidence": "The zigzag tail leaves the upper-right of the jagged outline in a clean joint and narrows to a single small point at about (347,533), aimed up and right away from the balloon toward the source."
+        "evidence": "A zigzag tail leaves the upper right of the spiky oval and narrows to one point at about (571,301), outside the outline and aimed up and right, away from the text. It is short but clean."
       },
       "balloon-thought-bubbles": {
         "answer": "n/a",
-        "evidence": "No thought cloud: the shape is a jagged-edged oval with a lightning-like tail, no smooth scallops and no circles."
+        "evidence": "No thought cloud: the outline is a fine sawtooth oval with straight edges, with no round lobes or trailing circles."
       },
       "balloon-whisper-dashed": {
         "answer": "n/a",
-        "evidence": "There is no whispered line here: the jagged oval and its zigzag tail are one unbroken solid thin navy stroke reading 'Alo? Nghe rõ không?'."
+        "evidence": "No whisper: the outline is a continuous solid zigzag line, not dashes."
       },
       "balloon-shout-burst": {
         "answer": "n/a",
-        "evidence": "No shout: the spikes are small, even and thin-lined (about 2px), the outline no heavier than speech, reading 'Alo? Nghe rõ không?'."
+        "evidence": "No shout: the spikes are small and regular, and the stroke is thin (about 2px), not a heavy burst; this is the radio style."
       },
       "balloon-radio-spiky": {
         "answer": "yes",
-        "evidence": "The whole oval has small, even zigzag spikes all round, not a smooth ellipse, and the tail is a double-edged zigzag bolt running up-right to its source."
+        "evidence": "The whole oval is a uniform fine sawtooth of roughly 40 equal small spikes, and the tail is also zigzag, running to the upper right toward the source; text is 'Alo? Nghe rõ không?'."
       },
       "balloon-caption-box": {
         "answer": "n/a",
-        "evidence": "No narration box: the balloon is a jagged oval with a zigzag tail, not a rectangle."
+        "evidence": "No narration box: the shape is a spiky oval with a zigzag tail, not a rectangle."
       },
       "balloon-stacked-beats": {
         "answer": "n/a",
-        "evidence": "A single phone balloon with two text lines; no second joined balloon."
+        "evidence": "One radio balloon holds a single two-line message, so there are no two joined balloons."
       },
       "balloon-no-hyphens": {
         "answer": "yes",
-        "evidence": "The break falls between words: 'Alo? Nghe' / 'rõ không?'; no hyphen splits a word."
+        "evidence": "Lines break between words as 'Alo? Nghe' / 'rõ không?'; no word is split and no hyphen appears."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:5e4fc4137b7a17fdf592fd725a0fabd547ca0aa8b7d3294fedd625e94944df44",
+      "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
+      "images": {
+        "house": "sha256:3c4825f3073d917d7cc97a7b0da72bf2a460f4ae01a228dc56cfbb1bb3c10a3f"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "balloon-tail-to-speaker": {
+            "answer": "yes",
+            "evidence": "The zigzag tail leaves the upper-right of the jagged outline in a clean joint and narrows to a single small point at about (347,533), aimed up and right away from the balloon toward the source."
+          },
+          "balloon-thought-bubbles": {
+            "answer": "n/a",
+            "evidence": "No thought cloud: the shape is a jagged-edged oval with a lightning-like tail, no smooth scallops and no circles."
+          },
+          "balloon-whisper-dashed": {
+            "answer": "n/a",
+            "evidence": "There is no whispered line here: the jagged oval and its zigzag tail are one unbroken solid thin navy stroke reading 'Alo? Nghe rõ không?'."
+          },
+          "balloon-shout-burst": {
+            "answer": "n/a",
+            "evidence": "No shout: the spikes are small, even and thin-lined (about 2px), the outline no heavier than speech, reading 'Alo? Nghe rõ không?'."
+          },
+          "balloon-radio-spiky": {
+            "answer": "yes",
+            "evidence": "The whole oval has small, even zigzag spikes all round, not a smooth ellipse, and the tail is a double-edged zigzag bolt running up-right to its source."
+          },
+          "balloon-caption-box": {
+            "answer": "n/a",
+            "evidence": "No narration box: the balloon is a jagged oval with a zigzag tail, not a rectangle."
+          },
+          "balloon-stacked-beats": {
+            "answer": "n/a",
+            "evidence": "A single phone balloon with two text lines; no second joined balloon."
+          },
+          "balloon-no-hyphens": {
+            "answer": "yes",
+            "evidence": "The break falls between words: 'Alo? Nghe' / 'rõ không?'; no hyphen splits a word."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:7b87e11dd66edc2df2a1b3e4b9a8724d707c905e21e0ee428059c69a228cb3b8",
+      "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
+      "images": {
+        "house": "sha256:8f482c93391d1259a1df677ac0c832dcccb166b77db70816bc0aaa28d7f6f4d8"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "balloon-tail-to-speaker": {
+            "answer": "yes",
+            "evidence": "A single zigzag tail leaves the upper right of the spiky ellipse and narrows to one point at about (571,300), outside the balloon and aimed up and away from it."
+          },
+          "balloon-thought-bubbles": {
+            "answer": "n/a",
+            "evidence": "No thought cloud: the outline is a fine zigzag ellipse with a zigzag tail and no trailing circles."
+          },
+          "balloon-whisper-dashed": {
+            "answer": "n/a",
+            "evidence": "No whisper: the outline is a continuous solid zigzag line, not dashed."
+          },
+          "balloon-shout-burst": {
+            "answer": "n/a",
+            "evidence": "No shout: the zigzag is fine and shallow with a thin stroke like speech, not a large heavy burst."
+          },
+          "balloon-radio-spiky": {
+            "answer": "yes",
+            "evidence": "'Alo? Nghe rõ không?' sits in an ellipse with a uniform fine zigzag outline of evenly sized teeth all the way around, and the tail to the upper right is also zigzag."
+          },
+          "balloon-caption-box": {
+            "answer": "n/a",
+            "evidence": "No narration box: the element is a zigzag-edged ellipse with a tail, not a rectangle."
+          },
+          "balloon-stacked-beats": {
+            "answer": "n/a",
+            "evidence": "Only one zigzag balloon is shown, so there are no two joined balloons."
+          },
+          "balloon-no-hyphens": {
+            "answer": "yes",
+            "evidence": "Lines 'Alo? Nghe' and 'rõ không?' break between words, with no hyphen inside a word."
+          }
+        }
+      }
+    }
+  ]
 }

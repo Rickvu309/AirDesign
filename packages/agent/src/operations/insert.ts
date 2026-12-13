@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { block, BlockPropertyError, spareHeld } from "@airdesign/taste"
+import { block, BlockPropertyError, spareHeld, variablesOf } from "@airdesign/taste"
 
 import { refused } from "../answer.js"
 import { handBackIfDrawn } from "../call-budget.js"
@@ -95,7 +95,9 @@ async function insertBlock(at: OperationContext, fields: Readonly<Record<string,
   const box = shorter ? { ...chosen, h: shaped.box!.h } : chosen
   const unknownIcon = blockIconRefusal(piece, asked, [])
   if (unknownIcon !== undefined) at.refuse(unknownIcon)
-  const short = belowMinimum(String(name), (piece.props as Partial<doom.Props>).sizing, box)
+  const { theme, size, values } = doom.deckOf(at.view)
+  const layout = { block: String(name), variables: variablesOf(theme, size, values) }
+  const short = belowMinimum(String(name), (piece.props as Partial<doom.Props>).sizing, box, layout)
   if (short !== undefined) at.refuse(short)
   return roots(at, await at.step({ op: "paste", parent: into.id, piece, box }))
 }

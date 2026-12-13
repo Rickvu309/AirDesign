@@ -1,7 +1,7 @@
 {
   "block": "balloon",
   "variant": "pair",
-  "definition": "sha256:d052c38d0be695b64f1e6c950ae4413213132310065f18aad3926f538ffc7afd",
+  "definition": "sha256:8a43babf667eae85f16df8e9b6157a381c13777ade53de9bbc533a955841014b",
   "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
   "judge": {
     "vendor": "anthropic",
@@ -9,42 +9,132 @@
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:7109d4d8732731f5a67eb8a0f0194f6041468c99c229b841397fc42f48291d30"
+    "house": "sha256:5da9fa05274a6da47937a97fc1aef1bab856c154340b4e2a4af3543cd3c6fef2"
   },
   "answers": {
     "house": {
       "balloon-tail-to-speaker": {
         "answer": "yes",
-        "evidence": "The upper oval 'Khoan đã.' has one thin tail leaving its top-left edge cleanly and tapering to a single point at about (215,451), aimed up-left away from both ovals; the two ovals are linked by two short neck strokes."
+        "evidence": "The upper balloon 'Khoan đã.' has one curved tail at its upper left that leaves the outline cleanly and narrows to a single point at about (165,283), aimed up and left, away from the balloon. The lower balloon is joined to the upper one by a short two-line neck."
       },
       "balloon-thought-bubbles": {
         "answer": "n/a",
-        "evidence": "No thought cloud: two smooth solid ovals joined by a short neck, no scallops and no shrinking circles."
+        "evidence": "No thought cloud: both balloons are smooth solid ovals with no scallops, and the link between them is a short neck, not circles."
       },
       "balloon-whisper-dashed": {
         "answer": "n/a",
-        "evidence": "No whispered line: both oval outlines are continuous thin solid strokes."
+        "evidence": "No whisper line is present: the two stacked ovals 'Khoan đã.' and 'Em quên cái này.' are both drawn with a thin unbroken navy stroke."
       },
       "balloon-shout-burst": {
         "answer": "n/a",
-        "evidence": "No shout: both balloons are smooth ovals with thin outlines and no spikes."
+        "evidence": "No shout: both balloons are smooth ovals with a thin stroke and no spikes."
       },
       "balloon-radio-spiky": {
         "answer": "n/a",
-        "evidence": "No radio or phone voice: both outlines are smooth and the tail is a simple taper, no zigzag."
+        "evidence": "No radio or phone voice: both outlines are smooth curves and the tail is a plain curved taper, not a zigzag."
       },
       "balloon-caption-box": {
         "answer": "n/a",
-        "evidence": "There is no narration box on this slide: the two containers are rounded ovals, the upper one with a tail, with 'Khoan đã.' and 'Em quên cái này.' as spoken lines, no rectangle anywhere."
+        "evidence": "No narration box: the slide shows two oval speech balloons, not a rectangle."
       },
       "balloon-stacked-beats": {
         "answer": "yes",
-        "evidence": "'Khoan đã.' sits in the upper oval and 'Em quên cái này.' in the lower oval, offset slightly right and joined by a short neck, so the beats read top down."
+        "evidence": "Two ovals are joined by a short neck. 'Khoan đã.' sits higher (about y=420) and 'Em quên cái này.' sits below and shifted right (about y=627), so the first beat reads before the second from top to bottom."
       },
       "balloon-no-hyphens": {
         "answer": "yes",
-        "evidence": "'Khoan đã.' is one line and the second oval wraps as 'Em quên' / 'cái này.'; breaks fall between words and there are no hyphens."
+        "evidence": "'Khoan đã.' is on one line and the second balloon breaks between words as 'Em quên' / 'cái này.'; no word is split and no hyphen appears."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:d052c38d0be695b64f1e6c950ae4413213132310065f18aad3926f538ffc7afd",
+      "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
+      "images": {
+        "house": "sha256:7109d4d8732731f5a67eb8a0f0194f6041468c99c229b841397fc42f48291d30"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "balloon-tail-to-speaker": {
+            "answer": "yes",
+            "evidence": "The upper oval 'Khoan đã.' has one thin tail leaving its top-left edge cleanly and tapering to a single point at about (215,451), aimed up-left away from both ovals; the two ovals are linked by two short neck strokes."
+          },
+          "balloon-thought-bubbles": {
+            "answer": "n/a",
+            "evidence": "No thought cloud: two smooth solid ovals joined by a short neck, no scallops and no shrinking circles."
+          },
+          "balloon-whisper-dashed": {
+            "answer": "n/a",
+            "evidence": "No whispered line: both oval outlines are continuous thin solid strokes."
+          },
+          "balloon-shout-burst": {
+            "answer": "n/a",
+            "evidence": "No shout: both balloons are smooth ovals with thin outlines and no spikes."
+          },
+          "balloon-radio-spiky": {
+            "answer": "n/a",
+            "evidence": "No radio or phone voice: both outlines are smooth and the tail is a simple taper, no zigzag."
+          },
+          "balloon-caption-box": {
+            "answer": "n/a",
+            "evidence": "There is no narration box on this slide: the two containers are rounded ovals, the upper one with a tail, with 'Khoan đã.' and 'Em quên cái này.' as spoken lines, no rectangle anywhere."
+          },
+          "balloon-stacked-beats": {
+            "answer": "yes",
+            "evidence": "'Khoan đã.' sits in the upper oval and 'Em quên cái này.' in the lower oval, offset slightly right and joined by a short neck, so the beats read top down."
+          },
+          "balloon-no-hyphens": {
+            "answer": "yes",
+            "evidence": "'Khoan đã.' is one line and the second oval wraps as 'Em quên' / 'cái này.'; breaks fall between words and there are no hyphens."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:3f4327a65e49e15c3444bd41665aa76ff5eefb806a791ab8f09b739f8cf42c6a",
+      "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
+      "images": {
+        "house": "sha256:0aca9d423f574fa7c8b1e1df760e27768e1b19a70e4e9f5c4fc6ddc3eeee1330"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "balloon-tail-to-speaker": {
+            "answer": "yes",
+            "evidence": "The upper balloon 'Khoan đã.' has one tail at upper left that leaves the outline and tapers to a single point at about (165,283), outside it and aimed away; the lower balloon 'Em quên cái này.' hangs from the upper one by a short double-line neck at about (370,490)-(390,530)."
+          },
+          "balloon-thought-bubbles": {
+            "answer": "n/a",
+            "evidence": "Not a thought cloud: both balloons are smooth solid navy-outlined ellipses, a small wide one on top (x 170-473) and a larger one below (x 278-591), joined by a neck."
+          },
+          "balloon-whisper-dashed": {
+            "answer": "n/a",
+            "evidence": "No whisper: both ellipse outlines are solid, not dashed."
+          },
+          "balloon-shout-burst": {
+            "answer": "n/a",
+            "evidence": "Not a shout: both balloons have smooth curved hairline outlines with calm short phrases 'Khoan đã.' and 'Em quên cái này.'."
+          },
+          "balloon-radio-spiky": {
+            "answer": "n/a",
+            "evidence": "Not a radio or phone voice: both balloons are smooth ellipses with curved edges, and the upper tail is a plain curved point aimed up-left."
+          },
+          "balloon-caption-box": {
+            "answer": "n/a",
+            "evidence": "No narration box: both elements are elliptical speech balloons, not rectangles."
+          },
+          "balloon-stacked-beats": {
+            "answer": "yes",
+            "evidence": "Two ellipses joined by a short neck: 'Khoan đã.' is on top (y about 337-504) and 'Em quên cái này.' sits below it, offset to the right (y about 517-738), so they read top down."
+          },
+          "balloon-no-hyphens": {
+            "answer": "yes",
+            "evidence": "'Khoan đã.' is on one line and 'Em quên / cái này.' breaks between words, with no hyphen inside a word."
+          }
+        }
+      }
+    }
+  ]
 }

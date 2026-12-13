@@ -1,5 +1,5 @@
-import type { Look } from "./facts.js"
-import { type BalloonStyle, type Fitted, charactersThatFit, fitLines, isBox, reachOf } from "./fit.js"
+import { type Look, letteringFacts } from "./facts.js"
+import { type BalloonStyle, type Fitted, fitLines, isBox, reachOf } from "./fit.js"
 import {
   type Body,
   type Box,
@@ -20,6 +20,8 @@ import {
   unitPath,
 } from "./outline.js"
 
+const { places } = letteringFacts
+
 export type Stroke = {
   readonly name: string
   readonly d: string
@@ -37,10 +39,11 @@ export type Ask = {
   readonly style: BalloonStyle
   readonly tail: Point | undefined
   readonly size: number
+  readonly least: number
 }
 export type Lettered =
   | { readonly strokes: readonly Stroke[]; readonly letters: readonly Letter[] }
-  | { readonly refused: "text" | "then"; readonly fits: number; readonly of: number }
+  | { readonly refused: "box"; readonly need: Room }
 
 type Room = { readonly w: number; readonly h: number }
 type Paint = Omit<Stroke, "name" | "d" | "bounds" | "tip">
@@ -50,42 +53,77 @@ const clamp = (value: number, least: number, most: number) =>
 
 const inside = ({ cx, cy, rx, ry }: Body, [x, y]: Point) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 < 1
 
-const wanted = (base: Point, mouth: Point, look: Look): Point => [
-  base[0] + (mouth[0] - base[0]) * look.tailShare,
-  base[1] + (mouth[1] - base[1]) * look.tailShare,
-]
-
-function tipOf(body: Body, mouth: Point, room: Room, size: number, reach: number, least: number, look: Look): Point {
-  const edge = size * look.edge
+function ray(body: Body, mouth: Point, reach: number, room: Room, edge: number) {
   const base = edgeToward(body, mouth, reach)
-  const goal = wanted(base, mouth, look)
-  const length = Math.hypot(goal[0] - base[0], goal[1] - base[1])
-  if (length === 0) return base
-  const run = Math.min(Math.max(length, size * least), size * look.tailMost)
-  const [dx, dy] = [((goal[0] - base[0]) / length) * run, ((goal[1] - base[1]) / length) * run]
+  const length = Math.hypot(mouth[0] - base[0], mouth[1] - base[1])
+  const unit: Point = length === 0 ? [0, 0] : [(mouth[0] - base[0]) / length, (mouth[1] - base[1]) / length]
   const limit = (from: number, delta: number, most: number) =>
-    delta > 0 ? (most - edge - from) / delta : delta < 0 ? (edge - from) / delta : 1
-  const share = Math.max(0, Math.min(1, limit(base[0], dx, room.w), limit(base[1], dy, room.h)))
-  return [base[0] + dx * share, base[1] + dy * share]
+    delta > 0 ? (most - edge - from) / delta : delta < 0 ? (edge - from) / delta : Infinity
+  return {
+    base,
+    length,
+    unit,
+    room: Math.max(0, Math.min(limit(base[0], unit[0], room.w), limit(base[1], unit[1], room.h))),
+  }
 }
 
-function placed(fitted: Fitted, style: BalloonStyle, mouth: Point | undefined, room: Room, look: Look): Body {
+const gapTo = (body: Body, reach: number, mouth: Point, room: Room, edge: number) => {
+  if (inside({ ...body, rx: body.rx * reach, ry: body.ry * reach }, mouth)) return -1
+  const line = ray(body, mouth, reach, room, edge)
+  return Math.min(line.length, line.room)
+}
+
+function tipOf(body: Body, mouth: Point, room: Room, size: number, reach: number, least: number, look: Look): Point {
+  const { base, length, unit, room: inBox } = ray(body, mouth, reach, room, size * look.edge)
+  const run = Math.min(Math.max(length - size * look.tailGap, size * least), inBox)
+  return [base[0] + unit[0] * run, base[1] + unit[1] * run]
+}
+
+function insetToward(room: Room, mouth: Point | undefined, by: number): Box {
+  if (mouth === undefined || by === 0) return { x: 0, y: 0, w: room.w, h: room.h }
+  const [dx, dy] = [mouth[0] - room.w / 2, mouth[1] - room.h / 2]
+  const length = Math.hypot(dx, dy) || 1
+  const side = (along: number) => (Math.max(0, along) * by) / length
+  return { x: side(-dx), y: side(-dy), w: room.w - side(-dx) - side(dx), h: room.h - side(-dy) - side(dy) }
+}
+
+const toward = (mouth: number | undefined, from: number, span: number, half: number) =>
+  mouth === undefined || (mouth >= from && mouth <= from + span)
+    ? from + span / 2
+    : clamp(mouth, from + half, from + span - half)
+
+function filling(fitted: Fitted, style: BalloonStyle, region: Box, mouth: Point | undefined, look: Look) {
   const reach = reachOf(style, look)
   const edge = fitted.size * look.edge
-  const [ox, oy] = [fitted.rx * reach + edge, fitted.ry * reach + edge]
-  let body = { cx: room.w / 2, cy: room.h / 2, rx: fitted.rx, ry: fitted.ry }
-  if (mouth === undefined || isBox(style)) return body
-  const least = fitted.size * look.tailLeast
-  const over = (value: number, most: number) =>
-    value > most - edge ? value - (most - edge) : value < edge ? value - edge : 0
-  for (let step = 0; step < look.placeSteps; step++) {
-    const base = edgeToward(body, mouth, reach)
-    const goal = wanted(base, mouth, look)
-    const pushX = Math.abs(goal[0] - base[0]) < least ? 0 : over(goal[0], room.w)
-    const pushY = Math.abs(goal[1] - base[1]) < least ? 0 : over(goal[1], room.h)
-    body = { ...body, cx: clamp(body.cx - pushX, ox, room.w - ox), cy: clamp(body.cy - pushY, oy, room.h - oy) }
+  let [rx, ry] = [(region.w / 2 - edge) / reach, (region.h / 2 - edge) / reach]
+  if (!isBox(style)) [rx, ry] = [Math.min(rx, ry * look.wideMost), Math.min(ry, rx * look.tallMost)]
+  ;[rx, ry] = [Math.max(rx, fitted.rx), Math.max(ry, fitted.ry)]
+  const [ox, oy] = [rx * reach + edge, ry * reach + edge]
+  const past = (reach: number, half: number) => Math.round(reach * places) > Math.round(half * places)
+  if (past(ox, region.w / 2) || past(oy, region.h / 2)) return undefined
+  return { cx: toward(mouth?.[0], region.x, region.w, ox), cy: toward(mouth?.[1], region.y, region.h, oy), rx, ry }
+}
+
+type Found = { readonly made: readonly Body[]; readonly gap: number }
+
+function scanned(
+  room: Room,
+  mouth: Point | undefined,
+  size: number,
+  style: BalloonStyle,
+  look: Look,
+  make: (region: Box) => readonly Body[] | undefined,
+) {
+  const want = size * look.tailRoom
+  let last: Found | undefined
+  for (let step = 0; step <= look.placeSteps; step++) {
+    const made = make(insetToward(room, mouth, (2 * want * step) / look.placeSteps))
+    if (made === undefined) return last
+    const gap = mouth === undefined ? Infinity : gapTo(made[0]!, reachOf(style, look), mouth, room, size * look.edge)
+    if (gap >= want) return { made, gap }
+    if (last === undefined || gap > last.gap) last = { made, gap }
   }
-  return body
+  return last
 }
 
 function textRect(body: Body, fitted: Fitted, look: Look): Box {
@@ -184,10 +222,20 @@ function placedPair(
 ) {
   const side = mouth !== undefined && mouth[0] > room.w / 2 ? -1 : 1
   const { a, b, left, top, w, h } = pairOf(first, second, style, side, look)
-  if (w > room.w || h > room.h) return undefined
-  const [dx, dy] = [(room.w - w) / 2 - left, (room.h - h) / 2 - top]
-  const move = (body: Body): Body => ({ ...body, cx: body.cx + dx, cy: body.cy + dy })
-  return [move(a), move(b)] as const
+  return scanned(room, mouth, first.size, style, look, (region) => {
+    const k = Math.min(region.w / w, region.h / h)
+    const [x, y] = [
+      toward(mouth?.[0], region.x, region.w, (w * k) / 2),
+      toward(mouth?.[1], region.y, region.h, (h * k) / 2),
+    ]
+    const move = ({ cx, cy, rx, ry }: Body): Body => ({
+      cx: x + (cx - left - w / 2) * k,
+      cy: y + (cy - top - h / 2) * k,
+      rx: rx * k,
+      ry: ry * k,
+    })
+    return k < 1 ? undefined : [move(a), move(b)]
+  })
 }
 
 export function naturalSize({ text, then, size, style, tail }: Ask, look: Look) {
@@ -204,32 +252,27 @@ export function naturalSize({ text, then, size, style, tail }: Ask, look: Look) 
   return { w: Math.ceil(body.w + spare), h: Math.ceil(body.h + spare) }
 }
 
-function refusal(field: "text" | "then", words: string, ask: Ask, room: Room, look: Look): Lettered {
-  return {
-    refused: field,
-    fits: charactersThatFit(words, ask.size, ask.style, room, look),
-    of: [...words.trim()].length,
-  }
-}
-
-export function letterBalloon(ask: Ask, room: Room, look: Look): Lettered {
-  const { text, then, style, tail: mouth, size } = ask
-  const first = fitLines(text, size, style, room, look)
-  if (first === undefined) return refusal("text", text, ask, room, look)
-  if (then.trim() === "") {
-    const body = placed(first, style, mouth, room, look)
-    const { strokes, letter } = oneBalloon("Balloon", first, body, style, mouth, room, look)
+function lettered(ask: Ask, room: Room, look: Look, strict: boolean): Lettered | undefined {
+  const { text, then, style, size } = ask
+  const mouth = isBox(style) ? undefined : ask.tail
+  const [first, second] = [fitLines(text, size, style, room, look), fitLines(then, size, style, room, look)]
+  if (first === undefined) return undefined
+  const alone = then.trim() === ""
+  const found = alone
+    ? scanned(room, mouth, size, style, look, (region) => {
+        const body = filling(first, style, region, mouth, look)
+        return body && [body]
+      })
+    : second && placedPair(first, second, style, mouth, room, look)
+  if (found === undefined || (strict && found.gap < size * look.tailRoom * look.tailLeast)) return undefined
+  const [a, b] = found.made as [Body, Body]
+  if (alone) {
+    const { strokes, letter } = oneBalloon("Balloon", first, a, style, mouth, room, look)
     return { strokes, letters: [letter] }
   }
-  const second = fitLines(then, size, style, room, look)
-  if (second === undefined) return refusal("then", then, ask, room, look)
-  const pair = placedPair(first, second, style, mouth, room, look)
-  if (pair === undefined)
-    return refusal("then", then, ask, { w: room.w, h: room.h - 2 * first.ry * reachOf(style, look) }, look)
-  const [a, b] = pair
   const one = oneBalloon("Balloon", first, a, style, mouth, room, look)
-  const two = oneBalloon("Balloon 2", second, b, style, undefined, room, look)
-  const joint = neck(a, b, size, look)
+  const two = oneBalloon("Balloon 2", second!, b, style, undefined, room, look)
+  const joint = neck(a, b, first.size, look)
   const weight = one.strokes[0]!.width!
   return {
     strokes: [
@@ -244,4 +287,17 @@ export function letterBalloon(ask: Ask, room: Room, look: Look): Lettered {
     ],
     letters: [one.letter, two.letter],
   }
+}
+
+export const leastBox = (ask: Ask, look: Look) => naturalSize({ ...ask, size: ask.least, tail: undefined }, look)
+
+export function letterBalloon(ask: Ask, room: Room, look: Look): Lettered {
+  const need = leastBox(ask, look)
+  if (room.w < need.w || room.h < need.h) return { refused: "box", need }
+  for (const strict of [true, false])
+    for (let size = ask.size; size >= ask.least; size--) {
+      const got = lettered({ ...ask, size }, room, look, strict)
+      if (got !== undefined) return got
+    }
+  return { refused: "box", need }
 }

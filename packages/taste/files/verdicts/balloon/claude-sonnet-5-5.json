@@ -1,6 +1,6 @@
 {
   "block": "balloon",
-  "definition": "sha256:58d6a32dfd5f4abe9377204a21ed7a6c6741258c7f746b2175c600c17e03541c",
+  "definition": "sha256:a2b4b316fec2458d434970bc7ce6731702473298d232badc8bb680c5119c1e83",
   "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
   "judge": {
     "vendor": "anthropic",
@@ -8,42 +8,132 @@
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:aad775edaea5be0ef7515326af6f8fbb2fc2f30dd578e2e29e729aa722e51853"
+    "house": "sha256:4a4fb3e86c3d62503532f23ed767e6fdcee5a19fb5a3356c8bc4a36f5fd6f314"
   },
   "answers": {
     "house": {
       "balloon-tail-to-speaker": {
         "answer": "yes",
-        "evidence": "Plain oval balloon at lower left has one thin navy tail leaving the lower-right edge cleanly and tapering to a single sharp point near (400,729), aimed down and away from the oval."
+        "evidence": "Plain speech oval has one tail at its lower right that leaves the outline cleanly and narrows to a single sharp point at about (647,925), outside the oval and aimed down and right, away from the text."
       },
       "balloon-thought-bubbles": {
         "answer": "n/a",
-        "evidence": "No thought cloud: this is a smooth oval speech balloon with a solid thin outline and a tapered tail, no scalloped cloud and no trailing circles."
+        "evidence": "No thought cloud: the outline is a smooth solid oval holding 'Anh đến muộn rồi. Em đợi lâu chưa?' with a pointed tail, not a scalloped cloud with circles."
       },
       "balloon-whisper-dashed": {
         "answer": "n/a",
-        "evidence": "No whispered line: the oval outline is one continuous thin solid navy stroke with no dashes, carrying 'Anh đến muộn rồi. Em đợi lâu chưa?'."
+        "evidence": "No whisper: the oval outline is one continuous thin solid dark-navy stroke with no dashes, so this is ordinary speech."
       },
       "balloon-shout-burst": {
         "answer": "n/a",
-        "evidence": "No shout: the balloon is a smooth oval with a thin, even outline and no spikes, plain speech."
+        "evidence": "No shout: the balloon is a smooth ellipse with a thin stroke and no spikes, so there is no burst to compare weights against."
       },
       "balloon-radio-spiky": {
         "answer": "n/a",
-        "evidence": "No radio or phone voice: the outline is smooth, not jagged, and the tail is a simple curved taper, not a zigzag."
+        "evidence": "No radio or phone voice: the outline is smooth and curved, and the tail is a single straight-edged taper, not a zigzag."
       },
       "balloon-caption-box": {
         "answer": "n/a",
-        "evidence": "No narration box: the single container is an oval with a tail pointing to a speaker, not a rectangle."
+        "evidence": "No narration box: the only shape is a rounded oval with a tail, not a rectangle."
       },
       "balloon-stacked-beats": {
         "answer": "n/a",
-        "evidence": "Only one balloon on the slide, two lines of text inside one oval; no second joined balloon for the same speaker."
+        "evidence": "Only one balloon on the slide, holding both sentences in one two-line text block, so there are no two joined balloons."
       },
       "balloon-no-hyphens": {
         "answer": "yes",
-        "evidence": "Two lines break between words: 'Anh đến muộn rồi.' then 'Em đợi lâu chưa?'; no hyphen appears inside any word."
+        "evidence": "Text breaks after the full stop as 'Anh đến muộn rồi.' / 'Em đợi lâu chưa?'; no word is split and no hyphen appears."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:58d6a32dfd5f4abe9377204a21ed7a6c6741258c7f746b2175c600c17e03541c",
+      "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
+      "images": {
+        "house": "sha256:aad775edaea5be0ef7515326af6f8fbb2fc2f30dd578e2e29e729aa722e51853"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "balloon-tail-to-speaker": {
+            "answer": "yes",
+            "evidence": "Plain oval balloon at lower left has one thin navy tail leaving the lower-right edge cleanly and tapering to a single sharp point near (400,729), aimed down and away from the oval."
+          },
+          "balloon-thought-bubbles": {
+            "answer": "n/a",
+            "evidence": "No thought cloud: this is a smooth oval speech balloon with a solid thin outline and a tapered tail, no scalloped cloud and no trailing circles."
+          },
+          "balloon-whisper-dashed": {
+            "answer": "n/a",
+            "evidence": "No whispered line: the oval outline is one continuous thin solid navy stroke with no dashes, carrying 'Anh đến muộn rồi. Em đợi lâu chưa?'."
+          },
+          "balloon-shout-burst": {
+            "answer": "n/a",
+            "evidence": "No shout: the balloon is a smooth oval with a thin, even outline and no spikes, plain speech."
+          },
+          "balloon-radio-spiky": {
+            "answer": "n/a",
+            "evidence": "No radio or phone voice: the outline is smooth, not jagged, and the tail is a simple curved taper, not a zigzag."
+          },
+          "balloon-caption-box": {
+            "answer": "n/a",
+            "evidence": "No narration box: the single container is an oval with a tail pointing to a speaker, not a rectangle."
+          },
+          "balloon-stacked-beats": {
+            "answer": "n/a",
+            "evidence": "Only one balloon on the slide, two lines of text inside one oval; no second joined balloon for the same speaker."
+          },
+          "balloon-no-hyphens": {
+            "answer": "yes",
+            "evidence": "Two lines break between words: 'Anh đến muộn rồi.' then 'Em đợi lâu chưa?'; no hyphen appears inside any word."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:5655b614f96eb858b53018ad2f692c7878baba02039384906c7ca0378c459038",
+      "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
+      "images": {
+        "house": "sha256:ed2604fc2f4b1079cbe4209815f28f56eaa839db596b2e29ea7d6fa183b617ff"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "balloon-tail-to-speaker": {
+            "answer": "yes",
+            "evidence": "Single white ellipse with one tail at lower right that leaves the outline cleanly and tapers to a sharp point at about (647,925), outside the ellipse and pointing down and away from it."
+          },
+          "balloon-thought-bubbles": {
+            "answer": "n/a",
+            "evidence": "No thought cloud: the balloon is a smooth thin-outlined ellipse with a tail, and there are no trailing circles."
+          },
+          "balloon-whisper-dashed": {
+            "answer": "n/a",
+            "evidence": "No whisper: the ellipse outline is solid and continuous, not dashed, and the text is ordinary speech 'Anh đến muộn rồi. Em đợi lâu chưa?'."
+          },
+          "balloon-shout-burst": {
+            "answer": "n/a",
+            "evidence": "No shout: the outline is a smooth thin ellipse with no spikes, drawn at normal speech weight."
+          },
+          "balloon-radio-spiky": {
+            "answer": "n/a",
+            "evidence": "Not a radio or phone voice: the balloon is a plain white ellipse with a hairline navy outline and a single curved tail at lower right, carrying ordinary face-to-face speech."
+          },
+          "balloon-caption-box": {
+            "answer": "n/a",
+            "evidence": "No narration box: the only element is an elliptical speech balloon with a curved tail, not a rectangle."
+          },
+          "balloon-stacked-beats": {
+            "answer": "n/a",
+            "evidence": "Only one balloon is shown, holding both lines of text, so there are no two joined balloons from one speaker."
+          },
+          "balloon-no-hyphens": {
+            "answer": "yes",
+            "evidence": "Two lines, 'Anh đến muộn rồi.' and 'Em đợi lâu chưa?', break at the sentence boundary between words with no hyphen inside any word."
+          }
+        }
+      }
+    }
+  ]
 }

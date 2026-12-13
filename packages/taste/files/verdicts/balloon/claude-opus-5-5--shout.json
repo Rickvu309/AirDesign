@@ -1,7 +1,7 @@
 {
   "block": "balloon",
   "variant": "shout",
-  "definition": "sha256:6fc2a2e7ce71d4756f83967fad9adbbb1e62a42a3760103149218b0b6efb7b00",
+  "definition": "sha256:ad661ec02db6bb67b0454284ccf6cd7f114b96b2f2a6fc4ec640fe4cc25e1564",
   "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
   "judge": {
     "vendor": "anthropic",
@@ -9,42 +9,132 @@
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:aef86a1d0959d28cb984d33b68c38d10b3e288a9f4e2c6833338e906ccb584d6"
+    "house": "sha256:9dd033771e994514614713fdb2c69d58315bb5be91d84120925dedf7537a1d64"
   },
   "answers": {
     "house": {
       "balloon-tail-to-speaker": {
         "answer": "yes",
-        "evidence": "A long straight wedge tail grows from the lower left of the burst between two spikes, its edges meeting the outline cleanly, and closes to one sharp point near x 343, y 740, down and left."
+        "evidence": "The burst's tail springs from the lower-left between two spikes (joins near x215,y828 and x258,y868) and narrows to one sharp vertex at about x125,y946, outside the burst and aimed down-left at the shouter."
       },
       "balloon-thought-bubbles": {
         "answer": "n/a",
-        "evidence": "No thought cloud: this is a twelve point star burst with a straight wedge tail, with no trailing circles."
+        "evidence": "No thought cloud: the shape is a jagged star burst holding 'ĐỨNG LẠI!' with a straight-edged wedge tail and no chain of circles."
       },
       "balloon-whisper-dashed": {
         "answer": "n/a",
-        "evidence": "No whisper: the capitalised exclamation 'ĐỨNG LẠI!' sits inside a solid, thick angular outline."
+        "evidence": "No whisper: 'ĐỨNG LẠI!' is a yelled command in capitals, drawn with a solid thick outline, not a quiet line."
       },
       "balloon-shout-burst": {
         "answer": "yes",
-        "evidence": "The outline is a jagged burst of straight spikes drawn about 4 px thick, roughly three times the hairline stroke of the plain oval speech balloon."
+        "evidence": "'ĐỨNG LẠI!' sits in a spiky star burst of about 24 sharp points, outlined with a thick dark stroke roughly twice the weight of the thin line used on the plain speech oval."
       },
       "balloon-radio-spiky": {
         "answer": "n/a",
-        "evidence": "No radio or phone voice: the spiky shape is a shout, and its tail is one straight wedge, not a stepped zigzag."
+        "evidence": "No radio or phone voice: this is a live shout with large irregular star spikes and a plain straight wedge tail, not a transmitted voice."
       },
       "balloon-caption-box": {
         "answer": "n/a",
-        "evidence": "No narration box: a heavy star burst with a tail holds one shouted line, not a rectangle."
+        "evidence": "No narration box: the slide holds only one spiked shout burst with a tail, and no rectangle."
       },
       "balloon-stacked-beats": {
         "answer": "n/a",
-        "evidence": "No two joined balloons: a single burst holds the one word line 'ĐỨNG LẠI!'."
+        "evidence": "No two joined balloons: the slide carries a single burst with a one-line exclamation 'ĐỨNG LẠI!'."
       },
       "balloon-no-hyphens": {
         "answer": "yes",
-        "evidence": "'ĐỨNG LẠI!' fits on one unbroken line, so no word is split and no hyphen appears."
+        "evidence": "The shout is two short words on a single line, 'ĐỨNG LẠI!', with no line break and no hyphen."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:6fc2a2e7ce71d4756f83967fad9adbbb1e62a42a3760103149218b0b6efb7b00",
+      "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
+      "images": {
+        "house": "sha256:aef86a1d0959d28cb984d33b68c38d10b3e288a9f4e2c6833338e906ccb584d6"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "balloon-tail-to-speaker": {
+            "answer": "yes",
+            "evidence": "A long straight wedge tail grows from the lower left of the burst between two spikes, its edges meeting the outline cleanly, and closes to one sharp point near x 343, y 740, down and left."
+          },
+          "balloon-thought-bubbles": {
+            "answer": "n/a",
+            "evidence": "No thought cloud: this is a twelve point star burst with a straight wedge tail, with no trailing circles."
+          },
+          "balloon-whisper-dashed": {
+            "answer": "n/a",
+            "evidence": "No whisper: the capitalised exclamation 'ĐỨNG LẠI!' sits inside a solid, thick angular outline."
+          },
+          "balloon-shout-burst": {
+            "answer": "yes",
+            "evidence": "The outline is a jagged burst of straight spikes drawn about 4 px thick, roughly three times the hairline stroke of the plain oval speech balloon."
+          },
+          "balloon-radio-spiky": {
+            "answer": "n/a",
+            "evidence": "No radio or phone voice: the spiky shape is a shout, and its tail is one straight wedge, not a stepped zigzag."
+          },
+          "balloon-caption-box": {
+            "answer": "n/a",
+            "evidence": "No narration box: a heavy star burst with a tail holds one shouted line, not a rectangle."
+          },
+          "balloon-stacked-beats": {
+            "answer": "n/a",
+            "evidence": "No two joined balloons: a single burst holds the one word line 'ĐỨNG LẠI!'."
+          },
+          "balloon-no-hyphens": {
+            "answer": "yes",
+            "evidence": "'ĐỨNG LẠI!' fits on one unbroken line, so no word is split and no hyphen appears."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:b5b3f9ceb1c6818e5dffe093d180ed27e12f6e34d7b02d13c9f46ac6ea8577d6",
+      "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
+      "images": {
+        "house": "sha256:390bcd150c67109b7e160a36ab0a9e4807dba081a4d68defb459f90d7d89c25d"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "balloon-tail-to-speaker": {
+            "answer": "yes",
+            "evidence": "Two straight heavy edges leave the burst's lower-left between spikes near (215, 828) and (258, 868) and meet at one sharp point at about (124, 946), well outside the burst, aimed down-left."
+          },
+          "balloon-thought-bubbles": {
+            "answer": "n/a",
+            "evidence": "No thought cloud: the shape is a jagged starburst with a wedge tail, no scalloped cloud and no bubble trail."
+          },
+          "balloon-whisper-dashed": {
+            "answer": "n/a",
+            "evidence": "No whisper: 'ĐỨNG LẠI!' is an all-caps exclamation inside a solid thick zigzag outline."
+          },
+          "balloon-shout-burst": {
+            "answer": "yes",
+            "evidence": "The outline is a ring of about 24 sharp triangular spikes drawn with a stroke roughly 4px thick, clearly heavier than the thin ~1.5px line of the plain speech oval."
+          },
+          "balloon-radio-spiky": {
+            "answer": "n/a",
+            "evidence": "No radio or phone voice: this is a shouted 'ĐỨNG LẠI!' in a large heavy starburst with a solid wedge tail, not a transmitted voice."
+          },
+          "balloon-caption-box": {
+            "answer": "n/a",
+            "evidence": "No narration box: the only container is a spiky shout burst with a tail, no rectangle."
+          },
+          "balloon-stacked-beats": {
+            "answer": "n/a",
+            "evidence": "No joined pair: one burst holds the one-line exclamation; there is no second balloon."
+          },
+          "balloon-no-hyphens": {
+            "answer": "yes",
+            "evidence": "'ĐỨNG LẠI!' sits on a single line, so no word is split and no hyphen appears."
+          }
+        }
+      }
+    }
+  ]
 }
