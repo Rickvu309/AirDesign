@@ -12,7 +12,8 @@ const key = counts({
   search: 3,
   angle: 0.2,
   widest: 24,
-  grid: 4,
+  grid: 12,
+  gap: 2.5,
   passed: 0.9,
   id: 18,
   steepest: 4,
@@ -141,13 +142,14 @@ export function keyShadow(faces: Faces, light: Point, softness: number, clear?: 
     if (!found) return 1
     const reach = Math.min(key.widest, (gap / found) * spread * map.scale)
     if (reach <= key.tent) return map.tent(fx, fy, close)
-    const step = (2 * reach) / key.grid
+    const grid = Math.min(key.grid, Math.ceil((2 * reach) / key.gap))
+    const step = (2 * reach) / grid
     const lifted = level + slope * reach
     let lit = 0
-    for (let j = 0; j < key.grid; j++)
-      for (let k = 0; k < key.grid; k++)
+    for (let j = 0; j < grid; j++)
+      for (let k = 0; k < grid; k++)
         lit += map.compare(fx - reach + (k + pixelCenter) * step, fy - reach + (j + pixelCenter) * step, lifted)
-    return lit / (key.grid * key.grid)
+    return lit / (grid * grid)
   }
   let nx = 0,
     ny = 0,
