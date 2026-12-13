@@ -71,6 +71,29 @@ describe("studio pin anchors", () => {
     })
     expect(Math.max(...moves)).toBeLessThan(0.12)
   })
+  it("labels a visible wire and refill inside a long cutaway at print resolution", () => {
+    const rotate = [-90, 0, 0]
+    const parts = [
+      {
+        name: "Shell",
+        material: "Red",
+        rotate,
+        shape: { kind: "cylinder", radius: 5, bore: 4, height: 150, sweep: 270 },
+      },
+      { name: "Refill", material: "Blue", rotate, shape: { kind: "cylinder", radius: 0.5, height: 110 } },
+      {
+        name: "Spring",
+        material: "Red",
+        rotate,
+        at: [0, -48, 0],
+        shape: { kind: "helix", radius: 2.3, tube: 0.25, height: 11, turns: 9, segments: 24 },
+      },
+    ]
+    const labels = ["Refill", "Spring"].map((on) => ({ on, label: on }))
+    const scene = readStudio({ studio: { materials }, camera: { azimuth: 18, elevation: 26 }, parts, pins: labels })
+    expect(rasterize(scene, "print").pins.map((p) => p.on)).toEqual(["Refill", "Spring"])
+  })
+
   it("drops the dot on a part seen edge-on and restores it when the part turns to face the camera", () => {
     const { repeat: _, ...single } = balls
     const ball = { ...single, at: [0, 0, 9] }

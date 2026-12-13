@@ -103,7 +103,11 @@ function crosses(a: Pair, b: Pair, c: Pair, d: Pair) {
   return on(a, b, c) || on(a, b, d) || on(c, d, a) || on(c, d, b)
 }
 
-export function simpleLoop(loop: readonly Pair[], what: string): readonly Pair[] {
+export function simpleLoop(points: readonly Pair[], what: string): readonly Pair[] {
+  const first = points[0]!
+  const last = points[points.length - 1]!
+  const loop = first[0] === last[0] && first[1] === last[1] ? points.slice(0, -1) : points
+  if (loop.length < figureFacts.triple) refuse(`${what} needs at least three distinct points`)
   const count = loop.length
   for (let at = 0; at < count; at++) {
     const a = loop[at]!

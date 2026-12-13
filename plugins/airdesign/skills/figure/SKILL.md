@@ -1,13 +1,13 @@
 ---
 name: figure
-description: "Draw realistic 3D products, detailed components, machines, cutaways and exploded views with the figure block."
+description: "Run this to draw realistic 3D products, detailed components, machines, cutaways and exploded views."
 ---
 
 # Figure
 
 ## Draw a detailed component
 
-Choose `studio` for realistic 3D. Work from a drawing when dimensions matter. Say which details are illustrative. Model the silhouette first, then bores, seams, small bevels and fasteners. Use contrasting finishes for adjacent parts. Keep dimensions in one unit. You can rotate, edit and separate parts later. Only technical figures require a lit part.
+Choose `studio` for realistic 3D. Work from a drawing when dimensions matter. Say which details are illustrative. Model the silhouette first, then bores, seams, small bevels and fasteners. Use contrasting finishes for adjacent parts. Keep dimensions in one unit. Round trig results near zero with `Math.abs(x) < 1e-12 ? 0 : x`. You can rotate, edit and separate parts later. Only technical figures require a lit part.
 
 This radial bearing omits the cage and seals to show the balls.
 

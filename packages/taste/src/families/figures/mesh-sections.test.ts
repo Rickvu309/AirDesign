@@ -97,6 +97,21 @@ describe("closed section views", () => {
     })
   }
 
+  it("accepts a repeated closing point on turned and extruded profiles", () => {
+    const open = [
+      [0, 1],
+      [0, 2],
+      [4, 3],
+      [4, 2],
+    ]
+    const closed = [...open, open[0]]
+    const cone = { kind: "lathe", sweep: 270, segments: 16 }
+    expect(run({ ...cone, profile: closed })).toEqual(run({ ...cone, profile: open }))
+    const plate = { kind: "extrude", height: 1 }
+    expect(run({ ...plate, outline: closed })).toEqual(run({ ...plate, outline: open }))
+    expect(() => run({ ...cone, profile: [...closed, open[0]] })).toThrow()
+  })
+
   it("starts at +x and turns counter-clockwise about z", () => {
     const triangles = run({ kind: "cylinder", radius: 1, height: 1, sweep: 90 })
     for (const [a, b, c] of triangles)
