@@ -26,6 +26,7 @@ import {
   fractionOf,
   iconFaults,
   iconPaint,
+  jpegReach,
   rgbOf,
   standaloneSvg,
   type IconPage,
@@ -136,7 +137,7 @@ async function placeCorpus(stack: Stack, opened: Opened, theme: doom.Theme, plac
 
 const lossy = (page: IconPage): IconPage => ({
   ...page,
-  icons: page.icons.map(({ original: _original, ...icon }) => icon),
+  icons: page.icons.map(({ original: _original, ...icon }) => ({ ...icon, reach: jpegReach })),
 })
 
 const shot = async (page: Page): Promise<Picture> => PNG.sync.read(await slidePaint(page).screenshot())

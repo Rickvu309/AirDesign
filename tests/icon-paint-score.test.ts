@@ -14,7 +14,8 @@ const inBox = (x: number, y: number) => x >= 30 && x < 70 && y >= 30 && y < 70
 const orange = [237, 113, 0] as const
 const blue = [66, 133, 244] as const
 const navy = [36, 79, 159] as const
-const paleNavy = [146, 167, 207] as const
+const fainterNavy = [25, 50, 98] as const
+const jpegGrey = [53, 74, 121] as const
 const want = (colors: IconPage["icons"][number]["want"]): IconPage => ({
   background: dark,
   icons: [{ name: "icon", box, want: colors }],
@@ -55,11 +56,15 @@ describe("icon paint measures", () => {
     expect(iconPaint(noisy, box, dark).dominant).toEqual([66, 133, 244])
   })
 
-  it("names a coloured icon that paints one tone where its own colours paint two, and passes it when it keeps two", () => {
+  it("names a symbol that paints one tone where its own colours paint three, and passes one that keeps two or gives a two-colour icon's plate to the ground", () => {
     const left = (x: number, y: number) => x >= 10 && x < 40 && y >= 30 && y < 70
     const right = (x: number, y: number) => x >= 60 && x < 90 && y >= 30 && y < 70
-    const pair = (tinted: (x: number) => readonly [number, number, number]) =>
-      page((x, y) => (left(x, y) ? (x < 25 ? orange : blue) : right(x, y) ? tinted(x) : dark))
+    const green = [52, 168, 83] as const
+    const original = (x: number) => (x < 20 ? orange : x < 30 ? blue : green)
+    const pair = (
+      own: (x: number) => readonly [number, number, number],
+      tinted: (x: number) => readonly [number, number, number],
+    ) => page((x, y) => (left(x, y) ? own(x) : right(x, y) ? tinted(x) : dark))
     const twoUp: IconPage = {
       background: dark,
       icons: [
@@ -75,14 +80,24 @@ describe("icon paint measures", () => {
     expect(
       iconFaults(
         "canvas",
-        pair(() => navy),
+        pair(original, () => navy),
         twoUp,
       ),
-    ).toEqual(["canvas: icon in accent1 paints 1 tone where its own colours paint 2"])
+    ).toEqual(["canvas: icon in accent1 paints 1 tone where its own colours paint 3"])
     expect(
       iconFaults(
         "canvas",
-        pair((x) => (x < 75 ? navy : paleNavy)),
+        pair(original, (x) => (x < 75 ? navy : fainterNavy)),
+        twoUp,
+      ),
+    ).toEqual([])
+    expect(
+      iconFaults(
+        "canvas",
+        pair(
+          (x) => (x < 25 ? orange : blue),
+          () => navy,
+        ),
         twoUp,
       ),
     ).toEqual([])
@@ -114,13 +129,22 @@ describe("icon paint measures", () => {
     expect(iconFaults("canvas", picture, twoUp)).toEqual([])
   })
 
-  it("takes a lighter tint of the wanted colour only when the icon allows it", () => {
-    const picture = page((x, y) => (inBox(x, y) ? paleNavy : dark))
+  it("lets a lossy screenshot stray further from the wanted colour", () => {
+    const picture = page((x, y) => (inBox(x, y) ? jpegGrey : dark))
+    const icon = { name: "icon", box, want: [navy] }
+    expect(iconFaults("agent screenshot", picture, { background: dark, icons: [icon] })).toEqual([
+      "agent screenshot: icon paints rgb(53 74 121), not rgb(36 79 159) (off 42)",
+    ])
+    expect(iconFaults("agent screenshot", picture, { background: dark, icons: [{ ...icon, reach: 56 }] })).toEqual([])
+  })
+
+  it("takes a fainter part of the wanted colour over the ground only when the icon allows it", () => {
+    const picture = page((x, y) => (inBox(x, y) ? fainterNavy : dark))
     expect(
       iconFaults("PDF", picture, { background: dark, icons: [{ name: "icon", box, want: [navy], lighter: true }] }),
     ).toEqual([])
     expect(iconFaults("PDF", picture, want([navy]))).toEqual([
-      "PDF: icon paints rgb(146 167 207), not rgb(36 79 159) (off 149)",
+      "PDF: icon paints rgb(25 50 98), not rgb(36 79 159) (off 68)",
     ])
   })
 })

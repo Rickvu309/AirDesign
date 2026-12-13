@@ -7,6 +7,7 @@ export type IconWant = {
   readonly want: readonly Rgb[]
   readonly lighter?: boolean
   readonly original?: Box
+  readonly reach?: number
 }
 export type IconPage = { readonly background: Rgb; readonly icons: readonly IconWant[] }
 
@@ -34,8 +35,6 @@ export const rgbOf = (hex: string): Rgb => [1, 3, 5].map((at) => Number.parseInt
 export const rgbText = (rgb: Rgb): string => `rgb(${rgb.join(" ")})`
 export const distance = (a: Rgb, b: Rgb): number => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])
 
-const white: Rgb = [255, 255, 255]
-
 function segmentDistance(pixel: Rgb, from: Rgb, to: Rgb): number {
   const toward = to.map((part, at) => part - from[at]!)
   const reach = toward.reduce((sum, part) => sum + part * part, 0)
@@ -49,6 +48,7 @@ const clearLine = 40
 const whiteLine = 230
 export const inkFloor = 0.02
 export const colorReach = 40
+export const jpegReach = 56
 const paletteShare = 0.05
 const toneShare = 0.03
 const toneReach = 32
@@ -130,21 +130,19 @@ const shapesOf = (tones: readonly Rgb[], background: Rgb): readonly Rgb[] =>
 
 export function iconFaults(where: string, picture: Picture, page: IconPage, channels = 4): readonly string[] {
   const background = page.background
-  return page.icons.flatMap(({ name, box, want, lighter = false, original }) => {
+  return page.icons.flatMap(({ name, box, want, lighter = false, original, reach = colorReach }) => {
     const { ink, dominant, tones } = iconPaint(picture, box, background, channels)
     if (ink < inkFloor) return [`${where}: ${name} paints blank (${(ink * 100).toFixed(1)}% ink)`]
     if (dominant === null) return [`${where}: ${name} paints only white`]
     const off = Math.min(
-      ...want.map((color) => (lighter ? segmentDistance(dominant, color, white) : distance(dominant, color))),
+      ...want.map((color) => (lighter ? segmentDistance(dominant, color, background) : distance(dominant, color))),
     )
-    const wanted = `${want.map(rgbText).join(" or ")}${lighter ? " or a lighter tint" : ""}`
+    const wanted = `${want.map(rgbText).join(" or ")}${lighter ? " or a fainter part of it" : ""}`
     const drawn =
       original === undefined ? 0 : shapesOf(iconPaint(picture, original, background, channels).tones, background).length
     return [
-      ...(off > colorReach
-        ? [`${where}: ${name} paints ${rgbText(dominant)}, not ${wanted} (off ${off.toFixed(0)})`]
-        : []),
-      ...(drawn > 1 && tones.length < 2
+      ...(off > reach ? [`${where}: ${name} paints ${rgbText(dominant)}, not ${wanted} (off ${off.toFixed(0)})`] : []),
+      ...(drawn > 2 && tones.length < 2
         ? [`${where}: ${name} paints ${String(tones.length)} tone where its own colours paint ${String(drawn)}`]
         : []),
     ]

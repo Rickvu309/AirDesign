@@ -42,12 +42,9 @@ const channelsOf = (hex: string): readonly [number, number, number] => {
   return [at(1), at(3), at(5)]
 }
 
-function onRamp(paint: string): boolean {
-  const [from, to] = [channelsOf(navy), channelsOf(paint)]
-  const share = (to[0] - from[0]) / (255 - from[0])
-  return (
-    share >= 0 && share <= 1 && from.every((part, at) => Math.abs(part + (255 - part) * share - (to[at] ?? 0)) <= 2)
-  )
+const greyPaint = (paint: string): boolean => {
+  const [red, green, blue] = channelsOf(paint)
+  return red === green && green === blue
 }
 
 const svgs = (html: string): readonly string[] => html.match(/<svg[\s\S]*?<\/svg>/g) ?? []
@@ -76,33 +73,38 @@ describe("IconArt for a pack icon", () => {
     }
   })
 
-  it("paints a coloured icon in that one colour, keeping its white knockouts and its masks", async () => {
-    const tile = await painted([icon("aws/lambda", 0, "accent1")])
-    expect(tile).toContain(`fill="${navy}"`)
-    expect(tile).toContain(`fill="${vendor.knockoutWhite}"`)
-    expect(tile).not.toContain(vendor.lambdaOrange)
-    const masked = await painted([icon("gcp/pubsub", 0, "accent1")])
-    expect(masked).not.toContain(vendor.pubsubBlue)
-    expect(masked).toMatch(new RegExp(`<mask [^>]*fill="${vendor.maskBlack}"`))
-    const labelled = await painted([icon("azure/sql-database", 0, "accent1")])
-    expect(labelled).toContain(`stop-color="${vendor.sqlLabelGrey}"`)
-    expect(labelled).not.toContain(vendor.sqlBlue)
-    const gradient = await painted([icon("azure/functions", 0, "accent1")])
-    expect(gradient).not.toContain(vendor.boltYellow)
-    expect(paintsIn(gradient).filter((paint) => !onRamp(paint))).toEqual([])
-  })
-
-  it("keeps an icon's lighter tones as lighter tints of the colour, its darkest tone exactly the colour", async () => {
-    for (const name of ["azure/virtual-machines", "azure/storage-accounts", "tech/redis", "tech/postgresql"]) {
+  it("paints a coloured icon as its symbol in that one colour, through a grey mask, with no vendor colour left", async () => {
+    for (const [name, gone] of [
+      ["aws/lambda", vendor.lambdaOrange],
+      ["gcp/pubsub", vendor.pubsubBlue],
+      ["azure/sql-database", vendor.sqlBlue],
+      ["azure/functions", vendor.boltYellow],
+    ] as const) {
       const html = await painted([icon(name, 0, "accent1")])
-      const knockouts: readonly string[] = [vendor.knockoutWhite, vendor.storageGrey]
-      const tints = new Set(paintsIn(html).filter((paint) => !knockouts.includes(paint)))
+      expect(html, name).not.toContain(gone)
+      expect(html, name).toMatch(new RegExp(`<rect [^>]*fill="${navy}" mask="url\\(#[^)]*pack-symbol\\)"`))
       expect(
-        [...tints].filter((paint) => !onRamp(paint)),
+        paintsIn(html).filter((paint) => paint !== navy && !greyPaint(paint)),
         name,
       ).toEqual([])
-      expect(tints.has(navy), name).toBe(true)
-      expect(tints.size, name).toBeGreaterThanOrEqual(2)
+    }
+    expect(await painted([icon("gcp/pubsub", 0, "accent1")])).toMatch(
+      new RegExp(`<mask [^>]*fill="${vendor.maskBlack}"`),
+    )
+  })
+
+  it("shows the white mark of a plated icon and hides its plate", async () => {
+    const html = await painted([icon("aws/lambda", 0, "accent1")])
+    expect(html).toContain(`<path fill="${vendor.maskHidden}" d="M0 0h80v80H0z">`)
+    expect(html).toContain(`<path fill="${vendor.maskShown}" d="M28 66H15`)
+  })
+
+  it("keeps a logo's lighter tones as fainter parts of the colour, its darkest tone the full colour", async () => {
+    for (const name of ["azure/virtual-machines", "azure/storage-accounts", "tech/redis", "tech/postgresql"]) {
+      const html = await painted([icon(name, 0, "accent1")])
+      const greys = new Set(paintsIn(html).filter(greyPaint))
+      expect(greys.has(vendor.maskShown), name).toBe(true)
+      expect(greys.size, name).toBeGreaterThanOrEqual(3)
     }
   })
 
