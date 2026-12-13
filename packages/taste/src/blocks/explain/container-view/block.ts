@@ -1,12 +1,12 @@
-import { BlockPropertyError, counts, filled, items, quote } from "../../../tree/index.js"
+import { BlockPropertyError, counts, filled, items, names, quote } from "../../../tree/index.js"
 import type { LayoutFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { rowsLayout, type RowsInput } from "../../../families/rows/index.js"
 import { fitPoster, rowsFormOf, rowsSize, type RowsForm, type RowsSize } from "../../../families/rows/index.js"
-import { keyLines, protocolKey, rowsView } from "../../../families/rows/index.js"
+import { kindAndTechnology, litPath, protocolKey, rowsView } from "../../../families/rows/index.js"
 
-type ContainerInput = Pick<RowsInput, "parts" | "zones" | "links">
+type ContainerInput = Pick<RowsInput, "parts" | "zones" | "links"> & { readonly path: readonly string[] }
 type Props = { readonly size: RowsSize; readonly zones: RowsInput["zones"]; readonly elements: RowsInput["parts"] }
 
 const widths = [
@@ -71,22 +71,12 @@ function scope({ parts, zones, links }: ContainerInput, form: RowsForm, kit: Kit
   return { system, across: compact ? 2 : limit, compact }
 }
 
-function keyText(compact: boolean, width: number, kit: Kit, boldHere: boolean) {
-  const bold = boldHere ? "; Bold word: protocol" : ""
-  if (!compact)
-    return `**Key:** Dashed frame: system; Tinted card: container; Plain card: outside system\nArrow: call${bold}`
-  const wide = `**Key:** Dashed frame: system; Tinted card: container; Plain card: outside; → Call${bold}`
-  return kit.labelSize(wide, "caption").w <= width
-    ? wide
-    : `**Key:** Dashed system; Tinted container; Plain outsider; → Call${boldHere ? "; Bold: protocol" : ""}`
-}
-
 const drawnParts = ({ parts }: ContainerInput, icons: boolean) =>
-  parts.map((part) => ({ ...part, icon: icons ? (part.icon ?? "") : "" }))
+  parts.map((part) => ({ ...part, technology: kindAndTechnology(part), icon: icons ? (part.icon ?? "") : "" }))
 
-function drawing(input: ContainerInput, finding: string, form: RowsForm, kit: Kit) {
-  const { system, across, compact } = scope(input, form, kit)
-  if (form === "poster") return posterDrawing(input, finding, system, kit)
+function drawing(input: ContainerInput, finding: string, form: RowsForm, kit: Kit, fill = 0) {
+  const { across, compact } = scope(input, form, kit)
+  if (form === "poster") return posterDrawing(input, finding, kit, fill)
   const protocols = protocolKey(input.links)
   const icons = kit.number("{sizing.containerView.icons}") > 0
   const parts = drawnParts(input, icons)
@@ -94,9 +84,13 @@ function drawing(input: ContainerInput, finding: string, form: RowsForm, kit: Ki
   const rankGap = kit.tight(
     compactKey ? "{sizing.containerView.glossaryRankGap}" : "{sizing.containerView.denseRankGap}",
   )
+  const { lit, links } = litPath(input.path, input.links)
   const graph = rowsLayout(
     {
       ...input,
+      links,
+      lit,
+      fill,
       parts,
       limits: { across, ...(compact ? { cardWidth: kit.number("{sizing.containerView.denseCard.w}") } : {}) },
       gap: {
@@ -112,15 +106,14 @@ function drawing(input: ContainerInput, finding: string, form: RowsForm, kit: Ki
     },
     kit,
   )
-  const heading = `${system} container diagram: ${finding.trim()}`
+  const heading = finding.trim()
   const width = Math.max(graph.width, kit.number("{sizing.containerView.minimum.w}"))
-  const key = keyLines(keyText(compact, width, kit, true), protocols)
+  const key = protocols
   const gap = kit.number(compactKey ? "{space.0}" : compact ? "{space.100}" : "{gap.related}")
   const height = Math.ceil(
     graph.height +
-      2 * gap +
       kit.labelSize(`**${heading}**`, compactKey ? "body2" : "body", width).h +
-      kit.labelSize(key, "caption", width).h,
+      (key === "" ? gap : 2 * gap + kit.labelSize(key, "caption", width).h),
   )
   return {
     graph,
@@ -133,11 +126,15 @@ function drawing(input: ContainerInput, finding: string, form: RowsForm, kit: Ki
   }
 }
 
-function posterDrawing(input: ContainerInput, finding: string, system: string, kit: Kit) {
-  const protocols = protocolKey(input.links, true)
+function posterDrawing(input: ContainerInput, finding: string, kit: Kit, fill: number) {
+  const protocols = protocolKey(input.links)
+  const { lit, links } = litPath(input.path, input.links)
   const graph = rowsLayout(
     {
       ...input,
+      links,
+      lit,
+      fill,
       parts: drawnParts(input, kit.number("{sizing.containerView.poster.icons}") > 0),
       limits: { across: poster.across, cardWidth: kit.number("{sizing.containerView.poster.card.w}") },
       gap: {
@@ -151,21 +148,24 @@ function posterDrawing(input: ContainerInput, finding: string, system: string, k
     },
     kit,
   )
-  const heading = `${system} container diagram: ${finding.trim()}`
+  const heading = finding.trim()
   const width = graph.width
-  const key = keyLines(keyText(false, width, kit, false).replace("\n", "; "), protocols)
+  const key = protocols
   const gap = kit.number("{gap.related}")
   const height = Math.ceil(
-    graph.height + 2 * gap + kit.labelSize(`**${heading}**`, "body", width).h + kit.labelSize(key, "caption", width).h,
+    graph.height +
+      kit.labelSize(`**${heading}**`, "body", width).h +
+      (key === "" ? gap : 2 * gap + kit.labelSize(key, "caption", width).h),
   )
   fitPoster({ w: width, h: height }, kit, (note) => refuse("elements", `${note}. ${split}`))
   return { graph, heading, key, width, height, gap, headingSize: "small" as const }
 }
 
-const inputOf = (values: Props & Pick<RowsInput, "links">) => ({
+const inputOf = (values: Props & Pick<RowsInput, "links"> & { readonly path: readonly string[] }) => ({
   parts: values.elements,
   zones: values.zones,
   links: values.links,
+  path: values.path,
 })
 
 export const containerView = defineBlock({
@@ -175,7 +175,7 @@ export const containerView = defineBlock({
   checkLines: true,
   layout: "graph",
   purpose: "Show a C4 system's deployable applications, stores and external collaborators.",
-  guidance: `Give one system boundary in zones. Match a container's layer to that name. Leave layer empty for a Person or an external software system. Give each container a technology or write "Technology undecided". Link each outsider directly to a container. Use says for the action and over for the protocol. Name a finding the diagram shows. Size auto moves past six containers to the poster, up to nine. ${neighbours}`,
+  guidance: `Give one system boundary in zones. Match a container's layer to that name. Leave layer empty for a Person or an external software system. Give each container a technology or write "Technology undecided". Link each outsider directly to a container. Use says for the action and over for the protocol. Name a finding the diagram shows, and list the parts of the one route it is about in path, in calling order, to light that route. Size auto moves past six containers to the poster, up to nine. ${neighbours}`,
   fitNotes: [
     "List parts in the order the main flow runs. Cards fill each boundary left to right, then wrap; outside parts sit to the right and people above. A link must join cards that sit side by side or one above the other. A link that skips a card, or crosses a wrapped row, is refused with the order to use. Keep `says` to 10 characters or fewer here.",
   ],
@@ -261,34 +261,43 @@ export const containerView = defineBlock({
     links: items(
       ["from", "to", "says", "over"],
       [
-        { from: "Ranger", to: "Ranger app", says: "Logs closures", over: "HTTPS", protocolMeaning: "secure web" },
+        { from: "Ranger", to: "Ranger app", says: "Logs closures", over: "HTTPS" },
         { from: "Dispatcher", to: "Closure service", says: "Reads closures", over: "HTTPS" },
         { from: "Ranger app", to: "Closure service", says: "Posts closures", over: "HTTPS" },
-        { from: "Closure service", to: "Alert worker", says: "Runs job", over: "HTTP", protocolMeaning: "web" },
+        { from: "Closure service", to: "Alert worker", says: "Runs job", over: "HTTP" },
         {
           from: "Alert worker",
           to: "Closure store",
           says: "Saves closures",
           over: "SQL",
-          protocolMeaning: "database queries",
         },
         {
           from: "Closure service",
           to: "Identity service",
           says: "Checks logins",
           over: "OpenID Connect",
-          protocolMeaning: "login",
         },
-        { from: "Alert worker", to: "Email relay", says: "Sends alerts", over: "SMTP", protocolMeaning: "email" },
+        { from: "Alert worker", to: "Email relay", says: "Sends alerts", over: "SMTP" },
       ],
       { min: 1, max: poster.links, deferMax: true },
       ["protocolMeaning"],
-      "Name the action in says and the protocol in over. Use protocolMeaning to explain a protocol in the key.",
+      "Name the action in says and the protocol in over. Use protocolMeaning to explain a protocol under the diagram.",
     ),
+    path: names(["Ranger", "Ranger app", "Closure service", "Alert worker", "Closure store"], {
+      min: 0,
+      max: poster.links + 1,
+    }),
   },
   build: (values, kit): LayoutFrame => {
     const form = formOf(values) ?? "slide"
-    const { graph, heading, key, width, height, gap, headingSize } = drawing(inputOf(values), values.finding, form, kit)
+    const region = kit.number(form === "poster" ? "{sizing.zonePoster.w}" : "{layout.region.containerView.w}")
+    const { graph, heading, key, width, height, gap, headingSize } = drawing(
+      inputOf(values),
+      values.finding,
+      form,
+      kit,
+      region,
+    )
     return rowsView(
       {
         name: "Container view",
@@ -297,7 +306,7 @@ export const containerView = defineBlock({
         key,
         graph: graph.child,
         width,
-        regionWidth: kit.number(form === "poster" ? "{sizing.zonePoster.w}" : "{layout.region.containerView.w}"),
+        regionWidth: region,
         height,
         gap,
       },

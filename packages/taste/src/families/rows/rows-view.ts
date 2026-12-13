@@ -14,6 +14,33 @@ export function protocolKey(links: readonly ZoneLink[], bold = false) {
   return [...(bold ? ["Bold word: protocol"] : []), ...lines].join(keySeparator)
 }
 
+export function litPath<L extends ZoneLink>(path: readonly string[], links: readonly L[]) {
+  const named = path.map((name) => name.trim())
+  const onPath = ({ from, to }: ZoneLink) =>
+    named.some((name, at) => at > 0 && name === to.trim() && named[at - 1] === from.trim())
+  const lit = new Set(links.filter(onPath).flatMap(({ from, to }) => [from.trim(), to.trim()]))
+  return { lit, links: links.map((link) => (onPath(link) ? { ...link, emphasised: true } : link)) }
+}
+
+export function sharedTechnology(parts: readonly { readonly technology: string }[]) {
+  const told = new Set(parts.map(({ technology }) => technology.trim()))
+  const [only] = told
+  return parts.length > 1 && told.size === 1 && only !== undefined ? only : ""
+}
+
+const sentence = (words: string) => words.charAt(0).toUpperCase() + words.slice(1).toLowerCase()
+
+export function kindAndTechnology(
+  { name, type, technology }: { readonly name: string; readonly type: string; readonly technology: string },
+  hidden: ReadonlySet<string> = new Set(),
+) {
+  const kind = type.trim().toLowerCase()
+  const named = new Set(name.toLowerCase().split(/[^\p{L}\p{N}]+/u))
+  const shown =
+    kind !== "" && kind !== "person" && !hidden.has(kind) && !kind.split(/\s+/u).some((word) => named.has(word))
+  return [shown ? sentence(type.trim()) : "", technology.trim()].filter(Boolean).join(", ")
+}
+
 export const keyLines = (marks: string, protocols: string) => [marks, protocols].filter(Boolean).join("\n")
 
 export const wholeEntries = (entries: readonly string[]) =>
@@ -28,7 +55,7 @@ export function rowsView(
     name,
     heading,
     headingSize,
-    key,
+    key = "",
     graph,
     width,
     regionWidth,
@@ -39,7 +66,7 @@ export function rowsView(
     readonly name: string
     readonly heading: string
     readonly headingSize: "small" | "smaller"
-    readonly key: string
+    readonly key?: string
     readonly graph: Child
     readonly width: number
     readonly regionWidth: number
@@ -63,20 +90,24 @@ export function rowsView(
         flipV: false,
       },
       sizing: hug ? { w: "fixed", h: "hug", minH: height } : { w: "fixed", h: "fixed" },
-      layout: { mode: "column", gap, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "center-center" },
+      layout: { mode: "column", gap, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
     },
     children: [
       kit.part(
         "header",
-        { name: "Heading", text: heading, size: headingSize, align: "center" },
+        { name: "Heading", text: heading, size: headingSize, align: "left" },
         { sizing: { w: "fill", h: "hug" } },
       ),
       graph,
-      kit.part(
-        "label",
-        { name: "Key", text: key, size: "caption", align: "center" },
-        { sizing: { w: "fill", h: "hug" } },
-      ),
+      ...(key === undefined || key.trim() === ""
+        ? []
+        : [
+            kit.part(
+              "label",
+              { name: "Protocols", text: key, size: "caption", align: "left", emphasis: "muted" },
+              { sizing: { w: "fill", h: "hug" } },
+            ),
+          ]),
     ],
   }
 }

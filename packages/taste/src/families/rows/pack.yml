@@ -1,5 +1,6 @@
 dependencies:
   [
+    packages/taste/src/families/flows,
     packages/taste/src/families/labels,
     packages/taste/src/families/pipelines,
     packages/taste/src/families/zones,
@@ -11,7 +12,7 @@ visible_to: []
 public:
   runtime: [index.ts]
   testing: [testing.ts]
-max_public_names: 31
+max_public_names: 34
 max_lines: 1520
 layout: ["*.ts"]
 door:
@@ -21,6 +22,17 @@ door:
     rows-layout.ts: [RowsInput, RowsLink, rowsLayout]
     rows-order.ts: [dropAdvice, orderAdvice, reorderable, shortLabels]
     rows-poster.ts: [RowsForm, RowsSize, fitPoster, rowsFormOf, rowsSize]
-    rows-view.ts: [fittingKey, keyLines, keySeparator, protocolKey, rowsView, wholeEntries]
+    rows-view.ts:
+      [
+        fittingKey,
+        keyLines,
+        keySeparator,
+        kindAndTechnology,
+        litPath,
+        protocolKey,
+        rowsView,
+        sharedTechnology,
+        wholeEntries,
+      ]
   testing.ts:
     dark-marks.ts: [darkMarks]
