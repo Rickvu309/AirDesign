@@ -22,11 +22,12 @@ export function inkLayer(
   lit: Lit,
   body: Float64Array,
   shine: Float64Array,
-  display: (value: number) => number,
+  display: (rgb: Float64Array, output: Uint8ClampedArray, at: number) => void,
 ) {
   if (!scene.prints.size) return undefined
   const inked = new Uint8Array(width * height)
   const under = new Float64Array(2 * pixel.rgb)
+  const toned = new Uint8ClampedArray(pixel.channels)
   const glassAt = (i: number, k: number) => glassNormals[i * pixel.rgb + k]!
   return {
     marks(i: number, id: number, glass: number, wx: number, wy: number, wz: number, n: readonly number[]) {
@@ -54,11 +55,11 @@ export function inkLayer(
       if (!sheen) return
       lit(glass, glassAt(i, 0), glassAt(i, 1), glassAt(i, 2), wx, wy, glassDepth[i]!, 1, 1, sheen.ink)
       const seen = cover + sheen.coverage * (1 - cover)
+      for (let j = 0; j < pixel.rgb; j++) under[j] = body[j]! + shine[j]!
+      display(under, toned, 0)
       for (let j = 0; j < pixel.rgb; j++)
         output[i * pixel.channels + j] =
-          (display(body[j]! + shine[j]!) * sheen.coverage +
-            output[i * pixel.channels + j]! * cover * (1 - sheen.coverage)) /
-          seen
+          (toned[j]! * sheen.coverage + output[i * pixel.channels + j]! * cover * (1 - sheen.coverage)) / seen
       output[i * pixel.channels + pixel.alpha] = Math.round(pixel.max * seen)
     },
   }

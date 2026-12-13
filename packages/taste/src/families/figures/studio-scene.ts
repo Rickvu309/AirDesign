@@ -9,14 +9,13 @@ import { exact, fail, isRecord } from "./scene-read.js"
 import { readHighlight, readPins } from "./teach.js"
 import { grainOf, type Grain } from "./studio-grain.js"
 import { patternSpec, patternOf, patternFinish, type Pattern } from "./studio-patterns.js"
+import { colorOf, readEnvironment } from "./studio-environment.js"
 import { faceId } from "./studio-anchors.js"
 import { readShadows, type Shadows } from "./studio-shadows.js"
 import { partMovers, rotation } from "./studio-pose.js"
 import { inkOf, printCaps, printOf, readPrints } from "./studio-print.js"
 
 const model = counts({ minScale: 0.0001, maxScale: 1000, faceStride: 19, initialFaces: 1024, turn: 360 })
-
-const rgb = counts({ radix: 16, max: 255, gamma: 2.2, green: 3, blue: 5 })
 
 const lighting = counts({
   roughness: 0.38,
@@ -70,13 +69,6 @@ const finishes: Readonly<Record<string, Finish>> = {
   rubber: counts({ red: 0.012, green: 0.014, blue: 0.018, metalness: 0, roughness: 0.8, coat: 0 }),
   plastic: counts({ red: 0.58, green: 0.6, blue: 0.62, metalness: 0, roughness: 0.42, coat: 0 }),
   enamel: counts({ red: 0.025, green: 0.12, blue: 0.21, metalness: 0, roughness: 0.34, coat: 1 }),
-}
-
-function colorOf(hex: unknown, name: string): Point {
-  if (typeof hex !== "string" || !/^#[a-f\d]{6}$/i.test(hex))
-    return fail("studio", name + " needs a finish or a six-digit hex color")
-  const linear = (start: number) => (parseInt(hex.slice(start, start + 2), rgb.radix) / rgb.max) ** rgb.gamma
-  return [linear(1), linear(rgb.green), linear(rgb.blue)]
 }
 
 function grainSpec(raw: unknown, name: string): Grain {
@@ -148,6 +140,7 @@ export type Studio = {
   pins: readonly Pin[]
   lit: (on: string) => boolean
   light: Point
+  environment: ReturnType<typeof readEnvironment>
   exposure: number
   ground: number
   shadows: Shadows
@@ -165,7 +158,7 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
     pose = readPose(raw.pose),
     { apart } = pose,
     groups = readGroups(raw.groups)
-  const studio = record(raw.studio, "studio", ["materials", "light", "exposure", "ground", "shadows"])
+  const studio = record(raw.studio, "studio", ["materials", "light", "environment", "exposure", "ground", "shadows"])
   const materials = surfaces(studio.materials)
   const ground = studio.ground === undefined ? 0 : unit(studio.ground, "studio ground")
   const shadows = readShadows(studio.shadows)
@@ -174,6 +167,7 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
       ? ([-lighting.lateral, -lighting.up, lighting.front] as const)
       : place(studio.light, "studio light")
   if (!Math.hypot(...light)) return fail("studio", "light must point toward the source")
+  const environment = readEnvironment(studio.environment, light)
   const exposure = number(lighting.minExposure, lighting.maxExposure)(
     studio.exposure === undefined ? 1 : studio.exposure,
     "studio exposure",
@@ -339,7 +333,8 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
     patterns,
     prints,
     lit,
-    light,
+    light: environment.key,
+    environment,
     exposure,
     ground,
     shadows,
