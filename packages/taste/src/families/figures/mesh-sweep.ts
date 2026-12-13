@@ -39,7 +39,7 @@ function spline(path: readonly Point[]): readonly Point[] {
   for (let at = 0; at < last; at++) {
     const p = [pick(at - 1), pick(at), pick(at + 1), pick(at + 2)] as const
     const knots = [0, 0, 0, 0]
-    for (let k = 1; k < 4; k++) knots[k] = knots[k - 1]! + Math.sqrt(length(sub(p[k]!, p[k - 1]!)))
+    for (let k = 1; k < knots.length; k++) knots[k] = knots[k - 1]! + Math.sqrt(length(sub(p[k]!, p[k - 1]!)))
     const steps = Math.min(
       meshFacts.mostBends,
       Math.max(1, Math.ceil(Math.max(turnAt(path, at), turnAt(path, at + 1)) / meshFacts.bendStep)),
@@ -51,7 +51,7 @@ function spline(path: readonly Point[]): readonly Point[] {
       const t = t1 + ((t2 - t1) * step) / steps
       const a1 = lerp(p[0], p[1], t0, t1, t)
       const a2 = lerp(p[1], p[2], t1, t2, t)
-      const a3 = lerp(p[2], p[3], t2, t3, t)
+      const a3 = lerp(p[2], p[figureFacts.triple], t2, t3, t)
       out.push(lerp(lerp(a1, a2, t0, t2, t), lerp(a2, a3, t1, t3, t), t1, t2, t))
     }
     out.push(path[at + 1]!)

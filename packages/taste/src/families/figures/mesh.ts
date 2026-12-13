@@ -97,7 +97,9 @@ function box(shape: Shape, emit: Emit) {
   if (bevel > Math.min(...halves)) refuse("a box's bevel can be at most half its smallest side")
   const inner = halves.map((half) => half - bevel)
   const steps = bevel > 0 ? meshFacts.bevelSteps / 2 : 0
-  const slopes = Array.from({ length: steps }, (_, at) => Math.tan(((steps - at) * Math.PI) / 4 / steps))
+  const slopes = Array.from({ length: steps }, (_, at) =>
+    Math.tan(((steps - at) * Math.PI) / meshFacts.quadrants / steps),
+  )
   const across = (edge: number): readonly Pair[] => [
     ...slopes.map((t): Pair => [-edge, -t]),
     ...(edge > 0
