@@ -393,7 +393,6 @@ function sides(
           icon: neighbour.icon?.trim() || (kind === "person" ? "user-round" : "app-window"),
           does,
           category: kind === "person" ? "people" : "execution",
-          emphasis: on ? "emphasised" : "default",
           tile: tileSize,
         },
         { sizing: { w: "hug", h: "hug" } },
