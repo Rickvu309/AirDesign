@@ -1,7 +1,7 @@
 {
   "block": "reference-stack",
   "variant": "poster",
-  "definition": "sha256:0629a2735a97b2a840d45e225f9a1f3408076762d227d961b5014dd14738bb99",
+  "definition": "sha256:2cbef58a52cac69e45d212076a0c9e013a3ec87ea87f8b5747b92309172e64b5",
   "checklist": "sha256:21d3a8c89f5ad5b15a66c01fc4a587e1b4f7f48522ab7faa8e0b44bc398014ff",
   "judge": {
     "vendor": "anthropic",
@@ -9,57 +9,57 @@
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:9ad81772877e49c3f60d727ddb54910d19a878841970e27a566212f3da27150f"
+    "house": "sha256:664f684e6bd99248a39ba9b0e0d7c91b9d174d7721284eec0e7fd1c920935f4a"
   },
   "answers": {
     "house": {
       "reference-stack-band-levels": {
         "answer": "yes",
-        "evidence": "Eight bands from Channels to Infrastructure each hold three white chips, for example Web portal, Mobile app and Email, all at a similar level of detail."
+        "evidence": "Eight bands from Channels to Infrastructure, each named once and holding three white chips, e.g. Web portal, Mobile app, Email."
       },
       "reference-stack-two-concerns": {
         "answer": "yes",
-        "evidence": "Security, Governance and Operations are three named blue rails at the right of the bands."
+        "evidence": "Three separately headed blue rails, Security, Governance and Operations, sit right of the bands."
       },
       "reference-stack-full-height": {
         "answer": "yes",
-        "evidence": "All three rails are parallel verticals from the Channels band to the Infrastructure band with caps at both ends and a node in each of the eight rows."
+        "evidence": "Each of the three parallel rails runs from the Channels band to the Infrastructure band, with capped ends and a marker at all eight bands."
       },
       "reference-stack-levels-and-concerns": {
         "answer": "yes",
-        "evidence": "Chips such as Quotes, Claims and Billing live inside grey rows, while the blue lines with headings sit apart on the right and cross every row."
+        "evidence": "Capabilities are white chips within grey bands, while the concerns are separate blue vertical lines with markers outside the chip area."
       },
       "reference-stack-read-direction": {
         "answer": "yes",
-        "evidence": "Order runs from Channels at the top down through Processes, Services, Integration, Information, Applications and Data platform to Infrastructure, the same beside each rail."
+        "evidence": "Order runs from Channels at the top through Services and Data platform down to Infrastructure, and reads identically beside each rail."
       },
       "reference-stack-key": {
         "answer": "yes",
-        "evidence": "Blue capped vertical lines with a node per band are visibly different from the white chips and read as cross-cutting concerns with no key present."
+        "evidence": "Blue capped vertical lines with a square at each band cross all eight grey bands and are headed by name, so their span reads without a legend."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold dark navy title stating 'all eight levels of the insurance platform' and bold rail headings on white."
+        "evidence": "The bold navy title and rail headings on white are dark and clear."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each level name is at the left edge of its row and each rail name is centred above its line."
+        "evidence": "Band names sit at row left, e.g. 'Integration' with Event bus, Workflows, Adapters, and rail names sit above their lines."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title's wording security, governance and operations matches the three rail headings, and 'eight levels' matches the eight band names."
+        "evidence": "Title says 'all eight levels of the insurance platform' and the eight band names and three concern headings repeat its terms."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: eight stacked grey bands with white chips and three vertical rails."
+        "evidence": "No horizontal data bars with category labels: the eight rows are stack bands with left-aligned names, not a bar chart."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Chips use ordinary words such as Event bus, Ledger and Backups; no abbreviations are invented."
+        "evidence": "Chips use full words like Documents, Scheduler and Backups; no abbreviations are present."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on light grey rows and white chips throughout."
+        "evidence": "Dark navy chip text on white and band names on light grey have strong contrast."
       }
     }
   },
@@ -144,6 +144,66 @@
           "legend-contrast": {
             "answer": "yes",
             "evidence": "The two poster key lines, one for the grey band swatch and one for the blue rail swatch, read as dark grey type on the white background below the eight bands."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:0629a2735a97b2a840d45e225f9a1f3408076762d227d961b5014dd14738bb99",
+      "checklist": "sha256:21d3a8c89f5ad5b15a66c01fc4a587e1b4f7f48522ab7faa8e0b44bc398014ff",
+      "images": {
+        "house": "sha256:9ad81772877e49c3f60d727ddb54910d19a878841970e27a566212f3da27150f"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "reference-stack-band-levels": {
+            "answer": "yes",
+            "evidence": "Eight bands from Channels to Infrastructure each hold three white chips, for example Web portal, Mobile app and Email, all at a similar level of detail."
+          },
+          "reference-stack-two-concerns": {
+            "answer": "yes",
+            "evidence": "Security, Governance and Operations are three named blue rails at the right of the bands."
+          },
+          "reference-stack-full-height": {
+            "answer": "yes",
+            "evidence": "All three rails are parallel verticals from the Channels band to the Infrastructure band with caps at both ends and a node in each of the eight rows."
+          },
+          "reference-stack-levels-and-concerns": {
+            "answer": "yes",
+            "evidence": "Chips such as Quotes, Claims and Billing live inside grey rows, while the blue lines with headings sit apart on the right and cross every row."
+          },
+          "reference-stack-read-direction": {
+            "answer": "yes",
+            "evidence": "Order runs from Channels at the top down through Processes, Services, Integration, Information, Applications and Data platform to Infrastructure, the same beside each rail."
+          },
+          "reference-stack-key": {
+            "answer": "yes",
+            "evidence": "Blue capped vertical lines with a node per band are visibly different from the white chips and read as cross-cutting concerns with no key present."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold dark navy title stating 'all eight levels of the insurance platform' and bold rail headings on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each level name is at the left edge of its row and each rail name is centred above its line."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's wording security, governance and operations matches the three rail headings, and 'eight levels' matches the eight band names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: eight stacked grey bands with white chips and three vertical rails."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Chips use ordinary words such as Event bus, Ledger and Backups; no abbreviations are invented."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on light grey rows and white chips throughout."
           }
         }
       }
