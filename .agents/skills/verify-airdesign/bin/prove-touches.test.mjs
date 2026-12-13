@@ -3,6 +3,7 @@ import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:f
 import os from "node:os"
 import path from "node:path"
 import { afterEach, describe, expect, it } from "vitest"
+import { doorFiles } from "../../../../tooling/regen/generators.mjs"
 import {
   generatorSources,
   isDoorShaped,
@@ -374,6 +375,7 @@ describe("what the box counts as generated in this repository", () => {
     const { whole } = await madeFiles({ repo: repoRoot }, [])
     expect(whole.has("docs/packs.md")).toBe(true)
     expect(whole.has("packages/doom/src/index.ts")).toBe(true)
+    for (const file of doorFiles) expect(whole.has(file), file).toBe(true)
     expect(whole.has("packages/taste/files/blocks/names.json")).toBe(false)
     expect(whole.has("packwerk.yml")).toBe(false)
   })
