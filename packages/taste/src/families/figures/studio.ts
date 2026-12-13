@@ -75,15 +75,44 @@ function print(scene: Studio) {
   return { asset: fitted(bitmap, embeddedPngLimits.chars, reduce), ...layout }
 }
 
-const saved = new Map<string, ReturnType<typeof print>>()
+type Printed = ReturnType<typeof print>
+
+const saved = new Map<string, Printed>()
+const used = new Set<string>()
+
+function keep(key: string, view: Printed) {
+  saved.delete(key)
+  if (saved.size >= fixedFacts.drawingsKeptPerBlock) saved.delete(saved.keys().next().value!)
+  saved.set(key, view)
+}
+
+function use(key: string) {
+  used.delete(key)
+  if (used.size >= fixedFacts.drawingsKeptPerBlock) used.delete(used.keys().next().value!)
+  used.add(key)
+}
+
+export const studioPrints = {
+  taken: (): (readonly [string, Printed])[] => {
+    const all = [...used].flatMap((key) => {
+      const view = saved.get(key)
+      return view === undefined ? [] : [[key, view] as const]
+    })
+    used.clear()
+    return all
+  },
+  kept: (prints: readonly (readonly [string, Printed])[]) => {
+    for (const [key, view] of prints) keep(key, view)
+  },
+}
 
 export function paintStudio(scene: Studio, room: Room) {
   let view = saved.get(scene.key)
   if (!view) {
     view = print(scene)
-    if (saved.size >= fixedFacts.drawingsKeptPerBlock) saved.delete(saved.keys().next().value!)
-    saved.set(scene.key, view)
+    keep(scene.key, view)
   }
+  use(scene.key)
   const { asset } = view
   const { callouts, marks, x, y, right, bottom } = compose(view, room, scene.measures)
   const layer: TemplateNode = drawBlock({

@@ -22,7 +22,7 @@ door:
     studio-scene.ts: [readStudio, Studio]
     studio-print.ts: [printFallbacks]
     studio-pin-point.ts: [pinPointNotes]
-    studio.ts: [liveStudio, paintStudio]
+    studio.ts: [liveStudio, paintStudio, studioPrints]
     checks.ts: [FigureProblem, figureProblems]
     studio-dimensions.ts: [Marked]
     studio-checks.ts: [studioRead]
