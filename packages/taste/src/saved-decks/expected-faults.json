@@ -3540,7 +3540,7 @@
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, wide, at states.2.name": [
-    "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
+    "other words changed: lost [\"Decline [can retry] / Request card\",\"Authorize [issuer approves]\",\"Capture [hold valid]\",\"Request refund [balance t..., gained [\"Decline if can retry / Request card\",\"Authorize if issuer approves\",\"Capture if hold valid\",\"Request refund if bala..."
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at domains.1.capabilities.1.subcapabilities.0": [
     "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
@@ -3549,16 +3549,16 @@
     "other words changed: lost [\"1\",\"2\",\"1\",\"2\",\"1\",\"1\",\"3\",\"4\",\"1\",\"3\",\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained []"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, standard, at transitions.4.event": [
-    "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
+    "other words changed: lost [\"Decline [can retry] / Request card\",\"Authorize [issuer approves]\",\"Capture [hold valid]\",\"State\",\"Entry\",\"Completio..., gained [\"Decline if can retry / Request card\",\"Authorize if issuer approves\",\"Capture if hold valid\"]"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, wide, at object": [
-    "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
+    "other words changed: lost [\"Decline [can retry] / Request card\",\"Authorize [issuer approves]\",\"Capture [hold valid]\",\"Request refund [balance t..., gained [\"Decline if can retry / Request card\",\"Authorize if issuer approves\",\"Capture if hold valid\",\"Request refund if bala..."
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, standard, at transitions.1.guard": [
-    "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
+    "other words changed: lost [\"Authorize [issuer approves]\",\"Capture [hold valid]\",\"Request refund [balance too low]\",\"State\",\"Entry\",\"Completion\"..., gained [\"Authorize if issuer approves\",\"Capture if hold valid\",\"Request refund if balance too low\"]"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, wide, at states.3.name": [
-    "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
+    "other words changed: lost [\"Decline [can retry] / Request card\",\"Authorize [issuer approves]\",\"Capture [hold valid]\",\"Request refund [balance t..., gained [\"Decline if can retry / Request card\",\"Authorize if issuer approves\",\"Capture if hold valid\",\"Request refund if bala..."
   ],
   "data change: landing-zone, saved 2026-12-07-ce84cfeece, wide, at subtitle": [
     "other words changed: lost [\"1\",\"2\",\"1\",\"2\",\"1\",\"1\",\"3\",\"4\",\"1\",\"3\",\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained []"
@@ -3630,7 +3630,7 @@
     "other words changed: lost [\"Partition key customerId · Strategy Hash\",\"000\",\"079\",\"Key-to-shard assignment\",\"Shard and its replicas\",\"Hot spot\"], gained [\"Hash on customerId\",\"34% of writes\"]"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, wide, at transitions.5.event": [
-    "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
+    "other words changed: lost [\"Decline [can retry] / Request card\",\"Authorize [issuer approves]\",\"Capture [hold valid]\",\"Request refund [balance t..., gained [\"Decline if can retry / Request card\",\"Authorize if issuer approves\",\"Capture if hold valid\",\"Request refund if bala..."
   ],
   "data change: landing-zone, saved 2026-12-07-ce84cfeece, wide, at accounts.3.controls.0": [
     "other words changed: lost [\"1\",\"2\",\"1\",\"2\",\"1\",\"1\",\"3\",\"4\",\"1\",\"3\",\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained []"
@@ -3642,7 +3642,7 @@
     "other words changed: lost [\"1\",\"2\",\"1\",\"2\",\"1\",\"1\",\"3\",\"4\",\"1\",\"3\",\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained []"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, wide, at transitions.1.event": [
-    "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
+    "other words changed: lost [\"Authorize [issuer approves]\",\"Capture [hold valid]\",\"Request refund [balance too low]\",\"State\",\"Entry\",\"Completion\"..., gained [\"Authorize if issuer approves\",\"Capture if hold valid\",\"Request refund if balance too low\"]"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at domains.3.capabilities.0.name": [
     "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
@@ -3651,7 +3651,7 @@
     "other words changed: lost [\"Viewer\",\"Point of presence (CloudFront)\",\"Regional edge cache\",\"Origin (Amazon S3)\",\"Viewer request\",\"Cache-miss fe..., gained []"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, standard, at transitions.4.guard": [
-    "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
+    "other words changed: lost [\"Decline [can retry] / Request card\",\"Authorize [issuer approves]\",\"Capture [hold valid]\",\"State\",\"Entry\",\"Completio..., gained [\"Decline if can retry / Request card\",\"Authorize if issuer approves\",\"Capture if hold valid\"]"
   ],
   "data change: reference-stack, saved 2026-12-07-ce84cfeece, wide, at bands.4.name": [
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
@@ -3660,7 +3660,7 @@
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, standard, at transitions.1.event": [
-    "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
+    "other words changed: lost [\"Authorize [issuer approves]\",\"Capture [hold valid]\",\"Request refund [balance too low]\",\"State\",\"Entry\",\"Completion\"..., gained [\"Authorize if issuer approves\",\"Capture if hold valid\",\"Request refund if balance too low\"]"
   ],
   "data change: reference-stack, saved 2026-12-07-ce84cfeece, standard, at bands.0.chips.0.name": [
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
@@ -3720,7 +3720,7 @@
     "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, standard, at transitions.5.event": [
-    "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
+    "other words changed: lost [\"Decline [can retry] / Request card\",\"Authorize [issuer approves]\",\"Capture [hold valid]\",\"Request refund [balance t..., gained [\"Decline if can retry / Request card\",\"Authorize if issuer approves\",\"Capture if hold valid\",\"Request refund if bala..."
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at domains.0.capabilities.0.subcapabilities.0": [
     "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
@@ -3732,7 +3732,7 @@
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, wide, at transitions.4.event": [
-    "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
+    "other words changed: lost [\"Decline [can retry] / Request card\",\"Authorize [issuer approves]\",\"Capture [hold valid]\",\"State\",\"Entry\",\"Completio..., gained [\"Decline if can retry / Request card\",\"Authorize if issuer approves\",\"Capture if hold valid\"]"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at domains.0.capabilities.1.name": [
     "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
@@ -3765,7 +3765,7 @@
     "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, wide, at states.1.name": [
-    "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
+    "other words changed: lost [\"Decline [can retry] / Request card\",\"Authorize [issuer approves]\",\"Capture [hold valid]\",\"Request refund [balance t..., gained [\"Decline if can retry / Request card\",\"Authorize if issuer approves\",\"Capture if hold valid\",\"Request refund if bala..."
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, standard, at domains.3.capabilities.0.name": [
     "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
@@ -3774,7 +3774,7 @@
     "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, standard, at states.1.name": [
-    "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
+    "other words changed: lost [\"Decline [can retry] / Request card\",\"Authorize [issuer approves]\",\"Capture [hold valid]\",\"Request refund [balance t..., gained [\"Decline if can retry / Request card\",\"Authorize if issuer approves\",\"Capture if hold valid\",\"Request refund if bala..."
   ],
   "data change: reference-stack, saved 2026-12-07-ce84cfeece, standard, at bands.3.chips.1.name": [
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
@@ -3798,16 +3798,16 @@
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, standard, at states.4.name": [
-    "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
+    "other words changed: lost [\"Decline [can retry] / Request card\",\"Authorize [issuer approves]\",\"Capture [hold valid]\",\"Request refund [balance t..., gained [\"Decline if can retry / Request card\",\"Authorize if issuer approves\",\"Capture if hold valid\",\"Request refund if bala..."
   ],
   "data change: landing-zone, saved 2026-12-07-ce84cfeece, standard, at accounts.3.name": [
     "other words changed: lost [\"1\",\"2\",\"1\",\"2\",\"1\",\"1\",\"3\",\"4\",\"1\",\"3\",\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained []"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, standard, at object": [
-    "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
+    "other words changed: lost [\"Decline [can retry] / Request card\",\"Authorize [issuer approves]\",\"Capture [hold valid]\",\"Request refund [balance t..., gained [\"Decline if can retry / Request card\",\"Authorize if issuer approves\",\"Capture if hold valid\",\"Request refund if bala..."
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, wide, at states.0.name": [
-    "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
+    "other words changed: lost [\"Decline [can retry] / Request card\",\"Authorize [issuer approves]\",\"Capture [hold valid]\",\"Request refund [balance t..., gained [\"Decline if can retry / Request card\",\"Authorize if issuer approves\",\"Capture if hold valid\",\"Request refund if bala..."
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, standard, at domains.2.name": [
     "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
@@ -3819,7 +3819,7 @@
     "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, wide, at transitions.2.guard": [
-    "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
+    "other words changed: lost [\"Decline [can retry] / Request card\",\"Capture [hold valid]\",\"Request refund [balance too low]\",\"State\",\"Entry\",\"Comp..., gained [\"Decline if can retry / Request card\",\"Capture if hold valid\",\"Request refund if balance too low\"]"
   ],
   "data change: reference-stack, saved 2026-12-07-ce84cfeece, standard, at bands.1.name": [
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
@@ -3828,7 +3828,7 @@
     "other words changed: lost [\"Partition key customerId · Strategy Hash\",\"000\",\"079\",\"Key-to-shard assignment\",\"Shard and its replicas\",\"Hot spot\"], gained [\"Hash on customerId\",\"34% of writes\"]"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, wide, at transitions.4.guard": [
-    "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
+    "other words changed: lost [\"Decline [can retry] / Request card\",\"Authorize [issuer approves]\",\"Capture [hold valid]\",\"State\",\"Entry\",\"Completio..., gained [\"Decline if can retry / Request card\",\"Authorize if issuer approves\",\"Capture if hold valid\"]"
   ],
   "data change: data-partitioning, saved 2026-12-07-ce84cfeece, wide, at ranges.0.label": [
     "other words changed: lost [\"Partition key customerId · Strategy Hash\",\"000\",\"Key-to-shard assignment\",\"Shard and its replicas\",\"Hot spot\"], gained [\"Hash on customerId\",\"34% of writes\"]"
@@ -3840,7 +3840,7 @@
     "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, wide, at transitions.1.guard": [
-    "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
+    "other words changed: lost [\"Authorize [issuer approves]\",\"Capture [hold valid]\",\"Request refund [balance too low]\",\"State\",\"Entry\",\"Completion\"..., gained [\"Authorize if issuer approves\",\"Capture if hold valid\",\"Request refund if balance too low\"]"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at domains.1.capabilities.0.name": [
     "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
@@ -3852,16 +3852,16 @@
     "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, standard, at states.0.name": [
-    "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
+    "other words changed: lost [\"Decline [can retry] / Request card\",\"Authorize [issuer approves]\",\"Capture [hold valid]\",\"Request refund [balance t..., gained [\"Decline if can retry / Request card\",\"Authorize if issuer approves\",\"Capture if hold valid\",\"Request refund if bala..."
   ],
   "data change: data-partitioning, saved 2026-12-07-ce84cfeece, standard, at ranges.2.label": [
     "other words changed: lost [\"Partition key customerId · Strategy Hash\",\"000\",\"079\",\"Key-to-shard assignment\",\"Shard and its replicas\",\"Hot spot\"], gained [\"Hash on customerId\",\"34% of writes\"]"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, wide, at transitions.1.effect": [
-    "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
+    "other words changed: lost [\"Authorize [issuer approves]\",\"Capture [hold valid]\",\"Request refund [balance too low]\",\"State\",\"Entry\",\"Completion\"..., gained [\"Authorize if issuer approves\",\"Capture if hold valid\",\"Request refund if balance too low\"]"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, standard, at transitions.3.guard": [
-    "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
+    "other words changed: lost [\"Decline [can retry] / Request card\",\"Authorize [issuer approves]\",\"Request refund [balance too low]\",\"State\",\"Entry..., gained [\"Decline if can retry / Request card\",\"Authorize if issuer approves\",\"Request refund if balance too low\"]"
   ],
   "data change: landing-zone, saved 2026-12-07-ce84cfeece, wide, at guardrails.0.name": [
     "other words changed: lost [\"1\",\"2\",\"1\",\"2\",\"1\",\"1\",\"3\",\"4\",\"1\",\"3\",\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained []"
@@ -3876,7 +3876,7 @@
     "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, standard, at transitions.1.effect": [
-    "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
+    "other words changed: lost [\"Authorize [issuer approves]\",\"Capture [hold valid]\",\"Request refund [balance too low]\",\"State\",\"Entry\",\"Completion\"..., gained [\"Authorize if issuer approves\",\"Capture if hold valid\",\"Request refund if balance too low\"]"
   ],
   "data change: data-partitioning, saved 2026-12-07-ce84cfeece, standard, at ranges.0.label": [
     "other words changed: lost [\"Partition key customerId · Strategy Hash\",\"000\",\"Key-to-shard assignment\",\"Shard and its replicas\",\"Hot spot\"], gained [\"Hash on customerId\",\"34% of writes\"]"
@@ -3891,10 +3891,10 @@
     "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, standard, at heading": [
-    "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
+    "other words changed: lost [\"Decline [can retry] / Request card\",\"Authorize [issuer approves]\",\"Capture [hold valid]\",\"Request refund [balance t..., gained [\"Decline if can retry / Request card\",\"Authorize if issuer approves\",\"Capture if hold valid\",\"Request refund if bala..."
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, wide, at transitions.3.guard": [
-    "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
+    "other words changed: lost [\"Decline [can retry] / Request card\",\"Authorize [issuer approves]\",\"Request refund [balance too low]\",\"State\",\"Entry..., gained [\"Decline if can retry / Request card\",\"Authorize if issuer approves\",\"Request refund if balance too low\"]"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at domains.1.capabilities.0.subcapabilities.1": [
     "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
@@ -3915,19 +3915,19 @@
     "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, standard, at states.2.name": [
-    "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
+    "other words changed: lost [\"Decline [can retry] / Request card\",\"Authorize [issuer approves]\",\"Capture [hold valid]\",\"Request refund [balance t..., gained [\"Decline if can retry / Request card\",\"Authorize if issuer approves\",\"Capture if hold valid\",\"Request refund if bala..."
   ],
   "data change: reference-stack, saved 2026-12-07-ce84cfeece, wide, at bands.4.chips.1.name": [
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, standard, at transitions.2.guard": [
-    "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
+    "other words changed: lost [\"Decline [can retry] / Request card\",\"Capture [hold valid]\",\"Request refund [balance too low]\",\"State\",\"Entry\",\"Comp..., gained [\"Decline if can retry / Request card\",\"Capture if hold valid\",\"Request refund if balance too low\"]"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at domains.3.capabilities.1.subcapabilities.1": [
     "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, wide, at states.4.name": [
-    "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
+    "other words changed: lost [\"Decline [can retry] / Request card\",\"Authorize [issuer approves]\",\"Capture [hold valid]\",\"Request refund [balance t..., gained [\"Decline if can retry / Request card\",\"Authorize if issuer approves\",\"Capture if hold valid\",\"Request refund if bala..."
   ],
   "data change: reference-stack, saved 2026-12-07-ce84cfeece, wide, at bands.1.chips.1.name": [
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
@@ -3987,13 +3987,13 @@
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, wide, at heading": [
-    "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
+    "other words changed: lost [\"Decline [can retry] / Request card\",\"Authorize [issuer approves]\",\"Capture [hold valid]\",\"Request refund [balance t..., gained [\"Decline if can retry / Request card\",\"Authorize if issuer approves\",\"Capture if hold valid\",\"Request refund if bala..."
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at domains.2.capabilities.0.subcapabilities.1": [
     "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, standard, at states.3.name": [
-    "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
+    "other words changed: lost [\"Decline [can retry] / Request card\",\"Authorize [issuer approves]\",\"Capture [hold valid]\",\"Request refund [balance t..., gained [\"Decline if can retry / Request card\",\"Authorize if issuer approves\",\"Capture if hold valid\",\"Request refund if bala..."
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, standard, at domains.0.capabilities.0.subcapabilities.1": [
     "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"

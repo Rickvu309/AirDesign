@@ -16,7 +16,8 @@ const neighbourBodies = (layers: readonly Layer[]) => {
 export const systemContext = {
   "system-context-target-width": (layers: readonly Layer[]) => {
     const target = layers.find(({ name }) => name === "System in scope")
-    const widths = neighbourBodies(layers).map(({ box }) => box.w)
-    return target === undefined || widths.length === 0 ? [] : [(target.box.w / median(widths)) * 100]
+    const side = target?.filled === true ? "w" : "h"
+    const sizes = neighbourBodies(layers).map(({ box }) => box[side])
+    return target === undefined || sizes.length === 0 ? [] : [(target.box[side] / median(sizes)) * 100]
   },
 }
