@@ -15,6 +15,7 @@ import { blockPictures, roomOf } from "../block-edit.js"
 import { blockFreeBox } from "../block-free-box.js"
 import { belowMinimum } from "../box-minimum.js"
 import { layoutChecked, shownProblems } from "../budget.js"
+import { handBackIfDrawn } from "../call-budget.js"
 import { textWork } from "../agent-read.js"
 import { turns } from "../hand-back.js"
 import { blockIconRefusal } from "../icon-names.js"
@@ -223,8 +224,12 @@ async function apart(at: OperationContext, fields: Readonly<Record<string, unkno
     }
     const drawn = (room?: Partial<doom.Props["box"]>, free?: number) =>
       block(name, props, { ...deck, room: roomOf(room), ...(free === undefined ? {} : { free }) })
-    const placed =
-      given.box === undefined ? blockFreeBox(blank.doom, blank.slides[0]!, String(name), drawn()) : { box: given.box }
+    const freeBox = async () => {
+      const natural = drawn()
+      if (name === "figure" && asked.studio !== undefined) await handBackIfDrawn()
+      return blockFreeBox(blank.doom, blank.slides[0]!, String(name), natural)
+    }
+    const placed = given.box === undefined ? await freeBox() : { box: given.box }
     if ("fields" in placed) return refuses("box", String(placed.fields.note))
     const { box } = placed
     const piece = drawn(box, "free" in placed ? (placed.free as number | undefined) : undefined)

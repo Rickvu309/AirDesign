@@ -1,8 +1,8 @@
 import { bytesOf } from "@airdesign/doom"
-import { counts } from "../../tree/index.js"
+import { BlockPropertyError, counts } from "../../tree/index.js"
 import { type Point, type Camera, viewOf, project, depthOf } from "./camera.js"
 import { figureCaps, figureFacts } from "./facts.js"
-import { triangulate, type Vertex } from "./mesh.js"
+import { meshBudget, trianglesOf } from "./studio-geometry.js"
 import { number, triple, place, nameOf, readCamera, readPose, readGroups, type Pin } from "./scene.js"
 import { exact, fail, isRecord } from "./scene-read.js"
 import { readHighlight, readPins } from "./teach.js"
@@ -27,7 +27,7 @@ const lighting = counts({
   mutedRoughness: 0.7,
 })
 
-const caps = counts({ bytes: 65_536, triangles: 120000, copies: 512, materials: 64 })
+const caps = counts({ copies: 512, materials: 64 })
 const origin: Point = [0, 0, 0]
 const angle = Math.PI / figureFacts.halfTurn
 const unit = number(0, 1)
@@ -43,12 +43,19 @@ export type Surface = {
   metalness: number
   roughness: number
   coat: number
+  transmission: number
   emission: number
   grain?: Grain
 }
 
-type Finish = Pick<Surface, "metalness" | "roughness" | "coat"> & { red: number; green: number; blue: number }
+type Finish = Pick<Surface, "metalness" | "roughness" | "coat"> & {
+  transmission?: number
+  red: number
+  green: number
+  blue: number
+}
 const finishes: Readonly<Record<string, Finish>> = {
+  glass: counts({ red: 0.84, green: 0.95, blue: 1, metalness: 0, roughness: 0.08, coat: 0, transmission: 0.9 }),
   steel: counts({ red: 0.51, green: 0.55, blue: 0.61, metalness: 1, roughness: 0.29, coat: 0 }),
   chrome: counts({ red: 0.78, green: 0.8, blue: 0.82, metalness: 1, roughness: 0.09, coat: 0 }),
   aluminum: counts({ red: 0.86, green: 0.89, blue: 0.92, metalness: 1, roughness: 0.38, coat: 0 }),
@@ -89,6 +96,7 @@ function surfaces(raw: unknown) {
       "metalness",
       "roughness",
       "coat",
+      "transmission",
       "emission",
       "grain",
     ])
@@ -106,6 +114,8 @@ function surfaces(raw: unknown) {
         mat.roughness === undefined
           ? (finish?.roughness ?? lighting.roughness)
           : unit(mat.roughness, name + " roughness"),
+      transmission:
+        mat.transmission === undefined ? (finish?.transmission ?? 0) : unit(mat.transmission, name + " transmission"),
       coat: mat.coat === undefined ? (finish?.coat ?? 0) : unit(mat.coat, name + " coat"),
       emission: number(0, lighting.maxEmission)(mat.emission === undefined ? 0 : mat.emission, name + " emission"),
     })
@@ -127,6 +137,7 @@ export type Studio = {
   lit: (on: string) => boolean
   light: Point
   exposure: number
+  ground: number
 }
 
 function rotation([rx, ry, rz]: Point) {
@@ -146,13 +157,18 @@ function rotation([rx, ry, rz]: Point) {
 
 export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
   const key = JSON.stringify(raw)
-  if (bytesOf(key) > caps.bytes)
-    return fail("parts", "a studio scene holds 65,536 bytes. Use repeat for matching parts")
+  const bytes = bytesOf(key)
+  if (bytes > meshBudget.bytes)
+    return fail(
+      "parts",
+      `this studio scene takes ${String(bytes)} bytes and holds up to 65,536. Use repeat for matching parts`,
+    )
   const camera = readCamera(raw.camera),
     { apart } = readPose(raw.pose),
     groups = readGroups(raw.groups)
-  const studio = record(raw.studio, "studio", ["materials", "light", "exposure"])
+  const studio = record(raw.studio, "studio", ["materials", "light", "exposure", "ground"])
   const materials = surfaces(studio.materials)
+  const ground = studio.ground === undefined ? 0 : unit(studio.ground, "studio ground")
   const light =
     studio.light === undefined
       ? ([-lighting.lateral, -lighting.up, lighting.front] as const)
@@ -195,6 +211,7 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
             roughness: lighting.mutedRoughness,
             emission: 0,
             coat: 0,
+            transmission: material.transmission,
           },
     )
     const [x, y, z] = p.at === undefined ? origin : place(p.at, name + " at")
@@ -233,37 +250,41 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
             [sx, sy, sz],
           ),
         )
-      return ({ p, n }: Vertex) => {
-        const x = p[0] * sx,
-          y = p[1] * sy,
-          z = p[2] * sz
-        const u = n[0] / sx,
-          v = n[1] / sy,
-          w = n[2] / sz
-        const inv = 1 / (Math.sqrt(u * u + v * v + w * w) || 1)
-        buffer[used++] = a0 * x + b0 * y + c0 * z + mx
-        buffer[used++] = a1 * x + b1 * y + c1 * z + my
-        buffer[used++] = a2 * x + b2 * y + c2 * z + mz
-        buffer[used++] = (a0 * u + b0 * v + c0 * w) * inv
-        buffer[used++] = (a1 * u + b1 * v + c1 * w) * inv
-        buffer[used++] = (a2 * u + b2 * v + c2 * w) * inv
-      }
+      return { a0, a1, a2, b0, b1, b2, c0, c1, c2, mx, my, mz, pixel: faceId(id, i) }
     })
-    triangulate(p.shape, (a, b, c) => {
-      if (used + count * stride > caps.triangles * stride)
-        fail("parts", "a studio scene holds 120,000 triangles. Reduce segments or repeat count on " + name)
-      if (used + count * stride > buffer.length) {
-        const grown = new Float64Array(Math.min(buffer.length * 2, caps.triangles * stride))
+    try {
+      const local = trianglesOf(p.shape, Math.floor((meshBudget.triangles - used / stride) / count))
+      const end = used + (local.length / meshBudget.triangle) * count * stride
+      if (end > buffer.length) {
+        const grown = new Float64Array(Math.min(Math.max(end, buffer.length * 2), meshBudget.triangles * stride))
         grown.set(buffer)
         buffer = grown
       }
-      for (const [copy, apply] of copies.entries()) {
-        apply(a)
-        apply(b)
-        apply(c)
-        buffer[used++] = faceId(id, copy)
+      for (let start = 0; start < local.length; start += meshBudget.triangle) {
+        for (let copy = 0; copy < count; copy++) {
+          const { a0, a1, a2, b0, b1, b2, c0, c1, c2, mx, my, mz, pixel } = copies[copy]!
+          for (let j = start; j < start + meshBudget.triangle; j += meshBudget.vertex) {
+            const x = local[j]! * sx,
+              y = local[j + 1]! * sy,
+              z = local[j + 2]! * sz
+            const u = local[j + meshBudget.nx]! / sx,
+              v = local[j + meshBudget.ny]! / sy,
+              w = local[j + meshBudget.nz]! / sz
+            const inv = 1 / (Math.sqrt(u * u + v * v + w * w) || 1)
+            buffer[used++] = a0 * x + b0 * y + c0 * z + mx
+            buffer[used++] = a1 * x + b1 * y + c1 * z + my
+            buffer[used++] = a2 * x + b2 * y + c2 * z + mz
+            buffer[used++] = (a0 * u + b0 * v + c0 * w) * inv
+            buffer[used++] = (a1 * u + b1 * v + c1 * w) * inv
+            buffer[used++] = (a2 * u + b2 * v + c2 * w) * inv
+          }
+          buffer[used++] = pixel
+        }
       }
-    })
+    } catch (error) {
+      if (!(error instanceof BlockPropertyError)) throw error
+      return fail(error.field, name + ": " + error.message.replace(/^figure: /, ""))
+    }
   }
   return {
     key,
@@ -277,5 +298,6 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
     lit,
     light,
     exposure,
+    ground,
   }
 }

@@ -13,6 +13,22 @@ const png = counts({
   rgba: 6,
   paeth: 4,
   batch: 8192,
+  quick: 2,
+  alpha: 3,
+})
+
+const near = counts({
+  tolerance: 2,
+  busy: 3,
+  reach: 2,
+  red: 0.299,
+  green: 0.587,
+  blue: 0.114,
+  level: 6,
+  skipFullAbove: 1.6,
+  gain: 0.75,
+  step: 1.02,
+  slack: 1.01,
 })
 
 const table = Uint32Array.from({ length: png.alphabet }, (_, i) => {
@@ -30,7 +46,7 @@ function predict(left: number, above: number, corner: number) {
   return dl <= da && dl <= dc ? left : da <= dc ? above : corner
 }
 
-export function encoded({ width, height, pixels }: Raster) {
+export function encoded({ width, height, pixels }: Raster, level: 2 | 6 = png.quick) {
   const stride = pixels.length / height
   const scan = new Uint8Array((stride + 1) * height)
   for (let y = 0; y < height; y++) {
@@ -44,7 +60,7 @@ export function encoded({ width, height, pixels }: Raster) {
       scan[to++] = pixels[i]! - predict(left, above, corner)
     }
   }
-  const zip = zlibSync(scan, { level: 2 })
+  const zip = zlibSync(scan, { level })
   const out = new Uint8Array(png.overhead + zip.length)
   const view = new DataView(out.buffer)
   out.set([png.start, ...new TextEncoder().encode("PNG\r\n\x1a\n")])
@@ -72,4 +88,73 @@ export function encoded({ width, height, pixels }: Raster) {
   let text = ""
   for (let i = 0; i < out.length; i += png.batch) text += String.fromCharCode(...out.subarray(i, i + png.batch))
   return "data:image/png;base64," + btoa(text)
+}
+
+export function fitted(raster: Raster, limit: number, shrink: (raster: Raster, factor: number) => Raster) {
+  const exact = encoded(raster)
+  if (exact.length <= limit) return exact
+  const over = exact.length / limit
+  let factor = over > near.skipFullAbove ? Math.sqrt(over * near.gain) : 1
+  for (;;) {
+    const asset = encoded(nearLossless(factor > 1 ? shrink(raster, factor) : raster), near.level)
+    if (asset.length <= limit) return asset
+    factor *= Math.max(near.step, Math.sqrt(asset.length / limit) * near.slack)
+  }
+}
+
+function blurred(from: Float32Array, along: number, across: number, step: number, jump: number) {
+  const to = new Float32Array(from.length)
+  for (let b = 0; b < across; b++)
+    for (let a = 0; a < along; a++) {
+      const lo = Math.max(0, a - near.reach),
+        hi = Math.min(along - 1, a + near.reach)
+      let sum = 0
+      for (let k = lo; k <= hi; k++) sum += from[b * jump + k * step]!
+      to[b * jump + a * step] = sum / (hi - lo + 1)
+    }
+  return to
+}
+
+function busyness({ width, height, pixels }: Raster) {
+  const luma = new Float32Array(width * height)
+  for (let i = 0; i < luma.length; i++) {
+    const at = i * png.word
+    luma[i] = near.red * pixels[at]! + near.green * pixels[at + 1]! + near.blue * pixels[at + 2]!
+  }
+  const curve = new Float32Array(luma.length)
+  for (let y = 0; y < height; y++)
+    for (let x = 0; x < width; x++) {
+      const i = y * width + x,
+        c = luma[i]!
+      curve[i] =
+        Math.abs(2 * c - (x ? luma[i - 1]! : c) - (x + 1 < width ? luma[i + 1]! : c)) +
+        Math.abs(2 * c - (y ? luma[i - width]! : c) - (y + 1 < height ? luma[i + width]! : c))
+    }
+  return blurred(blurred(curve, width, height, 1, width), height, width, width, 1)
+}
+
+export function nearLossless(raster: Raster): Raster {
+  const { width, height, pixels } = raster
+  const out = new Uint8ClampedArray(pixels)
+  const busy = busyness(raster)
+  const stride = pixels.length / height
+  for (let y = 0; y < height; y++)
+    for (let x = 0; x < width; x++) {
+      const i = (y * width + x) * png.word
+      if (pixels[i + png.alpha] !== png.mask) continue
+      const allowed = Math.min(near.tolerance, Math.floor(busy[y * width + x]! / near.busy))
+      if (allowed <= 0) continue
+      const step = 2 * allowed + 1
+      for (let c = 0; c < png.alpha; c++) {
+        const guess = predict(
+          x ? out[i - png.word + c]! : 0,
+          y ? out[i - stride + c]! : 0,
+          x && y ? out[i - stride - png.word + c]! : 0,
+        )
+        const v = pixels[i + c]!
+        const r = guess + Math.round((v - guess) / step) * step
+        out[i + c] = Math.abs(r - v) <= allowed && r >= 0 && r <= png.mask ? r : v
+      }
+    }
+  return { width, height, pixels: out }
 }

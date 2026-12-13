@@ -110,4 +110,35 @@ describe("findings on a figure", () => {
     )
     expect(figureFindings(found).map(({ code }) => code)).toEqual(["figure-hairline-gap"])
   })
+
+  it("checks a studio dial and places it in the same call", async () => {
+    const run = agent()
+    const { deck } = await run("createDeck()")
+    const dial = {
+      kind: "block",
+      block: "figure",
+      studio: {
+        materials: [
+          { name: "Brass", finish: "brass" },
+          { name: "Crystal", finish: "glass" },
+        ],
+      },
+      parts: [
+        { name: "Face", material: "Brass", shape: { kind: "cylinder", radius: 10, height: 2 } },
+        { name: "Lens", material: "Crystal", shape: { kind: "sphere", radius: 10 } },
+      ],
+    }
+    const answer = await run(
+      `const dial=${JSON.stringify(dial)};
+      const report=findings(dial);
+      const target=insert({...dial,parent:get().slides[0]});
+      [report.checked,get({target}).origin.props.parts.length]`,
+      deck,
+    )
+    expect(answer).toMatchObject({
+      ok: true,
+      result: [expect.stringContaining("figure, drawn apart"), 2],
+      problems: [],
+    })
+  })
 })
