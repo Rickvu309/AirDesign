@@ -180,4 +180,86 @@ describe("studio dimensions and sections", () => {
     expect(spread(kept, [0, 15, 0]).range).toBeGreaterThan(120)
     expect(spread(kept, [0, 0, 0]).range).toBeLessThan(60)
   })
+
+  it(
+    "closes a hatched cap on glass, a sculpt and a boolean, and on every part when whole is empty",
+    { timeout: 90_000 },
+    () => {
+      const paints = [...materials, { name: "Clear", finish: "glass" }, { name: "Steel", finish: "steel" }]
+      const cut = (parts: readonly object[], whole: readonly string[] = []) =>
+        rasterize(
+          readStudio({
+            studio: { materials: paints, section: { toward: [1, 0, 0], whole } },
+            camera,
+            parts,
+          }),
+          "view",
+        )
+      const block = spread(
+        cut([{ name: "Block", material: "Clear", shape: { kind: "box", size: [30, 30, 20] } }]),
+        [0, 0, 0],
+      )
+      const lens = spread(
+        cut([{ name: "Lens", material: "Clear", shape: { kind: "sphere", radius: 16, segments: 32 } }]),
+        [0, 0, 0],
+      )
+      const form = spread(
+        cut([
+          {
+            name: "Form",
+            material: "Red",
+            shape: {
+              kind: "sculpt",
+              primitives: [
+                { kind: "sphere", at: [-8, 0, 0], radius: 10 },
+                { kind: "sphere", at: [8, 0, 0], radius: 10 },
+              ],
+              blend: 4,
+            },
+          },
+        ]),
+        [0, 0, 0],
+      )
+      const plate = spread(
+        cut([
+          {
+            name: "Plate",
+            material: "Steel",
+            shape: {
+              kind: "boolean",
+              op: "subtract",
+              shapes: [
+                { kind: "box", size: [40, 16, 24] },
+                { kind: "cylinder", radius: 4, height: 40, segments: 24 },
+              ],
+            },
+          },
+        ]),
+        [0, 6, 0],
+      )
+      const tube = cut([
+        {
+          name: "Tube",
+          material: "Steel",
+          shape: { kind: "cylinder", radius: 16, bore: 10, height: 36, segments: 48 },
+        },
+      ])
+      const parts = [
+        { name: "Tube", material: "Red", shape: { kind: "cylinder", radius: 16, bore: 9, height: 28, segments: 32 } },
+        { name: "Shaft", material: "Blue", shape: { kind: "cylinder", radius: 5, height: 28, segments: 24 } },
+      ]
+      const open = cut(parts, [])
+      expect(block.opaque).toBe(true)
+      expect(block.range).toBeGreaterThan(120)
+      expect(lens.opaque).toBe(true)
+      expect(lens.range).toBeGreaterThan(120)
+      expect(form.opaque).toBe(true)
+      expect(form.range).toBeGreaterThan(120)
+      expect(plate.range).toBeGreaterThan(120)
+      expect(spread(tube, [0, 13, 0]).range).toBeGreaterThan(120)
+      expect(spread(tube, [0, 0, 0]).range).toBeLessThan(80)
+      expect(spread(open, [0, 0, 0]).range).toBeGreaterThan(120)
+      expect(spread(open, [0, 13, 0]).range).toBeGreaterThan(120)
+    },
+  )
 })

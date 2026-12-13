@@ -81,10 +81,15 @@ export function clipper(cut: Cut, u: Point, v: Point, w: Point, x0: number, y0: 
   }
 }
 
-export const matte = <T extends { color: Point; metalness: number; roughness: number; coat: number }>(paint: T): T => ({
+export const matte = <
+  T extends { color: Point; metalness: number; roughness: number; coat: number; transmission: number },
+>(
+  paint: T,
+): T => ({
   ...paint,
   metalness: 0,
   coat: 0,
+  transmission: 0,
   roughness: Math.max(paint.roughness, hatch.matte),
 })
 
