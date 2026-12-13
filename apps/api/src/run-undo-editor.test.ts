@@ -59,11 +59,16 @@ async function ranDeck(): Promise<string> {
   return deck
 }
 
-async function turned(who: Person, deck: string, undone: boolean, once: string) {
+async function turned(who: Person, deck: string, undone: boolean, once: string, asAgent = false) {
   const now = await fold(who, deck)
   const answer = await stack.post(doomRoutes.run.path, { deck, run: "outside" }, who)
+  const author: doom.Author = asAgent ? claude : { kind: "person", id: who.email.slice(0, 8) }
+  const send = (body: doom.Edit) =>
+    asAgent
+      ? editDoom(stack.deck, { deck: deck as never, edit: body }, standIn(who.email, claude))
+      : edit(who, deck, body)
   const by = {
-    author: { kind: "person" as const, id: who.email.slice(0, 8) },
+    author,
     once,
     measure,
     owned: new Set<doom.Rev>(),
@@ -73,13 +78,13 @@ async function turned(who: Person, deck: string, undone: boolean, once: string) 
     const edits = answer.edits.map((raw: unknown, at: number) => doom.readRunEdit(raw, answer.replaced[at], now))
     const done = doom.undo(now, { run: edits }, { ...by, runUndo, readBase: now.rev })
     if (doom.isRefusal(done)) throw new Error(done.refused)
-    return edit(who, deck, done.edit)
+    return send(done.edit)
   }
   const turn = doom.readRunTurn(answer.undone, now)
   if (doom.isRefusal(turn)) throw new Error(turn.refused)
   const done = doom.redoRun(now, turn, { ...by, runUndo, readBase: now.rev })
   if (doom.isRefusal(done) || "changed" in done) throw new Error(JSON.stringify(done))
-  return edit(who, deck, done.edit)
+  return send(done.edit)
 }
 
 describe("undoing an outside agent's run from the editor", () => {
@@ -92,6 +97,17 @@ describe("undoing an outside agent's run from the editor", () => {
     expect((await fold(owner, deck)).runs.get("outside")?.undone).toBe(false)
     expect(await turned(owner, deck, true, "undo-2")).toMatchObject({ ok: true })
     expect(await titleBox(deck)).not.toBe(40)
+  })
+
+  it("lets the owner redo their undo of a run the agent undid and redid before", async () => {
+    const deck = await ranDeck()
+    expect(await turned(owner, deck, true, "agent-undo", true)).toMatchObject({ ok: true })
+    expect(await turned(owner, deck, false, "agent-redo", true)).toMatchObject({ ok: true })
+    expect(await titleBox(deck)).toBe(40)
+    expect(await turned(owner, deck, true, "person-undo")).toMatchObject({ ok: true })
+    expect(await titleBox(deck)).not.toBe(40)
+    expect(await turned(owner, deck, false, "person-redo")).toMatchObject({ ok: true })
+    expect(await titleBox(deck)).toBe(40)
   })
 
   it("lets a person the deck is shared with to edit undo it, and refuses a viewer and a stranger", async () => {

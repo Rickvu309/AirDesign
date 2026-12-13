@@ -1,7 +1,7 @@
 import { runTimesLimit, runUndoStays, type DeckId } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { variablesOf } from "@airdesign/taste"
-import type { Redoable, RedoneRun, Refused, RunTimes, Sent, TurnedRun } from "./doom-deck-types.js"
+import type { Redoable, RedoneRun, Refused, RunTimes, Sent, Synced, TurnedRun } from "./doom-deck-types.js"
 import type { DoomRemote } from "./doom-remote.js"
 import { type runReader, runToUndo, undoneTurnOf } from "./run-log.js"
 import { pressedOn, type Pressed } from "./turn-replay.js"
@@ -16,6 +16,7 @@ type RunTurnsHost = {
   readonly nextOnce: () => string
   readonly measure: () => doom.Measure
   readonly catchUp: () => Promise<{ readonly ok: boolean }>
+  readonly sync: () => Promise<Synced>
   readonly hold: (nodes: readonly string[]) => Promise<boolean>
   readonly server: () => doom.Doom
   readonly readRun: ReturnType<typeof runReader>
@@ -31,6 +32,9 @@ export function runTurnsOf(host: RunTurnsHost) {
   async function redoing(run: string): Promise<{ readonly now: doom.Doom; readonly redone: doom.Undoing } | RedoneRun> {
     if (view().runs.get(run)?.undone !== true) return { ok: false, reason: "nothing" }
     if (!(await host.catchUp().catch(() => ({ ok: false }))).ok) return { ok: false, reason: "offline" }
+    const sent = host.server().runs.get(run)?.undone === true || (await host.sync().catch(() => ({ ok: false }))).ok
+    if (!sent) return { ok: false, reason: "offline" }
+    if (view().runs.get(run)?.undone !== true) return { ok: false, reason: "nothing" }
     const read = await undoneTurnOf(remote, deck, view, run, host.hold)
     if (!read.ok) return read
     const now = view()
