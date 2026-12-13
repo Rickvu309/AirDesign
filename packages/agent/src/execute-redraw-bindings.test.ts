@@ -86,7 +86,7 @@ async function deckWith(blocks: readonly string[]) {
   const roots: doom.NodeId[] = []
   for (const block of blocks) {
     const placed = await call(
-      `insert({ kind: "block", block: "${block}", parent: "${slides[0]!}", box: { x: 80, y: 120, w: 1400 } })`,
+      `insert({ kind: "block", block: "${block}", parent: "${slides[0]!}", box: { x: 80, y: 120, w: 1500 } })`,
       deck,
     )
     expect(placed.ok, `${block}: ${JSON.stringify(placed.fields)}`).toBe(true)

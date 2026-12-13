@@ -52,7 +52,7 @@ function endOf(label: string, side: "left" | "right", room: number, kit: Kit) {
 }
 
 function shard({ name, key, rows, load }: Shard, right: number, kit: Kit) {
-  const inset = kit.number("{part.boundary.zone.inset}")
+  const inset = kit.number("{space.200}")
   return drawBlock({
     type: "frame",
     name,

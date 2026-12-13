@@ -211,15 +211,13 @@ const block = defineBlock({
     const gap = kit.number(shardGap)
     const right = kit.number("{sizing.dataPartitioning.replica.right}")
     const width = Math.max(least, kit.number("{layout.region.body.w}")) - 2 * side
-    const replicaW =
-      (width - (shards.length - 1) * gap) / shards.length - 2 * kit.number("{part.boundary.zone.inset}") - right
+    const replicaW = (width - (shards.length - 1) * gap) / shards.length - 2 * kit.number("{space.200}") - right
     const keyFor = keysFor(parts, [], zones)
     const shardKeys = displayNames(
       shards.map(({ name }) => name),
       "Shard",
       (name) =>
-        kit.labelSize(name, "label").w <=
-        replicaW - kit.number("{sizing.icon.zone}") - kit.number("{part.boundary.zone.iconGap}"),
+        kit.labelSize(name, "label").w <= replicaW - kit.number("{sizing.icon.zone}") - kit.number("{space.150}"),
     )
     const hostKeys = displayNames(
       zones.map(({ name }) => name),
