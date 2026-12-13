@@ -103,7 +103,7 @@ export function zonePosterPage(
   kit: Kit,
   name: string,
   lines: readonly Line[],
-  marks: readonly PosterMark[],
+  given: readonly PosterMark[],
   refuse: (field: string, note: string) => never,
   drawing: (room: Kit) => Child,
   width?: number,
@@ -113,6 +113,7 @@ export function zonePosterPage(
   if (kit.number("{layout.slide.w}") < page.w)
     refuse("size", "the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it")
   const shown = lines.filter(({ text }) => text.trim() !== "")
+  const marks = given.filter(({ mark }) => mark === "words")
   const taken =
     shown.reduce(
       (sum, { text, size }) =>

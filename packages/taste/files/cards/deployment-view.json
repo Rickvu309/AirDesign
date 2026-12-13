@@ -72,7 +72,7 @@
     },
     {
       "id": "deployment-view-key",
-      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "rule": "Can a reader tell every line style, border and mark from a label in place, with a key drawn only for a mark that has two plausible readings, repeating nothing already labelled?",
       "source": {
         "id": "C4C",
         "section": "General / diagram key. Elements / types, shapes, icons, borders and sizes."
@@ -130,6 +130,5 @@
       "unit": "px",
       "basis": "Measured, no published source. Observed sampled extent in 3 published diagrams. Raster-derived ink is distinct from nominal type size. Insets and gaps are nearest-pixel readings at half scale before doubling. All three figures are from the C4 author. The Live figure provides a dense single-environment comparison, with software-system instances and infrastructure shown alongside container instances."
     }
-  ],
-  "instead": ["legend-only-if-needed"]
+  ]
 }

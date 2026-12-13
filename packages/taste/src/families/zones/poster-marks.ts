@@ -14,7 +14,7 @@ export function posterSizes(kit: Kit) {
     cardWidth: kit.number("{sizing.zonePoster.card.w}"),
     cardHeight: kit.number("{sizing.zonePoster.card.h}"),
     stepsWidth: kit.number("{sizing.zonePoster.steps.w}"),
-    iconSide: kit.number("{sizing.zonePoster.icon}"),
+    iconSide: kit.number("{sizing.zoneService.posterIcon}"),
     iconAbove: kit.number("{sizing.zonePoster.iconAbove}"),
     badgeSide: kit.number("{sizing.zonePoster.badge}"),
     text: kit.number("{sizing.zonePoster.text}"),
@@ -119,10 +119,10 @@ export type CardLook = {
   readonly strokes?: readonly Paint[]
   readonly stroke?: { readonly weight: `{${string}}`; readonly align: "inside"; readonly dash: "solid" }
 }
-const plainCard: CardLook = { fills: [{ kind: "solid", color: { var: "background2" } }] }
-export const tintedCard: CardLook = { fills: [{ kind: "solid", color: { var: "background" } }] }
+const plainCard: CardLook = { fills: [] }
+export const tintedCard: CardLook = { fills: [] }
 export const shadedCard: CardLook = {
-  fills: [{ kind: "solid", color: { var: lightNode.color }, opacity: lightNode.opacity }],
+  fills: [],
   strokes: [{ kind: "solid", color: { var: lightNode.color } }],
   stroke: { weight: lightNode.weight, align: "inside", dash: "solid" },
 }

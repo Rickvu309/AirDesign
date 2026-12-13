@@ -57,6 +57,7 @@ export function hubPoster(
     (room) =>
       zoneLayout(
         {
+          anatomy: true,
           parts: elements,
           zones: [hub, ...spokes].map((name) => ({ name, icon: "" })),
           links,

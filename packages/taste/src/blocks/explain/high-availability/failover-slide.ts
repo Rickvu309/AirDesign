@@ -1,0 +1,329 @@
+import { type Child, drawBlock, noPadding, originBox, type TemplateNode } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { textLayer } from "../../../parts/text-layer.js"
+import {
+  keysFor,
+  laneArrow,
+  routeLook,
+  serviceCard,
+  serviceHeight,
+  serviceLook,
+  type ZoneLink,
+  type ZonePart,
+} from "../../../families/zones/index.js"
+
+type Slide = {
+  readonly parts: readonly ZonePart[]
+  readonly zones: readonly string[]
+  readonly lost: string
+  readonly links: readonly ZoneLink[]
+  readonly path: readonly string[]
+  readonly region: string
+  readonly width: number
+  readonly height: number
+}
+
+const at = (x: number, y: number, w: number, h: number) => ({
+  box: { ...originBox(w, h), x, y },
+  sizing: { w: "fixed", h: "fixed" } as const,
+  absolute: true,
+})
+
+const slack = 1.1
+
+const zoneOf = ({ zone }: ZonePart) => zone?.trim() ?? ""
+const roleOf = ({ does, type }: ZonePart) => (does.trim() === "" ? type.trim() : does.trim())
+const and = (words: readonly string[]) =>
+  words.length < 2 ? (words[0] ?? "") : `${words.slice(0, -1).join(", ")} and ${words.at(-1)!}`
+
+function wordsOf(part: ZonePart) {
+  return {
+    name: part.name.trim(),
+    does: roleOf(part),
+    technology: part.technology.trim(),
+    icon: part.icon?.trim() ?? "",
+  }
+}
+
+function besideWidth(kit: Kit, part: ZonePart) {
+  const look = serviceLook(kit, "beside")
+  const { name, does, technology } = wordsOf(part)
+  const text = Math.max(
+    kit.labelSize(`**${name}**`, look.name).w,
+    does === "" ? 0 : kit.labelSize(does, look.role).w,
+    technology === "" ? 0 : kit.labelSize(technology, "caption").w,
+  )
+  return Math.ceil(look.tile + look.gap + text * slack + kit.number("{space.100}"))
+}
+
+const tabHeight = (kit: Kit) =>
+  Math.max(
+    kit.number("{sizing.zoneService.tab}"),
+    Math.ceil(kit.labelSize("Zone", "label").h) + kit.number("{space.300}"),
+  )
+
+function statusTab(kit: Kit, name: string, words: string, offline: boolean, lit: boolean, x: number, y: number) {
+  const pad = kit.number("{space.300}")
+  const icon = kit.number("{space.400}")
+  const gap = kit.number("{space.150}")
+  const tab = tabHeight(kit)
+  const ink = lit ? "accent1" : "text2"
+  const width = Math.ceil(pad + icon + gap + kit.labelSize(words, "label").w + pad)
+  const label = textLayer(
+    { name: `${name} status`, text: words, emphasis: "default" },
+    {
+      style: "label",
+      alignV: "center",
+      hug: true,
+      color: { var: ink },
+    },
+  )
+  return drawBlock({
+    type: "frame",
+    name: `${name} tab`,
+    props: {
+      ...at(x, y, width, tab),
+      sizing: { w: "hug", h: "fixed", minW: width },
+      radius: ["{radius.card}", "{radius.card}", 0, 0],
+      fills: [{ kind: "solid", color: { var: "background2" } }],
+      layout: { mode: "row", gap, padding: { ...noPadding, l: pad, r: pad }, align: "center-left" },
+    },
+    children: [
+      {
+        type: "shape",
+        name: `${name} status icon`,
+        props: {
+          geometry: { kind: "icon", name: offline ? "lucide/circle-x" : "lucide/circle-check" },
+          box: originBox(icon, icon),
+          sizing: { w: "fixed", h: "fixed" },
+          strokes: [{ kind: "solid", color: { var: ink } }],
+          stroke: { weight: "{stroke.icon}", align: "center", dash: "solid" },
+        },
+      },
+      label,
+    ],
+  })
+}
+
+export function failoverSlide(
+  { parts, zones, lost, links, path, region, width, height }: Slide,
+  kit: Kit,
+): TemplateNode & Child {
+  const layers = [...new Set(parts.map(({ layer }) => layer.trim()))]
+  const keyFor = keysFor(parts, layers)
+  const entries = parts.filter((part) => zoneOf(part) === "")
+  const roles = [...new Set(parts.filter((part) => zoneOf(part) !== "").map(({ layer }) => layer.trim()))]
+  const pad = kit.number("{space.300}")
+  const tab = tabHeight(kit)
+  const span = and(roles)
+  const spans = `${span} span ${zones.length === 2 ? "both" : "all"} zones`
+  const regionW = Math.ceil(kit.labelSize(`**${region}**`, "body").w)
+  const headH = Math.ceil(
+    Math.max(
+      kit.number("{space.600}"),
+      kit.labelSize(`**${region}**`, "body").h,
+      kit.labelSize(spans, "body2", Math.max(1, width - regionW - 3 * kit.number("{space.500}"))).h,
+    ),
+  )
+  const ruleY = headH + kit.number("{space.200}")
+  const top = ruleY + kit.number("{space.500}")
+  const zoneGap = kit.number("{space.600}")
+  const zoneH = Math.floor((height - top - zoneGap * (zones.length - 1)) / zones.length)
+  const entryW = Math.max(
+    serviceLook(kit, "spacious").tile,
+    ...entries.map((part) =>
+      Math.ceil(
+        slack *
+          Math.max(
+            kit.labelSize(part.name.trim(), "heading").w,
+            kit.labelSize(roleOf(part), "body2").w,
+            kit.labelSize(part.technology.trim(), "caption").w,
+          ),
+      ),
+    ),
+  )
+  const tile = serviceLook(kit, "spacious").tile
+  const fronts = links.filter(({ from }) => entries.some((part) => part.name.trim() === from.trim()))
+  const clear = kit.number("{space.600}")
+  const lane = Math.round(entryW + clear / 2)
+  const said = Math.max(
+    0,
+    ...fronts
+      .flatMap((link) => [link.says?.trim() ?? "", link.over.trim()])
+      .map((words) => kit.labelSize(words, "label").w),
+  )
+  const fieldX = Math.max(Math.round(width * 0.3), Math.ceil(lane + said * slack + 2 * clear - pad))
+  const onPath = ({ from, to }: ZoneLink) => path.slice(1).some((next, index) => path[index] === from && next === to)
+  const zoneTop = (zone: string) => top + zones.indexOf(zone) * (zoneH + zoneGap)
+  const lostZone = (part: ZonePart | undefined) => part !== undefined && zoneOf(part) === lost
+  const byName = new Map(parts.map((part) => [part.name.trim(), part]))
+  const inner = width - fieldX - 2 * pad
+  const roleCenter = (role: string) => fieldX + pad + ((roles.indexOf(role) + 0.5) * inner) / roles.length
+  const widest = roles.map((role) =>
+    Math.max(
+      ...parts
+        .filter((part) => zoneOf(part) !== "" && part.layer.trim() === role)
+        .map((part) => Math.min(besideWidth(kit, part), Math.floor(inner / roles.length) - pad)),
+    ),
+  )
+  const zoned = parts.filter((part) => zoneOf(part) !== "")
+  const cardH = Math.max(
+    ...zoned.map((part) =>
+      serviceHeight(
+        kit,
+        wordsOf(part),
+        "beside",
+        Math.min(besideWidth(kit, part), Math.floor(inner / roles.length) - pad),
+      ),
+    ),
+  )
+  const cards: Child[] = []
+  const held = new Map<string, Child[]>()
+  const boxes = new Map<string, { x: number; y: number; w: number; h: number }>()
+  for (const part of parts.filter((each) => zoneOf(each) !== "")) {
+    const w = Math.min(besideWidth(kit, part), Math.floor(inner / roles.length) - pad)
+    const h = cardH
+    const y = zoneTop(zoneOf(part)) + tab + Math.round((zoneH - tab - h) / 2)
+    const rank = roles.indexOf(part.layer.trim())
+    const left =
+      roles.length === 1
+        ? Math.round(roleCenter(part.layer.trim()) - w / 2)
+        : Math.round(fieldX + 2 * pad + ((inner - 2 * pad - widest[rank]!) * rank) / (roles.length - 1))
+    boxes.set(part.name.trim(), { x: left, y, w, h })
+    const inZone = held.get(zoneOf(part)) ?? []
+    inZone.push(
+      serviceCard(kit, {
+        key: keyFor(part.name),
+        words: wordsOf(part),
+        state: lostZone(part) ? "offline" : path.includes(part.name.trim()) ? "path" : "plain",
+        form: "beside",
+        place: at(left - fieldX, y - zoneTop(zoneOf(part)) - tab, w, h),
+        attach: "card",
+      }),
+    )
+    held.set(zoneOf(part), inZone)
+  }
+  const entryHeights = entries.map((part) => serviceHeight(kit, wordsOf(part), "spacious", entryW))
+  const entryTotal = entryHeights.reduce((sum, h) => sum + h, 0) + zoneGap * (entries.length - 1)
+  let entryY = top + Math.round((height - top - entryTotal) / 2)
+  entries.forEach((part, index) => {
+    const h = entryHeights[index]!
+    boxes.set(part.name.trim(), { x: 0, y: entryY, w: entryW, h })
+    cards.push(
+      serviceCard(kit, {
+        key: keyFor(part.name),
+        words: wordsOf(part),
+        state: path.includes(part.name.trim()) ? "path" : "plain",
+        form: "spacious",
+        place: at(0, entryY, entryW, h),
+        attach: "tile",
+      }),
+    )
+    entryY += h + zoneGap
+  })
+  const lines = links.map((link) => {
+    const from = byName.get(link.from.trim())
+    const to = byName.get(link.to.trim())
+    const lit = onPath(link)
+    const failed = lostZone(from) || lostZone(to)
+    const says = link.says?.trim() ?? ""
+    const label = [says, link.over.trim()].filter(Boolean).join("\n")
+    const arrow = kit.part("arrow", {
+      name: `${keyFor(link.from)} to ${keyFor(link.to)}`,
+      from: keyFor(link.from),
+      to: keyFor(link.to),
+      label,
+      direction: "right",
+      treatment: "path",
+      ...(lit ? { emphasis: "emphasised" } : {}),
+    })
+    const front = fronts.indexOf(link)
+    if (front < 0 || from === undefined || to === undefined) return routeLook(arrow, lit, failed)
+    const siblings = fronts.filter((each) => each.from.trim() === link.from.trim())
+    const slot = siblings.indexOf(link)
+    const along = siblings.length === 1 ? 0.5 : 0.3 + (0.4 * slot) / (siblings.length - 1)
+    const start = boxes.get(link.from.trim())!
+    const end = boxes.get(link.to.trim())!
+    const startY = start.y + along * tile
+    const endY = end.y + end.h / 2
+    const first = lane - (start.x + (entryW + tile) / 2)
+    const last = end.x - lane
+    const total = first + Math.abs(endY - startY) + last
+    const labelAt = (first + Math.abs(endY - startY) + last / 2) / total
+    return routeLook(laneArrow(arrow, [{ axis: "x", at: lane }], { from: along, to: 0.5, labelAt }), lit, failed)
+  })
+  const fields = zones.flatMap((zone) => {
+    const offline = zone === lost
+    const lit = !offline && parts.some((part) => zoneOf(part) === zone && path.includes(part.name.trim()))
+    const name = `${zone} zone`
+    return [
+      statusTab(
+        kit,
+        name,
+        offline ? `${zone} is offline` : `${zone} serves traffic`,
+        offline,
+        lit,
+        fieldX,
+        zoneTop(zone),
+      ),
+      drawBlock({
+        type: "frame",
+        name: `${name} field`,
+        props: {
+          ...at(fieldX, zoneTop(zone) + tab, width - fieldX, zoneH - tab),
+          radius: [0, "{radius.card}", "{radius.card}", "{radius.card}"],
+          fills: [{ kind: "solid", color: { var: "background2" } }],
+        },
+        children: (held.get(zone) ?? []) as TemplateNode[],
+      }),
+    ]
+  })
+  const heading: Child[] = [
+    drawBlock({
+      type: "frame",
+      name: "Region",
+      props: {
+        ...at(0, 0, width, headH),
+        layout: { mode: "row", gap: kit.number("{space.200}"), padding: noPadding, align: "center-left" },
+      },
+      children: [
+        {
+          type: "shape",
+          name: "Region icon",
+          props: {
+            geometry: { kind: "icon", name: "lucide/cloud" },
+            box: originBox(kit.number("{space.500}"), kit.number("{space.500}")),
+            sizing: { w: "fixed", h: "fixed" },
+            strokes: [{ kind: "solid", color: { var: "text" } }],
+            stroke: { weight: "{stroke.icon}", align: "center", dash: "solid" },
+          },
+        },
+        textLayer({ name: "Region name", text: region, emphasis: "default" }, { style: "body", bold: true, hug: true }),
+        textLayer(
+          {
+            name: "Region spans",
+            text: spans,
+            emphasis: "muted",
+            align: "right",
+          },
+          { style: "body2" },
+        ),
+      ],
+    }),
+    drawBlock({
+      type: "shape",
+      name: "Region rule",
+      props: {
+        geometry: { kind: "rect" },
+        ...at(0, ruleY, width, kit.number("{stroke.thin}")),
+        fills: [{ kind: "solid", color: { var: "text2" }, opacity: 0.26 }],
+      },
+    }),
+  ]
+  return drawBlock({
+    type: "frame",
+    name: "Region map",
+    props: { box: originBox(width, height), sizing: { w: "fixed", h: "fixed" } },
+    children: [...heading, ...fields, ...cards, ...lines] as TemplateNode[],
+  }) as TemplateNode & Child
+}

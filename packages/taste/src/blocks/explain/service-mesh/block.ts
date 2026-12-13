@@ -1,8 +1,6 @@
-import { fixedFacts, quote } from "../../../tree/index.js"
+import { slideFills } from "../../../families/zones/index.js"
+import { quote } from "../../../tree/index.js"
 import { BlockPropertyError, counts, items, names, text } from "../../../tree/index.js"
-import type { Child } from "../../../tree/index.js"
-import type { Kit } from "../../../parts/index.js"
-import type { LegendEntry } from "../../../parts/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { zoneLayout, type ZonePart } from "../../../families/zones/index.js"
@@ -121,20 +119,6 @@ function mesh(elements: readonly ZonePart[], links: readonly ZoneLink[], path: r
   return { plane }
 }
 
-function keyOf(kit: Kit, plainTraffic: boolean): Child {
-  const across: [number, number][] = [
-    [0, fixedFacts.half],
-    [1, fixedFacts.half],
-  ]
-  const entries: LegendEntry[] = [
-    ...(plainTraffic ? [{ part: "arrow", words: "Solid: traffic" } satisfies LegendEntry] : []),
-    { part: "line", props: { dash: "dot", on: "comparison", points: across }, words: "Dotted: configuration" },
-    { part: "arrow", props: { emphasis: "emphasised" }, words: "Thick: traced call" },
-    { part: "swatch", props: { mark: "path" }, words: "Part on the call" },
-  ]
-  return kit.part("legend", { name: "Key", entries, sampleSize: "diagram" }, { sizing: { w: "hug", h: "hug" } })
-}
-
 export const serviceMesh = defineBlock({
   name: "service-mesh",
   evidence: ["Components and the calls between them"],
@@ -146,6 +130,7 @@ export const serviceMesh = defineBlock({
     `Give three layers in order: Workloads, Sidecar proxies, Control plane. Put each workload and its own sidecar proxy in one pod, named in \`zone\`; up to ${String(limits.pods)} pods. Put one control plane, such as Istiod, in the last layer with its zone empty. Link each workload to its own proxy, over localhost. Run calls between pods proxy to proxy, with the protocol in \`over\`, mTLS where used. Link the control plane to every proxy, with its protocol in \`over\`, such as xDS; those links are drawn dotted. Give the traced call in \`path\`: workload, its proxy, the other proxy, that workload. State the mesh security mode in \`security\`, such as "Mesh security: strict mutual Transport Layer Security (mTLS) between proxies"; leave it empty when unknown.`,
   ].join("\n\n"),
   layout: "graph",
+  fill: (_props, kit) => slideFills(kit),
   minimum: { w: "{sizing.serviceMesh.minimum.w}", h: "{sizing.serviceMesh.minimum.h}" },
   props: {
     title: text("Checkout reaches Payments only through the two sidecar proxies", titleMeaning),
@@ -171,6 +156,7 @@ export const serviceMesh = defineBlock({
     const pods = [...new Set(elements.map(zoneOf).filter((zone) => zone !== ""))]
     const { child } = zoneLayout(
       {
+        anatomy: true,
         parts: elements,
         zones: pods.map((name) => ({ name, icon: "" })),
         links,
@@ -223,13 +209,6 @@ export const serviceMesh = defineBlock({
           ],
         },
         child,
-        keyOf(
-          kit,
-          links.some(
-            ({ from, to }) =>
-              from.trim() !== plane && !path.some((name, at) => name === to.trim() && path[at - 1] === from.trim()),
-          ),
-        ),
       ],
     }
   },

@@ -38,7 +38,7 @@ export function laneArrow(
         start: { ...geometry.start, along: from },
         end: { ...geometry.end, along: to },
         ...(labelAt === undefined ? {} : { labelAt }),
-        channels,
+        ...(channels.length === 0 ? {} : { channels }),
       },
     },
   })

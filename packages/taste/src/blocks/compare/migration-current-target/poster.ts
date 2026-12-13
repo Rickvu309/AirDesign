@@ -70,6 +70,7 @@ export function migrationPoster(
       }
       const { child } = zoneLayout(
         {
+          anatomy: true,
           parts: parts.map((part) => ({ ...part, does: joinLastWords(part.does) })),
           zones: panels.map((name) => ({ name, icon: "" })),
           links: [],

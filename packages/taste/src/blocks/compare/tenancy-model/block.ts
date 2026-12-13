@@ -1,7 +1,5 @@
+import { slideFills } from "../../../families/zones/index.js"
 import { BlockPropertyError, counts, type Item, items, text } from "../../../tree/index.js"
-import type { Child } from "../../../tree/index.js"
-import type { Kit } from "../../../parts/index.js"
-import type { LegendEntry } from "../../../parts/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { zoneLayout, type ZonePart } from "../../../families/zones/index.js"
@@ -130,24 +128,6 @@ export function tenancyOf(elements: readonly Resource[]): Tenancy {
   return { parts, pools: [...columns, ...new Set(parts.flatMap(({ zone }) => (zone === undefined ? [] : [zone])))] }
 }
 
-function keyOf(bridged: boolean, kit: Kit): Child {
-  const entries: LegendEntry[] = [
-    {
-      part: "swatch",
-      props: { mark: "group" },
-      words: "Dashed frame: the tenants it serves, or every tenant for a tier",
-    },
-    ...(bridged
-      ? [{ part: "text", key: "Bridged", words: "Bridged: pooled and siloed in one tier" } satisfies LegendEntry]
-      : []),
-  ]
-  return kit.part(
-    "legend",
-    { name: "Key", entries, sampleSize: "diagram", flow: "column" },
-    { sizing: { w: "hug", h: "hug" } },
-  )
-}
-
 export const tenancyModel = defineBlock({
   name: "tenancy-model",
   evidence: ["Tenants and the resources they share or own at each tier"],
@@ -159,6 +139,7 @@ export const tenancyModel = defineBlock({
     `Put the tenants in the first layer, then one layer per tier, such as App tier and Storage tier. Give each resource its \`tenants\`, separated by commas: one tenant for a siloed resource, two or more for a pooled one. Each tenant uses one resource per tier. The block marks each tier pooled, siloed or bridged, frames pooled resources with the tenants that share them, and marks siloed ones with their owner. Link the tenants to their first tier and each tier to the next, with the protocol in \`over\`. Up to ${String(limits.parts)} parts; split it beyond that.`,
   ].join("\n\n"),
   layout: "graph",
+  fill: (_props, kit) => slideFills(kit),
   minimum: { w: "{sizing.tenancyModel.minimum.w}", h: "{sizing.tenancyModel.minimum.h}" },
   props: {
     title: text("Only the premium tenant gets its own database", titleMeaning),
@@ -177,6 +158,7 @@ export const tenancyModel = defineBlock({
     const { parts, pools } = tenancyOf(elements)
     const { child } = zoneLayout(
       {
+        anatomy: true,
         parts,
         zones: pools.map((name) => ({ name, icon: "" })),
         links,
@@ -207,10 +189,6 @@ export const tenancyModel = defineBlock({
       children: [
         ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),
         child,
-        keyOf(
-          parts.some(({ layer }) => layer.endsWith("(bridged)")),
-          kit,
-        ),
       ],
     }
   },

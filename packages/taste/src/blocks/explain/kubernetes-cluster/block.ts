@@ -1,3 +1,4 @@
+import { slideFills } from "../../../families/zones/index.js"
 import { BlockPropertyError, choice, counts, items, names, text } from "../../../tree/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -102,6 +103,7 @@ export const kubernetesCluster = defineBlock({
     `Name the cluster in \`cluster\`, spelling out its product once. List the control-plane roles: API server, scheduler, controller manager and the etcd state store. Give each workload its kind (Deployment or StatefulSet), namespace, node group in \`pool\`, desired replica count and Pod label, such as app=payments. Give each Service its namespace and selector; it selects the workloads in its namespace whose label matches. Every namespace runs a workload on every node group. Links carry traffic between Pods and Services, and "payments Pods" names a workload's Pods. The poster draws the first link's path thick, from the Service that selects its source Pods; the other links stay thin. A slide takes two node groups with one namespace, or one node group with two namespaces, up to ${String(slide.workloads)} workloads. Size auto moves a larger cluster to the poster: up to ${String(poster.pools)} node groups, ${String(poster.namespaces)} namespaces, ${String(poster.workloads)} workloads and ${String(poster.services)} Services.`,
   ].join("\n\n"),
   layout: "graph",
+  fill: (props, kit) => (formOf(props) === "poster" ? [] : slideFills(kit)),
   formOf,
   minimum: { w: "{sizing.kubernetesCluster.minimum.w}", h: "{sizing.kubernetesCluster.minimum.h}" },
   props: {
@@ -149,6 +151,7 @@ export const kubernetesCluster = defineBlock({
               trimmed(
                 zoneLayout(
                   {
+                    anatomy: true,
                     parts: drawn.parts,
                     zones: [
                       ...drawn.pools.map((pool) => ({ name: pool, icon: "" })),
@@ -176,6 +179,7 @@ export const kubernetesCluster = defineBlock({
     }
     const { child } = zoneLayout(
       {
+        anatomy: true,
         parts: drawn.parts,
         zones: drawn.zones,
         links: drawn.links,

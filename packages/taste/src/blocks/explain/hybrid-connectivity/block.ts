@@ -1,7 +1,6 @@
+import { slideFills } from "../../../families/zones/index.js"
 import { choice, counts, items, names, text, type Item, quote } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
-import type { LegendEntry } from "../../../parts/index.js"
-import { protocolWord } from "../../../families/labels/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { hybridPoster, poster } from "./hybrid-connectivity-poster.js"
@@ -175,19 +174,6 @@ function isSingle({
   return elements.length === limits.estates && zones.length === limits.estates && links.length === 1
 }
 
-function keyOf(kit: Kit, highlighted: boolean) {
-  const routes: LegendEntry[] = [
-    { part: "swatch", props: { mark: "path" }, words: "Normal route" },
-    { part: "swatch", props: { mark: "part" }, words: "Backup" },
-  ]
-  const entries: LegendEntry[] = [
-    { part: "arrow", words: protocolWord("Transport, capacity") },
-    ...(highlighted ? routes : []),
-    { part: "swatch", props: { mark: "group" }, words: "Estate edge" },
-  ]
-  return kit.part("legend", { name: "Key", entries, sampleSize: "diagram" }, { sizing: { w: "hug", h: "hug" } })
-}
-
 export const hybridConnectivity = defineBlock({
   name: "hybrid-connectivity",
   evidence: ["Components and the calls between them"],
@@ -196,6 +182,7 @@ export const hybridConnectivity = defineBlock({
   purpose: "Show the circuits and gateways between on-premises and cloud estates.",
   guidance: `Name two top-level zones, one On-premises and one Cloud. Give each estate one layer with up to two parts. Give up to two transport links. Set each endpoint’s type to Gateway, Router or VPN device. Put the circuit or tunnel, provider location if known, and bandwidth in Mbps or Gbps in over. With several links, give the two normal-route gateways in path and use says to name the traffic on the normal link and the condition on the backup. Size auto turns a larger estate into a wide-slide poster of up to ${String(poster.parts)} parts, ${String(poster.frames)} frames and ${String(poster.links)} links, with one provider-location frame between the estates. Give each part a does line, give the normal route as up to ${String(poster.path)} hops in path, and write each hop's says as a verb phrase.`,
   layout: "graph",
+  fill: (props, kit) => (formOf(props) === "poster" ? [] : slideFills(kit)),
   formOf,
   minimum: (props) =>
     formOf(props) === "poster"
@@ -239,6 +226,7 @@ export const hybridConnectivity = defineBlock({
     const showIcons = kit.number("{sizing.hybridConnectivity.icons}") > 0
     const { child } = zoneLayout(
       {
+        anatomy: true,
         parts: showIcons ? parts : parts.map((part) => ({ ...part, icon: "" })),
         zones: showIcons ? zones : zones.map((zone) => ({ ...zone, icon: "" })),
         links,
@@ -270,7 +258,6 @@ export const hybridConnectivity = defineBlock({
       children: [
         ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),
         child,
-        keyOf(kit, path.length === limits.path),
       ],
     }
   },

@@ -1,3 +1,4 @@
+import { slideFills } from "../../../families/zones/index.js"
 import { BlockPropertyError, choice, counts, type Item, items, names, text, quote } from "../../../tree/index.js"
 import type { Child } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
@@ -243,6 +244,7 @@ export const migrationCurrentTarget = defineBlock({
     `Name the functional zones in \`zones\`; they become columns shared by the Current and Target bands. Give each zone one part in \`current\` and one in \`target\`. Give every part a short stable \`id\`, such as 1, that stays the same across both panels even when its name changes, and a \`status\`: Kept, Moved, Replaced, Added or Removed, or "Moved, replaced" when it changes both zone and service. Added parts go only in target and Removed parts only in current. Up to ${String(limits.zones)} zones on a wide slide and ${String(limits.standardZones)} on a 4:3 slide. Size auto moves a larger comparison to a wide-slide poster of up to ${String(poster.zones)} zones with one part in each zone of each panel.`,
   ].join("\n\n"),
   layout: "graph",
+  fill: (props, kit) => (formOf(props) === "poster" ? [] : slideFills(kit)),
   formOf,
   minimum: (props) =>
     formOf(props) === "poster"
@@ -294,6 +296,7 @@ export const migrationCurrentTarget = defineBlock({
     }
     const { child } = zoneLayout(
       {
+        anatomy: true,
         parts,
         zones: panels.map((name) => ({ name, icon: "" })),
         links: [],

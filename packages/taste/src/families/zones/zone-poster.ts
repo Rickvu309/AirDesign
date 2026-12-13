@@ -15,7 +15,7 @@ import {
 } from "./poster-marks.js"
 import { routeLinks, type Boxed, type Rect } from "./poster-routes.js"
 import type { Band } from "./zone-bands.js"
-import { type CardText, labelledWords } from "../labels/index.js"
+import { type CardText } from "../labels/index.js"
 import type { Channel, ZoneLink } from "./zone-links.js"
 import type { Member } from "./zone-column-room.js"
 import type { Refuse, ZonePart } from "./zone-layout.js"
@@ -24,6 +24,7 @@ import { bandedLayout, bandMarks, type Layout, type PosterNode, type Tile } from
 
 type KeyFor = (name: string) => string
 
+const boundaryInk = 0.7
 const fixed = { w: "fixed", h: "fixed" } as const
 const none = { mode: "none" } as const
 
@@ -33,7 +34,6 @@ function cardWords(
   part: ZonePart,
   kit: Kit,
   { cardWidth, cardHeight, inset, iconSide, iconAbove }: PosterSizes,
-  cards: CardText,
   above: boolean,
 ) {
   const marked = (part.icon?.trim() ?? "") !== ""
@@ -41,7 +41,7 @@ function cardWords(
   const icon = marked && !above ? iconSide + inset / 2 : 0
   const width = cardWidth - inset - icon
   const shown = shownName(part).trim()
-  const kind = cards === "labelled" ? labelledWords({ ...part, name: shown }, { kit, width }).context : ""
+  const kind = ""
   const joined = joinLastWords(shown)
   const pair = joined.slice(joined.lastIndexOf(" ") + 1)
   const tall = (words: string) => kit.labelSize(`**${words}**`, "caption", width).h
@@ -162,8 +162,8 @@ function compose(
           ...(tinted.has(node.name)
             ? { fills: [{ kind: "solid", color: { var: lightNode.color }, opacity: "{opacity.100}" }] }
             : {
-                strokes: [{ kind: "solid", color: { var: "text2" } }],
-                stroke: { weight: "{stroke.hairline}", dash: "dash", align: "inside" },
+                strokes: [{ kind: "solid", color: { var: "text2" }, opacity: boundaryInk }],
+                stroke: { weight: "{stroke.thin}", dash: "solid", align: "inside" },
               }),
         },
         children: [
@@ -265,7 +265,7 @@ export function posterLayout(
   const sizes = posterSizes(kit)
   const { page, gap, stepsWidth } = sizes
   const steps = numbered ?? (emphasise ? [] : pathSteps(path, links, refuse))
-  const shapeOf = (part: ZonePart) => cardWords(part, kit, sizes, cardText, iconsAbove)
+  const shapeOf = (part: ZonePart) => cardWords(part, kit, sizes, iconsAbove)
   const tallest = iconsAbove ? Math.max(...parts.map((part) => shapeOf(part).height)) : 0
   const shape: Shape = (part) => (iconsAbove ? { ...shapeOf(part), height: tallest } : shapeOf(part))
   const below = stepColumns !== undefined && steps.length > 0

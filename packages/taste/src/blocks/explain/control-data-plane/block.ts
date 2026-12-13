@@ -1,10 +1,7 @@
+import { slideFills } from "../../../families/zones/index.js"
 import { BlockPropertyError, counts, items, names, text, quote } from "../../../tree/index.js"
-import type { Child } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
-import type { LegendEntry } from "../../../parts/index.js"
-import { fixedFacts } from "../../../tree/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
-import { linkKey } from "../../../families/labels/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { dashLinks, type Heavy, planeLinks, type PlaneLinks } from "./plane-links.js"
 import { zoneLayout, type ZonePart } from "../../../families/zones/index.js"
@@ -12,10 +9,6 @@ import type { ZoneLink } from "../../../families/zones/index.js"
 
 const limits = counts({ layers: 3, parts: 6, across: 2, links: 4 })
 const flat = { t: 0, r: 0, b: 0, l: 0 }
-const level = [
-  [0, fixedFacts.half],
-  [1, fixedFacts.half],
-]
 const mesh = /\b(?:sidecars?|service mesh|mesh polic(?:y|ies)|istio|linkerd)\b/i
 
 function refuse(field: string, note: string): never {
@@ -103,33 +96,6 @@ function requestLine(kit: Kit): Heavy {
   return { stroke, strokes }
 }
 
-function keyOf(kit: Kit): Child {
-  const lines: LegendEntry[] = [
-    { part: "arrow", props: { emphasis: "emphasised" }, words: "Thick: requests" },
-    { part: "line", props: { dash: "dash", on: "columns", points: level }, words: "Dashed: configuration" },
-    { part: "line", props: { dash: "dot", on: "columns", points: level }, words: "Dotted: telemetry, sent up" },
-  ]
-  const labels: LegendEntry[] = [
-    { part: "swatch", props: { mark: "group" }, words: "Dashed frame: plane" },
-    {
-      part: "text",
-      key: "Labels",
-      words: `${linkKey("Label: what moves", "protocol")} (HTTP, HTTPS, HTTP/2: web protocols)`,
-    },
-  ]
-  const legend = (name: string, entries: readonly LegendEntry[]) =>
-    kit.part("legend", { name, entries, sampleSize: "diagram" }, { sizing: { w: "hug", h: "hug" } })
-  return {
-    type: "frame",
-    name: "Key",
-    props: {
-      sizing: { w: "hug", h: "hug" },
-      layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "top-center" },
-    },
-    children: [legend("Key lines", lines), legend("Key labels", labels)],
-  }
-}
-
 export const controlDataPlane = defineBlock({
   name: "control-data-plane",
   evidence: ["Components and the calls between them"],
@@ -141,6 +107,7 @@ export const controlDataPlane = defineBlock({
     `Name the two planes in \`planes\`, control first. Put the people in the first layer with no zone, then give each part its plane in \`zone\`: the desired-state interface and what receives telemetry in the control plane, the serving interface and its dependency in the data plane, one part per plane in each layer. Say what each link carries in \`says\` and how in \`over\`. \`configuration\` takes desired state from people to the desired-state interface and down to the part that applies it; \`telemetry\` reports up from the data plane; \`traffic\` takes requests into the serving interface and on to its dependency. Up to ${String(limits.parts)} parts; split it beyond that.`,
   ].join("\n\n"),
   layout: "graph",
+  fill: (_props, kit) => slideFills(kit),
   minimum: { w: "{sizing.controlDataPlane.minimum.w}", h: "{sizing.controlDataPlane.minimum.h}" },
   props: {
     title: text("New routes never travel on the request path", titleMeaning),
@@ -195,7 +162,6 @@ export const controlDataPlane = defineBlock({
       children: [
         ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),
         dashLinks(child, planeLinks(elements, planes, links), requestLine(kit)),
-        keyOf(kit),
       ],
     }
   },

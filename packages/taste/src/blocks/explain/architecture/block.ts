@@ -1,3 +1,4 @@
+import { slideFills } from "../../../families/zones/index.js"
 import { type NodeId, propOf } from "@airdesign/doom"
 import { BlockPropertyError, choice, items, names, counts, quote } from "../../../tree/index.js"
 import { type Child, columnFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
@@ -212,6 +213,7 @@ export const architecture = defineBlock({
     architectureIcons,
   ].join("\n\n"),
   layout: "graph",
+  fill: (props, kit) => (formOf(props) === "poster" ? [] : slideFills(kit)),
   formOf,
   fitWidth: true,
   minimum: ({ elements, links, zones }) => ({
@@ -336,6 +338,10 @@ export const architecture = defineBlock({
     if (!fitsCounts(input, rules)) refuse("size", "use auto or poster for a larger system")
 
     if (zones.length > 0) {
+      const symbolic =
+        visual &&
+        elements.length <= rules.layers &&
+        new Set(elements.map(({ layer }) => layer.trim())).size === elements.length
       const { child } = zoneLayout(
         {
           parts: elements,
@@ -349,12 +355,8 @@ export const architecture = defineBlock({
           headRoom: shaded.length > 1 ? kit.number("{space.500}") : 0,
           emphasisePath: visual,
           shaded,
-          cards:
-            visual &&
-            elements.length <= rules.layers &&
-            new Set(elements.map(({ layer }) => layer.trim())).size === elements.length
-              ? "symbol"
-              : cards,
+          cards: symbolic ? "symbol" : cards,
+          tiled: symbolic,
           needsOver: false,
           refuse,
         },
@@ -368,7 +370,7 @@ export const architecture = defineBlock({
           gap: "{gap.group}",
           align: "center-center",
         },
-        [child, ...(path.length < (visual ? 1 : 2) ? [] : [keyOf(kit, input, "Network zone")])],
+        [child, ...(visual || path.length < 2 ? [] : [keyOf(kit, input, "Network zone")])],
       )
     }
     const layers = layersOf(elements, { most: rules.layers, across: rules.across }, refuse)
@@ -415,7 +417,7 @@ export const architecture = defineBlock({
           gap: symbols ? "{gap.group}" : "{gap.related}",
           ...(symbols ? { align: "center-center" as const } : {}),
         },
-        [child, keyOf(kit, input, symbols ? "band" : undefined)],
+        [child, ...(visual ? [] : [keyOf(kit, input, symbols ? "band" : undefined)])],
       )
     }
     checkPath(path, links, refuse)

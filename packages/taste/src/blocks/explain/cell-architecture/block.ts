@@ -1,3 +1,4 @@
+import { slideFills } from "../../../families/zones/index.js"
 import { BlockPropertyError, choice, counts, items, text } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
@@ -75,6 +76,7 @@ export const cellArchitecture = defineBlock({
     `List the shared routing parts in \`router\`; the last one sends each key to a cell, so say the partition key in its \`does\`, such as Key: customer name. List the roles every cell runs in \`roles\`, in calling order, with how traffic reaches each in \`over\`. Give each cell its keys, such as Names A–M. Name the failed cell in \`failed\` and say in \`failure\` what failed and whom it reaches, such as database down: 50% of orders. That cell's parts are shaded. A slide takes ${String(slide.cells)} cells of ${String(slide.roles)} roles, ${String(slide.parts)} parts in all. Size auto moves more to the poster: up to ${String(poster.cells)} cells of ${String(poster.roles)} roles and ${String(poster.router)} routing parts.`,
   ].join("\n\n"),
   layout: "graph",
+  fill: (props, kit) => (formOf(props) === "poster" ? [] : slideFills(kit)),
   formOf,
   minimum: { w: "{sizing.cellArchitecture.minimum.w}", h: "{sizing.cellArchitecture.minimum.h}" },
   props: {
@@ -106,14 +108,16 @@ export const cellArchitecture = defineBlock({
     const lay = (page: Kit, form: "slide" | "poster") =>
       zoneLayout(
         {
+          anatomy: true,
           parts: drawn.parts,
           zones: drawn.zones,
           links: drawn.links,
           limits: { most: (form === "poster" ? poster.roles : slide.roles) + 1, across: poster.cells },
           growth: form === "poster" ? 1 : kit.number("{sizing.cellArchitecture.growth}"),
           neighboursOnly: form === "slide",
-          shaded: drawn.failed,
-          ...(form === "poster" ? { form } : { routing: "lanes" as const }),
+          ...(form === "poster"
+            ? { form, shaded: drawn.failed }
+            : { routing: "lanes" as const, offline: drawn.failed }),
           refuse: form === "poster" ? split : refuse,
         },
         page,
@@ -128,7 +132,6 @@ export const cellArchitecture = defineBlock({
     return bodyFrame("Cell architecture", [
       ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),
       lay(kit, "slide"),
-      cellKey(kit),
     ])
   },
 })

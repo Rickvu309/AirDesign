@@ -82,7 +82,7 @@
     },
     {
       "id": "hub-and-spoke-network-key",
-      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "rule": "Can a reader tell every line style, border and mark from a label in place, with a key drawn only for a mark that has two plausible readings, repeating nothing already labelled?",
       "source": {
         "id": "C4C",
         "section": "Elements and Relationships (meaning of visual encodings), and Notation / Diagrams (key or legend) in C4N"
@@ -135,6 +135,5 @@
       "unit": "px",
       "basis": "Observed min–max from 5 of 5 references, rounded outward. The bounds describe the sampled spans."
     }
-  ],
-  "instead": ["legend-only-if-needed"]
+  ]
 }

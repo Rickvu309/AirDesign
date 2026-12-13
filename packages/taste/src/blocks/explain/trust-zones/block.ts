@@ -1,10 +1,8 @@
+import { slideFills } from "../../../families/zones/index.js"
 import { BlockPropertyError, counts, items, text, quote } from "../../../tree/index.js"
-import type { Child } from "../../../tree/index.js"
-import type { Kit } from "../../../parts/index.js"
-import type { LegendEntry } from "../../../parts/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { zoneLayout } from "../../../families/zones/index.js"
+import { longestRoute, zoneLayout } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 
 const limits = counts({ zones: 4, standardZones: 3, across: 2, parts: 8, links: 8 })
@@ -114,14 +112,6 @@ function policy(
     )
 }
 
-function keyOf(kit: Kit): Child {
-  const entries: LegendEntry[] = [
-    { part: "arrow", words: "Allowed traffic, arrowhead toward its destination" },
-    { part: "swatch", props: { mark: "group" }, words: "Dashed frame: trust zone" },
-  ]
-  return kit.part("legend", { name: "Key", entries, sampleSize: "diagram" }, { sizing: { w: "hug", h: "hug" } })
-}
-
 export const trustZones = defineBlock({
   name: "trust-zones",
   evidence: ["Zones ranked by trust and the control at each boundary"],
@@ -133,6 +123,7 @@ export const trustZones = defineBlock({
     `List the zones in \`zones\` from least to most trusted, each with its \`rank\`, such as untrusted for Internet, low trust for Edge and restricted for Data. Put each part in its zone, the gate first. Set each gate's type to its control, such as Web application firewall, Firewall or Private endpoint, and say in its \`does\` what it allows, such as "Allows HTTPS from the internet". Link each crossing to the gate, with the protocol in \`over\`. Say once in \`denied\` what happens to all other traffic. Up to ${String(limits.zones)} zones on a wide slide and ${String(limits.standardZones)} on a 4:3 slide, with up to ${String(limits.across)} parts each; split it beyond that.`,
   ].join("\n\n"),
   layout: "graph",
+  fill: (_props, kit) => slideFills(kit),
   minimum: (props) =>
     props.zones.length > limits.standardZones
       ? { w: "{sizing.trustZones.four.w}", h: "{sizing.trustZones.minimum.h}" }
@@ -161,9 +152,12 @@ export const trustZones = defineBlock({
   build: ({ title, zones: ranked, elements, links, denied }, kit) => {
     policy(ranked, elements, links, denied)
     const drawn = new Map(ranked.map((zone) => [zone.name.trim(), zoneName(zone)]))
+    const parts = elements.map(({ zone, ...part }) => ({ ...part, layer: drawn.get(zone.trim())! }))
+    const order = ranked.map((zone) => zoneName(zone))
+    const route = longestRoute(links, new Map(parts.map(({ name, layer }) => [name.trim(), order.indexOf(layer)])))
     const { child } = zoneLayout(
       {
-        parts: elements.map(({ zone, ...part }) => ({ ...part, layer: drawn.get(zone.trim())! })),
+        parts,
         zones: ranked.map((zone) => ({ name: zoneName(zone), icon: "" })),
         links,
         limits: { most: limits.zones, across: limits.across },
@@ -171,6 +165,9 @@ export const trustZones = defineBlock({
         neighboursOnly: true,
         routing: "lanes",
         plainLabels: true,
+        path: route,
+        emphasisePath: true,
+        anatomy: true,
         refuse,
       },
       kit,
@@ -213,7 +210,6 @@ export const trustZones = defineBlock({
           ],
         },
         child,
-        keyOf(kit),
       ],
     }
   },

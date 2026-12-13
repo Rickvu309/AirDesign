@@ -16,12 +16,16 @@ import {
 import { type Member, roomFor, type Row, type Sides, zoneBottoms } from "./zone-column-room.js"
 import type { CardText } from "../labels/index.js"
 import { cardHeightOf, cardsFor } from "./zone-node-cards.js"
+import { serviceLook } from "./service-card.js"
+import { tabbedField } from "./zone-field.js"
+import { routeLook } from "./zone-route-look.js"
 import { layerClash } from "./layer-clash.js"
-import { type Dash, dashedLines } from "./zone-dashes.js"
+import { type Dash, dashedLines, solidZone } from "./zone-dashes.js"
 import { posterLayout, type PosterOptions } from "./zone-poster.js"
 import { checkPath } from "./zone-path.js"
 import { type Channel, connect, type Gutter, linkRoom, zoneArrows, type ZoneLink } from "./zone-links.js"
 import { checkLinks } from "./zone-check-links.js"
+import { longestRoute } from "./zone-route.js"
 export { checkLinks } from "./zone-check-links.js"
 
 export type { ZoneLink } from "./zone-links.js"
@@ -157,6 +161,7 @@ function zonedSystem(
   kit: Kit,
   grouping: "titled" | "band" | "compact",
   stacks?: StackRows,
+  lone: ReadonlySet<string> = new Set(),
 ) {
   const inset = kit.number("{part.boundary.zone.inset}")
   const heading = kit.number("{part.boundary.zone.icon}") + kit.number("{part.boundary.zone.gap}")
@@ -182,16 +187,18 @@ function zonedSystem(
       if (member.kind === "zone") {
         const tucked = Math.floor((width - inner.width - 2 * inset) / 2)
         zoneSides.set(member.name, { left: at, right: at + width })
-        return kit.part(
-          "boundary",
-          { name: key, outline: "zone", icon: member.icon },
-          {
-            ...fixedWidth(width),
-            cell,
-            children: [
-              lay(`${key} holds`, inner, depth + 1, at + inset, { ...flat, l: tucked, r: tucked, b: bandInset }),
-            ],
-          },
+        return solidZone(
+          kit.part(
+            "boundary",
+            { name: key, outline: "zone", icon: member.icon },
+            {
+              ...fixedWidth(width),
+              cell,
+              children: [
+                lay(`${key} holds`, inner, depth + 1, at + inset, { ...flat, l: tucked, r: tucked, b: bandInset }),
+              ],
+            },
+          ),
         )
       }
       const cardLeft = at + (width - inner.width) / 2
@@ -203,7 +210,10 @@ function zonedSystem(
               ...fixedWidth(inner.width),
               layout: {
                 mode: "column",
-                gap: kit.space(grouping === "compact" ? "{gap.related}" : "{gap.group}"),
+                gap:
+                  grouping === "band"
+                    ? 2 * kit.number("{sizing.zoneService.rowGap}")
+                    : kit.space(grouping === "compact" ? "{gap.related}" : "{gap.group}"),
                 padding: { ...flat, t: depth === 0 ? 0 : lower },
                 align: "top-left",
               },
@@ -231,11 +241,13 @@ function zonedSystem(
           layout: { mode: "column", gap: 0, padding: { ...flat, t: lower }, align: "top-left" },
         },
         children: [
-          kit.part(
-            "boundary",
-            { name: key, outline: grouping === "titled" ? "titled" : "band" },
-            { ...fixedWidth(width), children: [column] },
-          ),
+          grouping === "band"
+            ? tabbedField(kit, { name: key, width, content: column, bare: lone.has(member.name) })
+            : kit.part(
+                "boundary",
+                { name: key, outline: grouping === "titled" ? "titled" : "band" },
+                { ...fixedWidth(width), children: [column] },
+              ),
         ],
       } satisfies LayoutFrame
     })
@@ -272,13 +284,13 @@ export function zoneLayout(
     parts,
     zones,
     links,
-    path = [],
+    path: given = [],
     limits,
     growth,
     neighboursOnly = false,
     routing = "automatic",
     form = "slide",
-    emphasisePath = false,
+    emphasisePath: emphasis = false,
     plainLabels = false,
     dashed = () => false,
     cards = "labelled",
@@ -290,12 +302,16 @@ export function zoneLayout(
     headRoom = 0,
     spreadPorts = false,
     tiled = false,
+    anatomy = false,
+    offline = [],
     refuse,
   }: {
     readonly needsOver?: boolean
     readonly headRoom?: number
     readonly spreadPorts?: boolean
     readonly tiled?: boolean
+    readonly anatomy?: boolean
+    readonly offline?: readonly string[]
     readonly poster?: PosterOptions
     readonly parts: readonly ZonePart[]
     readonly zones: readonly Zone[]
@@ -319,6 +335,9 @@ export function zoneLayout(
 ): { readonly child: LayoutFrame; readonly lanes: ReadonlyMap<string, readonly Channel[]> } {
   const layers = layersOf(parts, limits, refuse)
   const rankOf = ranksOf(parts, layers)
+  const lit = anatomy && form === "slide" && given.length < 2 && !emphasis
+  const path = lit ? longestRoute(links, rankOf) : given
+  const emphasisePath = emphasis || lit
   const bands = bandsOf(parts, zones, layers, rankOf, refuse)
   const columnZones = zones.filter(({ name }) => !bands.some((band) => band.name === name.trim()))
   const stacked =
@@ -416,7 +435,7 @@ export function zoneLayout(
       inset,
       icon: kit.number("{part.boundary.zone.icon}") + kit.number("{part.boundary.zone.iconGap}"),
     })
-    const height = cardHeightOf(parts, card, kit, !stacked, detail, tiled)
+    const height = cardHeightOf(parts, card, kit, !stacked, detail, tiled, anatomy)
     const stacks = stacked
       ? stackRows(
           {
@@ -450,6 +469,8 @@ export function zoneLayout(
       shaded,
       detail,
       tiled,
+      anatomy,
+      offline,
     )
     const { child, gutters, columns, zoneSides, cardTop } = zonedSystem(
       row,
@@ -460,6 +481,9 @@ export function zoneLayout(
       kit,
       compact ? "compact" : cards === "symbol" && zones.length === 0 ? "band" : "titled",
       stacks,
+      tiled
+        ? new Set(layers.filter((layer) => parts.filter((part) => part.layer.trim() === layer).length === 1))
+        : new Set(),
     )
     const clear = bands.length === 0 ? gutters : bandGutters(gutters, inset)
     const { lines, lanes, short } = zoneArrows(
@@ -478,10 +502,8 @@ export function zoneLayout(
         ...(tiled
           ? {
               tile: {
-                side:
-                  kit.number(compact ? "{part.node.icon}" : "{part.node.symbol}") +
-                  2 * kit.number(compact ? "{part.node.inset.detail}" : "{part.node.service.tileInset}"),
-                pitch: height + kit.number(compact ? "{gap.related}" : "{gap.group}"),
+                side: serviceLook(kit, compact ? "compact" : "spacious").tile,
+                pitch: height + (compact ? kit.number("{gap.related}") : 2 * kit.number("{sizing.zoneService.rowGap}")),
               },
             }
           : {}),
@@ -511,7 +533,17 @@ export function zoneLayout(
       return style === false ? [] : [[`${keyFor(link.from)} to ${keyFor(link.to)}`, style === true ? "dash" : style]]
     }),
   )
-  const lines = dashedLines(laid.lines, dashes)
+  const downed = new Set(
+    links
+      .filter(({ from, to }) => offline.includes(from.trim()) || offline.includes(to.trim()))
+      .map(({ from, to }) => `${keyFor(from)} to ${keyFor(to)}`),
+  )
+  const litNames = new Set(
+    (emphasisePath ? path : []).slice(1).map((name, at) => `${keyFor(path[at]!)} to ${keyFor(name)}`),
+  )
+  const lines = dashedLines(laid.lines, dashes).map((line) =>
+    tiled || anatomy ? routeLook(line, litNames.has(line.name), downed.has(line.name)) : line,
+  )
   const frames =
     stacks === undefined ? [] : bandFrames(stacks.bands, columns, zoneSides, ancestors, cardTop, keyFor, kit)
   const upright =

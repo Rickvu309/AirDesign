@@ -79,7 +79,7 @@
     },
     {
       "id": "trust-zones-key",
-      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "rule": "Can a reader tell every line style, border and mark from a label in place, with a key drawn only for a mark that has two plausible readings, repeating nothing already labelled?",
       "source": {
         "id": "C4C",
         "section": "Elements and Relationships (meaning of visual encodings), and Notation / Diagrams (key or legend) in C4N"
@@ -137,6 +137,5 @@
       "unit": "px",
       "basis": "Observed min–max from 2 of 3 references, rounded outward. The bounds describe the sampled spans. Our zones use 24-28 px insets, inside the range. Our zones use the shared 16 px boundary inset (part.boundary.zone.inset), so the minimum is 16, not the 18 observed; logged as a card deviation."
     }
-  ],
-  "instead": ["legend-only-if-needed"]
+  ]
 }

@@ -1,3 +1,4 @@
+import { slideFills } from "../../../families/zones/index.js"
 import { BlockPropertyError, choice, counts, items, text } from "../../../tree/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -86,6 +87,7 @@ export const deploymentView = defineBlock({
     `Name the system in \`system\` and the one environment in \`environment\`. List the deployment nodes in \`hosts\`, outermost first, each inside its parent through \`within\`, such as a region, then a network, then servers. Name each node by its type, such as AWS region eu-west-1 or Linux servers, and give every node that runs instances its count of hosts in \`count\`; leave count empty on grouping nodes. Name each instance after the container it runs, with type Container and its technology, what it does in \`does\`, its node in \`host\` and how many run on each host in \`each\`. Keep node names short: the count is added as ×2. Link instances on neighbouring nodes with what the link does in \`says\` and the protocol in \`over\`. A slide takes up to ${String(slide.columns)} nodes that run instances and ${String(slide.instances)} instances. Size auto moves a larger deployment to the poster: up to ${String(poster.instances)} instances and ${String(poster.hosts)} nodes.`,
   ].join("\n\n"),
   layout: "graph",
+  fill: (props, kit) => (formOf(props) === "poster" ? [] : slideFills(kit)),
   formOf,
   minimum: { w: "{sizing.deploymentView.minimum.w}", h: "{sizing.deploymentView.minimum.h}" },
   props: {
@@ -131,6 +133,7 @@ export const deploymentView = defineBlock({
         (page) =>
           zoneLayout(
             {
+              anatomy: true,
               parts: drawn.parts,
               zones: drawn.zones,
               links: drawn.links,
@@ -146,6 +149,7 @@ export const deploymentView = defineBlock({
       )
     const { child } = zoneLayout(
       {
+        anatomy: true,
         parts: drawn.parts,
         zones: drawn.zones,
         links: drawn.links,
@@ -160,7 +164,6 @@ export const deploymentView = defineBlock({
     return bodyFrame("Deployment view", [
       ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),
       kit.part("label", { name: "Environment", text: named, size: "caption" }, { sizing: { w: "fill", h: "hug" } }),
-      deploymentKey(kit).child,
       child,
     ])
   },

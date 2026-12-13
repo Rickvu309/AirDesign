@@ -136,6 +136,7 @@ export function hybridPoster({ title, elements, zones, links, path }: Input, kit
     (room) =>
       zoneLayout(
         {
+          anatomy: true,
           parts: ordered,
           zones,
           links: drawn,

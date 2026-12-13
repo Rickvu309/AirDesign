@@ -1,13 +1,11 @@
+import { slideFills } from "../../../families/zones/index.js"
 import { BlockPropertyError, choice, counts, items, names, text, quote } from "../../../tree/index.js"
-import type { Child } from "../../../tree/index.js"
-import type { Kit } from "../../../parts/index.js"
-import type { LegendEntry } from "../../../parts/index.js"
-import { linkKey } from "../../../families/labels/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { posterFills } from "../../../families/zones/index.js"
 import { failoverPoster } from "./failover-poster.js"
-import { zoneLayout, type ZonePart } from "../../../families/zones/index.js"
+import { failoverSlide } from "./failover-slide.js"
+import type { ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 
 const limits = counts({ zones: 2, layers: 3, parts: 6, links: 8, path: 3 })
@@ -116,15 +114,6 @@ function formOf(input: Counts) {
   return input.size === "auto" && !fitsSlide(input) ? "poster" : undefined
 }
 
-function keyOf(kit: Kit): Child {
-  const entries: LegendEntry[] = [
-    { part: "arrow", words: linkKey("Link: when", "protocol") },
-    { part: "swatch", props: { mark: "path" }, words: "Surviving route" },
-    { part: "swatch", props: { mark: "group" }, words: "Region, zone or group" },
-  ]
-  return kit.part("legend", { name: "Key", entries, sampleSize: "diagram" }, { sizing: { w: "hug", h: "hug" } })
-}
-
 export const highAvailability = defineBlock({
   name: "high-availability",
   evidence: ["Components and the calls between them"],
@@ -137,7 +126,7 @@ export const highAvailability = defineBlock({
   ].join("\n\n"),
   layout: "graph",
   formOf,
-  fill: (props, kit) => (formOf(props) === "poster" ? posterFills(kit) : []),
+  fill: (props, kit) => (formOf(props) === "poster" ? posterFills(kit) : slideFills(kit)),
   minimum: (props) =>
     formOf(props) === "poster"
       ? { w: "{sizing.zonePoster.w}", h: "{sizing.zonePoster.h}" }
@@ -206,56 +195,33 @@ export const highAvailability = defineBlock({
         kit,
       )
     }
-    const inset = kit.number("{part.boundary.zone.inset}")
-    const inner: Kit = {
-      ...kit,
-      number: (reference) =>
-        reference === "{layout.region.body.w}" ? kit.number(reference) - 2 * inset : kit.number(reference),
-    }
-    const parts = elements.map((part) => (zoneOf(part) === "" ? part : { ...part, zone: drawn(zoneOf(part)) }))
-    const group = elements.find((part) => zoneOf(part) !== "")!.layer.trim()
-    const { child } = zoneLayout(
-      {
-        parts,
-        zones: [...zones.map((zone) => ({ name: drawn(zone), icon: "" })), { name: group, icon: "" }],
-        links,
-        path,
-        limits: { most: limits.layers, across: limits.zones },
-        growth: kit.number("{sizing.highAvailability.growth}"),
-        neighboursOnly: true,
-        routing: "lanes",
-        refuse,
-      },
-      inner,
-    )
+    const width = kit.number("{layout.region.body.w}")
+    const titled = title.trim() !== ""
+    const gap = kit.number("{gap.group}")
+    const above = titled ? Math.ceil(kit.labelSize(`**${title.trim()}**`, "body", width).h) + gap : 0
     return {
       type: "frame",
       name: "High availability",
       props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.body.w}",
-          h: "{layout.region.body.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+        box: { x: 0, y: 0, w: width, h: "{layout.region.body.h}", rotation: 0, flipH: false, flipV: false },
         sizing: { w: "fixed", h: "fixed" },
-        layout: { mode: "column", gap: kit.space("{gap.group}"), padding: flat, align: "center-center" },
+        layout: { mode: "column", gap, padding: flat, align: "top-left" },
       },
       children: [
-        ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),
-        kit.part(
-          "boundary",
+        ...(titled ? [kit.part("header", { name: "Title", text: title, size: "small" })] : []),
+        failoverSlide(
           {
-            name: `${region.trim()}: normally ${zones.length === 2 ? "both" : "all"} zones serve traffic`,
-            outline: "zone",
-            icon: "",
+            parts: elements,
+            zones,
+            lost: failed,
+            links,
+            path,
+            region: region.trim(),
+            width,
+            height: kit.number("{layout.region.body.h}") - above,
           },
-          { sizing: { w: "hug", h: "hug" }, children: [child] },
+          kit,
         ),
-        keyOf(kit),
       ],
     }
   },
