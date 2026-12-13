@@ -5,7 +5,12 @@ import { textLayer } from "../../parts/index.js"
 
 type Rect = Pick<Box, "x" | "y" | "w" | "h">
 
-export type ServiceWords = { readonly name: string; readonly role: string; readonly technology: string }
+export type ServiceWords = {
+  readonly name: string
+  readonly role: string
+  readonly technology: string
+  readonly short?: boolean
+}
 export type ServiceLook = "path" | "plain"
 
 const ink = counts({ ring: 0.46, field: 1 })
@@ -26,7 +31,7 @@ export function serviceSizes(kit: Kit) {
 }
 
 export function serviceText(words: ServiceWords, kit: Kit, width?: number) {
-  const name = kit.labelSize(`**${words.name.trim()}**`, "body", width)
+  const name = kit.labelSize(`**${words.name.trim()}**`, words.short === true ? "body2" : "body", width)
   const detail = detailOf(words)
   const rest = detail === "" ? { w: 0, h: 0 } : kit.labelSize(detail, "caption", width)
   const { lines } = serviceSizes(kit)
@@ -78,13 +83,13 @@ export function serviceTile(name: string, icon: string, look: ServiceLook, kit: 
   })
 }
 
-export function serviceWords(name: string, words: ServiceWords, align: "left" | "center" = "left"): Child[] {
+export function serviceWords(name: string, words: ServiceWords, align: "left" | "center" | "right" = "left"): Child[] {
   const detail = detailOf(words)
   const technology = words.technology.trim()
   const named = textLayer(
     { name: `${name} name`, text: `**${words.name.trim()}**`, emphasis: "default", align },
     {
-      style: "body",
+      style: words.short === true ? "body2" : "body",
     },
   )
   if (detail === "") return [drawBlock(named)]
@@ -107,6 +112,7 @@ export function serviceMark(
     look,
     rect,
     ground = false,
+    flip = false,
   }: {
     readonly name: string
     readonly words: ServiceWords
@@ -114,6 +120,7 @@ export function serviceMark(
     readonly look: ServiceLook
     readonly rect: Rect
     readonly ground?: boolean
+    readonly flip?: boolean
   },
   kit: Kit,
 ): Child {
@@ -128,16 +135,22 @@ export function serviceMark(
       layout: { mode: "row", gap, padding: { t: 0, r: inset, b: 0, l: inset }, align: "center-left" },
     },
     children: [
-      ...(serviceSizes(kit).tile > 0 ? [serviceTile(name, icon, look, kit)] : []),
+      ...(serviceSizes(kit).tile > 0 && !flip ? [serviceTile(name, icon, look, kit)] : []),
       {
         type: "frame",
         name: `${name} text`,
         props: {
           sizing: { w: "fill", h: "hug" },
-          layout: { mode: "column", gap: lines, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
+          layout: {
+            mode: "column",
+            gap: lines,
+            padding: { t: 0, r: 0, b: 0, l: 0 },
+            align: flip ? "top-right" : "top-left",
+          },
         },
-        children: serviceWords(name, words),
+        children: serviceWords(name, words, flip ? "right" : "left"),
       },
+      ...(serviceSizes(kit).tile > 0 && flip ? [serviceTile(name, icon, look, kit)] : []),
     ],
   }
   return ground

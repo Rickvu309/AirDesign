@@ -134,6 +134,7 @@ function drawing(input: Input, form: RowsForm, kit: Kit, fill = 0, tall = 0) {
       fillHeight:
         tall > 0
           ? tall -
+            3 * kit.number("{gap.related}") -
             kit.labelSize(`**${input.estate.trim()}: ${input.finding.trim()}**`, "body", fill).h -
             kit.number("{gap.related}")
           : undefined,
