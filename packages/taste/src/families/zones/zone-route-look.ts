@@ -59,5 +59,6 @@ export function litLines(
     links.filter(({ from, to }) => offline.includes(from.trim()) || offline.includes(to.trim())).map(named),
   )
   const lit = new Set(path.slice(1).map((to, at) => named({ from: path[at]!, to })))
-  return lines.map((line) => routeLook(line, lit.has(line.name), downed.has(line.name)))
+  const lineOf = (name: string) => name.replace(/ label$/, "")
+  return lines.map((line) => routeLook(line, lit.has(lineOf(line.name)), downed.has(lineOf(line.name))))
 }
