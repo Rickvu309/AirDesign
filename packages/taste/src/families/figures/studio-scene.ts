@@ -11,6 +11,7 @@ import { grainOf, type Grain } from "./studio-grain.js"
 import { patternSpec, patternOf, patternFinish, type Pattern } from "./studio-patterns.js"
 import { faceId } from "./studio-anchors.js"
 import { readShadows, type Shadows } from "./studio-shadows.js"
+import { partMovers, rotation } from "./studio-pose.js"
 
 const model = counts({ minScale: 0.0001, maxScale: 1000, faceStride: 19, initialFaces: 1024, turn: 360 })
 
@@ -150,21 +151,6 @@ export type Studio = {
   shadows: Shadows
 }
 
-function rotation([rx, ry, rz]: Point) {
-  const sx = Math.sin(angle * rx),
-    cx = Math.cos(angle * rx),
-    sy = Math.sin(angle * ry),
-    cy = Math.cos(angle * ry),
-    sz = Math.sin(angle * rz),
-    cz = Math.cos(angle * rz)
-  return (x: number, y: number, z: number): Point => {
-    const v = y * cx - z * sx,
-      w = y * sx + z * cx,
-      u = x * cy + w * sy
-    return [u * cz - v * sz, u * sz + v * cz, w * cy - x * sy]
-  }
-}
-
 export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
   const key = JSON.stringify(raw)
   const bytes = bytesOf(key)
@@ -174,7 +160,8 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
       `this studio scene takes ${String(bytes)} bytes and holds up to 65,536. Use repeat for matching parts`,
     )
   const camera = readCamera(raw.camera),
-    { apart } = readPose(raw.pose),
+    pose = readPose(raw.pose),
+    { apart } = pose,
     groups = readGroups(raw.groups)
   const studio = record(raw.studio, "studio", ["materials", "light", "exposure", "ground", "shadows"])
   const materials = surfaces(studio.materials)
@@ -199,6 +186,7 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
   if (new Set(all).size !== all.length) return fail("parts", "give each part and group a distinct name")
   const highlight = readHighlight(raw.highlight, all)
   const pins = readPins(raw.pins, names)
+  const moverOf = partMovers(pose.parts, parts, names, groups, apart)
   const lit = (on: string) =>
     highlight !== undefined && (on === highlight || parts[names.indexOf(on)]?.group === highlight)
   let buffer = new Float64Array(stride * model.initialFaces),
@@ -236,8 +224,9 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
     const [dx, dy, dz] = repeat?.step === undefined ? origin : place(repeat.step, "repeat step")
     if (count > 1 && !turn && !dx && !dy && !dz)
       return fail("parts", "repeat needs turn or step to separate the copies")
+    const moved = moverOf(id)
     const copies = Array.from({ length: count }, (_, i) => {
-      const rot = rotation([rx, ry, rz + i * turn]),
+      const rot = moved.turn(rotation([rx, ry, rz + i * turn])),
         a = i * turn * angle
       const tx = ox + (x - ox) * Math.cos(a) - (y - oy) * Math.sin(a) + i * dx + offset[0] * apart
       const ty = oy + (x - ox) * Math.sin(a) + (y - oy) * Math.cos(a) + i * dy + offset[1] * apart
@@ -246,7 +235,7 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
       const [a0, a1, a2] = screen(rot(1, 0, 0)),
         [b0, b1, b2] = screen(rot(0, 1, 0)),
         [c0, c1, c2] = screen(rot(0, 0, 1))
-      const [mx, my, mz] = screen([tx, ty, tz])
+      const [mx, my, mz] = screen(moved.place([tx, ty, tz]))
       const { grain, pattern } = paints[id]!
       if (grain?.strength || pattern) {
         const center: Point = [mx, my, mz]

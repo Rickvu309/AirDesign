@@ -44,7 +44,12 @@ export type Sketch = {
   readonly camera: { readonly azimuth: number; readonly elevation: number }
   readonly apart: number
 }
-type Frame = { readonly w: number; readonly h: number; readonly rough?: boolean }
+type Frame = {
+  readonly w: number
+  readonly h: number
+  readonly rough?: boolean
+  readonly between?: { readonly from: unknown; readonly t: number }
+}
 
 type VariantPreset = {
   readonly variant: string
@@ -162,7 +167,14 @@ export function defineBlock<const S extends Schema, const F extends string = "de
       ? {}
       : {
           sketchOf: (raw: unknown, kit: Kit, theme: Theme, frame: Frame) =>
-            definition.sketch!(read(raw), kit, theme, frame),
+            definition.sketch!(
+              read(raw),
+              kit,
+              theme,
+              frame.between === undefined
+                ? frame
+                : { ...frame, between: { ...frame.between, from: read(frame.between.from) } },
+            ),
         }),
     propsOf: read,
     fillsOf(raw: unknown, kit: Kit): readonly Kit[] {
