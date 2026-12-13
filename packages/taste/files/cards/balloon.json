@@ -1,0 +1,128 @@
+{
+  "name": "balloon",
+  "kind": "block",
+  "layout": "plot",
+  "job": "Use a balloon to letter one line of manga or comic dialogue as live text inside an ink outline whose tail points at the speaker. Use conversation for an exchange shown as a list, and customer-quote for a quotation on a business slide.",
+  "references": [
+    {
+      "title": "Blambot, Comic Book Grammar and Tradition",
+      "url": "https://blambot.com/pages/comic-book-grammar-tradition",
+      "what was measured": "Read in summary, 2026-12-13: a tail points to the speaker's mouth and ends at roughly 50 to 60% of the distance; a thought tail is at least three circles of decreasing size; whispers take a dashed stroke; shouts take a burst with a heavier stroke; radio speech takes a uniformly spiky balloon with a lightning bolt tail; avoid hyphenating."
+    },
+    {
+      "title": "Wikipedia, Speech balloon",
+      "url": "https://en.wikipedia.org/wiki/Speech_balloon",
+      "what was measured": "Read in summary, 2026-12-13: speech, whisper, thought and scream are the four common balloons; captions are rectangular, near the panel edge and used for narration; stacked balloons of one character read from the top down; a balloon with no tail marks a distant or unseen speaker."
+    },
+    {
+      "title": "AirDesign manga study, Tide page",
+      "what was measured": "Looked at the lettered page at 1,280 px wide, 2026-12-13: two caption boxes and one speech balloon, set in a bold condensed face with centred lines, the balloon's tail ending short of the speaker's face."
+    }
+  ],
+  "rules": [
+    {
+      "id": "balloon-tail-to-speaker",
+      "rule": "Does every tail leave the outline cleanly and taper to one point outside it, aimed away from the balloon toward where a speaker would be?",
+      "source": {
+        "id": "BLAMBOT-BALLOONS",
+        "section": "Balloon Tails: 'point to a character's mouth', 'terminate at roughly 50-60% of the distance'."
+      },
+      "basis": "references",
+      "when": "the balloon has a tail"
+    },
+    {
+      "id": "balloon-thought-bubbles",
+      "rule": "Does a thought balloon trail at least three circles that shrink toward the thinker's head?",
+      "source": {
+        "id": "BLAMBOT-BALLOONS",
+        "section": "Thought Balloons: 'at least three little circles of decreasing size'."
+      },
+      "basis": "references",
+      "when": "the balloon is a thought cloud"
+    },
+    {
+      "id": "balloon-whisper-dashed",
+      "rule": "Is a whispered line drawn with a dashed outline?",
+      "source": {
+        "id": "BLAMBOT-BALLOONS",
+        "section": "Whispering: 'a balloon with a dashed stroke'."
+      },
+      "basis": "references",
+      "when": "the line is a whisper"
+    },
+    {
+      "id": "balloon-shout-burst",
+      "rule": "Is a shout a spiky burst with a heavier outline than speech?",
+      "source": {
+        "id": "BLAMBOT-BALLOONS",
+        "section": "Burst Balloons: more chaotic than radio balloons, may have a heavier stroke."
+      },
+      "basis": "references",
+      "when": "the balloon is a shout"
+    },
+    {
+      "id": "balloon-radio-spiky",
+      "rule": "Is radio or phone speech a uniformly spiky outline with a zigzag tail to its source?",
+      "source": {
+        "id": "BLAMBOT-BALLOONS",
+        "section": "Radio Balloons: 'a uniformly spiky balloon with a lightning bolt tail to the source'."
+      },
+      "basis": "references",
+      "when": "the voice comes over a radio or phone"
+    },
+    {
+      "id": "balloon-caption-box",
+      "rule": "Is narration a rectangular box with no tail?",
+      "source": {
+        "id": "WSPEECHBALLOON",
+        "section": "Captions: 'generally rectangular and positioned near the edge of the panel'."
+      },
+      "basis": "references",
+      "when": "the box is narration"
+    },
+    {
+      "id": "balloon-stacked-beats",
+      "rule": "When one speaker has two beats, does the first sit above the second so they read top down?",
+      "source": {
+        "id": "WSPEECHBALLOON",
+        "section": "Order: stacked bubbles 'are read from the top down'."
+      },
+      "basis": "references",
+      "when": "one speaker has two joined balloons"
+    },
+    {
+      "id": "balloon-no-hyphens",
+      "rule": "Do lines break between words, never inside a word with a hyphen?",
+      "source": {
+        "id": "BLAMBOT-BALLOONS",
+        "section": "Hyphenating: avoid it if possible."
+      },
+      "basis": "references"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box",
+      "expected": "A two-word line at 28 px needs about 150 x 90 px; a smaller box refuses and says how many characters fit."
+    },
+    {
+      "case": "Longest line",
+      "expected": "Up to nine lines; past that, split the words into two balloons or use then for a second beat."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Vertical Japanese lettering and sound effects are not balloons; set sound effects on their own."
+    }
+  ],
+  "measures": [
+    {
+      "id": "balloon-lettered",
+      "what": "Lettered balloons",
+      "how": "Count the balloon outlines that carry text.",
+      "min": 1,
+      "max": 2,
+      "unit": "balloons",
+      "basis": "The block letters one line, or two beats with then."
+    }
+  ]
+}

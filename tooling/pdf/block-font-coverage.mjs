@@ -34,6 +34,8 @@ for (const file of styleFiles) {
   }
 }
 families.add("Noto Sans Symbols 2")
+const lettering = new URL("../../packages/taste/files/fonts/lettering-widths.json", import.meta.url)
+families.add(JSON.parse(await readFile(lettering, "utf8")).face)
 const codePoints = []
 const indexByFile = new Map()
 const indexByRanges = new Map()

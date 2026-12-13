@@ -3,6 +3,7 @@ import { homedir } from "node:os"
 import { dirname, join } from "node:path"
 
 export const shelvedFamilies = [
+  "Barlow Condensed",
   "Inter",
   "IBM Plex Sans",
   "Lato",
@@ -19,6 +20,7 @@ export const shelvedFamilies = [
 ]
 
 export const paintedFamilies = [
+  "Barlow Condensed",
   "IBM Plex Sans",
   "Inter",
   "Source Sans 3",

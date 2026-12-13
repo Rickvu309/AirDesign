@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { rebuildOf, roomOfLayer } from "@airdesign/taste"
 
 import { keptNames } from "./agent-read.js"
+import { blockHolding } from "./block-holding.js"
 import { refused } from "./answer.js"
 import { expanded } from "./block-edit.js"
 import { deckRedraw, drawnFromDeck } from "./deck-redraw.js"
@@ -11,15 +12,6 @@ const fieldsOf: Readonly<Record<string, string>> = Object.fromEntries(
   Object.entries(keptNames).map(([field, name]) => [name, field]),
 )
 const names = Object.keys(fieldsOf)
-
-function blockHolding(view: doom.Doom, node: doom.Node): doom.Node | undefined {
-  for (let at: doom.Node | undefined = node; at !== undefined;) {
-    if (doom.propOf(at, "origin") !== undefined) return at
-    const up: doom.NodeId | undefined = doom.parentOf(at)?.id
-    at = up === undefined ? undefined : view.nodes.get(up)
-  }
-  return undefined
-}
 
 export async function release(at: OperationContext, target: unknown, asked: unknown): Promise<string> {
   const node = at.node(target, "target")

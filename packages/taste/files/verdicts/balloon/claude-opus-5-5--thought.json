@@ -1,0 +1,50 @@
+{
+  "block": "balloon",
+  "variant": "thought",
+  "definition": "sha256:8d048f63a1900f345c9b244e0066615639cf0925b7565a52f6329fd5e4e3c4a0",
+  "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-13",
+  "images": {
+    "house": "sha256:0b5bf319ca2468b70b14fbdd54e2c82c844b19cc668b7119830907e06a047212"
+  },
+  "answers": {
+    "house": {
+      "balloon-tail-to-speaker": {
+        "answer": "n/a",
+        "evidence": "No tail: the scalloped cloud has no wedge tail; it trails three separate small circles from its lower right instead."
+      },
+      "balloon-thought-bubbles": {
+        "answer": "yes",
+        "evidence": "Three detached circles trail from the cloud's lower right, shrinking from about 24 px to 16 px to 11 px across as they step down and right toward the thinker."
+      },
+      "balloon-whisper-dashed": {
+        "answer": "n/a",
+        "evidence": "No whisper: the scalloped cloud and its three circles all have solid, unbroken thin outlines."
+      },
+      "balloon-shout-burst": {
+        "answer": "n/a",
+        "evidence": "No shout: the outline is a soft cloud of round lobes with a thin stroke, and the line ends in a question mark."
+      },
+      "balloon-radio-spiky": {
+        "answer": "n/a",
+        "evidence": "No radio or phone voice: the line is an inner thought, drawn as eight rounded cloud lobes with three small circles trailing down and right."
+      },
+      "balloon-caption-box": {
+        "answer": "n/a",
+        "evidence": "No narration box: the shape is an eight lobed thought cloud, not a rectangle."
+      },
+      "balloon-stacked-beats": {
+        "answer": "n/a",
+        "evidence": "No two joined balloons: one cloud holds the whole thought on two lines."
+      },
+      "balloon-no-hyphens": {
+        "answer": "yes",
+        "evidence": "'Liệu cô ấy có' breaks to 'nhớ mình không?' at the space after 'có', with no hyphen."
+      }
+    }
+  }
+}

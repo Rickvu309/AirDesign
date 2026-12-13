@@ -1,0 +1,157 @@
+import { widthOf } from "./face.js"
+import { type Look, letteringFacts as f } from "./facts.js"
+
+export const balloonStyles = ["speech", "thought", "shout", "whisper", "radio", "narration"] as const
+export type BalloonStyle = (typeof balloonStyles)[number]
+
+export type Lines = {
+  readonly lines: readonly string[]
+  readonly widths: readonly number[]
+  readonly size: number
+  readonly leading: number
+  readonly upper: boolean
+}
+export type Fitted = Lines & { readonly rx: number; readonly ry: number }
+type Room = { readonly w: number; readonly h: number }
+type Broken = { readonly lines: readonly string[]; readonly widths: readonly number[] }
+
+const isUpper = (style: BalloonStyle) => style === "shout"
+export const isBox = (style: BalloonStyle) => style === "narration"
+
+export const reachOf = (style: BalloonStyle, look: Look) =>
+  style === "shout" ? look.shoutReach : style === "thought" ? look.cloudReach : style === "radio" ? look.radioReach : 1
+
+const wordsOf = (text: string) =>
+  text
+    .trim()
+    .split(/\n/)
+    .map((para) => para.split(/\s+/).filter((word) => word !== ""))
+    .filter((para) => para.length > 0)
+
+function leastWidest(widths: readonly number[], space: number, count: number): readonly number[] {
+  const n = widths.length
+  const sums = widths.reduce<number[]>((all, width) => [...all, all.at(-1)! + width + space], [0])
+  const span = (from: number, to: number) => sums[to]! - sums[from]! - space
+  const best: number[][] = Array.from({ length: count + 1 }, () => Array<number>(n + 1).fill(Infinity))
+  const cut: number[][] = Array.from({ length: count + 1 }, () => Array<number>(n + 1).fill(0))
+  best[0]![0] = 0
+  for (let lines = 1; lines <= count; lines++)
+    for (let end = lines; end <= n; end++)
+      for (let start = lines - 1; start < end; start++) {
+        const widest = Math.max(best[lines - 1]![start]!, span(start, end))
+        if (widest < best[lines]![end]!) {
+          best[lines]![end] = widest
+          cut[lines]![end] = start
+        }
+      }
+  const ends: number[] = []
+  for (let lines = count, end = n; lines > 0; lines--) {
+    ends.unshift(end)
+    end = cut[lines]![end]!
+  }
+  return ends
+}
+
+function breaksOf(text: string, size: number, upper: boolean): readonly Broken[] {
+  const paras = wordsOf(text)
+  const space = widthOf(" ", size, upper)
+  const options = paras.map((words) => {
+    const widths = words.map((word) => widthOf(word, size, upper))
+    return Array.from({ length: Math.min(words.length, f.mostLines) }, (_, at) => {
+      const ends = leastWidest(widths, space, at + 1)
+      const lines = ends.map((end, line) => words.slice(line === 0 ? 0 : ends[line - 1], end).join(" "))
+      const measured = lines.map((line) => widthOf(line, size, upper))
+      return { lines, widths: measured, widest: Math.max(...measured) }
+    })
+  })
+  const targets = [...new Set(options.flatMap((each) => each.map(({ widest }) => widest)))]
+  return targets.map((target) => {
+    const picked = options.map((each) => each.find(({ widest }) => widest <= target) ?? each.at(-1)!)
+    return { lines: picked.flatMap(({ lines }) => lines), widths: picked.flatMap(({ widths }) => widths) }
+  })
+}
+
+const lonely = ({ lines }: Broken) => lines.length > 1 && !lines.at(-1)!.includes(" ") && lines.at(-2)!.includes(" ")
+
+const runOns = ({ lines }: Broken) =>
+  lines.reduce(
+    (count, line) =>
+      count +
+      line
+        .split(" ")
+        .slice(0, -1)
+        .filter((word) => /[.?!…]$/u.test(word)).length,
+    0,
+  )
+
+function ellipseOf({ widths }: Broken, size: number, look: Look, squash: number) {
+  const leading = size * look.leading
+  const half = (widths.length * leading) / 2
+  const [padX, padY] = [size * look.padX, size * look.padY]
+  let rx = 0
+  widths.forEach((width, at) => {
+    const x = width / 2 + padX
+    const top = Math.abs(-half + at * leading - (at === 0 ? padY : 0))
+    const bottom = Math.abs(-half + (at + 1) * leading + (at === widths.length - 1 ? padY : 0))
+    rx = Math.max(rx, Math.hypot(x, Math.max(top, bottom) / squash))
+  })
+  return { rx, ry: rx * squash }
+}
+
+const boxOf = ({ widths }: Broken, size: number, look: Look) => ({
+  rx: Math.max(...widths) / 2 + size * look.boxPadX,
+  ry: (widths.length * size * look.leading) / 2 + size * look.boxPadY,
+})
+
+const squashesOf = (look: Look) =>
+  Array.from(
+    { length: look.squashSteps },
+    (_, at) => look.squashLeast + ((look.squashMost - look.squashLeast) * at) / (look.squashSteps - 1),
+  )
+
+const scoreOf = (style: BalloonStyle, broken: Broken, { rx, ry }: { rx: number; ry: number }, look: Look) => {
+  const aspect = Math.log(rx / ry / (isBox(style) ? look.boxAspect : look.aspect))
+  return (
+    rx *
+    ry *
+    (1 + look.aspectWeight * aspect * aspect) *
+    (lonely(broken) ? look.lonelyCost : 1) *
+    look.runOnCost ** runOns(broken)
+  )
+}
+
+export function fitLines(text: string, size: number, style: BalloonStyle, room: Room, look: Look): Fitted | undefined {
+  const upper = isUpper(style)
+  const reach = reachOf(style, look)
+  const edge = size * look.edge
+  const sentences = text.replace(/([.?!…])\s+/gu, "$1\n")
+  const options =
+    sentences === text
+      ? breaksOf(text, size, upper)
+      : [...breaksOf(text, size, upper), ...breaksOf(sentences, size, upper)]
+  let found: { fitted: Fitted; score: number } | undefined
+  for (const broken of options) {
+    const shapes = isBox(style)
+      ? [boxOf(broken, size, look)]
+      : squashesOf(look).map((squash) => ellipseOf(broken, size, look, squash))
+    for (const shape of shapes) {
+      if (2 * (shape.rx * reach + edge) > room.w || 2 * (shape.ry * reach + edge) > room.h) continue
+      const score = scoreOf(style, broken, shape, look)
+      if (found === undefined || score < found.score)
+        found = { fitted: { ...broken, ...shape, size, leading: size * look.leading, upper }, score }
+    }
+  }
+  return found?.fitted
+}
+
+export function charactersThatFit(text: string, size: number, style: BalloonStyle, room: Room, look: Look): number {
+  const words = text.trim().split(/\s+/)
+  const fits = (count: number) => fitLines(words.slice(0, count).join(" "), size, style, room, look) !== undefined
+  let [low, high] = [0, words.length]
+  while (low < high) {
+    const middle = Math.ceil((low + high) / 2)
+    if (fits(middle)) low = middle
+    else high = middle - 1
+  }
+  return [...words.slice(0, low).join(" ")].length
+}

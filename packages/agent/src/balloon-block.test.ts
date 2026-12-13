@@ -1,0 +1,77 @@
+import * as doom from "@airdesign/doom"
+import { fitMeasure, style } from "@airdesign/taste"
+import { describe, expect, it } from "vitest"
+
+import { callTool, type Session } from "./index.js"
+import { memoryDecks } from "./testing/memory-decks.js"
+
+function agent() {
+  const host = memoryDecks(
+    () => doom.doomFromTree({ theme: style("consulting")!.theme, slides: [{ children: [] }] }).doom,
+  )
+  let calls = 0
+  const session: Session = { agent: "letterer", mint: () => `letterer-${String(++calls)}` }
+  const call = (tool: string, args: Record<string, unknown>) => {
+    session.once = `call-${String(++calls)}`
+    return callTool(tool, args, session, host)
+  }
+  return {
+    execute: (script: string, deck?: unknown) =>
+      call("airdesign_execute", { script, ...(deck === undefined ? {} : { deck }) }),
+    undo: (deck: unknown, runId: unknown) => call("airdesign_undo_run", { deck, runId }),
+    saved: () => [...host.decks.values()][0]!,
+  }
+}
+
+const words = (fold: doom.Doom, id: doom.NodeId) =>
+  doom.descendantsOf(fold, id).flatMap((node) => {
+    const text = doom.propOf(node, "text")
+    return text === undefined || text.chars === "" ? [] : [text.chars.replaceAll("\n", " ")]
+  })
+
+const outline = (fold: doom.Doom, id: doom.NodeId) => {
+  const slide = doom.slidesOf(fold)[0]!.id
+  const find = (nodes: readonly doom.Resolved[]): doom.Resolved | undefined =>
+    nodes.map((node) => (node.id === id ? node : find(node.children))).find((node) => node !== undefined)
+  return find(doom.resolveSlide(fold, slide, fitMeasure))!.children.find(({ text }) => text !== undefined)!
+}
+
+const panel = `const page = get().slides[0]
+const panel = insert({ kind: "frame", name: "Panel", parent: page, box: { x: 120, y: 120, w: 900, h: 640 }, clip: true })
+const said = insert({ kind: "block", block: "balloon", parent: panel, box: { x: 40, y: 30, w: 380, h: 300 }, text: "Anh đến muộn rồi.", tail: [300, 250] })
+insert({ kind: "block", block: "balloon", parent: panel, box: { x: 440, y: 30, w: 440, h: 300 }, text: "Đứng lại!", style: "shout", tail: [20, 250] })
+insert({ kind: "block", block: "balloon", parent: panel, box: { x: 40, y: 420, w: 380, h: 180 }, text: "Mỗi năm, vào đêm này…", style: "narration" })
+said`
+
+describe("an agent letters a panel with balloons", () => {
+  it("still hears about a lettering face it sets on its own text", async () => {
+    const by = agent()
+    const { deck } = (await by.execute('createDeck({ style: "consulting" })')).fields
+    const set = await by.execute(
+      'insert({ kind: "text", parent: get().slides[0], text: "Hả?", font: "Barlow Condensed" })',
+      deck,
+    )
+    expect(JSON.stringify(set.fields)).toContain("off-font")
+  })
+
+  it("relettering refits the balloon, and undo brings back the first words", async () => {
+    const by = agent()
+    const { deck } = (await by.execute('createDeck({ style: "consulting" })')).fields
+    const lettered = await by.execute(panel, deck)
+    expect(lettered.fields, JSON.stringify(lettered.fields)).toMatchObject({ ok: true })
+    expect(JSON.stringify(lettered.fields)).not.toContain("off-font")
+    const id = lettered.fields.result as doom.NodeId
+    expect(words(by.saved(), id)).toEqual(["Anh đến muộn rồi."])
+    const before = outline(by.saved(), id).box
+    const relettered = await by.execute(
+      `update({ target: "${id}", props: { text: "Em đợi lâu chưa? Anh xin lỗi, tàu đến trễ." } })`,
+      deck,
+    )
+    expect(relettered.fields).toMatchObject({ ok: true })
+    expect(words(by.saved(), id)).toEqual(["Em đợi lâu chưa? Anh xin lỗi, tàu đến trễ."])
+    expect(outline(by.saved(), id).box.w * outline(by.saved(), id).box.h).toBeGreaterThan(before.w * before.h)
+    expect((await by.undo(deck, relettered.fields.runId)).fields).toMatchObject({ ok: true })
+    expect(words(by.saved(), id)).toEqual(["Anh đến muộn rồi."])
+    expect(outline(by.saved(), id).box).toEqual(before)
+  })
+})

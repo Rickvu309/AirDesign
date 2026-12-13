@@ -1,5 +1,6 @@
 import { annotatedPicture } from "../../../blocks/show/annotated-picture/testing/measure.js"
 import { apiExample } from "../../../blocks/show/api-example/testing/measure.js"
+import { balloon } from "../../../blocks/show/balloon/testing/measure.js"
 import { cardGrid } from "../../../blocks/show/card-grid/testing/measure.js"
 import { caseCard } from "../../../blocks/show/case-card/testing/measure.js"
 import { codeBlock } from "../../../blocks/show/code-block/testing/measure.js"
@@ -31,6 +32,7 @@ import { video } from "../../../blocks/show/video/testing/measure.js"
 export const show = {
   "annotated-picture": annotatedPicture,
   "api-example": apiExample,
+  balloon,
   "card-grid": cardGrid,
   "case-card": caseCard,
   "code-block": codeBlock,

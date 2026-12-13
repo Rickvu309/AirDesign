@@ -1,0 +1,50 @@
+{
+  "block": "balloon",
+  "variant": "radio",
+  "definition": "sha256:5e4fc4137b7a17fdf592fd725a0fabd547ca0aa8b7d3294fedd625e94944df44",
+  "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-13",
+  "images": {
+    "house": "sha256:3c4825f3073d917d7cc97a7b0da72bf2a460f4ae01a228dc56cfbb1bb3c10a3f"
+  },
+  "answers": {
+    "house": {
+      "balloon-tail-to-speaker": {
+        "answer": "yes",
+        "evidence": "At 6x zoom the stepped tail leaves the top right of the jagged outline where its two edges meet it cleanly, and closes into one narrow point at about x 347, y 532, up and right."
+      },
+      "balloon-thought-bubbles": {
+        "answer": "n/a",
+        "evidence": "No thought cloud: a jagged radio outline with a lightning tail, with no trailing circles."
+      },
+      "balloon-whisper-dashed": {
+        "answer": "n/a",
+        "evidence": "No whisper: the call 'Alo? Nghe rõ không?' has a solid continuous outline, not dashes."
+      },
+      "balloon-shout-burst": {
+        "answer": "n/a",
+        "evidence": "No shout: the jagged edge is shallow and drawn with a thin stroke, signalling a phone voice rather than a heavy burst."
+      },
+      "balloon-radio-spiky": {
+        "answer": "yes",
+        "evidence": "The whole outline is made of small, even, shallow zigzag teeth all round, and the tail runs to its source as a stepped lightning bolt with three sharp turns."
+      },
+      "balloon-caption-box": {
+        "answer": "n/a",
+        "evidence": "No narration box: an irregular jagged balloon with a lightning tail, not a rectangle."
+      },
+      "balloon-stacked-beats": {
+        "answer": "n/a",
+        "evidence": "No two joined balloons: one jagged balloon carries both phone lines."
+      },
+      "balloon-no-hyphens": {
+        "answer": "yes",
+        "evidence": "'Alo? Nghe' breaks to 'rõ không?' at the space after 'Nghe', with no hyphen."
+      }
+    }
+  }
+}

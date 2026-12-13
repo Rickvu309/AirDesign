@@ -215,6 +215,7 @@ export const blockLoaders = {
   show: {
     "annotated-picture": () => import("../blocks/show/annotated-picture/block.js"),
     "api-example": () => import("../blocks/show/api-example/block.js"),
+    balloon: () => import("../blocks/show/balloon/block.js"),
     "card-grid": () => import("../blocks/show/card-grid/block.js"),
     "case-card": () => import("../blocks/show/case-card/block.js"),
     character: () => import("../blocks/show/character/block.js"),

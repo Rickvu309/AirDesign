@@ -1,0 +1,50 @@
+{
+  "block": "balloon",
+  "variant": "thought",
+  "definition": "sha256:8d048f63a1900f345c9b244e0066615639cf0925b7565a52f6329fd5e4e3c4a0",
+  "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-13",
+  "images": {
+    "house": "sha256:0b5bf319ca2468b70b14fbdd54e2c82c844b19cc668b7119830907e06a047212"
+  },
+  "answers": {
+    "house": {
+      "balloon-tail-to-speaker": {
+        "answer": "n/a",
+        "evidence": "No tailed balloon: the cloud has no tapered tail leaving the outline; its link to the thinker is three detached circles at the lower right."
+      },
+      "balloon-thought-bubbles": {
+        "answer": "yes",
+        "evidence": "Scalloped cloud trails three separate circles down and right, roughly 24px, 16px and 11px across, shrinking steadily toward the thinker below and away from the cloud."
+      },
+      "balloon-whisper-dashed": {
+        "answer": "n/a",
+        "evidence": "No whispered line: the scalloped cloud outline is a continuous thin solid stroke, no dashes."
+      },
+      "balloon-shout-burst": {
+        "answer": "n/a",
+        "evidence": "No shout: the cloud has soft rounded scallops with a thin outline, no spikes."
+      },
+      "balloon-radio-spiky": {
+        "answer": "n/a",
+        "evidence": "No radio or phone voice: the outline is rounded scallops and there is no zigzag tail."
+      },
+      "balloon-caption-box": {
+        "answer": "n/a",
+        "evidence": "No narration box: the shape is a cloud of rounded lobes holding 'Liệu cô ấy có nhớ mình không?', not a rectangle."
+      },
+      "balloon-stacked-beats": {
+        "answer": "n/a",
+        "evidence": "A single thought cloud with two text lines; no second joined balloon."
+      },
+      "balloon-no-hyphens": {
+        "answer": "yes",
+        "evidence": "Breaks fall between words: 'Liệu cô ấy có' then 'nhớ mình không?'; nothing is hyphenated."
+      }
+    }
+  }
+}

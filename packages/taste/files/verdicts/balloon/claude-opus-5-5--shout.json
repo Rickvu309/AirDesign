@@ -1,0 +1,50 @@
+{
+  "block": "balloon",
+  "variant": "shout",
+  "definition": "sha256:6fc2a2e7ce71d4756f83967fad9adbbb1e62a42a3760103149218b0b6efb7b00",
+  "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-13",
+  "images": {
+    "house": "sha256:aef86a1d0959d28cb984d33b68c38d10b3e288a9f4e2c6833338e906ccb584d6"
+  },
+  "answers": {
+    "house": {
+      "balloon-tail-to-speaker": {
+        "answer": "yes",
+        "evidence": "A long straight wedge tail grows from the lower left of the burst between two spikes, its edges meeting the outline cleanly, and closes to one sharp point near x 343, y 740, down and left."
+      },
+      "balloon-thought-bubbles": {
+        "answer": "n/a",
+        "evidence": "No thought cloud: this is a twelve point star burst with a straight wedge tail, with no trailing circles."
+      },
+      "balloon-whisper-dashed": {
+        "answer": "n/a",
+        "evidence": "No whisper: the capitalised exclamation 'ĐỨNG LẠI!' sits inside a solid, thick angular outline."
+      },
+      "balloon-shout-burst": {
+        "answer": "yes",
+        "evidence": "The outline is a jagged burst of straight spikes drawn about 4 px thick, roughly three times the hairline stroke of the plain oval speech balloon."
+      },
+      "balloon-radio-spiky": {
+        "answer": "n/a",
+        "evidence": "No radio or phone voice: the spiky shape is a shout, and its tail is one straight wedge, not a stepped zigzag."
+      },
+      "balloon-caption-box": {
+        "answer": "n/a",
+        "evidence": "No narration box: a heavy star burst with a tail holds one shouted line, not a rectangle."
+      },
+      "balloon-stacked-beats": {
+        "answer": "n/a",
+        "evidence": "No two joined balloons: a single burst holds the one word line 'ĐỨNG LẠI!'."
+      },
+      "balloon-no-hyphens": {
+        "answer": "yes",
+        "evidence": "'ĐỨNG LẠI!' fits on one unbroken line, so no word is split and no hyphen appears."
+      }
+    }
+  }
+}
