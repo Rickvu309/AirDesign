@@ -144,7 +144,7 @@ insert({ kind: "block", block: "figure", parent: slide, studio: { materials }, p
 
 ## Cut holes and pockets
 
-A `boolean` shape cuts or joins solid shapes. `op:"subtract"` removes every later shape from the first, `union` joins them and `intersect` keeps what they share. Each entry in `shapes` takes its own `at`, `rotate` and `scale` and may be another boolean, up to 4 deep. Use 2 to 64 shapes. Let a cutter pass right through the wall it crosses. Give round cutters 24 to 48 segments: a boolean holds 60,000 triangles and refuses work past its budget.
+A `boolean` shape cuts or joins solid shapes. `op:"subtract"` removes every later shape from the first, `union` joins them and `intersect` keeps what they share. Give `shapes` 2 to 64 closed solids. Each takes its own `scale` (0.0001 to 1,000 per axis), `rotate` and `at`, and can be another boolean, up to 4 deep. Extend a drill past both sides of the wall. Start with 24 segments, or 12 for spheres. Each boolean accepts 60,000 input triangles. All parts share a work budget. Use `repeat` for matching parts.
 
 ```
 const slide = insert({kind:"slide"});

@@ -191,6 +191,7 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
     highlight !== undefined && (on === highlight || parts[names.indexOf(on)]?.group === highlight)
   let buffer = new Float64Array(stride * model.initialFaces),
     used = 0
+  const budget = { used: 0 }
   const paints: Surface[] = []
   const patterns = new Map<number, ReturnType<typeof patternOf>>()
   const grains = new Map<number, ReturnType<typeof grainOf>>()
@@ -265,7 +266,7 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
         const turns = (rz * angle) / (2 * Math.PI)
         phase = (dot([x, y, z], axis) / (sz * pitch) - turns) % 1
       }
-      const local = trianglesOf(shape, Math.floor((meshBudget.triangles - used / stride) / count), phase)
+      const local = trianglesOf(shape, Math.floor((meshBudget.triangles - used / stride) / count), phase, budget)
       const end = used + (local.length / meshBudget.triangle) * count * stride
       if (end > buffer.length) {
         const grown = new Float64Array(Math.min(Math.max(end, buffer.length * 2), meshBudget.triangles * stride))

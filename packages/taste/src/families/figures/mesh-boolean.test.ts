@@ -78,6 +78,46 @@ describe("boolean studio shapes", () => {
     expectSolid({ kind: "boolean", op: "subtract", shapes: [plate, drill(0, 0)] }, 40 * 30 * 6 - prism(2, 6))
   })
 
+  it("keeps both ends of a fine bore open on a large face", () => {
+    const sheet = { kind: "box", size: [100, 100, 2] }
+    const bore = { ...drill(0, 0, 0.1), segments: 16 }
+    expectSolid({ kind: "boolean", op: "subtract", shapes: [sheet, bore] }, 20000 - prism(0.1, 2, 16))
+  })
+
+  it("keeps the small facets where an angled drill crosses a curved wall", () => {
+    const sleeve = { kind: "cylinder", radius: 10, height: 40, bore: 7, segments: 16 }
+    const cutter = { ...drill(0, 0), height: 50, segments: 16, at: [0, 0, 3], rotate: [57, 0, 11] }
+    const corners = solid({ kind: "boolean", op: "subtract", shapes: [sleeve, cutter] })
+    expect(openEdges(corners)).toBe(0)
+    expect(inward(corners)).toBe(0)
+  })
+
+  it("joins collinear seams when a sphere cuts a low-resolution sphere", () => {
+    const sphere = { kind: "sphere", radius: 10, segments: 12 }
+    const cutter = { ...sphere, radius: 8, at: [7, 1, 6] }
+    const corners = solid({ kind: "boolean", op: "subtract", shapes: [sphere, cutter] })
+    expect(openEdges(corners)).toBe(0)
+    expect(inward(corners)).toBe(0)
+  })
+
+  it("limits the combined work of small results even with warm caches", () => {
+    const parts = Array.from({ length: 6 }, (_, index) => ({
+      name: "Cut " + String(index),
+      material: "Steel",
+      shape: {
+        kind: "boolean",
+        op: "intersect",
+        shapes: [
+          { kind: "sphere", radius: 10 + index, segments: 40 },
+          { kind: "box", size: [1, 1, 1] },
+        ],
+      },
+    }))
+    const studio = { materials: [{ name: "Steel", finish: "steel" }] }
+    for (const part of parts) expect(readStudio({ studio, parts: [part] }).faces.length).toBeGreaterThan(0)
+    expect(() => readStudio({ studio, parts })).toThrow(/too much work.*fewer segments/)
+  })
+
   it("cuts a pocket whose floor and rim share planes with the plate", () => {
     const pocket = { kind: "box", size: [10, 8, 3], at: [0, 0, 1.5] }
     expectSolid({ kind: "boolean", op: "subtract", shapes: [plate, pocket] }, 40 * 30 * 6 - 10 * 8 * 3)

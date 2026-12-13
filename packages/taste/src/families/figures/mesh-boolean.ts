@@ -6,7 +6,8 @@ import { between, welded } from "./mesh-boolean-weld.js"
 import { type Emit, type Vertex, add, cross, dot3, length, radiansPer, refuse, scale, sub, unit } from "./mesh-math.js"
 
 type Shape = Readonly<Record<string, unknown>>
-type Polygon = { readonly v: readonly Vertex[]; readonly n: Point; readonly w: number; readonly from?: Polygon }
+type Polygon = { readonly v: readonly Vertex[]; readonly n: Point; readonly w: number; readonly from?: Source }
+type Source = { readonly polygon: Polygon; pieces: number }
 type Node = { n?: Point; w: number; front?: Node | undefined; back?: Node | undefined; held: Polygon[] }
 type Bounds = readonly [Point, Point]
 
@@ -37,10 +38,14 @@ export const isBoolean = (shape: unknown): shape is Shape =>
 let work = 0
 const tolerance = booleanFacts.tolerance
 
+export function checkBooleanWork(steps: number) {
+  if (steps > booleanFacts.work)
+    refuse("this boolean takes too much work: give its shapes fewer segments or use fewer cutters")
+}
+
 function spend(units: number) {
   work += units
-  if (work > booleanFacts.work)
-    refuse("this boolean takes too much work: give its shapes fewer segments or use fewer cutters")
+  checkBooleanWork(work)
 }
 
 function triple(raw: unknown, field: string, least: number, most: number): Point {
@@ -88,16 +93,8 @@ const flip = (polygon: Polygon): Polygon => ({
   ...(polygon.from ? { from: polygon.from } : {}),
 })
 
-function areaOf({ v, n }: Polygon) {
-  let facing: Point = [0, 0, 0]
-  v.forEach(({ p }, at) => {
-    facing = add(facing, cross(p, v[(at + 1) % v.length]!.p))
-  })
-  return Math.abs(dot3(facing, n)) / 2
-}
-
 function rejoined(polygons: readonly Polygon[]): Polygon[] {
-  const pieces = new Map<Polygon, Polygon[]>()
+  const pieces = new Map<Source, Polygon[]>()
   for (const polygon of polygons) {
     const from = polygon.from!
     const list = pieces.get(from) ?? []
@@ -105,13 +102,10 @@ function rejoined(polygons: readonly Polygon[]): Polygon[] {
     pieces.set(from, list)
   }
   spend(polygons.length)
-  return [...pieces].flatMap(([from, list]) => {
-    if (list.length === 1 && list[0]!.v.length === from.v.length) return list
-    const whole = areaOf(from)
-    const kept = list.reduce((sum, piece) => sum + areaOf(piece), 0)
-    if (Math.abs(whole - kept) > tolerance * Math.max(1, whole)) return list
-    const { from: _, ...plain } = from
-    return [dot3(list[0]!.n, from.n) > 0 ? plain : flip(plain)]
+  return [...pieces].flatMap(([source, list]) => {
+    if (list.length !== source.pieces) return list
+    const original = source.polygon
+    return [dot3(list[0]!.n, original.n) > 0 ? original : flip(original)]
   })
 }
 
@@ -136,6 +130,7 @@ function split(
   else if (kind === booleanFacts.front) front.push(polygon)
   else if (kind === booleanFacts.back) back.push(polygon)
   else {
+    polygon.from!.pieces++
     const ahead: Vertex[] = []
     const behind: Vertex[] = []
     polygon.v.forEach((vertex, at) => {
@@ -265,6 +260,7 @@ function clipped(root: Node, polygons: Polygon[]): Polygon[] {
   const stack: [Node, Polygon[]][] = [[root, polygons]]
   while (stack.length) {
     const [node, list] = stack.pop()!
+    if (!list.length) continue
     if (!node.n) {
       kept.push(...list)
       continue
@@ -318,8 +314,8 @@ function combine(op: Op, first: Polygon[], second: Polygon[]): Polygon[] {
   if (!first.length || !second.length) return op === "union" ? [...first, ...second] : op === "subtract" ? first : []
   if (apart(boundsOf(first), boundsOf(second)))
     return op === "union" ? [...first, ...second] : op === "subtract" ? first : []
-  const a = tree(first.map((polygon) => ({ ...polygon, from: polygon })))
-  const b = tree(second.map((polygon) => ({ ...polygon, from: polygon })))
+  const a = tree(first.map((polygon) => ({ ...polygon, from: { polygon, pieces: 1 } })))
+  const b = tree(second.map((polygon) => ({ ...polygon, from: { polygon, pieces: 1 } })))
   if (op === "union") {
     clipTo(a, b)
     clipTo(b, a)
@@ -407,6 +403,7 @@ function solid(raw: unknown, draw: Draw, depth: number, total: { triangles: numb
   if (isBoolean(bare)) return combined(bare, draw, depth + 1, total).map((polygon) => moved(polygon, move))
   const polygons: Polygon[] = []
   draw(bare, (a, b, c) => {
+    spend(figureFacts.triple)
     total.triangles += 1
     if (total.triangles > booleanFacts.mostTriangles)
       refuse(
@@ -463,8 +460,8 @@ function combined(raw: Shape, draw: Draw, depth: number, total: { triangles: num
   )
 }
 
-export function boolean(raw: Shape, emit: Emit, draw: Draw): void {
-  work = 0
+export function boolean(raw: Shape, emit: Emit, draw: Draw, used: number): number {
+  work = used
   const polygons = combined(raw, draw, 1, { triangles: 0 })
   if (!polygons.length)
     refuse("this boolean leaves nothing: use a smaller cutter, move it to overlap less, or check the op")
@@ -472,4 +469,5 @@ export function boolean(raw: Shape, emit: Emit, draw: Draw): void {
     welded(polygons, spend).map((loop, at) => ({ loop, n: polygons[at]!.n, w: polygons[at]!.w })),
     emit,
   )
+  return work - used
 }
