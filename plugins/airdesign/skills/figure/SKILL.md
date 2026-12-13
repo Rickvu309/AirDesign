@@ -7,7 +7,7 @@ description: "Run this to draw realistic 3D products, detailed components, machi
 
 ## Draw a detailed component
 
-Choose `studio` for realistic 3D. Work from a drawing when dimensions matter. Say which details are illustrative. Model the silhouette first, then bores, seams, small bevels and fasteners. Use contrasting finishes for adjacent parts. Keep dimensions in one unit. Round trig results near zero with `Math.abs(x) < 1e-12 ? 0 : x`. You can rotate, edit and separate parts later. Only technical figures require a lit part.
+Choose `studio` for realistic 3D. Work from a drawing when dimensions matter and say which details are illustrative. Build the silhouette first, then bores, seams, small bevels and fasteners. Give touching parts different finishes. Keep one unit. Round trig results with `Math.abs(x) < 1e-12 ? 0 : x`. Only technical figures need a lit part.
 
 This radial bearing omits the cage and seals to show the balls.
 
@@ -42,15 +42,16 @@ const target = insert({ kind: "block", block: "figure", parent: slide, ...bearin
 target
 ```
 
-- Give each part a distinct `name`, a `material` name and a `shape`. Give each material a `name` and a `finish` (steel, chrome, aluminum, copper, brass, rubber, plastic or enamel) or a six-digit hex `color`. Override any finish with `color`, `metalness`, `roughness`, `coat` (clearcoat) from 0 to 1, or `emission` from 0 to 8. Try {name:"Shell",finish:"enamel",color:"#154469",coat:0.7}. Light points toward the source in screen coordinates [right, down, toward viewer]. Exposure ranges from 0.1 to 4.
-- Add `grain:{kind:"turned",pitch:0.24,strength:0.45}` to a material for concentric tool marks, or `kind:"brushed"` for lines along local x. Pitch is in model units. Use a strength from 0 to 1.
-- Shapes use local coordinates with z up. A `box` takes `size:[width,depth,height]` and optional `bevel`. A `cylinder` takes `radius,height` and optional inner radius `bore` and `bevel`. Both start centered. A `sphere` takes `radius`. A `torus` takes centerline `radius` and cross-section radius `tube`.
-- Revolve a closed `lathe` profile of `[z,radius]` pairs around z for a stepped hollow flange. Use `extrude` with a simple `outline` of [x,y] pairs and `height` for a tooth or bracket. Route a `tube` through `points` of [x,y,z] with a `radius`. Set `smooth:false` for an exact polyline. On round shapes use `segments` from 8 to 128. Save high counts for visible curves.
-- Cut real holes in an extrude with `holes:[{center:[0,0],radius:3,segments:24},{outline:[[6,0],[8,0],[8,2],[6,2]]}]`. Keep them separate, fully inside and clear of the rim. Allow 768 points across up to 64 holes (16 circles at the default 48 segments).
-- For a closed cutaway, set `sweep:270` on a cylinder, sphere, torus or lathe. Keep 1 to 360 degrees counterclockwise from local +x. Rotate the part so the opening faces the camera. Wind a spring with `{kind:"helix",radius:4,tube:0.35,height:12,turns:10,segments:24}`. Height is the centerline rise along z. Space turns at least one wire diameter apart. Up to 64 turns and 8 to 128 segments per turn cost 32 triangles per segment plus 32 per helix.
-- Supply any other shape as `{kind:"mesh",vertices:[[x,y,z],...],faces:[[0,1,2],...]}` with zero-based triangle indices. Supply one unit vector per vertex in `normals` for smooth shading.
-- Each part can take `scale`, then `rotate` in degrees around x, y, z in order, then `at` for translation. All are triples. Use `repeat:{count,turn,center,step}` to rotate each successive copy by `turn` degrees around world z through `center`, then add `step` per copy. Count includes the first. Center and step default to [0,0,0].
-- Use `highlight` to mute all but one part or group. Keep within 200 part entries, 64 materials, 65,535 bytes of block props and 120,000 triangles including copies.
+- Give each part a unique `name`, a `material` name and a `shape`. Materials need a `name` and a six-digit hex `color` or a `finish` (steel, chrome, aluminum, copper, brass, rubber, plastic, enamel or glass). Tune `color`, `metalness`, `roughness`, `coat` and `transmission` (0 to 1), or `emission` (0 to 8). Only the nearest glass surface shows. Put solid details behind it. Emission brightens the surface without lighting other parts.
+- `studio.light` points toward the source [right,down,toward viewer]. Try `exposure` 0.1 to 4 and `ground` 0 to 1 for a soft shadow under the lowest point.
+- `grain:{kind:"turned",pitch:0.24,strength:0.45}` adds tool marks. Use `kind:"brushed"` for lines along local x.
+- Work in local coordinates, z up. Center a `box` with `size:[w,d,h]` or a `cylinder` with `radius,height` and optional `bore`. Both take `bevel`. A `sphere` takes `radius`, a `torus` takes `radius,tube`. A `lathe` spins a closed `profile` of [z,radius]. A `tube` follows `points` with a `radius`. Use `smooth:false` for straight spans. Round shapes take 8 to 128 `segments`.
+- A `loft` joins 2 to 64 oval `sections` at z values rising by at least 0.01. Give [z,rx,ry], [z,rx,ry,cx,cy] or [z,rx,ry,cx,cy,twistDegrees]. Change twist by at most 90° per step. Raise `power` from 2 to 8 for rounded boxes.
+- An `extrude` lifts an `outline` of [x,y] by `height`. Keep `holes:[{center:[0,0],radius:3,segments:24},{outline:[[6,0],[8,0],[8,2],[6,2]]}]` apart and inside. Allow 768 points over 64 holes.
+- On a cylinder, sphere, torus or lathe, `sweep` keeps 1 to 360 degrees counterclockwise from local +x. For a spring use `{kind:"helix",radius:4,tube:0.35,height:12,turns:10,segments:24}`. Space turns a wire diameter apart.
+- Supply other shapes as `{kind:"mesh",vertices:[[x,y,z],...],faces:[[0,1,2],...]}` with optional unit `normals` per vertex.
+- Apply `scale`, `rotate` (degrees about x, y, z) and `at` in order. `repeat:{count,turn,center,step}` turns copies about world z through `center` and adds `step`. Count includes the first.
+- `highlight` mutes all but one part or group. Stay under 65,536 bytes, with up to 200 parts, 64 materials and 120,000 triangles.
 
 Edit inside one call with the figure id as `target`.
 
@@ -59,30 +60,45 @@ const {parts} = get({target}).origin.props;
 update({target, props:{parts:parts.map(p => p.name === "Outer race" ? {...p, rotate:[0,0,80], shape:{...p.shape, sweep:270}} : p)}});
 ```
 
+## Render a product
+
+Start with this glass bottle. Add detail where light catches an edge.
+
+```
+const slide = insert({kind:"slide"});
+const materials = [{name:"Ice",finish:"glass",color:"#abdfee"},{name:"Gold",finish:"brass"}];
+const body = {kind:"loft",power:4,sections:[[0,13,8],[1,14,9],[29,14,9],[33,13,8],[38,5,5],[41,5,5]]};
+insert({kind:"block",block:"figure",parent:slide,studio:{materials,ground:0.5},
+  camera:{azimuth:65,elevation:18},parts:[
+    {name:"Bottle",material:"Ice",shape:body},
+    {name:"Cap",material:"Gold",at:[0,0,47],shape:{kind:"cylinder",radius:6,height:12,bevel:0.6}}
+  ]});
+```
+
 ## Draw a technical figure
 
-Draw one real mechanism with 30 to 80 parts. Include every part the title mentions. Show what supports and drives each moving part.
+Draw one real mechanism of 30 to 80 parts, with every part the title names and what supports and drives each moving part.
 
-Use tone `base` for a floor, `structure` for frames, `subject` for the mechanism and `lit` for exactly one working part. Reveal it through a `ghost` wall or lift the lid with a group. Details inherit their solid's tone, except on a lit part where they take `structure`.
+Tones: `base` floor, `structure` frames, `subject` mechanism, `lit` exactly one working part. Show it through a `ghost` wall or lift the lid with a group. Details take their solid's tone, or `structure` on a lit part.
 
-Work in millimetres with z up. End shaft segments flush at housing faces. Space gear centres by the sum of their radii.
+Work in millimetres, z up. End shafts flush at housing faces. Space gear centres by the sum of their radii.
 
-- `box` starts at its lowest corner `at` with `size` [x,y,z]. Use `round` for plan corners and `bevel` for the top edge. Its top is at `at[2] + size[2]`.
+- `box` starts at its lowest corner `at` with `size` [x,y,z], `round` plan corners and `bevel` top edge; its top is `at[2] + size[2]`.
 - `cylinder` rises from its base centre `at`. A `rod` starts at its end centre and runs along `axis` x or y. A `ball` uses its centre.
 - `turned` spins a `profile` of [position,radius] pairs around x, y or z from `at`. Repeat a position to make a step.
-- `pipe` follows `points` [x,y,z]. Use `bend` at least 1.5 times the radius and `collars` on straight legs. End on a flat face. Only pipe legs can tilt.
+- `pipe` follows `points` [x,y,z] with `bend` at least 1.5 times the radius and `collars` on straight legs, ending on a flat face. Only pipe legs tilt.
 - Put details `on` a named box, cylinder or rod at its top height. Use `ring` for a circle, `dots` for a grid of `columns` by `rows` with `gap` 1 to 3 and `knurl` for `count` lines around a cylinder or rod.
-- Use `ticks` along x or y for `length`. Set spacing with `every`, mark length with `mark` and the interval between double marks with `major`. Round ticks point inward from `radius`. A `needle` of given `length` takes a fraction `turn` from minus y toward plus x.
+- `ticks` run along x or y for `length`, spaced by `every`, `mark` long, doubled every `major`. Round ticks point inward from `radius`. A `needle` of given `length` takes a fraction `turn` from minus y toward plus x.
 - Show motion with an `arrow` `on` each moving part. Set `move` along or `turn` about an axis (+z, -x, unsigned for both ways), `through` a body or `move` along a pipe (forward or back). Light the arrow that carries the claim.
 
 ## Frame and check either drawing
 
-List each `group` in `groups` with the offset `apart` it travels at `pose.apart` 1. Use the actual direction of removal. Change `pose`, `camera` or `highlight` for successive slides.
+List each `group` in `groups` with the offset `apart` it travels at `pose.apart` 1, in its real direction of removal. Change `pose`, `camera` or `highlight` across slides.
 
-Camera `azimuth` 40 looks from plus x and plus y, 125 from minus x and plus y. Use `elevation` 10 to 80 degrees, usually 30. Use 45 to see a dial from above.
+Camera `azimuth` 40 looks from +x+y, 125 from -x+y. `elevation` runs 10 to 80, usually 30, 45 for a dial.
 
 1. Check `findings({ kind: 'block', block: 'figure', ...figure })`.
-2. After the cover, insert a slide with the claim in a text with `textStyle: 'title'`. Give the figure no `title` or `box`. It takes as much of the body as is free.
+2. After the cover, put the claim in a text with `textStyle: 'title'`. Give the figure no `title` or `box`; it fills the free body.
 3. Add `pins: [{ on: partName, label }]` for three to seven visible parts.
 4. Check `findings({ target: slide })` and `screenshot({ target: slide })`. Verify joints, label targets and the focus of the drawing.
 

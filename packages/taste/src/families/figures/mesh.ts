@@ -16,6 +16,7 @@ import {
   sub,
   unit,
 } from "./mesh-math.js"
+import { loft } from "./mesh-loft.js"
 import { cylinderBands, helix, latheBands, revolve, sphereBands, torusBands } from "./mesh-revolve.js"
 import { extrude, tube } from "./mesh-sweep.js"
 
@@ -32,6 +33,7 @@ const fields: Readonly<Record<string, readonly string[]>> = {
   helix: ["radius", "tube", "height", "turns", "segments"],
   tube: ["points", "radius", "segments", "smooth"],
   extrude: ["outline", "height", "holes"],
+  loft: ["sections", "power", "segments"],
   mesh: ["vertices", "faces", "normals"],
 }
 
@@ -272,6 +274,7 @@ const makers: Readonly<Record<string, (shape: Shape, emit: Emit) => void>> = {
   lathe,
   torus,
   mesh: wired,
+  loft: (shape, emit) => loft(shape, segmentsOf(shape, meshFacts.roundSegments), emit),
   helix: coil,
   sphere: (shape, emit) => {
     const segments = segmentsOf(shape, meshFacts.roundSegments)

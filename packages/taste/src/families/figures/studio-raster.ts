@@ -5,6 +5,7 @@ import { type Studio, type Faces, type Surface, stride } from "./studio-scene.js
 import type { Raster } from "./studio-png.js"
 import { fail } from "./scene-read.js"
 import { anchors, partAt } from "./studio-anchors.js"
+import { type Bounds, contact, cover, floorBasis } from "./studio-floor.js"
 
 const layout = counts({ id: 18, vertex: 6, nx: 3, ny: 4, nz: 5 })
 
@@ -21,6 +22,7 @@ const sampling = counts({
   preview: 800,
   sameNormal: 0.01,
   drag: 320,
+  dragFootprint: 128,
   dragNormal: 0.04,
 })
 
@@ -107,9 +109,9 @@ function extent(faces: Faces, { u, v }: Basis) {
   return { x0, y0, x1, y1 }
 }
 
-function sweep(faces: Faces, basis: Basis, resolution: number) {
+function sweep(faces: Faces, basis: Basis, resolution: number, clear?: Float32Array, around?: Bounds) {
   const { u, v, direction: w } = basis
-  const { x0, x1, y0, y1 } = extent(faces, basis)
+  const { x0, x1, y0, y1 } = cover(extent(faces, basis), around)
   const span = Math.max(x1 - x0, y1 - y0)
   if (!(span > 0)) return fail("parts", "the studio model has no visible extent")
   const scale =
@@ -126,11 +128,20 @@ function sweep(faces: Faces, basis: Basis, resolution: number) {
   const visible = basis === camera
   const ids = new Uint32Array(visible ? sampleCount : 0)
   const normals = new Float32Array(visible ? pixel.rgb * sampleCount : 0)
+  const seen = visible && clear ? sampleCount : 0
+  const glassDepth = new Float32Array(seen).fill(-Infinity)
+  const glassIds = new Uint32Array(seen)
+  const glassNormals = new Float32Array(pixel.rgb * seen)
   let work = 0
   for (let a = 0; a < faces.length; a += stride) {
     const b = a + layout.vertex,
       c = b + layout.vertex,
       id = faces[c + layout.vertex]!
+    const see = clear !== undefined && clear[partAt(id + 1)]! > 0
+    if (see && !visible) continue
+    const near = see ? glassDepth : depth,
+      owner = see ? glassIds : ids,
+      facing = see ? glassNormals : normals
     const x = (component(faces, a, u) - x0) * scale - pixelCenter,
       y = (component(faces, a, v) - y0) * scale - pixelCenter,
       z = component(faces, a, w)
@@ -179,29 +190,30 @@ function sweep(faces: Faces, basis: Basis, resolution: number) {
         if (s < -sampling.slack || t < -sampling.slack || r < -sampling.slack) continue
         const d = z + s * bz + t * cz,
           i = row * width + col
-        if (d <= depth[i]!) continue
-        depth[i] = d
+        if (d <= near[i]!) continue
+        near[i] = d
         if (!visible) continue
-        ids[i] = id + 1
+        owner[i] = id + 1
         const nx = r * faces[a + layout.nx]! + s * faces[b + layout.nx]! + t * faces[c + layout.nx]!,
           ny = r * faces[a + layout.ny]! + s * faces[b + layout.ny]! + t * faces[c + layout.ny]!,
           nz = r * faces[a + layout.nz]! + s * faces[b + layout.nz]! + t * faces[c + layout.nz]!
         const inv = (nz < 0 ? -1 : 1) / (Math.sqrt(nx * nx + ny * ny + nz * nz) || 1)
-        normals[pixel.rgb * i] = nx * inv
-        normals[pixel.rgb * i + 1] = ny * inv
-        normals[pixel.rgb * i + 2] = nz * inv
+        facing[pixel.rgb * i] = nx * inv
+        facing[pixel.rgb * i + 1] = ny * inv
+        facing[pixel.rgb * i + 2] = nz * inv
       }
     }
   }
-  return { width, height, x0, y0, x1, y1, depth, ids, normals, scale }
+  for (let i = 0; i < seen; i++) if (glassDepth[i]! <= depth[i]!) glassIds[i] = 0
+  return { width, height, x0, y0, x1, y1, depth, ids, normals, scale, front: glassIds, glassDepth, glassNormals }
 }
 
 type Pass = ReturnType<typeof sweep>
 
-function shadows(faces: Faces, w: Point) {
+function shadows(faces: Faces, w: Point, clear?: Float32Array) {
   const u = normalize(cross(w, Math.abs(w[1]) > sampling.parallel ? [1, 0, 0] : [0, 1, 0]))
   const v = cross(u, w)
-  const { x0, y0, depth, width, height, scale } = sweep(faces, { u, v, direction: w }, sampling.preview)
+  const { x0, y0, depth, width, height, scale } = sweep(faces, { u, v, direction: w }, sampling.preview, clear)
   const reach = shadowMap.reach
   return (x: number, y: number, z: number, cos: number) => {
     const fx = (x * u[0] + y * u[1] + z * u[2] - x0) * scale - pixelCenter
@@ -294,8 +306,8 @@ function rigOf(key: Point) {
   })
 }
 
-function shade(scene: Studio, pass: Pass, quick: boolean, sample: boolean) {
-  const { width, height, ids, depth, normals, x0, y0, scale } = pass
+function shade(scene: Studio, pass: Pass, quick: boolean, sample: boolean, clear?: Float32Array) {
+  const { width, height, ids, depth, normals, x0, y0, scale, front, glassDepth, glassNormals } = pass
   const output = new Uint8ClampedArray(width * height * pixel.channels)
   const tolerance = quick ? sampling.dragNormal : sampling.sameNormal
   const rowChannels = normals.length / height
@@ -303,18 +315,20 @@ function shade(scene: Studio, pass: Pass, quick: boolean, sample: boolean) {
   const gloss = scene.grains.size ? new Float32Array(rowChannels) : undefined
   const light = normalize(scene.light)
   const table = rigOf(light)
-  const shadow = quick ? undefined : shadows(scene.faces, light)
+  const shadow = quick ? undefined : shadows(scene.faces, light, clear)
   const occlusion = quick ? undefined : ambient(pass)
   const finishes = scene.surfaces.map((paint: Surface) => {
-    const { color, roughness, metalness, emission } = paint
+    const { color, roughness, metalness, emission, transmission } = paint
     const alpha = roughness * roughness
     const f0 = color.map((c) => surface.dielectric + (c - surface.dielectric) * metalness)
     return {
       color,
       emission,
+      tint: color.map(srgb),
+      darkest: srgb(Math.min(...color)),
       roughness,
       f0,
-      albedo: color.map((c) => c * (1 - metalness)),
+      albedo: color.map((c) => c * (1 - metalness) * (1 - transmission) ** 2),
       blur: surface.sharp + surface.spread * alpha,
       power: 2 ** (-split.falloff * alpha - 1),
       coat: paint.coat,
@@ -350,23 +364,65 @@ function shade(scene: Studio, pass: Pass, quick: boolean, sample: boolean) {
     }
     return sum
   }
+  const body = new Float64Array(pixel.rgb),
+    shine = new Float64Array(pixel.rgb),
+    behind = new Float64Array(pixel.rgb)
+  let vx = 0,
+    vy = 0,
+    vz = 1
+  const lit = (part: number, nx: number, ny: number, nz: number, wx: number, wy: number, wz: number, ao: number) => {
+    const { color, emission, roughness, f0, albedo, blur, power, coat } = finishes[part]!
+    const along = nx * vx + ny * vy + nz * vz
+    const cosV = Math.max(surface.minimumCos, along)
+    const rx = 2 * along * nx - vx,
+      ry = 2 * along * ny - vy,
+      rz = 2 * along * nz - vz
+    const cosine = nx * light[0] + ny * light[1] + nz * light[2]
+    const visible = cosine > -rig.wrap ? (shadow?.(wx, wy, wz, Math.max(0, cosine)) ?? 1) : 0
+    const reflected = radiance(rx, ry, rz, blur, visible)
+    const diffuse = albedo[0] || albedo[1] || albedo[2] ? irradiance(nx, ny, nz, visible) * ao : 0
+    const lean = 1 - roughness
+    const bias = Math.min(lean * lean, 2 ** (-split.grazing * cosV)) * lean + split.bias - split.roughBias * roughness
+    const scaleTerm = -split.scale * bias + split.scale - split.roughScale * roughness
+    const biasTerm = split.scale * bias - split.floor + split.lift * roughness
+    const specularOcclusion = Math.min(1, Math.max(0, (cosV + ao) ** power - 1 + ao))
+    const fresnelCoat = coat
+      ? coat * (surface.dielectric + (1 - surface.dielectric) * (1 - cosV) ** surface.fresnelPower)
+      : 0
+    const coatLight = coat ? radiance(rx, ry, rz, surface.coat, visible) * fresnelCoat * specularOcclusion : 0
+    const under = 1 - fresnelCoat
+    for (let j = 0; j < pixel.rgb; j++) {
+      const f = f0[j]!
+      const spec =
+        reflected * (f * scaleTerm + biasTerm) * (1 + f * ((scaleTerm + biasTerm) ** -1 - 1)) * specularOcclusion
+      body[j] = scene.exposure * (albedo[j]! * diffuse + spec) * under
+      shine[j] = scene.exposure * (coatLight + color[j]! * emission)
+    }
+    return cosV
+  }
   for (let y = 0, i = 0; y < height; y++) {
     for (let x = 0; x < width; x++, i++) {
-      if (!ids[i]) continue
+      const glass = clear ? front[i] : 0
+      if (!ids[i] && !glass) continue
+      const wx = x0 + (x + pixelCenter) / scale,
+        wy = y0 + (y + pixelCenter) / scale
       const grain = scene.grains.size ? scene.grains.get(ids[i]!) : undefined
       const nx = normals[i * pixel.rgb]!,
         ny = normals[i * pixel.rgb + 1]!,
         nz = normals[i * pixel.rgb + 2]!
-      const wx = x0 + (x + pixelCenter) / scale,
-        wy = y0 + (y + pixelCenter) / scale
       const texture = grain?.(wx, wy, depth[i]!, scale, nx, ny, nz) ?? 1
       const pair = (x - (x % 2)) * pixel.rgb
       if (sample && (x % 2 || y % 2)) {
         const ref = i - (x % 2) - (y % 2) * width
         if (
           ids[ref] === ids[i] &&
+          (!clear || front[ref] === glass) &&
           Math.abs(normals[ref * pixel.rgb]! - nx) < tolerance &&
-          Math.abs(normals[ref * pixel.rgb + 1]! - ny) < tolerance
+          Math.abs(normals[ref * pixel.rgb + 1]! - ny) < tolerance &&
+          (!glass ||
+            (!grain &&
+              Math.abs(glassNormals[ref * pixel.rgb]! - glassNormals[i * pixel.rgb]!) < tolerance &&
+              Math.abs(glassNormals[ref * pixel.rgb + 1]! - glassNormals[i * pixel.rgb + 1]!) < tolerance))
         ) {
           if (grain && base && gloss) {
             for (let j = 0; j < pixel.rgb; j++)
@@ -378,46 +434,48 @@ function shade(scene: Studio, pass: Pass, quick: boolean, sample: boolean) {
           continue
         }
       }
-      const { color, emission, roughness, f0, albedo, blur, power, coat } = finishes[partAt(ids[i]!)]!
       const px = ((x - width / 2) / side) * lens.field,
         py = ((y - height / 2) / side) * lens.field
       const toEye = 1 / Math.sqrt(1 + px * px + py * py)
-      const vx = -px * toEye,
-        vy = -py * toEye,
-        vz = toEye
-      const along = nx * vx + ny * vy + nz * vz
-      const cosV = Math.max(surface.minimumCos, along)
-      const rx = 2 * along * nx - vx,
-        ry = 2 * along * ny - vy,
-        rz = 2 * along * nz - vz
-      const cosine = nx * light[0] + ny * light[1] + nz * light[2]
-      const visible = cosine > -rig.wrap ? (shadow?.(wx, wy, depth[i]!, Math.max(0, cosine)) ?? 1) : 0
-      const ao = occlusion?.(x, y, i, nx, ny, nz) ?? 1
-      const reflected = radiance(rx, ry, rz, blur, visible)
-      const diffuse = albedo[0] || albedo[1] || albedo[2] ? irradiance(nx, ny, nz, visible) * ao : 0
-      const lean = 1 - roughness
-      const bias = Math.min(lean * lean, 2 ** (-split.grazing * cosV)) * lean + split.bias - split.roughBias * roughness
-      const scaleTerm = -split.scale * bias + split.scale - split.roughScale * roughness
-      const biasTerm = split.scale * bias - split.floor + split.lift * roughness
-      const specularOcclusion = Math.min(1, Math.max(0, (cosV + ao) ** power - 1 + ao))
-      const fresnelCoat = coat
-        ? coat * (surface.dielectric + (1 - surface.dielectric) * (1 - cosV) ** surface.fresnelPower)
-        : 0
-      const coatLight = coat ? radiance(rx, ry, rz, surface.coat, visible) * fresnelCoat * specularOcclusion : 0
-      const under = 1 - fresnelCoat
-      for (let j = 0; j < pixel.rgb; j++) {
-        const f = f0[j]!
-        const spec =
-          reflected * (f * scaleTerm + biasTerm) * (1 + f * ((scaleTerm + biasTerm) ** -1 - 1)) * specularOcclusion
-        const body = scene.exposure * (albedo[j]! * diffuse + spec) * under
-        const shine = scene.exposure * (coatLight + color[j]! * emission)
-        if (grain && base && gloss && !(x % 2 || y % 2)) {
-          base[pair + j] = body
-          gloss[pair + j] = shine
+      vx = -px * toEye
+      vy = -py * toEye
+      vz = toEye
+      if (ids[i]) {
+        lit(partAt(ids[i]!), nx, ny, nz, wx, wy, depth[i]!, occlusion?.(x, y, i, nx, ny, nz) ?? 1)
+        for (let j = 0; j < pixel.rgb; j++) {
+          if (grain && base && gloss && !(x % 2 || y % 2)) {
+            base[pair + j] = body[j]!
+            gloss[pair + j] = shine[j]!
+          }
+          behind[j] = body[j]! * texture + shine[j]!
+          if (!glass) output[i * pixel.channels + j] = display(behind[j]!)
         }
-        output[i * pixel.channels + j] = display(body * texture + shine)
+        output[i * pixel.channels + pixel.alpha] = pixel.max
+      } else behind.fill(0)
+      if (!glass) continue
+      const part = partAt(glass),
+        through = clear![part]!,
+        { color, tint, darkest } = finishes[part]!
+      const cosV = lit(
+        part,
+        glassNormals[i * pixel.rgb]!,
+        glassNormals[i * pixel.rgb + 1]!,
+        glassNormals[i * pixel.rgb + 2]!,
+        wx,
+        wy,
+        glassDepth[i]!,
+        1,
+      )
+      const passed = through * (1 - surface.dielectric - (1 - surface.dielectric) * (1 - cosV) ** surface.fresnelPower)
+      const tintDepth = 1 - through * Math.min(1, cosV)
+      const cover = ids[i] ? 1 : 1 - passed * darkest
+      for (let j = 0; j < pixel.rgb; j++) {
+        const reflection = body[j]! + shine[j]!
+        output[i * pixel.channels + j] = ids[i]
+          ? display(reflection + passed * (1 - tintDepth * (1 - color[j]!)) * behind[j]!)
+          : (display(reflection) + passed * (tint[j]! - darkest) * pixel.max) / cover
       }
-      output[i * pixel.channels + pixel.alpha] = pixel.max
+      output[i * pixel.channels + pixel.alpha] = Math.round(pixel.max * cover)
     }
   }
   return { width, height, pixels: output }
@@ -462,16 +520,32 @@ export function reduce({ width, height, pixels }: Raster, factor: number): Raste
 }
 
 export function rasterize(scene: Studio, quality: "drag" | "view" | "print") {
+  const clear = scene.surfaces.some((s) => s.transmission > 0)
+    ? Float32Array.from(scene.surfaces, (s) => s.transmission)
+    : undefined
+  const floor = scene.ground
+    ? contact(
+        sweep(scene.faces, floorBasis(scene.camera), quality === "drag" ? sampling.dragFootprint : sampling.drag),
+        scene.camera,
+        scene.ground,
+      )
+    : undefined
   const pass = sweep(
     scene.faces,
     camera,
     quality === "drag" ? sampling.drag : quality === "view" ? sampling.preview : 0,
+    clear,
+    floor?.bounds,
   )
   const { x0, y0, x1, y1, width, scale } = pass
-  const found = anchors(
-    pass,
-    scene.pins.map(({ on }) => scene.names.indexOf(on)),
-  )
+  const wanted = scene.pins.map(({ on }) => scene.names.indexOf(on))
+  const found = anchors(pass, clear ? wanted.filter((p) => !clear[p]) : wanted)
+  if (clear)
+    for (const [part, i] of anchors(
+      { ids: pass.front, width, height: pass.height },
+      wanted.filter((p) => clear[p]! > 0),
+    ))
+      found.set(part, i)
   const pins = scene.pins.flatMap(({ on }, at) => {
     const i = found.get(scene.names.indexOf(on))
     if (i === undefined) return []
@@ -481,7 +555,8 @@ export function rasterize(scene: Studio, quality: "drag" | "view" | "print") {
     ] as const
     return [{ point, on, at }]
   })
-  const bitmap = shade(scene, pass, quality === "drag", quality !== "view")
+  const bitmap = shade(scene, pass, quality === "drag", quality !== "view", clear)
+  floor?.paint(pass, bitmap.pixels)
   return {
     bitmap: quality === "print" ? reduce(bitmap, sampling.oversample) : bitmap,
     pins,

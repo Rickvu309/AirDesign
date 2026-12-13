@@ -136,7 +136,7 @@ const looks = (kit: Kit, scene: Scene | Studio) => ({
 })
 
 const guidance = [
-  "For realistic 3D components and cutaways, read the figure skill. Use studio { materials: [{ name, finish, color, metalness, roughness, coat, emission }], light, exposure } and parts { name, material, shape, at, rotate, scale, group, repeat }. Omit studio for the technical drawing below.",
+  "Read the figure skill for realistic products, glass, lofts and cutaways. Use studio { materials: [{ name, finish, color, metalness, roughness, coat, emission, transmission, grain }], light, exposure, ground } and parts { name, material, shape, at, rotate, scale, group, repeat }. Omit studio for technical drawings.",
   "Draw a real machine whose working is the point of the slide: 30 or more small, precise parts in world units, z up, standing on the ground with no base plate or ruler.",
   "Solids are box { at: lowest corner, size: [w, d, h], round, bevel }, cylinder { at: centre of its base, radius, height } and rod { at: centre of its start, axis x or y, length, radius }. Details sit on a box, cylinder or rod named by on: ticks { at, axis x or y, length, every, major, mark } or { at: centre, axis round, radius, count, major, mark }, knurl { count }, ring { at, radius }, dots { at, columns, rows, gap } and needle { at, length, turn }. An arrow { on: a part's name, and one of move or turn: +x, -x or x for both ways along or round an axis, move: forward or back along a pipe, or through: +x through a body } shows how that part moves and moves with it.",
   `Round parts are turned { at, axis x, y or z, profile: [[position, radius], ...] } for a pulley, flange, bell, knob or gear blank, its profile 2 to ${String(figureCaps.profile)} pairs from end to end, two pairs at one position making a step, and ball { at: centre, radius }. A pipe or cable is pipe { points: [[x, y, z], ...], radius, bend, collars: [{ at: 0 to 1 along it, radius, length }] }: 2 to ${String(figureCaps.route)} points, bend the radius its centre line turns on, at least 1.5 times the pipe radius and 2.5 times when left out, collars on straight legs. End a pipe on a flat face.`,
@@ -156,7 +156,7 @@ export const figure = defineBlock({
     title: text("", titleMeaning),
     subtitle: text("", subtitleMeaning),
     studio: field<Fields>(
-      "{ materials, light?, exposure? } for detailed 3D surfaces, or {} for a technical drawing",
+      "{ materials, light?, exposure?, ground? } for realistic 3D, or {} for technical drawings",
       {},
     ),
     camera: field<Angles>("{ azimuth: -360 to 360, elevation: 10 to 80 } in degrees", counts(viseCamera)),

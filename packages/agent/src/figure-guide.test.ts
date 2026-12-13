@@ -135,7 +135,7 @@ const refused: readonly (readonly [string, Readonly<Record<string, unknown>>])[]
 
 describe("the figure guide", () => {
   describe("the studio bearing", () => {
-    const section = markdown.split("## Draw a detailed component")[1]?.split("## Draw a technical figure")[0] ?? ""
+    const section = markdown.split("## Draw a detailed component")[1]?.split("## Render a product")[0] ?? ""
     const examples = [...section.matchAll(/\n```\n([\s\S]*?)\n```\n/g)].map((match) => match[1]!)
     let inspect: Awaited<ReturnType<typeof newDeck>>
 
@@ -167,6 +167,19 @@ describe("the figure guide", () => {
         ["Balls", 360],
       ])
     })
+  })
+
+  it("draws the glass bottle from the guide with a shaped body and ground shadow", async () => {
+    const script = /\n```\n([\s\S]*?)\n```\n/.exec(markdown.split("## Render a product")[1] ?? "")?.[1]
+    expect(script).toBeDefined()
+    const send = await newDeck()
+    const made = await send(script!)
+    expect(made.ok, JSON.stringify(made.fields).slice(0, 600)).toBe(true)
+    expect(made.fields.problems).toEqual([])
+    const saved = await send(
+      `const p = get({target:${JSON.stringify(made.fields.result)}}).origin.props; [p.parts[0].shape.kind,p.studio.materials[0].finish,p.studio.ground]`,
+    )
+    expect(saved.fields.result).toEqual(["loft", "glass", 0.5])
   })
 
   it("draws its worked example as sent, a machine of 30 or more parts with one lit", async () => {
