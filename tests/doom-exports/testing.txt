@@ -19,6 +19,7 @@ content
 corpus
 defaults
 elementsOnDeck
+embeddedPngArt
 foldToJson
 freeLineEnds
 ids
