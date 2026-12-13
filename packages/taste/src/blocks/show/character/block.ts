@@ -95,6 +95,7 @@ const guidance = [
   'Draw a manga person in one line: insert({ kind: "block", block: "character", parent: panel, box, look: { build, hair, eyes, outfit, hairInk }, pose: "walk", view: { turn: 35, tilt: -10 }, shot: "full", expression: "smile" }). Every prop has a default, so the block alone draws a standing teen.',
   "Keep look the same in every panel and the same person appears. Change pose, view, shot, expression and gaze per panel. turn 0 faces the reader, 90 shows the profile, 180 the back; tilt above 0 looks down on the person. shot crops to face, bust, waist, knees or full.",
   'Redraw in place with update({ target, props: { expression: "angry", pose: "point" } }). A pose is a name or { name, joints: { rightShoulder: [80, 0, 20] } } in degrees, forward, twist and out from the named pose. marks adds blush, sweat or anger to the face.',
+  "Set flow to sweep the hair tips in degrees from vertical. Negative angles sweep left and positive angles sweep right.",
 ].join("\n\n")
 
 export const character = defineBlock({
@@ -112,6 +113,7 @@ export const character = defineBlock({
     expression: choice(expressionNames, "neutral"),
     gaze,
     marks: list(choice(markNames, "blush"), [], characterCaps.marks),
+    flow: number(0, "hair flow in degrees from -90 to 90", (value) => inRange(value, characterCaps.flow)),
     light: number(
       45,
       "the light's direction in degrees, 0 from the right, 90 from above",
@@ -137,6 +139,7 @@ export const character = defineBlock({
       expression: props.expression,
       gaze: [props.gaze[0] ?? 0, props.gaze[1] ?? 0],
       marks: props.marks,
+      flow: props.flow,
       light: props.light,
     }
     const layers = characterLayers(drawCharacter(spec, { w, h }))

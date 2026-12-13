@@ -1,4 +1,4 @@
-import { type PathSegment, pathSegments, splinePath, taperedPath } from "@airdesign/doom"
+import { type PathSegment, pathSegments, splinePath } from "@airdesign/doom"
 import { mangaFacts as f } from "./facts.js"
 import type { Flat } from "./view.js"
 
@@ -47,11 +47,6 @@ export function loop(points: readonly Flat[]): string {
   }
   segments.push({ kind: "close" })
   return pathOf(segments)
-}
-
-export function taper(points: readonly Flat[], widths: readonly number[]): string {
-  if (points.length < 2) return ""
-  return pathOf(taperedPath(points.map(([x, y], i) => ({ x, y, width: widths[Math.min(i, widths.length - 1)] ?? 0 }))))
 }
 
 export function hull(points: readonly Flat[]): readonly Flat[] {

@@ -3,6 +3,7 @@ import { builds, skeletonOf } from "./skeleton.js"
 import { project } from "./view.js"
 import { type CharacterSpec, drawCharacter, figureOf } from "./character.js"
 import { sheetBase } from "./testing/sheet.js"
+import { doublesBack, reverses } from "./testing/hair-outline.js"
 
 const near = (a: readonly number[], b: readonly number[]) => a.forEach((each, i) => expect(each).toBeCloseTo(b[i]!, 6))
 const spec = (over: Partial<CharacterSpec>): CharacterSpec => ({ ...sheetBase, ...over })
@@ -122,7 +123,8 @@ describe("the character", () => {
 })
 
 describe("the outlines", () => {
-  const hulled = new Set(["Hair", "Hair back", "Hips", "Waist", "Chest", "Neck", "Skirt"])
+  const hulled = new Set(["Hips", "Waist", "Chest", "Neck", "Skirt"])
+  const hair = new Set(["Hair", "Hair back", "Hair tie"])
   const sampled = (d: string) => {
     const numbers = (d.match(/-?\d*\.?\d+/g) ?? []).map(Number)
     const points: [number, number][] = []
@@ -148,11 +150,10 @@ describe("the outlines", () => {
       if (Math.hypot(ux, uy) < 0.5 || Math.hypot(vx, vy) < 0.5) return []
       return [Math.atan2(ux * vy - uy * vx, ux * vx + uy * vy)]
     })
-    const total = turns.reduce((sum, turn) => sum + turn, 0)
-    return turns.some((turn) => turn * Math.sign(total) < -0.17)
+    return reverses(turns)
   }
 
-  it("draws every hulled part as one smooth outline that never curls back on itself", () => {
+  it("keeps hulls smooth and hair edges from curling back on themselves", () => {
     for (const name of ["stand", "walk", "run", "point"] as const)
       for (const turn of [-90, 0, 35, 180]) {
         const strokes = drawCharacter(spec({ pose: { name, joints: {} }, view: { turn, tilt: 0, lean: 0 } }), {
@@ -161,9 +162,10 @@ describe("the outlines", () => {
         })
         const curled = strokes
           .filter(
-            ({ name: part, fill }) => fill !== undefined && (hulled.has(part) || /arm|thigh|shin|forearm/.test(part)),
+            ({ name: part, fill }) =>
+              fill !== undefined && (hulled.has(part) || hair.has(part) || /arm|thigh|shin|forearm/.test(part)),
           )
-          .filter(({ d }) => curls(sampled(d)))
+          .filter(({ d, name: part }) => (hair.has(part) ? doublesBack(d) : curls(sampled(d))))
           .map(({ name: part }) => `${name} ${String(turn)} ${part}`)
         expect(curled).toEqual([])
       }
