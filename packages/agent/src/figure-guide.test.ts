@@ -209,6 +209,22 @@ describe("the figure guide", () => {
     expect(saved.fields.result).toEqual(["mesh", 3, 4])
   })
 
+  it("sculpts the pear from the studio page as one smooth skin", { timeout: scriptLimits.ms }, async () => {
+    const script = /\n```\n([\s\S]*?)\n```\n/.exec(studio.split("## Sculpt an organic form")[1] ?? "")?.[1]
+    expect(script).toBeDefined()
+    const send = await newDeck()
+    const made = await send(script!)
+    expect(made.ok, JSON.stringify(made.fields).slice(0, 600)).toBe(true)
+    expect(made.fields.problems).toEqual([])
+    const saved = await send(
+      `get({target:${JSON.stringify(made.fields.result)}}).origin.props.parts.map(p=>[p.shape.kind,p.shape.primitives.length])`,
+    )
+    expect(saved.fields.result).toEqual([
+      ["sculpt", 3],
+      ["sculpt", 1],
+    ])
+  })
+
   it("draws its worked example as sent, a machine of 30 or more parts with one lit", async () => {
     const example = /\n```\n([\s\S]*?)\n```\n/.exec(markdown.split("## A worked example")[1] ?? "")?.[1]
     expect(example, "the worked example holds a code block").toBeDefined()

@@ -1,6 +1,7 @@
 import { counts } from "../../tree/index.js"
 import { figureCaps } from "./facts.js"
 import { triangulate, type Vertex } from "./mesh.js"
+import { isSculpt, sculpt } from "./mesh-sculpt.js"
 import { fail } from "./scene-read.js"
 
 export const meshBudget = counts({
@@ -57,7 +58,7 @@ export function trianglesOf(shape: unknown, room: number): Float64Array {
     record[used++] = n[1]
     record[used++] = n[2]
   }
-  triangulate(shape, (a, b, c) => {
+  ;(isSculpt(shape) ? sculpt : triangulate)(shape, (a, b, c) => {
     if (used === limit) full()
     if (used === record.length) {
       const grown = new Float64Array(Math.min(limit, used * 2))
