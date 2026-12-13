@@ -111,7 +111,8 @@ function systemDrawn(drawing: Drawing, system: System, columns = true) {
     "Call or data flow",
     ...(system.path.length ? ["Part on the path"] : []),
     ...(system.path.length < system.elements.length ? [system.path.length ? "Other part" : "Part"] : []),
-    ...(columns ? [] : ["Layer"]),
+    ...(system.path.length > 1 ? ["Path link"] : []),
+    "Layer",
   ])
 }
 

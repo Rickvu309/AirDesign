@@ -1,7 +1,7 @@
 {
   "block": "architecture",
   "variant": "zoned",
-  "definition": "sha256:4fed8e7ee3d0508961339853a36c820c7cf66ce091c0129ad476d8af06241089",
+  "definition": "sha256:557d24f92f79fe4fc3614f5aa2e2c2991eec66bad556a67a766b1ac7a838322f",
   "checklist": "sha256:76c47d7c6cd79b0beff69a9b91e52bfd05107ec95790c901948b8979f8479f63",
   "judge": {
     "vendor": "openai",
@@ -9,65 +9,65 @@
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:9ad10af7794eaf43cdf54fbac2fc0c5ba9275966a97f7bf1dff29e20c9cb3dee"
+    "house": "sha256:6bcba264e157de0023734e00a998a8bf4894d58b38a9a30cf3da7a9ad2b7bd6d"
   },
   "answers": {
     "house": {
       "architecture-key": {
         "answer": "yes",
-        "evidence": "The key depicts the solid line and triangular tip as Call or data flow, the thick solid outline as Part on the path, and the thin dashed outline as Network zone. The in-place labels name specific calls and zones."
+        "evidence": "The key pairs the solid arrow and triangular tip with Call or data flow, the solid rectangle with Part on the path, and the dashed rectangle with Network zone. These describe the marks without repeating any call, node, or zone name."
       },
       "architecture-one-way-lines": {
         "answer": "yes",
-        "evidence": "The Web shop line has one right-facing tip at Gateway, and the Gateway line has one right-facing tip at Orders API. Both point from the caller to its dependency."
+        "evidence": "The request from Web shop has a single tip at Gateway, and the forwarded request has a single tip at Orders API. Neither line depicts a return flow."
       },
       "architecture-line-labels": {
         "answer": "yes",
-        "evidence": "Gets status reads from Web shop toward Gateway, and Forwards ID reads from Gateway toward Orders API. Each states an action and its object."
+        "evidence": "Gets status reads from Web shop to Gateway, and Forwards ID reads from Gateway to Orders API. Each label states an action and its object in the direction shown."
       },
       "architecture-protocol": {
         "answer": "yes",
-        "evidence": "HTTPS appears below Gets status and again below Forwards ID, covering both links between running parts."
+        "evidence": "HTTPS appears under both Gets status and Forwards ID, identifying the protocol of the Web shop to Gateway and Gateway to Orders API connections."
       },
       "architecture-one-level": {
         "answer": "yes",
-        "evidence": "Web shop, Gateway, and Orders API are each shown as a single runtime element. The network and subnet outlines place those elements, and the cards show no internal components."
+        "evidence": "Web shop, Gateway, and Orders API are each shown as one runtime element with a role and technology line. The network and subnets enclose those elements without breaking any element into internal components."
       },
       "architecture-group-named": {
         "answer": "yes",
-        "evidence": "Order network names the outer dashed boundary, and Public subnet and Private subnet name the two inner dashed boundaries."
+        "evidence": "The outer dashed border reads Order network, and the two inner dashed borders read Public subnet and Private subnet. Internet identifies the external location above Web shop."
       },
       "architecture-consistent-lines": {
         "answer": "yes",
-        "evidence": "Gets status and Forwards ID share the same thin solid navy stroke and filled right-facing triangular tip."
+        "evidence": "Both HTTPS calls use a thin solid navy stroke and a matching filled triangular tip pointing right, with the relationship label in a break in the stroke."
       },
       "architecture-group-enclosure": {
         "answer": "yes",
-        "evidence": "One dashed Order network outline encloses both Gateway and Orders API, and each card also sits entirely within its own dashed subnet outline."
+        "evidence": "One dashed Order network rectangle surrounds both subnets. The inner dashed Public subnet surrounds Gateway, the inner dashed Private subnet surrounds Orders API, and Web shop sits outside the enclosing network."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Web shop, Gateway, and Orders API are centered in bold beneath the icons in their respective cards."
+        "evidence": "Each solid node rectangle has a bold name below its icon: Web shop, Gateway, and Orders API."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "The card titles and role descriptions are nearly black on near-white, and the smaller React, ALB, and Go technology lines are dark slate on the same background."
+        "evidence": "The bold node names and role lines are dark ink on near-white, and even the lighter technology lines, including Load balancer, ALB, use dark slate on the same near-white background."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "The key describes connectors and outlines beneath three horizontally arranged runtime cards. There is no stack of category segments."
+        "evidence": "There is no stack with a separate key. The slide shows three runtime boxes in a horizontal path with nested subnet outlines, and the key explains arrows and borders."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The three key entries sit directly on the near-white canvas below the diagram, with outlines only around the individual border samples."
+        "evidence": "The three key entries sit directly on the slide below Order network, with open space around the whole row."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "The connector sample has a triangular tip, the part sample uses a thick solid rectangle, and the zone sample uses a dashed rectangle. Each matches a distinct mark in the drawing."
+        "evidence": "A triangular tip identifies the call mark by shape, and solid versus dashed rectangle strokes distinguish a runtime element from a network zone even without color."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Call or data flow, Part on the path, and Network zone all appear in near-black text directly on the near-white background."
+        "evidence": "Call or data flow, Part on the path, and Network zone all use dark ink directly on the near-white slide, with the colors of the samples kept in the symbols."
       }
     }
   },
@@ -84,6 +84,74 @@
           "architecture-group-enclosure": {
             "answer": "yes",
             "evidence": "Order network has a single dashed perimeter around both subnets. Each subnet has its own perimeter around its card, with the Internet shop outside."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:4fed8e7ee3d0508961339853a36c820c7cf66ce091c0129ad476d8af06241089",
+      "checklist": "sha256:76c47d7c6cd79b0beff69a9b91e52bfd05107ec95790c901948b8979f8479f63",
+      "images": {
+        "house": "sha256:9ad10af7794eaf43cdf54fbac2fc0c5ba9275966a97f7bf1dff29e20c9cb3dee"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "architecture-key": {
+            "answer": "yes",
+            "evidence": "The key depicts the solid line and triangular tip as Call or data flow, the thick solid outline as Part on the path, and the thin dashed outline as Network zone. The in-place labels name specific calls and zones."
+          },
+          "architecture-one-way-lines": {
+            "answer": "yes",
+            "evidence": "The Web shop line has one right-facing tip at Gateway, and the Gateway line has one right-facing tip at Orders API. Both point from the caller to its dependency."
+          },
+          "architecture-line-labels": {
+            "answer": "yes",
+            "evidence": "Gets status reads from Web shop toward Gateway, and Forwards ID reads from Gateway toward Orders API. Each states an action and its object."
+          },
+          "architecture-protocol": {
+            "answer": "yes",
+            "evidence": "HTTPS appears below Gets status and again below Forwards ID, covering both links between running parts."
+          },
+          "architecture-one-level": {
+            "answer": "yes",
+            "evidence": "Web shop, Gateway, and Orders API are each shown as a single runtime element. The network and subnet outlines place those elements, and the cards show no internal components."
+          },
+          "architecture-group-named": {
+            "answer": "yes",
+            "evidence": "Order network names the outer dashed boundary, and Public subnet and Private subnet name the two inner dashed boundaries."
+          },
+          "architecture-consistent-lines": {
+            "answer": "yes",
+            "evidence": "Gets status and Forwards ID share the same thin solid navy stroke and filled right-facing triangular tip."
+          },
+          "architecture-group-enclosure": {
+            "answer": "yes",
+            "evidence": "One dashed Order network outline encloses both Gateway and Orders API, and each card also sits entirely within its own dashed subnet outline."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Web shop, Gateway, and Orders API are centered in bold beneath the icons in their respective cards."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "The card titles and role descriptions are nearly black on near-white, and the smaller React, ALB, and Go technology lines are dark slate on the same background."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The key describes connectors and outlines beneath three horizontally arranged runtime cards. There is no stack of category segments."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The three key entries sit directly on the near-white canvas below the diagram, with outlines only around the individual border samples."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The connector sample has a triangular tip, the part sample uses a thick solid rectangle, and the zone sample uses a dashed rectangle. Each matches a distinct mark in the drawing."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Call or data flow, Part on the path, and Network zone all appear in near-black text directly on the near-white background."
           }
         }
       }

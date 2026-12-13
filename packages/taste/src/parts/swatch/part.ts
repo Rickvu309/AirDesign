@@ -11,7 +11,18 @@ export const swatch = definePart({
   props: {
     name: text("Swatch"),
     mark: choice(
-      ["square", "part", "selected", "hollow", "anchor", "path", "group", "highlighted-node", "near-critical-node"],
+      [
+        "square",
+        "part",
+        "selected",
+        "hollow",
+        "band",
+        "anchor",
+        "path",
+        "group",
+        "highlighted-node",
+        "near-critical-node",
+      ],
       "square",
     ),
     color: choice(paletteColorVars, "accent1"),
@@ -21,12 +32,13 @@ export const swatch = definePart({
   settings: {
     size: "{part.swatch.size}",
     path: "{part.swatch.path}",
+    band: "{part.swatch.band}",
     edge: "{part.swatch.outline}",
     selected: "{part.swatch.selected}",
     group: "{part.swatch.group}",
     highlight: { opacity: "{part.swatch.highlight.opacity}", weight: "{part.swatch.highlight.weight}" },
   },
-  build: ({ name, mark, color, emphasis }, { size, path: outlineWeight, group, highlight, edge, selected }) => {
+  build: ({ name, mark, color, emphasis }, { size, path: outlineWeight, group, highlight, edge, selected, band }) => {
     if (mark === "anchor") return { type: "frame", name }
     if (mark === "square")
       return {
@@ -44,14 +56,20 @@ export const swatch = definePart({
           ],
         },
       }
-    if (mark === "hollow" || mark === "selected")
+    if (mark === "hollow" || mark === "selected" || mark === "band")
       return {
         type: "shape",
         name,
         props: {
           fills: [],
-          strokes: [{ kind: "solid", color: { var: mark === "selected" ? pathColor : "text2" } }],
-          stroke: { weight: mark === "selected" ? selected : edge, align: "inside", dash: "solid" },
+          strokes: [
+            { kind: "solid", color: mark === "band" ? band : { var: mark === "selected" ? pathColor : "text2" } },
+          ],
+          stroke: {
+            weight: mark === "selected" ? selected : mark === "band" ? group : edge,
+            align: "inside",
+            dash: "solid",
+          },
         },
       }
     if (mark === "group" || mark === "near-critical-node")

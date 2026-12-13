@@ -144,7 +144,7 @@ function keyOf(
     readonly links: readonly ZoneLink[]
     readonly elements: readonly ZonePart[]
   },
-  group?: string,
+  group?: "Layer" | "Network zone" | "band",
 ): Child {
   if (notation === "classic") {
     const zoned = group === "Network zone"
@@ -173,7 +173,15 @@ function keyOf(
   if (path.length > 0) entries.push({ part: "swatch", props: { mark: "selected" }, words: "Part on the path" })
   if (elements.some(({ name }) => !path.includes(name)))
     entries.push({ part: "swatch", props: { mark: "hollow" }, words: path.length ? "Other part" : "Part" })
-  if (group) entries.push({ part: "swatch", props: { mark: "group" }, words: group })
+  if (!all && path.length > 1)
+    entries.push({
+      part: "arrow",
+      props: { treatment, emphasis: "emphasised" },
+      words: "**Path link**",
+      sample: "Key: Path link swatch",
+    })
+  if (group === "band") entries.push({ part: "swatch", props: { mark: "band" }, words: "Layer" })
+  else if (group) entries.push({ part: "swatch", props: { mark: "group" }, words: group })
   return kit.part("legend", { name: "Key", entries, sampleSize: "diagram" }, { sizing: { w: "hug", h: "hug" } })
 }
 
@@ -394,7 +402,7 @@ export const architecture = defineBlock({
           gap: symbols ? "{gap.group}" : "{gap.related}",
           ...(symbols ? { align: "center-center" as const } : {}),
         },
-        [child, keyOf(kit, input)],
+        [child, keyOf(kit, input, symbols ? "band" : undefined)],
       )
     }
     checkPath(path, links, refuse)
