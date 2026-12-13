@@ -1,4 +1,4 @@
-import type * as doom from "@airdesign/doom"
+import * as doom from "@airdesign/doom"
 import { exportBaseName } from "@/export/export-file-name"
 import { kindXml } from "@/export/pptx-kinds"
 import { writePptx, type PptxSlide } from "@/export/pptx-package"
@@ -55,6 +55,11 @@ async function assetPicture(url: string): Promise<Picture> {
   return { bytes, type: "png", w, h, ...(svg ? { svg: new Uint8Array(await blob.arrayBuffer()) } : {}) }
 }
 
+function embeddedPicture(bytes: Uint8Array): Picture | null {
+  const size = doom.mediaSize(bytes)
+  return size === null ? null : { bytes, type: "png", w: size.width, h: size.height }
+}
+
 async function iconPicture(svg: string, w: number, h: number): Promise<Picture> {
   const scale = Math.min(iconScale, iconLimit / Math.max(w, h, 1))
   const blob = new Blob([svg], { type: "image/svg+xml" })
@@ -75,8 +80,14 @@ export async function pptxFile(
   const want = (paints: readonly doom.ResolvedPaint[]) => {
     for (const paint of paints) {
       if (paint.kind !== "image" || loads.has(paint.asset)) continue
-      const url = assetUrl(paint.asset)
-      const load = url === undefined ? Promise.resolve(null) : assetPicture(url).catch(() => null)
+      const embedded = doom.embeddedPng(paint.asset)
+      const url = embedded === null ? assetUrl(paint.asset) : undefined
+      const load =
+        embedded !== null
+          ? Promise.resolve(embeddedPicture(embedded))
+          : url === undefined
+            ? Promise.resolve(null)
+            : assetPicture(url).catch(() => null)
       loads.set(paint.asset, load)
       jobs.push(load.then((picture) => void (picture !== null && pictures.set(assetKey(paint.asset), picture))))
     }

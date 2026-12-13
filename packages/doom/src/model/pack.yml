@@ -1,7 +1,7 @@
 dependencies: []
 enforce_folder_privacy: true
 public: [index.ts]
-max_public_names: 355
+max_public_names: 357
 max_lines: 6260
 door:
   index.ts:
@@ -75,6 +75,7 @@ door:
         zeroBox,
       ]
     doom.ts: [Author, Doom, Edit, Landed, Node, RevisionKey, Run, RunUndo, Write, emptyDoom]
+    embedded-png.ts: [embeddedPng, embeddedPngLimits]
     fold-json.ts: [foldToJson, readFold, readLanded, readRuns, readStoredNode, revsToJson, runsToJson]
     geometry.ts:
       [Arrow, Channel, End, Geometry, Rect, cardinalities, lineArrowheads, pathLimit, readGeometry, readPathData]

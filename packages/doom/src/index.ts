@@ -272,6 +272,8 @@ export {
   isRefusal,
   keptByHand,
   kindOf as layerKind,
+  embeddedPng,
+  embeddedPngLimits,
   limits,
   lineArrowheads,
   lineIcon,

@@ -65,6 +65,19 @@ function paintSketch(context: CanvasRenderingContext2D, sketch: Sketch, size: { 
   const { width, height } = context.canvas
   context.setTransform(width / size.w, 0, 0, height / size.h, 0, 0)
   context.clearRect(0, 0, size.w, size.h)
+  if (sketch.bitmap) {
+    const { width, height, pixels, x, y, w, h } = sketch.bitmap
+    const layer = context.canvas.ownerDocument.createElement("canvas")
+    layer.width = width
+    layer.height = height
+    const write = layer.getContext("2d")
+    if (write) {
+      const image = write.createImageData(width, height)
+      image.data.set(pixels)
+      write.putImageData(image, 0, 0)
+      context.drawImage(layer, x, y, w, h)
+    }
+  }
   context.lineCap = "round"
   context.lineJoin = "round"
   for (const { fill, stroke, paths } of sketch.pieces) {

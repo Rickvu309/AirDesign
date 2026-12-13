@@ -92,6 +92,7 @@ export {
   type Write,
   emptyDoom,
 } from "./doom.js"
+export { embeddedPng, embeddedPngLimits } from "./embedded-png.js"
 export { foldToJson, readFold, readLanded, readRuns, readStoredNode, revsToJson, runsToJson } from "./fold-json.js"
 export {
   type Arrow,

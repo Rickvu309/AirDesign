@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { block, BlockPropertyError, spareHeld } from "@airdesign/taste"
 
 import { refused } from "../answer.js"
+import { handBackIfDrawn } from "../call-budget.js"
 import { blockPictures, expanded, roomOf } from "../block-edit.js"
 import { blockFreeBox, freeBelow, spareBack, underTitle } from "../block-free-box.js"
 import { belowMinimum } from "../box-minimum.js"
@@ -60,9 +61,13 @@ async function insertBlock(at: OperationContext, fields: Readonly<Record<string,
   }
   let natural: doom.TreeNode | undefined
   const own = () => (natural ??= drawn())
-  const free = () => blockFreeBox(at.view, into.id, String(name), own())
+  const free = async () => {
+    const piece = own()
+    await handBackIfDrawn()
+    return blockFreeBox(at.view, into.id, String(name), piece)
+  }
   const spot = given.box === undefined ? undefined : spotOf(given.box, () => tried())
-  const first = given.box === undefined ? free() : { box: given.box }
+  const first = given.box === undefined ? await free() : { box: given.box }
   const spare =
     spot !== undefined ? spareBack(at.view, into.id, spot) : "fields" in first ? spareHeld(at.view, into.id) : undefined
   if (spare !== undefined) await at.edit({ op: "update", target: spare.target, box: { h: spare.h } })
@@ -72,7 +77,7 @@ async function insertBlock(at: OperationContext, fields: Readonly<Record<string,
       ? { box: { ...spot, h: reach } }
       : spare === undefined || spot !== undefined
         ? first
-        : free()
+        : await free()
   if ("fields" in placed) at.refuse(placed)
   const top = spot !== undefined ? underTitle(at.view, into.id, spot) : "top" in placed && placed.top === true
   const reached =

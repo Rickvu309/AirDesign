@@ -29,9 +29,15 @@ export async function pictureSizes(
 ): Promise<Pictures> {
   const all = imageAssets(fold, slides)
   const assets = all.filter((asset) => readStoredPicture(asset) !== undefined)
-  const unstored = all.filter((asset) => readStoredPicture(asset) === undefined)
+  const embedded = new Map<string, Natural>()
+  for (const asset of all) {
+    const bytes = doom.embeddedPng(asset)
+    const size = bytes && doom.mediaSize(bytes)
+    if (size) embedded.set(asset, size)
+  }
+  const unstored = all.filter((asset) => !embedded.has(asset) && readStoredPicture(asset) === undefined)
   if (assets.length === 0 || host.images === undefined)
-    return { sizes: new Map(), unread: new Set(unstored), unchecked: assets.length > 0 }
+    return { sizes: embedded, unread: new Set(unstored), unchecked: assets.length > 0 }
   const found = await host.images(deck, assets)
   const sizes = new Map(
     [...found.values()].flatMap((image) =>
@@ -51,5 +57,5 @@ export async function pictureSizes(
   }
   const unread = new Set([...unstored, ...assets.filter(gone)])
   const unchecked = assets.some((asset) => found.get(asset)?.ok !== true && !gone(asset))
-  return { sizes, unread, unchecked }
+  return { sizes: new Map([...sizes, ...embedded]), unread, unchecked }
 }

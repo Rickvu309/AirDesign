@@ -23,6 +23,15 @@ export type Laid = { readonly doom: Doom; readonly drawn: Resolved; readonly var
 type Flat = readonly [number, number]
 export type SketchPaint = { readonly color: string; readonly opacity?: number; readonly weight: number }
 export type Sketch = {
+  readonly bitmap?: {
+    readonly pixels: Uint8ClampedArray
+    readonly width: number
+    readonly height: number
+    readonly x: number
+    readonly y: number
+    readonly w: number
+    readonly h: number
+  }
   readonly pieces: readonly {
     readonly fill?: SketchPaint
     readonly stroke?: SketchPaint

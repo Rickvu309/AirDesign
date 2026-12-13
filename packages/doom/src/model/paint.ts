@@ -1,3 +1,4 @@
+import { embeddedPng, embeddedPngLimits } from "./embedded-png.js"
 import {
   type Reader,
   boolean,
@@ -7,6 +8,7 @@ import {
   matching,
   object,
   oneOf,
+  reject,
   rememberExpectation,
   shaped,
   variant,
@@ -97,6 +99,13 @@ const fraction = finite(0, 1)
 const filter = finite(-1, 1)
 const onPaint = { opacity: fraction, visible: boolean }
 
+const shortAsset = words(128, 1)
+const readAsset: Reader<string> = shaped((raw) => {
+  if (typeof raw !== "string" || !raw.startsWith("data:")) return shortAsset(raw)
+  if (raw.length > embeddedPngLimits.chars) return reject("limit")
+  return embeddedPng(raw) === null ? reject() : raw
+}, shortAsset)
+
 export const readPaint: Reader<Paint> = variant("kind", {
   solid: object({ color: readColor }, onPaint),
   gradient: object(
@@ -108,7 +117,7 @@ export const readPaint: Reader<Paint> = variant("kind", {
     onPaint,
   ),
   image: object(
-    { asset: words(128, 1), fit: literal(["fill", "fit", "crop", "tile"]) },
+    { asset: readAsset, fit: literal(["fill", "fit", "crop", "tile"]) },
     {
       ...onPaint,
       crop: object({ x: fraction, y: fraction, w: fraction, h: fraction }),

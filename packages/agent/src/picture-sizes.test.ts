@@ -1,6 +1,6 @@
 import { storedPicture } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
-import { testTheme } from "@airdesign/doom/testing"
+import { embeddedPngArt, testTheme } from "@airdesign/doom/testing"
 import { expect, it } from "vitest"
 
 import { callTool, type DeckHost, type Session } from "./index.js"
@@ -13,7 +13,7 @@ function plantedDeck(): doom.Doom {
   const { doom: start } = doom.doomFromTree({ theme: testTheme, slides: [{ name: "Title", children: [] }] })
   const [slide] = doom.slidesOf(start)
   let key: doom.OrderKey | null = null
-  const writes = [...planted, stored].flatMap((asset, at): doom.Write[] => {
+  const writes = [...planted, stored, embeddedPngArt].flatMap((asset, at): doom.Write[] => {
     const node = doom.nodeId(`p:${String(at + 1)}`)
     key = doom.orderKeyBetween(key, null)
     return [
@@ -49,5 +49,6 @@ it("sizes only stored pictures, so a deck holding web addresses or brands makes 
   const session: Session = { agent: "aira", mint: () => "m1", once: "read" }
   const { fields } = await callTool("airdesign_execute", { script: "get()", deck: "planted" }, session, host)
   expect(fields).toMatchObject({ result: expect.anything() })
+  expect(JSON.stringify(fields)).not.toContain(embeddedPngArt)
   expect(asked).toEqual([stored])
 })

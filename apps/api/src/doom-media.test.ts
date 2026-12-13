@@ -1,8 +1,10 @@
-import { createHash } from "node:crypto"
+import { createHash, randomBytes } from "node:crypto"
+import { deflateSync } from "node:zlib"
 import { Client } from "pg"
 import { afterAll, beforeAll, expect, it } from "vitest"
 import { accountRoutes } from "@airdesign/catalog"
-import { limits } from "@airdesign/doom"
+import { embeddedPngLimits, limits } from "@airdesign/doom"
+import { embeddedPngArt } from "@airdesign/doom/testing"
 
 import { ask, signInByCode, postgresInfo, serve } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail, type OriginalUpload } from "./index.js"
@@ -211,4 +213,74 @@ it("refuses a picture a person's edit names by a web address or a brand, and kee
     [id, layer, JSON.stringify(picture(old).value)],
   )
   expect((await edit("dim", [picture(old, { opacity: 0.5 })])).json).toMatchObject({ ok: true })
+})
+
+function crc(bytes: Buffer): number {
+  let c = 0xffffffff
+  for (const byte of bytes) {
+    c ^= byte
+    for (let k = 0; k < 8; k += 1) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1
+  }
+  return (c ^ 0xffffffff) >>> 0
+}
+
+function chunk(kind: string, data: Buffer): Buffer {
+  const typed = Buffer.concat([Buffer.from(kind, "latin1"), data])
+  const length = Buffer.alloc(4)
+  length.writeUInt32BE(data.length)
+  const sum = Buffer.alloc(4)
+  sum.writeUInt32BE(crc(typed))
+  return Buffer.concat([length, typed, sum])
+}
+
+function noisyPng(width: number, height: number): string {
+  const header = Buffer.alloc(13)
+  header.writeUInt32BE(width, 0)
+  header.writeUInt32BE(height, 4)
+  header.set([8, 6, 0, 0, 0], 8)
+  const rows = Buffer.concat(
+    Array.from({ length: height }, () => Buffer.concat([Buffer.from([0]), randomBytes(width * 4)])),
+  )
+  const png = Buffer.concat([
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    chunk("IHDR", header),
+    chunk("IDAT", deflateSync(rows)),
+    chunk("IEND", Buffer.alloc(0)),
+  ])
+  return `data:image/png;base64,${png.toString("base64")}`
+}
+
+it("saves an embedded PNG figure with its layer and opens it again, and refuses any other data address", async () => {
+  const id = await deck()
+  const layer = "f:1"
+  const large = noisyPng(400, 290)
+  expect(large.length).toBeGreaterThan(embeddedPngLimits.chars * 0.9)
+  expect(large.length).toBeLessThanOrEqual(embeddedPngLimits.chars)
+  const edit = (once: string, writes: readonly unknown[]) =>
+    post("/doom/edit", { deck: id, edit: { once, author: { kind: "person", id: "tab" }, writes } })
+  const fill = (asset: string) => ({ node: layer, prop: "fills", value: [{ kind: "image", asset, fit: "fill" }] })
+  const placed = await edit("place", [
+    { node: layer, prop: "type", value: "shape" },
+    { node: layer, prop: "parent", value: { id: "s:3", at: "a5" } },
+    { node: layer, prop: "box", value: { x: 0, y: 0, w: 100, h: 100, rotation: 0, flipH: false, flipV: false } },
+    fill(embeddedPngArt),
+  ])
+  expect(placed.json).toMatchObject({ ok: true })
+  const rev = (placed.json as { rev: number }).rev
+  expect((await edit("large", [{ ...fill(large), base: rev }])).json).toMatchObject({ ok: true })
+  const opened = await post("/doom/open", { deck: id })
+  expect(opened.json).toMatchObject({ fold: { nodes: { [layer]: { fills: [{ kind: "image", asset: large }] } } } })
+  const saved = (opened.json as { rev: number }).rev
+  for (const asset of [
+    "data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=",
+    "data:text/html,<script>alert(1)</script>",
+    embeddedPngArt.replace("base64,", "base64, "),
+    noisyPng(410, 300),
+  ])
+    expect((await edit(`bad ${asset.slice(0, 40)}`, [{ ...fill(asset), base: saved }])).json).toMatchObject({
+      ok: false,
+      refusal: "edit",
+      node: layer,
+      prop: "fills",
+    })
 })

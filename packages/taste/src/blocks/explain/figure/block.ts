@@ -15,7 +15,18 @@ import {
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
-import { type Scene, figureCaps, liveFigure, paintFigure, readScene, seenAs } from "../../../families/figures/index.js"
+import {
+  type Scene,
+  type Studio,
+  readStudio,
+  liveStudio,
+  paintStudio,
+  figureCaps,
+  liveFigure,
+  paintFigure,
+  readScene,
+  seenAs,
+} from "../../../families/figures/index.js"
 import { viseCamera, viseGroups, viseParts } from "./sample.js"
 
 type Fields = Readonly<Record<string, string | number | readonly number[]>>
@@ -36,7 +47,8 @@ const listed = <T extends Fields>(list: Property<readonly T[]>): Property<readon
   accepts: (value): value is readonly T[] => Array.isArray(value) && value.every(isObject),
 })
 
-function litOf(scene: Scene) {
+function litOf(scene: Scene | Studio) {
+  if ("lit" in scene) return scene.lit
   const seen = seenAs(scene)
   const lit = new Set(
     [...scene.parts, ...scene.arrows].filter((part) => seen(part).tone === "lit").map((part) => part.name),
@@ -44,7 +56,7 @@ function litOf(scene: Scene) {
   return (on: string) => lit.has(on)
 }
 
-const labelsOf = (kit: Kit, scene: Scene) => {
+const labelsOf = (kit: Kit, scene: Scene | Studio) => {
   const w = kit.number("{sizing.figure.label.w}")
   const lit = litOf(scene)
   return {
@@ -82,7 +94,7 @@ const leastOf = (
   return { w, h: Math.ceil(labels + headerOf(title.trim(), subtitle.trim(), kit, w)) }
 }
 
-const looks = (kit: Kit, scene: Scene) => ({
+const looks = (kit: Kit, scene: Scene | Studio) => ({
   labels: labelsOf(kit, scene),
   pad: kit.number("{sizing.figure.pad}"),
   shade: [
@@ -124,6 +136,7 @@ const looks = (kit: Kit, scene: Scene) => ({
 })
 
 const guidance = [
+  "For a photorealistic component, use studio instead of the technical drawing rules below. Set studio to { materials: [{ name, color: six-digit hex, metalness, roughness, emission }], light: [right, down, toward viewer], exposure }. Use parts of { name, material: name, shape, at, rotate, scale, group, repeat }. Read the figure skill for shapes, details and examples. Studio allows intersecting surfaces and arbitrary color.",
   "Draw a real machine whose working is the point of the slide: 30 or more small, precise parts in world units, z up, standing on the ground with no base plate or ruler.",
   "Solids are box { at: lowest corner, size: [w, d, h], round, bevel }, cylinder { at: centre of its base, radius, height } and rod { at: centre of its start, axis x or y, length, radius }. Details sit on a box, cylinder or rod named by on: ticks { at, axis x or y, length, every, major, mark } or { at: centre, axis round, radius, count, major, mark }, knurl { count }, ring { at, radius }, dots { at, columns, rows, gap } and needle { at, length, turn }. An arrow { on: a part's name, and one of move or turn: +x, -x or x for both ways along or round an axis, move: forward or back along a pipe, or through: +x through a body } shows how that part moves and moves with it.",
   `Round parts are turned { at, axis x, y or z, profile: [[position, radius], ...] } for a pulley, flange, bell, knob or gear blank, its profile 2 to ${String(figureCaps.profile)} pairs from end to end, two pairs at one position making a step, and ball { at: centre, radius }. A pipe or cable is pipe { points: [[x, y, z], ...], radius, bend, collars: [{ at: 0 to 1 along it, radius, length }] }: 2 to ${String(figureCaps.route)} points, bend the radius its centre line turns on, at least 1.5 times the pipe radius and 2.5 times when left out, collars on straight legs. End a pipe on a flat face.`,
@@ -142,12 +155,18 @@ export const figure = defineBlock({
   props: {
     title: text("", titleMeaning),
     subtitle: text("", subtitleMeaning),
+    studio: field<Fields>(
+      "{ materials, light?, exposure? } for detailed 3D surfaces, or {} for a technical drawing",
+      {},
+    ),
     camera: field<Angles>("{ azimuth: -360 to 360, elevation: 10 to 80 } in degrees", counts(viseCamera)),
     pose: field<{ readonly apart: number }>("{ apart: 0 to 1 }", { apart: 0 }),
     groups: listed(list(item("{ name, apart: [x, y, z] }"), viseGroups, figureCaps.groups)),
     parts: listed(
       list(
-        item("a box, cylinder, rod, turned, ball, pipe, ticks, knurl, ring, dots, needle or arrow"),
+        item(
+          "a studio part with material and shape, or a box, cylinder, rod, turned, ball, pipe, ticks, knurl, ring, dots, needle or arrow",
+        ),
         viseParts,
         figureCaps.parts,
       ),
@@ -160,13 +179,15 @@ export const figure = defineBlock({
   fitWidth: true,
   fitHeight: true,
   build: ({ title, subtitle, ...scene }, kit, _form, width, height): LayoutFrame => {
-    const read = readScene(scene)
+    const { studio, ...technical } = scene
+    const read = Object.keys(studio).length ? readStudio(scene) : readScene(technical)
     const gap = kit.number("{space.300}")
     const w = width ?? kit.number("{layout.region.body.w}")
     const header = chartHeader({ title: title.trim(), subtitle: subtitle.trim() }, kit)
     const used = headerOf(title.trim(), subtitle.trim(), kit, w)
     const room = { w, h: Math.max(gap, (height ?? kit.number("{layout.region.body.h}")) - used) }
-    const painted = paintFigure(read, { ...room, ...looks(kit, read) })
+    const frame = { ...room, ...looks(kit, read) }
+    const painted = "lit" in read ? paintStudio(read, frame) : paintFigure(read, frame)
     if (!painted.fits)
       throw new BlockPropertyError(
         "parts",
@@ -226,7 +247,9 @@ export const figure = defineBlock({
     )
   },
   sketch: ({ title: _title, subtitle: _subtitle, ...scene }, kit, theme, { w, h, rough }) => {
-    const read = readScene(scene)
+    const { studio, ...technical } = scene
+    const read = Object.keys(studio).length ? readStudio(scene) : readScene(technical)
+    if ("lit" in read) return liveStudio(read, { w, h, ...looks(kit, read) }, rough === true)
     return liveFigure(
       read,
       { w, h, ...looks(kit, read) },

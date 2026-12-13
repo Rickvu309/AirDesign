@@ -5,6 +5,9 @@ type Paint = doom.ResolvedPaint
 
 export type AssetUrl = (asset: string) => string | undefined
 
+export const shownAsset = (assetUrl: AssetUrl, asset: string): string | undefined =>
+  doom.embeddedPng(asset) === null ? assetUrl(asset) : asset
+
 const stopText = (stops: readonly { readonly at: number; readonly color: string }[]) =>
   stops.map((stop) => `${stop.color} ${String(Math.round(stop.at * 10_000) / 100)}%`).join(", ")
 
@@ -60,7 +63,7 @@ export function paintLook(paint: Paint, assetUrl: AssetUrl): CSSProperties | nul
           ? `radial-gradient(closest-side, ${stopText(paint.stops)})`
           : `linear-gradient(${String(paint.angle + 90)}deg, ${stopText(paint.stops)})`,
     }
-  const url = assetUrl(paint.asset)
+  const url = shownAsset(assetUrl, paint.asset)
   if (url === undefined) return null
   const look = imageLook(paint, url)
   return paint.recolor === undefined ? look : recolored(look, paint.recolor)

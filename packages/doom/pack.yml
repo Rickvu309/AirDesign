@@ -3,7 +3,7 @@ enforce_public_types: true
 public:
   runtime: [src/index.ts]
   testing: [src/testing/index.ts]
-max_public_names: 354
+max_public_names: 356
 max_lines: 380
 door:
   src/index.ts:
@@ -119,6 +119,8 @@ door:
         isLive,
         isRefusal,
         kindOf as layerKind,
+        embeddedPng,
+        embeddedPngLimits,
         limits,
         lineArrowheads,
         lineIcon,
