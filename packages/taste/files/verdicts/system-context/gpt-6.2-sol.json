@@ -1,0 +1,101 @@
+{
+  "block": "system-context",
+  "definition": "sha256:c8f15858d242f6266b05bb4583d87ff5549ef85ca83136a8b43de13606380c30",
+  "checklist": "sha256:a4ec1312ef2012a6a82fb6bb0c6f7396bb11a3f3c4123c0fa9579f85eeef05c6",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-13",
+  "images": {
+    "house": "sha256:1fae428f05ecb125bf638f9f71216b27f757f908c28406c083574d9435b3d552"
+  },
+  "answers": {
+    "house": {
+      "system-context-one-system": {
+        "answer": "yes",
+        "evidence": "Library Loans occupies the emphasized center, with the member and librarian to its sides and Library catalogue and Email service above and below."
+      },
+      "system-context-direct-neighbours": {
+        "answer": "yes",
+        "evidence": "Both side actors have arrows directly into Library Loans. Its vertical arrows go directly to Library catalogue and Email service."
+      },
+      "system-context-level": {
+        "answer": "yes",
+        "evidence": "The five boxes are typed Person or Software system. The arrows describe renewals, returns, stock and due dates with no protocol labels or internal units shown."
+      },
+      "system-context-element-type": {
+        "answer": "yes",
+        "evidence": "Library member and Librarian show Person plus Borrows books and Helps borrowers. The three software-system cards describe tracking loans, listing books or sending notices."
+      },
+      "system-context-scope-title": {
+        "answer": "yes",
+        "evidence": "The upper-left title says Library Loans system context, naming the centered system and the diagram type in one line."
+      },
+      "system-context-key": {
+        "answer": "no",
+        "evidence": "The footer explains solid border treatments and arrow direction, but omits the person silhouette and the distinct catalogue, stacked-layer and envelope glyphs used on the boxes."
+      },
+      "system-context-relationship": {
+        "answer": "yes",
+        "evidence": "Renews books in and Records returns in read toward the central box. Queries stock in and Sends due dates to read away from it. Each line ends in one tip."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every box has a bold name: Library member, Library catalogue, Library Loans, Librarian and Email service."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The final line in each side actor box says Person. The center, top and bottom boxes each explicitly say Software system."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Library Loans says Tracks book loans. Its four neighbours say Lists books, Borrows books, Helps borrowers and Sends notices in their respective cards."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "No container or component is drawn. Library Loans appears as a whole software system surrounded by two people and two external software systems."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The legend maps the thick rectangular border to System in scope, matching Library Loans, and the thin rectangle to Outside the system, matching the four surrounding cards."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The scoped Library Loans card alone has the saturated navy outline, and all four external cards use the same slate outline regardless of whether they depict a person or a system."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The Email service and Librarian cards use dark names and responsibilities on white. Their smaller Software system and Person labels also appear in dark slate on white."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The title joins the exact central box name Library Loans to the words system context."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large bold Library Loans system context heading uses near-black ink directly on the white slide."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The cards directly name the actors and software systems. The separate key explains the scope border that distinguishes the central card and the meaning of the arrow tip."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "There is no segmented stack with a separate key. The stacked-layer glyph is a single icon inside Library Loans, and the footer explains box scope and arrow direction."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The scope, outside and direction entries form an open row along the lower left. Only the individual outline samples have frames."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The heavy frame for System in scope matches the heavy perimeter of Library Loans by line weight. The thinner frame and pointed arrow sample can also be matched without hue."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "System in scope, Outside the system and Direction of interaction all use dark text on the plain white area under the boxes."
+      }
+    }
+  }
+}

@@ -34,18 +34,13 @@ export const swatch = definePart({
   settings: {
     size: "{part.swatch.size}",
     path: "{part.swatch.path}",
-    band: "{part.swatch.band}",
-    bandOpacity: "{part.swatch.bandOpacity}",
     disc: "{part.swatch.disc}",
     edge: "{part.swatch.outline}",
     selected: "{part.swatch.selected}",
     group: "{part.swatch.group}",
     highlight: { opacity: "{part.swatch.highlight.opacity}", weight: "{part.swatch.highlight.weight}" },
   },
-  build: (
-    { name, mark, color, emphasis },
-    { size, path: outlineWeight, group, highlight, edge, selected, band, bandOpacity, disc },
-  ) => {
+  build: ({ name, mark, color, emphasis }, { size, path: outlineWeight, group, highlight, edge, selected, disc }) => {
     if (mark === "anchor") return { type: "frame", name }
     if (mark === "square")
       return {
@@ -75,7 +70,7 @@ export const swatch = definePart({
         },
       }
     if (mark === "band")
-      return { type: "shape", name, props: { fills: [{ kind: "solid", color: band, opacity: bandOpacity }] } }
+      return { type: "shape", name, props: { fills: [{ kind: "solid", color: { var: "background2" } }] } }
     if (mark === "hollow" || mark === "selected")
       return {
         type: "shape",
