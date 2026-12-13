@@ -412,3 +412,27 @@ it("reads a block folder's drawing and leaves its test, measure and fixture alon
     [125, 294],
   )
 })
+
+it("reads the shape library a block draws from as drawing data, not design values", (what) => {
+  const root = mkdtempSync(path.join(tmpdir(), "typed-values-"))
+  execFileSync("git", ["init", "-q"], { cwd: root })
+  const write = (file, text) => {
+    mkdirSync(path.dirname(path.join(root, file)), { recursive: true })
+    writeFileSync(path.join(root, file), text)
+  }
+  write(
+    "packages/taste/src/shapes.ts",
+    'import { shapes as leafy } from "./families/leafy/index.js"\nexport const all = leafy',
+  )
+  write("packages/taste/src/families/leafy/index.ts", "export const shapes = { tip: { size: 44 } }")
+  write("packages/taste/src/families/rooms/index.ts", "export const wall = { width: 30 }")
+  write(
+    "packages/taste/src/blocks/scene.ts",
+    'import { shapes } from "../families/leafy/index.js"\nimport { wall } from "../families/rooms/index.js"\nconst width = 12\nexport const drawn = [shapes, wall, width]',
+  )
+  same(
+    what,
+    typedValues(root).map(({ value }) => value),
+    [12, 30],
+  )
+})

@@ -1,7 +1,10 @@
 import { type Flat, type Point, type View, facing } from "./camera.js"
 import { backdropFacts as f } from "./facts.js"
 import { fittingOf } from "./fittings.js"
+import { artPiece } from "./art.js"
 import { flat } from "./ground.js"
+import type { Inked } from "./ink.js"
+import { outdoorMarks } from "./outdoor.js"
 import {
   type Mark,
   type Paint,
@@ -23,6 +26,7 @@ export type Piece = {
   readonly lo: Point
   readonly hi: Point
   readonly groups: (view: View, light: Flat, time: Time) => readonly (readonly Mark[])[]
+  readonly art?: (view: View, light: Flat, time: Time) => readonly Inked[]
 }
 
 type Wall = {
@@ -429,6 +433,17 @@ export function piecesOf(things: readonly Thing[]): readonly Piece[] {
   return things.flatMap((thing, index): readonly Piece[] => {
     const hi = plus(thing.at, thing.size)
     if (thing.kind === "room") return [room(thing)]
+    if (thing.kind === "shape") return [artPiece(thing)]
+    if (thing.kind === "water" || thing.kind === "field" || thing.kind === "path")
+      return [
+        {
+          name: thing.name,
+          stage: "solid",
+          lo: thing.at,
+          hi,
+          groups: (_view, _light, time) => [outdoorMarks(thing, time)],
+        },
+      ]
     if (thing.kind === "desk" || thing.kind === "chair" || thing.kind === "stool") return furniture(thing, index)
     const fitting = fittingOf(thing, (whole, suffix, lo, top) => part(whole, suffix, lo, top, index))
     if (fitting !== undefined) return fitting

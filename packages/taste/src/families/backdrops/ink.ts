@@ -25,6 +25,7 @@ export type Inked = {
   readonly fill?: Paint
   readonly weight?: number
   readonly rings: readonly Ring[]
+  readonly paths?: readonly string[]
 }
 type Shot = {
   readonly pieces: readonly Piece[]
@@ -230,28 +231,63 @@ function layersOf(group: Group, weights: readonly number[]): readonly Inked[] {
   return layers
 }
 
+type Art = { readonly name: string; readonly layers: readonly Inked[] }
+type Pending = { readonly box: Bounds; readonly group?: Group; readonly art?: Art }
+
+const boxOfPaths = (paths: readonly string[]) => {
+  const numbers = paths.flatMap((d) => d.match(/-?[\d.]{1,12}/g)?.map(Number) ?? [])
+  return around(numbers.flatMap((value, at): Flat[] => (at % 2 === 0 ? [[value, numbers[at + 1] ?? value]] : [])))
+}
+
+export function mergedArt(arts: readonly Art[]): readonly Inked[] {
+  const kinds = new Map<string, Inked[]>()
+  for (const { name, layers } of arts) {
+    const sign = layers
+      .map((layer) => `${layer.name.slice(name.length)}|${layer.fill ?? ""}|${(layer.weight ?? 0).toFixed(1)}`)
+      .join("/")
+    const found = kinds.get(sign)
+    kinds.set(
+      sign,
+      found === undefined
+        ? [...layers]
+        : found.map((layer, at) => ({ ...layer, paths: [...layer.paths!, ...layers[at]!.paths!] })),
+    )
+  }
+  return [...kinds.values()].flat()
+}
+
 export function inkShot(shot: Shot): readonly Inked[] {
   const { view, light, time } = shot
   const weights = weightsOf(view, shot.lines)
   const margin = Math.max(...weights) / 2
   const layers: Inked[] = [...backdropOf(shot)]
-  const batch: Group[] = []
+  const pending: Pending[] = []
   const flush = () => {
-    if (batch.length === 0) return
-    const [first, ...rest] = batch
-    for (const other of rest) first!.absorb(other)
-    layers.push(...layersOf(first!, weights))
-    batch.length = 0
+    const groups = pending.flatMap(({ group }) => (group === undefined ? [] : [group]))
+    const [first, ...rest] = groups
+    if (first !== undefined) {
+      for (const other of rest) first.absorb(other)
+      layers.push(...layersOf(first, weights))
+    }
+    layers.push(...mergedArt(pending.flatMap(({ art }) => (art === undefined ? [] : [art]))))
+    pending.length = 0
   }
-  for (const piece of paintOrder(shot.pieces, view))
+  const add = (item: Pending) => {
+    if (pending.some((each) => overlap(each.box, item.box))) flush()
+    pending.push(item)
+  }
+  for (const piece of paintOrder(shot.pieces, view)) {
     for (const marks of piece.groups(view, light, time)) {
       const group = new Group()
       group.names.push(piece.name)
       for (const mark of marks) markInto(group, mark, view, margin)
       if (group.box === nowhere) continue
-      if (batch.some((each) => each.meets(group))) flush()
-      batch.push(group)
+      add({ box: group.box, group })
     }
+    const art = piece.art?.(view, light, time) ?? []
+    if (art.length > 0)
+      add({ box: boxOfPaths(art.flatMap(({ paths }) => paths ?? [])), art: { name: piece.name, layers: art } })
+  }
   flush()
   return layers
 }

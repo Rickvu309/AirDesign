@@ -1,9 +1,9 @@
 dependencies: [packages/doom, packages/taste/src/families/shapes]
 enforce_folder_privacy: true
-visible_to: []
+visible_to: [packages/taste/src/families/backdrops]
 public: [index.ts]
 max_public_names: 2
-max_lines: 720
+max_lines: 2560
 layout: ["*.ts"]
 door:
   index.ts:

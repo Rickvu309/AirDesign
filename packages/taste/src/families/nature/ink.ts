@@ -28,7 +28,7 @@ export function blade(x: number, y: number, u: number, v: number, width: number,
   )
 }
 
-type Brush = {
+export type Brush = {
   random: (min?: number, max?: number) => number
   density: number
   wind: number

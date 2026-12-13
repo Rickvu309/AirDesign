@@ -4,7 +4,7 @@ import { placed } from "../shapes/index.js"
 import { shapes } from "./index.js"
 
 it("offers a nature collection", () => {
-  expect(Object.keys(shapes).length).toBeGreaterThanOrEqual(13)
+  expect(Object.keys(shapes).length).toBeGreaterThanOrEqual(40)
 })
 
 for (const [name, shape] of Object.entries(shapes)) {
