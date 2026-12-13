@@ -36,7 +36,7 @@
   "rules": [
     {
       "id": "high-availability-one-region",
-      "rule": "Does one named region contain at least two named availability zones, each shown accepting production traffic in the normal state?",
+      "rule": "Does one named region contain at least two named availability zones, with the normal state, every zone serving production traffic, stated on the slide?",
       "source": {
         "id": "G4-NET-AWS-STATIC",
         "section": "Static stability patterns / Active-active on Availability Zones example: A load-balanced service"
@@ -54,7 +54,7 @@
     },
     {
       "id": "high-availability-shared-group",
-      "rule": "Does a named serving group visibly span its member zones, with the scope of the shared load balancer clear?",
+      "rule": "Is each serving group that spans the zones named once, in the region heading or a frame, with the scope of the shared load balancer clear?",
       "source": {
         "id": "G4-NET-AWS-STATIC",
         "section": "Static stability patterns / Active-active on Availability Zones example: “an Auto Scaling group that spans the three Availability Zones” behind one Application Load Balancer"
@@ -81,7 +81,7 @@
     },
     {
       "id": "high-availability-key",
-      "rule": "Can a reader tell every line style, border and mark from a label in place, with a key drawn only for a mark that has two plausible readings, repeating nothing already labelled?",
+      "rule": "Can a reader tell every line style, border and mark from a label in place, read the one heavier coloured route as the relationship the slide is about, and find a key only for a mark that has two plausible readings, repeating nothing already labelled?",
       "source": {
         "id": "C4C",
         "section": "Elements and Relationships (meaning of visual encodings), and Notation / Diagrams (key or legend) in C4N"

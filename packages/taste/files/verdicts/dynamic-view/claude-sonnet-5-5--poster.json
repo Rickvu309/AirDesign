@@ -1,57 +1,57 @@
 {
   "block": "dynamic-view",
   "variant": "poster",
-  "definition": "sha256:c16a87cec36994a08e6855f1e6d8af0e74a7af7387c0bcdd4cc0d4b71552eebf",
+  "definition": "sha256:83c7bfc6944f82914c64ac07f6b2b0769497d8db680b8a6b273863c151cbf97a",
   "checklist": "sha256:4cb3df3dd9d1921b7fa990e4e0876787bde5a1f0e94c316d9964149fd1aacf70",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-13",
   "images": {
-    "house": "sha256:ed1713dd055eef9c594fab94b723ad87adc1c7f44c4a2df65d61068f51bb89d5"
+    "house": "sha256:58c64b2ed56711115e53a2063217109166c4b6d2367e3ee64be9506bc872e88e"
   },
   "answers": {
     "house": {
       "dynamic-view-scenario": {
         "answer": "yes",
-        "evidence": "Scope caption reads 'Open the web app: Serverless web application dynamic view (containers)', naming the scenario and the system; title adds the Cognito sign-in then CloudFront flow."
+        "evidence": "The subtitle Open the web app: Serverless web application dynamic view (containers) names one scenario and the system."
       },
       "dynamic-view-static-topology": {
         "answer": "yes",
-        "evidence": "Numbered badges 1-6 sit on arrows between the seven boxes (Client, Cognito, CloudFront, S3, API Gateway, Lambda, DynamoDB); each box appears once and no inactive context elements are drawn."
+        "evidence": "Six numbered circles sit on links among Client, Cognito, S3, CloudFront, API Gateway, Lambda and DynamoDB, each participant drawn once."
       },
       "dynamic-view-level": {
         "answer": "yes",
-        "evidence": "Only a PERSON Client and AWS service containers (Cognito, CloudFront, S3, API Gateway, Lambda, DynamoDB) are shown; no components or deeper internals are drawn."
+        "evidence": "All seven participants are a person and containers or services at one level; no components inside Lambda or CloudFront are drawn."
       },
       "dynamic-view-story-order": {
         "answer": "yes",
-        "evidence": "Steps run 1 Sign in, 2 Request the app, 3 Fetch static files, 4 Forward API calls, 5 Invoke the handler, 6 Read and write data, matching the title's story; no relationship is reused so no repeat numbers are needed."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each icon box carries a bold name and one-line role (e.g. 'Amazon S3 / Stores static files'), and each numbered badge maps to a legend line below, so the target of every label is clear."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Box names such as Amazon Cognito, S3 and API Gateway reuse the same terms as the title ('Cognito', 'S3', 'the API') and the step list ('Fetch static files', 'Forward API calls')."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with category labels: the exhibit is a flow diagram of icon boxes joined by numbered arrows."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Abbreviations S3, API, HTTPS and SDK are standard terms; S3 and API already appear in the title, and no invented short forms were introduced to fit boxes (names like 'Amazon API Gateway' are spelled out)."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy text on white or light grey (#f2f4f8-like) boxes and white numerals in dark circles give high contrast well above 4.5:1."
+        "evidence": "Steps read 1 Sign in, 2 Request the app, 3 Fetch static files, 4 Forward API calls, 5 Invoke the handler, 6 Read and write data."
       },
       "dynamic-view-activity-key": {
         "answer": "yes",
-        "evidence": "The only link style is a solid dark arrow with a numbered circle badge (1-6); the key below lists all six with labels and protocols (e.g. 1 Sign in (HTTPS), 6 Read and write data (SDK)). No background topology links or zone boundary outlines are drawn, only light grey node tiles, so no unexplained style exists."
+        "evidence": "All six links share one thick blue numbered style and each is named in place (Sign in, Request the app, Fetch static files, Forward API calls, Invoke the handler, Read and write data) with a protocol under it; the icon nodes sit unframed on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each blue action label and grey protocol label (HTTPS, Invoke, SDK) sits beside its own numbered arrow."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline wording signs users in and serves the app from S3 and the API matches labels Sign in and Fetch static files."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; icons joined by numbered arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only HTTPS, SDK and AWS service names appear; none were coined to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bright blue action labels and slate protocol labels on white are above 4.5:1."
       }
     }
   },
@@ -256,6 +256,58 @@
           "dynamic-view-activity-key": {
             "answer": "no",
             "evidence": "The only legend is the list of six numbered step descriptions at the bottom; there is no key explaining the link style, the grey box background topology or any zone boundary styling."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:c16a87cec36994a08e6855f1e6d8af0e74a7af7387c0bcdd4cc0d4b71552eebf",
+      "checklist": "sha256:4cb3df3dd9d1921b7fa990e4e0876787bde5a1f0e94c316d9964149fd1aacf70",
+      "images": {
+        "house": "sha256:ed1713dd055eef9c594fab94b723ad87adc1c7f44c4a2df65d61068f51bb89d5"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "dynamic-view-scenario": {
+            "answer": "yes",
+            "evidence": "Scope caption reads 'Open the web app: Serverless web application dynamic view (containers)', naming the scenario and the system; title adds the Cognito sign-in then CloudFront flow."
+          },
+          "dynamic-view-static-topology": {
+            "answer": "yes",
+            "evidence": "Numbered badges 1-6 sit on arrows between the seven boxes (Client, Cognito, CloudFront, S3, API Gateway, Lambda, DynamoDB); each box appears once and no inactive context elements are drawn."
+          },
+          "dynamic-view-level": {
+            "answer": "yes",
+            "evidence": "Only a PERSON Client and AWS service containers (Cognito, CloudFront, S3, API Gateway, Lambda, DynamoDB) are shown; no components or deeper internals are drawn."
+          },
+          "dynamic-view-story-order": {
+            "answer": "yes",
+            "evidence": "Steps run 1 Sign in, 2 Request the app, 3 Fetch static files, 4 Forward API calls, 5 Invoke the handler, 6 Read and write data, matching the title's story; no relationship is reused so no repeat numbers are needed."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each icon box carries a bold name and one-line role (e.g. 'Amazon S3 / Stores static files'), and each numbered badge maps to a legend line below, so the target of every label is clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Box names such as Amazon Cognito, S3 and API Gateway reuse the same terms as the title ('Cognito', 'S3', 'the API') and the step list ('Fetch static files', 'Forward API calls')."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels: the exhibit is a flow diagram of icon boxes joined by numbered arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Abbreviations S3, API, HTTPS and SDK are standard terms; S3 and API already appear in the title, and no invented short forms were introduced to fit boxes (names like 'Amazon API Gateway' are spelled out)."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on white or light grey (#f2f4f8-like) boxes and white numerals in dark circles give high contrast well above 4.5:1."
+          },
+          "dynamic-view-activity-key": {
+            "answer": "yes",
+            "evidence": "The only link style is a solid dark arrow with a numbered circle badge (1-6); the key below lists all six with labels and protocols (e.g. 1 Sign in (HTTPS), 6 Read and write data (SDK)). No background topology links or zone boundary outlines are drawn, only light grey node tiles, so no unexplained style exists."
           }
         }
       }

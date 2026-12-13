@@ -1,10 +1,9 @@
-import { zoneLook } from "../../../families/zones/index.js"
 import { choice, counts, filled, items } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { posterFills } from "../../../families/zones/index.js"
 import { checkStepInput, checkSteps, refusal, stepRoute } from "../../../families/flows/index.js"
+import { zoneLayout, type ZoneLink } from "../../../families/zones/index.js"
 import { zonePosterPage } from "../../../families/zones/index.js"
-import { stepPoster } from "./step-poster.js"
 
 const refuse = refusal("dynamic-view")
 const alternatives =
@@ -180,26 +179,36 @@ export const dynamicView = defineBlock({
         const does = told.get(hop(link.from, link.to))
         return does === undefined ? link : { ...link, says: does }
       })
+      const numbered = steps.map(({ from, to }) => drawn.find((link) => link.from === from && link.to === to)!)
       return zonePosterPage(
-        zoneLook(kit),
+        kit,
         "Dynamic view poster",
         [
           { text: title, size: "heading" },
-          { text: caption, size: "small" },
+          { text: `${caption}; each numbered link is a step, listed below`, size: "small" },
         ],
-        [],
+        zones.length === 0 ? [] : [{ mark: "frame", words: "Dashed frame: system or container" }],
         refuse,
         (room) =>
-          stepPoster(
+          zoneLayout(
             {
               parts: parts.map((part) => (part.type.trim().toLowerCase() === scope ? { ...part, type: "" } : part)),
+              zones,
               links: drawn,
-              steps,
-              width: room.number("{sizing.zonePoster.w}"),
-              height: room.number("{sizing.zonePoster.h}"),
+              limits,
+              growth: 1,
+              form: "poster",
+              spread: true,
+              poster: {
+                numbered: numbered satisfies readonly ZoneLink[],
+                stepColumns: Math.min(steps.length, kit.number("{sizing.stepRoute.columns}")),
+                iconsAbove: true,
+                columnGap: room.number("{layout.zonePoster.numberedGap}"),
+              },
+              refuse,
             },
             room,
-          ),
+          ).child,
       )
     }
     return stepRoute(

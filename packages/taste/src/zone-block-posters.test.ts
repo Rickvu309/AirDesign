@@ -93,9 +93,12 @@ describe.each(names)("%s at poster size", (name) => {
 })
 
 describe.each(stepped)("%s poster steps", (name) => {
-  it("keys no mark its label or solid frame already explains", () => {
+  it("keeps the key to the marks nothing labels in place", () => {
     const keys = textsNamed(laid(name, sample(name)), /^Key words \d+$/)
-    expect(keys.filter((words) => !words.startsWith("Unlabelled line: "))).toEqual([])
+    expect(keys.filter((words) => !words.startsWith("Unlabelled line: "))).toEqual([
+      expect.stringMatching(/^Dashed frame: /),
+      expect.stringMatching(/^Numbered step /),
+    ])
   })
 
   it("writes each Steps entry from its link's action and how it travels", () => {
@@ -180,9 +183,13 @@ describe("hub-and-spoke-network poster limits", () => {
     ).toThrow(/up to 10 parts.*split it into two diagrams, one per group of spokes/)
   })
 
-  it("draws the route as thick lines with no key for its solid frames", () => {
+  it("draws the route as thick lines and keys the plain link", () => {
     const keys = textsNamed(laid("hub-and-spoke-network", props), /^Key words \d+$/)
-    expect(keys.filter((words) => /^(Dashed frame|Thick line): /.test(words))).toEqual([])
+    expect(keys).toEqual([
+      expect.stringMatching(/^Dashed frame: /),
+      "Unlabelled line: VNet peering",
+      expect.stringMatching(/^Thick line: /),
+    ])
   })
 
   it("asks for a verb phrase on each step", () => {

@@ -1,76 +1,15 @@
 {
   "block": "architecture",
   "variant": "zoned",
-  "definition": "sha256:557d24f92f79fe4fc3614f5aa2e2c2991eec66bad556a67a766b1ac7a838322f",
-  "checklist": "sha256:76c47d7c6cd79b0beff69a9b91e52bfd05107ec95790c901948b8979f8479f63",
+  "definition": "sha256:4e7eb68122a57c07c84c56cc54d7eab35e04a566a8ae2d75cbcd41fc4c4efe7b",
+  "checklist": "sha256:4e7caea127d55fd8fad78acfac11a31375a9ad3204df259191ce5d80ccfbe821",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
   "date": "2026-12-13",
-  "images": {
-    "house": "sha256:6bcba264e157de0023734e00a998a8bf4894d58b38a9a30cf3da7a9ad2b7bd6d"
-  },
-  "answers": {
-    "house": {
-      "architecture-key": {
-        "answer": "yes",
-        "evidence": "The key pairs the solid arrow and triangular tip with Call or data flow, the solid rectangle with Part on the path, and the dashed rectangle with Network zone. These describe the marks without repeating any call, node, or zone name."
-      },
-      "architecture-one-way-lines": {
-        "answer": "yes",
-        "evidence": "The request from Web shop has a single tip at Gateway, and the forwarded request has a single tip at Orders API. Neither line depicts a return flow."
-      },
-      "architecture-line-labels": {
-        "answer": "yes",
-        "evidence": "Gets status reads from Web shop to Gateway, and Forwards ID reads from Gateway to Orders API. Each label states an action and its object in the direction shown."
-      },
-      "architecture-protocol": {
-        "answer": "yes",
-        "evidence": "HTTPS appears under both Gets status and Forwards ID, identifying the protocol of the Web shop to Gateway and Gateway to Orders API connections."
-      },
-      "architecture-one-level": {
-        "answer": "yes",
-        "evidence": "Web shop, Gateway, and Orders API are each shown as one runtime element with a role and technology line. The network and subnets enclose those elements without breaking any element into internal components."
-      },
-      "architecture-group-named": {
-        "answer": "yes",
-        "evidence": "The outer dashed border reads Order network, and the two inner dashed borders read Public subnet and Private subnet. Internet identifies the external location above Web shop."
-      },
-      "architecture-consistent-lines": {
-        "answer": "yes",
-        "evidence": "Both HTTPS calls use a thin solid navy stroke and a matching filled triangular tip pointing right, with the relationship label in a break in the stroke."
-      },
-      "architecture-group-enclosure": {
-        "answer": "yes",
-        "evidence": "One dashed Order network rectangle surrounds both subnets. The inner dashed Public subnet surrounds Gateway, the inner dashed Private subnet surrounds Orders API, and Web shop sits outside the enclosing network."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Each solid node rectangle has a bold name below its icon: Web shop, Gateway, and Orders API."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "The bold node names and role lines are dark ink on near-white, and even the lighter technology lines, including Load balancer, ALB, use dark slate on the same near-white background."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "There is no stack with a separate key. The slide shows three runtime boxes in a horizontal path with nested subnet outlines, and the key explains arrows and borders."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The three key entries sit directly on the slide below Order network, with open space around the whole row."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "A triangular tip identifies the call mark by shape, and solid versus dashed rectangle strokes distinguish a runtime element from a network zone even without color."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Call or data flow, Part on the path, and Network zone all use dark ink directly on the near-white slide, with the colors of the samples kept in the symbols."
-      }
-    }
-  },
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:d3f28ae8d3b7b44b4525bf805321af061c92a26b20fe22d2dd7a8b66254c7544",
@@ -155,6 +94,160 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:557d24f92f79fe4fc3614f5aa2e2c2991eec66bad556a67a766b1ac7a838322f",
+      "checklist": "sha256:76c47d7c6cd79b0beff69a9b91e52bfd05107ec95790c901948b8979f8479f63",
+      "images": {
+        "house": "sha256:6bcba264e157de0023734e00a998a8bf4894d58b38a9a30cf3da7a9ad2b7bd6d"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "architecture-key": {
+            "answer": "yes",
+            "evidence": "The key pairs the solid arrow and triangular tip with Call or data flow, the solid rectangle with Part on the path, and the dashed rectangle with Network zone. These describe the marks without repeating any call, node, or zone name."
+          },
+          "architecture-one-way-lines": {
+            "answer": "yes",
+            "evidence": "The request from Web shop has a single tip at Gateway, and the forwarded request has a single tip at Orders API. Neither line depicts a return flow."
+          },
+          "architecture-line-labels": {
+            "answer": "yes",
+            "evidence": "Gets status reads from Web shop to Gateway, and Forwards ID reads from Gateway to Orders API. Each label states an action and its object in the direction shown."
+          },
+          "architecture-protocol": {
+            "answer": "yes",
+            "evidence": "HTTPS appears under both Gets status and Forwards ID, identifying the protocol of the Web shop to Gateway and Gateway to Orders API connections."
+          },
+          "architecture-one-level": {
+            "answer": "yes",
+            "evidence": "Web shop, Gateway, and Orders API are each shown as one runtime element with a role and technology line. The network and subnets enclose those elements without breaking any element into internal components."
+          },
+          "architecture-group-named": {
+            "answer": "yes",
+            "evidence": "The outer dashed border reads Order network, and the two inner dashed borders read Public subnet and Private subnet. Internet identifies the external location above Web shop."
+          },
+          "architecture-consistent-lines": {
+            "answer": "yes",
+            "evidence": "Both HTTPS calls use a thin solid navy stroke and a matching filled triangular tip pointing right, with the relationship label in a break in the stroke."
+          },
+          "architecture-group-enclosure": {
+            "answer": "yes",
+            "evidence": "One dashed Order network rectangle surrounds both subnets. The inner dashed Public subnet surrounds Gateway, the inner dashed Private subnet surrounds Orders API, and Web shop sits outside the enclosing network."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each solid node rectangle has a bold name below its icon: Web shop, Gateway, and Orders API."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "The bold node names and role lines are dark ink on near-white, and even the lighter technology lines, including Load balancer, ALB, use dark slate on the same near-white background."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "There is no stack with a separate key. The slide shows three runtime boxes in a horizontal path with nested subnet outlines, and the key explains arrows and borders."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The three key entries sit directly on the slide below Order network, with open space around the whole row."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "A triangular tip identifies the call mark by shape, and solid versus dashed rectangle strokes distinguish a runtime element from a network zone even without color."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Call or data flow, Part on the path, and Network zone all use dark ink directly on the near-white slide, with the colors of the samples kept in the symbols."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "house",
+          "rule": "architecture-key",
+          "reasons": ["The sheet was redrawn as the zones hub; Opus 5.5 and Sonnet 5.5 judged the new drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "architecture-one-way-lines",
+          "reasons": ["The sheet was redrawn as the zones hub; Opus 5.5 and Sonnet 5.5 judged the new drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "architecture-line-labels",
+          "reasons": ["The sheet was redrawn as the zones hub; Opus 5.5 and Sonnet 5.5 judged the new drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "architecture-protocol",
+          "reasons": ["The sheet was redrawn as the zones hub; Opus 5.5 and Sonnet 5.5 judged the new drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "architecture-one-level",
+          "reasons": ["The sheet was redrawn as the zones hub; Opus 5.5 and Sonnet 5.5 judged the new drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "architecture-group-named",
+          "reasons": ["The sheet was redrawn as the zones hub; Opus 5.5 and Sonnet 5.5 judged the new drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "architecture-consistent-lines",
+          "reasons": ["The sheet was redrawn as the zones hub; Opus 5.5 and Sonnet 5.5 judged the new drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "architecture-group-enclosure",
+          "reasons": ["The sheet was redrawn as the zones hub; Opus 5.5 and Sonnet 5.5 judged the new drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "node-name",
+          "reasons": ["The sheet was redrawn as the zones hub; Opus 5.5 and Sonnet 5.5 judged the new drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "node-contrast",
+          "reasons": ["The sheet was redrawn as the zones hub; Opus 5.5 and Sonnet 5.5 judged the new drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "legend-stack-order",
+          "reasons": ["The sheet was redrawn as the zones hub; Opus 5.5 and Sonnet 5.5 judged the new drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "legend-unboxed",
+          "reasons": ["The sheet was redrawn as the zones hub; Opus 5.5 and Sonnet 5.5 judged the new drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "legend-second-cue",
+          "reasons": ["The sheet was redrawn as the zones hub; Opus 5.5 and Sonnet 5.5 judged the new drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "legend-contrast",
+          "reasons": ["The sheet was redrawn as the zones hub; Opus 5.5 and Sonnet 5.5 judged the new drawing"],
+          "settledBy": []
+        }
+      ]
     }
   ]
 }

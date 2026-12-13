@@ -52,16 +52,17 @@ const twoZones = {
 }
 
 describe("posters that trace a route", () => {
-  it("draws a dynamic view as a poster with large symbols and each step numbered on its link", () => {
+  it("draws a dynamic view as a poster with large icons above each name and its steps below", () => {
     const laid = laidBlock("dynamic-view", dynamicViewPoster)
     expect(laid.problems).toEqual([])
     expect(largest(laid.texts)).toBeGreaterThan(24)
     const icon = laid.boxes.get("Amazon S3 icon")!
-    const tile = laid.boxes.get("Amazon S3")!
+    const card = laid.boxes.get("Amazon S3")!
     expect(icon.w).toBeGreaterThan(64)
-    expect(tile.w).toBe(tile.h)
-    expect(laid.names).toContain("AWS Lambda to Amazon DynamoDB step 6")
-    expect(laid.names).not.toContain("Step 6 description")
+    expect(icon.y + icon.h).toBeLessThanOrEqual(laid.boxes.get("Amazon S3 label")!.y)
+    expect(laid.boxes.get("Steps")!.y).toBeGreaterThan(card.y + card.h)
+    expect(laid.names).toContain("Step 6 description")
+    expect(laid.names).not.toContain("Steps heading")
   })
 
   it("refuses a poster step that repeats a link, since each link carries one number", () => {
@@ -76,6 +77,7 @@ describe("posters that trace a route", () => {
     const laid = laidBlock("high-availability", twoZones)
     expect(laid.problems).toEqual([])
     expect(laid.names).not.toContain("Steps")
+    expect(laid.names).toContain("Key mark 2")
     expect(largest(laid.texts)).toBeGreaterThan(24)
   })
 })

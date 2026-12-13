@@ -23,7 +23,6 @@ import { litLines } from "./zone-route-look.js"
 import { layerClash } from "./layer-clash.js"
 import { type Dash, dashedLines, solidZone } from "./zone-dashes.js"
 import { posterLayout, type PosterOptions } from "./zone-poster.js"
-import { zoneLook } from "./poster-marks.js"
 import { checkPath } from "./zone-path.js"
 import { type Channel, connect, type Gutter, linkRoom, zoneArrows, type ZoneLink } from "./zone-links.js"
 import { checkLinks } from "./zone-check-links.js"
@@ -379,7 +378,7 @@ export function zoneLayout(
         shaded,
         refuse,
       },
-      anatomy ? zoneLook(kit) : kit,
+      kit,
     )
   }
   const fixed = routing === "lanes"

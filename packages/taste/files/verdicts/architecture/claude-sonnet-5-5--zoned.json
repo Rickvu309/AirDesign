@@ -1,73 +1,49 @@
 {
   "block": "architecture",
   "variant": "zoned",
-  "definition": "sha256:557d24f92f79fe4fc3614f5aa2e2c2991eec66bad556a67a766b1ac7a838322f",
-  "checklist": "sha256:76c47d7c6cd79b0beff69a9b91e52bfd05107ec95790c901948b8979f8479f63",
+  "definition": "sha256:4e7eb68122a57c07c84c56cc54d7eab35e04a566a8ae2d75cbcd41fc4c4efe7b",
+  "checklist": "sha256:4e7caea127d55fd8fad78acfac11a31375a9ad3204df259191ce5d80ccfbe821",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:6bcba264e157de0023734e00a998a8bf4894d58b38a9a30cf3da7a9ad2b7bd6d"
+    "house": "sha256:cbeb53b4d3841a2645936f30e840c188f0cc5639d10e6e759ddece2a5e080ca6"
   },
   "answers": {
     "house": {
       "architecture-key": {
         "answer": "yes",
-        "evidence": "Key has a navy arrow 'Call or data flow', a thick navy box 'Part on the path' and a dashed box 'Network zone', covering the single arrow style, the thick node border and the dashed zone borders actually used."
+        "evidence": "Both blue arrows are labelled in place (Gets status HTTPS, Forwards ID HTTPS), and the Order network, Public subnet and Private subnet frames each carry a titled header with an icon, so every line and border reads from its own label."
       },
       "architecture-one-way-lines": {
         "answer": "yes",
-        "evidence": "Two lines, Web shop to Gateway and Gateway to Orders API, each with one arrowhead at the right end only."
+        "evidence": "Web shop to Gateway and Gateway to Orders API each have one arrowhead at the dependency end."
       },
       "architecture-line-labels": {
         "answer": "yes",
-        "evidence": "Lines are labelled 'Gets status' and 'Forwards ID', specific verb phrases that read left to right with the arrows."
+        "evidence": "Lines are labelled Gets status and Forwards ID, specific intents that read in the arrow direction."
       },
       "architecture-protocol": {
         "answer": "yes",
-        "evidence": "Both lines carry HTTPS beneath the verb label."
+        "evidence": "Both lines name HTTPS beneath their intent label."
       },
       "architecture-one-level": {
         "answer": "yes",
-        "evidence": "Only three runtime containers (Web shop, Gateway, Orders API) with the network zones around them; no internals of the gateway or API are drawn."
+        "evidence": "Only three containers, Web shop (React), Gateway (ALB) and Orders API (Go), plus network boundaries; no component internals."
       },
       "architecture-group-named": {
         "answer": "yes",
-        "evidence": "The dashed boundaries are named Order network, Public subnet and Private subnet, each with an icon chip and label."
+        "evidence": "Boundaries are titled Order network, Public subnet and Private subnet; the Internet word above Web shop is a node caption, not a boundary."
       },
       "architecture-consistent-lines": {
         "answer": "yes",
-        "evidence": "Both connectors are the same navy, same thin weight and same filled arrowhead."
+        "evidence": "Both relationships are identical thick blue solid lines with the same filled arrowhead."
       },
       "architecture-group-enclosure": {
         "answer": "yes",
-        "evidence": "Gateway sits inside a dashed Public subnet box and Orders API inside a dashed Private subnet box, both within the dashed Order network; Web shop is a lone node with only an 'Internet' caption and no drawn boundary, which is a minor inconsistency."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Bold names Web shop, Gateway and Orders API appear inside each thick navy box."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Names and descriptions are near-black on white; grey tech lines ('Web app, React', 'Load balancer, ALB') and zone labels are mid-dark grey on white, above 4.5:1 by eye."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack with a separate key: the picture is three boxes in a row joined by two arrows inside dashed zones."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The key row below the dashed Order network has no surrounding box, only swatches and text on white."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Entries differ by shape and line type: an arrow, a solid thick rectangle and a dashed rectangle, each with a text label."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Key labels are dark grey-navy text on white, well above 4.5:1 by eye."
+        "evidence": "Gateway is inside the Public subnet frame, Orders API inside the Private subnet frame, and both are inside the Order network outline."
       }
     }
   },
@@ -636,6 +612,74 @@
           "legend-contrast": {
             "answer": "yes",
             "evidence": "Key text 'Call or data flow', 'Part on the path' and 'Network zone' is dark navy on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:557d24f92f79fe4fc3614f5aa2e2c2991eec66bad556a67a766b1ac7a838322f",
+      "checklist": "sha256:76c47d7c6cd79b0beff69a9b91e52bfd05107ec95790c901948b8979f8479f63",
+      "images": {
+        "house": "sha256:6bcba264e157de0023734e00a998a8bf4894d58b38a9a30cf3da7a9ad2b7bd6d"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "architecture-key": {
+            "answer": "yes",
+            "evidence": "Key has a navy arrow 'Call or data flow', a thick navy box 'Part on the path' and a dashed box 'Network zone', covering the single arrow style, the thick node border and the dashed zone borders actually used."
+          },
+          "architecture-one-way-lines": {
+            "answer": "yes",
+            "evidence": "Two lines, Web shop to Gateway and Gateway to Orders API, each with one arrowhead at the right end only."
+          },
+          "architecture-line-labels": {
+            "answer": "yes",
+            "evidence": "Lines are labelled 'Gets status' and 'Forwards ID', specific verb phrases that read left to right with the arrows."
+          },
+          "architecture-protocol": {
+            "answer": "yes",
+            "evidence": "Both lines carry HTTPS beneath the verb label."
+          },
+          "architecture-one-level": {
+            "answer": "yes",
+            "evidence": "Only three runtime containers (Web shop, Gateway, Orders API) with the network zones around them; no internals of the gateway or API are drawn."
+          },
+          "architecture-group-named": {
+            "answer": "yes",
+            "evidence": "The dashed boundaries are named Order network, Public subnet and Private subnet, each with an icon chip and label."
+          },
+          "architecture-consistent-lines": {
+            "answer": "yes",
+            "evidence": "Both connectors are the same navy, same thin weight and same filled arrowhead."
+          },
+          "architecture-group-enclosure": {
+            "answer": "yes",
+            "evidence": "Gateway sits inside a dashed Public subnet box and Orders API inside a dashed Private subnet box, both within the dashed Order network; Web shop is a lone node with only an 'Internet' caption and no drawn boundary, which is a minor inconsistency."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Bold names Web shop, Gateway and Orders API appear inside each thick navy box."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Names and descriptions are near-black on white; grey tech lines ('Web app, React', 'Load balancer, ALB') and zone labels are mid-dark grey on white, above 4.5:1 by eye."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key: the picture is three boxes in a row joined by two arrows inside dashed zones."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key row below the dashed Order network has no surrounding box, only swatches and text on white."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Entries differ by shape and line type: an arrow, a solid thick rectangle and a dashed rectangle, each with a text label."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key labels are dark grey-navy text on white, well above 4.5:1 by eye."
           }
         }
       }

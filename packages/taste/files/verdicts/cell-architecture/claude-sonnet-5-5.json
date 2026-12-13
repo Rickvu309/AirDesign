@@ -1,68 +1,44 @@
 {
   "block": "cell-architecture",
-  "definition": "sha256:340241297c42be5bebefd4d6dfa42e5cd95e4681925c25f3a7cb937c1fc5069d",
-  "checklist": "sha256:273d9960d8f415814cb8f01296f72b646d466bb4b96d52eb17afe15c235a73b9",
+  "definition": "sha256:d3f28ebdba07e37fbe596c6f878f02ca828d68b5f59ab68fc1f51eb34c6f1e85",
+  "checklist": "sha256:8aa4558e742d15a72820023a457b1d75b488748b890fd7a7c0b9165e5e605806",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-13",
   "images": {
-    "house": "sha256:fa46b4ee8448045d07314c53dbe42f1fe4b452d0c25cf74d1358e5732e7a6d8d"
+    "house": "sha256:f384c1fc5e0ad537ad5c90db19fcd212193939a14a11639b38b1dc837174cff7"
   },
   "answers": {
     "house": {
       "cell-architecture-assignment": {
         "answer": "yes",
-        "evidence": "The CELL ROUTER card 'Route 53' states 'Key: customer name', and its two links read 'Names A–M HTTPS' to Cell 1 and 'Names N–Z HTTPS' to Cell 2."
+        "evidence": "Route 53 states Key: customer name, and its two lines are labelled Names A–M HTTPS to Cell 1 and Names N–Z HTTPS to Cell 2."
       },
       "cell-architecture-replica": {
         "answer": "yes",
-        "evidence": "Cell 1 and Cell 2 each sit in a dashed named boundary holding an AWS Fargate 'Orders API' and an Amazon Aurora 'Orders table' linked by SQL."
+        "evidence": "Cell 1 and Cell 2 frames each hold Orders API (AWS Fargate) and Orders table (Amazon Aurora) joined by SQL."
       },
       "cell-architecture-shared-routing": {
         "answer": "yes",
-        "evidence": "The Route 53 router sits at far left outside both dashed cell boundaries, while each Orders API and Orders table pair sits inside its own cell."
+        "evidence": "Route 53 sits left of and outside both cell frames, while each Orders table sits inside its own cell."
       },
       "cell-architecture-failure": {
         "answer": "yes",
-        "evidence": "Only Cell 2 is marked: its title says 'Cell 2, failed (database down: 50% of orders)' and both its cards have a blue border and pale blue shade."
+        "evidence": "Cell 2 is titled failed (database down: 50% of orders) and drawn faded with dashed lines, combining shade, pattern and text."
       },
       "cell-architecture-unaffected": {
         "answer": "yes",
-        "evidence": "The 'Names A–M HTTPS' line from the router runs to the unshaded Cell 1, which keeps its grey cards while Cell 2 is failed."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The bold near-black title 'Cell 2's database failure stops half the orders' is on white."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Cards carry bold names Route 53, Orders API and Orders table in each cell."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on pale grey or pale blue cards stays well above 4.5:1."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack: the key is one swatch, 'Shaded: part of the failed cell', under the diagram."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The single swatch with its text sits on the bare white background with no enclosing box."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "The key swatch has a heavy blue outline and the failed cards repeat it, and Cell 2's title also says 'failed', so the match does not rely on colour alone."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "The key text 'Shaded: part of the failed cell' is dark navy on white."
+        "evidence": "A solid blue line labelled Names A–M HTTPS runs to Cell 1 Orders API and then SQL to its Orders table."
       },
       "cell-architecture-key": {
         "answer": "yes",
-        "evidence": "Key has one entry, a blue-bordered pale swatch 'Shaded: part of the failed cell', matching the two shaded Cell 2 boxes; dashed Cell 1/Cell 2 borders are titled in place and arrows carry SQL/HTTPS labels, so nothing is repeated."
+        "evidence": "The dashed grey route is labelled Names N–Z HTTPS and the faded icons sit under the frame title 'Cell 2, failed (database down: 50% of orders)', while the solid blue route is labelled Names A–M HTTPS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headline on white and slate layer headers Routing layer, Service and Database."
       }
     }
   },
@@ -159,6 +135,70 @@
           "cell-architecture-key": {
             "answer": "yes",
             "evidence": "The key explains the blue-bordered shaded swatch as 'part of the failed cell'; the dashed cell boundaries and the links are labelled in place by Cell names and Names A–M, SQL and HTTPS captions."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:340241297c42be5bebefd4d6dfa42e5cd95e4681925c25f3a7cb937c1fc5069d",
+      "checklist": "sha256:273d9960d8f415814cb8f01296f72b646d466bb4b96d52eb17afe15c235a73b9",
+      "images": {
+        "house": "sha256:fa46b4ee8448045d07314c53dbe42f1fe4b452d0c25cf74d1358e5732e7a6d8d"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "cell-architecture-assignment": {
+            "answer": "yes",
+            "evidence": "The CELL ROUTER card 'Route 53' states 'Key: customer name', and its two links read 'Names A–M HTTPS' to Cell 1 and 'Names N–Z HTTPS' to Cell 2."
+          },
+          "cell-architecture-replica": {
+            "answer": "yes",
+            "evidence": "Cell 1 and Cell 2 each sit in a dashed named boundary holding an AWS Fargate 'Orders API' and an Amazon Aurora 'Orders table' linked by SQL."
+          },
+          "cell-architecture-shared-routing": {
+            "answer": "yes",
+            "evidence": "The Route 53 router sits at far left outside both dashed cell boundaries, while each Orders API and Orders table pair sits inside its own cell."
+          },
+          "cell-architecture-failure": {
+            "answer": "yes",
+            "evidence": "Only Cell 2 is marked: its title says 'Cell 2, failed (database down: 50% of orders)' and both its cards have a blue border and pale blue shade."
+          },
+          "cell-architecture-unaffected": {
+            "answer": "yes",
+            "evidence": "The 'Names A–M HTTPS' line from the router runs to the unshaded Cell 1, which keeps its grey cards while Cell 2 is failed."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold near-black title 'Cell 2's database failure stops half the orders' is on white."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Cards carry bold names Route 53, Orders API and Orders table in each cell."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on pale grey or pale blue cards stays well above 4.5:1."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: the key is one swatch, 'Shaded: part of the failed cell', under the diagram."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The single swatch with its text sits on the bare white background with no enclosing box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The key swatch has a heavy blue outline and the failed cards repeat it, and Cell 2's title also says 'failed', so the match does not rely on colour alone."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The key text 'Shaded: part of the failed cell' is dark navy on white."
+          },
+          "cell-architecture-key": {
+            "answer": "yes",
+            "evidence": "Key has one entry, a blue-bordered pale swatch 'Shaded: part of the failed cell', matching the two shaded Cell 2 boxes; dashed Cell 1/Cell 2 borders are titled in place and arrows carry SQL/HTTPS labels, so nothing is repeated."
           }
         }
       }

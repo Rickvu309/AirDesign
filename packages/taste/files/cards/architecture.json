@@ -32,7 +32,7 @@
   "rules": [
     {
       "id": "architecture-key",
-      "rule": "Can a reader tell every line style, border and mark from a label in place, with a key drawn only for a mark that has two plausible readings, repeating nothing already labelled?",
+      "rule": "Can a reader tell every line style, border and mark from a label in place, read the one heavier coloured route as the relationship the slide is about, and find a key only for a mark that has two plausible readings, repeating nothing already labelled?",
       "source": {
         "id": "C4N",
         "section": "Diagrams / Diagram key/legend; C4C Relationships and Elements (arrow heads, line styles, border styles)"
@@ -86,7 +86,7 @@
     },
     {
       "id": "architecture-consistent-lines",
-      "rule": "Do relationships of the same kind use the same line weight, line type and arrowhead everywhere on the diagram?",
+      "rule": "Do relationships of the same kind share one line type and arrowhead everywhere, with only the highlighted route set apart in colour and weight?",
       "source": {
         "id": "FIELD-azure-well-architected-architecture-design-diagrams",
         "section": "Diagramming practices / Maintain consistency; Avoid ambiguous lines"

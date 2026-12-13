@@ -1,94 +1,184 @@
 {
   "block": "kubernetes-cluster",
   "variant": "poster",
-  "definition": "sha256:2c60087e6c026d93161f74ee5312f8771bc2c57fdefe2d80d0a90cc8c8c64547",
+  "definition": "sha256:5362e9b309977204af9fc14116e5d3e474dd7d63adbb81f7b7640bd2ec4deda5",
   "checklist": "sha256:759c7b9c08bca567c9462810c504d4a6d7aa1837a553d4eb196c5ffd65eba5a4",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-13",
   "images": {
-    "house": "sha256:388f34e4e68152e2587abb57d70f88f2031dc200257b5cde42abe015c03b4e7b"
+    "house": "sha256:90dc456730f01440c088f6e318ab769c76e1adabe4e35ed69a70f2427dba6fd4"
   },
   "answers": {
     "house": {
       "kubernetes-cluster-control-plane": {
         "answer": "yes",
-        "evidence": "Control plane frame at the top with API server, Scheduler, Controllers, etcd store cards, apart from the shaded node groups."
+        "evidence": "A dashed Control plane frame at the top lists API server, Scheduler, Controllers and etcd store, above the node groups."
       },
       "kubernetes-cluster-namespace": {
         "answer": "yes",
-        "evidence": "shop namespace and payments namespace frames hold their Services and Pods, with node groups drawn as blue shaded columns."
+        "evidence": "shop namespace holds checkout and cart and payments namespace holds payments and ledger, with the blue General-purpose and Memory-optimised bands as placement."
       },
       "kubernetes-cluster-placement": {
         "answer": "yes",
-        "evidence": "checkout and payments Pods sit in the General-purpose node group column; cart and ledger Pods in Memory-optimised."
+        "evidence": "checkout Pods and payments Pods lie in the General-purpose band; cart Pods and ledger Pods in the Memory-optimised band."
       },
       "kubernetes-cluster-replica-scope": {
         "answer": "yes",
-        "evidence": "Cards say 'Desired: 3', 'Desired: 2', 'Desired: 3', 'Desired: 3'."
+        "evidence": "Pod groups state Desired: 3, Desired: 2, Desired: 3 and Desired: 3, naming desired Pods."
       },
       "kubernetes-cluster-selects": {
         "answer": "yes",
-        "evidence": "Both Services show selector app=checkout or app=payments with 'selects' arrows to Pods carrying the same label."
+        "evidence": "Each Service shows its selector, app=checkout and app=payments, with a selects arrow to Pods labelled the same value."
       },
       "kubernetes-cluster-focus": {
         "answer": "yes",
-        "evidence": "Blue thick path follows payments Service → payments Pods → SQL → ledger Pods; checkout to cart is grey context."
+        "evidence": "A thick blue path highlights payments selector to payments Pods to ledger Pods while the checkout and cart row stays grey context."
       },
       "kubernetes-cluster-key": {
         "answer": "yes",
-        "evidence": "Key 'Thick line: the followed path' explains the blue arrows; other marks are labelled in place."
+        "evidence": "A key at top right explains Thick line: the followed path; dashed frames and shaded bands are titled in place."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "'selects', 'Redis' and 'SQL' sit on their own arrows."
+        "evidence": "Redis and SQL labels sit over their own arrows between the Pod groups, and selects labels hug the Service-to-Pod arrows."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Desired', 'selector' and 'namespace' wording is consistent across both namespaces and the title."
+        "evidence": "The headline says memory-optimised nodes, matching the Memory-optimised node group band."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: two namespace frames with grey cards sitting over two pale blue node-group columns."
+        "evidence": "No horizontal bars; namespace frames over two coloured node bands."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "EKS is spelled out in the cluster header as Amazon Elastic Kubernetes Service (EKS)."
+        "evidence": "EKS is expanded as Amazon Elastic Kubernetes Service (EKS) in the cluster title."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark labels on white or pale blue."
+        "evidence": "Black text on white and pale blue bands."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Every card has a bold name: checkout, cart Pods, payments Pods, ledger Pods and the four control-plane cards."
+        "evidence": "Every node is named, including API server, etcd store, checkout, checkout Pods, cart Pods, payments and ledger Pods."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on grey or white cards, high contrast."
+        "evidence": "Black bold names on pale grey or pale blue exceed 4.5:1."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "The only key entry is the thick blue line meaning the followed path, which is not labelled in place; every other mark is named directly."
+        "evidence": "The single key entry explains the thick blue line, which has no in-place label, while frames and bands are named directly."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack: the key is one arrow sample at the top right."
+        "evidence": "No stack; the key is one line sample with the text Thick line: the followed path."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The key sits free beside the control plane with no enclosing box."
+        "evidence": "The key sits free at top right inside the cluster frame with no box of its own."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "The key sample is a thick arrow with text; the matching path differs from grey lines by weight as well as colour."
+        "evidence": "The key shows a sample thick blue arrow with the same arrowhead as the followed path, so shape and weight, not only colour, match."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Key text 'Thick line: the followed path' is dark navy on white beside the blue arrow sample."
+        "evidence": "The key text 'Thick line: the followed path' at top right is near-black on white beside a blue arrow sample, well above 4.5:1."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:2c60087e6c026d93161f74ee5312f8771bc2c57fdefe2d80d0a90cc8c8c64547",
+      "checklist": "sha256:759c7b9c08bca567c9462810c504d4a6d7aa1837a553d4eb196c5ffd65eba5a4",
+      "images": {
+        "house": "sha256:388f34e4e68152e2587abb57d70f88f2031dc200257b5cde42abe015c03b4e7b"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "kubernetes-cluster-control-plane": {
+            "answer": "yes",
+            "evidence": "Control plane frame at the top with API server, Scheduler, Controllers, etcd store cards, apart from the shaded node groups."
+          },
+          "kubernetes-cluster-namespace": {
+            "answer": "yes",
+            "evidence": "shop namespace and payments namespace frames hold their Services and Pods, with node groups drawn as blue shaded columns."
+          },
+          "kubernetes-cluster-placement": {
+            "answer": "yes",
+            "evidence": "checkout and payments Pods sit in the General-purpose node group column; cart and ledger Pods in Memory-optimised."
+          },
+          "kubernetes-cluster-replica-scope": {
+            "answer": "yes",
+            "evidence": "Cards say 'Desired: 3', 'Desired: 2', 'Desired: 3', 'Desired: 3'."
+          },
+          "kubernetes-cluster-selects": {
+            "answer": "yes",
+            "evidence": "Both Services show selector app=checkout or app=payments with 'selects' arrows to Pods carrying the same label."
+          },
+          "kubernetes-cluster-focus": {
+            "answer": "yes",
+            "evidence": "Blue thick path follows payments Service → payments Pods → SQL → ledger Pods; checkout to cart is grey context."
+          },
+          "kubernetes-cluster-key": {
+            "answer": "yes",
+            "evidence": "Key 'Thick line: the followed path' explains the blue arrows; other marks are labelled in place."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'selects', 'Redis' and 'SQL' sit on their own arrows."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Desired', 'selector' and 'namespace' wording is consistent across both namespaces and the title."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: two namespace frames with grey cards sitting over two pale blue node-group columns."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "EKS is spelled out in the cluster header as Amazon Elastic Kubernetes Service (EKS)."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark labels on white or pale blue."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every card has a bold name: checkout, cart Pods, payments Pods, ledger Pods and the four control-plane cards."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on grey or white cards, high contrast."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The only key entry is the thick blue line meaning the followed path, which is not labelled in place; every other mark is named directly."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: the key is one arrow sample at the top right."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key sits free beside the control plane with no enclosing box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The key sample is a thick arrow with text; the matching path differs from grey lines by weight as well as colour."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key text 'Thick line: the followed path' is dark navy on white beside the blue arrow sample."
+          }
+        }
+      }
+    }
+  ]
 }

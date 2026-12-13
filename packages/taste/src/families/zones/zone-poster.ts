@@ -8,8 +8,6 @@ import {
   posterIcon,
   posterSizes,
   posterText,
-  bareCard,
-  outlinedCard,
   shadedCard,
   tintedCard,
   stepsPanel,
@@ -26,7 +24,6 @@ import { bandedLayout, bandMarks, type Layout, type PosterNode, type Tile } from
 
 type KeyFor = (name: string) => string
 
-const boundaryInk = "{opacity.zoneService.boundary}"
 const fixed = { w: "fixed", h: "fixed" } as const
 const none = { mode: "none" } as const
 
@@ -35,7 +32,7 @@ type Shape = (part: ZonePart) => { readonly words: string; readonly height: numb
 function cardWords(
   part: ZonePart,
   kit: Kit,
-  { cardWidth, cardHeight, inset, iconSide, iconAbove, flat }: PosterSizes,
+  { cardWidth, cardHeight, inset, iconSide, iconAbove }: PosterSizes,
   cards: CardText,
   above: boolean,
 ) {
@@ -44,7 +41,7 @@ function cardWords(
   const icon = marked && !above ? iconSide + inset / 2 : 0
   const width = cardWidth - inset - icon
   const shown = shownName(part).trim()
-  const kind = cards === "labelled" && !flat ? labelledWords({ ...part, name: shown }, { kit, width }).context : ""
+  const kind = cards === "labelled" ? labelledWords({ ...part, name: shown }, { kit, width }).context : ""
   const joined = joinLastWords(shown)
   const pair = joined.slice(joined.lastIndexOf(" ") + 1)
   const tall = (words: string) => kit.labelSize(`**${words}**`, "caption", width).h
@@ -140,11 +137,7 @@ function compose(
             icon,
             words: node.words,
             above,
-            ...(shaded.includes(name)
-              ? { look: sizes.flat ? outlinedCard : shadedCard }
-              : onTint
-                ? { look: sizes.flat ? bareCard : tintedCard }
-                : {}),
+            ...(shaded.includes(name) ? { look: shadedCard } : onTint ? { look: tintedCard } : {}),
           },
           sizes,
         )
@@ -169,10 +162,8 @@ function compose(
           ...(tinted.has(node.name)
             ? { fills: [{ kind: "solid", color: { var: lightNode.color }, opacity: "{opacity.100}" }] }
             : {
-                strokes: [{ kind: "solid", color: { var: "text2" }, ...(sizes.flat ? { opacity: boundaryInk } : {}) }],
-                stroke: sizes.flat
-                  ? { weight: "{stroke.thin}", dash: "solid", align: "inside" }
-                  : { weight: "{stroke.hairline}", dash: "dash", align: "inside" },
+                strokes: [{ kind: "solid", color: { var: "text2" } }],
+                stroke: { weight: "{stroke.hairline}", dash: "dash", align: "inside" },
               }),
         },
         children: [

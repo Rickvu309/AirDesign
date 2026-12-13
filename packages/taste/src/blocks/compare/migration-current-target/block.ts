@@ -249,7 +249,7 @@ export const migrationCurrentTarget = defineBlock({
         : { w: "{sizing.migrationCurrentTarget.minimum.w}", h: "{sizing.migrationCurrentTarget.minimum.h}" },
   props: {
     size: choice(sizes, "auto"),
-    title: text("Azure keeps the order database and retires the nightly export", titleMeaning),
+    title: text("Azure keeps the order database and removes the nightly export", titleMeaning),
     zones: names(["Web", "Services", "Data"], { min: 1, max: poster.zones, deferMax: true }),
     current: items(
       ["id", "zone", "name", "type", "technology", "status"],

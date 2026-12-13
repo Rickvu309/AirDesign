@@ -49,21 +49,3 @@ export function posterFills(kit: Kit): readonly Kit[] {
   ]
   return sizes.flatMap((size) => widths.map((widen) => filledKit(kit, size, widen)))
 }
-
-const tiles = new Set([
-  "{sizing.zoneService.tile}",
-  "{sizing.zoneService.compactTile}",
-  "{sizing.zoneService.pad}",
-  "{sizing.zoneService.rowGap}",
-])
-
-const grownBy = (kit: Kit, scale: number): Kit => ({
-  ...kit,
-  number: (reference) => (tiles.has(reference) ? Math.round(kit.number(reference) * scale) : kit.number(reference)),
-})
-
-export function slideFills(kit: Kit): readonly Kit[] {
-  return ["{sizing.zoneService.fill.most}", "{sizing.zoneService.fill.more}"].map((scale) =>
-    grownBy(kit, kit.number(scale as `{${string}}`)),
-  )
-}

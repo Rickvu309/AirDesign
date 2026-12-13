@@ -1,4 +1,3 @@
-import { zoneLook } from "../../../families/zones/index.js"
 import { counts } from "../../../tree/index.js"
 import { drawBlock, type Child, type LayoutFrame } from "../../../tree/index.js"
 import { joinLastWords } from "../../../tree/index.js"
@@ -41,7 +40,7 @@ export function migrationPoster(
     refuse(field, `${reason}. To fit it, split it by functional zone and repeat the aligned Current and Target layout`)
   const columns = [...new Set(parts.map(({ layer }) => layer.trim()))]
   return zonePosterPage(
-    zoneLook(kit),
+    kit,
     "Migration current and target poster",
     [{ text: title, size: "heading" }],
     marks,
@@ -71,7 +70,6 @@ export function migrationPoster(
       }
       const { child } = zoneLayout(
         {
-          anatomy: true,
           parts: parts.map((part) => ({ ...part, does: joinLastWords(part.does) })),
           zones: panels.map((name) => ({ name, icon: "" })),
           links: [],

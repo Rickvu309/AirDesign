@@ -1,4 +1,3 @@
-import { zoneLook } from "../../../families/zones/index.js"
 import { counts, quote } from "../../../tree/index.js"
 import type { LayoutFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
@@ -47,7 +46,7 @@ export function hubPoster(
     { mark: "route", words: "Thick line: the route" },
   ]
   return zonePosterPage(
-    zoneLook(kit),
+    kit,
     "Hub and spoke network poster",
     [
       { text: title, size: "heading" },
@@ -58,7 +57,6 @@ export function hubPoster(
     (room) =>
       zoneLayout(
         {
-          anatomy: true,
           parts: elements,
           zones: [hub, ...spokes].map((name) => ({ name, icon: "" })),
           links,

@@ -63,7 +63,7 @@
     },
     {
       "id": "hub-and-spoke-network-data-versus-attachment",
-      "rule": "Can the reader distinguish the selected packet route from the peering or attachment relationships and tell which hub component actually forwards the packets?",
+      "rule": "Can the reader tell the selected packet route from the other peering or attachment links and see which hub component forwards the packets?",
       "source": {
         "id": "G4-NET-GCP-HUB",
         "section": "Summary of options / Peering transitivity; Architecture using NCC / control-plane hub versus data-plane network; explicit visual differentiation is the A1 convention"
@@ -82,7 +82,7 @@
     },
     {
       "id": "hub-and-spoke-network-key",
-      "rule": "Can a reader tell every line style, border and mark from a label in place, with a key drawn only for a mark that has two plausible readings, repeating nothing already labelled?",
+      "rule": "Can a reader tell every line style, border and mark from a label in place, read the one heavier coloured route as the relationship the slide is about, and find a key only for a mark that has two plausible readings, repeating nothing already labelled?",
       "source": {
         "id": "C4C",
         "section": "Elements and Relationships (meaning of visual encodings), and Notation / Diagrams (key or legend) in C4N"

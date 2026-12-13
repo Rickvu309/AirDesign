@@ -1,14 +1,51 @@
 {
   "block": "architecture",
-  "definition": "sha256:3f58f5af320789f5d91dd09a6807ff5938a109a3f22d34522ef849d5a1f3a878",
-  "checklist": "sha256:76c47d7c6cd79b0beff69a9b91e52bfd05107ec95790c901948b8979f8479f63",
+  "definition": "sha256:021ed4505775428e73ae1f1ccd23ecd823ea2c86ca0cfc8e4dd5e31dc430d408",
+  "checklist": "sha256:4e7caea127d55fd8fad78acfac11a31375a9ad3204df259191ce5d80ccfbe821",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
   "date": "2026-12-13",
-  "images": {},
-  "answers": {},
+  "images": {
+    "house": "sha256:de740543822b90784578fb231602465105edfa3f92c0f519088aae1562a4007a"
+  },
+  "answers": {
+    "house": {
+      "architecture-key": {
+        "answer": "no",
+        "evidence": "Two line weights and colours appear, thick blue for Mobile app to Orders API and Ledger, thin grey for the Web shop and Orders DB links, but no key or label says what the blue emphasis means."
+      },
+      "architecture-one-way-lines": {
+        "answer": "yes",
+        "evidence": "Each of the four connectors ends in a single arrowhead pointing from the caller (Mobile app, Web shop, Orders API) to the dependency; no double-headed lines."
+      },
+      "architecture-line-labels": {
+        "answer": "yes",
+        "evidence": "Lines read Places orders, Records payments and Writes orders, each stating intent in the arrow direction and none is a bare Uses."
+      },
+      "architecture-protocol": {
+        "answer": "yes",
+        "evidence": "Every line between separate containers carries a protocol under its label: HTTPS on both client links, SQL on both links to Ledger and Orders DB."
+      },
+      "architecture-one-level": {
+        "answer": "yes",
+        "evidence": "All boxes are containers: Mobile app, Web shop, Orders API, Ledger and Orders DB, each with a technology line; no internals are drawn."
+      },
+      "architecture-group-named": {
+        "answer": "yes",
+        "evidence": "The two grey bands carry tab titles Clients (left) and Data (right)."
+      },
+      "architecture-consistent-lines": {
+        "answer": "no",
+        "evidence": "Both client links are Places orders over HTTPS yet the Mobile app one is thick blue while the Web shop one is thin grey; Records payments and Writes orders also differ in weight and colour."
+      },
+      "architecture-group-enclosure": {
+        "answer": "yes",
+        "evidence": "Mobile app and Web shop sit inside the grey Clients band; Ledger and Orders DB sit inside the grey Data band, enclosed not just coloured."
+      }
+    }
+  },
   "history": [
     {
       "definition": "sha256:825cf757effaab83fe6d9119f5a36b3f09576cef025156ffef8cdc333cef78e6",

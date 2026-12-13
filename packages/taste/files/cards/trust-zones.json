@@ -42,7 +42,7 @@
     },
     {
       "id": "trust-zones-directions",
-      "rule": "Are ingress and egress distinguished at each gate, with the source and destination zones clear for the governed directions?",
+      "rule": "Is each governed direction clear at each gate, with the source and destination zone of every allowed crossing readable?",
       "source": {
         "id": "G4-NET-NIST-800-41",
         "section": "§3 Firewall Architectures (direction-dependent policy and both-ways enforcement) and §4 Firewall Policy (inbound and outbound rules)"
@@ -79,7 +79,7 @@
     },
     {
       "id": "trust-zones-key",
-      "rule": "Can a reader tell every line style, border and mark from a label in place, with a key drawn only for a mark that has two plausible readings, repeating nothing already labelled?",
+      "rule": "Can a reader tell every line style, border and mark from a label in place, read the one heavier coloured route as the relationship the slide is about, and find a key only for a mark that has two plausible readings, repeating nothing already labelled?",
       "source": {
         "id": "C4C",
         "section": "Elements and Relationships (meaning of visual encodings), and Notation / Diagrams (key or legend) in C4N"

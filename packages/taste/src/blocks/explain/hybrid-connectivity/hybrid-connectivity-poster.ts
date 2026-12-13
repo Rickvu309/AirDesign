@@ -1,4 +1,3 @@
-import { zoneLook } from "../../../families/zones/index.js"
 import { counts, type Item, quote } from "../../../tree/index.js"
 import type { LayoutFrame } from "../../../tree/index.js"
 import { joinLastWords } from "../../../tree/index.js"
@@ -129,7 +128,7 @@ export function hybridPoster({ title, elements, zones, links, path }: Input, kit
     ...(path.length < 2 ? [] : [{ mark: "step" as const, words: "Numbered step on the normal route" }]),
   ]
   return zonePosterPage(
-    zoneLook(kit),
+    kit,
     "Hybrid connectivity poster",
     [{ text: title, size: "heading" }],
     marks,
@@ -137,7 +136,6 @@ export function hybridPoster({ title, elements, zones, links, path }: Input, kit
     (room) =>
       zoneLayout(
         {
-          anatomy: true,
           parts: ordered,
           zones,
           links: drawn,

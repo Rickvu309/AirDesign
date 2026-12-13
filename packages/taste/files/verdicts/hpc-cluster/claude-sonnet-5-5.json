@@ -1,76 +1,76 @@
 {
   "block": "hpc-cluster",
-  "definition": "sha256:a9be5ef0a23f4bee2345bcae73363cdaa8cffc31707b70fd50f5c9b019a11b33",
+  "definition": "sha256:f703652f55c616997f1c45d14a51abc688ac25d125dd3ed088fc2e2395614005",
   "checklist": "sha256:620b6a76e36ad881e09040bb96d9afb96cd67b5229fdb398395e6e59c7ef7c56",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-13",
   "images": {
-    "house": "sha256:fdd3e67430fc79f1cdb44de351d107b204cb5d94d71f98689fdfb31dac2dcb9b"
+    "house": "sha256:245d3433bc4ae0bf3e90a49e26bc755fe7337eabd6b6d25dda105827a5b1c902"
   },
   "answers": {
     "house": {
       "hpc-cluster-login-scheduler": {
         "answer": "yes",
-        "evidence": "Login node (ACCESS) and Slurm controller (SCHEDULER) are two separate cards joined by a 'Sends jobs' arrow in the Access and management zone."
+        "evidence": "ACCESS Login node (Users submit jobs) and SCHEDULER Slurm controller (Queues jobs) are separate cards joined by a Sends jobs arrow."
       },
       "hpc-cluster-partition-grid": {
         "answer": "yes",
-        "evidence": "Compute zone has 'cpu partition (64 nodes)' and 'gpu partition (16 nodes)' groups, with a down arrow reading 'Slurm controller allocates nodes in each partition'."
+        "evidence": "The Compute zone holds hpc7a and gpu nodes under cpu partition and gpu partition headings, and an arrow says Slurm controller allocates nodes in each partition."
       },
       "hpc-cluster-access-above-workers": {
         "answer": "yes",
-        "evidence": "Login node and scheduler sit in the top zone, and a downward arrow leads from them to the partitions below."
+        "evidence": "The Access and management zone sits above the compute zone with a downward arrow and the allocation caption linking it to the partitions."
       },
       "hpc-cluster-node-counts": {
         "answer": "yes",
-        "evidence": "Partition headings state '64 nodes' for cpu and '16 nodes' for gpu."
+        "evidence": "Headings state cpu partition (64 nodes) and gpu partition (16 nodes)."
       },
       "hpc-cluster-fabric": {
         "answer": "yes",
-        "evidence": "An Interconnect bar 'Elastic Fabric Adapter (EFA), 3,200 Gb/s' sits below with connectors rising to the compute zone and the storage zone."
+        "evidence": "An Interconnect bar (Elastic Fabric Adapter, 3,200 Gb/s) is joined by connectors to both the Compute zone and the Storage zone; no management network is drawn."
       },
       "hpc-cluster-separate-storage": {
         "answer": "yes",
-        "evidence": "'Lustre scratch', a parallel shared file system, sits in its own dashed Storage zone beside the Compute zone, joined by the interconnect."
+        "evidence": "Lustre scratch (Parallel, shared) sits in its own Storage zone box beside Compute zone, linked via the interconnect."
       },
       "hpc-cluster-key": {
         "answer": "n/a",
-        "evidence": "No key is shown because every mark is labelled in place: dashed zones carry names and the arrows say 'Sends jobs' and 'allocates nodes'."
+        "evidence": "No unlabelled mark: dashed access zone and solid zones are titled in place, and the arrows carry captions."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The title 'Only the 16 gpu nodes carry graphics cards' is bold near-black on white."
+        "evidence": "Near-black headline on white and slate zone titles are legible."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Each node card has a bold name: Login node, Slurm controller, hpc7a, gpu nodes, Lustre scratch."
+        "evidence": "Nodes are named Login node, Slurm controller, hpc7a, gpu nodes and Lustre scratch."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on light grey cards, high contrast."
+        "evidence": "Black bold names on pale grey cards and white zones."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Partition headings sit above their zones and the arrow text 'Sends jobs' sits on the login-to-scheduler link."
+        "evidence": "Sends jobs sits on the arrow between Login node and Slurm controller, and the allocation caption beside the down arrow."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Title says 'graphics cards' and the gpu node card says '8 graphics cards', same plain term."
+        "evidence": "gpu nodes and gpu partition (16 nodes) are used consistently with the headline's 16 gpu nodes."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: boxed service cards in dashed zones with an interconnect strip."
+        "evidence": "No horizontal bars; zone frames with node cards."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "EFA is spelled out beside 'Elastic Fabric Adapter' and partition names cpu and gpu match the title's 'gpu nodes'."
+        "evidence": "EFA is introduced as Elastic Fabric Adapter (EFA) in the interconnect label."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Grey zone and partition headings are dark enough on white, and card text is near-black."
+        "evidence": "Black and slate text on white and pale grey."
       }
     }
   },
@@ -143,6 +143,78 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Arrow label 'Sends jobs' and the partition headings are dark or mid-grey on white, at least 5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:a9be5ef0a23f4bee2345bcae73363cdaa8cffc31707b70fd50f5c9b019a11b33",
+      "checklist": "sha256:620b6a76e36ad881e09040bb96d9afb96cd67b5229fdb398395e6e59c7ef7c56",
+      "images": {
+        "house": "sha256:fdd3e67430fc79f1cdb44de351d107b204cb5d94d71f98689fdfb31dac2dcb9b"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "hpc-cluster-login-scheduler": {
+            "answer": "yes",
+            "evidence": "Login node (ACCESS) and Slurm controller (SCHEDULER) are two separate cards joined by a 'Sends jobs' arrow in the Access and management zone."
+          },
+          "hpc-cluster-partition-grid": {
+            "answer": "yes",
+            "evidence": "Compute zone has 'cpu partition (64 nodes)' and 'gpu partition (16 nodes)' groups, with a down arrow reading 'Slurm controller allocates nodes in each partition'."
+          },
+          "hpc-cluster-access-above-workers": {
+            "answer": "yes",
+            "evidence": "Login node and scheduler sit in the top zone, and a downward arrow leads from them to the partitions below."
+          },
+          "hpc-cluster-node-counts": {
+            "answer": "yes",
+            "evidence": "Partition headings state '64 nodes' for cpu and '16 nodes' for gpu."
+          },
+          "hpc-cluster-fabric": {
+            "answer": "yes",
+            "evidence": "An Interconnect bar 'Elastic Fabric Adapter (EFA), 3,200 Gb/s' sits below with connectors rising to the compute zone and the storage zone."
+          },
+          "hpc-cluster-separate-storage": {
+            "answer": "yes",
+            "evidence": "'Lustre scratch', a parallel shared file system, sits in its own dashed Storage zone beside the Compute zone, joined by the interconnect."
+          },
+          "hpc-cluster-key": {
+            "answer": "n/a",
+            "evidence": "No key is shown because every mark is labelled in place: dashed zones carry names and the arrows say 'Sends jobs' and 'allocates nodes'."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The title 'Only the 16 gpu nodes carry graphics cards' is bold near-black on white."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each node card has a bold name: Login node, Slurm controller, hpc7a, gpu nodes, Lustre scratch."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on light grey cards, high contrast."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Partition headings sit above their zones and the arrow text 'Sends jobs' sits on the login-to-scheduler link."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title says 'graphics cards' and the gpu node card says '8 graphics cards', same plain term."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: boxed service cards in dashed zones with an interconnect strip."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "EFA is spelled out beside 'Elastic Fabric Adapter' and partition names cpu and gpu match the title's 'gpu nodes'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey zone and partition headings are dark enough on white, and card text is near-black."
           }
         }
       }

@@ -1,6 +1,6 @@
 import { columnFrame, drawBlock, originBox, type Child, type LayoutFrame } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
-import { badge, flat, place, posterSizes, posterText } from "./poster-marks.js"
+import { badge, place, posterSizes, posterText } from "./poster-marks.js"
 
 type Line = { readonly text: string; readonly size: "heading" | "small" }
 export type PosterMark = { readonly mark: "frame" | "step" | "route" | "line" | "words"; readonly words: string }
@@ -103,7 +103,7 @@ export function zonePosterPage(
   kit: Kit,
   name: string,
   lines: readonly Line[],
-  given: readonly PosterMark[],
+  marks: readonly PosterMark[],
   refuse: (field: string, note: string) => never,
   drawing: (room: Kit) => Child,
   width?: number,
@@ -113,7 +113,6 @@ export function zonePosterPage(
   if (kit.number("{layout.slide.w}") < page.w)
     refuse("size", "the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it")
   const shown = lines.filter(({ text }) => text.trim() !== "")
-  const marks = flat(kit) ? given.filter(({ mark }) => mark === "words") : given
   const taken =
     shown.reduce(
       (sum, { text, size }) =>

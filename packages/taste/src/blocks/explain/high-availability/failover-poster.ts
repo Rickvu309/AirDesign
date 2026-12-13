@@ -1,4 +1,3 @@
-import { zoneLook } from "../../../families/zones/index.js"
 import { BlockPropertyError, quote } from "../../../tree/index.js"
 import type { LayoutFrame } from "../../../tree/index.js"
 import { joinLastWords } from "../../../tree/index.js"
@@ -119,7 +118,7 @@ function failoverPage(
         }
       : room
   return zonePosterPage(
-    zoneLook(kit),
+    kit,
     name,
     [
       { text: title, size: "heading" },

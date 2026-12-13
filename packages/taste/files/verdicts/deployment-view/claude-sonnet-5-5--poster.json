@@ -1,78 +1,156 @@
 {
   "block": "deployment-view",
   "variant": "poster",
-  "definition": "sha256:057f03225221d1b9c476eaeaf5185974c07fcd73606c08c411f7d60302dae214",
-  "checklist": "sha256:bc1840d81d6e04d8d49ecf24657fbd24b0724e063f186af22c22c06fd652262b",
+  "definition": "sha256:25cb578bdbaaee843a408b6a110867fee17fdcc95c53d19315c8d31e75acd57e",
+  "checklist": "sha256:f575e28e9d0ddfa47e86c16d5e0e4fda0f75804ebc302b786acc9619329ca1b0",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-13",
   "images": {
-    "house": "sha256:cb1da826d1da189baa4eeba5f7a6104e19db88cc78d53985daa95a41089fb8d2"
+    "house": "sha256:48d8ab537b1edb347b258c745e8c63857759ebff4d63e037f57f858e82870963"
   },
   "answers": {
     "house": {
       "deployment-view-environment": {
         "answer": "yes",
-        "evidence": "Subtitle 'Internet banking system: deployment in the Production environment' gives system and one environment; the title adds the proxies and the Aurora Primary."
+        "evidence": "The bold subtitle says Internet banking system: deployment in the Production environment, one environment and the system scope."
       },
       "deployment-view-host-tree": {
         "answer": "yes",
-        "evidence": "Region, VPC, Linux servers ×2, AWS Fargate ×3 and an Amazon Aurora cluster with Primary ×1 and Replica ×1 are nested dashed frames enclosing their cards."
+        "evidence": "Region, VPC, Linux servers ×2, AWS Fargate ×3 and an Amazon Aurora cluster containing Primary ×1 and Replica ×1 nest as frames around their instances."
       },
       "deployment-view-container-instance": {
-        "answer": "yes",
-        "evidence": "CONTAINER cards (NGINX proxy, Envoy proxy, Web application, API application, PostgreSQL primary, replica) sit inside separate dashed host frames."
+        "answer": "no",
+        "evidence": "The key promises a dashed deployment node frame and a grey container instance card, but frames are solid and instances show no card, so instance versus node is not visibly separated."
       },
       "deployment-view-instance-count": {
         "answer": "yes",
-        "evidence": "Frames show ×2, ×3, ×1 and ×1 for hosts while every card says '1 per host'."
+        "evidence": "Node titles carry ×2, ×3, ×1 while instances state 1 per host."
       },
       "deployment-view-runtime-level": {
         "answer": "yes",
-        "evidence": "Typed nodes with icons (region, VPC, Linux servers, Fargate, Aurora cluster, Primary, Replica) place each container, and 'Aurora storage' shows the replication link."
+        "evidence": "Typed nodes AWS region, VPC, Linux servers, Fargate and Aurora Primary and Replica locate NGINX proxy, Envoy proxy and PostgreSQL instances."
       },
       "deployment-view-key": {
-        "answer": "yes",
-        "evidence": "Key reads 'Dashed frame: deployment node (×n = instance count)' and 'Card: container instance'; links are labelled HTTPS, SQL and Aurora storage in place."
+        "answer": "n/a",
+        "evidence": "Condition absent: every frame is named in place, and arrows are labelled HTTPS, SQL and Aurora storage; the key at the top only repeats the frame and card names."
+      },
+      "legend-only-if-needed": {
+        "answer": "no",
+        "evidence": "A key explains dashed frame and card although frames are already titled with names and counts."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack; the key is a dashed frame swatch and a card swatch."
+        "evidence": "No stacked chart; the key shows two samples, a dashed frame and a grey card."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Key row is free-standing under the subtitle with no enclosing box."
+        "evidence": "The two sample swatches sit in a free row between the subtitle and the diagram with no enclosing panel."
       },
       "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Dashed outline versus filled card shapes plus text distinguish the two entries."
+        "answer": "no",
+        "evidence": "The dashed-frame sample does not match the solid frames drawn, and the grey card sample matches no visible filled card."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "The key line under the bold subtitle is dark text on white, with a pale grey card swatch and a dashed frame swatch beside it."
+        "evidence": "The key entries 'Dashed frame: deployment node (×n = instance count)' and 'Card: container instance' are near-black text on white, well above 4.5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "HTTPS sits on the Web-to-API arrow, SQL on the API-to-Primary arrow and 'Aurora storage' on the Primary-to-Replica arrow."
+        "evidence": "HTTPS, SQL and Aurora storage labels sit above their own arrows between the named nodes."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Title 'Amazon Aurora Primary' matches the Primary frame, and 'Linux servers' and 'AWS Fargate' match their headers."
+        "evidence": "The headline names Aurora Primary, matching the frame title Primary ×1 and card PostgreSQL primary."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the picture shows nested dashed frames (region, VPC, Linux servers, AWS Fargate, Aurora cluster) holding grey container cards."
+        "evidence": "No category labels beside horizontal bars: the slide shows nested AWS region, VPC, host and Aurora cluster frames with grey HTTPS, SQL and Aurora storage arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "'Virtual private cloud (VPC)' is spelled out in the frame header before VPC appears; no other short forms invented."
+        "evidence": "VPC is spelled out as Virtual private cloud (VPC); no other invented short forms."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark bold frame headers and link labels on white."
+        "evidence": "Black text on white throughout."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:057f03225221d1b9c476eaeaf5185974c07fcd73606c08c411f7d60302dae214",
+      "checklist": "sha256:bc1840d81d6e04d8d49ecf24657fbd24b0724e063f186af22c22c06fd652262b",
+      "images": {
+        "house": "sha256:cb1da826d1da189baa4eeba5f7a6104e19db88cc78d53985daa95a41089fb8d2"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "deployment-view-environment": {
+            "answer": "yes",
+            "evidence": "Subtitle 'Internet banking system: deployment in the Production environment' gives system and one environment; the title adds the proxies and the Aurora Primary."
+          },
+          "deployment-view-host-tree": {
+            "answer": "yes",
+            "evidence": "Region, VPC, Linux servers ×2, AWS Fargate ×3 and an Amazon Aurora cluster with Primary ×1 and Replica ×1 are nested dashed frames enclosing their cards."
+          },
+          "deployment-view-container-instance": {
+            "answer": "yes",
+            "evidence": "CONTAINER cards (NGINX proxy, Envoy proxy, Web application, API application, PostgreSQL primary, replica) sit inside separate dashed host frames."
+          },
+          "deployment-view-instance-count": {
+            "answer": "yes",
+            "evidence": "Frames show ×2, ×3, ×1 and ×1 for hosts while every card says '1 per host'."
+          },
+          "deployment-view-runtime-level": {
+            "answer": "yes",
+            "evidence": "Typed nodes with icons (region, VPC, Linux servers, Fargate, Aurora cluster, Primary, Replica) place each container, and 'Aurora storage' shows the replication link."
+          },
+          "deployment-view-key": {
+            "answer": "yes",
+            "evidence": "Key reads 'Dashed frame: deployment node (×n = instance count)' and 'Card: container instance'; links are labelled HTTPS, SQL and Aurora storage in place."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack; the key is a dashed frame swatch and a card swatch."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key row is free-standing under the subtitle with no enclosing box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Dashed outline versus filled card shapes plus text distinguish the two entries."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The key line under the bold subtitle is dark text on white, with a pale grey card swatch and a dashed frame swatch beside it."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "HTTPS sits on the Web-to-API arrow, SQL on the API-to-Primary arrow and 'Aurora storage' on the Primary-to-Replica arrow."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title 'Amazon Aurora Primary' matches the Primary frame, and 'Linux servers' and 'AWS Fargate' match their headers."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the picture shows nested dashed frames (region, VPC, Linux servers, AWS Fargate, Aurora cluster) holding grey container cards."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "'Virtual private cloud (VPC)' is spelled out in the frame header before VPC appears; no other short forms invented."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark bold frame headers and link labels on white."
+          }
+        }
+      }
+    }
+  ]
 }

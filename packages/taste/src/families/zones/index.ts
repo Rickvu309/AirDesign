@@ -1,4 +1,4 @@
-export { posterFills, slideFills } from "./poster-fill.js"
+export { posterFills } from "./poster-fill.js"
 export {
   type BadgeColors,
   type CardLook,
@@ -9,7 +9,6 @@ export {
   posterSizes,
   posterText,
   stepsPanel,
-  zoneLook,
 } from "./poster-marks.js"
 export { type Boxed, type Rect, routeLinks } from "./poster-routes.js"
 export { type ServiceForm, serviceCard, serviceHeight, serviceLook } from "./service-card.js"
@@ -45,3 +44,4 @@ export { checkPath } from "./zone-path.js"
 export { type PosterMark, sharedTransport, zonePosterPage } from "./zone-poster-page.js"
 export { routeLook } from "./zone-route-look.js"
 export { chosenRoute, longestRoute, ownedRoute } from "./zone-route.js"
+export { solidZone } from "./zone-dashes.js"

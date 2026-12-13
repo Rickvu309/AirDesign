@@ -16,7 +16,7 @@ import {
   schedules,
   tiers,
 } from "./hpc-parts.js"
-import { zoneLayout } from "../../../families/zones/index.js"
+import { solidZone, zoneLayout } from "../../../families/zones/index.js"
 
 const slide = counts({ access: 2, partitions: 3, storage: 1 })
 const poster = counts({ access: 4, partitions: 6, storage: 3 })
@@ -143,7 +143,7 @@ export const hpcCluster = defineBlock({
     const body = (page: Kit, grid: Child) =>
       stacked(page, [
         columnFrame("Allocated grid", { sizing: { w: "hug", h: "hug" }, gap: page.number("{space.100}") }, [
-          tiers(page, access, roleWidth),
+          onPoster ? tiers(page, access, roleWidth) : solidZone(tiers(page, access, roleWidth)),
           allocation(
             page,
             (access.find(schedules) ?? access[1]!).name.trim(),

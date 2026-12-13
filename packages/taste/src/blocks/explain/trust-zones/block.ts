@@ -130,7 +130,7 @@ export const trustZones = defineBlock({
       : { w: "{sizing.trustZones.minimum.w}", h: "{sizing.trustZones.minimum.h}" },
   props: {
     path: names(sampleRoute, { min: 0, max: limits.parts }),
-    title: text("Only HTTPS and SQL cross into safer zones", titleMeaning),
+    title: text("Only HTTPS and SQL cross into more trusted zones", titleMeaning),
     zones: items(
       ["name", "rank"],
       zones,

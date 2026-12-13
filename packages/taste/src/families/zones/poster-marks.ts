@@ -8,23 +8,13 @@ type Ink = `{${string}}` | { readonly var: "text" | "background" }
 export type BadgeColors = { readonly disc: Ink; readonly ink: Ink }
 const zoneBadge: BadgeColors = { disc: "{color.zonePoster.badge}", ink: "{color.zonePoster.badgeText}" }
 
-const posterLook = "{sizing.zoneService.posterLook}"
-
-export const flat = (kit: Kit) => kit.number(posterLook) > 0
-
-export const zoneLook = (kit: Kit): Kit => ({
-  ...kit,
-  number: (reference) => (reference === posterLook ? 1 : kit.number(reference)),
-})
-
 export function posterSizes(kit: Kit) {
   return {
     page: { w: kit.number("{sizing.zonePoster.w}"), h: kit.number("{sizing.zonePoster.h}") },
     cardWidth: kit.number("{sizing.zonePoster.card.w}"),
     cardHeight: kit.number("{sizing.zonePoster.card.h}"),
     stepsWidth: kit.number("{sizing.zonePoster.steps.w}"),
-    iconSide: kit.number(flat(kit) ? "{sizing.zoneService.posterIcon}" : "{sizing.zonePoster.icon}"),
-    flat: flat(kit),
+    iconSide: kit.number("{sizing.zonePoster.icon}"),
     iconAbove: kit.number("{sizing.zonePoster.iconAbove}"),
     badgeSide: kit.number("{sizing.zonePoster.badge}"),
     text: kit.number("{sizing.zonePoster.text}"),
@@ -136,8 +126,6 @@ export const shadedCard: CardLook = {
   strokes: [{ kind: "solid", color: { var: lightNode.color } }],
   stroke: { weight: lightNode.weight, align: "inside", dash: "solid" },
 }
-export const bareCard: CardLook = { fills: [] }
-export const outlinedCard: CardLook = { ...shadedCard, fills: [] }
 
 export function posterCard(
   key: string,
@@ -145,7 +133,7 @@ export function posterCard(
   {
     icon,
     words,
-    look: chosen,
+    look = plainCard,
     pad,
     above = false,
   }: {
@@ -155,9 +143,8 @@ export function posterCard(
     readonly pad?: number
     readonly above?: boolean
   },
-  { inset, iconSide, iconAbove, text, flat: bare }: PosterSizes,
+  { inset, iconSide, iconAbove, text }: PosterSizes,
 ): Child {
-  const look = chosen ?? (bare ? bareCard : plainCard)
   const side = pad ?? inset / 2
   if (above && icon !== "") {
     const top = side + iconAbove + side
