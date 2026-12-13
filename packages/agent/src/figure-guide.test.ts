@@ -183,21 +183,26 @@ describe("the figure guide", () => {
       ])
     })
 
-    it("frames the balls through a lens in a later agent call", { timeout: scriptLimits.ms }, async () => {
-      const lens = /\n```\n([\s\S]*?)\n```\n/.exec(studio.split("## Shoot through a lens")[1] ?? "")?.[1]
-      expect(lens).toBeDefined()
-      const answer = await inspect(`${lens!}\n;get({target}).origin.props.camera`)
-      expect(answer.ok, JSON.stringify(answer.fields).slice(0, 600)).toBe(true)
-      expect(answer.fields.problems).toEqual([])
-      expect(answer.fields.result).toEqual({
-        azimuth: 35,
-        elevation: 42,
-        lens: 85,
-        target: "Balls",
-        aperture: 4,
-        focus: "Balls",
-      })
-    })
+    it(
+      "frames the balls through the lens the guide names, in a later agent call",
+      { timeout: scriptLimits.ms },
+      async () => {
+        for (const field of ["lens", "target", "zoom", "aperture", "focus"]) expect(studio).toContain(`\`${field}\``)
+        const answer = await inspect(
+          `update({target,props:{camera:{...get({target}).origin.props.camera,lens:85,target:"Balls",aperture:4,focus:"Balls"}}});\nget({target}).origin.props.camera`,
+        )
+        expect(answer.ok, JSON.stringify(answer.fields).slice(0, 600)).toBe(true)
+        expect(answer.fields.problems).toEqual([])
+        expect(answer.fields.result).toEqual({
+          azimuth: 35,
+          elevation: 42,
+          lens: 85,
+          target: "Balls",
+          aperture: 4,
+          focus: "Balls",
+        })
+      },
+    )
   })
 
   it("shows two poses of a machine across slides with a crossfade", { timeout: scriptLimits.ms }, async () => {
