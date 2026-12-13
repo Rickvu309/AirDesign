@@ -26,7 +26,7 @@ export function effectMark(kind: string, [x, y]: readonly [number, number], size
   const radians = ((turn % 360) * Math.PI) / 180
   const c = (Math.cos(radians) * size) / 100,
     s = (Math.sin(radians) * size) / 100
-  const d = ink[kind]!.replace(/(-?\d+) (-?\d+)/g, (_, a: string, b: string) => {
+  const d = ink[kind]!.replace(/(-?\d{1,3}) (-?\d{1,3})/g, (_, a: string, b: string) => {
     const u = Number(a) - 50,
       v = Number(b) - 50
     return String(x + u * c - v * s) + " " + String(y + v * c + u * s)
