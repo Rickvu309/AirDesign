@@ -3,7 +3,8 @@ import type { Item } from "../../tree/index.js"
 import { type Child, drawBlock, type PartNode } from "../../tree/index.js"
 import { fixedFacts } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
-import { type CardText, protocolWord } from "../labels/index.js"
+import type { CardText } from "../labels/index.js"
+import { linkLabel } from "./zone-link-label.js"
 import { spreadEnds } from "./zone-spread.js"
 export { linkRoom } from "./zone-link-room.js"
 
@@ -47,13 +48,7 @@ export function connect(links: readonly ZoneLink[], rankOf: ReadonlyMap<string, 
   return links.map(({ from, to, over, says }) => ({
     from,
     to,
-    label: !says?.trim()
-      ? over.trim()
-      : over.trim() === ""
-        ? says.trim()
-        : cards === "symbol" || cards === "service"
-          ? `${says.trim()}${cards === "symbol" ? "\n" : " via "}${over.trim()}`
-          : `${says.trim()} ${protocolWord(over, cards)}`,
+    label: linkLabel(says, over, cards),
     start: rankOf.get(from)!,
     end: rankOf.get(to)!,
   }))
