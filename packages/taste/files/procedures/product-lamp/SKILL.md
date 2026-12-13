@@ -5,54 +5,49 @@ description: "Run this to draw a desk lamp with a brass arm and a spun metal sha
 
 # Desk lamp
 
-`colour` tints the shade. `finish` is the arm and the joints: steel, chrome, aluminum, copper or brass. `angle` is the azimuth in degrees. Keep that angle for the first render, then read `studio` to change a shape.
+`colour` tints the shade. `finish` is the arm and the joint: steel, chrome, aluminum, copper or brass. `angle` is the azimuth in degrees. Keep that angle for the first render, then read `studio` to change a shape.
 
 ```
-const colour = "#2f4a3a";
+const colour = "#efeae2";
 const finish = "brass";
-const angle = 24;
+const angle = 50;
 const slide = insert({kind:"slide"});
-insert({kind:"text",parent:slide,textStyle:"title",text:"A sprung balanced arm over a cast base"});
-const r = (v) => Math.round(v * 100) / 100 || 0;
+insert({kind:"text", parent:slide, textStyle:"title", text:"A brass arm carries a spun metal shade"});
 const materials = [
-  {name:"Enamel",color:colour,roughness:0.25,coat:0.8},
-  {name:"Metal",finish,roughness:0.22,grain:{kind:"turned",pitch:0.6,strength:0.35}},
-  {name:"Steel",finish:"chrome",roughness:0.12},
-  {name:"Knurl",finish,roughness:0.3,pattern:{kind:"knurl",pitch:1.6,bump:0.8}},
-  {name:"Inside",color:"#f4efe4",roughness:0.6,emission:0.7},
-  {name:"Bulb",color:"#ffd9a0",emission:3},
-  {name:"Cord",color:"#1d1d1f",roughness:0.8,pattern:{kind:"fabric",pitch:0.8,bump:0.5}}
+  {name:"Stone", color:"#e7e4de", roughness:0.32, pattern:{kind:"marble", pitch:28, strength:0.65, bump:0.2}},
+  {name:"Metal", finish, roughness:0.28, grain:{kind:"turned", pitch:1.2, strength:0.4}},
+  {name:"Shade", color:colour, roughness:0.4, coat:0.15, grain:{kind:"brushed", pitch:0.8, strength:0.25}},
+  {name:"Ink", finish:"enamel", color:"#1c1a17", roughness:0.5},
+  {name:"Bulb", color:"#ffc27a", roughness:0.4, emission:2.4},
+  {name:"Glow", color:"#ffd7a8", roughness:0.5, emission:0.8},
+  {name:"Joint", finish, roughness:0.22}
 ];
 const parts = [];
-const add = (name,material,shape,at = [0,0,0],more = {}) => parts.push({name,material,shape,at,...more});
-const deg = (a,b) => Math.atan2(b[0] - a[0],b[2] - a[2]) * 180 / Math.PI;
-const P0 = [0,0,70],P1 = [120,0,340],P2 = [400,0,330];
-add("Base","Enamel",{kind:"lathe",segments:72,profile:[[0,0],[0,92],[6,92],[12,86],[22,60],[30,38],[44,30],[50,30],[50,0]]});
-add("Base ring","Metal",{kind:"cylinder",radius:93,height:5,bevel:1.5,segments:72},[0,0,2.5]);
-add("Pivot block","Metal",{kind:"box",size:[30,36,24],bevel:4},[0,0,58]);
-for (const [name,a,b] of [["Lower arm",P0,P1],["Upper arm",P1,P2]])
-  for (const y of [-10,10]) add(`${name} ${y > 0 ? "a" : "b"}`,"Metal",{kind:"tube",radius:4.2,smooth:false,points:[[a[0],y,a[2]],[b[0],y,b[2]]]});
-for (const [x,z] of [[16,105],[64,215]]) add(`Spring bar ${x}`,"Steel",{kind:"tube",radius:2.4,smooth:false,points:[[x,-21,z],[x,21,z]]});
-for (const y of [-18,18]) add("Spring " + y,"Steel",{kind:"helix",radius:6,tube:1.1,height:120,turns:20,segments:12},[40,y,160],{rotate:[0,r(deg(P0,P1)),0]});
-for (const [name,p,rad] of [["Base knob",P0,16],["Elbow knob",P1,13],["Head knob",P2,11]]) {
-  add(name,"Knurl",{kind:"cylinder",radius:rad,height:12,bevel:1.5,segments:40},[p[0],-21,p[2]],{rotate:[90,0,0]});
-  add(name + " axle","Steel",{kind:"cylinder",radius:3.5,height:52,segments:20},p,{rotate:[90,0,0]});
-};
-add("Elbow plate","Metal",{kind:"box",size:[30,30,30],bevel:6},P1);
-add("Shade","Enamel",{kind:"lathe",segments:72,wall:1.6,profile:[[0,0],[0,22],[14,30],[46,56],[84,80],[112,88]]},[408,0,318],{rotate:[0,152,0]});
-add("Shade lining","Inside",{kind:"lathe",segments:72,wall:1,profile:[[2,0],[2,20],[16,28],[48,54],[86,78],[110,85.6]]},[408,0,318],{rotate:[0,152,0]});
-add("Shade rim","Metal",{kind:"torus",radius:88,tube:2.2,segments:32},[r(408 + 112 * 0.469),0,r(318 - 112 * 0.883)],{rotate:[0,152,0]});
-add("Bulb","Bulb",{kind:"sphere",radius:24,segments:32},[r(408 + 62 * 0.469),0,r(318 - 62 * 0.883)]);
-add("Switch","Metal",{kind:"cylinder",radius:6,height:16,bevel:1.5,segments:24},[r(408 - 8 * 0.883),0,r(318 + 8 * 0.469) + 18],{rotate:[0,152,0]});
-add("Cord","Cord",{kind:"tube",radius:2.6,points:[[-80,0,6],[-40,0,8],[0,0,40],[118,0,322],[260,0,318],[388,0,312]]});
+const add = (name, material, shape, at = [0, 0, 0], options = {}) => { parts.push({name, material, shape, at, ...options}); };
+add("Base", "Stone", {kind:"cylinder", radius:78, height:18, bevel:1.2, segments:64}, [0, 0, 9]);
+add("Foot", "Metal", {kind:"cylinder", radius:22, height:8, bevel:0.4, segments:32}, [0, 0, 20]);
+add("Lower arm", "Metal", {kind:"tube", radius:8, wall:1.4, segments:16, points:[[0, 0, 26],[0, -30, 70],[0, -90, 140],[0, -140, 210]]});
+add("Weight", "Ink", {kind:"cylinder", radius:26, height:18, bevel:0.6, segments:32}, [0, 40, 26.6]);
+add("Weight cap", "Metal", {kind:"cylinder", radius:27, height:3, bevel:0.3, segments:32}, [0, 40, 37.2]);
+add("Elbow", "Joint", {kind:"sphere", radius:14, segments:32}, [0, -140, 214]);
+add("Elbow screw", "Metal", {kind:"fastener", form:"socket screw", size:"M6", length:16, thread:false}, [0, -140, 214], {rotate:[0, 90, 0]});
+add("Upper arm", "Metal", {kind:"tube", radius:7, wall:1.3, segments:16, points:[[0, -140, 226],[0, -90, 280],[0, -20, 324]]});
+add("Shade", "Shade", {kind:"lathe", segments:64, wall:1.1, profile:[[0, 0],[0, 18],[8, 22],[46, 62],[58, 70],[58, 0]]}, [0, 8, 338], {rotate:[180, 0, 0]});
+add("Shade ring", "Metal", {kind:"torus", radius:68, tube:1.6, segments:28}, [0, 8, 282]);
+add("Glow", "Glow", {kind:"lathe", segments:40, profile:[[6, 0],[6, 10],[36, 36],[46, 44],[46, 0]]}, [0, 8, 328], {rotate:[180, 0, 0]});
+add("Socket", "Ink", {kind:"cylinder", radius:10, height:14, bevel:0.4, segments:24}, [0, 8, 318]);
+add("Bulb", "Bulb", {kind:"sphere", radius:11, segments:24}, [0, 8, 304]);
+add("Switch", "Metal", {kind:"cylinder", radius:6, height:4, bevel:0.4, segments:20}, [36, 24, 20]);
 const pins = [
-  {on:"Shade",label:"Enamel shade"},
-  {on:"Spring 18",label:"Balance springs"},
-  {on:"Elbow knob",label:"Knurled tension knob"},
-  {on:"Upper arm a",label:"Twin brass arms"},
-  {on:"Base",label:"Cast base"}
+  {on:"Base", label:"Stone base"},
+  {on:"Lower arm", label:"Brass arm"},
+  {on:"Elbow", label:"Joint"},
+  {on:"Shade", label:"Spun shade"},
+  {on:"Shade ring", label:"Shade ring"},
+  {on:"Weight", label:"Counterweight"}
 ];
-insert({kind:"block",block:"figure",parent:slide,parts,pins,camera:{azimuth:angle,elevation:16},
-  studio:{materials,ground:0.6,exposure:1.08,light:[-0.5,-1,0.55],
-    environment:{preset:"softbox",rotation:20,intensity:1.2},shadows:{softness:0.45,occlusion:0.8,radius:80}}});
+insert({kind:"block", block:"figure", parent:slide, parts, pins, camera:{azimuth:angle, elevation:16},
+  studio:{materials, ground:0.7, exposure:1.08, light:[-0.55, -0.85, 0.65],
+    environment:{preset:"softbox", rotation:28, intensity:1.2},
+    shadows:{softness:0.4, occlusion:0.8, radius:50}}});
 ```
