@@ -1,4 +1,4 @@
-import { choice, drawBlock, filled, text, type Property } from "../../../tree/index.js"
+import { choice, counts, drawBlock, filled, text, type Property } from "../../../tree/index.js"
 import type { Child, LayoutFrame } from "../../../tree/index.js"
 import {
   type Account,
@@ -16,6 +16,7 @@ import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/ch
 import { defineBlock } from "../../../families/kit/index.js"
 import { type Control, poster, refuse, said, slide, type Scope, type Tree, treeOf } from "./landing-zone-tree.js"
 
+const reading = counts({ stem: 5, matches: 2 })
 const sizes = ["auto", "slide", "poster"] as const
 const kinds = ["shared", "workload"] as const
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
@@ -284,14 +285,14 @@ function leafBox(kit: Kit, tree: Tree, scope: Scope, across: number, content: re
 
 function litScopes(tree: Tree, title: string): ReadonlySet<Scope> {
   const stems = (words: string) =>
-    new Set((words.toLowerCase().match(/[\p{L}\p{N}]{4,}/gu) ?? []).map((word) => word.slice(0, 5)))
+    new Set((words.toLowerCase().match(/[\p{L}\p{N}]{4,}/gu) ?? []).map((word) => word.slice(0, reading.stem)))
   const heading = stems(title)
   const scored = tree.controls.map((control) => ({
     control,
     score: [...stems(control.name)].filter((stem) => heading.has(stem)).length,
   }))
   const best = Math.max(0, ...scored.map(({ score }) => score))
-  const chosen = best < 2 ? undefined : scored.find(({ score }) => score === best)!.control.scope
+  const chosen = best < reading.matches ? undefined : scored.find(({ score }) => score === best)!.control.scope
   const lit = new Set<Scope>()
   for (let scope = chosen; scope !== undefined; scope = scope.up) lit.add(scope)
   return lit
