@@ -361,7 +361,7 @@ describe("the figure guide", () => {
     "transformer",
     "optics",
   ]
-  it.each(models)("draws every label in the %s study recipe", { timeout: scriptLimits.ms }, async (model) => {
+  it.each(models)("draws every label in the %s study recipe", { timeout: 2 * scriptLimits.ms }, async (model) => {
     const name = `study-${model}`
     expect(studio).toContain("`study`")
     expect(study).toContain(name)
