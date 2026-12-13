@@ -32,7 +32,7 @@ const slope = i => [[i*4.8,5],[i*4.8+2,12],[i*3.66,26],[i*2.1,45],[i*0.85,66],[0
 for (let i=0;i<12;i++) {
   const below = i?slope(i):[[0,5],[0,84]];
   cut("Deposit "+i,strata[i%4],[...below,...slope(i+1).reverse()]);
-}
+};
 const summit = slope(12);
 cut("Flank","basalt",[...summit.slice(1),[0,92],[5,87],[14,66],[29,45],[49,26],[63,14]]);
 cut("Crater rim","basalt",[summit[0],summit[1],[63,14],[64,11],[59,6]]);
@@ -45,7 +45,7 @@ for (let i=0;i<3;i++) {
     return [r*Math.cos(a),-r*Math.sin(a),z];
   });
   add("Lava flow "+i,i===1?"glow":"magma",{kind:"tube",points,radius:1.7,segments:12});
-}
+};
 const seam = (name,material,outline,y) =>
   add(name,material,{kind:"extrude",outline,height:1},[0,y,0],{rotate:[90,0,0]});
 seam("Dike","magma",[[2,-11],[18,-4],[27,9],[44,16],[53,23],[45,12],[30,6],[21,-7],[2,-16]],0);

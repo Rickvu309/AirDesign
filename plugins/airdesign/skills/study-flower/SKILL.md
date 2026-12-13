@@ -46,7 +46,7 @@ for (const s of [-0.5,0,0.5]) {
   const points = rows.slice(0,-1).map(([x,w,z,c])=>[x,w*s,z+c*s*s+1.1+s*x*0.07]);
   add("Petal vein "+s,"light",{kind:"tube",points,radius:0.46,segments:8},
     [0,0,0],{rotate:[0,0,167.14],repeat});
-}
+};
 add("Stem","stem",{kind:"tube",points:[[3,0,-43],[0,0,-23],[0,0,-2]],radius:3.6});
 add("Ovary","stem",{kind:"loft",sections:[[-6,4,4],[0,9,9],[9,10,10],[16,7,7],[20,3,3],[22,2.2,2.2]]});
 add("Style","tip",{kind:"tube",points:[[0,0,19],[0,0,36],[0,0,54]],radius:2.15});
@@ -59,7 +59,7 @@ for (const side of [-1,1]) {
     [37,1,1,18,side],[39,2.2,1.8,19,side*1.5],[44,2.3,2,21,side*1.6],
     [48,1.9,1.6,23,side*1.4],[49,0.8,0.7,23,side]
   ],segments:20},[0,0,0],ring);
-}
+};
 const pins = [
   {on:"Anther 1",label:"Anther produces pollen"},
   {on:"Filament",label:"Filament supports the anther"},

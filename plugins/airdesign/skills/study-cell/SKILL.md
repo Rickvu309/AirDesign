@@ -46,13 +46,13 @@ for (let i=0;i<4;i++) {
   add("Rough ER "+i,"folds",{kind:"tube",points,radius:1.8,segments:12},
     [0,0,-3],{scale:[1,1,1.9]});
   points.forEach(([x,y,z],j)=>oval("Ribosome "+i+" "+j,"dots",[x,y,1.9*z+0.45],[0.88,0.88,0.88]));
-}
+};
 for (let i=0;i<5;i++) {
   const x = 24+i*2.9, z = 3+i*1.3;
   const points = [[x+5,-33,z+2],[x,-27,z],[x-1,-19,z],[x+1,-11,z],[x+6,-8,z+2]];
   add("Golgi sac "+i,"gold",{kind:"tube",points,radius:1.5,segments:16},[0,0,-6],{scale:[1,1,1.85]});
   oval("Vesicle "+i,"amber",[x+7+Math.cos(i)*3,-5+i*2,1.8*z-3],[1.8,1.8,1.8]);
-}
+};
 const mitochondrion = (id,x,y,turn) => {
   const a = turn*Math.PI/180;
   const at = (u,v,h) => [x+u*Math.cos(a)-v*Math.sin(a),y+u*Math.sin(a)+v*Math.cos(a),h];

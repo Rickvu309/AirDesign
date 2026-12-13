@@ -30,7 +30,7 @@ add("Iron core","core",{kind:"extrude",outline,holes,height:21,bevel:0.42},
 for (const z of [-52,52]) {
   add("Lamination edges "+z,"edge",{kind:"box",size:[118,0.55,0.25]},
     [0,-9,z],{repeat:{count:13,step:[0,1.5,0]}});
-}
+};
 const winding = (name,material,color,x,turns,radius) => {
   const s = Math.sign(x);
   add(name+" sleeve","insulator",{kind:"cylinder",radius:18.3,bore:17.6,height:55,

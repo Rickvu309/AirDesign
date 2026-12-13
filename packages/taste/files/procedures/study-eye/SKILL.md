@@ -44,7 +44,7 @@ add("Lens","lens",{kind:"sphere",radius:16,segments:64},[-22,0,0],{scale:[0.5,1,
 for (const side of [-1,1]) {
   for (let i=0;i<4;i++) add("Zonule "+side+" "+i,"white",{kind:"tube",radius:0.36,
     points:[[-20-i*1.7,0,side*14.4],[-21-i*2,0,side*24]],segments:8});
-}
+};
 add("Optic nerve","nerve",{kind:"tube",radius:6,segments:48,
   points:[[34,-6,0],[44,-6,-9],[53,-9,-13],[67,-10,-14]]});
 for (const side of [-1,1]) for (let i=0;i<3;i++) {
@@ -54,7 +54,7 @@ for (const side of [-1,1]) for (let i=0;i<3;i++) {
     return [x,-d*Math.sin(b),side*d*Math.cos(b)];
   });
   add("Retinal branch "+side+" "+i,"vessel",{kind:"tube",points,radius:0.5,segments:8,smooth:false});
-}
+};
 const pins = [
   {on:"Cornea",label:"Cornea bends incoming light"},
   {on:"Iris",label:"Iris controls pupil size"},

@@ -44,7 +44,7 @@ for (let i=0;level<dip*width;i++) {
   const outline = clip(clip(base,level,1),top,-1);
   if (outline.length) bed("Older bed "+i,palette[i%6],outline);
   level = top;
-}
+};
 const layer = (name,material,a,b) => bed(name,material,[[-width,a],[width,a],[width,b],[-width,b]]);
 layer("Erosion surface","contact",0,1.8);
 layer("Basal bed","sand",1.8,10);
@@ -58,7 +58,7 @@ for (let i=0;i<32;i++) {
   const x = -71+i*4.55, z = 4+3.8*(0.5+0.5*Math.sin(i*2.7));
   add("Clast "+i,palette[i%3],{kind:"sphere",radius:1,segments:12},[x,38,z],
     {scale:[1.2+0.7*Math.sin(4*i),0.24,0.7+0.3*Math.cos(i)],rotate:[0,17*Math.sin(i),0]});
-}
+};
 const pins = [
   {on:"Older bed 3",label:"Older beds tilted before erosion"},
   {on:"Erosion surface",label:"Angular unconformity"},
