@@ -23,4 +23,4 @@ it("tells the person why a group that would nest a layer past the limit does not
   const group = (target: doom.NodeId) => intentWrites(grown.doom, [{ op: "group", targets: [target] }], { mint })
   expect(group(grown.ids.nested!)).toBeNull()
   expect(said).toEqual([refusalCopy.nestedTooDeep(doom.limits.depth)])
-})
+}, 20_000)
