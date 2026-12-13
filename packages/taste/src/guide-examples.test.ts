@@ -34,6 +34,8 @@ function openLines(code: string): readonly string[] {
 describe("the scripts the guides show", () => {
   it("are found", () => {
     expect(scripts.map(({ guide }) => guide).sort()).toEqual([
+      "construction-steel",
+      "construction-stud",
       "execute",
       "figure",
       "manga",
