@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { placementRules } from "@airdesign/taste"
+import { effectMark, placementRules } from "@airdesign/taste"
 import { doomRefused, refused } from "../answer.js"
 import { handBackIfDrawn } from "../call-budget.js"
 import { defineOperation, type OperationContext } from "../operation.js"
@@ -44,11 +44,45 @@ function placement(at: OperationContext, viewBox: unknown, box: unknown) {
 }
 
 async function pathLayers(at: OperationContext, field: string, item: unknown, scale: number) {
-  if (!object(item)) return invalid(at, field, "Give a path with d, points, marks or trace and its paint.")
-  const { d, points, marks, between, tone, trace, target, ...look } = item
+  if (!object(item)) return invalid(at, field, "Give a path with d, points, mark, marks or trace and its paint.")
+  const { d, points, mark, marks, between, tone, trace, target, ...look } = item
   const extra = Object.keys(look).find((k) => !looks.has(k))
   if (extra)
     return invalid(at, field + "." + extra, "Give path paint and a name. The drawing determines each layer's box.")
+  if (mark !== undefined) {
+    const { kind, at: position, size, turn = 0 } = object(mark) ? mark : {}
+    if (
+      !object(mark) ||
+      Object.keys(mark).some((k) => !["kind", "at", "size", "turn"].includes(k)) ||
+      Object.keys(item).some((k) => !["mark", "fill", "name", "opacity"].includes(k)) ||
+      look.fill === "none" ||
+      typeof kind !== "string" ||
+      !Array.isArray(position) ||
+      position.length !== 2 ||
+      !position.every(Number.isFinite) ||
+      typeof size !== "number" ||
+      !Number.isFinite(size) ||
+      size <= 0 ||
+      typeof turn !== "number" ||
+      !Number.isFinite(turn)
+    )
+      return invalid(
+        at,
+        field + ".mark",
+        "Give mark a kind, at: [x,y], positive size and optional turn in degrees. Use fill for the ink.",
+      )
+    const layers = effectMark(kind, [position[0], position[1]], size, turn).map((stroke) => {
+      const [layer] = markLayers([stroke.d])
+      if (!layer) return invalid(at, field + ".mark", "Give the mark a visible size.")
+      const paint =
+        stroke.fill === "ink"
+          ? { fill: look.fill === undefined ? "text" : look.fill }
+          : { fill: "background", stroke: "background", strokeWidth: stroke.width * scale }
+      return { ...layer, paint: { name: look.name === undefined ? stroke.name : look.name, ...paint } }
+    })
+    if (!layers.length) return invalid(at, field + ".mark", "Choose a mark kind from the manga guide.")
+    return { layers, look, target }
+  }
   if (
     trace !== undefined &&
     (marks !== undefined ||
@@ -105,7 +139,7 @@ async function pathLayers(at: OperationContext, field: string, item: unknown, sc
     return invalid(
       at,
       field + ".tone",
-      "Use a closed d and fill. For focus give center, radius, count and width. For other tones keep widths below pitch. See manga.",
+      "Use a closed d and fill. For focus and effects give center, radius, count and width. For screens keep widths below pitch. See manga.",
     )
   const open = marks
     ? !brushes && !marks.every((mark: string) => /[zZ]\s*$/.test(mark))
@@ -213,6 +247,7 @@ export const draw = defineOperation({
         const b = part.box
         const path = {
           ...look,
+          ...("paint" in part && object(part.paint) ? part.paint : {}),
           d: part.d,
           box: { x: x + b.x * scale, y: y + b.y * scale, w: b.w * scale, h: b.h * scale },
         }

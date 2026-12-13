@@ -4,15 +4,23 @@ import { packPasses, type Segment } from "./vector-path.js"
 
 const kinds = ["dots", "diamonds", "stipple", "dashes", "hatch", "crosshatch", "speed"]
 const keys = ["kind", "pitch", "width", "endWidth", "angle"]
+const effects = ["focus", "burst", "flash", "shock", "gloom", "sparkle"] as const
 const focusKeys = ["kind", "center", "radius", "count", "width", "angle"]
 type Screen = { kind: string; pitch: number; width: number; endWidth: number; angle: number }
-type Focus = { kind: "focus"; center: Point; radius: number; count: number; width: number; angle: number }
+type Focus = {
+  kind: (typeof effects)[number]
+  center: Point
+  radius: number
+  count: number
+  width: number
+  angle: number
+}
 type Tone = Screen | Focus
 type Edge = { a: Point; b: Point; margin: number }
 
 function readFocus(raw: object): Focus | undefined {
   if (Object.keys(raw).some((k) => !focusKeys.includes(k))) return
-  const { center, radius, count, width, angle = 0 } = raw as Omit<Focus, "center"> & { center: unknown }
+  const { kind, center, radius, count, width, angle = 0 } = raw as Omit<Focus, "center"> & { center: unknown }
   if (
     Array.isArray(center) &&
     center.length === 2 &&
@@ -24,7 +32,7 @@ function readFocus(raw: object): Focus | undefined {
     count <= limits.svgElements
   )
     return {
-      kind: "focus",
+      kind,
       center: { x: center[0], y: center[1] },
       radius,
       count,
@@ -35,7 +43,7 @@ function readFocus(raw: object): Focus | undefined {
 
 export function readTone(raw: unknown): Tone | undefined {
   if (typeof raw !== "object" || !raw) return
-  if ((raw as { kind?: unknown }).kind === "focus") return readFocus(raw)
+  if (effects.includes((raw as Focus).kind)) return readFocus(raw)
   if (Object.keys(raw).some((k) => !keys.includes(k))) return
   const { kind, pitch, width, endWidth = width, angle = 0 } = raw as Screen
   if (
@@ -192,26 +200,151 @@ function screen(out: Segment[][], outline: Edge[], { kind, angle, pitch, width, 
   return true
 }
 
-function focus(out: Segment[][], outline: Edge[], { center, radius, count, width, angle }: Focus) {
+function clip(points: Point[], distance: (p: Point) => number) {
+  const cut: Point[] = []
+  let a = points.at(-1)!
+  for (const b of points) {
+    const u = distance(a),
+      v = distance(b)
+    if (u < 0 !== v < 0) {
+      const t = u / (u - v)
+      cut.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t })
+    }
+    if (v >= 0) cut.push(b)
+    a = b
+  }
+  return cut
+}
+
+function flash(out: Segment[][], outline: Edge[], { center, angle, radius, count, width }: Focus) {
+  const rings: Point[][] = []
+  for (const { a, b } of outline) {
+    if (rings.at(-1)?.at(-1) !== a) rings.push([])
+    rings.at(-1)!.push(b)
+  }
+  let contours = 0
+  const step = (2 * Math.PI) / count
+  for (let i = 0; i < count; i++) {
+    const t = ((angle % 360) * Math.PI) / 180 + i * step
+    const c = Math.cos(t),
+      s = Math.sin(t)
+    const tip = radius * (1 + grain(i) * 0.6)
+    const slope = Math.tan(Math.min(step * 0.48, 1.38)) * (1 + tip / (width * (2 + grain(i + 4) * 8)))
+    const wedge: Segment[] = []
+    for (const ring of rings) {
+      let cut = ring
+      for (const side of [-1, 1]) {
+        cut = clip(cut, ({ x, y }) => {
+          const u = x - center.x,
+            v = y - center.y
+          return (c * u + s * v - tip) * slope + side * (c * v - s * u)
+        })
+      }
+      if (cut.length < 3) continue
+      if (++contours > limits.svgElements) return false
+      wedge.push(...polygon(...cut))
+    }
+    if (wedge.length) out.push(wedge)
+  }
+  return true
+}
+
+const grain = (i: number) => ((i + 1) * 0.6180339887) % 1
+
+function axes(outline: Edge[], center: Point, radians: number) {
+  const c = Math.cos(radians),
+    s = Math.sin(radians)
+  const turn = ({ x, y }: Point) => ({
+    x: c * (x - center.x) + s * (y - center.y),
+    y: c * (y - center.y) - s * (x - center.x),
+  })
+  const p = (x: number, y: number) => ({ x: center.x + c * x - s * y, y: center.y + c * y + s * x })
+  const edges = outline.map(({ a, b, margin }) => ({ a: turn(a), b: turn(b), margin }))
+  return { p, edges }
+}
+
+function field(out: Segment[][], outline: Edge[], { kind, center, radius, count, width, angle }: Focus) {
+  const radians = (((angle % 360) + (kind === "gloom" ? 90 : 0)) * Math.PI) / 180
+  const { p, edges } = axes(outline, center, radians)
+  const left = Math.min(...edges.map((e) => e.a.x)),
+    right = Math.max(...edges.map((e) => e.a.x))
+  const top = Math.min(...edges.map((e) => e.a.y)),
+    bottom = Math.max(...edges.map((e) => e.a.y))
+  for (let i = 0; i < count; i++) {
+    const g = grain(i)
+    if (kind === "gloom") {
+      const y = radius * ((2 * (i + 0.15 + 0.7 * g)) / count - 1)
+      const w = (width * (0.16 + 0.84 * grain(i * 7) ** 2)) / 2
+      const end = radius * (grain(i * 4) - 0.24) - Math.abs(y) * 0.28
+      for (const span of spans(edges, y, w)) {
+        const x = Math.min(span.right, end)
+        if (x <= span.left) continue
+        if (out.length >= limits.svgElements) return false
+        out.push(polygon(p(span.left, y - w), p(span.left, y + w), p(x, y)))
+      }
+    } else {
+      const r = (width * (0.23 + 0.77 * grain(i * 11) ** 2)) / 2
+      const x = left + r + g * (right - left - 2 * r)
+      const y = top + r + ((i + 0.5) / count) * (bottom - top - 2 * r)
+      if (
+        Math.hypot(x, y) < radius + r ||
+        !spans(edges, y, r).some((span) => span.left <= x - r && span.right >= x + r)
+      )
+        continue
+      if (i % 3 !== 0) out.push(dot(p(x, y), r * 0.24))
+      else {
+        const a = r * 0.14,
+          b = r * 0.68
+        out.push(
+          polygon(
+            p(x, y - r),
+            p(x + a, y - a),
+            p(x + b, y),
+            p(x + a, y + a),
+            p(x, y + r),
+            p(x - a, y + a),
+            p(x - b, y),
+            p(x - a, y - a),
+          ),
+        )
+      }
+    }
+  }
+  return true
+}
+
+function focus(out: Segment[][], outline: Edge[], tone: Focus) {
+  const { kind, center, radius, count, width, angle } = tone
   if (count * outline.length > 2_000_000) return false
+  if (kind === "flash") return flash(out, outline, tone)
+  if (kind === "gloom" || kind === "sparkle") return field(out, outline, tone)
   const reach = Math.max(...outline.map(({ a }) => Math.hypot(a.x - center.x, a.y - center.y)))
   for (let i = 0; i < count; i++) {
-    const radians = (((angle % 360) + (360 * i) / count) * Math.PI) / 180
-    const c = Math.cos(radians),
-      s = Math.sin(radians)
-    const turn = ({ x, y }: Point) => ({
-      x: c * (x - center.x) + s * (y - center.y),
-      y: c * (y - center.y) - s * (x - center.x),
-    })
-    const p = (x: number, y: number) => ({ x: center.x + c * x - s * y, y: center.y + c * y + s * x })
-    const tip = radius * (1 + 0.4 * ((i * 0.6180339887) % 1))
+    const noise = grain(i)
+    const offset = kind === "focus" ? 0 : (noise - 0.5) * 0.62
+    const radians = (((angle % 360) + (360 * (i + offset)) / count) * Math.PI) / 180
+    const tip = radius * (1 + (kind === "focus" ? 0.4 * grain(i - 1) : 0.25 * grain(i * 4)))
+    const w = width * (kind === "focus" ? 1 : 0.28 + 0.72 * grain(i * 7))
     if (tip >= reach) continue
     const half = (x: number) => ((x - tip) / (reach - tip)) * (width / 2)
-    const edges = outline.map(({ a, b, margin }) => ({ a: turn(a), b: turn(b), margin }))
-    for (const { left, right } of spans(edges, 0, width / 2)) {
+    const { p, edges } = axes(outline, center, radians)
+    for (const { left, right } of spans(edges, 0, w / 2)) {
       const from = Math.max(left, tip)
       if (right <= from) continue
       if (out.length >= limits.svgElements) return false
+      if (kind === "burst") {
+        const end = from + (right - from) * (0.46 + 0.54 * grain(i * 3))
+        const thick = from + (end - from) * (0.09 + noise * 0.22)
+        const halfWidth = Math.min(w / 2, (end - from) * 0.085)
+        out.push(polygon(p(from, 0), p(thick, -halfWidth), p(end, 0), p(thick, halfWidth)))
+        continue
+      }
+      if (kind === "shock") {
+        const len = Math.min(right - from, radius * (0.45 + noise * 0.65))
+        const z = (u: number, v: number) => p(from + u * len, v * w)
+        out.push(polygon(z(0, 0), z(0.56, -0.5), z(0.52, -0.07), z(1, -0.28), z(0.34, 0.5), z(0.38, 0.06)))
+        continue
+      }
       const near = half(from)
       out.push(
         near
