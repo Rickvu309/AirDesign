@@ -1,92 +1,68 @@
 {
   "block": "trust-zones",
-  "definition": "sha256:a8820aca6aead1159f109d7e1d65d42f9a0877408d1feba46618df4be5b6a518",
-  "checklist": "sha256:3d1ea49bf8b3abed6c58499edc0554d776bc3c8af675860cf990b7b5dc386224",
+  "definition": "sha256:b145e993ce891244ad3d5da902ea1d28566647c0ac0426777dfcb6d5556c0a55",
+  "checklist": "sha256:7344e2a6a2c8c92a606c14a5095979af7d96c319f9539df00a499269fbd95eab",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-13",
   "images": {
-    "house": "sha256:1bec41187256ef776f751cc4923e04561e71278843dc5502cdc7d1470c5d4075"
+    "house": "sha256:26a47b91679e8b831cb63ea2676e757e038c6bf1c2b73ecaf4f32f5a1aebf5f5"
   },
   "answers": {
     "house": {
       "trust-zones-ranked-zones": {
         "answer": "yes",
-        "evidence": "Zone headings carry their level, Internet (untrusted), Edge (low trust), Data (restricted), and the subtitle says zones run from least to most trusted."
+        "evidence": "Zones read Internet (untrusted), Edge (low trust), Data (high trust), and the subtitle says they run least to most trusted."
       },
       "trust-zones-visible-enforcement": {
         "answer": "yes",
-        "evidence": "The HTTPS crossing lands on the FIREWALL Application Gateway inside Edge, and the SQL crossing lands on the PRIVATE ENDPOINT Azure Private Link inside Data."
+        "evidence": "Internet→Edge enters at Application Gateway 'Allows HTTPS in'; Edge→Data enters at Azure Private Link 'Allows SQL in'."
       },
       "trust-zones-directions": {
         "answer": "yes",
-        "evidence": "Gates say 'Allows HTTPS in' and 'Allows SQL in', arrows point from Internet to Edge and Edge to Data, and the subtitle says all other traffic is denied in both directions."
+        "evidence": "Both crossing arrows point rightward into the more trusted zone, from Customers and from Azure Virtual Machines."
       },
       "trust-zones-allowed-policy": {
         "answer": "yes",
-        "evidence": "Each gate card names its allowed traffic ('Allows HTTPS in', 'Allows SQL in'), and the subtitle states 'Everything else is denied in both directions'."
+        "evidence": "Gates say 'Allows HTTPS in' and 'Allows SQL in'; the subtitle adds 'Everything else is denied in both directions.'"
       },
       "trust-zones-trust-meaning": {
         "answer": "n/a",
-        "evidence": "No zero-trust claim: the slide ranks three zones untrusted, low trust and restricted and makes no zero-trust statement."
+        "evidence": "No zero-trust claim: the slide ranks three zones by trust level and shows two allow-gates."
       },
       "trust-zones-scope": {
         "answer": "yes",
-        "evidence": "Only five parts are drawn, the browser, two gates, the web servers and the database, each placed to show which control guards which crossing."
+        "evidence": "Inside each zone only the gate-to-target hop is drawn (gateway→VMs, Private Link→Azure SQL)."
       },
       "trust-zones-key": {
         "answer": "yes",
-        "evidence": "Key explains the arrow 'Allowed traffic, arrowhead toward its destination' and the 'Dashed frame: trust zone'; cards are borderless and named by their own type text."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "All cards carry bold names: Customers, Application Gateway, Azure Virtual Machines, Azure Private Link, Azure SQL."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Card text like 'FIREWALL Application Gateway Allows HTTPS in' is near-black on light grey."
+        "evidence": "Every allowed crossing is drawn as a blue arrow labelled HTTPS or SQL, running through the dark Customers, Application Gateway, Virtual Machines, Private Link and Azure SQL tiles. The three frames name their trust level (untrusted, low, high), and no legend is drawn."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Protocol labels HTTPS and SQL sit on the arrows they describe, and zone names sit at the top-left of each dashed frame."
+        "evidence": "Zone names head their boxes, and each icon carries its name and role, e.g. 'Azure SQL / Database'."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Title's 'HTTPS and SQL' match the arrow labels and the gate text 'Allows HTTPS in', 'Allows SQL in'."
+        "evidence": "Title's 'HTTPS and SQL' and 'more trusted zones' match the arrow labels and the (low trust)/(high trust) zone tags."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: three dashed trust zones holding Azure service cards."
+        "evidence": "No horizontal bars: three zone boxes left to right with blue arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only standard abbreviations HTTPS and SQL appear; no new short forms are coined."
+        "evidence": "Only HTTPS and SQL are abbreviated; both are standard protocol names."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Arrow labels are near-black on white and zone headings are bold mid-grey on white at about 5:1."
+        "evidence": "Black names on white, grey zone titles on white, blue labels on white, all clear."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Title 'Only HTTPS and SQL cross into safer zones' is bold near-black on white, subtitle dark grey."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack: the key lists an arrow and a dashed frame for a zone diagram."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The key line under the zones sits on white without any enclosing frame."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Key samples match by form: a solid arrow for allowed traffic and a dashed rectangle for trust zone."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Key text 'Allowed traffic, arrowhead toward its destination' and 'Dashed frame: trust zone' is near-black on white."
+        "evidence": "Title 'Only HTTPS and SQL cross into more trusted zones' is bold navy on white."
       }
     }
   },
@@ -175,6 +151,350 @@
           "legend-contrast": {
             "answer": "yes",
             "evidence": "'Allowed traffic, arrowhead toward its destination' and 'Dashed frame: trust zone' sit under the zones in charcoal type on white, readable well above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:a8820aca6aead1159f109d7e1d65d42f9a0877408d1feba46618df4be5b6a518",
+      "checklist": "sha256:3d1ea49bf8b3abed6c58499edc0554d776bc3c8af675860cf990b7b5dc386224",
+      "images": {
+        "house": "sha256:1bec41187256ef776f751cc4923e04561e71278843dc5502cdc7d1470c5d4075"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "trust-zones-ranked-zones": {
+            "answer": "yes",
+            "evidence": "Zone headings carry their level, Internet (untrusted), Edge (low trust), Data (restricted), and the subtitle says zones run from least to most trusted."
+          },
+          "trust-zones-visible-enforcement": {
+            "answer": "yes",
+            "evidence": "The HTTPS crossing lands on the FIREWALL Application Gateway inside Edge, and the SQL crossing lands on the PRIVATE ENDPOINT Azure Private Link inside Data."
+          },
+          "trust-zones-directions": {
+            "answer": "yes",
+            "evidence": "Gates say 'Allows HTTPS in' and 'Allows SQL in', arrows point from Internet to Edge and Edge to Data, and the subtitle says all other traffic is denied in both directions."
+          },
+          "trust-zones-allowed-policy": {
+            "answer": "yes",
+            "evidence": "Each gate card names its allowed traffic ('Allows HTTPS in', 'Allows SQL in'), and the subtitle states 'Everything else is denied in both directions'."
+          },
+          "trust-zones-trust-meaning": {
+            "answer": "n/a",
+            "evidence": "No zero-trust claim: the slide ranks three zones untrusted, low trust and restricted and makes no zero-trust statement."
+          },
+          "trust-zones-scope": {
+            "answer": "yes",
+            "evidence": "Only five parts are drawn, the browser, two gates, the web servers and the database, each placed to show which control guards which crossing."
+          },
+          "trust-zones-key": {
+            "answer": "yes",
+            "evidence": "Key explains the arrow 'Allowed traffic, arrowhead toward its destination' and the 'Dashed frame: trust zone'; cards are borderless and named by their own type text."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All cards carry bold names: Customers, Application Gateway, Azure Virtual Machines, Azure Private Link, Azure SQL."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Card text like 'FIREWALL Application Gateway Allows HTTPS in' is near-black on light grey."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Protocol labels HTTPS and SQL sit on the arrows they describe, and zone names sit at the top-left of each dashed frame."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title's 'HTTPS and SQL' match the arrow labels and the gate text 'Allows HTTPS in', 'Allows SQL in'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: three dashed trust zones holding Azure service cards."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only standard abbreviations HTTPS and SQL appear; no new short forms are coined."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Arrow labels are near-black on white and zone headings are bold mid-grey on white at about 5:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Title 'Only HTTPS and SQL cross into safer zones' is bold near-black on white, subtitle dark grey."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: the key lists an arrow and a dashed frame for a zone diagram."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key line under the zones sits on white without any enclosing frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Key samples match by form: a solid arrow for allowed traffic and a dashed rectangle for trust zone."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key text 'Allowed traffic, arrowhead toward its destination' and 'Dashed frame: trust zone' is near-black on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:078b9503a2fe3ba326b04485cdcca4991db3a7def19c4e00c0a2937ead6d7c40",
+      "checklist": "sha256:e94d5356fb82d5ae2a2b908c5cf2aa6118661a9344923eae0bc4014f7baa646b",
+      "images": {
+        "house": "sha256:dab8f687b7d0b1a1d1c607810c0ef159e83fbc8a6d382a4a603ccc9520cef37c"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "trust-zones-ranked-zones": {
+            "answer": "yes",
+            "evidence": "The zone headers carry ranks: 'Internet (untrusted)', 'Edge (low trust)' and 'Data (restricted)'. The subtitle states the zones run from least to most trusted, left to right."
+          },
+          "trust-zones-visible-enforcement": {
+            "answer": "yes",
+            "evidence": "The HTTPS crossing lands on Application Gateway ('Allows HTTPS in') at the Edge boundary. The SQL crossing lands on Azure Private Link ('Allows SQL in') at the Data boundary."
+          },
+          "trust-zones-directions": {
+            "answer": "no",
+            "evidence": "Each gate shows only an inbound arrow. Egress direction is never drawn at either gate, and the subtitle only says 'denied in both directions' in general terms."
+          },
+          "trust-zones-allowed-policy": {
+            "answer": "yes",
+            "evidence": "The gate cards say 'Allows HTTPS in' and 'Allows SQL in', and the subtitle gives the shared rule for everything else: 'Everything else is denied in both directions.'"
+          },
+          "trust-zones-trust-meaning": {
+            "answer": "n/a",
+            "evidence": "No zero-trust claim is made. The drawing uses a ranked perimeter model (untrusted / low trust / restricted) with allow-list gates."
+          },
+          "trust-zones-scope": {
+            "answer": "yes",
+            "evidence": "Only the three zones, the two gate services, the web VMs and the database appear, with no internals beyond what explains the two crossings."
+          },
+          "trust-zones-key": {
+            "answer": "yes",
+            "evidence": "All arrows are blue and labelled with HTTPS or SQL, and each zone frame names itself. No mark has an ambiguous meaning, and no key is drawn."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The protocol labels sit on their arrows: HTTPS between the zones and the vertical HTTPS/SQL inside the zones. Each service name sits beside its icon tile."
+          },
+          "label-plain-terms": {
+            "answer": "no",
+            "evidence": "The subtitle ranks zones by how 'trusted' they are and the title says 'safer zones', but the most-trusted zone is labelled 'Data (restricted)' rather than in the same trust vocabulary."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bar chart: three framed zones holding icon cards linked by blue arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only HTTPS and SQL appear, and both are standard protocol names that the title also uses."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The zone headers are medium grey on white, and the service names and blue protocol labels are dark enough for AA."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold title is near-black on white and the subtitle is dark grey on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:3251b6cb0404e9a079c6be41858e167778bc43b4b53ea6abd5a8c178ecd9e02b",
+      "checklist": "sha256:1c461ded4e23c395bfef502beead5a75f300fa2f3ec155ce725731ddd8f89467",
+      "images": {
+        "house": "sha256:11785356c418017d5aff9a1c2e964bdebc9cde7b3dfb9d6e3c79f5ee9846e11f"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "trust-zones-ranked-zones": {
+            "answer": "yes",
+            "evidence": "Frames read Internet (untrusted), Edge (low trust), Data (restricted), and the subtitle says zones run from least to most trusted."
+          },
+          "trust-zones-visible-enforcement": {
+            "answer": "yes",
+            "evidence": "The HTTPS crossing lands on Application Gateway ('Allows HTTPS in') at the Edge border and the SQL crossing lands on Azure Private Link ('Allows SQL in') at the Data border."
+          },
+          "trust-zones-directions": {
+            "answer": "yes",
+            "evidence": "Thick blue arrows point Internet to Edge and Edge (Azure Virtual Machines) to Data, so source and destination zone are clear at each gate."
+          },
+          "trust-zones-allowed-policy": {
+            "answer": "yes",
+            "evidence": "Each gate's caption names the allowed protocol (Allows HTTPS in, Allows SQL in) and the subtitle states 'Everything else is denied in both directions.'"
+          },
+          "trust-zones-trust-meaning": {
+            "answer": "n/a",
+            "evidence": "No zero-trust claim: the slide shows three ranked perimeter zones whose gates simply allow HTTPS or SQL in."
+          },
+          "trust-zones-scope": {
+            "answer": "yes",
+            "evidence": "Only five nodes and two gates appear; the internal HTTPS and SQL hops inside zones are shown just to connect each gate to what it protects."
+          },
+          "trust-zones-key": {
+            "answer": "yes",
+            "evidence": "The two crossing arrows are thick blue with bold HTTPS and SQL labels, the in-zone hops thinner with plain labels, and the zone frames name their trust level, so nothing needs a key."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each bold name sits beside its icon (Customers, Application Gateway, Azure SQL) and protocol labels sit on the arrow they describe."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's 'more trusted zones' matches the frame terms untrusted / low trust, and the subtitle's 'least to most trusted' ties in 'restricted'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: three side-by-side zone frames with icon-and-name nodes."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only HTTPS and SQL appear, both standard protocol names, with no invented short forms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Node names are near-black on white and the blue crossing labels are a dark saturated blue on white."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold title 'Only HTTPS and SQL cross into more trusted zones' and its subtitle are dark navy on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:6159d1bba3b081a9c945ebbcb4e7610d069d092d4b6755915d735d083504222e",
+      "checklist": "sha256:0414fb2b791ba21a2c2e69984ffbeedd984e942739150188721dd25657c3776e",
+      "images": {
+        "house": "sha256:edb3be446e7e19823366583061624268549acb98577b784e6522b62e88310c89"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "trust-zones-ranked-zones": {
+            "answer": "yes",
+            "evidence": "Zones are titled 'Internet (untrusted)', 'Edge (low trust)', 'Data (restricted)', and the subtitle says they run from least to most trusted."
+          },
+          "trust-zones-visible-enforcement": {
+            "answer": "yes",
+            "evidence": "Internet→Edge HTTPS lands on Application Gateway; Edge→Data SQL lands on Azure Private Link."
+          },
+          "trust-zones-directions": {
+            "answer": "yes",
+            "evidence": "Single arrowheads show Customers → Application Gateway and Azure Virtual Machines → Azure Private Link."
+          },
+          "trust-zones-allowed-policy": {
+            "answer": "yes",
+            "evidence": "Gates read 'Allows HTTPS in' and 'Allows SQL in'; the subtitle adds 'Everything else is denied in both directions.'"
+          },
+          "trust-zones-trust-meaning": {
+            "answer": "n/a",
+            "evidence": "No zero-trust claim: the slide ranks three zones by trust and enforces them with an Application Gateway and Private Link."
+          },
+          "trust-zones-scope": {
+            "answer": "yes",
+            "evidence": "Each zone holds one or two service tiles; no component internals are drawn."
+          },
+          "trust-zones-key": {
+            "answer": "yes",
+            "evidence": "Every blue arrow is labelled HTTPS or SQL and every zone border is titled with its trust level; no key is drawn or needed."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Zone titles sit at the top-left of each box and service names sit beside their icons."
+          },
+          "label-plain-terms": {
+            "answer": "no",
+            "evidence": "The subtitle ranks zones by 'trusted', but the most trusted zone is labelled 'restricted' instead of a trust level."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: three zone boxes with gateway tiles and arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only HTTPS and SQL appear, both standard."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey zone titles and navy service names on white are readable."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold navy headline 'Only HTTPS and SQL cross into more trusted zones' on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:b145e993ce891244ad3d5da902ea1d28566647c0ac0426777dfcb6d5556c0a55",
+      "checklist": "sha256:0414fb2b791ba21a2c2e69984ffbeedd984e942739150188721dd25657c3776e",
+      "images": {
+        "house": "sha256:26a47b91679e8b831cb63ea2676e757e038c6bf1c2b73ecaf4f32f5a1aebf5f5"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "trust-zones-ranked-zones": {
+            "answer": "yes",
+            "evidence": "Zones read Internet (untrusted), Edge (low trust), Data (high trust), and the subtitle says they run least to most trusted."
+          },
+          "trust-zones-visible-enforcement": {
+            "answer": "yes",
+            "evidence": "Internet→Edge enters at Application Gateway 'Allows HTTPS in'; Edge→Data enters at Azure Private Link 'Allows SQL in'."
+          },
+          "trust-zones-directions": {
+            "answer": "yes",
+            "evidence": "Both crossing arrows point rightward into the more trusted zone, from Customers and from Azure Virtual Machines."
+          },
+          "trust-zones-allowed-policy": {
+            "answer": "yes",
+            "evidence": "Gates say 'Allows HTTPS in' and 'Allows SQL in'; the subtitle adds 'Everything else is denied in both directions.'"
+          },
+          "trust-zones-trust-meaning": {
+            "answer": "n/a",
+            "evidence": "No zero-trust claim: the slide ranks three zones by trust level and shows two allow-gates."
+          },
+          "trust-zones-scope": {
+            "answer": "yes",
+            "evidence": "Inside each zone only the gate-to-target hop is drawn (gateway→VMs, Private Link→Azure SQL)."
+          },
+          "trust-zones-key": {
+            "answer": "yes",
+            "evidence": "All blue arrows carry HTTPS or SQL in place and they are the allowed crossings the title is about."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Zone names head their boxes, and each icon carries its name and role, e.g. 'Azure SQL / Database'."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title's 'HTTPS and SQL' and 'more trusted zones' match the arrow labels and the (low trust)/(high trust) zone tags."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: three zone boxes left to right with blue arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only HTTPS and SQL are abbreviated; both are standard protocol names."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black names on white, grey zone titles on white, blue labels on white, all clear."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Title 'Only HTTPS and SQL cross into more trusted zones' is bold navy on white."
           }
         }
       }

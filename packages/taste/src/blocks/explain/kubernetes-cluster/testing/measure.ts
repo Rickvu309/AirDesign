@@ -11,8 +11,8 @@ const holds = (outer: Box, inner: Box) =>
 
 function nodeGroups(layers: readonly Layer[]): readonly Box[] {
   const cards = [...new Set(linkedCards(layers).flat())]
-  const pods = cards.filter(({ name }) => name.endsWith(" Pods")).map(({ box }) => box)
-  const others = cards.filter(({ name }) => !name.endsWith(" Pods")).map(({ box }) => box)
+  const pods = cards.filter(({ name }) => name.replace(/ component$/, "").endsWith(" Pods")).map(({ box }) => box)
+  const others = cards.filter(({ name }) => !name.replace(/ component$/, "").endsWith(" Pods")).map(({ box }) => box)
   return zoneBoxes(layers)
     .filter((zone) => pods.some((pod) => holds(zone, pod)) && !others.some((card) => holds(zone, card)))
     .toSorted((one, two) => one.x - two.x)

@@ -1,14 +1,51 @@
 {
   "block": "architecture",
-  "definition": "sha256:3f58f5af320789f5d91dd09a6807ff5938a109a3f22d34522ef849d5a1f3a878",
-  "checklist": "sha256:76c47d7c6cd79b0beff69a9b91e52bfd05107ec95790c901948b8979f8479f63",
+  "definition": "sha256:ec1b775c05b43f0d0bc7c90be4d381a23b714b152105373a6826ce75079c7098",
+  "checklist": "sha256:5cecc9b9cb4bf12034a8c62224017c8c93fdb5aa3a5d3e590897ade91b811aa9",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
   "date": "2026-12-13",
-  "images": {},
-  "answers": {},
+  "images": {
+    "house": "sha256:43f5b8fbe0952dbc96087db3e2eea5072c90e4d0d57d80745472f82cb423bb14"
+  },
+  "answers": {
+    "house": {
+      "architecture-key": {
+        "answer": "yes",
+        "evidence": "Each line carries its own label (Places orders HTTPS, Records payments SQL); the heavier blue route runs Mobile app to Orders API to Ledger, with those dark tiles at its stops, and Clients/Data bands are titled."
+      },
+      "architecture-one-way-lines": {
+        "answer": "yes",
+        "evidence": "Each of the four lines has a single arrowhead at the dependency end (Orders API, Ledger, Orders DB); Mobile app and Web shop each send one line, none are bidirectional."
+      },
+      "architecture-line-labels": {
+        "answer": "yes",
+        "evidence": "Lines read 'Places orders', 'Records payments' and 'Writes orders', verbs stating intent in the arrow direction, not a bare 'Uses'."
+      },
+      "architecture-protocol": {
+        "answer": "yes",
+        "evidence": "Client-to-API lines say HTTPS and API-to-database lines say SQL beneath the intent label."
+      },
+      "architecture-one-level": {
+        "answer": "yes",
+        "evidence": "Only containers appear: Mobile app, Web shop, Orders API, Ledger and Orders DB, each with a technology line (Kotlin, React, Node.js, PostgreSQL); no internals are drawn."
+      },
+      "architecture-group-named": {
+        "answer": "yes",
+        "evidence": "The grey left band has a tab 'Clients' and the right band has a tab 'Data'."
+      },
+      "architecture-consistent-lines": {
+        "answer": "yes",
+        "evidence": "All relationships are solid orthogonal lines with one arrowhead; only the Mobile app to API to Ledger route is blue and thicker, the grey ones are thin."
+      },
+      "architecture-group-enclosure": {
+        "answer": "yes",
+        "evidence": "Mobile app and Web shop sit inside one light-grey 'Clients' panel; Ledger and Orders DB sit inside one 'Data' panel."
+      }
+    }
+  },
   "history": [
     {
       "definition": "sha256:825cf757effaab83fe6d9119f5a36b3f09576cef025156ffef8cdc333cef78e6",
@@ -827,6 +864,182 @@
           "settledBy": []
         }
       ]
+    },
+    {
+      "definition": "sha256:021ed4505775428e73ae1f1ccd23ecd823ea2c86ca0cfc8e4dd5e31dc430d408",
+      "checklist": "sha256:4e7caea127d55fd8fad78acfac11a31375a9ad3204df259191ce5d80ccfbe821",
+      "images": {
+        "house": "sha256:de740543822b90784578fb231602465105edfa3f92c0f519088aae1562a4007a"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "architecture-key": {
+            "answer": "no",
+            "evidence": "Two line weights and colours appear, thick blue for Mobile app to Orders API and Ledger, thin grey for the Web shop and Orders DB links, but no key or label says what the blue emphasis means."
+          },
+          "architecture-one-way-lines": {
+            "answer": "yes",
+            "evidence": "Each of the four connectors ends in a single arrowhead pointing from the caller (Mobile app, Web shop, Orders API) to the dependency; no double-headed lines."
+          },
+          "architecture-line-labels": {
+            "answer": "yes",
+            "evidence": "Lines read Places orders, Records payments and Writes orders, each stating intent in the arrow direction and none is a bare Uses."
+          },
+          "architecture-protocol": {
+            "answer": "yes",
+            "evidence": "Every line between separate containers carries a protocol under its label: HTTPS on both client links, SQL on both links to Ledger and Orders DB."
+          },
+          "architecture-one-level": {
+            "answer": "yes",
+            "evidence": "All boxes are containers: Mobile app, Web shop, Orders API, Ledger and Orders DB, each with a technology line; no internals are drawn."
+          },
+          "architecture-group-named": {
+            "answer": "yes",
+            "evidence": "The two grey bands carry tab titles Clients (left) and Data (right)."
+          },
+          "architecture-consistent-lines": {
+            "answer": "no",
+            "evidence": "Both client links are Places orders over HTTPS yet the Mobile app one is thick blue while the Web shop one is thin grey; Records payments and Writes orders also differ in weight and colour."
+          },
+          "architecture-group-enclosure": {
+            "answer": "yes",
+            "evidence": "Mobile app and Web shop sit inside the grey Clients band; Ledger and Orders DB sit inside the grey Data band, enclosed not just coloured."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:021ed4505775428e73ae1f1ccd23ecd823ea2c86ca0cfc8e4dd5e31dc430d408",
+      "checklist": "sha256:1a613a54b565ff00302f7c9bb7493c4ab63f30d1d453ad7b55d2738a7d2b8768",
+      "images": {
+        "house": "sha256:de740543822b90784578fb231602465105edfa3f92c0f519088aae1562a4007a"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "architecture-key": {
+            "answer": "yes",
+            "evidence": "Every line is labelled in place (Places orders HTTPS, Records payments SQL, Writes orders SQL); the heavier blue route runs Mobile app to Orders API to Ledger and no key box is drawn."
+          },
+          "architecture-one-way-lines": {
+            "answer": "yes",
+            "evidence": "Each of the four lines ends in exactly one arrowhead, pointing from Mobile app or Web shop into Orders API, and from Orders API into Ledger or Orders DB."
+          },
+          "architecture-line-labels": {
+            "answer": "yes",
+            "evidence": "Lines read Places orders, Records payments and Writes orders: verbs that state intent and read in the arrow direction, none is a bare Uses."
+          },
+          "architecture-protocol": {
+            "answer": "yes",
+            "evidence": "The client-to-API lines carry HTTPS and the API-to-database lines carry SQL beneath the verb label."
+          },
+          "architecture-one-level": {
+            "answer": "yes",
+            "evidence": "Only five containers are drawn (Mobile app, Web shop, Orders API, Ledger, Orders DB), each with a role and technology such as Kotlin, React, Node.js, PostgreSQL; no internals."
+          },
+          "architecture-group-named": {
+            "answer": "yes",
+            "evidence": "The two grey bands carry tab names Clients (left) and Data (right); Orders API sits alone and has no band."
+          },
+          "architecture-consistent-lines": {
+            "answer": "yes",
+            "evidence": "The thin grey lines with small arrowheads are the ordinary calls (Web shop to API, API to Orders DB); only the Mobile-to-API-to-Ledger route is thick blue."
+          },
+          "architecture-group-enclosure": {
+            "answer": "yes",
+            "evidence": "Mobile app and Web shop sit inside one light grey Clients band; Ledger and Orders DB sit inside one Data band, so grouping is by enclosure not just colour."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:021ed4505775428e73ae1f1ccd23ecd823ea2c86ca0cfc8e4dd5e31dc430d408",
+      "checklist": "sha256:53ef42f26279cb11d0391077fca237289b1ed08b79eb152259f5501332471301",
+      "images": {
+        "house": "sha256:de740543822b90784578fb231602465105edfa3f92c0f519088aae1562a4007a"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "architecture-key": {
+            "answer": "yes",
+            "evidence": "Every line is labelled in place (Places orders HTTPS, Writes orders SQL); the thick blue routes carry their own verbs and no separate key is drawn."
+          },
+          "architecture-one-way-lines": {
+            "answer": "yes",
+            "evidence": "Each of the four lines (Mobile app/Web shop to Orders API, Orders API to Ledger/Orders DB) has a single arrowhead at the dependency end."
+          },
+          "architecture-line-labels": {
+            "answer": "yes",
+            "evidence": "Labels are specific verb phrases: Places orders, Records payments, Writes orders, each reading in the arrow direction."
+          },
+          "architecture-protocol": {
+            "answer": "yes",
+            "evidence": "Second line of each label names the technology: HTTPS into Orders API, SQL out to Ledger and Orders DB."
+          },
+          "architecture-one-level": {
+            "answer": "yes",
+            "evidence": "Only five containers (Mobile app, Web shop, Orders API, Ledger, Orders DB) all at the same container level, no internals drawn."
+          },
+          "architecture-group-named": {
+            "answer": "yes",
+            "evidence": "The two grey bands carry tab names: Clients on the left and Data on the right."
+          },
+          "architecture-consistent-lines": {
+            "answer": "yes",
+            "evidence": "Ordinary calls are thin grey with small arrowheads; only the highlighted blue route is thicker and coloured."
+          },
+          "architecture-group-enclosure": {
+            "answer": "yes",
+            "evidence": "Mobile app and Web shop sit inside one grey Clients panel; Ledger and Orders DB inside one grey Data panel."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:ec1b775c05b43f0d0bc7c90be4d381a23b714b152105373a6826ce75079c7098",
+      "checklist": "sha256:53ef42f26279cb11d0391077fca237289b1ed08b79eb152259f5501332471301",
+      "images": {
+        "house": "sha256:43f5b8fbe0952dbc96087db3e2eea5072c90e4d0d57d80745472f82cb423bb14"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "architecture-key": {
+            "answer": "yes",
+            "evidence": "Every line has its label in place (Places orders HTTPS, Records payments SQL, Writes orders SQL); the heavier blue route Mobile app to Orders API to Ledger is read through its blue labels, and no separate key is drawn."
+          },
+          "architecture-one-way-lines": {
+            "answer": "yes",
+            "evidence": "Each of the four lines has a single arrowhead at the dependency end (Orders API, Ledger, Orders DB); Mobile app and Web shop each send one line, none are bidirectional."
+          },
+          "architecture-line-labels": {
+            "answer": "yes",
+            "evidence": "Lines read 'Places orders', 'Records payments' and 'Writes orders', verbs stating intent in the arrow direction, not a bare 'Uses'."
+          },
+          "architecture-protocol": {
+            "answer": "yes",
+            "evidence": "Client-to-API lines say HTTPS and API-to-database lines say SQL beneath the intent label."
+          },
+          "architecture-one-level": {
+            "answer": "yes",
+            "evidence": "Only containers appear: Mobile app, Web shop, Orders API, Ledger and Orders DB, each with a technology line (Kotlin, React, Node.js, PostgreSQL); no internals are drawn."
+          },
+          "architecture-group-named": {
+            "answer": "yes",
+            "evidence": "The grey left band has a tab 'Clients' and the right band has a tab 'Data'."
+          },
+          "architecture-consistent-lines": {
+            "answer": "yes",
+            "evidence": "All relationships are solid orthogonal lines with one arrowhead; only the Mobile app to API to Ledger route is blue and thicker, the grey ones are thin."
+          },
+          "architecture-group-enclosure": {
+            "answer": "yes",
+            "evidence": "Mobile app and Web shop sit inside one light-grey 'Clients' panel; Ledger and Orders DB sit inside one 'Data' panel."
+          }
+        }
+      }
     }
   ]
 }

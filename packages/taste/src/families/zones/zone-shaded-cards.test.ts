@@ -32,8 +32,13 @@ function cards(form: "slide" | "poster", shaded?: readonly string[]) {
   const found = new Map<string, unknown>()
   const walk = (node: unknown): void => {
     if (typeof node !== "object" || node === null) return
-    const { name, props, children } = node as { name?: unknown; props?: { fills?: unknown }; children?: unknown }
-    if (typeof name === "string" && parts.some((part) => part.name === name)) found.set(name, props?.fills)
+    const { name, props, children } = node as {
+      name?: unknown
+      props?: { fills?: unknown; strokes?: unknown }
+      children?: unknown
+    }
+    if (typeof name === "string" && parts.some((part) => part.name === name))
+      found.set(name, { fills: props?.fills, strokes: props?.strokes })
     if (Array.isArray(children)) for (const each of children) walk(each)
   }
   walk(child)
@@ -41,7 +46,7 @@ function cards(form: "slide" | "poster", shaded?: readonly string[]) {
 }
 
 describe("shaded zone cards", () => {
-  it.each(["slide", "poster"] as const)("tints only the named cards on a %s", (form) => {
+  it.each(["slide", "poster"] as const)("marks only the named cards on a %s", (form) => {
     const plain = cards(form)
     const shaded = cards(form, ["Cell 2 API"])
     expect(shaded.get("Cell 2 API")).not.toEqual(plain.get("Cell 2 API"))

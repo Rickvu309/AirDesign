@@ -9,14 +9,15 @@ visible_to:
     packages/taste/src/families/rows,
   ]
 public: [index.ts]
-max_public_names: 44
-max_lines: 3640
+max_public_names: 56
+max_lines: 4350
 layout: ["*.ts"]
 door:
   index.ts:
     poster-fill.ts: [posterFills]
     poster-marks.ts: [BadgeColors, CardLook, PosterSizes, badge, place, posterIcon, posterSizes, posterText, stepsPanel]
     poster-routes.ts: [Boxed, Rect, routeLinks]
+    service-card.ts: [ServiceForm, serviceCard, serviceHeight, serviceLook, wordsFit]
     zone-layout.ts:
       [
         KeyFor,
@@ -38,3 +39,6 @@ door:
     zone-node-cards.ts: [cardHeightOf, cardsFor]
     zone-path.ts: [checkPath]
     zone-poster-page.ts: [PosterMark, sharedTransport, zonePosterPage]
+    zone-route-look.ts: [routeLook]
+    zone-route.ts: [chosenRoute, longestRoute, ownedRoute]
+    zone-dashes.ts: [solidZone]

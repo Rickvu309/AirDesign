@@ -2,7 +2,6 @@ import { BlockPropertyError, choice, counts, items, names, text } from "../../..
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import {
-  beside,
   bodyFrame,
   hostFrame,
   narrowed,
@@ -19,7 +18,6 @@ import {
   type Service,
   type Workload,
 } from "./kubernetes-parts.js"
-import type { LegendEntry } from "../../../parts/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { zoneLayout } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
@@ -79,17 +77,16 @@ function followedPath(drawn: Cluster, links: readonly ZoneLink[]): readonly stri
   return lead && picked ? [picked.from, lead.from, lead.to] : []
 }
 
-function keyOf(kit: Kit) {
-  const entries: LegendEntry[] = [
-    { part: "arrow", props: { emphasis: "emphasised" }, words: "Thick line: the followed path" },
-  ]
-  return kit.part("legend", { name: "Key", entries, sampleSize: "diagram" }, { sizing: { w: "hug", h: "hug" } })
-}
-
 function formOf(input: Input) {
   if (input.size === "poster") return "poster"
   return input.size === "auto" && !fits(input, slide) ? "poster" : undefined
 }
+
+const podNames = (kit: Kit): Kit => ({
+  ...kit,
+  number: (reference) =>
+    kit.number(reference === "{sizing.zoneService.narrowest}" ? "{sizing.kubernetesCluster.narrowest}" : reference),
+})
 
 export const kubernetesCluster = defineBlock({
   name: "kubernetes-cluster",
@@ -143,12 +140,11 @@ export const kubernetesCluster = defineBlock({
           name,
           [
             stacked(page, [
-              ...(path.length === 0
-                ? [controlPlaneRow(drawn.roles, page, roleWidth)]
-                : [beside(page, [controlPlaneRow(drawn.roles, page, roleWidth), keyOf(page)])]),
+              controlPlaneRow(drawn.roles, page, roleWidth),
               trimmed(
                 zoneLayout(
                   {
+                    anatomy: true,
                     parts: drawn.parts,
                     zones: [
                       ...drawn.pools.map((pool) => ({ name: pool, icon: "" })),
@@ -176,6 +172,7 @@ export const kubernetesCluster = defineBlock({
     }
     const { child } = zoneLayout(
       {
+        anatomy: true,
         parts: drawn.parts,
         zones: drawn.zones,
         links: drawn.links,
@@ -185,7 +182,7 @@ export const kubernetesCluster = defineBlock({
         routing: "lanes",
         refuse,
       },
-      narrowed(kit, 1),
+      podNames(narrowed(kit, 1)),
     )
     return bodyFrame("Kubernetes cluster", [
       ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),

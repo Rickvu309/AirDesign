@@ -95,10 +95,11 @@ describe.each(names)("%s at poster size", (name) => {
 describe.each(stepped)("%s poster steps", (name) => {
   it("keeps the key to the marks nothing labels in place", () => {
     const keys = textsNamed(laid(name, sample(name)), /^Key words \d+$/)
-    expect(keys.filter((words) => !words.startsWith("Unlabelled line: "))).toEqual([
-      expect.stringMatching(/^Dashed frame: /),
-      expect.stringMatching(/^Numbered step /),
-    ])
+    expect(keys.filter((words) => !words.startsWith("Unlabelled line: "))).toEqual(
+      name === "high-availability"
+        ? []
+        : [expect.stringMatching(/^Dashed frame: /), expect.stringMatching(/^Numbered step /)],
+    )
   })
 
   it("writes each Steps entry from its link's action and how it travels", () => {
@@ -183,13 +184,12 @@ describe("hub-and-spoke-network poster limits", () => {
     ).toThrow(/up to 10 parts.*split it into two diagrams, one per group of spokes/)
   })
 
-  it("draws the route as thick lines and keys the plain link", () => {
-    const keys = textsNamed(laid("hub-and-spoke-network", props), /^Key words \d+$/)
-    expect(keys).toEqual([
-      expect.stringMatching(/^Dashed frame: /),
-      "Unlabelled line: VNet peering",
-      expect.stringMatching(/^Thick line: /),
-    ])
+  it("labels every peering leg on its own line and keys nothing", () => {
+    const drawn = laid("hub-and-spoke-network", props)
+    expect(textsNamed(drawn, /^Key/)).toEqual([])
+    const peered = (props.links as readonly { over: string }[]).filter(({ over }) => over === "VNet peering")
+    expect(textsNamed(drawn, / protocol$/).filter((said) => said === "VNet peering")).toHaveLength(peered.length)
+    expect(textsNamed(drawn, /^Web app to Azure Firewall action$/)).toEqual(["Sends shop requests"])
   })
 
   it("asks for a verb phrase on each step", () => {

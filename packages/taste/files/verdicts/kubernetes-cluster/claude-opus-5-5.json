@@ -1,57 +1,163 @@
 {
   "block": "kubernetes-cluster",
-  "definition": "sha256:639346164df573c2bf395a298f575a60ff72a9f8563ce9e702060e0427f53cb1",
-  "checklist": "sha256:0f9e19d063be88017b007d888022309a2c0f9f3829ad594b3a9d91c810653f2c",
+  "definition": "sha256:15a993a029162ea7059044b42693613bcd2153a18b24a39dee6645b3a233a306",
+  "checklist": "sha256:24574990bfcc3709def9865a314a3fcbc0411c762cbdbd740fa16d3f2ccca595",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-13",
   "images": {
-    "house": "sha256:08fb3d0a75f79d9f5781d83156df3d1fd267901016d5b5cb0785debfb481dc2b"
+    "house": "sha256:fb9277800eaab6d1f41e5e4de2a0d912614e7696dc259f11979e130204a7b72b"
   },
   "answers": {
     "house": {
       "kubernetes-cluster-control-plane": {
         "answer": "yes",
-        "evidence": "A dashed 'Control plane' box holds API server, Scheduler, Controllers and etcd store, set above the General and Memory node pools."
+        "evidence": "A dashed 'Control plane' box above the node pools holds API server, Scheduler, Controllers and etcd store."
       },
       "kubernetes-cluster-namespace": {
         "answer": "yes",
-        "evidence": "A dashed 'payments namespace' spans the Service, Deployment and StatefulSet, while separate overlapping 'General nodes' and 'Memory nodes' frames show placement."
+        "evidence": "'payments namespace' box spans the payments Service and both Pod groups, while 'General nodes' and 'Memory nodes' columns cut across it for placement."
       },
       "kubernetes-cluster-placement": {
         "answer": "yes",
-        "evidence": "payments Pods sit inside the General nodes frame and ledger Pods inside the Memory nodes frame."
+        "evidence": "payments Pods sit inside the General nodes column and ledger Pods inside the Memory nodes column."
       },
       "kubernetes-cluster-replica-scope": {
         "answer": "yes",
-        "evidence": "Both workloads state '3 desired replicas', naming what is counted."
+        "evidence": "Both Pod groups read '3 desired replicas', naming desired count."
       },
       "kubernetes-cluster-selects": {
         "answer": "yes",
-        "evidence": "Service 'payments selector app=payments' has a 'selects' arrow to Deployment payments Pods labelled 'app=payments', all in the payments namespace."
+        "evidence": "Service 'payments – selector app=payments' points via 'selects' to payments Pods labelled app=payments, inside the same namespace."
       },
       "kubernetes-cluster-focus": {
         "answer": "yes",
-        "evidence": "The single path Service payments -> payments Pods -> (SQL) -> ledger Pods is shown with the four control-plane roles and two node pools."
+        "evidence": "One path, payments Service → Pods → SQL → ledger Pods, is shown with the control plane and the two node pools."
       },
       "kubernetes-cluster-key": {
         "answer": "n/a",
-        "evidence": "No unlabelled mark: every dashed frame is titled (EKS cluster shop-prod, Control plane, payments namespace, General nodes, Memory nodes) and both arrows say 'selects' or 'SQL'."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "All cards are named: API server, Scheduler, Controllers, etcd store, payments, payments Pods, ledger Pods."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Card text such as '3 desired replicas app=ledger' is near-black on light grey."
+        "evidence": "No unlabelled mark: dashed cluster and control-plane borders, solid namespace and pool borders all carry titles, and arrows read 'selects' and 'SQL'."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Title 'Only the ledger's Pods run on the memory nodes' is bold near-black on white; frame headings are mid-dark grey on white."
+        "evidence": "Title 'Only the ledger's Pods run on the memory nodes' is bold navy on white."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every node is named: API server, Scheduler, Controllers, etcd store, payments, payments Pods, ledger Pods."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black node names on light grey control-plane tiles and on white elsewhere."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:639346164df573c2bf395a298f575a60ff72a9f8563ce9e702060e0427f53cb1",
+      "checklist": "sha256:0f9e19d063be88017b007d888022309a2c0f9f3829ad594b3a9d91c810653f2c",
+      "images": {
+        "house": "sha256:08fb3d0a75f79d9f5781d83156df3d1fd267901016d5b5cb0785debfb481dc2b"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "kubernetes-cluster-control-plane": {
+            "answer": "yes",
+            "evidence": "A dashed 'Control plane' box holds API server, Scheduler, Controllers and etcd store, set above the General and Memory node pools."
+          },
+          "kubernetes-cluster-namespace": {
+            "answer": "yes",
+            "evidence": "A dashed 'payments namespace' spans the Service, Deployment and StatefulSet, while separate overlapping 'General nodes' and 'Memory nodes' frames show placement."
+          },
+          "kubernetes-cluster-placement": {
+            "answer": "yes",
+            "evidence": "payments Pods sit inside the General nodes frame and ledger Pods inside the Memory nodes frame."
+          },
+          "kubernetes-cluster-replica-scope": {
+            "answer": "yes",
+            "evidence": "Both workloads state '3 desired replicas', naming what is counted."
+          },
+          "kubernetes-cluster-selects": {
+            "answer": "yes",
+            "evidence": "Service 'payments selector app=payments' has a 'selects' arrow to Deployment payments Pods labelled 'app=payments', all in the payments namespace."
+          },
+          "kubernetes-cluster-focus": {
+            "answer": "yes",
+            "evidence": "The single path Service payments -> payments Pods -> (SQL) -> ledger Pods is shown with the four control-plane roles and two node pools."
+          },
+          "kubernetes-cluster-key": {
+            "answer": "n/a",
+            "evidence": "No unlabelled mark: every dashed frame is titled (EKS cluster shop-prod, Control plane, payments namespace, General nodes, Memory nodes) and both arrows say 'selects' or 'SQL'."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All cards are named: API server, Scheduler, Controllers, etcd store, payments, payments Pods, ledger Pods."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Card text such as '3 desired replicas app=ledger' is near-black on light grey."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Title 'Only the ledger's Pods run on the memory nodes' is bold near-black on white; frame headings are mid-dark grey on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:2709c5ee97a0184df453d24abe55e338f01eeef6e213e289c7ce5404fec64d17",
+      "checklist": "sha256:24574990bfcc3709def9865a314a3fcbc0411c762cbdbd740fa16d3f2ccca595",
+      "images": {
+        "house": "sha256:fb9277800eaab6d1f41e5e4de2a0d912614e7696dc259f11979e130204a7b72b"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "kubernetes-cluster-control-plane": {
+            "answer": "yes",
+            "evidence": "A dashed 'Control plane' box across the top holds four grey cards, API server, Scheduler, Controllers and etcd store, above the General nodes and Memory nodes columns."
+          },
+          "kubernetes-cluster-namespace": {
+            "answer": "yes",
+            "evidence": "The horizontal 'payments namespace' band holds the payments Service and both Pod groups, while the vertical General nodes and Memory nodes columns cut across it to show placement."
+          },
+          "kubernetes-cluster-placement": {
+            "answer": "yes",
+            "evidence": "payments Pods sit inside the General nodes column and ledger Pods inside the Memory nodes column; neither workload spans both pools."
+          },
+          "kubernetes-cluster-replica-scope": {
+            "answer": "yes",
+            "evidence": "Both payments Pods and ledger Pods read '3 desired replicas', naming the count as desired replicas."
+          },
+          "kubernetes-cluster-selects": {
+            "answer": "yes",
+            "evidence": "The payments Service shows 'selector app=payments' and a 'selects' arrow points to payments Pods labelled app=payments, both inside the payments namespace band."
+          },
+          "kubernetes-cluster-focus": {
+            "answer": "yes",
+            "evidence": "A single left-to-right path runs payments Service, selects, payments Pods on General nodes, SQL, ledger Pods on Memory nodes, under the four control-plane cards, matching the title about memory nodes."
+          },
+          "kubernetes-cluster-key": {
+            "answer": "n/a",
+            "evidence": "No unlabelled style: the two dashed frames carry their names 'EKS cluster shop-prod' and 'Control plane', the solid boxes are titled pools and namespace, and the arrows read 'selects' and 'SQL', so the slide has no key."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold near-black headline 'Only the ledger's Pods run on the memory nodes' sits on plain white, well above 4.5:1."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every node is named: API server, Scheduler, Controllers, etcd store, payments, payments Pods and ledger Pods."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Bold black control-plane names sit on pale grey cards and the black Pod and Service names on white; the mid-grey 'selects', 'SQL' and frame headers also read clearly on white, around 6:1."
+          }
+        }
+      }
+    }
+  ]
 }

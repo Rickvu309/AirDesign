@@ -18,5 +18,7 @@
   "sizing.rows.labelPad": 10,
   "sizing.rows.row.text.w": 140,
   "sizing.rows.row.short": 1,
-  "sizing.rows.text.w": 176
+  "sizing.rows.text.w": 176,
+  "sizing.zoneService.tile": 96,
+  "sizing.zoneService.compactTile": 88
 }

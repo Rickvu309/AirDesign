@@ -1,11 +1,8 @@
-import { fixedFacts, quote } from "../../../tree/index.js"
+import { quote } from "../../../tree/index.js"
 import { BlockPropertyError, counts, items, names, text } from "../../../tree/index.js"
-import type { Child } from "../../../tree/index.js"
-import type { Kit } from "../../../parts/index.js"
-import type { LegendEntry } from "../../../parts/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { zoneLayout, type ZonePart } from "../../../families/zones/index.js"
+import { wordsFit, zoneLayout, type ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 
 const limits = counts({ layers: 3, pods: 2, parts: 5, links: 8, path: 4 })
@@ -121,20 +118,6 @@ function mesh(elements: readonly ZonePart[], links: readonly ZoneLink[], path: r
   return { plane }
 }
 
-function keyOf(kit: Kit, plainTraffic: boolean): Child {
-  const across: [number, number][] = [
-    [0, fixedFacts.half],
-    [1, fixedFacts.half],
-  ]
-  const entries: LegendEntry[] = [
-    ...(plainTraffic ? [{ part: "arrow", words: "Solid: traffic" } satisfies LegendEntry] : []),
-    { part: "line", props: { dash: "dot", on: "comparison", points: across }, words: "Dotted: configuration" },
-    { part: "arrow", props: { emphasis: "emphasised" }, words: "Thick: traced call" },
-    { part: "swatch", props: { mark: "path" }, words: "Part on the call" },
-  ]
-  return kit.part("legend", { name: "Key", entries, sampleSize: "diagram" }, { sizing: { w: "hug", h: "hug" } })
-}
-
 export const serviceMesh = defineBlock({
   name: "service-mesh",
   evidence: ["Components and the calls between them"],
@@ -168,9 +151,11 @@ export const serviceMesh = defineBlock({
   advice: "Use shorter link labels or split it by call.",
   build: ({ title, elements, links, path, security }, kit) => {
     const { plane } = mesh(elements, links, path)
+    wordsFit(kit, "elements", elements, refuse)
     const pods = [...new Set(elements.map(zoneOf).filter((zone) => zone !== ""))]
     const { child } = zoneLayout(
       {
+        anatomy: true,
         parts: elements,
         zones: pods.map((name) => ({ name, icon: "" })),
         links,
@@ -223,13 +208,6 @@ export const serviceMesh = defineBlock({
           ],
         },
         child,
-        keyOf(
-          kit,
-          links.some(
-            ({ from, to }) =>
-              from.trim() !== plane && !path.some((name, at) => name === to.trim() && path[at - 1] === from.trim()),
-          ),
-        ),
       ],
     }
   },

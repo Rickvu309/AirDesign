@@ -112,7 +112,16 @@ export function picture(fold: doom.Doom, frame: doom.NodeId) {
     expect(found, name).toBeDefined()
     return found!
   }
-  return { layers, lines, named, framed, size: { w: top.box.w, h: top.box.h }, ink: inkOf(fold, top.children) }
+  const hasFrame = (name: string) => frames.has(name)
+  return {
+    layers,
+    lines,
+    named,
+    framed,
+    hasFrame,
+    size: { w: top.box.w, h: top.box.h },
+    ink: inkOf(fold, top.children),
+  }
 }
 
 const inked = (fold: doom.Doom, id: string) => {

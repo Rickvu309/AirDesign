@@ -1,9 +1,10 @@
 import { counts, quote } from "../../../tree/index.js"
 import type { LayoutFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
-import { zoneLayout, type ZonePart } from "../../../families/zones/index.js"
+import { keysFor, layersOf, type ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
-import { type PosterMark, sharedTransport, zonePosterPage } from "../../../families/zones/index.js"
+import { zonePosterPage } from "../../../families/zones/index.js"
+import { posterLayout } from "./hub-sheet.js"
 
 export const poster = counts({ layers: 3, across: 6, parts: 10, spokes: 6, links: 12, path: 3 })
 
@@ -39,33 +40,35 @@ export function hubPoster(
       "links",
       `use says to name what ${unsaid.from} to ${unsaid.to} does, as a verb phrase such as "Sends shop requests"`,
     )
-  const shared = sharedTransport(links)
-  const marks: readonly PosterMark[] = [
-    { mark: "frame", words: "Dashed frame: virtual network (VNet)" },
-    ...(shared === undefined ? [] : [{ mark: "line" as const, words: `Unlabelled line: ${shared}` }]),
-    { mark: "route", words: "Thick line: the route" },
-  ]
+  const layers = layersOf(elements, { most: poster.layers, across: poster.across }, refuse)
+  const rank = new Map(layers.map((layer, at) => [layer, at]))
+  const networks = [hub, ...spokes]
+  const bands = networks.map((name) => {
+    const ranks = elements.filter(({ zone }) => zone?.trim() === name).map(({ layer }) => rank.get(layer.trim()) ?? 0)
+    return { name, low: Math.min(...ranks), high: Math.max(...ranks) }
+  })
+  const keyFor = keysFor(
+    elements,
+    layers,
+    networks.map((name) => ({ name, icon: "" })),
+  )
   return zonePosterPage(
     kit,
     "Hub and spoke network poster",
-    [
-      { text: title, size: "heading" },
-      { text: `Route table of ${source}: ${route}`, size: "small" },
-    ],
-    marks,
+    [{ text: title, size: "heading" }],
+    [],
     refuse,
     (room) =>
-      zoneLayout(
+      posterLayout(
         {
+          members: layers.map((name) => ({ kind: "layer" as const, name })),
           parts: elements,
-          zones: [hub, ...spokes].map((name) => ({ name, icon: "" })),
+          bands,
           links,
           path,
-          limits: { most: poster.layers, across: poster.across },
-          growth: 1,
-          form: "poster",
-          emphasisePath: true,
-          poster: { labelsOnLine: true, ...(shared === undefined ? {} : { unlabelled: shared }) },
+          emphasise: true,
+          frame: `Route table of ${source}: ${route}`,
+          keyFor,
           refuse: (field, note) => (/ px of /.test(note) ? split(field, note) : refuse(field, note)),
         },
         room,

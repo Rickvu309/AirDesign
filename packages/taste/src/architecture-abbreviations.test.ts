@@ -107,13 +107,14 @@ describe("an architecture diagram sample", () => {
     expect(stale).toEqual([])
   })
 
-  it("reads kind lines in author casing for parts that leave out does", () => {
+  it("shows the kind and technology in author casing for parts that leave out does", () => {
     const elements = (
       (blockDefinitions.get("tenancy-model")!.props as Record<string, { default: unknown }>).elements!
         .default as readonly Record<string, string>[]
     ).map(({ does = "", ...part }) => (does === "" ? part : { ...part, does }))
     const text = sampleText("tenancy-model", { elements })
-    expect(text).toContain("Database, Aurora")
+    expect(text).toContain("Database")
+    expect(text).toContain("Aurora")
     expect(text).not.toContain("DATABASE")
   })
 

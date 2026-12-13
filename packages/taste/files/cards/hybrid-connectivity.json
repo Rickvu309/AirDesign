@@ -70,7 +70,7 @@
     },
     {
       "id": "hybrid-connectivity-key",
-      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "rule": "Can a reader tell every line style, border and mark from a label in place, read any heavier coloured route, together with the dark tiles at its stops, as the relationship the slide is about, and find a key only for a mark that has two plausible readings, repeating nothing already labelled?",
       "source": {
         "id": "C4C",
         "section": "Elements and Relationships (meaning of visual encodings), and Notation / Diagrams (key or legend) in C4N"
@@ -110,9 +110,9 @@
       "what": "Representative element-name type size",
       "how": "Fit the figure artboard uniformly inside a 1920 × 1080 canvas. Read the transformed SVG font size where text is live. For outlines or raster art, divide the fitted height of the representative line’s visible ink by 0.72 to estimate nominal type size.",
       "min": 24,
-      "max": 30,
+      "max": 40,
       "unit": "px",
-      "basis": "Observed min–max from 3 of 3 references, rounded outward. Raster and outlined-text sizes are nominal estimates from measured ink."
+      "basis": "Observed min–max from 3 of 3 references, rounded outward. Raster and outlined-text sizes are nominal estimates from measured ink. The upper bound comes from the target design: the redrawn service cards set each name at 32 to 40 px on the 1920 by 1080 slide, larger than the references, so a name reads from the back of a room."
     },
     {
       "id": "hybrid-connectivity-link-gap",
@@ -132,6 +132,5 @@
       "unit": "px",
       "basis": "Observed min–max from 3 of 3 references, rounded outward. The bounds describe the sampled spans."
     }
-  ],
-  "instead": ["legend-only-if-needed"]
+  ]
 }

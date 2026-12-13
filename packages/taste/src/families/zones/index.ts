@@ -11,6 +11,7 @@ export {
   stepsPanel,
 } from "./poster-marks.js"
 export { type Boxed, type Rect, routeLinks } from "./poster-routes.js"
+export { type ServiceForm, serviceCard, serviceHeight, serviceLook, wordsFit } from "./service-card.js"
 export {
   type KeyFor,
   type LayerLimits,
@@ -33,11 +34,14 @@ export {
   type LinkLook,
   type ZoneLink,
   connect,
-  linkRoom,
   laneArrow,
   lineInLanes,
+  linkRoom,
   zoneLinks,
 } from "./zone-links.js"
 export { cardHeightOf, cardsFor } from "./zone-node-cards.js"
 export { checkPath } from "./zone-path.js"
 export { type PosterMark, sharedTransport, zonePosterPage } from "./zone-poster-page.js"
+export { routeLook } from "./zone-route-look.js"
+export { chosenRoute, longestRoute, ownedRoute } from "./zone-route.js"
+export { solidZone } from "./zone-dashes.js"

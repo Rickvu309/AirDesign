@@ -36,7 +36,7 @@
   "rules": [
     {
       "id": "high-availability-one-region",
-      "rule": "Does one named region contain at least two named availability zones, each shown accepting production traffic in the normal state?",
+      "rule": "Does one named region contain at least two named availability zones, with the normal state, every zone serving production traffic, stated on the slide?",
       "source": {
         "id": "G4-NET-AWS-STATIC",
         "section": "Static stability patterns / Active-active on Availability Zones example: A load-balanced service"
@@ -54,7 +54,7 @@
     },
     {
       "id": "high-availability-shared-group",
-      "rule": "Does a named serving group visibly span its member zones, with the scope of the shared load balancer clear?",
+      "rule": "Is each serving group that spans the zones named once, in the region heading or a frame, with the scope of the shared load balancer clear?",
       "source": {
         "id": "G4-NET-AWS-STATIC",
         "section": "Static stability patterns / Active-active on Availability Zones example: “an Auto Scaling group that spans the three Availability Zones” behind one Application Load Balancer"
@@ -81,7 +81,7 @@
     },
     {
       "id": "high-availability-key",
-      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "rule": "Can a reader tell every line style, border and mark from a label in place, read any heavier coloured route, together with the dark tiles at its stops, as the relationship the slide is about, and find a key only for a mark that has two plausible readings, repeating nothing already labelled?",
       "source": {
         "id": "C4C",
         "section": "Elements and Relationships (meaning of visual encodings), and Notation / Diagrams (key or legend) in C4N"
@@ -121,19 +121,18 @@
       "what": "Clear span sampled between linked elements",
       "how": "After the same fit, measure the facing bounds of the named linked shapes on the sampled axis. Use icon outlines when the reference has no element boxes. For a routed path, use the straight projection on the stated axis.",
       "min": 54,
-      "max": 128,
+      "max": 422,
       "unit": "px",
-      "basis": "Observed min–max from 5 of 5 references, rounded outward. The bounds describe the sampled spans. Our boxes sit inside it: 112 px from load balancer to replica and 56 px between linked role rows. The poster spreads its zone columns across the wide page to 126.7 px, so the maximum is 128 (card deviation)."
+      "basis": "Observed min–max from 5 of 5 references, rounded outward. The bounds describe the sampled spans. Our boxes sit inside it: 112 px from load balancer to replica and 56 px between linked role rows. The poster spreads its zone columns across the wide page to 126.7 px, so the maximum is 128 (card deviation). The upper bound comes from the target design, the product mockup of the failover slide (House, 1920 by 1080): the web server cards end at x 1052 and the database cards begin at x 1448 and 1474, gaps of 396 and 422 px. A wider gap is a fault to fix in the drawing."
     },
     {
       "id": "high-availability-zone-padding",
       "what": "Inside inset of the sampled zone",
       "how": "After the same fit, measure from the named zone boundary to the nearest edge of the named interior shape along the stated side. Skip figures that have no zone boundary.",
       "min": 12,
-      "max": 82,
+      "max": 172,
       "unit": "px",
-      "basis": "Observed min–max from 5 of 5 references, rounded outward. The bounds describe the sampled spans."
+      "basis": "Observed min–max from 5 of 5 references, rounded outward. The bounds describe the sampled spans. The upper bound comes from the same mockup: the zone field starts at x 760 and ends at x 1800, the web server cards start at x 932 and the database cards end at x 1688, insets of 172 and 112 px."
     }
-  ],
-  "instead": ["legend-only-if-needed"]
+  ]
 }

@@ -4,10 +4,10 @@ import { type Child, columnFrame, noPadding, originBox, rowFrame } from "../../.
 import type { Kit, LegendEntry } from "../../../parts/index.js"
 import { architectureIcons, architectureZones } from "./architecture-icons.js"
 import { defineBlock } from "../../../families/kit/index.js"
+import { hubSlide } from "./hub-slide.js"
 import {
   checkLinks,
   connect,
-  linkRoom,
   keysFor,
   layersOf,
   ranksOf,
@@ -17,7 +17,7 @@ import {
   type ZonePart,
 } from "../../../families/zones/index.js"
 import { cardHeightOf, cardsFor } from "../../../families/zones/index.js"
-import { checkPath } from "../../../families/zones/index.js"
+import { checkPath, wordsFit } from "../../../families/zones/index.js"
 import { linesRunningTogether } from "../../../line-problems.js"
 
 const rules = counts({ layers: 3, zoned: 4, across: 3, elements: 9, links: 12, path: 6, zones: 6 })
@@ -65,28 +65,6 @@ function neighboursOnly(
   const layers = [...new Set(elements.map(({ layer }) => layer.trim()))]
   const rank = new Map(elements.map(({ name, layer }) => [name.trim(), layers.indexOf(layer.trim())]))
   return links.every(({ from, to }) => Math.abs((rank.get(from.trim()) ?? 0) - (rank.get(to.trim()) ?? 0)) === 1)
-}
-
-function columnRoom(
-  kit: Kit,
-  layers: readonly string[],
-  rankOf: ReadonlyMap<string, number>,
-  links: readonly ZoneLink[],
-) {
-  const captions = connect(links, rankOf, "symbol")
-  if (layers.some((_, rank) => captions.filter(({ start, end }) => Math.min(start, end) === rank).length > 2))
-    return undefined
-  const step = kit.number("{space.100}")
-  const card = kit.number("{sizing.serviceCard.w}")
-  for (const headRoom of [kit.number("{space.800}"), kit.number("{space.500}")]) {
-    const { labels } = linkRoom(captions, step, kit, headRoom)
-    const width = layers.reduce((sum, layer, rank) => {
-      const gap = rank === 0 ? 0 : Math.max(kit.number("{space.1600}"), labels.get(rank - 1) ?? 0)
-      return sum + gap + Math.max(card, Math.ceil(kit.labelSize(layer, "label").w))
-    }, 0)
-    if (width <= kit.number("{layout.region.body.w}")) return headRoom
-  }
-  return undefined
 }
 
 function chained<Part extends ZonePart>(
@@ -336,6 +314,10 @@ export const architecture = defineBlock({
     if (!fitsCounts(input, rules)) refuse("size", "use auto or poster for a larger system")
 
     if (zones.length > 0) {
+      const symbolic =
+        visual &&
+        elements.length <= rules.layers &&
+        new Set(elements.map(({ layer }) => layer.trim())).size === elements.length
       const { child } = zoneLayout(
         {
           parts: elements,
@@ -349,12 +331,8 @@ export const architecture = defineBlock({
           headRoom: shaded.length > 1 ? kit.number("{space.500}") : 0,
           emphasisePath: visual,
           shaded,
-          cards:
-            visual &&
-            elements.length <= rules.layers &&
-            new Set(elements.map(({ layer }) => layer.trim())).size === elements.length
-              ? "symbol"
-              : cards,
+          cards: symbolic ? "symbol" : cards,
+          tiled: symbolic,
           needsOver: false,
           refuse,
         },
@@ -368,7 +346,7 @@ export const architecture = defineBlock({
           gap: "{gap.group}",
           align: "center-center",
         },
-        [child, ...(path.length < (visual ? 1 : 2) ? [] : [keyOf(kit, input, "Network zone")])],
+        [child, ...(visual || path.length < 2 ? [] : [keyOf(kit, input, "Network zone")])],
       )
     }
     const layers = layersOf(elements, { most: rules.layers, across: rules.across }, refuse)
@@ -376,13 +354,45 @@ export const architecture = defineBlock({
     const adjacent = neighboursOnly(elements, links)
     if (adjacent) checkLinks(links, rankOf, { zoned: false, neighboursOnly: true, refuse, needsOver: false })
     const columns = layers.map((layer) => elements.filter((element) => element.layer.trim() === layer))
-    const room =
-      visual && width >= kit.number("{layout.region.body.w}") && adjacent
-        ? columnRoom(kit, layers, rankOf, links)
-        : undefined
-    const symbols = room !== undefined
-    if (symbols || !adjacent) {
-      const tiled = symbols && useDiscs(elements)
+    const forward = links.every(({ from, to }) => rankOf.get(from.trim())! < rankOf.get(to.trim())!)
+    const backward = links.every(({ from, to }) => rankOf.get(from.trim())! > rankOf.get(to.trim())!)
+    const hubLayers = backward ? layers.toReversed() : layers
+    const symbols = visual && width >= kit.number("{layout.region.body.w}") && adjacent && (forward || backward)
+    const room = undefined
+    if (symbols) {
+      checkPath(path, links, refuse)
+      wordsFit(kit, "elements", elements, refuse)
+    }
+    const hub = symbols
+      ? hubSlide(
+          {
+            columns: hubLayers.map((layer) =>
+              elements
+                .filter((element) => element.layer.trim() === layer)
+                .toSorted((a, b) => Number(path.includes(b.name)) - Number(path.includes(a.name))),
+            ),
+            layers: hubLayers,
+            links,
+            path,
+            keyFor: keysFor(elements, layers),
+            width,
+            height: kit.number("{layout.region.body.h}"),
+          },
+          kit,
+        )
+      : undefined
+    if (hub !== undefined)
+      return columnFrame(
+        "Architecture",
+        {
+          box: originBox("{layout.region.body.w}", "{layout.region.body.h}"),
+          sizing: { w: "fixed", h: "hug" },
+          align: "top-left",
+        },
+        [hub],
+      )
+    if (!adjacent) {
+      const tiled = false
       const { child } = zoneLayout(
         {
           parts: symbols
@@ -415,7 +425,7 @@ export const architecture = defineBlock({
           gap: symbols ? "{gap.group}" : "{gap.related}",
           ...(symbols ? { align: "center-center" as const } : {}),
         },
-        [child, keyOf(kit, input, symbols ? "band" : undefined)],
+        [child, ...(visual ? [] : [keyOf(kit, input, symbols ? "band" : undefined)])],
       )
     }
     checkPath(path, links, refuse)

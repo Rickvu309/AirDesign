@@ -1,19 +1,23 @@
 import { BlockPropertyError, choice, counts, items, names, text, quote } from "../../../tree/index.js"
-import type { Child } from "../../../tree/index.js"
-import type { Kit } from "../../../parts/index.js"
-import type { LegendEntry } from "../../../parts/index.js"
-import { linkKey } from "../../../families/labels/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { posterFills } from "../../../families/zones/index.js"
 import { failoverPoster } from "./failover-poster.js"
-import { zoneLayout, type ZonePart } from "../../../families/zones/index.js"
+import { failoverSlide } from "./failover-slide.js"
+import type { ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 
 const limits = counts({ zones: 2, layers: 3, parts: 6, links: 8, path: 3 })
 const poster = counts({ zones: 3, layers: 4, across: 3, parts: 10, links: 14, path: 4 })
 const sizes = ["auto", "slide", "poster"] as const
 const flat = { t: 0, r: 0, b: 0, l: 0 }
+const spanning = (elements: readonly { readonly layer: string; readonly zone?: string }[]) => {
+  const groups = [
+    ...new Set(elements.filter(({ zone }) => (zone ?? "").trim() !== "").map(({ layer }) => layer.trim())),
+  ]
+  return groups.length < 2 ? groups.join("") : `${groups.slice(0, -1).join(", ")} and ${groups.at(-1)!}`
+}
+
 const regional = /\bregions?\b/i
 const cellular = /\bcells?\b/i
 
@@ -37,20 +41,20 @@ const elements: readonly Part[] = [
   part("Checkout ALB", "Load balancing", "", "Load balancer", "aws/elb"),
   part("EC2 1a", "Auto Scaling group", "eu-west-1a", "Web server", "aws/ec2"),
   part("EC2 1b", "Auto Scaling group", "eu-west-1b", "Web server", "aws/ec2"),
-  part("Old primary", "RDS Multi-AZ", "eu-west-1a", "Database", "aws/rds", "RDS"),
-  part("New primary", "RDS Multi-AZ", "eu-west-1b", "Database", "aws/rds", "RDS"),
+  { ...part("Old primary", "RDS Multi-AZ", "eu-west-1a", "Database", "aws/rds"), does: "RDS database" },
+  { ...part("New primary", "RDS Multi-AZ", "eu-west-1b", "Database", "aws/rds"), does: "Promoted RDS standby" },
 ]
 
 const links: readonly ZoneLink[] = [
-  { from: "Checkout ALB", to: "EC2 1a", says: "If alive", over: "HTTP" },
-  { from: "Checkout ALB", to: "EC2 1b", says: "If alive", over: "HTTP" },
+  { from: "Checkout ALB", to: "EC2 1a", says: "Check failed", over: "HTTP" },
+  { from: "Checkout ALB", to: "EC2 1b", says: "Check passed", over: "HTTP" },
   { from: "EC2 1a", to: "Old primary", over: "SQL" },
   { from: "EC2 1b", to: "New primary", over: "SQL" },
 ]
 
 const zoneOf = ({ zone }: Part) => zone?.trim() ?? ""
 
-export const lostName = (zone: string) => `${zone} (lost)`
+export const lostName = (zone: string) => `${zone} (failed)`
 
 function availability(
   elements: readonly Part[],
@@ -116,15 +120,6 @@ function formOf(input: Counts) {
   return input.size === "auto" && !fitsSlide(input) ? "poster" : undefined
 }
 
-function keyOf(kit: Kit): Child {
-  const entries: LegendEntry[] = [
-    { part: "arrow", words: linkKey("Link: when", "protocol") },
-    { part: "swatch", props: { mark: "path" }, words: "Surviving route" },
-    { part: "swatch", props: { mark: "group" }, words: "Region, zone or group" },
-  ]
-  return kit.part("legend", { name: "Key", entries, sampleSize: "diagram" }, { sizing: { w: "hug", h: "hug" } })
-}
-
 export const highAvailability = defineBlock({
   name: "high-availability",
   evidence: ["Components and the calls between them"],
@@ -136,6 +131,7 @@ export const highAvailability = defineBlock({
     `Name the region and two availability zones. Give each tier a layer named after its serving group, such as a web Auto Scaling group, with one part per zone and that zone in \`zone\`; its frame spans the zones. Put the load balancer in the first layer with no zone, linked to a replica in each zone, and say in its links how health checks route traffic. Name the failed zone in \`lost\` and give the surviving route in \`path\`, from the load balancer. Let the title say how health checks move traffic. Up to ${String(limits.layers)} layers and ${String(limits.parts)} parts on a slide. Size auto moves a larger system to a wide-slide poster of up to ${String(poster.zones)} zones, ${String(poster.layers)} layers and ${String(poster.parts)} parts; give each part a does line and write the says of the surviving-route links as verb phrases.`,
   ].join("\n\n"),
   layout: "graph",
+  fitWidth: true,
   formOf,
   fill: (props, kit) => (formOf(props) === "poster" ? posterFills(kit) : []),
   minimum: (props) =>
@@ -161,13 +157,18 @@ export const highAvailability = defineBlock({
   variants: [],
   spacing: { "gap.group": "{space.100}" },
   advice: "Use shorter link labels, fewer parts, or split it across slides.",
-  build: (input, kit) => {
+  build: (input, kit, _form, room) => {
     const { title, region, elements, zones: raw, lost, links, path } = input
     const zones = raw.map((zone) => zone.trim())
     const failed = lost.trim()
     const onPoster = formOf(input) === "poster"
     if (!onPoster && !fitsSlide({ ...input, zones })) refuse("size", "use auto or poster for a larger system")
     availability(elements, zones, links, path, failed)
+    if (!onPoster && elements.filter((part) => zoneOf(part) === "").length > 1)
+      refuse(
+        "elements",
+        "a slide takes one load balancer outside the zones: put the other parts in a zone, or use size poster",
+      )
     const drawn = (zone: string) => (zone === failed ? lostName(zone) : zone)
     if (onPoster) {
       const layers = new Set(elements.map(({ layer }) => layer.trim())).size
@@ -184,16 +185,14 @@ export const highAvailability = defineBlock({
         {
           name: "High availability poster",
           title,
-          note: "",
-          region: `${region.trim()}: normally ${zones.length === 2 ? "both" : "all"} zones serve traffic`,
+          note: `Normally ${zones.length === 2 ? "both" : "all"} zones serve traffic`,
+          region: `${region.trim()}: ${spanning(elements)} span the zones`,
           group: elements.find((part) => zoneOf(part) !== "")!.layer.trim(),
           parts: elements.map((part) => (zoneOf(part) === "" ? part : { ...part, zone: drawn(zoneOf(part)) })),
           bands: zones.map(drawn),
           links,
           path,
           limits: poster,
-          frame: "Dashed frame: region or availability zone",
-          route: "Numbered step on the surviving route, as in Steps",
           job: "Serves checkout",
           split: "split it into two diagrams, one per group of tiers, and repeat the load balancer in both",
           snug: true,
@@ -206,56 +205,33 @@ export const highAvailability = defineBlock({
         kit,
       )
     }
-    const inset = kit.number("{part.boundary.zone.inset}")
-    const inner: Kit = {
-      ...kit,
-      number: (reference) =>
-        reference === "{layout.region.body.w}" ? kit.number(reference) - 2 * inset : kit.number(reference),
-    }
-    const parts = elements.map((part) => (zoneOf(part) === "" ? part : { ...part, zone: drawn(zoneOf(part)) }))
-    const group = elements.find((part) => zoneOf(part) !== "")!.layer.trim()
-    const { child } = zoneLayout(
-      {
-        parts,
-        zones: [...zones.map((zone) => ({ name: drawn(zone), icon: "" })), { name: group, icon: "" }],
-        links,
-        path,
-        limits: { most: limits.layers, across: limits.zones },
-        growth: kit.number("{sizing.highAvailability.growth}"),
-        neighboursOnly: true,
-        routing: "lanes",
-        refuse,
-      },
-      inner,
-    )
+    const width = room ?? kit.number("{layout.region.body.w}")
+    const titled = title.trim() !== ""
+    const gap = kit.number("{gap.group}")
+    const above = titled ? Math.ceil(kit.labelSize(`**${title.trim()}**`, "body", width).h) + gap : 0
     return {
       type: "frame",
       name: "High availability",
       props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.body.w}",
-          h: "{layout.region.body.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+        box: { x: 0, y: 0, w: width, h: "{layout.region.body.h}", rotation: 0, flipH: false, flipV: false },
         sizing: { w: "fixed", h: "fixed" },
-        layout: { mode: "column", gap: kit.space("{gap.group}"), padding: flat, align: "center-center" },
+        layout: { mode: "column", gap, padding: flat, align: "top-left" },
       },
       children: [
-        ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),
-        kit.part(
-          "boundary",
+        ...(titled ? [kit.part("header", { name: "Title", text: title, size: "small" })] : []),
+        failoverSlide(
           {
-            name: `${region.trim()}: normally ${zones.length === 2 ? "both" : "all"} zones serve traffic`,
-            outline: "zone",
-            icon: "",
+            parts: elements,
+            zones,
+            lost: failed,
+            links,
+            path,
+            region: region.trim(),
+            width,
+            height: kit.number("{layout.region.body.h}") - above,
           },
-          { sizing: { w: "hug", h: "hug" }, children: [child] },
+          kit,
         ),
-        keyOf(kit),
       ],
     }
   },
