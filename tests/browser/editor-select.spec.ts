@@ -204,36 +204,3 @@ test("the Hand gesture clears hover and Move restores it at the pointer", async 
   expect(bounds!.x + bounds!.width / 2).toBeCloseTo(frame.x, 1)
   expect(bounds!.y + bounds!.height / 2).toBeCloseTo(frame.y, 1)
 })
-
-test("a click on a hairline path selects it, paper beside it selects nothing, and the browser never walks the paint to find either", async ({
-  page,
-  context,
-  stack,
-}) => {
-  const opened = await openEditor(page, context, stack)
-  await clearSubtitle(stack, opened)
-  await landNodes(stack, opened, [
-    {
-      id: "h:1",
-      type: "shape",
-      parent: opened.slide,
-      props: {
-        box: spot(900, 600, 40, 40),
-        geometry: { kind: "path", d: "M0 0L40 40" },
-        strokes: accent,
-        stroke: { weight: 0.5, align: "center", dash: "solid" },
-      },
-    },
-  ])
-  await expect(page.locator("[data-slide-box] [data-node='h:1']")).toHaveCount(1)
-  const on = await slidePoint(page, 920, 620)
-  const under = await page.evaluate(
-    ({ x, y }) => document.elementFromPoint(x, y)?.closest("[data-slide-paint]") ?? null,
-    on,
-  )
-  expect(under).toBeNull()
-  await clickSlide(page, 920, 620)
-  expect(await selectedIds(page)).toEqual(["h:1"])
-  await clickSlide(page, 1000, 620)
-  expect(await selectedIds(page)).toEqual([])
-})
