@@ -45,7 +45,12 @@ const machines = [
   { name: "hand pump", scene: pumpScene, parts: pumpScene.parts as unknown as readonly Solid[] },
 ]
 
-function facesOf({ theme, size }: (typeof looks)[number], scene: object, parts: readonly Solid[]) {
+function facesOf(
+  { theme, size }: (typeof looks)[number],
+  scene: object,
+  parts: readonly Solid[],
+  values?: doom.DeckValues,
+) {
   const solids = parts.filter((part) => part.on === undefined)
   const ground = theme.colors.background as doom.Hex
   const layers: { readonly name: string; readonly fills: readonly Fill[] }[] = []
@@ -55,7 +60,7 @@ function facesOf({ theme, size }: (typeof looks)[number], scene: object, parts: 
       layers.push({ name: node.name, fills: props.fills })
     node.children?.forEach(walk)
   }
-  walk(block("figure", scene, { theme, size }))
+  walk(block("figure", scene, { theme, size, values }))
   const named = (name: string, layer: string) => layer === name || layer.startsWith(`${name} (`)
   return solids.map((part) => {
     const body = layers.find((layer) => named(part.name, layer.name))
@@ -74,8 +79,45 @@ function facesOf({ theme, size }: (typeof looks)[number], scene: object, parts: 
 }
 
 describe("a figure's face tones", () => {
+  it("shades a custom dark palette even on a light style", () => {
+    const look = looks[0]!
+    const { background, text } = look.theme.colors
+    const theme = {
+      ...look.theme,
+      colors: { ...look.theme.colors, background: text, text: background },
+    }
+    const body = facesOf({ ...look, theme }, viseScene, viseParts as readonly Solid[]).find(
+      ({ name }) => name === "Body",
+    )!
+    for (const side of body.sides) expect(lightness(body.top) - lightness(side)).toBeGreaterThan(leastStep)
+  })
+
+  it.each([0, 0.1, 2])("keeps faces distinct on dark slides with a finish of %s", (finish) => {
+    const look = looks.find(({ name }) => name.startsWith("midnight,"))!
+    const parts = facesOf(look, viseScene, viseParts as readonly Solid[], { "sizing.figure.finish.subject": finish })
+    const jaw = parts.find(({ name }) => name === "Moving jaw")!
+    expect(jaw.sides.length).toBeGreaterThan(0)
+    for (const side of jaw.sides) expect(lightness(jaw.top) - lightness(side)).toBeGreaterThan(leastStep)
+  })
+
   it("covers every style, variant and format", () => {
     expect(looks).toHaveLength(32)
+  })
+
+  for (const look of looks)
+    it(`distinguishes the base, frame and moving parts even on their top faces in ${look.name}`, () => {
+      const parts = facesOf(look, viseScene, viseParts as readonly Solid[])
+      const tops = ["Bench plate", "Body", "Moving jaw"].map((name) =>
+        lightness(parts.find((part) => part.name === name)!.top),
+      )
+      for (const [at, top] of tops.entries())
+        for (const other of tops.slice(at + 1)) expect(Math.abs(top - other)).toBeGreaterThan(2 * leastStep)
+    })
+
+  it("draws a rounded housing even when the bevel consumes the inner corner", () => {
+    const parts = [{ name: "Housing", kind: "box", tone: "lit", at: [0, 0, 0], size: [40, 30, 12], round: 2, bevel: 3 }]
+    const [housing] = facesOf(looks[0]!, { parts, groups: [] }, parts)
+    expect(housing!.sides.length).toBeGreaterThan(0)
   })
 
   for (const machine of machines)
@@ -98,3 +140,60 @@ describe("a figure's face tones", () => {
         }
       })
 })
+
+function drawing(parts: readonly object[], highlight = "", pins: readonly object[] = []) {
+  const nodes = new Map<string, doom.TreeNode>()
+  const walk = (node: doom.TreeNode) => {
+    if (node.name) nodes.set(node.name, node)
+    node.children?.forEach(walk)
+  }
+  walk(block("figure", { parts, groups: [], highlight, pins }, looks[0]!))
+  return nodes
+}
+
+const plate = { name: "Plate", kind: "box", tone: "lit", at: [0, 0, 0], size: [100, 100, 10] }
+const hub = {
+  name: "Hub",
+  kind: "turned",
+  tone: "structure",
+  axis: "z",
+  at: [50, 50, 10],
+  profile: [
+    [0, 12],
+    [14, 12],
+  ],
+}
+
+it("grounds a turned hub on a plate and a stud on its cap", () => {
+  const nodes = drawing([
+    plate,
+    hub,
+    { name: "Stud", kind: "cylinder", tone: "subject", at: [50, 50, 24], radius: 4, height: 12 },
+  ])
+  expect(nodes.has("Plate shadow")).toBe(true)
+  expect(nodes.has("Hub shadow")).toBe(true)
+})
+
+it("casts onto a ghost plate only while highlighted", () => {
+  const parts = [
+    { ...plate, tone: "ghost" },
+    { name: "Stud", kind: "cylinder", tone: "lit", at: [50, 50, 10], radius: 4, height: 12 },
+  ]
+  expect(drawing(parts).has("Plate shadow")).toBe(false)
+  expect(drawing(parts, "Plate").has("Plate shadow")).toBe(true)
+  const cover = [plate, { ...hub, tone: "ghost" }]
+  expect(drawing(cover).has("Plate shadow")).toBe(false)
+  expect(drawing(cover, "Hub").has("Plate shadow")).toBe(true)
+})
+
+for (const highlight of ["", "Plate"])
+  it(`matches a leader to a lit arrow with highlight "${highlight}"`, () => {
+    const arrow = { name: "Rise", kind: "arrow", on: "Plate", move: "+z", tone: highlight ? "subject" : "lit" }
+    const nodes = drawing([plate, arrow], highlight, [{ on: "Rise", label: "Rise" }])
+    const props = nodes.get("Leader: Rise")?.props
+    const leader =
+      typeof props === "function"
+        ? props({ "Point: Rise": doom.nodeId("point:1"), "End: Rise": doom.nodeId("end:2") })
+        : props
+    expect(leader?.strokes).toMatchObject([{ color: { var: "accent1" } }])
+  })

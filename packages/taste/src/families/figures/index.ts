@@ -1,4 +1,4 @@
-export { liveFigure, paintFigure } from "./paint.js"
+export { liveFigure, paintFigure, seenAs } from "./paint.js"
 export type { Tally } from "./depth.js"
 export { figureCaps } from "./facts.js"
 export { markSizes } from "./figure-sizes.js"

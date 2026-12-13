@@ -9,11 +9,12 @@ import { sharedVolume } from "./volume.js"
 import { type Faces, type Mark, type Stroke, facesOf, knurlOf, marksOf } from "./faces.js"
 import { type Prism, holds, offsetsOf, prismsOf } from "./prisms.js"
 import { type Round, roundsOf } from "./round.js"
+import { contactShadows } from "./shadows.js"
 import { roundFaces } from "./shade.js"
 import { figureCaps, figureFacts as f } from "./facts.js"
 import { type Callout, type Labels, arrange, shownPoint } from "./callouts.js"
 import type { Detail, Part, Scene, Tone } from "./scene.js"
-import { arrowShape, hostOf } from "./arrows.js"
+import { type Arrow, arrowShape, hostOf } from "./arrows.js"
 
 type Fill = Exclude<NonNullable<TemplateProps["fills"]>[number], string>
 type Color = { readonly var: "text" | "text2" | "accent1" | "background"; readonly tint?: number }
@@ -35,6 +36,8 @@ type FigureRoom = {
   readonly shade: readonly Alias[]
   readonly shares?: readonly number[]
   readonly lift?: { readonly top: number; readonly shade: readonly number[] }
+  readonly finish: Readonly<Record<"base" | "structure" | "subject", number>>
+  readonly shadowReach: number
   readonly litBody: number
   readonly litShade: readonly number[]
   readonly marks: { readonly tail: number; readonly dot: number }
@@ -46,19 +49,19 @@ const solid = (color: Color, opacity?: Alias): Fill =>
   opacity === undefined ? { kind: "solid", color } : { kind: "solid", color, opacity }
 const toneLine: Readonly<Record<Tone, Fill>> = {
   base: solid({ var: "text2" }, "{opacity.650}"),
-  structure: solid({ var: "text2" }),
-  subject: solid({ var: "text" }),
+  structure: solid({ var: "text" }, "{opacity.650}"),
+  subject: solid({ var: "text" }, "{opacity.900}"),
   lit: solid({ var: "accent1" }),
   ghost: solid({ var: "text2" }, "{opacity.650}"),
 }
-const crease = solid({ var: "text2" }, "{opacity.400}")
+const highlight = solid({ var: "background", tint: 1 }, "{opacity.650}")
 const quietLine = solid({ var: "text2" }, "{opacity.400}")
 const filled = (fill: Fill): Look => ({ fills: [fill], strokes: [], weight: hairline })
 const lined = (stroke: Fill, weight: Alias = hairline): Look => ({ fills: [], strokes: [stroke], weight })
 
 type Seen = { readonly tone: Tone; readonly quiet: boolean }
 
-function seenAs(scene: Scene): (part: Part) => Seen {
+export function seenAs(scene: Scene): (part: Part | Arrow) => Seen {
   const { highlight } = scene
   if (highlight === undefined) return (part) => ({ tone: part.tone, quiet: false })
   return (part) => {
@@ -75,6 +78,7 @@ function solidPieces(
   faces: Faces,
   room: FigureRoom,
   seen: Seen,
+  shadows: readonly Stroke[] = [],
 ): readonly Drawn[] {
   const lit = seen.tone === "lit"
   if (seen.tone === "ghost")
@@ -89,9 +93,15 @@ function solidPieces(
       },
     ]
   const { lift } = room
-  const ground = (tint: number | undefined) =>
-    solid(tint === undefined ? { var: "background" } : { var: "background", tint })
-  const body = lit ? solid({ var: "accent1", tint: room.litBody }) : ground(lift?.top)
+  const reflectance = lit || seen.quiet ? 1 : Math.max(lift?.top ?? 0, Math.min(1, room.finish[seen.tone]))
+  const ground = (tint: number) => solid({ var: "background", tint: tint / (reflectance || 1) })
+  const body = lit
+    ? solid({ var: "accent1", tint: room.litBody })
+    : lift !== undefined
+      ? ground(lift.top)
+      : reflectance === 1
+        ? solid({ var: "background" })
+        : solid({ var: "text", tint: reflectance })
   const pieces: Drawn[] = [{ name: prism.name, look: filled(body), rings: [faces.hull], hull: prism.part.name }]
   const stacked = (shade: number): Fill => {
     const shares = room.shares
@@ -110,7 +120,16 @@ function solidPieces(
         : ground(lift.shade[shade]!)
     pieces.push({ name: `${prism.name} shade`, look: filled(fill), rings })
   }
-  if (faces.creases.length > 0) pieces.push({ name: `${prism.name} crease`, look: lined(crease), rings: faces.creases })
+  if (faces.bevel !== undefined)
+    pieces.push({ name: `${prism.name} bevel`, look: filled(highlight), rings: faces.bevel })
+  if (shadows.length > 0)
+    pieces.push({
+      name: `${prism.name} shadow`,
+      look: filled(solid({ var: lift === undefined ? "text" : "background" }, "{opacity.200}")),
+      rings: shadows,
+    })
+  if (faces.creases.length > 0)
+    pieces.push({ name: `${prism.name} crease`, look: lined(highlight), rings: faces.creases })
   pieces.push({
     name: `${prism.name} edge`,
     look: lined(lineOf(seen), lit ? "{stroke.thin}" : hairline),
@@ -129,7 +148,8 @@ function detailPieces(
   seen: Seen,
 ) {
   const name = hosts.indexOf(host) === 0 ? detail.name : `${detail.name} on ${host.name}`
-  const stroke = lined(lineOf(seen), detail.kind === "needle" ? "{stroke.thin}" : hairline)
+  const ink = room.lift !== undefined && !seen.quiet && seen.tone !== "lit" ? toneLine.subject : lineOf(seen)
+  const stroke = lined(ink, detail.kind === "needle" ? "{stroke.thin}" : hairline)
   if (detail.kind === "knurl") return [{ name, look: stroke, rings: knurlOf(host, detail.count, view) }]
   const owner = (mark: Mark) => hosts.find((each) => holds(each, mark.anchor)) ?? hosts.at(-1)!
   const flat = (marks: readonly Mark[]) =>
@@ -143,7 +163,7 @@ function detailPieces(
   const { lines, spots } = marksOf(detail, by, room.marks)
   return [
     { name, look: stroke, rings: flat(lines) },
-    { name, look: filled(lineOf(seen)), rings: flat(spots) },
+    { name, look: filled(ink), rings: flat(spots) },
   ]
 }
 
@@ -251,22 +271,26 @@ export function sketchFigure(
     )
   const offset = offsetsOf(scene)
   const seenOf = seenAs(scene)
+  const casters = [...prisms, ...rounds].filter(({ part }) => seenOf(part).tone !== "ghost")
   const details = scene.parts.filter((part): part is Detail => "on" in part)
   const ordered = order.map((at) => pieces[at]!)
   const pieceList: Drawn[] = runsOf(ordered, view).flatMap((run): readonly Drawn[] => {
     const prism = run[0]!
     if (tally.work > tally.limit) throw slow()
+    const seen = seenOf(prism.part)
+    const shadows = seen.tone === "ghost" ? [] : contactShadows(prism, casters, view, tally, room.shadowReach)
     if (isRound(prism))
       return solidPieces(
         prism,
         roundFaces(prism.pipe ? loftOf(run as Round[]) : prism, view, tally),
         room,
-        seenOf(prism.part),
+        seen,
+        shadows,
       ).filter(({ rings }) => rings.length > 0)
     const hosts = pieces.filter((each) => each.part === prism.part).filter((each): each is Prism => !isRound(each))
     const on = details.filter((detail) => detail.on === prism.part.name)
     return [
-      ...solidPieces(prism, facesOf(prism, view), room, seenOf(prism.part)),
+      ...solidPieces(prism, facesOf(prism, view), room, seen, shadows),
       ...on.flatMap((detail) => detailPieces(detail, prism, hosts, offset(detail.group), view, room, seenOf(detail))),
     ].filter(({ rings }) => rings.length > 0)
   })
@@ -283,12 +307,8 @@ export function sketchFigure(
     if (own.length === 0) return []
     const host = hostOf(own, part.kind === "pipe" ? part.points : undefined, offset(part.group))
     const { outline, middle } = arrowShape(arrow, host, span, view)
-    const seen = seenOf(arrow as unknown as Part)
-    const color = seen.quiet
-      ? quietLine
-      : seen.tone === "lit" || (scene.highlight === undefined && arrow.tone === "lit")
-        ? toneLine.lit
-        : toneLine.structure
+    const seen = seenOf(arrow)
+    const color = seen.quiet ? quietLine : seen.tone === "lit" ? toneLine.lit : solid({ var: "text2" })
     return [
       {
         name: arrow.name,

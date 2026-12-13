@@ -3,23 +3,11 @@ import { describe, expect, it } from "vitest"
 import { BlockPropertyError } from "../../../tree/index.js"
 import { figureCaps, paintFigure, readScene, type Tally } from "../../../families/figures/index.js"
 import { viseScene } from "./sample.js"
+import { room as drawingRoom } from "./testing/zbuffer.js"
 import { frameScene, trayScene } from "./testing/scenes.js"
 import { balls, column, lattice, links, pile, profiles, pulleys, rings, studs, zigzag } from "./testing/worst.js"
 
-const room = {
-  w: 1680,
-  h: 560,
-  pad: 6,
-  shade: [
-    "{opacity.figure.shade.0}",
-    "{opacity.figure.shade.1}",
-    "{opacity.figure.shade.2}",
-    "{opacity.figure.shade.3}",
-  ],
-  litBody: 0.85,
-  litShade: [0.55, 0.64, 0.72, 0.79],
-  marks: { tail: 0.2, dot: 0.18 },
-} as const
+const room = { ...drawingRoom, w: 1680, h: 560 }
 
 function painted(raw: unknown) {
   const tally: Tally = { work: 0, limit: figureCaps.steps }

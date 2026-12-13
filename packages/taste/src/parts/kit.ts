@@ -1,4 +1,4 @@
-import { numberVariable, textFromMarkdown, type Theme, type Variables } from "@airdesign/doom"
+import { channels, contrastRatio, numberVariable, textFromMarkdown, type Theme, type Variables } from "@airdesign/doom"
 import type { Child, LayoutFrame, TemplateNode } from "../tree/index.js"
 import {
   asPart,
@@ -56,6 +56,10 @@ export function partKits({
     } = {},
   ): Kit {
     return {
+      get lightOnDark() {
+        const { background, text } = theme.colors
+        return contrastRatio(channels(background), [0, 0, 0]) < contrastRatio(channels(text), [0, 0, 0])
+      },
       get icons() {
         return deckStyle(theme).icons
       },

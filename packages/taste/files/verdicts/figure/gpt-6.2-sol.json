@@ -1,0 +1,49 @@
+{
+  "block": "figure",
+  "definition": "sha256:afff575963eb4c4c85e6a7bbe6af6f1bb7c47ea3593c6e0e11edd947308e2e12",
+  "checklist": "sha256:5d0c82b5f7ea241fad71cfd687af4d6aed37766ee9c303e920ea0f71c9f22c36",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-13",
+  "images": {
+    "house": "sha256:71fa3de06772be1ad6cc1250d7c965097b994773086850207147b0a4cabf3e1e"
+  },
+  "answers": {
+    "house": {
+      "figure-real-object": {
+        "answer": "yes",
+        "evidence": "Two opposing jaws, a screw and sliding handle, and a graduated swivel base make up a recognizable bench vise."
+      },
+      "figure-one-subject": {
+        "answer": "yes",
+        "evidence": "The ribbed lead screw is vivid blue between the gray handle hub and collar. The jaws, rails, bolts and mounting plate are subdued grays."
+      },
+      "figure-solid-depth": {
+        "answer": "yes",
+        "evidence": "The moving jaw hides the middle of the guide rail, which reappears beside its foot. The rear arc of the swivel base disappears behind the vise body."
+      },
+      "figure-one-light": {
+        "answer": "yes",
+        "evidence": "The pale upper planes of both jaws and the mounting plate sit above darker right-facing walls. The screw collar likewise has a light upper surface and a shaded underside."
+      },
+      "figure-parallel": {
+        "answer": "yes",
+        "evidence": "The long top edges of both jaws run at the same downward-right angle as the front lip of the mounting plate. The jaw corners stay vertical from front to back."
+      },
+      "figure-lines-land": {
+        "answer": "yes",
+        "evidence": "The blue screw ribs end at the hub and collar, and the graduations stay on the swivel ring and guide rail faces. The words sit in the side margins."
+      },
+      "figure-labels": {
+        "answer": "yes",
+        "evidence": "The screw and handle callouts sit to the left and end at separate dots on the blue shaft and gray hub. The three callouts on the right run clear of one another to dots on the fixed jaw, moving jaw and guide rail."
+      },
+      "figure-apart": {
+        "answer": "n/a",
+        "evidence": "No groups are taken apart. The rectangular vise body rests on its circular swivel base, and the screw spans the handle hub and the front jaw collar."
+      }
+    }
+  }
+}
