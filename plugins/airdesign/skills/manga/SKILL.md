@@ -31,8 +31,8 @@ const panel = (name, area, paths, words = []) => {
 const shade = (d, kind, pitch, width, endWidth = width, angle = 0) => ({
   name: "Tone", d, tone: { kind, pitch, width, endWidth, angle }, fill: ink
 });
-const burst = (d, center, radius, count, width) => ({
-  name: "Focus lines", d, fill: ink, tone: { kind: "focus", center, radius, count, width }
+const burst = (d, center, radius, count, width, kind = "focus") => ({
+  name: kind === "focus" ? "Focus lines" : kind, d, fill: ink, tone: { kind, center, radius, count, width }
 });
 const balloon = ({x,y,w,h}, [tx,ty], text, size) => {
   const cx=x+w/2, cy=y+h/2, a=Math.atan2((ty-cy)/h,(tx-cx)/w);
@@ -91,7 +91,11 @@ Choose pitch (row spacing) and width (line thickness or dot diameter) in the sam
 | Deep folds          | `coat,"crosshatch",5,1.4,0.5,30`     |
 | Wind pointing left  | `gust,"speed",6,3,1,180`             |
 
-The pattern starts at each outline's bounds. Use one compound outline for matching grain across disconnected pieces. Use a solid fill and a single tapered highlight for narrow areas where even one mark will not fit. Avoid layering two dot pitches, which can form distracting bands. Use hatch for large shadows. Dots cost more layers. Keep each field under 10,000 marks and check the page at reading size.
+Use `burst(d,center,radius,count,width,kind)` for burst (impact), flash (white star in black), shock (jagged rays), sparkle (stars) or gloom (hanging lines spanning twice the radius).
+
+Add `{mark:{kind:"sweat",at:[x,y],size:36,turn:10},fill:ink}` at its centre. Turn clockwise in degrees. Also vein, blush, heart, note, steam, zzz, exclaim, question, tears, sparkle or spiral.
+
+A screen starts at the outline's bounds. Use a compound path to match grain across pieces. In tight spots use solid ink and a tapered glint. Mixing dot pitches can cause bands. Hatching costs fewer layers. Stay under 10,000 marks per field.
 
 ## Engrave a surface
 

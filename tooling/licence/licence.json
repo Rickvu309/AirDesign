@@ -43,6 +43,10 @@
   ],
   "ownArtwork": [
     {
+      "file": "packages/taste/src/families/effects/marks.ts",
+      "reason": "twelve manga reactions drawn by us with tapered ink shapes on a 100 unit grid"
+    },
+    {
       "file": "apps/site/public/favicon-art.svg",
       "reason": "the AirDesign A mark, two strokes on a 64 grid, drawn by us for the site's tab icon"
     },
