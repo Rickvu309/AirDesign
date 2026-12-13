@@ -192,7 +192,9 @@ update({ target: b.id, box: { x: a.box.x, y: a.box.y } })`
   },
   "figure-print-font": (said, script) => {
     const [, name, font] = said.note.match(/"([^"]+)" prints .+Set its font to "([^"]+)"/)!
-    const figure = figureOf(script) as { parts: { name: string; print?: { font?: string }[] }[] }
+    const figure = JSON.parse(script.match(/insert\((\{.*\})\)/)![1]!.replace('"parent":s,', "")) as {
+      parts: { name: string; print?: { font?: string }[] }[]
+    }
     for (const part of figure.parts) if (part.name === name) for (const print of part.print ?? []) print.font = font!
     return `update({ target: "${said.node!}", props: { parts: ${JSON.stringify(figure.parts)} } })`
   },
