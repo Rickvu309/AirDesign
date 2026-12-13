@@ -107,6 +107,16 @@ it("undoes all layers together, even when a detailed line crosses the path limit
 
 it.each([
   { d: "M100 200L" },
+  { marks: [] },
+  { marks: ["M0 0L10 30", "M1 1Q"] },
+  { marks: ["M0 0L10 30"], d: "M30 40L15 10" },
+  {
+    marks: ["M0 0L10 30"],
+    points: [
+      [0, 0],
+      [2, 2],
+    ],
+  },
   { d: "M0 0L20 40X" },
   { d: "M1 2 Q1e999 0 2 3" },
   { d: "M0 0A10 10 0 3 0 50 50" },
@@ -209,4 +219,60 @@ it("leaves art intact when a redraw would escape above or left of the group", as
   )
   expect(a.fields).toMatchObject({ ok: false, refusal: "field", field: "paths[0].target" })
   expect(view()).toBe(before)
+})
+
+it("packs a field of hatching and a dot screen without joining marks or losing holes", async () => {
+  const { draw } = await canvas()
+  const layers = await draw([
+    { name: "Rain", marks: Array.from({ length: 300 }, (_, i) => "M" + String(i * 3) + " 0l2 100"), stroke: "text" },
+    {
+      name: "Tone",
+      marks: Array.from(
+        { length: 500 },
+        (_, i) => "M" + String((i % 25) * 10) + " " + String(Math.floor(i / 25) * 10) + "h6v6h-6Zm2 2v2h2v-2Z",
+      ),
+      fill: "text",
+    },
+  ])
+  let lines = 0
+  let dots = 0
+  for (const layer of layers) {
+    if (layer.type !== "shape" || layer.geometry?.kind !== "path") throw Error("expected a path")
+    expect(layer.geometry.d.length).toBeLessThanOrEqual(doom.pathLimit)
+    const segments = doom.pathSegments(layer.geometry.d)
+    const moves = segments.filter((s) => s.kind === "move").length
+    if (layer.name === "Rain") {
+      expect(dots).toBe(0)
+      expect(segments.length).toBe(moves * 2)
+      lines += moves
+    } else {
+      expect(layer.name).toBe("Tone")
+      expect(moves % 2).toBe(0)
+      expect(segments.filter((s) => s.kind === "close")).toHaveLength(moves)
+      dots += moves / 2
+    }
+  }
+  expect(lines).toBe(300)
+  expect(dots).toBe(500)
+  expect(layers.length).toBeLessThan(800)
+})
+
+it("runs the manga guide and lets a translator change a balloon independently", async () => {
+  const { run, node } = await canvas()
+  const answer = await callTool(
+    "airdesign_read_skill",
+    { name: "manga" },
+    { agent: "aira", mint: () => "guide" },
+    memoryDecks(started),
+  )
+  const script = String(answer.fields.text).split("```")[1]!
+  const result = await run(script + '\nupdate({target:scene.letters[0],text:"Ở ĐÂY!"});\nscene')
+  expect(result.ok, JSON.stringify(result.fields)).toBe(true)
+  const scene = result.fields.result as { parent: string; letters: [string]; art: { id: string; paths: string[] } }
+  expect(node(scene.parent)).toMatchObject({ type: "frame", clip: true })
+  expect(node(scene.letters[0])).toMatchObject({ parent: { id: scene.parent }, text: { chars: "Ở ĐÂY!" } })
+  expect(node(scene.art.id)).toMatchObject({ type: "frame", parent: { id: scene.parent } })
+  expect(scene.art.paths.map((id) => node(id).name)).toEqual(
+    expect.arrayContaining(["Tone", "Focus lines", "Balloon", "Border"]),
+  )
 })
