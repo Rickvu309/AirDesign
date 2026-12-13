@@ -159,6 +159,40 @@ describe("sculpting an organic shape", () => {
     const studio = { materials: [{ name: "Skin", color: testTheme.colors.accent1 }] }
     const big = sculpt([ball([0, 0, 0], 10)], { resolution: 96 })
     const parts = [{ name: "Cell", material: "Skin", shape: big, repeat: { count: 4, step: [30, 0, 0] } }]
-    expect(() => readStudio({ studio, parts })).toThrow(/Cell.*120,000/)
+    expect(() => readStudio({ studio, parts })).toThrow(/Cell.*120,000.*resolution/)
+  })
+
+  it("keeps a cluster closed even where several soft joints overlap", () => {
+    const cluster = sculpt([ball([-1, 0, 0], 10), ball([1, 0, 0], 10), ball([0, 1, 0], 10)], {
+      blend: 12,
+      resolution: 64,
+    })
+    const mesh = trianglesOf(cluster, meshBudget.triangles)
+    expect(openEdges(mesh)).toBe(0)
+    expect(inwardNormals(mesh)).toBe(0)
+  })
+
+  it("blends a whole capsule equally in either direction", () => {
+    const path = [
+      [-18, 0, 0],
+      [-8, 0, 0],
+      [8, 0, 0],
+    ]
+    const joined = (points: number[][]) =>
+      trianglesOf(
+        sculpt([ball([5, 5, 0], 5), { kind: "capsule", points, radius: 2 }], { blend: 5 }),
+        meshBudget.triangles,
+      )
+    expect(volumeOf(joined(path))).toBeCloseTo(volumeOf(joined(path.toReversed())), 3)
+  })
+
+  it("refuses a torus hole narrower than the grid", () => {
+    const ring = { kind: "torus", at: [0, 0, 0], radius: 10, tube: 9.9 }
+    expect(() => trianglesOf(sculpt([ring]), meshBudget.triangles)).toThrow(/hole.*tube/)
+  })
+
+  it("names the fix when a subtraction leaves nothing to draw", () => {
+    const erased = sculpt([ball([0, 0, 0], 3), ball([0, 0, 0], 4, { subtract: true })])
+    expect(() => trianglesOf(erased, meshBudget.triangles)).toThrow(/subtract/)
   })
 })

@@ -109,7 +109,7 @@ function roundCone(a: Point, b: Point, r1: number, r2: number): Distance {
   }
 }
 
-export type Shape = { distances: { distance: Distance; bounds: Box }[]; thinnest: number }
+export type Shape = { distances: { distance: Distance; bounds: Box }[]; thinnest: number; hole?: number }
 
 function sphere(raw: Raw, label: string): Shape {
   const [ax, ay, az] = point(raw.at, label + " at")
@@ -242,6 +242,7 @@ function torus(raw: Raw, label: string): Shape {
       },
     ],
     thinnest: 2 * tube,
+    hole: 2 * (r - tube),
   }
 }
 
