@@ -15,59 +15,59 @@
     "house": {
       "hpc-cluster-login-scheduler": {
         "answer": "yes",
-        "evidence": "ACCESS Login node and SCHEDULER Slurm controller are distinct cards joined by Sends jobs."
+        "evidence": "The dashed Access and management zone holds a separate ACCESS 'Login node / Users submit jobs' card and a SCHEDULER 'Slurm controller / Queues jobs' card linked by 'Sends jobs', plus a Slurm accounting database card."
       },
       "hpc-cluster-partition-grid": {
         "answer": "yes",
-        "evidence": "Compute zone: Slurm partitions has six named partition cards (compute, spot, gpu, gpu-dev, highmem, debug) under an allocation arrow."
+        "evidence": "The 'Compute zone: Slurm partitions' frame holds six named partition cards (compute, spot, gpu, gpu-dev, highmem, debug), and a down arrow reads 'Slurm controller allocates nodes in each partition'."
       },
       "hpc-cluster-access-above-workers": {
         "answer": "yes",
-        "evidence": "Access zone is at top and a down arrow reads Slurm controller allocates nodes in each partition."
+        "evidence": "The access zone is the top band and the arrow labelled 'Slurm controller allocates nodes in each partition' descends into the compute partitions below."
       },
       "hpc-cluster-node-counts": {
         "answer": "yes",
-        "evidence": "Cards give 128 nodes, 0–256 nodes, 16 nodes, 2 nodes, 8 nodes and 4 nodes."
+        "evidence": "Every partition card states capacity: 128 nodes, '0–256 nodes' for the spot range, 16 nodes, 2 nodes, 8 nodes and 4 nodes."
       },
       "hpc-cluster-fabric": {
         "answer": "yes",
-        "evidence": "Interconnect bar (EFA, 3,200 Gb/s) is joined to the compute zone and the storage zone."
+        "evidence": "The full-width banner 'Interconnect: Elastic Fabric Adapter (EFA), 3,200 Gb/s, joins all nodes and storage' is connected by elbow lines to the Compute zone and the Storage zone. No separate management network is drawn."
       },
       "hpc-cluster-separate-storage": {
         "answer": "yes",
-        "evidence": "Storage zone holds Lustre parallel file system and Home volume, apart from compute and joined via the interconnect."
+        "evidence": "A distinct dashed 'Storage zone' frame holds SCRATCH 'Lustre / Parallel file system' and HOME 'Home volume', apart from the compute frame and tied to it through the interconnect."
       },
       "hpc-cluster-key": {
         "answer": "n/a",
-        "evidence": "Dashed frames are titled zones and arrows are labelled; no unlabelled mark, only grey cards."
+        "evidence": "No unlabelled mark: the arrows read 'Sends jobs' and the allocation sentence, the dashed frames are named zones, and the interconnect connectors end in the banner that names them."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Slurm controller allocates nodes text sits beside its arrow leading to the compute zone."
+        "evidence": "'Sends jobs' is on the arrow between Login node and Slurm controller, and the allocation sentence runs beside the down arrow from the access zone."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Headline partitions and GPUs match cards gpu and 8 GPUs each."
+        "evidence": "The title's 'gpu partitions' and 'GPUs' match the cards 'gpu' (8 GPUs each) and 'gpu-dev' (4 GPUs each), and 'Parallel file system' matches 'Lustre'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars with category labels: the slide shows a two-by-three grid of partition cards (compute, spot, gpu, gpu-dev, highmem, debug) beside a storage zone and a full-width interconnect strip."
+        "evidence": "No horizontal bars: the slide is a grid of partition cards and zone frames."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "GPUs is expanded in the headline and EFA in the interconnect bar."
+        "evidence": "GPUs is expanded in the title as 'graphics processing units (GPUs)' and EFA in the banner; the partition codes HPC7A, G6, X2IEDN and C7I are AWS instance family names, not coined abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Partition cards with black bold names and node counts on light grey fill, and the bold black interconnect strip text, give strong contrast."
+        "evidence": "Card text is black or dark navy on light grey, zone titles are bold black on white, and the banner text is near-black on pale grey."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Every card has a bold name: Login node, Slurm controller, Slurm accounting, compute, spot, gpu, Lustre, Home volume."
+        "evidence": "Every card has a bold name: Login node, Slurm controller, Slurm accounting, compute, spot, gpu, gpu-dev, highmem, debug, Lustre and Home volume."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Black bold names on light grey cards."
+        "evidence": "Black bold names and dark regular descriptions sit on light grey cards, for example 'highmem / 8 nodes / Most memory'."
       }
     }
   },
@@ -272,6 +272,74 @@
           "node-contrast": {
             "answer": "yes",
             "evidence": "Dark navy node text on light grey card fills."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:3df0e9d1df06d38f77517eb907996de03f162109f432bff1e54dadd351215cf4",
+      "checklist": "sha256:b7b17085e016b7fbf8f87b5b1a0570e8f3f5a114ae334fc451dcbd8000044100",
+      "images": {
+        "house": "sha256:60ae19b9f7ab474386b0703d569b241c39f6a80936fd14e04c93ff99b08fa647"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "hpc-cluster-login-scheduler": {
+            "answer": "yes",
+            "evidence": "ACCESS Login node and SCHEDULER Slurm controller are distinct cards joined by Sends jobs."
+          },
+          "hpc-cluster-partition-grid": {
+            "answer": "yes",
+            "evidence": "Compute zone: Slurm partitions has six named partition cards (compute, spot, gpu, gpu-dev, highmem, debug) under an allocation arrow."
+          },
+          "hpc-cluster-access-above-workers": {
+            "answer": "yes",
+            "evidence": "Access zone is at top and a down arrow reads Slurm controller allocates nodes in each partition."
+          },
+          "hpc-cluster-node-counts": {
+            "answer": "yes",
+            "evidence": "Cards give 128 nodes, 0–256 nodes, 16 nodes, 2 nodes, 8 nodes and 4 nodes."
+          },
+          "hpc-cluster-fabric": {
+            "answer": "yes",
+            "evidence": "Interconnect bar (EFA, 3,200 Gb/s) is joined to the compute zone and the storage zone."
+          },
+          "hpc-cluster-separate-storage": {
+            "answer": "yes",
+            "evidence": "Storage zone holds Lustre parallel file system and Home volume, apart from compute and joined via the interconnect."
+          },
+          "hpc-cluster-key": {
+            "answer": "n/a",
+            "evidence": "Dashed frames are titled zones and arrows are labelled; no unlabelled mark, only grey cards."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Slurm controller allocates nodes text sits beside its arrow leading to the compute zone."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Headline partitions and GPUs match cards gpu and 8 GPUs each."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels: the slide shows a two-by-three grid of partition cards (compute, spot, gpu, gpu-dev, highmem, debug) beside a storage zone and a full-width interconnect strip."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "GPUs is expanded in the headline and EFA in the interconnect bar."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Partition cards with black bold names and node counts on light grey fill, and the bold black interconnect strip text, give strong contrast."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every card has a bold name: Login node, Slurm controller, Slurm accounting, compute, spot, gpu, Lustre, Home volume."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Black bold names on light grey cards."
           }
         }
       }

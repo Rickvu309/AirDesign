@@ -4,7 +4,7 @@ import type { Kit } from "../../parts/index.js"
 import { textLayer } from "../../parts/index.js"
 
 export type ServiceForm = "spacious" | "compact" | "beside"
-export type ServiceState = "path" | "plain" | "offline"
+export type ServiceState = "path" | "plain" | "offline" | "failed"
 
 export type ServiceWords = {
   readonly name: string
@@ -21,7 +21,11 @@ type Look = {
   readonly gap: number
 }
 
-const inks = { plain: "{opacity.zoneService.plain}", offline: "{opacity.zoneService.offline}" } as const
+const inks = {
+  plain: "{opacity.zoneService.plain}",
+  offline: "{opacity.zoneService.offline}",
+  failed: "{opacity.zoneService.offline}",
+} as const
 
 export function serviceLook(kit: Kit, form: ServiceForm, width = Number.POSITIVE_INFINITY): Look {
   if (form === "spacious")
@@ -73,12 +77,14 @@ export function serviceHeight(kit: Kit, words: ServiceWords, form: ServiceForm, 
   return look.tile + look.gap + name + said
 }
 
+const shades = { path: "text", offline: "background", failed: "background2", plain: "background" } as const
+
 function tileOf(kit: Kit, name: string, icon: string, state: ServiceState, side: number): TemplateNode {
   const trimmed = icon.trim()
   const symbol = Math.round(
     side * kit.number(packed(trimmed) ? "{sizing.zoneService.packSymbol}" : "{sizing.zoneService.symbol}"),
   )
-  const ink = state === "path" ? "background" : state === "offline" ? "text2" : "text"
+  const ink = state === "path" ? "background" : state === "plain" ? "text" : "text2"
   const mark: TemplateNode[] =
     trimmed === ""
       ? []
@@ -102,7 +108,7 @@ function tileOf(kit: Kit, name: string, icon: string, state: ServiceState, side:
       box: originBox(side, side),
       sizing: { w: "fixed", h: "fixed" },
       radius: "{radius.card}",
-      fills: [{ kind: "solid", color: { var: state === "path" ? "text" : "background" } }],
+      fills: [{ kind: "solid", color: { var: shades[state] } }],
       strokes: state === "path" ? [] : [{ kind: "solid", color: { var: "text2" }, opacity: inks[state] }],
       stroke: { weight: "{stroke.thin}", align: "inside", dash: "solid" },
       layout: { mode: "column", gap: 0, padding: noPadding, align: "center-center" },
@@ -135,7 +141,7 @@ export function serviceCard(
   const look = serviceLook(kit, form, typeof box === "object" && typeof box.w === "number" ? box.w : undefined)
   const beside = form === "beside"
   const align = beside ? "left" : "center"
-  const quiet = state === "offline" ? "muted" : "default"
+  const quiet = state === "offline" || state === "failed" ? "muted" : "default"
   const [role, technology] = [words.does.trim(), words.technology.trim()]
   const text: TemplateNode[] = [
     textLayer(

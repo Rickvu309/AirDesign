@@ -112,10 +112,12 @@ export function cellParts(
       })),
     ),
   ]
+  const down = (link: ZoneLink): ZoneLink =>
+    !poster && link.to.endsWith(roleIn("", failed)) ? { ...link, over: `${link.over ?? ""} (down)` } : link
   return {
     parts,
     zones: cells.map(({ name, keys }) => ({ name: cellHeading(name, failed, failure, poster ? keys : ""), icon: "" })),
-    links,
+    links: links.map(down),
     failed: roles.map(({ name }) => roleIn(name, failed)),
   }
 }

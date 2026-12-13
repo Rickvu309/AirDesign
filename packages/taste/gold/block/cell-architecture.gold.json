@@ -3,162 +3,246 @@
   "unit": "block/cell-architecture",
   "looks": {
     "clinical.contrast.standard": {
-      "data": "sha256:2a330e10938277103f2d970cdf1ca8a08269c407fb54926f752502fa30f73fda",
+      "data": "sha256:0d55362363ed2f1b767b49aee4f973b5984c58fac722fd2711a8714f898c8559",
       "by": "no judge",
-      "at": "2026-12-13"
+      "at": "2026-12-13",
+      "findings": [
+        {
+          "code": "refused",
+          "message": "cell-architecture: at 1248 px wide the words in \"Cell architecture\" need 705 px of height and it holds 680 px. Over by 25 px. Use shorter text or fewer items. Use shorter names, fewer roles, or split the key space across two diagrams.",
+          "at": "box"
+        }
+      ]
     },
     "clinical.contrast.wide": {
-      "data": "sha256:8019ca36bd0e5fc0a657d2d9cad224d30a12380f44e68dfba2955eb0fc25fd0f",
+      "data": "sha256:4c0a99ffe0913f2a4ffdbc4a64d25879b2f8f944289db1eeff001e10b29afc5b",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "clinical.dense.standard": {
-      "data": "sha256:1a8058d776c09114e0540c65e24310982966c62d70efc269a88b4fa3082106fe",
+      "data": "sha256:89d1663fab5eac5992e49996e6fb00e9157bf9f59a0f47fe14ce529419de02ce",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "clinical.dense.wide": {
-      "data": "sha256:219609628aae74d970b8afe9feaa2429b30d3c31ac0215718182b807fdad6ab5",
+      "data": "sha256:d8a3d945e5cf4ebda807a3cb21aa331093a4c7adade898e3f66eebde4898c5e9",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "clinical.standard": {
-      "data": "sha256:6827d9e32553685c18c69556cff46c098e8acfe4e60a651852c4dae4e6667237",
+      "data": "sha256:0d55362363ed2f1b767b49aee4f973b5984c58fac722fd2711a8714f898c8559",
       "by": "no judge",
-      "at": "2026-12-13"
+      "at": "2026-12-13",
+      "findings": [
+        {
+          "code": "refused",
+          "message": "cell-architecture: at 1248 px wide the words in \"Cell architecture\" need 705 px of height and it holds 680 px. Over by 25 px. Use shorter text or fewer items. Use shorter names, fewer roles, or split the key space across two diagrams.",
+          "at": "box"
+        }
+      ]
     },
     "clinical.wide": {
-      "data": "sha256:9a2933471dcc6de4850e375ab0cb988a7471aaa4c225c279737ddf154991b1f7",
+      "data": "sha256:7735dc40b642916c1add082922cb0797e8abe593dab311846cd6028a127331ed",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "consulting.dense.standard": {
-      "data": "sha256:c452eeffba9e6ca46a70edae71d4af52c5fa734b0162d3db982aa9eff686aa25",
+      "data": "sha256:97be16cfb1f6b6fdcde357a1ce4e92cb9bcfcb8c162dd6ec28fe0396e938f4f7",
       "by": "no judge",
-      "at": "2026-12-13"
+      "at": "2026-12-13",
+      "findings": [
+        {
+          "code": "refused",
+          "message": "cell-architecture: at 1248 px wide the words in \"Cell architecture\" need 683 px of height and it holds 680 px. Over by 3 px. Use shorter text or fewer items. Use shorter names, fewer roles, or split the key space across two diagrams.",
+          "at": "box"
+        }
+      ]
     },
     "consulting.dense.wide": {
-      "data": "sha256:a28b7f4d2bb33f0cf70b15977f53654fe879990800b9957be4f03a74802c1588",
+      "data": "sha256:c0b679643eca3631ff3542da870f527acd8053d4efe64c8b1761d5c2724a0db5",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "consulting.standard": {
-      "data": "sha256:a1cd17b26c45952b5457d1cec8056f11f66b6a46dca3c054dedd8fdbc682f2d8",
+      "data": "sha256:cfe50b93ca38dd042390b8a770bbcaff403624b70fd13f70aa03d8348c1a83a1",
       "by": "no judge",
-      "at": "2026-12-13"
+      "at": "2026-12-13",
+      "findings": [
+        {
+          "code": "refused",
+          "message": "cell-architecture: at 1248 px wide the words in \"Cell architecture\" need 715 px of height and it holds 680 px. Over by 35 px. Use shorter text or fewer items. Use shorter names, fewer roles, or split the key space across two diagrams.",
+          "at": "box"
+        }
+      ]
     },
     "consulting.wide": {
-      "data": "sha256:f54be6e8dabd6b8e31187fef337aa29bdfa06afded053b905d61a12531780b8b",
+      "data": "sha256:aafc8e388f6a775964029954bbd34bc14b21a6708ae07654d2872a0d89e7cbba",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "editorial.research.standard": {
-      "data": "sha256:6a2bb5fdaae67f6ae84aed05abad8282f7fba393ad7515c645d6dc023170e515",
+      "data": "sha256:517a965c358932ca17b9c895815eb3f00dd3a6cde72bbeb53f026b4e15d205da",
       "by": "no judge",
-      "at": "2026-12-13"
+      "at": "2026-12-13",
+      "findings": [
+        {
+          "code": "refused",
+          "message": "cell-architecture: at 1248 px wide the words in \"Cell architecture\" need 723 px of height and it holds 680 px. Over by 43 px. Use shorter text or fewer items. Use shorter names, fewer roles, or split the key space across two diagrams.",
+          "at": "box"
+        }
+      ]
     },
     "editorial.research.wide": {
-      "data": "sha256:55d17bdaa472624873d427104d03b78d71a7b5f362480c31a8cffc51fbe909e7",
+      "data": "sha256:94816d177850369435450e5257830f96feef79e5954f905fb10fabe4db53be49",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "editorial.standard": {
-      "data": "sha256:6a2bb5fdaae67f6ae84aed05abad8282f7fba393ad7515c645d6dc023170e515",
+      "data": "sha256:517a965c358932ca17b9c895815eb3f00dd3a6cde72bbeb53f026b4e15d205da",
       "by": "no judge",
-      "at": "2026-12-13"
+      "at": "2026-12-13",
+      "findings": [
+        {
+          "code": "refused",
+          "message": "cell-architecture: at 1248 px wide the words in \"Cell architecture\" need 723 px of height and it holds 680 px. Over by 43 px. Use shorter text or fewer items. Use shorter names, fewer roles, or split the key space across two diagrams.",
+          "at": "box"
+        }
+      ]
     },
     "editorial.wide": {
-      "data": "sha256:55d17bdaa472624873d427104d03b78d71a7b5f362480c31a8cffc51fbe909e7",
+      "data": "sha256:94816d177850369435450e5257830f96feef79e5954f905fb10fabe4db53be49",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "house.standard": {
-      "data": "sha256:76067cc769100186328e9cbf7814e63d686be44fd2054378709138d246e5c25b",
+      "data": "sha256:8397270b723143fcd3a40f4dcf4d27d9565732d18858ca364f837563633b8cae",
       "by": "no judge",
-      "at": "2026-12-13"
+      "at": "2026-12-13",
+      "findings": [
+        {
+          "code": "refused",
+          "message": "cell-architecture: at 1248 px wide the words in \"Cell architecture\" need 709 px of height and it holds 680 px. Over by 29 px. Use shorter text or fewer items. Use shorter names, fewer roles, or split the key space across two diagrams.",
+          "at": "box"
+        }
+      ]
     },
     "house.wide": {
-      "data": "sha256:b8039dd32a273f09e2dcfbc0318a2ebda473bc82a9eb33b09c0b1cdcea589a8b",
+      "data": "sha256:6ad27bb978803b26e2f59708495dc6d0d9efa7a8f40813b1839e16819e833e7c",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "midnight.briefing.standard": {
-      "data": "sha256:844022410022a7b25c3f8ab7a3a0bedffc3ce0b43f23f78d88e2cac53931e322",
+      "data": "sha256:e9179d9ae5031a7749381c67aa0932018e5c993c26ae405110b622c4659fac65",
       "by": "no judge",
-      "at": "2026-12-13"
+      "at": "2026-12-13",
+      "findings": [
+        {
+          "code": "refused",
+          "message": "cell-architecture: at 1248 px wide the words in \"Cell architecture\" need 693 px of height and it holds 680 px. Over by 13 px. Use shorter text or fewer items. Use shorter names, fewer roles, or split the key space across two diagrams.",
+          "at": "box"
+        }
+      ]
     },
     "midnight.briefing.wide": {
-      "data": "sha256:23447f7ca96d7c4f9d8dccb568166a75925daf166aa3708e225d6d45c81f0e90",
+      "data": "sha256:d46ce157a38d8e5752a2c87d92ed15591a72212d423c6953ee1dea44002207f0",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "midnight.growth.standard": {
-      "data": "sha256:76b8b4e2b012ba8ad710bd6531d8deec00f3f60e921485fa30227b744ab159cd",
+      "data": "sha256:6bd98dc1dde4fb0f7cfa7c14ba5ef0e84c77d37dcb32b627c7203707df5abce2",
       "by": "no judge",
-      "at": "2026-12-13"
+      "at": "2026-12-13",
+      "findings": [
+        {
+          "code": "refused",
+          "message": "cell-architecture: at 1248 px wide the words in \"Cell architecture\" need 721 px of height and it holds 680 px. Over by 41 px. Use shorter text or fewer items. Use shorter names, fewer roles, or split the key space across two diagrams.",
+          "at": "box"
+        }
+      ]
     },
     "midnight.growth.wide": {
-      "data": "sha256:b386beeeaa9f5f60a5e087b668f84e1b973f6faa3b6c3ef64266e5650c4fb403",
+      "data": "sha256:23e89a38169b2c688eeafdfd121375a54644a64fd6a1f6182a406510c8f41546",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "midnight.standard": {
-      "data": "sha256:76b8b4e2b012ba8ad710bd6531d8deec00f3f60e921485fa30227b744ab159cd",
+      "data": "sha256:6bd98dc1dde4fb0f7cfa7c14ba5ef0e84c77d37dcb32b627c7203707df5abce2",
       "by": "no judge",
-      "at": "2026-12-13"
+      "at": "2026-12-13",
+      "findings": [
+        {
+          "code": "refused",
+          "message": "cell-architecture: at 1248 px wide the words in \"Cell architecture\" need 721 px of height and it holds 680 px. Over by 41 px. Use shorter text or fewer items. Use shorter names, fewer roles, or split the key space across two diagrams.",
+          "at": "box"
+        }
+      ]
     },
     "midnight.wide": {
-      "data": "sha256:b386beeeaa9f5f60a5e087b668f84e1b973f6faa3b6c3ef64266e5650c4fb403",
+      "data": "sha256:23e89a38169b2c688eeafdfd121375a54644a64fd6a1f6182a406510c8f41546",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "neutral.calm.standard": {
-      "data": "sha256:8ad8d0d179ac858cd3d200ae0854200caf2400cd1d8d2e720d7883a5c3049c42",
+      "data": "sha256:0d55362363ed2f1b767b49aee4f973b5984c58fac722fd2711a8714f898c8559",
       "by": "no judge",
-      "at": "2026-12-13"
+      "at": "2026-12-13",
+      "findings": [
+        {
+          "code": "refused",
+          "message": "cell-architecture: at 1248 px wide the words in \"Cell architecture\" need 705 px of height and it holds 680 px. Over by 25 px. Use shorter text or fewer items. Use shorter names, fewer roles, or split the key space across two diagrams.",
+          "at": "box"
+        }
+      ]
     },
     "neutral.calm.wide": {
-      "data": "sha256:792610fc2a7204b81bd82861664c3d384ccf066d59ec01d139e62bceaa20c3d6",
+      "data": "sha256:af1bc06a51f8a3782b72c4386d5206eb4253ad2cf058f1d94b8effc2539961d3",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "neutral.dense.standard": {
-      "data": "sha256:2d607e94a9766fe983e110e350ef1d7ca1b3a1d75d93b9fc05d67c22da8cbf9c",
+      "data": "sha256:ccdfffaa1289c9d9056a40c1a45d659852d227d9dfba19ecb560cfe4fbbde93e",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "neutral.dense.wide": {
-      "data": "sha256:f2970306e373e8dc7ebb188ced6e60e5c924133237ea17a831182e766236cf9e",
+      "data": "sha256:1f7a5b05a7cec8b0dbd63cbbdc69e303239ee2cb32c2dcc14bb4ad37a8ec252a",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "neutral.standard": {
-      "data": "sha256:8ad8d0d179ac858cd3d200ae0854200caf2400cd1d8d2e720d7883a5c3049c42",
+      "data": "sha256:0d55362363ed2f1b767b49aee4f973b5984c58fac722fd2711a8714f898c8559",
       "by": "no judge",
-      "at": "2026-12-13"
+      "at": "2026-12-13",
+      "findings": [
+        {
+          "code": "refused",
+          "message": "cell-architecture: at 1248 px wide the words in \"Cell architecture\" need 705 px of height and it holds 680 px. Over by 25 px. Use shorter text or fewer items. Use shorter names, fewer roles, or split the key space across two diagrams.",
+          "at": "box"
+        }
+      ]
     },
     "neutral.wide": {
-      "data": "sha256:792610fc2a7204b81bd82861664c3d384ccf066d59ec01d139e62bceaa20c3d6",
+      "data": "sha256:af1bc06a51f8a3782b72c4386d5206eb4253ad2cf058f1d94b8effc2539961d3",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "technical.dense.standard": {
-      "data": "sha256:335e6a8c8803b69c60149507b9361f6cfc0a7ef27a9f10b0137f83ef71870bf9",
+      "data": "sha256:6ac5b43b638628feac11b24ff6ca8918b4eb661b28336e6647ce82073135af1e",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "technical.dense.wide": {
-      "data": "sha256:96e38aeeae89eb70532c29eb15cc473ce1e02a6d6e44cf2624fbdd6c7dac35b1",
+      "data": "sha256:22817ce21821c129540aac3d271e36fb90ed48b09d1455cce97f7f44d8dc0acf",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "technical.standard": {
-      "data": "sha256:736fe5cba54b3616eed9fafeaf02719928d81186981107063c5271f20b654c3d",
+      "data": "sha256:9960b1450a1776415504dc017109fb5fa8f652ed1899d915f8e4fe0d70495bdf",
       "by": "no judge",
       "at": "2026-12-13"
     },
     "technical.wide": {
-      "data": "sha256:7b3994168271bff17af89bbf63d5a7b226733974d1084f4d3a03160b963a937f",
+      "data": "sha256:d4d9ab3601a4ab2194b8798b86da205fde30ef0e5a249aa2467c9812bf9bc814",
       "by": "no judge",
       "at": "2026-12-13"
     }

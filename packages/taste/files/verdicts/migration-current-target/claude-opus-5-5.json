@@ -1,6 +1,6 @@
 {
   "block": "migration-current-target",
-  "definition": "sha256:080a378766445b29a95dedfb63b869e29fa6dd7b83a8e39346ed53034744c017",
+  "definition": "sha256:75acdacdec17f1b5910b0f4c37dbf6c4a4c32d6ba2560fc711323b6f2ed618c1",
   "checklist": "sha256:ac630e055160379ff48867d51b107be2b3d207fd35a423dc06b4bc3fc1129bef",
   "judge": {
     "vendor": "anthropic",
@@ -14,71 +14,71 @@
     "house": {
       "migration-current-target-one-workload": {
         "answer": "yes",
-        "evidence": "Both panels show the order workload as three service cards (website, services, database) at the same card level."
+        "evidence": "Both panels show the order workload as three service cards — website, a service, Order database — at the same card detail."
       },
       "migration-current-target-paired-zones": {
         "answer": "yes",
-        "evidence": "Frames are titled Current and Target, and the column headings Web, Services, Data align the same zones in both."
+        "evidence": "Boxes titled Current and Target share column heads Web, Services, Data, with the parts in matching positions."
       },
       "migration-current-target-part-identity": {
         "answer": "yes",
-        "evidence": "ID 1 Order website appears in both (Nginx then App Service) and ID 3 Order database appears in both."
+        "evidence": "ID 1 Order website (Nginx→App Service) and ID 3 Order database appear in both panels."
       },
       "migration-current-target-delta-meaning": {
         "answer": "yes",
-        "evidence": "Every card has 'ID n: Replaced/Removed/Kept/Added', and the line below defines Kept, Replaced, Added and Removed."
+        "evidence": "Every card says its change word: ID 1 Replaced, ID 2 Removed, ID 3 Kept, ID 4 Added, defined in the key row."
       },
       "migration-current-target-added-and-removed": {
         "answer": "yes",
-        "evidence": "Nightly export 'ID 2: Removed' appears only in Current and Order events 'ID 4: Added' only in Target, matching 'Removed: Current only' and 'Added: Target only'."
+        "evidence": "Nightly export 'ID 2: Removed' is only in Current; Order events 'ID 4: Added' only in Target, as the key confirms."
       },
       "migration-current-target-delta-readable": {
         "answer": "yes",
-        "evidence": "Change state is spelled out in words on each card, with no reliance on fill colour."
+        "evidence": "Changes are spelled as words (Replaced, Removed, Kept, Added); no colour fill is used for them."
       },
       "migration-current-target-notation-key": {
         "answer": "yes",
-        "evidence": "The key defines ID and the four change words; frames are titled Current and Target in place and icons sit inside named cards."
+        "evidence": "The key defines ID and the four change words; the two panel borders are titled, and no line style is used."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Title 'Azure keeps the order database and removes the nightly export' is dark navy on white."
+        "evidence": "Title 'Azure keeps the order database and removes the nightly export' is bold navy on white."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack: the key is two lines of text definitions under a two-panel card diagram."
+        "evidence": "No stack: the key is two text lines defining ID and Kept/Replaced/Added/Removed under the panels."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The two key lines ('ID: one part in both states', 'Kept: unchanged …') sit as plain text under the Target frame with no box."
+        "evidence": "The key lines float centred below the Target box with no border."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Key entries are words (Kept, Replaced, Added, Removed) matched by the identical words printed on each card."
+        "evidence": "Key words like 'Added: Target only' match the identical words on the cards, a text cue not colour."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "The centred definitions 'Kept: unchanged', 'Replaced: new service', 'Added: Target only', 'Removed: Current only' are set in near-black regular type on the white page below the Target frame."
+        "evidence": "Key text is dark on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each label sits beside its own icon inside its column: e.g. 'Nightly export / ID 2: Removed / Python'."
+        "evidence": "Each icon tile is followed by its name, ID line and technology, e.g. 'Order events / ID 4: Added / Service Bus'."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Title says 'order database' and 'nightly export', matching card names Order database and Nightly export."
+        "evidence": "Title's 'order database' and 'nightly export' match the card names Order database and Nightly export."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: two stacked panels of three service cards each."
+        "evidence": "No horizontal bars: two stacked panels of three icon cards each."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only 'ID' appears as a short form, and the key defines it; other terms are product names."
+        "evidence": "Only 'ID' is used and the key defines it; technologies are written out."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Card names are bold black on white and technology names a darker grey on white."
+        "evidence": "Card names black on white; grey tech names such as 'Nginx' remain readable on white."
       }
     }
   },
@@ -335,6 +335,86 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "The names and IDs are near-black, and the technology lines are mid-grey on white at AA."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:080a378766445b29a95dedfb63b869e29fa6dd7b83a8e39346ed53034744c017",
+      "checklist": "sha256:ac630e055160379ff48867d51b107be2b3d207fd35a423dc06b4bc3fc1129bef",
+      "images": {
+        "house": "sha256:2ee80e8b4e3637b7c108475e1bf7ed3e878604dd138006012de94fc25a644ec6"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "migration-current-target-one-workload": {
+            "answer": "yes",
+            "evidence": "Both panels show the order workload as three service cards (website, services, database) at the same card level."
+          },
+          "migration-current-target-paired-zones": {
+            "answer": "yes",
+            "evidence": "Frames are titled Current and Target, and the column headings Web, Services, Data align the same zones in both."
+          },
+          "migration-current-target-part-identity": {
+            "answer": "yes",
+            "evidence": "ID 1 Order website appears in both (Nginx then App Service) and ID 3 Order database appears in both."
+          },
+          "migration-current-target-delta-meaning": {
+            "answer": "yes",
+            "evidence": "Every card has 'ID n: Replaced/Removed/Kept/Added', and the line below defines Kept, Replaced, Added and Removed."
+          },
+          "migration-current-target-added-and-removed": {
+            "answer": "yes",
+            "evidence": "Nightly export 'ID 2: Removed' appears only in Current and Order events 'ID 4: Added' only in Target, matching 'Removed: Current only' and 'Added: Target only'."
+          },
+          "migration-current-target-delta-readable": {
+            "answer": "yes",
+            "evidence": "Change state is spelled out in words on each card, with no reliance on fill colour."
+          },
+          "migration-current-target-notation-key": {
+            "answer": "yes",
+            "evidence": "The key defines ID and the four change words; frames are titled Current and Target in place and icons sit inside named cards."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Title 'Azure keeps the order database and removes the nightly export' is dark navy on white."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: the key is two lines of text definitions under a two-panel card diagram."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The two key lines ('ID: one part in both states', 'Kept: unchanged …') sit as plain text under the Target frame with no box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Key entries are words (Kept, Replaced, Added, Removed) matched by the identical words printed on each card."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The centred definitions 'Kept: unchanged', 'Replaced: new service', 'Added: Target only', 'Removed: Current only' are set in near-black regular type on the white page below the Target frame."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label sits beside its own icon inside its column: e.g. 'Nightly export / ID 2: Removed / Python'."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title says 'order database' and 'nightly export', matching card names Order database and Nightly export."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: two stacked panels of three service cards each."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only 'ID' appears as a short form, and the key defines it; other terms are product names."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Card names are bold black on white and technology names a darker grey on white."
           }
         }
       }

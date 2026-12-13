@@ -15,51 +15,51 @@
     "house": {
       "migration-current-target-one-workload": {
         "answer": "yes",
-        "evidence": "Both Current and Target rows show the shop workload with the same five columns of cards at the same card size."
+        "evidence": "Both rows show one shop workload with five matching parts each across Web, Services, Data, Reports and Operations, all as same-sized cards."
       },
       "migration-current-target-paired-zones": {
         "answer": "yes",
-        "evidence": "Current and Target frames are titled separately, and Web, Services, Data, Reports, Operations columns line up across both."
+        "evidence": "Dotted frames are titled 'Current' and 'Target' and share the five column headings, so Storefront, Orders, Reports and Monitoring align vertically."
       },
       "migration-current-target-part-identity": {
         "answer": "yes",
-        "evidence": "IDs 1, 3, 4 and 5 appear in both panels, e.g. Storefront ID 1 changes from NGINX to App Service."
+        "evidence": "Storefront is ID 1 in both rows (NGINX to App Service), Reports is ID 4 (JasperReports to Power BI) and Monitoring ID 5 (Prometheus to Azure Monitor), so each replaced part is matched by number."
       },
       "migration-current-target-delta-meaning": {
         "answer": "yes",
-        "evidence": "Every card ends in ID n: Kept, Replaced, Removed or Added."
+        "evidence": "Every card prints a status line: 'ID 1: Replaced', 'ID 2: Removed', 'ID 3: Kept', 'ID 4: Replaced', 'ID 5: Replaced' in Current and 'ID 6: Added' in Target."
       },
       "migration-current-target-added-and-removed": {
         "answer": "yes",
-        "evidence": "Export job ID 2: Removed appears only in Current; Events ID 6: Added only in Target."
+        "evidence": "Export job (ID 2: Removed) sits only in the Current frame and Events (ID 6: Added) only in the Target frame, matching the key 'Added: Target only, Removed: Current only'."
       },
       "migration-current-target-delta-readable": {
         "answer": "yes",
-        "evidence": "Changes are words in each card, with all cards the same grey, so nothing depends on colour."
+        "evidence": "Change marks are plain words inside each card on uniform light grey fill, so they read without any colour coding."
       },
       "migration-current-target-notation-key": {
         "answer": "yes",
-        "evidence": "Bottom legend defines ID, Kept, Replaced, Added and Removed; the dashed frames are titled Current and Target."
+        "evidence": "One key row defines 'ID: one part in both states', 'Kept: unchanged', 'Replaced: new service', 'Added: Target only' and 'Removed: Current only', covering all marks."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Labels sit inside the card they describe, stacked as type, product, name, ID."
+        "evidence": "Each card stacks a kicker (e.g. DATABASE POSTGRESQL), a bold name (Orders) and a status line together, so the labels clearly name their own part."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Headline's web, report and monitoring tiers match the Web, Reports, Operations columns."
+        "evidence": "Names stay identical across rows (Storefront, Orders, Reports, Monitoring) and the title's 'web, report and monitoring tiers' and 'orders database' match the card names."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars with category labels: the slide shows a Current row and a Target row of five grey cards (Storefront, Export job/Events, Orders, Reports, Monitoring) under column headings."
+        "evidence": "No horizontal bars: the slide has two dotted frames of grey cards under column headings."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Uses ID and product names only; no invented short forms."
+        "evidence": "'ID' is defined in the key; the other terms (NGINX, PROMETHEUS, JASPERREPORTS, POWER BI) are product names, not coined abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black ID lines such as ID 4: Replaced and bold part names sit on pale grey cards, and the legend row below is dark on white."
+        "evidence": "Card text is black or dark navy on light grey and column headings are bold black on white."
       }
     }
   },
@@ -240,6 +240,66 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Dark navy card text on light grey and white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:898b2dddfc6a5e1c7eae38afe4a3125aeed1f3540668dd2de8fd6122df079062",
+      "checklist": "sha256:9f70b9c27fd915dee8bbdfa7456995d31402dbc558ec6e12d86819badf16b2e2",
+      "images": {
+        "house": "sha256:4653af4dbf679dc7a5c9105b1c9465536dca83f08e19ca05c4c405b28a60b4fd"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "migration-current-target-one-workload": {
+            "answer": "yes",
+            "evidence": "Both Current and Target rows show the shop workload with the same five columns of cards at the same card size."
+          },
+          "migration-current-target-paired-zones": {
+            "answer": "yes",
+            "evidence": "Current and Target frames are titled separately, and Web, Services, Data, Reports, Operations columns line up across both."
+          },
+          "migration-current-target-part-identity": {
+            "answer": "yes",
+            "evidence": "IDs 1, 3, 4 and 5 appear in both panels, e.g. Storefront ID 1 changes from NGINX to App Service."
+          },
+          "migration-current-target-delta-meaning": {
+            "answer": "yes",
+            "evidence": "Every card ends in ID n: Kept, Replaced, Removed or Added."
+          },
+          "migration-current-target-added-and-removed": {
+            "answer": "yes",
+            "evidence": "Export job ID 2: Removed appears only in Current; Events ID 6: Added only in Target."
+          },
+          "migration-current-target-delta-readable": {
+            "answer": "yes",
+            "evidence": "Changes are words in each card, with all cards the same grey, so nothing depends on colour."
+          },
+          "migration-current-target-notation-key": {
+            "answer": "yes",
+            "evidence": "Bottom legend defines ID, Kept, Replaced, Added and Removed; the dashed frames are titled Current and Target."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Labels sit inside the card they describe, stacked as type, product, name, ID."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Headline's web, report and monitoring tiers match the Web, Reports, Operations columns."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels: the slide shows a Current row and a Target row of five grey cards (Storefront, Export job/Events, Orders, Reports, Monitoring) under column headings."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Uses ID and product names only; no invented short forms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black ID lines such as ID 4: Replaced and bold part names sit on pale grey cards, and the legend row below is dark on white."
           }
         }
       }

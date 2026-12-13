@@ -184,13 +184,9 @@ describe("hub-and-spoke-network poster limits", () => {
     ).toThrow(/up to 10 parts.*split it into two diagrams, one per group of spokes/)
   })
 
-  it("draws the route as thick lines and keys the plain link", () => {
+  it("keys only the plain link, which nothing labels in place", () => {
     const keys = textsNamed(laid("hub-and-spoke-network", props), /^Key words \d+$/)
-    expect(keys).toEqual([
-      expect.stringMatching(/^Dashed frame: /),
-      "Unlabelled line: VNet peering",
-      expect.stringMatching(/^Thick line: /),
-    ])
+    expect(keys).toEqual(["Unlabelled line: VNet peering"])
   })
 
   it("asks for a verb phrase on each step", () => {

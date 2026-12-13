@@ -1,6 +1,6 @@
 {
   "block": "migration-current-target",
-  "definition": "sha256:080a378766445b29a95dedfb63b869e29fa6dd7b83a8e39346ed53034744c017",
+  "definition": "sha256:75acdacdec17f1b5910b0f4c37dbf6c4a4c32d6ba2560fc711323b6f2ed618c1",
   "checklist": "sha256:ac630e055160379ff48867d51b107be2b3d207fd35a423dc06b4bc3fc1129bef",
   "judge": {
     "vendor": "anthropic",
@@ -14,71 +14,71 @@
     "house": {
       "migration-current-target-one-workload": {
         "answer": "yes",
-        "evidence": "Both panels show the order workload as Order website, a services part and Order database, each one card at the same level."
+        "evidence": "Both panels show the same order system at the same detail: three parts per panel in the Web, Services and Data columns (Order website, Nightly export or Order events, Order database)."
       },
       "migration-current-target-paired-zones": {
         "answer": "yes",
-        "evidence": "Separate boxes titled Current and Target, with Web, Services and Data column headings lining up above both."
+        "evidence": "Separate boxes are titled 'Current' and 'Target', and both use the same Web, Services and Data columns, so Order website and Order database sit directly above and below each other."
       },
       "migration-current-target-part-identity": {
         "answer": "yes",
-        "evidence": "ID 1 Order website appears in both (Nginx to App Service), ID 3 Order database in both; ID 2 and ID 4 each appear once."
+        "evidence": "'ID 1' marks Order website in both panels (Nginx to App Service) and 'ID 3' marks Order database in both, so the replaced service is matched by number."
       },
       "migration-current-target-delta-meaning": {
         "answer": "yes",
-        "evidence": "Every card carries a line such as ID 1: Replaced, ID 2: Removed, ID 3: Kept, ID 4: Added."
+        "evidence": "Each part carries its status in text: 'ID 1: Replaced', 'ID 2: Removed', 'ID 3: Kept' in Current, and 'ID 1: Replaced', 'ID 4: Added', 'ID 3: Kept' in Target."
       },
       "migration-current-target-added-and-removed": {
         "answer": "yes",
-        "evidence": "Nightly export is ID 2: Removed only in Current; Order events is ID 4: Added only in Target."
+        "evidence": "Nightly export (ID 2: Removed) appears only in the Current panel and Order events (ID 4: Added) only in the Target panel, and the key says 'Added: Target only, Removed: Current only'."
       },
       "migration-current-target-delta-readable": {
         "answer": "yes",
-        "evidence": "Change state is spelled as a word on each card, so it reads in greyscale without fill colours."
+        "evidence": "The change marks are words ('Kept', 'Replaced', 'Added', 'Removed') in dark text with no fill colour, so they read in greyscale."
       },
       "migration-current-target-notation-key": {
         "answer": "yes",
-        "evidence": "The key lines under the panels explain ID, Kept, Replaced, Added and Removed, none of which is explained in place."
+        "evidence": "The two key lines under the panels define 'ID: one part in both states' and 'Kept: unchanged, Replaced: new service, Added: Target only, Removed: Current only', covering every mark used and nothing else."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold navy title on white; grey column headings Web, Services, Data are mid-dark grey on white."
+        "evidence": "The bold near-black title 'Azure keeps the order database and removes the nightly export' is on white."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack with a separate key: the slide has two panels of cards and a text key line, no stacked segments."
+        "evidence": "No stack: the slide has two panels of three parts each, and the key is a text line of definitions."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The key is plain text lines centred below the Target panel with no enclosing box."
+        "evidence": "The key is two lines of plain centred text beneath the panels with no border or box."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Key words Kept, Replaced, Added, Removed match the same words printed on each card, so matching is by text not colour."
+        "evidence": "The key words Kept, Replaced, Added and Removed are the same words printed in each part's 'ID n: status' line, so matching is by text rather than colour."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "The two key lines (ID: one part in both states; Kept, Replaced, Added, Removed definitions) are near-black text on the white slide background."
+        "evidence": "The key text is near-black on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each part has a bold name (Order website, Nightly export, Order database) with technology beneath."
+        "evidence": "Each label is attached to its part as a three-line text stack (name, 'ID n: status', technology) beside the icon, so the thing named is unambiguous."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Title says order database and nightly export, matching the card names exactly."
+        "evidence": "Order website and Order database keep the same name in Current and Target, and the title's 'order database' and 'nightly export' match the part names."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars with category labels: two framed rows of three cards."
+        "evidence": "No horizontal bars: the slide shows two boxed panels with three part cards each."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only ID is abbreviated, and the key defines it as one part in both states."
+        "evidence": "The only short form is 'ID', defined in the key as 'one part in both states'; the technology names Nginx, Python, PostgreSQL, App Service and Service Bus are product names."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy card text with grey technology lines on white."
+        "evidence": "Names and status are near-black on white; the grey technology line (Nginx, Python) is mid-dark grey, around 5:1."
       }
     }
   },
@@ -335,6 +335,86 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Black card text and grey technology captions on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:080a378766445b29a95dedfb63b869e29fa6dd7b83a8e39346ed53034744c017",
+      "checklist": "sha256:ac630e055160379ff48867d51b107be2b3d207fd35a423dc06b4bc3fc1129bef",
+      "images": {
+        "house": "sha256:2ee80e8b4e3637b7c108475e1bf7ed3e878604dd138006012de94fc25a644ec6"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "migration-current-target-one-workload": {
+            "answer": "yes",
+            "evidence": "Both panels show the order workload as Order website, a services part and Order database, each one card at the same level."
+          },
+          "migration-current-target-paired-zones": {
+            "answer": "yes",
+            "evidence": "Separate boxes titled Current and Target, with Web, Services and Data column headings lining up above both."
+          },
+          "migration-current-target-part-identity": {
+            "answer": "yes",
+            "evidence": "ID 1 Order website appears in both (Nginx to App Service), ID 3 Order database in both; ID 2 and ID 4 each appear once."
+          },
+          "migration-current-target-delta-meaning": {
+            "answer": "yes",
+            "evidence": "Every card carries a line such as ID 1: Replaced, ID 2: Removed, ID 3: Kept, ID 4: Added."
+          },
+          "migration-current-target-added-and-removed": {
+            "answer": "yes",
+            "evidence": "Nightly export is ID 2: Removed only in Current; Order events is ID 4: Added only in Target."
+          },
+          "migration-current-target-delta-readable": {
+            "answer": "yes",
+            "evidence": "Change state is spelled as a word on each card, so it reads in greyscale without fill colours."
+          },
+          "migration-current-target-notation-key": {
+            "answer": "yes",
+            "evidence": "The key lines under the panels explain ID, Kept, Replaced, Added and Removed, none of which is explained in place."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold navy title on white; grey column headings Web, Services, Data are mid-dark grey on white."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key: the slide has two panels of cards and a text key line, no stacked segments."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key is plain text lines centred below the Target panel with no enclosing box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Key words Kept, Replaced, Added, Removed match the same words printed on each card, so matching is by text not colour."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The two key lines (ID: one part in both states; Kept, Replaced, Added, Removed definitions) are near-black text on the white slide background."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each part has a bold name (Order website, Nightly export, Order database) with technology beneath."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title says order database and nightly export, matching the card names exactly."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels: two framed rows of three cards."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only ID is abbreviated, and the key defines it as one part in both states."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy card text with grey technology lines on white."
           }
         }
       }

@@ -15,47 +15,47 @@
     "house": {
       "hub-and-spoke-network-peer-networks": {
         "answer": "yes",
-        "evidence": "Six spoke VNets (Web, Ops, Dev, Shop, Data, Find) link to Hub 10.0.0.0/16 by lines the key defines as 'VNet peering'."
+        "evidence": "Six spokes (Web, Ops, Dev, Shop, Data, Find) connect to the hub, and the key states unlabelled lines are 'VNet peering'."
       },
       "hub-and-spoke-network-transit-policy": {
         "answer": "yes",
-        "evidence": "Subheading 'Route table of Web 10.1.0.0/16: 10.2.0.0/16 via Azure Firewall'."
+        "evidence": "Bold subtitle states 'Route table of Web 10.1.0.0/16: 10.2.0.0/16 via Azure Firewall'."
       },
       "hub-and-spoke-network-traced-path": {
         "answer": "yes",
-        "evidence": "Thick blue arrows go Web app → Azure Firewall ('Checks traffic') → Shop API, matching the title."
+        "evidence": "Thick blue arrows go from Web app (Shop front) into Azure Firewall 'Checks traffic' and out to Shop API."
       },
       "hub-and-spoke-network-data-versus-attachment": {
         "answer": "yes",
-        "evidence": "The key separates 'Thick line: the route' from 'Unlabelled line: VNet peering', and the route enters the FIREWALL card."
+        "evidence": "The route is thick blue; Ops, Dev, Data and Find peerings are thin grey elbow lines into the firewall card."
       },
       "hub-and-spoke-network-steps": {
         "answer": "n/a",
-        "evidence": "No numbered hops: the Web→Shop route is two unnumbered thick blue arrows."
+        "evidence": "No numbered hops: the two thick blue arrows are unnumbered and unlabelled."
       },
       "hub-and-spoke-network-key": {
-        "answer": "yes",
-        "evidence": "The bottom key defines only unlabelled notation (dashed frame = VNet, grey line = peering, thick blue = the route); 'Flow logs' is labelled in place."
+        "answer": "no",
+        "evidence": "The bottom key spends entries on the dashed VNet frames, already named with CIDRs, and on 'Thick line: the route', which the title already makes plain."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each dashed frame has its title at top-left, e.g. 'Find 10.6.0.0/16' over the Catalogue card."
+        "evidence": "Each dashed frame title (e.g. 'Find 10.6.0.0/16') sits above its card; 'Flow logs' labels the short arrow to Azure Monitor."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Title 'Web reaches Shop only through Azure Firewall' uses the same names as the Web, Shop and Azure Firewall labels."
+        "evidence": "Title and route-table subtitle use 'Web', 'Shop' and 'Azure Firewall', the same as the frame and card names."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: VNet frames in three columns with a line key."
+        "evidence": "No horizontal bars: dashed network frames in three columns with a key row beneath."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "VNet is defined in the key as 'virtual network (VNet)'; SQL is standard."
+        "evidence": "The key expands VNet as virtual network; SQL and API are standard."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black text on light grey cards and white background is high contrast."
+        "evidence": "Black card and key text on light grey and white backgrounds."
       }
     }
   },
@@ -168,6 +168,62 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Card text is dark on the light grey card fill and frame titles are bold black on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:2b0986ddb14c1f6b49a9297b84252791dd36edb3030cc1e3582a55e26b8f708b",
+      "checklist": "sha256:55035be065fcfc72fe9fefc99a60e886caf2ca78d3dbc3cd7603abace01ff79b",
+      "images": {
+        "house": "sha256:543fd5579d5206fd7327e3256e1a249f7df1201f5ba2d9bc4b5f42cc2e11a2e5"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "hub-and-spoke-network-peer-networks": {
+            "answer": "yes",
+            "evidence": "Six spoke VNets (Web, Ops, Dev, Shop, Data, Find) link to Hub 10.0.0.0/16 by lines the key defines as 'VNet peering'."
+          },
+          "hub-and-spoke-network-transit-policy": {
+            "answer": "yes",
+            "evidence": "Subheading 'Route table of Web 10.1.0.0/16: 10.2.0.0/16 via Azure Firewall'."
+          },
+          "hub-and-spoke-network-traced-path": {
+            "answer": "yes",
+            "evidence": "Thick blue arrows go Web app → Azure Firewall ('Checks traffic') → Shop API, matching the title."
+          },
+          "hub-and-spoke-network-data-versus-attachment": {
+            "answer": "yes",
+            "evidence": "The key separates 'Thick line: the route' from 'Unlabelled line: VNet peering', and the route enters the FIREWALL card."
+          },
+          "hub-and-spoke-network-steps": {
+            "answer": "n/a",
+            "evidence": "No numbered hops: the Web→Shop route is two unnumbered thick blue arrows."
+          },
+          "hub-and-spoke-network-key": {
+            "answer": "yes",
+            "evidence": "The bottom key defines only unlabelled notation (dashed frame = VNet, grey line = peering, thick blue = the route); 'Flow logs' is labelled in place."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each dashed frame has its title at top-left, e.g. 'Find 10.6.0.0/16' over the Catalogue card."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title 'Web reaches Shop only through Azure Firewall' uses the same names as the Web, Shop and Azure Firewall labels."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: VNet frames in three columns with a line key."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "VNet is defined in the key as 'virtual network (VNet)'; SQL is standard."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black text on light grey cards and white background is high contrast."
           }
         }
       }

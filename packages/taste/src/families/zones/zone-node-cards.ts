@@ -116,7 +116,7 @@ export function cardsFor(
           return serviceCard(kit, {
             key: keyFor(name),
             words: anatomyWords(part, shown),
-            state: offline.includes(name) ? "offline" : path.includes(name) || shaded.includes(name) ? "path" : "plain",
+            state: offline.includes(name) ? "failed" : path.includes(name) || shaded.includes(name) ? "path" : "plain",
             form: "beside",
             place: typeof place === "function" ? place(name, offset) : place,
             attach: "card",

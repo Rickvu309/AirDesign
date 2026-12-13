@@ -15,47 +15,47 @@
     "house": {
       "cell-architecture-assignment": {
         "answer": "yes",
-        "evidence": "The CELL ROUTER card names 'Key: customer name', and each HTTPS branch ends at a cell headed 'Names A–H', 'Names I–Q' or 'Names R–Z'."
+        "evidence": "CELL ROUTER Route 53 card states 'Key: customer name'; three HTTPS arrows reach frames titled 'Cell 1: Names A–H', 'Cell 2: Names I–Q', 'Cell 3: Names R–Z'."
       },
       "cell-architecture-replica": {
         "answer": "yes",
-        "evidence": "All three dotted cell frames repeat Orders API (Fargate) → Order workers (Lambda) → Orders table (Aurora)."
+        "evidence": "Each dotted cell frame repeats Orders API (Fargate) → Events → Order workers (Lambda) → SQL → its own Orders table (Aurora)."
       },
       "cell-architecture-shared-routing": {
         "answer": "yes",
-        "evidence": "The Route 53 cell router stands at far left outside the three cell frames; each frame holds its own Orders table."
+        "evidence": "The router card stands at far left outside the three dotted frames; the API, workers and table cards sit inside each frame."
       },
       "cell-architecture-failure": {
         "answer": "yes",
-        "evidence": "Cell 2's heading reads 'failed (database down, 33% of customers)' and its three cards are shaded lavender with blue outlines."
+        "evidence": "Only Cell 2's three cards get a pale blue fill with bright blue borders, and its frame title says 'failed (database down, 33% of customers)' with range I–Q."
       },
       "cell-architecture-unaffected": {
         "answer": "yes",
-        "evidence": "The top HTTPS branch leads from the router to Cell 1 'Names A–H', whose cards stay plain grey."
+        "evidence": "The top HTTPS arrow leads to 'Cell 1: Names A–H' with plain grey cards, and the bottom one to 'Cell 3: Names R–Z', both unshaded."
       },
       "cell-architecture-key": {
         "answer": "yes",
-        "evidence": "All lines are labelled HTTPS, Events or SQL; the lavender fill appears only in the cell whose heading says 'failed', so the shade reads from that text without a key."
+        "evidence": "Every arrow is labelled HTTPS, Events or SQL, each dotted frame carries its cell name, and the blue-shaded cards sit under Cell 2's 'failed' heading, so no key is needed."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Every card stacks type, bold name and role (e.g. 'AWS LAMBDA / Order workers / Fulfil orders') inside its own tile."
+        "evidence": "Each grey card stacks type (e.g. 'AWS LAMBDA'), bold name 'Order workers' and role 'Fulfil orders' inside the card it names."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title's 'database failure in cell 2 … a third of customers' matches the Cell 2 heading 'database down, 33% of customers'."
+        "evidence": "Title's 'database failure in cell 2' matches the frame heading 'database down', and 'customers' matches the router's 'customer name' key."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the slide is three cell frames of service cards joined by arrows."
+        "evidence": "No horizontal bars: the slide is three rows of service cards in dotted cell frames fed by HTTPS arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only standard terms appear (AWS, HTTPS, SQL, API); no shortened coinage is used to fit a card."
+        "evidence": "Only standard terms appear (HTTPS, SQL, AWS); service names like Fargate, Lambda and Aurora are written in full."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black text sits on very light grey card fills and on the pale lavender fill in Cell 2, both high contrast."
+        "evidence": "Black card text sits on light grey and pale blue fills; the frame titles are black bold on white."
       }
     }
   },
@@ -308,6 +308,62 @@
           "legend-contrast": {
             "answer": "yes",
             "evidence": "Key text 'Shaded: part of the failed cell' is black on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:38b9b32e13164187b95b2adab77a3316a2f09663fa1e08bd142e8ab1a3536cb7",
+      "checklist": "sha256:2429d29a260b669a110daaab814e263407d693b45cc65455cf67548607750416",
+      "images": {
+        "house": "sha256:7f35b138a6c2d61498c9f15db72abb2f2f9d7b5d01a3b3d6656d8c5aecd12f38"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "cell-architecture-assignment": {
+            "answer": "yes",
+            "evidence": "The CELL ROUTER card names 'Key: customer name', and each HTTPS branch ends at a cell headed 'Names A–H', 'Names I–Q' or 'Names R–Z'."
+          },
+          "cell-architecture-replica": {
+            "answer": "yes",
+            "evidence": "All three dotted cell frames repeat Orders API (Fargate) → Order workers (Lambda) → Orders table (Aurora)."
+          },
+          "cell-architecture-shared-routing": {
+            "answer": "yes",
+            "evidence": "The Route 53 cell router stands at far left outside the three cell frames; each frame holds its own Orders table."
+          },
+          "cell-architecture-failure": {
+            "answer": "yes",
+            "evidence": "Cell 2's heading reads 'failed (database down, 33% of customers)' and its three cards are shaded lavender with blue outlines."
+          },
+          "cell-architecture-unaffected": {
+            "answer": "yes",
+            "evidence": "The top HTTPS branch leads from the router to Cell 1 'Names A–H', whose cards stay plain grey."
+          },
+          "cell-architecture-key": {
+            "answer": "yes",
+            "evidence": "All lines are labelled HTTPS, Events or SQL; the lavender fill appears only in the cell whose heading says 'failed', so the shade reads from that text without a key."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Every card stacks type, bold name and role (e.g. 'AWS LAMBDA / Order workers / Fulfil orders') inside its own tile."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's 'database failure in cell 2 … a third of customers' matches the Cell 2 heading 'database down, 33% of customers'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the slide is three cell frames of service cards joined by arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only standard terms appear (AWS, HTTPS, SQL, API); no shortened coinage is used to fit a card."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black text sits on very light grey card fills and on the pale lavender fill in Cell 2, both high contrast."
           }
         }
       }

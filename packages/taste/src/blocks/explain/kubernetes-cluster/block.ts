@@ -2,7 +2,6 @@ import { BlockPropertyError, choice, counts, items, names, text } from "../../..
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import {
-  beside,
   bodyFrame,
   hostFrame,
   narrowed,
@@ -19,7 +18,6 @@ import {
   type Service,
   type Workload,
 } from "./kubernetes-parts.js"
-import type { LegendEntry } from "../../../parts/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { zoneLayout } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
@@ -77,13 +75,6 @@ function followedPath(drawn: Cluster, links: readonly ZoneLink[]): readonly stri
   const lead = links[0]
   const picked = lead && drawn.links.find(({ over, to }) => over === "selects" && to === lead.from)
   return lead && picked ? [picked.from, lead.from, lead.to] : []
-}
-
-function keyOf(kit: Kit) {
-  const entries: LegendEntry[] = [
-    { part: "arrow", props: { emphasis: "emphasised" }, words: "Thick line: the followed path" },
-  ]
-  return kit.part("legend", { name: "Key", entries, sampleSize: "diagram" }, { sizing: { w: "hug", h: "hug" } })
 }
 
 function formOf(input: Input) {
@@ -149,9 +140,7 @@ export const kubernetesCluster = defineBlock({
           name,
           [
             stacked(page, [
-              ...(path.length === 0
-                ? [controlPlaneRow(drawn.roles, page, roleWidth)]
-                : [beside(page, [controlPlaneRow(drawn.roles, page, roleWidth), keyOf(page)])]),
+              controlPlaneRow(drawn.roles, page, roleWidth),
               trimmed(
                 zoneLayout(
                   {
