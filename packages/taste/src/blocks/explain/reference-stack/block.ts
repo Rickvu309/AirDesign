@@ -109,13 +109,11 @@ function roomOf(kit: Kit, form: "slide" | "poster", { bands: list, rails }: Pick
   const names = list.map(({ name }) => name)
   const bigWord = widestWord(names, kit)
   const bigNames = bigWord <= own.name
-  const railInset = kit.number("{part.node.inset.compact}")
+  const railInset = kit.number("{space.100}")
   const mark =
-    kit.number("{part.node.icon}") +
-    kit.number("{part.node.icon.gap}") +
-    kit.number("{sizing.referenceStack.wordSlack}")
+    kit.number("{sizing.icon.small}") + kit.number("{space.100}") + kit.number("{sizing.referenceStack.wordSlack}")
   const railMark = iconsOn(kit) && rails.some(({ icon = "" }) => icon.trim() !== "") ? mark : 0
-  const chipInset = kit.number("{part.node.inset.compact}")
+  const chipInset = kit.number("{space.100}")
   const chipWords = list.flatMap(({ chips }) => chips.filter((chip) => iconOf(chip) !== "").map(nameOf))
   const chipMark = iconsOn(kit) && chipWords.length > 0 ? mark : 0
   return {

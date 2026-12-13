@@ -55,9 +55,6 @@ export function markOf(kit: Kit, role: Role, name: string, place: Place): Child 
     : mark
 }
 
-const listed = (names: readonly string[]) =>
-  names.length < 2 ? (names[0] ?? "") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)!}`
-
 export function keyOf(
   sites: readonly { readonly name: string; readonly type: Role; readonly technology: string }[],
   services: ReadonlyMap<string, string>,
@@ -66,56 +63,43 @@ export function keyOf(
 ): LayoutFrame {
   const gap = "{space.100}"
   const of = (role: Role) => sites.filter(({ type }) => type === role)
-  const where = (role: Role) => listed(of(role).map(({ name }) => name.trim()))
+  const many = (role: Role, one: string, more: string) => (of(role).length > 1 ? more : one)
   const tech = (role: Role) => {
     const named = [...new Set(of(role).map(({ technology }) => technology.trim()))]
-    return named.length === 1 && named[0] !== "" ? `${named[0]!} ` : ""
+    return named.length === 1 && named[0] !== "" ? `\n${named[0]!}` : ""
   }
   const words: Readonly<Record<Role, string>> = {
-    viewer: `Viewers in ${where("viewer")}`,
-    pop: `${tech("pop")}points of presence in ${where("pop")}`,
-    "regional-cache": `Regional cache in ${where("regional-cache")}`,
-    origin: `${tech("origin")}origin in ${where("origin")}`,
+    viewer: many("viewer", "Viewer", "Viewers"),
+    pop: `${many("pop", "Point of presence", "Points of presence")}${tech("pop")}`,
+    "regional-cache": many("regional-cache", "Regional cache", "Regional caches"),
+    origin: `${many("origin", "Origin", "Origins")}${tech("origin")}`,
   }
-  const row = (role: Role): LayoutFrame => ({
-    type: "frame",
-    name: `Key: ${role}`,
-    props: { sizing: { w: "fill", h: "hug" }, layout: { mode: "row", align: "center-left", gap, padding: flat } },
-    children: [
-      markOf(kit, role, `Key mark: ${role}`, { box: { ...box, w: side, h: side }, sizing: { w: "fixed", h: "fixed" } }),
-      kit.part(
-        "label",
-        {
-          name: `Key words: ${role}`,
-          text: words[role].replace(/^./u, (first) => first.toUpperCase()),
-          size: "caption",
-        },
-        { sizing: { w: "fill", h: "hug" } },
-      ),
-    ],
-  })
+  const sample = { box: { ...box, w: side, h: side }, sizing: { w: "fixed", h: "fixed" } } as const
+  const legend = (name: string, entries: readonly LegendEntry[], children: readonly Child[]) =>
+    kit.part(
+      "legend",
+      { name, entries, flow: "column", sampleSize: "diagram" },
+      { sizing: { w: "fill", h: "hug" }, children },
+    )
   const group = (heading: string, members: readonly Role[]): readonly Child[] => {
     const present = members.filter((role) => of(role).length > 0)
     return present.length === 0
       ? []
       : [
           kit.part("label", { name: `Key heading: ${heading}`, text: heading, size: "subheading" }, { sizing: hug }),
-          ...present.map(row),
+          legend(
+            `${heading} key`,
+            present.map((role) => ({
+              ...roleMarks[role],
+              words: words[role].replace(/^./u, (first) => first.toUpperCase()),
+              key: `Key: ${role}`,
+              label: `Key words: ${role}`,
+            })),
+            present.map((role) => markOf(kit, role, `Key mark: ${role}`, sample)),
+          ),
         ]
   }
-  const badges = [...services].map(([glyph, name]): LayoutFrame => ({
-    type: "frame",
-    name: `Key service: ${glyph}`,
-    props: { sizing: { w: "fill", h: "hug" }, layout: { mode: "row", align: "center-left", gap, padding: flat } },
-    children: [
-      serviceMark(`Sample service: ${glyph}`, glyph, side),
-      kit.part(
-        "label",
-        { name: `Service name: ${glyph}`, text: name, size: "caption" },
-        { sizing: { w: "fill", h: "hug" } },
-      ),
-    ],
-  }))
+  const badges = [...services]
   return {
     type: "frame",
     name: "Route key",
@@ -130,15 +114,16 @@ export function keyOf(
       ...(badges.length === 0
         ? []
         : [
-            {
-              type: "frame",
-              name: "Service key",
-              props: {
-                sizing: { w: "fill", h: "hug" },
-                layout: { mode: "column", align: "top-left", gap, padding: flat },
-              },
-              children: badges,
-            } satisfies LayoutFrame,
+            legend(
+              "Service key",
+              badges.map(([glyph, name]) => ({
+                part: "swatch",
+                words: name,
+                key: `Key service: ${glyph}`,
+                label: `Service name: ${glyph}`,
+              })),
+              badges.map(([glyph]) => serviceMark(`Sample service: ${glyph}`, glyph, side)),
+            ),
           ]),
     ],
   }
