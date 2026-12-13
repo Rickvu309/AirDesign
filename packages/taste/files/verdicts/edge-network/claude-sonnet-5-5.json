@@ -1,64 +1,64 @@
 {
   "block": "edge-network",
-  "definition": "sha256:77967eec0974ed1ed4df8e0b118e0d196cfedca1044eee3fb4fc7ad397a47a06",
-  "checklist": "sha256:2d49d190f53c81448db3817410764d9789b77e43fb5f8c9ebd0f62a5eaab96ff",
+  "definition": "sha256:2a0aacd58efaedda92c523e180a602dc25667d22c13f405dc76f9b424fe08af9",
+  "checklist": "sha256:d687059aa62ce8fbdc9a4373097037c8a6cfea6b50f3ef3428a4a8a4400a204a",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:29c525302fe5cb81547b590339893297483cfb1f06e6705e1787941310676bea"
+    "house": "sha256:b32e5f1368386e890d28188507eaf8d4e04cc03cd1267ae4f42a624fee4ea3e9"
   },
   "answers": {
     "house": {
       "edge-network-map-with-route": {
         "answer": "yes",
-        "evidence": "Light-grey Europe basemap carries arrows Lisbon to Madrid, Madrid to Frankfurt, Berlin to Frankfurt, Warsaw to Berlin and Frankfurt to Dublin, each between mapped city marks."
+        "evidence": "Grey Europe basemap carries drawn legs between mapped cities: Lisbon to Madrid, Madrid to Frankfurt (long blue line), Warsaw to Berlin, Berlin to Frankfurt, and Frankfurt to Dublin."
       },
       "edge-network-typed-endpoints": {
         "answer": "yes",
-        "evidence": "Grey pins mark viewers (Lisbon, Warsaw), open circles mark points of presence (Madrid, Berlin), a dark diamond marks the Dublin origin, and a dark square marks the Frankfurt regional cache."
+        "evidence": "Three roles are distinct: grey teardrop pins for viewers (Lisbon, Warsaw), hollow circles for points of presence (Madrid, Berlin), and dark filled shapes for the Frankfurt square cache and the Dublin diamond origin, each with a city label."
       },
       "edge-network-serving-path": {
         "answer": "yes",
-        "evidence": "Lisbon viewer arrow reaches the Madrid point of presence, then the route goes to the Frankfurt cache and on to the Dublin S3 origin, so the origin-facing leg is drawn."
+        "evidence": "Viewers in Lisbon and Warsaw each have an arrow to a nearby point of presence (Madrid, Berlin), and the miss path continues from those through Frankfurt to the Dublin S3 origin with a grey origin-facing arrow."
       },
       "edge-network-path-direction": {
         "answer": "yes",
-        "evidence": "Every leg has an arrowhead: blue heads point into the Frankfurt square from Madrid and Berlin, and grey heads point Lisbon to Madrid, Warsaw to Berlin and Frankfurt to Dublin."
+        "evidence": "Arrowheads show direction: Lisbon to Madrid, Warsaw to Berlin, bold blue arrowheads pointing into Frankfurt from Madrid and Berlin, and a grey arrowhead at Dublin from Frankfurt."
       },
       "edge-network-role-key": {
         "answer": "yes",
-        "evidence": "Legend under 'Viewer requests' shows the pin and open circle, and under 'Cache misses' shows the square, the diamond and a blue line labelled 'Legs into Frankfurt', matching the highlighted legs."
+        "evidence": "Key on the right has two headings: 'Viewer requests' (pin for viewers, circle for points of presence) and 'Cache misses' (square for the regional cache in Frankfurt, diamond for the S3 origin in Dublin), one entry per mark."
       },
       "edge-network-regional-cache": {
         "answer": "yes",
-        "evidence": "A regional cache square at Frankfurt is drawn, and the Madrid route goes through it to reach the Dublin origin, with Berlin also feeding into it."
+        "evidence": "A Frankfurt regional cache square is drawn, and both blue legs from Madrid and Berlin go into it, with the onward grey leg leaving it for the Dublin origin, so the route passes through it between the points of presence and the origin."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "City names (Dublin, Berlin, Warsaw, Frankfurt, Lisbon, Madrid) sit in white boxes right beside their markers, so each names its own pin, circle, square or diamond."
+        "evidence": "City labels (Dublin, Berlin, Warsaw, Frankfurt, Lisbon, Madrid) sit right next to their markers on white backing boxes and match the key entries, so each names its marker."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Map city labels match the legend wording, such as 'Regional cache in Frankfurt', 'Amazon S3 origin in Dublin' and 'points of presence in Madrid and Berlin', and the title uses the same names."
+        "evidence": "Map labels are plain city names that match the key text ('Regional cache in Frankfurt', 'Amazon S3 origin in Dublin', 'points of presence in Madrid and Berlin') and the title 'Madrid and Berlin share a Frankfurt cache'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the exhibit is a basemap with point markers, arrows and a legend."
+        "evidence": "No horizontal bars with category labels: the exhibit is a Europe basemap with pins, circles, a square, a diamond and arrows, plus a key list."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The subtitle introduces 'CloudFront HTTPS routes to Amazon S3 in Dublin (eu-west-1)' and the legend repeats 'Amazon S3 origin', so S3 and the region code are established, while map labels are full city names such as Frankfurt and Warsaw."
+        "evidence": "The subtitle introduces 'CloudFront', 'Amazon S3' and 'eu-west-1', and the key writes out 'Amazon CloudFront points of presence', 'Regional cache' and 'Amazon S3 origin' in full; map labels are full city names like Frankfurt and Warsaw."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Bold near-black city labels sit on white boxes, and the legend text is dark navy or slate on white, well above 4.5:1."
+        "evidence": "City labels are bold near-black navy on white label boxes, and key text is dark navy on white, giving very high contrast well above 4.5:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold near-black title and the mid-grey subtitle are on a plain white background, and the subtitle grey is dark enough for about 5:1 or better."
+        "evidence": "Bold dark navy title 'Madrid and Berlin share a Frankfurt cache' on white, and a mid-dark grey subtitle on white that still comfortably exceeds 4.5:1."
       }
     }
   },
@@ -195,6 +195,66 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "Bold dark navy title 'Madrid and Berlin share a Frankfurt cache' with a mid-grey subtitle, both on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:77967eec0974ed1ed4df8e0b118e0d196cfedca1044eee3fb4fc7ad397a47a06",
+      "checklist": "sha256:2d49d190f53c81448db3817410764d9789b77e43fb5f8c9ebd0f62a5eaab96ff",
+      "images": {
+        "house": "sha256:29c525302fe5cb81547b590339893297483cfb1f06e6705e1787941310676bea"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "edge-network-map-with-route": {
+            "answer": "yes",
+            "evidence": "Light-grey Europe basemap carries arrows Lisbon to Madrid, Madrid to Frankfurt, Berlin to Frankfurt, Warsaw to Berlin and Frankfurt to Dublin, each between mapped city marks."
+          },
+          "edge-network-typed-endpoints": {
+            "answer": "yes",
+            "evidence": "Grey pins mark viewers (Lisbon, Warsaw), open circles mark points of presence (Madrid, Berlin), a dark diamond marks the Dublin origin, and a dark square marks the Frankfurt regional cache."
+          },
+          "edge-network-serving-path": {
+            "answer": "yes",
+            "evidence": "Lisbon viewer arrow reaches the Madrid point of presence, then the route goes to the Frankfurt cache and on to the Dublin S3 origin, so the origin-facing leg is drawn."
+          },
+          "edge-network-path-direction": {
+            "answer": "yes",
+            "evidence": "Every leg has an arrowhead: blue heads point into the Frankfurt square from Madrid and Berlin, and grey heads point Lisbon to Madrid, Warsaw to Berlin and Frankfurt to Dublin."
+          },
+          "edge-network-role-key": {
+            "answer": "yes",
+            "evidence": "Legend under 'Viewer requests' shows the pin and open circle, and under 'Cache misses' shows the square, the diamond and a blue line labelled 'Legs into Frankfurt', matching the highlighted legs."
+          },
+          "edge-network-regional-cache": {
+            "answer": "yes",
+            "evidence": "A regional cache square at Frankfurt is drawn, and the Madrid route goes through it to reach the Dublin origin, with Berlin also feeding into it."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "City names (Dublin, Berlin, Warsaw, Frankfurt, Lisbon, Madrid) sit in white boxes right beside their markers, so each names its own pin, circle, square or diamond."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Map city labels match the legend wording, such as 'Regional cache in Frankfurt', 'Amazon S3 origin in Dublin' and 'points of presence in Madrid and Berlin', and the title uses the same names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the exhibit is a basemap with point markers, arrows and a legend."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The subtitle introduces 'CloudFront HTTPS routes to Amazon S3 in Dublin (eu-west-1)' and the legend repeats 'Amazon S3 origin', so S3 and the region code are established, while map labels are full city names such as Frankfurt and Warsaw."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black city labels sit on white boxes, and the legend text is dark navy or slate on white, well above 4.5:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold near-black title and the mid-grey subtitle are on a plain white background, and the subtitle grey is dark enough for about 5:1 or better."
           }
         }
       }
