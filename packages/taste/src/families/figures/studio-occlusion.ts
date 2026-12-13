@@ -1,3 +1,4 @@
+import { type Lens, pointAt } from "./studio-lens.js"
 import { counts } from "../../tree/index.js"
 import { type Camera, type Point, depthOf, project, viewOf } from "./camera.js"
 import { cross, unit as normalize } from "./mesh-math.js"
@@ -159,7 +160,7 @@ function smooth(
 }
 
 export function occlusion(
-  scene: { faces: Faces; camera: Camera; cut?: Cut },
+  scene: { faces: Faces; camera: Camera; cut?: Cut; lens?: Lens },
   pass: Pass,
   given: Occlusion,
   clear?: Float32Array,
@@ -176,10 +177,10 @@ export function occlusion(
   const field = new Float32Array(cols * rows * 2)
   const owner = new Uint32Array(cols * rows)
   const level = new Float32Array(cols * rows)
+  const through = scene.lens && scene.lens.distance !== Infinity ? scene.lens : undefined
   const at = (x: number, y: number, i: number, out: Float32Array, slot: number) =>
     sample(
-      x0 + (x + pixelCenter) / scale,
-      y0 + (y + pixelCenter) / scale,
+      ...pointAt(through, x0 + (x + pixelCenter) / scale, y0 + (y + pixelCenter) / scale, depth[i]!),
       depth[i]!,
       normals[i * pixel.rgb]!,
       normals[i * pixel.rgb + 1]!,

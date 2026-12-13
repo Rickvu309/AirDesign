@@ -19,6 +19,11 @@ describe("turning a figure by hand", () => {
     expect(dragged(start, 37, -12).apart).toBe(0.5)
   })
 
+  it("keeps the lens, framing and focus when it turns", () => {
+    const camera = { azimuth: 10, elevation: 20, lens: 50, target: "Dial", zoom: 0.5, aperture: 2.8, focus: "Dial" }
+    expect(poseProps(dragged(start, 10, 0), { camera }).camera).toEqual({ ...camera, azimuth: -45, elevation: 28 })
+  })
+
   it("steps with arrow keys: left and right turn, up and down tilt, inside the stops", () => {
     expect(stepped(start, "ArrowLeft").azimuth).toBe(-40 + turnStops.step)
     expect(stepped(start, "ArrowRight").azimuth).toBe(-40 - turnStops.step)
