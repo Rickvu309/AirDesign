@@ -39,7 +39,8 @@ export const entityRelationship = defineBlock({
   minimum: { w: "{sizing.entityRelationship.minimum.w}", h: "{sizing.entityRelationship.minimum.h}" },
   variants: [],
   savedDefaults: { path: [], note: "PK primary key, FK foreign key, UK unique key" },
-  fill: (_, kit) => graphFills(kit, ["{sizing.entityRelationship.rankGap}"], growth),
+  fill: (_, kit) =>
+    graphFills(kit, ["{sizing.entityRelationship.rankGap}", "{sizing.entityRelationship.fieldPitch}"], growth),
   props: {
     heading: filled("Customers place orders made up of order lines"),
     entities: items(
