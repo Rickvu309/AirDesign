@@ -1,7 +1,7 @@
 {
   "block": "architecture",
   "variant": "zoned",
-  "definition": "sha256:82af9d21d97b70de7002beb45d68296c1e1a1702a393e2bfa9d071658296e7c5",
+  "definition": "sha256:5223605c170c27a098123a94ac6fe7934a5184a3b00505af26b035e21b20fc4e",
   "checklist": "sha256:76c47d7c6cd79b0beff69a9b91e52bfd05107ec95790c901948b8979f8479f63",
   "judge": {
     "vendor": "anthropic",
@@ -9,65 +9,65 @@
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:62f6b44076228e557a0094bbd679afe8032b1dd89b1f405a760fa31245aca142"
+    "house": "sha256:27c5ddc99300222bf572821820a39a6cf6133604a595b9e5428f02475c3f8975"
   },
   "answers": {
     "house": {
       "architecture-key": {
         "answer": "yes",
-        "evidence": "Key below the diagram shows a blue arrow 'Action [protocol]', a blue-bordered box 'Part on the path' and a dashed box 'Network zone', which covers the one line style, node style and dashed borders used."
+        "evidence": "Key lists a blue arrow as Action [protocol], an outlined box as Part on the path and a dashed box as Network zone, covering the one line style and the two border styles used; the zone names are not repeated in it."
       },
       "architecture-one-way-lines": {
         "answer": "yes",
-        "evidence": "A single line runs from Front end to Orders API with one arrowhead at the Orders API end; no return line is drawn."
+        "evidence": "Two lines, Web shop to Gateway and Gateway to Orders API, each with one blue arrowhead at the dependent end and no two-way exchange."
       },
       "architecture-line-labels": {
         "answer": "yes",
-        "evidence": "The only line is labelled 'Gets ID [TLS]', a specific intent reading left to right in the arrow direction."
+        "evidence": "Gets status and Forwards ID each state a specific intent and read in the arrow direction, from the caller to the callee."
       },
       "architecture-protocol": {
         "answer": "yes",
-        "evidence": "The line between Front end and Orders API carries '[TLS]' as its protocol."
+        "evidence": "Both lines between separately running parts name [HTTPS] under the label."
       },
       "architecture-one-level": {
         "answer": "yes",
-        "evidence": "Two containers (Front end in React, Orders API in Go) inside two subnets in one network; no components or code inside the nodes."
+        "evidence": "Three containers (Web shop, Gateway, Orders API) plus the network zones they run in; no internals of the Gateway or Orders API are drawn."
       },
       "architecture-group-named": {
         "answer": "yes",
-        "evidence": "All three boundaries carry names with icons: Order network, Public subnet and Private subnet."
+        "evidence": "Zones are named: Order network, Public subnet and Private subnet; the Internet group is named by a plain label over Web shop."
       },
       "architecture-consistent-lines": {
         "answer": "yes",
-        "evidence": "Only one relationship line exists, bold blue with one arrowhead; the three dashed zone borders share the same weight and dash."
+        "evidence": "Both relationship lines are the same weight, solid blue with an identical filled arrowhead; both part borders are identical blue outlines, and zone borders are all dashed grey."
       },
       "architecture-group-enclosure": {
         "answer": "yes",
-        "evidence": "Front end sits inside the dashed Public subnet and Orders API inside the dashed Private subnet, both nested inside the dashed Order network box."
+        "evidence": "Gateway sits inside the dashed Public subnet and Orders API inside the dashed Private subnet, both inside the dashed Order network; Internet has only Web shop and carries a label without a boundary, which is the one weak spot."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Both nodes carry bold names: Front end and Orders API."
+        "evidence": "Web shop, Gateway and Orders API each show a bold name with a role line and technology line such as Load balancer, ALB."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on pale blue fill in both nodes; zone titles are dark grey on white."
+        "evidence": "Bold names and role lines are near-black on pale grey boxes, the technology lines are mid-grey on the same fill, and the zone names are dark grey on white, all comfortably above 4.5:1."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack: the diagram has two nodes joined by one arrow inside nested dashed zones, and the key has only an arrow, a box and a zone."
+        "evidence": "No stack: the slide shows three boxes in a row with nested dashed network zones, and the key explains arrow, box and zone styles only."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The key is a free row under the Order network boundary with no enclosing frame."
+        "evidence": "The key is a single row of small swatches and text below the zones, with no enclosing frame or fill."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Entries differ by form: an arrow with head, a solid-bordered filled box and a dashed empty box, matching the line, the two nodes and the dashed zones directly."
+        "evidence": "The three entries differ by shape: an arrow, a solid outlined box and a dashed outlined box, the dashed swatch matching the dashed zone borders, with a word beside each."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Key labels are dark navy on white and the blue arrow and dashed swatches are clearly visible."
+        "evidence": "Key text is dark navy on the white slide, far above 4.5:1."
       }
     }
   },
@@ -296,6 +296,74 @@
           "legend-contrast": {
             "answer": "yes",
             "evidence": "Key text is dark slate on a white background, well above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:82af9d21d97b70de7002beb45d68296c1e1a1702a393e2bfa9d071658296e7c5",
+      "checklist": "sha256:76c47d7c6cd79b0beff69a9b91e52bfd05107ec95790c901948b8979f8479f63",
+      "images": {
+        "house": "sha256:62f6b44076228e557a0094bbd679afe8032b1dd89b1f405a760fa31245aca142"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "architecture-key": {
+            "answer": "yes",
+            "evidence": "Key below the diagram shows a blue arrow 'Action [protocol]', a blue-bordered box 'Part on the path' and a dashed box 'Network zone', which covers the one line style, node style and dashed borders used."
+          },
+          "architecture-one-way-lines": {
+            "answer": "yes",
+            "evidence": "A single line runs from Front end to Orders API with one arrowhead at the Orders API end; no return line is drawn."
+          },
+          "architecture-line-labels": {
+            "answer": "yes",
+            "evidence": "The only line is labelled 'Gets ID [TLS]', a specific intent reading left to right in the arrow direction."
+          },
+          "architecture-protocol": {
+            "answer": "yes",
+            "evidence": "The line between Front end and Orders API carries '[TLS]' as its protocol."
+          },
+          "architecture-one-level": {
+            "answer": "yes",
+            "evidence": "Two containers (Front end in React, Orders API in Go) inside two subnets in one network; no components or code inside the nodes."
+          },
+          "architecture-group-named": {
+            "answer": "yes",
+            "evidence": "All three boundaries carry names with icons: Order network, Public subnet and Private subnet."
+          },
+          "architecture-consistent-lines": {
+            "answer": "yes",
+            "evidence": "Only one relationship line exists, bold blue with one arrowhead; the three dashed zone borders share the same weight and dash."
+          },
+          "architecture-group-enclosure": {
+            "answer": "yes",
+            "evidence": "Front end sits inside the dashed Public subnet and Orders API inside the dashed Private subnet, both nested inside the dashed Order network box."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Both nodes carry bold names: Front end and Orders API."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on pale blue fill in both nodes; zone titles are dark grey on white."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: the diagram has two nodes joined by one arrow inside nested dashed zones, and the key has only an arrow, a box and a zone."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key is a free row under the Order network boundary with no enclosing frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Entries differ by form: an arrow with head, a solid-bordered filled box and a dashed empty box, matching the line, the two nodes and the dashed zones directly."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key labels are dark navy on white and the blue arrow and dashed swatches are clearly visible."
           }
         }
       }
