@@ -111,6 +111,7 @@ flowchart TD
   p_packages_taste_src_families_pictures["packages/taste/src/families/pictures"]
   p_packages_taste_src_families_pipelines["packages/taste/src/families/pipelines"]
   p_packages_taste_src_families_plots["packages/taste/src/families/plots"]
+  p_packages_taste_src_families_props["packages/taste/src/families/props"]
   p_packages_taste_src_families_rows["packages/taste/src/families/rows"]
   p_packages_taste_src_families_services["packages/taste/src/families/services"]
   p_packages_taste_src_families_shapes["packages/taste/src/families/shapes"]
@@ -412,6 +413,7 @@ flowchart TD
   p_packages_taste --> p_packages_taste_src_families_manga
   p_packages_taste --> p_packages_taste_src_families_hair
   p_packages_taste --> p_packages_taste_src_families_city
+  p_packages_taste --> p_packages_taste_src_families_props
   p_packages_taste --> p_packages_taste_src_families_shapes
   p_packages_taste --> p_packages_taste_src_families_cloth
   p_packages_taste --> p_packages_taste_src_families_lettering
@@ -471,6 +473,7 @@ flowchart TD
   p_packages_taste_src_families_plots --> p_packages_taste_src_families_charts
   p_packages_taste_src_families_plots --> p_packages_taste_src_parts
   p_packages_taste_src_families_plots --> p_packages_taste_src_tree
+  p_packages_taste_src_families_props --> p_packages_taste_src_families_shapes
   p_packages_taste_src_families_rows --> p_packages_taste_src_families_flows
   p_packages_taste_src_families_rows --> p_packages_taste_src_families_labels
   p_packages_taste_src_families_rows --> p_packages_taste_src_families_pipelines
@@ -566,7 +569,7 @@ flowchart TD
 | `packages/oauth` | core | src/index.ts | none | none | every pack |
 | `packages/pdf` | model | src/index.ts | packages/doom | none | every pack |
 | `packages/render` | model | runtime: packages/render/src/index.ts, packages/render/src/icon-nodes.ts | packages/doom | none | every pack |
-| `packages/taste` | model | runtime: packages/taste/src/index.ts; browser: packages/taste/src/browser.ts; testing: packages/taste/src/testing/index.ts | packages/doom, packages/fonts, packages/taste/files, packages/taste/src/variables, packages/taste/src/tree, packages/taste/src/parts, packages/taste/src/families/kit, packages/taste/src/families/rows, packages/taste/src/families/models, packages/taste/src/families/charts, packages/taste/src/families/labels, packages/taste/src/families/pictures, packages/taste/src/families/tables, packages/taste/src/families/plots, packages/taste/src/families/maps, packages/taste/src/families/nature, packages/taste/src/families/time, packages/taste/src/families/graphs, packages/taste/src/families/zones, packages/taste/src/families/pipelines, packages/taste/src/families/services, packages/taste/src/families/flows, packages/taste/src/families/figures, packages/taste/src/families/ink, packages/taste/src/families/effects, packages/taste/src/families/face, packages/taste/src/families/elements, packages/taste/src/families/sound, packages/taste/src/families/manga, packages/taste/src/families/hair, packages/taste/src/families/city, packages/taste/src/families/shapes, packages/taste/src/families/cloth, packages/taste/src/families/lettering, packages/taste/src/families/backdrops | none | every pack |
+| `packages/taste` | model | runtime: packages/taste/src/index.ts; browser: packages/taste/src/browser.ts; testing: packages/taste/src/testing/index.ts | packages/doom, packages/fonts, packages/taste/files, packages/taste/src/variables, packages/taste/src/tree, packages/taste/src/parts, packages/taste/src/families/kit, packages/taste/src/families/rows, packages/taste/src/families/models, packages/taste/src/families/charts, packages/taste/src/families/labels, packages/taste/src/families/pictures, packages/taste/src/families/tables, packages/taste/src/families/plots, packages/taste/src/families/maps, packages/taste/src/families/nature, packages/taste/src/families/time, packages/taste/src/families/graphs, packages/taste/src/families/zones, packages/taste/src/families/pipelines, packages/taste/src/families/services, packages/taste/src/families/flows, packages/taste/src/families/figures, packages/taste/src/families/ink, packages/taste/src/families/effects, packages/taste/src/families/face, packages/taste/src/families/elements, packages/taste/src/families/sound, packages/taste/src/families/manga, packages/taste/src/families/hair, packages/taste/src/families/city, packages/taste/src/families/props, packages/taste/src/families/shapes, packages/taste/src/families/cloth, packages/taste/src/families/lettering, packages/taste/src/families/backdrops | none | every pack |
 | `packages/taste/files` | none | none | none | none | every pack |
 | `packages/taste/src/families/backdrops` | none | index.ts | packages/doom, packages/taste/src/tree | none | ; folder private |
 | `packages/taste/src/families/charts` | none | index.ts | packages/taste/src/parts, packages/taste/src/tree | none | packages/taste/src/families/labels, packages/taste/src/families/pictures, packages/taste/src/families/tables, packages/taste/src/families/plots, packages/taste/src/families/maps, packages/taste/src/families/time, packages/taste/src/families/graphs, packages/taste/src/families/zones, packages/taste/src/families/pipelines, packages/taste/src/families/services, packages/taste/src/families/flows, packages/taste/src/families/rows; folder private |
@@ -592,6 +595,7 @@ flowchart TD
 | `packages/taste/src/families/pictures` | none | index.ts | none | none | packages/taste/src/families/tables, packages/taste/src/families/plots, packages/taste/src/families/maps, packages/taste/src/families/time, packages/taste/src/families/graphs, packages/taste/src/families/zones, packages/taste/src/families/pipelines, packages/taste/src/families/services, packages/taste/src/families/flows, packages/taste/src/families/rows; folder private |
 | `packages/taste/src/families/pipelines` | none | index.ts | packages/taste/src/families/labels, packages/taste/src/families/zones, packages/taste/src/parts, packages/taste/src/tree, packages/taste/src/variables | none | packages/taste/src/families/services, packages/taste/src/families/flows, packages/taste/src/families/rows; folder private |
 | `packages/taste/src/families/plots` | none | index.ts | packages/taste/src/families/charts, packages/taste/src/parts, packages/taste/src/tree | none | packages/taste/src/families/maps, packages/taste/src/families/time, packages/taste/src/families/graphs, packages/taste/src/families/zones, packages/taste/src/families/pipelines, packages/taste/src/families/services, packages/taste/src/families/flows, packages/taste/src/families/rows; folder private |
+| `packages/taste/src/families/props` | none | index.ts | packages/taste/src/families/shapes | none | ; folder private |
 | `packages/taste/src/families/rows` | none | runtime: packages/taste/src/families/rows/index.ts | packages/taste/src/families/flows, packages/taste/src/families/labels, packages/taste/src/families/pipelines, packages/taste/src/families/zones, packages/taste/src/parts, packages/taste/src/tree | none | ; folder private |
 | `packages/taste/src/families/services` | none | index.ts | packages/taste/src/families/zones, packages/taste/src/parts, packages/taste/src/tree | none | packages/taste/src/families/flows, packages/taste/src/families/rows; folder private |
 | `packages/taste/src/families/shapes` | none | index.ts | packages/doom, packages/taste/src/tree | none | every pack; folder private |

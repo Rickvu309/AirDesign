@@ -43,13 +43,14 @@ export function boundsOf(strokes) {
   }
 }
 
-function cellsOf({ category, only, variants, from }) {
+export function cellsOf({ category, only, variants, from }) {
   const listed = shapes("", category, Infinity, from).filter((each) => !only || only.includes(each.kind))
   return listed.map((found) =>
     (variants ? variantsOf(found) : [{ label: found.kind, values: {} }]).map(({ label, values }) => {
       const drawn = shape({ kind: found.kind, at: [0, 0], size: 100, ...values }, from)
       if ("note" in drawn) throw new Error(`${found.kind} ${label}: ${drawn.note}`)
-      return { label, strokes: drawn.strokes }
+      const strokes = drawn.strokes.map((s) => (s.width === undefined ? s : { ...s, width: s.width * drawn.scale }))
+      return { label, strokes }
     }),
   )
 }

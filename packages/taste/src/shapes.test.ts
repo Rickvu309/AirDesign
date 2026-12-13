@@ -96,4 +96,11 @@ describe("the shape registry", () => {
     expect(shapes("", "marks", 3)).toHaveLength(3)
     expect(shapes("no such thing")).toEqual([])
   })
+
+  it("finds the props a character holds by plain words", () => {
+    expect(shapes("", "props", 99).length).toBeGreaterThanOrEqual(25)
+    expect(shapes("sword").map(({ kind }) => kind)).toEqual(expect.arrayContaining(["katana", "western-sword"]))
+    expect(shapes("umbrella")[0]?.category).toBe("props")
+    expect(shapes("banh chung")[0]?.kind).toBe("banh-chung")
+  })
 })
