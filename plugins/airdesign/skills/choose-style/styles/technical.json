@@ -134,7 +134,11 @@
     "color.series.muted": "text+70",
     "stroke.icon": "{stroke.thin}",
     "part.header.minor": "{size.24}",
-    "part.label.minor": "{size.24}"
+    "part.label.minor": "{size.24}",
+    "part.node.tile.ordinary.fill": "background2",
+    "part.node.tile.ordinary.strokeOpacity": 0,
+    "part.node.tile.offline.fill": "background2",
+    "part.node.tile.offline.strokeOpacity": 0
   },
   "variants": {
     "dense": {

@@ -129,7 +129,12 @@
     "color.series.9": "#8a1538",
     "color.series.10": "#5c7a1f",
     "radius.card": "{radius.small}",
-    "font.mono": "Source Code Pro"
+    "font.mono": "Source Code Pro",
+    "part.node.tile.ordinary.fill": "background2",
+    "part.node.tile.ordinary.strokeOpacity": 0,
+    "part.node.tile.offline.fill": "background2",
+    "part.node.tile.offline.strokeOpacity": 0,
+    "part.connector.radius": "{radius.medium}"
   },
   "variants": {
     "dense": {

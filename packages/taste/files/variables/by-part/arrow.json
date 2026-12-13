@@ -5,5 +5,9 @@
   "part.arrow.weight.emphasised": "{stroke.heavy}",
   "part.arrow.weight.muted": "{stroke.thin}",
   "part.arrow.axis-head.size": "{part.axis.arrow}",
-  "part.arrow.axis-corner.stem": "{part.axis.weight}"
+  "part.arrow.axis-corner.stem": "{part.axis.weight}",
+  "part.arrow.route.weight": "{stroke.regular}",
+  "part.arrow.route.lit": 5,
+  "part.arrow.route.failed": 0.72,
+  "part.arrow.route.radius": "{part.connector.radius}"
 }

@@ -135,7 +135,9 @@
     "font.mono": "Source Code Pro",
     "part.tick-box.size": "{space.300}",
     "part.tick-box.glyph": "{space.200}",
-    "part.big-number.medium": "{size.64}"
+    "part.big-number.medium": "{size.64}",
+    "part.node.tile.bare": 1,
+    "sizing.architecture.icons": 0
   },
   "variants": {
     "dense": {

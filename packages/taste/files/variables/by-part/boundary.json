@@ -9,5 +9,20 @@
   "part.boundary.zone.icon": "{sizing.icon.zone}",
   "part.boundary.zone.iconGap": "{space.150}",
   "part.boundary.zone.iconWeight": "{stroke.icon}",
-  "part.boundary.zone.inset": "{space.200}"
+  "part.boundary.zone.inset": "{space.200}",
+  "part.boundary.tab.height": 52,
+  "part.boundary.tab.inset": 24,
+  "part.boundary.tab.status": 30,
+  "part.boundary.tab.statusInset": 20,
+  "part.boundary.tab.statusGap": 12,
+  "part.boundary.tab.statusWeight": "{stroke.thin}",
+  "part.boundary.tab.field": 32,
+  "part.boundary.tab.radius": "{radius.card}",
+  "part.boundary.network.weight": "{stroke.thin}",
+  "part.boundary.network.opacity": 0.7,
+  "part.boundary.network.inset": 40,
+  "part.boundary.network.label": 32,
+  "part.boundary.network.labelLift": 15,
+  "part.boundary.network.labelInset": 24,
+  "part.boundary.network.labelGap": 12
 }

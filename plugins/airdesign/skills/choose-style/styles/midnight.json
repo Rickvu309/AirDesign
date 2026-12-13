@@ -148,7 +148,16 @@
     "part.logo.plate.fill": "{color.text.default}",
     "part.logo.plate.ink": "{color.text.onEmphasis}",
     "part.logo.plate.inkMuted": "{color.series.muted}",
-    "color.ramp.empty": "text-45"
+    "color.ramp.empty": "text-45",
+    "part.node.tile.hued": 1,
+    "part.node.tile.path.fillOpacity": 0.135,
+    "part.node.tile.path.strokeOpacity": 0.6,
+    "part.node.tile.ordinary.fillOpacity": 0.09,
+    "part.node.tile.ordinary.strokeOpacity": 0.35,
+    "part.node.tile.offline.fill": "text2",
+    "part.node.tile.offline.fillOpacity": 0.08,
+    "part.node.tile.offline.strokeOpacity": 0.35,
+    "part.connector.radius": 32
   },
   "variants": {
     "briefing": {

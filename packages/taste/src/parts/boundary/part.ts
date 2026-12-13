@@ -3,6 +3,7 @@ import { definePart } from "../define-part.js"
 import { iconLayer } from "../icon-layer.js"
 import { textLayer } from "../text-layer.js"
 import { columnFrame, noPadding, rowFrame, type TemplateProps } from "../../tree/index.js"
+import { networkGroup, tabbedGroup } from "./tabbed-group.js"
 
 const outlines = { default: "text2", emphasised: "accent1", muted: "text2" } as const
 
@@ -15,7 +16,7 @@ export const boundary = definePart({
   props: {
     name: text("Group"),
     emphasis,
-    outline: choice(["dashed", "contents", "zone", "titled", "band"], "dashed"),
+    outline: choice(["dashed", "contents", "zone", "titled", "band", "tab", "network"], "dashed"),
     icon: text(""),
   },
   variants: emphases,
@@ -35,9 +36,30 @@ export const boundary = definePart({
       radius: "{part.boundary.band.radius}",
       inset: "{part.boundary.band.inset}",
     },
+    tab: {
+      height: "{part.boundary.tab.height}",
+      inset: "{part.boundary.tab.inset}",
+      status: "{part.boundary.tab.status}",
+      statusInset: "{part.boundary.tab.statusInset}",
+      statusGap: "{part.boundary.tab.statusGap}",
+      statusWeight: "{part.boundary.tab.statusWeight}",
+      field: "{part.boundary.tab.field}",
+      radius: "{part.boundary.tab.radius}",
+      network: {
+        weight: "{part.boundary.network.weight}",
+        opacity: "{part.boundary.network.opacity}",
+        inset: "{part.boundary.network.inset}",
+        label: "{part.boundary.network.label}",
+        labelInset: "{part.boundary.network.labelInset}",
+        labelGap: "{part.boundary.network.labelGap}",
+        lift: "{part.boundary.network.labelLift}",
+      },
+    },
   },
-  build: ({ name, emphasis, outline, icon }, { weight, inset, gap, title, zone, band }, content, _kit, owner) => {
+  build: ({ name, emphasis, outline, icon }, { weight, inset, gap, title, zone, band, tab }, content, _kit, owner) => {
     if (outline === "contents") return { type: "frame", name, children: content }
+    if (outline === "tab") return tabbedGroup({ name, emphasis, icon }, tab, content)
+    if (outline === "network") return networkGroup(name, tab, content)
     const strokes: TemplateProps["strokes"] = [{ kind: "solid", color: { var: outlines[emphasis] } }]
     const stroke = { weight, align: "inside", dash: "dash" } as const
     const useZoneHeading = outline === "zone" && (owner === "data-partitioning" || owner === "part page")

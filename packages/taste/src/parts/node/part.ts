@@ -8,6 +8,7 @@ import { iconLayer } from "../icon-layer.js"
 import { panelLayer } from "../panel-layer.js"
 import { nodeDetailText } from "../node-detail-text.js"
 import { tones, nodeWords } from "../node-words.js"
+import { categories, serviceTile, tileSizes } from "./service-tile.js"
 
 export const flowTones = ["accent1", "accent2", "accent3", "accent4", "accent5", "accent6"] as const
 
@@ -40,8 +41,10 @@ export const node = definePart({
     detail: choice(["description", "duration", "service", "symbol", "compact-symbol"], "description"),
     textPart: choice(["node", "label"], "node"),
     detailPart: choice(["text", "tag", "value-label"], "text"),
-    treatment: choice(["shape", "card", "panel", "tile"], "shape"),
+    treatment: choice(["shape", "card", "panel", "tile", "service"], "shape"),
     icon: text(""),
+    category: choice(categories, "execution"),
+    tile: choice(tileSizes, "spacious"),
   },
   variants: [...emphases, ...kinds],
   settings: {
@@ -92,6 +95,51 @@ export const node = definePart({
       gap: "{part.node.icon.gap}",
       stroke: "{part.node.icon.weight}",
     },
+    tile: {
+      sides: {
+        spacious: "{part.node.tile.spacious}",
+        hub: "{part.node.tile.hub}",
+        compact: "{part.node.tile.compact}",
+        row: "{part.node.tile.row}",
+      },
+      names: {
+        spacious: "{part.node.tile.name}",
+        hub: "{part.node.tile.name}",
+        compact: "{part.node.tile.name.compact}",
+        row: "{part.node.tile.name.compact}",
+      },
+      gaps: { spacious: "{part.node.tile.gap}", row: "{part.node.tile.gap.row}" },
+      weight: "{part.node.tile.weight}",
+      radius: "{part.node.tile.radius}",
+      hued: "{part.node.tile.hued}",
+      bare: "{part.node.tile.bare}",
+      symbol: "{part.node.tile.symbol}",
+      pack: "{part.node.tile.pack}",
+      symbolWeight: "{part.node.tile.symbolWeight}",
+      states: {
+        path: {
+          fill: "{part.node.tile.path.fill}",
+          fillOpacity: "{part.node.tile.path.fillOpacity}",
+          stroke: "{part.node.tile.path.fill}",
+          strokeOpacity: "{part.node.tile.path.strokeOpacity}",
+          symbol: "{part.node.tile.path.symbol}",
+        },
+        ordinary: {
+          fill: "{part.node.tile.ordinary.fill}",
+          fillOpacity: "{part.node.tile.ordinary.fillOpacity}",
+          stroke: "{part.node.tile.ordinary.stroke}",
+          strokeOpacity: "{part.node.tile.ordinary.strokeOpacity}",
+          symbol: "{part.node.tile.ordinary.symbol}",
+        },
+        offline: {
+          fill: "{part.node.tile.offline.fill}",
+          fillOpacity: "{part.node.tile.offline.fillOpacity}",
+          stroke: "{part.node.tile.offline.stroke}",
+          strokeOpacity: "{part.node.tile.offline.strokeOpacity}",
+          symbol: "{part.node.tile.offline.symbol}",
+        },
+      },
+    },
     panel: {
       inset: "{part.node.panel.inset}",
       gap: "{part.node.panel.gap}",
@@ -117,6 +165,8 @@ export const node = definePart({
       detailPart,
       treatment,
       icon,
+      category,
+      tile: tileSize,
       ...words
     },
     {
@@ -135,9 +185,26 @@ export const node = definePart({
       card,
       panel,
       service,
+      tile: tileLook,
     },
     content,
+    kit,
   ) => {
+    if (treatment === "service")
+      return serviceTile(
+        {
+          name: words.name,
+          title: words.text === "" ? words.name : words.text,
+          role: does,
+          technology,
+          icon,
+          emphasis,
+          category,
+          size: tileSize,
+        },
+        tileLook,
+        kit,
+      )
     if (tone === "flow")
       return {
         type: "shape",

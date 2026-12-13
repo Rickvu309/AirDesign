@@ -1,7 +1,7 @@
 import { choice, emphasis, emphases, text, whole } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 import { textLayer } from "../text-layer.js"
-import { noPadding, originBox } from "../../tree/index.js"
+import { noPadding, originBox, type TemplateNode } from "../../tree/index.js"
 
 export const markerNumber = definePart({
   name: "marker-number",
@@ -10,10 +10,10 @@ export const markerNumber = definePart({
   props: {
     name: text("Marker"),
     number: whole(1, 99),
-    treatment: choice(["badge", "axis", "rank", "letter", "citation"], "badge"),
+    treatment: choice(["badge", "axis", "rank", "letter", "citation", "step"], "badge"),
     letter: choice(["", ..."ABCDEFabcdRL"], ""),
     size: choice(["regular", "large"], "regular"),
-    on: choice(["page", "accent"], "page"),
+    on: choice(["page", "accent", "field"], "page"),
     emphasis,
   },
   variants: emphases,
@@ -33,8 +33,18 @@ export const markerNumber = definePart({
       emphasised: { var: "background" },
       muted: "{part.marker-number.ink.muted}",
     },
+    step: {
+      side: "{part.marker-number.step}",
+      wide: "{part.marker-number.step.wide}",
+      ring: "{part.marker-number.step.ring}",
+      digits: "{part.marker-number.step.digits}",
+    },
   },
-  build: ({ name, number, letter, size, on, emphasis, treatment }, { sizes, numbers, radius, fills, inks, plain }) => {
+  build: (
+    { name, number, letter, size, on, emphasis, treatment },
+    { sizes, numbers, radius, fills, inks, plain, step },
+  ) => {
+    if (treatment === "step") return stepMark(name, letter || String(number), on === "field", { ...step, radius })
     if (treatment !== "badge") {
       const mark = letter || String(number)
       const suffix = treatment === "letter" || treatment === "citation" ? "." : ""
@@ -67,3 +77,37 @@ export const markerNumber = definePart({
     }
   },
 })
+
+function stepMark(
+  name: string,
+  mark: string,
+  field: boolean,
+  {
+    side,
+    wide,
+    ring,
+    digits,
+    radius,
+  }: { readonly [key in "side" | "wide" | "ring" | "digits" | "radius"]: `{${string}}` },
+): TemplateNode {
+  const layer = textLayer(
+    { name, text: mark, emphasis: "default", align: "center" },
+    { style: "label", bold: true, size: digits, color: { var: "background" }, figures: "tabular", alignV: "center" },
+  )
+  const written = layer.props?.text
+  if (typeof written !== "object") throw new Error("marker-number: its number draws as text")
+  const room = mark.length > 1 ? wide : side
+  return {
+    ...layer,
+    props: {
+      ...layer.props,
+      box: originBox(room, room),
+      sizing: { w: "fixed", h: "fixed" },
+      radius,
+      fills: [{ kind: "solid", color: { var: "accent1" } }],
+      strokes: [{ kind: "solid", color: { var: field ? "background2" : "background" } }],
+      stroke: { weight: ring, align: "outside", dash: "solid" },
+      text: { ...written, resize: "fixed", wrap: "none", padding: noPadding },
+    },
+  }
+}

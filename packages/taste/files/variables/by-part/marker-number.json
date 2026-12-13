@@ -3,5 +3,9 @@
   "part.marker-number.size.large": "{sizing.marker}",
   "part.marker-number.radius": "{radius.full}",
   "part.marker-number.letter.size": "{part.label.minor}",
-  "part.marker-number.ink.muted": "text"
+  "part.marker-number.ink.muted": "text",
+  "part.marker-number.step": 44,
+  "part.marker-number.step.wide": 56,
+  "part.marker-number.step.ring": 6,
+  "part.marker-number.step.digits": 26
 }

@@ -27,5 +27,6 @@
   "packages/taste/src/saved-decks/judge.ts": "Test support for the saved-deck corpus: the taste pack lays src/saved-decks out as test files, and only those tests and the testing helpers read it.",
   "packages/taste/src/saved-decks/saved-decks.ts": "Test support for the saved-deck corpus: the taste pack lays src/saved-decks out as test files, and only those tests and the testing helpers read it.",
   "packages/usage/src/index.ts#openLedger": "The empty ledger tests start from; product code reads its ledger from storage.",
-  "packages/doom/src/redact/redact-secrets.ts#secretsOf": "Pull request #3206 holds this file, and only its test reads the function. Drop it once that pull request lands."
+  "packages/doom/src/redact/redact-secrets.ts#secretsOf": "Pull request #3206 holds this file, and only its test reads the function. Drop it once that pull request lands.",
+  "packages/taste/src/families/labels/step-on-line.ts": "The architecture families place numbered steps on their lines with it; the zones, stages and rows-flows redraws adopt it next."
 }
