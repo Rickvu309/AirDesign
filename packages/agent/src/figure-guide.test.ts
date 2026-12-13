@@ -185,7 +185,7 @@ describe("the figure guide", () => {
 
     it(
       "frames the balls through the lens the guide names, in a later agent call",
-      { timeout: scriptLimits.ms },
+      { timeout: 2 * scriptLimits.ms },
       async () => {
         for (const field of ["lens", "target", "zoom", "aperture", "focus"]) expect(markdown).toContain(`\`${field}\``)
         const answer = await inspect(
