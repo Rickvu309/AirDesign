@@ -1,7 +1,7 @@
-import { architectureInk } from "../architecture-ink.js"
 import { choice, emphasis, emphases, text } from "../../tree/index.js"
 import { type TemplateNode, noPadding, originBox } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
+import { architectureInk } from "../line-layer.js"
 import { aligns, textAfter, textLayer } from "../text-layer.js"
 import { cardLayer } from "../card-layer.js"
 import { iconLayer } from "../icon-layer.js"
