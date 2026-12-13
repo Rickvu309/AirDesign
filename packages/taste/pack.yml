@@ -20,6 +20,7 @@ dependencies:
     packages/taste/src/families/tables,
     packages/taste/src/families/plots,
     packages/taste/src/families/maps,
+    packages/taste/src/families/nature,
     packages/taste/src/families/time,
     packages/taste/src/families/graphs,
     packages/taste/src/families/zones,
