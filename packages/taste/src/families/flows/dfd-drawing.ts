@@ -371,14 +371,15 @@ export function drawDfd(
     const middle = placedLabel ?? { x: (line.from.x + line.to.x) / 2, y: (line.from.y + line.to.y) / 2 }
     const maxLabelW = placedLabel?.w ?? spacing.labelWidth
     const labelW = horizontal ? Math.min(maxLabelW, Math.abs(line.from.x - line.to.x) - inset) : maxLabelW
-    const size = kit.labelSize(says, "caption", labelW)
+    const size = kit.labelSize(lit?.(link) === true ? `**${says}**` : says, "caption", labelW)
     const labelH = size.h
     if (labelH > spacing.labelHeight) refuse("links", `shorten the payload ${quote(says)} to two short lines`)
     const labelLeft = !horizontal && (offset < 0 || (offset === 0 && middle.x + inset + labelW > width))
     flows.set(name, { ...line, labelLeft })
+    const apart = inset + (lit?.(link) === true ? heavy * 2 : 0)
     const labelRect = horizontal
-      ? { x: middle.x - labelW / 2, y: offset > 0 ? middle.y + inset : middle.y - labelH - inset, w: labelW, h: labelH }
-      : { x: labelLeft ? middle.x - labelW - inset : middle.x + inset, y: middle.y - labelH / 2, w: labelW, h: labelH }
+      ? { x: middle.x - labelW / 2, y: offset > 0 ? middle.y + apart : middle.y - labelH - apart, w: labelW, h: labelH }
+      : { x: labelLeft ? middle.x - labelW - apart : middle.x + apart, y: middle.y - labelH / 2, w: labelW, h: labelH }
     const [first, second] = [`${name} start`, `${name} end`]
     const anchor = (id: string, point: Point, owner: string): readonly LayoutFrame[] => {
       const rect = rects.get(owner)

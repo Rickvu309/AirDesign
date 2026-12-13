@@ -1,6 +1,6 @@
-import { counts, filled, items, type Item } from "../../../tree/index.js"
+import { counts, filled, items, names, type Item } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { checkStepInput, checkSteps, refusal } from "../../../families/flows/index.js"
+import { checkStepInput, checkSteps, refusal, resolvedPath } from "../../../families/flows/index.js"
 import { tokenRoute } from "./token-route.js"
 import type { ZoneStep } from "../../../families/zones/index.js"
 
@@ -109,6 +109,29 @@ function lifecycle(steps: readonly AuthStep[], tokens: readonly Token[], parts: 
   return { steps: labeled }
 }
 
+function litSteps(
+  path: readonly string[],
+  steps: readonly { readonly from: string; readonly to: string; readonly action: string }[],
+): ReadonlySet<number> {
+  if (path.length === 0) return new Set()
+  const named = resolvedPath(path, steps)
+  const ends = new Set(steps.flatMap(({ from, to }) => [from.trim(), to.trim()]))
+  if (!named.some((name) => ends.has(name))) return evidence(steps.map(({ action }) => action))
+  const pairs = named.slice(1).map((to, at) => [named[at]!, to] as const)
+  const same = (step: (typeof steps)[number], [from, to]: readonly [string, string]) =>
+    step.from.trim() === from && step.to.trim() === to
+  const run = steps.findIndex((_, start) =>
+    pairs.every((pair, at) => steps[start + at] && same(steps[start + at]!, pair)),
+  )
+  if (run !== -1) return new Set(pairs.map((_, at) => run + at))
+  return new Set(
+    pairs.flatMap((pair) => {
+      const at = steps.findIndex((step) => same(step, pair))
+      return at === -1 ? [] : [at]
+    }),
+  )
+}
+
 function evidence(actions: readonly string[]): ReadonlySet<number> {
   const refresh = actions.indexOf("refresh")
   if (refresh !== -1) return new Set([refresh, ...(actions[refresh + 1] === "issue" ? [refresh + 1] : [])])
@@ -125,7 +148,7 @@ export const authFlow = defineBlock({
   layout: "graph",
   purpose: "Trace token issuance, presentation and validation across named trust domains.",
   guidance:
-    "Name each trust domain in zones and use it as the layer of its participants. Name the issuer and audience of every token using participant names. Use access-token (JWT), id-token (OIDC), refresh-token, authorization-code or saml-assertion. Every step uses one token and issue, present, validate or refresh. For validation use the recipient in both from and to. Name verification material for a JWT access token or SAML assertion. Show only the issuer receiving a refresh token and then issuing the replacement access token.",
+    "Name each trust domain in zones and use it as the layer of its participants. Name the issuer and audience of every token using participant names. Use access-token (JWT), id-token (OIDC), refresh-token, authorization-code or saml-assertion. Every step uses one token and issue, present, validate or refresh. For validation use the recipient in both from and to. Name verification material for a JWT access token or SAML assertion. Show only the issuer receiving a refresh token and then issuing the replacement access token. List the participants of the one exchange the title is about in path, in message order, to light those steps. Without a matching path the refresh step and the issue after it are lit, or else the presentation and its validation; an empty path lights nothing.",
   minimum: { w: "{sizing.authFlow.minimum.w}", h: "{sizing.authFlow.minimum.h}" },
   checkInput: (raw) => checkStepInput(raw, refuse, noToken),
   props: {
@@ -222,10 +245,11 @@ export const authFlow = defineBlock({
       { min: 0, max: limits.steps },
       ["action", "token"],
     ),
+    path: names(["Web shop", "Cognito"], { min: 0, max: limits.parts }),
   },
   variants: [],
   advice: "Shorten the step labels or give issuance and refresh their own slides.",
-  build: ({ title, scenario, parts, steps, links, zones, tokens }, kit) => {
+  build: ({ title, scenario, parts, steps, links, zones, tokens, path }, kit) => {
     const route = lifecycle(steps, tokens, parts)
     const named = new Set(zones.map(({ name }) => name.trim()))
     if (parts.some(({ layer }) => !named.has(layer.trim())))
@@ -248,7 +272,7 @@ export const authFlow = defineBlock({
         refuse,
         title,
         caption: protocols.size === 1 && shared ? `${scenario} over ${shared}` : scenario,
-        lit: evidence(route.steps.map(({ action }) => action)),
+        lit: litSteps(path, route.steps),
         steps: route.steps.map((step) =>
           protocols.size === 1 || step.from === step.to || over(step.from, step.to) === ""
             ? step

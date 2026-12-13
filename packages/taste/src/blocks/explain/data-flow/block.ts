@@ -1,4 +1,4 @@
-import { BlockPropertyError, counts, filled, items, quote } from "../../../tree/index.js"
+import { BlockPropertyError, counts, filled, items, names, quote } from "../../../tree/index.js"
 import type { LayoutFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -10,6 +10,8 @@ import {
   tabSize,
   type DfdLink,
   type DfdPart,
+  onPath,
+  resolvedPath,
 } from "../../../families/flows/index.js"
 import type { ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
@@ -187,6 +189,31 @@ const minimumHeight = (elements: readonly Element[], kit: Kit) =>
     ? "{sizing.dataFlow.denseHeight}"
     : "{sizing.dataFlow.minimum.h}"
 
+function litFlows(
+  path: readonly string[],
+  parentLinks: readonly DfdLink[],
+  focus: string,
+  parts: ReadonlyMap<string, { readonly layer: string }>,
+): (link: DfdLink) => boolean {
+  if (path.length === 0) return () => false
+  const named = resolvedPath(path, parentLinks)
+  const ends = new Set(parentLinks.flatMap(({ from, to }) => [from, to]))
+  const chosen = named.some((name) => ends.has(name))
+    ? parentLinks.filter(onPath(named))
+    : parentLinks.filter(({ to }) => to === focus)
+  const outer = (link: DfdLink) => (link.to === focus ? link.from : link.from === focus ? link.to : undefined)
+  return (link) =>
+    chosen.includes(link) ||
+    (parts.get(link.from)?.layer === "child" || parts.get(link.to)?.layer === "child"
+      ? chosen.some(
+          (parent) =>
+            parent.says === link.says &&
+            outer(parent) !== undefined &&
+            (link.from === outer(parent) || link.to === outer(parent)),
+        )
+      : false)
+}
+
 export const dataFlow = defineBlock({
   name: "data-flow",
   evidence: ["Data entities, how their records relate or how they are partitioned"],
@@ -195,7 +222,7 @@ export const dataFlow = defineBlock({
   layout: "graph",
   purpose: "Trace named data payloads through numbered processes, stores and a balanced child diagram.",
   guidance:
-    "Give elements a name, type (entity, process or store), and layer (parent or child). Number parent processes as 1 or 2 and child processes as 2.1 or 2.2 under the parent named in expand. Give links (parent) and childLinks (expansion) from, to and says (the payload). Refer directly to the same parent counterpart in childLinks and repeat every payload and direction at the expanded process. Use short payloads that fit beside their arrows. Show up to two parent processes, four child processes, two external entities and two stores.",
+    "Give elements a name, type (entity, process or store), and layer (parent or child). Number parent processes as 1 or 2 and child processes as 2.1 or 2.2 under the parent named in expand. Give links (parent) and childLinks (expansion) from, to and says (the payload). Refer directly to the same parent counterpart in childLinks and repeat every payload and direction at the expanded process. Use short payloads that fit beside their arrows. Show up to two parent processes, four child processes, two external entities and two stores. List the parent parts of the one flow the heading is about in path, in flow order, to light it and its counterpart in the expansion. Without a matching path the flows into the expanded process are lit; an empty path lights nothing.",
   advice,
   minimum: ({ elements }, _, kit) => ({ w: "{sizing.dataFlow.minimum.w}", h: minimumHeight(elements, kit) }),
   props: {
@@ -210,12 +237,13 @@ export const dataFlow = defineBlock({
     links: items(["from", "to"], orderLinks, { min: 0, max: limits.links }, ["says", "over"], advice),
     childLinks: items(["from", "to"], orderChildLinks, { min: 0, max: limits.links }, ["says", "over"], advice),
     expand: filled("Fulfil"),
+    path: names(["Fulfil", "Warehouse"], { min: 0, max: limits.parts }),
     zones: unsupported("zones"),
     threats: unsupported("threats"),
     steps: unsupported("steps"),
   },
   variants: [],
-  build: ({ heading, elements, links, childLinks, expand }, kit) => {
+  build: ({ heading, elements, links, childLinks, expand, path }, kit) => {
     const focus = expand.trim()
     const { parts, parent, child, number } = partsOf(elements, focus)
     const allParentLinks = linksOf(links, "links", parts, focus)
@@ -242,9 +270,7 @@ export const dataFlow = defineBlock({
       3 * gap -
       tabSize("Context", "", kit).h -
       2 * inset
-    const entering = new Set(allParentLinks.filter(({ to }) => to === focus).map(({ says }) => says))
-    const lit = (link: DfdLink) =>
-      entering.has(link.says) && (link.to === focus || !parts.has(link.to) || parts.get(link.to)!.layer === "child")
+    const lit = litFlows(path, allParentLinks, focus, parts)
     const drawn = ({ scale, names }: (typeof tiers)[number]) => {
       const sized = (reference: `{${string}}`) => Math.round(kit.number(reference) * scale)
       const shared = {
