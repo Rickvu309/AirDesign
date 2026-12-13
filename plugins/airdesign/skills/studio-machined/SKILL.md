@@ -38,6 +38,17 @@ insert({kind:"block",block:"figure",parent:slide,studio:{materials:[{name:"Steel
 - `form:"bevel"` takes `cone` 5 to 85° and puts the cone tip at z 0, teeth below. For a 90° pair give both one `at`, `cone` = atan2(teeth, mate teeth) in degrees, the mate `rotate:[0,90,0]`. If the other has even teeth, turn it (180 / teeth)°. `width` is at most a third of the cone's slant length.
 - `form:"rack"` lies along x, teeth up, pitch line on y 0. With even teeth, put its gear at y = module * teeth / 2, turned -90°.
 
+## Fans and turbines
+
+```
+const slide=insert({kind:"slide"});
+insert({kind:"block",block:"figure",parent:slide,studio:{materials:[{name:"Ti",finish:"steel"}]},
+ parts:[{name:"Fan",material:"Ti",shape:{kind:"blades",count:18,hub:12,tip:50,chord:18,pitch:25,twist:40,camber:0.06,sweep:12}},
+ {name:"Hub",material:"Ti",shape:{kind:"cylinder",radius:12,height:24,segments:48},at:[0,0,-12]}]});
+```
+
+- `blades` makes a row of `count` (1 to 200) twisted airfoil blades round z, from radius `hub` to `tip`, centred on z 0. `chord` is the root width, `taper` the tip's share (0.2 to 3). `pitch` is the root angle to the axis (-75 to 75°, negative for a vane row), `twist` adds up to 80° by the tip. `camber` 0 to 0.15 and `thickness` 0.02 to 0.3 are shares of the chord. `sweep` leans the tips along z. `shroud` rings the tips that thick. `arc` keeps the blades in the first degrees for a cut-away. Put a hub under it. Try `segments:8` for small compressor stages.
+
 ## Cut holes and pockets
 
 Give a `boolean` 2 to 64 closed `shapes`. `op:"subtract"` cuts from the first, `union` joins, `intersect` keeps overlap. Nest 4 deep. Each accepts `scale,rotate,at`. Drill past both walls. Allow 60,000 input triangles per boolean. Parts share work limits. Try 24 segments, 12 for spheres.
