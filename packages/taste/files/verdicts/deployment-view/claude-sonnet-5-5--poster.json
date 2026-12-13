@@ -1,7 +1,7 @@
 {
   "block": "deployment-view",
   "variant": "poster",
-  "definition": "sha256:5e63035d9b38c1af8f8e8eb30137273f2216e578e4292d72a216e542f22057d8",
+  "definition": "sha256:31ffb60ebcdc0f0e966be3137a3b7af8be334359e5b7a74b3f05f10c65c1a9de",
   "checklist": "sha256:ffc631d3b33d68b59baf0ba53dc6669b80d87c5f544dbe8a000f965327d0ff37",
   "judge": {
     "vendor": "anthropic",
@@ -9,53 +9,53 @@
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:da7674d78851894fcdc5331da4d6c0caf2f942d03f798b72368f12ab23f874ab"
+    "house": "sha256:4350d6be820816224a2652ae82a21076d1487c59e76cf6093307b3e086ecf7fc"
   },
   "answers": {
     "house": {
       "deployment-view-environment": {
         "answer": "yes",
-        "evidence": "The centred subtitle reads 'Internet banking system: deployment in the Production environment', so the view, the system and a single environment (Production) are named."
+        "evidence": "The headline names the Linux servers, Fargate tasks and Aurora Primary, and the bold subtitle says 'Internet banking system: deployment in the Production environment'."
       },
       "deployment-view-host-tree": {
         "answer": "yes",
-        "evidence": "Dotted frames nest AWS region eu-west-1, the VPC, then Linux servers ×2, AWS Fargate ×3 and an Amazon Aurora cluster with Primary ×1 and Replica ×1. Each container card sits inside its node."
+        "evidence": "Dotted frames nest region, VPC, 'Linux servers ×2', 'AWS Fargate ×3' and 'Amazon Aurora cluster' with Primary ×1 and Replica ×1 inside, each enclosing its container cards."
       },
       "deployment-view-container-instance": {
         "answer": "yes",
-        "evidence": "Cards carry a CONTAINER kicker and a name (NGINX proxy, Envoy proxy, PostgreSQL primary), a '1 instance per host' line, and the hosting node frame is named in its header, separating all three."
+        "evidence": "Each grey card has a 'CONTAINER' kicker, a bold name such as 'Envoy proxy' and '1 container instance per host', inside a host frame."
       },
       "deployment-view-instance-count": {
         "answer": "yes",
-        "evidence": "Node headers give host counts (Linux servers ×2, AWS Fargate ×3, Primary ×1, Replica ×1) while every container card states '1 instance per host'."
+        "evidence": "Host multiplicities ×2, ×3, ×1 and ×1 appear in frame headings, while every card states '1 container instance per host'."
       },
       "deployment-view-runtime-level": {
         "answer": "yes",
-        "evidence": "Typed infrastructure frames with icons (region, Virtual private cloud, Amazon Aurora cluster, Primary, Replica) place the containers, and the 'Aurora storage' link explains the primary-to-replica dependency."
+        "evidence": "Region, VPC and Aurora cluster frames carry icons and locate the Primary and Replica nodes on the shared Aurora storage."
       },
       "deployment-view-key": {
         "answer": "n/a",
-        "evidence": "Nothing is unlabelled: arrows carry HTTPS, SQL and Aurora storage text and every frame uses the same thin dotted border, so no key is needed."
+        "evidence": "All arrows are labelled in place (HTTPS, SQL, Aurora storage) and the dotted frames are named, so nothing unlabelled needs a key."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "HTTPS sits on the arrow from the Web application card to the API card, SQL on the arrow into PostgreSQL primary, and 'Aurora storage' on the primary-to-replica arrow."
+        "evidence": "'HTTPS' sits over the web-to-API arrow, 'SQL' over the API-to-primary arrow and 'Aurora storage' over the primary-to-replica arrow."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title's 'proxy' and 'Aurora Primary' match the cards 'NGINX proxy', 'Envoy proxy' and 'Primary ×1 / PostgreSQL primary', and 'AWS Fargate tasks' matches the 'AWS Fargate ×3' frame."
+        "evidence": "The headline phrase 'Amazon Aurora Primary' matches the frame heading 'Primary ×1' and card 'PostgreSQL primary'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the slide has nested dotted frames, grey cards and three labelled arrows."
+        "evidence": "No horizontal bars appear; the slide shows nested dotted host frames with cards and three arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "'Virtual private cloud (VPC)' is spelled out in its header; the other short forms are HTTPS and SQL, and no new abbreviation is coined."
+        "evidence": "VPC is spelled out beside the abbreviation in 'Virtual private cloud (VPC)'; SQL, HTTPS and NGINX are standard names, none invented."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Bold black frame headers and near-black card text sit on white or light grey, and the arrow labels are dark on white."
+        "evidence": "Dark text on white and on pale grey cards throughout; the headings are black bold."
       }
     }
   },
@@ -260,6 +260,62 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Black text on pale grey cards and white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:5e63035d9b38c1af8f8e8eb30137273f2216e578e4292d72a216e542f22057d8",
+      "checklist": "sha256:ffc631d3b33d68b59baf0ba53dc6669b80d87c5f544dbe8a000f965327d0ff37",
+      "images": {
+        "house": "sha256:da7674d78851894fcdc5331da4d6c0caf2f942d03f798b72368f12ab23f874ab"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "deployment-view-environment": {
+            "answer": "yes",
+            "evidence": "The centred subtitle reads 'Internet banking system: deployment in the Production environment', so the view, the system and a single environment (Production) are named."
+          },
+          "deployment-view-host-tree": {
+            "answer": "yes",
+            "evidence": "Dotted frames nest AWS region eu-west-1, the VPC, then Linux servers ×2, AWS Fargate ×3 and an Amazon Aurora cluster with Primary ×1 and Replica ×1. Each container card sits inside its node."
+          },
+          "deployment-view-container-instance": {
+            "answer": "yes",
+            "evidence": "Cards carry a CONTAINER kicker and a name (NGINX proxy, Envoy proxy, PostgreSQL primary), a '1 instance per host' line, and the hosting node frame is named in its header, separating all three."
+          },
+          "deployment-view-instance-count": {
+            "answer": "yes",
+            "evidence": "Node headers give host counts (Linux servers ×2, AWS Fargate ×3, Primary ×1, Replica ×1) while every container card states '1 instance per host'."
+          },
+          "deployment-view-runtime-level": {
+            "answer": "yes",
+            "evidence": "Typed infrastructure frames with icons (region, Virtual private cloud, Amazon Aurora cluster, Primary, Replica) place the containers, and the 'Aurora storage' link explains the primary-to-replica dependency."
+          },
+          "deployment-view-key": {
+            "answer": "n/a",
+            "evidence": "Nothing is unlabelled: arrows carry HTTPS, SQL and Aurora storage text and every frame uses the same thin dotted border, so no key is needed."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "HTTPS sits on the arrow from the Web application card to the API card, SQL on the arrow into PostgreSQL primary, and 'Aurora storage' on the primary-to-replica arrow."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's 'proxy' and 'Aurora Primary' match the cards 'NGINX proxy', 'Envoy proxy' and 'Primary ×1 / PostgreSQL primary', and 'AWS Fargate tasks' matches the 'AWS Fargate ×3' frame."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the slide has nested dotted frames, grey cards and three labelled arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "'Virtual private cloud (VPC)' is spelled out in its header; the other short forms are HTTPS and SQL, and no new abbreviation is coined."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold black frame headers and near-black card text sit on white or light grey, and the arrow labels are dark on white."
           }
         }
       }

@@ -82,25 +82,12 @@
     },
     {
       "id": "hub-and-spoke-network-key",
-      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
-      "source": {
-        "id": "C4C",
-        "section": "Elements and Relationships (meaning of visual encodings), and Notation / Diagrams (key or legend) in C4N"
-      },
-      "basis": "standard",
-      "variants": ["poster"]
-    },
-    {
-      "id": "hub-and-spoke-network-slide-key",
       "rule": "Can a reader tell every line style, border and mark from a label in place, read any heavier coloured route as the relationship the slide is about, and find a key only for a mark that has two plausible readings, repeating nothing already labelled?",
       "source": {
         "id": "C4C",
         "section": "Elements and Relationships (meaning of visual encodings), and Notation / Diagrams (key or legend) in C4N"
       },
-      "basis": "standard",
-      "exceptVariants": {
-        "poster": "The poster keeps its own key, judged by the poster key rule."
-      }
+      "basis": "standard"
     }
   ],
   "range": [

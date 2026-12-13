@@ -13,32 +13,32 @@
   "answers": {
     "house": {
       "hybrid-connectivity-demarcation": {
-        "answer": "no",
-        "evidence": "On-premises and AWS Cloud are separate boxes, but no handoff point is drawn; Equinix DC2 appears only as words on the Direct Connect line."
+        "answer": "yes",
+        "evidence": "Separate outlined boxes are headed On-premises and AWS Cloud, and both links cross the open gap between their edges, with the Direct Connect label naming the Equinix DC2 handoff."
       },
       "hybrid-connectivity-termination": {
         "answer": "yes",
-        "evidence": "Direct Connect runs Core router (Cisco ASR) → Transit gateway; IPsec VPN runs VPN device (FortiGate) → VPN gateway."
+        "evidence": "Direct Connect runs from the Cisco ASR Core router to the AWS Transit gateway via Equinix DC2, and IPsec VPN runs from the FortiGate VPN device to the AWS VPN gateway."
       },
       "hybrid-connectivity-capacity": {
         "answer": "yes",
-        "evidence": "Labels give 'Direct Connect, Equinix DC2, 10 Gbps' and 'IPsec VPN, 1.25 Gbps/tunnel' with per-tunnel scope."
+        "evidence": "Link labels give 'Direct Connect, Equinix DC2, 10 Gbps' and 'IPsec VPN, 1.25 Gbps/tunnel', stating technology, bandwidth and per-tunnel scope."
       },
       "hybrid-connectivity-path-role": {
         "answer": "yes",
-        "evidence": "Grey link says 'Normal traffic'; blue link says 'Takes over on failure', and the title ties it to Direct Connect failing."
+        "evidence": "The grey link begins 'Normal traffic' and the blue link begins 'Takes over on failure', matching the headline 'VPN takes over if Direct Connect fails'."
       },
       "hybrid-connectivity-scope": {
         "answer": "yes",
-        "evidence": "Only the two circuits and their four terminating devices are shown; no route tables or prefixes."
+        "evidence": "Only the two cross-estate links and their four terminating devices appear; there are no route tables, prefixes or BGP detail."
       },
       "hybrid-connectivity-key": {
         "answer": "yes",
-        "evidence": "Both lines are fully labelled in place and the bold blue VPN line is the takeover path the title is about."
+        "evidence": "Both links are labelled along their length, the thick blue arrow is the 'Takes over on failure IPsec VPN' link the headline is about, and the two boxes are titled On-premises and AWS Cloud."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Title 'VPN takes over if Direct Connect fails' is bold dark navy on white."
+        "evidence": "Headline 'VPN takes over if Direct Connect fails' is bold near-black on white, and the grey Direct Connect and bold blue VPN link texts also read above 4.5:1."
       }
     }
   },
@@ -287,6 +287,46 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "Headline 'VPN takes over if Direct Connect fails' is bold navy on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:4f8fcc94b1c1f3367bab369372f808d7dee0a62da0c3572ba96ea491b3862635",
+      "checklist": "sha256:29c9f9f5bfcbda13e7e0913c964ff69ec546128fedab55befca44961ef807403",
+      "images": {
+        "house": "sha256:b39a1b40e355efba18351590635ba9ae4a63fd7fd49c11868ea6d0ef3699f803"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "hybrid-connectivity-demarcation": {
+            "answer": "no",
+            "evidence": "On-premises and AWS Cloud are separate boxes, but no handoff point is drawn; Equinix DC2 appears only as words on the Direct Connect line."
+          },
+          "hybrid-connectivity-termination": {
+            "answer": "yes",
+            "evidence": "Direct Connect runs Core router (Cisco ASR) → Transit gateway; IPsec VPN runs VPN device (FortiGate) → VPN gateway."
+          },
+          "hybrid-connectivity-capacity": {
+            "answer": "yes",
+            "evidence": "Labels give 'Direct Connect, Equinix DC2, 10 Gbps' and 'IPsec VPN, 1.25 Gbps/tunnel' with per-tunnel scope."
+          },
+          "hybrid-connectivity-path-role": {
+            "answer": "yes",
+            "evidence": "Grey link says 'Normal traffic'; blue link says 'Takes over on failure', and the title ties it to Direct Connect failing."
+          },
+          "hybrid-connectivity-scope": {
+            "answer": "yes",
+            "evidence": "Only the two circuits and their four terminating devices are shown; no route tables or prefixes."
+          },
+          "hybrid-connectivity-key": {
+            "answer": "yes",
+            "evidence": "Both lines are fully labelled in place and the bold blue VPN line is the takeover path the title is about."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Title 'VPN takes over if Direct Connect fails' is bold dark navy on white."
           }
         }
       }

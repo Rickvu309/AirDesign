@@ -2,12 +2,12 @@
   "block": "cell-architecture",
   "variant": "poster",
   "definition": "sha256:0b8f5a401b994bd8851fd77646f1281c22e05c09befefc0228638b364c9237ae",
-  "checklist": "sha256:e90caae0b73b6a05068b1968dbd96147096f703f68c68ea2c026743904236aae",
+  "checklist": "sha256:e4533707845dde41cd33785830d5d5a752e1c1fbf0a3a6156cdd73f174d34a58",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-13",
   "images": {
     "house": "sha256:33718696316c68ad2656bdab131c6307fdab43a103284f7bb08fd2a82ccd59d1"
   },
@@ -15,63 +15,67 @@
     "house": {
       "cell-architecture-assignment": {
         "answer": "yes",
-        "evidence": "The router card says 'Key: customer name' and three HTTPS links go to Cell 1: Names A–H, Cell 2: Names I–Q and Cell 3: Names R–Z, whose titles give each range."
+        "evidence": "The Cell Router card names Route 53 with 'Key: customer name', and the cell titles 'Names A–H', 'Names I–Q' and 'Names R–Z' show which range goes to which cell."
       },
       "cell-architecture-replica": {
         "answer": "yes",
-        "evidence": "All three dashed cells repeat the same Orders API → Order workers → Orders table row, joined by Events and SQL links."
+        "evidence": "Cells 1, 2 and 3 each sit in their own dashed titled box and repeat the same three cards: Orders API on AWS Fargate, Order workers on AWS Lambda and Orders table on Aurora."
       },
       "cell-architecture-shared-routing": {
         "answer": "yes",
-        "evidence": "The Route 53 router sits at the left edge outside the cell boundaries, with its serving parts inside each cell."
+        "evidence": "The Route 53 router card sits at far left outside all three dashed cell boxes, with an HTTPS arrow into each, while each cell holds its own Orders table."
       },
       "cell-architecture-failure": {
         "answer": "yes",
-        "evidence": "Cell 2's title reads 'failed (database down, 33% of customers)' and its three cards are blue-bordered and shaded, so it is the single marked cell."
+        "evidence": "The title of Cell 2 reads 'failed (database down, 33% of customers)', and its three cards have a blue-tinted fill with a blue border."
       },
       "cell-architecture-unaffected": {
         "answer": "yes",
-        "evidence": "The HTTPS arrows to Cell 1 (A–H) and Cell 3 (R–Z) lead to grey unshaded cells, unaffected by the Cell 2 failure."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each cell title names its name range, e.g. 'Cell 3: Names R–Z', and each card has a bold name and role."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The title's 'cell 2' and 'customers' match the cell title and the 'customer name' key on the router."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars; the exhibit is three cell rows with arrows from a router."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the standard terms SQL, HTTPS and AWS service names are used; no short forms are invented."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy labels on white or pale grey and pale blue cards, well over 4.5:1."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack; the key is a single shaded swatch at the lower left."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The swatch and its caption sit free on white with no frame around the key."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "The swatch has a thick blue outline matching the failed cards, and the 'failed' wording in the Cell 2 title adds a text cue."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "'Shaded: part of the failed cell' is dark text on white."
+        "evidence": "Route 53's HTTPS arrow to Cell 1 (Names A–H) and the one to Cell 3 (Names R–Z) lead to cards with plain grey fill, so they are visibly unaffected beside the shaded Cell 2."
       },
       "cell-architecture-key": {
         "answer": "yes",
-        "evidence": "Only key entry is the blue swatch 'Shaded: part of the failed cell', matching the three blue-bordered Cell 2 boxes; dotted cell frames are titled 'Cell 1: Names A-H' etc. and arrows are labelled HTTPS/Events/SQL in place, so no repeats."
+        "evidence": "The only key entry is a blue swatch reading 'Shaded: part of the failed cell'; the dashed cell borders and arrows are labelled in place by cell titles, HTTPS, Events and SQL."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each HTTPS, Events and SQL label sits directly above the arrow it names, so the target link is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The labels use the terms the cards use: Events leads into Order workers and SQL into the Orders table, and 'Names A–H' matches the router's 'customer name' key."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the slide shows three rows of arrow-linked service cards inside dashed cell boxes."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The only abbreviations are AWS, SQL and HTTPS, which are standard terms for the named services, and none looks coined to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black and dark grey label text sits on a white or very light grey background, and the bold card names on the pale blue shade stay high contrast."
+      },
+      "legend-only-if-needed": {
+        "answer": "no",
+        "evidence": "The 'Shaded: part of the failed cell' key at bottom left repeats what the Cell 2 title already says in place ('failed (database down...)'), so direct labelling could replace it."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the slide has no stacked bar or segmented chart, only service cards in rows."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key is a lone small blue swatch with plain text beside it, with no enclosing frame around the key."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Beyond colour, the swatch's text says 'failed cell', and the shaded cards sit in the Cell 2 box whose title says 'failed', so position and text match the key to the marks."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The key text 'Shaded: part of the failed cell' is dark grey on a white background, comfortably above 4.5:1."
       }
     }
   },
@@ -176,6 +180,78 @@
           "cell-architecture-key": {
             "answer": "yes",
             "evidence": "The key at lower left explains the blue-bordered shaded swatch as 'part of the failed cell'; cell boundaries are named in place and links are captioned HTTPS, Events and SQL."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:0b8f5a401b994bd8851fd77646f1281c22e05c09befefc0228638b364c9237ae",
+      "checklist": "sha256:e90caae0b73b6a05068b1968dbd96147096f703f68c68ea2c026743904236aae",
+      "images": {
+        "house": "sha256:33718696316c68ad2656bdab131c6307fdab43a103284f7bb08fd2a82ccd59d1"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "cell-architecture-assignment": {
+            "answer": "yes",
+            "evidence": "The router card says 'Key: customer name' and three HTTPS links go to Cell 1: Names A–H, Cell 2: Names I–Q and Cell 3: Names R–Z, whose titles give each range."
+          },
+          "cell-architecture-replica": {
+            "answer": "yes",
+            "evidence": "All three dashed cells repeat the same Orders API → Order workers → Orders table row, joined by Events and SQL links."
+          },
+          "cell-architecture-shared-routing": {
+            "answer": "yes",
+            "evidence": "The Route 53 router sits at the left edge outside the cell boundaries, with its serving parts inside each cell."
+          },
+          "cell-architecture-failure": {
+            "answer": "yes",
+            "evidence": "Cell 2's title reads 'failed (database down, 33% of customers)' and its three cards are blue-bordered and shaded, so it is the single marked cell."
+          },
+          "cell-architecture-unaffected": {
+            "answer": "yes",
+            "evidence": "The HTTPS arrows to Cell 1 (A–H) and Cell 3 (R–Z) lead to grey unshaded cells, unaffected by the Cell 2 failure."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each cell title names its name range, e.g. 'Cell 3: Names R–Z', and each card has a bold name and role."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's 'cell 2' and 'customers' match the cell title and the 'customer name' key on the router."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars; the exhibit is three cell rows with arrows from a router."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only the standard terms SQL, HTTPS and AWS service names are used; no short forms are invented."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy labels on white or pale grey and pale blue cards, well over 4.5:1."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack; the key is a single shaded swatch at the lower left."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The swatch and its caption sit free on white with no frame around the key."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The swatch has a thick blue outline matching the failed cards, and the 'failed' wording in the Cell 2 title adds a text cue."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "'Shaded: part of the failed cell' is dark text on white."
+          },
+          "cell-architecture-key": {
+            "answer": "yes",
+            "evidence": "Only key entry is the blue swatch 'Shaded: part of the failed cell', matching the three blue-bordered Cell 2 boxes; dotted cell frames are titled 'Cell 1: Names A-H' etc. and arrows are labelled HTTPS/Events/SQL in place, so no repeats."
           }
         }
       }
