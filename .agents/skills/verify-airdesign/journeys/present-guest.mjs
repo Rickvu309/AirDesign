@@ -103,11 +103,12 @@ export default async function drive(kit) {
   await expect(shown).toHaveAttribute("data-present-slide", "2")
   const drawn = watcher.locator(`[data-present-show] [data-node="${figure}"]`)
   await expect(drawn).toBeVisible(settled)
-  await expect.poll(() => asked, settled).toBe(true)
+  expect(asked, "a guest who only watches the figure fetches no drawing code").toBe(false)
   const box = await drawn.boundingBox()
   const [x, y] = [box.x + box.width / 2, box.y + (box.height * 2) / 3]
   await watcher.mouse.move(x, y)
   await watcher.mouse.down()
+  await expect.poll(() => asked, settled).toBe(true)
   for (let step = 1; step <= 10; step += 1) await watcher.mouse.move(x + step * 10, y)
   await watcher.mouse.up()
   release()
