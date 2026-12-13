@@ -41,7 +41,7 @@ insert({kind:"block",block:"figure",parent:slide,studio:{materials},parts,pins:[
 
 `studio.dimensions` holds up to 8 marks. Each end is `{on:part,at:[x,y,z]}` in that part's own coordinates. Give `from`, `to` and the measured `value` (0 to 1,000,000), with `unit` (1 to 4 letters, like mm) and optional `symbol` "diameter" or "radius". Add a `vertex` end for an angle (0 to 360, in °). `offset` moves a line out, in model units.
 
-`studio.section` cuts through `at` (default [0,0,0]). `toward` points into the half it removes. Cut faces are closed and hatched. `whole` lists parts or groups left uncut. Large cut faces render slowly, so keep solid parts whole.
+`studio.section` cuts through `at` (default [0,0,0]). `toward` points into the half it removes. Cut faces are closed and hatched. `whole` lists parts or groups left uncut.
 
 ```
 const slide=insert({kind:"slide"});
