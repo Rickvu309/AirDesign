@@ -15,7 +15,7 @@ export function stamp(x: number, y: number, angle = 0, w = 1, h = w) {
   const c = Math.cos(angle),
     s = Math.sin(angle)
   return (d: string) =>
-    d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, a: string, b: string) =>
+    d.replace(/(-?[\d.]{1,7}) (-?[\d.]{1,7})/g, (_, a: string, b: string) =>
       pt(x + w * Number(a) * c - h * Number(b) * s, y + w * Number(a) * s + h * Number(b) * c),
     )
 }
