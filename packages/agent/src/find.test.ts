@@ -134,6 +134,14 @@ describe("find", () => {
     expect(hits[4]).toMatchObject({ kind: "guide", name: "title-length" })
   })
 
+  it("routes a comic page to manga and its ink detail to manga-ink", async () => {
+    const first = async (query: string) =>
+      (await found(`find({ query: ${JSON.stringify(query)}, kind: "guide" })`)).found[0]
+    expect(await first("draw a manga page with panels and speech balloons")).toMatchObject({ name: "manga" })
+    expect(await first("curved hatching and screentone")).toMatchObject({ name: "manga-ink" })
+    expect(await first("trace scanned ink art into paths")).toMatchObject({ name: "manga-ink" })
+  })
+
   it("narrows to one kind", async () => {
     const { found: hits } = await found('find({ query: "dark keynote on a big screen", kind: "style" })')
     expect(hits.map((hit) => hit.kind)).toEqual(hits.map(() => "style"))

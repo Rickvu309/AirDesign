@@ -139,7 +139,7 @@ async function pathLayers(at: OperationContext, field: string, item: unknown, sc
     return invalid(
       at,
       field + ".tone",
-      "Use a closed d and fill. For focus and effects give center, radius, count and width. For screens keep widths below pitch. See manga.",
+      "Use a closed d and fill. For focus and effects give center, radius, count and width. For screens keep widths below pitch. See manga-ink.",
     )
   const open = marks
     ? !brushes && !marks.every((mark: string) => /[zZ]\s*$/.test(mark))
