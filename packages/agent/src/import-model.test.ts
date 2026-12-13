@@ -72,6 +72,12 @@ insert({ kind: "block", block: "figure", parent: get().slides[0], studio: model.
     expect(await figured()).toBe(false)
   })
 
+  it("refuses damaged base64 instead of throwing", async () => {
+    const answer = await run(`importModel({ data: "AA=" })`)
+    expect(answer.ok).toBe(false)
+    expect(JSON.stringify(answer.fields)).toContain("field data. Give the model file as base64 text.")
+  })
+
   it("names the fault in a file it cannot read", async () => {
     const answer = await run(`importModel({ data: ${JSON.stringify(btoa("v 0 0 0\nf 1 2 3"))} })`)
     expect(answer.ok).toBe(false)

@@ -163,11 +163,57 @@ describe("refusing a hostile model file fast", () => {
       encode("v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 9"),
       "a face names a vertex that is not there",
     ],
+    [
+      "a buffer whose base64 padding is damaged",
+      encode(
+        JSON.stringify({
+          asset: { version: "2.0" },
+          buffers: [{ uri: "data:application/octet-stream;base64,AA=" }],
+        }),
+      ),
+      "a buffer's base64 data is damaged",
+    ],
+    [
+      "an OBJ line longer than 8,192 characters",
+      encode(`v 0 0 0\nv 1 0 0\nv 0 1 0\nf ${"1 ".repeat(5000)}`),
+      "a line is longer than 8,192 characters",
+    ],
   ]
   it.each(cases)("refuses %s", (_, bytes, reason, format) => {
     const started = performance.now()
     expect(refusal(importModel(bytes, format ? { format } : {}))).toBe(reason)
     expect(performance.now() - started).toBeLessThan(2000)
+  })
+
+  it("refuses a triangle fan past the cap before expanding it", () => {
+    const count = 1_000_003
+    const positions = new Float32Array([0, 0, 0, 1, 0, 0, 0, 1, 0])
+    const bin = new Uint8Array(positions.byteLength + count)
+    bin.set(new Uint8Array(positions.buffer))
+    const file = glbOf(
+      {
+        asset: { version: "2.0" },
+        buffers: [{ byteLength: bin.length }],
+        bufferViews: [
+          { buffer: 0, byteOffset: 0, byteLength: positions.byteLength },
+          { buffer: 0, byteOffset: positions.byteLength, byteLength: count },
+        ],
+        accessors: [
+          { bufferView: 0, componentType: 5126, count: 3, type: "VEC3" },
+          { bufferView: 1, componentType: 5121, count, type: "SCALAR" },
+        ],
+        meshes: [{ primitives: [{ attributes: { POSITION: 0 }, indices: 1, mode: 6 }] }],
+        nodes: [{ mesh: 0 }],
+        scenes: [{ nodes: [0] }],
+        scene: 0,
+      },
+      bin,
+    )
+    const started = performance.now()
+    expect(refusal(importModel(file))).toBe(
+      "the model has more than 1,000,000 triangles or 3,000,000 vertices. Simplify it in a 3D app first",
+    )
+    expect(performance.now() - started).toBeLessThan(200)
   })
 
   it("never throws or draws a refused scene on mutated files", () => {

@@ -66,6 +66,7 @@ export function readObj(source: string, up: "y" | "z"): RawModel {
   }
   const lines = source.split(/\r?\n/)
   for (const line of lines) {
+    if (line.length > modelCaps.line) return refuse("a line is longer than 8,192 characters")
     const words = line.trim().split(/\s+/)
     const head = words[0]
     if (head === "v") {

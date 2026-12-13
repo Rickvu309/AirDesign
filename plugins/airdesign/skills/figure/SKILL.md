@@ -7,7 +7,7 @@ description: "Run this to draw realistic 3D products, detailed components, machi
 
 For realistic 3D (products, components, materials and light), read `airdesign_read_skill({ name: "studio" })`. This page draws technical figures and frames, checks and fixes both.
 
-To bring a model file in, `importModel({ data, up?, bytes? })` turns a base64 .glb, .gltf, .stl or .obj file into `{ studio, parts, notes }` to spread into a figure. `notes` say what was scaled, merged or simplified. `up:"z"` reads a Z-up file and `bytes` (4,000 to 60,000) caps its share of the scene.
+To bring a model file in, `importModel({ data, up?, bytes? })` turns a base64 .glb, .gltf, .stl or .obj file into `{ studio, parts, notes }` to spread into a figure. `notes` say what was scaled, merged or simplified. `up:"z"` reads a Z-up file and `bytes` (4,000 to 60,000) caps its share of the scene. The script holds about 75 KB of the file.
 
 ## Draw a technical figure
 

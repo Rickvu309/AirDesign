@@ -9,6 +9,7 @@ import {
   type RawModel,
   type RawPart,
   refuse,
+  tooMany,
   upright,
 } from "./model.js"
 
@@ -87,8 +88,13 @@ function bufferOf(raw: unknown, at: number, binary: Uint8Array | undefined): Uin
   if (typeof raw.uri !== "string" || !base64Data.test(raw.uri))
     return refuse("a buffer points at another file. AirDesign reads .glb or .gltf with embedded data only")
   const text = raw.uri.slice(raw.uri.indexOf(",") + 1)
-  if (!/^[A-Za-z0-9+/]*={0,2}$/.test(text)) return refuse("a buffer's base64 data is damaged")
-  const binaryText = atob(text)
+  if (!/^[A-Za-z0-9+/]*={0,2}$/.test(text) || text.length % 4 === 1) return refuse("a buffer's base64 data is damaged")
+  let binaryText: string
+  try {
+    binaryText = atob(text)
+  } catch {
+    return refuse("a buffer's base64 data is damaged")
+  }
   const out = new Uint8Array(binaryText.length)
   for (let i = 0; i < binaryText.length; i++) out[i] = binaryText.charCodeAt(i)
   return out
@@ -140,8 +146,12 @@ function positionsOf(acc: Accessor): Float64Array {
   return out
 }
 
+const expanded = (count: number, mode: number) =>
+  mode === gl.triangles ? Math.floor(count / 3) : Math.max(0, count - 2)
+
 function indicesOf(acc: Accessor | undefined, vertices: number, mode: number): Uint32Array {
   const count = acc?.count ?? vertices
+  if (expanded(count, mode) > modelCaps.triangles) return refuse(tooMany)
   const read = (i: number) => {
     if (!acc) return i
     if (acc.width !== 1) return refuse("indices are not SCALAR")
@@ -322,12 +332,11 @@ export function readGltf(bytes: Uint8Array, up: "y" | "z"): RawModel {
         skipped++
         continue
       }
-      const local = positionsOf(accessorOf(doc, buffers, primitive.attributes.POSITION))
-      const indices = indicesOf(
-        primitive.indices === undefined ? undefined : accessorOf(doc, buffers, primitive.indices),
-        local.length / 3,
-        mode,
-      )
+      const position = accessorOf(doc, buffers, primitive.attributes.POSITION)
+      const indexed = primitive.indices === undefined ? undefined : accessorOf(doc, buffers, primitive.indices)
+      total.hold(position.count, expanded(indexed?.count ?? position.count, mode))
+      const local = positionsOf(position)
+      const indices = indicesOf(indexed, local.length / 3, mode)
       total.add(local.length / 3, indices.length / 3)
       const positions = new Float64Array(local.length)
       for (let i = 0; i < local.length; i += 3) {

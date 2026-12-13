@@ -12,6 +12,7 @@ export const modelCaps = counts({
   accessors: 8192,
   corners: 64,
   nameLength: 40,
+  line: 8192,
 })
 
 export class ModelRefusal extends Error {}
@@ -51,14 +52,23 @@ export const plainLook = (name: string): Look => ({
   emission: 0,
 })
 
+export const tooMany =
+  "the model has more than 1,000,000 triangles or 3,000,000 vertices. Simplify it in a 3D app first"
+
+function capped(vertices: number, triangles: number) {
+  if (vertices > modelCaps.vertices || triangles > modelCaps.triangles) refuse(tooMany)
+}
+
 export class Collected {
   triangles = 0
   vertices = 0
   add(vertices: number, triangles: number) {
+    capped(this.vertices + vertices, this.triangles + triangles)
     this.vertices += vertices
     this.triangles += triangles
-    if (this.vertices > modelCaps.vertices || this.triangles > modelCaps.triangles)
-      refuse("the model has more than 1,000,000 triangles or 3,000,000 vertices. Simplify it in a 3D app first")
+  }
+  hold(vertices: number, triangles: number) {
+    capped(this.vertices + vertices, this.triangles + triangles)
   }
 }
 
