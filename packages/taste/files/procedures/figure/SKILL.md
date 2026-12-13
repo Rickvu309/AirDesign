@@ -72,7 +72,7 @@ List each `group` in `groups` with the offset `apart` it travels at `pose.apart`
 Camera `azimuth` 40 looks from plus x and plus y, 125 from minus x and plus y. Use `elevation` 10 to 80 degrees, usually 30. Use 45 to see a dial from above.
 
 1. Check `findings({ kind: 'block', block: 'figure', ...figure })`.
-2. After the cover, insert a slide with the claim in a text with `textStyle: 'title'`. Omit the figure's `title` and `box` to fill the free body.
+2. After the cover, insert a slide with the claim in a text with `textStyle: 'title'`. Give the figure no `title` or `box`. It takes as much of the body as is free.
 3. Add `pins: [{ on: partName, label }]` for three to seven visible parts.
 4. Check `findings({ target: slide })` and `screenshot({ target: slide })`. Verify joints, label targets and the focus of the drawing.
 
