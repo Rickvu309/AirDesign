@@ -8,7 +8,7 @@ import { planImages } from "./plan-images.js"
 import { resizedBelowMinimum, resizedPastFit } from "./box-minimum.js"
 import { imagesPerCall, laidAheadChars } from "./budget.js"
 import { budgeted, CallRefused, charged, handBackIfDrawn, owedRest, unlessRefused } from "./call-budget.js"
-import type { DeckHost, Opened } from "./deck-host.js"
+import type { DeckHost, Opened, Traced } from "./deck-host.js"
 import { withCatalogFonts } from "./font-names.js"
 import { withKnownIcons } from "./icon-names.js"
 import { measuredSteps } from "./land-edit.js"
@@ -33,6 +33,7 @@ export type Plan = {
   readonly found: Map<string, NamedImage>
   images: number
   traced: number
+  source?: { key: string; pixels: Traced }
   view: doom.Doom
   ops: number
   read: boolean
@@ -379,10 +380,14 @@ export function contextOf(plan: Plan, op: number, verb: Verb): OperationContext 
       laidOnce(view ?? plan, plan.host, plan.opened.deck, view ?? plan.view, slides, holds),
     fetches: plan.host.images !== undefined,
     images: (names, field) => fetched(plan, op, verb, names, field),
-    traceImage: async (asset, size) => {
+    traceImage: async (asset, size, crop) => {
       if (plan.traced >= tracesPerCall) return "many"
       plan.traced += 1
-      return plan.host.traceImage?.(plan.opened.deck, asset, size)
+      const key = JSON.stringify([asset, size, crop?.x, crop?.y, crop?.w, crop?.h])
+      if (plan.source?.key === key) return plan.source.pixels
+      const pixels = await plan.host.traceImage?.(plan.opened.deck, asset, size, crop)
+      if (typeof pixels === "object") plan.source = { key, pixels }
+      return pixels
     },
     pictures: async (nodes) => {
       await knowPictures(plan.host, plan.opened.deck, plan.view, nodes, plan.pictures)

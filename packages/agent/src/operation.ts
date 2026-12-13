@@ -2,7 +2,7 @@ import type { DeckId, SlideFormat, StoredPicture } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import type { Answer } from "./answer.js"
-import type { DeckHost, Opened, TraceResult } from "./deck-host.js"
+import type { DeckHost, Opened, TraceCrop, TraceResult } from "./deck-host.js"
 import type { NamedImages } from "./named-image.js"
 import type { Holds, Laid } from "./problems-answer.js"
 
@@ -21,7 +21,7 @@ export type OperationContext = {
   readonly laid: (slides: readonly doom.NodeId[], view?: doom.Doom, holds?: Holds) => Promise<Laid>
   readonly fetches: boolean
   readonly images: (names: readonly string[], field: string) => Promise<NamedImages>
-  readonly traceImage: (asset: StoredPicture, size: number) => Promise<TraceResult | "many">
+  readonly traceImage: (asset: StoredPicture, size: number, crop?: TraceCrop) => Promise<TraceResult | "many">
   readonly pictures: (nodes: readonly doom.Node[]) => Promise<ReadonlyMap<string, doom.Natural>>
   readonly named: (name: unknown, ids: readonly string[]) => void
   readonly read: () => void

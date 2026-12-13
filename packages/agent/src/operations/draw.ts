@@ -105,7 +105,7 @@ async function pathLayers(at: OperationContext, field: string, item: unknown, sc
     return invalid(
       at,
       field + ".tone",
-      "Use a closed d, fill and tone with kind, pitch, width and optional endWidth and angle. Keep widths below the pitch. See manga.",
+      "Use a closed d and fill. For focus give center, radius, count and width. For other tones keep widths below pitch. See manga.",
     )
   const open = marks
     ? !brushes && !marks.every((mark: string) => /[zZ]\s*$/.test(mark))
@@ -135,9 +135,10 @@ async function pathLayers(at: OperationContext, field: string, item: unknown, sc
       return invalid(
         at,
         field + ".tone",
-        "Close each contour with Z and simplify the outline or increase pitch to stay within 10000 marks.",
+        "Close each contour with Z. Simplify the outline, increase pitch or reduce the ray count to stay within 10000 marks.",
       )
-    if (!layers.length) return invalid(at, field + ".tone", "No marks fit inside the outline. Reduce pitch or width.")
+    if (!layers.length)
+      return invalid(at, field + ".tone", "No marks fit inside the outline. Reduce radius, pitch or width.")
     return { layers, look, target }
   }
   if (marks) {
@@ -146,7 +147,7 @@ async function pathLayers(at: OperationContext, field: string, item: unknown, sc
       return invalid(
         at,
         field + ".marks",
-        "Give visible [x,y,width] strokes. For between, use a nonnegative integer and match point counts and direction. Keep the total within 10000 points after blending.",
+        "Give visible [x,y,width] strokes. For between, use a nonnegative integer and give at least two guides. Keep the total within 10000 points after blending.",
       )
     if (!layers.length)
       return invalid(at, field + ".marks", "Each mark must be a complete visible SVG path that fits one layer.")

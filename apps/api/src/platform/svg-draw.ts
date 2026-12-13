@@ -15,7 +15,10 @@ export type SvgAsk = {
   readonly width: number
   readonly height: number
   readonly fit: "fill" | "inside"
+  readonly crop?: Crop
 }
+
+export type Crop = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 
 export type Drawn = { readonly rgba: Uint8Array; readonly width: number; readonly height: number }
 

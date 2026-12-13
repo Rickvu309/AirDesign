@@ -1,19 +1,19 @@
 import { readStoredPicture } from "@airdesign/catalog"
 import { limits, pathLimit, type Point } from "@airdesign/doom"
 import { charged, handBackIfDrawn } from "./call-budget.js"
-import type { Traced } from "./deck-host.js"
+import type { TraceCrop as Rect, Traced } from "./deck-host.js"
 import { imageReasons } from "./named-image.js"
 import type { OperationContext } from "./operation.js"
 
-type Rect = { x: number; y: number; w: number; h: number }
+const channels = ["red", "green", "blue", "luma"]
 type Part = { box: Rect; d: string }
 const span = 96
 
-function binary({ rgba, width, height }: Traced, threshold: number) {
+function binary({ rgba, width, height }: Traced, channel: number, threshold: number) {
   const ink = new Uint8Array(width * height)
   for (let i = 0; i < ink.length; i++) {
     const k = i * 4
-    const value = rgba[k]! * 299 + rgba[k + 1]! * 587 + rgba[k + 2]! * 114
+    const value = channel < 3 ? rgba[k + channel]! * 1000 : rgba[k]! * 299 + rgba[k + 1]! * 587 + rgba[k + 2]! * 114
     ink[i] = (255_000 - value) * rgba[k + 3]! > (255 - threshold) * 255_000 ? 1 : 0
   }
   return ink
@@ -136,12 +136,12 @@ function inkBox(ink: Uint8Array, width: number, { x, y, w, h }: Rect) {
   return { box, solid: box.w * box.h === count }
 }
 
-async function trace(pixels: Traced, threshold: number, box: Rect) {
+async function trace(pixels: Traced, channel: number, threshold: number, box: Rect) {
   const { width, height } = pixels
   const scale = Math.min(box.w / width, box.h / height)
   const left = box.x + (box.w - width * scale) / 2,
     top = box.y + (box.h - height * scale) / 2
-  const ink = charged(() => binary(pixels, threshold))
+  const ink = charged(() => binary(pixels, channel, threshold))
   const layers: Part[] = []
   function tile(region: Rect): boolean {
     const area = inkBox(ink, width, region)
@@ -180,15 +180,17 @@ export async function traceLayers(at: OperationContext, raw: unknown) {
   if (
     !raw ||
     typeof raw !== "object" ||
-    Object.keys(raw).some((k) => !["image", "box", "size", "threshold"].includes(k))
+    Object.keys(raw).some((k) => !["image", "box", "size", "threshold", "channel", "crop"].includes(k))
   )
-    return "Give trace an image hash, box and optional size and threshold."
+    return "Give trace an image hash, box and optional crop, size, channel and threshold."
   const {
     image,
     box,
     size = 960,
     threshold = 128,
-  } = raw as { image: unknown; box: Rect; size: number; threshold: number }
+    crop,
+    channel = "luma",
+  } = raw as { image: unknown; box: Rect; size: number; threshold: number; crop?: Rect; channel: string }
   const asset = readStoredPicture(image)
   if (
     !asset ||
@@ -208,12 +210,25 @@ export async function traceLayers(at: OperationContext, raw: unknown) {
     threshold > 255
   )
     return "Set size to 16 to 1,600 pixels and threshold to 1 to 255."
-  const pixels = await at.traceImage(asset, size)
-  if (pixels === "many") return "Trace up to four pictures per call. Send the rest in another call."
+  const component = channels.indexOf(channel)
+  if (component < 0) return "Choose luma, red, green or blue for the trace channel."
+  if (
+    crop !== undefined &&
+    (!crop ||
+      ![crop.x, crop.y, crop.w, crop.h].every(Number.isSafeInteger) ||
+      crop.x < 0 ||
+      crop.y < 0 ||
+      crop.w <= 0 ||
+      crop.h <= 0 ||
+      Object.keys(crop).some((k) => !["x", "y", "w", "h"].includes(k)))
+  )
+    return "Give crop as {x,y,w,h} in whole source pixels with positive width and height."
+  const pixels = await at.traceImage(asset, size, crop)
+  if (pixels === "many") return "Use up to four trace passes per call. Send the rest in another call."
   if (pixels === "busy") return imageReasons.busy
   if (pixels === "spent") return "The picture drawing budget is spent. Try again later."
-  if (!pixels) return "Could not read this deck picture. Check its hash or choose another picture."
-  const layers = await trace(pixels, threshold, box)
+  if (!pixels) return "Could not read this deck picture. Check the hash and keep the crop inside the picture."
+  const layers = await trace(pixels, component, threshold, box)
   if (!layers) return "Too many contours. Reduce trace size."
   return layers.length ? layers : "No ink found. Raise threshold or choose darker art."
 }
