@@ -85,13 +85,17 @@ function lifecycle(steps: readonly AuthStep[], tokens: readonly Token[], parts: 
       }
     }
     const check = action === "validate" && ["access-token", "id-token", "saml-assertion"].includes(type)
-    const checked = check && !/issuer.*audience/i.test(does) ? `Check issuer and audience, ${does}` : does
+    const checked =
+      check && !/issuer.*audience/i.test(does)
+        ? `Check issuer and audience, ${does.charAt(0).toLowerCase()}${does.slice(1)}`
+        : does
     const material = token.verification?.trim() ?? ""
-    const detail = check && material !== "" && !checked.includes(material) ? `${checked} with ${material}` : checked
+    const detail = check && material !== "" && !checked.includes(material) ? `${checked} using ${material}` : checked
     return {
       from,
       to,
       does: detail,
+      action,
       label: `${phase} ${type === "access-token" ? "access token" : tokenNames.get(type)!.replace(/^(Refresh|Authorization)/, (word) => word.toLowerCase())}`,
     }
   })
@@ -103,6 +107,14 @@ function lifecycle(steps: readonly AuthStep[], tokens: readonly Token[], parts: 
       refuse("steps", `show a separate validation of ${tokenNames.get(type)} at its recipient`)
   }
   return { steps: labeled }
+}
+
+function evidence(actions: readonly string[]): ReadonlySet<number> {
+  const refresh = actions.indexOf("refresh")
+  if (refresh !== -1) return new Set([refresh, ...(actions[refresh + 1] === "issue" ? [refresh + 1] : [])])
+  const check = actions.indexOf("validate")
+  const present = actions.lastIndexOf("present", check === -1 ? undefined : check)
+  return new Set([present, check].filter((at) => at !== -1))
 }
 
 export const authFlow = defineBlock({
@@ -236,6 +248,7 @@ export const authFlow = defineBlock({
         refuse,
         title,
         caption: protocols.size === 1 && shared ? `${scenario} over ${shared}` : scenario,
+        lit: evidence(route.steps.map(({ action }) => action)),
         steps: route.steps.map((step) =>
           protocols.size === 1 || step.from === step.to || over(step.from, step.to) === ""
             ? step

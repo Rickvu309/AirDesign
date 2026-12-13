@@ -269,7 +269,7 @@ export const systemLandscape = defineBlock({
       ["protocolMeaning"],
       "Say what crosses in says and the protocol in over. Use protocolMeaning to explain a protocol under the map.",
     ),
-    path: names(["Customer portal", "Shipment tracker", "Billing system"], { min: 0, max: poster.links + 1 }),
+    path: names(["Shipment tracker", "Billing system"], { min: 0, max: poster.links + 1 }),
   },
   build: (props, kit) => {
     const form = formOf(props) ?? "slide"

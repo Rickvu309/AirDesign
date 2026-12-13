@@ -1,4 +1,4 @@
-import { drawBlock, type LayoutFrame, type Place, quote } from "../../tree/index.js"
+import { counts, drawBlock, type LayoutFrame, type Place, quote } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
 import { textLayer } from "../../parts/index.js"
 import type { ZonePart } from "../zones/index.js"
@@ -129,10 +129,18 @@ function label(
   rect: Rect,
   align: "left" | "center" | "right" = "center",
   alignV: "top" | "center" | "bottom" = "center",
+  lit = false,
 ) {
   const words = kit.part(
     "label",
-    { name, text, size: "caption", align, alignV: alignV === "top" ? "top" : "center" },
+    {
+      name,
+      text,
+      size: "caption",
+      align,
+      alignV: alignV === "top" ? "top" : "center",
+      ...(lit ? { emphasis: "emphasised" as const } : {}),
+    },
     placed(rect),
   )
   const props = words.props
@@ -212,6 +220,18 @@ function drawNode(
   }
 }
 
+const { heavy } = counts({ heavy: 5 })
+
+function litArrow(arrow: ReturnType<Kit["part"]>, lit: boolean) {
+  const stroke = arrow.props?.stroke
+  if (!lit || typeof stroke !== "object") return arrow
+  return drawBlock({
+    type: arrow.type,
+    name: arrow.name,
+    props: { ...arrow.props, stroke: { ...stroke, weight: heavy } },
+  })
+}
+
 const center = ({ x, y, w, h }: Rect): Point => ({ x: x + w / 2, y: y + h / 2 })
 
 function rim(rect: Rect, horizontal: boolean, offset: number, sign: number, role?: DfdPart["type"]): Point {
@@ -236,6 +256,7 @@ export function drawDfd(
     minRows = 1,
     placeable,
     labelAt,
+    lit,
     refuse,
   }: {
     readonly name: string
@@ -248,6 +269,7 @@ export function drawDfd(
     readonly minRows?: number
     readonly placeable?: DfdPlaceable
     readonly labelAt?: DfdLabelAt
+    readonly lit?: (link: DfdLink) => boolean
     readonly refuse: (field: string, note: string) => never
   },
 ): {
@@ -370,13 +392,17 @@ export function drawDfd(
     return [
       ...(directlyAttached && start !== undefined ? [] : anchor(first, line.from, from)),
       ...(directlyAttached && end !== undefined ? [] : anchor(second, line.to, to)),
-      kit.part("arrow", {
-        name,
-        from: directlyAttached && start !== undefined ? dfdNodeName(from) : first,
-        to: directlyAttached && end !== undefined ? dfdNodeName(to) : second,
-        direction: direction(line.from, line.to),
-        route: "straight",
-      }),
+      litArrow(
+        kit.part("arrow", {
+          name,
+          from: directlyAttached && start !== undefined ? dfdNodeName(from) : first,
+          to: directlyAttached && end !== undefined ? dfdNodeName(to) : second,
+          direction: direction(line.from, line.to),
+          route: "straight",
+          ...(lit?.(link) === true ? { emphasis: "emphasised" as const } : {}),
+        }),
+        lit?.(link) === true,
+      ),
       label(
         kit,
         `Label: ${name}`,
@@ -384,6 +410,7 @@ export function drawDfd(
         labelRect,
         horizontal ? "center" : labelLeft ? "right" : "left",
         horizontal ? (offset > 0 ? "top" : "bottom") : "center",
+        lit?.(link) === true,
       ),
     ]
   })

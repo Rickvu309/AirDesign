@@ -335,7 +335,7 @@
     "sizing.dataFlow.grid.expandedSide": 3,
     "sizing.dataFlow.grid.parentStrip": 4,
     "sizing.dataFlow.labelHeight": 84,
-    "sizing.dataFlow.labelInset": 8,
+    "sizing.dataFlow.labelInset": 14,
     "sizing.dataFlow.labelWidth": 140,
     "sizing.dataFlow.minimum.h": 506,
     "sizing.dataFlow.minimum.w": 1520,
