@@ -102,10 +102,12 @@ function build(part: SolidPart, by: Triple, name: string, bounds: Bounds, cuts: 
     const [ox, oy] = [part.at[0] + by[0], part.at[1] + by[1]]
     const [w, d] = [part.size[0], part.size[1]]
     const plan = clipped(clipped(roundedPlan(ox, oy, w, d, part.round), 0, [x0, x1]), 1, [y0, y1])
-    const b = Math.min(part.bevel, w, d)
+    const b = part.bevel
     const plain = cuts.every(([low, high]) => !low && !high)
     const bevel =
-      b > 0 && plain ? roundedPlan(ox + b, oy + b, w - 2 * b, d - 2 * b, Math.max(0, part.round - b)) : undefined
+      b > 0 && b * 2 < Math.min(w, d) && plain
+        ? roundedPlan(ox + b, oy + b, w - 2 * b, d - 2 * b, Math.max(0, part.round - b))
+        : undefined
     const inset =
       bevel === undefined
         ? undefined

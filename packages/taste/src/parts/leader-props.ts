@@ -10,6 +10,6 @@ export const leaderProps = {
   toSite: sites,
   start: choice(["none", "dot"], "none"),
   end: choice(["none", "arrow"], "none"),
-  backing: choice(["none", "photo"], "none"),
+  backing: choice(["none", "photo", "drawing"], "none"),
   emphasis,
 }

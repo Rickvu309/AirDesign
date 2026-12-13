@@ -20,8 +20,10 @@ export const room = {
     "{opacity.figure.shade.2}",
     "{opacity.figure.shade.3}",
   ] as const,
-  litBody: 0.85,
-  litShade: [0.55, 0.64, 0.72, 0.79],
+  finish: { base: 0.92, structure: 0.78, subject: 0.65 },
+  shadowReach: 0.3,
+  litBody: 0.48,
+  litShade: [-0.42, -0.19, 0.01, 0.22],
   marks: { tail: 0.2, dot: 0.18 },
 }
 

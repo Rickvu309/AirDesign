@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 import { BlockPropertyError } from "../../../tree/index.js"
 import { figureProblems, paintFigure, readScene } from "../../../families/figures/index.js"
 import { viseScene, viseSubtitle, viseTitle } from "./sample.js"
+import { room as drawingRoom } from "./testing/zbuffer.js"
 import { frameScene, trayScene } from "./testing/scenes.js"
 import { lattice, logPile, pairs, scales, woven } from "./testing/loose.js"
 import { column } from "./testing/worst.js"
@@ -15,20 +16,7 @@ import { machineScene } from "./testing/rounds.js"
 type Raw = Readonly<Record<string, unknown>>
 type Scene = { readonly parts: readonly Raw[] } & Raw
 
-const room = {
-  w: 900,
-  h: 500,
-  pad: 6,
-  shade: [
-    "{opacity.figure.shade.0}",
-    "{opacity.figure.shade.1}",
-    "{opacity.figure.shade.2}",
-    "{opacity.figure.shade.3}",
-  ],
-  litBody: 0.85,
-  litShade: [0.55, 0.64, 0.72, 0.79],
-  marks: { tail: 0.2, dot: 0.18 },
-} as const
+const room = { ...drawingRoom, w: 900, h: 500 }
 const sized = { tail: 0.2, dot: 0.18 }
 
 const plate = (at: number) => ({

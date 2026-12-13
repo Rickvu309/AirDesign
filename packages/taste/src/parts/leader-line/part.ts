@@ -21,6 +21,7 @@ export const leaderLine = definePart({
     haloWeight: "{part.leader-line.photo.haloWeight}",
     arrowHaloWeight: "{part.leader-line.photo.arrowHaloWeight}",
     weight: "{part.leader-line.weight}",
+    drawingHalo: "{part.leader-line.drawing.haloWeight}",
     colors: { default: "text2", emphasised: "accent1", muted: "text2" },
   },
   build: ({ name, from, to, fromSite, toSite, start, end, backing, emphasis }, settings) => {
@@ -46,6 +47,7 @@ export const leaderLine = definePart({
       },
     })
     if (backing === "none") return line(name, { var: settings.colors[emphasis] }, settings.weight)
+    const drawing = backing === "drawing"
     return {
       type: "frame",
       name: `${name} with halo`,
@@ -53,11 +55,13 @@ export const leaderLine = definePart({
       children: [
         line(
           `${name} halo`,
-          settings.photoHalo,
-          end === "arrow" ? settings.arrowHaloWeight : settings.haloWeight,
-          end === "arrow" ? undefined : settings.haloCap,
+          drawing ? { var: "background" } : settings.photoHalo,
+          drawing ? settings.drawingHalo : end === "arrow" ? settings.arrowHaloWeight : settings.haloWeight,
+          drawing || end === "arrow" ? undefined : settings.haloCap,
         ),
-        line(name, settings.photoInk, settings.photoWeight, end === "arrow" ? undefined : settings.photoCap),
+        drawing
+          ? line(name, { var: settings.colors[emphasis] }, settings.weight)
+          : line(name, settings.photoInk, settings.photoWeight, end === "arrow" ? undefined : settings.photoCap),
       ],
     }
   },

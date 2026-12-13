@@ -2,26 +2,14 @@ import { describe, expect, it } from "vitest"
 
 import { paintFigure, readScene } from "../../../families/figures/index.js"
 import { viseScene } from "./sample.js"
+import { room as drawingRoom } from "./testing/zbuffer.js"
 import { trayScene } from "./testing/scenes.js"
 
 type Flat = readonly [number, number]
 type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 type Raw = { readonly parts: readonly { readonly name: string; readonly kind: string }[] } & Record<string, unknown>
 
-const room = {
-  w: 1680,
-  h: 680,
-  pad: 6,
-  shade: [
-    "{opacity.figure.shade.0}",
-    "{opacity.figure.shade.1}",
-    "{opacity.figure.shade.2}",
-    "{opacity.figure.shade.3}",
-  ] as const,
-  litBody: 0.85,
-  litShade: [0.55, 0.64, 0.72, 0.79],
-  marks: { tail: 0.2, dot: 0.18 },
-}
+const room = { ...drawingRoom, w: 1680, h: 680 }
 const azimuths = Array.from({ length: 12 }, (_, at) => at * 30 - 165)
 const elevations = [15, 35, 60]
 const heights = [32, 64, 96, 32, 64, 32, 96]
@@ -132,14 +120,14 @@ describe("a figure's labels stand beside the machine", () => {
         },
       )
 
-  it("counts each label's point, words and line against the figure's layer cap", () => {
+  it("counts each label's anchors, words, line and halo against the figure's layer cap", () => {
     const pins = pinsOf(viseScene as unknown as Raw, 7)
     const painted = paintFigure(readScene({ ...viseScene, pins }), {
       ...room,
       labels: { w: 280, gap: 24, space: 16, line: 32, inset: 8, heights: heights.slice(0, 7) },
     })
     expect(painted.callouts).toHaveLength(7)
-    expect(painted.count).toBe(painted.layers.length + 28)
+    expect(painted.count).toBe(painted.layers.length + 42)
   })
 
   it("gives the drawing the whole room when it names no part", () => {

@@ -1,0 +1,153 @@
+{
+  "block": "figure",
+  "variant": "pump",
+  "definition": "sha256:7d0847dc719a791fa10674eddd7d67a15317db4b33e19cb90783e5f61e805cb1",
+  "checklist": "sha256:a030201d523d1d7bb43882e5b74a612995023cf20deefa80816a5204fe3961d4",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-13",
+  "images": {
+    "house": "sha256:af75e55fa53dff1b6031477339e145d8f5ecac850cc11e2613fb6146586b6578"
+  },
+  "answers": {
+    "house": {
+      "figure-real-object": {
+        "answer": "yes",
+        "evidence": "The hand pump has a long hinged lever and grip over a vertical piston rod, a flanged cylinder, a dial gauge, and bent pipes."
+      },
+      "figure-one-subject": {
+        "answer": "yes",
+        "evidence": "The long blue lever draws attention across the top of the pump. Its grip, the uprights, gauge and pipework use gray."
+      },
+      "figure-solid-depth": {
+        "answer": "yes",
+        "evidence": "The blue lever hides the middle of the rear mounting strips, and the pump head hides the upper part of the barrel flange. The bent inlet pipe meets the face of its block and disappears into it."
+      },
+      "figure-one-light": {
+        "answer": "yes",
+        "evidence": "The pump head and inlet block both have pale caps and darker right faces. The barrel shades toward its right edge, and the lever has a lighter top plane than its blue side."
+      },
+      "figure-parallel": {
+        "answer": "yes",
+        "evidence": "The piston rod, the tall gray uprights and the straight lower length of the inlet pipe stay vertical. The pump head and mounting plate share the same two edge directions."
+      },
+      "figure-lines-land": {
+        "answer": "yes",
+        "evidence": "The bent outlet pipe joins the side of the pump head and ends at the spout rim. The collar outlines close around the piston rod, and all callout text is outside the drawing."
+      },
+      "figure-labels": {
+        "answer": "yes",
+        "evidence": "Gauge, barrel and spout sit in a column to the left, with distinct leaders that end in dots. The lever callout sits to the right with a horizontal leader to a dot on the blue beam, clear of the other three leaders."
+      },
+      "figure-apart": {
+        "answer": "n/a",
+        "evidence": "No parts are drawn taken apart. The piston rod enters the collar on the pump head and the bent outlet pipe is seated in the head's side."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark headline has 17.37:1 contrast on white, and the gray hand pump subtitle has 6.16:1 on the same background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The gauge dot sits on the small round dial, the barrel dot sits on the tall cylinder, the spout dot sits on the downward outlet, and the lever dot sits on the blue beam."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The blue callout repeats the subtitle wording 'lever drives the piston rod,' and the outlet callout uses 'Spout,' the same word the subtitle uses."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars with category labels. 'Barrel' and 'Spout' name pump parts with lines ending in dots."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The callouts spell out 'Gauge reads the pressure,' 'Barrel,' 'Spout,' and 'Lever drives the piston rod' in full."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The blue lever callout has 5.69:1 contrast on white. The dark gauge, barrel and spout callouts each have 17.37:1."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:0da669cc6ceaa4e739d6c08fa92b2ec814f5623618dea05c25c06214f43c31bd",
+      "checklist": "sha256:a030201d523d1d7bb43882e5b74a612995023cf20deefa80816a5204fe3961d4",
+      "images": {
+        "house": "sha256:a4f4d12bde908424592e7a4a437825e79dbc7a496b0ae23bcde0d829c12ffcbf"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "figure-real-object": {
+            "answer": "yes",
+            "evidence": "The hand pump has a long hinged lever and grip over a vertical piston rod, a flanged cylinder, a dial gauge, and bent pipes."
+          },
+          "figure-one-subject": {
+            "answer": "yes",
+            "evidence": "The long blue lever draws attention across the top of the pump. Its grip, the uprights, gauge and pipework use gray."
+          },
+          "figure-solid-depth": {
+            "answer": "yes",
+            "evidence": "The blue lever hides the middle of the rear mounting strips, and the pump head hides the upper part of the barrel flange. The bent inlet pipe meets the face of its block and disappears into it."
+          },
+          "figure-one-light": {
+            "answer": "yes",
+            "evidence": "The pump head and inlet block both have pale caps and darker right faces. The barrel shades toward its right edge, and the lever has a lighter top plane than its blue side."
+          },
+          "figure-parallel": {
+            "answer": "yes",
+            "evidence": "The piston rod, the tall gray uprights and the straight lower length of the inlet pipe stay vertical. The pump head and mounting plate share the same two edge directions."
+          },
+          "figure-lines-land": {
+            "answer": "yes",
+            "evidence": "The bent outlet pipe joins the side of the pump head and ends at the spout rim. The collar outlines close around the piston rod, and all callout text is outside the drawing."
+          },
+          "figure-labels": {
+            "answer": "yes",
+            "evidence": "Gauge, barrel and spout sit in a column to the left, with distinct leaders that end in dots. The lever callout sits to the right with a horizontal leader to a dot on the blue beam, clear of the other three leaders."
+          },
+          "figure-apart": {
+            "answer": "n/a",
+            "evidence": "No parts are drawn taken apart. The piston rod enters the collar on the pump head and the bent outlet pipe is seated in the head's side."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark headline has 17.37:1 contrast on white, and the gray hand pump subtitle has 6.16:1 on the same background."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The gauge dot sits on the small round dial, the barrel dot sits on the tall cylinder, the spout dot sits on the downward outlet, and the lever dot sits on the blue beam."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The blue callout repeats the subtitle wording 'lever drives the piston rod,' and the outlet callout uses 'Spout,' the same word the subtitle uses."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars with category labels. 'Barrel' and 'Spout' name pump parts with lines ending in dots."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The callouts spell out 'Gauge reads the pressure,' 'Barrel,' 'Spout,' and 'Lever drives the piston rod' in full."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The blue lever callout has 5.69:1 contrast on white. The dark gauge, barrel and spout callouts each have 17.37:1."
+          }
+        }
+      }
+    }
+  ],
+  "imageDiffs": {
+    "house": {
+      "judgedHash": "sha256:a4f4d12bde908424592e7a4a437825e79dbc7a496b0ae23bcde0d829c12ffcbf",
+      "freshHash": "sha256:af75e55fa53dff1b6031477339e145d8f5ecac850cc11e2613fb6146586b6578",
+      "channelDelta": 8,
+      "percentOverDelta": 0.011043595679012346,
+      "maxChannelDelta": 39
+    }
+  }
+}

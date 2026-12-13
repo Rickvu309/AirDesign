@@ -13,6 +13,7 @@ export type Faces = {
   readonly outline: readonly Stroke[]
   readonly shades: readonly (readonly Stroke[])[]
   readonly creases: readonly Stroke[]
+  readonly bevel?: readonly Stroke[]
   readonly nested?: true
 }
 export type Mark = {
@@ -35,11 +36,13 @@ const unit = (a: Point): Point => scaled(a, 1 / (Math.hypot(...a) || 1))
 const centreOf = (ring: readonly Point[]) => scaled(ring.reduce(add, [0, 0, 0]), 1 / ring.length)
 
 export function shadeOf(normal: Point, view: View): number | undefined {
-  if (normal[2] > f.upward) return undefined
-  if (normal[2] < -f.upward) return 0
-  const flat = Math.hypot(normal[0], normal[1]) || 1
-  const lit = ((normal[0] * -view.sinA + normal[1] * view.cosA) / flat + 1) / 2
-  return Math.min(shadeCount - 1, Math.max(0, Math.floor(lit * shadeCount)))
+  const [x, y, up] = normal
+  if (up > f.upward) return undefined
+  if (up < -f.upward) return 0
+  const towardKey = y * view.cosA - x * view.sinA
+  const front = x * view.cosA + y * view.sinA
+  const light = f.ambient + towardKey * f.keyLight + front * f.fillLight + up * f.sky
+  return Math.min(shadeCount - 1, Math.max(0, Math.floor(light * shadeCount)))
 }
 
 export function kept(
@@ -141,10 +144,6 @@ export function facesOf(prism: Prism, view: View): Faces {
         )
       })
   const { inset } = prism
-  if (inset !== undefined) {
-    const flat = inset.points.map((point) => project(point, view))
-    creases.push(...runsOf(facing, true).map((run) => runOf(flat, inset.curved, run)))
-  }
   const points = [...near, ...far]
   const cut = [...nearCut, ...farCut]
   const hull = hullOf(points)
@@ -167,6 +166,18 @@ export function facesOf(prism: Prism, view: View): Faces {
     ),
     shades,
     creases,
+    ...(inset === undefined
+      ? {}
+      : {
+          bevel: [
+            { points: near, closed: true, curved },
+            {
+              points: inset.points.map((point) => project(point, view)).reverse(),
+              closed: true,
+              curved: [...inset.curved.slice(0, -1).reverse(), inset.curved.at(-1)!],
+            },
+          ],
+        }),
   }
 }
 

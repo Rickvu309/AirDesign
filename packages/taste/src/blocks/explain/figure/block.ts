@@ -15,7 +15,7 @@ import {
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
-import { type Scene, figureCaps, liveFigure, paintFigure, readScene } from "../../../families/figures/index.js"
+import { type Scene, figureCaps, liveFigure, paintFigure, readScene, seenAs } from "../../../families/figures/index.js"
 import { viseCamera, viseGroups, viseParts } from "./sample.js"
 
 type Fields = Readonly<Record<string, string | number | readonly number[]>>
@@ -36,13 +36,13 @@ const listed = <T extends Fields>(list: Property<readonly T[]>): Property<readon
   accepts: (value): value is readonly T[] => Array.isArray(value) && value.every(isObject),
 })
 
-const litOf =
-  ({ parts, highlight }: Scene) =>
-  (on: string) => {
-    const part = parts.find(({ name }) => name === on)
-    if (part === undefined) return false
-    return highlight === undefined ? part.tone === "lit" : part.name === highlight || part.group === highlight
-  }
+function litOf(scene: Scene) {
+  const seen = seenAs(scene)
+  const lit = new Set(
+    [...scene.parts, ...scene.arrows].filter((part) => seen(part).tone === "lit").map((part) => part.name),
+  )
+  return (on: string) => lit.has(on)
+}
 
 const labelsOf = (kit: Kit, scene: Scene) => {
   const w = kit.number("{sizing.figure.label.w}")
@@ -97,7 +97,7 @@ const looks = (kit: Kit, scene: Scene) => ({
     "{opacity.figure.shade.2}",
     "{opacity.figure.shade.3}",
   ].map((name) => kit.number(name as `{${string}}`)),
-  ...(kit.number("{sizing.rows.lightMarks}") > 0
+  ...(kit.lightOnDark
     ? {
         lift: {
           top: kit.number("{sizing.figure.lift.top}"),
@@ -110,6 +110,12 @@ const looks = (kit: Kit, scene: Scene) => ({
         },
       }
     : {}),
+  finish: {
+    base: kit.number("{sizing.figure.finish.base}"),
+    structure: kit.number("{sizing.figure.finish.structure}"),
+    subject: kit.number("{sizing.figure.finish.subject}"),
+  },
+  shadowReach: kit.number("{sizing.figure.shadow.reach}"),
   litBody: kit.number("{sizing.figure.lit.body}"),
   litShade: ["{sizing.figure.lit.0}", "{sizing.figure.lit.1}", "{sizing.figure.lit.2}", "{sizing.figure.lit.3}"].map(
     (name) => kit.number(name as `{${string}}`),
@@ -207,6 +213,8 @@ export const figure = defineBlock({
           fromSite: "c",
           toSite: "c",
           start: "dot",
+          backing: "drawing",
+          emphasis: lit(on) ? "emphasised" : "default",
         }),
       ]
     })

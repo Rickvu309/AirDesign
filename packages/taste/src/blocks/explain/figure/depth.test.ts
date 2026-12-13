@@ -2,26 +2,14 @@ import { describe, expect, it } from "vitest"
 
 import { paintFigure, readScene, type Scene } from "../../../families/figures/index.js"
 import { viseScene } from "./sample.js"
+import { room as drawingRoom } from "./testing/zbuffer.js"
 import { frameScene, trayScene } from "./testing/scenes.js"
 
 type Flat = readonly [number, number]
 type Solid = { readonly name: string; readonly footprint: readonly Flat[]; readonly z0: number; readonly z1: number }
 
 const radians = Math.PI / 180
-const room = {
-  w: 1200,
-  h: 700,
-  pad: 6,
-  shade: [
-    "{opacity.figure.shade.0}",
-    "{opacity.figure.shade.1}",
-    "{opacity.figure.shade.2}",
-    "{opacity.figure.shade.3}",
-  ] as const,
-  litBody: 0.85,
-  litShade: [0.55, 0.64, 0.72, 0.79],
-  marks: { tail: 0.2, dot: 0.18 },
-}
+const room = { ...drawingRoom, w: 1200, h: 700 }
 const azimuths = Array.from({ length: 12 }, (_, at) => at * 30 - 165)
 const elevations = [15, 35, 60]
 

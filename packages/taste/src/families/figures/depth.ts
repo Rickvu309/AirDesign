@@ -152,7 +152,7 @@ function spanOf(planes: readonly Plane[], view: View, [sx, sy]: Flat): readonly 
   return high - low > slack ? [low, high] : undefined
 }
 
-function clipped(subject: readonly Flat[], against: readonly Flat[]): readonly Flat[] {
+export function clipped(subject: readonly Flat[], against: readonly Flat[]): readonly Flat[] {
   let out = subject
   for (let at = 0; at < against.length && out.length > 0; at += 1) {
     const [ax, ay] = against[at]!

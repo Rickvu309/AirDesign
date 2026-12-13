@@ -1,5 +1,6 @@
 {
   "part.leader-line.weight": "{stroke.thin}",
+  "part.leader-line.drawing.haloWeight": "{stroke.heavy}",
   "part.leader-line.photo.ink": "#ffffff",
   "part.leader-line.photo.halo": "#000000",
   "part.leader-line.photo.weight": "{stroke.regular}",

@@ -145,8 +145,10 @@ describe("a figure whose arrows only show the ports", () => {
       h: 500,
       pad: 6,
       shade: [],
-      litBody: 0.85,
-      litShade: [0.55, 0.64, 0.72, 0.79],
+      finish: { base: 0.92, structure: 0.78, subject: 0.65 },
+      shadowReach: 0.3,
+      litBody: 0.48,
+      litShade: [-0.42, -0.19, 0.01, 0.22],
       marks: { tail: 0.2, dot: 0.18 },
     }
     for (const scene of [onPlate, portsOnly, workShown]) expect(paintFigure(readScene(scene), room).fits).toBe(true)
