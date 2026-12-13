@@ -184,6 +184,7 @@ export const architecture = defineBlock({
   ].join("\n\n"),
   layout: "graph",
   formOf,
+  fitWidth: true,
   minimum: ({ elements, links, zones }) => ({
     w:
       zones.length === 0 && !neighboursOnly(elements, links)
@@ -268,7 +269,7 @@ export const architecture = defineBlock({
       `${quote(name(pair[0]))} and ${quote(name(pair[1]))} would touch and read as one line: link fewer parts across the same gap, or list the parts in another order`,
     )
   },
-  build: (given, kit) => {
+  build: (given, kit, _form, width = kit.number("{layout.region.body.w}")) => {
     const links = given.links.map((link) => ({ ...link, over: link.over ?? "" }))
     const input = { ...given, links }
     const { elements, path, zones } = input
@@ -347,7 +348,10 @@ export const architecture = defineBlock({
     if (adjacent) checkLinks(links, rankOf, { zoned: false, neighboursOnly: true, refuse, needsOver: false })
     const columns = layers.map((layer) => elements.filter((element) => element.layer.trim() === layer))
     const room =
-      visual && adjacent && columns.every((column) => column.length <= 2)
+      visual &&
+      width >= kit.number("{layout.region.body.w}") &&
+      adjacent &&
+      columns.every((column) => column.length <= 2)
         ? columnRoom(kit, layers, rankOf, links)
         : undefined
     const symbols = room !== undefined

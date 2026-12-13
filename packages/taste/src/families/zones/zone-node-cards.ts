@@ -98,7 +98,7 @@ export function cardsFor(
             align: beside || (cards === "service" && cardWidth === undefined) ? "left" : "center",
             emphasis: path.includes(name) || shaded.includes(name) ? "emphasised" : "default",
             ...(cards === "symbol" || cards === "service"
-              ? { tone: shaded.includes(name) ? "quiet" : "plain" }
+              ? { tone: cards === "symbol" || shaded.includes(name) ? "quiet" : "plain" }
               : shaded.includes(name)
                 ? { tone: "light" }
                 : {}),

@@ -155,6 +155,7 @@ function zonedSystem(
   top: number,
   side: Sides,
   kit: Kit,
+  banded: boolean,
   stacks?: StackRows,
 ) {
   const inset = kit.number("{part.boundary.zone.inset}")
@@ -230,7 +231,11 @@ function zonedSystem(
           layout: { mode: "column", gap: 0, padding: { ...flat, t: lower }, align: "top-left" },
         },
         children: [
-          kit.part("boundary", { name: key, outline: "titled" }, { ...fixedWidth(width), children: [column] }),
+          kit.part(
+            "boundary",
+            { name: key, outline: banded ? "band" : "titled" },
+            { ...fixedWidth(width), children: [column] },
+          ),
         ],
       } satisfies LayoutFrame
     })
@@ -446,6 +451,7 @@ export function zoneLayout(
       fixed ? top : 0,
       side,
       kit,
+      cards === "symbol" && zones.length === 0,
       stacks,
     )
     const clear = bands.length === 0 ? gutters : bandGutters(gutters, inset)

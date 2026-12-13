@@ -15,7 +15,7 @@ export const boundary = definePart({
   props: {
     name: text("Group"),
     emphasis,
-    outline: choice(["dashed", "contents", "zone", "titled"], "dashed"),
+    outline: choice(["dashed", "contents", "zone", "titled", "band"], "dashed"),
     icon: text(""),
   },
   variants: emphases,
@@ -43,7 +43,7 @@ export const boundary = definePart({
       { style: useZoneHeading && emphasis === "muted" ? "caption" : "label", alignV: "center" },
     )
     const labeled = !useZoneHeading || name.trim() !== ""
-    if (outline === "zone" || outline === "titled") {
+    if (outline === "zone" || outline === "titled" || outline === "band") {
       const framed = outline === "zone"
       const heading = rowFrame(
         `${name} heading`,
@@ -60,11 +60,17 @@ export const boundary = definePart({
         {
           sizing: hugging,
           gap: zone.gap,
-          padding: framed ? { t: zone.inset, r: zone.inset, b: zone.inset, l: zone.inset } : noPadding,
+          padding: framed
+            ? { t: zone.inset, r: zone.inset, b: zone.inset, l: zone.inset }
+            : outline === "band"
+              ? { ...noPadding, t: zone.gap }
+              : noPadding,
           align: framed ? "top-left" : "top-center",
         },
         [...(labeled || icon !== "" ? [heading] : []), columnFrame(`${name} parts`, { sizing: hugging }, content)],
       )
+      if (outline === "band")
+        return { ...frame, props: { ...frame.props, fills: [{ kind: "solid", color: { var: "background2" } }] } }
       return framed ? { ...frame, props: { ...frame.props, strokes, stroke } } : frame
     }
     const frame = rowFrame(
