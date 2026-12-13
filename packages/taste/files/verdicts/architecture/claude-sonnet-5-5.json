@@ -1,72 +1,72 @@
 {
   "block": "architecture",
-  "definition": "sha256:825cf757effaab83fe6d9119f5a36b3f09576cef025156ffef8cdc333cef78e6",
+  "definition": "sha256:eea3011e2fd469de2e165879ffef6c1bb0426b9abc121d4523f7b046fb391788",
   "checklist": "sha256:76c47d7c6cd79b0beff69a9b91e52bfd05107ec95790c901948b8979f8479f63",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-13",
   "images": {
-    "house": "sha256:13b4191924cab240eb3b7a51beec05b29c8de6db2f4be04608d98575c4b203a5"
+    "house": "sha256:d9b1770887c0a1e821acf73c2f93db65cce80ad6d66d092d031c34b77dd3c7cd"
   },
   "answers": {
     "house": {
       "architecture-key": {
         "answer": "yes",
-        "evidence": "Bottom key explains the grey arrow (call or data flow: what [how]), the blue-bordered box (highlighted path) and the dashed box (layer); the in-place line labels are not repeated there."
+        "evidence": "Key under the layers lists a grey arrow 'Action [protocol]', a blue box 'Part on the path', a bold blue arrow 'Link on the path' and a dashed box 'Layer'; layer names and node names are not repeated in it."
       },
       "architecture-one-way-lines": {
         "answer": "yes",
-        "evidence": "Each of the four elbow lines ends in a single arrowhead, going from Web shop and Mobile app into Orders API and from Orders API down to Orders DB and Ledger; no line is bidirectional."
+        "evidence": "Four elbow lines (Web shop and Mobile app down to Orders API, Orders API down to Orders DB and Ledger) each end in a single arrowhead at the dependency; no line is double-headed and no return exchange is drawn."
       },
       "architecture-line-labels": {
         "answer": "yes",
-        "evidence": "Lines read 'Places orders [HTTPS]', 'Reads and writes orders [SQL]' and 'Records payments [SQL]', each stating intent in the arrow's direction and more specific than 'Uses'."
+        "evidence": "Lines read 'Places orders [HTTPS]' (twice), 'Writes orders [SQL]' and 'Records payments [SQL]', each a specific verb phrase reading downward in the arrow direction, not a bare 'Uses'."
       },
       "architecture-protocol": {
         "answer": "yes",
-        "evidence": "Every line between separate containers names its protocol in brackets: [HTTPS] on both client lines and [SQL] on both database lines."
+        "evidence": "Every line between separately running containers names its protocol in brackets: [HTTPS] on the two client lines and [SQL] on the two data lines."
       },
       "architecture-one-level": {
         "answer": "yes",
-        "evidence": "All six nodes are containers (React web app, Kotlin mobile app, Node.js API, two PostgreSQL databases); no internal components are drawn."
+        "evidence": "Five containers (Web shop, Mobile app, Orders API, Orders DB, Ledger), each with a technology line such as React, Kotlin, Node.js or PostgreSQL; no internal components are drawn."
       },
       "architecture-group-named": {
         "answer": "yes",
-        "evidence": "The three dashed bands carry the names Clients, Services and Data at their left edges."
+        "evidence": "The three dashed bands are labelled at their left edge: Clients, Services and Data."
       },
       "architecture-consistent-lines": {
         "answer": "yes",
-        "evidence": "All four relationships use the same thin grey solid line with one filled triangle arrowhead."
+        "evidence": "All four lines share one weight, elbow routing and a single arrowhead; the only difference is grey versus bold blue, which the key explains as 'Link on the path' versus a plain action. Same-kind links on the highlighted path are both bold blue."
       },
       "architecture-group-enclosure": {
         "answer": "yes",
-        "evidence": "Web shop and Mobile app sit inside the dashed Clients band, Orders API inside Services, and Orders DB and Ledger inside Data, so the groups are enclosed and not only coloured."
+        "evidence": "Web shop and Mobile app sit inside one dashed Clients band, Orders API inside Services, Orders DB and Ledger inside Data; grouping is by enclosure, not colour."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Each node has a bold name at the top: Web shop, Mobile app, Orders API, Orders DB, Ledger."
+        "evidence": "Each of the five nodes shows a bold name: Web shop, Mobile app, Orders API, Orders DB, Ledger."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text sits on pale grey node fills, and the grey band names sit on white, all well above 4.5:1."
+        "evidence": "Dark navy node text on pale grey or pale blue fills, and mid-grey technology lines on pale grey, all look well above 4.5:1; band names are dark grey on white."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack in this diagram; the key lists a line, a blue box and a dashed box as the node and line styles."
+        "evidence": "No stack: there are no stacked segments, only four connected nodes in three dashed bands, and the key lists line, box and layer styles."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The key is a single row of swatches and text under the diagram, with no enclosing frame around it."
+        "evidence": "The key is a single row of swatches and text under the Data band with no surrounding frame or panel."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Key entries match marks by shape and line style: an arrow line, a blue-outlined rectangle and a dashed rectangle, each with a direct text label."
+        "evidence": "Key swatches differ by shape and border: a line with arrowhead, a filled box with blue border, a thick blue arrow and a dashed empty box, so they match marks by form and weight as well as colour."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Key text is dark slate on white and is clearly legible at well over 4.5:1."
+        "evidence": "Key text is dark navy on white at a large size, and the grey and blue swatches are clearly visible."
       }
     }
   },
@@ -227,6 +227,74 @@
           "legend-contrast": {
             "answer": "yes",
             "evidence": "Dark navy 'Highlighted path' text on white background, high contrast."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:825cf757effaab83fe6d9119f5a36b3f09576cef025156ffef8cdc333cef78e6",
+      "checklist": "sha256:76c47d7c6cd79b0beff69a9b91e52bfd05107ec95790c901948b8979f8479f63",
+      "images": {
+        "house": "sha256:13b4191924cab240eb3b7a51beec05b29c8de6db2f4be04608d98575c4b203a5"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "architecture-key": {
+            "answer": "yes",
+            "evidence": "Bottom key explains the grey arrow (call or data flow: what [how]), the blue-bordered box (highlighted path) and the dashed box (layer); the in-place line labels are not repeated there."
+          },
+          "architecture-one-way-lines": {
+            "answer": "yes",
+            "evidence": "Each of the four elbow lines ends in a single arrowhead, going from Web shop and Mobile app into Orders API and from Orders API down to Orders DB and Ledger; no line is bidirectional."
+          },
+          "architecture-line-labels": {
+            "answer": "yes",
+            "evidence": "Lines read 'Places orders [HTTPS]', 'Reads and writes orders [SQL]' and 'Records payments [SQL]', each stating intent in the arrow's direction and more specific than 'Uses'."
+          },
+          "architecture-protocol": {
+            "answer": "yes",
+            "evidence": "Every line between separate containers names its protocol in brackets: [HTTPS] on both client lines and [SQL] on both database lines."
+          },
+          "architecture-one-level": {
+            "answer": "yes",
+            "evidence": "All six nodes are containers (React web app, Kotlin mobile app, Node.js API, two PostgreSQL databases); no internal components are drawn."
+          },
+          "architecture-group-named": {
+            "answer": "yes",
+            "evidence": "The three dashed bands carry the names Clients, Services and Data at their left edges."
+          },
+          "architecture-consistent-lines": {
+            "answer": "yes",
+            "evidence": "All four relationships use the same thin grey solid line with one filled triangle arrowhead."
+          },
+          "architecture-group-enclosure": {
+            "answer": "yes",
+            "evidence": "Web shop and Mobile app sit inside the dashed Clients band, Orders API inside Services, and Orders DB and Ledger inside Data, so the groups are enclosed and not only coloured."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each node has a bold name at the top: Web shop, Mobile app, Orders API, Orders DB, Ledger."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text sits on pale grey node fills, and the grey band names sit on white, all well above 4.5:1."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack in this diagram; the key lists a line, a blue box and a dashed box as the node and line styles."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key is a single row of swatches and text under the diagram, with no enclosing frame around it."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Key entries match marks by shape and line style: an arrow line, a blue-outlined rectangle and a dashed rectangle, each with a direct text label."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key text is dark slate on white and is clearly legible at well over 4.5:1."
           }
         }
       }

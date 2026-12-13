@@ -1,73 +1,73 @@
 {
   "block": "architecture",
   "variant": "zoned",
-  "definition": "sha256:68a13242c862048e8b77b017e7323d368fdeca1fd80591ae62477332234cd8fe",
+  "definition": "sha256:82af9d21d97b70de7002beb45d68296c1e1a1702a393e2bfa9d071658296e7c5",
   "checklist": "sha256:76c47d7c6cd79b0beff69a9b91e52bfd05107ec95790c901948b8979f8479f63",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-13",
   "images": {
-    "house": "sha256:d14031a3f86e30ac8e3ce18a432a813aaf7993854da65f2aa9984365abe02087"
+    "house": "sha256:62f6b44076228e557a0094bbd679afe8032b1dd89b1f405a760fa31245aca142"
   },
   "answers": {
     "house": {
       "architecture-key": {
         "answer": "yes",
-        "evidence": "Key below the Order network explains the arrow, the blue-outlined node box and the dashed zone border ('Where parts run (cloud, network or subnet)'), without restating the zone names."
+        "evidence": "The key row below the Order network box covers the one blue arrow 'Action [protocol]', the blue-bordered box 'Part on the path' and the dashed box 'Network zone', the only line and border styles in the drawing, without restating the zone names."
       },
       "architecture-one-way-lines": {
         "answer": "yes",
-        "evidence": "The only connector runs left to right from Front end to Orders API with one arrowhead at the Orders API edge."
+        "evidence": "The single line runs from Front end in the Public subnet to Orders API in the Private subnet with one blue arrowhead at the Orders API end."
       },
       "architecture-line-labels": {
         "answer": "yes",
-        "evidence": "The single horizontal connector carries 'Gets ID [TLS]', read left to right with the arrow and more specific than 'Uses'."
+        "evidence": "The one line is labelled 'Gets ID [TLS]' midway, which reads left to right in the arrow's direction and states the call's intent rather than a bare 'Uses'."
       },
       "architecture-protocol": {
         "answer": "yes",
-        "evidence": "The link between the React front end in the public subnet and the Go API in the private subnet names [TLS] as its protocol."
+        "evidence": "The link between the separately running Front end (Web app, React) and Orders API (API, Go) names TLS in brackets in its label."
       },
       "architecture-one-level": {
         "answer": "yes",
-        "evidence": "Both nodes are containers (Web app: React, API: Go) placed in deployment zones; no code-level components are drawn."
+        "evidence": "Both nodes are containers with a type and technology line, nested only in deployment zones; neither box breaks down into internal components."
       },
       "architecture-group-named": {
         "answer": "yes",
-        "evidence": "All three dashed zones carry an icon and grey bold name: Order network, Public subnet, Private subnet."
+        "evidence": "All three dashed zones carry a grey name with a small coloured icon at top left: Order network (purple cloud), Public subnet (green lock) and Private subnet (teal lock)."
       },
       "architecture-consistent-lines": {
         "answer": "yes",
-        "evidence": "There is one relationship, drawn as a thin solid grey straight line with one filled arrowhead, matching the arrow in the key."
+        "evidence": "There is only one relationship, drawn as one straight blue line of even weight with a single filled head, matching the blue arrow swatch in the key."
       },
       "architecture-group-enclosure": {
         "answer": "yes",
-        "evidence": "Front end is enclosed in the Public subnet dashed box and Orders API in the Private subnet box, both nested inside the Order network box."
+        "evidence": "Front end sits inside the Public subnet dashed box and Orders API inside the Private subnet dashed box, and both subnets sit inside the outer Order network dashed box."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Under each icon the node shows a bold name, 'Front end' under the globe and 'Orders API' under the orange hexagon."
+        "evidence": "Both nodes show a bold centred name under their icon: Front end under a globe, Orders API under an orange hexagon tile."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Node text such as '[API: Go]' and 'Shows orders by ID' is near-black on the pale grey box fill, well above 4.5:1."
+        "evidence": "Node text is dark navy on the pale blue fill in both boxes, about 13.6:1, including the smaller 'Web app, React' and 'API, Go' lines."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack with a separate key: the image shows two container boxes in nested dashed network zones with one labelled arrow."
+        "evidence": "No stack here: the image shows two containers in nested dashed network zones joined by one arrow, with a three-entry notation key below."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The key is a single unframed row of three entries on white, left-aligned below the Order network boundary."
+        "evidence": "The three key entries are centred on bare white under the outer zone with no surrounding box."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Key swatches are shapes, an arrow, a blue-outlined box and a dashed box, each matched to the same shape in the diagram."
+        "evidence": "The key swatches differ by shape and stroke: an arrow for the action, a solid blue-bordered rectangle for path parts and a grey dashed rectangle for zones."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Key text 'Where parts run (cloud, network or subnet)' is dark grey on white, above 4.5:1."
+        "evidence": "Key text such as 'Network zone' is near-black on white, about 17:1."
       }
     }
   },
@@ -228,6 +228,74 @@
           "legend-contrast": {
             "answer": "yes",
             "evidence": "Key text is dark navy on white, above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:68a13242c862048e8b77b017e7323d368fdeca1fd80591ae62477332234cd8fe",
+      "checklist": "sha256:76c47d7c6cd79b0beff69a9b91e52bfd05107ec95790c901948b8979f8479f63",
+      "images": {
+        "house": "sha256:d14031a3f86e30ac8e3ce18a432a813aaf7993854da65f2aa9984365abe02087"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "architecture-key": {
+            "answer": "yes",
+            "evidence": "Key below the Order network explains the arrow, the blue-outlined node box and the dashed zone border ('Where parts run (cloud, network or subnet)'), without restating the zone names."
+          },
+          "architecture-one-way-lines": {
+            "answer": "yes",
+            "evidence": "The only connector runs left to right from Front end to Orders API with one arrowhead at the Orders API edge."
+          },
+          "architecture-line-labels": {
+            "answer": "yes",
+            "evidence": "The single horizontal connector carries 'Gets ID [TLS]', read left to right with the arrow and more specific than 'Uses'."
+          },
+          "architecture-protocol": {
+            "answer": "yes",
+            "evidence": "The link between the React front end in the public subnet and the Go API in the private subnet names [TLS] as its protocol."
+          },
+          "architecture-one-level": {
+            "answer": "yes",
+            "evidence": "Both nodes are containers (Web app: React, API: Go) placed in deployment zones; no code-level components are drawn."
+          },
+          "architecture-group-named": {
+            "answer": "yes",
+            "evidence": "All three dashed zones carry an icon and grey bold name: Order network, Public subnet, Private subnet."
+          },
+          "architecture-consistent-lines": {
+            "answer": "yes",
+            "evidence": "There is one relationship, drawn as a thin solid grey straight line with one filled arrowhead, matching the arrow in the key."
+          },
+          "architecture-group-enclosure": {
+            "answer": "yes",
+            "evidence": "Front end is enclosed in the Public subnet dashed box and Orders API in the Private subnet box, both nested inside the Order network box."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Under each icon the node shows a bold name, 'Front end' under the globe and 'Orders API' under the orange hexagon."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Node text such as '[API: Go]' and 'Shows orders by ID' is near-black on the pale grey box fill, well above 4.5:1."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key: the image shows two container boxes in nested dashed network zones with one labelled arrow."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key is a single unframed row of three entries on white, left-aligned below the Order network boundary."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Key swatches are shapes, an arrow, a blue-outlined box and a dashed box, each matched to the same shape in the diagram."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key text 'Where parts run (cloud, network or subnet)' is dark grey on white, above 4.5:1."
           }
         }
       }

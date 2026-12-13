@@ -408,7 +408,18 @@ export function zoneLayout(
     const height = cardHeightOf(parts, card, kit, !stacked, cards)
     const stacks = stacked
       ? stackRows(
-          { parts, bands, columnZones: zoneBottoms(row, inset), ancestors, ordered, next, vertical, card, height },
+          {
+            parts,
+            bands,
+            columnZones: zoneBottoms(row, inset),
+            ancestors,
+            ordered,
+            next,
+            vertical,
+            card,
+            height,
+            headRoom,
+          },
           kit,
         )
       : undefined

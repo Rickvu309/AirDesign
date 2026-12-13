@@ -103,15 +103,6 @@ export const systemContext = defineBlock({
       : pair
         ? [slots.left, slots.right]
         : [slots.left, slots.top, slots.bottom, slots.right]
-    const badgeSpace = (key: string) =>
-      gridTrack(
-        `Badge space: ${key}`,
-        { row: 0, col: 0 },
-        {
-          w: 0,
-          h: "{part.avatar.size.badge}",
-        },
-      )
     const cards: Child[] = []
     const arrows: Child[] = []
     for (const [at, neighbour] of [...all.values()].entries()) {
@@ -132,11 +123,13 @@ export const systemContext = defineBlock({
         {
           name: `Neighbour: ${key}`,
           text: name,
-          type: kind === "person" ? "Person" : "Software System",
+          type: kind === "person" ? "Person" : "Software system",
+          detail: "service",
+          icon: kind === "person" ? "user-round" : "",
           does: description,
           size: "detail",
           inset: "compact",
-          align: "center",
+          align: kind === "person" ? "left" : "center",
         },
         { sizing: { w: "fill", h: row === slots.left.row ? "fill" : "hug" } },
       )
@@ -149,14 +142,7 @@ export const systemContext = defineBlock({
             padding: col === slots.top.col ? { ...flat, l: "{space.150}", r: "{space.150}" } : flat,
             align: "center-center",
           },
-          [
-            ...(kind === "person"
-              ? [kit.part("avatar", { name: `Person icon: ${key}`, person: name, appearance: "person", size: "badge" })]
-              : row === slots.left.row
-                ? [badgeSpace(key)]
-                : []),
-            body,
-          ],
+          [body],
         ),
       )
       const focus = "System in scope"
@@ -185,7 +171,7 @@ export const systemContext = defineBlock({
         padding: flat,
       },
       [
-        kit.part("header", { name: "Heading", text: `System Context diagram for ${system.trim()}`, size: "small" }),
+        kit.part("header", { name: "Heading", text: `${system.trim()} system context`, size: "small" }),
         gridFrame(
           "Context",
           {
@@ -227,15 +213,16 @@ export const systemContext = defineBlock({
                 sizing: { w: "fill", h: "fill" },
                 layout: { mode: "column", gap: 0, padding: flat, align: "top-center" },
                 children: [
-                  badgeSpace("Focus"),
                   kit.part(
                     "node",
                     {
                       name: "System in scope",
                       text: system,
-                      type: "Software System",
+                      type: "Software system",
+                      detail: "service",
                       does: description,
-                      tone: "soft",
+                      tone: "light",
+                      emphasis: "emphasised",
                       size: "detail",
                       inset: "compact",
                       align: "center",
@@ -249,11 +236,19 @@ export const systemContext = defineBlock({
             ...arrows,
           ],
         ),
-        kit.part("label", {
-          name: "Key",
-          text: "**Key:** Tinted box: system in scope; Plain box: external system\nPerson icon: person; Arrow: direction of interaction",
-          size: "caption",
-        }),
+        kit.part(
+          "legend",
+          {
+            name: "Key",
+            sampleSize: "diagram",
+            entries: [
+              { part: "swatch", props: { mark: "highlighted-node" }, words: "System in scope" },
+              { part: "swatch", props: { mark: "part" }, words: "Outside the system" },
+              { part: "arrow", words: "Direction of interaction" },
+            ],
+          },
+          { sizing: { w: "fill", h: "hug" } },
+        ),
         ...(abbreviations.trim()
           ? [kit.part("label", { name: "Abbreviations", text: abbreviations, size: "caption" })]
           : []),

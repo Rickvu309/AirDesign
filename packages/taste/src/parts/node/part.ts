@@ -36,7 +36,7 @@ export const node = definePart({
     type: text(""),
     technology: text(""),
     does: text(""),
-    detail: choice(["description", "duration"], "description"),
+    detail: choice(["description", "duration", "service"], "description"),
     textPart: choice(["node", "label"], "node"),
     detailPart: choice(["text", "tag", "value-label"], "text"),
     treatment: choice(["shape", "card", "panel"], "shape"),
@@ -166,9 +166,12 @@ export const node = definePart({
         ],
       }
     }
-    const kindOf = [type, technology].filter((each) => each !== "").join(": ")
-    const separate = detailPart !== "text" && does.trim() !== ""
-    const detail = [kindOf === "" ? "" : `[${kindOf}]`, separate ? "" : does].filter((each) => each !== "")
+    const serviceDetail = detailKind === "service"
+    const kindOf = [type, technology].filter(Boolean).join(serviceDetail ? ", " : ": ")
+    const separate = !serviceDetail && detailPart !== "text" && does.trim() !== ""
+    const detail = [serviceDetail || kindOf === "" ? "" : `[${kindOf}]`, separate ? "" : does].filter(
+      (each) => each !== "",
+    )
     const plain = context === "" && detail.length === 0 && !separate
     const said = plain ? words : { ...words, text: nodeWords({ text: words.text, context, detail }) }
     const step = kind === "step"
@@ -179,9 +182,19 @@ export const node = definePart({
       detailKind === "duration"
         ? nodeDetailText({ ...said, emphasis: ink }, inset === "compact" ? compactInset : insets.detail)
         : textLayer({ ...said, emphasis: ink }, { style: styles[size], bold })
-    const detailLayer = separate
-      ? textLayer({ name: `${words.name} detail`, text: does, emphasis: ink, align: words.align }, { style: "caption" })
-      : undefined
+    const last = serviceDetail ? kindOf : separate ? does : ""
+    const detailLayer =
+      last === ""
+        ? undefined
+        : textLayer(
+            {
+              name: `${words.name} detail`,
+              text: last,
+              emphasis: serviceDetail && tone !== "light" ? "muted" : ink,
+              align: words.align,
+            },
+            { style: "caption" },
+          )
     const titleText = layer.props?.text
     const detailText = detailLayer?.props?.text
     if (typeof titleText !== "object") throw new Error("node: its name draws as text")
@@ -216,7 +229,9 @@ export const node = definePart({
         stroke: { weight: ringed?.weight ?? weight, align: "inside", dash: dashed ? "dash" : "solid" },
       },
     }
-    return icon === "" || !step ? shaped : serviceCard(shaped, icon, padding, service)
+    return icon === "" || !step
+      ? shaped
+      : serviceCard(shaped, icon, padding, service, serviceDetail && words.align === "left")
   },
 })
 
@@ -225,6 +240,7 @@ function serviceCard(
   icon: string,
   padding: number | `{${string}}`,
   { icon: side, gap, stroke }: { icon: `{${string}}`; gap: `{${string}}`; stroke: `{${string}}` },
+  beside: boolean,
 ): TemplateNode {
   const { text: words, fills, strokes, stroke: edge } = shaped.props ?? {}
   if (typeof words !== "object") throw new Error("node: its name draws as text")
@@ -237,10 +253,10 @@ function serviceCard(
       ...(strokes === undefined ? {} : { strokes }),
       ...(edge === undefined ? {} : { stroke: edge }),
       layout: {
-        mode: "column",
+        mode: beside ? "row" : "column",
         gap,
         padding: { t: padding, r: padding, b: padding, l: padding },
-        align: "top-center",
+        align: beside ? "center-left" : "top-center",
       },
     },
     children: [

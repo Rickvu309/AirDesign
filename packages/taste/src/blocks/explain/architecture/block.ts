@@ -1,7 +1,7 @@
 import { type NodeId, propOf } from "@airdesign/doom"
 import { BlockPropertyError, choice, items, names, counts, quote } from "../../../tree/index.js"
 import { type Child, columnFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
-import type { Kit } from "../../../parts/index.js"
+import type { Kit, LegendEntry } from "../../../parts/index.js"
 import { architectureIcons, architectureZones } from "./architecture-icons.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import {
@@ -11,6 +11,7 @@ import {
   ranksOf,
   zoneLayout,
   type Zone,
+  type ZoneLink,
   type ZonePart,
 } from "../../../families/zones/index.js"
 import { cardHeightOf, cardsFor } from "../../../families/zones/index.js"
@@ -103,14 +104,28 @@ const refuse = (field: string, note: string): never => {
   throw new BlockPropertyError(field, `architecture: ${note}`)
 }
 
-function keyOf(kit: Kit, path: boolean, zoned: boolean, how = true, boxed = true): Child {
-  const group = zoned ? "Where parts run (cloud, network or subnet)" : "Layer"
-  const entries = [
-    { part: "arrow", words: how ? "Call or data flow: what [how]" : "Call or data flow" },
-    ...(path ? [{ part: "swatch", props: { mark: "path" }, words: "Highlighted path" }] : []),
-    ...(boxed ? [{ part: "swatch", props: { mark: "group" }, words: group }] : []),
+const onPath = (path: readonly string[], from: string, to: string) =>
+  path.some((name, at) => name === to && path[at - 1] === from)
+
+function keyOf(
+  kit: Kit,
+  { path, links }: { readonly path: readonly string[]; readonly links: readonly ZoneLink[] },
+  group?: string,
+): Child {
+  const protocol = links.some(({ says = "", over }) => says.trim() !== "" && over.trim() !== "")
+  const all = links.every(({ from, to }) => onPath(path, from, to))
+  const entries: LegendEntry[] = [
+    {
+      part: "arrow",
+      props: { emphasis: all ? "emphasised" : "default" },
+      words: protocol ? "Action [protocol]" : "Call or data flow",
+    },
   ]
-  return kit.part("legend", { name: "Key", entries, sampleSize: "diagram" }, { sizing: { w: "fill", h: "hug" } })
+  if (path.length > 0) entries.push({ part: "swatch", props: { mark: "highlighted-node" }, words: "Part on the path" })
+  if (!all && path.length > 1)
+    entries.push({ part: "arrow", props: { emphasis: "emphasised" }, words: "Link on the path" })
+  if (group) entries.push({ part: "swatch", props: { mark: "group" }, words: group })
+  return kit.part("legend", { name: "Key", entries, sampleSize: "diagram" }, { sizing: { w: "hug", h: "hug" } })
 }
 
 export const architecture = defineBlock({
@@ -122,7 +137,7 @@ export const architecture = defineBlock({
   guidance: [
     "Use `system-context` to show the system boundary and its external actors. Use `sequence-diagram` to show messages in order, with separate calls and replies.",
     `List two to ${String(rules.layers)} layers in request order, or up to ${String(rules.zoned)} with zones. Give each layer up to ${String(rules.across)} cards and the whole diagram up to ${String(rules.elements)}. Give each part a short name, a type, a technology and its job. Keep neighbouring layers together inside each zone. Split the system at a boundary if links or captions crowd the slide. Size auto uses the slide limits first. Poster uses the wide page and numbers the path links; give those links \`says\` for the Steps panel.`,
-    'Link parts in neighbouring layers. Without zones a link may also join two parts in one layer or skip a layer: the diagram then sets each layer as a column, so list two parts linked inside a layer next to each other. Keep one link per pair, from caller to receiver. Give the protocol in `over` when the brief names one, and leave it out when it does not. Without zones, say what the link does in two words or more in `says` and include any reply in that label, such as "Charges cards, gets receipts". Supply both `elements` and `links` for a new system. Set `path: []` or list the parts of one linked route in order.',
+    'Link parts in neighbouring layers. Without zones a link may also join two parts in one layer or skip a layer: the diagram then sets each layer as a column, so list two parts linked inside a layer next to each other. Keep one link per pair, from caller to receiver. Give the protocol in `over` when the brief names one, and leave it out when it does not. Without zones, say what the link does in two words or more in `says` and include any reply in that label, such as "Charges cards, gets receipts". Supply both `elements` and `links` for a new system. Set `path: []` or list the parts of one linked route in calling order.',
     architectureZones,
     architectureIcons,
   ].join("\n\n"),
@@ -141,26 +156,43 @@ export const architecture = defineBlock({
       [
         {
           name: "Web shop",
+          icon: "monitor",
           layer: "Clients",
           type: "Web app",
           technology: "React",
-          does: "Shows the catalogue and basket",
+          does: "Shows the basket",
         },
         {
           name: "Mobile app",
+          icon: "smartphone",
           layer: "Clients",
-          type: "Mobile app",
+          type: "Native app",
           technology: "Kotlin",
-          does: "Lets shoppers reorder",
+          does: "Reorders items",
         },
-        { name: "Orders API", layer: "Services", type: "API", technology: "Node.js", does: "Prices and books orders" },
-        { name: "Orders DB", layer: "Data", type: "Database", technology: "PostgreSQL", does: "Holds orders" },
         {
-          name: "Ledger",
+          name: "Orders API",
+          icon: "server",
+          layer: "Services",
+          type: "API",
+          technology: "Node.js",
+          does: "Prices each order",
+        },
+        {
+          name: "Orders DB",
+          icon: "database",
           layer: "Data",
           type: "Database",
           technology: "PostgreSQL",
-          does: "Records each payment once",
+          does: "Holds orders",
+        },
+        {
+          name: "Ledger",
+          icon: "book-open",
+          layer: "Data",
+          type: "Database",
+          technology: "PostgreSQL",
+          does: "Logs each payment",
         },
       ],
       { min: 2, max: poster.elements, deferMax: true },
@@ -171,7 +203,7 @@ export const architecture = defineBlock({
       [
         { from: "Web shop", to: "Orders API", says: "Places orders", over: "HTTPS" },
         { from: "Mobile app", to: "Orders API", says: "Places orders", over: "HTTPS" },
-        { from: "Orders API", to: "Orders DB", says: "Reads and writes orders", over: "SQL" },
+        { from: "Orders API", to: "Orders DB", says: "Writes orders", over: "SQL" },
         { from: "Orders API", to: "Ledger", says: "Records payments", over: "SQL" },
       ],
       { min: 1, max: poster.links, deferMax: true },
@@ -238,6 +270,9 @@ export const architecture = defineBlock({
           growth: kit.number("{sizing.architecture.growth}"),
           neighboursOnly: true,
           routing: "lanes",
+          headRoom: path.length > 1 ? kit.number("{space.500}") : 0,
+          emphasisePath: true,
+          shaded: path,
           cards: "bracketed",
           needsOver: false,
           refuse,
@@ -252,7 +287,7 @@ export const architecture = defineBlock({
           gap: "{gap.group}",
           align: "center-center",
         },
-        [child, ...(path.length < 2 ? [] : [keyOf(kit, true, true)])],
+        [child, ...(path.length === 0 ? [] : [keyOf(kit, input, "Network zone")])],
       )
     }
     const layers = layersOf(elements, { most: rules.layers, across: rules.across }, refuse)
@@ -266,9 +301,11 @@ export const architecture = defineBlock({
           path,
           limits: { most: rules.layers, across: rules.across },
           growth: kit.number("{sizing.architecture.growth}"),
+          emphasisePath: true,
+          shaded: path,
           cards: "bracketed",
           needsOver: false,
-          headRoom: kit.number("{space.200}"),
+          headRoom: kit.number(path.length > 1 ? "{space.500}" : "{space.200}"),
           spreadPorts: true,
           refuse,
         },
@@ -277,16 +314,7 @@ export const architecture = defineBlock({
       return columnFrame(
         "Architecture",
         { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.related}" },
-        [
-          child,
-          keyOf(
-            kit,
-            path.length > 1,
-            false,
-            links.some(({ over }) => over.trim() !== ""),
-            false,
-          ),
-        ],
+        [child, keyOf(kit, input)],
       )
     }
     checkLinks(links, rankOf, { zoned: false, neighboursOnly: true, refuse, needsOver: false })
@@ -300,7 +328,7 @@ export const architecture = defineBlock({
       { sizing: { w: "fill", h: "fill", maxW: "{sizing.node}" } },
       kit,
       undefined,
-      [],
+      path,
       "bracketed",
     )
     const bands = layers.map((layer, rank) =>
@@ -332,6 +360,7 @@ export const architecture = defineBlock({
         to: keyFor(to),
         label: over.trim() === "" ? says.trim() : `${says.trim()} [${over.trim()}]`,
         direction: rankOf.get(to)! > rankOf.get(from)! ? "down" : "up",
+        emphasis: onPath(path, from, to) ? "emphasised" : "default",
       }),
     )
     return columnFrame(
@@ -358,12 +387,7 @@ export const architecture = defineBlock({
           },
           children: [...bands, ...lines],
         },
-        keyOf(
-          kit,
-          path.length > 1,
-          false,
-          links.some(({ over }) => over.trim() !== ""),
-        ),
+        keyOf(kit, input, "Layer"),
       ],
     )
   },
