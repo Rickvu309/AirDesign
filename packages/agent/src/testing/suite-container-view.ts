@@ -56,7 +56,7 @@ export function wordsOn(end: doom.Doom, node: doom.Node) {
   if (own !== "" || doom.propOf(node, "geometry")?.kind !== "line") return own
   const label = `${doom.propOf(node, "name") ?? ""} label`
   const parent = doom.parentOf(node)
-  const beside = parent === undefined ? [] : doom.childrenOf(end, parent.id)
+  const beside = parent === undefined || parent === null ? [] : doom.childrenOf(end, parent.id)
   const found = beside.find((each) => doom.propOf(each, "name") === label)
   return found === undefined ? "" : (doom.propOf(found, "text")?.chars ?? "")
 }
