@@ -136,7 +136,7 @@ describe("bevel, internal and rack gears", () => {
     { kind: "gear", form: "bevel", module: 1.5, teeth: 41, width: 10, cone: 75 },
     { kind: "gear", form: "rack", module: 2, teeth: 10, width: 10 },
     { kind: "gear", form: "spur", module: 2, teeth: 20, width: 6, bore: 5, hub: [20, 5] },
-  ])("closes the surface of a $form gear of $teeth teeth", (shape) => {
+  ])("closes the surface of the $form gear of $teeth teeth", (shape) => {
     const key = (p: P) => p.map((v) => (Math.round(v * 1e6) / 1e6 || 0).toFixed(6)).join(",")
     const edges = new Map<string, number>()
     for (const t of triangles({ shape }))
