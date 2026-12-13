@@ -144,19 +144,19 @@ insert({ kind: "block", block: "figure", parent: slide, studio: { materials }, p
 
 ## Cut holes and pockets
 
-A `boolean` shape cuts or joins solid shapes. `op:"subtract"` removes every later shape from the first, `union` joins them and `intersect` keeps what they share. Give `shapes` 2 to 64 closed solids. Each takes its own `scale` (0.0001 to 1,000 per axis), `rotate` and `at`, and can be another boolean, up to 4 deep. Extend a drill past both sides of the wall. Start with 24 segments, or 12 for spheres. Each boolean accepts 60,000 input triangles. All parts share a work budget. Use `repeat` for matching parts.
+Give a `boolean` 2 to 64 closed `shapes`. `op:"subtract"` cuts the rest from the first, `union` joins them and `intersect` keeps their overlap. Nest 4 deep. Each takes `scale`, `rotate` and `at`. Extend drills beyond both walls. Limit each to 60,000 input triangles. Parts share a work budget. Try 24 segments, 12 for spheres.
 
 ```
-const slide = insert({kind:"slide"});
-const hole = (x, y) => ({kind:"cylinder",radius:3,height:20,segments:32,at:[x,y,0]});
-const plate = {kind:"boolean",op:"subtract",shapes:[
+const slide=insert({kind:"slide"});
+const hole=(x,y)=>({kind:"cylinder",radius:3,height:20,segments:24,at:[x,y,0]});
+const shape={kind:"boolean",op:"subtract",shapes:[
   {kind:"box",size:[60,40,10],bevel:1},
   {kind:"box",size:[30,16,6],at:[0,0,5]},
-  ...[[-22,-12],[-22,12],[22,-12],[22,12]].map(([x,y]) => hole(x,y)),
-  {kind:"cylinder",radius:2,height:70,segments:32,rotate:[0,90,0],at:[0,0,-1]}
+  hole(-22,-12),hole(-22,12),hole(22,-12),hole(22,12),
+  {...hole(0,0),radius:2,height:70,rotate:[0,90,0],at:[0,0,-1]}
 ]};
-insert({kind:"block",block:"figure",parent:slide,studio:{materials:[{name:"Alu",finish:"aluminum"}]},
-  parts:[{name:"Plate",material:"Alu",shape:plate}]});
+insert({kind:"block",block:"figure",parent:slide,studio:{materials:[{name:"Al",finish:"aluminum"}]},
+  parts:[{name:"Plate",material:"Al",shape}]});
 ```
 
 ## Frame and check
