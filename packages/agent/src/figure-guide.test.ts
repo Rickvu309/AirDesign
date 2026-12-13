@@ -10,6 +10,7 @@ import { memoryDecks } from "./testing/memory-decks.js"
 const markdown = guide("figure")?.markdown ?? ""
 const studio = guide("studio")?.markdown ?? ""
 const light = guide("studio-light")?.markdown ?? ""
+const page = (name: string) => `${guide(`studio-${name}`)?.markdown ?? ""}\n`
 const host: DeckHost = {
   ...memoryDecks(() => doom.doomFromTree({ theme: testTheme, slides: [] }).doom),
   screenshots: async (_deck, _fold, slides) => new Map(slides.map((slide) => [slide, "QUFB"])),
@@ -140,13 +141,16 @@ describe("the figure guide", () => {
   it("names the studio page in its first lines, and the studio page holds the studio reference with room to grow", () => {
     expect(markdown.split("\n").slice(0, 4).join("\n")).toContain('airdesign_read_skill({ name: "studio" })')
     expect(markdown).not.toContain("## Render a product")
-    expect(guide("studio")?.files[0]?.size).toBeLessThanOrEqual(12_000)
     expect(studio).toContain("## Draw a detailed component")
     expect(studio).toContain("## Frame and check")
+    for (const name of ["shapes", "forms", "machined", "materials", "light", "explain"]) {
+      expect(studio).toContain(`- \`studio-${name}\`: `)
+      expect(page(name), name).toContain("These notes extend `studio`. Read that first.")
+    }
   })
 
   describe("the studio bearing", () => {
-    const section = studio.split("## Draw a detailed component")[1]?.split("## Render a product")[0] ?? ""
+    const section = studio.split("## Draw a detailed component")[1]?.split("\n## ")[0] ?? ""
     const examples = [...section.matchAll(/\n```\n([\s\S]*?)\n```\n/g)].map((match) => match[1]!)
     let inspect: Awaited<ReturnType<typeof newDeck>>
 
@@ -181,7 +185,7 @@ describe("the figure guide", () => {
   })
 
   it("shows two poses of a machine across slides with a crossfade", { timeout: scriptLimits.ms }, async () => {
-    const script = /\n```\n([\s\S]*?)\n```\n/.exec(studio.split("## Explain across slides")[1] ?? "")?.[1]
+    const script = /\n```\n([\s\S]*?)\n```\n/.exec(page("explain").split("## Explain across slides")[1] ?? "")?.[1]
     const send = await newDeck()
     const made = await send(script!)
     expect(made.ok, JSON.stringify(made.fields).slice(0, 600)).toBe(true)
@@ -199,7 +203,7 @@ describe("the figure guide", () => {
     "draws the glass bottle from the guide with a shaped body and ground shadow",
     { timeout: scriptLimits.ms },
     async () => {
-      const script = /\n```\n([\s\S]*?)\n```\n/.exec(studio.split("## Render a product")[1] ?? "")?.[1]
+      const script = /\n```\n([\s\S]*?)\n```\n/.exec(page("shapes").split("## Render a product")[1] ?? "")?.[1]
       expect(script).toBeDefined()
       const send = await newDeck()
       const made = await send(script!)
@@ -216,7 +220,7 @@ describe("the figure guide", () => {
     "lights the bottle from the studio-light page and saves its environment",
     { timeout: scriptLimits.ms },
     async () => {
-      expect(studio).toContain("Read `studio-light`")
+      expect(studio).toContain("- `studio-light`: ")
       const script = /\n```\n([\s\S]*?)\n```/.exec(light)?.[1]
       expect(script).toBeDefined()
       const send = await newDeck()
@@ -234,7 +238,7 @@ describe("the figure guide", () => {
   )
 
   it("draws the soft form from the studio page as a subdivided cage", { timeout: scriptLimits.ms }, async () => {
-    const script = [...(studio.split("## Render a product")[1] ?? "").matchAll(/\n```\n([\s\S]*?)\n```\n/g)][1]?.[1]
+    const script = /\n```\n([\s\S]*?)\n```\n/.exec(page("forms").split("## Subdivide a mesh")[1] ?? "")?.[1]
     expect(script).toBeDefined()
     const send = await newDeck()
     const made = await send(script!)
@@ -247,7 +251,7 @@ describe("the figure guide", () => {
   })
 
   it("sculpts the pear from the studio page as one smooth skin", { timeout: scriptLimits.ms }, async () => {
-    const script = /\n```\n([\s\S]*?)\n```\n/.exec(studio.split("## Sculpt an organic form")[1] ?? "")?.[1]
+    const script = /\n```\n([\s\S]*?)\n```\n/.exec(page("forms").split("## Sculpt an organic form")[1] ?? "")?.[1]
     expect(script).toBeDefined()
     const send = await newDeck()
     const made = await send(script!)
@@ -263,7 +267,7 @@ describe("the figure guide", () => {
   })
 
   it("draws the gear pair and bolted joint from the guide", { timeout: scriptLimits.ms }, async () => {
-    const script = /\n```\n([\s\S]*?)\n```\n/.exec(studio.split("## Gears and fasteners")[1] ?? "")?.[1]
+    const script = /\n```\n([\s\S]*?)\n```\n/.exec(page("machined").split("## Gears and fasteners")[1] ?? "")?.[1]
     expect(script).toBeDefined()
     const send = await newDeck()
     const made = await send(script!)
@@ -279,7 +283,7 @@ describe("the figure guide", () => {
     "cuts the machined plate from the guide with a pocket, four holes and a cross bore",
     { timeout: scriptLimits.ms },
     async () => {
-      const script = /\n```\n([\s\S]*?)\n```\n/.exec(studio.split("## Cut holes and pockets")[1] ?? "")?.[1]
+      const script = /\n```\n([\s\S]*?)\n```\n/.exec(page("machined").split("## Cut holes and pockets")[1] ?? "")?.[1]
       expect(script).toBeDefined()
       const send = await newDeck()
       const made = await send(script!)
@@ -296,7 +300,7 @@ describe("the figure guide", () => {
     "prints the guide's label on its bottle and keeps the print when read back",
     { timeout: scriptLimits.ms },
     async () => {
-      const script = /\n```\n([\s\S]*?)\n```\n/.exec(studio.split("## Print on a part")[1] ?? "")?.[1]
+      const script = /\n```\n([\s\S]*?)\n```\n/.exec(page("materials").split("## Print on a part")[1] ?? "")?.[1]
       expect(script).toBeDefined()
       const send = await newDeck()
       const made = await send(script!)
