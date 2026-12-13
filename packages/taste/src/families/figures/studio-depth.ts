@@ -165,6 +165,11 @@ export function sweep(
         if (!visible) continue
         owner[i] = id + 1
         if (plane && !see) caps[i] = back
+        else if (plane && see && open && det < 0 && d > depth[i]!) {
+          depth[i] = d
+          ids[i] = id + 1
+          caps[i] = 1
+        }
         const nx = r * faces[a + layout.nx]! + s * faces[b + layout.nx]! + t * faces[c + layout.nx]!,
           ny = r * faces[a + layout.ny]! + s * faces[b + layout.ny]! + t * faces[c + layout.ny]!,
           nz = r * faces[a + layout.nz]! + s * faces[b + layout.nz]! + t * faces[c + layout.nz]!
