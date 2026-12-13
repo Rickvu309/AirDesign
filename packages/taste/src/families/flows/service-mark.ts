@@ -225,11 +225,13 @@ export function functionalSymbol(given: string, type: string, ...clues: readonly
   return symbols.find(([pattern]) => pattern.test(words))?.[1] ?? "box"
 }
 
+const { tabSlack } = counts({ tabSlack: 1.1 })
+
 export function tabSize(label: string, detail: string, kit: Kit) {
   const inset = kit.number("{space.300}")
   const words = kit.labelSize(`**${label.trim()}**${detail.trim() === "" ? "" : `   ${detail.trim()}`}`, "label")
   return {
-    w: Math.ceil(words.w + 2 * inset + kit.number("{space.100}")),
+    w: Math.ceil(words.w * tabSlack + 2 * inset + kit.number("{space.100}")),
     h: kit.number("{space.600}") + kit.number("{space.050}"),
   }
 }

@@ -249,7 +249,9 @@ export const authFlow = defineBlock({
   },
   variants: [],
   advice: "Shorten the step labels or give issuance and refresh their own slides.",
-  build: ({ title, scenario, parts, steps, links, zones, tokens, path }, kit) => {
+  fitWidth: true,
+  fitHeight: true,
+  build: ({ title, scenario, parts, steps, links, zones, tokens, path }, kit, _form, roomW, roomH) => {
     const route = lifecycle(steps, tokens, parts)
     const named = new Set(zones.map(({ name }) => name.trim()))
     if (parts.some(({ layer }) => !named.has(layer.trim())))
@@ -273,6 +275,7 @@ export const authFlow = defineBlock({
         title,
         caption: protocols.size === 1 && shared ? `${scenario} over ${shared}` : scenario,
         lit: litSteps(path, route.steps),
+        room: { w: roomW, h: roomH },
         steps: route.steps.map((step) =>
           protocols.size === 1 || step.from === step.to || over(step.from, step.to) === ""
             ? step

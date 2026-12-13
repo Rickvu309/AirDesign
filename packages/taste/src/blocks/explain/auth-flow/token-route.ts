@@ -42,6 +42,7 @@ export function tokenRoute(
     title,
     caption,
     refuse,
+    room = {},
   }: {
     readonly parts: readonly ZonePart[]
     readonly zones: readonly Zone[]
@@ -51,6 +52,7 @@ export function tokenRoute(
     readonly title: string
     readonly caption: string
     readonly refuse: Refuse
+    readonly room?: { readonly w?: number | undefined; readonly h?: number | undefined }
   },
   given: Kit,
 ): LayoutFrame {
@@ -58,8 +60,8 @@ export function tokenRoute(
   const tiled = Object.assign(Object.create(given) as Kit, {
     number: (reference: `{${string}}`) => given.number(reference === "{sizing.rows.tile}" ? "{size.72}" : reference),
   })
-  const width = kit.number("{layout.region.body.w}")
-  const height = kit.number("{layout.region.body.h}")
+  const width = room.w ?? kit.number("{layout.region.body.w}")
+  const height = room.h ?? kit.number("{layout.region.body.h}")
   const key = keysFor(parts, [], zones)
   const order = zones.map(({ name }) => name.trim())
   const ranked = parts.toSorted((a, b) => order.indexOf(a.layer.trim()) - order.indexOf(b.layer.trim()))
