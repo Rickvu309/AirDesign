@@ -1,4 +1,5 @@
 import * as doom from "@airdesign/doom"
+import { blockHolding } from "./block-holding.js"
 import {
   type AccentBar,
   type BrandProblem,
@@ -329,8 +330,13 @@ export function isMonoFont(fold: doom.Doom, font: string): boolean {
   return doom.familyOf(font) === variablesOf(theme, size, values)["font.mono"]
 }
 
+const drawnByBlock = (fold: doom.Doom, node: doom.NodeId) => {
+  const held = fold.nodes.get(node)
+  return held !== undefined && blockHolding(fold, held) !== undefined
+}
+
 export const spoken = (fold: doom.Doom, problem: Finding): boolean =>
-  problem.code !== "off-font" || !isMonoFont(fold, problem.font)
+  problem.code !== "off-font" || !(isMonoFont(fold, problem.font) || drawnByBlock(fold, problem.node))
 
 export const worded = (fold: doom.Doom, problems: readonly Finding[]): readonly Problem[] =>
   problems.flatMap((problem) => (spoken(fold, problem) ? [{ ...problem, note: problemNote(fold, problem) }] : []))

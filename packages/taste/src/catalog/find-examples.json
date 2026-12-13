@@ -44,6 +44,11 @@
     "Trace sign-in tokens from the identity provider to the API that validates them",
     "Which trust domain ever sees the refresh token in our login setup"
   ],
+  "balloon": [
+    "Letter a manga panel: the girl says she waited an hour",
+    "Words a character says, pointing at their mouth on a comic page",
+    "Shout, whisper and thought balloons for the next panel"
+  ],
   "bar": [
     "Rank sales revenue by country, longest first, labels on the left",
     "Support tickets per product area with long category names, sorted largest first",

@@ -1,0 +1,49 @@
+{
+  "block": "balloon",
+  "definition": "sha256:58d6a32dfd5f4abe9377204a21ed7a6c6741258c7f746b2175c600c17e03541c",
+  "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-13",
+  "images": {
+    "house": "sha256:aad775edaea5be0ef7515326af6f8fbb2fc2f30dd578e2e29e729aa722e51853"
+  },
+  "answers": {
+    "house": {
+      "balloon-tail-to-speaker": {
+        "answer": "yes",
+        "evidence": "One curved wedge tail leaves the lower right of the oval through a clean break in the outline and narrows to a single sharp point at about x 400, y 730, down and right, away from the balloon."
+      },
+      "balloon-thought-bubbles": {
+        "answer": "n/a",
+        "evidence": "No thought cloud: this is a smooth navy oval speech balloon with a pointed wedge tail, and there are no trailing circles anywhere."
+      },
+      "balloon-whisper-dashed": {
+        "answer": "n/a",
+        "evidence": "No whisper: the line 'Anh đến muộn rồi. Em đợi lâu chưa?' sits in a plain oval with a continuous solid thin outline."
+      },
+      "balloon-shout-burst": {
+        "answer": "n/a",
+        "evidence": "No shout: the balloon is a smooth ellipse with a thin even stroke, mixed case text, and no spikes."
+      },
+      "balloon-radio-spiky": {
+        "answer": "n/a",
+        "evidence": "No radio or phone voice: a smooth oval with a curved, unbroken wedge tail rather than a jagged outline or lightning tail."
+      },
+      "balloon-caption-box": {
+        "answer": "n/a",
+        "evidence": "No narration box: the slide holds a single rounded oval speech balloon with a tail, not a rectangle."
+      },
+      "balloon-stacked-beats": {
+        "answer": "n/a",
+        "evidence": "No two joined balloons: both sentences share one oval, two centred lines inside a single outline."
+      },
+      "balloon-no-hyphens": {
+        "answer": "yes",
+        "evidence": "Two lines break after 'rồi.' between sentences: 'Anh đến muộn rồi.' over 'Em đợi lâu chưa?', with no hyphen anywhere."
+      }
+    }
+  }
+}

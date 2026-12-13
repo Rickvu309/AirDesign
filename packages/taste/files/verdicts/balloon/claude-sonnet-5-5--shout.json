@@ -1,0 +1,50 @@
+{
+  "block": "balloon",
+  "variant": "shout",
+  "definition": "sha256:6fc2a2e7ce71d4756f83967fad9adbbb1e62a42a3760103149218b0b6efb7b00",
+  "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-13",
+  "images": {
+    "house": "sha256:aef86a1d0959d28cb984d33b68c38d10b3e288a9f4e2c6833338e906ccb584d6"
+  },
+  "answers": {
+    "house": {
+      "balloon-tail-to-speaker": {
+        "answer": "yes",
+        "evidence": "The spiky shout balloon has one wide wedge tail leaving its lower-left spikes and narrowing to a single sharp point at about (343,740), aimed down-left away from the burst."
+      },
+      "balloon-thought-bubbles": {
+        "answer": "n/a",
+        "evidence": "No thought cloud: the shape is a jagged star-burst around 'ĐỨNG LẠI!' with a wedge tail, no scallops and no small circles."
+      },
+      "balloon-whisper-dashed": {
+        "answer": "n/a",
+        "evidence": "No whispered line: the burst outline is solid, heavy and unbroken, with no dashes."
+      },
+      "balloon-shout-burst": {
+        "answer": "yes",
+        "evidence": "Balloon is a ~12-point spiky burst with a visibly thick navy outline (about 4px, double the thin ovals on the speech slides), capitals 'ĐỨNG LẠI!' inside."
+      },
+      "balloon-radio-spiky": {
+        "answer": "n/a",
+        "evidence": "No radio or phone voice: the spikes are a bold shout burst with a plain straight wedge tail, not a thin zigzag tail."
+      },
+      "balloon-caption-box": {
+        "answer": "n/a",
+        "evidence": "No narration box: the container is a spiky burst with a tail, not a rectangle."
+      },
+      "balloon-stacked-beats": {
+        "answer": "n/a",
+        "evidence": "One speaker with a single burst reading 'ĐỨNG LẠI!'; no second joined balloon."
+      },
+      "balloon-no-hyphens": {
+        "answer": "yes",
+        "evidence": "'ĐỨNG LẠI!' sits on one line, split by no hyphen; the break is nowhere inside a word."
+      }
+    }
+  }
+}

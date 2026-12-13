@@ -1,0 +1,50 @@
+{
+  "block": "balloon",
+  "variant": "pair",
+  "definition": "sha256:d052c38d0be695b64f1e6c950ae4413213132310065f18aad3926f538ffc7afd",
+  "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-13",
+  "images": {
+    "house": "sha256:7109d4d8732731f5a67eb8a0f0194f6041468c99c229b841397fc42f48291d30"
+  },
+  "answers": {
+    "house": {
+      "balloon-tail-to-speaker": {
+        "answer": "yes",
+        "evidence": "The upper oval's curved wedge tail leaves its top left cleanly and narrows to one point near x 215, y 451, up and left; the lower oval joins it only by a short open neck."
+      },
+      "balloon-thought-bubbles": {
+        "answer": "n/a",
+        "evidence": "No thought cloud: two smooth speech ovals joined by a neck, with no trailing circles."
+      },
+      "balloon-whisper-dashed": {
+        "answer": "n/a",
+        "evidence": "No whisper: both ovals and the tail have solid continuous thin outlines."
+      },
+      "balloon-shout-burst": {
+        "answer": "n/a",
+        "evidence": "No shout: two smooth ovals with thin strokes holding calm mixed case speech."
+      },
+      "balloon-radio-spiky": {
+        "answer": "n/a",
+        "evidence": "No radio or phone voice: one present speaker talks in two smooth solid ovals, the upper one with a curved wedge tail up and left."
+      },
+      "balloon-caption-box": {
+        "answer": "n/a",
+        "evidence": "No narration box: the pair are rounded speech ovals, one with a tail, not rectangles."
+      },
+      "balloon-stacked-beats": {
+        "answer": "yes",
+        "evidence": "'Khoan đã.' sits in the upper oval at about y 560, and the second beat 'Em quên cái này.' sits below and right at about y 665, linked by a short neck, so they read top down."
+      },
+      "balloon-no-hyphens": {
+        "answer": "yes",
+        "evidence": "The lower balloon breaks 'Em quên' to 'cái này.' at a space; 'Khoan đã.' is one line; no hyphens appear."
+      }
+    }
+  }
+}

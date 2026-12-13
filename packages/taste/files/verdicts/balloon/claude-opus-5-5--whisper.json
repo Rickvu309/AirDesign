@@ -1,0 +1,50 @@
+{
+  "block": "balloon",
+  "variant": "whisper",
+  "definition": "sha256:ffa9a76053fc50ac8b7d4c1c4a890ffd5d8d6123f8414dd305f3a922ca48826e",
+  "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-13",
+  "images": {
+    "house": "sha256:6f9e6b742b42ed8798ccef27f6ee1a57cd25c473bb8b6b11953b823d38f65a4a"
+  },
+  "answers": {
+    "house": {
+      "balloon-tail-to-speaker": {
+        "answer": "yes",
+        "evidence": "A dashed curved wedge tail leaves the upper left of the oval through a clean gap and narrows to one point near x 333, y 520, up and left, away from the balloon."
+      },
+      "balloon-thought-bubbles": {
+        "answer": "n/a",
+        "evidence": "No thought cloud: a dashed smooth oval with a pointed wedge tail, no circles trailing from it."
+      },
+      "balloon-whisper-dashed": {
+        "answer": "yes",
+        "evidence": "The whisper 'Suỵt, nhỏ thôi.' has an outline of short even dashes all around the oval, and the tail is dashed the same way."
+      },
+      "balloon-shout-burst": {
+        "answer": "n/a",
+        "evidence": "No shout: a light dashed oval with a hairline stroke and a hushing line."
+      },
+      "balloon-radio-spiky": {
+        "answer": "n/a",
+        "evidence": "No radio or phone voice: a speaker whispers in person, shown by a smooth dashed ellipse with a dashed curved wedge tail pointing up and left."
+      },
+      "balloon-caption-box": {
+        "answer": "n/a",
+        "evidence": "No narration box: a dashed oval with a tail that holds spoken words, not a rectangle."
+      },
+      "balloon-stacked-beats": {
+        "answer": "n/a",
+        "evidence": "No two joined balloons: both short sentences sit in one dashed oval."
+      },
+      "balloon-no-hyphens": {
+        "answer": "yes",
+        "evidence": "'Suỵt, nhỏ thôi.' over 'Họ đang ngủ.' breaks between sentences, with no hyphen in either line."
+      }
+    }
+  }
+}

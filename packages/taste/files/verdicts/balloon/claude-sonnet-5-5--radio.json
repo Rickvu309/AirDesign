@@ -1,0 +1,50 @@
+{
+  "block": "balloon",
+  "variant": "radio",
+  "definition": "sha256:5e4fc4137b7a17fdf592fd725a0fabd547ca0aa8b7d3294fedd625e94944df44",
+  "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-13",
+  "images": {
+    "house": "sha256:3c4825f3073d917d7cc97a7b0da72bf2a460f4ae01a228dc56cfbb1bb3c10a3f"
+  },
+  "answers": {
+    "house": {
+      "balloon-tail-to-speaker": {
+        "answer": "yes",
+        "evidence": "The zigzag tail leaves the upper-right of the jagged outline in a clean joint and narrows to a single small point at about (347,533), aimed up and right away from the balloon toward the source."
+      },
+      "balloon-thought-bubbles": {
+        "answer": "n/a",
+        "evidence": "No thought cloud: the shape is a jagged-edged oval with a lightning-like tail, no smooth scallops and no circles."
+      },
+      "balloon-whisper-dashed": {
+        "answer": "n/a",
+        "evidence": "There is no whispered line here: the jagged oval and its zigzag tail are one unbroken solid thin navy stroke reading 'Alo? Nghe rõ không?'."
+      },
+      "balloon-shout-burst": {
+        "answer": "n/a",
+        "evidence": "No shout: the spikes are small, even and thin-lined (about 2px), the outline no heavier than speech, reading 'Alo? Nghe rõ không?'."
+      },
+      "balloon-radio-spiky": {
+        "answer": "yes",
+        "evidence": "The whole oval has small, even zigzag spikes all round, not a smooth ellipse, and the tail is a double-edged zigzag bolt running up-right to its source."
+      },
+      "balloon-caption-box": {
+        "answer": "n/a",
+        "evidence": "No narration box: the balloon is a jagged oval with a zigzag tail, not a rectangle."
+      },
+      "balloon-stacked-beats": {
+        "answer": "n/a",
+        "evidence": "A single phone balloon with two text lines; no second joined balloon."
+      },
+      "balloon-no-hyphens": {
+        "answer": "yes",
+        "evidence": "The break falls between words: 'Alo? Nghe' / 'rõ không?'; no hyphen splits a word."
+      }
+    }
+  }
+}

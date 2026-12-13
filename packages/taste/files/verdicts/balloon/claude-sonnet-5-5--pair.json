@@ -1,0 +1,50 @@
+{
+  "block": "balloon",
+  "variant": "pair",
+  "definition": "sha256:d052c38d0be695b64f1e6c950ae4413213132310065f18aad3926f538ffc7afd",
+  "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-13",
+  "images": {
+    "house": "sha256:7109d4d8732731f5a67eb8a0f0194f6041468c99c229b841397fc42f48291d30"
+  },
+  "answers": {
+    "house": {
+      "balloon-tail-to-speaker": {
+        "answer": "yes",
+        "evidence": "The upper oval 'Khoan đã.' has one thin tail leaving its top-left edge cleanly and tapering to a single point at about (215,451), aimed up-left away from both ovals; the two ovals are linked by two short neck strokes."
+      },
+      "balloon-thought-bubbles": {
+        "answer": "n/a",
+        "evidence": "No thought cloud: two smooth solid ovals joined by a short neck, no scallops and no shrinking circles."
+      },
+      "balloon-whisper-dashed": {
+        "answer": "n/a",
+        "evidence": "No whispered line: both oval outlines are continuous thin solid strokes."
+      },
+      "balloon-shout-burst": {
+        "answer": "n/a",
+        "evidence": "No shout: both balloons are smooth ovals with thin outlines and no spikes."
+      },
+      "balloon-radio-spiky": {
+        "answer": "n/a",
+        "evidence": "No radio or phone voice: both outlines are smooth and the tail is a simple taper, no zigzag."
+      },
+      "balloon-caption-box": {
+        "answer": "n/a",
+        "evidence": "There is no narration box on this slide: the two containers are rounded ovals, the upper one with a tail, with 'Khoan đã.' and 'Em quên cái này.' as spoken lines, no rectangle anywhere."
+      },
+      "balloon-stacked-beats": {
+        "answer": "yes",
+        "evidence": "'Khoan đã.' sits in the upper oval and 'Em quên cái này.' in the lower oval, offset slightly right and joined by a short neck, so the beats read top down."
+      },
+      "balloon-no-hyphens": {
+        "answer": "yes",
+        "evidence": "'Khoan đã.' is one line and the second oval wraps as 'Em quên' / 'cái này.'; breaks fall between words and there are no hyphens."
+      }
+    }
+  }
+}

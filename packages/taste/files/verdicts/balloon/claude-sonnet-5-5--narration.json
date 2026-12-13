@@ -1,0 +1,50 @@
+{
+  "block": "balloon",
+  "variant": "narration",
+  "definition": "sha256:6b9d62d8eb6f8375a7bd29ff25bddb5200d2ba3628d02da40232e09c052b7bb2",
+  "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-13",
+  "images": {
+    "house": "sha256:94edaccfb8b90d2c709a1b8714ac6f347de93fdd32e901edc92ef7a9e99acd03"
+  },
+  "answers": {
+    "house": {
+      "balloon-tail-to-speaker": {
+        "answer": "n/a",
+        "evidence": "No tail: the narration is a plain rectangle with four square corners and nothing leaving its outline."
+      },
+      "balloon-thought-bubbles": {
+        "answer": "n/a",
+        "evidence": "No thought cloud: the container is a rectangle with a navy border, no scallops and no circles."
+      },
+      "balloon-whisper-dashed": {
+        "answer": "n/a",
+        "evidence": "No whispered line: the rectangle border is solid and continuous around 'Mỗi năm, vào đêm này...'."
+      },
+      "balloon-shout-burst": {
+        "answer": "n/a",
+        "evidence": "No shout: the box has straight edges and square corners, no spikes."
+      },
+      "balloon-radio-spiky": {
+        "answer": "n/a",
+        "evidence": "No phone or radio balloon here: the only shape is a plain rectangle with four straight navy edges around 'Mỗi năm, vào đêm này...', nothing jagged and nothing zigzag."
+      },
+      "balloon-caption-box": {
+        "answer": "yes",
+        "evidence": "Narration is a squared rectangular box (about 168 by 90px) with a solid navy border and no tail of any kind, text 'Mỗi năm, vào đêm này...' inside."
+      },
+      "balloon-stacked-beats": {
+        "answer": "n/a",
+        "evidence": "Only one caption box on the slide; no second joined balloon for a speaker."
+      },
+      "balloon-no-hyphens": {
+        "answer": "yes",
+        "evidence": "Wraps as 'Mỗi năm, vào' / 'đêm này...'; the break is between words and no word is hyphenated."
+      }
+    }
+  }
+}
