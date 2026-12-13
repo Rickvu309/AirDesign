@@ -63,6 +63,7 @@ Paint
 Para
 Paragraphs
 Parts
+PathOperation
 PathSegment
 PictureProblem
 PixelSize
@@ -138,7 +139,9 @@ channels
 charsByFace
 childrenOf
 cleanSvg
+clipPath
 colorVariable
+combinePaths
 compileIntents
 completedEdit
 contentAreaOf
@@ -233,6 +236,7 @@ noPlaceholders
 nodeId
 nodeKinds
 numberVariable
+offsetPath
 oldVariableNames
 onDeck
 onTop
@@ -247,6 +251,7 @@ parentOf
 parseTheme
 pasteWrites
 pathFadeSteps
+pathIslands
 pathLimit
 pathSegments
 pictureFit
@@ -302,6 +307,7 @@ shapeNames
 shapeProblems
 shownRaster
 siblingOrder
+simplifyPath
 siteSpot
 slideBackground
 slideClone

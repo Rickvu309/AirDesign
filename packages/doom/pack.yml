@@ -3,7 +3,7 @@ enforce_public_types: true
 public:
   runtime: [src/index.ts]
   testing: [src/testing/index.ts]
-max_public_names: 356
+max_public_names: 362
 max_lines: 380
 door:
   src/index.ts:
@@ -371,6 +371,7 @@ door:
       ]
     src/instances/index.ts:
       [Definition, InstanceFault, Layer, Parts, Slot, deckParts, expand, isInstanceFault, readDefinition]
+    src/paths/index.ts: [PathOperation, clipPath, combinePaths, offsetPath, pathIslands, simplifyPath]
 dependencies:
   [
     packages/doom/src/model,
@@ -381,4 +382,5 @@ dependencies:
     packages/doom/src/media,
     packages/doom/src/redact,
     packages/doom/src/instances,
+    packages/doom/src/paths,
   ]
