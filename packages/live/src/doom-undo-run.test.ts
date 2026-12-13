@@ -100,6 +100,71 @@ describe("redoing an agent's run a person undid", () => {
   })
 })
 
+function heldEdits(remote: ReturnType<typeof memoryDoomRemote>) {
+  const waiting: (() => void)[] = []
+  let holding = false
+  const release = () => {
+    holding = false
+    for (const go of waiting.splice(0)) go()
+  }
+  const held: typeof remote = {
+    ...remote,
+    edit: async (body) => {
+      if (holding) await new Promise<void>((go) => waiting.push(go))
+      return remote.edit(body)
+    },
+    run: async (body) => {
+      const answer = await remote.run!(body)
+      release()
+      return answer
+    },
+  }
+  return { remote: held, hold: () => void (holding = true), release }
+}
+
+describe("asking whether a run the person just undid can be redone", () => {
+  it("answers once the undo reaches the server, not before", async () => {
+    const remote = memoryDoomRemote(start)
+    const slow = heldEdits(remote)
+    const mine = await join(slow.remote, "create")
+    await ranRun(remote)
+    await mine.catchUp()
+    slow.hold()
+    const undone = await mine.undoRun("run-1")
+    if (!undone.ok) throw new Error(undone.reason)
+    const asked = mine.redoable("run-1")
+    setTimeout(slow.release, 20)
+    expect(await asked).toEqual({ ok: true })
+    const redone = await mine.redoRun("run-1")
+    if (!redone.ok) throw new Error(redone.reason)
+    expect(xOf(mine.view())).toBe(10)
+  })
+
+  it("lets the person redo their undo of a run another writer undid and redid before", async () => {
+    const remote = memoryDoomRemote(start)
+    const slow = heldEdits(remote)
+    const mine = await join(slow.remote, "create")
+    await ranRun(remote)
+    const other = await join(remote, "open", "other")
+    const first = await other.undoRun("run-1")
+    if (!first.ok) throw new Error(first.reason)
+    const back = await other.redoRun("run-1")
+    if (!back.ok) throw new Error(back.reason)
+    expect((await other.sync()).ok).toBe(true)
+    await mine.catchUp()
+    expect(xOf(mine.view())).toBe(10)
+    slow.hold()
+    const undone = await mine.undoRun("run-1")
+    if (!undone.ok) throw new Error(undone.reason)
+    const redone = mine.redoRun("run-1")
+    setTimeout(slow.release, 20)
+    const answer = await redone
+    if (!answer.ok) throw new Error(answer.reason)
+    expect(xOf(mine.view())).toBe(10)
+    expect(mine.view().runs.get("run-1")?.undone).toBe(false)
+  })
+})
+
 describe("undoing an agent's run", () => {
   it("takes the run's move back when the person moved the layer and then undid their own move", async () => {
     const remote = memoryDoomRemote(start)

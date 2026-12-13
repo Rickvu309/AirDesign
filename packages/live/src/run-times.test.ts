@@ -28,6 +28,7 @@ function turns(answer: DoomRunTimes, asked: () => void = () => undefined) {
     nextOnce: () => "once",
     measure: unused,
     catchUp: async () => ({ ok: true }),
+    sync: async () => ({ ok: true }),
     hold: async () => true,
     server: unused,
     readRun: unused,

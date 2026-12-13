@@ -89,7 +89,9 @@ export function AgentRunsGroup({ deck, now }: { readonly deck: RunsDeck; readonl
 
   useEffect(() => {
     let current = true
-    for (const run of undone === "" ? [] : undone.split(" "))
+    const asked = undone === "" ? [] : undone.split(" ")
+    setRedos((held) => new Map([...held].filter(([run]) => asked.includes(run))))
+    for (const run of asked)
       void deck.redoable(run).then((found) => {
         if (current) setRedos((held) => new Map(held).set(run, found))
       })

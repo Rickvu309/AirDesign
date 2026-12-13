@@ -24,6 +24,7 @@ type World = {
   readonly fold: doom.Doom
   readonly log: readonly doom.RunEdit[]
   readonly queued?: doom.Edit
+  readonly unsent?: string
 }
 
 function land(world: World, edit: doom.Edit): World {
@@ -53,7 +54,8 @@ const by = (author: doom.Author, once: string, undone: boolean, fold: doom.Doom)
 })
 
 function redoing(world: World, author: doom.Author, once: string) {
-  const undo = world.log.findLast((edit) => edit.runUndo?.run === "outside")
+  const held = world.log.filter((edit) => edit.once !== world.unsent)
+  const undo = held.findLast((edit) => edit.runUndo?.run === "outside")
   if (undo?.runUndo?.undone !== true) throw new Error("no undo to redo")
   return doom.redoRun(world.fold, { undo, inserts: [] }, by(author, once, false, world.fold))
 }
@@ -123,7 +125,10 @@ it("replays every step of undoing and redoing an outside agent's run through the
           undone.edit.writes.some((write) => write.node === layerA),
           edge.action,
         ).toBe(next.ua)
-        after = land(from, undone.edit)
+        after = { ...land(from, undone.edit), unsent: undone.edit.once }
+      } else if (edge.action === "AckUndo") {
+        expect(from.unsent, edge.action).toBeDefined()
+        after = { fold: from.fold, log: from.log, ...(from.queued === undefined ? {} : { queued: from.queued }) }
       } else if (edge.action === "Redo") {
         const redone = redoing(from, person, once)
         if (doom.isRefusal(redone) || "changed" in redone) throw new Error(JSON.stringify(redone))

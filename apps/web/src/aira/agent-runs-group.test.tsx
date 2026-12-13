@@ -182,3 +182,21 @@ it("says when a run read another deck and wrote here, beside its undo, and nothi
   expect(action("claude", "undo")).not.toBeNull()
   expect(page().querySelector('[data-agent-run="aira"] [data-agent-run-read]')).toBeNull()
 })
+
+it("forgets why an earlier undo could not be redone once the run comes back, and waits for the new undo's answer", async () => {
+  const undone = stopped(ran(grown.doom, "codex", "Codex", title), "codex")
+  const runs = new Map(undone.runs).set("codex", { ...undone.runs.get("codex")!, undone: true })
+  const deck = deckOf({ ...undone, runs }, { ok: false, reason: "changed", changed: [title] })
+  const page = await mount(deck)
+  const note = () => page().querySelector('[data-agent-run="codex"] [data-agent-run-note]')
+  expect(note()?.textContent).toBe(redoBlocked(["“Title”"]))
+  let answer = (_: Redoable) => {}
+  deck.redoable.mockImplementation(() => new Promise<Redoable>((done) => (answer = done)))
+  await act(async () => void (await deck.redoRun("codex")))
+  await act(async () => action("codex", "undo")!.click())
+  expect(note()).toBeNull()
+  expect(action("codex", "redo")?.hasAttribute("data-disabled")).toBe(true)
+  await act(async () => answer({ ok: true }))
+  expect(note()).toBeNull()
+  expect(action("codex", "redo")?.hasAttribute("data-disabled")).toBe(false)
+})

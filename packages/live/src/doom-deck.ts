@@ -461,6 +461,7 @@ export function connected(
     nextOnce,
     measure,
     catchUp,
+    sync,
     hold: resync,
     readRun,
     owned: () => ownedRevs(turned.keys()),
