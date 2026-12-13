@@ -4,7 +4,15 @@ import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { rowsLayout, type RowsInput } from "../../../families/rows/index.js"
 import { fitPoster, rowsFormOf, rowsSize, type RowsForm, type RowsSize } from "../../../families/rows/index.js"
-import { chainFirst, kindAndTechnology, oneRow, litPath, protocolKey, rowsView } from "../../../families/rows/index.js"
+import {
+  chainFirst,
+  graphRoom,
+  kindAndTechnology,
+  oneRow,
+  litPath,
+  protocolKey,
+  rowsView,
+} from "../../../families/rows/index.js"
 
 type ContainerInput = Pick<RowsInput, "parts" | "zones" | "links"> & { readonly path: readonly string[] }
 type Props = { readonly size: RowsSize; readonly zones: RowsInput["zones"]; readonly elements: RowsInput["parts"] }
@@ -96,41 +104,46 @@ function drawing(input: ContainerInput, finding: string, form: RowsForm, kit: Ki
     icons,
   )
   const { lit, links } = litPath(input.path, input.links)
-  const graph = rowsLayout(
-    {
-      ...input,
-      links,
-      lit,
-      fill,
-      fillHeight:
-        tall > 0
-          ? tall - kit.labelSize(`**${finding.trim()}**`, "body", fill).h - kit.number("{gap.related}")
-          : undefined,
-      parts,
-      limits: {
-        across,
-        cardWidth:
-          single && across > 2
-            ? Math.min(kit.number("{sizing.containerView.card.w}"), kit.number("{sizing.rows.row.text.w}"))
-            : kit.number("{sizing.containerView.card.w}"),
+  const laid = (room: number | undefined) =>
+    rowsLayout(
+      {
+        ...input,
+        links,
+        lit,
+        fill,
+        fillHeight: room,
+        parts,
+        limits: {
+          across,
+          cardWidth:
+            single && across > 2
+              ? Math.min(kit.number("{sizing.containerView.card.w}"), kit.number("{sizing.rows.row.text.w}"))
+              : kit.number("{sizing.containerView.card.w}"),
+        },
+        above: single,
+        snake: chain !== undefined,
+        upright: single,
+        roomy: single,
+        gap: {
+          column: kit.number("{sizing.containerView.columnGap}"),
+          row: kit.tight("{sizing.containerView.rowGap}"),
+          people: kit.tight("{sizing.containerView.peopleGap}"),
+          side: kit.number("{sizing.containerView.sideGap}"),
+        },
+        refuse,
       },
-      above: single,
-      snake: chain !== undefined,
-      upright: single,
-      roomy: single,
-      gap: {
-        column: kit.number("{sizing.containerView.columnGap}"),
-        row: kit.tight("{sizing.containerView.rowGap}"),
-        people: kit.tight("{sizing.containerView.peopleGap}"),
-        side: kit.number("{sizing.containerView.sideGap}"),
-      },
-      refuse,
-    },
-    kit,
-  )
+      kit,
+    )
+  const keyed = tall > 0 ? graphRoom(tall, finding, protocols, fill, kit) : undefined
+  const first = laid(keyed)
+  const bare =
+    keyed !== undefined && first.height > keyed && protocols !== "" ? graphRoom(tall, finding, "", fill, kit) : 0
+  const second = bare > 0 ? laid(bare) : undefined
+  const unkeyed = second !== undefined && second.height <= bare
+  const graph = unkeyed ? second : first
+  const key = unkeyed ? "" : protocols
   const heading = finding.trim()
   const width = Math.max(graph.width, kit.number("{sizing.containerView.minimum.w}"))
-  const key = protocols
   const gap = kit.number("{gap.related}")
   const height = Math.ceil(
     graph.height +

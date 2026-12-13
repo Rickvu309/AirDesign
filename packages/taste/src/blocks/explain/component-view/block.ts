@@ -3,7 +3,15 @@ import type { LayoutFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { rowsLayout } from "../../../families/rows/index.js"
-import { chainFirst, litPath, oneRow, protocolKey, rowsView, sharedTechnology } from "../../../families/rows/index.js"
+import {
+  chainFirst,
+  graphRoom,
+  litPath,
+  oneRow,
+  protocolKey,
+  rowsView,
+  sharedTechnology,
+} from "../../../families/rows/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 
 type Component = Item<"name" | "layer" | "type" | "technology" | "does", "icon" | "provides" | "requires">
@@ -166,15 +174,7 @@ function drawing(
         })),
         lit,
         fill: regionWidth,
-        fillHeight:
-          tall > 0
-            ? tall -
-              kit.labelSize(`**${finding.trim()}**`, "body", fill).h -
-              kit.number("{gap.related}") -
-              (protocolKey(input.links) === ""
-                ? 0
-                : kit.number("{gap.related}") + kit.labelSize(protocolKey(input.links), "caption", fill).h)
-            : undefined,
+        fillHeight: tall > 0 ? graphRoom(tall, finding, protocolKey(input.links), fill, kit) : undefined,
         zones: [
           {
             name: container,

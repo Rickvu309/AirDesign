@@ -4,7 +4,7 @@ import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { rowsLayout } from "../../../families/rows/index.js"
 import { fitPoster, rowsFormOf, rowsSize, type RowsForm, type RowsSize } from "../../../families/rows/index.js"
-import { litPath, protocolKey, rowsView } from "../../../families/rows/index.js"
+import { graphRoom, litPath, protocolKey, rowsView } from "../../../families/rows/index.js"
 import type { ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 
@@ -134,12 +134,13 @@ function drawing(input: Input, form: RowsForm, kit: Kit, fill = 0, tall = 0) {
       fill,
       fillHeight:
         tall > 0
-          ? tall -
-            kit.labelSize(`**System landscape: ${input.estate.trim()}. ${input.finding.trim()}**`, "body", fill).h -
-            kit.number("{gap.related}") -
-            (protocolKey(input.links) === ""
-              ? 0
-              : kit.number("{gap.related}") + kit.labelSize(protocolKey(input.links), "caption", fill).h)
+          ? graphRoom(
+              tall,
+              `System landscape: ${input.estate.trim()}. ${input.finding.trim()}`,
+              protocolKey(input.links),
+              fill,
+              kit,
+            )
           : undefined,
       limits: { across: 1, cardWidth: v("card.w") },
       gap: {
