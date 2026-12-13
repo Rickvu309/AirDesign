@@ -1,7 +1,7 @@
 import { choice, emphasis, emphases, text } from "../../tree/index.js"
 import { fixedFacts } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
-import { architectureInk, directions, landings, lineEnds, lineLayer } from "../line-layer.js"
+import { directions, pathColor, landings, lineEnds, lineLayer } from "../line-layer.js"
 import { originBox } from "../../tree/index.js"
 
 const ports = { thirds: fixedFacts.thirdsInWhole }
@@ -88,7 +88,7 @@ export const arrow = definePart({
         ...look,
         ...(treatment === "path"
           ? {
-              colors: { ...look.colors, emphasised: architectureInk.color },
+              colors: { ...look.colors, emphasised: pathColor },
               weights: { ...look.weights, emphasised: look.weights.default },
             }
           : {}),

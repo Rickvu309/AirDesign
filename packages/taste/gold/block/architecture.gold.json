@@ -3,276 +3,276 @@
   "unit": "block/architecture",
   "looks": {
     "clinical.contrast.standard": {
-      "data": "sha256:83b830a79d38553eb211bc1a4b51552223b0b426cc97198c5698ffcf09a89cd9",
-      "by": "Use one arrow weight for every call and match the key to both part outlines",
+      "data": "sha256:c63236ff301d00f9f3412795d4fdf7b36ad469bdabd952b691486f57da213791",
+      "by": "Use each slide style's card corners, with square boxes in House",
       "at": "2026-12-13"
     },
     "clinical.contrast.wide": {
-      "data": "sha256:29bb3dd0e695f3023d806e83ef45ab609e02710d57573a98a4c6ae279162579e",
-      "by": "Use one arrow weight for every call and match the key to both part outlines",
+      "data": "sha256:5b1da2cdeafa52b764371cff8ba48d440e4289d0ab298ef2c4e4677bc435bc5a",
+      "by": "Use each slide style's card corners, with square boxes in House",
       "at": "2026-12-13"
     },
     "clinical.dense.standard": {
-      "data": "sha256:8be3f34c87287733db960f68854c1ff8de95e78c49da8d0e3a5059b96a6d2fcc",
-      "by": "Use one arrow weight for every call and match the key to both part outlines",
+      "data": "sha256:1c6f9c8733b6a62b85f0f309f9018e201fa54867074baaf8a90019a01e93185a",
+      "by": "Use each slide style's card corners, with square boxes in House",
       "at": "2026-12-13"
     },
     "clinical.dense.wide": {
-      "data": "sha256:6a4993312f6652691d8d6cc815fa5157b8872e05ba2fc3bc9ff712e46deb287b",
-      "by": "Use one arrow weight for every call and match the key to both part outlines",
+      "data": "sha256:b0abb24e51f48af89a6df3de0f9fdf672072729cc52212ef0dce8006b21ece8e",
+      "by": "Use each slide style's card corners, with square boxes in House",
       "at": "2026-12-13"
     },
     "clinical.standard": {
-      "data": "sha256:8be3f34c87287733db960f68854c1ff8de95e78c49da8d0e3a5059b96a6d2fcc",
-      "by": "Use one arrow weight for every call and match the key to both part outlines",
+      "data": "sha256:1c6f9c8733b6a62b85f0f309f9018e201fa54867074baaf8a90019a01e93185a",
+      "by": "Use each slide style's card corners, with square boxes in House",
       "at": "2026-12-13"
     },
     "clinical.wide": {
-      "data": "sha256:6a4993312f6652691d8d6cc815fa5157b8872e05ba2fc3bc9ff712e46deb287b",
-      "by": "Use one arrow weight for every call and match the key to both part outlines",
+      "data": "sha256:b0abb24e51f48af89a6df3de0f9fdf672072729cc52212ef0dce8006b21ece8e",
+      "by": "Use each slide style's card corners, with square boxes in House",
       "at": "2026-12-13"
     },
     "consulting.dense.standard": {
-      "data": "sha256:1a7eb5548e72489e5d6d731f966f32c654344b678fc2be3ae5a75492277dab23",
-      "by": "Use one arrow weight for every call and match the key to both part outlines",
+      "data": "sha256:358df8b6091be4413f5089ccfb3f49b7936968c38bb1fdc04c0419484100251e",
+      "by": "Use each slide style's card corners, with square boxes in House",
       "at": "2026-12-13"
     },
     "consulting.dense.wide": {
-      "data": "sha256:8169ecf2daec4b835811ef9fe224d30a405232a71b482a948332ebc6afb7750f",
-      "by": "Use one arrow weight for every call and match the key to both part outlines",
+      "data": "sha256:a651357520e7f0e0ac31d42849c51dbc06551e8b4fee01e332fb4536e55bf8d1",
+      "by": "Use each slide style's card corners, with square boxes in House",
       "at": "2026-12-13"
     },
     "consulting.standard": {
-      "data": "sha256:1a7eb5548e72489e5d6d731f966f32c654344b678fc2be3ae5a75492277dab23",
-      "by": "Use one arrow weight for every call and match the key to both part outlines",
+      "data": "sha256:358df8b6091be4413f5089ccfb3f49b7936968c38bb1fdc04c0419484100251e",
+      "by": "Use each slide style's card corners, with square boxes in House",
       "at": "2026-12-13"
     },
     "consulting.wide": {
-      "data": "sha256:8169ecf2daec4b835811ef9fe224d30a405232a71b482a948332ebc6afb7750f",
-      "by": "Use one arrow weight for every call and match the key to both part outlines",
+      "data": "sha256:a651357520e7f0e0ac31d42849c51dbc06551e8b4fee01e332fb4536e55bf8d1",
+      "by": "Use each slide style's card corners, with square boxes in House",
       "at": "2026-12-13"
     },
     "editorial.research.standard": {
-      "data": "sha256:b36bcd16290498c4dedb5df63c9310283e706bd6e11faa018de498a42ad6581a",
-      "by": "Use one arrow weight for every call and match the key to both part outlines",
+      "data": "sha256:08d6dadb5cf0a68436a1f4c13ca412b684ded93eec29cd83feaa521ee8bdac07",
+      "by": "Use each slide style's card corners, with square boxes in House",
       "at": "2026-12-13"
     },
     "editorial.research.wide": {
-      "data": "sha256:6a3b8b5efd0272b63e487411ebd53f67b4af63b83133ab8694d4c194325079bb",
-      "by": "Use one arrow weight for every call and match the key to both part outlines",
+      "data": "sha256:a3505a887776da2fbeb8fc7b10d19603d1a57dd96c56d270e80e05c7d5c596c5",
+      "by": "Use each slide style's card corners, with square boxes in House",
       "at": "2026-12-13"
     },
     "editorial.standard": {
-      "data": "sha256:b36bcd16290498c4dedb5df63c9310283e706bd6e11faa018de498a42ad6581a",
-      "by": "Use one arrow weight for every call and match the key to both part outlines",
+      "data": "sha256:08d6dadb5cf0a68436a1f4c13ca412b684ded93eec29cd83feaa521ee8bdac07",
+      "by": "Use each slide style's card corners, with square boxes in House",
       "at": "2026-12-13"
     },
     "editorial.wide": {
-      "data": "sha256:6a3b8b5efd0272b63e487411ebd53f67b4af63b83133ab8694d4c194325079bb",
-      "by": "Use one arrow weight for every call and match the key to both part outlines",
+      "data": "sha256:a3505a887776da2fbeb8fc7b10d19603d1a57dd96c56d270e80e05c7d5c596c5",
+      "by": "Use each slide style's card corners, with square boxes in House",
       "at": "2026-12-13"
     },
     "house.standard": {
-      "data": "sha256:cb72c20bd7ebec199efd70638f3fd580bed9b0be2905d71ce800b3fc75f44aca",
-      "by": "Use one arrow weight for every call and match the key to both part outlines",
+      "data": "sha256:4f47018c2973d49d9906168e011d2db1351f2002178c7894a9587b4797b097b2",
+      "by": "Use each slide style's card corners, with square boxes in House",
       "at": "2026-12-13"
     },
     "house.wide": {
-      "data": "sha256:50e932b63b3ffa233191f716a708a4c8ff636597b9cf3a69bcde1f843456e9df",
-      "by": "Use one arrow weight for every call and match the key to both part outlines",
+      "data": "sha256:8d534992e73e98f4450e0adb95b1c0c2d0658982c6a28f4360f99322f7c24986",
+      "by": "Use each slide style's card corners, with square boxes in House",
       "at": "2026-12-13"
     },
     "midnight.briefing.standard": {
-      "data": "sha256:3ae4b88d8725daa5a99b0550564c58cc387b8326b1ccf4c1c4631f77f29c98b5",
-      "by": "Use one arrow weight for every call and match the key to both part outlines",
+      "data": "sha256:770b5573f970f1c9ef53c0471a834022977fb83986ddbeb8be813cbe9ae20564",
+      "by": "Use each slide style's card corners, with square boxes in House",
       "at": "2026-12-13"
     },
     "midnight.briefing.wide": {
-      "data": "sha256:b280c694e44a9e6574708162a639f1a7c27664277491483637803f5fc864e64f",
-      "by": "Use one arrow weight for every call and match the key to both part outlines",
+      "data": "sha256:17eb75919483c4a9ea7d79da70fe312d52a7d0ac3a84630e104df15f44bf3177",
+      "by": "Use each slide style's card corners, with square boxes in House",
       "at": "2026-12-13"
     },
     "midnight.growth.standard": {
-      "data": "sha256:a383e4e9a5903ed88dbae3303f88caa7add3aab5aa4795c5baf4395f93f21acd",
-      "by": "Use one arrow weight for every call and match the key to both part outlines",
+      "data": "sha256:1a66f3852e28e56dfd94e48acf624cec44b9f2dcb59ba099468a94e9429a700a",
+      "by": "Use each slide style's card corners, with square boxes in House",
       "at": "2026-12-13"
     },
     "midnight.growth.wide": {
-      "data": "sha256:f98adefc4967dcf9b0276287df8d1607fd4df49c82e4fc3f33be27980d2d46fa",
-      "by": "Use one arrow weight for every call and match the key to both part outlines",
+      "data": "sha256:32289ac7ef2ad4cc048a4c9335e45677f1087d27a1b323af4939f2485429fd6f",
+      "by": "Use each slide style's card corners, with square boxes in House",
       "at": "2026-12-13"
     },
     "midnight.standard": {
-      "data": "sha256:3ae4b88d8725daa5a99b0550564c58cc387b8326b1ccf4c1c4631f77f29c98b5",
-      "by": "Use one arrow weight for every call and match the key to both part outlines",
+      "data": "sha256:770b5573f970f1c9ef53c0471a834022977fb83986ddbeb8be813cbe9ae20564",
+      "by": "Use each slide style's card corners, with square boxes in House",
       "at": "2026-12-13"
     },
     "midnight.wide": {
-      "data": "sha256:b280c694e44a9e6574708162a639f1a7c27664277491483637803f5fc864e64f",
-      "by": "Use one arrow weight for every call and match the key to both part outlines",
+      "data": "sha256:17eb75919483c4a9ea7d79da70fe312d52a7d0ac3a84630e104df15f44bf3177",
+      "by": "Use each slide style's card corners, with square boxes in House",
       "at": "2026-12-13"
     },
     "neutral.calm.standard": {
-      "data": "sha256:b5f930181f4a6edcf9ee67ff4836c89d002a120916d8055c86da4a8e8a622abe",
-      "by": "Use one arrow weight for every call and match the key to both part outlines",
+      "data": "sha256:88122f6a9e7d2766fc3bfaabf01f80df28be063ef3fd271733d8244b91a10daa",
+      "by": "Use each slide style's card corners, with square boxes in House",
       "at": "2026-12-13"
     },
     "neutral.calm.wide": {
-      "data": "sha256:ca664bde118781512c296011d943477e45e30494283b06425732a438e7bce4d1",
-      "by": "Use one arrow weight for every call and match the key to both part outlines",
+      "data": "sha256:aef86d5fb2f3675c61d4ac9a24ea05baec1ab12d47bb10f81fe5203f55776b14",
+      "by": "Use each slide style's card corners, with square boxes in House",
       "at": "2026-12-13"
     },
     "neutral.dense.standard": {
-      "data": "sha256:ec47f7f39dd75dde382a7a032ec5897f5cdbf1f9748cd2300e8ab3e31ad28830",
-      "by": "Use one arrow weight for every call and match the key to both part outlines",
+      "data": "sha256:afa90a55d12d547fdbd34fd74420d6790104cccccdfb49b32a59e842dbf7eb09",
+      "by": "Use each slide style's card corners, with square boxes in House",
       "at": "2026-12-13"
     },
     "neutral.dense.wide": {
-      "data": "sha256:876c8abc007b752d3b9e0e4a26678aa64bb31abfe05ccff24caf7a0969024b6c",
-      "by": "Use one arrow weight for every call and match the key to both part outlines",
+      "data": "sha256:b0441d3261f19d08176845331644a83c7bc76051edf53c8fe359ec4a063aac19",
+      "by": "Use each slide style's card corners, with square boxes in House",
       "at": "2026-12-13"
     },
     "neutral.standard": {
-      "data": "sha256:ec47f7f39dd75dde382a7a032ec5897f5cdbf1f9748cd2300e8ab3e31ad28830",
-      "by": "Use one arrow weight for every call and match the key to both part outlines",
+      "data": "sha256:afa90a55d12d547fdbd34fd74420d6790104cccccdfb49b32a59e842dbf7eb09",
+      "by": "Use each slide style's card corners, with square boxes in House",
       "at": "2026-12-13"
     },
     "neutral.wide": {
-      "data": "sha256:876c8abc007b752d3b9e0e4a26678aa64bb31abfe05ccff24caf7a0969024b6c",
-      "by": "Use one arrow weight for every call and match the key to both part outlines",
+      "data": "sha256:b0441d3261f19d08176845331644a83c7bc76051edf53c8fe359ec4a063aac19",
+      "by": "Use each slide style's card corners, with square boxes in House",
       "at": "2026-12-13"
     },
     "technical.dense.standard": {
-      "data": "sha256:ad56877df2685ee06a0f940a6ee2f19d6e35e8fcdbf665700b86c0d7edfe748c",
-      "by": "Use one arrow weight for every call and match the key to both part outlines",
+      "data": "sha256:491e4ef2bb68b07461e3c0ec90d1671db8b11d15d8e07f83546d3e524b41bb70",
+      "by": "Use each slide style's card corners, with square boxes in House",
       "at": "2026-12-13"
     },
     "technical.dense.wide": {
-      "data": "sha256:6022332136b03d5b725d18bed1f4cff60aa811a514863c64f245fcdc685acbb6",
-      "by": "Use one arrow weight for every call and match the key to both part outlines",
+      "data": "sha256:acf1d64d37082be3f25c585f4f5f4bcd8db70090e22ee0359dc5dac0ee7abe3e",
+      "by": "Use each slide style's card corners, with square boxes in House",
       "at": "2026-12-13"
     },
     "technical.standard": {
-      "data": "sha256:ad56877df2685ee06a0f940a6ee2f19d6e35e8fcdbf665700b86c0d7edfe748c",
-      "by": "Use one arrow weight for every call and match the key to both part outlines",
+      "data": "sha256:491e4ef2bb68b07461e3c0ec90d1671db8b11d15d8e07f83546d3e524b41bb70",
+      "by": "Use each slide style's card corners, with square boxes in House",
       "at": "2026-12-13"
     },
     "technical.wide": {
-      "data": "sha256:6022332136b03d5b725d18bed1f4cff60aa811a514863c64f245fcdc685acbb6",
-      "by": "Use one arrow weight for every call and match the key to both part outlines",
+      "data": "sha256:acf1d64d37082be3f25c585f4f5f4bcd8db70090e22ee0359dc5dac0ee7abe3e",
+      "by": "Use each slide style's card corners, with square boxes in House",
       "at": "2026-12-13"
     }
   },
   "cases": {
     "zoned": {
       "clinical.contrast.standard": {
-        "data": "sha256:b88ee27099b5ded5103c379e326f700534df7bd65df9c090c3e3cb07f8b12670",
-        "by": "Use one arrow weight for every call and match the key to both part outlines",
+        "data": "sha256:9888e9de8111039063edeacb7d52ce88da397b4b8427785a24030a41810a7231",
+        "by": "Use each slide style's card corners, with square boxes in House",
         "at": "2026-12-13"
       },
       "clinical.contrast.wide": {
-        "data": "sha256:4019537ed03ddb9329491f7b3877354289fff0168c1b6359fc56a141ccd1dbfd",
-        "by": "Use one arrow weight for every call and match the key to both part outlines",
+        "data": "sha256:838a730cccbb0ccea7562d55cd4d5ea3d60759aa5a84937da9db614b0942ac8b",
+        "by": "Use each slide style's card corners, with square boxes in House",
         "at": "2026-12-13"
       },
       "clinical.dense.standard": {
-        "data": "sha256:452177e083d6ebdd52e82bfafbd1f692fd2d72f19547f0063ba4257bba4a2b81",
-        "by": "Use one arrow weight for every call and match the key to both part outlines",
+        "data": "sha256:da00b7570f8611975a3aa5784933e6330803d28cea9a8beba6ad94447d85ed4d",
+        "by": "Use each slide style's card corners, with square boxes in House",
         "at": "2026-12-13"
       },
       "clinical.dense.wide": {
-        "data": "sha256:a857eb38e36ca5768c4ff65b3d0adb70db74763629c0df1d4c621d5376f5993b",
-        "by": "Use one arrow weight for every call and match the key to both part outlines",
+        "data": "sha256:46619b01fbcdb5d53f514486d13fe3d8e6c98bc5e413f8c2340b50171de94c04",
+        "by": "Use each slide style's card corners, with square boxes in House",
         "at": "2026-12-13"
       },
       "clinical.standard": {
-        "data": "sha256:452177e083d6ebdd52e82bfafbd1f692fd2d72f19547f0063ba4257bba4a2b81",
-        "by": "Use one arrow weight for every call and match the key to both part outlines",
+        "data": "sha256:da00b7570f8611975a3aa5784933e6330803d28cea9a8beba6ad94447d85ed4d",
+        "by": "Use each slide style's card corners, with square boxes in House",
         "at": "2026-12-13"
       },
       "clinical.wide": {
-        "data": "sha256:a857eb38e36ca5768c4ff65b3d0adb70db74763629c0df1d4c621d5376f5993b",
-        "by": "Use one arrow weight for every call and match the key to both part outlines",
+        "data": "sha256:46619b01fbcdb5d53f514486d13fe3d8e6c98bc5e413f8c2340b50171de94c04",
+        "by": "Use each slide style's card corners, with square boxes in House",
         "at": "2026-12-13"
       },
       "consulting.dense.standard": {
-        "data": "sha256:178a303fc95a3c7929f9c1f01280bf338c19a61fb4343abce20e9b5a225025d8",
-        "by": "Use one arrow weight for every call and match the key to both part outlines",
+        "data": "sha256:07eea8a746d2c36e1586d1e44d8dcd49ee9b322112cf848e00bce4d501b1c9bd",
+        "by": "Use each slide style's card corners, with square boxes in House",
         "at": "2026-12-13"
       },
       "consulting.dense.wide": {
-        "data": "sha256:48d51c12d0539eb07bbba525fb9915df8b0c3f9f8ef0a48d11f312e898cee9bb",
-        "by": "Use one arrow weight for every call and match the key to both part outlines",
+        "data": "sha256:a2934d56b88938b21b40de76d8c2052d5153e96c98bbd4cd49b95be7d140efdb",
+        "by": "Use each slide style's card corners, with square boxes in House",
         "at": "2026-12-13"
       },
       "consulting.standard": {
-        "data": "sha256:178a303fc95a3c7929f9c1f01280bf338c19a61fb4343abce20e9b5a225025d8",
-        "by": "Use one arrow weight for every call and match the key to both part outlines",
+        "data": "sha256:07eea8a746d2c36e1586d1e44d8dcd49ee9b322112cf848e00bce4d501b1c9bd",
+        "by": "Use each slide style's card corners, with square boxes in House",
         "at": "2026-12-13"
       },
       "consulting.wide": {
-        "data": "sha256:48d51c12d0539eb07bbba525fb9915df8b0c3f9f8ef0a48d11f312e898cee9bb",
-        "by": "Use one arrow weight for every call and match the key to both part outlines",
+        "data": "sha256:a2934d56b88938b21b40de76d8c2052d5153e96c98bbd4cd49b95be7d140efdb",
+        "by": "Use each slide style's card corners, with square boxes in House",
         "at": "2026-12-13"
       },
       "editorial.research.standard": {
-        "data": "sha256:8fcf514373c97c0a3c83b739824a0b5e376c6bb570a856819e55dfa56a75b2f6",
-        "by": "Use one arrow weight for every call and match the key to both part outlines",
+        "data": "sha256:5b9d21d70be37eb8e075d41fecf7274faad7e11b57dbaf978a663c9ee470f663",
+        "by": "Use each slide style's card corners, with square boxes in House",
         "at": "2026-12-13"
       },
       "editorial.research.wide": {
-        "data": "sha256:5522dd754b23414c5ab0726fd83ceca97a4ba9af77918ae3e84776ada781012f",
-        "by": "Use one arrow weight for every call and match the key to both part outlines",
+        "data": "sha256:7a79689a734540be69b7316df21173e319436e7fb4e429a886586dd4fc776d12",
+        "by": "Use each slide style's card corners, with square boxes in House",
         "at": "2026-12-13"
       },
       "editorial.standard": {
-        "data": "sha256:8fcf514373c97c0a3c83b739824a0b5e376c6bb570a856819e55dfa56a75b2f6",
-        "by": "Use one arrow weight for every call and match the key to both part outlines",
+        "data": "sha256:5b9d21d70be37eb8e075d41fecf7274faad7e11b57dbaf978a663c9ee470f663",
+        "by": "Use each slide style's card corners, with square boxes in House",
         "at": "2026-12-13"
       },
       "editorial.wide": {
-        "data": "sha256:5522dd754b23414c5ab0726fd83ceca97a4ba9af77918ae3e84776ada781012f",
-        "by": "Use one arrow weight for every call and match the key to both part outlines",
+        "data": "sha256:7a79689a734540be69b7316df21173e319436e7fb4e429a886586dd4fc776d12",
+        "by": "Use each slide style's card corners, with square boxes in House",
         "at": "2026-12-13"
       },
       "house.standard": {
-        "data": "sha256:6e78295e899a284794a8ee53e31417185975edb7b07f1e87a266ddff8d872d95",
-        "by": "Use one arrow weight for every call and match the key to both part outlines",
+        "data": "sha256:57a4deb4e087b4a68231001a6c94ee19b4a857a25b1970a36c00f4f90a8d0924",
+        "by": "Use each slide style's card corners, with square boxes in House",
         "at": "2026-12-13"
       },
       "house.wide": {
-        "data": "sha256:612f822c9039fe80a8a50b6dfda66d4ba1841d9e4cd0d0ca58ddb17654c066ae",
-        "by": "Use one arrow weight for every call and match the key to both part outlines",
+        "data": "sha256:ecefda8a61ea714e719881c8688fb3b91dcf41ed2a98726f3b93754eaf3e95e9",
+        "by": "Use each slide style's card corners, with square boxes in House",
         "at": "2026-12-13"
       },
       "midnight.briefing.standard": {
-        "data": "sha256:146b1fa77194c8de94af4e89ea058c36cbe8311b0627c6716f9928bedfd3806c",
-        "by": "Use one arrow weight for every call and match the key to both part outlines",
+        "data": "sha256:6af888f96d6cc7ef651b6e53e4e346264dd6e9c740953506a389bafeec72687e",
+        "by": "Use each slide style's card corners, with square boxes in House",
         "at": "2026-12-13"
       },
       "midnight.briefing.wide": {
-        "data": "sha256:05aaa98ceb09bbfa7912218f6a9510c4ebee04e5e2b2e032875b6d741276520c",
-        "by": "Use one arrow weight for every call and match the key to both part outlines",
+        "data": "sha256:c3d4137a0d2c9cab116460d519b0d03d333e388b1837e6e939e28a9b9d6be709",
+        "by": "Use each slide style's card corners, with square boxes in House",
         "at": "2026-12-13"
       },
       "midnight.growth.standard": {
-        "data": "sha256:28c7847dbb4079b64fe2f11e40f10e5447fba8f60968d353b946672773803a5f",
-        "by": "Use one arrow weight for every call and match the key to both part outlines",
+        "data": "sha256:56db918c998b6112fbe726a74ad993f4629c836753d6c60c9e666ee3bccb2757",
+        "by": "Use each slide style's card corners, with square boxes in House",
         "at": "2026-12-13"
       },
       "midnight.growth.wide": {
-        "data": "sha256:bfc77f25df435e4abdad21b90862812e71e6dd603d1e5f9f89ee4cb3b49115c4",
-        "by": "Use one arrow weight for every call and match the key to both part outlines",
+        "data": "sha256:349dda7ea95f8580ffdc7fa4ee7640d3715cb9e98a8141a80525710cb34172b6",
+        "by": "Use each slide style's card corners, with square boxes in House",
         "at": "2026-12-13"
       },
       "midnight.standard": {
-        "data": "sha256:146b1fa77194c8de94af4e89ea058c36cbe8311b0627c6716f9928bedfd3806c",
-        "by": "Use one arrow weight for every call and match the key to both part outlines",
+        "data": "sha256:6af888f96d6cc7ef651b6e53e4e346264dd6e9c740953506a389bafeec72687e",
+        "by": "Use each slide style's card corners, with square boxes in House",
         "at": "2026-12-13"
       },
       "midnight.wide": {
-        "data": "sha256:05aaa98ceb09bbfa7912218f6a9510c4ebee04e5e2b2e032875b6d741276520c",
-        "by": "Use one arrow weight for every call and match the key to both part outlines",
+        "data": "sha256:c3d4137a0d2c9cab116460d519b0d03d333e388b1837e6e939e28a9b9d6be709",
+        "by": "Use each slide style's card corners, with square boxes in House",
         "at": "2026-12-13"
       },
       "neutral.calm.standard": {
@@ -306,23 +306,23 @@
         "at": "2026-12-13"
       },
       "technical.dense.standard": {
-        "data": "sha256:c778d4f769c501ec2aebf946a1d561161975a7c0a47cb472bd2d6ce7578f847c",
-        "by": "Use one arrow weight for every call and match the key to both part outlines",
+        "data": "sha256:82cda3771c8bb63e29f52d6d57a207754f2ca77076719a061b6247b04e70fecf",
+        "by": "Use each slide style's card corners, with square boxes in House",
         "at": "2026-12-13"
       },
       "technical.dense.wide": {
-        "data": "sha256:88a261c3015980562eb82e1405a49a9756d0be3222d5ee95b68dd0132b668243",
-        "by": "Use one arrow weight for every call and match the key to both part outlines",
+        "data": "sha256:d43d90b2652ba44b0f42dc937c3221298e3c294d04e9e7f728368c13e92e744d",
+        "by": "Use each slide style's card corners, with square boxes in House",
         "at": "2026-12-13"
       },
       "technical.standard": {
-        "data": "sha256:c778d4f769c501ec2aebf946a1d561161975a7c0a47cb472bd2d6ce7578f847c",
-        "by": "Use one arrow weight for every call and match the key to both part outlines",
+        "data": "sha256:82cda3771c8bb63e29f52d6d57a207754f2ca77076719a061b6247b04e70fecf",
+        "by": "Use each slide style's card corners, with square boxes in House",
         "at": "2026-12-13"
       },
       "technical.wide": {
-        "data": "sha256:88a261c3015980562eb82e1405a49a9756d0be3222d5ee95b68dd0132b668243",
-        "by": "Use one arrow weight for every call and match the key to both part outlines",
+        "data": "sha256:d43d90b2652ba44b0f42dc937c3221298e3c294d04e9e7f728368c13e92e744d",
+        "by": "Use each slide style's card corners, with square boxes in House",
         "at": "2026-12-13"
       }
     }

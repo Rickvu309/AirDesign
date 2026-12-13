@@ -2,6 +2,8 @@
   "part.swatch.group": "{stroke.thin}",
   "part.swatch.highlight.opacity": "{part.node.done}",
   "part.swatch.highlight.weight": "{part.node.weight}",
+  "part.swatch.outline": "{part.node.service.outline}",
   "part.swatch.path": "{stroke.regular}",
+  "part.swatch.selected": "{part.node.service.selected}",
   "part.swatch.size": "{sizing.marker.small}"
 }

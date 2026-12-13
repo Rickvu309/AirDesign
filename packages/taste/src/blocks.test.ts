@@ -263,7 +263,12 @@ describe("part settings", () => {
     region: [{ edge: "map", fill: "missing" }],
     "leader-line": [{ backing: "photo", end: "arrow" }],
     "flow-arrow": [{ from: "Start", to: "End", ends: "clear" }],
-    node: [{ treatment: "panel", emphasis: "emphasised" }],
+    boundary: [{ outline: "zone", icon: "globe" }],
+    node: [
+      { treatment: "panel", emphasis: "emphasised" },
+      { treatment: "tile", detail: "symbol", icon: "server", emphasis: "emphasised" },
+      { treatment: "tile", detail: "symbol", icon: "server" },
+    ],
     "titled-box": [{ treatment: "panel", emphasis: "emphasised" }],
     legend: [
       { treatment: "allocations", marker: "numbered", allocations: [{ label: "Pilot", amount: "USD 500" }] },

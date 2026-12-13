@@ -1,4 +1,7 @@
 {
+  "part.boundary.band.inset": "{space.100}",
+  "part.boundary.band.radius": "{radius.card}",
+  "part.boundary.band.rule": "{color.rule}",
   "part.boundary.gap": "{gap.group}",
   "part.boundary.inset": "{space.150}",
   "part.boundary.title": "{space.2000}",
@@ -6,5 +9,6 @@
   "part.boundary.zone.gap": "{space.150}",
   "part.boundary.zone.icon": "{sizing.icon.zone}",
   "part.boundary.zone.iconGap": "{space.150}",
+  "part.boundary.zone.iconWeight": "{stroke.icon}",
   "part.boundary.zone.inset": "{space.200}"
 }

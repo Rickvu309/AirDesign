@@ -1,7 +1,7 @@
 import { paletteColorVars } from "@airdesign/doom"
 import { choice, emphasis, emphases, text } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
-import { architectureInk } from "../line-layer.js"
+import { pathColor } from "../line-layer.js"
 import { originBox } from "../../tree/index.js"
 
 export const swatch = definePart({
@@ -21,11 +21,12 @@ export const swatch = definePart({
   settings: {
     size: "{part.swatch.size}",
     path: "{part.swatch.path}",
-    edge: architectureInk.outline,
+    edge: "{part.swatch.outline}",
+    selected: "{part.swatch.selected}",
     group: "{part.swatch.group}",
     highlight: { opacity: "{part.swatch.highlight.opacity}", weight: "{part.swatch.highlight.weight}" },
   },
-  build: ({ name, mark, color, emphasis }, { size, path: outlineWeight, group, highlight, edge }) => {
+  build: ({ name, mark, color, emphasis }, { size, path: outlineWeight, group, highlight, edge, selected }) => {
     if (mark === "anchor") return { type: "frame", name }
     if (mark === "square")
       return {
@@ -49,8 +50,8 @@ export const swatch = definePart({
         name,
         props: {
           fills: [],
-          strokes: [{ kind: "solid", color: { var: mark === "selected" ? architectureInk.color : "text2" } }],
-          stroke: { weight: mark === "selected" ? architectureInk.weight : edge, align: "inside", dash: "solid" },
+          strokes: [{ kind: "solid", color: { var: mark === "selected" ? pathColor : "text2" } }],
+          stroke: { weight: mark === "selected" ? selected : edge, align: "inside", dash: "solid" },
         },
       }
     if (mark === "group" || mark === "near-critical-node")
