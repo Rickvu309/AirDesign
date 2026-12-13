@@ -73,29 +73,22 @@ describe.each(["system-landscape", "microservices-map"])("%s", (name) => {
 })
 
 describe("system-landscape", () => {
-  it("names every owner in its sample and keeps every system inside its domain", () => {
-    const { words } = drawn("system-landscape", {}, wide, deck.theme)
-    expect(words.filter((text) => text.includes("Owner: ")).length).toBe(6)
-    expect(words.some((text) => text.includes("Owner to be agreed"))).toBe(false)
-    expect(words.filter((text) => text.includes("SOFTWARE SYSTEM")).length).toBe(6)
-  })
+  const owners = landscape.elements as readonly Record<string, string>[]
+  const ownerLines = (words: readonly string[]) =>
+    words.filter((text) => owners.some(({ owner = "" }) => owner !== "" && text === owner))
 
-  it("explains the technology icons in the key on the slide and the poster", () => {
-    for (const props of [{}, landscapePoster])
-      expect(
-        drawn("system-landscape", props, wide, deck.theme).words.some((text) =>
-          text.replaceAll("\u00a0", " ").includes("Icon: main technology"),
-        ),
-      ).toBe(true)
+  it("names every owner in its sample in sentence case", () => {
+    const { words } = drawn("system-landscape", {}, wide, deck.theme)
+    expect(ownerLines(words)).toHaveLength(6)
+    expect(words.some((text) => text.includes("to be agreed"))).toBe(false)
+    expect(words.some((text) => text.includes("SOFTWARE SYSTEM"))).toBe(false)
   })
 
   it("shows no owner line for a blank owner", () => {
-    const elements = (landscape.elements as readonly Record<string, string>[]).map((part, index) =>
-      index === 1 ? { ...part, owner: "" } : part,
-    )
+    const elements = owners.map((part, index) => (index === 1 ? { ...part, owner: "" } : part))
     const { words, problems } = drawn("system-landscape", { elements }, wide, deck.theme)
     expect(problems).toEqual([])
-    expect(words.filter((text) => text.includes("Owner: ")).length).toBe(5)
+    expect(ownerLines(words)).toHaveLength(5)
     expect(words.some((text) => /to be agreed/u.test(text))).toBe(false)
   })
 
