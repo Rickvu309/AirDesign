@@ -90,7 +90,7 @@ export const arrow = definePart({
         ...(treatment === "path"
           ? {
               colors: { ...look.colors, emphasised: architectureInk.color },
-              weights: { ...look.weights, default: look.weights.muted, emphasised: architectureInk.weight },
+              weights: { ...look.weights, emphasised: look.weights.default },
             }
           : {}),
         route,

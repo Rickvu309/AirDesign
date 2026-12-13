@@ -109,7 +109,8 @@ function systemDrawn(drawing: Drawing, system: System, columns = true) {
   const entries = drawing.layers.filter((layer) => layer.name.startsWith("Key: ") && layer.text !== "")
   expect(entries.map((entry) => entry.text)).toEqual([
     "Call or data flow",
-    ...(system.path.length > 1 ? ["Part on the path", "Link on the path"] : []),
+    ...(system.path.length ? ["Part on the path"] : []),
+    ...(system.path.length < system.elements.length ? [system.path.length ? "Other part" : "Part"] : []),
     ...(columns ? [] : ["Layer"]),
   ])
 }

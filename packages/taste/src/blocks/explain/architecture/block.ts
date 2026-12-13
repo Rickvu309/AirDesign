@@ -136,8 +136,14 @@ function keyOf(
   {
     path,
     links,
+    elements,
     notation,
-  }: { readonly notation: string; readonly path: readonly string[]; readonly links: readonly ZoneLink[] },
+  }: {
+    readonly notation: string
+    readonly path: readonly string[]
+    readonly links: readonly ZoneLink[]
+    readonly elements: readonly ZonePart[]
+  },
   group?: string,
 ): Child {
   if (notation === "classic") {
@@ -165,8 +171,8 @@ function keyOf(
     },
   ]
   if (path.length > 0) entries.push({ part: "swatch", props: { mark: "selected" }, words: "Part on the path" })
-  if (!all && path.length > 1)
-    entries.push({ part: "arrow", props: { treatment, emphasis: "emphasised" }, words: "Link on the path" })
+  if (elements.some(({ name }) => !path.includes(name)))
+    entries.push({ part: "swatch", props: { mark: "hollow" }, words: path.length ? "Other part" : "Part" })
   if (group) entries.push({ part: "swatch", props: { mark: "group" }, words: group })
   return kit.part("legend", { name: "Key", entries, sampleSize: "diagram" }, { sizing: { w: "hug", h: "hug" } })
 }

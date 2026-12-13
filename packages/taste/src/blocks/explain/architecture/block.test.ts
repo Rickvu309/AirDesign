@@ -185,7 +185,9 @@ describe("the architecture block", () => {
       expect(tile.y + tile.h).toBeGreaterThan(route.box.y)
       expect(layer(`${name} words`).box.y).toBeGreaterThan(tile.y + tile.h)
     }
-    expect(route.stroke).toBeGreaterThan(layer("Web shop to Orders API").stroke!)
+    expect(route.stroke).toBeGreaterThan(0)
+    expect(route.stroke).toEqual(layer("Web shop to Orders API").stroke)
+    expect(route.stroke).toEqual(layer("Orders API to Orders DB").stroke)
     const active = layers({})
     expect(active.look("Mobile app").fills).toEqual([])
     expect(route.chars).toBe("Places orders\nHTTPS")
@@ -208,7 +210,7 @@ describe("the architecture block", () => {
     expect(drawing.look("Orders DB").fills).toEqual(drawing.look("Web shop").fills)
   })
 
-  it("shades the parts on a column slide's path and draws only its links, caller to receiver, emphasised", () => {
+  it("outlines the parts on a column slide's path and draws only its links, caller to receiver, emphasised", () => {
     const drawing = layers({})
     for (const name of ["Mobile app", "Orders API", "Ledger"]) expect(drawing.lit(name)).toBe(true)
     for (const name of ["Web shop", "Orders DB"]) expect(drawing.lit(name)).toBe(false)
@@ -252,17 +254,16 @@ describe("the architecture block", () => {
     expect(drawing.has("Key: Layer entry")).toBe(false)
   })
 
-  it("keys the highlighted part and the emphasised arrow in plain words that match the drawing", () => {
+  it("keys the two part outlines and the shared arrow style", () => {
     const drawing = layers({})
     expect(drawing.lit("Key: Part on the path swatch")).toBe(true)
-    expect(drawing.lit("Key: Link on the path swatch line")).toBe(true)
     expect(drawing.look("Key: Part on the path swatch")).toEqual(drawing.look("Mobile app"))
-    expect(drawing.look("Key: Link on the path swatch line")).toEqual(drawing.look("Mobile app to Orders API"))
+    expect(drawing.look("Key: Other part swatch")).toEqual(drawing.look("Web shop"))
     expect(drawing.look("Key: Call or data flow swatch line")).toEqual(drawing.look("Web shop to Orders API"))
     expect(drawing.has("Key: Call or data flow entry")).toBe(true)
     const single = layers({ elements: line.slice(1, 3), links: [flows[1]], path: ["PLC", "Gateway"] })
     expect(single.lit("Key: Call or data flow swatch line")).toBe(true)
-    expect(single.has("Key: Link on the path entry")).toBe(false)
+    expect(single.has("Key: Other part entry")).toBe(false)
     const plain = layers({ elements: line, links: flows, path: ["Tablet", "PLC"] })
     expect(plain.has("Key: Call or data flow entry")).toBe(true)
     expect(plain.names(/protocol/)).toBe(false)
