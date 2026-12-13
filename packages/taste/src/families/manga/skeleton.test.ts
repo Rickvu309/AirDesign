@@ -53,6 +53,32 @@ describe("the character", () => {
   const depthOf = (pieces: ReturnType<typeof figureOf>["pieces"], name: string) =>
     pieces.find(({ strokes }) => strokes[0]?.name === name)!.depth
 
+  const painted = (turn: number, tilt: number) =>
+    drawCharacter(spec({ view: { turn, tilt, lean: 0 } }), { w: 400, h: 900 }).map((s) => s.name)
+
+  it("covers the round top of each forearm with the upper arm", () => {
+    for (const turn of [-90, 0, 35, 180]) {
+      const names = painted(turn, 0)
+      for (const side of ["Left", "Right"]) {
+        const arm = names.indexOf(side + " forearm")
+        expect(arm).toBeGreaterThan(-1)
+        expect(names.indexOf(side + " upper arm")).toBeGreaterThan(arm)
+      }
+    }
+  })
+
+  it("draws the skirt hem over both shin caps", () => {
+    for (const turn of [-90, 0, 35, 180])
+      for (const tilt of [-35, 0, 35]) {
+        const names = painted(turn, tilt)
+        for (const side of ["Left", "Right"]) {
+          const shin = names.indexOf(side + " shin")
+          expect(shin).toBeGreaterThan(-1)
+          expect(names.indexOf("Skirt")).toBeGreaterThan(shin)
+        }
+      }
+  })
+
   it("paints the near arm over the chest and the far arm behind it in profile", () => {
     const { pieces } = figureOf(spec({ view: { turn: -90, tilt: 0, lean: 0 } }))
     expect(depthOf(pieces, "Left upper arm")).toBeGreaterThan(depthOf(pieces, "Chest"))
@@ -96,7 +122,7 @@ describe("the character", () => {
 })
 
 describe("the outlines", () => {
-  const hulled = new Set(["Head", "Hair", "Hair back", "Hips", "Waist", "Chest", "Neck", "Skirt"])
+  const hulled = new Set(["Hair", "Hair back", "Hips", "Waist", "Chest", "Neck", "Skirt"])
   const sampled = (d: string) => {
     const numbers = (d.match(/-?\d*\.?\d+/g) ?? []).map(Number)
     const points: [number, number][] = []

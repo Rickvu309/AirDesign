@@ -75,7 +75,7 @@ describe("the character", () => {
   })
 
   it("refuses unknown names and lists the names it knows", () => {
-    expect(refusal({ expression: "smug" })).toMatch(/neutral, smile, laugh, angry/)
+    expect(refusal({ expression: "missing" })).toMatch(/neutral, smile, laugh, angry/)
     expect(refusal({ pose: "dance" })).toMatch(/stand \| walk \| run \| sit \| point/)
     expect(refusal({ look: { hair: "mohawk" } })).toMatch(/hair: bob \| short \| long/)
     expect(refusal({ pose: { joints: { tail: [0, 0, 0] } } })).toMatch(/joints pelvis, spine/)
