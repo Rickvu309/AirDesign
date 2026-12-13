@@ -1,7 +1,8 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { block, formats, style } from "../../../index.js"
+import { layersOf } from "../../../testing/layers.js"
+import { block, formats, style, styles } from "../../../index.js"
 import { drawn } from "../../../testing/drawn-chart.js"
 
 const tree = (props: object) =>
@@ -152,7 +153,27 @@ describe("the architecture block", () => {
     expect(top("Historian")).toBeLessThan(Math.max(top("Dashboard"), top("Alerts")))
   })
 
-  it("shades the parts on a ranked slide's path and draws only its links, caller to receiver, emphasised", () => {
+  for (const look of styles)
+    for (const format of formats)
+      it(`keeps either order route straight in ${look.id} on ${String(format.size.w)}`, () => {
+        for (const path of [
+          ["Mobile app", "Orders API", "Ledger"],
+          ["Web shop", "Orders API", "Orders DB"],
+        ]) {
+          const drawing = layersOf("architecture", look.theme, format, undefined, { path })
+          const at = (name: string) => drawing.find((layer) => layer.name === name)!.box
+          const [start, service, store] = path.map(at)
+          expect(start!.x + start!.w).toBeLessThan(service!.x)
+          expect(service!.x + service!.w).toBeLessThan(store!.x)
+          const first = at(`${path[0]} to Orders API`)
+          const last = at(`Orders API to ${path[2]}`)
+          expect(first.h).toBeCloseTo(0)
+          expect(last.h).toBeCloseTo(0)
+          expect(first.y).toBeCloseTo(last.y)
+        }
+      })
+
+  it("shades the parts on a column slide's path and draws only its links, caller to receiver, emphasised", () => {
     const drawing = layers({})
     for (const name of ["Mobile app", "Orders API", "Ledger"]) expect(drawing.lit(name)).toBe(true)
     for (const name of ["Web shop", "Orders DB"]) expect(drawing.lit(name)).toBe(false)

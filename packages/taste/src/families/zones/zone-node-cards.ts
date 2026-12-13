@@ -22,7 +22,7 @@ export function cardHeightOf(
   cards: CardText = "labelled",
 ): number {
   const inset = kit.number("{part.node.inset.detail}")
-  const iconSize = kit.number("{part.node.icon}")
+  const iconSize = kit.number(cards === "symbol" ? "{part.node.symbol}" : "{part.node.icon}")
   const iconGap = kit.number("{part.node.icon.gap}")
   return Math.max(
     ...parts.map((part) => {
@@ -44,7 +44,7 @@ export function cardHeightOf(
           kit,
         )
       const words = kit.labelSize(
-        (cards === "service"
+        (cards !== "bracketed"
           ? [`**${name.trim()}**`, does, [type, technology].filter(Boolean).join(", ")]
           : [`**${name.trim()}**`, `[${type}: ${technology}]`, does]
         )
@@ -53,7 +53,7 @@ export function cardHeightOf(
         "caption",
         cardWidth - 2 * inset,
       )
-      const padded = words.h + 2 * inset
+      const padded = words.h + 2 * inset + (cards === "symbol" ? kit.number("{space.200}") : 0)
       return reserveIcon || icon.trim() !== "" ? padded + iconSize + iconGap : padded
     }),
   )
@@ -93,11 +93,15 @@ export function cardsFor(
                         kit.number("{part.node.inset.detail}"),
                       ),
                 )
-              : { type, technology, does, detail: cards === "service" ? "service" : "description" }),
+              : { type, technology, does, detail: cards === "bracketed" ? "description" : cards }),
             size: "detail",
             align: beside || (cards === "service" && cardWidth === undefined) ? "left" : "center",
             emphasis: path.includes(name) || shaded.includes(name) ? "emphasised" : "default",
-            ...(shaded.includes(name) ? { tone: "light" } : {}),
+            ...(cards === "symbol" || cards === "service"
+              ? { tone: shaded.includes(name) ? "quiet" : "plain" }
+              : shaded.includes(name)
+                ? { tone: "light" }
+                : {}),
             icon: icon.trim(),
           },
           typeof place === "function" ? place(name, offset) : place,

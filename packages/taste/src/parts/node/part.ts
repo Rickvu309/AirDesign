@@ -36,7 +36,7 @@ export const node = definePart({
     type: text(""),
     technology: text(""),
     does: text(""),
-    detail: choice(["description", "duration", "service"], "description"),
+    detail: choice(["description", "duration", "service", "symbol"], "description"),
     textPart: choice(["node", "label"], "node"),
     detailPart: choice(["text", "tag", "value-label"], "text"),
     treatment: choice(["shape", "card", "panel"], "shape"),
@@ -81,6 +81,8 @@ export const node = definePart({
     card: { fill: "background2", outline: "accent1", weight: "{part.node.card.weight}" },
     service: {
       icon: "{part.node.icon}",
+      symbol: "{part.node.symbol}",
+      title: "{part.node.title}",
       gap: "{part.node.icon.gap}",
       stroke: "{stroke.icon}",
     },
@@ -166,7 +168,8 @@ export const node = definePart({
         ],
       }
     }
-    const serviceDetail = detailKind === "service"
+    const symbol = detailKind === "symbol"
+    const serviceDetail = detailKind === "service" || symbol
     const kindOf = [type, technology].filter(Boolean).join(serviceDetail ? ", " : ": ")
     const separate = !serviceDetail && detailPart !== "text" && does.trim() !== ""
     const detail = [serviceDetail || kindOf === "" ? "" : `[${kindOf}]`, separate ? "" : does].filter(
@@ -198,7 +201,13 @@ export const node = definePart({
     const titleText = layer.props?.text
     const detailText = detailLayer?.props?.text
     if (typeof titleText !== "object") throw new Error("node: its name draws as text")
-    const written = typeof detailText === "object" ? textAfter(titleText, detailText) : titleText
+    const title = symbol
+      ? {
+          ...titleText,
+          spans: titleText.spans.map((span, at) => (at === 0 ? { ...span, size: service.title } : span)),
+        }
+      : titleText
+    const written = typeof detailText === "object" ? textAfter(title, detailText) : title
     const dashed = line === "dashed"
     const ringed =
       emphasis === "emphasised"
@@ -231,7 +240,14 @@ export const node = definePart({
     }
     return icon === "" || !step
       ? shaped
-      : serviceCard(shaped, icon, padding, service, serviceDetail && words.align === "left")
+      : serviceCard(
+          shaped,
+          icon,
+          padding,
+          symbol ? { ...service, icon: service.symbol } : service,
+          serviceDetail && words.align === "left",
+          symbol && emphasis === "emphasised",
+        )
   },
 })
 
@@ -241,6 +257,7 @@ function serviceCard(
   padding: number | `{${string}}`,
   { icon: side, gap, stroke }: { icon: `{${string}}`; gap: `{${string}}`; stroke: `{${string}}` },
   beside: boolean,
+  accent: boolean,
 ): TemplateNode {
   const { text: words, fills, strokes, stroke: edge } = shaped.props ?? {}
   if (typeof words !== "object") throw new Error("node: its name draws as text")
@@ -260,7 +277,7 @@ function serviceCard(
       },
     },
     children: [
-      iconLayer(`${name} icon`, icon, { side, weight: stroke, color: "text" }),
+      iconLayer(`${name} icon`, icon, { side, weight: stroke, color: accent ? "accent1" : "text" }),
       {
         type: "shape",
         name: `${name} words`,

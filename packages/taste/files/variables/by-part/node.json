@@ -18,5 +18,7 @@
   "part.node.participant.inset": "{part.lifeline.alignedInset}",
   "part.node.participant.radius": "{part.lifeline.radius}",
   "part.node.soft": "{opacity.200}",
+  "part.node.symbol": "{sizing.icon.medium}",
+  "part.node.title": "{size.32}",
   "part.node.weight": "{stroke.regular}"
 }

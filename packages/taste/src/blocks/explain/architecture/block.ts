@@ -6,6 +6,8 @@ import { architectureIcons, architectureZones } from "./architecture-icons.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import {
   checkLinks,
+  connect,
+  linkRoom,
   keysFor,
   layersOf,
   ranksOf,
@@ -63,6 +65,26 @@ function neighboursOnly(
   const layers = [...new Set(elements.map(({ layer }) => layer.trim()))]
   const rank = new Map(elements.map(({ name, layer }) => [name.trim(), layers.indexOf(layer.trim())]))
   return links.every(({ from, to }) => Math.abs((rank.get(from.trim()) ?? 0) - (rank.get(to.trim()) ?? 0)) === 1)
+}
+
+function columnRoom(
+  kit: Kit,
+  layers: readonly string[],
+  rankOf: ReadonlyMap<string, number>,
+  links: readonly ZoneLink[],
+) {
+  const captions = connect(links, rankOf, "symbol")
+  const step = kit.number("{space.100}")
+  const card = kit.number("{sizing.serviceCard.w}")
+  for (const headRoom of [kit.number("{space.800}"), kit.number("{space.500}")]) {
+    const { labels } = linkRoom(captions, step, kit, headRoom)
+    const width = layers.reduce((sum, layer, rank) => {
+      const gap = rank === 0 ? 0 : Math.max(kit.number("{space.1600}"), labels.get(rank - 1) ?? 0)
+      return sum + gap + Math.max(card, Math.ceil(kit.labelSize(layer, "label").w))
+    }, 0)
+    if (width <= kit.number("{layout.region.body.w}")) return headRoom
+  }
+  return undefined
 }
 
 function chained<Part extends ZonePart>(
@@ -140,7 +162,7 @@ function keyOf(
       words: protocol ? "Action [protocol]" : "Call or data flow",
     },
   ]
-  if (path.length > 0) entries.push({ part: "swatch", props: { mark: "highlighted-node" }, words: "Part on the path" })
+  if (path.length > 0) entries.push({ part: "swatch", props: { mark: "path" }, words: "Part on the path" })
   if (!all && path.length > 1)
     entries.push({ part: "arrow", props: { emphasis: "emphasised" }, words: "Link on the path" })
   if (group) entries.push({ part: "swatch", props: { mark: "group" }, words: group })
@@ -156,7 +178,7 @@ export const architecture = defineBlock({
   guidance: [
     "Use `system-context` to show the system boundary and its external actors. Use `sequence-diagram` to show messages in order, with separate calls and replies.",
     `List two to ${String(rules.layers)} layers in request order, or up to ${String(rules.zoned)} with zones. Give each layer up to ${String(rules.across)} cards and the whole diagram up to ${String(rules.elements)}. Give each part a short name, a type, a technology and its job. Keep neighbouring layers together inside each zone. Split the system at a boundary if links or captions crowd the slide. Size auto uses the slide limits first. Poster uses the wide page and numbers the path links; give those links \`says\` for the Steps panel.`,
-    'Link parts in neighbouring layers. Without zones a link may also join two parts in one layer or skip a layer: the diagram then sets each layer as a column, so list two parts linked inside a layer next to each other. Keep one link per pair, from caller to receiver. Give the protocol in `over` when the brief names one, and leave it out when it does not. Without zones, say what the link does in two words or more in `says` and include any reply in that label, such as "Charges cards, gets receipts". Supply both `elements` and `links` for a new system. Set `path: []` or list the parts of one linked route in calling order.',
+    'Name the system in the slide title. For a left-to-right diagram, keep layer names and actions short and give each layer up to two parts. Larger groups or long actions use stacked layers. Link parts in neighbouring layers. Without zones a link may also join two parts in one layer or skip a layer: the diagram then sets each layer as a column, so list two parts linked inside a layer next to each other. Keep one link per pair, from caller to receiver. Give the protocol in `over` when the brief names one, and leave it out when it does not. Without zones, say what the link does in two words or more in `says` and include any reply in that label, such as "Charges cards, gets receipts". Supply both `elements` and `links` for a new system. Set `path: []` or list the parts of one linked route in calling order.',
     architectureZones,
     architectureIcons,
   ].join("\n\n"),
@@ -209,7 +231,7 @@ export const architecture = defineBlock({
         },
         {
           name: "Ledger",
-          icon: "book-open",
+          icon: "database",
           layer: "Data",
           type: "Database",
           technology: "PostgreSQL",
@@ -297,7 +319,12 @@ export const architecture = defineBlock({
           headRoom: shaded.length > 1 ? kit.number("{space.500}") : 0,
           emphasisePath: visual,
           shaded,
-          cards,
+          cards:
+            visual &&
+            elements.length <= rules.layers &&
+            new Set(elements.map(({ layer }) => layer.trim())).size === elements.length
+              ? "symbol"
+              : cards,
           needsOver: false,
           refuse,
         },
@@ -316,10 +343,22 @@ export const architecture = defineBlock({
     }
     const layers = layersOf(elements, { most: rules.layers, across: rules.across }, refuse)
     const rankOf = ranksOf(elements, layers)
-    if (!neighboursOnly(elements, links)) {
+    const adjacent = neighboursOnly(elements, links)
+    if (adjacent) checkLinks(links, rankOf, { zoned: false, neighboursOnly: true, refuse, needsOver: false })
+    const columns = layers.map((layer) => elements.filter((element) => element.layer.trim() === layer))
+    const room =
+      visual && adjacent && columns.every((column) => column.length <= 2)
+        ? columnRoom(kit, layers, rankOf, links)
+        : undefined
+    const symbols = room !== undefined
+    if (symbols || !adjacent) {
       const { child } = zoneLayout(
         {
-          parts: chained(elements, links),
+          parts: symbols
+            ? columns.flatMap((column) =>
+                column.toSorted((a, b) => Number(path.includes(b.name)) - Number(path.includes(a.name))),
+              )
+            : chained(elements, links),
           zones,
           links,
           path,
@@ -327,9 +366,10 @@ export const architecture = defineBlock({
           growth: kit.number("{sizing.architecture.growth}"),
           emphasisePath: visual,
           shaded,
-          cards,
+          cards: symbols ? "symbol" : cards,
+          routing: symbols ? "lanes" : "automatic",
           needsOver: false,
-          headRoom: kit.number(shaded.length > 1 ? "{space.500}" : "{space.200}"),
+          headRoom: room ?? kit.number(shaded.length > 1 ? "{space.500}" : "{space.200}"),
           spreadPorts: true,
           refuse,
         },
@@ -337,11 +377,15 @@ export const architecture = defineBlock({
       )
       return columnFrame(
         "Architecture",
-        { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.related}" },
+        {
+          box: originBox("{layout.region.body.w}", 0),
+          sizing: { w: "fixed", h: "hug" },
+          gap: symbols ? "{gap.group}" : "{gap.related}",
+          ...(symbols ? { align: "center-center" as const } : {}),
+        },
         [child, keyOf(kit, input)],
       )
     }
-    checkLinks(links, rankOf, { zoned: false, neighboursOnly: true, refuse, needsOver: false })
     checkPath(path, links, refuse)
     const keyFor = keysFor(elements, layers)
     const height = cardHeightOf(elements, kit.number("{sizing.serviceCard.w}"), kit, true, cards)

@@ -1,6 +1,7 @@
 import { expect, it } from "vitest"
 import { block, formats, styles } from "../../../index.js"
 import { layersOf } from "../../../testing/layers.js"
+import { systemContext } from "./testing/measure.js"
 
 const theme = styles[0]!.theme
 const wide = formats[0]!
@@ -92,3 +93,25 @@ it("draws six neighbours on a wide slide and refuses the same scope in 4:3", () 
     /hub and spoke.*architecture/,
   )
 })
+
+it.each(styles.flatMap((style) => formats.map((format) => [style.name, format.size.w, style.theme, format] as const)))(
+  "measures the system in scope against whole neighbour cards, not their icons and words, in %s at %i",
+  (_, __, look, format) => {
+    const layers = layersOf("system-context", look, format)
+    const cards = new Set(
+      ["Library member", "Library catalogue", "Email service", "Librarian"].map((n) => `Neighbour: ${n}`),
+    )
+    const cardIds = new Set(layers.filter(({ name }) => cards.has(name)).map(({ id }) => id))
+    expect(layers.some(({ name, parent }) => name.startsWith("Neighbour: ") && cardIds.has(parent ?? ""))).toBe(true)
+    const target = layers.find(({ name }) => name === "System in scope")!.box.w
+    const widths = layers
+      .filter(({ name }) => cards.has(name))
+      .map(({ box }) => box.w)
+      .toSorted((a, b) => a - b)
+    const expected = (target / ((widths[1]! + widths[2]!) / 2)) * 100
+    const [measured] = systemContext["system-context-target-width"](layers)
+    expect(measured).toBeCloseTo(expected, 6)
+    expect(measured).toBeGreaterThanOrEqual(100)
+    expect(measured).toBeLessThanOrEqual(113)
+  },
+)
