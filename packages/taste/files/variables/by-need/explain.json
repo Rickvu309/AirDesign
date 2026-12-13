@@ -671,7 +671,7 @@
     "sizing.landingZone.column": 230,
     "sizing.landingZone.share": 1.08,
     "sizing.landingZone.slack": 4,
-    "sizing.landingZone.ruleAt": 5,
+    "sizing.landingZone.ruleAt": 4.666666666666667,
     "sizing.landingZone.split": 24,
     "sizing.landingZone.fork": 24,
     "sizing.landingZone.rank": 16,

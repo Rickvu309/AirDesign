@@ -1,7 +1,7 @@
 import { BlockPropertyError, counts, filled, items, type Item, type Property, quote } from "../../../tree/index.js"
 import { drawBlock, type Child, type LayoutFrame, type Place, type TemplateNode } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
-import { grownKits } from "../standalone-fill.js"
+import { grownKits } from "./grown-kits.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { routeEdges, type Edge, type Rect } from "./state-machine-routes.js"
 
