@@ -11,15 +11,15 @@ Use `studio` for a product view with true colors, polished edges, recesses, inte
 
 Here is an open radial bearing. Both races have through holes. Eight balls run between the races. The cage and seals are omitted to show the path.
 
-```js
-const slide = insert({ kind: "slide" })
-const steel = { name: "Steel", color: "#B4C1CD", metalness: 0.93, roughness: 0.28 }
-const chrome = { name: "Chrome", color: "#E6E9EF", metalness: 1, roughness: 0.12 }
+```
+const slide = insert({ kind: "slide" });
+const steel = { name: "Steel", color: "#B4C1CD", metalness: 0.93, roughness: 0.28 };
+const chrome = { name: "Chrome", color: "#E6E9EF", metalness: 1, roughness: 0.12 };
 const race = (name, radius, bore) => ({
   name,
   material: "Steel",
   shape: { kind: "cylinder", radius, bore, height: 8, bevel: 0.4, segments: 80 },
-})
+});
 const bearing = {
   camera: { azimuth: 35, elevation: 42 },
   studio: { materials: [steel, chrome], light: [-0.5, -0.8, 0.65], exposure: 1 },
@@ -38,7 +38,7 @@ const bearing = {
     { on: "Outer race", label: "Outer race" },
     { on: "Balls", label: "Rolling elements" },
   ],
-}
+};
 insert({ kind: "block", block: "figure", parent: slide, ...bearing })
 ```
 
