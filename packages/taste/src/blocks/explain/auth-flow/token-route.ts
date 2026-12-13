@@ -219,11 +219,18 @@ export function tokenRoute(
   }
   const lit = new Set(steps.flatMap(({ from, to }) => [from.trim(), to.trim()]))
   const reach = kit.number("{space.100}")
-  const heads = zones.flatMap((zone) => {
+  const spans = zones.flatMap((zone) => {
     const held = marks.filter(({ part }) => part.layer.trim() === zone.name.trim())
     if (held.length === 0) return []
-    const left = Math.max(0, Math.min(...held.map(({ rect }) => rect.x)) - reach)
-    const right = Math.min(width, Math.max(...held.map(({ rect }) => rect.x + rect.w)) + reach)
+    const low = Math.min(...held.map(({ rect }) => rect.x))
+    const high = Math.max(...held.map(({ rect }) => rect.x + rect.w))
+    return [{ zone, held, low, high }]
+  })
+  const heads = spans.flatMap(({ zone, held, low, high }, at) => {
+    const before = spans[at - 1]
+    const after = spans[at + 1]
+    const left = Math.max(0, low - reach, before === undefined ? 0 : (before.high + low) / 2 + reach / 2)
+    const right = Math.min(width, high + reach, after === undefined ? width : (high + after.low) / 2 - reach / 2)
     const y = top + kit.number("{space.075}")
     const h = headH + gap / 2
     return [
