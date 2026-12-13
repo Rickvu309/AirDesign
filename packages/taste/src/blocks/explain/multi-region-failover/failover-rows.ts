@@ -21,7 +21,7 @@ type Spot = {
   readonly row: number
 }
 
-export type FailoverInput = {
+type FailoverInput = {
   readonly parts: readonly ZonePart[]
   readonly regions: readonly [string, string]
   readonly status: readonly [readonly string[], readonly string[]]
