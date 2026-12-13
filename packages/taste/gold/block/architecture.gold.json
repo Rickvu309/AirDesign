@@ -166,162 +166,162 @@
   "cases": {
     "zoned": {
       "clinical.contrast.standard": {
-        "data": "sha256:32af3b73668ee040abce150c8f2e2bf24a4602b8ce6378e6a0ccf2f9fab21e5a",
+        "data": "sha256:ffa139a4fcb23848f2a08606a4a503f232ea1f8bdd4cadb510f55c757041f778",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "clinical.contrast.wide": {
-        "data": "sha256:90a57b9ccb89b67b83be2e53c3dea46054bd263f96b7a57046af03148ff90711",
+        "data": "sha256:3bc111957f38c39657763c351748990c4e2467588043f0242f038449148076a1",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "clinical.dense.standard": {
-        "data": "sha256:bbe3273b78535b4993f9c67bfb2f3ee743a13da968917b36bba9e176e908cfae",
+        "data": "sha256:a473401a1c7019a87da322303186e2c586a127ced930c8717bb73412cd057e9a",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "clinical.dense.wide": {
-        "data": "sha256:cae5df15840a66ff079c62a11fbfe016e1fbe45403ada8032aec45fb9f0af9d5",
+        "data": "sha256:4367889083563fae83b8481b6fb7778ac70aa3d8599424dd6cffc6b5d99c97ef",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "clinical.standard": {
-        "data": "sha256:8bb4f9ae3b2ccc0259f51146cf4eed739eba56ea8709124b0737883761651826",
+        "data": "sha256:cd5f0ecbdffd32f46e0d8f2ba5d7caee9aaa30b54c12e63bf97535ddc5d53475",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "clinical.wide": {
-        "data": "sha256:fdc2edb477304f615943225a51f581fd91e90acdebc5d959d20841b9cfee34a5",
+        "data": "sha256:3e03b2531e4bd61659d51622fcd1c205e559b692ca0cd11357a48d440b6eceec",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "consulting.dense.standard": {
-        "data": "sha256:36d902bbc065de88a07b77643ea472f446b3d55219ca519f196b68f3cebc3d84",
+        "data": "sha256:a3a4fb764e8d5cfa78e51f5c0f95e6d233ad02cd359f2be477efb24b2fab4958",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "consulting.dense.wide": {
-        "data": "sha256:ab2089074534d5a5c11e568f8376f26e12e8b74974934c70ebedab0f0b652eef",
+        "data": "sha256:c45c1ad2703b315e6f68ed35adc0ff751607e76b68f7b1be0bf441cd6625faa4",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "consulting.standard": {
-        "data": "sha256:f74a20f43a20f198f1d1429db0866d657ef24189cabcaf3a11a7530110796c8a",
+        "data": "sha256:6e94145f0cb34299ff45ddd7a128c170a0a24343d7dd993e90c49f10bd15155d",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "consulting.wide": {
-        "data": "sha256:dd5f1e6f193dcd5f171c03a3dbcdd09ee8201d591106801a38056ec4672c464a",
+        "data": "sha256:ec137ae7d684ea26ccabd39f33da8332973dc092af964022fbb7272911c67d47",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "editorial.research.standard": {
-        "data": "sha256:16b366cc46e160d4696117b12e716e89ab8c84bf347c32ddfd0a3676600febee",
+        "data": "sha256:a5e8f6417389b7e028624e6ed99290d28c9e01a77ad73e6f8b78eb315aacbd6f",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "editorial.research.wide": {
-        "data": "sha256:2869e844b5bd1010572c27e9b60a954fbca154848962672e6cc6e3d894a099bf",
+        "data": "sha256:3ddd917ce5ad77b86043e4bce389eabc3d6b041396dc14f7e78faab3672a67fd",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "editorial.standard": {
-        "data": "sha256:2e2f7907ce06eb7e47ea0c4eb16ad92c913f06fe679bee8eeb13c94570a9f4d2",
+        "data": "sha256:3dd7e6f1378bbe791c203b949c6116ce8a17e58dcd720396985a353c169812a3",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "editorial.wide": {
-        "data": "sha256:3bad74f5800fb3522cef2b5755f20deb4d8b11b15b81e2cd27f8e0049bb03e01",
+        "data": "sha256:9bd320bfa9b69aee400ba2216ca2bbf62cf3708f9f2928fd9f849e1fa3b15e88",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "house.standard": {
-        "data": "sha256:6301f9bfd088cf96d1459f9e11af38a1d087f1c7ef0e0c1c6520d9ddf3a9d452",
+        "data": "sha256:01cb6fdbd1d148200c39635b04b2ba6bc62044a61f81a6d0fbeb209788f0857c",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "house.wide": {
-        "data": "sha256:9f65e827df91678b722c8cf57e5af5b084529c2b1acfd66c4cbc50b2bdb35fb8",
+        "data": "sha256:2543e2573158a49642bad3a5c1768cfbb67bbb1f2389d16f92f71c5fc53f3a0f",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "midnight.briefing.standard": {
-        "data": "sha256:51b891ebf2e980b4c03c61221a6df9e6171a4e4cab0886db16178b3e31af6beb",
+        "data": "sha256:0d552852c645661c47ac356ed1674377ffc476d351e0a2d65b018bc60d02104b",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "midnight.briefing.wide": {
-        "data": "sha256:368c7986145c8cb67feab92094435cac87a042a164af9ac57ceb67e239bb9e32",
+        "data": "sha256:479e9665baa10b6f65efe2cb013d20ce00259fc24f0c8b7be919084a5f0c4f3f",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "midnight.growth.standard": {
-        "data": "sha256:fdefb446851cbdcdf4aa148db456bd04bc97cf72d6b54dd8990e10c99ad8b34d",
+        "data": "sha256:1702f6b18d2c3ff77d93c29ddd62f748ae201c4c294b10eccf1307b0cb762167",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "midnight.growth.wide": {
-        "data": "sha256:1e6c2fcc3a4142551f13a0497e64c7be8b06512d64316642d639ff146e46911e",
+        "data": "sha256:fd3dea07ac94eadfb2bb5fba5629f7c649167b543d22a38566a363ad0c1f4405",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "midnight.standard": {
-        "data": "sha256:0d144a6a7d82992cf264cc8217c338a89644fac1afff85e42cb9129496a76fb3",
+        "data": "sha256:d9f27ca8844eaee9b8b4f4a549f411b0cbd5df93cb00e56de6f1e7a8f43c4db9",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "midnight.wide": {
-        "data": "sha256:344bf533f16d0734f5774213cd553f05d11dcc8920dbed15791dbeb162385b38",
+        "data": "sha256:e1bb12dbb63a7e6c51aa6f8815ef173b847752223611956b14d3478d83260089",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "neutral.calm.standard": {
-        "data": "sha256:9679ee8468cbf78ac48266a203d231596697522d1506a94fb2ad9d80acb1fb6b",
+        "data": "sha256:199529424620167a60c9a05353254acd18f829eea94aebf878c9c371188ce661",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "neutral.calm.wide": {
-        "data": "sha256:19669f33a3fb69224f9ae12abde9d2eb65311726589be7b685d134a16d2c8103",
+        "data": "sha256:36e33a6aa0e51e282064aa8b576284fcd8d197090a61aefe12a174ffd273c955",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "neutral.dense.standard": {
-        "data": "sha256:d5f85b4cf3aa9c77982aaf8a6c1d1fe0c671e7844829b1ac0880aa206d8398a9",
+        "data": "sha256:977f6e81135a5bd3221ec7e95fe2e01e9dc00944eb346ce9581d2188f4772cfd",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "neutral.dense.wide": {
-        "data": "sha256:338bdf0b3bf38b8c57199cb87a461a198aded7df670edbb529f8612634111412",
+        "data": "sha256:269ce075ec3de3eb1f9cf5e4b557edd2aea7253475480e9f0cbd125b3f7d0504",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "neutral.standard": {
-        "data": "sha256:d4f6d6dcdd03171206a892d06765f93bfa3b5d1d20af1ec3abd06f7add3768d4",
+        "data": "sha256:8f9b8b4fff86c559afc9e219da2a3cfac0db49f92f212f389fc4f7c2e35f90cb",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "neutral.wide": {
-        "data": "sha256:3650362ce9eb3792679fbe21492dda10264ea5f55ae15c025504d53f568786fa",
+        "data": "sha256:40445a5a2ba561c6a3f30a4a79835de329e41e055dd70254139b576f0b8a360a",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "technical.dense.standard": {
-        "data": "sha256:2d25b3545f6f2529c641aa692ebed056521a418713abe03ccd2630f5dcdd2e4c",
+        "data": "sha256:4a122ebe3adcac23ad0041f12176a97998b1ad8812f4a2bce3c116c798845b98",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "technical.dense.wide": {
-        "data": "sha256:3c4f4db4e21d9655241be1d2bc74005d636ab600e0ce8f30299d4d4c1e96ce82",
+        "data": "sha256:42eff8f36539d30b58228cbbfba2f585cd53675a1c9bee9a8659c580d7fe5adc",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "technical.standard": {
-        "data": "sha256:53ad780ce85abb40861bc068da94724c7ffe6fa605471b7cd6365edbbf44fd91",
+        "data": "sha256:94a3db884796edbf845351174837463dd0487f5753865f550be61197adb8524b",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "technical.wide": {
-        "data": "sha256:2f1697f2a3bacb257f7bc52fbb8f6dd4453a1a64042a58336c7bbc5eea0893ef",
+        "data": "sha256:0ddf70edbb3dcad02d5bfb82bd798422b19a2a72d49afc0ed7224149918249d1",
         "by": "no judge",
         "at": "2026-12-13"
       }

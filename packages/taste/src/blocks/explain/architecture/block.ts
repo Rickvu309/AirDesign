@@ -213,7 +213,13 @@ export const architecture = defineBlock({
     architectureIcons,
   ].join("\n\n"),
   layout: "graph",
-  fill: (props, kit) => (formOf(props) === "poster" ? [] : slideFills(kit)),
+  fill: (props, kit) =>
+    formOf(props) !== "poster" &&
+    props.notation === "visual" &&
+    props.zones.length === 0 &&
+    neighboursOnly(props.elements, props.links)
+      ? slideFills(kit)
+      : [],
   formOf,
   fitWidth: true,
   minimum: ({ elements, links, zones }) => ({
