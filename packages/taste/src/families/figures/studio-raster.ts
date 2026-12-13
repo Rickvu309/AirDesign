@@ -11,6 +11,7 @@ import { occlusion as skyOf } from "./studio-occlusion.js"
 import { keyShadow } from "./studio-shadow.js"
 import { lighting, wrap } from "./studio-light.js"
 import { srgb, display } from "./studio-tone.js"
+import { hatching, ink as hatchInk, matte } from "./studio-section.js"
 
 const ambientLight = counts({ taps: 10, reach: 0.045, angle: 2.4, range: 0.075, bias: 0.04, floor: 0.24, gain: 0.2 })
 
@@ -62,7 +63,7 @@ function shade(
   seam?: Uint8Array,
   shadow?: ReturnType<typeof keyShadow>,
 ) {
-  const { width, height, ids, depth, normals, x0, y0, scale, front, glassDepth, glassNormals } = pass
+  const { width, height, ids, depth, normals, x0, y0, x1, y1, scale, front, glassDepth, glassNormals, caps } = pass
   const reuse = sample && !quick
   const fine = reuse ? scale / 2 : scale
   const patterns = new Map([...scene.patterns].filter(([, pattern]) => pattern.visible(fine)))
@@ -76,7 +77,9 @@ function shade(
   const strength = scene.shadows.occlusion
   const occlusion = quick || !strength ? undefined : ambient(pass, strength)
   const sky = quick ? undefined : skyOf(scene, pass, { strength, radius: scene.shadows.radius }, clear)
-  const finishes = scene.surfaces.map((paint: Surface) => {
+  const cutAt = scene.surfaces.length
+  const lines = caps.length ? hatching(Math.max(x1 - x0, y1 - y0), scale) : undefined
+  const finishes = [...scene.surfaces, ...(caps.length ? scene.surfaces.map(matte) : [])].map((paint: Surface) => {
     const { color, roughness, metalness, emission, transmission } = paint
     const alpha = roughness * roughness
     const f0 = color.map((c) => surface.dielectric + (c - surface.dielectric) * metalness)
@@ -113,14 +116,15 @@ function shade(
     ao: number,
     open = 1,
     part = partAt(id),
+    cut = false,
   ) => {
-    const detail = patterns.size ? patterns.get(id)?.sample(wx, wy, wz, fine, nx, ny, nz) : undefined
+    const detail = patterns.size && !cut ? patterns.get(id)?.sample(wx, wy, wz, fine, nx, ny, nz) : undefined
     if (detail) {
       nx = detail.x
       ny = detail.y
       nz = detail.z
     }
-    const { color, emission, roughness, f0, albedo, power, coat } = finishes[part]!
+    const { color, emission, roughness, f0, albedo, power, coat } = finishes[cut ? part + cutAt : part]!
     const along = nx * vx + ny * vy + nz * vz
     const cosV = Math.max(surface.minimumCos, along)
     const rx = 2 * along * nx - vx,
@@ -163,12 +167,19 @@ function shade(
       const texture = grain?.(wx, wy, depth[i]!, scale, nx, ny, nz) ?? 1
       const { mark, sheen } = ink?.marks(i, ids[i]!, glass ?? 0, wx, wy, depth[i]!, [nx, ny, nz]) ?? {}
       const pair = (x - (x % 2)) * pixel.rgb
-      if (sample && (x % 2 || y % 2) && (reuse || !(patterns.has(ids[i]!) || (glass && patterns.has(glass))))) {
+      const capped = caps.length > 0 && caps[i] === 1
+      if (
+        sample &&
+        (x % 2 || y % 2) &&
+        !capped &&
+        (reuse || !(patterns.has(ids[i]!) || (glass && patterns.has(glass))))
+      ) {
         const ref = i - (x % 2) - (y % 2) * width
         if (
           !seam?.[i] &&
           (!ink || ink.free(i, ref)) &&
           ids[ref] === ids[i] &&
+          !caps[ref] &&
           (!clear || front[ref] === glass) &&
           Math.abs(normals[ref * pixel.rgb]! - nx) < tolerance &&
           Math.abs(normals[ref * pixel.rgb + 1]! - ny) < tolerance &&
@@ -197,7 +208,7 @@ function shade(
         const seen = sky?.(x, y, i)
         const ao = (occlusion?.(x, y, i, nx, ny, nz) ?? 1) * (seen ? seen[0]! : 1)
         const open = seen ? seen[1]! : 1
-        lit(ids[i]!, nx, ny, nz, wx, wy, depth[i]!, ao, open)
+        lit(ids[i]!, nx, ny, nz, wx, wy, depth[i]!, ao, open, partAt(ids[i]!), capped)
         ink?.over(mark, ids[i]!, [nx, ny, nz], wx, wy, depth[i]!, ao, open)
         for (let j = 0; j < pixel.rgb; j++) {
           if (grain && base && gloss && !(x % 2 || y % 2)) {
@@ -208,6 +219,7 @@ function shade(
         }
         if (!glass) display(behind, output, i * pixel.channels)
         output[i * pixel.channels + pixel.alpha] = pixel.max
+        if (capped && !glass) hatchInk(output, i * pixel.channels, lines!(wx, wy, partAt(ids[i]!)))
       } else behind.fill(0)
       if (!glass) continue
       const part = partAt(glass),
@@ -288,10 +300,21 @@ export function rasterize(scene: Studio, quality: "drag" | "view" | "print") {
     ? Float32Array.from(scene.surfaces, (s) => s.transmission)
     : undefined
   const light = normalize(scene.light)
-  const shadow = quality === "drag" ? undefined : keyShadow(scene.faces, light, scene.shadows.softness, clear)
+  const shadow =
+    quality === "drag" ? undefined : keyShadow(scene.faces, light, scene.shadows.softness, clear, scene.cut)
   const floor = scene.ground
     ? contact(
-        sweep(scene.faces, floorBasis(scene.camera), quality === "drag" ? sampling.dragFootprint : sampling.drag),
+        sweep(
+          scene.faces,
+          floorBasis(scene.camera),
+          quality === "drag" ? sampling.dragFootprint : sampling.drag,
+          undefined,
+          undefined,
+          undefined,
+          undefined,
+          undefined,
+          scene.cut,
+        ),
         scene.camera,
         scene.ground,
         shadow && { light, lit: shadow },
@@ -303,6 +326,10 @@ export function rasterize(scene: Studio, quality: "drag" | "view" | "print") {
     quality === "drag" ? sampling.drag : quality === "view" ? sampling.preview : 0,
     clear,
     floor?.bounds,
+    undefined,
+    undefined,
+    undefined,
+    scene.cut,
   )
   const { x0, y0, x1, y1, width, scale } = pass
   const wanted = scene.pins.map(({ on }) => scene.names.indexOf(on))
@@ -334,7 +361,9 @@ export function rasterize(scene: Studio, quality: "drag" | "view" | "print") {
   floor?.paint(pass, bitmap.pixels)
   return {
     bitmap: seam
-      ? antialias(pass, seam, bitmap, (shift) => sweep(scene.faces, camera, 0, clear, floor?.bounds, shift, seam))
+      ? antialias(pass, seam, bitmap, (shift) =>
+          sweep(scene.faces, camera, 0, clear, floor?.bounds, shift, seam, undefined, scene.cut),
+        )
       : bitmap,
     pins,
     low: [x0, y0] as const,

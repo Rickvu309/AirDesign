@@ -2,6 +2,7 @@ import { counts } from "../../tree/index.js"
 import type { Point } from "./camera.js"
 import { cross, unit as normalize } from "./mesh-math.js"
 import { type Faces, stride } from "./studio-scene.js"
+import type { Cut } from "./studio-section.js"
 import { pixelCenter, sampling, sweep } from "./studio-depth.js"
 import { partAt } from "./studio-anchors.js"
 
@@ -54,8 +55,27 @@ function blocks(depth: Float32Array, width: number, height: number, side: number
   return { cell, top, bottom }
 }
 
-function lookup(faces: Faces, u: Point, v: Point, w: Point, near: number, side: number, clear?: Float32Array) {
-  const { x0, y0, depth, width, height, scale } = sweep(faces, { u, v, direction: w }, sampling.preview, clear)
+function lookup(
+  faces: Faces,
+  u: Point,
+  v: Point,
+  w: Point,
+  near: number,
+  side: number,
+  clear?: Float32Array,
+  cut?: Cut,
+) {
+  const { x0, y0, depth, width, height, scale } = sweep(
+    faces,
+    { u, v, direction: w },
+    sampling.preview,
+    clear,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    cut,
+  )
   const small = blocks(depth, width, height, near)
   const large = blocks(depth, width, height, side)
   const spot = { fx: 0, fy: 0, d: 0 }
@@ -112,7 +132,7 @@ function glassOnly(faces: Faces, clear: Float32Array) {
   return Float64Array.from(kept)
 }
 
-export function keyShadow(faces: Faces, light: Point, softness: number, clear?: Float32Array) {
+export function keyShadow(faces: Faces, light: Point, softness: number, clear?: Float32Array, cut?: Cut) {
   const w = light
   const u = normalize(cross(w, Math.abs(w[1]) > sampling.parallel ? [1, 0, 0] : [0, 1, 0]))
   const v = cross(u, w)
@@ -120,7 +140,7 @@ export function keyShadow(faces: Faces, light: Point, softness: number, clear?: 
   const search = Math.max(1, Math.round(softness * key.search))
   const near = (spread ? search : key.tent) + 1
   const side = (spread ? key.widest : key.tent) + 2
-  const solid = lookup(faces, u, v, w, near, side, clear)
+  const solid = lookup(faces, u, v, w, near, side, clear, cut)
   const glassFaces = clear ? glassOnly(faces, clear) : undefined
   const glass = glassFaces?.length ? lookup(glassFaces, u, v, w, near, side) : undefined
   const through = clear ? key.passed * Math.max(...clear) : 0

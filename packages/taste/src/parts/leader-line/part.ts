@@ -42,7 +42,10 @@ export const leaderLine = definePart({
           end: { node: layerNamed(to), site: toSite },
           route: "straight",
           ...(gap === undefined ? {} : { gap }),
-          arrows: [start === "dot" ? "circle" : "none", end === "arrow" ? "triangle" : "none"],
+          arrows: [
+            start === "dot" ? "circle" : start === "arrow" ? "triangle" : "none",
+            end === "arrow" ? "triangle" : "none",
+          ],
         },
       },
     })

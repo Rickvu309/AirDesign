@@ -4,28 +4,64 @@ import { arrange, type Labels } from "./callouts.js"
 import { fitted } from "./studio-png.js"
 import { rasterize, reduce } from "./studio-raster.js"
 import type { Studio } from "./studio-scene.js"
+import type { Flat } from "./camera.js"
+import { type Reach, extremes, inside, markOut } from "./studio-dimensions.js"
+import type { Measure } from "./studio-measure.js"
 
-type Room = { w: number; h: number; pad: number; labels: Labels }
+type Room = {
+  w: number
+  h: number
+  pad: number
+  labels: Labels
+  dimensions?: { sizes: readonly (readonly [number, number])[]; reach: Reach }
+}
 
-function compose({ pins, low, high }: Omit<ReturnType<typeof rasterize>, "bitmap">, room: Room) {
-  const { place, callouts } = arrange(
-    [low, high],
-    pins.map((p) => p.point),
-    pins.map((p) => p.on),
-    room,
-    {
-      ...room.labels,
-      heights: pins.map((p) => room.labels.heights[p.at]!),
-    },
-  )
+function compose(
+  { pins, low, high }: Omit<ReturnType<typeof rasterize>, "bitmap">,
+  room: Room,
+  measures: readonly Measure[],
+) {
+  const centre: Flat = [(low[0] + high[0]) / 2, (low[1] + high[1]) / 2]
+  const lay = (drawing: readonly Flat[]) =>
+    arrange(
+      drawing,
+      pins.map((p) => p.point),
+      pins.map((p) => p.on),
+      room,
+      {
+        ...room.labels,
+        heights: pins.map((p) => room.labels.heights[p.at]!),
+      },
+    )
+  const marked = room.dimensions
+  const first = lay([low, high])
+  const widened = (() => {
+    if (!marked || !measures.length) return first
+    const [zero, one] = [first.place([0, 0]), first.place([1, 0])]
+    const scale = one[0] - zero[0]
+    const drawn = extremes(markOut(measures, first.place, centre, marked.sizes, marked.reach))
+    return lay([low, high, ...drawn.map(([px, py]): Flat => [(px - zero[0]) / scale, (py - zero[1]) / scale])])
+  })()
+  const { place, callouts } = widened
   const [x, y] = place(low),
     [right, bottom] = place(high)
-  return { callouts, x, y, right, bottom }
+  const picture = { x, y, w: right - x, h: bottom - y }
+  const marks =
+    marked && measures.length
+      ? inside(
+          markOut(measures, place, centre, marked.sizes, marked.reach),
+          room,
+          picture,
+          marked.reach.edge,
+          marked.reach.gap,
+        )
+      : []
+  return { callouts, marks, x, y, right, bottom }
 }
 
 export function liveStudio(scene: Studio, room: Room, rough: boolean) {
   const view = rasterize(scene, rough ? "drag" : "view")
-  const { x, y, right, bottom } = compose(view, room)
+  const { x, y, right, bottom } = compose(view, room, scene.measures)
   return {
     pieces: [],
     camera: scene.camera,
@@ -49,7 +85,7 @@ export function paintStudio(scene: Studio, room: Room) {
     saved.set(scene.key, view)
   }
   const { asset } = view
-  const { callouts, x, y, right, bottom } = compose(view, room)
+  const { callouts, marks, x, y, right, bottom } = compose(view, room, scene.measures)
   const layer: TemplateNode = drawBlock({
     type: "shape",
     name: "Model",
@@ -59,5 +95,5 @@ export function paintStudio(scene: Studio, room: Room) {
       fills: [{ kind: "image", fit: "fill", asset }],
     },
   })
-  return { w: room.w, h: room.h, callouts, layers: [layer], count: 1, fits: true }
+  return { w: room.w, h: room.h, callouts, marks, layers: [layer], count: 1, fits: true }
 }
