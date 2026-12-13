@@ -54,11 +54,11 @@ export function readEnvironment(raw: unknown = {}, light: Point) {
   const lights = raw.lights === undefined ? [] : raw.lights
   if (!Array.isArray(lights) || lights.length > limits.lights)
     return fail("studio", "environment lights is a list of up to 4 lights")
-  const rotation =
+  const degrees =
     raw.rotation === undefined
       ? 0
       : number(-figureFacts.azimuthLimit, figureFacts.azimuthLimit)(raw.rotation, "environment rotation")
-  const turn = rotation * radiansPer
+  const turn = degrees * radiansPer
   const sin = Math.sin(turn),
     cos = Math.cos(turn)
   const [x, y, z] = unit(light)
