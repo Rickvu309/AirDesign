@@ -30,8 +30,7 @@ export function figureTween(
   const to = doom.propOf(view.nodes.get(right), "origin")
   if (from === undefined || to === undefined || unloadedBlocks([from.block, to.block]).length > 0) return undefined
   const [start, end] = [propsAt(from), propsAt(to)]
-  if (!isStudio(start) || model.some((field) => JSON.stringify(start[field]) !== JSON.stringify(end[field])))
-    return undefined
+  if (!isStudio(start) || model.some((field) => !doom.sameValue(start[field], end[field]))) return undefined
   const [before, after] = [named(view, left, "Figure"), named(view, right, "Figure")]
   const [leaving, arriving] = [named(view, left, "Model"), named(view, right, "Model")]
   if (before === undefined || after === undefined || leaving === undefined || arriving === undefined) return undefined
