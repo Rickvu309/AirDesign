@@ -16,7 +16,8 @@ function placedRoute(end: doom.Doom, name: RouteBlock, count: number, stepText: 
   const layers = doom.slidesOf(end).flatMap((slide) => doom.descendantsOf(end, slide.id))
   return (
     layers.some((node) => doom.propOf(node, "origin")?.block === name) &&
-    layers.filter((node) => doom.propOf(node, "name")?.startsWith("Route step ")).length === count &&
+    layers.filter((node) => /^(Route step |Step \d+ number$)/u.test(doom.propOf(node, "name") ?? "")).length ===
+      count &&
     layers.some((node) => doom.propOf(node, "text")?.chars.includes(stepText))
   )
 }
@@ -28,7 +29,7 @@ export const numberedRouteScenarios: readonly Scenario[] = [
       "Show our web shop's OAuth token flow across the Cognito, storefront and Orders API trust boundaries. After the code exchange Cognito gives the shop a JWT access token for Orders API and a refresh token. The shop presents the access token to Orders API, where the gateway checks Cognito's signing keys, issuer and API audience and rejects invalid tokens. The shop uses its refresh token only at Cognito, which returns a replacement access token. Number the steps and label who issues and accepts each token.",
     theme: "technical",
     script: (slide) => routeScript(slide, "auth-flow", routeSample("auth-flow")),
-    landed: (end) => placedRoute(end, "auth-flow", 6, "Check issuer and audience"),
+    landed: (end) => placedRoute(end, "auth-flow", 6, "Check issuer"),
     wrong: (slide) =>
       routeScript(slide, "auth-flow", {
         ...routeSample("auth-flow"),

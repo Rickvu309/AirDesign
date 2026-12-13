@@ -222,7 +222,7 @@ export const authFlow = defineBlock({
           to: "Web shop",
           action: "issue",
           token: "access-token",
-          does: "Return it after code exchange",
+          does: "Sent after code exchange",
         },
         {
           from: "Cognito",

@@ -355,7 +355,7 @@ export const coordinatedGrids: Readonly<Record<string, () => void>> = {
     const [access, refresh, ...rest] = steps
     const swapped = { steps: [refresh, access, ...rest] }
     const { w, h } = doom.propOf(root, "box")!
-    const words = "Return it after code exchange"
+    const words = "Sent after code exchange"
     const after = rebuilt(typedOver(before, words, typedWords), swapped)
     const fresh = typedOver(placed("auth-flow", swapped, { w, h }), words, typedWords)
     expect(textsOf(after)).toEqual(textsOf(fresh))

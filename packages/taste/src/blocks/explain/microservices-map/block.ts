@@ -177,7 +177,8 @@ function drawing(input: Input, form: RowsForm, kit: Kit, fill = 0, tall = 0) {
       gap: {
         column: v("storeGap"),
         between: v("laneGap"),
-        row: v("storeGap"),
+        row: Math.max(v("storeGap"), kit.number("{sizing.microservicesMap.rowLeast}")),
+        rowLeast: kit.number("{sizing.microservicesMap.rowLeast}"),
         people: v("spineGap"),
         side: v("storeGap"),
         spine: v("spineGap"),

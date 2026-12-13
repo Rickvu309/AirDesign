@@ -1,16 +1,20 @@
 import type { Layer } from "../layers.js"
 
-function rowsOf(layers: readonly Layer[], zone: Layer) {
-  const contents = layers.find(({ name, parent }) => parent === zone.id && name.endsWith(" parts"))
-  const rows = layers.find(({ name, parent }) => parent === contents?.id && name.endsWith(" rows"))
-  return layers.filter(({ parent }) => parent !== undefined && parent === rows?.id)
-}
+export const zonesOf = (layers: readonly Layer[]) =>
+  layers.filter(({ id, name }) => layers.some((each) => each.parent === id && each.name === `${name} tab`))
 
-const zonesOf = (layers: readonly Layer[]) => layers.filter(({ dash }) => dash === "dash")
+export const cardsIn = (layers: readonly Layer[], zone: Layer) =>
+  layers.filter(({ parent, name }) => parent === zone.id && name.endsWith(" card"))
+
+export const cardAround = (layers: readonly Layer[], id: string) => {
+  const layer = layers.find((each) => each.id === id)
+  const parent = layers.find((each) => each.id === layer?.parent)
+  return parent?.name.endsWith(" card") === true ? parent : layer
+}
 
 export function neighbourGaps(layers: readonly Layer[]) {
   return zonesOf(layers).flatMap((zone) => {
-    const cards = rowsOf(layers, zone)
+    const cards = cardsIn(layers, zone)
     return cards.flatMap((one, index) =>
       cards.slice(index + 1).flatMap((two) => {
         const across = Math.max(one.box.x, two.box.x) - Math.min(one.box.x + one.box.w, two.box.x + two.box.w)
@@ -25,10 +29,7 @@ export function neighbourGaps(layers: readonly Layer[]) {
 
 export function zoneInsets(layers: readonly Layer[]) {
   return zonesOf(layers).flatMap((zone) => {
-    const left = rowsOf(layers, zone).reduce<Layer | undefined>(
-      (first, card) => (first === undefined || card.box.x < first.box.x ? card : first),
-      undefined,
-    )
-    return left === undefined ? [] : [left.box.x - zone.box.x]
+    const xs = cardsIn(layers, zone).map(({ box }) => box.x)
+    return xs.length === 0 ? [] : [Math.min(...xs) - zone.box.x]
   })
 }

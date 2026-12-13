@@ -280,6 +280,7 @@
   "sizing.rows.squeeze.2": 0.7,
   "sizing.rows.squeeze.3": 0.55,
   "sizing.rows.squeeze.4": 0.3,
+  "sizing.rows.gapMost": 200,
   "sizing.rows.fieldInset": "{part.boundary.zone.inset}",
   "sizing.rows.fieldStroke": "{part.boundary.weight}"
 }
