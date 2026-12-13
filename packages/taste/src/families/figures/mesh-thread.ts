@@ -17,7 +17,7 @@ import {
   zip,
 } from "./mesh-machine-kit.js"
 
-export const metric: Readonly<Record<string, number>> = {
+export const metric: Readonly<Record<string, number>> = counts({
   M3: 0.5,
   M4: 0.7,
   M5: 0.8,
@@ -29,11 +29,14 @@ export const metric: Readonly<Record<string, number>> = {
   M16: 2,
   M20: 2.5,
   M24: 3,
-}
+})
 
 export const threadFacts = counts({
   segments: 32,
-  depth: (5 * Math.sqrt(3)) / 16,
+  depth: 0.54127,
+  probe: 0.25,
+  quad: 4,
+  finest: 0.1,
   crest: 1 / 8,
   fall: 7 / 16,
   root: 11 / 16,
@@ -92,8 +95,8 @@ export function helical({ pitch, major, internal, from, to, ends, segments }: He
     const high = rows[at + 1]!
     const middle = (low + high) / 2
     const slope =
-      (threadRadius(pitch * (middle + (high - low) / 4), pitch, major, internal) -
-        threadRadius(pitch * (middle - (high - low) / 4), pitch, major, internal)) /
+      (threadRadius(pitch * (middle + (high - low) * threadFacts.probe), pitch, major, internal) -
+        threadRadius(pitch * (middle - (high - low) * threadFacts.probe), pitch, major, internal)) /
       ((high - low) / 2)
     for (let column = 0; column < segments; column++) {
       const a = point(column, low, slope)
@@ -101,7 +104,7 @@ export function helical({ pitch, major, internal, from, to, ends, segments }: He
       const c = point(column + 1, high, slope)
       const d = point(column, high, slope)
       const held = [a, b, c, d].filter((v) => v.held).length
-      if (held === 4) continue
+      if (held === threadFacts.quad) continue
       if (held === 0) quad(emit, a, b, c, d)
       else {
         flat(emit, a, b, c)
@@ -119,8 +122,8 @@ export function threadOf(shape: Shape): { readonly pitch: number; readonly major
     if (pitch === undefined) refuse(`a ${String(shape.kind)} size is one of ${Object.keys(metric).join(", ")}`)
     return { pitch, major: Number((shape.size as string).slice(1)) }
   }
-  const major = amount(shape, "diameter", figureFacts.smallest * 10, figureFacts.reach)
-  const pitch = amount(shape, "pitch", figureFacts.smallest * 10, major / 2)
+  const major = amount(shape, "diameter", threadFacts.finest, figureFacts.reach)
+  const pitch = amount(shape, "pitch", threadFacts.finest, major / 2)
   return { pitch, major }
 }
 

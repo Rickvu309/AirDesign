@@ -78,8 +78,7 @@ export function zip(outer: readonly Point[], inner: readonly Point[], up: boolea
     a: loop[k % loop.length]!.a + fullTurn * Math.floor(k / loop.length),
   })
   const tri = (a: Point, b: Point, c: Point) => {
-    if (length(cross(sub(b, a), sub(c, a))) > figureFacts.smallest ** 2 / 4)
-      face(emit, { p: a, n }, { p: b, n }, { p: c, n })
+    if (length(cross(sub(b, a), sub(c, a))) > machineFacts.sliver) face(emit, { p: a, n }, { p: b, n }, { p: c, n })
   }
   let i = 0,
     j = 0
@@ -115,7 +114,7 @@ export const ring = (radius: number, z: number, segments: number, inward: boolea
 
 export function flat(emit: Emit, a: Vertex, b: Vertex, c: Vertex) {
   const n = cross(sub(b.p, a.p), sub(c.p, a.p))
-  if (length(n) <= figureFacts.smallest ** 2 / 4) return
+  if (length(n) <= machineFacts.sliver) return
   const toward = dot3(n, [a.n[0] + b.n[0] + c.n[0], a.n[1] + b.n[1] + c.n[1], a.n[2] + b.n[2] + c.n[2]])
   const facing = unit(toward < 0 ? [-n[0], -n[1], -n[2]] : n)
   face(emit, { p: a.p, n: facing }, { p: b.p, n: facing }, { p: c.p, n: facing })
@@ -139,10 +138,10 @@ export type Spoke = { readonly angle: number; readonly radius: number; readonly 
 
 export function hexagon(across: number, perSide: number): readonly Spoke[] {
   const spokes: Spoke[] = []
-  for (let side = 0; side < 6; side++) {
-    const middle = ((side + figureFacts.half) * fullTurn) / 6
+  for (let side = 0; side < machineFacts.sides; side++) {
+    const middle = ((side + figureFacts.half) * fullTurn) / machineFacts.sides
     for (let at = 0; at <= perSide; at++) {
-      const angle = (side * fullTurn) / 6 + (at * fullTurn) / 6 / perSide
+      const angle = ((side + at / perSide) * fullTurn) / machineFacts.sides
       spokes.push({ angle, radius: across / 2 / Math.cos(angle - middle), n: around(1, middle, 0) })
     }
   }
@@ -186,4 +185,4 @@ export function hexPrism(across: number, from: number, to: number, ends: readonl
   return { bottom: rows[0]!.map((v) => v.p), top: rows[rows.length - 1]!.map((v) => v.p) }
 }
 
-export const machineFacts = counts({ lip: 0.475, perSide: 8, clearance: 0.03 })
+export const machineFacts = counts({ lip: 0.475, perSide: 8, clearance: 0.03, sides: 6, sliver: 0.000025 })
