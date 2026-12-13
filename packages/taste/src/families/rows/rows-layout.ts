@@ -28,6 +28,7 @@ export function rowsOnce(
     lit = new Set(),
     plainTab = false,
     tethers = [],
+    tabRoom = false,
     refuse,
   }: RowsInput,
   kit: Kit,
@@ -41,6 +42,9 @@ export function rowsOnce(
   const pad = gap.pad ?? 0
   const between = gap.between ?? gap.column
   const stacked = upright && serviceSizes(kit).tile > 0
+  const tileSide = serviceSizes(kit).tile
+  const stackedSide = serviceSizes(kit, true).tile
+  const tileGap = serviceSizes(kit).gap
   const members = enclosed.flatMap(({ members }) => members)
   const inner = Math.max(limits.cardWidth ?? kit.number("{sizing.serviceCard.w}"), cardWidthOf(members, kit, stacked))
   const width = Math.max(
@@ -101,8 +105,22 @@ export function rowsOnce(
   const columns = enclosed.map(({ members }) => Math.min(members.length, limits.across))
   const span = (count: number) => space(count) + 2 * (inset + pad)
   const middleWidth = middleSpine === undefined ? 0 : cardWidthOf([middleSpine], kit, true) + between
-  const boundariesWidth =
-    columns.reduce((total, count) => total + span(count), 0) + between * (zones.length - 1) + middleWidth
+  const targeted = new Set(
+    people.flatMap(({ name }) =>
+      keyedLinks.flatMap(({ from, to }) => (from === name.trim() ? [to] : to === name.trim() ? [from] : [])),
+    ),
+  )
+  const firstLine = stacked || tileSide === 0 ? inner / 2 : tileSide / 2
+  const tight = columns.reduce((total, count) => total + span(count), 0) + between * (zones.length - 1) + middleWidth
+  const asked = enclosed.map(({ zone, members }) => {
+    const kind = zone.kind?.trim() ?? ""
+    const entered = above && members[0] !== undefined && targeted.has(members[0].name.trim())
+    const w = tabSize(key(zone.name), plainTab ? "" : kind, kit).w
+    const room = entered ? Math.max(0, Math.ceil(w + kit.number("{space.300}") - inset - pad - firstLine)) : 0
+    return { kind, entered, room }
+  })
+  const plans = tabRoom ? asked : asked.map((plan) => ({ ...plan, room: 0 }))
+  const boundariesWidth = tight + plans.reduce((total, { room }) => total + room, 0)
   const spineHeight = (part?: ZonePart) =>
     part === undefined ? 0 : cardHeight(part, boundariesWidth, kit) + 2 * kit.number("{space.300}")
   const spineGap = gap.spine ?? gap.row
@@ -115,8 +133,6 @@ export function rowsOnce(
   const graphWidth = Math.max(peopleWidth, zoneX + boundariesWidth + (side.length ? externalColumn + sideWidth : 0))
   const child: Child[] = []
 
-  const tileSide = serviceSizes(kit).tile
-  const tileGap = serviceSizes(kit).gap
   const card = (part: ZonePart, local: Rect, origin: Point, ground = false, upright = false, flip = false): Child[] => {
     const { name, icon = "", type, technology } = part
     const rect = { ...local, x: local.x + origin.x, y: local.y + origin.y }
@@ -124,8 +140,13 @@ export function rowsOnce(
     if (ground || tileSide === 0) cardBoxes.set(name.trim(), rect)
     else if (upright) {
       borders.push(rect)
-      cardBoxes.set(name.trim(), { x: rect.x + (rect.w - tileSide) / 2, y: rect.y, w: tileSide, h: tileSide })
-      const text = { x: rect.x, y: rect.y + tileSide + tileGap, w: rect.w, h: rect.h - tileSide - tileGap }
+      cardBoxes.set(name.trim(), {
+        x: rect.x + (rect.w - stackedSide) / 2,
+        y: rect.y,
+        w: stackedSide,
+        h: stackedSide,
+      })
+      const text = { x: rect.x, y: rect.y + stackedSide + tileGap, w: rect.w, h: rect.h - stackedSide - tileGap }
       obstacles.push(text)
       wholes.set(name.trim(), { card: rect, text, name: `${key(name)} card` })
     } else {
@@ -170,28 +191,19 @@ export function rowsOnce(
   let bottom = top
   for (const [index, { zone, members }] of enclosed.entries()) {
     const count = columns[index]!
-    const kind = zone.kind?.trim() ?? ""
-    const outerWidth = span(count)
-    const targeted = new Set(
-      people.flatMap(({ name }) =>
-        keyedLinks.flatMap(({ from, to }) => (from === name.trim() ? [to] : to === name.trim() ? [from] : [])),
-      ),
-    )
+    const { kind, room, entered } = plans[index]!
+    const outerWidth = span(count) + room
     const busy = members
       .slice(0, count)
       .flatMap((part, column) => (targeted.has(part.name.trim()) ? [inset + pad + column * (inner + gap.column)] : []))
     const spotFor = (w: number) =>
-      !above
-        ? middleSpine !== undefined && index > 0
-          ? outerWidth - w
-          : 0
-        : [
-            0,
-            ...Array.from({ length: count - 1 }, (_, at) =>
-              Math.max(0, inset + pad + (at + 1) * inner + (at + 1 / 2) * gap.column - w / 2),
-            ),
-            outerWidth - w,
-          ].find((at) => at >= 0 && at + w <= outerWidth && busy.every((x) => at + w <= x || at >= x + inner))
+      [
+        0,
+        ...Array.from({ length: count - 1 }, (_, at) =>
+          Math.max(0, inset + pad + (at + 1) * inner + (at + 1 / 2) * gap.column - w / 2),
+        ),
+        outerWidth - w,
+      ].find((at) => at >= 0 && at + w <= outerWidth && busy.every((x) => at + w <= x || at >= x + inner))
     const fits =
       !plainTab &&
       tabSize(key(zone.name), kind, kit).w <= outerWidth - (middleSpine === undefined ? 0 : tileSide + 2 * inset)
@@ -203,9 +215,14 @@ export function rowsOnce(
     const jobHeight = job ? Math.ceil(jobSize.h) : 0
     const lead = 0
     const trail = job ? jobHeight + zoneGap : 0
-    const local = { x: inset + pad, y: inset + lead }
+    const local = { x: inset + pad + room, y: inset + lead }
     const area = { x: left + local.x, y: top + tab.h + local.y }
-    const tabAt = spotFor(tab.w) ?? 0
+    const tabAt =
+      !above && middleSpine !== undefined && index > 0
+        ? outerWidth - tab.w
+        : above && entered && room === 0
+          ? (spotFor(tab.w) ?? 0)
+          : 0
     obstacles.push({ x: left + tabAt, y: top, w: tab.w, h: tab.h })
     const jobWidth = Math.min(space(count), Math.ceil(kit.labelSize(job, "caption").w))
     for (let column = 1; column < count; column += 1) {
@@ -219,7 +236,7 @@ export function rowsOnce(
       const h = rowHeights[at / count]!
       if (at === 0) for (const { name } of row) firstRowParts.add(name.trim())
       if (index === enclosed.length - 1) {
-        rowCentres.push(area.y + y + (stacked ? tileSide / 2 : h / 2))
+        rowCentres.push(area.y + y + (stacked ? stackedSide / 2 : h / 2))
         rowTops.push(area.y + y)
       }
       if (at > 0) gutters.push({ axis: "y", low: area.y + y - gap.row, high: area.y + y })
@@ -240,7 +257,7 @@ export function rowsOnce(
     }
     const contents = y - gap.row
     const outerHeight = tab.h + local.y + contents + trail + inset
-    if (job) obstacles.push({ x: left + inset + pad, y: area.y + contents + zoneGap, w: jobWidth, h: jobHeight })
+    if (job) obstacles.push({ x: area.x, y: area.y + contents + zoneGap, w: jobWidth, h: jobHeight })
     for (const y of [top + tab.h, top + outerHeight - boundaryStroke])
       borders.push({ x: left, y, w: outerWidth, h: boundaryStroke })
     for (const x of [left, left + outerWidth - boundaryStroke])
@@ -260,7 +277,7 @@ export function rowsOnce(
                     "label",
                     { name: `${key(zone.name)} job`, text: job, size: "caption", emphasis: "muted" },
                     place({
-                      x: inset + pad,
+                      x: local.x,
                       y: local.y + contents + zoneGap,
                       w: space(count),
                       h: jobHeight,
@@ -296,11 +313,13 @@ export function rowsOnce(
   }
 
   const peopleX = Math.max(0, (boundariesWidth - peopleWidth) / 2)
+  const aboveTile = (box: Rect | undefined) =>
+    box === undefined ? undefined : tileSide > 0 ? box.x + (box.w - tileSide) / 2 : box.x
   const personTargets = people.map(({ name }) => {
     const own = name.trim()
     const linked = keyedLinks.flatMap(({ from, to }) => (from === own ? [to] : to === own ? [from] : []))
     const target = linked.find((other) => firstRowParts.has(other))
-    return target === undefined ? undefined : cardBoxes.get(target)?.x
+    return target === undefined ? undefined : aboveTile(cardBoxes.get(target))
   })
   const apart = above ? kit.number("{space.400}") : gap.column
   const spaced = people.map((_, index) => peopleX + index * (width + apart))
@@ -342,10 +361,10 @@ export function rowsOnce(
     let next = 0
     const placed = sinks
       .map((part) => {
-        const target = cardBoxes.get(partnersOf(part)[0]!)!
+        const target = aboveTile(cardBoxes.get(partnersOf(part)[0]!))!
         const own = ownWidth(part)
-        const flip = tileSide > 0 && target.x + own > reach
-        return { part, own, flip, x: flip ? target.x + tileSide - own : target.x }
+        const flip = tileSide > 0 && target + own > reach
+        return { part, own, flip, x: flip ? target + tileSide - own : target }
       })
       .sort((one, two) => one.x - two.x)
     gutters.push({ axis: "y", low: zonesBottom, high: y })
@@ -422,5 +441,6 @@ export function rowsOnce(
     (people.length > 0 ? gap.people : 0) +
     (topSpine === undefined ? 0 : spineGap) +
     (bottomSpine === undefined ? 0 : spineGap)
-  return { child: frame, lanes, width: graphWidth, height: bottom, icons, spread, rise }
+  const tiles = stacked ? stackedSide : tileSide
+  return { child: frame, lanes, width: graphWidth, height: bottom, icons, tiles, spread, rise }
 }

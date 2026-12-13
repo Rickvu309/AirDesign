@@ -9,7 +9,7 @@ import { type ServiceWords, serviceFootprint, serviceSizes } from "../flows/inde
 import { quote } from "../../tree/index.js"
 import type { Zone, ZoneLink, ZonePart } from "../zones/index.js"
 
-export type RowsLink = ZoneLink & { readonly dashed?: boolean; readonly emphasised?: boolean }
+export type RowsLink = ZoneLink & { readonly emphasised?: boolean }
 
 export type RowsInput = {
   readonly parts: readonly ZonePart[]
@@ -40,6 +40,7 @@ export type RowsInput = {
   readonly snake?: boolean
   readonly upright?: boolean
   readonly plainTab?: boolean
+  readonly tabRoom?: boolean
   readonly roomy?: boolean
   readonly spines?: { readonly top?: string; readonly bottom?: string; readonly middle?: string }
   readonly refuse: (field: string, note: string) => never
@@ -109,7 +110,7 @@ function longestWord(parts: readonly ZonePart[], kit: Kit) {
 export function cardWidthOf(parts: readonly ZonePart[], kit: Kit, stacked = false) {
   if (parts.length === 0) return 0
   const text = Math.max(kit.number("{sizing.rows.text.w}"), longestWord(parts, kit))
-  const most = stacked ? Math.max(text, serviceSizes(kit).tile) : besideTile(kit) + text
+  const most = stacked ? Math.max(text, serviceSizes(kit, true).tile) : besideTile(kit) + text
   return Math.min(
     most,
     Math.max(...parts.map((part) => serviceFootprint(wordsOf(part, kit), kit, undefined, stacked).w)),
@@ -127,6 +128,7 @@ export type Rows = {
   readonly width: number
   readonly height: number
   readonly icons: boolean
+  readonly tiles: number
   readonly spread: number
   readonly rise: number
 }
@@ -195,10 +197,11 @@ function fitted(given: RowsInput, plain: Kit, laying: Laying): Rows {
     return fitted(given, leveled(plain, { "{sizing.rows.level}": 0 }), laying)
   const tall = input.fillHeight
   if (tall === undefined || last.height <= tall) return last
-  const best = last
+  const tile = { "{sizing.rows.stackedTile}": kit.number("{part.node.tile.compact}") }
   const smaller = [
-    ...(kit.number("{sizing.rows.level}") > 0 ? [leveled(kit, { "{sizing.rows.level}": 0 })] : []),
-    leveled(kit, { "{sizing.rows.level}": 0, "{sizing.rows.short}": 1 }),
+    ...(kit.number("{sizing.rows.stackedTile}") > tile["{sizing.rows.stackedTile}"] ? [leveled(kit, tile)] : []),
+    ...(kit.number("{sizing.rows.level}") > 0 ? [leveled(kit, { ...tile, "{sizing.rows.level}": 0 })] : []),
+    leveled(kit, { ...tile, "{sizing.rows.level}": 0, "{sizing.rows.short}": 1 }),
   ]
   const laidAt = (each: Kit) => {
     for (const tier of tiers(input, each, laying)) {
@@ -207,11 +210,14 @@ function fitted(given: RowsInput, plain: Kit, laying: Laying): Rows {
     }
     return undefined
   }
-  const compact = laidAt(smaller.at(-1)!)
-  if (compact === undefined || compact.height > tall)
-    return compact !== undefined && compact.height < best.height ? compact : best
-  const roomier = smaller.length > 1 ? laidAt(smaller[0]!) : undefined
-  return roomier !== undefined && roomier.height <= tall ? roomier : compact
+  let best = last
+  for (const each of smaller) {
+    const laid = laidAt(each)
+    if (laid === undefined) continue
+    if (laid.height <= tall) return laid
+    if (laid.height < best.height) best = laid
+  }
+  return best
 }
 
 function spent(error: unknown) {
@@ -342,7 +348,13 @@ function taller(input: RowsInput, laid: Rows, kit: Kit, { once }: Laying): Rows 
   }
 }
 
-const kitKeys = ["{sizing.rows.tile}", "{sizing.rows.text.w}", "{sizing.rows.level}", "{sizing.rows.short}"] as const
+const kitKeys = [
+  "{sizing.rows.tile}",
+  "{sizing.rows.stackedTile}",
+  "{sizing.rows.text.w}",
+  "{sizing.rows.level}",
+  "{sizing.rows.short}",
+] as const
 
 function cached(): Laying["once"] {
   const seen = new Map<string, { readonly laid: Rows } | { readonly failed: unknown }>()
@@ -351,6 +363,7 @@ function cached(): Laying["once"] {
       input.gap,
       input.limits,
       input.plainTab === true,
+      input.tabRoom === true,
       kitKeys.map((reference) => kit.number(reference)),
     ])
     const known = seen.get(key)
@@ -402,8 +415,15 @@ export function rowsLayout(input: RowsInput, plain: Kit): Rows {
           ),
       })
     : given
+  const laying = { once: cached(), word: longestWord }
   try {
-    return fitted(input, kit, { once: cached(), word: longestWord })
+    const plain = fitted(input, kit, laying)
+    const fill = input.fill ?? 0
+    if (input.above !== true || fill <= 0) return plain
+    const flush = attempt(() => fitted({ ...input, tabRoom: true }, kit, laying))
+    return flush !== undefined && flush.width <= fill && flush.tiles === plain.tiles && flush.height <= plain.height
+      ? flush
+      : plain
   } catch (caught) {
     let error = caught
     if (error instanceof LabelGutter)
