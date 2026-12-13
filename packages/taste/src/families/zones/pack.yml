@@ -33,7 +33,8 @@ door:
         zoneLayout,
         zonesOf,
       ]
-    zone-links.ts: [Channel, Gutter, LaneAnchor, LinkLook, ZoneLink, laneArrow, lineInLanes, zoneLinks]
+    zone-links.ts:
+      [Channel, Gutter, LaneAnchor, LinkLook, ZoneLink, connect, laneArrow, lineInLanes, linkRoom, zoneLinks]
     zone-node-cards.ts: [cardHeightOf, cardsFor]
     zone-path.ts: [checkPath]
     zone-poster-page.ts: [PosterMark, sharedTransport, zonePosterPage]
