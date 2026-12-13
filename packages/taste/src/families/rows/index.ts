@@ -7,8 +7,6 @@ export { type RowsForm, type RowsSize, fitPoster, rowsFormOf, rowsSize } from ".
 export {
   chainFirst,
   chainOf,
-  fittingKey,
-  keyLines,
   keySeparator,
   kindAndTechnology,
   litPath,
@@ -16,5 +14,4 @@ export {
   protocolKey,
   rowsView,
   sharedTechnology,
-  wholeEntries,
 } from "./rows-view.js"

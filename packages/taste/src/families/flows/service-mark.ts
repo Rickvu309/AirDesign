@@ -12,7 +12,7 @@ export type ServiceWords = {
   readonly short?: boolean
   readonly level?: number
 }
-export type ServiceLook = "path" | "plain"
+type ServiceLook = "path" | "plain"
 
 const symbolShare = counts({ lucide: 0.78 })
 
@@ -30,7 +30,7 @@ export function serviceSizes(kit: Kit) {
 const nameStyle = ({ short, level = 0 }: ServiceWords) => (short === true ? "body2" : level > 1 ? "heading" : "body")
 const roleStyle = ({ short, level = 0 }: ServiceWords) => (short !== true && level > 0 ? "body2" : "caption")
 
-export function serviceText(words: ServiceWords, kit: Kit, width?: number) {
+function serviceText(words: ServiceWords, kit: Kit, width?: number) {
   const name = kit.labelSize(`**${words.name.trim()}**`, nameStyle(words), width)
   const role = words.role.trim()
   const technology = words.technology.trim()
@@ -51,14 +51,7 @@ export function serviceFootprint(words: ServiceWords, kit: Kit, textWidth?: numb
   return { w: (tile > 0 ? tile + gap : 0) + text.w, h: Math.max(tile, text.h) }
 }
 
-export function serviceTile(
-  name: string,
-  icon: string,
-  look: ServiceLook,
-  kit: Kit,
-  side?: number,
-  owns = false,
-): Child {
+function serviceTile(name: string, icon: string, look: ServiceLook, kit: Kit, side?: number, owns = false): Child {
   const sizes = serviceSizes(kit)
   const tile = side ?? sizes.tile
   const symbol = Math.round(tile * symbolShare.lucide)
@@ -107,7 +100,7 @@ export function serviceTile(
   })
 }
 
-export function serviceWords(name: string, words: ServiceWords, align: "left" | "center" | "right" = "left"): Child[] {
+function serviceWords(name: string, words: ServiceWords, align: "left" | "center" | "right" = "left"): Child[] {
   const technology = words.technology.trim()
   const role = words.role.trim()
   const named = textLayer(

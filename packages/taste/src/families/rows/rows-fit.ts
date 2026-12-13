@@ -81,7 +81,7 @@ export function wordsOf({ name, does, technology }: ZonePart, kit: Kit): Service
     : { name, role, technology: told, level }
 }
 
-export const besideTile = (kit: Kit) => {
+const besideTile = (kit: Kit) => {
   const { tile, gap } = serviceSizes(kit)
   return tile > 0 ? tile + gap : 0
 }
@@ -91,7 +91,7 @@ export function cardHeight(part: ZonePart, width: number, kit: Kit, stacked = fa
   return serviceFootprint(wordsOf(part, kit), kit, room, stacked).h
 }
 
-export function longestWord(parts: readonly ZonePart[], kit: Kit) {
+function longestWord(parts: readonly ZonePart[], kit: Kit) {
   return Math.ceil(
     Math.max(
       ...parts.flatMap(({ name, does, technology }) => [
@@ -112,7 +112,7 @@ export function cardWidthOf(parts: readonly ZonePart[], kit: Kit, stacked = fals
   )
 }
 
-export type Laying = {
+type Laying = {
   readonly once: (input: RowsInput, kit: Kit) => Rows
   readonly word: (parts: readonly ZonePart[], kit: Kit) => number
 }
@@ -146,12 +146,12 @@ function tiers(input: RowsInput, kit: Kit, { word: wordOf }: Laying): readonly K
   ]
 }
 
-export const leveled = (kit: Kit, values: Readonly<Record<string, number>>): Kit =>
+const leveled = (kit: Kit, values: Readonly<Record<string, number>>): Kit =>
   Object.assign(Object.create(kit) as Kit, {
     number: (reference: `{${string}}`) => values[reference] ?? kit.number(reference),
   })
 
-export function fitted(given: RowsInput, plain: Kit, laying: Laying): Rows {
+function fitted(given: RowsInput, plain: Kit, laying: Laying): Rows {
   const limit = given.fill || 0
   const kit = limit === 0 ? leveled(plain, { "{sizing.rows.level}": 0 }) : plain
   const input = limit === 0 && given.fillHeight === undefined ? { ...given, fillHeight: 0 } : given
@@ -288,7 +288,7 @@ function taller(input: RowsInput, laid: Rows, kit: Kit, { once }: Laying): Rows 
 
 const measured = new WeakMap<Kit, Map<string, ReturnType<Kit["labelSize"]>>>()
 
-export function remembered(kit: Kit): Kit {
+function remembered(kit: Kit): Kit {
   const known = measured.get(kit) ?? new Map<string, ReturnType<Kit["labelSize"]>>()
   measured.set(kit, known)
   return Object.assign(Object.create(kit) as Kit, {
