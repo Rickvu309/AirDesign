@@ -47,15 +47,16 @@ export type Surface = {
   grain?: Grain
 }
 
-const finishes: Readonly<Record<string, Omit<Surface, "emission">>> = {
-  steel: { color: [0.51, 0.55, 0.61], metalness: 1, roughness: 0.29, coat: 0 },
-  chrome: { color: [0.78, 0.8, 0.82], metalness: 1, roughness: 0.09, coat: 0 },
-  aluminum: { color: [0.86, 0.89, 0.92], metalness: 1, roughness: 0.38, coat: 0 },
-  copper: { color: [0.95, 0.43, 0.21], metalness: 1, roughness: 0.24, coat: 0 },
-  brass: { color: [0.91, 0.61, 0.22], metalness: 1, roughness: 0.25, coat: 0 },
-  rubber: { color: [0.012, 0.014, 0.018], metalness: 0, roughness: 0.8, coat: 0 },
-  plastic: { color: [0.58, 0.6, 0.62], metalness: 0, roughness: 0.42, coat: 0 },
-  enamel: { color: [0.025, 0.12, 0.21], metalness: 0, roughness: 0.34, coat: 1 },
+type Finish = Pick<Surface, "metalness" | "roughness" | "coat"> & { red: number; green: number; blue: number }
+const finishes: Readonly<Record<string, Finish>> = {
+  steel: counts({ red: 0.51, green: 0.55, blue: 0.61, metalness: 1, roughness: 0.29, coat: 0 }),
+  chrome: counts({ red: 0.78, green: 0.8, blue: 0.82, metalness: 1, roughness: 0.09, coat: 0 }),
+  aluminum: counts({ red: 0.86, green: 0.89, blue: 0.92, metalness: 1, roughness: 0.38, coat: 0 }),
+  copper: counts({ red: 0.95, green: 0.43, blue: 0.21, metalness: 1, roughness: 0.24, coat: 0 }),
+  brass: counts({ red: 0.91, green: 0.61, blue: 0.22, metalness: 1, roughness: 0.25, coat: 0 }),
+  rubber: counts({ red: 0.012, green: 0.014, blue: 0.018, metalness: 0, roughness: 0.8, coat: 0 }),
+  plastic: counts({ red: 0.58, green: 0.6, blue: 0.62, metalness: 0, roughness: 0.42, coat: 0 }),
+  enamel: counts({ red: 0.025, green: 0.12, blue: 0.21, metalness: 0, roughness: 0.34, coat: 1 }),
 }
 
 function colorOf(hex: unknown, name: string): Point {
@@ -99,7 +100,7 @@ function surfaces(raw: unknown) {
       return fail("studio", name + " finish is one of " + Object.keys(finishes).join(", "))
     byName.set(name, {
       ...(mat.grain === undefined ? {} : { grain: grainSpec(mat.grain, name) }),
-      color: mat.color === undefined && finish ? finish.color : colorOf(mat.color, name),
+      color: mat.color === undefined && finish ? [finish.red, finish.green, finish.blue] : colorOf(mat.color, name),
       metalness: mat.metalness === undefined ? (finish?.metalness ?? 0) : unit(mat.metalness, name + " metalness"),
       roughness:
         mat.roughness === undefined

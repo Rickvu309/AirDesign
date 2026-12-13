@@ -86,7 +86,7 @@ export function helix(radius: number, tubeRadius: number, height: number, turns:
     const angle = (sweep * at) / steps
     const c = Math.cos(angle)
     const s = Math.sin(angle)
-    const centre: Point = [radius * c, radius * s, height * (at / steps - figureFacts.half)]
+    const centre: Point = [radius * c, radius * s, height * (at / steps - 1 / 2)]
     const along: Point = [(-radius * s) / long, (radius * c) / long, rise / long]
     const ring = Array.from({ length: meshFacts.tubeSegments + 1 }, (_, step): Vertex => {
       const k = Math.cos(step * around)

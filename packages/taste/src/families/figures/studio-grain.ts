@@ -16,7 +16,7 @@ export function grainOf(grain: Grain, center: Point, axes: readonly [Point, Poin
       dz = z - mz
     const v = (dx * b[0] + dy * b[1] + dz * b[2]) / sy
     const top = Math.abs(nx * c[0] + ny * c[1] + nz * c[2])
-    const rings = kind === "turned" && top > 0.5
+    const rings = kind === "turned" && top > 1 / 2
     const spacing = kind === "brushed" ? sy : rings ? Math.min(sx, sy) : sz
     const span = pitch * spacing * scale * nz
     if (span <= marks.minimum) return 1
