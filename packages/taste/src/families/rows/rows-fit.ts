@@ -141,7 +141,11 @@ function tiers(input: RowsInput, kit: Kit, { word: wordOf }: Laying): readonly K
   }
   const word = wordOf(input.parts, kit)
   const roomy = given - beside >= kit.number("{space.1600}") + kit.number("{space.1200}")
-  const upright = input.upright !== false && tile > 0 && Math.max(given, word) < kit.number("{sizing.rows.text.w}")
+  const upright =
+    (input.fill ?? 0) > 0 &&
+    input.upright !== false &&
+    tile > 0 &&
+    Math.max(given, word) < kit.number("{sizing.rows.text.w}")
   return [
     kit,
     ...(upright ? [narrowed({ "{sizing.rows.text.w}": Math.max(given, word) })] : []),
@@ -177,7 +181,7 @@ function fitted(given: RowsInput, plain: Kit, laying: Laying): Rows {
   if (last === undefined) {
     if (given.roomy === true && kit.number("{sizing.rows.level}") > 0)
       return fitted(given, leveled(plain, { "{sizing.rows.level}": 0 }), laying)
-    if (failure instanceof NoGutter && given.above === true && !given.plainTab)
+    if ((failure instanceof NoGutter || failure instanceof LabelGutter) && given.above === true && !given.plainTab)
       return fitted({ ...given, plainTab: true }, plain, laying)
     throw failure
   }
