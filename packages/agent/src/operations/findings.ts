@@ -12,6 +12,7 @@ import {
 
 import { refused } from "../answer.js"
 import { blockPictures, roomOf } from "../block-edit.js"
+import { printedAhead } from "../studio-prints.js"
 import { blockFreeBox } from "../block-free-box.js"
 import { belowMinimum } from "../box-minimum.js"
 import { layoutChecked, shownProblems } from "../budget.js"
@@ -218,6 +219,7 @@ async function apart(at: OperationContext, fields: Readonly<Record<string, unkno
   let draws = () => false
   try {
     const props = await blockPictures(at, name, asked)
+    await printedAhead(name, at.view, props)
     draws = () => {
       try {
         block(name, props, deck)

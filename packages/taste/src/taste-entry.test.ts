@@ -69,6 +69,7 @@ describe("the taste entry", () => {
       "staleNumbers",
       "startContent",
       "startRules",
+      "studioPrints",
       "style",
       "styleOf",
       "styleText",

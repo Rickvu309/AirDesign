@@ -4,6 +4,7 @@ import { block, BlockPropertyError, spareHeld } from "@airdesign/taste"
 import { refused } from "../answer.js"
 import { handBackIfDrawn } from "../call-budget.js"
 import { blockPictures, expanded, roomOf } from "../block-edit.js"
+import { printedAhead } from "../studio-prints.js"
 import { blockFreeBox, freeBelow, spareBack, underTitle } from "../block-free-box.js"
 import { belowMinimum } from "../box-minimum.js"
 import { deckPicturesAndIcons, deckPlace, drawnFromDeck } from "../deck-redraw.js"
@@ -36,6 +37,7 @@ async function insertBlock(at: OperationContext, fields: Readonly<Record<string,
   const { kind: _kind, block: name, parent, box: rawBox, ...asked } = fields
   if (typeof name === "string" && drawnFromDeck({ block: name, props: {} })) return insertDeckBlock(at, fields)
   const props = await blockPictures(at, name, asked)
+  await printedAhead(name, at.view, props)
   const given = pasteBox(rawBox)
   if ("fields" in given) at.refuse(given)
   const drawn = (room?: Partial<doom.Props["box"]>, free?: number, top = false) =>

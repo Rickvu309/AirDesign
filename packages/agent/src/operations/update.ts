@@ -8,6 +8,7 @@ import { blockIconRefusal } from "../icon-names.js"
 import { release } from "../block-release.js"
 import { deckRedraw, drawnFromDeck } from "../deck-redraw.js"
 import { defineOperation } from "../operation.js"
+import { printedAhead } from "../studio-prints.js"
 
 const looks: readonly string[] = doom.lookNames
 const givenAsObject = 'Give props as an object of the block\'s props, such as { title: "Q4" }.'
@@ -45,6 +46,8 @@ export const update = defineOperation({
       return
     }
     const given = await blockPictures(at, origin.block, props)
+    if (typeof given === "object" && given !== null)
+      await printedAhead(origin.block, at.view, origin.props, { ...origin.props, ...given })
     const { room, top } = redrawRoom(at.view, node)
     const { base, next } = expanded(at, "props", origin.block, ({ theme, size, values }) => {
       try {
