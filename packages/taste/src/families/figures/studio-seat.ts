@@ -1,8 +1,6 @@
 type Box = [number, number, number, number, number, number]
 
-const upper = 3
-
-const span = (box: Box, axis: number) => box[axis + upper]! - box[axis]!
+const span = (box: Box, axis: number, upper: number) => box[axis + upper]! - box[axis]!
 
 const leadOf = (move: readonly number[]) =>
   move.reduce((best, value, axis) => (Math.abs(value) > Math.abs(move[best]!) ? axis : best), 0)
@@ -10,6 +8,7 @@ const leadOf = (move: readonly number[]) =>
 const between = (
   own: Box,
   axis: number,
+  upper: number,
   bodies: readonly { box: Box }[],
   held: ReadonlySet<number>,
   island: Int32Array,
@@ -29,7 +28,7 @@ const between = (
     if (after >= 0 && after < low) low = after
     if (before >= 0 && before < high) high = before
   }
-  const reach = span(own, axis) / 2
+  const reach = span(own, axis, upper) / 2
   return low < reach && high < reach
 }
 
@@ -44,6 +43,7 @@ export function seated(
   bodies: readonly { box: Box }[],
   held: ReadonlySet<number>,
   island: Int32Array,
+  upper: number,
 ) {
   const own = boxes[which]!
   const lead = leadOf(move)
@@ -51,8 +51,8 @@ export function seated(
     ground === 0 &&
     lead !== 2 &&
     names.every((name) => pinned.has(name)) &&
-    gap < Math.min(span(own, 0), span(own, 1), span(own, 2))
+    gap < Math.min(span(own, 0, upper), span(own, 1, upper), span(own, 2, upper))
   )
     return true
-  return [0, 1, 2].some((axis) => axis !== lead && between(own, axis, bodies, held, island))
+  return [0, 1, 2].some((axis) => axis !== lead && between(own, axis, upper, bodies, held, island))
 }
