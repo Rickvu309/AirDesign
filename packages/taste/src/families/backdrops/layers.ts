@@ -26,7 +26,7 @@ function chunks(rings: readonly Ring[]): readonly (readonly Ring[])[] {
   const groups: Ring[][] = [[]]
   let length = 0
   for (const ring of rings) {
-    const cost = ring.points.length * f.pointChars + 2
+    const cost = ring.points.length * f.lineCost + 1
     if (length + cost > f.pathLimit - f.pathMargin && groups.at(-1)!.length > 0) {
       groups.push([])
       length = 0
@@ -37,19 +37,41 @@ function chunks(rings: readonly Ring[]): readonly (readonly Ring[])[] {
   return groups
 }
 
-function shapeOf(layer: Inked, rings: readonly Ring[], name: string, width: number, height: number): TemplateNode {
-  const all = rings.flatMap(({ points }) => points)
+const numbersOf = (d: string) => d.match(/-?[\d.]{1,12}/g)?.map(Number) ?? []
+
+function pathChunks(paths: readonly string[]): readonly (readonly string[])[] {
+  const groups: string[][] = [[]]
+  let cost = 0
+  for (const d of paths.flatMap((each) => each.split(/(?=M)/))) {
+    const own = (d.match(/[QC]/g)?.length ?? 0) * f.curveCost + (d.match(/[ML]/g)?.length ?? 0) * f.lineCost + 1
+    if (cost + own > f.pathLimit - f.pathMargin && groups.at(-1)!.length > 0) {
+      groups.push([])
+      cost = 0
+    }
+    groups.at(-1)!.push(d)
+    cost += own
+  }
+  return groups
+}
+
+function drawnOf(layer: Inked, paths: readonly string[], name: string, width: number, height: number): TemplateNode {
+  const numbers = paths.flatMap(numbersOf)
+  const xs = numbers.filter((_, at) => at % 2 === 0),
+    ys = numbers.filter((_, at) => at % 2 === 1)
   const edge = (layer.weight ?? 0) / 2 + 1
-  const [x0, y0] = [
-    Math.max(0, Math.floor(Math.min(...all.map(([x]) => x)) - edge)),
-    Math.max(0, Math.floor(Math.min(...all.map(([, y]) => y)) - edge)),
-  ]
+  const [x0, y0] = [Math.max(0, Math.floor(Math.min(...xs) - edge)), Math.max(0, Math.floor(Math.min(...ys) - edge))]
   const [w, h] = [
-    Math.min(width, Math.ceil(Math.max(...all.map(([x]) => x)) + edge)) - x0,
-    Math.min(height, Math.ceil(Math.max(...all.map(([, y]) => y)) + edge)) - y0,
+    Math.max(1, Math.min(width, Math.ceil(Math.max(...xs) + edge)) - x0),
+    Math.max(1, Math.min(height, Math.ceil(Math.max(...ys) + edge)) - y0),
   ]
-  const at = ([x, y]: Flat) => `${figure((x - x0) / w)} ${figure((y - y0) / h)}`
-  const d = rings.map(({ points, closed }) => `M${points.map(at).join("L")}${closed ? "Z" : ""}`).join("")
+  let at = 0
+  const d = paths
+    .join("")
+    .replace(/-?[\d.]{1,12}/g, (value) => figure(at++ % 2 === 0 ? (Number(value) - x0) / w : (Number(value) - y0) / h))
+  return nodeOf(layer, name, d, x0, y0, w, h, height)
+}
+
+function nodeOf(layer: Inked, name: string, d: string, x0: number, y0: number, w: number, h: number, height: number) {
   return drawBlock({
     type: "shape",
     name,
@@ -66,6 +88,22 @@ function shapeOf(layer: Inked, rings: readonly Ring[], name: string, width: numb
   })
 }
 
+function shapeOf(layer: Inked, rings: readonly Ring[], name: string, width: number, height: number): TemplateNode {
+  const all = rings.flatMap(({ points }) => points)
+  const edge = (layer.weight ?? 0) / 2 + 1
+  const [x0, y0] = [
+    Math.max(0, Math.floor(Math.min(...all.map(([x]) => x)) - edge)),
+    Math.max(0, Math.floor(Math.min(...all.map(([, y]) => y)) - edge)),
+  ]
+  const [w, h] = [
+    Math.min(width, Math.ceil(Math.max(...all.map(([x]) => x)) + edge)) - x0,
+    Math.min(height, Math.ceil(Math.max(...all.map(([, y]) => y)) + edge)) - y0,
+  ]
+  const at = ([x, y]: Flat) => `${figure((x - x0) / w)} ${figure((y - y0) / h)}`
+  const d = rings.map(({ points, closed }) => `M${points.map(at).join("L")}${closed ? "Z" : ""}`).join("")
+  return nodeOf(layer, name, d, x0, y0, w, h, height)
+}
+
 export function nodesOf(layers: readonly Inked[], width: number, height: number): readonly TemplateNode[] {
   const used = new Map<string, number>()
   const named = (name: string) => {
@@ -74,6 +112,8 @@ export function nodesOf(layers: readonly Inked[], width: number, height: number)
     return count === 1 ? name : `${name} ${String(count)}`
   }
   return layers.flatMap((layer) =>
-    chunks(layer.rings).map((rings) => shapeOf(layer, rings, named(layer.name), width, height)),
+    layer.paths === undefined
+      ? chunks(layer.rings).map((rings) => shapeOf(layer, rings, named(layer.name), width, height))
+      : pathChunks(layer.paths).map((paths) => drawnOf(layer, paths, named(layer.name), width, height)),
   )
 }

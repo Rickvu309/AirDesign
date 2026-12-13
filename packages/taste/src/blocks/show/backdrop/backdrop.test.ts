@@ -1,3 +1,4 @@
+import { pathLimit, pathSegments } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import { BlockPropertyError } from "../../../tree/index.js"
 import { backdropCaps, inkBackdrop, nodesOf, settingNames } from "../../../families/backdrops/index.js"
@@ -226,5 +227,146 @@ describe("backdrop crop and calm", () => {
         .filter(({ fill }) => fill === undefined)
         .flatMap(({ rings }) => rings).length
     expect(strokes({ windows: [4, 8] })).toBe(strokes({}))
+  })
+})
+
+describe("outdoor backdrops", () => {
+  const outdoor = ["park", "countryside", "beach", "forest", "riverside"] as const
+  const named = (layers: ReturnType<typeof inkBackdrop>) => layers.map(({ name }) => name)
+  const heightOf = (layers: ReturnType<typeof inkBackdrop>, name: string) => {
+    const ys = layers
+      .filter((layer) => layer.name.startsWith(name))
+      .flatMap(({ paths }) =>
+        (paths ?? []).flatMap((d) => (d.match(/-?[\d.]{1,12}/g) ?? []).map(Number).filter((_, at) => at % 2 === 1)),
+      )
+    return Math.max(...ys) - Math.min(...ys)
+  }
+
+  it.each(outdoor)("draws %s in landscape and portrait panels within the block's layer cap", (setting) => {
+    for (const [w, h] of [
+      [600, 400],
+      [400, 600],
+    ] as const)
+      for (const camera of [{ height: 0.3, tilt: 14 }, { height: 1.6 }]) {
+        const nodes = nodesOf(inkBackdrop(props({ setting, camera }), w, h, lines), w, h)
+        expect(nodes.length).toBeLessThan(backdropCaps.layers)
+      }
+  })
+
+  it("draws trees and ground from nature shapes, not city buildings", () => {
+    const ends = (setting: (typeof outdoor)[number], ...parts: readonly string[]) => {
+      const names = named(inkBackdrop(props({ setting }), 600, 400, lines))
+      return parts.every((part) => names.some((name) => name.endsWith(part)))
+    }
+    expect(ends("park", " crown", " limbs", " haze")).toBe(true)
+    expect(ends("countryside", " haze", " culms", " mountain")).toBe(true)
+    expect(ends("beach", " fronds", " haze")).toBe(true)
+    expect(ends("forest", " tiers", " leaflets")).toBe(true)
+    expect(ends("riverside", " strands", " reeds", " haze")).toBe(true)
+    for (const setting of outdoor)
+      expect(named(inkBackdrop(props({ setting }), 600, 400, lines)).some((name) => name.startsWith("Left 1"))).toBe(
+        false,
+      )
+  })
+
+  it.each(settingNames.filter((name) => name !== "none"))(
+    "keeps every %s path within the editor's path limit",
+    (setting) => {
+      for (const { props: drawn } of nodesOf(inkBackdrop(props({ setting }), 600, 960, lines), 600, 960)) {
+        const { d } = drawn?.geometry as { readonly d: string }
+        const cost = pathSegments(d, true).reduce(
+          (sum, { kind }) => sum + (kind === "cubic" ? 48 : kind === "close" ? 1 : 16),
+          0,
+        )
+        expect(cost).toBeLessThanOrEqual(pathLimit)
+      }
+    },
+  )
+
+  it("keeps every shape point inside the panel", () => {
+    for (const setting of outdoor) {
+      const layers = inkBackdrop(
+        props({ setting, camera: { height: 0.3, turn: 20, tilt: 10, lens: 18 } }),
+        300,
+        500,
+        lines,
+      )
+      const numbers = layers.flatMap(({ paths }) =>
+        (paths ?? []).flatMap((d) => (d.match(/-?[\d.]{1,12}/g) ?? []).map(Number)),
+      )
+      expect(numbers.length).toBeGreaterThan(0)
+      expect(numbers.every((n, at) => n >= -0.01 && n <= (at % 2 === 0 ? 300 : 500) + 0.01)).toBe(true)
+    }
+  })
+
+  it("sets a shape in perspective: twice as far draws half as tall", () => {
+    const tree = (y: number) =>
+      inkBackdrop(
+        props({
+          setting: "none",
+          objects: [{ kind: "shape", name: "Oak", shape: "broadleaf-tree", at: [-2, y], size: [4, 1, 8] }],
+        }),
+        600,
+        400,
+        lines,
+      )
+    expect(heightOf(tree(20), "Oak") / heightOf(tree(40), "Oak")).toBeCloseTo(2, 0)
+  })
+
+  it("passes a shape's own parameters through and turns it to face the light", () => {
+    const pine = (light: number, lean: number) =>
+      inkBackdrop(
+        props({
+          setting: "none",
+          light,
+          objects: [{ kind: "shape", name: "Pine", shape: "pine-tree", at: [-2, 12], size: [4, 1, 6], lean, seed: 4 }],
+        }),
+        600,
+        400,
+        lines,
+      ).flatMap(({ paths }) => paths ?? [])
+    expect(pine(270, 0.8)).not.toEqual(pine(270, -0.8))
+    expect(pine(270, 0.8)).not.toEqual(pine(90, 0.8))
+  })
+
+  it("fades far shapes into tone and repeats a wide one across its width", () => {
+    const far = inkBackdrop(
+      props({
+        setting: "none",
+        objects: [{ kind: "shape", name: "Woods", shape: "tree-line", at: [-150, 200], size: [300, 4, 20] }],
+      }),
+      600,
+      400,
+      lines,
+    ).filter(({ name }) => name.startsWith("Woods"))
+    expect(far.some(({ fill }) => fill === "ink")).toBe(false)
+    expect(Math.max(...far.map(({ paths }) => paths?.length ?? 0))).toBeGreaterThan(1)
+  })
+
+  it.each([
+    ["water", "Pond haze"],
+    ["field", "Paddy haze"],
+    ["path", "Lane paper"],
+  ] as const)("draws %s ground", (kind, layer) => {
+    const name = layer.split(" ")[0]!
+    const layers = inkBackdrop(
+      props({ setting: "none", objects: [{ kind, name, at: [-4, 2], size: [8, 20] }] }),
+      600,
+      400,
+      lines,
+    )
+    expect(named(layers)).toContain(layer)
+  })
+
+  it("refuses an unknown shape or shape parameter, naming the field", () => {
+    expect(refusal({ objects: [{ kind: "shape", shape: "oak", at: [0, 5] }] })).toMatch(
+      /^objects\[0\]\.shape: backdrop: give shape as a nature shape such as .*broadleaf-tree/,
+    )
+    expect(refusal({ objects: [{ kind: "shape", shape: "pine-tree", at: [0, 5], leaves: 3 }] })).toMatch(
+      /^objects\[0\]\.leaves: backdrop: pine-tree has no leaves\./,
+    )
+    expect(refusal({ objects: [{ kind: "shape", shape: "pine-tree", at: [0, 5], lean: 4 }] })).toMatch(
+      /^objects\[0\]\.lean: backdrop: lean takes a number from -1 to 1\./,
+    )
   })
 })

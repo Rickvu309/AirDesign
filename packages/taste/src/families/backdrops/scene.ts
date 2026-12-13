@@ -4,6 +4,7 @@ import { backdropCaps as caps, backdropFacts as f } from "./facts.js"
 import { type Inked, inkShot } from "./ink.js"
 import { type Kind, type Side, type Thing, type Time, kinds, sides, solidKinds } from "./marks.js"
 import { type Piece, piecesOf } from "./objects.js"
+import { shapeValues } from "./art.js"
 import defaults from "./defaults.json" with { type: "json" }
 import { type SettingName, cameraFrom, settingFor } from "./settings.js"
 
@@ -23,7 +24,7 @@ const sizes = new Map(
     [across!, deep!, tall!],
   ]),
 )
-const flatKinds: readonly Kind[] = ["road", "tiles", "tracks", "lights"]
+const flatKinds: readonly Kind[] = ["road", "tiles", "tracks", "lights", "water", "field", "path"]
 const fields = new Set([
   "kind",
   "name",
@@ -90,7 +91,7 @@ function thingOf(raw: Readonly<Record<string, unknown>>, at: number, field: stri
   const where = `${field}[${String(at)}]`
   const kind = raw.kind as Kind
   if (!kinds.includes(kind)) refuse(`${where}.kind`, `give kind as one of ${kinds.join(", ")}`)
-  const extra = Object.keys(raw).find((key) => !fields.has(key))
+  const extra = kind === "shape" ? undefined : Object.keys(raw).find((key) => !fields.has(key))
   if (extra !== undefined)
     refuse(`${where}.${extra}`, `${quote(extra)} is not an object field; use ${[...fields].join(", ")}`)
   const name = raw.name ?? `${kind[0]!.toUpperCase()}${kind.slice(1)} ${String(at + 1)}`
@@ -136,6 +137,8 @@ function thingOf(raw: Readonly<Record<string, unknown>>, at: number, field: stri
   const front = sideOf(`${where}.front`, raw.front)
   const wall = sideOf(`${where}.wall`, raw.wall)
   const board = sideOf(`${where}.board`, raw.board)
+  const drawn = kind === "shape" ? shapeValues(raw) : undefined
+  if (drawn !== undefined && "note" in drawn) refuse(`${where}.${drawn.field}`, drawn.note)
   return {
     kind,
     name: name.trim(),
@@ -151,6 +154,7 @@ function thingOf(raw: Readonly<Record<string, unknown>>, at: number, field: stri
     ...(steps === undefined ? {} : { steps }),
     ...(lanes === undefined ? {} : { lanes }),
     ...(crossing === undefined ? {} : { crossing }),
+    ...(drawn === undefined ? {} : drawn),
   }
 }
 

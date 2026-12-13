@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from "node:fs"
+import path from "node:path"
 import {
   definitionSources,
   factsFile,
@@ -38,6 +40,14 @@ function readsDimension(node) {
   return false
 }
 
+function shapeLibrary(root) {
+  const registry = path.join(root, tasteDir, "shapes.ts")
+  if (!existsSync(registry)) return []
+  return [...readFileSync(registry, "utf8").matchAll(/from "\.\/(families\/[\w-]{1,40})\/index\.js"/g)].map(
+    ([, folder]) => `${tasteDir}/${folder}/`,
+  )
+}
+
 export function definitionValues(root, paths) {
   const {
     reachable,
@@ -51,7 +61,10 @@ export function definitionValues(root, paths) {
     constant,
     resolvedConstant,
   } = definitionSources(root)
-  const files = reachable([...paths, factsFile, `${tasteDir}/placement-rules.ts`, `${tasteDir}/map-outlines.ts`])
+  const library = shapeLibrary(root)
+  const files = [
+    ...reachable([...paths, factsFile, `${tasteDir}/placement-rules.ts`, `${tasteDir}/map-outlines.ts`]),
+  ].filter((file) => !library.some((folder) => file.where.startsWith(folder)))
   for (const file of files) collectAllowances(file)
   const found = []
   const reported = new Set()

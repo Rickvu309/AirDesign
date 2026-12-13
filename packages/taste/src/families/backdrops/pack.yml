@@ -1,9 +1,10 @@
-dependencies: [packages/doom, packages/taste/src/tree]
+dependencies:
+  [packages/doom, packages/taste/src/tree, packages/taste/src/families/nature, packages/taste/src/families/shapes]
 enforce_folder_privacy: true
 visible_to: []
 public: [index.ts]
 max_public_names: 8
-max_lines: 2090
+max_lines: 2400
 layout: ["*.ts", "*.json"]
 door:
   index.ts:

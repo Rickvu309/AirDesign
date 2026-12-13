@@ -42,6 +42,10 @@ export const kinds = [
   "lanterns",
   "beams",
   "gate",
+  "shape",
+  "water",
+  "field",
+  "path",
 ] as const
 export type Kind = (typeof kinds)[number]
 
@@ -60,6 +64,8 @@ export type Thing = {
   readonly lanes?: number
   readonly crossing?: number
   readonly grid?: Flat
+  readonly shape?: string
+  readonly values?: Readonly<Record<string, unknown>>
 }
 
 export const face = (points: readonly Point[], fill: Paint, edges: Face["edges"] = "each", line?: Face["line"]): Face =>
