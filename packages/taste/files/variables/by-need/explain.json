@@ -953,6 +953,7 @@
     "sizing.stateMachine.markerLead": 102,
     "sizing.stateMachine.state.h": 112,
     "sizing.stateMachine.state.w": 256,
+    "sizing.stateMachine.state.inset": 10,
     "sizing.threatModel.gap.y": 40,
     "sizing.threatModel.keyBelow": 1,
     "sizing.threatModel.keyGap": "{space.200}",
