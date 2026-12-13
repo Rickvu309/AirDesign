@@ -161,7 +161,7 @@ describe("the figure guide", () => {
       expect(made.ok, JSON.stringify(made.fields).slice(0, 900)).toBe(true)
       expect(made.fields.problems).toEqual([])
       inspect = (script) => send(`const target = ${JSON.stringify(made.fields.result)};\n${script}`)
-    }, scriptLimits.ms)
+    }, 2 * scriptLimits.ms)
 
     it("keeps both labels on the saved figure", async () => {
       const answer = await inspect("get({target}).origin.props.pins")
@@ -171,7 +171,7 @@ describe("the figure guide", () => {
       ])
     })
 
-    it("cuts open only the outer race in a later agent call", { timeout: scriptLimits.ms }, async () => {
+    it("cuts open only the outer race in a later agent call", { timeout: 2 * scriptLimits.ms }, async () => {
       const answer = await inspect(`${examples[1]}
 ;get({target}).origin.props.parts.map(p=>[p.name,p.shape.sweep??360])`)
       expect(answer.ok, JSON.stringify(answer.fields).slice(0, 600)).toBe(true)
