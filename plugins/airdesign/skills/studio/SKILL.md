@@ -8,7 +8,7 @@ description: "Run this to render realistic 3D products and detailed components w
 See `figure` for technical drawings. Read a topic with `airdesign_read_skill({ name })` before you use its fields:
 
 - `studio-shapes`: boxes, cylinders, lathes, tubes, lofts, extrudes, sweeps, springs and hollow walls, with a glass bottle.
-- `studio-forms`: subdivided meshes and sculpted organic forms.
+- `studio-forms`: subdivided meshes, sculpted organic forms and terrain for landforms.
 - `studio-machined`: spur, bevel, ring and rack gears, threads, fasteners, holes and pockets.
 - `studio-materials`: finishes, patterns, grain and printed text.
 - `studio-light`: light direction, exposure, shadows, environment presets and light panels.

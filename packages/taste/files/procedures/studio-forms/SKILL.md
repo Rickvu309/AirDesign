@@ -1,6 +1,6 @@
 ---
 name: studio-forms
-description: "Run this to make soft shells and organic studio forms from subdivided meshes and sculpted solids."
+description: "Run this to make soft shells, organic studio forms and landforms from subdivided meshes, sculpted solids and terrain."
 ---
 
 # Studio forms
@@ -39,3 +39,19 @@ insert({kind:"block",block:"figure",parent:slide,studio:{materials:[{name:"Skin"
 - Join up to 64 `primitives` in order. Use `at` for `sphere` (`radius`), `ellipsoid` (`radii`), `box` (`size`, `round`) and `torus` (`radius`, `tube`). The last three accept `rotate`. Give a `capsule` 2 to 32 `points` and one `radius` or one per point.
 - `blend` softens joints over a distance (default 0). Override it per primitive. `subtract:true` carves prior solids.
 - `resolution` sets 16 to 96 cells along the longest side (default 48). Keep details at least two cells wide.
+
+## Model a landform
+
+A `terrain` draws a block of land from a grid of heights, smooth between them, with cut sides down to its `base`. This dune has a gentle windward slope and a steep slip face.
+
+```
+const slide = insert({kind:"slide"});
+const heights = [];
+for (let j=0;j<=24;j++) { const row = []; for (let i=0;i<=32;i++) { const d = i-16-3*Math.sin(j/4); row.push(Math.round(140*Math.exp(-((d/(d<0?8:2.5))**2)))/10); }; heights.push(row); };
+insert({kind:"block",block:"figure",parent:slide,studio:{materials:[{name:"Sand",color:"#e2c48e",roughness:0.9}],ground:0.5},
+  parts:[{name:"Dune",material:"Sand",shape:{kind:"terrain",size:[64,48],heights,base:-4}}]});
+```
+
+- `heights` holds 2 to 65 rows from front (-y) to back, each with 2 to 65 heights from left (-x) to right, all rows the same length. `size:[width, depth]` spans the grid, centred on `at`.
+- `base` is the flat bottom, below the lowest height (default: a tenth of the shorter side below it).
+- Compute heights in the script from a function of x and y. Put rivers, ice and lakes on top as their own parts.

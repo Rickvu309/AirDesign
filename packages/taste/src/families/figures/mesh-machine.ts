@@ -5,6 +5,7 @@ import { bladeFields, blades } from "./mesh-blades.js"
 import { fastener } from "./mesh-fastener.js"
 import { gearFields, gears } from "./mesh-gear-forms.js"
 import type { Shape } from "./mesh-machine-kit.js"
+import { terrain, terrainFields } from "./mesh-terrain.js"
 import { thread } from "./mesh-thread.js"
 
 const machines: Readonly<
@@ -15,6 +16,7 @@ const machines: Readonly<
   fastener: [["form", "size", "length", "thread", "segments"], fastener],
   blades: [bladeFields, blades],
   arrow: [arrowFields, arrow],
+  terrain: [terrainFields, terrain],
 }
 
 export const machineKinds = Object.keys(machines)
