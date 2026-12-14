@@ -1,7 +1,7 @@
 {
   "block": "architecture",
   "variant": "zoned",
-  "definition": "sha256:c0037a91863cfdf821aa82352cb44789ef2ef8c74dc96d23d16701d7a44c0c92",
+  "definition": "sha256:bff38c27235267bfde4821b73b5d5b56eeb5794b595abe252c7439c1aebed935",
   "checklist": "sha256:5cecc9b9cb4bf12034a8c62224017c8c93fdb5aa3a5d3e590897ade91b811aa9",
   "judge": {
     "vendor": "anthropic",
@@ -9,41 +9,41 @@
   },
   "date": "2026-12-14",
   "images": {
-    "house": "sha256:2dca8e45315821b5e6cd35ab15c9ca7dfe96797af9315bd85b0d4fd405ea9a46"
+    "house": "sha256:9ffcbdd42a3ad40b1f3666f4cce78ccbcf196ca9acdae2d03c99a8aec8f29601"
   },
   "answers": {
     "house": {
       "architecture-key": {
         "answer": "yes",
-        "evidence": "The blue route carries 'Gets status' and 'Forwards ID' in place and ends at three dark navy tiles named Web shop, Gateway and Orders API; the grey outline and tabs read Order network, Public subnet and Private subnet."
+        "evidence": "Both blue arrows carry in-place labels (Gets status / Forwards ID, HTTPS), the Order network outline and the Public/Private subnet grey panels have tab titles, and the heavy blue route runs through the three dark navy tiles Web shop, Gateway, Orders API; there is no key and none is needed."
       },
       "architecture-one-way-lines": {
         "answer": "yes",
-        "evidence": "Both lines carry a single arrowhead pointing away from the caller: Web shop to Gateway, then Gateway to Orders API; no line has heads at both ends."
+        "evidence": "Two lines, each with a single arrowhead pointing right: Web shop to Gateway, and Gateway to Orders API, from the caller to the dependency; no double-headed lines."
       },
       "architecture-line-labels": {
         "answer": "yes",
-        "evidence": "The two lines read 'Gets status' (Web shop to Gateway) and 'Forwards ID' (Gateway to Orders API), each stating intent in the arrow direction and more specific than 'Uses'."
+        "evidence": "Lines read 'Gets status' (Web shop to Gateway) and 'Forwards ID' (Gateway to Orders API), each a verb phrase that reads in the arrow direction and is more specific than 'Uses'."
       },
       "architecture-protocol": {
         "answer": "yes",
-        "evidence": "Both container-to-container lines carry 'HTTPS' under their intent label, between the React Web shop, the ALB Gateway and the Go Orders API."
+        "evidence": "Both connections between separate containers carry 'HTTPS' in grey beneath the blue intent text."
       },
       "architecture-one-level": {
         "answer": "yes",
-        "evidence": "All three tiles are containers with a role line and a technology line (React, ALB, Go); no components or code-level internals are drawn inside them."
+        "evidence": "The three elements are peer containers (React Web shop, ALB Gateway, Go Orders API), each one tile with a name, a one-line role and a technology; no inner components are drawn inside any of them."
       },
       "architecture-group-named": {
         "answer": "yes",
-        "evidence": "The outer outline is titled 'Order network' and its two grey bands carry the tabs 'Public subnet' and 'Private subnet'; the Web shop's 'Internet' caption names its location."
+        "evidence": "The outer outline is titled 'Order network', the two grey panels are tabbed 'Public subnet' and 'Private subnet', and the Web shop sits under the zone label 'Internet'."
       },
       "architecture-consistent-lines": {
         "answer": "yes",
-        "evidence": "Both request relationships use the same solid blue stroke with a filled triangular head; there is no second relationship kind drawn differently."
+        "evidence": "Both relationships are the same solid blue line with a filled triangular arrowhead and the same bold-blue-plus-grey-protocol label layout; no other line type appears."
       },
       "architecture-group-enclosure": {
         "answer": "yes",
-        "evidence": "Gateway sits inside the shaded Public subnet band and Orders API inside the Private subnet band, and both bands sit within the single Order network outline rather than being grouped only by colour."
+        "evidence": "Gateway and Orders API sit inside a thin grey outlined box titled 'Order network' in its top border, and each also sits in its own light-grey filled band with a tab label ('Public subnet', 'Private subnet'); the lone Web shop outside carries only an 'Internet' caption, and grouping is never shown by colour alone."
       }
     }
   },
@@ -900,6 +900,66 @@
           "architecture-group-enclosure": {
             "answer": "yes",
             "evidence": "Gateway is enclosed by the Public subnet rectangle and Orders API by the Private subnet rectangle, and both rectangles sit inside the Order network outline."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:c0037a91863cfdf821aa82352cb44789ef2ef8c74dc96d23d16701d7a44c0c92",
+      "checklist": "sha256:5cecc9b9cb4bf12034a8c62224017c8c93fdb5aa3a5d3e590897ade91b811aa9",
+      "images": {
+        "house": "sha256:2dca8e45315821b5e6cd35ab15c9ca7dfe96797af9315bd85b0d4fd405ea9a46"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "architecture-key": {
+            "answer": "yes",
+            "evidence": "The blue route carries 'Gets status' and 'Forwards ID' in place and ends at three dark navy tiles named Web shop, Gateway and Orders API; the grey outline and tabs read Order network, Public subnet and Private subnet."
+          },
+          "architecture-one-way-lines": {
+            "answer": "yes",
+            "evidence": "Both lines carry a single arrowhead pointing away from the caller: Web shop to Gateway, then Gateway to Orders API; no line has heads at both ends."
+          },
+          "architecture-line-labels": {
+            "answer": "yes",
+            "evidence": "The two lines read 'Gets status' (Web shop to Gateway) and 'Forwards ID' (Gateway to Orders API), each stating intent in the arrow direction and more specific than 'Uses'."
+          },
+          "architecture-protocol": {
+            "answer": "yes",
+            "evidence": "Both container-to-container lines carry 'HTTPS' under their intent label, between the React Web shop, the ALB Gateway and the Go Orders API."
+          },
+          "architecture-one-level": {
+            "answer": "yes",
+            "evidence": "All three tiles are containers with a role line and a technology line (React, ALB, Go); no components or code-level internals are drawn inside them."
+          },
+          "architecture-group-named": {
+            "answer": "yes",
+            "evidence": "The outer outline is titled 'Order network' and its two grey bands carry the tabs 'Public subnet' and 'Private subnet'; the Web shop's 'Internet' caption names its location."
+          },
+          "architecture-consistent-lines": {
+            "answer": "yes",
+            "evidence": "Both request relationships use the same solid blue stroke with a filled triangular head; there is no second relationship kind drawn differently."
+          },
+          "architecture-group-enclosure": {
+            "answer": "yes",
+            "evidence": "Gateway sits inside the shaded Public subnet band and Orders API inside the Private subnet band, and both bands sit within the single Order network outline rather than being grouped only by colour."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:bff38c27235267bfde4821b73b5d5b56eeb5794b595abe252c7439c1aebed935",
+      "checklist": "sha256:5cecc9b9cb4bf12034a8c62224017c8c93fdb5aa3a5d3e590897ade91b811aa9",
+      "images": {
+        "house": "sha256:9ffcbdd42a3ad40b1f3666f4cce78ccbcf196ca9acdae2d03c99a8aec8f29601"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "architecture-group-enclosure": {
+            "answer": "yes",
+            "evidence": "Gateway is drawn inside the light grey Public subnet panel and Orders API inside the Private subnet panel, both nested in the outlined Order network rectangle, so grouping is shown by enclosure, not colour alone."
           }
         }
       }
