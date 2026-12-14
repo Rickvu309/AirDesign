@@ -36,7 +36,7 @@ export const dynamicViewPoster: Sample = {
   steps: [
     { from: "Client", to: "Amazon Cognito", does: "Sign in" },
     { from: "Client", to: "Amazon CloudFront", does: "Request the app" },
-    { from: "Amazon CloudFront", to: "Amazon S3", does: "Fetch static files" },
+    { from: "Amazon CloudFront", to: "Amazon S3", does: "Fetch files" },
     { from: "Amazon CloudFront", to: "Amazon API Gateway", does: "Forward API calls" },
     { from: "Amazon API Gateway", to: "AWS Lambda", does: "Invoke the handler" },
     { from: "AWS Lambda", to: "Amazon DynamoDB", does: "Read and write data" },

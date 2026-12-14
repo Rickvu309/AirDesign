@@ -3,7 +3,7 @@ enforce_folder_privacy: true
 visible_to: [packages/taste/src/families/flows, packages/taste/src/families/rows]
 public: [index.ts]
 max_public_names: 31
-max_lines: 670
+max_lines: 590
 layout: ["*.ts"]
 door:
   index.ts:
@@ -24,5 +24,5 @@ door:
         roomOf,
         spans,
       ]
-    host-frames.ts: [beside, bodyFrame, hostFrame, narrowed, posterPage, stacked, trimmed, within]
+    host-frames.ts: [beside, bodyFrame, hostFrame, narrowed, stacked]
     service-row.ts: [grownKits, rowBox, rowFrame, rowPlace, rowRoute, serviceRow]

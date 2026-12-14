@@ -41,6 +41,8 @@
   "sizing.zonePoster.iconAbove": 96,
   "sizing.zonePoster.badge": 34,
   "sizing.zonePoster.text": 24,
+  "sizing.zoneService.badge": 44,
+  "sizing.zoneService.slack": 1.1,
   "sizing.zonePoster.fill.more": 28,
   "sizing.zonePoster.fill.most": 32,
   "sizing.stageLayout.bandGap": "{space.800}",

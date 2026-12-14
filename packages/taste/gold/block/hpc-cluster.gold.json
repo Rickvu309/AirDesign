@@ -166,276 +166,276 @@
   "cases": {
     "poster": {
       "clinical.contrast.standard": {
-        "data": "sha256:74670213ccaa435c65275f5c635a6cfa53e9a12b716d065a3f696d4c022217d0",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:1fde79ab20c8478a6a0d97660da7379ff3f203ec6bf42ba98da146440252e45e",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "hpc-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer partitions, or split the cluster by partition family.",
-            "at": "box"
+            "message": "hpc-cluster: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per partition family",
+            "at": "size"
           }
         ]
       },
       "clinical.contrast.wide": {
-        "data": "sha256:cf513db5b10c24166b2b8344b74fbfdce0a7436fae5f0c66256ae26a4d7b7d89",
+        "data": "sha256:ff8cc8c81583d288efc1fb76d5df27aeef0dcfa58f8893a9dff9377ca93222aa",
         "by": "no judge",
-        "at": "2026-12-09"
+        "at": "2026-12-13"
       },
       "clinical.dense.standard": {
-        "data": "sha256:74670213ccaa435c65275f5c635a6cfa53e9a12b716d065a3f696d4c022217d0",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:1fde79ab20c8478a6a0d97660da7379ff3f203ec6bf42ba98da146440252e45e",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "hpc-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer partitions, or split the cluster by partition family.",
-            "at": "box"
+            "message": "hpc-cluster: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per partition family",
+            "at": "size"
           }
         ]
       },
       "clinical.dense.wide": {
-        "data": "sha256:e61de8435eecbfd7a67e3cf0db349cbc52655de3b9155194b8b6483650c5c10f",
+        "data": "sha256:4213e88290993dd222e3fe3bed1fd5c0c8d09de30d74db9234b0c881db157c8e",
         "by": "no judge",
-        "at": "2026-12-09"
+        "at": "2026-12-13"
       },
       "clinical.standard": {
-        "data": "sha256:74670213ccaa435c65275f5c635a6cfa53e9a12b716d065a3f696d4c022217d0",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:1fde79ab20c8478a6a0d97660da7379ff3f203ec6bf42ba98da146440252e45e",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "hpc-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer partitions, or split the cluster by partition family.",
-            "at": "box"
+            "message": "hpc-cluster: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per partition family",
+            "at": "size"
           }
         ]
       },
       "clinical.wide": {
-        "data": "sha256:8b6389eed94f6cacfdec9116a606dd065fc9cb67f428fba646899920dba83043",
+        "data": "sha256:5e88381b10c1d49837163a2d1194e51a92e5730730b621739489f3429be0700b",
         "by": "no judge",
-        "at": "2026-12-09"
+        "at": "2026-12-13"
       },
       "consulting.dense.standard": {
-        "data": "sha256:74670213ccaa435c65275f5c635a6cfa53e9a12b716d065a3f696d4c022217d0",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:1fde79ab20c8478a6a0d97660da7379ff3f203ec6bf42ba98da146440252e45e",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "hpc-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer partitions, or split the cluster by partition family.",
-            "at": "box"
+            "message": "hpc-cluster: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per partition family",
+            "at": "size"
           }
         ]
       },
       "consulting.dense.wide": {
-        "data": "sha256:8c7651d72baaf1afef25fe0a1c12e7d6655dafa6c504baf55121571c166570f2",
+        "data": "sha256:5056ffb8a5b289a985f9ea2803adf7e9261aab99b92de1c8c86b02c52010de7d",
         "by": "no judge",
-        "at": "2026-12-09"
+        "at": "2026-12-13"
       },
       "consulting.standard": {
-        "data": "sha256:74670213ccaa435c65275f5c635a6cfa53e9a12b716d065a3f696d4c022217d0",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:1fde79ab20c8478a6a0d97660da7379ff3f203ec6bf42ba98da146440252e45e",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "hpc-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer partitions, or split the cluster by partition family.",
-            "at": "box"
+            "message": "hpc-cluster: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per partition family",
+            "at": "size"
           }
         ]
       },
       "consulting.wide": {
-        "data": "sha256:a8334d0776edd2e5181ab2c55970530ecce3f87b1b9b945699c3454b23b9f899",
+        "data": "sha256:288ed9ffe8af3b81ae3b6e44bd2eaa7b5b063e3ec5277baf9e4135303dbae7b2",
         "by": "no judge",
-        "at": "2026-12-09"
+        "at": "2026-12-13"
       },
       "editorial.research.standard": {
-        "data": "sha256:74670213ccaa435c65275f5c635a6cfa53e9a12b716d065a3f696d4c022217d0",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:1fde79ab20c8478a6a0d97660da7379ff3f203ec6bf42ba98da146440252e45e",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "hpc-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer partitions, or split the cluster by partition family.",
-            "at": "box"
+            "message": "hpc-cluster: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per partition family",
+            "at": "size"
           }
         ]
       },
       "editorial.research.wide": {
-        "data": "sha256:b079165b1f273d8ef45bee3a0f963ef9d183b16c096d473c3cb31a5074a47e15",
+        "data": "sha256:e95aa335188293db561bc43593dc4575e3a6ce039939ed8431683ff47d81a4f3",
         "by": "no judge",
-        "at": "2026-12-09"
+        "at": "2026-12-13"
       },
       "editorial.standard": {
-        "data": "sha256:74670213ccaa435c65275f5c635a6cfa53e9a12b716d065a3f696d4c022217d0",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:1fde79ab20c8478a6a0d97660da7379ff3f203ec6bf42ba98da146440252e45e",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "hpc-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer partitions, or split the cluster by partition family.",
-            "at": "box"
+            "message": "hpc-cluster: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per partition family",
+            "at": "size"
           }
         ]
       },
       "editorial.wide": {
-        "data": "sha256:b079165b1f273d8ef45bee3a0f963ef9d183b16c096d473c3cb31a5074a47e15",
+        "data": "sha256:e9b5f193909651c856fe0ddfd01ff818393d16b88c92dcdccd1486c0253549fb",
         "by": "no judge",
-        "at": "2026-12-09"
+        "at": "2026-12-13"
       },
       "house.standard": {
-        "data": "sha256:74670213ccaa435c65275f5c635a6cfa53e9a12b716d065a3f696d4c022217d0",
-        "by": "4:3 refusal every theme gives",
-        "at": "2026-12-09",
+        "data": "sha256:1fde79ab20c8478a6a0d97660da7379ff3f203ec6bf42ba98da146440252e45e",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "hpc-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer partitions, or split the cluster by partition family.",
-            "at": "box"
+            "message": "hpc-cluster: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per partition family",
+            "at": "size"
           }
         ]
       },
       "house.wide": {
-        "data": "sha256:8d37f8c8076c62bffb7eb67cbaa7375d9e67d61c7edd5c2fb1ff2987e3980af6",
+        "data": "sha256:9c3a650367c673a108cf614b60cc5631ef89fbf3d6cb3d3f092b219ec8b9a3ac",
         "by": "no judge",
-        "at": "2026-12-09"
+        "at": "2026-12-13"
       },
       "midnight.briefing.standard": {
-        "data": "sha256:74670213ccaa435c65275f5c635a6cfa53e9a12b716d065a3f696d4c022217d0",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:1fde79ab20c8478a6a0d97660da7379ff3f203ec6bf42ba98da146440252e45e",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "hpc-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer partitions, or split the cluster by partition family.",
-            "at": "box"
+            "message": "hpc-cluster: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per partition family",
+            "at": "size"
           }
         ]
       },
       "midnight.briefing.wide": {
-        "data": "sha256:7e5539a11fefc9a7a6986a7733867349c922ef475a2e2f9abb07050897033aae",
+        "data": "sha256:8705c1dc81dd3d92d5bb838b992bbe23b562f0810dde406401225f8efdda6e4a",
         "by": "no judge",
-        "at": "2026-12-09"
+        "at": "2026-12-13"
       },
       "midnight.growth.standard": {
-        "data": "sha256:74670213ccaa435c65275f5c635a6cfa53e9a12b716d065a3f696d4c022217d0",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:1fde79ab20c8478a6a0d97660da7379ff3f203ec6bf42ba98da146440252e45e",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "hpc-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer partitions, or split the cluster by partition family.",
-            "at": "box"
+            "message": "hpc-cluster: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per partition family",
+            "at": "size"
           }
         ]
       },
       "midnight.growth.wide": {
-        "data": "sha256:80abb580b4a096fe919b9bc1f35d66bf658d9a32ad2e1e40474ab3c6b26c2387",
+        "data": "sha256:2d3a5ae8465ea63ce05ab45df5211db839bf134aa2a116829e04e68da484b6bb",
         "by": "no judge",
-        "at": "2026-12-09"
+        "at": "2026-12-13"
       },
       "midnight.standard": {
-        "data": "sha256:74670213ccaa435c65275f5c635a6cfa53e9a12b716d065a3f696d4c022217d0",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:1fde79ab20c8478a6a0d97660da7379ff3f203ec6bf42ba98da146440252e45e",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "hpc-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer partitions, or split the cluster by partition family.",
-            "at": "box"
+            "message": "hpc-cluster: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per partition family",
+            "at": "size"
           }
         ]
       },
       "midnight.wide": {
-        "data": "sha256:80abb580b4a096fe919b9bc1f35d66bf658d9a32ad2e1e40474ab3c6b26c2387",
+        "data": "sha256:fa980bf37dd82b4496c0104aeba9ca93f442b2908b9ca7e7fccbf493c6a197c1",
         "by": "no judge",
-        "at": "2026-12-09"
+        "at": "2026-12-13"
       },
       "neutral.calm.standard": {
-        "data": "sha256:74670213ccaa435c65275f5c635a6cfa53e9a12b716d065a3f696d4c022217d0",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:1fde79ab20c8478a6a0d97660da7379ff3f203ec6bf42ba98da146440252e45e",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "hpc-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer partitions, or split the cluster by partition family.",
-            "at": "box"
+            "message": "hpc-cluster: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per partition family",
+            "at": "size"
           }
         ]
       },
       "neutral.calm.wide": {
-        "data": "sha256:62511e993c7669990b8bc61edee8a2e85c64d96e34bd10e98eb02c8817afb85b",
+        "data": "sha256:2b420d440bc0bd7f6857cc7a739de72b3b6f84cdec50edc6c5fee2b7918f9944",
         "by": "no judge",
-        "at": "2026-12-09"
+        "at": "2026-12-13"
       },
       "neutral.dense.standard": {
-        "data": "sha256:74670213ccaa435c65275f5c635a6cfa53e9a12b716d065a3f696d4c022217d0",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:1fde79ab20c8478a6a0d97660da7379ff3f203ec6bf42ba98da146440252e45e",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "hpc-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer partitions, or split the cluster by partition family.",
-            "at": "box"
+            "message": "hpc-cluster: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per partition family",
+            "at": "size"
           }
         ]
       },
       "neutral.dense.wide": {
-        "data": "sha256:d3ac377297042109720f1d7b0df5116e81b12675ec5b638f8071c14401185eb1",
+        "data": "sha256:d0b577d57edd6e77b8d770224d054b92643756d7a31c68fb713da488ebb30f7f",
         "by": "no judge",
-        "at": "2026-12-09"
+        "at": "2026-12-13"
       },
       "neutral.standard": {
-        "data": "sha256:74670213ccaa435c65275f5c635a6cfa53e9a12b716d065a3f696d4c022217d0",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:1fde79ab20c8478a6a0d97660da7379ff3f203ec6bf42ba98da146440252e45e",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "hpc-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer partitions, or split the cluster by partition family.",
-            "at": "box"
+            "message": "hpc-cluster: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per partition family",
+            "at": "size"
           }
         ]
       },
       "neutral.wide": {
-        "data": "sha256:62511e993c7669990b8bc61edee8a2e85c64d96e34bd10e98eb02c8817afb85b",
+        "data": "sha256:5573cc6f22336550e7fcdfcd89d429443b90e1ec99eb708f7f9472ca1ec9fe2a",
         "by": "no judge",
-        "at": "2026-12-09"
+        "at": "2026-12-13"
       },
       "technical.dense.standard": {
-        "data": "sha256:74670213ccaa435c65275f5c635a6cfa53e9a12b716d065a3f696d4c022217d0",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:1fde79ab20c8478a6a0d97660da7379ff3f203ec6bf42ba98da146440252e45e",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "hpc-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer partitions, or split the cluster by partition family.",
-            "at": "box"
+            "message": "hpc-cluster: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per partition family",
+            "at": "size"
           }
         ]
       },
       "technical.dense.wide": {
-        "data": "sha256:5a2a245e2e0491c2c3b5cf65e9111b60017f3e746536118bc45a8f602f09e924",
+        "data": "sha256:81f05b7ca02b5559e7fdbfa50e293b12dd5586bea02b874311bfa01c2e9d92b7",
         "by": "no judge",
-        "at": "2026-12-09"
+        "at": "2026-12-13"
       },
       "technical.standard": {
-        "data": "sha256:74670213ccaa435c65275f5c635a6cfa53e9a12b716d065a3f696d4c022217d0",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:1fde79ab20c8478a6a0d97660da7379ff3f203ec6bf42ba98da146440252e45e",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "hpc-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer partitions, or split the cluster by partition family.",
-            "at": "box"
+            "message": "hpc-cluster: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per partition family",
+            "at": "size"
           }
         ]
       },
       "technical.wide": {
-        "data": "sha256:b83e05ed46e04e9bcf05ba7e730dbc1a5dd1a582ab9473e5990a19f1c4d73c7c",
+        "data": "sha256:f7df5d723c99f2e756ed6fa1b690becf3c6ae09e741689db1c12bce653963ae4",
         "by": "no judge",
-        "at": "2026-12-09"
+        "at": "2026-12-13"
       }
     }
   }

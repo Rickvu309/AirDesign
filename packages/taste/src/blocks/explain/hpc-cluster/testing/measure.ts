@@ -28,5 +28,10 @@ export const hpcCluster = {
     const size = commonest(words.map(({ fontSize }) => fontSize))
     return size === undefined ? [] : [(size * 1080) / slide.h]
   },
+  "hpc-cluster-poster-name-size": (layers: readonly Layer[], slide: { readonly h: number }) => {
+    const names = layers.filter((layer): layer is TextLayer => isText(layer) && layer.name.endsWith(" name"))
+    const size = commonest(names.map(({ fontSize }) => fontSize))
+    return size === undefined ? [] : [(size * 1080) / slide.h]
+  },
   "hpc-cluster-element-gap": rowGaps,
 }

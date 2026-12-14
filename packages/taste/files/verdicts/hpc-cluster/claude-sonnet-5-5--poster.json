@@ -1,73 +1,45 @@
 {
   "block": "hpc-cluster",
   "variant": "poster",
-  "definition": "sha256:3df0e9d1df06d38f77517eb907996de03f162109f432bff1e54dadd351215cf4",
-  "checklist": "sha256:7d9672330de53a8d7c65b47916279905a0021bff89f1c4b0a365cde70d39334e",
+  "definition": "sha256:8af3de688a5ca369ef194b95d0f70d5b6e29d017625f715b4c5d84da08f967d7",
+  "checklist": "sha256:4871bc9eeb51fc1af4f57398b9aa4d42f34f9c4e7d07b939cad00cca3d446613",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:60ae19b9f7ab474386b0703d569b241c39f6a80936fd14e04c93ff99b08fa647"
+    "house": "sha256:8acc464d2ee7e31d41071de0ba9a41686ac025ecf9cabd6153de918cf463ee5d"
   },
   "answers": {
     "house": {
       "hpc-cluster-login-scheduler": {
         "answer": "yes",
-        "evidence": "The dashed Access and management zone holds a separate ACCESS 'Login node / Users submit jobs' card and a SCHEDULER 'Slurm controller / Queues jobs' card linked by 'Sends jobs', plus a Slurm accounting database card."
+        "evidence": "'Login node' (Users submit jobs, Access) and 'Slurm controller' (Queues jobs, Scheduler) are separate tiles joined by an arrow labelled 'Sends jobs'."
       },
       "hpc-cluster-partition-grid": {
         "answer": "yes",
-        "evidence": "The 'Compute zone: Slurm partitions' frame holds six named partition cards (compute, spot, gpu, gpu-dev, highmem, debug), and a down arrow reads 'Slurm controller allocates nodes in each partition'."
+        "evidence": "The 'Compute: Slurm partitions' frame groups compute, spot, gpu, gpu-dev, highmem and debug tiles, and an arrow from the Slurm controller reads 'Allocates nodes in each partition'."
       },
       "hpc-cluster-access-above-workers": {
         "answer": "yes",
-        "evidence": "The access zone is the top band and the arrow labelled 'Slurm controller allocates nodes in each partition' descends into the compute partitions below."
+        "evidence": "Login node at top left sends jobs to the Slurm controller, whose arrow drops down into the compute partitions frame beneath it."
       },
       "hpc-cluster-node-counts": {
         "answer": "yes",
-        "evidence": "Every partition card states capacity: 128 nodes, '0–256 nodes' for the spot range, 16 nodes, 2 nodes, 8 nodes and 4 nodes."
+        "evidence": "Every partition lists a count: compute 128 nodes, spot '0–256 nodes' (a capacity range), gpu 16 nodes, gpu-dev 2 nodes, highmem 8 nodes, debug 4 nodes."
       },
       "hpc-cluster-fabric": {
         "answer": "yes",
-        "evidence": "The full-width banner 'Interconnect: Elastic Fabric Adapter (EFA), 3,200 Gb/s, joins all nodes and storage' is connected by elbow lines to the Compute zone and the Storage zone. No separate management network is drawn."
+        "evidence": "A grey band at the bottom reads 'Elastic Fabric Adapter (EFA), 3,200 Gb/s connects all nodes and storage', with arrows down from both the compute frame and the storage frame; no management network is drawn."
       },
       "hpc-cluster-separate-storage": {
         "answer": "yes",
-        "evidence": "A distinct dashed 'Storage zone' frame holds SCRATCH 'Lustre / Parallel file system' and HOME 'Home volume', apart from the compute frame and tied to it through the interconnect."
+        "evidence": "A separate 'Storage' frame on the right holds 'Lustre, Parallel file system' and the Home volume, outside the compute frame, and it joins the compute partitions through the shared EFA band."
       },
       "hpc-cluster-key": {
         "answer": "n/a",
-        "evidence": "No unlabelled mark: dotted zones are titled 'Access and management zone', 'Compute zone: Slurm partitions' and 'Storage zone', the arrow is captioned 'Sends jobs' and the allocation line, and the grey bar names the EFA interconnect."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "'Sends jobs' is on the arrow between Login node and Slurm controller, and the allocation sentence runs beside the down arrow from the access zone."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The title's 'gpu partitions' and 'GPUs' match the cards 'gpu' (8 GPUs each) and 'gpu-dev' (4 GPUs each), and 'Parallel file system' matches 'Lustre'."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: the slide is a grid of partition cards and zone frames."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "GPUs is expanded in the title as 'graphics processing units (GPUs)' and EFA in the banner; the partition codes HPC7A, G6, X2IEDN and C7I are AWS instance family names, not coined abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Card text is black or dark navy on light grey, zone titles are bold black on white, and the banner text is near-black on pale grey."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every card has a bold name: Login node, Slurm controller, Slurm accounting, compute, spot, gpu, gpu-dev, highmem, debug, Lustre and Home volume."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Black bold names and dark regular descriptions sit on light grey cards, for example 'highmem / 8 nodes / Most memory'."
+        "evidence": "No unlabelled mark: the blue-outlined box with dark tiles is titled 'Graphics processing units (GPUs)', arrows are labelled 'Sends jobs' and 'Allocates nodes', and the two arrows into the band are explained by its caption."
       }
     }
   },
@@ -380,6 +352,74 @@
           "hpc-cluster-key": {
             "answer": "n/a",
             "evidence": "No unlabelled mark: the arrows read 'Sends jobs' and the allocation sentence, the dashed frames are named zones, and the interconnect connectors end in the banner that names them."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'Sends jobs' is on the arrow between Login node and Slurm controller, and the allocation sentence runs beside the down arrow from the access zone."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's 'gpu partitions' and 'GPUs' match the cards 'gpu' (8 GPUs each) and 'gpu-dev' (4 GPUs each), and 'Parallel file system' matches 'Lustre'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the slide is a grid of partition cards and zone frames."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "GPUs is expanded in the title as 'graphics processing units (GPUs)' and EFA in the banner; the partition codes HPC7A, G6, X2IEDN and C7I are AWS instance family names, not coined abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Card text is black or dark navy on light grey, zone titles are bold black on white, and the banner text is near-black on pale grey."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every card has a bold name: Login node, Slurm controller, Slurm accounting, compute, spot, gpu, gpu-dev, highmem, debug, Lustre and Home volume."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Black bold names and dark regular descriptions sit on light grey cards, for example 'highmem / 8 nodes / Most memory'."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:3df0e9d1df06d38f77517eb907996de03f162109f432bff1e54dadd351215cf4",
+      "checklist": "sha256:7d9672330de53a8d7c65b47916279905a0021bff89f1c4b0a365cde70d39334e",
+      "images": {
+        "house": "sha256:60ae19b9f7ab474386b0703d569b241c39f6a80936fd14e04c93ff99b08fa647"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "hpc-cluster-login-scheduler": {
+            "answer": "yes",
+            "evidence": "The dashed Access and management zone holds a separate ACCESS 'Login node / Users submit jobs' card and a SCHEDULER 'Slurm controller / Queues jobs' card linked by 'Sends jobs', plus a Slurm accounting database card."
+          },
+          "hpc-cluster-partition-grid": {
+            "answer": "yes",
+            "evidence": "The 'Compute zone: Slurm partitions' frame holds six named partition cards (compute, spot, gpu, gpu-dev, highmem, debug), and a down arrow reads 'Slurm controller allocates nodes in each partition'."
+          },
+          "hpc-cluster-access-above-workers": {
+            "answer": "yes",
+            "evidence": "The access zone is the top band and the arrow labelled 'Slurm controller allocates nodes in each partition' descends into the compute partitions below."
+          },
+          "hpc-cluster-node-counts": {
+            "answer": "yes",
+            "evidence": "Every partition card states capacity: 128 nodes, '0–256 nodes' for the spot range, 16 nodes, 2 nodes, 8 nodes and 4 nodes."
+          },
+          "hpc-cluster-fabric": {
+            "answer": "yes",
+            "evidence": "The full-width banner 'Interconnect: Elastic Fabric Adapter (EFA), 3,200 Gb/s, joins all nodes and storage' is connected by elbow lines to the Compute zone and the Storage zone. No separate management network is drawn."
+          },
+          "hpc-cluster-separate-storage": {
+            "answer": "yes",
+            "evidence": "A distinct dashed 'Storage zone' frame holds SCRATCH 'Lustre / Parallel file system' and HOME 'Home volume', apart from the compute frame and tied to it through the interconnect."
+          },
+          "hpc-cluster-key": {
+            "answer": "n/a",
+            "evidence": "No unlabelled mark: dotted zones are titled 'Access and management zone', 'Compute zone: Slurm partitions' and 'Storage zone', the arrow is captioned 'Sends jobs' and the allocation line, and the grey bar names the EFA interconnect."
           },
           "label-identifies-target": {
             "answer": "yes",

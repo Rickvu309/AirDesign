@@ -1,61 +1,41 @@
 {
   "block": "cell-architecture",
   "variant": "poster",
-  "definition": "sha256:38b9b32e13164187b95b2adab77a3316a2f09663fa1e08bd142e8ab1a3536cb7",
-  "checklist": "sha256:3626e8a181b8168cee3edbc532214299f26861f755146d354694ce93bba4cbff",
+  "definition": "sha256:12f4cca9895566e4c7f21cf5fd5575a0fe9c3014a2c1d74b918a17bed206903f",
+  "checklist": "sha256:ce9a3a2e685df0dccd2060bd64bed5c31a2a0c7ee977315e0c24404f3b79349d",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "images": {
-    "house": "sha256:7f35b138a6c2d61498c9f15db72abb2f2f9d7b5d01a3b3d6656d8c5aecd12f38"
+    "house": "sha256:2e4ea9f736d1955f720a5d111d545ad8aa66be744266b0f54b5caa05b0de2499"
   },
   "answers": {
     "house": {
       "cell-architecture-assignment": {
         "answer": "yes",
-        "evidence": "The left box reads 'CELL ROUTER Route 53 Key: customer name' and the cell headings 'Cell 1: Names A–H', 'Cell 2: Names I–Q', 'Cell 3: Names R–Z' show which range each HTTPS route reaches."
+        "evidence": "Route 53 is labelled 'Key: customer name' and each route to a cell carries a range label: Names A-H to Cell 1, I-Q to Cell 2, R-Z to Cell 3."
       },
       "cell-architecture-replica": {
         "answer": "yes",
-        "evidence": "Each of the three dotted-border cells holds the same three roles in a row: AWS Fargate Orders API, AWS Lambda Order workers and Aurora Orders table."
+        "evidence": "Each of three grey cell bands repeats Orders API, Order workers and Orders table with the same role captions, under titles Cell 1, Cell 2 and Cell 3."
       },
       "cell-architecture-shared-routing": {
         "answer": "yes",
-        "evidence": "The Route 53 cell router sits at the far left outside all three dotted cell frames; the Aurora Orders table is drawn inside each cell frame."
+        "evidence": "Route 53 sits alone on the left outside all cell bands, while the Orders table database tile sits inside each cell band."
       },
       "cell-architecture-failure": {
         "answer": "yes",
-        "evidence": "Only Cell 2 is marked: its heading says 'failed (database down, 33% of customers)' and its three cards have a blue outline and blue fill unlike the grey cards in Cells 1 and 3."
+        "evidence": "The headline names the database failure in cell 2. Cell 2 is greyed with an X icon and the text 'failed (database down, 33% of customers)', and its tiles are pale with dashed arrows."
       },
       "cell-architecture-unaffected": {
         "answer": "yes",
-        "evidence": "The HTTPS arrows to Cell 1 (A–H) and Cell 3 (R–Z) enter plain grey cards, so the unaffected ranges can be followed to different cells."
+        "evidence": "A bold blue route runs from Route 53 along Names A-H into Cell 1 and along Names R-Z into Cell 3, both with check icons and dark tiles, while Names I-Q goes dashed to the failed cell."
       },
       "cell-architecture-key": {
         "answer": "yes",
-        "evidence": "The three blue-outlined, shaded tiles in Cell 2 sit under the title 'Cell 2: Names I–Q, failed (database down, 33% of customers)', and every arrow is labelled HTTPS, Events or SQL in place."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each label sits directly above or on its arrow (HTTPS, Events, SQL) and each card carries its own name, such as 'Order workers' with the Lambda icon."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The title says 'database failure in cell 2' and the failed cell heading says 'database down', matching the 'Orders table' Aurora card and 'Route 53' cell router named in the boxes."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with category labels; the image shows three rows of service cards joined by arrows."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Labels use familiar terms (HTTPS, SQL) and full service names (AWS Lambda, AWS Fargate, Aurora, Route 53), so every short form is a standard one."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black text on white or pale grey cards, including the dark bold titles and the 33% heading, is far above 4.5:1."
+        "evidence": "The heavy blue routes run from Route 53 to the dark Orders API, Order workers and Orders table tiles in Cells 1 and 3, labelled in place by Names A-H, Names R-Z, HTTPS, Events and SQL, while the dashed grey route into Cell 2 sits under its 'failed' title with pale tiles."
       }
     }
   },
@@ -364,6 +344,98 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Near-black text on white or pale grey cards, including the dark bold titles and the 33% heading, is far above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:38b9b32e13164187b95b2adab77a3316a2f09663fa1e08bd142e8ab1a3536cb7",
+      "checklist": "sha256:3626e8a181b8168cee3edbc532214299f26861f755146d354694ce93bba4cbff",
+      "images": {
+        "house": "sha256:7f35b138a6c2d61498c9f15db72abb2f2f9d7b5d01a3b3d6656d8c5aecd12f38"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "cell-architecture-assignment": {
+            "answer": "yes",
+            "evidence": "The left box reads 'CELL ROUTER Route 53 Key: customer name' and the cell headings 'Cell 1: Names A–H', 'Cell 2: Names I–Q', 'Cell 3: Names R–Z' show which range each HTTPS route reaches."
+          },
+          "cell-architecture-replica": {
+            "answer": "yes",
+            "evidence": "Each of the three dotted-border cells holds the same three roles in a row: AWS Fargate Orders API, AWS Lambda Order workers and Aurora Orders table."
+          },
+          "cell-architecture-shared-routing": {
+            "answer": "yes",
+            "evidence": "The Route 53 cell router sits at the far left outside all three dotted cell frames; the Aurora Orders table is drawn inside each cell frame."
+          },
+          "cell-architecture-failure": {
+            "answer": "yes",
+            "evidence": "Only Cell 2 is marked: its heading says 'failed (database down, 33% of customers)' and its three cards have a blue outline and blue fill unlike the grey cards in Cells 1 and 3."
+          },
+          "cell-architecture-unaffected": {
+            "answer": "yes",
+            "evidence": "The HTTPS arrows to Cell 1 (A–H) and Cell 3 (R–Z) enter plain grey cards, so the unaffected ranges can be followed to different cells."
+          },
+          "cell-architecture-key": {
+            "answer": "yes",
+            "evidence": "The three blue-outlined, shaded tiles in Cell 2 sit under the title 'Cell 2: Names I–Q, failed (database down, 33% of customers)', and every arrow is labelled HTTPS, Events or SQL in place."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label sits directly above or on its arrow (HTTPS, Events, SQL) and each card carries its own name, such as 'Order workers' with the Lambda icon."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title says 'database failure in cell 2' and the failed cell heading says 'database down', matching the 'Orders table' Aurora card and 'Route 53' cell router named in the boxes."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels; the image shows three rows of service cards joined by arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Labels use familiar terms (HTTPS, SQL) and full service names (AWS Lambda, AWS Fargate, Aurora, Route 53), so every short form is a standard one."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on white or pale grey cards, including the dark bold titles and the 33% heading, is far above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:5ab2ba9eda211d145db430efdee6b8d53aa1413fd00a6d9d0e72b62a011a31f3",
+      "checklist": "sha256:ce9a3a2e685df0dccd2060bd64bed5c31a2a0c7ee977315e0c24404f3b79349d",
+      "images": {
+        "house": "sha256:60f2b6ad4ad8d116458044523f5a34411e7659073422537889bbfc0487f8bd78"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "cell-architecture-assignment": {
+            "answer": "yes",
+            "evidence": "Route 53 tile is captioned 'Key: customer name' and its three routes are labelled Names A–H, Names I–Q and Names R–Z, ending at Cell 1, Cell 2 and Cell 3."
+          },
+          "cell-architecture-replica": {
+            "answer": "yes",
+            "evidence": "Three shaded panels titled 'Cell 1: Names A–H', 'Cell 2: Names I–Q' and 'Cell 3: Names R–Z' each hold Orders API, Order workers and Orders table, the same stack and its own database."
+          },
+          "cell-architecture-shared-routing": {
+            "answer": "yes",
+            "evidence": "The Route 53 router sits at the far left outside all three cell panels, while each Fargate API, Lambda worker and Aurora table is inside its own cell panel."
+          },
+          "cell-architecture-failure": {
+            "answer": "yes",
+            "evidence": "Only the Cell 2 panel is greyed with a cross icon and the text 'failed (database down, 33% of customers)'; its links are dashed grey and the title says a database failure stops a third of customers."
+          },
+          "cell-architecture-unaffected": {
+            "answer": "yes",
+            "evidence": "Solid blue routes labelled Names A–H and Names R–Z run from Route 53 to the working Cell 1 and Cell 3 stacks, while only the Names I–Q route is dashed to the failed Cell 2."
+          },
+          "cell-architecture-key": {
+            "answer": "yes",
+            "evidence": "Links are labelled HTTPS, Events and SQL in place, the dashed grey route leads into the cell titled 'failed', and heavy blue routes ending at dark tiles in Cells 1 and 3 are the healthy-cell routing the title is about."
           }
         }
       }

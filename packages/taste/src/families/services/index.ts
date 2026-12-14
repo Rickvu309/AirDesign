@@ -14,5 +14,5 @@ export {
   roomOf,
   spans,
 } from "./axis-cells.js"
-export { beside, bodyFrame, hostFrame, narrowed, posterPage, stacked, trimmed, within } from "./host-frames.js"
+export { beside, bodyFrame, hostFrame, narrowed, stacked } from "./host-frames.js"
 export { grownKits, rowBox, rowFrame, rowPlace, rowRoute, serviceRow } from "./service-row.js"

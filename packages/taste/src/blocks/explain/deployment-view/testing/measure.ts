@@ -7,4 +7,5 @@ export const deploymentView = {
       Math.max(to.box.x - from.box.x - from.box.w, from.box.x - to.box.x - to.box.w),
     ),
   "deployment-view-zone-padding": zonePadding,
+  "deployment-view-poster-zone-padding": zonePadding,
 }

@@ -1,15 +1,8 @@
 import { BlockPropertyError, choice, counts, items, names, text } from "../../../tree/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import {
-  bodyFrame,
-  hostFrame,
-  narrowed,
-  posterPage,
-  stacked,
-  trimmed,
-  within,
-} from "../../../families/services/index.js"
+import { bodyFrame, hostFrame, narrowed } from "../../../families/services/index.js"
+import { zonePosterPage } from "../../../families/zones/index.js"
 import {
   type Cluster,
   clusterParts,
@@ -18,8 +11,8 @@ import {
   type Service,
   type Workload,
 } from "./kubernetes-parts.js"
-import type { Kit } from "../../../parts/index.js"
 import { zoneLayout } from "../../../families/zones/index.js"
+import type { Kit } from "../../../parts/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 
 const slide = counts({ roles: 4, services: 2, workloads: 3, pools: 2, namespaces: 2, links: 3 })
@@ -132,42 +125,36 @@ export const kubernetesCluster = defineBlock({
     const name = cluster.trim()
     if (onPoster) {
       const path = followedPath(drawn, links)
-      const roleWidth = kit.number("{sizing.kubernetesCluster.role}")
-      const rowRoom = kit.number("{sizing.kubernetesCluster.posterRow}")
-      return posterPage(kit, "Kubernetes cluster poster", [{ text: title, size: "heading" }], (page) =>
-        hostFrame(
-          page,
-          name,
-          [
-            stacked(page, [
-              controlPlaneRow(drawn.roles, page, roleWidth),
-              trimmed(
-                zoneLayout(
-                  {
-                    anatomy: true,
-                    parts: drawn.parts,
-                    zones: [
-                      ...drawn.pools.map((pool) => ({ name: pool, icon: "" })),
-                      ...drawn.zones.slice(drawn.pools.length),
-                    ],
-                    links: drawn.links,
-                    path,
-                    emphasisePath: true,
-                    limits: { most: poster.pools + 1, across: poster.workloads },
-                    growth: 1,
-                    form: "poster",
-                    refuse: split,
-                  },
-                  within(page, {
-                    w: page.number("{sizing.zonePoster.w}") - kit.number("{sizing.kubernetesCluster.posterWidth}"),
-                    h: rowRoom,
-                  }),
-                ).child,
-              ),
-            ]),
-          ],
-          "k8s/kubernetes",
-        ),
+      return zonePosterPage(
+        kit,
+        "Kubernetes cluster poster",
+        [{ text: title, size: "heading" }],
+        [],
+        split,
+        (page) =>
+          zoneLayout(
+            {
+              anatomy: true,
+              parts: drawn.parts,
+              zones: [
+                ...drawn.pools.map((pool) => ({ name: pool, icon: "" })),
+                ...drawn.zones.slice(drawn.pools.length),
+              ],
+              frame: name,
+              links: drawn.links,
+              path,
+              emphasisePath: true,
+              poster: {
+                sheet: true,
+                banner: { label: "Control plane", text: drawn.roles.map(({ name: role }) => role).join(", ") },
+              },
+              limits: { most: poster.pools + 1, across: poster.workloads },
+              growth: 1,
+              form: "poster",
+              refuse: split,
+            },
+            page,
+          ).child,
       )
     }
     const { child } = zoneLayout(

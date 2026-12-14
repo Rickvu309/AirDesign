@@ -1,260 +1,407 @@
-import { drawBlock, type Child } from "../../tree/index.js"
+import {
+  type Child,
+  drawBlock,
+  joinLastWords,
+  type LayoutFrame,
+  originBox,
+  type TemplateNode,
+} from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
-import { place, posterIcon, posterText, type PosterSizes } from "./poster-marks.js"
-import type { Boxed, Rect } from "./poster-routes.js"
-import { type Band, beyond, headingStart } from "./zone-bands.js"
-import type { Member } from "./zone-column-room.js"
-import type { Refuse, ZonePart } from "./zone-layout.js"
+import { badge, place, posterIcon, posterText } from "./poster-marks.js"
+import type { Rect } from "./poster-segments.js"
+import { textLayer } from "../../parts/index.js"
+import { serviceCard, serviceHeight } from "./service-card.js"
 
-export type Layout = { readonly w: number; readonly h: number; readonly nodes: readonly Tile[] }
-export type Tile = { readonly at: Rect; readonly node: PosterNode }
-export type PosterNode =
-  | { readonly kind: "card"; readonly part: ZonePart; readonly words: string }
-  | { readonly kind: "zone"; readonly name: string; readonly icon: string; readonly inner: Layout }
-type Shaped = (part: ZonePart) => { readonly words: string; readonly height: number }
-type Span = { readonly left: number; readonly right: number }
-type Framed = { readonly member: Extract<Member, { kind: "zone" }>; readonly x: number; readonly w: number }
-type Placed = Band & Rect
+type ServiceState = "path" | "plain" | "offline"
+import { laneArrow } from "./zone-links.js"
 
-const bandOf = (part: ZonePart) => part.zone?.trim() ?? ""
+type Ink = "text" | "text2" | "accent1"
 
-function columnsOf(
-  members: readonly Member[],
-  gap: number,
-  kit: Kit,
-  sizes: PosterSizes,
-  parents: ReadonlySet<string>,
-) {
-  const { cardWidth, inset, iconSide, labelInset } = sizes
-  const overhang = kit.number("{space.200}")
-  const columns = new Map<number, Span>()
-  const zones: Framed[] = []
-  const walk = (row: readonly Member[], x: number): number =>
-    row.reduce((left, member, index) => {
-      const at = left + (index === 0 ? 0 : gap)
-      if (member.kind === "layer") {
-        columns.set(member.low, { left: at, right: at + cardWidth })
-        return at + cardWidth
-      }
-      const pad = inset + (parents.has(member.name) ? overhang + inset : 0)
-      const named = kit.labelSize(`**${member.name}**`, "caption").w + (member.icon === "" ? 0 : iconSide + inset / 2)
-      const w = Math.max(walk(member.children, at + pad) + pad - at, Math.ceil(named) + 2 * inset + labelInset)
-      zones.push({ member, x: at, w })
-      return at + w
-    }, x)
-  return { columns, zones, width: walk(members, 0) }
+type SheetTile = {
+  readonly key: string
+  readonly name: string
+  readonly role: string
+  readonly technology: string
+  readonly icon: string
+  readonly state: ServiceState
+  readonly x: number
+  readonly y: number
+  readonly side: number
+  readonly width: number
+  readonly beside?: { readonly at: "left" | "right" | "above"; readonly top: number }
 }
 
-const gapsOf = (members: readonly Member[]): number =>
-  members.reduce((sum, member) => sum + (member.kind === "zone" ? gapsOf(member.children) : 0), members.length - 1)
+export type SheetGroup = {
+  readonly key: string
+  readonly members: readonly string[]
+  readonly box: Rect
+  readonly look: "field" | "outline" | "lit"
+  readonly label: string
+  readonly mark?: "cross" | "check"
+  readonly ink?: Ink
+}
 
-const depthOf = (members: readonly Member[]): number =>
-  Math.max(0, ...members.map((member) => (member.kind === "zone" ? 1 + depthOf(member.children) : 0)))
+export type SheetRoute = {
+  readonly from: string
+  readonly to: string
+  readonly look: "lit" | "plain" | "failed"
+  readonly does: string
+  readonly over: string
+  readonly direction: "right" | "left" | "down" | "up" | "up-right" | "up-left" | "down-right" | "down-left"
+  readonly along: readonly [number, number]
+  readonly channel?: number
+  readonly words: {
+    readonly x: number
+    readonly y: number
+    readonly side: "center" | "left" | "right"
+    readonly room?: number
+  }
+  readonly number?: number
+  readonly ends?: readonly [string, string]
+}
 
-export function bandedLayout(
-  {
-    members,
-    parts,
-    bands,
-    within,
-    room,
-    shaped,
-    columnGap,
-    refuse,
-  }: {
-    readonly columnGap?: number
-    readonly members: readonly Member[]
-    readonly parts: readonly ZonePart[]
-    readonly bands: readonly Band[]
-    readonly within: ReadonlyMap<string, string>
-    readonly room: { readonly w: number; readonly h: number }
-    readonly shaped: Shaped
-    readonly refuse: Refuse
-  },
+type SheetNote = {
+  readonly key: string
+  readonly text: string
+  readonly box: Rect
+  readonly size: number
+  readonly bold?: boolean
+  readonly ink?: Ink
+  readonly align?: "left" | "center"
+}
+
+export type Sheet = {
+  readonly kind: "sheet"
+  readonly w: number
+  readonly h: number
+  readonly tiles: readonly SheetTile[]
+  readonly groups?: readonly SheetGroup[]
+  readonly routes: readonly SheetRoute[]
+  readonly notes?: readonly SheetNote[]
+  readonly rules?: readonly (Rect & { readonly lit?: boolean })[]
+}
+
+export const isSheet = (drawn: Child | Sheet): drawn is Sheet => "kind" in drawn && drawn.kind === "sheet"
+
+const sided = (kit: Kit, side: number): Kit => ({
+  ...kit,
+  number: (reference) => (reference === "{sizing.zoneService.compactTile}" ? side : kit.number(reference)),
+})
+
+export const stackHeight = (
   kit: Kit,
-  sizes: PosterSizes,
-): {
-  readonly layout: Layout
-  readonly placed: readonly Placed[]
-  readonly sides: (band: Band) => readonly number[]
-  readonly crossed: ReadonlySet<string>
-} {
-  const { gap, inset, heading, cardWidth } = sizes
-  const overhang = kit.number("{space.200}")
-  const parents = new Set(bands.flatMap(({ within: at }) => (at === "" ? [] : [at])))
-  const clear = bands.length === 0 ? 0 : 2 * (inset + overhang)
-  const least = (columnGap ?? gap) + clear
-  const trial = columnsOf(members, least, kit, sizes, parents)
-  const gaps = Math.max(1, gapsOf(members))
-  const spread = Math.min(cardWidth, least + Math.max(0, room.w - trial.width - 2 * clear) / gaps)
-  const { columns, zones } = columnsOf(members, spread, kit, sizes, parents)
-  const ancestors = (band: Band) => {
-    const found = new Set<string>()
-    for (let at = band.within; at !== ""; at = within.get(at) ?? "") found.add(at)
-    return found
-  }
-  const sides = (band: Band) => {
-    const around = ancestors(band)
-    return zones.flatMap(({ member, x, w }) => (around.has(member.name) ? [] : [x, x + w]))
-  }
-  const rankOf = new Map<string, number>()
-  const visit = (row: readonly Member[]): void =>
-    row.forEach((member) => (member.kind === "layer" ? rankOf.set(member.name, member.low) : visit(member.children)))
-  visit(members)
-  const top = depthOf(members) * (heading + inset)
-  const cardY = new Map<string, number>()
-  const ends = new Map<number, number>()
-  const stack = (names: readonly ZonePart[], y: number) =>
-    names.reduce((at, part) => {
-      cardY.set(part.name, at)
-      return at + shaped(part).height + gap
-    }, y) - gap
-  const placed = bands.map((band): Placed => {
-    const y = Math.max(
-      ...[...columns.keys()]
-        .filter((rank) => rank >= band.low && rank <= band.high)
-        .map((rank) => ends.get(rank) ?? top),
-    )
-    const held = [...columns.keys()].map((rank) =>
-      parts.filter((part) => bandOf(part) === band.name && rankOf.get(part.layer.trim()) === rank),
-    )
-    let row = y + heading + inset
-    for (let index = 0; held.some((cards) => index < cards.length); index += 1) {
-      const cells = held.flatMap((cards) => cards[index] ?? [])
-      cells.forEach((part) => cardY.set(part.name, row))
-      row += Math.max(...cells.map((part) => shaped(part).height)) + gap
-    }
-    const h = row - gap + overhang - y
-    for (let rank = band.low; rank <= band.high; rank += 1) ends.set(rank, y + h + gap)
-    const around = sides(band)
-    const x = -beyond(
-      -(columns.get(band.low)!.left - overhang),
-      around.map((edge) => -edge),
-      overhang,
-    )
-    return { ...band, x, y, w: beyond(columns.get(band.high)!.right + overhang, around, overhang) - x, h }
+  words: { readonly name: string; readonly role: string; readonly technology: string; readonly icon: string },
+  side: number,
+  width: number,
+) =>
+  serviceHeight(
+    sided(kit, side),
+    { name: words.name, does: words.role, technology: words.technology, icon: words.icon },
+    "compact",
+    width,
+  )
+
+export const wordsWidth = (kit: Kit, words: readonly string[], bold = false) =>
+  Math.ceil(
+    Math.max(0, ...words.map((each) => kit.labelSize(bold ? `**${each}**` : each, "caption").w)) *
+      kit.number("{sizing.zoneService.slack}"),
+  ) + kit.number("{space.025}")
+
+export const lineHeight = (kit: Kit) => Math.ceil(kit.labelSize("**Hg**", "caption").h) + kit.number("{space.025}")
+
+type Origin = { readonly x: number; readonly y: number }
+
+function tileMarks(kit: Kit, tile: SheetTile, origin: Origin): readonly Child[] {
+  const own = sided(kit, tile.side)
+  const card = serviceCard(own, {
+    key: tile.key,
+    words: { name: tile.name, does: tile.role, technology: tile.technology, icon: tile.icon },
+    state: tile.state,
+    form: "compact",
+    place: { box: originBox(tile.width, tile.side), sizing: { w: "fixed", h: "fixed" }, absolute: true },
+    attach: "tile",
   })
-  const loose = new Map(
-    [...columns.keys()].map((rank) => {
-      const cards = parts.filter((part) => bandOf(part) === "" && rankOf.get(part.layer.trim()) === rank)
-      return [
-        rank,
-        { cards, end: cards.length === 0 ? (ends.get(rank) ?? top) - gap : stack(cards, ends.get(rank) ?? top) },
-      ]
-    }),
-  )
-  const bottom = Math.max(top, ...[...loose.values()].map(({ end }) => end), ...placed.map(({ y, h }) => y + h))
-  for (const [rank, { cards, end }] of loose)
-    if (!ends.has(rank)) cards.forEach((part) => cardY.set(part.name, cardY.get(part.name)! + (bottom - end) / 2))
-  const shift = Math.max(0, ...placed.map(({ x }) => -x))
-  const right = Math.max(
-    ...[...columns.values(), ...zones.map(({ x, w }) => ({ right: x + w }))].map((each) => each.right),
-    ...placed.map(({ x, w }) => x + w),
-  )
-  if (right + shift > room.w)
-    refuse(
-      "elements",
-      `these columns and bands need ${String(Math.ceil(right + shift))} px of width and the poster has ${String(room.w)}`,
-    )
-  const height = bottom + overhang + Math.max(0, depthOf(members) - 1) * inset
-  if (height > room.h)
-    refuse(
-      "elements",
-      `these zones and bands need ${String(Math.ceil(height))} px of height and the poster has ${String(room.h)}`,
-    )
-  const tiles = (row: readonly Member[], ox: number, oy: number, depth: number): readonly Tile[] =>
-    row.flatMap((member): readonly Tile[] => {
-      if (member.kind === "layer") {
-        const left = columns.get(member.low)!.left + shift - ox
-        return parts
-          .filter((part) => part.layer.trim() === member.name)
-          .map((part) => {
-            const { words, height: h } = shaped(part)
-            return {
-              at: { x: left, y: cardY.get(part.name)! - oy, w: cardWidth, h },
-              node: { kind: "card", part, words },
-            }
-          })
-      }
-      const { x, w } = zones.find((zone) => zone.member === member)!
-      const y = depth * (heading + inset)
-      const at = { x: x + shift - ox, y: y - oy, w, h: bottom + overhang + depthOf(member.children) * inset - y }
-      const inner = tiles(member.children, x + shift + inset, y + heading + inset, depth + 1)
-      return [{ at, node: { kind: "zone", name: member.name, icon: member.icon, inner: { w: 0, h: 0, nodes: inner } } }]
-    })
-  return {
-    layout: { w: right + shift, h: height, nodes: tiles(members, 0, 0, 0) },
-    placed: placed.map((band) => ({ ...band, x: band.x + shift })),
-    sides: (band) => sides(band).map((edge) => edge + shift),
-    crossed: new Set(
-      zones
-        .filter(({ x, w }) => placed.some((band) => band.x < x + w && x < band.x + band.w))
-        .map(({ member }) => member.name),
-    ),
-  }
-}
-
-export function bandMarks(
-  placed: readonly Placed[],
-  sides: (band: Band) => readonly number[],
-  keyFor: (name: string) => string,
-  kit: Kit,
-  sizes: PosterSizes,
-  refuse: Refuse,
-): { readonly marks: readonly Child[]; readonly boundaries: readonly Boxed[]; readonly headings: readonly Rect[] } {
-  const { inset, heading, iconSide, clearance, labelInset, text } = sizes
-  const overhang = kit.number("{space.200}")
-  const strokes = [{ kind: "solid", color: { var: "text2" } }] as const
-  const stroke = { weight: "{stroke.hairline}", dash: "dash", align: "center" } as const
-  const headings: Rect[] = []
-  const marks = placed.flatMap((band) => {
-    const { name, icon, x, y, w, h } = band
-    const key = keyFor(name)
-    const iconSpace = icon === "" ? 0 : iconSide + inset / 2
-    const ink = Math.ceil(kit.labelSize(`**${name}**`, "caption").w) + iconSpace + labelInset
-    const start = headingStart(x + overhang, ink, sides(band), overhang)
-    if (start + ink > x + w - overhang)
-      refuse(
-        "zones",
-        `${name} needs a shorter name: its heading must fit across its columns, clear of their zone borders`,
-      )
-    headings.push({ x: start, y: y + inset / 2, w: ink, h: heading + clearance })
-    const room = Math.min(x + w, ...sides(band).filter((edge) => edge >= start + ink)) - overhang - start
-    const edges = [
-      { side: "top", d: "M0 0 H1", at: { x, y, w, h: 0 } },
-      { side: "bottom", d: "M0 0 H1", at: { x, y: y + h, w, h: 0 } },
-      { side: "left", d: "M0 0 V1", at: { x, y, w: 0, h } },
-      { side: "right", d: "M0 0 V1", at: { x: x + w, y, w: 0, h } },
+  const [mark, text] = (card.children ?? []) as readonly TemplateNode[]
+  const gap = kit.number("{space.100}")
+  const tileNode = drawBlock({
+    ...mark!,
+    props: {
+      ...mark!.props,
+      box: { ...originBox(tile.side, tile.side), x: tile.x - tile.side / 2 - origin.x, y: tile.y - origin.y },
+      absolute: true,
+    },
+  })
+  if (tile.beside !== undefined && tile.beside.at !== "above") {
+    const align = tile.beside.at === "left" ? "right" : "left"
+    const quiet = tile.state === "offline" ? "muted" : "default"
+    const x =
+      tile.beside.at === "left"
+        ? tile.x - tile.side / 2 - kit.number("{space.200}") - tile.width
+        : tile.x + tile.side / 2 + kit.number("{space.200}")
+    const lines = [
+      textLayer(
+        { name: `${tile.key} name`, text: tile.name, emphasis: quiet, align },
+        { style: tile.width < kit.number("{sizing.zoneService.narrow}") ? "body2" : "body", bold: true },
+      ),
+      ...(tile.role === ""
+        ? []
+        : [textLayer({ name: `${tile.key} role`, text: tile.role, emphasis: quiet, align }, { style: "caption" })]),
+      ...(tile.technology === ""
+        ? []
+        : [
+            textLayer(
+              { name: `${tile.key} technology`, text: tile.technology, emphasis: "muted", align },
+              { style: "caption" },
+            ),
+          ]),
     ]
     return [
-      ...edges.map(({ side, d, at }) =>
-        drawBlock({
-          type: "shape",
-          name: `${key} ${side}`,
-          props: { ...place(at), geometry: { kind: "path", d }, strokes, stroke },
-        }),
-      ),
+      tileNode,
       drawBlock({
         type: "frame",
-        name: key,
-        props: { ...place({ x, y, w, h }), layout: { mode: "none" } },
-        children: [
-          ...(icon === ""
-            ? []
-            : [posterIcon(`${key} icon`, icon, { x: start - x, y: inset, w: iconSide, h: iconSide })]),
-          posterText(
-            `${key} heading`,
-            `**${name}**`,
-            { x: start - x + iconSpace, y: inset / 2, w: Math.max(ink, room) - iconSpace, h: heading },
-            { size: text },
-          ),
-        ],
+        name: `${tile.key} words`,
+        props: {
+          box: { ...originBox(tile.width, 0), x: x - origin.x, y: tile.beside.top - origin.y },
+          sizing: { w: "fixed", h: "hug" },
+          absolute: true,
+          layout: {
+            mode: "column",
+            gap: 0,
+            padding: { t: 0, r: 0, b: 0, l: 0 },
+            align: tile.beside.at === "left" ? "top-right" : "top-left",
+          },
+        },
+        children: lines,
       }),
     ]
+  }
+  return [
+    tileNode,
+    drawBlock({
+      ...text!,
+      props: {
+        ...text!.props,
+        box: {
+          ...originBox(tile.width, 0),
+          x: tile.x - tile.width / 2 - origin.x,
+          y: (tile.beside?.top ?? tile.y + tile.side) - origin.y,
+        },
+        sizing: { w: "fixed", h: "hug" },
+        absolute: true,
+        layout: { mode: "column", gap: 0, padding: { t: gap, r: 0, b: 0, l: 0 }, align: "top-center" },
+      },
+    }),
+  ]
+}
+
+function groupMarks(
+  kit: Kit,
+  { key, box, look, label, mark, ink = "text2" }: SheetGroup,
+  origin: Origin,
+  inner: readonly Child[],
+): readonly Child[] {
+  const tall = lineHeight(kit)
+  const inset = kit.number("{space.300}")
+  const symbol = kit.number("{size.28}")
+  const markSpace = mark === undefined ? 0 : symbol + kit.number("{space.100}")
+  const wide = wordsWidth(kit, [label], true)
+  const at = { ...box, x: box.x - origin.x, y: box.y - origin.y }
+  const lit = look === "lit"
+  const field = look === "field"
+  const named =
+    label === ""
+      ? []
+      : field
+        ? [
+            posterText(
+              `${key} heading`,
+              `**${label}**`,
+              { x: inset + markSpace, y: inset / 2, w: wide, h: tall },
+              { color: { var: ink } },
+            ),
+          ]
+        : [
+            drawBlock({
+              type: "shape",
+              name: `${key} heading`,
+              props: {
+                ...posterText(
+                  `${key} heading`,
+                  `**${label}**`,
+                  { x: inset, y: -tall / 2, w: wide + 2 * kit.number("{space.100}"), h: tall },
+                  { color: { var: lit ? "accent1" : ink }, center: true },
+                ).props,
+                fills: [{ kind: "solid", color: { var: "background" } }],
+              },
+            }),
+          ]
+  const frame = drawBlock({
+    type: "frame",
+    name: key,
+    props: {
+      ...place(at),
+      layout: { mode: "none" },
+      ...(field
+        ? { fills: [{ kind: "solid", color: { var: "background2" } }] }
+        : {
+            strokes: [
+              {
+                kind: "solid",
+                color: { var: lit ? "accent1" : "text2" },
+                ...(lit ? {} : { opacity: "{opacity.zoneService.boundary}" }),
+              },
+            ],
+            stroke: { weight: lit ? "{stroke.regular}" : "{stroke.thin}", align: "inside", dash: "solid" },
+          }),
+    },
+    children: [
+      ...(mark === undefined
+        ? []
+        : [
+            posterIcon(`${key} mark`, mark === "cross" ? "circle-x" : "circle-check", {
+              x: inset,
+              y: inset / 2 + (tall - symbol) / 2,
+              w: symbol,
+              h: symbol,
+            }),
+          ]),
+      ...named,
+      ...inner,
+    ] as readonly TemplateNode[],
   })
+  return [frame]
+}
+
+function routeMarks(kit: Kit, route: SheetRoute): readonly Child[] {
+  const lit = route.look === "lit"
+  const [from, to] = route.ends ?? [route.from, route.to]
+  const arrow = kit.part("arrow", {
+    name: `${route.from} to ${route.to}`,
+    from,
+    to,
+    direction: route.direction,
+    treatment: "route",
+    emphasis: lit ? "emphasised" : route.look === "failed" ? "muted" : "default",
+  })
+  const upright = route.direction === "down" || route.direction === "up"
+  const line = laneArrow(arrow, route.channel === undefined ? [] : [{ axis: upright ? "y" : "x", at: route.channel }], {
+    from: route.along[0],
+    to: route.along[1],
+    labelAt: undefined,
+  })
+  const tall = lineHeight(kit)
+  const disc = route.number === undefined ? 0 : kit.number("{sizing.zoneService.badge}")
+  const { x, y, side, room = Number.POSITIVE_INFINITY } = route.words
+  const sized = (said: string, bold: boolean) => {
+    const full = wordsWidth(kit, [said], bold)
+    const parts = said.split(" ")
+    const pair = wordsWidth(kit, [parts.slice(-2).join(" ")], bold)
+    const join = full > room && parts.length > 2
+    const w = full <= room ? full : Math.max(room, wordsWidth(kit, parts, bold), join ? pair : 0)
+    const words = join ? joinLastWords(said) : said
+    const marked = bold ? `**${words}**` : words
+    return { w, words, h: Math.max(tall, Math.ceil(kit.labelSize(marked, "caption", w).h) + kit.number("{space.025}")) }
+  }
+  const text = (name: string, said: string, bold: boolean, top: number, color: Ink): Child => {
+    const { w, h, words } = sized(said, bold)
+    const left = side === "center" ? x - w / 2 : side === "left" ? x - w : x
+    return posterText(
+      name,
+      bold ? `**${words}**` : words,
+      { x: left, y: top, w, h },
+      {
+        center: side === "center",
+        color: { var: color },
+        top: true,
+      },
+    )
+  }
+  const lift = side === "center" ? disc / 2 + kit.number("{space.150}") : 0
+  const named = `${route.from} to ${route.to}`
+  return [
+    line,
+    ...(route.number === undefined
+      ? []
+      : [
+          badge(
+            `Step ${String(route.number)}`,
+            route.number,
+            { x: x - disc / 2, y: y - disc / 2, w: disc, h: disc },
+            { disc: "{color.zoneService.badge}", ink: { var: "background" } },
+          ),
+        ]),
+    ...(route.does === ""
+      ? []
+      : [
+          text(
+            `${named} action`,
+            route.does,
+            true,
+            side === "center" ? y - lift - sized(route.does, true).h : y - sized(route.does, true).h,
+            "text",
+          ),
+        ]),
+    ...(route.over === ""
+      ? []
+      : [text(`${named} protocol`, route.over, false, side === "center" ? y + lift : y, "text2")]),
+  ]
+}
+
+export function drawSheet(kit: Kit, name: string, sheet: Sheet): LayoutFrame {
+  const groups = sheet.groups ?? []
+  const sets = groups.map((group) => new Set(group.members))
+  const within = (index: number) => {
+    const own = sets[index]!
+    if (own.size === 0) return undefined
+    const parents = groups
+      .map((_, at) => at)
+      .filter((at) => at !== index && [...own].every((key) => sets[at]!.has(key)))
+      .filter((at) => sets[at]!.size > own.size || at > index)
+    return parents.toSorted((one, two) => sets[one]!.size - sets[two]!.size)[0]
+  }
+  const homeOf = (key: string) =>
+    groups
+      .map((_, at) => at)
+      .filter((at) => sets[at]!.has(key))
+      .toSorted((one, two) => sets[one]!.size - sets[two]!.size || two - one)[0]
+  const parents = groups.map((_, at) => within(at))
+  const draw = (index: number | undefined, origin: Origin): readonly Child[] => {
+    const inner = groups.flatMap((group, at) =>
+      parents[at] === index ? groupMarks(kit, group, origin, draw(at, { x: group.box.x, y: group.box.y })) : [],
+    )
+    const tiles = sheet.tiles.filter(({ key }) => homeOf(key) === index).flatMap((tile) => tileMarks(kit, tile, origin))
+    return [...inner, ...tiles]
+  }
   return {
-    marks,
-    boundaries: placed.map(({ name, x, y, w, h }) => ({ at: { x, y, w, h }, inside: [keyFor(name)] })),
-    headings,
+    type: "frame",
+    name,
+    props: { ...place({ x: 0, y: 0, w: sheet.w, h: sheet.h }), layout: { mode: "none" } },
+    children: [
+      ...(sheet.rules ?? []).map((rule, at) =>
+        drawBlock({
+          type: "shape",
+          name: `${name} rule ${String(at + 1)}`,
+          props: {
+            ...place({ x: rule.x, y: rule.y, w: rule.w, h: rule.h }),
+            geometry: { kind: "path", d: "M0 0 H1" },
+            strokes: [
+              rule.lit === true
+                ? { kind: "solid", color: { var: "accent1" } }
+                : { kind: "solid", color: { var: "text2" }, opacity: "{opacity.zoneService.boundary}" },
+            ],
+            stroke: {
+              weight: rule.lit === true ? "{stroke.regular}" : "{stroke.thin}",
+              align: "center",
+              dash: "solid",
+            },
+          },
+        }),
+      ),
+      ...(sheet.notes ?? []).map(({ key, text, box, size, bold = false, ink = "text", align = "left" }) =>
+        posterText(key, bold ? `**${text}**` : text, box, { size, color: { var: ink }, center: align === "center" }),
+      ),
+      ...draw(undefined, { x: 0, y: 0 }),
+      ...sheet.routes.flatMap((route) => routeMarks(kit, route)),
+    ],
   }
 }

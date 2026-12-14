@@ -1,11 +1,10 @@
 import { counts, type Item, quote } from "../../../tree/index.js"
 import type { LayoutFrame } from "../../../tree/index.js"
-import { joinLastWords } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { alternative, bandwidth, cloud, gateway, onPremises, refuse } from "./hybrid-rules.js"
 import { zoneLayout, type ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
-import { type PosterMark, sharedTransport, zonePosterPage } from "../../../families/zones/index.js"
+import { zonePosterPage } from "../../../families/zones/index.js"
 
 export const poster = counts({ estates: 3, layers: 4, across: 4, parts: 10, frames: 10, links: 10, path: 4 })
 
@@ -114,37 +113,25 @@ export function hybridPoster({ title, elements, zones, links, path }: Input, kit
   for (const link of transport.filter((each) => !onPath(each) && transport.length > 1))
     if (saysOf(link) === "")
       refuse("links", `use says to say when traffic uses ${quote(link.from)} to ${quote(link.to)}`)
-  const drawn = links.map((link) =>
-    onPath(link)
-      ? { ...link, over: joinLastWords(link.over.trim()) }
-      : transport.includes(link) && saysOf(link) !== ""
-        ? { ...link, over: `${saysOf(link)}\n${link.over.trim()}` }
-        : link,
-  )
-  const shared = sharedTransport(links.filter((link) => !onPath(link) && !transport.includes(link)))
-  const marks: readonly PosterMark[] = [
-    { mark: "frame", words: "Dashed frame: estate, provider or network" },
-    ...(shared === undefined ? [] : [{ mark: "line" as const, words: `Unlabelled line: ${shared}` }]),
-    ...(path.length < 2 ? [] : [{ mark: "step" as const, words: "Numbered step on the normal route" }]),
-  ]
   return zonePosterPage(
     kit,
     "Hybrid connectivity poster",
     [{ text: title, size: "heading" }],
-    marks,
+    [],
     refuse,
     (room) =>
       zoneLayout(
         {
           parts: ordered,
           zones,
-          links: drawn,
+          links,
           path,
           limits: { most: poster.layers, across: poster.across },
           growth: 1,
           form: "poster",
           spread: true,
-          poster: shared === undefined ? {} : { unlabelled: shared },
+          emphasisePath: true,
+          poster: { headed: true, sheet: true },
           refuse: (field, note) => (/ px of /.test(note) ? split(field, note) : refuse(field, note)),
         },
         room,

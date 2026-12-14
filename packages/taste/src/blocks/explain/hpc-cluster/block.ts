@@ -3,7 +3,9 @@ import { type Child, columnFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { bodyFrame, posterPage, stacked, trimmed, within } from "../../../families/services/index.js"
+import { bodyFrame, stacked } from "../../../families/services/index.js"
+import { zonePosterPage } from "../../../families/zones/index.js"
+import { hpcSheet } from "./hpc-poster.js"
 import {
   allocation,
   bus,
@@ -167,19 +169,8 @@ export const hpcCluster = defineBlock({
         ]),
       ])
     if (onPoster)
-      return posterPage(kit, "Cluster poster", [{ text: title, size: "heading" }], (page) =>
-        body(
-          page,
-          trimmed(
-            lay(
-              within(page, {
-                w: 2 * page.number("{part.boundary.zone.inset}"),
-                h: kit.number("{sizing.hpcCluster.posterRows}"),
-              }),
-              "poster",
-            ),
-          ),
-        ),
+      return zonePosterPage(kit, "Cluster poster", [{ text: title, size: "heading" }], [], split, (page) =>
+        hpcSheet({ access, partitions, storage, fabric, most: poster.partitions }, page, split),
       )
     return bodyFrame("Compute cluster", [
       ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),

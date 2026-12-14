@@ -152,7 +152,7 @@ const moved = (keys: readonly string[], was: Map<string, Placed[]>, now: Map<str
   const find = (map: Map<string, Placed[]>, key: string) =>
     map.get(key)?.[0] ??
     [...map].find(([name]) => name.endsWith(`: ${key}`))?.[1][0] ??
-    [...map].find(([name]) => name.startsWith(`${key} `))?.[1][0]
+    [...map].find(([name]) => name.startsWith(`${key} `) || name.startsWith(`${key}: `))?.[1][0]
   const kept = keys.filter((key) => find(was, key) !== undefined && find(now, key) !== undefined)
   const at = (map: Map<string, Placed[]>, key: string) => find(map, key)!
   const faults = kept
@@ -190,7 +190,6 @@ const edits = (name: string) => {
 const refusing = new Set([
   "bpmn-process",
   "cache-pattern",
-  "cell-architecture",
   "control-data-plane",
   "deployment-view",
   "git-graph",
@@ -210,6 +209,7 @@ const refusing = new Set([
 ])
 const moving = new Set(["context-map", "data-flow", "event-driven"])
 const stepping = new Set(["container-view"])
+const postering = new Set(["cell-architecture", "hpc-cluster"])
 
 const stability = (name: string) => {
   const { field, keys, added, removed, was } = edits(name)
@@ -235,14 +235,23 @@ const names = family.map(({ name }) => name)
 describe("adding or removing one part keeps every other part in its row, column and zone", () => {
   it("covers the whole architecture family", () => {
     expect(family.length).toBeGreaterThanOrEqual(46)
-    expect([...refusing, ...moving, ...stepping].filter((name) => !names.includes(name))).toEqual([])
+    expect([...refusing, ...moving, ...stepping, ...postering].filter((name) => !names.includes(name))).toEqual([])
   })
 
-  it.each(names.filter((name) => !refusing.has(name) && !moving.has(name) && !stepping.has(name)))("%s", (name) => {
+  it.each(
+    names.filter((name) => !refusing.has(name) && !moving.has(name) && !stepping.has(name) && !postering.has(name)),
+  )("%s", (name) => {
     const { edited, kept, faults } = stability(name)
     expect(edited, `${name} refuses adding or removing any one part`).toBe(true)
     expect(faults).toEqual([])
     expect(kept).toBeGreaterThan(0)
+  })
+
+  it.each([...postering])("%s moves only into its poster when one part passes the slide's capacity", (name) => {
+    const { edited, kept, faults } = stability(name)
+    expect(edited).toBe(true)
+    expect(kept).toBeGreaterThan(0)
+    expect(faults.filter((fault) => !/ left \/.+ for \/\w+ poster\//.test(fault))).toEqual([])
   })
 
   it.each([...stepping])("%s keeps its parts in place while one row holds them", (name) => {

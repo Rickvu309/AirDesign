@@ -136,7 +136,18 @@
       "min": 16,
       "max": 62,
       "unit": "px",
-      "basis": "Measured, no published source. Observed sampled extent in 3 published diagrams. Raster-derived ink is distinct from nominal type size. Insets and gaps are nearest-pixel readings at half scale before doubling. AWS supplies the topology, key mapping and failure narrative in different figures. The required shade marks the exact scope in the AirDesign block."
+      "basis": "Measured, no published source. Observed sampled extent in 3 published diagrams. Raster-derived ink is distinct from nominal type size. Insets and gaps are nearest-pixel readings at half scale before doubling. AWS supplies the topology, key mapping and failure narrative in different figures. The required shade marks the exact scope in the AirDesign block.",
+      "applicability": ["default"]
+    },
+    {
+      "id": "cell-architecture-poster-zone-padding",
+      "what": "Representative inset inside a named zone or resource band",
+      "how": "After aspect-preserving fit to 1920 × 1080, measure from the named zone edge to the sampled interior mark on the same axis. Use the side and item identified in each sample.",
+      "min": 16,
+      "max": 172,
+      "unit": "px",
+      "basis": "Poster form only. The lower bound is the 3 published diagrams' smallest inset. The upper bound comes from the poster targets, the product mockups of the architecture and failover slides (House, 1920 by 1080): fields at x 120 and 1472 hold their tiles at x 214 and 1566, an inset of 94 px, and the failover zone field starts at x 760 with its cards at x 932, an inset of 172 px. The poster spreads its cell columns across the wide page, so its insets sit between these two. A wider inset is a fault to fix in the drawing.",
+      "applicability": ["poster"]
     }
   ]
 }

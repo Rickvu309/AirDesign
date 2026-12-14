@@ -1,73 +1,45 @@
 {
   "block": "kubernetes-cluster",
   "variant": "poster",
-  "definition": "sha256:9af6bae7eeb318b330898f05cdd45a103d9ce3a6c593b3beff7570195d7f845f",
-  "checklist": "sha256:e643c47542aa4a2e733f7f745a87a5eff60b833cd226b29779eab0c398dc1b04",
+  "definition": "sha256:56aa5f18d0ff7f0a0f0822aaaa4a5e0da41d04a483abab704e2c62a4a86b2f51",
+  "checklist": "sha256:8f6e5b09208edd7a915e37479781db964a8fed834c9925d948ddfb308fe6c2ba",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "images": {
-    "house": "sha256:59dff9548809e1d95ad208580e8b15039aada81ef931a4be22b760e0d66876d3"
+    "house": "sha256:813d8f5a5f03e8500b946139c82085cad1cf2d9b835dbc95fce80e9c2ac3987c"
   },
   "answers": {
     "house": {
       "kubernetes-cluster-control-plane": {
         "answer": "yes",
-        "evidence": "A separate dashed 'Control plane' frame at the top holds cards 'API server', 'Scheduler', 'Controllers' and 'etcd store', above the node groups."
+        "evidence": "A separate grey band across the top reads 'Control plane: API server, Scheduler, Controllers, etcd store', above the worker node group columns, though the roles are one text line rather than tiles."
       },
       "kubernetes-cluster-namespace": {
         "answer": "yes",
-        "evidence": "Dotted frames 'shop namespace' and 'payments namespace' group a Service and Pods; the shaded columns 'General-purpose node group' and 'Memory-optimised node group' show placement."
+        "evidence": "Two grey bands, shop namespace and payments namespace, group Services and Pods, and the General-purpose and Memory-optimised node group headers give a separate placement axis."
       },
       "kubernetes-cluster-placement": {
         "answer": "yes",
-        "evidence": "checkout Pods and payments Pods sit in the General-purpose column; cart Pods and ledger Pods in the Memory-optimised column."
+        "evidence": "Pods sit under column headers: checkout and payments Pods under General-purpose node group, cart and ledger Pods under Memory-optimised node group, and the headline says ledger is on memory-optimised nodes."
       },
       "kubernetes-cluster-replica-scope": {
         "answer": "yes",
-        "evidence": "Cards state 'Desired: 3' for checkout, cart and ledger Pods and 'Desired: 2' for payments Pods, so the count is desired Pods."
+        "evidence": "Each Pod group states 'Desired: 3' or 'Desired: 2' (checkout 3, cart 3, payments 2, ledger 3), naming desired Pods as the count."
       },
       "kubernetes-cluster-selects": {
         "answer": "yes",
-        "evidence": "The 'selects' arrow runs from Service payments (selector app=payments) to payments Pods labelled app=payments in the same namespace; likewise app=checkout."
+        "evidence": "Each Service shows its selector (app=checkout, app=payments) and an arrow labelled 'selects' to Pods carrying the matching app=checkout and app=payments labels in the same namespace."
       },
       "kubernetes-cluster-focus": {
         "answer": "yes",
-        "evidence": "The title and blue route follow payments Service to payments Pods to ledger Pods via SQL, with the control plane and node groups shown for context."
+        "evidence": "The title and the heavy blue route follow payments Service to payments Pods to ledger Pods in the memory-optimised group, with the control plane band and node group columns supplying context."
       },
       "kubernetes-cluster-key": {
         "answer": "n/a",
-        "evidence": "No key is drawn and none is needed: arrows are labelled 'selects', 'Redis' and 'SQL', and frames carry their names; the blue route is the payments path in the title."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Cards pair a kicker (SERVICE, DEPLOYMENT, STATEFULSET) with a bold name, and arrows are labelled 'selects', 'Redis' and 'SQL' beside their lines."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The title's 'payments Pods', 'ledger' and 'memory-optimised nodes' match the card 'payments Pods', 'ledger Pods' and the column 'Memory-optimised node group'."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars appear; the slide is a cluster frame with a control-plane row and namespace rows of cards."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "EKS is spelled out in 'Amazon Elastic Kubernetes Service (EKS) cluster shop-prod'; etcd, Redis and SQL are standard names."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Black text on pale grey cards and on the light-blue node group bands; the grey 'Control plane' heading is on white at adequate contrast."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every card has a bold name: API server, Scheduler, Controllers, etcd store, checkout, checkout Pods, cart Pods, payments, payments Pods, ledger Pods."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Card text is near-black on light grey (#f2f4f8-like) and on white, far above 4.5:1."
+        "evidence": "No unlabelled mark: the grey thin and heavy blue lines are labelled in place by 'selects', 'Redis' and 'SQL' and by the payments namespace title, and no key is drawn."
       }
     }
   },
@@ -244,6 +216,114 @@
           "legend-contrast": {
             "answer": "yes",
             "evidence": "The key text is dark navy on white and the blue sample line is saturated blue on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:9af6bae7eeb318b330898f05cdd45a103d9ce3a6c593b3beff7570195d7f845f",
+      "checklist": "sha256:e643c47542aa4a2e733f7f745a87a5eff60b833cd226b29779eab0c398dc1b04",
+      "images": {
+        "house": "sha256:59dff9548809e1d95ad208580e8b15039aada81ef931a4be22b760e0d66876d3"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "kubernetes-cluster-control-plane": {
+            "answer": "yes",
+            "evidence": "A separate dashed 'Control plane' frame at the top holds cards 'API server', 'Scheduler', 'Controllers' and 'etcd store', above the node groups."
+          },
+          "kubernetes-cluster-namespace": {
+            "answer": "yes",
+            "evidence": "Dotted frames 'shop namespace' and 'payments namespace' group a Service and Pods; the shaded columns 'General-purpose node group' and 'Memory-optimised node group' show placement."
+          },
+          "kubernetes-cluster-placement": {
+            "answer": "yes",
+            "evidence": "checkout Pods and payments Pods sit in the General-purpose column; cart Pods and ledger Pods in the Memory-optimised column."
+          },
+          "kubernetes-cluster-replica-scope": {
+            "answer": "yes",
+            "evidence": "Cards state 'Desired: 3' for checkout, cart and ledger Pods and 'Desired: 2' for payments Pods, so the count is desired Pods."
+          },
+          "kubernetes-cluster-selects": {
+            "answer": "yes",
+            "evidence": "The 'selects' arrow runs from Service payments (selector app=payments) to payments Pods labelled app=payments in the same namespace; likewise app=checkout."
+          },
+          "kubernetes-cluster-focus": {
+            "answer": "yes",
+            "evidence": "The title and blue route follow payments Service to payments Pods to ledger Pods via SQL, with the control plane and node groups shown for context."
+          },
+          "kubernetes-cluster-key": {
+            "answer": "n/a",
+            "evidence": "No key is drawn and none is needed: arrows are labelled 'selects', 'Redis' and 'SQL', and frames carry their names; the blue route is the payments path in the title."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Cards pair a kicker (SERVICE, DEPLOYMENT, STATEFULSET) with a bold name, and arrows are labelled 'selects', 'Redis' and 'SQL' beside their lines."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's 'payments Pods', 'ledger' and 'memory-optimised nodes' match the card 'payments Pods', 'ledger Pods' and the column 'Memory-optimised node group'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars appear; the slide is a cluster frame with a control-plane row and namespace rows of cards."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "EKS is spelled out in 'Amazon Elastic Kubernetes Service (EKS) cluster shop-prod'; etcd, Redis and SQL are standard names."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black text on pale grey cards and on the light-blue node group bands; the grey 'Control plane' heading is on white at adequate contrast."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every card has a bold name: API server, Scheduler, Controllers, etcd store, checkout, checkout Pods, cart Pods, payments, payments Pods, ledger Pods."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Card text is near-black on light grey (#f2f4f8-like) and on white, far above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:608ab9074478b2bd3355b1e4c885defe23f376008e5426db8700aaabcf28a956",
+      "checklist": "sha256:8f6e5b09208edd7a915e37479781db964a8fed834c9925d948ddfb308fe6c2ba",
+      "images": {
+        "house": "sha256:143e5da570295f89135ac507bc0e4a3ec43823f78f3e5a1355bea62a5c342090"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "kubernetes-cluster-control-plane": {
+            "answer": "yes",
+            "evidence": "A shaded band across the top reads 'Control plane: API server, Scheduler, Controllers, etcd store', separate from the shop and payments namespace panels and the node-group columns beneath."
+          },
+          "kubernetes-cluster-namespace": {
+            "answer": "yes",
+            "evidence": "'shop namespace' groups checkout Service, checkout Pods and cart Pods; 'payments namespace' groups payments Service, payments Pods and ledger Pods, while the column headings carry the node-group placement."
+          },
+          "kubernetes-cluster-placement": {
+            "answer": "yes",
+            "evidence": "Column headings place checkout Pods and payments Pods under 'General-purpose node group' and cart Pods and ledger Pods under 'Memory-optimised node group', with the Services in the first column."
+          },
+          "kubernetes-cluster-replica-scope": {
+            "answer": "yes",
+            "evidence": "Each workload states 'Desired: 3' or 'Desired: 2' (checkout 3, cart 3, payments 2, ledger 3), identifying desired Pods as the count."
+          },
+          "kubernetes-cluster-selects": {
+            "answer": "yes",
+            "evidence": "Services show 'selector app=checkout' and 'selector app=payments' with 'selects' arrows to Pods labelled app=checkout and app=payments in the same namespace."
+          },
+          "kubernetes-cluster-focus": {
+            "answer": "yes",
+            "evidence": "The title and the heavy blue payments row follow payments Service → payments Pods → ledger Pods on the memory-optimised group, with the control-plane band shown above."
+          },
+          "kubernetes-cluster-key": {
+            "answer": "n/a",
+            "evidence": "No unlabelled mark: arrows are labelled 'selects', 'Redis' and 'SQL', the blue row is the payments path in the title with a blue namespace heading, and icons sit inside cards that name the object."
           }
         }
       }

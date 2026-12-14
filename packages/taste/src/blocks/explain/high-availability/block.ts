@@ -1,7 +1,6 @@
 import { BlockPropertyError, choice, counts, items, names, text, quote } from "../../../tree/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { posterFills } from "../../../families/zones/index.js"
 import { failoverPoster } from "./failover-poster.js"
 import { failoverSlide } from "./failover-slide.js"
 import type { ZonePart } from "../../../families/zones/index.js"
@@ -11,13 +10,6 @@ const limits = counts({ zones: 2, layers: 3, parts: 6, links: 8, path: 3 })
 const poster = counts({ zones: 3, layers: 4, across: 3, parts: 10, links: 14, path: 4 })
 const sizes = ["auto", "slide", "poster"] as const
 const flat = { t: 0, r: 0, b: 0, l: 0 }
-const spanning = (elements: readonly { readonly layer: string; readonly zone?: string }[]) => {
-  const groups = [
-    ...new Set(elements.filter(({ zone }) => (zone ?? "").trim() !== "").map(({ layer }) => layer.trim())),
-  ]
-  return groups.length < 2 ? groups.join("") : `${groups.slice(0, -1).join(", ")} and ${groups.at(-1)!}`
-}
-
 const regional = /\bregions?\b/i
 const cellular = /\bcells?\b/i
 
@@ -133,7 +125,6 @@ export const highAvailability = defineBlock({
   layout: "graph",
   fitWidth: true,
   formOf,
-  fill: (props, kit) => (formOf(props) === "poster" ? posterFills(kit) : []),
   minimum: (props) =>
     formOf(props) === "poster"
       ? { w: "{sizing.zonePoster.w}", h: "{sizing.zonePoster.h}" }
@@ -185,9 +176,8 @@ export const highAvailability = defineBlock({
         {
           name: "High availability poster",
           title,
+          region: region.trim(),
           note: `Normally ${zones.length === 2 ? "both" : "all"} zones serve traffic`,
-          region: `${region.trim()}: ${spanning(elements)} span the zones`,
-          group: elements.find((part) => zoneOf(part) !== "")!.layer.trim(),
           parts: elements.map((part) => (zoneOf(part) === "" ? part : { ...part, zone: drawn(zoneOf(part)) })),
           bands: zones.map(drawn),
           links,
@@ -195,11 +185,7 @@ export const highAvailability = defineBlock({
           limits: poster,
           job: "Serves checkout",
           split: "split it into two diagrams, one per group of tiers, and repeat the load balancer in both",
-          snug: true,
-          traced: {
-            route: "Surviving route",
-            faded: elements.filter((part) => zoneOf(part) === failed).map(({ name }) => name),
-          },
+          faded: elements.filter((part) => zoneOf(part) === failed).map(({ name }) => name),
         },
         refuse,
         kit,
