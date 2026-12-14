@@ -8,7 +8,10 @@ import { worded } from "./problem-words.js"
 
 const shownOpen = 2
 
-function openFigures(fold: doom.Doom, run: doom.Run) {
+function openFigures(
+  fold: doom.Doom,
+  run: { readonly slide?: doom.NodeId; readonly changedSlides?: readonly doom.NodeId[] },
+) {
   const slides = doom.slidesOf(fold).map(({ id }) => id)
   const changed = run.changedSlides ?? (run.slide === undefined ? slides : [run.slide])
   const found = worded(
