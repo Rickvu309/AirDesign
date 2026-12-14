@@ -12,6 +12,7 @@ export {
   drawCharacter,
   shots,
 } from "./character.js"
+export { castFaces, faceNames, type FaceName } from "./face.js"
 export { hairInks, hairStyles, headwearNames } from "./hair.js"
 export { handShapes } from "./hands.js"
 export { expressionNames, eyeStyles, faceArt, markNames } from "./head.js"

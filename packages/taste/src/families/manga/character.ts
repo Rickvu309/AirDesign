@@ -4,6 +4,7 @@ import type { Clothes } from "./garments.js"
 import { mangaFacts as f } from "./facts.js"
 import { frameOf, pointsOf } from "./frame.js"
 import { type HairInk, type HairStyle, type Headwear, drawHair } from "./hair.js"
+import { type FaceName } from "./face.js"
 import { type HandShape, drawHand, handGrip } from "./hands.js"
 import { type HeldName, bladeOf, gripAt, gripOf, handFor, heldStrokes, raiseOf } from "./held.js"
 import { type EyeStyle, type Expression, type Mark, drawHead } from "./head.js"
@@ -46,6 +47,7 @@ export type Look = {
   readonly eyes: EyeStyle
   readonly outfit: OutfitName
   readonly hairInk: HairInk
+  readonly face?: FaceName
   readonly headwear?: Headwear
 }
 type PoseSpec = {
@@ -331,7 +333,14 @@ export function figureOf(spec: CharacterSpec): Figure {
   const near = nearness(centre, view)
   const local = (strokes: readonly Stroke[]) => strokes.map((stroke) => moved(stroke, { scale: near, at }))
   const face = drawHead(
-    { eyes: look.eyes, expression: spec.expression, gaze: spec.gaze, marks: marked, aged: build.aged },
+    {
+      eyes: look.eyes,
+      expression: spec.expression,
+      gaze: spec.gaze,
+      marks: marked,
+      aged: build.aged,
+      face: look.face,
+    },
     headView,
   )
   const hair =

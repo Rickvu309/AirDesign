@@ -399,7 +399,9 @@ describe("a cast name", () => {
       "hair",
       "outfit",
       "hairInk",
+      "face",
     ])
-    expect(cast.alike({ build: "elderly" }, { build: "elderly", outfit: "home" })).toHaveLength(4)
+    expect(cast.alike({ build: "elderly" }, { build: "elderly", outfit: "home" })).toHaveLength(5)
+    expect(cast.alike({ face: "sharp" }, { face: "soft" })).toEqual([])
   })
 })

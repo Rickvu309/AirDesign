@@ -62,7 +62,7 @@ export function castProps(view: doom.Doom, block: string, raw: unknown) {
       cast.set(keyOf(given), { name: given, look })
       props[field] = look
       notes.push(
-        `${quote(given)} has no look yet, so it draws with ${unasked(look)}. Set look: { name: ${quote(given)}, build, hair, outfit, hairInk } in one panel and every panel with that name redraws.`,
+        `${quote(given)} has no look yet, so it draws with ${unasked(look)}. Set look: { name: ${quote(given)}, build, hair, face, outfit, hairInk } in one panel and every panel with that name redraws.`,
       )
       continue
     }
@@ -78,7 +78,7 @@ export function castProps(view: doom.Doom, block: string, raw: unknown) {
       const same = key === keyOf(name) ? [] : alike(look, other.look)
       if (same.length > 0)
         notes.push(
-          `${quote(name)} and ${quote(other.name)} draw alike: the same ${listed(same)}. Give one another hair, hairInk or outfit so readers tell them apart.`,
+          `${quote(name)} and ${quote(other.name)} draw alike: the same ${listed(same)}. Give one another hair, hairInk, outfit or face so readers tell them apart.`,
         )
     }
   }
