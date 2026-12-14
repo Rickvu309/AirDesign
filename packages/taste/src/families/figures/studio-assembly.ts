@@ -34,6 +34,7 @@ const grid = counts({
   places: 4,
   opaque: 0.1,
   probes: 16,
+  decade: 10,
 })
 const axes = [0, 1, 2] as const
 const names = "xyz"
@@ -51,7 +52,7 @@ const holds = (box: Box, point: readonly number[], slack: number) =>
   axes.every((axis) => point[axis]! >= box[axis]! - slack && point[axis]! <= box[axis + grid.upper]! + slack)
 const rounded = (value: number) => Number(value.toPrecision(2))
 const upward = (value: number) => {
-  const step = 10 ** (Math.floor(Math.log10(value)) - 1)
+  const step = grid.decade ** (Math.floor(Math.log10(value)) - 1)
   return Number((Math.ceil(value / step) * step).toPrecision(2))
 }
 const keyOf = (point: readonly number[]) => point.map((value) => value.toFixed(grid.places)).join()
