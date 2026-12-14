@@ -2,7 +2,7 @@
   "block": "kubernetes-cluster",
   "variant": "poster",
   "definition": "sha256:cd5734cb78f37f4bbf95b6a2c2919474a598d4ab90ddaf038b4e14fd9243c91b",
-  "checklist": "sha256:55d7f318ab6948c6221bee213ac7cece27cb407e241fd12192c45334af51a5aa",
+  "checklist": "sha256:73cc262fe3744e89dc219e031267842a4ed3b44fcffcf8363244c0bb7e439b0c",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
@@ -15,15 +15,15 @@
     "house": {
       "kubernetes-cluster-control-plane": {
         "answer": "yes",
-        "evidence": "A separate full-width grey band reads 'Control plane: API server, Scheduler, Controllers, etcd store', set apart above the General-purpose and Memory-optimised node group columns."
+        "evidence": "A separate full-width light-grey band reads 'Control plane: API server, Scheduler, Controllers, etcd store', sitting apart from the namespace bands and above the General-purpose and Memory-optimised node group columns."
       },
       "kubernetes-cluster-namespace": {
         "answer": "yes",
-        "evidence": "Two grey bands, 'shop namespace' and 'payments namespace', each hold one Service with its Deployment and StatefulSet Pods, while the node groups are column headings across the bands, so placement reads as a separate axis."
+        "evidence": "Two grey bands, 'shop namespace' and blue-labelled 'payments namespace', each hold a named Service (checkout, payments) and its Pods, while the node groups are column headings running across both bands, so placement is a separate axis from object scope."
       },
       "kubernetes-cluster-placement": {
         "answer": "yes",
-        "evidence": "checkout Pods and payments Pods sit under the 'General-purpose node group' column and cart Pods and ledger Pods under 'Memory-optimised node group'; no workload spans both pools."
+        "evidence": "Column headings place checkout Pods and payments Pods (Deployments) under 'General-purpose node group' and cart Pods and ledger Pods (StatefulSets) under 'Memory-optimised node group'; no replica group spans both columns."
       },
       "kubernetes-cluster-replica-scope": {
         "answer": "yes",
@@ -31,15 +31,15 @@
       },
       "kubernetes-cluster-selects": {
         "answer": "yes",
-        "evidence": "Within each namespace a 'selects' arrow runs from the Service to its Pods with matching labels: 'selector app=payments' to payments Pods tagged 'app=payments', and 'selector app=checkout' to checkout Pods tagged 'app=checkout'."
+        "evidence": "Within each namespace a 'selects' arrow runs from the Service ('selector app=payments', 'selector app=checkout') to the Pods tile labelled with the matching 'app=payments' / 'app=checkout'."
       },
       "kubernetes-cluster-focus": {
         "answer": "yes",
-        "evidence": "The heavy blue route follows one path, payments Service selects payments Pods, then SQL to ledger Pods on the memory-optimised column, with the control-plane band above; the shop path stays in muted grey as context."
+        "evidence": "The blue route payments Service -> payments Pods (general-purpose) -> SQL -> ledger Pods (memory-optimised) is the followed path named in the title; the shop row is greyed context, with the control-plane band and node-group columns supplying placement."
       },
       "kubernetes-cluster-key": {
         "answer": "yes",
-        "evidence": "There is no key, and the thick blue versus thin grey arrows and the dark versus light outlined hexagon tiles are not labelled in place. Still, every arrow has a text label (selects, Redis, selects, SQL). The thick blue route runs payments -> payments Pods -> ledger Pods across dark-filled tiles, all inside the band headed in blue 'payments namespace', and ledger Pods sit under 'Memory-optimised node group'. That reads directly as the title 'Payments reads a ledger that runs only on memory-optimised nodes'."
+        "evidence": "No key, but every arrow is labelled in place ('selects', 'Redis', 'SQL') and bands are titled; the heavier blue arrows with dark-filled tiles trace payments to ledger, which the title 'Payments reads a ledger that runs only on memory-optimised nodes' names."
       }
     }
   },
@@ -436,6 +436,62 @@
           "kubernetes-cluster-key": {
             "answer": "yes",
             "evidence": "No key, but every line carries an in-place label (selects, Redis, SQL); the unlabelled heavy blue line and dark navy tiles mark the payments to ledger path, which matches the title 'Payments reads a ledger'."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:cd5734cb78f37f4bbf95b6a2c2919474a598d4ab90ddaf038b4e14fd9243c91b",
+      "checklist": "sha256:55d7f318ab6948c6221bee213ac7cece27cb407e241fd12192c45334af51a5aa",
+      "images": {
+        "house": "sha256:3906166fe2a8826867b9d7153271edb89db0c039f43005167d98eaf921ec40b1"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "kubernetes-cluster-control-plane": {
+            "answer": "yes",
+            "evidence": "A separate full-width grey band reads 'Control plane: API server, Scheduler, Controllers, etcd store', set apart above the General-purpose and Memory-optimised node group columns."
+          },
+          "kubernetes-cluster-namespace": {
+            "answer": "yes",
+            "evidence": "Two grey bands, 'shop namespace' and 'payments namespace', each hold one Service with its Deployment and StatefulSet Pods, while the node groups are column headings across the bands, so placement reads as a separate axis."
+          },
+          "kubernetes-cluster-placement": {
+            "answer": "yes",
+            "evidence": "checkout Pods and payments Pods sit under the 'General-purpose node group' column and cart Pods and ledger Pods under 'Memory-optimised node group'; no workload spans both pools."
+          },
+          "kubernetes-cluster-replica-scope": {
+            "answer": "yes",
+            "evidence": "Every workload states what is counted: checkout Pods 'Desired: 3', cart Pods 'Desired: 3', payments Pods 'Desired: 2', ledger Pods 'Desired: 3'."
+          },
+          "kubernetes-cluster-selects": {
+            "answer": "yes",
+            "evidence": "Within each namespace a 'selects' arrow runs from the Service to its Pods with matching labels: 'selector app=payments' to payments Pods tagged 'app=payments', and 'selector app=checkout' to checkout Pods tagged 'app=checkout'."
+          },
+          "kubernetes-cluster-focus": {
+            "answer": "yes",
+            "evidence": "The heavy blue route follows one path, payments Service selects payments Pods, then SQL to ledger Pods on the memory-optimised column, with the control-plane band above; the shop path stays in muted grey as context."
+          },
+          "kubernetes-cluster-key": {
+            "answer": "yes",
+            "evidence": "There is no key, and the thick blue versus thin grey arrows and the dark versus light outlined hexagon tiles are not labelled in place. Still, every arrow has a text label (selects, Redis, selects, SQL). The thick blue route runs payments -> payments Pods -> ledger Pods across dark-filled tiles, all inside the band headed in blue 'payments namespace', and ledger Pods sit under 'Memory-optimised node group'. That reads directly as the title 'Payments reads a ledger that runs only on memory-optimised nodes'."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:cd5734cb78f37f4bbf95b6a2c2919474a598d4ab90ddaf038b4e14fd9243c91b",
+      "checklist": "sha256:73cc262fe3744e89dc219e031267842a4ed3b44fcffcf8363244c0bb7e439b0c",
+      "images": {
+        "house": "sha256:3906166fe2a8826867b9d7153271edb89db0c039f43005167d98eaf921ec40b1"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "kubernetes-cluster-key": {
+            "answer": "yes",
+            "evidence": "No key. The thin grey shop-namespace arrows are labelled 'selects' and 'Redis', and the panels are captioned 'Control plane', 'shop namespace' and a blue 'payments namespace'. The heavy blue route payments -> payments Pods -> ledger Pods, labelled 'selects' and 'SQL', has a dark navy tile at each of its three stops, while the shop row uses outlined light tiles. The title 'Payments reads a ledger...' names this route."
           }
         }
       }
