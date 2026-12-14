@@ -29,6 +29,7 @@ door:
     things.ts: [thingNames]
     near.ts: [characterNear]
     cast.ts: [characterCast]
+    face.ts: [faceNames]
     outfits.ts: [outfitNames]
     skeleton.ts: [poseJoints]
     touch.ts: [touches]

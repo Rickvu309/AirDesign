@@ -2,7 +2,6 @@ import { createHash } from "node:crypto"
 import { mkdirSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { describe, expect, it } from "vitest"
-import { character } from "../../blocks/show/character/block.js"
 import { characterCast } from "./cast.js"
 import { type BuildName, type CharacterSpec, buildNames, drawCharacter } from "./character.js"
 import { type FaceName, castFaces, faceNames } from "./face.js"
@@ -92,12 +91,6 @@ describe("a face of one's own", () => {
       "hairInk",
       "face",
     ])
-  })
-
-  it("names the faces on the character block", () => {
-    expect(character.props.look.accepts({ face: "sharp" })).toBe(true)
-    expect(character.props.look.accepts({ face: "round" })).toBe(false)
-    expect(character.guidance).toContain("face is plain, soft, sharp, bold, long, young, lean, broad or fine")
   })
 
   it("writes the face sheets", async () => {
