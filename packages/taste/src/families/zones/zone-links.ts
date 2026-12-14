@@ -2,6 +2,7 @@ import type { Geometry } from "@airdesign/doom"
 import type { Item } from "../../tree/index.js"
 import { type Child, drawBlock, type PartNode } from "../../tree/index.js"
 import { fixedFacts } from "../../tree/index.js"
+import type { Leg } from "./zone-walk.js"
 import type { Kit } from "../../parts/index.js"
 import type { CardText } from "../labels/index.js"
 import { linkLabel, clearOfBands, bandShortfall, turnNear } from "./zone-link-room.js"
@@ -105,13 +106,6 @@ function gutterLanes(
     rows += 1
     return [lane(first!), { axis: "y", at: step * rows }, lane(last)]
   })
-}
-
-export type Leg = {
-  readonly x: number
-  readonly end: number
-  readonly from: number
-  readonly to: number
 }
 
 export function zoneArrows(

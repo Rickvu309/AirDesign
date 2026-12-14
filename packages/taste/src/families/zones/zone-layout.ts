@@ -23,10 +23,11 @@ import { layerClash } from "./layer-clash.js"
 import { type Dash, dashedLines } from "./zone-dashes.js"
 import { posterLayout, type PosterOptions } from "./zone-poster.js"
 import { checkPath } from "./zone-path.js"
-import { type Channel, connect, type Leg, linkRoom, zoneArrows, type ZoneLink } from "./zone-links.js"
+import { type Channel, connect, linkRoom, zoneArrows, type ZoneLink } from "./zone-links.js"
 import { checkLinks } from "./zone-check-links.js"
 import { routeIn } from "./zone-route.js"
-import { stepOnLine } from "../labels/index.js"
+import { inLines, stepLines, type WalkStep, walkMarks } from "./zone-walk.js"
+export type { WalkStep } from "./zone-walk.js"
 export { checkLinks } from "./zone-check-links.js"
 
 export type { ZoneLink } from "./zone-links.js"
@@ -38,13 +39,6 @@ export type ZonePart = Item<
 export type Zone = Item<"name" | "icon", "within" | "does" | "kind">
 
 export type Refuse = (field: string, note: string) => never
-export type WalkStep = {
-  readonly from: string
-  readonly to: string
-  readonly number: number
-  readonly action: string
-  readonly protocol: string
-}
 export type LayerLimits = { readonly most: number; readonly across: number }
 export type KeyFor = (name: string) => string
 
@@ -547,52 +541,4 @@ export function zoneLayout(
             : [child, ...frames, ...lines, ...upright],
         }
   return { child: drawing, lanes }
-}
-
-const stepLines = "{sizing.zoneService.stepLines}"
-
-function inLines(words: string, most: number): string {
-  const each = words.trim().split(/\s+/u)
-  if (most < 2 || each.length < 2) return words.trim()
-  const half = words.trim().length / 2
-  let split = 1
-  for (let at = 1; at < each.length; at += 1)
-    if (Math.abs(each.slice(0, at).join(" ").length - half) < Math.abs(each.slice(0, split).join(" ").length - half))
-      split = at
-  return `${each.slice(0, split).join(" ")}\n${each.slice(split).join(" ")}`
-}
-
-function walkMarks(
-  steps: readonly WalkStep[],
-  legs: ReadonlyMap<string, Leg>,
-  top: number,
-  keyFor: KeyFor,
-  kit: Kit,
-): { readonly links: ReadonlySet<string>; readonly marks: readonly Child[] } {
-  const links = new Set<string>()
-  const counted = new Map<string, number>()
-  const pitch = kit.number("{part.marker-number.step}") + 2 * kit.number("{part.marker-number.step.ring}")
-  const marks = steps.flatMap(({ from, to, number, action, protocol }) => {
-    const name = `${keyFor(from)} to ${keyFor(to)}`
-    const leg = legs.get(name)
-    if (leg === undefined) return []
-    links.add(name)
-    const nth = counted.get(name) ?? 0
-    counted.set(name, nth + 1)
-    const upright = Math.abs(leg.to - leg.from) >= pitch + 2 * kit.number("{space.100}")
-    const toward = Math.sign(leg.end - leg.x) || 1
-    const shift = nth * pitch
-    return stepOnLine(kit, {
-      name: `Step ${String(number)}`,
-      number,
-      at: upright
-        ? { x: leg.x, y: top + (leg.from + leg.to) / 2 + shift * Math.sign(leg.to - leg.from) }
-        : { x: (leg.from === leg.to ? leg.x : (leg.x + leg.end) / 2) + shift * toward, y: top + leg.to },
-      leg: upright ? "upright" : "level",
-      open: toward > 0 ? "right" : "left",
-      action,
-      protocol,
-    })
-  })
-  return { links, marks }
 }
