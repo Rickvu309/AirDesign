@@ -1,3 +1,4 @@
+import { pathSegments } from "@airdesign/doom"
 import { mangaFacts as f } from "./facts.js"
 import held from "./held.json" with { type: "json" }
 import hands from "./hands.json" with { type: "json" }
@@ -8,7 +9,19 @@ import { type Flat, type Vec3, type View, apply, flat, nearness, plus, scaled } 
 export type HeldName = keyof typeof held.props
 export const heldNames = Object.keys(held.props) as readonly HeldName[]
 
-type Hold = { readonly wrist: Placed; readonly hand: number; readonly view: View }
+type Prop = {
+  readonly heads: number
+  readonly span: number
+  readonly follow: boolean
+  readonly bind?: number
+  readonly clear?: readonly string[]
+  readonly raise?: readonly (readonly number[])[]
+  readonly strokes: readonly (readonly (string | number)[])[]
+}
+const props = held.props as Readonly<Record<HeldName, Prop>>
+
+type Face = { readonly at: Flat; readonly near: number }
+type Hold = { readonly wrist: Placed; readonly hand: number; readonly view: View; readonly face?: Face }
 
 const titleOf = (kind: string) => {
   const words = kind.replaceAll("-", " ")
@@ -30,18 +43,83 @@ export function gripOf(side: Side, hold: Hold): { at: Flat; toward: Flat; near: 
   return { at: [gx, gy], toward: [tx - gx, ty - gy], near }
 }
 
+export function bladeOf(kind: HeldName, side: Side, hold: Hold) {
+  const { heads, span, bind } = props[kind]
+  if (bind === undefined) return undefined
+  return { at: gripAt(side, hold), toward: apply(hold.wrist.turn, [0, 0, 1]), reach: (bind / span) * heads }
+}
+
+export function raiseOf(kind: HeldName): readonly [Vec3, Vec3] | undefined {
+  const [shoulder, elbow] = props[kind].raise ?? []
+  if (shoulder === undefined || elbow === undefined) return undefined
+  const vec = ([a = 0, b = 0, c = 0]: readonly number[]): Vec3 => [a, b, c]
+  return [vec(shoulder), vec(elbow)]
+}
+
+function crosses([px, py]: Flat, [qx, qy]: Flat, [x0, y0, x1, y1]: readonly number[]) {
+  let [low, high] = [0, 1]
+  const [dx, dy] = [qx - px, qy - py]
+  for (const [p, q] of [
+    [-dx, px - x0!],
+    [dx, x1! - px],
+    [-dy, py - y0!],
+    [dy, y1! - py],
+  ] as const) {
+    if (p === 0 && q < 0) return false
+    if (p === 0) continue
+    const t = q / p
+    if (p < 0) low = Math.max(low, t)
+    else high = Math.min(high, t)
+    if (low > high) return false
+  }
+  return true
+}
+
+function pointsOf(d: string): readonly Flat[] {
+  return pathSegments(d).flatMap((s) => (s.kind === "close" ? [] : [[s.to.x, s.to.y] as Flat]))
+}
+
+function upright(prop: Prop, place: (up: Flat) => (x: number, y: number) => Flat, at: Flat, face?: Face): Flat {
+  const clear = prop.clear ?? []
+  if (clear.length === 0 || face === undefined) return [0, -1]
+  const [w = 0, h = 0] = held.face.map((each) => each * face.near)
+  const box = [face.at[0] - w, face.at[1] - h, face.at[0] + w, face.at[1] + h]
+  const lines = prop.strokes.filter(([name]) => clear.includes(String(name))).map(([, d]) => pointsOf(String(d)))
+  const [step = 1, most = 0] = held.lean
+  const away = at[0] >= face.at[0] ? 1 : -1
+  const tilts = Array.from({ length: Math.floor(most / step) + 1 }, (_, i) => i * step).flatMap((angle) =>
+    angle === 0 ? [0] : [angle * away, -angle * away],
+  )
+  const ups = tilts.map((angle): Flat => {
+    const rad = (angle * Math.PI) / f.halfTurn
+    return [Math.sin(rad), -Math.cos(rad)]
+  })
+  return (
+    ups.find((up) => {
+      const to = place(up)
+      return lines.every((points) =>
+        points.every((p, i) => !crosses(to(...p), to(...points[(i + 1) % points.length]!), box)),
+      )
+    }) ?? ups[0]!
+  )
+}
+
 export function heldStrokes(kind: HeldName, side: Side, hold: Hold): readonly Stroke[] {
-  const { heads, span, follow, strokes } = held.props[kind]
+  const prop = props[kind]
+  const { heads, span, follow, strokes } = prop
   const { at, toward, near } = gripOf(side, hold)
   const scale = (heads / span) * near
   const reach = Math.hypot(...toward)
   const squash = follow ? Math.max(f.thinnest, Math.min(1, reach)) : 1
-  const [ux, uy] = follow && reach > 0 ? [toward[0] / reach, toward[1] / reach] : [0, -1]
-  const [cos, sin] = [-uy, ux]
-  const place = (x: number, y: number): Flat => {
-    const [px, py] = [x * scale, y * scale * squash]
-    return [at[0] + px * cos - py * sin, at[1] + px * sin + py * cos]
-  }
+  const placer =
+    ([ux, uy]: Flat) =>
+    (x: number, y: number): Flat => {
+      const [cos, sin] = [-uy, ux]
+      const [px, py] = [x * scale, y * scale * squash]
+      return [at[0] + px * cos - py * sin, at[1] + px * sin + py * cos]
+    }
+  const up: Flat = follow && reach > 0 ? [toward[0] / reach, toward[1] / reach] : upright(prop, placer, at, hold.face)
+  const place = placer(up)
   const name = titleOf(kind)
   return strokes.map(([, path = "", fill = "", ink = "", line = 0]): Stroke => ({
     name,

@@ -6,6 +6,8 @@ import type { Act, ThingName } from "./things.js"
 
 export type Partner = {
   readonly turn: number
+  readonly pose?: string
+  readonly cross?: boolean
   readonly from: string
   readonly to: string
   readonly shift: readonly number[]
@@ -19,7 +21,7 @@ export type Pose = {
   readonly joints: Angles
   readonly hands: Readonly<Record<Side, HandShape>>
   readonly act?: Act
-  readonly with?: readonly ThingName[]
+  readonly with?: readonly (ThingName | "none")[]
   readonly fits?: Readonly<Record<string, { readonly joints: Angles }>>
   readonly holding?: Readonly<Partial<Record<Side, HeldName>>>
   readonly marks?: readonly string[]
@@ -56,5 +58,12 @@ export function poseRefusal(joints: Angles): string | undefined {
 export function thingOf(pose: PoseName, asked: ThingName | "none" | undefined): ThingName | undefined {
   const own = poses[pose].with ?? []
   if (asked === "none") return undefined
-  return asked !== undefined && own.includes(asked) ? asked : own[0]
+  const thing = asked !== undefined && own.includes(asked) ? asked : own[0]
+  return thing === "none" ? undefined : thing
+}
+
+const blades = data.blades as Readonly<Partial<Record<ThingName, HeldName>>>
+
+export function bladeFor(pose: PoseName, thing: ThingName | undefined): HeldName | undefined {
+  return poses[pose].act === "duel" && thing !== undefined ? blades[thing] : undefined
 }

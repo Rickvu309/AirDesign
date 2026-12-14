@@ -1,9 +1,12 @@
 {
+  "face": [0.44, 0.57],
+  "lean": [3, 60],
   "props": {
     "katana": {
       "heads": 3.9,
       "span": 330,
       "follow": true,
+      "bind": 160,
       "strokes": [
         [
           "Blade",
@@ -249,6 +252,7 @@
       "heads": 3.7,
       "span": 320,
       "follow": true,
+      "bind": 150,
       "strokes": [
         [
           "Blade",
@@ -378,6 +382,11 @@
       "heads": 4.6,
       "span": 260,
       "follow": false,
+      "clear": ["Shaft"],
+      "raise": [
+        [35, 0, 20],
+        [85, 0, 0]
+      ],
       "strokes": [
         [
           "Underside",

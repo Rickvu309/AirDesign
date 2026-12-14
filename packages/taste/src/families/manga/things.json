@@ -8,9 +8,9 @@
     "disc": 0.6,
     "ring": 24,
     "fallRoll": 62,
-    "fallTurn": -28,
-    "fallDrop": 2.3,
-    "fallBack": [0.2, -0.4],
+    "fallTurn": -75,
+    "fallDrop": 3,
+    "fallBack": [1.4, -0.4],
     "bagFront": 0.3,
     "partnerLook": {
       "hair": "short",
