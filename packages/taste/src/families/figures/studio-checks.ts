@@ -1,5 +1,5 @@
 import { counts, quote } from "../../tree/index.js"
-import { viewOf } from "./camera.js"
+import { studioFrame } from "./studio-frame.js"
 import type { FigureProblem } from "./checks.js"
 import { figureCaps } from "./facts.js"
 import { type Studio, stride } from "./studio-scene.js"
@@ -59,17 +59,15 @@ const named = (names: readonly string[]) =>
       (names.length > grid.named ? ` and ${String(names.length - grid.named)} more` : "")
 
 function worldOf(scene: Studio) {
-  const { sinA, cosA, sinE, cosE } = viewOf(scene.camera)
+  const { world } = studioFrame(scene.camera)
   const { faces } = scene
   const out = new Float64Array((faces.length / stride) * nine)
   for (let t = 0, o = 0; t < faces.length; t += stride)
     for (const c of corners) {
-      const vx = faces[t + c]!,
-        vy = faces[t + c + 1]!,
-        vz = faces[t + c + 2]!
-      out[o++] = sinA * vx + cosA * sinE * vy + cosA * cosE * vz
-      out[o++] = -cosA * vx + sinA * sinE * vy + sinA * cosE * vz
-      out[o++] = -cosE * vy + sinE * vz
+      const [x, y, z] = world([faces[t + c]!, faces[t + c + 1]!, faces[t + c + 2]!])
+      out[o++] = x
+      out[o++] = y
+      out[o++] = z
     }
   return out
 }

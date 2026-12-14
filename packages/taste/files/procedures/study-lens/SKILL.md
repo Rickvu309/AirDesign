@@ -35,7 +35,7 @@ marks.forEach(([name,x],i)=>{
   add("Tick "+i,"axis",{kind:"tube",points:[[x,0,axis],[x,0,axis-26.5]],radius:0.2,segments:8,smooth:false});
 });
 add("Scale","scale",{kind:"box",size:[u+v+30,1,7],bevel:0.3},[(v-u)/2,0,axis-30],
-  {print:marks.map(([text,x])=>({text,size:3.6,at:[x-(v-u)/2,0.5,0],facing:"+y",color:"#1d2733"}))});
+  {print:marks.map(([text,x])=>({text,size:3.6,at:[x-(v-u)/2,-0.5,0],facing:"-y",color:"#1d2733"}))});
 add("Object","object",{kind:"arrow",radius:1.8,head:6,points:[[-u,0,axis],[-u,0,axis+h]]});
 add("Image","image",{kind:"arrow",radius:1.8,head:5,points:[[v,0,axis],[v,0,axis+hi]]});
 const tip = [-u,0,axis+h], img = [v,0,axis+hi];
@@ -55,5 +55,5 @@ const pins = [
   {on:"Image",label:"Real image: inverted and smaller"}
 ];
 insert({kind:"block",block:"figure",parent:slide,parts,pins,
-  camera:{azimuth:90,elevation:10},studio:{materials,exposure:1.1,ground:0.3}});
+  camera:{azimuth:-90,elevation:10},studio:{materials,exposure:1.1,ground:0.3}});
 ```

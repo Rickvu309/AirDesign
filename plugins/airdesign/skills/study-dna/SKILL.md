@@ -62,5 +62,5 @@ const pins = [
   {on:"Strand 2 direction",label:"Its partner runs the other way"}
 ];
 insert({kind:"block",block:"figure",parent:slide,parts,pins,
-  camera:{azimuth:90,elevation:12},studio:{materials,exposure:1.06,ground:0}});
+  camera:{azimuth:-90,elevation:12},studio:{materials,exposure:1.06,ground:0}});
 ```

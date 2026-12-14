@@ -39,9 +39,9 @@ for (const [name,x,y] of [["Left stick",-6.4,-3.4],["Right stick",6.4,-3.4]]) {
   add(name + " shaft","Metal",{kind:"cylinder",radius:0.7,height:1.4,segments:24},[x,y,4.3]);
   add(name,"Stick",{kind:"lathe",segments:48,profile:[[0,0],[0,2],[0.5,2.1],[1,1.9],[1,1.4],[0.8,0]]},[x,y,5]);
 };
-add("Pad","Dark",{kind:"box",size:[3.8,1.25,0.8],bevel:0.25},[10.6,1.6,3.6]);
-add("Pad cross","Dark",{kind:"box",size:[1.25,3.8,0.8],bevel:0.25},[10.6,1.6,3.6]);
-add("Buttons","Accent",{kind:"cylinder",radius:0.85,height:0.9,bevel:0.3,segments:32},[-10.6,3.6,3.6],{repeat:{count:4,turn:90,center:[-10.6,1.6,0]}});
+add("Pad","Dark",{kind:"box",size:[3.8,1.25,0.8],bevel:0.25},[-10.6,1.6,3.6]);
+add("Pad cross","Dark",{kind:"box",size:[1.25,3.8,0.8],bevel:0.25},[-10.6,1.6,3.6]);
+add("Buttons","Accent",{kind:"cylinder",radius:0.85,height:0.9,bevel:0.3,segments:32},[10.6,3.6,3.6],{repeat:{count:4,turn:90,center:[10.6,1.6,0]}});
 add("Home button","Glow",{kind:"cylinder",radius:1,height:0.4,segments:32},[0,-1.9,3.65]);
 add("Home ring","Metal",{kind:"torus",radius:1.15,tube:0.18,segments:32},[0,-1.9,3.8]);
 add("Menu keys","Dark",{kind:"box",size:[1.4,0.6,0.4],bevel:0.2},[-6.6,4.6,3.65],{repeat:{count:2,step:[13.2,0,0]}});

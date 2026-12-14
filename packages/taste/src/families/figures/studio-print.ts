@@ -346,7 +346,7 @@ export function printOf(
     const n = unitOf(print.facing)
     const k = print.wrap === undefined ? undefined : unitOf(print.wrap)
     const up = k ?? (print.facing.endsWith("z") ? ([0, 1, 0] as const) : ([0, 0, 1] as const))
-    const right = crossOf(n, up)
+    const right = crossOf(up, n)
     const { placed, width } = lineOf(print)
     const low = Math.min(0, ...placed.map((glyph) => glyph.low)),
       high = Math.max(0, ...placed.map((glyph) => glyph.high))

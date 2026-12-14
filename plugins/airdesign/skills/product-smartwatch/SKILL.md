@@ -35,9 +35,9 @@ add("Band","Band",{kind:"extrude",height:8,bevel:0.4,outline:[...ring(R + 1.1,25
 add("Lugs","Case",{kind:"box",size:[8.6,4,1.4],bevel:0.5},[0,-8.6,0.7],{repeat:{count:2,step:[0,17.2,0]}});
 add("Case","Case",{kind:"lathe",segments:96,profile:[[0,0],[0,9],[0.8,9.9],[2.8,10],[3.4,9.6],[3.6,8.8],[3.6,0]]},[0,0,0]);
 add("Display","Screen",{kind:"cylinder",radius:8.8,height:0.3,segments:96},[0,0,3.75],{print:[
-  {text:"10:08",size:2.2,at:[-0.35,0.19,0.16],facing:"+z",turn:-62,color:"#f4f5f7",bold:true},
-  {text:"TUE 14",size:0.7,at:[-2.65,1.41,0.16],facing:"+z",turn:-62,color:"#b9bec7"},
-  {text:"8,214 STEPS",size:0.6,at:[2.12,-1.13,0.16],facing:"+z",turn:-62,color:"#9cf03c"}]});
+  {text:"10:08",size:2.2,at:[-0.35,0.19,0.16],facing:"+z",turn:62,color:"#f4f5f7",bold:true},
+  {text:"TUE 14",size:0.7,at:[-2.65,1.41,0.16],facing:"+z",turn:62,color:"#b9bec7"},
+  {text:"8,214 STEPS",size:0.6,at:[2.12,-1.13,0.16],facing:"+z",turn:62,color:"#9cf03c"}]});
 for (const [name,radius,sweep] of [["Move ring",7.7,270],["Exercise ring",7.05,210],["Stand ring",6.4,150]])
   add(name,name.split(" ")[0],{kind:"torus",radius,tube:0.24,sweep,segments:72},[0,0,3.95],{rotate:[0,0,90 - sweep]});
 add("Crown","Knurl",{kind:"cylinder",radius:1.1,height:1.6,bevel:0.3,segments:40},[10.6,0,2],{rotate:[0,90,0]});

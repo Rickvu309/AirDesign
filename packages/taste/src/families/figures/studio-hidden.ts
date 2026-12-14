@@ -1,5 +1,6 @@
 import { counts } from "../../tree/index.js"
-import { type Camera, type Point, depthOf, project, toward, viewOf } from "./camera.js"
+import { type Camera, type Point, toward, viewOf } from "./camera.js"
+import { studioFrame } from "./studio-frame.js"
 import { partAt } from "./studio-anchors.js"
 import { type Pass, camera as front, sweep } from "./studio-depth.js"
 import type { Bounds } from "./studio-floor.js"
@@ -103,19 +104,6 @@ function seenIn({ faces, own, clear, cut }: Trial, part: number, given?: Pass): 
 const share = ({ shown, alone }: Seen) => (alone ? shown / alone : 1)
 const rounded = (value: number, places: number) => Math.round(value * places) / places || 0
 
-function rotation(camera: Camera) {
-  const view = viewOf(camera)
-  const { sinA, cosA, sinE, cosE } = view
-  return {
-    screen: (w: Point): Point => [...project(w, view), depthOf(w, view)],
-    world: ([x, y, z]: Point): Point => [
-      sinA * x + cosA * sinE * y + cosA * cosE * z,
-      -cosA * x + sinA * sinE * y + sinA * cosE * z,
-      -cosE * y + sinE * z,
-    ],
-  }
-}
-
 function centreOf(own: Faces): Point {
   const low = [Infinity, Infinity, Infinity],
     high = [-Infinity, -Infinity, -Infinity]
@@ -132,7 +120,7 @@ function centreOf(own: Faces): Point {
 type Judge = (seen: Seen) => number | undefined
 
 function sectionFix(scene: Studio, trial: Trial, part: number, whole: readonly number[], judge: Judge) {
-  const { screen, world } = rotation(scene.camera)
+  const { screen, world } = studioFrame(scene.camera)
   const at = world(centreOf(trial.own)).map((value) => rounded(value, 1)) as unknown as Point
   const facing = toward(viewOf(scene.camera))
   const along = (axis: Point) => axis[0] * facing[0] + axis[1] * facing[1] + axis[2] * facing[2]
@@ -165,8 +153,8 @@ function glassFix(trial: Trial, scene: Studio, part: number, by: readonly number
 }
 
 function turned(scene: Studio, faces: Faces, camera: Camera) {
-  const { world } = rotation(scene.camera)
-  const { screen } = rotation(camera)
+  const { world } = studioFrame(scene.camera)
+  const { screen } = studioFrame(camera)
   const out = Float64Array.from(faces)
   for (let a = 0; a < out.length; a += stride)
     for (let c = 0; c < look.corners; c++) {
@@ -183,10 +171,10 @@ function cameraFix(scene: Studio, trial: Trial, part: number, judge: Judge) {
     ...turns.map((turn) => ({ azimuth: wrap(azimuth + turn), elevation })),
     { azimuth, elevation: elevation < look.middle ? look.high : look.low },
   ]
-  const { world } = rotation(scene.camera)
+  const { world } = studioFrame(scene.camera)
   let best: (Camera & { shown: number }) | undefined
   for (const camera of views) {
-    const { screen } = rotation(camera)
+    const { screen } = studioFrame(camera)
     const cut = trial.cut && { ...trial.cut, normal: screen(world(trial.cut.normal)) }
     const faces = turned(scene, trial.faces, camera),
       own = turned(scene, trial.own, camera)
