@@ -16,6 +16,7 @@ type Prop = {
   readonly hand?: HandShape
   readonly bind?: number
   readonly clear?: readonly string[]
+  readonly hide?: readonly string[]
   readonly raise?: readonly (readonly number[])[]
   readonly strokes: readonly (readonly (string | number)[])[]
 }
@@ -89,11 +90,18 @@ function pointsOf(d: string): readonly Flat[] {
   return pathSegments(d).flatMap((s) => (s.kind === "close" ? [] : [[s.to.x, s.to.y] as Flat]))
 }
 
+function boxOf(face: Face): readonly number[] {
+  const [w = 0, h = 0] = held.face.map((each) => each * face.near)
+  return [face.at[0] - w, face.at[1] - h, face.at[0] + w, face.at[1] + h]
+}
+
+const meets = (points: readonly Flat[], place: (x: number, y: number) => Flat, box: readonly number[]) =>
+  points.some((p, i) => crosses(place(...p), place(...points[(i + 1) % points.length]!), box))
+
 function upright(prop: Prop, place: (up: Flat) => (x: number, y: number) => Flat, at: Flat, face?: Face): Flat {
   const clear = prop.clear ?? []
   if (clear.length === 0 || face === undefined) return [0, -1]
-  const [w = 0, h = 0] = held.face.map((each) => each * face.near)
-  const box = [face.at[0] - w, face.at[1] - h, face.at[0] + w, face.at[1] + h]
+  const box = boxOf(face)
   const lines = prop.strokes.filter(([name]) => clear.includes(String(name))).map(([, d]) => pointsOf(String(d)))
   const [step = 1, most = 0] = held.lean
   const away = at[0] >= face.at[0] ? 1 : -1
@@ -107,9 +115,7 @@ function upright(prop: Prop, place: (up: Flat) => (x: number, y: number) => Flat
   return (
     ups.find((up) => {
       const to = place(up)
-      return lines.every((points) =>
-        points.every((p, i) => !crosses(to(...p), to(...points[(i + 1) % points.length]!), box)),
-      )
+      return lines.every((points) => !meets(points, to, box))
     }) ?? ups[0]!
   )
 }
@@ -131,11 +137,18 @@ export function heldStrokes(kind: HeldName, side: Side, hold: Hold): readonly St
   const up: Flat = follow && reach > 0 ? [toward[0] / reach, toward[1] / reach] : upright(prop, placer, at, hold.face)
   const place = placer(up)
   const name = titleOf(kind)
-  return strokes.map(([, path = "", fill = "", ink = "", line = 0]): Stroke => ({
-    name,
-    d: mapped(String(path), place),
-    ...(fill === "" ? {} : { fill: fill as Paint }),
-    ...(ink === "" ? {} : { stroke: ink as Paint }),
-    ...(line === 0 ? {} : { width: Math.max(f.interior, Number(line) * scale) }),
-  }))
+  const face = hold.face
+  const hidden = (part: string, path: string) =>
+    face !== undefined &&
+    (prop.hide ?? []).includes(part) &&
+    path.split("M").some((spoke) => spoke !== "" && meets(pointsOf("M" + spoke).slice(0, 2), place, boxOf(face)))
+  return strokes
+    .filter(([part, path]) => !hidden(String(part), String(path)))
+    .map(([, path = "", fill = "", ink = "", line = 0]): Stroke => ({
+      name,
+      d: mapped(String(path), place),
+      ...(fill === "" ? {} : { fill: fill as Paint }),
+      ...(ink === "" ? {} : { stroke: ink as Paint }),
+      ...(line === 0 ? {} : { width: Math.max(f.interior, Number(line) * scale) }),
+    }))
 }
