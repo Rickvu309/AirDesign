@@ -46,3 +46,11 @@
     title(s, "The lid seals the canister")
     block(s, "figure", {"title":"","subtitle":"","camera":{"azimuth":35,"elevation":25},"studio":{"materials":[{"name":"Steel","finish":"steel"},{"name":"Black","color":"#202020","roughness":0.5},{"name":"Glass","finish":"glass"}]},"parts":[{"name":"Base","material":"Black","shape":{"kind":"cylinder","radius":40,"height":10,"segments":32},"at":[0,0,5]},{"name":"Body","material":"Steel","shape":{"kind":"cylinder","radius":34,"height":60,"segments":32},"at":[0,0,40]},{"name":"Lid","material":"Steel","shape":{"kind":"cylinder","radius":36,"height":4,"segments":32},"at":[0,0,78]},{"name":"Knob","material":"Black","shape":{"kind":"sphere","radius":5,"segments":24},"at":[0,0,84]}]}, { w: width, h: v["layout.region.body.h"] })
     source(s)
+- name: a studio plate that hides the latch pinned behind it
+  finds:
+    - figure-pin-off
+  script: |
+    const s = slide()
+    title(s, "The latch holds the plate shut")
+    block(s, "figure", {"title":"","subtitle":"","camera":{"azimuth":35,"elevation":25},"studio":{"materials":[{"name":"Steel","finish":"steel"},{"name":"Black","color":"#202020","roughness":0.5},{"name":"Glass","finish":"glass"}]},"parts":[{"name":"Base","material":"Black","shape":{"kind":"box","size":[80,80,4]},"at":[0,0,2]},{"name":"Plate","material":"Steel","shape":{"kind":"box","size":[4,60,40]},"at":[0,0,24]},{"name":"Latch","material":"Black","shape":{"kind":"box","size":[6,6,6]},"at":[-10,0,7]}],"pins":[{"on":"Latch","label":"Latch"}]}, { w: width, h: v["layout.region.body.h"] })
+    source(s)

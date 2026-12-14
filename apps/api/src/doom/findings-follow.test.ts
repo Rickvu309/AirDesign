@@ -46,6 +46,7 @@ const slideOf = (note: string) => note.match(/slide \d+ \(([a-z0-9]+:\d+)\)/)![1
 type Figure = {
   parts: { name: string; on?: string; at?: number[]; length?: number; move?: string }[]
   camera?: unknown
+  studio?: Record<string, unknown>
 }
 
 const figureOf = (script: string): Figure =>
@@ -200,6 +201,12 @@ update({ target: b.id, box: { x: a.box.x, y: a.box.y } })`
     return `update({ target: "${said.node!}", props: { parts: ${JSON.stringify(figure.parts)} } })`
   },
   "figure-hanging": figureMove,
+  "figure-pin-off": (said, script) => {
+    const section = said.note.match(/studio\.section (\{.+?\}) \(/)?.[1]
+    if (section === undefined) return undefined
+    const figure = figureOf(script)
+    return `update({ target: "${said.node!}", props: { studio: ${JSON.stringify({ ...figure.studio, section: JSON.parse(section) })} } })`
+  },
   "figure-detail-off": (said, script) => {
     const [, name, length] = said.note.match(/: "([^"]+)" runs past the edge.+Shorten its length to ([\d.]+)/)!
     const figure = figureOf(script)
@@ -252,7 +259,6 @@ update({ target: b.id, box: { x: a.box.x, y: a.box.y } })`
   "figure-title-part": "asks for a part drawn from the real machine or new title words",
   "figure-label-hidden": "asks to turn the camera, with no angle",
   "figure-small": "offers a choice of a wider block, pins on one side or a turned camera",
-  "figure-pin-off": "asks for another material, a larger part or another pin",
   "figure-arrows-outside": "asks for a new arrow, with no place",
 }
 

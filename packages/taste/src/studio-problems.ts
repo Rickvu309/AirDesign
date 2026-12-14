@@ -3,10 +3,11 @@ import { type Doom, type Node, descendantsOf, propOf } from "@airdesign/doom"
 import { BlockPropertyError, counts, fixedFacts, quote } from "./tree/index.js"
 import { type FigureProblem as Found, readStudio, studioRead } from "./families/figures/index.js"
 
-type Said = { readonly code: Found["code"]; readonly says: string }
+type Said = { readonly code: Found["code"]; readonly says: string; readonly on?: string }
 type Size = { readonly w: number; readonly h: number }
 type Read = ReturnType<typeof studioRead>
 type StudioView = Read["view"]
+type Hidden = StudioView["hidden"][number]
 
 const room = counts({ small: 0.03, aim: 0.05, percent: 100, dot: 8, fill: 0.5, tenth: 10 })
 const kept = new Map<string, Read>()
@@ -35,6 +36,38 @@ function readOf(raw: Readonly<Record<string, unknown>>): Read | undefined {
 }
 
 const whole = (value: number) => String(Math.round(value))
+const percent = (value: number) => (value * room.percent < 1 ? "under 1%" : `${whole(value * room.percent)}%`)
+const listed = (names: readonly string[]) =>
+  names.length < 2 ? quote(names[0] ?? "") : `${names.slice(0, -1).map(quote).join(", ")} and ${quote(names.at(-1)!)}`
+
+function hiddenProblem({ on, shown, by, section, glass, camera }: Hidden): Said {
+  const fixes = [
+    ...(section
+      ? [
+          `cut the figure open with studio.section ${JSON.stringify({ at: section.at, toward: section.toward, whole: section.whole })} (${quote(on)} then shows ${percent(section.shown)})`,
+        ]
+      : []),
+    ...(glass === undefined
+      ? []
+      : [
+          `give ${listed(by)} ${by.length === 1 ? "a material of its own" : "materials of their own"} with finish:"glass" (${quote(on)} then shows ${percent(glass)})`,
+        ]),
+    ...(camera
+      ? [
+          `turn the camera to {azimuth: ${whole(camera.azimuth)}, elevation: ${whole(camera.elevation)}} (${quote(on)} then shows ${percent(camera.shown)})`,
+        ]
+      : []),
+  ]
+  const hiders = by.length ? `${listed(by)} ${by.length === 1 ? "hides" : "hide"} the rest` : "the rest is hidden"
+  const next = fixes.length
+    ? `Try these in order: ${fixes.join("; or ")}.`
+    : `No cut, glass or camera turn shows it: move it out from behind ${by.length ? listed(by) : "the parts in front"}, or pin a part that shows.`
+  return {
+    code: "figure-pin-off",
+    on,
+    says: `${shown * room.percent < 1 ? "Under 1%" : `Only ${percent(shown)}`} of ${quote(on)} shows from this camera: ${hiders}, so its label points at a part the reader cannot see. ${next}`,
+  }
+}
 
 function pictureOf(model: Node): Size | undefined {
   const plot = propOf(model, "plot") as { readonly x?: readonly number[]; readonly y?: readonly number[] } | undefined
@@ -86,6 +119,7 @@ export function studioProblems(
   if (!read) return []
   const model = descendantsOf(doom, figure.id).find((node) => propOf(node, "name") === "Model")
   const picture = model ? pictureOf(model) : undefined
+  const hiddenNames = new Set(read.view.hidden.map(({ on }) => on))
   const pins = picture
     ? read.view.pins.flatMap(({ on, across, behind }): readonly Said[] => {
         if (behind !== undefined)
@@ -96,7 +130,7 @@ export function studioProblems(
             },
           ]
         const size = across * picture.w
-        if (size <= 0 || size >= room.dot * 2) return []
+        if (size <= 0 || size >= room.dot * 2 || hiddenNames.has(on)) return []
         return [
           {
             code: "figure-pin-off",
@@ -105,5 +139,11 @@ export function studioProblems(
         ]
       })
     : []
-  return [...read.geometry, ...(model ? smallProblem(doom, read.view, figure, model, slide, body) : []), ...pins]
+  const hidden = picture ? read.view.hidden.map(hiddenProblem) : []
+  return [
+    ...read.geometry,
+    ...(model ? smallProblem(doom, read.view, figure, model, slide, body) : []),
+    ...pins,
+    ...hidden,
+  ]
 }
