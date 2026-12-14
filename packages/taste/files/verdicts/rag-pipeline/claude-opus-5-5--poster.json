@@ -1,77 +1,81 @@
 {
   "block": "rag-pipeline",
   "variant": "poster",
-  "definition": "sha256:bf220c71383a6b5619c67de87022bff1f8f389d5720a1d93b37da231e6bdf2b9",
-  "checklist": "sha256:6dff32b59af021c8d1cae436778e842ba3176d5a449da30a3ba787129892487e",
+  "definition": "sha256:99b216b3cd1e7e1d6344cf6047ff90a0901ca03b3fbc0914ccaecb610ad8846b",
+  "checklist": "sha256:793a6aadc48c86d9e2b06cec5d29c302faf13321fb7137c989b25d78f3030acd",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-14",
   "images": {
-    "house": "sha256:f921377bdb0bbb9d7d33cca55b09ada3194e105cafd21431439843e8c113bc80"
+    "house": "sha256:3ca8f354b0db6494b45b0f684a960c9b1b41484895c70f246019f0446a0aae8e"
   },
   "answers": {
     "house": {
       "rag-pipeline-indexing-path": {
         "answer": "yes",
-        "evidence": "Index row runs Policies (S3 policy files) via step 1 to Extractor (Textract, Reads scans), step 2 to Indexer (Chunks, embeds), step 3 'Stores vectors' into the Aurora Policy index."
+        "evidence": "Index row: Policies CORPUS on S3 sends files (1) to Extractor Textract, page text (2) to Indexer, which stores vectors (3) in Policy index STORE, AURORA."
       },
       "rag-pipeline-shared-store": {
         "answer": "yes",
-        "evidence": "The blue Policy index in the Grounding stage receives step 3 from the Indexer and step 6 'Sends a query vector' from the Retriever, returning step 7 'Returns top chunks'."
+        "evidence": "The blue-outlined Policy index gets vectors from Indexer (3) and is read by the Query row's Retriever via query vector (6) and top chunks returned (7)."
       },
       "rag-pipeline-grounded-generation": {
         "answer": "yes",
-        "evidence": "Step 7 returns top chunks to the Retriever (Builds prompt), step 8 'Sends the prompt' to the Claude Generator, step 9 passes the answer to Final check and step 10 returns it to Chat app."
+        "evidence": "Top chunks (7) go to Retriever 'Builds prompt', the prompt (8) goes to Generator Claude 'Cites sources', then the answer passes Final check (9) and returns to Chat app (10)."
       },
       "rag-pipeline-title": {
         "answer": "yes",
-        "evidence": "Title 'Every checked answer is built from chunks of indexed policies' names the policy question-answering use case both rows serve."
+        "evidence": "Title 'Every checked answer is built from chunks of indexed policies' names policy question answering, which both rows serve."
       },
       "rag-pipeline-notation-key": {
         "answer": "yes",
-        "evidence": "Key explains the blue-outlined Shared store, grey Part, dashed Stage and 'Link step, numbered as in Steps', and the Steps list decodes circles 1 to 10; icons sit in cards naming their service."
+        "evidence": "Key explains the blue Shared store outline, grey Part fill, dashed Stage box and the Link step arrow; service icons are named in card text like JOB, TEXTRACT."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Numbered black circles sit on their own connectors (e.g. 9 between Generator and Final check), and the Steps list gives each number's action."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Title's 'chunks of indexed policies' matches step 7 'Returns top chunks', the Indexer's 'Chunks, embeds' and the 'Policy index' card."
-      },
-      "label-bar-category-alignment": {
+      "rag-pipeline-notation-in-place": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: five dashed stages with Index and Query rows of service cards."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only established product names like AMAZON S3 and AWS LAMBDA appear; card roles and steps are spelled out, e.g. 'Screens output'."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White numerals on black circles and dark navy card text on light grey or medium-blue fills are all strongly contrasting."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack: the key shows notation samples and a numbered Steps list for a flow diagram."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The Steps list and notation row sit directly on white below the diagram with no frame."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Steps are matched by the same numerals in black circles on the arrows, and notation entries by sample shapes: outlined box, flat tile, dashed box, arrow."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Key and step text such as 'Returns top chunks' is near-black on white."
+        "evidence": "A legend is shown: Shared store, Part, Stage and Link step entries run beside the Steps heading."
       },
       "rag-pipeline-focus": {
         "answer": "yes",
-        "evidence": "Two rows, Index and Query, run across five dashed stages. The Index row goes S3 policy files → Textract extractor → Bedrock indexer → Aurora Policy index. The Query row goes Amplify chat app → input guardrail → Lambda retriever → Claude generator → final guardrail, with step 10 returning the answer. No monitoring, billing or admin side-boxes pull focus."
+        "evidence": "Only ten parts appear, all on the index or answer path, including the two Bedrock guardrails that make the answer 'checked' as the title says."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row labels Index and Query sit at the left of their rows, and badges like 6 and 7 sit by their own arrows between Retriever and Policy index."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's 'chunks' and 'indexed policies' reuse the card and step words 'Chunks, embeds', 'Returns top chunks' and 'Policy index'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: an index row and a query row of grey cards meet at a blue-outlined store."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Labels use full words like 'Screens output' and product names like Aurora and Lambda; no new short forms appear."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on light grey cards and dark text on the pale blue Policy index card both read clearly."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key lists Shared store, Part, Stage and Link step for a two-row pipeline with ten steps."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The four key entries sit directly on the white background on the Steps row with no frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Swatches differ by border: solid thick outline for Shared store, no outline for Part, dashed outline for Stage, plus an arrow for Link step."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key text 'Shared store', 'Part' and 'Link step, numbered as in Steps' is dark charcoal on white."
       }
     }
   },
@@ -160,6 +164,614 @@
           "rag-pipeline-focus": {
             "answer": "yes",
             "evidence": "Ten cards across five stages, each on the index or checked-answer path, including the Input check and Final check guardrails the title's 'checked answer' refers to."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:bf220c71383a6b5619c67de87022bff1f8f389d5720a1d93b37da231e6bdf2b9",
+      "checklist": "sha256:6dff32b59af021c8d1cae436778e842ba3176d5a449da30a3ba787129892487e",
+      "images": {
+        "house": "sha256:f921377bdb0bbb9d7d33cca55b09ada3194e105cafd21431439843e8c113bc80"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "rag-pipeline-indexing-path": {
+            "answer": "yes",
+            "evidence": "Index row runs Policies (S3 policy files) via step 1 to Extractor (Textract, Reads scans), step 2 to Indexer (Chunks, embeds), step 3 'Stores vectors' into the Aurora Policy index."
+          },
+          "rag-pipeline-shared-store": {
+            "answer": "yes",
+            "evidence": "The blue Policy index in the Grounding stage receives step 3 from the Indexer and step 6 'Sends a query vector' from the Retriever, returning step 7 'Returns top chunks'."
+          },
+          "rag-pipeline-grounded-generation": {
+            "answer": "yes",
+            "evidence": "Step 7 returns top chunks to the Retriever (Builds prompt), step 8 'Sends the prompt' to the Claude Generator, step 9 passes the answer to Final check and step 10 returns it to Chat app."
+          },
+          "rag-pipeline-title": {
+            "answer": "yes",
+            "evidence": "Title 'Every checked answer is built from chunks of indexed policies' names the policy question-answering use case both rows serve."
+          },
+          "rag-pipeline-notation-key": {
+            "answer": "yes",
+            "evidence": "Key explains the blue-outlined Shared store, grey Part, dashed Stage and 'Link step, numbered as in Steps', and the Steps list decodes circles 1 to 10; icons sit in cards naming their service."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Numbered black circles sit on their own connectors (e.g. 9 between Generator and Final check), and the Steps list gives each number's action."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title's 'chunks of indexed policies' matches step 7 'Returns top chunks', the Indexer's 'Chunks, embeds' and the 'Policy index' card."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: five dashed stages with Index and Query rows of service cards."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only established product names like AMAZON S3 and AWS LAMBDA appear; card roles and steps are spelled out, e.g. 'Screens output'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White numerals on black circles and dark navy card text on light grey or medium-blue fills are all strongly contrasting."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: the key shows notation samples and a numbered Steps list for a flow diagram."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The Steps list and notation row sit directly on white below the diagram with no frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Steps are matched by the same numerals in black circles on the arrows, and notation entries by sample shapes: outlined box, flat tile, dashed box, arrow."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key and step text such as 'Returns top chunks' is near-black on white."
+          },
+          "rag-pipeline-focus": {
+            "answer": "yes",
+            "evidence": "Two rows, Index and Query, run across five dashed stages. The Index row goes S3 policy files → Textract extractor → Bedrock indexer → Aurora Policy index. The Query row goes Amplify chat app → input guardrail → Lambda retriever → Claude generator → final guardrail, with step 10 returning the answer. No monitoring, billing or admin side-boxes pull focus."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:bf220c71383a6b5619c67de87022bff1f8f389d5720a1d93b37da231e6bdf2b9",
+      "checklist": "sha256:7102eb275a4db1155bac906b7f4070f28832495f4c494178cb1476da0942ca6a",
+      "images": {
+        "house": "sha256:f921377bdb0bbb9d7d33cca55b09ada3194e105cafd21431439843e8c113bc80"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "rag-pipeline-indexing-path": {
+            "answer": "yes",
+            "evidence": "In the Index row, the Policies CORPUS on S3 is read by the Textract Extractor (1), whose page text goes to the Bedrock Indexer (2). The Indexer stores vectors in the Aurora Policy index (3)."
+          },
+          "rag-pipeline-shared-store": {
+            "answer": "yes",
+            "evidence": "The single blue-outlined Policy index receives step 3 'Stores vectors' from the Indexer and step 6 'Sends a query vector' from the Retriever, and it returns chunks via step 7."
+          },
+          "rag-pipeline-grounded-generation": {
+            "answer": "yes",
+            "evidence": "Step 7 'Returns top chunks' brings index results to the Retriever ('Builds prompt'). Step 8 'Sends the prompt' goes to the Claude Generator ('Cites sources'), then step 9 to Final check and step 10 back to Chat app."
+          },
+          "rag-pipeline-title": {
+            "answer": "yes",
+            "evidence": "The title 'Every checked answer is built from chunks of indexed policies' names the policy Q&A use case that both rows serve."
+          },
+          "rag-pipeline-notation-key": {
+            "answer": "no",
+            "evidence": "The links show only badges 1 to 10 decoded in the Steps list, and the blue Policy index outline needs the key entry 'Shared store'. No route is highlighted."
+          },
+          "rag-pipeline-focus": {
+            "answer": "yes",
+            "evidence": "The cards are the extraction, indexing, retrieval, generation and two guardrail checks. The guardrails support the 'checked answer' in the title, and no unrelated services appear."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each card heads its bold name and type (e.g. 'Retriever / SERVICE LAMBDA'). Badges sit on single arrows, such as 10 on the long return line under the grid into Chat app."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The step texts reuse the card terms: 'Stores vectors' goes into the 'Policy vectors' store, and 'Returns top chunks' matches the Indexer's 'Chunks' and the title's 'chunks of indexed policies'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: part cards in Index and Query rows across five dashed stage columns."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No new short forms appear. TEXTRACT, BEDROCK, LAMBDA, AMPLIFY and AURORA are product names, and S3 is the standard service name."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black text sits on the light grey part cards and on the periwinkle Policy index fill, all above 4.5:1."
+          },
+          "legend-only-if-needed": {
+            "answer": "no",
+            "evidence": "A separate key holds ten step meanings and the shared-store shading meaning that could be written on the links and the index card."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: the key holds numbered link steps and Shared store/Part/Stage/arrow swatches."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The Steps list and swatch row sit directly on white under the grid, with no enclosing frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Steps match by numerals on the badges. 'Shared store' shows a heavy blue outline like Policy index, 'Stage' a dashed outline and the link step an arrow."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Entries such as 'Returns top chunks' are black on white, and the white numerals sit on black discs."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:bf220c71383a6b5619c67de87022bff1f8f389d5720a1d93b37da231e6bdf2b9",
+      "checklist": "sha256:ff9db031cdcf76c75af62a5850fc461037cef59915310b55310a45c19773c474",
+      "images": {
+        "house": "sha256:f921377bdb0bbb9d7d33cca55b09ada3194e105cafd21431439843e8c113bc80"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "rag-pipeline-indexing-path": {
+            "answer": "yes",
+            "evidence": "Policies (CORPUS, AMAZON S3) goes by step 1 to Extractor (Textract), step 2 to Indexer ('Chunks, embeds', Bedrock) and step 3 'Stores vectors' into the Policy index STORE on Aurora."
+          },
+          "rag-pipeline-shared-store": {
+            "answer": "yes",
+            "evidence": "The highlighted Policy index, keyed 'Shared store', takes step 3 from the Index row and step 6 'Sends a query vector' from Retriever in the Query row, returning step 7 'Returns top chunks'."
+          },
+          "rag-pipeline-grounded-generation": {
+            "answer": "yes",
+            "evidence": "Step 7 returns top chunks to Retriever ('Builds prompt'), step 8 'Sends the prompt' to Generator (Claude, 'Cites sources'), then steps 9 and 10 pass the answer through Final check back to Chat app."
+          },
+          "rag-pipeline-title": {
+            "answer": "yes",
+            "evidence": "The title 'Every checked answer is built from chunks of indexed policies' names the policy-answer use case served by the Index and Query rows."
+          },
+          "rag-pipeline-notation-key": {
+            "answer": "yes",
+            "evidence": "The key explains the blue outlined 'Shared store', grey 'Part' fill, dashed 'Stage' box and numbered link arrow, with no card names repeated."
+          },
+          "rag-pipeline-notation-in-place": {
+            "answer": "n/a",
+            "evidence": "A legend is shown: Steps 1-10 plus Shared store, Part, Stage and Link step swatches beneath the diagram."
+          },
+          "rag-pipeline-focus": {
+            "answer": "yes",
+            "evidence": "Every card is an indexing or answering stage, including the Input check and Final check guardrails that make the answer 'checked' as the title says; nothing unrelated is drawn."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Names head their own cards, row labels Index and Query align with their rows, and discs such as 10 sit on the return line under the stages."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's 'chunks', 'indexed policies' and 'checked' match 'Returns top chunks', 'Policy index' and the 'Input check' / 'Final check' cards."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: five dashed stage columns of service cards in two rows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Card types are spelled out (GUARDRAIL, SERVICE, STORE) and short forms are only product names like AMAZON S3; nothing new is coined."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black text on pale grey cards and on the periwinkle Policy index fill reads well above 4.5:1."
+          },
+          "legend-only-if-needed": {
+            "answer": "no",
+            "evidence": "Ten short link meanings like 'Returns top chunks' could be written on the arrows, but are moved to a separate Steps key."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: the key lists ten numbered link steps for a two-row RAG flow."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The Steps list and the four swatches sit on bare white without a surrounding frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Steps match by numerals in discs, and swatches by shape: heavy outlined box, plain fill, dashed outline, arrow."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key text such as 'Sends a query vector' is near-black on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:bf220c71383a6b5619c67de87022bff1f8f389d5720a1d93b37da231e6bdf2b9",
+      "checklist": "sha256:793a6aadc48c86d9e2b06cec5d29c302faf13321fb7137c989b25d78f3030acd",
+      "images": {
+        "house": "sha256:f921377bdb0bbb9d7d33cca55b09ada3194e105cafd21431439843e8c113bc80"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "rag-pipeline-indexing-path": {
+            "answer": "yes",
+            "evidence": "In the Index row, the Policies corpus on S3 goes to the Textract Extractor (step 1), the Bedrock Indexer (2) and then the Aurora 'Policy index' store (3, 'Stores vectors')."
+          },
+          "rag-pipeline-shared-store": {
+            "answer": "yes",
+            "evidence": "The Index row writes vectors into the blue Policy index (step 3). In the Query row the Lambda Retriever sends a query vector to the same store (6) and gets back top chunks (7)."
+          },
+          "rag-pipeline-grounded-generation": {
+            "answer": "yes",
+            "evidence": "Top chunks return to the Retriever, which 'Builds prompt'. Step 8 sends the prompt to the Claude Generator ('Cites sources'), step 9 passes the answer to Final check and step 10 returns it to the Chat app."
+          },
+          "rag-pipeline-title": {
+            "answer": "yes",
+            "evidence": "The title 'Every checked answer is built from chunks of indexed policies' names the use case: checked answers to policy questions asked in the chat app."
+          },
+          "rag-pipeline-notation-key": {
+            "answer": "yes",
+            "evidence": "The key explains the blue-bordered Shared store, the grey Part fill, the dashed Stage box and the numbered link arrow, which covers every mark in the diagram."
+          },
+          "rag-pipeline-notation-in-place": {
+            "answer": "n/a",
+            "evidence": "A legend is shown: the row next to Steps defines Shared store, Part, Stage and Link step, so the no-legend condition is absent."
+          },
+          "rag-pipeline-focus": {
+            "answer": "yes",
+            "evidence": "Only the parts that index the policies (Policies, Extractor, Indexer, Policy index) and answer the question (Chat app, Input check, Retriever, Generator, Final check) appear."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Part names such as Extractor, Retriever and Final check head their own cards. The Index and Query row labels sit level with their rows, and step 10's circle sits on the long return line."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's 'chunks' and 'policies' reappear in step 7 'Returns top chunks', the Policies corpus card and the 'Policy index' store."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the figure is two rows (Index, Query) of service cards across five dashed stage columns."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The labels use full words ('Screens input', 'Sends a query vector') and standard product names (S3, Textract, Bedrock, Aurora). Nothing is shortened to fit."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black text sits on the pale grey part cards, and dark navy text sits on the periwinkle Policy index store, both clearly above AA."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key: the key lists four notation swatches (Shared store, Part, Stage, Link step) beside ten numbered steps."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The swatch row and Steps list sit directly on white below the diagram, with no frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The Shared store swatch has a solid blue outline, Stage has a dashed outline and Link step is an arrow, and each entry is labelled in text, so the cue is not colour alone."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key labels such as 'Shared store' and 'Link step, numbered as in Steps' are dark grey on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:bf220c71383a6b5619c67de87022bff1f8f389d5720a1d93b37da231e6bdf2b9",
+      "checklist": "sha256:793a6aadc48c86d9e2b06cec5d29c302faf13321fb7137c989b25d78f3030acd",
+      "images": {
+        "house": "sha256:f921377bdb0bbb9d7d33cca55b09ada3194e105cafd21431439843e8c113bc80"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "rag-pipeline-indexing-path": {
+            "answer": "yes",
+            "evidence": "Index row: Policies (CORPUS, AMAZON S3) step 1 to Extractor (Textract, Reads scans), step 2 to Indexer (Bedrock, Chunks, embeds), step 3 'Stores vectors' into Policy index (STORE, AURORA)."
+          },
+          "rag-pipeline-shared-store": {
+            "answer": "yes",
+            "evidence": "The blue-shaded Policy index, keyed as 'Shared store', receives step 3 from Indexer and step 6 'Sends a query vector' from Retriever, then answers with step 7 'Returns top chunks'."
+          },
+          "rag-pipeline-grounded-generation": {
+            "answer": "yes",
+            "evidence": "Step 7 returns top chunks from Policy index to Retriever ('Builds prompt'), step 8 'Sends the prompt' to Generator (Claude, Cites sources), and step 9 passes the answer to Final check."
+          },
+          "rag-pipeline-title": {
+            "answer": "yes",
+            "evidence": "The title 'Every checked answer is built from chunks of indexed policies' names the checked policy-answer use case spanning the Index and Query rows."
+          },
+          "rag-pipeline-notation-key": {
+            "answer": "yes",
+            "evidence": "The key explains the blue Shared store outline, the grey Part fill, the dashed Stage frame and the numbered Link step arrow; product logos are named by each card's type line."
+          },
+          "rag-pipeline-notation-in-place": {
+            "answer": "n/a",
+            "evidence": "A legend is shown: Steps 1-10 plus Shared store, Part, Stage and Link step swatches below the five stages."
+          },
+          "rag-pipeline-focus": {
+            "answer": "no",
+            "evidence": "The path stays on RAG stages, but the step 6 and 7 lines between Retriever and Policy index cross and double back in a tangle, and step 10 runs along the bottom edge through every stage frame, blurring the query path."
+          },
+          "label-identifies-target": {
+            "answer": "no",
+            "evidence": "Badges 6 and 7 sit between two crossing elbow lines that both join Retriever and Policy index, so it is hard to tell which line 'Sends a query vector' and which 'Returns top chunks'."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Step text matches card and title wording: 'Returns top chunks' echoes the title's 'chunks', 'Stores vectors' matches 'Policy vectors'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: ten grey cards in five dashed stages across Index and Query rows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No coined short forms; type lines spell out GUARDRAIL, SERVICE, MODEL, and S3 is a product name."
+          },
+          "label-contrast": {
+            "answer": "no",
+            "evidence": "Card text is black on grey, but badge 10 on the bottom return line is too small for its two white digits, which spill onto the white page."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked segments: the key is ten numbered link steps plus four notation swatches."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The Steps list and swatches sit on the plain white page below the stages without an enclosing frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Steps match by digit, the Shared store by its heavy outline, Stage by its dashed outline and the link by its arrow shape."
+          },
+          "legend-contrast": {
+            "answer": "no",
+            "evidence": "Key text is black on white, but the legend badge for step 10 crowds its white digits past the edge of the black circle."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:a0705386f6cd160140893b6ad4d93ae311a4d9f4de92715f5b7fa3f16586483a",
+      "checklist": "sha256:793a6aadc48c86d9e2b06cec5d29c302faf13321fb7137c989b25d78f3030acd",
+      "images": {
+        "house": "sha256:2533f91576c06fe1a6d6f34d65cdcddfb3e8ede6f061f805b291022a2104c9a2"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "rag-pipeline-indexing-path": {
+            "answer": "yes",
+            "evidence": "Policies (CORPUS, AMAZON S3) go by step 1 to Extractor (Textract), step 2 to Indexer (Bedrock, chunks and embeds), and step 3 'Stores vectors' into Policy index (Aurora)."
+          },
+          "rag-pipeline-shared-store": {
+            "answer": "yes",
+            "evidence": "The Index lane writes Policy index at step 3, and the Query lane's Retriever sends a query vector to the same card (step 6) and gets top chunks back (step 7)."
+          },
+          "rag-pipeline-grounded-generation": {
+            "answer": "yes",
+            "evidence": "Step 7 'Returns top chunks' to Retriever, which 'Builds prompt' and sends it at step 8 to Generator (Claude, Cites sources); steps 9 and 10 carry the answer via Final check back to Chat app."
+          },
+          "rag-pipeline-title": {
+            "answer": "yes",
+            "evidence": "Title 'Every checked answer is built from chunks of indexed policies' names the policy-question answering case both lanes serve."
+          },
+          "rag-pipeline-notation-key": {
+            "answer": "no",
+            "evidence": "The 'Shared store' swatch is a pale lilac fill, much lighter than the saturated blue fill on the Policy index card it is meant to match, so the key misrepresents that mark."
+          },
+          "rag-pipeline-notation-in-place": {
+            "answer": "n/a",
+            "evidence": "A legend is shown: Shared store, Part, Stage and Link step entries plus a ten-step Steps list sit under the diagram."
+          },
+          "rag-pipeline-focus": {
+            "answer": "yes",
+            "evidence": "All nine cards serve indexing or answering; the two guardrails (Input check, Final check) are the 'checked' part the title names."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each bold card name with its service icon heads its own grey part (e.g. 'Retriever SERVICE LAMBDA Builds prompt'), and numbered circles sit on their links."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title terms 'chunks', 'indexed policies' and 'answer' recur in 'Returns top chunks', 'Policy index' and 'Passes the answer'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: five dashed stage columns in Index and Query rows linked by numbered arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "S3 in 'AMAZON S3' is the one abbreviation and is standard; parts are spelled out as 'GUARDRAIL BEDROCK', 'Screens output', 'Policy vectors'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black text on the light grey parts and on the blue Policy index card, and white numerals in black circles, are all high contrast."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked chart: the key lists Shared store, Part, Stage, Link step and ten numbered steps."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The Steps list and swatch row sit on plain white below the diagram without any enclosing frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Entries match by outline and number as well as colour: the Shared store swatch has the same blue border, Stage is dashed, and numbers 1-10 match the circles on the arrows."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key text such as 'Link step, numbered as in Steps' and 'Returns the answer' is near-black on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:9bccf429bff004221ca2c03ba7804117b394e87a34ca33a885f1702e832c3511",
+      "checklist": "sha256:793a6aadc48c86d9e2b06cec5d29c302faf13321fb7137c989b25d78f3030acd",
+      "images": {
+        "house": "sha256:1bc5e28f2bb5f9649123c38836aba46131bd2b08a3b780e339f399f19e04512a"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "rag-pipeline-indexing-path": {
+            "answer": "yes",
+            "evidence": "The Index row runs from the Policies corpus (S3) through the Extractor job (Textract) and the Indexer job (Bedrock) to the Policy index store (Aurora) via steps 1-3."
+          },
+          "rag-pipeline-shared-store": {
+            "answer": "yes",
+            "evidence": "Step 3 from the Indexer stores vectors in Policy index; from the Query row, the Retriever sends a query vector (6) and gets top chunks back (7) from the same store."
+          },
+          "rag-pipeline-grounded-generation": {
+            "answer": "yes",
+            "evidence": "Returned chunks (7) go into the Retriever, which 'Builds prompt'; step 8 sends it to the Claude Generator, 9 passes the answer to Final check, and 10 returns it to Chat app."
+          },
+          "rag-pipeline-title": {
+            "answer": "yes",
+            "evidence": "Title 'Every checked answer is built from chunks of indexed policies' names the use case: answering questions from policy documents."
+          },
+          "rag-pipeline-notation-key": {
+            "answer": "yes",
+            "evidence": "Key explains the blue Shared store outline, grey Part fill, dashed Stage border, link arrow and steps 1-10; Index/Query lane names are written in place."
+          },
+          "rag-pipeline-notation-in-place": {
+            "answer": "n/a",
+            "evidence": "A legend is shown: Shared store, Part, Stage and link-step entries plus a ten-step list at the bottom."
+          },
+          "rag-pipeline-focus": {
+            "answer": "yes",
+            "evidence": "Five stages (Sources, Extraction, Indexing, Grounding, Answer) hold only the ingest, index, retrieve, generate and guardrail steps, with no unrelated systems."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Card names like 'Retriever' head their own lines (SERVICE, LAMBDA, Builds prompt), and step numbers sit on the arrows they describe."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Returns top chunks' matches the title's 'chunks', and 'Stores vectors' matches the 'Policy vectors' line in the store card."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no bars; the figure is a two-lane index/query pipeline of service cards."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No coined abbreviations; labels use full words and product names such as Textract, Bedrock, Lambda and Amplify."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark card text sits on very light grey and pale blue fills; the step descriptions are dark on white."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "There is no stacked chart; the key lists the store outline, part fill, stage border and link arrow."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The legend swatches and the two-row Steps list sit directly on white with no surrounding box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Entries match by a thick-outlined swatch, a dashed-border swatch, an arrow glyph and numbered circles 1-10 that match the connector markers."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Legend text like 'Link step, numbered as in Steps' and 'Returns the answer' is dark on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:581a6dc3ec72fb219c001a36e7a7e8fa7b0738d07f361108a730f8a221b23540",
+      "checklist": "sha256:793a6aadc48c86d9e2b06cec5d29c302faf13321fb7137c989b25d78f3030acd",
+      "images": {
+        "house": "sha256:43af0d044fec583ed054602380b50db71575c5d4dff08c7d7c9172d459189016"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "rag-pipeline-indexing-path": {
+            "answer": "yes",
+            "evidence": "Index lane runs Policies CORPUS on S3 (1) to Extractor Textract job (2) to Indexer Bedrock job 'Chunks, embeds' (3) into Policy index STORE on Aurora."
+          },
+          "rag-pipeline-shared-store": {
+            "answer": "yes",
+            "evidence": "Policy index, outlined in blue as the shared store, receives 'Stores vectors' (3) from Indexer and is queried by Retriever with a query vector (6), returning top chunks (7)."
+          },
+          "rag-pipeline-grounded-generation": {
+            "answer": "yes",
+            "evidence": "Top chunks return to Retriever (7), which 'Builds prompt' and sends it (8) to Generator Claude 'Cites sources', then Final check (9) and back to Chat app (10)."
+          },
+          "rag-pipeline-title": {
+            "answer": "yes",
+            "evidence": "Title 'Every checked answer is built from chunks of indexed policies' identifies the policy question-answering use case both lanes serve."
+          },
+          "rag-pipeline-notation-key": {
+            "answer": "yes",
+            "evidence": "Key explains the blue-outlined Shared store, plain grey Part fill, dashed Stage box and arrow 'Link step, numbered as in Steps'; Index and Query lanes are named at left."
+          },
+          "rag-pipeline-notation-in-place": {
+            "answer": "n/a",
+            "evidence": "A legend is shown: Shared store, Part, Stage and Link step swatches in a row beside the 10 Steps."
+          },
+          "rag-pipeline-focus": {
+            "answer": "yes",
+            "evidence": "Every card is an indexing or answering stage, from extraction and embedding to retrieval, generation and the two Bedrock guardrail checks named by the title's 'checked answer'."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Card names head their own grey boxes and badges sit beside their arrows; 6 and 7 are placed above and below the paired elbows between Retriever and Policy index."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'chunks' in the title matches Indexer 'Chunks, embeds' and step 7 'Returns top chunks'; 'Builds prompt' on Retriever matches step 8 'Sends the prompt'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: two lanes (Index, Query) of service cards across five dashed stages."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Labels use established names only (AMAZON S3, TEXTRACT, BEDROCK, LAMBDA, AURORA, CLAUDE); nothing is shortened to fit."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on light grey cards and on the pale blue Policy index fill; step numbers are white on navy."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked chart: the key shows a blue store outline, grey part fill, dashed stage box and a link arrow."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The four key entries sit in a row on white between 'Steps' and the step list, with no frame enclosing them."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Besides colour, entries differ by form: thick-outlined box for Shared store, borderless fill for Part, dashed outline for Stage, arrow for links."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Legend labels 'Shared store', 'Part', 'Stage' and 'Link step' are dark grey on white with high contrast."
           }
         }
       }

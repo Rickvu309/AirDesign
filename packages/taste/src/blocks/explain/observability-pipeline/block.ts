@@ -1,5 +1,4 @@
-import { BlockPropertyError, counts, filled, items } from "../../../tree/index.js"
-import { linkKey } from "../../../families/labels/index.js"
+import { BlockPropertyError, counts, filled, items, names } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import {
   buildStageBlock,
@@ -7,6 +6,7 @@ import {
   stageSize,
   type StageBlock,
   type StageInput,
+  stageFills,
 } from "../../../families/pipelines/index.js"
 import type { ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
@@ -19,7 +19,7 @@ const parts = [
     type: "",
     technology: "Kubernetes",
     does: "",
-    icon: "k8s/deployment",
+    icon: "lucide/shopping-cart",
   },
   {
     name: "Web pods",
@@ -28,7 +28,7 @@ const parts = [
     type: "",
     technology: "Kubernetes",
     does: "",
-    icon: "k8s/pod",
+    icon: "lucide/boxes",
   },
   {
     name: "Payments",
@@ -37,7 +37,7 @@ const parts = [
     type: "",
     technology: "Kubernetes",
     does: "",
-    icon: "k8s/deployment",
+    icon: "lucide/credit-card",
   },
   {
     name: "Log agent",
@@ -46,7 +46,7 @@ const parts = [
     type: "",
     technology: "CloudWatch",
     does: "",
-    icon: "aws/cloudwatch",
+    icon: "lucide/file-text",
   },
   {
     name: "Scraper",
@@ -55,7 +55,7 @@ const parts = [
     type: "",
     technology: "Prometheus",
     does: "",
-    icon: "tech/prometheus",
+    icon: "lucide/gauge",
   },
   {
     name: "Trace agent",
@@ -64,34 +64,34 @@ const parts = [
     type: "",
     technology: "X-Ray",
     does: "",
-    icon: "aws/x-ray",
+    icon: "lucide/waypoints",
   },
   {
     name: "CloudWatch",
-    layer: "Store",
+    layer: "Backends",
     lane: "Logs",
     type: "Backend",
     technology: "",
     does: "Keeps 30 days",
-    icon: "aws/cloudwatch",
+    icon: "lucide/database",
   },
   {
     name: "Prometheus",
-    layer: "Store",
+    layer: "Backends",
     lane: "Metrics",
     type: "Backend",
     technology: "",
     does: "Keeps 15 days",
-    icon: "tech/prometheus",
+    icon: "lucide/database",
   },
   {
     name: "X-Ray",
-    layer: "Store",
+    layer: "Backends",
     lane: "Traces",
     type: "Backend",
     technology: "",
     does: "Keeps traces",
-    icon: "aws/x-ray",
+    icon: "lucide/database",
   },
   {
     name: "Slow checkout",
@@ -100,7 +100,7 @@ const parts = [
     type: "Alert rule",
     technology: "Grafana",
     does: "",
-    icon: "tech/grafana",
+    icon: "lucide/bell",
   },
   {
     name: "Trace view",
@@ -109,16 +109,16 @@ const parts = [
     type: "Dashboard",
     technology: "Grafana",
     does: "",
-    icon: "tech/grafana",
+    icon: "lucide/chart-line",
   },
   {
     name: "oncall-pages",
-    layer: "Read",
-    lane: "Logs",
+    layer: "Respond",
+    lane: "Metrics",
     type: "Destination",
     technology: "EventBridge",
     does: "",
-    icon: "aws/eventbridge",
+    icon: "lucide/smartphone",
   },
 ] satisfies readonly ZonePart[]
 
@@ -129,9 +129,9 @@ const links = [
   { from: "Log agent", to: "CloudWatch", says: "Parsed logs", over: "write" },
   { from: "Scraper", to: "Prometheus", says: "Time series", over: "write" },
   { from: "Trace agent", to: "X-Ray", says: "Sampled traces", over: "write" },
-  { from: "Prometheus", to: "Slow checkout", says: "Tail latency", over: "query" },
+  { from: "Prometheus", to: "Slow checkout", says: "Query tail latency", over: "query" },
   { from: "X-Ray", to: "Trace view", says: "Slow traces", over: "query" },
-  { from: "Slow checkout", to: "oncall-pages", says: "Pages on-call", over: "page" },
+  { from: "Slow checkout", to: "oncall-pages", says: "Page on-call", over: "page" },
 ] satisfies readonly ZoneLink[]
 
 const refuse = (field: string, note: string): never => {
@@ -189,7 +189,7 @@ function signalFlow(elements: readonly ZonePart[], flows: readonly ZoneLink[]) {
     )
 }
 
-const slide = counts({ stages: 4, across: 3, elements: 12, links: 16 })
+const slide = counts({ stages: 5, across: 3, elements: 12, links: 16 })
 const poster = counts({ stages: 5, across: 3, elements: 14, links: 20, zones: 8 })
 
 const spec: StageBlock = {
@@ -199,10 +199,11 @@ const spec: StageBlock = {
   poster,
   splitBy: () => "To fit it, split it by workload or by alert group, repeating the signal and backend names",
   cardStyle: () => ({ tone: "quiet" }),
-  key: [
-    { part: "swatch", props: { mark: "group" }, words: "Stage" },
-    { part: "arrow", words: linkKey("Signal", "delivery") },
-  ],
+  lit: (elements) => {
+    const alerts = new Set(elements.filter(alertRule).map(({ name }) => name.trim()))
+    return ({ from, to }) => alerts.has(from.trim()) || alerts.has(to.trim())
+  },
+  key: [],
   posterKey: [
     { part: "swatch", props: { mark: "group" }, words: "Stage" },
     { part: "arrow", words: "Signal hand-off, numbered as in Steps" },
@@ -214,6 +215,7 @@ const spec: StageBlock = {
     inset: kit.number("{sizing.observabilityPipeline.inset}"),
     cardFloor: kit.number("{sizing.observabilityPipeline.card}"),
     rowGap: kit.number("{sizing.observabilityPipeline.rowGap}"),
+    share: kit.number("{sizing.observabilityPipeline.share}"),
   }),
   compact: "{sizing.observabilityPipeline.compact}",
   compactBare: true,
@@ -228,14 +230,17 @@ export const observabilityPipeline = defineBlock({
   checkLines: true,
   purpose: "Trace logs, metrics and traces to backends, dashboards and an alert.",
   guidance:
-    "Use to trace each telemetry signal from its source through collection to the backend that stores it, with the dashboards that read it and an alert branch. Put the stages in order through elements.layer, such as Source, Collect, Store and Read, and the signals in lanes named Logs, Metrics and Traces through elements.lane. Set type to Backend for each store. Add a part of type Dashboard linked from the backend it reads. Add an alert rule (type Alert rule) in the last stage, linked from the backend it evaluates, and name the destination it notifies in its does. A shared collector is fine when each signal still has its own link. Use two words or more in says to name the signal, and use over for how it is delivered. Size auto turns a larger system, up to 14 parts, into a poster on a wide slide that numbers each link and lists its says in Steps. Split a larger one by workload or alert group. For one undifferentiated collection-and-storage chain, use data-pipeline. Write the operational question or finding in title.",
+    "Use to trace each telemetry signal from its source through collection to the backend that stores it, with the dashboards that read it and an alert branch. Put the stages in order through elements.layer, such as Source, Collect, Store and Read, and the signals in lanes named Logs, Metrics and Traces through elements.lane. Set type to Backend for each store. Add a part of type Dashboard linked from the backend it reads. Add an alert rule (type Alert rule) in the last stage, linked from the backend it evaluates, and name the destination it notifies in its does. A shared collector is fine when each signal still has its own link. Use two words or more in says to name the signal, and use over for how it is delivered. Size auto turns a larger system, up to 14 parts, into a poster on a wide slide that numbers each link and lists its says in Steps. Split a larger one by workload or alert group. For one undifferentiated collection-and-storage chain, use data-pipeline. Write the operational question or finding in title. List the parts of the one relationship to light in path, in order, or set path to [] to light none; a path naming no part lights the links into and out of the alert rule.",
   layout: "graph",
+  leastWhenNarrow: true,
+  fill: (props, kit) => (formOf(props) === "poster" ? [] : stageFills(kit, props.elements, props.links, props)),
   fitWidth: true,
   formOf,
   minimum: { w: "{sizing.observabilityPipeline.minimum.w}", h: "{sizing.observabilityPipeline.minimum.h}" },
   props: {
     size: stageSize,
     title: filled("Checkout latency pages on-call; traces show why"),
+    path: names(["Prometheus", "Slow checkout", "oncall-pages"], { min: 0, max: 6 }),
     elements: items(
       ["name", "layer", "type", "technology", "does"],
       parts,

@@ -353,9 +353,18 @@ export function checklistOf(
     const card = all.get(part)
     return card?.kind === "part" ? card.rules.map((rule) => ({ card: part, ...rule })) : []
   })
-  if (base)
+  const rulesOf = (part: string) => {
+    const card = all.get(part)
+    return card?.kind === "part" ? card.rules.map(({ id }) => id) : []
+  }
+  const anywhere = () =>
+    new Set([
+      ...partRules.map(({ id }) => id),
+      ...variantsOf(name).flatMap((each) => partsOf(name, sampleOf(name, each), () => {}).flatMap(rulesOf)),
+    ])
+  if (base && [...instead].some((id) => !partRules.some((rule) => rule.id === id)))
     for (const id of instead)
-      if (!partRules.some((rule) => rule.id === id))
+      if (!anywhere().has(id))
         throw new CardError(`${name} instead: ${id} is no rule on a part card this block draws with`)
   return [
     ...block.rules

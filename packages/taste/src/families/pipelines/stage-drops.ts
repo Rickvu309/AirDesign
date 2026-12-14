@@ -2,6 +2,7 @@ import type { Kit } from "../../parts/index.js"
 import type { Cell } from "./stage-wires.js"
 import type { Refuse } from "../zones/index.js"
 import { quote } from "../../tree/index.js"
+import { plain } from "./stage-wires.js"
 
 type Drop = { readonly name: string; readonly from: Cell; readonly to: Cell }
 
@@ -36,13 +37,21 @@ export function dropRoom<D extends Drop>(
   return room
 }
 
-export function dropArrow({ name, from, to }: Drop, label: string, keyFor: (name: string) => string, kit: Kit) {
+export function dropArrow(
+  { name }: Drop,
+  label: string,
+  ends: { readonly from: string; readonly to: string },
+  kit: Kit,
+  lit = false,
+) {
   return kit.part("arrow", {
     name,
-    from: keyFor(from.part.name),
-    to: keyFor(to.part.name),
+    from: ends.from,
+    to: ends.to,
     direction: "down",
     route: "straight",
-    label,
+    treatment: "route",
+    label: plain(label),
+    ...(lit ? { emphasis: "emphasised" } : {}),
   })
 }

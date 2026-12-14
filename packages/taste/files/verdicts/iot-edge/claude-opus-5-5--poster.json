@@ -1,81 +1,85 @@
 {
   "block": "iot-edge",
   "variant": "poster",
-  "definition": "sha256:c9af08e3136d9763efb4237f49356098fb9953b2faf6cfde05c2d0780867f61e",
-  "checklist": "sha256:42351193325f6f1bae1c6e90572b56bfa504034f1f6162443d4bf810b3d8c836",
+  "definition": "sha256:e343ccf1a6e777d888612861e3819c8794cfda808912cbd3ccc078315ebc0a74",
+  "checklist": "sha256:6c1114449c4f478282e4f09794d106441fcccb08ff58f6c0b579fe7703910ed4",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-14",
   "images": {
-    "house": "sha256:d61f5df37b83c669472eac7e587d692a5e4558fa4659e3b7fa53329067f81894"
+    "house": "sha256:6ed6e60b67ea6f83ad35c5a5b55ab132189c6ba3be5e00903e6fd5881bdd7134"
   },
   "answers": {
     "house": {
       "iot-edge-device-fan-in": {
         "answer": "yes",
-        "evidence": "Vibration, Temperature and Pressure sensor device groups each send a numbered link (1, 2, 3) into the single 'Line 3 gateway'."
+        "evidence": "Vibration, Temperature and Pressure sensor groups feed the Line 3 gateway through steps 1, 2 and 3."
       },
       "iot-edge-edge-cloud-zones": {
         "answer": "yes",
-        "evidence": "Dashed stages run Devices, Plant edge, Cloud ingestion, Cloud destinations left to right, with the gateway alone in 'Plant edge' and AWS IoT Core in 'Cloud ingestion'."
+        "evidence": "The dashed columns Devices, Plant edge, Cloud ingestion and Cloud destinations run left to right; the gateway sits alone in 'Plant edge' and AWS IoT Core sits in 'Cloud ingestion'."
       },
       "iot-edge-buffer-location": {
         "answer": "yes",
-        "evidence": "The gateway card itself reads '24-hour reading buffer', sitting before the step 4 MQTT uplink, and the title says it holds 24 hours of readings."
+        "evidence": "The Line 3 gateway card reads '24-hour reading buffer' and sits before uplink step 4; the title says it holds 24 hours of readings."
       },
       "iot-edge-link-protocol-roles": {
         "answer": "yes",
-        "evidence": "Steps 1-3 say readings travel 'over Modbus' to the gateway; step 4 'Uploads batches over MQTT (publish and subscribe)' to AWS IoT Core."
+        "evidence": "Steps 1-3 say 'over Modbus' from sensors to the gateway; step 4 says 'Uploads batches over MQTT (publish and subscribe)' to IoT Core."
       },
       "iot-edge-focus": {
         "answer": "yes",
-        "evidence": "The single path follows sensor readings from devices through the gateway to IoT Core and three destinations; no management or control links are drawn."
+        "evidence": "Every arrow carries sensor readings from devices to the gateway, to IoT Core and to Timestream, Redshift and the Spike alarm; no control route is drawn."
       },
       "iot-edge-notation-key": {
         "answer": "yes",
-        "evidence": "Key defines the heavy blue gateway outline, the grey Part card, the dashed Stage box and the arrow as numbered link step, with a Steps list for circles 1-7."
+        "evidence": "Key explains the heavy blue edge-gateway outline, the grey Part fill, the dashed Stage border, the link-step arrow and numbered steps 1-7; service icons are named on their cards."
+      },
+      "iot-edge-notation-in-place": {
+        "answer": "n/a",
+        "evidence": "A legend is present: a swatch row for edge gateway, Part, Stage and link step, plus a seven-item Steps list."
       },
       "iot-edge-step-order": {
         "answer": "yes",
-        "evidence": "Numbers 1-3 sit on device-to-gateway links, 4 on the gateway-to-IoT Core uplink, and 5-7 on routes to Timestream, Redshift and Spike alarm."
+        "evidence": "Steps 1-3 are sensors to the gateway, 4 is the gateway uplink to IoT Core, and 5-7 go from IoT Core to the three destinations, in telemetry order."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each numbered circle sits on one connector, e.g. 6 on the IoT Core to Amazon Redshift line, matched by 'Loads shift totals' in Steps."
+        "evidence": "Each card's bold name, such as 'Amazon Redshift', heads its own role and purpose lines, and each step number sits on its own connector."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Step text uses 'readings' throughout, the same word as the title and the gateway's '24-hour reading buffer' and IoT Core's 'Routes readings'."
+        "evidence": "Steps use 'readings', matching '24-hour reading buffer', 'Routes readings' and the title's 'readings'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the poster is a four-stage flow of device, gateway and cloud cards."
+        "evidence": "No bar chart is present; this is a staged device-to-cloud flow with sensor, gateway and AWS service cards."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only established terms appear (IoT, MQTT, Modbus, AWS, Lambda); MQTT is glossed '(publish and subscribe)' and no abbreviation is invented."
+        "evidence": "The only abbreviations are standard names (AWS, IoT, MQTT, Modbus); no shortened form was coined to fit a card."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Step text is dark on white and the white digits on black circles stand out; card text is dark on grey or mid-blue."
+        "evidence": "Black text sits on light grey device and destination cards and on the pale blue gateway fill, which reads clearly."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stacked chart: the key covers gateway outline, part card, stage box, arrow and seven numbered steps."
+        "evidence": "There is no stack; the key lists gateway outline, part fill, stage border and link-step arrow."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The swatch row and Steps columns sit directly on the white slide beneath the diagram, with no frame around them."
+        "evidence": "The legend row and Steps columns sit on the plain white background with no enclosing rectangle."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Steps match links by printed numbers 1-7, and swatches differ by heavy outline, plain fill, dashed outline and arrow glyph."
+        "evidence": "The key pairs a thick-bordered swatch, a dashed-outline swatch and an arrow glyph with text, and its numbered circles 1-7 match the markers on the connectors."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Key labels like 'Link step, numbered as in Steps' are dark grey on white and clearly readable."
+        "evidence": "Legend text such as 'Edge gateway, heavy outline' and step descriptions is dark on white, which reads strongly."
       }
     }
   },
@@ -152,6 +156,490 @@
           "legend-contrast": {
             "answer": "yes",
             "evidence": "Step text like 'Loads shift totals' is dark on white, above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:c9af08e3136d9763efb4237f49356098fb9953b2faf6cfde05c2d0780867f61e",
+      "checklist": "sha256:42351193325f6f1bae1c6e90572b56bfa504034f1f6162443d4bf810b3d8c836",
+      "images": {
+        "house": "sha256:d61f5df37b83c669472eac7e587d692a5e4558fa4659e3b7fa53329067f81894"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "iot-edge-device-fan-in": {
+            "answer": "yes",
+            "evidence": "Vibration, Temperature and Pressure sensor device groups each send a numbered link (1, 2, 3) into the single 'Line 3 gateway'."
+          },
+          "iot-edge-edge-cloud-zones": {
+            "answer": "yes",
+            "evidence": "Dashed stages run Devices, Plant edge, Cloud ingestion, Cloud destinations left to right, with the gateway alone in 'Plant edge' and AWS IoT Core in 'Cloud ingestion'."
+          },
+          "iot-edge-buffer-location": {
+            "answer": "yes",
+            "evidence": "The gateway card itself reads '24-hour reading buffer', sitting before the step 4 MQTT uplink, and the title says it holds 24 hours of readings."
+          },
+          "iot-edge-link-protocol-roles": {
+            "answer": "yes",
+            "evidence": "Steps 1-3 say readings travel 'over Modbus' to the gateway; step 4 'Uploads batches over MQTT (publish and subscribe)' to AWS IoT Core."
+          },
+          "iot-edge-focus": {
+            "answer": "yes",
+            "evidence": "The single path follows sensor readings from devices through the gateway to IoT Core and three destinations; no management or control links are drawn."
+          },
+          "iot-edge-notation-key": {
+            "answer": "yes",
+            "evidence": "Key defines the heavy blue gateway outline, the grey Part card, the dashed Stage box and the arrow as numbered link step, with a Steps list for circles 1-7."
+          },
+          "iot-edge-step-order": {
+            "answer": "yes",
+            "evidence": "Numbers 1-3 sit on device-to-gateway links, 4 on the gateway-to-IoT Core uplink, and 5-7 on routes to Timestream, Redshift and Spike alarm."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each numbered circle sits on one connector, e.g. 6 on the IoT Core to Amazon Redshift line, matched by 'Loads shift totals' in Steps."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Step text uses 'readings' throughout, the same word as the title and the gateway's '24-hour reading buffer' and IoT Core's 'Routes readings'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the poster is a four-stage flow of device, gateway and cloud cards."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only established terms appear (IoT, MQTT, Modbus, AWS, Lambda); MQTT is glossed '(publish and subscribe)' and no abbreviation is invented."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Step text is dark on white and the white digits on black circles stand out; card text is dark on grey or mid-blue."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked chart: the key covers gateway outline, part card, stage box, arrow and seven numbered steps."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The swatch row and Steps columns sit directly on the white slide beneath the diagram, with no frame around them."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Steps match links by printed numbers 1-7, and swatches differ by heavy outline, plain fill, dashed outline and arrow glyph."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key labels like 'Link step, numbered as in Steps' are dark grey on white and clearly readable."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:c9af08e3136d9763efb4237f49356098fb9953b2faf6cfde05c2d0780867f61e",
+      "checklist": "sha256:ff194afe3f30e818b1fdc26fedd3c7cc5d07bbc613dee165e122b77fd8c7afbd",
+      "images": {
+        "house": "sha256:d61f5df37b83c669472eac7e587d692a5e4558fa4659e3b7fa53329067f81894"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "iot-edge-device-fan-in": {
+            "answer": "yes",
+            "evidence": "Three device-group cards (Vibration sensors on 12 pumps, Temperature sensors on 8 motors, Pressure sensors on 6 valves) feed the single Line 3 gateway via steps 1, 2 and 3."
+          },
+          "iot-edge-edge-cloud-zones": {
+            "answer": "yes",
+            "evidence": "Separate dashed regions labelled Devices, Plant edge, Cloud ingestion and Cloud destinations run left to right. The Greengrass gateway sits alone in Plant edge, and IoT Core sits on the cloud side of the gap."
+          },
+          "iot-edge-buffer-location": {
+            "answer": "yes",
+            "evidence": "The heavy-outlined Line 3 gateway card reads '24-hour reading buffer' and sits before step 4, the MQTT upload to AWS IoT Core."
+          },
+          "iot-edge-link-protocol-roles": {
+            "answer": "yes",
+            "evidence": "Steps 1 to 3 say 'over Modbus' for the devices to gateway. Step 4 says 'Uploads batches over MQTT (publish and subscribe)' for the gateway to IoT Core."
+          },
+          "iot-edge-focus": {
+            "answer": "yes",
+            "evidence": "Every link carries readings, and no management or control routes are drawn. The route ends at the three destinations (Timestream, Redshift, Spike alarm) that the title promises."
+          },
+          "iot-edge-notation-key": {
+            "answer": "no",
+            "evidence": "The links show only numbered badges whose meanings are in the Steps list. The blue heavy outline needs the key entry 'Edge gateway, heavy outline', so the notation cannot be read in place."
+          },
+          "iot-edge-step-order": {
+            "answer": "yes",
+            "evidence": "Badges 1 to 3 sit on the sensor-to-gateway links, 4 on the gateway-to-IoT Core uplink, and 5 to 7 on the IoT Core fan-out to Timestream, Redshift and Spike alarm."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each card carries its own bold name and type line (e.g. 'Spike alarm / FUNCTION, LAMBDA'), and each badge marks a single arrow."
+          },
+          "label-plain-terms": {
+            "answer": "no",
+            "evidence": "Step 6 says 'Loads shift totals' while the Amazon Redshift card it feeds says 'Shift reports', so the same data has two names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: grey part cards in four dashed stage regions with a numbered step list."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "MQTT is glossed in step 4 as 'publish and subscribe'. The other caps (GREENGRASS, LAMBDA, IoT in the product name) are established service names, and no invented short forms appear."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black text sits on the periwinkle gateway fill and on the light grey cards, and the type lines such as 'WAREHOUSE' are black, so everything passes AA."
+          },
+          "legend-only-if-needed": {
+            "answer": "no",
+            "evidence": "A separate key (Steps 1 to 7 plus four notation swatches) carries meanings that could have been labelled directly on the links and the gateway outline."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: the key lists link steps and notation swatches (heavy outline, Part, Stage, arrow), with no stacked segments."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The Steps list and the swatch row sit loose on white beneath the regions, with no frame drawn around them."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Steps match by numerals in the badges. The swatches differ by shape and stroke: a heavy blue outline for the gateway, a dashed outline for Stage and an arrow for Link step."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Entries such as 'Uploads batches over MQTT (publish and subscribe)' are black on white, and the badge numerals are white on black."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:c9af08e3136d9763efb4237f49356098fb9953b2faf6cfde05c2d0780867f61e",
+      "checklist": "sha256:2c446c092621aed04946756246351cc8bf2d79c938aa061104a1f9c3c4819f7f",
+      "images": {
+        "house": "sha256:d61f5df37b83c669472eac7e587d692a5e4558fa4659e3b7fa53329067f81894"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "iot-edge-device-fan-in": {
+            "answer": "yes",
+            "evidence": "Vibration, Temperature and Pressure sensor device groups send steps 1, 2 and 3 into the one Line 3 gateway card."
+          },
+          "iot-edge-edge-cloud-zones": {
+            "answer": "yes",
+            "evidence": "Dashed stage boxes Devices, Plant edge, Cloud ingestion and Cloud destinations run in order, and the gateway sits alone in 'Plant edge' while AWS IoT Core sits in the separate 'Cloud ingestion' box."
+          },
+          "iot-edge-buffer-location": {
+            "answer": "yes",
+            "evidence": "The highlighted Line 3 gateway card (GREENGRASS) reads '24-hour reading buffer' and sits before uplink step 4 to AWS IoT Core."
+          },
+          "iot-edge-link-protocol-roles": {
+            "answer": "yes",
+            "evidence": "Steps 1-3 read 'over Modbus' for device links and step 4 reads 'Uploads batches over MQTT (publish and subscribe)' for the gateway uplink."
+          },
+          "iot-edge-focus": {
+            "answer": "yes",
+            "evidence": "All seven steps carry readings from sensors through the gateway to Timestream, Redshift and the Spike alarm, the three destinations in the title; no control traffic is drawn."
+          },
+          "iot-edge-notation-key": {
+            "answer": "yes",
+            "evidence": "The key explains the heavy blue outline (edge gateway), grey Part fill, dashed Stage box and numbered link arrow, and none of its entries repeats a card name."
+          },
+          "iot-edge-notation-in-place": {
+            "answer": "n/a",
+            "evidence": "A legend is shown: Steps 1-7 with four notation swatches beneath the diagram."
+          },
+          "iot-edge-step-order": {
+            "answer": "yes",
+            "evidence": "Steps 1-3 are the device sends, 4 is the gateway uplink, and 5-7 are IoT Core routing to the stores and alarm, matching the telemetry order."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Every name heads its own grey card and each numbered disc sits on its link, e.g. 6 on the line into Amazon Redshift."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's '24 hours of readings' and 'three destinations' match the card text '24-hour reading buffer' and the 'Cloud destinations' stage with three cards."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: four dashed stage boxes holding device, gateway, ingestion and destination cards."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "MQTT is glossed in step 4 as 'publish and subscribe'; other short forms are product names (AWS, IoT)."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black text on the periwinkle gateway fill and on the pale grey cards reads well above 4.5:1."
+          },
+          "legend-only-if-needed": {
+            "answer": "no",
+            "evidence": "Link meanings such as 'Loads shift totals' could sit on the seven arrows, but are pushed into a separate Steps key."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: the key lists seven numbered link steps for a device-to-cloud flow."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The Steps entries and swatches sit on the white page with no enclosing frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Steps are matched by numerals in black discs; swatches by shape (heavy outline, dashed outline, arrow) rather than hue alone."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key text like 'Writes recent readings' is near-black on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:c9af08e3136d9763efb4237f49356098fb9953b2faf6cfde05c2d0780867f61e",
+      "checklist": "sha256:2c446c092621aed04946756246351cc8bf2d79c938aa061104a1f9c3c4819f7f",
+      "images": {
+        "house": "sha256:d61f5df37b83c669472eac7e587d692a5e4558fa4659e3b7fa53329067f81894"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "iot-edge-device-fan-in": {
+            "answer": "yes",
+            "evidence": "Three device-group cards (Vibration sensors on 12 pumps, Temperature sensors on 8 motors, Pressure sensors on 6 valves) send arrows 1, 2 and 3 into the one Line 3 gateway card."
+          },
+          "iot-edge-edge-cloud-zones": {
+            "answer": "yes",
+            "evidence": "Four dashed stage boxes run left to right, Devices, Plant edge (gateway), Cloud ingestion (AWS IoT Core) and Cloud destinations, so edge work and cloud work sit on either side of the Plant edge / Cloud ingestion split."
+          },
+          "iot-edge-buffer-location": {
+            "answer": "yes",
+            "evidence": "Inside the highlighted Line 3 gateway card the third line reads '24-hour reading buffer', and the card sits before arrow 4 to AWS IoT Core; the inputs show it retains vibration, temperature and pressure readings."
+          },
+          "iot-edge-link-protocol-roles": {
+            "answer": "yes",
+            "evidence": "The Steps list says steps 1-3 send readings 'over Modbus' to the gateway and step 4 'Uploads batches over MQTT (publish and subscribe)' from gateway to the INGESTION card, AWS IoT Core."
+          },
+          "iot-edge-focus": {
+            "answer": "yes",
+            "evidence": "The flow follows readings from sensors through the outlined gateway to AWS IoT Core and fans to Timestream, Redshift and Spike alarm, the three destinations in the title; no management or control routes appear."
+          },
+          "iot-edge-notation-key": {
+            "answer": "yes",
+            "evidence": "The key row explains the blue heavy-outline gateway fill, the grey 'Part' card fill, the dashed 'Stage' border and the arrow 'Link step', and the Steps list decodes each numbered badge; service icons sit inside named cards."
+          },
+          "iot-edge-notation-in-place": {
+            "answer": "n/a",
+            "evidence": "A legend is shown: a key row below the stages explains outline, Part, Stage and Link step, with a numbered Steps list beside it."
+          },
+          "iot-edge-step-order": {
+            "answer": "yes",
+            "evidence": "Badges 1-3 sit on the device-to-gateway links, 4 on gateway-to-IoT Core, and 5-7 on IoT Core links to Timestream, Redshift and Spike alarm, following the readings in order."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each card stacks its bold name, an uppercase role (DEVICE GROUP, INGESTION, STORE) and a detail line inside its own grey box, and step badges sit on the arrow they number."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Readings' is used throughout: the title's '24 hours of readings', the gateway's '24-hour reading buffer', IoT Core's 'Routes readings' and the steps 'Sends vibration readings', 'Writes recent readings'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the exhibit is four dashed stage columns of service cards joined by numbered arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Labels use established names (AWS, IoT Core, MQTT, Modbus, Greengrass, Lambda) and spell out shift totals, readings and motors in full; MQTT is glossed as publish and subscribe."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Card text is near-black on pale grey, the gateway card's dark navy text sits on a light periwinkle fill, and grey stage headings like 'Plant edge' on white remain clearly legible."
+          },
+          "legend-only-if-needed": {
+            "answer": "no",
+            "evidence": "A separate key row adds 'Part' and 'Stage' entries even though every card and dashed stage is already named in place, and route meanings sit in a Steps list rather than on the arrows."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: the key describes card fills, dashed stage borders and numbered link arrows in a flow diagram, not stacked segments."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key row (outline, Part, Stage, Link step) and the Steps list sit as plain text on the white page below the diagram with no frame drawn around them."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Key swatches repeat shape as well as colour: a heavy-outlined rectangle, a dashed rectangle and an arrow sample, and the Steps list uses the same numbered black circles as the arrows."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key and Steps text is dark grey-black on white and the step numbers are white on black circles, both high contrast."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:c9af08e3136d9763efb4237f49356098fb9953b2faf6cfde05c2d0780867f61e",
+      "checklist": "sha256:6c1114449c4f478282e4f09794d106441fcccb08ff58f6c0b579fe7703910ed4",
+      "images": {
+        "house": "sha256:d61f5df37b83c669472eac7e587d692a5e4558fa4659e3b7fa53329067f81894"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "iot-edge-device-fan-in": {
+            "answer": "yes",
+            "evidence": "Vibration, temperature and pressure sensor groups (on pumps, motors and valves) all feed the Line 3 gateway through steps 1, 2 and 3."
+          },
+          "iot-edge-edge-cloud-zones": {
+            "answer": "yes",
+            "evidence": "The columns read Devices, Plant edge, Cloud ingestion and Cloud destinations, with the Greengrass gateway in the Plant edge column and AWS IoT Core in Cloud ingestion."
+          },
+          "iot-edge-buffer-location": {
+            "answer": "yes",
+            "evidence": "The Line 3 gateway card in Plant edge reads '24-hour reading buffer' and sits before uplink step 4 to IoT Core, so it retains 24 hours of sensor readings."
+          },
+          "iot-edge-link-protocol-roles": {
+            "answer": "yes",
+            "evidence": "Steps 1 to 3 say the sensors send 'over Modbus', and step 4 says the gateway 'Uploads batches over MQTT (publish and subscribe)' to IoT Core."
+          },
+          "iot-edge-focus": {
+            "answer": "yes",
+            "evidence": "The single route carries sensor readings from the gateway to IoT Core and then to Timestream, Redshift and the Spike alarm. No management or control routes are drawn."
+          },
+          "iot-edge-notation-key": {
+            "answer": "yes",
+            "evidence": "The key explains the heavy blue edge-gateway outline, the grey Part fill, the dashed Stage box and the numbered link arrow, and the product icons sit in cards that name them."
+          },
+          "iot-edge-notation-in-place": {
+            "answer": "n/a",
+            "evidence": "A legend is shown: the row next to Steps lists the edge gateway outline, Part, Stage and Link step, so the no-legend condition is absent."
+          },
+          "iot-edge-step-order": {
+            "answer": "yes",
+            "evidence": "Steps 1-3 run from the sensor groups to the gateway, step 4 runs from the gateway to IoT Core and steps 5-7 run from IoT Core to the three destinations."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each part name (Vibration sensors, Line 3 gateway, AWS IoT Core, Amazon Redshift) heads its own card, and the step circles sit on the links they number."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's 'holds 24 hours of readings' matches the gateway's '24-hour reading buffer', and its 'three destinations' matches the Cloud destinations column."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the image shows sensor, gateway, ingestion and destination cards linked by numbered arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The only abbreviations are standard ones (AWS, IoT, MQTT), and MQTT is glossed in place as 'publish and subscribe'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark text on the blue-tinted gateway card and on the pale grey part cards has strong contrast."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key: the key shows four notation swatches and seven numbered link steps."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key swatches and step list sit directly on white below the stage columns, with no frame around them."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The gateway entry is described as a 'heavy outline', Stage uses a dashed border and the link uses an arrowhead, so the entries match by line weight and style as well as colour."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key labels such as 'Edge gateway, heavy outline' and 'Link step, numbered as in Steps' are dark text on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:c9af08e3136d9763efb4237f49356098fb9953b2faf6cfde05c2d0780867f61e",
+      "checklist": "sha256:6c1114449c4f478282e4f09794d106441fcccb08ff58f6c0b579fe7703910ed4",
+      "images": {
+        "house": "sha256:d61f5df37b83c669472eac7e587d692a5e4558fa4659e3b7fa53329067f81894"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "iot-edge-device-fan-in": {
+            "answer": "yes",
+            "evidence": "Three DEVICE GROUP cards, Vibration (12 pumps), Temperature (8 motors) and Pressure (6 valves), feed steps 1-3 into the one Line 3 gateway card."
+          },
+          "iot-edge-edge-cloud-zones": {
+            "answer": "yes",
+            "evidence": "Dashed stages run Devices, Plant edge, Cloud ingestion, Cloud destinations; the gateway sits alone in Plant edge and step 4 crosses into the named Cloud ingestion stage."
+          },
+          "iot-edge-buffer-location": {
+            "answer": "yes",
+            "evidence": "The heavy-outlined Line 3 gateway card (GATEWAY, GREENGRASS) reads '24-hour reading buffer' and sits before the step 4 MQTT upload to AWS IoT Core."
+          },
+          "iot-edge-link-protocol-roles": {
+            "answer": "yes",
+            "evidence": "Steps 1-3 say 'over Modbus' from sensors to gateway, while step 4 says 'Uploads batches over MQTT (publish and subscribe)' from gateway to AWS IoT Core."
+          },
+          "iot-edge-focus": {
+            "answer": "yes",
+            "evidence": "Steps 1-7 all carry readings from devices to Timestream, Redshift and the Spike alarm, matching the title's three destinations; no management or control routes are drawn."
+          },
+          "iot-edge-notation-key": {
+            "answer": "yes",
+            "evidence": "The key explains the heavy-outlined edge gateway, the grey Part fill, the dashed Stage frame and the numbered link arrow; service logos are named by each card's title, so none are repeated."
+          },
+          "iot-edge-notation-in-place": {
+            "answer": "n/a",
+            "evidence": "A legend is shown: Steps 1-7 with swatches for Edge gateway, Part, Stage and Link step below the four stages."
+          },
+          "iot-edge-step-order": {
+            "answer": "yes",
+            "evidence": "Steps 1-3 run from the three sensor groups into the gateway, 4 uploads to AWS IoT Core, and 5-7 fan out to the cloud destinations, in telemetry order."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each numbered badge sits on one connector, e.g. 7 on the line from AWS IoT Core down to Spike alarm, matching 'Passes motor readings'."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Step text echoes card wording: 'Writes recent readings' to Timestream ('Last 30 days'), 'Loads shift totals' to Redshift ('Shift reports'), 'readings' matching the gateway's reading buffer."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: eight grey part cards in four dashed stages with numbered links."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "MQTT is glossed as '(publish and subscribe)' in step 4; other terms like GREENGRASS, LAMBDA and IoT are product names, with no coined short forms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black text on light grey cards and on the medium-blue gateway card both clear 4.5:1."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked segments: the key is seven numbered link steps and four notation swatches."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The Steps list and swatches run in open rows on the white page with no frame around them."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Steps match by number, and the gateway entry names its 'heavy outline' while Stage uses a dashed-frame shape, not colour alone."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key text such as 'Uploads batches over MQTT' is black on white, well above 4.5:1."
           }
         }
       }

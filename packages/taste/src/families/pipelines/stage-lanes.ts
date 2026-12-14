@@ -70,7 +70,7 @@ export function laneNamesOf(
     labels,
     cardY,
     xs,
-    columnWidth,
+    widths,
     clearance,
   }: {
     readonly names: readonly string[]
@@ -84,7 +84,7 @@ export function laneNamesOf(
     readonly labels: ReadonlyMap<string, string>
     readonly cardY: (cell: Cell) => number
     readonly xs: readonly number[]
-    readonly columnWidth: number
+    readonly widths: readonly number[]
     readonly clearance: number
   },
   kit: Kit,
@@ -100,7 +100,7 @@ export function laneNamesOf(
   const skips = drops.flatMap(({ name, from, to }) => {
     const label = kit.labelSize(labels.get(name)!)
     const middle = (cardY(from) + cardHeight + cardY(to)) / 2
-    const centre = xs[from.stage]! + columnWidth / 2
+    const centre = xs[from.stage]! + widths[from.stage]! / 2
     return names
       .map((_, row) => row)
       .filter((row) => row > from.row && row <= to.row)
@@ -120,7 +120,7 @@ export function laneNamesOf(
     ...lanes,
     ...rulesOf(
       rows,
-      { width: xs.at(-1)! + columnWidth, gap: clearance, skips },
+      { width: xs.at(-1)! + widths.at(-1)!, gap: clearance, skips },
       kit.number("{part.reference-line.weight}"),
       kit,
     ),

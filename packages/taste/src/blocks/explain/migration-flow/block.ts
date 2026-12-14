@@ -1,12 +1,13 @@
-import { BlockPropertyError, counts, filled, items } from "../../../tree/index.js"
-import { linkKey } from "../../../families/labels/index.js"
+import { BlockPropertyError, counts, filled, items, names } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import {
   buildStageBlock,
+  lanesInOrder,
   stageFormOf,
   stageSize,
   type StageBlock,
   type StageInput,
+  stageFills,
 } from "../../../families/pipelines/index.js"
 import type { ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
@@ -18,8 +19,8 @@ const parts = [
     lane: "Before cutover",
     type: "Source",
     technology: "Oracle Database 19c",
-    does: "2.1 terabytes",
-    icon: "aws/corporate-data-center",
+    does: "Serves the app, 2.1 terabytes",
+    icon: "lucide/server",
   },
   {
     name: "AWS DMS",
@@ -28,7 +29,7 @@ const parts = [
     type: "Migration tool",
     technology: "Database Migration Service (DMS)",
     does: "Full load, then sync",
-    icon: "aws/dms",
+    icon: "lucide/arrow-right-left",
   },
   {
     name: "orders replica",
@@ -37,7 +38,7 @@ const parts = [
     type: "Target",
     technology: "Aurora PostgreSQL",
     does: "In sync until cutover",
-    icon: "aws/aurora",
+    icon: "lucide/database",
   },
   {
     name: "orders primary",
@@ -46,7 +47,7 @@ const parts = [
     type: "Live",
     technology: "Aurora PostgreSQL",
     does: "Serves the orders app",
-    icon: "aws/aurora",
+    icon: "lucide/database",
   },
 ] satisfies readonly ZonePart[]
 
@@ -121,14 +122,11 @@ const spec: StageBlock = {
   splitBy: () =>
     "To fit it, split the move by workload or migration wave, with source, tool, target and cutover in each",
   cardStyle: (part) => (live(part) ? highlighted : quiet),
-  key: [
-    { part: "swatch", props: { mark: "group" }, words: "Role" },
-    { part: "swatch", props: { mark: "highlighted-node" }, words: "Shaded: live after cutover" },
-    { part: "arrow", words: linkKey("Move: data or action", "transport") },
-  ],
+  key: [],
   posterKey: [
     { part: "swatch", props: { mark: "group" }, words: "Role" },
     { part: "swatch", props: { mark: "highlighted-node" }, words: "Shaded: live after cutover" },
+    { part: "swatch", props: { mark: "part" }, words: "Part" },
     { part: "arrow", words: "Move, numbered in Steps" },
   ],
   minimum: { w: "{sizing.migrationFlow.minimum.w}", h: "{sizing.migrationFlow.minimum.h}" },
@@ -156,14 +154,17 @@ export const migrationFlow = defineBlock({
   checkLines: true,
   purpose: "Move a named workload from source through a migration tool to its cloud target and cutover.",
   guidance:
-    "Use to show how one workload or dataset moves to the cloud. Name three stages in order through elements.layer: the source, the migration or replication tool, then the cloud target. Name each source and target system with its technology. Set type to Migration tool on each tool and name its transfer mode in its does, such as Full load, then sync. Put the replication path in the first lane and the live destination in a second lane, such as Before cutover and After cutover. Set type to Live on the destination in service after cutover, and link the replicated target straight down to it with the action that makes it live in says, such as Cutover: repoint app. Use two words or more in says, and use over for how it travels. Size auto turns a larger move, up to 18 parts, into a poster on a wide slide. For general data movement use data-pipeline; to compare current and target architectures use migration-current-target. Write the finding the move shows in title.",
+    "Use to show how one workload or dataset moves to the cloud. Name three stages in order through elements.layer: the source, the migration or replication tool, then the cloud target. Name each source and target system with its technology. Set type to Migration tool on each tool and name its transfer mode in its does, such as Full load, then sync. Put the replication path in the first lane and the live destination in a second lane, such as Before cutover and After cutover. Set type to Live on the destination in service after cutover, and link the replicated target straight down to it with the action that makes it live in says, such as Cutover: repoint app. Use two words or more in says, and use over for how it travels. Size auto turns a larger move, up to 18 parts, into a poster on a wide slide. For general data movement use data-pipeline; to compare current and target architectures use migration-current-target. Write the finding the move shows in title. List the parts of the one relationship to light in path, in order, or set path to [] to light none; a path naming no part lights the cutover.",
   layout: "graph",
+  leastWhenNarrow: true,
+  fill: (props, kit) => (formOf(props) === "poster" ? [] : stageFills(kit, props.elements, props.links, props)),
   fitWidth: true,
   formOf,
   minimum: { w: "{sizing.migrationFlow.minimum.w}", h: "{sizing.migrationFlow.minimum.h}" },
   props: {
     size: stageSize,
     title: filled("Oracle serves orders until the app is repointed"),
+    path: names(["orders replica", "orders primary"], { min: 0, max: 6 }),
     elements: items(
       ["name", "layer", "type", "technology", "does"],
       parts,
@@ -183,6 +184,19 @@ export const migrationFlow = defineBlock({
     }))
     const destinations = new Set(input.elements.filter(live).map(({ name }) => name.trim()))
     const cardStyle = (part: ZonePart) => (destinations.has(part.name.trim()) ? highlighted : quiet)
-    return buildStageBlock({ ...spec, cardStyle }, { ...input, elements } as StageInput, kit, width)
+    const named = new Map(input.elements.map((part) => [part.name.trim(), part]))
+    const cutover = ({ to }: ZoneLink) => {
+      const target = named.get(to.trim())
+      return target !== undefined && live(target)
+    }
+    return buildStageBlock(
+      { ...spec, slide: { ...slide, stages: slide.stages + 1 }, cardStyle, lit: () => cutover },
+      {
+        ...input,
+        elements: formOf(input) === "poster" ? elements : lanesInOrder(elements, () => "Release"),
+      } as StageInput,
+      kit,
+      width,
+    )
   },
 })

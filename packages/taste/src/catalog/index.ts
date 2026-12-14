@@ -33,6 +33,7 @@ import type { definitions } from "./block-list.js"
 import { blockDefinitions, definitionNamed } from "./block-names.js"
 import { guideOf } from "./block-guide.js"
 import { resolvedMinimum } from "./block-minimums.js"
+import { narrowAware } from "./in-room.js"
 import { laidOut, laidSteps } from "./laid-out.js"
 import type { Laid, Room } from "../families/kit/index.js"
 import { heightNote, routeNote, type Verdict } from "./block-advice.js"
@@ -236,7 +237,7 @@ function plainAt(origin: Props["origin"], deck: Deck, room: Room) {
   const form = origin.form !== undefined && definition.forms.includes(origin.form) ? origin.form : definition.forms[0]!
   const width = definition.fitWidth === true ? room.w : undefined
   const draw = drawing(definition, savedProps(definition, origin), deck)
-  const level = definition.clash && chooser(definition, draw, deck)(room).level
+  const level = definition.clash || definition.leastWhenNarrow ? chooser(definition, draw, deck)(room).level : undefined
   return { definition, plain: draw(form, width, level, heightOf(definition, room)) }
 }
 
@@ -259,7 +260,7 @@ export const spareOf = (origin: Props["origin"], deck: Deck, room: Room & { read
 function chooser(definition: Definition, draw: Draw, deck: Deck) {
   const { forms } = definition
   const drawn = new Map<string, TreeNode>()
-  return (room: Room): Choice => {
+  const choose = (room: Room): Choice => {
     const width = definition.fitWidth === true ? room.w : undefined
     const height = heightOf(definition, room)
     const base = draw.levels - 1
@@ -287,6 +288,7 @@ function chooser(definition: Definition, draw: Draw, deck: Deck) {
     const across = room.w === undefined ? {} : { w: room.w }
     return fitsRoom(tree, across) ? { tree, laid: measured(tree, across, deck, definition) } : { tree }
   }
+  return narrowAware(definition, deck, choose, (tree, within) => measured(tree, within, deck, definition))
 }
 
 function tightened(definition: Definition, raw: unknown, room: Room, deck: Deck, fault: string) {

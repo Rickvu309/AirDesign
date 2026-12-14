@@ -70,6 +70,16 @@ describe("the service tile", () => {
       expect(doom.propOf(drawn.layer(`API ${each}`).stored, "text")?.style).not.toBe(undefined)
   })
 
+  it("draws only the tile, named for routes, when a family lays out the words itself, and the whole service otherwise", () => {
+    const whole = drawnPart(service({}), house)
+    const alone = drawnPart(service({ only: "tile" }), house)
+    expect(alone.problems).toEqual([])
+    expect(alone.layer("API").box).toMatchObject({ w: 140, h: 140 })
+    expect(() => alone.layer("API name")).toThrow()
+    expect(() => whole.layer("API name")).not.toThrow()
+    expect(drawnPart(service({ only: "all" }), house).layer("API name").box).toEqual(whole.layer("API name").box)
+  })
+
   it("sizes the tile from the spec for a hub, a compact column and a row, and in a row names the whole footprint so routes go round the words", () => {
     const side = (tile: string, layer = "API") => drawnPart(service({ tile }), house).layer(layer).box.w
     expect([side("spacious"), side("hub"), side("compact"), side("row", "API tile")]).toEqual([140, 156, 120, 80])

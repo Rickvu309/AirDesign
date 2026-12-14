@@ -1,5 +1,4 @@
-import { peerGap, zonePadding } from "../../../../testing/measures/pipeline-columns.js"
-import { elementNameSize } from "../../../../testing/measures/stage-names.js"
+import { elementNameSize, peerGap, zonePadding } from "../../../../testing/measures/pipeline-columns.js"
 
 export const iotEdge = {
   "iot-edge-element-name-size": elementNameSize,

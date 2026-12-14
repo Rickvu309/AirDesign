@@ -13,13 +13,13 @@ const partSamples = {
   cell: "table",
   header: "list",
   label: "bar",
-  legend: "agent-architecture",
+  legend: ["event-driven", "poster"],
   "list-item": "list",
   node: "flowchart",
   "source-line": "bar",
   tag: "kanban",
   "value-label": "column",
-} satisfies Record<keyof typeof partMeasures, string>
+} satisfies Record<keyof typeof partMeasures, string | readonly [string, string]>
 
 describe("quality card measurements", () => {
   it("has an evaluator for every card measure, including parts", () => {
@@ -40,7 +40,8 @@ describe("quality card measurements", () => {
 
   it.each(Object.entries(partSamples))("reads the %s measurements from the %s drawing", (part, sample) => {
     const format = formats[0]!
-    const layers = layersOf(sample, style("clinical")!.theme, format)
+    const [block, variant] = typeof sample === "string" ? [sample] : sample
+    const layers = layersOf(block, style("clinical")!.theme, format, variant)
     const card = cards().get(part)!
     for (const { id } of card.measures) {
       const values = measures[part]![id]!(layers, format.size)

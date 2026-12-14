@@ -1,8 +1,7 @@
-import { BlockPropertyError, filled, items, text } from "../../../tree/index.js"
+import { BlockPropertyError, filled, items, text, names } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
-import { linkKey } from "../../../families/labels/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { stageLayout } from "../../../families/pipelines/index.js"
+import { stageLayout, stageSlide, pathLights, stageFills } from "../../../families/pipelines/index.js"
 import type { ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 
@@ -16,7 +15,7 @@ const parts = [
     type: "Producer",
     technology: "Fargate",
     does: "",
-    icon: "aws/fargate",
+    icon: "lucide/mouse-pointer-click",
   },
   ...[0, 1].map((at) => ({
     name: `clickstream-${String(at)}`,
@@ -24,7 +23,7 @@ const parts = [
     type: "Partition",
     technology: "Kafka",
     does: "",
-    icon: "aws/msk",
+    icon: "lucide/layers",
   })),
   ...[1, 2].map((at) => ({
     name: `sessionizer-${String(at)}`,
@@ -32,7 +31,7 @@ const parts = [
     type: "Member",
     technology: "Fargate",
     does: "",
-    icon: "aws/fargate",
+    icon: "lucide/cog",
   })),
 ] satisfies readonly ZonePart[]
 
@@ -41,7 +40,7 @@ const links = [
   ...[0, 1].map((at) => ({
     from: `clickstream-${String(at)}`,
     to: `sessionizer-${String(at + 1)}`,
-    says: "Owned clicks",
+    says: "Read assigned partition",
     over: "Kafka",
   })),
 ] satisfies readonly ZoneLink[]
@@ -109,12 +108,15 @@ export const streamingPipeline = defineBlock({
   checkLines: true,
   purpose: "Map a keyed topic's partitions to the consumer-group members that own them.",
   guidance:
-    "Use for continuous processing of one keyed topic. List stages left to right through elements.layer: a producer, the topic, then the consumer group, and on a wide slide one more stage such as a sink. Give each partition type Partition and the topic name as its layer, and link each partition to the one group member that owns it. Link the producer to the topic by its layer name, or to each partition. Set key to the partition key and retention to how long records stay. Set window to the record key and time basis, such as 5-minute event-time windows by session_id, or set checkpoint to the state and offsets a restore brings back. Use up to four partitions. Use two words or more in says and how it travels in over. For batch ingest or lakehouse tiers, use data-pipeline. Write the finding the lanes show in title.",
+    "Use for continuous processing of one keyed topic. List stages left to right through elements.layer: a producer, the topic, then the consumer group, and on a wide slide one more stage such as a sink. Give each partition type Partition and the topic name as its layer, and link each partition to the one group member that owns it. Link the producer to the topic by its layer name, or to each partition. Set key to the partition key and retention to how long records stay. Set window to the record key and time basis, such as 5-minute event-time windows by session_id, or set checkpoint to the state and offsets a restore brings back. Use up to four partitions. Use two words or more in says and how it travels in over. For batch ingest or lakehouse tiers, use data-pipeline. Write the finding the lanes show in title. List the parts of the one relationship to light in path, in order, or set path to [] to light none; a path naming no part lights each partition's link to its member.",
   layout: "graph",
+  leastWhenNarrow: true,
+  fill: (props, kit) => stageFills(kit, props.elements, props.links, props),
   fitWidth: true,
   minimum: { w: "{sizing.streamingPipeline.minimum.w}", h: "{sizing.streamingPipeline.minimum.h}" },
   props: {
     title: filled("Each sessionizer member owns one clickstream partition"),
+    path: names(["clickstream-0", "clickstream-1", "sessionizer-1", "sessionizer-2"], { min: 0, max: 6 }),
     elements: items(["name", "layer", "type", "technology", "does"], parts, { min: 3, max: 10 }, ["icon"]),
     links: items(["from", "to", "says", "over"], links, { min: 3, max: 10 }),
     key: filled("session_id"),
@@ -132,7 +134,7 @@ export const streamingPipeline = defineBlock({
   },
   variants: [],
   advice: "Shorten a link label, or split the topic or consumer group over two slides.",
-  build: ({ title, elements, links, key, retention, window, checkpoint }, kit, _form, width) => {
+  build: ({ title, path, elements, links, key, retention, window, checkpoint }, kit, _form, width) => {
     checkPolicy(key.trim(), window.trim(), checkpoint.trim())
     const stages = new Set(elements.map(({ layer }) => layer.trim()))
     const most = kit.number("{sizing.streamingPipeline.stages}")
@@ -154,6 +156,7 @@ export const streamingPipeline = defineBlock({
     const w = Math.min(body, Math.max(kit.number("{sizing.streamingPipeline.minimum.w}"), width ?? body))
     const child = stageLayout(
       {
+        title,
         parts: elements,
         gutterLimit: kit.number("{sizing.streamingPipeline.gutter.max}"),
         labelLines: kit.number("{sizing.streamingPipeline.labelLines}"),
@@ -165,37 +168,14 @@ export const streamingPipeline = defineBlock({
         width: w,
         limits: { most, across: kit.number("{sizing.streamingPipeline.lanes}") },
         cardStyle: () => ({ tone: "quiet" }),
+        lights: pathLights(path, elements, ({ from }) =>
+          elements.some((part) => part.name.trim() === from.trim() && partition(part)),
+        ),
         notes,
         refuse,
       },
       kit,
     ).child
-    const aligned = {
-      box: { x: 0, y: 0, w: child.props.box.w, h: 0, rotation: 0, flipH: false, flipV: false },
-      sizing: { w: "fixed", h: "hug" },
-    } satisfies Parameters<Kit["part"]>[2]
-    const heading = kit.part("label", { name: "Finding", text: title, size: "heading", align: "center" }, aligned)
-    const legend = kit.part(
-      "legend",
-      {
-        name: "Key",
-        sampleSize: "diagram",
-        entries: [
-          { part: "swatch", props: { mark: "group" }, words: "Stage" },
-          { part: "arrow", words: linkKey("Records", "protocol") },
-        ],
-      },
-      aligned,
-    )
-    return {
-      type: "frame",
-      name: "Streaming pipeline",
-      props: {
-        box: { x: 0, y: 0, w, h: kit.number("{layout.region.body.h}"), rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "fixed" },
-        layout: { mode: "column", gap: "{gap.group}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "center-center" },
-      },
-      children: [heading, child, legend],
-    }
+    return stageSlide(kit, { name: "Streaming pipeline", title, child, w })
   },
 })

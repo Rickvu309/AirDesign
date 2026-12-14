@@ -416,16 +416,7 @@ describe("architecture refusals name the exact change", () => {
       /need \d+ px of height and it holds 680 px\. Over by \d+ px\. Cheapest cut that fits: set title to ""/u,
     )
     expect(said("hpc-cluster", { ...hpcCluster, title: "" })).toBeUndefined()
-    const many = said("multi-agent-system", multiAgent)!
-    expect(many).toMatch(
-      /Over by \d+ px\. Cheapest cut that fits: leave does empty on Planning lead, and leave icon empty on elements, and leave runtime empty\./u,
-    )
-    const icons = (multiAgent.elements as Entry[]).map((each, at) => ({
-      ...each,
-      icon: "",
-      ...(at === 0 ? { does: "" } : {}),
-    }))
-    expect(said("multi-agent-system", { ...multiAgent, elements: icons, runtime: "" })).toBeUndefined()
+    expect(said("multi-agent-system", multiAgent)).toBeUndefined()
   })
 
   it("names a part that shares its layer's name and says how to rename it", () => {

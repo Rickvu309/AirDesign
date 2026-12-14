@@ -1,88 +1,76 @@
 {
   "block": "event-driven",
-  "definition": "sha256:f99ace0df88e8f7044a9ee03a7e6177040713110f5a48c58772085cd0663ff95",
-  "checklist": "sha256:b112ec4eccb13862185b466fe71d0703c4e632c5e231e342b887c1b765674ffd",
+  "definition": "sha256:c45b5a215cb400d49a2b73746cbc23625e71f54889fcee1c9856f6b7dceb25bc",
+  "checklist": "sha256:7eaab15b3f4d3180530be80851be683798b0ca72c50d2f6cdb403f4b387cdbe9",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-14",
   "images": {
-    "house": "sha256:93b9e5fbc5484bfe3519eb721afa312aecbc1e034d532cec4b69d2e12ca430e3"
+    "house": "sha256:73f7bd74b208e46ab3e7e7183183e0b631325cedcb456e3b6b91c3bb00d17deb"
   },
   "answers": {
     "house": {
       "event-driven-titled-path": {
         "answer": "yes",
-        "evidence": "Title 'Order events fan out to separate subscriptions' names the order event family being followed."
+        "evidence": "Title Each subscription gets a copy of every order event names the order event family followed."
       },
       "event-driven-broker-fan-out": {
         "answer": "yes",
-        "evidence": "Checkout and Payments send into the single orders topic, which copies to shipping-sub and email-sub, ending at Shipping and Email consumers."
+        "evidence": "Checkout and Payments publish into the orders topic, which fans out to shipping-sub and email-sub and then to Shipping and Email consumers."
       },
       "event-driven-topic-event-types": {
         "answer": "yes",
-        "evidence": "The orders topic card carries 'Order placed, Order paid' as event types on its own line, distinct from the topic name 'orders'."
+        "evidence": "The orders topic caption lists Order placed and Order paid, distinct from the topic name orders."
       },
       "event-driven-subscription-identity": {
         "answer": "yes",
-        "evidence": "shipping-sub (keeps 7 days) and email-sub (retries 5 times) are separate named subscription cards, each linked by its own arrow to one consumer."
+        "evidence": "shipping-sub (Keeps 7 days) and email-sub (Retries 5 times) are separate named subscription tiles, each linked to one consumer."
       },
       "event-driven-flow-order": {
         "answer": "yes",
-        "evidence": "Four dashed columns read left to right: Publishers, Topic, Subscriptions, Consumers, with arrows labelled send, copy, pull/push."
+        "evidence": "Columns read Publishers, Topic, Subscriptions, Consumers from left to right, matching the hand-off order."
       },
       "event-driven-scenario-focus": {
         "answer": "yes",
-        "evidence": "Only the orders topic and its two subscriptions and consumers appear; no other brokers or service internals are drawn."
+        "evidence": "Only the orders topic and its two subscriptions and consumers are drawn, grouped in a Pub/Sub panel, with no other brokers or internals."
       },
       "event-driven-notation-key": {
+        "answer": "n/a",
+        "evidence": "No legend is shown; the slide has a Pub/Sub group tab, column headers and labelled edges."
+      },
+      "event-driven-notation-in-place": {
         "answer": "yes",
-        "evidence": "Key under the diagram explains the dashed Stage border, the blue shaded fan-out box and the hand-off arrow; nothing else uses a distinct mark."
+        "evidence": "Edges name their action (Publish Order placed, Pull Order events, Push Order events), the blue Copy routes are the per-subscription copy in the title, and the Pub/Sub group is named on its tab."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Every card has a bold visible name: Checkout, Payments, orders, shipping-sub, email-sub, Shipping, Email."
+        "evidence": "All nodes carry bold names: Checkout, Payments, orders, shipping-sub, email-sub, Shipping, Email."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy card text on pale grey or light blue fills, and grey stage headings on white, read clearly above 4.5:1."
+        "evidence": "Black bold names and dark text on white or pale grey panel, readable throughout."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Arrow labels such as 'Order placed send' and 'Order events pull' sit on the connector they describe, naming the event and the action."
+        "evidence": "Labels sit on their own edge, such as Pull Order events on the line from shipping-sub to Shipping."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Event names 'Order placed' and 'Order paid' on arrows match the topic card text, and consumer names match their cards."
+        "evidence": "Edge words Order placed and Order paid match the topic captions, and Order events matches the title wording."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the slide shows service cards and arrows in four dashed columns."
+        "evidence": "No horizontal bars: icon tiles are joined by routed arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Labels use plain words (send, copy, pull, push); 'PUB/SUB' and 'CLOUD RUN' are product names, no invented abbreviation."
+        "evidence": "Only Pub/Sub and Cloud Run are used, both real product names; no invented shortening."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark label text sits on white or pale fills along the connectors, high contrast."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack: the key has three items (dashed stage, blue shaded box, arrow), not stacked segments."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The key is a plain row below the diagram with no enclosing frame or background panel."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Each entry is a differently shaped swatch (dashed outline, blue bordered box, arrow) with a text description beside it."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Dark key text on white background, clearly legible."
+        "evidence": "Dark grey and black text on white, with bold blue Copy labels on white."
       }
     }
   },
@@ -283,6 +271,302 @@
           "event-driven-notation-key": {
             "answer": "yes",
             "evidence": "Key has three entries: dashed Stage box, blue-bordered shaded box (fans each event out to every subscription) and grey hand-off arrow. These cover the dashed stage frames, the shaded orders topic and the elbow arrows. Pub/Sub and Cloud Run icons sit inside cards that name them and are not repeated in the key."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:f99ace0df88e8f7044a9ee03a7e6177040713110f5a48c58772085cd0663ff95",
+      "checklist": "sha256:b112ec4eccb13862185b466fe71d0703c4e632c5e231e342b887c1b765674ffd",
+      "images": {
+        "house": "sha256:93b9e5fbc5484bfe3519eb721afa312aecbc1e034d532cec4b69d2e12ca430e3"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "event-driven-titled-path": {
+            "answer": "yes",
+            "evidence": "Title 'Order events fan out to separate subscriptions' names the order event family being followed."
+          },
+          "event-driven-broker-fan-out": {
+            "answer": "yes",
+            "evidence": "Checkout and Payments send into the single orders topic, which copies to shipping-sub and email-sub, ending at Shipping and Email consumers."
+          },
+          "event-driven-topic-event-types": {
+            "answer": "yes",
+            "evidence": "The orders topic card carries 'Order placed, Order paid' as event types on its own line, distinct from the topic name 'orders'."
+          },
+          "event-driven-subscription-identity": {
+            "answer": "yes",
+            "evidence": "shipping-sub (keeps 7 days) and email-sub (retries 5 times) are separate named subscription cards, each linked by its own arrow to one consumer."
+          },
+          "event-driven-flow-order": {
+            "answer": "yes",
+            "evidence": "Four dashed columns read left to right: Publishers, Topic, Subscriptions, Consumers, with arrows labelled send, copy, pull/push."
+          },
+          "event-driven-scenario-focus": {
+            "answer": "yes",
+            "evidence": "Only the orders topic and its two subscriptions and consumers appear; no other brokers or service internals are drawn."
+          },
+          "event-driven-notation-key": {
+            "answer": "yes",
+            "evidence": "Key under the diagram explains the dashed Stage border, the blue shaded fan-out box and the hand-off arrow; nothing else uses a distinct mark."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every card has a bold visible name: Checkout, Payments, orders, shipping-sub, email-sub, Shipping, Email."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy card text on pale grey or light blue fills, and grey stage headings on white, read clearly above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Arrow labels such as 'Order placed send' and 'Order events pull' sit on the connector they describe, naming the event and the action."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Event names 'Order placed' and 'Order paid' on arrows match the topic card text, and consumer names match their cards."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the slide shows service cards and arrows in four dashed columns."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Labels use plain words (send, copy, pull, push); 'PUB/SUB' and 'CLOUD RUN' are product names, no invented abbreviation."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark label text sits on white or pale fills along the connectors, high contrast."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: the key has three items (dashed stage, blue shaded box, arrow), not stacked segments."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key is a plain row below the diagram with no enclosing frame or background panel."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Each entry is a differently shaped swatch (dashed outline, blue bordered box, arrow) with a text description beside it."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark key text on white background, clearly legible."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:20f568c1a3f79d511224ac575184d57af1a694b9b7b3bfa41f760139be2180bd",
+      "checklist": "sha256:d7646145cce9d796def07208906a15f4de5a807f83d337561d285c912f37afda",
+      "images": {
+        "house": "sha256:b26b48db3d5e98d01bb2b7d4f907e9ee435cee255c5aeaad805b9ea963a65729"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "event-driven-titled-path": {
+            "answer": "yes",
+            "evidence": "Title 'Each subscription gets a copy of every order event' names the order event family followed."
+          },
+          "event-driven-broker-fan-out": {
+            "answer": "yes",
+            "evidence": "Checkout and Payments publish into the 'orders' topic, which splits by blue 'Copy' arrows to shipping-sub and email-sub, then on to Shipping and Email."
+          },
+          "event-driven-topic-event-types": {
+            "answer": "yes",
+            "evidence": "Topic named 'orders' carries the event types 'Order placed, Order paid', written as a separate line from the topic name."
+          },
+          "event-driven-subscription-identity": {
+            "answer": "yes",
+            "evidence": "shipping-sub ('Keeps 7 days') and email-sub ('Retries 5 times') each have their own inbox node linked to the orders topic and to one consumer."
+          },
+          "event-driven-flow-order": {
+            "answer": "yes",
+            "evidence": "Columns Publishers, Topic, Subscriptions, Consumers run left to right in hand-off order."
+          },
+          "event-driven-scenario-focus": {
+            "answer": "yes",
+            "evidence": "Only the order flow is drawn: two publishers, one topic, two subscriptions, two consumers inside a Pub/Sub group; no other brokers or service internals."
+          },
+          "event-driven-notation-key": {
+            "answer": "yes",
+            "evidence": "Routes are labelled Publish, Copy, Pull, Push; the blue Copy arrows are the fan-out the title follows; the grey Pub/Sub panel carries its name on a tab."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All eight nodes bold-named: Checkout, Payments, orders, shipping-sub, email-sub, Shipping, Email."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Bold dark names on white or pale grey panel; blue 'Copy' text on the pale grey panel is still dark enough."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'Publish Order placed' sits on the Checkout line into the topic; 'Pull' and 'Push' sit on the lines to Shipping and Email."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title says 'subscription' and 'order event'; the column header and node names use 'Subscriptions', 'Order placed', 'Order paid'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars; a left-to-right publisher/topic/subscriber diagram."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "'-sub' in shipping-sub and email-sub sits under the 'Subscriptions' column; other names are plain words plus Cloud Run and Pub/Sub."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey route labels on white and blue 'Copy' on pale grey panel remain readable."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:20f568c1a3f79d511224ac575184d57af1a694b9b7b3bfa41f760139be2180bd",
+      "checklist": "sha256:7eaab15b3f4d3180530be80851be683798b0ca72c50d2f6cdb403f4b387cdbe9",
+      "images": {
+        "house": "sha256:b26b48db3d5e98d01bb2b7d4f907e9ee435cee255c5aeaad805b9ea963a65729"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "event-driven-titled-path": {
+            "answer": "yes",
+            "evidence": "Title 'Each subscription gets a copy of every order event' names the order event family."
+          },
+          "event-driven-broker-fan-out": {
+            "answer": "yes",
+            "evidence": "Checkout and Payments publish into the orders topic, which blue Copy arrows fan out to shipping-sub and email-sub, then on to Shipping and Email."
+          },
+          "event-driven-topic-event-types": {
+            "answer": "yes",
+            "evidence": "The topic is named 'orders' while its event types 'Order placed, Order paid' are shown separately beneath, and publish labels repeat each type."
+          },
+          "event-driven-subscription-identity": {
+            "answer": "yes",
+            "evidence": "shipping-sub ('Keeps 7 days') and email-sub ('Retries 5 times') are separate named subscriptions each linked from orders; no shared-worker case appears."
+          },
+          "event-driven-flow-order": {
+            "answer": "yes",
+            "evidence": "Columns read left to right Publishers, Topic, Subscriptions, Consumers, with arrows in that direction."
+          },
+          "event-driven-scenario-focus": {
+            "answer": "yes",
+            "evidence": "Only the orders path inside the Pub/Sub group and its two consumers appear, with no other brokers or service internals."
+          },
+          "event-driven-notation-key": {
+            "answer": "n/a",
+            "evidence": "No legend shown; the grey panel is named by its 'Pub/Sub' tab and arrows carry labels."
+          },
+          "event-driven-notation-in-place": {
+            "answer": "yes",
+            "evidence": "Arrows say Publish, Copy, Pull and Push, the blue route is the Copy fan-out the title describes, and the Pub/Sub group is named on its tab."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every node has a bold name: Checkout, Payments, orders, shipping-sub, email-sub, Shipping, Email."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark names on white or pale grey panel, grey details on the panel, all clear."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'Publish Order placed' sits on the Checkout arrow and 'Publish Order paid' on the Payments arrow, each unambiguous."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Event names 'Order placed' and 'Order paid' are identical on the arrows and in the orders topic caption."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the slide shows Checkout and Payments icon cards, an orders topic and two subscription cards joined by arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The '-sub' suffix names subscriptions that sit under the Subscriptions header; Pub/Sub and Cloud Run are product names."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey labels such as 'Pull' on white and blue 'Copy' on the pale panel are readable."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:575ffd315b245e24832752c7b8e7d6f1e0748d4f340cb05b35840780045f1a99",
+      "checklist": "sha256:7eaab15b3f4d3180530be80851be683798b0ca72c50d2f6cdb403f4b387cdbe9",
+      "images": {
+        "house": "sha256:ef5dea727831853f54ce91e8fe4464e0f47520ec6cd0a96878a1630ef6e3a8a7"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "event-driven-titled-path": {
+            "answer": "yes",
+            "evidence": "Title \"Each subscription gets a copy of every order event\" names the order event family, and the topic carries Order placed and Order paid."
+          },
+          "event-driven-broker-fan-out": {
+            "answer": "yes",
+            "evidence": "Checkout and Payments publish into the orders topic, which splits to shipping-sub and email-sub and then to Shipping and Email consumers."
+          },
+          "event-driven-topic-event-types": {
+            "answer": "yes",
+            "evidence": "The orders topic card lists \"Order placed, Order paid\" beneath its name, distinct from the topic name, and publish edges repeat those types."
+          },
+          "event-driven-subscription-identity": {
+            "answer": "yes",
+            "evidence": "shipping-sub (Keeps 7 days) and email-sub (Retries 5 times) are separate inbox cards, each tied to the orders topic and to one consumer."
+          },
+          "event-driven-flow-order": {
+            "answer": "yes",
+            "evidence": "Columns Publishers, Topic, Subscriptions, Consumers run left to right in hand-off order."
+          },
+          "event-driven-scenario-focus": {
+            "answer": "yes",
+            "evidence": "Only two publishers, one topic, two subscriptions and two consumers are drawn; no other brokers or service internals."
+          },
+          "event-driven-notation-key": {
+            "answer": "n/a",
+            "evidence": "No legend is shown: only column headers and a grey Pub/Sub container tab appear."
+          },
+          "event-driven-notation-in-place": {
+            "answer": "yes",
+            "evidence": "Edges are labelled in place (Publish Order placed, Pull, Push, Copy); blue marks the copy routes the title follows; the grey group is named Pub/Sub."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Bold names under icons: Checkout, Payments, orders, shipping-sub, email-sub, Shipping, Email."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black bold names and dark text on white or very light grey group fill."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Edge labels sit in line gaps beside their arrows, so \"Publish Order paid\" is clearly attached to the Payments line."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title says \"subscription\" and \"order event\"; the diagram uses Subscriptions, Order placed/paid and Copy consistently."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the diagram has icon cards and routed arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only Pub/Sub and Cloud Run appear, both established service names; \"-sub\" suffixes are subscription names, not abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Blue \"Copy\" labels are bold blue on white and grey labels like \"Pull\" are dark slate on white."
           }
         }
       }

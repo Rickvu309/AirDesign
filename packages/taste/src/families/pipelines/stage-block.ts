@@ -1,9 +1,10 @@
-import { choice } from "../../tree/index.js"
+import { type Child, choice } from "../../tree/index.js"
 import { type LayoutFrame, noPadding } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
 import { place, posterSizes } from "../zones/index.js"
 import type { Rect as Box } from "../zones/index.js"
-import { stageLayout, type StageLayoutInput } from "./stage-layout.js"
+import type { StageLayoutInput } from "./stage-layout.js"
+import { stageLayout } from "./stage-room.js"
 import { stagePoster } from "./stage-poster.js"
 import type { Refuse, ZonePart } from "../zones/index.js"
 import type { ZoneLink } from "../zones/index.js"
@@ -16,6 +17,7 @@ type PosterLimits = Limits & { readonly zones: number }
 type KeyEntry = { readonly part: string; readonly props?: Readonly<Record<string, unknown>>; readonly words: string }
 
 export type StageInput = {
+  readonly path?: readonly string[]
   readonly size: (typeof stageSizes)[number]
   readonly title: string
   readonly elements: readonly ZonePart[]
@@ -40,8 +42,15 @@ export type StageBlock = {
   readonly laneBands?: boolean
   readonly clearOfFrames?: boolean
   readonly routeApart?: boolean
+  readonly verbs?: boolean
+  readonly lit?: (elements: readonly ZonePart[], links: readonly ZoneLink[]) => (link: ZoneLink) => boolean
+  readonly field?: (
+    elements: readonly ZonePart[],
+  ) => { readonly name: string; readonly stages: readonly string[] } | undefined
   readonly posterSizes?: (kit: Kit) => { readonly inset: number; readonly gutter: number }
-  readonly sizes: (kit: Kit) => Pick<StageLayoutInput, "gutterLimit" | "inset" | "cardFloor" | "rowGap" | "labelLines">
+  readonly sizes: (
+    kit: Kit,
+  ) => Pick<StageLayoutInput, "gutterLimit" | "inset" | "cardFloor" | "rowGap" | "labelLines" | "share">
 }
 
 function fits({ elements, links }: Pick<StageInput, "elements" | "links">, limits: Limits) {
@@ -109,7 +118,7 @@ function posterOf(spec: StageBlock, { title, elements, links }: StageInput, kit:
       ...(spec.plainCards === true ? { look: { outline: false } as const } : {}),
       refuse,
       split,
-      key: (at) => posterKey(kit, spec.posterKey, at),
+      ...(spec.posterKey.length === 0 ? {} : { key: (at: Box) => posterKey(kit, spec.posterKey, at) }),
     },
     kit,
   )
@@ -137,6 +146,31 @@ function posterOf(spec: StageBlock, { title, elements, links }: StageInput, kit:
   } as const
 }
 
+export function lanesInOrder(elements: readonly ZonePart[], into: (lane: string) => string): readonly ZonePart[] {
+  const first = elements[0]?.lane?.trim() ?? ""
+  const names = new Set(elements.map(({ name }) => name.trim()))
+  return elements.map((part) => {
+    const lane = part.lane?.trim() ?? ""
+    const later = lane !== "" && lane !== first
+    return { ...part, lane: "", ...(later ? { layer: names.has(lane) ? into(lane) : lane } : {}) }
+  })
+}
+
+export function pathLights(
+  path: readonly string[] | undefined,
+  elements: readonly ZonePart[],
+  rule: (link: ZoneLink) => boolean,
+): (link: ZoneLink) => boolean {
+  if (path === undefined) return rule
+  if (path.length === 0) return () => false
+  const names = path.map((name) => name.trim())
+  if (!names.some((name) => elements.some((part) => part.name.trim() === name))) return rule
+  return ({ from, to }) => {
+    const [start, end] = [names.indexOf(from.trim()), names.indexOf(to.trim())]
+    return start >= 0 && end > start
+  }
+}
+
 export function buildStageBlock(spec: StageBlock, input: StageInput, kit: Kit, width?: number): LayoutFrame {
   const { title, elements, links } = input
   if (stageFormOf(spec.slide)(input) === "poster") return posterOf(spec, input, kit)
@@ -155,6 +189,7 @@ export function buildStageBlock(spec: StageBlock, input: StageInput, kit: Kit, w
   }))
   const { child } = stageLayout(
     {
+      title,
       parts,
       links,
       width: w,
@@ -162,27 +197,52 @@ export function buildStageBlock(spec: StageBlock, input: StageInput, kit: Kit, w
       cardStyle: spec.cardStyle,
       drops: spec.drops === true,
       laneBands: spec.laneBands === true,
+      verbs: spec.verbs === true,
+      ...(spec.field?.(elements) === undefined ? {} : { field: spec.field(elements)! }),
+      lights: pathLights(input.path, elements, spec.lit?.(elements, links) ?? (() => false)),
       refuse: spec.refuse,
       ...spec.sizes(kit),
     },
     kit,
   )
+  return stageSlide(kit, { name: spec.frame, title, child, w, key: spec.key.length === 0 ? undefined : spec.key })
+}
+
+export function stageSlide(
+  kit: Kit,
+  {
+    name,
+    title,
+    child,
+    w,
+    key,
+    below = [],
+  }: {
+    readonly name: string
+    readonly title: string
+    readonly child: LayoutFrame & { readonly props: { readonly box: { readonly w: number } } }
+    readonly w: number
+    readonly key?: readonly KeyEntry[] | undefined
+    readonly below?: readonly Child[]
+  },
+): LayoutFrame {
   const aligned = {
     box: { x: 0, y: 0, w: child.props.box.w, h: 0, rotation: 0, flipH: false, flipV: false },
     sizing: { w: "fixed", h: "hug" },
   } satisfies Parameters<Kit["part"]>[2]
   return {
     type: "frame",
-    name: spec.frame,
+    name,
     props: {
       box: { x: 0, y: 0, w, h: kit.number("{layout.region.body.h}"), rotation: 0, flipH: false, flipV: false },
       sizing: { w: "fixed", h: "fixed" },
-      layout: { mode: "column", gap: "{gap.group}", padding: noPadding, align: "center-center" },
+      layout: { mode: "column", gap: "{space.200}", padding: noPadding, align: "center-left" },
     },
     children: [
-      kit.part("label", { name: "Finding", text: title, size: "heading", align: "center" }, aligned),
+      kit.part("label", { name: "Finding", text: title, size: "heading", align: "left" }, aligned),
       child,
-      legend(kit, spec.key, aligned),
+      ...(key === undefined ? [] : [legend(kit, key, aligned)]),
+      ...below,
     ],
   }
 }

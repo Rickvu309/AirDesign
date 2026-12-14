@@ -77,7 +77,18 @@
         "id": "C4C",
         "section": "General / Key, Elements / Meaning of shapes, colours and borders, Relationships / Meaning of arrowheads and line styles"
       },
-      "basis": "standard"
+      "basis": "standard",
+      "when": "a legend is shown"
+    },
+    {
+      "id": "agent-architecture-notation-in-place",
+      "rule": "Can every line style, border and mark be read in place: each route names what it carries, the highlighted route is the relationship the title follows, and each group is named where it is drawn?",
+      "source": {
+        "id": "C4C",
+        "section": "General / Key, Elements / Meaning of shapes, colours and borders, Relationships / Meaning of arrowheads and line styles"
+      },
+      "basis": "standard",
+      "when": "no legend is shown"
     }
   ],
   "range": [
@@ -112,10 +123,9 @@
       "what": "Clear distance between sampled peers",
       "how": "Fit the artwork proportionally within 1920 × 1080 px. Subtract the facing outline or icon or text footprint coordinates along the axis between the named peer objects or stage frames. Coordinates are relative to the fitted artwork’s top left.",
       "min": 28,
-      "max": 289,
+      "max": 333,
       "unit": "px",
-      "basis": "Observed min–max of the pixel-rounded samples in 3 published figures. These bounds describe reference artwork at the fitted size. Our boxes use 192 px gutters and 48 px stack gaps, inside the range."
+      "basis": "Observed min–max of the pixel-rounded samples in 3 published figures. These bounds describe reference artwork at the fitted size. Our boxes use 192 px gutters and 48 px stack gaps, inside the range. The upper bound comes from the target design, the product mockup of the event-driven slide (House, 1920 by 1080), which carries an action line and a protocol line in every gutter: the publisher column's footprint ends at x 309 and the topic's starts at x 642, the topic's ends at x 782 and the subscriptions' starts at x 1112, and the subscriptions' ends at x 1304 and the consumers' starts at x 1608, gaps of 333, 330 and 304 px. A wider gap is a fault to fix in the drawing."
     }
-  ],
-  "instead": ["legend-only-if-needed"]
+  ]
 }

@@ -1,4 +1,15 @@
-export { type StageBlock, type StageInput, buildStageBlock, stageFormOf, stageSize } from "./stage-block.js"
-export { type StageLayout, type StageLayoutInput, labelIn, laneLimit, stageLayout } from "./stage-layout.js"
+export {
+  type StageBlock,
+  type StageInput,
+  buildStageBlock,
+  lanesInOrder,
+  pathLights,
+  stageFormOf,
+  stageSize,
+  stageSlide,
+} from "./stage-block.js"
+export { type StageLayout, type StageLayoutInput, labelIn, laneLimit } from "./stage-layout.js"
+export { stageLayout } from "./stage-room.js"
 export { stagePoster, stagePosterPage } from "./stage-poster.js"
-export { longest, longestWords, twoWords } from "./stage-wires.js"
+export { litLabel, longest, longestWords, twoWords } from "./stage-wires.js"
+export { stageFills } from "./stage-fill.js"

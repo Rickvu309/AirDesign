@@ -119,7 +119,13 @@ function wordsOf({ name, title, role, technology, emphasis, size }: Service, { n
   ]
 }
 
-export function serviceTile(service: Service, settings: TileSettings, kit: Numbers): TemplateNode {
+export function serviceTile(
+  service: Service,
+  settings: TileSettings,
+  kit: Numbers,
+  only: "all" | "tile" = "all",
+): TemplateNode {
+  if (only === "tile") return tileOf(service, settings, kit)
   const { name, size } = service
   const align = size === "row" ? "top-left" : "top-center"
   const words = wordsOf(service, settings)

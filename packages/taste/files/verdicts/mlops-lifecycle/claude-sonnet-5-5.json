@@ -1,85 +1,287 @@
 {
   "block": "mlops-lifecycle",
-  "definition": "sha256:32ed25e2b7297ecfb1ee9515b8979775143dcd131f8f8a1aa6b77a76f58d0269",
-  "checklist": "sha256:157dc1c98735c592543a9f7a8f5d1ba3bab97f984cc7164513fc3b55fd4328a0",
+  "definition": "sha256:1e3232933ee27467ef0b4f0a77afa1084ed4d464ec5babfdca5267fab818084a",
+  "checklist": "sha256:2ac2005c3b97aabb9c2678ce95f3456e9c267015863e60ea1c5a4bcfb6794c48",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-14",
   "images": {
-    "house": "sha256:70c19341d9f10c87a7c7d49172f52172691440bfca7708bf112027db6bd3e016"
+    "house": "sha256:94034d16544a7e4559698a953a13de91bf443ec620bec67d228e2df1a4393d6a"
   },
   "answers": {
     "house": {
       "mlops-lifecycle-model-path": {
         "answer": "yes",
-        "evidence": "Training job → 'Model v8 files upload' → Model registry churn-prod → 'Model v8 deployment' → Churn endpoint."
+        "evidence": "Churn data v12 to Training job to Model registry to Churn endpoint, left to right along the Development row and down to Production."
       },
       "mlops-lifecycle-version-lineage": {
         "answer": "yes",
-        "evidence": "Churn data v12 feeds Training job that builds model v8, which is registered, deployed and shown as 'Serves v8'."
+        "evidence": "Churn data v12 feeds the Training job \"Builds model v8\"; the registry edge says \"Upload v8 files\" and the endpoint \"Serves v8\", so one release is traceable."
       },
       "mlops-lifecycle-registry-location": {
         "answer": "yes",
-        "evidence": "REGISTRY 'Model registry · churn-prod' carries the Azure Machine Learning workspace icon explained in the key."
+        "evidence": "The Model registry card names \"churn-prod\" and the footnote says \"Runs in one Azure Machine Learning workspace\"."
       },
       "mlops-lifecycle-retrain-signal": {
         "answer": "yes",
-        "evidence": "Endpoint sends 'Live inputs logs' to Drift monitor, which sends 'Drift > 0.2 alert Event Grid' up to Training job."
+        "evidence": "Blue route: Churn endpoint sends live inputs to Drift monitor, which raises \"Drift > 0.2 alert Event Grid\" up into the Training job."
       },
       "mlops-lifecycle-focus": {
         "answer": "yes",
-        "evidence": "Boxes are dataset, training, registry, endpoint, monitor only; no pipeline build or infrastructure."
+        "evidence": "Only data, training, registry, serving and monitoring cards appear; no infrastructure or build internals."
       },
       "mlops-lifecycle-notation-key": {
+        "answer": "n/a",
+        "evidence": "No legend box or key row: besides the title there are only row labels Development and Production, column headers Data, Train and watch, Release, and the footnote \"Runs in one Azure Machine Learning workspace\"."
+      },
+      "mlops-lifecycle-notation-in-place": {
         "answer": "yes",
-        "evidence": "Key covers Part, Stage, Link and three icons (Azure Blob Storage, Azure Machine Learning workspace, Azure Monitor), which the cards do not name."
+        "evidence": "Edges name their payload (\"Read data v12 mount\", \"Deploy v8 managed endpoint\"), blue marks the retrain loop the title follows, and rows and columns are named."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Bold names: Churn data v12, Training job, Model registry, Churn endpoint, Drift monitor."
+        "evidence": "Bold names under icons: Churn data v12, Training job, Model registry, Churn endpoint, Drift monitor."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on the pale grey Churn data v12, Training job, Model registry, Churn endpoint and Drift monitor tiles."
+        "evidence": "Near-black bold names and dark grey descriptions on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "'Drift > 0.2 alert Event Grid' sits on the short vertical arrow between monitor and training job."
+        "evidence": "Edge labels sit in gaps of their own lines, so \"Drift > 0.2 alert\" is clearly on the vertical line from Drift monitor to Training job."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Model v8' and 'v12' are named consistently in the title, link labels and cards."
+        "evidence": "Title's \"drift passes 0.2\" and \"model v8\" match \"Drift > 0.2 alert\" and \"Builds model v8\"."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: three dashed stage frames holding five grey tiles, with Development and Production row names at left."
+        "evidence": "No horizontal bars: the lifecycle is drawn as icon cards in two rows with arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No short forms are invented; labels use v8, v12 and product names."
+        "evidence": "Only established names appear: MLflow, Event Grid, Blob Storage, Azure Machine Learning; no invented abbreviation."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Link labels 'Churn data v12 mount', 'Model v8 files upload' and 'Live inputs logs' are dark navy on white."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack: the key is a row of Part, Stage and Link samples plus icons for Blob Storage, Machine Learning workspace and Monitor."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "Key rows below the frames have no enclosing box."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Key icons differ in shape (blob, ML workspace, gauge) and each sits beside its text name."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Key text 'Azure Blob Storage', 'Azure Machine Learning workspace' and 'Azure Monitor' is dark navy on white beside coloured icons."
+        "evidence": "Blue labels (\"Drift > 0.2 alert\", \"Send live inputs\") are bold blue on white and the grey labels are dark slate."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:32ed25e2b7297ecfb1ee9515b8979775143dcd131f8f8a1aa6b77a76f58d0269",
+      "checklist": "sha256:157dc1c98735c592543a9f7a8f5d1ba3bab97f984cc7164513fc3b55fd4328a0",
+      "images": {
+        "house": "sha256:70c19341d9f10c87a7c7d49172f52172691440bfca7708bf112027db6bd3e016"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "mlops-lifecycle-model-path": {
+            "answer": "yes",
+            "evidence": "Training job → 'Model v8 files upload' → Model registry churn-prod → 'Model v8 deployment' → Churn endpoint."
+          },
+          "mlops-lifecycle-version-lineage": {
+            "answer": "yes",
+            "evidence": "Churn data v12 feeds Training job that builds model v8, which is registered, deployed and shown as 'Serves v8'."
+          },
+          "mlops-lifecycle-registry-location": {
+            "answer": "yes",
+            "evidence": "REGISTRY 'Model registry · churn-prod' carries the Azure Machine Learning workspace icon explained in the key."
+          },
+          "mlops-lifecycle-retrain-signal": {
+            "answer": "yes",
+            "evidence": "Endpoint sends 'Live inputs logs' to Drift monitor, which sends 'Drift > 0.2 alert Event Grid' up to Training job."
+          },
+          "mlops-lifecycle-focus": {
+            "answer": "yes",
+            "evidence": "Boxes are dataset, training, registry, endpoint, monitor only; no pipeline build or infrastructure."
+          },
+          "mlops-lifecycle-notation-key": {
+            "answer": "yes",
+            "evidence": "Key covers Part, Stage, Link and three icons (Azure Blob Storage, Azure Machine Learning workspace, Azure Monitor), which the cards do not name."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Bold names: Churn data v12, Training job, Model registry, Churn endpoint, Drift monitor."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on the pale grey Churn data v12, Training job, Model registry, Churn endpoint and Drift monitor tiles."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'Drift > 0.2 alert Event Grid' sits on the short vertical arrow between monitor and training job."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Model v8' and 'v12' are named consistently in the title, link labels and cards."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: three dashed stage frames holding five grey tiles, with Development and Production row names at left."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No short forms are invented; labels use v8, v12 and product names."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Link labels 'Churn data v12 mount', 'Model v8 files upload' and 'Live inputs logs' are dark navy on white."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: the key is a row of Part, Stage and Link samples plus icons for Blob Storage, Machine Learning workspace and Monitor."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key rows below the frames have no enclosing box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Key icons differ in shape (blob, ML workspace, gauge) and each sits beside its text name."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key text 'Azure Blob Storage', 'Azure Machine Learning workspace' and 'Azure Monitor' is dark navy on white beside coloured icons."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:d8e36cd2a83c63accbb2328685755aa379a82b489459888d2466b13e1bb56f52",
+      "checklist": "sha256:7c62dd04442b09529a49c51f3fd34e4654a59af6e2fa823fd184490b4d23dc6b",
+      "images": {
+        "house": "sha256:8a706066b665362db9f640f5abe7f36c3ae5b9b4bb02717cd8d1d2f9facc783b"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "mlops-lifecycle-model-path": {
+            "answer": "yes",
+            "evidence": "Development row runs Churn data v12 to Training job to Model registry; a down arrow 'Deploy v8 deployment' leads to Churn endpoint in Production."
+          },
+          "mlops-lifecycle-version-lineage": {
+            "answer": "yes",
+            "evidence": "'Churn data v12' mounts to training, which 'Builds model v8', uploads v8 files to the registry, and the endpoint 'Serves v8'."
+          },
+          "mlops-lifecycle-registry-location": {
+            "answer": "yes",
+            "evidence": "'Model registry churn-prod' node sits between training and endpoint, and the footnote says 'Runs in one Azure Machine Learning workspace'."
+          },
+          "mlops-lifecycle-retrain-signal": {
+            "answer": "yes",
+            "evidence": "Blue route: Churn endpoint 'Log live inputs' to Drift monitor, then 'Drift > 0.2 alert Event Grid' arrow up into Training job."
+          },
+          "mlops-lifecycle-focus": {
+            "answer": "yes",
+            "evidence": "Only data, training, registry, serving and monitoring nodes appear; no infrastructure or pipeline-build parts."
+          },
+          "mlops-lifecycle-notation-key": {
+            "answer": "yes",
+            "evidence": "Every route is labelled (Mount data v12, Upload v8 files, Log live inputs); blue marks the retrain loop the title follows; Development/Production rows and column headers are named."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Six nodes carry bold names: Churn data v12, Training job, Model registry, Drift monitor, Churn endpoint."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Bold black names on white; grey route labels and footnote are legible."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'Drift > 0.2 alert Event Grid' sits on the vertical line from Drift monitor to Training job."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title says 'drift' and 'retrains'; the alert, monitor and training job labels reuse 'Drift' and 'Training'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars; a two-row lifecycle of icon nodes."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only 'v8'/'v12' version tags and product names (Event Grid, Blob Storage, Azure Machine Learning) appear."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey and blue labels on white background are readable."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:9a7c2ed485e2360486fe07691aaee5c2e48bf194b3eb74823e15c94e76413cd9",
+      "checklist": "sha256:2ac2005c3b97aabb9c2678ce95f3456e9c267015863e60ea1c5a4bcfb6794c48",
+      "images": {
+        "house": "sha256:9db48e6fb2403db954165c167cedc2e06f67759bb0cba117f5849f809fc78822"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "mlops-lifecycle-model-path": {
+            "answer": "yes",
+            "evidence": "Churn data v12 to Training job ('Read data v12 mount') to Model registry ('Upload v8 files MLflow') to Churn endpoint ('Deploy v8 managed endpoint')."
+          },
+          "mlops-lifecycle-version-lineage": {
+            "answer": "yes",
+            "evidence": "Data v12 at the dataset, 'Builds model v8' at training, 'Upload v8 files' at the registry and 'Serves v8' at the endpoint trace one release."
+          },
+          "mlops-lifecycle-registry-location": {
+            "answer": "yes",
+            "evidence": "Model registry 'churn-prod' sits in the Release column, and the footnote says everything runs in one Azure Machine Learning workspace."
+          },
+          "mlops-lifecycle-retrain-signal": {
+            "answer": "yes",
+            "evidence": "Churn endpoint 'Send live inputs logs' to Drift monitor, then blue 'Drift > 0.2 alert Event Grid' goes back up to Training job."
+          },
+          "mlops-lifecycle-focus": {
+            "answer": "yes",
+            "evidence": "Only dataset, training, registry, endpoint and drift monitor appear; no pipeline build or infrastructure boxes."
+          },
+          "mlops-lifecycle-notation-key": {
+            "answer": "n/a",
+            "evidence": "No legend is shown: the slide has row labels Development and Production, column headers Data, Train and watch, Release, and text-labelled arrows."
+          },
+          "mlops-lifecycle-notation-in-place": {
+            "answer": "yes",
+            "evidence": "Each arrow is named (Read data v12, Upload v8 files, Deploy v8), blue marks the drift retrain loop, and row and column headers name the groups."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Five nodes named: Churn data v12, Training job, Model registry, Drift monitor, Churn endpoint."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark names and detail on white; grey footnote and edge labels still above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'Send live inputs logs' sits on the endpoint-to-monitor arrow, so it clearly names that hop."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title 'drift passes 0.2' matches the blue 'Drift > 0.2 alert' label and Drift monitor card."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars; icon nodes in two rows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only product names (MLflow, Event Grid, Blob Storage) and the version shorthand v8 and v12 used in the title."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey edge text and bold blue 'Drift > 0.2 alert' are readable on white."
+          }
+        }
+      }
+    }
+  ]
 }

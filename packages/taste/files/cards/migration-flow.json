@@ -89,10 +89,20 @@
         "id": "C4C",
         "section": "General, Elements and Relationships, with the key recommendation in C4N / Notation / Diagrams."
       },
-      "basis": "standard"
+      "basis": "standard",
+      "when": "a legend is shown"
+    },
+    {
+      "id": "migration-flow-notation-in-place",
+      "rule": "Can every line style, border and mark be read in place: each route names what it carries, the highlighted route is the relationship the title follows, and each group is named where it is drawn?",
+      "source": {
+        "id": "C4C",
+        "section": "General, Elements and Relationships, with the key recommendation in C4N / Notation / Diagrams."
+      },
+      "basis": "standard",
+      "when": "no legend is shown"
     }
   ],
-  "instead": ["legend-only-if-needed"],
   "range": [
     {
       "case": "Smallest box, 1208 × 540 px (estimate)",
@@ -129,9 +139,9 @@
       "what": "Clear distance at a depicted migration handoff",
       "how": "Fit the source artboard or indicated full PDF page uniformly within 1920 × 1080 px, then measure the stated clear edge-to-edge distance along its axis. Measure the two linked icon bodies or the receiving zone where the path enters a framed inventory.",
       "min": 57,
-      "max": 160,
+      "max": 333,
       "unit": "px",
-      "basis": "Measured, no published source. Four role handoffs measure approximately 111.4, 85.3, 159.6 and 57.1 px."
+      "basis": "Measured, no published source. Four role handoffs measure approximately 111.4, 85.3, 159.6 and 57.1 px. The upper bound comes from the target design, the product mockup of the event-driven slide (House, 1920 by 1080), which carries an action line and a protocol line in every gutter: the publisher column's footprint ends at x 309 and the topic's starts at x 642, the topic's ends at x 782 and the subscriptions' starts at x 1112, and the subscriptions' ends at x 1304 and the consumers' starts at x 1608, gaps of 333, 330 and 304 px. A wider gap is a fault to fix in the drawing."
     },
     {
       "id": "migration-flow-zone-padding",
@@ -140,7 +150,9 @@
       "min": 9,
       "max": 54,
       "unit": "px",
-      "basis": "Measured, no published source. Insets are approximately 26.9, 53.1, 25.8 and 10.0 px. The unrounded Microsoft value is 9.97 px."
+      "basis": "Measured, no published source. Insets are approximately 26.9, 53.1, 25.8 and 10.0 px. The unrounded Microsoft value is 9.97 px. Retired for the slide form: the slide draws its stages under headings with no framed zone, so it contributes no padding sample, as the how says. The poster keeps its framed stages and is measured.",
+      "applicability": ["poster"]
     }
-  ]
+  ],
+  "instead": ["legend-only-if-needed"]
 }

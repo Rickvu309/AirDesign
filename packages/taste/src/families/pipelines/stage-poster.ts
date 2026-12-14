@@ -1,6 +1,6 @@
 import { drawBlock, type Child, type LayoutFrame } from "../../tree/index.js"
 import { joinLastWords } from "../../tree/index.js"
-import type { Kit } from "../../parts/index.js"
+import { lightNode, type Kit } from "../../parts/index.js"
 import {
   badge,
   place,
@@ -14,14 +14,16 @@ import {
 } from "../zones/index.js"
 import type { Rect as Box } from "../zones/index.js"
 import { pairedRoutes } from "./poster-pairs.js"
+import { stagePosterSizes } from "./stage-poster-sizes.js"
 import { routeLinks, type Boxed, type Rect } from "../zones/index.js"
-import { stageColumn, stageGrid, type StageLayoutInput } from "./stage-layout.js"
+import type { StageLayoutInput } from "./stage-layout.js"
+import { stageGrid } from "./stage-grid.js"
+import { zoneColumn } from "./stage-zone-column.js"
 import { type KindRoom, labelledWords } from "../labels/index.js"
 import { keysFor, type ZonePart } from "../zones/index.js"
 import { type Channel, laneArrow } from "../zones/index.js"
 
 type Refuse = (field: string, note: string) => never
-const stageBadge: BadgeColors = { disc: { var: "text" }, ink: { var: "background" } }
 type PosterLink = { readonly from: string; readonly to: string; readonly says: string; readonly over: string }
 
 export type StagePoster = {
@@ -40,7 +42,7 @@ function lookOf(
   return {
     fills: [
       tone === "light"
-        ? { kind: "solid", color: { var: "accent1" }, opacity: "{opacity.400}" }
+        ? { kind: "solid", color: { var: lightNode.color }, opacity: lightNode.opacity }
         : { kind: "solid", color: { var: "background2" } },
     ],
     strokes: outline === false && !focused ? [] : [{ kind: "solid", color: { var: focused ? "accent1" : "text2" } }],
@@ -197,14 +199,26 @@ function bandChildren(
           ...(bands.reply?.(link) ? { message: "reply" as const } : {}),
         })
         const number = numberOf(link)
-        const mark = { x: x + clearance, y: gapTop + (size.gap - badgeSide) / 2, w: badgeSide, h: badgeSide }
+        const mark = {
+          x: x + clearance,
+          y: gapTop + (size.gap - badgeSide) / 2,
+          w: badgeSide,
+          h: badgeSide,
+        }
         return [
           laneArrow(arrow, [{ axis: "x", at: x }], {
             from: (x - start.x) / start.w,
             to: (x - end.x) / end.w,
             labelAt: undefined,
           }),
-          badge(`${name} step ${String(number)}`, number, mark, sizes.badgeColors, sizes.text),
+          badge(
+            `${name} step ${String(number)}`,
+            number,
+            mark,
+            sizes.badgeColors,
+            sizes.text,
+            sizes.badgeSideOf?.(number),
+          ),
         ]
       })
     })
@@ -253,7 +267,7 @@ export function stagePoster(
   },
   kit: Kit,
 ): StagePoster {
-  const sizes = { ...posterSizes(kit), badgeColors: stageBadge }
+  const sizes = stagePosterSizes(kit)
   const { gap } = sizes
   const { refuse, cardStyle = () => ({}) } = input
   const { inner, handoffs } =
@@ -348,7 +362,7 @@ export function stagePoster(
         sizes,
       )
     })
-    return stageColumn(title, { x: xs[column]!, w: columnWidth, h: columnHeight }, contentY, drawn, kit)
+    return zoneColumn(title, { x: xs[column]!, w: columnWidth, h: columnHeight }, contentY, drawn, kit)
   })
   const boundaries = stages.map((stage, column) => ({
     at: { x: xs[column]!, y: 0, w: columnWidth, h: columnHeight },

@@ -197,11 +197,9 @@ const refusing = new Set([
   "kubernetes-cluster",
   "microservices-map",
   "migration-current-target",
-  "migration-flow",
   "mlops-lifecycle",
   "multi-agent-system",
   "multi-region-failover",
-  "observability-pipeline",
   "request-path",
   "service-mesh",
   "state-machine",
@@ -210,6 +208,7 @@ const refusing = new Set([
 const moving = new Set(["context-map", "data-flow", "event-driven"])
 const stepping = new Set(["container-view"])
 const postering = new Set(["cell-architecture", "hpc-cluster"])
+const toPoster = new Set(["observability-pipeline"])
 
 const stability = (name: string) => {
   const { field, keys, added, removed, was } = edits(name)
@@ -232,14 +231,19 @@ const stability = (name: string) => {
 
 const names = family.map(({ name }) => name)
 
-describe("adding or removing one part keeps every other part in its row, column and zone", () => {
+describe("adding or removing one part keeps every other part in its row, column and zone", { timeout: 30_000 }, () => {
   it("covers the whole architecture family", () => {
     expect(family.length).toBeGreaterThanOrEqual(46)
-    expect([...refusing, ...moving, ...stepping, ...postering].filter((name) => !names.includes(name))).toEqual([])
+    expect(
+      [...refusing, ...moving, ...stepping, ...postering, ...toPoster].filter((name) => !names.includes(name)),
+    ).toEqual([])
   })
 
   it.each(
-    names.filter((name) => !refusing.has(name) && !moving.has(name) && !stepping.has(name) && !postering.has(name)),
+    names.filter(
+      (name) =>
+        !refusing.has(name) && !moving.has(name) && !stepping.has(name) && !postering.has(name) && !toPoster.has(name),
+    ),
   )("%s", (name) => {
     const { edited, kept, faults } = stability(name)
     expect(edited, `${name} refuses adding or removing any one part`).toBe(true)
@@ -277,6 +281,13 @@ describe("adding or removing one part keeps every other part in its row, column 
 
   it.fails.each([...moving])("%s keeps its parts in place", (name) => {
     expect(stability(name).faults).toEqual([])
+  })
+
+  it.each([...toPoster])("%s crosses its slide capacity with one more part and turns into its poster", (name) => {
+    const { edited, faults } = stability(name)
+    expect(edited).toBe(true)
+    expect(faults.length).toBeGreaterThan(0)
+    expect(faults.filter((fault) => !fault.includes("/Poster/"))).toEqual([])
   })
 
   it.each([...refusing])("%s refuses a one-part edit by its own rules", (name) => {

@@ -1,15 +1,14 @@
-import { BlockPropertyError, choice, counts, filled, items } from "../../../tree/index.js"
-import { type LayoutFrame, noPadding } from "../../../tree/index.js"
+import { BlockPropertyError, choice, counts, filled, items, names } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { joinLastWords } from "../../../tree/index.js"
-import { linkKey } from "../../../families/labels/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { place } from "../../../families/zones/index.js"
-import type { Rect } from "../../../families/zones/index.js"
-import { stageLayout } from "../../../families/pipelines/index.js"
+import { stageLayout, stageSlide, pathLights, stageFills } from "../../../families/pipelines/index.js"
 import { stagePosterPage } from "../../../families/pipelines/index.js"
 import type { ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
+import { type LayoutFrame, noPadding } from "../../../tree/index.js"
+import { place } from "../../../families/zones/index.js"
+import type { Rect } from "../../../families/zones/index.js"
 
 const parts = [
   {
@@ -19,7 +18,7 @@ const parts = [
     type: "Corpus",
     technology: "Amazon S3",
     does: "",
-    icon: "aws/s3",
+    icon: "lucide/file-stack",
   },
   {
     name: "Chat app",
@@ -28,7 +27,7 @@ const parts = [
     type: "App",
     technology: "Amplify",
     does: "Asks questions",
-    icon: "aws/amplify",
+    icon: "lucide/message-square",
   },
   {
     name: "Indexing job",
@@ -37,7 +36,7 @@ const parts = [
     type: "Job",
     technology: "Bedrock",
     does: "Chunks and embeds",
-    icon: "aws/bedrock",
+    icon: "lucide/scan-text",
   },
   {
     name: "Query service",
@@ -46,7 +45,7 @@ const parts = [
     type: "Service",
     technology: "Lambda",
     does: "Builds prompt",
-    icon: "aws/lambda",
+    icon: "lucide/search",
   },
   {
     name: "Policy index",
@@ -55,7 +54,7 @@ const parts = [
     type: "Store",
     technology: "Aurora",
     does: "Chunk vectors",
-    icon: "aws/aurora",
+    icon: "lucide/database",
   },
   {
     name: "Answer model",
@@ -64,17 +63,17 @@ const parts = [
     type: "Model",
     technology: "Claude",
     does: "Cites sources",
-    icon: "aws/bedrock",
+    icon: "lucide/sparkles",
   },
 ] satisfies readonly ZonePart[]
 
 const links = [
   { from: "Policies", to: "Indexing job", says: "Policy files", over: "S3" },
-  { from: "Indexing job", to: "Policy index", says: "Policy vectors", over: "Aurora" },
-  { from: "Chat app", to: "Query service", says: "Policy query", over: "web" },
-  { from: "Query service", to: "Policy index", says: "Fetches chunks", over: "Aurora" },
-  { from: "Query service", to: "Answer model", says: "Query and chunks", over: "prompt" },
-  { from: "Answer model", to: "Chat app", says: "Cited answer", over: "web" },
+  { from: "Indexing job", to: "Policy index", says: "Chunk vectors", over: "Aurora" },
+  { from: "Chat app", to: "Query service", says: "Policy query", over: "HTTPS" },
+  { from: "Query service", to: "Policy index", says: "Fetch top policy chunks", over: "Aurora" },
+  { from: "Query service", to: "Answer model", says: "Send query and chunks", over: "prompt" },
+  { from: "Answer model", to: "Chat app", says: "Cited answer", over: "HTTPS" },
 ] satisfies readonly ZoneLink[]
 
 const refuse = (field: string, note: string): never => {
@@ -152,10 +151,28 @@ function grounding(elements: readonly ZonePart[], flows: readonly ZoneLink[]) {
 const cardStyle = (part: ZonePart) =>
   store(part) ? ({ tone: "light", emphasis: "emphasised" } as const) : ({ tone: "quiet" } as const)
 
-function system(elements: readonly ZonePart[], flows: readonly ZoneLink[], width: number, kit: Kit) {
+function retrieval(elements: readonly ZonePart[], flows: readonly ZoneLink[]) {
+  const stores = new Set(elements.filter(store).map(({ name }) => name.trim()))
+  const readers = new Set(flows.filter(({ to }) => stores.has(to.trim())).map(({ from }) => from.trim()))
+  const lanes = [...new Set(elements.map(({ lane }) => lane?.trim() ?? ""))]
+  const query = new Set(
+    elements.filter(({ lane }) => (lane?.trim() ?? "") === lanes.at(-1)).map(({ name }) => name.trim()),
+  )
+  return ({ from }: ZoneLink) => readers.has(from.trim()) && query.has(from.trim())
+}
+
+function system(
+  elements: readonly ZonePart[],
+  flows: readonly ZoneLink[],
+  width: number,
+  kit: Kit,
+  path?: readonly string[],
+  title = "",
+) {
   grounding(elements, flows)
   return stageLayout(
     {
+      title,
       parts: elements,
       links: flows,
       width,
@@ -164,6 +181,7 @@ function system(elements: readonly ZonePart[], flows: readonly ZoneLink[], width
         across: kit.number("{sizing.ragPipeline.partsPerStage}"),
       },
       cardStyle,
+      lights: pathLights(path, elements, retrieval(elements, flows)),
       gutterLimit: kit.number("{sizing.ragPipeline.gutter.max}"),
       labelRun: kit.number("{sizing.ragPipeline.labelRun}"),
       labelLines: kit.number("{sizing.ragPipeline.labelLines}"),
@@ -171,33 +189,6 @@ function system(elements: readonly ZonePart[], flows: readonly ZoneLink[], width
     },
     kit,
   ).child
-}
-
-const posterEntries = [
-  { part: "swatch", props: { mark: "highlighted-node" }, words: "Shared store" },
-  { part: "swatch", props: { mark: "part" }, words: "Part" },
-  { part: "swatch", props: { mark: "group" }, words: "Stage" },
-  { part: "arrow", words: "Link step, numbered as in Steps" },
-] as const
-
-function posterKey(kit: Kit, at: Rect): LayoutFrame {
-  const sample = kit.number("{part.legend.swatch}") + kit.number("{part.legend.near}")
-  const entry = (words: string) => sample + kit.labelSize(words, "caption").w + kit.number("{part.legend.gap}")
-  const w = Math.ceil(
-    posterEntries.reduce((sum, { words }) => sum + entry(words), 0) * kit.number("{sizing.ragPipeline.keySlack}"),
-  )
-  return {
-    type: "frame",
-    name: "Key row",
-    props: { ...place(at), layout: { mode: "row", gap: 0, padding: noPadding, align: "center-right" } },
-    children: [
-      kit.part(
-        "legend",
-        { name: "Key", sampleSize: "diagram", entries: posterEntries },
-        { box: { x: 0, y: 0, w, h: 0, rotation: 0, flipH: false, flipV: false }, sizing: { w: "fixed", h: "hug" } },
-      ),
-    ],
-  }
 }
 
 function posterOf(title: string, elements: readonly ZonePart[], links: readonly ZoneLink[], kit: Kit) {
@@ -227,6 +218,33 @@ function posterOf(title: string, elements: readonly ZonePart[], links: readonly 
   )
 }
 
+const posterEntries = [
+  { part: "swatch", props: { mark: "highlighted-node" }, words: "Shared store" },
+  { part: "swatch", props: { mark: "part" }, words: "Part" },
+  { part: "swatch", props: { mark: "group" }, words: "Stage" },
+  { part: "arrow", words: "Link step, numbered as in Steps" },
+] as const
+
+function posterKey(kit: Kit, at: Rect): LayoutFrame {
+  const sample = kit.number("{part.legend.swatch}") + kit.number("{part.legend.near}")
+  const entry = (words: string) => sample + kit.labelSize(words, "caption").w + kit.number("{part.legend.gap}")
+  const w = Math.ceil(
+    posterEntries.reduce((sum, { words }) => sum + entry(words), 0) * kit.number("{sizing.ragPipeline.keySlack}"),
+  )
+  return {
+    type: "frame",
+    name: "Key row",
+    props: { ...place(at), layout: { mode: "row", gap: 0, padding: noPadding, align: "center-right" } },
+    children: [
+      kit.part(
+        "legend",
+        { name: "Key", sampleSize: "diagram", entries: posterEntries },
+        { box: { x: 0, y: 0, w, h: 0, rotation: 0, flipH: false, flipV: false }, sizing: { w: "fixed", h: "hug" } },
+      ),
+    ],
+  }
+}
+
 export const ragPipeline = defineBlock({
   name: "rag-pipeline",
   evidence: ["An AI system's agents, models, tools and retrieval"],
@@ -234,8 +252,10 @@ export const ragPipeline = defineBlock({
   checkLines: true,
   purpose: "Show how indexing and query lanes meet at one retrieval store for a grounded answer.",
   guidance:
-    "Use for retrieval-augmented generation. Put each part in one of two lanes through elements.lane: the indexing lane first, then the query lane. Give the indexed documents type Corpus, the indexing job that chunks and embeds them type Job, the one shared store type Store and the answering model type Model. Link the corpus to the indexer, the indexer to the store, a query-lane part to the store, and the retrieved chunks into the model. Return the answer from the model to the asking app as a return link. Use two words or more in says and over for how it travels. Size auto turns a larger system, up to five stages and 15 parts, into a poster on a wide slide that numbers each link in the order listed and lists its says in Steps; list links in the order they happen and write says there as a verb phrase. For a tool-and-model chain with no indexed corpus, use agent-architecture. Write the finding in title.",
+    "Use for retrieval-augmented generation. Put each part in one of two lanes through elements.lane: the indexing lane first, then the query lane. Give the indexed documents type Corpus, the indexing job that chunks and embeds them type Job, the one shared store type Store and the answering model type Model. Link the corpus to the indexer, the indexer to the store, a query-lane part to the store, and the retrieved chunks into the model. Return the answer from the model to the asking app as a return link. Use two words or more in says and over for how it travels. Size auto turns a larger system, up to five stages and 15 parts, into a poster on a wide slide that numbers each link in the order listed and lists its says in Steps; list links in the order they happen and write says there as a verb phrase. For a tool-and-model chain with no indexed corpus, use agent-architecture. Write the finding in title. List the parts of the one relationship to light in path, in order, or set path to [] to light none; a path naming no part lights the query lane's reads from the store and into the model.",
   layout: "graph",
+  leastWhenNarrow: true,
+  fill: (props, kit) => (formOf(props) === "poster" ? [] : stageFills(kit, props.elements, props.links, props)),
   fitWidth: true,
   formOf,
   minimum: { w: "{sizing.ragPipeline.minimum.w}", h: "{sizing.ragPipeline.minimum.h}" },
@@ -246,6 +266,7 @@ export const ragPipeline = defineBlock({
   props: {
     size: choice(sizes, "auto"),
     title: filled("Chat app answers only from indexed policies"),
+    path: names(["Query service", "Policy index", "Answer model"], { min: 0, max: 6 }),
     elements: items(
       ["name", "layer", "lane", "type", "technology", "does"],
       parts,
@@ -262,35 +283,7 @@ export const ragPipeline = defineBlock({
     if (!fits(input, slide)) refuse("size", "use auto or poster for a larger system")
     const body = kit.number("{layout.region.body.w}")
     const w = Math.min(body, Math.max(kit.number("{sizing.ragPipeline.minimum.w}"), width ?? body))
-    const child = system(elements, links, w, kit)
-    const aligned = {
-      box: { x: 0, y: 0, w: child.props.box.w, h: 0, rotation: 0, flipH: false, flipV: false },
-      sizing: { w: "fixed", h: "hug" },
-    } satisfies Parameters<Kit["part"]>[2]
-    const heading = kit.part("label", { name: "Finding", text: title, size: "heading", align: "center" }, aligned)
-    const key = kit.part(
-      "legend",
-      {
-        name: "Key",
-        sampleSize: "diagram",
-        entries: [
-          { part: "swatch", props: { mark: "highlighted-node" }, words: "Shared store" },
-          { part: "swatch", props: { mark: "part" }, words: "Part" },
-          { part: "swatch", props: { mark: "group" }, words: "Stage" },
-          { part: "arrow", words: linkKey("Link: what moves,", "protocol in bold") },
-        ],
-      },
-      aligned,
-    )
-    return {
-      type: "frame",
-      name: "RAG pipeline",
-      props: {
-        box: { x: 0, y: 0, w, h: kit.number("{layout.region.body.h}"), rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "fixed" },
-        layout: { mode: "column", gap: "{space.150}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "center-center" },
-      },
-      children: [heading, child, key],
-    }
+    const child = system(elements, links, w, kit, input.path, title)
+    return stageSlide(kit, { name: "RAG pipeline", title, child, w })
   },
 })

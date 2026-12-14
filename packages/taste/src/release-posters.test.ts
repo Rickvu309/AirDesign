@@ -114,27 +114,17 @@ describe.each(styles)("ci-cd-pipeline poster in $id", ({ theme: look }) => {
 
 describe("ci-cd-pipeline slide", () => {
   const drawn = placed("ci-cd-pipeline", {})
-  const rules = drawn.filter(({ name }) => name.startsWith("Lane rule"))
+  const box = (name: string) => drawn.find((each) => each.name === name)!.box
 
-  it("draws the lane boundary as one hairline that no card touches", () => {
-    expect(rules.length).toBeGreaterThan(0)
-    for (const { box } of rules) expect(box.h).toBeLessThanOrEqual(2)
-    const cards = ["Image build", "Unit tests", "Image scan", "Staging", "Production"].map(
-      (card) => drawn.find(({ name }) => name === card)!.box,
-    )
-    for (const { box: rule } of rules)
-      for (const card of cards) {
-        const overlapsAcross = rule.x < card.x + card.w && card.x < rule.x + rule.w
-        if (overlapsAcross) expect(rule.y < card.y - 8 || rule.y > card.y + card.h + 8, "rule beside a card").toBe(true)
-      }
+  it("draws no lane rule, so no hairline can touch a card", () => {
+    expect(drawn.filter(({ name }) => name.startsWith("Lane rule"))).toEqual([])
   })
 
-  it("names each lane in plain text beside its cards", () => {
+  it("names each environment as a stage heading and promotes Staging to Production left to right", () => {
     expect(drawn.some(({ name }) => name === "Lane 1 owner")).toBe(false)
-    const [staging, production] = ["Lane 1", "Lane 2"].map((lane) => drawn.find(({ name }) => name === lane)!.box)
-    const [build] = drawn.filter(({ name }) => name === "Build")
-    expect(staging!.x + staging!.w).toBeLessThanOrEqual(build!.box.x)
-    expect(production!.y).toBeGreaterThan(staging!.y)
+    const [staging, production] = [box("Staging"), box("Production")]
+    expect(production.x).toBeGreaterThan(staging.x + staging.w)
+    expect(box("Release").x).toBeGreaterThan(box("Deploy").x)
   })
 })
 
@@ -188,8 +178,8 @@ describe("ci-cd-pipeline cards", () => {
   const kinds = (props: object) => {
     const drawn = placed("ci-cd-pipeline", props)
     return parts.flatMap(({ name, layer }) => {
-      const label = drawn.find((each) => each.name === `${name} label` || each.name === `${name} words`)
-      return label === undefined ? [] : [{ layer, kind: label.text!.split("\n")[0]!.toLowerCase() }]
+      const label = drawn.find((each) => each.name === `${name} label` || each.name === `${name} technology`)
+      return label?.text === undefined ? [] : [{ layer, kind: label.text.split("\n")[0]!.toLowerCase() }]
     })
   }
 

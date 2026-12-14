@@ -1,5 +1,4 @@
-import { BlockPropertyError, counts, filled, items } from "../../../tree/index.js"
-import { linkKey } from "../../../families/labels/index.js"
+import { BlockPropertyError, counts, filled, items, names } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import {
   buildStageBlock,
@@ -7,6 +6,7 @@ import {
   stageSize,
   type StageBlock,
   type StageInput,
+  stageFills,
 } from "../../../families/pipelines/index.js"
 import type { ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
@@ -18,7 +18,7 @@ const parts = [
     type: "",
     technology: "Cloud Run",
     does: "Takes orders",
-    icon: "gcp/cloud-run",
+    icon: "shopping-cart",
   },
   {
     name: "Payments",
@@ -26,7 +26,7 @@ const parts = [
     type: "",
     technology: "Cloud Run",
     does: "Charges cards",
-    icon: "gcp/cloud-run",
+    icon: "credit-card",
   },
   {
     name: "orders",
@@ -34,7 +34,7 @@ const parts = [
     type: "Topic",
     technology: "Pub/Sub",
     does: "Order placed, Order paid",
-    icon: "gcp/pubsub",
+    icon: "share-2",
   },
   {
     name: "shipping-sub",
@@ -42,7 +42,7 @@ const parts = [
     type: "Subscription",
     technology: "Pub/Sub",
     does: "Keeps 7 days",
-    icon: "gcp/pubsub",
+    icon: "inbox",
   },
   {
     name: "email-sub",
@@ -50,7 +50,7 @@ const parts = [
     type: "Subscription",
     technology: "Pub/Sub",
     does: "Retries 5 times",
-    icon: "gcp/pubsub",
+    icon: "inbox",
   },
   {
     name: "Shipping",
@@ -58,7 +58,7 @@ const parts = [
     type: "",
     technology: "Cloud Run",
     does: "Books couriers",
-    icon: "gcp/cloud-run",
+    icon: "truck",
   },
   {
     name: "Email",
@@ -66,17 +66,17 @@ const parts = [
     type: "",
     technology: "Cloud Run",
     does: "Sends receipts",
-    icon: "gcp/cloud-run",
+    icon: "mail",
   },
 ] satisfies readonly ZonePart[]
 
 const links = [
-  { from: "Checkout", to: "orders", says: "Order placed", over: "send" },
-  { from: "Payments", to: "orders", says: "Order paid", over: "send" },
-  { from: "orders", to: "shipping-sub", says: "Order events", over: "copy" },
-  { from: "orders", to: "email-sub", says: "Order events", over: "copy" },
-  { from: "shipping-sub", to: "Shipping", says: "Order events", over: "pull" },
-  { from: "email-sub", to: "Email", says: "Order events", over: "push" },
+  { from: "Checkout", to: "orders", says: "Order placed", over: "Publish" },
+  { from: "Payments", to: "orders", says: "Order paid", over: "Publish" },
+  { from: "orders", to: "shipping-sub", says: "Order events", over: "Copy" },
+  { from: "orders", to: "email-sub", says: "Order events", over: "Copy" },
+  { from: "shipping-sub", to: "Shipping", says: "Order events", over: "Pull" },
+  { from: "email-sub", to: "Email", says: "Order events", over: "Push" },
 ] satisfies readonly ZoneLink[]
 
 const refuse = (field: string, note: string): never => {
@@ -142,11 +142,22 @@ const spec: StageBlock = {
   poster,
   splitBy: () => "To fit it, split it by event family or by target, repeating the topic and subscription names",
   cardStyle: (part) => (topic(part) ? { tone: "light", emphasis: "emphasised" } : { tone: "quiet" }),
-  key: [
-    { part: "swatch", props: { mark: "group" }, words: "Stage" },
-    { part: "swatch", props: { mark: "highlighted-node" }, words: "Shaded: fans each event out to every subscription" },
-    { part: "arrow", words: linkKey("Hand-off: events", "delivery") },
-  ],
+  verbs: true,
+  field: (elements) => {
+    const held = elements.filter((part) => topic(part) || subscription(part))
+    const names = [...new Set(held.map(({ technology }) => technology.trim()))]
+    return names.length === 1 && names[0] !== ""
+      ? { name: names[0]!, stages: [...new Set(held.map(({ layer }) => layer.trim()))] }
+      : undefined
+  },
+  lit: (elements) => {
+    const named = new Map(elements.map((part) => [part.name.trim(), part]))
+    return ({ from, to }) => {
+      const [source, target] = [named.get(from.trim()), named.get(to.trim())]
+      return source !== undefined && target !== undefined && topic(source) && subscription(target)
+    }
+  },
+  key: [],
   posterKey: [
     { part: "swatch", props: { mark: "group" }, words: "Stage" },
     { part: "swatch", props: { mark: "part" }, words: "Service" },
@@ -172,14 +183,17 @@ export const eventDriven = defineBlock({
   checkLines: true,
   purpose: "Show event types on broker topics fanning out through named subscriptions.",
   guidance:
-    "Use to show how a broker decouples publishers from independent consumers. Put the stages in hand-off order through elements.layer: publishers, topics, subscriptions, consumers. Set type to Topic for each broker topic and list the event types it carries in its does, apart from the topic name. Set type to Subscription for each subscription and give every independent consumer its own; workers that share one subscription are one consumer. Fan at least one topic out to two consumers. Use two words or more in says to name the events, and use over for how they are delivered. Links join neighbouring stages. Size auto turns a larger system, up to five stages and 16 parts, into a poster on a wide slide that numbers each link and lists its says in Steps. Split a larger one by event family. For one queue with a competing worker pool, use queue-workers; for a generic hub with spokes, use hub-and-spoke. Write the finding the fan-out explains in title.",
+    "Use to show how a broker decouples publishers from independent consumers. Put the stages in hand-off order through elements.layer: publishers, topics, subscriptions, consumers. Set type to Topic for each broker topic and list the event types it carries in its does, apart from the topic name. Set type to Subscription for each subscription and give every independent consumer its own; workers that share one subscription are one consumer. Fan at least one topic out to two consumers. Use two words or more in says to name the events, and use over for how they are delivered. Links join neighbouring stages. Size auto turns a larger system, up to five stages and 16 parts, into a poster on a wide slide that numbers each link and lists its says in Steps. Split a larger one by event family. For one queue with a competing worker pool, use queue-workers; for a generic hub with spokes, use hub-and-spoke. Write the finding the fan-out explains in title. List the parts of the one relationship to light in path, in order, or set path to [] to light none; a path naming no part lights each topic's copies to its subscriptions.",
   layout: "graph",
+  leastWhenNarrow: true,
+  fill: (props, kit) => (formOf(props) === "poster" ? [] : stageFills(kit, props.elements, props.links, props)),
   fitWidth: true,
   formOf,
   minimum: { w: "{sizing.eventDriven.minimum.w}", h: "{sizing.eventDriven.minimum.h}" },
   props: {
     size: stageSize,
-    title: filled("Order events fan out to separate subscriptions"),
+    title: filled("Each subscription gets a copy of every order event"),
+    path: names(["orders", "shipping-sub", "email-sub"], { min: 0, max: 6 }),
     elements: items(
       ["name", "layer", "type", "technology", "does"],
       parts,

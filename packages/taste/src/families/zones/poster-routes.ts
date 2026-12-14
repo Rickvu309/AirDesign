@@ -375,7 +375,7 @@ export function routeLinks<L extends PosterLink>(
     readonly refuse: (field: string, note: string) => never
   },
   kit: Kit,
-  { badgeSide, rim, labelInset, badgeColors, text }: PosterSizes,
+  { badgeSide, rim, labelInset, badgeColors, text, badgeSideOf }: PosterSizes,
 ): { readonly arrows: readonly Child[]; readonly lanes: ReadonlyMap<string, readonly Channel[]> } {
   const cardBoxes = [...cards.values()].map(({ at }) => at)
   const zoneBoxes = boundaries.map(({ at }) => at)
@@ -507,7 +507,7 @@ export function routeLinks<L extends PosterLink>(
     if (carried || silent) return [drawBlock(node)]
     const mark =
       number > 0
-        ? badge(`${name} step ${String(number)}`, number, routed.marker, badgeColors, text)
+        ? badge(`${name} step ${String(number)}`, number, routed.marker, badgeColors, text, badgeSideOf?.(number))
         : posterText(`${name} protocol`, label, routed.marker, { center: true, size: text })
     return [drawBlock(node), mark]
   })

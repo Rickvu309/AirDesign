@@ -262,6 +262,11 @@ describe("labelled architecture cards without an icon", () => {
         expect(drawn(child, style.theme).filter((each) => /[[\]]/u.test(each))).toEqual([])
         const [bare, marked] = iconless[name as keyof typeof iconless]
         expect(named(child, bare)).toBeDefined()
+        if (name === "stage") {
+          expect(named(child, `${bare} icon`)).toBeUndefined()
+          expect(named(child, `${marked} icon`)).toBeDefined()
+          return
+        }
         expect(modeOf(named(child, bare))).not.toBe("row")
         expect(modeOf(named(child, marked))).toBe("row")
       })
@@ -354,7 +359,8 @@ describe("a labelled kind line that cannot fit on one line", () => {
           { theme: style.theme, variables: variablesOf(style.theme, size) },
         )
         const lines = lineTexts(draw(kit), style.theme)
-        expect(lines.some((line) => line.startsWith("GUARDRAIL") || line.startsWith("SERVICE"))).toBe(true)
+        const kind = name === "slide" ? ["Guardrail", "Service"] : ["GUARDRAIL", "SERVICE"]
+        expect(lines.some((line) => kind.some((each) => line.startsWith(each)))).toBe(true)
         expect(lines.filter((line) => /^,/u.test(line))).toEqual([])
       })
 

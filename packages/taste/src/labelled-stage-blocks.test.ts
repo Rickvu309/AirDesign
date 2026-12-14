@@ -66,8 +66,8 @@ describe("agent-architecture entry stage", () => {
   it("names the memory contents the same on the card and on both links", () => {
     const text = stages(formats[0]!.size).join("\n").replace(/\s+/gu, " ")
     expect(text).toContain("Keeps order history")
-    expect(text).toContain("Gets order history")
-    expect(text).toContain("Saves order history")
+    expect(text).toContain("Read order history")
+    expect(text).toContain("Save order history")
     expect(text).not.toMatch(/Session notes|Keeps history/u)
   })
 })

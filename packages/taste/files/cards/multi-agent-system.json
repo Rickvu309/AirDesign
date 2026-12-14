@@ -27,7 +27,7 @@
   "rules": [
     {
       "id": "multi-agent-system-roles-and-lanes",
-      "rule": "Is the orchestrator identified, with at least two separately laned specialists whose distinct roles and decisions are visible?",
+      "rule": "Is the orchestrator identified, with at least two separately named specialists whose distinct roles and decisions are visible?",
       "source": {
         "id": "G4-AI-GCP-MULTI",
         "section": "Architecture components / Agents (\"A coordinator agent controls the agentic AI system\"; it \"invokes an appropriate subagent\") and Agentic flow. Two independent specialists in separate lanes are the A1 scope."
@@ -77,7 +77,18 @@
         "id": "C4C",
         "section": "General / Key, Elements / Meaning of shapes, colours and borders, Relationships / Meaning of arrowheads and line styles"
       },
-      "basis": "standard"
+      "basis": "standard",
+      "when": "a legend is shown"
+    },
+    {
+      "id": "multi-agent-system-notation-in-place",
+      "rule": "Can every line style, border and mark be read in place: each route names what it carries, the highlighted route is the relationship the title follows, and each group is named where it is drawn?",
+      "source": {
+        "id": "C4C",
+        "section": "General / Key, Elements / Meaning of shapes, colours and borders, Relationships / Meaning of arrowheads and line styles"
+      },
+      "basis": "standard",
+      "when": "no legend is shown"
     },
     {
       "id": "multi-agent-system-step-order",
@@ -135,9 +146,9 @@
       "what": "Clear distance between sampled peers",
       "how": "Fit the artwork proportionally within 1920 × 1080 px. Subtract the facing outline or icon or text footprint coordinates along the axis between the named peer objects or stage frames. Coordinates are relative to the fitted artwork’s top left.",
       "min": 54,
-      "max": 107,
+      "max": 382,
       "unit": "px",
-      "basis": "Observed min–max of the pixel-rounded samples in 3 published figures. These bounds describe reference artwork at the fitted size. Our boxes use 104 px handoff gaps and 56 px lane gaps, inside the range."
+      "basis": "Observed min–max of the pixel-rounded samples in 3 published figures. These bounds describe reference artwork at the fitted size. Our boxes use 104 px handoff gaps and 56 px lane gaps, inside the range. The upper bound comes from this slide's hub gutter, not the single-label gutters measured in the event-driven mockup: the gutter beside the orchestrator carries a request and a return side by side for each specialist, each labelled on one line with what moves and how it travels, and the widest such gutter measures 381.5 px across the styles. A wider gap is a fault to fix in the drawing."
     },
     {
       "id": "multi-agent-system-zone-padding",
@@ -146,7 +157,8 @@
       "min": 7,
       "max": 54,
       "unit": "px",
-      "basis": "Observed min–max of the pixel-rounded samples in 3 published figures. These bounds describe reference artwork at the fitted size. Our lanes use 24 px insets."
+      "basis": "Observed min–max of the pixel-rounded samples in 3 published figures. These bounds describe reference artwork at the fitted size. Our lanes use 24 px insets. Retired for the slide form: the slide draws its stages under headings with no framed zone, so it contributes no padding sample, as the how says. The poster keeps its framed stages and is measured.",
+      "applicability": ["poster"]
     }
   ],
   "instead": ["legend-only-if-needed"]

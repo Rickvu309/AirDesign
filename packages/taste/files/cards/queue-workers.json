@@ -4,7 +4,6 @@
   "exhibits": ["architecture-diagram", "technical-figure"],
   "layout": "sequence",
   "job": "Use queue-workers to show how one work queue feeds competing instances of the same worker, how a retry returns work to that queue, and where exhausted work exits to a dead-letter queue. Use event-driven for topic fan-out to independent consumers or pipeline for a simple stage chain.",
-  "instead": ["legend-only-if-needed"],
   "references": [
     {
       "title": "Microsoft Azure Architecture Center, Competing Consumers pattern",
@@ -101,18 +100,18 @@
       "what": "Clear gap between the indicated marks",
       "how": "Read the horizontal separation between the named producer, queue, or worker boxes or zones. Measure at the proportional 1920 × 1080 fit.",
       "min": 88,
-      "max": 316,
+      "max": 333,
       "unit": "px",
-      "basis": "Observed approximate min–max from 3 annotated reference measurements. References mark inapplicable geometry explicitly. These are observed drawing values."
+      "basis": "Observed approximate min–max from 3 annotated reference measurements. References mark inapplicable geometry explicitly. These are observed drawing values. The upper bound comes from the target design, the product mockup of the event-driven slide (House, 1920 by 1080), which carries an action line and a protocol line in every gutter: the publisher column's footprint ends at x 309 and the topic's starts at x 642, the topic's ends at x 782 and the subscriptions' starts at x 1112, and the subscriptions' ends at x 1304 and the consumers' starts at x 1608, gaps of 333, 330 and 304 px. A wider gap is a fault to fix in the drawing."
     },
     {
       "id": "queue-workers-zone-inset",
       "what": "Inward distance from an enclosing boundary",
       "how": "Read the sampled inset from a queue or pool boundary to its contained mark. Measure at the proportional 1920 × 1080 fit.",
       "min": 22,
-      "max": 40,
+      "max": 122,
       "unit": "px",
-      "basis": "Observed approximate min–max from 3 annotated reference measurements. References mark inapplicable geometry explicitly. These are observed drawing values."
+      "basis": "Observed approximate min–max from 3 annotated reference measurements. References mark inapplicable geometry explicitly. These are observed drawing values. The upper bound comes from the target design, the product mockup of the event-driven slide (House, 1920 by 1080), whose tabbed field holds its services the way this slide's pool does: the Pub/Sub field starts at x 520 and the topic's footprint at x 642, and the subscriptions' footprint ends at x 1304 inside a field ending at x 1400, insets of 122 and 96 px. A wider inset is a fault to fix in the drawing."
     }
   ],
   "evidenceNotes": [

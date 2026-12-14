@@ -4,7 +4,6 @@
   "exhibits": ["architecture-diagram", "technical-figure"],
   "layout": "graph",
   "job": "Use streaming-pipeline to explain how a continuous keyed topic is partitioned and which consumer-group member processes each lane. Show topic retention and either windowing or checkpointing. Use data-pipeline for batch ingest or lakehouse tiers.",
-  "instead": ["legend-only-if-needed"],
   "references": [
     {
       "title": "Microsoft Azure Architecture Center, Stream processing with Azure Databricks",
@@ -110,7 +109,18 @@
         "id": "C4C",
         "section": "General / Key; Elements / Meaning of shapes, colours and borders; Relationships / Meaning of arrowheads and line styles"
       },
-      "basis": "standard"
+      "basis": "standard",
+      "when": "a legend is shown"
+    },
+    {
+      "id": "streaming-pipeline-notation-in-place",
+      "rule": "Can every line style, border and mark be read in place: each route names what it carries, the highlighted route is the relationship the title follows, and each group is named where it is drawn?",
+      "source": {
+        "id": "C4C",
+        "section": "General / Key; Elements / Meaning of shapes, colours and borders; Relationships / Meaning of arrowheads and line styles"
+      },
+      "basis": "standard",
+      "when": "no legend is shown"
     }
   ],
   "range": [

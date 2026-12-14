@@ -41,7 +41,7 @@ export const dataPipelinePoster: Sample = {
       layer: "Quality checks",
       type: "Job",
       technology: "Glue",
-      does: "Checks columns",
+      does: "Enforces order fields",
       icon: "aws/glue",
     },
     {
@@ -49,7 +49,7 @@ export const dataPipelinePoster: Sample = {
       layer: "Quality checks",
       type: "Job",
       technology: "Glue",
-      does: "Checks columns",
+      does: "Enforces stock fields",
       icon: "aws/glue",
     },
     {
