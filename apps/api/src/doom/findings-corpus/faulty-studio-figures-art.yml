@@ -54,3 +54,19 @@
     title(s, "The latch holds the plate shut")
     block(s, "figure", {"title":"","subtitle":"","camera":{"azimuth":35,"elevation":25},"studio":{"materials":[{"name":"Steel","finish":"steel"},{"name":"Black","color":"#202020","roughness":0.5},{"name":"Glass","finish":"glass"}]},"parts":[{"name":"Base","material":"Black","shape":{"kind":"box","size":[80,80,4]},"at":[0,0,2]},{"name":"Plate","material":"Steel","shape":{"kind":"box","size":[4,60,40]},"at":[0,0,24]},{"name":"Latch","material":"Black","shape":{"kind":"box","size":[6,6,6]},"at":[-10,0,7]}],"pins":[{"on":"Latch","label":"Latch"}]}, { w: width, h: v["layout.region.body.h"] })
     source(s)
+- name: a studio rod whose end pokes out through the top of its housing
+  finds:
+    - figure-poking
+  script: |
+    const s = slide()
+    title(s, "The rod runs inside the housing")
+    block(s, "figure", {"title":"","subtitle":"","camera":{"azimuth":35,"elevation":25},"studio":{"materials":[{"name":"Steel","finish":"steel"},{"name":"Black","color":"#202020","roughness":0.5}]},"parts":[{"name":"Housing","material":"Steel","shape":{"kind":"sphere","radius":30},"at":[0,0,30]},{"name":"Rod","material":"Black","shape":{"kind":"cylinder","radius":2,"height":30},"at":[0,0,50]}]}, { w: width, h: v["layout.region.body.h"] })
+    source(s)
+- name: a studio arrow whose head ends inside the block it pushes
+  finds:
+    - figure-arrow-buried
+  script: |
+    const s = slide()
+    title(s, "The ram pushes the block")
+    block(s, "figure", {"title":"","subtitle":"","camera":{"azimuth":35,"elevation":25},"studio":{"materials":[{"name":"Steel","finish":"steel"},{"name":"Flow","color":"#d04020","roughness":0.5}]},"parts":[{"name":"Block","material":"Steel","shape":{"kind":"box","size":[20,20,20]},"at":[0,0,10]},{"name":"Push","material":"Flow","shape":{"kind":"arrow","points":[[-40,0,10],[0,0,10]],"radius":1},"at":[0,0,0]}]}, { w: width, h: v["layout.region.body.h"] })
+    source(s)

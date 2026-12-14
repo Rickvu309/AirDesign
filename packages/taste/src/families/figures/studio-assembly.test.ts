@@ -58,7 +58,7 @@ describe("studio assembly checks", () => {
       const found = said([ball(material), rod(50)])
       expect(found).toHaveLength(1)
       expect(found[0]).toMatch(
-        /^figure-poking: "Rod" pokes [\d.]+ out through the surface of "Body", the part it sits in(, so it shows through the glass)?\. Move "Rod" along -z by [\d.]+ so it ends inside "Body", or shorten it by that much\.$/,
+        /^figure-poking: "Rod" pokes [\d.]+ out through the surface of "Body", the part it sits in\. Move "Rod" along -z by [\d.]+, or shorten it by that much, so it ends inside "Body"(, and give "Body" a glass material so the reader still sees it)?\.$/,
       )
     }
   })

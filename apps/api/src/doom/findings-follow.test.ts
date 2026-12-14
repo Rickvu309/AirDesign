@@ -200,6 +200,23 @@ update({ target: b.id, box: { x: a.box.x, y: a.box.y } })`
   "figure-unsupported": figureMove,
   "figure-near-miss": figureMove,
   "figure-buried": figureMove,
+  "figure-poking": (said, script) => {
+    const moved = said.note.match(/Move "(.+?)" along ([+-])([xyz]) by ([\d.]+)/)
+    if (moved === null) return undefined
+    const [, name, sign, axis, by] = moved
+    const host = said.note.match(/give "(.+?)" a glass material/)?.[1]
+    const figure = figureOf(script) as Figure & { studio: { materials: { name: string }[] } }
+    for (const part of figure.parts) {
+      if (part.name === name && part.at !== undefined)
+        part.at["xyz".indexOf(axis!)] = Number(
+          (part.at["xyz".indexOf(axis!)]! + (sign === "-" ? -1 : 1) * Number(by)).toFixed(3),
+        )
+      if (part.name === host) Object.assign(part, { material: "Clear" })
+    }
+    const materials = [...figure.studio.materials, ...(host === undefined ? [] : [{ name: "Clear", finish: "glass" }])]
+    return `update({ target: "${said.node!}", props: { parts: ${JSON.stringify(figure.parts)}, studio: ${JSON.stringify({ ...figure.studio, materials })} } })`
+  },
+  "figure-arrow-buried": figureMove,
   "figure-floating": (said, script) => {
     const found = said.note.match(
       /^(.+?) (?:\(\d+ copies\) )?touch(?:es)? no other part.+Move (?:it|them) by \[([^\]]+)\]/,

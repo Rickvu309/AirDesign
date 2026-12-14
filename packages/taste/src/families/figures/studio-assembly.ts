@@ -122,11 +122,11 @@ export function pokeProblems({ scene, world, bodies, cell, extent, solid }: Shar
   return [...found.entries()].slice(0, grid.listed).map(([part, { host, axis, sign, by, copies }]) => {
     const name = scene.names[part]!,
       around = scene.names[bodies[host]!.part]!
-    const glass = solid(host) ? "" : `, so it shows through the glass`
     const many = copies > 1 ? ` (${String(copies)} copies)` : ""
+    const move = `Move ${quote(name)} along ${sign > 0 ? "-" : "+"}${names[axis]!} by ${String(upward(by))}, or shorten it by that much, so it ends inside ${quote(around)}`
     return {
       code: "figure-poking" as const,
-      says: `${quote(name)}${many} pokes ${String(rounded(by))} out through the surface of ${quote(around)}, the part it sits in${glass}. Move ${quote(name)} along ${sign > 0 ? "-" : "+"}${names[axis]!} by ${String(upward(by))} so it ends inside ${quote(around)}, or shorten it by that much.`,
+      says: `${quote(name)}${many} pokes ${String(rounded(by))} out through the surface of ${quote(around)}, the part it sits in. ${move}${solid(host) ? `, and give ${quote(around)} a glass material so the reader still sees it.` : "."}`,
     }
   })
 }
