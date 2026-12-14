@@ -7,6 +7,7 @@ import {
   type StageBlock,
   type StageInput,
   stageFills,
+  stagePosterFills,
 } from "../../../families/pipelines/index.js"
 import type { ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
@@ -204,10 +205,6 @@ const spec: StageBlock = {
     return ({ from, to }) => alerts.has(from.trim()) || alerts.has(to.trim())
   },
   key: [],
-  posterKey: [
-    { part: "swatch", props: { mark: "group" }, words: "Stage" },
-    { part: "arrow", words: "Signal hand-off, numbered as in Steps" },
-  ],
   minimum: { w: "{sizing.observabilityPipeline.minimum.w}", h: "{sizing.observabilityPipeline.minimum.h}" },
   drops: true,
   sizes: (kit) => ({
@@ -230,10 +227,11 @@ export const observabilityPipeline = defineBlock({
   checkLines: true,
   purpose: "Trace logs, metrics and traces to backends, dashboards and an alert.",
   guidance:
-    "Use to trace each telemetry signal from its source through collection to the backend that stores it, with the dashboards that read it and an alert branch. Put the stages in order through elements.layer, such as Source, Collect, Store and Read, and the signals in lanes named Logs, Metrics and Traces through elements.lane. Set type to Backend for each store. Add a part of type Dashboard linked from the backend it reads. Add an alert rule (type Alert rule) in the last stage, linked from the backend it evaluates, and name the destination it notifies in its does. A shared collector is fine when each signal still has its own link. Use two words or more in says to name the signal, and use over for how it is delivered. Size auto turns a larger system, up to 14 parts, into a poster on a wide slide that numbers each link and lists its says in Steps. Split a larger one by workload or alert group. For one undifferentiated collection-and-storage chain, use data-pipeline. Write the operational question or finding in title. List the parts of the one relationship to light in path, in order, or set path to [] to light none; a path naming no part lights the links into and out of the alert rule.",
+    "Use to trace each telemetry signal from its source through collection to the backend that stores it, with the dashboards that read it and an alert branch. Put the stages in order through elements.layer, such as Source, Collect, Store and Read, and the signals in lanes named Logs, Metrics and Traces through elements.lane. Set type to Backend for each store. Add a part of type Dashboard linked from the backend it reads. Add an alert rule (type Alert rule) in the last stage, linked from the backend it evaluates, and name the destination it notifies in its does. A shared collector is fine when each signal still has its own link. Use two words or more in says to name the signal, and use over for how it is delivered. Size auto turns a larger system, up to 14 parts, into a poster on a wide slide that draws the same tiles and routes on the whole page. Split a larger one by workload or alert group. For one undifferentiated collection-and-storage chain, use data-pipeline. Write the operational question or finding in title. List the parts of the one relationship to light in path, in order, or set path to [] to light none; a path naming no part lights the links into and out of the alert rule.",
   layout: "graph",
   leastWhenNarrow: true,
-  fill: (props, kit) => (formOf(props) === "poster" ? [] : stageFills(kit, props.elements, props.links, props)),
+  fill: (props, kit) =>
+    formOf(props) === "poster" ? stagePosterFills(kit) : stageFills(kit, props.elements, props.links, props),
   fitWidth: true,
   formOf,
   minimum: { w: "{sizing.observabilityPipeline.minimum.w}", h: "{sizing.observabilityPipeline.minimum.h}" },

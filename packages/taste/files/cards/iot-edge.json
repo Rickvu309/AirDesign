@@ -165,6 +165,5 @@
       "unit": "px",
       "basis": "Observed min–max of the pixel-rounded samples in 4 published figures. These bounds describe reference artwork at the fitted size. Our zones use 24 px insets, inside the range; Doom's default 16 px zone inset is not."
     }
-  ],
-  "instead": ["legend-only-if-needed"]
+  ]
 }

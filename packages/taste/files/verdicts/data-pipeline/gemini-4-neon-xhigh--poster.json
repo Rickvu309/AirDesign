@@ -1,29 +1,48 @@
 {
   "block": "data-pipeline",
   "variant": "poster",
-  "definition": "sha256:ae96ec5b98d9a6d31d8b73b17d75ab48fc384e80ec24e020bf4cc79b94f938e5",
-  "checklist": "sha256:d26c9fdae9524182162961524fe833326da32939110ea8424ab99d38ee772a25",
+  "definition": "sha256:aa7a7860f9d951e9236a926b90ea48c5dc57b26fc4887b59ac8d75dec1da548a",
+  "checklist": "sha256:20fd19601a0311f5f7a68f0513a9d1228024ed820030ba2699840cdb5df9a1d8",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-09",
-  "images": {
-    "house": "sha256:45eb706c8570e58d0cbaed4a03e34f1d673fc5d62db8a14a9a3951f55a270b77"
-  },
-  "answers": {
-    "house": {
-      "data-pipeline-transform-purpose": {
-        "answer": "yes",
-        "evidence": "All five Glue transform jobs state a schema or data quality operation: Click filter says 'Drops repeat clicks', Order schema and Stock schema say 'Checks columns', Sales join says 'Drops unknown IDs', and Stock balance says 'Drops stock below 0'."
-      }
+  "date": "2026-12-14",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:ae96ec5b98d9a6d31d8b73b17d75ab48fc384e80ec24e020bf4cc79b94f938e5",
+      "checklist": "sha256:d26c9fdae9524182162961524fe833326da32939110ea8424ab99d38ee772a25",
+      "images": {
+        "house": "sha256:45eb706c8570e58d0cbaed4a03e34f1d673fc5d62db8a14a9a3951f55a270b77"
+      },
+      "decisions": {
+        "data-pipeline-transform-purpose": {
+          "decidedBy": "majority",
+          "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
+          "reason": "Two of three judges, from two vendors, answered yes on the redrawn sheet"
+        }
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "data-pipeline-transform-purpose": {
+            "answer": "yes",
+            "evidence": "All five Glue transform jobs state a schema or data quality operation: Click filter says 'Drops repeat clicks', Order schema and Stock schema say 'Checks columns', Sales join says 'Drops unknown IDs', and Stock balance says 'Drops stock below 0'."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "house",
+          "rule": "data-pipeline-transform-purpose",
+          "reasons": [
+            "the poster was redrawn as the slide's tiles and routes; Opus 5.5 and Sonnet 5.5 judged the new drawing"
+          ],
+          "settledBy": []
+        }
+      ]
     }
-  },
-  "decisions": {
-    "data-pipeline-transform-purpose": {
-      "decidedBy": "majority",
-      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
-      "reason": "Two of three judges, from two vendors, answered yes on the redrawn sheet"
-    }
-  }
+  ]
 }

@@ -108,7 +108,7 @@ describe("event-driven", () => {
   })
 
   it("asks for a fan-out to two independent consumers", () => {
-    const one = ["Checkout", "orders", "shipping-sub", "Shipping"]
+    const one = ["Checkout", "orders", "shipping-feed", "Shipping"]
     const elements = sample.elements.filter((part) => one.includes(part.name))
     const links = sample.links.filter(({ from, to }) => one.includes(from) && one.includes(to))
     const extra = {

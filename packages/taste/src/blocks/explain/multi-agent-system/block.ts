@@ -1,14 +1,16 @@
 import { BlockPropertyError, choice, counts, filled, items, text, quote, names } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
-import { joinLastWords } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { pathLights, stageLayout, stagePosterPage, stageSlide, stageFills } from "../../../families/pipelines/index.js"
+import {
+  pairedPosterPage,
+  pathLights,
+  stageLayout,
+  stageSlide,
+  stageFills,
+  stagePosterFills,
+} from "../../../families/pipelines/index.js"
 import type { ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
-import { type LayoutFrame, noPadding } from "../../../tree/index.js"
-import { place } from "../../../families/zones/index.js"
-import type { Rect } from "../../../families/zones/index.js"
-import { type IconEntry, iconKey } from "../../../families/labels/index.js"
 
 const parts = [
   {
@@ -127,6 +129,22 @@ function roles(elements: readonly ZonePart[], flows: readonly ZoneLink[]) {
   return { agents, lead, store, reply }
 }
 
+function laid(elements: readonly ZonePart[], flows: readonly ZoneLink[], path?: readonly string[]) {
+  const { agents, lead, store, reply } = roles(elements, flows)
+  const stages = { lead: "Orchestrator", agents: "Specialists", store: "Shared memory" }
+  return {
+    parts: [
+      { ...lead, layer: stages.lead },
+      ...agents.map((agent) => ({ ...agent, layer: stages.agents })),
+      { ...store, layer: stages.store },
+    ],
+    links: flows,
+    cardStyle,
+    gutterReturns: true,
+    lights: pathLights(path, elements, (link) => link.from.trim() === lead.name.trim() && !reply(link)),
+  }
+}
+
 function system(
   elements: readonly ZonePart[],
   flows: readonly ZoneLink[],
@@ -135,26 +153,16 @@ function system(
   path?: readonly string[],
   title = "",
 ) {
-  const { agents, lead, store, reply } = roles(elements, flows)
-  const stages = { lead: "Orchestrator", agents: "Specialists", store: "Shared memory" }
   return stageLayout(
     {
+      ...laid(elements, flows, path),
       title,
-      parts: [
-        { ...lead, layer: stages.lead },
-        ...agents.map((agent) => ({ ...agent, layer: stages.agents })),
-        { ...store, layer: stages.store },
-      ],
-      links: flows,
       width,
       limits: {
         most: kit.number("{sizing.multiAgentSystem.stages}"),
         across: kit.number("{sizing.multiAgentSystem.lanes}"),
       },
-      cardStyle,
-      gutterReturns: true,
       share: kit.number("{sizing.multiAgentSystem.share}"),
-      lights: pathLights(path, elements, (link) => link.from.trim() === lead.name.trim() && !reply(link)),
       refuse,
     },
     kit,
@@ -162,85 +170,39 @@ function system(
 }
 
 function posterOf(
-  title: string,
-  subtitle: string,
-  elements: readonly ZonePart[],
-  links: readonly ZoneLink[],
+  {
+    title,
+    note,
+    elements,
+    links,
+    path,
+  }: {
+    readonly title: string
+    readonly note: string
+    readonly elements: readonly ZonePart[]
+    readonly links: readonly ZoneLink[]
+    readonly path?: readonly string[] | undefined
+  },
   kit: Kit,
 ) {
-  const { agents, lead, store, reply } = roles(elements, links)
   if (!fits({ size: "poster", elements, links }, poster))
     split("size", `the poster fits up to ${String(poster.lanes)} specialist lanes and ${String(poster.links)} links`)
-  return stagePosterPage(
+  const { agents, lead, store } = roles(elements, links)
+  return pairedPosterPage(
     {
       name: "Multi-agent system",
       title,
-      subtitle,
-      parts: agents,
-      links: links.map((link) => ({ ...link, says: joinLastWords(link.says?.trim() ?? "") })),
-      bands: { above: lead, below: store, reply },
-      limits: { most: poster.lanes, across: 1 },
-      cardStyle,
-      look: { outline: false },
+      note,
+      lead,
+      agents,
+      store,
+      links,
+      lights: laid(elements, links, path).lights,
       refuse,
       split,
-      key: (at) => posterKey(kit, at, iconEntries(elements, links)),
     },
     kit,
   )
-}
-
-const iconWords: Readonly<Record<string, string>> = {
-  "gcp/vertex-ai": "Vertex AI agent",
-  "gcp/firestore": "Firestore task ledger",
-}
-
-const posterEntries = [
-  { part: "swatch", props: { mark: "group" }, words: "Lane" },
-  { part: "arrow", words: "Request or write, numbered as in Steps" },
-  { part: "arrow", props: { message: "reply" }, words: "Returned result" },
-] as const
-
-function iconEntries(elements: readonly ZonePart[], flows: readonly ZoneLink[]): readonly IconEntry[] {
-  const { lead, store } = roles(elements, flows)
-  const icons = [lead.icon, store.icon].map((icon) => icon?.trim() ?? "")
-  return [...new Set(icons)].flatMap((icon) =>
-    iconWords[icon] === undefined ? [] : [{ icon, words: iconWords[icon] }],
-  )
-}
-
-function posterKey(kit: Kit, at: Rect, icons: readonly IconEntry[]): LayoutFrame {
-  const sample = kit.number("{part.legend.swatch}") + kit.number("{part.legend.near}")
-  const entry = (words: string) => sample + kit.labelSize(words, "caption").w
-  const w = Math.ceil(
-    posterEntries.reduce((sum, { words }) => sum + entry(words) + kit.number("{part.legend.gap}"), 0) *
-      kit.number("{sizing.multiAgentSystem.keySlack}"),
-  )
-  return {
-    type: "frame",
-    name: "Key row",
-    props: {
-      ...place(at),
-      layout: {
-        mode: "row",
-        gap: icons.length === 0 ? 0 : kit.number("{part.legend.gap}"),
-        padding: noPadding,
-        align: "center-right",
-      },
-    },
-    children: [
-      kit.part(
-        "legend",
-        {
-          name: "Key",
-          sampleSize: "diagram",
-          entries: posterEntries,
-        },
-        { box: { x: 0, y: 0, w, h: 0, rotation: 0, flipH: false, flipV: false }, sizing: { w: "fixed", h: "hug" } },
-      ),
-      ...iconKey(kit, icons, kit.number("{part.legend.near}")),
-    ],
-  }
 }
 
 export const multiAgentSystem = defineBlock({
@@ -250,10 +212,11 @@ export const multiAgentSystem = defineBlock({
   checkLines: true,
   purpose: "Show an orchestrator, specialist agents in lanes, their results and shared memory.",
   guidance:
-    "Use for several independently deciding agents. Give one part type Orchestrator, one store type Shared memory, and each specialist type Specialist agent in its own layer, which names its lane; put roles and duties on the cards and name products once in runtime. Link the orchestrator to each specialist with the work asked in says, link each specialist back with its result, and link at least two agents to the shared memory. Use the same nouns in duties, requests and results. Use two words or more in says, and over for the kind of exchange, such as task, result or write. Size auto turns up to four specialist lanes into a poster on a wide slide that numbers each handoff and lists its says in Steps; write says there as a verb phrase. For one agent's internals, use agent-architecture. Write the finding in title. List the parts of the one relationship to light in path, in order, or set path to [] to light none; a path naming no part lights the orchestrator's requests.",
+    "Use for several independently deciding agents. Give one part type Orchestrator, one store type Shared memory, and each specialist type Specialist agent in its own layer, which names its lane; put roles and duties on the cards and name products once in runtime. Link the orchestrator to each specialist with the work asked in says, link each specialist back with its result, and link at least two agents to the shared memory. Use the same nouns in duties, requests and results. Use two words or more in says, and over for the kind of exchange, such as task, result or write. Size auto turns up to four specialist lanes into a poster on a wide slide that puts the orchestrator above the specialists and the shared memory below them. For one agent's internals, use agent-architecture. Write the finding in title. List the parts of the one relationship to light in path, in order, or set path to [] to light none; a path naming no part lights the orchestrator's requests.",
   layout: "graph",
   leastWhenNarrow: true,
-  fill: (props, kit) => (formOf(props) === "poster" ? [] : stageFills(kit, props.elements, props.links, props)),
+  fill: (props, kit) =>
+    formOf(props) === "poster" ? stagePosterFills(kit) : stageFills(kit, props.elements, props.links, props),
   fitWidth: true,
   formOf,
   minimum: { w: "{sizing.multiAgentSystem.minimum.w}", h: "{sizing.multiAgentSystem.minimum.h}" },
@@ -275,7 +238,7 @@ export const multiAgentSystem = defineBlock({
   advice: "Shorten a handoff label, or split it by orchestration scenario or specialist group.",
   build: (input, kit, _form, width) => {
     const { title, runtime: note, elements, links } = input
-    if (formOf(input) === "poster") return posterOf(title, note, elements, links, kit)
+    if (formOf(input) === "poster") return posterOf({ title, note, elements, links, path: input.path }, kit)
     if (!fits(input, slide)) refuse("size", "use auto or poster for more specialists")
     const body = kit.number("{layout.region.body.w}")
     const w = Math.min(body, Math.max(kit.number("{sizing.multiAgentSystem.minimum.w}"), width ?? body))

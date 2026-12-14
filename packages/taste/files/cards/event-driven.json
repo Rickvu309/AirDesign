@@ -164,6 +164,5 @@
       "unit": "px",
       "basis": "Observed rounded range from 3 published figures. Each reference names the sampled geometry. The range describes the reference drawings. The upper bound comes from the target design, the product mockup of this slide (House, 1920 by 1080): its Pub/Sub field starts at x 520 and the topic's footprint at x 642, and the subscriptions' footprint ends at x 1304 inside a field ending at x 1400, insets of 122 and 96 px. A wider inset is a fault to fix in the drawing."
     }
-  ],
-  "instead": ["legend-only-if-needed"]
+  ]
 }

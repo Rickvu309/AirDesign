@@ -154,17 +154,6 @@
       "max": 237,
       "unit": "px",
       "basis": "Observed rounded range from 4 published figures. Each reference names the sampled geometry. The range describes the reference drawings."
-    },
-    {
-      "id": "observability-pipeline-zone-padding",
-      "what": "Clear inset from a zone to one of its immediate children",
-      "how": "At the fitted size, subtract the sampled inner zone boundary and outer child footprint coordinates on the named side. A figure without a framed zone contributes no padding sample.",
-      "min": 8,
-      "max": 90,
-      "unit": "px",
-      "basis": "Observed rounded range from 4 published figures. Each reference names the sampled geometry. The range describes the reference drawings. Retired for the slide form: the slide draws its stages under headings with no framed zone, so it contributes no padding sample, as the how says. The poster keeps its framed stages and is measured.",
-      "applicability": ["poster"]
     }
-  ],
-  "instead": ["legend-only-if-needed"]
+  ]
 }

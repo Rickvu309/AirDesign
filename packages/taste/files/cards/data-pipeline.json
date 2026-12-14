@@ -139,17 +139,6 @@
       "max": 333,
       "unit": "px",
       "basis": "Observed rounded range from 3 published figures. Each reference names the sampled geometry. The sample measures 96–115 px between stage frames. The upper bound comes from the target design, the product mockup of the event-driven slide (House, 1920 by 1080), which carries an action line and a protocol line in every gutter: the publisher column's footprint ends at x 309 and the topic's starts at x 642, the topic's ends at x 782 and the subscriptions' starts at x 1112, and the subscriptions' ends at x 1304 and the consumers' starts at x 1608, gaps of 333, 330 and 304 px. A wider gap is a fault to fix in the drawing."
-    },
-    {
-      "id": "data-pipeline-zone-padding",
-      "what": "Clear inset from a zone to one of its immediate children",
-      "how": "At the fitted size, subtract the sampled inner zone boundary and outer child footprint coordinates on the named side. A figure without a framed zone contributes no padding sample.",
-      "min": 22,
-      "max": 57,
-      "unit": "px",
-      "basis": "Observed rounded range from 3 published figures. Each reference names the sampled geometry. The range describes the reference drawings. Our stage frames use a 24 px inset, inside the range. Retired for the slide form: the slide draws its stages under headings with no framed zone, so it contributes no padding sample, as the how says. The poster keeps its framed stages and is measured.",
-      "applicability": ["poster"]
     }
-  ],
-  "instead": ["legend-only-if-needed"]
+  ]
 }

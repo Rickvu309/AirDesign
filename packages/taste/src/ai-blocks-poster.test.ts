@@ -12,7 +12,12 @@ const [wide, standard] = formats
 const measure = doom.measureWith({})
 type Sample = {
   readonly elements: readonly Record<string, string>[]
-  readonly links: readonly { readonly from: string; readonly to: string; readonly says: string }[]
+  readonly links: readonly {
+    readonly from: string
+    readonly to: string
+    readonly says: string
+    readonly over: string
+  }[]
 }
 
 function laid(name: string, props: Readonly<Record<string, unknown>>, theme = styles[0]!.theme) {
@@ -25,12 +30,13 @@ function laid(name: string, props: Readonly<Record<string, unknown>>, theme = st
 const formOf = ({ grown, slide }: ReturnType<typeof laid>) =>
   doom.propOf(doom.childrenOf(grown.doom, slide)[0]!, "origin")?.form
 
+const namesOf = ({ grown }: ReturnType<typeof laid>) =>
+  [...grown.doom.nodes.values()].map((node) => doom.propOf(node, "name") ?? "")
+
 const textsOf = ({ grown }: ReturnType<typeof laid>) =>
   [...grown.doom.nodes.values()].flatMap((node) => {
-    const name = doom.propOf(node, "name") ?? ""
-    return /^Step \d+ description$/.test(name)
-      ? [(doom.propOf(node, "text")?.chars ?? "").replaceAll("\u00a0", " ")]
-      : []
+    const chars = doom.propOf(node, "text")?.chars
+    return chars === undefined ? [] : [chars.replaceAll("\u00a0", " ").replaceAll("\n", " ")]
   })
 
 const cases = [
@@ -82,18 +88,22 @@ for (const { name, poster, bigger, split } of cases)
         expect(drawn.layers[0]!.box.h).toBeLessThanOrEqual(880)
       })
 
-    if (name === "rag-pipeline")
-      it("numbers the steps in the order the links happen, with no crossing lines", () => {
-        const drawn = laid(name, poster)
-        expect(textsOf(drawn)).toEqual(poster.links.map(({ says }) => says))
-        const crossings = lineProblems(drawn.grown.doom, drawn.layers, "slide").filter(
-          (problem) => problem.code === "line-crossing",
-        )
-        expect(crossings).toEqual([])
-      })
+    it("draws no crossing line, no step number and no Steps list", () => {
+      const drawn = laid(name, poster)
+      const crossings = lineProblems(drawn.grown.doom, drawn.layers, "slide").filter(
+        (problem) => problem.code === "line-crossing",
+      )
+      expect(crossings).toEqual([])
+      expect(namesOf(drawn).filter((each) => / step \d+$|^Step \d+|^Steps$|^Key/.test(each))).toEqual([])
+    })
 
-    it("lists each link's says as its numbered step", () => {
-      expect(textsOf(laid(name, poster)).toSorted()).toEqual(poster.links.map(({ says }) => says).toSorted())
+    it("writes each link's says and over beside its own route", () => {
+      const drawn = laid(name, poster)
+      const words = textsOf(drawn).join("\n")
+      for (const { says, over } of poster.links) {
+        expect(words, says).toContain(says)
+        expect(words, over).toContain(over)
+      }
     })
 
     it("keeps the slide for the default sample and refuses a poster-sized system at size slide", () => {

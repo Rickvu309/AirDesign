@@ -1,14 +1,10 @@
 import { BlockPropertyError, choice, counts, filled, items, names } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
-import { joinLastWords } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { stageLayout, stageSlide, pathLights, stageFills } from "../../../families/pipelines/index.js"
+import { stageLayout, stageSlide, pathLights, stageFills, stagePosterFills } from "../../../families/pipelines/index.js"
 import { stagePosterPage } from "../../../families/pipelines/index.js"
 import type { ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
-import { type LayoutFrame, noPadding } from "../../../tree/index.js"
-import { place } from "../../../families/zones/index.js"
-import type { Rect } from "../../../families/zones/index.js"
 
 const parts = [
   {
@@ -191,7 +187,13 @@ function system(
   ).child
 }
 
-function posterOf(title: string, elements: readonly ZonePart[], links: readonly ZoneLink[], kit: Kit) {
+function posterOf(
+  title: string,
+  elements: readonly ZonePart[],
+  links: readonly ZoneLink[],
+  kit: Kit,
+  path?: readonly string[],
+) {
   grounding(elements, links)
   if (!fits({ size: "poster", elements, links }, poster))
     split(
@@ -203,46 +205,15 @@ function posterOf(title: string, elements: readonly ZonePart[], links: readonly 
       name: "RAG pipeline",
       title,
       parts: elements,
-      links: links.map((link) => ({ ...link, says: joinLastWords(link.says?.trim() ?? "") })),
+      links,
       limits: { most: poster.stages, across: poster.across },
       cardStyle,
-      look: { outline: false, focusWeight: "{stroke.heavy}" },
-      returnsAnywhere: true,
-      inputOrder: true,
-      pairedReturns: true,
+      lights: pathLights(path, elements, retrieval(elements, links)),
       refuse,
       split,
-      key: (at) => posterKey(kit, at),
     },
     kit,
   )
-}
-
-const posterEntries = [
-  { part: "swatch", props: { mark: "highlighted-node" }, words: "Shared store" },
-  { part: "swatch", props: { mark: "part" }, words: "Part" },
-  { part: "swatch", props: { mark: "group" }, words: "Stage" },
-  { part: "arrow", words: "Link step, numbered as in Steps" },
-] as const
-
-function posterKey(kit: Kit, at: Rect): LayoutFrame {
-  const sample = kit.number("{part.legend.swatch}") + kit.number("{part.legend.near}")
-  const entry = (words: string) => sample + kit.labelSize(words, "caption").w + kit.number("{part.legend.gap}")
-  const w = Math.ceil(
-    posterEntries.reduce((sum, { words }) => sum + entry(words), 0) * kit.number("{sizing.ragPipeline.keySlack}"),
-  )
-  return {
-    type: "frame",
-    name: "Key row",
-    props: { ...place(at), layout: { mode: "row", gap: 0, padding: noPadding, align: "center-right" } },
-    children: [
-      kit.part(
-        "legend",
-        { name: "Key", sampleSize: "diagram", entries: posterEntries },
-        { box: { x: 0, y: 0, w, h: 0, rotation: 0, flipH: false, flipV: false }, sizing: { w: "fixed", h: "hug" } },
-      ),
-    ],
-  }
 }
 
 export const ragPipeline = defineBlock({
@@ -252,10 +223,11 @@ export const ragPipeline = defineBlock({
   checkLines: true,
   purpose: "Show how indexing and query lanes meet at one retrieval store for a grounded answer.",
   guidance:
-    "Use for retrieval-augmented generation. Put each part in one of two lanes through elements.lane: the indexing lane first, then the query lane. Give the indexed documents type Corpus, the indexing job that chunks and embeds them type Job, the one shared store type Store and the answering model type Model. Link the corpus to the indexer, the indexer to the store, a query-lane part to the store, and the retrieved chunks into the model. Return the answer from the model to the asking app as a return link. Use two words or more in says and over for how it travels. Size auto turns a larger system, up to five stages and 15 parts, into a poster on a wide slide that numbers each link in the order listed and lists its says in Steps; list links in the order they happen and write says there as a verb phrase. For a tool-and-model chain with no indexed corpus, use agent-architecture. Write the finding in title. List the parts of the one relationship to light in path, in order, or set path to [] to light none; a path naming no part lights the query lane's reads from the store and into the model.",
+    "Use for retrieval-augmented generation. Put each part in one of two lanes through elements.lane: the indexing lane first, then the query lane. Give the indexed documents type Corpus, the indexing job that chunks and embeds them type Job, the one shared store type Store and the answering model type Model. Link the corpus to the indexer, the indexer to the store, a query-lane part to the store, and the retrieved chunks into the model. Return the answer from the model to the asking app as a return link. Use two words or more in says and over for how it travels. Size auto turns a larger system, up to five stages and 15 parts, into a poster on a wide slide that draws the same tiles and routes on the whole page. For a tool-and-model chain with no indexed corpus, use agent-architecture. Write the finding in title. List the parts of the one relationship to light in path, in order, or set path to [] to light none; a path naming no part lights the query lane's reads from the store and into the model.",
   layout: "graph",
   leastWhenNarrow: true,
-  fill: (props, kit) => (formOf(props) === "poster" ? [] : stageFills(kit, props.elements, props.links, props)),
+  fill: (props, kit) =>
+    formOf(props) === "poster" ? stagePosterFills(kit) : stageFills(kit, props.elements, props.links, props),
   fitWidth: true,
   formOf,
   minimum: { w: "{sizing.ragPipeline.minimum.w}", h: "{sizing.ragPipeline.minimum.h}" },
@@ -279,7 +251,7 @@ export const ragPipeline = defineBlock({
   advice: "Shorten a link label, or split it into indexing and query views that share the store name.",
   build: (input, kit, _form, width) => {
     const { title, elements, links } = input
-    if (formOf(input) === "poster") return posterOf(title, elements, links, kit)
+    if (formOf(input) === "poster") return posterOf(title, elements, links, kit, input.path)
     if (!fits(input, slide)) refuse("size", "use auto or poster for a larger system")
     const body = kit.number("{layout.region.body.w}")
     const w = Math.min(body, Math.max(kit.number("{sizing.ragPipeline.minimum.w}"), width ?? body))

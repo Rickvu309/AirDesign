@@ -1,14 +1,10 @@
 import { BlockPropertyError, choice, counts, filled, items, text, quote, names } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
-import { joinLastWords } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { stageLayout, stageSlide, pathLights, stageFills } from "../../../families/pipelines/index.js"
+import { stageLayout, stageSlide, pathLights, stageFills, stagePosterFills } from "../../../families/pipelines/index.js"
 import { stagePosterPage } from "../../../families/pipelines/index.js"
 import type { ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
-import { type LayoutFrame, noPadding } from "../../../tree/index.js"
-import { place } from "../../../families/zones/index.js"
-import type { Rect } from "../../../families/zones/index.js"
 
 const parts = [
   {
@@ -127,6 +123,14 @@ function cloudOf(elements: readonly ZonePart[]) {
   return stages.length === 1 ? { name: stages[0]!, stages } : undefined
 }
 
+function cloudsOf(elements: readonly ZonePart[]) {
+  const layers = [...new Set(elements.map(({ layer }) => layer.trim()))]
+  const entry = elements.find(ingestion)
+  if (entry === undefined) return undefined
+  const stages = layers.slice(layers.indexOf(entry.layer.trim()))
+  return stages.length === 1 ? { name: stages[0]!, stages } : { name: "Cloud", stages }
+}
+
 function system(
   elements: readonly ZonePart[],
   flows: readonly ZoneLink[],
@@ -165,7 +169,14 @@ function system(
   ).child
 }
 
-function posterOf(title: string, elements: readonly ZonePart[], links: readonly ZoneLink[], kit: Kit) {
+function posterOf(
+  title: string,
+  elements: readonly ZonePart[],
+  links: readonly ZoneLink[],
+  kit: Kit,
+  path?: readonly string[],
+  note = "",
+) {
   fleet(elements, links)
   if (!fits({ size: "poster", elements, links }, poster))
     split(
@@ -180,46 +191,23 @@ function posterOf(title: string, elements: readonly ZonePart[], links: readonly 
     {
       name: "IoT edge",
       title,
+      note,
       parts: elements,
-      links: links.map((link) => ({ ...link, says: joinLastWords(link.says?.trim() ?? "") })),
+      links,
       limits: { most: poster.stages, across: poster.across },
       cardStyle,
-      look: { outline: false, focusWeight: "{stroke.heavy}" },
-      inputOrder: true,
-      firstLine: true,
+      verbs: true,
+      terse: true,
+      ...(cloudsOf(elements) === undefined ? {} : { field: cloudsOf(elements)! }),
+      lights: pathLights(path, elements, ({ from, to }) => {
+        const [source, target] = [named(elements, from), named(elements, to)]
+        return source !== undefined && target !== undefined && gateway(source) && ingestion(target)
+      }),
       refuse,
       split,
-      key: (at) => posterKey(kit, at),
     },
     kit,
   )
-}
-
-const posterEntries = [
-  { part: "swatch", props: { mark: "highlighted-node" }, words: "Edge gateway, heavy outline" },
-  { part: "swatch", props: { mark: "part" }, words: "Part" },
-  { part: "swatch", props: { mark: "group" }, words: "Stage" },
-  { part: "arrow", words: "Link step, numbered as in Steps" },
-] as const
-
-function posterKey(kit: Kit, at: Rect): LayoutFrame {
-  const sample = kit.number("{part.legend.swatch}") + kit.number("{part.legend.near}")
-  const entry = (words: string) => sample + kit.labelSize(words, "caption").w + kit.number("{part.legend.gap}")
-  const w = Math.ceil(
-    posterEntries.reduce((sum, { words }) => sum + entry(words), 0) * kit.number("{sizing.iotEdge.keySlack}"),
-  )
-  return {
-    type: "frame",
-    name: "Key row",
-    props: { ...place(at), layout: { mode: "row", gap: 0, padding: noPadding, align: "center-right" } },
-    children: [
-      kit.part(
-        "legend",
-        { name: "Key", sampleSize: "diagram", entries: posterEntries },
-        { box: { x: 0, y: 0, w, h: 0, rotation: 0, flipH: false, flipV: false }, sizing: { w: "fixed", h: "hug" } },
-      ),
-    ],
-  }
 }
 
 export const iotEdge = defineBlock({
@@ -229,10 +217,11 @@ export const iotEdge = defineBlock({
   checkLines: true,
   purpose: "Show device groups feeding a buffering edge gateway, then its uplink to cloud ingestion.",
   guidance:
-    "Use for fleet telemetry that passes an edge gateway. List stages left to right through elements.layer: devices, then the edge, then the cloud, and name the edge and cloud stages so the boundary between them reads. Give each device group type Device group, the gateway type Gateway with what it buffers in does, and the cloud entry point type Ingestion. Link at least two device groups to the gateway with the device protocol in over, and the gateway to the ingestion part with the uplink in over. Use two words or more in says to name what moves. Use up to three stages on a 4:3 slide and four on a wide slide. Size auto turns a larger fleet, up to four stages and 12 parts, into a poster on a wide slide that numbers each link in the order listed and lists its says in Steps; write says there as a verb phrase. For a device-to-cloud chain with no gateway, use streaming-pipeline; for on-premises to cloud circuits, use hybrid-connectivity. Define the uplink protocol in subtitle on a slide, and in its says on a poster, such as Uploads batches over MQTT (publish and subscribe). Write the finding in title. List the parts of the one relationship to light in path, in order, or set path to [] to light none; a path naming no part lights the gateway's uplink.",
+    "Use for fleet telemetry that passes an edge gateway. List stages left to right through elements.layer: devices, then the edge, then the cloud, and name the edge and cloud stages so the boundary between them reads. Give each device group type Device group, the gateway type Gateway with what it buffers in does, and the cloud entry point type Ingestion. Link at least two device groups to the gateway with the device protocol in over, and the gateway to the ingestion part with the uplink in over. Use two words or more in says to name what moves. Use up to three stages on a 4:3 slide and four on a wide slide. Size auto turns a larger fleet, up to four stages and 12 parts, into a poster on a wide slide that draws the same tiles and routes on the whole page. For a device-to-cloud chain with no gateway, use streaming-pipeline; for on-premises to cloud circuits, use hybrid-connectivity. Define the uplink protocol in subtitle, or in the uplink's over on a poster, such as MQTT publish-subscribe. Write the finding in title. List the parts of the one relationship to light in path, in order, or set path to [] to light none; a path naming no part lights the gateway's uplink.",
   layout: "graph",
   leastWhenNarrow: true,
-  fill: (props, kit) => (formOf(props) === "poster" ? [] : stageFills(kit, props.elements, props.links, props)),
+  fill: (props, kit) =>
+    formOf(props) === "poster" ? stagePosterFills(kit) : stageFills(kit, props.elements, props.links, props),
   fitWidth: true,
   formOf,
   minimum: { w: "{sizing.iotEdge.minimum.w}", h: "{sizing.iotEdge.minimum.h}" },
@@ -257,7 +246,7 @@ export const iotEdge = defineBlock({
   advice: "Shorten a link label, or split it by site, gateway or device group.",
   build: (input, kit, _form, width) => {
     const { title, subtitle, elements, links } = input
-    if (formOf(input) === "poster") return posterOf(title, elements, links, kit)
+    if (formOf(input) === "poster") return posterOf(title, elements, links, kit, input.path, subtitle)
     if (!fits(input, slide)) refuse("size", "use auto or poster for a larger fleet")
     const body = kit.number("{layout.region.body.w}")
     const w = Math.min(body, Math.max(kit.number("{sizing.iotEdge.minimum.w}"), width ?? body))

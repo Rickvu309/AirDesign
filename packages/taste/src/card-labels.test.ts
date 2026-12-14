@@ -4,8 +4,7 @@ import type { Child } from "./tree/index.js"
 import { blockDefinitions, resolvedTree } from "./catalog/index.js"
 import { labelledWords } from "./families/labels/index.js"
 import { rowsLayout } from "./families/rows/index.js"
-import { stagePoster } from "./families/pipelines/index.js"
-import { stageLayout } from "./families/pipelines/index.js"
+import { stageLayout, stagePosterPage } from "./families/pipelines/index.js"
 import { zoneLayout, type ZonePart } from "./families/zones/index.js"
 import type { ZoneLink } from "./families/zones/index.js"
 import { block, blocks, style } from "./index.js"
@@ -164,13 +163,6 @@ const posters = {
       },
       kit,
     ).child,
-  stage: (kit: ReturnType<typeof kitFor>) => {
-    const { system } = stagePoster(
-      { parts: staged, links: stageLinks, room: { x: 0, y: 0, w: 1600, h: 800 }, split: refuse, refuse },
-      kit,
-    )
-    return system
-  },
 }
 
 describe("labelled architecture posters", () => {
@@ -345,8 +337,7 @@ describe("a labelled kind line that cannot fit on one line", () => {
 
   const drawings = {
     poster: (kit: ReturnType<typeof kitFor>) =>
-      stagePoster({ parts: tight, links: chain, room: { x: 0, y: 0, w: 1760, h: 800 }, split: refuse, refuse }, kit)
-        .system,
+      stagePosterPage({ name: "Poster", title: "", parts: tight, links: chain, split: refuse, refuse }, kit),
     slide: (kit: ReturnType<typeof kitFor>) =>
       stageLayout({ parts: tight.slice(0, 4), links: short, width: 1500, refuse }, kit).child,
   }
@@ -359,7 +350,7 @@ describe("a labelled kind line that cannot fit on one line", () => {
           { theme: style.theme, variables: variablesOf(style.theme, size) },
         )
         const lines = lineTexts(draw(kit), style.theme)
-        const kind = name === "slide" ? ["Guardrail", "Service"] : ["GUARDRAIL", "SERVICE"]
+        const kind = ["Guardrail", "Service"]
         expect(lines.some((line) => kind.some((each) => line.startsWith(each)))).toBe(true)
         expect(lines.filter((line) => /^,/u.test(line))).toEqual([])
       })

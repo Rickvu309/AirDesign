@@ -1,6 +1,5 @@
 import { BlockPropertyError, counts, filled, items, names } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { posterFills } from "../../../families/zones/index.js"
 import {
   buildStageBlock,
   lanesInOrder,
@@ -9,6 +8,7 @@ import {
   type StageBlock,
   type StageInput,
   stageFills,
+  stagePosterFills,
 } from "../../../families/pipelines/index.js"
 import type { ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
@@ -167,10 +167,6 @@ const spec: StageBlock = {
     "To fit it, split it into two views at an environment, repeating the artifact and its version at the handoff",
   cardStyle: () => quiet,
   key: [],
-  posterKey: [
-    { part: "swatch", props: { mark: "group" }, words: "Stage" },
-    { part: "arrow", words: "Release step, numbered as in Steps" },
-  ],
   minimum: { w: "{sizing.ciCdPipeline.minimum.w}", h: "{sizing.ciCdPipeline.minimum.h}" },
   sizes: (kit) => ({
     gutterLimit: kit.number("{sizing.ciCdPipeline.gutter}"),
@@ -181,13 +177,6 @@ const spec: StageBlock = {
   }),
   drops: true,
   laneBands: true,
-  plainCards: true,
-  clearOfFrames: true,
-  routeApart: true,
-  posterSizes: (kit) => ({
-    inset: kit.number("{sizing.ciCdPipeline.inset}"),
-    gutter: kit.number("{sizing.ciCdPipeline.poster.gutter}"),
-  }),
 }
 
 const formOf = stageFormOf(slide)
@@ -205,7 +194,7 @@ export const ciCdPipeline = defineBlock({
   formOf,
   leastWhenNarrow: true,
   fill: (props, kit) =>
-    formOf(props) === "poster" ? posterFills(kit) : stageFills(kit, props.elements, props.links, props),
+    formOf(props) === "poster" ? stagePosterFills(kit) : stageFills(kit, props.elements, props.links, props),
   minimum: { w: "{sizing.ciCdPipeline.minimum.w}", h: "{sizing.ciCdPipeline.minimum.h}" },
   props: {
     size: stageSize,
@@ -236,7 +225,11 @@ export const ciCdPipeline = defineBlock({
       return source !== undefined && target !== undefined && gate(source) && !gate(target)
     }
     return buildStageBlock(
-      { ...spec, slide: { ...slide, stages: slide.stages + 1 }, lit: () => guarded },
+      {
+        ...spec,
+        slide: { ...slide, stages: slide.stages + 1 },
+        lit: () => guarded,
+      },
       {
         ...input,
         elements: formOf(input) === "poster" ? elements : lanesInOrder(elements, () => "Release"),

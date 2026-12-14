@@ -149,17 +149,6 @@
       "max": 382,
       "unit": "px",
       "basis": "Observed min–max of the pixel-rounded samples in 3 published figures. These bounds describe reference artwork at the fitted size. Our boxes use 104 px handoff gaps and 56 px lane gaps, inside the range. The upper bound comes from this slide's hub gutter, not the single-label gutters measured in the event-driven mockup: the gutter beside the orchestrator carries a request and a return side by side for each specialist, each labelled on one line with what moves and how it travels, and the widest such gutter measures 381.5 px across the styles. A wider gap is a fault to fix in the drawing."
-    },
-    {
-      "id": "multi-agent-system-zone-padding",
-      "what": "Inset from a sampled zone boundary to a child",
-      "how": "At the fitted size, measure perpendicularly from the sampled zone edge to its named child’s facing outline or footprint. Unframed figures contribute no sample.",
-      "min": 7,
-      "max": 54,
-      "unit": "px",
-      "basis": "Observed min–max of the pixel-rounded samples in 3 published figures. These bounds describe reference artwork at the fitted size. Our lanes use 24 px insets. Retired for the slide form: the slide draws its stages under headings with no framed zone, so it contributes no padding sample, as the how says. The poster keeps its framed stages and is measured.",
-      "applicability": ["poster"]
     }
-  ],
-  "instead": ["legend-only-if-needed"]
+  ]
 }

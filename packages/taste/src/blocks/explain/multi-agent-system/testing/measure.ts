@@ -1,5 +1,5 @@
-import type { Layer } from "../../../../testing/layers.js"
-import { elementNameSize, stageGaps, stageInsets } from "../../../../testing/measures/pipeline-columns.js"
+import { isText, type Layer } from "../../../../testing/layers.js"
+import { elementNameSize, stageGaps } from "../../../../testing/measures/pipeline-columns.js"
 
 const lanesOf = (layers: readonly Layer[]) =>
   layers.find(({ name }) => name === "Lanes") ?? layers.find(({ name }) => name === "System")
@@ -25,9 +25,27 @@ const handoffGaps = (layers: readonly Layer[]) => {
   )
 }
 
+const specialistGaps = (layers: readonly Layer[]) => {
+  const named = new Map(layers.map((layer) => [layer.name, layer]))
+  const footprints = layers
+    .filter(({ name }) => named.has(`${name} icon`) && named.has(`${name} words`))
+    .map((tile) => {
+      const name = named.get(`${tile.name} name`)
+      const ink = name !== undefined && isText(name) ? name.ink : tile.box
+      const left = Math.min(tile.box.x, ink.x)
+      return { left, right: Math.max(tile.box.x + tile.box.w, ink.x + ink.w) }
+    })
+    .toSorted((a, b) => a.left - b.left)
+  return footprints.slice(1).map(({ left }, index) => left - footprints[index]!.right)
+}
+
+const peerGaps = (layers: readonly Layer[]) => {
+  if (layers.some(({ name }) => name === "Lanes")) return [...laneGaps(layers), ...handoffGaps(layers)]
+  const stages = stageGaps(layers)
+  return stages.length > 0 ? stages : specialistGaps(layers)
+}
+
 export const multiAgentSystem = {
   "multi-agent-system-element-name-size": elementNameSize,
-  "multi-agent-system-peer-gap": (layers: readonly Layer[]) =>
-    layers.some(({ name }) => name === "Lanes") ? [...laneGaps(layers), ...handoffGaps(layers)] : stageGaps(layers),
-  "multi-agent-system-zone-padding": (layers: readonly Layer[]) => stageInsets(layers, lanesOf(layers)),
+  "multi-agent-system-peer-gap": peerGaps,
 }

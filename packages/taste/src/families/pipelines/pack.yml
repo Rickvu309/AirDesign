@@ -9,7 +9,7 @@ dependencies:
 enforce_folder_privacy: true
 visible_to: [packages/taste/src/families/services, packages/taste/src/families/flows, packages/taste/src/families/rows]
 public: [index.ts]
-max_public_names: 21
+max_public_names: 24
 max_lines: 3780
 layout: ["*.ts"]
 door:
@@ -18,6 +18,7 @@ door:
       [StageBlock, StageInput, buildStageBlock, lanesInOrder, pathLights, stageFormOf, stageSize, stageSlide]
     stage-layout.ts: [StageLayout, StageLayoutInput, labelIn, laneLimit]
     stage-room.ts: [stageLayout]
-    stage-poster.ts: [stagePoster, stagePosterPage]
+    stage-poster.ts: [stagePosterFills, stagePosterPage]
+    poster-pairs.ts: [pairedPosterPage]
     stage-wires.ts: [litLabel, longest, longestWords, twoWords]
     stage-fill.ts: [stageFills]

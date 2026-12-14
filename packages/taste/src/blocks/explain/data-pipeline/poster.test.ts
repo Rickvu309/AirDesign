@@ -56,21 +56,6 @@ function flat({ grown, layers }: ReturnType<typeof laid>): readonly Placed[] {
 const boxesOf = (drawn: ReturnType<typeof laid>, test: (name: string) => boolean) =>
   flat(drawn).filter(({ name }) => test(name))
 
-const luminance = (hex: string) => {
-  const [r, g, b] = [1, 3, 5].map((at) => {
-    const value = Number.parseInt(hex.slice(at, at + 2), 16) / 255
-    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
-  })
-  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!
-}
-const contrast = (a: string, b: string) => {
-  const [light, dark] = [luminance(a), luminance(b)].toSorted((x, y) => y - x)
-  return (light! + 0.05) / (dark! + 0.05)
-}
-
-const inside = (a: Box, b: Box) => a.x >= b.x && a.y >= b.y && a.x + a.w <= b.x + b.w && a.y + a.h <= b.y + b.h
-const overlaps = (a: Box, b: Box) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
-
 describe("data-pipeline poster", () => {
   for (const { id, theme } of styles)
     it(`draws the poster sample in ${id} with no layout or line problem and no text under 24 px`, () => {
@@ -97,36 +82,16 @@ describe("data-pipeline poster", () => {
       expect(Math.min(...sizes)).toBeGreaterThanOrEqual(24)
     })
 
-  it("numbers every link with a badge in a gutter between stage columns, centred on its own line", () => {
+  it("draws no step number, Steps list or key, and writes each link's action on its own line, its words once when a gutter shares them", () => {
     const drawn = laid(poster)
-    const columns = boxesOf(drawn, (name) => poster.elements.some(({ layer }) => layer === name))
-    const cards = boxesOf(drawn, (name) => poster.elements.some((part) => part.name === name))
-    const badges = boxesOf(drawn, (name) => / step \d+$/.test(name))
-    expect(badges).toHaveLength(poster.links.length)
-    for (const { name, box } of badges) {
-      expect(
-        columns.filter((column) => overlaps(column.box, box)),
-        name,
-      ).toEqual([])
-      expect(
-        cards.filter((card) => overlaps(card.box, box)),
-        name,
-      ).toEqual([])
-      const { points } = boxesOf(drawn, (each) => each === name.replace(/ step \d+$/, ""))[0]!
-      expect(points.length, name).toBeGreaterThan(1)
-      const segments = points.slice(1).map((end, index) => [points[index]!, end] as const)
-      const centre = { x: box.x + box.w / 2, y: box.y + box.h / 2 }
-      const carried = segments.filter(
-        ([a, b]) =>
-          Math.min(a.x, b.x) - 1 <= centre.x &&
-          centre.x <= Math.max(a.x, b.x) + 1 &&
-          Math.min(a.y, b.y) - 1 <= centre.y &&
-          centre.y <= Math.max(a.y, b.y) + 1,
-      )
-      expect(carried.length, `${name} sits on its own line`).toBeGreaterThan(0)
+    const names = flat(drawn).map(({ name }) => name)
+    expect(names.filter((name) => / step \d+$|^Step \d+|^Steps$|^Key/.test(name))).toEqual([])
+    for (const { from, to, says, over } of poster.links) {
+      const [line] = boxesOf(drawn, (name) => name === `${from} to ${to}`)
+      const words = (line?.chars ?? "").replaceAll("\u00a0", " ").replaceAll("\n", " ")
+      expect(words, `${from} to ${to}`).toContain(over)
+      expect(words.includes(says) || poster.links.filter((link) => link.says === says).length > 1, says).toBe(true)
     }
-    const page = boxesOf(drawn, (name) => name === "Data pipeline")[0]!.box
-    for (const { box } of badges) expect(inside(box, page)).toBe(true)
   })
 
   it("routes every link along its own channels, square and with at most two bends", () => {
@@ -144,52 +109,53 @@ describe("data-pipeline poster", () => {
     }
   })
 
-  it("keeps every card's text the zone poster's inset from the card border in every style", () => {
-    const inset = 12
+  it("draws every part as a square tile with its words below it in every style", () => {
     for (const { theme } of styles) {
       const drawn = laid(poster, theme)
-      for (const { name: card } of poster.elements) {
-        const [frame] = boxesOf(drawn, (name) => name === card)
-        const [label] = boxesOf(drawn, (name) => name === `${card} label`)
-        expect(label!.box.x - frame!.box.x, card).toBeGreaterThanOrEqual(inset)
-        expect(frame!.box.x + frame!.box.w - (label!.box.x + label!.box.w), card).toBeGreaterThanOrEqual(inset)
+      for (const { name } of poster.elements) {
+        const [words] = boxesOf(drawn, (each) => each === `${name} words`)
+        const [tile] = boxesOf(drawn, (each) => each === name)
+        expect(words, name).toBeDefined()
+        if (tile === undefined || tile.box.h === words!.box.h) continue
+        expect(tile.box.w, name).toBe(tile.box.h)
+        expect(words!.box.y, name).toBeGreaterThanOrEqual(tile.box.y + tile.box.h)
       }
     }
   })
 
-  it("names each card's type and outlines every card in a neutral line, with badges in text on the page", () => {
+  it("lights both routes from orders_clean to the daily outputs and leaves the funnel neutral", () => {
     const drawn = laid(poster)
     const nodes = [...drawn.grown.doom.nodes.values()]
-    const names = nodes.map((node) => doom.propOf(node, "name") ?? "")
-    const named = (name: string) => nodes[names.indexOf(name)]!
-    for (const { name, type } of poster.elements) {
-      const words = doom.propOf(named(`${name} label`), "text")?.chars.replaceAll("\u00a0", " ")
-      expect(words?.startsWith(type.toUpperCase()), name).toBe(true)
-      expect(doom.propOf(named(name), "strokes")?.[0], name).toMatchObject({ color: { var: "text2" } })
-    }
-    for (const name of ["Step 1", names.find((each) => / step 1$/.test(each))!])
-      expect(doom.propOf(named(name), "fills")?.[0], name).toMatchObject({ color: { var: "text" } })
+    const stroke = (name: string) =>
+      (
+        doom.propOf(
+          nodes.find((node) => doom.propOf(node, "name") === name)!,
+          "strokes",
+        )?.[0] as { readonly color?: { readonly var?: string } } | undefined
+      )?.color?.var
+    for (const name of [
+      "orders_clean to Sales join",
+      "orders_clean to Stock balance",
+      "Sales join to sales_daily",
+      "Stock balance to stock_daily",
+    ])
+      expect(stroke(name), name).toBe("accent1")
+    for (const name of ["Sales join to funnel_daily", "clicks_unique to Sales join", "stock_clean to Stock balance"])
+      expect(stroke(name), name).not.toBe("accent1")
   })
 
-  it("keys only what is not labelled in place, in marks that hold 3:1 on the page in every style", () => {
+  it("says a kind and technology every part in a stage shares once, under the stage heading", () => {
     const drawn = laid(poster)
-    const keyWords = boxesOf(drawn, (name) => name.startsWith("Key")).flatMap(({ chars }) => (chars ? [chars] : []))
-    expect(keyWords.length).toBeGreaterThan(0)
-    for (const { type } of poster.elements) expect(keyWords, type).not.toContain(type)
-    for (const { theme } of styles) {
-      const page = theme.colors.background
-      for (const role of ["text", "text2", "accent1"] as const)
-        expect(contrast(theme.colors[role], page), role).toBeGreaterThanOrEqual(3)
-      expect(contrast(theme.colors.text2, theme.colors.background2), "job outline").toBeGreaterThanOrEqual(3)
-    }
-  })
-
-  it("states each numbered link as a verb phrase in the Steps panel, never a card's own words", () => {
-    const drawn = laid(poster)
-    const steps = boxesOf(drawn, (name) => /^Step \d+ description$/.test(name)).map(({ chars }) => chars)
-    expect(steps).toEqual(poster.links.map(({ says }) => says))
-    const cardWords = poster.elements.flatMap(({ name, does }) => [name, does].map((each) => each.toLowerCase()))
-    for (const step of steps) expect(cardWords, step).not.toContain(step!.toLowerCase())
+    const notes = boxesOf(drawn, (name) => name.endsWith(" note")).map(({ name, chars }) => [name, chars])
+    expect(Object.fromEntries(notes)).toEqual({
+      "Bronze intake note": "Dataset, Amazon S3",
+      "Quality checks note": "Job, Glue",
+      "Silver storage note": "Dataset, Amazon S3",
+      "Business rules note": "Job, Glue",
+      "Gold storage note": "Dataset, Amazon S3",
+    })
+    const technology = boxesOf(drawn, (name) => name.endsWith(" technology")).map(({ chars }) => chars)
+    expect(technology.filter((chars) => /Amazon S3|Glue|Dataset|Job/.test(chars ?? ""))).toEqual([])
   })
 
   it("keeps the slide for the default sample and picks the poster in auto beyond the slide caps", () => {
