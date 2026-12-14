@@ -107,6 +107,13 @@ function gutterLanes(
   })
 }
 
+export type Leg = {
+  readonly x: number
+  readonly end: number
+  readonly from: number
+  readonly to: number
+}
+
 export function zoneArrows(
   {
     cables,
@@ -123,8 +130,10 @@ export function zoneArrows(
     tile,
     visual = false,
     nearSource = false,
+    rowPitch,
   }: {
     readonly nearSource?: boolean
+    readonly rowPitch?: number
     readonly spread?: boolean
     readonly tile?: { readonly side: number; readonly pitch: number }
     readonly visual?: boolean
@@ -151,8 +160,12 @@ export function zoneArrows(
   readonly lines: readonly Child[]
   readonly lanes: ReadonlyMap<string, readonly Channel[]>
   readonly short: ReadonlyMap<number, number>
+  readonly legs: ReadonlyMap<string, Leg>
 } {
   const short = new Map<number, number>()
+  const legs = new Map<string, Leg>()
+  const heightOf = (card: string, along: number) =>
+    tile === undefined ? undefined : rows.get(card)! * (rowPitch ?? tile.pitch) + along * tile.side
   const ranks = cables.map(({ start, end }) => [start, end] as const)
   const rows =
     stacked?.rows ??
@@ -220,6 +233,8 @@ export function zoneArrows(
       const toX = columns.get(end)![direction === "right" ? "left" : "right"]
       if (sameRow && departure === landing) {
         labelAt = ((gutter.left + gutter.right) / 2 - fromX) / (toX - fromX)
+        const y = heightOf(from, departure)
+        if (y !== undefined) legs.set(name, { x: (gutter.left + gutter.right) / 2, end: toX, from: y, to: y })
       } else if (nearSource && tile) {
         const rise = Math.abs((rows.get(to)! - rows.get(from)!) * tile.pitch + (landing - departure) * tile.side)
         const turn = turnNear({
@@ -235,6 +250,12 @@ export function zoneArrows(
         })
         channels = [{ axis: "x", at: turn.lane }]
         labelAt = turn.labelAt
+        legs.set(name, {
+          x: turn.lane,
+          end: toX,
+          from: heightOf(from, departure)!,
+          to: heightOf(to, landing)!,
+        })
       } else if (tile && (fromAlong === undefined) !== (toAlong === undefined)) {
         const dx = Math.abs(toX - fromX) + columns.get(start)!.right - columns.get(start)!.left - tile.side
         const dy = (rows.get(to)! - rows.get(from)!) * tile.pitch + (landing - departure) * tile.side
@@ -332,7 +353,7 @@ export function zoneArrows(
     lanes.set(name, channels)
     return laneArrow(arrow, channels, { from: departure, to: landing, labelAt })
   })
-  return { lines, lanes, short }
+  return { lines, lanes, short, legs }
 }
 
 export type LaneAnchor = Gutter & {

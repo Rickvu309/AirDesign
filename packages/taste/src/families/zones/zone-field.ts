@@ -219,13 +219,19 @@ const stack = "{sizing.zoneService.stack}"
 const tile = "{sizing.zoneService.tile}"
 const widen = "{sizing.zoneService.widen}"
 const fields = "{sizing.zoneService.fields}"
+const fieldRoom = "{sizing.zoneService.fieldRoom}"
+const stepLines = "{sizing.zoneService.stepLines}"
 const gaps = ["{gap.group}", "{space.500}", "{sizing.zoneService.rowGap}"]
 
-const leveled = (kit: Kit, set: Readonly<Record<string, number>>, spread: number): Kit => ({
-  ...kit,
-  number: (reference) =>
-    set[reference] ?? (gaps.includes(reference) ? Math.round(kit.number(reference) * spread) : kit.number(reference)),
-})
+const leveled = (kit: Kit, set: Readonly<Record<string, number>>, spread: number): Kit => {
+  const number = (reference: `{${string}}`) =>
+    set[reference] ?? (gaps.includes(reference) ? Math.round(kit.number(reference) * spread) : kit.number(reference))
+  return {
+    ...kit,
+    number,
+    space: (reference) => (gaps.includes(reference) && spread < 1 ? number(reference) : kit.space(reference)),
+  }
+}
 
 const textsOf = (value: unknown): readonly string[] =>
   typeof value === "string"
@@ -237,7 +243,11 @@ const textsOf = (value: unknown): readonly string[] =>
         : []
 
 export function zoneFills(kit: Kit, props: unknown): readonly Kit[] {
-  const fallback = [kit, leveled(kit, {}, kit.number("{sizing.zoneService.tight}")), leveled(kit, { [fields]: 0 }, 1)]
+  const fallback = [
+    kit,
+    leveled(kit, { [stepLines]: 2 }, kit.number("{sizing.zoneService.tight}")),
+    leveled(kit, { [fields]: 0 }, 1),
+  ]
   const texts = textsOf(props)
   const longest = Math.max(0, ...texts.flatMap((text) => text.split(/\s+/u).map((word) => word.length)))
   const total = texts.reduce((sum, text) => sum + text.length, 0)
@@ -252,7 +262,11 @@ export function zoneFills(kit: Kit, props: unknown): readonly Kit[] {
   const half = (1 + wide) / 2
   const grown = kit.number("{sizing.zoneService.grownTile}")
   const wider = kit.number("{sizing.zoneService.wider}")
+  const roomy = (room: number) =>
+    leveled(kit, { [stack]: 1, [step]: 1, [tile]: grown, [widen]: wider, [fieldRoom]: room }, half)
   return [
+    roomy(kit.number("{sizing.zoneService.fieldRoom.most}")),
+    roomy(kit.number("{sizing.zoneService.fieldRoom.more}")),
     leveled(kit, { [stack]: 1, [step]: 1, [tile]: grown, [widen]: wider }, half),
     leveled(kit, { [step]: 1, [widen]: wider }, wide),
     leveled(kit, { [step]: 1, [widen]: wider }, half),

@@ -4,7 +4,7 @@ import { defineBlock } from "../../../families/kit/index.js"
 import { deploymentParts, type Host, type Instance } from "./deployment-hosts.js"
 import { bodyFrame } from "../../../families/services/index.js"
 import { zonePosterPage } from "../../../families/zones/index.js"
-import { zoneLayout } from "../../../families/zones/index.js"
+import { zoneFills, zoneLayout } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 
 const slide = counts({ instances: 8, hosts: 6, columns: 4, across: 2, links: 8 })
@@ -89,6 +89,7 @@ export const deploymentView = defineBlock({
     `Name the system in \`system\` and the one environment in \`environment\`. List the deployment nodes in \`hosts\`, outermost first, each inside its parent through \`within\`, such as a region, then a network, then servers. Name each node by its type, such as AWS region eu-west-1 or Linux servers, and give every node that runs instances its count of hosts in \`count\`; leave count empty on grouping nodes. Name each instance after the container it runs, with type Container and its technology, what it does in \`does\`, its node in \`host\` and how many run on each host in \`each\`. Keep node names short: the count is added as ×2. Link instances on neighbouring nodes with what the link does in \`says\` and the protocol in \`over\`. A slide takes up to ${String(slide.columns)} nodes that run instances and ${String(slide.instances)} instances. Size auto moves a larger deployment to the poster: up to ${String(poster.instances)} instances and ${String(poster.hosts)} nodes. Name the parts of the route to light in \`path\`, in calling order; without it the block lights the longest route from an entry part, and \`path: []\` lights none.`,
   ].join("\n\n"),
   layout: "graph",
+  fill: (props, kit) => (formOf(props) === "poster" ? [] : zoneFills(kit, { ...props, title: "" })),
   formOf,
   minimum: { w: "{sizing.deploymentView.minimum.w}", h: "{sizing.deploymentView.minimum.h}" },
   props: {

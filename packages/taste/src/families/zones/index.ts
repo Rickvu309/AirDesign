@@ -20,6 +20,7 @@ export {
   type Zone,
   type ZonePart,
   type ZoneStep,
+  type WalkStep,
   type Zoned,
   checkLinks,
   keysFor,
