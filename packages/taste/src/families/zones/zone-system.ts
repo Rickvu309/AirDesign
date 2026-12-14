@@ -49,17 +49,19 @@ export function zonedSystem(
         const tucked = Math.floor((width - inner.width - 2 * inset) / 2)
         zoneSides.set(member.name, { left: at, right: at + width })
         if (fields) {
+          const nested = (row: Row): number =>
+            Math.max(0, ...row.members.map((each) => (each.member.kind === "zone" ? 1 + nested(each.inner) : 0)))
+          const within = nested(inner)
+          const side = within >= 2 ? 0 : inset
+          const even = Math.floor((width - inner.width - 2 * side) / 2)
           const held = {
             name: key,
             width,
             head: inset + heading,
-            inset,
+            inset: side,
             place: { cell },
-            content: lay(`${key} holds`, inner, depth + 1, at + inset, { ...flat, l: tucked, r: tucked, b: bandInset }),
+            content: lay(`${key} holds`, inner, depth + 1, at + side, { ...flat, l: even, r: even, b: bandInset }),
           }
-          const nested = (row: Row): number =>
-            Math.max(0, ...row.members.map((each) => (each.member.kind === "zone" ? 1 + nested(each.inner) : 0)))
-          const within = nested(inner)
           return within === 0 ? zoneField(kit, held) : within === 1 ? zonePerimeter(kit, held) : zoneRegion(kit, held)
         }
         return solidZone(

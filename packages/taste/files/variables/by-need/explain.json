@@ -479,6 +479,7 @@
     "sizing.kubernetesCluster.minimum.h": 680,
     "sizing.kubernetesCluster.minimum.w": 1248,
     "sizing.kubernetesCluster.role": 240,
+    "sizing.kubernetesCluster.ruleGap": "{gap.group}",
     "sizing.issueTree.minimum.w": 1184,
     "sizing.issueTree.status": 170,
     "sizing.issueTree.wideStatus": 246,
@@ -869,6 +870,7 @@
     "sizing.zoneService.portSpread": 72,
     "sizing.kubernetesCluster.narrowest": 220,
     "sizing.zoneService.gutter": 7.5,
+    "sizing.zoneService.tight": 0.5,
     "sizing.highAvailability.gap": 340,
     "sizing.dynamicView.linkGap": 200,
     "sizing.kubernetesCluster.fieldRole": 330,
@@ -1022,6 +1024,7 @@
     "sizing.zoneService.hub": 128,
     "sizing.zoneService.compactHub": 112,
     "sizing.hpcCluster.fieldRole": 340,
-    "sizing.kubernetesCluster.fieldRole": 240
+    "sizing.kubernetesCluster.fieldRole": 240,
+    "sizing.kubernetesCluster.ruleGap": "{gap.related}"
   }
 }

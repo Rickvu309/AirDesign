@@ -192,9 +192,20 @@ export function failoverSlide(
         (besides ? memberTile + serviceLook(kit, form).gap + textWide(part) : Math.max(memberTile, textWide(part))),
     )
   const column = (width - fieldX) / roleCount
+  const inside = links.filter(({ from, to }) =>
+    [from, to].every((name) => zoned.some((part) => part.name.trim() === name.trim())),
+  )
+  const between = Math.max(
+    pad,
+    ...inside.map(
+      ({ says = "", over }) =>
+        Math.ceil(slack * Math.max(kit.labelSize(says.trim(), "label").w, kit.labelSize(over.trim(), "caption").w)) +
+        2 * pad,
+    ),
+  )
   const widthOf = (part: ZonePart) =>
     Math.min(
-      Math.floor(column) - pad,
+      Math.floor(column) - between,
       Math.max(wideOf(part), Math.floor(column) - kit.number("{sizing.highAvailability.gap}")),
     )
   const cardH = besides

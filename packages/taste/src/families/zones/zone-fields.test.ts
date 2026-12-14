@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { zoneLayout, type Zone, type ZonePart } from "./zone-layout.js"
+import { zoneFills } from "./zone-field.js"
 import { kitFor } from "../../parts/index.js"
 import { styles } from "../../variables/index.js"
 import { formats, variablesOf } from "../../variables/index.js"
@@ -31,9 +32,10 @@ function draw(
   links: readonly { from: string; to: string; over: string }[],
   form: "slide" | "poster",
   fields: boolean,
+  format = formats[0]!,
 ) {
   const theme = styles[0]!.theme
-  const kit = kitFor({ name: "zone-fixture" }, { theme, variables: variablesOf(theme, formats[0]!.size) })
+  const kit = kitFor({ name: "zone-fixture" }, { theme, variables: variablesOf(theme, format.size) })
   return zoneLayout(
     {
       parts,
@@ -109,6 +111,28 @@ describe("zone fields", () => {
     expect(outlined(find(drawn, "Order network edge")?.at(-1))).toBe(true)
     expect(find(drawn, "Order network icon")).toBeUndefined()
     expect(find(drawn, "Public icon")).toBeUndefined()
+  })
+
+  it("draws the 4:3 slide in the same fields as the wide one", () => {
+    const standard = formats.find(({ name }) => name === "standard")!
+    const drawn = draw(banded, cells, links, "slide", true, standard)
+    expect(paper(find(drawn, "Cell 1 field")?.at(-1))).toBe(true)
+    expect(paper(find(drawn, "Cell 2 tab")?.at(-1))).toBe(true)
+  })
+
+  it("ends its fill levels with the plain slide, a tighter one, and the earlier drawing for data that fits nothing else", () => {
+    for (const format of formats) {
+      const theme = styles[0]!.theme
+      const kit = kitFor({ name: "zone-fixture" }, { theme, variables: variablesOf(theme, format.size) })
+      for (const props of [{ name: "Router" }, { name: "x".repeat(200) }]) {
+        const levels = zoneFills(kit, props)
+        const [plain, tight, last] = levels.slice(-3)
+        expect(plain).toBe(kit)
+        expect(tight!.number("{gap.group}")).toBeLessThan(kit.number("{gap.group}"))
+        expect(tight!.number("{sizing.zoneService.fields}")).toBe(1)
+        expect(last!.number("{sizing.zoneService.fields}")).toBe(0)
+      }
+    }
   })
 
   it("leaves the poster as it was", () => {

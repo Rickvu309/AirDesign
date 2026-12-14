@@ -330,7 +330,9 @@ export function zoneLayout(
       bandParents,
       inset,
       icon: kit.number("{part.boundary.zone.icon}") + kit.number("{part.boundary.zone.iconGap}"),
-      ...(fields ? { tab: 2 * kit.number("{space.300}") } : {}),
+      ...(fields
+        ? { tab: 2 * kit.number("{space.300}"), columnTab: zones.length === 0 ? 2 * kit.number("{space.300}") : 0 }
+        : {}),
     })
     const height = cardHeightOf(parts, card, kit, !stacked, detail, tiled, anatomy, beside)
     const stacks = stacked
