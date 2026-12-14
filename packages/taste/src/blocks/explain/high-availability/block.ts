@@ -3,7 +3,7 @@ import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { failoverPoster } from "./failover-poster.js"
 import { failoverSlide } from "./failover-slide.js"
-import type { ZonePart } from "../../../families/zones/index.js"
+import { type ZonePart, zoneFills } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 
 const limits = counts({ zones: 2, layers: 3, parts: 6, links: 8, path: 3 })
@@ -123,6 +123,7 @@ export const highAvailability = defineBlock({
     `Name the region and two availability zones. Give each tier a layer named after its serving group, such as a web Auto Scaling group, with one part per zone and that zone in \`zone\`; its frame spans the zones. Put the load balancer in the first layer with no zone, linked to a replica in each zone, and say in its links how health checks route traffic. Name the failed zone in \`lost\` and give the surviving route in \`path\`, from the load balancer. Let the title say how health checks move traffic. Up to ${String(limits.layers)} layers and ${String(limits.parts)} parts on a slide. Size auto moves a larger system to a wide-slide poster of up to ${String(poster.zones)} zones, ${String(poster.layers)} layers and ${String(poster.parts)} parts; give each part a does line and write the says of the surviving-route links as verb phrases.`,
   ].join("\n\n"),
   layout: "graph",
+  fill: (props, kit) => (formOf(props) === "poster" ? [] : zoneFills(kit, props).slice(-3)),
   fitWidth: true,
   formOf,
   minimum: (props) =>

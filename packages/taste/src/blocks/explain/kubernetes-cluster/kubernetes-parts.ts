@@ -240,7 +240,7 @@ export function clusterRegion(kit: Kit, name: string, children: readonly Child[]
           layout: {
             mode: "column",
             gap: 0,
-            padding: { ...noPadding, t: kit.number("{sizing.kubernetesCluster.ruleGap}") },
+            padding: { ...noPadding, t: kit.number("{gap.group}") - kit.number("{sizing.kubernetesCluster.ruleTrim}") },
             align: "top-left",
           },
         },
