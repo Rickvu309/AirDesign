@@ -1,6 +1,6 @@
 import { expect, it } from "vitest"
 
-import { block, formats, styles } from "../../index.js"
+import { block, formats, styles } from "../../../index.js"
 
 const neutral = styles.find(({ id }) => id === "neutral")!.theme
 const size = formats[0]!.size
