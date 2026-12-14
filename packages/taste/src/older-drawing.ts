@@ -131,12 +131,15 @@ const gapSeriesNamed = (saved: string, drawn: string, layer: string | undefined)
   return series !== undefined && drawn === `${series} ${saved}`
 }
 
-const bracketedGuard = /\[([^\]\n]+)\]/gu
-const spaced = (chars: string) => chars.replace(/\s+/gu, " ").trim()
+function unbracketed(chars: string): string {
+  const open = chars.indexOf("[")
+  const close = open < 0 ? -1 : chars.indexOf("]", open)
+  if (close < 0) return chars
+  return `${chars.slice(0, open)}if ${chars.slice(open + 1, close)}${unbracketed(chars.slice(close + 1))}`
+}
+const spaced = (chars: string) => chars.split(/\s/u).filter(Boolean).join(" ")
 const guardBracketed = (saved: string, drawn: string, layer: string | undefined) =>
-  (layer ?? "").startsWith("Transition label: ") &&
-  saved.includes("[") &&
-  spaced(saved.replace(bracketedGuard, "if $1")) === spaced(drawn)
+  (layer ?? "").startsWith("Transition label: ") && saved.includes("[") && spaced(unbracketed(saved)) === spaced(drawn)
 
 export const olderDrawing = (saved: string, drawn: string, layer?: string) => {
   if (gapSeriesNamed(saved, drawn, layer) || guardBracketed(saved, drawn, layer)) return true
