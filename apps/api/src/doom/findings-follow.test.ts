@@ -105,6 +105,10 @@ const follow: Record<string, Follow | string> = {
       ? `update({ target: "${ids(set[1]!).at(-1)!}", box: ${JSON.stringify(boxAt(set[2]!))} })\n${insert}`
       : undefined
   },
+  "sound-cut": ({ node, note }) => {
+    const to = note.match(/Move it to x (-?\d{1,5}), y (-?\d{1,5})/)
+    return to === null ? undefined : `update({ target: "${node!}", box: { x: ${to[1]!}, y: ${to[2]!} } })`
+  },
   "source-moves": ({ node, note }) => {
     const [, way, px] = note.match(/move it (down|up) (\d+) px/)!
     return `shift([nodeOf("${node!}")], ${String(signed(way!, px!))})`

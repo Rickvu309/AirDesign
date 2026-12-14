@@ -7,6 +7,7 @@ import {
   iconProblems,
   lineProblems,
   problemRules,
+  soundProblems,
   spareOf,
   staleNumbers,
 } from "@airdesign/taste"
@@ -376,7 +377,12 @@ async function checkedHere(
       ...stale.unchecked.map((slide) => ({ slide, numbers: true as const })),
       ...stale.undrawn.map((slide) => ({ slide, undrawn: true as const })),
     ]
-    const offStyle = worded(fold, [...stale.found, ...iconProblems(fold, slides), ...figureProblems(fold, slides)])
+    const offStyle = worded(fold, [
+      ...stale.found,
+      ...iconProblems(fold, slides),
+      ...figureProblems(fold, slides),
+      ...soundProblems(fold, slides),
+    ])
     if (slides.length === 0 || host.measure === undefined) return { laid: { problems: offStyle, layout: "untouched" } }
     const look = doom.deckOf(fold)
     const found = new Map<doom.NodeId, SlideCheck>()
