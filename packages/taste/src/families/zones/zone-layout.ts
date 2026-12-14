@@ -295,6 +295,7 @@ export function zoneLayout(
     )
   }
   const fixed = routing === "lanes"
+  const fieldGap = zones.length === 0 ? 2 * kit.number("{sizing.zoneService.rowGap}") : kit.number("{gap.group}")
   const step = kit.number("{space.100}")
   const compact =
     cards === "symbol" &&
@@ -420,10 +421,7 @@ export function zoneLayout(
         nearSource: fields,
         ...(walkRoom > 0
           ? {
-              rowPitch:
-                height +
-                walkRoom +
-                (zones.length === 0 ? 2 * kit.number("{sizing.zoneService.rowGap}") : kit.number("{gap.group}")),
+              rowPitch: height + walkRoom + fieldGap,
             }
           : {}),
         ...(tiled
@@ -440,10 +438,7 @@ export function zoneLayout(
             ? {
                 tile: {
                   side: height,
-                  pitch:
-                    height +
-                    walkRoom +
-                    (zones.length === 0 ? 2 * kit.number("{sizing.zoneService.rowGap}") : kit.number("{gap.group}")),
+                  pitch: height + walkRoom + fieldGap,
                 },
               }
             : {}),
