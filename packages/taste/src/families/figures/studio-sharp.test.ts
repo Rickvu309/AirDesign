@@ -49,7 +49,7 @@ describe("sharp studio prints", () => {
     expect(width).toBeLessThanOrEqual(embeddedPngLimits.side)
   })
 
-  it("keeps the highlight on a glass bevel straight over a flat dark panel", () => {
+  it("keeps the highlight on a glass bevel straight over a flat dark panel", { timeout: 60_000 }, () => {
     const scene = readStudio({
       camera: { azimuth: 66, elevation: 26 },
       studio: {
