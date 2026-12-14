@@ -168,7 +168,9 @@ export function placeGraph(
     const crowded =
       commits.some(
         (other) =>
-          other.track === lower && column.get(other.id) === column.get(id) && stacks.get(other.id)?.side === "t",
+          other.track === lower &&
+          column.get(other.id) === column.get(id) &&
+          (stacks.get(other.id)?.side === "t" || idSide(other.id) === "above"),
       ) && !commits.some((other) => other.track === upper && column.get(other.id) === column.get(id))
     const below = !sides.has("b") && stack !== "b"
     const above = !sides.has("t") && stack !== "t"

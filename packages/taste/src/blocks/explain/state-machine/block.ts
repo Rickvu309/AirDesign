@@ -3,7 +3,7 @@ import { drawBlock, type Child, type LayoutFrame, type Place, type TemplateNode 
 import type { Kit } from "../../../parts/index.js"
 import { grownKits } from "./grown-kits.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { routeEdges, type Edge, type Rect } from "./state-machine-routes.js"
+import { routeEdges, transitionStyles, type Edge, type Rect, type TransitionStyle } from "./state-machine-routes.js"
 
 const initial = "$initial"
 const final = "$final"
@@ -326,8 +326,9 @@ export const stateMachine = defineBlock({
     const shown = edges.map((edge) =>
       edge.name === lit ? { ...edge, words: edge.words.map((word) => `**${word}**`) } : edge,
     )
-    const route = (list: readonly Edge[]) =>
+    const route = (list: readonly Edge[], style: TransitionStyle) =>
       routeEdges(list, boxes, { x: 0, y: 0, w, h }, kit, {
+        style,
         lead: kit.number("{sizing.stateMachine.lead}"),
         gap: kit.number("{sizing.stateMachine.labelGap}"),
         clearance: kit.number("{sizing.stateMachine.labelClearance}"),
@@ -337,10 +338,16 @@ export const stateMachine = defineBlock({
         port: kit.number("{sizing.stateMachine.port}"),
         attempts: kit.number("{sizing.stateMachine.search}"),
       })
-    const routes =
-      route(shown) ??
-      route(edges) ??
-      refuse("transitions", `these transitions cannot fit with clear labels and connectors. ${advice}`)
+    const routed = (
+      styles: readonly TransitionStyle[],
+    ): readonly [TransitionStyle, NonNullable<ReturnType<typeof route>>] => {
+      const [style, ...rest] = styles
+      if (style === undefined)
+        return refuse("transitions", `these transitions cannot fit with clear labels and connectors. ${advice}`)
+      const found = route(shown, style) ?? route(edges, style)
+      return found === undefined ? routed(rest) : [style, found]
+    }
+    const [style, routes] = routed(transitionStyles(kit))
     const drawNames = new Map(states.map(({ id }) => [id, `State: ${id}`]))
     const entryName = "Initial dot"
     const finalName = "Final ring"
@@ -387,7 +394,7 @@ export const stateMachine = defineBlock({
                   {
                     name: `Transition label: ${name}`,
                     text: label.text,
-                    size: "caption",
+                    size: style,
                     align: label.align,
                     emphasis: name === lit ? "emphasised" : "default",
                   },

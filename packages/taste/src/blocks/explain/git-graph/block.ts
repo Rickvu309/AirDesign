@@ -3,6 +3,7 @@ import type { LayoutFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { type Box, type Commit, type Placed, type Pointer, placeGraph } from "./git-graph-layout.js"
+import { keyFrames } from "./git-graph-key.js"
 import { flat, graphFills, networkRules, routeOf, typeStep } from "../../../families/graphs/index.js"
 
 const growth = { level: "{sizing.graphs.fill.level}", step: "{sizing.graphs.typeStep}" } as const
@@ -168,7 +169,7 @@ function layoutOf(props: Props, kit: Kit): Placed & { readonly branchNames: read
         },
         id: (id) => ({
           w: Math.ceil(id.length * kit.number("{sizing.gitGraph.idAdvance}")),
-          h: size(id, "body2").h,
+          h: Math.ceil(kit.labelSize(id, "body2", undefined, kit.number("{part.git-graph.code-mark.size}")).h),
         }),
       },
       {
@@ -366,44 +367,10 @@ export const gitGraph = defineBlock({
               { name: "Heading", text: heading.trim(), size: "small" },
               { sizing: { w: "fill", h: "hug" } },
             ),
-            ...(placed.pointers.some(({ pointer }) => pointer.kind === "flag")
-              ? [
-                  {
-                    type: "frame",
-                    name: "Key: branch tip",
-                    props: {
-                      sizing: { w: "hug", h: "hug" },
-                      layout: { mode: "row", gap: kit.number("{space.150}"), padding: flat, align: "center-right" },
-                    },
-                    children: [
-                      kit.part(
-                        "git-commit",
-                        { name: "Key: branch tip flag", mark: "flag up" },
-                        {
-                          box: box(
-                            0,
-                            0,
-                            kit.number("{sizing.gitGraph.flag.w}"),
-                            kit.number("{sizing.gitGraph.flag.h}"),
-                          ),
-                          sizing: fixed,
-                        },
-                      ),
-                      kit.part(
-                        "label",
-                        {
-                          name: "Key: branch tip words",
-                          text: "Branch tip",
-                          size: "caption",
-                          emphasis: "muted",
-                          fit: "hug",
-                        },
-                        { sizing: { w: "hug", h: "hug" } },
-                      ),
-                    ],
-                  } satisfies LayoutFrame,
-                ]
-              : []),
+            ...keyFrames(kit, {
+              tips: placed.pointers.some(({ pointer }) => pointer.kind === "flag"),
+              lit: route.length > 0,
+            }),
           ],
         } satisfies LayoutFrame,
         graph,

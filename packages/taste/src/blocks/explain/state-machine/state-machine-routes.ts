@@ -34,6 +34,7 @@ type Routing = {
   readonly marker: number
   readonly port: number
   readonly attempts: number
+  readonly style: TransitionStyle
 }
 
 const axes: Readonly<Record<StateSide, Axis>> = { t: "y", r: "x", b: "y", l: "x" }
@@ -114,7 +115,12 @@ function lanesOf(start: Port, end: Port, lead: number, boxes: ReadonlyMap<string
   ]
 }
 
-function labelForms(words: readonly string[], kit: Kit) {
+export type TransitionStyle = "caption" | "body2"
+
+export const transitionStyles = (kit: Kit): readonly TransitionStyle[] =>
+  kit.number("{sizing.stateMachine.bodyLabels}") === 0 ? ["caption"] : ["body2", "caption"]
+
+function labelForms(words: readonly string[], kit: Kit, style: TransitionStyle) {
   const whole = words.join(" ")
   const lines = [
     whole,
@@ -123,7 +129,7 @@ function labelForms(words: readonly string[], kit: Kit) {
       .map((_, index) => [words.slice(0, index + 1).join(" "), words.slice(index + 1).join(" ")].join("\n")),
     ...(words.length > 2 ? [words.join("\n")] : []),
   ]
-  return lines.map((text) => ({ text, ...kit.labelSize(text) }))
+  return lines.map((text) => ({ text, ...kit.labelSize(text, style) }))
 }
 
 function labelPositions(segment: Segment, words: ReturnType<typeof labelForms>[number], gap: number): readonly Label[] {
@@ -148,10 +154,10 @@ function candidates(
   portsByName: ReadonlyMap<string, readonly Port[]>,
   room: Rect,
   kit: Kit,
-  { lead, gap, loopGap, loopSpan, port, clearance: keep }: Routing,
+  { lead, gap, loopGap, loopSpan, port, clearance: keep, style }: Routing,
 ): readonly Route[] {
   const routes: Route[] = []
-  const labels = labelForms(edge.words, kit)
+  const labels = labelForms(edge.words, kit, style)
   const loop = edge.from === edge.to
   const state = boxes.get(edge.from)
   const labelGap = loop ? loopGap : gap

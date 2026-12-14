@@ -19,7 +19,7 @@ export const bpmnPool = definePart({
     const paint = [{ kind: "solid", color: { var: colors[emphasis] } }] as const
     const label = textLayer(
       { name: `${name} participant`, text: participant, emphasis: "default", align: "center" },
-      { style: "caption", bold: true, alignV: "center", inset },
+      { style: "body2", bold: true, alignV: "center", inset },
     )
     return {
       type: "frame",

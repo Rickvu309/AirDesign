@@ -267,8 +267,8 @@ export const bpmnProcess = defineBlock({
             "label",
             {
               name: `${name} label`,
-              text: phrased,
-              size: style === "caption" ? "caption" : gateway ? "subheading" : "body2",
+              text: gateway ? `**${phrased}**` : phrased,
+              size: style,
               align: "center",
             },
             {

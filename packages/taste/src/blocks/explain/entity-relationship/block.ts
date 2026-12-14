@@ -1,7 +1,7 @@
 import { filled, items, names, text, counts, quote } from "../../../tree/index.js"
 import { type LayoutFrame, columnFrame, gridFrame, originBox, rowFrame } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { flat, graphFills, gridTrack, networkRules, routeOf } from "../../../families/graphs/index.js"
+import { flat, graphFills, gridTrack, networkRules, routeOf, typeStep } from "../../../families/graphs/index.js"
 
 const growth = { level: "{sizing.graphs.fill.level}", step: "{sizing.graphs.typeStep}" } as const
 
@@ -39,7 +39,8 @@ export const entityRelationship = defineBlock({
   minimum: { w: "{sizing.entityRelationship.minimum.w}", h: "{sizing.entityRelationship.minimum.h}" },
   variants: [],
   savedDefaults: { path: [], note: "PK primary key, FK foreign key, UK unique key" },
-  fill: (_, kit) => graphFills(kit, ["{sizing.entityRelationship.rankGap}"], growth),
+  fill: (_, kit) =>
+    graphFills(kit, ["{sizing.entityRelationship.rankGap}", "{sizing.entityRelationship.fieldPitch}"], growth),
   props: {
     heading: filled("Customers place orders made up of order lines"),
     entities: items(
@@ -158,7 +159,7 @@ export const entityRelationship = defineBlock({
       (entity) => fieldWidth(entity, "body2") + 2 * inset + kit.number("{space.200}") <= snakeWidth,
     )
     const fieldSize = oneAxis
-      ? "body2"
+      ? typeStep(kit, growth.step, "body2")
       : needed + noted > kit.number("{layout.region.body.h}") - kit.number("{space.700}") || !snakeFits
         ? "caption"
         : "body2"

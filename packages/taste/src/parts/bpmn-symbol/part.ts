@@ -62,7 +62,7 @@ export const bpmnSymbol = definePart({
         props: {
           ...label.props,
           radius,
-          strokes: [ink],
+          strokes: [{ kind: "solid", color: { var: colors.default } }],
           stroke,
           fills: [page],
           text: { ...words, padding: { t: insetY, r: padding, b: insetY, l: padding }, resize: "fixed" },

@@ -3,7 +3,7 @@
   "part.bpmn-symbol.gateway": 68,
   "part.bpmn-symbol.outer": "{stroke.thin}",
   "part.bpmn-symbol.end": 6,
-  "part.bpmn-symbol.marker": 3,
+  "part.bpmn-symbol.marker": "{stroke.thin}",
   "part.bpmn-symbol.ring": 12,
   "part.bpmn-symbol.radius": 12,
   "part.bpmn-symbol.padding": 12,
