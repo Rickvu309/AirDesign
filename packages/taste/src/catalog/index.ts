@@ -28,7 +28,7 @@ import { limitOf, pastBody } from "./block-room.js"
 import { fitMeasure, newDeckTheme } from "../variables/index.js"
 import { baseVariables, variablesOf } from "../variables/index.js"
 import { firstFilled, fitsRoom } from "./fill-levels.js"
-import { widthThatFits } from "./width-that-fits.js"
+import { widthSteps, widthThatFits } from "./width-that-fits.js"
 import type { definitions } from "./block-list.js"
 import { blockDefinitions, definitionNamed } from "./block-names.js"
 import { guideOf } from "./block-guide.js"
@@ -334,14 +334,9 @@ function fitted(definition: Definition, raw: unknown, room: Room, given: Deck, a
     const tight = advise ? tightened(definition, raw, room, deck, laid.fault) : undefined
     if (tight !== undefined) return tight
     const at = Math.round(room.w ?? (tree.props as Settable).box?.w ?? 0)
-    const wider = unlessSpent(
-      () =>
-        widthThatFits(choose, room, at, limit.w, {
-          step: Number(variables["sizing.blockFit.widthStep"]),
-          halvings: Number(variables["sizing.blockFit.halvings"]),
-        }),
-      undefined,
-    )
+    const wider = advise
+      ? unlessSpent(() => widthThatFits(choose, room, at, limit.w, widthSteps(variables)), undefined)
+      : undefined
     const shorter = Object.values(definition.props).some(({ default: value }) => Array.isArray(value))
       ? "Use shorter text or fewer items"
       : "Use shorter text"
@@ -450,10 +445,13 @@ export function widthToHold(
       withinBudget(definition.name, () =>
         holds(w)
           ? w
-          : widthThatFits((room) => (holds(room.w ?? w) ? { laid: { fault: undefined } } : {}), { h }, w, widest, {
-              step: Number(variables["sizing.blockFit.widthStep"]),
-              halvings: Number(variables["sizing.blockFit.halvings"]),
-            }),
+          : widthThatFits(
+              (room) => (holds(room.w ?? w) ? { laid: { fault: undefined } } : {}),
+              { h },
+              w,
+              widest,
+              widthSteps(variables),
+            ),
       ),
     undefined,
   )

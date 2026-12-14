@@ -51,8 +51,18 @@ describe("a near-miss fit", () => {
       return by <= 0.5 ? by : undefined
     })
     expect(loosest).toBe(0.4)
-    expect(tried).toEqual([0.8, 0.6, 0.4])
+    expect(tried).toEqual([0, 0.8, 0.6, 0.4])
     expect(nearFit("the words in a need 760 px of height and it holds 680 px", () => 1)).toBeUndefined()
+  })
+
+  it("draws once when even the tightest spacing does not fit", () => {
+    const tried: number[] = []
+    const none = nearFit("the words in a need 700 px of height and it holds 680 px", (by) => {
+      tried.push(by)
+      return undefined
+    })
+    expect(none).toBeUndefined()
+    expect(tried).toEqual([0])
   })
 
   it("tightens zone gaps under a title on a 4:3 slide: a near miss draws, a far miss refuses with the cut", () => {
