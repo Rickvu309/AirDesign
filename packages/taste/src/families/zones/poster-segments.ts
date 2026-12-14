@@ -137,7 +137,11 @@ export function sheetRoutes(
     const count = sorted.length
     if (count === 1) return 1 / 2
     const spread = kit.number("{layout.zonePoster.port.nearEnd}") - 1 / 2
-    const anchor = sorted.findIndex((each) => shining.has(`${each.link.from.trim()}\n${each.link.to.trim()}`))
+    const level = sorted.findIndex(
+      (each) => Math.abs(other(each).y + other(each).side / 2 - (spot.y + spot.side / 2)) < 1,
+    )
+    const anchor =
+      level >= 0 ? level : sorted.findIndex((each) => shining.has(`${each.link.from.trim()}\n${each.link.to.trim()}`))
     const middle = anchor < 0 ? (count - 1) / 2 : anchor
     const step = Math.min(spread, spread / Math.max(middle, count - 1 - middle))
     return 1 / 2 + (sorted.indexOf(leg) - middle) * step
