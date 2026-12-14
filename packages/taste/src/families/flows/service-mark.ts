@@ -56,7 +56,7 @@ function serviceTile(name: string, icon: string, look: ServiceLook, kit: Kit, si
   const lit = look === "path"
   const glyph = icon.includes("/") ? icon : `lucide/${icon}`
   const packed = !glyph.startsWith("lucide/")
-  const symbol = Math.round(tile * kit.number(packed ? "{part.node.tile.pack}" : "{part.node.tile.symbol}"))
+  const symbol = Math.round(tile * kit.number(packed ? "{sizing.rows.packSymbol}" : "{sizing.rows.symbol}"))
   return drawBlock({
     type: "frame",
     name: owns ? name : `${name} tile`,
