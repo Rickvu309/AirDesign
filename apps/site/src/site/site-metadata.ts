@@ -10,7 +10,7 @@ export const socialCard = {
   width: 1200,
   height: 630,
   type: "image/png",
-  alt: "AirDesign: Clarity is the edge. Free deck design for you, Aira, Claude, and Codex.",
+  alt: "AirDesign: Make slides. Aira snaps the headline straight onto the baseline. Slides made with your agent. Free forever.",
 } as const
 
 const organizationLogo = `${siteOrigin}/apple-touch-icon.png`
