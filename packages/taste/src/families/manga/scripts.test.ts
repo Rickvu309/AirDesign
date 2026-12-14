@@ -31,12 +31,16 @@ describe("colour scripts", () => {
   })
 
   it("matches the named variables sound effects and captions read", () => {
-    const variables: Record<string, string> = core
+    const read = (alias: string) => {
+      const found = Object.entries(core).find(([key]) => key === alias.slice(1, -1))
+      const value = found?.[1]
+      return typeof value === "string" ? value : ""
+    }
     for (const name of scriptNames) {
       const painted = scriptOf(name)
-      for (const field of fields) expect(variables[scripts[name][field].slice(1, -1)]).toBe(painted[field])
+      for (const field of fields) expect(read(scripts[name][field])).toBe(painted[field])
     }
-    expect(variables[trueInk.black.slice(1, -1)]).toBe("#".concat("000000"))
-    expect(variables[trueInk.white.slice(1, -1)]).toBe("#".concat("FFFFFF"))
+    expect(read(trueInk.black)).toBe("#".concat("000000"))
+    expect(read(trueInk.white)).toBe("#".concat("FFFFFF"))
   })
 })
