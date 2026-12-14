@@ -195,7 +195,7 @@
         ]
       },
       "clinical.dense.wide": {
-        "data": "sha256:9249aa0e03fdb06dfed0d26079c1b011d645556f8cfd8a3580bcc07a63ff922a",
+        "data": "sha256:1769a21626c593b0fa6ca6696403599204e9f39c0ff385da131130447ac2ce82",
         "by": "no judge",
         "at": "2026-12-14"
       },
@@ -229,7 +229,7 @@
         ]
       },
       "consulting.dense.wide": {
-        "data": "sha256:156d7e226345add7eaea0cbeb5516054da021e36bc67bb4ef7fc803541a2b75d",
+        "data": "sha256:bc7fd29c000fb04cf9b318e46f18fb46e836b5972f052279e0b7f9ce3bc6abc1",
         "by": "no judge",
         "at": "2026-12-14"
       },
@@ -314,7 +314,7 @@
         ]
       },
       "midnight.briefing.wide": {
-        "data": "sha256:7c5dbad306480f8520c194de4b43009f2335e446ae0f166e90d886c622651aca",
+        "data": "sha256:8f63b6521ad36bf233aa8e961cbfbe1f81dc2775021a930810a674ac574aea28",
         "by": "no judge",
         "at": "2026-12-14"
       },
@@ -382,7 +382,7 @@
         ]
       },
       "neutral.dense.wide": {
-        "data": "sha256:d185d4470400737c05c0a6dac5792888e08241b6f14f51d1e963edc566f84a77",
+        "data": "sha256:4dc39bb5e74d880ec980f32e1632a071916eedb5dd09ee8bb71debfbedc9b506",
         "by": "no judge",
         "at": "2026-12-14"
       },
@@ -416,7 +416,7 @@
         ]
       },
       "technical.dense.wide": {
-        "data": "sha256:f0ae919ef4f11dc3c507aac969bc3c10e8db3c00ac8265f8ffb57657d54ab32a",
+        "data": "sha256:21be1a1c351fb4eb0c01716ccb2c38e94e879d03dd1f4e027b6e18ab348960e7",
         "by": "no judge",
         "at": "2026-12-14"
       },
