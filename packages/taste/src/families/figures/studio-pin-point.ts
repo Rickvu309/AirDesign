@@ -4,6 +4,7 @@ import { camera as front, sweep } from "./studio-depth.js"
 import { partAt } from "./studio-anchors.js"
 import { stride, type Studio } from "./studio-scene.js"
 import { eye, pointAt, projected, viewDepths } from "./studio-lens.js"
+import { seeThrough, showsThrough } from "./studio-ghost.js"
 
 const spot = counts({ depth: 0.005, grid: 400, places: 1000 })
 const corner = counts({ b: 6, c: 12, id: 18 })
@@ -42,7 +43,7 @@ export function placement({ a0, a1, a2, b0, b1, b2, c0, c1, c2, mx, my, mz }: Ax
   }
 }
 
-const clearOf = (scene: Studio) => (part: number) => (scene.surfaces[part]?.transmission ?? 0) > 0
+const clearOf = (scene: Studio) => (part: number) => showsThrough(scene.surfaces[part])
 
 const beyond = (cut: Studio["cut"], part: number, x: number, y: number, z: number) =>
   cut !== undefined && !cut.whole[part] && cut.normal[0] * x + cut.normal[1] * y + cut.normal[2] * z > cut.offset
@@ -158,7 +159,7 @@ function nearestShown(scene: Studio, part: number, wanted: Point) {
     lens ? projected(scene.faces, lens) : scene.faces,
     front,
     spot.grid,
-    scene.surfaces.some((_, at) => clear(at)) ? Float32Array.from(scene.surfaces, (s) => s.transmission) : undefined,
+    seeThrough(scene.surfaces),
     undefined,
     undefined,
     scene.cut,

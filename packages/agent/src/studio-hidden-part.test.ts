@@ -72,6 +72,22 @@ describe("a pin on a part another part hides", () => {
     expect(hidden(cut)).toEqual([])
   })
 
+  it("names a ghost plate before glass or a cut", { timeout: 2 * scriptLimits.ms }, async () => {
+    const { send, made, hidden } = await drawn(behind)
+    const [said] = hidden(made)
+    const ghostAt = said?.says.indexOf('finish:"ghost"') ?? -1
+    const glassAt = said?.says.indexOf('finish:"glass"') ?? -1
+    const cutAt = said?.says.indexOf("studio.section") ?? -1
+    expect(ghostAt).toBeGreaterThan(-1)
+    expect(ghostAt).toBeLessThan(glassAt)
+    expect(ghostAt).toBeLessThan(cutAt)
+    const figure = figureOf(behind)
+    const ghost = await send(
+      `update({ target: "${said!.node!}", props: { studio: ${JSON.stringify({ materials: [...figure.studio.materials, { name: "Veil", finish: "ghost" }] })}, parts: ${JSON.stringify(figure.parts.map((part) => (part.name === "Plate" ? { ...part, material: "Veil" } : part)))} } })`,
+    )
+    expect(hidden(ghost)).toEqual([])
+  })
+
   it("names a glass plate that shows it", { timeout: 2 * scriptLimits.ms }, async () => {
     const { send, made, hidden } = await drawn(behind)
     const [said] = hidden(made)

@@ -44,6 +44,7 @@ export type Hidden = {
     readonly whole: readonly string[]
     readonly shown: number
   }
+  readonly ghost?: number
   readonly glass?: number
   readonly camera?: Camera & { readonly shown: number }
 }
@@ -229,14 +230,14 @@ export function hiddenParts(scene: Studio, pass: Pass, clear?: Float32Array): re
       pinned.filter((other) => other !== part && !seen.by.has(other)),
       judge,
     )
-    const glass = by.length ? glassFix(trial, scene, part, by, judge) : undefined
+    const opened = by.length ? glassFix(trial, scene, part, by, judge) : undefined
     const camera = cameraFix(scene, trial, part, judge)
     found.push({
       on: scene.names[part]!,
       shown: share(seen),
       by: by.map((other) => scene.names[other]!),
       ...(section ? { section } : {}),
-      ...(glass === undefined ? {} : { glass }),
+      ...(opened === undefined ? {} : { ghost: opened, glass: opened }),
       ...(camera ? { camera } : {}),
     })
   }
