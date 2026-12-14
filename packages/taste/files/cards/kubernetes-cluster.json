@@ -85,13 +85,12 @@
     },
     {
       "id": "kubernetes-cluster-key",
-      "rule": "Can a reader tell every line style, border and mark from a label in place or from a key, and read any heavier coloured route, together with the dark tiles at its stops, as the relationship the slide is about?",
+      "rule": "Can a reader tell every line style, border and mark from a label in place or from a key, and read any heavier coloured route, together with the dark tiles at its stops, as the relationship the slide is about? A drawing with no key whose marks are all labelled in place, and whose heavier route the title names, is a yes.",
       "source": {
         "id": "FIELD-azure-well-architected-architecture-design-diagrams",
         "section": "Diagramming practices / Provide a legend and Design for accessibility."
       },
-      "basis": "standard",
-      "when": "A line style, border or mark is not labelled in place."
+      "basis": "standard"
     }
   ],
   "range": [

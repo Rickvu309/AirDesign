@@ -1,7 +1,7 @@
 {
   "block": "kubernetes-cluster",
   "definition": "sha256:67eda03b29ca8c84a9fc9dded9fecd414ce2f2cfce07d14a663c95566c6594cc",
-  "checklist": "sha256:aa71dfe07c62a22e1a5fa32df87f7cac4ce41a1cf8ce23eef9bd039e355f4833",
+  "checklist": "sha256:948c7a2165ecaf39fe51e4868f64e415cc8652ec2de6d51b01b212f241a157b3",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -14,35 +14,35 @@
     "house": {
       "kubernetes-cluster-control-plane": {
         "answer": "yes",
-        "evidence": "A grey 'Control plane' tab-and-band sits above the workload row and holds four icon-plus-label items: API server, Scheduler, Controllers, etcd store."
+        "evidence": "A separate grey 'Control plane' tab-panel above the workers holds four icon tiles labelled API server, Scheduler, Controllers and etcd store."
       },
       "kubernetes-cluster-namespace": {
         "answer": "yes",
-        "evidence": "A grey 'payments namespace' tab-and-panel groups the 'payments' Service with the 'payments Pods' and 'ledger Pods'; column headers 'Services', 'General nodes' and 'Memory nodes' give placement a separate meaning."
+        "evidence": "A 'payments namespace' panel groups the 'payments' Service and the payments Pods and ledger Pods; column headings Services, General nodes and Memory nodes give the pools a placement meaning."
       },
       "kubernetes-cluster-placement": {
         "answer": "yes",
-        "evidence": "Each Pod group text names its pool: 'payments Pods ... 3 desired replicas on General nodes' and 'ledger Pods ... 3 desired replicas on Memory nodes', matching the column headers above them."
+        "evidence": "payments Pods read '3 desired replicas on General nodes' and ledger Pods read '3 desired replicas on Memory nodes', sitting under matching column headings; no workload spans pools here."
       },
       "kubernetes-cluster-replica-scope": {
         "answer": "yes",
-        "evidence": "Both workloads say '3 desired replicas', so the count is explicitly desired Pods, with Deployment and StatefulSet kinds shown beneath."
+        "evidence": "Both workloads state '3 desired replicas', which names the count as desired Pods, with kinds Deployment and StatefulSet shown beneath."
       },
       "kubernetes-cluster-selects": {
         "answer": "yes",
-        "evidence": "The payments Service says 'selector app=payments' and a grey arrow labelled 'selects' reaches payments Pods, which show the label app=payments in the same namespace."
+        "evidence": "The payments Service shows 'selector app=payments' and a labelled 'selects' arrow points to payments Pods, which show the label app=payments in the same namespace."
       },
       "kubernetes-cluster-focus": {
         "answer": "yes",
-        "evidence": "One path runs Service payments -> payments Pods (General nodes) -> SQL -> ledger Pods (Memory nodes), with the control-plane band above it, matching the headline about the ledger on memory nodes."
+        "evidence": "One path is drawn: Service payments selects payments Pods on General nodes, then a blue SQL arrow reaches ledger Pods on Memory nodes, with the control-plane roles above."
       },
       "kubernetes-cluster-key": {
         "answer": "yes",
-        "evidence": "The grey arrow is labelled 'selects' and the heavier blue arrow is labelled 'SQL' in place; the blue route ends at dark tiles for payments Pods and ledger Pods, which the title reads as the payments-to-ledger relationship."
+        "evidence": "There is no key, but every mark is labelled in place ('selects', 'SQL', node headings, kinds), and the heavier blue SQL route with dark tiles at its stops matches the title about payments reading a ledger."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black bold title and labels sit on white or light grey, and the mid-grey column headers and namespace tab text on white or light grey are comfortably dark; the blue 'SQL' on light grey is bold and large."
+        "evidence": "Dark navy headings and body text sit on white or pale grey, and the mid-grey column and namespace labels and blue 'SQL' label remain well above 4.5:1 on their light backgrounds."
       }
     }
   },
@@ -199,6 +199,66 @@
           "node-contrast": {
             "answer": "yes",
             "evidence": "Bold black names on light grey control-plane cards and black text on white workload cards, with grey-on-white box headings above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:67eda03b29ca8c84a9fc9dded9fecd414ce2f2cfce07d14a663c95566c6594cc",
+      "checklist": "sha256:aa71dfe07c62a22e1a5fa32df87f7cac4ce41a1cf8ce23eef9bd039e355f4833",
+      "images": {
+        "house": "sha256:241fa08c6c9991b4dadf247dadd4c91fbd4610e419f9b1421896a5594df48e3b"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "kubernetes-cluster-control-plane": {
+            "answer": "yes",
+            "evidence": "A grey 'Control plane' tab-and-band sits above the workload row and holds four icon-plus-label items: API server, Scheduler, Controllers, etcd store."
+          },
+          "kubernetes-cluster-namespace": {
+            "answer": "yes",
+            "evidence": "A grey 'payments namespace' tab-and-panel groups the 'payments' Service with the 'payments Pods' and 'ledger Pods'; column headers 'Services', 'General nodes' and 'Memory nodes' give placement a separate meaning."
+          },
+          "kubernetes-cluster-placement": {
+            "answer": "yes",
+            "evidence": "Each Pod group text names its pool: 'payments Pods ... 3 desired replicas on General nodes' and 'ledger Pods ... 3 desired replicas on Memory nodes', matching the column headers above them."
+          },
+          "kubernetes-cluster-replica-scope": {
+            "answer": "yes",
+            "evidence": "Both workloads say '3 desired replicas', so the count is explicitly desired Pods, with Deployment and StatefulSet kinds shown beneath."
+          },
+          "kubernetes-cluster-selects": {
+            "answer": "yes",
+            "evidence": "The payments Service says 'selector app=payments' and a grey arrow labelled 'selects' reaches payments Pods, which show the label app=payments in the same namespace."
+          },
+          "kubernetes-cluster-focus": {
+            "answer": "yes",
+            "evidence": "One path runs Service payments -> payments Pods (General nodes) -> SQL -> ledger Pods (Memory nodes), with the control-plane band above it, matching the headline about the ledger on memory nodes."
+          },
+          "kubernetes-cluster-key": {
+            "answer": "yes",
+            "evidence": "The grey arrow is labelled 'selects' and the heavier blue arrow is labelled 'SQL' in place; the blue route ends at dark tiles for payments Pods and ledger Pods, which the title reads as the payments-to-ledger relationship."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black bold title and labels sit on white or light grey, and the mid-grey column headers and namespace tab text on white or light grey are comfortably dark; the blue 'SQL' on light grey is bold and large."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:67eda03b29ca8c84a9fc9dded9fecd414ce2f2cfce07d14a663c95566c6594cc",
+      "checklist": "sha256:948c7a2165ecaf39fe51e4868f64e415cc8652ec2de6d51b01b212f241a157b3",
+      "images": {
+        "house": "sha256:241fa08c6c9991b4dadf247dadd4c91fbd4610e419f9b1421896a5594df48e3b"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "kubernetes-cluster-key": {
+            "answer": "yes",
+            "evidence": "No key, but each arrow is labelled in place: a thin grey 'selects' arrow from payments to payments Pods and a short heavier blue 'SQL' arrow into ledger Pods, whose two stop tiles are dark navy; the title 'Payments reads a ledger that runs only on memory nodes' names that blue route."
           }
         }
       }

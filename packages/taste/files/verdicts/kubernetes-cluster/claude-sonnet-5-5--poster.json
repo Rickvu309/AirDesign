@@ -2,7 +2,7 @@
   "block": "kubernetes-cluster",
   "variant": "poster",
   "definition": "sha256:cd5734cb78f37f4bbf95b6a2c2919474a598d4ab90ddaf038b4e14fd9243c91b",
-  "checklist": "sha256:55d7f318ab6948c6221bee213ac7cece27cb407e241fd12192c45334af51a5aa",
+  "checklist": "sha256:73cc262fe3744e89dc219e031267842a4ed3b44fcffcf8363244c0bb7e439b0c",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -15,31 +15,31 @@
     "house": {
       "kubernetes-cluster-control-plane": {
         "answer": "yes",
-        "evidence": "A separate light-grey full-width band reads 'Control plane: API server, Scheduler, Controllers, etcd store', naming each role, set apart above the namespace panels and the node-group column headers."
+        "evidence": "A separate light-grey band under the column headers reads 'Control plane: API server, Scheduler, Controllers, etcd store', naming each role, above the namespace rows and the node-group columns."
       },
       "kubernetes-cluster-namespace": {
         "answer": "yes",
-        "evidence": "Two grey panels labelled 'shop namespace' and 'payments namespace' each group a named Service (checkout, payments) with named Pods; columns headed General-purpose and Memory-optimised node group give the placement meaning."
+        "evidence": "Two grey panels labelled 'shop namespace' and 'payments namespace' each hold a named Service (checkout, payments) and named Pods; the columns are headed General-purpose and Memory-optimised node group, so placement is a separate axis."
       },
       "kubernetes-cluster-placement": {
         "answer": "yes",
-        "evidence": "checkout Pods and payments Pods sit in the column under 'General-purpose node group'; cart Pods and ledger Pods sit under 'Memory-optimised node group', so each replica group's pool is readable by column alignment."
+        "evidence": "Checkout Pods and payments Pods sit in the General-purpose node group column, while cart Pods and ledger Pods sit in the Memory-optimised column; the pool of every replica group is readable from column alignment."
       },
       "kubernetes-cluster-replica-scope": {
         "answer": "yes",
-        "evidence": "Each workload shows 'Desired: N' (checkout 3, cart 3, payments 2, ledger 3) with its kind (Deployment/StatefulSet), so the counted thing is desired Pods."
+        "evidence": "Each workload states its count as 'Desired: N' (checkout 3, cart 3, payments 2, ledger 3) with its kind, Deployment or StatefulSet, so the counted thing is desired Pods."
       },
       "kubernetes-cluster-selects": {
         "answer": "yes",
-        "evidence": "Service 'payments' shows 'selector app=payments' with a 'selects' arrow to payments Pods labelled 'app=payments' in the same payments namespace; checkout likewise selector app=checkout to Pods app=checkout."
+        "evidence": "The checkout Service shows 'selector app=checkout' with an arrow labelled 'selects' to checkout Pods labelled app=checkout, and payments selector app=payments points to payments Pods app=payments, all in the same namespace panel."
       },
       "kubernetes-cluster-focus": {
         "answer": "yes",
-        "evidence": "The title and the heavy blue path follow payments Service -> payments Pods -> ledger Pods (SQL) on the memory-optimised group, with the control-plane band and node-group column headers supplying the context."
+        "evidence": "A heavy blue route runs payments Service to payments Pods to ledger Pods (SQL), matching the title, with the control-plane band and node-group columns supplying the roles and placement needed."
       },
       "kubernetes-cluster-key": {
-        "answer": "n/a",
-        "evidence": "No unlabelled line style, border or mark: every arrow is labelled in place ('selects', 'Redis', 'SQL'), and the heavier blue route through dark tiles in the payments namespace is stated by the title 'Payments reads a ledger that runs only on memory-optimised nodes'."
+        "answer": "yes",
+        "evidence": "There is no key; every arrow is labelled in place (selects, Redis, SQL), and the heavier blue route with dark tiles at its stops is the payments-to-ledger path that the title names."
       }
     }
   },
@@ -436,6 +436,62 @@
           "kubernetes-cluster-key": {
             "answer": "n/a",
             "evidence": "No unlabelled line style, border or mark: every arrow is labelled in place ('selects', 'Redis', 'SQL'), and the heavy blue route with dark tiles in the payments namespace is explained by the title and the blue 'payments namespace' label; no key is shown."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:cd5734cb78f37f4bbf95b6a2c2919474a598d4ab90ddaf038b4e14fd9243c91b",
+      "checklist": "sha256:55d7f318ab6948c6221bee213ac7cece27cb407e241fd12192c45334af51a5aa",
+      "images": {
+        "house": "sha256:3906166fe2a8826867b9d7153271edb89db0c039f43005167d98eaf921ec40b1"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "kubernetes-cluster-control-plane": {
+            "answer": "yes",
+            "evidence": "A separate light-grey full-width band reads 'Control plane: API server, Scheduler, Controllers, etcd store', naming each role, set apart above the namespace panels and the node-group column headers."
+          },
+          "kubernetes-cluster-namespace": {
+            "answer": "yes",
+            "evidence": "Two grey panels labelled 'shop namespace' and 'payments namespace' each group a named Service (checkout, payments) with named Pods; columns headed General-purpose and Memory-optimised node group give the placement meaning."
+          },
+          "kubernetes-cluster-placement": {
+            "answer": "yes",
+            "evidence": "checkout Pods and payments Pods sit in the column under 'General-purpose node group'; cart Pods and ledger Pods sit under 'Memory-optimised node group', so each replica group's pool is readable by column alignment."
+          },
+          "kubernetes-cluster-replica-scope": {
+            "answer": "yes",
+            "evidence": "Each workload shows 'Desired: N' (checkout 3, cart 3, payments 2, ledger 3) with its kind (Deployment/StatefulSet), so the counted thing is desired Pods."
+          },
+          "kubernetes-cluster-selects": {
+            "answer": "yes",
+            "evidence": "Service 'payments' shows 'selector app=payments' with a 'selects' arrow to payments Pods labelled 'app=payments' in the same payments namespace; checkout likewise selector app=checkout to Pods app=checkout."
+          },
+          "kubernetes-cluster-focus": {
+            "answer": "yes",
+            "evidence": "The title and the heavy blue path follow payments Service -> payments Pods -> ledger Pods (SQL) on the memory-optimised group, with the control-plane band and node-group column headers supplying the context."
+          },
+          "kubernetes-cluster-key": {
+            "answer": "n/a",
+            "evidence": "No unlabelled line style, border or mark: every arrow is labelled in place ('selects', 'Redis', 'SQL'), and the heavier blue route through dark tiles in the payments namespace is stated by the title 'Payments reads a ledger that runs only on memory-optimised nodes'."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:cd5734cb78f37f4bbf95b6a2c2919474a598d4ab90ddaf038b4e14fd9243c91b",
+      "checklist": "sha256:73cc262fe3744e89dc219e031267842a4ed3b44fcffcf8363244c0bb7e439b0c",
+      "images": {
+        "house": "sha256:3906166fe2a8826867b9d7153271edb89db0c039f43005167d98eaf921ec40b1"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "kubernetes-cluster-key": {
+            "answer": "yes",
+            "evidence": "No key needed: every arrow carries an in-place label ('selects', 'Redis', 'SQL'); the thin grey shop-namespace route has light tiles, while the heavier blue payments row (selects, SQL) ends at dark navy tiles for payments, payments Pods and ledger Pods, and the title about payments reading a ledger names that relationship."
           }
         }
       }
