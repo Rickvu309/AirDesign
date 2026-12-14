@@ -3,7 +3,7 @@ import held from "./held.json" with { type: "json" }
 import hands from "./hands.json" with { type: "json" }
 import { type Paint, type Stroke, mapped } from "./ink.js"
 import type { Placed, Side } from "./skeleton.js"
-import { type Flat, type View, apply, flat, nearness, plus, scaled } from "./view.js"
+import { type Flat, type Vec3, type View, apply, flat, nearness, plus, scaled } from "./view.js"
 
 export type HeldName = keyof typeof held.props
 export const heldNames = Object.keys(held.props) as readonly HeldName[]
@@ -15,11 +15,16 @@ const titleOf = (kind: string) => {
   return words.charAt(0).toUpperCase() + words.slice(1)
 }
 
-export function gripOf(side: Side, { wrist, hand, view }: Hold): { at: Flat; toward: Flat; near: number } {
+export function gripAt(side: Side, { wrist, hand, view }: Hold): Vec3 {
   const [x = 0, y = 0, z = 0] = hands.grip.at
   const mirror = side === "right" ? -1 : 1
+  return plus(wrist.at, apply(wrist.turn, scaled([x * mirror, y, z], hand * nearness(wrist.at, view))))
+}
+
+export function gripOf(side: Side, hold: Hold): { at: Flat; toward: Flat; near: number } {
+  const { wrist, view } = hold
   const near = nearness(wrist.at, view)
-  const at = plus(wrist.at, apply(wrist.turn, scaled([x * mirror, y, z], hand * near)))
+  const at = gripAt(side, hold)
   const [gx, gy] = flat(at, view)
   const [tx, ty] = flat(plus(at, apply(wrist.turn, [0, 0, 1])), view)
   return { at: [gx, gy], toward: [tx - gx, ty - gy], near }

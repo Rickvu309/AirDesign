@@ -5,16 +5,18 @@ dependencies:
     packages/taste/src/tree,
     packages/taste/src/families/effects,
     packages/taste/src/families/props,
+    packages/taste/src/families/shapes,
   ]
 enforce_folder_privacy: true
 visible_to: [packages/taste/src/families/face]
 public: [index.ts]
-max_public_names: 27
-max_lines: 2630
+max_public_names: 32
+max_lines: 3410
 layout: ["*.ts", "*.json", "testing/*.ts"]
 door:
   index.ts:
-    character.ts: [BuildName, CharacterSpec, Fields, Look, Shot, buildNames, characterCaps, drawCharacter, shots]
+    character.ts:
+      [BuildName, CharacterSpec, Fields, Look, Shot, buildNames, characterCap, characterCaps, drawCharacter, shots]
     ink.ts: [Stroke]
     view.ts: [View, project]
     layers.ts: [characterLayers]
@@ -24,5 +26,6 @@ door:
     held.ts: [heldNames]
     aliases.ts: [characterAliases]
     poses.ts: [poseNames, poseRefusal]
+    things.ts: [thingNames]
     outfits.ts: [outfitNames]
     skeleton.ts: [poseJoints]
