@@ -404,4 +404,10 @@ describe("a cast name", () => {
     expect(cast.alike({ build: "elderly" }, { build: "elderly", outfit: "home" })).toHaveLength(5)
     expect(cast.alike({ face: "sharp" }, { face: "soft" })).toEqual([])
   })
+
+  it("names a face on the look", () => {
+    expect(character.props.look.accepts({ face: "sharp" })).toBe(true)
+    expect(character.props.look.accepts({ face: "round" })).toBe(false)
+    expect(character.guidance).toContain("face is plain, soft, sharp, bold, long, young, lean, broad or fine")
+  })
 })
