@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest"
 import { BlockPropertyError } from "../../tree/index.js"
-import { type SoundSpec, contoursOf, letterSound, soundCaps } from "./index.js"
+import { type SoundSpec, contoursOf, letterSound, soundCaps, soundFaces } from "./index.js"
 
 const still: Omit<SoundSpec, "text" | "face"> = {
+  style: "loud",
   fill: "ink",
   direction: "across",
   arc: 0,
@@ -30,10 +31,37 @@ const centreOf = (contour: ReturnType<typeof contoursOf>[number]) => {
     points.reduce((sum, [, y]) => sum + y, 0) / points.length,
   ] as const
 }
-const look = { room: 0.7, line: 0.05, turn: 12, lift: 0.12, swell: 0.08 }
+const look = { room: 0.7, line: 0.05, turn: 12, lift: 0.12, swell: 0.08, outline: 0.07 }
 const letters = (sound: ReturnType<typeof letterSound>) => sound.paths.filter(({ fill }) => fill !== undefined)
 
 describe("letterSound", () => {
+  it("letters every Vietnamese capital in the hand-lettered marker face itself", () => {
+    const marked = "ÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬĐÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ"
+    for (const letter of marked) {
+      const [hand] = letters(letterSound({ ...still, text: letter, face: "Sedgwick Ave Display" }, look))
+      const [heavy] = letters(letterSound({ ...still, text: letter, face: "Dela Gothic One" }, look))
+      expect(hand!.d, letter).not.toBe(heavy!.d)
+      const base = letter === "Đ" ? "D" : letter.normalize("NFD")[0]!
+      const [plain] = letters(letterSound({ ...still, text: base, face: "Sedgwick Ave Display" }, look))
+      expect(hand!.d, letter).not.toBe(plain!.d)
+    }
+  })
+
+  it("bakes no zero-area contour that a rim would stroke into a speck", () => {
+    for (const face of soundFaces)
+      for (const letter of "CRUỤƯ") {
+        const [drawn] = letters(letterSound({ ...still, text: letter, face }, look))
+        for (const contour of contoursOf(drawn!.d)) {
+          const points = contour.flatMap(({ points }) => points)
+          const area = points.reduce((sum, [x, y], at) => {
+            const [nx, ny] = points[(at + 1) % points.length]!
+            return sum + x * ny - nx * y
+          }, 0)
+          expect(Math.abs(area), `${face} ${letter}`).toBeGreaterThan(1)
+        }
+      }
+  })
+
   it("draws a known glyph from the face's real outline", () => {
     const [i] = letters(letterSound({ ...still, text: "I", face: "Anton" }, look))
     expect(contoursOf(i!.d)).toHaveLength(1)

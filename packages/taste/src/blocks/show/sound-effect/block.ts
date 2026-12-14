@@ -1,4 +1,5 @@
 import {
+  BlockPropertyError,
   type LayoutFrame,
   type Property,
   type TemplateNode,
@@ -22,7 +23,9 @@ import {
   soundCaps,
   soundFaces,
   soundFills,
+  soundStyles,
 } from "../../../families/sound/index.js"
+import { scripts, trueInk } from "../../../families/manga/index.js"
 
 type Fill = Exclude<NonNullable<TemplateProps["fills"]>[number], string>
 
@@ -33,14 +36,51 @@ const between = (low: number, high: number, fallback: number, meaning: string): 
     typeof value === "number" && Number.isFinite(value) && value >= low && value <= high,
 })
 
+const facts = counts({ fine: 10_000, coarse: 1000, rough: 100, pathRoom: 4000, least: 1e-3, down: 90 })
+
+type Light = "ink" | keyof typeof scripts
+const scriptNames = Object.keys(scripts) as readonly (keyof typeof scripts)[]
+const lights: readonly Light[] = ["ink", ...scriptNames]
+
 const ink: Fill = { kind: "solid", color: { var: "text" } }
-const paints: Readonly<Record<SoundFill, Fill>> = {
+const themed: Readonly<Record<Exclude<SoundFill, "scene">, Fill>> = {
   ink,
   paper: { kind: "solid", color: { var: "background" } },
   tone: { kind: "solid", color: { var: "text" }, opacity: "{opacity.300}" },
   shade: { kind: "solid", color: { var: "text" }, opacity: "{opacity.650}" },
 }
-const facts = counts({ fine: 10_000, coarse: 1000, rough: 100, pathRoom: 4000, least: 1e-3 })
+
+type Paints = Readonly<Record<SoundFill, readonly Fill[]>>
+
+function paintsOf(light: Light): Paints {
+  if (light === "ink")
+    return { ink: [ink], paper: [themed.paper], tone: [themed.tone], shade: [themed.shade], scene: [ink] }
+  const black = (opacity?: `{${string}}`): Fill => ({
+    kind: "solid",
+    color: trueInk.black,
+    ...(opacity === undefined ? {} : { opacity }),
+  })
+  return {
+    ink: [black()],
+    paper: [{ kind: "solid", color: trueInk.white }],
+    tone: [black("{opacity.300}")],
+    shade: [black("{opacity.650}")],
+    scene: [
+      { kind: "solid", color: scripts[light].base },
+      {
+        kind: "gradient",
+        shape: "linear",
+        angle: facts.down,
+        stops: [
+          { at: 0, color: { var: "background" } },
+          { at: 1, color: { var: "text" } },
+        ],
+        opacity: "{opacity.400}",
+      },
+    ],
+  }
+}
+
 const rounding = [facts.fine, facts.coarse, facts.rough]
 const defaults = counts({ slant: 6, grow: 1.25, jitter: 0.25, rim: 0.12, edge: 0.03 })
 const lookOf = (kit: Kit) => ({
@@ -49,19 +89,22 @@ const lookOf = (kit: Kit) => ({
   turn: kit.number("{sizing.sound.turn}"),
   lift: kit.number("{sizing.sound.lift}"),
   swell: kit.number("{sizing.sound.swell}"),
+  outline: kit.number("{sizing.sound.outline}"),
 })
 
 const guidance = [
   "A sound effect is the noise of a panel drawn as big ink letters from real font outlines: impacts, whooshes, rumbles, drips and heartbeats. Write it in capitals; lowercase becomes capitals. Latin, Vietnamese with every mark, digits, hiragana, katakana and ! ? . , ~ - ' \" … ♥ ♪ draw.",
-  "face Dela Gothic One is heavy and draws kana; Bangers is a hand-lettered comic face; Anton is tall and narrow for fast, thin sounds. Kana always draw in Dela Gothic One.",
+  "face Dela Gothic One is heavy and draws kana; Bangers is a hand-lettered comic face; Anton is tall and narrow for fast, thin sounds; Sedgwick Ave Display is a marker hand for colour pages. Kana always draw in Dela Gothic One.",
   "Shape the sound: arc bends the line in degrees (positive bows up), slant leans letters in degrees (positive leans forward), grow sets the last letter's size as a multiple of the first (above 1 rushes at the reader, below 1 fades away), jitter shakes each letter's angle, height and size (0 still, 1 wild). direction down stacks the letters, as kana rumbles run.",
   "fill ink for loud sounds, paper for open letters with an ink line, tone or shade for quieter ones. rim is the paper border that lifts the letters off busy art, as a share of letter height; edge is the thin ink line around that border. Set rim 0 for letters drawn straight on paper.",
+  "style small letters a small sound, such as RUN RẨY or NHẾCH, in white with an ink outline; give it a small box. light names the scene's colour script on a colour page: fire, rain, gate, shadow, dusk or day. Under a light, ink prints true black, and fill scene paints the letters in the script's colour, shaded light to dark, over the white rim. Use ink on bright scenes and scene on dark ones.",
   "Size it with its box: the letters fill the box at their own shape. Put it at its source over the art, clear of faces and balloons, and turn it with the layer's rotation. A panel cuts whatever crosses its outline, slanted sides included, so keep the box inside it; for a loud sound that breaks the border, insert it on the slide above the panels.",
 ].join("\n\n")
 
 const round = (value: number) => Math.round(value * facts.fine) / facts.fine
 
 function layersOf(
+  paints: Paints,
   paths: readonly SoundPath[],
   place: (x: number, y: number) => readonly [number, number],
   k: number,
@@ -99,8 +142,8 @@ function layersOf(
       props: {
         geometry: { kind: "path", d },
         plot: { x: [x0, x0 + w] as const, y: [round(height - y0 - h), round(height - y0)] as const },
-        fills: path.fill === undefined ? [] : [paints[path.fill]],
-        strokes: path.stroke === undefined ? [] : [paints[path.stroke]],
+        fills: path.fill === undefined ? [] : paints[path.fill],
+        strokes: path.stroke === undefined ? [] : paints[path.stroke],
         stroke: { weight: round((path.width ?? 0) * k), align: "center", dash: "solid" },
       },
     })
@@ -119,6 +162,8 @@ export const soundEffect = defineBlock({
   }),
   props: {
     text: filled("BOOM!", "the sound, such as BOOM, RẦM! or ドドド, up to 24 letters"),
+    style: choice(soundStyles, "loud"),
+    light: choice(lights, "ink"),
     face: choice(soundFaces, "Dela Gothic One"),
     fill: choice(soundFills, "ink"),
     direction: choice(["across", "down"] as const, "across"),
@@ -139,6 +184,11 @@ export const soundEffect = defineBlock({
   growsToMinimum: true,
   fitHeight: true,
   build: (props, kit, _form, width, height): LayoutFrame => {
+    if (props.fill === "scene" && props.light === "ink")
+      throw new BlockPropertyError(
+        "fill",
+        `sound-effect: fill scene paints the letters in the light's colours; set light to ${scriptNames.join(", ")}`,
+      )
     const sound = letterSound(props, lookOf(kit))
     const { x0, y0, x1, y1 } = sound.bounds
     const w = width ?? kit.number("{layout.region.sound.w}")
@@ -155,7 +205,7 @@ export const soundEffect = defineBlock({
     return columnFrame(
       "Sound effect block",
       { box: originBox(w, h), sizing: { w: "fixed", h: "fixed" }, align: "top-center" },
-      [drawBlock(plotFrame("Sound effect", plot, layersOf(sound.paths, place, k, h)))],
+      [drawBlock(plotFrame("Sound effect", plot, layersOf(paintsOf(props.light), sound.paths, place, k, h)))],
     )
   },
 })

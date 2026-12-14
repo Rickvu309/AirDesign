@@ -23,6 +23,7 @@ import {
   stressOf,
   stressRuns,
 } from "../../../families/lettering/index.js"
+import { scripts, trueInk } from "../../../families/manga/index.js"
 
 const looks = {
   leading: "{sizing.balloon.leading}",
@@ -109,13 +110,30 @@ const point: Property<readonly number[]> = {
       (value.length === 2 && value.every((each) => typeof each === "number" && Number.isFinite(each)))),
 }
 
-const paint = { paper: { var: "background" }, ink: { var: "text" } } as const
+type Light = "ink" | keyof typeof scripts
+const scriptNames = Object.keys(scripts) as readonly (keyof typeof scripts)[]
+const lights: readonly Light[] = ["ink", ...scriptNames]
+type Colour = `{${string}}` | { readonly var: "background" | "text" }
+type Paints = Readonly<Record<"ink" | "paper" | "veil", Colour>>
+const veiled = "{opacity.650}" as const
+
+const paintsOf = (light: Light): Paints =>
+  light === "ink"
+    ? { paper: { var: "background" }, ink: { var: "text" }, veil: { var: "background" } }
+    : { paper: trueInk.white, ink: trueInk.black, veil: scripts[light].rim }
+
+const fillOf = (paints: Paints, fill: "ink" | "paper" | "veil") => ({
+  kind: "solid" as const,
+  color: paints[fill],
+  ...(fill === "veil" ? { opacity: veiled } : {}),
+})
 
 const advice = "Or shorten the line."
 
 const guidance = [
   "One balloon per line of dialogue. Give the box and the text: the outline fills the box, and the words are set as large as fit, down to a smaller size, centred in balanced lines with room for Vietnamese marks. A box too small even then grows to the least size that fits, and the answer names it.",
-  "Style speech is a soft oval, thought a cloud with shrinking bubbles, shout a spiky burst in capitals, whisper a dashed oval, radio a jagged outline for a phone or speaker, narration a square caption box with no tail.",
+  "Style speech is a soft oval, thought a cloud with shrinking bubbles, shout a spiky burst in capitals, whisper a dashed oval, radio a jagged outline for a phone or speaker, narration a square caption box with no tail, dark a black oval with white words for a menacing or inhuman voice, caption a narration box in italic capitals on a see-through fill.",
+  "light names the scene's colour script on a colour page: fire, rain, gate, shadow, dusk or day. Under a light, words are set in capitals, ink prints true black, paper true white, and a caption takes the script's light colour.",
   "tail is the speaker's mouth as [x, y] from the box's top left. The tail runs to just short of the mouth and stays inside the box, so stretch the box toward the speaker until it reaches the mouth; a mouth outside the box ends the tail at the box edge. Leave tail [] for no tail. For a voice off panel, let the box touch the panel edge and point past it.",
   "then adds a second beat for the same speaker: a second balloon joined by a neck, below the first.",
   'Wrap a word in ** to stress it in bold italic, as in "Lại **trễ** nữa!". Letter a panel\'s balloons in the order they are read: top before bottom, then in the direction the panels run. Findings name a balloon that covers a face or another balloon, or reads out of order, with the place to move it.',
@@ -124,7 +142,14 @@ const guidance = [
 
 type Lettering = { readonly letter: Letter; readonly stress: ReturnType<typeof stressOf> }
 
-const layer = (stroke: Stroke, height: number, lettering: Lettering | undefined, style: string, house: number) => {
+const layer = (
+  paints: Paints,
+  stroke: Stroke,
+  height: number,
+  lettering: Lettering | undefined,
+  style: string,
+  house: number,
+) => {
   const { x, y, w, h } = stroke.bounds
   const letter = lettering?.letter
   const chars = letter?.lines.join("\n") ?? ""
@@ -134,8 +159,8 @@ const layer = (stroke: Stroke, height: number, lettering: Lettering | undefined,
     props: {
       geometry: { kind: "path", d: stroke.d },
       plot: { x: [x, x + w] as const, y: [height - y - h, height - y] as const },
-      fills: stroke.fill === undefined ? [] : [{ kind: "solid", color: paint[stroke.fill] }],
-      strokes: stroke.stroke === undefined ? [] : [{ kind: "solid", color: paint[stroke.stroke] }],
+      fills: stroke.fill === undefined ? [] : [fillOf(paints, stroke.fill)],
+      strokes: stroke.stroke === undefined ? [] : [{ kind: "solid", color: paints[stroke.stroke] }],
       stroke: { weight: stroke.width ?? 0, align: "center", dash: stroke.dash === true ? "dash" : "solid" },
       ...(letter === undefined
         ? {}
@@ -146,9 +171,9 @@ const layer = (stroke: Stroke, height: number, lettering: Lettering | undefined,
                 end,
                 font: letteringFace,
                 bold: true,
-                ...(stressed ? { italic: true } : {}),
+                ...(stressed || style === "caption" ? { italic: true } : {}),
                 size: letter.size === house ? letterAlias(style) : letter.size,
-                color: paint.ink,
+                color: style === "dark" ? paints.paper : paints.ink,
                 ...(letter.upper ? { case: "upper" as const } : {}),
               })),
               paras: letter.lines.map(() => ({ align: "center" as const, lineHeight: letter.leading / letter.size })),
@@ -175,7 +200,7 @@ export const balloon = defineBlock({
   purpose: "Letter one line of manga or comic dialogue in a balloon that points at its speaker.",
   guidance,
   advice,
-  minimum: ({ text: words, then, style }, _form, kit) => ({
+  minimum: ({ text: words, then, style, light }, _form, kit) => ({
     w: leastAt(
       {
         text: stressOf(words).plain,
@@ -184,6 +209,7 @@ export const balloon = defineBlock({
         least: leastOf(kit),
         style,
         tail: undefined,
+        caps: light !== "ink",
       },
       lookOf(kit),
       0,
@@ -194,12 +220,13 @@ export const balloon = defineBlock({
     then: text("", "a second beat for the same speaker in a joined balloon, or empty"),
     style: choice(balloonStyles, "speech"),
     tail: point,
+    light: choice(lights, "ink"),
   },
   variants: [],
   fitWidth: true,
   growsToMinimum: true,
   fitHeight: true,
-  build: ({ text: words, then, style, tail }, kit, _form, width, height) => {
+  build: ({ text: words, then, style, tail, light }, kit, _form, width, height) => {
     const size = letterOf(style, kit)
     if (words.trim() === "")
       throw new BlockPropertyError("text", "balloon: the text is empty. Give the words the balloon says.")
@@ -221,6 +248,7 @@ export const balloon = defineBlock({
       least: leastOf(kit),
       style,
       tail: mouthOf(tail),
+      caps: light !== "ink",
     }
     const natural = width === undefined ? stretched(naturalSize(ask, look), kit) : naturalSize(ask, look)
     const { places } = letteringFacts
@@ -252,6 +280,7 @@ export const balloon = defineBlock({
       lettered.strokes.map((stroke) => {
         const at = lettered.letters.findIndex(({ on }) => on === stroke.name)
         return layer(
+          paintsOf(light),
           stroke,
           room.h,
           at < 0 ? undefined : { letter: lettered.letters[at]!, stress: stress[at]! },

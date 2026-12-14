@@ -9,5 +9,6 @@ export {
   soundCaps,
   soundFaces,
   soundFills,
+  soundStyles,
 } from "./lettering.js"
 export { contoursOf } from "./outline.js"
