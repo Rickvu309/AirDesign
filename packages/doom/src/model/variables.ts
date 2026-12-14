@@ -145,6 +145,7 @@ const fieldScopes: FieldScopes = {
   radius: "radius",
   opacity: "opacity",
   fills: { opacity: "opacity", color: "fill", stops: { at: "gradientStop" } },
+  effects: { color: "effect" },
   strokes: { opacity: "opacity", color: "stroke", stops: { at: "gradientStop" } },
   stroke: { weight: "strokeWidth", sides: "strokeWidth", dash: "dash" },
   geometry: { gap: "gap" },

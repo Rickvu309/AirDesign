@@ -42,6 +42,8 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
     ...each("color.ramp.diverging", [1, 2, 3, 4, 5, "lower"]),
     "color.ramp.empty",
     ...each("color.zonePoster", ["badge", "badgeText"]),
+    ...each("color.window.notice", ["top", "bottom", "edge", "glow", "words", "header", "accent", "mark", "markInk"]),
+    ...each("color.window.title", ["top", "bottom", "edge", "glow", "words", "header", "accent", "mark", "markInk"]),
     "color.zoneService.badge",
   ],
   fontFamily: each("font", ["heading", "body", "mono"]),

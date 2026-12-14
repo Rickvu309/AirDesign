@@ -1,0 +1,37 @@
+{
+  "block": "status-window",
+  "definition": "sha256:a452144f09280aece3d9f695fa0319c88d1db25f8af5f191026018594c7dc54e",
+  "checklist": "sha256:1c9158023c91975162b250b7c98acccb3227d99cc3c7ca6614e9d4178125719a",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-14",
+  "images": {
+    "house": "sha256:6bef5d574e0ea8f73702531f4f6d49d1e3e40baa31c5b0809d312ce7667496ff"
+  },
+  "answers": {
+    "house": {
+      "status-window-contrast": {
+        "answer": "yes",
+        "evidence": "White header 'CẢNH BÁO' and white body text, with orange highlights 'Cổng hạng A' and '12:04', all sit on a dark navy panel and read clearly."
+      },
+      "status-window-short": {
+        "answer": "yes",
+        "evidence": "Window holds a one-line header plus two body lines ('Phát hiện Cổng hạng A ở phía bắc.' and 'Thời gian còn lại: 12:04.'), three lines total."
+      },
+      "status-window-header": {
+        "answer": "yes",
+        "evidence": "'CẢNH BÁO' with a light blue exclamation icon sits in a lighter blue band, larger than the body text, and a thin divider line with a diamond separates it from the body below."
+      },
+      "status-window-edge": {
+        "answer": "yes",
+        "evidence": "A thin bright cyan-blue outline with a soft glow and small corner notches surrounds the dark navy panel, so it would stand out from art behind it."
+      },
+      "status-window-inside": {
+        "answer": "yes",
+        "evidence": "All three lines, including the marks on Ả, Á, ổ, ạ, ệ, í, ắ, ờ and ạ, sit well inside the panel with clear margin to the left, right, top and bottom borders."
+      }
+    }
+  }
+}

@@ -222,7 +222,45 @@
     "sizing.terminalOutput.minimum.h": 469,
     "sizing.terminalOutput.minimum.w": 1080,
     "sizing.video.minimum.h": 1000,
-    "sizing.video.minimum.w": 1440
+    "sizing.video.minimum.w": 1440,
+    "part.window.header": "{size.28}",
+    "part.window.body": "{size.24}",
+    "sizing.window.minimum.w": 240,
+    "sizing.window.notch": 10,
+    "sizing.window.inset": 6,
+    "sizing.window.edge": 1.75,
+    "sizing.window.inner": 1,
+    "sizing.window.innerOpacity": 0.5,
+    "sizing.window.faceOpacity": 0.9,
+    "sizing.window.gem": 3.6,
+    "sizing.window.padX": 20,
+    "sizing.window.titlePadX": 18,
+    "sizing.window.padTop": 15,
+    "sizing.window.padBottom": 16,
+    "sizing.window.headerGap": 10,
+    "sizing.window.rule": 1,
+    "sizing.window.ruleReach": 0.32,
+    "sizing.window.ruleOpacity": 0.7,
+    "sizing.window.control": 8,
+    "sizing.window.controlGap": 7,
+    "sizing.window.controlTop": 10,
+    "sizing.window.controlRight": 13,
+    "sizing.window.controlWidth": 1.5,
+    "sizing.window.markRadius": 0.46,
+    "sizing.window.markGap": 0.35,
+    "sizing.window.markBar": 0.11,
+    "sizing.window.markRise": 0.28,
+    "sizing.window.markDrop": 0.06,
+    "sizing.window.markDot": 0.075,
+    "sizing.window.markDotAt": 0.25,
+    "sizing.window.leading": 1.24,
+    "sizing.window.headerLeading": 1.2,
+    "sizing.window.noticeGlow": 14,
+    "sizing.window.noticeGlowOpacity": 0.7,
+    "sizing.window.titleGlow": 16,
+    "sizing.window.titleGlowOpacity": 0.9,
+    "sizing.window.titleSpread": 1,
+    "sizing.window.sheenOpacity": 0.7
   },
   "wide": {
     "layout.region.annotatedPicture.w": 1568,
@@ -243,7 +281,8 @@
     "layout.region.tiles.h": 416,
     "layout.region.tiles.w": 1344,
     "layout.region.video.h": 810,
-    "layout.region.video.w": 1440
+    "layout.region.video.w": 1440,
+    "layout.region.window.w": 480
   },
   "standard": {
     "layout.region.cardPicture.h": 240,
@@ -261,6 +300,7 @@
     "layout.region.tiles.h": 336,
     "layout.region.tiles.w": 1176,
     "layout.region.video.h": 702,
-    "layout.region.video.w": 1248
+    "layout.region.video.w": 1248,
+    "layout.region.window.w": 360
   }
 }

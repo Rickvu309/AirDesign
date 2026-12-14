@@ -1084,6 +1084,11 @@
     "Bold single sentence for the key point of the pitch",
     "Feature a single claim in large type"
   ],
+  "status-window": [
+    "Game-like level up message floating over a manhwa action panel",
+    "Glowing notice that the hero gained a new skill in a webtoon page",
+    "Quest warning box with a countdown over dungeon art"
+  ],
   "storyboard": [
     "Numbered scenes of how a container gets from ship to gate",
     "Sketch the user story in six frames",

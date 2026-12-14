@@ -336,6 +336,7 @@ const withoutRepeatedItemText: ReadonlySet<string> = new Set([
   "share-box",
   "situation-complication-resolution",
   "sound-effect",
+  "status-window",
   "statement",
   "survival-curve",
   "terminal-output",
