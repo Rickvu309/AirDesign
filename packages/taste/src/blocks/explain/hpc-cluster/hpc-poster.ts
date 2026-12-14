@@ -71,7 +71,7 @@ function sheetOf(
     Math.ceil(
       kit.labelSize(`**${name}**`, width < kit.number("{sizing.zoneService.narrow}") ? "body2" : "body", width).h,
     ) +
-    lines(role.split("\n")).reduce((sum, each) => sum + Math.ceil(kit.labelSize(each, roleStyle, width).h), 0) +
+    lines([role]).reduce((sum, each) => sum + Math.ceil(kit.labelSize(each, roleStyle, width).h), 0) +
     lines([technology]).reduce((sum, each) => sum + Math.ceil(kit.labelSize(each, "caption", width).h), 0)
   const widthOf = (name: string, role: string, technology: string, room: number) =>
     Math.min(
