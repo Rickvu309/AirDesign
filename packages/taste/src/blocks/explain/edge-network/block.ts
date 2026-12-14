@@ -211,8 +211,9 @@ export const edgeNetwork = defineBlock({
     const legs = legsOf(links, sites)
     const compact = form === "compact"
     const width = kit.number(compact ? "{sizing.edgeNetwork.minimum.w}" : "{sizing.edgeNetwork.default.w}")
+    const keyed = kit.icons !== "none" && sites.some(({ badge }) => badge !== undefined)
     const room = {
-      w: width - kit.number("{sizing.edgeNetwork.key}") - kit.number("{space.200}"),
+      w: width - (keyed ? kit.number("{sizing.edgeNetwork.key}") : 0) - kit.number("{space.200}"),
       h: kit.number(compact ? "{sizing.edgeNetwork.compactMap.h}" : "{sizing.edgeNetwork.map.h}"),
     }
     const bounds = mapBounds(
@@ -275,7 +276,6 @@ export const edgeNetwork = defineBlock({
         children: [basemap, routes],
       },
       keyOf(
-        sites,
         new Map(sites.flatMap(({ badge }) => (badge === undefined ? [] : [[badge.glyph, badge.name]]))),
         {
           side: "{sizing.edgeNetwork.mark}",

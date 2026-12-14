@@ -1,6 +1,5 @@
 import { drawBlock, type Child } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
-import { rowBox, rowPlace } from "./service-row.js"
 
 type Service = {
   readonly key: string
@@ -11,135 +10,108 @@ type Service = {
   readonly lit: boolean
 }
 
-export type Anatomy = "spacious" | "compact"
+export type TileSize = "spacious" | "hub"
 
-const looks: Readonly<
-  Record<
-    Anatomy,
-    {
-      readonly name: "heading" | "heading-compact"
-      readonly role: "body2" | "caption"
-      readonly style: "body2" | "caption"
-    }
-  >
-> = {
-  spacious: { name: "heading", role: "body2", style: "body2" },
-  compact: { name: "heading-compact", role: "caption", style: "caption" },
-}
+const sides = { spacious: "{part.node.tile.spacious}", hub: "{part.node.tile.hub}" } as const
 
-const packed = (icon: string) => icon.includes("/") && !icon.startsWith("lucide/")
+const place = (w: number, h: number, x: number, y: number) => ({
+  box: {
+    x: Math.round(x),
+    y: Math.round(y),
+    w: Math.round(w),
+    h: Math.round(h),
+    rotation: 0,
+    flipH: false,
+    flipV: false,
+  },
+  sizing: { w: "fixed", h: "fixed" } as const,
+  absolute: true,
+})
 
-function lines(kit: Kit, { name, role, technology }: Service, anatomy: Anatomy, width: number) {
-  const look = looks[anatomy]
+function lines(kit: Kit, { key, name, role, technology }: Service, width: number) {
   return [
-    {
-      part: "Name",
-      words: name.trim(),
-      size: look.name,
-      style: look.name === "heading" ? ("heading" as const) : ("body" as const),
-      muted: false,
-    },
-    {
-      part: "Role",
-      words: role.trim(),
-      size: look.role,
-      style: look.style as "body2" | "caption" | "heading" | "body",
-      muted: false,
-    },
-    { part: "Technology", words: technology.trim(), size: "caption", style: "caption" as const, muted: true },
+    { layer: `${key} name`, words: name.trim(), size: "heading", style: "heading" as const, muted: false },
+    { layer: `${key} role`, words: role.trim(), size: "body2", style: "body2" as const, muted: false },
+    { layer: `${key} technology`, words: technology.trim(), size: "caption", style: "caption" as const, muted: true },
   ]
     .filter(({ words }) => words !== "")
     .map((line) => ({
       ...line,
-      h: Math.ceil(
-        kit.labelSize(line.size === "heading-compact" ? `**${line.words}**` : line.words, line.style, width).h,
-      ),
+      h: Math.ceil(kit.labelSize(line.size === "heading" ? `**${line.words}**` : line.words, line.style, width).h),
     }))
 }
 
-export function stackHeight(kit: Kit, service: Service, anatomy: Anatomy, width: number, tile: number) {
-  const gap = kit.number("{space.100}")
-  return tile + kit.number("{space.200}") + lines(kit, service, anatomy, width).reduce((sum, { h }) => sum + h + gap, 0)
+export function tileOf(kit: Kit, service: Service, size: TileSize, width: number, least = 0) {
+  const bare = kit.number("{part.node.tile.bare}") > 0
+  const written = lines(kit, service, width)
+  const words = 2 * Math.ceil(written.reduce((sum, { h }) => sum + h, 0) / 2)
+  const wide = Math.min(
+    width,
+    Math.ceil(
+      Math.max(
+        ...written.map(
+          ({ words: said, size, style }) => kit.labelSize(size === "heading" ? `**${said}**` : said, style).w,
+        ),
+      ),
+    ) + kit.number("{space.100}"),
+  )
+  const side = kit.number(sides[size])
+  const gap = kit.number("{part.node.tile.gap}")
+  return bare
+    ? { bare, side: Math.max(words, side, least), wide, below: 0 }
+    : { bare, side, wide: side, below: gap + words }
 }
 
-export function serviceStack(
+export function serviceTile(
   kit: Kit,
   service: Service,
-  anatomy: Anatomy,
+  size: TileSize,
   {
     center,
-    top,
+    axis,
     width,
-    tile,
-    inset,
-  }: {
-    readonly center: number
-    readonly top: number
-    readonly width: number
-    readonly tile: number
-    readonly inset: number
-  },
+    least,
+  }: { readonly center: number; readonly axis: number; readonly width: number; readonly least: number },
 ): readonly Child[] {
-  const ink = service.lit && !packed(service.icon)
-  const glyph = service.icon.trim() === "" ? "lucide/box" : service.icon.trim()
-  const gap = kit.number("{space.100}")
-  let y = top + tile + kit.number("{space.200}")
-  const words = lines(kit, service, anatomy, width).map(({ part, words, size, muted, h }) => {
-    const at = y
-    y += h + gap
-    return kit.part(
+  const { bare, side, wide } = tileOf(kit, service, size, width, least)
+  const gap = kit.number("{part.node.tile.gap}")
+  const written = lines(kit, service, width)
+  const label = (line: (typeof written)[number], y: number) =>
+    kit.part(
       "label",
       {
-        name: part === "Name" ? `${service.key} words` : `${service.key} ${part.toLowerCase()}`,
-        text: words,
-        size,
+        name: line.layer,
+        text: line.words,
+        size: line.size,
         align: "center",
-        ...(muted ? { emphasis: "muted" } : {}),
+        ...(line.muted ? { emphasis: "muted" } : {}),
       },
-      rowPlace(Math.round(width), h, Math.round(center - width / 2), Math.round(at)),
+      place(bare ? wide : width, line.h, bare ? 0 : center - width / 2, y),
     )
-  })
+  const stacked = (top: number) =>
+    written.map((line, at) => label(line, top + written.slice(0, at).reduce((sum, { h }) => sum + h, 0)))
+  if (bare)
+    return [
+      drawBlock({
+        type: "frame",
+        name: service.key,
+        props: { ...place(wide, side, center - wide / 2, axis - side / 2), layout: { mode: "none" } },
+        children: stacked((side - written.reduce((sum, { h }) => sum + h, 0)) / 2),
+      }),
+    ]
   return [
-    drawBlock({
-      type: "frame",
-      name: service.key,
-      props: {
-        box: rowBox(tile, tile, Math.round(center - tile / 2), Math.round(top)),
-        sizing: { w: "fixed", h: "fixed" },
-        absolute: true,
-        radius: "{radius.card}",
-        fills: [{ kind: "solid", color: { var: ink ? "text" : "background" } }],
-        ...(ink
-          ? {}
-          : {
-              strokes: [
-                {
-                  kind: "solid",
-                  color: { var: service.lit ? "accent1" : "text2" },
-                  ...(service.lit ? {} : { opacity: "{opacity.400}" }),
-                },
-              ],
-              stroke: { weight: service.lit ? "{stroke.regular}" : "{stroke.thin}", align: "inside", dash: "solid" },
-            }),
-        layout: { mode: "row", gap: 0, padding: { t: inset, r: inset, b: inset, l: inset }, align: "center-center" },
+    kit.part(
+      "node",
+      {
+        name: service.key,
+        text: " ",
+        treatment: "service",
+        icon: service.icon.trim() === "" ? "box" : service.icon.trim(),
+        emphasis: service.lit ? "emphasised" : "default",
+        tile: size,
       },
-      children: [
-        {
-          type: "shape",
-          name: `${service.key} symbol`,
-          props: {
-            geometry: { kind: "icon", name: glyph.includes("/") ? glyph : `lucide/${glyph}` },
-            sizing: { w: "fill", h: "fill" },
-            ...(packed(glyph)
-              ? {}
-              : {
-                  strokes: [{ kind: "solid", color: { var: ink ? "background" : "text" } }],
-                  stroke: { weight: "{stroke.icon}", align: "center", dash: "solid" },
-                }),
-          },
-        },
-      ],
-    }),
-    ...words,
+      place(side, side, center - side / 2, axis - side / 2),
+    ),
+    ...stacked(axis + side / 2 + gap),
   ]
 }

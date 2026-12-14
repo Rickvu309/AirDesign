@@ -1,68 +1,76 @@
 {
   "block": "multi-region-failover",
-  "definition": "sha256:f7ba93eac5b137fabdb777043dc79f58eeb0e76fe13904f4494d5c65b37a6680",
-  "checklist": "sha256:24e117d4e1d5c825bf1da6f31a0ff20422f58d46c8846de38b00ab7ba3575b7d",
+  "definition": "sha256:0f5a763b385353c970651bfb101ad78ce44fe6156fe9e81caf7f911c2dad5a30",
+  "checklist": "sha256:e034b336549bdd60ea9fa48b0c37f1045a08abecd11cadc72573f179d9031ccd",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:d47ef9f337153853c756c77cde0d49524bbc8f58588f26b6a709277bb817accc"
+    "house": "sha256:3f7a754eedac9c489810a3f4816d0a0819d69bea74461f4b56bfd18a709b4337"
   },
   "answers": {
     "house": {
       "multi-region-failover-regional-roles": {
         "answer": "yes",
-        "evidence": "The upper box header reads 'East US 2 primary offline after 3 failed probes' and the lower box header reads 'West US 2 passive standby now serving', naming primary and standby."
+        "evidence": "Upper band is tagged 'East US 2 primary', lower band 'West US 2 passive standby now serving'."
       },
       "multi-region-failover-replication": {
         "answer": "yes",
-        "evidence": "A solid gray vertical arrow runs from Azure SQL East down to Azure SQL West, labelled 'Copies writes with a delay / Before failover', separate from the HTTPS traffic lines."
+        "evidence": "A grey downward arrow runs Azure SQL East to Azure SQL West labelled 'Copies writes with a delay / Before failover', separate from the Front Door lines."
       },
       "multi-region-failover-trigger": {
         "answer": "yes",
-        "evidence": "An x-circle header names East US 2 and the condition: 'primary offline after 3 failed probes'."
+        "evidence": "East band header reads 'East US 2 primary offline after 3 failed probes' with a crossed-circle icon."
       },
       "multi-region-failover-traffic-paths": {
         "answer": "yes",
-        "evidence": "A gray dashed 'Shop traffic HTTPS' line goes from Front Door up to Shop East; a solid blue 'Routes to West HTTPS' arrow goes to Shop West under the 'now serving' header."
+        "evidence": "Dashed grey 'Shop traffic HTTPS' runs Front Door to Shop East; solid blue 'Routes to West HTTPS' runs Front Door to Shop West under the 'now serving' band."
       },
       "multi-region-failover-objectives": {
         "answer": "yes",
-        "evidence": "Subtitle reads 'Recovery time objective (RTO) 5 min, recovery point objective (RPO) 5 s'."
+        "evidence": "Subtitle: 'Recovery time objective (RTO) 5 min, recovery point objective (RPO) 5 s'."
       },
       "multi-region-failover-scope": {
         "answer": "yes",
-        "evidence": "Only five tiles at one level: Front Door load balancer, Shop East/West Kubernetes, Azure SQL East/West database, so the East-to-West switch dominates."
+        "evidence": "Only Front Door, Shop East/West (Kubernetes) and Azure SQL East/West appear, each one tile at the same detail."
       },
       "multi-region-failover-key": {
         "answer": "yes",
-        "evidence": "Dashed gray lines sit inside the box marked offline, blue lines carry 'Routes to West' and the 'now serving' status, and the gray replication line has its own caption; no legend is needed."
+        "evidence": "Dashed grey East lines sit in the band marked offline, blue lines in the band marked now serving, and every line carries its own label; no key."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Names like 'Shop West / Kubernetes' and 'Azure SQL East / Database' sit right of their icon tiles, and line captions sit on the line they describe."
+        "evidence": "Line labels like 'SQL' and 'Routes to West' sit inline on their lines; node names sit beside their icons."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Title's 'Shop traffic', 'West US 2' and 'East US 2' recur unchanged in the line caption and region headers."
+        "evidence": "Heading 'East US 2'/'West US 2' and 'Shop' reuse the band labels and Shop East/Shop West node names."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: this is a flow diagram of square icon tiles with names to their right, linked by arrows."
+        "evidence": "No horizontal bars: two shaded region bands holding app and database tiles."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "RTO and RPO are spelled out in the subtitle before use; SQL, HTTPS and US are standard terms, with no coined short forms."
+        "evidence": "RTO and RPO are expanded in the subtitle; SQL and HTTPS are standard."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy names on light gray, blue status text on light gray, and the dimmed East labels are a mid-dark gray that still reads clearly on the pale panel."
+        "evidence": "Dimmed East text #56636F on band grey #F2F4F6 measures 5.6:1; blue 'West US 2 passive standby now serving' 5.2:1."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Front Door, Shop East, Azure SQL East, Shop West, Azure SQL West are all named."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Greyed 'Shop East'/'Azure SQL East' names reach 5.6:1 on the band; West names are navy."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold near-black title 'Shop traffic moves to West US 2 when East US 2 fails' and black subtitle sit on plain white."
+        "evidence": "Navy bold title and black RTO/RPO subtitle on white."
       }
     }
   },
@@ -431,6 +439,70 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "Bold dark navy title and black subtitle on white background are strongly contrasting."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:f7ba93eac5b137fabdb777043dc79f58eeb0e76fe13904f4494d5c65b37a6680",
+      "checklist": "sha256:24e117d4e1d5c825bf1da6f31a0ff20422f58d46c8846de38b00ab7ba3575b7d",
+      "images": {
+        "house": "sha256:d47ef9f337153853c756c77cde0d49524bbc8f58588f26b6a709277bb817accc"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "multi-region-failover-regional-roles": {
+            "answer": "yes",
+            "evidence": "The upper box header reads 'East US 2 primary offline after 3 failed probes' and the lower box header reads 'West US 2 passive standby now serving', naming primary and standby."
+          },
+          "multi-region-failover-replication": {
+            "answer": "yes",
+            "evidence": "A solid gray vertical arrow runs from Azure SQL East down to Azure SQL West, labelled 'Copies writes with a delay / Before failover', separate from the HTTPS traffic lines."
+          },
+          "multi-region-failover-trigger": {
+            "answer": "yes",
+            "evidence": "An x-circle header names East US 2 and the condition: 'primary offline after 3 failed probes'."
+          },
+          "multi-region-failover-traffic-paths": {
+            "answer": "yes",
+            "evidence": "A gray dashed 'Shop traffic HTTPS' line goes from Front Door up to Shop East; a solid blue 'Routes to West HTTPS' arrow goes to Shop West under the 'now serving' header."
+          },
+          "multi-region-failover-objectives": {
+            "answer": "yes",
+            "evidence": "Subtitle reads 'Recovery time objective (RTO) 5 min, recovery point objective (RPO) 5 s'."
+          },
+          "multi-region-failover-scope": {
+            "answer": "yes",
+            "evidence": "Only five tiles at one level: Front Door load balancer, Shop East/West Kubernetes, Azure SQL East/West database, so the East-to-West switch dominates."
+          },
+          "multi-region-failover-key": {
+            "answer": "yes",
+            "evidence": "Dashed gray lines sit inside the box marked offline, blue lines carry 'Routes to West' and the 'now serving' status, and the gray replication line has its own caption; no legend is needed."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Names like 'Shop West / Kubernetes' and 'Azure SQL East / Database' sit right of their icon tiles, and line captions sit on the line they describe."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title's 'Shop traffic', 'West US 2' and 'East US 2' recur unchanged in the line caption and region headers."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: this is a flow diagram of square icon tiles with names to their right, linked by arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "RTO and RPO are spelled out in the subtitle before use; SQL, HTTPS and US are standard terms, with no coined short forms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy names on light gray, blue status text on light gray, and the dimmed East labels are a mid-dark gray that still reads clearly on the pale panel."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold near-black title 'Shop traffic moves to West US 2 when East US 2 fails' and black subtitle sit on plain white."
           }
         }
       }

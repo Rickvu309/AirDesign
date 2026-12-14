@@ -1301,16 +1301,16 @@
     "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
   ],
   "data change: multi-region-failover, saved 2026-12-07-ce84cfeece, standard, at links.1.says": [
-    "other words changed: lost [\"Global routing\",\"LOAD BALANCER Front Door\",\"Web tier\",\"KUBERNETES Shop East\",\"KUBERNETES Shop West\",\"Data tier\",\"DA..., gained [\"East US 2 primary offline after 3 failed probes\",\"Shop East\",\"Kubernetes\",\"Azure SQL East\",\"Database\",\"Shop West\",\"..."
+    "other words changed: lost [\"Global routing\",\"LOAD BALANCER Front Door\",\"Web tier\",\"KUBERNETES Shop East\",\"KUBERNETES Shop West\",\"Data tier\",\"DA..., gained [\"East US 2 primary offline\",\"Shop East\",\"Kubernetes\",\"Azure SQL East\",\"Database\",\"Shop West\",\"Kubernetes\",\"Azure SQL..."
   ],
   "data change: multi-region-failover, saved 2026-12-07-ce84cfeece, standard, at links.4.over": [
-    "other words changed: lost [\"Global routing\",\"LOAD BALANCER Front Door\",\"Web tier\",\"KUBERNETES Shop East\",\"KUBERNETES Shop West\",\"Data tier\",\"DA..., gained [\"East US 2 primary offline after 3 failed probes\",\"Shop East\",\"Kubernetes\",\"Azure SQL East\",\"Database\",\"Shop West\",\"..."
+    "other words changed: lost [\"Global routing\",\"LOAD BALANCER Front Door\",\"Web tier\",\"KUBERNETES Shop East\",\"KUBERNETES Shop West\",\"Data tier\",\"DA..., gained [\"East US 2 primary offline\",\"Shop East\",\"Kubernetes\",\"Azure SQL East\",\"Database\",\"Shop West\",\"Kubernetes\",\"Azure SQL..."
   ],
   "data change: multi-region-failover, saved 2026-12-07-ce84cfeece, standard, at links.4.says": [
-    "other words changed: lost [\"Global routing\",\"LOAD BALANCER Front Door\",\"Web tier\",\"KUBERNETES Shop East\",\"KUBERNETES Shop West\",\"Data tier\",\"DA..., gained [\"East US 2 primary offline after 3 failed probes\",\"Shop East\",\"Kubernetes\",\"Azure SQL East\",\"Database\",\"Shop West\",\"..."
+    "other words changed: lost [\"Global routing\",\"LOAD BALANCER Front Door\",\"Web tier\",\"KUBERNETES Shop East\",\"KUBERNETES Shop West\",\"Data tier\",\"DA..., gained [\"East US 2 primary offline\",\"Shop East\",\"Kubernetes\",\"Azure SQL East\",\"Database\",\"Shop West\",\"Kubernetes\",\"Azure SQL..."
   ],
   "data change: multi-region-failover, saved 2026-12-07-ce84cfeece, standard, at title": [
-    "other words changed: lost [\"Global routing\",\"LOAD BALANCER Front Door\",\"Web tier\",\"KUBERNETES Shop East\",\"KUBERNETES Shop West\",\"Data tier\",\"DA..., gained [\"East US 2 primary offline after 3 failed probes\",\"Shop East\",\"Kubernetes\",\"Azure SQL East\",\"Database\",\"Shop West\",\"..."
+    "other words changed: lost [\"Global routing\",\"LOAD BALANCER Front Door\",\"Web tier\",\"KUBERNETES Shop East\",\"KUBERNETES Shop West\",\"Data tier\",\"DA..., gained [\"East US 2 primary offline\",\"Shop East\",\"Kubernetes\",\"Azure SQL East\",\"Database\",\"Shop West\",\"Kubernetes\",\"Azure SQL..."
   ],
   "data change: multi-region-failover, saved 2026-12-07-ce84cfeece, standard, at trigger": [
     "other words changed: lost [\"Global routing\",\"LOAD BALANCER Front Door\",\"Web tier\",\"KUBERNETES Shop East\",\"KUBERNETES Shop West\",\"Data tier\",\"DA..., gained [\"Shop East\",\"Kubernetes\",\"Azure SQL East\",\"Database\",\"Shop West\",\"Kubernetes\",\"Azure SQL West\",\"Database\",\"Front Doo..."
@@ -3008,85 +3008,85 @@
     "other words changed: lost [\"—\",\"—\"], gained [\"\",\"\"]"
   ],
   "data change: cache-pattern, saved 2026-12-07-ce84cfeece, wide, at title": [
-    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"Serves product pages\",\"Web app, App Service\",\"Keeps product data\",\"Cache, Azure Redis\",\"Holds product data\",\"Postgr..."
+    "other words changed: lost [\"WEB APP APP SERVICE Catalogue Serves product pages\",\"CACHE Redis Keeps product data\",\"STORE POSTGRESQL Product stor..., gained [\"Catalogue\",\"Serves product pages\",\"Web app, App Service\",\"Redis\",\"Keeps product data\",\"Cache, Azure Redis\",\"Product..."
   ],
   "data change: cache-pattern, saved 2026-12-07-ce84cfeece, wide, at elements.0.does": [
-    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Web app, App Service\",\"Keeps product data\",\"Cache, Azure Redis\",\"Holds product d..."
+    "other words changed: lost [\"CACHE Redis Keeps product data\",\"STORE POSTGRESQL Product store Holds product data\",\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Catalogue\",\"Web app, App Service\",\"Redis\",\"Keeps product data\",\"Cache, Azure Red..."
   ],
   "data change: cache-pattern, saved 2026-12-07-ce84cfeece, wide, at elements.1.does": [
-    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Serves product pages\",\"Web app, App Service\",\"Cache, Azure Redis\",\"Holds product..."
+    "other words changed: lost [\"WEB APP APP SERVICE Catalogue Serves product pages\",\"STORE POSTGRESQL Product store Holds product data\",\"Cache hit\"..., gained [\"A catalogue hit skips PostgreSQL\",\"Catalogue\",\"Serves product pages\",\"Web app, App Service\",\"Redis\",\"Cache, Azure R..."
   ],
   "data change: cache-pattern, saved 2026-12-07-ce84cfeece, wide, at elements.2.technology": [
-    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Serves product pages\",\"Web app, App Service\",\"Keeps product data\",\"Cache, Azure ..."
+    "other words changed: lost [\"WEB APP APP SERVICE Catalogue Serves product pages\",\"CACHE Redis Keeps product data\",\"STORE POSTGRESQL Product stor..., gained [\"A catalogue hit skips PostgreSQL\",\"Catalogue\",\"Serves product pages\",\"Web app, App Service\",\"Redis\",\"Keeps product ..."
   ],
   "data change: cache-pattern, saved 2026-12-07-ce84cfeece, wide, at elements.2.does": [
-    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Serves product pages\",\"Web app, App Service\",\"Keeps product data\",\"Cache, Azure ..."
+    "other words changed: lost [\"WEB APP APP SERVICE Catalogue Serves product pages\",\"CACHE Redis Keeps product data\",\"Cache hit\",\"On a miss or upda..., gained [\"A catalogue hit skips PostgreSQL\",\"Catalogue\",\"Serves product pages\",\"Web app, App Service\",\"Redis\",\"Keeps product ..."
   ],
   "data change: cache-pattern, saved 2026-12-07-ce84cfeece, standard, at title": [
-    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"Serves product pages\",\"Web app, App Service\",\"Keeps product data\",\"Cache, Azure Redis\",\"Holds product data\",\"Postgr..."
+    "other words changed: lost [\"WEB APP APP SERVICE Catalogue Serves product pages\",\"CACHE Redis Keeps product data\",\"STORE POSTGRESQL Product stor..., gained [\"Catalogue\",\"Serves product pages\",\"Web app, App Service\",\"Redis\",\"Keeps product data\",\"Cache, Azure Redis\",\"Product..."
   ],
   "data change: cache-pattern, saved 2026-12-07-ce84cfeece, standard, at elements.0.does": [
-    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Web app, App Service\",\"Keeps product data\",\"Cache, Azure Redis\",\"Holds product d..."
+    "other words changed: lost [\"CACHE Redis Keeps product data\",\"STORE POSTGRESQL Product store Holds product data\",\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Catalogue\",\"Web app, App Service\",\"Redis\",\"Keeps product data\",\"Cache, Azure Red..."
   ],
   "data change: cache-pattern, saved 2026-12-07-ce84cfeece, wide, at routes.0.says": [
-    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Serves product pages\",\"Web app, App Service\",\"Keeps product data\",\"Cache, Azure ..."
+    "other words changed: lost [\"WEB APP APP SERVICE Catalogue Serves product pages\",\"CACHE Redis Keeps product data\",\"STORE POSTGRESQL Product stor..., gained [\"A catalogue hit skips PostgreSQL\",\"Catalogue\",\"Serves product pages\",\"Web app, App Service\",\"Redis\",\"Keeps product ..."
   ],
   "data change: cache-pattern, saved 2026-12-07-ce84cfeece, wide, at routes.1.says": [
-    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Serves product pages\",\"Web app, App Service\",\"Keeps product data\",\"Cache, Azure ..."
+    "other words changed: lost [\"WEB APP APP SERVICE Catalogue Serves product pages\",\"CACHE Redis Keeps product data\",\"STORE POSTGRESQL Product stor..., gained [\"A catalogue hit skips PostgreSQL\",\"Catalogue\",\"Serves product pages\",\"Web app, App Service\",\"Redis\",\"Keeps product ..."
   ],
   "data change: cache-pattern, saved 2026-12-07-ce84cfeece, standard, at elements.1.does": [
-    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Serves product pages\",\"Web app, App Service\",\"Cache, Azure Redis\",\"Holds product..."
+    "other words changed: lost [\"WEB APP APP SERVICE Catalogue Serves product pages\",\"STORE POSTGRESQL Product store Holds product data\",\"Cache hit\"..., gained [\"A catalogue hit skips PostgreSQL\",\"Catalogue\",\"Serves product pages\",\"Web app, App Service\",\"Redis\",\"Cache, Azure R..."
   ],
   "data change: cache-pattern, saved 2026-12-07-ce84cfeece, standard, at elements.2.technology": [
-    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Serves product pages\",\"Web app, App Service\",\"Keeps product data\",\"Cache, Azure ..."
+    "other words changed: lost [\"WEB APP APP SERVICE Catalogue Serves product pages\",\"CACHE Redis Keeps product data\",\"STORE POSTGRESQL Product stor..., gained [\"A catalogue hit skips PostgreSQL\",\"Catalogue\",\"Serves product pages\",\"Web app, App Service\",\"Redis\",\"Keeps product ..."
   ],
   "data change: cache-pattern, saved 2026-12-07-ce84cfeece, wide, at routes.2.says": [
-    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Serves product pages\",\"Web app, App Service\",\"Keeps product data\",\"Cache, Azure ..."
+    "other words changed: lost [\"WEB APP APP SERVICE Catalogue Serves product pages\",\"CACHE Redis Keeps product data\",\"STORE POSTGRESQL Product stor..., gained [\"A catalogue hit skips PostgreSQL\",\"Catalogue\",\"Serves product pages\",\"Web app, App Service\",\"Redis\",\"Keeps product ..."
   ],
   "data change: cache-pattern, saved 2026-12-07-ce84cfeece, standard, at elements.2.does": [
-    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Serves product pages\",\"Web app, App Service\",\"Keeps product data\",\"Cache, Azure ..."
+    "other words changed: lost [\"WEB APP APP SERVICE Catalogue Serves product pages\",\"CACHE Redis Keeps product data\",\"Cache hit\",\"On a miss or upda..., gained [\"A catalogue hit skips PostgreSQL\",\"Catalogue\",\"Serves product pages\",\"Web app, App Service\",\"Redis\",\"Keeps product ..."
   ],
   "data change: cache-pattern, saved 2026-12-07-ce84cfeece, wide, at routes.3.says": [
-    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Serves product pages\",\"Web app, App Service\",\"Keeps product data\",\"Cache, Azure ..."
+    "other words changed: lost [\"WEB APP APP SERVICE Catalogue Serves product pages\",\"CACHE Redis Keeps product data\",\"STORE POSTGRESQL Product stor..., gained [\"A catalogue hit skips PostgreSQL\",\"Catalogue\",\"Serves product pages\",\"Web app, App Service\",\"Redis\",\"Keeps product ..."
   ],
   "data change: cache-pattern, saved 2026-12-07-ce84cfeece, standard, at routes.0.says": [
-    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Serves product pages\",\"Web app, App Service\",\"Keeps product data\",\"Cache, Azure ..."
+    "other words changed: lost [\"WEB APP APP SERVICE Catalogue Serves product pages\",\"CACHE Redis Keeps product data\",\"STORE POSTGRESQL Product stor..., gained [\"A catalogue hit skips PostgreSQL\",\"Catalogue\",\"Serves product pages\",\"Web app, App Service\",\"Redis\",\"Keeps product ..."
   ],
   "data change: cache-pattern, saved 2026-12-07-ce84cfeece, wide, at routes.4.says": [
-    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Serves product pages\",\"Web app, App Service\",\"Keeps product data\",\"Cache, Azure ..."
+    "other words changed: lost [\"WEB APP APP SERVICE Catalogue Serves product pages\",\"CACHE Redis Keeps product data\",\"STORE POSTGRESQL Product stor..., gained [\"A catalogue hit skips PostgreSQL\",\"Catalogue\",\"Serves product pages\",\"Web app, App Service\",\"Redis\",\"Keeps product ..."
   ],
   "data change: cache-pattern, saved 2026-12-07-ce84cfeece, standard, at routes.1.says": [
-    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Serves product pages\",\"Web app, App Service\",\"Keeps product data\",\"Cache, Azure ..."
+    "other words changed: lost [\"WEB APP APP SERVICE Catalogue Serves product pages\",\"CACHE Redis Keeps product data\",\"STORE POSTGRESQL Product stor..., gained [\"A catalogue hit skips PostgreSQL\",\"Catalogue\",\"Serves product pages\",\"Web app, App Service\",\"Redis\",\"Keeps product ..."
   ],
   "data change: cache-pattern, saved 2026-12-07-ce84cfeece, standard, at routes.2.says": [
-    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Serves product pages\",\"Web app, App Service\",\"Keeps product data\",\"Cache, Azure ..."
+    "other words changed: lost [\"WEB APP APP SERVICE Catalogue Serves product pages\",\"CACHE Redis Keeps product data\",\"STORE POSTGRESQL Product stor..., gained [\"A catalogue hit skips PostgreSQL\",\"Catalogue\",\"Serves product pages\",\"Web app, App Service\",\"Redis\",\"Keeps product ..."
   ],
   "data change: cache-pattern, saved 2026-12-07-ce84cfeece, standard, at routes.3.says": [
-    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Serves product pages\",\"Web app, App Service\",\"Keeps product data\",\"Cache, Azure ..."
+    "other words changed: lost [\"WEB APP APP SERVICE Catalogue Serves product pages\",\"CACHE Redis Keeps product data\",\"STORE POSTGRESQL Product stor..., gained [\"A catalogue hit skips PostgreSQL\",\"Catalogue\",\"Serves product pages\",\"Web app, App Service\",\"Redis\",\"Keeps product ..."
   ],
   "data change: cache-pattern, saved 2026-12-07-ce84cfeece, standard, at routes.4.says": [
-    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Serves product pages\",\"Web app, App Service\",\"Keeps product data\",\"Cache, Azure ..."
+    "other words changed: lost [\"WEB APP APP SERVICE Catalogue Serves product pages\",\"CACHE Redis Keeps product data\",\"STORE POSTGRESQL Product stor..., gained [\"A catalogue hit skips PostgreSQL\",\"Catalogue\",\"Serves product pages\",\"Web app, App Service\",\"Redis\",\"Keeps product ..."
   ],
   "data change: request-path, saved 2026-12-07-ce84cfeece, wide, at title": [
-    "other words changed: lost [\"Edge · 20 ms\",\"Load balancer · 20 ms\",\"Checkout API · 80 ms\",\"Orders store · 150 ms\"], gained [\"Receives checkout\",\"CloudFront\",\"Routes checkout\",\"Ingress, Elastic Load Balancing\",\"Prices the cart\",\"Service, Far..."
+    "other words changed: lost [\"EDGE CLOUDFRONT Edge Receives checkout\",\"INGRESS Load balancer Routes checkout\",\"SERVICE AWS FARGATE Checkout API P..., gained [\"Edge\",\"Receives checkout\",\"CloudFront\",\"Load balancer\",\"Routes checkout\",\"Ingress, Elastic Load Balancing\",\"Checkou..."
   ],
   "data change: request-path, saved 2026-12-07-ce84cfeece, wide, at budget.name": [
-    "other words changed: lost [\"Edge · 20 ms\",\"Load balancer · 20 ms\",\"Checkout API · 80 ms\",\"Orders store · 150 ms\"], gained [\"Receives checkout\",\"CloudFront\",\"Routes checkout\",\"Ingress, Elastic Load Balancing\",\"Prices the cart\",\"Service, Far..."
+    "other words changed: lost [\"EDGE CLOUDFRONT Edge Receives checkout\",\"INGRESS Load balancer Routes checkout\",\"SERVICE AWS FARGATE Checkout API P..., gained [\"Edge\",\"Receives checkout\",\"CloudFront\",\"Load balancer\",\"Routes checkout\",\"Ingress, Elastic Load Balancing\",\"Checkou..."
   ],
   "data change: request-path, saved 2026-12-07-ce84cfeece, wide, at budget.allowance.name": [
-    "other words changed: lost [\"Edge · 20 ms\",\"Load balancer · 20 ms\",\"Checkout API · 80 ms\",\"Orders store · 150 ms\"], gained [\"Receives checkout\",\"CloudFront\",\"Routes checkout\",\"Ingress, Elastic Load Balancing\",\"Prices the cart\",\"Service, Far..."
+    "other words changed: lost [\"EDGE CLOUDFRONT Edge Receives checkout\",\"INGRESS Load balancer Routes checkout\",\"SERVICE AWS FARGATE Checkout API P..., gained [\"Edge\",\"Receives checkout\",\"CloudFront\",\"Load balancer\",\"Routes checkout\",\"Ingress, Elastic Load Balancing\",\"Checkou..."
   ],
   "data change: request-path, saved 2026-12-07-ce84cfeece, standard, at title": [
-    "other words changed: lost [\"Load balancer · 40 ms\",\"Checkout API · 80 ms\",\"Orders store · 150 ms\"], gained [\"Routes checkout\",\"Ingress, Elastic Load Balancing\",\"Prices the cart\",\"Service, Fargate\",\"Reads order data\",\"Databas..."
+    "other words changed: lost [\"INGRESS Load balancer Routes checkout\",\"SERVICE AWS FARGATE Checkout API Prices the cart\",\"DATABASE AURORA Orders s..., gained [\"Load balancer\",\"Routes checkout\",\"Ingress, Elastic Load Balancing\",\"Checkout API\",\"Prices the cart\",\"Service, Farga..."
   ],
   "data change: request-path, saved 2026-12-07-ce84cfeece, standard, at budget.name": [
-    "other words changed: lost [\"Load balancer · 40 ms\",\"Checkout API · 80 ms\",\"Orders store · 150 ms\"], gained [\"Routes checkout\",\"Ingress, Elastic Load Balancing\",\"Prices the cart\",\"Service, Fargate\",\"Reads order data\",\"Databas..."
+    "other words changed: lost [\"INGRESS Load balancer Routes checkout\",\"SERVICE AWS FARGATE Checkout API Prices the cart\",\"DATABASE AURORA Orders s..., gained [\"Load balancer\",\"Routes checkout\",\"Ingress, Elastic Load Balancing\",\"Checkout API\",\"Prices the cart\",\"Service, Farga..."
   ],
   "data change: shared-responsibility, saved 2026-12-07-ce84cfeece, wide, at title": [
     "other words changed: lost [\"Below the line: Microsoft only\"], gained [\"Customer in every model\"]"
   ],
   "data change: request-path, saved 2026-12-07-ce84cfeece, standard, at budget.allowance.name": [
-    "other words changed: lost [\"Load balancer · 40 ms\",\"Checkout API · 80 ms\",\"Orders store · 150 ms\"], gained [\"Routes checkout\",\"Ingress, Elastic Load Balancing\",\"Prices the cart\",\"Service, Fargate\",\"Reads order data\",\"Databas..."
+    "other words changed: lost [\"INGRESS Load balancer Routes checkout\",\"SERVICE AWS FARGATE Checkout API Prices the cart\",\"DATABASE AURORA Orders s..., gained [\"Load balancer\",\"Routes checkout\",\"Ingress, Elastic Load Balancing\",\"Checkout API\",\"Prices the cart\",\"Service, Farga..."
   ],
   "data change: shared-responsibility, saved 2026-12-07-ce84cfeece, wide, at subtitle": [
     "other words changed: lost [\"Below the line: Microsoft only\"], gained [\"Customer in every model\"]"
@@ -3125,10 +3125,10 @@
     "other words changed: lost [\"Below the line: Microsoft only\"], gained [\"Customer in every model\"]"
   ],
   "data change: context-map, saved 2026-12-07-ce84cfeece, standard, at title": [
-    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\"], gained [\"Upstream (U)\",\"Downstream (D)\"]"
+    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\",\"Open host service (OHS)\",\"Published language (PL)\",\"..., gained [\"Upstream (U), downstream (D), open host service (OHS), published language (PL), anticorruption layer (ACL), conform..."
   ],
   "data change: context-map, saved 2026-12-07-ce84cfeece, wide, at title": [
-    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\"], gained [\"Upstream (U)\",\"Downstream (D)\"]"
+    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\",\"Open host service (OHS)\",\"Published language (PL)\",\"..., gained [\"Upstream (U), downstream (D), open host service (OHS), published language (PL), anticorruption layer (ACL), conform..."
   ],
   "data change: shared-responsibility, saved 2026-12-07-ce84cfeece, standard, at layers.3.name": [
     "other words changed: lost [\"Below the line: Microsoft only\"], gained [\"Customer in every model\"]"
@@ -3137,7 +3137,7 @@
     "other words changed: lost [\"Below the line: Microsoft only\"], gained [\"Customer in every model\"]"
   ],
   "data change: context-map, saved 2026-12-07-ce84cfeece, standard, at subtitle": [
-    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\"], gained [\"Upstream (U)\",\"Downstream (D)\"]"
+    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\",\"Open host service (OHS)\",\"Published language (PL)\",\"..., gained [\"Upstream (U), downstream (D), open host service (OHS), published language (PL), anticorruption layer (ACL), conform..."
   ],
   "data change: shared-responsibility, saved 2026-12-07-ce84cfeece, standard, at layers.4.name": [
     "other words changed: lost [\"Below the line: Microsoft only\"], gained [\"Customer in every model\"]"
@@ -3146,19 +3146,19 @@
     "other words changed: lost [\"Below the line: Microsoft only\"], gained [\"Customer in every model\"]"
   ],
   "data change: context-map, saved 2026-12-07-ce84cfeece, wide, at subtitle": [
-    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\"], gained [\"Upstream (U)\",\"Downstream (D)\"]"
+    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\",\"Open host service (OHS)\",\"Published language (PL)\",\"..., gained [\"Upstream (U), downstream (D), open host service (OHS), published language (PL), anticorruption layer (ACL), conform..."
   ],
   "data change: context-map, saved 2026-12-07-ce84cfeece, standard, at contexts.0.does": [
-    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\"], gained [\"Upstream (U)\",\"Downstream (D)\"]"
+    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\",\"Open host service (OHS)\",\"Published language (PL)\",\"..., gained [\"Upstream (U), downstream (D), open host service (OHS), published language (PL), anticorruption layer (ACL), conform..."
   ],
   "data change: shared-responsibility, saved 2026-12-07-ce84cfeece, standard, at layers.5.name": [
     "other words changed: lost [\"Below the line: Microsoft only\"], gained [\"Customer in every model\"]"
   ],
   "data change: context-map, saved 2026-12-07-ce84cfeece, standard, at contexts.1.does": [
-    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\"], gained [\"Upstream (U)\",\"Downstream (D)\"]"
+    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\",\"Open host service (OHS)\",\"Published language (PL)\",\"..., gained [\"Upstream (U), downstream (D), open host service (OHS), published language (PL), anticorruption layer (ACL), conform..."
   ],
   "data change: context-map, saved 2026-12-07-ce84cfeece, wide, at contexts.0.does": [
-    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\"], gained [\"Upstream (U)\",\"Downstream (D)\"]"
+    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\",\"Open host service (OHS)\",\"Published language (PL)\",\"..., gained [\"Upstream (U), downstream (D), open host service (OHS), published language (PL), anticorruption layer (ACL), conform..."
   ],
   "data change: shared-responsibility, saved 2026-12-07-ce84cfeece, standard, at layers.6.name": [
     "other words changed: lost [\"Below the line: Microsoft only\"], gained [\"Customer in every model\"]"
@@ -3170,19 +3170,19 @@
     "other words changed: lost [\"1\",\"2\",\"2\",\"1\",\"3\",\"3\",\"1\",\"4\",\"4\",\"Route tables, by number\",\"1\",\"2\",\"3\",\"4\"], gained [\"Public route table\",\"Route table per zone\"]"
   ],
   "data change: context-map, saved 2026-12-07-ce84cfeece, standard, at contexts.2.does": [
-    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\"], gained [\"Upstream (U)\",\"Downstream (D)\"]"
+    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\",\"Open host service (OHS)\",\"Published language (PL)\",\"..., gained [\"Upstream (U), downstream (D), open host service (OHS), published language (PL), anticorruption layer (ACL), conform..."
   ],
   "data change: context-map, saved 2026-12-07-ce84cfeece, wide, at contexts.1.does": [
-    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\"], gained [\"Upstream (U)\",\"Downstream (D)\"]"
+    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\",\"Open host service (OHS)\",\"Published language (PL)\",\"..., gained [\"Upstream (U), downstream (D), open host service (OHS), published language (PL), anticorruption layer (ACL), conform..."
   ],
   "data change: subnet-plan, saved 2026-12-07-ce84cfeece, wide, at subtitle": [
     "other words changed: lost [\"1\",\"2\",\"2\",\"1\",\"3\",\"3\",\"1\",\"4\",\"4\",\"Route tables, by number\",\"1\",\"2\",\"3\",\"4\"], gained [\"Public route table\",\"Route table per zone\"]"
   ],
   "data change: context-map, saved 2026-12-07-ce84cfeece, standard, at contexts.3.does": [
-    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\"], gained [\"Upstream (U)\",\"Downstream (D)\"]"
+    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\",\"Open host service (OHS)\",\"Published language (PL)\",\"..., gained [\"Upstream (U), downstream (D), open host service (OHS), published language (PL), anticorruption layer (ACL), conform..."
   ],
   "data change: context-map, saved 2026-12-07-ce84cfeece, wide, at contexts.2.does": [
-    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\"], gained [\"Upstream (U)\",\"Downstream (D)\"]"
+    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\",\"Open host service (OHS)\",\"Published language (PL)\",\"..., gained [\"Upstream (U), downstream (D), open host service (OHS), published language (PL), anticorruption layer (ACL), conform..."
   ],
   "data change: subnet-plan, saved 2026-12-07-ce84cfeece, wide, at vpc": [
     "other words changed: lost [\"1\",\"2\",\"2\",\"1\",\"3\",\"3\",\"1\",\"4\",\"4\",\"Route tables, by number\",\"1\",\"2\",\"3\",\"4\"], gained [\"Public route table\",\"Route table per zone\"]"
@@ -3191,10 +3191,10 @@
     "other words changed: lost [\"1\",\"2\",\"2\",\"1\",\"3\",\"3\",\"1\",\"4\",\"4\",\"1\",\"2\",\"3\",\"4\"], gained [\"Public route table\",\"Route table per zone\"]"
   ],
   "data change: context-map, saved 2026-12-07-ce84cfeece, standard, at contexts.4.does": [
-    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\"], gained [\"Upstream (U)\",\"Downstream (D)\"]"
+    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\",\"Open host service (OHS)\",\"Published language (PL)\",\"..., gained [\"Upstream (U), downstream (D), open host service (OHS), published language (PL), anticorruption layer (ACL), conform..."
   ],
   "data change: context-map, saved 2026-12-07-ce84cfeece, wide, at contexts.3.does": [
-    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\"], gained [\"Upstream (U)\",\"Downstream (D)\"]"
+    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\",\"Open host service (OHS)\",\"Published language (PL)\",\"..., gained [\"Upstream (U), downstream (D), open host service (OHS), published language (PL), anticorruption layer (ACL), conform..."
   ],
   "data change: subnet-plan, saved 2026-12-07-ce84cfeece, wide, at subnets.0.name": [
     "other words changed: lost [\"1\",\"2\",\"2\",\"1\",\"3\",\"3\",\"1\",\"4\",\"4\",\"Route tables, by number\",\"1\",\"2\",\"3\",\"4\"], gained [\"Public route table\",\"Route table per zone\"]"
@@ -3203,10 +3203,10 @@
     "other words changed: lost [\"1\",\"2\",\"2\",\"1\",\"3\",\"3\",\"1\",\"4\",\"4\",\"1\",\"2\",\"3\",\"4\"], gained [\"Public route table\",\"Route table per zone\"]"
   ],
   "data change: context-map, saved 2026-12-07-ce84cfeece, standard, at contexts.5.does": [
-    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\"], gained [\"Upstream (U)\",\"Downstream (D)\"]"
+    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\",\"Open host service (OHS)\",\"Published language (PL)\",\"..., gained [\"Upstream (U), downstream (D), open host service (OHS), published language (PL), anticorruption layer (ACL), conform..."
   ],
   "data change: context-map, saved 2026-12-07-ce84cfeece, wide, at contexts.4.does": [
-    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\"], gained [\"Upstream (U)\",\"Downstream (D)\"]"
+    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\",\"Open host service (OHS)\",\"Published language (PL)\",\"..., gained [\"Upstream (U), downstream (D), open host service (OHS), published language (PL), anticorruption layer (ACL), conform..."
   ],
   "data change: subnet-plan, saved 2026-12-07-ce84cfeece, standard, at vpc": [
     "other words changed: lost [\"1\",\"2\",\"2\",\"1\",\"3\",\"3\",\"1\",\"4\",\"4\",\"1\",\"2\",\"3\",\"4\"], gained [\"Public route table\",\"Route table per zone\"]"
@@ -3221,7 +3221,7 @@
     "other words changed: lost [\"SOURCE AURORA Order log\",\"SOURCE AURORA Accounts\",\"GOVERNANCE IAM Access rules\",\"CATALOGUE GLUE Catalogue\",\"CONSUME..., gained [\"Order log Aurora\",\"Accounts Aurora\",\"Access rules IAM\",\"Catalogue Glue\",\"Marketing analytics Owner: Marketing team ..."
   ],
   "data change: context-map, saved 2026-12-07-ce84cfeece, wide, at contexts.5.does": [
-    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\"], gained [\"Upstream (U)\",\"Downstream (D)\"]"
+    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\",\"Open host service (OHS)\",\"Published language (PL)\",\"..., gained [\"Upstream (U), downstream (D), open host service (OHS), published language (PL), anticorruption layer (ACL), conform..."
   ],
   "data change: subnet-plan, saved 2026-12-07-ce84cfeece, standard, at subnets.0.name": [
     "other words changed: lost [\"1\",\"2\",\"2\",\"1\",\"3\",\"3\",\"1\",\"4\",\"4\",\"1\",\"2\",\"3\",\"4\"], gained [\"Public route table\",\"Route table per zone\"]"
@@ -3525,16 +3525,16 @@
     "switch made worse: Entity relationship/Entities/Entity: Order line/Entity: Order line content/Field: quantity box.flipH is false, before unset, the new style draws unset; box.flipV is false, before unset, the new style draws unset; box.h is 48, before unset, the new style draws unset; box.rotation is 0, before unset, the new style draws unset; box.w is 0, before unset, the new style draws unset; box.x is 0, before unset, the new style draws unset; box.y is 0, before unset, the new style draws unset; sizing.h is \"fixed\", before unset, the new style draws \"hug\""
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, standard, at domains.1.name": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, standard, at domains.0.capabilities.1.subcapabilities.0": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, standard, at domains.1.capabilities.0.subcapabilities.1": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at domains.2.capabilities.0.subcapabilities.0": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: reference-stack, saved 2026-12-07-ce84cfeece, wide, at bands.0.chips.0.name": [
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
@@ -3543,10 +3543,10 @@
     "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at domains.1.capabilities.1.subcapabilities.0": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: landing-zone, saved 2026-12-07-ce84cfeece, standard, at accounts.2.name": [
-    "other words changed: lost [\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained [\"Applies\",\"Applies\",\"Applies\",\"Applies\"]"
+    "other words changed: lost [\"1\",\"2\",\"1\",\"2\",\"1\",\"1\",\"3\",\"4\",\"1\",\"3\",\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained []"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, standard, at transitions.4.event": [
     "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
@@ -3561,10 +3561,10 @@
     "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
   ],
   "data change: landing-zone, saved 2026-12-07-ce84cfeece, wide, at subtitle": [
-    "other words changed: lost [\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained [\"Applies\",\"Applies\",\"Applies\",\"Applies\",\"Applies\"]"
+    "other words changed: lost [\"1\",\"2\",\"1\",\"2\",\"1\",\"1\",\"3\",\"4\",\"1\",\"3\",\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained []"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at domains.2.name": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: reference-stack, saved 2026-12-07-ce84cfeece, wide, at bands.3.chips.1.name": [
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
@@ -3576,28 +3576,28 @@
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
   ],
   "data change: landing-zone, saved 2026-12-07-ce84cfeece, wide, at title": [
-    "other words changed: lost [\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained [\"Applies\",\"Applies\",\"Applies\",\"Applies\",\"Applies\"]"
+    "other words changed: lost [\"1\",\"2\",\"1\",\"2\",\"1\",\"1\",\"3\",\"4\",\"1\",\"3\",\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained []"
   ],
   "data change: edge-network, saved 2026-12-07-ce84cfeece, standard, at title": [
-    "other words changed: lost [\"HTTPS\",\"HTTPS\",\"HTTPS\",\"HTTPS\",\"HTTPS\",\"Viewer\",\"Point of presence (CloudFront)\",\"Regional edge cache\",\"Viewer requ..., gained [\"Viewer requests\",\"Viewers\",\"Points of presence Amazon CloudFront\",\"Cache misses\",\"Regional cache\"]"
+    "other words changed: lost [\"HTTPS\",\"HTTPS\",\"HTTPS\",\"HTTPS\",\"HTTPS\",\"Viewer\",\"Point of presence (CloudFront)\",\"Regional edge cache\",\"Origin (Ama..., gained []"
   ],
   "data change: landing-zone, saved 2026-12-07-ce84cfeece, standard, at accounts.1.name": [
-    "other words changed: lost [\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained [\"Applies\",\"Applies\",\"Applies\",\"Applies\"]"
+    "other words changed: lost [\"1\",\"2\",\"1\",\"2\",\"1\",\"1\",\"3\",\"4\",\"1\",\"3\",\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained []"
   ],
   "data change: landing-zone, saved 2026-12-07-ce84cfeece, standard, at guardrails.1.name": [
-    "other words changed: lost [\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained [\"Applies\",\"Applies\",\"Applies\",\"Applies\"]"
+    "other words changed: lost [\"1\",\"2\",\"1\",\"2\",\"1\",\"1\",\"3\",\"4\",\"1\",\"3\",\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained []"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, standard, at domains.2.capabilities.1.name": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: reference-stack, saved 2026-12-07-ce84cfeece, wide, at bands.3.chips.0.name": [
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, standard, at domains.0.name": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, standard, at domains.3.capabilities.1.name": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: reference-stack, saved 2026-12-07-ce84cfeece, wide, at bands.3.name": [
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
@@ -3606,25 +3606,25 @@
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, standard, at subtitle": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, standard, at domains.1.capabilities.1.name": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, standard, at domains.2.capabilities.0.subcapabilities.0": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, standard, at domains.0.capabilities.1.subcapabilities.1": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: landing-zone, saved 2026-12-07-ce84cfeece, wide, at accounts.3.name": [
-    "other words changed: lost [\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained [\"Applies\",\"Applies\",\"Applies\",\"Applies\",\"Applies\"]"
+    "other words changed: lost [\"1\",\"2\",\"1\",\"2\",\"1\",\"1\",\"3\",\"4\",\"1\",\"3\",\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained []"
   ],
   "data change: reference-stack, saved 2026-12-07-ce84cfeece, standard, at rails.1.name": [
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
   ],
   "data change: edge-network, saved 2026-12-07-ce84cfeece, standard, at subtitle": [
-    "other words changed: lost [\"Viewer\",\"Point of presence (CloudFront)\",\"Regional edge cache\",\"Viewer request\",\"Cache-miss fetch\"], gained [\"Viewer requests\",\"Viewers\",\"Points of presence Amazon CloudFront\",\"Cache misses\",\"Regional cache\"]"
+    "other words changed: lost [\"Viewer\",\"Point of presence (CloudFront)\",\"Regional edge cache\",\"Origin (Amazon S3)\",\"Viewer request\",\"Cache-miss fe..., gained []"
   ],
   "data change: data-partitioning, saved 2026-12-07-ce84cfeece, standard, at scope": [
     "other words changed: lost [\"Partition key customerId · Strategy Hash\",\"000\",\"079\",\"Key-to-shard assignment\",\"Shard and its replicas\",\"Hot spot\"], gained [\"Hash on customerId\",\"34% of writes\"]"
@@ -3633,22 +3633,22 @@
     "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
   ],
   "data change: landing-zone, saved 2026-12-07-ce84cfeece, wide, at accounts.3.controls.0": [
-    "other words changed: lost [\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained [\"Applies\",\"Applies\",\"Applies\",\"Applies\",\"Applies\"]"
+    "other words changed: lost [\"1\",\"2\",\"1\",\"2\",\"1\",\"1\",\"3\",\"4\",\"1\",\"3\",\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained []"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, standard, at domains.2.capabilities.0.subcapabilities.1": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: landing-zone, saved 2026-12-07-ce84cfeece, wide, at accounts.2.name": [
-    "other words changed: lost [\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained [\"Applies\",\"Applies\",\"Applies\",\"Applies\",\"Applies\"]"
+    "other words changed: lost [\"1\",\"2\",\"1\",\"2\",\"1\",\"1\",\"3\",\"4\",\"1\",\"3\",\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained []"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, wide, at transitions.1.event": [
     "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at domains.3.capabilities.0.name": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: edge-network, saved 2026-12-07-ce84cfeece, wide, at subtitle": [
-    "other words changed: lost [\"Viewer\",\"Point of presence (CloudFront)\",\"Regional edge cache\",\"Viewer request\",\"Cache-miss fetch\"], gained [\"Viewer requests\",\"Viewers\",\"Points of presence Amazon CloudFront\",\"Cache misses\",\"Regional cache\"]"
+    "other words changed: lost [\"Viewer\",\"Point of presence (CloudFront)\",\"Regional edge cache\",\"Origin (Amazon S3)\",\"Viewer request\",\"Cache-miss fe..., gained []"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, standard, at transitions.4.guard": [
     "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
@@ -3672,61 +3672,61 @@
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, standard, at domains.1.capabilities.1.subcapabilities.1": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, standard, at domains.2.capabilities.1.subcapabilities.1": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: reference-stack, saved 2026-12-07-ce84cfeece, standard, at bands.1.chips.1.name": [
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
   ],
   "data change: landing-zone, saved 2026-12-07-ce84cfeece, wide, at guardrails.2.name": [
-    "other words changed: lost [\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained [\"Applies\",\"Applies\",\"Applies\",\"Applies\",\"Applies\"]"
+    "other words changed: lost [\"1\",\"2\",\"1\",\"2\",\"1\",\"1\",\"3\",\"4\",\"1\",\"3\",\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained []"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at domains.0.capabilities.1.subcapabilities.1": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, standard, at title": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: landing-zone, saved 2026-12-07-ce84cfeece, standard, at guardrails.0.name": [
-    "other words changed: lost [\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained [\"Applies\",\"Applies\",\"Applies\",\"Applies\"]"
+    "other words changed: lost [\"1\",\"2\",\"1\",\"2\",\"1\",\"1\",\"3\",\"4\",\"1\",\"3\",\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained []"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at domains.1.capabilities.1.name": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: reference-stack, saved 2026-12-07-ce84cfeece, wide, at bands.2.chips.0.name": [
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at domains.3.capabilities.1.subcapabilities.0": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at domains.2.capabilities.1.subcapabilities.0": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: landing-zone, saved 2026-12-07-ce84cfeece, standard, at accounts.4.name": [
-    "other words changed: lost [\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained [\"Applies\",\"Applies\",\"Applies\",\"Applies\"]"
+    "other words changed: lost [\"1\",\"2\",\"1\",\"2\",\"1\",\"1\",\"3\",\"4\",\"1\",\"3\",\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained []"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, standard, at domains.3.name": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: landing-zone, saved 2026-12-07-ce84cfeece, standard, at guardrails.2.name": [
-    "other words changed: lost [\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained [\"Applies\",\"Applies\",\"Applies\",\"Applies\"]"
+    "other words changed: lost [\"1\",\"2\",\"1\",\"2\",\"1\",\"1\",\"3\",\"4\",\"1\",\"3\",\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained []"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at domains.2.capabilities.0.name": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at domains.0.capabilities.1.subcapabilities.0": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, standard, at transitions.5.event": [
     "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at domains.0.capabilities.0.subcapabilities.0": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, standard, at domains.0.capabilities.0.subcapabilities.0": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: reference-stack, saved 2026-12-07-ce84cfeece, standard, at bands.1.chips.0.name": [
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
@@ -3734,17 +3734,14 @@
   "data change: state-machine, saved 2026-12-07-ce84cfeece, wide, at transitions.4.event": [
     "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
   ],
-  "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at status.dimension": [
-    "other words changed: lost [], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
-  ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at domains.0.capabilities.1.name": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: landing-zone, saved 2026-12-07-ce84cfeece, wide, at accounts.4.name": [
-    "other words changed: lost [\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained [\"Applies\",\"Applies\",\"Applies\",\"Applies\",\"Applies\"]"
+    "other words changed: lost [\"1\",\"2\",\"1\",\"2\",\"1\",\"1\",\"3\",\"4\",\"1\",\"3\",\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained []"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, standard, at domains.1.capabilities.0.subcapabilities.0": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: reference-stack, saved 2026-12-07-ce84cfeece, wide, at bands.1.chips.0.name": [
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
@@ -3762,19 +3759,19 @@
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, standard, at domains.0.capabilities.0.name": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at domains.3.capabilities.1.name": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, wide, at states.1.name": [
     "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, standard, at domains.3.capabilities.0.name": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, standard, at domains.3.capabilities.1.subcapabilities.1": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, standard, at states.1.name": [
     "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
@@ -3783,7 +3780,7 @@
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
   ],
   "data change: landing-zone, saved 2026-12-07-ce84cfeece, standard, at subtitle": [
-    "other words changed: lost [\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained [\"Applies\",\"Applies\",\"Applies\",\"Applies\"]"
+    "other words changed: lost [\"1\",\"2\",\"1\",\"2\",\"1\",\"1\",\"3\",\"4\",\"1\",\"3\",\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained []"
   ],
   "data change: reference-stack, saved 2026-12-07-ce84cfeece, wide, at bands.2.name": [
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
@@ -3792,7 +3789,7 @@
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at domains.1.name": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: reference-stack, saved 2026-12-07-ce84cfeece, standard, at bands.2.chips.0.name": [
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
@@ -3804,7 +3801,7 @@
     "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
   ],
   "data change: landing-zone, saved 2026-12-07-ce84cfeece, standard, at accounts.3.name": [
-    "other words changed: lost [\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained [\"Applies\",\"Applies\",\"Applies\",\"Applies\"]"
+    "other words changed: lost [\"1\",\"2\",\"1\",\"2\",\"1\",\"1\",\"3\",\"4\",\"1\",\"3\",\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained []"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, standard, at object": [
     "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
@@ -3813,13 +3810,13 @@
     "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, standard, at domains.2.name": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: landing-zone, saved 2026-12-07-ce84cfeece, standard, at accounts.3.controls.0": [
-    "other words changed: lost [\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained [\"Applies\",\"Applies\",\"Applies\",\"Applies\"]"
+    "other words changed: lost [\"1\",\"2\",\"1\",\"2\",\"1\",\"1\",\"3\",\"4\",\"1\",\"3\",\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained []"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, standard, at domains.2.capabilities.0.name": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, wide, at transitions.2.guard": [
     "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
@@ -3837,22 +3834,22 @@
     "other words changed: lost [\"Partition key customerId · Strategy Hash\",\"000\",\"Key-to-shard assignment\",\"Shard and its replicas\",\"Hot spot\"], gained [\"Hash on customerId\",\"34% of writes\"]"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, standard, at domains.1.capabilities.1.subcapabilities.0": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at title": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, wide, at transitions.1.guard": [
     "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at domains.1.capabilities.0.name": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at domains.0.capabilities.0.name": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, standard, at domains.2.capabilities.1.subcapabilities.0": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, standard, at states.0.name": [
     "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
@@ -3867,16 +3864,16 @@
     "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
   ],
   "data change: landing-zone, saved 2026-12-07-ce84cfeece, wide, at guardrails.0.name": [
-    "other words changed: lost [\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained [\"Applies\",\"Applies\",\"Applies\",\"Applies\",\"Applies\"]"
+    "other words changed: lost [\"1\",\"2\",\"1\",\"2\",\"1\",\"1\",\"3\",\"4\",\"1\",\"3\",\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained []"
   ],
   "data change: reference-stack, saved 2026-12-07-ce84cfeece, standard, at bands.2.chips.1.name": [
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
   ],
   "data change: landing-zone, saved 2026-12-07-ce84cfeece, standard, at title": [
-    "other words changed: lost [\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained [\"Applies\",\"Applies\",\"Applies\",\"Applies\"]"
+    "other words changed: lost [\"1\",\"2\",\"1\",\"2\",\"1\",\"1\",\"3\",\"4\",\"1\",\"3\",\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained []"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at domains.3.capabilities.0.subcapabilities.1": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, standard, at transitions.1.effect": [
     "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
@@ -3888,10 +3885,10 @@
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
   ],
   "data change: landing-zone, saved 2026-12-07-ce84cfeece, wide, at guardrails.1.name": [
-    "other words changed: lost [\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained [\"Applies\",\"Applies\",\"Applies\",\"Applies\",\"Applies\"]"
+    "other words changed: lost [\"1\",\"2\",\"1\",\"2\",\"1\",\"1\",\"3\",\"4\",\"1\",\"3\",\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained []"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at domains.2.capabilities.1.name": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, standard, at heading": [
     "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
@@ -3900,22 +3897,22 @@
     "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at domains.1.capabilities.0.subcapabilities.1": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at domains.0.name": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at domains.0.capabilities.0.subcapabilities.1": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: landing-zone, saved 2026-12-07-ce84cfeece, standard, at accounts.0.name": [
-    "other words changed: lost [\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained [\"Applies\",\"Applies\",\"Applies\",\"Applies\"]"
+    "other words changed: lost [\"1\",\"2\",\"1\",\"2\",\"1\",\"1\",\"3\",\"4\",\"1\",\"3\",\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained []"
   ],
   "data change: landing-zone, saved 2026-12-07-ce84cfeece, wide, at accounts.1.name": [
-    "other words changed: lost [\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained [\"Applies\",\"Applies\",\"Applies\",\"Applies\",\"Applies\"]"
+    "other words changed: lost [\"1\",\"2\",\"1\",\"2\",\"1\",\"1\",\"3\",\"4\",\"1\",\"3\",\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained []"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, standard, at domains.3.capabilities.0.subcapabilities.1": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, standard, at states.2.name": [
     "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
@@ -3927,7 +3924,7 @@
     "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at domains.3.capabilities.1.subcapabilities.1": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, wide, at states.4.name": [
     "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
@@ -3939,40 +3936,37 @@
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at subtitle": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at domains.1.capabilities.1.subcapabilities.1": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at domains.2.capabilities.1.subcapabilities.1": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, standard, at domains.3.capabilities.1.subcapabilities.0": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: reference-stack, saved 2026-12-07-ce84cfeece, wide, at bands.2.chips.1.name": [
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at domains.3.capabilities.0.subcapabilities.0": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
-  ],
-  "data change: capability-map, saved 2026-12-07-ce84cfeece, standard, at status.dimension": [
-    "other words changed: lost [], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: reference-stack, saved 2026-12-07-ce84cfeece, standard, at bands.4.name": [
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, standard, at domains.3.capabilities.0.subcapabilities.0": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at domains.3.name": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: edge-network, saved 2026-12-07-ce84cfeece, wide, at title": [
-    "other words changed: lost [\"HTTPS\",\"HTTPS\",\"HTTPS\",\"HTTPS\",\"HTTPS\",\"Viewer\",\"Point of presence (CloudFront)\",\"Regional edge cache\",\"Viewer requ..., gained [\"Viewer requests\",\"Viewers\",\"Points of presence Amazon CloudFront\",\"Cache misses\",\"Regional cache\"]"
+    "other words changed: lost [\"HTTPS\",\"HTTPS\",\"HTTPS\",\"HTTPS\",\"HTTPS\",\"Viewer\",\"Point of presence (CloudFront)\",\"Regional edge cache\",\"Origin (Ama..., gained []"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, standard, at domains.1.capabilities.0.name": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: data-partitioning, saved 2026-12-07-ce84cfeece, wide, at ranges.3.label": [
     "other words changed: lost [\"Partition key customerId · Strategy Hash\",\"079\",\"Key-to-shard assignment\",\"Shard and its replicas\",\"Hot spot\"], gained [\"Hash on customerId\",\"34% of writes\"]"
@@ -3984,7 +3978,7 @@
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at domains.1.capabilities.0.subcapabilities.0": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: reference-stack, saved 2026-12-07-ce84cfeece, standard, at title": [
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
@@ -3996,13 +3990,13 @@
     "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, wide, at domains.2.capabilities.0.subcapabilities.1": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, standard, at states.3.name": [
     "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, standard, at domains.0.capabilities.0.subcapabilities.1": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: data-partitioning, saved 2026-12-07-ce84cfeece, standard, at title": [
     "other words changed: lost [\"Partition key customerId · Strategy Hash\",\"000\",\"079\",\"Key-to-shard assignment\",\"Shard and its replicas\",\"Hot spot\"], gained [\"Hash on customerId\",\"34% of writes\"]"
@@ -4011,10 +4005,10 @@
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
   ],
   "data change: landing-zone, saved 2026-12-07-ce84cfeece, wide, at accounts.0.name": [
-    "other words changed: lost [\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained [\"Applies\",\"Applies\",\"Applies\",\"Applies\",\"Applies\"]"
+    "other words changed: lost [\"1\",\"2\",\"1\",\"2\",\"1\",\"1\",\"3\",\"4\",\"1\",\"3\",\"Parent above child\",\"1\",\"Assigned here\",\"1\",\"Inherited from above\"], gained []"
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, standard, at domains.0.capabilities.1.name": [
-    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+    "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\"]"
   ],
   "data change: microservices-map, saved 2026-12-07-ce84cfeece, wide, at product": [
     "old words kept: Microservices map/Heading shows Basketful microservices map · Orders hear of payments only through the bus, expected \"New words\"",

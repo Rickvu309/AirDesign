@@ -10,7 +10,7 @@ const madridInk = new Map([
 export const edgeNetwork = {
   "edge-network-element-name-ink": (layers: readonly Layer[], slide: { readonly w: number; readonly h: number }) => {
     const name = layers.find(({ name }) => name === "Place: Madrid")
-    if (name === undefined || !isText(name) || name.chars !== "Madrid") return []
+    if (name === undefined || !isText(name) || name.chars.split("\n")[0] !== "Madrid") return []
     const ink = madridInk.get(name.fontFamily ?? "")
     return ink === undefined ? [] : [name.fontSize * ink * Math.min(1920 / slide.w, 1080 / slide.h)]
   },

@@ -1,80 +1,64 @@
 {
   "block": "context-map",
-  "definition": "sha256:5898fd96ae9e4e3c509c531e15c500153f9d3172372fc5e110ee9532274399e1",
-  "checklist": "sha256:9c1d5915cbcfcfe392a12faaff8798a0517ea15ba316dbfbdebf5ae33a6a6d50",
+  "definition": "sha256:f4ec1f57b49a1e9fc683ac1467cf2c08b14190610a00e8d06498bef99b77c646",
+  "checklist": "sha256:598d6270faf527e731a6d1434b3a26345d2325f87347026cf972d42864b14d38",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:af1319a17cb6d85ab5c21097dc25a13d927f5486922dd50741d96afa5467216d"
+    "house": "sha256:eb51bbef764a9b045747c221dfdcce1cb4b5e7d4ada3cfc8e26d2127368fae0b"
   },
   "answers": {
     "house": {
       "context-map-context-boundaries": {
         "answer": "yes",
-        "evidence": "Six equal sized outlined boxes each carry a bold name and one line description: Pricing, Policy, Claims, Customer, Billing, Payments."
+        "evidence": "Six equally sized outlined boxes, each with a bold name and one-line description: Pricing, Policy, Claims, Customer, Billing, Payments."
       },
       "context-map-typed-pattern": {
         "answer": "yes",
-        "evidence": "Each link has a pattern label: Partnership, Shared Kernel, Customer-Supplier, and Upstream-Downstream on three links, with endpoint tags like ACL, OHS, PL and CF."
+        "evidence": "Every link has a pattern label: Partnership, Upstream-Downstream (three times), Shared Kernel, Customer-Supplier, with endpoint tags such as ACL, OHS, PL and CF."
       },
       "context-map-directional-roles": {
         "answer": "yes",
-        "evidence": "Asymmetric links show U and D tags at the ends, for example U at Policy and D ACL at Claims, and D CF at Claims versus U OHS, PL at Payments."
+        "evidence": "Asymmetric links carry U and D tags at their ends, for example Policy 'U' and Claims 'D ACL', Claims 'D CF' and Payments 'U OHS, PL', Customer 'U' and Billing 'D'."
       },
       "context-map-symmetric": {
         "answer": "yes",
-        "evidence": "The Partnership line between Pricing and Policy and the Shared Kernel line between Policy and Billing have only a centre label and no U or D tags."
+        "evidence": "The Partnership (Pricing-Policy) and Shared Kernel (Policy-Billing) lines are plain lines with no U or D tags at either end."
       },
       "context-map-pattern-side": {
         "answer": "yes",
-        "evidence": "The ACL tags sit on the downstream end: D ACL at Claims on the Policy link and D ACL at Billing on the Payments link."
+        "evidence": "'D ACL' sits at the Claims end of the Policy link and 'D ACL' at the Billing end of the Payments link, so each ACL is on the downstream side."
       },
       "context-map-pattern-key": {
         "answer": "yes",
-        "evidence": "The small three column key at the bottom spells out U, D, OHS, PL, ACL and CF, which cannot be told from labels in place; the blue Policy to Claims link is the one the heading names."
+        "evidence": "The one blue line (Policy-Claims) is the one the heading about an anticorruption layer claims; the footer only expands abbreviations (U, D, OHS, PL, ACL, CF) and repeats no in-place labels."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Link labels sit centred on their lines and endpoint tags sit right at the box edges they belong to."
+        "evidence": "Link names sit on their own lines between boxes and endpoint tags sit right next to the box they apply to."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The heading says anticorruption layer and the key says Anticorruption layer (ACL); the home insurer subtitle matches context names."
+        "evidence": "Relationship names and tags match the heading and the footer glossary, for example 'anticorruption layer' in the title and ACL in the glossary."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: six rectangular context boxes joined by thin lines."
+        "evidence": "No horizontal bars; the exhibit is a grid of six bounded-context boxes joined by lines."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Every short form (U, D, OHS, PL, ACL, CF) is defined in the key beneath the map, so none is unexplained."
+        "evidence": "U, D, OHS, PL, ACL and CF are all spelled out in the grey footer line 'Upstream (U), downstream (D), open host service (OHS)...'."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy link labels and tags on white are strong, and the blue D ACL tag on white has enough contrast."
+        "evidence": "Dark text on white for link labels; bold blue 'U' and 'D ACL' on white; grey footer glossary at about 5:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold near black title and the mid grey subtitle both read clearly on the white background."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack with a separate key: the map has boxes and lines, and the key is a plain list of abbreviations."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The abbreviation key is three plain text columns under the map with no surrounding frame or fill."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Key entries match marks by the same literal text, such as ACL and U, which also appear on the lines, so no colour is needed."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Key text is dark navy on white, well above 4.5 to 1."
+        "evidence": "Near-black bold title on white and a mid-grey subtitle line (about 5:1) on white."
       }
     }
   },
@@ -159,6 +143,82 @@
           "legend-contrast": {
             "answer": "yes",
             "evidence": "The key entries for relationship line, U/D, OHS, PL, ACL and CF are dark text on white at the foot."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:5898fd96ae9e4e3c509c531e15c500153f9d3172372fc5e110ee9532274399e1",
+      "checklist": "sha256:9c1d5915cbcfcfe392a12faaff8798a0517ea15ba316dbfbdebf5ae33a6a6d50",
+      "images": {
+        "house": "sha256:af1319a17cb6d85ab5c21097dc25a13d927f5486922dd50741d96afa5467216d"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "context-map-context-boundaries": {
+            "answer": "yes",
+            "evidence": "Six equal sized outlined boxes each carry a bold name and one line description: Pricing, Policy, Claims, Customer, Billing, Payments."
+          },
+          "context-map-typed-pattern": {
+            "answer": "yes",
+            "evidence": "Each link has a pattern label: Partnership, Shared Kernel, Customer-Supplier, and Upstream-Downstream on three links, with endpoint tags like ACL, OHS, PL and CF."
+          },
+          "context-map-directional-roles": {
+            "answer": "yes",
+            "evidence": "Asymmetric links show U and D tags at the ends, for example U at Policy and D ACL at Claims, and D CF at Claims versus U OHS, PL at Payments."
+          },
+          "context-map-symmetric": {
+            "answer": "yes",
+            "evidence": "The Partnership line between Pricing and Policy and the Shared Kernel line between Policy and Billing have only a centre label and no U or D tags."
+          },
+          "context-map-pattern-side": {
+            "answer": "yes",
+            "evidence": "The ACL tags sit on the downstream end: D ACL at Claims on the Policy link and D ACL at Billing on the Payments link."
+          },
+          "context-map-pattern-key": {
+            "answer": "yes",
+            "evidence": "The small three column key at the bottom spells out U, D, OHS, PL, ACL and CF, which cannot be told from labels in place; the blue Policy to Claims link is the one the heading names."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Link labels sit centred on their lines and endpoint tags sit right at the box edges they belong to."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The heading says anticorruption layer and the key says Anticorruption layer (ACL); the home insurer subtitle matches context names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: six rectangular context boxes joined by thin lines."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Every short form (U, D, OHS, PL, ACL, CF) is defined in the key beneath the map, so none is unexplained."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy link labels and tags on white are strong, and the blue D ACL tag on white has enough contrast."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold near black title and the mid grey subtitle both read clearly on the white background."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key: the map has boxes and lines, and the key is a plain list of abbreviations."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The abbreviation key is three plain text columns under the map with no surrounding frame or fill."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Key entries match marks by the same literal text, such as ACL and U, which also appear on the lines, so no colour is needed."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key text is dark navy on white, well above 4.5 to 1."
           }
         }
       }

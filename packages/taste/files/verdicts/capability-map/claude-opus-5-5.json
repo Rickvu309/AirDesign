@@ -1,6 +1,6 @@
 {
   "block": "capability-map",
-  "definition": "sha256:ad64d2cbcdc71aa6848a8e8c6741b509e4e79867ba769e0a0bbc3929ba8749bd",
+  "definition": "sha256:447aee031bc4966a6c853b285479bb1f5dbbf9cd39085ffd2ee9d281cd03e263",
   "checklist": "sha256:68676a5ff876bf1e6e9b9650f395af572532723f3102a07f16fcc2e55fc768c8",
   "judge": {
     "vendor": "anthropic",
@@ -8,57 +8,57 @@
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:15534ab0762d461ba1b9c1bf22e75ced9dbc34f9160091ed2079dfe3ce51155f"
+    "house": "sha256:d3ca09af70da9bc0d929fe3c40dd3327ef8302d0073a2208899f99432048862b"
   },
   "answers": {
     "house": {
       "capability-map-abilities": {
         "answer": "yes",
-        "evidence": "Tiles are verb-led business abilities such as Win customers, Lend money, Manage capital, Fight fraud and Stay compliant, with no system or vendor names."
+        "evidence": "Tiles are verb-led business abilities: Win customers, Lend money, Manage capital, Fight fraud, Stay compliant."
       },
       "capability-map-three-levels": {
         "answer": "yes",
-        "evidence": "Domain headings Customer, Products, Risk and Operations head four columns; each holds two bold capability tiles, and each tile lists two subcapabilities below a rule, e.g. Risk > Fight fraud > Screen customers."
+        "evidence": "Column heads Customer/Products/Risk/Operations, then bold capability tiles, then subcapabilities under a rule line (e.g. Lend money > Assess borrowers, Price loans)."
       },
       "capability-map-unique-parent": {
         "answer": "yes",
-        "evidence": "Each subcapability appears once inside one tile, e.g. Price loans only under Lend money and Keep audit trails only under Stay compliant; none repeats across tiles."
+        "evidence": "Each of the 16 subcapabilities sits inside exactly one tile, e.g. 'Handle cash' only under Run branches."
       },
       "capability-map-scoped-selection": {
         "answer": "yes",
-        "evidence": "Subtitle reads 'Illustrative investment priorities across four retail banking domains', naming the scope of the four domain columns."
+        "evidence": "Subtitle reads 'Illustrative investment priorities across four retail banking domains', matching the four column heads."
       },
       "capability-map-single-status": {
         "answer": "yes",
-        "evidence": "Footnote 'Investment priority beside each capability' states the one dimension; Invest is bold blue with a blue outline in Products and both Risk tiles, while Maintain, Retire and Unassessed are the same grey text everywhere."
+        "evidence": "One investment dimension (subtitle) with Maintain, Invest, Retire, Unassessed; every 'Invest' is bold blue with a blue outline in Products and Risk."
       },
       "capability-map-status-key": {
         "answer": "yes",
-        "evidence": "Each tile shows its priority word under its name (Maintain, Invest, Retire, Unassessed) and only the three Invest tiles carry a blue outline, so no legend box is needed."
+        "evidence": "Status word sits under each tile name and only Invest tiles get the blue outline; there is no key."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold near-black title and large dark domain headings sit on white; grey subtitle and footnote are mid-dark grey on white and read clearly."
+        "evidence": "Navy title and column heads on white; grey subtitle at 6.2:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each status word sits directly beneath its capability name inside the same tile, e.g. Retire under Run branches, so the target is unambiguous."
+        "evidence": "Each status word sits directly beneath its own capability name inside the same tile."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Title says 'Invest in three abilities: Lend money, Manage capital and Fight fraud' and those exact tile names carry the Invest label."
+        "evidence": "Heading names 'Lend money, Manage capital and Fight fraud' exactly as the three outlined tiles read."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the exhibit is a four-column grid of grey capability tiles with text status words."
+        "evidence": "No horizontal bars: a 4x2 grid of grey capability tiles."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "All labels are spelled-out words like 'Model loan losses' and 'Unassessed'; no abbreviation appears anywhere in the map."
+        "evidence": "No abbreviations at all; every tile and status is a full word."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black subcapability text on pale grey tiles is high contrast; blue bold Invest and medium-grey Maintain/Retire words remain legible on the pale grey fill."
+        "evidence": "Grey 'Maintain'/'Unassessed' on tile grey #F2F4F6 measures 5.6:1; blue 'Invest' 5.2:1."
       }
     }
   },
@@ -259,6 +259,66 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Subcapability labels are dark text on the light grey tiles, 'Invest' is saturated blue on light grey, and the grey status words such as 'Maintain' remain readable mid-grey against the pale tile fill."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:ad64d2cbcdc71aa6848a8e8c6741b509e4e79867ba769e0a0bbc3929ba8749bd",
+      "checklist": "sha256:68676a5ff876bf1e6e9b9650f395af572532723f3102a07f16fcc2e55fc768c8",
+      "images": {
+        "house": "sha256:15534ab0762d461ba1b9c1bf22e75ced9dbc34f9160091ed2079dfe3ce51155f"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "capability-map-abilities": {
+            "answer": "yes",
+            "evidence": "Tiles are verb-led business abilities such as Win customers, Lend money, Manage capital, Fight fraud and Stay compliant, with no system or vendor names."
+          },
+          "capability-map-three-levels": {
+            "answer": "yes",
+            "evidence": "Domain headings Customer, Products, Risk and Operations head four columns; each holds two bold capability tiles, and each tile lists two subcapabilities below a rule, e.g. Risk > Fight fraud > Screen customers."
+          },
+          "capability-map-unique-parent": {
+            "answer": "yes",
+            "evidence": "Each subcapability appears once inside one tile, e.g. Price loans only under Lend money and Keep audit trails only under Stay compliant; none repeats across tiles."
+          },
+          "capability-map-scoped-selection": {
+            "answer": "yes",
+            "evidence": "Subtitle reads 'Illustrative investment priorities across four retail banking domains', naming the scope of the four domain columns."
+          },
+          "capability-map-single-status": {
+            "answer": "yes",
+            "evidence": "Footnote 'Investment priority beside each capability' states the one dimension; Invest is bold blue with a blue outline in Products and both Risk tiles, while Maintain, Retire and Unassessed are the same grey text everywhere."
+          },
+          "capability-map-status-key": {
+            "answer": "yes",
+            "evidence": "Each tile shows its priority word under its name (Maintain, Invest, Retire, Unassessed) and only the three Invest tiles carry a blue outline, so no legend box is needed."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black title and large dark domain headings sit on white; grey subtitle and footnote are mid-dark grey on white and read clearly."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each status word sits directly beneath its capability name inside the same tile, e.g. Retire under Run branches, so the target is unambiguous."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title says 'Invest in three abilities: Lend money, Manage capital and Fight fraud' and those exact tile names carry the Invest label."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the exhibit is a four-column grid of grey capability tiles with text status words."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "All labels are spelled-out words like 'Model loan losses' and 'Unassessed'; no abbreviation appears anywhere in the map."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black subcapability text on pale grey tiles is high contrast; blue bold Invest and medium-grey Maintain/Retire words remain legible on the pale grey fill."
           }
         }
       }

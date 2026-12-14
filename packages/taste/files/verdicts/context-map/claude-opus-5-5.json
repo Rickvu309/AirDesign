@@ -1,80 +1,64 @@
 {
   "block": "context-map",
-  "definition": "sha256:5898fd96ae9e4e3c509c531e15c500153f9d3172372fc5e110ee9532274399e1",
-  "checklist": "sha256:9c1d5915cbcfcfe392a12faaff8798a0517ea15ba316dbfbdebf5ae33a6a6d50",
+  "definition": "sha256:f4ec1f57b49a1e9fc683ac1467cf2c08b14190610a00e8d06498bef99b77c646",
+  "checklist": "sha256:598d6270faf527e731a6d1434b3a26345d2325f87347026cf972d42864b14d38",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:af1319a17cb6d85ab5c21097dc25a13d927f5486922dd50741d96afa5467216d"
+    "house": "sha256:eb51bbef764a9b045747c221dfdcce1cb4b5e7d4ada3cfc8e26d2127368fae0b"
   },
   "answers": {
     "house": {
       "context-map-context-boundaries": {
         "answer": "yes",
-        "evidence": "Six contexts (Pricing, Policy, Claims, Customer, Billing, Payments) each sit in an equal grey-outlined rectangle with name and one-line role."
+        "evidence": "Six equal outlined boxes: Pricing, Policy, Claims, Customer, Billing, Payments, each with a one-line purpose."
       },
       "context-map-typed-pattern": {
         "answer": "yes",
-        "evidence": "Links read Partnership, Shared Kernel, Customer-Supplier, Upstream-Downstream, with ACL, CF and OHS, PL endpoint tags."
+        "evidence": "Each link is labelled Partnership, Shared Kernel, Customer-Supplier or Upstream-Downstream, with ACL, CF, OHS, PL endpoint tags."
       },
       "context-map-directional-roles": {
         "answer": "yes",
-        "evidence": "Every asymmetric link has U and D marks at its ends, e.g. U at Policy and D ACL at Claims, U at Customer and D at Billing."
+        "evidence": "U and D tags at both ends of Policy-Claims, Customer-Billing, Claims-Payments and Billing-Payments."
       },
       "context-map-symmetric": {
         "answer": "yes",
-        "evidence": "Pricing-Policy Partnership and Policy-Billing Shared Kernel lines carry no U or D marks."
+        "evidence": "Pricing-Policy 'Partnership' and Policy-Billing 'Shared Kernel' lines carry no U or D marks."
       },
       "context-map-pattern-side": {
         "answer": "yes",
-        "evidence": "ACL tags sit on the D ends: blue 'D ACL' beside Claims and 'D ACL' beside Billing facing Payments."
+        "evidence": "'D ACL' sits at the Claims end of Policy-Claims and at the Billing end of Billing-Payments, both downstream."
       },
       "context-map-pattern-key": {
         "answer": "yes",
-        "evidence": "Bottom key only expands the abbreviations U, D, OHS, PL, ACL, CF; the blue Policy-Claims line is the route the heading's ACL claim names."
+        "evidence": "The blue Policy-Claims line is the one the heading names; the footer only expands the letter tags U, D, OHS, PL, ACL, CF that labels cannot spell out."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Pattern names sit on their connecting lines and U/D tags hug the box edge of the context they mark."
+        "evidence": "Pattern names sit on their line midpoints and U/D tags sit at the line ends beside each box."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Heading says 'anticorruption layer' and the key reads 'Anticorruption layer (ACL)' for the same thing."
+        "evidence": "Heading 'anticorruption layer' matches the footer expansion 'anticorruption layer (ACL)' used on the Claims end."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: a grid of six context boxes joined by pattern-labelled lines."
+        "evidence": "No horizontal bars: six context boxes in a 3x2 grid joined by lines."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "U, D, OHS, PL, ACL, CF are standard DDD shorthand and each is spelled out in the key under the map."
+        "evidence": "Every short tag (U, D, OHS, PL, ACL, CF) is defined in the footer glossary line."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Link labels and tags are near-black on white; the blue U and D ACL tags are deep blue on white."
+        "evidence": "Black line labels on white; grey glossary footer measures 6.2:1; blue 'U' and 'D ACL' are bold on white."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold navy heading on white; the grey subtitle about the home insurer is a mid-dark grey that stays readable."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack with a key: the key is a three-column abbreviation glossary for a relationship map."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The abbreviation key sits as plain text columns below Customer-Billing-Payments with no enclosing frame."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Key entries match marks by identical text abbreviations (e.g. OHS, CF), not by colour."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Key text such as 'Open host service (OHS)' is dark on white."
+        "evidence": "Navy bold heading on white; grey subtitle 'Domain-driven design map...' at 6.2:1."
       }
     }
   },
@@ -159,6 +143,82 @@
           "legend-contrast": {
             "answer": "yes",
             "evidence": "Key columns 'Open host service (OHS)', 'Anticorruption layer (ACL)', 'Conformist (CF)' are dark text on white under the Billing and Payments boxes."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:5898fd96ae9e4e3c509c531e15c500153f9d3172372fc5e110ee9532274399e1",
+      "checklist": "sha256:9c1d5915cbcfcfe392a12faaff8798a0517ea15ba316dbfbdebf5ae33a6a6d50",
+      "images": {
+        "house": "sha256:af1319a17cb6d85ab5c21097dc25a13d927f5486922dd50741d96afa5467216d"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "context-map-context-boundaries": {
+            "answer": "yes",
+            "evidence": "Six contexts (Pricing, Policy, Claims, Customer, Billing, Payments) each sit in an equal grey-outlined rectangle with name and one-line role."
+          },
+          "context-map-typed-pattern": {
+            "answer": "yes",
+            "evidence": "Links read Partnership, Shared Kernel, Customer-Supplier, Upstream-Downstream, with ACL, CF and OHS, PL endpoint tags."
+          },
+          "context-map-directional-roles": {
+            "answer": "yes",
+            "evidence": "Every asymmetric link has U and D marks at its ends, e.g. U at Policy and D ACL at Claims, U at Customer and D at Billing."
+          },
+          "context-map-symmetric": {
+            "answer": "yes",
+            "evidence": "Pricing-Policy Partnership and Policy-Billing Shared Kernel lines carry no U or D marks."
+          },
+          "context-map-pattern-side": {
+            "answer": "yes",
+            "evidence": "ACL tags sit on the D ends: blue 'D ACL' beside Claims and 'D ACL' beside Billing facing Payments."
+          },
+          "context-map-pattern-key": {
+            "answer": "yes",
+            "evidence": "Bottom key only expands the abbreviations U, D, OHS, PL, ACL, CF; the blue Policy-Claims line is the route the heading's ACL claim names."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Pattern names sit on their connecting lines and U/D tags hug the box edge of the context they mark."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Heading says 'anticorruption layer' and the key reads 'Anticorruption layer (ACL)' for the same thing."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: a grid of six context boxes joined by pattern-labelled lines."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "U, D, OHS, PL, ACL, CF are standard DDD shorthand and each is spelled out in the key under the map."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Link labels and tags are near-black on white; the blue U and D ACL tags are deep blue on white."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold navy heading on white; the grey subtitle about the home insurer is a mid-dark grey that stays readable."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a key: the key is a three-column abbreviation glossary for a relationship map."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The abbreviation key sits as plain text columns below Customer-Billing-Payments with no enclosing frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Key entries match marks by identical text abbreviations (e.g. OHS, CF), not by colour."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key text such as 'Open host service (OHS)' is dark on white."
           }
         }
       }

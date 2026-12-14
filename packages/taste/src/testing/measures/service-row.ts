@@ -16,7 +16,9 @@ export function serviceNameInk(
 ) {
   const label = layers
     .filter(isText)
-    .find((layer) => (layer.name === name || layer.name === `${name} words`) && layer.chars.split("\n").includes(name))
+    .find(
+      (layer) => [name, `${name} words`, `${name} name`].includes(layer.name) && layer.chars.split("\n").includes(name),
+    )
   const family = (label?.fontFamily ?? "").replace(/ (?:Medium|SemiBold|Bold)$/u, "")
   const ink = capitalInk[family]?.[capital]
   return label === undefined || ink === undefined

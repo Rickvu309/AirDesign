@@ -1,68 +1,76 @@
 {
   "block": "multi-region-failover",
-  "definition": "sha256:f7ba93eac5b137fabdb777043dc79f58eeb0e76fe13904f4494d5c65b37a6680",
-  "checklist": "sha256:24e117d4e1d5c825bf1da6f31a0ff20422f58d46c8846de38b00ab7ba3575b7d",
+  "definition": "sha256:0f5a763b385353c970651bfb101ad78ce44fe6156fe9e81caf7f911c2dad5a30",
+  "checklist": "sha256:e034b336549bdd60ea9fa48b0c37f1045a08abecd11cadc72573f179d9031ccd",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:d47ef9f337153853c756c77cde0d49524bbc8f58588f26b6a709277bb817accc"
+    "house": "sha256:3f7a754eedac9c489810a3f4816d0a0819d69bea74461f4b56bfd18a709b4337"
   },
   "answers": {
     "house": {
       "multi-region-failover-regional-roles": {
         "answer": "yes",
-        "evidence": "The upper grey panel is headed 'East US 2 primary offline after 3 failed probes' and the lower panel 'West US 2 passive standby now serving', naming primary and standby."
+        "evidence": "Two tinted boxes: top 'East US 2 primary offline after 3 failed probes' and bottom 'West US 2 passive standby now serving', naming primary and standby roles."
       },
       "multi-region-failover-replication": {
         "answer": "yes",
-        "evidence": "A vertical grey arrow runs from Azure SQL East down to Azure SQL West, labelled 'Copies writes with a delay / Before failover', separate from the horizontal traffic lines."
+        "evidence": "A vertical arrow from Azure SQL East down to Azure SQL West labelled 'Copies writes with a delay, Before failover', separate from the traffic lines."
       },
       "multi-region-failover-trigger": {
         "answer": "yes",
-        "evidence": "The East US 2 panel header, with an x icon, states 'primary offline after 3 failed probes', naming the region and the probe condition."
+        "evidence": "The East US 2 header names the region and the condition: 'offline after 3 failed probes', with a crossed-circle icon."
       },
       "multi-region-failover-traffic-paths": {
         "answer": "yes",
-        "evidence": "A dashed grey 'Shop traffic HTTPS' line goes from Front Door to Shop East, and a solid blue 'Routes to West HTTPS' arrow goes to Shop West then 'SQL' to Azure SQL West in the serving panel."
+        "evidence": "Grey dashed 'Shop traffic HTTPS' from Front Door to Shop East, and blue solid 'Routes to West HTTPS' to Shop West, then blue SQL to Azure SQL West."
       },
       "multi-region-failover-objectives": {
         "answer": "yes",
-        "evidence": "The subtitle reads 'Recovery time objective (RTO) 5 min, recovery point objective (RPO) 5 s', both with units."
+        "evidence": "Subtitle reads 'Recovery time objective (RTO) 5 min, recovery point objective (RPO) 5 s', both with units."
       },
       "multi-region-failover-scope": {
         "answer": "yes",
-        "evidence": "Only Front Door, Shop East/West Kubernetes and Azure SQL East/West appear, each as an icon with name and type, so the failover path is the main story."
+        "evidence": "Only Front Door, one Shop and one Azure SQL database per region are drawn, at equal size, so the failover path dominates."
       },
       "multi-region-failover-key": {
         "answer": "yes",
-        "evidence": "Every line has its own label (Shop traffic HTTPS, SQL, Routes to West, Copies writes with a delay) and panels carry status text with icons, so no legend is needed."
+        "evidence": "No key box; dashed versus solid arrows and grey versus blue colouring are explained by labels like 'Shop traffic HTTPS', 'Routes to West' and the region status headers."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Names sit right beside each icon, e.g. 'Front Door / Load balancer' and 'Azure SQL West / Database', and line labels sit on their lines."
+        "evidence": "Each arrow label sits on its own line (Shop traffic HTTPS, SQL, Routes to West, Copies writes with a delay), and region headers sit at the top-left of their boxes."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title's 'West US 2' and 'East US 2' match the panel headers, and 'Shop' and 'Azure SQL' names are reused in the node labels."
+        "evidence": "Title says 'West US 2' and 'East US 2', matching region headers; 'Shop' and 'Azure SQL' names repeat in the nodes and the arrows."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars with category labels: the exhibit is a flow diagram of icons, arrows and two region panels."
+        "evidence": "No horizontal bars; the slide has two region boxes with five nodes joined by arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The subtitle expands 'Recovery time objective (RTO)' and 'recovery point objective (RPO)' in full, and nodes carry full names like 'Shop West' and 'Azure SQL East' beside standard SQL and HTTPS tags."
+        "evidence": "RTO and RPO are spelled out in the same subtitle line; SQL, HTTPS and Kubernetes are standard terms."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Navy node names and blue route labels sit on white or light grey; the greyed East labels are lighter but still legible on the pale panel."
+        "evidence": "Greyed East labels are mid-grey on pale grey at about 4.9:1; blue 'Routes to West' and 'SQL' on white; dark text elsewhere."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each of the five nodes has a bold name: Front Door, Shop East, Azure SQL East, Shop West, Azure SQL West."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "West nodes are navy tiles with white-grey icons and dark names; East nodes are dimmed grey on pale grey but still about 4.9:1 for the names."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold navy title and the dark subtitle sit on white; the panel headers are dark grey and blue on light grey."
+        "evidence": "Near-black bold title and subtitle on white; region headers are grey-on-pale-grey and blue-on-pale-grey, each at least 4.5:1."
       }
     }
   },
@@ -431,6 +439,70 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "Dark navy bold title and subtitle on white; the blue region header on light grey also has good contrast."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:f7ba93eac5b137fabdb777043dc79f58eeb0e76fe13904f4494d5c65b37a6680",
+      "checklist": "sha256:24e117d4e1d5c825bf1da6f31a0ff20422f58d46c8846de38b00ab7ba3575b7d",
+      "images": {
+        "house": "sha256:d47ef9f337153853c756c77cde0d49524bbc8f58588f26b6a709277bb817accc"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "multi-region-failover-regional-roles": {
+            "answer": "yes",
+            "evidence": "The upper grey panel is headed 'East US 2 primary offline after 3 failed probes' and the lower panel 'West US 2 passive standby now serving', naming primary and standby."
+          },
+          "multi-region-failover-replication": {
+            "answer": "yes",
+            "evidence": "A vertical grey arrow runs from Azure SQL East down to Azure SQL West, labelled 'Copies writes with a delay / Before failover', separate from the horizontal traffic lines."
+          },
+          "multi-region-failover-trigger": {
+            "answer": "yes",
+            "evidence": "The East US 2 panel header, with an x icon, states 'primary offline after 3 failed probes', naming the region and the probe condition."
+          },
+          "multi-region-failover-traffic-paths": {
+            "answer": "yes",
+            "evidence": "A dashed grey 'Shop traffic HTTPS' line goes from Front Door to Shop East, and a solid blue 'Routes to West HTTPS' arrow goes to Shop West then 'SQL' to Azure SQL West in the serving panel."
+          },
+          "multi-region-failover-objectives": {
+            "answer": "yes",
+            "evidence": "The subtitle reads 'Recovery time objective (RTO) 5 min, recovery point objective (RPO) 5 s', both with units."
+          },
+          "multi-region-failover-scope": {
+            "answer": "yes",
+            "evidence": "Only Front Door, Shop East/West Kubernetes and Azure SQL East/West appear, each as an icon with name and type, so the failover path is the main story."
+          },
+          "multi-region-failover-key": {
+            "answer": "yes",
+            "evidence": "Every line has its own label (Shop traffic HTTPS, SQL, Routes to West, Copies writes with a delay) and panels carry status text with icons, so no legend is needed."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Names sit right beside each icon, e.g. 'Front Door / Load balancer' and 'Azure SQL West / Database', and line labels sit on their lines."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's 'West US 2' and 'East US 2' match the panel headers, and 'Shop' and 'Azure SQL' names are reused in the node labels."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels: the exhibit is a flow diagram of icons, arrows and two region panels."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The subtitle expands 'Recovery time objective (RTO)' and 'recovery point objective (RPO)' in full, and nodes carry full names like 'Shop West' and 'Azure SQL East' beside standard SQL and HTTPS tags."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Navy node names and blue route labels sit on white or light grey; the greyed East labels are lighter but still legible on the pale panel."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold navy title and the dark subtitle sit on white; the panel headers are dark grey and blue on light grey."
           }
         }
       }

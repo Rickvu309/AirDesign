@@ -86,7 +86,7 @@
     },
     {
       "id": "landing-zone-account-control-strip",
-      "rule": "Does each account or subscription show applied account controls in an attached strip or a visibly keyed strip shared by accounts under the same policy?",
+      "rule": "Does each account sit under the group whose guardrails it inherits, so a reader can follow every applied guardrail up the tree from the account?",
       "source": {
         "id": "G4-ESTATE-AZURE-LANDING-POSTER",
         "section": "Hub & Spoke p. 2, expanded subscriptions with comparable strips of alerts, role and policy assignments, cost and security controls. The compact inherited-strip substitute is the AirDesign A1 layout convention."
@@ -95,7 +95,7 @@
     },
     {
       "id": "landing-zone-key",
-      "rule": "Does each guardrail number read in place, filled beside the rule where it is assigned and outlined in the strip of each account it applies to, so the tree needs no key?",
+      "rule": "Does each guardrail number appear once, filled beside the rule where it is assigned, so the tree needs no key and no second list of numbers?",
       "source": {
         "id": "FIELD-azure-well-architected-architecture-design-diagrams",
         "section": "Diagramming practices / Provide a legend and Design for accessibility"

@@ -26,7 +26,6 @@ export type LandingSizes = {
   readonly row: number
   readonly rule: number
   readonly ruleShade: number
-  readonly strip: number
   readonly lit: number
   readonly line: number
   readonly openLine: number
@@ -104,23 +103,16 @@ export function landingLayout(
     Math.max(sizes.mark, Math.ceil(kit.labelSize(ruleWords(control), small ? "caption" : "body2", textW(w)).h)) +
     sizes.row
 
-  const disc = (name: string, number: number, look: "lit" | "plain" | "open-lit" | "open"): Child => {
-    const open = look === "open" || look === "open-lit"
-    const ink: ColorVar = look === "lit" || look === "open-lit" ? "accent1" : "text2"
+  const disc = (name: string, number: number, look: "lit" | "plain"): Child => {
+    const ink: ColorVar = look === "lit" ? "accent1" : "text2"
     const words = textFromMarkdown(String(number), "label")
     const props: TemplateProps = {
       ...place({ x: 0, y: 0, w: sizes.mark, h: sizes.mark }),
       geometry: { kind: "ellipse" },
-      fills: [{ kind: "solid", color: { var: open ? "background" : ink } }],
-      ...(open
-        ? {
-            strokes: [{ kind: "solid", color: { var: ink } }],
-            stroke: { weight: look === "open-lit" ? sizes.line : sizes.openLine, align: "inside", dash: "solid" },
-          }
-        : {}),
+      fills: [{ kind: "solid", color: { var: ink } }],
       text: {
         ...words,
-        spans: [{ end: String(number).length, bold: true, color: { var: open ? ink : "background" } }],
+        spans: [{ end: String(number).length, bold: true, color: { var: "background" } }],
         paras: words.paras.map(() => ({ align: "center" as const })),
         alignV: "center",
       },
@@ -146,21 +138,6 @@ export function landingLayout(
       : fitsLine(scope.name, "body2", spans.get(scope)!.w)
         ? "body2"
         : "label"
-  const appliedTo = (scope: Scope) =>
-    tree.controls.filter((control) => control.scope === scope || (control.confirmed && within(scope, control.scope)))
-  const appliesW = Math.ceil(kit.labelSize("Applies", "caption").w) + sizes.markGap
-  const marksW = (scope: Scope) => appliedTo(scope).length * (sizes.mark + sizes.markGap)
-  const labelled = (scope: Scope) => appliesW + marksW(scope) <= columnW + sizes.markGap
-  const stripRows = (scope: Scope) => {
-    const count = appliedTo(scope).length
-    const room = columnW + sizes.markGap - (labelled(scope) ? appliesW : 0)
-    const across = Math.max(1, Math.floor(room / (sizes.mark + sizes.markGap)))
-    return Math.max(1, Math.ceil(count / across))
-  }
-  const stripH = (scope: Scope) => {
-    const rows = stripRows(scope)
-    return rows * sizes.mark + (rows - 1) * sizes.markGap + (sizes.strip - sizes.mark)
-  }
   const depths = Math.max(1, ...tree.groups.map(({ depth }) => depth))
   const rootRules = controlsAt(tree.root)
   const rootNameW = Math.ceil(kit.labelSize(`**${tree.root.name}**`, "body").w) + sizes.slack
@@ -190,10 +167,10 @@ export function landingLayout(
   }
   const accountH = Math.max(
     ...tree.accounts.map(({ scope }) => {
-      const name = kit.labelSize(`**${scope.name}**`, "body2", columnW).h
-      const kind = kit.labelSize("Workload", "caption").h
+      const name = Math.ceil(kit.labelSize(`**${scope.name}**`, "body2", columnW).h)
+      const kind = Math.ceil(kit.labelSize("Workload", "caption").h)
       const local = controlsAt(scope).reduce((sum, control) => sum + ruleHeight(control, columnW, true), 0)
-      return Math.ceil(name + kind + local) + sizes.row + stripH(scope)
+      return Math.ceil(name + kind + local)
     }),
   )
   const bands = Array.from({ length: depths }, (_, at) => bandHeight(at + 1))
@@ -276,40 +253,6 @@ export function landingLayout(
         ruleY += h
         return row
       })
-      const applied = appliedTo(scope)
-      const strip = stripH(scope)
-      const stripFrame: LayoutFrame = {
-        type: "frame",
-        name: `Control strip: ${scope.key}`,
-        props: {
-          ...place({ x: 0, y: accountH - strip, w: columnW, h: strip }),
-          layout: {
-            mode: "row",
-            gap: sizes.markGap,
-            padding: { t: 0, r: 0, b: 0, l: 0 },
-            align: "center-left",
-            wrap: true,
-          },
-        },
-        children: [
-          ...(applied.length === 0 || !labelled(scope)
-            ? []
-            : [
-                kit.part(
-                  "label",
-                  { name: `Applies: ${scope.key}`, text: "Applies", size: "caption", emphasis: "muted", fit: "hug" },
-                  { sizing: { w: "hug", h: "hug" } },
-                ),
-              ]),
-          ...applied.map((control) =>
-            disc(
-              `Control ${String(control.number)}: ${scope.key}`,
-              control.number,
-              control === lit ? "open-lit" : "open",
-            ),
-          ),
-        ],
-      }
       drawn.push(
         frame(`Account: ${scope.key}`, { x, y, w: columnW, h: accountH }, [
           kit.part(
@@ -328,7 +271,6 @@ export function landingLayout(
             textPlace({ x: 0, y: nameH, w: columnW, h: 0 }),
           ),
           ...local,
-          stripFrame,
         ]),
       )
     }
@@ -372,5 +314,11 @@ export function landingLayout(
         line(`Reach: ${lit.key} to ${target.slice(target.indexOf(": ") + 2)}`, `Guardrail: ${lit.key}`, target, true),
       )
   }
+  const joined = new Set(lines.map((each) => each.name))
+  for (const { scope } of rows === 1 ? tree.accounts : [])
+    if (scope.up !== undefined && ![...joined].some((name) => name === `Reach: ${lit?.key ?? ""} to ${scope.key}`))
+      lines.push(
+        line(`Hierarchy: ${scope.up.key} to ${scope.key}`, `Group: ${scope.up.key}`, `Account: ${scope.key}`, false),
+      )
   return frame("Hierarchy", { x: 0, y: 0, w: width, h: accountsTop + accountsH }, [...drawn, ...lines])
 }

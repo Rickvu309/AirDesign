@@ -1,7 +1,7 @@
 import { drawBlock, fixedFacts, type Child, type LayoutFrame, type Place } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
 import { keysFor, lineInLanes, type Channel, type ZonePart } from "../zones/index.js"
-import { type Anatomy, serviceStack, stackHeight } from "./service-tile.js"
+import { type TileSize, serviceTile, tileOf } from "./service-tile.js"
 
 const fixed = { w: "fixed", h: "fixed" } as const
 
@@ -25,24 +25,21 @@ export function serviceRow(
   kit: Kit,
   {
     width,
-    anatomy,
-    tile,
-    inset,
     centers,
     text: textWidth,
+    hub,
+    least = 0,
   }: {
     readonly width: number
-    readonly anatomy: Anatomy
-    readonly tile: number
-    readonly inset: number
     readonly centers?: readonly number[]
     readonly text?: number
+    readonly hub?: string
+    readonly least?: number
   },
 ) {
   const layers = parts.map(({ layer }) => layer.trim())
   const name = keysFor(parts, layers)
   const pitch = parts.length < 2 ? width : width / parts.length
-  const text = textWidth ?? Math.max(tile, pitch - kit.number("{space.300}"))
   const center = (at: number) => centers?.[at] ?? (parts.length < 2 ? width / 2 : pitch * (at + fixedFacts.half))
   const service = (part: ZonePart, lit: boolean) => ({
     key: name(part.name),
@@ -52,23 +49,30 @@ export function serviceRow(
     icon: part.icon ?? "",
     lit,
   })
+  const size = (part: ZonePart): TileSize => (part.name === hub ? "hub" : "spacious")
+  const text = textWidth ?? pitch - kit.number("{space.300}")
+  const tiles = parts.map((part) => tileOf(kit, service(part, false), size(part), text, least))
+  const tall = Math.max(...tiles.map(({ side }) => side))
+  const side = (at: number) => tiles[at]!.side
+  const half = (at: number) => tiles[at]!.wide / 2
   return {
-    tile,
+    tile: tall,
     text,
     w: width,
     center,
-    left: (at: number) => center(at) - tile / 2,
-    right: (at: number) => center(at) + tile / 2,
+    side,
+    left: (at: number) => center(at) - half(at),
+    right: (at: number) => center(at) + half(at),
+    along: (at: number, offset: number) => (side(at) / 2 + offset) / side(at),
     name,
-    h: Math.max(...parts.map((part) => stackHeight(kit, service(part, false), anatomy, text, tile) - tile)),
+    h: Math.max(...tiles.map(({ side: each, below }) => each / 2 + below)) - tall / 2,
     stacks: (top: number, lit: readonly string[] = []) =>
       parts.flatMap((part, at) =>
-        serviceStack(kit, service(part, lit.includes(part.name)), anatomy, {
+        serviceTile(kit, service(part, lit.includes(part.name)), size(part), {
           center: center(at),
-          top,
+          axis: Math.round(top + tall / 2),
           width: text,
-          tile,
-          inset,
+          least,
         }),
       ),
   }

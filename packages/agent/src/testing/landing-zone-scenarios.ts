@@ -37,7 +37,12 @@ const landingZone: Scenario = {
     named(end, "Account: ").filter(({ node }) => !/ (title|content)$/u.test(doom.propOf(node, "name") ?? "")).length ===
       accounts.length &&
     named(end, "Guardrail mark: ").length === 3 &&
-    named(end, "Control strip: ").length === accounts.length,
+    accounts.every(({ name }) =>
+      looksOf(end).some(({ node }) => {
+        const layer = doom.propOf(node, "name") ?? ""
+        return /^(?:Hierarchy|Reach): /u.test(layer) && layer.endsWith(` to ${name}`)
+      }),
+    ),
   wrong: (slide) => zoneScript(slide, { groups, accounts }),
   reason: "tool",
 }

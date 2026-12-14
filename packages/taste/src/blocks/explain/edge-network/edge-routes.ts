@@ -4,7 +4,7 @@ import type { Geometry } from "@airdesign/doom"
 import type { Kit } from "../../../parts/index.js"
 import { linkKey } from "../../../families/labels/index.js"
 import type { ZonePart, ZoneLink } from "../../../families/zones/index.js"
-import { markOf, serviceMark, type Role, type ServiceBadge } from "./edge-key.js"
+import { markOf, roleWords, serviceMark, type Role, type ServiceBadge } from "./edge-key.js"
 import { flat } from "../../../families/maps/index.js"
 import { arrangeLabels, crosses, overlaps, type Point, type Rect, type Size } from "./edge-labels.js"
 
@@ -120,15 +120,8 @@ export function markedSites(
   }
   const occupied = markers.map(({ rect }) => rect)
   const labels: { readonly choices: readonly Rect[]; readonly draw: (place: Place) => Child }[] = []
-  const labelAt = (
-    candidates: readonly Point[],
-    size: Size,
-    field: string,
-    name: string,
-    draw: (place: Place) => Child,
-  ) => {
-    const { w, h } = size
-    const choices = candidates
+  const clearOf = (candidates: readonly Point[], { w, h }: Size) =>
+    candidates
       .map(({ x, y }) => ({ x: x - w / 2, y: y - h / 2, w, h }))
       .filter(
         (rect) =>
@@ -139,11 +132,20 @@ export function markedSites(
           !occupied.some((prior) => overlaps(rect, prior)) &&
           !routes.some(({ start, end }) => crosses(start, end, rect)),
       )
+  const labelAt = (
+    candidates: readonly Point[],
+    size: Size,
+    field: string,
+    name: string,
+    draw: (place: Place) => Child,
+  ) => {
+    const choices = clearOf(candidates, size)
     if (choices.length === 0)
       refuse(field, `no clear space for ${name}. Shorten the label or split the map into regional routes`)
     labels.push({ choices, draw })
   }
 
+  const plainLabels: (typeof labels)[number][] = []
   const marks = markers.map(({ site, rect }) => {
     const mark = markOf(kit, site.type, `Mark: ${site.key}`, {
       absolute: true,
@@ -154,15 +156,13 @@ export function markedSites(
     const { badge } = site
     const iconSide = badge === undefined ? 0 : markSize
     const iconWidth = badge === undefined ? 0 : iconSide + gap
-    const width = Math.min(nameWidth, kit.labelSize(name, "label").w + iconWidth + textRoom)
-    const { h } = kit.labelSize(name, "label", width - iconWidth)
-    const height = Math.max(h, iconSide)
     const { x, y } = at(site.name)
-    const vertical = radiusOf(site) + gap + height / 2
-    const horizontal = radiusOf(site) + gap + width / 2
-    const words = { name: `Place: ${site.key}`, text: name, size: "small", align: "center", backdrop: "page" }
-    labelAt(
-      [0, textRoom].flatMap((extra) => [
+    const sized = (said: string) => {
+      const width = Math.min(nameWidth, kit.labelSize(said, "label").w + iconWidth + textRoom)
+      const height = Math.max(kit.labelSize(said, "label", width - iconWidth).h, iconSide)
+      const vertical = radiusOf(site) + gap + height / 2
+      const horizontal = radiusOf(site) + gap + width / 2
+      const candidates = [0, textRoom].flatMap((extra) => [
         { x, y: y - vertical - extra },
         { x, y: y + vertical + extra },
         { x: x + horizontal + extra, y },
@@ -171,11 +171,12 @@ export function markedSites(
         { x: x - horizontal - extra, y: y - vertical - extra },
         { x: x + horizontal + extra, y: y + vertical + extra },
         { x: x - horizontal - extra, y: y + vertical + extra },
-      ]),
-      { w: width, h: height },
-      "coordinates",
-      name,
-      (place) =>
+      ])
+      return { said, candidates, size: { w: width, h: height } }
+    }
+    const drawOf = (said: string) => {
+      const words = { name: `Place: ${site.key}`, text: said, size: "small", align: "center", backdrop: "page" }
+      return (place: Place): Child =>
         badge === undefined
           ? kit.part("label", words, place)
           : {
@@ -186,8 +187,13 @@ export function markedSites(
                 serviceMark(`Service: ${site.key}`, badge.glyph, "{sizing.edgeNetwork.mark}"),
                 kit.part("label", words, { sizing: { w: "fill", h: "hug" } }),
               ],
-            },
-    )
+            }
+    }
+    const roled = sized(`${name}\n${roleWords[site.type]}`)
+    const plain = sized(name)
+    const { said, candidates, size } = clearOf(roled.candidates, roled.size).length > 0 ? roled : plain
+    plainLabels.push({ choices: clearOf(plain.candidates, plain.size), draw: drawOf(name) })
+    labelAt(candidates, size, "coordinates", name, drawOf(said))
     return mark
   })
 
@@ -241,10 +247,17 @@ export function markedSites(
     return drawBlock({ type: arrow.type, name: arrow.name, props })
   })
 
-  const locations = arrangeLabels(
+  const arranged = arrangeLabels(
     labels.map(({ choices }) => choices),
     limits.labelAttempts,
   )
+  if (arranged === undefined) labels.splice(0, plainLabels.length, ...plainLabels)
+  const locations =
+    arranged ??
+    arrangeLabels(
+      labels.map(({ choices }) => choices),
+      limits.labelAttempts,
+    )
   if (locations === undefined)
     refuse("coordinates", "shorten the labels or split the map into regional routes to make space")
   return [
