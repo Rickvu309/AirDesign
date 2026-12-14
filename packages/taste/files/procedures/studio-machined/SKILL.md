@@ -27,17 +27,17 @@ insert({kind:"block",block:"figure",parent:slide,studio:{materials:[{name:"Steel
 
 ```
 const slide=insert({kind:"slide"});
-const m=15.875/Math.PI;
-const sprocket=(teeth,x)=>({name:teeth+"T sprocket",material:"Steel",shape:{kind:"gear",module:m,teeth,width:6,bore:10},at:[x,0,0]});
+const p=15.875,r=teeth=>p*teeth/(2*Math.PI);
+const sprocket=(teeth,x)=>({name:teeth+"T sprocket",material:"Steel",shape:{kind:"gear",form:"sprocket",pitch:p,teeth,bore:10},at:[x,0,0]});
 insert({kind:"block",block:"figure",parent:slide,studio:{materials:[{name:"Steel",finish:"steel"}]},
  parts:[sprocket(15,0),sprocket(42,400),
- {name:"Chain",material:"Steel",shape:{kind:"chain",pitch:15.875,circles:[[0,0,m*15/2],[400,0,m*42/2]]}}]});
+ {name:"Chain",material:"Steel",shape:{kind:"chain",pitch:p,circles:[[0,0,r(15)],[400,0,r(42)]]}}]});
 ```
 
 - A `chain` lays links one `pitch` apart round `circles` `[x, y, radius]` (2 to 8, in order round the loop) or along `points` `[x, y]` (`closed:true` for a loop), in the xy plane, `width` along z.
 - `link` is `roller` (default), `belt` (teeth inside), `track` (shoes, cleats outside) or `bead`.
-- A sprocket is a gear of module pitch / π and radius module * teeth / 2, at most half the chain's width (default: one pitch).
-- `phase` slides the links that many pitches.
+- A sprocket is a gear with `form:"sprocket"`, the chain's `pitch`, `teeth`, `roller` diameter (default 0.625 pitch), `width` (default 0.45 pitch) and `bore`. Give its circle radius pitch * teeth / (2π), and every roller seats in a gap of the unturned sprocket.
+- `phase` slides the links that many pitches along the path instead of seating them.
 
 ## Planetary and bevel sets
 

@@ -5,6 +5,7 @@ import type { Point } from "./camera.js"
 import { figureFacts } from "./facts.js"
 import { extrude, gear, gearFacts, toothLoop } from "./mesh-gear.js"
 import { type Shape, amount, choice, circle, count, flat, ring, wall, zip } from "./mesh-machine-kit.js"
+import { sprocket, sprocketTakes } from "./mesh-sprocket.js"
 import {
   type Emit,
   type Pair,
@@ -35,7 +36,7 @@ const formFacts = counts({
   quarters: 4,
 })
 
-const forms = ["spur", "bevel", "internal", "rack"] as const
+const forms = ["spur", "bevel", "internal", "rack", "sprocket"] as const
 type Form = (typeof forms)[number]
 
 const takes: Readonly<Record<Form, readonly string[]>> = {
@@ -43,6 +44,7 @@ const takes: Readonly<Record<Form, readonly string[]>> = {
   bevel: ["module", "teeth", "width", "cone", "bore", "pressure"],
   internal: ["module", "teeth", "width", "outside", "pressure"],
   rack: ["module", "teeth", "width", "pressure"],
+  sprocket: sprocketTakes,
 }
 
 export const gearFields = ["form", ...new Set(Object.values(takes).flat())]
@@ -52,6 +54,7 @@ const builders: Readonly<Record<Form, (shape: Shape, emit: Emit) => void>> = {
   bevel,
   internal,
   rack,
+  sprocket,
 }
 
 export function gears(shape: Shape, emit: Emit) {

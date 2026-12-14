@@ -5,7 +5,7 @@ import { type Pair, refuse } from "./mesh-math.js"
 
 export const pathFacts = counts({ mostCircles: 8, mostPoints: 64, fewestLinks: 4, mostLinks: 400, mostPhase: 1000 })
 
-type Piece =
+export type Piece =
   | { readonly line: true; readonly from: Pair; readonly to: Pair; readonly length: number }
   | {
       readonly line: false
@@ -16,7 +16,12 @@ type Piece =
       readonly length: number
     }
 
-export type ChainPath = { readonly closed: boolean; readonly length: number; readonly at: (s: number) => Pair }
+export type ChainPath = {
+  readonly closed: boolean
+  readonly length: number
+  readonly pieces: readonly Piece[]
+  readonly at: (s: number) => Pair
+}
 
 const fullTurn = 2 * Math.PI
 const isNumber = (value: unknown, least: number, most: number): value is number =>
@@ -125,5 +130,5 @@ export function chainPath(shape: Shape): ChainPath {
     }
     return [0, 0]
   }
-  return { closed, length, at }
+  return { closed, length, pieces, at }
 }
