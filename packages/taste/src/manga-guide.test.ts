@@ -224,3 +224,21 @@ it("lays out the page to adapt with beats and a named direction", () => {
   expect(script).toMatch(/page\(\[\{ beat: "establish"/)
   expect(script).toMatch(/\], "(rtl|ltr)"\)/)
 })
+
+const colour =
+  /```[a-z]*\n([\s\S]*?)```/.exec(guides().find((each) => each.name === "manga-colour")?.markdown ?? "")?.[1] ?? ""
+
+it("passes the scene's one colour script to every backdrop, character and sound in the colour page", () => {
+  const blocks = [...colour.matchAll(/^(?:add|over)\(p\d, "(backdrop|character|sound-effect)".*$/gm)]
+  expect(blocks.length).toBeGreaterThan(5)
+  for (const [line] of blocks) expect(line).toMatch(/\blight\b/)
+  expect(colour).toMatch(/const say = .*\{ text, style, light,/)
+})
+
+it("shows a close-up, a locked effect, a scene sound, a dark or caption balloon and a status window in the colour page", () => {
+  expect(colour).toMatch(/shot: "(eyes|mouth)"/)
+  expect(colour).toMatch(/holding: \{ right: "katana" \}.*fx: \[[^\]]*"slash"/)
+  expect(colour).toMatch(/"sound-effect".*fill: "scene"/)
+  expect(colour).toMatch(/"(dark|caption)"\);/)
+  expect(colour).toMatch(/"status-window"/)
+})
