@@ -114,7 +114,7 @@ describe("a refused script names every fault it has in one answer", () => {
     expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
   })
 
-  it.fails("tells an agent that an empty balloon needs words, not a box of 0 x 0 px", async () => {
+  it("tells an agent that an empty balloon needs words, not a box of 0 x 0 px", async () => {
     const by = agent()
     const { deck } = await by.made()
     const answer = await by.call({
@@ -123,5 +123,6 @@ describe("a refused script names every fault it has in one answer", () => {
     })
     expect(answer.ok).toBe(false)
     expect(String(answer.fields.note)).not.toContain("0 x 0")
+    expect(String(answer.fields.note)).toContain("balloon: the text is empty")
   })
 })

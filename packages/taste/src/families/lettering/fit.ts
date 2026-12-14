@@ -11,7 +11,8 @@ export type Lines = {
   readonly leading: number
   readonly upper: boolean
 }
-export type Fitted = Lines & { readonly rx: number; readonly ry: number }
+type Shape = { readonly rx: number; readonly ry: number; readonly run?: number; readonly swell?: number }
+export type Fitted = Lines & Shape
 type Room = { readonly w: number; readonly h: number }
 type Broken = { readonly lines: readonly string[]; readonly widths: readonly number[] }
 
@@ -98,6 +99,22 @@ function ellipseOf({ widths }: Broken, size: number, look: Look, squash: number)
   return { rx, ry: rx * squash }
 }
 
+function bandOf({ widths }: Broken, size: number, look: Look): Shape {
+  const leading = size * look.leading
+  const half = (widths.length * leading) / 2
+  const ry = half + size * look.padY
+  const run = widths.reduce((most, width, at) => {
+    const y = Math.max(Math.abs(at * leading - half), Math.abs((at + 1) * leading - half))
+    return Math.max(most, width / 2 + size * look.padX - ry * Math.sqrt(1 - (y / ry) ** 2))
+  }, 0)
+  return { rx: run + ry, ry, run, swell: size * look.swell }
+}
+
+const outer = ({ rx, ry, swell }: Shape, reach: number, edge: number) =>
+  swell === undefined
+    ? { w: 2 * (rx * reach + edge), h: 2 * (ry * reach + edge) }
+    : { w: 2 * (rx + (reach - 1) * swell + edge), h: 2 * (ry + (reach - 1) * swell + edge) }
+
 const boxOf = ({ widths }: Broken, size: number, look: Look) => ({
   rx: Math.max(...widths) / 2 + size * look.boxPadX,
   ry: (widths.length * size * look.leading) / 2 + size * look.boxPadY,
@@ -127,19 +144,31 @@ function breakingsOf(text: string, size: number, upper: boolean) {
     : [...breaksOf(text, size, upper), ...breaksOf(sentences, size, upper)]
 }
 
-const shapesOf = (style: BalloonStyle, broken: Broken, size: number, look: Look) =>
-  isBox(style) ? [boxOf(broken, size, look)] : squashesOf(look).map((squash) => ellipseOf(broken, size, look, squash))
+function shapesOf(style: BalloonStyle, broken: Broken, size: number, look: Look, flat: boolean): readonly Shape[] {
+  if (flat) return isBox(style) ? [] : [bandOf(broken, size, look)]
+  return isBox(style)
+    ? [boxOf(broken, size, look)]
+    : squashesOf(look).map((squash) => ellipseOf(broken, size, look, squash))
+}
 
-export function fitLines(text: string, size: number, style: BalloonStyle, room: Room, look: Look): Fitted | undefined {
+export function fitLines(
+  text: string,
+  size: number,
+  style: BalloonStyle,
+  room: Room,
+  look: Look,
+  flat = false,
+): Fitted | undefined {
   const upper = isUpper(style)
   const reach = reachOf(style, look)
   const edge = size * look.edge
   const options = breakingsOf(text, size, upper)
   let found: { fitted: Fitted; score: number } | undefined
   for (const broken of options) {
-    for (const shape of shapesOf(style, broken, size, look)) {
-      if (2 * (shape.rx * reach + edge) > room.w || 2 * (shape.ry * reach + edge) > room.h) continue
-      const score = scoreOf(style, broken, shape, look)
+    for (const shape of shapesOf(style, broken, size, look, flat)) {
+      const { w, h } = outer(shape, reach, edge)
+      if (w > room.w || h > room.h) continue
+      const score = flat ? shape.ry * room.w + shape.rx : scoreOf(style, broken, shape, look)
       if (found === undefined || score < found.score)
         found = { fitted: { ...broken, ...shape, size, leading: size * look.leading, upper }, score }
     }
@@ -147,13 +176,10 @@ export function fitLines(text: string, size: number, style: BalloonStyle, room: 
   return found?.fitted
 }
 
-export function shapeSizes(text: string, size: number, style: BalloonStyle, look: Look) {
+export function shapeSizes(text: string, size: number, style: BalloonStyle, look: Look, flat = false) {
   const reach = reachOf(style, look)
   const edge = size * look.edge
   return breakingsOf(text, size, isUpper(style)).flatMap((broken) =>
-    shapesOf(style, broken, size, look).map(({ rx, ry }) => ({
-      w: 2 * (rx * reach + edge),
-      h: 2 * (ry * reach + edge),
-    })),
+    shapesOf(style, broken, size, look, flat).map((shape) => outer(shape, reach, edge)),
   )
 }

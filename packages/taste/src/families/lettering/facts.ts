@@ -21,6 +21,7 @@ export const lookNames = [
   "squashLeast",
   "squashMost",
   "squashSteps",
+  "swell",
   "edge",
   "shoutReach",
   "cloudReach",

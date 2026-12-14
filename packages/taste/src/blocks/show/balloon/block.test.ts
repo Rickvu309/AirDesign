@@ -327,14 +327,15 @@ describe("the balloon block", () => {
     },
   )
 
-  it("asks a flat box for the least height any shape of its words needs", () => {
+  it("asks a flat box for the least height one line of its words needs", () => {
     const { theme } = style("neutral")!
     const props = { text: "Finally, lunch!", style: "speech", tail: [-156, 44] }
     const tree = block("balloon", props, { theme, size: formats[0]!.size, room: { w: 351, h: 89 } })
-    expect((tree.props as { sizing: { minW: number; minH: number } }).sizing).toMatchObject({ minW: 112, minH: 89 })
-    expect(refusal(props, { w: 351, h: 68 })).toMatchObject({
+    const { minH } = (tree.props as { sizing: { minW: number; minH: number } }).sizing
+    expect(minH).toBeLessThan(55)
+    expect(refusal(props, { w: 351, h: 30 })).toMatchObject({
       field: "box.h",
-      message: "balloon is at least 89 px tall at this width. Give box.h of 89 or more. Or shorten the line.",
+      message: `balloon is at least ${String(minH)} px tall at this width. Give box.h of ${String(minH)} or more. Or shorten the line.`,
     })
   })
 
@@ -362,7 +363,89 @@ describe("the balloon block", () => {
     )
   })
 
-  it.fails("names empty words as the fault rather than a box of 0 x 0 px", () => {
-    expect(refusal({ text: "", style: "narration" }, { w: 200, h: 90 }).message).not.toMatch(/0 x 0 px/u)
+  it.each(["", "   "])("names empty words %j as the fault rather than a box of 0 x 0 px", (text) => {
+    expect(refusal({ text, style: "narration" }, { w: 200, h: 90 })).toMatchObject({
+      field: "text",
+      message: "balloon: the text is empty. Give the words the balloon says.",
+    })
+  })
+})
+
+describe("a box flatter than an oval", () => {
+  const flat = { w: 351, h: 72 }
+  const line = "Finally, lunch!"
+  const outlineOf = (kind: string, box: { w: number; h: number }, tail: readonly number[] = []) => {
+    const shapes = drawn({ text: line, style: kind, tail }, box)
+    return { outline: shapes[0]!, shapes }
+  }
+  const spanOf = ({ plot }: Shape) => ({ w: plot.x[1]! - plot.x[0]!, h: plot.y[1]! - plot.y[0]! })
+
+  it.each(["speech", "thought", "shout", "whisper", "radio"])(
+    "letters a %s balloon as one wide flat line at readable size",
+    (kind) => {
+      const { outline } = outlineOf(kind, flat)
+      const { w, h } = spanOf(outline)
+      expect(outline.plot.x[0]).toBeGreaterThanOrEqual(-1)
+      expect(outline.plot.x[1]).toBeLessThanOrEqual(flat.w + 1)
+      expect(outline.plot.y[0]).toBeGreaterThanOrEqual(-1)
+      expect(outline.plot.y[1]).toBeLessThanOrEqual(flat.h + 1)
+      expect(w / h).toBeGreaterThan(1 / 0.55)
+      expect(w / flat.w).toBeGreaterThan(0.6)
+      expect(outline.text!.chars).toBe(line)
+      expect(outline.text!.spans[0]!.size).toBeGreaterThanOrEqual(24)
+    },
+  )
+
+  it.each([["speech"], ["whisper"]])(
+    "rounds both ends of a flat %s balloon with arcs joined by straight sides",
+    (kind) => {
+      const { outline } = outlineOf(kind, flat)
+      expect(outline.d.match(/A/g)!.length).toBeGreaterThanOrEqual(2)
+      expect(outline.d).toMatch(/L/)
+    },
+  )
+
+  it.each([
+    [60, 120],
+    [300, 120],
+    [-40, 30],
+  ])("aims a flat speech tail at a mouth at %i, %i", (mx, my) => {
+    const box = { w: 351, h: 90 }
+    const tail = [mx, my]
+    const shapes = drawn({ text: line, style: "speech", tail }, box)
+    const { d, plot } = shapes[0]!
+    const points = [...d.matchAll(/(-?[\d.]{1,12}) (-?[\d.]{1,12})/g)].map(([, x, y]) => [
+      plot.x[0]! + Number(x) * (plot.x[1]! - plot.x[0]!),
+      box.h - (plot.y[1]! - Number(y) * (plot.y[1]! - plot.y[0]!)),
+    ])
+    const centre = [box.w / 2, box.h / 2]
+    const far = points.reduce((best, p) =>
+      Math.hypot(p[0]! - mx, p[1]! - my) < Math.hypot(best[0]! - mx, best[1]! - my) ? p : best,
+    )
+    const toward = Math.atan2(my - centre[1]!, mx - centre[0]!)
+    const tip = Math.atan2(far[1]! - centre[1]!, far[0]! - centre[0]!)
+    expect(Math.abs(Math.atan2(Math.sin(tip - toward), Math.cos(tip - toward)))).toBeLessThan(0.9)
+  })
+
+  it.each(["speech", "thought", "shout", "whisper", "radio"])(
+    "lands a flat %s balloon in its least height at three widths, still pointing at the speaker",
+    (kind) => {
+      const { theme } = style("neutral")!
+      for (const w of [280, 420, 640]) {
+        const props = { text: "Is he coming back?", style: kind, tail: [w * 0.3, 400] }
+        const tree = block("balloon", props, { theme, size: formats[0]!.size, room: { w, h: 400 } })
+        const h = (tree.props as { sizing: { minH: number } }).sizing.minH
+        expect(h / w).toBeLessThan(0.55)
+        const [outline] = drawn(props, { w, h })
+        expect(outline!.text!.spans[0]!.size).toBeGreaterThanOrEqual(24)
+        if (kind !== "thought") expect(outline!.plot.y[0]).toBeLessThan(4)
+        else expect(drawn(props, { w, h: h + 30 }).length).toBeGreaterThan(1)
+      }
+    },
+  )
+
+  it("keeps a round oval where an oval fits", () => {
+    const { outline } = outlineOf("speech", { w: 300, h: 180 })
+    expect(outline.d).not.toMatch(/L/)
   })
 })

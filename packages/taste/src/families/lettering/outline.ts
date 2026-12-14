@@ -1,7 +1,14 @@
 import { type Look, letteringFacts as f } from "./facts.js"
 
 export type Point = readonly [number, number]
-export type Body = { readonly cx: number; readonly cy: number; readonly rx: number; readonly ry: number }
+export type Body = {
+  readonly cx: number
+  readonly cy: number
+  readonly rx: number
+  readonly ry: number
+  readonly run?: number
+  readonly swell?: number
+}
 export type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 type Arc = readonly ["A", number, number, 0 | 1, 0 | 1, Point]
 type Command = readonly ["M" | "L", Point] | readonly ["Q", Point, Point] | Arc | readonly ["Z"]
@@ -10,17 +17,91 @@ export type Outline = { readonly commands: readonly Command[]; readonly reach: r
 const turn = Math.PI * 2
 const half = Math.PI
 
-const at = ({ cx, cy, rx, ry }: Body, angle: number, scale = 1): Point => [
-  cx + rx * scale * Math.cos(angle),
-  cy + ry * scale * Math.sin(angle),
-]
+const runOf = (body: Body) => body.run ?? 0
+export const isBand = (body: Body) => body.swell !== undefined
+
+type Piece = {
+  readonly length: number
+  readonly arc: boolean
+  readonly point: (share: number, out: number) => Point
+  readonly share: (dx: number, dy: number) => number | undefined
+}
+
+function piecesOf(body: Body) {
+  const run = runOf(body)
+  const [a, b] = [body.rx - run, body.ry]
+  const quarter = half / 2
+  const bend = quarter * Math.sqrt((a * a + b * b) / 2)
+  const cap = (side: number, from: number): Piece => ({
+    length: bend,
+    arc: true,
+    point: (share, out) => [
+      body.cx + side * run + (a + out) * Math.cos(from + quarter * share),
+      body.cy + (b + out) * Math.sin(from + quarter * share),
+    ],
+    share: (dx, dy) => {
+      if (side * dx < run) return undefined
+      const turned = (((Math.atan2(dy / b, (dx - side * run) / a) - from) % turn) + turn) % turn
+      return turned <= quarter ? turned / quarter : undefined
+    },
+  })
+  const line = (sign: number): Piece => ({
+    length: 2 * run,
+    arc: false,
+    point: (share, out) => [body.cx + sign * (run - 2 * run * share), body.cy + sign * (b + out)],
+    share: (dx, dy) =>
+      run > 0 && Math.abs(dx) < run && Math.sign(dy) === sign ? (run - sign * dx) / (2 * run) : undefined,
+  })
+  const pieces = [cap(1, 0), line(1), cap(-1, quarter), cap(-1, half), line(-1), cap(1, -quarter)]
+  const total = pieces.reduce((sum, { length }) => sum + length, 0)
+  const starts = pieces.reduce<number[]>((all, { length }) => [...all, all.at(-1)! + (length / total) * turn], [0])
+  return { pieces, total, starts }
+}
+
+const wrapped = (angle: number) => ((angle % turn) + turn) % turn
+
+function pieceAt(body: Body, angle: number) {
+  const { pieces, starts } = piecesOf(body)
+  const t = wrapped(angle)
+  const index = Math.max(
+    0,
+    pieces.findLastIndex((_, at) => starts[at]! <= t),
+  )
+  const span = starts[index + 1]! - starts[index]!
+  return { piece: pieces[index]!, share: span === 0 ? 0 : (t - starts[index]!) / span }
+}
+
+function bandAt(body: Body, angle: number, scale: number): Point {
+  const { piece, share } = pieceAt(body, angle)
+  return piece.point(share, (scale - 1) * body.swell!)
+}
+
+const at = (body: Body, angle: number, scale = 1): Point =>
+  isBand(body)
+    ? bandAt(body, angle, scale)
+    : [body.cx + body.rx * scale * Math.cos(angle), body.cy + body.ry * scale * Math.sin(angle)]
+
+export const grown = (body: Body, scale: number): Body => {
+  if (!isBand(body)) return { ...body, rx: body.rx * scale, ry: body.ry * scale }
+  const out = (scale - 1) * body.swell!
+  return { ...body, rx: body.rx + out, ry: body.ry + out }
+}
+
+export function insideOf(body: Body, [x, y]: Point) {
+  const run = runOf(body)
+  const dx = Math.max(0, Math.abs(x - body.cx) - run)
+  return (dx / (body.rx - run)) ** 2 + ((y - body.cy) / body.ry) ** 2 < 1
+}
+
+const perimeterOf = (body: Body) => (isBand(body) ? piecesOf(body).total : half * (body.rx + body.ry))
+
 const extremes = ({ cx, cy, rx, ry }: Body): readonly Point[] => [
   [cx - rx, cy],
   [cx + rx, cy],
   [cx, cy - ry],
   [cx, cy + ry],
 ]
-const minus = (a: Point, b: Point): Point => [a[0] - b[0], a[1] - b[1]]
+export const minus = (a: Point, b: Point): Point => [a[0] - b[0], a[1] - b[1]]
 const middle = (a: Point, b: Point): Point => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
 const along = (from: Point, to: Point, share: number): Point => [
   from[0] + (to[0] - from[0]) * share,
@@ -54,13 +135,27 @@ export function unitPath(commands: readonly Command[], { x, y, w, h }: Box): str
     .join("")
 }
 
+function around(body: Body, from: number, to: number): readonly Command[] {
+  const { starts } = piecesOf(body)
+  const [a, b] = [body.rx - runOf(body), body.ry]
+  const cuts = [-1, 0, 1, 2]
+    .flatMap((lap) => starts.slice(0, -1).map((mark) => mark + lap * turn))
+    .filter((mark) => mark > from && mark < to)
+  return [...cuts, to].map((end, index): Command => {
+    const start = index === 0 ? from : cuts[index - 1]!
+    return pieceAt(body, (start + end) / 2).piece.arc ? ["A", a, b, 0, 1, at(body, end)] : ["L", at(body, end)]
+  })
+}
+
 export const ellipse = (body: Body): Outline => ({
-  commands: [
-    ["M", at(body, 0)],
-    ["A", body.rx, body.ry, 1, 1, at(body, half)],
-    ["A", body.rx, body.ry, 1, 1, at(body, turn)],
-    ["Z"],
-  ],
+  commands: isBand(body)
+    ? [["M", at(body, 0)], ...around(body, 0, turn), ["Z"]]
+    : [
+        ["M", at(body, 0)],
+        ["A", body.rx, body.ry, 1, 1, at(body, half)],
+        ["A", body.rx, body.ry, 1, 1, at(body, turn)],
+        ["Z"],
+      ],
   reach: extremes(body),
 })
 
@@ -75,7 +170,19 @@ export const rectangle = ({ cx, cy, rx, ry }: Body): Outline => ({
   reach: [],
 })
 
-const angleToward = ({ cx, cy, rx, ry }: Body, [x, y]: Point) => Math.atan2((y - cy) / ry, (x - cx) / rx)
+function flatToward(body: Body, [x, y]: Point) {
+  const { pieces, total, starts } = piecesOf(body)
+  const [dx, dy] = [x - body.cx, y - body.cy]
+  const index = Math.max(
+    0,
+    pieces.findIndex((piece) => piece.share(dx, dy) !== undefined),
+  )
+  const share = pieces[index]!.share(dx, dy) ?? 0
+  return starts[index]! + (share * pieces[index]!.length * turn) / total
+}
+
+const angleToward = (body: Body, [x, y]: Point) =>
+  isBand(body) ? flatToward(body, [x, y]) : Math.atan2((y - body.cy) / body.ry, (x - body.cx) / body.rx)
 
 export const edgeToward = (body: Body, point: Point, scale = 1) => at(body, angleToward(body, point), scale)
 
@@ -83,7 +190,10 @@ export type Tail = { readonly angle: number; readonly half: number; readonly tip
 
 export function tailOf(body: Body, tip: Point, size: number, look: Look): Tail {
   const angle = angleToward(body, tip)
-  const speed = Math.hypot(body.rx * Math.sin(angle), body.ry * Math.cos(angle))
+  const step = isBand(body) ? turn / perimeterOf(body) : 0
+  const speed = isBand(body)
+    ? Math.hypot(...minus(at(body, angle + step), at(body, angle - step))) / (2 * step)
+    : Math.hypot(body.rx * Math.sin(angle), body.ry * Math.cos(angle))
   return { angle, half: Math.min(half / 2 / 2, (size * look.tailBase) / 2 / speed), tip }
 }
 
@@ -96,14 +206,19 @@ export function speech(body: Body, tail: Tail | undefined, look: Look): Outline 
   const swing = ([x, y]: Point): Point => [x - dy * look.tailBend * sign, y + dx * look.tailBend * sign]
   const bent = [swing(middle(end, tip)), swing(middle(tip, start))] as const
   return {
-    commands: [["M", start], ["A", body.rx, body.ry, 1, 1, end], ["Q", bent[0], tip], ["Q", bent[1], start], ["Z"]],
+    commands: [
+      ["M", start],
+      ...(isBand(body) ? around(body, angle + gap, angle - gap + turn) : [["A", body.rx, body.ry, 1, 1, end] as const]),
+      ["Q", bent[0], tip],
+      ["Q", bent[1], start],
+      ["Z"],
+    ],
     reach: [...extremes(body), ...bent],
   }
 }
 
 const countOf = (body: Body, every: number, size: number, least: number, most: number) => {
-  const around = Math.PI * (body.rx + body.ry)
-  return Math.max(least, Math.min(most, Math.round(around / (size * every))))
+  return Math.max(least, Math.min(most, Math.round(perimeterOf(body) / (size * every))))
 }
 
 const nearest = (angles: readonly number[], angle: number) => {
@@ -117,22 +232,26 @@ const polygon = (points: readonly Point[]): Outline => ({
 })
 
 export function shout(body: Body, tail: Tail | undefined, size: number, look: Look): Outline {
-  const count = countOf(body, look.spikeEvery, size, look.spikesLeast, look.spikesMost)
+  const band = isBand(body)
+  const spikes = countOf(body, look.spikeEvery, size, look.spikesLeast, look.spikesMost)
+  const quarters = turn / (half / 2)
+  const count = band ? Math.max(quarters, Math.round(spikes / quarters) * quarters) : spikes
   const step = turn / count
-  const peaks = Array.from({ length: count }, (_, index) => index * step + step / 2)
+  const peaks = Array.from({ length: count }, (_, index) => index * step + (band ? 0 : step / 2))
   const pointed = tail === undefined ? -1 : nearest(peaks, tail.angle)
   const reach = (index: number) => 1 + (look.shoutReach - 1) * (index % 2 === 0 ? 1 : look.spikeShort)
   return polygon(
     peaks.flatMap((peak, index): readonly Point[] => [
-      at(body, index * step),
+      at(body, index * step - (band ? step / 2 : 0)),
       index === pointed ? tail!.tip : at(body, peak, reach(index)),
     ]),
   )
 }
 
 export function radio(body: Body, tail: Tail | undefined, size: number, look: Look): Outline {
-  const count = 2 * countOf(body, look.jagEvery * 2, size, look.jagsLeast, look.jagsMost)
-  const from = tail === undefined ? 0 : tail.angle + tail.half
+  const pairs = countOf(body, look.jagEvery * 2, size, look.jagsLeast, look.jagsMost)
+  const count = 2 * (isBand(body) ? Math.round(pairs / 2) * 2 : pairs)
+  const from = tail === undefined ? (isBand(body) ? -turn / count : 0) : tail.angle + tail.half
   const span = tail === undefined ? turn : turn - 2 * tail.half
   const jags = Array.from({ length: count + 1 }, (_, index) =>
     at(body, from + (span * index) / count, index % 2 === 1 ? look.radioReach : 1),
@@ -159,8 +278,16 @@ export function radio(body: Body, tail: Tail | undefined, size: number, look: Lo
   ])
 }
 
+const bandBumps = (body: Body, look: Look) => {
+  const sag = look.bumpRound - Math.sqrt((look.bumpRound - 1 / 2) * (look.bumpRound + 1 / 2))
+  const chord = ((look.cloudReach - 1) * body.swell!) / sag
+  return Math.max(look.bumpsLeast, Math.round(perimeterOf(body) / chord))
+}
+
 export function cloud(body: Body, size: number, look: Look): Outline {
-  const count = countOf(body, look.bumpEvery, size, look.bumpsLeast, look.bumpsMost)
+  const count = isBand(body)
+    ? bandBumps(body, look)
+    : countOf(body, look.bumpEvery, size, look.bumpsLeast, look.bumpsMost)
   const points = Array.from({ length: count + 1 }, (_, index) => at(body, (index * turn) / count))
   const bumps = points.slice(1).map((to, index) => {
     const from = points[index]!
@@ -177,15 +304,24 @@ export function cloud(body: Body, size: number, look: Look): Outline {
   }
 }
 
+const clear = (body: Body, cx: number, cy: number, radius: number, size: number, look: Look) => {
+  const outer = grown(body, look.cloudReach)
+  const below = Math.abs(cy - body.cy) > body.ry - size * look.padY + radius
+  return below && (Math.abs(cx - body.cx) > outer.rx + radius || Math.abs(cy - body.cy) > outer.ry + radius)
+}
+
 export function bubbles(body: Body, tip: Point, size: number, look: Look): readonly Body[] {
   const start = edgeToward(body, tip, look.cloudReach)
   const distance = Math.hypot(...minus(tip, start))
-  return Array.from({ length: look.bubbles }, (_, index) => {
+  const count = isBand(body)
+    ? Math.max(1, Math.min(look.bubbles, Math.floor(distance / (2 * size * look.bubble))))
+    : look.bubbles
+  return Array.from({ length: count }, (_, index) => {
     const radius = Math.min(size * look.bubble * look.bubbleShrink ** index, distance * look.bubbleRoom)
-    const share = (index + 1) / look.bubbles - (index === look.bubbles - 1 ? radius / Math.max(distance, 1) : 0)
+    const share = (index + 1) / count - (index === count - 1 ? radius / Math.max(distance, 1) : 0)
     const [cx, cy] = along(start, tip, share)
     return { cx, cy, rx: radius, ry: radius }
-  })
+  }).filter(({ cx, cy, rx }) => !isBand(body) || (rx >= size * look.heavy && clear(body, cx, cy, rx, size, look)))
 }
 
 export function neck(a: Body, b: Body, size: number, look: Look) {
