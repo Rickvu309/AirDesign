@@ -25,6 +25,7 @@ import {
   expressionNames,
   eyeStyles,
   faceNames,
+  fxNames,
   hairInks,
   hairStyles,
   headwearNames,
@@ -185,7 +186,7 @@ const guidance = [
   'One pose acts with a thing or a second person at every turn: ride draws a bicycle under the rider (with: "scooter" or "motorbike"), push walks one, fallOff throws it down, sitOn draws a chair (with: "bench" or "step"), carry holds a box, shoulderBag, piggyback carries a child, hug and holdHands draw a partner (partner: { build, hair, outfit }). clash, parry and lunge with: "katana" or "sword" draw a partner in a sword fight, the two blades crossing at one point; turn 90 shows both in profile. lunge alone draws one person. bowDeep, bowFolded, confess, confessLetter, kneel and reachOut need nothing. with: "none" leaves the thing out when the panel already draws it; a thing the pose cannot use draws the pose\'s own.',
   'touch lays the right hand open on a cheek, a shoulder or a hand: "cheek", "shoulder" and "hand" touch the person, "partnerCheek", "partnerShoulder" and "partnerHand" draw a partner (partner: { build, hair, outfit }) beside them, turned toward them. It frees the right hand of any prop; turn -35 shows both faces. A cup, a phone, a book or a pen lifts a hanging hand to the chest, and each prop gets its own grip: fingers around a cup, a pinch for a pen.',
   'shot: "hands" is a close-up of the hands and what they hold, or of the touch. Two hands on one umbrella: pose: "holdBoth", holding: { right: "umbrella-open", left: "umbrella-open" } draws one umbrella with both hands on its shaft.',
-  'light: "fire", "rain", "gate", "shadow", "dusk" or "day" paints this figure in that scene: the shadow side in the script shadow, a thin rim in the script rim on the lit edge, and spot blacks as black, so the figure sits in the same light as the backdrop. A number, the default, stays ink and is the light direction, 0 from the right and 90 from above.',
+  'light: "fire", "rain", "gate", "shadow", "dusk" or "day" paints this figure in that scene: the shadow side in the script shadow, a thin rim in the script rim on the lit edge, and spot blacks as black, so the figure sits in the same light as the backdrop. A number, the default, stays ink and is the light direction, 0 from the right and 90 from above. fx draws streak, swoosh, slash, bolt, debris, burst, flash or eyes in that script.',
 ].join("\n\n")
 
 export const character = defineBlock({
@@ -218,6 +219,7 @@ export const character = defineBlock({
         (typeof value === "number" && Number.isFinite(value) && Math.abs(value) <= characterCaps.turn) ||
         isScript(value),
     } satisfies Property<number | (typeof scriptNames)[number]>,
+    fx: list(choice(fxNames, "streak"), [], fxNames.length),
   },
   variants: [],
   fitWidth: true,
@@ -247,7 +249,7 @@ export const character = defineBlock({
       marks: props.marks,
       flow: props.flow,
       light: typeof props.light === "number" ? props.light : counts({ rest: 45 }).rest,
-      ...(named === undefined ? {} : { script: named }),
+      ...(named === undefined ? {} : { script: named, fx: props.fx }),
       holding: props.holding as NonNullable<CharacterSpec["holding"]>,
       ...(props.with === "auto" ? {} : { with: props.with }),
       partner: drawn(props.partner) as NonNullable<CharacterSpec["partner"]>,

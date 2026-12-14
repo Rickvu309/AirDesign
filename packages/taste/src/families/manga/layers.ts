@@ -28,11 +28,19 @@ function boundsOf(segments: readonly PathSegment[]): Bounds {
 
 const meets = ([a0, a1, a2, a3]: Bounds, [b0, b1, b2, b3]: Bounds) => a0 < b2 && b0 < a2 && a1 < b3 && b1 < a3
 const keyOf = (s: Stroke) =>
-  `${s.fill ?? ""}/${s.stroke ?? ""}/${String(s.width ?? 0)}${s.color === undefined ? "" : `/${s.color}`}`
+  `${s.fill ?? ""}/${s.color ?? ""}/${String(s.opacity ?? "")}/${String(s.blur ?? "")}/${s.stroke ?? ""}/${String(s.width ?? 0)}`
+const paintOf = (color: string): `#${string}` | `{${string}}` =>
+  color.startsWith("{") ? (color as `{${string}}`) : hex(color)
 const fillsOf = (stroke: Stroke): readonly Fill[] => {
   if (stroke.fill === undefined) return []
-  if (stroke.color !== undefined) return [{ kind: "solid", color: hex(stroke.color) }]
-  return paints[stroke.fill]
+  if (stroke.color === undefined) return paints[stroke.fill]
+  return [
+    {
+      kind: "solid",
+      color: paintOf(stroke.color),
+      ...(stroke.opacity === undefined ? {} : { opacity: stroke.opacity }),
+    },
+  ]
 }
 const charsOf = (segments: readonly PathSegment[]) =>
   segments.reduce((sum, s) => sum + (s.kind === "cubic" ? f.cubicChars : s.kind === "close" ? 1 : f.pointChars), 0)
@@ -118,8 +126,9 @@ export function characterLayers(strokes: readonly Stroke[], width: number, heigh
             : first.color !== undefined && first.stroke === "ink"
               ? [{ kind: "solid", color: hex("000000") }]
               : first.color !== undefined && first.fill === undefined
-                ? [{ kind: "solid", color: hex(first.color) }]
+                ? [{ kind: "solid", color: paintOf(first.color) }]
                 : paints[first.stroke].slice(-1),
+        ...(first.blur === undefined ? {} : { effects: [{ kind: "layerBlur" as const, radius: first.blur }] }),
         ...line,
       },
     })

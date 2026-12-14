@@ -4,6 +4,7 @@ dependencies:
     packages/doom,
     packages/taste/src/tree,
     packages/taste/src/families/effects,
+    packages/taste/src/families/fx,
     packages/taste/src/families/props,
     packages/taste/src/families/shapes,
   ]
@@ -31,6 +32,6 @@ door:
     cast.ts: [characterCast]
     face.ts: [faceNames]
     outfits.ts: [outfitNames]
-    scripts.ts: [Script, ScriptName, isScript, scriptNames, scriptOf, scripts, trueInk]
+    scripts.ts: [Script, ScriptName, fxNames, isScript, scriptNames, scriptOf, scripts, trueInk]
     skeleton.ts: [poseJoints]
     touch.ts: [touches]

@@ -1,0 +1,10 @@
+dependencies: [packages/doom, packages/taste/src/tree]
+enforce_folder_privacy: true
+visible_to: [packages/taste/src/families/manga]
+public: [index.ts]
+max_public_names: 3
+max_lines: 800
+layout: ["*.ts", "testing/*.ts"]
+door:
+  index.ts:
+    paint.ts: [colourFx, ordered]
