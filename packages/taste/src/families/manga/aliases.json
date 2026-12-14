@@ -27,7 +27,16 @@
     "bowVietnamese": "bowFolded",
     "confession": "confess",
     "giveLetter": "confessLetter",
-    "reachForward": "reachOut"
+    "reachForward": "reachOut",
+    "leap": "jump",
+    "jumping": "jump",
+    "kicking": "kick",
+    "punching": "punch",
+    "throwing": "throw",
+    "toss": "throw",
+    "evade": "dodge",
+    "dodging": "dodge",
+    "running": "run"
   },
   "held": {
     "umbrella": "umbrella-open"
