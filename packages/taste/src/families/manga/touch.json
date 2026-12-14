@@ -1,0 +1,110 @@
+{
+  "palm": [-0.07, -0.34, 0],
+  "lift": 0.08,
+  "reach": 2.15,
+  "weights": {
+    "normal": 0.12,
+    "fingers": 0.06
+  },
+  "steps": [24, 12, 6, 3, 1.5],
+  "rounds": 24,
+  "partner": {
+    "turn": 80,
+    "from": "chest",
+    "to": "chest",
+    "ground": true,
+    "shift": [-1.1, 0, -0.2]
+  },
+  "touches": {
+    "cheek": {
+      "on": "self",
+      "joint": "head",
+      "seen": 0.7,
+      "at": [-0.38, 0.27, 0.22],
+      "normal": [-0.85, -0.1, 0.5],
+      "fingers": [-0.1, 0.6, -0.8],
+      "seed": {
+        "rightShoulder": [40, -20, 30],
+        "rightElbow": [140, 0, 0],
+        "rightWrist": [0, 0, 0]
+      }
+    },
+    "shoulder": {
+      "on": "self",
+      "joint": "leftShoulder",
+      "seen": -0.2,
+      "at": [0, 0.1, 0.1],
+      "normal": [0, 0.7, 0.7],
+      "fingers": [0, 0.6, -0.8],
+      "seed": {
+        "rightShoulder": [70, -30, -10],
+        "rightElbow": [120, 0, 0],
+        "rightWrist": [0, 0, 0]
+      }
+    },
+    "hand": {
+      "on": "self",
+      "joint": "leftWrist",
+      "seen": 0,
+      "hand": true,
+      "at": [-0.07, -0.34, 0],
+      "normal": [-1, 0, 0],
+      "fingers": [0, 0, 1],
+      "hold": {
+        "leftShoulder": [25, 0, 0],
+        "leftElbow": [90, 0, 0],
+        "leftWrist": [0, -80, 0]
+      },
+      "seed": {
+        "rightShoulder": [30, -20, 0],
+        "rightElbow": [90, 0, 0],
+        "rightWrist": [0, 80, 0]
+      }
+    },
+    "partnerCheek": {
+      "on": "partner",
+      "joint": "head",
+      "seen": 0.7,
+      "at": [-0.38, 0.27, 0.22],
+      "normal": [-0.85, -0.1, 0.5],
+      "fingers": [-0.1, 0.6, -0.8],
+      "seed": {
+        "rightShoulder": [80, -10, 10],
+        "rightElbow": [40, 0, 0],
+        "rightWrist": [0, 0, 0]
+      }
+    },
+    "partnerShoulder": {
+      "on": "partner",
+      "joint": "rightShoulder",
+      "seen": -0.2,
+      "at": [0, 0.1, 0.1],
+      "normal": [0, 0.7, 0.7],
+      "fingers": [0, 0.6, -0.8],
+      "seed": {
+        "rightShoulder": [80, 0, 10],
+        "rightElbow": [20, 0, 0],
+        "rightWrist": [0, 0, 0]
+      }
+    },
+    "partnerHand": {
+      "on": "partner",
+      "joint": "rightWrist",
+      "seen": 0,
+      "hand": true,
+      "at": [0.07, -0.34, 0],
+      "normal": [1, 0, 0],
+      "fingers": [0, 0, 1],
+      "hold": {
+        "rightShoulder": [35, 0, 0],
+        "rightElbow": [40, 0, 0],
+        "rightWrist": [0, 80, 0]
+      },
+      "seed": {
+        "rightShoulder": [35, 0, 0],
+        "rightElbow": [40, 0, 0],
+        "rightWrist": [0, 80, 0]
+      }
+    }
+  }
+}

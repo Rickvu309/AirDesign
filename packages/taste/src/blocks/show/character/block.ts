@@ -26,6 +26,7 @@ import {
   poseRefusal,
   shots,
   thingNames,
+  touches,
 } from "../../../families/manga/index.js"
 
 const isObject = (value: unknown): value is Fields =>
@@ -133,6 +134,12 @@ const partner = castable(
   `a cast name, or { name?, ${lookKeys} }: the second person's look in hug, holdHands, piggyback and a sword fight`,
 )
 
+const touchNames = ["none", ...touches] as const
+const touch: Property<(typeof touchNames)[number]> = {
+  ...choice(touchNames, "none"),
+  type: `${touchNames.join(" | ")}: the right palm rests on the person's own cheek, shoulder or hand, or on a partner's, who is drawn beside them`,
+}
+
 const view: Property<Readonly<Record<string, number>>> = {
   type: "{ turn: -360 to 360, tilt: -60 to 60, lean: -45 to 45 } in degrees, each optional",
   default: { turn: 0, tilt: 0, lean: 0 },
@@ -162,7 +169,8 @@ const guidance = [
   'A pilot wears outfit: "flightSuit" with headwear: "helmet". A look, holding or with value the block lacks draws the nearest one it has, and the answer names the swap and the choices, so fix it with update instead of sending the page again.',
   'build: "elderly" is shorter and stooped, with age lines on the face, and wears outfit: "home" (a loose buttoned blouse and trousers) unless you name another; give it hairInk: "tone" or "white" for grey hair.',
   'One pose acts with a thing or a second person at every turn: ride draws a bicycle under the rider (with: "scooter" or "motorbike"), push walks one, fallOff throws it down, sitOn draws a chair (with: "bench" or "step"), carry holds a box, shoulderBag, piggyback carries a child, hug and holdHands draw a partner (partner: { build, hair, outfit }). clash, parry and lunge with: "katana" or "sword" draw a partner in a sword fight, the two blades crossing at one point; turn 90 shows both in profile. lunge alone draws one person. bowDeep, bowFolded, confess, confessLetter, kneel and reachOut need nothing. with: "none" leaves the thing out when the panel already draws it; a thing the pose cannot use draws the pose\'s own.',
-  'shot: "hands" is a close-up of the hands and what they hold. Two hands on one umbrella: pose: "holdBoth", holding: { right: "umbrella-open", left: "umbrella-open" } draws one umbrella with both hands on its shaft.',
+  'touch lays the right hand open on a cheek, a shoulder or a hand: "cheek", "shoulder" and "hand" touch the person, "partnerCheek", "partnerShoulder" and "partnerHand" draw a partner (partner: { build, hair, outfit }) beside them, turned toward them. It frees the right hand of any prop; turn -35 shows both faces. A cup, a phone, a book or a pen lifts a hanging hand to the chest, and each prop gets its own grip: fingers around a cup, a pinch for a pen.',
+  'shot: "hands" is a close-up of the hands and what they hold, or of the touch. Two hands on one umbrella: pose: "holdBoth", holding: { right: "umbrella-open", left: "umbrella-open" } draws one umbrella with both hands on its shaft.',
 ].join("\n\n")
 
 export const character = defineBlock({
@@ -185,6 +193,7 @@ export const character = defineBlock({
     holding,
     with: acting,
     partner,
+    touch,
     marks: list(choice(markNames, "blush"), [], characterCaps.marks),
     flow: number(0, "hair flow in degrees from -90 to 90", (value) => inRange(value, characterCaps.flow)),
     light: number(
@@ -223,6 +232,7 @@ export const character = defineBlock({
       holding: props.holding as NonNullable<CharacterSpec["holding"]>,
       ...(props.with === "auto" ? {} : { with: props.with }),
       partner: drawn(props.partner) as NonNullable<CharacterSpec["partner"]>,
+      ...(props.touch === "none" ? {} : { touch: props.touch }),
     }
     const refusal = poseRefusal(spec.pose.joints)
     if (refusal !== undefined) throw new BlockPropertyError("pose", `character: ${refusal}`)

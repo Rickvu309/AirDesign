@@ -211,6 +211,19 @@ describe("the character", () => {
     expect(refusal({ pose: "hug", partner: { hair: "mohawk" } })).toMatch(/partner\.hair "mohawk" is not one of/)
   })
 
+  it(
+    "lays a hand on a cheek, a shoulder or a hand, its own or a partner's, under its layer cap",
+    { timeout: 60_000 },
+    () => {
+      const alone = shapes(tree({}))
+      for (const touch of ["cheek", "shoulder", "hand"])
+        expect(refusal({ touch, shot: "bust" }), touch).toBe("accepted")
+      for (const touch of ["partnerCheek", "partnerShoulder", "partnerHand"])
+        expect(shapes(tree({ touch, partner: { hair: "long" } })), touch).toBeGreaterThan(alone * 1.5)
+      expect(refusal({ touch: "nose" })).toContain("partnerShoulder")
+    },
+  )
+
   it("stays under its layer cap for every pose that acts with a thing", { timeout: 120_000 }, () => {
     for (const pose of [
       "ride",

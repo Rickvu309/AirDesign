@@ -147,8 +147,20 @@ describe("the hands", () => {
     expect(Math.min(a1, b1) - Math.max(a0, b0)).toBeGreaterThan(Math.min(a1 - a0, b1 - b0) * 0.6)
   })
 
-  it("draws seven shapes", () => {
-    expect(handShapes).toEqual(["relaxed", "fist", "open", "palmOut", "point", "peace", "grip"])
+  it("draws eleven shapes", () => {
+    expect(handShapes).toEqual([
+      "relaxed",
+      "fist",
+      "open",
+      "palmOut",
+      "point",
+      "peace",
+      "grip",
+      "wrap",
+      "pinch",
+      "cradle",
+      "rest",
+    ])
   })
 
   it("puts the gripping thumb on the far side of the stick from the fingertips", () => {

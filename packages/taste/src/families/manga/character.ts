@@ -2,9 +2,10 @@ import art from "./art.json" with { type: "json" }
 import { type Loft, bodyLofts, embody, shapedLoft, trimOf } from "./body.js"
 import type { Clothes } from "./garments.js"
 import { mangaFacts as f } from "./facts.js"
+import { frameOf, pointsOf } from "./frame.js"
 import { type HairInk, type HairStyle, type Headwear, drawHair } from "./hair.js"
-import { type HandShape, drawHand } from "./hands.js"
-import { type HeldName, bladeOf, gripAt, gripOf, heldStrokes, raiseOf } from "./held.js"
+import { type HandShape, drawHand, handGrip } from "./hands.js"
+import { type HeldName, bladeOf, gripAt, gripOf, handFor, heldStrokes, raiseOf } from "./held.js"
 import { type EyeStyle, type Expression, type Mark, drawHead } from "./head.js"
 import { type Piece, type Stroke, inked, moved } from "./ink.js"
 import { type OutfitName, dress, outfitOf } from "./outfits.js"
@@ -21,6 +22,17 @@ import {
   skeletonOf,
 } from "./skeleton.js"
 import { type Act, type ThingName, drawThing, partnerLook } from "./things.js"
+import {
+  type Placement,
+  type Touch,
+  onPartner,
+  palmOf,
+  reach,
+  seenAt,
+  spotOf,
+  touchHold,
+  touchPartner,
+} from "./touch.js"
 import { type Flat, type Vec3, type View, about, apply, flat, nearness, plus, project, scaled } from "./view.js"
 
 export type BuildName = keyof typeof builds
@@ -54,6 +66,7 @@ export type CharacterSpec = {
   readonly holding?: Partial<Readonly<Record<Side, HeldName>>>
   readonly with?: ThingName | "none"
   readonly partner?: Partial<Look>
+  readonly touch?: Touch
 }
 export type Box = { readonly w: number; readonly h: number }
 export type Fields = { readonly [key: string]: string | number | readonly number[] | Fields }
@@ -78,7 +91,8 @@ export function characterCap(spec: CharacterSpec): number {
   const armed = bladeFor(spec.pose.name, thing) === undefined ? 0 : 2
   const held = Object.keys({ ...preset.holding, ...spec.holding }).length + armed
   const extra = thing === undefined ? 0 : preset.partner === undefined ? f.thingLayers : f.layers
-  return f.layers + f.heldLayers * held + extra
+  const touched = spec.touch !== undefined && onPartner(spec.touch) ? f.layers : 0
+  return f.layers + f.heldLayers * held + extra + touched
 }
 
 const sum = (angles: Angles, joints: readonly PoseJoint[], axis: 0 | 1 | 2) =>
@@ -108,13 +122,36 @@ function posed(spec: CharacterSpec) {
     }),
   )
   const given: Angles = { ...stooped, ...fit, ...spec.pose.joints }
+  const touch = spec.touch
+  const asked = (side: Side) =>
+    [`${side}Shoulder`, `${side}Elbow`, `${side}Wrist`].some((joint) => joint in spec.pose.joints)
   const shaped = { ...preset.hands, ...spec.pose.hands }
-  const holding: Held = { ...preset.holding, ...armed(bladeFor(spec.pose.name, thing), shaped), ...spec.holding }
-  const gripped = Object.fromEntries(Object.keys(holding).map((side) => [side, "grip" as const]))
-  const hands = { ...shaped, ...gripped, ...spec.pose.hands }
+  const { right: _, ...left } = spec.holding ?? {}
+  const holding: Held = {
+    ...preset.holding,
+    ...armed(bladeFor(spec.pose.name, thing), shaped),
+    ...(touch === undefined ? spec.holding : left),
+  }
+  const gripped = Object.fromEntries(
+    (Object.entries(holding) as [Side, HeldName][]).map(([side, kind]) => [side, handFor(kind)]),
+  )
+  const hands = {
+    ...shaped,
+    ...gripped,
+    ...(touch === undefined ? {} : { right: "rest" as const }),
+    ...spec.pose.hands,
+  }
   const hanging = skeletonOf(build, given)
-  const angles: Angles = { ...given, ...raised(holding, hanging, spec.pose.joints) }
-  return { build, preset, thing, holding, hands, angles, skeleton: skeletonOf(build, angles) }
+  const lifted: Angles = { ...given, ...raised(holding, hanging, spec.pose.joints) }
+  if (touch === undefined || asked("right"))
+    return { build, preset, thing, holding, hands, angles: lifted, skeleton: skeletonOf(build, lifted) }
+  const held: Angles = { ...lifted, ...(asked("left") ? {} : touchHold(touch)) }
+  const before = skeletonOf(build, held)
+  const partner = touchPartner(touch, build)
+  const place = partner === undefined ? undefined : placementOf(spec, partner, before, spec.view)
+  const spot = spotOf(touch, place?.skeleton ?? before, place)
+  const angles: Angles = { ...held, ...reach(touch, build, held, spot) }
+  return { build, preset, thing, holding, hands, angles, skeleton: skeletonOf(build, angles), spot }
 }
 
 type Held = Partial<Record<Side, HeldName>>
@@ -132,10 +169,7 @@ function raised(holding: Held, skeleton: Skeleton, asked: Angles): Angles {
       if (raise === undefined || asked[`${side}Shoulder`] !== undefined || asked[`${side}Elbow`] !== undefined)
         return []
       if (joints[`${side}Wrist`].at[1] >= joints.chest.at[1]) return []
-      return [
-        [`${side}Shoulder`, raise[0]],
-        [`${side}Elbow`, raise[1]],
-      ]
+      return raise.map((angles, i) => [`${side}${["Shoulder", "Elbow", "Wrist"][i]!}`, angles])
     }),
   )
 }
@@ -170,15 +204,21 @@ function crossed(main: Blade, other: Blade, rise: number): Vec3 {
   return [p[0] - q[0], rise, p[2] - q[2]]
 }
 
-function partnerOf(spec: CharacterSpec, partner: Partner, main: Skeleton, view: View): Figure {
+function placementOf(
+  spec: CharacterSpec,
+  partner: Partner,
+  main: Skeleton,
+  view: View,
+): Placement & { readonly own: CharacterSpec; readonly skeleton: Skeleton } {
   const name = (partner.pose ?? spec.pose.name) as PoseName
   const preset = poses[name]
   const look = { ...spec.look, ...partnerLook, build: partner.build ?? spec.look.build, ...spec.partner } as Look
   const joints = partner.joints ?? (partner.mirror === true ? mirrored(preset.joints) : preset.joints)
   const hands =
     partner.hands ?? (partner.mirror === true ? { left: preset.hands.right, right: preset.hands.left } : preset.hands)
+  const { touch: _, ...rest } = spec
   const own: CharacterSpec = {
-    ...spec,
+    ...rest,
     look,
     pose: { name, joints: { ...still, ...joints }, hands },
     view: { ...spec.view, turn: spec.view.turn + partner.turn },
@@ -211,6 +251,11 @@ function partnerOf(spec: CharacterSpec, partner: Partner, main: Skeleton, view: 
           scaled(apply(turn, pointOf(skeleton, partner.to, own.view)), -1),
         )
   const placed: Vec3 = partner.ground === true ? [at[0], lowest(main) - lowest(skeleton), at[2]] : at
+  return { own, skeleton, turn, placed }
+}
+
+function partnerOf(spec: CharacterSpec, partner: Partner, main: Skeleton, view: View): Figure {
+  const { own, placed } = placementOf(spec, partner, main, view)
   const [dx, dy, dz] = project(placed, view)
   const figure = figureOf(own)
   const shift = (p: Flat): Flat => [p[0] + dx, p[1] + dy]
@@ -256,7 +301,7 @@ const things: readonly Act[] = ["ride", "push", "fall", "seat", "carry", "bag"]
 
 export function figureOf(spec: CharacterSpec): Figure {
   const { look } = spec
-  const { build, preset, thing, holding, hands, angles, skeleton } = posed(spec)
+  const { build, preset, thing, holding, hands, angles, skeleton, spot } = posed(spec)
   const view: View = { ...spec.view, centre: skeleton.joints.chest.at }
   const marked = [...new Set([...(preset.marks ?? []), ...spec.marks])] as Mark[]
   const outfit = outfitOf(look.outfit)
@@ -265,6 +310,7 @@ export function figureOf(spec: CharacterSpec): Figure {
     paint: outfit.paint[loft.name] ?? loft.paint,
   }))
   const held: { readonly side: Side; readonly strokes: readonly Stroke[] }[] = []
+  const wrapped: Partial<Record<Side, boolean>> = {}
   const pieces: Piece[] = lofts.map((loft) => {
     const widen = (build.widen as Readonly<Record<string, number>>)[loft.name.replace(/^(Left|Right) /, "")] ?? 1
     const shaped = shapedLoft(loft, skeleton, view, build.girth * widen * (outfit.widen[loft.name] ?? 1))
@@ -311,12 +357,24 @@ export function figureOf(spec: CharacterSpec): Figure {
     const group = `${title} arm`
     pieces[fore] = { ...pieces[fore]!, group }
     const wrist = skeleton.joints[`${side}Wrist`]
-    const drawn = drawHand(hands[side], side, { wrist, size: build.hand, view })
-    pieces.push({ ...drawn, depth: arm + f.smallest * f.middle, group })
+    const shape = hands[side]
+    const around =
+      holding[side] === undefined || !handGrip(shape).apart
+        ? undefined
+        : gripAt(side, { wrist, hand: build.hand, view, shape })
+    const { front, ...drawn } = drawHand(shape, side, { wrist, size: build.hand, view, around })
+    if (drawn.strokes.length > 0) pieces.push({ ...drawn, depth: arm + f.smallest * f.middle, group })
+    if (front.length > 0) pieces.push({ depth: arm + f.smallest, strokes: front, group })
+    wrapped[side] = front.length > 0 && drawn.strokes.some(({ name }) => name.endsWith("palm"))
   }
   const marks: Record<string, Flat> = { head: at, face: at }
   for (const side of sides)
-    marks[`${side}Grip`] = gripOf(side, { wrist: skeleton.joints[`${side}Wrist`], hand: build.hand, view }).at
+    marks[`${side}Grip`] = gripOf(side, {
+      wrist: skeleton.joints[`${side}Wrist`],
+      hand: build.hand,
+      view,
+      shape: hands[side],
+    }).at
   const [left, right] = [marks.leftGrip!, marks.rightGrip!]
   const shared =
     holding.left !== undefined &&
@@ -332,6 +390,7 @@ export function figureOf(spec: CharacterSpec): Figure {
         hand: build.hand,
         view,
         face: { at, near },
+        shape: hands[side],
       }),
     })
   }
@@ -343,8 +402,8 @@ export function figureOf(spec: CharacterSpec): Figure {
   const body = embody(dress(pieces, outfit, skeleton, view), skeleton, view, spec.light, clothes)
   const behindHand = (side: Side) =>
     (body.find(({ strokes }) => strokes.some(({ name }) => name === `${side === "left" ? "Left" : "Right"} palm`))
-      ?.depth ?? 0) -
-    f.smallest * f.thinnest
+      ?.depth ?? 0) +
+    f.smallest * f.thinnest * (wrapped[side] === true ? 1 : -1)
   for (const side of sides)
     marks[`${side}Foot`] = flat(
       plus(
@@ -367,57 +426,41 @@ export function figureOf(spec: CharacterSpec): Figure {
     )
     Object.assign(marks, drawn.marks)
   }
-  if (thing !== undefined && preset.partner !== undefined) {
-    const partner = partnerOf(spec, preset.partner, skeleton, view)
+  const touched = spec.touch === undefined ? undefined : touchPartner(spec.touch, build)
+  const second = touched ?? (thing === undefined ? undefined : preset.partner)
+  if (second !== undefined) {
+    const partner = partnerOf(spec, second, skeleton, view)
     owned.push(...partner.pieces.map((piece) => ({ piece, owner: "partner" })))
     Object.assign(marks, partner.marks)
+    if (
+      touched !== undefined &&
+      spot !== undefined &&
+      spec.touch !== undefined &&
+      project(spot.normal, view)[2] > seenAt(spec.touch)
+    ) {
+      const top = Math.max(...partner.pieces.map(({ depth }) => depth))
+      const reaching = owned.filter(({ piece, owner }) => owner === "self" && piece.group === "Right arm")
+      const low = Math.min(...reaching.map(({ piece }) => piece.depth))
+      for (const each of reaching)
+        owned[owned.indexOf(each)] = {
+          ...each,
+          piece: { ...each.piece, depth: each.piece.depth - low + top + f.smallest },
+        }
+    }
+  }
+  if (spot !== undefined) {
+    marks.touch = flat(spot.at, view)
+    marks.rightPalm = flat(palmOf(skeleton).at, view)
   }
   return { pieces: outlined(owned), marks }
 }
 
-const pointsOf = (d: string): readonly Flat[] => {
-  const numbers = d.match(/-?\d*\.?\d+(?:e-?\d+)?/g)?.map(Number) ?? []
-  return Array.from({ length: Math.floor(numbers.length / 2) }, (_, i): Flat => [numbers[i * 2]!, numbers[i * 2 + 1]!])
-}
-
-type Framed = { readonly pieces: readonly Piece[]; readonly marks: Readonly<Record<string, Flat>> }
-
-function frameOf({ pieces, marks }: Framed, shot: Shot, box: Box, held: readonly Side[]) {
-  const points = pieces.flatMap(({ strokes }) => strokes.flatMap(({ d }) => pointsOf(d)))
-  if (shot === "hands") {
-    const [a, b] = (held.length === 0 ? sides : held).map((side) => marks[`${side}Grip`] ?? [0, 0])
-    const [c, d] = [a!, b ?? a!]
-    const [cx, cy] = [(c[0] + d[0]) * f.middle, (c[1] + d[1]) * f.middle]
-    const reach = f.handsReach + Math.hypot(c[0] - d[0], c[1] - d[1]) * f.middle
-    const scale = Math.min(box.w, box.h) / (reach * 2)
-    return { scale, at: [box.w / 2 - scale * cx, box.h / 2 - scale * cy] as Flat }
-  }
-  const seen =
-    shot === "full"
-      ? points
-      : pieces.filter(({ bare }) => bare !== true).flatMap(({ strokes }) => strokes.flatMap(({ d }) => pointsOf(d)))
-  const top = Math.min(...seen.map(([, down]) => down)) - f.room
-  const lowest = (...names: string[]) => Math.max(...names.map((name) => marks[name]?.[1] ?? -Infinity))
-  const bottom = {
-    face: (marks.head?.[1] ?? 0) + f.faceDrop,
-    bust: lowest("chest") + f.bustDrop,
-    waist: lowest("pelvis") + f.waistDrop,
-    knees: lowest("leftKnee", "rightKnee") + f.kneeDrop,
-    full: Math.max(...points.map(([, down]) => down)) + f.room,
-  }[shot]
-  const inside = seen.filter(([, down]) => down >= top && down <= bottom)
-  const centre = marks.head?.[0] ?? 0
-  const face = shot === "face"
-  const least = face ? centre - f.faceReach : Math.min(...inside.map(([across]) => across)) - f.room
-  const most = face ? centre + f.faceReach : Math.max(...inside.map(([across]) => across)) + f.room
-  const scale = Math.min(box.h / (bottom - top), box.w / (most - least))
-  const lift = shot === "full" ? box.h / 2 - (scale * (top + bottom)) / 2 : -scale * top
-  return { scale, at: [box.w / 2 - (scale * (least + most)) / 2, lift] as Flat }
-}
-
 export function drawCharacter(spec: CharacterSpec, box: Box): readonly Stroke[] {
   const figure = figureOf(spec)
-  const held = sides.filter((side) => spec.holding?.[side] !== undefined)
+  const held =
+    figure.marks.touch === undefined
+      ? sides.filter((side) => spec.holding?.[side] !== undefined).map((side) => `${side}Grip`)
+      : ["rightPalm", "touch"]
   const place = frameOf(figure, spec.shot, box, held)
   const line = Math.min(place.scale, frameOf(figure, "bust", box, held).scale)
   return inked(figure.pieces, { contour: f.contour, interior: f.interior }).map((stroke) =>

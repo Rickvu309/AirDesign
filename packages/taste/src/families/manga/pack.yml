@@ -10,8 +10,8 @@ dependencies:
 enforce_folder_privacy: true
 visible_to: [packages/taste/src/families/face]
 public: [index.ts]
-max_public_names: 32
-max_lines: 3410
+max_public_names: 36
+max_lines: 3980
 layout: ["*.ts", "*.json", "testing/*.ts"]
 door:
   index.ts:
@@ -31,3 +31,4 @@ door:
     cast.ts: [characterCast]
     outfits.ts: [outfitNames]
     skeleton.ts: [poseJoints]
+    touch.ts: [touches]
