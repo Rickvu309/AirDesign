@@ -3,7 +3,7 @@ import { counts } from "../../tree/index.js"
 import { type Studio, type Surface } from "./studio-scene.js"
 import type { Raster } from "./studio-png.js"
 import { type Pass, camera, pixel, pixelCenter, resampler, sampling, sweep } from "./studio-depth.js"
-import { anchors, partAt } from "./studio-anchors.js"
+import { anchors, partAt, spotted } from "./studio-anchors.js"
 import { pinPoints } from "./studio-pin-point.js"
 import { inkLayer } from "./studio-ink.js"
 import { contact, floorBasis } from "./studio-floor.js"
@@ -351,7 +351,7 @@ export function rasterize(scene: Studio, quality: "drag" | "view" | "print") {
   if (lens) viewDepths(lens, [pass.depth, pass.glassDepth])
   const { x0, y0, x1, y1, width, scale } = pass
   const wanted = scene.pins.map(({ on }) => scene.names.indexOf(on))
-  const found = anchors(pass, clear ? wanted.filter((p) => !clear[p]) : wanted)
+  const { found, spots } = spotted(pass, clear ? wanted.filter((p) => !clear[p]) : wanted)
   const covers = clear ? wanted.filter((p) => clear[p]! > 0) : []
   if (covers.length) {
     const ids = pass.front.map((id, i) => (pass.ids[i] ? 0 : id))
@@ -369,13 +369,13 @@ export function rasterize(scene: Studio, quality: "drag" | "view" | "print") {
   const pins = scene.pins.flatMap(({ on }, at) => {
     const spot = exact[at]
     if (spot) return [{ point: spot, on, at }]
-    const i = found.get(scene.names.indexOf(on))
+    const part = scene.names.indexOf(on)
+    const i = found.get(part)
     if (i === undefined) return []
-    const point = [
-      x0 + ((i % width) + pixelCenter) / scale,
-      y0 + (Math.floor(i / width) + pixelCenter) / scale,
-    ] as const
-    return [{ point, on, at }]
+    const flat = (n: number) =>
+      [x0 + ((n % width) + pixelCenter) / scale, y0 + (Math.floor(n / width) + pixelCenter) / scale] as const
+    const spare = spots.get(part)
+    return [{ point: flat(i), on, at, ...(spare?.length ? { spots: spare.map(flat) } : {}) }]
   })
   const seam = quality === "print" ? edges(pass) : undefined
   const bitmap = shade(scene, pass, quality === "drag", quality !== "view", clear, seam, shadow)

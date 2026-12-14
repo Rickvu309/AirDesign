@@ -33,6 +33,7 @@ function compose(
         ...room.labels,
         heights: pins.map((p) => room.labels.heights[p.at]!),
       },
+      pins.map((p) => ("spots" in p ? p.spots : undefined)),
     )
   const marked = room.dimensions
   const first = lay([low, high])

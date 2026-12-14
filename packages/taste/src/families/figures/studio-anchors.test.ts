@@ -94,6 +94,16 @@ describe("studio pin anchors", () => {
     expect(rasterize(scene, "print").pins.map((p) => p.on)).toEqual(["Refill", "Spring"])
   })
 
+  it("offers spare spots only well inside the dot's own part, and none for an exact point", () => {
+    const drawn = draw(35)
+    for (const { on, spots } of drawn.pins) {
+      expect(spots?.length).toBeGreaterThan(8)
+      for (const spot of spots ?? []) expect(reach(drawn, spot, on === "Race")).toBeGreaterThanOrEqual(1)
+    }
+    const exact = draw(35, [race, balls], { pins: [{ on: "Race", label: "Rim", at: [0, 16, 4] }] })
+    expect(exact.pins.map((p) => [p.on, "spots" in p])).toEqual([["Race", false]])
+  })
+
   it("drops the dot on a part seen edge-on and restores it when the part turns to face the camera", () => {
     const { repeat: _, ...single } = balls
     const ball = { ...single, at: [0, 0, 9] }

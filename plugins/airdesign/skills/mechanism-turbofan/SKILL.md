@@ -81,7 +81,7 @@ const pins = [
   {on:"Fan",label:"Fan: " + fanBlades + " swept blades"},
   {on:"Bypass air",label:"Bypass duct: most of the air"},
   {on:"Booster 2",label:"Booster: " + booster + " stages"},
-  {on:"HP compressor 5",label:"Compressor: " + compressor + " stages"},
+  {on:"HP compressor 1",label:"Compressor: " + compressor + " stages"},
   {on:"Combustor",label:"Annular combustor"},
   {on:"HP turbine",label:"Turbine drives the compressor"},
   {on:"LP turbine 2",label:"Turbine drives the fan: " + turbine + " stages"}

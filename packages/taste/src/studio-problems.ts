@@ -96,11 +96,11 @@ export function studioProblems(
             },
           ]
         const size = across * picture.w
-        if (size <= 0 || size >= room.dot) return []
+        if (size <= 0 || size >= room.dot * 2) return []
         return [
           {
             code: "figure-pin-off",
-            says: `${quote(on)} is ${size.toFixed(1)} px across on the slide, no wider than the leader's dot, so the dot hides it. Scale ${quote(on)} by ${String(Math.ceil((room.dot * 2 * room.tenth) / size) / room.tenth)}, or pin a larger part.`,
+            says: `${quote(on)} is ${size.toFixed(1)} px across on the slide, under twice the leader's dot, so the dot and its ring hide it. Scale ${quote(on)} by ${String(Math.ceil((room.dot * 2 * room.tenth) / size) / room.tenth)}, or pin a larger part.`,
           },
         ]
       })
