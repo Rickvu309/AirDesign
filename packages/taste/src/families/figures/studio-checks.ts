@@ -46,7 +46,7 @@ const corners = [0, slot.second, slot.third] as const
 const idAt = slot.id
 const nine = slot.nine
 
-export type StudioProblem = {
+type StudioProblem = {
   readonly code: Extract<
     FigureProblem["code"],
     "figure-floating" | "figure-buried" | "figure-poking" | "figure-arrow-buried"
@@ -62,7 +62,7 @@ const named = (names: readonly string[]) =>
     : names.slice(0, grid.named).map(quote).join(", ") +
       (names.length > grid.named ? ` and ${String(names.length - grid.named)} more` : "")
 
-export function worldOf(scene: Studio) {
+function worldOf(scene: Studio) {
   const { world } = studioFrame(scene.camera)
   const { faces } = scene
   const out = new Float64Array((faces.length / stride) * nine)
@@ -76,7 +76,7 @@ export function worldOf(scene: Studio) {
   return out
 }
 
-export function bodiesOf(scene: Studio, world: Float64Array) {
+function bodiesOf(scene: Studio, world: Float64Array) {
   const index = new Map<number, number>()
   const bodies: Body[] = []
   const owner = new Int32Array(scene.faces.length / stride)
@@ -230,7 +230,7 @@ function across(a: Box, b: Box) {
   })
 }
 
-export function wall(world: Float64Array, body: Body, from: readonly number[], axis: number, sign: number) {
+function wall(world: Float64Array, body: Body, from: readonly number[], axis: number, sign: number) {
   let nearest = Infinity
   for (const t of body.triangles) {
     const o = t * nine
