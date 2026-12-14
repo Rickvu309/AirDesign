@@ -216,10 +216,10 @@ function sheet(
         )
         .join(
           "",
-        )}</g><text x="${String(c.x + 8)}" y="${String(y + 16)}" font-size="13" font-family="sans-serif" fill="#111">${c.label}</text><text x="${String(c.x + 4)}" y="${String(y + c.h - 8)}" font-size="11" font-family="sans-serif" fill="#444">${c.row}</text></g>`
+        )}</g><text x="${String(c.x + 8)}" y="${String(y + 16)}" font-size="13" font-family="sans-serif" fill="${colour.ink}">${c.label}</text><text x="${String(c.x + 4)}" y="${String(y + c.h - 8)}" font-size="11" font-family="sans-serif" fill="${colour.shade}">${c.row}</text></g>`
     })
     .join("")
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${String(w)}" height="${String(h)}" viewBox="0 0 ${String(w)} ${String(h)}"><rect width="100%" height="100%" fill="#f4f1ea"/><text x="8" y="18" font-size="14" font-family="sans-serif" fill="#111">${title}</text>${body}</svg>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${String(w)}" height="${String(h)}" viewBox="0 0 ${String(w)} ${String(h)}"><rect width="100%" height="100%" fill="${page}"/><text x="8" y="18" font-size="14" font-family="sans-serif" fill="${colour.ink}">${title}</text>${body}</svg>`
 }
 
 async function png(svg: string): Promise<Buffer> {
