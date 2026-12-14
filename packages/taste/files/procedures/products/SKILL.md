@@ -9,3 +9,5 @@ Read one recipe with `airdesign_read_skill({ name: "product-camera" })`. Change 
 
 - A rangefinder: `product-camera`. A wristwatch: `product-watch`. A phone: `product-phone`. Earbuds in a case: `product-earbuds`.
 - A court shoe: `product-sneaker`. A chair: `product-chair`. An espresso machine: `product-espresso`. A desk lamp: `product-lamp`.
+- A glass kettle: `product-kettle`. Over-ear headphones: `product-headphones`. A smart speaker: `product-speaker`. A game controller: `product-controller`.
+- A camera drone: `product-drone`. A smartwatch: `product-smartwatch`. An electric toothbrush: `product-toothbrush`. A mechanical keyboard: `product-keyboard`.
