@@ -56,7 +56,9 @@ function castLook(name: string, taken: readonly Fields[] = []): Readonly<Record<
     const others = taken.map((other) => filled(other))
     const apart = others.every((other) => alikeLooks(look, other).length === 0)
     const hairFree = others.every((other) => other.hair !== look.hair)
-    const openFace = others.every((other) => other.face !== look.face)
+    const openFace = taken.every(
+      (other) => (typeof other.face === "string" ? other.face : lookDefault.face) !== look.face,
+    )
     if (openFace && hairFree && apart) return look
     if (openFace && apart) faceFree ??= look
   }
