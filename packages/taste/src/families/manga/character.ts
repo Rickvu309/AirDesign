@@ -2,7 +2,7 @@ import art from "./art.json" with { type: "json" }
 import { type Loft, bodyLofts, embody, shapedLoft, trimOf } from "./body.js"
 import type { Clothes } from "./garments.js"
 import { mangaFacts as f } from "./facts.js"
-import { frameOf, pointsOf } from "./frame.js"
+import { frameOf } from "./frame.js"
 import { type HairInk, type HairStyle, type Headwear, drawHair } from "./hair.js"
 import { type FaceName } from "./face.js"
 import { type HandShape, drawHand, handGrip } from "./hands.js"
@@ -10,6 +10,7 @@ import { type HeldName, bladeOf, gripAt, gripOf, handFor, heldStrokes, raiseOf }
 import { type EyeStyle, type Expression, type Mark, drawHead } from "./head.js"
 import { type Piece, type Stroke, inked, moved } from "./ink.js"
 import { type OutfitName, dress, outfitOf } from "./outfits.js"
+import { type Owned, outlined } from "./overlap.js"
 import { type Partner, type PoseName, bladeFor, poses, thingOf } from "./poses.js"
 import {
   type Angles,
@@ -275,28 +276,6 @@ function partnerOf(spec: CharacterSpec, partner: Partner, main: Skeleton, view: 
       ]),
     ),
   }
-}
-
-type Owned = { readonly piece: Piece; readonly owner: string }
-type Bounds = readonly [number, number, number, number]
-const boundsOf = ({ strokes }: Piece): Bounds => {
-  const points = strokes.flatMap(({ d }) => pointsOf(d))
-  const xs = points.map(([x]) => x)
-  const ys = points.map(([, y]) => y)
-  return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]
-}
-const meets = ([a0, a1, a2, a3]: Bounds, [b0, b1, b2, b3]: Bounds) => a0 < b2 && b0 < a2 && a1 < b3 && b1 < a3
-
-function outlined(owned: readonly Owned[]): readonly Piece[] {
-  if (owned.every(({ owner }) => owner === "self")) return owned.map(({ piece }) => piece)
-  const bounds = owned.map(({ piece }) => boundsOf(piece))
-  return owned.map(({ piece, owner }, i) => {
-    if (piece.group !== undefined || piece.bare === true) return piece
-    const over = owned.some(
-      (other, k) => other.owner !== owner && other.piece.depth < piece.depth && meets(bounds[i]!, bounds[k]!),
-    )
-    return over ? { ...piece, group: `${owner} ${String(i)}` } : piece
-  })
 }
 
 const things: readonly Act[] = ["ride", "push", "fall", "seat", "carry", "bag"]
