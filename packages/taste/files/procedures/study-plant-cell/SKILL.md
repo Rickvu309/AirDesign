@@ -5,7 +5,7 @@ description: "Run this to open a plant cell and compare its wall, vacuole and ch
 
 # Plant cell
 
-The front half of the cell is removed. A plant cell has a cellulose wall outside its membrane, a large central vacuole and chloroplasts. An animal cell has none of these (see `study-cell`). Organelles are enlarged and fewer than in a real cell.
+The front half of the cell is removed. A plant cell has a cellulose wall outside its membrane, a large central vacuole and chloroplasts. An animal cell has none of these (see `study-animal-cell`). Organelles are enlarged and fewer than in a real cell.
 
 ```
 const slide = insert({kind:"slide"});
