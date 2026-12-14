@@ -297,10 +297,10 @@ it("keeps the guide's sound effect inside a slanted panel and names the move for
     return problems.filter(({ code }) => code === "sound-cut")
   }
   expect(
-    await cutsWith('add(p2, "sound-effect", [0.04, 0.06, 0.3, 0.22], { text: "XOẠT!", arc: 8, grow: 1.3 });'),
+    await cutsWith('add(p3, "sound-effect", [0.04, 0.7, 0.3, 0.22], { text: "XOẠT!", arc: 8, grow: 1.3 });'),
   ).toEqual([])
   const cuts = await cutsWith(
-    'insert({ kind: "block", block: "sound-effect", parent: p2.frame, box: { x: p2.w * 0.04, y: p2.h * 0.06, w: p2.w * 0.3, h: p2.h * 0.22 }, text: "XOẠT!" });',
+    'insert({ kind: "block", block: "sound-effect", parent: p3.frame, box: { x: p3.w * 0.04, y: p3.h * 0.7, w: p3.w * 0.3, h: p3.h * 0.22 }, text: "XOẠT!" });',
   )
   expect(cuts).toHaveLength(1)
   expect(cuts[0]!.note).toMatch(
