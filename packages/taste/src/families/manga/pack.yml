@@ -13,7 +13,7 @@ enforce_folder_privacy: true
 visible_to: [packages/taste/src/families/backdrops, packages/taste/src/families/face]
 public: [index.ts]
 max_public_names: 42
-max_lines: 4470
+max_lines: 5020
 layout: ["*.ts", "*.json", "testing/*.ts"]
 door:
   index.ts:

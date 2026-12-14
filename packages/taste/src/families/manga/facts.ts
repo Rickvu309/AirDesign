@@ -36,6 +36,8 @@ export const mangaFacts = counts({
   waistDrop: 0.1,
   kneeDrop: 0.25,
   faceReach: 0.8,
+  eyesReach: 0.2,
+  mouthReach: 0.16,
   handsReach: 0.55,
   backPart: 0.6,
   headLead: 0.05,
@@ -46,4 +48,6 @@ export const mangaFacts = counts({
   pointChars: 14,
   rounding: 10_000,
   smallest: 0.01,
+  scriptLight: 72,
+  colourLayers: 48,
 })

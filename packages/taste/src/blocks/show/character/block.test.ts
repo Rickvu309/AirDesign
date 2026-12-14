@@ -414,6 +414,11 @@ describe("a cast name", () => {
     expect(character.guidance).toContain("which face")
   })
 
+  it("paints a colour script on a face, a bust, an eye crop and a mouth crop", () => {
+    for (const shot of ["face", "bust", "eyes", "mouth"] as const)
+      expect(shapes(tree({ light: "dusk", shot })), shot).toBeLessThanOrEqual(168)
+  })
+
   it("paints a colour script, and a redraw to a number puts the ink back", () => {
     const rain = scriptOf("rain")
     const room = { w: 220, h: 400 }

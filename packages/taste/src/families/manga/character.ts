@@ -11,6 +11,7 @@ import { colourFx, ordered } from "../fx/index.js"
 import { type HeldName, bladeOf, gripAt, gripOf, handFor, heldStrokes, raiseOf } from "./held.js"
 import { type FxName, type ScriptName, scripts } from "./scripts.js"
 import { type EyeStyle, type Expression, type Mark, drawHead } from "./head.js"
+import { coloured } from "./colour.js"
 import { type Piece, type Stroke, inked, moved } from "./ink.js"
 import { wash } from "./wash.js"
 import { type OutfitName, dress, outfitOf } from "./outfits.js"
@@ -43,7 +44,7 @@ import { type Flat, type Vec3, type View, about, apply, flat, nearness, plus, pr
 
 export type BuildName = keyof typeof builds
 export const buildNames = Object.keys(builds) as readonly BuildName[]
-export const shots = ["hands", "face", "bust", "waist", "knees", "full"] as const
+export const shots = ["eyes", "mouth", "hands", "face", "bust", "waist", "knees", "full"] as const
 export type Shot = (typeof shots)[number]
 
 export type Look = {
@@ -92,6 +93,8 @@ export const characterCaps = {
   lean: f.lean,
   marks: f.marks,
   axes: f.axes,
+  scriptLight: f.scriptLight,
+  colourLayers: f.colourLayers,
 }
 
 export function characterCap(spec: CharacterSpec): number {
@@ -461,6 +464,9 @@ export function drawCharacter(spec: CharacterSpec, box: Box): readonly Stroke[] 
     moved(stroke, { ...place, line }),
   )
   if (spec.script === undefined) return drawn
-  const washed = wash(drawn, spec.script, spec.light ?? counts({ rest: 45 }).rest)
-  return ordered(colourFx(washed, scripts[spec.script], spec.fx ?? [], box), washed)
+  const painted = coloured(drawn, spec)
+  const light = spec.light ?? counts({ rest: 45 }).rest
+  const ground = wash(drawn, spec.script, light).find((stroke) => stroke.name === "Ground shadow")
+  const body = ground === undefined ? painted : [ground, ...painted]
+  return ordered(colourFx(body, scripts[spec.script], spec.fx ?? [], box), body)
 }
