@@ -842,6 +842,7 @@
     "sizing.cellArchitecture.minimum.h": 680,
     "sizing.cellArchitecture.growth": 1.2,
     "sizing.hpcCluster.allocationInset": 120,
+    "sizing.hpcCluster.tightBus": 0,
     "sizing.containerView.card.w": 248,
     "sizing.componentView.across": 2,
     "sizing.containerView.across": 2,
@@ -1023,6 +1024,7 @@
     "sizing.zoneService.hub": 128,
     "sizing.zoneService.compactHub": 112,
     "sizing.hpcCluster.fieldRole": 340,
+    "sizing.hpcCluster.tightBus": 1,
     "sizing.kubernetesCluster.fieldRole": 240,
     "sizing.kubernetesCluster.ruleTrim": 12,
     "sizing.dynamicView.minimum.w": "{layout.region.body.w}"

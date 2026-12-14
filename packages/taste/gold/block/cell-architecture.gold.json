@@ -13,7 +13,7 @@
       "at": "2026-12-14"
     },
     "clinical.dense.standard": {
-      "data": "sha256:c6dcdb11a7b074523fa98378bc6c66f8528b769fb41e5242a838ceb1b0cf0086",
+      "data": "sha256:3661e7ea4a3f112ec77581cd88223a2327a0806552d87bc8bb9eb520396400b6",
       "by": "no judge",
       "at": "2026-12-14"
     },
@@ -33,7 +33,7 @@
       "at": "2026-12-14"
     },
     "consulting.dense.standard": {
-      "data": "sha256:a68ff9f2f7d0ecafd9f2f8267fc6d1042fe8739304ca89ca2c34bad379d7ee3e",
+      "data": "sha256:103a0342542a5cf3b8ffe03316ea9082b6ba3f02762d45c925e3ca9d2a34ca85",
       "by": "no judge",
       "at": "2026-12-14"
     },
@@ -83,7 +83,7 @@
       "at": "2026-12-14"
     },
     "midnight.briefing.standard": {
-      "data": "sha256:90c8970a3c3952847b1458b48a8f8b50688f242e7588033cfbc44276baf76ee8",
+      "data": "sha256:55fbe0dcf956b354296ef4aeb83a6b4d737de41afd4d3782579cf03fb7ba4b91",
       "by": "no judge",
       "at": "2026-12-14"
     },
@@ -93,7 +93,7 @@
       "at": "2026-12-14"
     },
     "midnight.growth.standard": {
-      "data": "sha256:ce8db25e35f3e5896986b21d907d7cbe31f4396fee84a0f42261c55e9a33815b",
+      "data": "sha256:f8a0d7feaf6072a3fbcf75460dc4489a2c9daad8b6c2d6807174160782f15cf0",
       "by": "no judge",
       "at": "2026-12-14"
     },
@@ -103,7 +103,7 @@
       "at": "2026-12-14"
     },
     "midnight.standard": {
-      "data": "sha256:398213a5b0e20c62ea036aadbe265f32a689ffc53044df59670ad0d3c23aa96b",
+      "data": "sha256:06d4c919f560807c9ff7c2ad6fa82b4eeb578ede0ee47e3065e3e6471cc788e6",
       "by": "no judge",
       "at": "2026-12-14"
     },
@@ -123,7 +123,7 @@
       "at": "2026-12-14"
     },
     "neutral.dense.standard": {
-      "data": "sha256:81468c46443993ba29ab63d1c817280b33a3cde5c44fae14dc25c83f13ede8ab",
+      "data": "sha256:ecb2536b343a6170840729d400e3c64c3d7b963497132031fe1698fad953555b",
       "by": "no judge",
       "at": "2026-12-14"
     },
@@ -143,7 +143,7 @@
       "at": "2026-12-14"
     },
     "technical.dense.standard": {
-      "data": "sha256:2e076e0a4e8ddb67988bdaa04deaf263ae6ff6b8b81b34ed8aba5f951ed4d850",
+      "data": "sha256:320a777d6ef28b3ee9f629067b5bd1fb6f0f443fc1c5c212e645238807947d94",
       "by": "no judge",
       "at": "2026-12-14"
     },

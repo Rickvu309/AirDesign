@@ -90,7 +90,7 @@ export const hpcCluster = defineBlock({
   ].join("\n\n"),
   layout: "graph",
   fill: (props, kit) =>
-    formOf(props) === "poster" ? [] : zoneFills(kit, props).slice(zoneGrowth(kit, props).length - 1),
+    formOf(props) === "poster" ? [] : zoneFills(kit, props).slice(Math.max(0, zoneGrowth(kit, props).length - 1)),
   formOf,
   minimum: { w: "{sizing.hpcCluster.minimum.w}", h: "{sizing.hpcCluster.minimum.h}" },
   props: {
@@ -183,7 +183,7 @@ export const hpcCluster = defineBlock({
                   departure: "middle" as const,
                   landing: "middle" as const,
                 })),
-                "{space.200}",
+                kit.number("{sizing.hpcCluster.tightBus}") > 0 ? "{space.050}" : "{space.200}",
               ),
         ]),
       ])

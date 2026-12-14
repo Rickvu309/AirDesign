@@ -24,5 +24,7 @@
   "sizing.zoneService.compactTile": 88,
   "sizing.zoneService.rowTile": 64,
   "sizing.zoneService.narrowest": 180,
-  "sizing.zoneService.stepLines": 2
+  "sizing.zoneService.stepLines": 2,
+  "sizing.zoneService.rowGap": 12,
+  "sizing.zoneService.walkRoom": 16
 }

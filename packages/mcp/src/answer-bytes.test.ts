@@ -75,7 +75,7 @@ async function largestAnswers(kitPageNames: Iterable<string>): Promise<{
 }
 
 const statedBytes = {
-  airdesign_execute: 26_000,
+  airdesign_execute: 27_000,
   airdesign_get_app_state: 1_000,
   airdesign_get_style: 8_000,
   airdesign_read_skill: 24_000,
@@ -85,7 +85,7 @@ const statedBytes = {
 
 const capReasons: Readonly<Record<string, string>> = {
   airdesign_execute:
-    "service cards draw a tile, an icon and name, role and technology lines (largest: hpc-cluster-research get(), 24,711 bytes); a cleanup unit folds those lines into one text layer in the shared service tile and returns the cap to 24,000",
+    "service cards draw a tile, an icon and name, role and technology lines, and a numbered walkthrough draws a step marker with its action and protocol (largest: dynamic-view-banking-sign-in get(), 26,143 bytes); a cleanup unit folds those lines into one text layer in the shared service tile and returns the cap to 24,000",
 }
 
 const warnedShare = 0.9

@@ -1,7 +1,7 @@
 {
   "block": "architecture",
   "variant": "zoned",
-  "definition": "sha256:bff38c27235267bfde4821b73b5d5b56eeb5794b595abe252c7439c1aebed935",
+  "definition": "sha256:9dd489d202214363651098ca50435fe1b0cc59c5a4affcaeca299d98ca163cd1",
   "checklist": "sha256:5cecc9b9cb4bf12034a8c62224017c8c93fdb5aa3a5d3e590897ade91b811aa9",
   "judge": {
     "vendor": "anthropic",
@@ -9,41 +9,41 @@
   },
   "date": "2026-12-14",
   "images": {
-    "house": "sha256:9ffcbdd42a3ad40b1f3666f4cce78ccbcf196ca9acdae2d03c99a8aec8f29601"
+    "house": "sha256:85ffac97151f3b8ec41fea13213d3a7a0363048d4bd1bff8d7f9af060e62d547"
   },
   "answers": {
     "house": {
       "architecture-key": {
         "answer": "yes",
-        "evidence": "Both blue arrows carry in-place labels (Gets status / Forwards ID with HTTPS), dark icon tiles are named beneath, zones are titled; no unlabelled mark, so no key is needed and none is drawn."
+        "evidence": "Every mark is labelled in place: blue arrows carry 'Gets status HTTPS' and 'Forwards ID HTTPS', zones carry names, and the dark tiles on the blue route are named Web shop, Gateway and Orders API; no key is drawn or needed."
       },
       "architecture-one-way-lines": {
         "answer": "yes",
-        "evidence": "Two blue lines, Web shop to Gateway and Gateway to Orders API, each with a single arrowhead at the dependency end; no bidirectional line."
+        "evidence": "Two blue lines, each with a single arrowhead at the right end: Web shop to Gateway and Gateway to Orders API; no line has heads at both ends."
       },
       "architecture-line-labels": {
         "answer": "yes",
-        "evidence": "Lines are labelled 'Gets status' and 'Forwards ID', each stating intent, reading in arrow direction, more specific than 'Uses'."
+        "evidence": "Line labels are 'Gets status' and 'Forwards ID' in bold blue, each stating intent, reading in arrow direction and longer than a bare 'Uses'."
       },
       "architecture-protocol": {
         "answer": "yes",
-        "evidence": "Both lines between separately running pieces carry 'HTTPS' in grey under the intent label."
+        "evidence": "Both lines between separately running pieces carry a grey 'HTTPS' protocol line under the intent label."
       },
       "architecture-one-level": {
         "answer": "yes",
-        "evidence": "Only three elements at one level (Web shop, Gateway, Orders API) inside network zones; no internals drawn."
+        "evidence": "Only three containers appear (Web shop, Gateway, Orders API), each with one description line and a technology; no internal components are drawn."
       },
       "architecture-group-named": {
         "answer": "yes",
-        "evidence": "Boundaries are titled 'Order network', 'Public subnet' and 'Private subnet'; the Internet zone is also named by a label above Web shop."
+        "evidence": "The outer boundary is titled 'Order network' and the two grey bands are titled 'Public subnet' and 'Private subnet'; 'Internet' is a caption above Web shop, not a boundary."
       },
       "architecture-consistent-lines": {
         "answer": "yes",
-        "evidence": "Both relationships use the same solid blue line with one filled arrowhead and the same label style; no differing line types."
+        "evidence": "Both relationships use the same solid blue line weight and filled triangle arrowhead; the lines are the same kind and nothing else is drawn differently."
       },
       "architecture-group-enclosure": {
         "answer": "yes",
-        "evidence": "Gateway sits inside a grey 'Public subnet' panel and Orders API inside a 'Private subnet' panel, both enclosed by the outlined 'Order network' box; the Web shop sits outside, labelled Internet."
+        "evidence": "Gateway sits inside the Public subnet band and Orders API inside the Private subnet band, both enclosed by the Order network outline; Web shop is outside, labelled Internet."
       }
     }
   },
@@ -960,6 +960,50 @@
           "architecture-group-enclosure": {
             "answer": "no",
             "evidence": "Gateway and Orders API sit inside grey subnet bands within the Order network outline, but Web shop's 'Internet' group is marked only by a text label above the tile, with no enclosing boundary."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:bff38c27235267bfde4821b73b5d5b56eeb5794b595abe252c7439c1aebed935",
+      "checklist": "sha256:5cecc9b9cb4bf12034a8c62224017c8c93fdb5aa3a5d3e590897ade91b811aa9",
+      "images": {
+        "house": "sha256:9ffcbdd42a3ad40b1f3666f4cce78ccbcf196ca9acdae2d03c99a8aec8f29601"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "architecture-key": {
+            "answer": "yes",
+            "evidence": "Both blue arrows carry in-place labels (Gets status / Forwards ID with HTTPS), dark icon tiles are named beneath, zones are titled; no unlabelled mark, so no key is needed and none is drawn."
+          },
+          "architecture-one-way-lines": {
+            "answer": "yes",
+            "evidence": "Two blue lines, Web shop to Gateway and Gateway to Orders API, each with a single arrowhead at the dependency end; no bidirectional line."
+          },
+          "architecture-line-labels": {
+            "answer": "yes",
+            "evidence": "Lines are labelled 'Gets status' and 'Forwards ID', each stating intent, reading in arrow direction, more specific than 'Uses'."
+          },
+          "architecture-protocol": {
+            "answer": "yes",
+            "evidence": "Both lines between separately running pieces carry 'HTTPS' in grey under the intent label."
+          },
+          "architecture-one-level": {
+            "answer": "yes",
+            "evidence": "Only three elements at one level (Web shop, Gateway, Orders API) inside network zones; no internals drawn."
+          },
+          "architecture-group-named": {
+            "answer": "yes",
+            "evidence": "Boundaries are titled 'Order network', 'Public subnet' and 'Private subnet'; the Internet zone is also named by a label above Web shop."
+          },
+          "architecture-consistent-lines": {
+            "answer": "yes",
+            "evidence": "Both relationships use the same solid blue line with one filled arrowhead and the same label style; no differing line types."
+          },
+          "architecture-group-enclosure": {
+            "answer": "yes",
+            "evidence": "Gateway sits inside a grey 'Public subnet' panel and Orders API inside a 'Private subnet' panel, both enclosed by the outlined 'Order network' box; the Web shop sits outside, labelled Internet."
           }
         }
       }

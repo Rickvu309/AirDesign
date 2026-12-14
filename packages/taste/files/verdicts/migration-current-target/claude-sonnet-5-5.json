@@ -1,6 +1,6 @@
 {
   "block": "migration-current-target",
-  "definition": "sha256:5d4c0dfe58ca9bae12901dff11d97465666ebaa4629ec3dc73f7b3d9d12a6b4a",
+  "definition": "sha256:75258f6813b3a27888300367cd538777dbc108dd72d5e7e5ca751a58e9bb3e56",
   "checklist": "sha256:24e6aa27f2ec09e8edb1fbcc7bbd6f138782216ce66689fa1c9904e9ec3ffe59",
   "judge": {
     "vendor": "anthropic",
@@ -8,41 +8,41 @@
   },
   "date": "2026-12-14",
   "images": {
-    "house": "sha256:9b354450a82c8f72d7a003c9805badda4cdcade1a554dd5b2d93c38054ced767"
+    "house": "sha256:c8c1d05ba6edd74879ffa3a5dece1937c0c570c2011022c9100e76441e9ba05b"
   },
   "answers": {
     "house": {
       "migration-current-target-one-workload": {
         "answer": "yes",
-        "evidence": "Both rows show the same order system at the same part level: Order website, a middle service, Order database."
+        "evidence": "Both rows show the same order workload with one tile each for website, a middle service and the order database, all at the same level of detail."
       },
       "migration-current-target-paired-zones": {
         "answer": "yes",
-        "evidence": "Separate grey tabs read 'Current' and 'Target', and the Web, Services and Data column headers line up over both rows, with Order database at the same right-hand position in each."
+        "evidence": "Separate tabs read 'Current' and 'Target' and the Web, Services and Data columns line up in the same left-to-right positions in both rows."
       },
       "migration-current-target-part-identity": {
         "answer": "yes",
-        "evidence": "Stable IDs appear in both panels: Order website ID 1 is Nginx in Current and App Service in Target, and Order database ID 3 is in both, so the renamed or replaced part matches. Nightly export ID 2 and Order events ID 4 each appear once."
+        "evidence": "ID 1 appears on Order website in both rows despite the Nginx-to-App Service change, ID 3 on Order database in both, while ID 2 and ID 4 each appear once."
       },
       "migration-current-target-delta-meaning": {
         "answer": "yes",
-        "evidence": "Every part has a mark word with its ID: 'Replaced, ID 1', 'Removed, ID 2', 'Kept, ID 3' and 'Added, ID 4'."
+        "evidence": "Each tile has a keyed word line: 'Replaced, ID 1', 'Removed, ID 2', 'Kept, ID 3' and 'Added, ID 4'."
       },
       "migration-current-target-added-and-removed": {
         "answer": "yes",
-        "evidence": "'Removed, ID 2' on Nightly export sits only in the Current row, and 'Added, ID 4' on Order events sits only in the Target row."
+        "evidence": "'Removed, ID 2' for Nightly export appears only in the Current row, and 'Added, ID 4' for Order events appears only in the Target row."
       },
       "migration-current-target-delta-readable": {
         "answer": "yes",
-        "evidence": "The marks are written words (Replaced, Removed, Kept, Added) in bold text, so they stay readable without fill colour."
+        "evidence": "The change is carried by words (Replaced, Removed, Kept, Added) beside the ID, so it stays readable in greyscale; the blue outline on changed icons is only reinforcement."
       },
       "migration-current-target-notation-key": {
         "answer": "yes",
-        "evidence": "The only marks are the blue icon borders on changed parts and thin grey borders on the kept database; each part also carries its change word in place, so no line or mark is left unexplained."
+        "evidence": "The blue square border on changed icons is paired with a blue Replaced, Removed or Added word in the tile, and kept tiles have a thin grey border with 'Kept'; no mark is unexplained."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title on white, blue change words and grey detail text on pale grey panels; all look above 4.5:1."
+        "evidence": "Headline 'Azure keeps the order database and removes the nightly export' is near-black on white, and the grey column and tab labels are dark enough to read."
       }
     }
   },
@@ -459,6 +459,50 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Names and status are near-black on white; the grey technology line (Nginx, Python) is mid-dark grey, around 5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:5d4c0dfe58ca9bae12901dff11d97465666ebaa4629ec3dc73f7b3d9d12a6b4a",
+      "checklist": "sha256:24e6aa27f2ec09e8edb1fbcc7bbd6f138782216ce66689fa1c9904e9ec3ffe59",
+      "images": {
+        "house": "sha256:9b354450a82c8f72d7a003c9805badda4cdcade1a554dd5b2d93c38054ced767"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "migration-current-target-one-workload": {
+            "answer": "yes",
+            "evidence": "Both rows show the same order system at the same part level: Order website, a middle service, Order database."
+          },
+          "migration-current-target-paired-zones": {
+            "answer": "yes",
+            "evidence": "Separate grey tabs read 'Current' and 'Target', and the Web, Services and Data column headers line up over both rows, with Order database at the same right-hand position in each."
+          },
+          "migration-current-target-part-identity": {
+            "answer": "yes",
+            "evidence": "Stable IDs appear in both panels: Order website ID 1 is Nginx in Current and App Service in Target, and Order database ID 3 is in both, so the renamed or replaced part matches. Nightly export ID 2 and Order events ID 4 each appear once."
+          },
+          "migration-current-target-delta-meaning": {
+            "answer": "yes",
+            "evidence": "Every part has a mark word with its ID: 'Replaced, ID 1', 'Removed, ID 2', 'Kept, ID 3' and 'Added, ID 4'."
+          },
+          "migration-current-target-added-and-removed": {
+            "answer": "yes",
+            "evidence": "'Removed, ID 2' on Nightly export sits only in the Current row, and 'Added, ID 4' on Order events sits only in the Target row."
+          },
+          "migration-current-target-delta-readable": {
+            "answer": "yes",
+            "evidence": "The marks are written words (Replaced, Removed, Kept, Added) in bold text, so they stay readable without fill colour."
+          },
+          "migration-current-target-notation-key": {
+            "answer": "yes",
+            "evidence": "The only marks are the blue icon borders on changed parts and thin grey borders on the kept database; each part also carries its change word in place, so no line or mark is left unexplained."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title on white, blue change words and grey detail text on pale grey panels; all look above 4.5:1."
           }
         }
       }

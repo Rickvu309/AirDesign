@@ -1,6 +1,6 @@
 {
   "block": "migration-current-target",
-  "definition": "sha256:5d4c0dfe58ca9bae12901dff11d97465666ebaa4629ec3dc73f7b3d9d12a6b4a",
+  "definition": "sha256:75258f6813b3a27888300367cd538777dbc108dd72d5e7e5ca751a58e9bb3e56",
   "checklist": "sha256:24e6aa27f2ec09e8edb1fbcc7bbd6f138782216ce66689fa1c9904e9ec3ffe59",
   "judge": {
     "vendor": "anthropic",
@@ -8,41 +8,41 @@
   },
   "date": "2026-12-14",
   "images": {
-    "house": "sha256:9b354450a82c8f72d7a003c9805badda4cdcade1a554dd5b2d93c38054ced767"
+    "house": "sha256:c8c1d05ba6edd74879ffa3a5dece1937c0c570c2011022c9100e76441e9ba05b"
   },
   "answers": {
     "house": {
       "migration-current-target-one-workload": {
         "answer": "yes",
-        "evidence": "Both panels show the order system's three tier parts (website, service, database) each as one icon tile with type and technology."
+        "evidence": "Both rows show the same order workload at service level: an order website, a services-column part and an Order database, each with a role and technology line."
       },
       "migration-current-target-paired-zones": {
         "answer": "yes",
-        "evidence": "Separate 'Current' and 'Target' tabbed panels share Web, Services and Data column headings, with each zone in the same column position."
+        "evidence": "Separate 'Current' and 'Target' tabs head the two bands, and the shared column headings Web, Services and Data put matching parts at the same x positions in both rows."
       },
       "migration-current-target-part-identity": {
         "answer": "yes",
-        "evidence": "Order website carries ID 1 and Order database ID 3 in both panels; the website's Nginx-to-App Service change keeps ID 1."
+        "evidence": "Order website carries ID 1 in both panels even though its technology changes from Nginx to App Service, and Order database carries ID 3 in both; ID 2 and ID 4 each appear once."
       },
       "migration-current-target-delta-meaning": {
         "answer": "yes",
-        "evidence": "Every tile has a change word: 'Replaced, ID 1', 'Removed, ID 2', 'Kept, ID 3', 'Added, ID 4'."
+        "evidence": "Every tile has a change word: Replaced, ID 1 (both rows), Removed, ID 2 (Nightly export), Added, ID 4 (Order events) and Kept, ID 3 (Order database in both rows)."
       },
       "migration-current-target-added-and-removed": {
         "answer": "yes",
-        "evidence": "'Nightly export Removed, ID 2' appears only in Current and 'Order events Added, ID 4' only in Target, both in the Services column."
+        "evidence": "'Removed, ID 2' Nightly export appears only in the Current row, and 'Added, ID 4' Order events appears only in the Target row, in the same Services column."
       },
       "migration-current-target-delta-readable": {
         "answer": "yes",
-        "evidence": "Change state is spelled out as words (Replaced, Removed, Kept, Added), readable without the blue colour."
+        "evidence": "The change is spelled out in words (Replaced, Removed, Added, Kept) next to each tile, so it survives without the blue colour or the blue tile borders."
       },
       "migration-current-target-notation-key": {
         "answer": "yes",
-        "evidence": "Blue icon borders appear only beside blue change words (Replaced/Removed/Added) while Kept tiles have grey borders, so each border is explained by its in-place label; no route lines."
+        "evidence": "The blue square borders around the Nginx, Python, App Service and Service Bus icons each sit beside a blue change word (Replaced, Removed, Added), while the grey-bordered elephant tiles sit beside 'Kept, ID 3', so each border is read from its label in place."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Navy title on white, and navy names, bold blue change words and grey tech lines on pale grey panels all exceed 4.5:1."
+        "evidence": "The headline 'Azure keeps the order database and removes the nightly export' is bold dark navy on white, well above 4.5:1."
       }
     }
   },
@@ -459,6 +459,50 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Card names black on white; grey tech names such as 'Nginx' remain readable on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:5d4c0dfe58ca9bae12901dff11d97465666ebaa4629ec3dc73f7b3d9d12a6b4a",
+      "checklist": "sha256:24e6aa27f2ec09e8edb1fbcc7bbd6f138782216ce66689fa1c9904e9ec3ffe59",
+      "images": {
+        "house": "sha256:9b354450a82c8f72d7a003c9805badda4cdcade1a554dd5b2d93c38054ced767"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "migration-current-target-one-workload": {
+            "answer": "yes",
+            "evidence": "Both panels show the order system's three tier parts (website, service, database) each as one icon tile with type and technology."
+          },
+          "migration-current-target-paired-zones": {
+            "answer": "yes",
+            "evidence": "Separate 'Current' and 'Target' tabbed panels share Web, Services and Data column headings, with each zone in the same column position."
+          },
+          "migration-current-target-part-identity": {
+            "answer": "yes",
+            "evidence": "Order website carries ID 1 and Order database ID 3 in both panels; the website's Nginx-to-App Service change keeps ID 1."
+          },
+          "migration-current-target-delta-meaning": {
+            "answer": "yes",
+            "evidence": "Every tile has a change word: 'Replaced, ID 1', 'Removed, ID 2', 'Kept, ID 3', 'Added, ID 4'."
+          },
+          "migration-current-target-added-and-removed": {
+            "answer": "yes",
+            "evidence": "'Nightly export Removed, ID 2' appears only in Current and 'Order events Added, ID 4' only in Target, both in the Services column."
+          },
+          "migration-current-target-delta-readable": {
+            "answer": "yes",
+            "evidence": "Change state is spelled out as words (Replaced, Removed, Kept, Added), readable without the blue colour."
+          },
+          "migration-current-target-notation-key": {
+            "answer": "yes",
+            "evidence": "Blue icon borders appear only beside blue change words (Replaced/Removed/Added) while Kept tiles have grey borders, so each border is explained by its in-place label; no route lines."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Navy title on white, and navy names, bold blue change words and grey tech lines on pale grey panels all exceed 4.5:1."
           }
         }
       }
