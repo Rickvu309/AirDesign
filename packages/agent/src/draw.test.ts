@@ -281,6 +281,26 @@ it("runs the manga guide's page cleanly and lets a translator change a balloon",
   expect(words.join(" ").replace(/\s+/g, " ")).toContain("Sorry, ma'am.")
 }, 30_000)
 
+it("names the move that keeps a sound effect inside a slanted panel the guide's page cuts it with", async () => {
+  const { run } = await canvas()
+  const answer = await callTool(
+    "airdesign_read_skill",
+    { name: "manga" },
+    { agent: "aira", mint: () => "guide" },
+    memoryDecks(started),
+  )
+  const script = String(answer.fields.text).split("```")[1]!.trimEnd().split("\n")
+  const cut = 'add(p2, "sound-effect", [0.04, 0.06, 0.3, 0.22], { text: "XOẠT!", arc: 8, grow: 1.3 });'
+  const result = await run([...script.slice(0, -1), cut, script.at(-1)].join("\n"))
+  expect(result.ok, JSON.stringify(result.fields)).toBe(true)
+  const problems = (result.fields.problems ?? []) as { code: string; note: string }[]
+  const cuts = problems.filter(({ code }) => code === "sound-cut")
+  expect(cuts).toHaveLength(1)
+  expect(cuts[0]!.note).toMatch(
+    /Its panel's outline cuts the letters\. Move it to x \d{1,4}, y \d{1,4} to keep it inside/,
+  )
+}, 30_000)
+
 it("screens a silhouette in source coordinates and leaves reverse-wound holes clear", async () => {
   const { draw } = await canvas()
   const d = "M0 0H80V80H0Z M20 20V60H60V20Z"

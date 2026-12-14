@@ -30,6 +30,7 @@ const worstFirst = [
   "off-slide",
   "overflow",
   "overlap",
+  "sound-cut",
   "figure-sunk",
   "figure-unsupported",
   "figure-floating",
@@ -73,7 +74,7 @@ const blind = {
   pictures: "Pictures went unchecked: the server could not read picture files.",
 }
 const ownChecks =
-  "placeholder text, icons, figures, em dashes and middle dots, accent bars, and colours, type sizes and fonts off the deck's own"
+  "placeholder text, icons, figures, sound effects, em dashes and middle dots, accent bars, and colours, type sizes and fonts off the deck's own"
 
 const counted = (count: number, one: string) => `${String(count)} ${one}${count === 1 ? "" : "s"}`
 

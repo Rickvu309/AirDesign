@@ -1,0 +1,16 @@
+- name: a sound effect past the slanted side of its panel
+  finds:
+    - sound-cut
+  script: |
+    const s = slide()
+    const p = insert({ parent: s, kind: "frame", name: "Panel", box: { x: 160, y: 120, w: 480, h: 400 }, clip: true })
+    insert({ parent: p, kind: "path", name: "Mask", box: { x: 0, y: 0, w: 480, h: 400 }, d: "M0.1 0L1 0L1 1L0 1Z", fill: "background", mask: true })
+    insert({ parent: p, kind: "block", block: "sound-effect", box: { x: 19, y: 24, w: 144, h: 120 } })
+- name: a sound effect under a balloon inserted after it
+  finds:
+    - sound-cut
+  script: |
+    const s = slide()
+    const p = insert({ parent: s, kind: "frame", name: "Panel", box: { x: 160, y: 120, w: 600, h: 400 }, clip: true })
+    insert({ parent: p, kind: "block", block: "sound-effect", box: { x: 200, y: 40, w: 160, h: 120 } })
+    insert({ parent: p, kind: "block", block: "balloon", box: { x: 260, y: 20, w: 300, h: 200 }, text: "Lần thứ mười rồi", style: "thought" })

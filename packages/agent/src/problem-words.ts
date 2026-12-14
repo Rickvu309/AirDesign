@@ -4,6 +4,7 @@ import {
   type AccentBar,
   type BrandProblem,
   type FigureProblem,
+  type SoundProblem,
   type IconProblem,
   type LineProblem,
   type MarkProblem,
@@ -38,6 +39,7 @@ export type Finding =
   | doom.ThemeProblem
   | BrandProblem
   | FigureProblem
+  | SoundProblem
   | IconProblem
   | LineProblem
   | MarkProblem

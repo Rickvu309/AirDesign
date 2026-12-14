@@ -56,7 +56,7 @@ const guidance = [
   "face Dela Gothic One is heavy and draws kana; Bangers is a hand-lettered comic face; Anton is tall and narrow for fast, thin sounds. Kana always draw in Dela Gothic One.",
   "Shape the sound: arc bends the line in degrees (positive bows up), slant leans letters in degrees (positive leans forward), grow sets the last letter's size as a multiple of the first (above 1 rushes at the reader, below 1 fades away), jitter shakes each letter's angle, height and size (0 still, 1 wild). direction down stacks the letters, as kana rumbles run.",
   "fill ink for loud sounds, paper for open letters with an ink line, tone or shade for quieter ones. rim is the paper border that lifts the letters off busy art, as a share of letter height; edge is the thin ink line around that border. Set rim 0 for letters drawn straight on paper.",
-  "Size it with its box: the letters fill the box at their own shape. Put it at its source over the art, clear of faces and balloons, crossing the panel border when the sound is loud, and turn it with the layer's rotation.",
+  "Size it with its box: the letters fill the box at their own shape. Put it at its source over the art, clear of faces and balloons, and turn it with the layer's rotation. A panel cuts whatever crosses its outline, slanted sides included, so keep the box inside it; for a loud sound that breaks the border, insert it on the slide above the panels.",
 ].join("\n\n")
 
 const round = (value: number) => Math.round(value * facts.fine) / facts.fine
