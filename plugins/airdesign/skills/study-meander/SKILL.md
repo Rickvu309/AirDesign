@@ -37,7 +37,7 @@ river.forEach(p => { p.y -= mid; });
 const bow = [];
 const lake = [15,-22], arm = 7;
 for (let i=0;i<=26;i++) { const a = (-115+230*i/26)*Math.PI/180; bow.push({x:lake[0]+arm*Math.sin(a),y:lake[1]-arm*Math.cos(a)}); };
-const X0 = -20, X1 = river[steps].x, Y0 = -30, Y1 = 28, base = -12;
+const X0 = -20, X1 = r1(river[steps].x), Y0 = -30, Y1 = 28, base = -12;
 const near = (line,px,py) => {
   let best = {d:1e9};
   for (let i=0;i<line.length-1;i++) {
@@ -61,21 +61,9 @@ const h = (px,py) => {
   if (o.d < 4.5) z -= 3*(1-(o.d/4.5)**2);
   return z;
 };
-const nx = 46, ny = 28, vertices = [], faces = [], id = (i,j) => j*(nx+1)+i;
-for (let j=0;j<=ny;j++) for (let i=0;i<=nx;i++) {
-  const px = X0+(X1-X0)*i/nx, py = Y0+(Y1-Y0)*j/ny; vertices.push([r1(px),r1(py),r1(h(px,py))]);
-};
-for (let j=0;j<ny;j++) for (let i=0;i<nx;i++) faces.push([id(i,j),id(i+1,j),id(i+1,j+1),id(i,j+1)]);
-const ring = [];
-for (let i=0;i<nx;i++) ring.push(id(i,0));
-for (let j=0;j<ny;j++) ring.push(id(nx,j));
-for (let i=nx;i>0;i--) ring.push(id(i,ny));
-for (let j=ny;j>0;j--) ring.push(id(0,j));
-const low = ring.map(k => { vertices.push([vertices[k][0],vertices[k][1],base]); return vertices.length-1; });
-ring.forEach((k,n) => { const m = (n+1)%ring.length; faces.push([k,low[n],low[m],ring[m]]); });
-vertices.push([(X0+X1)/2,(Y0+Y1)/2,base]);
-low.forEach((k,n) => faces.push([vertices.length-1,low[(n+1)%low.length],k]));
-add("Floodplain","grass",{kind:"mesh",vertices,faces});
+const nx = 64, ny = 40, heights = [];
+for (let j=0;j<=ny;j++) { const row = []; for (let i=0;i<=nx;i++) row.push(r1(h(X0+(X1-X0)*i/nx,Y0+(Y1-Y0)*j/ny))); heights.push(row); };
+add("Floodplain","grass",{kind:"terrain",size:[X1-X0,Y1-Y0],heights,base},[(X0+X1)/2,(Y0+Y1)/2,0]);
 const ys = Array.from({length:ny+1},(_,j)=>Y0+(Y1-Y0)*j/ny);
 add("Silt","silt",{kind:"extrude",outline:[...ys.map(py=>[r1(py),r1(h(X1,py))]),[Y1,base],[Y0,base]],height:0.5},[X1,0,0],{rotate:[90,0,90]});
 const ribbon = (line,half) => {
@@ -98,7 +86,7 @@ const neckA = river[90], neckB = river[112];
 add("Cut through","cut",{kind:"arrow",radius:0.7,points:[[r1(neckA.x),r1(neckA.y),1.5],[r1((neckA.x+neckB.x)/2),r1((neckA.y+neckB.y)/2),2],[r1(neckB.x),r1(neckB.y),1.5]]});
 const pins = [
   {on:"Fastest flow",label:"Fastest water swings to the outer bank"},
-  {on:"Floodplain",at:[r1(outer.x),r1(outer.y),r1(h(outer.x,outer.y)-0.5)],label:"River cliff: the outer bank erodes"},
+  {on:"Floodplain",at:[r1(outer.x-(X0+X1)/2),r1(outer.y-(Y0+Y1)/2),r1(h(outer.x,outer.y))],label:"River cliff: the outer bank erodes"},
   {on:"Point bar",label:"Slip-off slope: sand settles inside"},
   {on:"Cut through",label:"A flood cuts through the narrow neck"},
   {on:"Oxbow lake",label:"Oxbow lake: a bend left behind"},
