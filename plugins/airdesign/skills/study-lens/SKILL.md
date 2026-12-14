@@ -5,7 +5,7 @@ description: "Run this to trace three rays through a converging lens and form a 
 
 # Lens forming an image
 
-The thin lens equation places the image: 1/f = 1/u + 1/v. Change the focal length `f` or the object distance `u` and the rays and image follow. An object beyond 2F gives a smaller image between F and 2F.
+The image sits where 1/f = 1/u + 1/v for a thin lens. Change the focal length `f` or the object distance `u` and the rays and image follow. An object beyond 2F gives a smaller image between F and 2F.
 
 ```
 const slide = insert({kind:"slide"});
