@@ -1,6 +1,6 @@
 {
   "block": "dynamic-view",
-  "definition": "sha256:0bc70d928324c5c885ae200369a4e1ff40a2784410bffa5b2d81a421afc18366",
+  "definition": "sha256:c0245c8f5d09c8594169d5b363f2238ec25ef668d8a5c5952342c7cd55eb04d9",
   "checklist": "sha256:f0775decabc39dbb2b1e8392ed002f54b50a426eefac7e5b9456bb9a6e336852",
   "judge": {
     "vendor": "anthropic",
@@ -8,57 +8,57 @@
   },
   "date": "2026-12-14",
   "images": {
-    "house": "sha256:8374d7d59310933a70e5933940fa7bc8799e835f437e103d9c0224a9b8a5f272"
+    "house": "sha256:445d77c84fab2b9c79d5d4d5752ce4839cb54bbf9d309caeb22a9323593ef62c"
   },
   "answers": {
     "house": {
       "dynamic-view-scenario": {
         "answer": "yes",
-        "evidence": "Scope caption 'Sign in: Internet banking dynamic view (containers)' names the Sign in scenario and the Internet banking system it runs through."
+        "evidence": "Scope caption reads 'Sign in: Internet banking dynamic view (containers)', naming the Sign in scenario and the Internet banking system it runs through."
       },
       "dynamic-view-static-topology": {
         "answer": "yes",
-        "evidence": "Numbered blue badges 1-4 sit on the links Customer>Banking web, Banking web>Cognito, Banking web>Accounts API, Accounts API>Ledger; each participant appears once and the unused Go profiles sits on a thin grey HTTPS line with a white tile."
+        "evidence": "Numbered markers 1-4 sit on the blue arrows between Customer, Banking web, Cognito, Accounts API and Ledger; each box appears once, and the uninvolved Go profiles is a pale outlined tile reached only by a thin grey HTTPS line."
       },
       "dynamic-view-level": {
         "answer": "yes",
-        "evidence": "Participants are a person (Customer), an external software system (Cognito, AWS) and Internet banking containers (Banking web, Ledger, Accounts API, Go profiles); no components are drawn."
+        "evidence": "Participants are a Person (Customer), an external software system (Cognito, AWS) and containers inside Internet banking (Banking web/React, Ledger/Aurora, Go profiles, Accounts API/Node.js); no components or code-level elements are drawn."
       },
       "dynamic-view-story-order": {
         "answer": "yes",
-        "evidence": "Steps run Submit credentials (1), Verify sign-in (2), Request account summary (3), Read balances (4), matching the headline that balances load only after sign-in is verified; no link is reused."
+        "evidence": "Steps run 1 Submit credentials (Customer to Banking web), 2 Verify sign-in (to Cognito), 3 Request account summary (to Accounts API), 4 Read balances (Accounts API to Ledger), matching sign-in-then-load order; no relationship is reused."
       },
       "dynamic-view-activity-key": {
         "answer": "yes",
-        "evidence": "Every line is labelled in place with intent and/or protocol, the Internet banking outline and Account services panel are titled, and the thick blue numbered route links the dark navy tiles while the grey HTTPS line to the white Go profiles tile reads as inactive."
+        "evidence": "Every mark is labelled in place: blue numbered arrows carry step names and protocols, the thin grey line says HTTPS, the outer border is titled 'Internet banking' and the grey tab 'Account services'; the heavier blue route links dark navy icon tiles while off-route Go profiles is a white outlined tile."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Names sit immediately right of their icon tiles (Customer, Cognito, Banking web, Ledger, Go profiles, Accounts API) and each step label sits beside its own numbered arrow."
+        "evidence": "Each name, e.g. 'Accounts API / Reads ledger / Node.js', sits directly right of its icon tile, and step labels like 'Read balances' sit just above their arrow."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The headline's 'Cognito verifies sign-in' and 'Balances' reuse the labels 'Cognito', 'Verify sign-in' and 'Read balances' from the diagram."
+        "evidence": "The title's 'balances', 'Cognito' and 'verifies sign-in' match the step labels 'Read balances', 'Verify sign-in' and the Cognito box name."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the exhibit is a numbered container flow between six icon tiles."
+        "evidence": "No horizontal bars: this is a box-and-arrow container diagram with labels placed to the right of square icon tiles."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only established short forms appear (AWS, API, HTTPS, SQL, Node.js); nothing like an invented contraction is used to fit a label."
+        "evidence": "The abbreviations shown are the established terms HTTPS, SQL, AWS and API, and container names are spelled in full, e.g. 'Request account summary', 'Accounts API', 'Banking web'."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Names and step labels are bold near-black on white; secondary grey text (Person, React, Aurora, HTTPS, SQL) is a mid-dark grey on white or the pale Account services panel and remains clearly legible."
+        "evidence": "Names and step labels are near-black on white, and the medium-grey technology lines ('React', 'Aurora', 'SQL') and the 'Account services' tab text on pale grey stay clearly dark enough to read as AA-level contrast."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "Caption 'Internet banking dynamic view (containers)' states the diagram type (dynamic view), the system and the container level."
+        "evidence": "Below the headline, the caption states 'Internet banking dynamic view (containers)', giving the C4 diagram type (dynamic view) and scope (containers of Internet banking)."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold dark navy headline and the grey caption with bold 'Sign in:' sit on white with strong contrast."
+        "evidence": "The bold headline 'Balances load only after Cognito verifies sign-in' is dark navy on white, and the caption is a dark grey with bold 'Sign in:' on white, both strongly contrasting."
       }
     }
   },
@@ -367,6 +367,66 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Bold blue step labels and grey protocol labels like 'SQL' sit on white, and tile names are navy on white or pale grey, all comfortably above AA."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:0bc70d928324c5c885ae200369a4e1ff40a2784410bffa5b2d81a421afc18366",
+      "checklist": "sha256:f0775decabc39dbb2b1e8392ed002f54b50a426eefac7e5b9456bb9a6e336852",
+      "images": {
+        "house": "sha256:8374d7d59310933a70e5933940fa7bc8799e835f437e103d9c0224a9b8a5f272"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "dynamic-view-scenario": {
+            "answer": "yes",
+            "evidence": "Scope caption 'Sign in: Internet banking dynamic view (containers)' names the Sign in scenario and the Internet banking system it runs through."
+          },
+          "dynamic-view-static-topology": {
+            "answer": "yes",
+            "evidence": "Numbered blue badges 1-4 sit on the links Customer>Banking web, Banking web>Cognito, Banking web>Accounts API, Accounts API>Ledger; each participant appears once and the unused Go profiles sits on a thin grey HTTPS line with a white tile."
+          },
+          "dynamic-view-level": {
+            "answer": "yes",
+            "evidence": "Participants are a person (Customer), an external software system (Cognito, AWS) and Internet banking containers (Banking web, Ledger, Accounts API, Go profiles); no components are drawn."
+          },
+          "dynamic-view-story-order": {
+            "answer": "yes",
+            "evidence": "Steps run Submit credentials (1), Verify sign-in (2), Request account summary (3), Read balances (4), matching the headline that balances load only after sign-in is verified; no link is reused."
+          },
+          "dynamic-view-activity-key": {
+            "answer": "yes",
+            "evidence": "Every line is labelled in place with intent and/or protocol, the Internet banking outline and Account services panel are titled, and the thick blue numbered route links the dark navy tiles while the grey HTTPS line to the white Go profiles tile reads as inactive."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Names sit immediately right of their icon tiles (Customer, Cognito, Banking web, Ledger, Go profiles, Accounts API) and each step label sits beside its own numbered arrow."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The headline's 'Cognito verifies sign-in' and 'Balances' reuse the labels 'Cognito', 'Verify sign-in' and 'Read balances' from the diagram."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the exhibit is a numbered container flow between six icon tiles."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only established short forms appear (AWS, API, HTTPS, SQL, Node.js); nothing like an invented contraction is used to fit a label."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Names and step labels are bold near-black on white; secondary grey text (Person, React, Aurora, HTTPS, SQL) is a mid-dark grey on white or the pale Account services panel and remains clearly legible."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Caption 'Internet banking dynamic view (containers)' states the diagram type (dynamic view), the system and the container level."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold dark navy headline and the grey caption with bold 'Sign in:' sit on white with strong contrast."
           }
         }
       }
