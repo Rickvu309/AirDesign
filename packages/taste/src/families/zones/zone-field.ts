@@ -242,12 +242,13 @@ const textsOf = (value: unknown): readonly string[] =>
         ? Object.values(value).flatMap(textsOf)
         : []
 
-export function zoneFills(kit: Kit, props: unknown): readonly Kit[] {
-  const fallback = [
-    kit,
-    leveled(kit, { [stepLines]: 2 }, kit.number("{sizing.zoneService.tight}")),
-    leveled(kit, { [fields]: 0 }, 1),
-  ]
+export const zoneFallback = (kit: Kit): readonly Kit[] => [
+  kit,
+  leveled(kit, { [stepLines]: 2 }, kit.number("{sizing.zoneService.tight}")),
+  leveled(kit, { [fields]: 0 }, 1),
+]
+
+export function zoneGrowth(kit: Kit, props: unknown): readonly Kit[] {
   const texts = textsOf(props)
   const longest = Math.max(0, ...texts.flatMap((text) => text.split(/\s+/u).map((word) => word.length)))
   const total = texts.reduce((sum, text) => sum + text.length, 0)
@@ -257,7 +258,7 @@ export function zoneFills(kit: Kit, props: unknown): readonly Kit[] {
     widest > kit.number("{sizing.zoneService.words}") ||
     total > kit.number("{sizing.zoneService.fillText}")
   )
-    return fallback
+    return []
   const wide = kit.number("{sizing.zoneService.spread}")
   const half = (1 + wide) / 2
   const grown = kit.number("{sizing.zoneService.grownTile}")
@@ -271,6 +272,7 @@ export function zoneFills(kit: Kit, props: unknown): readonly Kit[] {
     leveled(kit, { [step]: 1, [widen]: wider }, wide),
     leveled(kit, { [step]: 1, [widen]: wider }, half),
     leveled(kit, { [step]: 1, [widen]: wider }, 1),
-    ...fallback,
   ]
 }
+
+export const zoneFills = (kit: Kit, props: unknown): readonly Kit[] => [...zoneGrowth(kit, props), ...zoneFallback(kit)]

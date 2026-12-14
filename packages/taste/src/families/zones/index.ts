@@ -1,5 +1,5 @@
 export { posterFills } from "./poster-fill.js"
-export { zoneFills } from "./zone-field.js"
+export { zoneFallback, zoneFills, zoneGrowth } from "./zone-field.js"
 export {
   type BadgeColors,
   type CardLook,
