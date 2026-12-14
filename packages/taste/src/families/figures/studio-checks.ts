@@ -407,7 +407,7 @@ function studioChecks(scene: Studio, kinds: readonly string[]): readonly StudioP
       says: `${quote(name)} sits ${String(Math.round(inside * grid.percent))}% inside ${quote(around)}, an opaque part, so the reader cannot see it. Move ${quote(name)} along ${out.sign}${"xyz"[out.axis]!} by ${String(round(out.by))} so half of it stands out, or give ${quote(around)} a glass material.`,
     })
   }
-  return [...found, ...pokeProblems({ scene, world, bodies, cell, extent, solid }, wall)]
+  return [...found, ...pokeProblems({ scene, world, bodies, cell, extent, solid, share }, wall)]
 }
 
 function arrowsIn(scene: Studio, kinds: readonly string[]) {
