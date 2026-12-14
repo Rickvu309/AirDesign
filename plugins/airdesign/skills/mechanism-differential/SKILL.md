@@ -5,7 +5,7 @@ description: "Run this to draw an open differential cut away: ring and pinion, s
 
 # Open differential
 
-`ring` and `pinion` set the tooth counts, so the final drive is ring / pinion (41 / 11 is 3.73 to 1). `angle` is the azimuth. The ring and pinion share one cone tip at 90°, the two spider gears ride on the cross pin and mesh with both side gears, the carrier is cut open toward the pinion so the spiders show, and each half-shaft ends in its own wheel hub. Keep the angle for the first render.
+`ring` and `pinion` set the tooth counts, so the final drive is ring / pinion (41 / 11 is 3.73 to 1). `angle` is the azimuth. The ring and pinion share one cone tip at 90°, the two spider gears ride on the cross pin and mesh with both side gears, the carrier is cut open toward the pinion so the spiders show, and each half-shaft ends in its own wheel hub. Keep the angle for the first render. Two turn arcs show the wheel speeds in a turn: the outer arc is longer because that wheel turns faster.
 
 ```
 const ring = 41;
@@ -48,12 +48,17 @@ for (let i = 0; i < 10; i += 1) {
   const a = (i * 36 + 18) * Math.PI / 180;
   add("Ring bolt " + (i + 1), "Bolt", {kind:"fastener", form:"hex bolt", size:"M6", length:8, thread:false}, [round(18), round(46 * Math.cos(a)), round(46 * Math.sin(a))], {rotate:[0, 90, 0]});
 };
+materials.push({name:"Speed", color:"#e0452b", roughness:0.35});
+add("Inner wheel speed", "Speed", {kind:"arrow", arc:[42, 110], radius:3}, [-140, 0, 0], {rotate:[0, 90, 0]});
+add("Outer wheel speed", "Speed", {kind:"arrow", arc:[42, 320], radius:3}, [140, 0, 0], {rotate:[0, 90, 0]});
 const pins = [
   {on:"Ring gear", label:ring + "-tooth ring gear", at:[0, -61, -17]},
   {on:"Drive pinion", label:pinion + "-tooth drive pinion"},
   {on:"Upper spider gear", label:"Spider gears turn only in a corner"},
   {on:"Left side gear", label:"Side gear drives each axle"},
-  {on:"Left wheel hub", label:"Each wheel has its own half-shaft"}
+  {on:"Left wheel hub", label:"Each wheel has its own half-shaft"},
+  {on:"Inner wheel speed", label:"Inner wheel turns slower"},
+  {on:"Outer wheel speed", label:"Outer wheel turns faster"}
 ];
 insert({kind:"block", block:"figure", parent:slide, parts, pins, camera:{azimuth:angle, elevation:32},
   studio:{materials, ground:0.6, exposure:1.1, environment:{preset:"softbox", rotation:30, intensity:1.2},

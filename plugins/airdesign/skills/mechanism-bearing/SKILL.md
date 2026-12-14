@@ -5,7 +5,7 @@ description: "Run this to draw a deep-groove ball bearing cut away: races, balls
 
 # Ball bearing
 
-`bore`, `outside` and `width` are the bearing's sizes in millimetres (25, 52 and 15 is a 6205), `balls` and `ball` the count and diameter. The balls ride on the pitch circle between the two groove profiles, the cage has one pocket per ball, and the races, balls and cage are cut in half so each ball shows between the two grooves. `angle` is the azimuth.
+`bore`, `outside` and `width` are the bearing's sizes in millimetres (25, 52 and 15 is a 6205), `balls` and `ball` the count and diameter. The balls ride on the pitch circle between the two groove profiles, the cage has one pocket per ball, and the races, balls and cage are cut in half so each ball shows between the two grooves. `angle` is the azimuth. The arc shows the inner race turning with the shaft.
 
 ```
 const balls = 9;
@@ -43,6 +43,8 @@ add("Balls", "Ball", {kind:"sphere", radius:b, segments:28}, [pitch, 0, 0], {rep
 const pockets = Array.from({length:Math.ceil(balls / 2)}, (_, i) => ({kind:"sphere", radius:b * 1.08, segments:12, at:[round(pitch * Math.cos(rad(i * 360 / balls))), round(pitch * Math.sin(rad(i * 360 / balls))), 0]}));
 add("Cage", "Cage", {kind:"boolean", op:"subtract", shapes:[{kind:"cylinder", radius:pitch + 1.2, bore:pitch - 1.2, height:b * 1.5, segments:48}, {kind:"box", size:[outside, outside / 2, width], at:[0, -outside / 4 - 0.01, 0]}, ...pockets]});
 add("Seal", "Seal", {kind:"cylinder", radius:pitch + b * 0.9, bore:pitch - b * 0.9, height:0.8, segments:72, sweep:180}, [0, 0, round(w - 1)]);
+materials.push({name:"Turn", color:"#e0452b", roughness:0.35});
+add("Shaft turn", "Turn", {kind:"arrow", arc:[round(innerR + 2), 150], radius:1.1}, [0, 0, round(w + 3)], {rotate:[0, 0, 15]});
 const pins = [
   {on:"Outer race", label:"Outer race, pressed into the housing"},
   {on:"Inner race", label:"Inner race turns with the shaft", at:[round(-innerR - 3), 0, round(w * 0.5)]},

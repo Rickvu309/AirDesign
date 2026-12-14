@@ -5,7 +5,7 @@ description: "Run this to compare pollen production and reception in a flower."
 
 # Flower
 
-A schematic flower with a single carpel. Follow the style from the stigma down to the ovary. Two front petals and their stamens are removed to expose the centre.
+A schematic flower with a single carpel. Follow the style from the stigma down to the ovary. Two front petals and their stamens are removed to expose the centre. The blue arrow carries pollen from an anther to the stigma.
 
 ```
 const slide = insert({kind:"slide"});
@@ -60,10 +60,16 @@ for (const side of [-1,1]) {
     [48,1.9,1.6,23,side*1.4],[49,0.8,0.7,23,side]
   ],segments:20},[0,0,0],ring);
 };
+const turn = ([x,y,z]) => [x*-0.975-y*0.223,x*0.223-y*0.975,z].map(v=>Math.round(10*v)/10);
+const route = [[22,0,50],[28,0,64],[22,0,78],[10,0,80],[3,0,62]].map(turn);
+materials.push({name:"path",color:"#2f5f9e",roughness:0.4});
+add("Pollen path","path",{kind:"arrow",points:route,radius:1.5});
+for (const [i,p] of [[27,0,62],[25,0,74],[15,0,80]].entries()) add("Pollen grain "+i,"pollen",{kind:"sphere",radius:1.6},turn(p).map((v,i)=>i==2?v+2.4:v));
 const pins = [
   {on:"Anther 1",label:"Anther produces pollen"},
   {on:"Filament",label:"Filament supports the anther"},
   {on:"Stigma",label:"Stigma receives pollen"},
+  {on:"Pollen path",label:"Wind or insects carry pollen"},
   {on:"Style",label:"Pollen tubes grow through the style"},
   {on:"Ovary",label:"Ovary contains ovules"},
   {on:"Sepal",label:"Sepal protects the bud"}

@@ -5,7 +5,7 @@ description: "Run this to draw a centrifugal pump cut away: volute casing, backw
 
 # Centrifugal pump
 
-`vanes` sets the vane count and `sweepBack` how far each vane curves back against the turn. The volute radius grows around the impeller to the discharge, the direction the impeller turns. The suction cover is cut with `sweep` to show the vanes. `angle` is the azimuth.
+`vanes` sets the vane count and `sweepBack` how far each vane curves back against the turn. The volute radius grows around the impeller to the discharge, the direction the impeller turns. The suction cover is cut with `sweep` to show the vanes. `angle` is the azimuth. Blue arrows show water entering at the eye and spiralling out through the volute.
 
 ```
 const vanes = 6;
@@ -54,11 +54,17 @@ add("Shaft", "Shaft", {kind:"cylinder", radius:8, height:110, segments:32}, [0, 
 add("Shaft seal", "Seal", {kind:"cylinder", radius:16, bore:8, height:10, bevel:1, segments:40}, [0, 0, -24]);
 add("Bearing housing", "Casing", {kind:"lathe", profile:[[-110, 26], [-34, 22], [-26, 30], [-20, 30]], wall:4, segments:48}, [0, 0, 0]);
 add("Suction nozzle", "Casing", {kind:"lathe", profile:[[17, 94], [24, 94], [28, 40], [70, 34], [78, 46], [84, 46]], wall:5, sweep:150, segments:72}, [0, 0, -14], {rotate:[0, 0, 30]});
+materials.push({name:"Water", color:"#4cc3ec", roughness:0.3});
+add("Water in", "Water", {kind:"arrow", radius:3, head:16, points:[[-70, 70, 120], [-30, 30, 80], [0, 0, 26]]});
+const swirl = [];
+for (let a = 70; a <= 350; a += 20) swirl.push([...polar(66 + 18 * a / 360, a), -4]);
+swirl.push([80, 30, -4], [77, 80, -2], [75, 168, 3]);
+add("Water out", "Water", {kind:"arrow", radius:3, head:16, points:swirl});
 const pins = [
   {on:"Impeller vanes", label:vanes + " backward-curved vanes"},
   {on:"Volute casing", label:"Volute widens toward the outlet"},
   {on:"Suction nozzle", label:"Water enters at the eye"},
-  {on:"Discharge flange", label:"Discharge"},
+  {on:"Water out", label:"Water leaves under pressure"},
   {on:"Impeller hub", label:"Impeller turns on the shaft"}
 ];
 insert({kind:"block", block:"figure", parent:slide, parts, pins, camera:{azimuth:angle, elevation:44},
