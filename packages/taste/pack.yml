@@ -44,6 +44,7 @@ dependencies:
     packages/taste/src/families/lettering,
     packages/taste/src/families/backdrops,
     packages/taste/src/families/creatures,
+    packages/taste/src/families/machines,
   ]
 public:
   runtime: [src/index.ts]
