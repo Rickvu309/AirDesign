@@ -31,7 +31,6 @@ async function arrowsOf(page: string, from = "", to = "") {
 const claims: readonly (readonly [string, readonly string[]])[] = [
   ["archetype-layers", ["Water up", "Sugar down"]],
   ["archetype-branching", ["Saliva"]],
-  ["archetype-organelle", ["Protein path"]],
   ["study-heart", ["Oxygen-poor blood", "Oxygen-rich blood"]],
   ["study-flower", ["Pollen path"]],
   ["study-volcano", ["Rising magma", "Eruption 0", "Eruption 1", "Eruption 2"]],

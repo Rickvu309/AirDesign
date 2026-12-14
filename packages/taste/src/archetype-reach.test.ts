@@ -33,21 +33,6 @@ const pages: readonly (readonly [string, readonly string[]])[] = [
       "a shoot that branches into twigs and buds",
     ],
   ],
-  [
-    "archetype-organelle",
-    [
-      "Golgi stack of cisternae and vesicles",
-      "rough endoplasmic reticulum with ribosomes",
-      "a cisterna in a Golgi stack",
-      "nucleus with a nucleolus and pores",
-      "membrane compartment with folded inner membranes",
-      "secretory vesicles leaving a Golgi cisterna",
-      "chromatin inside a nucleus",
-      "ribosomes on endoplasmic reticulum",
-      "transport vesicles arriving at a cisterna",
-      "one organelle compartment inside a membrane",
-    ],
-  ],
 ]
 
 function top(query: string) {

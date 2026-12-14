@@ -16,4 +16,4 @@ Read one recipe with `airdesign_read_skill({ name: "study-heart" })`. Run its sc
 
 Keep the viewing angle for a cutaway. If you turn a model, check the screenshot. A hidden part loses its label. Read `studio` to change the shape, materials or camera.
 
-No recipe for your subject? Concentric or stacked layers start from `archetype-layers`, branching tapering tubes from `archetype-branching`, and one compartment inside a membrane from `archetype-organelle`.
+No recipe for your subject? Concentric or stacked layers start from `archetype-layers`, and branching tapering tubes start from `archetype-branching`.
