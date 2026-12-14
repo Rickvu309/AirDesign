@@ -1,3 +1,4 @@
+import { testTheme } from "@airdesign/doom/testing"
 import { describe, expect, it } from "vitest"
 import { BlockPropertyError } from "../../tree/index.js"
 import { rasterize } from "./studio-raster.js"
@@ -6,6 +7,7 @@ import { readStudio } from "./studio-scene.js"
 const camera = { azimuth: 35, elevation: 28 }
 const core = { kind: "box", size: [8, 8, 8] }
 const shell = { kind: "sphere", radius: 16, segments: 48 }
+const shellColor = testTheme.colors.background2
 
 const draw = (shellMaterial: object, view = camera) =>
   rasterize(
@@ -13,7 +15,7 @@ const draw = (shellMaterial: object, view = camera) =>
       camera: view,
       studio: {
         materials: [
-          { name: "Core", color: "#d23a28", roughness: 0.4 },
+          { name: "Core", color: testTheme.colors.accent5, roughness: 0.4 },
           { name: "Shell", ...shellMaterial },
         ],
       },
@@ -60,9 +62,9 @@ const bright = (bitmap: ReturnType<typeof draw>) => {
 
 describe("a ghosted shell", () => {
   it("shows the part inside as itself, with a dark outline and a pale shell", () => {
-    const ghost = draw({ finish: "ghost", color: "#e6dfd2" })
-    const glass = draw({ finish: "glass", color: "#e6dfd2" })
-    const solid = draw({ color: "#e6dfd2", roughness: 0.45 })
+    const ghost = draw({ finish: "ghost", color: shellColor })
+    const glass = draw({ finish: "glass", color: shellColor })
+    const solid = draw({ color: shellColor, roughness: 0.45 })
     const seen = across(ghost)
     expect(seen.center.sat).toBeGreaterThan(80)
     expect(seen.rim.lum).toBeLessThan(seen.wash.lum - 80)
