@@ -8,7 +8,7 @@ type Part = { name: string; material: string; shape: Record<string, unknown>; at
 const materials = [
   { name: "Steel", finish: "steel" },
   { name: "Glass", finish: "glass" },
-  { name: "Flow", color: "#d04020" },
+  { name: "Flow", finish: "enamel" },
 ]
 
 const said = (parts: readonly Part[]) => {
