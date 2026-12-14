@@ -25,7 +25,7 @@ const materials = [
 const parts = [];
 const add = (name,material,shape,at,more = {}) => parts.push({name,material,shape,at,...more});
 add("Charging base","White",{kind:"loft",power:3,segments:64,sections:[[0,6.2,5.2],[0.4,6.6,5.6],[2.6,6.4,5.4],[3.4,5.2,4.4]]},[0,0,0]);
-add("Base foot","Rubber",{kind:"loft",power:3,segments:64,sections:[[0,6,5],[0.3,6.1,5.1]]},[0,0,-0.3]);
+add("Base pad","Rubber",{kind:"loft",power:3,segments:64,sections:[[0,6,5],[0.3,6.1,5.1]]},[0,0,-0.3]);
 add("Handle","Body",{kind:"loft",power:2.4,segments:64,sections:[[0,2.5,2.3],[1,2.9,2.7],[10,3,2.8],[18,2.8,2.6],[21,2.2,2]]},[0,0,3.4]);
 add("Grip","Rubber",{kind:"loft",power:2.4,segments:64,sections:[[0,1.4,0.3],[6,1.5,0.35],[7,1.2,0.3]]},[0,-2.62,9.4],{scale:[1,1,1]});
 add("Power button","Metal",{kind:"cylinder",radius:0.9,height:0.6,bevel:0.2,segments:32},[0,-2.95,15.4],{rotate:[90,0,0]});

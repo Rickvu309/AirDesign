@@ -48,7 +48,7 @@ for (const s of [-1,1]) add((s < 0 ? "Left" : "Right") + " skid","Dark",{kind:"t
 const pins = [
   {on:"Camera",label:"3-axis gimbal, 4K camera"},
   {on:"Front right propeller",label:"Low-noise propellers"},
-  {on:"Battery",label:"Swap-in battery for longer flights"},
+  {on:"Battery",label:"Swap-in battery for more flight time"},
   {on:"Rear left motor",label:"Brushless motors"},
   {on:"Front left light",label:"Lights you can see at night"}
 ];
