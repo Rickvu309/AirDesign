@@ -124,6 +124,17 @@ describe("the hands", () => {
     },
   )
 
+  it("folds crossed forearms over each other across the chest", () => {
+    const { marks } = figureOf(spec({ pose: { name: "armsCrossed", joints: {} } }))
+    const span = (side: "left" | "right") => {
+      const [elbow, wrist] = [marks[`${side}Elbow`]!, marks[`${side}Wrist`]!]
+      expect(Math.abs(wrist[1] - elbow[1]), side).toBeLessThan(Math.abs(wrist[0] - elbow[0]) * 0.4)
+      return [Math.min(elbow[0], wrist[0]), Math.max(elbow[0], wrist[0])] as const
+    }
+    const [[a0, a1], [b0, b1]] = [span("left"), span("right")]
+    expect(Math.min(a1, b1) - Math.max(a0, b0)).toBeGreaterThan(Math.min(a1 - a0, b1 - b0) * 0.6)
+  })
+
   it("draws seven shapes", () => {
     expect(handShapes).toEqual(["relaxed", "fist", "open", "palmOut", "point", "peace", "grip"])
   })

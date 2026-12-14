@@ -105,7 +105,7 @@ export function characterLayers(strokes: readonly Stroke[], width: number, heigh
         box: { ...originBox(across, down), x: left, y: top },
         absolute: true,
         fills: first.fill === undefined ? [] : paints[first.fill],
-        strokes: first.stroke === undefined ? [] : [solid(first.stroke === "ink" ? "text" : "background")],
+        strokes: first.stroke === undefined ? [] : paints[first.stroke].slice(-1),
         ...line,
       },
     })

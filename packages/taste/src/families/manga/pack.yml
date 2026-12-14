@@ -1,5 +1,11 @@
 dependencies:
-  [packages/taste/src/families/hair, packages/doom, packages/taste/src/tree, packages/taste/src/families/effects]
+  [
+    packages/taste/src/families/hair,
+    packages/doom,
+    packages/taste/src/tree,
+    packages/taste/src/families/effects,
+    packages/taste/src/families/props,
+  ]
 enforce_folder_privacy: true
 visible_to: [packages/taste/src/families/face]
 public: [index.ts]
@@ -15,6 +21,7 @@ door:
     head.ts: [expressionNames, eyeStyles, faceArt, markNames]
     hair.ts: [hairInks, hairStyles]
     hands.ts: [handShapes]
+    held.ts: [heldNames]
     poses.ts: [poseNames, poseRefusal]
     outfits.ts: [outfitNames]
     skeleton.ts: [poseJoints]

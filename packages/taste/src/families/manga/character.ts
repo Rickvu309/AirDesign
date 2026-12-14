@@ -1,13 +1,15 @@
 import art from "./art.json" with { type: "json" }
 import { type Loft, bodyLofts, embody, shapedLoft, trimOf } from "./body.js"
+import type { Clothes } from "./garments.js"
 import { mangaFacts as f } from "./facts.js"
 import { type HairInk, type HairStyle, drawHair } from "./hair.js"
 import { type HandShape, drawHand } from "./hands.js"
+import { type HeldName, gripOf, heldStrokes } from "./held.js"
 import { type EyeStyle, type Expression, type Mark, drawHead } from "./head.js"
 import { type Piece, type Stroke, inked, moved } from "./ink.js"
 import { type OutfitName, dress, outfitOf } from "./outfits.js"
 import { type PoseName, poses } from "./poses.js"
-import { type Angles, type PoseJoint, type Side, builds, sides, skeletonOf } from "./skeleton.js"
+import { type Angles, type PoseJoint, type Side, builds, poseJoints, sides, skeletonOf } from "./skeleton.js"
 import { type Flat, type Vec3, type View, apply, plus, project } from "./view.js"
 
 export type BuildName = keyof typeof builds
@@ -37,12 +39,14 @@ export type CharacterSpec = {
   readonly marks: readonly Mark[]
   readonly flow?: number
   readonly light?: number
+  readonly holding?: Partial<Readonly<Record<Side, HeldName>>>
 }
 export type Box = { readonly w: number; readonly h: number }
 export type Fields = { readonly [key: string]: string | number | readonly number[] | Fields }
 
 export const characterCaps = {
   layers: f.layers,
+  heldLayers: f.heldLayers,
   joints: f.joints,
   angle: f.angle,
   flow: f.rightAngle,
@@ -59,6 +63,13 @@ const sum = (angles: Angles, joints: readonly PoseJoint[], axis: 0 | 1 | 2) =>
 const chain: readonly PoseJoint[] = ["pelvis", "spine", "chest", "neck", "head"]
 const asVec = ([a = 0, b = 0, c = 0]: readonly number[]): Vec3 => [a, b, c]
 
+const loosened = ({ top, bottom }: Clothes, ease: number): Clothes => ({
+  ...(top === undefined ? {} : { top: { ...top, ease: top.ease * ease } }),
+  ...(bottom === undefined
+    ? {}
+    : { bottom: bottom.kind === "trousers" ? { ...bottom, ease: bottom.ease * ease } : bottom }),
+})
+
 export function figureOf(spec: CharacterSpec): {
   readonly pieces: readonly Piece[]
   readonly marks: Readonly<Record<string, Flat>>
@@ -66,16 +77,27 @@ export function figureOf(spec: CharacterSpec): {
   const { look, view } = spec
   const build = builds[look.build]
   const preset = poses[spec.pose.name]
-  const angles: Angles = { ...preset.joints, ...spec.pose.joints }
-  const hands = { ...preset.hands, ...spec.pose.hands }
+  const posture = build.posture as Angles
+  const stooped = Object.fromEntries(
+    poseJoints.map((joint) => {
+      const [a, b] = [preset.joints[joint] ?? [0, 0, 0], posture[joint] ?? [0, 0, 0]]
+      return [joint, [a[0] + b[0], a[1] + b[1], a[2] + b[2]] as const]
+    }),
+  )
+  const angles: Angles = { ...stooped, ...spec.pose.joints }
+  const holding = spec.holding ?? {}
+  const gripped = Object.fromEntries(Object.keys(holding).map((side) => [side, "grip" as const]))
+  const hands = { ...preset.hands, ...gripped, ...spec.pose.hands }
   const skeleton = skeletonOf(build, angles)
   const outfit = outfitOf(look.outfit)
   const lofts: readonly Loft[] = [...bodyLofts, ...outfit.lofts].map((loft) => ({
     ...loft,
     paint: outfit.paint[loft.name] ?? loft.paint,
   }))
+  const held: { readonly side: Side; readonly strokes: readonly Stroke[] }[] = []
   const pieces: Piece[] = lofts.map((loft) => {
-    const shaped = shapedLoft(loft, skeleton, view, build.girth * (outfit.widen[loft.name] ?? 1))
+    const widen = (build.widen as Readonly<Record<string, number>>)[loft.name.replace(/^(Left|Right) /, "")] ?? 1
+    const shaped = shapedLoft(loft, skeleton, view, build.girth * widen * (outfit.widen[loft.name] ?? 1))
     const own = outfit.trims.filter((trim) => trim.on === loft.name).flatMap((trim) => trimOf(trim, skeleton, view))
     return { depth: shaped.depth, strokes: [shaped.stroke, ...own] }
   })
@@ -91,7 +113,10 @@ export function figureOf(spec: CharacterSpec): {
   const [, , backZ] = project(plus(centre, apply(head.turn, asVec(art.rig.headBack))), view)
   const at: Flat = [cx, cy]
   const local = (strokes: readonly Stroke[]) => strokes.map((stroke) => moved(stroke, { scale: 1, at }))
-  const face = drawHead({ eyes: look.eyes, expression: spec.expression, gaze: spec.gaze, marks: spec.marks }, headView)
+  const face = drawHead(
+    { eyes: look.eyes, expression: spec.expression, gaze: spec.gaze, marks: spec.marks, aged: build.aged },
+    headView,
+  )
   const hair = drawHair(look.hair, look.hairInk, headView, spec.flow)
   pieces.push(
     { depth: cz + (backZ - cz) * f.backPart, strokes: local(hair.behind) },
@@ -111,15 +136,29 @@ export function figureOf(spec: CharacterSpec): {
     }
     const group = `${title} arm`
     pieces[fore] = { ...pieces[fore]!, group }
-    const drawn = drawHand(hands[side], side, { wrist: skeleton.joints[`${side}Wrist`], size: build.hand, view })
+    const wrist = skeleton.joints[`${side}Wrist`]
+    const drawn = drawHand(hands[side], side, { wrist, size: build.hand, view })
     pieces.push({ ...drawn, depth: arm + f.smallest * f.middle, group })
+    const kind = holding[side]
+    if (kind !== undefined) held.push({ side, strokes: heldStrokes(kind, side, { wrist, hand: build.hand, view }) })
   }
   const marks: Record<string, Flat> = { head: at }
+  for (const side of sides)
+    marks[`${side}Grip`] = gripOf(side, { wrist: skeleton.joints[`${side}Wrist`], hand: build.hand, view }).at
   for (const [name, joint] of Object.entries(skeleton.joints)) {
     const [jx, jy] = project(joint.at, view)
     marks[name] = [jx, jy]
   }
-  return { pieces: embody(dress(pieces, outfit, skeleton, view), skeleton, view, spec.light, outfit.clothes), marks }
+  const clothes = loosened(outfit.clothes, build.ease)
+  const body = embody(dress(pieces, outfit, skeleton, view), skeleton, view, spec.light, clothes)
+  const behindHand = (side: Side) =>
+    (body.find(({ strokes }) => strokes.some(({ name }) => name === `${side === "left" ? "Left" : "Right"} palm`))
+      ?.depth ?? 0) -
+    f.smallest * f.thinnest
+  return {
+    pieces: [...body, ...held.map(({ side, strokes }) => ({ depth: behindHand(side), bare: true, strokes }))],
+    marks,
+  }
 }
 
 const pointsOf = (d: string): readonly Flat[] => {

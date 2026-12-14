@@ -3,7 +3,7 @@ import { join } from "node:path"
 import { describe, expect, it } from "vitest"
 import { handShapes } from "./hands.js"
 import { poseNames } from "./poses.js"
-import { bodyCells, handCells, poseCells } from "./testing/poses.js"
+import { bodyCells, handCells, heldCells, poseCells } from "./testing/poses.js"
 import { type Cell, sheetSvg } from "./testing/sheet.js"
 
 const out = process.env.MANGA_SHEET
@@ -42,6 +42,21 @@ describe("the pose and hand sheets", () => {
       const cells = poseCells(poseNames.slice(page * 9, page * 9 + 9))
       expect(cells.every((cell) => cell.strokes.length > 40)).toBe(true)
       await save(`poses-${String(page + 1)}`, cells)
+    }
+  })
+
+  it("puts props in the hands in six poses at five turns", { timeout: 120_000 }, async () => {
+    for (const holding of [
+      { right: "katana" },
+      { right: "umbrella-open" },
+      { right: "phone" },
+      { left: "school-bag" },
+      { right: "cup" },
+      { right: "katana", left: "katana-sheath" },
+    ] as const) {
+      const cells = heldCells(holding)
+      expect(cells.every((cell) => cell.strokes.length > 40)).toBe(true)
+      await save(`held-${Object.values(holding).join("-")}`, cells)
     }
   })
 })

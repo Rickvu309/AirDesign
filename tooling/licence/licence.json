@@ -83,6 +83,10 @@
       "reason": "ponytails and a plait drawn by us for the Ferry shift manga study"
     },
     {
+      "file": "packages/taste/src/families/manga/held.json",
+      "reason": "our own props family drawings (katana, umbrellas, cups and more), copied so a character can hold them"
+    },
+    {
       "file": "packages/taste/src/families/nature/edges.ts",
       "reason": "a fractured rock facet and a cloud puff drawn by us with ink paths and paper highlights"
     },
