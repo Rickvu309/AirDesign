@@ -13,5 +13,14 @@
   },
   "held": {
     "umbrella": "umbrella-open"
+  },
+  "outfit": {
+    "business": "suit",
+    "jacket": "blazer",
+    "overalls": "jumpsuit",
+    "overcoat": "coat"
+  },
+  "hair": {
+    "topknot": "bun"
   }
 }

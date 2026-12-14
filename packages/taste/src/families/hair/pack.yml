@@ -2,7 +2,7 @@ dependencies: [packages/doom, packages/taste/src/families/shapes]
 enforce_folder_privacy: true
 visible_to: [packages/taste/src/families/manga]
 public: [index.ts, art.ts]
-max_public_names: 10
+max_public_names: 11
 max_lines: 540
 layout: ["*.ts", "*.json"]
 door:

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest"
 
 import { block, formats, styles } from "../../../index.js"
 import { character } from "./block.js"
-import { poseNames, shots } from "../../../families/manga/index.js"
+import { outfitNames, poseNames, shots } from "../../../families/manga/index.js"
 
 const neutral = styles.find(({ id }) => id === "neutral")!.theme
 const size = formats[0]!.size
@@ -99,6 +99,15 @@ describe("the character", () => {
     const marks = ["blush", "sweat", "anger"]
     for (const pose of poseNames) expect(shapes(tree({ pose, view: { turn: 35 }, marks }))).toBeLessThanOrEqual(120)
     for (const shot of shots) expect(shapes(tree({ shot, view: { turn: -45 }, marks }))).toBeLessThanOrEqual(120)
+  })
+
+  it("stays under its layer cap in every outfit with a bun in every pose", { timeout: 120_000 }, () => {
+    for (const outfit of outfitNames)
+      for (const pose of poseNames)
+        expect(
+          shapes(tree({ pose, look: { outfit, hair: "bun" }, view: { turn: 35 }, marks: ["blush", "sweat", "anger"] })),
+          `${outfit} ${pose}`,
+        ).toBeLessThanOrEqual(120)
   })
 
   it("puts a named prop in each hand and stays under its layer cap", { timeout: 60_000 }, () => {
@@ -207,8 +216,34 @@ describe("a character an agent names in its own words", () => {
   })
 
   it("names the one look key that is wrong and the outfits it takes", () => {
-    expect(refusal({ look: { build: "adult", outfit: "coat" } })).toMatch(
-      /^character: look\.outfit "coat" is not one of school, casual/u,
+    expect(refusal({ look: { build: "adult", outfit: "spacesuit" } })).toMatch(
+      /^character: look\.outfit "spacesuit" is not one of school, casual/u,
     )
+  })
+
+  it("draws every look the bench agents were refused", () => {
+    for (const look of [
+      { hair: "long", outfit: "coat" },
+      { hair: "short", outfit: "coat" },
+      { hair: "ponytail", outfit: "office" },
+      { hair: "bob", outfit: "jumpsuit" },
+      { hair: "short", outfit: "blazer" },
+      { hair: "short", outfit: "suit" },
+      { hair: "bun", outfit: "casual" },
+    ])
+      expect(refusal({ look }), JSON.stringify(look)).toBe("accepted")
+  })
+
+  it("reads a plain word for an outfit or a hair style as the one it stands for", () => {
+    for (const [key, said, meant] of [
+      ["outfit", "business", "suit"],
+      ["outfit", "jacket", "blazer"],
+      ["outfit", "overalls", "jumpsuit"],
+      ["outfit", "overcoat", "coat"],
+      ["hair", "topknot", "bun"],
+    ] as const)
+      expect(JSON.stringify(tree({ look: { [key]: said } })), said).toBe(
+        JSON.stringify(tree({ look: { [key]: meant } })),
+      )
   })
 })

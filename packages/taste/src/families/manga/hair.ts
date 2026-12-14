@@ -1,7 +1,7 @@
 import { warp } from "./eyes.js"
 import { clamp, headFrame, mix } from "./head-view.js"
 import { mangaFacts as f } from "./facts.js"
-import { backPart, band, comb, crown, cuts, ridge, rig as art, stubble } from "../hair/art.js"
+import { backPart, band, comb, crown, cuts, knot, ridge, rig as art, stubble } from "../hair/art.js"
 import { type Paint, type Stroke, inkLine } from "./ink.js"
 import { type Flat, type View, about, apply } from "./view.js"
 
@@ -41,13 +41,14 @@ function ties(style: HairStyle, view: View, flow: number, fill: Paint) {
   const yaw = about.y(view.turn)
   const pitch = about.x(view.tilt)
   const swing = about.z(-flow)
-  const tied = (lock: typeof art.tail, sign = 1) => {
+  const tied = (lock: Omit<typeof art.tail, "outline" | "seams" | "fly"> & typeof knot, sign = 1) => {
     const height = lock.level + (style === "twinTails" ? sign * yaw[0][2] * tie.stagger : 0)
     const [x, , z] = apply(yaw, [lock.root * sign, 0, lock.depth])
     const side = style === "braid" || x < 0 ? 1 : -1
     const [, y] = apply(pitch, [0, height, -z * tie.depth])
     const drift = lock.spread * (1 - clamp(Math.abs(x) / lock.centre))
     const place = (u: number, v: number): Flat => {
+      if (style === "bun") return [x + u * art.knot.scale, y + v * art.knot.scale]
       const length = v - lock.level
       const offset = (u - lock.root + drift * clamp(length / tie.drop)) * side
       if (style === "braid") {
@@ -61,6 +62,7 @@ function ties(style: HairStyle, view: View, flow: number, fill: Paint) {
     return locks(fill, draw(lock.outline, place), draw(lock.seams, place), draw(lock.fly, place), "Hair tie")
   }
   if (style === "braid") return tied(art.plait)
+  if (style === "bun") return tied({ ...art.knot, ...knot })
   if (style === "ponytail") return tied(art.pony)
   if (style === "twinTails") return [...tied(art.tail), ...tied(art.tail, -1)]
   return []

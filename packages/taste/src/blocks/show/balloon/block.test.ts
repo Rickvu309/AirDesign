@@ -361,4 +361,8 @@ describe("the balloon block", () => {
       "balloon: a balloon holds up to 240 characters and this has 269. Split the words into two balloons.",
     )
   })
+
+  it.fails("names empty words as the fault rather than a box of 0 x 0 px", () => {
+    expect(refusal({ text: "", style: "narration" }, { w: 200, h: 90 }).message).not.toMatch(/0 x 0 px/u)
+  })
 })
