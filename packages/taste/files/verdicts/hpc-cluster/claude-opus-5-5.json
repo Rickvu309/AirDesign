@@ -1,6 +1,6 @@
 {
   "block": "hpc-cluster",
-  "definition": "sha256:ca6f9298cee4839cf17e36c1f85700c9ada7502d5b08300eabb7bfd00e0575cf",
+  "definition": "sha256:857cf7f5f887127c66b24a3a46d7d089b07e2de379e5d2c1a75ca0cb5f20c4de",
   "checklist": "sha256:b6bca496cbdf3fb0aea20321ee2f180dd1bfe64ca0ccfdd885f21678a26d17b5",
   "judge": {
     "vendor": "anthropic",
@@ -8,69 +8,69 @@
   },
   "date": "2026-12-14",
   "images": {
-    "house": "sha256:72384f18343b48159200cac24e9965d30bbb59984907e19c14c83dafdf7327df"
+    "house": "sha256:7a061068a39b1cdbc9b4ad7e4ab7ee4d6568faaed07ebf8f6c628064d478fcc9"
   },
   "answers": {
     "house": {
       "hpc-cluster-login-scheduler": {
         "answer": "yes",
-        "evidence": "'Login node: Users submit jobs' and 'Slurm controller: Queues jobs' are separate tiles in the Access and management band, joined by a 'Sends jobs' arrow."
+        "evidence": "'Login node – Users submit jobs' and 'Slurm controller – Queues jobs' are separate tiles in the Access and management band, joined by a 'Sends jobs' arrow."
       },
       "hpc-cluster-partition-grid": {
         "answer": "yes",
-        "evidence": "Compute is split into named bands 'cpu partition (64 nodes)' and 'gpu partition (16 nodes)', with a down arrow captioned 'Slurm controller allocates nodes in each partition' leading into them."
+        "evidence": "Compute is split into tabs 'cpu partition (64 nodes)' with hpc7a and 'gpu partition (16 nodes)' with gpu nodes, under a down arrow 'Slurm controller allocates nodes in each partition'."
       },
       "hpc-cluster-access-above-workers": {
         "answer": "yes",
-        "evidence": "The access band sits on top; Login node sends jobs to the Slurm controller, and a dark down arrow below the band leads to the cpu and gpu partition row."
+        "evidence": "The access band sits above the partitions; Login node → Sends jobs → Slurm controller, then a dark down arrow with the allocation caption leads to the partition row."
       },
       "hpc-cluster-node-counts": {
         "answer": "yes",
-        "evidence": "Both partition tabs state counts: 'cpu partition (64 nodes)' and 'gpu partition (16 nodes)'."
+        "evidence": "Partition tabs state counts: cpu partition (64 nodes) and gpu partition (16 nodes)."
       },
       "hpc-cluster-fabric": {
         "answer": "yes",
-        "evidence": "Bracket connectors drop from the cpu partition, the gpu partition and Shared storage into the bottom bar 'Interconnect: Elastic Fabric Adapter (EFA), 3,200 Gb/s, joins all nodes and storage'; no management network is drawn to confuse with it."
+        "evidence": "A bottom band 'Interconnect: Elastic Fabric Adapter (EFA), 3,200 Gb/s, joins all nodes and storage' has bracket connectors up to the cpu, gpu and Lustre panels; no management network is drawn."
       },
       "hpc-cluster-separate-storage": {
         "answer": "yes",
-        "evidence": "Lustre scratch (FSx icon, 'Parallel, shared') sits in its own 'Shared storage' band to the right of the partitions and connects to both through the EFA interconnect bar."
+        "evidence": "'Lustre scratch – Parallel, shared' with an FSx tile sits in its own 'Shared storage' panel right of compute and is linked to the same EFA band as both partitions."
       },
       "hpc-cluster-key": {
-        "answer": "n/a",
-        "evidence": "No unlabelled line style, border or mark: the grey arrows read 'Sends jobs' and 'Slurm controller allocates nodes in each partition', the thin bracket connectors end in the bar titled 'Interconnect: Elastic Fabric Adapter (EFA)', and every band carries its own tab."
+        "answer": "yes",
+        "evidence": "The unlabelled dark-filled gpu nodes icon and the bracket stubs into the interconnect read clearly from the title 'Only the 16 gpu nodes carry graphics cards' and the labelled EFA band, so no key is needed and none is drawn."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The headline 'Only the 16 gpu nodes carry graphics cards' is bold dark navy on white, well above 4.5:1."
+        "evidence": "The bold near-black title 'Only the 16 gpu nodes carry graphics cards' sits on white, and the dark 'Access and management' tab text on pale grey is also high contrast."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each name is set beside its own icon tile (Login node, Slurm controller, hpc7a, gpu nodes, Lustre scratch), and each band tab sits on the band it names."
+        "evidence": "Each name sits right of its own icon tile (Login node, Slurm controller, hpc7a, gpu nodes, Lustre scratch), and the partition tabs sit directly on their panels."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The headline says '16 gpu nodes carry graphics cards' and the labels match: 'gpu partition (16 nodes)' and 'gpu nodes, 8 graphics cards'."
+        "evidence": "The tile 'gpu nodes – 8 graphics cards' repeats the title's own words 'gpu nodes' and 'graphics cards'; 'Slurm controller' is the same term in the tile and the allocation caption."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars; the only bar is the full-width interconnect strip, which carries centred text, and the partitions are boxes with tabs."
+        "evidence": "No horizontal bars: the exhibit is a block diagram of login, Slurm, partition and storage panels with icon tiles."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "EFA is expanded as 'Elastic Fabric Adapter (EFA)'; cpu, gpu and Gb/s are standard, and hpc7a, FSx and Slurm are product names rather than shortenings made to fit."
+        "evidence": "EFA is spelled out as Elastic Fabric Adapter in place; other short forms are product or instance names (Slurm, hpc7a, FSx), not abbreviations invented for space."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Node names and descriptions are dark navy on light grey bands; the lighter grey 'Slurm' line and the partition tabs remain dark mid-grey that reads clearly on the pale fill."
+        "evidence": "Labels are near-black on pale grey panels; the smallest grey text ('Slurm', 'Shared storage') is a mid-dark grey that still reads clearly against the light fill."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Every node tile has a bold name: Login node, Slurm controller, hpc7a, gpu nodes and Lustre scratch."
+        "evidence": "Every tile has a bold name: Login node, Slurm controller, hpc7a, gpu nodes, Lustre scratch."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "The bold node names and their subtitles ('192 cores each', '8 graphics cards', 'Parallel, shared') are dark navy on the light grey band fill."
+        "evidence": "Node names such as 'hpc7a' and 'Lustre scratch' are large bold dark navy on light grey, well above 3:1 for large text."
       }
     }
   },
@@ -663,6 +663,78 @@
           "hpc-cluster-key": {
             "answer": "n/a",
             "evidence": "No unlabelled line style, border or mark: the arrow reads 'Sends jobs', the thick down arrow reads 'Slurm controller allocates nodes in each partition', the three thin elbow connectors drop into the bar labelled 'Interconnect: EFA, 3,200 Gb/s, joins all nodes and storage', each grey panel has a tab label (Access and management, cpu partition, gpu partition, Shared storage), and the single dark navy tile sits beside 'gpu nodes, 8 graphics cards' as the title names; there is no coloured route and no key."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:ca6f9298cee4839cf17e36c1f85700c9ada7502d5b08300eabb7bfd00e0575cf",
+      "checklist": "sha256:b6bca496cbdf3fb0aea20321ee2f180dd1bfe64ca0ccfdd885f21678a26d17b5",
+      "images": {
+        "house": "sha256:72384f18343b48159200cac24e9965d30bbb59984907e19c14c83dafdf7327df"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "hpc-cluster-login-scheduler": {
+            "answer": "yes",
+            "evidence": "'Login node: Users submit jobs' and 'Slurm controller: Queues jobs' are separate tiles in the Access and management band, joined by a 'Sends jobs' arrow."
+          },
+          "hpc-cluster-partition-grid": {
+            "answer": "yes",
+            "evidence": "Compute is split into named bands 'cpu partition (64 nodes)' and 'gpu partition (16 nodes)', with a down arrow captioned 'Slurm controller allocates nodes in each partition' leading into them."
+          },
+          "hpc-cluster-access-above-workers": {
+            "answer": "yes",
+            "evidence": "The access band sits on top; Login node sends jobs to the Slurm controller, and a dark down arrow below the band leads to the cpu and gpu partition row."
+          },
+          "hpc-cluster-node-counts": {
+            "answer": "yes",
+            "evidence": "Both partition tabs state counts: 'cpu partition (64 nodes)' and 'gpu partition (16 nodes)'."
+          },
+          "hpc-cluster-fabric": {
+            "answer": "yes",
+            "evidence": "Bracket connectors drop from the cpu partition, the gpu partition and Shared storage into the bottom bar 'Interconnect: Elastic Fabric Adapter (EFA), 3,200 Gb/s, joins all nodes and storage'; no management network is drawn to confuse with it."
+          },
+          "hpc-cluster-separate-storage": {
+            "answer": "yes",
+            "evidence": "Lustre scratch (FSx icon, 'Parallel, shared') sits in its own 'Shared storage' band to the right of the partitions and connects to both through the EFA interconnect bar."
+          },
+          "hpc-cluster-key": {
+            "answer": "n/a",
+            "evidence": "No unlabelled line style, border or mark: the grey arrows read 'Sends jobs' and 'Slurm controller allocates nodes in each partition', the thin bracket connectors end in the bar titled 'Interconnect: Elastic Fabric Adapter (EFA)', and every band carries its own tab."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The headline 'Only the 16 gpu nodes carry graphics cards' is bold dark navy on white, well above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each name is set beside its own icon tile (Login node, Slurm controller, hpc7a, gpu nodes, Lustre scratch), and each band tab sits on the band it names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The headline says '16 gpu nodes carry graphics cards' and the labels match: 'gpu partition (16 nodes)' and 'gpu nodes, 8 graphics cards'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars; the only bar is the full-width interconnect strip, which carries centred text, and the partitions are boxes with tabs."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "EFA is expanded as 'Elastic Fabric Adapter (EFA)'; cpu, gpu and Gb/s are standard, and hpc7a, FSx and Slurm are product names rather than shortenings made to fit."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Node names and descriptions are dark navy on light grey bands; the lighter grey 'Slurm' line and the partition tabs remain dark mid-grey that reads clearly on the pale fill."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every node tile has a bold name: Login node, Slurm controller, hpc7a, gpu nodes and Lustre scratch."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "The bold node names and their subtitles ('192 cores each', '8 graphics cards', 'Parallel, shared') are dark navy on the light grey band fill."
           }
         }
       }

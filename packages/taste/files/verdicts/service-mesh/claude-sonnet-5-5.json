@@ -1,6 +1,6 @@
 {
   "block": "service-mesh",
-  "definition": "sha256:fd4ed708fcea86b144617abe5a7ed676af4e01339ba931f1a367769b997da223",
+  "definition": "sha256:e8545ca8210c93c033540b24e7c3dc1844ef93ec96c179dc9e05b0eca5f3cd06",
   "checklist": "sha256:311788b02f14e1316656763607f51c22eaacd63f5995f8235398a13c56e3edca",
   "judge": {
     "vendor": "anthropic",
@@ -8,53 +8,53 @@
   },
   "date": "2026-12-14",
   "images": {
-    "house": "sha256:e1dcdd1f0c94fe6ea0eb30998c0c763ba7240517f41343ef1c422e624ba33198"
+    "house": "sha256:55d2c5285f31d8913fbd5f7859eed97813a4a908464ba45917af8bfc9d5e1760"
   },
   "answers": {
     "house": {
       "service-mesh-sidecar-pair": {
         "answer": "yes",
-        "evidence": "Checkout service has a Checkout sidecar and Payments service has a Payments sidecar, each pair inside its own pod band and joined by a localhost arrow."
+        "evidence": "Checkout service pairs with Checkout sidecar and Payments service with Payments sidecar, each pair inside its own named pod band, with Envoy icons on the sidecars."
       },
       "service-mesh-proxy-to-proxy": {
         "answer": "yes",
-        "evidence": "The vertical blue 'mTLS' arrow runs from the Checkout sidecar down to the Payments sidecar, and each workload attaches to its own proxy via a 'localhost' arrow."
+        "evidence": "The mTLS arrow runs vertically from Checkout sidecar down to Payments sidecar, with blue 'localhost' arrows linking each workload to its own sidecar in its pod."
       },
       "service-mesh-policy-path": {
         "answer": "yes",
-        "evidence": "Thin grey elbow lines labelled 'xDS' run from Istiod to both sidecars, clearly apart from the heavier blue localhost and mTLS traffic route."
+        "evidence": "Thin grey 'xDS' elbow lines from Istiod (Controller) enter both sidecars, visibly different from the heavy blue traffic route through localhost and mTLS."
       },
       "service-mesh-mtls-on-hop": {
         "answer": "yes",
-        "evidence": "The example is mutual TLS: the 'mTLS' label sits on the blue arrow between the two sidecars, not on the localhost hops."
+        "evidence": "The blue 'mTLS' label sits on the vertical Checkout sidecar to Payments sidecar link, the proxy-to-proxy hop, not on the localhost links."
       },
       "service-mesh-key": {
         "answer": "yes",
-        "evidence": "All marks are labelled in place: localhost, mTLS and xDS on their lines, pods named, and the dark tiles on the blue route are labelled Checkout service, sidecars and Payments service; no key needed."
+        "evidence": "The localhost, mTLS and xDS lines are each labelled in place on their own link, and the heavy blue route through the dark workload and sidecar tiles is named by the title 'Checkout reaches Payments only through the two sidecar proxies'."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Line labels sit inline on their own lines and each tile carries its name, role and technology (Workload Go, Enforces mTLS Envoy), so each label's target is clear."
+        "evidence": "'localhost' sits on each workload-to-sidecar arrow, 'mTLS' on the vertical hop and 'xDS' on each grey line from Istiod, so each label sits on the link it names."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The subtitle's 'proxies' and 'config' match the 'Sidecar proxies' column and 'xDS' lines, and 'Control plane' sits with Istiod Controller."
+        "evidence": "Title says 'sidecar proxies' and tiles read 'Checkout sidecar' and 'Payments sidecar' under the 'Sidecar proxies' column header; 'Control plane' matches Istiod."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars with category labels: the slide has pod bands holding tiles and arrows between them."
+        "evidence": "No horizontal bars with category labels: the slide shows pod bands with tiles and arrows only."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The subtitle spells out 'Mutual Transport Layer Security (mTLS)' and 'xDS (discovery service)' before the short labels are used on the lines."
+        "evidence": "The subtitle expands 'Mutual Transport Layer Security (mTLS)' and 'xDS (discovery service)' before the labels use them."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Blue bold line labels on white or light grey and dark grey 'xDS' text on white are readable, and tile text is near-black on light grey."
+        "evidence": "Blue labels such as 'localhost' and 'mTLS' are bold on light grey or white and the grey 'xDS' text is dark enough on white; all clearly legible."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Headline and subtitle are near-black on white; column heads like 'Workloads' are dark grey and legible."
+        "evidence": "Headline and subtitle are near-black text on a white background, well above 4.5:1."
       }
     }
   },
@@ -639,6 +639,62 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "The dark navy title and subtitle on white, and the grey column headers 'Workloads', 'Sidecar proxies' and 'Control plane', read clearly."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:fd4ed708fcea86b144617abe5a7ed676af4e01339ba931f1a367769b997da223",
+      "checklist": "sha256:311788b02f14e1316656763607f51c22eaacd63f5995f8235398a13c56e3edca",
+      "images": {
+        "house": "sha256:e1dcdd1f0c94fe6ea0eb30998c0c763ba7240517f41343ef1c422e624ba33198"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "service-mesh-sidecar-pair": {
+            "answer": "yes",
+            "evidence": "Checkout service has a Checkout sidecar and Payments service has a Payments sidecar, each pair inside its own pod band and joined by a localhost arrow."
+          },
+          "service-mesh-proxy-to-proxy": {
+            "answer": "yes",
+            "evidence": "The vertical blue 'mTLS' arrow runs from the Checkout sidecar down to the Payments sidecar, and each workload attaches to its own proxy via a 'localhost' arrow."
+          },
+          "service-mesh-policy-path": {
+            "answer": "yes",
+            "evidence": "Thin grey elbow lines labelled 'xDS' run from Istiod to both sidecars, clearly apart from the heavier blue localhost and mTLS traffic route."
+          },
+          "service-mesh-mtls-on-hop": {
+            "answer": "yes",
+            "evidence": "The example is mutual TLS: the 'mTLS' label sits on the blue arrow between the two sidecars, not on the localhost hops."
+          },
+          "service-mesh-key": {
+            "answer": "yes",
+            "evidence": "All marks are labelled in place: localhost, mTLS and xDS on their lines, pods named, and the dark tiles on the blue route are labelled Checkout service, sidecars and Payments service; no key needed."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Line labels sit inline on their own lines and each tile carries its name, role and technology (Workload Go, Enforces mTLS Envoy), so each label's target is clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The subtitle's 'proxies' and 'config' match the 'Sidecar proxies' column and 'xDS' lines, and 'Control plane' sits with Istiod Controller."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels: the slide has pod bands holding tiles and arrows between them."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The subtitle spells out 'Mutual Transport Layer Security (mTLS)' and 'xDS (discovery service)' before the short labels are used on the lines."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Blue bold line labels on white or light grey and dark grey 'xDS' text on white are readable, and tile text is near-black on light grey."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Headline and subtitle are near-black on white; column heads like 'Workloads' are dark grey and legible."
           }
         }
       }

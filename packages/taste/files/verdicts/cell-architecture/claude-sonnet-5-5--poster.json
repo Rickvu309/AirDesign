@@ -1,7 +1,7 @@
 {
   "block": "cell-architecture",
   "variant": "poster",
-  "definition": "sha256:12f4cca9895566e4c7f21cf5fd5575a0fe9c3014a2c1d74b918a17bed206903f",
+  "definition": "sha256:16f31d7c3480a9b2a057eaf5e9364569ff0c0bf8d8135bc962ce457efc7489f4",
   "checklist": "sha256:ce9a3a2e685df0dccd2060bd64bed5c31a2a0c7ee977315e0c24404f3b79349d",
   "judge": {
     "vendor": "anthropic",
@@ -9,33 +9,33 @@
   },
   "date": "2026-12-14",
   "images": {
-    "house": "sha256:2e4ea9f736d1955f720a5d111d545ad8aa66be744266b0f54b5caa05b0de2499"
+    "house": "sha256:3b63046151777176c6887d5f08cf212b374303419dc221c7fc24c956b25289f4"
   },
   "answers": {
     "house": {
       "cell-architecture-assignment": {
         "answer": "yes",
-        "evidence": "Route 53 is labelled 'Key: customer name' and each route to a cell carries a range label: Names A-H to Cell 1, I-Q to Cell 2, R-Z to Cell 3."
+        "evidence": "Route 53 router is captioned 'Key: customer name' and its three routes are labelled Names A–H, Names I–Q and Names R–Z, each ending at Cell 1, 2 or 3 by the same ranges in the cell titles."
       },
       "cell-architecture-replica": {
         "answer": "yes",
-        "evidence": "Each of three grey cell bands repeats Orders API, Order workers and Orders table with the same role captions, under titles Cell 1, Cell 2 and Cell 3."
+        "evidence": "Three grey bands titled Cell 1: Names A–H, Cell 2: Names I–Q and Cell 3: Names R–Z each hold the same Orders API, Order workers and Orders table stack."
       },
       "cell-architecture-shared-routing": {
         "answer": "yes",
-        "evidence": "Route 53 sits alone on the left outside all cell bands, while the Orders table database tile sits inside each cell band."
+        "evidence": "The Route 53 tile sits alone at far left outside all three cell bands; the Orders table database appears inside each cell band at right."
       },
       "cell-architecture-failure": {
         "answer": "yes",
-        "evidence": "The headline names the database failure in cell 2. Cell 2 is greyed with an X icon and the text 'failed (database down, 33% of customers)', and its tiles are pale with dashed arrows."
+        "evidence": "Only Cell 2 is greyed with an x-circle icon and the title text 'failed (database down, 33% of customers)'; its stack icons are faded and its route is dashed, scoped to Names I–Q."
       },
       "cell-architecture-unaffected": {
         "answer": "yes",
-        "evidence": "A bold blue route runs from Route 53 along Names A-H into Cell 1 and along Names R-Z into Cell 3, both with check icons and dark tiles, while Names I-Q goes dashed to the failed cell."
+        "evidence": "Solid heavy blue routes run from Route 53 for Names A–H to Cell 1 and for Names R–Z to Cell 3, both with check-circle icons and full-strength tiles, while Cell 2 is dashed."
       },
       "cell-architecture-key": {
         "answer": "yes",
-        "evidence": "The heavy blue routes run from Route 53 to the dark Orders API, Order workers and Orders table tiles in Cells 1 and 3, labelled in place by Names A-H, Names R-Z, HTTPS, Events and SQL, while the dashed grey route into Cell 2 sits under its 'failed' title with pale tiles."
+        "evidence": "Every route carries an in-place label (HTTPS, Events, SQL, Names A–H, I–Q, R–Z), the dashed grey route sits inside the Cell 2 band titled 'failed', and the heavy blue routes end at dark tiles in Cells 1 and 3 that the title's failure story explains."
       }
     }
   },
@@ -436,6 +436,42 @@
           "cell-architecture-key": {
             "answer": "yes",
             "evidence": "Links are labelled HTTPS, Events and SQL in place, the dashed grey route leads into the cell titled 'failed', and heavy blue routes ending at dark tiles in Cells 1 and 3 are the healthy-cell routing the title is about."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:12f4cca9895566e4c7f21cf5fd5575a0fe9c3014a2c1d74b918a17bed206903f",
+      "checklist": "sha256:ce9a3a2e685df0dccd2060bd64bed5c31a2a0c7ee977315e0c24404f3b79349d",
+      "images": {
+        "house": "sha256:2e4ea9f736d1955f720a5d111d545ad8aa66be744266b0f54b5caa05b0de2499"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "cell-architecture-assignment": {
+            "answer": "yes",
+            "evidence": "Route 53 is labelled 'Key: customer name' and each route to a cell carries a range label: Names A-H to Cell 1, I-Q to Cell 2, R-Z to Cell 3."
+          },
+          "cell-architecture-replica": {
+            "answer": "yes",
+            "evidence": "Each of three grey cell bands repeats Orders API, Order workers and Orders table with the same role captions, under titles Cell 1, Cell 2 and Cell 3."
+          },
+          "cell-architecture-shared-routing": {
+            "answer": "yes",
+            "evidence": "Route 53 sits alone on the left outside all cell bands, while the Orders table database tile sits inside each cell band."
+          },
+          "cell-architecture-failure": {
+            "answer": "yes",
+            "evidence": "The headline names the database failure in cell 2. Cell 2 is greyed with an X icon and the text 'failed (database down, 33% of customers)', and its tiles are pale with dashed arrows."
+          },
+          "cell-architecture-unaffected": {
+            "answer": "yes",
+            "evidence": "A bold blue route runs from Route 53 along Names A-H into Cell 1 and along Names R-Z into Cell 3, both with check icons and dark tiles, while Names I-Q goes dashed to the failed cell."
+          },
+          "cell-architecture-key": {
+            "answer": "yes",
+            "evidence": "The heavy blue routes run from Route 53 to the dark Orders API, Order workers and Orders table tiles in Cells 1 and 3, labelled in place by Names A-H, Names R-Z, HTTPS, Events and SQL, while the dashed grey route into Cell 2 sits under its 'failed' title with pale tiles."
           }
         }
       }
