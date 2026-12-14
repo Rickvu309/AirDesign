@@ -7,7 +7,7 @@ import { redrawRoom } from "../block-free-box.js"
 import { blockIconRefusal } from "../icon-names.js"
 import { release } from "../block-release.js"
 import { deckRedraw, drawnFromDeck } from "../deck-redraw.js"
-import { defineOperation } from "../operation.js"
+import { type OperationContext, defineOperation } from "../operation.js"
 
 const looks: readonly string[] = doom.lookNames
 const givenAsObject = 'Give props as an object of the block\'s props, such as { title: "Q4" }.'
@@ -35,7 +35,7 @@ export const update = defineOperation({
       return at.refuse(refused("field", { field: extra, note: `Set ${extra} in a separate update from props.` }))
     const node = at.node(target, "target")
     const origin = doom.propOf(node, "origin")
-    if (origin === undefined) return at.refuse(refused("field", { field: "target", note: at.detached(node.id) }))
+    if (origin === undefined) return at.refuse(refused("field", { field: "target", note: notABlock(at, node) }))
     if (drawnFromDeck(origin)) {
       if (typeof props !== "object" || props === null || Array.isArray(props))
         return at.refuse(refused("field", { field: "props", note: givenAsObject }))
@@ -61,3 +61,16 @@ export const update = defineOperation({
     await at.step({ op: "rebuild", target: node.id, base, next })
   },
 })
+
+function notABlock(at: OperationContext, node: doom.Node): string {
+  const above = (each: doom.Node) => {
+    const parent = doom.parentOf(each)?.id
+    return parent === undefined ? undefined : at.view.nodes.get(parent)
+  }
+  for (let holder = above(node); holder !== undefined; holder = above(holder)) {
+    const origin = doom.propOf(holder, "origin")
+    if (origin !== undefined)
+      return `Choose a block to update its props. This layer is inside the ${origin.block} ${holder.id}: update that block's props.`
+  }
+  return at.detached(node.id)
+}

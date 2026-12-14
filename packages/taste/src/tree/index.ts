@@ -125,3 +125,4 @@ export {
 export { clipped } from "./sent-paths.js"
 export { sentRefusal } from "./sent-refusal.js"
 export { spellingDistance } from "./spelling.js"
+export { keyed } from "./keyed.js"

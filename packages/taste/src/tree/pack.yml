@@ -110,6 +110,7 @@ door:
     fixed-facts.ts: [fixedFacts]
     last-words.ts: [joinLastWords]
     spelling.ts: [spellingDistance]
+    keyed.ts: [keyed]
     map-geography.ts:
       [MapBounds, MapRegion, radiansOfDegrees, ukMapAttribution, ukMapLicence, ukRegions, worldCountries]
     measure-property.ts: [Measure, measures]

@@ -72,6 +72,28 @@ describe("an agent letters a panel with balloons", () => {
     expect(small, small).not.toMatch(/items/)
   })
 
+  it("lands a caption or a line in any box a shape of its words fits, and names the one height a flat box needs", async () => {
+    const by = agent()
+    const { deck } = (await by.execute('createDeck({ style: "consulting" })')).fields
+    const at = (box: string, text: string, style: string, tail = "[]") =>
+      by.execute(
+        `insert({ kind: "block", block: "balloon", parent: get().slides[0], box: ${box}, text: "${text}", style: "${style}", tail: ${tail} })`,
+        deck,
+      )
+    const caption = "Tết năm ấy, bánh chưng méo nhất lại ngon nhất."
+    expect((await at("{ x: 20, y: 20, w: 733, h: 60 }", caption, "narration")).ok).toBe(true)
+    expect((await at("{ x: 20, y: 200, w: 138, h: 119 }", "Let's go home.", "speech", "[-15, 126]")).ok).toBe(true)
+    const flat = await at("{ x: 20, y: 400, w: 351, h: 68 }", "Finally, lunch!", "speech", "[-156, 44]")
+    expect(flat.fields).toMatchObject({
+      field: "box.h",
+      note: expect.stringContaining("balloon is at least 89 px tall at this width. Give box.h of 89 or more."),
+    })
+    const placed = await at("{ x: 20, y: 400, w: 351, h: 89 }", "Finally, lunch!", "speech", "[-156, 44]")
+    expect(placed.ok).toBe(true)
+    const narrowed = await by.execute(`update({ target: "${String(placed.fields.result)}", box: { w: 120 } })`, deck)
+    expect(narrowed.ok).toBe(false)
+  })
+
   it("relettering refits the words in the filled balloon, and undo brings back the first words", async () => {
     const by = agent()
     const { deck } = (await by.execute('createDeck({ style: "consulting" })')).fields
@@ -93,5 +115,26 @@ describe("an agent letters a panel with balloons", () => {
     expect((await by.undo(deck, relettered.fields.runId)).fields).toMatchObject({ ok: true })
     expect(words(by.saved(), id)).toEqual(["Anh đến muộn rồi."])
     expect(outline(by.saved(), id).box).toEqual(before)
+  })
+})
+
+describe("an agent that updates a layer inside a balloon", () => {
+  it("hears which block holds the layer, so it can update that one", async () => {
+    const by = agent()
+    const { deck } = (await by.execute('createDeck({ style: "consulting" })')).fields
+    const placed = await by.execute(
+      `insert({ kind: "block", block: "balloon", parent: get().slides[0], box: { x: 40, y: 40, w: 300, h: 180 }, text: "Thought" })`,
+      deck,
+    )
+    const block = String(placed.fields.result)
+    const inside = await by.execute(
+      `const kid = get({ target: "${block}" }).nodes.find((each) => each.id !== "${block}").id
+update({ target: kid, props: { text: "Later" } })`,
+      deck,
+    )
+    expect(inside.fields).toMatchObject({
+      field: "target",
+      note: expect.stringContaining(`This layer is inside the balloon ${block}: update that block's props.`),
+    })
   })
 })

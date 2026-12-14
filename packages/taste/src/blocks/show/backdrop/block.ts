@@ -44,7 +44,7 @@ const guidance = [
   "Pick a setting: street, alley, oldTown (shophouses with tiled roofs, shutters and lanterns over a narrow lane), shrine, classroom, bedroom, kitchen, livingRoom, cafe, workshop, corridor, rooftop, station, skyline, park, countryside, beach, forest or riverside, or none to build your own from objects. Objects you list join the setting.",
   "camera { height in metres above the ground: 0.3 for a worm's view, 1.6 for eye level, 10 to 40 for a bird's view; turn in degrees, positive to the right; tilt in degrees, positive up, 0 keeps verticals upright; lens in mm, 18 to 24 wide and dramatic, 35 to 50 calm; at: [x, y] }. The camera starts at [0, 0] looking along +y.",
   "World units are metres with x to the right, y away from the camera and z up; a person is 1.6 m tall. Each object is { kind, at: [x, y] or [x, y, z] at its lowest corner, size: [width, depth, height] }. Kinds: building { windows: [columns per 10 m, floors], front: the only face with windows, or every face when left out, door: near, far, left or right }, box, shelf { front }, desk, chair { front: the way it faces }, bed { front: the head end }, stairs { steps, rising along +y }, fence { size with depth 0 or width 0, every: bar spacing }, pole (wires run to the next pole), road { lanes, crossing: metres along it }, tiles { every }, tracks, lights { grid: [columns, rows], at their height }, cabinet { front: the face with doors }, stool, screen { front, grid: lattice [columns, rows] for paper doors or shutters }, roof { front: the ridge runs along this side }, awning { front: it slopes down toward this side }, pot, lantern and lamp (hang from the top of their box on a cord), lanterns { size [width, depth, drop], every: spacing along a sagging wire }, beams { every: roof trusses }, gate { a shrine gate across its wider side }, room { windows: [columns, rows], wall, door, board: the wall that holds each; the camera stands inside }, water, field { every: row spacing }, path, and shape { shape: a nature shape such as broadleaf-tree, pine-tree or bush, set upright and sized by its height, plus that shape's own parameters; a shape wider than it draws repeats across its width }.",
-  "time is day or night: at night the sky goes dark, faces fall into tone and some windows light. light is the compass direction the light comes from.",
+  "time is day, dusk or night: at dusk the sky takes a light tone; at night the sky goes dark, faces fall into tone and some windows light. light is the compass direction the light comes from.",
 ].join("\n\n")
 
 export const backdrop = defineBlock({
@@ -60,7 +60,7 @@ export const backdrop = defineBlock({
   props: {
     setting: choice(settingNames, "street"),
     camera,
-    time: choice(["day", "night"] as const, "day"),
+    time: choice(["day", "dusk", "night"] as const, "day", { sunset: "dusk", evening: "dusk" }),
     light,
     objects,
   },

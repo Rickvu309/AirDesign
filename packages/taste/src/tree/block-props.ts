@@ -4,6 +4,7 @@ import { fixedFacts } from "./fixed-facts.js"
 import { longBlank } from "./sent-paths.js"
 import { BlockPropertyError } from "./property-error.js"
 import { refusedValue } from "./refused-value.js"
+import { type Aliases, aliased } from "./keyed.js"
 
 type Value = Props["origin"]["props"][string]
 
@@ -15,6 +16,8 @@ export type Property<T extends Value> = {
   readonly accepts: (value: unknown) => value is T
   readonly options?: readonly T[]
   readonly pictures?: (value: unknown, field: string, swap: Swap) => unknown
+  readonly read?: (value: unknown) => unknown
+  readonly fault?: (value: unknown) => { readonly path: string; readonly words: string } | undefined
 }
 
 export type Schema = Readonly<Record<string, Property<Value>>>
@@ -131,13 +134,14 @@ export function list<const T extends Value>(
   }
 }
 
-export function choice<const T extends string>(options: readonly T[], fallback: T): Property<T> {
+export function choice<const T extends string>(options: readonly T[], fallback: T, aliases: Aliases = {}): Property<T> {
   const names: ReadonlySet<string> = new Set(options)
   return {
     type: options.join(", "),
     default: fallback,
     accepts: (value): value is T => typeof value === "string" && names.has(value),
     options,
+    ...(Object.keys(aliases).length === 0 ? {} : { read: (value: unknown) => aliased(value, aliases) }),
   }
 }
 
@@ -331,7 +335,8 @@ export function readProps<S extends Schema>(name: string, schema: S, props: unkn
   const given = props as Record<string, unknown>
   return Object.fromEntries(
     Object.entries(schema).map(([key, property]) => {
-      const value = Object.hasOwn(given, key) ? given[key] : property.default
+      const asked = Object.hasOwn(given, key) ? given[key] : property.default
+      const value = property.read === undefined ? asked : property.read(asked)
       if (!property.accepts(value)) throw refusedValue(name, key, property, value)
       const odd = oddIn(value, sent ? unprintable : (each) => !(Math.abs(each) <= fixedFacts.chartAxisLimit))
       if (odd !== undefined) throw new BlockPropertyError(key, `${name}: ${key} holds ${String(odd)}${numberLimit}`)

@@ -11,12 +11,13 @@ import {
 } from "./wire.js"
 
 const scriptBytes = 100_000
+export const summaryMost = 80
 
 const forms = {
   fields: "One of deck, script, runId, summary.",
   script: `JavaScript, 1 to ${scriptBytes.toLocaleString("en")} characters.`,
   runId: "The runId a call answered: 1 to 64 of letters, digits, _ or -.",
-  summary: "A short label for this call, 1 to 80 characters.",
+  summary: `A short label for this call, 1 to ${String(summaryMost)} characters.`,
 } as const
 
 function executeRefusal(issues: readonly z.core.$ZodIssue[], raw: unknown): FieldRefusal | DeckRefusal {
@@ -38,7 +39,7 @@ export const readExecute = readInput(
       .regex(deckPattern)
       .describe("The runId your last call answered. Left out: this call starts a new run.")
       .exactOptional(),
-    summary: z.string().trim().min(1).max(80).describe("Short label for what this call does.").exactOptional(),
+    summary: z.string().trim().min(1).max(summaryMost).describe("Short label for what this call does.").exactOptional(),
   }),
   executeRefusal,
 )

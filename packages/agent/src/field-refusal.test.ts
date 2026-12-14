@@ -95,3 +95,16 @@ describe("an agent reads the field a refusal names", () => {
     expect(String(arrow.fields.note)).not.toContain("Accepted form")
   })
 })
+
+describe("a summary longer than its label holds", () => {
+  it("lands the script under the label cut to its first 80 characters", async () => {
+    const by = agent()
+    const { deck } = (await by.call("execute", { script: "createDeck({})" })).fields as { deck: string }
+    const summary = "Build the five-panel rooftop duel page (time set to day, sunset cued by sun disc)"
+    expect(summary.length).toBe(81)
+    const landed = await by.call("execute", { deck, script: "get()", summary })
+    expect(landed.ok).toBe(true)
+    const blank = await by.call("execute", { deck, script: "get()", summary: "   " })
+    expect(blank.fields).toMatchObject({ refusal: "field", field: "summary" })
+  })
+})

@@ -1,4 +1,5 @@
 import { readExecute, readNamedDeck, type DeckId } from "@airdesign/catalog"
+import { summaryCut } from "./summary-cut.js"
 import * as doom from "@airdesign/doom"
 
 import { answered, doomRefused, hostRefused, refused, told, unadmitted, type Answer } from "./answer.js"
@@ -364,7 +365,7 @@ export async function executeTool(
   const opened = named.ok ? await host.open(named.deck) : undefined
   if (opened?.ok === false) return hostRefused(opened)
   if (opened !== undefined && !(await noted(host, opened.deck))) return refused("store")
-  const input = readExecute(raw)
+  const input = readExecute(summaryCut(raw))
   if (!input.ok) {
     const { ok: _ok, refusal, ...detail } = input
     return refused(refusal, detail)

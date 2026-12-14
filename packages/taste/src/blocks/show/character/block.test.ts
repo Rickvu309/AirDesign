@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, styles } from "../../../index.js"
+import { character } from "./block.js"
 import { poseNames, shots } from "../../../families/manga/index.js"
 
 const neutral = styles.find(({ id }) => id === "neutral")!.theme
@@ -77,9 +78,16 @@ describe("the character's smallest box", () => {
     expect(head.h).toBeGreaterThan(room.h * 0.3)
   })
 
-  it("keeps a full figure at least 200 px tall", () => {
-    expect(sizing({ shot: "full" }, { w: 220, h: 400 }).minH).toBe(200)
-  })
+  it.each(["waist", "knees", "full"] as const)(
+    "draws a %s shot as a small figure 60 by 100 px, and no smaller",
+    (shot) => {
+      expect(sizing({ shot }, { w: 220, h: 400 })).toMatchObject({ minW: 60, minH: 100 })
+      const room = { w: 60, h: 100 }
+      const head = laid({ shot }, room).get("Head")!
+      expect(head.w / head.h).toBeGreaterThan(0.7)
+      expect(head.h).toBeGreaterThan(8)
+    },
+  )
 })
 
 describe("the character", () => {
@@ -110,14 +118,16 @@ describe("the character", () => {
         expect(
           shapes(tree({ pose, holding, look: { outfit: "school" }, marks: ["blush", "sweat"] })),
         ).toBeLessThanOrEqual(200)
-    expect(refusal({ holding: { right: "lightsaber" } })).toMatch(/katana \| katana-sheath/)
-    expect(refusal({ holding: { tail: "katana" } })).toMatch(/left\?, right\?/)
+    expect(refusal({ holding: { right: "lightsaber" } })).toMatch(
+      /holding\.right "lightsaber" is not one of katana, katana-sheath/,
+    )
+    expect(refusal({ holding: { tail: "katana" } })).toMatch(/holding has no tail\. Its keys are left, right/)
   })
 
   it("refuses unknown names and lists the names it knows", () => {
     expect(refusal({ expression: "missing" })).toMatch(/neutral, smile, laugh, angry/)
     expect(refusal({ pose: "dance" })).toMatch(/stand \| walk \| run \| sit \| point/)
-    expect(refusal({ look: { hair: "mohawk" } })).toMatch(/hair: bob \| short \| long/)
+    expect(refusal({ look: { hair: "mohawk" } })).toMatch(/look\.hair "mohawk" is not one of bob, short, long/)
     expect(refusal({ pose: { joints: { tail: [0, 0, 0] } } })).toMatch(/joints pelvis, spine/)
     expect(refusal({ view: { turn: 400 } })).toMatch(/turn: -360 to 360/)
     expect(refusal({ pose: { name: "walk", joints: { rightShoulder: [80, 0, 20] }, hands: { right: "point" } } })).toBe(
@@ -163,5 +173,42 @@ describe("the character", () => {
     const box = (node: unknown) => JSON.stringify(node).match(/"box":\{[^}]*\}/)?.[0]
     expect(box(next)).toEqual(box(first))
     expect(box(first)).toMatch(/"w":220,"h":400/)
+  })
+})
+
+describe("a character an agent names in its own words", () => {
+  it("reads a synonym of an expression or a held prop as the one it stands for", () => {
+    const read = (props: object) => character.propsOf(props) as Record<string, unknown>
+    for (const [said, meant] of [
+      ["happy", "smile"],
+      ["shy", "embarrassed"],
+      ["nervous", "worried"],
+      ["calm", "neutral"],
+      ["laughing", "laugh"],
+      ["amazed", "surprised"],
+      ["gentle", "smile"],
+    ])
+      expect(read({ expression: said }).expression).toBe(meant)
+    expect(JSON.stringify(tree({ holding: { right: "umbrella" } }))).toBe(
+      JSON.stringify(tree({ holding: { right: "umbrella-open" } })),
+    )
+  })
+
+  it("draws a fall as the one falling pose, named alone or in a pose object", () => {
+    expect(JSON.stringify(tree({ pose: "fall" }))).toBe(JSON.stringify(tree({ pose: "fallBack" })))
+    expect(JSON.stringify(tree({ pose: { name: "fall", hands: { right: "fist" } } }))).toBe(
+      JSON.stringify(tree({ pose: { name: "fallBack", hands: { right: "fist" } } })),
+    )
+  })
+
+  it("takes a sword lunge as a pose", () => {
+    expect(poseNames).toContain("lunge")
+    expect(refusal({ pose: "lunge", holding: { right: "katana" } })).toBe("accepted")
+  })
+
+  it("names the one look key that is wrong and the outfits it takes", () => {
+    expect(refusal({ look: { build: "adult", outfit: "coat" } })).toMatch(
+      /^character: look\.outfit "coat" is not one of school, casual/u,
+    )
   })
 })

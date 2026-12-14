@@ -21,9 +21,18 @@ function mostItems(list: readonly unknown[], accepts: (value: unknown) => boolea
 export function refusedValue(
   name: string,
   key: string,
-  property: { readonly type: string; readonly accepts: (value: unknown) => boolean },
+  property: {
+    readonly type: string
+    readonly accepts: (value: unknown) => boolean
+    readonly fault?: (value: unknown) => { readonly path: string; readonly words: string } | undefined
+  },
   value: unknown,
 ): BlockPropertyError {
+  const leaf = property.fault?.(value)
+  if (leaf !== undefined) {
+    const at = `${key}.${leaf.path}`
+    return new BlockPropertyError(at, `${name}: ${leaf.words.startsWith("has ") ? key : at} ${leaf.words}`)
+  }
   const fault = leafFault(value, [key], (fixed) => property.accepts(fixed))
   if (fault !== undefined) return new BlockPropertyError(pathWords(fault.path), `${name}: ${fault.words}`)
   const count = Array.isArray(value) ? value.length : 0

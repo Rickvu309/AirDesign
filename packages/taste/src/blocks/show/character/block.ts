@@ -1,10 +1,11 @@
-import { type Property, choice, columnFrame, drawBlock, list, number, originBox } from "../../../tree/index.js"
+import { type Property, choice, columnFrame, drawBlock, keyed, list, number, originBox } from "../../../tree/index.js"
 import { BlockPropertyError } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import {
   type CharacterSpec,
   type Fields,
   buildNames,
+  characterAliases,
   characterCaps,
   characterLayers,
   drawCharacter,
@@ -36,17 +37,7 @@ const lookNames = {
   hairInk: hairInks,
 } as const
 const lookDefault = { build: "teen", hair: "bob", eyes: "round", outfit: "school", hairInk: "black" } as const
-const look: Property<Readonly<Record<string, string>>> = {
-  type: `{ ${Object.entries(lookNames)
-    .map(([key, names]) => `${key}: ${names.join(" | ")}`)
-    .join(", ")} }, each optional`,
-  default: lookDefault,
-  accepts: (value): value is Readonly<Record<string, string>> =>
-    isObject(value) &&
-    Object.entries(value).every(
-      ([key, each]) => Object.hasOwn(lookNames, key) && named(each, lookNames[key as keyof typeof lookNames]),
-    ),
-}
+const look = keyed(lookNames, lookDefault)
 
 const isJoints = (value: unknown) =>
   isObject(value) &&
@@ -71,15 +62,22 @@ const pose: Property<string | Fields> = {
       (value.name === undefined || named(value.name, poseNames)) &&
       (value.joints === undefined || isJoints(value.joints)) &&
       (value.hands === undefined || isHands(value.hands))),
+  read: (value) => {
+    const canonical = (each: unknown) =>
+      typeof each === "string" && Object.hasOwn(characterAliases.pose, each)
+        ? characterAliases.pose[each as keyof typeof characterAliases.pose]
+        : each
+    return isObject(value) && value.name !== undefined ? { ...value, name: canonical(value.name) } : canonical(value)
+  },
 }
 
-const holding: Property<Readonly<Record<string, string>>> = {
-  type: `{ left?, right?: ${heldNames.join(" | ")} }: a prop held in that hand`,
-  default: {},
-  accepts: (value): value is Readonly<Record<string, string>> =>
-    isObject(value) &&
-    Object.entries(value).every(([key, each]) => (key === "left" || key === "right") && named(each, heldNames)),
-}
+const hands = ["left", "right"] as const
+const holding = keyed(
+  Object.fromEntries(hands.map((side) => [side, heldNames])),
+  {},
+  Object.fromEntries(hands.map((side) => [side, characterAliases.held])),
+  `{ left?, right?: ${heldNames.join(" | ")} }: a prop held in that hand`,
+)
 
 const view: Property<Readonly<Record<string, number>>> = {
   type: "{ turn: -360 to 360, tilt: -60 to 60, lean: -45 to 45 } in degrees, each optional",
@@ -126,7 +124,7 @@ export const character = defineBlock({
     pose,
     view,
     shot: choice(shots, "full"),
-    expression: choice(expressionNames, "neutral"),
+    expression: choice(expressionNames, "neutral", characterAliases.expression),
     gaze,
     holding,
     marks: list(choice(markNames, "blush"), [], characterCaps.marks),

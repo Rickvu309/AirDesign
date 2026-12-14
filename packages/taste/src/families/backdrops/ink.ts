@@ -209,9 +209,14 @@ function backdropOf({ view, time, outdoor }: Shot): readonly Inked[] {
     [view.w, bottom],
     [0, bottom],
   ]
-  const sky: Inked = { name: "Sky", fill: "shade", rings: [{ points: band(0, horizon), closed: true }] }
+  const night = time === "night"
+  const sky: Inked = {
+    name: "Sky",
+    fill: night ? "shade" : "tone",
+    rings: [{ points: band(0, horizon), closed: true }],
+  }
   const ground: Inked = { name: "Ground", fill: "tone", rings: [{ points: band(horizon, view.h), closed: true }] }
-  return [paper, ...(horizon > 0 ? [sky] : []), ...(horizon < view.h ? [ground] : [])]
+  return [paper, ...(horizon > 0 ? [sky] : []), ...(night && horizon < view.h ? [ground] : [])]
 }
 
 function layersOf(group: Group, weights: readonly number[]): readonly Inked[] {

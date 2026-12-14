@@ -296,6 +296,9 @@ describe("the balloon block", () => {
     [{ w: 400, h: 120 }, "SHOUT!", "shout", [50, 280]],
     [{ w: 300, h: 110 }, "Thought", "thought", [100, 260]],
     [{ w: 250, h: 150 }, "You're too slow!", "shout", [300, 200]],
+    [{ w: 733, h: 60 }, "Tết năm ấy, bánh chưng méo nhất lại ngon nhất.", "narration", []],
+    [{ w: 138, h: 119 }, "Let's go home.", "speech", [-15, 126]],
+    [{ w: 359, h: 141 }, "Không sao, năm sau con sẽ gói đẹp hơn.", "speech", [530, 68]],
   ] as const)("lands in %o and fills it", (box, text, kind, tail) => {
     const { theme } = style("neutral")!
     const tree = block("balloon", { text, style: kind, tail }, { theme, size: formats[0]!.size, room: box })
@@ -312,15 +315,28 @@ describe("the balloon block", () => {
     (kind) => {
       const { theme } = style("neutral")!
       const props = { text: words, style: kind, tail: [40, 400] }
-      const sizing = (
-        block("balloon", props, { theme, size: formats[0]!.size, room: room }).props as {
-          sizing: { minW: number; minH: number }
-        }
-      ).sizing
-      const least = drawn(props, { w: sizing.minW, h: sizing.minH })
+      const sizingAt = (box: { w: number; h?: number }) =>
+        (
+          block("balloon", props, { theme, size: formats[0]!.size, room: box }).props as {
+            sizing: { minW: number; minH: number }
+          }
+        ).sizing
+      const narrowest = sizingAt(room).minW
+      const least = drawn(props, { w: narrowest, h: sizingAt({ w: narrowest }).minH })
       expect(least[0]!.text!.spans[0]!.size).toBeGreaterThanOrEqual(24)
     },
   )
+
+  it("asks a flat box for the least height any shape of its words needs", () => {
+    const { theme } = style("neutral")!
+    const props = { text: "Finally, lunch!", style: "speech", tail: [-156, 44] }
+    const tree = block("balloon", props, { theme, size: formats[0]!.size, room: { w: 351, h: 89 } })
+    expect((tree.props as { sizing: { minW: number; minH: number } }).sizing).toMatchObject({ minW: 112, minH: 89 })
+    expect(refusal(props, { w: 351, h: 68 })).toMatchObject({
+      field: "box.h",
+      message: "balloon is at least 89 px tall at this width. Give box.h of 89 or more. Or shorten the line.",
+    })
+  })
 
   it("lowers the smallest box to what the words need at the smallest lettering", () => {
     const { theme } = style("neutral")!

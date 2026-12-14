@@ -57,6 +57,14 @@ describe("backdrop block", () => {
     ).toBe(false)
   })
 
+  it("tones the sky at dusk outdoors and draws everything under it as by day", () => {
+    const named = (time: Props["time"]) => inkBackdrop(props({ time }), 600, 400, lines)
+    const dusk = named("dusk")
+    expect(dusk.find(({ name }) => name === "Sky")).toMatchObject({ fill: "tone" })
+    expect(named("night").find(({ name }) => name === "Sky")).toMatchObject({ fill: "shade" })
+    expect(dusk.filter(({ name }) => name !== "Sky")).toEqual(named("day"))
+  })
+
   it("builds a scene from objects alone", () => {
     const layers = inkBackdrop(
       props({

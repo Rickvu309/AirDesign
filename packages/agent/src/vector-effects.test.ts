@@ -47,3 +47,17 @@ it("counts split hanging strokes toward the mark limit", async () => {
   )
   expect(layers).toBeUndefined()
 })
+
+it("names the radius that leaves room for marks when a clear center covers the outline", async () => {
+  const { run } = await canvas()
+  const result = await run(
+    "draw({parent,paths:[{d:'M0 0H384V237H0Z',fill:'text',tone:{kind:'flash',center:[192,108],radius:230,count:96,width:4}}]})",
+  )
+  expect(result.fields).toMatchObject({
+    ok: false,
+    field: "paths[0].tone",
+    note: expect.stringContaining(
+      "No marks fit inside the outline: radius 230 reaches past its farthest point, 231 px from center. Give a radius under 115.",
+    ),
+  })
+})

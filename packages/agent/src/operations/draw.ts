@@ -6,7 +6,7 @@ import { defineOperation, type OperationContext } from "../operation.js"
 import { brushLayers, markLayers, pieces, segmentsOf } from "../vector-path.js"
 import { shapeLayers } from "../vector-shape.js"
 import { penDrawing } from "../vector-pen.js"
-import { readTone, toneLayers } from "../vector-tone.js"
+import { emptyTone, readTone, toneLayers } from "../vector-tone.js"
 import { traceLayers } from "../vector-trace.js"
 import { shapedLayers } from "../vector-ops.js"
 
@@ -160,8 +160,7 @@ async function inkLayers(at: OperationContext, field: string, item: unknown, sca
         field + ".tone",
         "Close each contour with Z. Simplify the outline, increase pitch or reduce the ray count to stay within 10000 marks.",
       )
-    if (!layers.length)
-      return invalid(at, field + ".tone", "No marks fit inside the outline. Reduce radius, pitch or width.")
+    if (!layers.length) return invalid(at, field + ".tone", emptyTone(curve, pattern))
     return { layers, look, target }
   }
   if (marks) {

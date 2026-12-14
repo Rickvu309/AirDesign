@@ -15,12 +15,13 @@ export async function penDrawing(item: Fields, look: Fields) {
     name,
     opacity = "opacity" in profile ? profile.opacity : undefined,
   } = look
+  const inked = stroke === "none" ? undefined : stroke
   if (
     item.trace !== undefined ||
     item.tone !== undefined ||
     look.dash !== undefined ||
     look.fillStroke !== undefined ||
-    stroke === "none" ||
+    (inked === undefined && (fill === undefined || fill === "none") && stroke !== undefined) ||
     typeof strokeWidth !== "number" ||
     !Number.isFinite(strokeWidth) ||
     strokeWidth <= 0 ||
@@ -31,9 +32,9 @@ export async function penDrawing(item: Fields, look: Fields) {
   const outline = await penLayers(d, points, marks as unknown[] | undefined, between, profile, strokeWidth, seed)
   if (!outline?.length) return "Give a visible path, points or marks. Split long strokes into shorter paths."
   const paint = { ...(name === undefined ? {} : { name }), ...(opacity === undefined ? {} : { opacity }) }
-  const color: unknown = stroke ?? (fill === "none" ? "text" : (fill ?? "text"))
+  const color: unknown = inked ?? (fill === "none" ? "text" : (fill ?? "text"))
   const layers = outline.map((layer) => ({ ...layer, paint: { ...paint, fill: color } }))
-  if (stroke !== undefined && fill !== undefined && fill !== "none") {
+  if (inked !== undefined && fill !== undefined && fill !== "none") {
     const base =
       typeof d === "string"
         ? markLayers([d])
