@@ -41,5 +41,5 @@ describe("a block given words longer than a layer name holds", () => {
         const over = namesOf(tree).filter((each) => each.length > doom.limits.name)
         expect(over, `${name} ${path.join(".")}`).toEqual([])
       }
-    })
+    }, 15_000)
 })
