@@ -1,64 +1,64 @@
 {
   "block": "dynamic-view",
-  "definition": "sha256:26c1d50aa70374e889111c31feac0d30d5ed3f508fe04ff91ef260e13e69c11d",
-  "checklist": "sha256:8c563771fd4b4803adbe3187897c76551924d3239dbe54bfd12a2ca39c10ffab",
+  "definition": "sha256:0bc70d928324c5c885ae200369a4e1ff40a2784410bffa5b2d81a421afc18366",
+  "checklist": "sha256:f0775decabc39dbb2b1e8392ed002f54b50a426eefac7e5b9456bb9a6e336852",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
   "date": "2026-12-14",
   "images": {
-    "house": "sha256:4f66152bd6a2fe8eb35be918a334a9b2814751cacc6a96e46539a68cc7bb6693"
+    "house": "sha256:8374d7d59310933a70e5933940fa7bc8799e835f437e103d9c0224a9b8a5f272"
   },
   "answers": {
     "house": {
       "dynamic-view-scenario": {
         "answer": "yes",
-        "evidence": "Caption 'Sign in: Internet banking dynamic view (containers)' names the sign-in scenario and the Internet banking system the view runs through."
+        "evidence": "Scope caption 'Sign in: Internet banking dynamic view (containers)' names the Sign in scenario and the Internet banking system it runs through."
       },
       "dynamic-view-static-topology": {
         "answer": "yes",
-        "evidence": "Blue steps 1-4 sit on links between Customer, Banking web, Cognito, Accounts API and Ledger, each drawn once; the inactive Go profiles uses a white tile and a thin grey HTTPS line."
+        "evidence": "Numbered blue badges 1-4 sit on the links Customer>Banking web, Banking web>Cognito, Banking web>Accounts API, Accounts API>Ledger; each participant appears once and the unused Go profiles sits on a thin grey HTTPS line with a white tile."
       },
       "dynamic-view-level": {
         "answer": "yes",
-        "evidence": "Only a Person (Customer), an external system (Cognito, AWS) and Internet banking containers (Banking web/React, Ledger/Aurora, Go profiles, Accounts API/Node.js) appear; no components or code."
+        "evidence": "Participants are a person (Customer), an external software system (Cognito, AWS) and Internet banking containers (Banking web, Ledger, Accounts API, Go profiles); no components are drawn."
       },
       "dynamic-view-story-order": {
         "answer": "yes",
-        "evidence": "Steps run 1 Submit credentials, 2 Verify sign-in, 3 Request account summary, 4 Read balances, matching the sign-in flow; no relationship is reused."
+        "evidence": "Steps run Submit credentials (1), Verify sign-in (2), Request account summary (3), Read balances (4), matching the headline that balances load only after sign-in is verified; no link is reused."
       },
       "dynamic-view-activity-key": {
         "answer": "yes",
-        "evidence": "Each blue line carries its numbered step label in place, the grey line is labelled HTTPS with no number, and the dark tiles mark the stops on the blue route while unused Go profiles is a white tile."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Caption states 'dynamic view (containers)' for Internet banking, giving both the C4 diagram type and its scope."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Navy bold title and mid-grey caption on white, and grey 'Account services' on a pale grey tab, all read well above 4.5:1."
+        "evidence": "Every line is labelled in place with intent and/or protocol, the Internet banking outline and Account services panel are titled, and the thick blue numbered route links the dark navy tiles while the grey HTTPS line to the white Go profiles tile reads as inactive."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each name (e.g. 'Accounts API Reads ledger Node.js') sits right of its own icon tile, and step labels sit on their arrows."
+        "evidence": "Names sit immediately right of their icon tiles (Customer, Cognito, Banking web, Ledger, Go profiles, Accounts API) and each step label sits beside its own numbered arrow."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Step labels 'Verify sign-in' and 'Read balances' reuse the title's words 'verifies sign-in' and 'Balances', and Cognito is named the same in title and tile."
+        "evidence": "The headline's 'Cognito verifies sign-in' and 'Balances' reuse the labels 'Cognito', 'Verify sign-in' and 'Read balances' from the diagram."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the slide is a container diagram of icon tiles joined by numbered blue arrows."
+        "evidence": "No horizontal bars: the exhibit is a numbered container flow between six icon tiles."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The abbreviations shown are established protocol and vendor names (HTTPS on steps 1-3, SQL on step 4, AWS under Cognito), and the names are spelled out in full, e.g. 'Request account summary'."
+        "evidence": "Only established short forms appear (AWS, API, HTTPS, SQL, Node.js); nothing like an invented contraction is used to fit a label."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Bold blue step labels and grey protocol labels like 'SQL' sit on white, and tile names are navy on white or pale grey, all comfortably above AA."
+        "evidence": "Names and step labels are bold near-black on white; secondary grey text (Person, React, Aurora, HTTPS, SQL) is a mid-dark grey on white or the pale Account services panel and remains clearly legible."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Caption 'Internet banking dynamic view (containers)' states the diagram type (dynamic view), the system and the container level."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold dark navy headline and the grey caption with bold 'Sign in:' sit on white with strong contrast."
       }
     }
   },
@@ -307,6 +307,66 @@
           "node-technology": {
             "answer": "yes",
             "evidence": "Each container names its technology. Banking web is marked REACT, Ledger AURORA and Accounts API NODE.JS. Go profiles has no technology line, but its name and the cyan Go logo identify Go."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:26c1d50aa70374e889111c31feac0d30d5ed3f508fe04ff91ef260e13e69c11d",
+      "checklist": "sha256:8c563771fd4b4803adbe3187897c76551924d3239dbe54bfd12a2ca39c10ffab",
+      "images": {
+        "house": "sha256:4f66152bd6a2fe8eb35be918a334a9b2814751cacc6a96e46539a68cc7bb6693"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "dynamic-view-scenario": {
+            "answer": "yes",
+            "evidence": "Caption 'Sign in: Internet banking dynamic view (containers)' names the sign-in scenario and the Internet banking system the view runs through."
+          },
+          "dynamic-view-static-topology": {
+            "answer": "yes",
+            "evidence": "Blue steps 1-4 sit on links between Customer, Banking web, Cognito, Accounts API and Ledger, each drawn once; the inactive Go profiles uses a white tile and a thin grey HTTPS line."
+          },
+          "dynamic-view-level": {
+            "answer": "yes",
+            "evidence": "Only a Person (Customer), an external system (Cognito, AWS) and Internet banking containers (Banking web/React, Ledger/Aurora, Go profiles, Accounts API/Node.js) appear; no components or code."
+          },
+          "dynamic-view-story-order": {
+            "answer": "yes",
+            "evidence": "Steps run 1 Submit credentials, 2 Verify sign-in, 3 Request account summary, 4 Read balances, matching the sign-in flow; no relationship is reused."
+          },
+          "dynamic-view-activity-key": {
+            "answer": "yes",
+            "evidence": "Each blue line carries its numbered step label in place, the grey line is labelled HTTPS with no number, and the dark tiles mark the stops on the blue route while unused Go profiles is a white tile."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Caption states 'dynamic view (containers)' for Internet banking, giving both the C4 diagram type and its scope."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Navy bold title and mid-grey caption on white, and grey 'Account services' on a pale grey tab, all read well above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each name (e.g. 'Accounts API Reads ledger Node.js') sits right of its own icon tile, and step labels sit on their arrows."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Step labels 'Verify sign-in' and 'Read balances' reuse the title's words 'verifies sign-in' and 'Balances', and Cognito is named the same in title and tile."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the slide is a container diagram of icon tiles joined by numbered blue arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The abbreviations shown are established protocol and vendor names (HTTPS on steps 1-3, SQL on step 4, AWS under Cognito), and the names are spelled out in full, e.g. 'Request account summary'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold blue step labels and grey protocol labels like 'SQL' sit on white, and tile names are navy on white or pale grey, all comfortably above AA."
           }
         }
       }
