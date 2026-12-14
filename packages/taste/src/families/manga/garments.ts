@@ -28,6 +28,7 @@ type Top = {
   readonly hem: number
   readonly paint: Paint
   readonly tails?: readonly string[]
+  readonly open?: readonly string[]
 }
 export type Bottom =
   | {
@@ -140,7 +141,11 @@ export function clothe(
     ])
     const trim = crossing ? "" : cap
     const covered = top === undefined ? bare : eased(bare, top.ease)
-    caps.push(within(eased(take(`${title} upper arm`), top?.ease ?? 0), cap))
+    const [shoulderAt, elbowAt] = [flat(j[`${s}Shoulder`].at, view), flat(j[`${s}Elbow`].at, view)]
+    const up = j[`${s}Elbow`].at[1] > j[`${s}Shoulder`].at[1]
+    const lifted = unitOf([elbowAt[0] - shoulderAt[0], elbowAt[1] - shoulderAt[1]], [0, 1])
+    const shoulderCap = within(eased(take(`${title} upper arm`), top?.ease ?? 0), cap)
+    caps.push(up ? within(shoulderCap, across(shoulderAt, lifted, elbowAt)) : shoulderCap)
     let arm = cut(bare, trim)
     const own = next[fore]!.strokes
     const strokes: Stroke[] = []
@@ -203,8 +208,9 @@ export function clothe(
         seat.push(trouser)
         worn.push(...details)
       } else {
-        legs.push({ name: `${title} trouser leg`, d: trouser, fill: bottom.paint, stroke: "ink" })
-        legs.push(...shadow(`${title} trouser shadow`, trouser, bottom.paint, girth * g.legShadow))
+        const open = cut(trouser, within(hip, eased(hipsLoft, bottom.ease)))
+        legs.push({ name: `${title} trouser leg`, d: open, fill: bottom.paint, stroke: "ink" })
+        legs.push(...shadow(`${title} trouser shadow`, open, bottom.paint, girth * g.legShadow))
       }
     }
     next[shin] = {
@@ -300,6 +306,22 @@ export function clothe(
           const kept = within(each.d, body)
           return kept.length > g.traced ? [{ ...each, d: kept }] : []
         }),
+      ],
+    }
+  }
+  for (const s of sides) {
+    const title = s === "left" ? "Left" : "Right"
+    const panel = (top?.open ?? []).find((name) => name.startsWith(title))
+    const [at, shin] = [panel === undefined ? -1 : index(panel), index(`${title} shin`)]
+    if (at < 0 || shin < 0) continue
+    const own = next[at]!.strokes
+    next[at] = {
+      ...next[at]!,
+      depth: Math.min(next[at]!.depth, next[shin]!.depth, hips < 0 ? Infinity : next[hips]!.depth) - f.smallest,
+      strokes: [
+        own[0]!,
+        ...shadow(`${own[0]!.name} shadow`, own[0]!.d, own[0]!.fill, girth * g.legShadow),
+        ...own.slice(1),
       ],
     }
   }

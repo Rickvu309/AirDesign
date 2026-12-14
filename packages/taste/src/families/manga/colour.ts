@@ -66,7 +66,7 @@ const skinName = (name: string) =>
   name === "Head" || name === "Neck" || name === "Ear" || /palm|finger|thumb|knuckle/.test(name)
 const bareLimb = (name: string, fill: Stroke["fill"]) => fill === "paper" && /forearm|shin|upper arm|thigh/.test(name)
 const clothName = (name: string) =>
-  name === "Chest" || name === "Hips" || name === "Waist" || /sleeve|trouser|skirt|shoe|sock|coat/i.test(name)
+  name === "Chest" || name === "Hips" || name === "Waist" || /sleeve|trouser|skirt|shoe|sole|sock|coat/i.test(name)
 const rimmed = (name: string) =>
   name === "Head" || name === "Neck" || name === "Chest" || /sleeve|trouser|skirt/.test(name)
 
