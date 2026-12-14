@@ -1,6 +1,7 @@
 import * as doom from "@airdesign/doom"
 import {
   accentBars,
+  balloonProblems,
   BlockPropertyError,
   figureProblems,
   headlineProblems,
@@ -382,6 +383,7 @@ async function checkedHere(
       ...iconProblems(fold, slides),
       ...figureProblems(fold, slides),
       ...soundProblems(fold, slides),
+      ...balloonProblems(fold, slides),
     ])
     if (slides.length === 0 || host.measure === undefined) return { laid: { problems: offStyle, layout: "untouched" } }
     const look = doom.deckOf(fold)

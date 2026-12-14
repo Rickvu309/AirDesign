@@ -1,0 +1,14 @@
+- name: a balloon beside the head with its tail short of the mouth
+  script: |
+    const s = slide()
+    const p = insert({ parent: s, kind: "frame", name: "Panel", box: { x: 160, y: 60, w: 600, h: 520 }, clip: true })
+    insert({ parent: p, kind: "path", name: "Mask", box: { x: 0, y: 0, w: 600, h: 520 }, d: "M0 0L1 0L1 1L0 1Z", fill: "background", mask: true })
+    insert({ parent: p, kind: "block", block: "character", box: { x: 150, y: 150, w: 300, h: 300 }, shot: "bust" })
+    insert({ parent: p, kind: "block", block: "balloon", box: { x: 10, y: 10, w: 170, h: 130 }, text: "Anh đến muộn rồi.", tail: [190, 230] })
+- name: two balloons read right to left on a page whose panels run right to left
+  script: |
+    const s = slide()
+    const a = insert({ parent: s, kind: "frame", name: "Panel 1", box: { x: 600, y: 60, w: 520, h: 480 }, clip: true })
+    insert({ parent: s, kind: "frame", name: "Panel 2", box: { x: 60, y: 60, w: 520, h: 480 }, clip: true })
+    insert({ parent: a, kind: "block", block: "balloon", box: { x: 280, y: 30, w: 200, h: 120 }, text: "Ai đó?", tail: [100, 200] })
+    insert({ parent: a, kind: "block", block: "balloon", box: { x: 30, y: 30, w: 200, h: 120 }, text: "Là tôi.", tail: [60, 210] })

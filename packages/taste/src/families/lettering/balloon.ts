@@ -334,8 +334,9 @@ function lettered(ask: Ask, room: Room, look: Look, strict: boolean, flat: boole
     const { strokes, letter } = oneBalloon("Balloon", first, a, style, mouth, room, look)
     return { strokes, letters: [letter] }
   }
-  const one = oneBalloon("Balloon", first, a, style, mouth, room, look)
-  const two = oneBalloon("Balloon 2", second!, b, style, undefined, room, look)
+  const below = mouth !== undefined && mouth[1] > b.cy
+  const one = oneBalloon("Balloon", first, a, style, below ? undefined : mouth, room, look)
+  const two = oneBalloon("Balloon 2", second!, b, style, below ? mouth : undefined, room, look)
   const joint = neck(a, b, first.size, look)
   const weight = one.strokes[0]!.width!
   return {

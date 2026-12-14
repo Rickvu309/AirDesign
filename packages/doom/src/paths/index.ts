@@ -1,1 +1,9 @@
-export { type PathOperation, clipPath, combinePaths, offsetPath, pathIslands, simplifyPath } from "./path-ops.js"
+export {
+  type PathOperation,
+  clipPath,
+  combinePaths,
+  offsetPath,
+  pathHolds,
+  pathIslands,
+  simplifyPath,
+} from "./path-ops.js"

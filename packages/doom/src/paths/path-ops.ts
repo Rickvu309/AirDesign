@@ -249,6 +249,12 @@ export function simplifyPath(d: string, tolerance: number): string {
   return lined(path.subpaths, tolerance, path.digits)
 }
 
+export function pathHolds(d: string): (point: Point) => boolean {
+  const [path] = read([d])
+  const rings = path === undefined ? [] : areas(path.subpaths)
+  return (point) => windingAt(rings, point) !== 0
+}
+
 export function pathIslands(d: string): string[] {
   const segments = pathSegments(d)
   const [path] = read([d])

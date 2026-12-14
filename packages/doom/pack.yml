@@ -372,7 +372,7 @@ door:
       ]
     src/instances/index.ts:
       [Definition, InstanceFault, Layer, Parts, Slot, deckParts, expand, isInstanceFault, readDefinition]
-    src/paths/index.ts: [PathOperation, clipPath, combinePaths, offsetPath, pathIslands, simplifyPath]
+    src/paths/index.ts: [PathOperation, clipPath, combinePaths, offsetPath, pathHolds, pathIslands, simplifyPath]
 dependencies:
   [
     packages/doom/src/model,
