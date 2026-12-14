@@ -8,7 +8,7 @@ dependencies:
     packages/taste/src/families/shapes,
   ]
 enforce_folder_privacy: true
-visible_to: [packages/taste/src/families/face]
+visible_to: [packages/taste/src/families/backdrops, packages/taste/src/families/face]
 public: [index.ts]
 max_public_names: 42
 max_lines: 4470
