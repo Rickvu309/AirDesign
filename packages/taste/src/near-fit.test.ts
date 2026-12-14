@@ -60,7 +60,7 @@ describe("a near-miss fit", () => {
     expect(said("service-mesh", grown("service-mesh", 2), narrow)).toBeUndefined()
     const far = grown("service-mesh", 3)
     expect(said("service-mesh", far, narrow)).toBe(
-      'service-mesh: at 1248 px wide the words in "Service mesh" need 756 px of height and it holds 680 px. Over by 76 px. Cheapest cut that fits: set title to "" when the slide\'s own title states the finding, and leave security empty. Use shorter text or fewer items. Use shorter link labels or split it by call.',
+      'service-mesh: at 1248 px wide the words in "Service mesh" need 788 px of height and it holds 680 px. Over by 108 px. Use shorter text or fewer items. Use shorter link labels or split it by call.',
     )
     expect(said("service-mesh", { ...far, title: "", security: "" }, narrow)).toBeUndefined()
   })
