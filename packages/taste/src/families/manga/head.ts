@@ -1,4 +1,5 @@
 import { shapes as reactions } from "../effects/index.js"
+import { type FaceName, faceOf, facePoint, faceSpacing, noseMark } from "./face.js"
 import art from "./face.json" with { type: "json" }
 import { eye, openEye, eyebrow, warp } from "./eyes.js"
 import { mangaFacts as facts } from "./facts.js"
@@ -30,6 +31,7 @@ type HeadSpec = {
   readonly gaze: Flat
   readonly marks: readonly Mark[]
   readonly aged?: boolean
+  readonly face?: FaceName
 }
 export type HeadArt = {
   readonly behind: readonly Stroke[]
@@ -74,8 +76,12 @@ const mouthOf = (expression: Expression) =>
 
 export const faceArt = { art, ear, extras, mouthOf, silhouette, landmarkAt, eye, eyebrow, openEye, warp }
 
-export function drawHead({ eyes, expression, gaze, marks: shown, aged: old = false }: HeadSpec, view: View): HeadArt {
+export function drawHead(
+  { eyes, expression, gaze, marks: shown, aged: old = false, face: faceName }: HeadSpec,
+  view: View,
+): HeadArt {
   const { jaw: bone, eye: lens, mouth: lips, nose: bridge } = art
+  const look = faceOf(faceName)
   const { turn, side, nod, pitch, landmark, ear: near, farEar } = headFrame(view)
   const roll = placed({ at: [0, 0], scale: 1, angle: view.lean + side * nod, flip: side < 0 })
   const squash = Math.sqrt(1 - pitch * pitch)
@@ -88,12 +94,14 @@ export function drawHead({ eyes, expression, gaze, marks: shown, aged: old = fal
     ...(s.width === undefined ? {} : { width: Math.max(pens.minimum, s.width * scale) }),
   })
   const chin = landmark(landmarks.chin)
+  const warpFace = (x: number, y: number) => facePoint(x, y, look, chin, turn)
   const jaw = (x: number, y: number): Flat => {
+    const [fx, fy] = warpFace(x, y)
     const depth =
-      clamp((y + bone.temple) / bone.rise) *
+      clamp((fy + bone.temple) / bone.rise) *
       (pitch > 0 ? bone.chinDown : bone.chinUp) *
-      Math.max(0, 1 - Math.abs(x - chin) * bone.taper)
-    return [x, y * (y < 0 ? 1 : squash) + depth * pitch - Math.max(0, pitch) * Math.max(0, y) * bone.tuck]
+      Math.max(0, 1 - Math.abs(fx - chin) * bone.taper)
+    return [fx, fy * (fy < 0 ? 1 : squash) + depth * pitch - Math.max(0, pitch) * Math.max(0, fy) * bone.tuck]
   }
   const outline = silhouette(turn)
   const skull = fill(
@@ -113,7 +121,7 @@ export function drawHead({ eyes, expression, gaze, marks: shown, aged: old = fal
   const atBack = turn > facts.halfTurn - angles.farEar
   for (const far of [false, true]) {
     if (far && turn >= angles.farEar && !atBack) continue
-    const [cx, cy] = far ? farEar : near
+    const [cx, cy] = warpFace(...(far ? farEar : near))
     const width =
       (far ? -1 : 1) * (atBack ? -1 : 1) * (far ? 1 - Math.min(turn, facts.halfTurn - turn) / angles.earTaper : 1)
     const group = atBack || (far && turn >= angles.earBehind) ? behind : face
@@ -122,16 +130,19 @@ export function drawHead({ eyes, expression, gaze, marks: shown, aged: old = fal
   if (turn >= angles.nearEnd) return { behind, face, front: over }
   const retreat = clamp((turn - facts.rightAngle) / (angles.nearEnd - facts.rightAngle))
   const eyeDepth = pitch > 0 ? lens.down : lens.depth
+  const [nearX, farX] = faceSpacing(landmark(landmarks.near), landmark(landmarks.far), look.spacing)
+  const unit = lens.unit * look.eye
   const atEye = (far: boolean) => {
-    const cx = far ? landmark(landmarks.far) : landmark(landmarks.near) + lens.retreat * retreat
+    const cx0 = far ? farX : nearX + lens.retreat * retreat
     const w = far
       ? -landmark(landmarks.farSpan) * (1 - clamp((turn - art.edge) / (angles.eyeEnd - art.edge)))
       : landmark(landmarks.nearSpan) * (1 - retreat)
-    const cy = lens.rise * squash + pitch * (far ? eyeDepth - turn * lens.recede : eyeDepth)
+    const [cx, cyBase] = warpFace(cx0, lens.rise + look.feature)
+    const cy = cyBase * squash + pitch * (far ? eyeDepth - turn * lens.recede : eyeDepth)
     return (x: number, y: number): Flat => [
-      cx + lens.unit * w * x,
+      cx + unit * w * x,
       cy +
-        lens.unit *
+        unit *
           Math.max(lens.squash, squash) *
           (y - Math.max(0, y - lens.cheek) * Math.max(0, pitch) * lens.compression),
     ]
@@ -142,9 +153,9 @@ export function drawHead({ eyes, expression, gaze, marks: shown, aged: old = fal
   }
   const sets = eyesVisible.map((far) => {
     const direction = side * (far ? -1 : 1)
-    const look: Flat = [direction * gaze[0], gaze[1]]
-    return eye(eyes, expression, look, direction, expression === "smug" && far).map((s) =>
-      s.d ? place(s, atEye(far), lens.unit) : s,
+    const gazeLook: Flat = [direction * gaze[0], gaze[1]]
+    return eye(eyes, expression, gazeLook, direction, expression === "smug" && far, false, look.brow).map((s) =>
+      s.d ? place(s, atEye(far), unit) : s,
     )
   })
   for (const i of sets[0]!.keys()) {
@@ -154,7 +165,7 @@ export function drawHead({ eyes, expression, gaze, marks: shown, aged: old = fal
     for (const stroke of strokes) {
       for (const far of eyesVisible) {
         if (far && (single || turn > angles.farCheekEnd)) continue
-        face.push(place(stroke, atEye(far), lens.unit))
+        face.push(place(stroke, atEye(far), unit))
       }
     }
   }
@@ -174,31 +185,39 @@ export function drawHead({ eyes, expression, gaze, marks: shown, aged: old = fal
     for (const stroke of reaction("vein")) over.push(place(stroke, jaw))
   }
   const nx = landmark(landmarks.nose)
-  const nose = (x: number, y: number): Flat => [
-    nx + x,
-    (y + (bridge.lift - y) * Math.max(0, pitch) * bridge.shorten) * squash +
-      (pitch > 0 ? bridge.down : bridge.depth) * pitch,
-  ]
+  const nose = (x: number, y: number): Flat => {
+    const [fx, fy] = warpFace(nx + x, y + look.feature)
+    return [
+      fx,
+      (fy + (bridge.lift - fy) * Math.max(0, pitch) * bridge.shorten) * squash +
+        (pitch > 0 ? bridge.down : bridge.depth) * pitch,
+    ]
+  }
   if (pitch < -bone.underside && turn < angles.shadowEnd) {
     face.push(place(fill("Nose plane", bridge.underside, "tone"), nose), place(fill("Nostrils", bridge.holes), nose))
   } else if (turn < angles.shadowEnd) {
-    face.push(place(fill("Nose shadow", turn < angles.bridge ? bridge.shadow : bridge.side, "tone"), nose))
-    face.push(
-      place(turn < angles.bridge ? fill("Nostril", bridge.tip) : line("Nose", bridge.bridge, pens.contour), nose),
-    )
+    if (look.nose === "plain") {
+      face.push(place(fill("Nose shadow", turn < angles.bridge ? bridge.shadow : bridge.side, "tone"), nose))
+      face.push(
+        place(turn < angles.bridge ? fill("Nostril", bridge.tip) : line("Nose", bridge.bridge, pens.contour), nose),
+      )
+    } else for (const mark of noseMark[look.nose]) face.push(place(mark, nose))
   } else if (turn < angles.nostrilEnd) face.push(place(fill("Nostril", bridge.nostril), nose))
   if (turn < angles.mouthEnd) {
     const mx = landmark(landmarks.mouth) + lips.retreat * retreat
     const w =
       (1 - Math.max(0, pitch) * lips.narrow) *
       landmark(landmarks.mouthSpan) *
+      look.mouth *
       (1 - clamp((turn - facts.rightAngle) / (angles.mouthEnd - facts.rightAngle)))
     const q = clamp(turn / art.quarter)
-    const mouth = (x: number, y: number): Flat => [
-      mx + lens.unit * w * (x + q * (lips.shift - lips.curve * x * x)),
-      (lips.rise + lens.unit * (y + q * lips.slant * x) * (1 - lips.compression * Math.max(0, pitch))) * squash +
-        (pitch > 0 ? lips.down : lips.depth) * pitch,
-    ]
+    const mouth = (x: number, y: number): Flat => {
+      const localX = mx + lens.unit * w * (x + q * (lips.shift - lips.curve * x * x))
+      const localY =
+        lips.rise + look.feature + lens.unit * (y + q * lips.slant * x) * (1 - lips.compression * Math.max(0, pitch))
+      const [fx, fy] = warpFace(localX, localY)
+      return [fx, fy * squash + (pitch > 0 ? lips.down : lips.depth) * pitch]
+    }
     for (const s of mouthOf(expression)) face.push(place(s, mouth, lens.unit))
   }
   return { behind, face, front: over }

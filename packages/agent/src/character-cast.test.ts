@@ -73,6 +73,7 @@ describe("a cast of characters", { timeout: 60_000 }, () => {
     const said = (answer.fields.swapped as readonly string[]).join(" ")
     expect(said).toMatch(/"Linh" has no look yet/u)
     expect(said).toContain('look: { name: "Linh"')
+    expect(said).toMatch(/face: "(?:plain|soft|sharp|bold|long|young|lean|broad|fine)"/u)
     const again = await by.execute(person(400, 'look: "linh"'))
     expect(again.fields.swapped).toBeUndefined()
     const [one, two] = looks(by.saved())
@@ -109,7 +110,7 @@ describe("a cast of characters", { timeout: 60_000 }, () => {
     )
     expect(answer.fields.ok, JSON.stringify(answer.fields)).toBe(true)
     expect((answer.fields.swapped as readonly string[]).join(" ")).toMatch(
-      /"Rival" and "Hero" draw alike: the same build, hair, outfit and hairInk/u,
+      /"Rival" and "Hero" draw alike: the same build, hair, outfit, hairInk and face/u,
     )
   })
 
