@@ -198,14 +198,25 @@ export function erode(grid: Grid, radius: number): Grid {
   const { width, height } = grid
   const pass = (source: Float32Array, length: number, stride: number, count: number, step: number) => {
     const target = new Float32Array(source.length)
-    for (let line = 0; line < count; line += 1)
-      for (let i = 0; i < length; i += 1) {
-        let low = 1
-        for (let j = Math.max(0, i - r); j <= Math.min(length - 1, i + r) && low > 0; j += 1)
-          low = Math.min(low, source[line * step + j * stride]!)
-        if (i - r < 0 || i + r >= length) low = 0
-        target[line * step + i * stride] = low
+    const window = 2 * r + 1
+    if (window > length) return target
+    const indices = new Int32Array(length)
+    const values = new Float32Array(length)
+    for (let line = 0; line < count; line += 1) {
+      const base = line * step
+      let head = 0
+      let tail = 0
+      for (let j = 0; j < length; j += 1) {
+        const raw = source[base + j * stride]!
+        const value = raw < 1 ? raw : 1
+        while (tail > head && values[tail - 1]! >= value) tail -= 1
+        indices[tail] = j
+        values[tail] = value
+        tail += 1
+        if (indices[head]! <= j - window) head += 1
+        if (j >= window - 1) target[base + (j - r) * stride] = values[head]!
       }
+    }
     return target
   }
   return like(grid, pass(pass(grid.data, width, 1, height, width), height, width, width, 1))

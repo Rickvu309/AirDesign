@@ -35,18 +35,44 @@ function paeth(a: number, b: number, c: number): number {
 
 function unfilter(data: Uint8Array, at: number, rows: number, stride: number, step: number): Uint8Array {
   const out = new Uint8Array(rows * stride)
+  const first = Math.min(step, stride)
   for (let row = 0; row < rows; row += 1) {
     const kind = data[at + row * (stride + 1)]!
     const from = at + row * (stride + 1) + 1
     const line = row * stride
-    for (let x = 0; x < stride; x += 1) {
-      const left = x >= step ? out[line + x - step]! : 0
-      const up = row > 0 ? out[line - stride + x]! : 0
-      const corner = row > 0 && x >= step ? out[line - stride + x - step]! : 0
-      const raw = data[from + x]!
-      const guess =
-        kind === 1 ? left : kind === 2 ? up : kind === 3 ? (left + up) >> 1 : kind === 4 ? paeth(left, up, corner) : 0
-      out[line + x] = (raw + guess) & 0xff
+    if (kind === 1) {
+      for (let x = 0; x < first; x += 1) out[line + x] = data[from + x]! & 0xff
+      for (let x = step; x < stride; x += 1) out[line + x] = (data[from + x]! + out[line + x - step]!) & 0xff
+    } else if (kind === 2) {
+      if (row === 0) {
+        for (let x = 0; x < stride; x += 1) out[line + x] = data[from + x]! & 0xff
+      } else {
+        const prev = line - stride
+        for (let x = 0; x < stride; x += 1) out[line + x] = (data[from + x]! + out[prev + x]!) & 0xff
+      }
+    } else if (kind === 3) {
+      if (row === 0) {
+        for (let x = 0; x < first; x += 1) out[line + x] = data[from + x]! & 0xff
+        for (let x = step; x < stride; x += 1) out[line + x] = (data[from + x]! + (out[line + x - step]! >> 1)) & 0xff
+      } else {
+        const prev = line - stride
+        for (let x = 0; x < first; x += 1) out[line + x] = (data[from + x]! + (out[prev + x]! >> 1)) & 0xff
+        for (let x = step; x < stride; x += 1)
+          out[line + x] = (data[from + x]! + ((out[line + x - step]! + out[prev + x]!) >> 1)) & 0xff
+      }
+    } else if (kind === 4) {
+      if (row === 0) {
+        for (let x = 0; x < first; x += 1) out[line + x] = data[from + x]! & 0xff
+        for (let x = step; x < stride; x += 1) out[line + x] = (data[from + x]! + out[line + x - step]!) & 0xff
+      } else {
+        const prev = line - stride
+        for (let x = 0; x < first; x += 1) out[line + x] = (data[from + x]! + out[prev + x]!) & 0xff
+        for (let x = step; x < stride; x += 1)
+          out[line + x] = (data[from + x]! + paeth(out[line + x - step]!, out[prev + x]!, out[prev + x - step]!)) & 0xff
+      }
+    } else {
+      const copy = Math.min(stride, Math.max(0, data.length - from))
+      if (copy > 0) out.set(data.subarray(from, from + copy), line)
     }
   }
   return out
@@ -84,11 +110,30 @@ export async function decodePng(bytes: Uint8Array): Promise<Pixels> {
   const joined = new Uint8Array(idat.reduce((sum, part) => sum + part.length, 0))
   idat.reduce((offset, part) => (joined.set(part, offset), offset + part.length), 0)
   const data = await inflate(joined)
-  const rgba = new Uint8Array(width * height * 4)
   const bits = channels * depth
   const step = Math.max(1, bits >> 3)
-  const max = (1 << Math.min(depth, 8)) - 1
   const keyed = color === 0 || color === 2 ? transparency : undefined
+  if (!interlaced && depth === 8 && color === 6) {
+    return { width, height, rgba: unfilter(data, 0, height, width * 4, 4) }
+  }
+  const rgba = new Uint8Array(width * height * 4)
+  if (!interlaced && depth === 8 && color === 2 && (keyed === undefined || keyed.length < 6)) {
+    const lines = unfilter(data, 0, height, width * 3, 3)
+    const count = width * height
+    for (let i = 0, src = 0, dst = 0; i < count; i += 1, src += 3, dst += 4) {
+      rgba[dst] = lines[src]!
+      rgba[dst + 1] = lines[src + 1]!
+      rgba[dst + 2] = lines[src + 2]!
+      rgba[dst + 3] = 255
+    }
+    return { width, height, rgba }
+  }
+  const max = (1 << Math.min(depth, 8)) - 1
+  const scale = (value: number) => (depth >= 8 ? value : Math.round((value * 255) / max))
+  const hasKey = keyed !== undefined && keyed.length >= channels * 2
+  const key0 = hasKey ? (keyed[0]! << 8) | keyed[1]! : -1
+  const key1 = hasKey && channels > 1 ? (keyed[2]! << 8) | keyed[3]! : -1
+  const key2 = hasKey && channels > 2 ? (keyed[4]! << 8) | keyed[5]! : -1
   const sample = (line: Uint8Array, x: number, channel: number): number => {
     if (depth === 16) return line[(x * channels + channel) * 2]!
     if (depth === 8) return line[x * channels + channel]!
@@ -100,7 +145,6 @@ export async function decodePng(bytes: Uint8Array): Promise<Pixels> {
       ? (line[(x * channels + channel) * 2]! << 8) | line[(x * channels + channel) * 2 + 1]!
       : sample(line, x, channel)
   const put = (line: Uint8Array, x: number, target: number) => {
-    const scale = (value: number) => (depth >= 8 ? value : Math.round((value * 255) / max))
     let r: number
     let g: number
     let b: number
@@ -120,12 +164,16 @@ export async function decodePng(bytes: Uint8Array): Promise<Pixels> {
       b = scale(sample(line, x, 2))
       if (color === 6) a = scale(sample(line, x, 3))
     }
-    if (keyed !== undefined && keyed.length >= channels * 2) {
-      const key = (channel: number) => (keyed[channel * 2]! << 8) | keyed[channel * 2 + 1]!
-      const same = Array.from({ length: channels }, (_, channel) => raw16(line, x, channel) === key(channel))
-      if (same.every(Boolean)) a = 0
+    if (hasKey) {
+      if (channels === 1) {
+        if (raw16(line, x, 0) === key0) a = 0
+      } else if (raw16(line, x, 0) === key0 && raw16(line, x, 1) === key1 && raw16(line, x, 2) === key2) a = 0
     }
-    rgba.set([r, g, b, a], target * 4)
+    const out = target * 4
+    rgba[out] = r
+    rgba[out + 1] = g
+    rgba[out + 2] = b
+    rgba[out + 3] = a
   }
   let offset = 0
   for (const [x0, y0, dx, dy] of interlaced ? passes : ([[0, 0, 1, 1]] as const)) {
@@ -149,23 +197,40 @@ export function filtered(pixels: Pixels, filters: Filters | undefined): Pixels {
   if (filters === undefined) return pixels
   const { exposure, contrast, saturation } = filters
   const rgba = new Uint8Array(pixels.rgba)
-  const s = 1 + (saturation ?? 0)
-  const mix = [
-    [0.213 + 0.787 * s, 0.715 - 0.715 * s, 0.072 - 0.072 * s],
-    [0.213 - 0.213 * s, 0.715 + 0.285 * s, 0.072 - 0.072 * s],
-    [0.213 - 0.213 * s, 0.715 - 0.715 * s, 0.072 + 0.928 * s],
-  ] as const
-  for (let at = 0; at < rgba.length; at += 4) {
-    let rgb = [rgba[at]! / 255, rgba[at + 1]! / 255, rgba[at + 2]! / 255]
-    if (exposure !== undefined) rgb = rgb.map((value) => clamp(value * (1 + exposure)))
-    if (contrast !== undefined) rgb = rgb.map((value) => clamp((value - 0.5) * (1 + contrast) + 0.5))
-    if (saturation !== undefined) {
-      const [r, g, b] = rgb as [number, number, number]
-      rgb = mix.map(([kr, kg, kb]) => clamp(kr * r + kg * g + kb * b))
+  const table = new Float64Array(256)
+  for (let i = 0; i < 256; i += 1) {
+    let value = i / 255
+    if (exposure !== undefined) value = clamp(value * (1 + exposure))
+    if (contrast !== undefined) value = clamp((value - 0.5) * (1 + contrast) + 0.5)
+    table[i] = value
+  }
+  if (saturation === undefined) {
+    const bytes = new Uint8Array(256)
+    for (let i = 0; i < 256; i += 1) bytes[i] = Math.round(table[i]! * 255)
+    for (let at = 0; at < rgba.length; at += 4) {
+      rgba[at] = bytes[rgba[at]!]!
+      rgba[at + 1] = bytes[rgba[at + 1]!]!
+      rgba[at + 2] = bytes[rgba[at + 2]!]!
     }
-    rgba[at] = Math.round(rgb[0]! * 255)
-    rgba[at + 1] = Math.round(rgb[1]! * 255)
-    rgba[at + 2] = Math.round(rgb[2]! * 255)
+    return { ...pixels, rgba }
+  }
+  const s = 1 + saturation
+  const m00 = 0.213 + 0.787 * s
+  const m01 = 0.715 - 0.715 * s
+  const m02 = 0.072 - 0.072 * s
+  const m10 = 0.213 - 0.213 * s
+  const m11 = 0.715 + 0.285 * s
+  const m12 = 0.072 - 0.072 * s
+  const m20 = 0.213 - 0.213 * s
+  const m21 = 0.715 - 0.715 * s
+  const m22 = 0.072 + 0.928 * s
+  for (let at = 0; at < rgba.length; at += 4) {
+    const r = table[rgba[at]!]!
+    const g = table[rgba[at + 1]!]!
+    const b = table[rgba[at + 2]!]!
+    rgba[at] = Math.round(clamp(m00 * r + m01 * g + m02 * b) * 255)
+    rgba[at + 1] = Math.round(clamp(m10 * r + m11 * g + m12 * b) * 255)
+    rgba[at + 2] = Math.round(clamp(m20 * r + m21 * g + m22 * b) * 255)
   }
   return { ...pixels, rgba }
 }
