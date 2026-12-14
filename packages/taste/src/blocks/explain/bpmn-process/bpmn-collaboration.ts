@@ -18,7 +18,7 @@ const sampleNodes = [
   { name: "Shipped", pool: store, kind: "end", column: "6" },
   { name: "Cancel order", pool: store, kind: "task", column: "5", row: "2" },
   { name: "Cancelled", pool: store, kind: "end", column: "6", row: "2" },
-  { name: "Request arrives", label: "Received", pool: provider, kind: "message start", column: "2" },
+  { name: "Request arrives", label: "Request received", pool: provider, kind: "message start", column: "2" },
   { name: "Authorise card", pool: provider, kind: "task", column: "3" },
   { name: "End of day", label: "Day end", pool: provider, kind: "timer", column: "4" },
   { name: "Settle funds", pool: provider, kind: "task", column: "5" },

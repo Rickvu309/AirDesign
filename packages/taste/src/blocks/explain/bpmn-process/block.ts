@@ -1,4 +1,4 @@
-import { type Child, type LayoutFrame, type Place, columnFrame } from "../../../tree/index.js"
+import { type Child, type LayoutFrame, type Place, columnFrame, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { eventOf } from "../../../tree/index.js"
 import { processProps, readProcess, type Process, type ProcessStep } from "./bpmn-collaboration.js"
@@ -222,11 +222,10 @@ export const bpmnProcess = defineBlock({
         const track = tracks[node.column]!
         const name = nodeLayer(node.key)
         const task = node.kind === "task"
+        const edge = node.column === 0 || node.column === tracks.length - 1
         const labelWidth = task
           ? placed.w - 2 * taskPadding
-          : eventOf(node.kind) === undefined
-            ? track.width + 2 * gap - 2 * labelGap
-            : track.width + 2 * labelGutter
+          : track.width + 2 * (edge ? Math.min(inset, gap - labelGap) : gap - labelGap)
         const roomy = (width: number) =>
           node.label
             .split(/\s+/u)
@@ -284,15 +283,31 @@ export const bpmnProcess = defineBlock({
           const words = label?.trim() ?? ""
           const turn = to.row !== from.row
           const lit = litPairs.has(`${from.name.trim()}\n${to.name.trim()}`)
+          const branch = from.kind !== "task" && eventOf(from.kind) === undefined
           const arrow = kit.part("arrow", {
             name: `Sequence: ${name}`,
             from: nodeLayer(from.key),
             to: nodeLayer(to.key),
             direction: to.row > from.row ? "down-right" : to.row < from.row ? "right-up" : "right",
             emphasis: lit ? "emphasised" : "default",
-            label: turn ? "" : lit && words !== "" ? `**${words}**` : words,
+            label: turn || branch ? "" : lit && words !== "" ? `**${words}**` : words,
           })
-          if (!turn || words === "") return [arrow]
+          if (words === "" || (!turn && !branch)) return [arrow]
+          if (!turn) {
+            const start = position(from)
+            const end = position(to)
+            const room = end.x - (start.x + start.w) - 2 * labelGap
+            const phrased = lit ? `**${words}**` : words
+            const h = kit.labelSize(phrased, "caption", room).h
+            return [
+              arrow,
+              kit.part(
+                "label",
+                { name: `Sequence: ${name} label`, text: phrased, size: "caption", align: "center" },
+                { absolute: true, ...at(start.x + start.w + labelGap, start.y + start.h / 2 - labelGap - h, room, h) },
+              ),
+            ]
+          }
           const corner = to.row > from.row ? from : to
           const placed = position(corner)
           const track = tracks[corner.column]!
@@ -333,11 +348,38 @@ export const bpmnProcess = defineBlock({
         align: "top-center",
       },
       [
-        kit.part(
-          "header",
-          { name: "Heading", text: input.heading.trim(), size: "small" },
-          { box: box(0, 0, width, 0), sizing: hug },
-        ),
+        litPairs.size === 0
+          ? kit.part(
+              "header",
+              { name: "Heading", text: input.heading.trim(), size: "small" },
+              { box: box(0, 0, width, 0), sizing: hug },
+            )
+          : rowFrame(
+              "Heading row",
+              { box: box(0, 0, width, 0), sizing: { w: "fixed", h: "hug" }, align: "bottom-left" },
+              [
+                kit.part(
+                  "header",
+                  { name: "Heading", text: input.heading.trim(), size: "small" },
+                  { sizing: { w: "fill", h: "hug" } },
+                ),
+                kit.part(
+                  "legend",
+                  {
+                    name: "Key",
+                    entries: [
+                      {
+                        part: "arrow",
+                        props: { emphasis: "emphasised" },
+                        words: "Highlighted path",
+                      },
+                    ],
+                    sampleSize: "diagram",
+                  },
+                  { sizing: { w: "hug", h: "hug" } },
+                ),
+              ],
+            ),
         diagram,
       ],
     )
