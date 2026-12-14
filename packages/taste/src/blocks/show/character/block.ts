@@ -5,6 +5,7 @@ import {
   type CharacterSpec,
   type Fields,
   buildNames,
+  characterCast,
   characterAliases,
   characterCap,
   characterNear,
@@ -41,12 +42,41 @@ const lookNames = {
   hairInk: hairInks,
   headwear: headwearNames,
 } as const
-const lookDefault = { build: "teen", hair: "bob", eyes: "round", outfit: "school", hairInk: "black" } as const
+const { look: lookDefault, fresh: castLook } = characterCast
 const lookAliases = { outfit: characterAliases.outfit, hair: characterAliases.hair }
-const look = {
-  ...keyed(lookNames, lookDefault, lookAliases),
-  near: characterNear.look(lookNames),
+const castName = (value: unknown): value is string =>
+  typeof value === "string" && /^[\p{L}\p{N}][\p{L}\p{N} '.-]{0,39}$/u.test(value)
+const unnamed = ({ name: _name, ...rest }: Fields) => rest
+const withName = (value: Fields, read: unknown) =>
+  value.name === undefined ? read : { name: value.name, ...(read as Fields) }
+
+function castable(inner: Property<Readonly<Record<string, string>>>, type: string): Property<string | Fields> {
+  const near = characterNear.look(lookNames)
+  return {
+    type,
+    default: inner.default,
+    accepts: (value): value is string | Fields =>
+      castName(value) ||
+      (isObject(value) && (value.name === undefined || castName(value.name)) && inner.accepts(unnamed(value))),
+    read: (value) => (isObject(value) ? withName(value, inner.read?.(unnamed(value)) ?? unnamed(value)) : value),
+    fault: (value) => (isObject(value) ? inner.fault?.(unnamed(value)) : undefined),
+    near: (value, field) => {
+      if (!isObject(value)) return undefined
+      const found = near(unnamed(value), field)
+      return found === undefined ? undefined : { ...found, value: withName(value, found.value) }
+    },
+    cast: characterCast,
+  }
 }
+
+const lookKeys = Object.entries(lookNames)
+  .map(([key, each]) => `${key}?: ${each.join(" | ")}`)
+  .join(", ")
+const look = castable(
+  keyed(lookNames, lookDefault, lookAliases),
+  `a cast name such as "Mai", or { name?, ${lookKeys} }`,
+)
+const drawn = (value: string | Fields): Fields => (typeof value === "string" ? castLook(value) : unnamed(value))
 
 const isJoints = (value: unknown) =>
   isObject(value) &&
@@ -98,17 +128,10 @@ const acting: Property<(typeof things)[number]> = {
   type: `${things.join(" | ")}: what the pose acts with, drawn under or in the hands. auto, or a thing the pose cannot use, takes the pose's own; none leaves it out`,
   near: characterNear.thing(things),
 }
-const partner = {
-  ...keyed(
-    lookNames,
-    {},
-    lookAliases,
-    `{ ${Object.entries(lookNames)
-      .map(([key, each]) => `${key}?: ${each.join(" | ")}`)
-      .join(", ")} }: the second person's look in hug, holdHands, piggyback and a sword fight`,
-  ),
-  near: characterNear.look(lookNames),
-}
+const partner = castable(
+  keyed(lookNames, {}, lookAliases),
+  `a cast name, or { name?, ${lookKeys} }: the second person's look in hug, holdHands, piggyback and a sword fight`,
+)
 
 const view: Property<Readonly<Record<string, number>>> = {
   type: "{ turn: -360 to 360, tilt: -60 to 60, lean: -45 to 45 } in degrees, each optional",
@@ -132,7 +155,7 @@ const gaze: Property<readonly number[]> = {
 
 const guidance = [
   'Draw a manga person in one line: insert({ kind: "block", block: "character", parent: panel, box, look: { build, hair, eyes, outfit, hairInk }, pose: "walk", view: { turn: 35, tilt: -10 }, shot: "full", expression: "smile" }). Every prop has a default, so the block alone draws a standing teen.',
-  "Keep look the same in every panel and the same person appears. Change pose, view, shot, expression and gaze per panel. turn 0 faces the reader, 90 shows the profile, 180 the back; tilt above 0 looks down on the person. shot crops to face, bust, waist, knees or full.",
+  'Cast each person once: look: { name: "Mai", hair: "braid", outfit: "dress" } names her look, and look: "Mai" (or partner: "Mai") in any later panel draws the same person. Changing Mai\'s look in one panel redraws her in every panel. A name with no look yet gets hair unlike the rest of the cast, and the answer says when two cast members draw alike. outfit "school" has a pleated skirt; dress a schoolboy in "blazer". Change pose, view, shot, expression and gaze per panel. turn 0 faces the reader, 90 shows the profile, 180 the back; tilt above 0 looks down on the person. shot crops to face, bust, waist, knees or full.',
   'Redraw in place with update({ target, props: { expression: "angry", pose: "point" } }). A pose is a name or { name, joints: { rightShoulder: [80, 0, 20] } } in degrees, forward, twist and out, replacing that joint of the named pose. Name a hand per side with hands: { right: "fist" }. marks adds blush, sweat or anger to the face.',
   "Set flow to sweep the hair tips in degrees from vertical. Negative angles sweep left and positive angles sweep right.",
   'Put a prop in a hand with holding: { right: "katana", left: "katana-sheath" }. The hand closes around the prop\'s grip at every pose and turn. A sword, a furled umbrella, chopsticks or a pen follows the fist; a cup, a bag or an open umbrella stays upright. An open umbrella lifts a hanging arm to hold it overhead and leans its shaft clear of the face.',
@@ -178,11 +201,12 @@ export const character = defineBlock({
     const w = width ?? kit.number("{layout.region.body.w}")
     const h = height ?? kit.number("{layout.region.body.h}")
     const posed: Fields = typeof props.pose === "string" ? { name: props.pose } : props.pose
+    const own = drawn(props.look)
     const spec: CharacterSpec = {
       look: {
         ...lookDefault,
-        outfit: props.look.build === "elderly" ? "home" : lookDefault.outfit,
-        ...props.look,
+        outfit: own.build === "elderly" ? "home" : lookDefault.outfit,
+        ...own,
       } as CharacterSpec["look"],
       pose: {
         name: (posed.name ?? "stand") as CharacterSpec["pose"]["name"],
@@ -198,7 +222,7 @@ export const character = defineBlock({
       light: props.light,
       holding: props.holding as NonNullable<CharacterSpec["holding"]>,
       ...(props.with === "auto" ? {} : { with: props.with }),
-      partner: props.partner as NonNullable<CharacterSpec["partner"]>,
+      partner: drawn(props.partner) as NonNullable<CharacterSpec["partner"]>,
     }
     const refusal = poseRefusal(spec.pose.joints)
     if (refusal !== undefined) throw new BlockPropertyError("pose", `character: ${refusal}`)

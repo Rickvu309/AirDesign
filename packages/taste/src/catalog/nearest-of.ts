@@ -1,4 +1,4 @@
-import { type Schema } from "../tree/index.js"
+import { type Cast, type Schema } from "../tree/index.js"
 import { definitionNamed } from "./block-names.js"
 
 export function nearestOf(name: unknown, raw: unknown): { readonly props: unknown; readonly notes: readonly string[] } {
@@ -19,3 +19,10 @@ export function nearestOf(name: unknown, raw: unknown): { readonly props: unknow
 
 export const growthOf = (name: unknown): boolean =>
   typeof name === "string" && definitionNamed(name)?.growsToMinimum === true
+
+export function castOf(name: unknown): readonly (readonly [string, Cast])[] {
+  const schema: Schema | undefined = typeof name === "string" ? definitionNamed(name)?.props : undefined
+  return Object.entries(schema ?? {}).flatMap(([key, property]) =>
+    property.cast === undefined ? [] : [[key, property.cast] as const],
+  )
+}

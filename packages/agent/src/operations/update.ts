@@ -1,11 +1,10 @@
 import * as doom from "@airdesign/doom"
-import { BlockPropertyError, nearestOf, rebuildOf } from "@airdesign/taste"
+import { nearestOf } from "@airdesign/taste"
 
 import { refused } from "../answer.js"
-import { blockPictures, expanded } from "../block-edit.js"
-import { redrawRoom } from "../block-free-box.js"
-import { blockIconRefusal } from "../icon-names.js"
+import { blockPictures, redrawBlock } from "../block-edit.js"
 import { release } from "../block-release.js"
+import { castProps, followCast } from "../cast.js"
 import { deckRedraw, drawnFromDeck } from "../deck-redraw.js"
 import { type OperationContext, defineOperation } from "../operation.js"
 
@@ -46,21 +45,10 @@ export const update = defineOperation({
     }
     const near = nearestOf(origin.block, props)
     const given = await blockPictures(at, origin.block, near.props)
-    const { room, top } = redrawRoom(at.view, node)
-    const { base, next } = expanded(at, "props", origin.block, ({ theme, size, values }) => {
-      try {
-        return rebuildOf(origin, given, { theme, size, values, room, ...(top ? { top } : {}) })
-      } catch (error) {
-        if (!(error instanceof BlockPropertyError) || error.wider === undefined || error.wider <= (room.w ?? 0))
-          throw error
-        const widen = `update({ target: "${node.id}", box: { w: ${String(error.wider)} } })`
-        throw new BlockPropertyError(error.field, `${error.message} Widen it first, in the same script: ${widen}`)
-      }
-    })
-    const unknownIcon = blockIconRefusal(next, props, ["props"])
-    if (unknownIcon !== undefined) return at.refuse(unknownIcon)
-    await at.step({ op: "rebuild", target: node.id, base, next })
-    at.swapped(near.notes)
+    const cast = castProps(at.view, origin.block, given)
+    await redrawBlock(at, node, cast.props, props)
+    await followCast(at, origin.block, cast.changed, node.id)
+    at.swapped([...near.notes, ...cast.notes])
   },
 })
 

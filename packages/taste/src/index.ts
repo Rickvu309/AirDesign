@@ -6,6 +6,7 @@ export {
   drawingAt,
   keptDrawing,
   growthOf,
+  castOf,
   nearestOf,
   picturesOf,
   propsAt,

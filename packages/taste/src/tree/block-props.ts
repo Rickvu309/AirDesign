@@ -19,6 +19,15 @@ export type Property<T extends Value> = {
   readonly read?: (value: unknown) => unknown
   readonly fault?: (value: unknown) => { readonly path: string; readonly words: string } | undefined
   readonly near?: (value: unknown, field: string) => Near | undefined
+  readonly cast?: Cast
+}
+
+export type Cast = {
+  readonly fresh: (
+    name: string,
+    taken: readonly Readonly<Record<string, unknown>>[],
+  ) => Readonly<Record<string, string>>
+  readonly alike: (a: Readonly<Record<string, unknown>>, b: Readonly<Record<string, unknown>>) => readonly string[]
 }
 
 export type Near = { readonly value: unknown; readonly notes: readonly string[] }

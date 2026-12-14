@@ -349,3 +349,40 @@ describe("a character an agent names in its own words", () => {
       )
   })
 })
+
+describe("a cast name", () => {
+  const pathsOf = (node: Node): string => JSON.stringify(node.children)
+
+  it("draws the look its name stands for, the same each time", () => {
+    expect(pathsOf(tree({ look: "Mai" }))).toBe(pathsOf(tree({ look: "Mai" })))
+    expect(pathsOf(tree({ look: "Mai" }))).not.toBe(pathsOf(tree({ look: "Kenji" })))
+  })
+
+  it("draws a named look as the same look without its name", () => {
+    const look = { build: "adult", hair: "long", outfit: "coat" }
+    expect(pathsOf(tree({ look: { name: "Mai", ...look } }))).toBe(pathsOf(tree({ look })))
+    expect(pathsOf(tree({ pose: "hug", partner: { name: "Kenji", hair: "short" } }))).toBe(
+      pathsOf(tree({ pose: "hug", partner: { hair: "short" } })),
+    )
+  })
+
+  it("refuses a name that is not one short line", () => {
+    expect(refusal({ look: "" })).not.toBe("accepted")
+    expect(refusal({ look: { name: "a\nb" } })).not.toBe("accepted")
+    expect(refusal({ look: "Tuấn" })).toBe("accepted")
+  })
+
+  it("gives a new name hair unlike the cast it joins, and tells alike looks apart", () => {
+    const cast = character.props.look.cast!
+    const mai = cast.fresh("Mai", [])
+    expect(cast.fresh("Mai", [mai])).not.toEqual(mai)
+    expect(cast.alike(cast.fresh("Mai", [mai]), mai)).toEqual([])
+    expect(cast.alike({ hair: "long" }, { hair: "long", eyes: "sharp" })).toEqual([
+      "build",
+      "hair",
+      "outfit",
+      "hairInk",
+    ])
+    expect(cast.alike({ build: "elderly" }, { build: "elderly", outfit: "home" })).toHaveLength(4)
+  })
+})

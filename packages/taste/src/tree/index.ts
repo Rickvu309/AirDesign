@@ -1,12 +1,13 @@
 export {
   type AreaPoint,
+  type Cast,
   type Emphasis,
   type Entry,
   type Finding,
   type Goal,
   type Item,
-  type Point,
   type Near,
+  type Point,
   type Property,
   type Row,
   type Schema,
@@ -51,7 +52,6 @@ export {
   text,
   whole,
 } from "./block-props.js"
-export { type ListMarker, choice, itemOrder } from "./choice-property.js"
 export {
   type Child,
   type LayoutFrame,
@@ -79,10 +79,10 @@ export {
   callBudgetsFrom,
   drawingUpTo,
   drawnLayers,
+  givenProps,
   layerMade,
   layersHeld,
   oneDrawing,
-  givenProps,
   spendBuild,
   stepsLeft,
   stepsOf,
@@ -90,10 +90,12 @@ export {
   wholeDrawing,
   withinBudget,
 } from "./build-budget.js"
+export { type ListMarker, choice, itemOrder } from "./choice-property.js"
 export { codeExcerpt, codeLineLimit, codeLines } from "./code-property.js"
 export { decimalPlaces } from "./decimal-places.js"
 export { type Said, bare, figureWords, joined, quote, quotedChars, say, verbatim } from "./deck-words.js"
 export { fixedFacts } from "./fixed-facts.js"
+export { type Aliases, aliased, keyed } from "./keyed.js"
 export { joinLastWords } from "./last-words.js"
 export {
   type MapBounds,
@@ -124,4 +126,3 @@ export {
 export { clipped } from "./sent-paths.js"
 export { sentRefusal } from "./sent-refusal.js"
 export { spellingDistance } from "./spelling.js"
-export { type Aliases, aliased, keyed } from "./keyed.js"
