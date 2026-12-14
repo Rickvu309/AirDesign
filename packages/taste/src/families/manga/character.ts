@@ -339,7 +339,7 @@ export function figureOf(spec: CharacterSpec): Figure {
       gaze: spec.gaze,
       marks: marked,
       aged: build.aged,
-      face: look.face,
+      ...(look.face === undefined ? {} : { face: look.face }),
     },
     headView,
   )
