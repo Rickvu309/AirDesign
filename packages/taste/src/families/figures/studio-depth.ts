@@ -140,6 +140,7 @@ function triangle(
   const back = open && !see && det < 0 ? 1 : 0
   const { a: pa, b: pb, c: pc, k: pk } = section?.plane ?? { a: 0, b: 0, c: 0, k: 0 }
   const caps = section?.caps
+  const tie = 1 / scale
   const left = Math.max(0, Math.ceil(Math.min(x, bx, cx))),
     right = Math.min(width - 1, Math.floor(Math.max(x, bx, cx)))
   const top = Math.max(0, Math.ceil(Math.min(y, by, cy))),
@@ -189,8 +190,8 @@ function triangle(
         r = 1 - s - t
       if (s < -sampling.slack || t < -sampling.slack || r < -sampling.slack) continue
       const d = z + s * bz + t * cz
-      if (d <= near[i]!) continue
-      if (open && pa * col + pb * row + pc * d > pk) continue
+      if (d <= near[i]! - (caps && !see ? (back ? tie : caps[i] ? -tie : 0) : 0)) continue
+      if (open && pa * col + pb * row + pc * d > pk - tie) continue
       near[i] = d
       if (!visible) continue
       owner[i] = id + 1

@@ -75,16 +75,19 @@ const spread = (drawn: ReturnType<typeof cutAway>, point: Point) => {
   const scale = width / (drawn.high[0] - drawn.low[0])
   const [sx, sy] = project(point, viewOf(camera))
   const [cx, cy] = [Math.floor((sx - drawn.low[0]) * scale), Math.floor((sy - drawn.low[1]) * scale)]
-  let [low, high, opaque] = [Infinity, -Infinity, true]
+  let [low, high, opaque, filled] = [Infinity, -Infinity, true, 0]
+  const sum = [0, 0, 0]
   for (let y = cy - 8; y <= cy + 8; y++)
     for (let x = cx - 8; x <= cx + 8; x++) {
       if (x < 0 || y < 0 || x >= width || y >= height) continue
       const i = (y * width + x) * 4
       opaque &&= pixels[i + 3] === 255
+      if (pixels[i + 3]) filled++
+      for (let j = 0; j < 3; j++) sum[j]! += pixels[i + j]!
       const light = pixels[i]! + pixels[i + 1]! + pixels[i + 2]!
       ;[low, high] = [Math.min(low, light), Math.max(high, light)]
     }
-  return { opaque, range: high - low }
+  return { opaque, filled, range: high - low, mean: sum.map((each) => each / 289) }
 }
 
 describe("studio dimensions and sections", () => {
@@ -141,19 +144,69 @@ describe("studio dimensions and sections", () => {
     expect(refusal({ section: { toward: [1, 0, 0], whole: ["Shaf"] } })).toMatch(/^studio: .*"Shaf" is neither/)
   })
 
-  it("closes and hatches the cap of every part the section cuts", { timeout: 60_000 }, () => {
-    const whole = cutAway()
+  it("closes the cap of every part the section cuts in the part's own flat colour", { timeout: 60_000 }, () => {
     const cut = cutAway({ section: { toward: [1, 0, 0] } })
-    expect(spread(whole, [0, 15, 0]).range).toBeLessThan(60)
-    for (const point of [
+    const caps = [
       [0, 15, 0],
       [0, -15, 0],
       [0, 0, 0],
-    ] as const) {
-      const seen = spread(cut, point)
+    ].map((point) => spread(cut, point as unknown as Point))
+    for (const seen of caps) {
       expect(seen.opaque).toBe(true)
-      expect(seen.range).toBeGreaterThan(120)
+      expect(seen.range).toBeLessThan(40)
     }
+    const apart = (a: readonly number[], b: readonly number[]) => Math.hypot(...a.map((each, j) => each - b[j]!))
+    expect(apart(caps[0]!.mean, caps[1]!.mean)).toBeLessThan(20)
+    expect(apart(caps[0]!.mean, caps[2]!.mean)).toBeGreaterThan(60)
+  })
+
+  it("keeps the caps of two touching parts clean where they share a surface", { timeout: 60_000 }, () => {
+    const ring = { name: "Ring", material: "Red", shape: { kind: "cylinder", radius: 20, bore: 10, height: 30 } }
+    const core = { name: "Core", material: "Blue", shape: { kind: "cylinder", radius: 10, height: 30, segments: 48 } }
+    for (const elevation of [20, 55]) {
+      const drawn = rasterize(
+        readStudio({
+          studio: { materials, section: { toward: [1, 0, 0] } },
+          camera: { azimuth: 0, elevation },
+          parts: [ring, core],
+        }),
+        "print",
+      )
+      for (const point of [
+        [0, 15, 0],
+        [0, -15, 0],
+        [0, 0, 0],
+      ] as const) {
+        const view = viewOf({ azimuth: 0, elevation })
+        const { width, pixels } = drawn.bitmap
+        const scale = width / (drawn.high[0] - drawn.low[0])
+        const [sx, sy] = project(point, view)
+        const [cx, cy] = [Math.floor((sx - drawn.low[0]) * scale), Math.floor((sy - drawn.low[1]) * scale)]
+        let [low, high] = [Infinity, -Infinity]
+        for (let y = cy - 6; y <= cy + 6; y++)
+          for (let x = cx - 6; x <= cx + 6; x++) {
+            const i = (y * width + x) * 4
+            const light = pixels[i]! + pixels[i + 1]! + pixels[i + 2]!
+            ;[low, high] = [Math.min(low, light), Math.max(high, light)]
+          }
+        expect(high - low).toBeLessThan(40)
+      }
+    }
+  })
+
+  it("leaves nothing of a part the section removes, even a face lying on the cut", { timeout: 60_000 }, () => {
+    const drawn = rasterize(
+      readStudio({
+        studio: { materials, section: { toward: [-1, 0, 0] } },
+        camera,
+        parts: [
+          { name: "Block", material: "Red", shape: { kind: "box", size: [20, 20, 20] }, at: [-10, 0, 0] },
+          { name: "Post", material: "Blue", shape: { kind: "box", size: [10, 10, 60] }, at: [5, 30, 0] },
+        ],
+      }),
+      "print",
+    )
+    expect(spread(drawn, [0, 0, 0]).filled).toBe(0)
   })
 
   it(
@@ -177,12 +230,26 @@ describe("studio dimensions and sections", () => {
 
   it("leaves the parts named in whole uncut", { timeout: 60_000 }, () => {
     const kept = cutAway({ section: { toward: [1, 0, 0], whole: ["Shaft"] } })
-    expect(spread(kept, [0, 15, 0]).range).toBeGreaterThan(120)
-    expect(spread(kept, [0, 0, 0]).range).toBeLessThan(60)
+    const cut = cutAway({ section: { toward: [1, 0, 0] } })
+    const apart = (a: readonly number[], b: readonly number[]) => Math.hypot(...a.map((each, j) => each - b[j]!))
+    expect(apart(spread(kept, [0, 15, 0]).mean, spread(cut, [0, 15, 0]).mean)).toBeLessThan(10)
+    const side = (whole: readonly string[]) => {
+      const drawn = rasterize(
+        readStudio({
+          studio: { materials },
+          camera: { azimuth: 90, elevation: 20 },
+          parts: [tube, shaft],
+          section: { toward: [1, 0, 0], whole },
+        }),
+        "drag",
+      )
+      return drawn.high[0] - drawn.low[0]
+    }
+    expect(side(["Shaft"]) / side([])).toBeCloseTo(26 / 20, 1)
   })
 
   it(
-    "closes a hatched cap on glass, a sculpt and a boolean, and on every part when whole is empty",
+    "closes a flat cap on glass, a sculpt and a boolean, and on every part when whole is empty",
     { timeout: 90_000 },
     () => {
       const paints = [...materials, { name: "Clear", finish: "glass" }, { name: "Steel", finish: "steel" }]
@@ -249,17 +316,13 @@ describe("studio dimensions and sections", () => {
         { name: "Shaft", material: "Blue", shape: { kind: "cylinder", radius: 5, height: 28, segments: 24 } },
       ]
       const open = cut(parts, [])
-      expect(block.opaque).toBe(true)
-      expect(block.range).toBeGreaterThan(120)
-      expect(lens.opaque).toBe(true)
-      expect(lens.range).toBeGreaterThan(120)
-      expect(form.opaque).toBe(true)
-      expect(form.range).toBeGreaterThan(120)
-      expect(plate.range).toBeGreaterThan(120)
-      expect(spread(tube, [0, 13, 0]).range).toBeGreaterThan(120)
-      expect(spread(tube, [0, 0, 0]).range).toBeLessThan(80)
-      expect(spread(open, [0, 0, 0]).range).toBeGreaterThan(120)
-      expect(spread(open, [0, 13, 0]).range).toBeGreaterThan(120)
+      const apart = (a: readonly number[], b: readonly number[]) => Math.hypot(...a.map((each, j) => each - b[j]!))
+      for (const seen of [block, lens, form, plate, spread(tube, [0, 13, 0])]) {
+        expect(seen.opaque).toBe(true)
+        expect(seen.range).toBeLessThan(40)
+      }
+      expect(apart(spread(tube, [0, 13, 0]).mean, spread(tube, [0, 0, 0]).mean)).toBeGreaterThan(60)
+      expect(apart(spread(open, [0, 0, 0]).mean, spread(open, [0, 13, 0]).mean)).toBeGreaterThan(60)
     },
   )
 })

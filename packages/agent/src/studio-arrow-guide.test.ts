@@ -9,6 +9,7 @@ import { memoryDecks } from "./testing/memory-decks.js"
 
 const markdown = `${guide("studio-explain")?.markdown ?? ""}\n`
 const example = /\n```\n([\s\S]*?)\n```\n/.exec(markdown.split("## Show flow and turning")[1] ?? "")?.[1]
+const routed = /\n```\n([\s\S]*?)\n```\n/.exec(markdown.split("## Run a flow through parts")[1] ?? "")?.[1]
 const host: DeckHost = memoryDecks(() => doom.doomFromTree({ theme: testTheme, slides: [] }).doom)
 let calls = 0
 const next = () => `studio-arrow${String((calls += 1))}`
@@ -34,6 +35,25 @@ describe("the explain page's flow arrows", () => {
         ["Spin", "arrow", [12, 270]],
         ["Oil", "arrow", 3],
       ])
+    },
+  )
+
+  it(
+    "runs the water arrow through the tank, pipe and pump with no problems and keeps its route as given",
+    { timeout: scriptLimits.ms },
+    async () => {
+      expect(routed).toBeDefined()
+      const session = { agent: "studio-arrow", mint: next }
+      const created = await callTool("airdesign_execute", { script: "createDeck()" }, session, host)
+      const send = (script: string) =>
+        callTool("airdesign_execute", { deck: created.fields.deck, script }, { ...session, once: next() }, host)
+      const made = await send(routed!)
+      expect(made.ok, JSON.stringify(made.fields).slice(0, 600)).toBe(true)
+      expect(made.fields.problems).toEqual([])
+      const saved = await send(
+        `get({target:${JSON.stringify(made.fields.result)}}).origin.props.parts.find(p=>p.name==="Water").shape`,
+      )
+      expect(saved.fields.result).toEqual({ kind: "arrow", through: [[-30, 0, 40], "Tank", "Pipe", "Pump"] })
     },
   )
 })

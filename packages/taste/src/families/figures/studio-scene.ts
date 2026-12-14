@@ -22,6 +22,7 @@ import { inkOf, printCaps, printOf, readPrints } from "./studio-print.js"
 import { type Measure, readDimensions } from "./studio-measure.js"
 import { type Cut, planeOf, readSection } from "./studio-section.js"
 import { transformed } from "./studio-place.js"
+import { isRouted, routed } from "./studio-route.js"
 
 const model = counts({ minScale: 0.0001, maxScale: 1000, faceStride: 19, initialFaces: 1024, turn: 360 })
 
@@ -196,7 +197,8 @@ function studioOf(raw: Readonly<Record<string, unknown>>): Studio {
   const pins = readPins(raw.pins, names, true)
   const moverOf = partMovers(pose.parts, parts, names, groups, apart)
   const dimensions = readDimensions(studio.dimensions, names)
-  const section = readSection(studio.section, all)
+  const read = readSection(studio.section, all)
+  const section = read && { ...read, whole: [...read.whole, ...names.filter((_, at) => isRouted(parts[at]!.shape))] }
   const lit = (on: string) =>
     highlight !== undefined && (on === highlight || parts[names.indexOf(on)]?.group === highlight)
   let buffer = new Float64Array(stride * model.initialFaces),
@@ -209,7 +211,11 @@ function studioOf(raw: Readonly<Record<string, unknown>>): Studio {
   const inks: Surface[] = []
   const view = viewOf(camera)
   const screen = (v: Point): Point => [...project(v, view), depthOf(v, view)]
+  const uncut = (name: string) =>
+    section?.whole.some((each) => each === name || parts[names.indexOf(name)]?.group === each) === true
+  const cut = section && planeOf(section, screen, uncut, names)
   const placed: Placement[] = []
+  const later: (() => void)[] = []
   for (const [id, p] of parts.entries()) {
     const name = names[id]!
     const material = materials.get(nameOf(p.material, name + " material"))
@@ -291,35 +297,38 @@ function studioOf(raw: Readonly<Record<string, unknown>>): Studio {
       return { a0, a1, a2, b0, b1, b2, c0, c1, c2, mx, my, mz, pixel: faceId(id, i) }
     })
     placed.push(placement(copies[0]!, [sx, sy, sz]))
-    try {
-      const shape = p.shape
-      let phase = 0
-      if (
-        isRecord(shape) &&
-        shape.kind === "fastener" &&
-        typeof shape.size === "string" &&
-        Object.hasOwn(metric, shape.size)
-      ) {
-        const axis = rotation([rx, ry, rz])(0, 0, 1)
-        const pitch = metric[shape.size]!
-        const turns = (rz * angle) / (2 * Math.PI)
-        phase = (dot([x, y, z], axis) / (sz * pitch) - turns) % 1
+    const draw = (shapeOf: () => unknown) => {
+      try {
+        const shape = shapeOf()
+        let phase = 0
+        if (
+          isRecord(shape) &&
+          shape.kind === "fastener" &&
+          typeof shape.size === "string" &&
+          Object.hasOwn(metric, shape.size)
+        ) {
+          const axis = rotation([rx, ry, rz])(0, 0, 1)
+          const pitch = metric[shape.size]!
+          const turns = (rz * angle) / (2 * Math.PI)
+          phase = (dot([x, y, z], axis) / (sz * pitch) - turns) % 1
+        }
+        const local = trianglesOf(shape, Math.floor((meshBudget.triangles - used / stride) / count), phase, budget)
+        const end = used + (local.length / meshBudget.triangle) * count * stride
+        if (end > buffer.length) {
+          const grown = new Float64Array(Math.min(Math.max(end, buffer.length * 2), meshBudget.triangles * stride))
+          grown.set(buffer)
+          buffer = grown
+        }
+        used = transformed(buffer, used, local, copies, sx, sy, sz)
+      } catch (error) {
+        if (!(error instanceof BlockPropertyError)) throw error
+        return fail(error.field, name + ": " + error.message.replace(/^figure: /, ""))
       }
-      const local = trianglesOf(shape, Math.floor((meshBudget.triangles - used / stride) / count), phase, budget)
-      const end = used + (local.length / meshBudget.triangle) * count * stride
-      if (end > buffer.length) {
-        const grown = new Float64Array(Math.min(Math.max(end, buffer.length * 2), meshBudget.triangles * stride))
-        grown.set(buffer)
-        buffer = grown
-      }
-      used = transformed(buffer, used, local, copies, sx, sy, sz)
-    } catch (error) {
-      if (!(error instanceof BlockPropertyError)) throw error
-      return fail(error.field, name + ": " + error.message.replace(/^figure: /, ""))
     }
+    if (isRouted(p.shape)) later.push(() => draw(() => routed(p, names, buffer.subarray(0, used), view, cut)))
+    else draw(() => p.shape)
   }
-  const uncut = (name: string) =>
-    section?.whole.some((each) => each === name || parts[names.indexOf(name)]?.group === each) === true
+  for (const each of later) each()
   const faces = buffer.subarray(0, used)
   const lens = lensOf(framing, faces, names)
   return {
@@ -337,7 +346,7 @@ function studioOf(raw: Readonly<Record<string, unknown>>): Studio {
         return [x, y] as const
       }),
     })),
-    ...(section ? { cut: planeOf(section, screen, uncut, names) } : {}),
+    ...(cut ? { cut } : {}),
     places: placed,
     faces,
     surfaces: [...paints, ...inks],

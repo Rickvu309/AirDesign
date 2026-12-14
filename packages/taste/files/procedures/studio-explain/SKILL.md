@@ -41,7 +41,7 @@ insert({kind:"block",block:"figure",parent:slide,studio:{materials},parts,pins:[
 
 `studio.dimensions` holds up to 8 marks. Each end is `{on:part,at:[x,y,z]}` in that part's own coordinates. Give `from`, `to` and the measured `value` (0 to 1,000,000), with `unit` (1 to 4 letters, like mm) and optional `symbol` "diameter" or "radius". Add a `vertex` end for an angle (0 to 360, in °). `offset` moves a line out, in model units.
 
-`studio.section` cuts through `at` (default [0,0,0]). `toward` points into the half it removes. Cut faces are closed and hatched. `whole` lists parts or groups left uncut.
+`studio.section` cuts through `at` (default [0,0,0]). `toward` points into the half it removes. Cut faces close in each part's own flat colour. `whole` lists parts or groups left uncut.
 
 ```
 const slide=insert({kind:"slide"});
@@ -68,4 +68,20 @@ const parts=[
 ];
 const slide=insert({kind:"slide"});
 insert({kind:"block",block:"figure",parent:slide,studio:{materials},parts,pins:[{on:"Spin",label:"Turns this way"}]});
+```
+
+## Run a flow through parts
+
+Give an arrow `through` instead of `points`: 2 to 32 part names or [x,y,z] points, in the order the flow passes. It runs over each named part, just in front so it shows, with its head on the last. Leave out `radius` and it sizes itself to the route. It takes no `at`, `rotate` or `scale`. Draw one per path: air, water, blood, sound, current or force.
+
+```
+const materials=[{name:"steel",finish:"steel"},{name:"water",color:"#2f7fd6",roughness:0.4}];
+const parts=[
+  {name:"Tank",material:"steel",shape:{kind:"cylinder",radius:12,height:30,segments:48},at:[-30,0,15]},
+  {name:"Pipe",material:"steel",shape:{kind:"tube",points:[[-18,0,6],[18,0,6]],radius:3}},
+  {name:"Pump",material:"steel",shape:{kind:"box",size:[16,16,14]},at:[26,0,7]},
+  {name:"Water",material:"water",shape:{kind:"arrow",through:[[-30,0,40],"Tank","Pipe","Pump"]}}
+];
+const slide=insert({kind:"slide"});
+insert({kind:"block",block:"figure",parent:slide,studio:{materials},parts,pins:[{on:"Pump",label:"Pump"}]});
 ```

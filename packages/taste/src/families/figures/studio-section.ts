@@ -6,18 +6,9 @@ import { exact, fail, isRecord } from "./scene-read.js"
 const hatch = counts({
   center: 0.5,
   flat: 1e-9,
-  max: 255,
-  perSpan: 64,
-  inkPart: 0.16,
   rgb: 3,
   corners: 3,
-  light: 0.42,
-  darken: 0.28,
-  lighten: 0.5,
   matte: 0.62,
-  red: 0.2126,
-  green: 0.7152,
-  blue: 0.0722,
 })
 
 export type Cut = { readonly normal: Point; readonly offset: number; readonly whole: Uint8Array }
@@ -92,27 +83,6 @@ export const matte = <
   transmission: 0,
   roughness: Math.max(paint.roughness, hatch.matte),
 })
-
-export function hatching(span: number, scale: number) {
-  const pitch = span / hatch.perSpan
-  const half = (pitch * hatch.inkPart * scale) / 2
-  return (wx: number, wy: number, part: number) => {
-    const s = (part % 2 ? wx - wy : wx + wy) * Math.SQRT1_2
-    const off = Math.abs(s - Math.round(s / pitch) * pitch) * scale
-    return Math.min(1, Math.max(0, half + hatch.center - off))
-  }
-}
-
-export function ink(pixels: Uint8ClampedArray, at: number, cover: number) {
-  if (!cover) return
-  const light =
-    (hatch.red * pixels[at]! + hatch.green * pixels[at + 1]! + hatch.blue * pixels[at + 2]!) / hatch.max > hatch.light
-  for (let j = 0; j < hatch.rgb; j++) {
-    const value = pixels[at + j]!
-    const target = light ? value * hatch.darken : value + (hatch.max - value) * hatch.lighten
-    pixels[at + j] = value + (target - value) * cover
-  }
-}
 
 export function capped(
   { caps, depth, normals, width }: { caps: Uint8Array; depth: Float32Array; normals: Float32Array; width: number },

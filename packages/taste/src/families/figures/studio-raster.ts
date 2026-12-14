@@ -12,7 +12,7 @@ import { occlusion as skyOf } from "./studio-occlusion.js"
 import { keyShadow } from "./studio-shadow.js"
 import { lighting, wrap } from "./studio-light.js"
 import { srgb, display } from "./studio-tone.js"
-import { hatching, ink as hatchInk, matte } from "./studio-section.js"
+import { matte } from "./studio-section.js"
 import { eye, projected, stretchAt, viewDepths } from "./studio-lens.js"
 import { defocus } from "./studio-focus.js"
 
@@ -72,7 +72,7 @@ function shade(
   seam?: Uint8Array,
   shadow?: ReturnType<typeof keyShadow>,
 ) {
-  const { width, height, ids, depth, normals, x0, y0, x1, y1, scale, front, glassDepth, glassNormals, caps } = pass
+  const { width, height, ids, depth, normals, x0, y0, scale, front, glassDepth, glassNormals, caps } = pass
   const reuse = sample && !quick
   const fine = reuse ? scale / 2 : scale
   const patterns = new Map([...scene.patterns].filter(([, pattern]) => pattern.visible(fine)))
@@ -87,8 +87,6 @@ function shade(
   const occlusion = quick || !strength ? undefined : ambient(pass, strength)
   const sky = quick ? undefined : skyOf(scene, pass, { strength, radius: scene.shadows.radius }, clear)
   const cutAt = scene.surfaces.length
-  const lines = caps.length ? hatching(Math.max(x1 - x0, y1 - y0), scale) : undefined
-  const plain = caps.length && sample ? new Uint8ClampedArray(output.length) : undefined
   const finishes = [...scene.surfaces, ...(caps.length ? scene.surfaces.map(matte) : [])].map((paint: Surface) => {
     const { color, roughness, metalness, emission, transmission } = paint
     const alpha = roughness * roughness
@@ -203,10 +201,8 @@ function shade(
             display(behind, output, i * pixel.channels)
             output[i * pixel.channels + pixel.alpha] = pixel.max
           } else {
-            const from = capped && !glass ? plain! : output
-            for (let j = 0; j < pixel.channels; j++) output[i * pixel.channels + j] = from[ref * pixel.channels + j]!
+            for (let j = 0; j < pixel.channels; j++) output[i * pixel.channels + j] = output[ref * pixel.channels + j]!
           }
-          if (capped && !glass) hatchInk(output, i * pixel.channels, lines!(wx, wy, partAt(ids[i]!)))
           continue
         }
       }
@@ -231,10 +227,6 @@ function shade(
         }
         if (!glass) display(behind, output, i * pixel.channels)
         output[i * pixel.channels + pixel.alpha] = pixel.max
-        if (capped && !glass) {
-          plain?.set(output.subarray(i * pixel.channels, (i + 1) * pixel.channels), i * pixel.channels)
-          hatchInk(output, i * pixel.channels, lines!(wx, wy, partAt(ids[i]!)))
-        }
       } else behind.fill(0)
       if (!glass) continue
       const part = partAt(glass),
