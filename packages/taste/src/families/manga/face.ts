@@ -7,7 +7,7 @@ export type FaceName = (typeof faceNames)[number]
 export const castFaces = faceNames.filter((name) => name !== "plain")
 
 type NoseMark = "plain" | "dot" | "line" | "bridge"
-export type BrowShape = {
+type BrowShape = {
   readonly bulk: number
   readonly angle: number
   readonly drop: number
