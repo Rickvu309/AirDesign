@@ -1,50 +1,20 @@
 import type { Geometry } from "@airdesign/doom"
 import type { Item } from "../../tree/index.js"
-import { type Child, drawBlock, type PartNode } from "../../tree/index.js"
+import { type Child, drawBlock } from "../../tree/index.js"
 import { fixedFacts } from "../../tree/index.js"
 import type { Leg } from "./zone-walk.js"
 import type { Kit } from "../../parts/index.js"
 import type { CardText } from "../labels/index.js"
 import { linkLabel, clearOfBands, bandShortfall, turnNear } from "./zone-link-room.js"
 import { spreadEnds } from "./zone-spread.js"
+import { laneArrow } from "./zone-lane-arrow.js"
+export { laneArrow } from "./zone-lane-arrow.js"
 export { linkRoom } from "./zone-link-room.js"
 export { lineInLanes } from "./zone-spread.js"
 
 export type ZoneLink = Item<"from" | "to" | "over", "says" | "protocolMeaning">
 export type Channel = NonNullable<Extract<Geometry, { kind: "line" }>["channels"]>[number]
 export type Gutter = { readonly left: number; readonly right: number }
-
-export function laneArrow(
-  arrow: PartNode,
-  channels: readonly Channel[],
-  { from, to, labelAt }: { readonly from: number; readonly to: number; readonly labelAt: number | undefined },
-): Child {
-  const geometry = arrow.props?.geometry
-  if (
-    typeof geometry !== "object" ||
-    geometry.kind !== "line" ||
-    !("start" in geometry) ||
-    typeof geometry.start !== "object" ||
-    !("node" in geometry.start) ||
-    typeof geometry.end !== "object" ||
-    !("node" in geometry.end)
-  )
-    throw new Error("A zone link needs attached line geometry")
-  return drawBlock({
-    type: arrow.type,
-    name: arrow.name,
-    props: {
-      ...arrow.props,
-      geometry: {
-        ...geometry,
-        start: { ...geometry.start, along: from },
-        end: { ...geometry.end, along: to },
-        ...(labelAt === undefined ? {} : { labelAt }),
-        ...(channels.length === 0 ? {} : { channels }),
-      },
-    },
-  })
-}
 
 export function connect(links: readonly ZoneLink[], rankOf: ReadonlyMap<string, number>, cards: CardText = "labelled") {
   return links.map(({ from, to, over, says }) => ({
