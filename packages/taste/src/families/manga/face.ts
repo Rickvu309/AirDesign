@@ -1,6 +1,8 @@
+import { pathSegments } from "@airdesign/doom"
 import art from "./face.json" with { type: "json" }
 import { fill, line } from "./head-art.js"
-import type { Stroke } from "./ink.js"
+import { loop, type Stroke } from "./ink.js"
+import type { Flat } from "./view.js"
 
 export const faceNames = ["plain", "soft", "sharp", "bold", "long", "young", "lean", "broad", "fine"] as const
 export type FaceName = (typeof faceNames)[number]
@@ -25,6 +27,7 @@ type Face = {
   readonly mouth: number
   readonly spacing: number
   readonly eye: number
+  readonly hollow: number
 }
 
 const arches = {
@@ -56,6 +59,7 @@ const drawn = (name: FaceName): Face => {
     mouth: row.mouth,
     spacing: row.spacing,
     eye: row.eye,
+    hollow: row.hollow,
   }
 }
 
@@ -80,16 +84,90 @@ const smooth = (t: number) => {
 }
 
 export function facePoint(x: number, y: number, face: Face, chinX: number, turn: number): readonly [number, number] {
-  const { taperFrom, taperOver, cheekAt, cheekSpread, jawAt, jawSpread, fullTurn, profileFade, chinFrom } = art.bands
+  const {
+    taperFrom,
+    taperOver,
+    cheekAt,
+    cheekSpread,
+    jawFrom,
+    jawRise,
+    jawTo,
+    jawFall,
+    jawReach,
+    fullTurn,
+    profileFade,
+    chinFrom,
+  } = art.bands
   const t = smooth((y - taperFrom) / taperOver)
   const tip = t * t
   const cheekBand = Math.exp(-((y - cheekAt) ** 2) / cheekSpread)
-  const jawBand = Math.exp(-((y - jawAt) ** 2) / jawSpread)
+  const jawHold = smooth((y - jawFrom) / jawRise) * (1 - smooth((y - jawTo) / jawFall))
   const profile = clamp01(turn / fullTurn)
   const width = 1 - profile * profileFade
-  const scale = 1 + width * (face.cheek * cheekBand + face.jaw * jawBand) - face.taper * tip
+  const scale = 1 + width * face.cheek * cheekBand - face.taper * tip
+  const extra = width * face.jaw * jawHold * jawReach
   const mid = chinX * smooth((y + 1 / 2) / 1)
-  return [mid + (x - mid) * scale, y + face.chin * Math.max(0, y - chinFrom)]
+  const side = x - mid
+  const sign = side < 0 ? -1 : 1
+  const abs = side < 0 ? -side : side
+  return [mid + sign * (abs * scale + extra), y + face.chin * Math.max(0, y - chinFrom)]
+}
+
+const onCubic = (
+  from: { readonly x: number; readonly y: number },
+  c1: { readonly x: number; readonly y: number },
+  c2: { readonly x: number; readonly y: number },
+  to: { readonly x: number; readonly y: number },
+  t: number,
+): Flat => {
+  const u = 1 - t
+  const rise = art.bands.rise
+  const at = (a: number, b: number, c: number, e: number) =>
+    u * u * u * a + rise * u * u * t * b + rise * u * t * t * c + t * t * t * e
+  return [at(from.x, c1.x, c2.x, to.x), at(from.y, c1.y, c2.y, to.y)]
+}
+
+export function faceOutline(d: string, turn: number, move: (x: number, y: number) => Flat): string {
+  const steps = art.bands.samples
+  const raw: Flat[] = []
+  let from: { readonly x: number; readonly y: number } | null = null
+  for (const edge of pathSegments(d, true)) {
+    if (edge.kind === "move") {
+      from = edge.to
+      continue
+    }
+    if (edge.kind === "close" || from === null) continue
+    for (let i = 0; i < steps; i++) {
+      const t = i / steps
+      raw.push(
+        edge.kind === "cubic"
+          ? onCubic(from, edge.c1, edge.c2, edge.to, t)
+          : [from.x + (edge.to.x - from.x) * t, from.y + (edge.to.y - from.y) * t],
+      )
+    }
+    from = edge.to
+  }
+  const front = 1 - clamp01(turn / art.quarter)
+  const band = art.bands.match
+  const even = raw.map((point) => {
+    if (front === 0) return point
+    let width = 0
+    let count = 0
+    for (const other of raw) {
+      const gap = other[1] - point[1]
+      if (gap > band || -gap > band) continue
+      width += other[0] < 0 ? -other[0] : other[0]
+      count += 1
+    }
+    const mean = width / count
+    const abs = point[0] < 0 ? -point[0] : point[0]
+    if (abs < band) return point
+    const sign = point[0] < 0 ? -1 : 1
+    const x = sign * (abs + (mean - abs) * front)
+    const y = point[1]
+    return [x, y]
+  })
+  return loop(even.map((point) => move(point[0], point[1])))
 }
 
 export function faceSpacing(near: number, far: number, spacing: number): readonly [number, number] {
@@ -100,6 +178,10 @@ export function faceSpacing(near: number, far: number, spacing: number): readonl
 }
 
 const { pens } = art
+export const hollowCheek = [
+  line("Hollow", "M-.2 .18Q-.15 .26 -.11 .34", pens.contour),
+  line("Hollow", "M.2 .18Q.15 .26 .11 .34", pens.contour),
+]
 export const noseMark: Record<Exclude<NoseMark, "plain">, readonly Stroke[]> = {
   dot: [fill("Nose", "M0 .205C.02 .205 .02 .245 0 .245C-.02 .245 -.02 .205 0 .205Z")],
   line: [line("Nose", "M.003 .175L.006 .23", pens.detail)],

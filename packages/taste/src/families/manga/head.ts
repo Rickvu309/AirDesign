@@ -1,5 +1,5 @@
 import { shapes as reactions } from "../effects/index.js"
-import { type FaceName, faceOf, facePoint, faceSpacing, noseMark } from "./face.js"
+import { type FaceName, faceOf, faceOutline, facePoint, faceSpacing, hollowCheek, noseMark } from "./face.js"
 import art from "./face.json" with { type: "json" }
 import { eye, openEye, eyebrow, warp } from "./eyes.js"
 import { mangaFacts as facts } from "./facts.js"
@@ -104,9 +104,12 @@ export function drawHead(
     return [fx, fy * (fy < 0 ? 1 : squash) + depth * pitch - Math.max(0, pitch) * Math.max(0, fy) * bone.tuck]
   }
   const outline = silhouette(turn)
+  const shaped = look.jaw !== 0 || look.cheek !== 0 || look.chin !== 0 || look.taper !== 0
   const skull = fill(
     "Head",
-    warp(outline, (x, y) => roll(jaw(x, y)), facts.thousandths * facts.hundredths),
+    shaped
+      ? faceOutline(outline, turn, (x, y) => roll(jaw(x, y)))
+      : warp(outline, (x, y) => roll(jaw(x, y)), facts.thousandths * facts.hundredths),
     "paper",
   )
   face.push(skull)
@@ -170,6 +173,7 @@ export function drawHead(
     }
   }
   if (old) cheeks(aged, false)
+  if (look.hollow === 1) for (const stroke of hollowCheek) face.push(place(stroke, jaw))
   if (Object.hasOwn(extras, expression)) cheeks(extras[expression as keyof typeof extras], expression === "scared")
   for (const kind of ["blush", "tears", "sweat"] as const) {
     if (!shown.includes(kind)) continue
