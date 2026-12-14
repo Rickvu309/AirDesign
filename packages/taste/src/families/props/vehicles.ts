@@ -70,7 +70,7 @@ function wheel(p: Pen, cx: number, cy: number, r: number, spokes: number) {
 }
 
 const bicycle = prop(
-  "Bicycle side view, city with basket or sport; grip at the handlebar",
+  "Bicycle (bike) side view, city with basket or sport; grip at the handlebar",
   [300, 184],
   [192, 40],
   { style: choice("city", "sport"), basket: flag(true), bell: flag(true) },

@@ -107,4 +107,18 @@ describe("the shape registry", () => {
     expect(shapes("umbrella")[0]?.category).toBe("props")
     expect(shapes("banh chung")[0]?.kind).toBe("banh-chung")
   })
+
+  it("finds machines first by their plain names", () => {
+    const first = (query: string) => shapes(query)[0]?.kind
+    expect(first("chain")).toBe("bicycle-chain")
+    expect(first("bicycle chain")).toBe("bicycle-chain")
+    expect(first("gear")).toBe("gear")
+    expect(first("mech")).toBe("mech-standing")
+    expect(first("robot")).toBe("robot-arm")
+    expect(first("bike")).toBe("bicycle")
+    expect(first("truck")).toBe("delivery-truck")
+    expect(first("bus")).toBe("city-bus")
+    expect(first("plane")).toBe("jet-fighter")
+    expect(shapes("robot").map(({ kind }) => kind)).toEqual(expect.arrayContaining(["small-robot", "mech-standing"]))
+  })
 })
