@@ -2,16 +2,17 @@ import type { Item } from "../../../tree/index.js"
 import { type Child, originBox, rowFrame, quote } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { cardRoom, iconBeside, labelledWords, marked } from "../../../families/labels/index.js"
-import type { Refuse, Zone, ZonePart } from "../../../families/zones/index.js"
+import { type Refuse, serviceCard, type Zone, type ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 
 export type Role = Item<"name" | "type" | "technology" | "does", "icon">
 export type Partition = Item<"name" | "nodes" | "technology" | "does", "icon">
 
-export const computeZone = "Compute zone"
+const computeZone = "Compute zone"
 export const storageZone = "Storage zone"
-const sharedStorage = "Shared storage"
+export const sharedStorage = "Shared storage"
 const accessZone = "Access and management zone"
+const accessName = "Access and management"
 
 const login = /\blog-?in\b|\baccess\b|\bsubmi/i
 const scheduler = /\bschedul|\bworkload manager\b|\bresource manager\b|\bslurm\b|\bpbs\b|\blsf\b/i
@@ -21,7 +22,7 @@ const capacity = /^(?:[1-9]\d*|\d+\s*[–-]\s*[1-9]\d*)$/
 
 const twice = (list: readonly string[]) => list.find((each, at) => list.indexOf(each) !== at)
 
-const partitionOf = ({ name, nodes }: Pick<Partition, "name" | "nodes">) =>
+export const partitionOf = ({ name, nodes }: Pick<Partition, "name" | "nodes">) =>
   `${name.trim()} partition (${nodesOf(nodes)})`
 
 export const partitionsZone = `${computeZone}: Slurm partitions`
@@ -82,7 +83,6 @@ export function clusterParts(
           : {
               name: technology.trim() === "" ? `${name.trim()} nodes` : technology.trim(),
               layer: partitionOf({ name, nodes }),
-              zone: computeZone,
               type: "Compute nodes",
               technology: "",
               does,
@@ -92,7 +92,6 @@ export function clusterParts(
       ...storage.map(({ name, type, technology, does, icon = "" }) => ({
         name: name.trim(),
         layer: poster ? storageZone : sharedStorage,
-        ...(poster ? {} : { zone: storageZone }),
         type,
         technology,
         does,
@@ -104,10 +103,7 @@ export function clusterParts(
           { name: partitionsZone, icon: "" },
           { name: storageZone, icon: "" },
         ]
-      : [
-          { name: computeZone, icon: "" },
-          { name: storageZone, icon: "" },
-        ],
+      : [],
     links: [],
   }
 }
@@ -129,6 +125,22 @@ function roleCard(kit: Kit, part: Role, width: number, rank = 0): Child {
     { box: originBox(width, 0), sizing: { w: "fixed", h: "hug" }, graph: { rank } },
   )
   return marked(icon) ? iconBeside(node) : node
+}
+
+function serviceRow(kit: Kit, part: Role, width: number, rank = 0): Child {
+  return serviceCard(kit, {
+    key: part.name.trim(),
+    words: {
+      name: part.name.trim(),
+      does: part.does.trim(),
+      technology: part.technology.trim(),
+      icon: part.icon?.trim() ?? "",
+    },
+    state: "plain",
+    form: "row",
+    place: { box: originBox(width, 0), sizing: { w: "fixed", h: "hug" }, graph: { rank } },
+    attach: "card",
+  })
 }
 
 const arrow = (kit: Kit, name: string) => kit.part("flow-arrow", { name, direction: "down", emphasis: "default" })
@@ -171,6 +183,47 @@ export function tiers(kit: Kit, roles: readonly Role[], width: number): Child {
             },
           },
           children: [...roles.map((role, at) => roleCard(kit, role, width, at)), ...links],
+        },
+      ],
+    },
+  )
+}
+
+export function accessField(kit: Kit, roles: readonly Role[], width: number): Child {
+  const links = roles.slice(1).flatMap((role, at) => {
+    const before = roles[at]!
+    return login.test(`${before.name} ${before.type}`) && schedules(role)
+      ? [
+          kit.part("arrow", {
+            name: `${before.name.trim()} to ${role.name.trim()}`,
+            from: before.name.trim(),
+            to: role.name.trim(),
+            label: "Sends jobs",
+            direction: "right",
+          }),
+        ]
+      : []
+  })
+  return kit.part(
+    "boundary",
+    { name: accessName, outline: "tab", icon: "" },
+    {
+      children: [
+        {
+          type: "frame",
+          name: "Hosts",
+          props: {
+            sizing: { w: "hug", h: "hug" },
+            layout: {
+              mode: "graph",
+              direction: "right",
+              arrange: "ranks",
+              rankGap: "{space.600}",
+              gap: "{gap.group}",
+              padding: { t: 0, r: 0, b: 0, l: 0 },
+            },
+          },
+          children: [...roles.map((role, at) => serviceRow(kit, role, width, at)), ...links],
         },
       ],
     },

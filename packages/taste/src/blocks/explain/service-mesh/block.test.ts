@@ -49,7 +49,7 @@ it("pairs each workload with its own proxy in its pod and traces the call proxy 
   expect(named("Istiod").x).toBeGreaterThan(sidecar!.x)
 })
 
-it("draws the configuration links dotted and the traffic solid", () => {
+it("draws the configuration links and the traffic solid, since a dash means unavailable", () => {
   type Node = { readonly name?: string; readonly props?: unknown; readonly children?: readonly Node[] }
   const dashes = new Map<string, unknown>()
   const walk = (node: Node) => {
@@ -60,7 +60,10 @@ it("draws the configuration links dotted and the traffic solid", () => {
   const definition = blockDefinitions.get(name)!
   const kit = kitFor(definition, { theme: deck.theme, variables: variablesOf(deck.theme, deck.size) })
   walk(definition.build({}, kit, definition.forms[0]!).frame as Node)
-  expect([dashes.get("Istiod to Checkout sidecar"), dashes.get("Istiod to Payments sidecar")]).toEqual(["dot", "dot"])
+  expect([dashes.get("Istiod to Checkout sidecar"), dashes.get("Istiod to Payments sidecar")]).toEqual([
+    "solid",
+    "solid",
+  ])
   expect(dashes.get("Checkout service to Checkout sidecar")).toBe("solid")
   expect(dashes.get("Checkout sidecar to Payments sidecar")).toBe("solid")
 })

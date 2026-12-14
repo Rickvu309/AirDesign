@@ -1,44 +1,44 @@
 {
   "block": "hybrid-connectivity",
-  "definition": "sha256:4f8fcc94b1c1f3367bab369372f808d7dee0a62da0c3572ba96ea491b3862635",
+  "definition": "sha256:19744c1126022455a6be67b0d383a856bd88ed30c932ef7fdeb6dac73791a0ed",
   "checklist": "sha256:cc6d4049742eb26d2dcbf4c3f9a4839c8a11cb6916fd3d626491f6a18c7000eb",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "images": {
-    "house": "sha256:b39a1b40e355efba18351590635ba9ae4a63fd7fd49c11868ea6d0ef3699f803"
+    "house": "sha256:88478a1732ae6cb7fe33dea6a482fed6e3edd9188d1bc3362f293b5b4d980bfa"
   },
   "answers": {
     "house": {
       "hybrid-connectivity-demarcation": {
         "answer": "yes",
-        "evidence": "Separate outlined boxes are headed On-premises and AWS Cloud, and both links cross the open gap between their edges, with the Direct Connect label naming the Equinix DC2 handoff."
+        "evidence": "Separate grey bands are tabbed 'On-premises' and 'AWS Cloud', with a white gap between them where both links cross."
       },
       "hybrid-connectivity-termination": {
         "answer": "yes",
-        "evidence": "Direct Connect runs from the Cisco ASR Core router to the AWS Transit gateway via Equinix DC2, and IPsec VPN runs from the FortiGate VPN device to the AWS VPN gateway."
+        "evidence": "Direct Connect runs from Core router (Cisco ASR) to Transit gateway, and IPsec VPN runs from VPN device (FortiGate) to VPN gateway; the Equinix DC2 provider edge is named on the link."
       },
       "hybrid-connectivity-capacity": {
         "answer": "yes",
-        "evidence": "Link labels give 'Direct Connect, Equinix DC2, 10 Gbps' and 'IPsec VPN, 1.25 Gbps/tunnel', stating technology, bandwidth and per-tunnel scope."
+        "evidence": "The links read 'Direct Connect, Equinix DC2, 10 Gbps' and 'IPsec VPN, 1.25 Gbps/tunnel'."
       },
       "hybrid-connectivity-path-role": {
         "answer": "yes",
-        "evidence": "The grey link begins 'Normal traffic' and the blue link begins 'Takes over on failure', matching the headline 'VPN takes over if Direct Connect fails'."
+        "evidence": "The Direct Connect line says 'Normal traffic' and the VPN line says 'Takes over on failure', matching the title 'VPN takes over if Direct Connect fails'."
       },
       "hybrid-connectivity-scope": {
         "answer": "yes",
-        "evidence": "Only the two cross-estate links and their four terminating devices appear; there are no route tables, prefixes or BGP detail."
+        "evidence": "Only the four terminating devices and two links are drawn; no route tables or prefixes appear."
       },
       "hybrid-connectivity-key": {
         "answer": "yes",
-        "evidence": "The blue backup tunnel reads 'Takes over on failure IPsec VPN, 1.25 Gbps/tunnel' between the dark VPN device and VPN gateway tiles. The thin grey line reads 'Normal traffic Direct Connect, Equinix DC2, 10 Gbps', both frames are named On-premises and AWS Cloud, and there is no legend."
+        "evidence": "The blue 'Takes over on failure' link joins the dark VPN device and VPN gateway tiles, and the grey Direct Connect line carries 'Normal traffic' on the line between the outlined router and Transit gateway."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Headline 'VPN takes over if Direct Connect fails' is bold near-black on white, and the grey Direct Connect and bold blue VPN link texts also read above 4.5:1."
+        "evidence": "The title 'VPN takes over if Direct Connect fails' is bold navy on white."
       }
     }
   },
@@ -363,6 +363,46 @@
           "hybrid-connectivity-key": {
             "answer": "yes",
             "evidence": "Both links are labelled along their length, the thick blue arrow is the 'Takes over on failure IPsec VPN' link the headline is about, and the two boxes are titled On-premises and AWS Cloud."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Headline 'VPN takes over if Direct Connect fails' is bold near-black on white, and the grey Direct Connect and bold blue VPN link texts also read above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:4f8fcc94b1c1f3367bab369372f808d7dee0a62da0c3572ba96ea491b3862635",
+      "checklist": "sha256:cc6d4049742eb26d2dcbf4c3f9a4839c8a11cb6916fd3d626491f6a18c7000eb",
+      "images": {
+        "house": "sha256:b39a1b40e355efba18351590635ba9ae4a63fd7fd49c11868ea6d0ef3699f803"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "hybrid-connectivity-demarcation": {
+            "answer": "yes",
+            "evidence": "Separate outlined boxes are headed On-premises and AWS Cloud, and both links cross the open gap between their edges, with the Direct Connect label naming the Equinix DC2 handoff."
+          },
+          "hybrid-connectivity-termination": {
+            "answer": "yes",
+            "evidence": "Direct Connect runs from the Cisco ASR Core router to the AWS Transit gateway via Equinix DC2, and IPsec VPN runs from the FortiGate VPN device to the AWS VPN gateway."
+          },
+          "hybrid-connectivity-capacity": {
+            "answer": "yes",
+            "evidence": "Link labels give 'Direct Connect, Equinix DC2, 10 Gbps' and 'IPsec VPN, 1.25 Gbps/tunnel', stating technology, bandwidth and per-tunnel scope."
+          },
+          "hybrid-connectivity-path-role": {
+            "answer": "yes",
+            "evidence": "The grey link begins 'Normal traffic' and the blue link begins 'Takes over on failure', matching the headline 'VPN takes over if Direct Connect fails'."
+          },
+          "hybrid-connectivity-scope": {
+            "answer": "yes",
+            "evidence": "Only the two cross-estate links and their four terminating devices appear; there are no route tables, prefixes or BGP detail."
+          },
+          "hybrid-connectivity-key": {
+            "answer": "yes",
+            "evidence": "The blue backup tunnel reads 'Takes over on failure IPsec VPN, 1.25 Gbps/tunnel' between the dark VPN device and VPN gateway tiles. The thin grey line reads 'Normal traffic Direct Connect, Equinix DC2, 10 Gbps', both frames are named On-premises and AWS Cloud, and there is no legend."
           },
           "header-contrast": {
             "answer": "yes",

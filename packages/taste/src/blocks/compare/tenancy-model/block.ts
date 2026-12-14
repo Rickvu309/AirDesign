@@ -1,7 +1,7 @@
 import { BlockPropertyError, counts, type Item, items, names, text } from "../../../tree/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { chosenRoute, ownedRoute, zoneLayout, type ZonePart } from "../../../families/zones/index.js"
+import { chosenRoute, ownedRoute, zoneLayout, type ZonePart, zoneFills } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 
 const limits = counts({ layers: 3, parts: 9, across: 3, links: 8 })
@@ -140,6 +140,7 @@ export const tenancyModel = defineBlock({
     `Put the tenants in the first layer, then one layer per tier, such as App tier and Storage tier. Give each resource its \`tenants\`, separated by commas: one tenant for a siloed resource, two or more for a pooled one. Each tenant uses one resource per tier. The block marks each tier pooled, siloed or bridged, frames pooled resources with the tenants that share them, and marks siloed ones with their owner. Link the tenants to their first tier and each tier to the next, with the protocol in \`over\`. Give the tenant whose parts prove the title in \`path\`, in calling order, such as the tenant, its app and its own store. Without it the block lights the tenant that owns a store alone; set \`path: []\` to light none. Up to ${String(limits.parts)} parts; split it beyond that.`,
   ].join("\n\n"),
   layout: "graph",
+  fill: (props, kit) => zoneFills(kit, props),
   minimum: { w: "{sizing.tenancyModel.minimum.w}", h: "{sizing.tenancyModel.minimum.h}" },
   props: {
     title: text("Only the premium tenant gets its own database", titleMeaning),
@@ -180,7 +181,7 @@ export const tenancyModel = defineBlock({
       refuse("path", `${switched} does not serve ${tenant ?? "the first part"}: keep the path on one tenant's parts`)
     const { child } = zoneLayout(
       {
-        anatomy: true,
+        fields: true,
         parts,
         zones: pools.map((name) => ({ name, icon: "" })),
         links,

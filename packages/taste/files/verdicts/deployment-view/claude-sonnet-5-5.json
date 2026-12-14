@@ -1,68 +1,68 @@
 {
   "block": "deployment-view",
-  "definition": "sha256:ac058ec57807ce718f8a170013228deeca3588eb9dca8d64b8fccd4483f0470e",
+  "definition": "sha256:99d33f07b4a51f696cdc95d8ede69943696be599f17343f1a54e636b60066359",
   "checklist": "sha256:2cfeecb1f42f9603ebbe74cbbb0e5066c3924470c615fd8883a0a7e0277d9032",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "images": {
-    "house": "sha256:bb92af66c395b1e5c0adb36d109814138816e9f6cd97fa405d84d0ed54805710"
+    "house": "sha256:cf8a884eac451ffdcb894677084b4c3eb39012a18b41a98ae8f88b2b12ba05c2"
   },
   "answers": {
     "house": {
       "deployment-view-environment": {
         "answer": "yes",
-        "evidence": "The subtitle reads 'Internet banking system: deployment in the Production environment', naming the view, the system and one environment, Production."
+        "evidence": "Caption 'Internet banking system: deployment in the Production environment' names the view, scope and one environment."
       },
       "deployment-view-host-tree": {
         "answer": "yes",
-        "evidence": "Nested boxes run AWS region eu-west-1, then Virtual private cloud (VPC), then Linux servers ×2, AWS Fargate ×3 and Amazon Aurora ×2, each enclosing the application it runs."
+        "evidence": "Nested frames AWS region eu-west-1 > Virtual private cloud > node tabs Linux servers ×2, AWS Fargate ×3, Amazon Aurora ×2, each enclosing its application."
       },
       "deployment-view-container-instance": {
         "answer": "yes",
-        "evidence": "Bold names such as 'Web application (Java)' sit inside the host boxes with the note '1 container instance per host', separating the container, its instance and the host node."
+        "evidence": "Tiles name the container (Web application, Java) and state '1 container instance per host' inside a tabbed node, separating reference, instance and host."
       },
       "deployment-view-instance-count": {
         "answer": "yes",
-        "evidence": "Host counts are ×2, ×3 and ×2 in the node headings, while each card separately says '1 container instance per host'."
+        "evidence": "Host counts sit on node tabs (×2, ×3, ×2) while each tile separately says '1 container instance per host'."
       },
       "deployment-view-runtime-level": {
         "answer": "yes",
-        "evidence": "Typed infrastructure nodes with icons, the AWS region and the VPC, locate the Linux servers, Fargate tasks and Aurora instances."
+        "evidence": "Linux servers, AWS Fargate and Amazon Aurora are typed infrastructure nodes, with VPC and region frames locating them."
       },
       "deployment-view-key": {
         "answer": "n/a",
-        "evidence": "No unlabelled mark: the two blue arrows carry HTTPS and SQL labels, and every solid box is titled (AWS region eu-west-1, Virtual private cloud, Linux servers ×2, AWS Fargate ×3, Amazon Aurora ×2), so no key is needed."
+        "evidence": "Every mark is labelled in place (HTTPS, SQL, node tabs, ×N counts), so no unlabelled line style or border exists; the blue SQL line is the only heavy route."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "The subtitle 'Internet banking system: deployment in the Production environment' gives both the diagram type, deployment, and the system scope."
+        "evidence": "Title plus caption identify a deployment view of the Internet banking system in Production."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black headline and subtitle on white; the slate-grey node headings such as 'Linux servers ×2' are still above 4.5:1."
+        "evidence": "Near-black bold title and caption on white, and slate node tabs on pale grey, pass AA."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "HTTPS sits on the arrow from the web app to the API and SQL on the arrow into PostgreSQL, so each label names the link it interrupts."
+        "evidence": "Tabs sit on top of their node frames and 'HTTPS' and 'SQL' sit in the lines they describe."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title's 'Linux servers', 'AWS Fargate tasks' and 'Amazon Aurora instances' reuse the node headings exactly."
+        "evidence": "Title says 'AWS Fargate tasks' and 'Amazon Aurora instances' matching tab names Fargate ×3 and Aurora ×2."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars appear; the slide shows three nested host boxes joined by two arrows."
+        "evidence": "No horizontal bars: three grey node panels in a row inside a VPC frame, linked by two arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "VPC is spelled out as 'Virtual private cloud (VPC)' at first use; HTTPS, SQL and Java are standard terms."
+        "evidence": "VPC is spelled out as 'Virtual private cloud (VPC)' in the frame label before use."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Bold blue HTTPS and SQL labels on white and dark card text on white clear the 4.5:1 minimum."
+        "evidence": "Dark text on pale grey tiles and blue 'SQL' on white are well over 4.5:1."
       }
     }
   },
@@ -463,6 +463,70 @@
           "deployment-view-key": {
             "answer": "n/a",
             "evidence": "Every mark is labelled in place: the blue arrows carry 'HTTPS' and 'SQL' text and the grey frames carry node names, so no unlabelled mark needs a key."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The subtitle 'Internet banking system: deployment in the Production environment' gives both the diagram type, deployment, and the system scope."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black headline and subtitle on white; the slate-grey node headings such as 'Linux servers ×2' are still above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "HTTPS sits on the arrow from the web app to the API and SQL on the arrow into PostgreSQL, so each label names the link it interrupts."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's 'Linux servers', 'AWS Fargate tasks' and 'Amazon Aurora instances' reuse the node headings exactly."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars appear; the slide shows three nested host boxes joined by two arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "VPC is spelled out as 'Virtual private cloud (VPC)' at first use; HTTPS, SQL and Java are standard terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold blue HTTPS and SQL labels on white and dark card text on white clear the 4.5:1 minimum."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:ac058ec57807ce718f8a170013228deeca3588eb9dca8d64b8fccd4483f0470e",
+      "checklist": "sha256:2cfeecb1f42f9603ebbe74cbbb0e5066c3924470c615fd8883a0a7e0277d9032",
+      "images": {
+        "house": "sha256:bb92af66c395b1e5c0adb36d109814138816e9f6cd97fa405d84d0ed54805710"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "deployment-view-environment": {
+            "answer": "yes",
+            "evidence": "The subtitle reads 'Internet banking system: deployment in the Production environment', naming the view, the system and one environment, Production."
+          },
+          "deployment-view-host-tree": {
+            "answer": "yes",
+            "evidence": "Nested boxes run AWS region eu-west-1, then Virtual private cloud (VPC), then Linux servers ×2, AWS Fargate ×3 and Amazon Aurora ×2, each enclosing the application it runs."
+          },
+          "deployment-view-container-instance": {
+            "answer": "yes",
+            "evidence": "Bold names such as 'Web application (Java)' sit inside the host boxes with the note '1 container instance per host', separating the container, its instance and the host node."
+          },
+          "deployment-view-instance-count": {
+            "answer": "yes",
+            "evidence": "Host counts are ×2, ×3 and ×2 in the node headings, while each card separately says '1 container instance per host'."
+          },
+          "deployment-view-runtime-level": {
+            "answer": "yes",
+            "evidence": "Typed infrastructure nodes with icons, the AWS region and the VPC, locate the Linux servers, Fargate tasks and Aurora instances."
+          },
+          "deployment-view-key": {
+            "answer": "n/a",
+            "evidence": "No unlabelled mark: the two blue arrows carry HTTPS and SQL labels, and every solid box is titled (AWS region eu-west-1, Virtual private cloud, Linux servers ×2, AWS Fargate ×3, Amazon Aurora ×2), so no key is needed."
           },
           "header-scope": {
             "answer": "yes",

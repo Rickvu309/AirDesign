@@ -1,88 +1,64 @@
 {
   "block": "control-data-plane",
-  "definition": "sha256:2ebd4b8b4ef24c9f273ec0d5d69c218798b68556fc7fc77d898527f3051609a5",
-  "checklist": "sha256:67810093d96c38fb45505c4a2bb9d5bae04b4dc53fda1ebce4859500cee1748a",
+  "definition": "sha256:50004b96f407fda0594e421c937fc09392e1b7aec5b12d93dad5fe7d5e25812b",
+  "checklist": "sha256:78bbd370e10c3a09726f05de4885ccc71672031ec8a84f9574d50b580ff58feb",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "images": {
-    "house": "sha256:f928ed1568e3c47ab0b3d6377ca422f0a1602dc4353f1b00bf58e6022738c0de"
+    "house": "sha256:815e2a92b72e46c927e141728228e9616b136eb84893fa3ba21aa61c53b51b65"
   },
   "answers": {
     "house": {
       "control-data-plane-two-planes": {
         "answer": "yes",
-        "evidence": "A Control plane frame sits above a Data plane frame; the upper holds DESIRED STATE INTERFACE (Envoy Gateway) and the lower SERVING INTERFACE (Envoy proxy)."
+        "evidence": "A grey 'Control plane' band sits above a 'Data plane' band; Envoy Gateway is captioned 'Desired state interface' and Envoy proxy 'Serving interface'."
       },
       "control-data-plane-reconciliation": {
         "answer": "yes",
-        "evidence": "A dashed line labelled New routes HTTP/2 runs from the Envoy Gateway desired-state interface down to the Envoy proxy that applies it."
+        "evidence": "A downward arrow labelled 'New routes HTTP/2' runs from Envoy Gateway to Envoy proxy, the component that applies it."
       },
       "control-data-plane-telemetry": {
         "answer": "yes",
-        "evidence": "A dotted line labelled Error rates HTTP runs up from the Shop service backend to the Prometheus METRICS STORE."
+        "evidence": "An upward arrow labelled 'Error rates HTTP' rises from the Shop service column to Prometheus, the Metrics store."
       },
       "control-data-plane-serving-dependency": {
         "answer": "yes",
-        "evidence": "WEB BROWSERS Shoppers send HTTPS into the Envoy proxy, which passes HTTP to the BACKEND Shop service."
+        "evidence": "Blue route runs Shoppers by HTTPS into Envoy proxy, then by HTTP on to Shop service (Backend)."
       },
       "control-data-plane-separate-channels": {
         "answer": "yes",
-        "evidence": "Thick blue request arrows stay along the bottom row while the dashed configuration arrow and dotted telemetry arrow run vertically between planes."
+        "evidence": "Configuration is a thin grey vertical arrow between planes, while workload traffic is the heavier blue horizontal path in the lower band."
       },
       "control-data-plane-channel-key": {
         "answer": "yes",
-        "evidence": "A key row explains Thick: requests, Dashed: configuration and Dotted: telemetry, sent up, plus the label convention, covering every line style."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every node has a bold name: Platform team, Envoy Gateway, Prometheus, Shoppers, Envoy proxy and Shop service."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Black uppercase and bold text on pale grey cards is well above 4.5:1."
+        "evidence": "Grey vs blue lines are explained by their in-place labels (HTTPS, New routes, Error rates, HTTP); no separate key is present."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "New routes HTTP/2 sits beside the vertical dashed line and Error rates HTTP beside the dotted upward line, each at its own link."
+        "evidence": "Each icon has an adjacent bold name and role, e.g. 'Prometheus, Metrics store', so every label sits by what it names."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The key says configuration and telemetry, sent up, matching the line labels New routes and Error rates."
+        "evidence": "Title says 'New routes' and the arrow says 'New routes'; 'request path' matches the Shoppers path."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars; two plane frames with cards and connectors."
+        "evidence": "No horizontal bars: the slide shows icon tiles in two plane bands with column headings People, Interfaces, Back end."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The key line explains HTTP, HTTPS, HTTP/2 as web protocols, so no unexplained short forms remain."
+        "evidence": "Only HTTP, HTTPS and HTTP/2 appear, all standard protocol names, with no invented shortenings."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black label text on white and grey backgrounds."
+        "evidence": "Dark navy names on light grey bands and slate line labels such as 'Error rates' on white exceed 4.5:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black headline and slate plane and column headers (People, Interfaces, Back end) on white."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacked chart; the key row only samples three line styles beneath the plane frames."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The key sits as a free row of line samples and text under the Data plane frame with no enclosing box."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Each entry shows a sample of the line itself (thick blue arrow, dashed dark line, dotted line) so matching uses stroke pattern, plus a text name."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Black key text on white, above 4.5:1."
+        "evidence": "Title in near-black on white, and band tabs 'Control plane' and 'Data plane' in dark slate on pale grey, meet AA."
       }
     }
   },
@@ -167,6 +143,90 @@
           "legend-contrast": {
             "answer": "yes",
             "evidence": "The key entries 'Thick: requests', 'Dashed: configuration' and 'Dotted: telemetry, sent up' are dark text on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:2ebd4b8b4ef24c9f273ec0d5d69c218798b68556fc7fc77d898527f3051609a5",
+      "checklist": "sha256:67810093d96c38fb45505c4a2bb9d5bae04b4dc53fda1ebce4859500cee1748a",
+      "images": {
+        "house": "sha256:f928ed1568e3c47ab0b3d6377ca422f0a1602dc4353f1b00bf58e6022738c0de"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "control-data-plane-two-planes": {
+            "answer": "yes",
+            "evidence": "A Control plane frame sits above a Data plane frame; the upper holds DESIRED STATE INTERFACE (Envoy Gateway) and the lower SERVING INTERFACE (Envoy proxy)."
+          },
+          "control-data-plane-reconciliation": {
+            "answer": "yes",
+            "evidence": "A dashed line labelled New routes HTTP/2 runs from the Envoy Gateway desired-state interface down to the Envoy proxy that applies it."
+          },
+          "control-data-plane-telemetry": {
+            "answer": "yes",
+            "evidence": "A dotted line labelled Error rates HTTP runs up from the Shop service backend to the Prometheus METRICS STORE."
+          },
+          "control-data-plane-serving-dependency": {
+            "answer": "yes",
+            "evidence": "WEB BROWSERS Shoppers send HTTPS into the Envoy proxy, which passes HTTP to the BACKEND Shop service."
+          },
+          "control-data-plane-separate-channels": {
+            "answer": "yes",
+            "evidence": "Thick blue request arrows stay along the bottom row while the dashed configuration arrow and dotted telemetry arrow run vertically between planes."
+          },
+          "control-data-plane-channel-key": {
+            "answer": "yes",
+            "evidence": "A key row explains Thick: requests, Dashed: configuration and Dotted: telemetry, sent up, plus the label convention, covering every line style."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every node has a bold name: Platform team, Envoy Gateway, Prometheus, Shoppers, Envoy proxy and Shop service."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Black uppercase and bold text on pale grey cards is well above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "New routes HTTP/2 sits beside the vertical dashed line and Error rates HTTP beside the dotted upward line, each at its own link."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The key says configuration and telemetry, sent up, matching the line labels New routes and Error rates."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars; two plane frames with cards and connectors."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The key line explains HTTP, HTTPS, HTTP/2 as web protocols, so no unexplained short forms remain."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black label text on white and grey backgrounds."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black headline and slate plane and column headers (People, Interfaces, Back end) on white."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked chart; the key row only samples three line styles beneath the plane frames."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key sits as a free row of line samples and text under the Data plane frame with no enclosing box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Each entry shows a sample of the line itself (thick blue arrow, dashed dark line, dotted line) so matching uses stroke pattern, plus a text name."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Black key text on white, above 4.5:1."
           }
         }
       }

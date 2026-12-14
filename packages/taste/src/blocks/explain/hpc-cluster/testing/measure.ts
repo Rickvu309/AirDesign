@@ -4,14 +4,8 @@ import { commonest } from "../../../../testing/measures/marks.js"
 type Box = Layer["box"]
 
 const cardsOf = (layers: readonly Layer[]): readonly Box[] => {
-  const byId = new Map(layers.map((layer) => [layer.id, layer]))
-  return layers.flatMap((layer) => {
-    const card =
-      isText(layer) && (layer.name.endsWith(" words") || layer.name.endsWith(" label"))
-        ? byId.get(layer.parent ?? "")
-        : undefined
-    return card === undefined ? [] : [card.box]
-  })
+  const named = new Set(layers.filter((layer) => isText(layer) && layer.name.endsWith(" name")).map(({ name }) => name))
+  return layers.flatMap((layer) => (named.has(`${layer.name} name`) && !isText(layer) ? [layer.box] : []))
 }
 
 export function rowGaps(layers: readonly Layer[]): readonly number[] {

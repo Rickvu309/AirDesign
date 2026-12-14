@@ -1,4 +1,5 @@
 export { posterFills } from "./poster-fill.js"
+export { zoneFills } from "./zone-field.js"
 export {
   type BadgeColors,
   type CardLook,
@@ -44,4 +45,3 @@ export { checkPath } from "./zone-path.js"
 export { type PosterMark, zonePosterPage } from "./zone-poster-page.js"
 export { routeLook } from "./zone-route-look.js"
 export { chosenRoute, longestRoute, ownedRoute } from "./zone-route.js"
-export { solidZone } from "./zone-dashes.js"

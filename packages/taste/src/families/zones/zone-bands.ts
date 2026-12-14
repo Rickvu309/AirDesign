@@ -1,6 +1,8 @@
 import { solidZone } from "./zone-dashes.js"
-import { type Child, drawBlock, type Place, quote } from "../../tree/index.js"
+import { type Child, drawBlock, noPadding, type Place, quote, type TemplateNode } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
+import { textLayer } from "../../parts/index.js"
+import { statusMark } from "./service-card.js"
 import type { Refuse, Zone, ZonePart } from "./zone-layout.js"
 import type { Cable, Gutter } from "./zone-links.js"
 
@@ -115,10 +117,11 @@ type StackInput = {
   readonly headRoom: number
   readonly card: number
   readonly height: number
+  readonly fields?: boolean
 }
 
 export function stackRows(
-  { parts, bands, columnZones, ancestors, ordered, next, vertical, card, height, headRoom }: StackInput,
+  { parts, bands, columnZones, ancestors, ordered, next, vertical, card, height, headRoom, fields = false }: StackInput,
   kit: Kit,
 ): StackRows {
   const inset = kit.number("{part.boundary.zone.inset}")
@@ -173,7 +176,10 @@ export function stackRows(
     const y = ends.get(band.low) ?? 0
     const columns = ordered.slice(band.low, band.high + 1).map((column) => inBand(column, band.name))
     const heading = Math.max(icon, kit.labelSize(band.name, "label").h)
-    const end = stack(columns, y + inset + heading + headingGap) + inset
+    const field = kit.number("{space.300}")
+    const end = fields
+      ? stack(columns, y + kit.number("{sizing.zoneService.tab}") + field) + kit.number("{space.200}")
+      : stack(columns, y + inset + heading + headingGap) + inset
     placed.push({ ...band, y, h: end - y })
     const last = columns.flatMap((column) => column.at(-1) ?? [])
     const moreBands = bands.slice(index + 1).some(({ low }) => low === band.low)
@@ -260,12 +266,23 @@ export function bandFrames(
   top: number,
   keyFor: (name: string) => string,
   kit: Kit,
+  cardsOf?: BandCards,
 ): readonly Child[] {
   const rects = bandRects(bands, columns, zoneSides, ancestors, kit)
   const inset = kit.number("{part.boundary.zone.inset}")
   return bands.flatMap(({ name, icon, y, h }, index) => {
     const key = keyFor(name)
     const { x, w } = rects[index]!
+    if (cardsOf !== undefined)
+      return [
+        bandField(
+          kit,
+          key,
+          icon,
+          { x, y: y + top, w, h },
+          cardsOf(name, { x, y: y + kit.number("{sizing.zoneService.tab}") }),
+        ),
+      ]
     const frame = solidZone(kit.part("boundary", { name: key, outline: "zone", icon }, at(x, y + top, w, h)))
     const { strokes, stroke, ...drawn } = frame.props ?? {}
     const heading =
@@ -297,6 +314,56 @@ export function bandFrames(
       ),
       drawBlock({ type: frame.type, name: key, props, children: frame.children ?? [] }),
     ]
+  })
+}
+
+type BandCards = (band: string, field: { readonly x: number; readonly y: number }) => readonly Child[]
+
+function bandField(kit: Kit, name: string, icon: string, { x, y, w, h }: BandRect, held: readonly Child[]): Child {
+  const tab = kit.number("{sizing.zoneService.tab}")
+  const pad = kit.number("{space.300}")
+  const status = kit.number("{sizing.zoneService.status}")
+  const mark: readonly TemplateNode[] = icon === "" ? [] : [statusMark(`${name} icon`, icon, status)]
+  const paper = [{ kind: "solid", color: { var: "background2" } }] as const
+  return drawBlock({
+    type: "frame",
+    name,
+    props: at(x, y, w, h),
+    children: [
+      {
+        type: "frame",
+        name: `${name} tab`,
+        props: {
+          ...at(0, 0, 0, tab),
+          sizing: { w: "hug", h: "fixed" },
+          radius: ["{radius.card}", "{radius.card}", 0, 0],
+          fills: paper,
+          layout: {
+            mode: "row",
+            gap: kit.number("{sizing.zoneService.statusGap}"),
+            padding: { ...noPadding, l: icon === "" ? pad : kit.number("{sizing.zoneService.statusInset}"), r: pad },
+            align: "center-left",
+          },
+        },
+        children: [
+          ...mark,
+          textLayer(
+            { name: `${name} name`, text: name, emphasis: "muted" },
+            { style: "label", alignV: "center", hug: true },
+          ),
+        ],
+      },
+      {
+        type: "frame",
+        name: `${name} field`,
+        props: {
+          ...at(0, tab, w, h - tab),
+          radius: [0, "{radius.card}", "{radius.card}", "{radius.card}"],
+          fills: paper,
+        },
+        children: held as readonly TemplateNode[],
+      },
+    ],
   })
 }
 

@@ -1,6 +1,6 @@
 import { fixedFacts, quote } from "../../tree/index.js"
 import { type Item, keysOf } from "../../tree/index.js"
-import { type Child, type LayoutFrame, type Place } from "../../tree/index.js"
+import { type Child, drawBlock, type LayoutFrame, type Place, type TemplateNode } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
 import {
   bandFrames,
@@ -9,22 +9,21 @@ import {
   bandsOf,
   columnOrder,
   stackRows,
-  type StackRows,
   verticalLinks,
   widerRoom,
 } from "./zone-bands.js"
-import { type Row, roomFor, type Sides, zoneBottoms } from "./zone-column-room.js"
+import { roomFor, zoneBottoms } from "./zone-column-room.js"
 import { membersOf } from "./zone-members.js"
 import type { CardText } from "../labels/index.js"
 import { cardHeightOf, cardsFor } from "./zone-node-cards.js"
 import { serviceLook } from "./service-card.js"
-import { tabbedField } from "./zone-field.js"
+import { zonedSystem } from "./zone-system.js"
 import { litLines } from "./zone-route-look.js"
 import { layerClash } from "./layer-clash.js"
-import { type Dash, dashedLines, solidZone } from "./zone-dashes.js"
+import { type Dash, dashedLines } from "./zone-dashes.js"
 import { posterLayout, type PosterOptions } from "./zone-poster.js"
 import { checkPath } from "./zone-path.js"
-import { type Channel, connect, type Gutter, linkRoom, zoneArrows, type ZoneLink } from "./zone-links.js"
+import { type Channel, connect, linkRoom, zoneArrows, type ZoneLink } from "./zone-links.js"
 import { checkLinks } from "./zone-check-links.js"
 import { routeIn } from "./zone-route.js"
 export { checkLinks } from "./zone-check-links.js"
@@ -40,8 +39,6 @@ export type Zone = Item<"name" | "icon", "within" | "does" | "kind">
 export type Refuse = (field: string, note: string) => never
 export type LayerLimits = { readonly most: number; readonly across: number }
 export type KeyFor = (name: string) => string
-
-const flat = { t: 0, r: 0, b: 0, l: 0 }
 
 const twice = (list: readonly string[]) => list.find((each, at) => list.indexOf(each) !== at)
 
@@ -130,131 +127,26 @@ const hugging = { w: "hug", h: "hug" } as const
 const box = (w: number, h = 0) => ({ x: 0, y: 0, w, h, rotation: 0, flipH: false, flipV: false })
 const fixedWidth = (width: number): Place => ({ box: box(width), sizing: { w: "fixed", h: "hug" } })
 
-function zonedSystem(
-  row: Row,
-  cardsIn: (layer: string, offset?: number) => readonly Child[],
-  keyFor: KeyFor,
-  top: number,
-  side: Sides,
-  kit: Kit,
-  grouping: "titled" | "band" | "compact",
-  stacks?: StackRows,
-  lone: ReadonlySet<string> = new Set(),
-) {
-  const inset = kit.number("{part.boundary.zone.inset}")
-  const heading = kit.number("{part.boundary.zone.icon}") + kit.number("{part.boundary.zone.gap}")
-  const depthOf = ({ members }: Row): number =>
-    Math.max(0, ...members.map(({ member, inner }) => (member.kind === "zone" ? 1 + depthOf(inner) : 0)))
-  const deepest = depthOf(row)
-  const cardTop = Math.max(heading, deepest * (inset + heading))
-  const gutters = new Map<number, Gutter>()
-  const columns = new Map<number, Gutter>()
-  const zoneSides = new Map<string, Gutter>()
-  const lay = (name: string, row: Row, depth: number, x: number, padding: typeof flat): LayoutFrame => {
-    let left = x + padding.l
-    const children = row.members.map(({ member, width, inner, bandInset }, index) => {
-      const key = keyFor(member.name)
-      const cell = { row: 0, col: index * 2 }
-      const at = left
-      const gap = row.gaps[index]
-      left += width
-      if (gap !== undefined) {
-        gutters.set(member.high, { left, right: left + gap })
-        left += gap
-      }
-      if (member.kind === "zone") {
-        const tucked = Math.floor((width - inner.width - 2 * inset) / 2)
-        zoneSides.set(member.name, { left: at, right: at + width })
-        return solidZone(
-          kit.part(
-            "boundary",
-            { name: key, outline: "zone", icon: member.icon },
-            {
-              ...fixedWidth(width),
-              cell,
-              children: [
-                lay(`${key} holds`, inner, depth + 1, at + inset, { ...flat, l: tucked, r: tucked, b: bandInset }),
-              ],
-            },
-          ),
-        )
-      }
-      const cardLeft = at + (width - inner.width) / 2
-      columns.set(member.low, { left: cardLeft, right: cardLeft + inner.width })
-      const lower = cardTop - depth * (inset + heading) - (depth === 0 ? heading : 0)
-      const position =
-        stacks === undefined
-          ? ({
-              ...fixedWidth(inner.width),
-              layout: {
-                mode: "column",
-                gap:
-                  grouping === "band"
-                    ? 2 * kit.number("{sizing.zoneService.rowGap}")
-                    : kit.space(grouping === "compact" ? "{gap.related}" : "{gap.group}"),
-                padding: { ...flat, t: depth === 0 ? 0 : lower },
-                align: "top-left",
-              },
-            } satisfies Place)
-          : ({
-              box: { ...box(inner.width, stacks.height + (depth === 0 ? 0 : lower)) },
-              sizing: { w: "fixed", h: "fixed" },
-            } satisfies Place)
-      const column: LayoutFrame = {
-        type: "frame",
-        name: `${key} cards`,
-        props: {
-          ...position,
-          ...(depth === 0 ? {} : { cell }),
-        },
-        children: cardsIn(member.name, depth === 0 ? 0 : lower),
-      }
-      if (depth > 0) return column
-      return {
-        type: "frame",
-        name: `${key} column`,
-        props: {
-          ...fixedWidth(width),
-          cell,
-          layout: { mode: "column", gap: 0, padding: { ...flat, t: lower }, align: "top-left" },
-        },
-        children: [
-          grouping === "band"
-            ? tabbedField(kit, { name: key, width, content: column, bare: lone.has(member.name) })
-            : kit.part(
-                "boundary",
-                { name: key, outline: grouping === "titled" ? "titled" : "band" },
-                { ...fixedWidth(width), children: [column] },
-              ),
-        ],
-      } satisfies LayoutFrame
-    })
-    return {
-      type: "frame",
-      name,
-      props: {
-        sizing: hugging,
-        layout: {
-          mode: "grid",
-          columns: row.members.flatMap(({ width }, index) => {
-            const gap = row.gaps[index]
-            return gap === undefined ? [{ px: width }] : [{ px: width }, { px: gap }]
-          }),
-          rows: ["hug"],
-          gap: 0,
-          padding,
-        },
-      },
-      children,
-    }
-  }
-  return {
-    child: lay(stacks?.bands.length ? "System columns" : "System", row, 0, 0, { ...flat, ...side, t: top }),
-    gutters,
-    columns,
-    zoneSides,
-    cardTop: top + cardTop,
-  }
+function backdrop(frames: readonly Child[]): Child {
+  const boxes = frames.flatMap((frame) => {
+    const placed = frame.props?.box
+    return typeof placed === "object" && typeof placed.w === "number" && typeof placed.h === "number" ? [placed] : []
+  })
+  const x = Math.min(...boxes.map((each) => Number(each.x)))
+  const y = Math.min(...boxes.map((each) => Number(each.y)))
+  const w = Math.max(...boxes.map((each) => Number(each.x) + Number(each.w))) - x
+  const h = Math.max(...boxes.map((each) => Number(each.y) + Number(each.h))) - y
+  return drawBlock({
+    type: "frame",
+    name: "Zone backdrop",
+    props: {
+      box: { ...box(w, h), x, y },
+      sizing: { w: "fixed", h: "fixed" },
+      absolute: true,
+      strokes: [{ kind: "solid", color: { var: "background" }, opacity: 0 }],
+      stroke: { weight: 0, align: "inside", dash: "solid" },
+    },
+  } as TemplateNode)
 }
 
 export function zoneLayout(
@@ -271,7 +163,7 @@ export function zoneLayout(
     emphasisePath: emphasis = false,
     plainLabels = false,
     dashed = () => false,
-    cards = "labelled",
+    cards: cardsGiven = "labelled",
     spread = false,
     shaded = [],
     frame,
@@ -279,8 +171,12 @@ export function zoneLayout(
     needsOver = true,
     headRoom = 0,
     spreadPorts = false,
-    tiled = false,
-    anatomy = false,
+    tiled: tiledGiven = false,
+    anatomy: anatomyGiven = false,
+    fields: fieldsGiven = false,
+    tile,
+    marked = [],
+    hops = [],
     offline = [],
     route,
     refuse,
@@ -290,6 +186,10 @@ export function zoneLayout(
     readonly spreadPorts?: boolean
     readonly tiled?: boolean
     readonly anatomy?: boolean
+    readonly fields?: boolean
+    readonly tile?: "row" | "compact"
+    readonly marked?: readonly string[]
+    readonly hops?: readonly { readonly from: string; readonly to: string }[]
     readonly offline?: readonly string[]
     readonly route?: { readonly given: readonly string[]; readonly sample: readonly string[] }
     readonly poster?: PosterOptions
@@ -313,7 +213,14 @@ export function zoneLayout(
   },
   kit: Kit,
 ): { readonly child: LayoutFrame; readonly lanes: ReadonlyMap<string, readonly Channel[]> } {
+  const fields = fieldsGiven && form === "slide" && kit.number("{sizing.zoneService.fields}") > 0
   const layers = layersOf(parts, limits, refuse)
+  const crowded = layers.some((layer) => parts.filter((part) => part.layer.trim() === layer).length > 1)
+  const rowed = fields && (crowded || tile === "row") && kit.number("{sizing.zoneService.stack}") === 0
+  const tiled = tiledGiven || (fields && !rowed)
+  const anatomy = anatomyGiven || (fieldsGiven && form === "slide")
+  const cards: CardText = fields && !rowed ? "symbol" : cardsGiven
+  const beside = rowed ? "row" : "beside"
   const rankOf = ranksOf(parts, layers)
   const path = routeIn(given, route, parts, links, offline, rankOf)
   const emphasisePath = emphasis || route !== undefined
@@ -384,13 +291,21 @@ export function zoneLayout(
   const fixed = routing === "lanes"
   const step = kit.number("{space.100}")
   const compact =
-    cards === "symbol" && layers.some((layer) => parts.filter((part) => part.layer.trim() === layer).length > 2)
+    cards === "symbol" &&
+    ((fields && (crowded || tile !== undefined)) ||
+      layers.some((layer) => parts.filter((part) => part.layer.trim() === layer).length > 2))
   const detail = compact ? "compact-symbol" : cards
   const visual = cards === "symbol" || cards === "service"
-  const cables = connect(links, rankOf, cards)
+  const cables = connect(links, rankOf, fields ? "symbol" : cards)
   const across = cables.filter(({ start, end }) => start !== end)
   const vertical = cables.filter(({ start, end }) => start === end)
-  const { labels, top } = linkRoom(across, step, kit, headRoom)
+  const { labels, top } = linkRoom(
+    across,
+    step,
+    kit,
+    fields && crowded ? headRoom + kit.number("{sizing.zoneService.turnRoom}") : headRoom,
+    fields,
+  )
   let roomy: ReadonlyMap<number, number> =
     bands.length === 0
       ? labels
@@ -406,15 +321,18 @@ export function zoneLayout(
   const inset = kit.number("{part.boundary.zone.inset}")
   const marginAt = (rank: number) => (bands.some(({ low, high }) => low <= rank && rank <= high) ? inset : 0)
   const side = { l: marginAt(0), r: marginAt(layers.length - 1) }
+  const banded = new Set(bands.map(({ name }) => name))
   const pass = (room: ReadonlyMap<number, number>) => {
-    const { card, row } = roomFor(membersOf(zoned, columnZones, layers), room, growth, keyFor, kit, {
+    const widened = fields ? growth * kit.number("{sizing.zoneService.widen}") : growth
+    const { card, row } = roomFor(membersOf(zoned, columnZones, layers), room, widened, keyFor, kit, {
       bands: bands.length > 0,
       side,
       bandParents,
       inset,
       icon: kit.number("{part.boundary.zone.icon}") + kit.number("{part.boundary.zone.iconGap}"),
+      ...(fields ? { tab: 2 * kit.number("{space.300}") } : {}),
     })
-    const height = cardHeightOf(parts, card, kit, !stacked, detail, tiled, anatomy)
+    const height = cardHeightOf(parts, card, kit, !stacked, detail, tiled, anatomy, beside)
     const stacks = stacked
       ? stackRows(
           {
@@ -428,12 +346,13 @@ export function zoneLayout(
             card,
             height,
             headRoom,
+            fields,
           },
           kit,
         )
       : undefined
     const cardsIn = cardsFor(
-      parts,
+      fields && stacks !== undefined ? parts.filter(({ zone = "" }) => !banded.has(zone.trim())) : parts,
       path,
       keyFor,
       stacks === undefined
@@ -450,6 +369,8 @@ export function zoneLayout(
       tiled,
       anatomy,
       offline,
+      beside,
+      marked,
     )
     const { child, gutters, columns, zoneSides, cardTop } = zonedSystem(
       row,
@@ -458,11 +379,20 @@ export function zoneLayout(
       fixed ? top : 0,
       side,
       kit,
-      compact ? "compact" : cards === "symbol" && zones.length === 0 ? "band" : "titled",
+      fields
+        ? zones.length === 0
+          ? "band"
+          : "titled"
+        : compact
+          ? "compact"
+          : cards === "symbol" && zones.length === 0
+            ? "band"
+            : "titled",
       stacks,
       tiled
         ? new Set(layers.filter((layer) => parts.filter((part) => part.layer.trim() === layer).length === 1))
         : new Set(),
+      fields,
     )
     const clear = bands.length === 0 ? gutters : bandGutters(gutters, inset)
     const { lines, lanes, short } = zoneArrows(
@@ -478,6 +408,7 @@ export function zoneLayout(
         emphasised: emphasisePath ? path : [],
         spread: spreadPorts,
         visual,
+        nearSource: fields,
         ...(tiled
           ? {
               tile: {
@@ -485,7 +416,16 @@ export function zoneLayout(
                 pitch: height + (compact ? kit.number("{gap.related}") : 2 * kit.number("{sizing.zoneService.rowGap}")),
               },
             }
-          : {}),
+          : fields && stacks === undefined
+            ? {
+                tile: {
+                  side: height,
+                  pitch:
+                    height +
+                    (zones.length === 0 ? 2 * kit.number("{sizing.zoneService.rowGap}") : kit.number("{gap.group}")),
+                },
+              }
+            : {}),
         stacked:
           stacks === undefined
             ? undefined
@@ -513,10 +453,40 @@ export function zoneLayout(
     }),
   )
   const lightUp = (drawn: readonly Child[]) =>
-    tiled || anatomy ? litLines(drawn, { links, path: emphasisePath ? path : [], offline, keyFor }) : drawn
+    tiled || anatomy ? litLines(drawn, { links, path: emphasisePath ? path : [], hops, offline, keyFor }) : drawn
   const lines = lightUp(dashedLines(laid.lines, dashes))
+  const held =
+    fields && stacks !== undefined
+      ? (band: string, field: { readonly x: number; readonly y: number }) => {
+          const inBand = parts.filter(({ zone = "" }) => zone.trim() === band)
+          const cardsOf = cardsFor(
+            inBand,
+            path,
+            keyFor,
+            (name) => ({
+              box: {
+                ...box(laid.card, laid.height),
+                x: columns.get(rankOf.get(name)!)!.left - field.x,
+                y: stacks.cards.get(name)! - field.y,
+              },
+              sizing: { w: "fixed", h: "fixed" },
+              absolute: true,
+            }),
+            kit,
+            laid.card,
+            shaded,
+            detail,
+            tiled,
+            anatomy,
+            offline,
+            beside,
+            marked,
+          )
+          return layers.flatMap((layer) => cardsOf(layer))
+        }
+      : undefined
   const frames =
-    stacks === undefined ? [] : bandFrames(stacks.bands, columns, zoneSides, ancestors, cardTop, keyFor, kit)
+    stacks === undefined ? [] : bandFrames(stacks.bands, columns, zoneSides, ancestors, cardTop, keyFor, kit, held)
   const upright =
     stacks === undefined
       ? []
@@ -533,7 +503,9 @@ export function zoneLayout(
           type: "frame",
           name: "System",
           props: { sizing: hugging },
-          children: [child, ...frames, ...lines, ...upright],
+          children: fields
+            ? [{ ...child, children: [...child.children, backdrop(frames)] }, ...frames, ...lines, ...upright]
+            : [child, ...frames, ...lines, ...upright],
         }
   return { child: drawing, lanes }
 }

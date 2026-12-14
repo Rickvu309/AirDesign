@@ -1,7 +1,7 @@
 import { BlockPropertyError, counts, items, text, quote, names } from "../../../tree/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { zoneLayout } from "../../../families/zones/index.js"
+import { zoneLayout, zoneFills } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 
 const limits = counts({ zones: 4, standardZones: 3, across: 2, parts: 8, links: 8 })
@@ -121,9 +121,10 @@ export const trustZones = defineBlock({
   purpose: "Show zones ranked by trust and the gate and policy at each crossing.",
   guidance: [
     "Use `threat-model` for STRIDE threats and mitigations and `architecture` for zones without a trust rank or controls.",
-    `List the zones in \`zones\` from least to most trusted, each with its \`rank\`, such as untrusted for Internet, low trust for Edge and high trust for Data. Put each part in its zone, the gate first. Set each gate's type to its control, such as Web application firewall, Firewall or Private endpoint, and say in its \`does\` what it allows, such as "Allows HTTPS from the internet". Link each crossing to the gate, with the protocol in \`over\`. Say once in \`denied\` what happens to all other traffic. Up to ${String(limits.zones)} zones on a wide slide and ${String(limits.standardZones)} on a 4:3 slide, with up to ${String(limits.across)} parts each; split it beyond that. Name the parts of the route to light in \`path\`, in calling order; without it the block lights the longest route from an entry part, and \`path: []\` lights none.`,
+    `List the zones in \`zones\` from least to most trusted, each with its \`rank\`, such as untrusted for Internet, low trust for Edge and high trust for Data. Put each part in its zone, the gate first. Set each gate's type to its control, such as Web application firewall, Firewall or Private endpoint, and say in its \`does\` what it allows, such as "Allows HTTPS from the internet". Link each crossing to the gate, with the protocol in \`over\`. Say once in \`denied\` what happens to all other traffic. Up to ${String(limits.zones)} zones on a wide slide and ${String(limits.standardZones)} on a 4:3 slide, with up to ${String(limits.across)} parts each; split it beyond that. Name the parts of a route to light in \`path\`, in calling order; without it the block lights each link that crosses into a more trusted zone and the gate it reaches, and \`path: []\` lights none.`,
   ].join("\n\n"),
   layout: "graph",
+  fill: (props, kit) => zoneFills(kit, props),
   minimum: (props) =>
     props.zones.length > limits.standardZones
       ? { w: "{sizing.trustZones.four.w}", h: "{sizing.trustZones.minimum.h}" }
@@ -154,6 +155,9 @@ export const trustZones = defineBlock({
     policy(ranked, elements, links, denied)
     const drawn = new Map(ranked.map((zone) => [zone.name.trim(), zoneName(zone)]))
     const parts = elements.map(({ zone, ...part }) => ({ ...part, layer: drawn.get(zone.trim())! }))
+    const sample = path.length === sampleRoute.length && path.every((name, at) => name === sampleRoute[at])
+    const zoneOf = new Map(elements.map(({ name, zone }) => [name.trim(), zone.trim()]))
+    const crossings = sample ? links.filter(({ from, to }) => zoneOf.get(from.trim()) !== zoneOf.get(to.trim())) : []
     const { child } = zoneLayout(
       {
         parts,
@@ -164,8 +168,10 @@ export const trustZones = defineBlock({
         neighboursOnly: true,
         routing: "lanes",
         plainLabels: true,
-        route: { given: path, sample: sampleRoute },
-        anatomy: true,
+        ...(sample
+          ? { hops: crossings, shaded: crossings.map(({ to }) => to.trim()) }
+          : { route: { given: path, sample: sampleRoute } }),
+        fields: true,
         refuse,
       },
       kit,

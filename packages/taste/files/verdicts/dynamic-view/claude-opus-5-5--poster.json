@@ -2,12 +2,12 @@
   "block": "dynamic-view",
   "variant": "poster",
   "definition": "sha256:2c0ef84660792f78a32745809836cf20d693330277b90b0b6cec27afe1c10970",
-  "checklist": "sha256:3025a768cf49a317a770ec67c0e2607101145698658f426108b73e6b794693cd",
+  "checklist": "sha256:6bd43af589aefe4ed8531dd79ef0b933b2dbe8d6e94e5f2b8ccfaa1fb17b6bb1",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "images": {
     "house": "sha256:7f2b563b6d091a0c4b058c7a0c2c3955f34823712d1361e92fc8070200a9005f"
   },
@@ -15,23 +15,23 @@
     "house": {
       "dynamic-view-scenario": {
         "answer": "yes",
-        "evidence": "The scope caption starts 'Open the web app:' and names 'Serverless web application dynamic view (containers)'."
+        "evidence": "Caption 'Open the web app: Serverless web application dynamic view (containers)' names one scenario and the serverless system."
       },
       "dynamic-view-static-topology": {
         "answer": "yes",
-        "evidence": "Numbered blue circles 1–6 sit on the links between Client, Cognito, CloudFront, S3, API Gateway, Lambda and DynamoDB; each participant appears once and there is no greyed inactive context."
+        "evidence": "Numbered circles 1-6 sit on links between Client, Cognito, CloudFront, S3, API Gateway, Lambda and DynamoDB, each drawn once in Browser/Edge/Origins/Compute/Data columns."
       },
       "dynamic-view-level": {
         "answer": "yes",
-        "evidence": "Participants are a Person (Client) and container-level services such as Amazon S3, API Gateway, AWS Lambda and DynamoDB; nothing is broken down into components or code."
+        "evidence": "Participants are a Person (Client) and managed services as containers (CloudFront, S3, API Gateway, Lambda, DynamoDB, Cognito); nothing below container level."
       },
       "dynamic-view-story-order": {
         "answer": "yes",
-        "evidence": "Steps run 1 Sign in, 2 Request the app, 3 Fetch files, 4 Forward API calls, 5 Invoke the handler, 6 Read and write data, matching the execution order; no relationship is used twice."
+        "evidence": "1 Sign in, 2 Request the app, 3 Fetch files, 4 Forward API calls, 5 Invoke the handler, 6 Read and write data follow execution order; no link reused."
       },
       "dynamic-view-activity-key": {
         "answer": "yes",
-        "evidence": "The caption key 'each blue numbered line is one step of the scenario, in order' covers the only link style; there is no background topology, and zones are plain column headings (Browser, Edge, Origins, Compute, Data) without boundary lines."
+        "evidence": "Caption key says each blue numbered line is one scenario step; every stop is a dark navy tile and protocols (HTTPS, Invoke, SDK) are labelled under each circle."
       }
     }
   },
@@ -288,6 +288,38 @@
           "dynamic-view-activity-key": {
             "answer": "yes",
             "evidence": "The only link style is a solid dark grey arrow carrying a black numbered badge (1-6, e.g. Client to Cognito, Lambda to DynamoDB); the subtitle says each numbered link is a step, and the three-column list at the bottom names all six with protocols (HTTPS, Invoke, SDK). No dashed background links or zone boundary boxes are drawn, so the key leaves no style unexplained."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:2c0ef84660792f78a32745809836cf20d693330277b90b0b6cec27afe1c10970",
+      "checklist": "sha256:3025a768cf49a317a770ec67c0e2607101145698658f426108b73e6b794693cd",
+      "images": {
+        "house": "sha256:7f2b563b6d091a0c4b058c7a0c2c3955f34823712d1361e92fc8070200a9005f"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "dynamic-view-scenario": {
+            "answer": "yes",
+            "evidence": "The scope caption starts 'Open the web app:' and names 'Serverless web application dynamic view (containers)'."
+          },
+          "dynamic-view-static-topology": {
+            "answer": "yes",
+            "evidence": "Numbered blue circles 1–6 sit on the links between Client, Cognito, CloudFront, S3, API Gateway, Lambda and DynamoDB; each participant appears once and there is no greyed inactive context."
+          },
+          "dynamic-view-level": {
+            "answer": "yes",
+            "evidence": "Participants are a Person (Client) and container-level services such as Amazon S3, API Gateway, AWS Lambda and DynamoDB; nothing is broken down into components or code."
+          },
+          "dynamic-view-story-order": {
+            "answer": "yes",
+            "evidence": "Steps run 1 Sign in, 2 Request the app, 3 Fetch files, 4 Forward API calls, 5 Invoke the handler, 6 Read and write data, matching the execution order; no relationship is used twice."
+          },
+          "dynamic-view-activity-key": {
+            "answer": "yes",
+            "evidence": "The caption key 'each blue numbered line is one step of the scenario, in order' covers the only link style; there is no background topology, and zones are plain column headings (Browser, Edge, Origins, Compute, Data) without boundary lines."
           }
         }
       }

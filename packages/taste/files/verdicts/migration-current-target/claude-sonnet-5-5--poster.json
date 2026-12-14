@@ -2,12 +2,12 @@
   "block": "migration-current-target",
   "variant": "poster",
   "definition": "sha256:f5078f6756139bfeb5c5c1c4736c88f68bd624a96fee1eb0fa71dd0d4ece570e",
-  "checklist": "sha256:7435adb4033f161df5c000813e34cf7af503c154917ccdf492b8d4bf91064ca1",
+  "checklist": "sha256:2a125c4aa9e99be21281f65306072ac59fa59ca7bb4ee0c290989e4f2e31419a",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "images": {
     "house": "sha256:759ec7470c5f1459a38f9fe8852ecef0d0f482b724d9ee565366b17c9a90376d"
   },
@@ -15,31 +15,31 @@
     "house": {
       "migration-current-target-one-workload": {
         "answer": "yes",
-        "evidence": "One shop workload in a table: Current and Target columns both list Storefront, Orders, Reports and Monitoring, each as a bold name plus a grey type and product line, so detail level matches."
+        "evidence": "One table lists the shop's six tiers with Current and Target columns side by side (Storefront, Export job, Events, Orders, Reports, Monitoring), all at service level."
       },
       "migration-current-target-paired-zones": {
         "answer": "yes",
-        "evidence": "Current and Target are separate column headings; each tier (Web, Services, Data, Reports, Operations) is one row, so the same tier sits at the same height in both columns."
+        "evidence": "'Current' and 'Target' are separate column headings, and each tier (Web, Services, Data, Reports, Operations) is one row so its Current and Target cells align on the same line."
       },
       "migration-current-target-part-identity": {
         "answer": "yes",
-        "evidence": "Each row's left cell carries a stable ID (Web ID 1, Data ID 3, Reports ID 4, Operations ID 5) that spans both columns, so Storefront Nginx to App Service and Reports JasperReports to Power BI are matched despite service changes."
+        "evidence": "The 'Tier and ID' column gives IDs 1-6 (Web, ID 1; Data, ID 3; Reports, ID 4; Operations, ID 5), and the Current and Target cells of each row share the same ID even when the product changes, such as Nginx to App Service."
       },
       "migration-current-target-delta-meaning": {
         "answer": "yes",
-        "evidence": "The right-hand Change column gives every row a bold word mark: Replaced, Removed, Added, Kept, Replaced, Replaced, and the footer line keys these words."
+        "evidence": "The Change column carries a bold word on every row: Replaced, Removed, Added, Kept, Replaced, Replaced."
       },
       "migration-current-target-added-and-removed": {
         "answer": "yes",
-        "evidence": "Export job (ID 2) has text only under Current with an empty Target cell and the mark Removed; Events (ID 6) has text only under Target with an empty Current cell and the mark Added."
+        "evidence": "Export job (ID 2) has a Current cell and an empty Target cell with 'Removed'; Events (ID 6) has an empty Current cell and a Target cell with 'Added'."
       },
       "migration-current-target-delta-readable": {
         "answer": "yes",
-        "evidence": "The marks are plain bold words in black text with no fill colour, so they read the same in greyscale."
+        "evidence": "Change marks are plain bold words in a dedicated column, with no colour or pattern needed."
       },
       "migration-current-target-notation-key": {
         "answer": "yes",
-        "evidence": "The footer line defines Kept, Replaced, Added and Removed, the four marks used (Moved is not used); there are no line styles or icons beyond plain row rules, and the key adds meaning rather than repeating labels."
+        "evidence": "A footnote under the table keys the terms: 'Kept: unchanged. Replaced: new service. Added: Target only. Removed: Current only'; the only other marks are thin row rules."
       }
     }
   },
@@ -380,6 +380,46 @@
           "migration-current-target-notation-key": {
             "answer": "yes",
             "evidence": "The slide uses only text and thin grey row dividers, with no icons, line styles or symbols to explain, and it has no redundant key."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:f5078f6756139bfeb5c5c1c4736c88f68bd624a96fee1eb0fa71dd0d4ece570e",
+      "checklist": "sha256:7435adb4033f161df5c000813e34cf7af503c154917ccdf492b8d4bf91064ca1",
+      "images": {
+        "house": "sha256:759ec7470c5f1459a38f9fe8852ecef0d0f482b724d9ee565366b17c9a90376d"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "migration-current-target-one-workload": {
+            "answer": "yes",
+            "evidence": "One shop workload in a table: Current and Target columns both list Storefront, Orders, Reports and Monitoring, each as a bold name plus a grey type and product line, so detail level matches."
+          },
+          "migration-current-target-paired-zones": {
+            "answer": "yes",
+            "evidence": "Current and Target are separate column headings; each tier (Web, Services, Data, Reports, Operations) is one row, so the same tier sits at the same height in both columns."
+          },
+          "migration-current-target-part-identity": {
+            "answer": "yes",
+            "evidence": "Each row's left cell carries a stable ID (Web ID 1, Data ID 3, Reports ID 4, Operations ID 5) that spans both columns, so Storefront Nginx to App Service and Reports JasperReports to Power BI are matched despite service changes."
+          },
+          "migration-current-target-delta-meaning": {
+            "answer": "yes",
+            "evidence": "The right-hand Change column gives every row a bold word mark: Replaced, Removed, Added, Kept, Replaced, Replaced, and the footer line keys these words."
+          },
+          "migration-current-target-added-and-removed": {
+            "answer": "yes",
+            "evidence": "Export job (ID 2) has text only under Current with an empty Target cell and the mark Removed; Events (ID 6) has text only under Target with an empty Current cell and the mark Added."
+          },
+          "migration-current-target-delta-readable": {
+            "answer": "yes",
+            "evidence": "The marks are plain bold words in black text with no fill colour, so they read the same in greyscale."
+          },
+          "migration-current-target-notation-key": {
+            "answer": "yes",
+            "evidence": "The footer line defines Kept, Replaced, Added and Removed, the four marks used (Moved is not used); there are no line styles or icons beyond plain row rules, and the key adds meaning rather than repeating labels."
           }
         }
       }

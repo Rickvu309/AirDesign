@@ -10,15 +10,17 @@ import {
   allocation,
   bus,
   clusterParts,
-  computeZone,
+  partitionOf,
   partitionsZone,
+  sharedStorage,
   storageZone,
   type Partition,
   type Role,
   schedules,
   tiers,
+  accessField,
 } from "./hpc-parts.js"
-import { solidZone, zoneLayout } from "../../../families/zones/index.js"
+import { zoneLayout, zoneFills } from "../../../families/zones/index.js"
 
 const slide = counts({ access: 2, partitions: 3, storage: 1 })
 const poster = counts({ access: 4, partitions: 6, storage: 3 })
@@ -84,9 +86,10 @@ export const hpcCluster = defineBlock({
   purpose: "Show a parallel compute cluster: scheduler, partitions, fabric and storage.",
   guidance: [
     "Use `kubernetes-cluster` for orchestrated Pods and a control plane, and `rack` for equipment in slots.",
-    `List the login node and the scheduler in \`access\`, each with its type, such as Login node and Scheduler. Give each scheduler partition its name, its node count in \`nodes\` (a number, or a range such as 0–64), its technology and what its nodes hold in \`does\`. Name the interconnect in \`fabric\` with its speed, and the shared parallel file system in \`storage\`; every partition reads and writes it. Spell out a short form once, such as Elastic Fabric Adapter (EFA). A slide takes ${String(slide.access)} access parts, ${String(slide.partitions)} partitions and ${String(slide.storage)} file system. Size auto moves a larger cluster to the poster: up to ${String(poster.access)} access parts, ${String(poster.partitions)} partitions and ${String(poster.storage)} storage parts. Name the parts of the route to light in \`path\`, in calling order; without it the block lights the longest route from an entry part, and \`path: []\` lights none.`,
+    `List the login node and the scheduler in \`access\`, each with its type, such as Login node and Scheduler. Give each scheduler partition its name, its node count in \`nodes\` (a number, or a range such as 0–64), its technology and what its nodes hold in \`does\`. Name the interconnect in \`fabric\` with its speed, and the shared parallel file system in \`storage\`; every partition reads and writes it. Spell out a short form once, such as Elastic Fabric Adapter (EFA). A slide takes ${String(slide.access)} access parts, ${String(slide.partitions)} partitions and ${String(slide.storage)} file system. Size auto moves a larger cluster to the poster: up to ${String(poster.access)} access parts, ${String(poster.partitions)} partitions and ${String(poster.storage)} storage parts. Name the part to light in \`path\`, such as the partition the title is about; without it the block lights the partition with the fewest nodes, and \`path: []\` lights none.`,
   ].join("\n\n"),
   layout: "graph",
+  fill: (props, kit) => (formOf(props) === "poster" ? [] : zoneFills(kit, props).slice(-1)),
   formOf,
   minimum: { w: "{sizing.hpcCluster.minimum.w}", h: "{sizing.hpcCluster.minimum.h}" },
   props: {
@@ -125,11 +128,17 @@ export const hpcCluster = defineBlock({
       )
     const drawn = clusterParts({ access, partitions, fabric, storage }, onPoster ? split : refuse, onPoster)
     const roleWidth = kit.number("{sizing.hpcCluster.role}")
+    const sample = input.path.length === sampleRoute.length && input.path.every((name, at) => name === sampleRoute[at])
+    const nodes = ({ nodes }: Partition) => Number(nodes.split(/[–-]/).at(-1))
+    const fewest = partitions.reduce((best, each, at) => (nodes(each) < nodes(partitions[best]!) ? at : best), 0)
+    const given = sample ? [] : input.path
+    const lit = sample && !onPoster ? [drawn.parts[fewest]!.name] : []
     const lay = (page: Kit, form: "slide" | "poster") =>
       zoneLayout(
         {
-          anatomy: true,
-          ...(form === "poster" ? {} : { route: { given: input.path, sample: sampleRoute } }),
+          fields: true,
+          tile: "row",
+          ...(form === "poster" ? {} : { path: given, emphasisePath: true, shaded: lit }),
           parts: drawn.parts,
           zones: drawn.zones,
           links: drawn.links,
@@ -145,7 +154,9 @@ export const hpcCluster = defineBlock({
     const body = (page: Kit, grid: Child) =>
       stacked(page, [
         columnFrame("Allocated grid", { sizing: { w: "hug", h: "hug" }, gap: page.number("{space.100}") }, [
-          onPoster ? tiers(page, access, roleWidth) : solidZone(tiers(page, access, roleWidth)),
+          onPoster
+            ? tiers(page, access, roleWidth)
+            : accessField(page, access, kit.number("{sizing.hpcCluster.fieldRole}")),
           allocation(
             page,
             (access.find(schedules) ?? access[1]!).name.trim(),
@@ -162,10 +173,17 @@ export const hpcCluster = defineBlock({
                 ],
                 "{space.200}",
               )
-            : bus(page, grid, fabric, [
-                { zone: computeZone, departure: "middle", landing: "first-third" },
-                { zone: storageZone, departure: "first-third", landing: "last-third" },
-              ]),
+            : bus(
+                page,
+                grid,
+                fabric,
+                [...partitions.map(partitionOf), sharedStorage].map((zone) => ({
+                  zone,
+                  departure: "middle" as const,
+                  landing: "middle" as const,
+                })),
+                "{space.200}",
+              ),
         ]),
       ])
     if (onPoster)

@@ -1,44 +1,44 @@
 {
   "block": "cell-architecture",
-  "definition": "sha256:dd2c70a60955c42fb31953178ebe4ed561d544f6db352829acc2bfc6c4469414",
+  "definition": "sha256:4255ebfc0a4ab00deff56be05242f43cfdd1bc715b99741b189508338a78136e",
   "checklist": "sha256:ece111f0139a8d36cd9493ba35c8002862475db7b747fcc0d59548a1ea675a7e",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "images": {
-    "house": "sha256:c19a796f888731d542298e4e987ee4ac429085c26cd4fa80ae087e16bb278103"
+    "house": "sha256:5f29096907fcf5a3edc45804f38ce08930afbd77f00f8e93e20d51c74e10e5f6"
   },
   "answers": {
     "house": {
       "cell-architecture-assignment": {
         "answer": "yes",
-        "evidence": "The Route 53 card under 'Routing layer' reads 'Key: customer name'; its solid arrow labelled 'Names A–M HTTPS' enters the Cell 1 frame and its dashed arrow labelled 'Names N–Z HTTPS' enters the Cell 2 frame."
+        "evidence": "Route 53 is captioned 'Routes by customer name', and its two branches are labelled 'Names A–M' into Cell 1's Orders API and 'Names N–Z' into Cell 2's Orders API."
       },
       "cell-architecture-replica": {
         "answer": "yes",
-        "evidence": "The outlined frames titled 'Cell 1' and 'Cell 2' each hold the same pair under the Service and Database column heads: Orders API (Takes orders, AWS Fargate) feeding its own Orders table (Stores orders, Amazon Aurora)."
+        "evidence": "The 'Cell 1' and 'Cell 2, failed' tabbed panels each hold the same pair: Orders API (AWS Fargate) and its own Orders table (Amazon Aurora)."
       },
       "cell-architecture-shared-routing": {
         "answer": "yes",
-        "evidence": "Route 53 sits alone in the left 'Routing layer' column, outside both rectangular cell frames, while every Orders API and Orders table card lies inside the Cell 1 or Cell 2 frame."
+        "evidence": "Route 53 sits alone on the left under the 'Routing layer' column, outside both grey cell panels, while each panel contains its own API and Orders table."
       },
       "cell-architecture-failure": {
         "answer": "yes",
-        "evidence": "Only Cell 2 is headed 'Cell 2, failed (database down: 50% of orders)'; its icon tiles are shaded pale grey and its text greyed, and both its Names N–Z route and its 'SQL down' link are drawn dashed."
+        "evidence": "Cell 2's tab reads '⊗ Cell 2, failed (database down: 50% of orders)'; its tiles turn pale outline, and its Names N–Z route and 'SQL down' link are dashed grey."
       },
       "cell-architecture-unaffected": {
         "answer": "yes",
-        "evidence": "In the same slide the solid 'Names A–M HTTPS' line runs from Route 53 into Cell 1's Orders API, then a solid SQL arrow continues to Cell 1's dark-text Orders table."
+        "evidence": "In the same scenario a solid blue route carries 'Names A–M HTTPS' from Route 53 to Cell 1's dark Orders API tile, then a blue SQL arrow continues to Cell 1's Orders table."
       },
       "cell-architecture-key": {
         "answer": "yes",
-        "evidence": "The dashed grey lines into Cell 2 are explained in place by 'SQL down' and the frame title 'Cell 2, failed (database down: 50% of orders)', the greyed tiles sit in that frame, the solid lines carry 'Names A-M HTTPS' and SQL, and no key is needed or drawn."
+        "evidence": "Each link names itself in place (HTTPS, SQL, dashed 'SQL down'), the ⊗ mark carries the word 'failed', and the blue A–M route ends on dark API and table tiles, reading as the surviving order path."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold near-black headline 'Cell 2's database failure stops half the orders' and the mid-slate column heads Routing layer, Service and Database sit on plain white, comfortably above 4.5:1."
+        "evidence": "The navy title on white measures about 17:1, and the grey column heads (Routing layer, Service, Database) and cell tabs measure 6.2:1 on white and 5.6:1 on the #F2F4F6 panel."
       }
     }
   },
@@ -483,6 +483,86 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "The bold near-black headline 'Cell 2's database failure stops half the orders' and the mid-slate column heads Routing layer, Service and Database sit on plain white, comfortably above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:dd2c70a60955c42fb31953178ebe4ed561d544f6db352829acc2bfc6c4469414",
+      "checklist": "sha256:ece111f0139a8d36cd9493ba35c8002862475db7b747fcc0d59548a1ea675a7e",
+      "images": {
+        "house": "sha256:c19a796f888731d542298e4e987ee4ac429085c26cd4fa80ae087e16bb278103"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "cell-architecture-assignment": {
+            "answer": "yes",
+            "evidence": "The Route 53 card under 'Routing layer' reads 'Key: customer name'; its solid arrow labelled 'Names A–M HTTPS' enters the Cell 1 frame and its dashed arrow labelled 'Names N–Z HTTPS' enters the Cell 2 frame."
+          },
+          "cell-architecture-replica": {
+            "answer": "yes",
+            "evidence": "The outlined frames titled 'Cell 1' and 'Cell 2' each hold the same pair under the Service and Database column heads: Orders API (Takes orders, AWS Fargate) feeding its own Orders table (Stores orders, Amazon Aurora)."
+          },
+          "cell-architecture-shared-routing": {
+            "answer": "yes",
+            "evidence": "Route 53 sits alone in the left 'Routing layer' column, outside both rectangular cell frames, while every Orders API and Orders table card lies inside the Cell 1 or Cell 2 frame."
+          },
+          "cell-architecture-failure": {
+            "answer": "yes",
+            "evidence": "Only Cell 2 is headed 'Cell 2, failed (database down: 50% of orders)'; its icon tiles are shaded pale grey and its text greyed, and both its Names N–Z route and its 'SQL down' link are drawn dashed."
+          },
+          "cell-architecture-unaffected": {
+            "answer": "yes",
+            "evidence": "In the same slide the solid 'Names A–M HTTPS' line runs from Route 53 into Cell 1's Orders API, then a solid SQL arrow continues to Cell 1's dark-text Orders table."
+          },
+          "cell-architecture-key": {
+            "answer": "yes",
+            "evidence": "The dashed grey lines into Cell 2 are explained in place by 'SQL down' and the frame title 'Cell 2, failed (database down: 50% of orders)', the greyed tiles sit in that frame, the solid lines carry 'Names A-M HTTPS' and SQL, and no key is needed or drawn."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold near-black headline 'Cell 2's database failure stops half the orders' and the mid-slate column heads Routing layer, Service and Database sit on plain white, comfortably above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:de3ef5e98c68f943338823f0a9d58175bb019ed1295358a02a0ff42a4bf732a5",
+      "checklist": "sha256:ece111f0139a8d36cd9493ba35c8002862475db7b747fcc0d59548a1ea675a7e",
+      "images": {
+        "house": "sha256:11e77c73aedcacd8ba3377eac11c70fa38cd33e19da6c651f5a732f1c07dd548"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "cell-architecture-assignment": {
+            "answer": "yes",
+            "evidence": "Route 53 reads 'Routes by customer name' and its two branches are labelled 'Names A–M' into Cell 1 and 'Names N–Z' into Cell 2."
+          },
+          "cell-architecture-replica": {
+            "answer": "yes",
+            "evidence": "Cell 1 and Cell 2 bands each hold an Orders API on AWS Fargate and its own Orders table on Amazon Aurora, under tabs 'Cell 1' and 'Cell 2, failed'."
+          },
+          "cell-architecture-shared-routing": {
+            "answer": "yes",
+            "evidence": "Route 53 stands alone in the left 'Routing layer' column outside both cell bands, while each Orders table sits inside its own cell band."
+          },
+          "cell-architecture-failure": {
+            "answer": "yes",
+            "evidence": "Cell 2's tab carries a circled-x and 'failed (database down: 50% of orders)', its tiles are greyed outlines, and its Names N–Z branch and 'SQL down' link are dashed grey."
+          },
+          "cell-architecture-unaffected": {
+            "answer": "yes",
+            "evidence": "The solid blue 'Names A–M HTTPS' branch runs from Route 53 into Cell 1's dark Orders API tile and on via blue 'SQL' to its Orders table."
+          },
+          "cell-architecture-key": {
+            "answer": "yes",
+            "evidence": "The blue A–M route ends at dark Cell 1 tiles, and the dashed grey lines carry 'Names N–Z' and 'SQL down' beside the circled-x 'failed' tab, so each style reads in place."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The title 'Cell 2's database failure stops half the orders' is near-black on white, and the grey column heads Routing layer, Service, Database are a mid grey dark enough on white."
           }
         }
       }

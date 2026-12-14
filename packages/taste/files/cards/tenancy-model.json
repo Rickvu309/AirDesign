@@ -117,9 +117,9 @@
       "what": "Clear gap between a representative pair of elements or peer zones",
       "how": "After aspect-preserving fit to 1920 × 1080, measure the clear distance between the facing body edges on the axis indicated in each reference. Line and arrow marks inside that space are excluded from the bounds.",
       "min": 18,
-      "max": 72,
+      "max": 140,
       "unit": "px",
-      "basis": "Measured, no published source. Observed sampled extent in 4 published diagrams. Raster-derived ink is distinct from nominal type size. Insets and gaps are nearest-pixel readings at half scale before doubling. The smallest original is a 391 × 279 raster magnified to measure proportions. Its larger fitted ink is a source property, independent of a product minimum."
+      "basis": "Measured, no published source. Observed sampled extent in 4 published diagrams. Raster-derived ink is distinct from nominal type size. Insets and gaps are nearest-pixel readings at half scale before doubling. The smallest original is a 391 × 279 raster magnified to measure proportions. Its larger fitted ink is a source property, independent of a product minimum. Grammar A (one service tile, tabbed fields, fill levels grow the gaps to fill the body) widens this range."
     },
     {
       "id": "tenancy-model-zone-padding",

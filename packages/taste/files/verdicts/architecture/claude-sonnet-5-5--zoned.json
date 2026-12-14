@@ -1,49 +1,49 @@
 {
   "block": "architecture",
   "variant": "zoned",
-  "definition": "sha256:4e7eb68122a57c07c84c56cc54d7eab35e04a566a8ae2d75cbcd41fc4c4efe7b",
+  "definition": "sha256:c0037a91863cfdf821aa82352cb44789ef2ef8c74dc96d23d16701d7a44c0c92",
   "checklist": "sha256:5cecc9b9cb4bf12034a8c62224017c8c93fdb5aa3a5d3e590897ade91b811aa9",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "images": {
-    "house": "sha256:cbeb53b4d3841a2645936f30e840c188f0cc5639d10e6e759ddece2a5e080ca6"
+    "house": "sha256:2dca8e45315821b5e6cd35ab15c9ca7dfe96797af9315bd85b0d4fd405ea9a46"
   },
   "answers": {
     "house": {
       "architecture-key": {
         "answer": "yes",
-        "evidence": "The two blue arrows are labelled in place (Gets status HTTPS, Forwards ID HTTPS) and the boxes are titled Order network, Public subnet and Private subnet, so nothing needs decoding."
+        "evidence": "Every mark is labelled in place: blue arrows carry 'Gets status' and 'Forwards ID' with HTTPS beneath, dark tiles carry their own names, and no separate key is drawn."
       },
       "architecture-one-way-lines": {
         "answer": "yes",
-        "evidence": "Two lines, each with one arrowhead: Web shop to Gateway and Gateway to Orders API, with no return line implied."
+        "evidence": "Two lines, each with a single arrowhead pointing right: Web shop to Gateway and Gateway to Orders API; no line has heads at both ends."
       },
       "architecture-line-labels": {
         "answer": "yes",
-        "evidence": "Labels 'Gets status' and 'Forwards ID' state intent in the arrow direction and are more specific than 'Uses'."
+        "evidence": "Line labels are 'Gets status' and 'Forwards ID', verb phrases stating intent in the arrow direction, not a bare 'Uses'."
       },
       "architecture-protocol": {
         "answer": "yes",
-        "evidence": "Both lines between separate containers carry 'HTTPS' under the intent label."
+        "evidence": "Both lines joining the separately running containers (Web shop, Gateway, Orders API) show HTTPS under the intent label."
       },
       "architecture-one-level": {
         "answer": "yes",
-        "evidence": "Three containers only (Web shop, Gateway ALB, Orders API Go) placed in network and subnet zones; no component internals are drawn."
+        "evidence": "Only three container-level elements (Web shop React, Gateway ALB, Orders API Go) are drawn; no internals or components appear."
       },
       "architecture-group-named": {
         "answer": "yes",
-        "evidence": "Boundaries are titled 'Order network', 'Public subnet' and 'Private subnet'; 'Internet' also labels Web shop's position."
+        "evidence": "Boundaries are named: 'Order network' on the outline frame, 'Public subnet' and 'Private subnet' on grey tabs, and 'Internet' above the Web shop."
       },
       "architecture-consistent-lines": {
         "answer": "yes",
-        "evidence": "Both relationships use the same solid blue line with one filled arrowhead; there is no other line type to differ."
+        "evidence": "Both relationships use the same solid blue line with one filled arrowhead and the same label/protocol layout."
       },
       "architecture-group-enclosure": {
         "answer": "yes",
-        "evidence": "Gateway sits in a bordered Public subnet box and Orders API in a Private subnet box, both nested within the Order network outline."
+        "evidence": "Gateway sits inside a grey Public subnet band and Orders API inside Private subnet, both enclosed by the outlined Order network frame."
       }
     }
   },
@@ -828,6 +828,50 @@
           "architecture-key": {
             "answer": "yes",
             "evidence": "All three lines are labelled in place (Gets status HTTPS, Forwards ID HTTPS) and the blue weight marks the single request path being told, so no key is needed and none is drawn."
+          },
+          "architecture-one-way-lines": {
+            "answer": "yes",
+            "evidence": "Two lines, each with one arrowhead: Web shop to Gateway and Gateway to Orders API, with no return line implied."
+          },
+          "architecture-line-labels": {
+            "answer": "yes",
+            "evidence": "Labels 'Gets status' and 'Forwards ID' state intent in the arrow direction and are more specific than 'Uses'."
+          },
+          "architecture-protocol": {
+            "answer": "yes",
+            "evidence": "Both lines between separate containers carry 'HTTPS' under the intent label."
+          },
+          "architecture-one-level": {
+            "answer": "yes",
+            "evidence": "Three containers only (Web shop, Gateway ALB, Orders API Go) placed in network and subnet zones; no component internals are drawn."
+          },
+          "architecture-group-named": {
+            "answer": "yes",
+            "evidence": "Boundaries are titled 'Order network', 'Public subnet' and 'Private subnet'; 'Internet' also labels Web shop's position."
+          },
+          "architecture-consistent-lines": {
+            "answer": "yes",
+            "evidence": "Both relationships use the same solid blue line with one filled arrowhead; there is no other line type to differ."
+          },
+          "architecture-group-enclosure": {
+            "answer": "yes",
+            "evidence": "Gateway sits in a bordered Public subnet box and Orders API in a Private subnet box, both nested within the Order network outline."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:4e7eb68122a57c07c84c56cc54d7eab35e04a566a8ae2d75cbcd41fc4c4efe7b",
+      "checklist": "sha256:5cecc9b9cb4bf12034a8c62224017c8c93fdb5aa3a5d3e590897ade91b811aa9",
+      "images": {
+        "house": "sha256:cbeb53b4d3841a2645936f30e840c188f0cc5639d10e6e759ddece2a5e080ca6"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "architecture-key": {
+            "answer": "yes",
+            "evidence": "The two blue arrows are labelled in place (Gets status HTTPS, Forwards ID HTTPS) and the boxes are titled Order network, Public subnet and Private subnet, so nothing needs decoding."
           },
           "architecture-one-way-lines": {
             "answer": "yes",

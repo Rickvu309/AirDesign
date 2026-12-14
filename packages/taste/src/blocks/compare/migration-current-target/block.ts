@@ -1,11 +1,8 @@
 import { BlockPropertyError, choice, counts, type Item, items, names, text, quote } from "../../../tree/index.js"
-import type { Child } from "../../../tree/index.js"
-import type { Kit } from "../../../parts/index.js"
-import type { LegendEntry } from "../../../parts/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { migrationPoster, poster } from "./poster.js"
-import { zoneLayout, type ZonePart } from "../../../families/zones/index.js"
+import { zoneLayout, type ZonePart, zoneFills } from "../../../families/zones/index.js"
 
 const limits = counts({ zones: 4, standardZones: 3, id: 4 })
 const flat = { t: 0, r: 0, b: 0, l: 0 }
@@ -77,6 +74,7 @@ const same = (one: string, two: string) => one.trim().toLowerCase() === two.trim
 export type Pairing = {
   readonly parts: readonly ZonePart[]
   readonly used: readonly Status[]
+  readonly shown: ReadonlyMap<string, { readonly status: string; readonly id: string }>
 }
 
 export function pairingOf(
@@ -186,7 +184,10 @@ export function pairingOf(
         )
     }
   const used = statuses.filter((status) => [...marked.values()].some(({ marks }) => marks.includes(status)))
-  return { parts, used }
+  const shown = new Map(
+    [...marked].map(([name, { part, marks }]) => [name, { status: markText(marks), id: part.id.trim() }] as const),
+  )
+  return { parts, used, shown }
 }
 
 type Counts = {
@@ -207,27 +208,6 @@ function formOf(input: Counts) {
   return input.size === "auto" && !fitsSlide(input) ? "poster" : undefined
 }
 
-function keysOf(used: readonly Status[], kit: Kit): readonly Child[] {
-  const hug = { sizing: { w: "hug", h: "hug" } } as const
-  const frames: LegendEntry[] = [{ part: "text", key: "ID", words: "ID: one part in both states" }]
-  return [
-    kit.part("legend", { name: "Key", entries: frames, sampleSize: "diagram" }, hug),
-    {
-      type: "frame",
-      name: "Key marks",
-      props: { sizing: hug.sizing, layout: { mode: "row", gap: "{gap.group}", padding: flat, align: "center-left" } },
-      children: used.map((status) =>
-        kit.part("label", {
-          name: `Key: ${status}`,
-          text: `${status}: ${meaning[status]}`,
-          size: "caption",
-          fit: "hug",
-        }),
-      ),
-    },
-  ]
-}
-
 export const migrationCurrentTarget = defineBlock({
   name: "migration-current-target",
   evidence: ["Current and target architecture with stable part IDs and change marks"],
@@ -239,6 +219,7 @@ export const migrationCurrentTarget = defineBlock({
     `Name the functional zones in \`zones\`; they become columns shared by the Current and Target bands. Give each zone one part in \`current\` and one in \`target\`. Give every part a short stable \`id\`, such as 1, that stays the same across both panels even when its name changes, and a \`status\`: Kept, Moved, Replaced, Added or Removed, or "Moved, replaced" when it changes both zone and service. Added parts go only in target and Removed parts only in current. Up to ${String(limits.zones)} zones on a wide slide and ${String(limits.standardZones)} on a 4:3 slide. Size auto moves a larger comparison to a wide-slide poster of up to ${String(poster.zones)} zones with one part in each zone of each panel.`,
   ].join("\n\n"),
   layout: "graph",
+  fill: (props, kit) => (formOf(props) === "poster" ? [] : zoneFills(kit, props)),
   formOf,
   minimum: (props) =>
     formOf(props) === "poster"
@@ -271,7 +252,7 @@ export const migrationCurrentTarget = defineBlock({
     const { title, zones, current, target } = input
     const onPoster = formOf(input) === "poster"
     if (!onPoster && !fitsSlide(input)) refuse("size", "use auto or poster for a larger comparison")
-    const { parts, used } = pairingOf(zones, { Current: current, Target: target }, onPoster ? poster.perZone : 1)
+    const { parts, used, shown } = pairingOf(zones, { Current: current, Target: target }, onPoster ? poster.perZone : 1)
     if (onPoster) {
       const cut = (field: string, note: string) =>
         refuse(
@@ -289,8 +270,13 @@ export const migrationCurrentTarget = defineBlock({
     }
     const { child } = zoneLayout(
       {
-        anatomy: true,
-        parts,
+        fields: true,
+        marked: parts.flatMap(({ name }) => (shown.get(name)?.status === "Kept" ? [] : [name])),
+        parts: parts.map((part) => ({
+          ...part,
+          does: `${shown.get(part.name)!.status}, ID ${shown.get(part.name)!.id}`,
+          technology: [part.type.trim(), part.technology.trim()].filter(Boolean).join(", "),
+        })),
         zones: panels.map((name) => ({ name, icon: "" })),
         links: [],
         limits: { most: limits.zones, across: panels.length },
@@ -320,7 +306,6 @@ export const migrationCurrentTarget = defineBlock({
       children: [
         ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),
         child,
-        ...keysOf(used, kit),
       ],
     }
   },

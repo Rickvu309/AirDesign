@@ -11,6 +11,7 @@ import {
   keysFor,
   layersOf,
   ranksOf,
+  zoneFills,
   zoneLayout,
   type Zone,
   type ZoneLink,
@@ -191,6 +192,8 @@ export const architecture = defineBlock({
   ].join("\n\n"),
   layout: "graph",
   formOf,
+  fill: (props, kit) =>
+    props.zones.length > 0 && props.notation === "visual" && formOf(props) !== "poster" ? zoneFills(kit, props) : [],
   fitWidth: true,
   minimum: ({ elements, links, zones }) => ({
     w:
@@ -333,6 +336,7 @@ export const architecture = defineBlock({
           shaded,
           cards: symbolic ? "symbol" : cards,
           tiled: symbolic,
+          fields: symbolic,
           needsOver: false,
           refuse,
         },

@@ -1,15 +1,9 @@
 import { isText, type Layer } from "../../../../testing/layers.js"
-import { linkedCards, zoneBoxes } from "../../../../testing/measures/zone-cards.js"
+import { cardNames, linkedCards, zoneBoxes } from "../../../../testing/measures/zone-cards.js"
 
 export const controlDataPlane = {
-  "control-data-plane-element-name-size": (layers: readonly Layer[], slide: { readonly h: number }) => {
-    const cards = new Set(linkedCards(layers).flatMap(([from, to]) => [from.id, to.id]))
-    return layers.flatMap((layer) =>
-      isText(layer) && (cards.has(layer.id) || (layer.parent !== undefined && cards.has(layer.parent)))
-        ? [(layer.fontSize * 1080) / slide.h]
-        : [],
-    )
-  },
+  "control-data-plane-element-name-size": (layers: readonly Layer[], slide: { readonly h: number }) =>
+    cardNames(layers).flatMap((layer) => (isText(layer) ? [(layer.fontSize * 1080) / slide.h] : [])),
   "control-data-plane-element-gap": (layers: readonly Layer[]) =>
     linkedCards(layers).map(([from, to]) =>
       Math.max(

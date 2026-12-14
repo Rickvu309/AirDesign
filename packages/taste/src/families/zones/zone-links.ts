@@ -4,9 +4,10 @@ import { type Child, drawBlock, type PartNode } from "../../tree/index.js"
 import { fixedFacts } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
 import type { CardText } from "../labels/index.js"
-import { linkLabel, clearOfBands, bandShortfall } from "./zone-link-room.js"
+import { linkLabel, clearOfBands, bandShortfall, turnNear } from "./zone-link-room.js"
 import { spreadEnds } from "./zone-spread.js"
 export { linkRoom } from "./zone-link-room.js"
+export { lineInLanes } from "./zone-spread.js"
 
 export type ZoneLink = Item<"from" | "to" | "over", "says" | "protocolMeaning">
 export type Channel = NonNullable<Extract<Geometry, { kind: "line" }>["channels"]>[number]
@@ -121,7 +122,9 @@ export function zoneArrows(
     spread = false,
     tile,
     visual = false,
+    nearSource = false,
   }: {
+    readonly nearSource?: boolean
     readonly spread?: boolean
     readonly tile?: { readonly side: number; readonly pitch: number }
     readonly visual?: boolean
@@ -177,6 +180,7 @@ export function zoneArrows(
     const used = ports.get(portKey(card, own, other))!
     if (used.length === 1) return undefined
     const slot = used.findIndex((port) => port.index === index)
+    if (tile && nearSource) return spreadFrom + ((1 - 2 * spreadFrom) * slot) / (used.length - 1)
     if (tile) {
       const middle = used.findIndex((port) => port.other === rows.get(card))
       if (middle < 0) return (slot + fixedFacts.half) / used.length
@@ -188,6 +192,8 @@ export function zoneArrows(
   const padding = stacked === undefined ? 0 : kit.number("{space.300}")
   const routed = fixed ? gutterLanes(ranks, gutters, step, padding) : undefined
   const lanes = new Map<string, readonly Channel[]>()
+  const turns = new Map<string, number>()
+  const spreadFrom = kit.number("{sizing.zoneService.portEdge}")
   const lines = cables.map(({ from, to, label, start, end }, index) => {
     const name = `${keyFor(from)} to ${keyFor(to)}`
     const direction = start < end ? "right" : "left"
@@ -214,6 +220,21 @@ export function zoneArrows(
       const toX = columns.get(end)![direction === "right" ? "left" : "right"]
       if (sameRow && departure === landing) {
         labelAt = ((gutter.left + gutter.right) / 2 - fromX) / (toX - fromX)
+      } else if (nearSource && tile) {
+        const rise = Math.abs((rows.get(to)! - rows.get(from)!) * tile.pitch + (landing - departure) * tile.side)
+        const turn = turnNear({
+          start,
+          end,
+          fromX,
+          toX,
+          gutter,
+          rise,
+          step,
+          turns,
+          into: toAlong !== undefined && fromAlong === undefined,
+        })
+        channels = [{ axis: "x", at: turn.lane }]
+        labelAt = turn.labelAt
       } else if (tile && (fromAlong === undefined) !== (toAlong === undefined)) {
         const dx = Math.abs(toX - fromX) + columns.get(start)!.right - columns.get(start)!.left - tile.side
         const dy = (rows.get(to)! - rows.get(from)!) * tile.pitch + (landing - departure) * tile.side
@@ -224,6 +245,23 @@ export function zoneArrows(
       } else if (spread && !stacked) {
         channels = [{ axis: "x", at: (gutter.left + gutter.right) / 2 }]
         labelAt = fixedFacts.half
+      } else if (stacked !== undefined && nearSource) {
+        const rise = Math.abs(
+          rows.get(to)! + landing * stacked.cardHeight - (rows.get(from)! + departure * stacked.cardHeight),
+        )
+        const turn = turnNear({
+          start,
+          end,
+          fromX,
+          toX,
+          gutter,
+          rise,
+          step,
+          turns,
+          into: toAlong !== undefined && fromAlong === undefined,
+        })
+        channels = [{ axis: "x", at: turn.lane }, ...channels.slice(1)]
+        labelAt = turn.labelAt
       } else if (stacked !== undefined) {
         const words = kit.labelSize(label, "caption")
         const clear = 2 * step
@@ -430,30 +468,4 @@ export function zoneLinks(
     return drawBlock({ type: arrow.type, name, props: { ...arrow.props, geometry: { ...geometry, channels } } })
   })
   return { lines, lanes, anchors, top }
-}
-
-export function lineInLanes(
-  arrow: ReturnType<Kit["part"]>,
-  channels: readonly Channel[],
-  { dashed = false, along }: { readonly dashed?: boolean; readonly along?: number } = {},
-): Child {
-  const geometry = arrow.props?.geometry
-  const stroke = arrow.props?.stroke
-  if (typeof geometry !== "object" || geometry.kind !== "line" || !("start" in geometry) || typeof stroke !== "object")
-    throw new Error("A zone link needs line geometry")
-  return drawBlock({
-    type: arrow.type,
-    name: arrow.name,
-    props: {
-      ...arrow.props,
-      geometry: {
-        ...geometry,
-        channels,
-        ...(along === undefined || typeof geometry.start !== "object" || typeof geometry.end !== "object"
-          ? {}
-          : { start: { ...geometry.start, along }, end: { ...geometry.end, along } }),
-      },
-      ...(dashed ? { stroke: { ...stroke, dash: "dash" } } : {}),
-    },
-  })
 }

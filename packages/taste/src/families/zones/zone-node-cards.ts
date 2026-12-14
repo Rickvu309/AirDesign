@@ -11,7 +11,7 @@ import {
   marked,
 } from "../labels/index.js"
 import type { KeyFor, ZonePart } from "./zone-layout.js"
-import { serviceCard, serviceHeight, serviceLook } from "./service-card.js"
+import { serviceCard, serviceHeight, serviceLook, type ServiceForm } from "./service-card.js"
 
 const tiledForm = (cards: CardText) => (cards === "compact-symbol" ? "compact" : "spacious")
 const isSymbol = (cards: CardText) => cards === "symbol" || cards === "compact-symbol"
@@ -37,6 +37,7 @@ export function cardHeightOf(
   cards: CardText = "labelled",
   tiled = false,
   anatomy = false,
+  beside: ServiceForm = "beside",
 ): number {
   const inset = kit.number("{part.node.inset.detail}")
   const iconSize = kit.number(cards === "symbol" ? "{part.node.symbol}" : "{part.node.icon}")
@@ -46,11 +47,17 @@ export function cardHeightOf(
       const { type, technology, does, icon = "" } = part
       const name = shownName(part)
       if (tiled && isSymbol(cards))
-        return serviceHeight(kit, { name, does, technology, icon }, tiledForm(cards), cardWidth)
+        return serviceHeight(
+          kit,
+          anatomy ? anatomyWords(part, name) : { name, does, technology, icon },
+          tiledForm(cards),
+          cardWidth,
+        )
       if (anatomy)
         return Math.max(
-          serviceHeight(kit, anatomyWords(part, name), "beside", cardWidth),
-          serviceLook(kit, "beside", cardWidth).tile + 2 * kit.number("{sizing.zoneService.pad}"),
+          serviceHeight(kit, anatomyWords(part, name), beside, cardWidth),
+          serviceLook(kit, beside, cardWidth).tile +
+            2 * kit.number(beside === "row" ? "{sizing.zoneService.rowGap}" : "{sizing.zoneService.pad}"),
         )
       if (labelled(cards))
         return besideHeight(
@@ -96,6 +103,8 @@ export function cardsFor(
   tiled = false,
   anatomy = false,
   offline: readonly string[] = [],
+  form: ServiceForm = "beside",
+  ringed: readonly string[] = [],
 ): (layer: string, offset?: number) => readonly (Child & TemplateNode)[] {
   return (layer: string, offset = 0) =>
     parts
@@ -106,8 +115,14 @@ export function cardsFor(
         if (tiled && isSymbol(cards))
           return serviceCard(kit, {
             key: keyFor(name),
-            words: { name: shown, does, technology, icon },
-            state: path.includes(name) || shaded.includes(name) ? "path" : "plain",
+            words: anatomy ? anatomyWords(part, shown) : { name: shown, does, technology, icon },
+            state: ringed.includes(name)
+              ? "marked"
+              : offline.includes(name)
+                ? "offline"
+                : path.includes(name) || shaded.includes(name)
+                  ? "path"
+                  : "plain",
             form: tiledForm(cards),
             place: typeof place === "function" ? place(name, offset) : place,
             attach: "tile",
@@ -116,8 +131,16 @@ export function cardsFor(
           return serviceCard(kit, {
             key: keyFor(name),
             words: anatomyWords(part, shown),
-            state: offline.includes(name) ? "failed" : path.includes(name) || shaded.includes(name) ? "path" : "plain",
-            form: "beside",
+            state: ringed.includes(name)
+              ? "marked"
+              : offline.includes(name)
+                ? form === "row"
+                  ? "offline"
+                  : "failed"
+                : path.includes(name) || shaded.includes(name)
+                  ? "path"
+                  : "plain",
+            form,
             place: typeof place === "function" ? place(name, offset) : place,
             attach: "card",
           })

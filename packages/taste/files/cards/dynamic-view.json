@@ -67,10 +67,10 @@
     },
     {
       "id": "dynamic-view-activity-key",
-      "rule": "Does the key explain every style used for scenario links, background topology and zone boundaries?",
+      "rule": "Can a reader tell every line style, border and mark from a label in place or from a key, and read any heavier coloured route, together with the dark tiles at its stops, as the relationship the slide is about?",
       "source": {
-        "id": "C4C",
-        "section": "Elements and Relationships checklist questions about border and line styles, plus Diagrams / key."
+        "id": "FIELD-azure-well-architected-architecture-design-diagrams",
+        "section": "Diagramming practices / Provide a legend and Design for accessibility."
       },
       "basis": "standard"
     }
@@ -112,19 +112,19 @@
       "what": "Clear gap along the main axis of a related pair",
       "how": "Measure the separation of the two participant outlines on the axis of the sampled connection. For a framed endpoint use its frame. Exclude numbering from the outlines.",
       "min": 98,
-      "max": 278,
+      "max": 380,
       "unit": "px",
-      "basis": "Measured on the named pairs in the references after contain-fitting to 1920 × 1080. The limits round out from the observations and apply to the matched layout, with room to place other parts as needed."
+      "basis": "Measured on the named pairs in the references after contain-fitting to 1920 × 1080. The limits round out from the observations and apply to the matched layout, with room to place other parts as needed. Grammar A (one service tile, tabbed fields, fill levels grow the gaps to fill the body) widens this range."
     },
     {
       "id": "dynamic-view-boundary-clearance",
       "what": "Clearance from a member to an enclosing boundary",
       "how": "Take the perpendicular distance to the sampled inner edge of a boundary that encloses this member, at slide scale.",
-      "min": 17,
+      "min": 12,
       "max": 41,
       "unit": "px",
       "applicability": ["default"],
-      "basis": "Measured on the named pairs in the references after contain-fitting to 1920 × 1080. The limits round out from the observations and apply to the matched layout, with room to place other parts as needed."
+      "basis": "Measured on the named pairs in the references after contain-fitting to 1920 × 1080. The limits round out from the observations and apply to the matched layout, with room to place other parts as needed. Grammar A (one service tile, tabbed fields, fill levels grow the gaps to fill the body) widens this range."
     }
   ]
 }

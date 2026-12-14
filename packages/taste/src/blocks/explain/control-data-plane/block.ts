@@ -1,21 +1,11 @@
 import { BlockPropertyError, counts, items, names, text, quote } from "../../../tree/index.js"
-import type { Child } from "../../../tree/index.js"
-import type { Kit } from "../../../parts/index.js"
-import type { LegendEntry } from "../../../parts/index.js"
-import { fixedFacts } from "../../../tree/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
-import { linkKey } from "../../../families/labels/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { dashLinks, type Heavy, planeLinks, type PlaneLinks } from "./plane-links.js"
-import { zoneLayout, type ZonePart } from "../../../families/zones/index.js"
+import { zoneLayout, type ZonePart, zoneFills } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 
 const limits = counts({ layers: 3, parts: 6, across: 2, links: 4 })
 const flat = { t: 0, r: 0, b: 0, l: 0 }
-const level = [
-  [0, fixedFacts.half],
-  [1, fixedFacts.half],
-]
 const mesh = /\b(?:sidecars?|service mesh|mesh polic(?:y|ies)|istio|linkerd)\b/i
 
 function refuse(field: string, note: string): never {
@@ -33,8 +23,8 @@ const part = (name: string, layer: string, zone: string, type: string, icon: str
 })
 
 const elements: readonly ZonePart[] = [
-  part("Platform team", "People", "Control plane", "Engineers", ""),
-  part("Shoppers", "People", "Data plane", "Web browsers", ""),
+  part("Platform team", "People", "Control plane", "Engineers", "users"),
+  part("Shoppers", "People", "Data plane", "Web browsers", "monitor"),
   part("Envoy Gateway", "Interfaces", "Control plane", "Desired state interface", "tech/envoy"),
   part("Envoy proxy", "Interfaces", "Data plane", "Serving interface", "tech/envoy"),
   part("Prometheus", "Back end", "Control plane", "Metrics store", "tech/prometheus"),
@@ -50,6 +40,12 @@ const traffic: readonly ZoneLink[] = [
   { from: "Shoppers", to: "Envoy proxy", over: "HTTPS" },
   { from: "Envoy proxy", to: "Shop service", over: "HTTP" },
 ]
+
+type PlaneLinks = {
+  readonly configuration: readonly ZoneLink[]
+  readonly telemetry: readonly ZoneLink[]
+  readonly traffic: readonly ZoneLink[]
+}
 
 const zoneOf = ({ zone }: ZonePart) => zone?.trim() ?? ""
 
@@ -97,38 +93,6 @@ function twoPlanes(elements: readonly ZonePart[], planes: readonly string[], lin
   return [serving.from, serving.to, links.traffic.find(({ from }) => from === serving.to)!.to]
 }
 
-function requestLine(kit: Kit): Heavy {
-  const { stroke, strokes } = kit.part("arrow", { name: "Request line", emphasis: "emphasised" }).props ?? {}
-  if (stroke === undefined || strokes === undefined) throw new Error("An emphasised arrow needs a stroke")
-  return { stroke, strokes }
-}
-
-function keyOf(kit: Kit): Child {
-  const lines: LegendEntry[] = [
-    { part: "arrow", props: { emphasis: "emphasised" }, words: "Thick: requests" },
-    { part: "line", props: { dash: "dash", on: "columns", points: level }, words: "Dashed: configuration" },
-    { part: "line", props: { dash: "dot", on: "columns", points: level }, words: "Dotted: telemetry, sent up" },
-  ]
-  const labels: LegendEntry[] = [
-    {
-      part: "text",
-      key: "Labels",
-      words: `${linkKey("Label: what moves", "protocol")} (HTTP, HTTPS, HTTP/2: web protocols)`,
-    },
-  ]
-  const legend = (name: string, entries: readonly LegendEntry[]) =>
-    kit.part("legend", { name, entries, sampleSize: "diagram" }, { sizing: { w: "hug", h: "hug" } })
-  return {
-    type: "frame",
-    name: "Key",
-    props: {
-      sizing: { w: "hug", h: "hug" },
-      layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "top-center" },
-    },
-    children: [legend("Key lines", lines), legend("Key labels", labels)],
-  }
-}
-
 export const controlDataPlane = defineBlock({
   name: "control-data-plane",
   evidence: ["Components and the calls between them"],
@@ -140,6 +104,7 @@ export const controlDataPlane = defineBlock({
     `Name the two planes in \`planes\`, control first. Put the people in the first layer with no zone, then give each part its plane in \`zone\`: the desired-state interface and what receives telemetry in the control plane, the serving interface and its dependency in the data plane, one part per plane in each layer. Say what each link carries in \`says\` and how in \`over\`. \`configuration\` takes desired state from people to the desired-state interface and down to the part that applies it; \`telemetry\` reports up from the data plane; \`traffic\` takes requests into the serving interface and on to its dependency. Up to ${String(limits.parts)} parts; split it beyond that.`,
   ].join("\n\n"),
   layout: "graph",
+  fill: (props, kit) => zoneFills(kit, props),
   minimum: { w: "{sizing.controlDataPlane.minimum.w}", h: "{sizing.controlDataPlane.minimum.h}" },
   props: {
     title: text("New routes never travel on the request path", titleMeaning),
@@ -160,7 +125,7 @@ export const controlDataPlane = defineBlock({
   build: ({ title, elements, planes: raw, configuration, telemetry, traffic }, kit) => {
     const planes = raw.map((plane) => plane.trim())
     const links = { configuration, telemetry, traffic }
-    twoPlanes(elements, planes, links)
+    const route = twoPlanes(elements, planes, links)
     const { child } = zoneLayout(
       {
         parts: elements,
@@ -170,7 +135,9 @@ export const controlDataPlane = defineBlock({
         growth: kit.number("{sizing.controlDataPlane.growth}"),
         neighboursOnly: true,
         routing: "lanes",
-        plainLabels: true,
+        fields: true,
+        hops: traffic,
+        shaded: route,
         refuse,
       },
       kit,
@@ -193,8 +160,7 @@ export const controlDataPlane = defineBlock({
       },
       children: [
         ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),
-        dashLinks(child, planeLinks(elements, planes, links), requestLine(kit)),
-        keyOf(kit),
+        child,
       ],
     }
   },

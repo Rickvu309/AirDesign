@@ -14,10 +14,13 @@ const routeSample = (name: RouteBlock) =>
 
 function placedRoute(end: doom.Doom, name: RouteBlock, count: number, stepText: string) {
   const layers = doom.slidesOf(end).flatMap((slide) => doom.descendantsOf(end, slide.id))
+  const badges = layers.filter((node) => /^(Route step |Step \d+ number$)/u.test(doom.propOf(node, "name") ?? ""))
+  const onLines = layers.filter(
+    (node) => doom.propOf(node, "geometry")?.kind === "line" && /^\d+\s/u.test(doom.propOf(node, "text")?.chars ?? ""),
+  )
   return (
     layers.some((node) => doom.propOf(node, "origin")?.block === name) &&
-    layers.filter((node) => /^(Route step |Step \d+ number$)/u.test(doom.propOf(node, "name") ?? "")).length ===
-      count &&
+    (badges.length === count || onLines.length === count) &&
     layers.some((node) => doom.propOf(node, "text")?.chars.includes(stepText))
   )
 }

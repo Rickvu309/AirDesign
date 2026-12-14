@@ -117,7 +117,7 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
   opacity: [
     ...each("opacity", [100, 200, 300, 400, 650, 900]),
     ...each("opacity.figure.shade", [0, 1, 2, 3]),
-    ...each("opacity.zoneService", ["plain", "offline", "failed", "boundary", "rule"]),
+    ...each("opacity.zoneService", ["plain", "offline", "failed", "boundary", "rule", "marked"]),
   ],
   chart: each("chart", [
     "barShare",

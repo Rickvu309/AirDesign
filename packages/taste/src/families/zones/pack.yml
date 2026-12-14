@@ -10,11 +10,12 @@ visible_to:
   ]
 public: [index.ts]
 max_public_names: 56
-max_lines: 5670
+max_lines: 6270
 layout: ["*.ts"]
 door:
   index.ts:
     poster-fill.ts: [posterFills]
+    zone-field.ts: [zoneFills]
     poster-marks.ts: [BadgeColors, CardLook, PosterSizes, badge, place, posterIcon, posterSizes, posterText, stepsPanel]
     poster-routes.ts: [Boxed, Rect, routeLinks]
     service-card.ts: [ServiceForm, serviceCard, serviceHeight, serviceLook, wordsFit]
@@ -41,4 +42,3 @@ door:
     zone-poster-page.ts: [PosterMark, zonePosterPage]
     zone-route-look.ts: [routeLook]
     zone-route.ts: [chosenRoute, longestRoute, ownedRoute]
-    zone-dashes.ts: [solidZone]

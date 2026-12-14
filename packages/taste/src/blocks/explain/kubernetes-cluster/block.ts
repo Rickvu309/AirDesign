@@ -1,18 +1,20 @@
 import { BlockPropertyError, choice, counts, items, names, text } from "../../../tree/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { bodyFrame, hostFrame, narrowed } from "../../../families/services/index.js"
+import { bodyFrame, hostFrame, narrowed, stacked } from "../../../families/services/index.js"
 import { zonePosterPage } from "../../../families/zones/index.js"
 import {
   type Cluster,
   clusterParts,
+  clusterRegion,
+  controlPlaneField,
   controlPlaneRow,
   type Limits,
   type Service,
   type Workload,
 } from "./kubernetes-parts.js"
-import { zoneLayout } from "../../../families/zones/index.js"
 import type { Kit } from "../../../parts/index.js"
+import { zoneLayout, zoneFills } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 
 const slide = counts({ roles: 4, services: 2, workloads: 3, pools: 2, namespaces: 2, links: 3 })
@@ -92,11 +94,12 @@ export const kubernetesCluster = defineBlock({
     `Name the cluster in \`cluster\`, spelling out its product once. List the control-plane roles: API server, scheduler, controller manager and the etcd state store. Give each workload its kind (Deployment or StatefulSet), namespace, node group in \`pool\`, desired replica count and Pod label, such as app=payments. Give each Service its namespace and selector; it selects the workloads in its namespace whose label matches. Every namespace runs a workload on every node group. Links carry traffic between Pods and Services, and "payments Pods" names a workload's Pods. The poster draws the first link's path thick, from the Service that selects its source Pods; the other links stay thin. A slide takes two node groups with one namespace, or one node group with two namespaces, up to ${String(slide.workloads)} workloads. Size auto moves a larger cluster to the poster: up to ${String(poster.pools)} node groups, ${String(poster.namespaces)} namespaces, ${String(poster.workloads)} workloads and ${String(poster.services)} Services.`,
   ].join("\n\n"),
   layout: "graph",
+  fill: (props, kit) => (formOf(props) === "poster" ? [] : zoneFills(kit, props)),
   formOf,
   minimum: { w: "{sizing.kubernetesCluster.minimum.w}", h: "{sizing.kubernetesCluster.minimum.h}" },
   props: {
     size: choice(sizes, "auto"),
-    title: text("Only the ledger's Pods run on the memory nodes", titleMeaning),
+    title: text("Payments reads a ledger that runs only on memory nodes", titleMeaning),
     cluster: text("Amazon Elastic Kubernetes Service (EKS) cluster shop-prod"),
     roles: names(roles, { min: 1, max: poster.roles }),
     services: items(["name", "namespace", "selector"], services, { min: 1, max: poster.services, deferMax: true }),
@@ -157,12 +160,36 @@ export const kubernetesCluster = defineBlock({
           ).child,
       )
     }
+    if (kit.number("{sizing.zoneService.fields}") === 0) {
+      const { child } = zoneLayout(
+        {
+          anatomy: true,
+          parts: drawn.parts,
+          zones: drawn.zones,
+          links: drawn.links,
+          limits: { most: slide.pools + 1, across: slide.services + 1 },
+          growth: kit.number("{sizing.kubernetesCluster.growth}"),
+          neighboursOnly: true,
+          routing: "lanes",
+          refuse,
+        },
+        podNames(narrowed(kit, 1)),
+      )
+      return bodyFrame("Kubernetes cluster", [
+        ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),
+        hostFrame(kit, name, [controlPlaneRow(drawn.roles, kit, kit.number("{sizing.kubernetesCluster.role}")), child]),
+      ])
+    }
+    const target = links[0]?.to.trim()
     const { child } = zoneLayout(
       {
-        anatomy: true,
+        fields: true,
         parts: drawn.parts,
-        zones: drawn.zones,
+        zones: drawn.zones.slice(drawn.pools.length),
+        tile: "row",
         links: drawn.links,
+        hops: drawn.links.filter(({ to }) => to.trim() === target),
+        shaded: links[0] === undefined ? [] : [links[0].from.trim(), links[0].to.trim()],
         limits: { most: slide.pools + 1, across: slide.services + 1 },
         growth: kit.number("{sizing.kubernetesCluster.growth}"),
         neighboursOnly: true,
@@ -173,7 +200,9 @@ export const kubernetesCluster = defineBlock({
     )
     return bodyFrame("Kubernetes cluster", [
       ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),
-      hostFrame(kit, name, [controlPlaneRow(drawn.roles, kit, kit.number("{sizing.kubernetesCluster.role}")), child]),
+      clusterRegion(kit, name, [
+        stacked(kit, [controlPlaneField(drawn.roles, kit, kit.number("{sizing.kubernetesCluster.fieldRole}")), child]),
+      ]),
     ])
   },
 })

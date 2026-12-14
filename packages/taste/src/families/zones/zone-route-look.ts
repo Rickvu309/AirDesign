@@ -47,9 +47,11 @@ export function litLines(
     path,
     offline,
     keyFor,
+    hops = [],
   }: {
     readonly links: readonly ZoneLink[]
     readonly path: readonly string[]
+    readonly hops?: readonly { readonly from: string; readonly to: string }[]
     readonly offline: readonly string[]
     readonly keyFor: (name: string) => string
   },
@@ -58,7 +60,7 @@ export function litLines(
   const downed = new Set(
     links.filter(({ from, to }) => offline.includes(from.trim()) || offline.includes(to.trim())).map(named),
   )
-  const lit = new Set(path.slice(1).map((to, at) => named({ from: path[at]!, to })))
+  const lit = new Set([...path.slice(1).map((to, at) => named({ from: path[at]!, to })), ...hops.map(named)])
   const lineOf = (name: string) => name.replace(/ label$/, "")
   return lines.map((line) => routeLook(line, lit.has(lineOf(line.name)), downed.has(lineOf(line.name))))
 }

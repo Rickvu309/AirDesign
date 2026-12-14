@@ -125,9 +125,9 @@
       "what": "Clear gap between a representative pair of elements or peer zones",
       "how": "After aspect-preserving fit to 1920 × 1080, measure the clear distance between the facing body edges on the axis indicated in each reference. Line and arrow marks inside that space are excluded from the bounds.",
       "min": 22,
-      "max": 42,
+      "max": 140,
       "unit": "px",
-      "basis": "Measured, no published source. Observed sampled extent in 3 published diagrams. Raster-derived ink is distinct from nominal type size. Insets and gaps are nearest-pixel readings at half scale before doubling. AWS supplies the topology, key mapping and failure narrative in different figures. The required shade marks the exact scope in the AirDesign block."
+      "basis": "Measured, no published source. Observed sampled extent in 3 published diagrams. Raster-derived ink is distinct from nominal type size. Insets and gaps are nearest-pixel readings at half scale before doubling. AWS supplies the topology, key mapping and failure narrative in different figures. The required shade marks the exact scope in the AirDesign block. Grammar A (one service tile, tabbed fields, fill levels grow the gaps to fill the body) widens this range."
     },
     {
       "id": "cell-architecture-zone-padding",

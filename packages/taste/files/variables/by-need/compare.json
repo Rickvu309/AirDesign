@@ -136,8 +136,8 @@
     "sizing.weightedScoring.minimum.w": 1000
   },
   "wide": {
-    "sizing.migrationCurrentTarget.minimum.w": 1360,
-    "sizing.tenancyModel.minimum.w": 1360,
+    "sizing.migrationCurrentTarget.minimum.w": 1680,
+    "sizing.tenancyModel.minimum.w": 1680,
     "layout.region.equation.h": 360,
     "layout.region.gapAnalysis.name.w": 238,
     "layout.region.gapAnalysis.w": 1120,
