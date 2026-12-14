@@ -92,7 +92,7 @@ const partner = keyed(
   {},
   `{ ${Object.entries(lookNames)
     .map(([key, each]) => `${key}?: ${each.join(" | ")}`)
-    .join(", ")} }: the second person's look in hug, holdHands and piggyback`,
+    .join(", ")} }: the second person's look in hug, holdHands, piggyback and a sword fight`,
 )
 
 const view: Property<Readonly<Record<string, number>>> = {
@@ -120,9 +120,9 @@ const guidance = [
   "Keep look the same in every panel and the same person appears. Change pose, view, shot, expression and gaze per panel. turn 0 faces the reader, 90 shows the profile, 180 the back; tilt above 0 looks down on the person. shot crops to face, bust, waist, knees or full.",
   'Redraw in place with update({ target, props: { expression: "angry", pose: "point" } }). A pose is a name or { name, joints: { rightShoulder: [80, 0, 20] } } in degrees, forward, twist and out, replacing that joint of the named pose. Name a hand per side with hands: { right: "fist" }. marks adds blush, sweat or anger to the face.',
   "Set flow to sweep the hair tips in degrees from vertical. Negative angles sweep left and positive angles sweep right.",
-  'Put a prop in a hand with holding: { right: "katana", left: "katana-sheath" }. The hand closes around the prop\'s grip at every pose and turn. A sword, a furled umbrella, chopsticks or a pen follows the fist; a cup, a bag or an open umbrella stays upright. Raise the forearm for an open umbrella: pose: { name: "stand", joints: { rightShoulder: [40, 0, 10], rightElbow: [110, 0, 0] } }.',
+  'Put a prop in a hand with holding: { right: "katana", left: "katana-sheath" }. The hand closes around the prop\'s grip at every pose and turn. A sword, a furled umbrella, chopsticks or a pen follows the fist; a cup, a bag or an open umbrella stays upright. An open umbrella lifts a hanging arm to hold it overhead and leans its shaft clear of the face.',
   'build: "elderly" is shorter and stooped, with age lines on the face, and wears outfit: "home" (a loose buttoned blouse and trousers) unless you name another; give it hairInk: "tone" or "white" for grey hair.',
-  'One pose acts with a thing or a second person at every turn: ride draws a bicycle under the rider (with: "scooter" or "motorbike"), push walks one, fallOff throws it down, sitOn draws a chair (with: "bench" or "step"), carry holds a box, shoulderBag, piggyback carries a child, hug and holdHands draw a partner (partner: { build, hair, outfit }). bowDeep, bowFolded, confess, confessLetter, kneel and reachOut need nothing. with: "none" leaves the thing out when the panel already draws it; a thing the pose cannot use draws the pose\'s own.',
+  'One pose acts with a thing or a second person at every turn: ride draws a bicycle under the rider (with: "scooter" or "motorbike"), push walks one, fallOff throws it down, sitOn draws a chair (with: "bench" or "step"), carry holds a box, shoulderBag, piggyback carries a child, hug and holdHands draw a partner (partner: { build, hair, outfit }). clash, parry and lunge with: "katana" or "sword" draw a partner in a sword fight, the two blades crossing at one point; turn 90 shows both in profile. lunge alone draws one person. bowDeep, bowFolded, confess, confessLetter, kneel and reachOut need nothing. with: "none" leaves the thing out when the panel already draws it; a thing the pose cannot use draws the pose\'s own.',
   'shot: "hands" is a close-up of the hands and what they hold. Two hands on one umbrella: pose: "holdBoth", holding: { right: "umbrella-open", left: "umbrella-open" } draws one umbrella with both hands on its shaft.',
 ].join("\n\n")
 

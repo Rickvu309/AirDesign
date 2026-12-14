@@ -230,6 +230,19 @@ describe("the character", () => {
       expect(refusal({ pose: "ride", with: vehicle, view: { turn: 45 } })).toBe("accepted")
   })
 
+  it("draws a sword fight between two people in one call", { timeout: 120_000 }, () => {
+    const named = (props: object) => JSON.stringify(tree(props))
+    for (const pose of ["clash", "parry", "lunge"])
+      for (const blade of ["katana", "sword"])
+        for (const turn of [-45, 45, 90])
+          expect(refusal({ pose, with: blade, view: { turn } }), `${pose} ${blade} at ${String(turn)}`).toBe("accepted")
+    expect(named({ pose: "clash" })).toMatch(/Katana/)
+    expect(named({ pose: "clash", with: "sword" })).toMatch(/Western sword/)
+    expect(named({ pose: "lunge" })).not.toMatch(/Katana/)
+    const count = (props: object) => shapes(tree(props) as Node)
+    expect(count({ pose: "clash" })).toBeGreaterThan(count({ pose: "clash", with: "none" }) * 1.6)
+  })
+
   it("keeps its box when an update changes the expression and pose", () => {
     const first = tree({ expression: "smile", pose: "walk" })
     const next = tree({ expression: "angry", pose: "point" })

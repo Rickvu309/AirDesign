@@ -17,9 +17,11 @@ export const thingNames = [
   "bag",
   "child",
   "partner",
+  "katana",
+  "sword",
 ] as const
 export type ThingName = (typeof thingNames)[number]
-const acts = ["ride", "push", "fall", "seat", "carry", "bag", "back", "hug", "hands"] as const
+const acts = ["ride", "push", "fall", "seat", "carry", "bag", "back", "hug", "hands", "duel"] as const
 export type Act = (typeof acts)[number]
 
 type Spec = readonly (string | number)[]

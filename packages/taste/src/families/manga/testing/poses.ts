@@ -118,6 +118,10 @@ export const actRows: readonly Partial<CharacterSpec>[] = [
   { pose: { name: "confessLetter", joints: {} }, expression: "embarrassed" },
   { pose: { name: "kneel", joints: {} } },
   { pose: { name: "reachOut", joints: {} }, expression: "determined" },
+  { pose: { name: "clash", joints: {} }, with: "katana", expression: "angry" },
+  { pose: { name: "clash", joints: {} }, with: "sword", expression: "determined" },
+  { pose: { name: "parry", joints: {} }, with: "katana", expression: "determined" },
+  { pose: { name: "lunge", joints: {} }, with: "sword", expression: "angry" },
 ]
 
 export function actCells(rows: readonly Partial<CharacterSpec>[], cell = { w: 260, h: 300 }): readonly Cell[] {

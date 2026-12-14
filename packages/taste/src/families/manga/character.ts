@@ -4,11 +4,11 @@ import type { Clothes } from "./garments.js"
 import { mangaFacts as f } from "./facts.js"
 import { type HairInk, type HairStyle, drawHair } from "./hair.js"
 import { type HandShape, drawHand } from "./hands.js"
-import { type HeldName, gripAt, gripOf, heldStrokes } from "./held.js"
+import { type HeldName, bladeOf, gripAt, gripOf, heldStrokes, raiseOf } from "./held.js"
 import { type EyeStyle, type Expression, type Mark, drawHead } from "./head.js"
 import { type Piece, type Stroke, inked, moved } from "./ink.js"
 import { type OutfitName, dress, outfitOf } from "./outfits.js"
-import { type Partner, type PoseName, poses, thingOf } from "./poses.js"
+import { type Partner, type PoseName, bladeFor, poses, thingOf } from "./poses.js"
 import {
   type Angles,
   type Joint,
@@ -74,7 +74,8 @@ export const characterCaps = {
 export function characterCap(spec: CharacterSpec): number {
   const preset = poses[spec.pose.name]
   const thing = thingOf(spec.pose.name, spec.with)
-  const held = Object.keys({ ...preset.holding, ...spec.holding }).length
+  const armed = bladeFor(spec.pose.name, thing) === undefined ? 0 : 2
+  const held = Object.keys({ ...preset.holding, ...spec.holding }).length + armed
   const extra = thing === undefined ? 0 : preset.partner === undefined ? f.thingLayers : f.layers
   return f.layers + f.heldLayers * held + extra
 }
@@ -105,11 +106,37 @@ function posed(spec: CharacterSpec) {
       return [joint, [a[0] + b[0], a[1] + b[1], a[2] + b[2]] as const]
     }),
   )
-  const angles: Angles = { ...stooped, ...fit, ...spec.pose.joints }
-  const holding = { ...preset.holding, ...spec.holding }
+  const given: Angles = { ...stooped, ...fit, ...spec.pose.joints }
+  const shaped = { ...preset.hands, ...spec.pose.hands }
+  const holding: Held = { ...preset.holding, ...armed(bladeFor(spec.pose.name, thing), shaped), ...spec.holding }
   const gripped = Object.fromEntries(Object.keys(holding).map((side) => [side, "grip" as const]))
-  const hands = { ...preset.hands, ...gripped, ...spec.pose.hands }
+  const hands = { ...shaped, ...gripped, ...spec.pose.hands }
+  const hanging = skeletonOf(build, given)
+  const angles: Angles = { ...given, ...raised(holding, hanging, spec.pose.joints) }
   return { build, preset, thing, holding, hands, angles, skeleton: skeletonOf(build, angles) }
+}
+
+type Held = Partial<Record<Side, HeldName>>
+
+const armed = (blade: HeldName | undefined, hands: Partial<Readonly<Record<Side, HandShape>>>): Held =>
+  blade === undefined ? {} : { right: blade, ...(hands.left === "grip" ? { left: blade } : {}) }
+
+function raised(holding: Held, skeleton: Skeleton, asked: Angles): Angles {
+  if (holding.left !== undefined && holding.left === holding.right) return {}
+  return Object.fromEntries(
+    sides.flatMap((side) => {
+      const kind = holding[side]
+      const raise = kind === undefined ? undefined : raiseOf(kind)
+      const { joints } = skeleton
+      if (raise === undefined || asked[`${side}Shoulder`] !== undefined || asked[`${side}Elbow`] !== undefined)
+        return []
+      if (joints[`${side}Wrist`].at[1] >= joints.chest.at[1]) return []
+      return [
+        [`${side}Shoulder`, raise[0]],
+        [`${side}Elbow`, raise[1]],
+      ]
+    }),
+  )
 }
 
 const pointOf = (skeleton: Skeleton, name: string, view: View): Vec3 => {
@@ -129,8 +156,22 @@ function mirrored(angles: Angles): Angles {
   )
 }
 
+type Blade = { readonly at: Vec3; readonly toward: Vec3; readonly reach: number }
+
+function crossed(main: Blade, other: Blade, rise: number): Vec3 {
+  if (Math.abs(other.toward[1]) >= Math.abs(main.toward[1])) {
+    const p = plus(main.at, scaled(main.toward, main.reach))
+    const q = plus(other.at, scaled(other.toward, (p[1] - rise - other.at[1]) / other.toward[1]))
+    return [p[0] - q[0], rise, p[2] - q[2]]
+  }
+  const q = plus(other.at, scaled(other.toward, other.reach))
+  const p = plus(main.at, scaled(main.toward, (q[1] + rise - main.at[1]) / main.toward[1]))
+  return [p[0] - q[0], rise, p[2] - q[2]]
+}
+
 function partnerOf(spec: CharacterSpec, partner: Partner, main: Skeleton, view: View): Figure {
-  const preset = poses[spec.pose.name]
+  const name = (partner.pose ?? spec.pose.name) as PoseName
+  const preset = poses[name]
   const look = { ...spec.look, ...partnerLook, build: partner.build ?? spec.look.build, ...spec.partner } as Look
   const joints = partner.joints ?? (partner.mirror === true ? mirrored(preset.joints) : preset.joints)
   const hands =
@@ -138,18 +179,36 @@ function partnerOf(spec: CharacterSpec, partner: Partner, main: Skeleton, view: 
   const own: CharacterSpec = {
     ...spec,
     look,
-    pose: { name: spec.pose.name, joints: { ...still, ...joints }, hands },
+    pose: { name, joints: { ...still, ...joints }, hands },
     view: { ...spec.view, turn: spec.view.turn + partner.turn },
-    holding: {},
+    holding: armed(bladeFor(spec.pose.name, thingOf(spec.pose.name, spec.with)), hands),
     with: "none",
   }
   const { skeleton } = posed(own)
+  const turn = about.y(partner.turn)
   const [ox = 0, oy = 0, oz = 0] = partner.shift
-  const at = plus(
-    plus(pointOf(main, partner.from, view), [ox, oy, oz]),
-    scaled(apply(about.y(partner.turn), pointOf(skeleton, partner.to, own.view)), -1),
-  )
   const lowest = ({ joints }: Skeleton) => Math.min(joints.leftToe.at[1], joints.rightToe.at[1])
+  const blade = own.holding?.right
+  const bladed = (skeleton: Skeleton, side: string, view: View) =>
+    blade === undefined
+      ? undefined
+      : bladeOf(blade, side as Side, {
+          wrist: skeleton.joints[`${side as Side}Wrist`],
+          hand: skeleton.build.hand,
+          view,
+        })
+  const [mine, theirs] = [bladed(main, partner.from, view), bladed(skeleton, partner.to, own.view)]
+  const at =
+    partner.cross === true && mine !== undefined && theirs !== undefined
+      ? crossed(
+          mine,
+          { ...theirs, at: apply(turn, theirs.at), toward: apply(turn, theirs.toward) },
+          lowest(main) - lowest(skeleton),
+        )
+      : plus(
+          plus(pointOf(main, partner.from, view), [ox, oy, oz]),
+          scaled(apply(turn, pointOf(skeleton, partner.to, own.view)), -1),
+        )
   const placed: Vec3 = partner.ground === true ? [at[0], lowest(main) - lowest(skeleton), at[2]] : at
   const [dx, dy, dz] = project(placed, view)
   const figure = figureOf(own)
@@ -251,7 +310,7 @@ export function figureOf(spec: CharacterSpec): Figure {
     const drawn = drawHand(hands[side], side, { wrist, size: build.hand, view })
     pieces.push({ ...drawn, depth: arm + f.smallest * f.middle, group })
   }
-  const marks: Record<string, Flat> = { head: at }
+  const marks: Record<string, Flat> = { head: at, face: at }
   for (const side of sides)
     marks[`${side}Grip`] = gripOf(side, { wrist: skeleton.joints[`${side}Wrist`], hand: build.hand, view }).at
   const [left, right] = [marks.leftGrip!, marks.rightGrip!]
@@ -264,7 +323,12 @@ export function figureOf(spec: CharacterSpec): Figure {
     if (kind === undefined || (shared && side === "left")) continue
     held.push({
       side,
-      strokes: heldStrokes(kind, side, { wrist: skeleton.joints[`${side}Wrist`], hand: build.hand, view }),
+      strokes: heldStrokes(kind, side, {
+        wrist: skeleton.joints[`${side}Wrist`],
+        hand: build.hand,
+        view,
+        face: { at, near },
+      }),
     })
   }
   for (const [name, joint] of Object.entries(skeleton.joints)) {
