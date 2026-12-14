@@ -68,9 +68,10 @@ export function roomFor(
             ? kit.number("{space.600}")
             : Math.max(minimumGap, labels.get(member.high) ?? 0),
         )
-      const even = evenly
-        ? sized.map((entry) => (entry.member.kind === "zone" ? { ...entry, width: zoneWidth } : entry))
-        : sized
+      const even =
+        evenly || !outer
+          ? sized.map((entry) => (entry.member.kind === "zone" ? { ...entry, width: zoneWidth } : entry))
+          : sized
       const bottomInset = Math.max(
         0,
         ...even.map(({ member, inner, bandInset }) =>
