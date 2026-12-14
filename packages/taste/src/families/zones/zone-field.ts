@@ -218,7 +218,6 @@ const step = "{sizing.zoneService.step}"
 const stack = "{sizing.zoneService.stack}"
 const tile = "{sizing.zoneService.tile}"
 const widen = "{sizing.zoneService.widen}"
-const fields = "{sizing.zoneService.fields}"
 const fieldRoom = "{sizing.zoneService.fieldRoom}"
 const stepLines = "{sizing.zoneService.stepLines}"
 const gaps = ["{gap.group}", "{space.500}", "{sizing.zoneService.rowGap}"]
@@ -245,7 +244,6 @@ const textsOf = (value: unknown): readonly string[] =>
 export const zoneFallback = (kit: Kit): readonly Kit[] => [
   kit,
   leveled(kit, { [stepLines]: 2 }, kit.number("{sizing.zoneService.tight}")),
-  leveled(kit, { [fields]: 0 }, 1),
 ]
 
 export function zoneGrowth(kit: Kit, props: unknown): readonly Kit[] {
@@ -275,4 +273,7 @@ export function zoneGrowth(kit: Kit, props: unknown): readonly Kit[] {
   ]
 }
 
-export const zoneFills = (kit: Kit, props: unknown): readonly Kit[] => [...zoneGrowth(kit, props), ...zoneFallback(kit)]
+export function zoneFills(kit: Kit, props: unknown): readonly Kit[] {
+  const growth = zoneGrowth(kit, props)
+  return growth.length === 0 ? [] : [...growth, ...zoneFallback(kit)]
+}

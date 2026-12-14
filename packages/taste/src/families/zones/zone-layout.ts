@@ -385,7 +385,7 @@ export function zoneLayout(
       cardsIn,
       keyFor,
       fixed ? top : 0,
-      side,
+      walkRoom > 0 ? { ...side, r: side.r + (row.width % 2) } : side,
       kit,
       fields
         ? zones.length === 0

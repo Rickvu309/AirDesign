@@ -120,18 +120,15 @@ describe("zone fields", () => {
     expect(paper(find(drawn, "Cell 2 tab")?.at(-1))).toBe(true)
   })
 
-  it("ends its fill levels with the plain slide, a tighter one, and the earlier drawing for data that fits nothing else", () => {
+  it("ends its growth with the plain slide and a tighter one, and grows nothing for words too long to grow", () => {
     for (const format of formats) {
       const theme = styles[0]!.theme
       const kit = kitFor({ name: "zone-fixture" }, { theme, variables: variablesOf(theme, format.size) })
-      for (const props of [{ name: "Router" }, { name: "x".repeat(200) }]) {
-        const levels = zoneFills(kit, props)
-        const [plain, tight, last] = levels.slice(-3)
-        expect(plain).toBe(kit)
-        expect(tight!.number("{gap.group}")).toBeLessThan(kit.number("{gap.group}"))
-        expect(tight!.number("{sizing.zoneService.fields}")).toBe(1)
-        expect(last!.number("{sizing.zoneService.fields}")).toBe(0)
-      }
+      const [plain, tight] = zoneFills(kit, { name: "Router" }).slice(-2)
+      expect(plain).toBe(kit)
+      expect(tight!.number("{gap.group}")).toBeLessThan(kit.number("{gap.group}"))
+      expect(tight!.number("{sizing.zoneService.stepLines}")).toBe(2)
+      expect(zoneFills(kit, { name: "x".repeat(200) })).toEqual([])
     }
   })
 
