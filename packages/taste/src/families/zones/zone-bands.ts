@@ -321,8 +321,12 @@ type BandCards = (band: string, field: { readonly x: number; readonly y: number 
 
 function bandField(kit: Kit, name: string, icon: string, { x, y, w, h }: BandRect, held: readonly Child[]): Child {
   const tab = kit.number("{sizing.zoneService.tab}")
-  const pad = kit.number("{space.300}")
   const status = kit.number("{sizing.zoneService.status}")
+  const lead = icon === "" ? 0 : status + kit.number("{sizing.zoneService.statusGap}")
+  const pad = Math.max(
+    0,
+    Math.min(kit.number("{space.300}"), Math.floor((w - lead - Math.ceil(kit.labelSize(name, "label").w)) / 2)),
+  )
   const mark: readonly TemplateNode[] = icon === "" ? [] : [statusMark(`${name} icon`, icon, status)]
   const paper = [{ kind: "solid", color: { var: "background2" } }] as const
   return drawBlock({
@@ -341,7 +345,11 @@ function bandField(kit: Kit, name: string, icon: string, { x, y, w, h }: BandRec
           layout: {
             mode: "row",
             gap: kit.number("{sizing.zoneService.statusGap}"),
-            padding: { ...noPadding, l: icon === "" ? pad : kit.number("{sizing.zoneService.statusInset}"), r: pad },
+            padding: {
+              ...noPadding,
+              l: icon === "" ? pad : Math.min(pad, kit.number("{sizing.zoneService.statusInset}")),
+              r: pad,
+            },
             align: "center-left",
           },
         },

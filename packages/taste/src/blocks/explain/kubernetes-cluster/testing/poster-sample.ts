@@ -11,7 +11,7 @@ const workload = (name: string, kind: string, namespace: string, pool: string, r
 
 export const kubernetesClusterPoster: Sample = {
   size: "poster",
-  title: "The payments Pods reach their ledger only on the memory-optimised nodes",
+  title: "Payments reads a ledger that runs only on memory-optimised nodes",
   services: [
     { name: "checkout", namespace: "shop", selector: "app=checkout" },
     { name: "payments", namespace: "payments", selector: "app=payments" },

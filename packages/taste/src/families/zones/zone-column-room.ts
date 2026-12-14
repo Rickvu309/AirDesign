@@ -34,34 +34,43 @@ export function roomFor(
     readonly inset: number
     readonly icon: number
     readonly tab?: number
+    readonly columnTab?: number
   },
 ) {
-  const { bands, side, bandParents, inset, icon, tab = 0 } = options
+  const { bands, side, bandParents, inset, icon, tab = 0, columnTab = tab } = options
   const minimumCard = kit.number("{sizing.serviceCard.w}")
   const minimumGap = kit.number(bands ? "{space.600}" : "{space.1600}")
-  const heading = (name: string) => Math.ceil(kit.labelSize(keyFor(name), "label").w) + tab
-  const size = (scale: number) => {
+  const heading = (name: string, padding: number) => Math.ceil(kit.labelSize(keyFor(name), "label").w) + padding
+  const depth = ({ members }: Row): number =>
+    Math.max(0, ...members.map(({ member, inner }) => (member.kind === "zone" ? 1 + depth(inner) : 0)))
+  const room = kit.number("{layout.region.body.w}") - side.l - side.r
+  const size = (scale: number, evenly = true, tabbed = tab) => {
     const card = Math.floor(minimumCard * scale)
     const lay = (members: readonly Member[], outer: boolean): Row => {
       const sized = members.map((member): Sized => {
         if (member.kind === "layer") {
-          const width = outer ? Math.max(card, heading(member.name)) : card
+          const width = outer ? Math.max(card, heading(member.name, Math.min(columnTab, tabbed))) : card
           return { member, width, inner: { members: [], gaps: [], width: card, bottomInset: 0 }, bandInset: 0 }
         }
         const inner = lay(member.children, false)
-        const named = heading(member.name) + (member.icon === "" ? 0 : icon)
+        const named =
+          heading(member.name, depth(inner) < 2 && !bandParents.has(member.name) ? tabbed : 0) +
+          (member.icon === "" ? 0 : icon)
         const bandInset = bandParents.has(member.name) ? inset : 0
-        return { member, width: 2 * (inset + bandInset) + Math.max(inner.width, named), inner, bandInset }
+        const edges = tab > 0 && depth(inner) >= 2 ? 0 : 2 * (inset + bandInset)
+        return { member, width: Math.max(edges + inner.width, tab > 0 ? named : edges + named), inner, bandInset }
       })
       const zoneWidth = Math.max(0, ...sized.flatMap(({ member, width }) => (member.kind === "zone" ? [width] : [])))
-      const even = sized.map((entry) => (entry.member.kind === "zone" ? { ...entry, width: zoneWidth } : entry))
-      const gaps = even
+      const gaps = sized
         .slice(0, -1)
         .map(({ member }) =>
           tab > 0 && !labels.has(member.high)
             ? kit.number("{space.600}")
             : Math.max(minimumGap, labels.get(member.high) ?? 0),
         )
+      const even = evenly
+        ? sized.map((entry) => (entry.member.kind === "zone" ? { ...entry, width: zoneWidth } : entry))
+        : sized
       const bottomInset = Math.max(
         0,
         ...even.map(({ member, inner, bandInset }) =>
@@ -77,17 +86,24 @@ export function roomFor(
     }
     return { card, row: lay(members, true) }
   }
-  const room = kit.number("{layout.region.body.w}") - side.l - side.r
   const compact = kit.number(bands ? "{space.600}" : "{space.200}") / minimumCard
-  let low = size(1).row.width <= room ? 1 : 1 - compact
-  let high = growth
-  if (size(high).row.width <= room) return size(high)
-  while ((high - low) * minimumCard > 1) {
-    const middle = (low + high) / 2
-    if (size(middle).row.width <= room) low = middle
-    else high = middle
+  const fit = (evenly: boolean, tabbed = tab) => {
+    let low = size(1, evenly, tabbed).row.width <= room ? 1 : 1 - compact
+    let high = growth
+    if (size(high, evenly, tabbed).row.width <= room) return size(high, evenly, tabbed)
+    while ((high - low) * minimumCard > 1) {
+      const middle = (low + high) / 2
+      if (size(middle, evenly, tabbed).row.width <= room) low = middle
+      else high = middle
+    }
+    return size(low, evenly, tabbed)
   }
-  return size(low)
+  const tries = [() => fit(true), () => fit(false), () => fit(false, Math.min(tab, 2 * kit.number("{space.100}")))]
+  const floor = Math.floor(minimumCard * (1 - compact))
+  const fits = (laid: ReturnType<typeof fit>) => laid.row.width <= room && laid.card > floor
+  const first = tries[0]!()
+  if (tab === 0 || fits(first)) return first
+  return tries.slice(1).reduce((laid, next) => (fits(laid) ? laid : next()), first)
 }
 
 export function zoneBottoms({ members }: Row, inset: number): readonly ColumnZone[] {

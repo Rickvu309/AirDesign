@@ -21,6 +21,7 @@
   "sizing.rows.text.w": 176,
   "sizing.zoneService.tile": 96,
   "sizing.zoneService.grownTile": 110,
-  "sizing.zoneService.fields": 0,
-  "sizing.zoneService.compactTile": 88
+  "sizing.zoneService.compactTile": 88,
+  "sizing.zoneService.rowTile": 64,
+  "sizing.zoneService.narrowest": 180
 }

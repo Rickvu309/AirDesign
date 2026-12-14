@@ -12,8 +12,15 @@ import { textLayer } from "../../parts/index.js"
 
 const paper = [{ kind: "solid", color: { var: "background2" } }] as const
 
-function tabOf(kit: Kit, name: string, height: number, paint: readonly (typeof paper)[number][]): TemplateNode {
-  const pad = kit.number("{space.300}")
+function tabOf(
+  kit: Kit,
+  name: string,
+  height: number,
+  paint: readonly (typeof paper)[number][],
+  width = Number.POSITIVE_INFINITY,
+): TemplateNode {
+  const room = Math.floor((width - Math.ceil(kit.labelSize(name, "label").w)) / 2)
+  const pad = Math.max(0, Math.min(kit.number("{space.300}"), room))
   return {
     type: "frame",
     name: `${name} tab`,
@@ -54,7 +61,7 @@ export function tabbedField(
       layout: { mode: "column", gap: 0, padding: noPadding, align: "top-left" },
     },
     children: [
-      ...(bare ? [] : [tabOf(kit, name, tab, paint)]),
+      ...(bare ? [] : [tabOf(kit, name, tab, paint, width)]),
       {
         type: "frame",
         name: `${name} field`,
@@ -96,7 +103,7 @@ export function zoneField(kit: Kit, { name, width, head, inset, content, place }
       layout: { mode: "column", gap: 0, padding: noPadding, align: "top-left" },
     },
     children: [
-      tabOf(kit, name, tab, paper),
+      tabOf(kit, name, tab, paper, width),
       {
         type: "frame",
         name: `${name} field`,
@@ -211,6 +218,7 @@ const step = "{sizing.zoneService.step}"
 const stack = "{sizing.zoneService.stack}"
 const tile = "{sizing.zoneService.tile}"
 const widen = "{sizing.zoneService.widen}"
+const fields = "{sizing.zoneService.fields}"
 const gaps = ["{gap.group}", "{space.500}", "{sizing.zoneService.rowGap}"]
 
 const leveled = (kit: Kit, set: Readonly<Record<string, number>>, spread: number): Kit => ({
@@ -229,6 +237,7 @@ const textsOf = (value: unknown): readonly string[] =>
         : []
 
 export function zoneFills(kit: Kit, props: unknown): readonly Kit[] {
+  const fallback = [kit, leveled(kit, {}, kit.number("{sizing.zoneService.tight}")), leveled(kit, { [fields]: 0 }, 1)]
   const texts = textsOf(props)
   const longest = Math.max(0, ...texts.flatMap((text) => text.split(/\s+/u).map((word) => word.length)))
   const total = texts.reduce((sum, text) => sum + text.length, 0)
@@ -238,7 +247,7 @@ export function zoneFills(kit: Kit, props: unknown): readonly Kit[] {
     widest > kit.number("{sizing.zoneService.words}") ||
     total > kit.number("{sizing.zoneService.fillText}")
   )
-    return []
+    return fallback
   const wide = kit.number("{sizing.zoneService.spread}")
   const half = (1 + wide) / 2
   const grown = kit.number("{sizing.zoneService.grownTile}")
@@ -248,5 +257,6 @@ export function zoneFills(kit: Kit, props: unknown): readonly Kit[] {
     leveled(kit, { [step]: 1, [widen]: wider }, wide),
     leveled(kit, { [step]: 1, [widen]: wider }, half),
     leveled(kit, { [step]: 1, [widen]: wider }, 1),
+    ...fallback,
   ]
 }
