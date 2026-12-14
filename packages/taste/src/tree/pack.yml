@@ -11,6 +11,7 @@ door:
     block-props.ts:
       [
         AreaPoint,
+        Cast,
         Emphasis,
         Entry,
         Finding,

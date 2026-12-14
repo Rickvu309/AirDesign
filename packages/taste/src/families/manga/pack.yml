@@ -28,5 +28,6 @@ door:
     poses.ts: [poseNames, poseRefusal]
     things.ts: [thingNames]
     near.ts: [characterNear]
+    cast.ts: [characterCast]
     outfits.ts: [outfitNames]
     skeleton.ts: [poseJoints]

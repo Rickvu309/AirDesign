@@ -22,6 +22,7 @@ describe("the taste entry", () => {
       "brandColor",
       "brandProblems",
       "callBudgetsFrom",
+      "castOf",
       "drawingAt",
       "figureProblems",
       "figureWords",

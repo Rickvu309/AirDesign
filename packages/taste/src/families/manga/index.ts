@@ -1,4 +1,5 @@
 export { characterAliases } from "./aliases.js"
+export { characterCast } from "./cast.js"
 export {
   type BuildName,
   type CharacterSpec,

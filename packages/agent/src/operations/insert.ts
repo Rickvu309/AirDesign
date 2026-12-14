@@ -7,6 +7,7 @@ import { blockPictures, expanded, roomOf } from "../block-edit.js"
 import { blockFreeBox, freeBelow, spareBack, underTitle } from "../block-free-box.js"
 import { belowMinimum, grownNote, grownToMinimum, leastSizing, roomOfParent } from "../box-minimum.js"
 import { deckPicturesAndIcons, deckPlace, drawnFromDeck } from "../deck-redraw.js"
+import { castProps, followCast } from "../cast.js"
 import { blockIconRefusal } from "../icon-names.js"
 import { pasteBox } from "../kit-paste.js"
 import { defineOperation, roots, type OperationContext } from "../operation.js"
@@ -36,7 +37,8 @@ async function insertBlock(at: OperationContext, fields: Readonly<Record<string,
   const { kind: _kind, block: name, parent, box: rawBox, ...asked } = fields
   if (typeof name === "string" && drawnFromDeck({ block: name, props: {} })) return insertDeckBlock(at, fields)
   const near = nearestOf(name, asked)
-  const props = await blockPictures(at, name, near.props)
+  const cast = castProps(at.view, String(name), near.props)
+  const props = await blockPictures(at, name, cast.props)
   const pasted = pasteBox(rawBox)
   if ("fields" in pasted) at.refuse(pasted)
   const drawn = (room?: Partial<doom.Props["box"]>, free?: number, top = false) =>
@@ -113,8 +115,10 @@ async function insertBlock(at: OperationContext, fields: Readonly<Record<string,
   const short = belowMinimum(String(name), (piece.props as Partial<doom.Props>).sizing, box, layout)
   if (short !== undefined) at.refuse(short)
   const added = roots(at, await at.step({ op: "paste", parent: into.id, piece, box }))
+  await followCast(at, String(name), cast.changed, added[0])
   at.swapped([
     ...near.notes,
+    ...cast.notes,
     ...(least === undefined || added[0] === undefined ? [] : [grownNote(String(name), added[0], box)]),
   ])
   return added

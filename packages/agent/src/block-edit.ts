@@ -1,8 +1,10 @@
 import { readStoredPicture } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
-import { BlockPropertyError, picturesOf } from "@airdesign/taste"
+import { BlockPropertyError, picturesOf, rebuildOf } from "@airdesign/taste"
 
 import { refused } from "./answer.js"
+import { redrawRoom } from "./block-free-box.js"
+import { blockIconRefusal } from "./icon-names.js"
 import { pictureProblem, storedAssets } from "./named-image.js"
 import type { OperationContext } from "./operation.js"
 
@@ -43,4 +45,22 @@ export async function blockPictures(at: OperationContext, name: unknown, raw: un
     if (problem !== undefined) at.refuse(problem)
   }
   return picturesOf(name, raw, storedAssets(found)).props
+}
+
+export async function redrawBlock(at: OperationContext, node: doom.Node, given: unknown, asked: unknown = given) {
+  const origin = doom.propOf(node, "origin")!
+  const { room, top } = redrawRoom(at.view, node)
+  const { base, next } = expanded(at, "props", origin.block, ({ theme, size, values }) => {
+    try {
+      return rebuildOf(origin, given, { theme, size, values, room, ...(top ? { top } : {}) })
+    } catch (error) {
+      if (!(error instanceof BlockPropertyError) || error.wider === undefined || error.wider <= (room.w ?? 0))
+        throw error
+      const widen = `update({ target: "${node.id}", box: { w: ${String(error.wider)} } })`
+      throw new BlockPropertyError(error.field, `${error.message} Widen it first, in the same script: ${widen}`)
+    }
+  })
+  const unknownIcon = blockIconRefusal(next, asked, ["props"])
+  if (unknownIcon !== undefined) return at.refuse(unknownIcon)
+  await at.step({ op: "rebuild", target: node.id, base, next })
 }
