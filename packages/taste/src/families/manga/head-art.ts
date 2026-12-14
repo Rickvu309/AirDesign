@@ -92,6 +92,10 @@ export const extras = {
   laugh: [line("Cheek", "M-.43 .45L-.33 .31M-.32 .48L-.22 .34M-.19 .47L-.11 .35", pens.detail)],
   scared: [line("Sweat", "M-.61 .36Q-.83 .76 -.62 .76Q-.46 .74 -.61 .36Z", pens.detail)],
 }
+export const aged = [
+  line("Age line", "M-.42 .44Q.02 .62 .42 .44M-.62 -.02L-.86 -.12M-.6 .1L-.84 .14", pens.soft),
+  line("Age line", "M.46 .8Q.22 1.06 .2 1.46", pens.detail),
+]
 export const ear = [
   line("Ear", "M.04 -.05C-.01 -.15 -.1 -.09 -.06 .01Q-.04 .1 .01 .11Q.04 .11 .05 .07", pens.contour, "paper"),
   fill("Concha", "M-.04 -.02Q-.01 -.06 .02 .01L0 .07L-.02 .02Z", "tone"),

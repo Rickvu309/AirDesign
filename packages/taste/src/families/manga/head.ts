@@ -2,7 +2,7 @@ import { shapes as reactions } from "../effects/index.js"
 import art from "./face.json" with { type: "json" }
 import { eye, openEye, eyebrow, warp } from "./eyes.js"
 import { mangaFacts as facts } from "./facts.js"
-import { ear, extras, mouths, line, fill } from "./head-art.js"
+import { aged, ear, extras, mouths, line, fill } from "./head-art.js"
 import { clamp, headFrame, landmarkAt, mix } from "./head-view.js"
 import { type Stroke, placed } from "./ink.js"
 import type { Flat, View } from "./view.js"
@@ -29,6 +29,7 @@ type HeadSpec = {
   readonly expression: Expression
   readonly gaze: Flat
   readonly marks: readonly Mark[]
+  readonly aged?: boolean
 }
 export type HeadArt = {
   readonly behind: readonly Stroke[]
@@ -73,7 +74,7 @@ const mouthOf = (expression: Expression) =>
 
 export const faceArt = { art, ear, extras, mouthOf, silhouette, landmarkAt, eye, eyebrow, openEye, warp }
 
-export function drawHead({ eyes, expression, gaze, marks: shown }: HeadSpec, view: View): HeadArt {
+export function drawHead({ eyes, expression, gaze, marks: shown, aged: old = false }: HeadSpec, view: View): HeadArt {
   const { jaw: bone, eye: lens, mouth: lips, nose: bridge } = art
   const { turn, side, nod, pitch, landmark, ear: near, farEar } = headFrame(view)
   const roll = placed({ at: [0, 0], scale: 1, angle: view.lean + side * nod, flip: side < 0 })
@@ -157,6 +158,7 @@ export function drawHead({ eyes, expression, gaze, marks: shown }: HeadSpec, vie
       }
     }
   }
+  if (old) cheeks(aged, false)
   if (Object.hasOwn(extras, expression)) cheeks(extras[expression as keyof typeof extras], expression === "scared")
   for (const kind of ["blush", "tears", "sweat"] as const) {
     if (!shown.includes(kind)) continue

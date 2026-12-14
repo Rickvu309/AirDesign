@@ -93,6 +93,27 @@ describe("the character", () => {
     for (const shot of shots) expect(shapes(tree({ shot, view: { turn: -45 }, marks }))).toBeLessThanOrEqual(120)
   })
 
+  it("puts a named prop in each hand and stays under its layer cap", { timeout: 60_000 }, () => {
+    const names = (node: Node & { readonly name?: string }): string[] => [
+      ...(node.name === undefined ? [] : [node.name]),
+      ...(node.children ?? []).flatMap(names),
+    ]
+    const held = tree({ pose: "swordReady", holding: { right: "katana", left: "katana-sheath" } })
+    expect(names(held)).toContain("Katana")
+    expect(names(held)).toContain("Katana sheath")
+    expect(names(tree({ pose: "swordReady" }))).not.toContain("Katana")
+    for (const pose of ["stand", "walk", "run", "sit", "point", "swordReady"])
+      for (const holding of [
+        { right: "katana", left: "katana-sheath" },
+        { right: "umbrella-open", left: "school-bag" },
+      ])
+        expect(
+          shapes(tree({ pose, holding, look: { outfit: "school" }, marks: ["blush", "sweat"] })),
+        ).toBeLessThanOrEqual(200)
+    expect(refusal({ holding: { right: "lightsaber" } })).toMatch(/katana \| katana-sheath/)
+    expect(refusal({ holding: { tail: "katana" } })).toMatch(/left\?, right\?/)
+  })
+
   it("refuses unknown names and lists the names it knows", () => {
     expect(refusal({ expression: "missing" })).toMatch(/neutral, smile, laugh, angry/)
     expect(refusal({ pose: "dance" })).toMatch(/stand \| walk \| run \| sit \| point/)

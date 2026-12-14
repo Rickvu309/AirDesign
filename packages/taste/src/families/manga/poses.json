@@ -205,13 +205,15 @@
         "spine": [-4, 0, 2],
         "chest": [-4, 0, 4],
         "head": [-4, -14, -2],
-        "leftShoulder": [26, -70, 14],
-        "leftElbow": [112, 0, 0],
-        "rightShoulder": [18, -70, 14],
-        "rightElbow": [118, 0, 0],
+        "leftShoulder": [36, -75, 20],
+        "leftElbow": [94, 0, 0],
+        "rightShoulder": [24, -75, 20],
+        "rightElbow": [96, 0, 0],
         "leftHip": [6, 0, 8],
         "leftKnee": [-8, 0, 0],
-        "rightHip": [0, 0, -2]
+        "rightHip": [0, 0, -2],
+        "leftWrist": [0, 0, -60],
+        "rightWrist": [0, 0, -60]
       },
       "hands": { "left": "relaxed", "right": "relaxed" }
     },

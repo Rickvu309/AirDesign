@@ -1,6 +1,6 @@
 {
   "block": "character",
-  "definition": "sha256:3a69b260b32ac8736abd2f810005a76dd37766b952324c9c573404d961bc918a",
+  "definition": "sha256:750b5e1f76ec4eca476953bf04178064070a46cc2e629e96aa8a83a2a93bbafd",
   "checklist": "sha256:955eb2478a8d8e5ad55fc0fd5d53d5636ee13ef97449881fd31d2e9f61797bd3",
   "judge": {
     "vendor": "anthropic",
@@ -8,29 +8,29 @@
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:b946e7f065959e00e6e3169b83a428a3e2f97b79c04f10bb8d84f7aa7f860f78"
+    "house": "sha256:023b6d8dfdb38156986555cf54f5f943e4ba357a8faaf585868396f9b7f1e8ce"
   },
   "answers": {
     "house": {
       "character-head-count": {
         "answer": "yes",
-        "evidence": "Skull from crown (~y310) to chin (~y400) is about 90px and the figure runs to the shoes at ~y948, roughly 7 heads, in the teen-to-adult range for this schoolgirl."
+        "evidence": "Schoolgirl teen: skull top (~y300) to chin (~y405) is about 105px and the figure runs from ~y297 to the shoe soles at ~y948, roughly 6.2-6.4 heads, close to the 6.5 teen target."
       },
       "character-head-unit": {
         "answer": "yes",
-        "evidence": "Arms hang straight; the sleeve crease marks (elbows) sit at ~y565-580 just above the skirt waist line (~y630), and the wrists/cuffs at ~y650 fall near the midpoint of the ~y300-948 height."
+        "evidence": "Arms hang straight; sleeve elbow creases sit around y570-580 near the sweater hem/waist (~y630), and the cuffs/wrists at ~y645 fall close to the figure's halfway height (~y622)."
       },
       "character-joints-bend": {
         "answer": "yes",
-        "evidence": "Single standing pose: both arms hang straight and both legs are straight columns, with no elbow or knee bent past straight."
+        "evidence": "Single standing pose: both arms hang straight with only small sleeve wrinkles at the elbows and both legs are straight and parallel; no elbow or knee is bent backward past straight."
       },
       "character-line-weight": {
         "answer": "yes",
-        "evidence": "The sweater and arm silhouette has a thick dark outer contour, while inner details such as the bow, buttons, cuff lines and skirt pleats use thin hairlines."
+        "evidence": "The outer outline of sweater, sleeves, hands, skirt and shoes is a thick dark navy stroke, while inner details (collar, bow, sleeve wrinkles, cuffs, skirt pleat edges, eyes) use thin hairlines."
       },
       "character-limbs-joined": {
         "answer": "yes",
-        "evidence": "Sleeves join the shoulders in one closed contour, hands sit closed at the cuffs, and the legs run from under the skirt hem to the shoes with no gaps or loose ends."
+        "evidence": "Sleeves merge into the sweater outline at both shoulders, hands close onto the cuffs, and the legs tuck under the skirt hem and end in socks and shoes with no visible gap or loose end."
       }
     }
   },
@@ -127,6 +127,70 @@
           "character-limbs-joined": {
             "answer": "yes",
             "evidence": "Each sleeve closes at the shoulder and ends in a cuff that meets a closed hand outline, and both legs attach cleanly under the skirt hem with closed outlines, with no loose ends."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:3a69b260b32ac8736abd2f810005a76dd37766b952324c9c573404d961bc918a",
+      "checklist": "sha256:955eb2478a8d8e5ad55fc0fd5d53d5636ee13ef97449881fd31d2e9f61797bd3",
+      "images": {
+        "house": "sha256:b946e7f065959e00e6e3169b83a428a3e2f97b79c04f10bb8d84f7aa7f860f78"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "character-head-count": {
+            "answer": "yes",
+            "evidence": "Skull from crown (~y310) to chin (~y400) is about 90px and the figure runs to the shoes at ~y948, roughly 7 heads, in the teen-to-adult range for this schoolgirl."
+          },
+          "character-head-unit": {
+            "answer": "yes",
+            "evidence": "Arms hang straight; the sleeve crease marks (elbows) sit at ~y565-580 just above the skirt waist line (~y630), and the wrists/cuffs at ~y650 fall near the midpoint of the ~y300-948 height."
+          },
+          "character-joints-bend": {
+            "answer": "yes",
+            "evidence": "Single standing pose: both arms hang straight and both legs are straight columns, with no elbow or knee bent past straight."
+          },
+          "character-line-weight": {
+            "answer": "yes",
+            "evidence": "The sweater and arm silhouette has a thick dark outer contour, while inner details such as the bow, buttons, cuff lines and skirt pleats use thin hairlines."
+          },
+          "character-limbs-joined": {
+            "answer": "yes",
+            "evidence": "Sleeves join the shoulders in one closed contour, hands sit closed at the cuffs, and the legs run from under the skirt hem to the shoes with no gaps or loose ends."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:40663e0e385129b7b11c41d5fdfda1b9017a5fd7898b8179550767e1b176d448",
+      "checklist": "sha256:955eb2478a8d8e5ad55fc0fd5d53d5636ee13ef97449881fd31d2e9f61797bd3",
+      "images": {
+        "house": "sha256:5ee3a308af63926bb5ebaef165253767e3e03df064b48463a38cf0661b9896f1"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "character-head-count": {
+            "answer": "yes",
+            "evidence": "Skull top at about y=297 and chin at about y=400 gives a head of roughly 103px; the figure runs from y=297 to the shoe soles at y=948, about 650px, so roughly 6.3 heads, in line with the 6.5 teen standard for this schoolgirl."
+          },
+          "character-head-unit": {
+            "answer": "yes",
+            "evidence": "Full height midpoint is near y=622; the cuffs and wrists sit at about y=650, just below halfway, and the sleeve crease marks for the elbows are at about y=575, just above the skirt waistline near y=630, so the elbows are near the waist."
+          },
+          "character-joints-bend": {
+            "answer": "yes",
+            "evidence": "Standing front pose with both arms hanging straight and both legs straight and parallel; no elbow or knee is bent backwards or hyperextended, only slight sleeve creases at the elbows."
+          },
+          "character-line-weight": {
+            "answer": "yes",
+            "evidence": "The sweater, sleeves and skirt have a thick dark outer contour, while the interior lines (buttons, bow tie, skirt pleats, cuff lines, face) are thin; the legs use thinner lines than the torso contour, but the silhouette still reads at a glance."
+          },
+          "character-limbs-joined": {
+            "answer": "yes",
+            "evidence": "Both sleeves flow out of the shoulders into one closed sweater outline, hands tuck directly under the cuffs, legs emerge from under the skirt hem, and the shoes sit on the leg ends with no visible gap or loose line end."
           }
         }
       }

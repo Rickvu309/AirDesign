@@ -1,4 +1,4 @@
-import { drawCharacter } from "../character.js"
+import { type CharacterSpec, drawCharacter } from "../character.js"
 import { type HandShape, drawHand, handShapes } from "../hands.js"
 import { inked, moved } from "../ink.js"
 import { type PoseName, poseNames } from "../poses.js"
@@ -77,6 +77,22 @@ export function bodyCells(
           view: { turn, tilt: 0, lean: 0 },
           ...(light === undefined ? {} : { light }),
         },
+        { w: cell.w - 10, h: cell.h - 10 },
+      ),
+    })),
+  )
+}
+
+export const heldPoses = ["stand", "walk", "run", "sit", "point", "swordReady"] as const
+
+export function heldCells(holding: NonNullable<CharacterSpec["holding"]>, cell = { w: 150, h: 260 }): readonly Cell[] {
+  return heldPoses.flatMap((name, i) =>
+    poseTurns.map((turn, t) => ({
+      x: t * cell.w,
+      y: i * cell.h,
+      ...cell,
+      strokes: drawCharacter(
+        { ...sheetBase, holding, pose: { name, joints: {} }, view: { turn, tilt: 0, lean: 0 } },
         { w: cell.w - 10, h: cell.h - 10 },
       ),
     })),

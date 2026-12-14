@@ -15,7 +15,12 @@ const k = counts({
   tuck: 0.93,
   band: 0.52,
   bandDeep: 0.34,
-  lift: 0.05,
+  lift: 0.06,
+  knee: 1.02,
+  sag: 0.3,
+  lap: 0.32,
+  hug: 0.6,
+  upright: 0.3,
   seen: 0.35,
   hipsIn: 0.08,
   turned: 0.15,
@@ -31,28 +36,37 @@ export function skirtOf(skirt: Skirt, skeleton: Skeleton, view: View, light: num
   const waist = lerp(j.pelvis.at, j.spine.at, skirt.waist)
   const x = apply(j.pelvis.turn, [1, 0, 0])
   const z = apply(j.pelvis.turn, [0, 0, 1])
-  const thighs = sides.map((s) => lerp(j[`${s}Hip`].at, j[`${s}Knee`].at, skirt.length))
-  const hem = scaled(plus(thighs[0]!, thighs[1]!), k.half)
-  const axis: Vec3 = [waist[0] - hem[0], waist[1] - hem[1], waist[2] - hem[2]]
-  const axisLength = Math.hypot(...axis) || 1
-  const up: Vec3 = scaled(axis, 1 / axisLength)
-  const dot = z[0] * up[0] + z[1] * up[1] + z[2] * up[2]
-  const forward = plus(z, scaled(up, -dot))
-  const spread =
-    Math.hypot(thighs[0]![0] - thighs[1]![0], thighs[0]![1] - thighs[1]![1], thighs[0]![2] - thighs[1]![2]) / 2
+  const bones = sides.map((s) => {
+    const [hip, knee] = [j[`${s}Hip`].at, j[`${s}Knee`].at]
+    const bone: Vec3 = [knee[0] - hip[0], knee[1] - hip[1], knee[2] - hip[2]]
+    const tilt = 1 - Math.abs(bone[1]) / (Math.hypot(...bone) || 1)
+    const level = Math.max(0, (tilt - k.upright) / (1 - k.upright))
+    const reach = skirt.length + (k.knee - skirt.length) * level
+    return { at: lerp(hip, knee, reach), front: apply(j[`${s}Hip`].turn, [0, 0, 1]), level }
+  })
+  const [left, right] = [bones[0]!, bones[1]!]
+  const hem = scaled(plus(left.at, right.at), k.half)
+  const level = (left.level + right.level) * k.half
+  const axisLength = Math.hypot(waist[0] - hem[0], waist[1] - hem[1], waist[2] - hem[2]) || 1
+  const spread = Math.hypot(left.at[0] - right.at[0], left.at[1] - right.at[1], left.at[2] - right.at[2]) / 2
   const drop = Math.min(1, axisLength / (skeleton.build.thigh * skirt.length + girth * k.drop))
-  const [rx, rz] = [Math.max(skirt.flare * girth * drop, spread + girth * k.room), skirt.flare * girth * k.depth]
+  const rx = Math.max(skirt.flare * girth * drop, spread + girth * k.room)
+  const rz = girth * (skirt.flare * k.depth + (k.lap - skirt.flare * k.depth) * level)
   const count = skirt.pleats * 2
   const rim = Array.from({ length: count + 1 }, (_, i) => {
     const a = (i / count) * Math.PI * 2
     const [c, s] = [Math.cos(a), Math.sin(a)]
     const inner = i % 2 === 1
     const tuck = inner ? k.tuck : 1
+    const share = (c + 1) * k.half
+    const centre = lerp(right.at, left.at, share)
+    const front = lerp(right.front, left.front, share)
     const top = plus(waist, plus(scaled(x, c * girth * k.band), scaled(z, s * girth * k.bandDeep)))
-    const low = plus(
-      plus(hem, scaled(up, inner ? girth * k.lift : 0)),
-      plus(scaled(x, c * rx * tuck), scaled(forward, s * rz * tuck)),
-    )
+    const sag: Vec3 = [0, -girth * k.sag * level, 0]
+    const under = s < 0 ? 1 - level : 1
+    const out = plus(scaled(x, c * (rx - spread) * tuck * (1 - level * k.hug)), scaled(front, s * under * rz * tuck))
+    const hang = plus(plus(centre, out), sag)
+    const low = inner ? lerp(hang, top, k.lift) : hang
     const [, , facing] = project(plus(scaled(x, c), scaled(z, s)), view)
     return { top: flat(top, view), low: flat(low, view), facing, normal: [c, s] as const }
   })

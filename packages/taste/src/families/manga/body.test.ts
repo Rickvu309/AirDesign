@@ -77,6 +77,8 @@ describe("the body", () => {
           ]
           for (const part of garments) {
             const found = strokes.filter((stroke) => stroke.name === part && stroke.fill !== undefined)
+            const covered = outfit === "casual" && part.endsWith("shin") && found.every(({ d }) => contours(d) === 0)
+            if (covered) continue
             expect(found.length, `${outfit} ${name} ${turn} ${part}`).toBe(1)
             expect(contours(found[0]!.d), `${outfit} ${name} ${turn} ${part}`).toBe(1)
           }
@@ -98,6 +100,29 @@ describe("the body", () => {
             : Math.max(marks.leftKnee![1], marks.rightKnee![1])
         expect(low, `${name} ${turn} knee`).toBeLessThan(knee)
       }
+  })
+
+  it("drapes a sitting skirt over the thighs to the knee line", () => {
+    for (const turn of [-45, 0, 45, 90]) {
+      const { pieces, marks } = figureOf(posed("sit", turn))
+      const skirt = pieces.flatMap((piece) => piece.strokes).find((stroke) => stroke.name === "Skirt")!
+      for (const side of turn === 90 ? ["left"] : ["left", "right"]) {
+        const [hip, knee] = [marks[`${side}Hip`]!, marks[`${side}Knee`]!]
+        const [dx, dy] = [knee[0] - hip[0], knee[1] - hip[1]]
+        const along = ([x, y]: Flat) => ((x - hip[0]) * dx + (y - hip[1]) * dy) / (dx * dx + dy * dy)
+        expect(Math.max(...ring(skirt.d).map(along)), `${side} at ${String(turn)}`).toBeGreaterThan(0.9)
+      }
+    }
+  })
+
+  it("keeps a running leg kicked back inside its trouser leg", () => {
+    for (const turn of [-45, 0, 35]) {
+      const { pieces } = figureOf(posed("run", turn, "casual"))
+      const shin = pieces.flatMap(({ strokes }) => strokes).find(({ name }) => name === "Right shin")!
+      const seat = pieces.flatMap(({ strokes }) => strokes).find(({ name }) => name === "Hips")!
+      const bare = shin.d.length > 0 ? area(combinePaths("subtract", [shin.d, seat.d])) : 0
+      expect(bare, String(turn)).toBeLessThan(0.01)
+    }
   })
 
   it("dresses a school uniform with long sleeves, a pleated skirt, socks and a collar", () => {

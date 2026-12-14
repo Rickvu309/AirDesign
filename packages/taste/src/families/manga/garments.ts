@@ -187,7 +187,9 @@ export function clothe(
       const bone = unitOf([b[0] - a[0], b[1] - a[1]], [0, 1])
       const foot = across(a, bone, flat(j[`${s}Toe`].at, view), girth * g.cuffReach)
       const [knee, ankle] = [flat(j[`${s}Knee`].at, view), flat(j[`${s}Ankle`].at, view)]
-      const upright = Math.hypot(ankle[0] - knee[0], ankle[1] - knee[1]) > skeleton.build.shin * g.upright
+      const hipFlat = flat(j[`${s}Hip`].at, view)
+      const folded = (knee[0] - hipFlat[0]) * (ankle[0] - knee[0]) + (knee[1] - hipFlat[1]) * (ankle[1] - knee[1]) < 0
+      const upright = !folded && Math.hypot(ankle[0] - knee[0], ankle[1] - knee[1]) > skeleton.build.shin * g.upright
       const trouser = upright ? cut(eased(leg, bottom.ease), foot) : eased(leg, bottom.ease)
       legs[0] = { ...legs[0]!, d: cut(legs[0]!.d, trouser) }
       if (joined) {

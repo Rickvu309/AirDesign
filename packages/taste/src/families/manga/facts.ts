@@ -23,6 +23,7 @@ export const mangaFacts = counts({
   lean: 45,
   gaze: 1,
   layers: 120,
+  heldLayers: 40,
   marks: 3,
   axes: 3,
   contour: 0.05,

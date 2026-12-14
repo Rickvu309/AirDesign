@@ -15,6 +15,7 @@ export const builds = {
   child: sized(art.builds.child),
   teen: sized(art.builds.teen),
   adult: sized(art.builds.adult),
+  elderly: sized(art.builds.elderly),
 }
 
 export const sides = ["left", "right"] as const

@@ -13,6 +13,7 @@ import {
   hairInks,
   hairStyles,
   handShapes,
+  heldNames,
   markNames,
   outfitNames,
   poseJoints,
@@ -72,6 +73,14 @@ const pose: Property<string | Fields> = {
       (value.hands === undefined || isHands(value.hands))),
 }
 
+const holding: Property<Readonly<Record<string, string>>> = {
+  type: `{ left?, right?: ${heldNames.join(" | ")} }: a prop held in that hand`,
+  default: {},
+  accepts: (value): value is Readonly<Record<string, string>> =>
+    isObject(value) &&
+    Object.entries(value).every(([key, each]) => (key === "left" || key === "right") && named(each, heldNames)),
+}
+
 const view: Property<Readonly<Record<string, number>>> = {
   type: "{ turn: -360 to 360, tilt: -60 to 60, lean: -45 to 45 } in degrees, each optional",
   default: { turn: 0, tilt: 0, lean: 0 },
@@ -97,6 +106,8 @@ const guidance = [
   "Keep look the same in every panel and the same person appears. Change pose, view, shot, expression and gaze per panel. turn 0 faces the reader, 90 shows the profile, 180 the back; tilt above 0 looks down on the person. shot crops to face, bust, waist, knees or full.",
   'Redraw in place with update({ target, props: { expression: "angry", pose: "point" } }). A pose is a name or { name, joints: { rightShoulder: [80, 0, 20] } } in degrees, forward, twist and out, replacing that joint of the named pose. Name a hand per side with hands: { right: "fist" }. marks adds blush, sweat or anger to the face.',
   "Set flow to sweep the hair tips in degrees from vertical. Negative angles sweep left and positive angles sweep right.",
+  'Put a prop in a hand with holding: { right: "katana", left: "katana-sheath" }. The hand closes around the prop\'s grip at every pose and turn. A sword, a furled umbrella, chopsticks or a pen follows the fist; a cup, a bag or an open umbrella stays upright. Raise the forearm for an open umbrella: pose: { name: "stand", joints: { rightShoulder: [40, 0, 10], rightElbow: [110, 0, 0] } }.',
+  'build: "elderly" is shorter and stooped, with age lines on the face; give it hairInk: "tone" or "white" for grey hair.',
 ].join("\n\n")
 
 export const character = defineBlock({
@@ -116,6 +127,7 @@ export const character = defineBlock({
     shot: choice(shots, "full"),
     expression: choice(expressionNames, "neutral"),
     gaze,
+    holding,
     marks: list(choice(markNames, "blush"), [], characterCaps.marks),
     flow: number(0, "hair flow in degrees from -90 to 90", (value) => inRange(value, characterCaps.flow)),
     light: number(
@@ -145,14 +157,16 @@ export const character = defineBlock({
       marks: props.marks,
       flow: props.flow,
       light: props.light,
+      holding: props.holding as NonNullable<CharacterSpec["holding"]>,
     }
     const refusal = poseRefusal(spec.pose.joints)
     if (refusal !== undefined) throw new BlockPropertyError("pose", `character: ${refusal}`)
     const layers = characterLayers(drawCharacter(spec, { w, h }), w, h)
-    if (layers.length > characterCaps.layers)
+    const most = characterCaps.layers + characterCaps.heldLayers * Object.keys(props.holding).length
+    if (layers.length > most)
       throw new BlockPropertyError(
         "look",
-        `character: this character draws ${String(layers.length)} layers and a character holds ${String(characterCaps.layers)}`,
+        `character: this character draws ${String(layers.length)} layers and a character holds ${String(most)}`,
       )
     const drawing = columnFrame(
       "Character",

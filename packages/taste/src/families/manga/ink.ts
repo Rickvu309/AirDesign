@@ -7,7 +7,7 @@ export type Stroke = {
   readonly name: string
   readonly d: string
   readonly fill?: Paint
-  readonly stroke?: "ink" | "paper"
+  readonly stroke?: Paint
   readonly width?: number
 }
 export type Place = { readonly scale: number; readonly angle?: number; readonly flip?: boolean; readonly at: Flat }
@@ -123,13 +123,18 @@ export const inkLine = (name: string, d: string, line: number): Stroke => ({ nam
 
 export const isShape = (stroke: Stroke) => stroke.fill !== undefined && stroke.stroke === "ink"
 
-export type Piece = { readonly depth: number; readonly strokes: readonly Stroke[]; readonly group?: string }
+export type Piece = {
+  readonly depth: number
+  readonly strokes: readonly Stroke[]
+  readonly group?: string
+  readonly bare?: boolean
+}
 type Weights = { readonly contour: number; readonly interior: number }
 
 export function inked(pieces: readonly Piece[], { contour, interior }: Weights): readonly Stroke[] {
   const order = pieces.toSorted((a, b) => a.depth - b.depth)
-  const contourOf = ({ strokes }: Piece) =>
-    strokes
+  const contourOf = ({ strokes, bare }: Piece) =>
+    (bare === true ? [] : strokes)
       .filter(isShape)
       .map((s): Stroke => ({ name: "Contour", d: s.d, fill: "ink", stroke: "ink", width: contour * 2 }))
   const outline = order.filter(({ group }) => group === undefined).flatMap(contourOf)
