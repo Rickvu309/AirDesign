@@ -547,6 +547,19 @@
         "rightHip": [16, 0, -2]
       },
       "hands": { "left": "palmOut", "right": "palmOut" }
+    },
+    "holdBoth": {
+      "joints": {
+        "chest": [0, -8, 0],
+        "head": [6, 6, 0],
+        "leftShoulder": [30, -40, 0],
+        "leftElbow": [120, 0, 0],
+        "leftWrist": [0, 0, -40],
+        "rightShoulder": [0, 20, 10],
+        "rightElbow": [140, 0, 0],
+        "rightWrist": [15, 30, -60]
+      },
+      "hands": { "left": "grip", "right": "grip" }
     }
   }
 }

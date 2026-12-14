@@ -107,7 +107,8 @@ const guidance = [
   'Redraw in place with update({ target, props: { expression: "angry", pose: "point" } }). A pose is a name or { name, joints: { rightShoulder: [80, 0, 20] } } in degrees, forward, twist and out, replacing that joint of the named pose. Name a hand per side with hands: { right: "fist" }. marks adds blush, sweat or anger to the face.',
   "Set flow to sweep the hair tips in degrees from vertical. Negative angles sweep left and positive angles sweep right.",
   'Put a prop in a hand with holding: { right: "katana", left: "katana-sheath" }. The hand closes around the prop\'s grip at every pose and turn. A sword, a furled umbrella, chopsticks or a pen follows the fist; a cup, a bag or an open umbrella stays upright. Raise the forearm for an open umbrella: pose: { name: "stand", joints: { rightShoulder: [40, 0, 10], rightElbow: [110, 0, 0] } }.',
-  'build: "elderly" is shorter and stooped, with age lines on the face; give it hairInk: "tone" or "white" for grey hair.',
+  'build: "elderly" is shorter and stooped, with age lines on the face, and wears outfit: "home" (a loose buttoned blouse and trousers) unless you name another; give it hairInk: "tone" or "white" for grey hair.',
+  'shot: "hands" is a close-up of the hands and what they hold. Two hands on one umbrella: pose: "holdBoth", holding: { right: "umbrella-open", left: "umbrella-open" } draws one umbrella with both hands on its shaft.',
 ].join("\n\n")
 
 export const character = defineBlock({
@@ -117,7 +118,7 @@ export const character = defineBlock({
   purpose: "Draw a manga person in clean ink with a build, hair, outfit, pose, view and expression.",
   guidance,
   minimum: ({ shot }) =>
-    shot === "face" || shot === "bust"
+    shot === "hands" || shot === "face" || shot === "bust"
       ? { w: "{sizing.character.minimum.closeW}", h: "{sizing.character.minimum.closeH}" }
       : { w: "{sizing.character.minimum.w}", h: "{sizing.character.minimum.h}" },
   props: {
@@ -144,7 +145,11 @@ export const character = defineBlock({
     const h = height ?? kit.number("{layout.region.body.h}")
     const posed: Fields = typeof props.pose === "string" ? { name: props.pose } : props.pose
     const spec: CharacterSpec = {
-      look: { ...lookDefault, ...props.look } as CharacterSpec["look"],
+      look: {
+        ...lookDefault,
+        outfit: props.look.build === "elderly" ? "home" : lookDefault.outfit,
+        ...props.look,
+      } as CharacterSpec["look"],
       pose: {
         name: (posed.name ?? "stand") as CharacterSpec["pose"]["name"],
         joints: (posed.joints ?? {}) as CharacterSpec["pose"]["joints"],

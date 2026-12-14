@@ -1,3 +1,4 @@
+import type { OutfitName } from "../outfits.js"
 import { type CharacterSpec, drawCharacter } from "../character.js"
 import { type HandShape, drawHand, handShapes } from "../hands.js"
 import { inked, moved } from "../ink.js"
@@ -59,11 +60,7 @@ const { light: _light, ...unlit } = sheetBase
 
 export const bodyPoses = ["stand", "run", "sit", "point", "punch", "armsCrossed"] as const
 
-export function bodyCells(
-  outfit: "school" | "casual",
-  light: number | undefined,
-  cell = { w: 150, h: 260 },
-): readonly Cell[] {
+export function bodyCells(outfit: OutfitName, light: number | undefined, cell = { w: 150, h: 260 }): readonly Cell[] {
   return bodyPoses.flatMap((name, i) =>
     poseTurns.map((turn, t) => ({
       x: t * cell.w,

@@ -2,7 +2,13 @@ import { mangaFacts as f } from "./facts.js"
 
 export type Vec3 = readonly [number, number, number]
 export type Flat = readonly [number, number]
-export type View = { readonly turn: number; readonly tilt: number; readonly lean: number; readonly lens?: number }
+export type View = {
+  readonly turn: number
+  readonly tilt: number
+  readonly lean: number
+  readonly lens?: number
+  readonly centre?: Vec3
+}
 export type Turn = readonly [Vec3, Vec3, Vec3]
 
 const rad = (deg: number) => (deg * Math.PI) / f.halfTurn
@@ -71,6 +77,12 @@ export function project(point: Vec3, view: View): Vec3 {
   const [across, up, depth] = apply(turnOf(view), point)
   const k = lensOf(view.lens, depth)
   return [across * k, -up * k, depth]
+}
+
+export function nearness(point: Vec3, view: View): number {
+  if (view.centre === undefined) return 1
+  const turn = turnOf(view)
+  return lensOf(f.lens, apply(turn, point)[2] - apply(turn, view.centre)[2])
 }
 
 export const flat = (point: Vec3, view: View): Flat => {

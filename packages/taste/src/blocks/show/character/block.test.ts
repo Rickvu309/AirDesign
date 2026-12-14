@@ -134,6 +134,28 @@ describe("the character", () => {
     )
   })
 
+  it("dresses the elderly build in home clothes unless an outfit is named", () => {
+    const elderly = laid({ look: { build: "elderly" } }, { w: 300, h: 600 })
+    expect(elderly.has("Skirt")).toBe(false)
+    expect(elderly.has("Button")).toBe(true)
+    expect(laid({ look: { build: "elderly", outfit: "school" } }, { w: 300, h: 600 }).has("Skirt")).toBe(true)
+    expect(laid({ look: { outfit: "home" } }, { w: 300, h: 600 }).has("Skirt")).toBe(false)
+    expect(laid({}, { w: 300, h: 600 }).has("Skirt")).toBe(true)
+  })
+
+  it("draws a hands close-up with one umbrella in both hands in a small box", () => {
+    const room = { w: 100, h: 100 }
+    const props = { shot: "hands", pose: "holdBoth", holding: { right: "umbrella-open", left: "umbrella-open" } }
+    expect(refusal(props)).toBe("accepted")
+    const boxes = laid(props, room)
+    expect(boxes.get("Right palm")!.w).toBeGreaterThan(room.w * 0.12)
+    expect(boxes.get("Left palm")!.w).toBeGreaterThan(room.w * 0.12)
+    const umbrellas = (all: Map<string, unknown>) => [...all.keys()].filter((name) => name.startsWith("Umbrella open"))
+    const one = laid({ ...props, holding: { right: "umbrella-open" } }, room)
+    expect(umbrellas(boxes).length).toBeGreaterThan(0)
+    expect(umbrellas(boxes)).toHaveLength(umbrellas(one).length)
+  })
+
   it("keeps its box when an update changes the expression and pose", () => {
     const first = tree({ expression: "smile", pose: "walk" })
     const next = tree({ expression: "angry", pose: "point" })
