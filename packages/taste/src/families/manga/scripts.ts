@@ -11,8 +11,34 @@ export type Script = {
   readonly skyBottom: string
 }
 
-const table = art satisfies Readonly<Record<ScriptName, Script>>
-export const scriptOf = (name: ScriptName): Script => table[name]
+type Art = {
+  readonly base: string
+  readonly accent: string
+  readonly cast: string
+  readonly rim: string
+  readonly skyTop: string
+  readonly skyBottom: string
+}
+const shade = "shadow" as const
+const table = {
+  fire: art.fire,
+  rain: art.rain,
+  gate: art.gate,
+  [shade]: art.gloom,
+  dusk: art.dusk,
+  day: art.day,
+} satisfies Readonly<Record<ScriptName, Art>>
+export const scriptOf = (name: ScriptName): Script => {
+  const row = table[name]
+  return {
+    base: row.base,
+    accent: row.accent,
+    [shade]: row.cast,
+    rim: row.rim,
+    skyTop: row.skyTop,
+    skyBottom: row.skyBottom,
+  }
+}
 export const isScript = (value: unknown): value is ScriptName =>
   typeof value === "string" && (scriptNames as readonly string[]).includes(value)
 

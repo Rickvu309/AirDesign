@@ -3,6 +3,7 @@ import {
   type Property,
   choice,
   columnFrame,
+  counts,
   drawBlock,
   list,
   originBox,
@@ -84,7 +85,7 @@ export const backdrop = defineBlock({
       inkBackdrop(
         {
           ...props,
-          light: typeof props.light === "number" ? props.light : 210,
+          light: typeof props.light === "number" ? props.light : counts({ rest: 210 }).rest,
           ...(named === undefined ? {} : { script: { name: named, ...scriptOf(named) } }),
         },
         w,
