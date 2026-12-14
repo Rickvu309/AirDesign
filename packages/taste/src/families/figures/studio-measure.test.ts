@@ -4,6 +4,8 @@ import { BlockPropertyError } from "../../tree/index.js"
 import { type Point, project, viewOf } from "./camera.js"
 import { readStudio as read } from "./studio-scene.js"
 import { rasterize } from "./studio-raster.js"
+import { camera as front, sweep } from "./studio-depth.js"
+import { partAt } from "./studio-anchors.js"
 
 const readStudio = ({ dimensions, section, studio, ...rest }: Record<string, unknown>) =>
   read({
@@ -75,16 +77,17 @@ const spread = (drawn: ReturnType<typeof cutAway>, point: Point) => {
   const scale = width / (drawn.high[0] - drawn.low[0])
   const [sx, sy] = project(point, viewOf(camera))
   const [cx, cy] = [Math.floor((sx - drawn.low[0]) * scale), Math.floor((sy - drawn.low[1]) * scale)]
-  let [low, high, opaque] = [Infinity, -Infinity, true]
+  let [low, high, opaque, filled] = [Infinity, -Infinity, true, 0]
   for (let y = cy - 8; y <= cy + 8; y++)
     for (let x = cx - 8; x <= cx + 8; x++) {
       if (x < 0 || y < 0 || x >= width || y >= height) continue
       const i = (y * width + x) * 4
       opaque &&= pixels[i + 3] === 255
+      if (pixels[i + 3]) filled++
       const light = pixels[i]! + pixels[i + 1]! + pixels[i + 2]!
       ;[low, high] = [Math.min(low, light), Math.max(high, light)]
     }
-  return { opaque, range: high - low }
+  return { opaque, filled, range: high - low }
 }
 
 describe("studio dimensions and sections", () => {
@@ -154,6 +157,66 @@ describe("studio dimensions and sections", () => {
       expect(seen.opaque).toBe(true)
       expect(seen.range).toBeGreaterThan(120)
     }
+  })
+
+  it("draws one cut face for each of two touching parts, with no flicker where they share a surface", () => {
+    const ring = { name: "Ring", material: "Red", shape: { kind: "cylinder", radius: 20, bore: 10, height: 30 } }
+    const core = { name: "Core", material: "Blue", shape: { kind: "cylinder", radius: 10, height: 30, segments: 48 } }
+    for (const elevation of [20, 55]) {
+      const shown = read({
+        studio: { materials, section: { toward: [1, 0, 0] } },
+        camera: { azimuth: 0, elevation },
+        parts: [ring, core],
+      })
+      const { ids, caps, width, height } = sweep(shown.faces, front, 0, undefined, undefined, undefined, shown.cut)
+      let turns = 0
+      for (let y = 0; y < height; y++)
+        for (let x = 1; x < width; x++) {
+          const [here, left] = [y * width + x, y * width + x - 1]
+          const key = (i: number) => (ids[i] ? (caps[i] ? 1 : -1) * (partAt(ids[i]!) + 1) : 0)
+          if (key(here) !== key(left)) turns++
+        }
+      expect(turns / height).toBeLessThan(8)
+    }
+  })
+
+  it("draws one clean cut face on a single cut part, with no seam across its own faces", () => {
+    for (const [azimuth, elevation] of [
+      [35, 25],
+      [60, 45],
+    ] as const) {
+      const shown = read({
+        studio: { materials, section: { at: [0, 20, 0], toward: [0, 1, 0] } },
+        camera: { azimuth, elevation },
+        parts: [{ name: "Slab", material: "Blue", shape: { kind: "box", size: [90, 180, 53] } }],
+      })
+      const { ids, caps, width, height } = sweep(shown.faces, front, 0, undefined, undefined, undefined, shown.cut)
+      let seamed = 0
+      for (let y = 0; y < height; y++) {
+        let turns = 0
+        for (let x = 1; x < width; x++) {
+          const [here, left] = [y * width + x, y * width + x - 1]
+          if ((ids[here] ? caps[here] : 2) !== (ids[left] ? caps[left] : 2)) turns++
+        }
+        if (turns > 3) seamed++
+      }
+      expect(seamed).toBe(0)
+    }
+  })
+
+  it("leaves nothing of a part the section removes, even a face lying on the cut", { timeout: 60_000 }, () => {
+    const drawn = rasterize(
+      readStudio({
+        studio: { materials, section: { toward: [-1, 0, 0] } },
+        camera,
+        parts: [
+          { name: "Block", material: "Red", shape: { kind: "box", size: [20, 20, 20] }, at: [-10, 0, 0] },
+          { name: "Post", material: "Blue", shape: { kind: "box", size: [10, 10, 60] }, at: [5, 30, 0] },
+        ],
+      }),
+      "print",
+    )
+    expect(spread(drawn, [0, 0, 0]).filled).toBe(0)
   })
 
   it(
