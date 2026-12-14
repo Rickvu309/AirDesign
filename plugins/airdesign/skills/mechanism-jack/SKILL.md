@@ -5,7 +5,7 @@ description: "Run this to draw a scissor car jack: lead screw, four arms, meshin
 
 # Scissor jack
 
-`turns` counts crank turns from nearly flat. Each turn closes the side pivots by `pitch`, and the arm angle follows from `arm`. The title gives the lift per turn, (a / b) × pitch, where a and b are the half widths of the rhombus. The gear ends turn with their arms and mesh half a tooth apart, so the saddle stays level. `angle` is the azimuth.
+`turns` counts crank turns from nearly flat. Each turn draws the side pivots `pitch` nearer, and the arm angle follows from `arm`. The title gives the lift per turn, (a / b) × pitch, where a and b are the half widths of the rhombus. The gear ends turn with their arms and mesh half a tooth apart, so the saddle stays level. `angle` is the azimuth.
 
 ```
 const turns = 30;

@@ -17,7 +17,7 @@ const round = (n) => Math.abs(n) < 5e-4 ? 0 : Math.round(n * 1000) / 1000;
 const rad = (d) => d * Math.PI / 180;
 const pitchR = module * teeth / 2;
 const shift = round(-pitchR * rad(wheel));
-const K = 170, arm = 80, lean = 14, inner = 75, rackY = -round(arm * Math.cos(rad(lean)));
+const K = 170, arm = 2 * 40, lean = 14, inner = 75, rackY = -round(arm * Math.cos(rad(lean)));
 const tie = K - arm * Math.sin(rad(lean)) - inner;
 const pinY = round(rackY - pitchR);
 const sides = [];
@@ -60,7 +60,7 @@ for (const [name, side, sx] of [["Left", left, -1], ["Right", right, 1]]) {
   add(name + " tie rod", "Steel", {kind:"tube", points:[[ex, ey, 0], [bx, by, 0]], radius:5, smooth:false, segments:20});
   add(name + " ball joint", "Forged", {kind:"sphere", radius:8, segments:24}, [bx, by, 0]);
   add(name + " steering arm", "Forged", {kind:"tube", points:[[bx, by, 0], [sx * K, 0, 0]], radius:6, smooth:false, segments:20});
-  add(name + " knuckle", "Forged", {kind:"cylinder", radius:12, height:80, segments:32}, [sx * K, 0, 0]);
+  add(name + " knuckle", "Forged", {kind:"cylinder", radius:12, height:2 * 40, segments:32}, [sx * K, 0, 0]);
   add(name + " hub", "Steel", {kind:"cylinder", radius:22, height:30, bevel:2, segments:40}, out(36), {rotate:[0, 90, spin]});
   add(name + " brake disc", "Disc", {kind:"cylinder", radius:55, bore:14, height:7, segments:64}, out(22), {rotate:[0, 90, spin]});
 };

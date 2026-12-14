@@ -19,7 +19,8 @@ const suction = ((crank % 360) + 360) % 360 < 180;
 insert({kind:"text", parent:slide, textStyle:"title", text:suction ? "The suction stroke draws water in through the lower valve" : "The delivery stroke pushes water out through the upper valve"});
 const pin = [round(-r * Math.cos(rad(crank))), round(r * Math.sin(rad(crank)))];
 const wrist = round(pin[0] - Math.sqrt(rod * rod - pin[1] * pin[1]));
-const piston = round(wrist - 80);
+const stem = 2 * 40;
+const piston = round(wrist - stem);
 const materials = [
   {name:"Casting", color:"#5c7c99", roughness:0.55, coat:0.2, pattern:{kind:"sandblasted", strength:0.4}},
   {name:"Steel", finish:"steel", color:"#a3aab1", roughness:0.25},
@@ -33,13 +34,13 @@ const materials = [
 const parts = [];
 const add = (name, material, shape, at = [0, 0, 0], options = {}) => { parts.push({name, material, shape, at, ...options}); };
 const along = {rotate:[0, 90, 0]};
-const head = -r - rod - 80 - 22;
+const head = -r - rod - stem - 22;
 add("Cylinder", "Casting", {kind:"lathe", profile:[[0, 30], [100, 30]], wall:6, segments:64}, [head, 0, 0], along);
 add("Cylinder head", "Casting", {kind:"cylinder", radius:34, bore:9, height:10, bevel:1, segments:64}, [head - 5, 0, 0], along);
 add("Gland", "Bronze", {kind:"cylinder", radius:34, bore:7, height:12, bevel:1, segments:64}, [head + 106, 0, 0], along);
 add("Piston", "Bronze", {kind:"cylinder", radius:23.6, height:24, bevel:1, segments:64}, [piston, 0, 0], along);
 add("Piston cup", "Rubber", {kind:"torus", radius:22.6, tube:1.2, segments:64}, [round(piston - 8), 0, 0], along);
-add("Piston rod", "Chrome", {kind:"cylinder", radius:6, height:80, segments:32}, [round(piston + 40), 0, 0], along);
+add("Piston rod", "Chrome", {kind:"cylinder", radius:6, height:stem, segments:32}, [round(piston + 40), 0, 0], along);
 add("Crosshead", "Steel", {kind:"box", size:[16, 18, 18], bevel:1.5}, [wrist, 0, 0]);
 const len = Math.hypot(pin[0] - wrist, pin[1]);
 const tilt = Math.atan2(pin[1], pin[0] - wrist) * 180 / Math.PI;
@@ -56,7 +57,7 @@ const valve = (name, z, open) => {
 };
 valve("Suction valve", -60, suction);
 valve("Delivery valve", 60, !suction);
-const flow = suction ? [[chest, 0, -190], [chest, 0, -80], [chest, 0, -34], [chest + 10, 0, -10], [head - 20, 0, 0]]
+const flow = suction ? [[chest, 0, -190], [chest, 0, -stem], [chest, 0, -34], [chest + 10, 0, -10], [head - 20, 0, 0]]
   : [[head - 20, 0, 0], [chest + 6, 0, 10], [chest, 0, 30], [chest, 0, 110], [chest, 0, 190]];
 add(suction ? "Water drawn in" : "Water pushed out", "Water", {kind:"arrow", points:flow, radius:2.8, head:16});
 add("Crank turns", "Move", {kind:"arrow", arc:[56, 150], radius:2, head:12}, [0, -8, 0], {rotate:[90, 0, 0]});
