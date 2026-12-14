@@ -281,7 +281,7 @@ it("runs the manga guide's page cleanly and lets a translator change a balloon",
   expect(words.join(" ").replace(/\s+/g, " ")).toContain("Sorry, ma'am.")
 }, 30_000)
 
-it("names the move that keeps a sound effect inside a slanted panel the guide's page cuts it with", async () => {
+it("keeps the guide's sound effect inside a slanted panel and names the move for a box that crosses it", async () => {
   const { run } = await canvas()
   const answer = await callTool(
     "airdesign_read_skill",
@@ -290,11 +290,18 @@ it("names the move that keeps a sound effect inside a slanted panel the guide's 
     memoryDecks(started),
   )
   const script = String(answer.fields.text).split("```")[1]!.trimEnd().split("\n")
-  const cut = 'add(p2, "sound-effect", [0.04, 0.06, 0.3, 0.22], { text: "XOẠT!", arc: 8, grow: 1.3 });'
-  const result = await run([...script.slice(0, -1), cut, script.at(-1)].join("\n"))
-  expect(result.ok, JSON.stringify(result.fields)).toBe(true)
-  const problems = (result.fields.problems ?? []) as { code: string; note: string }[]
-  const cuts = problems.filter(({ code }) => code === "sound-cut")
+  const cutsWith = async (line: string) => {
+    const result = await run([...script.slice(0, -1), line, script.at(-1)].join("\n"))
+    expect(result.ok, JSON.stringify(result.fields)).toBe(true)
+    const problems = (result.fields.problems ?? []) as { code: string; note: string }[]
+    return problems.filter(({ code }) => code === "sound-cut")
+  }
+  expect(
+    await cutsWith('add(p2, "sound-effect", [0.04, 0.06, 0.3, 0.22], { text: "XOẠT!", arc: 8, grow: 1.3 });'),
+  ).toEqual([])
+  const cuts = await cutsWith(
+    'insert({ kind: "block", block: "sound-effect", parent: p2.frame, box: { x: p2.w * 0.04, y: p2.h * 0.06, w: p2.w * 0.3, h: p2.h * 0.22 }, text: "XOẠT!" });',
+  )
   expect(cuts).toHaveLength(1)
   expect(cuts[0]!.note).toMatch(
     /Its panel's outline cuts the letters\. Move it to x \d{1,4}, y \d{1,4} to keep it inside/,
