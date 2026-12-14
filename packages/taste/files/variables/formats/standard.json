@@ -23,5 +23,6 @@
   "sizing.zoneService.grownTile": 110,
   "sizing.zoneService.compactTile": 88,
   "sizing.zoneService.rowTile": 64,
-  "sizing.zoneService.narrowest": 180
+  "sizing.zoneService.narrowest": 180,
+  "sizing.zoneService.stepLines": 2
 }
