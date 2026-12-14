@@ -10,7 +10,7 @@ description: "Run this to draw a dining chair with a woven seat and a curved bac
 ```
 const colour = "#3e6b63";
 const finish = "brass";
-const angle = -128;
+const angle = -52;
 const slide = insert({kind:"slide"});
 insert({kind:"text",parent:slide,textStyle:"title",text:"A woven seat and a curved back on a walnut frame"});
 const r = (v) => Math.round(v * 1000) / 1000 || 0;
@@ -50,8 +50,8 @@ const pins = [
   {on:"Seat",label:"Woven wool seat"},
   {on:"Back",label:"Curved back"},
   {on:"Top rail",label:"Walnut top rail"},
-  {on:"Front leg 1",label:"Tapered leg"},
-  {on:"Ferrule 1",label:"Brass ferrule"}
+  {on:"Front leg -1",label:"Tapered leg"},
+  {on:"Ferrule -1",label:"Brass ferrule"}
 ];
 insert({kind:"block",block:"figure",parent:slide,parts,pins,camera:{azimuth:angle,elevation:20},
   studio:{materials,ground:0.6,exposure:1.1,light:[-0.5,-1,0.55],

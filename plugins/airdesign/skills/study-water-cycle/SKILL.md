@@ -32,8 +32,8 @@ const add = (name,material,shape,at=[0,0,0],options={}) =>
 const r1 = v => Math.round(v*10)/10;
 const X0 = -100, X1 = 100, Y0 = -40, Y1 = 40, base = -30;
 const ramp = (a,b,x) => { const t = Math.min(1,Math.max(0,(x-a)/(b-a))); return t*t*(3-2*t); };
-const riverY = x => 8*Math.sin(x/22);
-const h = (x,y) => -14+18*ramp(-62,-36,x)+44*Math.exp(-((x-62)**2/600+(y+4)**2/1100))+6*ramp(-30,60,x)-
+const riverY = x => -8*Math.sin(x/22);
+const h = (x,y) => -14+18*ramp(-62,-36,x)+44*Math.exp(-((x-62)**2/600+(y-4)**2/1100))+6*ramp(-30,60,x)-
   5*Math.exp(-((y-riverY(x))**2)/30)*ramp(-50,-38,x)*(1-ramp(40,58,x));
 const field = (name,material,nx,ny) => {
   const vertices = [], faces = [], id = (i,j) => j*(nx+1)+i;
@@ -57,16 +57,16 @@ field("Land","grass",44,18);
 const strip = (name,material,top,bottom) => {
   const xs = Array.from({length:45},(_,i)=>X0+(X1-X0)*i/44);
   const outline = [...xs.map(x=>[r1(x),r1(top(x))]),...xs.reverse().map(x=>[r1(x),r1(bottom(x))])];
-  add(name,material,{kind:"extrude",outline,height:0.6},[0,Y1+0.6,0],{rotate:[90,0,0]});
+  add(name,material,{kind:"extrude",outline,height:0.6},[0,Y0-0.6,0],{rotate:[90,0,0]});
 };
-const ground = x => h(x,Y1);
+const ground = x => h(x,Y0);
 strip("Soil","soil",ground,x=>ground(x)-4);
 strip("Groundwater","aquifer",x=>ground(x)-4,x=>Math.min(ground(x)-5,-14+6*ramp(-40,80,x)-2));
 strip("Bedrock","rock",x=>Math.min(ground(x)-5,-14+6*ramp(-40,80,x)-2),()=>base);
 add("Sea","sea",{kind:"box",size:[46,80,16],bevel:0},[-77,0,-8]);
 const river = Array.from({length:23},(_,i)=>{const x = 46-i*4; const y = riverY(x); return [r1(x),r1(y),r1(h(x,y)+0.6)];});
 add("River","river",{kind:"tube",points:river,radius:1.6,segments:10});
-const trees = [[-24,-18],[-14,-24],[-6,-14],[4,-26],[12,-18]];
+const trees = [[-24,18],[-14,24],[-6,14],[4,26],[12,18]];
 trees.forEach(([x,y],i) => {
   const z = h(x,y);
   add(`Trunk ${i}`,"trunk",{kind:"cylinder",radius:0.8,height:5,segments:12},[x,y,z+2]);
@@ -74,19 +74,19 @@ trees.forEach(([x,y],i) => {
 });
 const puff = (name,material,at,size) => add(name,material,{kind:"sculpt",resolution:48,blend:3,primitives:[
   {kind:"sphere",at:[0,0,0],radius:7*size},{kind:"sphere",at:[8*size,0,-1],radius:5.5*size},
-  {kind:"sphere",at:[-8*size,0,-1.5],radius:5*size},{kind:"sphere",at:[3*size,2,4*size],radius:5*size}]},at);
+  {kind:"sphere",at:[-8*size,0,-1.5],radius:5*size},{kind:"sphere",at:[3*size,-2,4*size],radius:5*size}]},at);
 puff("Cloud over the sea","cloud",[-48,0,42],1);
-puff("Rain cloud","raincloud",[46,-4,58],1.15);
-[-6,0,6].forEach((dx,k) => add(`Rain ${k}`,"rain",{kind:"cylinder",radius:0.35,height:5,segments:8},[38+dx,-4,44-k*3],{repeat:{count:5,step:[4,0,0]}}));
+puff("Rain cloud","raincloud",[46,4,58],1.15);
+[-6,0,6].forEach((dx,k) => add(`Rain ${k}`,"rain",{kind:"cylinder",radius:0.35,height:5,segments:8},[38+dx,4,44-k*3],{repeat:{count:5,step:[4,0,0]}}));
 add("Sun","sun",{kind:"sphere",radius:7,segments:32},[-90,0,40]);
 const flow = (name,material,points,radius=1.1) => add(name,material,{kind:"arrow",radius,points});
-flow("Evaporation","vapour",[[-70,10,2],[-66,10,16],[-62,10,32]]);
+flow("Evaporation","vapour",[[-70,-10,2],[-66,-10,16],[-62,-10,32]]);
 flow("Condensation","vapour",[[-34,0,46],[-4,0,52],[26,0,56]]);
-flow("Precipitation","water",[[52,6,46],[53,6,38],[54,6,30]]);
-flow("Surface runoff","water",[[30,12,22],[0,14,10],[-28,12,4]]);
-flow("Infiltration","water",[[2,Y1+1.5,10],[2,Y1+1.5,4],[2,Y1+1.5,-4]],0.8);
-flow("Groundwater flow","water",[[56,Y1+1.5,8],[14,Y1+1.5,-3],[-28,Y1+1.5,-9]],0.8);
-flow("Transpiration","vapour",[[-6,-14,24],[-8,-12,32],[-12,-10,40]],0.8);
+flow("Precipitation","water",[[52,-6,46],[53,-6,38],[54,-6,30]]);
+flow("Surface runoff","water",[[30,-12,22],[0,-14,10],[-28,-12,4]]);
+flow("Infiltration","water",[[2,Y0-1.5,10],[2,Y0-1.5,4],[2,Y0-1.5,-4]],0.8);
+flow("Groundwater flow","water",[[56,Y0-1.5,8],[14,Y0-1.5,-3],[-28,Y0-1.5,-9]],0.8);
+flow("Transpiration","vapour",[[-6,14,24],[-8,12,32],[-12,10,40]],0.8);
 const pins = [
   {on:"Evaporation",label:"Evaporation: the sun heats the sea"},
   {on:"Condensation",label:"Condensation: vapour cools into clouds"},
@@ -97,5 +97,5 @@ const pins = [
   {on:"Transpiration",label:"Transpiration: plants release vapour"}
 ];
 insert({kind:"block",block:"figure",parent:slide,parts,pins,
-  camera:{azimuth:100,elevation:26},studio:{materials,exposure:1.05,ground:0}});
+  camera:{azimuth:-100,elevation:26},studio:{materials,exposure:1.05,ground:0}});
 ```

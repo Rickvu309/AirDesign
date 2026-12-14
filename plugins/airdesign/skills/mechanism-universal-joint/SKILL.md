@@ -10,7 +10,7 @@ description: "Run this to draw a universal (Cardan) joint: two yokes, the cross 
 ```
 const bend = 30;
 const turn = 40;
-const angle = 62;
+const angle = 118;
 const slide = insert({kind:"slide"});
 const rad = (d) => d * Math.PI / 180;
 const deg = (r) => r * 180 / Math.PI;
@@ -19,10 +19,10 @@ const fast = Math.round((1 / Math.cos(rad(bend)) - 1) * 100);
 const slow = Math.round((1 - Math.cos(rad(bend))) * 100);
 insert({kind:"text", parent:slide, textStyle:"title", text:"A " + bend + "° bend makes the output run " + fast + "% fast, then " + slow + "% slow"});
 const out = round(deg(Math.atan2(Math.sin(rad(turn)), Math.cos(rad(turn)) * Math.cos(rad(bend)))));
-const axis = [Math.cos(rad(bend)), Math.sin(rad(bend)), 0];
+const axis = [-Math.cos(rad(bend)), Math.sin(rad(bend)), 0];
 const along = (v, d) => v.map((c) => round(c * d));
 const a = [0, Math.cos(rad(turn)), Math.sin(rad(turn))];
-const b = [Math.sin(rad(bend)) * Math.sin(rad(out)), -Math.cos(rad(bend)) * Math.sin(rad(out)), Math.cos(rad(out))];
+const b = [-Math.sin(rad(bend)) * Math.sin(rad(out)), -Math.cos(rad(bend)) * Math.sin(rad(out)), Math.cos(rad(out))];
 const materials = [
   {name:"Forged", finish:"steel", color:"#9aa1a8", roughness:0.34},
   {name:"Cross", finish:"steel", color:"#c9a04a", roughness:0.26, coat:0.2},
@@ -46,9 +46,9 @@ const yoke = (side, flip) => ({kind:"boolean", op:"subtract", shapes:[
   {kind:"cylinder", radius:6.2, height:60, segments:32, rotate:side === "y" ? [90, 0, 0] : [0, 0, 0]},
   {kind:"box", size:[22, side === "y" ? 30 : 40, side === "z" ? 30 : 40], at:[flip * 2, 0, 0]}
 ]});
-add("Input yoke", "Forged", yoke("y", 1), [0, 0, 0], {rotate:[turn, 0, 0]});
-add("Output yoke", "Forged", yoke("z", -1), [0, 0, 0], {rotate:[out, 0, bend]});
-add("Input shaft", "Shaft", {kind:"tube", points:[[-95, 0, 0], [-50, 0, 0]], radius:8, smooth:false, segments:32});
+add("Input yoke", "Forged", yoke("y", -1), [0, 0, 0], {rotate:[turn, 0, 0]});
+add("Output yoke", "Forged", yoke("z", 1), [0, 0, 0], {rotate:[out, 0, -bend]});
+add("Input shaft", "Shaft", {kind:"tube", points:[[95, 0, 0], [50, 0, 0]], radius:8, smooth:false, segments:32});
 add("Output shaft", "Shaft", {kind:"tube", points:[along(axis, 50), along(axis, 95)], radius:8, smooth:false, segments:32});
 add("Cross", "Cross", {kind:"boolean", op:"union", shapes:[
   {kind:"tube", points:[along(a, -18), along(a, 18)], radius:4.5, smooth:false, segments:24},
@@ -61,15 +61,17 @@ for (const [name, v] of [["Input bearing cups", a], ["Output bearing cups", b]])
     {kind:"tube", points:[along(v, -14), along(v, -25)], radius:6, smooth:false, segments:28}
   ]});
 };
-add("Input spin", "Spin", {kind:"arrow", arc:[17, 260], radius:1.4}, [-76, 0, 0], {rotate:[0, 90, 0]});
-add("Output spin", "Spin", {kind:"arrow", arc:[17, 260], radius:1.4}, along(axis, 76), {rotate:[0, 90, bend]});
+add("Input spin", "Spin", {kind:"arrow", arc:[17, 260], radius:1.4}, [76, 0, 0], {rotate:[0, 90, 0]});
+add("Output spin", "Spin", {kind:"arrow", arc:[17, 260], radius:1.4}, along(axis, 76), {rotate:[0, 90, -bend]});
 const pins = [
-  {on:"Input yoke", label:"Input at " + turn + " degrees, output at " + out.toFixed(1)},
+  {on:"Input yoke", label:"Input yoke, turned " + turn + " degrees"},
+  {on:"Output yoke", label:"Output yoke, turned " + out.toFixed(1) + " degrees"},
   {on:"Cross", label:"Cross links the two yokes"},
   {on:"Input bearing cups", label:"Needle bearing cups"},
-  {on:"Input spin", label:"Input turns at steady speed"}
+  {on:"Input spin", label:"Input turns at steady speed"},
+  {on:"Output spin", label:"Output speeds up and slows twice a turn"}
 ];
-const dimensions = [{vertex:{on:"Cross", at:[0, 0, 0]}, from:{on:"Input shaft", at:[120, 0, 0]}, to:{on:"Output shaft", at:along(axis, 120)}, value:bend, unit:"°", offset:112}];
+const dimensions = [{vertex:{on:"Cross", at:[0, 0, 0]}, from:{on:"Input shaft", at:[-120, 0, 0]}, to:{on:"Output shaft", at:along(axis, 120)}, value:bend, unit:"°", offset:112}];
 insert({kind:"block", block:"figure", parent:slide, parts, pins, camera:{azimuth:angle, elevation:40},
   studio:{materials, dimensions, ground:0.55, exposure:1.1, environment:{preset:"softbox", rotation:20, intensity:1.2},
     shadows:{softness:0.5, occlusion:0.8, radius:18}}});

@@ -10,7 +10,7 @@ description: "Run this to draw an electric toothbrush standing in its charging b
 ```
 const colour = "#2f5d8a";
 const finish = "chrome";
-const angle = -70;
+const angle = -110;
 const slide = insert({kind:"slide"});
 insert({kind:"text",parent:slide,textStyle:"title",text:"A dentist-clean feel in two minutes, every morning"});
 const materials = [
@@ -36,7 +36,7 @@ add("Neck","White",{kind:"loft",segments:48,sections:[[0,1.8,1.7],[3,1,0.9],[9,0
 add("Brush head","White",{kind:"cylinder",radius:1.9,height:1.3,bevel:0.45,segments:48},[0,-0.5,35.8],{rotate:[90,0,0]});
 for (let i = 0; i < 10; i++) {
   const t = i * 36 * Math.PI / 180;
-  add(i ? "Bristles " + i : "Bristles","Bristle",{kind:"cylinder",radius:0.42,height:1.9,segments:16},[Math.round(Math.cos(t) * 120) / 100,-2,Math.round(3580 + Math.sin(t) * 120) / 100],{rotate:[90,0,0]});
+  add(i ? "Bristles " + i : "Bristles","Bristle",{kind:"cylinder",radius:0.42,height:1.9,segments:16},[Math.round(-Math.cos(t) * 120) / 100,-2,Math.round(3580 + Math.sin(t) * 120) / 100],{rotate:[90,0,0]});
 };
 add("Indicator tufts","Tuft",{kind:"cylinder",radius:0.55,height:2,segments:20},[0,-2.05,35.8],{rotate:[90,0,0]});
 const pins = [

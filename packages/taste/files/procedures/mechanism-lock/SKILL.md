@@ -10,7 +10,7 @@ description: "Run this to draw a pin tumbler lock cut away: key, plug, key pins,
 ```
 const cuts = [3, 1, 4, 2, 5];
 const key = true;
-const angle = 112;
+const angle = -112;
 const slide = insert({kind:"slide"});
 insert({kind:"text", parent:slide, textStyle:"title", text:key ? "The right key lifts every pin gap to the shear line, so the plug turns" : "Without a key the driver pins cross the shear line and hold the plug"});
 const round = (n) => Math.abs(n) < 5e-4 ? 0 : Math.round(n * 1000) / 1000;
@@ -29,8 +29,8 @@ const materials = [
 ];
 const parts = [];
 const add = (name, material, shape, at = [0, 0, 0], options = {}) => { parts.push({name, material, shape, at, ...options}); };
-const outline = [[-36, 5], [-36, -5]];
-for (let t = 342.9; t >= 17; t -= 9.1) outline.push([round(-17 * Math.cos(rad(t))), round(17 * Math.sin(rad(t)))]);
+const outline = [[-36, -5], [-36, 5]];
+for (let t = 342.9; t >= 17; t -= 9.1) outline.push([round(-17 * Math.cos(rad(t))), round(-17 * Math.sin(rad(t)))]);
 const chamber = (x, from, to) => ({kind:"cylinder", radius:2.7, height:to - from, segments:24, at:[x, 0, (from + to) / 2]});
 add("Cylinder housing", "Housing", {kind:"boolean", op:"subtract", shapes:[
   {kind:"extrude", outline, holes:[{center:[0, 0], radius:12.2, segments:64}], height:60, bevel:0.6, rotate:[0, 90, 0]},
@@ -49,7 +49,7 @@ xs.forEach((x, i) => { profile.push([x - 0.8, top[i]], [x + 0.8, top[i]], [x + 4
 profile.push([27, 5], [29, -2], [29, -7]);
 const whole = [];
 if (key) {
-  add("Key", "Key", {kind:"extrude", outline:profile, height:2.4, bevel:0.3}, [0, 1.2, 0], {rotate:[90, 0, 0]});
+  add("Key", "Key", {kind:"extrude", outline:profile, height:2.4, bevel:0.3}, [0, -1.2, 0], {rotate:[90, 0, 0]});
   add("Key bow", "Key", {kind:"cylinder", radius:12, bore:3.5, height:2.4, bevel:0.6, segments:48}, [-58, 0, -1], {rotate:[90, 0, 0]});
   whole.push("Key", "Key bow");
 };
@@ -63,7 +63,7 @@ xs.forEach((x, i) => {
   whole.push("Key pin " + (i + 1), "Driver pin " + (i + 1), "Spring " + (i + 1));
 });
 if (key) {
-  add("Plug turn", "Turn", {kind:"arrow", arc:[21, 150], radius:1.2}, [-40, 0, 0], {rotate:[0, 90, 0]});
+  add("Plug turn", "Turn", {kind:"arrow", arc:[21, 150], radius:1.2}, [-40, 0, 0], {rotate:[180, 90, 0]});
   whole.push("Plug turn");
 };
 const pins = [
@@ -75,6 +75,6 @@ const pins = [
 ];
 if (key) pins.push({on:"Key", label:"Key"});
 insert({kind:"block", block:"figure", parent:slide, parts, pins, camera:{azimuth:angle, elevation:16},
-  studio:{materials, ground:0.55, exposure:1.1, section:{toward:[0, 1, 0], whole},
+  studio:{materials, ground:0.55, exposure:1.1, section:{toward:[0, -1, 0], whole},
     environment:{preset:"softbox", rotation:20, intensity:1.2}, shadows:{softness:0.5, occlusion:0.8, radius:18}}});
 ```

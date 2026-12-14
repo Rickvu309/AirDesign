@@ -54,12 +54,12 @@ const dimensions = [
   {from:end("contracted",-1,-18),to:end("contracted",1,-18),value:1.9,unit:"µm",offset:6}
 ];
 const pins = [
-  {on:"Z disc contracted -1",label:"Contracted: Z discs pulled closer"},
-  {on:"Actin relaxed 1 1",label:"Actin (thin filament)"},
-  {on:"Myosin relaxed 2",at:[0,2,24],label:"Myosin (thick filament)"},
-  {on:"Heads relaxed 2 -1 1",label:"Myosin heads pull actin to the middle"},
+  {on:"Z disc contracted 1",label:"Contracted: Z discs pulled closer"},
+  {on:"Actin relaxed 1 -1",label:"Actin (thin filament)"},
+  {on:"Myosin relaxed 2",at:[0,2,-24],label:"Myosin (thick filament)"},
+  {on:"Heads relaxed 2 1 1",label:"Myosin heads pull actin to the middle"},
   {on:"A band relaxed",label:"A band: myosin length, never changes"},
-  {on:"I band relaxed 1",label:"I band: actin only, shortens"},
+  {on:"I band relaxed -1",label:"I band: actin only, shortens"},
   {on:"H zone relaxed",label:"H zone: closes as filaments slide"}
 ];
 insert({kind:"block",block:"figure",parent:slide,parts,pins,

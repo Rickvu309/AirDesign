@@ -11,7 +11,7 @@ description: "Run this to draw a scissor car jack: lead screw, four arms, meshin
 const turns = 30;
 const pitch = 2;
 const arm = 110;
-const angle = 292;
+const angle = 68;
 const slide = insert({kind:"slide"});
 const round = (n) => Math.abs(n) < 5e-4 ? 0 : Math.round(n * 1000) / 1000;
 const deg = (r) => r * 180 / Math.PI;
@@ -38,8 +38,8 @@ const link = (name, sx, sz, y) => {
   const mid = [round((from[0] + to[0]) / 2), round((from[1] + to[1]) / 2)];
   const phi = deg(Math.atan2(to[1] - from[1], to[0] - from[0]));
   const plate = (n, py) => add(n, "Arm", {kind:"box", size:[arm + 18, 3, 20], bevel:1}, [mid[0], py, mid[1]], {rotate:[0, round(-phi), 0]});
-  plate(name, -y);
-  plate(name + " rear", y);
+  plate(name, y);
+  plate(name + " rear", -y);
 };
 link("Upper right arm", 1, 1, 9);
 link("Upper left arm", -1, 1, 9);
@@ -56,7 +56,7 @@ for (const [x, z] of [[s, b], [-s, b], [s, -b], [-s, -b], [side, 0], [-side, 0]]
 add("Saddle bracket", "Plate", {kind:"boolean", op:"subtract", shapes:[
   {kind:"box", size:[54, 46, 28], bevel:1.5, at:[0, 0, 4]},
   {kind:"box", size:[60, 38, 26], at:[0, 0, -4]},
-  {kind:"box", size:[30, 20, 24], at:[0, -20, -6]}
+  {kind:"box", size:[30, 20, 24], at:[0, 20, -6]}
 ]}, [0, 0, b]);
 add("Saddle pad", "Rubber", {kind:"boolean", op:"subtract", shapes:[
   {kind:"box", size:[60, 46, 10], bevel:2},
@@ -64,14 +64,14 @@ add("Saddle pad", "Rubber", {kind:"boolean", op:"subtract", shapes:[
 ]}, [0, 0, b + 23]);
 add("Base", "Plate", {kind:"boolean", op:"union", shapes:[
   {kind:"box", size:[170, 70, 4], bevel:1, at:[0, 0, -18]},
-  {kind:"boolean", op:"subtract", shapes:[{kind:"box", size:[54, 46, 24], bevel:1.5, at:[0, 0, -6]}, {kind:"box", size:[60, 38, 24], at:[0, 0, 4]}, {kind:"box", size:[30, 20, 24], at:[0, -20, 6]}]}
+  {kind:"boolean", op:"subtract", shapes:[{kind:"box", size:[54, 46, 24], bevel:1.5, at:[0, 0, -6]}, {kind:"box", size:[60, 38, 24], at:[0, 0, 4]}, {kind:"box", size:[30, 20, 24], at:[0, 20, 6]}]}
 ]}, [0, 0, -b]);
 add("Screw trunnion", "Plate", {kind:"cylinder", radius:9, bore:3.5, height:22, bevel:1, segments:32}, [-side, 0, 0], {rotate:[90, 0, 0]});
 add("Nut trunnion", "Plate", {kind:"cylinder", radius:9, bore:3.5, height:22, bevel:1, segments:32}, [side, 0, 0], {rotate:[90, 0, 0]});
 const start = -side - 26;
 add("Lead screw", "Screw", {kind:"thread", size:"M14", length:round(2 * side + 50)}, [start, 0, 0], {rotate:[0, 90, 0]});
 add("Crank eye", "Screw", {kind:"cylinder", radius:9, bore:4, height:8, bevel:1, segments:32}, [start - 6, 0, 0], {rotate:[90, 0, 0]});
-add("Screw turns", "Move", {kind:"arrow", arc:[16, 260], radius:1.6, head:10}, [start + 8, 0, 0], {rotate:[0, 90, 0]});
+add("Screw turns", "Move", {kind:"arrow", arc:[16, 260], radius:1.6, head:10}, [start + 8, 0, 0], {rotate:[180, 90, 0]});
 add("Saddle lifts", "Move", {kind:"arrow", points:[[0, 0, b + 40], [0, 0, b + 70]], radius:2, head:10});
 const pins = [
   {on:"Lead screw", label:"M14 screw draws the side pivots together"},

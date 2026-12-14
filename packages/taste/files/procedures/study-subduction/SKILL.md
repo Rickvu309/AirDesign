@@ -43,20 +43,20 @@ face("Mantle wedge","mantle",[[x26,-26],[100,-26],[100,-78],...along(end,x26,T,1
 face("Asthenosphere","mantle",[[-100,-78],...along(xb,-100,x=>T(x)-14,40)]);
 const mx = 47;
 face("Melt","magma",[[mx-4,T(mx)+0.4],[mx-1,-22],[mx-3,-10],[mx-1,2],[mx+1,9],[mx+3,2],[mx+2,-10],[mx+4,-22],[mx+5,T(mx+5)+0.4]].map(([x,z])=>[x,Math.min(z,8)]));
-add("Volcano","cone",{kind:"lathe",segments:64,profile:[[0,0],[0,15],[8,3.4],[11,1.6],[11.5,0]],sweep:180},[mx,25,7.9],{rotate:[0,0,180],scale:[1.5,1.5,1.5]});
-add("Plate motion","motion",{kind:"arrow",radius:1,points:[[-90,10,9],[-60,10,9],[-30,10,9]]});
-add("Continent motion","motion",{kind:"arrow",radius:1,points:[[95,10,10],[75,10,10],[62,10,10]]});
-add("Slab sinks","sink",{kind:"arrow",radius:1,points:[[6,28,T(6)-7],[30,28,T(30)-7],[52,28,T(52)-7]]});
-add("Magma rises","rise",{kind:"arrow",radius:0.9,points:[[mx,28,T(mx)+2],[mx+1,28,-14],[mx,28,4]]});
+add("Volcano","cone",{kind:"lathe",segments:64,profile:[[0,0],[0,15],[8,3.4],[11,1.6],[11.5,0]],sweep:180},[mx,-25,7.9],{scale:[1.5,1.5,1.5]});
+add("Plate motion","motion",{kind:"arrow",radius:1,points:[[-90,-10,9],[-60,-10,9],[-30,-10,9]]});
+add("Continent motion","motion",{kind:"arrow",radius:1,points:[[95,-10,10],[75,-10,10],[62,-10,10]]});
+add("Slab sinks","sink",{kind:"arrow",radius:1,points:[[6,-28,T(6)-7],[30,-28,T(30)-7],[52,-28,T(52)-7]]});
+add("Magma rises","rise",{kind:"arrow",radius:0.9,points:[[mx,-28,T(mx)+2],[mx+1,-28,-14],[mx,-28,4]]});
 const pins = [
-  {on:"Oceanic crust",at:[-60,T(-60)-1.5,-25],label:"Dense oceanic crust"},
-  {on:"Ocean",at:[-6,T(-6)+2,-25],label:"Trench where the plate bends down"},
-  {on:"Continental crust",at:[80,-4,-25],label:"Lighter continental crust stays up"},
+  {on:"Oceanic crust",at:[-60,T(-60)-1.5,25],label:"Dense oceanic crust"},
+  {on:"Ocean",at:[-6,T(-6)+2,25],label:"Trench where the plate bends down"},
+  {on:"Continental crust",at:[80,-4,25],label:"Lighter continental crust stays up"},
   {on:"Slab sinks",label:"Slab sinks into the mantle"},
   {on:"Magma rises",label:"Water from the slab melts the mantle"},
   {on:"Volcano",label:"Volcanic arc"},
-  {on:"Asthenosphere",at:[-40,-55,-25],label:"Asthenosphere: hot, soft mantle"}
+  {on:"Asthenosphere",at:[-40,-55,25],label:"Asthenosphere: hot, soft mantle"}
 ];
 insert({kind:"block",block:"figure",parent:slide,parts,pins,
-  camera:{azimuth:70,elevation:22},studio:{materials,exposure:1.06,ground:0}});
+  camera:{azimuth:-70,elevation:22},studio:{materials,exposure:1.06,ground:0}});
 ```
