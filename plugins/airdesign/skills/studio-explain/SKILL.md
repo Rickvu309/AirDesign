@@ -57,7 +57,7 @@ insert({kind:"block",block:"figure",parent:slide,camera:{azimuth:30,elevation:25
 
 ## Show flow and turning
 
-A shape `{kind:"arrow",points,radius}` runs a smooth shaft through `points` to a cone head at the last point. `head` is its length (default 6 times `radius`). `both:true` puts a head on each end. Give `arc:[radius,degrees]` instead of `points` for a turn around the shape's z axis, counterclockwise from +x; `rotate` the part to aim the axis. Arrows may float clear of the model. Give them a bright material no other part uses, and draw the path the title claims: blood, oil, current, load or speed.
+A shape `{kind:"arrow",points,radius}` runs a smooth shaft through `points` to a cone head at the last point. `head` is its length (default 6 times `radius`). `both:true` puts a head on each end. Give `arc:[radius,degrees]` instead of `points` for a turn around the shape's z axis, counterclockwise from +x; `rotate` the part to aim the axis. Arrows may float clear of the model. Give them a bright material no other part uses, and draw the path the title claims: blood, oil, current, load or speed. For stations a flow passes through in order, run `archetype-process`.
 
 ```
 const materials=[{name:"steel",finish:"steel"},{name:"flow",color:"#e0452b",roughness:0.4}];

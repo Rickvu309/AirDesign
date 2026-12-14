@@ -36,6 +36,8 @@ describe("the scripts the guides show", () => {
     expect(scripts.map(({ guide }) => guide).sort()).toEqual([
       "archetype-cutaway",
       "archetype-exploded",
+      "archetype-landform",
+      "archetype-process",
       "construction-steel",
       "construction-stud",
       "execute",
