@@ -15,7 +15,7 @@ Each element is one line of data drawn as editable ink. Work in order.
 6. **Detail** with `draw`: `shade` screens an outline with dots, hatch or speed lines; `burst` fills it with focus, burst, flash, shock, sparkle or gloom rays around a clear centre.
 7. **Check** with `screenshot` at reading size: faces clear of busy art, words clear of balloon edges, panels in order.
 
-Read `manga-ink` for hand-drawn ink, screentones, hatching and tracing art.
+Read `manga-colour` for a colour, manhwa or webtoon page, and `manga-ink` for hand-drawn ink, screentones, hatching and tracing art.
 
 ## A page to adapt
 
