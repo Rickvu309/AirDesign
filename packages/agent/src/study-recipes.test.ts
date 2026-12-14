@@ -36,6 +36,11 @@ const recipes = [
   "lens",
   "circuit",
   "salt",
+  "sarcomere",
+  "chloroplast",
+  "water-cycle",
+  "meander",
+  "sound",
 ]
 
 it.each(recipes)("draws every label in the %s study recipe", { timeout: scriptLimits.ms }, async (model) => {
@@ -53,7 +58,8 @@ it.each(recipes)("draws every label in the %s study recipe", { timeout: scriptLi
   expect(made.fields.problems).toEqual([])
   const saved = await send(`
     const figure = get({target:${JSON.stringify(made.fields.result)}});
-    const labels = figure.origin.props.pins.map(pin => pin.label);
+    const marks = (figure.origin.props.studio.dimensions ?? []).map(mark => mark.value + " " + mark.unit);
+    const labels = [...figure.origin.props.pins.map(pin => pin.label), ...marks];
     [labels.sort(), figure.nodes.map(node => node.text).filter(Boolean).sort()]
   `)
   expect(saved.ok, JSON.stringify(saved.fields).slice(0, 900)).toBe(true)

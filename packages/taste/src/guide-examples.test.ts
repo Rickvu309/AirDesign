@@ -84,6 +84,7 @@ describe("the scripts the guides show", () => {
       "study-atom",
       "study-brain",
       "study-cell",
+      "study-chloroplast",
       "study-circuit",
       "study-dna",
       "study-earth",
@@ -93,16 +94,20 @@ describe("the scripts the guides show", () => {
       "study-hip",
       "study-leaf",
       "study-lens",
+      "study-meander",
       "study-motor",
       "study-nephron",
       "study-neuron",
       "study-optics",
       "study-plant-cell",
       "study-salt",
+      "study-sarcomere",
+      "study-sound",
       "study-strata",
       "study-subduction",
       "study-transformer",
       "study-volcano",
+      "study-water-cycle",
     ])
   })
 
