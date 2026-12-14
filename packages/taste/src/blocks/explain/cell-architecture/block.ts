@@ -5,7 +5,7 @@ import { type Cell, cellParts, type Role, type Router } from "./cell-parts.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { bodyFrame } from "../../../families/services/index.js"
 import { zonePosterPage } from "../../../families/zones/index.js"
-import { zoneLayout } from "../../../families/zones/index.js"
+import { zoneLayout, zoneFills } from "../../../families/zones/index.js"
 
 const slide = counts({ router: 2, roles: 3, cells: 2, parts: 8 })
 const poster = counts({ router: 3, roles: 4, cells: 3, parts: 15 })
@@ -32,7 +32,7 @@ const router: readonly Router[] = [
     name: "Route 53",
     type: "Cell router",
     technology: "",
-    does: "Key: customer name",
+    does: "Routes by customer name",
     icon: "aws/route-53",
   },
 ]
@@ -65,7 +65,7 @@ function formOf(input: Input) {
   return input.size === "auto" && !fits(input, slide) ? "poster" : undefined
 }
 
-const sampleRoute: readonly string[] = []
+const sampleRoute: readonly string[] = ["Route 53", "Orders API in Cell 1", "Orders table in Cell 1"]
 
 export const cellArchitecture = defineBlock({
   name: "cell-architecture",
@@ -75,9 +75,10 @@ export const cellArchitecture = defineBlock({
   purpose: "Show a router sending keys to identical cells, and one failed cell.",
   guidance: [
     "Use `high-availability` for mirrored zones with no router or blast radius.",
-    `List the shared routing parts in \`router\`; the last one sends each key to a cell, so say the partition key in its \`does\`, such as Key: customer name. List the roles every cell runs in \`roles\`, in calling order, with how traffic reaches each in \`over\`. Give each cell its keys, such as Names A–M. Name the failed cell in \`failed\` and say in \`failure\` what failed and whom it reaches, such as database down: 50% of orders. That cell's parts are shaded. A slide takes ${String(slide.cells)} cells of ${String(slide.roles)} roles, ${String(slide.parts)} parts in all. Size auto moves more to the poster: up to ${String(poster.cells)} cells of ${String(poster.roles)} roles and ${String(poster.router)} routing parts. Name the parts of a route to light in \`path\`, in calling order, such as the routing part, a cell's API and its store; by default none is lit, since the failed cell carries the story.`,
+    `List the shared routing parts in \`router\`; the last one sends each key to a cell, so say the partition key in its \`does\`, such as Routes by customer name. List the roles every cell runs in \`roles\`, in calling order, with how traffic reaches each in \`over\`. Give each cell its keys, such as Names A–M. Name the failed cell in \`failed\` and say in \`failure\` what failed and whom it reaches, such as database down: 50% of orders. That cell's parts are shaded. A slide takes ${String(slide.cells)} cells of ${String(slide.roles)} roles, ${String(slide.parts)} parts in all. Size auto moves more to the poster: up to ${String(poster.cells)} cells of ${String(poster.roles)} roles and ${String(poster.router)} routing parts. Name the parts of a route to light in \`path\`, in calling order, such as Route 53, Orders API in Cell 1 and Orders table in Cell 1; by default the longest route through a healthy cell is lit, and an empty path lights nothing.`,
   ].join("\n\n"),
   layout: "graph",
+  fill: (props, kit) => (formOf(props) === "poster" ? [] : zoneFills(kit, props)),
   formOf,
   minimum: { w: "{sizing.cellArchitecture.minimum.w}", h: "{sizing.cellArchitecture.minimum.h}" },
   props: {
@@ -110,7 +111,7 @@ export const cellArchitecture = defineBlock({
     const lay = (page: Kit, form: "slide" | "poster") =>
       zoneLayout(
         {
-          ...(form === "poster" ? {} : { anatomy: true, route: { given: input.path, sample: sampleRoute } }),
+          ...(form === "poster" ? {} : { fields: true, route: { given: input.path, sample: sampleRoute } }),
           parts: drawn.parts,
           zones: drawn.zones,
           links: drawn.links,

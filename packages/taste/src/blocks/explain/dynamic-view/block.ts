@@ -1,6 +1,8 @@
 import { choice, counts, filled, items } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
+import { zoneFills } from "../../../families/zones/index.js"
 import { checkStepInput, checkSteps, refusal, stepRoute } from "../../../families/flows/index.js"
+import { dynamicSlide } from "./dynamic-slide.js"
 import { zoneLayout, type ZoneLink } from "../../../families/zones/index.js"
 import { zonePosterPage } from "../../../families/zones/index.js"
 
@@ -35,8 +37,10 @@ export const dynamicView = defineBlock({
   layout: "graph",
   purpose: "Trace a named scenario on the links of a C4 view.",
   guidance:
-    "Name the system or container in view and label each part Person, Software system, Container or Component. Put components inside the named container in a component view. Use parts and zones from the static view. Each numbered step repeats an existing link’s from and to. Include a return on the same link if it represents the whole exchange. For timed hops, use request-path. Size poster fills a wide slide with large icons and lists the steps below; there each step needs its own link.",
+    "Name the system or container in view and label each part Person, Software system, Container or Component. Put components inside the named container in a component view. Use parts and zones from the static view. Each numbered step repeats an existing link’s from and to. Include a return on the same link if it represents the whole exchange. For timed hops, use request-path. The slide writes each step's number and action on its link and lights those links. Size poster fills a wide slide with large icons and lists the steps below; there each step needs its own link.",
   formOf: ({ size }) => (size === "poster" ? "poster" : undefined),
+  forms: ["fields", "steps"],
+  fill: (props, kit) => (props.size === "poster" ? [] : zoneFills(kit, props)),
   minimum: ({ size }) =>
     size === "poster"
       ? { w: "{sizing.zonePoster.w}", h: "{sizing.zonePoster.h}" }
@@ -145,9 +149,12 @@ export const dynamicView = defineBlock({
     "space.100": "{space.050}",
     "space.050": "{space.025}",
     "sizing.stepRoute.zoneInset": "{part.boundary.zone.inset}",
+    "gap.group": "{space.100}",
+    "sizing.zoneService.rowGap": "{space.050}",
+    "space.300": "{space.150}",
   },
   advice: "Shorten step labels or split the view by scenario.",
-  build: ({ size, parts, zones, links, steps, scenario, view, scope, title }, kit) => {
+  build: ({ size, parts, zones, links, steps, scenario, view, scope, title }, kit, form) => {
     checkSteps(steps, links, refuse, alternatives)
     const outer = new Map(zones.map(({ name, within }) => [name.trim(), within?.trim()]))
     for (const { name, type, layer } of parts) {
@@ -204,6 +211,8 @@ export const dynamicView = defineBlock({
           ).child,
       )
     }
+    if (form === "fields" && kit.number("{sizing.zoneService.fields}") > 0)
+      return dynamicSlide({ parts, zones, links, steps, scope, title, caption, limits }, kit)
     return stepRoute(
       {
         parts,

@@ -4,7 +4,7 @@ import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { hybridPoster, poster } from "./hybrid-connectivity-poster.js"
 import { alternative, bandwidth, cloud, gateway, onPremises, refuse } from "./hybrid-rules.js"
-import { chosenRoute, zoneLayout, type ZonePart } from "../../../families/zones/index.js"
+import { chosenRoute, zoneLayout, type ZonePart, zoneFills } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 
 const limits = counts({ estates: 2, parts: 8, links: 2, path: 2, zones: 4 })
@@ -183,6 +183,7 @@ export const hybridConnectivity = defineBlock({
   purpose: "Show the circuits and gateways between on-premises and cloud estates.",
   guidance: `Name two top-level zones, one On-premises and one Cloud. Give each estate one layer with up to two parts. Give up to two transport links. Set each endpoint’s type to Gateway, Router or VPN device. Put the circuit or tunnel, provider location if known, and bandwidth in Mbps or Gbps in over. With several links, give the two normal-route gateways in path and use says to name the traffic on the normal link and the condition on the backup. To light one link for the slide's story, such as the backup that takes over, give its two gateways in focus; focus: [] lights none and leaves path as the normal route. Size auto turns a larger estate into a wide-slide poster of up to ${String(poster.parts)} parts, ${String(poster.frames)} frames and ${String(poster.links)} links, with one provider-location frame between the estates. Give each part a does line, give the normal route as up to ${String(poster.path)} hops in path, and write each hop's says as a verb phrase.`,
   layout: "graph",
+  fill: (props, kit) => (formOf(props) === "poster" ? [] : zoneFills(kit, props)),
   formOf,
   minimum: (props) =>
     formOf(props) === "poster"
@@ -226,7 +227,7 @@ export const hybridConnectivity = defineBlock({
     const parts = connections(elements, zones, links, path, kit)
     const { child } = zoneLayout(
       {
-        anatomy: true,
+        fields: true,
         parts,
         zones: zones.map((zone) => ({ ...zone, icon: "" })),
         links,

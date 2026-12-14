@@ -8,7 +8,8 @@ const bandsOf = (layers: readonly Layer[]): readonly Box[] =>
 const cardsOf = (layers: readonly Layer[]) =>
   layers.filter(
     ({ name, filled }) =>
-      (filled === true && /^(?:Current|Target) \S+$/.test(name)) || /^(?:Current|Target) \S+ component$/.test(name),
+      (filled === true && /^(?:Current|Target) \S+$/.test(name) && !/ (?:field|tab)$/.test(name)) ||
+      /^(?:Current|Target) \S+ component$/.test(name),
   )
 
 const holds = (outer: Box, inner: Box) =>

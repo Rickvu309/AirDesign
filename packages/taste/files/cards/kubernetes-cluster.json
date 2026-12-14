@@ -85,12 +85,12 @@
     },
     {
       "id": "kubernetes-cluster-key",
-      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "rule": "Can a reader tell every line style, border and mark from a label in place or from a key, and read any heavier coloured route, together with the dark tiles at its stops, as the relationship the slide is about?",
       "source": {
-        "id": "G4-TOPO-K8S-ICONS",
-        "section": "Opening Kubernetes Icons Set statement and labeled icons. C4 checklist supplies the broader legend principle. This vocabulary is the block’s convention."
+        "id": "FIELD-azure-well-architected-architecture-design-diagrams",
+        "section": "Diagramming practices / Provide a legend and Design for accessibility."
       },
-      "basis": "convention",
+      "basis": "standard",
       "when": "A line style, border or mark is not labelled in place."
     }
   ],
@@ -130,9 +130,9 @@
       "what": "Clear gap between a representative pair of elements or peer zones",
       "how": "After aspect-preserving fit to 1920 × 1080, measure the clear distance between the facing body edges on the axis indicated in each reference. Line and arrow marks inside that space are excluded from the bounds.",
       "min": 28,
-      "max": 114,
+      "max": 180,
       "unit": "px",
-      "basis": "Measured, no published source. Observed sampled extent in 4 published diagrams. Raster-derived ink is distinct from nominal type size. Insets and gaps are nearest-pixel readings at half scale before doubling. The expert diagrams cover different slices. No single one demonstrates the complete selector, placement, namespace and control-plane signature. The poster form is not measured: it draws node groups as aligned row labels across the namespace fields (spec amendment 19, never two crossing enclosures), so there is no node-group box whose gap this reads.",
+      "basis": "Measured, no published source. Observed sampled extent in 4 published diagrams. Raster-derived ink is distinct from nominal type size. Insets and gaps are nearest-pixel readings at half scale before doubling. The expert diagrams cover different slices. No single one demonstrates the complete selector, placement, namespace and control-plane signature. The poster form is not measured: it draws node groups as aligned row labels across the namespace fields (spec amendment 19, never two crossing enclosures), so there is no node-group box whose gap this reads. Grammar A (one service tile, tabbed fields, fill levels grow the gaps to fill the body) widens this range.",
       "applicability": ["default"]
     },
     {

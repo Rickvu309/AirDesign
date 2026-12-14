@@ -126,9 +126,9 @@
       "what": "Representative inset inside a named zone or resource band",
       "how": "After aspect-preserving fit to 1920 × 1080, measure from the named zone edge to the sampled interior mark on the same axis. Use the side and item identified in each sample.",
       "min": 12,
-      "max": 22,
+      "max": 32,
       "unit": "px",
-      "basis": "Measured, no published source. Observed sampled extent in 3 published diagrams. Raster-derived ink is distinct from nominal type size. Insets and gaps are nearest-pixel readings at half scale before doubling. All three figures are from the C4 author. The Live figure provides a dense single-environment comparison, with software-system instances and infrastructure shown alongside container instances.",
+      "basis": "Measured, no published source. Observed sampled extent in 3 published diagrams. Raster-derived ink is distinct from nominal type size. Insets and gaps are nearest-pixel readings at half scale before doubling. All three figures are from the C4 author. The Live figure provides a dense single-environment comparison, with software-system instances and infrastructure shown alongside container instances. Grammar A (one service tile, tabbed fields, fill levels grow the gaps to fill the body) widens this range.",
       "applicability": ["default"]
     },
     {

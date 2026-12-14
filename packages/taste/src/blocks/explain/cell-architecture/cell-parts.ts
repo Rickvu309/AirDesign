@@ -118,7 +118,10 @@ export function cellParts(
       : link
   return {
     parts,
-    zones: cells.map(({ name, keys }) => ({ name: cellHeading(name, failed, failure, poster ? keys : ""), icon: "" })),
+    zones: cells.map(({ name, keys }) => ({
+      name: cellHeading(name, failed, failure, poster ? keys : ""),
+      icon: !poster && name.trim() === failed.trim() ? "circle-x" : "",
+    })),
     links: links.map(down),
     failed: roles.map(({ name }) => roleIn(name, failed)),
   }

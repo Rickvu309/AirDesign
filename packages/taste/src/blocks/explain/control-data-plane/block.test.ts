@@ -36,21 +36,37 @@ it("stacks the control plane above the data plane and keeps each person level wi
   expect(middle("Shoppers")).toBeCloseTo(middle("Envoy proxy"), 0)
 })
 
-const strokeOf = (from: string, to: string) => {
+const lineOf = (from: string, to: string) => {
   const grown = doom.doomFromTree({ ...deck, slides: [{ children: [block(name, {}, deck)] }] })
   const node = [...grown.doom.nodes.values()].find((each) => doom.propOf(each, "name") === `${from} to ${to}`)!
-  return doom.propOf(node, "stroke") as { readonly dash: string; readonly weight: number }
+  return {
+    stroke: doom.propOf(node, "stroke") as { readonly dash: string; readonly weight: number },
+    ink: (doom.propOf(node, "strokes") as readonly { readonly color: { readonly var: string } }[])[0]!.color.var,
+  }
 }
 
-it("draws configuration dashed, telemetry dotted and requests heavier than both", () => {
-  expect(strokeOf("Platform team", "Envoy Gateway").dash).toBe("dash")
-  expect(strokeOf("Envoy Gateway", "Envoy proxy").dash).toBe("dash")
-  expect(strokeOf("Shop service", "Prometheus").dash).toBe("dot")
-  expect(strokeOf("Envoy proxy", "Shop service").dash).toBe("solid")
-  expect(strokeOf("Envoy proxy", "Shop service").weight).toBeGreaterThan(
-    strokeOf("Envoy Gateway", "Envoy proxy").weight,
-  )
-  expect(strokeOf("Shoppers", "Envoy proxy").dash).toBe("solid")
+it("lights the request path and draws configuration and telemetry as solid quiet lines", () => {
+  for (const [from, to] of [
+    ["Platform team", "Envoy Gateway"],
+    ["Envoy Gateway", "Envoy proxy"],
+    ["Shop service", "Prometheus"],
+  ] as const) {
+    expect(lineOf(from, to).stroke.dash).toBe("solid")
+    expect(lineOf(from, to).ink).toBe("text2")
+  }
+  for (const [from, to] of [
+    ["Shoppers", "Envoy proxy"],
+    ["Envoy proxy", "Shop service"],
+  ] as const) {
+    expect(lineOf(from, to).stroke.dash).toBe("solid")
+    expect(lineOf(from, to).ink).toBe("accent1")
+    expect(lineOf(from, to).stroke.weight).toBeGreaterThan(lineOf("Envoy Gateway", "Envoy proxy").stroke.weight)
+  }
+})
+
+it("draws no key", () => {
+  const grown = doom.doomFromTree({ ...deck, slides: [{ children: [block(name, {}, deck)] }] })
+  expect([...grown.doom.nodes.values()].some((each) => doom.propOf(each, "name") === "Key")).toBe(false)
 })
 
 it("asks for a reconciliation link down and sends ordinary links to architecture", () => {
@@ -83,16 +99,4 @@ it.each(looks)("draws no brackets in any card, link or key text on %s", (_, them
   const grown = doom.doomFromTree({ theme, size, slides: [{ children: [block(name, {}, { theme, size })] }] })
   const words = [...grown.doom.nodes.values()].map((node) => doom.propOf(node, "text")?.chars ?? "")
   expect(words.filter((each) => /[[\]]/u.test(each))).toEqual([])
-})
-
-it("explains every dashed mark once in the key and spells out the protocols", () => {
-  const grown = doom.doomFromTree({ ...deck, slides: [{ children: [block(name, {}, deck)] }] })
-  const words = [...grown.doom.nodes.values()].map((node) => doom.propOf(node, "text")?.chars ?? "")
-  const key = (word: string) => words.filter((each) => each.includes(word))
-  expect(key("Dashed: configuration")).toHaveLength(1)
-  expect(key("Dashed frame: plane")).toEqual([])
-  expect(key("new routes")).toEqual([])
-  expect(key("Desired-state")).toEqual([])
-  expect(key("Hypertext")).toEqual([])
-  expect(key("HTTP, HTTPS, HTTP/2: web protocols")).toHaveLength(1)
 })

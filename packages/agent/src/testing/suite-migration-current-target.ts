@@ -31,7 +31,11 @@ export const migrationCurrentTargetScenario: Scenario = {
   script: place,
   landed: (end) => {
     const drawn = texts(end)
-    return drawn.includes("Current") && drawn.includes("Target") && drawn.some((text) => /\bID \S+: Kept\b/.test(text))
+    return (
+      drawn.includes("Current") &&
+      drawn.includes("Target") &&
+      drawn.some((text) => /\bID \S+: Kept\b|\bKept, ID \S+/.test(text))
+    )
   },
   wrong: (slide) =>
     place(slide, {

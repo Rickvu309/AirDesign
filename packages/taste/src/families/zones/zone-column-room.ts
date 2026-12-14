@@ -33,12 +33,13 @@ export function roomFor(
     readonly bandParents: ReadonlySet<string>
     readonly inset: number
     readonly icon: number
+    readonly tab?: number
   },
 ) {
-  const { bands, side, bandParents, inset, icon } = options
+  const { bands, side, bandParents, inset, icon, tab = 0 } = options
   const minimumCard = kit.number("{sizing.serviceCard.w}")
   const minimumGap = kit.number(bands ? "{space.600}" : "{space.1600}")
-  const heading = (name: string) => Math.ceil(kit.labelSize(keyFor(name), "label").w)
+  const heading = (name: string) => Math.ceil(kit.labelSize(keyFor(name), "label").w) + tab
   const size = (scale: number) => {
     const card = Math.floor(minimumCard * scale)
     const lay = (members: readonly Member[], outer: boolean): Row => {
@@ -54,7 +55,13 @@ export function roomFor(
       })
       const zoneWidth = Math.max(0, ...sized.flatMap(({ member, width }) => (member.kind === "zone" ? [width] : [])))
       const even = sized.map((entry) => (entry.member.kind === "zone" ? { ...entry, width: zoneWidth } : entry))
-      const gaps = even.slice(0, -1).map(({ member }) => Math.max(minimumGap, labels.get(member.high) ?? 0))
+      const gaps = even
+        .slice(0, -1)
+        .map(({ member }) =>
+          tab > 0 && !labels.has(member.high)
+            ? kit.number("{space.600}")
+            : Math.max(minimumGap, labels.get(member.high) ?? 0),
+        )
       const bottomInset = Math.max(
         0,
         ...even.map(({ member, inner, bandInset }) =>

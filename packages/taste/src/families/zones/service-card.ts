@@ -3,8 +3,8 @@ import { type Child, type Place, type TemplateNode, drawBlock, noPadding, origin
 import type { Kit } from "../../parts/index.js"
 import { textLayer } from "../../parts/index.js"
 
-export type ServiceForm = "spacious" | "compact" | "beside"
-type ServiceState = "path" | "plain" | "offline" | "failed"
+export type ServiceForm = "spacious" | "compact" | "beside" | "row"
+type ServiceState = "path" | "plain" | "offline" | "failed" | "marked"
 
 type ServiceWords = {
   readonly name: string
@@ -23,6 +23,7 @@ type Look = {
 
 const inks = {
   plain: "{opacity.zoneService.plain}",
+  marked: "{opacity.zoneService.marked}",
   offline: "{opacity.zoneService.offline}",
   failed: "{opacity.zoneService.offline}",
 } as const
@@ -36,19 +37,29 @@ export function serviceLook(kit: Kit, form: ServiceForm, width = Number.POSITIVE
       role: "body2",
       gap: kit.number("{space.150}"),
     }
-  const tile = kit.number(form === "compact" ? "{sizing.zoneService.compactTile}" : "{sizing.zoneService.besideTile}")
+  const tile = kit.number(
+    form === "compact"
+      ? "{sizing.zoneService.compactTile}"
+      : form === "row"
+        ? "{sizing.zoneService.rowTile}"
+        : "{sizing.zoneService.besideTile}",
+  )
   const gap = kit.number(form === "compact" ? "{space.100}" : "{space.200}")
-  const room = form === "beside" ? width - tile - gap : width
+  const beside = form === "beside" || form === "row"
+  const room = beside ? width - tile - gap : width
+  const stepped = kit.number("{sizing.zoneService.step}") > 0
   return {
     tile,
     name:
-      form === "beside" && room < kit.number("{sizing.zoneService.narrowest}")
+      beside && room < kit.number("{sizing.zoneService.narrowest}")
         ? "caption"
         : room < kit.number("{sizing.zoneService.narrow}")
           ? "body2"
-          : "body",
+          : stepped
+            ? "heading"
+            : "body",
     bold: true,
-    role: "caption",
+    role: stepped ? "body2" : "caption",
     gap,
   }
 }
@@ -64,24 +75,31 @@ const packed = (icon: string) => icon.includes("/") && !icon.startsWith("lucide/
 
 export function serviceHeight(kit: Kit, words: ServiceWords, form: ServiceForm, width: number): number {
   const look = serviceLook(kit, form, width)
-  const textWidth = form === "beside" ? width - look.tile - look.gap : width
+  const beside = form === "beside" || form === "row"
+  const textWidth = beside ? width - look.tile - look.gap : width
   const name = kit.labelSize(look.bold ? `**${words.name.trim()}**` : words.name.trim(), look.name, textWidth).h
   const [role, technology] = [words.does.trim(), words.technology.trim()]
   const said =
     (role === "" ? 0 : kit.labelSize(role, look.role, textWidth).h) +
     (technology === "" ? 0 : kit.labelSize(technology, "caption", textWidth).h)
-  if (form === "beside") return Math.max(look.tile, name + said)
+  if (beside) return Math.max(look.tile, name + said)
   return look.tile + look.gap + name + said
 }
 
-const shades = { path: "text", offline: "background", failed: "background2", plain: "background" } as const
+const shades = {
+  path: "text",
+  offline: "background",
+  failed: "background2",
+  plain: "background",
+  marked: "background",
+} as const
 
 function tileOf(kit: Kit, name: string, icon: string, state: ServiceState, side: number): TemplateNode {
   const trimmed = icon.trim()
   const symbol = Math.round(
     side * kit.number(packed(trimmed) ? "{sizing.zoneService.packSymbol}" : "{sizing.zoneService.symbol}"),
   )
-  const ink = state === "path" ? "background" : state === "plain" ? "text" : "text2"
+  const ink = state === "path" ? "background" : state === "plain" || state === "marked" ? "text" : "text2"
   const mark: TemplateNode[] =
     trimmed === ""
       ? []
@@ -106,8 +124,11 @@ function tileOf(kit: Kit, name: string, icon: string, state: ServiceState, side:
       sizing: { w: "fixed", h: "fixed" },
       radius: "{radius.card}",
       fills: [{ kind: "solid", color: { var: shades[state] } }],
-      strokes: state === "path" ? [] : [{ kind: "solid", color: { var: "text2" }, opacity: inks[state] }],
-      stroke: { weight: "{stroke.thin}", align: "inside", dash: "solid" },
+      strokes:
+        state === "path"
+          ? []
+          : [{ kind: "solid", color: { var: state === "marked" ? "accent1" : "text2" }, opacity: inks[state] }],
+      stroke: { weight: state === "marked" ? "{stroke.regular}" : "{stroke.thin}", align: "inside", dash: "solid" },
       layout: { mode: "column", gap: 0, padding: noPadding, align: "center-center" },
     },
     children: mark,
@@ -142,7 +163,7 @@ export function serviceCard(
     form,
     textWidth ?? (typeof box === "object" && typeof box.w === "number" ? box.w : undefined),
   )
-  const beside = form === "beside"
+  const beside = form === "beside" || form === "row"
   const align = beside ? "left" : "center"
   const quiet = state === "offline" || state === "failed" ? "muted" : "default"
   const [role, technology] = [words.does.trim(), words.technology.trim()]
@@ -153,7 +174,12 @@ export function serviceCard(
     ),
     ...(role === ""
       ? []
-      : [textLayer({ name: `${key} role`, text: role, emphasis: quiet, align }, { style: look.role })]),
+      : [
+          textLayer(
+            { name: `${key} role`, text: role, emphasis: state === "marked" ? "emphasised" : quiet, align },
+            { style: look.role, bold: state === "marked" },
+          ),
+        ]),
     ...(technology === ""
       ? []
       : [textLayer({ name: `${key} technology`, text: technology, emphasis: "muted", align }, { style: "caption" })]),
@@ -237,4 +263,18 @@ export function wordsFit(
           `shorten ${key} of ${quote(part.name.trim().slice(0, most))} to ${String(most)} characters or fewer so it fits its card`,
         )
     }
+}
+
+export function statusMark(name: string, icon: string, side: number): TemplateNode {
+  return drawBlock({
+    type: "shape",
+    name,
+    props: {
+      geometry: { kind: "icon", name: icon.includes("/") ? icon : `lucide/${icon}` },
+      box: originBox(side, side),
+      sizing: { w: "fixed", h: "fixed" },
+      strokes: [{ kind: "solid", color: { var: "text2" } }],
+      stroke: { weight: "{stroke.thin}", align: "center", dash: "solid" },
+    },
+  }) as TemplateNode
 }

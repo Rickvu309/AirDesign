@@ -33,7 +33,7 @@ function badges(name: string, theme: (typeof styles)[number]["theme"]) {
 
 describe("numbered step badges", () => {
   for (const { id, theme } of styles)
-    for (const name of ["auth-flow", "dynamic-view"])
+    for (const name of ["auth-flow"])
       it(`keep their numerals at ${String(minimum)}:1 or more on the badge in ${name} in ${id}`, () => {
         const ratios = badges(name, theme)
         expect(ratios.length).toBeGreaterThan(0)

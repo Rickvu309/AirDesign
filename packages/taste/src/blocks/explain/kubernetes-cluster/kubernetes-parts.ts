@@ -1,9 +1,9 @@
 import type { Item } from "../../../tree/index.js"
-import { type Child, originBox, quote } from "../../../tree/index.js"
-import type { Kit } from "../../../parts/index.js"
+import { type Child, drawBlock, noPadding, originBox, quote, type TemplateNode } from "../../../tree/index.js"
+import { type Kit, textLayer } from "../../../parts/index.js"
 import { iconBeside } from "../../../families/labels/index.js"
 import { beside } from "../../../families/services/index.js"
-import type { Refuse, Zone, ZonePart } from "../../../families/zones/index.js"
+import { type Refuse, serviceCard, type Zone, type ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 
 export type Service = Item<"name" | "namespace" | "selector">
@@ -147,8 +147,8 @@ export function clusterParts(
       layer: pool.trim(),
       zone: namespaceOf(namespace),
       type: kind.trim(),
-      technology: "",
-      does: `${slide ? replicasOf(replicas) : `Desired: ${replicas.trim()}`}\n${label.trim()}`,
+      technology: slide ? kind.trim() : "",
+      does: `${slide ? `${replicasOf(replicas)} on ${pool.trim()}` : `Desired: ${replicas.trim()}`}\n${label.trim()}`,
       icon: kinds[kind.trim().toLowerCase()] ?? "k8s/pod",
     })),
   ]
@@ -194,4 +194,58 @@ export function controlPlaneRow(roles: readonly ZonePart[], kit: Kit, roleWidth:
       ],
     },
   )
+}
+
+export function controlPlaneField(roles: readonly ZonePart[], kit: Kit, roleWidth: number): Child {
+  return kit.part(
+    "boundary",
+    { name: controlPlane, outline: "tab", icon: "" },
+    {
+      children: [
+        beside(
+          kit,
+          roles.map(({ name, icon = "" }) =>
+            serviceCard(kit, {
+              key: name,
+              words: { name, does: "", technology: "", icon },
+              state: "plain",
+              form: "beside",
+              place: { box: originBox(roleWidth, 0), sizing: { w: "fixed", h: "hug" } },
+              attach: "card",
+            }),
+          ),
+        ),
+      ],
+    },
+  )
+}
+
+export function clusterRegion(kit: Kit, name: string, children: readonly Child[]): Child {
+  return drawBlock({
+    type: "frame",
+    name,
+    props: {
+      sizing: { w: "hug", h: "hug" },
+      layout: { mode: "column", gap: kit.number("{gap.related}"), padding: noPadding, align: "top-left" },
+    },
+    children: [
+      textLayer({ name: `${name} name`, text: name, emphasis: "muted" }, { style: "label", hug: true }),
+      {
+        type: "frame",
+        name: `${name} rule`,
+        props: {
+          sizing: { w: "hug", h: "hug" },
+          strokes: [{ kind: "solid", color: { var: "text2" }, opacity: "{opacity.zoneService.rule}" }],
+          stroke: { weight: "{stroke.thin}", align: "inside", dash: "solid", sides: { t: "{stroke.thin}" } },
+          layout: {
+            mode: "column",
+            gap: 0,
+            padding: { ...noPadding, t: kit.number("{gap.group}") },
+            align: "top-left",
+          },
+        },
+        children: children as readonly TemplateNode[],
+      },
+    ],
+  })
 }

@@ -84,10 +84,10 @@
     },
     {
       "id": "migration-current-target-notation-key",
-      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "rule": "Can a reader tell every line style, border and mark from a label in place or from a key, and read any heavier coloured route, together with the dark tiles at its stops, as the relationship the slide is about?",
       "source": {
-        "id": "C4C",
-        "section": "General, Elements and Relationships, with the key recommendation in C4N / Notation / Diagrams."
+        "id": "FIELD-azure-well-architected-architecture-design-diagrams",
+        "section": "Diagramming practices / Provide a legend and Design for accessibility."
       },
       "basis": "standard"
     }
@@ -143,6 +143,5 @@
       "basis": "Measured, no published source. Measured in three references, with the mainframe pair sampled twice: 21.1, 22.4, 5.4 and 10.0 px. The poster form is not measured: it draws one table with a row per part, not Current and Target bands holding cards, so there is no band edge to measure the card inset from.",
       "applicability": ["default"]
     }
-  ],
-  "instead": ["legend-only-if-needed"]
+  ]
 }

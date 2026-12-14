@@ -12,7 +12,7 @@ export const dynamicView = {
     const named = linkedCards(layers)
       .flat()
       .find(({ name }) => name.startsWith("C"))
-    return named === undefined ? [] : nameInk(layers, named.name, slide)
+    return named === undefined ? [] : nameInk(layers, named.name.replace(/ component$/u, ""), slide)
   },
   "dynamic-view-connected-gap": (layers: readonly Layer[]) => {
     const pair = firstPair(layers)

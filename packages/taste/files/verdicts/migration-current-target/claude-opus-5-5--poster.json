@@ -2,12 +2,12 @@
   "block": "migration-current-target",
   "variant": "poster",
   "definition": "sha256:f5078f6756139bfeb5c5c1c4736c88f68bd624a96fee1eb0fa71dd0d4ece570e",
-  "checklist": "sha256:7435adb4033f161df5c000813e34cf7af503c154917ccdf492b8d4bf91064ca1",
+  "checklist": "sha256:2a125c4aa9e99be21281f65306072ac59fa59ca7bb4ee0c290989e4f2e31419a",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "images": {
     "house": "sha256:759ec7470c5f1459a38f9fe8852ecef0d0f482b724d9ee565366b17c9a90376d"
   },
@@ -15,31 +15,31 @@
     "house": {
       "migration-current-target-one-workload": {
         "answer": "yes",
-        "evidence": "Both the Current and Target columns describe the same shop, and every cell has the same detail: a bold part name plus a type and product, e.g. Orders 'Database, PostgreSQL' on both sides and Reports 'Report, JasperReports' becoming 'Report, Power BI'."
+        "evidence": "Current and Target columns list the same shop tiers (Storefront, Orders, Reports, Monitoring) at one service-plus-technology level each."
       },
       "migration-current-target-paired-zones": {
         "answer": "yes",
-        "evidence": "The columns are headed 'Current' and 'Target' separately. Each tier (Web, Services, Data, Reports, Operations) sits on the same row in both columns, so Storefront is in the top row on both sides and Monitoring is in the bottom row on both sides."
+        "evidence": "'Current' and 'Target' column headings are separate, and each tier row (Web, Services, Data, Reports, Operations) aligns across both."
       },
       "migration-current-target-part-identity": {
         "answer": "yes",
-        "evidence": "A 'Tier and ID' column gives each row a numeric ID that covers both its Current and Target cells. For example, ID 1 Storefront moves from 'Web server, Nginx' to 'Web app, App Service', and ID 5 Monitoring moves from Prometheus to Azure Monitor, so you can match a part even when its service changes."
+        "evidence": "The 'Tier and ID' column gives one ID per row (e.g. Reports, ID 4 JasperReports -> Power BI) shared by both Current and Target cells."
       },
       "migration-current-target-delta-meaning": {
         "answer": "yes",
-        "evidence": "Every row's Change column has a bold word: Replaced for IDs 1, 4 and 5, Removed for ID 2, Added for ID 6 and Kept for ID 3. The footer key defines Kept, Replaced, Added and Removed. Nothing is marked Moved, and no row needs it."
+        "evidence": "A Change column marks each row Replaced, Removed, Added or Kept, and a footer key defines each word."
       },
       "migration-current-target-added-and-removed": {
         "answer": "yes",
-        "evidence": "ID 2 Export job appears only in the Current column and is marked Removed. ID 6 Events (Queue, Service Bus) appears only in the Target column with the Current cell left blank, and is marked Added. The key says 'Added: Target only. Removed: Current only'."
+        "evidence": "Export job (ID 2, Removed) has an empty Target cell and Events (ID 6, Added) an empty Current cell; footer says 'Added: Target only. Removed: Current only'."
       },
       "migration-current-target-delta-readable": {
         "answer": "yes",
-        "evidence": "The change marks are spelled-out bold black words (Replaced, Removed, Added, Kept) in their own column. They use no fill colour, so they still read in greyscale."
+        "evidence": "Changes are bold black words in the Change column with no colour coding, so they read in greyscale."
       },
       "migration-current-target-notation-key": {
         "answer": "yes",
-        "evidence": "The only notation is the four change words. The footer line 'Kept: unchanged. Replaced: new service. Added: Target only. Removed: Current only' explains what each means instead of repeating the labels. The diagram has no connectors, borders or icons; the only lines are thin grey row dividers in the table."
+        "evidence": "Only thin grey row dividers and bold text are used, and the footer key explains the change words; there are no coloured routes or dark tiles."
       }
     }
   },
@@ -380,6 +380,46 @@
           "migration-current-target-notation-key": {
             "answer": "yes",
             "evidence": "The table uses only thin grey row dividers and word change marks under a 'Change' heading; nothing needs keying and no key repeats these labels."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:f5078f6756139bfeb5c5c1c4736c88f68bd624a96fee1eb0fa71dd0d4ece570e",
+      "checklist": "sha256:7435adb4033f161df5c000813e34cf7af503c154917ccdf492b8d4bf91064ca1",
+      "images": {
+        "house": "sha256:759ec7470c5f1459a38f9fe8852ecef0d0f482b724d9ee565366b17c9a90376d"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "migration-current-target-one-workload": {
+            "answer": "yes",
+            "evidence": "Both the Current and Target columns describe the same shop, and every cell has the same detail: a bold part name plus a type and product, e.g. Orders 'Database, PostgreSQL' on both sides and Reports 'Report, JasperReports' becoming 'Report, Power BI'."
+          },
+          "migration-current-target-paired-zones": {
+            "answer": "yes",
+            "evidence": "The columns are headed 'Current' and 'Target' separately. Each tier (Web, Services, Data, Reports, Operations) sits on the same row in both columns, so Storefront is in the top row on both sides and Monitoring is in the bottom row on both sides."
+          },
+          "migration-current-target-part-identity": {
+            "answer": "yes",
+            "evidence": "A 'Tier and ID' column gives each row a numeric ID that covers both its Current and Target cells. For example, ID 1 Storefront moves from 'Web server, Nginx' to 'Web app, App Service', and ID 5 Monitoring moves from Prometheus to Azure Monitor, so you can match a part even when its service changes."
+          },
+          "migration-current-target-delta-meaning": {
+            "answer": "yes",
+            "evidence": "Every row's Change column has a bold word: Replaced for IDs 1, 4 and 5, Removed for ID 2, Added for ID 6 and Kept for ID 3. The footer key defines Kept, Replaced, Added and Removed. Nothing is marked Moved, and no row needs it."
+          },
+          "migration-current-target-added-and-removed": {
+            "answer": "yes",
+            "evidence": "ID 2 Export job appears only in the Current column and is marked Removed. ID 6 Events (Queue, Service Bus) appears only in the Target column with the Current cell left blank, and is marked Added. The key says 'Added: Target only. Removed: Current only'."
+          },
+          "migration-current-target-delta-readable": {
+            "answer": "yes",
+            "evidence": "The change marks are spelled-out bold black words (Replaced, Removed, Added, Kept) in their own column. They use no fill colour, so they still read in greyscale."
+          },
+          "migration-current-target-notation-key": {
+            "answer": "yes",
+            "evidence": "The only notation is the four change words. The footer line 'Kept: unchanged. Replaced: new service. Added: Target only. Removed: Current only' explains what each means instead of repeating the labels. The diagram has no connectors, borders or icons; the only lines are thin grey row dividers in the table."
           }
         }
       }

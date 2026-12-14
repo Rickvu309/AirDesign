@@ -76,7 +76,7 @@ function formOf(input: Input) {
   return input.size === "auto" && !fits(input, slide) ? "poster" : undefined
 }
 
-const sampleRoute = ["Web application (Java)", "API application (Java)", "PostgreSQL database"]
+const sampleRoute = ["API application (Java)", "PostgreSQL database"]
 
 export const deploymentView = defineBlock({
   name: "deployment-view",
@@ -155,7 +155,8 @@ export const deploymentView = defineBlock({
       )
     const { child } = zoneLayout(
       {
-        anatomy: true,
+        fields: true,
+        tile: "row",
         route: { given: input.path, sample: sampleRoute },
         parts: drawn.parts,
         zones: drawn.zones,

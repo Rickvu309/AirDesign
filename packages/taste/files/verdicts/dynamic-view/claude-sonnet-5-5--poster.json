@@ -2,12 +2,12 @@
   "block": "dynamic-view",
   "variant": "poster",
   "definition": "sha256:2c0ef84660792f78a32745809836cf20d693330277b90b0b6cec27afe1c10970",
-  "checklist": "sha256:3025a768cf49a317a770ec67c0e2607101145698658f426108b73e6b794693cd",
+  "checklist": "sha256:6bd43af589aefe4ed8531dd79ef0b933b2dbe8d6e94e5f2b8ccfaa1fb17b6bb1",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "images": {
     "house": "sha256:7f2b563b6d091a0c4b058c7a0c2c3955f34823712d1361e92fc8070200a9005f"
   },
@@ -15,23 +15,23 @@
     "house": {
       "dynamic-view-scenario": {
         "answer": "yes",
-        "evidence": "The caption 'Open the web app: Serverless web application dynamic view (containers)' names one scenario and the system, and the title says Cognito signs users in, then CloudFront serves the app."
+        "evidence": "Title 'Cognito signs users in, then CloudFront serves the app from S3 and the API' with caption 'Open the web app: Serverless web application dynamic view (containers)' names one scenario and the serverless web application."
       },
       "dynamic-view-static-topology": {
         "answer": "yes",
-        "evidence": "Numbered blue circles 1–6 sit on the links between Client, Cognito, CloudFront, S3, API Gateway, Lambda and DynamoDB; each participant appears once and there is no inactive background topology."
+        "evidence": "Six numbered circles sit on the links between Client, Cognito, CloudFront, S3, API Gateway, Lambda and DynamoDB; each service tile appears once, and there is no inactive context at all."
       },
       "dynamic-view-level": {
         "answer": "yes",
-        "evidence": "Participants are the Client person and containers (Cognito, CloudFront, S3, API Gateway, Lambda, DynamoDB); nothing is drawn at component level inside them."
+        "evidence": "One Client person plus seven container-level services (Cognito, CloudFront, S3, API Gateway, Lambda, DynamoDB); nothing is drawn below container level."
       },
       "dynamic-view-story-order": {
         "answer": "yes",
-        "evidence": "Steps run 1 Sign in, 2 Request the app, 3 Fetch files, 4 Forward API calls, 5 Invoke the handler, 6 Read and write data, following the story left to right; no link is reused."
+        "evidence": "Numbers run 1 Sign in, 2 Request the app, 3 Fetch files, 4 Forward API calls, 5 Invoke the handler, 6 Read and write data, matching the left-to-right story; no relationship is used twice."
       },
       "dynamic-view-activity-key": {
         "answer": "yes",
-        "evidence": "The caption key says 'each blue numbered line is one step of the scenario, in order'; that is the only link style, and no background links or zone boundaries exist to explain."
+        "evidence": "The caption keys it: 'each blue numbered line is one step of the scenario, in order'; every link also has a bold step name above, and HTTPS, Invoke or SDK below its numbered circle."
       }
     }
   },
@@ -288,6 +288,38 @@
           "dynamic-view-activity-key": {
             "answer": "yes",
             "evidence": "The only link style is a solid dark arrow with a numbered circle badge (1-6); the key below lists all six with labels and protocols (e.g. 1 Sign in (HTTPS), 6 Read and write data (SDK)). No background topology links or zone boundary outlines are drawn, only light grey node tiles, so no unexplained style exists."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:2c0ef84660792f78a32745809836cf20d693330277b90b0b6cec27afe1c10970",
+      "checklist": "sha256:3025a768cf49a317a770ec67c0e2607101145698658f426108b73e6b794693cd",
+      "images": {
+        "house": "sha256:7f2b563b6d091a0c4b058c7a0c2c3955f34823712d1361e92fc8070200a9005f"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "dynamic-view-scenario": {
+            "answer": "yes",
+            "evidence": "The caption 'Open the web app: Serverless web application dynamic view (containers)' names one scenario and the system, and the title says Cognito signs users in, then CloudFront serves the app."
+          },
+          "dynamic-view-static-topology": {
+            "answer": "yes",
+            "evidence": "Numbered blue circles 1–6 sit on the links between Client, Cognito, CloudFront, S3, API Gateway, Lambda and DynamoDB; each participant appears once and there is no inactive background topology."
+          },
+          "dynamic-view-level": {
+            "answer": "yes",
+            "evidence": "Participants are the Client person and containers (Cognito, CloudFront, S3, API Gateway, Lambda, DynamoDB); nothing is drawn at component level inside them."
+          },
+          "dynamic-view-story-order": {
+            "answer": "yes",
+            "evidence": "Steps run 1 Sign in, 2 Request the app, 3 Fetch files, 4 Forward API calls, 5 Invoke the handler, 6 Read and write data, following the story left to right; no link is reused."
+          },
+          "dynamic-view-activity-key": {
+            "answer": "yes",
+            "evidence": "The caption key says 'each blue numbered line is one step of the scenario, in order'; that is the only link style, and no background links or zone boundaries exist to explain."
           }
         }
       }

@@ -13,7 +13,12 @@ export function linkLabel(says: string | undefined, over: string, cards: CardTex
   return `${action} ${protocolWord(protocol, cards)}`
 }
 
-export function linkRoom(cables: readonly Cable[], step: number, kit: Kit, headRoom = 0) {
+const strong = (label: string) => {
+  const [action = "", ...rest] = label.split("\n")
+  return [action.trim() === "" ? "" : `**${action}**`, ...rest].join("\n")
+}
+
+export function linkRoom(cables: readonly Cable[], step: number, kit: Kit, headRoom = 0, bold = false) {
   let long = 0
   const labels = new Map<number, number>()
   for (const { start, end, label } of cables) {
@@ -22,7 +27,7 @@ export function linkRoom(cables: readonly Cable[], step: number, kit: Kit, headR
       continue
     }
     const rank = Math.min(start, end)
-    const width = Math.ceil(kit.labelSize(label, "caption").w) + step + headRoom
+    const width = Math.ceil(kit.labelSize(bold ? strong(label) : label, "caption").w) + step + headRoom
     labels.set(rank, Math.max(width, labels.get(rank) ?? 0))
   }
   return { labels, top: long === 0 ? 0 : step * (long + 1) }
@@ -85,4 +90,38 @@ export function bandShortfall({
       .filter(({ y, h }) => y - inset < bottom && top < y + h + inset)
       .map(({ x, w }) => inset - Math.max(x - (lane + plate.w / 2), lane - plate.w / 2 - (x + w))),
   )
+}
+
+export function turnNear({
+  start,
+  end,
+  fromX,
+  toX,
+  gutter,
+  rise,
+  step,
+  turns,
+  into,
+}: {
+  readonly start: number
+  readonly end: number
+  readonly fromX: number
+  readonly toX: number
+  readonly gutter: { readonly left: number; readonly right: number }
+  readonly rise: number
+  readonly step: number
+  readonly turns: Map<string, number>
+  readonly into: boolean
+}): { readonly lane: number; readonly labelAt: number } {
+  const sign = Math.sign(toX - fromX)
+  const key = `${String(Math.min(start, end))} ${String(sign)}`
+  const turned = turns.get(key) ?? 0
+  turns.set(key, turned + 1)
+  const lane = into
+    ? (sign > 0 ? gutter.right : gutter.left) - sign * 2 * step * (turned + 1)
+    : (sign > 0 ? gutter.left : gutter.right) + sign * 2 * step * (turned + 1)
+  const first = Math.abs(lane - fromX)
+  const last = Math.abs(toX - lane)
+  const total = first + rise + last
+  return { lane, labelAt: into ? (first * fixedFacts.half) / total : (first + rise + last * fixedFacts.half) / total }
 }

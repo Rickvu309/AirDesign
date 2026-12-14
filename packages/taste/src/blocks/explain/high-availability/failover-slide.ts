@@ -170,47 +170,59 @@ export function failoverSlide(
   const textOf = (part: ZonePart) => serviceHeight(kit, wordsOf(part), "compact", width) - look.tile
   const textH = Math.max(...zoned.map(textOf))
   const inset = kit.number("{space.150}")
-  const memberTile = Math.max(
-    kit.number("{sizing.zoneService.besideTile}"),
-    Math.min(look.tile, zoneH - tab - inset - inset - textH),
-  )
-  const cardH = memberTile + textH
-  const wideOf = (part: ZonePart) => {
+  const stackedTile = Math.min(look.tile, zoneH - tab - inset - inset - textH)
+  const besides =
+    kit.number("{sizing.zoneService.fields}") > 0 &&
+    stackedTile < kit.number("{sizing.zoneService.rowTile}") + kit.number("{space.250}")
+  const form = besides ? "row" : "compact"
+  const memberTile = besides
+    ? kit.number("{sizing.zoneService.rowTile}")
+    : Math.max(kit.number("{sizing.zoneService.besideTile}"), stackedTile)
+  const textWide = (part: ZonePart) => {
     const words = wordsOf(part)
-    return Math.ceil(
-      slack *
-        Math.max(
-          memberTile,
-          kit.labelSize(`**${words.name}**`, "body").w,
-          kit.labelSize(words.does, "caption").w,
-          kit.labelSize(words.technology, "caption").w,
-        ),
+    return Math.max(
+      kit.labelSize(`**${words.name}**`, serviceLook(kit, form).name).w,
+      kit.labelSize(words.does, "caption").w,
+      kit.labelSize(words.technology, "caption").w,
     )
   }
+  const wideOf = (part: ZonePart) =>
+    Math.ceil(
+      slack *
+        (besides ? memberTile + serviceLook(kit, form).gap + textWide(part) : Math.max(memberTile, textWide(part))),
+    )
   const column = (width - fieldX) / roleCount
+  const widthOf = (part: ZonePart) =>
+    Math.min(
+      Math.floor(column) - pad,
+      Math.max(wideOf(part), Math.floor(column) - kit.number("{sizing.highAvailability.gap}")),
+    )
+  const cardH = besides
+    ? Math.max(...zoned.map((part) => serviceHeight(kit, wordsOf(part), form, widthOf(part))))
+    : memberTile + textH
   const cards: Child[] = []
   const held = new Map<string, Child[]>()
   const boxes = new Map<string, { x: number; y: number; w: number; h: number }>()
   const tiles = new Map<string, { x: number; y: number; w: number; h: number }>()
   for (const part of zoned) {
-    const w = Math.min(
-      Math.floor(column) - pad,
-      Math.max(wideOf(part), Math.floor(column) - kit.number("{sizing.highAvailability.gap}")),
-    )
+    const w = widthOf(part)
     const y = zoneTop(zoneOf(part)) + tab + Math.round((zoneH - tab - cardH) / 2)
     const center = fieldX + Math.round(column * roles.indexOf(part.layer.trim()) + column / 2)
     const left = center - Math.round(w / 2)
     boxes.set(part.name.trim(), { x: left, y, w, h: cardH })
-    tiles.set(part.name.trim(), { x: center - memberTile / 2, y, w: memberTile, h: memberTile })
+    tiles.set(
+      part.name.trim(),
+      besides ? { x: left, y, w, h: cardH } : { x: center - memberTile / 2, y, w: memberTile, h: memberTile },
+    )
     const inZone = held.get(zoneOf(part)) ?? []
     inZone.push(
       serviceCard(kit, {
         key: keyFor(part.name),
         words: wordsOf(part),
         state: lostZone(part) ? "offline" : path.includes(part.name.trim()) ? "path" : "plain",
-        form: "compact",
+        form,
         place: at(left - fieldX, y - zoneTop(zoneOf(part)) - tab, w, cardH),
-        attach: "tile",
+        attach: besides ? "card" : "tile",
         tile: memberTile,
       }),
     )

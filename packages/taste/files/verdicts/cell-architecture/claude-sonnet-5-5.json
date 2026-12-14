@@ -1,44 +1,44 @@
 {
   "block": "cell-architecture",
-  "definition": "sha256:dd2c70a60955c42fb31953178ebe4ed561d544f6db352829acc2bfc6c4469414",
+  "definition": "sha256:4255ebfc0a4ab00deff56be05242f43cfdd1bc715b99741b189508338a78136e",
   "checklist": "sha256:ece111f0139a8d36cd9493ba35c8002862475db7b747fcc0d59548a1ea675a7e",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "images": {
-    "house": "sha256:c19a796f888731d542298e4e987ee4ac429085c26cd4fa80ae087e16bb278103"
+    "house": "sha256:5f29096907fcf5a3edc45804f38ce08930afbd77f00f8e93e20d51c74e10e5f6"
   },
   "answers": {
     "house": {
       "cell-architecture-assignment": {
         "answer": "yes",
-        "evidence": "The Route 53 node says 'Key: customer name', and its two routes are labelled 'Names A–M HTTPS' into Cell 1 and 'Names N–Z HTTPS' into Cell 2, so each range traces to one cell."
+        "evidence": "Route 53 tile reads 'Routes by customer name' and the two routes are labelled 'Names A–M' to Cell 1 and 'Names N–Z' to Cell 2, so each range traces to one cell."
       },
       "cell-architecture-replica": {
         "answer": "yes",
-        "evidence": "Cell 1 and Cell 2 are each a titled grey box holding the same Orders API (AWS Fargate) and Orders table (Amazon Aurora) pair joined by a SQL arrow."
+        "evidence": "Cell 1 and Cell 2 each sit in a grey tabbed box and each holds an Orders API (AWS Fargate) and an Orders table (Amazon Aurora) joined by a SQL arrow."
       },
       "cell-architecture-shared-routing": {
         "answer": "yes",
-        "evidence": "Route 53 sits alone in the left Routing layer column outside both cell boxes, while each Orders table database is drawn inside its own cell frame."
+        "evidence": "Route 53 sits alone in the left Routing layer column, outside both grey cell boxes, while each Orders table database is inside its own cell."
       },
       "cell-architecture-failure": {
         "answer": "yes",
-        "evidence": "Only Cell 2 is marked: its heading reads 'Cell 2, failed (database down: 50% of orders)', its cards and text are faded grey, and its route and SQL arrow are dashed."
+        "evidence": "Only Cell 2 is greyed and dashed, with an x-circle and the tab 'Cell 2, failed (database down: 50% of orders)'; its link is labelled 'SQL down'."
       },
       "cell-architecture-unaffected": {
         "answer": "yes",
-        "evidence": "The solid dark 'Names A–M HTTPS' route runs from Route 53 to Orders API in Cell 1 and on through a solid SQL arrow to the Orders table, a different cell from the failed Cell 2."
+        "evidence": "The heavy blue route runs from Route 53 through 'Names A–M' HTTPS to Cell 1's Orders API and on over SQL to its Orders table, which is not failed."
       },
       "cell-architecture-key": {
         "answer": "yes",
-        "evidence": "The dashed grey line to Cell 2 is labelled 'Names N–Z HTTPS' and 'SQL down', the cell title reads 'Cell 2, failed (database down: 50% of orders)', and the solid line to Cell 1 is labelled 'Names A–M HTTPS'."
+        "evidence": "Every route carries its own label (Names A–M, HTTPS, SQL, SQL down). The heavy blue route ends at dark tiles in Cell 1 and the dashed grey route ends at faded tiles in Cell 2, whose tab names the failure."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The near-black title 'Cell 2's database failure stops half the orders' sits on white, and the grey column headings and the dimmed Cell 2 text still look to be about 5:1 or better on white."
+        "evidence": "The dark navy title 'Cell 2's database failure stops half the orders' and the grey column headers sit on white and read clearly, well above 4.5:1."
       }
     }
   },
@@ -483,6 +483,86 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "The near-black title 'Cell 2's database failure stops half the orders' sits on white, and the grey column headings and the dimmed Cell 2 text still look to be about 5:1 or better on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:dd2c70a60955c42fb31953178ebe4ed561d544f6db352829acc2bfc6c4469414",
+      "checklist": "sha256:ece111f0139a8d36cd9493ba35c8002862475db7b747fcc0d59548a1ea675a7e",
+      "images": {
+        "house": "sha256:c19a796f888731d542298e4e987ee4ac429085c26cd4fa80ae087e16bb278103"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "cell-architecture-assignment": {
+            "answer": "yes",
+            "evidence": "The Route 53 node says 'Key: customer name', and its two routes are labelled 'Names A–M HTTPS' into Cell 1 and 'Names N–Z HTTPS' into Cell 2, so each range traces to one cell."
+          },
+          "cell-architecture-replica": {
+            "answer": "yes",
+            "evidence": "Cell 1 and Cell 2 are each a titled grey box holding the same Orders API (AWS Fargate) and Orders table (Amazon Aurora) pair joined by a SQL arrow."
+          },
+          "cell-architecture-shared-routing": {
+            "answer": "yes",
+            "evidence": "Route 53 sits alone in the left Routing layer column outside both cell boxes, while each Orders table database is drawn inside its own cell frame."
+          },
+          "cell-architecture-failure": {
+            "answer": "yes",
+            "evidence": "Only Cell 2 is marked: its heading reads 'Cell 2, failed (database down: 50% of orders)', its cards and text are faded grey, and its route and SQL arrow are dashed."
+          },
+          "cell-architecture-unaffected": {
+            "answer": "yes",
+            "evidence": "The solid dark 'Names A–M HTTPS' route runs from Route 53 to Orders API in Cell 1 and on through a solid SQL arrow to the Orders table, a different cell from the failed Cell 2."
+          },
+          "cell-architecture-key": {
+            "answer": "yes",
+            "evidence": "The dashed grey line to Cell 2 is labelled 'Names N–Z HTTPS' and 'SQL down', the cell title reads 'Cell 2, failed (database down: 50% of orders)', and the solid line to Cell 1 is labelled 'Names A–M HTTPS'."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black title 'Cell 2's database failure stops half the orders' sits on white, and the grey column headings and the dimmed Cell 2 text still look to be about 5:1 or better on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:de3ef5e98c68f943338823f0a9d58175bb019ed1295358a02a0ff42a4bf732a5",
+      "checklist": "sha256:ece111f0139a8d36cd9493ba35c8002862475db7b747fcc0d59548a1ea675a7e",
+      "images": {
+        "house": "sha256:11e77c73aedcacd8ba3377eac11c70fa38cd33e19da6c651f5a732f1c07dd548"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "cell-architecture-assignment": {
+            "answer": "yes",
+            "evidence": "Route 53 is captioned 'Routes by customer name' and its two lines read 'Names A–M' to Cell 1 and 'Names N–Z' to Cell 2."
+          },
+          "cell-architecture-replica": {
+            "answer": "yes",
+            "evidence": "Cell 1 and Cell 2 each hold an Orders API (AWS Fargate) and an Orders table (Amazon Aurora) inside tabbed cell boundaries."
+          },
+          "cell-architecture-shared-routing": {
+            "answer": "yes",
+            "evidence": "Route 53 sits at left in the Routing layer column, outside both cell panels, while each Orders table lives inside its own cell."
+          },
+          "cell-architecture-failure": {
+            "answer": "yes",
+            "evidence": "Cell 2 tab reads 'Cell 2, failed (database down: 50% of orders)' with an x icon and a faded panel and dashed 'SQL down' link."
+          },
+          "cell-architecture-unaffected": {
+            "answer": "yes",
+            "evidence": "The solid blue 'Names A–M' route from Route 53 reaches Cell 1's Orders API and on by SQL to its table, a different cell from the failed one."
+          },
+          "cell-architecture-key": {
+            "answer": "yes",
+            "evidence": "Solid blue vs dashed grey lines are explained in place by 'Names A–M', 'SQL', 'SQL down' and the failed-cell tab; no key is drawn."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black title and bold column headings (Routing layer, Service, Database) in slate grey on white read well above 4.5:1."
           }
         }
       }

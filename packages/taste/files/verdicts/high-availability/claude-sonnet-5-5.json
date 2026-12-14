@@ -1,44 +1,44 @@
 {
   "block": "high-availability",
-  "definition": "sha256:ed345a34fe149c84074198d6985900adfdd5aea1be050092f58927f5d23b0a44",
+  "definition": "sha256:1586758cddeef0753950f7b6903f31370f3f75795fa7f85255abbf10f946d1fb",
   "checklist": "sha256:47dcdbbd92e265b2c3630ea60dc3e186aed40076507876f2d3e722167c4c242d",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "images": {
-    "house": "sha256:454a74147cbbb8d2c3caf56304822272baaeb6b930a06f4874f35448f7d5427e"
+    "house": "sha256:b8197a18f8782d4875007d8de87c3a791545990ef3de1b595e126913dc363eae"
   },
   "answers": {
     "house": {
       "high-availability-one-region": {
         "answer": "yes",
-        "evidence": "Heading 'AWS Region eu-west-1 (Ireland)' contains zone bands eu-west-1a and eu-west-1b, and the ALB note says 'Normally both zones serve traffic'."
+        "evidence": "'AWS Region eu-west-1 (Ireland)' heads two zone panels, eu-west-1a and eu-west-1b, with 'Normally both zones serve traffic' under the balancer."
       },
       "high-availability-mirrored-roles": {
         "answer": "yes",
-        "evidence": "EC2 1a and EC2 1b are both 'Web server' in matching positions in the two bands, and Old primary and New primary are both RDS database at the right of each band."
+        "evidence": "EC2 1a and EC2 1b are both Web server, and Old primary and New primary are the RDS pair, stacked in matching rows."
       },
       "high-availability-shared-group": {
         "answer": "yes",
-        "evidence": "The region heading line on the right states 'Auto Scaling group and RDS Multi-AZ span both zones', and the single Checkout ALB sits at the region level left of both zones."
+        "evidence": "Region line states 'Auto Scaling group and RDS Multi-AZ span both zones' and the single Checkout ALB sits outside both zones feeding each."
       },
       "high-availability-health-and-route": {
         "answer": "yes",
-        "evidence": "Band 'eu-west-1a is offline' has a dashed grey 'Check failed HTTP' line from the ALB; blue 'Check passed HTTP' goes to EC2 1b then SQL to New primary (Promoted RDS standby)."
+        "evidence": "eu-west-1a is marked offline with a dashed 'Check failed HTTP' line; 'Check passed HTTP' in blue goes to EC2 1b then SQL to New primary."
       },
       "high-availability-scoped-path": {
         "answer": "yes",
-        "evidence": "Only ALB, EC2 web servers and RDS databases per zone are shown; the data difference (Old primary vs promoted New primary) appears only because it affects the surviving route."
+        "evidence": "Only load balancer, web server and database per zone appear; the database difference (Old vs Promoted RDS standby) matters to the surviving route."
       },
       "high-availability-key": {
         "answer": "yes",
-        "evidence": "The heavier blue route is labelled 'Check passed HTTP' and 'SQL' and ends at dark EC2 1b and New primary tiles in the 'eu-west-1b serves traffic' band; the dashed grey path is labelled 'Check failed' in the 'eu-west-1a is offline' band."
+        "evidence": "Dashed grey vs solid blue lines are explained in place by 'Check failed', 'Check passed' and the zone status tabs."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy title and card labels on white, mid-grey text on pale grey zone bands and blue zone titles are all comfortably readable at large sizes."
+        "evidence": "Near-black title and region heading on white, blue tab text on pale grey pass 4.5:1."
       }
     }
   },
@@ -323,6 +323,46 @@
           "high-availability-key": {
             "answer": "yes",
             "evidence": "Dashed grey lines are labelled 'Check failed' and the offline band, blue solid lines 'Check passed' and 'serves traffic', with an x and check icon beside each zone title; no key needed."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy title and card labels on white, mid-grey text on pale grey zone bands and blue zone titles are all comfortably readable at large sizes."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:ed345a34fe149c84074198d6985900adfdd5aea1be050092f58927f5d23b0a44",
+      "checklist": "sha256:47dcdbbd92e265b2c3630ea60dc3e186aed40076507876f2d3e722167c4c242d",
+      "images": {
+        "house": "sha256:454a74147cbbb8d2c3caf56304822272baaeb6b930a06f4874f35448f7d5427e"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "high-availability-one-region": {
+            "answer": "yes",
+            "evidence": "Heading 'AWS Region eu-west-1 (Ireland)' contains zone bands eu-west-1a and eu-west-1b, and the ALB note says 'Normally both zones serve traffic'."
+          },
+          "high-availability-mirrored-roles": {
+            "answer": "yes",
+            "evidence": "EC2 1a and EC2 1b are both 'Web server' in matching positions in the two bands, and Old primary and New primary are both RDS database at the right of each band."
+          },
+          "high-availability-shared-group": {
+            "answer": "yes",
+            "evidence": "The region heading line on the right states 'Auto Scaling group and RDS Multi-AZ span both zones', and the single Checkout ALB sits at the region level left of both zones."
+          },
+          "high-availability-health-and-route": {
+            "answer": "yes",
+            "evidence": "Band 'eu-west-1a is offline' has a dashed grey 'Check failed HTTP' line from the ALB; blue 'Check passed HTTP' goes to EC2 1b then SQL to New primary (Promoted RDS standby)."
+          },
+          "high-availability-scoped-path": {
+            "answer": "yes",
+            "evidence": "Only ALB, EC2 web servers and RDS databases per zone are shown; the data difference (Old primary vs promoted New primary) appears only because it affects the surviving route."
+          },
+          "high-availability-key": {
+            "answer": "yes",
+            "evidence": "The heavier blue route is labelled 'Check passed HTTP' and 'SQL' and ends at dark EC2 1b and New primary tiles in the 'eu-west-1b serves traffic' band; the dashed grey path is labelled 'Check failed' in the 'eu-west-1a is offline' band."
           },
           "header-contrast": {
             "answer": "yes",

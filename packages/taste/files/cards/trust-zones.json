@@ -115,9 +115,9 @@
       "what": "Representative element-name type size",
       "how": "Fit the figure artboard uniformly inside a 1920 × 1080 canvas. Read the transformed SVG font size where text is live. For outlines or raster art, divide the fitted height of the representative line’s visible ink by 0.72 to estimate nominal type size.",
       "min": 15,
-      "max": 29,
+      "max": 42,
       "unit": "px",
-      "basis": "Observed min–max from 3 of 3 references, rounded outward. Raster and outlined-text sizes are nominal estimates from measured ink."
+      "basis": "Observed min–max from 3 of 3 references, rounded outward. Raster and outlined-text sizes are nominal estimates from measured ink. Grammar A (one service tile, tabbed fields, fill levels grow the gaps to fill the body) widens this range."
     },
     {
       "id": "trust-zones-link-gap",
