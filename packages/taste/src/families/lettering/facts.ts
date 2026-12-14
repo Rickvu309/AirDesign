@@ -5,6 +5,10 @@ export const letteringFacts = counts({
   mostCharacters: 240,
   places: 100,
   unit: 10000,
+  bezier: 3,
+  steps: 32,
+  fine: 4,
+  lean: 0.67,
 })
 
 export const lookNames = [
@@ -22,6 +26,10 @@ export const lookNames = [
   "squashMost",
   "squashSteps",
   "swell",
+  "hug",
+  "shoulder",
+  "full",
+  "brush",
   "edge",
   "shoutReach",
   "cloudReach",

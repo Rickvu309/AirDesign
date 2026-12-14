@@ -6,79 +6,107 @@ export type Body = {
   readonly cy: number
   readonly rx: number
   readonly ry: number
-  readonly run?: number
+  readonly shoulder?: number
+  readonly full?: number
   readonly swell?: number
 }
 export type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 type Arc = readonly ["A", number, number, 0 | 1, 0 | 1, Point]
-type Command = readonly ["M" | "L", Point] | readonly ["Q", Point, Point] | Arc | readonly ["Z"]
+type Command = readonly ["M" | "L", Point] | readonly ["Q" | "C", ...Point[]] | Arc | readonly ["Z"]
 export type Outline = { readonly commands: readonly Command[]; readonly reach: readonly Point[] }
 
-const turn = Math.PI * 2
-const half = Math.PI
+const [turn, half] = [Math.PI * 2, Math.PI]
+const { steps, bezier } = f
 
-const runOf = (body: Body) => body.run ?? 0
 export const isBand = (body: Body) => body.swell !== undefined
 
-type Piece = {
-  readonly length: number
-  readonly arc: boolean
-  readonly point: (share: number, out: number) => Point
-  readonly share: (dx: number, dy: number) => number | undefined
+type Curve = readonly [Point, Point, Point, Point]
+
+const mix = (weights: readonly number[], points: readonly Point[]): Point => [
+  weights.reduce((sum, weight, index) => sum + weight * points[index]![0], 0),
+  weights.reduce((sum, weight, index) => sum + weight * points[index]![1], 0),
+]
+
+const curveAt = (curve: Curve, t: number) =>
+  mix([(1 - t) ** bezier, bezier * (1 - t) ** 2 * t, bezier * (1 - t) * t ** 2, t ** bezier], curve)
+
+const slopeAt = ([a, b, c, d]: Curve, t: number) =>
+  mix([bezier * (1 - t) ** 2, 2 * bezier * (1 - t) * t, bezier * t ** 2], [minus(b, a), minus(c, b), minus(d, c)])
+
+const normalAt = (curve: Curve, t: number): Point => {
+  const [dx, dy] = slopeAt(curve, t)
+  const length = Math.hypot(dx, dy) || 1
+  return [dy / length, -dx / length]
 }
 
-function piecesOf(body: Body) {
-  const run = runOf(body)
-  const [a, b] = [body.rx - run, body.ry]
-  const quarter = half / 2
-  const bend = quarter * Math.sqrt((a * a + b * b) / 2)
-  const cap = (side: number, from: number): Piece => ({
-    length: bend,
-    arc: true,
-    point: (share, out) => [
-      body.cx + side * run + (a + out) * Math.cos(from + quarter * share),
-      body.cy + (b + out) * Math.sin(from + quarter * share),
-    ],
-    share: (dx, dy) => {
-      if (side * dx < run) return undefined
-      const turned = (((Math.atan2(dy / b, (dx - side * run) / a) - from) % turn) + turn) % turn
-      return turned <= quarter ? turned / quarter : undefined
-    },
-  })
-  const line = (sign: number): Piece => ({
-    length: 2 * run,
-    arc: false,
-    point: (share, out) => [body.cx + sign * (run - 2 * run * share), body.cy + sign * (b + out)],
-    share: (dx, dy) =>
-      run > 0 && Math.abs(dx) < run && Math.sign(dy) === sign ? (run - sign * dx) / (2 * run) : undefined,
-  })
-  const pieces = [cap(1, 0), line(1), cap(-1, quarter), cap(-1, half), line(-1), cap(1, -quarter)]
-  const total = pieces.reduce((sum, { length }) => sum + length, 0)
-  const starts = pieces.reduce<number[]>((all, { length }) => [...all, all.at(-1)! + (length / total) * turn], [0])
-  return { pieces, total, starts }
+function piece(curve: Curve, from: number, to: number): Curve {
+  const [a, d] = [curveAt(curve, from), curveAt(curve, to)]
+  const [sa, sd] = [slopeAt(curve, from), slopeAt(curve, to)]
+  const third = (to - from) / bezier
+  return [a, [a[0] + sa[0] * third, a[1] + sa[1] * third], [d[0] - sd[0] * third, d[1] - sd[1] * third], d]
 }
+
+function curvesOf({ cx, cy, rx: w, ry: h, shoulder, full }: Body): readonly Curve[] {
+  const [run, rise] = [Math.min(shoulder!, w), h * full!]
+  const quarter = (x: number, y: number, back: boolean) => {
+    const flat = [w, 0, w, rise, w - run, h, 0, h]
+    const points = Array.from({ length: flat.length / 2 }, (_, at): Point => [
+      cx + x * flat[2 * at]!,
+      cy + y * flat[2 * at + 1]!,
+    ])
+    return (back ? points.toReversed() : points) as unknown as Curve
+  }
+  return [quarter(1, 1, false), quarter(-1, 1, true), quarter(-1, -1, false), quarter(1, -1, true)]
+}
+
+function tableOf(body: Body) {
+  const curves = curvesOf(body)
+  const lengths = curves.map((curve) =>
+    Array.from({ length: steps }, (_, index) => curveAt(curve, index / steps)).reduce<number[]>(
+      (all, point, index) => [...all, all.at(-1)! + Math.hypot(...minus(curveAt(curve, (index + 1) / steps), point))],
+      [0],
+    ),
+  )
+  const total = lengths.reduce((sum, each) => sum + each.at(-1)!, 0)
+  const starts = lengths.reduce<number[]>((all, each) => [...all, all.at(-1)! + (each.at(-1)! / total) * turn], [0])
+  return { curves, lengths, total, starts }
+}
+
+type Table = ReturnType<typeof tableOf>
 
 const wrapped = (angle: number) => ((angle % turn) + turn) % turn
+const within = (value: number, least: number, most: number) => Math.min(most, Math.max(least, value))
 
-function pieceAt(body: Body, angle: number) {
-  const { pieces, starts } = piecesOf(body)
-  const t = wrapped(angle)
-  const index = Math.max(
+function tOn({ lengths, total, starts }: Table, index: number, angle: number) {
+  const [run, marks] = [((angle - starts[index]!) / turn) * total, lengths[index]!]
+  const step = within(
+    marks.findLastIndex((mark) => mark <= run),
     0,
-    pieces.findLastIndex((_, at) => starts[at]! <= t),
+    steps - 1,
   )
-  const span = starts[index + 1]! - starts[index]!
-  return { piece: pieces[index]!, share: span === 0 ? 0 : (t - starts[index]!) / span }
+  const span = marks[step + 1]! - marks[step]!
+  return within((step + (span === 0 ? 0 : (run - marks[step]!) / span)) / steps, 0, 1)
 }
 
-function bandAt(body: Body, angle: number, scale: number): Point {
-  const { piece, share } = pieceAt(body, angle)
-  return piece.point(share, (scale - 1) * body.swell!)
+function placeOf(table: Table, angle: number) {
+  const t = wrapped(angle)
+  const index = within(
+    table.starts.findLastIndex((mark) => mark <= t),
+    0,
+    table.curves.length - 1,
+  )
+  return { index, t: tOn(table, index, t) }
+}
+
+function offsetAt(table: Table, angle: number, out: number): Point {
+  const { index, t } = placeOf(table, angle)
+  const [[x, y], [nx, ny]] = [curveAt(table.curves[index]!, t), normalAt(table.curves[index]!, t)]
+  return [x + nx * out, y + ny * out]
 }
 
 const at = (body: Body, angle: number, scale = 1): Point =>
   isBand(body)
-    ? bandAt(body, angle, scale)
+    ? offsetAt(tableOf(body), angle, (scale - 1) * body.swell!)
     : [body.cx + body.rx * scale * Math.cos(angle), body.cy + body.ry * scale * Math.sin(angle)]
 
 export const grown = (body: Body, scale: number): Body => {
@@ -87,13 +115,55 @@ export const grown = (body: Body, scale: number): Body => {
   return { ...body, rx: body.rx + out, ry: body.ry + out }
 }
 
-export function insideOf(body: Body, [x, y]: Point) {
-  const run = runOf(body)
-  const dx = Math.max(0, Math.abs(x - body.cx) - run)
-  return (dx / (body.rx - run)) ** 2 + ((y - body.cy) / body.ry) ** 2 < 1
+function nearestOn(body: Body, point: Point) {
+  const table = tableOf(body)
+  const far = (angle: number) => Math.hypot(...minus(offsetAt(table, angle, 0), point))
+  const fine = steps * f.fine
+  const closest = (from: number, span: number) =>
+    Array.from({ length: fine + 1 }, (_, index) => from + (span * index) / fine).reduce((a, b) =>
+      far(b) < far(a) ? b : a,
+    )
+  const best = closest(0, turn)
+  return { angle: wrapped(closest(best - turn / fine, (2 * turn) / fine)) }
 }
 
-const perimeterOf = (body: Body) => (isBand(body) ? piecesOf(body).total : half * (body.rx + body.ry))
+export function least(fits: (value: number) => boolean, low: number, high: number) {
+  let [a, b] = [low, high]
+  for (let round = 0; round < steps; round++) {
+    const middle = (a + b) / 2
+    if (fits(middle)) b = middle
+    else a = middle
+  }
+  return b
+}
+
+export function insideOf(body: Body, point: Point) {
+  if (!isBand(body)) return ((point[0] - body.cx) / body.rx) ** 2 + ((point[1] - body.cy) / body.ry) ** 2 < 1
+  const [dx, dy] = [Math.abs(point[0] - body.cx), Math.abs(point[1] - body.cy)]
+  const quarter = curvesOf(body)[0]!
+  const t = least((share) => curveAt(quarter, share)[0] - body.cx <= dx, 0, 1)
+  return dx < body.rx && dy < curveAt(quarter, t)[1] - body.cy
+}
+
+export function brushed(body: Body, thick: number, under: number, floor: number): Outline {
+  const table = tableOf(body)
+  const fine = steps * f.fine
+  const below = Array.from({ length: fine + 1 }, (_, index) => (table.starts[2]! * index) / fine).filter(
+    (angle) => offsetAt(table, angle, 0)[1] >= floor,
+  )
+  const [start, stop, count] = [below[0] ?? 0, below.at(-1) ?? 0, steps / 2]
+  const ring = (out: (share: number) => number) =>
+    Array.from({ length: count + 1 }, (_, index) =>
+      offsetAt(table, start + ((stop - start) * index) / count, out(index / count)),
+    )
+  const taper = (share: number) => thick * Math.sin(half * share) ** 2 * (1 + (1 - share) * f.lean)
+  const loop = [...ring(taper), ...ring(() => -under).toReversed()]
+  const next = (index: number) => loop[(index + 1) % loop.length]!
+  const turns = loop.map((point, index): Command => ["Q", point, middle(point, next(index))])
+  return { commands: [["M", middle(loop.at(-1)!, loop[0]!)], ...turns, ["Z"]], reach: [] }
+}
+
+const perimeterOf = (body: Body) => (isBand(body) ? tableOf(body).total : half * (body.rx + body.ry))
 
 const extremes = ({ cx, cy, rx, ry }: Body): readonly Point[] => [
   [cx - rx, cy],
@@ -136,14 +206,16 @@ export function unitPath(commands: readonly Command[], { x, y, w, h }: Box): str
 }
 
 function around(body: Body, from: number, to: number): readonly Command[] {
-  const { starts } = piecesOf(body)
-  const [a, b] = [body.rx - runOf(body), body.ry]
+  const table = tableOf(body)
   const cuts = [-1, 0, 1, 2]
-    .flatMap((lap) => starts.slice(0, -1).map((mark) => mark + lap * turn))
+    .flatMap((lap) => table.starts.slice(0, -1).map((mark) => mark + lap * turn))
     .filter((mark) => mark > from && mark < to)
   return [...cuts, to].map((end, index): Command => {
     const start = index === 0 ? from : cuts[index - 1]!
-    return pieceAt(body, (start + end) / 2).piece.arc ? ["A", a, b, 0, 1, at(body, end)] : ["L", at(body, end)]
+    const lap = Math.floor((start + end) / 2 / turn) * turn
+    const { index: which } = placeOf(table, (start + end) / 2)
+    const [, c1, c2, last] = piece(table.curves[which]!, tOn(table, which, start - lap), tOn(table, which, end - lap))
+    return ["C", c1, c2, last]
   })
 }
 
@@ -170,19 +242,8 @@ export const rectangle = ({ cx, cy, rx, ry }: Body): Outline => ({
   reach: [],
 })
 
-function flatToward(body: Body, [x, y]: Point) {
-  const { pieces, total, starts } = piecesOf(body)
-  const [dx, dy] = [x - body.cx, y - body.cy]
-  const index = Math.max(
-    0,
-    pieces.findIndex((piece) => piece.share(dx, dy) !== undefined),
-  )
-  const share = pieces[index]!.share(dx, dy) ?? 0
-  return starts[index]! + (share * pieces[index]!.length * turn) / total
-}
-
 const angleToward = (body: Body, [x, y]: Point) =>
-  isBand(body) ? flatToward(body, [x, y]) : Math.atan2((y - body.cy) / body.ry, (x - body.cx) / body.rx)
+  isBand(body) ? nearestOn(body, [x, y]).angle : Math.atan2((y - body.cy) / body.ry, (x - body.cx) / body.rx)
 
 export const edgeToward = (body: Body, point: Point, scale = 1) => at(body, angleToward(body, point), scale)
 
