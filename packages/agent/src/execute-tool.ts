@@ -3,12 +3,11 @@ import { summaryCut } from "./summary-cut.js"
 import * as doom from "@airdesign/doom"
 
 import { answered, doomRefused, hostRefused, refused, told, unadmitted, type Answer } from "./answer.js"
-import { scriptLimits, shotsPerCall } from "./budget.js"
+import { shotsPerCall } from "./budget.js"
 import { resultOf } from "./script-result.js"
 import { readAnswer } from "./deck-read.js"
 import { wordsAhead } from "./agent-read.js"
 import type { DeckHost, Opened } from "./deck-host.js"
-import { otherJoin, slipNote } from "./script-slip.js"
 import { OpRefused, newPlan, opRefusal, runDeckless, runOperation, type Plan } from "./execute-ops.js"
 import type { AccountContext, AccountOperation, Creation } from "./operation.js"
 import { operationOf, verbs, type Verb } from "./verb-fields.js"
@@ -18,7 +17,9 @@ import { leavingMeasure } from "./leaving-measure.js"
 import { problemsNote, listed } from "./problems-answer.js"
 import { onceIds } from "./once-ids.js"
 import { withOtherRuns } from "./other-runs.js"
-import { scriptPool, type OpAnswer, type ScriptEnd } from "./script-pool.js"
+import { scriptPool, type OpAnswer } from "./script-pool.js"
+import { laterFaults } from "./later-faults.js"
+import { stopped } from "./script-stop.js"
 import { templateImagesMissing, templateMissing } from "./template-ops.js"
 import { crossed, fetchedOf, marked, noted, withFetched } from "./person-hold.js"
 
@@ -80,53 +81,6 @@ async function answerOp(plan: Plan, verb: string, fields: unknown): Promise<OpAn
     plan.refused = { op: plan.ops, said: thrown.said, answer: thrown.answer }
     return { ok: false, message: thrown.message }
   }
-}
-
-function at(line: number | undefined): string {
-  return line === undefined ? "" : ` at line ${String(line)}`
-}
-
-function stopped(plan: Pick<Plan, "ops" | "refused">, end: Extract<ScriptEnd, { ok: false }>, script: string): Answer {
-  if (end.stop === "busy")
-    return told(false, {
-      ok: false,
-      refusal: "busy",
-      note: "Your account's script queue is busy. Wait for an execute call to finish, then try again.",
-    })
-  const logs = end.logs.length === 0 ? {} : { logs: end.logs }
-  const line = end.line === undefined ? {} : { line: end.line }
-  const reached = plan.ops === 0 ? "" : `, after ${String(plan.ops)} operations`
-  if (end.stop === "time")
-    return told(false, {
-      ok: false,
-      refusal: "script",
-      note:
-        end.working === undefined
-          ? `Nothing landed. The script ran past ${String(scriptLimits.ms / 1000)} seconds${reached} and was stopped. Look for a loop that never ends.`
-          : `Nothing landed. The script ran past ${String(scriptLimits.ms / 1000)} seconds${reached}, while ${end.working} was still working, and was stopped. Name fewer targets or make a smaller change, and send the rest in another call.`,
-      ...logs,
-    })
-  if (end.stop === "crash")
-    return told(false, {
-      ok: false,
-      refusal: "script",
-      note: `Nothing landed. The script stopped the sandbox${reached}, most likely by using more than ${String(scriptLimits.memory / 1024 / 1024)} MB.`,
-      ...logs,
-    })
-  const refusal = plan.refused
-  if (refusal !== undefined && end.message === String(refusal.answer.note)) {
-    const verb = typeof refusal.answer.verb === "string" ? refusal.answer.verb : undefined
-    const note =
-      verb === undefined ? refusal.said : `Operation ${String(refusal.op)} (${verb})${at(end.line)}: ${refusal.said}`
-    return told(false, { ...refusal.answer, ...line, note: `Nothing landed. ${note}${otherJoin(script)}`, ...logs })
-  }
-  return told(false, {
-    ok: false,
-    refusal: "script",
-    ...line,
-    note: `Nothing landed. ${slipNote(script, end.name ?? "Error", end.message ?? "", end.line)}`,
-    ...logs,
-  })
 }
 
 function nothingLanded(fields: Readonly<Record<string, unknown>>): Answer {
@@ -417,7 +371,17 @@ async function executeOn(
       return { ok: true, value: undefined }
     },
   })
-  if (!end.ok) return withFetched(stopped(plan, end, input.script), plan.found)
+  if (!end.ok) {
+    const first = plan.refused
+    const later =
+      first === undefined || end.message !== String(first.answer.note)
+        ? undefined
+        : await laterFaults(newPlan(opened, host, once, agent, input.runId, pendingFonts), input.script, first.op, {
+            run: scripts.run,
+            answer: answerOp,
+          })
+    return withFetched(stopped(plan, end, input.script, later), plan.found)
+  }
   const compiled =
     plan.intents.length === 0
       ? undefined

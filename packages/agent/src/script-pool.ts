@@ -5,6 +5,7 @@ import { MessageChannel, Worker } from "node:worker_threads"
 
 import { resultChars, scriptLimits } from "./budget.js"
 import { untilAnswered } from "./hand-back.js"
+import { standInMark } from "./stand-in.js"
 import type { FromScript, OpReply, ScriptJob, ScriptStart } from "./script-worker.js"
 
 export type ScriptEnd =
@@ -19,7 +20,10 @@ export type ScriptEnd =
       readonly logs: readonly string[]
     }
 
-export type OpAnswer = { readonly ok: true; readonly value: unknown } | { readonly ok: false; readonly message: string }
+export type OpAnswer =
+  | { readonly ok: true; readonly value: unknown }
+  | { readonly ok: true; readonly standIn: true }
+  | { readonly ok: false; readonly message: string }
 export type Operation = (verb: string, fields: unknown) => Promise<OpAnswer>
 
 type Run = { readonly account: string; readonly script: string; readonly operation: Operation; readonly ms?: number }
@@ -32,7 +36,7 @@ const spinMs = cores >= 4 ? 1 : 0
 const accountsRemembered = 10_000
 
 function replyOf(answer: OpAnswer): OpReply {
-  if (!answer.ok) return answer
+  if (!answer.ok || "standIn" in answer) return answer
   return typeof answer.value === "string" || answer.value === undefined
     ? { ok: true, value: answer.value }
     : { ok: true, json: JSON.stringify(answer.value) }
@@ -47,6 +51,7 @@ export function scriptPool(verbs: readonly string[]) {
     const worker = new Worker(workerFile)
     const start: ScriptStart = {
       verbs,
+      standIn: standInMark,
       limits: {
         memory: scriptLimits.memory,
         stack: scriptLimits.stack,
@@ -188,3 +193,5 @@ export function scriptPool(verbs: readonly string[]) {
 
   return { run }
 }
+
+export type ScriptPool = ReturnType<typeof scriptPool>

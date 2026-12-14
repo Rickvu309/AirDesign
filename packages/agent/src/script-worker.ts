@@ -15,10 +15,10 @@ export type ScriptJob = {
   readonly flag: Int32Array
 }
 
-export type ScriptStart = { readonly verbs: readonly string[]; readonly limits: ScriptLimits }
+export type ScriptStart = { readonly verbs: readonly string[]; readonly limits: ScriptLimits; readonly standIn: string }
 
 export type OpReply =
-  | { readonly ok: true; readonly value?: unknown; readonly json?: string }
+  | { readonly ok: true; readonly value?: unknown; readonly json?: string; readonly standIn?: true }
   | { readonly ok: false; readonly message: string }
 
 export type FromScript =
@@ -67,6 +67,11 @@ function sandbox(start: ScriptStart): Sandbox {
   const parse = vm.getProp(json, "parse")
   const stringify = vm.getProp(json, "stringify")
   json.dispose()
+  const standIn = vm.unwrapResult(
+    vm.evalCode(
+      `(() => { const mark = () => ${JSON.stringify(start.standIn)}; const p = new Proxy(() => {}, { get: (_, key) => key === Symbol.toPrimitive || key === "toJSON" || key === "toString" ? mark : key === Symbol.iterator ? function* () {} : p, apply: () => p, has: () => false, ownKeys: () => [] }); return p })()`,
+    ),
+  )
   const named = vm.unwrapResult(
     vm.evalCode('(key, value) => typeof value === "number" && !Number.isFinite(value) ? String(value) : value'),
   )
@@ -75,6 +80,7 @@ function sandbox(start: ScriptStart): Sandbox {
     dispose: () => {
       parse.dispose()
       stringify.dispose()
+      standIn.dispose()
       named.dispose()
       vm.dispose()
     },
@@ -90,6 +96,7 @@ function sandbox(start: ScriptStart): Sandbox {
     }
   }
   const intoScript = (reply: Extract<OpReply, { ok: true }>): QuickJSHandle => {
+    if (reply.standIn === true) return standIn.dup()
     if (typeof reply.value === "string") return vm.newString(reply.value)
     if (reply.json === undefined) return vm.undefined
     const text = vm.newString(reply.json)
