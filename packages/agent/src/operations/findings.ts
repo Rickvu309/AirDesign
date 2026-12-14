@@ -3,6 +3,7 @@ import {
   block,
   BlockPropertyError,
   brandProblems,
+  growthOf,
   markProblems,
   placeholderProblems,
   problemRules,
@@ -13,7 +14,7 @@ import {
 import { refused } from "../answer.js"
 import { blockPictures, roomOf } from "../block-edit.js"
 import { blockFreeBox } from "../block-free-box.js"
-import { belowMinimum } from "../box-minimum.js"
+import { belowMinimum, grownToMinimum, leastSizing } from "../box-minimum.js"
 import { layoutChecked, shownProblems } from "../budget.js"
 import { handBackIfDrawn } from "../call-budget.js"
 import { textWork } from "../agent-read.js"
@@ -234,7 +235,22 @@ async function apart(at: OperationContext, fields: Readonly<Record<string, unkno
       if (name === "figure" && asked.studio !== undefined) await handBackIfDrawn()
       return blockFreeBox(blank.doom, blank.slides[0]!, String(name), natural)
     }
-    const placed = given.box === undefined ? await freeBox() : { box: given.box }
+    const least =
+      given.box === undefined || !growthOf(name)
+        ? undefined
+        : grownToMinimum(
+            leastSizing((w) => {
+              try {
+                return (drawn(w === undefined ? undefined : { w }).props as Partial<doom.Props>).sizing
+              } catch (error) {
+                if (error instanceof doom.TreeRefused || error instanceof BlockPropertyError) return undefined
+                throw error
+              }
+            }, given.box.w),
+            given.box,
+            deck.size,
+          )
+    const placed = given.box === undefined ? await freeBox() : { box: least ?? given.box }
     if ("fields" in placed) return refuses("box", String(placed.fields.note))
     const { box } = placed
     const piece = drawn(box, "free" in placed ? (placed.free as number | undefined) : undefined)

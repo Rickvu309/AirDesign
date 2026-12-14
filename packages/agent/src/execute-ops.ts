@@ -5,7 +5,7 @@ import { doomRefused, refused, sizeFull, type Answer } from "./answer.js"
 import { detachedNote, noteDetached } from "./detached-note.js"
 import { knowPictures } from "./balance-logos.js"
 import { planImages } from "./plan-images.js"
-import { resizedBelowMinimum, resizedPastFit } from "./box-minimum.js"
+import { grownResize, resizedBelowMinimum, resizedPastFit } from "./box-minimum.js"
 import { imagesPerCall, laidAheadChars } from "./budget.js"
 import { budgeted, CallRefused, charged, handBackIfDrawn, owedRest, unlessRefused } from "./call-budget.js"
 import type { DeckHost, Opened, Traced } from "./deck-host.js"
@@ -292,8 +292,10 @@ async function compile(
   intent: string = verb,
 ) {
   const { theme, size, values } = doom.deckOf(plan.view)
-  const read = doom.readIntent({ ...raw, op: intent }, variablesOf(theme, size, values))
-  if ("refused" in read) stopDoom(plan, op, verb, read, raw.kind)
+  const asked = doom.readIntent({ ...raw, op: intent }, variablesOf(theme, size, values))
+  if ("refused" in asked) stopDoom(plan, op, verb, asked, raw.kind)
+  const grown = await printsAway(() => grownResize(plan.view, asked), plan.prints)
+  const read = grown?.intent ?? asked
   const short = await printsAway(
     () => resizedBelowMinimum(plan.view, read) ?? resizedPastFit(plan.view, read),
     plan.prints,
@@ -301,7 +303,9 @@ async function compile(
   if (short !== undefined) stop(plan, op, verb, short)
   const named = withKnownIcons(withCatalogFonts(read))
   if ("fields" in named) stop(plan, op, verb, named)
-  return step(plan, op, verb, await withImages(plan, op, verb, named), raw.kind)
+  const added = await step(plan, op, verb, await withImages(plan, op, verb, named), raw.kind)
+  if (grown !== undefined && !plan.swapped.includes(grown.note)) plan.swapped.push(grown.note)
+  return added
 }
 
 const fieldsOf = (raw: unknown): Readonly<Record<string, unknown>> =>

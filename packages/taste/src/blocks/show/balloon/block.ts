@@ -112,7 +112,7 @@ const paint = { paper: { var: "background" }, ink: { var: "text" } } as const
 const advice = "Or shorten the line."
 
 const guidance = [
-  "One balloon per line of dialogue. Give the box and the text: the outline fills the box, and the words are set as large as fit, down to a smaller size, centred in balanced lines with room for Vietnamese marks. Only a box too small even then is refused, naming the size it needs.",
+  "One balloon per line of dialogue. Give the box and the text: the outline fills the box, and the words are set as large as fit, down to a smaller size, centred in balanced lines with room for Vietnamese marks. A box too small even then grows to the least size that fits, and the answer names it.",
   "Style speech is a soft oval, thought a cloud with shrinking bubbles, shout a spiky burst in capitals, whisper a dashed oval, radio a jagged outline for a phone or speaker, narration a square caption box with no tail.",
   "tail is the speaker's mouth as [x, y] from the box's top left. The tail runs to just short of the mouth and stays inside the box, so stretch the box toward the speaker until it reaches the mouth; a mouth outside the box ends the tail at the box edge. Leave tail [] for no tail. For a voice off panel, let the box touch the panel edge and point past it.",
   "then adds a second beat for the same speaker: a second balloon joined by a neck, below the first.",
@@ -185,6 +185,7 @@ export const balloon = defineBlock({
   },
   variants: [],
   fitWidth: true,
+  growsToMinimum: true,
   fitHeight: true,
   build: ({ text: words, then, style, tail }, kit, _form, width, height) => {
     const size = letterOf(style, kit)

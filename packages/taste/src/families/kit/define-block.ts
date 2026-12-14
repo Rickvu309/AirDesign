@@ -92,6 +92,7 @@ export type BlockSpec<S extends Schema, F extends string> = {
   readonly fitWidth?: true
   readonly fitHeight?: true
   readonly leastWhenNarrow?: true
+  readonly growsToMinimum?: true
   readonly fill?: (props: Values<S>, kit: Kit) => readonly Kit[]
   readonly build: (props: Values<S>, kit: Kit, form: F, width?: number, height?: number) => LayoutFrame | PartNode
   readonly advice?: string

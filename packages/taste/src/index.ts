@@ -5,6 +5,7 @@ export {
   blocks,
   drawingAt,
   keptDrawing,
+  growthOf,
   nearestOf,
   picturesOf,
   propsAt,

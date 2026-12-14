@@ -172,6 +172,7 @@ export const character = defineBlock({
   },
   variants: [],
   fitWidth: true,
+  growsToMinimum: true,
   fitHeight: true,
   build: (props, kit, _form, width, height) => {
     const w = width ?? kit.number("{layout.region.body.w}")

@@ -16,3 +16,6 @@ export function nearestOf(name: unknown, raw: unknown): { readonly props: unknow
   )
   return { props, notes }
 }
+
+export const growthOf = (name: unknown): boolean =>
+  typeof name === "string" && definitionNamed(name)?.growsToMinimum === true
