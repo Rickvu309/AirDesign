@@ -40,7 +40,7 @@ export const dynamicView = defineBlock({
     "Name the system or container in view and label each part Person, Software system, Container or Component. Put components inside the named container in a component view. Use parts and zones from the static view. Each numbered step repeats an existing link’s from and to. Include a return on the same link if it represents the whole exchange. For timed hops, use request-path. The slide writes each step's number and action on its link and lights those links. Size poster fills a wide slide with large icons and lists the steps below; there each step needs its own link.",
   formOf: ({ size }) => (size === "poster" ? "poster" : undefined),
   forms: ["fields", "steps"],
-  fill: (props, kit) => (props.size === "poster" ? [] : zoneFills(kit, props)),
+  fill: (props, kit) => (props.size === "poster" ? [] : zoneFills(kit, props, { earlier: false })),
   minimum: ({ size }) =>
     size === "poster"
       ? { w: "{sizing.zonePoster.w}", h: "{sizing.zonePoster.h}" }

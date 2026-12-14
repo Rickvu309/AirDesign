@@ -220,6 +220,7 @@ const tile = "{sizing.zoneService.tile}"
 const widen = "{sizing.zoneService.widen}"
 const fieldRoom = "{sizing.zoneService.fieldRoom}"
 const stepLines = "{sizing.zoneService.stepLines}"
+const fields = "{sizing.zoneService.fields}"
 const gaps = ["{gap.group}", "{space.500}", "{sizing.zoneService.rowGap}"]
 
 const leveled = (kit: Kit, set: Readonly<Record<string, number>>, spread: number): Kit => {
@@ -241,18 +242,21 @@ const textsOf = (value: unknown): readonly string[] =>
         ? Object.values(value).flatMap(textsOf)
         : []
 
-export const zoneFallback = (kit: Kit): readonly Kit[] => [
+export const zoneFallback = (kit: Kit, earlier = true): readonly Kit[] => [
   kit,
   leveled(kit, { [stepLines]: 2 }, kit.number("{sizing.zoneService.tight}")),
+  ...(earlier ? [leveled(kit, { [fields]: 0 }, 1)] : []),
 ]
+
+const longestWord = (props: unknown) =>
+  Math.max(0, ...textsOf(props).flatMap((text) => text.split(/\s+/u).map((word) => word.length)))
 
 export function zoneGrowth(kit: Kit, props: unknown): readonly Kit[] {
   const texts = textsOf(props)
-  const longest = Math.max(0, ...texts.flatMap((text) => text.split(/\s+/u).map((word) => word.length)))
   const total = texts.reduce((sum, text) => sum + text.length, 0)
   const widest = Math.max(0, ...texts.map((text) => text.length))
   if (
-    longest > kit.number("{sizing.zoneService.fillWord}") ||
+    longestWord(props) > kit.number("{sizing.zoneService.fillWord}") ||
     widest > kit.number("{sizing.zoneService.words}") ||
     total > kit.number("{sizing.zoneService.fillText}")
   )
@@ -273,7 +277,11 @@ export function zoneGrowth(kit: Kit, props: unknown): readonly Kit[] {
   ]
 }
 
-export function zoneFills(kit: Kit, props: unknown): readonly Kit[] {
-  const growth = zoneGrowth(kit, props)
-  return growth.length === 0 ? [] : [...growth, ...zoneFallback(kit)]
+export function zoneFills(
+  kit: Kit,
+  props: unknown,
+  { grownFrom = props, earlier = true }: { readonly grownFrom?: unknown; readonly earlier?: boolean } = {},
+): readonly Kit[] {
+  if (longestWord(props) > kit.number("{sizing.zoneService.fillWord}")) return []
+  return [...zoneGrowth(kit, grownFrom), ...zoneFallback(kit, earlier)]
 }
