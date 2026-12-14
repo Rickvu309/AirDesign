@@ -111,6 +111,7 @@ export const blockLoaders = {
     "reference-stack": () => import("../blocks/explain/reference-stack/block.js"),
     "request-path": () => import("../blocks/explain/request-path/block.js"),
     "sequence-diagram": () => import("../blocks/explain/sequence-diagram/block.js"),
+    "service-blueprint": () => import("../blocks/explain/service-blueprint/block.js"),
     "service-mesh": () => import("../blocks/explain/service-mesh/block.js"),
     "shared-responsibility": () => import("../blocks/explain/shared-responsibility/block.js"),
     "stage-gate": () => import("../blocks/explain/stage-gate/block.js"),
