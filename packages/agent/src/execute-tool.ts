@@ -376,7 +376,8 @@ async function executeOn(
     const later =
       first === undefined || end.message !== String(first.answer.note)
         ? undefined
-        : await laterFaults(newPlan(opened, host, once, agent, input.runId, pendingFonts), input.script, first.op, {
+        : await laterFaults(plan, (checked) => newPlan(opened, checked, once, agent, input.runId, pendingFonts), {
+            script: input.script,
             run: scripts.run,
             answer: answerOp,
           })

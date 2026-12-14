@@ -1,4 +1,5 @@
 import { scriptLimits } from "./budget.js"
+import type { DeckHost } from "./deck-host.js"
 import type { Plan } from "./execute-ops.js"
 import type { OpAnswer, ScriptPool } from "./script-pool.js"
 import { standInMark } from "./stand-in.js"
@@ -40,18 +41,39 @@ const leansOnRefused = (fields: unknown) => {
   return text.includes(standInMark) || text.includes('"NaN"')
 }
 
+class Unchecked extends Error {}
+
+const unchecked = (): never => {
+  throw new Unchecked()
+}
+
+function checking(host: DeckHost): DeckHost {
+  return {
+    ...host,
+    ...(host.images === undefined ? {} : { images: unchecked }),
+    ...(host.traceImage === undefined ? {} : { traceImage: unchecked }),
+  }
+}
+
 export async function laterFaults(
-  plan: Plan,
-  script: string,
-  first: number,
+  refused: Plan,
+  fresh: (host: DeckHost) => Plan,
   {
+    script,
     run,
     answer: answerOp,
   }: {
+    readonly script: string
     readonly run: ScriptPool["run"]
     readonly answer: (plan: Plan, verb: string, fields: unknown) => Promise<OpAnswer>
   },
 ): Promise<Later> {
+  const first = refused.refused?.op
+  const plan = Object.assign(fresh(checking(refused.host)), {
+    found: new Map(refused.found),
+    pictures: new Map(refused.pictures),
+    source: refused.source,
+  })
   const faults: { op: number; verb: string; said: string }[] = []
   const end = await run({
     account: plan.host.account,
@@ -63,7 +85,14 @@ export async function laterFaults(
         plan.ops += 1
         return { ok: true, standIn: true }
       }
-      const answer = await answerOp(plan, verb, fields)
+      const answer = await answerOp(plan, verb, fields).catch((thrown: unknown) => {
+        if (thrown instanceof Unchecked) return undefined
+        throw thrown
+      })
+      if (answer === undefined) {
+        delete plan.refused
+        return { ok: true, standIn: true }
+      }
       const refusal = plan.refused
       delete plan.refused
       if (answer.ok) return answer
