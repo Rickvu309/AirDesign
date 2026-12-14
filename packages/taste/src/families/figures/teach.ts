@@ -49,7 +49,7 @@ export function readPins(raw: unknown, names: readonly string[], studio = false)
     if (typeof pin.label !== "string" || pin.label.length > f.labelLength || !labelRule.test(pin.label))
       return fail(
         "pins",
-        `${label} label is 1 to ${String(f.labelLength)} letters, digits, spaces and . , ' ( ) / # & + : ; % ? ! -`,
+        `${label} label is 1 to ${String(f.labelLength)} letters, digits, spaces and . , ' ( ) / # & + : ; % ? ! -, ending with a letter, digit or . ) % ? !`,
       )
     if (raw.slice(0, at).some((other: unknown) => isRecord(other) && other.on === pin.on))
       return fail("pins", `${label} names ${quote(pin.on)} again: give each part one label`)

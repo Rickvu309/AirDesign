@@ -22,8 +22,10 @@ async function arrowsOf(page: string, from = "", to = "") {
   const made = await send(script)
   expect(made.ok, JSON.stringify(made.fields).slice(0, 900)).toBe(true)
   expect(made.fields.problems).toEqual([])
-  const props = await send(`get({target:${JSON.stringify(made.fields.result)}}).origin.props.parts`)
-  return (props.fields.result as Part[]).filter((part) => part.shape.kind === "arrow")
+  const props = await send(
+    `get({target:${JSON.stringify(made.fields.result)}}).origin.props.parts.filter(part => part.shape.kind === "arrow")`,
+  )
+  return props.fields.result as Part[]
 }
 
 const claims: readonly (readonly [string, readonly string[]])[] = [
@@ -32,6 +34,26 @@ const claims: readonly (readonly [string, readonly string[]])[] = [
   ["study-volcano", ["Rising magma", "Eruption 0", "Eruption 1", "Eruption 2"]],
   ["study-eye", ["Light ray -14", "Light ray 0", "Light ray 14"]],
   ["study-motor", ["Current in", "Current out"]],
+  ["study-leaf", ["Sunlight", "Carbon dioxide in", "Oxygen and water out"]],
+  ["study-neuron", ["Impulse", "Neurotransmitter"]],
+  ["study-dna", ["Strand 1 direction", "Strand 2 direction"]],
+  [
+    "study-nephron",
+    [
+      "Filtrate path",
+      "Down the loop",
+      "Up the loop",
+      "Urine out",
+      "Water reabsorbed",
+      "Water out low",
+      "Salt pumped out",
+    ],
+  ],
+  ["study-subduction", ["Plate motion", "Continent motion", "Slab sinks", "Magma rises"]],
+  ["study-earth", ["Convection"]],
+  ["study-atom", ["Outer electron leaves"]],
+  ["study-lens", ["Object", "Image", "Parallel ray", "Central ray", "Focal ray"]],
+  ["study-circuit", ["Current out", "Current through switch", "Current back"]],
   ["mechanism-differential", ["Inner wheel speed", "Outer wheel speed"]],
   ["mechanism-gearbox", ["Power path"]],
   ["mechanism-pump", ["Water in", "Water out"]],

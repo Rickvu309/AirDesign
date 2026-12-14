@@ -117,7 +117,7 @@ const choice =
   (value, where) =>
     options.find((option) => option === value) ?? fail("parts", `${where} is ${listed(options)}`)
 const nameRule = /^[\p{L}\p{N}](?:[\p{L}\p{M}\p{N} .,'()/#&+:-]*[\p{L}\p{M}\p{N}.)])?$/u
-const nameWords = `a name of 1 to ${String(f.nameLength)} letters, digits, spaces and . , ' ( ) / # & + : -, starting with a letter or digit`
+const nameWords = `a name of 1 to ${String(f.nameLength)} letters, digits, spaces and . , ' ( ) / # & + : -, starting with a letter or digit and ending with a letter, digit, . or )`
 const named =
   (field: string): Read<string> =>
   (value, where) =>
