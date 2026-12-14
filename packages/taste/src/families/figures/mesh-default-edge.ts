@@ -16,12 +16,18 @@ const edgeFacts = counts({
   fullTurn: 360,
   sceneTriangles: 120_000,
   sweepSlack: 0.25,
+  boxCells: 12,
+  solidFlats: 3,
+  caps: 4,
+  openSurfaces: 3,
 })
 
 type Mode = "round" | "cheap" | "sharp"
 
 let mode: Mode = "round"
 let roomLeft: number = edgeFacts.sceneTriangles
+
+export const sceneTriangleRoom = edgeFacts.sceneTriangles
 
 export function withEdgeMode<T>(next: Mode, run: () => T): T {
   const previous = mode
@@ -74,7 +80,7 @@ export function defaultBox(size: readonly number[], room: number) {
   const span = Math.max(...size)
   return chosen(thin, span, (thin / 2) * edgeFacts.legal, room, (steps) => {
     const len = steps * 2 + 2
-    return (len - 1) ** 2 * 12
+    return (len - 1) ** 2 * edgeFacts.boxCells
   })
 }
 
@@ -103,8 +109,8 @@ function cylinderCost(
     spec.sweep >= edgeFacts.fullTurn
       ? spec.segments
       : Math.max(1, Math.ceil((spec.segments * spec.sweep) / edgeFacts.fullTurn))
-  const bands = 3 + (spec.bore > 0 ? 1 : 0) + (spec.bore > 0 ? 4 : 2) * arcSteps
-  const caps = spec.sweep >= edgeFacts.fullTurn ? 0 : (bands + 2) * 4
+  const bands = edgeFacts.solidFlats + (spec.bore > 0 ? 1 : 0) + (spec.bore > 0 ? meshFacts.quadrants : 2) * arcSteps
+  const caps = spec.sweep >= edgeFacts.fullTurn ? 0 : (bands + 2) * edgeFacts.caps
   return bands * around * 2 + caps
 }
 
@@ -142,7 +148,7 @@ function extrudeCost(
 ): number {
   const points = outline.length + holes.reduce((sum, loop) => sum + loop.length, 0)
   const wall = height / 2 > figureFacts.level ? 1 : 0
-  return points * (steps * 2 + wall) * 2 + points * 4
+  return points * (steps * 2 + wall) * 2 + points * edgeFacts.caps
 }
 
 const sub2 = (a: Pair, b: Pair): Pair => [a[0] - b[0], a[1] - b[1]]
@@ -216,7 +222,7 @@ export function roundedProfile(
   open: boolean,
   strict: boolean,
 ): readonly Pair[] {
-  if (radius <= 0 || steps <= 0 || profile.length < (open ? 2 : 3)) return profile
+  if (radius <= 0 || steps <= 0 || profile.length < (open ? 2 : figureFacts.triple)) return profile
   const loop = asLoop(profile, open)
   const out: Pair[] = []
   let tightest = Number.POSITIVE_INFINITY
@@ -242,7 +248,7 @@ export function roundedProfile(
       `a lathe's bevel of ${String(radius)} rounds past its shortest corner: use a bevel of at most ${String(most)}, or widen that corner`,
     )
   }
-  const body = out.length >= (open ? 2 : 3) ? out : profile
+  const body = out.length >= (open ? 2 : figureFacts.triple) ? out : profile
   return !open && areaOf(body) < 0 ? [...body].reverse() : body
 }
 
@@ -278,7 +284,7 @@ export function roundedLathe(
     ? meshFacts.bevelSteps
     : stepsThatFit(room, (count) => {
         const grown = profile.length * (1 + count)
-        return (open ? grown * 3 : grown) * around * 2
+        return (open ? grown * edgeFacts.openSurfaces : grown) * around * 2
       })
   if (steps <= 0) return profile
   try {

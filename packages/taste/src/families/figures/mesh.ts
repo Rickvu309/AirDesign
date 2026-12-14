@@ -23,6 +23,7 @@ import {
   defaultCylinder,
   defaultExtrude,
   roundedLathe,
+  sceneTriangleRoom,
   triangleRoom,
   useTriangleRoom,
 } from "./mesh-default-edge.js"
@@ -399,7 +400,11 @@ const makers: Readonly<Record<string, (shape: Shape, emit: Emit) => void>> = {
   extrude: (shape, emit) => edged(shape, emit),
 }
 
-export function triangulate(raw: unknown, emit: (a: Vertex, b: Vertex, c: Vertex) => void, room = 120_000): void {
+export function triangulate(
+  raw: unknown,
+  emit: (a: Vertex, b: Vertex, c: Vertex) => void,
+  room = sceneTriangleRoom,
+): void {
   useTriangleRoom(room)
   if (!isShape(raw)) refuse("give each shape as an object with a kind")
   const kind = raw.kind

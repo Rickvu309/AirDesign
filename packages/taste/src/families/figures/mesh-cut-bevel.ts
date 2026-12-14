@@ -1,6 +1,9 @@
-import { BlockPropertyError } from "../../tree/index.js"
+import { BlockPropertyError, counts } from "../../tree/index.js"
+import { figureFacts } from "./facts.js"
 import { edgeMode, withEdgeMode } from "./mesh-default-edge.js"
 import { type Emit, type Point, type Vertex, boolean } from "./solids/index.js"
+
+const seamFacts = counts({ places: 10_000 })
 
 type Tri = readonly [Vertex, Vertex, Vertex]
 type Mode = "round" | "cheap" | "sharp"
@@ -11,13 +14,13 @@ function isTight(error: unknown): boolean {
 
 function sealed(triangles: readonly Tri[]): boolean {
   const edges = new Map<string, number>()
-  const stamp = (p: Point) => p.map((value) => String(Math.round(value * 1e4))).join(",")
+  const stamp = (p: Point) => p.map((value) => String(Math.round(value * seamFacts.places))).join(",")
   for (const tri of triangles) {
     const keys = tri.map(({ p }) => stamp(p))
-    if (new Set(keys).size < 3) continue
-    for (let at = 0; at < 3; at += 1) {
+    if (new Set(keys).size < figureFacts.triple) continue
+    for (let at = 0; at < figureFacts.triple; at += 1) {
       const from = keys[at]!
-      const to = keys[(at + 1) % 3]!
+      const to = keys[(at + 1) % figureFacts.triple]!
       const back = `${to}>${from}`
       if (edges.has(back)) {
         const left = edges.get(back)! - 1
