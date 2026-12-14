@@ -57,13 +57,14 @@ it.each(recipes)("draws every label in the %s mechanism recipe", { timeout: scri
   expect(made.fields.problems).toEqual([])
   const saved = await send(`
     const figure = get({target:${JSON.stringify(made.fields.result)}});
-    const labels = figure.origin.props.pins.map(pin => pin.label);
+    const marks = (figure.origin.props.studio.dimensions ?? []).map(mark => mark.vertex ? mark.value + "°" : mark.value + " " + mark.unit);
+    const labels = [...figure.origin.props.pins.map(pin => pin.label), ...marks];
     [labels.sort(), figure.nodes.map(node => node.text).filter(Boolean).sort()]
   `)
   expect(saved.ok, JSON.stringify(saved.fields).slice(0, 900)).toBe(true)
   const [labels, visible] = saved.fields.result as string[][]
   expect(labels!.length).toBeGreaterThanOrEqual(3)
-  expect(visible).toEqual(labels)
+  expect(visible!.map((text) => text.replace(/\u00a0/g, " ")).sort()).toEqual(labels)
 })
 
 it("moves the parts together when a recipe's named number changes", { timeout: 2 * scriptLimits.ms }, async () => {

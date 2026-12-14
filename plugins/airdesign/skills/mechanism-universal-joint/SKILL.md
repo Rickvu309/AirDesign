@@ -5,7 +5,7 @@ description: "Run this to draw a universal (Cardan) joint: two yokes, the cross 
 
 # Universal joint
 
-`bend` is the angle between the shafts, and `turn` is the input yoke's angle. The output angle comes from tan(out) = tan(turn) / cos(bend), so the output runs up to 1 / cos(bend) fast and cos(bend) slow twice a turn. The title computes both. `angle` is the azimuth.
+`bend` is the angle between the shafts, and `turn` is the input yoke's angle. The output angle comes from tan(out) = tan(turn) / cos(bend), so the output runs up to 1 / cos(bend) fast and cos(bend) slow twice a turn. The title computes both. An angle mark runs from the input shaft's line, carried past the joint, to the output shaft. `angle` is the azimuth.
 
 ```
 const bend = 30;
@@ -64,14 +64,13 @@ for (const [name, v] of [["Input bearing cups", a], ["Output bearing cups", b]])
 add("Input spin", "Spin", {kind:"arrow", arc:[17, 260], radius:1.4}, [-76, 0, 0], {rotate:[0, 90, 0]});
 add("Output spin", "Spin", {kind:"arrow", arc:[17, 260], radius:1.4}, along(axis, 76), {rotate:[0, 90, bend]});
 const pins = [
-  {on:"Input yoke", label:"Input yoke, turned " + turn + " degrees"},
-  {on:"Output yoke", label:"Output yoke, turned " + out.toFixed(1) + " degrees"},
+  {on:"Input yoke", label:"Input at " + turn + " degrees, output at " + out.toFixed(1)},
   {on:"Cross", label:"Cross links the two yokes"},
   {on:"Input bearing cups", label:"Needle bearing cups"},
-  {on:"Input spin", label:"Input turns at steady speed"},
-  {on:"Output spin", label:"Output speeds up and slows twice a turn"}
+  {on:"Input spin", label:"Input turns at steady speed"}
 ];
-insert({kind:"block", block:"figure", parent:slide, parts, pins, camera:{azimuth:angle, elevation:30},
-  studio:{materials, ground:0.55, exposure:1.1, environment:{preset:"softbox", rotation:20, intensity:1.2},
+const dimensions = [{vertex:{on:"Cross", at:[0, 0, 0]}, from:{on:"Input shaft", at:[120, 0, 0]}, to:{on:"Output shaft", at:along(axis, 120)}, value:bend, unit:"°", offset:112}];
+insert({kind:"block", block:"figure", parent:slide, parts, pins, camera:{azimuth:angle, elevation:40},
+  studio:{materials, dimensions, ground:0.55, exposure:1.1, environment:{preset:"softbox", rotation:20, intensity:1.2},
     shadows:{softness:0.5, occlusion:0.8, radius:18}}});
 ```
