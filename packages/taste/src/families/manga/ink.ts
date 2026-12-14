@@ -10,7 +10,13 @@ export type Stroke = {
   readonly stroke?: Paint
   readonly width?: number
 }
-export type Place = { readonly scale: number; readonly angle?: number; readonly flip?: boolean; readonly at: Flat }
+export type Place = {
+  readonly scale: number
+  readonly angle?: number
+  readonly flip?: boolean
+  readonly at: Flat
+  readonly line?: number
+}
 
 const number = (value: number) => String(Math.round(value * f.thousandths) / f.thousandths)
 const rounded = (value: number) => Math.round(value * f.hundredths) / f.hundredths
@@ -115,7 +121,7 @@ export function moved(stroke: Stroke, place: Place): Stroke {
   return {
     ...stroke,
     d: mapped(stroke.d, (x, y) => move([x, y])),
-    ...(stroke.width === undefined ? {} : { width: rounded(stroke.width * place.scale) }),
+    ...(stroke.width === undefined ? {} : { width: rounded(stroke.width * (place.line ?? place.scale)) }),
   }
 }
 

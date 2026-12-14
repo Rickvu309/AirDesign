@@ -5,7 +5,7 @@ import { mangaFacts as f } from "./facts.js"
 import { type Clothes, clothe } from "./garments.js"
 import { type Paint, type Piece, type Stroke, curve, evened, hull, loop, mapped } from "./ink.js"
 import { type Joint, type Skeleton, sides } from "./skeleton.js"
-import { type Flat, type Vec3, type View, apply, flat, plus, project, scaled } from "./view.js"
+import { type Flat, type Vec3, type View, apply, flat, nearness, plus, project, scaled } from "./view.js"
 
 type Section = readonly number[]
 export type Loft = {
@@ -74,9 +74,11 @@ export function shapedLoft(loft: Loft, skeleton: Skeleton, view: View, girth: nu
   const dot = lateral[0] * bone[0] + lateral[1] * bone[1] + lateral[2] * bone[2]
   const side = unit(plus(lateral, scaled(bone, -dot)))
   const front = cross(bone, side)
+  const limb = sides.some((side) => loft.from.startsWith(side))
   const points = loft.sections.flatMap(([t = 0, across = 0, deep = 0]) => {
-    const [a, d] = [across * girth, deep * girth]
     const centre = plus(from.at, scaled(along, t))
+    const near = limb ? girth * nearness(centre, view) : girth
+    const [a, d] = [across * near, deep * near]
     return ring.flatMap((turn) =>
       caps.map((cap) => {
         const [cos, sin] = [Math.cos(cap), Math.sin(cap)]

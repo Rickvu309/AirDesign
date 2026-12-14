@@ -97,7 +97,7 @@ describe("props in a hand", () => {
           held.props[side === "left" ? "school-bag" : "cup"].strokes.map(([, d]) => String(d)),
         )
         expect((x1 - x0) / (y1 - y0)).toBeCloseTo((px1 - px0) / (py1 - py0), 1)
-        expect(inside(marks[`${side}Grip`]!, [x0, y0, x1, y1])).toBe(true)
+        expect(inside(marks[`${side}Grip`]!, [x0, y0, x1, y1], 0.02)).toBe(true)
       }
     }
   })

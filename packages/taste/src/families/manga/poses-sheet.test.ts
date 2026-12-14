@@ -2,6 +2,7 @@ import { mkdirSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { describe, expect, it } from "vitest"
 import { handShapes } from "./hands.js"
+import { outfitNames } from "./outfits.js"
 import { poseNames } from "./poses.js"
 import { bodyCells, handCells, heldCells, poseCells } from "./testing/poses.js"
 import { type Cell, sheetSvg } from "./testing/sheet.js"
@@ -28,8 +29,8 @@ describe("the pose and hand sheets", () => {
     await save("hands", cells)
   })
 
-  it("dresses both outfits in six poses at five turns, lit and flat", { timeout: 60_000 }, async () => {
-    for (const outfit of ["school", "casual"] as const)
+  it("dresses every outfit in six poses at five turns, lit and flat", { timeout: 90_000 }, async () => {
+    for (const outfit of outfitNames)
       for (const light of [45, undefined]) {
         const cells = bodyCells(outfit, light)
         expect(cells.every((cell) => cell.strokes.length > 30)).toBe(true)

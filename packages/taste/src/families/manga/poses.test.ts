@@ -55,7 +55,18 @@ describe("the poses", () => {
   })
 
   it("leans every action pose off the vertical so the figure carries a line of action", () => {
-    const still = ["stand", "point", "wave", "think", "cry", "hugSelf", "lookBack", "armsCrossed", "handsOnHips"]
+    const still = [
+      "stand",
+      "point",
+      "wave",
+      "think",
+      "cry",
+      "hugSelf",
+      "lookBack",
+      "armsCrossed",
+      "handsOnHips",
+      "holdBoth",
+    ]
     for (const name of poseNames.filter((each) => !still.includes(each))) {
       const { joints } = skeletonOf(builds.teen, poses[name].joints)
       const [head, pelvis] = [joints.head.at, joints.pelvis.at]

@@ -12,10 +12,12 @@ const figure = (build: Build, turn: number, name: PoseName = "stand") =>
     pose: { name, joints: {} },
     view: { turn, tilt: 0, lean: 0 },
   })
-const widthOf = (build: Build, name: string) => {
-  const piece = figure(build, 0).pieces.find(({ strokes }) => strokes.some((stroke) => stroke.name === name))!
-  const xs = pathSegments(piece.strokes.find((stroke) => stroke.name === name)!.d).flatMap((s) =>
-    s.kind === "close" ? [] : [s.to.x],
+const waistOf = (build: Build) => {
+  const { pieces, marks } = figure(build, 0)
+  const piece = pieces.find(({ strokes }) => strokes.some((stroke) => stroke.name === "Chest"))!
+  const [top, low] = [marks.chest![1], marks.pelvis![1]]
+  const xs = pathSegments(piece.strokes.find((stroke) => stroke.name === "Chest")!.d).flatMap((s) =>
+    s.kind === "close" || s.to.y < top || s.to.y > low ? [] : [s.to.x],
   )
   return Math.max(...xs) - Math.min(...xs)
 }
@@ -48,7 +50,7 @@ describe("the elderly build", () => {
       return marks.leftShoulder![0] - marks.rightShoulder![0]
     }
     expect(span("elderly")).toBeLessThan(span("teen") * 0.95)
-    const softness = (build: Build) => widthOf(build, "Chest") / span(build)
+    const softness = (build: Build) => waistOf(build) / span(build)
     expect(softness("elderly")).toBeGreaterThan(softness("teen") * 1.05)
   })
 })

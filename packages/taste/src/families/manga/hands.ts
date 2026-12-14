@@ -2,7 +2,7 @@ import { mangaFacts as f } from "./facts.js"
 import data from "./hands.json" with { type: "json" }
 import { type Piece, type Stroke, curve, evened, hull, loop } from "./ink.js"
 import type { Placed, Side } from "./skeleton.js"
-import { type Flat, type Vec3, type View, apply, plus, project, scaled } from "./view.js"
+import { type Flat, type Vec3, type View, apply, nearness, plus, project, scaled } from "./view.js"
 
 type Curl = readonly [number, number, number]
 
@@ -61,11 +61,12 @@ type HandPose = { readonly wrist: Placed; readonly size: number; readonly view: 
 
 export function drawHand(hand: HandShape, side: Side, { wrist, size, view }: HandPose): Piece {
   const mirror = side === "right" ? -1 : 1
-  const world = ([x, y, z]: Vec3): Vec3 => plus(wrist.at, apply(wrist.turn, scaled([x * mirror, y, z], size)))
+  const sized = size * nearness(wrist.at, view)
+  const world = ([x, y, z]: Vec3): Vec3 => plus(wrist.at, apply(wrist.turn, scaled([x * mirror, y, z], sized)))
   const seen = (p: Vec3) => project(world(p), view)
   const ball = (centre: Vec3, radius: number): readonly Flat[] => {
     const [x, y] = seen(centre)
-    return ring.map((a): Flat => [x + Math.cos(a) * radius * size, y + Math.sin(a) * radius * size])
+    return ring.map((a): Flat => [x + Math.cos(a) * radius * sized, y + Math.sin(a) * radius * sized])
   }
   const chains = fingerChains(hand)
   const thumb = chains[knuckles.length]!
@@ -114,7 +115,7 @@ export function drawHand(hand: HandShape, side: Side, { wrist, size, view }: Han
     const [ax, ay] = seen(chain[1]!)
     const [dx, dy] = [ax - jx, ay - jy]
     const length = Math.hypot(dx, dy) || 1
-    const reach = radii(i)[2]! * size * art.crease.reach
+    const reach = radii(i)[2]! * sized * art.crease.reach
     const [nx, ny] = [(-dy / length) * reach, (dx / length) * reach]
     return [
       {
