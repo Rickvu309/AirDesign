@@ -145,7 +145,7 @@ export function sharedTechnology(column: readonly ZonePart[]) {
   return values.size === 1 ? [...values][0]! : ""
 }
 
-export const tileChoices = (large: number, small: number, least: number) =>
+const tileChoices = (large: number, small: number, least: number) =>
   [
     [large, true, false],
     [small, true, false],
