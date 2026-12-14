@@ -2,7 +2,6 @@ import type { Emit } from "./mesh-math.js"
 import { refuse } from "./mesh-math.js"
 import { arrow, arrowFields } from "./mesh-arrow.js"
 import { bladeFields, blades } from "./mesh-blades.js"
-import { chain, chainFields } from "./mesh-chain.js"
 import { fastener } from "./mesh-fastener.js"
 import { gearFields, gears } from "./mesh-gear-forms.js"
 import type { Shape } from "./mesh-machine-kit.js"
@@ -18,7 +17,6 @@ const machines: Readonly<
   blades: [bladeFields, blades],
   arrow: [arrowFields, arrow],
   terrain: [terrainFields, terrain],
-  chain: [chainFields, chain],
 }
 
 export const machineKinds = Object.keys(machines)
