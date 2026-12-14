@@ -51,7 +51,7 @@ export function edgeMode(): Mode {
   return mode
 }
 
-export function edgeRadius(thin: number, span: number): number {
+function edgeRadius(thin: number, span: number): number {
   const narrow = Math.min(thin, span)
   const wide = Math.max(thin, span)
   if (!(narrow > 0) || !(wide > 0)) return 0
@@ -215,7 +215,7 @@ function filletCorner(prev: Pair, curr: Pair, next: Pair, radius: number, steps:
   return { points, max: cap }
 }
 
-export function roundedProfile(
+function roundedProfile(
   profile: readonly Pair[],
   radius: number,
   steps: number,
