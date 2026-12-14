@@ -82,7 +82,7 @@ add("Sun","sun",{kind:"sphere",radius:7,segments:32},[-90,0,40]);
 const flow = (name,material,points,radius=1.1) => add(name,material,{kind:"arrow",radius,points});
 flow("Evaporation","vapour",[[-70,-10,2],[-66,-10,16],[-62,-10,32]]);
 flow("Condensation","vapour",[[-34,0,46],[-4,0,52],[26,0,56]]);
-flow("Precipitation","water",[[52,-6,46],[53,-6,38],[54,-6,30]]);
+flow("Precipitation","water",[[46,-6,48],[44,-6,40],[42,-6,32]]);
 flow("Surface runoff","water",[[30,-12,22],[0,-14,10],[-28,-12,4]]);
 flow("Infiltration","water",[[2,Y0-1.5,10],[2,Y0-1.5,4],[2,Y0-1.5,-4]],0.8);
 flow("Groundwater flow","water",[[56,Y0-1.5,8],[14,Y0-1.5,-3],[-28,Y0-1.5,-9]],0.8);

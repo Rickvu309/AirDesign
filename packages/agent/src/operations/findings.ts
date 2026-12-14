@@ -39,6 +39,8 @@ const worstFirst = [
   "figure-unsupported",
   "figure-floating",
   "figure-buried",
+  "figure-poking",
+  "figure-arrow-buried",
   "figure-hairline-gap",
   "figure-detail-off",
   "squeezed-chart",

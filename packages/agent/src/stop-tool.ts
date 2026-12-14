@@ -1,7 +1,28 @@
 import { readNamedDeck, readRun } from "@airdesign/catalog"
+import * as doom from "@airdesign/doom"
+import { figureProblems } from "@airdesign/taste"
 
 import { answered, hostRefused, refused, type Answer } from "./answer.js"
 import type { DeckHost } from "./deck-host.js"
+import { worded } from "./problem-words.js"
+
+const shownOpen = 2
+
+function openFigures(fold: doom.Doom) {
+  const found = worded(
+    fold,
+    figureProblems(
+      fold,
+      doom.slidesOf(fold).map(({ id }) => id),
+    ),
+  )
+  if (found.length === 0) return { note: "", fields: {} }
+  const more = found.length - shownOpen
+  return {
+    note: ` ${String(found.length)} figure finding${found.length === 1 ? " is" : "s are"} still open${more > 0 ? `, ${String(more)} not listed` : ""}: fix each in a new call, or tell the person why it stays.`,
+    fields: { problems: found.slice(0, shownOpen).map(({ code, node, note }) => ({ code, node, note })) },
+  }
+}
 
 export async function stopRunTool(raw: unknown, agent: string, once: string, host: DeckHost): Promise<Answer> {
   const named = readNamedDeck(raw)
@@ -26,5 +47,12 @@ export async function stopRunTool(raw: unknown, agent: string, once: string, hos
     phase: "stop",
   })
   if (!landed.ok) return hostRefused(landed)
-  return answered("The run has stopped.", { ok: true, deck: landed.deck, rev: landed.rev, runId: parsed.runId })
+  const open = openFigures(opened.fold)
+  return answered(`The run has stopped.${open.note}`, {
+    ok: true,
+    deck: landed.deck,
+    rev: landed.rev,
+    runId: parsed.runId,
+    ...open.fields,
+  })
 }

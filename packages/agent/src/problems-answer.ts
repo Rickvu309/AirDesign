@@ -98,10 +98,15 @@ function shown(problems: Problems, lead: string, where: string): readonly string
 export const problemsNote = (problems: Problems) => shown(problems, words.edit, "get each slide this call touched")
 export const readProblemsNote = (laid: Problems) => shown(laid, words.read, "get one slide at a time")
 
+const figureFirst = (problems: readonly Problem[]) => [
+  ...problems.filter(({ code }) => code.startsWith("figure-")),
+  ...problems.filter(({ code }) => !code.startsWith("figure-")),
+]
+
 export function listed(
   problems: readonly Problem[],
 ): readonly Problem[] | readonly Pick<Problem, "code" | "node" | "note">[] {
-  return problems
+  return figureFirst(problems)
     .slice(0, shownProblems)
     .map((found) => (layoutCodes.has(found.code) ? { code: found.code, node: found.node, note: found.note } : found))
 }
