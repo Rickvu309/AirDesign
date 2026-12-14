@@ -23,6 +23,22 @@ insert({kind:"block",block:"figure",parent:slide,studio:{materials:[{name:"Steel
 - A `thread` rises `length` from z 0. Give `size` (M3, M4, M5, M6, M8, M10, M12, M14, M16, M20, M24) or `diameter` and `pitch`. Try `internal:true` with `outside` radius or `hand:"left"`.
 - Give `fastener` a `size` and `form`. `hex nut` and `washer` rise from z 0. `hex bolt` and `socket screw` extend `length` below z 0. Threads align. `thread:false` saves triangles.
 
+## Chains, belts and tracks
+
+```
+const slide=insert({kind:"slide"});
+const m=15.875/Math.PI;
+const sprocket=(teeth,x)=>({name:teeth+"T sprocket",material:"Steel",shape:{kind:"gear",module:m,teeth,width:6,bore:10},at:[x,0,0]});
+insert({kind:"block",block:"figure",parent:slide,studio:{materials:[{name:"Steel",finish:"steel"}]},
+ parts:[sprocket(15,0),sprocket(42,400),
+ {name:"Chain",material:"Steel",shape:{kind:"chain",pitch:15.875,circles:[[0,0,m*15/2],[400,0,m*42/2]]}}]});
+```
+
+- A `chain` lays links one `pitch` apart round `circles` `[x, y, radius]` (2 to 8, in order round the loop) or along `points` `[x, y]` (`closed:true` for a loop), in the xy plane, `width` along z.
+- `link` is `roller` (default), `belt` (teeth inside), `track` (shoes, cleats outside) or `bead`.
+- A sprocket is a gear of module pitch / π and radius module * teeth / 2, at most half the chain's width (default: one pitch).
+- `phase` slides the links that many pitches.
+
 ## Planetary and bevel sets
 
 ```
