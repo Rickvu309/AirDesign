@@ -5,13 +5,14 @@ import { describe, expect, it } from "vitest"
 
 import { scriptLimits } from "./budget.js"
 import { callTool, type DeckHost } from "./index.js"
+import { mainExample } from "./testing/main-example.js"
 import { memoryDecks } from "./testing/memory-decks.js"
 
 const host: DeckHost = memoryDecks(() => doom.doomFromTree({ theme: testTheme, slides: [] }).doom)
 let calls = 0
 const next = () => `archetypes${String((calls += 1))}`
 
-const scriptOf = (name: string) => /\n```\n([\s\S]*?)\n```/.exec(guide(name)!.markdown)![1]!
+const scriptOf = mainExample
 
 type Part = {
   name: string

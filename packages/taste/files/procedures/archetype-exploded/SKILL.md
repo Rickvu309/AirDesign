@@ -7,6 +7,21 @@ description: "Run this for a product with no recipe of its own: an exploded view
 
 An archetype: one product pulled apart into its layers, back to front, each with a label. The sample is a smart thermostat. Each `layer` becomes a group that travels `gap` further in `direction` than the one before at `apart` 1, so the stack opens like a fan and every layer stays visible. `apart:0` shows it assembled.
 
+## Silhouette first
+
+Draw the main body before any detail, so the figure reads as your subject from its outline alone. Walk 6 to 10 points down one side: [z, radius] for a `lathe` (a round body), or [x, y] around a flat body for an `extrude`. Render it, fix the outline until it reads, then build the example below around that part. The step below traces the thermostat: a domed base and a chamfered dial, each a `lathe`.
+
+```
+const slide = insert({kind:"slide"});
+insert({kind:"text",parent:slide,textStyle:"title",text:"A smart thermostat is a dial on a domed base"});
+const parts = [
+  {name:"Base",material:"Shell",shape:{kind:"lathe",profile:[[0,0],[0,42],[4,42],[8,38],[12,30],[12,0]],segments:72}},
+  {name:"Dial",material:"Dial",shape:{kind:"lathe",profile:[[0,0],[0,40],[2,42],[12,42],[14,39],[15,30],[15,0]],segments:72},at:[0,0,12]}
+];
+insert({kind:"block",block:"figure",parent:slide,parts,pins:[{on:"Base",label:"Base"},{on:"Dial",label:"Dial"}],
+  camera:{azimuth:-58,elevation:28},studio:{materials:[{name:"Shell",finish:"plastic",color:"#f1f1ee"},{name:"Dial",finish:"aluminum"}]}});
+```
+
 Change these to make your product:
 
 - Rename the layers from the back or bottom to the front or top. Each item is `[part, material, shape, at, more]`, with `at` where it sits when assembled.

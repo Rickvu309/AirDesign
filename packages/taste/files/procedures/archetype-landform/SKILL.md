@@ -7,6 +7,21 @@ description: "Run this to draw any landform as a terrain block diagram, such as 
 
 Use this when no recipe draws your landform. The block is cut on four sides, so its rock beds show on the cliffs and the cut faces. Each bed is its own terrain, so a bed shows wherever the ground cuts down into it. Features sit on top as their own parts, and arrows show the process. The example is a coast where waves wear a headland back. Heights are exaggerated.
 
+## Silhouette first
+
+Draw the main body before any detail, so the figure reads as your subject from its outline alone. Walk 6 to 10 points down one side: [z, radius] for a `lathe` (a round body), or [x, y] around a flat body for an `extrude`. Render it, fix the outline until it reads, then build the example below around that part. The step below traces the headland: its cliff profile as an `extrude`, beside the sea.
+
+```
+const slide = insert({kind:"slide"});
+insert({kind:"text",parent:slide,textStyle:"title",text:"A headland ends in a steep cliff above the sea"});
+const parts = [
+  {name:"Headland",material:"limestone",shape:{kind:"extrude",outline:[[-70,-10],[70,-10],[70,2],[34,4],[30,18],[10,24],[-30,22],[-70,16]],height:90},rotate:[90,0,0]},
+  {name:"Sea",material:"sea",shape:{kind:"box",size:[38,90,12]},at:[51,0,-4]}
+];
+insert({kind:"block",block:"figure",parent:slide,parts,pins:[{on:"Headland",label:"Cliff of hard limestone"},{on:"Sea",label:"Sea"}],
+  camera:{azimuth:315,elevation:30},studio:{materials:[{name:"limestone",color:"#d8cfb8",roughness:0.9},{name:"sea",color:"#2c6aa0",roughness:0.15,coat:0.4}],ground:0}});
+```
+
 Change these to make your subject:
 
 - `claim`: the title, one sentence that names the process.

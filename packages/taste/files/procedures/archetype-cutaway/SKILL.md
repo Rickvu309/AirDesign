@@ -7,6 +7,21 @@ description: "Run this for a machine with no recipe of its own: a cutaway or cro
 
 An archetype: one machine inside a casing, cut in half so the parts inside show. The sample is an electric winch: a motor, a shaft through the drum and planetary stages. `sun`, `planet` and `stages` set the gears and the ratio in the title. `cut` removes the near half of every part in `shells`. Parts not in `shells` stay whole inside.
 
+## Silhouette first
+
+Draw the main body before any detail, so the figure reads as your subject from its outline alone. Walk 6 to 10 points down one side: [z, radius] for a `lathe` (a round body), or [x, y] around a flat body for an `extrude`. Render it, fix the outline until it reads, then build the example below around that part. The step below traces the winch: a motor and a flanged rope drum, each a `lathe` laid along x.
+
+```
+const slide = insert({kind:"slide"});
+insert({kind:"text",parent:slide,textStyle:"title",text:"A winch is a motor beside a flanged rope drum"});
+const parts = [
+  {name:"Motor",material:"Casing",shape:{kind:"lathe",profile:[[0,0],[0,30],[4,38],[90,40],[96,34],[100,14],[100,0]],segments:64},at:[-120,0,0],rotate:[0,90,0]},
+  {name:"Drum",material:"Paint",shape:{kind:"lathe",profile:[[0,0],[0,52],[6,52],[8,28],[112,28],[114,52],[120,52],[120,0]],segments:64},at:[-20,0,0],rotate:[0,90,0]}
+];
+insert({kind:"block",block:"figure",parent:slide,parts,pins:[{on:"Motor",label:"Motor"},{on:"Drum",label:"Rope drum"}],
+  camera:{azimuth:-62,elevation:22},studio:{materials:[{name:"Casing",finish:"enamel",color:"#c23b2a"},{name:"Paint",finish:"enamel",color:"#2b3a4a"}]}});
+```
+
 Change these to make your machine:
 
 - Rename parts, materials and labels in the order power or material passes through them. Keep every casing, cover and hollow wall in `shells`.

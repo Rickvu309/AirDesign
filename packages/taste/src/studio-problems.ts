@@ -25,7 +25,7 @@ function readOf(raw: Readonly<Record<string, unknown>>): Read | undefined {
       ? (raw.parts as readonly { readonly shape?: { readonly kind?: unknown } }[])
       : []
     const kinds = parts.map((part) => (typeof part.shape?.kind === "string" ? part.shape.kind : ""))
-    const read = studioRead(shown, assembled, kinds)
+    const read = studioRead(shown, assembled, kinds, parts)
     if (kept.size >= fixedFacts.drawingsKeptPerBlock) kept.delete(kept.keys().next().value!)
     kept.set(key, read)
     return read

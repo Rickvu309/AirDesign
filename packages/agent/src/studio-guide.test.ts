@@ -34,7 +34,7 @@ async function made(script: string | undefined) {
 
 describe("the studio guide pages", () => {
   it("names each studio problem code on the studio page", () => {
-    for (const code of ["figure-floating", "figure-buried", "figure-small", "figure-pin-off"])
+    for (const code of ["figure-floating", "figure-buried", "figure-small", "figure-pin-off", "figure-primitive"])
       expect(studio).toContain(`\`${code}\`: `)
   })
 

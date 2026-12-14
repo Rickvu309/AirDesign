@@ -43,6 +43,7 @@ const worstFirst = [
   "figure-detail-off",
   "squeezed-chart",
   "figure-small",
+  "figure-primitive",
   "empty-band",
   "title-number",
   "low-contrast",

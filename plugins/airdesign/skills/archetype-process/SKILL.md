@@ -7,6 +7,21 @@ description: "Run this to draw any industrial process as stations in order, such
 
 Use this when no recipe draws your subject and a material or energy passes through stations in order. Each station is cut open on the side facing the camera, and one arrow runs through every station in order. The example dyes cloth: a solid sheet runs through every station and changes colour as it goes.
 
+## Silhouette first
+
+Draw the main body before any detail, so the figure reads as your subject from its outline alone. Walk 6 to 10 points down one side: [z, radius] for a `lathe` (a round body), or [x, y] around a flat body for an `extrude`. Render it, fix the outline until it reads, then build the example below around that part. The step below traces one station: a hopper and the pipe that leaves it.
+
+```
+const slide = insert({kind:"slide"});
+insert({kind:"text",parent:slide,textStyle:"title",text:"A hopper narrows into the pipe that feeds the line"});
+const parts = [
+  {name:"Hopper",material:"shell",shape:{kind:"lathe",profile:[[0,0],[0,4],[16,20],[44,20],[45,22],[48,22],[48,0]],segments:64},at:[0,0,10]},
+  {name:"Outlet",material:"pipe",shape:{kind:"tube",points:[[0,0,11],[0,0,4],[6,0,0],[30,0,0]],radius:3}}
+];
+insert({kind:"block",block:"figure",parent:slide,parts,pins:[{on:"Hopper",label:"Hopper"},{on:"Outlet",label:"Outlet pipe"}],
+  camera:{azimuth:232,elevation:30},studio:{materials:[{name:"shell",finish:"enamel",color:"#dfe3e7"},{name:"pipe",finish:"steel",color:"#9aa3ab"}]}});
+```
+
 Change these to make your subject:
 
 - `claim`: the title, one sentence that names the stages.

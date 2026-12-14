@@ -6,6 +6,7 @@ import { type Studio, stride } from "./studio-scene.js"
 import { type Body, type Box, insideOf } from "./studio-inside.js"
 import { withoutPointers } from "./studio-pointers.js"
 import { seated } from "./studio-seat.js"
+import { primitiveProblems } from "./studio-primitive.js"
 import { studioView } from "./studio-view.js"
 
 const grid = counts({
@@ -400,6 +401,9 @@ function studioChecks(scene: Studio, kinds: readonly string[]): readonly StudioP
   return found
 }
 
-export function studioRead(shown: Studio, assembled: Studio, kinds: readonly string[]) {
-  return { geometry: studioChecks(withoutPointers(assembled, kinds), kinds), view: studioView(shown) }
+export function studioRead(shown: Studio, assembled: Studio, kinds: readonly string[], parts: readonly object[] = []) {
+  return {
+    geometry: [...studioChecks(withoutPointers(assembled, kinds), kinds), ...primitiveProblems(assembled, parts)],
+    view: studioView(shown),
+  }
 }

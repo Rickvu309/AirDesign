@@ -5,6 +5,7 @@ import { expect, it } from "vitest"
 
 import { scriptLimits } from "./budget.js"
 import { callTool, type DeckHost } from "./index.js"
+import { mainExample } from "./testing/main-example.js"
 import { memoryDecks } from "./testing/memory-decks.js"
 
 const host: DeckHost = {
@@ -22,7 +23,7 @@ async function newDeck() {
     callTool("airdesign_execute", { deck: created.fields.deck, script }, { ...session, once: next() }, host)
 }
 
-const scriptOf = (name: string) => /\n```\n([\s\S]*?)\n```/.exec(guide(name)!.markdown)![1]!
+const scriptOf = mainExample
 
 type Props = {
   parts: { name: string; at: number[]; shape: Record<string, unknown> }[]

@@ -7,6 +7,21 @@ description: "Run this for a branching system of tapering tubes that end in lobe
 
 The worked example is one lobule of a compound acinar gland, the kind in a salivary gland. An excretory duct leaves through the connective-tissue septum. It is the widest tube, and it is cut open so the lumen shows. Inside the lobule it splits into striated ducts, then into thin intercalated ducts. Each intercalated duct ends in an acinus: secretory cells around a small lumen. Saliva flows from the acini out through the excretory duct, the opposite direction from blood in an arterial tree. Ducts are enlarged and there are fewer branches than in a real lobule, so each lumen stays readable.
 
+## Silhouette first
+
+Draw the main body before any detail, so the figure reads as your subject from its outline alone. Walk 6 to 10 points down one side: [z, radius] for a `lathe` (a round body), or [x, y] around a flat body for an `extrude`. Render it, fix the outline until it reads, then build the example below around that part. The step below traces the lobule: a rounded body that narrows into its duct.
+
+```
+const slide = insert({kind:"slide"});
+insert({kind:"text",parent:slide,textStyle:"title",text:"A gland lobule narrows into the duct that drains it"});
+const parts = [
+  {name:"Lobule",material:"Acinus",shape:{kind:"lathe",profile:[[0,0],[0,3],[6,4],[14,15],[26,20],[38,17],[46,9],[48,0]],segments:48},rotate:[0,90,0]},
+  {name:"Excretory duct",material:"Duct",shape:{kind:"tube",points:[[-26,0,0],[-12,0,1],[2,0,0]],radius:2.6}}
+];
+insert({kind:"block",block:"figure",parent:slide,parts,pins:[{on:"Lobule",label:"Lobule"},{on:"Excretory duct",label:"Excretory duct"}],
+  camera:{azimuth:98,elevation:34},studio:{materials:[{name:"Acinus",color:"#a33d5c",roughness:0.58},{name:"Duct",color:"#c56b7e",roughness:0.62}],ground:0}});
+```
+
 Change these, and leave the camera:
 
 - `generations`: from the trunk out. `radius` is `[thick end, thin end]`. `spread` is the angle between the two children. `rise` lifts one child up and the other the opposite direction. The first generation is a single duct and ignores `spread`.

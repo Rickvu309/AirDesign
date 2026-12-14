@@ -10,6 +10,7 @@ import {
   type Reader,
   type Said,
 } from "./testing/findings-corpus.js"
+import { figureMove, figureOf, figureShape } from "./testing/figure-follows.js"
 
 const id = /\b([a-z0-9]+:\d+)\b/
 const ids = (words: string) => [...words.matchAll(new RegExp(id, "g"))].map(([, each]) => each!)
@@ -49,31 +50,6 @@ const balloonMove = (node: string, note: string) => {
 }
 
 const slideOf = (note: string) => note.match(/slide \d+ \(([a-z0-9]+:\d+)\)/)![1]!
-
-type Figure = {
-  parts: { name: string; on?: string; at?: number[]; length?: number; move?: string }[]
-  camera?: unknown
-  studio?: Record<string, unknown>
-}
-
-const figureOf = (script: string): Figure =>
-  JSON.parse(
-    (script.match(/block\(s, "figure", (\{.*\}), \{ w: [^}]*\}\)/) ??
-      script.match(/block\(s, "figure", (\{.*\})\)/))![1]!,
-  ) as Figure
-
-const figureMove = (said: Said, script: string) => {
-  const found = said.note.match(/Move "(.+?)" (?:along ([+-])([xyz])|(up|down)) by ([\d.]+)/)
-  if (found === null) return undefined
-  const [, name, sign, axis, way, by] = found
-  const at = axis === undefined ? 2 : "xyz".indexOf(axis)
-  const step = (sign === "-" || way === "down" ? -1 : 1) * Number(by)
-  const figure = figureOf(script)
-  const carried = new Set([name, ...[...said.note.matchAll(/the detail "(.+?)"/g)].map(([, each]) => each)])
-  for (const part of figure.parts)
-    if (carried.has(part.name) && part.at !== undefined) part.at[at] = Number((part.at[at]! + step).toFixed(3))
-  return `update({ target: "${said.node!}", props: { parts: ${JSON.stringify(figure.parts)} } })`
-}
 
 type Follow = (said: Said, script: string) => string | undefined
 
@@ -214,6 +190,7 @@ update({ target: b.id, box: { x: a.box.x, y: a.box.y } })`
     return `update({ target: "${said.node!}", props: { parts: ${JSON.stringify(figure.parts)} } })`
   },
   "figure-hanging": figureMove,
+  "figure-primitive": figureShape,
   "figure-pin-off": (said, script) => {
     const section = said.note.match(/studio\.section (\{.+?\}) \(/)?.[1]
     if (section === undefined) return undefined

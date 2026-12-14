@@ -28,6 +28,7 @@ export type FigureProblem = Found & {
     | "figure-buried"
     | "figure-small"
     | "figure-pin-off"
+    | "figure-primitive"
 }
 
 type Body = SolidPart | RoundPart

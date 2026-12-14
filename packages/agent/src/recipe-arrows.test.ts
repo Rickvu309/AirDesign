@@ -1,10 +1,10 @@
 import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
-import { guide } from "@airdesign/taste"
 import { expect, it } from "vitest"
 
 import { scriptLimits } from "./budget.js"
 import { callTool, type DeckHost } from "./index.js"
+import { mainExample } from "./testing/main-example.js"
 import { memoryDecks } from "./testing/memory-decks.js"
 
 const host: DeckHost = memoryDecks(() => doom.doomFromTree({ theme: testTheme, slides: [] }).doom)
@@ -14,7 +14,7 @@ const next = () => `recipe-arrows${String((calls += 1))}`
 type Part = { name: string; shape: { kind: string; points?: number[][] } }
 
 async function arrowsOf(page: string, from = "", to = "") {
-  const script = /\n```\n([\s\S]*?)\n```/.exec(guide(page)!.markdown)![1]!.replace(from, to)
+  const script = mainExample(page).replace(from, to)
   const session = { agent: "recipe-arrows", mint: next }
   const created = await callTool("airdesign_execute", { script: "createDeck()" }, session, host)
   const send = (code: string) =>

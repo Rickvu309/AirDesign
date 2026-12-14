@@ -54,3 +54,11 @@
     title(s, "The latch holds the plate shut")
     block(s, "figure", {"title":"","subtitle":"","camera":{"azimuth":35,"elevation":25},"studio":{"materials":[{"name":"Steel","finish":"steel"},{"name":"Black","color":"#202020","roughness":0.5},{"name":"Glass","finish":"glass"}]},"parts":[{"name":"Base","material":"Black","shape":{"kind":"box","size":[80,80,4]},"at":[0,0,2]},{"name":"Plate","material":"Steel","shape":{"kind":"box","size":[4,60,40]},"at":[0,0,24]},{"name":"Latch","material":"Black","shape":{"kind":"box","size":[6,6,6]},"at":[-10,0,7]}],"pins":[{"on":"Latch","label":"Latch"}]}, { w: width, h: v["layout.region.body.h"] })
     source(s)
+- name: a studio hand vacuum drawn as a cylinder, a box and a rod
+  finds:
+    - figure-primitive
+  script: |
+    const s = slide()
+    title(s, "The motor pulls dust into the bin")
+    block(s, "figure", {"title":"","subtitle":"","camera":{"azimuth":35,"elevation":25},"studio":{"materials":[{"name":"Body","color":"#d8dde3"},{"name":"Dark","color":"#2b3036"}]},"parts":[{"name":"Dust bin","material":"Body","shape":{"kind":"cylinder","radius":30,"height":80},"at":[0,0,40]},{"name":"Motor","material":"Dark","shape":{"kind":"box","size":[40,36,30]},"at":[0,0,95]},{"name":"Nozzle","material":"Dark","shape":{"kind":"cylinder","radius":8,"height":40},"at":[0,50,20],"rotate":[90,0,0]}],"pins":[{"on":"Dust bin","label":"Dust bin"},{"on":"Motor","label":"Motor"},{"on":"Nozzle","label":"Nozzle"}]}, { w: width, h: v["layout.region.body.h"] })
+    source(s)

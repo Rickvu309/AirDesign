@@ -7,6 +7,21 @@ description: "Run this for a cross-section of concentric or stacked living layer
 
 The worked example is a three-year woody stem, cut so the rings show from above and the bark shows on the side. Layers are listed from the inside out. Each year's earlywood (wide and pale, with vessel pores) sits inside that year's latewood (narrow and dark). The cambium, a pale line between the newest wood and the phloem, adds the next ring outward. Rays run from the pith through the wood into the phloem. Water rises in the xylem. Sugar descends in the phloem. Thicknesses are enlarged so the cambium reads at slide size. Canaliculi and sieve plates are too fine for this scale.
 
+## Silhouette first
+
+Draw the main body before any detail, so the figure reads as your subject from its outline alone. Walk 6 to 10 points down one side: [z, radius] for a `lathe` (a round body), or [x, y] around a flat body for an `extrude`. Render it, fix the outline until it reads, then build the example below around that part. The step below traces the stem from the side: its swelling at a node, and a bud there.
+
+```
+const slide = insert({kind:"slide"});
+insert({kind:"text",parent:slide,textStyle:"title",text:"A woody stem swells at each node where a bud sits"});
+const parts = [
+  {name:"Stem",material:"Cork",shape:{kind:"lathe",profile:[[0,0],[0,14],[30,13],[34,15.5],[38,13],[70,12],[70,0]],segments:48}},
+  {name:"Bud",material:"Bud",shape:{kind:"lathe",profile:[[0,0],[0,4],[4,4.5],[9,2.5],[12,0]],segments:24},at:[14,0,34],rotate:[0,70,0]}
+];
+insert({kind:"block",block:"figure",parent:slide,parts,pins:[{on:"Stem",label:"Stem"},{on:"Bud",label:"Bud at a node"}],
+  camera:{azimuth:-48,elevation:20},studio:{materials:[{name:"Cork",color:"#5c3a22",roughness:0.84},{name:"Bud",color:"#7a8a3a",roughness:0.7}],ground:0}});
+```
+
 Change these, and leave the camera:
 
 - `layers`: name, thickness, colour, label. An empty label is not pinned. Thicknesses add outward from `lumen`.
