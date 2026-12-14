@@ -53,7 +53,10 @@ async function insertBlock(at: OperationContext, fields: Readonly<Record<string,
       }),
     )
   const into = at.node(parent, "parent")
-  const tried = (room?: Partial<doom.Props["box"]>, anchor = false) => {
+  const attempts = new Map<string, doom.TreeNode | undefined>()
+  const keyOf = (room: Partial<doom.Props["box"]> | undefined, anchor: boolean) =>
+    JSON.stringify([roomOf(room), anchor])
+  const attempt = (room: Partial<doom.Props["box"]> | undefined, anchor: boolean) => {
     try {
       const { theme, size, values } = doom.deckOf(at.view)
       return block(name, props, { theme, size, values, room: roomOf(room), top: anchor })
@@ -62,14 +65,19 @@ async function insertBlock(at: OperationContext, fields: Readonly<Record<string,
       throw error
     }
   }
+  const tried = (room?: Partial<doom.Props["box"]>, anchor = false) => {
+    const key = keyOf(room, anchor)
+    if (!attempts.has(key)) attempts.set(key, attempt(room, anchor))
+    return attempts.get(key)
+  }
+  const sizingOf = (tree: doom.TreeNode | undefined) => (tree?.props as Partial<doom.Props> | undefined)?.sizing
+  const whole = pasted.box === undefined || !growthOf(name) ? undefined : tried(pasted.box)
+  const fits = whole !== undefined && belowMinimum(String(name), sizingOf(whole), pasted.box) === undefined
   const least =
-    pasted.box === undefined || !growthOf(name)
+    pasted.box === undefined || !growthOf(name) || fits
       ? undefined
       : grownToMinimum(
-          leastSizing(
-            (w) => (tried(w === undefined ? undefined : { w })?.props as Partial<doom.Props> | undefined)?.sizing,
-            pasted.box.w,
-          ),
+          leastSizing((w) => sizingOf(tried(w === undefined ? undefined : { w })), pasted.box.w),
           pasted.box,
           roomOfParent(at.view, into.id),
         )
@@ -96,8 +104,12 @@ async function insertBlock(at: OperationContext, fields: Readonly<Record<string,
   if ("fields" in placed) at.refuse(placed)
   const top = spot !== undefined ? underTitle(at.view, into.id, spot) : "top" in placed && placed.top === true
   const reached =
-    reach === undefined ? drawn(placed.box, "free" in placed ? placed.free : undefined, top) : tried(placed.box, top)
-  const reachedSizing = (reached?.props as Partial<doom.Props> | undefined)?.sizing
+    reach !== undefined
+      ? tried(placed.box, top)
+      : "free" in placed
+        ? drawn(placed.box, placed.free, top)
+        : (attempts.get(keyOf(placed.box, top)) ?? drawn(placed.box, undefined, top))
+  const reachedSizing = sizingOf(reached)
   const back =
     reach !== undefined &&
     (reached === undefined ||
