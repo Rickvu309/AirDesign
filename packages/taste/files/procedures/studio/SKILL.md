@@ -84,4 +84,4 @@ update({target, props:{camera:{azimuth:35,elevation:42,lens:85,target:"Balls",ap
 
 Read `problems` after each insert and apply the fix each one names. `figure-floating`: a part touches nothing. `figure-buried`: a part hides inside an opaque one. `figure-small`: the model covers under 3% of the slide. `figure-pin-off`: a pin's dot hides its part, or a part behind glass shows through it.
 
-No living-thing recipe? Stacked layers `archetype-layers`. Branching tubes `archetype-branching`. One membrane `archetype-organelle`.
+No living-thing recipe? Stacked layers `archetype-layers`. Branching tubes `archetype-branching`.
