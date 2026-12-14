@@ -1,68 +1,68 @@
 {
   "block": "auth-flow",
-  "definition": "sha256:bc7d0f7c044b1824a2d1d4cea6606fd870732504426513f7e9adcf39d1cd81f5",
+  "definition": "sha256:6fc2f14603612cbe08041781c6cc66f8177d7d4f66846b73e0d992bd3ee5ee87",
   "checklist": "sha256:9ea10ad4a4b0d564011773a22e7d7384bb3029058e5a6ea5760b99df36ac0e3e",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "images": {
-    "house": "sha256:87c1ac0e95820331a5c6632ccb464f33ff351d0eebc249d5e82ab5202db10b29"
+    "house": "sha256:6d11a869f6019e06c7615b9e2b19a08ef51416b3974d0d8af182ca3aa4305510"
   },
   "answers": {
     "house": {
       "auth-flow-trust-boundaries": {
         "answer": "yes",
-        "evidence": "Cognito, Web shop and Orders API each sit in one T-shaped outline (header box joined to its lifeline column) tagged Identity, Storefront and Orders, and arrows 1-6 run from one column to another so sender and receiver are clear."
+        "evidence": "Cognito sits in an outline titled Identity, Web shop in Storefront and Orders API in Orders; each header box runs straight down into its lifeline column, so each arrow clearly leaves one domain and lands in another."
       },
       "auth-flow-token-actions": {
         "answer": "yes",
-        "evidence": "Steps read 'Issue access token', 'Issue refresh token', 'Present access token', 'Validate JWT access token', 'Refresh with refresh token', 'Issue access token', naming the action and token type in each bold label."
+        "evidence": "Steps read Issue access token, Issue refresh token, Present access token, Validate JWT access token, Refresh with refresh token, Issue access token, each naming the token type."
       },
       "auth-flow-lifecycle-order": {
         "answer": "yes",
-        "evidence": "Numbers run top to bottom: issue (1-2), present to Orders API (3), then a separate step 4 on the Orders API column where it validates the JWT before refresh in 5-6."
+        "evidence": "Issuance (1-2) comes first, presentation to Orders API is step 3, and the Orders API's own validation check is a separate step 4 before the refresh in 5-6."
       },
       "auth-flow-jwt-verifier": {
         "answer": "yes",
-        "evidence": "Step 4 on the Orders API lifeline says 'Check issuer Cognito and audience Orders API using Cognito keys', naming issuer, audience and the key material."
+        "evidence": "Step 4 on the Orders API lifeline says 'Check issuer Cognito and audience Orders API using Cognito keys', naming issuer, audience and key material."
       },
       "auth-flow-oidc-verifier": {
         "answer": "n/a",
-        "evidence": "No OpenID Connect ID token: the only tokens labelled are an access token (JWT) and a refresh token, under the subtitle 'OAuth 2.0 token use and refresh'."
+        "evidence": "No OpenID Connect ID token appears; the flow shows only an OAuth access token and a refresh token passing between Cognito, Web shop and Orders API."
       },
       "auth-flow-saml-verifier": {
         "answer": "n/a",
-        "evidence": "No SAML assertion: the flow carries Cognito-issued OAuth access and refresh tokens between Web shop and Orders API."
+        "evidence": "No SAML assertion appears; the subtitle frames it as OAuth 2.0 token use, with JWT access and refresh tokens only."
       },
       "auth-flow-refresh-endpoint": {
         "answer": "yes",
-        "evidence": "Blue step 5 'Refresh with refresh token / Send it to Cognito' runs leftward from the Web shop lifeline and ends on the Cognito lifeline, and step 6 'Issue access token / Return a replacement' comes back from Cognito; Orders API only receives the access token in step 3."
+        "evidence": "The blue step 5 arrow carries the refresh token from Web shop left to Cognito only, and step 6 has Cognito return the replacement access token to Web shop; the only arrow into Orders API is step 3 'Present access token'."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each bold step label sits directly on its numbered arrow, and participant names sit beside their own icon in each header box."
+        "evidence": "Each bold step label sits directly on its arrow beside a numbered blue circle, and participant names are inside their own header boxes."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title's 'refresh token' and 'Cognito' match step 5's 'Refresh with refresh token / Send it to Cognito' word for word."
+        "evidence": "The title's 'refresh token' and 'Cognito' are the exact terms used in step 5 'Refresh with refresh token' / 'Send it to Cognito'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the slide is a three-lifeline sequence diagram with six numbered arrows between Cognito, Web shop and Orders API."
+        "evidence": "No horizontal bars: this is a three-lane sequence diagram with numbered arrows between lifelines."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Short forms are the established standards JWT in step 4, OAuth under Cognito, AWS under Orders API and HTTPS in the subtitle; step labels spell out 'access token' and 'refresh token' in full."
+        "evidence": "Only standard terms appear (OAuth 2.0, HTTPS, JWT, API, AWS); nothing is shortened ad hoc to fit, e.g. 'Orders API' and 'refresh token' are written out."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Bold step labels are near-black on white, the grey detail lines like 'In the same response' are a mid-dark grey, and step 5 is saturated blue on white, all clearly legible."
+        "evidence": "Step titles are bold near-black on white, the grey sub-notes like 'Sent after code exchange' are a mid grey still dark enough on white, and step 5 is strong blue on white."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold title 'The shop sends its refresh token only to Cognito' is dark navy on white, and the grey subtitle is still dark enough against white."
+        "evidence": "Title 'The shop sends its refresh token only to Cognito' is bold dark navy on white, with a grey subtitle beneath."
       }
     }
   },
@@ -375,6 +375,70 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "Dark navy title 'The shop sends its refresh token only to Cognito' on white is about 17:1 and the grey OAuth 2.0 subtitle about 6.2:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:bc7d0f7c044b1824a2d1d4cea6606fd870732504426513f7e9adcf39d1cd81f5",
+      "checklist": "sha256:9ea10ad4a4b0d564011773a22e7d7384bb3029058e5a6ea5760b99df36ac0e3e",
+      "images": {
+        "house": "sha256:87c1ac0e95820331a5c6632ccb464f33ff351d0eebc249d5e82ab5202db10b29"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "auth-flow-trust-boundaries": {
+            "answer": "yes",
+            "evidence": "Cognito, Web shop and Orders API each sit in one T-shaped outline (header box joined to its lifeline column) tagged Identity, Storefront and Orders, and arrows 1-6 run from one column to another so sender and receiver are clear."
+          },
+          "auth-flow-token-actions": {
+            "answer": "yes",
+            "evidence": "Steps read 'Issue access token', 'Issue refresh token', 'Present access token', 'Validate JWT access token', 'Refresh with refresh token', 'Issue access token', naming the action and token type in each bold label."
+          },
+          "auth-flow-lifecycle-order": {
+            "answer": "yes",
+            "evidence": "Numbers run top to bottom: issue (1-2), present to Orders API (3), then a separate step 4 on the Orders API column where it validates the JWT before refresh in 5-6."
+          },
+          "auth-flow-jwt-verifier": {
+            "answer": "yes",
+            "evidence": "Step 4 on the Orders API lifeline says 'Check issuer Cognito and audience Orders API using Cognito keys', naming issuer, audience and the key material."
+          },
+          "auth-flow-oidc-verifier": {
+            "answer": "n/a",
+            "evidence": "No OpenID Connect ID token: the only tokens labelled are an access token (JWT) and a refresh token, under the subtitle 'OAuth 2.0 token use and refresh'."
+          },
+          "auth-flow-saml-verifier": {
+            "answer": "n/a",
+            "evidence": "No SAML assertion: the flow carries Cognito-issued OAuth access and refresh tokens between Web shop and Orders API."
+          },
+          "auth-flow-refresh-endpoint": {
+            "answer": "yes",
+            "evidence": "Blue step 5 'Refresh with refresh token / Send it to Cognito' runs leftward from the Web shop lifeline and ends on the Cognito lifeline, and step 6 'Issue access token / Return a replacement' comes back from Cognito; Orders API only receives the access token in step 3."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each bold step label sits directly on its numbered arrow, and participant names sit beside their own icon in each header box."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's 'refresh token' and 'Cognito' match step 5's 'Refresh with refresh token / Send it to Cognito' word for word."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the slide is a three-lifeline sequence diagram with six numbered arrows between Cognito, Web shop and Orders API."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Short forms are the established standards JWT in step 4, OAuth under Cognito, AWS under Orders API and HTTPS in the subtitle; step labels spell out 'access token' and 'refresh token' in full."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold step labels are near-black on white, the grey detail lines like 'In the same response' are a mid-dark grey, and step 5 is saturated blue on white, all clearly legible."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold title 'The shop sends its refresh token only to Cognito' is dark navy on white, and the grey subtitle is still dark enough against white."
           }
         }
       }

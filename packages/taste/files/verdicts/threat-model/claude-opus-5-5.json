@@ -1,64 +1,64 @@
 {
   "block": "threat-model",
-  "definition": "sha256:b4d94b1808b6894f15f0982e25794801742f3f5d43cc45ead4c36129307e0a83",
+  "definition": "sha256:0d69275a586c8120c582b8a24bb93bc9e2bbbe7d048dd55b9be06009e79ea6ef",
   "checklist": "sha256:814c3934314def0732d422dea84a49263d89ded3641fd4c3f2abc5094b3fdf5f",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "images": {
-    "house": "sha256:40b7560d9423219e73b28ceb364ef67272da64110304a2c7369c1cfea44614dd"
+    "house": "sha256:c9388b3da9048c076cf76d75b60a8b9ca836dae005c37be263cc70126a37d1f7"
   },
   "answers": {
     "house": {
       "threat-model-diagram": {
         "answer": "yes",
-        "evidence": "Mobile app and Payment provider are square boxes (external entities), Checkout/Payments/Fulfilment are numbered ellipses 1.0-3.0 (processes), Order records sits between open parallel lines (data store), and labelled arrows are flows, scoped to the Public internet and Payments network zones."
+        "evidence": "Mobile app and Payment provider are plain rectangles (external entities), Checkout 1.0, Payments 2.0 and Fulfilment 3.0 are ellipses (processes), Order records sits between two parallel lines (store), and labelled arrows such as Charge order and Paid order are the flows, all set in the Public internet / Payments network scope."
       },
       "threat-model-trust-change": {
         "answer": "yes",
-        "evidence": "A dashed vertical line separates 'Public internet' from 'Payments network', and only Checkout request, Charge request and Payment webhook arrows cross it."
+        "evidence": "A dashed vertical line splits Public internet from Payments network, and exactly three arrows cross it: Checkout request, Charge request and Payment webhook."
       },
       "threat-model-threat-target": {
         "answer": "yes",
-        "evidence": "Pin 1 sits on the Checkout request arrow at the boundary, pin 2 on the Payment webhook arrow, pin 3 on the Checkout ellipse, pin 4 on the Order records store line."
+        "evidence": "Pin 1 sits on the Checkout request arrow at the boundary, pin 2 under the Payment webhook arrow, pin 3 on the rim of the Checkout ellipse and pin 4 on the top line of the Order records store."
       },
       "threat-model-pin-key": {
         "answer": "yes",
-        "evidence": "Four numbered pins 1-4 match four numbered key entries; leader lines run from key 2, 3 and 4 down to their pins, and pin 1 is placed on the Checkout request crossing."
+        "evidence": "Four numbered dark/blue circles 1-4 each match one bold numbered key entry (1 Information disclosure, 2 Spoofing, 3 Denial of service, 4 Repudiation), with leader lines from pins 2, 3 and 4 to their entries."
       },
       "threat-model-stride": {
         "answer": "yes",
-        "evidence": "Each key entry leads with a bold STRIDE category and a consequence: Information disclosure (card data exposed), Spoofing (forged webhook marks order paid), Denial of service (bots flood checkout), Repudiation (edits leave no audit trail)."
+        "evidence": "Each entry opens with a STRIDE category in bold and a concrete failure: card data exposed, forged webhook marks order paid, bots flood checkout, edits leave no audit trail."
       },
       "threat-model-response": {
         "answer": "yes",
-        "evidence": "Threats 1-3 carry 'Mitigate:' lines (encrypt in transit, verify its signature, rate limit per device); threat 4 has none and the title says 'Only the threat to Order records still lacks a mitigation'."
+        "evidence": "Threats 1-3 carry Mitigate lines (encrypt in transit, verify its signature, rate limit per device); threat 4 has none and the title states 'Only the threat to Order records still lacks a mitigation'."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Flow labels such as 'Charge order' and 'Paid order' sit beside their arrows, and element names are written inside each box, ellipse and store."
+        "evidence": "Flow labels such as 'Checkout request' and 'Paid order' sit right beside their single arrow, and node names are centred inside each rectangle, ellipse or store."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title's 'Order records' matches the data store label exactly, and key text 'webhook' and 'checkout' match the 'Payment webhook' and 'Checkout' labels."
+        "evidence": "The title's 'Order records' is the same wording as the store label, and threat 3's 'checkout' matches the Checkout process name."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bars of any kind: the exhibit is a data-flow diagram with two boxes, three ellipses and one data store."
+        "evidence": "No horizontal bars: the exhibit is a data-flow drawing of rectangles, ellipses and a store connected by arrows across a dashed trust line."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Labels spell every term out in full words, e.g. 'Information disclosure', 'Denial of service', 'Payment webhook' and 'Fulfilment', and the processes use plain numbers 1.0-3.0 for their IDs."
+        "evidence": "Labels are spelled out in full (Payment provider, Information disclosure, Denial of service); the only short tokens are process numbers 1.0-3.0, no invented abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Measured: grey zone labels #56636F on white about 6.2:1, blue 'Order row' label about 5.7:1, black element names about 17:1."
+        "evidence": "Node and key text is near-black on white, the zone captions are mid-grey on white, and the 'Order row' label is a saturated blue on white, all clearly legible at AA levels."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold dark title 'Only the threat to Order records still lacks a mitigation' on white measures about 17:1."
+        "evidence": "The bold title 'Only the threat to Order records still lacks a mitigation' is near-black navy on a plain white background."
       }
     }
   },
@@ -439,6 +439,66 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "The bold title 'Only the threat to Order records still lacks a mitigation' is dark navy on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:b4d94b1808b6894f15f0982e25794801742f3f5d43cc45ead4c36129307e0a83",
+      "checklist": "sha256:814c3934314def0732d422dea84a49263d89ded3641fd4c3f2abc5094b3fdf5f",
+      "images": {
+        "house": "sha256:40b7560d9423219e73b28ceb364ef67272da64110304a2c7369c1cfea44614dd"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "threat-model-diagram": {
+            "answer": "yes",
+            "evidence": "Mobile app and Payment provider are square boxes (external entities), Checkout/Payments/Fulfilment are numbered ellipses 1.0-3.0 (processes), Order records sits between open parallel lines (data store), and labelled arrows are flows, scoped to the Public internet and Payments network zones."
+          },
+          "threat-model-trust-change": {
+            "answer": "yes",
+            "evidence": "A dashed vertical line separates 'Public internet' from 'Payments network', and only Checkout request, Charge request and Payment webhook arrows cross it."
+          },
+          "threat-model-threat-target": {
+            "answer": "yes",
+            "evidence": "Pin 1 sits on the Checkout request arrow at the boundary, pin 2 on the Payment webhook arrow, pin 3 on the Checkout ellipse, pin 4 on the Order records store line."
+          },
+          "threat-model-pin-key": {
+            "answer": "yes",
+            "evidence": "Four numbered pins 1-4 match four numbered key entries; leader lines run from key 2, 3 and 4 down to their pins, and pin 1 is placed on the Checkout request crossing."
+          },
+          "threat-model-stride": {
+            "answer": "yes",
+            "evidence": "Each key entry leads with a bold STRIDE category and a consequence: Information disclosure (card data exposed), Spoofing (forged webhook marks order paid), Denial of service (bots flood checkout), Repudiation (edits leave no audit trail)."
+          },
+          "threat-model-response": {
+            "answer": "yes",
+            "evidence": "Threats 1-3 carry 'Mitigate:' lines (encrypt in transit, verify its signature, rate limit per device); threat 4 has none and the title says 'Only the threat to Order records still lacks a mitigation'."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Flow labels such as 'Charge order' and 'Paid order' sit beside their arrows, and element names are written inside each box, ellipse and store."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's 'Order records' matches the data store label exactly, and key text 'webhook' and 'checkout' match the 'Payment webhook' and 'Checkout' labels."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars of any kind: the exhibit is a data-flow diagram with two boxes, three ellipses and one data store."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Labels spell every term out in full words, e.g. 'Information disclosure', 'Denial of service', 'Payment webhook' and 'Fulfilment', and the processes use plain numbers 1.0-3.0 for their IDs."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Measured: grey zone labels #56636F on white about 6.2:1, blue 'Order row' label about 5.7:1, black element names about 17:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold dark title 'Only the threat to Order records still lacks a mitigation' on white measures about 17:1."
           }
         }
       }

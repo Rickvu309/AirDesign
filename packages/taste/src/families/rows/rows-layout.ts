@@ -1,9 +1,10 @@
 import type { Box, Point } from "@airdesign/doom"
 import { type Child, type LayoutFrame, type Place, quote } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
+import { clearSlot, tabRoom } from "./rows-tab.js"
 import { type Gutter, rowsLanes, type Whole } from "./rows-lanes.js"
+import { labelSlack } from "./label-slack.js"
 import { tethered } from "./rows-tethers.js"
-import { clearSlot } from "./rows-tab.js"
 import { bands, cardHeight, cardWidthOf, person, type Rows, type RowsInput, wordsOf } from "./rows-fit.js"
 import { functionalSymbol, serviceFootprint, serviceMark, serviceSizes, tabSize, tabbedField } from "../flows/index.js"
 import { checkLinks, keysFor, type ZonePart } from "../zones/index.js"
@@ -28,6 +29,7 @@ export function rowsOnce(
     spines = {},
     lit = new Set(),
     plainTab = false,
+    flushTab = false,
     tethers = [],
     refuse,
   }: RowsInput,
@@ -104,10 +106,26 @@ export function rowsOnce(
   const space = (count: number) => count * inner + Math.max(0, count - 1) * gap.column
   const outsideRow = (count: number) => count * width + Math.max(0, count - 1) * gap.column
   const columns = enclosed.map(({ members }) => Math.min(members.length, limits.across))
-  const span = (count: number) => space(count) + 2 * (inset + pad)
+  const targeted = new Set(people.flatMap((part) => partnersOf(part)))
+  const entering = enclosed.map(({ members: held }, index) =>
+    held.slice(0, columns[index]!).map((part) => targeted.has(part.name.trim())),
+  )
+  const { entered, shifts, narrowing, pitchOf } = tabRoom(
+    {
+      held: entering,
+      open: enclosed.map((_, index) => above && (middleSpine === undefined || index === 0)),
+      names: enclosed.map(({ zone }) => key(zone.name)),
+      start: inset + pad,
+      gap: gap.column,
+      inner,
+      flush: flushTab,
+    },
+    kit,
+  )
+  const span = (count: number, index: number) => space(count) + 2 * (inset + pad) + (count > 1 ? 0 : shifts[index]!)
   const middleWidth = middleSpine === undefined ? 0 : cardWidthOf([middleSpine], kit, true) + between
   const boundariesWidth =
-    columns.reduce((total, count) => total + span(count), 0) + between * (zones.length - 1) + middleWidth
+    columns.reduce((total, count, index) => total + span(count, index), 0) + between * (zones.length - 1) + middleWidth
   const spineHeight = (part?: ZonePart) =>
     part === undefined ? 0 : cardHeight(part, boundariesWidth, kit) + 2 * kit.number("{space.300}")
   const spineGap = gap.spine ?? gap.row
@@ -179,17 +197,10 @@ export function rowsOnce(
   for (const [index, { zone, members }] of enclosed.entries()) {
     const count = columns[index]!
     const kind = zone.kind?.trim() ?? ""
-    const outerWidth = span(count)
-    const targeted = new Set(
-      people.flatMap(({ name }) =>
-        keyedLinks.flatMap(({ from, to }) => (from === name.trim() ? [to] : to === name.trim() ? [from] : [])),
-      ),
-    )
-    const busy = members
-      .slice(0, count)
-      .flatMap((part, column) => (targeted.has(part.name.trim()) ? [inset + pad + column * (inner + gap.column)] : []))
+    const outerWidth = span(count, index)
     const fits =
       !plainTab &&
+      !entered[index]! &&
       tabSize(key(zone.name), kind, kit).w <= outerWidth - (middleSpine === undefined ? 0 : tileSide + 2 * inset)
     const technology = fits ? kind : ""
     const tab = tabSize(key(zone.name), technology, kit)
@@ -199,18 +210,19 @@ export function rowsOnce(
     const jobHeight = job ? Math.ceil(jobSize.h) : 0
     const lead = 0
     const trail = job ? jobHeight + zoneGap : 0
-    const local = { x: inset + pad, y: inset + lead }
+    const local = { x: inset + pad + shifts[index]!, y: inset + lead }
     const area = { x: left + local.x, y: top + tab.h + local.y }
-    const tabAt = !above
-      ? middleSpine !== undefined && index > 0
-        ? outerWidth - tab.w
-        : 0
-      : (clearSlot({ count, outerWidth, busy, inset, pad, inner, column: gap.column }, tab.w) ?? 0)
+    const tabAt =
+      above && !entered[index]!
+        ? (clearSlot({ count, outerWidth, busy: entering[index]!, inset, pad, inner, column: gap.column }, tab.w) ?? 0)
+        : middleSpine !== undefined && index > 0
+          ? outerWidth - tab.w
+          : 0
     obstacles.push({ x: left + tabAt, y: top, w: tab.w, h: tab.h })
     const jobWidth = Math.min(space(count), Math.ceil(kit.labelSize(job, "caption").w))
     for (let column = 1; column < count; column += 1) {
-      const next = area.x + column * (inner + gap.column)
-      gutters.push({ axis: "x", low: next - gap.column, high: next })
+      const next = area.x + column * pitchOf(index)
+      gutters.push({ axis: "x", low: next - pitchOf(index) + inner, high: next })
     }
     const cards: Child[] = []
     let y = 0
@@ -233,7 +245,7 @@ export function rowsOnce(
         const own = part.name.trim()
         const beside = (step: number) => [...columnOf].some(([other, at]) => at === column + step && linked(own, other))
         const flip = !stacked && ((middleSpine !== undefined && zoneIndex === 0) || (beside(1) && !beside(-1)))
-        const spot = { x: local.x + column * (inner + gap.column), y: local.y + y, w: inner, h }
+        const spot = { x: local.x + column * pitchOf(zoneIndex), y: local.y + y, w: inner, h }
         cards.push(...card(part, spot, { x: left, y: top + tab.h }, false, stacked, flip))
       }
       y += h + gap.row
@@ -387,7 +399,7 @@ export function rowsOnce(
     bottom = Math.max(bottom, y + h)
   }
 
-  const { arrows, lanes } = rowsLanes(
+  const { arrows, lanes, plates } = rowsLanes(
     {
       lazy: true,
       links: keyedLinks,
@@ -424,5 +436,14 @@ export function rowsOnce(
     (people.length > 0 ? gap.people : 0) +
     (topSpine === undefined ? 0 : spineGap) +
     (bottomSpine === undefined ? 0 : spineGap)
-  return { child: frame, lanes, width: graphWidth, height: bottom, icons, spread, rise }
+  return {
+    child: frame,
+    lanes,
+    width: graphWidth,
+    height: bottom,
+    icons,
+    spread,
+    rise,
+    tabBusy: !flushTab && narrowing > 0 && narrowing <= labelSlack(plates, gutters, kit),
+  }
 }

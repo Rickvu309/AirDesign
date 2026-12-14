@@ -258,7 +258,7 @@ export const threatModel = defineBlock({
       const words = ({ number, kind, says, response }: Pinned) =>
         [`**${String(number)}. ${kind}:** ${says}`, response].filter(Boolean).join("\n")
       const calloutW = kit.number("{sizing.threatModel.calloutWidth}")
-      const reach = sized("{space.300}")
+      const reach = sized("{space.200}")
       const middle = drawn / 2
       const above = threats.map((_, index) => centres[index]!.y < middle)
       const space = kit.number("{space.300}")

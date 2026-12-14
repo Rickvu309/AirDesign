@@ -260,7 +260,7 @@ export function tokenRoute(
       ),
     )
   }
-  const lit = new Set(steps.flatMap(({ from, to }) => [from.trim(), to.trim()]))
+  const lit = new Set(steps.flatMap(({ from, to }, at) => (evidence.has(at) ? [from.trim(), to.trim()] : [])))
   const reach = kit.number("{space.100}")
   const spans = zones.flatMap((zone) => {
     const held = marks.filter(({ part }) => part.layer.trim() === zone.name.trim())

@@ -507,7 +507,11 @@ export function rowsLanes(
     readonly top?: number
   },
   kit: Kit,
-): { readonly arrows: readonly Child[]; readonly lanes: ReadonlyMap<string, readonly Channel[]> } {
+): {
+  readonly arrows: readonly Child[]
+  readonly lanes: ReadonlyMap<string, readonly Channel[]>
+  readonly plates: readonly Rect[]
+} {
   const step = kit.number("{space.200}")
   const boxes = [...cardBoxes.values(), ...obstacles]
   const used: Route[] = []
@@ -570,5 +574,5 @@ export function rowsLanes(
       kit,
     )
   })
-  return { arrows, lanes }
+  return { arrows, lanes, plates: used.map(({ plate }) => plate) }
 }

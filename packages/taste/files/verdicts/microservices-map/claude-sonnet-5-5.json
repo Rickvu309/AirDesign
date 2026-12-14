@@ -1,64 +1,64 @@
 {
   "block": "microservices-map",
-  "definition": "sha256:f3485704ce73ac46e35b55191e649d25483b6881fe4536276a50c95e2d1c8c8c",
+  "definition": "sha256:357112f19946de7eb79f4af48bcda3fd489a582072cde0e01884ff8801b1fd9e",
   "checklist": "sha256:a82159802d886afe4d2ccaf215af568b09364858929c03c02e56dbe0c3e84170",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "images": {
-    "house": "sha256:20a2f3a9b960c50a454316b588ed66fdde075d9af942b1944138fa6dd4d3f9c2"
+    "house": "sha256:4df2ed6d17f54d3fb0536259203d7751ccd68080238929350cb8c1df6a85a535"
   },
   "answers": {
     "house": {
       "microservices-map-domains": {
         "answer": "yes",
-        "evidence": "Two grey lanes tagged 'Payments' (Charges, Ledger) and 'Ordering' (Order service, Order store) are business domains."
+        "evidence": "Two grey lanes tabbed 'Payments' on the left and 'Ordering' on the right each hold their own service and store."
       },
       "microservices-map-teams": {
         "answer": "yes",
-        "evidence": "Payments lane ends with 'Money team' and Ordering lane with 'Checkout team'; ownership is uniform inside each lane."
+        "evidence": "'Money team' is printed at the bottom of the Payments lane and 'Checkout team' at the bottom of the Ordering lane."
       },
       "microservices-map-service-stores": {
         "answer": "yes",
-        "evidence": "Charges is paired under a short vertical line with Ledger (Holds charges, MySQL); Order service with Order store (Holds orders, Aurora)."
+        "evidence": "Charges is joined by a short line to Ledger (MySQL) and Order service to Order store (Aurora), each store directly beneath its service in the same lane."
       },
       "microservices-map-call-kinds": {
         "answer": "yes",
-        "evidence": "The grey bracket line labelled 'Calls /charges HTTPS' is a request, while thick blue arrows labelled Publishes and Delivers PaymentMade over Kafka are events."
+        "evidence": "Thick blue arrows labelled Publishes/Delivers PaymentMade over Kafka read as events, while the thin grey arrow looping over the top is labelled 'Calls /charges HTTPS' as a request."
       },
       "microservices-map-contracts": {
         "answer": "yes",
-        "evidence": "Edges name the contract: 'Calls /charges', 'Publishes PaymentMade' and 'Delivers PaymentMade'."
+        "evidence": "The event contract PaymentMade is named on both Kafka legs and the API operation /charges is named on the Order service to Charges call."
       },
       "microservices-map-cross-domain-handoff": {
         "answer": "yes",
-        "evidence": "Event bus sits between the lanes; blue arrows run Charges to Event bus and Event bus to Order service, crossing Payments into Ordering."
+        "evidence": "The Event bus (Kafka) sits between the lanes and carries PaymentMade from Charges in Payments to Order service in Ordering."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each edge label sits at its arrow, e.g. 'Publishes PaymentMade Kafka' on the Charges to Event bus arrow; lane tags name Payments and Ordering."
+        "evidence": "Each label sits on its own arrow, such as 'Delivers PaymentMade Kafka' above the bus-to-Order-service arrow, and node names sit under their icons."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title says 'through the bus' and the box is named Event bus; event name PaymentMade is used identically in both Publishes and Delivers labels."
+        "evidence": "The title's 'bus' and 'payments' match the 'Event bus' node and 'Carries payment events' text, and PaymentMade is spelled identically on both legs."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bar chart: the slide has two domain lanes with service blocks and arrows."
+        "evidence": "No horizontal bars: this is a two-lane service map with icons and arrows, not a bar chart."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only technology names Kafka, HTTPS, MySQL, Aurora and Go appear; other labels are plain words like Charges and Ledger."
+        "evidence": "Only product names like Kafka, MySQL, Aurora, Java and Go and the protocol HTTPS appear; no invented short forms."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy names and mid-grey technology captions on white or pale grey lanes; blue edge labels on white are strong."
+        "evidence": "Dark labels sit on white or light grey lanes, the blue event labels are legible on white, and grey team names are readable on grey."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold near-black title 'Basketful: Orders hear of payments only through the bus' on white."
+        "evidence": "The bold dark navy title 'Basketful: Orders hear of payments only through the bus' is on white."
       }
     }
   },
@@ -323,6 +323,66 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "Bold dark navy title 'Basketful: Orders hear of payments only through the bus' on a white background is high contrast."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:f3485704ce73ac46e35b55191e649d25483b6881fe4536276a50c95e2d1c8c8c",
+      "checklist": "sha256:a82159802d886afe4d2ccaf215af568b09364858929c03c02e56dbe0c3e84170",
+      "images": {
+        "house": "sha256:20a2f3a9b960c50a454316b588ed66fdde075d9af942b1944138fa6dd4d3f9c2"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "microservices-map-domains": {
+            "answer": "yes",
+            "evidence": "Two grey lanes tagged 'Payments' (Charges, Ledger) and 'Ordering' (Order service, Order store) are business domains."
+          },
+          "microservices-map-teams": {
+            "answer": "yes",
+            "evidence": "Payments lane ends with 'Money team' and Ordering lane with 'Checkout team'; ownership is uniform inside each lane."
+          },
+          "microservices-map-service-stores": {
+            "answer": "yes",
+            "evidence": "Charges is paired under a short vertical line with Ledger (Holds charges, MySQL); Order service with Order store (Holds orders, Aurora)."
+          },
+          "microservices-map-call-kinds": {
+            "answer": "yes",
+            "evidence": "The grey bracket line labelled 'Calls /charges HTTPS' is a request, while thick blue arrows labelled Publishes and Delivers PaymentMade over Kafka are events."
+          },
+          "microservices-map-contracts": {
+            "answer": "yes",
+            "evidence": "Edges name the contract: 'Calls /charges', 'Publishes PaymentMade' and 'Delivers PaymentMade'."
+          },
+          "microservices-map-cross-domain-handoff": {
+            "answer": "yes",
+            "evidence": "Event bus sits between the lanes; blue arrows run Charges to Event bus and Event bus to Order service, crossing Payments into Ordering."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each edge label sits at its arrow, e.g. 'Publishes PaymentMade Kafka' on the Charges to Event bus arrow; lane tags name Payments and Ordering."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title says 'through the bus' and the box is named Event bus; event name PaymentMade is used identically in both Publishes and Delivers labels."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bar chart: the slide has two domain lanes with service blocks and arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only technology names Kafka, HTTPS, MySQL, Aurora and Go appear; other labels are plain words like Charges and Ledger."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy names and mid-grey technology captions on white or pale grey lanes; blue edge labels on white are strong."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black title 'Basketful: Orders hear of payments only through the bus' on white."
           }
         }
       }

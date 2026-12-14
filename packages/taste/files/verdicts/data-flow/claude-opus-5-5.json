@@ -1,68 +1,68 @@
 {
   "block": "data-flow",
-  "definition": "sha256:307c5d63a2e172e9685653c1212a587b218dd484d9dfa2cdb1da013eb9858bf7",
+  "definition": "sha256:df65bf31e01955a7b7feb84e61d6ea5fb284d7837f2c59aa07e648c7ae048795",
   "checklist": "sha256:e5791d83b2c052f5160f151af2ec5f06ed76c129e4ae4f05441e7bec6b6be88a",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "images": {
-    "house": "sha256:01c40c27a6b3547c7d0f322b08e4f8123589b60679086a85435a731832e45d2e"
+    "house": "sha256:78205b4cada59680e56a01bea82b5d048186c40d46727d58fad6ba31153b180b"
   },
   "answers": {
     "house": {
       "data-flow-roles": {
         "answer": "yes",
-        "evidence": "Customer and Warehouse are rectangles, processes 1, 2, 2.1 and 2.2 are numbered circles, and Stock ledger sits between two parallel horizontal lines."
+        "evidence": "Customer and Warehouse are rectangles, processes 1, 2, 2.1 and 2.2 are circles, and Stock ledger is drawn between two parallel horizontal lines."
       },
       "data-flow-dialect": {
         "answer": "yes",
-        "evidence": "Both the Level 1 and Process 2 panels use the same Yourdon set: circles with number-over-name for processes and the same thin grey arrows."
+        "evidence": "Both the Level 1 panel and the Process 2 panel draw processes as numbered circles with the same thin outline and labelled arrows; the store uses Yourdon parallel lines."
       },
       "data-flow-payloads": {
         "answer": "yes",
-        "evidence": "Flows are nouns (Order form, Line items, Held units, Stock hold, Pick list), and processes are verbs on them (Take order, Hold units, List picks)."
+        "evidence": "Flows name payloads (Order form, Line items, Held units, Stock hold, Pick list) and processes are verb phrases: Take order, Hold units, List picks."
       },
       "data-flow-external": {
         "answer": "yes",
-        "evidence": "Customer only sends 'Order form' to process 1 and Warehouse only receives 'Pick list' from process 2; both are plain unlabelled-interior boxes."
+        "evidence": "Customer and Warehouse are plain boxes with no internals, connected only by the Order form arrow in and the Pick list arrow out."
       },
       "data-flow-numbers": {
         "answer": "yes",
-        "evidence": "The right panel is tagged 'Process 2  Fulfil, expanded', and its bubbles are numbered 2.1 and 2.2."
+        "evidence": "The expanded panel is titled 'Process 2 Fulfil, expanded' and its bubbles are numbered 2.1 and 2.2."
       },
       "data-flow-balance": {
         "answer": "yes",
-        "evidence": "Parent process 2 takes in 'Line items' and emits blue 'Pick list'; the child panel's open-ended arrows are 'Line items' into 2.1 and blue 'Pick list' out of 2.2."
+        "evidence": "Parent process 2 receives Line items and emits Pick list; the child panel has a dangling Line items arrow in and a blue Pick list arrow out."
       },
       "data-flow-level": {
         "answer": "yes",
-        "evidence": "Level 1 shows only processes 1 and 2; the subprocesses 2.1/2.2 and the Stock ledger store appear only inside the Process 2 panel."
+        "evidence": "The Level 1 panel shows only processes 1 and 2; Hold units, List picks and the Stock ledger store appear only inside the Process 2 panel."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Flow labels sit beside their arrows (e.g. 'Stock hold' next to the down arrow into Stock ledger) and process names sit inside their circles."
+        "evidence": "Each flow label sits beside one arrow (e.g. 'Stock hold' next to the down arrow into Stock ledger) and process names are inside their circles."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Pick list' and 'Line items' are spelled the same in both panels and match the title's 'produce pick lists'; the title's 'hold stock' matches 'Hold units'/'Stock hold'."
+        "evidence": "The title's 'pick lists' matches the 'Pick list' flow labels in both panels, and 'hold stock' echoes 'Hold units' and 'Stock hold'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: two DFD panels with circles, rectangles and a two-line store."
+        "evidence": "No horizontal bars: two grey panels contain circles, boxes and a store joined by arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations appear; all labels are full words such as 'Fulfil, expanded' and 'List picks'."
+        "evidence": "No abbreviations at all; every label is full words such as 'Line items', 'Held units', 'Stock ledger'."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Labels are black or near-black on the light grey panels, and the blue 'Pick list' labels are a strong saturated blue."
+        "evidence": "Labels are near-black or saturated blue on a very light grey panel fill; the grey 'Level 1' and 'Fulfil, expanded' captions are mid grey but still readable on that fill."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "'Orders hold stock and produce pick lists' is bold dark text on white."
+        "evidence": "Title 'Orders hold stock and produce pick lists' is bold near-black on white."
       }
     }
   },
@@ -199,6 +199,70 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "Bold black title 'Orders reserve stock and produce pick lists' on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:307c5d63a2e172e9685653c1212a587b218dd484d9dfa2cdb1da013eb9858bf7",
+      "checklist": "sha256:e5791d83b2c052f5160f151af2ec5f06ed76c129e4ae4f05441e7bec6b6be88a",
+      "images": {
+        "house": "sha256:01c40c27a6b3547c7d0f322b08e4f8123589b60679086a85435a731832e45d2e"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "data-flow-roles": {
+            "answer": "yes",
+            "evidence": "Customer and Warehouse are rectangles, processes 1, 2, 2.1 and 2.2 are numbered circles, and Stock ledger sits between two parallel horizontal lines."
+          },
+          "data-flow-dialect": {
+            "answer": "yes",
+            "evidence": "Both the Level 1 and Process 2 panels use the same Yourdon set: circles with number-over-name for processes and the same thin grey arrows."
+          },
+          "data-flow-payloads": {
+            "answer": "yes",
+            "evidence": "Flows are nouns (Order form, Line items, Held units, Stock hold, Pick list), and processes are verbs on them (Take order, Hold units, List picks)."
+          },
+          "data-flow-external": {
+            "answer": "yes",
+            "evidence": "Customer only sends 'Order form' to process 1 and Warehouse only receives 'Pick list' from process 2; both are plain unlabelled-interior boxes."
+          },
+          "data-flow-numbers": {
+            "answer": "yes",
+            "evidence": "The right panel is tagged 'Process 2  Fulfil, expanded', and its bubbles are numbered 2.1 and 2.2."
+          },
+          "data-flow-balance": {
+            "answer": "yes",
+            "evidence": "Parent process 2 takes in 'Line items' and emits blue 'Pick list'; the child panel's open-ended arrows are 'Line items' into 2.1 and blue 'Pick list' out of 2.2."
+          },
+          "data-flow-level": {
+            "answer": "yes",
+            "evidence": "Level 1 shows only processes 1 and 2; the subprocesses 2.1/2.2 and the Stock ledger store appear only inside the Process 2 panel."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Flow labels sit beside their arrows (e.g. 'Stock hold' next to the down arrow into Stock ledger) and process names sit inside their circles."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Pick list' and 'Line items' are spelled the same in both panels and match the title's 'produce pick lists'; the title's 'hold stock' matches 'Hold units'/'Stock hold'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: two DFD panels with circles, rectangles and a two-line store."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations appear; all labels are full words such as 'Fulfil, expanded' and 'List picks'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Labels are black or near-black on the light grey panels, and the blue 'Pick list' labels are a strong saturated blue."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "'Orders hold stock and produce pick lists' is bold dark text on white."
           }
         }
       }

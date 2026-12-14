@@ -2,6 +2,7 @@ import { channels, contrastRatio, numberVariable, textFromMarkdown, type Theme, 
 import type { Child, LayoutFrame, TemplateNode } from "../tree/index.js"
 import {
   asPart,
+  counts,
   fixedFacts,
   keepNumberUnits,
   layerMade,
@@ -21,6 +22,20 @@ export type Part = {
   readonly tier: "simple" | "compound"
   readonly holds?: true
   readonly build: (props: unknown, kit: Kit, content?: readonly Child[], owner?: string) => TemplateNode
+}
+
+const { measuredTexts } = counts({ measuredTexts: 20000 })
+const measured = new WeakMap<Theme, Map<string, ReturnType<typeof labelMeasure>>>()
+
+function measuredLabel(theme: Theme, key: string, measure: () => ReturnType<typeof labelMeasure>) {
+  const known = measured.get(theme) ?? new Map<string, ReturnType<typeof labelMeasure>>()
+  measured.set(theme, known)
+  const seen = known.get(key)
+  if (seen !== undefined) return seen
+  if (known.size >= measuredTexts) known.clear()
+  const size = measure()
+  known.set(key, size)
+  return size
 }
 
 const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
@@ -74,18 +89,20 @@ export function partKits({
       },
       labelSize: (text, style = "caption", width, size) => {
         spendBuild((text.length + fixedFacts.measureCallChars) * fixedFacts.measureCharSteps)
-        const parsed = textFromMarkdown(text, style)
-        const sized =
-          size === undefined
-            ? parsed
-            : {
-                ...parsed,
-                spans: (parsed.spans.length === 0 ? [{ end: parsed.chars.length }] : parsed.spans).map((span) => ({
-                  ...span,
-                  size,
-                })),
-              }
-        return labelMeasure(sized, theme, width ?? null)
+        return measuredLabel(theme, `${style}\u0000${String(width)}\u0000${String(size)}\u0000${text}`, () => {
+          const parsed = textFromMarkdown(text, style)
+          const sized =
+            size === undefined
+              ? parsed
+              : {
+                  ...parsed,
+                  spans: (parsed.spans.length === 0 ? [{ end: parsed.chars.length }] : parsed.spans).map((span) => ({
+                    ...span,
+                    size,
+                  })),
+                }
+          return labelMeasure(sized, theme, width ?? null)
+        })
       },
       number: (reference) => numberVariable(variables, reference.slice(1, -1)),
       tight: (reference) => squeeze[reference.slice(1, -1)] ?? numberVariable(variables, reference.slice(1, -1)),

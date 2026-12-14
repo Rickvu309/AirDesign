@@ -1,68 +1,68 @@
 {
   "block": "component-view",
-  "definition": "sha256:aed83d599fd4769d7afac7ecf9263dd11616836d8223900e78ccbb0507735244",
+  "definition": "sha256:be055e0acb17e9186a1342c99911ba36607283a125eb345b85dc702ddae559e9",
   "checklist": "sha256:5297c0319c96739f1ae0d17aed354a33d14d88093732ccb8c0a0a71a982cfa70",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "images": {
-    "house": "sha256:4cb767394c7426b1ced6f42c3c6927300179121c12d09d13935f8b5eb26281c5"
+    "house": "sha256:9cced52bfc4f22fb3c67c7628eb9f814103b95a3e724b8cb2c3fd6b5aae45774"
   },
   "answers": {
     "house": {
       "component-view-one-expanded-container": {
         "answer": "yes",
-        "evidence": "One grey boundary band labelled 'Order service  Spring Boot, Java' encloses four cards: Order intake, Stock check, Price rules and Order store. No other container is opened."
+        "evidence": "Only one grey band, tabbed 'Order service Spring Boot, Java', is expanded and it holds Order intake, Stock check, Price rules and Order store."
       },
       "component-view-component-level": {
         "answer": "yes",
-        "evidence": "Each enclosed card is typed 'Component' with a responsibility (Accepts orders, Checks stock, Prices orders, Saves orders). Each shows a Java logo as its technology, and the boundary names Spring Boot, Java."
+        "evidence": "Each card gives a responsibility ('Accepts orders', 'Checks stock', 'Prices orders', 'Saves orders') and shows a Java logo, with Spring Boot, Java stated in the container tab."
       },
       "component-view-opaque-collaborators": {
         "answer": "yes",
-        "evidence": "Web shop (React icon, 'Container, React') and Order database (Postgres icon, 'Container, Postgres') sit outside the grey boundary as single labelled items with no internals shown."
+        "evidence": "Web shop (Container, React) and Order database (Container, Postgres) sit above the band as single icon cards with no internals."
       },
       "component-view-interfaces": {
         "answer": "yes",
-        "evidence": "Order intake says 'Provides Orders' where the Web shop's HTTPS call arrives. Order store says 'Requires Storage' where its SQL call leaves toward the Order database. Stock check says 'Provides Stock' and Price rules says 'Provides Prices' for the internal method calls."
+        "evidence": "Order intake says 'Provides Orders' where Web shop calls via HTTPS, and Order store says 'Requires Storage' where it saves to Order database over SQL; inner cards also say Provides Stock and Provides Prices."
       },
       "component-view-scope-title": {
         "answer": "yes",
-        "evidence": "The title reads 'Component view: Order service. Every order is checked before it is saved', which names the diagram type and the single container it opens."
+        "evidence": "Title reads 'Component view: Order service.' naming the diagram type and the one opened container."
       },
       "component-view-type-and-role": {
         "answer": "yes",
-        "evidence": "Every element carries a type line and a role line: 'Container, React' (Sells online), 'Container, Postgres' (Holds orders), and 'Component' under Accepts, Checks, Prices and Saves orders. The enclosing boundary has no 'Container' word but is named Order service and matches the title."
+        "evidence": "Cards carry the line 'Component' and a role, while outside items say 'Container, React' and 'Container, Postgres' with roles 'Sells online' and 'Holds orders'."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each element name sits directly beside or under its icon (Web shop, Order intake, Stock check, Price rules, Order store, Order database). Relationship labels such as 'Checks stock / Method call' sit on their arrows."
+        "evidence": "Call labels sit on their arrows, e.g. 'Checks stock Method call' between Order intake and Stock check and 'Saves orders SQL' on the vertical arrow to the database."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title and the boundary footnote 'Accepts, checks, prices and saves orders' use the same plain terms as the card names and verbs: Order intake, Stock check, Price rules, Order store."
+        "evidence": "'Order service', 'Order store' and 'Saves orders' are used identically in the title, card captions and arrow labels."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars with category labels: this is a box-and-arrow component diagram with four cards in a row and two outside elements."
+        "evidence": "No horizontal bars: components are icon cards joined by arrows in one row."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Labels are written out in full words: 'Checks stock', 'Saves orders', 'Method call', 'Provides Orders', 'Requires Storage'. The only short forms are the standard protocol names HTTPS and SQL on the Web shop and database arrows."
+        "evidence": "Only established technology names such as HTTPS, SQL, Spring Boot, Java, React and Postgres appear; no new abbreviation is coined."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Names and roles are near-black on white or light grey. Grey 'Method call' and 'Component' lines are mid-dark grey on light grey and look to be around 5:1 or better. The blue highlighted labels on light grey are dark enough for AA."
+        "evidence": "Dark text and blue labels like 'Prices orders' are on white or a light grey band, and the grey type lines remain readable."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "The header 'Component view: Order service...' states the C4 diagram type (Component view) and the scope (Order service)."
+        "evidence": "'Component view: Order service' names the C4 diagram type and its single container scope."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The title is bold near-black text on a plain white background, which is far above 4.5:1 at large size."
+        "evidence": "Bold near-black title on white; the grey 'Order service' tab text is legible on its pale grey tab."
       }
     }
   },
@@ -447,6 +447,70 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "Bold near-black title text on a plain white background, large and clearly legible."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:aed83d599fd4769d7afac7ecf9263dd11616836d8223900e78ccbb0507735244",
+      "checklist": "sha256:5297c0319c96739f1ae0d17aed354a33d14d88093732ccb8c0a0a71a982cfa70",
+      "images": {
+        "house": "sha256:4cb767394c7426b1ced6f42c3c6927300179121c12d09d13935f8b5eb26281c5"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "component-view-one-expanded-container": {
+            "answer": "yes",
+            "evidence": "One grey boundary band labelled 'Order service  Spring Boot, Java' encloses four cards: Order intake, Stock check, Price rules and Order store. No other container is opened."
+          },
+          "component-view-component-level": {
+            "answer": "yes",
+            "evidence": "Each enclosed card is typed 'Component' with a responsibility (Accepts orders, Checks stock, Prices orders, Saves orders). Each shows a Java logo as its technology, and the boundary names Spring Boot, Java."
+          },
+          "component-view-opaque-collaborators": {
+            "answer": "yes",
+            "evidence": "Web shop (React icon, 'Container, React') and Order database (Postgres icon, 'Container, Postgres') sit outside the grey boundary as single labelled items with no internals shown."
+          },
+          "component-view-interfaces": {
+            "answer": "yes",
+            "evidence": "Order intake says 'Provides Orders' where the Web shop's HTTPS call arrives. Order store says 'Requires Storage' where its SQL call leaves toward the Order database. Stock check says 'Provides Stock' and Price rules says 'Provides Prices' for the internal method calls."
+          },
+          "component-view-scope-title": {
+            "answer": "yes",
+            "evidence": "The title reads 'Component view: Order service. Every order is checked before it is saved', which names the diagram type and the single container it opens."
+          },
+          "component-view-type-and-role": {
+            "answer": "yes",
+            "evidence": "Every element carries a type line and a role line: 'Container, React' (Sells online), 'Container, Postgres' (Holds orders), and 'Component' under Accepts, Checks, Prices and Saves orders. The enclosing boundary has no 'Container' word but is named Order service and matches the title."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each element name sits directly beside or under its icon (Web shop, Order intake, Stock check, Price rules, Order store, Order database). Relationship labels such as 'Checks stock / Method call' sit on their arrows."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title and the boundary footnote 'Accepts, checks, prices and saves orders' use the same plain terms as the card names and verbs: Order intake, Stock check, Price rules, Order store."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels: this is a box-and-arrow component diagram with four cards in a row and two outside elements."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Labels are written out in full words: 'Checks stock', 'Saves orders', 'Method call', 'Provides Orders', 'Requires Storage'. The only short forms are the standard protocol names HTTPS and SQL on the Web shop and database arrows."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Names and roles are near-black on white or light grey. Grey 'Method call' and 'Component' lines are mid-dark grey on light grey and look to be around 5:1 or better. The blue highlighted labels on light grey are dark enough for AA."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The header 'Component view: Order service...' states the C4 diagram type (Component view) and the scope (Order service)."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The title is bold near-black text on a plain white background, which is far above 4.5:1 at large size."
           }
         }
       }

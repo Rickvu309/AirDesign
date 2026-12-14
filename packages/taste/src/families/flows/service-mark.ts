@@ -288,7 +288,15 @@ export function tabbedField(
           radius: "{radius.card}",
           fills: paint,
           ...(typeof written === "object"
-            ? { text: { ...written, spans, padding: { t: 0, r: inset, b: 0, l: inset }, alignV: "center" } }
+            ? {
+                text: {
+                  ...written,
+                  spans,
+                  resize: "fixed",
+                  padding: { t: 0, r: inset, b: 0, l: inset },
+                  alignV: "center",
+                },
+              }
             : {}),
         },
       },

@@ -41,6 +41,7 @@ export type RowsInput = {
   readonly snake?: boolean
   readonly upright?: boolean
   readonly plainTab?: boolean
+  readonly flushTab?: boolean
   readonly roomy?: boolean
   readonly spines?: { readonly top?: string; readonly bottom?: string; readonly middle?: string }
   readonly refuse: (field: string, note: string) => never
@@ -130,6 +131,7 @@ export type Rows = {
   readonly icons: boolean
   readonly spread: number
   readonly rise: number
+  readonly tabBusy: boolean
 }
 
 const spread = counts({ most: 3 })
@@ -163,6 +165,11 @@ const leveled = (kit: Kit, values: Readonly<Record<string, number>>): Kit =>
     number: (reference: `{${string}}`) => values[reference] ?? kit.number(reference),
   })
 
+const outsiders = ({ parts, zones }: RowsInput) =>
+  new Set(
+    parts.filter(({ layer }) => !zones.some(({ name }) => name.trim() === layer.trim())).map(({ name }) => name.trim()),
+  )
+
 function fitted(given: RowsInput, plain: Kit, laying: Laying): Rows {
   const limit = given.fill || 0
   const kit = limit === 0 ? leveled(plain, { "{sizing.rows.level}": 0 }) : plain
@@ -190,7 +197,8 @@ function fitted(given: RowsInput, plain: Kit, laying: Laying): Rows {
     if (
       (failure instanceof NoGutter || (failure instanceof LabelGutter && failure.searched)) &&
       given.above === true &&
-      !given.plainTab
+      !given.plainTab &&
+      [failure.from, failure.to].some((name) => outsiders(given).has(name.trim()))
     )
       return fitted({ ...given, plainTab: true }, plain, laying)
     throw failure
@@ -198,7 +206,16 @@ function fitted(given: RowsInput, plain: Kit, laying: Laying): Rows {
   if (limit > 0 && last.width > limit && kit.number("{sizing.rows.level}") > 0)
     return fitted(given, leveled(plain, { "{sizing.rows.level}": 0 }), laying)
   const tall = input.fillHeight
-  if (tall === undefined || last.height <= tall || last.height > tall * reach.most) return last
+  if (tall === undefined || last.height <= tall) return last
+  const shorter = (laid: Rows) => {
+    if (laid.height <= tall) return laid
+    const bare = leveled(kit, { "{sizing.rows.tile}": 0, "{sizing.rows.level}": 0 })
+    const flat = tiers(input, bare, laying)
+      .map((tier) => attempt(() => filled(input, tier, laying)))
+      .find((each) => each !== undefined && each.width <= limit)
+    return flat !== undefined && flat.height < laid.height ? flat : laid
+  }
+  if (last.height > tall * reach.most) return shorter(last)
   const stackedTile = kit.number("{sizing.rows.stackedTile}")
   const tiles = [kit.number("{sizing.rows.compactTile}"), kit.number("{sizing.rows.smallTile}")].filter(
     (side) => side < stackedTile,
@@ -229,10 +246,10 @@ function fitted(given: RowsInput, plain: Kit, laying: Laying): Rows {
   const quick = tiers(input, smaller[high]!, laying)[settled]
   const glance = quick === undefined ? undefined : attempt(() => filled(input, quick, laying))
   if (glance !== undefined && glance.width <= limit && glance.height > tall)
-    return glance.height < last.height ? glance : last
+    return shorter(glance.height < last.height ? glance : last)
   if (!fits(high)) {
     const least = at(high)
-    return least !== undefined && least.height < last.height ? least : last
+    return shorter(least !== undefined && least.height < last.height ? least : last)
   }
   let low = 0
   while (low < high) {
@@ -256,8 +273,11 @@ function attempt(lay: () => Rows): Rows | undefined {
   }
 }
 
-function filled(input: RowsInput, kit: Kit, laying: Laying): Rows {
-  const natural = laying.once(input, kit)
+function filled(given: RowsInput, kit: Kit, laying: Laying): Rows {
+  const plain = laying.once(given, kit)
+  const flush = plain.tabBusy ? attempt(() => laying.once({ ...given, flushTab: true }, kit)) : undefined
+  const input = flush === undefined ? given : { ...given, flushTab: true }
+  const natural = flush ?? plain
   const { fill, gap } = input
   const over = input.fillHeight !== undefined && input.fillHeight > 0 && natural.height > input.fillHeight
   if (fill !== undefined && natural.width > fill && natural.spread > 0) {
@@ -386,6 +406,7 @@ function cached(): Laying["once"] {
       input.gap,
       input.limits,
       input.plainTab === true,
+      input.flushTab === true,
       kitKeys.map((reference) => kit.number(reference)),
     ])
     const known = seen.get(key)
@@ -405,11 +426,11 @@ function cached(): Laying["once"] {
   }
 }
 
-const measured = new WeakMap<Kit, Map<string, ReturnType<Kit["labelSize"]>>>()
+const measured = new WeakMap<Kit["labelSize"], Map<string, ReturnType<Kit["labelSize"]>>>()
 
 function remembered(kit: Kit): Kit {
-  const known = measured.get(kit) ?? new Map<string, ReturnType<Kit["labelSize"]>>()
-  measured.set(kit, known)
+  const known = measured.get(kit.labelSize) ?? new Map<string, ReturnType<Kit["labelSize"]>>()
+  measured.set(kit.labelSize, known)
   return Object.assign(Object.create(kit) as Kit, {
     labelSize: (text: string, style?: Parameters<Kit["labelSize"]>[1], width?: number) => {
       const key = `${style ?? ""}\u0000${String(width ?? "")}\u0000${text}`

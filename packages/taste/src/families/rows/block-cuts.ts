@@ -220,7 +220,10 @@ export function cutAdvice(raw: unknown, verdict: (props: Raw) => Verdict, crowde
   ]
   const taken: Cut[] = []
   for (const tier of tiers) {
-    for (const cut of tier) if (verdict(cut.apply(through(taken))) !== "invalid") taken.push(cut)
+    for (const cut of tier) {
+      if (verdict(cut.apply(through(taken))) !== "invalid") taken.push(cut)
+      if (fits(through(taken))) break
+    }
     if (fits(through(taken))) break
   }
   if (!fits(through(taken))) return undefined

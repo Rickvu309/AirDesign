@@ -149,48 +149,51 @@ function drawing(input: Input, form: RowsForm, kit: Kit, fill = 0, tall = 0) {
   const ordered = [...order, ...input.elements.filter((part) => !order.includes(part))].map(inLane)
   const { lit, links } = litPath<RowsLink>(input.path, input.links)
   const cut = (_: string, note: string): never => refuse("elements", `${note}. ${split}`)
-  const graph = rowsLayout(
-    {
-      roomy: true,
-      parts: ordered,
-      zones: input.zones.map((zone) => ({
-        name: zone.name.trim(),
-        kind: zone.team.trim(),
-        icon: icons ? (zone.icon ?? "") : "",
-      })),
-      links,
-      lit,
-      fill,
-      fillHeight:
-        tall > 0
-          ? graphRoom(
-              tall - kit.number("{sizing.rows.headRoom}"),
-              `${input.product.trim()}: ${input.finding.trim()}`,
-              protocolKey(input.links),
-              fill,
-              kit,
-            )
-          : undefined,
-      limits: { across: stacked ? 1 : 2, cardWidth: v("card.w") },
-      upright: !stacked,
-      tethers: pairs.map(({ service, store }) => [service.name, store.name] as const),
-      spines,
-      gap: {
-        column: v("storeGap"),
-        between: v("laneGap"),
-        row: Math.max(v("storeGap"), kit.number("{sizing.microservicesMap.rowLeast}")),
-        rowLeast: kit.number("{sizing.microservicesMap.rowLeast}"),
-        people: v("spineGap"),
-        side: v("storeGap"),
-        spine: v("spineGap"),
-        pad: v("pad"),
-        labelRoom: v("labelRoom"),
-        wideLabel: v("wideLabel"),
+  const laid = (upright: boolean) =>
+    rowsLayout(
+      {
+        roomy: true,
+        parts: ordered,
+        zones: input.zones.map((zone) => ({
+          name: zone.name.trim(),
+          kind: zone.team.trim(),
+          icon: icons ? (zone.icon ?? "") : "",
+        })),
+        links,
+        lit,
+        fill,
+        fillHeight:
+          tall > 0
+            ? graphRoom(
+                tall - kit.number("{sizing.rows.headRoom}"),
+                `${input.product.trim()}: ${input.finding.trim()}`,
+                protocolKey(input.links),
+                fill,
+                kit,
+              )
+            : undefined,
+        limits: { across: stacked ? 1 : 2, cardWidth: v("card.w") },
+        upright,
+        tethers: pairs.map(({ service, store }) => [service.name, store.name] as const),
+        spines,
+        gap: {
+          column: v("storeGap"),
+          between: v("laneGap"),
+          row: Math.max(v("storeGap"), kit.number("{sizing.microservicesMap.rowLeast}")),
+          rowLeast: kit.number("{sizing.microservicesMap.rowLeast}"),
+          people: v("spineGap"),
+          side: v("storeGap"),
+          spine: v("spineGap"),
+          pad: v("pad"),
+          labelRoom: v("labelRoom"),
+          wideLabel: v("wideLabel"),
+        },
+        refuse: form === "poster" ? cut : refuse,
       },
-      refuse: form === "poster" ? cut : refuse,
-    },
-    kit,
-  )
+      kit,
+    )
+  const upright = laid(!stacked || fill > 0)
+  const graph = stacked && upright.width > fill ? laid(false) : upright
   const key = protocolKey(input.links)
   const heading = `${input.product.trim()}: ${input.finding.trim()}`
   const width = Math.max(graph.width, kit.number("{sizing.microservicesMap.minimum.w}"))
