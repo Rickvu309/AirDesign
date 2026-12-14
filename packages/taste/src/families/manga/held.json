@@ -383,6 +383,7 @@
       "span": 260,
       "follow": false,
       "clear": ["Shaft"],
+      "hide": ["Stretchers"],
       "raise": [
         [35, 0, 20],
         [85, 0, 0]

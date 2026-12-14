@@ -167,4 +167,38 @@ describe("an open umbrella held in the hand", () => {
         }
       },
     )
+
+  for (const hold of holds)
+    it(
+      `keeps the stretchers off the face at every turn that shows it in ${hold.pose!.name} with the ${Object.keys(hold.holding!).join(" and ")} hand`,
+      { timeout: 30_000 },
+      () => {
+        const stretchers = strokeIndex("umbrella-open", "Stretchers")
+        for (const turn of around.filter((each) => Math.abs(each) <= 90)) {
+          const { pieces, marks } = figureOf(spec({ ...hold, view: at(turn) }))
+          const [hx, hy] = marks.face!
+          const face: readonly Flat[] = [
+            [hx - 0.4, hy - 0.5],
+            [hx + 0.4, hy - 0.5],
+            [hx + 0.4, hy + 0.55],
+            [hx - 0.4, hy + 0.55],
+          ]
+          const [umbrella] = heldPieces(pieces, "Umbrella open")
+          const ribs = umbrella!.strokes.filter(({ d }) => d === umbrella!.strokes[stretchers]?.d)
+          const spokes = ribs.flatMap(({ d }) =>
+            d
+              .split("M")
+              .filter(Boolean)
+              .map((one) => pointsOf("M" + one)),
+          )
+          for (const spoke of spokes)
+            expect(
+              edgesOf(spoke)
+                .slice(0, -1)
+                .flatMap((edge) => meetings([...edge], face)).length + spoke.filter((p) => inside(p, face)).length,
+              `turn ${String(turn)}`,
+            ).toBe(0)
+        }
+      },
+    )
 })
