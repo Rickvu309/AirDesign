@@ -26,7 +26,7 @@ import { checkPath } from "./zone-path.js"
 import { type Channel, connect, linkRoom, zoneArrows, type ZoneLink } from "./zone-links.js"
 import { checkLinks } from "./zone-check-links.js"
 import { routeIn } from "./zone-route.js"
-import { inLines, stepLines, type WalkStep, walkMarks } from "./zone-walk.js"
+import { stepLines, unsaid, walkLinks, type WalkStep, walkMarks } from "./zone-walk.js"
 export type { WalkStep } from "./zone-walk.js"
 export { checkLinks } from "./zone-check-links.js"
 
@@ -219,10 +219,7 @@ export function zoneLayout(
 ): { readonly child: LayoutFrame; readonly lanes: ReadonlyMap<string, readonly Channel[]> } {
   const fields = fieldsGiven && form === "slide" && kit.number("{sizing.zoneService.fields}") > 0
   const walkRoom = fields && steps.length > 0 ? kit.number("{space.300}") : 0
-  const walk = steps.map((step) => ({ ...step, action: inLines(step.action, kit.number(stepLines)) }))
-  const said = (link: ZoneLink) =>
-    walk.filter(({ from, to }) => from === link.from.trim() && to === link.to.trim()).map(({ action }) => action)
-  const links = linksGiven.map((link) => (said(link).length === 0 ? link : { ...link, says: said(link).join("\n") }))
+  const { walk, links } = walkLinks(linksGiven, steps, kit.number(stepLines))
   const layers = layersOf(parts, limits, refuse)
   const crowded = layers.some((layer) => parts.filter((part) => part.layer.trim() === layer).length > 1)
   const rowed = fields && (crowded || tile === "row") && kit.number("{sizing.zoneService.stack}") === 0
@@ -479,15 +476,7 @@ export function zoneLayout(
   const lightUp = (drawn: readonly Child[]) =>
     tiled || anatomy ? litLines(drawn, { links, path: emphasisePath ? path : [], hops, offline, keyFor }) : drawn
   const walked = walkMarks(walk, laid.legs, cardTop, keyFor, kit)
-  const lines = lightUp(dashedLines(laid.lines, dashes)).map((line) =>
-    walked.links.has(line.name) && line.type === "shape" && "props" in line && line.props !== undefined
-      ? drawBlock({
-          type: line.type,
-          name: line.name,
-          props: Object.fromEntries(Object.entries(line.props).filter(([key]) => key !== "text")),
-        } as TemplateNode)
-      : line,
-  )
+  const lines = unsaid(lightUp(dashedLines(laid.lines, dashes)), walked.links)
   const held =
     fields && stacks !== undefined
       ? (band: string, field: { readonly x: number; readonly y: number }) => {

@@ -1,4 +1,5 @@
-import type { Child } from "../../tree/index.js"
+import { type Child, drawBlock, type TemplateNode } from "../../tree/index.js"
+import type { ZoneLink } from "./zone-links.js"
 import type { Kit } from "../../parts/index.js"
 import { stepOnLine } from "../labels/index.js"
 
@@ -21,7 +22,7 @@ type KeyFor = (name: string) => string
 
 export const stepLines = "{sizing.zoneService.stepLines}"
 
-export function inLines(words: string, most: number): string {
+function inLines(words: string, most: number): string {
   const each = words.trim().split(/\s+/u)
   if (most < 2 || each.length < 2) return words.trim()
   const half = words.trim().length / 2
@@ -66,3 +67,22 @@ export function walkMarks(
   })
   return { links, marks }
 }
+
+export function walkLinks(given: readonly ZoneLink[], steps: readonly WalkStep[], lines: number) {
+  const walk = steps.map((step) => ({ ...step, action: inLines(step.action, lines) }))
+  const said = (link: ZoneLink) =>
+    walk.filter(({ from, to }) => from === link.from.trim() && to === link.to.trim()).map(({ action }) => action)
+  const links = given.map((link) => (said(link).length === 0 ? link : { ...link, says: said(link).join("\n") }))
+  return { walk, links }
+}
+
+export const unsaid = (lines: readonly Child[], names: ReadonlySet<string>): readonly Child[] =>
+  lines.map((line) =>
+    names.has(line.name) && line.type === "shape" && "props" in line && line.props !== undefined
+      ? drawBlock({
+          type: line.type,
+          name: line.name,
+          props: Object.fromEntries(Object.entries(line.props).filter(([key]) => key !== "text")),
+        } as TemplateNode)
+      : line,
+  )
