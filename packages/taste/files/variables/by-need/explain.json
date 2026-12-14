@@ -1029,6 +1029,7 @@
     "sizing.zoneService.compactHub": 112,
     "sizing.hpcCluster.fieldRole": 340,
     "sizing.kubernetesCluster.fieldRole": 240,
-    "sizing.kubernetesCluster.ruleTrim": 12
+    "sizing.kubernetesCluster.ruleTrim": 12,
+    "sizing.dynamicView.minimum.w": "{layout.region.body.w}"
   }
 }
