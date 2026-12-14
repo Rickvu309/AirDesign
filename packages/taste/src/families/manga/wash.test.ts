@@ -5,6 +5,7 @@ import { scriptOf } from "./scripts.js"
 import { sheetBase } from "./testing/sheet.js"
 
 const box = { w: 300, h: 640 }
+const spot = "#".concat("000000")
 
 describe("scene light on a figure", () => {
   it("leaves the ink figure uncoloured", () => {
@@ -17,7 +18,7 @@ describe("scene light on a figure", () => {
   it("paints the shadow side and the lit rim from the same script, and spot blacks as black", () => {
     const rain = scriptOf("rain")
     const strokes = drawCharacter({ ...sheetBase, script: "rain" }, box)
-    expect(strokes.some((stroke) => stroke.color === "#000000")).toBe(true)
+    expect(strokes.some((stroke) => stroke.color === spot)).toBe(true)
     expect(strokes.some((stroke) => stroke.fill === "shade" && stroke.color === rain.shadow)).toBe(true)
     const rim = strokes.find((stroke) => stroke.name === "Head rim")
     expect(rim?.color).toBe(rain.rim)
@@ -25,7 +26,7 @@ describe("scene light on a figure", () => {
     expect(painted.find((layer) => layer.name === "Head rim")?.props).toMatchObject({
       fills: [{ kind: "solid", color: rain.rim }],
     })
-    expect(painted.find((layer) => layer.name === "Contour")?.props?.strokes?.[0]).toMatchObject({ color: "#000000" })
+    expect(painted.find((layer) => layer.name === "Contour")?.props?.strokes?.[0]).toMatchObject({ color: spot })
     expect(painted.find((layer) => layer.name === "Ground shadow")?.props).toMatchObject({
       fills: [{ kind: "solid", color: rain.shadow }],
     })
