@@ -1,6 +1,6 @@
 {
   "block": "service-mesh",
-  "definition": "sha256:a1787c090e24f866afd3ab9bdf5ce649d52f70ead5a8383287fb1e27aaf66331",
+  "definition": "sha256:fd4ed708fcea86b144617abe5a7ed676af4e01339ba931f1a367769b997da223",
   "checklist": "sha256:311788b02f14e1316656763607f51c22eaacd63f5995f8235398a13c56e3edca",
   "judge": {
     "vendor": "anthropic",
@@ -8,53 +8,53 @@
   },
   "date": "2026-12-14",
   "images": {
-    "house": "sha256:b02d44ea580db6787c9a8d57806e77975122976130bfb32a365c5eb977723cd1"
+    "house": "sha256:e1dcdd1f0c94fe6ea0eb30998c0c763ba7240517f41343ef1c422e624ba33198"
   },
   "answers": {
     "house": {
       "service-mesh-sidecar-pair": {
         "answer": "yes",
-        "evidence": "The Checkout pod pairs Checkout service (Go) with Checkout sidecar (Envoy); the Payments pod pairs Payments service (Java) with Payments sidecar."
+        "evidence": "The Checkout pod pairs Checkout service (Go) with Checkout sidecar (Envoy), and the Payments pod pairs Payments service (Java) with Payments sidecar (Envoy)."
       },
       "service-mesh-proxy-to-proxy": {
         "answer": "yes",
-        "evidence": "A blue 'localhost' arrow joins Checkout service to its sidecar, the vertical 'mTLS' arrow joins the two sidecars, and a blue 'localhost' arrow joins Payments sidecar to Payments service."
+        "evidence": "The blue call runs Checkout service to Checkout sidecar ('localhost'), down from Checkout sidecar to Payments sidecar ('mTLS'), then left to Payments service ('localhost'), with each localhost hop inside its own pod band."
       },
       "service-mesh-policy-path": {
         "answer": "yes",
-        "evidence": "Thin grey elbow lines labelled 'xDS' run from Istiod Controller to each sidecar, separate from the thick blue localhost/mTLS traffic route."
+        "evidence": "Thin grey elbow lines labelled 'xDS' run from Istiod (Controller) to each sidecar, clearly separate from the heavy blue localhost/mTLS traffic route."
       },
       "service-mesh-mtls-on-hop": {
         "answer": "yes",
-        "evidence": "The blue 'mTLS' label sits on the vertical arrow from Checkout sidecar down to Payments sidecar, the only proxy-to-proxy hop."
+        "evidence": "The 'mTLS' label sits on the vertical blue arrow between Checkout sidecar and Payments sidecar, not on the localhost hops."
       },
       "service-mesh-key": {
         "answer": "yes",
-        "evidence": "Pod tabs and the in-line words 'localhost', 'mTLS' and 'xDS' explain each line, and the blue call path joins the dark Go, Envoy and Java tiles, while the Istiod tile is outlined."
+        "evidence": "Every line is labelled in place (localhost, mTLS, xDS), the heavy blue route links the four navy tiles at its stops, the pod bands have tabs, and no legend is added."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each tile's name sits beside its icon, 'Checkout pod' and 'Payments pod' tabs top their panels, and 'mTLS' sits beside its own arrow."
+        "evidence": "Each name sits right of its own icon (Checkout service, Checkout sidecar, Payments service, Payments sidecar, Istiod), and the pod tabs sit on their bands."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title's 'sidecar proxies' matches the 'Sidecar proxies' column head and the 'Checkout sidecar'/'Payments sidecar' tiles; 'Checkout' and 'Payments' recur in the service names."
+        "evidence": "The title says 'two sidecar proxies', the column heading is 'Sidecar proxies' and the tiles read 'Checkout sidecar' and 'Payments sidecar', so the same terms are used throughout."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: two pod panels of workload and sidecar tiles plus an Istiod controller."
+        "evidence": "No horizontal bars; the exhibit is two pod bands with workload and sidecar tiles plus an Istiod tile on the right."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The subtitle expands both short forms: 'Mutual Transport Layer Security (mTLS)' and 'xDS (discovery service)'."
+        "evidence": "The subtitle expands both short forms used on lines and tiles: 'Mutual Transport Layer Security (mTLS)' and 'xDS (discovery service)'."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The grey 'Envoy'/'Go' captions measure 5.6:1 on the pod grey, the 'xDS' labels 6.2:1 on white, and the blue 'mTLS' about 5.7:1."
+        "evidence": "Tile names are dark navy on the light grey pod bands, and the blue localhost/mTLS labels and grey xDS labels sit on white or light grey and read clearly."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The navy title and subtitle measure about 17:1 on white; the Workloads, Sidecar proxies and Control plane heads measure 6.2:1."
+        "evidence": "The headline 'Checkout reaches Payments only through the two sidecar proxies' and the subtitle are dark navy on white."
       }
     }
   },
@@ -583,6 +583,62 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "The title 'Checkout reaches Payments only through the two sidecar proxies' is bold navy on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:a1787c090e24f866afd3ab9bdf5ce649d52f70ead5a8383287fb1e27aaf66331",
+      "checklist": "sha256:311788b02f14e1316656763607f51c22eaacd63f5995f8235398a13c56e3edca",
+      "images": {
+        "house": "sha256:b02d44ea580db6787c9a8d57806e77975122976130bfb32a365c5eb977723cd1"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "service-mesh-sidecar-pair": {
+            "answer": "yes",
+            "evidence": "The Checkout pod pairs Checkout service (Go) with Checkout sidecar (Envoy); the Payments pod pairs Payments service (Java) with Payments sidecar."
+          },
+          "service-mesh-proxy-to-proxy": {
+            "answer": "yes",
+            "evidence": "A blue 'localhost' arrow joins Checkout service to its sidecar, the vertical 'mTLS' arrow joins the two sidecars, and a blue 'localhost' arrow joins Payments sidecar to Payments service."
+          },
+          "service-mesh-policy-path": {
+            "answer": "yes",
+            "evidence": "Thin grey elbow lines labelled 'xDS' run from Istiod Controller to each sidecar, separate from the thick blue localhost/mTLS traffic route."
+          },
+          "service-mesh-mtls-on-hop": {
+            "answer": "yes",
+            "evidence": "The blue 'mTLS' label sits on the vertical arrow from Checkout sidecar down to Payments sidecar, the only proxy-to-proxy hop."
+          },
+          "service-mesh-key": {
+            "answer": "yes",
+            "evidence": "Pod tabs and the in-line words 'localhost', 'mTLS' and 'xDS' explain each line, and the blue call path joins the dark Go, Envoy and Java tiles, while the Istiod tile is outlined."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each tile's name sits beside its icon, 'Checkout pod' and 'Payments pod' tabs top their panels, and 'mTLS' sits beside its own arrow."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's 'sidecar proxies' matches the 'Sidecar proxies' column head and the 'Checkout sidecar'/'Payments sidecar' tiles; 'Checkout' and 'Payments' recur in the service names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: two pod panels of workload and sidecar tiles plus an Istiod controller."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The subtitle expands both short forms: 'Mutual Transport Layer Security (mTLS)' and 'xDS (discovery service)'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The grey 'Envoy'/'Go' captions measure 5.6:1 on the pod grey, the 'xDS' labels 6.2:1 on white, and the blue 'mTLS' about 5.7:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The navy title and subtitle measure about 17:1 on white; the Workloads, Sidecar proxies and Control plane heads measure 6.2:1."
           }
         }
       }

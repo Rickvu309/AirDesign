@@ -58,7 +58,7 @@
       "at": "2026-12-14"
     },
     "editorial.research.wide": {
-      "data": "sha256:b4c0a6aee8a23ee66c8c06299561dcdd6e3eec8d581a5e104d5d6f323ae568fa",
+      "data": "sha256:3dd5552434d773e430f9f17d9d162eb05295f0a311a27caf1febad944ab6de37",
       "by": "no judge",
       "at": "2026-12-14"
     },
@@ -68,7 +68,7 @@
       "at": "2026-12-14"
     },
     "editorial.wide": {
-      "data": "sha256:666d2113461daae0158cf3a0620de6e0de4f5c4546de10f3825cef455eca2aa2",
+      "data": "sha256:a15b8f8969d8190df0d7a7970c40c4ab83162a66ba3e0e9cab6b97fd9ae5ac3d",
       "by": "no judge",
       "at": "2026-12-14"
     },
@@ -83,32 +83,32 @@
       "at": "2026-12-14"
     },
     "midnight.briefing.standard": {
-      "data": "sha256:15a15d3dad8d4f37a8aa57d03cb3d06633782cad2ee3d283a9c405dec9076367",
+      "data": "sha256:9306a5245b61a51e083152f6f0f32f590b1ef944c862531809bc848487c92fb2",
       "by": "no judge",
       "at": "2026-12-14"
     },
     "midnight.briefing.wide": {
-      "data": "sha256:04642bef19da994dce1fa48d2cf62e0aa69335ee95627d740cf4e7a374fe77ee",
+      "data": "sha256:63c0d1257119f931af875697f00d2d64bd870444c436478ec07c2424efc6f05f",
       "by": "no judge",
       "at": "2026-12-14"
     },
     "midnight.growth.standard": {
-      "data": "sha256:588661a815800098d8214a48c586e6d5e3a50131bad808724305525984885dd5",
+      "data": "sha256:05c97523ce989e013fe7c7e177a4e80e71fadf9e187d9ac21fb36a14fcc9f75f",
       "by": "no judge",
       "at": "2026-12-14"
     },
     "midnight.growth.wide": {
-      "data": "sha256:60eb9d54ec76f7a88e06f8d64207ab77a82b815db2718e92c4dfc0d92e1492e1",
+      "data": "sha256:d0819c2f5980632f90a1cecb241a3f4900f7c87f7815fc1b837d209f8fef98e1",
       "by": "no judge",
       "at": "2026-12-14"
     },
     "midnight.standard": {
-      "data": "sha256:ebb9f1057f30b38adef139faadcc9b5305923eeb56793563c764a155cef40627",
+      "data": "sha256:12baa1b1bb2627793d9575065d1a65fa9e565396bf7479842b04de062719e9d6",
       "by": "no judge",
       "at": "2026-12-14"
     },
     "midnight.wide": {
-      "data": "sha256:766d17a57dde0db114f307b33f54958d96a76ead9cec6bedec80f6c4e61b6261",
+      "data": "sha256:f7eee3e11bb2f1bc8ff896e1eba37625c39ff1f4845b124c7e7e13a3ae69af53",
       "by": "no judge",
       "at": "2026-12-14"
     },

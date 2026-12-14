@@ -8,7 +8,7 @@
       "at": "2026-12-14"
     },
     "clinical.contrast.wide": {
-      "data": "sha256:8ba0daa8fb2445c26a0d127a4350c3ee46bd82dd8fe19af1f9a700e95b1800cc",
+      "data": "sha256:f2e9dac3790cf5cd0e59390d811e366f60337e82c66bf1011f8aba5c450e1106",
       "by": "no judge",
       "at": "2026-12-14"
     },
@@ -18,7 +18,7 @@
       "at": "2026-12-14"
     },
     "clinical.dense.wide": {
-      "data": "sha256:437067da0f4e0a93af0848997096dde5d71a113035d4154683bfc371b0f7bc56",
+      "data": "sha256:acfe817480d8d47af82d22a7eb3fe96a5be5bcf73c925d262e5c8fe26bb50b9c",
       "by": "no judge",
       "at": "2026-12-14"
     },
@@ -28,7 +28,7 @@
       "at": "2026-12-14"
     },
     "clinical.wide": {
-      "data": "sha256:7d76d4535358a72556df190a22fae90d7aa521a4dd1193ad28d7b35f0ce7cc07",
+      "data": "sha256:b0e9c5f5ecad0a6b3c4e915fb2a7b2696378787f50f63f1f4d4007aa875f6df8",
       "by": "no judge",
       "at": "2026-12-14"
     },
@@ -38,7 +38,7 @@
       "at": "2026-12-14"
     },
     "consulting.dense.wide": {
-      "data": "sha256:f1efce3f6ac3b6baa67bf69b92e285f896eb917a7f381dca437d2fcbf68087ed",
+      "data": "sha256:c3ea4e51dd3fce8a350a2147ea307ac79fb6a287cd0c9184fac6e638669d468a",
       "by": "no judge",
       "at": "2026-12-14"
     },
@@ -48,7 +48,7 @@
       "at": "2026-12-14"
     },
     "consulting.wide": {
-      "data": "sha256:51e67d579e1db9002c4c0d5bc49f9d632b85b3d04db62ae06a146161d492984b",
+      "data": "sha256:122a3d8d7771a05b51bd76d24ad3e60fb542e781c510cb00a63376f41feb5462",
       "by": "no judge",
       "at": "2026-12-14"
     },
@@ -58,7 +58,7 @@
       "at": "2026-12-14"
     },
     "editorial.research.wide": {
-      "data": "sha256:a4e7468774e475da4ce1e19782e52a02e9c0c999760d5420edbe142e993c4f3e",
+      "data": "sha256:c41fed998d8fdec8e4d411d1fd8672cb8c37875d63bc84fa56a624f702574a5e",
       "by": "no judge",
       "at": "2026-12-14"
     },
@@ -68,7 +68,7 @@
       "at": "2026-12-14"
     },
     "editorial.wide": {
-      "data": "sha256:4a7d36f8e5a950a88713886a26983fcf7e641c8637ba0058afa4997efa787dc8",
+      "data": "sha256:d60ee89f5600ed0564da1a3eeefac0c1cbe194d0e00d06a1fc22714bf4e683d5",
       "by": "no judge",
       "at": "2026-12-14"
     },
@@ -78,7 +78,7 @@
       "at": "2026-12-14"
     },
     "house.wide": {
-      "data": "sha256:37797d9457b3287ffb29c39b66dfc3294a869640042c45d974582b5628f8ee3a",
+      "data": "sha256:ad121356e46b25659dab2a89430f4a14b430de8aae5714ae3221f2cb7b85128d",
       "by": "no judge",
       "at": "2026-12-14"
     },
@@ -118,7 +118,7 @@
       "at": "2026-12-14"
     },
     "neutral.calm.wide": {
-      "data": "sha256:c3f4b6277027bcdf07c5729a4a40351e8f22d7293272a959cab7433fdb428b30",
+      "data": "sha256:920f9f98658a72760e78b73aa45c07994a825a08261fb72dd67ce6397207f27f",
       "by": "no judge",
       "at": "2026-12-14"
     },
@@ -128,7 +128,7 @@
       "at": "2026-12-14"
     },
     "neutral.dense.wide": {
-      "data": "sha256:edfb05d766cbb9d5f4905a5b35aa488f44ab1c60019a4e8f8f738dd4ddb0e9b4",
+      "data": "sha256:386db64f713ce1b533332695debc510df1edb9c9dbf59f62757b72e298fb0b8e",
       "by": "no judge",
       "at": "2026-12-14"
     },
@@ -138,7 +138,7 @@
       "at": "2026-12-14"
     },
     "neutral.wide": {
-      "data": "sha256:de1dfdfaf1af36da7958f020c47d7849a0b8423d130530e58b2dd72233bc592f",
+      "data": "sha256:98214245e9ab5f79db005a17079138bb764d73846f7be69a9441ae73bc33f0c2",
       "by": "no judge",
       "at": "2026-12-14"
     },
@@ -148,7 +148,7 @@
       "at": "2026-12-14"
     },
     "technical.dense.wide": {
-      "data": "sha256:c457bd8891672f9dcf86806b003cde1380225d3a6383b6e4c9d09deb3c025ef4",
+      "data": "sha256:2c46445d202a4b6694cf1f6b345beeeb0bc34070209240cbb3ccd0599d3a321a",
       "by": "no judge",
       "at": "2026-12-14"
     },
@@ -158,7 +158,7 @@
       "at": "2026-12-14"
     },
     "technical.wide": {
-      "data": "sha256:970c23eeb3ecbb2e8e96174bdbc5ff6735cd14f3939020467ba4a8826c90e5d7",
+      "data": "sha256:4304418df037db10f438479258b3b5b6c3cfa51dba56eb34e1bc565bd1bb1b26",
       "by": "no judge",
       "at": "2026-12-14"
     }

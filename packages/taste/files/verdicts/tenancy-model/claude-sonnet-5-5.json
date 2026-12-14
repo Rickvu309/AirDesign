@@ -1,6 +1,6 @@
 {
   "block": "tenancy-model",
-  "definition": "sha256:0956d30ceaeef8654321fa4c4232607d3ee5a3392fcc060fd2a36432eaa8629b",
+  "definition": "sha256:35d95c7cc7335ce812cc645fedf01fb97ece937cf265afb73977acab2c81722f",
   "checklist": "sha256:3527013c5257d01c7601d852b3d8878521245b5d89dd5e978b85edf1cdff31b2",
   "judge": {
     "vendor": "anthropic",
@@ -8,37 +8,37 @@
   },
   "date": "2026-12-14",
   "images": {
-    "house": "sha256:dfad88746fab1c4e1b2a9b072899c67eaf80aa8dec74c98319c6080b352029a9"
+    "house": "sha256:f173b89995e6910457eafa1d7fe3b428e6e8c53eef4f4161b3c28d84c20e75de"
   },
   "answers": {
     "house": {
       "tenancy-model-assignment": {
         "answer": "yes",
-        "evidence": "Acme and Birch (Standard plan) send HTTPS to Shop app and Shop app goes on to 'Shared orders' (Acme, Birch). Cobalt (Premium plan) goes via the blue route to 'Cobalt orders'."
+        "evidence": "Acme and Birch arrows with HTTPS enter Shop app and continue to Shared orders ('Acme, Birch'), while the blue Cobalt line enters Shop app and then reaches Cobalt orders."
       },
       "tenancy-model-tier-model": {
         "answer": "yes",
-        "evidence": "The tier tabs read 'App tier (pooled)' and 'Storage tier (bridged)'. The storage tier holds both a shared database and a Cobalt-only database."
+        "evidence": "Tier titles read 'App tier (pooled)' and 'Storage tier (bridged)', stating each tier's assignment."
       },
       "tenancy-model-silo-owner": {
         "answer": "yes",
-        "evidence": "Cobalt orders sits in a box tabbed 'Cobalt only' and is reached only by the blue Cobalt route, so its single tenant is identified."
+        "evidence": "A siloed resource is present: the Cobalt orders database sits in a zone titled 'Cobalt only', naming its single tenant; it is the only silo so there are no other stacks to match."
       },
       "tenancy-model-shared-zone": {
         "answer": "yes",
-        "evidence": "The Shop app is in the pooled app-tier zone, with HTTPS lines from all three tenants entering it. The Shared orders box is tabbed 'Acme, Birch'."
+        "evidence": "Pooled resources are in shared zones: Shop app in the 'App tier (pooled)' band fed by all three tenant lines, and Shared orders in a band titled 'Acme, Birch'."
       },
       "tenancy-model-bridge-mapping": {
         "answer": "yes",
-        "evidence": "The Storage tier (bridged) shows both a 'Shared orders' database for Acme and Birch and a dedicated 'Cobalt orders' database for Cobalt."
+        "evidence": "The storage tier is labelled bridged and shows both the shared 'Shared orders' database for Acme and Birch and the tenant-specific 'Cobalt orders' database."
       },
       "tenancy-model-sharing-key": {
         "answer": "yes",
-        "evidence": "The HTTPS and PostgreSQL lines are labelled in place. The blue Cobalt route ends at dark tiles, the Cobalt tenant, Shop app and Cobalt orders. The grey routes are Acme and Birch, and the 'Cobalt only' and 'Acme, Birch' tabs name the owners."
+        "evidence": "Marks are labelled in place: HTTPS and PostgreSQL on lines, zone tabs name the tenants, and the heavier blue route to dark Cobalt and Cobalt orders tiles matches the headline about the premium tenant."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark navy title and the grey column headers 'Tenants', 'App tier (pooled)' and 'Storage tier (bridged)' on white or light grey are clearly readable."
+        "evidence": "The headline 'Only the premium tenant gets its own database' is near-black on white, and the grey tier and column labels are dark enough to read."
       }
     }
   },
@@ -463,6 +463,46 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "Near-black title and slate tier tabs on pale grey pass AA."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:0956d30ceaeef8654321fa4c4232607d3ee5a3392fcc060fd2a36432eaa8629b",
+      "checklist": "sha256:3527013c5257d01c7601d852b3d8878521245b5d89dd5e978b85edf1cdff31b2",
+      "images": {
+        "house": "sha256:dfad88746fab1c4e1b2a9b072899c67eaf80aa8dec74c98319c6080b352029a9"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "tenancy-model-assignment": {
+            "answer": "yes",
+            "evidence": "Acme and Birch (Standard plan) send HTTPS to Shop app and Shop app goes on to 'Shared orders' (Acme, Birch). Cobalt (Premium plan) goes via the blue route to 'Cobalt orders'."
+          },
+          "tenancy-model-tier-model": {
+            "answer": "yes",
+            "evidence": "The tier tabs read 'App tier (pooled)' and 'Storage tier (bridged)'. The storage tier holds both a shared database and a Cobalt-only database."
+          },
+          "tenancy-model-silo-owner": {
+            "answer": "yes",
+            "evidence": "Cobalt orders sits in a box tabbed 'Cobalt only' and is reached only by the blue Cobalt route, so its single tenant is identified."
+          },
+          "tenancy-model-shared-zone": {
+            "answer": "yes",
+            "evidence": "The Shop app is in the pooled app-tier zone, with HTTPS lines from all three tenants entering it. The Shared orders box is tabbed 'Acme, Birch'."
+          },
+          "tenancy-model-bridge-mapping": {
+            "answer": "yes",
+            "evidence": "The Storage tier (bridged) shows both a 'Shared orders' database for Acme and Birch and a dedicated 'Cobalt orders' database for Cobalt."
+          },
+          "tenancy-model-sharing-key": {
+            "answer": "yes",
+            "evidence": "The HTTPS and PostgreSQL lines are labelled in place. The blue Cobalt route ends at dark tiles, the Cobalt tenant, Shop app and Cobalt orders. The grey routes are Acme and Birch, and the 'Cobalt only' and 'Acme, Birch' tabs name the owners."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark navy title and the grey column headers 'Tenants', 'App tier (pooled)' and 'Storage tier (bridged)' on white or light grey are clearly readable."
           }
         }
       }

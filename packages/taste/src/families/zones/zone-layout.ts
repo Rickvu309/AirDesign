@@ -217,7 +217,7 @@ export function zoneLayout(
   kit: Kit,
 ): { readonly child: LayoutFrame; readonly lanes: ReadonlyMap<string, readonly Channel[]> } {
   const fields = fieldsGiven && form === "slide" && kit.number("{sizing.zoneService.fields}") > 0
-  const walkRoom = fields && steps.length > 0 ? kit.number("{space.300}") : 0
+  const walkRoom = fields && steps.length > 0 ? kit.number("{sizing.zoneService.walkRoom}") : 0
   const { walk, links } = walkLinks(linksGiven, steps, kit.number(stepLines))
   const layers = layersOf(parts, limits, refuse)
   const crowded = layers.some((layer) => parts.filter((part) => part.layer.trim() === layer).length > 1)
@@ -385,7 +385,7 @@ export function zoneLayout(
       cardsIn,
       keyFor,
       fixed ? top : 0,
-      walkRoom > 0 ? { ...side, r: side.r + (row.width % 2) } : side,
+      fields ? { ...side, r: side.r + (row.width % 2) } : side,
       kit,
       fields
         ? zones.length === 0

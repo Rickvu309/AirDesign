@@ -4638,13 +4638,13 @@
     "other words changed: lost [\"CELL ROUTER Route 53 Key: customer name\",\"AWS FARGATE Orders API Takes orders\",\"AWS FARGATE Orders API Takes orders..., gained [\"Route 53\",\"Key: customer name\",\"Orders API\",\"Takes orders\",\"AWS Fargate\",\"Orders table\",\"Stores orders\",\"Amazon Aur..."
   ],
   "data change: cell-architecture, saved 2026-12-07-ce84cfeece, standard, at title": [
-    "other words changed: lost [\"CELL ROUTER Route 53 Key: customer name\",\"AWS FARGATE Orders API Takes orders\",\"AWS FARGATE Orders API Takes orders..., gained [\"Route 53\",\"Key: customer name\",\"Orders API\",\"Takes orders\",\"AWS Fargate\",\"Orders API\",\"Takes orders\",\"AWS Fargate\",..."
+    "other words changed: lost [\"CELL ROUTER Route 53 Key: customer name\",\"AWS FARGATE Orders API Takes orders\",\"AWS FARGATE Orders API Takes orders..., gained [\"Route 53\",\"Key: customer name\",\"Orders API\",\"Takes orders\",\"AWS Fargate\",\"Orders table\",\"Stores orders\",\"Amazon Aur..."
   ],
   "data change: cell-architecture, saved 2026-12-07-ce84cfeece, standard, at router.0.name": [
-    "other words changed: lost [\"AWS FARGATE Orders API Takes orders\",\"AWS FARGATE Orders API Takes orders\",\"AMAZON AURORA Orders table Stores order..., gained [\"Key: customer name\",\"Orders API\",\"Takes orders\",\"AWS Fargate\",\"Orders API\",\"Takes orders\",\"AWS Fargate\",\"Orders tab..."
+    "other words changed: lost [\"AWS FARGATE Orders API Takes orders\",\"AWS FARGATE Orders API Takes orders\",\"AMAZON AURORA Orders table Stores order..., gained [\"Key: customer name\",\"Orders API\",\"Takes orders\",\"AWS Fargate\",\"Orders table\",\"Stores orders\",\"Amazon Aurora\",\"Order..."
   ],
   "data change: cell-architecture, saved 2026-12-07-ce84cfeece, standard, at router.0.does": [
-    "other words changed: lost [\"AWS FARGATE Orders API Takes orders\",\"AWS FARGATE Orders API Takes orders\",\"AMAZON AURORA Orders table Stores order..., gained [\"Route 53\",\"Orders API\",\"Takes orders\",\"AWS Fargate\",\"Orders API\",\"Takes orders\",\"AWS Fargate\",\"Orders table\",\"Store..."
+    "other words changed: lost [\"AWS FARGATE Orders API Takes orders\",\"AWS FARGATE Orders API Takes orders\",\"AMAZON AURORA Orders table Stores order..., gained [\"Route 53\",\"Orders API\",\"Takes orders\",\"AWS Fargate\",\"Orders table\",\"Stores orders\",\"Amazon Aurora\",\"Orders API\",\"Ta..."
   ],
   "data change: trust-zones, saved 2026-12-07-ce84cfeece, wide, at title": [
     "other words changed: lost [\"WEB BROWSER Customers\",\"FIREWALL Application Gateway Allows HTTPS in\",\"WEB SERVERS Azure Virtual Machines\",\"PRIVATE..., gained [\"Customers\",\"Web browser\",\"Application Gateway\",\"Allows HTTPS in\",\"Azure Virtual Machines\",\"Web servers\",\"Azure Priv..."
@@ -4653,25 +4653,25 @@
     "other words changed: lost [\"WEB BROWSER Customers\",\"FIREWALL Application Gateway Allows HTTPS in\",\"WEB SERVERS Azure Virtual Machines\",\"PRIVATE..., gained [\"Customers\",\"Web browser\",\"Application Gateway\",\"Allows HTTPS in\",\"Azure Virtual Machines\",\"Web servers\",\"Azure Priv..."
   ],
   "data change: cell-architecture, saved 2026-12-07-ce84cfeece, standard, at roles.0.type": [
-    "other words changed: lost [\"CELL ROUTER Route 53 Key: customer name\",\"AWS FARGATE Orders API Takes orders\",\"AWS FARGATE Orders API Takes orders..., gained [\"Route 53\",\"Key: customer name\",\"Orders API\",\"Takes orders\",\"AWS Fargate\",\"Orders API\",\"Takes orders\",\"AWS Fargate\",..."
+    "other words changed: lost [\"CELL ROUTER Route 53 Key: customer name\",\"AWS FARGATE Orders API Takes orders\",\"AWS FARGATE Orders API Takes orders..., gained [\"Route 53\",\"Key: customer name\",\"Orders API\",\"Takes orders\",\"AWS Fargate\",\"Orders table\",\"Stores orders\",\"Amazon Aur..."
   ],
   "data change: trust-zones, saved 2026-12-07-ce84cfeece, wide, at zones.1.rank": [
     "other words changed: lost [\"WEB BROWSER Customers\",\"FIREWALL Application Gateway Allows HTTPS in\",\"WEB SERVERS Azure Virtual Machines\",\"PRIVATE..., gained [\"Customers\",\"Web browser\",\"Application Gateway\",\"Allows HTTPS in\",\"Azure Virtual Machines\",\"Web servers\",\"Azure Priv..."
   ],
   "data change: cell-architecture, saved 2026-12-07-ce84cfeece, standard, at roles.1.type": [
-    "other words changed: lost [\"CELL ROUTER Route 53 Key: customer name\",\"AWS FARGATE Orders API Takes orders\",\"AWS FARGATE Orders API Takes orders..., gained [\"Route 53\",\"Key: customer name\",\"Orders API\",\"Takes orders\",\"AWS Fargate\",\"Orders API\",\"Takes orders\",\"AWS Fargate\",..."
+    "other words changed: lost [\"CELL ROUTER Route 53 Key: customer name\",\"AWS FARGATE Orders API Takes orders\",\"AWS FARGATE Orders API Takes orders..., gained [\"Route 53\",\"Key: customer name\",\"Orders API\",\"Takes orders\",\"AWS Fargate\",\"Orders table\",\"Stores orders\",\"Amazon Aur..."
   ],
   "data change: trust-zones, saved 2026-12-07-ce84cfeece, wide, at zones.2.rank": [
     "other words changed: lost [\"WEB BROWSER Customers\",\"FIREWALL Application Gateway Allows HTTPS in\",\"WEB SERVERS Azure Virtual Machines\",\"PRIVATE..., gained [\"Customers\",\"Web browser\",\"Application Gateway\",\"Allows HTTPS in\",\"Azure Virtual Machines\",\"Web servers\",\"Azure Priv..."
   ],
   "data change: cell-architecture, saved 2026-12-07-ce84cfeece, standard, at cells.0.name": [
-    "other words changed: lost [\"CELL ROUTER Route 53 Key: customer name\",\"AWS FARGATE Orders API Takes orders\",\"AWS FARGATE Orders API Takes orders..., gained [\"Route 53\",\"Key: customer name\",\"Orders API\",\"Takes orders\",\"AWS Fargate\",\"Orders API\",\"Takes orders\",\"AWS Fargate\",..."
+    "other words changed: lost [\"CELL ROUTER Route 53 Key: customer name\",\"AWS FARGATE Orders API Takes orders\",\"AWS FARGATE Orders API Takes orders..., gained [\"Route 53\",\"Key: customer name\",\"Orders API\",\"Takes orders\",\"AWS Fargate\",\"Orders table\",\"Stores orders\",\"Amazon Aur..."
   ],
   "data change: trust-zones, saved 2026-12-07-ce84cfeece, wide, at elements.1.does": [
     "other words changed: lost [\"WEB BROWSER Customers\",\"WEB SERVERS Azure Virtual Machines\",\"PRIVATE ENDPOINT Azure Private Link Allows SQL in\",\"DA..., gained [\"Customers\",\"Web browser\",\"Application Gateway\",\"Azure Virtual Machines\",\"Web servers\",\"Azure Private Link\",\"Allows ..."
   ],
   "data change: cell-architecture, saved 2026-12-07-ce84cfeece, standard, at cells.0.keys": [
-    "other words changed: lost [\"CELL ROUTER Route 53 Key: customer name\",\"AWS FARGATE Orders API Takes orders\",\"AWS FARGATE Orders API Takes orders..., gained [\"Route 53\",\"Key: customer name\",\"Orders API\",\"Takes orders\",\"AWS Fargate\",\"Orders API\",\"Takes orders\",\"AWS Fargate\",..."
+    "other words changed: lost [\"CELL ROUTER Route 53 Key: customer name\",\"AWS FARGATE Orders API Takes orders\",\"AWS FARGATE Orders API Takes orders..., gained [\"Route 53\",\"Key: customer name\",\"Orders API\",\"Takes orders\",\"AWS Fargate\",\"Orders table\",\"Stores orders\",\"Amazon Aur..."
   ],
   "data change: trust-zones, saved 2026-12-07-ce84cfeece, wide, at elements.3.does": [
     "other words changed: lost [\"WEB BROWSER Customers\",\"FIREWALL Application Gateway Allows HTTPS in\",\"WEB SERVERS Azure Virtual Machines\",\"DATABAS..., gained [\"Customers\",\"Web browser\",\"Application Gateway\",\"Allows HTTPS in\",\"Azure Virtual Machines\",\"Web servers\",\"Azure Priv..."
@@ -4680,10 +4680,10 @@
     "other words changed: lost [\"WEB BROWSER Customers\",\"FIREWALL Application Gateway Allows HTTPS in\",\"WEB SERVERS Azure Virtual Machines\",\"PRIVATE..., gained [\"Customers\",\"Web browser\",\"Application Gateway\",\"Allows HTTPS in\",\"Azure Virtual Machines\",\"Web servers\",\"Azure Priv..."
   ],
   "data change: cell-architecture, saved 2026-12-07-ce84cfeece, standard, at cells.1.keys": [
-    "other words changed: lost [\"CELL ROUTER Route 53 Key: customer name\",\"AWS FARGATE Orders API Takes orders\",\"AWS FARGATE Orders API Takes orders..., gained [\"Route 53\",\"Key: customer name\",\"Orders API\",\"Takes orders\",\"AWS Fargate\",\"Orders API\",\"Takes orders\",\"AWS Fargate\",..."
+    "other words changed: lost [\"CELL ROUTER Route 53 Key: customer name\",\"AWS FARGATE Orders API Takes orders\",\"AWS FARGATE Orders API Takes orders..., gained [\"Route 53\",\"Key: customer name\",\"Orders API\",\"Takes orders\",\"AWS Fargate\",\"Orders table\",\"Stores orders\",\"Amazon Aur..."
   ],
   "data change: cell-architecture, saved 2026-12-07-ce84cfeece, standard, at failure": [
-    "other words changed: lost [\"CELL ROUTER Route 53 Key: customer name\",\"AWS FARGATE Orders API Takes orders\",\"AWS FARGATE Orders API Takes orders..., gained [\"Route 53\",\"Key: customer name\",\"Orders API\",\"Takes orders\",\"AWS Fargate\",\"Orders API\",\"Takes orders\",\"AWS Fargate\",..."
+    "other words changed: lost [\"CELL ROUTER Route 53 Key: customer name\",\"AWS FARGATE Orders API Takes orders\",\"AWS FARGATE Orders API Takes orders..., gained [\"Route 53\",\"Key: customer name\",\"Orders API\",\"Takes orders\",\"AWS Fargate\",\"Orders table\",\"Stores orders\",\"Amazon Aur..."
   ],
   "data change: control-data-plane, saved 2026-12-07-ce84cfeece, wide, at title": [
     "other words changed: lost [\"ENGINEERS Platform team\",\"WEB BROWSERS Shoppers\",\"DESIRED STATE INTERFACE Envoy Gateway\",\"SERVING INTERFACE Envoy p..., gained [\"Platform team\",\"Engineers\",\"Envoy Gateway\",\"Desired state interface\",\"Prometheus\",\"Metrics store\",\"Shoppers\",\"Web b..."
@@ -4692,28 +4692,28 @@
     "other words changed: lost [\"ENGINEERS Platform team\",\"WEB BROWSERS Shoppers\",\"DESIRED STATE INTERFACE Envoy Gateway\",\"SERVING INTERFACE Envoy p..., gained [\"Platform team\",\"Engineers\",\"Envoy Gateway\",\"Desired state interface\",\"Prometheus\",\"Metrics store\",\"Shoppers\",\"Web b..."
   ],
   "data change: control-data-plane, saved 2026-12-07-ce84cfeece, standard, at title": [
-    "other words changed: lost [\"ENGINEERS Platform team\",\"WEB BROWSERS Shoppers\",\"DESIRED STATE INTERFACE Envoy Gateway\",\"SERVING INTERFACE Envoy p..., gained [\"Platform team\",\"Engineers\",\"Shoppers\",\"Web browsers\",\"Envoy Gateway\",\"Desired state interface\",\"Envoy proxy\",\"Servi..."
+    "other words changed: lost [\"ENGINEERS Platform team\",\"WEB BROWSERS Shoppers\",\"DESIRED STATE INTERFACE Envoy Gateway\",\"SERVING INTERFACE Envoy p..., gained [\"Platform team\",\"Engineers\",\"Envoy Gateway\",\"Desired state interface\",\"Prometheus\",\"Metrics store\",\"Shoppers\",\"Web b..."
   ],
   "data change: control-data-plane, saved 2026-12-07-ce84cfeece, standard, at telemetry.0.says": [
-    "other words changed: lost [\"ENGINEERS Platform team\",\"WEB BROWSERS Shoppers\",\"DESIRED STATE INTERFACE Envoy Gateway\",\"SERVING INTERFACE Envoy p..., gained [\"Platform team\",\"Engineers\",\"Shoppers\",\"Web browsers\",\"Envoy Gateway\",\"Desired state interface\",\"Envoy proxy\",\"Servi..."
+    "other words changed: lost [\"ENGINEERS Platform team\",\"WEB BROWSERS Shoppers\",\"DESIRED STATE INTERFACE Envoy Gateway\",\"SERVING INTERFACE Envoy p..., gained [\"Platform team\",\"Engineers\",\"Envoy Gateway\",\"Desired state interface\",\"Prometheus\",\"Metrics store\",\"Shoppers\",\"Web b..."
   ],
   "data change: service-mesh, saved 2026-12-07-ce84cfeece, standard, at title": [
-    "other words changed: lost [\"WORKLOAD · GO Checkout service\",\"WORKLOAD · JAVA Payments service\",\"PROXY · ENVOY Checkout sidecar Enforces mTLS\",\"..., gained [\"Checkout service\",\"Workload\",\"Go\",\"Payments service\",\"Workload\",\"Java\",\"Checkout sidecar\",\"Enforces mTLS\",\"Envoy\",\"..."
+    "other words changed: lost [\"WORKLOAD · GO Checkout service\",\"WORKLOAD · JAVA Payments service\",\"PROXY · ENVOY Checkout sidecar Enforces mTLS\",\"..., gained [\"Istiod\",\"Controller\",\"Checkout service\",\"Workload\",\"Go\",\"Checkout sidecar\",\"Enforces mTLS\",\"Envoy\",\"Payments servic..."
   ],
   "data change: service-mesh, saved 2026-12-07-ce84cfeece, standard, at elements.4.layer": [
-    "other words changed: lost [\"WORKLOAD · GO Checkout service\",\"WORKLOAD · JAVA Payments service\",\"PROXY · ENVOY Checkout sidecar Enforces mTLS\",\"..., gained [\"Checkout service\",\"Workload\",\"Go\",\"Payments service\",\"Workload\",\"Java\",\"Checkout sidecar\",\"Enforces mTLS\",\"Envoy\",\"..."
+    "other words changed: lost [\"WORKLOAD · GO Checkout service\",\"WORKLOAD · JAVA Payments service\",\"PROXY · ENVOY Checkout sidecar Enforces mTLS\",\"..., gained [\"Istiod\",\"Controller\",\"Checkout service\",\"Workload\",\"Go\",\"Checkout sidecar\",\"Enforces mTLS\",\"Envoy\",\"Payments servic..."
   ],
   "data change: migration-current-target, saved 2026-12-07-ce84cfeece, wide, at title": [
     "other words changed: lost [\"WEB SERVER · NGINX Order website ID 1 · Replaced\",\"WEB APP · APP SERVICE Order website ID 1 · Replaced\",\"BATCH JOB ..., gained [\"Order website\",\"Replaced, ID 1\",\"Web server, Nginx\",\"Nightly export\",\"Removed, ID 2\",\"Batch job, Python\",\"Order dat..."
   ],
   "data change: service-mesh, saved 2026-12-07-ce84cfeece, standard, at elements.4.technology": [
-    "other words changed: lost [\"WORKLOAD · GO Checkout service\",\"WORKLOAD · JAVA Payments service\",\"PROXY · ENVOY Checkout sidecar Enforces mTLS\",\"..., gained [\"Checkout service\",\"Workload\",\"Go\",\"Payments service\",\"Workload\",\"Java\",\"Checkout sidecar\",\"Enforces mTLS\",\"Envoy\",\"..."
+    "other words changed: lost [\"WORKLOAD · GO Checkout service\",\"WORKLOAD · JAVA Payments service\",\"PROXY · ENVOY Checkout sidecar Enforces mTLS\",\"..., gained [\"Istiod\",\"Controller\",\"Checkout service\",\"Workload\",\"Go\",\"Checkout sidecar\",\"Enforces mTLS\",\"Envoy\",\"Payments servic..."
   ],
   "data change: migration-current-target, saved 2026-12-07-ce84cfeece, wide, at current.1.name": [
     "other words changed: lost [\"WEB SERVER · NGINX Order website ID 1 · Replaced\",\"WEB APP · APP SERVICE Order website ID 1 · Replaced\",\"QUEUE · SE..., gained [\"Order website\",\"Replaced, ID 1\",\"Web server, Nginx\",\"Removed, ID 2\",\"Batch job, Python\",\"Order database\",\"Kept, ID ..."
   ],
   "data change: service-mesh, saved 2026-12-07-ce84cfeece, standard, at security": [
-    "other words changed: lost [\"WORKLOAD · GO Checkout service\",\"WORKLOAD · JAVA Payments service\",\"PROXY · ENVOY Checkout sidecar Enforces mTLS\",\"..., gained [\"Checkout service\",\"Workload\",\"Go\",\"Payments service\",\"Workload\",\"Java\",\"Checkout sidecar\",\"Enforces mTLS\",\"Envoy\",\"..."
+    "other words changed: lost [\"WORKLOAD · GO Checkout service\",\"WORKLOAD · JAVA Payments service\",\"PROXY · ENVOY Checkout sidecar Enforces mTLS\",\"..., gained [\"Istiod\",\"Controller\",\"Checkout service\",\"Workload\",\"Go\",\"Checkout sidecar\",\"Enforces mTLS\",\"Envoy\",\"Payments servic..."
   ],
   "data change: migration-current-target, saved 2026-12-07-ce84cfeece, wide, at target.1.name": [
     "other words changed: lost [\"WEB SERVER · NGINX Order website ID 1 · Replaced\",\"WEB APP · APP SERVICE Order website ID 1 · Replaced\",\"BATCH JOB ..., gained [\"Order website\",\"Replaced, ID 1\",\"Web server, Nginx\",\"Nightly export\",\"Removed, ID 2\",\"Batch job, Python\",\"Order dat..."
@@ -4773,16 +4773,16 @@
     "other words changed: lost [\"Access and management zone\",\"SCHEDULER Slurm controller Queues jobs\",\"COMPUTE NODES hpc7a 192 cores each\",\"COMPUTE ..., gained [\"Access and management\",\"Users submit jobs\",\"Slurm controller\",\"Queues jobs\",\"Slurm\",\"hpc7a\",\"192 cores each\",\"gpu n..."
   ],
   "data change: migration-current-target, saved 2026-12-07-ce84cfeece, standard, at title": [
-    "other words changed: lost [\"WEB SERVER · NGINX Order website ID 1 · Replaced\",\"WEB APP · APP SERVICE Order website ID 1 · Replaced\",\"BATCH JOB ..., gained [\"Order website\",\"Replaced, ID 1\",\"Web server, Nginx\",\"Order website\",\"Replaced, ID 1\",\"Web app, App Service\",\"Nightl..."
+    "other words changed: lost [\"WEB SERVER · NGINX Order website ID 1 · Replaced\",\"WEB APP · APP SERVICE Order website ID 1 · Replaced\",\"BATCH JOB ..., gained [\"Order website\",\"Replaced, ID 1\",\"Web server, Nginx\",\"Nightly export\",\"Removed, ID 2\",\"Batch job, Python\",\"Order dat..."
   ],
   "data change: hpc-cluster, saved 2026-12-07-ce84cfeece, standard, at access.0.does": [
     "other words changed: lost [\"Access and management zone\",\"SCHEDULER Slurm controller Queues jobs\",\"COMPUTE NODES hpc7a 192 cores each\",\"COMPUTE ..., gained [\"Access and management\",\"Login node\",\"Slurm controller\",\"Queues jobs\",\"Slurm\",\"hpc7a\",\"192 cores each\",\"gpu nodes\",\"..."
   ],
   "data change: migration-current-target, saved 2026-12-07-ce84cfeece, standard, at current.1.name": [
-    "other words changed: lost [\"WEB SERVER · NGINX Order website ID 1 · Replaced\",\"WEB APP · APP SERVICE Order website ID 1 · Replaced\",\"QUEUE · SE..., gained [\"Order website\",\"Replaced, ID 1\",\"Web server, Nginx\",\"Order website\",\"Replaced, ID 1\",\"Web app, App Service\",\"Remove..."
+    "other words changed: lost [\"WEB SERVER · NGINX Order website ID 1 · Replaced\",\"WEB APP · APP SERVICE Order website ID 1 · Replaced\",\"QUEUE · SE..., gained [\"Order website\",\"Replaced, ID 1\",\"Web server, Nginx\",\"Removed, ID 2\",\"Batch job, Python\",\"Order database\",\"Kept, ID ..."
   ],
   "data change: migration-current-target, saved 2026-12-07-ce84cfeece, standard, at target.1.name": [
-    "other words changed: lost [\"WEB SERVER · NGINX Order website ID 1 · Replaced\",\"WEB APP · APP SERVICE Order website ID 1 · Replaced\",\"BATCH JOB ..., gained [\"Order website\",\"Replaced, ID 1\",\"Web server, Nginx\",\"Order website\",\"Replaced, ID 1\",\"Web app, App Service\",\"Nightl..."
+    "other words changed: lost [\"WEB SERVER · NGINX Order website ID 1 · Replaced\",\"WEB APP · APP SERVICE Order website ID 1 · Replaced\",\"BATCH JOB ..., gained [\"Order website\",\"Replaced, ID 1\",\"Web server, Nginx\",\"Nightly export\",\"Removed, ID 2\",\"Batch job, Python\",\"Order dat..."
   ],
   "data change: hpc-cluster, saved 2026-12-07-ce84cfeece, standard, at access.1.does": [
     "other words changed: lost [\"Access and management zone\",\"ACCESS Login node Users submit jobs\",\"COMPUTE NODES hpc7a 192 cores each\",\"COMPUTE NOD..., gained [\"Access and management\",\"Login node\",\"Users submit jobs\",\"Slurm controller\",\"Slurm\",\"hpc7a\",\"192 cores each\",\"gpu no..."
@@ -4809,16 +4809,16 @@
     "other words changed: lost [\"Access and management zone\",\"ACCESS Login node Users submit jobs\",\"SCHEDULER Slurm controller Queues jobs\",\"COMPUTE..., gained [\"Access and management\",\"Login node\",\"Users submit jobs\",\"Slurm controller\",\"Queues jobs\",\"Slurm\",\"hpc7a\",\"192 cores..."
   ],
   "data change: hub-and-spoke-network, saved 2026-12-07-ce84cfeece, standard, at title": [
-    "other words changed: lost [\"APP SERVICE Web app\",\"APP SERVICE Admin portal\",\"FIREWALL Azure Firewall\",\"KUBERNETES Shop API\",\"DATABASE Azure SQL..., gained [\"Web app\",\"App service\",\"Admin portal\",\"App service\",\"Azure Firewall\",\"Firewall\",\"Shop API\",\"Kubernetes\",\"Azure SQL\"..."
+    "other words changed: lost [\"APP SERVICE Web app\",\"APP SERVICE Admin portal\",\"FIREWALL Azure Firewall\",\"KUBERNETES Shop API\",\"DATABASE Azure SQL..., gained [\"Azure Firewall\",\"Firewall\",\"Web app\",\"App service\",\"Admin portal\",\"App service\",\"Shop API\",\"Kubernetes\",\"Azure SQL\"..."
   ],
   "data change: hub-and-spoke-network, saved 2026-12-07-ce84cfeece, standard, at elements.1.zone": [
-    "other words changed: lost [\"APP SERVICE Web app\",\"APP SERVICE Admin portal\",\"FIREWALL Azure Firewall\",\"KUBERNETES Shop API\",\"DATABASE Azure SQL..., gained [\"Web app\",\"App service\",\"Admin portal\",\"App service\",\"Azure Firewall\",\"Firewall\",\"Shop API\",\"Kubernetes\",\"Azure SQL\"..."
+    "other words changed: lost [\"APP SERVICE Web app\",\"APP SERVICE Admin portal\",\"FIREWALL Azure Firewall\",\"KUBERNETES Shop API\",\"DATABASE Azure SQL..., gained [\"Azure Firewall\",\"Firewall\",\"Web app\",\"App service\",\"Admin portal\",\"App service\",\"Shop API\",\"Kubernetes\",\"Azure SQL\"..."
   ],
   "data change: hub-and-spoke-network, saved 2026-12-07-ce84cfeece, standard, at elements.2.zone": [
-    "other words changed: lost [\"APP SERVICE Web app\",\"APP SERVICE Admin portal\",\"FIREWALL Azure Firewall\",\"KUBERNETES Shop API\",\"DATABASE Azure SQL..., gained [\"Web app\",\"App service\",\"Admin portal\",\"App service\",\"Azure Firewall\",\"Firewall\",\"Shop API\",\"Kubernetes\",\"Azure SQL\"..."
+    "other words changed: lost [\"APP SERVICE Web app\",\"APP SERVICE Admin portal\",\"FIREWALL Azure Firewall\",\"KUBERNETES Shop API\",\"DATABASE Azure SQL..., gained [\"Azure Firewall\",\"Firewall\",\"Web app\",\"App service\",\"Admin portal\",\"App service\",\"Shop API\",\"Kubernetes\",\"Azure SQL\"..."
   ],
   "data change: hub-and-spoke-network, saved 2026-12-07-ce84cfeece, standard, at elements.4.zone": [
-    "other words changed: lost [\"APP SERVICE Web app\",\"APP SERVICE Admin portal\",\"FIREWALL Azure Firewall\",\"KUBERNETES Shop API\",\"DATABASE Azure SQL..., gained [\"Web app\",\"App service\",\"Admin portal\",\"App service\",\"Azure Firewall\",\"Firewall\",\"Shop API\",\"Kubernetes\",\"Azure SQL\"..."
+    "other words changed: lost [\"APP SERVICE Web app\",\"APP SERVICE Admin portal\",\"FIREWALL Azure Firewall\",\"KUBERNETES Shop API\",\"DATABASE Azure SQL..., gained [\"Azure Firewall\",\"Firewall\",\"Web app\",\"App service\",\"Admin portal\",\"App service\",\"Shop API\",\"Kubernetes\",\"Azure SQL\"..."
   ],
   "data change: hybrid-connectivity, saved 2026-12-07-ce84cfeece, standard, at title": [
     "other words changed: lost [\"ROUTER CISCO ASR Core router\",\"GATEWAY FORTIGATE VPN device\",\"GATEWAY AWS Transit gateway\",\"GATEWAY AWS VPN gateway..., gained [\"Core router\",\"Router\",\"Cisco ASR\",\"VPN device\",\"Gateway\",\"FortiGate\",\"Transit gateway\",\"Gateway\",\"AWS\",\"VPN gateway..."
@@ -5423,5 +5423,47 @@
   ],
   "data change: observability-pipeline, saved 2026-12-07-ce84cfeece, standard, at links.7.says": [
     "other words changed: lost [\"Stage\",\"Signal delivery\"], gained []"
+  ],
+  "data change: dynamic-view, saved 2026-12-07-ce84cfeece, standard, at parts.0.does": [
+    "other words changed: lost [\"SOFTWARE SYSTEM AWS Cognito Checks users\",\"CONTAINER REACT Banking web Shows pages\",\"CONTAINER AURORA Ledger Stores..., gained [\"Customer\",\"Person\",\"Cognito\",\"Checks users\",\"Software system, AWS\",\"Banking web\",\"Shows pages\",\"React\",\"Ledger\",\"St..."
+  ],
+  "data change: hybrid-connectivity, saved 2026-12-07-ce84cfeece, standard, at links.0.says": [
+    "other words changed: lost [\"ROUTER CISCO ASR Core router\",\"GATEWAY FORTIGATE VPN device\",\"GATEWAY AWS Transit gateway\",\"GATEWAY AWS VPN gateway..., gained [\"Core router\",\"Router\",\"Cisco ASR\",\"VPN device\",\"Gateway\",\"FortiGate\",\"Transit gateway\",\"Gateway\",\"AWS\",\"VPN gateway..."
+  ],
+  "data change: dynamic-view, saved 2026-12-07-ce84cfeece, standard, at parts.5.does": [
+    "other words changed: lost [\"PERSON Customer Signs in\",\"SOFTWARE SYSTEM AWS Cognito Checks users\",\"CONTAINER REACT Banking web Shows pages\",\"CON..., gained [\"Customer\",\"Signs in\",\"Person\",\"Cognito\",\"Checks users\",\"Software system, AWS\",\"Banking web\",\"Shows pages\",\"React\",\"..."
+  ],
+  "data change: dynamic-view, saved 2026-12-07-ce84cfeece, standard, at steps.1.does": [
+    "other words changed: lost [\"PERSON Customer Signs in\",\"SOFTWARE SYSTEM AWS Cognito Checks users\",\"CONTAINER REACT Banking web Shows pages\",\"CON..., gained [\"Customer\",\"Signs in\",\"Person\",\"Cognito\",\"Checks users\",\"Software system, AWS\",\"Banking web\",\"Shows pages\",\"React\",\"..."
+  ],
+  "data change: dynamic-view, saved 2026-12-07-ce84cfeece, standard, at parts.4.technology": [
+    "other words changed: lost [\"PERSON Customer Signs in\",\"SOFTWARE SYSTEM AWS Cognito Checks users\",\"CONTAINER REACT Banking web Shows pages\",\"CON..., gained [\"Customer\",\"Signs in\",\"Person\",\"Cognito\",\"Checks users\",\"Software system, AWS\",\"Banking web\",\"Shows pages\",\"React\",\"..."
+  ],
+  "data change: dynamic-view, saved 2026-12-07-ce84cfeece, standard, at title": [
+    "other words changed: lost [\"PERSON Customer Signs in\",\"SOFTWARE SYSTEM AWS Cognito Checks users\",\"CONTAINER REACT Banking web Shows pages\",\"CON..., gained [\"Customer\",\"Signs in\",\"Person\",\"Cognito\",\"Checks users\",\"Software system, AWS\",\"Banking web\",\"Shows pages\",\"React\",\"..."
+  ],
+  "data change: dynamic-view, saved 2026-12-07-ce84cfeece, standard, at steps.3.does": [
+    "other words changed: lost [\"PERSON Customer Signs in\",\"SOFTWARE SYSTEM AWS Cognito Checks users\",\"CONTAINER REACT Banking web Shows pages\",\"CON..., gained [\"Customer\",\"Signs in\",\"Person\",\"Cognito\",\"Checks users\",\"Software system, AWS\",\"Banking web\",\"Shows pages\",\"React\",\"..."
+  ],
+  "data change: dynamic-view, saved 2026-12-07-ce84cfeece, standard, at parts.1.does": [
+    "other words changed: lost [\"PERSON Customer Signs in\",\"CONTAINER REACT Banking web Shows pages\",\"CONTAINER AURORA Ledger Stores data\",\"CONTAINE..., gained [\"Customer\",\"Signs in\",\"Person\",\"Cognito\",\"Software system, AWS\",\"Banking web\",\"Shows pages\",\"React\",\"Ledger\",\"Stores..."
+  ],
+  "data change: dynamic-view, saved 2026-12-07-ce84cfeece, standard, at parts.4.does": [
+    "other words changed: lost [\"PERSON Customer Signs in\",\"SOFTWARE SYSTEM AWS Cognito Checks users\",\"CONTAINER REACT Banking web Shows pages\",\"CON..., gained [\"Customer\",\"Signs in\",\"Person\",\"Cognito\",\"Checks users\",\"Software system, AWS\",\"Banking web\",\"Shows pages\",\"React\",\"..."
+  ],
+  "data change: dynamic-view, saved 2026-12-07-ce84cfeece, standard, at parts.3.does": [
+    "other words changed: lost [\"PERSON Customer Signs in\",\"SOFTWARE SYSTEM AWS Cognito Checks users\",\"CONTAINER REACT Banking web Shows pages\",\"CON..., gained [\"Customer\",\"Signs in\",\"Person\",\"Cognito\",\"Checks users\",\"Software system, AWS\",\"Banking web\",\"Shows pages\",\"React\",\"..."
+  ],
+  "data change: dynamic-view, saved 2026-12-07-ce84cfeece, standard, at steps.2.does": [
+    "other words changed: lost [\"PERSON Customer Signs in\",\"SOFTWARE SYSTEM AWS Cognito Checks users\",\"CONTAINER REACT Banking web Shows pages\",\"CON..., gained [\"Customer\",\"Signs in\",\"Person\",\"Cognito\",\"Checks users\",\"Software system, AWS\",\"Banking web\",\"Shows pages\",\"React\",\"..."
+  ],
+  "data change: dynamic-view, saved 2026-12-07-ce84cfeece, standard, at links.4.over": [
+    "other words changed: lost [\"PERSON Customer Signs in\",\"SOFTWARE SYSTEM AWS Cognito Checks users\",\"CONTAINER REACT Banking web Shows pages\",\"CON..., gained [\"Customer\",\"Signs in\",\"Person\",\"Cognito\",\"Checks users\",\"Software system, AWS\",\"Banking web\",\"Shows pages\",\"React\",\"..."
+  ],
+  "data change: dynamic-view, saved 2026-12-07-ce84cfeece, standard, at parts.2.does": [
+    "other words changed: lost [\"PERSON Customer Signs in\",\"SOFTWARE SYSTEM AWS Cognito Checks users\",\"CONTAINER AURORA Ledger Stores data\",\"CONTAIN..., gained [\"Customer\",\"Signs in\",\"Person\",\"Cognito\",\"Checks users\",\"Software system, AWS\",\"Banking web\",\"React\",\"Ledger\",\"Store..."
+  ],
+  "data change: dynamic-view, saved 2026-12-07-ce84cfeece, standard, at scenario": [
+    "other words changed: lost [\"PERSON Customer Signs in\",\"SOFTWARE SYSTEM AWS Cognito Checks users\",\"CONTAINER REACT Banking web Shows pages\",\"CON..., gained [\"Customer\",\"Signs in\",\"Person\",\"Cognito\",\"Checks users\",\"Software system, AWS\",\"Banking web\",\"Shows pages\",\"React\",\"..."
   ]
 }
