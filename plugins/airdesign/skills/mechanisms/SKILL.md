@@ -9,6 +9,9 @@ Read one recipe with `airdesign_read_skill({ name: "mechanism-differential" })`.
 
 - Gears. An open differential: `mechanism-differential`. A manual gearbox: `mechanism-gearbox`.
 - Engines and pumps. One four-stroke cylinder: `mechanism-engine`. A centrifugal pump: `mechanism-pump`. A turbofan: `mechanism-turbofan`.
+- Pumps and cycles. A crank-driven piston pump: `mechanism-piston-pump`. A refrigerator cycle: `mechanism-refrigerator`.
 - Brakes and bearings. A disc brake: `mechanism-brake`. A ball bearing: `mechanism-bearing`.
+- Linkages. Rack-and-pinion steering: `mechanism-steering`. A scissor jack: `mechanism-jack`. A universal joint: `mechanism-universal-joint`. A cam with three followers: `mechanism-cam`.
+- Clocks and locks. An anchor escapement: `mechanism-escapement`. A pin tumbler lock: `mechanism-lock`.
 
 Keep the viewing angle for a cutaway. If you turn a model, check the screenshot. A hidden part loses its label. Read `studio-machined` to change gears and `studio` to change shapes or materials.
