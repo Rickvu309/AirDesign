@@ -82,4 +82,4 @@ update({target, props:{camera:{azimuth:35,elevation:42,lens:85,target:"Balls",ap
 3. Add `pins:[{on:partName,label}]` for three to seven visible parts.
 4. Check `findings({target:slide})` and `screenshot({target:slide})` for joints, labels and focus.
 
-Read `problems` after each insert and apply the fix each one names. `figure-floating`: a part touches nothing, so move it by the vector given. `figure-buried`: a part hides inside an opaque one. `figure-small`: the model covers under 3% of the slide. `figure-pin-off`: a pin's dot hides its part, a pinned part is hidden, or a part behind glass shows through it. A hidden pin names `finish:"ghost"` on the parts in front.
+Read `problems` after each insert and apply the fix each one names. `figure-floating`: a part touches nothing. `figure-buried`: a part hides inside an opaque one. `figure-small`: the model covers under 3% of the slide. `figure-pin-off`: a pin's dot hides its part, or a part behind glass shows through it.
