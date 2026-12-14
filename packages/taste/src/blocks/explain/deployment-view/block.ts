@@ -2,7 +2,8 @@ import { BlockPropertyError, choice, counts, items, text, names } from "../../..
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { deploymentParts, type Host, type Instance } from "./deployment-hosts.js"
-import { bodyFrame, posterPage } from "../../../families/services/index.js"
+import { bodyFrame } from "../../../families/services/index.js"
+import { zonePosterPage } from "../../../families/zones/index.js"
 import { zoneLayout } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 
@@ -128,23 +129,24 @@ export const deploymentView = defineBlock({
     const scope = `deployment in the ${environment.trim()} environment`
     const named = system.trim() === "" ? `D${scope.slice(1)}` : `${system.trim()}: ${scope}`
     if (onPoster)
-      return posterPage(
+      return zonePosterPage(
         kit,
         "Deployment view poster",
-        [
-          { text: title, size: "heading" },
-          { text: named, size: "small" },
-        ],
+        [{ text: title, size: "heading" }],
+        [],
+        split,
         (page) =>
           zoneLayout(
             {
               anatomy: true,
+              frame: named,
               parts: drawn.parts,
               zones: drawn.zones,
               links: drawn.links,
               limits: { most: poster.columns, across: poster.across },
               growth: 1,
               form: "poster",
+              poster: { sheet: true },
               spread: true,
               refuse: split,
             },

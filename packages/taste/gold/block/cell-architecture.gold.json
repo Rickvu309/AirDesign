@@ -166,276 +166,276 @@
   "cases": {
     "poster": {
       "clinical.contrast.standard": {
-        "data": "sha256:f1d305233b2db6b73d0489e17cff279006d55cc16d5e938820ad6b5fcd3e0376",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:a4cc510e29fb8653287d371f1f3bf1d474b02c26cccca59603ef6395499aaa0a",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "cell-architecture: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer roles, or split the key space across two diagrams.",
-            "at": "box"
+            "message": "cell-architecture: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per section of the key space",
+            "at": "size"
           }
         ]
       },
       "clinical.contrast.wide": {
-        "data": "sha256:bccdfdf7a688cd19e1e7aa3c9aa3e57b7a80430344ba673e82989ead277df188",
+        "data": "sha256:1601a18f9a61d0882b343fedbd22c15bbb0162df4fad16437f406741142514a7",
         "by": "no judge",
-        "at": "2026-12-13"
+        "at": "2026-12-14"
       },
       "clinical.dense.standard": {
-        "data": "sha256:f1d305233b2db6b73d0489e17cff279006d55cc16d5e938820ad6b5fcd3e0376",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:a4cc510e29fb8653287d371f1f3bf1d474b02c26cccca59603ef6395499aaa0a",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "cell-architecture: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer roles, or split the key space across two diagrams.",
-            "at": "box"
+            "message": "cell-architecture: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per section of the key space",
+            "at": "size"
           }
         ]
       },
       "clinical.dense.wide": {
-        "data": "sha256:1a44ab4adda4cab7885878d32598a841cb8abbdbe4b4a9b52e3bf9cfa71533d7",
+        "data": "sha256:753560c2fe07901f1c5483112e311fc365698da33f6577387c9e97cef4c2758f",
         "by": "no judge",
-        "at": "2026-12-13"
+        "at": "2026-12-14"
       },
       "clinical.standard": {
-        "data": "sha256:f1d305233b2db6b73d0489e17cff279006d55cc16d5e938820ad6b5fcd3e0376",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:a4cc510e29fb8653287d371f1f3bf1d474b02c26cccca59603ef6395499aaa0a",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "cell-architecture: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer roles, or split the key space across two diagrams.",
-            "at": "box"
+            "message": "cell-architecture: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per section of the key space",
+            "at": "size"
           }
         ]
       },
       "clinical.wide": {
-        "data": "sha256:a9f8438b002aa8e5e00cc1ab3a0713809821ef93761b547aec881139b4bc84b2",
+        "data": "sha256:16ac6bb42f27b40fd141e40a8dbfe706039c7db3edafe850c0c091d0cda4ef27",
         "by": "no judge",
-        "at": "2026-12-13"
+        "at": "2026-12-14"
       },
       "consulting.dense.standard": {
-        "data": "sha256:f1d305233b2db6b73d0489e17cff279006d55cc16d5e938820ad6b5fcd3e0376",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:a4cc510e29fb8653287d371f1f3bf1d474b02c26cccca59603ef6395499aaa0a",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "cell-architecture: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer roles, or split the key space across two diagrams.",
-            "at": "box"
+            "message": "cell-architecture: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per section of the key space",
+            "at": "size"
           }
         ]
       },
       "consulting.dense.wide": {
-        "data": "sha256:e05512dab00eca7b0d397022e2213d2fa74fc1688689590675b7ecd2e6a0fe29",
+        "data": "sha256:5c98798dfefef0e60dfa3fbbd6d723eed1fcbc0ac6d1ed561329d8f5ee876421",
         "by": "no judge",
-        "at": "2026-12-13"
+        "at": "2026-12-14"
       },
       "consulting.standard": {
-        "data": "sha256:f1d305233b2db6b73d0489e17cff279006d55cc16d5e938820ad6b5fcd3e0376",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:a4cc510e29fb8653287d371f1f3bf1d474b02c26cccca59603ef6395499aaa0a",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "cell-architecture: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer roles, or split the key space across two diagrams.",
-            "at": "box"
+            "message": "cell-architecture: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per section of the key space",
+            "at": "size"
           }
         ]
       },
       "consulting.wide": {
-        "data": "sha256:41f9ddb55f9a1c48d9b064b11bd02420af7ce47903b39bb0f5abb177b4fad0aa",
+        "data": "sha256:d09687b7be4cf334f0a37e9ca8a73c66d656aa48c306add3fa28eb48b5418431",
         "by": "no judge",
-        "at": "2026-12-13"
+        "at": "2026-12-14"
       },
       "editorial.research.standard": {
-        "data": "sha256:f1d305233b2db6b73d0489e17cff279006d55cc16d5e938820ad6b5fcd3e0376",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:a4cc510e29fb8653287d371f1f3bf1d474b02c26cccca59603ef6395499aaa0a",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "cell-architecture: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer roles, or split the key space across two diagrams.",
-            "at": "box"
+            "message": "cell-architecture: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per section of the key space",
+            "at": "size"
           }
         ]
       },
       "editorial.research.wide": {
-        "data": "sha256:511a0aaa54bfe452c18ddcf7c4177ef2c63f3babffc54512299a7779fce9bdf3",
+        "data": "sha256:6786ad44eba2e7e4cc856414c1393ccaab435e2bc6f1bffb65f748fe0d4f8530",
         "by": "no judge",
-        "at": "2026-12-13"
+        "at": "2026-12-14"
       },
       "editorial.standard": {
-        "data": "sha256:f1d305233b2db6b73d0489e17cff279006d55cc16d5e938820ad6b5fcd3e0376",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:a4cc510e29fb8653287d371f1f3bf1d474b02c26cccca59603ef6395499aaa0a",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "cell-architecture: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer roles, or split the key space across two diagrams.",
-            "at": "box"
+            "message": "cell-architecture: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per section of the key space",
+            "at": "size"
           }
         ]
       },
       "editorial.wide": {
-        "data": "sha256:0467ad0a971b6a576cbed33caa324580c5aac672741f78b90f81252f1b10ab5d",
+        "data": "sha256:4c66239167142c62bf159ff0b50a7945328fa7abe88d26db75298f6805f7b359",
         "by": "no judge",
-        "at": "2026-12-13"
+        "at": "2026-12-14"
       },
       "house.standard": {
-        "data": "sha256:f1d305233b2db6b73d0489e17cff279006d55cc16d5e938820ad6b5fcd3e0376",
-        "by": "4:3 refusal every theme gives",
-        "at": "2026-12-09",
+        "data": "sha256:a4cc510e29fb8653287d371f1f3bf1d474b02c26cccca59603ef6395499aaa0a",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "cell-architecture: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer roles, or split the key space across two diagrams.",
-            "at": "box"
+            "message": "cell-architecture: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per section of the key space",
+            "at": "size"
           }
         ]
       },
       "house.wide": {
-        "data": "sha256:fedda098b3a7951b454df96abe4f035236383d541cf884deb941276e73b411f6",
+        "data": "sha256:89e9a40a010c27ac22e9d76edc923d6777d9740050a36d6fb38e9b958e2ff6f1",
         "by": "no judge",
-        "at": "2026-12-13"
+        "at": "2026-12-14"
       },
       "midnight.briefing.standard": {
-        "data": "sha256:f1d305233b2db6b73d0489e17cff279006d55cc16d5e938820ad6b5fcd3e0376",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:a4cc510e29fb8653287d371f1f3bf1d474b02c26cccca59603ef6395499aaa0a",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "cell-architecture: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer roles, or split the key space across two diagrams.",
-            "at": "box"
+            "message": "cell-architecture: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per section of the key space",
+            "at": "size"
           }
         ]
       },
       "midnight.briefing.wide": {
-        "data": "sha256:2ea974a72d9d76734c5ddd6aed4e86ef72c6ba4fd9b8a316abfb60ed86fce18a",
+        "data": "sha256:83ca0e636427433bcfaa899b3ba405b91613ec1a889a1e090173f1c88308da15",
         "by": "no judge",
-        "at": "2026-12-13"
+        "at": "2026-12-14"
       },
       "midnight.growth.standard": {
-        "data": "sha256:f1d305233b2db6b73d0489e17cff279006d55cc16d5e938820ad6b5fcd3e0376",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:a4cc510e29fb8653287d371f1f3bf1d474b02c26cccca59603ef6395499aaa0a",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "cell-architecture: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer roles, or split the key space across two diagrams.",
-            "at": "box"
+            "message": "cell-architecture: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per section of the key space",
+            "at": "size"
           }
         ]
       },
       "midnight.growth.wide": {
-        "data": "sha256:6870f8d0151294946d803cbd707af9dfff2418df50a27594a646f62eb9a130d9",
+        "data": "sha256:5b4629dc9729df84b973fc66e7c176e5311fe136118d8b6f15b6fbb9b59a5d76",
         "by": "no judge",
-        "at": "2026-12-13"
+        "at": "2026-12-14"
       },
       "midnight.standard": {
-        "data": "sha256:f1d305233b2db6b73d0489e17cff279006d55cc16d5e938820ad6b5fcd3e0376",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:a4cc510e29fb8653287d371f1f3bf1d474b02c26cccca59603ef6395499aaa0a",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "cell-architecture: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer roles, or split the key space across two diagrams.",
-            "at": "box"
+            "message": "cell-architecture: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per section of the key space",
+            "at": "size"
           }
         ]
       },
       "midnight.wide": {
-        "data": "sha256:0446106e42cce4295e5cfbe6c0bd33f20cc9172d2cdf910212b4269c1846373b",
+        "data": "sha256:8852357bbfc6f44ecdf3f1f70eef1d5a635e4c26159fb518c7fe2d93e567fb92",
         "by": "no judge",
-        "at": "2026-12-13"
+        "at": "2026-12-14"
       },
       "neutral.calm.standard": {
-        "data": "sha256:f1d305233b2db6b73d0489e17cff279006d55cc16d5e938820ad6b5fcd3e0376",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:a4cc510e29fb8653287d371f1f3bf1d474b02c26cccca59603ef6395499aaa0a",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "cell-architecture: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer roles, or split the key space across two diagrams.",
-            "at": "box"
+            "message": "cell-architecture: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per section of the key space",
+            "at": "size"
           }
         ]
       },
       "neutral.calm.wide": {
-        "data": "sha256:232652f0b5e46925b31d408144ec13db48579c2ead7a0176a923a5377ffeb278",
+        "data": "sha256:15f596f72a303a6c65286724801ad119c5dabfe9a22b4555ce1040b80df95a71",
         "by": "no judge",
-        "at": "2026-12-13"
+        "at": "2026-12-14"
       },
       "neutral.dense.standard": {
-        "data": "sha256:f1d305233b2db6b73d0489e17cff279006d55cc16d5e938820ad6b5fcd3e0376",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:a4cc510e29fb8653287d371f1f3bf1d474b02c26cccca59603ef6395499aaa0a",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "cell-architecture: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer roles, or split the key space across two diagrams.",
-            "at": "box"
+            "message": "cell-architecture: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per section of the key space",
+            "at": "size"
           }
         ]
       },
       "neutral.dense.wide": {
-        "data": "sha256:537e6947d5e00d7674daf8a41320ed0856b74948d538413386808111da18f44b",
+        "data": "sha256:8986caaaf7c7c6c67b118cbcb80a18c4367931d2db190590eca900b995160cf4",
         "by": "no judge",
-        "at": "2026-12-13"
+        "at": "2026-12-14"
       },
       "neutral.standard": {
-        "data": "sha256:f1d305233b2db6b73d0489e17cff279006d55cc16d5e938820ad6b5fcd3e0376",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:a4cc510e29fb8653287d371f1f3bf1d474b02c26cccca59603ef6395499aaa0a",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "cell-architecture: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer roles, or split the key space across two diagrams.",
-            "at": "box"
+            "message": "cell-architecture: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per section of the key space",
+            "at": "size"
           }
         ]
       },
       "neutral.wide": {
-        "data": "sha256:2e2e6386a1d6645cefeb363e6db0fc74e8547e85231f801b947da77d1c31e801",
+        "data": "sha256:2bcd362ec6674da1bdbd76439c671107ab294b6c686dd9eec5afd41ac585a6db",
         "by": "no judge",
-        "at": "2026-12-13"
+        "at": "2026-12-14"
       },
       "technical.dense.standard": {
-        "data": "sha256:f1d305233b2db6b73d0489e17cff279006d55cc16d5e938820ad6b5fcd3e0376",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:a4cc510e29fb8653287d371f1f3bf1d474b02c26cccca59603ef6395499aaa0a",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "cell-architecture: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer roles, or split the key space across two diagrams.",
-            "at": "box"
+            "message": "cell-architecture: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per section of the key space",
+            "at": "size"
           }
         ]
       },
       "technical.dense.wide": {
-        "data": "sha256:6b7d8abe51b2e241d7e7259f51cec63a823b6dd8e01ff062483b77c2e784a172",
+        "data": "sha256:0eb546062836688c702baccb9833daa662f311fe7b6caf5e7a96254cc84f30af",
         "by": "no judge",
-        "at": "2026-12-13"
+        "at": "2026-12-14"
       },
       "technical.standard": {
-        "data": "sha256:f1d305233b2db6b73d0489e17cff279006d55cc16d5e938820ad6b5fcd3e0376",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:a4cc510e29fb8653287d371f1f3bf1d474b02c26cccca59603ef6395499aaa0a",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "cell-architecture: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer roles, or split the key space across two diagrams.",
-            "at": "box"
+            "message": "cell-architecture: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per section of the key space",
+            "at": "size"
           }
         ]
       },
       "technical.wide": {
-        "data": "sha256:1ba3dbafe77e5beb2e204beddf991cd172d16634fbce10cca007a5f9f8f45656",
+        "data": "sha256:7d73d0f7911b57fe55bf34bb1968194619cb4cbb2eb81ca5110148efae710877",
         "by": "no judge",
-        "at": "2026-12-13"
+        "at": "2026-12-14"
       }
     }
   }

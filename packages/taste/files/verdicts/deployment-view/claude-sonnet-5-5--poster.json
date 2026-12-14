@@ -1,61 +1,41 @@
 {
   "block": "deployment-view",
   "variant": "poster",
-  "definition": "sha256:ecbc3d1b8951e62376bdd17c257692c933c1b71d14655460cd0a1c8bdfa1744c",
-  "checklist": "sha256:06507201a73d28019452782634a6394f2ea9e8527f6a0e2694cec7de1a2032c9",
+  "definition": "sha256:18b8e010e50ce3f4c8cca5c99831f8a59f55edc9ff242f5ffd9f51d399e5b0de",
+  "checklist": "sha256:1669a6a577e214e3eb100c2b65bdada72ae2eec109eb2b909529b4af87c1c5ff",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:3d107491dba34e8469a6a3a660b8246993e99e3b9082a309143595ef73de1254"
+    "house": "sha256:78cb730c57361b33bd3129ecd61684352c167002cbc413a8b770877e12b2edc4"
   },
   "answers": {
     "house": {
       "deployment-view-environment": {
         "answer": "yes",
-        "evidence": "The subtitle 'Internet banking system: deployment in the Production environment' names the view, the system and a single environment, under a headline about two Linux servers, three Fargate tasks and one Aurora Primary."
+        "evidence": "Title describes the deployment; the caption beneath reads 'AWS region eu-west-1, Internet banking system: deployment in the Production environment', naming the system and one environment."
       },
       "deployment-view-host-tree": {
         "answer": "yes",
-        "evidence": "Dotted boxes nest AWS region eu-west-1, the VPC, then Linux servers ×2, AWS Fargate ×3 and the Amazon Aurora cluster with Primary ×1 and Replica ×1, each enclosing its CONTAINER cards."
+        "evidence": "Nested outlined frames show a VPC containing 'Linux servers ×2', 'AWS Fargate ×3' and an 'Amazon Aurora cluster' with Primary and Replica frames; the instance cards sit inside the frame of the node running them."
       },
       "deployment-view-container-instance": {
         "answer": "yes",
-        "evidence": "Each grey card is tagged CONTAINER with a bold name such as 'Envoy proxy' and '1 per host', and sits inside a separately headed node like 'AWS Fargate ×3'."
+        "evidence": "Each instance card has a name, a '1 per host' line and a 'Container, NGINX/Envoy/Java/PostgreSQL' type line, and it sits inside a titled node frame, so instance, container type and host are separate."
       },
       "deployment-view-instance-count": {
         "answer": "yes",
-        "evidence": "Node headings give host counts (×2, ×3, Primary ×1, Replica ×1) while every card says '1 per host', so per-host instances and host counts are written apart."
+        "evidence": "Host counts appear in frame titles ('Linux servers ×2', 'AWS Fargate ×3', 'Primary ×1', 'Replica ×1') while each card states '1 per host', so the two counts are distinct."
       },
       "deployment-view-runtime-level": {
         "answer": "yes",
-        "evidence": "Icon-marked typed nodes (AWS region, Virtual private cloud, Linux servers, AWS Fargate, Amazon Aurora cluster, Primary, Replica) locate the instances and the HTTPS, SQL and Aurora storage links show runtime dependencies."
+        "evidence": "Typed nodes are drawn as frames: Virtual private cloud (VPC), Linux servers, AWS Fargate and Amazon Aurora cluster, which locate the instances and show the Aurora storage that copies each write to the replica."
       },
       "deployment-view-key": {
         "answer": "n/a",
-        "evidence": "No unlabelled mark: grey arrows are labelled HTTPS, SQL and Aurora storage, dotted node borders are titled (Linux servers ×2, AWS Fargate ×3, Primary ×1, Replica ×1), and tiles are tagged CONTAINER with '1 per host'."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "'HTTPS' sits on the arrow from Web application to API application, 'SQL' on the arrow into PostgreSQL primary and 'Aurora storage' on the arrow to PostgreSQL replica."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The headline's 'Linux servers', 'AWS Fargate tasks' and 'Amazon Aurora Primary' reuse the node headings 'Linux servers ×2', 'AWS Fargate ×3' and 'Primary ×1' in the Amazon Aurora cluster."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with category labels; the slide shows nested dotted node frames with grey container cards joined by three arrows."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "VPC appears right after 'Virtual private cloud', and HTTPS, SQL, Java and NGINX are standard names, so no new short form is invented."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Black bold names and regular text on pale grey cards or white, plus black arrow labels such as 'Aurora storage', are well above 4.5:1."
+        "evidence": "No unlabelled mark is present: every arrow carries a label (Calls the API/HTTPS, Reads and writes data/SQL, Copies each write/Aurora storage) and every frame border has its title, with plain grey lines throughout."
       }
     }
   },
@@ -408,6 +388,62 @@
           "deployment-view-key": {
             "answer": "n/a",
             "evidence": "No unlabelled mark needs a key: the three grey arrows carry 'HTTPS', 'SQL' and 'Aurora storage' text beside them, and the dotted frames each carry a node heading."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'HTTPS' sits on the arrow from Web application to API application, 'SQL' on the arrow into PostgreSQL primary and 'Aurora storage' on the arrow to PostgreSQL replica."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The headline's 'Linux servers', 'AWS Fargate tasks' and 'Amazon Aurora Primary' reuse the node headings 'Linux servers ×2', 'AWS Fargate ×3' and 'Primary ×1' in the Amazon Aurora cluster."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels; the slide shows nested dotted node frames with grey container cards joined by three arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "VPC appears right after 'Virtual private cloud', and HTTPS, SQL, Java and NGINX are standard names, so no new short form is invented."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black bold names and regular text on pale grey cards or white, plus black arrow labels such as 'Aurora storage', are well above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:ecbc3d1b8951e62376bdd17c257692c933c1b71d14655460cd0a1c8bdfa1744c",
+      "checklist": "sha256:06507201a73d28019452782634a6394f2ea9e8527f6a0e2694cec7de1a2032c9",
+      "images": {
+        "house": "sha256:3d107491dba34e8469a6a3a660b8246993e99e3b9082a309143595ef73de1254"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "deployment-view-environment": {
+            "answer": "yes",
+            "evidence": "The subtitle 'Internet banking system: deployment in the Production environment' names the view, the system and a single environment, under a headline about two Linux servers, three Fargate tasks and one Aurora Primary."
+          },
+          "deployment-view-host-tree": {
+            "answer": "yes",
+            "evidence": "Dotted boxes nest AWS region eu-west-1, the VPC, then Linux servers ×2, AWS Fargate ×3 and the Amazon Aurora cluster with Primary ×1 and Replica ×1, each enclosing its CONTAINER cards."
+          },
+          "deployment-view-container-instance": {
+            "answer": "yes",
+            "evidence": "Each grey card is tagged CONTAINER with a bold name such as 'Envoy proxy' and '1 per host', and sits inside a separately headed node like 'AWS Fargate ×3'."
+          },
+          "deployment-view-instance-count": {
+            "answer": "yes",
+            "evidence": "Node headings give host counts (×2, ×3, Primary ×1, Replica ×1) while every card says '1 per host', so per-host instances and host counts are written apart."
+          },
+          "deployment-view-runtime-level": {
+            "answer": "yes",
+            "evidence": "Icon-marked typed nodes (AWS region, Virtual private cloud, Linux servers, AWS Fargate, Amazon Aurora cluster, Primary, Replica) locate the instances and the HTTPS, SQL and Aurora storage links show runtime dependencies."
+          },
+          "deployment-view-key": {
+            "answer": "n/a",
+            "evidence": "No unlabelled mark: grey arrows are labelled HTTPS, SQL and Aurora storage, dotted node borders are titled (Linux servers ×2, AWS Fargate ×3, Primary ×1, Replica ×1), and tiles are tagged CONTAINER with '1 per host'."
           },
           "label-identifies-target": {
             "answer": "yes",

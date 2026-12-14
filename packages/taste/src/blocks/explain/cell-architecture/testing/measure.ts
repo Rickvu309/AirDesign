@@ -34,11 +34,14 @@ export const cellArchitecture = {
     const cells = cellsOf(layers)
     return cells.slice(1).map((cell, at) => cell.y - cells[at]!.y - cells[at]!.h)
   },
-  "cell-architecture-zone-padding": (layers: readonly Layer[]) => {
-    const cards = [...new Set(linkedCards(layers).flat())].map(({ box }) => box)
-    return cellsOf(layers).flatMap((cell) => {
-      const inside = cards.filter((card) => holds(cell, card))
-      return inside.length === 0 ? [] : [Math.min(...inside.map(({ x }) => x - cell.x))]
-    })
-  },
+  "cell-architecture-zone-padding": cellPadding,
+  "cell-architecture-poster-zone-padding": cellPadding,
+}
+
+function cellPadding(layers: readonly Layer[]) {
+  const cards = [...new Set(linkedCards(layers).flat())].map(({ box }) => box)
+  return cellsOf(layers).flatMap((cell) => {
+    const inside = cards.filter((card) => holds(cell, card))
+    return inside.length === 0 ? [] : [Math.min(...inside.map(({ x }) => x - cell.x))]
+  })
 }

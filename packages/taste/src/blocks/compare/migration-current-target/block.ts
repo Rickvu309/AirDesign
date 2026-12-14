@@ -6,7 +6,6 @@ import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { migrationPoster, poster } from "./poster.js"
 import { zoneLayout, type ZonePart } from "../../../families/zones/index.js"
-import type { PosterMark } from "../../../families/zones/index.js"
 
 const limits = counts({ zones: 4, standardZones: 3, id: 4 })
 const flat = { t: 0, r: 0, b: 0, l: 0 }
@@ -282,11 +281,11 @@ export const migrationCurrentTarget = defineBlock({
       if (zones.length > poster.zones) cut("zones", `the poster takes up to ${String(poster.zones)} zones`)
       if (current.length > poster.panel) cut("current", `the poster takes up to ${String(poster.panel)} parts a panel`)
       if (target.length > poster.panel) cut("target", `the poster takes up to ${String(poster.panel)} parts a panel`)
-      const marks: readonly PosterMark[] = [
-        { mark: "words", words: "ID: one part in both states" },
-        ...used.map((status) => ({ mark: "words" as const, words: `${status}: ${meaning[status]}` })),
-      ]
-      return migrationPoster({ title, parts, panels, marks }, refuse, kit)
+      return migrationPoster(
+        { title, zones, current, target, meanings: used.map((status) => `${status}: ${meaning[status]}`) },
+        refuse,
+        kit,
+      )
     }
     const { child } = zoneLayout(
       {

@@ -128,7 +128,18 @@
       "min": 17,
       "max": 27,
       "unit": "px",
-      "basis": "Measured, no published source. Observed sampled extent in 3 published diagrams. Raster-derived ink is distinct from nominal type size. Insets and gaps are nearest-pixel readings at half scale before doubling. The AWS cluster deployment is the density model. NIST supports fabrics and storage meaning. None of the three establishes a printed per-partition count convention."
+      "basis": "Measured, no published source. Observed sampled extent in 3 published diagrams. Raster-derived ink is distinct from nominal type size. Insets and gaps are nearest-pixel readings at half scale before doubling. The AWS cluster deployment is the density model. NIST supports fabrics and storage meaning. None of the three establishes a printed per-partition count convention. The poster form is measured by hpc-cluster-poster-name-size instead: this measure reads the slide's name words, and the poster sets names larger under its own range.",
+      "applicability": ["default"]
+    },
+    {
+      "id": "hpc-cluster-poster-name-size",
+      "what": "Visible size of a representative element-name line",
+      "how": "Fit the complete figure to 1920 × 1080 at its native aspect ratio. Measure the vertical ink bounds of one body name line, excluding the type and descriptor. Where an example has only group names or symbolic items, use a named group as indicated. The result is rendered ink height in px.",
+      "min": 17,
+      "max": 32,
+      "unit": "px",
+      "basis": "Poster form only. The lower bound is the 3 published diagrams' smallest name. The upper bound comes from the poster target: spec amendment 17 sets part names at 32 px and 600 weight, and the product mockup of the dynamic-view poster (House, 1920 by 1080) draws Client, Cognito and S3 at 32 px. A larger name is a fault to fix in the drawing.",
+      "applicability": ["poster"]
     },
     {
       "id": "hpc-cluster-element-gap",
@@ -137,7 +148,8 @@
       "min": 26,
       "max": 176,
       "unit": "px",
-      "basis": "Measured, no published source. Observed sampled extent in 3 published diagrams. Raster-derived ink is distinct from nominal type size. Insets and gaps are nearest-pixel readings at half scale before doubling. The AWS cluster deployment is the density model. NIST supports fabrics and storage meaning. None of the three establishes a printed per-partition count convention."
+      "basis": "Measured, no published source. Observed sampled extent in 3 published diagrams. Raster-derived ink is distinct from nominal type size. Insets and gaps are nearest-pixel readings at half scale before doubling. The AWS cluster deployment is the density model. NIST supports fabrics and storage meaning. None of the three establishes a printed per-partition count convention. The poster form is not measured: it sets each partition's name, count and instance type beside its tile, so the distance between two tile frames on a row holds those words and is not clear space between bodies.",
+      "applicability": ["default"]
     }
   ]
 }

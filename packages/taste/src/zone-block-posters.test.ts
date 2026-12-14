@@ -93,23 +93,23 @@ describe.each(names)("%s at poster size", (name) => {
 })
 
 describe.each(stepped)("%s poster steps", (name) => {
-  it("keeps the key to the marks nothing labels in place", () => {
-    const keys = textsNamed(laid(name, sample(name)), /^Key words \d+$/)
-    expect(keys.filter((words) => !words.startsWith("Unlabelled line: "))).toEqual(
-      name === "high-availability"
-        ? []
-        : [expect.stringMatching(/^Dashed frame: /), expect.stringMatching(/^Numbered step /)],
-    )
+  it("draws no key, since every mark is labelled where it stands", () => {
+    expect(textsNamed(laid(name, sample(name)), /^Key/)).toEqual([])
   })
 
-  it("writes each Steps entry from its link's action and how it travels", () => {
-    const steps = textsNamed(laid(name, sample(name)), /^Step \d+ description$/)
+  it("writes each lit hop's action and transport beside its own line, with no steps list", () => {
+    const drawn = laid(name, sample(name))
+    expect(textsNamed(drawn, /^Step \d+ description$/)).toEqual([])
     const path = sample(name).path as readonly string[]
-    expect(steps).toHaveLength(path.length - 1)
     const links = sample(name).links as readonly { from: string; to: string; says?: string; over: string }[]
     path.slice(1).forEach((to, at) => {
       const link = links.find((each) => each.from === path[at] && each.to === to)!
-      expect(steps[at]?.replaceAll("\u00a0", " ")).toBe(`${link.says} (${link.over})`)
+      const words = (part: string) =>
+        textsNamed(drawn, new RegExp(`^${link.from} to ${link.to} ${part}$`)).map((said) =>
+          said.replaceAll("\u00a0", " ").replaceAll("\n", " "),
+        )
+      expect(words("action")).toEqual([link.says])
+      expect(words("protocol")).toEqual([link.over])
     })
   })
 
@@ -158,8 +158,9 @@ describe("hybrid-connectivity poster limits", () => {
   })
 
   it("draws the backup condition on the backup link", () => {
-    const labels = textsNamed(laid("hybrid-connectivity", props), /^VPN device to VPN gateway( protocol)?$/)
-    expect(labels.some((label) => label.replaceAll("\n", " ").startsWith("Takes over on failure IPsec VPN"))).toBe(true)
+    const drawn = laid("hybrid-connectivity", props)
+    expect(textsNamed(drawn, /^VPN device to VPN gateway action$/)).toEqual(["Takes over on failure"])
+    expect(textsNamed(drawn, /^VPN device to VPN gateway protocol$/)).toEqual(["IPsec VPN, 1.25 Gbps"])
   })
 })
 
@@ -233,8 +234,9 @@ describe("high-availability poster limits", () => {
   })
 
   it("draws the health condition on a link off the route", () => {
-    const labels = textsNamed(laid("high-availability", props), /protocol$/).map((label) => label.replaceAll("\n", " "))
-    expect(labels).toContain("If alive HTTP")
+    const drawn = laid("high-availability", props)
+    expect(textsNamed(drawn, /^Checkout balancer to Web 1c action$/)).toEqual(["If alive"])
+    expect(textsNamed(drawn, /^Checkout balancer to Web 1c protocol$/)).toEqual(["HTTP"])
   })
 })
 

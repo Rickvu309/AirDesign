@@ -132,7 +132,8 @@
       "min": 28,
       "max": 114,
       "unit": "px",
-      "basis": "Measured, no published source. Observed sampled extent in 4 published diagrams. Raster-derived ink is distinct from nominal type size. Insets and gaps are nearest-pixel readings at half scale before doubling. The expert diagrams cover different slices. No single one demonstrates the complete selector, placement, namespace and control-plane signature."
+      "basis": "Measured, no published source. Observed sampled extent in 4 published diagrams. Raster-derived ink is distinct from nominal type size. Insets and gaps are nearest-pixel readings at half scale before doubling. The expert diagrams cover different slices. No single one demonstrates the complete selector, placement, namespace and control-plane signature. The poster form is not measured: it draws node groups as aligned row labels across the namespace fields (spec amendment 19, never two crossing enclosures), so there is no node-group box whose gap this reads.",
+      "applicability": ["default"]
     },
     {
       "id": "kubernetes-cluster-zone-padding",
@@ -141,7 +142,8 @@
       "min": 16,
       "max": 84,
       "unit": "px",
-      "basis": "Measured, no published source. Observed sampled extent in 4 published diagrams. Raster-derived ink is distinct from nominal type size. Insets and gaps are nearest-pixel readings at half scale before doubling. The expert diagrams cover different slices. No single one demonstrates the complete selector, placement, namespace and control-plane signature."
+      "basis": "Measured, no published source. Observed sampled extent in 4 published diagrams. Raster-derived ink is distinct from nominal type size. Insets and gaps are nearest-pixel readings at half scale before doubling. The expert diagrams cover different slices. No single one demonstrates the complete selector, placement, namespace and control-plane signature. The poster form is not measured: it names the cluster in the heading line over the whole page instead of drawing a cluster enclosure, so there is no cluster edge to measure the namespace inset from.",
+      "applicability": ["default"]
     }
   ]
 }

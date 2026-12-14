@@ -166,274 +166,274 @@
   "cases": {
     "poster": {
       "clinical.contrast.standard": {
-        "data": "sha256:924a858e2436530de0df5fca823cdb1f2f56ca79bd74180aa674c012a9e21ae8",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:92bc7e1413d97ad775a1c1f50aab801f9c253e44173aaec0954ba6574e0ff178",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "deployment-view: this needs 1760 px of width and the slide holds 1440 px. Use shorter host names, fewer instances, or split the deployment by host group.",
-            "at": "box"
+            "message": "deployment-view: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per host group",
+            "at": "size"
           }
         ]
       },
       "clinical.contrast.wide": {
-        "data": "sha256:b6b0d160273cccdf249cd9899ee8fb5630396d737b78dc6f302cb63de6f04039",
+        "data": "sha256:8407ad85088f9ba462070434f4f222445c07bc2abe809457c14f0f613f19c704",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "clinical.dense.standard": {
-        "data": "sha256:924a858e2436530de0df5fca823cdb1f2f56ca79bd74180aa674c012a9e21ae8",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:92bc7e1413d97ad775a1c1f50aab801f9c253e44173aaec0954ba6574e0ff178",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "deployment-view: this needs 1760 px of width and the slide holds 1440 px. Use shorter host names, fewer instances, or split the deployment by host group.",
-            "at": "box"
+            "message": "deployment-view: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per host group",
+            "at": "size"
           }
         ]
       },
       "clinical.dense.wide": {
-        "data": "sha256:305461d8427daf1eae23c8cded7265b17b43f5551e242861bc3fd2c5fd11e9ab",
+        "data": "sha256:757aaf2f0c55444d73d9cc607d0200b295e4dfcd2b93fd79bf5fe30207cfcf36",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "clinical.standard": {
-        "data": "sha256:924a858e2436530de0df5fca823cdb1f2f56ca79bd74180aa674c012a9e21ae8",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:92bc7e1413d97ad775a1c1f50aab801f9c253e44173aaec0954ba6574e0ff178",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "deployment-view: this needs 1760 px of width and the slide holds 1440 px. Use shorter host names, fewer instances, or split the deployment by host group.",
-            "at": "box"
+            "message": "deployment-view: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per host group",
+            "at": "size"
           }
         ]
       },
       "clinical.wide": {
-        "data": "sha256:9a91d73a55afba789e9816d7c5c1a186c1e6ef863ed9b1a8e5b9dd53652fa077",
+        "data": "sha256:470eac9bf73c2e4abb9d507f3ad69dd18ddcaf0883b1c32d680385091bab324a",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "consulting.dense.standard": {
-        "data": "sha256:924a858e2436530de0df5fca823cdb1f2f56ca79bd74180aa674c012a9e21ae8",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:92bc7e1413d97ad775a1c1f50aab801f9c253e44173aaec0954ba6574e0ff178",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "deployment-view: this needs 1760 px of width and the slide holds 1440 px. Use shorter host names, fewer instances, or split the deployment by host group.",
-            "at": "box"
+            "message": "deployment-view: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per host group",
+            "at": "size"
           }
         ]
       },
       "consulting.dense.wide": {
-        "data": "sha256:d72683d5025b9217a01581f26ef8f1b1672670db2903dc76af59d9906f72fb65",
+        "data": "sha256:b5d30a05c4b47d72786b4228340471ad1c77cd14d73c1187dce4f7214c4abdb4",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "consulting.standard": {
-        "data": "sha256:924a858e2436530de0df5fca823cdb1f2f56ca79bd74180aa674c012a9e21ae8",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:92bc7e1413d97ad775a1c1f50aab801f9c253e44173aaec0954ba6574e0ff178",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "deployment-view: this needs 1760 px of width and the slide holds 1440 px. Use shorter host names, fewer instances, or split the deployment by host group.",
-            "at": "box"
+            "message": "deployment-view: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per host group",
+            "at": "size"
           }
         ]
       },
       "consulting.wide": {
-        "data": "sha256:e904660013402fd1955789450f2662c5fe3c7b89dc44267814d70efaecdfd661",
+        "data": "sha256:4faa8f46797222d482e270b64c142623a6ccaea78f59ead63cea34a2479cd606",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "editorial.research.standard": {
-        "data": "sha256:924a858e2436530de0df5fca823cdb1f2f56ca79bd74180aa674c012a9e21ae8",
-        "by": "no judge",
+        "data": "sha256:92bc7e1413d97ad775a1c1f50aab801f9c253e44173aaec0954ba6574e0ff178",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
         "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "deployment-view: this needs 1760 px of width and the slide holds 1440 px. Use shorter host names, fewer instances, or split the deployment by host group.",
-            "at": "box"
+            "message": "deployment-view: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per host group",
+            "at": "size"
           }
         ]
       },
       "editorial.research.wide": {
-        "data": "sha256:4938da3ceedfc9294ee05f8f50e659c0f7bb1c9d1357817a634d419be7154d48",
+        "data": "sha256:adc84f820788fe28f7926aa3a944786c89f26b53dea30ffc58db4c66183fceb7",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "editorial.standard": {
-        "data": "sha256:924a858e2436530de0df5fca823cdb1f2f56ca79bd74180aa674c012a9e21ae8",
-        "by": "no judge",
+        "data": "sha256:92bc7e1413d97ad775a1c1f50aab801f9c253e44173aaec0954ba6574e0ff178",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
         "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "deployment-view: this needs 1760 px of width and the slide holds 1440 px. Use shorter host names, fewer instances, or split the deployment by host group.",
-            "at": "box"
+            "message": "deployment-view: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per host group",
+            "at": "size"
           }
         ]
       },
       "editorial.wide": {
-        "data": "sha256:4938da3ceedfc9294ee05f8f50e659c0f7bb1c9d1357817a634d419be7154d48",
+        "data": "sha256:adc84f820788fe28f7926aa3a944786c89f26b53dea30ffc58db4c66183fceb7",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "house.standard": {
-        "data": "sha256:924a858e2436530de0df5fca823cdb1f2f56ca79bd74180aa674c012a9e21ae8",
-        "by": "4:3 refusal every theme gives",
-        "at": "2026-12-09",
+        "data": "sha256:92bc7e1413d97ad775a1c1f50aab801f9c253e44173aaec0954ba6574e0ff178",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "deployment-view: this needs 1760 px of width and the slide holds 1440 px. Use shorter host names, fewer instances, or split the deployment by host group.",
-            "at": "box"
+            "message": "deployment-view: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per host group",
+            "at": "size"
           }
         ]
       },
       "house.wide": {
-        "data": "sha256:c6f2c2b1ebc6436aec692d0aed433916350d264930d325540caa4ab76e2efa14",
+        "data": "sha256:cd14e3f7077dceacd293b9b2a1dcd251cb86a70a629b14151f852044c68e742d",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "midnight.briefing.standard": {
-        "data": "sha256:924a858e2436530de0df5fca823cdb1f2f56ca79bd74180aa674c012a9e21ae8",
-        "by": "no judge",
+        "data": "sha256:92bc7e1413d97ad775a1c1f50aab801f9c253e44173aaec0954ba6574e0ff178",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
         "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "deployment-view: this needs 1760 px of width and the slide holds 1440 px. Use shorter host names, fewer instances, or split the deployment by host group.",
-            "at": "box"
+            "message": "deployment-view: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per host group",
+            "at": "size"
           }
         ]
       },
       "midnight.briefing.wide": {
-        "data": "sha256:ca716e877c25c3ecda4078e3244eab8fef53f1d88d76a496dbece00774a86caf",
+        "data": "sha256:a5b72d989c891204963b166b5524bbde86ef1c9565a2dda5ce719f610ed10f71",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "midnight.growth.standard": {
-        "data": "sha256:924a858e2436530de0df5fca823cdb1f2f56ca79bd74180aa674c012a9e21ae8",
-        "by": "no judge",
+        "data": "sha256:92bc7e1413d97ad775a1c1f50aab801f9c253e44173aaec0954ba6574e0ff178",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
         "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "deployment-view: this needs 1760 px of width and the slide holds 1440 px. Use shorter host names, fewer instances, or split the deployment by host group.",
-            "at": "box"
+            "message": "deployment-view: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per host group",
+            "at": "size"
           }
         ]
       },
       "midnight.growth.wide": {
-        "data": "sha256:d8707928caa2af5bf71120ed1012bdf8cdb76d867d785bf710b171bf77f36184",
+        "data": "sha256:80217e32f5fd0cc623109de6b767895012376bf1a56f6599fb794f590d9234bc",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "midnight.standard": {
-        "data": "sha256:924a858e2436530de0df5fca823cdb1f2f56ca79bd74180aa674c012a9e21ae8",
-        "by": "no judge",
+        "data": "sha256:92bc7e1413d97ad775a1c1f50aab801f9c253e44173aaec0954ba6574e0ff178",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
         "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "deployment-view: this needs 1760 px of width and the slide holds 1440 px. Use shorter host names, fewer instances, or split the deployment by host group.",
-            "at": "box"
+            "message": "deployment-view: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per host group",
+            "at": "size"
           }
         ]
       },
       "midnight.wide": {
-        "data": "sha256:d8707928caa2af5bf71120ed1012bdf8cdb76d867d785bf710b171bf77f36184",
+        "data": "sha256:80217e32f5fd0cc623109de6b767895012376bf1a56f6599fb794f590d9234bc",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "neutral.calm.standard": {
-        "data": "sha256:924a858e2436530de0df5fca823cdb1f2f56ca79bd74180aa674c012a9e21ae8",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:92bc7e1413d97ad775a1c1f50aab801f9c253e44173aaec0954ba6574e0ff178",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "deployment-view: this needs 1760 px of width and the slide holds 1440 px. Use shorter host names, fewer instances, or split the deployment by host group.",
-            "at": "box"
+            "message": "deployment-view: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per host group",
+            "at": "size"
           }
         ]
       },
       "neutral.calm.wide": {
-        "data": "sha256:95d000ca5da2f96c269d8d6c7f7d4384f1927916b82cded89065e6309e39aff3",
+        "data": "sha256:2557375cf7376e14af74fa5436a81d748f31f4b295346ca232edb57c4e2466bc",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "neutral.dense.standard": {
-        "data": "sha256:924a858e2436530de0df5fca823cdb1f2f56ca79bd74180aa674c012a9e21ae8",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:92bc7e1413d97ad775a1c1f50aab801f9c253e44173aaec0954ba6574e0ff178",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "deployment-view: this needs 1760 px of width and the slide holds 1440 px. Use shorter host names, fewer instances, or split the deployment by host group.",
-            "at": "box"
+            "message": "deployment-view: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per host group",
+            "at": "size"
           }
         ]
       },
       "neutral.dense.wide": {
-        "data": "sha256:aa5569af54bdc8c64b89b587e77ce8acb71af932181ed03431ca61fbef52cee4",
+        "data": "sha256:dc4672ad7a2c2abc38711ecec0659029d14803cb124b15c69cdc5287ff42675c",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "neutral.standard": {
-        "data": "sha256:924a858e2436530de0df5fca823cdb1f2f56ca79bd74180aa674c012a9e21ae8",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:92bc7e1413d97ad775a1c1f50aab801f9c253e44173aaec0954ba6574e0ff178",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "deployment-view: this needs 1760 px of width and the slide holds 1440 px. Use shorter host names, fewer instances, or split the deployment by host group.",
-            "at": "box"
+            "message": "deployment-view: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per host group",
+            "at": "size"
           }
         ]
       },
       "neutral.wide": {
-        "data": "sha256:95d000ca5da2f96c269d8d6c7f7d4384f1927916b82cded89065e6309e39aff3",
+        "data": "sha256:2557375cf7376e14af74fa5436a81d748f31f4b295346ca232edb57c4e2466bc",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "technical.dense.standard": {
-        "data": "sha256:924a858e2436530de0df5fca823cdb1f2f56ca79bd74180aa674c012a9e21ae8",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:92bc7e1413d97ad775a1c1f50aab801f9c253e44173aaec0954ba6574e0ff178",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "deployment-view: this needs 1760 px of width and the slide holds 1440 px. Use shorter host names, fewer instances, or split the deployment by host group.",
-            "at": "box"
+            "message": "deployment-view: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per host group",
+            "at": "size"
           }
         ]
       },
       "technical.dense.wide": {
-        "data": "sha256:7739e79e14b1960cc35c6b44aef3baee6285dcd51415656d99493c373a04df2c",
+        "data": "sha256:07801a2bab341291e4ed10f8cd9a613d4a2a9a32ecb952d96c3a5e7319d36ca7",
         "by": "no judge",
         "at": "2026-12-13"
       },
       "technical.standard": {
-        "data": "sha256:924a858e2436530de0df5fca823cdb1f2f56ca79bd74180aa674c012a9e21ae8",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:92bc7e1413d97ad775a1c1f50aab801f9c253e44173aaec0954ba6574e0ff178",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "deployment-view: this needs 1760 px of width and the slide holds 1440 px. Use shorter host names, fewer instances, or split the deployment by host group.",
-            "at": "box"
+            "message": "deployment-view: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per host group",
+            "at": "size"
           }
         ]
       },
       "technical.wide": {
-        "data": "sha256:f5e87fbcc040edc44cf9b95258107b189dcc47985bce844a39ca0de9fb97da12",
+        "data": "sha256:71f2e32c7347c0d7086f65cb9458a0f3a73fd7f1e621756d5dd3f71179c9b64a",
         "by": "no judge",
         "at": "2026-12-13"
       }

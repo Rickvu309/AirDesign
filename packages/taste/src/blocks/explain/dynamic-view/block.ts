@@ -1,6 +1,5 @@
 import { choice, counts, filled, items } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { posterFills } from "../../../families/zones/index.js"
 import { checkStepInput, checkSteps, refusal, stepRoute } from "../../../families/flows/index.js"
 import { zoneLayout, type ZoneLink } from "../../../families/zones/index.js"
 import { zonePosterPage } from "../../../families/zones/index.js"
@@ -38,7 +37,6 @@ export const dynamicView = defineBlock({
   guidance:
     "Name the system or container in view and label each part Person, Software system, Container or Component. Put components inside the named container in a component view. Use parts and zones from the static view. Each numbered step repeats an existing link’s from and to. Include a return on the same link if it represents the whole exchange. For timed hops, use request-path. Size poster fills a wide slide with large icons and lists the steps below; there each step needs its own link.",
   formOf: ({ size }) => (size === "poster" ? "poster" : undefined),
-  fill: ({ size }, kit) => (size === "poster" ? posterFills(kit) : []),
   minimum: ({ size }) =>
     size === "poster"
       ? { w: "{sizing.zonePoster.w}", h: "{sizing.zonePoster.h}" }
@@ -185,9 +183,9 @@ export const dynamicView = defineBlock({
         "Dynamic view poster",
         [
           { text: title, size: "heading" },
-          { text: `${caption}; each numbered link is a step, listed below`, size: "small" },
+          { text: `${caption}. Key: each blue numbered line is one step of the scenario, in order`, size: "small" },
         ],
-        zones.length === 0 ? [] : [{ mark: "frame", words: "Dashed frame: system or container" }],
+        [],
         refuse,
         (room) =>
           zoneLayout(
@@ -199,12 +197,7 @@ export const dynamicView = defineBlock({
               growth: 1,
               form: "poster",
               spread: true,
-              poster: {
-                numbered: numbered satisfies readonly ZoneLink[],
-                stepColumns: Math.min(steps.length, kit.number("{sizing.stepRoute.columns}")),
-                iconsAbove: true,
-                columnGap: room.number("{layout.zonePoster.numberedGap}"),
-              },
+              poster: { numbered: numbered satisfies readonly ZoneLink[], sheet: true },
               refuse,
             },
             room,

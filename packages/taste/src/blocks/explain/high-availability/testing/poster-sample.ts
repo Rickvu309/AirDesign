@@ -24,7 +24,12 @@ export const highAvailabilityPoster: Sample = {
     part("Checkout balancer", "Load balancing", "", "Balancer", "Checks health", "aws/elb"),
     ...tier("Web", "Web group", "Web server", "Serves pages", "aws/ec2"),
     ...tier("API", "API group", "Container", "Prices orders", "aws/ecs"),
-    ...tier("Orders", "Orders database", "Database", "Stores orders", "aws/aurora"),
+    ...tier("Orders", "Orders database", "Database", "Stores orders", "aws/aurora").map((part) => ({
+      ...part,
+      does: { "Orders 1a": "Primary, lost", "Orders 1b": "Promoted primary, takes writes", "Orders 1c": "Replica" }[
+        part.name
+      ]!,
+    })),
   ],
   links: [
     ...zones.map((zone) => ({

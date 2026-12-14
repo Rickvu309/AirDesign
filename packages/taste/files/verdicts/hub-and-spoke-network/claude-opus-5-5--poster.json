@@ -1,61 +1,41 @@
 {
   "block": "hub-and-spoke-network",
   "variant": "poster",
-  "definition": "sha256:1f0556f3593ba255d61545cb8aa6d90854542a8cf42f72d55ff31d688ea64a41",
-  "checklist": "sha256:382bdd65940be52278207d6bef56404208ee3ec1f0cbaf284b73a0b3fa960c73",
+  "definition": "sha256:3cd15937ce415841a0e73427173942319652202ff4e6704370ee55390de02b54",
+  "checklist": "sha256:c69e5136c41da85903be4decf04a8d438df58800938d352f6314bd31ee3d0275",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:507ab8821a6a4845f82bb4f84c1e7292406f26281686b01e00d31ac3a3db98cf"
+    "house": "sha256:48338a9c2df8bcce349059d457b45626b9c32b7b3b538a5315ad31a8802c680a"
   },
   "answers": {
     "house": {
       "hub-and-spoke-network-peer-networks": {
         "answer": "yes",
-        "evidence": "Six spoke frames (Ops, Web, Dev, Data, Shop, Find, each with a /16) connect to the Hub 10.0.0.0/16 frame by lines each labelled 'VNet peering'."
+        "evidence": "Six spoke frames (Ops 10.3, Web 10.1, Dev 10.5, Data 10.4, Shop 10.2, Find 10.6) each connect to the 'Hub 10.0.0.0/16' frame by a line labelled 'VNet peering'."
       },
       "hub-and-spoke-network-transit-policy": {
         "answer": "yes",
-        "evidence": "The bold subtitle 'Route table of Web 10.1.0.0/16: 10.2.0.0/16 via Azure Firewall' names the Shop prefix as the destination and Azure Firewall as the next hop."
+        "evidence": "The subtitle states 'Route table of Web 10.1.0.0/16: 10.2.0.0/16 via Azure Firewall', giving the Shop destination prefix and the firewall as next hop."
       },
       "hub-and-spoke-network-traced-path": {
         "answer": "yes",
-        "evidence": "The blue line runs from Web app ('Sends shop requests') into the Azure Firewall tile ('Checks traffic') and out ('Forwards to Shop') to Shop API in Shop 10.2.0.0/16."
+        "evidence": "The blue line goes Web app → 'Sends shop requests' → Azure Firewall (Checks traffic) in the hub → 'Forwards to Shop' → Shop API in Shop 10.2.0.0/16."
       },
       "hub-and-spoke-network-data-versus-attachment": {
         "answer": "yes",
-        "evidence": "The selected route is a heavy blue line with bold intent labels, while the Ops, Dev, Data and Find peerings are thin grey; the route passes through the dark Azure Firewall tile in the hub."
+        "evidence": "The Web→Shop route is a thick blue arrowed line while the other peerings (Ops, Dev, Data, Find) are thin grey elbows; the dark Azure Firewall tile in the hub is where the blue line enters and leaves."
       },
       "hub-and-spoke-network-steps": {
         "answer": "n/a",
-        "evidence": "No numbered hops: the blue route is described by the phrases 'Sends shop requests' and 'Forwards to Shop' rather than step numbers."
+        "evidence": "No numbered hops: the blue path is marked by verb labels 'Sends shop requests' and 'Forwards to Shop' on either side of the firewall instead of step numbers."
       },
       "hub-and-spoke-network-key": {
         "answer": "yes",
-        "evidence": "The blue route links the dark Web app, Azure Firewall and Shop API tiles, and the other spokes have white tiles and grey 'VNet peering' lines. The monitor arrow says 'Flow logs', each frame has its name in a gap in its border, and there is no legend."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each node name sits right beside its icon inside its titled frame (e.g. 'Catalogue / Finds products / Search' by the magnifier cloud), and 'Flow logs' sits on the short drop from the firewall to Azure Monitor."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Title and route table say Web, Shop and Azure Firewall, which match the frame names Web 10.1.0.0/16 and Shop 10.2.0.0/16 and the hub node 'Azure Firewall'."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: the slide is a central Hub frame with three spoke frames on each side joined by peering lines."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The short forms used are SQL on the Azure SQL tile and 'VNet peering', Azure's own name for the attachment, while longer names such as 'Azure Monitor' and 'Shared service' are written out in full."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Node names are bold near-black on white, and the mid-grey 'VNet peering', 'App service' and CIDR frame titles are still dark enough to read clearly on white."
+        "evidence": "Every grey line is labelled 'VNet peering' or 'Flow logs', each frame carries its name and CIDR, and the heavy blue route links the dark Web app, Azure Firewall and Shop API tiles as the subject of the title; no key is drawn or needed."
       }
     }
   },
@@ -280,6 +260,62 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Names are near-black navy bold on white; secondary lines like 'App service', 'Firewall' and 'VNet peering' are a medium grey on white that still reads clearly, and no text sits on the blue route or on dark icon tiles."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:1f0556f3593ba255d61545cb8aa6d90854542a8cf42f72d55ff31d688ea64a41",
+      "checklist": "sha256:382bdd65940be52278207d6bef56404208ee3ec1f0cbaf284b73a0b3fa960c73",
+      "images": {
+        "house": "sha256:507ab8821a6a4845f82bb4f84c1e7292406f26281686b01e00d31ac3a3db98cf"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "hub-and-spoke-network-peer-networks": {
+            "answer": "yes",
+            "evidence": "Six spoke frames (Ops, Web, Dev, Data, Shop, Find, each with a /16) connect to the Hub 10.0.0.0/16 frame by lines each labelled 'VNet peering'."
+          },
+          "hub-and-spoke-network-transit-policy": {
+            "answer": "yes",
+            "evidence": "The bold subtitle 'Route table of Web 10.1.0.0/16: 10.2.0.0/16 via Azure Firewall' names the Shop prefix as the destination and Azure Firewall as the next hop."
+          },
+          "hub-and-spoke-network-traced-path": {
+            "answer": "yes",
+            "evidence": "The blue line runs from Web app ('Sends shop requests') into the Azure Firewall tile ('Checks traffic') and out ('Forwards to Shop') to Shop API in Shop 10.2.0.0/16."
+          },
+          "hub-and-spoke-network-data-versus-attachment": {
+            "answer": "yes",
+            "evidence": "The selected route is a heavy blue line with bold intent labels, while the Ops, Dev, Data and Find peerings are thin grey; the route passes through the dark Azure Firewall tile in the hub."
+          },
+          "hub-and-spoke-network-steps": {
+            "answer": "n/a",
+            "evidence": "No numbered hops: the blue route is described by the phrases 'Sends shop requests' and 'Forwards to Shop' rather than step numbers."
+          },
+          "hub-and-spoke-network-key": {
+            "answer": "yes",
+            "evidence": "The blue route links the dark Web app, Azure Firewall and Shop API tiles, and the other spokes have white tiles and grey 'VNet peering' lines. The monitor arrow says 'Flow logs', each frame has its name in a gap in its border, and there is no legend."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each node name sits right beside its icon inside its titled frame (e.g. 'Catalogue / Finds products / Search' by the magnifier cloud), and 'Flow logs' sits on the short drop from the firewall to Azure Monitor."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title and route table say Web, Shop and Azure Firewall, which match the frame names Web 10.1.0.0/16 and Shop 10.2.0.0/16 and the hub node 'Azure Firewall'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the slide is a central Hub frame with three spoke frames on each side joined by peering lines."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The short forms used are SQL on the Azure SQL tile and 'VNet peering', Azure's own name for the attachment, while longer names such as 'Azure Monitor' and 'Shared service' are written out in full."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Node names are bold near-black on white, and the mid-grey 'VNet peering', 'App service' and CIDR frame titles are still dark enough to read clearly on white."
           }
         }
       }

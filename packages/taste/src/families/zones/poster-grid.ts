@@ -1,9 +1,23 @@
-import type { ZoneLink, ZonePart } from "../../../families/zones/index.js"
+import type { ZoneLink } from "./zone-links.js"
+import type { Band } from "./zone-bands.js"
+import type { Member } from "./zone-column-room.js"
+import type { KeyFor, Refuse, ZonePart } from "./zone-layout.js"
 
-export type Band = { readonly name: string; readonly low: number; readonly high: number }
-export type Member =
-  | { readonly kind: "layer"; readonly name: string }
-  | { readonly kind: "zone"; readonly name: string; readonly children: readonly Member[] }
+export type SheetInput = {
+  readonly shaded?: readonly string[]
+  readonly frame?: string
+  readonly members: readonly Member[]
+  readonly bands?: readonly Band[]
+  readonly within?: ReadonlyMap<string, string>
+  readonly emphasise?: boolean
+  readonly spread?: boolean
+  readonly cards?: string
+  readonly parts: readonly ZonePart[]
+  readonly links: readonly ZoneLink[]
+  readonly path: readonly string[]
+  readonly keyFor: KeyFor
+  readonly refuse: Refuse
+}
 
 export type Zoned = { readonly name: string; readonly layers: readonly string[] }
 
@@ -58,8 +72,8 @@ export function rowsOf(columns: readonly (readonly ZonePart[])[], bands: readonl
   return { rows, count }
 }
 
-export const technologyOf = (part: ZonePart) =>
-  part.technology.trim() === "" ? part.type.trim() : part.technology.trim()
+export const technologyOf = ({ type, technology }: ZonePart) =>
+  [...new Set([type.trim(), technology.trim()].filter((each) => each !== ""))].join(", ")
 
 const own = (part: ZonePart) => part.layer.trim()
 
@@ -105,3 +119,44 @@ export function hubOf(parts: readonly ZonePart[], links: readonly ZoneLink[], co
   const busiest = Math.max(0, ...parts.filter(fans).map(({ name }) => degree(name)))
   return (part: ZonePart) => fans(part) && degree(part.name) === busiest
 }
+
+export const outerOf = (zones: readonly Zoned[], parts: readonly ZonePart[]) =>
+  zones.findLast((zone) => parts.every((part) => zone.layers.includes(part.layer.trim())))
+
+export const bannerOf = (
+  banner: { readonly label: string; readonly text: string } | undefined,
+  box: { readonly x: number; readonly y: number; readonly w: number; readonly h: number } | undefined,
+) =>
+  banner === undefined || box === undefined
+    ? []
+    : [
+        {
+          key: banner.label,
+          members: [],
+          box,
+          look: "field" as const,
+          label: `${banner.label}: ${banner.text}`,
+          ink: "text" as const,
+        },
+      ]
+
+export function sharedTechnology(column: readonly ZonePart[]) {
+  const values = new Set(column.map(technologyOf).filter((value) => value !== ""))
+  return values.size === 1 ? [...values][0]! : ""
+}
+
+export const tileChoices = (large: number, small: number, least: number) =>
+  [
+    [large, true, false],
+    [small, true, false],
+    [large, true, true],
+    [large, false, false],
+    [small, true, true],
+    [small, false, false],
+    [large, false, true],
+    [small, false, true],
+    [least, true, false],
+    [least, false, false],
+    [least, true, true],
+    [least, false, true],
+  ] as const

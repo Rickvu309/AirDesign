@@ -51,71 +51,30 @@ describe("migration-current-target at poster size", () => {
     },
   )
 
-  it("keeps Current over Target as bands, with each zone named once as a plain heading above its column", () => {
-    const { grown, layers } = laid(sample)
-    const boxes = new Map<string, doom.Box>()
-    const walk = (list: readonly doom.Resolved[], x: number, y: number) => {
-      for (const layer of list) {
-        const id = doom.readNodeId(layer.id)
-        const label = doom.propOf(id === undefined ? undefined : grown.doom.nodes.get(id), "name") ?? ""
-        const box = { ...layer.box, x: x + layer.box.x, y: y + layer.box.y }
-        boxes.set(label, box)
-        walk(layer.children, box.x, box.y)
+  it("sets one row per ID with each state's name and its kind and technology as text", () => {
+    const drawn = laid(sample)
+    const ids = [...new Set([...current, ...target].map(({ id }) => id))]
+    const tiers = textsNamed(drawn, /^ID \d+( tier)?$/).join(" ")
+    for (const id of ids) expect(tiers).toContain(`ID ${id}`)
+    for (const [state, list] of [
+      ["current", current],
+      ["target", target],
+    ] as const)
+      for (const part of list) {
+        expect(textsNamed(drawn, new RegExp(`^ID ${part.id} ${state} name$`))).toEqual([part.name])
+        expect(textsNamed(drawn, new RegExp(`^ID ${part.id} ${state} technology$`))).toEqual([
+          `${part.type}, ${part.technology}`,
+        ])
       }
-    }
-    walk(layers, 0, 0)
-    const above = boxes.get("Current")!
-    const below = boxes.get("Target")!
-    expect(above.y + above.h).toBeLessThanOrEqual(below.y)
-    expect(above.w).toBe(below.w)
-    const heads = zones.map((zone) => boxes.get(`Zone ${zone}`)!)
-    expect(heads.map(({ x }) => x)).toEqual(heads.map(({ x }) => x).toSorted((a, b) => a - b))
-    for (const zone of zones) expect(boxes.has(zone), `${zone} is no frame`).toBe(false)
-    for (const head of heads) expect(head.y + head.h).toBeLessThanOrEqual(above.y)
-    const first = boxes.get("Current 1")!
-    expect(heads[0]!.x).toBe(first.x)
   })
 
-  it("balances the key over its rows and keeps it close under the drawing", () => {
-    const { grown, layers } = laid(sample)
-    const found: { name: string; box: doom.Box }[] = []
-    const walk = (list: readonly doom.Resolved[], x: number, y: number) => {
-      for (const layer of list) {
-        const id = doom.readNodeId(layer.id)
-        const name = doom.propOf(id === undefined ? undefined : grown.doom.nodes.get(id), "name") ?? ""
-        const box = { ...layer.box, x: x + layer.box.x, y: y + layer.box.y }
-        found.push({ name, box })
-        walk(layer.children, box.x, box.y)
-      }
-    }
-    walk(layers, 0, 0)
-    const words = found.filter(({ name }) => /^Key words \d+$/.test(name))
-    const perRow = new Map<number, number>()
-    for (const { box } of words) perRow.set(box.y, (perRow.get(box.y) ?? 0) + 1)
-    const rows = [...perRow.values()]
-    expect(Math.min(...rows)).toBeGreaterThanOrEqual(2)
-    const band = found.find(({ name }) => name === "Target")!.box
-    const top = Math.min(...words.map(({ box }) => box.y))
-    expect(top - (band.y + band.h)).toBeLessThanOrEqual(60)
+  it("names each change once on its own row and draws no key", () => {
+    const drawn = laid(sample)
+    for (const part of [...current, ...target])
+      expect(textsNamed(drawn, new RegExp(`^ID ${part.id} change$`))).toEqual([part.status])
+    expect(textsNamed(drawn, /^Key/)).toEqual([])
+    expect(zones.length).toBe(5)
   })
-
-  it("draws a part's own name and its ID and change mark on both panels", () => {
-    const lines = textsNamed(laid(sample), /label$/).map((text) => text.replaceAll("\n", " "))
-    expect(lines.filter((line) => line.includes("Storefront"))).toHaveLength(2)
-    expect(lines.some((line) => line.endsWith("ID 1: Replaced"))).toBe(true)
-    expect(lines.some((line) => line.endsWith("ID 6: Added"))).toBe(true)
-  })
-
-  it("keys the ID and each change mark, and no frame its title already names", () => {
-    expect(textsNamed(laid(sample), /^Key words \d+$/)).toEqual([
-      "ID: one part in both states",
-      "Kept: unchanged",
-      "Replaced: new service",
-      "Added: Target only",
-      "Removed: Current only",
-    ])
-  })
-
   it("moves to the poster on auto only past the slide limits, and keeps the slide by default", () => {
     expect(formOf(laid({ ...sample, size: "auto" }))).toBe("poster")
     expect(formOf(laid({}))).toBeUndefined()

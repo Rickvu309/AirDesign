@@ -166,276 +166,276 @@
   "cases": {
     "poster": {
       "clinical.contrast.standard": {
-        "data": "sha256:6e9e3449dae008424e0b427024661bf0c4a3529f1a96740decb393f2252acec2",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:4fd67693e44b488a242928e3e3de1f430766fa69140e51a4b0c5af5df5a80a3c",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "kubernetes-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer workloads, or split the cluster by namespace.",
-            "at": "box"
+            "message": "kubernetes-cluster: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per namespace",
+            "at": "size"
           }
         ]
       },
       "clinical.contrast.wide": {
-        "data": "sha256:9469bcecc4c48a42b1bb3bd32870cb2017e36ace753a3d0000944cc5b71d3635",
+        "data": "sha256:b5b73d55fd23a9e1378bdf378ddf1cbab1afab705caaf138cc9d6f7f49661510",
         "by": "no judge",
-        "at": "2026-12-13"
+        "at": "2026-12-14"
       },
       "clinical.dense.standard": {
-        "data": "sha256:6e9e3449dae008424e0b427024661bf0c4a3529f1a96740decb393f2252acec2",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:4fd67693e44b488a242928e3e3de1f430766fa69140e51a4b0c5af5df5a80a3c",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "kubernetes-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer workloads, or split the cluster by namespace.",
-            "at": "box"
+            "message": "kubernetes-cluster: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per namespace",
+            "at": "size"
           }
         ]
       },
       "clinical.dense.wide": {
-        "data": "sha256:764c523a68e6bcabe00b5bffbbe4e2b3579439d41283940d241e9410bb23f9c4",
+        "data": "sha256:e2e97189e0071aed98781339c21e8aa2a967b1d78145c7c660524685c03e35ac",
         "by": "no judge",
-        "at": "2026-12-13"
+        "at": "2026-12-14"
       },
       "clinical.standard": {
-        "data": "sha256:6e9e3449dae008424e0b427024661bf0c4a3529f1a96740decb393f2252acec2",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:4fd67693e44b488a242928e3e3de1f430766fa69140e51a4b0c5af5df5a80a3c",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "kubernetes-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer workloads, or split the cluster by namespace.",
-            "at": "box"
+            "message": "kubernetes-cluster: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per namespace",
+            "at": "size"
           }
         ]
       },
       "clinical.wide": {
-        "data": "sha256:162199be13b50c395d8eda90eb5fd9e23bbd0da03054b0ce6dd338152293da63",
+        "data": "sha256:a991bc654a95c6ba3c23df19e026175c90a11c1cd7816010408b27c777ae854e",
         "by": "no judge",
-        "at": "2026-12-13"
+        "at": "2026-12-14"
       },
       "consulting.dense.standard": {
-        "data": "sha256:6e9e3449dae008424e0b427024661bf0c4a3529f1a96740decb393f2252acec2",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:4fd67693e44b488a242928e3e3de1f430766fa69140e51a4b0c5af5df5a80a3c",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "kubernetes-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer workloads, or split the cluster by namespace.",
-            "at": "box"
+            "message": "kubernetes-cluster: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per namespace",
+            "at": "size"
           }
         ]
       },
       "consulting.dense.wide": {
-        "data": "sha256:2814878a0ec7d8224557451d277d8a1b48f31fd2ad9a174efc95fd6420b6173e",
+        "data": "sha256:af1ed679569f2c0a3bbfdbdefc73f59aa0be34add09d68337684818408a4fc5b",
         "by": "no judge",
-        "at": "2026-12-13"
+        "at": "2026-12-14"
       },
       "consulting.standard": {
-        "data": "sha256:6e9e3449dae008424e0b427024661bf0c4a3529f1a96740decb393f2252acec2",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:4fd67693e44b488a242928e3e3de1f430766fa69140e51a4b0c5af5df5a80a3c",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "kubernetes-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer workloads, or split the cluster by namespace.",
-            "at": "box"
+            "message": "kubernetes-cluster: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per namespace",
+            "at": "size"
           }
         ]
       },
       "consulting.wide": {
-        "data": "sha256:b033faff82ee483a368cd194ba9b49bf0ad13bea4a6ac62f62e02abe6fd3ea18",
+        "data": "sha256:ce6de6252f56a37a8e6e1234b5e476bca45f37a19a152e52ddcbead8021a7a80",
         "by": "no judge",
-        "at": "2026-12-13"
+        "at": "2026-12-14"
       },
       "editorial.research.standard": {
-        "data": "sha256:6e9e3449dae008424e0b427024661bf0c4a3529f1a96740decb393f2252acec2",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:4fd67693e44b488a242928e3e3de1f430766fa69140e51a4b0c5af5df5a80a3c",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "kubernetes-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer workloads, or split the cluster by namespace.",
-            "at": "box"
+            "message": "kubernetes-cluster: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per namespace",
+            "at": "size"
           }
         ]
       },
       "editorial.research.wide": {
-        "data": "sha256:01ae45d5e244c6553646311174f14d59a6aacecc098f8b37309f82dbd63a4ec7",
+        "data": "sha256:3e30b909383dabccf82365e305ca719bc8f5b4256d0f9b63fafcea8b525baea2",
         "by": "no judge",
-        "at": "2026-12-13"
+        "at": "2026-12-14"
       },
       "editorial.standard": {
-        "data": "sha256:6e9e3449dae008424e0b427024661bf0c4a3529f1a96740decb393f2252acec2",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:4fd67693e44b488a242928e3e3de1f430766fa69140e51a4b0c5af5df5a80a3c",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "kubernetes-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer workloads, or split the cluster by namespace.",
-            "at": "box"
+            "message": "kubernetes-cluster: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per namespace",
+            "at": "size"
           }
         ]
       },
       "editorial.wide": {
-        "data": "sha256:0437db7d754bd6f4997ec72c6d2112641b2e4415c7ae0b03a8c417f4a8724efd",
+        "data": "sha256:9b4a3b711f18365eb9ce7ce5ca373fd1d82a38fadfe4585d923069fd0f964dcf",
         "by": "no judge",
-        "at": "2026-12-13"
+        "at": "2026-12-14"
       },
       "house.standard": {
-        "data": "sha256:6e9e3449dae008424e0b427024661bf0c4a3529f1a96740decb393f2252acec2",
-        "by": "4:3 refusal every theme gives",
-        "at": "2026-12-09",
+        "data": "sha256:4fd67693e44b488a242928e3e3de1f430766fa69140e51a4b0c5af5df5a80a3c",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "kubernetes-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer workloads, or split the cluster by namespace.",
-            "at": "box"
+            "message": "kubernetes-cluster: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per namespace",
+            "at": "size"
           }
         ]
       },
       "house.wide": {
-        "data": "sha256:7b75cda8a1e49abc88f64b97a13ea5784574ab1fea901b8f12089fc14648bd8f",
+        "data": "sha256:aecf20972e717d6c545116c8e8b8dd543ebb4c051e5e059138b64a4befa289fb",
         "by": "no judge",
-        "at": "2026-12-13"
+        "at": "2026-12-14"
       },
       "midnight.briefing.standard": {
-        "data": "sha256:6e9e3449dae008424e0b427024661bf0c4a3529f1a96740decb393f2252acec2",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:4fd67693e44b488a242928e3e3de1f430766fa69140e51a4b0c5af5df5a80a3c",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "kubernetes-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer workloads, or split the cluster by namespace.",
-            "at": "box"
+            "message": "kubernetes-cluster: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per namespace",
+            "at": "size"
           }
         ]
       },
       "midnight.briefing.wide": {
-        "data": "sha256:493acbf93fb3d27af0288578109c09685eb4b2060d2dd3eadb5a55304fb85fed",
+        "data": "sha256:4a7b4ef80d7ae8d4422b27708573cf18c03cf61badefb1fc547f3a29fd2c2ea6",
         "by": "no judge",
-        "at": "2026-12-13"
+        "at": "2026-12-14"
       },
       "midnight.growth.standard": {
-        "data": "sha256:6e9e3449dae008424e0b427024661bf0c4a3529f1a96740decb393f2252acec2",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:4fd67693e44b488a242928e3e3de1f430766fa69140e51a4b0c5af5df5a80a3c",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "kubernetes-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer workloads, or split the cluster by namespace.",
-            "at": "box"
+            "message": "kubernetes-cluster: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per namespace",
+            "at": "size"
           }
         ]
       },
       "midnight.growth.wide": {
-        "data": "sha256:2e243a346856b9e481d25d5c7cab06613d5ea235319b4ffc887c95707a8283f9",
+        "data": "sha256:212fb0d8234a8003909c3d3e08af0ce66a962681f97b8b1e2edfc3551fe3e186",
         "by": "no judge",
-        "at": "2026-12-13"
+        "at": "2026-12-14"
       },
       "midnight.standard": {
-        "data": "sha256:6e9e3449dae008424e0b427024661bf0c4a3529f1a96740decb393f2252acec2",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:4fd67693e44b488a242928e3e3de1f430766fa69140e51a4b0c5af5df5a80a3c",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "kubernetes-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer workloads, or split the cluster by namespace.",
-            "at": "box"
+            "message": "kubernetes-cluster: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per namespace",
+            "at": "size"
           }
         ]
       },
       "midnight.wide": {
-        "data": "sha256:dba04941ddb4ea6ba3e4727b00dc0b7bcf602a6712488d114d35ecbc960f7325",
+        "data": "sha256:4f93d7d9f468acec358b8633454750566a6ff93a1eb3e0a26daf6dbc9e438f29",
         "by": "no judge",
-        "at": "2026-12-13"
+        "at": "2026-12-14"
       },
       "neutral.calm.standard": {
-        "data": "sha256:6e9e3449dae008424e0b427024661bf0c4a3529f1a96740decb393f2252acec2",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:4fd67693e44b488a242928e3e3de1f430766fa69140e51a4b0c5af5df5a80a3c",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "kubernetes-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer workloads, or split the cluster by namespace.",
-            "at": "box"
+            "message": "kubernetes-cluster: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per namespace",
+            "at": "size"
           }
         ]
       },
       "neutral.calm.wide": {
-        "data": "sha256:15e3ee231de3badf813257ca4ec28d68e586b1a06136f34990559b9d18b620fb",
+        "data": "sha256:176d85cce504e3928cc4e20d7bf69b51a83dadd31138a2eb2fa2210e7162cac9",
         "by": "no judge",
-        "at": "2026-12-13"
+        "at": "2026-12-14"
       },
       "neutral.dense.standard": {
-        "data": "sha256:6e9e3449dae008424e0b427024661bf0c4a3529f1a96740decb393f2252acec2",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:4fd67693e44b488a242928e3e3de1f430766fa69140e51a4b0c5af5df5a80a3c",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "kubernetes-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer workloads, or split the cluster by namespace.",
-            "at": "box"
+            "message": "kubernetes-cluster: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per namespace",
+            "at": "size"
           }
         ]
       },
       "neutral.dense.wide": {
-        "data": "sha256:30c6eacf576101331d5bc355953f62ac67fc017e1d5366187fed5ebcda6192f9",
+        "data": "sha256:186a25b655c2c14cc47d2bd5651690720ee7108caf506eff0febe471af45cd9a",
         "by": "no judge",
-        "at": "2026-12-13"
+        "at": "2026-12-14"
       },
       "neutral.standard": {
-        "data": "sha256:6e9e3449dae008424e0b427024661bf0c4a3529f1a96740decb393f2252acec2",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:4fd67693e44b488a242928e3e3de1f430766fa69140e51a4b0c5af5df5a80a3c",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "kubernetes-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer workloads, or split the cluster by namespace.",
-            "at": "box"
+            "message": "kubernetes-cluster: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per namespace",
+            "at": "size"
           }
         ]
       },
       "neutral.wide": {
-        "data": "sha256:85d8ed812433f33e355601b5cef06f0b9425b241d3f7fdcab36a811bcb93296f",
+        "data": "sha256:6b6c607e94cfcbd709d54cb57166c97f5f20088ce4531b97797c00c5948ffe99",
         "by": "no judge",
-        "at": "2026-12-13"
+        "at": "2026-12-14"
       },
       "technical.dense.standard": {
-        "data": "sha256:6e9e3449dae008424e0b427024661bf0c4a3529f1a96740decb393f2252acec2",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:4fd67693e44b488a242928e3e3de1f430766fa69140e51a4b0c5af5df5a80a3c",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "kubernetes-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer workloads, or split the cluster by namespace.",
-            "at": "box"
+            "message": "kubernetes-cluster: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per namespace",
+            "at": "size"
           }
         ]
       },
       "technical.dense.wide": {
-        "data": "sha256:e377cc5c6db19ed098d1a15507a3630171de93af328ab05cb7156154cc9a064f",
+        "data": "sha256:096b515cc0cd41cf3e2089d34dfb51b14fa290642de910afd5e871c15c219f4f",
         "by": "no judge",
-        "at": "2026-12-13"
+        "at": "2026-12-14"
       },
       "technical.standard": {
-        "data": "sha256:6e9e3449dae008424e0b427024661bf0c4a3529f1a96740decb393f2252acec2",
-        "by": "skiair-findings: findings join gold, data same as gold",
-        "at": "2026-12-08",
+        "data": "sha256:4fd67693e44b488a242928e3e3de1f430766fa69140e51a4b0c5af5df5a80a3c",
+        "by": "The redrawn poster needs a wide slide (16:9), as every zones poster does; a 4:3 deck uses size slide",
+        "at": "2026-12-13",
         "findings": [
           {
             "code": "refused",
-            "message": "kubernetes-cluster: this needs 1760 px of width and the slide holds 1440 px. Use shorter names, fewer workloads, or split the cluster by namespace.",
-            "at": "box"
+            "message": "kubernetes-cluster: the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it. To fit it, split it into two diagrams, one per namespace",
+            "at": "size"
           }
         ]
       },
       "technical.wide": {
-        "data": "sha256:bec261ac13ac4b66d2794768e149c7b30616afcce3999a06ff3ced0cb1fd2589",
+        "data": "sha256:bda52eec2925f552d545f1c288e1616b00a053b35d62ee6ae44c76c6eccbc156",
         "by": "no judge",
-        "at": "2026-12-13"
+        "at": "2026-12-14"
       }
     }
   }

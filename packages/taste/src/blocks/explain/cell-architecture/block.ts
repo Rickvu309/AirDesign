@@ -3,7 +3,8 @@ import type { Kit } from "../../../parts/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { type Cell, cellParts, type Role, type Router } from "./cell-parts.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { bodyFrame, posterPage, stacked, within } from "../../../families/services/index.js"
+import { bodyFrame } from "../../../families/services/index.js"
+import { zonePosterPage } from "../../../families/zones/index.js"
 import { zoneLayout } from "../../../families/zones/index.js"
 
 const slide = counts({ router: 2, roles: 3, cells: 2, parts: 8 })
@@ -117,15 +118,15 @@ export const cellArchitecture = defineBlock({
           growth: form === "poster" ? 1 : kit.number("{sizing.cellArchitecture.growth}"),
           neighboursOnly: form === "slide",
           ...(form === "poster"
-            ? { form, shaded: drawn.failed }
+            ? { form, shaded: drawn.failed, poster: { working: true, sheet: true } }
             : { routing: "lanes" as const, offline: drawn.failed }),
           refuse: form === "poster" ? split : refuse,
         },
         page,
       ).child
     if (onPoster)
-      return posterPage(kit, "Cell poster", [{ text: title, size: "heading" }], (page) =>
-        stacked(page, [lay(within(page, { w: 0, h: kit.number("{sizing.cellArchitecture.posterKey}") }), "poster")]),
+      return zonePosterPage(kit, "Cell poster", [{ text: title, size: "heading" }], [], split, (page) =>
+        lay(page, "poster"),
       )
     return bodyFrame("Cell architecture", [
       ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),

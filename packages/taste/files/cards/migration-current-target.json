@@ -130,7 +130,8 @@
       "min": 19,
       "max": 156,
       "unit": "px",
-      "basis": "Measured, no published source. The source and target mainframe gutters, Strangler adjacent box gap, medtech report corresponding panel gap and Microsoft boundary gap give 23.0, 19.4, 39.2, 155.3 and 57.0 px."
+      "basis": "Measured, no published source. The source and target mainframe gutters, Strangler adjacent box gap, medtech report corresponding panel gap and Microsoft boundary gap give 23.0, 19.4, 39.2, 155.3 and 57.0 px. The poster form is not measured: it draws one table with a row per part and Current and Target columns, not two Current and Target bands of cards, so there is no band or card gap to read.",
+      "applicability": ["default"]
     },
     {
       "id": "migration-current-target-zone-padding",
@@ -139,7 +140,8 @@
       "min": 5,
       "max": 23,
       "unit": "px",
-      "basis": "Measured, no published source. Measured in three references, with the mainframe pair sampled twice: 21.1, 22.4, 5.4 and 10.0 px."
+      "basis": "Measured, no published source. Measured in three references, with the mainframe pair sampled twice: 21.1, 22.4, 5.4 and 10.0 px. The poster form is not measured: it draws one table with a row per part, not Current and Target bands holding cards, so there is no band edge to measure the card inset from.",
+      "applicability": ["default"]
     }
   ],
   "instead": ["legend-only-if-needed"]
