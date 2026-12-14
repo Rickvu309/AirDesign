@@ -2,6 +2,7 @@ dependencies:
   [
     packages/taste/src/families/hair,
     packages/doom,
+    packages/taste/files,
     packages/taste/src/tree,
     packages/taste/src/families/effects,
     packages/taste/src/families/fx,
