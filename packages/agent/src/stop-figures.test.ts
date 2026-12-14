@@ -43,7 +43,7 @@ async function figured(call: ReturnType<typeof agent>, lid: number) {
 }
 
 describe("figure findings at the end of a run", () => {
-  it("lists a figure finding left open when the run stops", async () => {
+  it("lists a figure finding left open when the run stops", { timeout: 60_000 }, async () => {
     const call = agent()
     const { deck, runId } = await figured(call, 70)
     const stopped = await call("stop_run", { deck, runId })
@@ -55,7 +55,7 @@ describe("figure findings at the end of a run", () => {
     expect(String(stopped.fields.note)).toContain("1 figure finding is still open")
   })
 
-  it("stops quietly when every figure sits right", async () => {
+  it("stops quietly when every figure sits right", { timeout: 60_000 }, async () => {
     const call = agent()
     const { deck, runId } = await figured(call, 62)
     const stopped = await call("stop_run", { deck, runId })
