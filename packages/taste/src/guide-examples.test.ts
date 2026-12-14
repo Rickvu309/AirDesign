@@ -86,6 +86,7 @@ describe("the scripts the guides show", () => {
       "studio-machined",
       "studio-machined",
       "studio-machined",
+      "studio-machined",
       "studio-materials",
       "studio-shapes",
       "studio-shapes",
