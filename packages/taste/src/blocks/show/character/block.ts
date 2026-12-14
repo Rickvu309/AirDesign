@@ -236,7 +236,7 @@ export const character = defineBlock({
       gaze: [props.gaze[0] ?? 0, props.gaze[1] ?? 0],
       marks: props.marks,
       flow: props.flow,
-      light: named === undefined ? props.light : 45,
+      light: typeof props.light === "number" ? props.light : 45,
       ...(named === undefined ? {} : { script: named }),
       holding: props.holding as NonNullable<CharacterSpec["holding"]>,
       ...(props.with === "auto" ? {} : { with: props.with }),

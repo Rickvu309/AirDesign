@@ -84,7 +84,7 @@ export const backdrop = defineBlock({
       inkBackdrop(
         {
           ...props,
-          light: named === undefined ? props.light : 210,
+          light: typeof props.light === "number" ? props.light : 210,
           ...(named === undefined ? {} : { script: { name: named, ...scriptOf(named) } }),
         },
         w,

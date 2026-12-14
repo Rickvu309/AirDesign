@@ -5,6 +5,7 @@ import { type Paint, type Stroke, isShape } from "./ink.js"
 
 type Fill = Exclude<NonNullable<TemplateProps["fills"]>[number], string>
 type Bounds = readonly [number, number, number, number]
+const hex = (color: string): `#${string}` => `#${color.replace(/^#/, "")}`
 
 const solid = (color: "text" | "background", opacity?: `{${string}}`): Fill =>
   opacity === undefined ? { kind: "solid", color: { var: color } } : { kind: "solid", color: { var: color }, opacity }
@@ -30,7 +31,7 @@ const keyOf = (s: Stroke) =>
   `${s.fill ?? ""}/${s.stroke ?? ""}/${String(s.width ?? 0)}${s.color === undefined ? "" : `/${s.color}`}`
 const fillsOf = (stroke: Stroke): readonly Fill[] => {
   if (stroke.fill === undefined) return []
-  if (stroke.color !== undefined) return [{ kind: "solid", color: stroke.color }]
+  if (stroke.color !== undefined) return [{ kind: "solid", color: hex(stroke.color) }]
   return paints[stroke.fill]
 }
 const charsOf = (segments: readonly PathSegment[]) =>
@@ -117,7 +118,7 @@ export function characterLayers(strokes: readonly Stroke[], width: number, heigh
             : first.color !== undefined && first.stroke === "ink"
               ? [{ kind: "solid", color: "#000000" }]
               : first.color !== undefined && first.fill === undefined
-                ? [{ kind: "solid", color: first.color }]
+                ? [{ kind: "solid", color: hex(first.color) }]
                 : paints[first.stroke].slice(-1),
         ...line,
       },

@@ -7,6 +7,7 @@ import type { Paint } from "./marks.js"
 type Fill = Exclude<NonNullable<TemplateProps["fills"]>[number], string>
 
 type Alias = `{${string}}`
+const hex = (color: string): `#${string}` => `#${color.replace(/^#/, "")}`
 const ink: Fill = { kind: "solid", color: { var: "text" } }
 const paintOf: Readonly<Record<Paint, { readonly fill: Fill; readonly opacity?: Alias }>> = {
   paper: { fill: { kind: "solid", color: { var: "background" } } },
@@ -79,13 +80,13 @@ function paintOfLayer(layer: Inked): { readonly fill?: Fill; readonly opacity?: 
         shape: "linear",
         angle: 90,
         stops: [
-          { at: 0, color: layer.gradient[0] },
-          { at: 1, color: layer.gradient[1] },
+          { at: 0, color: hex(layer.gradient[0]) },
+          { at: 1, color: hex(layer.gradient[1]) },
         ],
       },
     }
   if (layer.color !== undefined && (layer.fill !== undefined || layer.weight === undefined))
-    return { fill: { kind: "solid", color: layer.color } }
+    return { fill: { kind: "solid", color: hex(layer.color) } }
   if (layer.fill === undefined) return {}
   const paint = paintOf[layer.fill]
   return { fill: paint.fill, ...(paint.opacity === undefined ? {} : { opacity: paint.opacity }) }
@@ -97,7 +98,7 @@ function nodeOf(layer: Inked, name: string, d: string, x0: number, y0: number, w
     ...(layer.blur === undefined ? [] : [{ kind: "layerBlur" as const, radius: layer.blur }]),
     ...(layer.glow === undefined
       ? []
-      : [{ kind: "dropShadow" as const, color: layer.glow, opacity: 0.85, x: 0, y: 0, blur: 18, spread: 6 }]),
+      : [{ kind: "dropShadow" as const, color: hex(layer.glow), opacity: 0.85, x: 0, y: 0, blur: 18, spread: 6 }]),
   ]
   return drawBlock({
     type: "shape",
@@ -116,7 +117,7 @@ function nodeOf(layer: Inked, name: string, d: string, x0: number, y0: number, w
               layer.color === undefined
                 ? ink
                 : layer.fill === undefined
-                  ? { kind: "solid", color: layer.color }
+                  ? { kind: "solid", color: hex(layer.color) }
                   : { kind: "solid", color: "#000000" },
             ],
       ...(effects.length === 0 ? {} : { effects }),
