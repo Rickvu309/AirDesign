@@ -23,6 +23,7 @@ export type Trim = {
   readonly points: readonly (readonly number[])[]
   readonly closed?: boolean
   readonly paint?: Paint
+  readonly stroke?: Paint
 }
 type Raw = Readonly<Record<string, unknown>>
 
@@ -121,7 +122,7 @@ export function trimOf(trim: Trim, skeleton: Skeleton, view: View): readonly Str
   if (facing < -f.smallest) return []
   const seen = points.map((p): Flat => flat(plus(joint.at, apply(joint.turn, p)), view))
   if (trim.closed === true) return [{ name: trim.name, d: loop(seen), fill: trim.paint ?? "paper", stroke: "ink" }]
-  return [{ name: trim.name, d: curve(seen), stroke: "ink" }]
+  return [{ name: trim.name, d: curve(seen), stroke: trim.stroke ?? "ink" }]
 }
 
 const bare = (stroke: Stroke): Stroke => ({
