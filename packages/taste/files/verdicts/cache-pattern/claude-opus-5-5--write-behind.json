@@ -1,7 +1,7 @@
 {
   "block": "cache-pattern",
   "variant": "write-behind",
-  "definition": "sha256:391caddd8a1e68a97f44cc33413fa6e7c1946a7ef8a6ea6abf5ecf9f30553dd5",
+  "definition": "sha256:17fbbb8f46b471b5d6fd9ca68d3fe270dd394fe4972779ed31ad3517116b23dd",
   "checklist": "sha256:5cfe4eb68ccb32a69c813c26c046f3cc43aa5aec6671abf046a3962cdbf482c2",
   "judge": {
     "vendor": "anthropic",
@@ -9,61 +9,61 @@
   },
   "date": "2026-12-14",
   "images": {
-    "house": "sha256:92d20a7206e6687ff60bf0f73f8cf8f3108a34d961fcfd83559d16da7fc6726a"
+    "house": "sha256:3b0b05a9fb91b8c8a78803118f961486c0b5fe29b1f8b868247cbb78a1a46294"
   },
   "answers": {
     "house": {
       "cache-pattern-policy": {
         "answer": "yes",
-        "evidence": "Tag 'Write-behind' at top right; Catalogue, Redis and Product store navy boxes stand for the app, cache and store."
+        "evidence": "'Write-behind' tag top right; Catalogue, Redis and Product store are all three drawn as navy icon boxes."
       },
       "cache-pattern-read-branches": {
         "answer": "n/a",
-        "evidence": "No read path is shown: the only arrows are 'Now: Caches new price' and 'Later: Saves to PostgreSQL', both writes."
+        "evidence": "A read path is not shown; instead the slide draws only a write path of two blue arrows, 'Now / Caches new price' from Catalogue to Redis and 'Later / Saves to PostgreSQL' from Redis to Product store."
       },
       "cache-pattern-cache-aside-owner": {
         "answer": "n/a",
-        "evidence": "Policy is not cache-aside: the app writes only to Redis and Redis forwards the change to the store."
+        "evidence": "Policy is not cache-aside: Write-behind tag, and Redis rather than the app persists to the store."
       },
       "cache-pattern-read-through-owner": {
         "answer": "n/a",
-        "evidence": "Policy is not read-through: there is no miss or fetch, only a price write flowing Catalogue to Redis to Product store."
+        "evidence": "Policy is not read-through: no miss fetch is drawn, just a price write flowing app to cache to store."
       },
       "cache-pattern-write-behind-order": {
         "answer": "yes",
-        "evidence": "Arrow tagged 'Now' takes the new price from Catalogue into Redis; a second arrow tagged 'Later' carries it from Redis to the Product store, matching heading 'saves ... later'."
+        "evidence": "'Now' arrow Catalogue to Redis caches the new price first; a separate 'Later' arrow Redis to Product store saves it to PostgreSQL afterwards."
       },
       "cache-pattern-route-key": {
         "answer": "yes",
-        "evidence": "Both arrows are the one blue route the heading describes, each labelled 'Now'/'Later' with its action; all three nodes share the same navy fill, so no fill difference needs a key."
+        "evidence": "Both arrows are solid blue and each is labelled in place (Now/Caches new price, Later/Saves to PostgreSQL); all nodes share one navy fill, so nothing needs a key."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "'Now' and 'Caches new price' bracket the left arrow; 'Later' and 'Saves to PostgreSQL' bracket the right arrow."
+        "evidence": "'Now' and 'Later' sit above and their action text below each of the two blue arrows, bracketing the right line."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Heading's 'price changes' and 'PostgreSQL' recur in 'Caches new price' and 'Saves to PostgreSQL', and PostgreSQL is the Product store's subtitle."
+        "evidence": "Heading 'Redis saves price changes to PostgreSQL later' matches the 'Later' / 'Saves to PostgreSQL' label and the PostgreSQL subtitle."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: two arrows connect three icon nodes in a single row."
+        "evidence": "No horizontal bars: a straight three-box chain with two arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Labels 'Now', 'Later', 'Caches new price' use no abbreviations at all."
+        "evidence": "Labels are plain words 'Now', 'Later', 'Caches new price'; no abbreviations introduced."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Bold blue 'Now'/'Later' are large text on white; action labels are dark grey-black on white, easily over 4.5:1."
+        "evidence": "Bold blue 'Now'/'Later' and dark grey action text both sit on plain white with strong contrast."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Each navy box is named below: Catalogue, Redis, Product store."
+        "evidence": "Catalogue, Redis and Product store names in bold under each navy box."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "White line icons on navy fill and bold dark names on white background give high contrast for all three nodes."
+        "evidence": "White line icons on navy squares; names navy on white; grey subtitles legible."
       }
     }
   },
@@ -432,6 +432,70 @@
           "node-contrast": {
             "answer": "yes",
             "evidence": "White line icons on navy tiles; navy names and grey subtitles on white exceed 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:391caddd8a1e68a97f44cc33413fa6e7c1946a7ef8a6ea6abf5ecf9f30553dd5",
+      "checklist": "sha256:5cfe4eb68ccb32a69c813c26c046f3cc43aa5aec6671abf046a3962cdbf482c2",
+      "images": {
+        "house": "sha256:92d20a7206e6687ff60bf0f73f8cf8f3108a34d961fcfd83559d16da7fc6726a"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "cache-pattern-policy": {
+            "answer": "yes",
+            "evidence": "Tag 'Write-behind' at top right; Catalogue, Redis and Product store navy boxes stand for the app, cache and store."
+          },
+          "cache-pattern-read-branches": {
+            "answer": "n/a",
+            "evidence": "No read path is shown: the only arrows are 'Now: Caches new price' and 'Later: Saves to PostgreSQL', both writes."
+          },
+          "cache-pattern-cache-aside-owner": {
+            "answer": "n/a",
+            "evidence": "Policy is not cache-aside: the app writes only to Redis and Redis forwards the change to the store."
+          },
+          "cache-pattern-read-through-owner": {
+            "answer": "n/a",
+            "evidence": "Policy is not read-through: there is no miss or fetch, only a price write flowing Catalogue to Redis to Product store."
+          },
+          "cache-pattern-write-behind-order": {
+            "answer": "yes",
+            "evidence": "Arrow tagged 'Now' takes the new price from Catalogue into Redis; a second arrow tagged 'Later' carries it from Redis to the Product store, matching heading 'saves ... later'."
+          },
+          "cache-pattern-route-key": {
+            "answer": "yes",
+            "evidence": "Both arrows are the one blue route the heading describes, each labelled 'Now'/'Later' with its action; all three nodes share the same navy fill, so no fill difference needs a key."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'Now' and 'Caches new price' bracket the left arrow; 'Later' and 'Saves to PostgreSQL' bracket the right arrow."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Heading's 'price changes' and 'PostgreSQL' recur in 'Caches new price' and 'Saves to PostgreSQL', and PostgreSQL is the Product store's subtitle."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: two arrows connect three icon nodes in a single row."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Labels 'Now', 'Later', 'Caches new price' use no abbreviations at all."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold blue 'Now'/'Later' are large text on white; action labels are dark grey-black on white, easily over 4.5:1."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each navy box is named below: Catalogue, Redis, Product store."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "White line icons on navy fill and bold dark names on white background give high contrast for all three nodes."
           }
         }
       }

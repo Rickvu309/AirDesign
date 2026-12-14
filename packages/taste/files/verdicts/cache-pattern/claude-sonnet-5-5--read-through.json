@@ -1,7 +1,7 @@
 {
   "block": "cache-pattern",
   "variant": "read-through",
-  "definition": "sha256:46a8dcb4a0f102832829273f7206bb11afe1e041b5a6024bda36fee874c34f0b",
+  "definition": "sha256:eb12fadef1587594e6cfe5e3da45aaae17d04e159c31b14ea284f9a617f87b66",
   "checklist": "sha256:5cfe4eb68ccb32a69c813c26c046f3cc43aa5aec6671abf046a3962cdbf482c2",
   "judge": {
     "vendor": "anthropic",
@@ -9,61 +9,61 @@
   },
   "date": "2026-12-14",
   "images": {
-    "house": "sha256:67d6623018207df0e57b459c3801bb07690104e1effcfede8a69e74d7984e1a3"
+    "house": "sha256:73dfa48b0b8f0c4d79af2b9913bf6174946645e41500a3b5bf514d346d068183"
   },
   "answers": {
     "house": {
       "cache-pattern-policy": {
         "answer": "yes",
-        "evidence": "Top-right tag says 'Read-through' and heading is 'Redis fetches missing product rows'; Catalogue, Redis and Product store are laid out left to right in a row."
+        "evidence": "Corner tag reads Read-through; Catalogue, Redis and Product store sit in a left-to-right row."
       },
       "cache-pattern-read-branches": {
         "answer": "yes",
-        "evidence": "Grey 'Hit: returns cached product' goes Redis to Catalogue; blue 'Miss: requests missing row' goes Redis to Product store, 'Fill: returns row to Redis' comes back, and 'Fill: serves fetched product' goes Redis to Catalogue, so Redis does the fetch and fill."
+        "evidence": "Grey 'Hit: returns cached product' arrow points Redis to Catalogue; blue 'Miss: requests missing row' goes Redis to store and blue 'Fill: returns row to Redis' comes back, then 'Fill: serves fetched product'."
       },
       "cache-pattern-cache-aside-owner": {
         "answer": "n/a",
-        "evidence": "Policy tag reads Read-through; the miss arrow starts at Redis, not at Catalogue, and no write path is drawn."
+        "evidence": "Policy is read-through: the miss arrow starts at Redis, not at Catalogue."
       },
       "cache-pattern-read-through-owner": {
         "answer": "yes",
-        "evidence": "Redis sends the miss request to the Product store, the row returns to Redis ('Fill: returns row to Redis') and Redis then serves it to Catalogue ('Fill: serves fetched product')."
+        "evidence": "Redis sends the miss request to Product store, receives the row back and then serves the fetched product to Catalogue."
       },
       "cache-pattern-write-behind-order": {
         "answer": "n/a",
-        "evidence": "Policy is Read-through; only read arrows are drawn, with no write or deferred persist arrow."
+        "evidence": "Policy is read-through and only read arrows are drawn; no write path."
       },
       "cache-pattern-route-key": {
         "answer": "yes",
-        "evidence": "All four arrows are labelled in place; the blue pair (miss out, fill back) is the route the heading 'Redis fetches missing product rows' claims, grey arrows are the hit and serve legs; no separate key is drawn."
+        "evidence": "Both blue arrows (Miss, Fill) form the route the heading 'Redis fetches missing product rows' claims, and the two grey arrows carry their own Hit and Fill captions."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Hit and Miss labels sit above their arrows and Fill labels below theirs, each with a verb and object; Redis arrows leave from the Redis square's edges."
+        "evidence": "Labels sit directly above or below each arrow they name; node names sit under tiles."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Arrow text uses 'product', 'row' and 'Redis' as in the heading and node captions ('Caches product rows', 'Keeps product records')."
+        "evidence": "Heading says Redis fetches missing product rows; blue arrow captions 'Miss: requests missing row' and 'Fill: returns row to Redis' reuse the same words, and node captions say 'Caches product rows'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bars: three nodes in one row joined by four horizontal arrows."
+        "evidence": "No horizontal bars: three icon tiles (grey-outlined Catalogue, navy Redis and Product store) joined by four horizontal arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Labels use only full words and product names (Redis, PostgreSQL, Azure Cache for Redis); nothing shortened to fit."
+        "evidence": "No abbreviations invented; only product names such as PostgreSQL and Azure Cache for Redis."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Blue bold 'Miss' and 'Fill' labels and black grey-arrow labels are on white; grey sublabels such as 'Azure Cache for Redis' are mid-dark grey on white."
+        "evidence": "Black labels on white, bold blue labels on white, grey captions all comfortably above 4.5:1."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "'Catalogue', 'Redis' and 'Product store' appear in bold beneath their nodes, plus role and product lines."
+        "evidence": "Catalogue, Redis and Product store each have a bold visible name under the tile."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on white for names and roles; white icons on navy squares for Redis and Product store, navy icon on white with a light border for Catalogue."
+        "evidence": "Dark names on white background; white icons on navy Redis and store tiles."
       }
     }
   },
@@ -432,6 +432,70 @@
           "node-contrast": {
             "answer": "yes",
             "evidence": "Navy bold names on white; white icons on navy Redis and store tiles; dark icon on pale outlined Catalogue tile."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:46a8dcb4a0f102832829273f7206bb11afe1e041b5a6024bda36fee874c34f0b",
+      "checklist": "sha256:5cfe4eb68ccb32a69c813c26c046f3cc43aa5aec6671abf046a3962cdbf482c2",
+      "images": {
+        "house": "sha256:67d6623018207df0e57b459c3801bb07690104e1effcfede8a69e74d7984e1a3"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "cache-pattern-policy": {
+            "answer": "yes",
+            "evidence": "Top-right tag says 'Read-through' and heading is 'Redis fetches missing product rows'; Catalogue, Redis and Product store are laid out left to right in a row."
+          },
+          "cache-pattern-read-branches": {
+            "answer": "yes",
+            "evidence": "Grey 'Hit: returns cached product' goes Redis to Catalogue; blue 'Miss: requests missing row' goes Redis to Product store, 'Fill: returns row to Redis' comes back, and 'Fill: serves fetched product' goes Redis to Catalogue, so Redis does the fetch and fill."
+          },
+          "cache-pattern-cache-aside-owner": {
+            "answer": "n/a",
+            "evidence": "Policy tag reads Read-through; the miss arrow starts at Redis, not at Catalogue, and no write path is drawn."
+          },
+          "cache-pattern-read-through-owner": {
+            "answer": "yes",
+            "evidence": "Redis sends the miss request to the Product store, the row returns to Redis ('Fill: returns row to Redis') and Redis then serves it to Catalogue ('Fill: serves fetched product')."
+          },
+          "cache-pattern-write-behind-order": {
+            "answer": "n/a",
+            "evidence": "Policy is Read-through; only read arrows are drawn, with no write or deferred persist arrow."
+          },
+          "cache-pattern-route-key": {
+            "answer": "yes",
+            "evidence": "All four arrows are labelled in place; the blue pair (miss out, fill back) is the route the heading 'Redis fetches missing product rows' claims, grey arrows are the hit and serve legs; no separate key is drawn."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Hit and Miss labels sit above their arrows and Fill labels below theirs, each with a verb and object; Redis arrows leave from the Redis square's edges."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Arrow text uses 'product', 'row' and 'Redis' as in the heading and node captions ('Caches product rows', 'Keeps product records')."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars: three nodes in one row joined by four horizontal arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Labels use only full words and product names (Redis, PostgreSQL, Azure Cache for Redis); nothing shortened to fit."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Blue bold 'Miss' and 'Fill' labels and black grey-arrow labels are on white; grey sublabels such as 'Azure Cache for Redis' are mid-dark grey on white."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "'Catalogue', 'Redis' and 'Product store' appear in bold beneath their nodes, plus role and product lines."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on white for names and roles; white icons on navy squares for Redis and Product store, navy icon on white with a light border for Catalogue."
           }
         }
       }

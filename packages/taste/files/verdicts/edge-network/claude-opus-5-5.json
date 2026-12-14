@@ -1,6 +1,6 @@
 {
   "block": "edge-network",
-  "definition": "sha256:69e6565ea41aac0e74c2ae08baeb4a73377e2cc925ea68b0acad4e0676f9bd0a",
+  "definition": "sha256:4f50f331186549703cc1a6064576a5eafc1cc9b287d4d1c7c1e8fef934b62ae7",
   "checklist": "sha256:9f12a7ac67a95cd7ec6931f2a89880bd7a1da228b56abb2c2337a47a4d05eed7",
   "judge": {
     "vendor": "anthropic",
@@ -8,57 +8,57 @@
   },
   "date": "2026-12-14",
   "images": {
-    "house": "sha256:9e6255038bb84fe17afa9af82358cc56b7a7bc12e3c1ba7a8a9c15c7f9f9b15d"
+    "house": "sha256:1742ee0fe51082f833a723c45fb50e4bf0610010b2837301208f8fcbac3df146"
   },
   "answers": {
     "house": {
       "edge-network-map-with-route": {
         "answer": "yes",
-        "evidence": "On a grey Europe basemap, legs run Lisbon to Madrid, Madrid to Frankfurt, Warsaw to Berlin, Berlin to Frankfurt and Frankfurt to Dublin at those city positions."
+        "evidence": "On a grey Natural Earth Europe basemap, a blue leg runs Madrid to Frankfurt and a grey leg Frankfurt to Dublin, both between placed city marks."
       },
       "edge-network-typed-endpoints": {
         "answer": "yes",
-        "evidence": "Viewers are grey pins (Lisbon, Warsaw), points of presence are open circles (Madrid, Berlin), the origin is a black diamond (Dublin), each labelled with its role."
+        "evidence": "Viewers are grey teardrop pins (Lisbon, Warsaw), points of presence open circles (Madrid, Berlin), origin a black diamond (Dublin), regional cache a black square (Frankfurt)."
       },
       "edge-network-serving-path": {
         "answer": "yes",
-        "evidence": "Lisbon viewers reach the Madrid point of presence, which continues to the Frankfurt regional cache and a grey leg on to the Dublin origin."
+        "evidence": "Lisbon viewers' arrow reaches the Madrid point of presence, which continues to Frankfurt, and an origin-facing leg goes Frankfurt to Dublin Origin."
       },
       "edge-network-path-direction": {
         "answer": "yes",
-        "evidence": "Blue arrowheads on the Madrid and Berlin legs point into the Frankfurt square, and the grey Frankfurt leg ends in an arrowhead at Dublin."
+        "evidence": "Arrowheads point Lisbon→Madrid, Madrid→Frankfurt (blue), Berlin→Frankfurt (blue) and Frankfurt→Dublin, giving one viewer-to-origin direction."
       },
       "edge-network-role-key": {
         "answer": "yes",
-        "evidence": "Every mark has a two-line label of city plus role, e.g. 'Frankfurt / Regional cache', 'Dublin / Origin', 'Warsaw / Viewers'; there is no key."
+        "evidence": "Each mark has a city name plus role line beside it: 'Viewers', 'Point of presence', 'Regional cache', 'Origin'; no legend is drawn."
       },
       "edge-network-regional-cache": {
         "answer": "yes",
-        "evidence": "Both PoP routes (Madrid, Berlin) converge on the Frankfurt regional cache square and only it continues to Dublin origin."
+        "evidence": "The Frankfurt regional cache square sits between both points of presence and Dublin; the only line to the origin leaves Frankfurt."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "White-backed label boxes sit next to each mark, e.g. 'Berlin Point of presence' directly under the Berlin circle and 'Dublin Origin' under the diamond."
+        "evidence": "Labels sit on white patches next to their marks, e.g. 'Dublin Origin' directly under the diamond and 'Warsaw Viewers' right above its pin."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Heading 'Frankfurt cache' matches the 'Frankfurt Regional cache' label, and subtitle 'Amazon S3 in Dublin' matches the 'Dublin Origin' label."
+        "evidence": "Heading's 'Frankfurt cache' matches the 'Frankfurt Regional cache' label; subtitle's 'Dublin' S3 matches 'Dublin Origin'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: labels annotate pins, circles, a square and a diamond on a map."
+        "evidence": "No horizontal bars: a European map with pins, circles, a square and a diamond linked by arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Map labels spell out 'Point of presence' rather than PoP; only subtitle uses standard HTTPS, S3 and the AWS region code eu-west-1."
+        "evidence": "Map labels use full words (Point of presence, Regional cache); the subtitle's HTTPS, S3 and eu-west-1 are standard AWS names, not invented to fit."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Bold near-black label text sits on white boxes that mask the light grey basemap, well over 4.5:1."
+        "evidence": "Bold black city names and grey role lines sit on white label backings over the pale grey map, keeping strong contrast."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Title 'Madrid and Berlin share a Frankfurt cache' is bold navy on white; subtitle is mid-grey on white, still above 4.5:1."
+        "evidence": "Black bold title and mid-grey subtitle 'Illustrative CloudFront HTTPS routes…' on white."
       }
     }
   },
@@ -455,6 +455,66 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "The title 'Madrid and Berlin share a Frankfurt cache' is bold near-black on white. The subtitle and the 'Boundaries: Natural Earth.' source line are a dark slate grey on white, which by eye is about 6:1, above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:69e6565ea41aac0e74c2ae08baeb4a73377e2cc925ea68b0acad4e0676f9bd0a",
+      "checklist": "sha256:9f12a7ac67a95cd7ec6931f2a89880bd7a1da228b56abb2c2337a47a4d05eed7",
+      "images": {
+        "house": "sha256:9e6255038bb84fe17afa9af82358cc56b7a7bc12e3c1ba7a8a9c15c7f9f9b15d"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "edge-network-map-with-route": {
+            "answer": "yes",
+            "evidence": "On a grey Europe basemap, legs run Lisbon to Madrid, Madrid to Frankfurt, Warsaw to Berlin, Berlin to Frankfurt and Frankfurt to Dublin at those city positions."
+          },
+          "edge-network-typed-endpoints": {
+            "answer": "yes",
+            "evidence": "Viewers are grey pins (Lisbon, Warsaw), points of presence are open circles (Madrid, Berlin), the origin is a black diamond (Dublin), each labelled with its role."
+          },
+          "edge-network-serving-path": {
+            "answer": "yes",
+            "evidence": "Lisbon viewers reach the Madrid point of presence, which continues to the Frankfurt regional cache and a grey leg on to the Dublin origin."
+          },
+          "edge-network-path-direction": {
+            "answer": "yes",
+            "evidence": "Blue arrowheads on the Madrid and Berlin legs point into the Frankfurt square, and the grey Frankfurt leg ends in an arrowhead at Dublin."
+          },
+          "edge-network-role-key": {
+            "answer": "yes",
+            "evidence": "Every mark has a two-line label of city plus role, e.g. 'Frankfurt / Regional cache', 'Dublin / Origin', 'Warsaw / Viewers'; there is no key."
+          },
+          "edge-network-regional-cache": {
+            "answer": "yes",
+            "evidence": "Both PoP routes (Madrid, Berlin) converge on the Frankfurt regional cache square and only it continues to Dublin origin."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "White-backed label boxes sit next to each mark, e.g. 'Berlin Point of presence' directly under the Berlin circle and 'Dublin Origin' under the diamond."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Heading 'Frankfurt cache' matches the 'Frankfurt Regional cache' label, and subtitle 'Amazon S3 in Dublin' matches the 'Dublin Origin' label."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: labels annotate pins, circles, a square and a diamond on a map."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Map labels spell out 'Point of presence' rather than PoP; only subtitle uses standard HTTPS, S3 and the AWS region code eu-west-1."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black label text sits on white boxes that mask the light grey basemap, well over 4.5:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Title 'Madrid and Berlin share a Frankfurt cache' is bold navy on white; subtitle is mid-grey on white, still above 4.5:1."
           }
         }
       }

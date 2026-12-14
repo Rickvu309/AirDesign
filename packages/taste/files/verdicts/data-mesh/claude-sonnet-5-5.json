@@ -1,56 +1,56 @@
 {
   "block": "data-mesh",
-  "definition": "sha256:e9a3294711cf56e4206fdb1abeb7c24551f9f2efb0b7436a0ae36cc481b064b3",
+  "definition": "sha256:6e7920dec0b83da0b044bfdbf4ed5aa4ceb736850cdc5fdcfea0901f47b35b2d",
   "checklist": "sha256:a5a9f6112f0eca88afe24b933c80505985cb1e9d1d386938f7776fa181b1d78e",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "images": {
-    "house": "sha256:86affc27fe7d6fe2541de75d2384fcfc4f4ec9ab8722ef066882706d5001ddf1"
+    "house": "sha256:7a52c09d2adbac58897946c43fb7099bc86597236c6d2792e02dddf3dfc7078c"
   },
   "answers": {
     "house": {
       "data-mesh-titled-path": {
         "answer": "yes",
-        "evidence": "Title reads \"Marketing reads Orders only through the product's Athena table\", naming the Marketing and Orders domains; subtitle says domains own data products and IAM governs access."
+        "evidence": "Title 'Marketing reads Orders only through the product's Athena table' names the Marketing and Orders domains."
       },
       "data-mesh-ownership": {
         "answer": "yes",
-        "evidence": "Customers domain shows Profiles with \"Owner: Customer team\", Orders domain shows Orders with \"Owner: Order team\", and Marketing domain shows Marketing analytics with \"Owner: Marketing team\", each in its own grey domain panel."
+        "evidence": "Customers domain shows Profiles 'Owner: Customer team', Orders domain 'Owner: Order team', Marketing analytics 'Owner: Marketing team'."
       },
       "data-mesh-product-ports": {
         "answer": "yes",
-        "evidence": "Orders product lists source Order log on Aurora, producer \"Owner: Order team\", and a bordered named interface \"Port: Athena table\"; Profiles likewise has \"Port: Kinesis stream\"."
+        "evidence": "Orders product has source Order log (Aurora), producer Order team and named port 'Port: Athena table'; Profiles has 'Port: Kinesis stream'."
       },
       "data-mesh-platform-governance": {
         "answer": "yes",
-        "evidence": "A full-width grey \"Data platform\" band sits beneath the domain row with white Storage (S3) and Pipelines (Glue) cards; a Governance panel shows Access rules (IAM) as shared policy while domain panels keep their own owners."
+        "evidence": "Full-width Data platform band under the domains lists Storage S3 and Pipelines Glue; Governance panel shows Access rules IAM while owners stay named in domains."
       },
       "data-mesh-catalogue-registration": {
         "answer": "yes",
-        "evidence": "Governance panel contains \"Catalogue - Registers each product, Glue\"; grey arrows run from the Customers domain and from the Orders domain into the Catalogue."
+        "evidence": "Catalogue 'Registers each product, Glue' in the Governance panel with grey arrows from Customers and Orders domains pointing into it."
       },
       "data-mesh-consumption": {
         "answer": "yes",
-        "evidence": "A thick blue arrow runs from the blue-bordered \"Port: Athena table\" to the blue-bordered Marketing analytics (Owner: Marketing team, Redshift), separate from the thin grey catalogue-registration arrows."
+        "evidence": "Separate blue arrow from the boxed 'Port: Athena table' to the Marketing analytics (Redshift) box, distinct from the grey registration arrows."
       },
       "data-mesh-notation-key": {
         "answer": "yes",
-        "evidence": "Thin grey arrows into the Catalogue are explained by its in-place text \"Registers each product\"; the thick blue arrow and blue-bordered Athena port and Marketing analytics boxes are the single route the heading claims; the grey-bordered Kinesis port is labelled in place, so every style explains itself without a separate legend."
+        "evidence": "The blue port box and arrow into Marketing analytics are the route the heading claims, port boxes are labelled 'Port:' in place, and grey arrows point into the Catalogue panel."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy title on white, mid-grey subtitle on white, grey domain headings on light grey panels, and blue text on white all look well above 4.5:1."
+        "evidence": "Grey domain headers on pale grey panels and bold navy title are above 4.5:1."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Every node carries a visible name: Accounts, Profiles, Access rules, Catalogue, Order log, Orders, Marketing analytics, Storage, Pipelines, plus the Port boxes."
+        "evidence": "Accounts, Profiles, Access rules, Catalogue, Order log, Orders and Marketing analytics each show a bold name."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Black bold names and regular detail lines on light grey or white cards, blue text on white inside the Marketing analytics and Athena port boxes; all clearly legible with strong contrast."
+        "evidence": "Black text on pale grey panels; blue text on white in the Marketing analytics and Athena boxes passes."
       }
     }
   },
@@ -291,6 +291,58 @@
           "node-contrast": {
             "answer": "yes",
             "evidence": "Black node names on light grey panels, blue text on white in the Marketing box, and grey domain headings on pale grey are all adequate."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:e9a3294711cf56e4206fdb1abeb7c24551f9f2efb0b7436a0ae36cc481b064b3",
+      "checklist": "sha256:a5a9f6112f0eca88afe24b933c80505985cb1e9d1d386938f7776fa181b1d78e",
+      "images": {
+        "house": "sha256:86affc27fe7d6fe2541de75d2384fcfc4f4ec9ab8722ef066882706d5001ddf1"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "data-mesh-titled-path": {
+            "answer": "yes",
+            "evidence": "Title reads \"Marketing reads Orders only through the product's Athena table\", naming the Marketing and Orders domains; subtitle says domains own data products and IAM governs access."
+          },
+          "data-mesh-ownership": {
+            "answer": "yes",
+            "evidence": "Customers domain shows Profiles with \"Owner: Customer team\", Orders domain shows Orders with \"Owner: Order team\", and Marketing domain shows Marketing analytics with \"Owner: Marketing team\", each in its own grey domain panel."
+          },
+          "data-mesh-product-ports": {
+            "answer": "yes",
+            "evidence": "Orders product lists source Order log on Aurora, producer \"Owner: Order team\", and a bordered named interface \"Port: Athena table\"; Profiles likewise has \"Port: Kinesis stream\"."
+          },
+          "data-mesh-platform-governance": {
+            "answer": "yes",
+            "evidence": "A full-width grey \"Data platform\" band sits beneath the domain row with white Storage (S3) and Pipelines (Glue) cards; a Governance panel shows Access rules (IAM) as shared policy while domain panels keep their own owners."
+          },
+          "data-mesh-catalogue-registration": {
+            "answer": "yes",
+            "evidence": "Governance panel contains \"Catalogue - Registers each product, Glue\"; grey arrows run from the Customers domain and from the Orders domain into the Catalogue."
+          },
+          "data-mesh-consumption": {
+            "answer": "yes",
+            "evidence": "A thick blue arrow runs from the blue-bordered \"Port: Athena table\" to the blue-bordered Marketing analytics (Owner: Marketing team, Redshift), separate from the thin grey catalogue-registration arrows."
+          },
+          "data-mesh-notation-key": {
+            "answer": "yes",
+            "evidence": "Thin grey arrows into the Catalogue are explained by its in-place text \"Registers each product\"; the thick blue arrow and blue-bordered Athena port and Marketing analytics boxes are the single route the heading claims; the grey-bordered Kinesis port is labelled in place, so every style explains itself without a separate legend."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy title on white, mid-grey subtitle on white, grey domain headings on light grey panels, and blue text on white all look well above 4.5:1."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every node carries a visible name: Accounts, Profiles, Access rules, Catalogue, Order log, Orders, Marketing analytics, Storage, Pipelines, plus the Port boxes."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Black bold names and regular detail lines on light grey or white cards, blue text on white inside the Marketing analytics and Athena port boxes; all clearly legible with strong contrast."
           }
         }
       }

@@ -1,64 +1,64 @@
 {
   "block": "context-map",
-  "definition": "sha256:f4ec1f57b49a1e9fc683ac1467cf2c08b14190610a00e8d06498bef99b77c646",
+  "definition": "sha256:f3e8d7921ad1eb85a13bf1cf74d50d1c1ebbde884664829ec2c145d6cb3f6538",
   "checklist": "sha256:598d6270faf527e731a6d1434b3a26345d2325f87347026cf972d42864b14d38",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "images": {
-    "house": "sha256:eb51bbef764a9b045747c221dfdcce1cb4b5e7d4ada3cfc8e26d2127368fae0b"
+    "house": "sha256:add9b0a8b39d194dea9f825a6ee7c67647a4e4d569029b6eae6e37aefc847571"
   },
   "answers": {
     "house": {
       "context-map-context-boundaries": {
         "answer": "yes",
-        "evidence": "Six equally sized outlined boxes, each with a bold name and one-line description: Pricing, Policy, Claims, Customer, Billing, Payments."
+        "evidence": "Six equal-size outlined boxes (Pricing, Policy, Claims, Customer, Billing, Payments), each with a name and one-line description."
       },
       "context-map-typed-pattern": {
         "answer": "yes",
-        "evidence": "Every link has a pattern label: Partnership, Upstream-Downstream (three times), Shared Kernel, Customer-Supplier, with endpoint tags such as ACL, OHS, PL and CF."
+        "evidence": "Each link carries a label: Partnership, Upstream-Downstream (three), Shared Kernel and Customer-Supplier, plus endpoint tags such as OHS, PL, CF."
       },
       "context-map-directional-roles": {
         "answer": "yes",
-        "evidence": "Asymmetric links carry U and D tags at their ends, for example Policy 'U' and Claims 'D ACL', Claims 'D CF' and Payments 'U OHS, PL', Customer 'U' and Billing 'D'."
+        "evidence": "U and D tags at link ends, e.g. U at Policy and 'D ACL' at Claims; U at Customer and D at Billing."
       },
       "context-map-symmetric": {
         "answer": "yes",
-        "evidence": "The Partnership (Pricing-Policy) and Shared Kernel (Policy-Billing) lines are plain lines with no U or D tags at either end."
+        "evidence": "Partnership (Pricing-Policy) and Shared Kernel (Policy-Billing) lines carry no U or D tags."
       },
       "context-map-pattern-side": {
         "answer": "yes",
-        "evidence": "'D ACL' sits at the Claims end of the Policy link and 'D ACL' at the Billing end of the Payments link, so each ACL is on the downstream side."
+        "evidence": "ACL tags sit at the downstream end: 'D ACL' beside Claims on the Policy link and 'D ACL' beside Billing on the Payments link."
       },
       "context-map-pattern-key": {
         "answer": "yes",
-        "evidence": "The one blue line (Policy-Claims) is the one the heading about an anticorruption layer claims; the footer only expands abbreviations (U, D, OHS, PL, ACL, CF) and repeats no in-place labels."
+        "evidence": "Footer expands U, D, OHS, PL, ACL, CF only; the blue link is the one the heading names, and links are labelled in place."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Link names sit on their own lines between boxes and endpoint tags sit right next to the box they apply to."
+        "evidence": "Pattern names sit centred on each link and U/D tags sit at the box edge they refer to."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Relationship names and tags match the heading and the footer glossary, for example 'anticorruption layer' in the title and ACL in the glossary."
+        "evidence": "Heading's 'anticorruption layer' matches footer expansion of ACL; 'Policy is its legacy system' matches 'Legacy policy record'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars; the exhibit is a grid of six bounded-context boxes joined by lines."
+        "evidence": "No bars; boxes connected by thin lines."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "U, D, OHS, PL, ACL and CF are all spelled out in the grey footer line 'Upstream (U), downstream (D), open host service (OHS)...'."
+        "evidence": "All abbreviations U, D, OHS, PL, ACL, CF are expanded in the footer line, and are standard DDD terms."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on white for link labels; bold blue 'U' and 'D ACL' on white; grey footer glossary at about 5:1."
+        "evidence": "Dark navy text on white; bold blue 'U' and 'D ACL' on white pass; grey footer is about 5:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black bold title on white and a mid-grey subtitle line (about 5:1) on white."
+        "evidence": "Bold navy title and grey-slate subtitle on white background both exceed 4.5:1."
       }
     }
   },
@@ -219,6 +219,66 @@
           "legend-contrast": {
             "answer": "yes",
             "evidence": "Key text is dark navy on white, well above 4.5 to 1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:f4ec1f57b49a1e9fc683ac1467cf2c08b14190610a00e8d06498bef99b77c646",
+      "checklist": "sha256:598d6270faf527e731a6d1434b3a26345d2325f87347026cf972d42864b14d38",
+      "images": {
+        "house": "sha256:eb51bbef764a9b045747c221dfdcce1cb4b5e7d4ada3cfc8e26d2127368fae0b"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "context-map-context-boundaries": {
+            "answer": "yes",
+            "evidence": "Six equally sized outlined boxes, each with a bold name and one-line description: Pricing, Policy, Claims, Customer, Billing, Payments."
+          },
+          "context-map-typed-pattern": {
+            "answer": "yes",
+            "evidence": "Every link has a pattern label: Partnership, Upstream-Downstream (three times), Shared Kernel, Customer-Supplier, with endpoint tags such as ACL, OHS, PL and CF."
+          },
+          "context-map-directional-roles": {
+            "answer": "yes",
+            "evidence": "Asymmetric links carry U and D tags at their ends, for example Policy 'U' and Claims 'D ACL', Claims 'D CF' and Payments 'U OHS, PL', Customer 'U' and Billing 'D'."
+          },
+          "context-map-symmetric": {
+            "answer": "yes",
+            "evidence": "The Partnership (Pricing-Policy) and Shared Kernel (Policy-Billing) lines are plain lines with no U or D tags at either end."
+          },
+          "context-map-pattern-side": {
+            "answer": "yes",
+            "evidence": "'D ACL' sits at the Claims end of the Policy link and 'D ACL' at the Billing end of the Payments link, so each ACL is on the downstream side."
+          },
+          "context-map-pattern-key": {
+            "answer": "yes",
+            "evidence": "The one blue line (Policy-Claims) is the one the heading about an anticorruption layer claims; the footer only expands abbreviations (U, D, OHS, PL, ACL, CF) and repeats no in-place labels."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Link names sit on their own lines between boxes and endpoint tags sit right next to the box they apply to."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Relationship names and tags match the heading and the footer glossary, for example 'anticorruption layer' in the title and ACL in the glossary."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars; the exhibit is a grid of six bounded-context boxes joined by lines."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "U, D, OHS, PL, ACL and CF are all spelled out in the grey footer line 'Upstream (U), downstream (D), open host service (OHS)...'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on white for link labels; bold blue 'U' and 'D ACL' on white; grey footer glossary at about 5:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black bold title on white and a mid-grey subtitle line (about 5:1) on white."
           }
         }
       }
