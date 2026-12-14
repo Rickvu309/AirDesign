@@ -8,15 +8,15 @@ description: "Run when a manga page asks for colour: manhwa, webtoon, a full-col
 Read `manga` first for beats, cast, faces and lettering. A colour page keeps all of that and adds six things.
 
 1. **One colour script a scene.** Pick fire, rain, gate, shadow, dusk or day and pass it as `light` to every backdrop, character, balloon and sound effect in that scene. The backdrop paints its sky, simple shapes, bokeh and vignette in the script, and each figure gets flat colour, a hard cel shadow and a rim in the same light, so no one looks pasted on. Never paint colour behind grey figures by hand.
-2. **Lay out for drama.** One dominant panel takes 40% of the page or more: `size:"big"` bleeds it to the edge and `"small"` gives room back. Action rows get slanted gutters. Keep borders thin and gutters white. A window, a loud sound or a balloon may break a border: `over` inserts it on the slide above the panels.
-3. **Spot blacks carry the page.** Under a `light`, hair, coats and shadow sides print true black. Give dark hair `hairInk:"black"`, and fill a close-up panel with ink behind the face.
-4. **Close in for the beat.** `shot:"eyes"` or `"mouth"` crops to that one feature.
+2. **Lay out for drama.** One dominant panel fills 40% of the page or more: `size:"big"` bleeds it to the edge and `"small"` gives room back. Action rows get slanted gutters. Keep borders thin and gutters white. A window, a loud sound or a balloon may break a border: `over` inserts it on the slide above the panels.
+3. **Spot blacks carry the page.** Under a `light`, hair, coats and shadow sides print true black. Give dark hair `hairInk:"black"`, and fill a tight crop's panel with ink behind the face.
+4. **Crop tight for the beat.** `shot:"eyes"` or `"mouth"` crops to that one feature.
 5. **Lock effects to the figure.** `fx` on a character draws streak, swoosh, slash, bolt, debris, burst, flash or eyes in the script; a slash follows the blade in `holding`, and eyes glow.
 6. **Letter in colour.** A balloon `style:"dark"` is a black balloon for a menacing voice, `"caption"` a see-through narration box. A `sound-effect` with `fill:"scene"` fills in the script colour, and `style:"small"` is a quiet sound; the Sedgwick Ave Display face keeps Vietnamese marks. A `status-window` is the system message, `style:"notice"` or `"title"`, about a third of the page wide; wrap its key term in `**`.
 
 ## A colour page to adapt
 
-Run this in `airdesign_execute`. On an existing deck drop the `variables` line and use its size.
+Run this in `airdesign_execute`. On an existing deck leave out the `variables` line and use its size.
 
 ```
 const W = 840, H = 1188, ink = "text", paper = "background", light = "gate";
