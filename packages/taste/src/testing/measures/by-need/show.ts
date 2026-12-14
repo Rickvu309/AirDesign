@@ -24,6 +24,7 @@ import { profile } from "../../../blocks/show/profile/testing/measure.js"
 import { quoteWall } from "../../../blocks/show/quote-wall/testing/measure.js"
 import { screenshot } from "../../../blocks/show/screenshot/testing/measure.js"
 import { soundEffect } from "../../../blocks/show/sound-effect/testing/measure.js"
+import { statusWindow } from "../../../blocks/show/status-window/testing/measure.js"
 import { storyboard } from "../../../blocks/show/storyboard/testing/measure.js"
 import { teamGrid } from "../../../blocks/show/team-grid/testing/measure.js"
 import { terminalOutput } from "../../../blocks/show/terminal-output/testing/measure.js"
@@ -56,6 +57,7 @@ export const show = {
   "quote-wall": quoteWall,
   screenshot,
   "sound-effect": soundEffect,
+  "status-window": statusWindow,
   storyboard,
   "team-grid": teamGrid,
   "terminal-output": terminalOutput,

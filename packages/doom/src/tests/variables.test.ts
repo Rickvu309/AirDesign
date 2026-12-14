@@ -98,6 +98,7 @@ describe("variables", () => {
       scope: "width",
     })
     expect(misbinding("accent1", ["fills", "color"])).toBeUndefined()
+    expect(misbinding("color.rule", ["effects", "0", "color"])).toBeUndefined()
     expect(misbinding("radius.card", ["layout", "gap"])).toEqual({ scopes: ["radius"], scope: "gap" })
     expect(misbinding("opacity.200", ["stroke", "weight"])).toEqual({ scopes: ["opacity"], scope: "strokeWidth" })
     expect(misbinding("space.100", ["name"])).toEqual({ scopes: ["gap", "padding", "position"], scope: undefined })

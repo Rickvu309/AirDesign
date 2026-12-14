@@ -42,6 +42,7 @@ dependencies:
     packages/taste/src/families/shapes,
     packages/taste/src/families/cloth,
     packages/taste/src/families/lettering,
+    packages/taste/src/families/window,
     packages/taste/src/families/backdrops,
     packages/taste/src/families/creatures,
     packages/taste/src/families/machines,

@@ -1,0 +1,94 @@
+{
+  "name": "status-window",
+  "kind": "block",
+  "layout": "plot",
+  "job": "Float a game-like system message over manga or manhwa art: a notice with a round ! mark and window controls, or a glowing title window with a bracketed title. Use a balloon for words a character says and a narration balloon for a caption.",
+  "references": [
+    {
+      "title": "Wikipedia, LitRPG",
+      "url": "https://en.wikipedia.org/wiki/LitRPG",
+      "what was measured": "Read in summary, 2026-12-14: the genre carries over from online role-playing games visible status screens and level-up notifications, with levels, skills, quests and stats shown as features of the story's world."
+    },
+    {
+      "title": "Wikipedia, Dialog box",
+      "url": "https://en.wikipedia.org/wiki/Dialog_box",
+      "what was measured": "Read in summary, 2026-12-14: the simplest dialog is the alert, which displays a message the reader acknowledges; a document modal dialog appears on top of its parent window, attached to it rather than shown in front of it."
+    },
+    {
+      "title": "AirDesign manga study, colour manhwa pages",
+      "what was measured": "Looked at three printed pages with system windows at 900 px wide, 2026-12-14: windows about a quarter of the page wide, one to three short lines, a header above centred or left-set lines, key terms in a warm accent, often crossing a panel border."
+    }
+  ],
+  "rules": [
+    {
+      "id": "status-window-contrast",
+      "rule": "Is every line of text light on the dark window, readable at a glance?",
+      "source": {
+        "id": "WCAG-TEXT",
+        "section": "Success Criterion 1.4.3 and Key Terms / large scale"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "status-window-short",
+      "rule": "Does the window hold a short message of no more than a few lines?",
+      "source": {
+        "id": "WIKI-DIALOG",
+        "section": "Lead section: the simplest type of dialog box is the alert, which displays a message"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "status-window-header",
+      "rule": "Does a header, set apart from the lines below it by size or colour, name the message?",
+      "source": {
+        "id": "WIKI-LITRPG",
+        "section": "Introduction: visible status screens and level-up notifications"
+      },
+      "basis": "references"
+    },
+    {
+      "id": "status-window-edge",
+      "rule": "Does a thin bright edge outline the window so it would stand apart from art behind it?",
+      "source": {
+        "id": "WIKI-DIALOG",
+        "section": "Document modal: the dialog appears on top of the middle of the parent window"
+      },
+      "basis": "references"
+    },
+    {
+      "id": "status-window-inside",
+      "rule": "Does every line, every Vietnamese mark included, sit inside the window with room on every side?",
+      "source": {
+        "id": "WCAG-TEXT",
+        "section": "Success Criterion 1.4.3 and Key Terms / large scale"
+      },
+      "basis": "measured, no published source"
+    }
+  ],
+  "range": [
+    {
+      "case": "The narrowest box",
+      "expected": "Declared minimum 240 px wide. The window is as tall as its lines need."
+    },
+    {
+      "case": "Too many words",
+      "expected": "Refused past 160 characters, or past 4 lines at the given width, naming the count and asking for shorter words or a wider box."
+    },
+    {
+      "case": "A wide notice title",
+      "expected": "Refused when the title and its mark do not fit beside the window controls, naming the room left."
+    }
+  ],
+  "measures": [
+    {
+      "id": "status-window-header-step",
+      "what": "Header size against line size",
+      "how": "Divide the Header layer's font size by the Frame layer's font size.",
+      "min": 1.1,
+      "max": 1.6,
+      "unit": "ratio",
+      "basis": "Measured on the study pages, 2026-12-14: the header reads one step larger than the lines, never as a headline."
+    }
+  ]
+}

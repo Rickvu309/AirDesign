@@ -24,6 +24,7 @@ import { profile } from "../../../blocks/show/profile/testing/fixture.js"
 import { quoteWall } from "../../../blocks/show/quote-wall/testing/fixture.js"
 import { screenshot } from "../../../blocks/show/screenshot/testing/fixture.js"
 import { soundEffect } from "../../../blocks/show/sound-effect/testing/fixture.js"
+import { statusWindow } from "../../../blocks/show/status-window/testing/fixture.js"
 import { storyboard } from "../../../blocks/show/storyboard/testing/fixture.js"
 import { teamGrid } from "../../../blocks/show/team-grid/testing/fixture.js"
 import { terminalOutput } from "../../../blocks/show/terminal-output/testing/fixture.js"
@@ -56,6 +57,7 @@ export const show = {
   "quote-wall": quoteWall,
   screenshot,
   "sound-effect": soundEffect,
+  "status-window": statusWindow,
   storyboard,
   "team-grid": teamGrid,
   "terminal-output": terminalOutput,

@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { blockHolding } from "./block-holding.js"
+import { spoken } from "./spoken.js"
 import {
   type AccentBar,
   type BrandProblem,
@@ -17,7 +17,6 @@ import {
   joined,
   type Said,
   say,
-  variablesOf,
 } from "@airdesign/taste"
 
 type DroppedEdits = {
@@ -326,19 +325,6 @@ export function problemNote(fold: doom.Doom, problem: Finding): Said {
       return say`${named(fold, node)}: ${quote(problem.words)} joins labels with ${problem.count === 1 ? "a dot" : say`${problem.count} dots`}; write ${quote(problem.to)}, or put each label on its own line.`
   }
 }
-
-export function isMonoFont(fold: doom.Doom, font: string): boolean {
-  const { theme, size, values } = doom.deckOf(fold)
-  return doom.familyOf(font) === variablesOf(theme, size, values)["font.mono"]
-}
-
-const drawnByBlock = (fold: doom.Doom, node: doom.NodeId) => {
-  const held = fold.nodes.get(node)
-  return held !== undefined && blockHolding(fold, held) !== undefined
-}
-
-export const spoken = (fold: doom.Doom, problem: Finding): boolean =>
-  problem.code !== "off-font" || !(isMonoFont(fold, problem.font) || drawnByBlock(fold, problem.node))
 
 export const worded = (fold: doom.Doom, problems: readonly Finding[]): readonly Problem[] =>
   problems.flatMap((problem) => (spoken(fold, problem) ? [{ ...problem, note: problemNote(fold, problem) }] : []))
