@@ -169,3 +169,17 @@ export function posterTiers(large: number, small: number, least: number) {
       .map(([side, shown, beside]) => [side, shown, beside, form] as const)
   return [formed("poster", false), formed("poster", true), formed("compact", false), formed("compact", true)]
 }
+
+export function firstFit<C, S extends { readonly total: number }>(
+  tiers: readonly (readonly C[])[],
+  gaps: readonly number[],
+  sized: (choice: C, gap: number) => S,
+  room: number,
+): (S & { readonly gap: number }) | undefined {
+  for (const tier of tiers)
+    for (const gap of gaps) {
+      const fit = tier.map((choice) => sized(choice, gap)).find(({ total }) => total <= room)
+      if (fit !== undefined) return { ...fit, gap }
+    }
+  return undefined
+}

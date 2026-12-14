@@ -29,6 +29,7 @@ import {
   type SheetInput,
   technologyOf,
   posterTiers,
+  firstFit,
 } from "./poster-grid.js"
 
 type Place = "below" | "above" | "left" | "right"
@@ -270,15 +271,7 @@ function sheetLayout(
   }
   const room0 = H - top
   const tightest = gaps.at(-1)!
-  const fitting = (tier: typeof choices, gap: number) => {
-    const fit = tier.map((choice) => sized(choice, gap)).find(({ total }) => total <= room0)
-    return fit === undefined ? undefined : { ...fit, gap }
-  }
-  const chosen = tiers.reduce<ReturnType<typeof fitting>>(
-    (found, tier) =>
-      found ?? gaps.reduce<ReturnType<typeof fitting>>((held, gap) => held ?? fitting(tier, gap), undefined),
-    undefined,
-  )
+  const chosen = firstFit(tiers, gaps, sized, room0)
   if (chosen === undefined)
     refuse(
       "elements",
