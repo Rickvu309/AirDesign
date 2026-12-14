@@ -12,7 +12,7 @@ import { type HeldName, bladeOf, gripAt, gripOf, handFor, heldStrokes, bothHands
 import { type FxName, type ScriptName, scripts } from "./scripts.js"
 import { type EyeStyle, type Expression, type Mark, drawHead } from "./head.js"
 import { coloured } from "./colour.js"
-import { type Piece, type Stroke, inked, moved } from "./ink.js"
+import { type Piece, type Stroke, inked, mapped, moved } from "./ink.js"
 import { wash } from "./wash.js"
 import { type OutfitName, dress, outfitOf } from "./outfits.js"
 import { type Owned, outlined } from "./overlap.js"
@@ -455,13 +455,16 @@ export function drawCharacter(spec: CharacterSpec, box: Box): readonly Stroke[] 
       : ["rightPalm", "touch"]
   const place = frameOf(figure, spec.shot, box, held)
   const line = Math.min(place.scale, frameOf(figure, "bust", box, held).scale)
-  const drawn = inked(figure.pieces, { contour: f.contour, interior: f.interior }).map((stroke) =>
-    moved(stroke, { ...place, line }),
-  )
-  if (spec.script === undefined) return drawn
+  const strokes = inked(figure.pieces, { contour: f.contour, interior: f.interior })
+  if (spec.script === undefined) return strokes.map((stroke) => moved(stroke, { ...place, line }))
+  const zoom = Math.max(1, place.scale / line)
+  const drawn = strokes.map((stroke) => moved(stroke, { scale: place.scale / zoom, at: [0, 0], line }))
   const painted = coloured(drawn, spec)
   const light = spec.light ?? counts({ rest: 45 }).rest
   const ground = wash(drawn, spec.script, light).find((stroke) => stroke.name === "Ground shadow")
-  const body = ground === undefined ? painted : [ground, ...painted]
+  const body = (ground === undefined ? painted : [ground, ...painted]).map((stroke) => ({
+    ...stroke,
+    d: mapped(stroke.d, (x, y) => [place.at[0] + x * zoom, place.at[1] + y * zoom]),
+  }))
   return ordered(colourFx(body, scripts[spec.script], spec.fx ?? [], box), body)
 }
