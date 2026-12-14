@@ -19,7 +19,7 @@ Read `manga-ink` for hand-drawn ink, screentones, hatching and tracing art.
 
 ## A page to adapt
 
-Run this in `airdesign_execute`. It sets a portrait page size, so on an existing deck drop the `variables` line and use its size. `part` boxes are fractions of the panel.
+Run this in `airdesign_execute`. It sets a portrait page size, so on an existing deck drop the `variables` line and use its size. `part` boxes are fractions of the panel; an inner edge follows a slanted side.
 
 ```
 const W = 840, H = 1188, ink = "text", paper = "background";
@@ -44,16 +44,20 @@ const page = (rows, { margin = 30, gap = 12, slant = 0, rtl = true } = {}) => {
   return cells.map((quad, i) => {
     const xs = quad.map((q) => q[0]), x = Math.min(...xs), y = quad[0][1], w = Math.max(...xs) - x, h = quad[2][1] - y;
     const frame = insert({ kind: "frame", name: "Panel " + (i + 1), parent: slide, box: { x, y, w, h }, clip: true });
-    const d = "M" + quad.map(([qx, qy]) => [(qx - x) / w, (qy - y) / h]).join("L") + "Z";
+    const q = quad.map(([qx, qy]) => [qx - x, qy - y]), d = "M" + q.map(([qx, qy]) => [qx / w, qy / h]).join("L") + "Z";
     insert({ kind: "path", name: "Mask", parent: frame, box: { x: 0, y: 0, w, h }, d, fill: paper, mask: true });
-    return { frame, w, h, d };
+    return { frame, w, h, d, q };
   });
 };
 const borders = (panels) => panels.map((p) => insert({ kind: "path", name: "Border", parent: p.frame, box: { x: 0, y: 0, w: p.w, h: p.h }, d: p.d, stroke: ink, strokeWidth: 6 }));
-const part = (p, x, y, w, h) => ({ x: p.w * x, y: p.h * y, w: p.w * w, h: p.h * h });
+const part = (p, x, y, w, h) => {
+  const t = p.h * y, q = p.q, at = (i, j, f) => Math.max(0, ...[t, t + p.h * h].map((v) => f(q[i][0] + (q[j][0] - q[i][0]) * v / p.h)));
+  const l = x > 0 ? at(0, 3, (v) => v - p.w * x) : 0, r = x + w < 1 ? at(1, 2, (v) => p.w * (x + w) - v) : 0;
+  return { x: p.w * x + l, y: t, w: p.w * w - l - r, h: p.h * h };
+};
 const add = (p, block, box, props) => insert({ kind: "block", block, parent: p.frame, box: part(p, ...box), ...props });
-const say = (p, box, text, style, mouth) => add(p, "balloon", box, { text, style,
-  tail: mouth ? [p.w * (mouth[0] - box[0]), p.h * (mouth[1] - box[1])] : [] });
+const say = (p, box, text, style, mouth, at = part(p, ...box)) => add(p, "balloon", box, { text, style,
+  tail: mouth ? [p.w * (mouth[0] - box[0]) - (at.x - p.w * box[0]), p.h * (mouth[1] - box[1])] : [] });
 const all = (p) => "M0 0H" + p.w + "V" + p.h + "H0Z";
 const shade = (d, kind, pitch, width, endWidth = width, angle = 0) => ({ name: "Tone", d, fill: ink, tone: { kind, pitch, width, endWidth, angle } });
 const burst = (d, center, radius, count, width, kind = "focus") => ({ name: "Effect", d, fill: ink, tone: { kind, center, radius, count, width } });
