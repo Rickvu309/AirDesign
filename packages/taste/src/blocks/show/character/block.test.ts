@@ -408,6 +408,9 @@ describe("a cast name", () => {
   it("names a face on the look", () => {
     expect(character.props.look.accepts({ face: "sharp" })).toBe(true)
     expect(character.props.look.accepts({ face: "round" })).toBe(false)
-    expect(character.guidance).toContain("face is plain, soft, sharp, bold, long, young, lean, broad or fine")
+    expect(character.props.look.type).toContain(
+      "face?: plain | soft | sharp | bold | long | young | lean | broad | fine",
+    )
+    expect(character.guidance).toContain("which face")
   })
 })
