@@ -2,6 +2,7 @@ import { counts } from "../../tree/index.js"
 import { camera as front, sampling, sweep } from "./studio-depth.js"
 import { contact, floorBasis } from "./studio-floor.js"
 import { anchors, partAt } from "./studio-anchors.js"
+import { seeThrough } from "./studio-ghost.js"
 import { type Hidden, hiddenParts } from "./studio-hidden.js"
 import type { Studio } from "./studio-scene.js"
 
@@ -15,9 +16,7 @@ export type StudioView = {
 }
 
 export function studioView(scene: Studio): StudioView {
-  const clear = scene.surfaces.some((s) => s.transmission > 0)
-    ? Float32Array.from(scene.surfaces, (s) => s.transmission)
-    : undefined
+  const clear = seeThrough(scene.surfaces)
   const floor = scene.ground
     ? contact(sweep(scene.faces, floorBasis(scene.camera), sampling.drag), scene.camera, scene.ground)?.bounds
     : undefined

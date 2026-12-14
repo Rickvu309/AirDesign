@@ -58,6 +58,7 @@ export type Surface = {
   coat: number
   transmission: number
   emission: number
+  ghost?: number
   grain?: Grain
   pattern?: Pattern
   mark?: Mark
@@ -90,14 +91,22 @@ function surfaces(raw: unknown) {
       "emission",
       "grain",
       "pattern",
+      "ghost",
     ])
     const name = nameOf(mat.name, "material name")
     if (byName.has(name)) return fail("studio", "two materials named " + name)
-    const pattern = mat.pattern === undefined ? undefined : patternSpec(mat.pattern, name)
     const finish =
       typeof mat.finish === "string" && Object.hasOwn(finishes, mat.finish) ? finishes[mat.finish] : undefined
     if (mat.finish !== undefined && !finish)
       return fail("studio", name + " finish is one of " + Object.keys(finishes).join(", "))
+    const ghost = finish?.ghost
+    if (mat.ghost !== undefined && ghost === undefined)
+      return fail("studio", name + ' ghost is only for finish "ghost"')
+    if (ghost !== undefined)
+      for (const field of ["metalness", "roughness", "coat", "transmission", "emission", "grain", "pattern"] as const)
+        if (mat[field] !== undefined)
+          return fail("studio", name + " " + field + " is not for a ghost finish; set ghost from 0 to 1")
+    const pattern = mat.pattern === undefined ? undefined : patternSpec(mat.pattern, name)
     const base = finish ?? (pattern && patternFinish(pattern))
     const tune =
       mat.grain === undefined && mat.pattern === undefined && typeof mat.finish === "string"
@@ -117,6 +126,7 @@ function surfaces(raw: unknown) {
         mat.transmission === undefined ? (base?.transmission ?? 0) : unit(mat.transmission, name + " transmission"),
       coat: mat.coat === undefined ? (tune?.coat ?? base?.coat ?? 0) : unit(mat.coat, name + " coat"),
       emission: number(0, lighting.maxEmission)(mat.emission === undefined ? 0 : mat.emission, name + " emission"),
+      ...(ghost === undefined ? {} : { ghost: mat.ghost === undefined ? ghost : unit(mat.ghost, name + " ghost") }),
     })
   }
   return byName
@@ -227,6 +237,7 @@ function studioOf(raw: Readonly<Record<string, unknown>>): Studio {
             emission: 0,
             coat: 0,
             transmission: material.transmission,
+            ...(material.ghost === undefined ? {} : { ghost: material.ghost }),
           },
     )
     const printed = p.print === undefined ? undefined : readPrints(p.print, name, materials)

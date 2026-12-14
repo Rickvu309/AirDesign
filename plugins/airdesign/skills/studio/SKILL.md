@@ -56,7 +56,7 @@ insert({kind:"block",block:"figure",parent:slide,camera:{azimuth:35,elevation:42
   studio:{materials},parts,pins});
 ```
 
-- Give parts a unique `name`, `material` and `shape`. Materials need a `name` and `pattern`, hex `color` (6 digits) or `finish` (steel, chrome, aluminum, copper, brass, rubber, plastic, enamel, glass, wood, stone).
+- Give parts a unique `name`, `material` and `shape`. Materials need a `name` and `pattern`, hex `color` (6 digits) or `finish` (steel, chrome, aluminum, copper, brass, rubber, plastic, enamel, glass, ghost, wood, stone).
 - Apply `scale`, `rotate` (x,y,z degrees), then `at`. `repeat:{count,turn,center,step}` rotates around world z at `center` and adds `step`. Count includes the first.
 - `highlight` mutes all but one part or group. Stay under 65,536 bytes, with up to 200 parts, 64 materials and 120,000 triangles.
 
@@ -82,4 +82,4 @@ update({target, props:{camera:{azimuth:35,elevation:42,lens:85,target:"Balls",ap
 3. Add `pins:[{on:partName,label}]` for three to seven visible parts.
 4. Check `findings({target:slide})` and `screenshot({target:slide})` for joints, labels and focus.
 
-Read `problems` after each insert and apply the fix each one names. `figure-floating`: a part touches nothing, so move it by the vector given. `figure-buried`: a part hides inside an opaque one. `figure-small`: the model covers under 3% of the slide. `figure-pin-off`: a pin's dot hides its part, or a part behind glass shows through it.
+Read `problems` after each insert and apply the fix each one names. `figure-floating`: a part touches nothing, so move it by the vector given. `figure-buried`: a part hides inside an opaque one. `figure-small`: the model covers under 3% of the slide. `figure-pin-off`: a pin's dot hides its part, a pinned part is hidden, or a part behind glass shows through it. A hidden pin names `finish:"ghost"` on the parts in front.

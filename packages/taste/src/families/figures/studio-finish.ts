@@ -7,6 +7,11 @@ const named = counts({
   glassBlue: 1,
   glassRough: 0.08,
   glassClear: 0.9,
+  ghostRed: 0.93,
+  ghostGreen: 0.91,
+  ghostBlue: 0.86,
+  ghostRough: 1,
+  ghostStrength: 0.62,
   steelRed: 0.51,
   steelGreen: 0.55,
   steelBlue: 0.61,
@@ -58,6 +63,7 @@ type Finish = {
   roughness: number
   coat: number
   transmission?: number
+  ghost?: number
 }
 
 const solid = (red: number, green: number, blue: number, roughness: number, metalness = 0, coat = 0): Finish => ({
@@ -84,6 +90,10 @@ export const finishes: Readonly<Record<string, Finish>> = {
   enamel: { ...solid(named.enamelRed, named.enamelGreen, named.enamelBlue, named.enamelRough), coat: 1 },
   wood: { ...solid(named.woodRed, named.woodGreen, named.woodBlue, named.woodRough), coat: named.woodCoat },
   stone: solid(named.stoneRed, named.stoneGreen, named.stoneBlue, named.stoneRough),
+  ghost: {
+    ...solid(named.ghostRed, named.ghostGreen, named.ghostBlue, named.ghostRough),
+    ghost: named.ghostStrength,
+  },
 }
 
 type MarkFamily = "brush" | "bead" | "turned" | "mould" | "rubber" | "wood" | "stone"

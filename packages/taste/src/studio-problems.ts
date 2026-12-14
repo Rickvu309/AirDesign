@@ -40,18 +40,18 @@ const percent = (value: number) => (value * room.percent < 1 ? "under 1%" : `${w
 const listed = (names: readonly string[]) =>
   names.length < 2 ? quote(names[0] ?? "") : `${names.slice(0, -1).map(quote).join(", ")} and ${quote(names.at(-1)!)}`
 
-function hiddenProblem({ on, shown, by, section, glass, camera }: Hidden): Said {
+const ownMaterial = (finish: string) => (names: readonly string[]) =>
+  `give ${listed(names)} ${names.length === 1 ? "a material of its own" : "materials of their own"} with finish:"${finish}"`
+
+function hiddenProblem({ on, shown, by, section, ghost, glass, camera }: Hidden): Said {
   const fixes = [
+    ...(ghost === undefined ? [] : [`${ownMaterial("ghost")(by)} (${quote(on)} then shows ${percent(ghost)})`]),
     ...(section
       ? [
           `cut the figure open with studio.section ${JSON.stringify({ at: section.at, toward: section.toward, whole: section.whole })} (${quote(on)} then shows ${percent(section.shown)})`,
         ]
       : []),
-    ...(glass === undefined
-      ? []
-      : [
-          `give ${listed(by)} ${by.length === 1 ? "a material of its own" : "materials of their own"} with finish:"glass" (${quote(on)} then shows ${percent(glass)})`,
-        ]),
+    ...(glass === undefined ? [] : [`${ownMaterial("glass")(by)} (${quote(on)} then shows ${percent(glass)})`]),
     ...(camera
       ? [
           `turn the camera to {azimuth: ${whole(camera.azimuth)}, elevation: ${whole(camera.elevation)}} (${quote(on)} then shows ${percent(camera.shown)})`,
@@ -61,7 +61,7 @@ function hiddenProblem({ on, shown, by, section, glass, camera }: Hidden): Said 
   const hiders = by.length ? `${listed(by)} ${by.length === 1 ? "hides" : "hide"} the rest` : "the rest is hidden"
   const next = fixes.length
     ? `Try these in order: ${fixes.join("; or ")}.`
-    : `No cut, glass or camera turn shows it: move it out from behind ${by.length ? listed(by) : "the parts in front"}, or pin a part that shows.`
+    : `No ghost, cut, glass or camera turn shows it: move it out from behind ${by.length ? listed(by) : "the parts in front"}, or pin a part that shows.`
   return {
     code: "figure-pin-off",
     on,

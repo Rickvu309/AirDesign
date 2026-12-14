@@ -15,6 +15,7 @@ import { srgb, display } from "./studio-tone.js"
 import { hatching, ink as hatchInk, matte } from "./studio-section.js"
 import { eye, projected, stretchAt, viewDepths } from "./studio-lens.js"
 import { defocus } from "./studio-focus.js"
+import { ghostPainter, seeThrough } from "./studio-ghost.js"
 
 const ambientLight = counts({ taps: 10, reach: 0.045, angle: 2.4, range: 0.075, bias: 0.04, floor: 0.24, gain: 0.2 })
 
@@ -82,6 +83,7 @@ function shade(
   const base = scene.grains.size ? new Float32Array(rowChannels) : undefined
   const gloss = scene.grains.size ? new Float32Array(rowChannels) : undefined
   const light = normalize(scene.light)
+  const paintGhost = ghostPainter(scene.surfaces, front, glassNormals, width, height, light, display)
   const illuminate = lighting(scene.environment)
   const strength = scene.shadows.occlusion
   const occlusion = quick || !strength ? undefined : ambient(pass, strength)
@@ -183,7 +185,13 @@ function shade(
       const { mark, sheen } = ink?.marks(i, ids[i]!, glass ?? 0, wx, wy, depth[i]!, [nx, ny, nz]) ?? {}
       const pair = (x - (x % 2)) * pixel.rgb
       const capped = caps.length > 0 && caps[i] === 1
-      if (sample && (x % 2 || y % 2) && (reuse || !(patterns.has(ids[i]!) || (glass && patterns.has(glass))))) {
+      const ghostPixel = paintGhost !== undefined && !!glass && scene.surfaces[partAt(glass)]?.ghost !== undefined
+      if (
+        sample &&
+        !ghostPixel &&
+        (x % 2 || y % 2) &&
+        (reuse || !(patterns.has(ids[i]!) || (glass && patterns.has(glass))))
+      ) {
         const ref = i - (x % 2) - (y % 2) * width
         if (
           !seam?.[i] &&
@@ -237,6 +245,10 @@ function shade(
         }
       } else behind.fill(0)
       if (!glass) continue
+      if (paintGhost?.(output, i, x, y, behind, !!ids[i])) {
+        if (!ids[i]) ink?.onGlass(sheen, i, glass, wx, wy, output, 1)
+        continue
+      }
       const part = partAt(glass),
         through = clear![part]!,
         { color, tint, darkest } = finishes[part]!
@@ -312,9 +324,7 @@ export function reduce({ width, height, pixels }: Raster, factor: number): Raste
 }
 
 export function rasterize(scene: Studio, quality: "drag" | "view" | "print") {
-  const clear = scene.surfaces.some((s) => s.transmission > 0)
-    ? Float32Array.from(scene.surfaces, (s) => s.transmission)
-    : undefined
+  const clear = seeThrough(scene.surfaces)
   const light = normalize(scene.light)
   const shadow =
     quality === "drag" ? undefined : keyShadow(scene.faces, light, scene.shadows.softness, clear, scene.cut)
