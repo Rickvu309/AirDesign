@@ -480,7 +480,7 @@
     "sizing.hubAndSpokeNetwork.growth": 1.3,
     "sizing.hubAndSpokeNetwork.minimum.h": 680,
     "sizing.hubAndSpokeNetwork.minimum.w": 1248,
-    "sizing.serviceMesh.growth": 2,
+    "sizing.serviceMesh.growth": 1.3,
     "sizing.serviceMesh.headingRoom": 360,
     "sizing.serviceTile.body": 680,
     "sizing.serviceTile.roomy": 1600,
