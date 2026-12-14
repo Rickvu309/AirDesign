@@ -13,7 +13,7 @@ const key = true;
 const angle = 112;
 const slide = insert({kind:"slide"});
 insert({kind:"text", parent:slide, textStyle:"title", text:key ? "The right key lifts every pin gap to the shear line, so the plug turns" : "Without a key the driver pins cross the shear line and hold the plug"});
-const round = (n) => { const v = Math.round(n * 1000) / 1000; return Math.abs(v) < 1e-12 ? 0 : v; };
+const round = (n) => Math.abs(n) < 5e-4 ? 0 : Math.round(n * 1000) / 1000;
 const rad = (d) => d * Math.PI / 180;
 const shear = 12;
 const xs = cuts.map((_, i) => -20 + i * 10);

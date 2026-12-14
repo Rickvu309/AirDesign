@@ -15,16 +15,10 @@ const rise = 150;
 const angle = 224;
 const slide = insert({kind:"slide"});
 insert({kind:"text", parent:slide, textStyle:"title", text:"One cam profile gives knife-edge, roller and flat followers the same " + lift + " mm lift"});
-const round = (n) => { const v = Math.round(n * 1000) / 1000; return Math.abs(v) < 1e-12 ? 0 : v; };
+const round = (n) => Math.abs(n) < 5e-4 ? 0 : Math.round(n * 1000) / 1000;
 const rad = (d) => d * Math.PI / 180;
 const cyc = (t) => t - Math.sin(2 * Math.PI * t) / (2 * Math.PI);
-const follow = (phi) => {
-  const a = ((phi % 360) + 360) % 360;
-  if (a < rise) return lift * cyc(a / rise);
-  if (a < 180) return lift;
-  if (a < 180 + rise) return lift * (1 - cyc((a - 180) / rise));
-  return 0;
-};
+const follow = (phi, a = ((phi % 360) + 360) % 360) => a < rise ? lift * cyc(a / rise) : a < 180 ? lift : a < 180 + rise ? lift * (1 - cyc((a - 180) / rise)) : 0;
 const roller = 10;
 const materials = [
   {name:"Cam", finish:"steel", color:"#c3c8cd", roughness:0.3},
@@ -44,7 +38,7 @@ const pins = [];
 kinds.forEach((kind, k) => {
   const y = (k - 1) * 110;
   const at = turn + k * 120;
-  const point = (phi) => { const r = base + follow(phi); return [r * Math.sin(rad(phi - at)), r * Math.cos(rad(phi - at))]; };
+  const point = (phi, r = base + follow(phi)) => [r * Math.sin(rad(phi - at)), r * Math.cos(rad(phi - at))];
   const outline = Array.from({length:120}, (_, i) => point(i * 3).map(round));
   add(kind + " cam", "Cam", {kind:"extrude", outline, holes:[{center:[0, 0], radius:7, segments:24}], height:16, bevel:0.8}, [0, y, 0], across);
   let h = 0;
@@ -81,7 +75,7 @@ add("Guide beam", "Frame", {kind:"boolean", op:"subtract", shapes:[
 for (const y of [-180, 180]) add("Column " + y, "Frame", {kind:"box", size:[34, 14, 187], bevel:2}, [0, y < 0 ? -187 : 187, 38.5]);
 add("Base plate", "Frame", {kind:"box", size:[110, 400, 10], bevel:1.5}, [0, 0, -60]);
 add("Camshaft", "Roller", {kind:"cylinder", radius:7, height:390, segments:32}, [0, 0, 0], across);
-const arc = Array.from({length:9}, (_, i) => { const t = rad(80 + i * 18); return [round(58 * Math.cos(t)), -126, round(64 * Math.sin(t))]; });
+const arc = Array.from({length:9}, (_, i) => [round(58 * Math.cos(rad(80 + i * 18))), -126, round(64 * Math.sin(rad(80 + i * 18)))]);
 add("Camshaft turns", "Move", {kind:"arrow", points:arc, radius:2, head:12});
 pins.push({on:"Camshaft turns", label:"Cams keyed 120 degrees apart"});
 pins.push({on:"Roller spring", label:"Springs keep each follower on its cam"});

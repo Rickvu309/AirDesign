@@ -13,7 +13,7 @@ const r = 30;
 const rod = 120;
 const angle = 116;
 const slide = insert({kind:"slide"});
-const round = (n) => { const v = Math.round(n * 1000) / 1000; return Math.abs(v) < 1e-12 ? 0 : v; };
+const round = (n) => Math.abs(n) < 5e-4 ? 0 : Math.round(n * 1000) / 1000;
 const rad = (d) => d * Math.PI / 180;
 const suction = ((crank % 360) + 360) % 360 < 180;
 insert({kind:"text", parent:slide, textStyle:"title", text:suction ? "The suction stroke draws water in through the lower valve" : "The delivery stroke pushes water out through the upper valve"});

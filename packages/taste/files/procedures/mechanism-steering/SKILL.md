@@ -13,25 +13,28 @@ const teeth = 8;
 const module = 3;
 const angle = 252;
 const slide = insert({kind:"slide"});
-const round = (n) => { const v = Math.round(n * 1000) / 1000; return Math.abs(v) < 1e-12 ? 0 : v; };
+const round = (n) => Math.abs(n) < 5e-4 ? 0 : Math.round(n * 1000) / 1000;
 const rad = (d) => d * Math.PI / 180;
 const pitchR = module * teeth / 2;
 const shift = round(-pitchR * rad(wheel));
 const K = 170, arm = 80, lean = 14, inner = 75, rackY = -round(arm * Math.cos(rad(lean)));
 const tie = K - arm * Math.sin(rad(lean)) - inner;
 const pinY = round(rackY - pitchR);
+const sides = [];
 const steer = (sx) => {
   const v = [-sx * arm * Math.sin(rad(lean)), -arm * Math.cos(rad(lean))];
   const end = [sx * inner + shift, rackY];
-  const ball = (d) => { const c = Math.cos(rad(d)), s = Math.sin(rad(d)); return [sx * K + v[0] * c - v[1] * s, v[0] * s + v[1] * c]; };
-  const gap = (d) => { const p = ball(d); return Math.hypot(p[0] - end[0], p[1] - end[1]) - tie; };
+  const ball = (d, c = Math.cos(rad(d)), s = Math.sin(rad(d))) => [sx * K + v[0] * c - v[1] * s, v[0] * s + v[1] * c];
+  const gap = (d, p = ball(d)) => Math.hypot(p[0] - end[0], p[1] - end[1]) - tie;
   let lo = -45, hi = 45;
   const sign = gap(hi) > gap(lo) ? 1 : -1;
   for (let i = 0; i < 60; i += 1) { const mid = (lo + hi) / 2; if (sign * gap(mid) > 0) hi = mid; else lo = mid; }
   const d = (lo + hi) / 2;
-  return {d, end, ball:ball(d)};
+  sides.push({d, end, ball:ball(d)});
 };
-const left = steer(-1), right = steer(1);
+steer(-1);
+steer(1);
+const [left, right] = sides;
 insert({kind:"text", parent:slide, textStyle:"title", text:"A " + wheel + "° turn of the wheel slides the rack " + Math.abs(shift).toFixed(0) + " mm and steers the wheels " + Math.abs(left.d).toFixed(0) + "° and " + Math.abs(right.d).toFixed(0) + "°"});
 const materials = [
   {name:"Housing", finish:"aluminum", color:"#b9bec4", roughness:0.45, pattern:{kind:"sandblasted", strength:0.4}},
