@@ -127,6 +127,15 @@ function padded(node: TreeNode, asked: { readonly t?: number; readonly b?: numbe
   }
 }
 
+function taller(member: TreeNode, more: number, swap: Map<TreeNode, TreeNode>) {
+  const kids = member.children ?? []
+  const hugging = kids.filter((kid) => kid.type === "frame" && propsOf(kid).sizing?.h === "hug")
+  const fills = kids.some((kid) => propsOf(kid).sizing?.h === "fill")
+  if (modeOf(member) !== "row" || !fills || hugging.length === 0)
+    swap.set(member, padded(member, { t: more / 2, b: more / 2 }))
+  else for (const kid of hugging) swap.set(kid, padded(kid, { t: more / 2, b: more / 2 }))
+}
+
 function replaced(tree: TreeNode, swap: ReadonlyMap<TreeNode, TreeNode>): TreeNode {
   const own = swap.get(tree) ?? tree
   return own.children === undefined ? own : { ...own, children: own.children.map((child) => replaced(child, swap)) }
@@ -230,7 +239,7 @@ function grown(root: Laid, spare: number, most: number, lines: boolean) {
       const rest = more - (inner?.used ?? 0)
       const spaced = inner === undefined ? member.node : replaced(member.node, new Map([[inner.from, inner.node]]))
       swap.set(member.node, rest < 1 ? spaced : padded(spaced, { b: rest }))
-    } else if (cells.length === 0) swap.set(member.node, padded(member.node, { t: more / 2, b: more / 2 }))
+    } else if (cells.length === 0) taller(member.node, more, swap)
     else for (const cell of cells) swap.set(cell, padded(cell, { t: more / 2, b: more / 2 }))
   }
   return { tree: replaced(root.node, swap), centre: true }

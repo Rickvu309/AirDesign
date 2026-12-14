@@ -9,11 +9,11 @@ const { size } = formats[0]!
 
 type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 
-function drawn(props: object) {
+function drawn(props: object, room: { readonly h?: number } = {}) {
   const grown = doom.doomFromTree({
     theme,
     size,
-    slides: [{ children: [block("swimlane-flow", props, { theme, size })] }],
+    slides: [{ children: [block("swimlane-flow", props, { theme, size, room })] }],
   })
   const boxes = new Map<string, Box>()
   const walk = (resolved: readonly doom.Resolved[], at: { readonly x: number; readonly y: number }) => {
@@ -51,6 +51,39 @@ describe("swimlane-flow", () => {
     expect(order).toEqual(order.toSorted((one, two) => one - two))
     expect(flow.box("Sees the patient to Pays the bill")).toBeDefined()
     expect(flow.problems()).toEqual([])
+  })
+
+  it.each([
+    ["at its own height", {}],
+    ["grown into a taller room", { h: 600 }],
+  ])("fills each lane with its name and gives every lane one height %s", (_, room) => {
+    const flow = drawn(
+      {
+        steps: [
+          { lane: "Customer", step: "Returns the item with its receipt and the box it came in" },
+          { lane: "Store team", step: "Checks it" },
+          { lane: "Finance", step: "Refunds the card" },
+        ],
+      },
+      room,
+    )
+    const heights = ["Customer", "Store team", "Finance"].map((owner) => {
+      const lane = flow.box(`Lane: ${owner}`)
+      const name = flow.box(`Lane: ${owner} owner`)
+      expect(name.y).toBeCloseTo(lane.y, 0)
+      expect(lane.y + lane.h - (name.y + name.h)).toBeLessThanOrEqual(2)
+      return Math.round(lane.h)
+    })
+    expect(new Set(heights).size).toBe(1)
+  })
+
+  it("gives every step one size and keeps Start and End no taller than a step", () => {
+    const flow = drawn({}, { h: 600 })
+    const steps = ["Returns the item", "Checks the item", "Logs the return", "Refunds the card", "Sees the refund"].map(
+      (name) => flow.box(name),
+    )
+    expect(new Set(steps.map(({ w, h }) => `${String(Math.round(w))}x${String(Math.round(h))}`)).size).toBe(1)
+    for (const end of ["Start", "End"]) expect(flow.box(end).h).toBeLessThanOrEqual(steps[0]!.h)
   })
 
   it("draws its default without a problem", () => {
