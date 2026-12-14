@@ -11,7 +11,10 @@ const terrainFacts = counts({
   most: 65,
   drawn: 96,
   half: 0.5,
-  depthShare: 0.1,
+  baseDepth: 10,
+  pull: 3,
+  push: 4,
+  ease: 5,
 })
 
 const finite = (value: unknown): value is number =>
@@ -60,7 +63,10 @@ function spline(p0: number, p1: number, p2: number, p3: number, t: number) {
   const t2 = t * t
   return (
     terrainFacts.half *
-    (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (3 * p1 - p0 - 3 * p2 + p3) * t2 * t)
+    (2 * p1 +
+      (p2 - p0) * t +
+      (2 * p0 - terrainFacts.ease * p1 + terrainFacts.push * p2 - p3) * t2 +
+      (terrainFacts.pull * p1 - p0 - terrainFacts.pull * p2 + p3) * t2 * t)
   )
 }
 
@@ -77,7 +83,7 @@ export function terrain(shape: Shape, emit: Emit): void {
   const heights = heightsOf(shape)
   const low = Math.min(...heights.flat())
   const base =
-    shape.base === undefined ? low - Math.min(width, depth) * terrainFacts.depthShare : (shape.base as unknown)
+    shape.base === undefined ? low - Math.min(width, depth) / terrainFacts.baseDepth : (shape.base as unknown)
   if (!finite(base))
     refuse(`a terrain needs base as a number from -${String(figureFacts.reach)} to ${String(figureFacts.reach)}`)
   if (base >= low - figureFacts.smallest)
