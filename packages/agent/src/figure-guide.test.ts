@@ -377,7 +377,7 @@ describe("the figure guide", () => {
     "brain",
     "eye",
     "hip",
-    "animal-cell",
+    "cell",
     "flower",
     "volcano",
     "strata",
@@ -422,11 +422,11 @@ describe("the figure guide", () => {
     "kettle",
     "headphones",
     "speaker",
-    "game-controller",
+    "controller",
     "drone",
     "smartwatch",
     "toothbrush",
-    "computer-keyboard",
+    "keyboard",
   ]
   it.each(recipes)("draws every label in the %s product recipe", { timeout: scriptLimits.ms }, async (model) => {
     const name = `product-${model}`

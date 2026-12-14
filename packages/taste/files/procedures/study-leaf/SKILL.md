@@ -28,35 +28,35 @@ const materials = [
 const parts = [];
 const add = (name,material,shape,at=[0,0,0],options={}) =>
   parts.push({name,material,shape,at,...options});
-const W = 96, D = 30, F = D/2, cols = 12, cw = W/cols, stoma = -21;
+const W = 96, D = 30, F = D/2, cols = 12, cw = W/cols;
 const half = {rotate:[0,0,180]};
 for (let i=0;i<cols;i++) {
-  const x = W/2-cw/2-i*cw;
+  const x = -W/2+cw/2+i*cw;
   add("Upper cell "+i,"epidermis",{kind:"box",size:[cw-0.4,D,5],bevel:1.2},[x,0,47.5]);
-  if (Math.abs(x-stoma)>cw) add("Lower cell "+i,"epidermis",{kind:"box",size:[cw-0.4,D,4],bevel:1.1},[x,0,2]);
+  if (Math.abs(x-21)>cw) add("Lower cell "+i,"epidermis",{kind:"box",size:[cw-0.4,D,4],bevel:1.1},[x,0,2]);
 };
 add("Cuticle","cuticle",{kind:"box",size:[W,D,0.6],bevel:0.2},[0,0,50.3]);
 add("Lower cuticle","cuticle",{kind:"box",size:[W,D,0.5],bevel:0.2},[0,0,-0.25]);
-for (const s of [-1,1]) add("Guard cell "+(s>0?"right":"left"),"guard",{kind:"sphere",radius:1,segments:28,sweep:180},[stoma-s*3.6,F,2.2],{scale:[3.2,D/2,2.6],rotate:[0,0,180]});
+for (const s of [-1,1]) add("Guard cell "+(s>0?"right":"left"),"guard",{kind:"sphere",radius:1,segments:28,sweep:180},[21+s*3.6,F,2.2],{scale:[3.2,D/2,2.6],rotate:[0,0,180]});
 for (let i=0;i<cols;i++) for (let j=0;j<3;j++) {
-  const x = W/2-cw/2-i*cw, y = F-3.6-j*8, cut = j===0;
+  const x = -W/2+cw/2+i*cw, y = F-3.6-j*8, cut = j===0;
   add("Palisade "+i+j,cut?"cut":"palisade",{kind:"cylinder",radius:3.6,height:20,bevel:1.6,segments:28,sweep:cut?180:360},[x,cut?F:y,35],cut?half:{});
   if (cut) for (let k=0;k<5;k++) add("Chloroplast "+i+k,"chloroplast",{kind:"sphere",radius:1,segments:14},
-    [x-(k%2?1.7:-1.7),F-0.4,27+k*3.9],{scale:[1.1,0.8,1.6]});
+    [x+(k%2?1.7:-1.7),F-0.4,27+k*3.9],{scale:[1.1,0.8,1.6]});
 };
-const vein = 24, spongy = [];
+const vein = -24, spongy = [];
 for (let i=0;i<10;i++) for (let j=0;j<3;j++) for (let k=0;k<2;k++) {
-  const x = W/2-4-i*9.8-(k?4.9:0)-(j%2?2:0), y = -F+5+j*10, z = k?9:19.6;
-  if (Math.abs(x-vein)<12 || (Math.abs(x-stoma)<7 && !k)) continue;
+  const x = -W/2+4+i*9.8+(k?4.9:0)+(j%2?2:0), y = -F+5+j*10, z = k?9:19.6;
+  if (Math.abs(x-vein)<12 || (Math.abs(x-21)<7 && !k)) continue;
   spongy.push({kind:"ellipsoid",at:[x,y,z],radii:[3.6+(i%3)*0.5,4.4,3.7+((i+j)%2)*0.7]});
 };
 add("Spongy mesophyll","spongy",{kind:"sculpt",blend:3.4,resolution:96,primitives:spongy.slice(0,64)});
 add("Bundle sheath","sheath",{kind:"cylinder",radius:9,height:D,segments:48},[vein,0,14],{rotate:[90,0,0]});
 for (const [dx,dz] of [[-2.8,3],[0,4.4],[2.8,3]]) add("Xylem "+(dx+3),"xylem",{kind:"cylinder",radius:1.9,bore:1.1,height:1,segments:24},[vein+dx,F+0.4,14+dz],{rotate:[90,0,0]});
 for (const [dx,dz] of [[-2.6,-3],[0,-4.4],[2.6,-3],[-1.3,-0.8],[1.3,-0.8]]) add("Phloem "+(dx+3)+(dz+5),"phloem",{kind:"cylinder",radius:1.2,height:1,segments:16},[vein+dx,F+0.4,14+dz],{rotate:[90,0,0]});
-add("Sunlight","light",{kind:"arrow",radius:1.1,points:[[6,F+2,72],[6,F+2,55]]});
-add("Carbon dioxide in","gas",{kind:"arrow",radius:0.9,points:[[stoma+5,F+3,-16],[stoma+2,F+3,-6],[stoma+0.6,F+2,6]]});
-add("Oxygen and water out","vapour",{kind:"arrow",radius:0.9,points:[[stoma-0.6,F+2,6],[stoma-2,F+3,-6],[stoma-5,F+3,-16]]});
+add("Sunlight","light",{kind:"arrow",radius:1.1,points:[[-6,F+2,72],[-6,F+2,55]]});
+add("Carbon dioxide in","gas",{kind:"arrow",radius:0.9,points:[[16,F+3,-16],[19,F+3,-6],[20.4,F+2,6]]});
+add("Oxygen and water out","vapour",{kind:"arrow",radius:0.9,points:[[21.6,F+2,6],[23,F+3,-6],[26,F+3,-16]]});
 const pins = [
   {on:"Cuticle",label:"Waxy cuticle cuts water loss"},
   {on:"Upper cell 9",label:"Upper epidermis"},
@@ -67,5 +67,5 @@ const pins = [
   {on:"Carbon dioxide in",label:"CO2 in, O2 and water vapour out"}
 ];
 insert({kind:"block",block:"figure",parent:slide,parts,pins,
-  camera:{azimuth:104,elevation:12},studio:{materials,exposure:1.06,ground:0}});
+  camera:{azimuth:76,elevation:12},studio:{materials,exposure:1.06,ground:0}});
 ```
