@@ -26,7 +26,7 @@ const materials = [
 ];
 const parts = [];
 const add = (name,material,shape,at,more = {}) => parts.push({name,material,shape,at,...more});
-add("Foot","Rubber",{kind:"cylinder",radius:6.4,height:1.2,bevel:0.4,segments:72},[0,0,0.6]);
+add("Plinth","Rubber",{kind:"cylinder",radius:6.4,height:1.2,bevel:0.4,segments:72},[0,0,0.6]);
 add("Cover","Fabric",{kind:"lathe",segments:96,sweep:270,wall:0.5,profile:[[0,0],[0,6.8],[0.8,7.4],[17.6,7.4],[18.4,6.9],[18.4,0]]},[0,0,1.2]);
 add("Chassis","Cut",{kind:"cylinder",radius:6.85,height:0.5,sweep:270,segments:72},[0,0,11]);
 add("Woofer","Cone",{kind:"lathe",segments:72,profile:[[0,0],[0,6],[0.5,6],[3.4,2.1],[4,2.1],[4,0]]},[0,0,2.6]);

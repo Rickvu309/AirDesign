@@ -24,7 +24,7 @@ const materials = [
 const parts = [];
 const add = (name,material,shape,at,more = {}) => parts.push({name,material,shape,at,...more});
 add("Power base","Base",{kind:"lathe",segments:72,profile:[[0,0],[0,11.6],[0.4,12],[2,11.8],[2.6,11],[2.6,0]]},[0,0,0.4]);
-add("Feet","Rubber",{kind:"cylinder",radius:11.2,height:0.4,segments:72},[0,0,0.2]);
+add("Rubber ring","Rubber",{kind:"cylinder",radius:11.2,height:0.4,segments:72},[0,0,0.2]);
 add("Boil light","Glow",{kind:"torus",radius:10.8,tube:0.3,segments:72},[0,0,3.1]);
 add("Collar","Steel",{kind:"lathe",segments:72,profile:[[0,0],[0,10],[0.3,10.4],[4.4,10.4],[5,9.8],[5,0]]},[0,0,3]);
 add("Glass body","Glass",{kind:"lathe",segments:72,profile:[[0,0],[0,9.7],[6,9.5],[14,9],[19,8.4],[19.4,8.2],[19.4,0]]},[0,0,8],{print:[

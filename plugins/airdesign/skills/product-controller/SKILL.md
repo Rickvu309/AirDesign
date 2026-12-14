@@ -12,7 +12,7 @@ const colour = "#356b8a";
 const finish = "aluminum";
 const angle = -78;
 const slide = insert({kind:"slide"});
-insert({kind:"text",parent:slide,textStyle:"title",text:"Built for long sessions: textured grips and quiet buttons"});
+insert({kind:"text",parent:slide,textStyle:"title",text:"Built for marathon sessions: textured grips and quiet buttons"});
 const materials = [
   {name:"Shell",color:colour,roughness:0.42,coat:0.3},
   {name:"Grip",color:"#2a2c31",pattern:{kind:"knurl",pitch:0.9,strength:0.5,bump:1},roughness:0.85},

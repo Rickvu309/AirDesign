@@ -30,17 +30,17 @@ const parts = [];
 const add = (name,material,shape,at,more = {}) => parts.push({name,material,shape,at,...more});
 const cap = (w) => ({kind:"loft",power:4,segments:32,sections:[[0,r(w * u / 2 - 0.1),0.85],[0.35,r(w * u / 2 - 0.14),0.8],[1,r(w * u / 2 - 0.32),0.6]]});
 const top = 1.6;
-const rows = [
+const layout = [
   [[1,1,"Accent","Escape"],[11,1,"Cream","Number keys"],[1,2,"Grey","Backspace"],[1,1,"Knob","Knob"]],
   [[1,1.5,"Grey","Tab"],[12,1,"Cream","Top letters"],[1,1.5,"Grey","Backslash"]],
-  [[1,1.75,"Grey","Caps"],[2,1,"Cream","Home left"],[1,1,"Open","Open"],[8,1,"Cream","Home row"],[1,2.25,"Accent","Enter"]],
+  [[1,1.75,"Grey","Caps"],[2,1,"Cream","Home left"],[1,1,"Open","Open"],[8,1,"Cream","Home keys"],[1,2.25,"Accent","Enter"]],
   [[1,2.25,"Grey","Left shift"],[10,1,"Cream","Bottom letters"],[1,2.75,"Grey","Right shift"]],
   [[3,1.25,"Grey","Left mods"],[1,6.25,"Cream","Space bar"],[4,1.25,"Grey","Right mods"]]
 ];
-rows.forEach((row,i) => {
+layout.forEach((keys,i) => {
   let x = -7.5 * u;
   const y = r((2 - i) * u);
-  for (const [count,w,material,name] of row) {
+  for (const [count,w,material,name] of keys) {
     const centre = r(-x - w * u / 2);
     if (material === "Knob") add("Knob","Knurl",{kind:"cylinder",radius:0.75,height:1.6,bevel:0.2,segments:48},[centre,y,top + 0.8]);
     else if (material === "Open") {
@@ -53,7 +53,7 @@ rows.forEach((row,i) => {
 });
 add("Case","Case",{kind:"box",size:[r(15 * u + 1.4),r(5 * u + 1.4),2.4],bevel:0.6},[0,0,0.9]);
 add("Plate","Plate",{kind:"box",size:[r(15 * u),r(5 * u),0.3]},[0,0,2.15]);
-add("Feet","Rubber",{kind:"box",size:[r(15 * u),1.2,0.3],bevel:0.1},[0,-3.6,-0.45],{repeat:{count:2,step:[0,7.2,0]}});
+add("Pads","Rubber",{kind:"box",size:[r(15 * u),1.2,0.3],bevel:0.1},[0,-3.6,-0.45],{repeat:{count:2,step:[0,7.2,0]}});
 add("Loose cap","Cream",cap(1),[r(0.5 * u),-8.4,-0.6]);
 const pins = [
   {on:"Switch",label:"Pull a switch, press in a new one"},
