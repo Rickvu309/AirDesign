@@ -37,7 +37,7 @@ export const pumpSubtitle =
 export const pumpScene = {
   title: pumpTitle,
   subtitle: pumpSubtitle,
-  camera: { azimuth: -140, elevation: 24 },
+  camera: { azimuth: 140, elevation: 24 },
   groups: [
     { name: "lever", apart: [0, 0, 170] },
     { name: "rod", apart: [0, 0, 115] },
@@ -189,9 +189,9 @@ export const pumpScene = {
       tone: "subject",
       group: "head",
       points: [
-        [0, -40, 175],
-        [0, -110, 175],
-        [0, -110, 100],
+        [0, 40, 175],
+        [0, 110, 175],
+        [0, 110, 100],
       ],
       radius: 6,
       bend: 18,
@@ -201,7 +201,7 @@ export const pumpScene = {
       kind: "turned",
       tone: "structure",
       group: "head",
-      at: [0, -110, 0],
+      at: [0, 110, 0],
       axis: "z",
       profile: [
         [70, 14],
@@ -237,6 +237,6 @@ export const pumpScene = {
       major: 6,
       mark: 2,
     },
-    { name: "Gauge needle", kind: "needle", on: "Gauge", tone: "subject", at: [70, 0, 248], length: 11, turn: 0.15 },
+    { name: "Gauge needle", kind: "needle", on: "Gauge", tone: "subject", at: [70, 0, 248], length: 11, turn: 0.65 },
   ],
 }

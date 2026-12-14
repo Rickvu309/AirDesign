@@ -39,7 +39,7 @@ export function shadeOf(normal: Point, view: View): number | undefined {
   const [x, y, up] = normal
   if (up > f.upward) return undefined
   if (up < -f.upward) return 0
-  const towardKey = y * view.cosA - x * view.sinA
+  const towardKey = x * view.sinA - y * view.cosA
   const front = x * view.cosA + y * view.sinA
   const light = f.ambient + towardKey * f.keyLight + front * f.fillLight + up * f.sky
   return Math.min(shadeCount - 1, Math.max(0, Math.floor(light * shadeCount)))
@@ -234,7 +234,7 @@ export function marksOf(
   }
   if (detail.kind === "needle") {
     const angle = detail.turn * Math.PI * 2
-    const [dx, dy] = [Math.sin(angle), -Math.cos(angle)]
+    const [dx, dy] = [-Math.sin(angle), -Math.cos(angle)]
     const tail = detail.length * sizes.tail
     return {
       lines: [line(flat(x - dx * tail, y - dy * tail), flat(x + dx * detail.length, y + dy * detail.length))],

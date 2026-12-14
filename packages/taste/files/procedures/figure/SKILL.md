@@ -15,14 +15,14 @@ Draw one real mechanism of 30 to 80 parts, with every part the title names and w
 
 Use tone `base` for a floor, `structure` for frames, `subject` for the mechanism and `lit` for exactly one working part. Reveal it through a `ghost` wall or lift the lid with a group. Details inherit their solid's tone, except on a lit part where they take `structure`.
 
-Work in millimetres, z up. End shafts flush at housing faces. Space gear centres by the sum of their radii.
+Work in millimetres in the studio's right-handed world with z up. End shafts flush at housing faces. Space gear centres by the sum of their radii.
 
 - `box` starts at its lowest corner `at` with `size` [x,y,z], `round` plan corners and `bevel` top edge; its top is `at[2] + size[2]`.
 - `cylinder` rises from its base centre `at`. A `rod` starts at its end centre and runs along `axis` x or y. A `ball` uses its centre.
 - `turned` spins a `profile` of [position,radius] pairs around x, y or z from `at`. Repeat a position to make a step.
 - `pipe` follows `points` [x,y,z] with `bend` at least 1.5 times the radius and `collars` on straight legs, ending on a flat face. Only pipe legs tilt.
 - Put details `on` a named box, cylinder or rod at its top height. Use `ring` for a circle, `dots` for a grid of `columns` by `rows` with `gap` 1 to 3 and `knurl` for `count` lines around a cylinder or rod.
-- `ticks` run along x or y for `length`, spaced by `every`, `mark` long, doubled every `major`. Round ticks point inward from `radius`. A `needle` of given `length` takes a fraction `turn` from minus y toward plus x.
+- `ticks` run along x or y for `length`, spaced by `every`, `mark` long, doubled every `major`. Round ticks point inward from `radius`. A `needle` of given `length` takes a fraction `turn` clockwise from minus y, seen from above.
 - Show motion with an `arrow` `on` each moving part. Set `move` along or `turn` about an axis (+z, -x, unsigned for both ways), `through` a body or `move` along a pipe (forward or back). Light the arrow that carries the claim.
 
 ## Frame and check either drawing
