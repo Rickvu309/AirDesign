@@ -376,7 +376,7 @@ describe("a box flatter than an oval", () => {
   const line = "Finally, lunch!"
   const outlineOf = (kind: string, box: { w: number; h: number }, tail: readonly number[] = []) => {
     const shapes = drawn({ text: line, style: kind, tail }, box)
-    return { outline: shapes[0]!, shapes }
+    return { outline: shapes.find(({ name }) => name === "Balloon")!, shapes }
   }
   const spanOf = ({ plot }: Shape) => ({ w: plot.x[1]! - plot.x[0]!, h: plot.y[1]! - plot.y[0]! })
 
@@ -393,15 +393,6 @@ describe("a box flatter than an oval", () => {
       expect(w / flat.w).toBeGreaterThan(0.6)
       expect(outline.text!.chars).toBe(line)
       expect(outline.text!.spans[0]!.size).toBeGreaterThanOrEqual(24)
-    },
-  )
-
-  it.each([["speech"], ["whisper"]])(
-    "rounds both ends of a flat %s balloon with arcs joined by straight sides",
-    (kind) => {
-      const { outline } = outlineOf(kind, flat)
-      expect(outline.d.match(/A/g)!.length).toBeGreaterThanOrEqual(2)
-      expect(outline.d).toMatch(/L/)
     },
   )
 
@@ -436,7 +427,7 @@ describe("a box flatter than an oval", () => {
         const tree = block("balloon", props, { theme, size: formats[0]!.size, room: { w, h: 400 } })
         const h = (tree.props as { sizing: { minH: number } }).sizing.minH
         expect(h / w).toBeLessThan(0.55)
-        const [outline] = drawn(props, { w, h })
+        const outline = drawn(props, { w, h }).find(({ name }) => name === "Balloon")
         expect(outline!.text!.spans[0]!.size).toBeGreaterThanOrEqual(24)
         if (kind !== "thought") expect(outline!.plot.y[0]).toBeLessThan(4)
         else expect(drawn(props, { w, h: h + 30 }).length).toBeGreaterThan(1)

@@ -1,5 +1,6 @@
 import { widthOf } from "./face.js"
 import { type Look, letteringFacts as f } from "./facts.js"
+import { insideOf, least } from "./outline.js"
 
 export const balloonStyles = ["speech", "thought", "shout", "whisper", "radio", "narration"] as const
 export type BalloonStyle = (typeof balloonStyles)[number]
@@ -11,7 +12,14 @@ export type Lines = {
   readonly leading: number
   readonly upper: boolean
 }
-type Shape = { readonly rx: number; readonly ry: number; readonly run?: number; readonly swell?: number }
+type Shape = {
+  readonly rx: number
+  readonly ry: number
+  readonly run?: number
+  readonly shoulder?: number
+  readonly full?: number
+  readonly swell?: number
+}
 export type Fitted = Lines & Shape
 type Room = { readonly w: number; readonly h: number }
 type Broken = { readonly lines: readonly string[]; readonly widths: readonly number[] }
@@ -103,11 +111,29 @@ function bandOf({ widths }: Broken, size: number, look: Look): Shape {
   const leading = size * look.leading
   const half = (widths.length * leading) / 2
   const ry = half + size * look.padY
-  const run = widths.reduce((most, width, at) => {
-    const y = Math.max(Math.abs(at * leading - half), Math.abs((at + 1) * leading - half))
-    return Math.max(most, width / 2 + size * look.padX - ry * Math.sqrt(1 - (y / ry) ** 2))
-  }, 0)
-  return { rx: run + ry, ry, run, swell: size * look.swell }
+  const ends = (pad: number) =>
+    widths.map(
+      (width, at) =>
+        [width / 2 + size * pad, Math.max(Math.abs(at * leading - half), Math.abs((at + 1) * leading - half))] as const,
+    )
+  const pill = ry + Math.max(0, ...ends(look.padX).map(([x, y]) => x - ry * Math.sqrt(1 - (y / ry) ** 2)))
+  const shape = (rx: number, square: number) => ({
+    rx,
+    ry,
+    run: rx - ry,
+    swell: size * look.swell,
+    shoulder: ry * look.shoulder * (1 - square),
+    full: look.full + (1 - look.full) * square,
+  })
+  const holds = (rx: number, square: number) =>
+    ends(look.padX * look.hug).every((corner) => insideOf({ cx: 0, cy: 0, ...shape(rx, square) }, corner))
+  const oval = least((rx) => holds(rx, 0), ry, 2 * pill)
+  return oval <= pill
+    ? shape(oval, 0)
+    : shape(
+        pill,
+        least((square) => holds(pill, square), 0, 1),
+      )
 }
 
 const outer = ({ rx, ry, swell }: Shape, reach: number, edge: number) =>

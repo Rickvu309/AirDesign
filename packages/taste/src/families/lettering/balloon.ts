@@ -7,6 +7,7 @@ import {
   type Point,
   type Tail,
   boundsOf,
+  brushed,
   bubbles,
   cloud,
   edgeToward,
@@ -135,7 +136,8 @@ function band(fitted: Fitted, style: BalloonStyle, region: Box, mouth: Point | u
     cy: toward(mouth?.[1], region.y, region.h, oy),
     rx: wide + cap + grow,
     ry,
-    run: wide,
+    shoulder: fitted.shoulder! + grow,
+    full: fitted.full!,
     swell: fitted.swell!,
   }
 }
@@ -215,7 +217,11 @@ function oneBalloon(
           : style === "thought"
             ? cloud(body, size, look)
             : speech(body, tail, look)
+  const [floor, ink] = [body.cy + (fitted.lines.length * fitted.leading) / 2, { fill: "ink" } as const]
   const strokes = [
+    ...(style === "speech" && isBand(body)
+      ? [outlined(`${name} ink`, brushed(body, weight * look.brush, weight / 2, floor), ink)]
+      : []),
     outlined(
       name,
       outline,
