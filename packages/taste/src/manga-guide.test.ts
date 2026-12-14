@@ -22,6 +22,12 @@ it("names every build where the agent casts a person", () => {
   for (const name of buildNames) expect(step("Cast"), name).toMatch(new RegExp(`\\b${name}\\b`))
 })
 
+it("reads English and Vietnamese words left to right and keeps right to left for Japanese-style pages", () => {
+  expect(step("Lay out")).toMatch(
+    /"ltr"` when the words are English or Vietnamese, `"rtl"` only for a Japanese-style page/,
+  )
+})
+
 it("sends the agent to shapes before it draws an object, animal or machine by hand", () => {
   expect(step("Place")).toContain("shapes({query})")
   expect(step("Place")).toMatch(/by hand/)

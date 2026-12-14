@@ -4,7 +4,7 @@ import { nearestOf } from "@airdesign/taste"
 import { refused } from "../answer.js"
 import { blockPictures, redrawBlock } from "../block-edit.js"
 import { release } from "../block-release.js"
-import { castProps, followCast } from "../cast.js"
+import { castProps, followCast, unnamedAlike } from "../cast.js"
 import { deckRedraw, drawnFromDeck } from "../deck-redraw.js"
 import { type OperationContext, defineOperation } from "../operation.js"
 
@@ -48,7 +48,7 @@ export const update = defineOperation({
     const cast = castProps(at.view, origin.block, given)
     await redrawBlock(at, node, cast.props, props)
     await followCast(at, origin.block, cast.changed, node.id)
-    at.swapped([...near.notes, ...cast.notes])
+    at.swapped([...near.notes, ...cast.notes, ...unnamedAlike(at.view, origin.block, node.id)])
   },
 })
 

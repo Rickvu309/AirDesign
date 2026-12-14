@@ -273,6 +273,20 @@ it("runs the manga guide's page cleanly and lets a translator change a balloon",
     }),
   )
   expect([...blocks].sort()).toEqual(["backdrop", "balloon", "character", "sound-effect"])
+  const people = [...view().nodes.values()].flatMap((each) => {
+    const origin = doom.propOf(each, "origin")
+    return origin?.block === "character" && within(each.id, page.slide)
+      ? [origin.props as { look: { name?: string; face?: string; outfit?: string }; touch?: string }]
+      : []
+  })
+  const named = new Map(people.flatMap(({ look }) => (look.name === undefined ? [] : [[look.name, look]])))
+  expect(people.every(({ look }) => look.name !== undefined)).toBe(true)
+  expect(named.size).toBeGreaterThanOrEqual(3)
+  expect(new Set([...named.values()].map(({ face }) => face)).size).toBe(named.size)
+  expect([...named.values()].some(({ outfit }) => outfit === "schoolboy" || outfit === "gakuran")).toBe(true)
+  expect(people.filter(({ touch }) => touch !== undefined && touch !== "none")).toHaveLength(1)
+  expect(script).toMatch(/"[^"\n]*\*\*[^*"]+\*\*[^"\n]*", "(speech|shout|whisper)"/)
+  expect(String(result.fields.swapped ?? "")).not.toMatch(/no cast name|draw alike/)
   const translated = await run(`update({ target: "${page.sorry}", props: { text: "Sorry, ma'am." } })`)
   expect(translated.ok, JSON.stringify(translated.fields)).toBe(true)
   const words = [...view().nodes.values()].flatMap((each) =>

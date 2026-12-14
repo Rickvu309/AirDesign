@@ -7,7 +7,7 @@ import { blockPictures, expanded, roomOf } from "../block-edit.js"
 import { blockFreeBox, freeBelow, spareBack, underTitle } from "../block-free-box.js"
 import { belowMinimum, grownNote, grownToMinimum, leastSizing, roomOfParent } from "../box-minimum.js"
 import { deckPicturesAndIcons, deckPlace, drawnFromDeck } from "../deck-redraw.js"
-import { castProps, followCast } from "../cast.js"
+import { castProps, followCast, unnamedAlike } from "../cast.js"
 import { blockIconRefusal } from "../icon-names.js"
 import { pasteBox } from "../kit-paste.js"
 import { defineOperation, roots, type OperationContext } from "../operation.js"
@@ -119,6 +119,7 @@ async function insertBlock(at: OperationContext, fields: Readonly<Record<string,
   at.swapped([
     ...near.notes,
     ...cast.notes,
+    ...unnamedAlike(at.view, String(name), added[0]),
     ...(least === undefined || added[0] === undefined ? [] : [grownNote(String(name), added[0], box)]),
   ])
   return added
