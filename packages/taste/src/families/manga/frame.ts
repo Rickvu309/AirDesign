@@ -11,8 +11,27 @@ export const pointsOf = (d: string): readonly Flat[] => {
 
 type Framed = { readonly pieces: readonly Piece[]; readonly marks: Readonly<Record<string, Flat>> }
 
+function featureOf(pieces: readonly Piece[], names: readonly string[]): Flat | undefined {
+  const points = pieces.flatMap(({ strokes }) =>
+    strokes.filter((stroke) => names.includes(stroke.name)).flatMap(({ d }) => pointsOf(d)),
+  )
+  if (points.length === 0) return undefined
+  const across = points.map(([x]) => x)
+  const down = points.map(([, y]) => y)
+  return [(Math.min(...across) + Math.max(...across)) * f.middle, (Math.min(...down) + Math.max(...down)) * f.middle]
+}
+
 export function frameOf({ pieces, marks }: Framed, shot: Shot, box: Box, held: readonly string[]) {
   const points = pieces.flatMap(({ strokes }) => strokes.flatMap(({ d }) => pointsOf(d)))
+  if (shot === "eyes" || shot === "mouth") {
+    const at =
+      featureOf(pieces, shot === "eyes" ? ["Iris", "Brow"] : ["Mouth", "Lower lip", "Lip"]) ??
+      marks.head ??
+      ([0, 0] as Flat)
+    const reach = shot === "eyes" ? f.eyesReach : f.mouthReach
+    const scale = Math.min(box.w, box.h) / (reach * 2)
+    return { scale, at: [box.w / 2 - scale * at[0], box.h / 2 - scale * at[1]] as Flat }
+  }
   if (shot === "hands") {
     const [a, b] = (held.length === 0 ? sides.map((side) => `${side}Grip`) : held).map((name) => marks[name] ?? [0, 0])
     const [c, d] = [a!, b ?? a!]

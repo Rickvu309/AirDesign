@@ -66,6 +66,30 @@ describe("the elderly default outfit", () => {
   })
 })
 
+describe("an extreme crop of the eyes or the mouth", () => {
+  const box = { w: 400, h: 400 }
+  const face = {
+    shot: "face" as const,
+    expression: "smile" as const,
+    view: { turn: 20, tilt: 0, lean: 0 },
+  }
+  const span = (shot: "face" | "eyes" | "mouth", name: string) =>
+    widthOf(boxOf(strokesNamed(drawCharacter(spec({ ...face, shot }), box), name)))
+
+  it("is a shot", () => {
+    expect(shots).toContain("eyes")
+    expect(shots).toContain("mouth")
+  })
+
+  it("frames the eyes larger than a face shot", () => {
+    expect(span("eyes", "Iris")).toBeGreaterThan(span("face", "Iris") * 1.6)
+  })
+
+  it("frames the mouth larger than a face shot", () => {
+    expect(span("mouth", "Lower lip")).toBeGreaterThan(span("face", "Lower lip") * 1.6)
+  })
+})
+
 describe("a close-up of the hands", () => {
   const raised = { rightShoulder: [40, 0, 10], rightElbow: [110, 0, 0] } as const
   const box = { w: 400, h: 400 }
