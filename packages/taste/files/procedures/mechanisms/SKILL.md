@@ -14,4 +14,6 @@ Read one recipe with `airdesign_read_skill({ name: "mechanism-differential" })`.
 - Linkages. Rack-and-pinion steering: `mechanism-steering`. A scissor jack: `mechanism-jack`. A universal joint: `mechanism-universal-joint`. A cam with three followers: `mechanism-cam`.
 - Clocks and locks. An anchor escapement: `mechanism-escapement`. A pin tumbler lock: `mechanism-lock`.
 
+No recipe for your machine? If it sits in a casing, cut it open with `archetype-cutaway`.
+
 Keep the viewing angle for a cutaway. If you turn a model, check the screenshot. A hidden part loses its label. Read `studio-machined` to change gears and `studio` to change shapes or materials.
