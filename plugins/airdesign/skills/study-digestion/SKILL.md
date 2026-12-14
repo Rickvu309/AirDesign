@@ -1,6 +1,6 @@
 ---
 name: study-digestion
-description: "Run this to trace the path food takes through the digestive system, from mouth to anus."
+description: "Run this to trace food through the digestive system, from mouth to anus."
 ---
 
 # Digestive system
@@ -9,7 +9,7 @@ Food travels one joined tube: mouth, esophagus, stomach, small intestine, large 
 
 ```
 const slide = insert({kind:"slide"});
-insert({kind:"text",parent:slide,textStyle:"title",text:"Food passes from mouth to anus through one long tract"});
+insert({kind:"text",parent:slide,textStyle:"title",text:"Food passes from mouth to anus through one joined tract"});
 const materials = [
   {name:"skin",color:"#f3d9c8",transmission:0.85,roughness:0.3},
   {name:"mouth",color:"#cf6b6f",roughness:0.5},
@@ -70,7 +70,7 @@ const pins = [
   {on:"Stomach",label:"Stomach churns food with acid"},
   {on:"Liver",label:"Liver makes bile, stored in the gallbladder"},
   {on:"Small intestine",label:"Small intestine absorbs nutrients"},
-  {on:"Large intestine",label:"Large intestine takes back water"},
+  {on:"Large intestine",label:"Large intestine draws back water"},
   {on:"Rectum",label:"Rectum and anus: waste leaves"}
 ];
 insert({kind:"block",block:"figure",parent:slide,parts,pins,camera:{azimuth:90,elevation:10},studio:{materials,exposure:1.05,ground:0}});
