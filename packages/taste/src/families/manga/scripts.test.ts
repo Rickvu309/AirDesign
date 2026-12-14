@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest"
-import { isScript, scriptNames, scriptOf } from "./scripts.js"
+import core from "../../../files/variables/core.json" with { type: "json" }
+import { isScript, scriptNames, scriptOf, scripts, trueInk } from "./scripts.js"
 
 const fields = ["base", "accent", "shadow", "rim", "skyTop", "skyBottom"] as const
 const channel = (hex: string, at: number) => Number.parseInt(hex.slice(1 + at * 2, 3 + at * 2), 16)
@@ -27,5 +28,15 @@ describe("colour scripts", () => {
     expect(channel(scriptOf("day").base, 0)).toBeGreaterThan(180)
     expect(channel(scriptOf("fire").shadow, 0)).toBeLessThan(40)
     expect(channel(scriptOf("rain").accent, 0)).toBeGreaterThan(channel(scriptOf("rain").accent, 2))
+  })
+
+  it("matches the named variables sound effects and captions read", () => {
+    const variables: Record<string, string> = core
+    for (const name of scriptNames) {
+      const painted = scriptOf(name)
+      for (const field of fields) expect(variables[scripts[name][field].slice(1, -1)]).toBe(painted[field])
+    }
+    expect(variables[trueInk.black.slice(1, -1)]).toBe("#".concat("000000"))
+    expect(variables[trueInk.white.slice(1, -1)]).toBe("#".concat("FFFFFF"))
   })
 })
