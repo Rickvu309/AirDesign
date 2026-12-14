@@ -32,12 +32,12 @@ describe("the chain guide", () => {
     expect(made.ok, JSON.stringify(made.fields).slice(0, 600)).toBe(true)
     expect(made.fields.problems).toEqual([])
     const saved = await send(
-      `get({target:${JSON.stringify(made.fields.result)}}).origin.props.parts.map(p => [p.name, p.shape.kind])`,
+      `get({target:${JSON.stringify(made.fields.result)}}).origin.props.parts.map(p => [p.name, p.shape.kind, p.shape.form ?? null])`,
     )
     expect(saved.fields.result).toEqual([
-      ["15T sprocket", "gear"],
-      ["42T sprocket", "gear"],
-      ["Chain", "chain"],
+      ["15T sprocket", "gear", "sprocket"],
+      ["42T sprocket", "gear", "sprocket"],
+      ["Chain", "chain", null],
     ])
   })
 })

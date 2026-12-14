@@ -2,8 +2,10 @@ import { counts } from "../../tree/index.js"
 import type { Point } from "./camera.js"
 import { figureFacts } from "./facts.js"
 import { chainPath, pathFacts } from "./mesh-chain-path.js"
+import { seatedPins } from "./mesh-chain-seat.js"
 import { type Shape, amount, choice, count as counted, lifted } from "./mesh-machine-kit.js"
 import { type Emit, type Pair, type Vertex, face, quad, refuse } from "./mesh-math.js"
+import { sprocketFacts } from "./mesh-sprocket.js"
 import { extrude, tube, tubeFrames } from "./mesh-sweep.js"
 
 export const chainFields = ["link", "pitch", "circles", "points", "closed", "width", "phase", "segments"]
@@ -20,7 +22,6 @@ const chainFacts = counts({
   platesAcross: 8,
   plateReach: 0.4,
   waist: 0.8,
-  roller: 0.22,
   pin: 0.12,
   pinOut: 0.4,
   band: 0.22,
@@ -96,7 +97,7 @@ function roller(
   }
   const out = width / 2 + thick * chainFacts.pinOut
   for (const pin of pins) {
-    slab(disc(pin, pitch * chainFacts.roller, segments), -inner, inner, emit)
+    slab(disc(pin, (pitch * sprocketFacts.roller) / 2, segments), -inner, inner, emit)
     slab(disc(pin, pitch * chainFacts.pin, segments), -out, out, emit)
   }
 }
@@ -233,7 +234,9 @@ export function chain(shape: Shape, emit: Emit) {
   }[link]
   const hundredths = (value: number) => Math.ceil(value * chainFacts.hundredths) / chainFacts.hundredths
   const width = amount(shape, "width", hundredths(pitch * chainFacts.thinnest), figureFacts.reach, pitch * fallback)
-  const phase = amount(shape, "phase", -pathFacts.mostPhase, pathFacts.mostPhase, 0)
+  const given =
+    shape.phase === undefined ? undefined : amount(shape, "phase", -pathFacts.mostPhase, pathFacts.mostPhase)
+  const phase = given ?? 0
   const segments = counted(shape, "segments", chainFacts.fewestSegments, chainFacts.mostSegments, chainFacts.segments)
   const path = chainPath(shape)
   const most = Math.floor((path.length / pathFacts.fewestLinks) * chainFacts.hundredths) / chainFacts.hundredths
@@ -259,7 +262,9 @@ export function chain(shape: Shape, emit: Emit) {
   const placed = Array.from({ length: count }, (_, at) => offset + at * step).filter(
     (s) => path.closed || s <= path.length + figureFacts.slack,
   )
-  const pins = placed.map((s) => path.at(s))
+  const pins =
+    (given === undefined && path.closed ? seatedPins(path.pieces, pitch, link === "roller") : undefined) ??
+    placed.map((s) => path.at(s))
   const frames: Frame[] = []
   for (let at = 0; at < pins.length - (path.closed ? 0 : 1); at++) {
     const a = pins[at]!,
