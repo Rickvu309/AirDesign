@@ -11,6 +11,7 @@ type Shared = {
   readonly cell: number
   readonly extent: number
   readonly solid: (body: number) => boolean
+  readonly share: (mine: number, host: number) => number
 }
 
 const grid = counts({
@@ -32,6 +33,7 @@ const grid = counts({
   skin: 0.02,
   places: 4,
   opaque: 0.1,
+  probes: 16,
 })
 const axes = [0, 1, 2] as const
 const names = "xyz"
@@ -76,8 +78,10 @@ function outward(point: readonly number[], box: Box) {
     .toSorted((a, b) => Math.abs(b.reach) - Math.abs(a.reach))[0]!
 }
 
-export function pokeProblems({ scene, world, bodies, cell, extent, solid }: Shared, wall: Wall): readonly Found[] {
-  const inside = insideOf(world, bodies, cell * grid.skin)
+export function pokeProblems(
+  { scene, world, bodies, cell, extent, solid, share }: Shared,
+  wall: Wall,
+): readonly Found[] {
   const within = pointInside(world, bodies)
   const found = new Map<number, { host: number; axis: number; sign: number; by: number; copies: number }>()
   for (const [mine, body] of bodies.entries()) {
@@ -87,9 +91,9 @@ export function pokeProblems({ scene, world, bodies, cell, extent, solid }: Shar
     for (const [at, other] of bodies.entries()) {
       if (other.part === body.part || volume(other.box) <= volume(body.box)) continue
       if (shared(other.box, body.box) < volume(body.box) * grid.boxed) continue
-      const share = inside(mine, at)
-      if (share >= most) {
-        most = share
+      const inside = share(mine, at)
+      if (inside >= most) {
+        most = inside
         host = at
       }
     }
@@ -99,8 +103,11 @@ export function pokeProblems({ scene, world, bodies, cell, extent, solid }: Shar
     const out = points.filter((point) => !within(host, point))
     if (out.length < points.length * grid.stray) continue
     let worst: { axis: number; sign: number; by: number; point: readonly number[] } | undefined
-    for (const point of out) {
-      const { axis, reach } = outward(point, around.box)
+    const farthest = out
+      .map((point) => ({ point, ...outward(point, around.box) }))
+      .toSorted((a, b) => Math.abs(b.reach) - Math.abs(a.reach))
+      .slice(0, grid.probes)
+    for (const { point, axis, reach } of farthest) {
       const sign = Math.sign(reach) || 1
       const by = wall(world, around, point, axis, -sign)
       if (Number.isFinite(by) && (!worst || by > worst.by)) worst = { axis, sign, by, point }
