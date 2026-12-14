@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { expect, it } from "vitest"
 
 import { block, formats, lineProblems, problemRules, styles } from "../../../index.js"
+import { layersOf } from "../../../testing/layers.js"
 import { bpmnProcess } from "./block.js"
 
 const estimate = doom.measureWith({})
@@ -91,4 +92,33 @@ it("lights both halves of the sample claim: shipping on approval and the bank se
     "Sequence: End of day → Settle funds",
     "Sequence: Settle funds → Settled",
   ])
+})
+
+it("names a gateway's straight exit above its unbroken line, between the gateway and the next step", () => {
+  const layers = layersOf("bpmn-process", deck.theme, formats[0]!, undefined, {})
+  const boxOf = (name: string) => layers.find((layer) => layer.name === name)!.box
+  const [gateway, next] = [boxOf("Step: Card approved?"), boxOf("Step: Ship order")]
+  const label = layers.find(({ name }) => name === "Sequence: Card approved? → Ship order label")!
+  const { doom: fold } = doom.doomFromTree({ ...deck, slides: [{ children: [block("bpmn-process", {}, deck)] }] })
+  const exit = [...fold.nodes.values()].find(
+    (node) => doom.propOf(node, "name") === "Sequence: Card approved? → Ship order",
+  )!
+  expect(JSON.stringify(doom.propOf(exit, "geometry"))).not.toContain("Yes")
+  expect(label.chars).toBe("Yes")
+  expect(label.box.y + label.box.h).toBeLessThanOrEqual(gateway.y + gateway.h / 2)
+  expect(label.box.x).toBeGreaterThanOrEqual(gateway.x + gateway.w)
+  expect(label.box.x + label.box.w).toBeLessThanOrEqual(next.x)
+})
+
+it("sets an event name on one line when the gap beside its column holds it", () => {
+  const tree = block("bpmn-process", {}, deck)
+  const { doom: fold } = doom.doomFromTree({ ...deck, slides: [{ children: [tree] }] })
+  const chars = [...fold.nodes.values()].flatMap((node) => doom.propOf(node, "text")?.chars ?? [])
+  expect(chars).toContain("Request received")
+})
+
+it("keys the highlight only when a path is lit", () => {
+  const words = (props: object) => JSON.stringify(block("bpmn-process", props, deck))
+  expect(words({})).toContain('"chars":"Highlighted path"')
+  expect(words({ path: [] })).not.toContain("Highlighted path")
 })
