@@ -298,7 +298,7 @@ describe("a character an agent names in its own words", () => {
 
   it("names the one look key that is wrong and the outfits it takes", () => {
     expect(refusal({ look: { build: "adult", outfit: "spacesuit" } })).toMatch(
-      /^character: look\.outfit "spacesuit" is not one of school, casual/u,
+      /^character: look\.outfit "spacesuit" is not one of school, schoolboy, gakuran, casual/u,
     )
   })
 
