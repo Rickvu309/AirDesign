@@ -81,6 +81,7 @@ const claims: readonly (readonly [string, readonly string[]])[] = [
   ],
   ["study-meander", ["Fastest flow", "Cut through"]],
   ["study-sound", ["Wave travels", "Particles vibrate"]],
+  ["study-digestion", ["Swallowing", "Up the colon", "Across the colon", "Down the colon", "Out"]],
   ["mechanism-differential", ["Inner wheel speed", "Outer wheel speed"]],
   ["mechanism-gearbox", ["Power path"]],
   ["mechanism-pump", ["Water in", "Water out"]],

@@ -41,6 +41,7 @@ const recipes = [
   "water-cycle",
   "meander",
   "sound",
+  "digestion",
 ]
 
 it.each(recipes)("draws every label in the %s study recipe", { timeout: scriptLimits.ms }, async (model) => {

@@ -95,6 +95,7 @@ describe("the scripts the guides show", () => {
       "study-cell",
       "study-chloroplast",
       "study-circuit",
+      "study-digestion",
       "study-dna",
       "study-earth",
       "study-eye",
