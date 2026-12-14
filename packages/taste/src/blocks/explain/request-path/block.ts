@@ -167,7 +167,7 @@ function budgetStrip(plan: Budget, w: number, layout: ReturnType<typeof dimensio
       const last = index === list.length - 1 && piece.stop >= w
       const x = last ? w - wide : Math.max(next, Math.min(w - wide, piece.start))
       next = x + wide + gap
-      return { piece, at, wide, middle, x }
+      return { piece, at, wide, middle, x, last }
     })
   return [
     kit.part(
@@ -207,7 +207,7 @@ function budgetStrip(plan: Budget, w: number, layout: ReturnType<typeof dimensio
               : []),
           ],
     ),
-    ...outside.flatMap(({ piece, at, wide, middle, x }) => [
+    ...outside.flatMap(({ piece, at, wide, middle, x, last }) => [
       placed(
         kit,
         "line",
@@ -223,7 +223,7 @@ function budgetStrip(plan: Budget, w: number, layout: ReturnType<typeof dimensio
       ),
       kit.part(
         "label",
-        { name: `Budget label ${String(at + 1)}`, text: piece.words, size: "caption", align: "left" },
+        { name: `Budget label ${String(at + 1)}`, text: piece.words, size: "caption", align: last ? "right" : "left" },
         rowPlace(wide, labelH, x, below),
       ),
     ]),

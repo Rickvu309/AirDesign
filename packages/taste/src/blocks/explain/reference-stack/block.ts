@@ -205,21 +205,24 @@ function stack(
   )
   const iconSide = kit.number("{sizing.referenceStack.chip.icon}")
   const chipWords = list.flatMap(({ chips }) => chips.map((chip) => nameOf(chip).trim()))
-  const fitOf = (iconRoom: number) => ({
+  const fitOf = (iconRoom: number, style: "body2" | "caption") => ({
     iconRoom,
-    style: "caption" as const,
+    style,
     roomy: chipWords.every(
       (words) =>
-        Math.max(...words.split(/\s+/u).map((word) => kit.labelSize(word, "caption").w)) <=
+        Math.max(...(style === "body2" ? [words] : words.split(/\s+/u)).map((word) => kit.labelSize(word, style).w)) <=
         chipW - 2 * inset - iconRoom,
     ),
     tallest: Math.max(
-      ...chipWords.map((words) => Math.ceil(kit.labelSize(words, "caption", chipW - 2 * inset - iconRoom).h)),
+      ...chipWords.map((words) => Math.ceil(kit.labelSize(words, style, chipW - 2 * inset - iconRoom).h)),
     ),
   })
   const marked = icons && list.some(({ chips }) => chips.some((chip) => iconOf(chip) !== ""))
-  const withIcons = fitOf(marked ? iconSide + kit.number("{space.100}") : 0)
-  const fitted = withIcons.roomy || !marked ? withIcons : fitOf(0)
+  const tries = [...(marked ? [iconSide + kit.number("{space.100}")] : []), 0].flatMap((room) => [
+    fitOf(room, "body2"),
+    fitOf(room, "caption"),
+  ])
+  const fitted = tries.find(({ roomy }) => roomy) ?? tries.at(-1)!
   const { iconRoom, style: chipStyle, tallest } = fitted
   const chipH = Math.min(
     Math.max(
@@ -292,7 +295,7 @@ function stack(
                 {
                   name: `Chip name: ${keys[each]!}`,
                   text: words,
-                  size: "caption",
+                  size: chipStyle,
                   align: "center",
                 },
                 {

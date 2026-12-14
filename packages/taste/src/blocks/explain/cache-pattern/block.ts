@@ -203,9 +203,8 @@ function dimensions(
   const lifted = bypasses * band + (bypasses > 0 ? kit.number("{space.300}") : 0)
   const content = heading + lifted + row.tile + row.h
   const h = Math.max(content, kit.number("{sizing.serviceTile.body}"))
-  const lift = (h - content) / 2
-  const top = heading + lifted + lift
-  return { row, width, heading, band, rooms, heights, ports, top, lift, axis: Math.round(top + row.tile / 2), h }
+  const top = heading + lifted + (h - content) / 2
+  return { row, width, heading, band, rooms, heights, ports, top, axis: Math.round(top + row.tile / 2), h }
 }
 
 function sketch(elements: readonly ZonePart[], routes: readonly Route[]) {
@@ -306,7 +305,7 @@ export const cachePattern = defineBlock({
     const gutters = [0, 1].map((gutter) =>
       routed.filter((each) => !each.bypass && each.gutter === gutter).toSorted((a, b) => order(a.leg) - order(b.leg)),
     )
-    const { row, width, heading, band, rooms, heights, ports, top, lift, axis, h } = dimensions(
+    const { row, width, heading, band, rooms, heights, ports, top, axis, h } = dimensions(
       ordered,
       bypasses.length,
       gutters.map((each) => each.map(labelOf)),
@@ -367,10 +366,9 @@ export const cachePattern = defineBlock({
           { along: [row.along(roles.indexOf(leg.from), port), row.along(roles.indexOf(leg.to), port)], lit: litWeight },
         )
       const words = (name: string, text: string, size: string, lit: boolean, y: number, below: boolean) => {
-        const style = size === "heading-compact" ? "body" : size === "small" ? "label" : size
-        const height = Math.ceil(
-          kit.labelSize(size === "heading-compact" ? `**${text}**` : text, style as "body", room).h,
-        )
+        const bold = size === "heading-compact" || size === "subheading"
+        const style = size === "heading-compact" ? "body" : size === "subheading" ? "body2" : size
+        const height = Math.ceil(kit.labelSize(bold ? `**${text}**` : text, style as "body", room).h)
         return kit.part(
           "label",
           { name, text, size, align: "center", ...(lit ? { emphasis: "emphasised" } : {}) },
@@ -384,10 +382,10 @@ export const cachePattern = defineBlock({
           words(`${leg.title} action`, capitalised(route.says), "body2", false, 0, true),
         ]
       if (inGutter.length === 2) {
-        const port = (index === 0 ? -1 : 1) * clear * 2
+        const port = (index === 0 ? -1 : 1) * kit.number("{sizing.cachePattern.pair}")
         return [
           arrowOf(port),
-          words(`${leg.title} label`, labelOf(route), leg.lit ? "small" : "caption", leg.lit, port, index === 1),
+          words(`${leg.title} label`, labelOf(route), leg.lit ? "subheading" : "caption", leg.lit, port, index === 1),
         ]
       }
       const port = ports[gutter]![index]!
@@ -415,13 +413,13 @@ export const cachePattern = defineBlock({
             kit.part(
               "label",
               { name: "Claim", text: title.trim(), size: "heading-compact", align: "left" },
-              rowPlace(row.w - policyW - kit.number("{space.300}"), heading - kit.number("{space.300}"), 0, lift),
+              rowPlace(row.w - policyW - kit.number("{space.300}"), heading - kit.number("{space.300}"), 0, 0),
             ),
           ]),
       kit.part(
         "label",
         { name: "Policy", text: names[policy], size: "small", align: "right", emphasis: "muted", alignV: "center" },
-        rowPlace(policyW, heading - kit.number("{space.300}"), row.w - policyW, lift),
+        rowPlace(policyW, heading - kit.number("{space.300}"), row.w - policyW, 0),
       ),
       ...row.stacks(
         top,

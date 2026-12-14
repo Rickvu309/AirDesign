@@ -146,6 +146,8 @@ export function markedSites(
   }
 
   const plainLabels: (typeof labels)[number][] = []
+  const evidence = new Set([...lit].flatMap(({ from, to }) => [from, to]))
+  const keptLabels: (typeof labels)[number][] = []
   const marks = markers.map(({ site, rect }) => {
     const mark = markOf(kit, site.type, `Mark: ${site.key}`, {
       absolute: true,
@@ -157,9 +159,26 @@ export function markedSites(
     const iconSide = badge === undefined ? 0 : markSize
     const iconWidth = badge === undefined ? 0 : iconSide + gap
     const { x, y } = at(site.name)
-    const sized = (said: string) => {
-      const width = Math.min(nameWidth, kit.labelSize(said, "label").w + iconWidth + textRoom)
-      const height = Math.max(kit.labelSize(said, "label", width - iconWidth).h, iconSide)
+    const linesOf = (role: string) => [
+      evidence.has(site.name)
+        ? { words: name, size: "subheading" as const, style: "body2" as const, bold: true }
+        : { words: name, size: "small" as const, style: "label" as const, bold: false },
+      ...(role === "" ? [] : [{ words: role, size: "caption" as const, style: "caption" as const, bold: false }]),
+    ]
+    const sized = (role: string) => {
+      const lines = linesOf(role)
+      const widest = Math.max(
+        ...lines.map(({ words, style, bold }) => kit.labelSize(bold ? `**${words}**` : words, style).w),
+      )
+      const width = Math.min(nameWidth, widest + iconWidth + textRoom)
+      const height = Math.max(
+        lines.reduce(
+          (sum, { words, style, bold }) =>
+            sum + kit.labelSize(bold ? `**${words}**` : words, style, width - iconWidth).h,
+          0,
+        ),
+        iconSide,
+      )
       const vertical = radiusOf(site) + gap + height / 2
       const horizontal = radiusOf(site) + gap + width / 2
       const candidates = [0, textRoom].flatMap((extra) => [
@@ -172,28 +191,50 @@ export function markedSites(
         { x: x + horizontal + extra, y: y + vertical + extra },
         { x: x - horizontal - extra, y: y + vertical + extra },
       ])
-      return { said, candidates, size: { w: width, h: height } }
+      return { role, candidates, size: { w: width, h: height } }
     }
-    const drawOf = (said: string) => {
-      const words = { name: `Place: ${site.key}`, text: said, size: "small", align: "center", backdrop: "page" }
+    const drawOf = (role: string) => {
+      const words = linesOf(role).map(({ words: said, size }, index) =>
+        kit.part(
+          "label",
+          {
+            name: index === 0 ? `Place: ${site.key}` : `Place role: ${site.key}`,
+            text: said,
+            size,
+            align: "center",
+            backdrop: "page",
+            ...(index === 0 ? {} : { emphasis: "muted" }),
+          },
+          { sizing: { w: "fill", h: "hug" } },
+        ),
+      )
+      const column = (place: Place): Child => ({
+        type: "frame",
+        name: `Place words: ${site.key}`,
+        props: { ...place, layout: { mode: "column", align: "top-center", gap: 0, padding: flat } },
+        children: words,
+      })
       return (place: Place): Child =>
         badge === undefined
-          ? kit.part("label", words, place)
+          ? column(place)
           : {
               type: "frame",
               name: `Place label: ${site.key}`,
               props: { ...place, layout: { mode: "row", align: "center-center", gap, padding: flat } },
               children: [
                 serviceMark(`Service: ${site.key}`, badge.glyph, "{sizing.edgeNetwork.mark}"),
-                kit.part("label", words, { sizing: { w: "fill", h: "hug" } }),
+                column({ sizing: { w: "fill", h: "hug" } }),
               ],
             }
     }
-    const roled = sized(`${name}\n${roleWords[site.type]}`)
-    const plain = sized(name)
-    const { said, candidates, size } = clearOf(roled.candidates, roled.size).length > 0 ? roled : plain
-    plainLabels.push({ choices: clearOf(plain.candidates, plain.size), draw: drawOf(name) })
-    labelAt(candidates, size, "coordinates", name, drawOf(said))
+    const roled = sized(roleWords[site.type])
+    const plain = sized("")
+    const { role, candidates, size } = clearOf(roled.candidates, roled.size).length > 0 ? roled : plain
+    plainLabels.push({ choices: clearOf(plain.candidates, plain.size), draw: drawOf("") })
+    keptLabels.push(
+      evidence.has(site.name) ? { choices: clearOf(candidates, size), draw: drawOf(role) } : plainLabels.at(-1)!,
+    )
+    labelAt(candidates, size, "coordinates", name, drawOf(role))
     return mark
   })
 
@@ -247,17 +288,20 @@ export function markedSites(
     return drawBlock({ type: arrow.type, name: arrow.name, props })
   })
 
-  const arranged = arrangeLabels(
-    labels.map(({ choices }) => choices),
-    limits.labelAttempts,
-  )
-  if (arranged === undefined) labels.splice(0, plainLabels.length, ...plainLabels)
-  const locations =
-    arranged ??
-    arrangeLabels(
+  const arrangedWith = (stage: readonly (typeof labels)[number][]) => {
+    labels.splice(0, stage.length, ...stage)
+    return arrangeLabels(
       labels.map(({ choices }) => choices),
       limits.labelAttempts,
     )
+  }
+  const locations =
+    arrangeLabels(
+      labels.map(({ choices }) => choices),
+      limits.labelAttempts,
+    ) ??
+    arrangedWith(keptLabels) ??
+    arrangedWith(plainLabels)
   if (locations === undefined)
     refuse("coordinates", "shorten the labels or split the map into regional routes to make space")
   return [

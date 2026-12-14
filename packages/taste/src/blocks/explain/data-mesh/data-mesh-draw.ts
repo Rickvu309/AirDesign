@@ -283,7 +283,7 @@ export function drawBand(
             w,
             { box: rowBox(w, cardH), sizing: { w: "fixed", h: "fixed" } },
             {
-              tone: "plain",
+              tone: "quiet",
             },
           ),
         ),

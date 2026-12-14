@@ -31,7 +31,10 @@ function sizesOf(kit: Kit, given: Given, room: number, map: ContextMap) {
   const cardW = Math.max(cardLeast, Math.min(cardMost, Math.floor((room - (columns - 1) * minGap) / columns)))
   const gap =
     columns === 1 ? 0 : Math.min(gapMost, Math.max(minGap, Math.floor((room - columns * cardW) / (columns - 1))))
-  const style = "caption" as const
+  const style =
+    room >= kit.number("{sizing.serviceTile.roomy}") && rows <= kit.number("{sizing.contextMap.roomyRows}")
+      ? ("body2" as const)
+      : ("caption" as const)
   const cardH = Math.max(...map.contexts.map((context) => heightOf(context, cardW, pad, kit, style)))
   const rowGap = rows === 1 ? 0 : given.row
   return {

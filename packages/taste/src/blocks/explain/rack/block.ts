@@ -40,10 +40,17 @@ function sizesOf(kit: Kit, height: number, room: number) {
   const tickW = kit.number("{sizing.rack.tick}")
   const gap = kit.number("{space.050}")
   const rail = scaleW + gap + tickW
-  const leaderW = kit.number("{sizing.rack.leader}")
   const least = kit.number("{sizing.rack.face.least}")
-  const fixed = kit.number("{sizing.rack.gutter}") + rail + 2 * inset + leaderW
-  const roomy = room - kit.number("{sizing.rack.side}") - kit.number("{sizing.rack.callout}") - fixed >= least
+  const frame = kit.number("{sizing.rack.gutter}") + rail + 2 * inset
+  const roomy =
+    room -
+      kit.number("{sizing.rack.side}") -
+      kit.number("{sizing.rack.callout}") -
+      frame -
+      kit.number("{sizing.rack.leader}") >=
+    least
+  const leaderW = kit.number(roomy ? "{sizing.rack.leader}" : "{sizing.rack.leader.narrow}")
+  const fixed = frame + leaderW
   const sideW = kit.number(roomy ? "{sizing.rack.side}" : "{sizing.rack.side.narrow}")
   const calloutW = kit.number(roomy ? "{sizing.rack.callout}" : "{sizing.rack.callout.narrow}")
   const faceW = Math.max(least, Math.min(kit.number("{sizing.rack.face}"), room - sideW - calloutW - fixed))
