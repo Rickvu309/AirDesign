@@ -28,6 +28,7 @@ export type Cast = {
     taken: readonly Readonly<Record<string, unknown>>[],
   ) => Readonly<Record<string, string>>
   readonly alike: (a: Readonly<Record<string, unknown>>, b: Readonly<Record<string, unknown>>) => readonly string[]
+  readonly faceOf: (look: Readonly<Record<string, unknown>>) => string
 }
 
 export type Near = { readonly value: unknown; readonly notes: readonly string[] }

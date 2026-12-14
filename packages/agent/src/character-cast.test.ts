@@ -114,6 +114,26 @@ describe("a cast of characters", { timeout: 60_000 }, () => {
     )
   })
 
+  it("says when unnamed people on one slide share a face, and names the fix", async () => {
+    const by = await agent()
+    const answer = await by.execute(
+      `${person(60, 'look: { hair: "long", outfit: "dress" }')}\n${person(400, 'look: { hair: "short", outfit: "gakuran" }')}`,
+    )
+    expect(answer.fields.ok, JSON.stringify(answer.fields)).toBe(true)
+    const swapped = answer.fields.swapped as readonly string[]
+    expect(swapped.filter((note) => note.includes("no cast name"))).toEqual([
+      'People on this slide have no cast name and share the "plain" face. Give each a name and a face once, look: { name: "Mai", face: "soft", ... }, then look: "Mai" in later panels.',
+    ])
+  })
+
+  it("says nothing when unnamed people have their own faces or are one person", async () => {
+    const by = await agent()
+    const apart = await by.execute(
+      `${person(60, 'look: { hair: "long", face: "soft" }')}\n${person(400, 'look: { hair: "short", face: "sharp" }')}\n${person(740, 'look: { hair: "long", face: "soft" }')}`,
+    )
+    expect(apart.fields.swapped).toBeUndefined()
+  })
+
   it("keeps an unnamed look as it is", async () => {
     const by = await agent()
     const answer = await by.execute(`${person(60, 'look: { hair: "long" }')}\n${person(400, 'look: { hair: "long" }')}`)

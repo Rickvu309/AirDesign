@@ -85,6 +85,32 @@ export function castProps(view: doom.Doom, block: string, raw: unknown) {
   return { props, notes, changed }
 }
 
+const unnamedLook = (value: unknown): value is Look =>
+  isLook(value) && value.name === undefined && Object.keys(value).length > 0
+
+export function unnamedAlike(view: doom.Doom, block: string, id: doom.NodeId | undefined): readonly string[] {
+  const node = id === undefined ? undefined : view.nodes.get(id)
+  const slide = id === undefined ? undefined : doom.slideOf(view, id)
+  if (node === undefined || slide === undefined) return []
+  const fields = castOf(block)
+  const looksOf = (each: doom.Node) => {
+    const props = doom.propOf(each, "origin")?.props as Look | undefined
+    return fields.flatMap(([field, cast]) => (unnamedLook(props?.[field]) ? [{ cast, look: props[field] }] : []))
+  }
+  const others = doom
+    .descendantsOf(view, slide)
+    .filter((each) => each.id !== node.id && doom.propOf(each, "origin")?.block === block)
+    .flatMap(looksOf)
+  const shared = looksOf(node).flatMap(({ cast, look }) => {
+    const face = cast.faceOf(look)
+    return others.some((other) => !sameLook(other.look, look) && other.cast.faceOf(other.look) === face) ? [face] : []
+  })
+  return [...new Set(shared)].map(
+    (face) =>
+      `People on this slide have no cast name and share the ${quote(face)} face. Give each a name and a face once, look: { name: "Mai", face: "soft", ... }, then look: "Mai" in later panels.`,
+  )
+}
+
 export async function followCast(
   at: OperationContext,
   block: string,

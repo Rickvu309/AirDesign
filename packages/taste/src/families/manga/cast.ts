@@ -65,4 +65,6 @@ function castLook(name: string, taken: readonly Fields[] = []): Readonly<Record<
   return faceFree ?? first!
 }
 
-export const characterCast = { look: lookDefault, fresh: castLook, alike: alikeLooks }
+const faceOf = (look: Fields) => String(filled(look).face)
+
+export const characterCast = { look: lookDefault, fresh: castLook, alike: alikeLooks, faceOf }
