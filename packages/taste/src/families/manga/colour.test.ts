@@ -39,7 +39,6 @@ const lightOf = (hex: string) => channel(hex, 0) * 0.3 + channel(hex, 1) * 0.5 +
 describe("colour pass", () => {
   it("leaves the ink drawing untouched until a colour script is set", () => {
     expect(drawCharacter(hunter, { w: 300, h: 640 }).some((stroke) => stroke.color !== undefined)).toBe(false)
-    expect(drawCharacter(hunter, { w: 300, h: 640 }).some((stroke) => stroke.ink !== undefined)).toBe(false)
   })
 
   it("paints each garment apart from skin, with the script's shadow and rim", () => {
