@@ -8,6 +8,7 @@ import {
   type StageBlock,
   type StageInput,
   stageFills,
+  stagePosterFills,
 } from "../../../families/pipelines/index.js"
 import type { ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
@@ -123,12 +124,6 @@ const spec: StageBlock = {
     "To fit it, split the move by workload or migration wave, with source, tool, target and cutover in each",
   cardStyle: (part) => (live(part) ? highlighted : quiet),
   key: [],
-  posterKey: [
-    { part: "swatch", props: { mark: "group" }, words: "Role" },
-    { part: "swatch", props: { mark: "highlighted-node" }, words: "Shaded: live after cutover" },
-    { part: "swatch", props: { mark: "part" }, words: "Part" },
-    { part: "arrow", words: "Move, numbered in Steps" },
-  ],
   minimum: { w: "{sizing.migrationFlow.minimum.w}", h: "{sizing.migrationFlow.minimum.h}" },
   sizes: (kit) => ({
     gutterLimit: kit.number("{sizing.migrationFlow.gutter}"),
@@ -137,12 +132,6 @@ const spec: StageBlock = {
     rowGap: kit.number("{sizing.migrationFlow.rowGap}"),
   }),
   drops: true,
-  plainCards: true,
-  clearOfFrames: true,
-  posterSizes: (kit) => ({
-    inset: kit.number("{sizing.migrationFlow.inset}"),
-    gutter: kit.number("{sizing.migrationFlow.poster.gutter}"),
-  }),
 }
 
 const formOf = stageFormOf(slide)
@@ -157,7 +146,8 @@ export const migrationFlow = defineBlock({
     "Use to show how one workload or dataset moves to the cloud. Name three stages in order through elements.layer: the source, the migration or replication tool, then the cloud target. Name each source and target system with its technology. Set type to Migration tool on each tool and name its transfer mode in its does, such as Full load, then sync. Put the replication path in the first lane and the live destination in a second lane, such as Before cutover and After cutover. Set type to Live on the destination in service after cutover, and link the replicated target straight down to it with the action that makes it live in says, such as Cutover: repoint app. Use two words or more in says, and use over for how it travels. Size auto turns a larger move, up to 18 parts, into a poster on a wide slide. For general data movement use data-pipeline; to compare current and target architectures use migration-current-target. Write the finding the move shows in title. List the parts of the one relationship to light in path, in order, or set path to [] to light none; a path naming no part lights the cutover.",
   layout: "graph",
   leastWhenNarrow: true,
-  fill: (props, kit) => (formOf(props) === "poster" ? [] : stageFills(kit, props.elements, props.links, props)),
+  fill: (props, kit) =>
+    formOf(props) === "poster" ? stagePosterFills(kit) : stageFills(kit, props.elements, props.links, props),
   fitWidth: true,
   formOf,
   minimum: { w: "{sizing.migrationFlow.minimum.w}", h: "{sizing.migrationFlow.minimum.h}" },
@@ -190,10 +180,16 @@ export const migrationFlow = defineBlock({
       return target !== undefined && live(target)
     }
     return buildStageBlock(
-      { ...spec, slide: { ...slide, stages: slide.stages + 1 }, cardStyle, lit: () => cutover },
+      {
+        ...spec,
+        slide: { ...slide, stages: slide.stages + 1 },
+        poster: { ...poster, stages: poster.stages + 1 },
+        cardStyle,
+        lit: () => cutover,
+      },
       {
         ...input,
-        elements: formOf(input) === "poster" ? elements : lanesInOrder(elements, () => "Release"),
+        elements: lanesInOrder(elements, () => "Release"),
       } as StageInput,
       kit,
       width,

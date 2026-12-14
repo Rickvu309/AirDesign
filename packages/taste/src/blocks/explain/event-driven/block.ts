@@ -7,6 +7,7 @@ import {
   type StageBlock,
   type StageInput,
   stageFills,
+  stagePosterFills,
 } from "../../../families/pipelines/index.js"
 import type { ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
@@ -133,7 +134,7 @@ function eventFlow(elements: readonly ZonePart[], flows: readonly ZoneLink[]) {
 }
 
 const slide = counts({ stages: 4, across: 2, elements: 8, links: 12 })
-const poster = counts({ stages: 5, across: 3, elements: 16, links: 24, zones: 5 })
+const poster = counts({ stages: 5, across: 3, elements: 16, links: 24, zones: 7 })
 
 const spec: StageBlock = {
   frame: "Event-driven system",
@@ -158,12 +159,6 @@ const spec: StageBlock = {
     }
   },
   key: [],
-  posterKey: [
-    { part: "swatch", props: { mark: "group" }, words: "Stage" },
-    { part: "swatch", props: { mark: "part" }, words: "Service" },
-    { part: "swatch", props: { mark: "highlighted-node" }, words: "Shaded: fans each event out to every subscription" },
-    { part: "arrow", words: "Event hand-off, numbered as in Steps" },
-  ],
   minimum: { w: "{sizing.eventDriven.minimum.w}", h: "{sizing.eventDriven.minimum.h}" },
   kinds: "{sizing.eventDriven.kinds}",
   sizes: (kit) => ({
@@ -183,10 +178,11 @@ export const eventDriven = defineBlock({
   checkLines: true,
   purpose: "Show event types on broker topics fanning out through named subscriptions.",
   guidance:
-    "Use to show how a broker decouples publishers from independent consumers. Put the stages in hand-off order through elements.layer: publishers, topics, subscriptions, consumers. Set type to Topic for each broker topic and list the event types it carries in its does, apart from the topic name. Set type to Subscription for each subscription and give every independent consumer its own; workers that share one subscription are one consumer. Fan at least one topic out to two consumers. Use two words or more in says to name the events, and use over for how they are delivered. Links join neighbouring stages. Size auto turns a larger system, up to five stages and 16 parts, into a poster on a wide slide that numbers each link and lists its says in Steps. Split a larger one by event family. For one queue with a competing worker pool, use queue-workers; for a generic hub with spokes, use hub-and-spoke. Write the finding the fan-out explains in title. List the parts of the one relationship to light in path, in order, or set path to [] to light none; a path naming no part lights each topic's copies to its subscriptions.",
+    "Use to show how a broker decouples publishers from independent consumers. Put the stages in hand-off order through elements.layer: publishers, topics, subscriptions, consumers. Set type to Topic for each broker topic and list the event types it carries in its does, apart from the topic name. Set type to Subscription for each subscription and give every independent consumer its own; workers that share one subscription are one consumer. Fan at least one topic out to two consumers. Use two words or more in says to name the events, and use over for how they are delivered. Links join neighbouring stages. Size auto turns a larger system, up to five stages and 16 parts, into a poster on a wide slide that draws the same tiles and routes on the whole page. Split a larger one by event family. For one queue with a competing worker pool, use queue-workers; for a generic hub with spokes, use hub-and-spoke. Write the finding the fan-out explains in title. List the parts of the one relationship to light in path, in order, or set path to [] to light none; a path naming no part lights each topic's copies to its subscriptions.",
   layout: "graph",
   leastWhenNarrow: true,
-  fill: (props, kit) => (formOf(props) === "poster" ? [] : stageFills(kit, props.elements, props.links, props)),
+  fill: (props, kit) =>
+    formOf(props) === "poster" ? stagePosterFills(kit) : stageFills(kit, props.elements, props.links, props),
   fitWidth: true,
   formOf,
   minimum: { w: "{sizing.eventDriven.minimum.w}", h: "{sizing.eventDriven.minimum.h}" },

@@ -10,6 +10,7 @@ import { blockVariablesByNeed } from "./variables/testing.js"
 const blockNeeds = new Map<string, string>([
   ["stage-layout.ts", "explain"],
   ["stage-poster.ts", "explain"],
+  ["poster-pairs.ts", "explain"],
   ["stage-wires.ts", "explain"],
   ["stage-card.ts", "explain"],
   ["stage-fill.ts", "explain"],

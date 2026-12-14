@@ -1,11 +1,9 @@
 import { type Child, choice } from "../../tree/index.js"
 import { type LayoutFrame, noPadding } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
-import { place, posterSizes } from "../zones/index.js"
-import type { Rect as Box } from "../zones/index.js"
 import type { StageLayoutInput } from "./stage-layout.js"
 import { stageLayout } from "./stage-room.js"
-import { stagePoster } from "./stage-poster.js"
+import { stagePosterPage } from "./stage-poster.js"
 import type { Refuse, ZonePart } from "../zones/index.js"
 import type { ZoneLink } from "../zones/index.js"
 
@@ -32,22 +30,17 @@ export type StageBlock = {
   readonly splitBy: (stages: readonly string[]) => string
   readonly cardStyle: NonNullable<StageLayoutInput["cardStyle"]>
   readonly key: readonly KeyEntry[]
-  readonly posterKey: readonly KeyEntry[]
   readonly minimum: { readonly w: `{${string}}`; readonly h: `{${string}}` }
   readonly compact?: `{${string}}`
   readonly compactBare?: boolean
   readonly kinds?: `{${string}}`
   readonly drops?: boolean
-  readonly plainCards?: boolean
   readonly laneBands?: boolean
-  readonly clearOfFrames?: boolean
-  readonly routeApart?: boolean
   readonly verbs?: boolean
   readonly lit?: (elements: readonly ZonePart[], links: readonly ZoneLink[]) => (link: ZoneLink) => boolean
   readonly field?: (
     elements: readonly ZonePart[],
   ) => { readonly name: string; readonly stages: readonly string[] } | undefined
-  readonly posterSizes?: (kit: Kit) => { readonly inset: number; readonly gutter: number }
   readonly sizes: (
     kit: Kit,
   ) => Pick<StageLayoutInput, "gutterLimit" | "inset" | "cardFloor" | "rowGap" | "labelLines" | "share">
@@ -74,22 +67,10 @@ function legend(kit: Kit, entries: readonly KeyEntry[], sizing: Parameters<Kit["
   return kit.part("legend", { name: "Key", sampleSize: "diagram", entries }, sizing)
 }
 
-function posterKey(kit: Kit, entries: readonly KeyEntry[], at: Box): LayoutFrame {
-  return {
-    type: "frame",
-    name: "Key row",
-    props: { ...place(at), layout: { mode: "row", gap: 0, padding: noPadding, align: "center-right" } },
-    children: [legend(kit, entries, { sizing: { w: "hug", h: "hug" } })],
-  }
-}
-
-function posterOf(spec: StageBlock, { title, elements, links }: StageInput, kit: Kit) {
+function posterOf(spec: StageBlock, { title, elements, links, path }: StageInput, kit: Kit) {
   const { refuse, poster } = spec
   const stages = [...new Set(elements.map(({ layer }) => layer.trim()))]
   const split = (field: string, note: string): never => refuse(field, `${note}. ${spec.splitBy(stages)}`)
-  const { page, gap } = posterSizes(kit)
-  if (kit.number("{layout.slide.w}") < page.w)
-    refuse("size", "the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it")
   if (!fits({ elements, links }, poster))
     split(
       "size",
@@ -97,53 +78,23 @@ function posterOf(spec: StageBlock, { title, elements, links }: StageInput, kit:
     )
   const zones = stages.length + new Set(elements.flatMap(({ lane }) => (lane?.trim() ? [lane.trim()] : []))).size
   if (zones > poster.zones) split("elements", `the poster fits up to ${String(poster.zones)} stages and lanes together`)
-  const aligned = {
-    box: { x: 0, y: 0, w: page.w, h: 0, rotation: 0, flipH: false, flipV: false },
-    sizing: { w: "fixed", h: "hug" },
-  } satisfies Parameters<Kit["part"]>[2]
-  const heading = kit.part("label", { name: "Finding", text: title, size: "heading", align: "center" }, aligned)
-  const titleHeight = Math.ceil(kit.labelSize(title, "heading", page.w).h)
-  const room = { x: 0, y: 0, w: page.w, h: page.h - titleHeight - gap }
-  const { system, steps } = stagePoster(
+  return stagePosterPage(
     {
+      name: spec.frame,
+      title,
       parts: elements,
       links,
-      room,
       limits: { most: poster.stages, across: poster.across },
       cardStyle: spec.cardStyle,
       drops: spec.drops === true,
-      clearOfFrames: spec.clearOfFrames === true,
-      routeApart: spec.routeApart === true,
-      ...spec.posterSizes?.(kit),
-      ...(spec.plainCards === true ? { look: { outline: false } as const } : {}),
+      verbs: spec.verbs === true,
+      ...(spec.field?.(elements) === undefined ? {} : { field: spec.field(elements)! }),
+      lights: pathLights(path, elements, spec.lit?.(elements, links) ?? (() => false)),
       refuse,
       split,
-      ...(spec.posterKey.length === 0 ? {} : { key: (at: Box) => posterKey(kit, spec.posterKey, at) }),
     },
     kit,
   )
-  return {
-    type: "frame",
-    name: spec.frame,
-    props: {
-      box: { x: 0, y: 0, w: page.w, h: page.h, rotation: 0, flipH: false, flipV: false },
-      sizing: { w: "fixed", h: "fixed", minW: page.w, minH: page.h },
-      layout: { mode: "column", gap, padding: noPadding, align: "top-center" },
-    },
-    children: [
-      heading,
-      {
-        type: "frame",
-        name: "Poster",
-        props: {
-          box: { x: 0, y: 0, w: page.w, h: room.h, rotation: 0, flipH: false, flipV: false },
-          sizing: { w: "fixed", h: "fixed" },
-          layout: { mode: "none" },
-        },
-        children: [system, steps],
-      },
-    ],
-  } as const
 }
 
 export function lanesInOrder(elements: readonly ZonePart[], into: (lane: string) => string): readonly ZonePart[] {

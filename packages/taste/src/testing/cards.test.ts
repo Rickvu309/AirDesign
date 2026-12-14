@@ -219,13 +219,12 @@ describe("a block's checklist", () => {
     expect(() => checklistOf("scorecard", all)).toThrow(CardError)
   })
 
-  it("accepts an instead that names a part rule only the block's poster draws with, and drops it from both sheets", () => {
+  it("refuses an instead that names a part rule neither the slide nor the poster draws with", () => {
     const all = cards()
-    expect(all.get("rag-pipeline")?.instead).toEqual(["legend-only-if-needed"])
-    expect(checklistOf("rag-pipeline", all).map(({ id }) => id)).not.toContain("legend-only-if-needed")
-    const poster = checklistOf("rag-pipeline", all, "poster").map(({ id }) => id)
-    expect(poster).not.toContain("legend-only-if-needed")
-    expect(poster).toContain("legend-unboxed")
+    const rag = all.get("rag-pipeline")!
+    expect(rag.instead).toBeUndefined()
+    const asked = new Map(all).set("rag-pipeline", { ...rag, instead: ["legend-only-if-needed"] })
+    expect(() => checklistOf("rag-pipeline", asked)).toThrow(/legend-only-if-needed is no rule on a part card/)
   })
 
   it("refuses a block with no card", () => {

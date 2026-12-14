@@ -151,17 +151,6 @@
       "max": 333,
       "unit": "px",
       "basis": "Observed min–max of the pixel-rounded samples in 5 published figures. These bounds describe reference artwork at the fitted size. Our boxes use 128 px gutters (112 px on the poster), 56 px lane and row gaps, all inside the range. The upper bound comes from the target design, the product mockup of the event-driven slide (House, 1920 by 1080), which carries an action line and a protocol line in every gutter: the publisher column's footprint ends at x 309 and the topic's starts at x 642, the topic's ends at x 782 and the subscriptions' starts at x 1112, and the subscriptions' ends at x 1304 and the consumers' starts at x 1608, gaps of 333, 330 and 304 px. A wider gap is a fault to fix in the drawing."
-    },
-    {
-      "id": "rag-pipeline-zone-padding",
-      "what": "Inset from a sampled zone boundary to a child",
-      "how": "At the fitted size, measure perpendicularly from the sampled zone edge to its named child’s facing outline or footprint. Unframed figures contribute no sample.",
-      "min": 20,
-      "max": 82,
-      "unit": "px",
-      "basis": "Observed min–max of the pixel-rounded samples in 4 published figures. These bounds describe reference artwork at the fitted size. Our lanes use 24 px insets, inside the range; Doom's default 16 px zone inset is not. Retired for the slide form: the slide draws its stages under headings with no framed zone, so it contributes no padding sample, as the how says. The poster keeps its framed stages and is measured.",
-      "applicability": ["poster"]
     }
-  ],
-  "instead": ["legend-only-if-needed"]
+  ]
 }

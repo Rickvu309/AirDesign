@@ -7,19 +7,20 @@ import { layersOf } from "./layers.js"
 import { measures } from "./measures/index.js"
 import { itemsOf, spanOf } from "./measures/marks.js"
 import { partMeasures } from "./measures/parts.js"
+import { sampleOf } from "./samples.js"
 
 const partSamples = {
   axis: "line",
   cell: "table",
   header: "list",
   label: "bar",
-  legend: ["event-driven", "poster"],
+  legend: ["architecture", undefined, { notation: "classic" }],
   "list-item": "list",
   node: "flowchart",
   "source-line": "bar",
   tag: "kanban",
   "value-label": "column",
-} satisfies Record<keyof typeof partMeasures, string | readonly [string, string]>
+} satisfies Record<keyof typeof partMeasures, string | readonly [string, string | undefined, object?]>
 
 describe("quality card measurements", () => {
   it("has an evaluator for every card measure, including parts", () => {
@@ -40,8 +41,9 @@ describe("quality card measurements", () => {
 
   it.each(Object.entries(partSamples))("reads the %s measurements from the %s drawing", (part, sample) => {
     const format = formats[0]!
-    const [block, variant] = typeof sample === "string" ? [sample] : sample
-    const layers = layersOf(block, style("clinical")!.theme, format, variant)
+    const [block, variant, props] = typeof sample === "string" ? [sample] : sample
+    const given = props === undefined ? undefined : { ...sampleOf(block, variant), ...props }
+    const layers = layersOf(block, style("clinical")!.theme, format, variant, given)
     const card = cards().get(part)!
     for (const { id } of card.measures) {
       const values = measures[part]![id]!(layers, format.size)

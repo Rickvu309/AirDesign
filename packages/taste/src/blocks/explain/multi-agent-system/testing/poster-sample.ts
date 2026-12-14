@@ -10,20 +10,22 @@ const agent = (name: string, layer: string, does: string) => ({
 })
 const handoffs = (name: string, ask: string, result: string, write: string) => [
   { from: "Planning lead", to: name, says: ask, over: "task" },
-  { from: name, to: "Task ledger", says: write, over: "write" },
+  { from: name, to: "Task ledger", says: write, over: "" },
   { from: name, to: "Planning lead", says: result, over: "result" },
 ]
 
 export const multiAgentSystemPoster: Sample = {
   size: "poster",
-  title: "Planning lead splits restocking across four agents that share one task ledger",
+  title: "Four agents write their results to one task ledger",
+  runtime: "Every agent runs on Vertex AI",
+  path: ["Demand analyst", "Stock planner", "Supplier scout", "Price checker", "Task ledger"],
   elements: [
     {
       name: "Planning lead",
       layer: "Orchestration",
       type: "Orchestrator",
       technology: "",
-      does: "",
+      does: "Splits restocking work",
       icon: "gcp/vertex-ai",
     },
     agent("Demand analyst", "Demand", "Builds the sales forecast"),
@@ -34,8 +36,8 @@ export const multiAgentSystemPoster: Sample = {
       name: "Task ledger",
       layer: "Shared state",
       type: "Shared memory",
-      technology: "",
-      does: "",
+      technology: "Firestore",
+      does: "Holds every result",
       icon: "gcp/firestore",
     },
   ],

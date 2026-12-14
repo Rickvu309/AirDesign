@@ -1,14 +1,10 @@
 import { BlockPropertyError, choice, counts, filled, items, quote, names } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { posterSizes } from "../../../families/zones/index.js"
-import { stageLayout, stageSlide, pathLights, stageFills } from "../../../families/pipelines/index.js"
-import { stagePoster } from "../../../families/pipelines/index.js"
+import { stageLayout, stageSlide, pathLights, stageFills, stagePosterFills } from "../../../families/pipelines/index.js"
+import { stagePosterPage } from "../../../families/pipelines/index.js"
 import type { ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
-import { type LayoutFrame, noPadding } from "../../../tree/index.js"
-import { place } from "../../../families/zones/index.js"
-import type { Rect as Box } from "../../../families/zones/index.js"
 
 const parts = [
   {
@@ -74,7 +70,7 @@ const refuse = (field: string, note: string): never => {
 }
 
 const slide = counts({ stages: 4, across: 3, elements: 12, links: 16 })
-const poster = counts({ stages: 5, across: 4, elements: 20, links: 24, zones: 7 })
+const poster = counts({ stages: 5, across: 4, elements: 20, links: 24, zones: 8 })
 const sizes = ["auto", "slide", "poster"] as const
 type Counts = {
   readonly size: (typeof sizes)[number]
@@ -172,16 +168,16 @@ function posterOf(
     title,
     elements,
     links,
-  }: { readonly title: string; readonly elements: readonly ZonePart[]; readonly links: readonly ZoneLink[] },
+    path,
+  }: {
+    readonly title: string
+    readonly elements: readonly ZonePart[]
+    readonly links: readonly ZoneLink[]
+    readonly path?: readonly string[] | undefined
+  },
   kit: Kit,
 ) {
   const cut = split(elements)
-  const { page, gap } = posterSizes(kit)
-  if (kit.number("{layout.slide.w}") < page.w)
-    refuse(
-      "size",
-      "the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split the flow",
-    )
   if (!fits({ size: "poster", elements, links }, poster))
     cut(
       "size",
@@ -191,70 +187,22 @@ function posterOf(
     new Set(elements.map(({ layer }) => layer.trim())).size +
     new Set(elements.flatMap(({ lane }) => (lane?.trim() ? [lane.trim()] : []))).size
   if (zones > poster.zones) cut("elements", `the poster fits up to ${String(poster.zones)} stages and lanes together`)
-  const aligned = {
-    box: { x: 0, y: 0, w: page.w, h: 0, rotation: 0, flipH: false, flipV: false },
-    sizing: { w: "fixed", h: "hug" },
-  } satisfies Parameters<Kit["part"]>[2]
-  const heading = kit.part("label", { name: "Finding", text: title, size: "heading", align: "center" }, aligned)
-  const titleHeight = Math.ceil(kit.labelSize(title, "heading", page.w).h)
-  const room = { x: 0, y: 0, w: page.w, h: page.h - titleHeight - gap }
-  const { system, steps } = stagePoster(
+  return stagePosterPage(
     {
+      name: "Data pipeline",
+      title,
       parts: elements,
       links,
-      room,
       limits: { most: poster.stages, across: poster.across },
-      cardStyle: () => ({ tone: "quiet" }),
+      cardStyle: (part) => (dataset(part) ? { tone: "light", emphasis: "emphasised" } : { tone: "quiet" }),
+      lights: pathLights(path, elements, joins(elements, links)),
+      verbs: true,
+      terse: true,
       refuse,
       split: cut,
-      key: (at) => posterKey(kit, at),
     },
     kit,
   )
-  return {
-    type: "frame",
-    name: "Data pipeline",
-    props: {
-      box: { x: 0, y: 0, w: page.w, h: page.h, rotation: 0, flipH: false, flipV: false },
-      sizing: { w: "fixed", h: "fixed", minW: page.w, minH: page.h },
-      layout: { mode: "column", gap, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-center" },
-    },
-    children: [
-      heading,
-      {
-        type: "frame",
-        name: "Poster",
-        props: {
-          box: { x: 0, y: 0, w: page.w, h: room.h, rotation: 0, flipH: false, flipV: false },
-          sizing: { w: "fixed", h: "fixed" },
-          layout: { mode: "none" },
-        },
-        children: [system, steps],
-      },
-    ],
-  } as const
-}
-
-function posterKey(kit: Kit, at: Box): LayoutFrame {
-  return {
-    type: "frame",
-    name: "Key row",
-    props: { ...place(at), layout: { mode: "row", gap: 0, padding: noPadding, align: "center-right" } },
-    children: [
-      kit.part(
-        "legend",
-        {
-          name: "Key",
-          sampleSize: "diagram",
-          entries: [
-            { part: "swatch", props: { mark: "group" }, words: "Stage" },
-            { part: "arrow", words: "Lineage step, numbered as in Steps" },
-          ],
-        },
-        { sizing: { w: "hug", h: "hug" } },
-      ),
-    ],
-  }
 }
 
 export const dataPipeline = defineBlock({
@@ -264,10 +212,11 @@ export const dataPipeline = defineBlock({
   checkLines: true,
   purpose: "Trace named datasets and transform jobs across pipeline stages.",
   guidance:
-    "Use for dataset lineage through several named parts per stage. List stages in left-to-right order through elements.layer. Set type to Dataset for a named store and Job for a named transform. Give every job a schema or quality operation in does and connect it to an input and an output dataset. Use two words or more in says to name what moves or changes, and use over for how it travels. Use up to three stages on a 4:3 slide and four on a wide slide. Size auto turns a larger flow, up to five stages and 20 parts, into a poster on a wide slide that numbers each link and lists its says in Steps; keep names and jobs short there. Split a larger flow by stage or dataset family. Forward links join neighbouring stages. Place return links on bottom cards. For a single named source-to-destination route or no named datasets, use pipeline. Write the finding the lineage explains in title. List the parts of the one relationship to light in path, in order, or set path to [] to light none; a path naming no part lights the inputs of a job that joins two datasets.",
+    "Use for dataset lineage through several named parts per stage. List stages in left-to-right order through elements.layer. Set type to Dataset for a named store and Job for a named transform. Give every job a schema or quality operation in does and connect it to an input and an output dataset. Use two words or more in says to name what moves or changes, and use over for how it travels. Use up to three stages on a 4:3 slide and four on a wide slide. Size auto turns a larger flow, up to five stages and 20 parts, into a poster on a wide slide that draws the same tiles and routes on the whole page; keep names and jobs short there. Split a larger flow by stage or dataset family. Forward links join neighbouring stages. Place return links on bottom cards. For a single named source-to-destination route or no named datasets, use pipeline. Write the finding the lineage explains in title. List the parts of the one relationship to light in path, in order, or set path to [] to light none; a path naming no part lights the inputs of a job that joins two datasets.",
   layout: "graph",
   leastWhenNarrow: true,
-  fill: (props, kit) => (formOf(props) === "poster" ? [] : stageFills(kit, props.elements, props.links, props)),
+  fill: (props, kit) =>
+    formOf(props) === "poster" ? stagePosterFills(kit) : stageFills(kit, props.elements, props.links, props),
   fitWidth: true,
   formOf,
   minimum: { w: "{sizing.dataPipeline.minimum.w}", h: "{sizing.dataPipeline.minimum.h}" },
@@ -289,7 +238,7 @@ export const dataPipeline = defineBlock({
     const { title, elements, links } = input
     if (formOf(input) === "poster") {
       lineage(elements, links)
-      return posterOf({ title, elements, links }, kit)
+      return posterOf({ title, elements, links, path: input.path }, kit)
     }
     if (!fits(input, slide)) refuse("size", "use auto or poster for a larger flow")
     const body = kit.number("{layout.region.body.w}")
