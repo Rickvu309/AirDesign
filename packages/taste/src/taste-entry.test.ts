@@ -41,6 +41,7 @@ describe("the taste entry", () => {
       "markProblems",
       "modelFormats",
       "modelOf",
+      "nearestOf",
       "needs",
       "newDeckTheme",
       "numbersApart",

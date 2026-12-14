@@ -11,12 +11,13 @@ export {
   drawCharacter,
   shots,
 } from "./character.js"
-export { hairInks, hairStyles } from "./hair.js"
+export { hairInks, hairStyles, headwearNames } from "./hair.js"
 export { handShapes } from "./hands.js"
 export { expressionNames, eyeStyles, faceArt, markNames } from "./head.js"
 export { heldNames } from "./held.js"
 export { type Stroke } from "./ink.js"
 export { characterLayers } from "./layers.js"
+export { characterNear } from "./near.js"
 export { outfitNames } from "./outfits.js"
 export { poseNames, poseRefusal } from "./poses.js"
 export { poseJoints } from "./skeleton.js"

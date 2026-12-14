@@ -4,7 +4,7 @@ import { fixedFacts } from "./fixed-facts.js"
 import { longBlank } from "./sent-paths.js"
 import { BlockPropertyError } from "./property-error.js"
 import { refusedValue } from "./refused-value.js"
-import { type Aliases, aliased } from "./keyed.js"
+import { choice } from "./choice-property.js"
 
 type Value = Props["origin"]["props"][string]
 
@@ -18,7 +18,10 @@ export type Property<T extends Value> = {
   readonly pictures?: (value: unknown, field: string, swap: Swap) => unknown
   readonly read?: (value: unknown) => unknown
   readonly fault?: (value: unknown) => { readonly path: string; readonly words: string } | undefined
+  readonly near?: (value: unknown, field: string) => Near | undefined
 }
+
+export type Near = { readonly value: unknown; readonly notes: readonly string[] }
 
 export type Schema = Readonly<Record<string, Property<Value>>>
 export type Values<S extends Schema> = { readonly [K in keyof S]: S[K]["default"] }
@@ -131,27 +134,6 @@ export function list<const T extends Value>(
       value.length <= most &&
       value.every((each) => item.accepts(each)) &&
       bytesOf(JSON.stringify(value)) <= limits.valueBytes,
-  }
-}
-
-export function choice<const T extends string>(options: readonly T[], fallback: T, aliases: Aliases = {}): Property<T> {
-  const names: ReadonlySet<string> = new Set(options)
-  return {
-    type: options.join(", "),
-    default: fallback,
-    accepts: (value): value is T => typeof value === "string" && names.has(value),
-    options,
-    ...(Object.keys(aliases).length === 0 ? {} : { read: (value: unknown) => aliased(value, aliases) }),
-  }
-}
-
-const listMarkers = ["bullet", "number"] as const
-export type ListMarker = (typeof listMarkers)[number]
-
-export function itemOrder(fallback: ListMarker = "bullet"): Property<ListMarker> {
-  return {
-    ...choice(listMarkers, fallback),
-    type: '"bullet" for independent items or "number" for ordered items such as sequences, ranks and steps',
   }
 }
 

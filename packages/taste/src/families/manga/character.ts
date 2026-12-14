@@ -2,7 +2,7 @@ import art from "./art.json" with { type: "json" }
 import { type Loft, bodyLofts, embody, shapedLoft, trimOf } from "./body.js"
 import type { Clothes } from "./garments.js"
 import { mangaFacts as f } from "./facts.js"
-import { type HairInk, type HairStyle, drawHair } from "./hair.js"
+import { type HairInk, type HairStyle, type Headwear, drawHair } from "./hair.js"
 import { type HandShape, drawHand } from "./hands.js"
 import { type HeldName, bladeOf, gripAt, gripOf, heldStrokes, raiseOf } from "./held.js"
 import { type EyeStyle, type Expression, type Mark, drawHead } from "./head.js"
@@ -34,6 +34,7 @@ export type Look = {
   readonly eyes: EyeStyle
   readonly outfit: OutfitName
   readonly hairInk: HairInk
+  readonly headwear?: Headwear
 }
 type PoseSpec = {
   readonly name: PoseName
@@ -287,7 +288,10 @@ export function figureOf(spec: CharacterSpec): Figure {
     { eyes: look.eyes, expression: spec.expression, gaze: spec.gaze, marks: marked, aged: build.aged },
     headView,
   )
-  const hair = drawHair(look.hair, look.hairInk, headView, spec.flow)
+  const hair =
+    look.headwear === "helmet"
+      ? drawHair("helmet", "white", headView, spec.flow)
+      : drawHair(look.hair, look.hairInk, headView, spec.flow)
   pieces.push(
     { depth: cz + (backZ - cz) * f.backPart, strokes: local(hair.behind) },
     { depth: cz + f.headLead, strokes: local([...face.behind, ...face.face, ...hair.front, ...face.front]) },

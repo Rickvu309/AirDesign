@@ -16,7 +16,7 @@ door:
         Finding,
         Goal,
         Item,
-        ListMarker,
+        Near,
         Point,
         Property,
         Row,
@@ -28,7 +28,6 @@ door:
         address,
         areaPoints,
         aspect,
-        choice,
         counts,
         emphases,
         emphasis,
@@ -39,7 +38,6 @@ door:
         goals,
         gridMost,
         icon,
-        itemOrder,
         items,
         keysOf,
         level,
@@ -104,13 +102,14 @@ door:
         wholeDrawing,
         withinBudget,
       ]
+    choice-property.ts: [choice, itemOrder, ListMarker]
     code-property.ts: [codeExcerpt, codeLineLimit, codeLines]
     deck-words.ts: [bare, figureWords, joined, quote, quotedChars, say, Said, verbatim]
     decimal-places.ts: [decimalPlaces]
     fixed-facts.ts: [fixedFacts]
     last-words.ts: [joinLastWords]
     spelling.ts: [spellingDistance]
-    keyed.ts: [keyed]
+    keyed.ts: [aliased, Aliases, keyed]
     map-geography.ts:
       [MapBounds, MapRegion, radiansOfDegrees, ukMapAttribution, ukMapLicence, ukRegions, worldCountries]
     measure-property.ts: [Measure, measures]

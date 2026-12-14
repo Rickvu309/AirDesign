@@ -302,6 +302,40 @@ describe("a character an agent names in its own words", () => {
       expect(refusal({ look }), JSON.stringify(look)).toBe("accepted")
   })
 
+  it("draws a dress, a flight suit, a kimono, an ao dai and a worn helmet", () => {
+    for (const look of [
+      { outfit: "dress" },
+      { outfit: "flightSuit", headwear: "helmet" },
+      { outfit: "kimono", hair: "bun" },
+      { outfit: "aoDai", hair: "long" },
+      { build: "adult", headwear: "helmet" },
+    ])
+      expect(refusal({ look, view: { turn: 35 } }), JSON.stringify(look)).toBe("accepted")
+    const names = JSON.stringify(tree({ look: { headwear: "helmet" } }))
+    expect(names).toContain('"name":"Helmet"')
+    expect(JSON.stringify(tree({ look: { outfit: "yukata" } }))).toBe(
+      JSON.stringify(tree({ look: { outfit: "kimono" } })),
+    )
+  })
+
+  it("tells the nearest look for a value it lacks instead of refusing in place", () => {
+    const near = character.props.look.near!
+    expect(near({ outfit: "Flight Suit", hair: "bob" }, "look")).toEqual({
+      value: { outfit: "flightSuit", hair: "bob" },
+      notes: [
+        expect.stringMatching(/^look\.outfit "Flight Suit" is drawn as "flightSuit"\. look\.outfit takes school, /u),
+      ],
+    })
+    expect(near({ outfit: "red sundress" }, "look")?.value).toEqual({ outfit: "dress" })
+    expect(near({ outfit: "pilot suit" }, "look")?.value).toEqual({ outfit: "flightSuit" })
+    expect(near({ hair: "zigzag" }, "look")).toEqual({
+      value: {},
+      notes: [expect.stringMatching(/^look\.hair "zigzag" is left out, so the default draws\./u)],
+    })
+    expect(near({ outfit: "business", hair: "bun" }, "look")).toBeUndefined()
+    expect(character.props.holding.near!({ left: "helmet" }, "holding")?.notes[0]).toMatch(/headwear: "helmet"/u)
+  })
+
   it("reads a plain word for an outfit or a hair style as the one it stands for", () => {
     for (const [key, said, meant] of [
       ["outfit", "business", "suit"],

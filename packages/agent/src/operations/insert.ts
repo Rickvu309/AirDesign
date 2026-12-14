@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { block, BlockPropertyError, spareHeld, variablesOf } from "@airdesign/taste"
+import { block, BlockPropertyError, nearestOf, spareHeld, variablesOf } from "@airdesign/taste"
 
 import { refused } from "../answer.js"
 import { handBackIfDrawn } from "../call-budget.js"
@@ -35,7 +35,8 @@ function spotOf(box: Partial<doom.Props["box"]>, natural: () => doom.TreeNode | 
 async function insertBlock(at: OperationContext, fields: Readonly<Record<string, unknown>>) {
   const { kind: _kind, block: name, parent, box: rawBox, ...asked } = fields
   if (typeof name === "string" && drawnFromDeck({ block: name, props: {} })) return insertDeckBlock(at, fields)
-  const props = await blockPictures(at, name, asked)
+  const near = nearestOf(name, asked)
+  const props = await blockPictures(at, name, near.props)
   const given = pasteBox(rawBox)
   if ("fields" in given) at.refuse(given)
   const drawn = (room?: Partial<doom.Props["box"]>, free?: number, top = false) =>
@@ -99,7 +100,9 @@ async function insertBlock(at: OperationContext, fields: Readonly<Record<string,
   const layout = { block: String(name), variables: variablesOf(theme, size, values) }
   const short = belowMinimum(String(name), (piece.props as Partial<doom.Props>).sizing, box, layout)
   if (short !== undefined) at.refuse(short)
-  return roots(at, await at.step({ op: "paste", parent: into.id, piece, box }))
+  const added = roots(at, await at.step({ op: "paste", parent: into.id, piece, box }))
+  at.swapped(near.notes)
+  return added
 }
 
 async function givenBack(at: OperationContext, fields: Readonly<Record<string, unknown>>) {
