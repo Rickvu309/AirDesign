@@ -3,11 +3,25 @@ import { block, formats, styles } from "../../../index.js"
 
 const context = { theme: styles[0]!.theme, size: formats[0]!.size }
 
-it("keeps a gap in the feeling line and names the low point", () => {
+it("draws one unbroken feeling line and tags only the low point", () => {
   const result = JSON.stringify(block("journey-map", {}, context))
   expect(result).toContain("Small-business owner applying for a grant")
+  expect(result.match(/"chars":"Low point"/g)).toHaveLength(1)
+  expect(result).toContain('"chars":"File list is unclear"')
+  expect(result.match(/"d":"M[^"]+"/g)?.find((path) => /M.*M/.test(path))).toBeUndefined()
+})
+
+it("breaks the feeling line at a phase with no researched feeling", () => {
+  const phases = [
+    { phase: "Find grants", feeling: "high", reason: "Deadline is clear" },
+    { phase: "Qualify", feeling: "neutral", reason: "Threshold is unclear" },
+    { phase: "Get files", feeling: "low", reason: "File list is unclear" },
+    { phase: "Apply online", thought: "Did they get my form?" },
+    { phase: "See award", feeling: "high", reason: "Grant awarded" },
+  ]
+  const result = JSON.stringify(block("journey-map", { phases }, context))
   expect(result).not.toContain("Not yet researched")
-  expect(result).toContain("Low point")
+  expect(result).not.toContain("Point: Apply online")
   expect(result.match(/"d":"M[^"]+"/g)?.find((path) => /M.*M/.test(path))).toBeDefined()
 })
 
@@ -53,8 +67,10 @@ it("fits five phases with three actions each and a two-line phase heading", () =
       opportunity: "Show the next step",
     }),
   )
-  const tree = block("journey-map", { phases }, { ...context, room: { w: 1104, h: 668 } })
-  expect(JSON.stringify(tree).match(/"name":"Action: /g)).toHaveLength(15)
+  for (const w of [1104, 1680]) {
+    const tree = block("journey-map", { phases }, { ...context, room: { w, h: 668 } })
+    expect(JSON.stringify(tree).match(/"name":"Action: /g)).toHaveLength(15)
+  }
 })
 
 it("labels the direction of the feeling scale and names the reasons row", () => {

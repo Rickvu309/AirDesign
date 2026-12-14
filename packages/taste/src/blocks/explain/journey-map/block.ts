@@ -71,7 +71,13 @@ export const journeyMap = defineBlock({
           reason: "File list is unclear",
           opportunity: "Name the files",
         },
-        { phase: "Apply online", actions: "Uploads the files\nSends the form", thought: "Did they get my form?" },
+        {
+          phase: "Apply online",
+          actions: "Uploads the files\nSends the form",
+          thought: "Did they get my form?",
+          feeling: "neutral",
+          reason: "No receipt arrives",
+        },
         {
           phase: "See award",
           actions: "Opens the email\nReads award",
@@ -118,8 +124,10 @@ export const journeyMap = defineBlock({
     })
     const low = Math.min(...given.flatMap(({ level }) => (level === null ? [] : [level])))
     const high = Math.max(...given.flatMap(({ level }) => (level === null ? [] : [level])))
+    const lowest = (level: number) => level === low && (low < high || level === kit.number(feelingLevels.low))
     const compact =
       (width ?? kit.number("{layout.region.body.w}")) < kit.number("{layout.region.journeyMap.compactBelow}")
+    const feelingHeight = compact ? "{sizing.journeyMap.compact.feeling}" : "{sizing.journeyMap.feeling}"
     const columns = [
       { fr: compact ? "{layout.region.journeyMap.laneShare}" : "{layout.region.journeyMap.wideLaneShare}" },
       ...given.map(() => ({ fr: "{layout.region.journeyMap.phaseShare}" }) as const),
@@ -156,7 +164,7 @@ export const journeyMap = defineBlock({
       "Feeling plot",
       {
         cell: { row: 0, col: 1, colSpan: given.length },
-        box: originBox(0, "{sizing.journeyMap.feeling}"),
+        box: originBox(0, feelingHeight),
         sizing: { w: "fill", h: "fixed" },
         padding: none,
         x: { kind: "linear", min: 0, max: given.length },
@@ -164,10 +172,29 @@ export const journeyMap = defineBlock({
       },
       [
         ...(hasLine
-          ? [kit.part("line", { name: "Feeling line", points: track }, { plot: { x: [0, given.length], y: [0, 1] } })]
+          ? [
+              kit.part(
+                "line",
+                { name: "Feeling line", points: track, emphasis: "muted" },
+                { plot: { x: [0, given.length], y: [0, 1] } },
+              ),
+            ]
           : []),
         ...given.flatMap(({ level, key }, col) =>
-          level === null ? [] : [kit.part("point", { name: `Point: ${key}` }, { plot: { x: middle(col), y: level } })],
+          level === null
+            ? []
+            : [
+                kit.part(
+                  "point",
+                  {
+                    name: `Point: ${key}`,
+                    ...(lowest(level)
+                      ? { emphasis: "emphasised", treatment: "label", text: "Low point" }
+                      : { tone: "ink" }),
+                  },
+                  { plot: { x: middle(col), y: level } },
+                ),
+              ],
         ),
       ],
     )
@@ -175,7 +202,7 @@ export const journeyMap = defineBlock({
       "Feeling scale",
       {
         cell: { row: 0, col: 0 },
-        box: originBox(0, "{sizing.journeyMap.feeling}"),
+        box: originBox(0, feelingHeight),
         sizing: { w: "fill", h: "fixed" },
         columns: [{ fr: 1 }],
         rows: ["hug", { fr: 1 }, "hug", { fr: 1 }, "hug"],
@@ -199,19 +226,11 @@ export const journeyMap = defineBlock({
       entries.length === 0 ? [] : entries.map((words, at) => label(`Action: ${key} ${String(at + 1)}`, words)),
     )
     const thoughts = band("Thoughts", ({ key, thought }) => (thought === "" ? [] : [label(`Thought: ${key}`, thought)]))
-    const lowFeeling = kit.number(feelingLevels.low)
     const evidence = given.map(({ key, level, reason }, col) =>
       cell(
         `Feeling note: ${key}`,
         col + 1,
-        level === null
-          ? []
-          : [
-              label(
-                `Evidence: ${key}`,
-                level === low && (low < high || level === lowFeeling) ? `**Low point:** ${reason}` : reason,
-              ),
-            ],
+        level === null ? [] : [label(`Evidence: ${key}`, lowest(level) ? `**${reason}**` : reason)],
       ),
     )
     const opportunities = band("Improve", ({ key, opportunity }) =>

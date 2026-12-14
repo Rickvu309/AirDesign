@@ -32,6 +32,21 @@ it.each([
   expect(olderDrawing(saved, drawn, layer)).toBe(true)
 })
 
+it.each([`Low point ${dot} File list is unclear`, "Low point: File list is unclear"])(
+  "takes the journey map's %j for a low-point reason drawn before the tag moved onto the curve",
+  (saved) => {
+    expect(olderDrawing(saved, "File list is unclear", "Evidence: Get files")).toBe(true)
+  },
+)
+
+it.each([
+  ["Low point: File list is unclear", "File list is unclear", "Theme: Get files"],
+  ["Low point: File list is long", "File list is unclear", "Evidence: Get files"],
+  ["Our low point: File list is unclear", "File list is unclear", "Evidence: Get files"],
+])("keeps %j as a person's edit of %j in %j", (saved, drawn, layer) => {
+  expect(olderDrawing(saved, drawn, layer)).toBe(false)
+})
+
 it.each([
   ["38\u00a0min", "Current 39\u00a0min", "Current value: Harbor"],
   ["39\u00a0min", "Current Harbor 39\u00a0min", "Current value: Harbor"],
