@@ -8,12 +8,14 @@ import { worded } from "./problem-words.js"
 
 const shownOpen = 2
 
-function openFigures(fold: doom.Doom) {
+function openFigures(fold: doom.Doom, run: doom.Run) {
+  const slides = doom.slidesOf(fold).map(({ id }) => id)
+  const changed = run.changedSlides ?? (run.slide === undefined ? slides : [run.slide])
   const found = worded(
     fold,
     figureProblems(
       fold,
-      doom.slidesOf(fold).map(({ id }) => id),
+      slides.filter((slide) => changed.includes(slide)),
     ),
   )
   if (found.length === 0) return { note: "", fields: {} }
@@ -47,7 +49,7 @@ export async function stopRunTool(raw: unknown, agent: string, once: string, hos
     phase: "stop",
   })
   if (!landed.ok) return hostRefused(landed)
-  const open = openFigures(opened.fold)
+  const open = openFigures(opened.fold, run)
   return answered(`The run has stopped.${open.note}`, {
     ok: true,
     deck: landed.deck,
