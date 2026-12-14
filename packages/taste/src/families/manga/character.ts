@@ -1,19 +1,16 @@
 import art from "./art.json" with { type: "json" }
 import { type Loft, bodyLofts, embody, shapedLoft, trimOf } from "./body.js"
 import type { Clothes } from "./garments.js"
-import { counts } from "../../tree/index.js"
 import { mangaFacts as f } from "./facts.js"
 import { frameOf } from "./frame.js"
 import { type HairInk, type HairStyle, type Headwear, drawHair } from "./hair.js"
 import { type FaceName } from "./face.js"
 import { type HandShape, drawHand, handGrip } from "./hands.js"
-import { colourFx, ordered } from "../fx/index.js"
 import { type HeldName, bladeOf, gripAt, gripOf, handFor, heldStrokes, bothHands, onHilt, raised } from "./held.js"
-import { type FxName, type ScriptName, scripts } from "./scripts.js"
+import { type FxName, type ScriptName } from "./scripts.js"
 import { type EyeStyle, type Expression, type Mark, drawHead } from "./head.js"
-import { coloured } from "./colour.js"
-import { type Piece, type Stroke, inked, mapped, moved } from "./ink.js"
-import { wash } from "./wash.js"
+import { painted } from "./painted.js"
+import { type Piece, type Stroke, inked, moved } from "./ink.js"
 import { type OutfitName, dress, outfitOf } from "./outfits.js"
 import { type Owned, outlined } from "./overlap.js"
 import { type Partner, type PoseName, bladeFor, poses, thingOf } from "./poses.js"
@@ -451,14 +448,5 @@ export function drawCharacter(spec: CharacterSpec, box: Box): readonly Stroke[] 
   const line = Math.min(place.scale, frameOf(figure, "bust", box, held).scale)
   const strokes = inked(figure.pieces, { contour: f.contour, interior: f.interior })
   if (spec.script === undefined) return strokes.map((stroke) => moved(stroke, { ...place, line }))
-  const zoom = Math.max(1, place.scale / line)
-  const drawn = strokes.map((stroke) => moved(stroke, { scale: place.scale / zoom, at: [0, 0], line }))
-  const painted = coloured(drawn, spec)
-  const light = spec.light ?? counts({ rest: 45 }).rest
-  const ground = wash(drawn, spec.script, light).find((stroke) => stroke.name === "Ground shadow")
-  const body = (ground === undefined ? painted : [ground, ...painted]).map((stroke) => ({
-    ...stroke,
-    d: mapped(stroke.d, (x, y) => [place.at[0] + x * zoom, place.at[1] + y * zoom]),
-  }))
-  return ordered(colourFx(body, scripts[spec.script], spec.fx ?? [], box), body)
+  return painted(strokes, { ...spec, script: spec.script }, place, line, box)
 }
