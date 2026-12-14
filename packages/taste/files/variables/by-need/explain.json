@@ -890,7 +890,19 @@
     "sizing.highAvailability.gap": 340,
     "sizing.dynamicView.linkGap": 200,
     "sizing.kubernetesCluster.fieldRole": 330,
-    "sizing.hpcCluster.fieldRole": 540
+    "sizing.hpcCluster.fieldRole": 540,
+    "layout.region.serviceBlueprint.customerTint": 0.2,
+    "layout.region.serviceBlueprint.customerPale": 0.08,
+    "layout.region.serviceBlueprint.staffTint": 0.12,
+    "layout.region.serviceBlueprint.staffPale": 0.04,
+    "layout.region.serviceBlueprint.supportTint": 0.05,
+    "layout.region.serviceBlueprint.supportPale": 0.02,
+    "sizing.serviceBlueprint.box": 70,
+    "sizing.serviceBlueprint.swatch.w": 32,
+    "sizing.serviceBlueprint.swatch.h": 20,
+    "sizing.serviceBlueprint.minimum.w": 1248,
+    "sizing.serviceBlueprint.minimum.h": 680,
+    "sizing.serviceBlueprint.band": 280
   },
   "wide": {
     "sizing.edgeNetwork.default.w": 1680,

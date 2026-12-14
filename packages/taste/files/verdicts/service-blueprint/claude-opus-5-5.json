@@ -1,0 +1,73 @@
+{
+  "block": "service-blueprint",
+  "definition": "sha256:93f6075ae8cb876a20e0aedef1af127d0a2a370fbee8f964719dd34a06a068ae",
+  "checklist": "sha256:766736b45e7b44e2cf3e628f02cff39e8767938b1d3386b0c9cba04f01e5b68f",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-14",
+  "images": {
+    "house": "sha256:1bbc2c52b106c7b51d8911af2b79331cd2eed23be070ee79510384ddb5bc937d"
+  },
+  "answers": {
+    "house": {
+      "blueprint-title-persona": {
+        "answer": "yes",
+        "evidence": "Bold title 'Refunds stall in the test queue' with subtitle 'Online shopper, returns a faulty kettle' naming the persona and the single return scenario."
+      },
+      "blueprint-phases-steps": {
+        "answer": "yes",
+        "evidence": "Phase headings Ask, Send back (spanning Locker and Tracking columns) and Get refund run left to right with underlines, and the four customer actions sit in columns beneath them."
+      },
+      "blueprint-lanes": {
+        "answer": "yes",
+        "evidence": "Left-hand lane labels read Customer actions, Frontstage, Backstage, Support processes top to bottom, followed by an extra Improve row at the bottom."
+      },
+      "blueprint-three-lines": {
+        "answer": "yes",
+        "evidence": "A dashed line under the customer row, a solid line under frontstage and a dashed line under backstage each span all four columns, labelled Line of interaction, Line of visibility and Line of internal interaction at left."
+      },
+      "blueprint-visibility-heavier": {
+        "answer": "yes",
+        "evidence": "Line of visibility is a thick solid dark rule while the interaction and internal-interaction lines are thin grey dashes, so the solid heavy style is reserved for visibility."
+      },
+      "blueprint-evidence-top": {
+        "answer": "yes",
+        "evidence": "An 'Evidence and time' row (Order page 5 min, Locker 1 day, Tracking 3 days, Bank app 5 days) sits directly above each customer action card under the phase rule."
+      },
+      "blueprint-arrows": {
+        "answer": "yes",
+        "evidence": "Horizontal arrows chain Reports the fault → Drops the parcel → Waits for news → Gets the refund, and vertical arrows run down each column, e.g. Drops the parcel down to Courier scans the parcel then Courier tracking."
+      },
+      "blueprint-ownership": {
+        "answer": "yes",
+        "evidence": "Grey owner sublabels under each lane name: Frontstage 'Support team', Backstage 'Operations', Support processes 'IT and finance'."
+      },
+      "blueprint-legible": {
+        "answer": "yes",
+        "evidence": "Card text such as 'Courier scans the parcel' fits inside its grey box, lane and line names sit in a clear left gutter, and the two-line 'Line of internal interaction' label clears the Backstage owner text; arrows only touch box edges."
+      },
+      "blueprint-key": {
+        "answer": "yes",
+        "evidence": "Top-right key shows a solid blue outline for Moment of truth (Gets the refund), a dashed outline for Unsupported moment (Waits for news) and a pale fill for Assumption (Drops the parcel)."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each line name is vertically centred on its rule, each lane name lines up with its row of cards, and the Improve note 'Refund on the courier scan' sits under the Tracking column it refers to."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording is reused consistently: the Improve note 'Refund on the courier scan' echoes the card 'Courier scans the parcel', and 'Email confirms refund' matches the customer step 'Gets the refund'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is a grid of rectangular action cards with lane labels left-aligned in a gutter at the slide's left."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Card and heading text is near-black on white, pale grey or light periwinkle fills; the mid-grey owner, line-name and key text on white appears dark enough to reach about 4.5:1."
+      }
+    }
+  }
+}

@@ -52,6 +52,7 @@ import { queueWorkers } from "../../../blocks/explain/queue-workers/testing/fixt
 import { ragPipeline } from "../../../blocks/explain/rag-pipeline/testing/fixture.js"
 import { referenceStack } from "../../../blocks/explain/reference-stack/testing/fixture.js"
 import { sequenceDiagram } from "../../../blocks/explain/sequence-diagram/testing/fixture.js"
+import { serviceBlueprint } from "../../../blocks/explain/service-blueprint/testing/fixture.js"
 import { stageGate } from "../../../blocks/explain/stage-gate/testing/fixture.js"
 import { stakeholderMap } from "../../../blocks/explain/stakeholder-map/testing/fixture.js"
 import { streamingPipeline } from "../../../blocks/explain/streaming-pipeline/testing/fixture.js"
@@ -117,6 +118,7 @@ export const explain = {
   "rag-pipeline": ragPipeline,
   "reference-stack": referenceStack,
   "sequence-diagram": sequenceDiagram,
+  "service-blueprint": serviceBlueprint,
   "stage-gate": stageGate,
   "stakeholder-map": stakeholderMap,
   "streaming-pipeline": streamingPipeline,

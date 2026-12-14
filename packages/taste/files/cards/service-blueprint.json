@@ -1,0 +1,169 @@
+{
+  "name": "service-blueprint",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Show, step by step, what the customer does and what staff and systems do in front of them, behind the scenes and in support, split by the lines of interaction, visibility and internal interaction. Use a journey map when the story is one actor's feelings, and a swimlane flow when it is hand-offs between owners with no customer view.",
+  "references": [
+    {
+      "title": "Service Blueprints: Definition",
+      "page": null,
+      "what was measured": "Worked blueprint figure for a retail purchase. Evidence across the top of each column, four lanes (customer actions, frontstage, backstage, processes) labelled in a left band, a dashed line of interaction, a solid line of visibility and a dashed line of internal interaction, each named at the left; light tinted action boxes of one size; thin straight arrows down the columns and a double arrow at one exchange."
+    },
+    {
+      "title": "Service Blueprinting FAQ",
+      "page": null,
+      "what was measured": "Advice on scope: one scenario per blueprint, a zoomed-in blueprint for a single phase, and lane owners named so each action has someone responsible."
+    },
+    {
+      "title": "A UX research firm's visual-design guide to mapping methods",
+      "page": null,
+      "what was measured": "Visual system guidance: one use per line variation, structural lines thicker and grey or black, bold lane labels, a key for any mark with a meaning."
+    },
+    {
+      "title": "Service Blueprinting: A Practical Technique for Service Innovation (California Management Review, 2008)",
+      "page": null,
+      "what was measured": "Five components read left to right in time: physical evidence on top, customer actions, onstage contact employee actions, backstage actions and support processes, divided by the line of interaction, the line of visibility and the line of internal interaction."
+    }
+  ],
+  "rules": [
+    {
+      "id": "blueprint-title-persona",
+      "rule": "Does the blueprint carry a title that states what it shows, and name the persona or segment and the one scenario it covers?",
+      "source": {
+        "id": "FIELD-service-blueprints-definition",
+        "section": "What Is a Service Blueprint? (\"corresponds to a specific customer journey\"); one blueprint per scenario"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "blueprint-phases-steps",
+      "rule": "Do phase headings run across the top in time order, with the customer actions laid out in columns under their phase?",
+      "source": {
+        "id": "FIELD-service-blueprints-definition",
+        "section": "Key Elements of a Service Blueprint / Customer Actions"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "blueprint-lanes",
+      "rule": "Are customer actions, frontstage, backstage and support processes each drawn as a named lane, in that order from top to bottom?",
+      "source": {
+        "id": "FIELD-service-blueprints-definition",
+        "section": "Key Elements of a Service Blueprint: Customer Actions, Frontstage Actions, Backstage Actions, Processes"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "blueprint-three-lines",
+      "rule": "Are the line of interaction, the line of visibility and the line of internal interaction all drawn across every step column and named at the left?",
+      "source": {
+        "id": "FIELD-service-blueprints-definition",
+        "section": "Lines"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "blueprint-visibility-heavier",
+      "rule": "Is the line of visibility drawn heavier or solid so it stands apart from the two other lines, with each line style used for one meaning?",
+      "source": {
+        "id": "FIELD-ux-mapping-visual-design",
+        "section": "Creating a Consistent Visual System (\"Assign one use to each variation\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "blueprint-evidence-top",
+      "rule": "If evidence is shown, does it sit at the top of each column, above the customer action it belongs to?",
+      "when": "evidence given",
+      "source": {
+        "id": "FIELD-service-blueprinting-2008",
+        "section": "Physical evidence drawn above the customer actions in each column"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "blueprint-arrows",
+      "rule": "Do arrows show how the actions depend on each other, with customer steps linked in order and links down a column between lanes?",
+      "source": {
+        "id": "FIELD-service-blueprints-definition",
+        "section": "Secondary Elements / Arrows (\"they indicate relationships, and more importantly, dependencies\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "blueprint-ownership",
+      "rule": "Does each employee or process lane say who owns it, such as a team or system?",
+      "when": "lane owners given",
+      "source": {
+        "id": "FIELD-service-blueprinting-faq",
+        "section": "Lane owners named so each action has someone responsible"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "blueprint-legible",
+      "rule": "Can every action, lane name and line name be read at slide size without overlapping another mark?",
+      "source": {
+        "id": "FIELD-ux-mapping-visual-design",
+        "section": "Refining Your Visual"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "blueprint-key",
+      "rule": "If some actions carry a mark (a moment of truth, an unsupported moment or an assumption), does a key say what each mark means?",
+      "when": "marked actions",
+      "source": {
+        "id": "FIELD-ux-mapping-visual-design",
+        "section": "Adding Content (\"add a legend to the map\")"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1248 x 680 px",
+      "expected": "Five steps with evidence and time, four lanes with two-line actions, three named lines and one improve note. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Fewer than three steps",
+      "expected": "Refuse: a blueprint needs at least three customer steps to show a flow; use a swimlane flow for a single hand-off."
+    },
+    {
+      "case": "More than six steps",
+      "expected": "Refuse and advise one zoomed-in blueprint per phase, or an overview with one step per phase."
+    },
+    {
+      "case": "A step with nothing frontstage or backstage",
+      "expected": "Leave the cell empty and link the next filled lane in the column; never write a stand-in."
+    },
+    {
+      "case": "Long action text",
+      "expected": "Wrap to two lines in a box of the same size as every other; refuse three lines and ask for shorter words."
+    },
+    {
+      "case": "No marks",
+      "expected": "Draw no key."
+    }
+  ],
+  "measures": [
+    {
+      "id": "blueprint-step-count",
+      "what": "Customer steps",
+      "how": "Count the boxes in the customer actions lane.",
+      "min": 4,
+      "max": 8,
+      "unit": "count",
+      "basis": "Measured, no published source. The worked retail blueprint figure shows a short purchase journey of about this length."
+    },
+    {
+      "id": "blueprint-line-count",
+      "what": "Named separator lines",
+      "how": "Count the full-width lines named in the left band.",
+      "min": 3,
+      "max": 3,
+      "unit": "count",
+      "basis": "Standard: three lines in the definition article and in the 2008 paper."
+    }
+  ]
+}

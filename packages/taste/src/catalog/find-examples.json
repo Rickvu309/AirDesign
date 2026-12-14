@@ -1004,6 +1004,11 @@
     "Call order between browser, API and database for login",
     "UML timeline of requests and responses in the refund scenario"
   ],
+  "service-blueprint": [
+    "What staff and systems do behind each step a guest takes",
+    "Frontstage and backstage work under each step, split by the line of visibility",
+    "A hotel check-in from the guest's side down to the systems behind it"
+  ],
   "service-mesh": [
     "Calls between workloads going only through their sidecar proxies",
     "Istio setup with mutual TLS between Envoy sidecars",

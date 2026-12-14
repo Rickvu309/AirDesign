@@ -72,6 +72,7 @@ import { ragPipeline } from "../../blocks/explain/rag-pipeline/block.js"
 import { referenceStack } from "../../blocks/explain/reference-stack/block.js"
 import { requestPath } from "../../blocks/explain/request-path/block.js"
 import { sequenceDiagram } from "../../blocks/explain/sequence-diagram/block.js"
+import { serviceBlueprint } from "../../blocks/explain/service-blueprint/block.js"
 import { serviceMesh } from "../../blocks/explain/service-mesh/block.js"
 import { sharedResponsibility } from "../../blocks/explain/shared-responsibility/block.js"
 import { stageGate } from "../../blocks/explain/stage-gate/block.js"
@@ -164,6 +165,7 @@ export const explain = inNeed("explain", [
   referenceStack,
   requestPath,
   sequenceDiagram,
+  serviceBlueprint,
   serviceMesh,
   sharedResponsibility,
   stageGate,

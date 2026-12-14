@@ -70,6 +70,7 @@ import { ragPipeline } from "../../../blocks/explain/rag-pipeline/testing/measur
 import { referenceStack } from "../../../blocks/explain/reference-stack/testing/measure.js"
 import { requestPath } from "../../../blocks/explain/request-path/testing/measure.js"
 import { sequenceDiagram } from "../../../blocks/explain/sequence-diagram/testing/measure.js"
+import { serviceBlueprint } from "../../../blocks/explain/service-blueprint/testing/measure.js"
 import { serviceMesh } from "../../../blocks/explain/service-mesh/testing/measure.js"
 import { sharedResponsibility } from "../../../blocks/explain/shared-responsibility/testing/measure.js"
 import { stageGate } from "../../../blocks/explain/stage-gate/testing/measure.js"
@@ -161,6 +162,7 @@ export const explain = {
   "reference-stack": referenceStack,
   "request-path": requestPath,
   "sequence-diagram": sequenceDiagram,
+  "service-blueprint": serviceBlueprint,
   "service-mesh": serviceMesh,
   "shared-responsibility": sharedResponsibility,
   "stage-gate": stageGate,
