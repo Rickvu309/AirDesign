@@ -6,7 +6,15 @@ import { cardPosterLayout, type PosterOptions } from "./poster-cards.js"
 export type { PosterOptions }
 import type { ZonePart } from "./zone-layout.js"
 import { shownName } from "./zone-node-cards.js"
-import { drawSheet, lineHeight, type Sheet, type SheetGroup, stackHeight, wordsWidth } from "./zone-poster-bands.js"
+import {
+  drawSheet,
+  lineHeight,
+  type PosterForm,
+  type Sheet,
+  type SheetGroup,
+  stackHeight,
+  wordsWidth,
+} from "./zone-poster-bands.js"
 import { sheetRoutes, type Spot } from "./poster-segments.js"
 import {
   bannerOf,
@@ -201,7 +209,7 @@ function sheetLayout(
   }
   const besideRoom = (part: ZonePart, side: number) =>
     Math.min(natural(part), Math.floor(colOf(part) - sideOf(part, side) - near - 2 * pad * (depth(part.name) + 2)))
-  const stackOf = (part: ZonePart, side: number, technology: boolean, beside = false) => {
+  const stackOf = (part: ZonePart, side: number, technology: boolean, beside = false, form: PosterForm = "poster") => {
     const own = sideOf(part, side)
     const at = placeOf(part, beside)
     const alone =
@@ -212,13 +220,19 @@ function sheetLayout(
       : at === "left" || at === "right"
         ? besideRoom(part, side)
         : room(part)
-    const text = stackHeight(kit, words(part, width, technology), own, width) - own - gap
+    const text = stackHeight(kit, words(part, width, technology), own, width, form) - own - gap
     const up = at === "above" ? text + gap + own / 2 : at === "below" ? own / 2 : Math.max(own, text) / 2
     const down = at === "below" ? text + gap + own / 2 : at === "above" ? own / 2 : Math.max(own, text) / 2
     return { own, text, width, at, up, down, alone }
   }
   const [large, small, least] = [kit.number("{space.1400}"), kit.number("{space.1200}"), kit.number("{space.900}")]
-  const choices = tileChoices(large, small, least)
+  const plain = tileChoices(large, small, least)
+  const formed = (form: PosterForm, smallest: boolean) =>
+    plain
+      .filter(([side]) => (side === least) === smallest)
+      .map(([side, shown, beside]) => [side, shown, beside, form] as const)
+  const tiers = [formed("poster", false), formed("poster", true), formed("compact", false), formed("compact", true)]
+  const choices = tiers.flat()
   const fieldTop = tall + kit.number("{space.150}")
   const fieldBottom = kit.number("{space.100}")
   const rowsIn = (names: ReadonlySet<string>) => [...names].map((name) => rows.get(name) ?? 0)
@@ -234,16 +248,16 @@ function sheetLayout(
     }
   }
   const sized = (choice: (typeof choices)[number], rowGap: number) => {
-    const [side, technology, beside] = choice
+    const [side, technology, beside, form] = choice
     const whole = Array.from({ length: count }, (_, row) => {
       const inRow = parts.filter((part) => rows.get(part.name) === row)
       const up = Math.max(
         side / 2,
-        ...inRow.map((part) => stackOf(part, side, technology, beside).up + ringsOf(part.name).over),
+        ...inRow.map((part) => stackOf(part, side, technology, beside, form).up + ringsOf(part.name).over),
       )
       const down = Math.max(
         side / 2,
-        ...inRow.map((part) => stackOf(part, side, technology, beside).down + ringsOf(part.name).under),
+        ...inRow.map((part) => stackOf(part, side, technology, beside, form).down + ringsOf(part.name).under),
       )
       return { up, down }
     })
@@ -251,7 +265,7 @@ function sheetLayout(
     const rest = Math.max(
       0,
       ...loose.map((part) => {
-        const { up, down } = stackOf(part, side, technology, beside)
+        const { up, down } = stackOf(part, side, technology, beside, form)
         return up + down + rowGap - side
       }),
     )
@@ -261,18 +275,22 @@ function sheetLayout(
   }
   const room0 = H - top
   const tightest = gaps.at(-1)!
-  const fitting = (gap: number) => {
-    const fit = choices.map((choice) => sized(choice, gap)).find(({ total }) => total <= room0)
+  const fitting = (tier: typeof choices, gap: number) => {
+    const fit = tier.map((choice) => sized(choice, gap)).find(({ total }) => total <= room0)
     return fit === undefined ? undefined : { ...fit, gap }
   }
-  const chosen = gaps.reduce<ReturnType<typeof fitting>>((found, gap) => found ?? fitting(gap), undefined)
+  const chosen = tiers.reduce<ReturnType<typeof fitting>>(
+    (found, tier) =>
+      found ?? gaps.reduce<ReturnType<typeof fitting>>((held, gap) => held ?? fitting(tier, gap), undefined),
+    undefined,
+  )
   if (chosen === undefined)
     refuse(
       "elements",
       `these zones need ${String(Math.ceil(Math.min(...choices.map((choice) => sized(choice, tightest).total)) + top))} px of height and the poster has ${String(Math.floor(H))}`,
     )
   const { whole, heights, choice, gap: rowGap } = chosen!
-  const [tileSide, technology, beside] = choice
+  const [tileSide, technology, beside, form] = choice
   const spare = (room0 - chosen!.total) / count
   const starts = heights.map((_, row) => top + heights.slice(0, row).reduce((sum, each) => sum + each + spare, 0))
   const rowTop = (row: number) => starts[row]!
@@ -287,7 +305,7 @@ function sheetLayout(
   const spots = new Map<string, Spot>()
   const tiles = parts.map((part) => {
     const column = columnOf.get(part.name) ?? 0
-    const { own, text, width, at, alone } = stackOf(part, tileSide, technology, beside)
+    const { own, text, width, at, alone } = stackOf(part, tileSide, technology, beside, form)
     const sideways = (at === "left" || at === "right") && !alone
     const inset = pad * (depth(part.name) + 1)
     const x = Math.round(
@@ -324,6 +342,7 @@ function sheetLayout(
     })
     return {
       key,
+      form,
       ...words(part, width, technology),
       state: lit.has(part.name)
         ? ("path" as const)

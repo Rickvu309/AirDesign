@@ -45,7 +45,12 @@ export function posterText(
   name: string,
   words: string,
   at: Rect,
-  look: { readonly center?: boolean; readonly color?: Ink; readonly top?: boolean; readonly size?: number } = {},
+  look: {
+    readonly center?: boolean
+    readonly color?: Ink
+    readonly top?: boolean
+    readonly size?: number | `{${string}}`
+  } = {},
 ): Child {
   const value = textFromMarkdown(words, "caption")
   const color: Ink = look.color ?? { var: "text" }
@@ -63,7 +68,12 @@ export function posterText(
         alignV: look.top ? "top" : "center",
         spans: spans.map((span) => ({
           ...span,
-          size: look.size === undefined ? "{size.24}" : `{size.${String(look.size)}}`,
+          size:
+            look.size === undefined
+              ? "{size.24}"
+              : typeof look.size === "string"
+                ? look.size
+                : `{size.${String(look.size)}}`,
           color,
         })),
         paras: value.paras.map((para) => ({ ...para, align: look.center ? "center" : "left" })),
@@ -77,7 +87,7 @@ export function badge(
   number: number,
   at: Rect,
   { disc, ink }: BadgeColors = zoneBadge,
-  size?: number,
+  size?: number | `{${string}}`,
   side = at.w,
 ): Child {
   const grown = { x: at.x - (side - at.w) / 2, y: at.y - (side - at.h) / 2, w: side, h: side }

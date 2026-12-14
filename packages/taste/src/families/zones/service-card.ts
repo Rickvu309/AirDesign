@@ -3,7 +3,7 @@ import { type Child, type Place, type TemplateNode, drawBlock, noPadding, origin
 import type { Kit } from "../../parts/index.js"
 import { textLayer } from "../../parts/index.js"
 
-export type ServiceForm = "spacious" | "compact" | "beside" | "row"
+export type ServiceForm = "spacious" | "compact" | "poster" | "beside" | "row"
 type ServiceState = "path" | "plain" | "offline" | "failed" | "marked"
 
 type ServiceWords = {
@@ -37,6 +37,14 @@ export function serviceLook(kit: Kit, form: ServiceForm, width = Number.POSITIVE
       role: "body2",
       gap: kit.number("{space.150}"),
     }
+  if (form === "poster")
+    return {
+      tile: kit.number("{sizing.zoneService.compactTile}"),
+      name: width < kit.number("{sizing.zoneService.narrow}") ? "body2" : "body",
+      bold: true,
+      role: "body2",
+      gap: kit.number("{space.100}"),
+    }
   const tile = kit.number(
     form === "compact"
       ? "{sizing.zoneService.compactTile}"
@@ -51,7 +59,13 @@ export function serviceLook(kit: Kit, form: ServiceForm, width = Number.POSITIVE
   const least = beside && room < kit.number("{sizing.zoneService.narrowest}")
   return {
     tile,
-    name: least ? "caption" : room < kit.number("{sizing.zoneService.narrow}") ? "body2" : stepped ? "heading" : "body",
+    name: least
+      ? "caption"
+      : room < kit.number("{sizing.zoneService.narrow}")
+        ? "body2"
+        : stepped && room >= kit.number("{sizing.zoneService.headingRoom}")
+          ? "heading"
+          : "body",
     bold: true,
     role: stepped && !least ? "body2" : "caption",
     gap,

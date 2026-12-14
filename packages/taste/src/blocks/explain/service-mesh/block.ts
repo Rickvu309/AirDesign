@@ -2,6 +2,7 @@ import { quote } from "../../../tree/index.js"
 import { BlockPropertyError, counts, items, names, text } from "../../../tree/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
+import type { Kit } from "../../../parts/index.js"
 import { wordsFit, zoneLayout, type ZonePart, zoneFills } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 
@@ -46,6 +47,12 @@ const links: readonly ZoneLink[] = [
   { from: "Istiod", to: "Checkout sidecar", over: "xDS" },
   { from: "Istiod", to: "Payments sidecar", over: "xDS" },
 ]
+
+const proxyNames = (kit: Kit): Kit => ({
+  ...kit,
+  number: (reference) =>
+    kit.number(reference === "{sizing.zoneService.headingRoom}" ? "{sizing.serviceMesh.headingRoom}" : reference),
+})
 
 const zoneOf = ({ zone }: ZonePart) => zone?.trim() ?? ""
 const twoPlanes = "for a two-plane split without a proxy per workload, use control-data-plane"
@@ -128,7 +135,7 @@ export const serviceMesh = defineBlock({
     `Give three layers in order: Workloads, Sidecar proxies, Control plane. Put each workload and its own sidecar proxy in one pod, named in \`zone\`; up to ${String(limits.pods)} pods. Put one control plane, such as Istiod, in the last layer with its zone empty. Link each workload to its own proxy, over localhost. Run calls between pods proxy to proxy, with the protocol in \`over\`, mTLS where used. Link the control plane to every proxy, with its protocol in \`over\`, such as xDS. Give the traced call in \`path\`: workload, its proxy, the other proxy, that workload. State the mesh security mode in \`security\`, such as "Mesh security: strict mutual Transport Layer Security (mTLS) between proxies"; leave it empty when unknown.`,
   ].join("\n\n"),
   layout: "graph",
-  fill: (props, kit) => zoneFills(kit, props),
+  fill: (props, kit) => zoneFills(proxyNames(kit), props, { grownFrom: { ...props, title: "", security: "" } }),
   minimum: { w: "{sizing.serviceMesh.minimum.w}", h: "{sizing.serviceMesh.minimum.h}" },
   props: {
     title: text("Checkout reaches Payments only through the two sidecar proxies", titleMeaning),

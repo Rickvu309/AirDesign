@@ -1,10 +1,13 @@
 import type { Kit } from "../../../parts/index.js"
+import { BlockPropertyError } from "../../../tree/index.js"
 import type { Partition, Role } from "./hpc-parts.js"
 
 type Refuse = (field: string, note: string) => never
 type Rect = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
+type Form = "poster" | "compact"
 type Tile = {
   readonly key: string
+  readonly form: Form
   readonly name: string
   readonly role: string
   readonly technology: string
@@ -23,7 +26,18 @@ const scheduler = /\bschedul|\bslurm\b|\bpbs\b|\blsf\b|\bworkload manager\b|\bre
 const nodesOf = (nodes: string) =>
   `${nodes.trim().replace(/(?:(?<!\s)\s+)?[–-]\s*/, "–")} ${nodes.trim() === "1" ? "node" : "nodes"}`
 
-export function hpcSheet(
+type Input = Parameters<typeof sheetOf>[0]
+
+export function hpcSheet(input: Input, kit: Kit, split: Refuse) {
+  try {
+    return sheetOf(input, kit, split, "poster")
+  } catch (error) {
+    if (!(error instanceof BlockPropertyError)) throw error
+    return sheetOf(input, kit, split, "compact")
+  }
+}
+
+function sheetOf(
   {
     access,
     partitions,
@@ -39,7 +53,9 @@ export function hpcSheet(
   },
   kit: Kit,
   split: Refuse,
+  form: Form,
 ) {
+  const roleStyle = form === "poster" ? "body2" : "caption"
   const W = kit.number("{sizing.zonePoster.w}")
   const H = kit.number("{sizing.zonePoster.h}")
   const pad = kit.number("{space.300}")
@@ -54,14 +70,17 @@ export function hpcSheet(
   const textOf = (name: string, role: string, technology: string, width: number) =>
     Math.ceil(
       kit.labelSize(`**${name}**`, width < kit.number("{sizing.zoneService.narrow}") ? "body2" : "body", width).h,
-    ) + lines([role, technology]).reduce((sum, each) => sum + Math.ceil(kit.labelSize(each, "caption", width).h), 0)
+    ) +
+    lines(role.split("\n")).reduce((sum, each) => sum + Math.ceil(kit.labelSize(each, roleStyle, width).h), 0) +
+    lines([technology]).reduce((sum, each) => sum + Math.ceil(kit.labelSize(each, "caption", width).h), 0)
   const widthOf = (name: string, role: string, technology: string, room: number) =>
     Math.min(
       room,
       Math.ceil(
         Math.max(
           kit.labelSize(`**${name}**`, "body").w,
-          ...lines([...role.split("\n"), technology]).map((each) => kit.labelSize(each, "caption").w),
+          ...lines(role.split("\n")).map((each) => kit.labelSize(each, roleStyle).w),
+          ...lines([technology]).map((each) => kit.labelSize(each, "caption").w),
         ) * slack,
       ),
     )
@@ -75,6 +94,7 @@ export function hpcSheet(
     const width = widthOf(name.trim(), does.trim(), kind, Math.floor(colW - 2 * pad))
     return {
       key: name.trim(),
+      form,
       name: name.trim(),
       role: does.trim(),
       technology: kind,
@@ -144,6 +164,7 @@ export function hpcSheet(
     const center = shared(count, each.row)
     return {
       key: each.name,
+      form,
       name: each.name,
       role: each.role,
       technology: each.technology,

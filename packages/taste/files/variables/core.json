@@ -328,6 +328,7 @@
   "sizing.zoneService.fillText": 820,
   "sizing.zoneService.tab": 52,
   "sizing.zoneService.narrow": 260,
+  "sizing.zoneService.headingRoom": 0,
   "sizing.zoneService.pad": 30,
   "sizing.zoneService.rowGap": 16,
   "sizing.zoneService.symbol": 0.65,

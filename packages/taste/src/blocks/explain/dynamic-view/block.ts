@@ -190,7 +190,7 @@ export const dynamicView = defineBlock({
         "Dynamic view poster",
         [
           { text: title, size: "heading" },
-          { text: `${caption}. Key: each blue numbered line is one step of the scenario, in order`, size: "small" },
+          { text: caption, size: "small" },
         ],
         [],
         refuse,

@@ -17,8 +17,11 @@ import { laneArrow } from "./zone-links.js"
 
 type Ink = "text" | "text2" | "accent1"
 
+export type PosterForm = "poster" | "compact"
+
 type SheetTile = {
   readonly key: string
+  readonly form?: PosterForm
   readonly name: string
   readonly role: string
   readonly technology: string
@@ -93,11 +96,12 @@ export const stackHeight = (
   words: { readonly name: string; readonly role: string; readonly technology: string; readonly icon: string },
   side: number,
   width: number,
+  form: PosterForm = "poster",
 ) =>
   serviceHeight(
     sided(kit, side),
     { name: words.name, does: words.role, technology: words.technology, icon: words.icon },
-    "compact",
+    form,
     width,
   )
 
@@ -117,7 +121,7 @@ function tileMarks(kit: Kit, tile: SheetTile, origin: Origin): readonly Child[] 
     key: tile.key,
     words: { name: tile.name, does: tile.role, technology: tile.technology, icon: tile.icon },
     state: tile.state,
-    form: "compact",
+    form: tile.form ?? "poster",
     place: { box: originBox(tile.width, tile.side), sizing: { w: "fixed", h: "fixed" }, absolute: true },
     attach: "tile",
   })
@@ -145,7 +149,12 @@ function tileMarks(kit: Kit, tile: SheetTile, origin: Origin): readonly Child[] 
       ),
       ...(tile.role === ""
         ? []
-        : [textLayer({ name: `${tile.key} role`, text: tile.role, emphasis: quiet, align }, { style: "caption" })]),
+        : [
+            textLayer(
+              { name: `${tile.key} role`, text: tile.role, emphasis: quiet, align },
+              { style: tile.form === "compact" ? "caption" : "body2" },
+            ),
+          ]),
       ...(tile.technology === ""
         ? []
         : [
@@ -328,6 +337,7 @@ function routeMarks(kit: Kit, route: SheetRoute): readonly Child[] {
             route.number,
             { x: x - disc / 2, y: y - disc / 2, w: disc, h: disc },
             { disc: "{color.zoneService.badge}", ink: { var: "background" } },
+            "{part.marker-number.step.digits}",
           ),
         ]),
     ...(route.does === ""
