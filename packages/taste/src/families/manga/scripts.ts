@@ -2,6 +2,8 @@ import art from "./scripts-art.json" with { type: "json" }
 
 export const scriptNames = ["fire", "rain", "gate", "shadow", "dusk", "day"] as const
 export type ScriptName = (typeof scriptNames)[number]
+export const fxNames = ["streak", "swoosh", "slash", "bolt", "debris", "burst", "flash", "eyes"] as const
+export type FxName = (typeof fxNames)[number]
 export type Script = {
   readonly base: string
   readonly accent: string

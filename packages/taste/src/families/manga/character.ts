@@ -7,10 +7,11 @@ import { frameOf } from "./frame.js"
 import { type HairInk, type HairStyle, type Headwear, drawHair } from "./hair.js"
 import { type FaceName } from "./face.js"
 import { type HandShape, drawHand, handGrip } from "./hands.js"
+import { colourFx, ordered } from "../fx/index.js"
 import { type HeldName, bladeOf, gripAt, gripOf, handFor, heldStrokes, raiseOf } from "./held.js"
+import { type FxName, type ScriptName, scripts } from "./scripts.js"
 import { type EyeStyle, type Expression, type Mark, drawHead } from "./head.js"
 import { type Piece, type Stroke, inked, moved } from "./ink.js"
-import { type ScriptName } from "./scripts.js"
 import { wash } from "./wash.js"
 import { type OutfitName, dress, outfitOf } from "./outfits.js"
 import { type Owned, outlined } from "./overlap.js"
@@ -70,6 +71,7 @@ export type CharacterSpec = {
   readonly flow?: number
   readonly light?: number
   readonly script?: ScriptName
+  readonly fx?: readonly FxName[]
   readonly holding?: Partial<Readonly<Record<Side, HeldName>>>
   readonly with?: ThingName | "none"
   readonly partner?: Partial<Look>
@@ -458,5 +460,7 @@ export function drawCharacter(spec: CharacterSpec, box: Box): readonly Stroke[] 
   const drawn = inked(figure.pieces, { contour: f.contour, interior: f.interior }).map((stroke) =>
     moved(stroke, { ...place, line }),
   )
-  return spec.script === undefined ? drawn : wash(drawn, spec.script, spec.light ?? counts({ rest: 45 }).rest)
+  if (spec.script === undefined) return drawn
+  const washed = wash(drawn, spec.script, spec.light ?? counts({ rest: 45 }).rest)
+  return ordered(colourFx(washed, scripts[spec.script], spec.fx ?? [], box), washed)
 }
