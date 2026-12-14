@@ -1,6 +1,6 @@
 {
   "block": "data-pipeline",
-  "definition": "sha256:de03d11eb0ef34b01273edfaedfc3395b9d4cf4f66068f8debda9c66f0d8b07a",
+  "definition": "sha256:3c0feef5b9b13bae300062cbc1248e08bd6cfe474edcbdff68471b858aa31e2c",
   "checklist": "sha256:20fd19601a0311f5f7a68f0513a9d1228024ed820030ba2699840cdb5df9a1d8",
   "judge": {
     "vendor": "anthropic",
@@ -8,69 +8,69 @@
   },
   "date": "2026-12-14",
   "images": {
-    "house": "sha256:904224719dc41b30cd222ef38e124642ca42b06e4912b89c0d01959ef8ef3acd"
+    "house": "sha256:821edaa837e68e7d8ac20099f214f73cd280b56cd49f3a1fb9bb02eff64ca20b"
   },
   "answers": {
     "house": {
       "data-pipeline-titled-path": {
         "answer": "yes",
-        "evidence": "Title Tax events enrich point-of-sale orders names the datasets followed, tax events and orders."
+        "evidence": "Title 'Tax events enrich point-of-sale orders' names the datasets followed: tax events joined into orders."
       },
       "data-pipeline-stage-semantics": {
         "answer": "yes",
-        "evidence": "Columns Bronze intake, Quality checks, Silver storage hold the stores and jobs for intake, transform and storage, with the route moving left to right."
+        "evidence": "Columns Bronze intake, Quality checks and Silver storage hold raw datasets, then jobs, then clean datasets, and the blue route runs left to right in that order."
       },
       "data-pipeline-lineage": {
         "answer": "yes",
-        "evidence": "Dataset stores orders_raw, tax_raw, orders_clean, tax_clean are dark or outlined tiles apart from the Order schema and Duplicate removal jobs, joined by named edges."
+        "evidence": "Datasets orders_raw, tax_raw, orders_clean and tax_clean are drawn as database icons labelled 'Dataset, S3', separate from the jobs Order schema and Duplicate removal."
       },
       "data-pipeline-fan-in-out": {
         "answer": "yes",
-        "evidence": "Each of the three columns has two parts, and tax_raw branches to both Order schema (a join) and Duplicate removal, so fan-in and branching are visible."
+        "evidence": "Each of the three columns shows two parts, and Order schema takes two inputs (Raw orders and Tax events) in a join, while tax_raw branches to two jobs."
       },
       "data-pipeline-transform-purpose": {
         "answer": "yes",
-        "evidence": "Order schema says Checks order fields, joins tax and Duplicate removal says Drops repeated tax events."
+        "evidence": "Order schema says 'Checks order fields, joins tax' and Duplicate removal says 'Drops repeated tax events', each naming a schema or quality operation."
       },
       "data-pipeline-one-level": {
         "answer": "yes",
-        "evidence": "All nodes are datasets (orders_raw etc.), jobs and cloud services (S3, Glue, Glue Spark) with no finer internals."
+        "evidence": "Only datasets and jobs on Glue or S3 appear; no table columns or code-level steps are drawn."
       },
       "data-pipeline-notation-key": {
         "answer": "n/a",
-        "evidence": "No legend is shown on this slide; instead bold blue and thin grey arrows are labelled on the line itself (Raw orders S3, Unique tax events S3) and Bronze intake, Quality checks, Silver storage head the columns."
+        "evidence": "No legend is shown; the image has only column headers over blue and grey labelled routes."
       },
       "data-pipeline-notation-in-place": {
         "answer": "yes",
-        "evidence": "Edges carry names (Raw orders S3, Tax events, Clean orders S3, Unique tax events S3), the bold blue route is the tax-enriches-orders path of the title, and columns are named."
+        "evidence": "Each line is labelled with its dataset (Raw orders S3, Tax events S3, Clean orders S3); the blue path is the tax-into-orders flow of the title; columns are named at top."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Every tile has a bold name: orders_raw, tax_raw, Order schema, Duplicate removal, orders_clean, tax_clean."
+        "evidence": "All six nodes have bold names: orders_raw, tax_raw, Order schema, Duplicate removal, orders_clean, tax_clean."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Black bold names and dark detail text on white, with mid grey edge labels that remain readable."
+        "evidence": "Near-black bold names and grey descriptors such as 'Job, Glue Spark' on white are readable."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each edge label is inline on its own line, for example Unique tax events S3 between Duplicate removal and tax_clean."
+        "evidence": "Edge labels name the dataset on each line, e.g. 'Unique tax events S3' between Duplicate removal and tax_clean."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Edge Raw orders matches the orders_raw caption Raw orders, and Clean orders matches orders_clean Clean orders."
+        "evidence": "Edge 'Clean orders' matches the orders_clean node text 'Clean orders', and 'Tax events' matches tax_raw's 'Tax events'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the slide shows tiles joined by arrows across three columns."
+        "evidence": "No horizontal bars: the six nodes are dark or outlined database and job icons with captions beneath, joined by blue and grey arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only S3, Glue and Glue Spark service names plus Bronze and Silver tier words; nothing invented."
+        "evidence": "Only S3, Glue and Glue Spark service names appear; tax_raw and orders_clean are dataset names, not new abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text and bold blue edge words on white, all clearly readable."
+        "evidence": "Blue 'Raw orders' and grey 'Tax events' edge labels on white are both clearly legible."
       }
     }
   },
@@ -523,6 +523,78 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "On the tax events slide the bold blue \"Clean orders\" label and the grey \"Unique tax events S3\" label both read clearly against the white gaps cut into their lines."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:de03d11eb0ef34b01273edfaedfc3395b9d4cf4f66068f8debda9c66f0d8b07a",
+      "checklist": "sha256:20fd19601a0311f5f7a68f0513a9d1228024ed820030ba2699840cdb5df9a1d8",
+      "images": {
+        "house": "sha256:904224719dc41b30cd222ef38e124642ca42b06e4912b89c0d01959ef8ef3acd"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "data-pipeline-titled-path": {
+            "answer": "yes",
+            "evidence": "Title Tax events enrich point-of-sale orders names the datasets followed, tax events and orders."
+          },
+          "data-pipeline-stage-semantics": {
+            "answer": "yes",
+            "evidence": "Columns Bronze intake, Quality checks, Silver storage hold the stores and jobs for intake, transform and storage, with the route moving left to right."
+          },
+          "data-pipeline-lineage": {
+            "answer": "yes",
+            "evidence": "Dataset stores orders_raw, tax_raw, orders_clean, tax_clean are dark or outlined tiles apart from the Order schema and Duplicate removal jobs, joined by named edges."
+          },
+          "data-pipeline-fan-in-out": {
+            "answer": "yes",
+            "evidence": "Each of the three columns has two parts, and tax_raw branches to both Order schema (a join) and Duplicate removal, so fan-in and branching are visible."
+          },
+          "data-pipeline-transform-purpose": {
+            "answer": "yes",
+            "evidence": "Order schema says Checks order fields, joins tax and Duplicate removal says Drops repeated tax events."
+          },
+          "data-pipeline-one-level": {
+            "answer": "yes",
+            "evidence": "All nodes are datasets (orders_raw etc.), jobs and cloud services (S3, Glue, Glue Spark) with no finer internals."
+          },
+          "data-pipeline-notation-key": {
+            "answer": "n/a",
+            "evidence": "No legend is shown on this slide; instead bold blue and thin grey arrows are labelled on the line itself (Raw orders S3, Unique tax events S3) and Bronze intake, Quality checks, Silver storage head the columns."
+          },
+          "data-pipeline-notation-in-place": {
+            "answer": "yes",
+            "evidence": "Edges carry names (Raw orders S3, Tax events, Clean orders S3, Unique tax events S3), the bold blue route is the tax-enriches-orders path of the title, and columns are named."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every tile has a bold name: orders_raw, tax_raw, Order schema, Duplicate removal, orders_clean, tax_clean."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Black bold names and dark detail text on white, with mid grey edge labels that remain readable."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each edge label is inline on its own line, for example Unique tax events S3 between Duplicate removal and tax_clean."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Edge Raw orders matches the orders_raw caption Raw orders, and Clean orders matches orders_clean Clean orders."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the slide shows tiles joined by arrows across three columns."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only S3, Glue and Glue Spark service names plus Bronze and Silver tier words; nothing invented."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text and bold blue edge words on white, all clearly readable."
           }
         }
       }

@@ -38,9 +38,17 @@ export function labelIn(
 }
 
 function wrapOf(says: string, over: string, width: number, kit: Kit, most: number) {
+  const joined = greedy([...says.split(/\s+/), protocolWord(over)], width, kit, most)
+  const how = protocolWord(over)
+  if (joined === undefined || how.trim() === "" || kit.labelSize(how).w > width) return joined?.join("\n")
+  const own = greedy(says.split(/\s+/), width, kit, most - 1)
+  return own !== undefined && own.length + 1 <= joined.length ? [...own, how].join("\n") : joined.join("\n")
+}
+
+function greedy(words: readonly string[], width: number, kit: Kit, most: number) {
   const lines: string[] = []
   let line = ""
-  for (const word of [...says.split(/\s+/), protocolWord(over)]) {
+  for (const word of words) {
     const joined = line === "" ? word : `${line} ${word}`
     if (kit.labelSize(joined).w <= width) {
       line = joined
@@ -50,7 +58,7 @@ function wrapOf(says: string, over: string, width: number, kit: Kit, most: numbe
     lines.push(line)
     line = word
   }
-  return [...lines, line].join("\n")
+  return [...lines, line]
 }
 
 export function lineLabel(
@@ -265,10 +273,7 @@ export function drawWire(
 }
 
 export const sideBySide = (link: Link, group: readonly Link[]) =>
-  group.some((other) => other.from === link.to && other.to === link.from) ||
-  (link.from.row === link.to.row &&
-    link.from.slot === link.to.slot &&
-    group.some((other) => other !== link && other.from === link.from && other.to.stage === link.to.stage))
+  group.some((other) => other.from === link.to && other.to === link.from)
 
 export function oneLine(link: Pick<Link, "says" | "over">, room: number, kit: Kit, verbs: boolean) {
   const words = [link.says.trim(), link.over.trim()]

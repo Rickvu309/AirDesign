@@ -1,7 +1,7 @@
 {
   "block": "event-driven",
   "variant": "poster",
-  "definition": "sha256:13b0d94e539eff48cbae738964adc238c6a31833192ee9dc9f321041a7f8f0ce",
+  "definition": "sha256:d2fdabb8ab80546b4f370fbfe7d7c984e3194d58d466657f2dde12306527004d",
   "checklist": "sha256:7eaab15b3f4d3180530be80851be683798b0ca72c50d2f6cdb403f4b387cdbe9",
   "judge": {
     "vendor": "anthropic",
@@ -9,69 +9,69 @@
   },
   "date": "2026-12-14",
   "images": {
-    "house": "sha256:43c9f0a6861b12ca64bf11a9c6fdf48f68ad8db3e2d133a4f22cfcf426184f74"
+    "house": "sha256:357cd6e3ec012c2fb813ce3bc9a5f86f8a673fcc949512567e18dbc347138477"
   },
   "answers": {
     "house": {
       "event-driven-titled-path": {
         "answer": "yes",
-        "evidence": "Title reads 'Each order event reaches shipping and email through its own subscription', naming the order event family and its two consumers."
+        "evidence": "Title 'Each order event reaches shipping and email through its own subscription' names the order event and its consumers."
       },
       "event-driven-broker-fan-out": {
         "answer": "yes",
-        "evidence": "Checkout and Payments publish into the 'orders' topic inside the Pub/Sub panel; blue lines run from orders to the shipping-feed and email-feed subscriptions, ending at the Shipping and Email consumers."
+        "evidence": "Checkout and Payments publish into the orders topic, which forks blue to shipping-feed and email-feed, then Shipping and Email."
       },
       "event-driven-topic-event-types": {
         "answer": "yes",
-        "evidence": "Topic 'orders' is captioned with the event types 'Order placed' and 'Order paid'; topic 'stock' carries 'Stock reserved' and 'Stock low'. Bold topic names differ from the plain event-type lines."
+        "evidence": "orders lists 'Order placed / Order paid' and stock lists 'Stock reserved / Stock low', each in a separate line under the topic name."
       },
       "event-driven-subscription-identity": {
         "answer": "yes",
-        "evidence": "shipping-feed ('Keeps 7 days') and email-feed ('Retries 5 times') are separate named subscription nodes, each linked from the orders topic by its own blue 'Copy Order events' arrow. No consumer has multiple workers drawn sharing a subscription, so each is a single logical subscriber."
+        "evidence": "shipping-feed, email-feed and restock-feed are three named subscription nodes each tied to one topic and one consumer, with 'Keeps 7 days', 'Retries 5 times', 'Filters Stock low'."
       },
       "event-driven-flow-order": {
         "answer": "yes",
-        "evidence": "Columns read left to right: Publishers, Topics, Subscriptions, Consumers, with arrows pointing rightward at each hand-off."
+        "evidence": "Publishers, Topics, Subscriptions and Consumers columns run left to right across the Pub/Sub panel."
       },
       "event-driven-scenario-focus": {
         "answer": "yes",
-        "evidence": "The orders path is highlighted in blue from the topic to shipping-feed and email-feed, while the grey stock lane (Warehouse, stock, restock-feed, Restocking) sits below as a muted adjacent flow."
+        "evidence": "The blue copies highlight the order event path; the Stock row is drawn in grey as a separate chain and does not touch the focal route."
       },
       "event-driven-notation-key": {
         "answer": "n/a",
-        "evidence": "No legend is shown; the poster has only column headers (Publishers, Topics, Subscriptions, Consumers) and labels on the routes themselves."
+        "evidence": "No legend is shown; Orders and Stock row labels and a Pub/Sub panel tab name the groups."
       },
       "event-driven-notation-in-place": {
         "answer": "yes",
-        "evidence": "Every route is labelled in place (Publish Order placed, Copy Order events, Pull/Push Order events, Filter Stock low only). The blue highlight marks the order-to-subscription copies the title follows, and the Pub/Sub tab, Orders/Stock rows and column headers name the groups."
+        "evidence": "Edges say Publish Order placed, Copy Order events, Filter Stock low only, Pull and Push; blue is the order path in the title; row labels and the Pub/Sub tab name groups."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "All nodes have visible bold names: Checkout, Payments, Warehouse, orders, stock, shipping-feed, email-feed, restock-feed, Shipping, Email, Restocking."
+        "evidence": "Each of the 12 nodes has a bold name, from Checkout and Warehouse to orders, stock, restock-feed and Restocking."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Node names and captions are dark navy text on white or on the pale grey Pub/Sub panel, comfortably above 4.5:1."
+        "evidence": "Dark bold names and grey sublabels on white or light grey panel are readable; the Cloud Run captions are dark."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Edge labels sit centred on a gap in their own line, e.g. 'Publish Order paid' interrupts the Payments line and 'Pull Order events' interrupts the shipping-feed to Shipping line, so each names its route."
+        "evidence": "'Filter Stock low only' sits on the stock-to-restock-feed edge, making clear it names that filter."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels reuse the same plain terms as the captions: 'Order placed' and 'Order paid' on the routes match the orders topic captions; 'Stock low' on the route matches the stock topic caption."
+        "evidence": "'Order events' on edges matches the title and 'Stock low' edge text matches the stock topic's 'Stock low' event."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars; the exhibit is a node-and-arrow flow diagram with publishers, topics, subscriptions and consumers in columns."
+        "evidence": "No horizontal bars: three rows of publisher, topic, subscription and consumer icons joined by arrows inside a pale grey Pub/Sub panel."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Labels use full words (Publish, Order placed, Keeps 7 days, Retries 5 times); the only abbreviation-like term, Pub/Sub, is the panel's product name, and nothing was shortened to fit."
+        "evidence": "Only 'Pub/Sub' and 'Cloud Run' appear as service names; feed names are plain words, no shortened forms."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Edge labels are mid-grey on white, while the blue 'Copy Order events' label is saturated blue on white; both are readable at this size, and the node text is dark navy."
+        "evidence": "Grey edge labels such as 'Publish Stock events' and the blue 'Copy' remain readable against both white and the pale grey panel."
       }
     }
   },
@@ -760,6 +760,78 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Route labels are dark grey on white or on the pale grey panel, and the blue highlighted labels are saturated blue on white. All remain clearly legible at this size."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:13b0d94e539eff48cbae738964adc238c6a31833192ee9dc9f321041a7f8f0ce",
+      "checklist": "sha256:7eaab15b3f4d3180530be80851be683798b0ca72c50d2f6cdb403f4b387cdbe9",
+      "images": {
+        "house": "sha256:43c9f0a6861b12ca64bf11a9c6fdf48f68ad8db3e2d133a4f22cfcf426184f74"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "event-driven-titled-path": {
+            "answer": "yes",
+            "evidence": "Title reads 'Each order event reaches shipping and email through its own subscription', naming the order event family and its two consumers."
+          },
+          "event-driven-broker-fan-out": {
+            "answer": "yes",
+            "evidence": "Checkout and Payments publish into the 'orders' topic inside the Pub/Sub panel; blue lines run from orders to the shipping-feed and email-feed subscriptions, ending at the Shipping and Email consumers."
+          },
+          "event-driven-topic-event-types": {
+            "answer": "yes",
+            "evidence": "Topic 'orders' is captioned with the event types 'Order placed' and 'Order paid'; topic 'stock' carries 'Stock reserved' and 'Stock low'. Bold topic names differ from the plain event-type lines."
+          },
+          "event-driven-subscription-identity": {
+            "answer": "yes",
+            "evidence": "shipping-feed ('Keeps 7 days') and email-feed ('Retries 5 times') are separate named subscription nodes, each linked from the orders topic by its own blue 'Copy Order events' arrow. No consumer has multiple workers drawn sharing a subscription, so each is a single logical subscriber."
+          },
+          "event-driven-flow-order": {
+            "answer": "yes",
+            "evidence": "Columns read left to right: Publishers, Topics, Subscriptions, Consumers, with arrows pointing rightward at each hand-off."
+          },
+          "event-driven-scenario-focus": {
+            "answer": "yes",
+            "evidence": "The orders path is highlighted in blue from the topic to shipping-feed and email-feed, while the grey stock lane (Warehouse, stock, restock-feed, Restocking) sits below as a muted adjacent flow."
+          },
+          "event-driven-notation-key": {
+            "answer": "n/a",
+            "evidence": "No legend is shown; the poster has only column headers (Publishers, Topics, Subscriptions, Consumers) and labels on the routes themselves."
+          },
+          "event-driven-notation-in-place": {
+            "answer": "yes",
+            "evidence": "Every route is labelled in place (Publish Order placed, Copy Order events, Pull/Push Order events, Filter Stock low only). The blue highlight marks the order-to-subscription copies the title follows, and the Pub/Sub tab, Orders/Stock rows and column headers name the groups."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All nodes have visible bold names: Checkout, Payments, Warehouse, orders, stock, shipping-feed, email-feed, restock-feed, Shipping, Email, Restocking."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Node names and captions are dark navy text on white or on the pale grey Pub/Sub panel, comfortably above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Edge labels sit centred on a gap in their own line, e.g. 'Publish Order paid' interrupts the Payments line and 'Pull Order events' interrupts the shipping-feed to Shipping line, so each names its route."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels reuse the same plain terms as the captions: 'Order placed' and 'Order paid' on the routes match the orders topic captions; 'Stock low' on the route matches the stock topic caption."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars; the exhibit is a node-and-arrow flow diagram with publishers, topics, subscriptions and consumers in columns."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Labels use full words (Publish, Order placed, Keeps 7 days, Retries 5 times); the only abbreviation-like term, Pub/Sub, is the panel's product name, and nothing was shortened to fit."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Edge labels are mid-grey on white, while the blue 'Copy Order events' label is saturated blue on white; both are readable at this size, and the node text is dark navy."
           }
         }
       }

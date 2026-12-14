@@ -1,6 +1,6 @@
 {
   "block": "iot-edge",
-  "definition": "sha256:51325234c93005c4282a5e13ffab2bb429219a6e7d5a00e1594be662504f18e9",
+  "definition": "sha256:a5a93761e810c02e41781a0ae5e06eee9eae129e3393f32891c1b4f0af99534e",
   "checklist": "sha256:ef0ea0ce1b445d67e14f8c9d6faa8c4e4040f10063228890a7bba2efca240503",
   "judge": {
     "vendor": "anthropic",
@@ -8,69 +8,69 @@
   },
   "date": "2026-12-14",
   "images": {
-    "house": "sha256:7f35dc3fb79c8c1ebc3bf6e6520863ae94520e0ab51b832f11095058d2403612"
+    "house": "sha256:984359f792ceb588ffdae931fa3f84d6e62c60b4db98deb20eda24515eb5d881"
   },
   "answers": {
     "house": {
       "iot-edge-device-fan-in": {
         "answer": "yes",
-        "evidence": "Vibration sensors (on 12 pumps) and Temperature sensors (on 8 motors) each send a Modbus line that converges on the single Line 3 gateway."
+        "evidence": "'Vibration sensors' (On 12 pumps) and 'Temperature sensors' (On 8 motors) both send elbow arrows into the single 'Line 3 gateway'."
       },
       "iot-edge-edge-cloud-zones": {
         "answer": "yes",
-        "evidence": "Devices and Plant edge columns sit on white at left, and AWS IoT Core sits inside the grey panel tabbed 'AWS Cloud' at right, so the panel edge marks the edge/cloud split in stage order."
+        "evidence": "Left to right the stages are Devices, Plant edge (Line 3 gateway), then the grey panel tabbed 'AWS Cloud' holding AWS IoT Core. The edge work is outside the panel and the cloud work is inside it."
       },
       "iot-edge-buffer-location": {
         "answer": "yes",
-        "evidence": "The Line 3 gateway card in the Plant edge column says 'Buffers readings', sitting before the blue MQTT uplink; the title adds that it holds 24 hours."
+        "evidence": "'Buffers readings' is the caption of Line 3 gateway, just before the blue MQTT uplink, and the title says the buffer holds 24 hours of the sensor readings."
       },
       "iot-edge-link-protocol-roles": {
         "answer": "yes",
-        "evidence": "Device links are captioned 'Vibration readings Modbus' and 'Temperature readings Modbus', while the gateway-to-cloud link is 'Reading batches MQTT', also restated in the footnote 'Uplink: MQTT'."
+        "evidence": "The sensor links are labelled 'Vibration readings Modbus' and 'Temperature readings Modbus'. The blue uplink is 'Reading batches MQTT', which a footnote explains as a lightweight publish-and-subscribe protocol."
       },
       "iot-edge-focus": {
         "answer": "yes",
-        "evidence": "The only blue route is the telemetry uplink from Line 3 gateway to AWS IoT Core; no management or control traffic is drawn to compete with it."
+        "evidence": "The only routes are the two telemetry feeds and the blue reading-batch uplink to IoT Core. No management or control traffic is drawn to compete with the telemetry path."
       },
       "iot-edge-notation-key": {
         "answer": "n/a",
-        "evidence": "No legend is drawn; meaning comes from link captions and the footnote 'Uplink: MQTT (a lightweight publish-and-subscribe protocol)'."
+        "evidence": "There is no legend: the single footnote 'Uplink: MQTT (...)' explains a term, not line styles, and every line has its own label."
       },
       "iot-edge-notation-in-place": {
         "answer": "yes",
-        "evidence": "Each link names its data and protocol, the blue 'Reading batches' link is the buffered uplink the title describes, and groups are named in place (Devices, Plant edge, AWS Cloud tab)."
+        "evidence": "Each line names its payload and protocol, and the one blue line, 'Reading batches MQTT', is the gateway-to-IoT-Core uplink the title describes. The cloud group is tabbed 'AWS Cloud', and Devices and Plant edge are headed above their columns."
       },
       "iot-edge-step-order": {
         "answer": "n/a",
-        "evidence": "No numbered steps: the flow is shown only by captioned arrows from the two sensor groups through the gateway to AWS IoT Core."
+        "evidence": "There are no numbered steps: the stages are shown by the column headings Devices, Plant edge and the AWS Cloud tab instead of step badges."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "All four nodes carry bold names: Vibration sensors, Temperature sensors, Line 3 gateway, AWS IoT Core."
+        "evidence": "The four nodes are named Vibration sensors, Temperature sensors, Line 3 gateway and AWS IoT Core."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Black names on white, and black text for AWS IoT Core on the pale grey cloud panel, both exceed 4.5:1."
+        "evidence": "'AWS IoT Core' and 'Routes to Timestream' are near-black on the pale grey cloud panel, and the sensor names are near-black on white. All are well above 4.5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Captions sit inside gaps in their own lines, e.g. 'Temperature readings Modbus' on the lower device link only."
+        "evidence": "'Buffers readings' sits directly under the router icon of Line 3 gateway, and 'Reading batches MQTT' sits on the only line between the gateway and IoT Core."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Reading batches' and 'Vibration readings' reuse the gateway's 'Buffers readings' wording, and the uplink protocol MQTT matches the footnote."
+        "evidence": "The title's 'Line 3 gateway' and 'AWS IoT Core' are the exact node names, and its 'buffers' matches the gateway caption 'Buffers readings'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: four icon nodes linked left to right with one cloud panel."
+        "evidence": "There are no horizontal bars: four icon nodes are connected by Modbus and MQTT arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "MQTT is spelled out in the footnote as a lightweight publish-and-subscribe protocol; AWS and IoT are established product terms, and nothing new is coined."
+        "evidence": "MQTT is spelled out in the footnote '(a lightweight publish-and-subscribe protocol)'. IoT and AWS are part of the product name, and Modbus is a protocol name, not an abbreviation."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Grey Modbus captions and the blue 'Reading batches' caption on white read above 4.5:1; the footnote grey is also dark enough."
+        "evidence": "The bold blue 'Reading batches', the grey 'MQTT' and 'Modbus', and the grey footnote are all on white, at a dark enough tone for AA."
       }
     }
   },
@@ -367,6 +367,78 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Blue 'Reading batches' label is a saturated mid-blue on white and the grey 'MQTT'/'Modbus' labels are a medium grey on white, both comfortably readable; dark node text passes easily."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:51325234c93005c4282a5e13ffab2bb429219a6e7d5a00e1594be662504f18e9",
+      "checklist": "sha256:ef0ea0ce1b445d67e14f8c9d6faa8c4e4040f10063228890a7bba2efca240503",
+      "images": {
+        "house": "sha256:7f35dc3fb79c8c1ebc3bf6e6520863ae94520e0ab51b832f11095058d2403612"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "iot-edge-device-fan-in": {
+            "answer": "yes",
+            "evidence": "Vibration sensors (on 12 pumps) and Temperature sensors (on 8 motors) each send a Modbus line that converges on the single Line 3 gateway."
+          },
+          "iot-edge-edge-cloud-zones": {
+            "answer": "yes",
+            "evidence": "Devices and Plant edge columns sit on white at left, and AWS IoT Core sits inside the grey panel tabbed 'AWS Cloud' at right, so the panel edge marks the edge/cloud split in stage order."
+          },
+          "iot-edge-buffer-location": {
+            "answer": "yes",
+            "evidence": "The Line 3 gateway card in the Plant edge column says 'Buffers readings', sitting before the blue MQTT uplink; the title adds that it holds 24 hours."
+          },
+          "iot-edge-link-protocol-roles": {
+            "answer": "yes",
+            "evidence": "Device links are captioned 'Vibration readings Modbus' and 'Temperature readings Modbus', while the gateway-to-cloud link is 'Reading batches MQTT', also restated in the footnote 'Uplink: MQTT'."
+          },
+          "iot-edge-focus": {
+            "answer": "yes",
+            "evidence": "The only blue route is the telemetry uplink from Line 3 gateway to AWS IoT Core; no management or control traffic is drawn to compete with it."
+          },
+          "iot-edge-notation-key": {
+            "answer": "n/a",
+            "evidence": "No legend is drawn; meaning comes from link captions and the footnote 'Uplink: MQTT (a lightweight publish-and-subscribe protocol)'."
+          },
+          "iot-edge-notation-in-place": {
+            "answer": "yes",
+            "evidence": "Each link names its data and protocol, the blue 'Reading batches' link is the buffered uplink the title describes, and groups are named in place (Devices, Plant edge, AWS Cloud tab)."
+          },
+          "iot-edge-step-order": {
+            "answer": "n/a",
+            "evidence": "No numbered steps: the flow is shown only by captioned arrows from the two sensor groups through the gateway to AWS IoT Core."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All four nodes carry bold names: Vibration sensors, Temperature sensors, Line 3 gateway, AWS IoT Core."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Black names on white, and black text for AWS IoT Core on the pale grey cloud panel, both exceed 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Captions sit inside gaps in their own lines, e.g. 'Temperature readings Modbus' on the lower device link only."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Reading batches' and 'Vibration readings' reuse the gateway's 'Buffers readings' wording, and the uplink protocol MQTT matches the footnote."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: four icon nodes linked left to right with one cloud panel."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "MQTT is spelled out in the footnote as a lightweight publish-and-subscribe protocol; AWS and IoT are established product terms, and nothing new is coined."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey Modbus captions and the blue 'Reading batches' caption on white read above 4.5:1; the footnote grey is also dark enough."
           }
         }
       }

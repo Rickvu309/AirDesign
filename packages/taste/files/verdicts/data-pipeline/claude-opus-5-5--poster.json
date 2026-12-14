@@ -15,63 +15,63 @@
     "house": {
       "data-pipeline-titled-path": {
         "answer": "yes",
-        "evidence": "Title 'Daily sales and daily stock both trace back to clean orders' names the outcome datasets (sales_daily, stock_daily) and the orders_clean source the blue route follows."
+        "evidence": "The title 'Daily sales and daily stock both trace back to clean orders' names the outputs (sales_daily, stock_daily) and the orders_clean source that the blue route connects."
       },
       "data-pipeline-stage-semantics": {
         "answer": "yes",
-        "evidence": "Five named columns left to right: Bronze intake (S3 datasets), Quality checks (Glue jobs), Silver storage (S3), Business rules (Glue jobs), Gold storage (S3); every row flows raw -> check -> clean -> rule -> daily in that order."
+        "evidence": "Five columns, Bronze intake, Quality checks, Silver storage, Business rules and Gold storage, each have a role subheading ('Dataset, Amazon S3' or 'Job, Glue'). The routes alternate store, job, store, job, store from left to right."
       },
       "data-pipeline-lineage": {
         "answer": "yes",
-        "evidence": "S3 bucket cards named clicks_raw, orders_raw, stock_raw, clicks_unique, orders_clean, stock_clean, funnel_daily, sales_daily, stock_daily sit apart from funnel-icon Glue jobs Click filter, Order schema, Stock schema, Sales join, Stock balance, linked by labelled arrows."
+        "evidence": "The S3 bucket datasets (orders_raw, orders_clean, sales_daily) alternate with funnel-icon Glue jobs (Order schema, Sales join, Stock balance), so orders_clean can be followed through two distinct transforms to two gold outputs."
       },
       "data-pipeline-fan-in-out": {
         "answer": "yes",
-        "evidence": "Each column holds three named parts; Sales join takes Clicks and Orders in and branches to funnel_daily and sales_daily, orders_clean fans out to Sales join and Stock balance, and Bronze/Silver/Gold columns show the store tiers."
+        "evidence": "Each column has three parts in the Clicks, Orders and Stock rows. Orders fans out from orders_clean to Sales join and Stock balance. Sales join takes in clicks_unique plus orders, and branches to funnel_daily and sales_daily. The bronze, silver and gold tiers are visible."
       },
       "data-pipeline-transform-purpose": {
         "answer": "yes",
-        "evidence": "Every Glue job has a subtitle naming its operation: Click filter 'Drops repeat clicks', Order schema 'Checks order fields', Stock schema 'Checks stock fields', Sales join 'Drops unknown IDs', Stock balance 'Drops stock below 0'."
+        "evidence": "All five jobs say what they enforce: Click filter 'Drops repeat clicks', Order schema 'Checks order fields', Stock schema 'Checks stock fields', Sales join 'Drops unknown IDs', Stock balance 'Drops stock below 0'."
       },
       "data-pipeline-one-level": {
         "answer": "yes",
-        "evidence": "All 15 cards are either S3 datasets or Glue jobs, with column subheads 'Dataset, Amazon S3' and 'Job, Glue'; no tables, columns or infrastructure detail appear on the route."
+        "evidence": "All fifteen nodes are S3 datasets or Glue jobs in a 3x5 grid. None shows record-level fields or infrastructure internals."
       },
       "data-pipeline-notation-key": {
         "answer": "n/a",
-        "evidence": "No legend is shown: meaning is carried in place by arrow labels such as 'Clicks', 'Funnel', 'Sales', the column headers and the left row labels Clicks/Orders/Stock."
+        "evidence": "There is no legend: the role is printed under each column header ('Job, Glue', 'Dataset, Amazon S3'), and route labels such as 'Funnel' and 'Sales' sit on the arrows."
       },
       "data-pipeline-notation-in-place": {
         "answer": "yes",
-        "evidence": "Every arrow names what it carries (Clicks, Orders, Stock, Funnel, Sales); the bold blue route with dark-filled cards runs orders_clean -> Sales join/Stock balance -> sales_daily/stock_daily, the relationship the title states; columns and rows are named where drawn."
+        "evidence": "Every arrow names its data (Clicks, Orders, Stock, Funnel, Sales). The blue Orders-to-Sales and Orders-to-Stock routes, with their dark-filled nodes, are the trace from clean orders that the title describes. Rows are named Clicks, Orders and Stock at the left, and columns at the top."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "All 15 nodes carry a bold name under the icon, e.g. clicks_raw, Order schema, orders_clean, Stock balance, funnel_daily."
+        "evidence": "All fifteen icons carry large bold names, from clicks_raw to stock_daily, including Sales join and Stock balance."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Node names and subtitles are near-black on white; light icons sit on navy fills; grey column headers and grey arrow labels on white read at roughly 5:1 or better."
+        "evidence": "The names are large near-black bold on white, and the sub-captions like 'Drops unknown IDs' are black regular weight on white, well above AA."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each name sits directly below its own card (e.g. 'Sales join' under the dark funnel card) and each route label like 'Funnel' is set inline on the arrow it names."
+        "evidence": "The two blue 'Orders' labels sit on separate elbows leaving orders_clean, one rising to Sales join and one dropping to Stock balance, so each names its own line."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels reuse the title's words: 'clean orders' appears as orders_clean with 'Orders' arrows, and 'daily sales'/'daily stock' match sales_daily/stock_daily fed by 'Sales' and 'Stock' arrows."
+        "evidence": "The title's 'daily sales', 'daily stock' and 'clean orders' match the nodes sales_daily, stock_daily and orders_clean, and the routes labelled Sales, Stock and Orders."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: labels are centred under square icon cards in a 5-column by 3-row pipeline grid."
+        "evidence": "There are no horizontal bars: it is a 3-row by 5-column grid of bucket and funnel icons."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only standard terms appear: 'Amazon S3' and 'Glue' are product names and 'IDs' in 'Drops unknown IDs' is common usage; no shortened forms were invented to fit."
+        "evidence": "The short forms used are S3, always written in full as 'Amazon S3' under the storage columns, and IDs in Sales join's 'Drops unknown IDs'. Both are standard terms, and long names like clicks_unique and Stock balance are spelled out in full."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Bold dark labels like 'stock_clean' on white, and blue 'Orders'/'Sales'/'Stock' route labels in saturated blue on white, all clear 4.5:1; the mid-grey arrow labels also read clearly against white."
+        "evidence": "The blue route words 'Orders', 'Sales' and 'Stock' are bold royal blue on white, and the grey 'Clicks' and 'Funnel' are mid-dark grey on white. Both are readable at AA."
       }
     }
   },
@@ -872,6 +872,78 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Blue 'Read S3'/'Write S3' highlight labels and grey arrow labels both sit on plain white with strong contrast."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:aa7a7860f9d951e9236a926b90ea48c5dc57b26fc4887b59ac8d75dec1da548a",
+      "checklist": "sha256:20fd19601a0311f5f7a68f0513a9d1228024ed820030ba2699840cdb5df9a1d8",
+      "images": {
+        "house": "sha256:312c721bfef6689729d821dc60165c0568b79d833dc92fa7e06338b60d3288d5"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "data-pipeline-titled-path": {
+            "answer": "yes",
+            "evidence": "Title 'Daily sales and daily stock both trace back to clean orders' names the outcome datasets (sales_daily, stock_daily) and the orders_clean source the blue route follows."
+          },
+          "data-pipeline-stage-semantics": {
+            "answer": "yes",
+            "evidence": "Five named columns left to right: Bronze intake (S3 datasets), Quality checks (Glue jobs), Silver storage (S3), Business rules (Glue jobs), Gold storage (S3); every row flows raw -> check -> clean -> rule -> daily in that order."
+          },
+          "data-pipeline-lineage": {
+            "answer": "yes",
+            "evidence": "S3 bucket cards named clicks_raw, orders_raw, stock_raw, clicks_unique, orders_clean, stock_clean, funnel_daily, sales_daily, stock_daily sit apart from funnel-icon Glue jobs Click filter, Order schema, Stock schema, Sales join, Stock balance, linked by labelled arrows."
+          },
+          "data-pipeline-fan-in-out": {
+            "answer": "yes",
+            "evidence": "Each column holds three named parts; Sales join takes Clicks and Orders in and branches to funnel_daily and sales_daily, orders_clean fans out to Sales join and Stock balance, and Bronze/Silver/Gold columns show the store tiers."
+          },
+          "data-pipeline-transform-purpose": {
+            "answer": "yes",
+            "evidence": "Every Glue job has a subtitle naming its operation: Click filter 'Drops repeat clicks', Order schema 'Checks order fields', Stock schema 'Checks stock fields', Sales join 'Drops unknown IDs', Stock balance 'Drops stock below 0'."
+          },
+          "data-pipeline-one-level": {
+            "answer": "yes",
+            "evidence": "All 15 cards are either S3 datasets or Glue jobs, with column subheads 'Dataset, Amazon S3' and 'Job, Glue'; no tables, columns or infrastructure detail appear on the route."
+          },
+          "data-pipeline-notation-key": {
+            "answer": "n/a",
+            "evidence": "No legend is shown: meaning is carried in place by arrow labels such as 'Clicks', 'Funnel', 'Sales', the column headers and the left row labels Clicks/Orders/Stock."
+          },
+          "data-pipeline-notation-in-place": {
+            "answer": "yes",
+            "evidence": "Every arrow names what it carries (Clicks, Orders, Stock, Funnel, Sales); the bold blue route with dark-filled cards runs orders_clean -> Sales join/Stock balance -> sales_daily/stock_daily, the relationship the title states; columns and rows are named where drawn."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All 15 nodes carry a bold name under the icon, e.g. clicks_raw, Order schema, orders_clean, Stock balance, funnel_daily."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Node names and subtitles are near-black on white; light icons sit on navy fills; grey column headers and grey arrow labels on white read at roughly 5:1 or better."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each name sits directly below its own card (e.g. 'Sales join' under the dark funnel card) and each route label like 'Funnel' is set inline on the arrow it names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels reuse the title's words: 'clean orders' appears as orders_clean with 'Orders' arrows, and 'daily sales'/'daily stock' match sales_daily/stock_daily fed by 'Sales' and 'Stock' arrows."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: labels are centred under square icon cards in a 5-column by 3-row pipeline grid."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only standard terms appear: 'Amazon S3' and 'Glue' are product names and 'IDs' in 'Drops unknown IDs' is common usage; no shortened forms were invented to fit."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold dark labels like 'stock_clean' on white, and blue 'Orders'/'Sales'/'Stock' route labels in saturated blue on white, all clear 4.5:1; the mid-grey arrow labels also read clearly against white."
           }
         }
       }

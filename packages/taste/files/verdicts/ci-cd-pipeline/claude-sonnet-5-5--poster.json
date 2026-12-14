@@ -1,7 +1,7 @@
 {
   "block": "ci-cd-pipeline",
   "variant": "poster",
-  "definition": "sha256:cebfd9d864a30beed21141eb78409a7b741734e2a8c30556c710de80a019b82f",
+  "definition": "sha256:e40e67590f11a5e2cd182bf4ac4050860ccb15b6d4d8857ab9374611fbd29da3",
   "checklist": "sha256:f4587b4940484f05ba63d757e54db4f1c50f3ef8046c76bfac97454d7cdb7f7b",
   "judge": {
     "vendor": "anthropic",
@@ -9,65 +9,65 @@
   },
   "date": "2026-12-14",
   "images": {
-    "house": "sha256:d6426abd2b1bbae0ab7e0743658b7305ab07bdf47bd3bc6ef24c7920b9857e06"
+    "house": "sha256:35a786375da7425b3873ecd60a40e153ff70fd8cebada1c8704dcf5cb8155611"
   },
   "answers": {
     "house": {
       "ci-cd-pipeline-release-stages": {
         "answer": "yes",
-        "evidence": "Columns Source, Build, Test gates, Deploy, Release run left to right: cart commit 3f9c2a1 (GitLab) to Image build (Jenkins), Unit tests and Image scan, Staging (Kubernetes), Argo canary, then Production, with tool names under each card."
+        "evidence": "Columns Source, Build, Test gates, Deploy, Release carry cart (GitLab) to Image build (Jenkins) to tests and scan, Staging, Argo canary and Production, with tools named on each card and edge."
       },
       "ci-cd-pipeline-versioned-artifact": {
         "answer": "yes",
-        "evidence": "Image build card says 'Tags cart:2.4'; the same cart:2.4 appears on the edge into Unit tests, on Staging 'Runs cart:2.4', on '5% to cart:2.4', on 'Promotes cart:2.4' and on Production 'Runs cart:2.4'."
+        "evidence": "Image build 'Tags cart:2.4' is the output, and cart:2.4 reappears on the Tests edge, Staging 'Runs cart:2.4', '5% to cart:2.4', 'Promotes cart:2.4' and Production."
       },
       "ci-cd-pipeline-test-gates": {
         "answer": "yes",
-        "evidence": "Unit tests card states 'All 1,240 pass' and Image scan states 'Finds 0 flaws'; edges 'Deploys image' and 'Clears image' lead from those gates into Staging, so passing lets the release progress. The Argo canary gate reads 'Errors under 0.1%' before Promotes."
+        "evidence": "Unit tests 'All 1,240 pass' and Image scan 'Finds 0 flaws' each have an outgoing arrow (Deploys image, Clears image) into Staging; Argo canary adds 'Errors under 0.1%'."
       },
       "ci-cd-pipeline-environment-lanes": {
         "answer": "yes",
-        "evidence": "Stage column headers run Source to Release, and two named horizontal lanes, Staging on top and Production below, hold the cards; the blue promotion route drops from Staging to Argo canary then Production in order."
+        "evidence": "Row labels Staging and Production hold the environments: Staging in the upper lane, then canary and Production in the lower lane, promoted in order."
       },
       "ci-cd-pipeline-release-focus": {
         "answer": "yes",
-        "evidence": "Every node is a delivery tool step, check or running environment (GitLab commit, Jenkins build, Docker scan, Kubernetes staging/production, Argo canary) and the blue highlighted route follows cart:2.4 named in the title through the 5% canary to Production."
+        "evidence": "The blue route Staging to Argo canary to Production follows the canary release in the title, and nodes are tools, checks and environments only."
       },
       "ci-cd-pipeline-notation-key": {
         "answer": "n/a",
-        "evidence": "No legend is shown: the poster has only a title, stage column headers, lane labels and cards with labelled grey and blue arrows, and no key box."
+        "evidence": "No legend appears; the slide has the title, five column headers and two lane labels only."
       },
       "ci-cd-pipeline-notation-in-place": {
         "answer": "yes",
-        "evidence": "Each arrow carries a label naming what it moves (Starts on push webhook, Tests cart:2.4, Scans image, Clears image, Promotes cart:2.4); the blue route is the cart:2.4 canary promotion from the title, and groups are named by the Staging and Production lane labels and the column headers."
+        "evidence": "Each connector names its action and tool (Starts on push webhook, Scans image Docker, Promotes cart:2.4 Argo CD); the blue lines are the canary path in the title; lanes are labelled at left."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "All eight nodes carry a visible bold name under the icon: cart, Image build, Unit tests, Image scan, Staging, Argo canary, Production."
+        "evidence": "Every card has a bold name: cart, Image build, Unit tests, Image scan, Staging, Argo canary, Production."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Bold names and detail lines are near-black navy on white, secondary tool names and edge labels are mid-grey on white (about 5:1 or better), and the blue edge labels are saturated blue on white, all readable at AA."
+        "evidence": "Dark bold names and grey tool names sit on white; blue '5% to cart:2.4' also reads clearly."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Edge labels sit inline on their arrows and name the action, e.g. 'Scans image Docker' on the arrow into Image scan and 'Promotes cart:2.4 Argo CD' on the arrow into Production, so each clearly belongs to one connection."
+        "evidence": "Edge labels like 'Clears image Docker' sit directly on the line from Image scan to Staging, so the thing and tool they name are clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels reuse the card wording: 'Scans image' matches the Image scan card, 'Tests cart:2.4' matches Unit tests, and 'Promotes cart:2.4' matches the Production 'Runs cart:2.4' text, with no differing synonyms."
+        "evidence": "The same words recur: 'cart:2.4' on edges and cards, 'Argo CD' for deploy edges, 'Staging' and 'Production' in both lane labels and cards."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no horizontal bars or category labels beside bars; the poster is a flow diagram of icon cards joined by arrows."
+        "evidence": "No horizontal bar chart; the slide is a pipeline of icon cards and arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Labels use full words (Starts on push webhook, Scans image, Clears image) and the only short forms are product names such as Argo CD and Jenkins that are also written on the cards, so none is invented to fit."
+        "evidence": "Only standard tool names (GitLab, Jenkins, Docker, Argo CD, Kubernetes) and the title's own 'canary'; no invented short forms."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Edge labels such as 'Scans image Docker' are mid-grey text on the white page, and '5% to cart:2.4' and 'Promotes' are bright blue on white; the label text sits in gaps of the arrows, giving contrast above 4.5:1 for the small text."
+        "evidence": "Grey edge text like 'Deploys image Argo CD' and tool lines like 'Jenkins' are legible against the white page."
       }
     }
   },
@@ -508,6 +508,74 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Grey edge labels and bright blue 'Promotes' and '5% to cart:2.4' labels read clearly against the white background."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:cebfd9d864a30beed21141eb78409a7b741734e2a8c30556c710de80a019b82f",
+      "checklist": "sha256:f4587b4940484f05ba63d757e54db4f1c50f3ef8046c76bfac97454d7cdb7f7b",
+      "images": {
+        "house": "sha256:d6426abd2b1bbae0ab7e0743658b7305ab07bdf47bd3bc6ef24c7920b9857e06"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "ci-cd-pipeline-release-stages": {
+            "answer": "yes",
+            "evidence": "Columns Source, Build, Test gates, Deploy, Release run left to right: cart commit 3f9c2a1 (GitLab) to Image build (Jenkins), Unit tests and Image scan, Staging (Kubernetes), Argo canary, then Production, with tool names under each card."
+          },
+          "ci-cd-pipeline-versioned-artifact": {
+            "answer": "yes",
+            "evidence": "Image build card says 'Tags cart:2.4'; the same cart:2.4 appears on the edge into Unit tests, on Staging 'Runs cart:2.4', on '5% to cart:2.4', on 'Promotes cart:2.4' and on Production 'Runs cart:2.4'."
+          },
+          "ci-cd-pipeline-test-gates": {
+            "answer": "yes",
+            "evidence": "Unit tests card states 'All 1,240 pass' and Image scan states 'Finds 0 flaws'; edges 'Deploys image' and 'Clears image' lead from those gates into Staging, so passing lets the release progress. The Argo canary gate reads 'Errors under 0.1%' before Promotes."
+          },
+          "ci-cd-pipeline-environment-lanes": {
+            "answer": "yes",
+            "evidence": "Stage column headers run Source to Release, and two named horizontal lanes, Staging on top and Production below, hold the cards; the blue promotion route drops from Staging to Argo canary then Production in order."
+          },
+          "ci-cd-pipeline-release-focus": {
+            "answer": "yes",
+            "evidence": "Every node is a delivery tool step, check or running environment (GitLab commit, Jenkins build, Docker scan, Kubernetes staging/production, Argo canary) and the blue highlighted route follows cart:2.4 named in the title through the 5% canary to Production."
+          },
+          "ci-cd-pipeline-notation-key": {
+            "answer": "n/a",
+            "evidence": "No legend is shown: the poster has only a title, stage column headers, lane labels and cards with labelled grey and blue arrows, and no key box."
+          },
+          "ci-cd-pipeline-notation-in-place": {
+            "answer": "yes",
+            "evidence": "Each arrow carries a label naming what it moves (Starts on push webhook, Tests cart:2.4, Scans image, Clears image, Promotes cart:2.4); the blue route is the cart:2.4 canary promotion from the title, and groups are named by the Staging and Production lane labels and the column headers."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All eight nodes carry a visible bold name under the icon: cart, Image build, Unit tests, Image scan, Staging, Argo canary, Production."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Bold names and detail lines are near-black navy on white, secondary tool names and edge labels are mid-grey on white (about 5:1 or better), and the blue edge labels are saturated blue on white, all readable at AA."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Edge labels sit inline on their arrows and name the action, e.g. 'Scans image Docker' on the arrow into Image scan and 'Promotes cart:2.4 Argo CD' on the arrow into Production, so each clearly belongs to one connection."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels reuse the card wording: 'Scans image' matches the Image scan card, 'Tests cart:2.4' matches Unit tests, and 'Promotes cart:2.4' matches the Production 'Runs cart:2.4' text, with no differing synonyms."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars or category labels beside bars; the poster is a flow diagram of icon cards joined by arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Labels use full words (Starts on push webhook, Scans image, Clears image) and the only short forms are product names such as Argo CD and Jenkins that are also written on the cards, so none is invented to fit."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Edge labels such as 'Scans image Docker' are mid-grey text on the white page, and '5% to cart:2.4' and 'Promotes' are bright blue on white; the label text sits in gaps of the arrows, giving contrast above 4.5:1 for the small text."
           }
         }
       }

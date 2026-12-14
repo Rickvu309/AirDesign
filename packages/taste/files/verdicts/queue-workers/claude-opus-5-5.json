@@ -1,6 +1,6 @@
 {
   "block": "queue-workers",
-  "definition": "sha256:2f70e08e884280889ea3ed534c286b0682e391a668538f2d57cec47b89ea7832",
+  "definition": "sha256:20eb66e7fe9e185dc192b8a810e66d9f754420069eb35d9a4db46a1af090cd68",
   "checklist": "sha256:2f1e1e133064852c3afbac0f1b842c594e7ea9df5b84b160c1d1ec52090ee359",
   "judge": {
     "vendor": "anthropic",
@@ -8,57 +8,57 @@
   },
   "date": "2026-12-14",
   "images": {
-    "house": "sha256:80029f1117b214adcdf746218ce0a77a7f8a9cada1e3435cf0659829a4313972"
+    "house": "sha256:39a503bee55f24d51a40bbd727f7fdded221c6a8576d81cfc12ac3605f25e717"
   },
   "answers": {
     "house": {
       "queue-workers-one-work-queue": {
         "answer": "yes",
-        "evidence": "The single invoice-jobs Service Bus queue feeds Worker 1 and Worker 2, both App Service, inside the grey panel tabbed 'Competing workers'."
+        "evidence": "The single 'invoice-jobs' Service Bus queue feeds a grey panel tabbed 'Competing workers' holding the identical gear-icon Worker 1 and Worker 2 (both App Service)."
       },
       "queue-workers-one-message": {
         "answer": "yes",
-        "evidence": "Each link from invoice-jobs to a worker is captioned 'One job HTTPS', signalling that a delivery goes to just one worker in the pool."
+        "evidence": "Each of the two arrows from invoice-jobs is labelled 'One job HTTPS', which shows that a delivery goes to just one worker in the pool."
       },
       "queue-workers-retry-same-queue": {
         "answer": "yes",
-        "evidence": "A blue arrow from the bottom of the worker panel returns up into invoice-jobs, labelled 'Visible again after 30 s HTTPS', naming the visibility timeout that re-releases the job."
+        "evidence": "A blue line from the bottom of the workers panel returns to invoice-jobs and is labelled 'Visible again after 30 s HTTPS', which states the visibility-timeout condition."
       },
       "queue-workers-dead-letter": {
         "answer": "yes",
-        "evidence": "A separate blue branch from the worker panel to dead-invoices (Queue, Service Bus) under the Dead letter header is labelled 'Failed on 5th receive HTTPS'."
+        "evidence": "A separate blue arrow, 'Failed on 5th receive HTTPS', leads out of the worker pool to the 'dead-invoices' Queue in the 'Dead letter' column."
       },
       "queue-workers-failure-branches": {
         "answer": "yes",
-        "evidence": "Normal delivery is grey 'One job HTTPS'; retry is the blue 'Visible again after 30 s' loop back to the queue; the terminal branch is the blue 'Failed on 5th receive' exit to dead-invoices."
+        "evidence": "Normal delivery is the grey 'One job' lines, retry is the blue 'Visible again after 30 s' loop back, and the terminal branch is the blue 'Failed on 5th receive' line into dead-invoices. Each is distinguished by its label."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "All four nodes are named in bold: invoice-jobs, Worker 1, Worker 2, dead-invoices."
+        "evidence": "The four nodes are named invoice-jobs, Worker 1, Worker 2 and dead-invoices."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Black names on white and on the pale grey worker panel, with grey 'App Service' subtitles still above 4.5:1."
+        "evidence": "'Worker 1' and 'Worker 2' are bold black on the pale grey panel, and 'invoice-jobs' and 'dead-invoices' are black on white, all at high contrast."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each caption sits in its own line, e.g. 'Failed on 5th receive HTTPS' only on the elbow into dead-invoices."
+        "evidence": "'Failed on 5th receive' sits on the only line into dead-invoices, and each 'One job HTTPS' sits on its own elbow into Worker 1 or Worker 2."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels repeat the title wording: 'Visible again after 30 s' and 'Failed on 5th receive' match 'Visible again after 30 s, dead letter on 5th receive'."
+        "evidence": "The title's 'Visible again after 30 s' and 'dead letter on 5th receive' are repeated as the retry label, the 'Dead letter' column and 'Failed on 5th receive'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: a queue, two worker tiles in a panel and a dead-letter queue joined by arrows."
+        "evidence": "There are no horizontal bars: a queue icon, two worker cards in a panel and a dead-letter icon are linked by arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only the standard unit 's' for seconds (also used in the title) and HTTPS appear; no new abbreviation is coined."
+        "evidence": "The only short forms are 's' for seconds in '30 s' (the title uses the same) and HTTPS. No new shorthand is created for space."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Grey 'One job HTTPS' captions on white and on pale grey, and the blue retry and failure captions, all read above 4.5:1."
+        "evidence": "The bold blue 'Visible again after 30 s HTTPS' and 'Failed on 5th' on white, and the grey 'One job HTTPS', are dark enough for AA."
       }
     }
   },
@@ -331,6 +331,66 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Grey labels like 'One job HTTPS' are dark slate on white and blue 'Visible again' sits on white with strong contrast."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:2f70e08e884280889ea3ed534c286b0682e391a668538f2d57cec47b89ea7832",
+      "checklist": "sha256:2f1e1e133064852c3afbac0f1b842c594e7ea9df5b84b160c1d1ec52090ee359",
+      "images": {
+        "house": "sha256:80029f1117b214adcdf746218ce0a77a7f8a9cada1e3435cf0659829a4313972"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "queue-workers-one-work-queue": {
+            "answer": "yes",
+            "evidence": "The single invoice-jobs Service Bus queue feeds Worker 1 and Worker 2, both App Service, inside the grey panel tabbed 'Competing workers'."
+          },
+          "queue-workers-one-message": {
+            "answer": "yes",
+            "evidence": "Each link from invoice-jobs to a worker is captioned 'One job HTTPS', signalling that a delivery goes to just one worker in the pool."
+          },
+          "queue-workers-retry-same-queue": {
+            "answer": "yes",
+            "evidence": "A blue arrow from the bottom of the worker panel returns up into invoice-jobs, labelled 'Visible again after 30 s HTTPS', naming the visibility timeout that re-releases the job."
+          },
+          "queue-workers-dead-letter": {
+            "answer": "yes",
+            "evidence": "A separate blue branch from the worker panel to dead-invoices (Queue, Service Bus) under the Dead letter header is labelled 'Failed on 5th receive HTTPS'."
+          },
+          "queue-workers-failure-branches": {
+            "answer": "yes",
+            "evidence": "Normal delivery is grey 'One job HTTPS'; retry is the blue 'Visible again after 30 s' loop back to the queue; the terminal branch is the blue 'Failed on 5th receive' exit to dead-invoices."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All four nodes are named in bold: invoice-jobs, Worker 1, Worker 2, dead-invoices."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Black names on white and on the pale grey worker panel, with grey 'App Service' subtitles still above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each caption sits in its own line, e.g. 'Failed on 5th receive HTTPS' only on the elbow into dead-invoices."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels repeat the title wording: 'Visible again after 30 s' and 'Failed on 5th receive' match 'Visible again after 30 s, dead letter on 5th receive'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: a queue, two worker tiles in a panel and a dead-letter queue joined by arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only the standard unit 's' for seconds (also used in the title) and HTTPS appear; no new abbreviation is coined."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey 'One job HTTPS' captions on white and on pale grey, and the blue retry and failure captions, all read above 4.5:1."
           }
         }
       }

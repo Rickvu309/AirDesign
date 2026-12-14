@@ -59,7 +59,9 @@ export function serviceLook(
         ? "{size.24}"
         : "{size.28}"
       : small
-        ? "{part.node.tile.name.compact}"
+        ? kit.number("{sizing.stageService.middle}") > 0
+          ? "{size.28}"
+          : "{part.node.tile.name.compact}"
         : "{part.node.tile.name}"
   return {
     form,

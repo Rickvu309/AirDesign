@@ -1,6 +1,6 @@
 {
   "block": "agent-architecture",
-  "definition": "sha256:f97345f0223ee156d883b0992c3f67551dc5622cd3ea2cb49fe6b7c278096fbb",
+  "definition": "sha256:52b031bb4d5e02797587ac8c67583cc336efc5fcd6d1068f43fdc17ba785601b",
   "checklist": "sha256:e627acab4d189984c31b3d8f2cd0dd8d2caa2a3f919213d5f77651155bfd9a70",
   "judge": {
     "vendor": "anthropic",
@@ -8,65 +8,65 @@
   },
   "date": "2026-12-14",
   "images": {
-    "house": "sha256:240ba2f1a71a13e607c71b601ab5eda0ef5252021c4970204fc97dee6252a6fd"
+    "house": "sha256:e3d3abe7cf4bb654fd86bf891ddf73591853ea1ac8a6359896e351b34d80d561"
   },
   "answers": {
     "house": {
       "agent-architecture-one-decider": {
         "answer": "yes",
-        "evidence": "The Support agent card ('Chooses the next action, AgentCore') sits alone in the Agent column; Reasoning model, Order lookup and Session memory are reached only from it by model call, tool call and memory read/write routes."
+        "evidence": "The 'Support agent' card (AgentCore) is captioned 'Chooses the next action', and it sends the model call to Reasoning model (Claude), the tool call to Order lookup and the memory read/write to Session memory."
       },
       "agent-architecture-typed-access": {
         "answer": "yes",
-        "evidence": "Routes are suffixed by type: 'Send order ID tool call' and 'Return status tool result' to Order lookup, versus 'Read order history memory read' and 'Save order history memory write' to Session memory, each naming its purpose."
+        "evidence": "Each route is typed with a purpose: 'Send order ID tool call', 'Return status tool result', 'Read order history memory read' and 'Save order history memory write'."
       },
       "agent-architecture-result-loop": {
         "answer": "yes",
-        "evidence": "'Return status tool result' runs from under Order lookup along the bottom and up into the Support agent card, the same card that issued 'Send order ID tool call'."
+        "evidence": "The grey 'Return status tool result' line runs from Order lookup along the bottom and arrows up into the same Support agent card that sent 'Send order ID tool call'."
       },
       "agent-architecture-guardrail-checkpoint": {
         "answer": "yes",
-        "evidence": "Content filter (shield icon, 'Blocks unsafe prompts, Guardrail, Bedrock') sits on the Chat prompt HTTPS route between Support chat and the agent, passing on a 'Screened prompt'."
+        "evidence": "The shield-icon 'Content filter' (Guardrail, Bedrock, 'Blocks unsafe prompts') sits on the Chat prompt route, between Support chat and the 'Screened prompt' going into the agent."
       },
       "agent-architecture-focus": {
         "answer": "yes",
-        "evidence": "Only six functional parts appear (chat, filter, agent, model, one Order lookup tool, session memory) and the single tool path matches the title's 'its model, memory and tool'."
+        "evidence": "There are six functional cards (chat, filter, agent, memory, model, order lookup) and only one tool path, Order lookup, which matches the single 'tool' in the title."
       },
       "agent-architecture-notation-key": {
         "answer": "n/a",
-        "evidence": "No legend is drawn; meaning is carried by route captions such as 'Request plan model call' and the column headers Entry, Inputs, Agent, Model and tools."
+        "evidence": "There is no legend: the diagram explains its blue versus grey routes with in-line labels such as 'Request plan model call', and names its columns Entry/Inputs/Agent/Model and tools."
       },
       "agent-architecture-notation-in-place": {
         "answer": "yes",
-        "evidence": "Every arrow has a caption (e.g. 'Chat prompt HTTPS', 'Return status tool result'); the bold blue routes are the agent's own model, tool and memory-write calls named in the title; columns are headed Entry, Inputs, Agent, Model and tools."
+        "evidence": "Every route carries a label (e.g. 'Chat prompt HTTPS', 'Screened prompt AgentCore'). The bold blue routes are the agent's model call, tool call and memory write, which is what the title says. Columns are headed Entry, Inputs, Agent, Model and tools."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "All six icon tiles carry bold names below them: Support chat, Content filter, Session memory, Support agent, Reasoning model, Order lookup."
+        "evidence": "All six icons have bold names under them: Support chat, Content filter, Support agent, Session memory, Reasoning model, Order lookup."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Node names are near-black bold on white and descriptions are dark grey on white, all well above 4.5:1."
+        "evidence": "The node names are near-black bold on white, and the mid-grey service lines such as 'DynamoDB' and 'AWS Lambda' are dark enough grey on white to read well above 4.5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each caption sits on its own line, e.g. 'Read order history memory read' on the line from Session memory into Support agent, so its target is unambiguous."
+        "evidence": "Each route label sits right on its line, e.g. 'Send order ID tool call' on the blue elbow into Order lookup, and each node's name sits directly under its icon."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels reuse the node wording: 'Save order history' matches Session memory's 'Keeps order history', and 'Return status' matches Order lookup's 'Gets order status'."
+        "evidence": "The title says 'model, memory and tool', and the labels use the same plain words: 'Reasoning model', 'Session memory', 'tool call', 'tool result'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: this is a node-and-arrow architecture diagram with captions on connector lines."
+        "evidence": "There are no horizontal bars: this is a node-and-arrow diagram of six icon cards with elbow connectors."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The only abbreviations are standard HTTPS, ID and AWS; product names like AgentCore, DynamoDB and Bedrock are spelled out rather than shortened."
+        "evidence": "The only short forms are standard ones, 'HTTPS' on the chat route and 'ID' in 'Send order ID'. Nothing is abbreviated just to make a label fit."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Grey connector captions on white and saturated blue captions like 'Send order ID' on white both read at roughly 5:1 or better."
+        "evidence": "The blue route labels such as 'Save order history memory write' are bold saturated blue on white, and the grey labels like 'Return status tool result' are dark grey on white. Both read clearly at AA."
       }
     }
   },
@@ -427,6 +427,74 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Grey route labels like 'Screened prompt' are dark slate on white, and the blue bold labels like 'Request plan' are saturated blue on white, both readable above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:f97345f0223ee156d883b0992c3f67551dc5622cd3ea2cb49fe6b7c278096fbb",
+      "checklist": "sha256:e627acab4d189984c31b3d8f2cd0dd8d2caa2a3f919213d5f77651155bfd9a70",
+      "images": {
+        "house": "sha256:240ba2f1a71a13e607c71b601ab5eda0ef5252021c4970204fc97dee6252a6fd"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "agent-architecture-one-decider": {
+            "answer": "yes",
+            "evidence": "The Support agent card ('Chooses the next action, AgentCore') sits alone in the Agent column; Reasoning model, Order lookup and Session memory are reached only from it by model call, tool call and memory read/write routes."
+          },
+          "agent-architecture-typed-access": {
+            "answer": "yes",
+            "evidence": "Routes are suffixed by type: 'Send order ID tool call' and 'Return status tool result' to Order lookup, versus 'Read order history memory read' and 'Save order history memory write' to Session memory, each naming its purpose."
+          },
+          "agent-architecture-result-loop": {
+            "answer": "yes",
+            "evidence": "'Return status tool result' runs from under Order lookup along the bottom and up into the Support agent card, the same card that issued 'Send order ID tool call'."
+          },
+          "agent-architecture-guardrail-checkpoint": {
+            "answer": "yes",
+            "evidence": "Content filter (shield icon, 'Blocks unsafe prompts, Guardrail, Bedrock') sits on the Chat prompt HTTPS route between Support chat and the agent, passing on a 'Screened prompt'."
+          },
+          "agent-architecture-focus": {
+            "answer": "yes",
+            "evidence": "Only six functional parts appear (chat, filter, agent, model, one Order lookup tool, session memory) and the single tool path matches the title's 'its model, memory and tool'."
+          },
+          "agent-architecture-notation-key": {
+            "answer": "n/a",
+            "evidence": "No legend is drawn; meaning is carried by route captions such as 'Request plan model call' and the column headers Entry, Inputs, Agent, Model and tools."
+          },
+          "agent-architecture-notation-in-place": {
+            "answer": "yes",
+            "evidence": "Every arrow has a caption (e.g. 'Chat prompt HTTPS', 'Return status tool result'); the bold blue routes are the agent's own model, tool and memory-write calls named in the title; columns are headed Entry, Inputs, Agent, Model and tools."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All six icon tiles carry bold names below them: Support chat, Content filter, Session memory, Support agent, Reasoning model, Order lookup."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Node names are near-black bold on white and descriptions are dark grey on white, all well above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each caption sits on its own line, e.g. 'Read order history memory read' on the line from Session memory into Support agent, so its target is unambiguous."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels reuse the node wording: 'Save order history' matches Session memory's 'Keeps order history', and 'Return status' matches Order lookup's 'Gets order status'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: this is a node-and-arrow architecture diagram with captions on connector lines."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The only abbreviations are standard HTTPS, ID and AWS; product names like AgentCore, DynamoDB and Bedrock are spelled out rather than shortened."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey connector captions on white and saturated blue captions like 'Send order ID' on white both read at roughly 5:1 or better."
           }
         }
       }

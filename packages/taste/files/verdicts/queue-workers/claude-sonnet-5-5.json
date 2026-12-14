@@ -1,6 +1,6 @@
 {
   "block": "queue-workers",
-  "definition": "sha256:2f70e08e884280889ea3ed534c286b0682e391a668538f2d57cec47b89ea7832",
+  "definition": "sha256:20eb66e7fe9e185dc192b8a810e66d9f754420069eb35d9a4db46a1af090cd68",
   "checklist": "sha256:2f1e1e133064852c3afbac0f1b842c594e7ea9df5b84b160c1d1ec52090ee359",
   "judge": {
     "vendor": "anthropic",
@@ -8,57 +8,57 @@
   },
   "date": "2026-12-14",
   "images": {
-    "house": "sha256:80029f1117b214adcdf746218ce0a77a7f8a9cada1e3435cf0659829a4313972"
+    "house": "sha256:39a503bee55f24d51a40bbd727f7fdded221c6a8576d81cfc12ac3605f25e717"
   },
   "answers": {
     "house": {
       "queue-workers-one-work-queue": {
         "answer": "yes",
-        "evidence": "The single invoice-jobs (Service Bus) queue feeds Worker 1 and Worker 2 inside one shaded group named Competing workers."
+        "evidence": "One queue, invoice-jobs (Service Bus), feeds Worker 1 and Worker 2, grouped in a grey panel tabbed 'Competing workers'."
       },
       "queue-workers-one-message": {
         "answer": "yes",
-        "evidence": "Two separate edges from invoice-jobs, each labelled \"One job HTTPS\", go to Worker 1 and Worker 2, so each delivery goes to one worker."
+        "evidence": "Two separate edges from invoice-jobs, each labelled 'One job HTTPS', go to Worker 1 and Worker 2, showing one job per worker per attempt."
       },
       "queue-workers-retry-same-queue": {
         "answer": "yes",
-        "evidence": "The blue line \"Visible again after 30 s HTTPS\" leaves the worker group and returns with an arrowhead into invoice-jobs."
+        "evidence": "A blue route from the worker panel loops under the diagram and arrows back into invoice-jobs, labelled 'Visible again after 30 s HTTPS'."
       },
       "queue-workers-dead-letter": {
         "answer": "yes",
-        "evidence": "A separate blue exit to dead-invoices (Queue, Service Bus) is labelled \"Failed on 5th receive HTTPS\" under the Dead letter header."
+        "evidence": "A separate dead-invoices queue with an archive-x icon receives the blue edge 'Failed on 5th receive HTTPS', stating the receive limit."
       },
       "queue-workers-failure-branches": {
         "answer": "yes",
-        "evidence": "Grey \"One job\" edges show normal delivery, the retry edge is labelled \"Visible again after 30 s\" and the dead-letter edge \"Failed on 5th receive\", distinct by text and destination."
+        "evidence": "Normal delivery is grey 'One job' edges, retry is the lower return labelled 'Visible again after 30 s', and the dead-letter exit is the right-hand 'Failed on 5th receive' edge."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Bold names under icons: invoice-jobs, Worker 1, Worker 2, dead-invoices."
+        "evidence": "invoice-jobs, Worker 1, Worker 2 and dead-invoices each have a bold name under their icon."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Near-black bold names and dark grey service names on white or very light grey group fill."
+        "evidence": "Bold dark names and grey service lines on white or pale grey panel read clearly."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Edge labels sit in line gaps beside their arrows, so \"Failed on 5th receive\" is clearly on the line leaving the worker group toward dead-invoices."
+        "evidence": "The blue 'Failed on 5th receive HTTPS' label sits on the short line into dead-invoices, clearly naming that branch."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Title's \"dead letter\" and \"5th receive\" match the Dead letter header and the edge \"Failed on 5th receive\"."
+        "evidence": "Title phrases 'dead letter' and '30 s' match the column header 'Dead letter' and the edge 'Visible again after 30 s'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: a queue, a worker group and a dead-letter queue joined by arrows."
+        "evidence": "No horizontal bars; a queue, two workers and a dead-letter queue joined by arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only Service Bus, App Service and HTTPS appear, plus \"30 s\" for seconds; no coined abbreviation."
+        "evidence": "The only short form is '30 s', a unit in the title itself; HTTPS and Service Bus are standard names."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Blue retry and failure labels are bold blue on white and grey \"One job\" labels are dark slate on white."
+        "evidence": "Grey 'One job HTTPS' and bold blue retry label on white remain legible."
       }
     }
   },
@@ -331,6 +331,66 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Grey labels and bold blue 'Visible again' are readable on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:2f70e08e884280889ea3ed534c286b0682e391a668538f2d57cec47b89ea7832",
+      "checklist": "sha256:2f1e1e133064852c3afbac0f1b842c594e7ea9df5b84b160c1d1ec52090ee359",
+      "images": {
+        "house": "sha256:80029f1117b214adcdf746218ce0a77a7f8a9cada1e3435cf0659829a4313972"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "queue-workers-one-work-queue": {
+            "answer": "yes",
+            "evidence": "The single invoice-jobs (Service Bus) queue feeds Worker 1 and Worker 2 inside one shaded group named Competing workers."
+          },
+          "queue-workers-one-message": {
+            "answer": "yes",
+            "evidence": "Two separate edges from invoice-jobs, each labelled \"One job HTTPS\", go to Worker 1 and Worker 2, so each delivery goes to one worker."
+          },
+          "queue-workers-retry-same-queue": {
+            "answer": "yes",
+            "evidence": "The blue line \"Visible again after 30 s HTTPS\" leaves the worker group and returns with an arrowhead into invoice-jobs."
+          },
+          "queue-workers-dead-letter": {
+            "answer": "yes",
+            "evidence": "A separate blue exit to dead-invoices (Queue, Service Bus) is labelled \"Failed on 5th receive HTTPS\" under the Dead letter header."
+          },
+          "queue-workers-failure-branches": {
+            "answer": "yes",
+            "evidence": "Grey \"One job\" edges show normal delivery, the retry edge is labelled \"Visible again after 30 s\" and the dead-letter edge \"Failed on 5th receive\", distinct by text and destination."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Bold names under icons: invoice-jobs, Worker 1, Worker 2, dead-invoices."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black bold names and dark grey service names on white or very light grey group fill."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Edge labels sit in line gaps beside their arrows, so \"Failed on 5th receive\" is clearly on the line leaving the worker group toward dead-invoices."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title's \"dead letter\" and \"5th receive\" match the Dead letter header and the edge \"Failed on 5th receive\"."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: a queue, a worker group and a dead-letter queue joined by arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only Service Bus, App Service and HTTPS appear, plus \"30 s\" for seconds; no coined abbreviation."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Blue retry and failure labels are bold blue on white and grey \"One job\" labels are dark slate on white."
           }
         }
       }

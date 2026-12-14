@@ -1,6 +1,6 @@
 {
   "block": "streaming-pipeline",
-  "definition": "sha256:8dbf38bd80903c19729b874ec8fa59eec9dafbe1eb89ba03916c6c0c4101a948",
+  "definition": "sha256:f772ece627715d208a7c654cbc1fb2c7b5d297ab89e4a7a9e91195e5624ca03f",
   "checklist": "sha256:002c0f5a84aa4dbb7af094e086ea15b6bfe93c55b2c11707a63e3679fad38474",
   "judge": {
     "vendor": "anthropic",
@@ -8,73 +8,73 @@
   },
   "date": "2026-12-14",
   "images": {
-    "house": "sha256:fdc3dca32fe77db37a960a9ea2ba5d9a442a2f9d1f0458f97c1d170474eb2ab7"
+    "house": "sha256:dbaa825f6fdfbb1979f7634008b5441521e94b0659febd37a6d327601e7c42cd"
   },
   "answers": {
     "house": {
       "streaming-pipeline-titled-path": {
         "answer": "yes",
-        "evidence": "The title 'Each sessionizer member owns one clickstream partition' names the clickstream topic the page clicks flow through."
+        "evidence": "The title 'Each sessionizer member owns one clickstream partition' names the continuous clickstream that Click tracker produces as 'Page clicks Kafka'."
       },
       "streaming-pipeline-keyed-lanes": {
         "answer": "yes",
-        "evidence": "The grey clickstream panel states 'Topic keyed by session_id' and stacks two named partitions, clickstream-0 and clickstream-1, as parallel rows."
+        "evidence": "The grey panel tabbed 'clickstream' says 'Topic keyed by session_id', and its partitions clickstream-0 and clickstream-1 are stacked as two parallel rows, each with its own lane to the right."
       },
       "streaming-pipeline-group-mapping": {
         "answer": "yes",
-        "evidence": "Blue 'Read assigned partition Kafka' arrows pair clickstream-0 with sessionizer-1 and clickstream-1 with sessionizer-2, one member per partition under the sessionizer header."
+        "evidence": "Under the 'sessionizer' group heading, the blue 'Read assigned partition Kafka' lines pair clickstream-0 with sessionizer-1 and clickstream-1 with sessionizer-2 (each a 'Member, Fargate')."
       },
       "streaming-pipeline-retention": {
         "answer": "yes",
-        "evidence": "'Retention: 7 days' is printed inside the clickstream topic panel directly under the partition key line."
+        "evidence": "'Retention: 7 days' is printed at the top of the clickstream topic panel, directly under the partition-key note."
       },
       "streaming-pipeline-window": {
         "answer": "yes",
-        "evidence": "Above the sessionizer members the text reads 'Window: 5-minute event time by session_id', giving the grouping key and the event-time basis."
+        "evidence": "Above the sessionizer members it reads 'Window: 5-minute event time by session_id', which gives the grouping key (session_id) and the time basis (event time)."
       },
       "streaming-pipeline-checkpoint": {
         "answer": "n/a",
-        "evidence": "No checkpoint is shown: the only processing policy is the 5-minute event-time window over session_id above the sessionizer members."
+        "evidence": "No checkpoint is shown: the only operator policy is the 'Window: 5-minute event time' note over the sessionizer, with no state store or offset snapshot drawn."
       },
       "streaming-pipeline-processing-policy": {
         "answer": "yes",
-        "evidence": "The sessionizer column carries its window policy 'Window: 5-minute event time by session_id' on the continuous path after the partitions."
+        "evidence": "The sessionizer operator on the continuous path has its window policy, 'Window: 5-minute event time by session_id', directly above its two members."
       },
       "streaming-pipeline-notation-key": {
         "answer": "n/a",
-        "evidence": "No legend is drawn; the topic panel is named by its 'clickstream' tab and links carry captions like 'Page clicks Kafka'."
+        "evidence": "There is no legend: the blue partition-assignment lines and the grey 'Page clicks Kafka' line are explained by their own labels, and the topic panel has a 'clickstream' tab."
       },
       "streaming-pipeline-notation-in-place": {
         "answer": "yes",
-        "evidence": "Links name their content ('Page clicks Kafka', 'Read assigned partition Kafka'), the blue links are the partition ownership the title states, and groups are named by the clickstream tab and the Producer and sessionizer headers."
+        "evidence": "Each line names what it carries ('Page clicks Kafka', 'Read assigned partition Kafka'). The two blue lines are the member-owns-partition assignment in the title. The topic panel is tabbed 'clickstream' and the member column is headed 'sessionizer'."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "All five nodes are named: Click tracker, clickstream-0, clickstream-1, sessionizer-1, sessionizer-2."
+        "evidence": "The five nodes are named Click tracker, clickstream-0, clickstream-1, sessionizer-1 and sessionizer-2."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Black names on white and on the pale grey topic panel exceed 4.5:1."
+        "evidence": "The partition names are bold black on the pale grey topic panel, and the member and tracker names are black on white, all far above 4.5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each 'Read assigned partition Kafka' caption sits on its own horizontal link, one per partition-member pair."
+        "evidence": "The 'Retention: 7 days' and key notes sit inside the clickstream panel above its partitions, while the 'Window' note sits above the sessionizer column, so each policy clearly belongs to its own node."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels reuse the node terms: 'partition' in 'Read assigned partition' matches 'Partition, Kafka' and the title's 'one clickstream partition'."
+        "evidence": "The title's 'sessionizer member', 'clickstream' and 'partition' match the labels 'Member, Fargate', the 'clickstream' tab and 'Partition, Kafka'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: a producer, two partition tiles and two member tiles joined by arrows."
+        "evidence": "There are no horizontal bars: a producer, two partition icons and two member gear icons are linked by arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations are coined; session_id is a field name and Kafka and Fargate are product names."
+        "evidence": "No abbreviations are used. session_id is a field name, and Kafka and Fargate are product names, so nothing is shortened to fit."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Blue 'Read assigned' and grey 'partition Kafka' captions on white, and black panel text on pale grey, all read above 4.5:1."
+        "evidence": "The bold blue 'Read assigned' and grey 'partition Kafka' on white, and the black 'Retention: 7 days' on the light grey panel, all read at AA."
       }
     }
   },
@@ -399,6 +399,82 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Grey 'Page clicks Kafka' is dark slate on white and blue 'Read assigned partition' is strong blue on white, both AA-legible."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:8dbf38bd80903c19729b874ec8fa59eec9dafbe1eb89ba03916c6c0c4101a948",
+      "checklist": "sha256:002c0f5a84aa4dbb7af094e086ea15b6bfe93c55b2c11707a63e3679fad38474",
+      "images": {
+        "house": "sha256:fdc3dca32fe77db37a960a9ea2ba5d9a442a2f9d1f0458f97c1d170474eb2ab7"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "streaming-pipeline-titled-path": {
+            "answer": "yes",
+            "evidence": "The title 'Each sessionizer member owns one clickstream partition' names the clickstream topic the page clicks flow through."
+          },
+          "streaming-pipeline-keyed-lanes": {
+            "answer": "yes",
+            "evidence": "The grey clickstream panel states 'Topic keyed by session_id' and stacks two named partitions, clickstream-0 and clickstream-1, as parallel rows."
+          },
+          "streaming-pipeline-group-mapping": {
+            "answer": "yes",
+            "evidence": "Blue 'Read assigned partition Kafka' arrows pair clickstream-0 with sessionizer-1 and clickstream-1 with sessionizer-2, one member per partition under the sessionizer header."
+          },
+          "streaming-pipeline-retention": {
+            "answer": "yes",
+            "evidence": "'Retention: 7 days' is printed inside the clickstream topic panel directly under the partition key line."
+          },
+          "streaming-pipeline-window": {
+            "answer": "yes",
+            "evidence": "Above the sessionizer members the text reads 'Window: 5-minute event time by session_id', giving the grouping key and the event-time basis."
+          },
+          "streaming-pipeline-checkpoint": {
+            "answer": "n/a",
+            "evidence": "No checkpoint is shown: the only processing policy is the 5-minute event-time window over session_id above the sessionizer members."
+          },
+          "streaming-pipeline-processing-policy": {
+            "answer": "yes",
+            "evidence": "The sessionizer column carries its window policy 'Window: 5-minute event time by session_id' on the continuous path after the partitions."
+          },
+          "streaming-pipeline-notation-key": {
+            "answer": "n/a",
+            "evidence": "No legend is drawn; the topic panel is named by its 'clickstream' tab and links carry captions like 'Page clicks Kafka'."
+          },
+          "streaming-pipeline-notation-in-place": {
+            "answer": "yes",
+            "evidence": "Links name their content ('Page clicks Kafka', 'Read assigned partition Kafka'), the blue links are the partition ownership the title states, and groups are named by the clickstream tab and the Producer and sessionizer headers."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All five nodes are named: Click tracker, clickstream-0, clickstream-1, sessionizer-1, sessionizer-2."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Black names on white and on the pale grey topic panel exceed 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each 'Read assigned partition Kafka' caption sits on its own horizontal link, one per partition-member pair."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels reuse the node terms: 'partition' in 'Read assigned partition' matches 'Partition, Kafka' and the title's 'one clickstream partition'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: a producer, two partition tiles and two member tiles joined by arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations are coined; session_id is a field name and Kafka and Fargate are product names."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Blue 'Read assigned' and grey 'partition Kafka' captions on white, and black panel text on pale grey, all read above 4.5:1."
           }
         }
       }

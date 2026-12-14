@@ -1,6 +1,6 @@
 {
   "block": "data-pipeline",
-  "definition": "sha256:de03d11eb0ef34b01273edfaedfc3395b9d4cf4f66068f8debda9c66f0d8b07a",
+  "definition": "sha256:3c0feef5b9b13bae300062cbc1248e08bd6cfe474edcbdff68471b858aa31e2c",
   "checklist": "sha256:20fd19601a0311f5f7a68f0513a9d1228024ed820030ba2699840cdb5df9a1d8",
   "judge": {
     "vendor": "anthropic",
@@ -8,69 +8,69 @@
   },
   "date": "2026-12-14",
   "images": {
-    "house": "sha256:904224719dc41b30cd222ef38e124642ca42b06e4912b89c0d01959ef8ef3acd"
+    "house": "sha256:821edaa837e68e7d8ac20099f214f73cd280b56cd49f3a1fb9bb02eff64ca20b"
   },
   "answers": {
     "house": {
       "data-pipeline-titled-path": {
         "answer": "yes",
-        "evidence": "Title 'Tax events enrich point-of-sale orders' names the workload: point-of-sale orders joined with tax events."
+        "evidence": "The title 'Tax events enrich point-of-sale orders' names both the datasets and the enrichment outcome that the blue route follows."
       },
       "data-pipeline-stage-semantics": {
         "answer": "yes",
-        "evidence": "Columns Bronze intake (raw S3 datasets), Quality checks (Glue jobs) and Silver storage (clean S3 datasets) group parts by role and the blue route runs left to right through them."
+        "evidence": "The three column headings, Bronze intake, Quality checks and Silver storage, sort the S3 datasets and Glue jobs by role, and the route runs left to right from raw stores through jobs to clean stores."
       },
       "data-pipeline-lineage": {
         "answer": "yes",
-        "evidence": "Cylinder stores orders_raw and tax_raw feed the checklist job Order schema and filter job Duplicate removal, which write the separate stores orders_clean and tax_clean."
+        "evidence": "Datasets orders_raw and tax_raw are drawn as cylinder stores, distinct from the 'Order schema' (Glue) and 'Duplicate removal' (Glue Spark) job cards, and they lead to the outputs orders_clean and tax_clean."
       },
       "data-pipeline-fan-in-out": {
         "answer": "yes",
-        "evidence": "Each of the three columns has two named parts; Order schema joins orders_raw and tax_raw, tax_raw branches to both jobs, and two clean S3 datasets form the silver tier."
+        "evidence": "Every column has two parts. tax_raw branches to both jobs, Order schema joins Raw orders with Tax events, and the bronze stores lead to the silver stores."
       },
       "data-pipeline-transform-purpose": {
         "answer": "yes",
-        "evidence": "Order schema 'Checks order fields, joins tax' and Duplicate removal 'Drops repeated tax events' each state their schema or quality operation."
+        "evidence": "Order schema says 'Checks order fields, joins tax' and Duplicate removal says 'Drops repeated tax events', so each job states its schema or dedup operation."
       },
       "data-pipeline-one-level": {
         "answer": "yes",
-        "evidence": "Every node is a dataset (orders_raw, tax_clean, S3) or a job (Glue, Glue Spark); no code-level or infrastructure detail appears."
+        "evidence": "All six cards are either a 'Dataset, S3' or a 'Job, Glue'/'Job, Glue Spark'. None goes down to partitions, columns or cluster nodes."
       },
       "data-pipeline-notation-key": {
         "answer": "n/a",
-        "evidence": "Legend absent: instead the blue route carries in-place labels 'Raw orders S3' and 'Clean orders S3', and column headers Bronze intake, Quality checks, Silver storage name the groups."
+        "evidence": "There is no legend: the blue enrichment routes and the grey dedup route are explained by in-line labels such as 'Unique tax events S3'."
       },
       "data-pipeline-notation-in-place": {
         "answer": "yes",
-        "evidence": "Each arrow names its payload ('Raw orders S3', 'Tax events S3', 'Unique tax events S3'); the blue path is the order-plus-tax enrichment the title follows; columns are headed Bronze intake, Quality checks, Silver storage."
+        "evidence": "Each arrow names what it carries and where (Raw orders S3, Tax events S3, Clean orders S3). The blue path is tax events joining orders into orders_clean, which is the title's enrichment. Columns are headed Bronze intake, Quality checks and Silver storage."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "All six nodes have bold names: orders_raw, tax_raw, Order schema, Duplicate removal, orders_clean, tax_clean."
+        "evidence": "All six nodes are named in bold: orders_raw, tax_raw, Order schema, Duplicate removal, orders_clean, tax_clean."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Node names and descriptions are near-black on the white page, well above AA."
+        "evidence": "The dark bold names and black captions are on white, and the grey 'Dataset, S3' and 'Job, Glue' lines are a dark grey that is clearly readable."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each label block sits under its own icon, e.g. 'Duplicate removal' under the funnel icon, and arrow labels break the arrow they describe."
+        "evidence": "Both tax_raw outputs carry their own label ('Tax events S3' in blue to Order schema, grey to Duplicate removal), so it is clear which line each label belongs to."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title's 'Tax events' and 'orders' reappear as 'Tax events' on the arrow and 'Raw orders'/'Clean orders' in node descriptions."
+        "evidence": "The title's 'Tax events' and 'orders' reappear as the route labels 'Tax events', 'Raw orders' and 'Clean orders' and as the dataset captions."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: two rows of cylinder and job icons linked by arrows."
+        "evidence": "There are no horizontal bars: two rows of cylinder and job icons are joined by straight and elbow arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only the established service name S3 appears; dataset names like orders_raw are identifiers, not invented abbreviations."
+        "evidence": "The only short form is S3, the AWS service name. The dataset names orders_raw and tax_clean are full identifiers, not truncations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Bold blue route labels 'Raw orders', 'Clean orders' and grey 'S3' sub-labels sit on white and stay readable at AA."
+        "evidence": "The bold blue 'Raw orders' and 'Clean orders' and the grey 'Unique tax events' all sit on a plain white background at comfortably readable contrast."
       }
     }
   },
@@ -523,6 +523,78 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Blue captions like 'Clean orders' and grey 'S3' captions on white both exceed 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:de03d11eb0ef34b01273edfaedfc3395b9d4cf4f66068f8debda9c66f0d8b07a",
+      "checklist": "sha256:20fd19601a0311f5f7a68f0513a9d1228024ed820030ba2699840cdb5df9a1d8",
+      "images": {
+        "house": "sha256:904224719dc41b30cd222ef38e124642ca42b06e4912b89c0d01959ef8ef3acd"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "data-pipeline-titled-path": {
+            "answer": "yes",
+            "evidence": "Title 'Tax events enrich point-of-sale orders' names the workload: point-of-sale orders joined with tax events."
+          },
+          "data-pipeline-stage-semantics": {
+            "answer": "yes",
+            "evidence": "Columns Bronze intake (raw S3 datasets), Quality checks (Glue jobs) and Silver storage (clean S3 datasets) group parts by role and the blue route runs left to right through them."
+          },
+          "data-pipeline-lineage": {
+            "answer": "yes",
+            "evidence": "Cylinder stores orders_raw and tax_raw feed the checklist job Order schema and filter job Duplicate removal, which write the separate stores orders_clean and tax_clean."
+          },
+          "data-pipeline-fan-in-out": {
+            "answer": "yes",
+            "evidence": "Each of the three columns has two named parts; Order schema joins orders_raw and tax_raw, tax_raw branches to both jobs, and two clean S3 datasets form the silver tier."
+          },
+          "data-pipeline-transform-purpose": {
+            "answer": "yes",
+            "evidence": "Order schema 'Checks order fields, joins tax' and Duplicate removal 'Drops repeated tax events' each state their schema or quality operation."
+          },
+          "data-pipeline-one-level": {
+            "answer": "yes",
+            "evidence": "Every node is a dataset (orders_raw, tax_clean, S3) or a job (Glue, Glue Spark); no code-level or infrastructure detail appears."
+          },
+          "data-pipeline-notation-key": {
+            "answer": "n/a",
+            "evidence": "Legend absent: instead the blue route carries in-place labels 'Raw orders S3' and 'Clean orders S3', and column headers Bronze intake, Quality checks, Silver storage name the groups."
+          },
+          "data-pipeline-notation-in-place": {
+            "answer": "yes",
+            "evidence": "Each arrow names its payload ('Raw orders S3', 'Tax events S3', 'Unique tax events S3'); the blue path is the order-plus-tax enrichment the title follows; columns are headed Bronze intake, Quality checks, Silver storage."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All six nodes have bold names: orders_raw, tax_raw, Order schema, Duplicate removal, orders_clean, tax_clean."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Node names and descriptions are near-black on the white page, well above AA."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label block sits under its own icon, e.g. 'Duplicate removal' under the funnel icon, and arrow labels break the arrow they describe."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's 'Tax events' and 'orders' reappear as 'Tax events' on the arrow and 'Raw orders'/'Clean orders' in node descriptions."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: two rows of cylinder and job icons linked by arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only the established service name S3 appears; dataset names like orders_raw are identifiers, not invented abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold blue route labels 'Raw orders', 'Clean orders' and grey 'S3' sub-labels sit on white and stay readable at AA."
           }
         }
       }

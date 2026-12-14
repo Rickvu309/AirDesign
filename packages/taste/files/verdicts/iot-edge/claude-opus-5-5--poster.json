@@ -15,63 +15,63 @@
     "house": {
       "iot-edge-device-fan-in": {
         "answer": "yes",
-        "evidence": "Vibration, Temperature and Pressure sensor tiles each send a 'Readings, Modbus' line into the single Line 3 gateway."
+        "evidence": "Three device groups, Vibration sensors (12 pumps), Temperature sensors (8 motors) and Pressure sensors (6 valves), each send 'Readings, Modbus' into the one Line 3 gateway."
       },
       "iot-edge-edge-cloud-zones": {
         "answer": "yes",
-        "evidence": "Columns Devices, Plant edge, Cloud ingestion, Cloud destinations run left to right, with ingestion and destinations inside a grey panel tabbed 'Cloud' and the gateway outside it."
+        "evidence": "Devices and Plant edge are on the white left side. A grey panel tabbed 'Cloud' holds the Cloud ingestion (AWS IoT Core) and Cloud destinations columns, so the order is device, gateway, cloud."
       },
       "iot-edge-buffer-location": {
         "answer": "yes",
-        "evidence": "The Line 3 gateway, left of the Cloud panel and before the 'Batches, MQTT' uplink, is captioned 'Buffers 24 hours', holding the incoming sensor readings the title calls a day of readings."
+        "evidence": "Line 3 gateway's caption reads 'Buffers 24 hours, Greengrass', just before the blue 'Batches, MQTT' uplink, and the title says it holds a day of readings."
       },
       "iot-edge-link-protocol-roles": {
         "answer": "yes",
-        "evidence": "Sensor links read 'Readings, Modbus' into the gateway; the blue gateway-to-AWS IoT Core uplink reads 'Batches, MQTT'."
+        "evidence": "All three device links say 'Readings, Modbus', and the single blue gateway-to-IoT-Core uplink says 'Batches, MQTT', which the subtitle explains as a publish-and-subscribe protocol."
       },
       "iot-edge-focus": {
         "answer": "yes",
-        "evidence": "The blue route is the buffered readings uplink from Line 3 gateway to AWS IoT Core, which then fans to the three destinations; no management or control routes are drawn."
+        "evidence": "The path follows the sensor readings from the gateway through IoT Core to Timestream, Redshift and Spike alarm, which are the three destinations in the title. No control or management route is drawn."
       },
       "iot-edge-notation-key": {
         "answer": "n/a",
-        "evidence": "No legend is shown: lines are labelled inline ('Readings by rule', 'Batches, MQTT') and the cloud zone is named by its 'Cloud' tab."
+        "evidence": "There is no legend: only a subtitle defining MQTT. Lines are explained by labels such as 'Readings by rule' and the Cloud panel has its own tab."
       },
       "iot-edge-notation-in-place": {
         "answer": "yes",
-        "evidence": "Every arrow names its payload, the single blue route is the buffered uplink the title is about, its two endpoints are the dark-filled tiles, and the grey zone is tabbed 'Cloud'."
+        "evidence": "Every arrow names its payload ('Readings, Modbus', 'Readings by rule'). The blue 'Batches, MQTT' link is the release of the buffered readings the title describes. The Cloud panel is tabbed, and the four columns have headings."
       },
       "iot-edge-step-order": {
         "answer": "n/a",
-        "evidence": "No numbered steps: the flow is read by column headers Devices, Plant edge, Cloud ingestion and Cloud destinations."
+        "evidence": "There are no numbered steps: the order is carried by the four column headings, Devices, Plant edge, Cloud ingestion and Cloud destinations."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "All nine tiles are named, from Vibration sensors and Line 3 gateway to AWS IoT Core, Amazon Timestream, Amazon Redshift and Spike alarm."
+        "evidence": "All eight nodes are named: three sensor groups, Line 3 gateway, AWS IoT Core, Amazon Timestream, Amazon Redshift, Spike alarm."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Bold near-black node names sit on white or the pale grey Cloud panel; grey 'Readings' labels and blue 'Batches, MQTT' remain clearly legible."
+        "evidence": "The node names are bold near-black, both on white (sensors) and on the pale grey Cloud panel (Amazon Redshift, Spike alarm), giving high contrast."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each caption sits under its icon tile (e.g. 'Spike alarm / Flags hot motors') and each route label is inset on its own connector line."
+        "evidence": "Spacing is tight, but each caption still sits directly under its own icon. 'On 8 motors' ends above the pressure gauge icon, 'Shift reports, Warehouse' sits under the Redshift cylinder, and each 'Readings by rule' label sits on its own branch to Timestream, Redshift or Spike alarm."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Title's 'readings' and 'destinations' recur as 'Readings, Modbus' and the 'Cloud destinations' header; MQTT is used as the subtitle introduces it."
+        "evidence": "The title's 'Line 3', 'a day of readings' and 'three destinations' match 'Line 3 gateway', 'Buffers 24 hours', the 'Readings' route labels and the 'Cloud destinations' column."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: sensors, gateway and AWS services are icon tiles joined by elbow connectors."
+        "evidence": "There are no horizontal bars: it shows sensors fanning into a gateway, then IoT Core fanning out to three destination icons."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The one abbreviation on a route, MQTT in 'Batches, MQTT', is introduced by the subtitle 'MQTT is a publish-and-subscribe protocol'; captions spell out words like 'Temperature sensors' and 'Flags hot motors'."
+        "evidence": "MQTT is defined in the subtitle. Modbus, Greengrass and IoT are established protocol and product names, so no new abbreviation is coined."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Mid-grey connector labels and dark captions read clearly on white and on the light grey Cloud panel; the blue uplink label is a strong saturated blue."
+        "evidence": "The blue bold 'Batches, MQTT' on white and the grey 'Readings by rule' on the pale grey Cloud panel both read at a dark enough tone for AA."
       }
     }
   },
@@ -696,6 +696,78 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Blue 'MQTT pub/sub' on white and grey 'Uploads batches' read clearly; grey route text on the pale Cloud panel still contrasts."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:5e3a96a97a5ccb05f07750dcd8b1140810f62624c561de02ffc5cfddef8a4061",
+      "checklist": "sha256:ef0ea0ce1b445d67e14f8c9d6faa8c4e4040f10063228890a7bba2efca240503",
+      "images": {
+        "house": "sha256:b8e7855f48ec8b52f26667972c8e6153275766a12a059002850a8f927a1aa30b"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "iot-edge-device-fan-in": {
+            "answer": "yes",
+            "evidence": "Vibration, Temperature and Pressure sensor tiles each send a 'Readings, Modbus' line into the single Line 3 gateway."
+          },
+          "iot-edge-edge-cloud-zones": {
+            "answer": "yes",
+            "evidence": "Columns Devices, Plant edge, Cloud ingestion, Cloud destinations run left to right, with ingestion and destinations inside a grey panel tabbed 'Cloud' and the gateway outside it."
+          },
+          "iot-edge-buffer-location": {
+            "answer": "yes",
+            "evidence": "The Line 3 gateway, left of the Cloud panel and before the 'Batches, MQTT' uplink, is captioned 'Buffers 24 hours', holding the incoming sensor readings the title calls a day of readings."
+          },
+          "iot-edge-link-protocol-roles": {
+            "answer": "yes",
+            "evidence": "Sensor links read 'Readings, Modbus' into the gateway; the blue gateway-to-AWS IoT Core uplink reads 'Batches, MQTT'."
+          },
+          "iot-edge-focus": {
+            "answer": "yes",
+            "evidence": "The blue route is the buffered readings uplink from Line 3 gateway to AWS IoT Core, which then fans to the three destinations; no management or control routes are drawn."
+          },
+          "iot-edge-notation-key": {
+            "answer": "n/a",
+            "evidence": "No legend is shown: lines are labelled inline ('Readings by rule', 'Batches, MQTT') and the cloud zone is named by its 'Cloud' tab."
+          },
+          "iot-edge-notation-in-place": {
+            "answer": "yes",
+            "evidence": "Every arrow names its payload, the single blue route is the buffered uplink the title is about, its two endpoints are the dark-filled tiles, and the grey zone is tabbed 'Cloud'."
+          },
+          "iot-edge-step-order": {
+            "answer": "n/a",
+            "evidence": "No numbered steps: the flow is read by column headers Devices, Plant edge, Cloud ingestion and Cloud destinations."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All nine tiles are named, from Vibration sensors and Line 3 gateway to AWS IoT Core, Amazon Timestream, Amazon Redshift and Spike alarm."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black node names sit on white or the pale grey Cloud panel; grey 'Readings' labels and blue 'Batches, MQTT' remain clearly legible."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each caption sits under its icon tile (e.g. 'Spike alarm / Flags hot motors') and each route label is inset on its own connector line."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title's 'readings' and 'destinations' recur as 'Readings, Modbus' and the 'Cloud destinations' header; MQTT is used as the subtitle introduces it."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: sensors, gateway and AWS services are icon tiles joined by elbow connectors."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The one abbreviation on a route, MQTT in 'Batches, MQTT', is introduced by the subtitle 'MQTT is a publish-and-subscribe protocol'; captions spell out words like 'Temperature sensors' and 'Flags hot motors'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Mid-grey connector labels and dark captions read clearly on white and on the light grey Cloud panel; the blue uplink label is a strong saturated blue."
           }
         }
       }

@@ -27,7 +27,11 @@ export function turnLinks(drops: readonly Link[], labelOf: (link: Link) => strin
   return {
     shortfalls: (rowAt: (cell: Cell) => number, cardHeight: number, room: number) =>
       drops.map(
-        (link) => kit.labelSize(label(link)).h + room - (Math.abs(rowAt(link.to) - rowAt(link.from)) - cardHeight),
+        (link) =>
+          kit.labelSize(label(link)).h +
+          room +
+          kit.number("{sizing.stageService.turnRun}") -
+          (Math.abs(rowAt(link.to) - rowAt(link.from)) - cardHeight),
       ),
     arrows: (
       y: (cell: Cell) => number,

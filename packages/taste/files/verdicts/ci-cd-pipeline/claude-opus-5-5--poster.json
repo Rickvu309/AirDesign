@@ -1,7 +1,7 @@
 {
   "block": "ci-cd-pipeline",
   "variant": "poster",
-  "definition": "sha256:cebfd9d864a30beed21141eb78409a7b741734e2a8c30556c710de80a019b82f",
+  "definition": "sha256:e40e67590f11a5e2cd182bf4ac4050860ccb15b6d4d8857ab9374611fbd29da3",
   "checklist": "sha256:f4587b4940484f05ba63d757e54db4f1c50f3ef8046c76bfac97454d7cdb7f7b",
   "judge": {
     "vendor": "anthropic",
@@ -9,65 +9,65 @@
   },
   "date": "2026-12-14",
   "images": {
-    "house": "sha256:d6426abd2b1bbae0ab7e0743658b7305ab07bdf47bd3bc6ef24c7920b9857e06"
+    "house": "sha256:35a786375da7425b3873ecd60a40e153ff70fd8cebada1c8704dcf5cb8155611"
   },
   "answers": {
     "house": {
       "ci-cd-pipeline-release-stages": {
         "answer": "yes",
-        "evidence": "One left-to-right route runs cart Commit 3f9c2a1 (GitLab) -> Image build (Jenkins) -> Unit tests (Jenkins) and Image scan (Docker) -> Staging (Kubernetes) -> Argo canary (Argo Rollouts) -> Production (Kubernetes), with each tool printed in grey under the stage where it acts."
+        "evidence": "Commit 3f9c2a1 in GitLab triggers the Jenkins Image build, then Jenkins Unit tests and the Docker Image scan, then an Argo CD deploy to Kubernetes Staging, an Argo Rollouts canary, and finally Production on Kubernetes."
       },
       "ci-cd-pipeline-versioned-artifact": {
         "answer": "yes",
-        "evidence": "Image build reads 'Tags cart:2.4'; the edge into Unit tests reads 'Tests cart:2.4', Staging 'Runs cart:2.4', the blue canary edge '5% to cart:2.4', the promote edge 'Promotes cart:2.4' and Production 'Runs cart:2.4', so the same tag is traceable end to end."
+        "evidence": "Image build 'Tags cart:2.4'; 'Tests cart:2.4' feeds Unit tests; Staging 'Runs cart:2.4'; the canary receives '5% to cart:2.4'; Argo CD 'Promotes cart:2.4' and Production 'Runs cart:2.4'."
       },
       "ci-cd-pipeline-test-gates": {
         "answer": "yes",
-        "evidence": "Under the 'Test gates' column, Unit tests states 'All 1,240 pass' and Image scan 'Finds 0 flaws'; their exits 'Deploys image' and 'Clears image' both feed Staging, and the Argo canary gate states 'Errors under 0.1%' before 'Promotes' to Production."
+        "evidence": "Unit tests says 'All 1,240 pass' and leads to 'Deploys image Argo CD'. Image scan says 'Finds 0 flaws' and leads to 'Clears image Docker' into Staging. Argo canary says 'Errors under 0.1%' before 'Promotes'."
       },
       "ci-cd-pipeline-environment-lanes": {
         "answer": "yes",
-        "evidence": "Column headers Source, Build, Test gates, Deploy, Release order the work left to right, and two named lanes, Staging (top) and Production (bottom), carry the release from the Staging server down through Argo canary to the Production server."
+        "evidence": "The columns run left to right as Source, Build, Test gates, Deploy, Release. The two lanes are named Staging (top) and Production (bottom), and the release moves from the Staging server down into the Production lane's canary and on to Production."
       },
       "ci-cd-pipeline-release-focus": {
         "answer": "yes",
-        "evidence": "Every node is a delivery tool, check or running environment (GitLab commit, Jenkins build/tests, Docker scan, Kubernetes Staging/Production, Argo canary), and the blue route Staging -> '5% to cart:2.4' -> Argo canary -> 'Promotes cart:2.4' follows the title's cart:2.4 5% canary claim."
+        "evidence": "Each card is a delivery tool, a check or a running environment (GitLab, Jenkins, Docker, Argo CD, Kubernetes), and the blue route follows cart:2.4 through the 5% canary to Production, as the title describes."
       },
       "ci-cd-pipeline-notation-key": {
         "answer": "n/a",
-        "evidence": "No legend is shown: notation is labelled in place, e.g. grey edges carry captions like 'Scans image Docker' and the blue route carries '5% to cart:2.4 Rollouts' and 'Promotes cart:2.4 Argo CD'."
+        "evidence": "There is no legend: the blue canary/promote route and the grey build routes are explained by labels on the lines, such as 'Promotes cart:2.4 Argo CD'."
       },
       "ci-cd-pipeline-notation-in-place": {
         "answer": "yes",
-        "evidence": "Every connector carries an in-place caption (e.g. 'Starts on push webhook', 'Clears image Docker'); the only blue route is the canary-to-production promotion the title is about; lanes 'Staging'/'Production' are named at left and columns at top; the dark-filled boxes coincide with the running targets in the Deploy/Release columns."
+        "evidence": "Every connector is labelled (e.g. 'Starts on push webhook', 'Scans image Docker'). Only the '5% to cart:2.4' and 'Promotes' steps are blue, which is the canary-to-every-user relationship in the title. The lanes are named Staging and Production at the left."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "All seven boxes carry a bold name beneath them: cart, Image build, Unit tests, Image scan, Staging, Argo canary, Production."
+        "evidence": "All seven nodes have bold names: cart, Image build, Unit tests, Image scan, Staging, Argo canary, Production."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Node names and details are near-black navy on white, tool lines a mid-dark grey on white, blue route captions a saturated blue on white, and icons white on dark navy fills, all clearly above 4.5:1."
+        "evidence": "The bold black node names and the black detail lines such as 'Errors under 0.1%' sit on white. The grey tool names (Jenkins, Kubernetes) are a mid-dark grey that is still easily readable."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each node's name sits directly under its own box, and each edge caption breaks its own line (e.g. 'Tests cart:2.4 Jenkins' sits on the Build-to-Unit-tests line), so the labelled thing is unambiguous."
+        "evidence": "Connector labels sit in gaps in their own lines (e.g. 'Clears image Docker' on the line from Image scan to Staging), and each card's caption sits directly beneath its icon."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels reuse the title's terms: the title's '5% canary' and 'errors under 0.1%' reappear as 'Argo canary', '5% to cart:2.4' and 'Errors under 0.1%', and 'cart:2.4' is spelled identically everywhere."
+        "evidence": "The title's 'cart:2.4', '5% canary' and 'errors under 0.1%' appear word for word on the Argo canary card and the '5% to cart:2.4' route."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the exhibit is a node-and-arrow pipeline flow with category text only as column headers (Source...Release) and lane names (Staging, Production)."
+        "evidence": "There are no horizontal bars: the image is a two-lane flow of seven square icon cards joined by elbow arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Labels use full words such as 'Image scan', 'Unit tests', 'Production'; the only short forms are the product name 'Argo CD' and the version tag 'cart:2.4', none invented to fit."
+        "evidence": "The only short form is 'CD' in Argo CD, which is the product's own name. Labels such as 'Starts on push webhook' are written out in full rather than abbreviated."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Edge captions like 'Deploys image Argo CD' are dark grey on the white canvas and the blue captions 'Promotes' and '5% to cart:2.4' are bold mid-blue on white, both comfortably readable at AA."
+        "evidence": "The blue labels '5% to cart:2.4' and 'Promotes' are bold bright blue on white, and the grey route text like 'Tests cart:2.4 Jenkins' is dark grey on white. All of it reads at AA."
       }
     }
   },
@@ -508,6 +508,74 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Grey arrow labels like 'Clears image Docker' on white and the bright blue 'Promotes' and '5% to cart:2.4' on white both read clearly above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:cebfd9d864a30beed21141eb78409a7b741734e2a8c30556c710de80a019b82f",
+      "checklist": "sha256:f4587b4940484f05ba63d757e54db4f1c50f3ef8046c76bfac97454d7cdb7f7b",
+      "images": {
+        "house": "sha256:d6426abd2b1bbae0ab7e0743658b7305ab07bdf47bd3bc6ef24c7920b9857e06"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "ci-cd-pipeline-release-stages": {
+            "answer": "yes",
+            "evidence": "One left-to-right route runs cart Commit 3f9c2a1 (GitLab) -> Image build (Jenkins) -> Unit tests (Jenkins) and Image scan (Docker) -> Staging (Kubernetes) -> Argo canary (Argo Rollouts) -> Production (Kubernetes), with each tool printed in grey under the stage where it acts."
+          },
+          "ci-cd-pipeline-versioned-artifact": {
+            "answer": "yes",
+            "evidence": "Image build reads 'Tags cart:2.4'; the edge into Unit tests reads 'Tests cart:2.4', Staging 'Runs cart:2.4', the blue canary edge '5% to cart:2.4', the promote edge 'Promotes cart:2.4' and Production 'Runs cart:2.4', so the same tag is traceable end to end."
+          },
+          "ci-cd-pipeline-test-gates": {
+            "answer": "yes",
+            "evidence": "Under the 'Test gates' column, Unit tests states 'All 1,240 pass' and Image scan 'Finds 0 flaws'; their exits 'Deploys image' and 'Clears image' both feed Staging, and the Argo canary gate states 'Errors under 0.1%' before 'Promotes' to Production."
+          },
+          "ci-cd-pipeline-environment-lanes": {
+            "answer": "yes",
+            "evidence": "Column headers Source, Build, Test gates, Deploy, Release order the work left to right, and two named lanes, Staging (top) and Production (bottom), carry the release from the Staging server down through Argo canary to the Production server."
+          },
+          "ci-cd-pipeline-release-focus": {
+            "answer": "yes",
+            "evidence": "Every node is a delivery tool, check or running environment (GitLab commit, Jenkins build/tests, Docker scan, Kubernetes Staging/Production, Argo canary), and the blue route Staging -> '5% to cart:2.4' -> Argo canary -> 'Promotes cart:2.4' follows the title's cart:2.4 5% canary claim."
+          },
+          "ci-cd-pipeline-notation-key": {
+            "answer": "n/a",
+            "evidence": "No legend is shown: notation is labelled in place, e.g. grey edges carry captions like 'Scans image Docker' and the blue route carries '5% to cart:2.4 Rollouts' and 'Promotes cart:2.4 Argo CD'."
+          },
+          "ci-cd-pipeline-notation-in-place": {
+            "answer": "yes",
+            "evidence": "Every connector carries an in-place caption (e.g. 'Starts on push webhook', 'Clears image Docker'); the only blue route is the canary-to-production promotion the title is about; lanes 'Staging'/'Production' are named at left and columns at top; the dark-filled boxes coincide with the running targets in the Deploy/Release columns."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All seven boxes carry a bold name beneath them: cart, Image build, Unit tests, Image scan, Staging, Argo canary, Production."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Node names and details are near-black navy on white, tool lines a mid-dark grey on white, blue route captions a saturated blue on white, and icons white on dark navy fills, all clearly above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each node's name sits directly under its own box, and each edge caption breaks its own line (e.g. 'Tests cart:2.4 Jenkins' sits on the Build-to-Unit-tests line), so the labelled thing is unambiguous."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels reuse the title's terms: the title's '5% canary' and 'errors under 0.1%' reappear as 'Argo canary', '5% to cart:2.4' and 'Errors under 0.1%', and 'cart:2.4' is spelled identically everywhere."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the exhibit is a node-and-arrow pipeline flow with category text only as column headers (Source...Release) and lane names (Staging, Production)."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Labels use full words such as 'Image scan', 'Unit tests', 'Production'; the only short forms are the product name 'Argo CD' and the version tag 'cart:2.4', none invented to fit."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Edge captions like 'Deploys image Argo CD' are dark grey on the white canvas and the blue captions 'Promotes' and '5% to cart:2.4' are bold mid-blue on white, both comfortably readable at AA."
           }
         }
       }

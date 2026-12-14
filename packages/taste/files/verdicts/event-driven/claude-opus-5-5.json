@@ -1,6 +1,6 @@
 {
   "block": "event-driven",
-  "definition": "sha256:c45b5a215cb400d49a2b73746cbc23625e71f54889fcee1c9856f6b7dceb25bc",
+  "definition": "sha256:2fb116d48570180e179acebdde4e9471e228e302a804cbc938e4fa89c776cb4d",
   "checklist": "sha256:7eaab15b3f4d3180530be80851be683798b0ca72c50d2f6cdb403f4b387cdbe9",
   "judge": {
     "vendor": "anthropic",
@@ -8,69 +8,69 @@
   },
   "date": "2026-12-14",
   "images": {
-    "house": "sha256:73f7bd74b208e46ab3e7e7183183e0b631325cedcb456e3b6b91c3bb00d17deb"
+    "house": "sha256:0c9a2442b5b1a7fafbbb64552090a92050229cd6be14d8a5f06a570155924431"
   },
   "answers": {
     "house": {
       "event-driven-titled-path": {
         "answer": "yes",
-        "evidence": "Title 'Each subscription gets a copy of every order event' names the order event family followed through the diagram."
+        "evidence": "The title 'Each subscription gets a copy of every order event' names the order event family, which is carried on the 'orders' topic."
       },
       "event-driven-broker-fan-out": {
         "answer": "yes",
-        "evidence": "Checkout and Payments publish into the 'orders' topic, which copies to shipping-sub and email-sub, feeding the independent Shipping and Email consumers."
+        "evidence": "Checkout and Payments publish into the 'orders' topic inside the grey Pub/Sub box, and two blue 'Copy' routes fan out to shipping-sub and email-sub, which feed the Shipping and Email consumers."
       },
       "event-driven-topic-event-types": {
         "answer": "yes",
-        "evidence": "The topic is named 'orders' while the event types 'Order placed, Order paid' are listed beneath it as a separate line and on the Publish arrows."
+        "evidence": "Under the topic name 'orders' the event types 'Order placed, Order paid' are listed separately, and they also appear on the matching Publish arrows."
       },
       "event-driven-subscription-identity": {
         "answer": "yes",
-        "evidence": "Shipping has its own shipping-sub (Keeps 7 days) and Email its own email-sub (Retries 5 times), each linked from the orders topic; one consumer card per subscription, no shared-worker case."
+        "evidence": "Shipping has its own 'shipping-sub' (Keeps 7 days, Pull) and Email has its own 'email-sub' (Retries 5 times, Push). Each subscription is joined to the orders topic by its own Copy line."
       },
       "event-driven-flow-order": {
         "answer": "yes",
-        "evidence": "Columns read Publishers, Topic, Subscriptions, Consumers left to right, matching the handoff from publish to pull/push."
+        "evidence": "Left to right the columns read Publishers, Topic, Subscriptions, Consumers, which is the order of handoff from Checkout to orders to shipping-sub to Shipping."
       },
       "event-driven-scenario-focus": {
         "answer": "yes",
-        "evidence": "Only the order topic, its two subscriptions and their consumers are drawn; no other brokers or service internals sit on the blue copy route."
+        "evidence": "Only the orders topic and its two subscriptions sit inside the Pub/Sub box. No other broker is drawn and the consumers' internals are not shown; each consumer is a single Cloud Run card."
       },
       "event-driven-notation-key": {
         "answer": "n/a",
-        "evidence": "No legend is shown: the slide has column headers, a grey Pub/Sub panel and labelled arrows only."
+        "evidence": "There is no legend: the blue 'Copy' lines and the grey Publish/Pull/Push lines are explained by their own text, and the grey Pub/Sub region has a tab label."
       },
       "event-driven-notation-in-place": {
         "answer": "yes",
-        "evidence": "Arrows say what they carry ('Publish Order placed', 'Pull Order events', 'Push Order events'); the blue 'Copy Order events' lines are the per-subscription copy the title names; the grey panel is tabbed 'Pub/Sub'."
+        "evidence": "Each line names its action and payload, e.g. 'Pull Order events', 'Publish Order paid'. The two blue Copy lines are the per-subscription copies the title describes. The shaded group is tabbed 'Pub/Sub', and the columns have headings."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "All seven nodes are named: Checkout, Payments, orders, shipping-sub, email-sub, Shipping, Email."
+        "evidence": "There are seven named nodes: Checkout, Payments, orders, shipping-sub, email-sub, Shipping, Email."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark node names on white, and 'orders'/'shipping-sub' captions on the light grey Pub/Sub panel, are high contrast."
+        "evidence": "The names inside the light grey Pub/Sub panel (orders, shipping-sub) are bold black on very pale grey, and those outside are black on white. Both are well above AA."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each caption sits under its icon tile (e.g. 'email-sub Retries 5 times' under the inbox tile) and arrow labels interrupt the line they name."
+        "evidence": "'Retries 5 times' sits directly under email-sub and 'Keeps 7 days' directly under shipping-sub, and each Copy label is beside the arrowhead entering its own subscription icon."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title's 'subscription' and 'order event' recur as the 'Subscriptions' header and 'Order events' on the arrows."
+        "evidence": "The title says 'order event' and the labels use 'Order events', 'Order placed' and 'Order paid'. The title's 'subscription' matches the Subscriptions heading and the -sub names."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: publisher, topic, subscription and consumer icon tiles joined by arrows."
+        "evidence": "There are no horizontal bars: publishers, a topic, subscriptions and consumers are icons joined by elbow arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No invented short forms; '-sub' in shipping-sub is a resource name and 'Pub/Sub' is the product name."
+        "evidence": "'sub' in shipping-sub and email-sub is part of the resource identifier, and Pub/Sub is the product name. Neither is invented shorthand."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Grey arrow labels like 'Publish Order paid' on white and blue 'Copy' on the light panel remain readable at AA."
+        "evidence": "The blue 'Copy' and grey 'Order events' sit on the pale grey panel fill, and the grey 'Pull/Push' labels sit on white. All appear dark enough to pass AA for this text size."
       }
     }
   },
@@ -567,6 +567,78 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Grey 'Pull'/'Push' captions on white and blue 'Copy' on the light grey panel both read above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:c45b5a215cb400d49a2b73746cbc23625e71f54889fcee1c9856f6b7dceb25bc",
+      "checklist": "sha256:7eaab15b3f4d3180530be80851be683798b0ca72c50d2f6cdb403f4b387cdbe9",
+      "images": {
+        "house": "sha256:73f7bd74b208e46ab3e7e7183183e0b631325cedcb456e3b6b91c3bb00d17deb"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "event-driven-titled-path": {
+            "answer": "yes",
+            "evidence": "Title 'Each subscription gets a copy of every order event' names the order event family followed through the diagram."
+          },
+          "event-driven-broker-fan-out": {
+            "answer": "yes",
+            "evidence": "Checkout and Payments publish into the 'orders' topic, which copies to shipping-sub and email-sub, feeding the independent Shipping and Email consumers."
+          },
+          "event-driven-topic-event-types": {
+            "answer": "yes",
+            "evidence": "The topic is named 'orders' while the event types 'Order placed, Order paid' are listed beneath it as a separate line and on the Publish arrows."
+          },
+          "event-driven-subscription-identity": {
+            "answer": "yes",
+            "evidence": "Shipping has its own shipping-sub (Keeps 7 days) and Email its own email-sub (Retries 5 times), each linked from the orders topic; one consumer card per subscription, no shared-worker case."
+          },
+          "event-driven-flow-order": {
+            "answer": "yes",
+            "evidence": "Columns read Publishers, Topic, Subscriptions, Consumers left to right, matching the handoff from publish to pull/push."
+          },
+          "event-driven-scenario-focus": {
+            "answer": "yes",
+            "evidence": "Only the order topic, its two subscriptions and their consumers are drawn; no other brokers or service internals sit on the blue copy route."
+          },
+          "event-driven-notation-key": {
+            "answer": "n/a",
+            "evidence": "No legend is shown: the slide has column headers, a grey Pub/Sub panel and labelled arrows only."
+          },
+          "event-driven-notation-in-place": {
+            "answer": "yes",
+            "evidence": "Arrows say what they carry ('Publish Order placed', 'Pull Order events', 'Push Order events'); the blue 'Copy Order events' lines are the per-subscription copy the title names; the grey panel is tabbed 'Pub/Sub'."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All seven nodes are named: Checkout, Payments, orders, shipping-sub, email-sub, Shipping, Email."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark node names on white, and 'orders'/'shipping-sub' captions on the light grey Pub/Sub panel, are high contrast."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each caption sits under its icon tile (e.g. 'email-sub Retries 5 times' under the inbox tile) and arrow labels interrupt the line they name."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's 'subscription' and 'order event' recur as the 'Subscriptions' header and 'Order events' on the arrows."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: publisher, topic, subscription and consumer icon tiles joined by arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented short forms; '-sub' in shipping-sub is a resource name and 'Pub/Sub' is the product name."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey arrow labels like 'Publish Order paid' on white and blue 'Copy' on the light panel remain readable at AA."
           }
         }
       }

@@ -26,6 +26,20 @@ export function stageLayout(given: StageLayoutInput, kit: Kit): StageLayout {
   throw first
 }
 
+function middles(kit: Kit): readonly Kit[] {
+  const sides = [
+    "{sizing.stageService.middle.tile}",
+    "{sizing.stageService.middle.less}",
+    "{sizing.stageService.middle.least}",
+  ] as const
+  return sides.map((side, at) =>
+    grownKit(kit, 1, 0, 0, {
+      "{part.node.tile.compact}": kit.number(side),
+      "{sizing.stageService.middle}": Math.min(1, at),
+    }),
+  )
+}
+
 function roomed(given: StageLayoutInput, kit: Kit): StageLayout {
   const input = {
     ...given,
@@ -49,6 +63,11 @@ function roomed(given: StageLayoutInput, kit: Kit): StageLayout {
     const returned = laidStages({ ...input, gutterReturns: true }, kit)
     if (returned.child.props.box.h <= room) return returned
   }
+  if (!hopeless)
+    for (const middle of middles(kit)) {
+      const fitted = laidStages(input, middle)
+      if (fitted.child.props.box.h <= room) return fitted
+    }
   const small = hopeless
     ? laid
     : laidStages(

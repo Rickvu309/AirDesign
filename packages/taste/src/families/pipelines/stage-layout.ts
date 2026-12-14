@@ -318,6 +318,7 @@ export function laidStages(
     top,
     inset: stacked ? under + textHeight : baseInset,
     centre: single,
+    links: edges,
     held: (stage) => refuse("links", `${keyFor(stages[stage]!)} holds no part to link from`),
   })
   const shortfall = shortfallOf(gutters, (column, name) => kit.labelSize(labels[column]!.get(name)!).h, {
