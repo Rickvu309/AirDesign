@@ -4,6 +4,7 @@ import art from "./art.json" with { type: "json" }
 import { mangaFacts as f } from "./facts.js"
 import { type Clothes, clothe } from "./garments.js"
 import { type Paint, type Piece, type Stroke, curve, evened, hull, loop, mapped } from "./ink.js"
+import { type Last, lastPoints } from "./shoe.js"
 import { type Joint, type Skeleton, sides } from "./skeleton.js"
 import { type Flat, type Vec3, type View, apply, flat, nearness, plus, project, scaled } from "./view.js"
 
@@ -16,6 +17,8 @@ export type Loft = {
   readonly paint: Paint
   readonly bias: number
   readonly hang?: Section
+  readonly sway?: number
+  readonly last?: Last
 }
 export type Trim = {
   readonly name: string
@@ -51,6 +54,8 @@ export const loftOf = (raw: Raw): Loft => ({
   paint: (raw.paint as Paint | undefined) ?? "paper",
   bias: (raw.bias as number | undefined) ?? 0,
   ...(raw.hang === undefined ? {} : { hang: raw.hang as Section }),
+  ...(raw.sway === undefined ? {} : { sway: raw.sway as number }),
+  ...(raw.last === undefined ? {} : { last: raw.last as Last }),
 })
 
 export const bodyLofts: readonly Loft[] = bySide(art.lofts as readonly Raw[]).map(loftOf)
@@ -67,19 +72,27 @@ const cross = (a: Vec3, b: Vec3): Vec3 => [
   a[0] * b[1] - a[1] * b[0],
 ]
 
-export type Shaped = { readonly depth: number; readonly stroke: Stroke }
+export type Shaped = { readonly depth: number; readonly stroke: Stroke; readonly under?: Stroke }
 
 export function shapedLoft(loft: Loft, skeleton: Skeleton, view: View, girth: number): Shaped {
   const [from, to] = [skeleton.joints[loft.from], skeleton.joints[loft.to]]
-  const along: Vec3 = [to.at[0] - from.at[0], to.at[1] - from.at[1], to.at[2] - from.at[2]]
+  const bent: Vec3 = [to.at[0] - from.at[0], to.at[1] - from.at[1], to.at[2] - from.at[2]]
+  const sway = loft.sway ?? 0
+  const along: Vec3 = plus(scaled(bent, 1 - sway), [0, -Math.hypot(...bent) * sway, 0])
   const bone = unit(along)
   const lateral = apply(from.turn, [1, 0, 0])
   const dot = lateral[0] * bone[0] + lateral[1] * bone[1] + lateral[2] * bone[2]
   const side = unit(plus(lateral, scaled(bone, -dot)))
   const front = cross(bone, side)
   const limb = sides.some((side) => loft.from.startsWith(side))
-  const points = loft.sections.flatMap(([t = 0, across = 0, deep = 0]) => {
-    const centre = plus(from.at, scaled(along, t))
+  const pelvis = skeleton.joints.pelvis
+  const out = Math.sign(from.at[0] - pelvis.at[0]) || 1
+  const drift = (back = 0, wide = 0): Vec3 => {
+    const [x, , z] = apply(pelvis.turn, [wide * out * girth, 0, -back * girth])
+    return [x, 0, z]
+  }
+  const points = loft.sections.flatMap(([t = 0, across = 0, deep = 0, back = 0, wide = 0]) => {
+    const centre = plus(plus(from.at, scaled(along, t)), drift(back, wide))
     const near = limb ? girth * nearness(centre, view) : girth
     const [a, d] = [across * near, deep * near]
     return ring.flatMap((turn) =>
@@ -94,8 +107,11 @@ export function shapedLoft(loft: Loft, skeleton: Skeleton, view: View, girth: nu
     )
   })
   if (loft.hang !== undefined) {
-    const [drop = 0, wide = 0, deep = 0] = loft.hang
-    const centre = plus(from.at, scaled(unit(plus(bone, [0, -1, 0])), Math.hypot(...along) * drop))
+    const [drop = 0, wide = 0, deep = 0, back = 0, out = 0] = loft.hang
+    const centre = plus(
+      plus(from.at, scaled(unit(plus(bone, [0, -1, 0])), Math.hypot(...along) * drop)),
+      drift(back, out),
+    )
     const [sx, , sz] = unit([side[0], 0, side[2]])
     for (const turn of ring) {
       const [c, s] = [Math.cos(turn) * wide * girth, Math.sin(turn) * deep * girth]
@@ -109,6 +125,8 @@ export function shapedLoft(loft: Loft, skeleton: Skeleton, view: View, girth: nu
       points.push(flat(shoulder, view), flat(plus(shoulder, scaled(plus(elbow, scaled(shoulder, -1)), lat)), view))
     }
   }
+  const foot = { ankle: from, height: skeleton.build.ankle, length: skeleton.build.foot, girth }
+  if (loft.last !== undefined) points.push(...lastPoints(loft.last.upper, foot, view))
   const outline = evened(hull(points))
   const depthOf = (a: Joint, b: Joint) =>
     project(scaled(plus(skeleton.joints[a].at, skeleton.joints[b].at), f.middle), view)[2]
@@ -123,10 +141,11 @@ export function shapedLoft(loft: Loft, skeleton: Skeleton, view: View, girth: nu
       depth = Math.max(depth, depthOf(loft.to, `${side}Wrist`) + f.smallest)
     if (loft.name === "Skirt") depth = Math.max(depth, depthOf(`${side}Knee`, `${side}Ankle`) + f.smallest)
   }
-  return {
-    depth,
-    stroke: { name: loft.name, d: loop(outline), fill: loft.paint, stroke: "ink" },
-  }
+  const stroke: Stroke = { name: loft.name, d: loop(outline), fill: loft.paint, stroke: "ink" }
+  if (loft.last === undefined) return { depth, stroke }
+  const sole = loop(evened(hull(lastPoints(loft.last.sole, foot, view))))
+  const paint = loft.paint === "ink" ? "shade" : "paper"
+  return { depth, stroke, under: { name: loft.name.replace(/shoe$/, "sole"), d: sole, fill: paint, stroke: "ink" } }
 }
 
 export function trimOf(trim: Trim, skeleton: Skeleton, view: View): readonly Stroke[] {

@@ -91,15 +91,17 @@ describe("the body", () => {
         }
   })
 
-  it("hangs the long coat below the knees as one garment with the jacket", () => {
+  it("hangs both open coat tails below the knees at every turn", () => {
     for (const turn of turns) {
       const { pieces, marks } = figureOf(posed("stand", turn, "coat"))
       const strokes = pieces.flatMap((piece) => piece.strokes)
-      expect(strokes.some((stroke) => stroke.name.endsWith("coat tail"))).toBe(false)
       const coat = strokes.find((stroke) => stroke.name === "Chest")!
       expect(contours(coat.d), String(turn)).toBe(1)
       const knee = Math.max(marks.leftKnee![1], marks.rightKnee![1])
-      expect(Math.max(...ring(coat.d).map(([, y]) => y)), String(turn)).toBeGreaterThan(knee)
+      for (const side of ["Left", "Right"]) {
+        const tail = strokes.find((stroke) => stroke.name === `${side} coat tail`)!
+        expect(Math.max(...ring(tail.d).map(([, y]) => y)), `${String(turn)} ${side}`).toBeGreaterThan(knee)
+      }
     }
   })
 
@@ -125,17 +127,12 @@ describe("the body", () => {
   it("drapes the coat tail down from a raised thigh instead of wrapping past the knee", () => {
     for (const turn of [90, 270]) {
       const { pieces, marks } = figureOf(posed("kick", turn, "coat"))
-      const coat = pieces.flatMap((piece) => piece.strokes).find((stroke) => stroke.name === "Chest")!
+      const coat = pieces.flatMap((piece) => piece.strokes).find((stroke) => stroke.name === "Right coat tail")!
       const [hip, knee] = [marks.rightHip!, marks.rightKnee!]
       const thigh = Math.hypot(knee[0] - hip[0], knee[1] - hip[1])
       const along = ([x, y]: Flat) => ((x - hip[0]) * (knee[0] - hip[0]) + (y - hip[1]) * (knee[1] - hip[1])) / thigh
       expect(Math.max(...ring(coat.d).map(along)), String(turn)).toBeLessThan(thigh + 0.3)
-      const hem = Math.max(
-        ...ring(coat.d)
-          .filter(([x]) => Math.abs(x - hip[0]) < 0.3)
-          .map(([, y]) => y),
-      )
-      expect(hem - hip[1], String(turn)).toBeGreaterThan(0.9)
+      expect(Math.max(...ring(coat.d).map(([, y]) => y)) - hip[1], String(turn)).toBeGreaterThan(0.9)
     }
   })
 

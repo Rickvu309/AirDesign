@@ -294,7 +294,10 @@ export function figureOf(spec: CharacterSpec): Figure {
     const widen = (build.widen as Readonly<Record<string, number>>)[loft.name.replace(/^(Left|Right) /, "")] ?? 1
     const shaped = shapedLoft(loft, skeleton, view, build.girth * widen * (outfit.widen[loft.name] ?? 1))
     const own = outfit.trims.filter((trim) => trim.on === loft.name).flatMap((trim) => trimOf(trim, skeleton, view))
-    return { depth: shaped.depth, strokes: [shaped.stroke, ...own] }
+    return {
+      depth: shaped.depth,
+      strokes: [...(shaped.under === undefined ? [] : [shaped.under]), shaped.stroke, ...own],
+    }
   })
   const headView: View = {
     ...spec.view,
@@ -400,7 +403,10 @@ export function figureOf(spec: CharacterSpec): Figure {
     )
   const owned: Owned[] = [
     ...body.map((piece) => ({ piece, owner: "self" })),
-    ...held.map(({ side, strokes }) => ({ piece: { depth: behindHand(side), bare: true, strokes }, owner: "self" })),
+    ...held.map(({ side, strokes }) => ({
+      piece: { depth: shared ? Math.min(...sides.map(behindHand)) : behindHand(side), bare: true, strokes },
+      owner: "self",
+    })),
   ]
   const act = preset.act
   if (thing !== undefined && act !== undefined && things.includes(act)) {
