@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { BlockPropertyError, rebuildOf } from "@airdesign/taste"
+import { BlockPropertyError, nearestOf, rebuildOf } from "@airdesign/taste"
 
 import { refused } from "../answer.js"
 import { blockPictures, expanded } from "../block-edit.js"
@@ -44,7 +44,8 @@ export const update = defineOperation({
       await at.step({ op: "rebuild", target: node.id, base: redraw.base, next: redraw.next })
       return
     }
-    const given = await blockPictures(at, origin.block, props)
+    const near = nearestOf(origin.block, props)
+    const given = await blockPictures(at, origin.block, near.props)
     const { room, top } = redrawRoom(at.view, node)
     const { base, next } = expanded(at, "props", origin.block, ({ theme, size, values }) => {
       try {
@@ -59,6 +60,7 @@ export const update = defineOperation({
     const unknownIcon = blockIconRefusal(next, props, ["props"])
     if (unknownIcon !== undefined) return at.refuse(unknownIcon)
     await at.step({ op: "rebuild", target: node.id, base, next })
+    at.swapped(near.notes)
   },
 })
 

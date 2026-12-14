@@ -1,11 +1,12 @@
 import { mkdirSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { describe, expect, it } from "vitest"
+import type { CharacterSpec } from "./character.js"
 import { handShapes } from "./hands.js"
 import { outfitNames } from "./outfits.js"
 import { poseNames } from "./poses.js"
 import { actCells, actRows, bodyCells, handCells, heldCells, poseCells } from "./testing/poses.js"
-import { type Cell, sheetSvg } from "./testing/sheet.js"
+import { type Cell, sheetBase, sheetSvg } from "./testing/sheet.js"
 
 const out = process.env.MANGA_SHEET
 
@@ -62,6 +63,24 @@ describe("the pose and hand sheets", () => {
       expect(cells.every((cell) => cell.strokes.length > 40)).toBe(true)
       await save(`held-${Object.values(holding).join("-")}`, cells)
     }
+  })
+
+  it("wears a helmet and the dress, flight suit, kimono and ao dai at four turns", { timeout: 60_000 }, async () => {
+    const looks: readonly (Partial<CharacterSpec["look"]> & { readonly shot?: CharacterSpec["shot"] })[] = [
+      { outfit: "flightSuit", headwear: "helmet" },
+      { outfit: "flightSuit", headwear: "helmet", shot: "bust" },
+      { outfit: "dress", hair: "long" },
+      { outfit: "kimono", hair: "bun" },
+      { outfit: "aoDai", hair: "long" },
+    ]
+    const cells = actCells(
+      looks.map(({ shot, ...look }) => ({
+        look: { ...sheetBase.look, ...look },
+        ...(shot === undefined ? {} : { shot }),
+      })),
+    )
+    expect(cells.every((cell) => cell.strokes.length > 30)).toBe(true)
+    await save("wardrobe", cells)
   })
 
   for (let page = 0; page * 5 < actRows.length; page++)

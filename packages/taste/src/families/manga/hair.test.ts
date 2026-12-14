@@ -16,6 +16,21 @@ describe("hair", () => {
     expect(doublesBack("M0 0C20 20 -20 20 0 0Z")).toBe(true)
   })
 
+  it("draws a helmet shell over the head at every turn instead of hair", () => {
+    for (let turn = -180; turn <= 180; turn += 15) {
+      const { behind, front: cap } = drawHair("helmet", "white", { ...front, turn })
+      const strokes = [...behind, ...cap]
+      expect(
+        strokes.some((s) => s.name === "Helmet" && s.fill === "paper"),
+        String(turn),
+      ).toBe(true)
+      expect(
+        strokes.filter((s) => s.name.startsWith("Hair")).map((s) => s.name),
+        String(turn),
+      ).toEqual([])
+    }
+  })
+
   it.each(hairStyles)("keeps every curved %s edge moving toward its tip", (style) => {
     for (let turn = -180; turn <= 180; turn += 5) {
       const { behind, front: cap } = drawHair(style, "black", { ...front, turn })

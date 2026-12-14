@@ -45,7 +45,8 @@
     "business": "suit",
     "jacket": "blazer",
     "overalls": "jumpsuit",
-    "overcoat": "coat"
+    "overcoat": "coat",
+    "yukata": "kimono"
   },
   "hair": {
     "topknot": "bun"

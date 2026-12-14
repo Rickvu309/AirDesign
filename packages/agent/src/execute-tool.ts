@@ -409,6 +409,7 @@ async function executeOn(
   const note = [
     ...(dropped === undefined ? [] : [`This deck has no run "${dropped}", so the call ran without it.`]),
     leadOf(landed, plan.shared === true),
+    ...(plan.swapped.length === 0 ? [] : [`${plan.swapped.join(" ")} Change one with update({ target, props }).`]),
     ...(landed === undefined ? [] : problemsNote(landed.problems)),
     ...(runId === undefined ? [] : ["Send runId with your next call, and to airdesign_stop_run when you are done."]),
     ...shots.notes,
@@ -422,6 +423,7 @@ async function executeOn(
       ...(runId === undefined ? {} : { runId }),
       ...(plan.names.size === 0 ? {} : { names: Object.fromEntries(plan.names) }),
       ...(plan.retired === undefined ? {} : { retired: plan.retired }),
+      ...(plan.swapped.length === 0 ? {} : { swapped: plan.swapped }),
       problems: landed === undefined ? [] : listed(landed.problems.problems),
       ...(landed?.unchanged === true ? { unchanged: true } : {}),
       ...(landed === undefined || landed.bakedLayouts.length === 0 ? {} : { bakedLayouts: landed.bakedLayouts }),

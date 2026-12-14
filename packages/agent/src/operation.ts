@@ -26,6 +26,7 @@ export type OperationContext = {
   readonly named: (name: unknown, ids: readonly string[]) => void
   readonly read: () => void
   readonly retired: (note: string) => void
+  readonly swapped: (notes: readonly string[]) => void
 }
 
 export const stepped = ["paste", "rebuild", "define"] as const

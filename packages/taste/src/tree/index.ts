@@ -5,8 +5,8 @@ export {
   type Finding,
   type Goal,
   type Item,
-  type ListMarker,
   type Point,
+  type Near,
   type Property,
   type Row,
   type Schema,
@@ -17,7 +17,6 @@ export {
   address,
   areaPoints,
   aspect,
-  choice,
   counts,
   emphases,
   emphasis,
@@ -28,7 +27,6 @@ export {
   goals,
   gridMost,
   icon,
-  itemOrder,
   items,
   keysOf,
   level,
@@ -53,6 +51,7 @@ export {
   text,
   whole,
 } from "./block-props.js"
+export { type ListMarker, choice, itemOrder } from "./choice-property.js"
 export {
   type Child,
   type LayoutFrame,
@@ -125,4 +124,4 @@ export {
 export { clipped } from "./sent-paths.js"
 export { sentRefusal } from "./sent-refusal.js"
 export { spellingDistance } from "./spelling.js"
-export { keyed } from "./keyed.js"
+export { type Aliases, aliased, keyed } from "./keyed.js"

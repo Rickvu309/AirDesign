@@ -146,6 +146,7 @@ function stoppingDeck(): OperationContext {
     named: stop,
     read: stop,
     retired: stop,
+    swapped: stop,
   }
 }
 

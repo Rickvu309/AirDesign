@@ -47,6 +47,7 @@ export type Plan = {
   readonly names: Map<string, string>
   readonly shots: doom.NodeId[]
   retired?: string
+  readonly swapped: string[]
   refused?: { readonly op: number; readonly said: string; readonly answer: Readonly<Record<string, unknown>> }
   readonly ahead: Ahead
   readonly prints: ReturnType<typeof printsOf>
@@ -160,6 +161,7 @@ export function newPlan(
     read: false,
     intents: [],
     intentOps: [],
+    swapped: [],
     detached: new Map(),
     changedWrites: new Set(),
     redraws: [],
@@ -411,6 +413,9 @@ export function contextOf(plan: Plan, op: number, verb: Verb): OperationContext 
     },
     retired: (note) => {
       plan.retired = note
+    },
+    swapped: (notes) => {
+      plan.swapped.push(...notes.filter((note) => !plan.swapped.includes(note)))
     },
   }
 }

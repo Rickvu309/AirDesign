@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 
-import { choice, keysOf, picture, readProps, records, text } from "./block-props.js"
+import { keysOf, picture, readProps, records, text } from "./block-props.js"
+import { choice } from "./choice-property.js"
 import { keyed } from "./keyed.js"
 import { BlockPropertyError } from "./property-error.js"
 

@@ -12,6 +12,19 @@ export type HairStyle = keyof typeof cuts
 export type HairInk = keyof typeof inks
 export const hairStyles = Object.keys(cuts) as readonly HairStyle[]
 export const hairInks = Object.keys(inks) as readonly HairInk[]
+export const headwearNames = ["none", "helmet"] as const
+export type Headwear = (typeof headwearNames)[number]
+type Cut = HairStyle | "helmet"
+const shells = {
+  helmet: {
+    back: "M-45 2Q-49 -54 0 -58Q49 -54 45 2Q45 12 40 14L-40 14Q-45 12 -45 2Z",
+    glint: "",
+    loose: "",
+    fringe: "L36 -13Q0 -21 -36 -13L-37 -10",
+    seams: "M-36 -26Q0 -36 36 -26L35 -14Q0 -23 -35 -14Z",
+    fly: "",
+  },
+}
 export type HairArt = { readonly behind: readonly Stroke[]; readonly front: readonly Stroke[] }
 
 type MapPoint = (x: number, y: number) => Flat
@@ -30,13 +43,14 @@ function drawing(lean: number) {
 function locks(fill: Paint, d: string, seams: string, fly: string, name = "Hair"): Stroke[] {
   if (!d) return []
   const strokes: Stroke[] = [{ name, d, fill }]
-  if (seams) strokes.push({ name: "Hair strands", d: seams, fill: fill === "ink" ? "paper" : "ink" })
+  const [word] = name.split(" ")
+  if (seams) strokes.push({ name: `${word} strands`, d: seams, fill: fill === "ink" ? "paper" : "ink" })
   const edge = fill === "ink" ? fly : d + fly
-  if (edge) strokes.push(inkLine("Hair outline", edge, inHeads(fill === "ink" ? art.line.fly : art.line.edge)))
+  if (edge) strokes.push(inkLine(`${word} outline`, edge, inHeads(fill === "ink" ? art.line.fly : art.line.edge)))
   return strokes
 }
 
-function ties(style: HairStyle, view: View, flow: number, fill: Paint) {
+function ties(style: Cut, view: View, flow: number, fill: Paint) {
   const draw = drawing(view.lean)
   const yaw = about.y(view.turn)
   const pitch = about.x(view.tilt)
@@ -68,8 +82,9 @@ function ties(style: HairStyle, view: View, flow: number, fill: Paint) {
   return []
 }
 
-export function drawHair(style: HairStyle, colour: HairInk, view: View, flow = 0): HairArt {
-  const cut = cuts[style]
+export function drawHair(style: Cut, colour: HairInk, view: View, flow = 0): HairArt {
+  const cut = style === "helmet" ? shells.helmet : cuts[style]
+  const title = style === "helmet" ? "Helmet" : "Hair"
   const fill = inks[colour]
   const {
     turn: angle,
@@ -112,7 +127,7 @@ export function drawHair(style: HairStyle, colour: HairInk, view: View, flow = 0
   const pair = (path: string) => draw(path, backAt) + draw(path, (x, y) => backAt(-x, y))
   const tied = ties(style, { ...view, tilt, lean }, flow, fill)
   const back = (light = "") =>
-    locks(fill, draw(cut.back, backAt), pair(cut.glint) + light, pair(cut.loose), "Hair back")
+    locks(fill, draw(cut.back, backAt), pair(cut.glint) + light, pair(cut.loose), `${title} back`)
   const shine =
     colour === "black" ? draw(band, (x, y) => crest(x, y - (style === "undercut" ? scalp.glintLift : 0))) : ""
   const front: Stroke[] = []
@@ -120,14 +135,15 @@ export function drawHair(style: HairStyle, colour: HairInk, view: View, flow = 0
     const lower = "Q41 30 23 37L23 33Q17 40 8 42L10 38Q-5 43 -20 38L-17 41Q-42 32 -41 1Z"
     const cropped = style === "undercut"
     const rearCap = draw(crown + lower, crest)
-    const rearSeams = draw(ridge + backPart, crest) + draw(backPart, (x, y) => crest(-x, y))
+    const rearSeams =
+      style === "helmet" ? draw(ridge, crest) : draw(ridge + backPart, crest) + draw(backPart, (x, y) => crest(-x, y))
     if (style === "long" || style === "bob") {
       return { behind: back(rearSeams + shine), front: [] }
     }
     const hair = cropped ? draw("M-40 -14Q-37 -53 1 -55Q34 -57 40 -16Q0 -9 -40 -14Z", crest) : rearCap
     if (cropped) front.push(...locks("tone", rearCap, draw(stubble, crest) + draw(stubble, (x, y) => crest(-x, y)), ""))
     const seams = cropped ? draw(ridge, crest) : rearSeams
-    front.push(...back(), ...locks(fill, hair, seams + shine, ""), ...tied)
+    front.push(...back(), ...locks(fill, hair, seams + shine, "", title), ...tied)
     return { behind: [], front }
   }
   const travel = clamp((angle - angles.showEar) / angles.earSpan)
@@ -160,8 +176,10 @@ export function drawHair(style: HairStyle, colour: HairInk, view: View, flow = 0
       ? draw("M-40 -18Q-28 -56 5 -54L20 -55L17 -50Q31 -44 43 -31L36 -29L44 -16", crest) + draw(cut.fringe, across) + "Z"
       : bridge("L37 -10" + cut.fringe)
   const strands =
-    profile > angles.comb && style !== "undercut" ? draw(comb, crest) : draw(ridge, crest) + draw(cut.seams, across)
+    profile > angles.comb && style !== "undercut" && style !== "helmet"
+      ? draw(comb, crest)
+      : draw(ridge, crest) + draw(cut.seams, across)
   const wisps = draw(cut.fly, across)
-  front.push(...locks(fill, cap, strands + shine, wisps))
+  front.push(...locks(fill, cap, strands + shine, wisps, title))
   return { behind: [...tied, ...back()], front }
 }
