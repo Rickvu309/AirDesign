@@ -137,3 +137,36 @@ export function actCells(rows: readonly Partial<CharacterSpec>[], cell = { w: 26
     })),
   )
 }
+
+export const fightTurns = [-45, 0, 90] as const
+export const fightRows: readonly Partial<CharacterSpec>[] = [
+  { pose: { name: "swordReady", joints: {} }, holding: { right: "katana" } },
+  { pose: { name: "cut", joints: {} } },
+  { pose: { name: "slash", joints: {} } },
+  { pose: { name: "lunge", joints: {} }, with: "none", holding: { right: "katana" } },
+  { pose: { name: "clash", joints: {} }, with: "katana" },
+  { pose: { name: "guard", joints: {} } },
+  { pose: { name: "jump", joints: {} } },
+  { pose: { name: "kick", joints: {} } },
+]
+
+export function fightCells(outfit: OutfitName, cell = { w: 300, h: 360 }): readonly Cell[] {
+  const rows = fightRows
+  return rows.flatMap((row, i) =>
+    fightTurns.map((turn, t) => ({
+      x: t * cell.w,
+      y: i * cell.h,
+      ...cell,
+      strokes: drawCharacter(
+        {
+          ...sheetBase,
+          look: { ...sheetBase.look, build: "adult", outfit, hair: "short", eyes: "sharp" },
+          expression: "angry",
+          ...row,
+          view: { turn, tilt: 0, lean: 0 },
+        },
+        { w: cell.w - 10, h: cell.h - 10 },
+      ),
+    })),
+  )
+}

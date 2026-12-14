@@ -1,4 +1,5 @@
 {
+  "hold": { "steps": [24, 12, 6, 3, 1.5], "rounds": 24, "aim": 0.5 },
   "face": [0.44, 0.57],
   "lean": [3, 60],
   "props": {
@@ -7,6 +8,7 @@
       "span": 330,
       "follow": true,
       "bind": 160,
+      "hilt": 31,
       "strokes": [
         [
           "Blade",
@@ -253,6 +255,7 @@
       "span": 320,
       "follow": true,
       "bind": 150,
+      "hilt": 18,
       "strokes": [
         [
           "Blade",

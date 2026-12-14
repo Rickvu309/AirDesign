@@ -90,4 +90,35 @@ describe("a hand shaped to what it holds", () => {
     expect(cup).toBeDefined()
     expect(marks.rightGrip).toBeDefined()
   })
+
+  it("closes a gripping left hand on the same hilt below the right, with one blade drawn", () => {
+    for (const build of ["teen", "adult"] as const)
+      for (const turn of [-45, 0, 45, 90]) {
+        const { marks, pieces } = figureOf(
+          spec({
+            look: { ...sheetBase.look, build },
+            pose: { name: "swordReady", joints: {} },
+            holding: { right: "katana" },
+            view: { turn, tilt: 0, lean: 0 },
+          }),
+        )
+        const label = `${build} at ${String(turn)}`
+        expect(
+          pieces.filter(({ strokes }) => strokes[0]?.name === "Katana"),
+          label,
+        ).toHaveLength(1)
+        const [left, right] = [marks.leftGrip!, marks.rightGrip!]
+        expect(Math.hypot(left[0] - right[0], left[1] - right[1]), label).toBeLessThan(0.45)
+      }
+  })
+
+  it("leaves the left hand empty when the left arm is posed by hand away from the hilt", () => {
+    const { pieces } = figureOf(
+      spec({
+        pose: { name: "cut", joints: { leftShoulder: [10, 0, 40], leftElbow: [10, 0, 0] } },
+        view: { turn: 0, tilt: 0, lean: 0 },
+      }),
+    )
+    expect(pieces.filter(({ strokes }) => strokes[0]?.name === "Katana")).toHaveLength(1)
+  })
 })

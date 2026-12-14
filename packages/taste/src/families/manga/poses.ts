@@ -44,6 +44,43 @@ export const limitOf = (joint: PoseJoint): Limit => {
 
 const axes = ["forward", "twist", "out"] as const
 
+type Axis = readonly [PoseJoint, 0 | 1 | 2]
+type Cost = (values: readonly number[]) => number
+const armParts = { Shoulder: [0, 1, 2], Elbow: [0], Wrist: [0, 1, 2] } as const
+const armJoints = ["Shoulder", "Elbow", "Wrist"] as const
+export const armAxes = (side: Side): readonly Axis[] =>
+  armJoints.flatMap((part) => armParts[part].map((axis): Axis => [`${side}${part}`, axis]))
+
+export const anglesFrom = (each: readonly Axis[], values: readonly number[]): Angles => {
+  const set: Record<string, [number, number, number]> = {}
+  each.forEach(([joint, axis], i) => ((set[joint] ??= [0, 0, 0])[axis] = values[i]!))
+  return set as Angles
+}
+
+type Search = { readonly steps: readonly number[]; readonly rounds: number }
+export function descend(each: readonly Axis[], start: readonly number[], cost: Cost, { steps, rounds }: Search) {
+  const values = [...start]
+  let best = cost(values)
+  for (const step of steps)
+    for (let round = 0; round < rounds; round++) {
+      let moved = false
+      each.forEach(([joint, axis], i) => {
+        const [low, high] = limitOf(joint)[axis]!
+        for (const sign of [1, -1]) {
+          const tried = values.with(i, Math.min(high, Math.max(low, values[i]! + sign * step)))
+          const score = cost(tried)
+          if (score < best) {
+            best = score
+            values.splice(0, values.length, ...tried)
+            moved = true
+          }
+        }
+      })
+      if (!moved) break
+    }
+  return values
+}
+
 export function poseRefusal(joints: Angles): string | undefined {
   for (const [joint, angles] of Object.entries(joints) as [PoseJoint, readonly number[]][]) {
     const limit = limitOf(joint)

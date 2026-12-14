@@ -1,6 +1,6 @@
 {
   "block": "character",
-  "definition": "sha256:92b0360f1e8e4af34ae3aa7fd29b45d7e7c92b5118784376185e74857c4edafa",
+  "definition": "sha256:2f6d48c3852670f79420b714c1044432682ade4901f1d40e690bfd1fe6742d82",
   "checklist": "sha256:955eb2478a8d8e5ad55fc0fd5d53d5636ee13ef97449881fd31d2e9f61797bd3",
   "judge": {
     "vendor": "anthropic",
@@ -8,29 +8,29 @@
   },
   "date": "2026-12-14",
   "images": {
-    "house": "sha256:fd60d19cec21485b15d7c3027e0de7d2da603337aea1c7423a8cc782db8d62da"
+    "house": "sha256:52d2446cd69433ad04b549bb2aae357474fac06bf322d809aab11b1b046c6850"
   },
   "answers": {
     "house": {
       "character-head-count": {
         "answer": "yes",
-        "evidence": "The schoolgirl in sweater and pleated skirt (a teen) has a skull of about 100 px from crown (~y305) to chin (~y403). She stands from ~y305 to the loafer soles at ~y948, about 6.5 heads, which matches the teen target."
+        "evidence": "Schoolgirl in sweater, pleated skirt and loafers reads as a teen; skull top about y=305 to chin about y=405 gives a ~100px head, and the soles end near y=948, so she stands roughly 6.4 heads tall, close to the 6.5 teen target."
       },
       "character-head-unit": {
         "answer": "yes",
-        "evidence": "Both arms hang at her sides. The elbow crease marks on the sleeves sit at ~y570, a little above the sweater hem and skirt waistband at ~y625-630. The wrists at the sleeve cuffs (~y650) fall near the figure's vertical midpoint (~y625). The forearm reads short against the long upper arm, though."
+        "evidence": "Arms hang straight at her sides; the elbow crease marks on both sleeves sit around y=570, just above the sweater hem at the waist, and the cuffs/wrists sit around y=650, close to the figure's midpoint (~y=625 between hair top and soles)."
       },
       "character-joints-bend": {
         "answer": "yes",
-        "evidence": "In this single front-facing standing pose, both arms run almost straight from shoulder to cuff, angled slightly outward, with no backward kink at the creased elbows. Both legs drop straight and parallel from the skirt hem to the loafers, and neither knee bows backward."
+        "evidence": "Single relaxed front-facing standing pose: both arms hang straight with only a slight natural curve at the elbow creases, and both legs run straight down from the skirt to the loafers; no elbow or knee bends backward past straight."
       },
       "character-line-weight": {
         "answer": "yes",
-        "evidence": "The outer contour is a heavy dark navy stroke: the sweater's shoulders and sleeves, the skirt's flared hem, the leg edges and the solid black loafers. Interior marks are visibly thinner: the sleeve creases, cuff bands, collar, bow tie, skirt pleat lines and sock lines."
+        "evidence": "A thick dark navy contour runs around the shoulders, sleeves, skirt edge, legs and hands, while interior details such as the face, collar, bow tie, elbow creases and skirt pleat lines are drawn in noticeably thinner strokes."
       },
       "character-limbs-joined": {
         "answer": "yes",
-        "evidence": "Each sleeve grows out of the sweater's shoulder outline as one continuous heavy stroke, and the elbow creases sit inside unbroken sleeve edges. Both hands attach directly under the cuffs, and both legs come out from under the skirt hem and run unbroken into the loafers, with no visible gap or loose line end."
+        "evidence": "Each sleeve flows from the rounded shoulder line into the cuff as one continuous outline, hands tuck into the cuffs, and both legs' contour lines start at the skirt hem and close into the black loafers with no gaps or loose stroke ends."
       }
     }
   },
@@ -351,6 +351,38 @@
           "character-limbs-joined": {
             "answer": "yes",
             "evidence": "The sleeves grow out of the rounded shoulder outline with no break, both hands close against the cuff lines, and both legs start under the skirt hem as continuous outlines into the socks and shoes. No open line ends show at the shoulders, hips, elbows or knees."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:92b0360f1e8e4af34ae3aa7fd29b45d7e7c92b5118784376185e74857c4edafa",
+      "checklist": "sha256:955eb2478a8d8e5ad55fc0fd5d53d5636ee13ef97449881fd31d2e9f61797bd3",
+      "images": {
+        "house": "sha256:fd60d19cec21485b15d7c3027e0de7d2da603337aea1c7423a8cc782db8d62da"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "character-head-count": {
+            "answer": "yes",
+            "evidence": "The schoolgirl in sweater and pleated skirt (a teen) has a skull of about 100 px from crown (~y305) to chin (~y403). She stands from ~y305 to the loafer soles at ~y948, about 6.5 heads, which matches the teen target."
+          },
+          "character-head-unit": {
+            "answer": "yes",
+            "evidence": "Both arms hang at her sides. The elbow crease marks on the sleeves sit at ~y570, a little above the sweater hem and skirt waistband at ~y625-630. The wrists at the sleeve cuffs (~y650) fall near the figure's vertical midpoint (~y625). The forearm reads short against the long upper arm, though."
+          },
+          "character-joints-bend": {
+            "answer": "yes",
+            "evidence": "In this single front-facing standing pose, both arms run almost straight from shoulder to cuff, angled slightly outward, with no backward kink at the creased elbows. Both legs drop straight and parallel from the skirt hem to the loafers, and neither knee bows backward."
+          },
+          "character-line-weight": {
+            "answer": "yes",
+            "evidence": "The outer contour is a heavy dark navy stroke: the sweater's shoulders and sleeves, the skirt's flared hem, the leg edges and the solid black loafers. Interior marks are visibly thinner: the sleeve creases, cuff bands, collar, bow tie, skirt pleat lines and sock lines."
+          },
+          "character-limbs-joined": {
+            "answer": "yes",
+            "evidence": "Each sleeve grows out of the sweater's shoulder outline as one continuous heavy stroke, and the elbow creases sit inside unbroken sleeve edges. Both hands attach directly under the cuffs, and both legs come out from under the skirt hem and run unbroken into the loafers, with no visible gap or loose line end."
           }
         }
       }

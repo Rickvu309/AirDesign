@@ -36,7 +36,12 @@
     "toss": "throw",
     "evade": "dodge",
     "dodging": "dodge",
-    "running": "run"
+    "running": "run",
+    "strike": "cut",
+    "chop": "cut",
+    "overheadCut": "cut",
+    "swing": "slash",
+    "slashing": "slash"
   },
   "held": {
     "umbrella": "umbrella-open"

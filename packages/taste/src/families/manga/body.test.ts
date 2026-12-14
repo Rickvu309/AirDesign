@@ -103,6 +103,42 @@ describe("the body", () => {
     }
   })
 
+  it("fills the armpit under a raised arm so the side runs straight up into the arm", () => {
+    for (const outfit of ["coat", "casual"] as const)
+      for (const turn of [-25, 0, 35]) {
+        const { pieces, marks } = figureOf(posed("cut", turn, outfit))
+        const strokes = pieces.flatMap((piece) => piece.strokes)
+        for (const side of ["left", "right"] as const) {
+          const [s, e] = [marks[`${side}Shoulder`]!, marks[`${side}Elbow`]!]
+          const lat: Flat = [s[0] + (e[0] - s[0]) * 0.25, s[1] + (e[1] - s[1]) * 0.25]
+          const cloth = strokes.filter(
+            ({ name }) => name === "Chest" || name === `${side === "left" ? "Left" : "Right"} sleeve`,
+          )
+          expect(
+            cloth.some(({ d }) => holds(d, lat)),
+            `${outfit} ${String(turn)} ${side}`,
+          ).toBe(true)
+        }
+      }
+  })
+
+  it("drapes the coat tail down from a raised thigh instead of wrapping past the knee", () => {
+    for (const turn of [90, 270]) {
+      const { pieces, marks } = figureOf(posed("kick", turn, "coat"))
+      const coat = pieces.flatMap((piece) => piece.strokes).find((stroke) => stroke.name === "Chest")!
+      const [hip, knee] = [marks.rightHip!, marks.rightKnee!]
+      const thigh = Math.hypot(knee[0] - hip[0], knee[1] - hip[1])
+      const along = ([x, y]: Flat) => ((x - hip[0]) * (knee[0] - hip[0]) + (y - hip[1]) * (knee[1] - hip[1])) / thigh
+      expect(Math.max(...ring(coat.d).map(along)), String(turn)).toBeLessThan(thigh + 0.3)
+      const hem = Math.max(
+        ...ring(coat.d)
+          .filter(([x]) => Math.abs(x - hip[0]) < 0.3)
+          .map(([, y]) => y),
+      )
+      expect(hem - hip[1], String(turn)).toBeGreaterThan(0.9)
+    }
+  })
+
   it("hangs the skirt hem below the waist and above the knees in every pose", { timeout: 60_000 }, () => {
     for (const name of poseNames)
       for (const turn of turns) {

@@ -1,5 +1,5 @@
-import { type Partner, limitOf, poses } from "./poses.js"
-import { type Angles, type Build, type Joint, type PoseJoint, type Skeleton, skeletonOf } from "./skeleton.js"
+import { type Partner, anglesFrom, armAxes, descend, poses } from "./poses.js"
+import { type Angles, type Build, type Joint, type Skeleton, skeletonOf } from "./skeleton.js"
 import data from "./touch.json" with { type: "json" }
 import { type Turn, type Vec3, apply, plus, scaled } from "./view.js"
 
@@ -69,34 +69,13 @@ export function palmOf(skeleton: Skeleton): Spot {
   }
 }
 
-const arm = ["rightShoulder", "rightElbow", "rightWrist"] as const satisfies readonly PoseJoint[]
-type Axis = readonly [PoseJoint, 0 | 1 | 2]
-const axes: readonly Axis[] = arm.flatMap((joint): Axis[] =>
-  joint === "rightElbow"
-    ? [[joint, 0]]
-    : [
-        [joint, 0],
-        [joint, 1],
-        [joint, 2],
-      ],
-)
+const axes = armAxes("right")
 
 export function reach(touch: Touch, build: Build, angles: Angles, spot: Spot): Angles {
   const seed = anglesOf(specs[touch].seed)
-  const values = axes.map(([joint, axis]) => seed[joint]?.[axis] ?? 0)
-  const posedWith = (each: readonly number[]): Angles => {
-    const of = (joint: PoseJoint) =>
-      axes.flatMap(([name, axis], i) => (name === joint ? [[axis, each[i]!] as const] : []))
-    return Object.fromEntries(
-      arm.map((joint) => {
-        const set: [number, number, number] = [0, 0, 0]
-        for (const [axis, value] of of(joint)) set[axis] = value
-        return [joint, set]
-      }),
-    )
-  }
+  const start = axes.map(([joint, axis]) => seed[joint]?.[axis] ?? 0)
   const cost = (each: readonly number[], turned: number) => {
-    const palm = palmOf(skeletonOf(build, { ...angles, ...posedWith(each) }))
+    const palm = palmOf(skeletonOf(build, { ...angles, ...anglesFrom(axes, each) }))
     const miss = Math.hypot(...plus(palm.at, scaled(spot.at, -1))) / build.hand
     return (
       miss * miss +
@@ -105,25 +84,7 @@ export function reach(touch: Touch, build: Build, angles: Angles, spot: Spot): A
           data.weights.fingers * (1 - dot(palm.fingers, spot.fingers)))
     )
   }
-  for (const turned of [0, 1]) {
-    let best = cost(values, turned)
-    for (const step of data.steps)
-      for (let round = 0; round < data.rounds; round++) {
-        let moved = false
-        axes.forEach(([joint, axis], i) => {
-          const [low, high] = limitOf(joint)[axis]!
-          for (const sign of [1, -1]) {
-            const tried = values.with(i, Math.min(high, Math.max(low, values[i]! + sign * step)))
-            const score = cost(tried, turned)
-            if (score < best) {
-              best = score
-              values.splice(0, values.length, ...tried)
-              moved = true
-            }
-          }
-        })
-        if (!moved) break
-      }
-  }
-  return posedWith(values)
+  const aimed = descend(axes, start, (each) => cost(each, 0), data)
+  const settled = descend(axes, aimed, (each) => cost(each, 1), data)
+  return anglesFrom(axes, settled)
 }

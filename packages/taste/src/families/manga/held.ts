@@ -3,7 +3,8 @@ import { mangaFacts as f } from "./facts.js"
 import held from "./held.json" with { type: "json" }
 import { type HandShape, handGrip } from "./hands.js"
 import { type Paint, type Stroke, mapped } from "./ink.js"
-import type { Placed, Side } from "./skeleton.js"
+import { type Angles, type Build, type Placed, type Side, type Skeleton, sides, skeletonOf } from "./skeleton.js"
+import { anglesFrom, armAxes, descend } from "./poses.js"
 import { type Flat, type Vec3, type View, apply, flat, nearness, plus, scaled } from "./view.js"
 
 export type HeldName = keyof typeof held.props
@@ -15,6 +16,7 @@ type Prop = {
   readonly follow: boolean
   readonly hand?: HandShape
   readonly bind?: number
+  readonly hilt?: number
   readonly clear?: readonly string[]
   readonly hide?: readonly string[]
   readonly raise?: readonly (readonly number[])[]
@@ -61,7 +63,32 @@ export function bladeOf(kind: HeldName, side: Side, hold: Hold) {
   return { at: gripAt(side, hold), toward: apply(hold.wrist.turn, [0, 0, 1]), reach: (bind / span) * heads }
 }
 
-export function raiseOf(kind: HeldName): readonly Vec3[] | undefined {
+export function bothHands(holding: Partial<Record<Side, HeldName>>, left: HandShape | undefined) {
+  const blade = holding.right !== undefined && props[holding.right].hilt !== undefined ? holding.right : undefined
+  return holding.left === blade || (holding.left === undefined && left === "grip") ? blade : undefined
+}
+const leftArm = armAxes("left")
+
+export function onHilt(kind: HeldName, build: Build, angles: Angles, view: View): Angles {
+  const { hilt = 0, heads, span } = props[kind]
+  const [x, y, z] = handGrip("grip").axis
+  const hold = (side: Side, at: Placed) => ({
+    at: gripAt(side, { wrist: at, hand: build.hand, view }),
+    axis: apply(at.turn, [side === "right" ? -x : x, y, z]),
+  })
+  const right = hold("right", skeletonOf(build, angles).joints.rightWrist)
+  const target = plus(right.at, scaled(right.axis, (-hilt / span) * heads))
+  const cost = (values: readonly number[]) => {
+    const left = hold("left", skeletonOf(build, { ...angles, ...anglesFrom(leftArm, values) }).joints.leftWrist)
+    const miss = Math.hypot(...plus(left.at, scaled(target, -1))) / build.hand
+    const [a, b] = [left.axis, right.axis]
+    return miss * miss + held.hold.aim * (1 - (a[0] * b[0] + a[1] * b[1] + a[2] * b[2]))
+  }
+  const start = leftArm.map(([joint, axis]) => angles[joint]?.[axis] ?? 0)
+  return anglesFrom(leftArm, descend(leftArm, start, cost, held.hold))
+}
+
+function raiseOf(kind: HeldName): readonly Vec3[] | undefined {
   const raise = props[kind].raise
   if (raise === undefined || raise.length < 2) return undefined
   return raise.map(([a = 0, b = 0, c = 0]): Vec3 => [a, b, c])
@@ -151,4 +178,19 @@ export function heldStrokes(kind: HeldName, side: Side, hold: Hold): readonly St
       ...(ink === "" ? {} : { stroke: ink as Paint }),
       ...(line === 0 ? {} : { width: Math.max(f.interior, Number(line) * scale) }),
     }))
+}
+
+export function raised(holding: Partial<Record<Side, HeldName>>, skeleton: Skeleton, asked: Angles): Angles {
+  if (holding.left !== undefined && holding.left === holding.right) return {}
+  return Object.fromEntries(
+    sides.flatMap((side) => {
+      const kind = holding[side]
+      const raise = kind === undefined ? undefined : raiseOf(kind)
+      const { joints } = skeleton
+      if (raise === undefined || asked[`${side}Shoulder`] !== undefined || asked[`${side}Elbow`] !== undefined)
+        return []
+      if (joints[`${side}Wrist`].at[1] >= joints.chest.at[1]) return []
+      return raise.map((angles, i) => [`${side}${["Shoulder", "Elbow", "Wrist"][i]!}`, angles])
+    }),
+  )
 }

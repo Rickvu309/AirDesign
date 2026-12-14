@@ -5,7 +5,7 @@ import type { CharacterSpec } from "./character.js"
 import { handShapes } from "./hands.js"
 import { outfitNames } from "./outfits.js"
 import { poseNames } from "./poses.js"
-import { actCells, actRows, bodyCells, handCells, heldCells, poseCells } from "./testing/poses.js"
+import { actCells, actRows, bodyCells, fightCells, handCells, heldCells, poseCells } from "./testing/poses.js"
 import { type Cell, sheetBase, sheetSvg } from "./testing/sheet.js"
 
 const out = process.env.MANGA_SHEET
@@ -93,4 +93,11 @@ describe("the pose and hand sheets", () => {
         await save(`acts-${String(page + 1)}`, cells)
       },
     )
+
+  for (const outfit of ["casual", "coat"] as const)
+    it(`draws the adult fight poses in the ${outfit} outfit at three turns`, { timeout: 60_000 }, async () => {
+      const cells = fightCells(outfit)
+      expect(cells.every((cell) => cell.strokes.length > 40)).toBe(true)
+      await save(`fights-${outfit}`, cells)
+    })
 })
