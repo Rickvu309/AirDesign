@@ -27,7 +27,6 @@ import { type Channel, connect, linkRoom, zoneArrows, type ZoneLink } from "./zo
 import { checkLinks } from "./zone-check-links.js"
 import { routeIn } from "./zone-route.js"
 import { stepLines, unsaid, walkLinks, type WalkStep, walkMarks } from "./zone-walk.js"
-export type { WalkStep } from "./zone-walk.js"
 export { checkLinks } from "./zone-check-links.js"
 
 export type { ZoneLink } from "./zone-links.js"

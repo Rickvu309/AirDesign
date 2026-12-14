@@ -1,5 +1,4 @@
 export { posterFills } from "./poster-fill.js"
-export { zoneFallback, zoneFills, zoneGrowth } from "./zone-field.js"
 export {
   type BadgeColors,
   type CardLook,
@@ -13,6 +12,7 @@ export {
 } from "./poster-marks.js"
 export { type Boxed, type Rect, routeLinks } from "./poster-routes.js"
 export { type ServiceForm, serviceCard, serviceHeight, serviceLook, wordsFit } from "./service-card.js"
+export { zoneFallback, zoneFills, zoneGrowth } from "./zone-field.js"
 export {
   type KeyFor,
   type LayerLimits,
@@ -20,7 +20,6 @@ export {
   type Zone,
   type ZonePart,
   type ZoneStep,
-  type WalkStep,
   type Zoned,
   checkLinks,
   keysFor,

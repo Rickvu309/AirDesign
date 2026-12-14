@@ -15,7 +15,7 @@ layout: ["*.ts"]
 door:
   index.ts:
     poster-fill.ts: [posterFills]
-    zone-field.ts: [zoneFills]
+    zone-field.ts: [zoneFallback, zoneFills, zoneGrowth]
     poster-marks.ts: [BadgeColors, CardLook, PosterSizes, badge, place, posterIcon, posterSizes, posterText, stepsPanel]
     poster-routes.ts: [Boxed, Rect, routeLinks]
     service-card.ts: [ServiceForm, serviceCard, serviceHeight, serviceLook, wordsFit]
