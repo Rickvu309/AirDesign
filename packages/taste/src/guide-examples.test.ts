@@ -45,6 +45,7 @@ describe("the scripts the guides show", () => {
       "execute",
       "figure",
       "manga",
+      "manga-colour",
       "mechanism-bearing",
       "mechanism-brake",
       "mechanism-cam",
