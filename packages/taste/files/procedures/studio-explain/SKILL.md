@@ -54,3 +54,18 @@ const dimensions=[{from:{on:"Sleeve",at:[0,-20,8]},to:{on:"Sleeve",at:[0,20,8]},
 insert({kind:"block",block:"figure",parent:slide,camera:{azimuth:30,elevation:25},parts,
   studio:{materials,dimensions,section:{toward:[1,0,0],whole:["Shaft"]}}});
 ```
+
+## Show flow and turning
+
+A shape `{kind:"arrow",points,radius}` runs a smooth shaft through `points` to a cone head at the last point. `head` is its length (default 6 times `radius`). `both:true` puts a head on each end. Give `arc:[radius,degrees]` instead of `points` for a turn around the shape's z axis, counterclockwise from +x; `rotate` the part to aim the axis. Arrows may float clear of the model. Give them a bright material no other part uses, and draw the path the title claims: blood, oil, current, load or speed.
+
+```
+const materials=[{name:"steel",finish:"steel"},{name:"flow",color:"#e0452b",roughness:0.4}];
+const parts=[
+  {name:"Shaft",material:"steel",shape:{kind:"cylinder",radius:6,height:60,segments:48},rotate:[0,90,0]},
+  {name:"Spin",material:"flow",shape:{kind:"arrow",arc:[12,270],radius:0.8},at:[34,0,0],rotate:[0,90,0]},
+  {name:"Oil",material:"flow",shape:{kind:"arrow",points:[[-30,0,14],[0,0,18],[30,0,14]],radius:1}}
+];
+const slide=insert({kind:"slide"});
+insert({kind:"block",block:"figure",parent:slide,studio:{materials},parts,pins:[{on:"Spin",label:"Turns this way"}]});
+```

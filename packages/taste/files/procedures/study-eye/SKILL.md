@@ -5,7 +5,7 @@ description: "Run this to trace light from the cornea to the retina in a cutaway
 
 # Eye in section
 
-Read from left to right. The pupil is the opening between the two edges of the iris. Change its radius to compare two light levels. The coats are thickened so each remains visible.
+Read from left to right. The pupil is the opening between the two edges of the iris. Change its radius to compare two light levels. The coats are thickened so each remains visible. Three parallel rays bend at the cornea and lens and meet on the retina.
 
 ```
 const slide = insert({kind:"slide"});
@@ -55,8 +55,12 @@ for (const side of [-1,1]) for (let i=0;i<3;i++) {
   });
   add("Retinal branch "+side+" "+i,"vessel",{kind:"tube",points,radius:0.5,segments:8,smooth:false});
 };
+materials.push({name:"light",color:"#f2b705",roughness:0.4});
+for (const z of [-14,0,14]) add("Light ray "+z,"light",{kind:"arrow",radius:0.7,head:5,
+  points:[[-92,1.5,z],[-70,1.5,z],[-46,1.5,z*0.94],[-31,1.5,z*0.3],[0,1.5,z*0.16],[32,1.5,0]]});
 const pins = [
   {on:"Cornea",label:"Cornea bends incoming light"},
+  {on:"Light ray 14",label:"Light enters"},
   {on:"Iris",label:"Iris controls pupil size"},
   {on:"Lens",label:"Lens adjusts focus"},
   {on:"Retina",label:"Retina detects light"},

@@ -5,7 +5,7 @@ description: "Run this to show the current path through a single loop, two brush
 
 # DC motor
 
-Connect the red and black leads to a DC supply. The two sides of the loop carry current in opposite directions across the magnetic field. Each half-turn swaps the brush contacts. Supports are omitted to expose the circuit.
+Connect the red and black leads to a DC supply. The two sides of the loop carry current in opposite directions across the magnetic field. Each half-turn swaps the brush contacts. Supports are omitted to expose the circuit. Yellow arrows show the current in each side of the loop.
 
 ```
 const slide = insert({kind:"slide"});
@@ -49,11 +49,15 @@ wire("Armature loop","wire",2.15,[
   [-28,-30,0],[-23,-35,0],[-10,-35,0],[-5,-35,6],[5,-35,6],[10,-35,0],[23,-35,0],[28,-30,0],[28,22,0],
   [24,26,0],[13,26,0],[10,29,0],[10,35,0]
 ]);
+materials.push({name:"current",color:"#f2b705",roughness:0.35});
+add("Current in","current",{kind:"arrow",radius:1.4,points:[[-28,18,7],[-28,-26,7]]});
+add("Current out","current",{kind:"arrow",radius:1.4,points:[[28,-26,7],[28,18,7]]});
 const pins = [
   {on:"North",label:"North pole"},
   {on:"South",label:"South pole"},
   {on:"Armature loop",label:"Current loop turns in the field"},
   {on:"Axle",label:"Rotating shaft"},
+  {on:"Current in",label:"Current flows opposite ways in each side"},
   {on:"Contact 1",label:"Split-ring commutator"},
   {on:"Brush -1",label:"Stationary carbon brush"}
 ];

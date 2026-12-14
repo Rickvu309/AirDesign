@@ -5,7 +5,7 @@ description: "Run this to draw a manual gearbox with the case cut open: input, c
 
 # Manual gearbox
 
-`gear` picks 1, 2 or 3. Its pair turns brass, its sleeve slides onto it, and the title computes the ratio from the tooth counts in `pairs` and `drive`. Every pair sums to 48 teeth, so all mesh at one centre distance. `angle` is the azimuth.
+`gear` picks 1, 2 or 3. Its pair turns brass, its sleeve slides onto it, and the title computes the ratio from the tooth counts in `pairs` and `drive`. Every pair sums to 48 teeth, so all mesh at one centre distance. `angle` is the azimuth. The red arrow follows the power from the input through the chosen pair to the output.
 
 ```
 const gear = 2;
@@ -57,6 +57,9 @@ add("Case", "Case", {kind:"boolean", op:"subtract", shapes:[
   {kind:"box", size:[254, 96, 168], at:[-26, 0, centre / 2]},
   {kind:"box", size:[300, 80, 260], at:[-26, -46, centre / 2 + 30]}
 ]});
+materials.push({name:"Power", color:"#e0452b", roughness:0.35});
+const y = -56;
+add("Power path", "Power", {kind:"arrow", radius:3.2, head:20, points:[[-205, y, top], [-130, y, top], [-112, y, top / 2], [-95, y, 0], [xs[gear - 1] - 15, y, 0], [xs[gear - 1], y, top / 2], [xs[gear - 1] + 15, y, top], [130, y, top]]});
 const pins = [
   {on:"Input gear", label:"Input from the clutch"},
   {on:"Countershaft drive gear", label:"Countershaft turns all the time"},

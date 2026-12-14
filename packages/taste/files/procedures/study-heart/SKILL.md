@@ -1,105 +1,75 @@
 ---
 name: study-heart
-description: "Run this to draw the heart and trace the vessels that carry blood to the lungs and body."
+description: "Run this to cut open the heart and trace blood through its four chambers to the lungs and body."
 ---
 
-# Heart, anterior view
+# Heart, frontal cutaway
 
-The patient's right is on the left of the slide. Blue marks oxygen-poor blood, including the blood in the pulmonary trunk. The open ends show where the view stops. Trace the two outflows before adding more coronary branches.
+The patient's right is on the left of the slide. A box carves away the front of the sculpted wall, so the four chambers, the septum and the valve rings show. Each blood path is one arrow: blue for oxygen-poor blood from the body to the lungs, orange for oxygen-rich blood from the lungs to the body. Keep each arrow through its valves when you move a chamber.
 
 ```
 const slide = insert({kind:"slide"});
-insert({kind:"text",parent:slide,textStyle:"title",text:"Blood leaves the heart by two routes"});
+insert({kind:"text",parent:slide,textStyle:"title",text:"The right side pumps blood to the lungs, the left side to the body"});
 const materials = [
-  {name:"muscle",color:"#b75444",roughness:0.68},
-  {name:"atrium",color:"#9c4240",roughness:0.68},
-  {name:"artery",color:"#d33327",roughness:0.68},
-  {name:"vein",color:"#406c9d",roughness:0.68},
-  {name:"blood",color:"#591c2a",roughness:0.68},
-  {name:"dark",color:"#20324b",roughness:0.68},
-  {name:"fat",color:"#eaa15e",roughness:0.68}
+  {name:"muscle",color:"#b75444",roughness:0.7},
+  {name:"artery",color:"#d33327",roughness:0.6},
+  {name:"vein",color:"#406c9d",roughness:0.6},
+  {name:"valve",color:"#f3dccb",roughness:0.6},
+  {name:"chamber",color:"#7d2f2a",roughness:0.8},
+  {name:"poor",color:"#2350c8",roughness:0.35},
+  {name:"rich",color:"#ff7a45",roughness:0.35}
 ];
 const parts = [];
 const add = (name,material,shape,at=[0,0,0],options={}) =>
   parts.push({name,material,shape,at,...options});
-const oval = (at,radii,angle=0) => ({kind:"ellipsoid",at,radii,rotate:[0,angle,0]});
-const sculpt = (name,material,primitives,blend) =>
-  add(name,material,{kind:"sculpt",resolution:36,blend,primitives});
-const sections = [
-  [-55,2,2,27,7],[-53,8,7,26,7],[-46,18,14,22,6],[-35,28,22,14,4],
-  [-19,39,28,6,2],[-4,45,32,0,0],[10,44,31,-2,0],[21,37,26,-2,-1],
-  [29,25,19,0,-3],[34,7,6,0,-3]
-];
-add("Ventricles","muscle",{kind:"loft",sections,segments:72});
-sculpt("Right atrium","atrium",[
-  oval([-37,1,21],[17,22,24],-12),oval([-29,16,28],[11,12,13],20),
-  oval([-22,20,33],[10,7,6],19)
-],6);
-sculpt("Left atrium","atrium",[
-  oval([10,-19,23],[27,16,17]),oval([32,1,25],[11,13,15],-22),
-  oval([29,11,29],[8,8,9],-32)
-],5);
-const tube = (name,material,radius,points) =>
-  add(name,material,{kind:"tube",radius,points,segments:20});
-const vessel = (name,material,r,points,rotate) => {
-  tube(name,material,r*0.98,points);
-  const at = points[points.length-1];
-  const rim = {kind:"cylinder",radius:r,bore:r*0.76,height:r,bevel:r*0.06};
-  add(name+" rim",material,rim,at,{rotate});
-  add(name+" lumen",material==="artery"?"blood":"dark",
-    {kind:"cylinder",radius:r*0.77,height:r*0.36},at,{rotate});
-};
-vessel("Superior vena cava","vein",9,[[-38,2,24],[-38,1,51],[-41,1,68]],[0,-10,0]);
-tube("Inferior vena cava","vein",9,[[-39,-9,16],[-38,-14,-6],[-36,-14,-26]]);
-tube("Aorta","artery",12,[[-9,4,16],[-10,4,44],[-6,2,57],[5,-4,64],
-  [19,-14,63],[27,-22,52],[27,-26,28],[24,-29,-24]]);
-for (const [name,x,y,z,dx,r] of [
-  ["Brachiocephalic trunk",-5,1,58,-9,5.5],["Left common carotid",6,-5,64,1,4],
-  ["Left subclavian",18,-14,62,10,4.5]
-]) vessel(name,"artery",r,[[x,y,z],[x+dx*0.4,y,z+15],[x+dx,y,z+26]],
-  [0,Math.atan(dx*0.6/11)*180/Math.PI,0]);
-tube("Pulmonary trunk","vein",10,[[1,19,13],[6,21,30],[13,13,43],[14,2,45]]);
-vessel("Left pulmonary artery","vein",7.5,[[12,4,44],[27,0,45],[47,-3,46]],[0,90,0]);
-vessel("Right pulmonary artery","vein",7.5,[[14,1,44],[0,-12,46],[-49,-11,46]],[0,-90,0]);
-for (const side of [-1,1]) for (const z of [21,32])
-  vessel("Pulmonary vein "+side+" "+z,"artery",4.6,[[8,-21,z],[side*48,-18,z]],[0,90*side,0]);
-const surface = (z,x) => {
-  const i = sections.findIndex(row=>row[0]>=z);
-  const a = sections[i-1], b = sections[i];
-  const [h,w,d,c,y] = b.map((v,k)=>a[k]+(v-a[k])*(z-a[0])/(b[0]-a[0]));
-  return [x,y+d*Math.sqrt(1-((x-c)/w)**2),h];
-};
-const branch = (name,r,path) => {
-  const points = path.map(([z,x])=>surface(z,x));
-  const strand = (id,material,w,lift) => {
-    const vertices = [], faces = [];
-    points.forEach(([x,y,z],i)=>{
-      const radius = w*(1-0.93*(i/(points.length-1))**2);
-      for (let k=0;k<8;k++) {
-        const a = k*Math.PI/4, u = 8*i+k, v = 8*i+(k+1)%8;
-        vertices.push([x+radius*Math.cos(a),y+lift*radius+radius*Math.sin(a),z].map(n=>Math.round(n*1000)/1000));
-        if (i) faces.push([u-8,u,v,v-8]);
-      }
-    });
-    const last = vertices.length-8;
-    for (let k=1;k<7;k++) faces.push([0,k,k+1],[last,last+k+1,last+k]);
-    add(id,material,{kind:"mesh",vertices,faces,subdivide:2});
-  };
-  strand(name+" bed","fat",r*1.9,0.12);
-  strand(name,"artery",r,1.55);
-};
-branch("Anterior interventricular artery",1.65,[[22,10],[11,10],[2,13],[-14,17],[-32,24],[-47,28],[-53,29]]);
-branch("Right coronary artery",1.7,[[25,-13],[19,-24],[9,-33],[-3,-37],[-14,-31]]);
-branch("Marginal branch",1,[[9,-33],[4,-22],[-11,-13],[-25,0],[-33,10]]);
-branch("Diagonal branch",1,[[2,13],[-2,23],[-14,32],[-28,37]]);
-branch("Apical branch",0.85,[[-15,17],[-22,25],[-34,31],[-41,32]]);
+const oval = (at,radii,angle=0,subtract=false) => ({kind:"ellipsoid",at,radii,rotate:[0,angle,0],subtract});
+const hole = (a,b,radius) => ({kind:"capsule",points:[a,b],radius,subtract:true,blend:2});
+add("Heart wall","muscle",{kind:"sculpt",resolution:96,blend:6,primitives:[
+  oval([4,0,-12],[40,28,44],-25),
+  {kind:"sphere",at:[-30,0,26],radius:20},
+  oval([16,-6,32],[24,16,14]),
+  oval([-30,0,26],[15,14,15],0,true),
+  oval([16,-6,32],[19,11,10],0,true),
+  oval([-14,0,-8],[12,20,24],-20,true),
+  oval([17,0,-14],[11,18,30],-25,true),
+  hole([-26,0,14],[-18,0,2],7),
+  hole([16,-4,24],[17,-2,8],6),
+  hole([-8,2,4],[-4,0,38],6),
+  hole([10,0,0],[6,-4,36],6),
+  {kind:"box",at:[0,62,0],size:[220,120,220],subtract:true,blend:0}
+]});
+const lining = (name,at,size,angle) =>
+  add(name,"chamber",{kind:"sphere",radius:1,segments:32},at,{scale:size,rotate:[0,angle,0]});
+lining("Right atrium",[-30,-11,26],[12,1.5,12],0);
+lining("Right ventricle",[-14,-16,-8],[9,1.5,19],-20);
+lining("Left atrium",[16,-14,32],[15,1.5,8],0);
+lining("Left ventricle",[17,-14,-14],[8,1.5,24],-25);
+const tube = (name,material,radius,points) => add(name,material,{kind:"tube",radius,points,segments:24});
+tube("Superior vena cava","vein",9,[[-31,-8,40],[-32,-8,78]]);
+tube("Inferior vena cava","vein",9,[[-31,-12,8],[-33,-14,-34]]);
+tube("Aorta","artery",10,[[6,-10,30],[4,-10,58],[14,-14,72],[30,-18,64],[36,-20,36],[36,-22,-6]]);
+tube("Pulmonary trunk","vein",8,[[-4,-6,32],[0,-6,52],[14,-8,60],[34,-10,58]]);
+for (const z of [24,36]) tube("Pulmonary vein "+z,"artery",4.5,[[32,-10,z],[54,-10,z]]);
+const valve = (name,at,angle) =>
+  add(name,"valve",{kind:"torus",radius:7,tube:1.3,segments:32},at,{rotate:[0,angle,0]});
+valve("Tricuspid valve",[-22,0,8],-50);
+valve("Mitral valve",[16,-3,16],5);
+valve("Aortic valve",[8,-2,18],-12);
+valve("Pulmonary valve",[-6,1,22],10);
+const flow = (name,material,points) => add(name,material,{kind:"arrow",points,radius:2.2,head:10});
+flow("Oxygen-poor blood","poor",[[-33,4,84],[-31,4,46],[-29,4,24],[-21,4,6],[-15,4,-14],[-10,4,-24],
+  [-5,4,-18],[-4,4,0],[-5,4,22],[-3,4,40],[4,4,54],[16,4,60],[30,4,58]]);
+flow("Oxygen-rich blood","rich",[[60,4,30],[38,4,30],[20,4,30],[16,4,14],[18,4,-6],[21,4,-26],
+  [16,4,-32],[11,4,-18],[9,4,2],[7,4,22],[5,4,42],[7,4,60],[16,4,74],[28,4,72]]);
 const pins = [
-  {on:"Superior vena cava",label:"Superior vena cava from the upper body"},
-  {on:"Right atrium",label:"Right atrium receives returning blood"},
+  {on:"Right atrium",label:"Right atrium"},
+  {on:"Right ventricle",label:"Right ventricle pumps to the lungs"},
+  {on:"Left atrium",label:"Left atrium"},
+  {on:"Left ventricle",label:"Left ventricle pumps to the body"},
+  {on:"Tricuspid valve",label:"Valves keep blood moving one way"},
   {on:"Aorta",label:"Aorta to the body"},
-  {on:"Pulmonary trunk",label:"Pulmonary trunk to the lungs"},
-  {on:"Anterior interventricular artery",label:"Coronary artery feeds heart muscle"}
+  {on:"Pulmonary trunk",label:"Pulmonary trunk to the lungs"}
 ];
 insert({kind:"block",block:"figure",parent:slide,parts,pins,
-  camera:{azimuth:93,elevation:16},studio:{materials,shadows:{occlusion:0},exposure:1.1,light:[-0.6,-0.9,0.7],ground:0}});
+  camera:{azimuth:90,elevation:10},studio:{materials,shadows:{occlusion:0.8},exposure:1.08,ground:0}});
 ```

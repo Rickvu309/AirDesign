@@ -1,5 +1,6 @@
 import type { Emit } from "./mesh-math.js"
 import { refuse } from "./mesh-math.js"
+import { arrow, arrowFields } from "./mesh-arrow.js"
 import { bladeFields, blades } from "./mesh-blades.js"
 import { fastener } from "./mesh-fastener.js"
 import { gearFields, gears } from "./mesh-gear-forms.js"
@@ -13,6 +14,7 @@ const machines: Readonly<
   thread: [["size", "diameter", "pitch", "length", "internal", "outside", "hand", "segments"], thread],
   fastener: [["form", "size", "length", "thread", "segments"], fastener],
   blades: [bladeFields, blades],
+  arrow: [arrowFields, arrow],
 }
 
 export const machineKinds = Object.keys(machines)

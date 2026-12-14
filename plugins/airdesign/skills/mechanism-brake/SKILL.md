@@ -5,7 +5,7 @@ description: "Run this to draw a disc brake: vented drilled rotor, hat, floating
 
 # Disc brake
 
-`rotor` is the rotor radius and `piston` the piston radius. The piston pushes the inner pad, and the caliper slides on its pin to pull the outer pad onto the other face. The caliper is cut in half to show the piston bore, and the outer face is opened over the cooling vanes. `angle` is the azimuth.
+`rotor` is the rotor radius and `piston` the piston radius. The piston pushes the inner pad, and the caliper slides on its pin to pull the outer pad onto the other face. Cuts in the caliper and outer face show the bore and vanes. `angle` is the azimuth.
 
 ```
 const rotor = 150;
@@ -59,12 +59,18 @@ add("Caliper", "Caliper", {kind:"boolean", op:"subtract", shapes:[
 ]});
 add("Guide pin", "Stud", {kind:"cylinder", radius:5, height:110, bevel:0.6, segments:24}, [px + 6, 44, 11]);
 add("Brake line", "Stud", {kind:"tube", points:[[px + 30, 20, -30], [px + 60, 30, -36], [px + 90, 60, -36]], radius:3, segments:16});
+materials.push({name:"Squeeze", color:"#e0452b", roughness:0.35}, {name:"Fluid", color:"#d9a21b", roughness:0.35});
+const push = (name, material, radius, points) => add(name, material, {kind:"arrow", radius, head:radius * 5, points});
+push("Inner squeeze", "Squeeze", 3.5, [[px, -64, -78], [px, -64, -18]]);
+push("Outer squeeze", "Squeeze", 3.5, [[px, -64, 98], [px, -64, 40]]);
+push("Fluid in", "Fluid", 3, [[px + 100, 72, -52], [px + 62, 42, -52], [px + 28, 14, -46]]);
 const pins = [
   {on:"Outer friction face", label:"Vented, drilled rotor"},
   {on:"Piston", label:"Fluid pushes the piston"},
   {on:"Outer pad", label:"Pads grip both faces"},
   {on:"Caliper", label:"Caliper slides on its pin"},
-  {on:"Cooling vanes", label:"Vanes pump cooling air out"}
+  {on:"Cooling vanes", label:"Vanes pump cooling air out"},
+  {on:"Outer squeeze", label:"Both pads close on the rotor"}
 ];
 insert({kind:"block", block:"figure", parent:slide, parts, pins, camera:{azimuth:angle, elevation:30},
   studio:{materials, ground:0.6, exposure:1.1, environment:{preset:"softbox", rotation:20, intensity:1.2},

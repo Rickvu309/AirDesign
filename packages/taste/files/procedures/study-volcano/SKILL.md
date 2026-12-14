@@ -5,7 +5,7 @@ description: "Run this to trace a conduit from a magma reservoir to the crater o
 
 # Composite volcano in section
 
-Successive eruptions build the cone. Orange shows molten rock. Call it magma below the surface and lava once it erupts. The reservoir is schematic and depth is compressed.
+Successive eruptions build the cone. Orange shows molten rock. Call it magma below the surface and lava once it erupts. The reservoir is schematic and depth is compressed. Arrows show magma rising through the conduit and erupting from the crater.
 
 ```
 const slide = insert({kind:"slide"});
@@ -51,6 +51,10 @@ const seam = (name,material,outline,y) =>
 seam("Dike","magma",[[2,-11],[18,-4],[27,9],[44,16],[53,23],[45,12],[30,6],[21,-7],[2,-16]],0);
 seam("Hot centre","glow",[[-2,-27],[1,-32],[2,-8],[0,4],[2,23],[1,54],[-2,56],[0,31],[-2,13],[0,-10]],0.2);
 seam("Melt","glow",[[-21,-32],[-9,-29],[-2,-24],[9,-25],[21,-31],[9,-29],[4,-34],[-7,-35]],0.24);
+materials.push({name:"rise",color:"#ffe27a",roughness:0.4},{name:"erupt",color:"#e0401a",roughness:0.4});
+add("Rising magma","rise",{kind:"arrow",radius:1.6,points:[[-2,3,-36],[1,3,-8],[-1,3,24],[0,3,52]]});
+for (const [i,dx] of [-16,0,16].entries()) add("Eruption "+i,"erupt",{kind:"arrow",radius:1.6,
+  points:[[dx*0.2,0,64],[dx*0.6,0,78],[dx*1.4,0,92]]});
 const pins = [
   {on:"Reservoir",label:"Magma reservoir"},
   {on:"Conduit",label:"Main conduit carries magma upward"},
@@ -58,7 +62,7 @@ const pins = [
   {on:"Deposit 9",label:"Ash layer"},
   {on:"Deposit 6",label:"Solidified lava"},
   {on:"Lava flow 1",label:"Lava at the surface"},
-  {on:"Crater rim",label:"Summit crater"}
+  {on:"Eruption 1",label:"Magma erupts from the summit crater"}
 ];
 insert({kind:"block",block:"figure",parent:slide,parts,pins,
   camera:{azimuth:67,elevation:26},studio:{materials,exposure:1.1,ground:0.2}});

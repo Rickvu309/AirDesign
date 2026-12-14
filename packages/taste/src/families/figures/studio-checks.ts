@@ -4,6 +4,7 @@ import type { FigureProblem } from "./checks.js"
 import { figureCaps } from "./facts.js"
 import { type Studio, stride } from "./studio-scene.js"
 import { type Body, type Box, insideOf } from "./studio-inside.js"
+import { withoutPointers } from "./studio-pointers.js"
 import { seated } from "./studio-seat.js"
 import { studioView } from "./studio-view.js"
 
@@ -402,5 +403,5 @@ function studioChecks(scene: Studio, kinds: readonly string[]): readonly StudioP
 }
 
 export function studioRead(shown: Studio, assembled: Studio, kinds: readonly string[]) {
-  return { geometry: studioChecks(assembled, kinds), view: studioView(shown) }
+  return { geometry: studioChecks(withoutPointers(assembled, kinds), kinds), view: studioView(shown) }
 }
