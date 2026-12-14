@@ -9,7 +9,7 @@ Read one recipe with `airdesign_read_skill({ name: "mechanism-differential" })`.
 
 - Gears. An open differential: `mechanism-differential`. A manual gearbox: `mechanism-gearbox`.
 - Engines and pumps. One four-stroke cylinder: `mechanism-piston-engine`. A centrifugal pump: `mechanism-centrifugal-pump`. A turbofan: `mechanism-turbofan`.
-- Pumps and cycles. A crank-driven piston pump: `mechanism-piston-pump`. A refrigerator cycle: `mechanism-refrigerator`. A plant or line that material flows through: `archetype-process`.
+- Pumps and cycles. A crank-driven piston pump: `mechanism-piston-pump`. A refrigerator cycle: `mechanism-refrigerator`. A plant or production line that material or a product runs through: `archetype-process`.
 - Brakes and bearings. A disc brake: `mechanism-brake`. A ball bearing: `mechanism-bearing`.
 - Linkages. Rack-and-pinion steering: `mechanism-steering`. A scissor jack: `mechanism-scissor-jack`. A universal joint: `mechanism-universal-joint`. A cam with three followers: `mechanism-cam`.
 - Clocks and door locks. An anchor escapement: `mechanism-escapement`. A pin tumbler door lock: `mechanism-door-lock`.

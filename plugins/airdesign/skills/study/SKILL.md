@@ -12,7 +12,7 @@ Read one recipe with `airdesign_read_skill({ name: "study-heart" })`. Run its sc
 - Earth science. Follow magma through `study-volcano`, find the gap in the rock record in `study-strata`, sink an ocean plate with `study-subduction`, cut into the planet with `study-earth-layers`, follow rain back to the sea in `study-water-cycle` or cut off an oxbow lake with `study-meander`. No recipe for your landform? Start from `archetype-landform`.
 - Physics. Explain a split ring with `study-motor`, step down AC voltage with `study-transformer`, focus parallel rays with `study-optics`, form an inverted image with `study-lens`, follow current round `study-circuit` or send compressions through air with `study-sound`.
 - Chemistry. Fill the electron shells of `study-atom` or stack the ions of `study-salt`.
-- Processes. Material or energy passing through stations, such as water treatment or a power station: `archetype-process`.
+- Processes. Material, energy or a product passing through stations, such as water treatment, a power station or a production line: `archetype-process`.
 
 Keep the viewing angle for a cutaway. If you turn a model, check the screenshot. A hidden part loses its label. Read `studio` to change the shape, materials or camera.
 
