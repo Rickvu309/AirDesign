@@ -2,7 +2,7 @@
   "block": "hpc-cluster",
   "variant": "poster",
   "definition": "sha256:06726cc05bf463ced03ccf639b57c0e5705a517644cb4c03017bec5373a37ce3",
-  "checklist": "sha256:4871bc9eeb51fc1af4f57398b9aa4d42f34f9c4e7d07b939cad00cca3d446613",
+  "checklist": "sha256:f56fb55ea99508f862966d1d0dc8fef8cc1e788497aa46ae5713acf28214083f",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
@@ -15,31 +15,31 @@
     "house": {
       "hpc-cluster-login-scheduler": {
         "answer": "yes",
-        "evidence": "'Login node – Users submit jobs – Access' and 'Slurm controller – Queues jobs – Scheduler, Slurm' are separate tiles linked by a 'Sends jobs' arrow."
+        "evidence": "'Login node – Users submit jobs – Access' at top left is a separate tile from 'Slurm controller – Queues jobs – Scheduler, Slurm'. A long arrow labelled 'Sends jobs' runs between them."
       },
       "hpc-cluster-partition-grid": {
         "answer": "yes",
-        "evidence": "A 'Compute: Slurm partitions' box holds six named partitions (compute, spot, gpu, gpu-dev, highmem, debug), with 'Allocates nodes in each partition' arrowing from Slurm controller into it."
+        "evidence": "A bracketed box titled 'Compute: Slurm partitions' holds six named partitions: compute, spot, gpu, gpu-dev, highmem and debug. The controller's arrow 'Allocates nodes in each partition' drops onto the box's top edge."
       },
       "hpc-cluster-access-above-workers": {
         "answer": "yes",
-        "evidence": "Login node and Slurm controller sit in the top row; the controller's down arrow lands on the top edge of the partitions box below."
+        "evidence": "The Login node and Slurm controller sit in the top row above the compute box. Submission follows 'Sends jobs' to the controller, then the down arrow 'Allocates nodes in each partition' into the partition grid."
       },
       "hpc-cluster-node-counts": {
         "answer": "yes",
-        "evidence": "compute 128 nodes, spot 0–256 nodes (Spot capacity), gpu 16 nodes, gpu-dev 2 nodes, highmem 8 nodes, debug 4 nodes."
+        "evidence": "Every partition states a count: compute 128 nodes, gpu 16, highmem 8, gpu-dev 2 and debug 4. Spot is given as the explicit range '0–256 nodes' labelled 'Spot capacity'."
       },
       "hpc-cluster-fabric": {
         "answer": "yes",
-        "evidence": "Down arrows from the Compute box and the Storage box meet a bottom band 'Elastic Fabric Adapter (EFA), 3,200 Gb/s connects all nodes and storage'; no management network is shown."
+        "evidence": "Down arrows from the bottom of the compute box and of the Storage box both land on the bottom band, 'Elastic Fabric Adapter (EFA), 3,200 Gb/s connects all nodes and storage'. No management network is drawn."
       },
       "hpc-cluster-separate-storage": {
         "answer": "yes",
-        "evidence": "A separate 'Storage' box right of compute holds 'Lustre – Parallel file system – Scratch' and Home volume, with its own arrow into the shared EFA band."
+        "evidence": "A separate bracketed 'Storage' box on the right holds 'Lustre – Parallel file system – Scratch' and 'Home volume – Shared /home'. Its arrow and the compute box's arrow both feed the shared EFA band."
       },
       "hpc-cluster-key": {
         "answer": "yes",
-        "evidence": "The dark-filled tiles on gpu and gpu-dev sit inside a blue box labelled 'Graphics processing units (GPUs)', matching the title, and the unlabelled down arrows end on the labelled EFA band; no key is drawn or needed."
+        "evidence": "There is no key, and every mark is labelled in place. The blue outline is captioned 'Graphics processing units (GPUs)' and surrounds the two dark tiles, gpu and gpu-dev, which the title 'Only the gpu partitions hold graphics processing units (GPUs)' names. The arrows are labelled 'Sends jobs' and 'Allocates nodes in each partition'."
       }
     }
   },
@@ -488,6 +488,46 @@
           "hpc-cluster-key": {
             "answer": "n/a",
             "evidence": "No unlabelled mark: the blue frame is titled 'Graphics processing units (GPUs)' around the dark gpu and gpu-dev tiles, arrows read 'Sends jobs' and 'Allocates nodes in each partition', and the EFA band names itself."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:06726cc05bf463ced03ccf639b57c0e5705a517644cb4c03017bec5373a37ce3",
+      "checklist": "sha256:4871bc9eeb51fc1af4f57398b9aa4d42f34f9c4e7d07b939cad00cca3d446613",
+      "images": {
+        "house": "sha256:5c81ed72de39f0cab953103ff0710f70d02503709bde1e2d3fb50df38013693b"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "hpc-cluster-login-scheduler": {
+            "answer": "yes",
+            "evidence": "'Login node – Users submit jobs – Access' and 'Slurm controller – Queues jobs – Scheduler, Slurm' are separate tiles linked by a 'Sends jobs' arrow."
+          },
+          "hpc-cluster-partition-grid": {
+            "answer": "yes",
+            "evidence": "A 'Compute: Slurm partitions' box holds six named partitions (compute, spot, gpu, gpu-dev, highmem, debug), with 'Allocates nodes in each partition' arrowing from Slurm controller into it."
+          },
+          "hpc-cluster-access-above-workers": {
+            "answer": "yes",
+            "evidence": "Login node and Slurm controller sit in the top row; the controller's down arrow lands on the top edge of the partitions box below."
+          },
+          "hpc-cluster-node-counts": {
+            "answer": "yes",
+            "evidence": "compute 128 nodes, spot 0–256 nodes (Spot capacity), gpu 16 nodes, gpu-dev 2 nodes, highmem 8 nodes, debug 4 nodes."
+          },
+          "hpc-cluster-fabric": {
+            "answer": "yes",
+            "evidence": "Down arrows from the Compute box and the Storage box meet a bottom band 'Elastic Fabric Adapter (EFA), 3,200 Gb/s connects all nodes and storage'; no management network is shown."
+          },
+          "hpc-cluster-separate-storage": {
+            "answer": "yes",
+            "evidence": "A separate 'Storage' box right of compute holds 'Lustre – Parallel file system – Scratch' and Home volume, with its own arrow into the shared EFA band."
+          },
+          "hpc-cluster-key": {
+            "answer": "yes",
+            "evidence": "The dark-filled tiles on gpu and gpu-dev sit inside a blue box labelled 'Graphics processing units (GPUs)', matching the title, and the unlabelled down arrows end on the labelled EFA band; no key is drawn or needed."
           }
         }
       }
