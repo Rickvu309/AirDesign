@@ -12,7 +12,7 @@ const cold = -18;
 const hot = 40;
 const angle = 290;
 const slide = insert({kind:"slide"});
-const round = (n) => { const v = Math.round(n * 1000) / 1000; return Math.abs(v) < 1e-12 ? 0 : v; };
+const round = (n) => Math.abs(n) < 5e-4 ? 0 : Math.round(n * 1000) / 1000;
 insert({kind:"text", parent:slide, textStyle:"title", text:"Refrigerant boils at " + cold + " °C inside and condenses at " + hot + " °C outside"});
 const materials = [
   {name:"Hot gas", color:"#d9472b", roughness:0.3, coat:0.3},
@@ -29,6 +29,7 @@ const materials = [
 ];
 const parts = [];
 const add = (name, material, shape, at = [0, 0, 0], options = {}) => { parts.push({name, material, shape, at, ...options}); };
+const coils = [];
 const coil = (x0, x1, top, rows, gap) => {
   const points = [];
   for (let i = 0; i < rows; i += 1) {
@@ -39,19 +40,21 @@ const coil = (x0, x1, top, rows, gap) => {
       points.push([round(b + side * (gap / 2) * Math.sin(t)), 0, round(z - gap / 2 + (gap / 2) * Math.cos(t))]);
     }
   }
-  return points;
+  coils.push(points);
 };
 const pipe = (name, material, points) => add(name, material, {kind:"tube", points, radius:3, smooth:false, segments:16});
 add("Compressor", "Shell", {kind:"lathe", profile:[[0, 0], [0, 32], [44, 32], [58, 22], [64, 0]], segments:48}, [120, 0, -120]);
 add("Compressor feet", "Shell", {kind:"box", size:[80, 50, 4], bevel:1}, [120, 0, -122]);
 pipe("Discharge line", "Hot gas", [[120, 0, -56], [120, 0, 120], [110, 0, 120]]);
-add("Condenser", "Hot gas", {kind:"tube", points:coil(110, -90, 120, 5, 12), radius:3, smooth:false, segments:16});
+coil(110, -90, 120, 5, 12);
+coil(-110, 10, -50, 5, 14);
+add("Condenser", "Hot gas", {kind:"tube", points:coils[0], radius:3, smooth:false, segments:16});
 add("Condenser fins", "Fin", {kind:"box", size:[0.8, 14, 60], bevel:0}, [-86, 0, 96], {repeat:{count:22, step:[9, 0, 0]}});
 pipe("Liquid line", "Liquid", [[-90, 0, 72], [-150, 0, 72], [-150, 0, 11]]);
 add("Filter drier", "Brass", {kind:"cylinder", radius:6, height:22, bevel:1, segments:24}, [-150, 0, 0]);
 add("Expansion valve", "Brass", {kind:"box", size:[16, 16, 14], bevel:2}, [-150, 0, -22]);
 pipe("Cold line", "Cold mix", [[-150, 0, -29], [-150, 0, -50], [-110, 0, -50]]);
-add("Evaporator", "Cold mix", {kind:"tube", points:coil(-110, 10, -50, 5, 14), radius:3, smooth:false, segments:16});
+add("Evaporator", "Cold mix", {kind:"tube", points:coils[1], radius:3, smooth:false, segments:16});
 add("Evaporator fins", "Fin", {kind:"box", size:[0.8, 16, 64], bevel:0}, [-106, 0, -78], {repeat:{count:14, step:[9, 0, 0]}});
 pipe("Suction line", "Cool vapour", [[10, 0, -106], [70, 0, -106], [70, 0, -96], [92, 0, -96]]);
 add("Cabinet", "Cabinet", {kind:"boolean", op:"subtract", shapes:[

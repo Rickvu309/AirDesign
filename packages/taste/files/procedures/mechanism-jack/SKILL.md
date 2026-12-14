@@ -13,7 +13,7 @@ const pitch = 2;
 const arm = 110;
 const angle = 292;
 const slide = insert({kind:"slide"});
-const round = (n) => { const v = Math.round(n * 1000) / 1000; return Math.abs(v) < 1e-12 ? 0 : v; };
+const round = (n) => Math.abs(n) < 5e-4 ? 0 : Math.round(n * 1000) / 1000;
 const deg = (r) => r * 180 / Math.PI;
 const s = 12;
 const a = 104 - turns * pitch / 2;

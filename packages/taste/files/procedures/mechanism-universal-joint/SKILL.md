@@ -14,7 +14,7 @@ const angle = 62;
 const slide = insert({kind:"slide"});
 const rad = (d) => d * Math.PI / 180;
 const deg = (r) => r * 180 / Math.PI;
-const round = (n) => { const v = Math.round(n * 1000) / 1000; return Math.abs(v) < 1e-12 ? 0 : v; };
+const round = (n) => Math.abs(n) < 5e-4 ? 0 : Math.round(n * 1000) / 1000;
 const fast = Math.round((1 / Math.cos(rad(bend)) - 1) * 100);
 const slow = Math.round((1 - Math.cos(rad(bend))) * 100);
 insert({kind:"text", parent:slide, textStyle:"title", text:"A " + bend + "° bend makes the output run " + fast + "% fast, then " + slow + "% slow"});
