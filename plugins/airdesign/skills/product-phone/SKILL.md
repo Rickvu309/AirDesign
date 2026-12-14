@@ -43,7 +43,7 @@ const phone = (id,yaw,[bx,by],back) => {
   add(" glass","Screen",{kind:"extrude",outline:rrect(70.2,146.2,10.4),height:1.2,bevel:0.5},[0,0,3.4],back ? {} : {print:[
     {text:"10:08",size:12,at:[0,38,0.61],facing:"+z",color:"#f2f4f8",bold:true},
     {text:"Tuesday 9 June",size:2.6,at:[0,52,0.61],facing:"+z",color:"#c9d2e0"}]});
-  add(" camera","Ink",{kind:"cylinder",radius:2.4,height:0.2,segments:32},[0,64,4.06]);
+  add(" camera","Ink",{kind:"cylinder",radius:3.2,height:0.2,segments:32},[0,64,4.06]);
   for (const [n,y,l] of [["Action",47,6],["Volume up",35,12],["Volume down",20,12]])
     add(" " + n,"Frame",{kind:"box",size:[2.4,l,3],bevel:0.9},[36,y,0]);
   add(" side","Frame",{kind:"box",size:[2.4,22,3],bevel:0.9},[-36,30,0]);

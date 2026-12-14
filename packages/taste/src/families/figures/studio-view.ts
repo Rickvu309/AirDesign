@@ -31,9 +31,9 @@ export function studioView(scene: Studio): StudioView {
   }
   const pins = scene.pins.map(({ on }) => {
     const part = scene.names.indexOf(on)
-    let largest = 0
-    for (const [id, count] of seen) if (partAt(id) === part) largest = Math.max(largest, count)
-    const across = (2 * Math.sqrt(largest / Math.PI)) / width
+    let shown = 0
+    for (const [id, count] of seen) if (partAt(id) === part) shown += count
+    const across = (2 * Math.sqrt(shown / Math.PI)) / width
     if (!clear?.[part]) return { on, across }
     const under = new Map<number, number>()
     const open = new Uint32Array(ids.length)

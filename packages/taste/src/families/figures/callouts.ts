@@ -1,6 +1,7 @@
 import type { Flat } from "./camera.js"
 import type { Tally } from "./depth.js"
 import { figureFacts as f } from "./facts.js"
+import { crosses, spread } from "./callout-spread.js"
 
 type Hull = {
   readonly part: string
@@ -89,11 +90,6 @@ export function shownPoint(hulls: readonly Hull[], part: string, least: number, 
   return best?.point
 }
 
-const crosses = (a: readonly [Flat, Flat], b: readonly [Flat, Flat]) => {
-  const turn = (p: Flat, q: Flat, r: Flat) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]))
-  return turn(a[0], a[1], b[0]) * turn(a[0], a[1], b[1]) < 0 && turn(b[0], b[1], a[0]) * turn(b[0], b[1], a[1]) < 0
-}
-
 function stacked(
   order: readonly number[],
   want: readonly number[],
@@ -118,6 +114,7 @@ export function arrange(
   names: readonly string[],
   room: Room,
   labels?: Labels,
+  spots?: readonly (readonly Flat[] | undefined)[],
 ) {
   const { minX, minY, maxX, maxY } = boundsOf(drawing)
   const [spanX, spanY] = [Math.max(maxX - minX, f.slack), Math.max(maxY - minY, f.slack)]
@@ -153,33 +150,47 @@ export function arrange(
     edgeX(sides[at]!),
     top + Math.min(labels.heights[at]!, labels.line) / 2,
   ]
-  const tops = new Map<number, number>()
-  for (const side of columns) {
-    const order = sides.flatMap((each, at) => (each === side ? [at] : [])).sort((a, b) => points[a]![1] - points[b]![1])
-    const want = points.map(([, y]) => y)
-    let placed = stacked(order, want, labels.heights, { band: room.h, space: labels.space, line: labels.line })
-    const leader = (at: number): readonly [Flat, Flat] => [endOf(at, placed.get(at)!), points[at]!]
-    const crossing = () => {
-      for (let k = 0; k < order.length; k++)
-        for (let l = k + 1; l < order.length; l++)
-          if (crosses(leader(order[k]!), leader(order[l]!))) return [k, l] as const
-      return undefined
+  const choices = anchors.map((_, at) => spots?.[at]?.map(place) ?? [])
+  const stack = (points: readonly Flat[]) => {
+    const tops = new Map<number, number>()
+    for (const side of columns) {
+      const order = sides
+        .flatMap((each, at) => (each === side ? [at] : []))
+        .sort((a, b) => points[a]![1] - points[b]![1])
+      const want = points.map(([, y]) => y)
+      let placed = stacked(order, want, labels.heights, { band: room.h, space: labels.space, line: labels.line })
+      const leader = (at: number): readonly [Flat, Flat] => [endOf(at, placed.get(at)!), points[at]!]
+      const crossing = () => {
+        for (let k = 0; k < order.length; k++)
+          for (let l = k + 1; l < order.length; l++)
+            if (crosses(leader(order[k]!), leader(order[l]!))) return [k, l] as const
+        return undefined
+      }
+      for (
+        let turns = 0, pair = crossing();
+        pair !== undefined && turns < order.length ** 2;
+        turns++, pair = crossing()
+      ) {
+        const [k, l] = pair
+        ;[order[k], order[l]] = [order[l]!, order[k]!]
+        placed = stacked(order, want, labels.heights, { band: room.h, space: labels.space, line: labels.line })
+      }
+      for (const [at, y] of placed) tops.set(at, y)
     }
-    for (
-      let turns = 0, pair = crossing();
-      pair !== undefined && turns < order.length ** 2;
-      turns++, pair = crossing()
-    ) {
-      const [k, l] = pair
-      ;[order[k], order[l]] = [order[l]!, order[k]!]
-      placed = stacked(order, want, labels.heights, { band: room.h, space: labels.space, line: labels.line })
-    }
-    for (const [at, y] of placed) tops.set(at, y)
+    return tops
   }
+  const { points: dots, tops } = spread(
+    points,
+    choices,
+    names,
+    (points, tops) => points.map((point, at): readonly [Flat, Flat] => [point, endOf(at, tops.get(at)!)]),
+    stack,
+    { crowd: labels.line, graze: labels.line / 2 },
+  )
   const callouts = anchors.map((_, at): Callout => ({
     on: names[at]!,
     side: sides[at]!,
-    point: points[at]!,
+    point: dots[at]!,
     end: endOf(at, tops.get(at)!),
     label: { x: columnX(sides[at]!), y: tops.get(at)!, w: labels.w, h: labels.heights[at]! },
   }))

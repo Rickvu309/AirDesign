@@ -52,7 +52,7 @@ for (const h of [-12,0,12]) {
   line("Incident "+h,[-70,0,axis+h],[0,0,axis+h]);
   line("Refracted "+h,[0,0,axis+h],[focal,0,axis]);
 };
-add("Focus","ray",{kind:"sphere",radius:1.6},[focal,0,axis]);
+add("Focus","ray",{kind:"sphere",radius:2.4},[focal,0,axis]);
 const pins = [
   {on:"Ray box",label:"Ray box"},
   {on:"Incident 12",label:"Parallel incident rays"},

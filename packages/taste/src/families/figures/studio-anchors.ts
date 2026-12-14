@@ -2,7 +2,7 @@ import { figureCaps } from "./facts.js"
 import { counts } from "../../tree/index.js"
 
 const span = figureCaps.parts + 1
-const pick = counts({ settle: 0.35, inner: 0.8, least: 2 })
+const pick = counts({ settle: 0.35, inner: 0.8, least: 2, lattice: 96, spots: 96 })
 
 export const faceId = (part: number, copy: number) => copy * span + part
 export const partAt = (pixel: number) => (pixel % span) - 1
@@ -93,11 +93,10 @@ function centre(
   return chosen
 }
 
-export function anchors(mask: Mask, parts: readonly number[]) {
-  if (!parts.length) return new Map<number, number>()
+function picked(mask: Mask, parts: readonly number[]) {
   const wanted = new Set(parts)
   const { depth, seen } = clearance(mask, wanted)
-  return new Map(
+  const found = new Map(
     [...wanted].flatMap((part) => {
       const copies = seen.filter((s) => partAt(s.pixel) === part).sort((a, b) => a.pixel - b.pixel)
       const deepest = Math.max(0, ...copies.map((s) => s.deepest))
@@ -106,4 +105,33 @@ export function anchors(mask: Mask, parts: readonly number[]) {
       return [[part, centre(mask, depth, settled)] as const]
     }),
   )
+  return { found, depth, seen }
+}
+
+export function anchors(mask: Mask, parts: readonly number[]) {
+  return parts.length ? picked(mask, parts).found : new Map<number, number>()
+}
+
+export function spotted(mask: Mask, parts: readonly number[]) {
+  if (!parts.length) return { found: new Map<number, number>(), spots: new Map<number, readonly number[]>() }
+  const { found, depth, seen } = picked(mask, parts)
+  const { ids, width, height } = mask
+  const step = Math.max(1, Math.round(Math.max(width, height) / pick.lattice))
+  const floor = new Map(seen.map((s) => [s.pixel, Math.max(pick.least, Math.ceil(s.deepest * pick.settle))]))
+  const near = new Map<number, number[]>([...found.keys()].map((part) => [part, []]))
+  for (let y = 0; y < height; y += step)
+    for (let x = 0, i = y * width; x < width; x += step, i += step) {
+      const id = ids[i]!
+      if (!id || depth[i]! < (floor.get(id) ?? Infinity)) continue
+      near.get(partAt(id))?.push(i)
+    }
+  const spots = new Map(
+    [...near].map(([part, all]) => {
+      const home = found.get(part)!
+      const [hx, hy] = [home % width, Math.floor(home / width)]
+      const far = (i: number) => ((i % width) - hx) ** 2 + (Math.floor(i / width) - hy) ** 2
+      return [part, all.toSorted((a, b) => far(a) - far(b)).slice(0, pick.spots)] as const
+    }),
+  )
+  return { found, spots }
 }

@@ -33,7 +33,7 @@ add("Case","Shell",{kind:"boolean",op:"subtract",shapes:[
   {kind:"sphere",radius:9.4,segments:24,at:[13,0,20]},
   {kind:"box",size:[8.8,4,3.2],bevel:1.4,at:[0,-15,4]}]},[0,0,0],{print:[{text:"CHARGE",size:1,at:[0,-15.05,12.5],facing:"-y",color:"#b9b6ae"}]});
 add("Port","Port",{kind:"box",size:[8.4,1,2.8],bevel:0.45},[0,-14.6,4]);
-add("Status light","Light",{kind:"sphere",radius:0.9,segments:16},[0,-15,15.5],{scale:[1.6,0.4,1]});
+add("Status light","Light",{kind:"sphere",radius:1.2,segments:16},[0,-15,15.5],{scale:[1.6,0.4,1]});
 add("Lid","Shell",pill([[0,30,15],[5,29.6,14.6],[8.4,27.4,12.6],[9.6,24,9.6]],-15),[0,15,22.2],{rotate:[-104,0,0]});
 add("Hinge","Metal",{kind:"cylinder",radius:1.6,height:10,segments:24},[0,15.4,22.2],{rotate:[0,90,0]});
 const bud = (name,base,ax,az) => {
