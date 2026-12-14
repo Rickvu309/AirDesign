@@ -213,13 +213,14 @@
       "nose": "plain",
       "mouth": 1,
       "spacing": 1,
-      "eye": 1
+      "eye": 1,
+      "hollow": 0
     },
     "soft": {
-      "jaw": 0.32,
+      "jaw": 0,
       "taper": 0,
-      "chin": -0.3,
-      "cheek": 0.42,
+      "chin": -0.5,
+      "cheek": 0.2,
       "feature": 0.02,
       "bulk": 0.5,
       "angle": -12,
@@ -229,13 +230,14 @@
       "nose": "dot",
       "mouth": 0.92,
       "spacing": 1.06,
-      "eye": 1.12
+      "eye": 1.12,
+      "hollow": 0
     },
     "sharp": {
-      "jaw": -0.22,
-      "taper": 0.72,
-      "chin": 0.52,
-      "cheek": 0,
+      "jaw": 0,
+      "taper": 0.08,
+      "chin": 0.06,
+      "cheek": -0.04,
       "feature": -0.02,
       "bulk": 1.2,
       "angle": 20,
@@ -245,13 +247,14 @@
       "nose": "line",
       "mouth": 0.6,
       "spacing": 0.76,
-      "eye": 0.84
+      "eye": 0.84,
+      "hollow": 0
     },
     "bold": {
-      "jaw": 0.8,
+      "jaw": 0.5,
       "taper": 0,
-      "chin": -0.12,
-      "cheek": 0.08,
+      "chin": -0.06,
+      "cheek": 0,
       "feature": 0,
       "bulk": 1.35,
       "angle": 8,
@@ -261,13 +264,14 @@
       "nose": "bridge",
       "mouth": 1.4,
       "spacing": 0.88,
-      "eye": 0.82
+      "eye": 0.82,
+      "hollow": 0
     },
     "long": {
-      "jaw": -0.06,
-      "taper": 0.04,
-      "chin": 0.78,
-      "cheek": -0.06,
+      "jaw": 0,
+      "taper": 0,
+      "chin": 0.1,
+      "cheek": 0,
       "feature": -0.09,
       "bulk": 0.62,
       "angle": 0,
@@ -277,13 +281,14 @@
       "nose": "line",
       "mouth": 0.82,
       "spacing": 0.82,
-      "eye": 0.7
+      "eye": 0.7,
+      "hollow": 0
     },
     "young": {
-      "jaw": 0.18,
+      "jaw": 0,
       "taper": 0,
-      "chin": -0.44,
-      "cheek": 0.36,
+      "chin": -0.55,
+      "cheek": 0.16,
       "feature": 0.06,
       "bulk": 0.42,
       "angle": -14,
@@ -293,13 +298,14 @@
       "nose": "dot",
       "mouth": 0.46,
       "spacing": 1.24,
-      "eye": 1.42
+      "eye": 1.42,
+      "hollow": 0
     },
     "lean": {
-      "jaw": -0.28,
-      "taper": 0.12,
-      "chin": 0.26,
-      "cheek": -0.46,
+      "jaw": 0,
+      "taper": 0,
+      "chin": 0,
+      "cheek": -0.08,
       "feature": -0.02,
       "bulk": 0.5,
       "angle": 16,
@@ -309,13 +315,14 @@
       "nose": "line",
       "mouth": 0.52,
       "spacing": 0.64,
-      "eye": 0.76
+      "eye": 0.76,
+      "hollow": 0
     },
     "broad": {
-      "jaw": 0.95,
+      "jaw": 0.55,
       "taper": 0,
-      "chin": -0.18,
-      "cheek": 0.55,
+      "chin": -0.08,
+      "cheek": 0.08,
       "feature": 0.02,
       "bulk": 1.3,
       "angle": 2,
@@ -325,13 +332,14 @@
       "nose": "bridge",
       "mouth": 1.55,
       "spacing": 1.16,
-      "eye": 0.88
+      "eye": 0.88,
+      "hollow": 0
     },
     "fine": {
-      "jaw": -0.16,
-      "taper": 0.18,
-      "chin": -0.02,
-      "cheek": -0.3,
+      "jaw": -0.06,
+      "taper": 0.1,
+      "chin": 0,
+      "cheek": -0.1,
       "feature": 0.01,
       "bulk": 0.48,
       "angle": -10,
@@ -341,19 +349,25 @@
       "nose": "dot",
       "mouth": 0.5,
       "spacing": 0.68,
-      "eye": 0.68
+      "eye": 0.68,
+      "hollow": 0
     }
   },
   "bands": {
-    "taperFrom": 0.28,
-    "taperOver": 0.26,
-    "cheekAt": 0.18,
-    "cheekSpread": 0.01,
-    "jawAt": 0.4,
-    "jawSpread": 0.018,
+    "taperFrom": 0.42,
+    "taperOver": 0.14,
+    "cheekAt": 0.16,
+    "cheekSpread": 0.02,
+    "jawFrom": 0.18,
+    "jawRise": 0.16,
+    "jawTo": 0.34,
+    "jawFall": 0.1,
+    "jawReach": 0.11,
     "fullTurn": 90,
     "profileFade": 0.82,
-    "chinFrom": 0.18,
-    "rise": 3
+    "chinFrom": 0.36,
+    "rise": 3,
+    "samples": 5,
+    "match": 0.03
   }
 }
