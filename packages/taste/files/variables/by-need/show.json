@@ -212,6 +212,7 @@
     "sizing.sound.line": 0.05,
     "sizing.sound.minimum.h": 40,
     "sizing.sound.minimum.w": 80,
+    "sizing.sound.outline": 0.07,
     "sizing.sound.room": 0.7,
     "sizing.sound.swell": 0.08,
     "sizing.sound.turn": 12,

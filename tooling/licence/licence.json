@@ -324,13 +324,14 @@
       "files": ["packages/taste/src/families/figures/LICENSE"]
     },
     {
-      "name": "Sound effect letter outlines, baked from the Dela Gothic One, Bangers and Anton fonts at the font catalog's revision",
+      "name": "Sound effect letter outlines, baked from the Dela Gothic One, Bangers, Anton and Sedgwick Ave Display fonts at the font catalog's revision",
       "licence": "SIL Open Font License 1.1",
       "files": [
         "packages/taste/src/families/sound/LICENSE",
         "packages/taste/src/families/sound/glyphs/anton.json",
         "packages/taste/src/families/sound/glyphs/bangers.json",
-        "packages/taste/src/families/sound/glyphs/dela.json"
+        "packages/taste/src/families/sound/glyphs/dela.json",
+        "packages/taste/src/families/sound/glyphs/sedgwick.json"
       ]
     },
     {

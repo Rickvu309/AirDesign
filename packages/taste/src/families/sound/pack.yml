@@ -8,5 +8,17 @@ layout: ["*.ts", "glyphs/*.json", "LICENSE"]
 door:
   index.ts:
     lettering.ts:
-      [Sound, SoundFace, SoundFill, SoundLook, SoundPath, SoundSpec, letterSound, soundCaps, soundFaces, soundFills]
+      [
+        Sound,
+        SoundFace,
+        SoundFill,
+        SoundLook,
+        SoundPath,
+        SoundSpec,
+        letterSound,
+        soundCaps,
+        soundFaces,
+        soundFills,
+        soundStyles,
+      ]
     outline.ts: [contoursOf]

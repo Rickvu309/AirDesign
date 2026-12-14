@@ -32,8 +32,8 @@ export type Stroke = {
   readonly d: string
   readonly bounds: Box
   readonly tip?: Point
-  readonly fill?: "ink" | "paper"
-  readonly stroke?: "ink"
+  readonly fill?: "ink" | "paper" | "veil"
+  readonly stroke?: "ink" | "paper"
   readonly width?: number
   readonly dash?: true
 }
@@ -45,6 +45,7 @@ export type Ask = {
   readonly tail: Point | undefined
   readonly size: number
   readonly least: number
+  readonly caps?: boolean
 }
 export type Lettered =
   | { readonly strokes: readonly Stroke[]; readonly letters: readonly Letter[] }
@@ -52,6 +53,10 @@ export type Lettered =
 
 type Room = { readonly w: number; readonly h: number }
 type Paint = Omit<Stroke, "name" | "d" | "bounds" | "tip">
+
+const skinOf = (style: BalloonStyle) => (style === "dark" ? "ink" : style === "caption" ? "veil" : "paper")
+
+const edgeOf = (style: BalloonStyle) => (style === "dark" ? "paper" : "ink")
 
 const clamp = (value: number, least: number, most: number) =>
   least > most ? (least + most) / 2 : Math.min(most, Math.max(least, value))
@@ -206,17 +211,16 @@ function oneBalloon(
   const thought = style === "thought"
   const tip = talks ? aimOf(body, mouth, room, size, thought ? reach : 1, thought, look) : undefined
   const tail: Tail | undefined = tip === undefined || style === "thought" ? undefined : tailOf(body, tip, size, look)
-  const paint = { fill: "paper", stroke: "ink", width: weight } as const
-  const outline =
-    style === "narration"
-      ? rectangle(body)
-      : style === "shout"
-        ? shout(body, tail, size, look)
-        : style === "radio"
-          ? radio(body, tail, size, look)
-          : style === "thought"
-            ? cloud(body, size, look)
-            : speech(body, tail, look)
+  const paint = { fill: skinOf(style), stroke: edgeOf(style), width: weight } as const
+  const outline = isBox(style)
+    ? rectangle(body)
+    : style === "shout"
+      ? shout(body, tail, size, look)
+      : style === "radio"
+        ? radio(body, tail, size, look)
+        : style === "thought"
+          ? cloud(body, size, look)
+          : speech(body, tail, look)
   const [floor, ink] = [body.cy + (fitted.lines.length * fitted.leading) / 2, { fill: "ink" } as const]
   const strokes = [
     ...(style === "speech" && isBand(body)
@@ -292,9 +296,12 @@ function placedPair(
   })
 }
 
-export function naturalSize({ text, then, size, style, tail }: Ask, look: Look) {
+export function naturalSize({ text, then, size, style, tail, caps = false }: Ask, look: Look) {
   const open = { w: Infinity, h: Infinity }
-  const [first, second] = [fitLines(text, size, style, open, look), fitLines(then, size, style, open, look)]
+  const [first, second] = [
+    fitLines(text, size, style, open, look, false, caps),
+    fitLines(then, size, style, open, look, false, caps),
+  ]
   if (first === undefined) return { w: 0, h: 0 }
   const reach = reachOf(style, look)
   const edge = size * look.edge
@@ -311,7 +318,10 @@ function lettered(ask: Ask, room: Room, look: Look, strict: boolean, flat: boole
   const mouth = isBox(style) ? undefined : ask.tail
   const alone = then.trim() === ""
   if (flat && !alone) return undefined
-  const [first, second] = [fitLines(text, size, style, room, look, flat), fitLines(then, size, style, room, look)]
+  const [first, second] = [
+    fitLines(text, size, style, room, look, flat, ask.caps),
+    fitLines(then, size, style, room, look, false, ask.caps),
+  ]
   if (first === undefined) return undefined
   const found = alone
     ? scanned(
@@ -343,9 +353,9 @@ function lettered(ask: Ask, room: Room, look: Look, strict: boolean, flat: boole
     strokes: [
       ...one.strokes,
       ...two.strokes,
-      outlined("Neck", joint.fill, { fill: "paper" }),
+      outlined("Neck", joint.fill, { fill: skinOf(style) }),
       outlined("Neck edge", joint.sides, {
-        stroke: "ink",
+        stroke: edgeOf(style),
         width: weight,
         ...(style === "whisper" ? { dash: true } : {}),
       }),
@@ -357,10 +367,10 @@ function lettered(ask: Ask, room: Room, look: Look, strict: boolean, flat: boole
 const leastBox = (ask: Ask, look: Look) => naturalSize({ ...ask, size: ask.least, tail: undefined }, look)
 
 export function leastAt(ask: Ask, look: Look, width: number) {
-  const sizes = shapeSizes(ask.text, ask.least, ask.style, look)
+  const sizes = shapeSizes(ask.text, ask.least, ask.style, look, false, ask.caps)
   if (ask.then.trim() !== "" || sizes.length === 0) return leastBox(ask, look)
   const w = Math.min(...sizes.map((each) => each.w))
-  const bands = shapeSizes(ask.text, ask.least, ask.style, look, true)
+  const bands = shapeSizes(ask.text, ask.least, ask.style, look, true, ask.caps)
   const within = [...sizes, ...bands].filter((each) => each.w <= Math.max(width, w))
   return { w: Math.ceil(w), h: Math.ceil(Math.min(...within.map((each) => each.h))) }
 }

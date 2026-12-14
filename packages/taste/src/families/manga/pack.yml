@@ -31,5 +31,6 @@ door:
     cast.ts: [characterCast]
     face.ts: [faceNames]
     outfits.ts: [outfitNames]
+    scripts.ts: [scripts, trueInk]
     skeleton.ts: [poseJoints]
     touch.ts: [touches]

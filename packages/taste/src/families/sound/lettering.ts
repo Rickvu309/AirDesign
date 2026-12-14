@@ -2,6 +2,7 @@ import { BlockPropertyError, counts } from "../../tree/index.js"
 import anton from "./glyphs/anton.json" with { type: "json" }
 import bangers from "./glyphs/bangers.json" with { type: "json" }
 import dela from "./glyphs/dela.json" with { type: "json" }
+import sedgwick from "./glyphs/sedgwick.json" with { type: "json" }
 import {
   type Affine,
   type Contour,
@@ -24,15 +25,17 @@ type Baked = {
   readonly paths: readonly string[]
 }
 
-export const soundFaces = ["Dela Gothic One", "Bangers", "Anton"] as const
+export const soundFaces = ["Dela Gothic One", "Bangers", "Anton", "Sedgwick Ave Display"] as const
 export type SoundFace = (typeof soundFaces)[number]
-export const soundFills = ["ink", "paper", "tone", "shade"] as const
+export const soundFills = ["ink", "paper", "tone", "shade", "scene"] as const
+export const soundStyles = ["loud", "small"] as const
 export type SoundFill = (typeof soundFills)[number]
 
 const baked: Readonly<Record<SoundFace, Baked>> = {
   "Dela Gothic One": dela,
   Bangers: bangers,
   Anton: anton,
+  "Sedgwick Ave Display": sedgwick,
 }
 
 export const soundCaps = counts({
@@ -65,10 +68,12 @@ export type SoundLook = {
   readonly turn: number
   readonly lift: number
   readonly swell: number
+  readonly outline: number
 }
 
 export type SoundSpec = {
   readonly text: string
+  readonly style: (typeof soundStyles)[number]
   readonly face: SoundFace
   readonly fill: SoundFill
   readonly direction: "across" | "down"
@@ -141,7 +146,9 @@ export function letterSound(spec: SoundSpec, look: SoundLook): Sound {
   const last = Math.max(1, glyphs.length - 1)
   const sizes = glyphs.map((_, at) => spec.grow ** (at / last))
   const { cap } = baked[spec.face]
-  const room = spec.rim * cap * look.room
+  const small = spec.style === "small"
+  const [fill, rim, edge] = small ? (["paper", 0, look.outline] as const) : [spec.fill, spec.rim, spec.edge]
+  const room = rim * cap * look.room
   const steps = glyphs.map(
     ({ advance }, at) => (across ? advance - facts.tight + room : Math.max(advance, facts.step) + room) * sizes[at]!,
   )
@@ -176,13 +183,13 @@ export function letterSound(spec: SoundSpec, look: SoundLook): Sound {
     seen.set(letter, count)
     const name = count === 1 ? letter : `${letter} ${String(count)}`
     const unit = cap * grown
-    if (spec.edge > 0) paths.push({ name: `${name} edge`, d, stroke: "ink", width: 2 * (spec.rim + spec.edge) * unit })
-    if (spec.rim > 0) paths.push({ name: `${name} rim`, d, stroke: "paper", width: 2 * spec.rim * unit })
+    if (edge > 0) paths.push({ name: `${name} edge`, d, stroke: "ink", width: 2 * (rim + edge) * unit })
+    if (rim > 0) paths.push({ name: `${name} rim`, d, stroke: "paper", width: 2 * rim * unit })
     paths.push({
       name,
       d,
-      fill: spec.fill,
-      ...(spec.fill === "ink" ? {} : { stroke: "ink" as const, width: 2 * look.line * unit }),
+      fill,
+      ...(small || fill === "ink" || fill === "scene" ? {} : { stroke: "ink" as const, width: 2 * look.line * unit }),
     })
   }
   return { paths, bounds: reach(paths) }

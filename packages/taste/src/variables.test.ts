@@ -32,6 +32,10 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
     "color.emphasis",
     "color.rule",
     "color.logo.card",
+    ...["fire", "rain", "gate", "shadow", "dusk", "day"].flatMap((script) =>
+      each(`color.script.${script}`, ["base", "accent", "shadow", "rim", "skyTop", "skyBottom"]),
+    ),
+    ...each("color.script", ["black", "white"]),
     ...each("color.status", ["positive", "negative", "total", "caution", "neutral"]),
     ...each("color.series", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, "muted"]),
     ...each("color.ramp.sequential", [1, 2, 3, 4, 5]),

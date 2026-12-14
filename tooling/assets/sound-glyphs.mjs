@@ -18,6 +18,7 @@ const kana = [...span(0x3041, 0x3096), ...span(0x30a1, 0x30fa), ..."ー・゛゜
 export const faces = [
   { name: "bangers", file: "ofl/bangers/Bangers-Regular.ttf", letters: latin },
   { name: "anton", file: "ofl/anton/Anton-Regular.ttf", letters: latin },
+  { name: "sedgwick", file: "ofl/sedgwickavedisplay/SedgwickAveDisplay-Regular.ttf", letters: latin },
   { name: "dela", file: "ofl/delagothicone/DelaGothicOne-Regular.ttf", letters: [...latin, ...kana] },
 ]
 
@@ -30,6 +31,15 @@ async function fontBytes(file) {
     fs.writeFileSync(local, Buffer.from(await response.arrayBuffer()))
   }
   return fs.readFileSync(local)
+}
+
+const enclosing = (contour) => {
+  const points = contour.flatMap(({ points }) => points.flatMap((v, at) => (at % 2 === 0 ? [[v, points[at + 1]]] : [])))
+  const area = points.reduce((sum, [x, y], at) => {
+    const [nx, ny] = points[(at + 1) % points.length]
+    return sum + x * ny - nx * y
+  }, 0)
+  return Math.abs(area) > 1
 }
 
 export function bakeFace(hb, bytes, letters) {
@@ -52,25 +62,28 @@ export function bakeFace(hb, bytes, letters) {
     const shaped = glyphOf(letter)
     if (shaped.some(({ codepoint }) => codepoint === 0)) continue
     let x = 0
-    let d = ""
-    let pen = [0, 0]
-    let start = [0, 0]
+    const contours = []
     for (const glyph of shaped) {
       for (const { type, values } of font.glyphToJson(glyph.codepoint)) {
-        if (type === "Z") {
-          d += "z"
-          pen = start
-          continue
-        }
+        if (type === "Z") continue
         const points = values.map((v, at) =>
           Math.round((at % 2 === 0 ? v + x + glyph.xOffset : -(v + glyph.yOffset)) * k),
         )
+        if (type === "M") contours.push([])
+        contours.at(-1).push({ type, points })
+      }
+      x += glyph.xAdvance
+    }
+    let d = ""
+    let pen = [0, 0]
+    for (const contour of contours.filter(enclosing)) {
+      for (const { type, points } of contour) {
         const moved = type === "M" && d === "" ? points : points.map((v, at) => v - pen[at % 2])
         d += (d === "" ? "M" : type.toLowerCase()) + numbers(moved)
         pen = points.slice(-2)
-        if (type === "M") start = pen
       }
-      x += glyph.xAdvance
+      d += "z"
+      pen = contour[0].points
     }
     baked.letters += letter
     baked.advances.push(Math.round(x * k))

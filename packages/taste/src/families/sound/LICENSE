@@ -10,5 +10,8 @@ Copyright 2010 The Bangers Project Authors (https://github.com/googlefonts/bange
 glyphs/anton.json: Anton
 Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)
 
+glyphs/sedgwick.json: Sedgwick Ave Display
+Copyright 2017 The Sedgwick Ave Project Authors (https://github.com/googlefonts/sedgwickave)
+
 They are made by tooling/assets/sound-glyphs.mjs from the fonts at the catalog
 revision in packages/fonts/src/catalog.json.

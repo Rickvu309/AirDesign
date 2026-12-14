@@ -2,7 +2,7 @@ import { widthOf } from "./face.js"
 import { type Look, letteringFacts as f } from "./facts.js"
 import { insideOf, least } from "./outline.js"
 
-export const balloonStyles = ["speech", "thought", "shout", "whisper", "radio", "narration"] as const
+export const balloonStyles = ["speech", "thought", "shout", "whisper", "radio", "narration", "dark", "caption"] as const
 export type BalloonStyle = (typeof balloonStyles)[number]
 
 export type Lines = {
@@ -24,8 +24,8 @@ export type Fitted = Lines & Shape
 type Room = { readonly w: number; readonly h: number }
 type Broken = { readonly lines: readonly string[]; readonly widths: readonly number[] }
 
-const isUpper = (style: BalloonStyle) => style === "shout"
-export const isBox = (style: BalloonStyle) => style === "narration"
+const isUpper = (style: BalloonStyle) => style === "shout" || style === "caption"
+export const isBox = (style: BalloonStyle) => style === "narration" || style === "caption"
 
 export const reachOf = (style: BalloonStyle, look: Look) =>
   style === "shout" ? look.shoutReach : style === "thought" ? look.cloudReach : style === "radio" ? look.radioReach : 1
@@ -184,8 +184,9 @@ export function fitLines(
   room: Room,
   look: Look,
   flat = false,
+  caps = false,
 ): Fitted | undefined {
-  const upper = isUpper(style)
+  const upper = caps || isUpper(style)
   const reach = reachOf(style, look)
   const edge = size * look.edge
   const options = breakingsOf(text, size, upper)
@@ -202,10 +203,10 @@ export function fitLines(
   return found?.fitted
 }
 
-export function shapeSizes(text: string, size: number, style: BalloonStyle, look: Look, flat = false) {
+export function shapeSizes(text: string, size: number, style: BalloonStyle, look: Look, flat = false, caps = false) {
   const reach = reachOf(style, look)
   const edge = size * look.edge
-  return breakingsOf(text, size, isUpper(style)).flatMap((broken) =>
+  return breakingsOf(text, size, caps || isUpper(style)).flatMap((broken) =>
     shapesOf(style, broken, size, look, flat).map((shape) => outer(shape, reach, edge)),
   )
 }
