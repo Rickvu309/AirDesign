@@ -27,16 +27,16 @@ async function newDeck() {
 const recipes = [
   "differential",
   "gearbox",
-  "piston-engine",
-  "centrifugal-pump",
+  "engine",
+  "pump",
   "turbofan",
   "brake",
   "bearing",
-  "door-lock",
+  "lock",
   "escapement",
   "steering",
   "refrigerator",
-  "scissor-jack",
+  "jack",
   "piston-pump",
   "cam",
   "universal-joint",
@@ -80,11 +80,11 @@ it("moves the parts together when a recipe's named number changes", { timeout: 2
   }
   const part = (props: Awaited<ReturnType<typeof read>>, name: string) =>
     props.parts.find((each) => each.name === name)!
-  const top = await read("piston-engine", "const crank=90;", "const crank=0;")
-  const bottom = await read("piston-engine", "const crank=90;", "const crank=180;")
+  const top = await read("engine", "const crank=90;", "const crank=0;")
+  const bottom = await read("engine", "const crank=90;", "const crank=180;")
   expect(part(top, "Piston").at[2]! - part(bottom, "Piston").at[2]!).toBeCloseTo(80, 3)
-  const fired = await read("piston-engine", "const crank=90;", "const crank=360;")
-  const exhaust = await read("piston-engine", "const crank=90;", "const crank=630;")
+  const fired = await read("engine", "const crank=90;", "const crank=360;")
+  const exhaust = await read("engine", "const crank=90;", "const crank=630;")
   expect(part(exhaust, "Exhaust valve").at[2]).toBeLessThan(part(fired, "Exhaust valve").at[2]!)
   expect(part(exhaust, "Intake valve").at[2]).toBe(part(fired, "Intake valve").at[2])
   const second = await read("gearbox", "const gear = 2;", "const gear = 3;")
@@ -105,7 +105,7 @@ it("follows each new recipe's named number with true motion", { timeout: 4 * scr
     return props.fields.result as { parts: { name: string; at: number[]; rotate?: number[] }[] }
   }
   const at = (props: Awaited<ReturnType<typeof read>>, name: string) => props.parts.find((each) => each.name === name)!
-  const locked = await read("door-lock", "const key = true;", "const key = false;")
+  const locked = await read("lock", "const key = true;", "const key = false;")
   expect(at(locked, "Driver pin 1").at[2]! - 4.5).toBeLessThan(12)
   expect(locked.parts.some((each) => each.name === "Plug turn")).toBe(false)
   expect(locked.parts.some((each) => each.name === "Key")).toBe(false)
@@ -119,7 +119,7 @@ it("follows each new recipe's named number with true motion", { timeout: 4 * scr
     Math.tan(Math.PI / 3) / Math.cos(Math.PI / 6),
     2,
   )
-  const low = await read("scissor-jack", "const turns = 30;", "const turns = 10;")
-  const high = await read("scissor-jack", "const turns = 30;", "const turns = 40;")
+  const low = await read("jack", "const turns = 30;", "const turns = 10;")
+  const high = await read("jack", "const turns = 30;", "const turns = 40;")
   expect(at(high, "Saddle pad").at[2]! - at(low, "Saddle pad").at[2]!).toBeGreaterThan(20)
 })
