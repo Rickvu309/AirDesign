@@ -164,7 +164,7 @@ export {
   type TemplateSummary,
   type TemplateVisibility,
 } from "./share-wire.js"
-export { readExecute } from "./execute-wire.js"
+export { readExecute, summaryMost } from "./execute-wire.js"
 export { readAppState } from "./read-wire.js"
 export { screenshotBytes, screenshotType, type SlideScreenshots } from "./slide-screenshots-wire.js"
 

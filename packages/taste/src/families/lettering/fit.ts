@@ -146,3 +146,14 @@ export function fitLines(text: string, size: number, style: BalloonStyle, room: 
   }
   return found?.fitted
 }
+
+export function shapeSizes(text: string, size: number, style: BalloonStyle, look: Look) {
+  const reach = reachOf(style, look)
+  const edge = size * look.edge
+  return breakingsOf(text, size, isUpper(style)).flatMap((broken) =>
+    shapesOf(style, broken, size, look).map(({ rx, ry }) => ({
+      w: 2 * (rx * reach + edge),
+      h: 2 * (ry * reach + edge),
+    })),
+  )
+}

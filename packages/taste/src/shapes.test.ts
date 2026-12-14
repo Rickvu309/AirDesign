@@ -29,6 +29,14 @@ describe("placing a shape", () => {
     expect(placedD({ at: [0, 0], size: 10, turn: 30 })).toBe("M0 0L8.66 5L6.16 9.33Z")
   })
 
+  it("reads flip given as a mirror scale or a word, and refuses a flip it cannot draw", () => {
+    const mirrored = placedD({ at: [0, 0], size: 10, flip: true })
+    const plain = placedD({ at: [0, 0], size: 10, flip: false })
+    for (const flip of [-1, "horizontal"]) expect(placedD({ at: [0, 0], size: 10, flip })).toBe(mirrored)
+    for (const flip of [1, "none"]) expect(placedD({ at: [0, 0], size: 10, flip })).toBe(plain)
+    expect(shape({ kind: "wedge", at: [0, 0], size: 9, flip: "vertical" }, own)).toMatchObject({ field: "flip" })
+  })
+
   it("fills defaults and passes chosen values to the drawing", () => {
     expect(placedD({ at: [0, 0], size: 10, long: 4 })).toBe("M0 0L4 0L4 5Z")
   })

@@ -200,3 +200,20 @@ it("clips the whole pen outline to a panel edge", async () => {
   expect(propOf(clipped, "fills")).toEqual(propOf(plain, "fills"))
   expect(propOf(clipped, "strokes") ?? []).toHaveLength(0)
 })
+
+it("inks a tapered stroke in its fill when its stroke is none", async () => {
+  const { draw } = await canvas()
+  const finger = {
+    points: [
+      [242, 92, 9],
+      [232, 66, 6],
+      [226, 44, 1],
+    ],
+    pen: "g-pen",
+  }
+  const filled = await draw([{ ...finger, fill: "accent1", stroke: "none" }])
+  const plain = await draw([{ ...finger, stroke: "accent1" }])
+  expect(filled).toHaveLength(1)
+  expect(propOf(filled[0], "fills")).toEqual(propOf(plain[0], "fills"))
+  expect(propOf(filled[0], "geometry")).toEqual(propOf(plain[0], "geometry"))
+})

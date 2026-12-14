@@ -4,7 +4,7 @@ import { backdropFacts as f } from "./facts.js"
 export const sides = ["near", "far", "left", "right"] as const
 export type Side = (typeof sides)[number]
 export type Paint = "paper" | "haze" | "mist" | "tone" | "shade" | "ink"
-export type Time = "day" | "night"
+export type Time = "day" | "dusk" | "night"
 
 export type Face = {
   readonly kind: "face"

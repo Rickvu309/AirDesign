@@ -72,6 +72,13 @@ function moved(d: string, move: (point: Point) => Point): string {
     .join("")
 }
 
+const flips: ReadonlyMap<unknown, boolean> = new Map<unknown, boolean>([
+  [-1, true],
+  ["horizontal", true],
+  [1, false],
+  ["none", false],
+])
+
 export function placed(registry: Readonly<Record<string, ShapeDef>>, asked: unknown): Placed | Refused {
   const kinds = Object.keys(registry)
   if (!object(asked) || typeof asked.kind !== "string")
@@ -89,7 +96,8 @@ export function placed(registry: Readonly<Record<string, ShapeDef>>, asked: unkn
   if (!finite(size) || size <= 0)
     return { field: "size", note: "Give size as a positive number, the shape's larger side." }
   if (!finite(turn)) return { field: "turn", note: "Give turn in degrees clockwise." }
-  if (typeof flip !== "boolean") return { field: "flip", note: "Give flip as true to mirror the shape left to right." }
+  const mirror = typeof flip === "boolean" ? flip : flips.get(flip)
+  if (mirror === undefined) return { field: "flip", note: "Give flip as true to mirror the shape left to right." }
   const read = valuesOf(def, kind, asked)
   if ("note" in read) return read
   const scale = size / Math.max(def.box[0], def.box[1])
@@ -97,7 +105,7 @@ export function placed(registry: Readonly<Record<string, ShapeDef>>, asked: unkn
   const cos = Math.cos(radians) * scale,
     sin = Math.sin(radians) * scale
   const [x, y] = at as [number, number]
-  const sign = flip ? -1 : 1
+  const sign = mirror ? -1 : 1
   const move = (point: Point) => {
     const u = point.x * sign
     return { x: x + u * cos - point.y * sin, y: y + u * sin + point.y * cos }

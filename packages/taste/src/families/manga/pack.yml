@@ -22,6 +22,7 @@ door:
     hair.ts: [hairInks, hairStyles]
     hands.ts: [handShapes]
     held.ts: [heldNames]
+    aliases.ts: [characterAliases]
     poses.ts: [poseNames, poseRefusal]
     outfits.ts: [outfitNames]
     skeleton.ts: [poseJoints]

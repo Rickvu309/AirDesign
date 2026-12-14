@@ -375,3 +375,13 @@ export async function toneLayers(curve: readonly Segment[], tone: Tone) {
   if (first === undefined) return
   return packPasses([marks.slice(0, first), marks.slice(first)])
 }
+
+export function emptyTone(curve: readonly Segment[], tone: Tone) {
+  const edges = "center" in tone ? outline(curve, 0.05) : undefined
+  if (!edges?.length || !("center" in tone)) return "No marks fit inside the outline. Reduce pitch or width."
+  const { center, radius } = tone
+  const reach = Math.round(Math.max(...edges.map(({ a }) => Math.hypot(a.x - center.x, a.y - center.y))))
+  return radius * 2 < reach
+    ? "No marks fit inside the outline. Reduce radius or width."
+    : `No marks fit inside the outline: radius ${String(radius)} reaches past its farthest point, ${String(reach)} px from center. Give a radius under ${String(Math.floor(reach / 2))}.`
+}

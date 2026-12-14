@@ -14,7 +14,7 @@ import {
   type Look,
   type Stroke,
   balloonStyles,
-  leastBox,
+  leastAt,
   letterBalloon,
   letteringFace,
   letteringFacts,
@@ -165,11 +165,13 @@ export const balloon = defineBlock({
   purpose: "Letter one line of manga or comic dialogue in a balloon that points at its speaker.",
   guidance,
   advice,
-  minimum: ({ text: words, then, style }, _form, kit) =>
-    leastBox(
+  minimum: ({ text: words, then, style }, _form, kit) => ({
+    w: leastAt(
       { text: words, then, size: letterOf(style, kit), least: leastOf(kit), style, tail: undefined },
       lookOf(kit),
-    ),
+      0,
+    ).w,
+  }),
   props: {
     text: text("Anh đến muộn rồi.", "the words in the balloon"),
     then: text("", "a second beat for the same speaker in a joined balloon, or empty"),
@@ -195,8 +197,15 @@ export const balloon = defineBlock({
     const natural = width === undefined ? stretched(naturalSize(ask, look), kit) : naturalSize(ask, look)
     const { places } = letteringFacts
     const even = (value: number) => Math.round(value * places) / places
-    const need = leastBox(ask, look)
-    const room = { w: Math.max(even(width ?? natural.w), need.w), h: Math.max(even(height ?? natural.h), need.h) }
+    const narrowest = leastAt(ask, look, 0).w
+    const across = Math.max(even(width ?? natural.w), narrowest)
+    const need = leastAt(ask, look, across)
+    if (width !== undefined && height !== undefined && even(width) >= narrowest && even(height) < need.h)
+      throw new BlockPropertyError(
+        "box.h",
+        `balloon is at least ${String(need.h)} px tall at this width. Give box.h of ${String(need.h)} or more. ${advice}`,
+      )
+    const room = { w: across, h: Math.max(even(height ?? natural.h), need.h) }
     const lettered = letterBalloon(ask, room, look)
     if ("refused" in lettered)
       throw new BlockPropertyError(
@@ -205,7 +214,7 @@ export const balloon = defineBlock({
       )
     const plot = {
       box: originBox(room.w, room.h),
-      sizing: { w: "fixed", h: "fixed" },
+      sizing: { w: "fixed", h: "fixed", minH: need.h },
       x: { kind: "linear", min: 0, max: room.w },
       y: { kind: "linear", min: 0, max: room.h },
     } as const

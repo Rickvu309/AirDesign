@@ -1,5 +1,5 @@
 import { type Look, letteringFacts } from "./facts.js"
-import { type BalloonStyle, type Fitted, fitLines, isBox, reachOf } from "./fit.js"
+import { type BalloonStyle, type Fitted, fitLines, isBox, reachOf, shapeSizes } from "./fit.js"
 import {
   type Body,
   type Box,
@@ -289,11 +289,18 @@ function lettered(ask: Ask, room: Room, look: Look, strict: boolean): Lettered |
   }
 }
 
-export const leastBox = (ask: Ask, look: Look) => naturalSize({ ...ask, size: ask.least, tail: undefined }, look)
+const leastBox = (ask: Ask, look: Look) => naturalSize({ ...ask, size: ask.least, tail: undefined }, look)
+
+export function leastAt(ask: Ask, look: Look, width: number) {
+  const sizes = shapeSizes(ask.text, ask.least, ask.style, look)
+  if (ask.then.trim() !== "" || sizes.length === 0) return leastBox(ask, look)
+  const w = Math.min(...sizes.map((each) => each.w))
+  const within = sizes.filter((each) => each.w <= Math.max(width, w))
+  return { w: Math.ceil(w), h: Math.ceil(Math.min(...within.map((each) => each.h))) }
+}
 
 export function letterBalloon(ask: Ask, room: Room, look: Look): Lettered {
   const need = leastBox(ask, look)
-  if (room.w < need.w || room.h < need.h) return { refused: "box", need }
   for (const strict of [true, false])
     for (let size = ask.size; size >= ask.least; size--) {
       const got = lettered({ ...ask, size }, room, look, strict)

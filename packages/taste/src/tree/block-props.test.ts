@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest"
 
-import { keysOf, picture, records, text } from "./block-props.js"
+import { choice, keysOf, picture, readProps, records, text } from "./block-props.js"
+import { keyed } from "./keyed.js"
+import { BlockPropertyError } from "./property-error.js"
 
 const asset = "a".repeat(64)
 const tiles = records({ label: text(""), picture: picture() }, [{ label: "Crane" }], { min: 1, max: 3 })
@@ -62,5 +64,34 @@ describe("the keys a block names its repeated items by", () => {
     expect(keysOf([" Two\nlines  here "])).toEqual(["Two lines here"])
     expect(key.length).toBeLessThanOrEqual(60)
     expect(keysOf([long, `${long} with a different end`])).toEqual([key, `${key} 2`])
+  })
+})
+
+describe("a value an agent names by a synonym", () => {
+  const mood = choice(["smile", "sad"] as const, "smile", { happy: "smile" })
+  const look = keyed({ outfit: ["school", "casual"], hair: ["bob", "long"] }, {}, { outfit: { uniform: "school" } })
+
+  it("reads as the name it stands for, and an unknown name is still refused", () => {
+    expect(readProps("face", { mood }, { mood: "happy" })).toEqual({ mood: "smile" })
+    expect(() => readProps("face", { mood }, { mood: "joyful" })).toThrow(BlockPropertyError)
+    expect(readProps("person", { look }, { look: { outfit: "uniform", hair: "long" } })).toEqual({
+      look: { outfit: "school", hair: "long" },
+    })
+  })
+
+  it("names the one key or value in an object that is wrong, with what it takes", () => {
+    const fault = (value: unknown) => {
+      try {
+        readProps("person", { look }, { look: value })
+      } catch (error) {
+        return error instanceof BlockPropertyError ? [error.field, error.message] : undefined
+      }
+      return undefined
+    }
+    expect(fault({ outfit: "coat", hair: "long" })).toEqual([
+      "look.outfit",
+      'person: look.outfit "coat" is not one of school, casual.',
+    ])
+    expect(fault({ skin: "tan" })).toEqual(["look.skin", "person: look has no skin. Its keys are outfit, hair."])
   })
 })

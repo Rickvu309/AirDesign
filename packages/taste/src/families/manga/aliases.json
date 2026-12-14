@@ -1,0 +1,17 @@
+{
+  "expression": {
+    "happy": "smile",
+    "laughing": "laugh",
+    "shy": "embarrassed",
+    "nervous": "worried",
+    "calm": "neutral",
+    "amazed": "surprised",
+    "gentle": "smile"
+  },
+  "pose": {
+    "fall": "fallBack"
+  },
+  "held": {
+    "umbrella": "umbrella-open"
+  }
+}
