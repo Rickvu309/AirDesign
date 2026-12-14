@@ -56,3 +56,5 @@ insert({kind:"block",block:"figure",parent:slide,studio:{materials:[{name:"Sand"
 - `base` is the flat bottom, below the lowest height (default: a tenth of the shorter side below it).
 - Compute heights in the script from a function of x and y. Put rivers, ice and lakes on top as their own parts.
 - For a whole landform with rock beds on its cut sides, water and process arrows, run `archetype-landform`.
+
+A living thing with no recipe starts from `archetype-layers` (concentric or stacked layers), `archetype-branching` (tapering tubes) or `archetype-organelle` (one membrane compartment).

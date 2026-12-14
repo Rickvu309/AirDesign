@@ -71,7 +71,7 @@ update({target, props:{parts:parts.map(p => p.name === "Outer race" ? {...p, rot
 
 Camera `azimuth` 40 looks from +x+y, 125 from -x+y. `elevation` runs 10 to 80, usually 30, 45 for a dial.
 
-For a close-up add `lens` (12 to 400 mm, short ones deepen perspective), `target` (a part to fill the frame) and `zoom` (0.1 to 10). `aperture` (f-number 1 to 32, needs `lens`) blurs what lies away from `focus` (a part, or a depth from the framed centre).
+For a close-up add `lens` (12 to 400), `target`, `zoom` (0.1 to 10) and `aperture` (1 to 32, needs `lens`) with `focus`.
 
 ```
 update({target, props:{camera:{azimuth:35,elevation:42,lens:85,target:"Balls",aperture:4,focus:"Balls"}}});
@@ -83,3 +83,5 @@ update({target, props:{camera:{azimuth:35,elevation:42,lens:85,target:"Balls",ap
 4. Check `findings({target:slide})` and `screenshot({target:slide})` for joints, labels and focus.
 
 Read `problems` after each insert and apply the fix each one names. `figure-floating`: a part touches nothing. `figure-buried`: a part hides inside an opaque one. `figure-small`: the model covers under 3% of the slide. `figure-pin-off`: a pin's dot hides its part, or a part behind glass shows through it.
+
+No living-thing recipe? Stacked layers `archetype-layers`. Branching tubes `archetype-branching`. One membrane `archetype-organelle`.
