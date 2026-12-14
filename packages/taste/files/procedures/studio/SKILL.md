@@ -69,7 +69,7 @@ update({target, props:{parts:parts.map(p => p.name === "Outer race" ? {...p, rot
 
 ## Frame and check
 
-Right-handed, z up: `azimuth` -90 looks from -y with +x right, 0 from +x. Face fronts toward -y. `elevation` runs 10 to 80, usually 30, 45 for a dial.
+Right-handed, z up: front faces -y, so `azimuth` -90 shows +x right. `elevation` 10 to 80, usually 30, 45 for a dial.
 
 For a close-up add `lens` (12 to 400 mm, short ones deepen perspective), `target` (a part to fill the frame) and `zoom` (0.1 to 10). `aperture` (f-number 1 to 32, needs `lens`) blurs what lies away from `focus` (a part, or a depth from the framed centre).
 
