@@ -6,6 +6,7 @@ import { fail } from "./scene-read.js"
 import { partAt } from "./studio-anchors.js"
 import { type Bounds, cover } from "./studio-floor.js"
 import { type Cut, capped, clipper, gone, kept } from "./studio-section.js"
+import { fillCut } from "./studio-cut-fill.js"
 
 const layout = counts({ id: 18, vertex: 6, nx: 3, ny: 4, nz: 5 })
 
@@ -102,6 +103,7 @@ type Section = {
   readonly plane: ReturnType<typeof clipper>
   readonly caps: Uint8Array
   readonly solid: Target
+  readonly behind?: Uint8Array
 }
 
 function triangle(
@@ -189,6 +191,7 @@ function triangle(
         r = 1 - s - t
       if (s < -sampling.slack || t < -sampling.slack || r < -sampling.slack) continue
       const d = z + s * bz + t * cz
+      if (back && section!.behind && !(pa * col + pb * row + pc * d > pk)) section!.behind[i] = 1
       if (d <= near[i]!) continue
       if (open && pa * col + pb * row + pc * d > pk) continue
       near[i] = d
@@ -260,7 +263,8 @@ export function sweep(
   const grid: Grid = { x0, y0, scale, width, height, visible }
   const plane = cut && clipper(cut, basis.u, basis.v, basis.direction, x0, y0, scale)
   const caps = new Uint8Array(visible && plane ? sampleCount : 0)
-  const section = cut && plane ? { cut, plane, caps, solid } : undefined
+  const behind = plane ? new Uint8Array(sampleCount) : undefined
+  const section = cut && plane ? { cut, plane, caps, solid, ...(behind ? { behind } : {}) } : undefined
   let work = 0
   for (let a = 0; a < faces.length; a += stride) {
     const see = clear !== undefined && clear[partAt(faces[a + layout.id]! + 1)]! > 0
@@ -268,6 +272,22 @@ export function sweep(
     work = triangle(faces, a, basis, grid, see ? glass : solid, undefined, work, see, section, eye)
   }
   const { near: depth, owner: ids, facing: normals } = solid
+  let focused: Uint8Array | undefined, only: Skip | undefined
+  if (plane)
+    fillCut({
+      faces,
+      cut,
+      plane,
+      width,
+      solid,
+      caps,
+      clear,
+      behind: behind!,
+      draw: (a, target, cutting, focus) => {
+        if (focus !== focused) [focused, only] = [focus, skipping(focus, width, height)]
+        work = triangle(faces, a, basis, grid, target, only, work, false, cutting, eye)
+      },
+    })
   if (plane) capped({ caps, depth, normals, width }, plane, cut.normal)
   for (let i = 0; i < seen; i++) if (glass.near[i]! <= depth[i]!) glass.owner[i] = 0
   return {
@@ -305,6 +325,7 @@ export function resampler(faces: Faces, pass: Pass, seam: Uint8Array, clear?: Fl
     facing: new Float32Array(pixel.rgb * seen),
   }
   const caps = new Uint8Array(cut ? count : 0)
+  const behind = new Uint8Array(cut ? count : 0)
   const skip = skipping(seam, width, height)
   const spots: number[] = []
   for (let i = 0; i < count; i++) if (seam[i]) spots.push(i)
@@ -312,7 +333,7 @@ export function resampler(faces: Faces, pass: Pass, seam: Uint8Array, clear?: Fl
     for (const i of spots) {
       solid.near[i] = -Infinity
       solid.owner[i] = 0
-      if (cut) caps[i] = 0
+      if (cut) caps[i] = behind[i] = 0
       if (!seen) continue
       glass.near[i] = -Infinity
       glass.owner[i] = 0
@@ -326,12 +347,29 @@ export function resampler(faces: Faces, pass: Pass, seam: Uint8Array, clear?: Fl
       visible: true,
     }
     const plane = cut && clipper(cut, camera.u, camera.v, camera.direction, grid.x0, grid.y0, scale)
-    const section = cut && plane ? { cut, plane, caps, solid } : undefined
+    const section = cut && plane ? { cut, plane, caps, solid, behind } : undefined
     let work = 0
     for (let a = 0; a < faces.length; a += stride) {
       const see = clear !== undefined && clear[partAt(faces[a + layout.id]! + 1)]! > 0
       work = triangle(faces, a, camera, grid, see ? glass : solid, skip, work, see, section, eye)
     }
+    let focused: Uint8Array | undefined, only: Skip | undefined
+    if (plane)
+      fillCut({
+        faces,
+        cut,
+        plane,
+        width,
+        solid,
+        caps,
+        clear,
+        pixels: spots,
+        behind,
+        draw: (a, target, cutting, focus) => {
+          if (focus !== focused) [focused, only] = [focus, skipping(focus, width, height)]
+          work = triangle(faces, a, camera, grid, target, only, work, false, cutting, eye)
+        },
+      })
     if (plane) capped({ caps, depth: solid.near, normals: solid.facing, width }, plane, cut.normal)
     if (seen) for (const i of spots) if (glass.near[i]! <= solid.near[i]!) glass.owner[i] = 0
     return {
