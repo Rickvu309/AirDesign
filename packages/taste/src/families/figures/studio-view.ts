@@ -5,13 +5,19 @@ import { anchors, partAt } from "./studio-anchors.js"
 import { seeThrough } from "./studio-ghost.js"
 import { type Hidden, hiddenParts } from "./studio-hidden.js"
 import type { Studio } from "./studio-scene.js"
+import { coverOf, standIn } from "./studio-stand-in.js"
 
 const grid = counts({ view: 400 })
 
 export type StudioView = {
   readonly cover: number
   readonly width: number
-  readonly pins: readonly { readonly on: string; readonly across: number; readonly behind?: string }[]
+  readonly pins: readonly {
+    readonly on: string
+    readonly across: number
+    readonly behind?: string
+    readonly over?: string
+  }[]
   readonly hidden: readonly Hidden[]
 }
 
@@ -35,6 +41,8 @@ export function studioView(scene: Studio): StudioView {
     let shown = 0
     for (const [id, count] of seen) if (partAt(id) === part) shown += count
     const across = (2 * Math.sqrt(shown / Math.PI)) / width
+    const stand = shown === 0 ? standIn(scene.faces, pass, part) : undefined
+    if (stand !== undefined) return { on, across, over: scene.names[coverOf(pass, stand)]! }
     if (!clear?.[part]) return { on, across }
     const under = new Map<number, number>()
     const open = new Uint32Array(ids.length)

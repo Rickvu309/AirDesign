@@ -342,7 +342,11 @@ export function sketchFigure(
     { w: room.w, h: room.h, pad },
     room.labels === undefined
       ? undefined
-      : { ...room.labels, heights: shown.map(({ at }) => room.labels!.heights[at]!) },
+      : {
+          ...room.labels,
+          heights: shown.map(({ at }) => room.labels!.heights[at]!),
+          ...(room.labels.steps ? { steps: shown.map(({ at }) => room.labels!.steps![at]) } : {}),
+        },
   )
   const [w, h] = [room.w, room.h]
   const placed = pieceList.map((piece) => {

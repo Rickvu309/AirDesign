@@ -29,6 +29,7 @@ import {
   paintFigure,
   readScene,
   seenAs,
+  stepLabels,
 } from "../../../families/figures/index.js"
 import { viseCamera, viseGroups, viseParts } from "./sample.js"
 import { dimensionLayers } from "./dimension-layers.js"
@@ -65,13 +66,15 @@ function litOf(scene: Lit) {
 const labelsOf = (kit: Kit, scene: Lit) => {
   const w = kit.number("{sizing.figure.label.w}")
   const lit = litOf(scene)
+  const { steps, texts } = stepLabels(scene.pins.map(({ label }) => label))
   return {
     w,
     gap: kit.number("{space.300}"),
     space: kit.number("{gap.group}"),
     line: kit.labelSize("M", "body2", w).h,
     inset: kit.number("{space.100}"),
-    heights: scene.pins.map(({ on, label }) => kit.labelSize(lit(on) ? `**${label}**` : label, "body2", w).h),
+    heights: scene.pins.map(({ on }, at) => kit.labelSize(lit(on) ? `**${texts[at]!}**` : texts[at]!, "body2", w).h),
+    steps,
   }
 }
 
@@ -246,7 +249,7 @@ export const figure = defineBlock({
           "label",
           {
             name: words,
-            text: pin.label,
+            text: stepLabels([pin.label]).texts[0]!,
             size: "body2",
             align: side === "left" ? "right" : "left",
             emphasis: lit(on) ? "emphasised" : "default",

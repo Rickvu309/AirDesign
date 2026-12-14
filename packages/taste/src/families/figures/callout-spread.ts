@@ -17,7 +17,7 @@ function off([x, y]: Flat, [[ax, ay], [bx, by]]: Leader) {
   return Math.hypot(x - ax - t * dx, y - ay - t * dy)
 }
 
-function faults(points: readonly Flat[], leaders: readonly Leader[], names: readonly string[], reach: Reach) {
+export function faults(points: readonly Flat[], leaders: readonly Leader[], names: readonly string[], reach: Reach) {
   const blamed = points.map(() => 0)
   for (let a = 0; a < points.length; a++)
     for (let b = a + 1; b < points.length; b++) {

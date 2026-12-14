@@ -11,3 +11,4 @@ export { drawStudio, keepStudio, keptStudio, paintStudio, placeStudio, studioPri
 export type { Marked } from "./studio-dimensions.js"
 export { studioRead } from "./studio-checks.js"
 export { keepStoredMesh, waitingMeshesOf } from "./stored-mesh.js"
+export { stepLabels } from "./callout-steps.js"
