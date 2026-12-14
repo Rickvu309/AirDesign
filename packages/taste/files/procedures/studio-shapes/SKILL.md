@@ -7,6 +7,7 @@ description: "Run this to shape studio parts: boxes, cylinders, lathes, tubes, l
 
 These notes extend `studio`. Read that first.
 
+- The world is right-handed with z up: face a front toward -y, and `azimuth` -90 shows it with +x on the right.
 - Local z points up. Center a `box` with `size:[w,d,h]` or a `cylinder` with `radius,height` and optional `bore`. Leave `bevel` unset and each sharp edge rounds by a small radius taken from the part: a thin plate stays nearly crisp, a large body catches a highlight. Set `bevel` to 0 for a knife edge. A number is that exact radius. `chamfer` still flattens a box or an extrude. A `lathe` takes `bevel` on the corners of its profile. A boolean rounds the edges of its parts when that still fits the triangle budget. Use `radius` for a `sphere`, `radius,tube` for a `torus`. A `lathe` spins a closed [z,radius] `profile`. A `tube` follows `points` with a `radius`. Set `smooth:false` for straight spans. Give round shapes 8 to 128 `segments`.
 - A `loft` joins 2 to 64 oval `sections` rising ≥0.01 per step. Give [z,rx,ry], optionally adding cx,cy then twist in degrees (≤90° change per step). Raise `power` from 2 to 8 for rounded boxes.
 - An `extrude` centres an [x,y] `outline` on local z across `height`, like a box. Keep `holes:[{center:[0,0],radius:3,segments:24},{outline:[[6,0],[8,0],[8,2],[6,2]]}]` separate and inside (64 holes, 768 points total). Keep `bevel` or `chamfer` below half the thinnest wall.
