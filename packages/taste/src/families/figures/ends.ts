@@ -71,7 +71,7 @@ function edgeFix(detail: Plain, shapes: readonly Shape[], region: Region, host: 
     return `Make its radius at most ${amount(-signed(centre, region), sizes, "down")}, or ${move}`
   if (detail.kind === "needle") {
     const angle = detail.turn * Math.PI * 2
-    const [dx, dy] = [Math.sin(angle), -Math.cos(angle)]
+    const [dx, dy] = [-Math.sin(angle), -Math.cos(angle)]
     const most = Math.min(reach(centre, [dx, dy], region, span), reach(centre, [-dx, -dy], region, span) / sized.tail)
     return `Make its length at most ${amount(most, sizes, "down")}, or ${move}`
   }

@@ -37,7 +37,7 @@ export function contactShadows(
   if (!window) return []
   tally.work += casters.length
   const [[left, rightEdge], [back, front], [, top]] = receiver.bounds
-  const [right, ahead] = [view.sinA + f.shadowFall * view.cosA, f.shadowFall * view.sinA - view.cosA]
+  const [right, ahead] = [f.shadowFall * view.cosA - view.sinA, f.shadowFall * view.sinA + view.cosA]
   return casters.flatMap((piece) => {
     const [[x0, x1], [y0, y1], [z0, z1]] = piece.bounds
     if (piece.part === receiver.part || Math.abs(z0 - top) > f.slack) return []

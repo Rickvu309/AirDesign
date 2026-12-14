@@ -133,7 +133,7 @@ describe("the figure painter is bounded by counted steps, not by the clock", () 
   })
 
   it("names the parts of a cycle it could not order within the steps", () => {
-    const turned = readScene({ ...viseScene, camera: { azimuth: -150, elevation: 25 } })
+    const turned = readScene({ ...viseScene, camera: { azimuth: 150, elevation: 25 } })
     expect(() => paintFigure(turned, room, { work: 0, limit: 0 })).toThrow(
       /"(Moving jaw|Guide rail 1|Workpiece)", "(Moving jaw|Guide rail 1|Workpiece)" and "(Moving jaw|Guide rail 1|Workpiece)" wrap around each other too often to put in depth order in time: split one/,
     )

@@ -1,48 +1,48 @@
 {
   "block": "figure",
-  "definition": "sha256:afff575963eb4c4c85e6a7bbe6af6f1bb7c47ea3593c6e0e11edd947308e2e12",
+  "definition": "sha256:e56bf3c646d3f34da6b9ae449f5d6e78f92a8eeca31ebb7b5dfe7ef1a67bf68c",
   "checklist": "sha256:5d0c82b5f7ea241fad71cfd687af4d6aed37766ee9c303e920ea0f71c9f22c36",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "images": {
-    "house": "sha256:71fa3de06772be1ad6cc1250d7c965097b994773086850207147b0a4cabf3e1e"
+    "house": "sha256:badf6063877d3ad36dc38a71fe7808aaebc66f18dced4b4dc818dca41839dba5"
   },
   "answers": {
     "house": {
       "figure-real-object": {
         "answer": "yes",
-        "evidence": "A tilting machine vise: base plate with corner bolts, graduated swivel ring, body with fixed and moving jaws, guide rail, lead screw, cross handle and a clamp lever on the plate edge."
+        "evidence": "One recognisable swivel machine vise: base plate, rotating graduated disc, body, fixed jaw, moving jaw, lead screw, handle bar and locking lever are all distinct parts."
       },
       "figure-one-subject": {
         "answer": "yes",
-        "evidence": "Only the lead screw between the moving jaw and the handle is saturated blue; the jaws, plate and handle are all pale grey and slate."
+        "evidence": "Only the lead screw is saturated blue; the jaws, body, handle and plate are all quiet greys."
       },
       "figure-solid-depth": {
         "answer": "yes",
-        "evidence": "The moving jaw hides the fixed jaw's lower front, the handle rod passes in front of the swivel ring, and the front jaw covers the guide rail behind it; nothing shows through."
+        "evidence": "The moving jaw hides the fixed jaw's lower part and the handle bar sits in front of the body; no back edges show through any surface."
       },
       "figure-one-light": {
         "answer": "yes",
-        "evidence": "Tops of the plate and jaws are the lightest grey, left-facing faces mid grey and right-facing faces dark slate, the same on every part."
+        "evidence": "Top faces (plate, jaw tops) are the lightest grey, left-facing faces mid grey and right-facing faces darkest slate, consistently across all parts."
       },
       "figure-parallel": {
         "answer": "yes",
-        "evidence": "Isometric drawing: plate edges, jaw edges and the guide rail run in two parallel directions, with no convergence between the near plate corner and the far jaw."
+        "evidence": "Isometric view: edges of the plate, jaws and body run in three parallel directions, and the near handle and far jaw share one scale."
       },
       "figure-lines-land": {
         "answer": "yes",
-        "evidence": "The handle rod ends in caps either side of the screw collar, the clamp lever ends in knobs on the plate, and the graduation ticks sit on the ring; no stray line and no words drawn on the vise."
+        "evidence": "Graduation ticks, jaw serrations and bolt heads all sit on faces or edges; no stray lines end in mid-air and no text is drawn on the vise."
       },
       "figure-labels": {
         "answer": "yes",
-        "evidence": "Fixed jaw, Moving jaw and Guide rail stand in a column at right and the lead screw and handle labels at left. Each has one thin line ending in a white dot on its part, and none of the lines cross."
+        "evidence": "Labels stand left and right of the vise, each with one thin leader ending in a white dot on its part (jaws, guide rail, screw, handle), and no leader crosses another label's leader."
       },
       "figure-apart": {
         "answer": "n/a",
-        "evidence": "The figure is not taken apart: the vise is shown assembled, with the jaws seated on the body and the body on the plate."
+        "evidence": "The figure is not taken apart: the vise is shown fully assembled with the jaws seated on the body and the body on the base plate."
       }
     }
   },
@@ -1182,6 +1182,50 @@
           "figure-apart": {
             "answer": "n/a",
             "evidence": "The figure is not taken apart: the vise is shown fully assembled with the jaws, screw and handle all seated on the base plate."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:afff575963eb4c4c85e6a7bbe6af6f1bb7c47ea3593c6e0e11edd947308e2e12",
+      "checklist": "sha256:5d0c82b5f7ea241fad71cfd687af4d6aed37766ee9c303e920ea0f71c9f22c36",
+      "images": {
+        "house": "sha256:71fa3de06772be1ad6cc1250d7c965097b994773086850207147b0a4cabf3e1e"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "figure-real-object": {
+            "answer": "yes",
+            "evidence": "A tilting machine vise: base plate with corner bolts, graduated swivel ring, body with fixed and moving jaws, guide rail, lead screw, cross handle and a clamp lever on the plate edge."
+          },
+          "figure-one-subject": {
+            "answer": "yes",
+            "evidence": "Only the lead screw between the moving jaw and the handle is saturated blue; the jaws, plate and handle are all pale grey and slate."
+          },
+          "figure-solid-depth": {
+            "answer": "yes",
+            "evidence": "The moving jaw hides the fixed jaw's lower front, the handle rod passes in front of the swivel ring, and the front jaw covers the guide rail behind it; nothing shows through."
+          },
+          "figure-one-light": {
+            "answer": "yes",
+            "evidence": "Tops of the plate and jaws are the lightest grey, left-facing faces mid grey and right-facing faces dark slate, the same on every part."
+          },
+          "figure-parallel": {
+            "answer": "yes",
+            "evidence": "Isometric drawing: plate edges, jaw edges and the guide rail run in two parallel directions, with no convergence between the near plate corner and the far jaw."
+          },
+          "figure-lines-land": {
+            "answer": "yes",
+            "evidence": "The handle rod ends in caps either side of the screw collar, the clamp lever ends in knobs on the plate, and the graduation ticks sit on the ring; no stray line and no words drawn on the vise."
+          },
+          "figure-labels": {
+            "answer": "yes",
+            "evidence": "Fixed jaw, Moving jaw and Guide rail stand in a column at right and the lead screw and handle labels at left. Each has one thin line ending in a white dot on its part, and none of the lines cross."
+          },
+          "figure-apart": {
+            "answer": "n/a",
+            "evidence": "The figure is not taken apart: the vise is shown assembled, with the jaws seated on the body and the body on the plate."
           }
         }
       }

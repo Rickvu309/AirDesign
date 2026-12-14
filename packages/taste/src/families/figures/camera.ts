@@ -20,7 +20,7 @@ export function viewOf({ azimuth, elevation }: Camera): View {
 }
 
 export const project = ([x, y, z]: Point, { sinA, cosA, sinE, cosE }: View): Flat => [
-  x * sinA - y * cosA,
+  y * cosA - x * sinA,
   (x * cosA + y * sinA) * sinE - z * cosE,
 ]
 

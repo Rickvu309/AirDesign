@@ -264,7 +264,7 @@ export const hardScenes = {
 const columns = [0, 1, 2, 3, 4, 5].map((k) => -150 + k * 60)
 
 export const machineScene = {
-  camera: { azimuth: -55, elevation: 28 },
+  camera: { azimuth: -125, elevation: 28 },
   parts: [
     box("Base", [-200, -100, -10], [400, 200, 10], "base"),
     box("Header", [-190, 40, 60], [380, 30, 30]),
