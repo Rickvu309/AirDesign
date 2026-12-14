@@ -8,8 +8,8 @@ import { fine, pointsOf, shadowOf, union, within } from "./outline.js"
 import { type Script, scriptOf } from "./scripts.js"
 
 const c = counts({
-  skinScene: 0.22,
-  skinShade: 0.38,
+  skinScene: 0.12,
+  skinShade: 0.14,
   shirtScene: 0.06,
   shirtShade: 0.48,
   clothScene: 0.35,
@@ -21,7 +21,6 @@ const c = counts({
   fold: 0.1,
   jaw: 0.06,
   cheek: 0.2,
-  neckSide: 0.55,
   shine: 0.28,
   brow: 0.85,
   rim: 0.02,
@@ -34,6 +33,7 @@ const c = counts({
   blue: 5,
   browSlide: 0.35,
   lipMix: 0.35,
+  chinKeep: 0.24,
 })
 
 type Hex = `#${string}`
@@ -57,7 +57,11 @@ const formShadow = (name: string) =>
   name.endsWith(" shadow") ||
   name.endsWith(" shade")
 const skinShadow = (name: string) =>
-  name === "Under chin" || name === "Nose plane" || name === "Nose shadow" || name === "Brow shadow"
+  name === "Under chin" ||
+  name === "Chin shadow" ||
+  name === "Nose plane" ||
+  name === "Nose shadow" ||
+  name === "Brow shadow"
 const skinName = (name: string) =>
   name === "Head" || name === "Neck" || name === "Ear" || /palm|finger|thumb|knuckle/.test(name)
 const bareLimb = (name: string, fill: Stroke["fill"]) => fill === "paper" && /forearm|shin|upper arm|thigh/.test(name)
@@ -104,6 +108,14 @@ function rimOf(d: string, light: number, band: number): string {
   return combinePaths("subtract", [d, moved], fine)
 }
 
+function jawCast(shade: string): string {
+  const ys = pointsOf(shade).map(([, y]) => y)
+  if (ys.length === 0) return shade
+  const top = Math.min(...ys)
+  const band = mapped(shade, (x, y) => [x, top + (y - top) * c.chinKeep])
+  return band.length > c.traced ? band : shade
+}
+
 function browOf(brow: string, head: string, light: number): string {
   const wide = span(brow, f.rightAngle)
   if (wide === 0 || head.length === 0) return ""
@@ -116,7 +128,7 @@ function browOf(brow: string, head: string, light: number): string {
 
 function paints(script: Script, look: CharacterSpec["look"]) {
   const skin: Swatch = {
-    base: mix(art.skin.base, script.base, c.skinScene),
+    base: mix(art.skin.base, script.rim, c.skinScene),
     shadow: mix(art.skin.shade, script.shadow, c.skinShade),
     rim: script.rim,
   }
@@ -206,7 +218,8 @@ export function coloured(strokes: readonly Stroke[], spec: CharacterSpec): reado
         : shirtFold
           ? paint.shirt.shadow!
           : paint.cloth(drawn.fill === "paper" ? "tone" : (drawn.fill ?? "tone")).shadow!
-      out[out.length - 1] = { ...drawn, color: colour }
+      const d = drawn.name === "Chin shadow" ? jawCast(drawn.d) : drawn.d
+      out[out.length - 1] = { ...drawn, d, color: colour }
       continue
     }
     const chosen = swatch(drawn, spec.look, paint)
@@ -279,20 +292,6 @@ export function coloured(strokes: readonly Stroke[], spec: CharacterSpec): reado
           fill: "shade",
           color: chosen.shadow,
         })
-    }
-    if (drawn.name === "Neck" && chosen.shadow !== undefined) {
-      const side = sideOf(light)
-      const across = span(drawn.d, side)
-      if (across >= c.min) {
-        const shade = shadowOf(drawn.d, side, across * c.neckSide)
-        if (shade.length > c.traced)
-          out.push({
-            name: "Neck shadow",
-            d: shade,
-            fill: "shade",
-            color: chosen.shadow,
-          })
-      }
     }
     if (!covered && wide >= c.min) {
       const shade = shadowOf(drawn.d, light, wide * c.plane)

@@ -4,7 +4,7 @@ import type { Paint } from "./ink.js"
 
 export const colourArt = {
   line: "#000000",
-  skin: { base: "#E4B494", shade: "#8C4E3A" },
+  skin: { base: "#F6CDB4", shade: "#8C4E3A" },
   shirt: { base: "#F7F4EE", shade: "#D4C8B8" },
   lip: "#C46A62",
   sclera: "#F7F4EE",
