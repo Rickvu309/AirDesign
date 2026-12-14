@@ -30,7 +30,7 @@ export function posterSizes(kit: Kit) {
   }
 }
 
-export type PosterSizes = ReturnType<typeof posterSizes>
+export type PosterSizes = ReturnType<typeof posterSizes> & { readonly badgeSideOf?: (number: number) => number }
 type Step = { readonly says?: string; readonly over: string; readonly words?: string }
 type Refuse = (field: string, note: string) => never
 
@@ -78,8 +78,10 @@ export function badge(
   at: Rect,
   { disc, ink }: BadgeColors = zoneBadge,
   size?: number,
+  side = at.w,
 ): Child {
-  const label = posterText(name, `**${String(number)}**`, at, {
+  const grown = { x: at.x - (side - at.w) / 2, y: at.y - (side - at.h) / 2, w: side, h: side }
+  const label = posterText(name, `**${String(number)}**`, grown, {
     color: ink,
     center: true,
     ...(size === undefined ? {} : { size }),
@@ -87,7 +89,7 @@ export function badge(
   return drawBlock({
     type: "shape",
     name,
-    props: { ...label.props, radius: at.w / 2, fills: [{ kind: "solid", color: disc }] },
+    props: { ...label.props, radius: side / 2, fills: [{ kind: "solid", color: disc }] },
   })
 }
 
@@ -223,7 +225,14 @@ export function stepsPanel(
     const at = y
     y += Math.max(badgeSide, h) + stepGap
     return [
-      badge(`Step ${String(index + 1)}`, index + 1, { x: left, y: at, w: badgeSide, h: badgeSide }, badgeColors, text),
+      badge(
+        `Step ${String(index + 1)}`,
+        index + 1,
+        { x: left, y: at, w: badgeSide, h: badgeSide },
+        badgeColors,
+        text,
+        sizes.badgeSideOf?.(index + 1),
+      ),
       firstLine || h > badgeSide
         ? posterText(
             `Step ${String(index + 1)} description`,

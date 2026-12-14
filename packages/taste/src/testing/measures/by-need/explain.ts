@@ -56,7 +56,6 @@ import { logicModel } from "../../../blocks/explain/logic-model/testing/measure.
 import { maturityLadder } from "../../../blocks/explain/maturity-ladder/testing/measure.js"
 import { microservicesMap } from "../../../blocks/explain/microservices-map/testing/measure.js"
 import { migrationFlow } from "../../../blocks/explain/migration-flow/testing/measure.js"
-import { mlopsLifecycle } from "../../../blocks/explain/mlops-lifecycle/testing/measure.js"
 import { multiAgentSystem } from "../../../blocks/explain/multi-agent-system/testing/measure.js"
 import { multiRegionFailover } from "../../../blocks/explain/multi-region-failover/testing/measure.js"
 import { observabilityPipeline } from "../../../blocks/explain/observability-pipeline/testing/measure.js"
@@ -148,7 +147,6 @@ export const explain = {
   "maturity-ladder": maturityLadder,
   "microservices-map": microservicesMap,
   "migration-flow": migrationFlow,
-  "mlops-lifecycle": mlopsLifecycle,
   "multi-agent-system": multiAgentSystem,
   "multi-region-failover": multiRegionFailover,
   "observability-pipeline": observabilityPipeline,

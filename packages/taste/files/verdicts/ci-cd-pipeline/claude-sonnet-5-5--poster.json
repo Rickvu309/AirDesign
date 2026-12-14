@@ -2,12 +2,12 @@
   "block": "ci-cd-pipeline",
   "variant": "poster",
   "definition": "sha256:2e0d8af0acee44b30821277a220a1e61fc88f25ff877048d537b53afc375967d",
-  "checklist": "sha256:a0f4caa6f07ffc4263004d95d6821f6b4c2bebf02e367001cf25fad21f800252",
+  "checklist": "sha256:32eede84d8a339aa8469791a49fb85704c45752e3887f988b212dce8767a5260",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-14",
   "images": {
     "house": "sha256:40edb070deadc7267d7fef47aa40fadc93652798ad322833712dd54abf04c323"
   },
@@ -15,64 +15,450 @@
     "house": {
       "ci-cd-pipeline-release-stages": {
         "answer": "yes",
-        "evidence": "Four columns run Source (GitLab cart, Commit 3f9c2a1), Build (Jenkins Image build), Test gates and Deploy (Kubernetes Staging, Argo canary, Production), with tools named on each card."
+        "evidence": "Dashed stage boxes Source, Build, Test gates, Deploy hold cart (GitLab), Image build (Jenkins), Unit tests, Image scan, Staging, Argo canary, Production, linked by steps 1 to 7."
       },
       "ci-cd-pipeline-versioned-artifact": {
         "answer": "yes",
-        "evidence": "Image build 'Tags cart:2.4' and the same cart:2.4 appears in steps 2 to 7 and on 'Runs cart:2.4' in Staging and Production."
+        "evidence": "Image build shows Tags cart:2.4, and Staging and Production both show Runs cart:2.4, while the Steps list repeats cart:2.4 for tests, scans, deploys, canary and promotion."
       },
       "ci-cd-pipeline-test-gates": {
         "answer": "yes",
-        "evidence": "Unit tests 'All 1,240 pass', Image scan 'Finds 0 flaws' and the Argo canary TEST GATE 'Errors under 0.1%' state what is checked, with steps 5 and 7 carrying the release on."
+        "evidence": "Unit tests (All 1,240 pass), Image scan (Finds 0 flaws) and Argo canary (TEST GATE, Errors under 0.1%) are named gates with arrows leading onward to deployment."
       },
       "ci-cd-pipeline-environment-lanes": {
         "answer": "yes",
-        "evidence": "Lane names Staging, Canary and Production sit at the left at the same heights as their cards, and steps 6 and 7 move the release down through them while columns run left to right."
+        "evidence": "Left row labels Staging, Canary, Production are in release order and Staging, Argo canary, Production sit in that order in the Deploy column, though the lane labels do not align neatly with the earlier stage rows."
       },
       "ci-cd-pipeline-release-focus": {
         "answer": "yes",
-        "evidence": "The route stays at tool, check and environment level and follows cart:2.4 as the title says."
+        "evidence": "Boxes are tools, checks and environments only, and the route ends in the canary then Production, matching the title about the 5% canary."
       },
       "ci-cd-pipeline-notation-key": {
         "answer": "yes",
-        "evidence": "The key explains the dashed Stage box and the 'Release step, numbered as in Steps' arrow, and a Steps list defines badges 1 to 7."
+        "evidence": "Legend explains the dashed Stage box and the arrow as a numbered release step; numbered circles are decoded by the Steps list and logos sit inside cards that name their service."
+      },
+      "ci-cd-pipeline-notation-in-place": {
+        "answer": "n/a",
+        "evidence": "A legend is shown at the bottom (Stage and Release step, plus a Steps list), so the no-legend condition is absent."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each numbered badge on an arrow matches a line in the Steps list such as '3 Scans cart:2.4'."
+        "evidence": "Each card has a bold name with a type line, and each numbered circle sits on its arrow and matches a Steps entry."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title's 'canary' and 'errors under 0.1%' match the Argo canary card and its 'Errors under 0.1%' line."
+        "evidence": "Steps text uses the same words as the cards: Tests cart:2.4 for Unit tests, Scans cart:2.4 for Image scan, Sends 5% to cart:2.4 for Argo canary."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the lane names Staging, Canary and Production are free text at the left of a staged grid of cards."
+        "evidence": "No horizontal bars: the slide shows dashed stage boxes with cards and numbered arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only established tool names appear (GitLab, Jenkins, Docker, Kubernetes, Argo)."
+        "evidence": "Only standard tool names (GitLab, Jenkins, Docker, Kubernetes) and cart:2.4; no invented abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on white and pale grey cards, white numerals on dark badges."
+        "evidence": "Black and dark navy text on pale grey cards, and white numerals on dark navy circles."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stacked chart; the key has a dashed box and an arrow sample."
+        "evidence": "No stacked chart: the legend only keys a dashed Stage box and an arrow for a flow diagram."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The key sits at the bottom with no enclosing frame."
+        "evidence": "The key sits on the plain white background at the bottom right with no enclosing frame."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Entries differ by shape (dashed rectangle versus arrow) and the steps carry numbers."
+        "evidence": "Entries show the mark itself, a dashed outline swatch and an arrow glyph, with direct text beside each, so they are not colour only."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Dark key and step text on white."
+        "evidence": "Legend text is dark navy on white, well above 4.5:1."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:2e0d8af0acee44b30821277a220a1e61fc88f25ff877048d537b53afc375967d",
+      "checklist": "sha256:a0f4caa6f07ffc4263004d95d6821f6b4c2bebf02e367001cf25fad21f800252",
+      "images": {
+        "house": "sha256:40edb070deadc7267d7fef47aa40fadc93652798ad322833712dd54abf04c323"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "ci-cd-pipeline-release-stages": {
+            "answer": "yes",
+            "evidence": "Four columns run Source (GitLab cart, Commit 3f9c2a1), Build (Jenkins Image build), Test gates and Deploy (Kubernetes Staging, Argo canary, Production), with tools named on each card."
+          },
+          "ci-cd-pipeline-versioned-artifact": {
+            "answer": "yes",
+            "evidence": "Image build 'Tags cart:2.4' and the same cart:2.4 appears in steps 2 to 7 and on 'Runs cart:2.4' in Staging and Production."
+          },
+          "ci-cd-pipeline-test-gates": {
+            "answer": "yes",
+            "evidence": "Unit tests 'All 1,240 pass', Image scan 'Finds 0 flaws' and the Argo canary TEST GATE 'Errors under 0.1%' state what is checked, with steps 5 and 7 carrying the release on."
+          },
+          "ci-cd-pipeline-environment-lanes": {
+            "answer": "yes",
+            "evidence": "Lane names Staging, Canary and Production sit at the left at the same heights as their cards, and steps 6 and 7 move the release down through them while columns run left to right."
+          },
+          "ci-cd-pipeline-release-focus": {
+            "answer": "yes",
+            "evidence": "The route stays at tool, check and environment level and follows cart:2.4 as the title says."
+          },
+          "ci-cd-pipeline-notation-key": {
+            "answer": "yes",
+            "evidence": "The key explains the dashed Stage box and the 'Release step, numbered as in Steps' arrow, and a Steps list defines badges 1 to 7."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each numbered badge on an arrow matches a line in the Steps list such as '3 Scans cart:2.4'."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's 'canary' and 'errors under 0.1%' match the Argo canary card and its 'Errors under 0.1%' line."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the lane names Staging, Canary and Production are free text at the left of a staged grid of cards."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only established tool names appear (GitLab, Jenkins, Docker, Kubernetes, Argo)."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on white and pale grey cards, white numerals on dark badges."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked chart; the key has a dashed box and an arrow sample."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key sits at the bottom with no enclosing frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Entries differ by shape (dashed rectangle versus arrow) and the steps carry numbers."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark key and step text on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:2e0d8af0acee44b30821277a220a1e61fc88f25ff877048d537b53afc375967d",
+      "checklist": "sha256:ab5c9c5e8bba3e765d04020089efd3a3e5603ef0228dd0fb135d8777a5b4105b",
+      "images": {
+        "house": "sha256:40edb070deadc7267d7fef47aa40fadc93652798ad322833712dd54abf04c323"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "ci-cd-pipeline-release-stages": {
+            "answer": "yes",
+            "evidence": "Numbered arrows 1 to 7 carry cart from the GitLab commit through Jenkins Image build, Unit tests and Docker Image scan, Staging, Argo canary and Production, with tool names in caps on each box."
+          },
+          "ci-cd-pipeline-versioned-artifact": {
+            "answer": "yes",
+            "evidence": "Image build 'Tags cart:2.4'; Staging, Production and step labels (Tests, Scans, Deploys, Promotes cart:2.4) repeat the same version through to Production."
+          },
+          "ci-cd-pipeline-test-gates": {
+            "answer": "yes",
+            "evidence": "Unit tests 'All 1,240 pass', Image scan 'Finds 0 flaws' and Argo canary 'TEST GATE Errors under 0.1%' state what is checked; steps 5 and 7 (Clears, Promotes) show passing lets it progress."
+          },
+          "ci-cd-pipeline-environment-lanes": {
+            "answer": "no",
+            "evidence": "Staging, Argo canary and Production are stacked as three boxes inside one 'Deploy' dashed column, with side row labels Staging/Canary/Production; they are not drawn as separate stage columns in order."
+          },
+          "ci-cd-pipeline-release-focus": {
+            "answer": "yes",
+            "evidence": "Boxes are delivery tools, checks and environments for cart:2.4 only, following the title's canary condition ending at Production."
+          },
+          "ci-cd-pipeline-notation-key": {
+            "answer": "yes",
+            "evidence": "Dashed boxes are headed Source, Build, Test gates, Deploy; numbered badges on every arrow map to the Steps list, and the key line explains dashed Stage box and numbered arrow."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each box has its own bold name and a caps tool line (e.g. 'Argo canary / TEST GATE'); step numbers sit on the arrows they name."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title says 'canary' and the box and step 6 say 'Argo canary' and 'Sends 5% to cart:2.4'; 'Test gates' header matches the gate boxes."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars; four dashed stage columns hold grey boxes."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Names are full (GITLAB, JENKINS, DOCKER, KUBERNETES, Argo); no new shortened forms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black text on pale grey boxes and white numerals on black circles; column headers in mid-grey on white remain readable."
+          },
+          "legend-only-if-needed": {
+            "answer": "no",
+            "evidence": "A key row repeats 'Stage' (dashed box) and 'Release step' arrow although stages already have headers; only the Steps list is needed."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked bar or stack segments; the key shows a dashed Stage sample and an arrow sample."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key samples and the Steps list sit directly on white with no enclosing frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Key entries match by shape: a dashed rectangle for stage boxes and an arrow glyph for hand-offs, plus numerals shared between arrows and the Steps list."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key and Steps text is black on white; white numerals on dark circles."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:2e0d8af0acee44b30821277a220a1e61fc88f25ff877048d537b53afc375967d",
+      "checklist": "sha256:b77661d9f55b1012aa4ebe3f8c2af4c5b4a320d69562fb7d83b9d70a14932b4f",
+      "images": {
+        "house": "sha256:40edb070deadc7267d7fef47aa40fadc93652798ad322833712dd54abf04c323"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "ci-cd-pipeline-release-stages": {
+            "answer": "yes",
+            "evidence": "Dashed stages Source, Build, Test gates, Deploy with numbered steps 1 to 7 take cart commit 3f9c2a1 (GitLab) through Jenkins, Docker and Argo canary to Production on Kubernetes."
+          },
+          "ci-cd-pipeline-versioned-artifact": {
+            "answer": "yes",
+            "evidence": "Image build 'Tags cart:2.4', then Staging 'Runs cart:2.4', Argo canary and Production 'Runs cart:2.4', plus steps text such as 'Scans cart:2.4'."
+          },
+          "ci-cd-pipeline-test-gates": {
+            "answer": "yes",
+            "evidence": "Unit tests 'All 1,240 pass', Image scan 'Finds 0 flaws' and Argo canary 'TEST GATE Errors under 0.1%' each state a check, with steps 5 and 7 releasing onward."
+          },
+          "ci-cd-pipeline-environment-lanes": {
+            "answer": "yes",
+            "evidence": "Left row labels Staging, Canary and Production order the environments, and Staging, Argo canary and Production sit in matching rows of the Deploy stage."
+          },
+          "ci-cd-pipeline-release-focus": {
+            "answer": "yes",
+            "evidence": "Delivery tools, three checks and running environments only, following cart:2.4 to the 5% canary and production as the title says."
+          },
+          "ci-cd-pipeline-notation-key": {
+            "answer": "yes",
+            "evidence": "Key shows the dashed Stage box and the 'Release step, numbered as in Steps' arrow; the circled numbers are explained by the Steps list, and card icons are named by their cards."
+          },
+          "ci-cd-pipeline-notation-in-place": {
+            "answer": "n/a",
+            "evidence": "A legend is shown (Stage and Release step entries at lower right), and arrows carry only step numbers explained in the Steps list."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each card has a bold name (Image build, Unit tests, Argo canary) and numbered circles sit on their arrows, so each label points to one thing."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Steps text matches cards: step 3 'Scans cart:2.4' for Image scan, step 6 'Sends 5% to cart:2.4' toward Argo canary."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars, only boxed cards in dashed stage columns."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Names are real tools (GitLab, Jenkins, Argo, Kubernetes) and the title defines the 5% canary; no coined abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on light grey card fills and white circled numbers on near-black circles are high contrast."
+          },
+          "legend-only-if-needed": {
+            "answer": "no",
+            "evidence": "A key row still repeats the Stage border and arrow although the stages are already named by headers Source to Deploy and arrows by step numbers."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked chart; the key has two entries (Stage box and Release step arrow) for a node diagram."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The Stage and Release step entries sit in a bare row at lower right with no enclosing box or panel."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Each key entry pairs a drawn dashed box or arrow with spelled text, and the dashed outline shape plus stage headers match the marks."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key text is dark navy on white and the swatches are dark grey lines, clear against the background."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:2e0d8af0acee44b30821277a220a1e61fc88f25ff877048d537b53afc375967d",
+      "checklist": "sha256:32eede84d8a339aa8469791a49fb85704c45752e3887f988b212dce8767a5260",
+      "images": {
+        "house": "sha256:40edb070deadc7267d7fef47aa40fadc93652798ad322833712dd54abf04c323"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "ci-cd-pipeline-release-stages": {
+            "answer": "yes",
+            "evidence": "Steps 1-7 run GitLab commit 3f9c2a1, Jenkins Image build, Unit tests and Docker Image scan, then Kubernetes Staging, Argo canary and Production; tool names sit on each card."
+          },
+          "ci-cd-pipeline-versioned-artifact": {
+            "answer": "yes",
+            "evidence": "Image build 'Tags cart:2.4'; the same cart:2.4 reappears in the step list and on the Staging and Production cards ('Runs cart:2.4') and the canary step."
+          },
+          "ci-cd-pipeline-test-gates": {
+            "answer": "yes",
+            "evidence": "Unit tests 'All 1,240 pass', Image scan 'Finds 0 flaws' and Argo canary 'Errors under 0.1%' show what is checked, and arrows 4-7 advance only after them."
+          },
+          "ci-cd-pipeline-environment-lanes": {
+            "answer": "yes",
+            "evidence": "Dashed columns Source, Build, Test gates, Deploy run left to right, and the Deploy column stacks Staging, Argo canary, Production in order."
+          },
+          "ci-cd-pipeline-release-focus": {
+            "answer": "yes",
+            "evidence": "Boxes are only delivery tools (GitLab, Jenkins, Docker, Argo, Kubernetes) with checks and environments, following the cart:2.4 release in the title."
+          },
+          "ci-cd-pipeline-notation-key": {
+            "answer": "yes",
+            "evidence": "Key at lower right shows a dashed box for 'Stage' and an arrow for 'Release step, numbered as in Steps', covering the dashed borders and arrows used."
+          },
+          "ci-cd-pipeline-notation-in-place": {
+            "answer": "n/a",
+            "evidence": "A legend is shown (Stage and Release step entries) at lower right, so this no-legend rule does not apply."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each card has a bold name (Image build, Image scan, Argo canary) above its tool and result line, so each label clearly names its card."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Card names match the step list wording: 'Tests cart:2.4' for Unit tests, 'Scans cart:2.4' for Image scan, 'Promotes cart:2.4' for Production."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars; the diagram is cards in dashed stage columns joined by arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Text uses full words like Unit tests, Image scan and Canary; no invented short forms beyond product names."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on light gray cards and white background, and gray stage titles on white, all clear well above 4.5:1."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked bars; the key has a dashed Stage box and an arrow sample only."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key row under the diagram sits directly on the white page with no enclosing frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Key entries pair a dashed-outline rectangle and a line-with-arrowhead with direct text, so the cue is shape and wording, not colour."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key text 'Stage' and 'Release step, numbered as in Steps' is dark on white, high contrast."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:2e0d8af0acee44b30821277a220a1e61fc88f25ff877048d537b53afc375967d",
+      "checklist": "sha256:32eede84d8a339aa8469791a49fb85704c45752e3887f988b212dce8767a5260",
+      "images": {
+        "house": "sha256:40edb070deadc7267d7fef47aa40fadc93652798ad322833712dd54abf04c323"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "ci-cd-pipeline-release-stages": {
+            "answer": "yes",
+            "evidence": "Dashed stage boxes Source, Build, Test gates, Deploy hold cart (GITLAB), Image build (JENKINS), Unit tests/Image scan, then Staging, Argo canary and Production (KUBERNETES), numbered 1 to 7."
+          },
+          "ci-cd-pipeline-versioned-artifact": {
+            "answer": "yes",
+            "evidence": "Image build says \"Tags cart:2.4\"; Staging and Production both say \"Runs cart:2.4\", and the Steps list repeats cart:2.4 at tests, scan, deploy, clear, canary and promote."
+          },
+          "ci-cd-pipeline-test-gates": {
+            "answer": "yes",
+            "evidence": "Unit tests \"All 1,240 pass\", Image scan \"Finds 0 flaws\" and Argo canary \"TEST GATE, Errors under 0.1%\"; arrows 5 and 7 (Clears, Promotes) show success moving the release on."
+          },
+          "ci-cd-pipeline-environment-lanes": {
+            "answer": "yes",
+            "evidence": "Row labels Staging, Canary and Production at left align with the Staging card, Argo canary card and Production card stacked in that order in the Deploy stage."
+          },
+          "ci-cd-pipeline-release-focus": {
+            "answer": "yes",
+            "evidence": "The route stays on tools, checks and environments for cart:2.4 and ends at Production, which fits the title about the canary gating all users."
+          },
+          "ci-cd-pipeline-notation-key": {
+            "answer": "yes",
+            "evidence": "The key row explains the dashed box as \"Stage\" and the arrow as \"Release step, numbered as in Steps\"; the numbered Steps list explains each badge and nothing is repeated."
+          },
+          "ci-cd-pipeline-notation-in-place": {
+            "answer": "n/a",
+            "evidence": "A legend is shown: a key row at the bottom explains Stage and Release step beside the numbered Steps list."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each numbered badge sits on its arrow and the Steps list (e.g. 3 Scans cart:2.4) says what that arrow does; cards are labelled with bold names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Steps text such as \"Tests cart:2.4\" and \"Promotes cart:2.4\" uses the same terms as the card text and the title's canary wording."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the poster uses dashed stage columns with cards and numbered arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Text uses established names (GITLAB, JENKINS, DOCKER, KUBERNETES, Argo) and \"5%\" and \"0.1%\"; no invented abbreviation."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black card text on light grey cards and near-black Steps text on white, with white numerals on dark circles."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key: the key shows only a dashed Stage swatch and an arrow, with no stacked bars."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key row (dashed Stage swatch and arrow with text) sits directly on the white background with no enclosing panel."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Key entries are matched by shape: the dashed rectangle matches the dashed stage boxes and the line arrow matches numbered arrows, each with direct text."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key text is near-black on white and the swatch outlines are dark grey."
+          }
+        }
+      }
+    }
+  ]
 }

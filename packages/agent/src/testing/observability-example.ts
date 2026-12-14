@@ -31,6 +31,13 @@ const oneChain = {
 
 const onDeck = (end: doom.Doom) => [...end.nodes.values()].filter((node) => doom.onDeck(end.nodes, node.id))
 const texts = (end: doom.Doom) => onDeck(end).map((node) => doom.propOf(node, "text")?.chars ?? "")
+const besideName = (end: doom.Doom, name: string) => {
+  const named = onDeck(end).find((node) => doom.propOf(node, "text")?.chars === name)
+  const holder = named === undefined ? undefined : doom.parentOf(named)?.id
+  return onDeck(end)
+    .filter((node) => holder !== undefined && doom.parentOf(node)?.id === holder)
+    .map((node) => doom.propOf(node, "text")?.chars ?? "")
+}
 const lineLabels = (end: doom.Doom) =>
   onDeck(end).flatMap((node) => {
     const text = doom.propOf(node, "text")?.chars ?? ""
@@ -47,8 +54,8 @@ export const observabilityScenario: Scenario = {
   landed: (end) =>
     ["Logs", "Metrics", "Traces"].every((lane) => texts(end).includes(lane)) &&
     texts(end).some((text) => text.includes("Slow checkout")) &&
-    texts(end).some((text) => text.includes("oncall-pages") && text.includes("DESTINATION")) &&
-    texts(end).some((text) => text.includes("Trace view") && text.includes("DASHBOARD")) &&
+    besideName(end, "oncall-pages").some((text) => text.includes("Destination")) &&
+    besideName(end, "Trace view").some((text) => text.includes("Dashboard")) &&
     lineLabels(end).length === 9 &&
     lineLabels(end).every((label) => !label.includes("[")),
   reason: "tool",

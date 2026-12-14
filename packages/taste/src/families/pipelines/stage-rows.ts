@@ -6,12 +6,14 @@ export function rowPlacer({
   top,
   inset,
   held,
+  centre = false,
 }: {
   readonly cells: readonly (readonly (readonly Cell[])[])[]
   readonly cardHeight: number
   readonly top: number
   readonly inset: number
   readonly held: (stage: number) => never
+  readonly centre?: boolean
 }) {
   const rows = cells[0]?.length ?? 0
   return (rowGap: number, room: readonly number[] = [], boundary = rowGap) => {
@@ -26,7 +28,10 @@ export function rowPlacer({
     const starts = heights.map(
       (_, row) => top + (room[row] ?? 0) + heights.slice(0, row).reduce((sum, next) => sum + next, 0),
     )
-    const card = ({ row, slot }: Cell) => starts[row]! + slot * (cardHeight + rowGap)
+    const most = (row: number) => Math.max(...cells.map((column) => column[row]!.length))
+    const shift = (stage: number, row: number) =>
+      centre ? ((most(row) - cells[stage]![row]!.length) * (cardHeight + rowGap)) / 2 : 0
+    const card = ({ stage, row, slot }: Cell) => starts[row]! + shift(stage, row) + slot * (cardHeight + rowGap)
     const at = (cell: Cell) => {
       if (cell.frame !== true) return card(cell)
       const placed = cells[cell.stage]!.flat().map(card)

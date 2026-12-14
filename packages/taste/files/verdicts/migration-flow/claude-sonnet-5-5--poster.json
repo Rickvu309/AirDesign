@@ -1,81 +1,85 @@
 {
   "block": "migration-flow",
   "variant": "poster",
-  "definition": "sha256:097a1bdcfa81fb8d1d51aa484e69f5add0d16fd13e08da932e0b8b82dd408187",
-  "checklist": "sha256:504272373d2a89c8dc69276da0f0c541b8520c978dcc6e19be66ab91a9c4e430",
+  "definition": "sha256:78c5c507779a18aaf6460bec4b7b7a199749167535407c4bcb19f47ef75c6e46",
+  "checklist": "sha256:447a04854cf8712e1c4b347f4cabd8ea46800e07ccde99792bb2d206d438ec60",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-14",
   "images": {
-    "house": "sha256:5269075cb6129bf012c2b0201670a816bde0fbfde9e31d11288d198c826f9703"
+    "house": "sha256:e5a414632360c01b1990c589bf90618eebc4d0c64932e37743dc653972d43462"
   },
   "answers": {
     "house": {
       "migration-flow-source-tool-target": {
         "answer": "yes",
-        "evidence": "Three dashed columns read On premises, Migration tool, Cloud target, left to right, with numbered arrows 1 to 4 across them."
+        "evidence": "Three dashed columns headed On premises, Migration tool, Cloud target; numbered arrows 1-4 run left to right from invoice files/orders through Apache Airflow/AWS DMS to the S3 bucket/Aurora replica."
       },
       "migration-flow-workload-inventories": {
         "answer": "yes",
-        "evidence": "Sources 'invoice files' (18 terabytes) and 'orders' (2.1 terabytes) map to targets 'invoices bucket', 'orders replica' and 'orders primary'."
+        "evidence": "Cards name the systems and sizes: invoice files (NetApp file share, 18 terabytes), orders (Oracle Database 19c, 2.1 terabytes), invoices bucket (Amazon S3), orders replica and orders primary (Aurora PostgreSQL)."
       },
       "migration-flow-replication-mode": {
         "answer": "yes",
-        "evidence": "Airflow says 'Nightly incremental copy' and AWS DMS says 'Full load, then sync', with the replica 'In sync until cutover'."
+        "evidence": "Airflow card says 'Nightly incremental copy'; AWS DMS card says 'Full load, then sync', and the replica card says 'In sync until cutover', so the initial copy continuing as sync is clear."
       },
       "migration-flow-cutover-meaning": {
         "answer": "yes",
-        "evidence": "Step 5 arrow runs from the orders replica to orders primary and Steps says 'Cutover: repoint app'."
+        "evidence": "Step 5 'Cutover: repoint app' is a bent arrow from the orders replica to the orders primary card in the After cutover row, so the action making the target live is named at the switch point."
       },
       "migration-flow-live-destination": {
         "answer": "yes",
-        "evidence": "The orders primary card in the lower 'After cutover' band is blue shaded and bordered, set apart from the grey staging cards above."
+        "evidence": "orders primary sits in the After cutover row with a blue border and pale blue fill, labelled LIVE, clearly distinct from the grey staging/replica cards above it."
       },
       "migration-flow-workload-focus": {
         "answer": "yes",
-        "evidence": "Only two sources, two tools and three targets appear, all at product level, matching the title about invoice files and orders database."
+        "evidence": "Every card is a concrete system at the same level (file share, database, migration tool, bucket, Aurora); all support the title's invoice files and orders database moves, with nothing off-topic."
       },
       "migration-flow-notation-key": {
         "answer": "yes",
-        "evidence": "Key explains the dashed Role frame, shaded live-after-cutover box and numbered move arrow; Steps 1 to 5 define each number."
+        "evidence": "Key row explains dashed outline = Role, blue box = Shaded live after cutover, grey fill = Part, arrow = Move numbered in Steps; the numbered Steps list covers the circles. Every mark used is covered."
+      },
+      "migration-flow-notation-in-place": {
+        "answer": "n/a",
+        "evidence": "A legend is shown: the bottom key row lists Role, Shaded, Part and Move entries, and a Steps list explains the numbered circles."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Row labels Before cutover and After cutover, column titles and numbered circles tie to Steps text."
+        "evidence": "Each card has a bold name (invoice files, orders, Apache Airflow, AWS DMS, invoices bucket, orders replica, orders primary) plus a role line, so each label clearly names its box."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Title's 'cutover' matches 'Before cutover', 'After cutover' and 'Cutover: repoint app'."
+        "evidence": "Card labels reuse the title's terms: 'invoice files', 'orders', 'cutover'; the Steps text repeats 'invoice files' and 'Cutover' for the same things."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: cards in three dashed columns with numbered arrows."
+        "evidence": "No horizontal bars: this is a flow diagram of cards in three dashed columns joined by numbered arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The AWS DMS card spells out 'DATABASE MIGRATION SERVICE (DMS)', so DMS is established in place."
+        "evidence": "DMS is expanded on the card ('DATABASE MIGRATION SERVICE (DMS)') right under AWS DMS; S3, Oracle 19c, and NetApp are real product names, not invented shortenings."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on light grey and light blue cards, white digits on near-black circles."
+        "evidence": "Dark navy/black text on light grey card fills and white background, and dark text on pale blue in orders primary; all clearly well above 4.5:1."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack: the key is three entries (dashed role, shaded box, arrow) plus a Steps list."
+        "evidence": "No stack: the diagram has cards and arrows, and the key is a single row of Role, Shaded, Part and Move entries."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Key and Steps sit freely below the columns with no frame."
+        "evidence": "The key row under the diagram floats on white with no enclosing frame; only the small swatches themselves have outlines."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Entries differ by shape: dashed outline, blue bordered box, arrow, each with text beside it."
+        "evidence": "Each entry has a text label plus a distinct shape cue: dashed outline swatch, blue-bordered swatch, grey fill swatch, and an arrow glyph; the blue box also carries the LIVE text in place."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Key entries 'Role', 'Shaded: live after cutover' and 'Move, numbered in Steps' are dark text on white beside their swatches."
+        "evidence": "Key entries (Role, Shaded: live after cutover, Part, Move, numbered Steps) are dark text on white background, high contrast well above 4.5:1."
       }
     }
   },
@@ -264,6 +268,486 @@
           "migration-flow-notation-key": {
             "answer": "yes",
             "evidence": "Key has a dashed Role box, a blue shaded box (live after cutover) and a Move arrow marked 'numbered in Steps'. A Steps list defines the black numbered circles 1 to 5, matching the badges on the arrows. Service icons inside the cards are labelled by the card names and are not repeated."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:097a1bdcfa81fb8d1d51aa484e69f5add0d16fd13e08da932e0b8b82dd408187",
+      "checklist": "sha256:504272373d2a89c8dc69276da0f0c541b8520c978dcc6e19be66ab91a9c4e430",
+      "images": {
+        "house": "sha256:5269075cb6129bf012c2b0201670a816bde0fbfde9e31d11288d198c826f9703"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "migration-flow-source-tool-target": {
+            "answer": "yes",
+            "evidence": "Three dashed columns read On premises, Migration tool, Cloud target, left to right, with numbered arrows 1 to 4 across them."
+          },
+          "migration-flow-workload-inventories": {
+            "answer": "yes",
+            "evidence": "Sources 'invoice files' (18 terabytes) and 'orders' (2.1 terabytes) map to targets 'invoices bucket', 'orders replica' and 'orders primary'."
+          },
+          "migration-flow-replication-mode": {
+            "answer": "yes",
+            "evidence": "Airflow says 'Nightly incremental copy' and AWS DMS says 'Full load, then sync', with the replica 'In sync until cutover'."
+          },
+          "migration-flow-cutover-meaning": {
+            "answer": "yes",
+            "evidence": "Step 5 arrow runs from the orders replica to orders primary and Steps says 'Cutover: repoint app'."
+          },
+          "migration-flow-live-destination": {
+            "answer": "yes",
+            "evidence": "The orders primary card in the lower 'After cutover' band is blue shaded and bordered, set apart from the grey staging cards above."
+          },
+          "migration-flow-workload-focus": {
+            "answer": "yes",
+            "evidence": "Only two sources, two tools and three targets appear, all at product level, matching the title about invoice files and orders database."
+          },
+          "migration-flow-notation-key": {
+            "answer": "yes",
+            "evidence": "Key explains the dashed Role frame, shaded live-after-cutover box and numbered move arrow; Steps 1 to 5 define each number."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Row labels Before cutover and After cutover, column titles and numbered circles tie to Steps text."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title's 'cutover' matches 'Before cutover', 'After cutover' and 'Cutover: repoint app'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: cards in three dashed columns with numbered arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The AWS DMS card spells out 'DATABASE MIGRATION SERVICE (DMS)', so DMS is established in place."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on light grey and light blue cards, white digits on near-black circles."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: the key is three entries (dashed role, shaded box, arrow) plus a Steps list."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key and Steps sit freely below the columns with no frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Entries differ by shape: dashed outline, blue bordered box, arrow, each with text beside it."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key entries 'Role', 'Shaded: live after cutover' and 'Move, numbered in Steps' are dark text on white beside their swatches."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:097a1bdcfa81fb8d1d51aa484e69f5add0d16fd13e08da932e0b8b82dd408187",
+      "checklist": "sha256:631b88478f8236c1df4c5a6b2a7aea35a8c8b980ea290aff2c6d9747c669ba92",
+      "images": {
+        "house": "sha256:5269075cb6129bf012c2b0201670a816bde0fbfde9e31d11288d198c826f9703"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "migration-flow-source-tool-target": {
+            "answer": "yes",
+            "evidence": "Three dashed columns On premises, Migration tool, Cloud target hold source, Airflow/DMS and bucket/replica rows, joined left to right by steps 1 to 4."
+          },
+          "migration-flow-workload-inventories": {
+            "answer": "yes",
+            "evidence": "Boxes name 'invoice files NETAPP FILE SHARE 18 terabytes', 'orders ORACLE DATABASE 19C 2.1 terabytes', 'invoices bucket AMAZON S3', 'orders replica/primary AURORA POSTGRESQL'."
+          },
+          "migration-flow-replication-mode": {
+            "answer": "yes",
+            "evidence": "Apache Airflow reads 'Nightly incremental copy' and AWS DMS reads 'Full load, then sync'."
+          },
+          "migration-flow-cutover-meaning": {
+            "answer": "yes",
+            "evidence": "Step 5 'Cutover: repoint app' runs from orders replica into the orders primary box."
+          },
+          "migration-flow-live-destination": {
+            "answer": "yes",
+            "evidence": "orders primary is the only blue-shaded box, placed in the 'After cutover' row below the replica, keyed 'Shaded: live after cutover'."
+          },
+          "migration-flow-workload-focus": {
+            "answer": "yes",
+            "evidence": "Only two tools and five inventories, all for invoices and orders as in the title; same granularity throughout."
+          },
+          "migration-flow-notation-key": {
+            "answer": "yes",
+            "evidence": "Columns named in place, row labels Before cutover and After cutover at left, numbered arrows tied to the Steps list, and a key for Role, Shaded and Move."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Every box has bold name plus a caps role line (e.g. 'MIGRATION TOOL'); step badges sit on single arrows."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title's 'cutover' matches the row label 'After cutover', the step 'Cutover: repoint app' and key 'live after cutover'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars; grey boxes in three dashed columns."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "AWS DMS box spells out 'DATABASE MIGRATION SERVICE (DMS)' beside the abbreviation."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black text on pale grey boxes and on the blue shaded primary box."
+          },
+          "legend-only-if-needed": {
+            "answer": "no",
+            "evidence": "The key repeats Role, Shaded and Move samples although column headers and the live box's own labels already say it."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack; key has a dashed Role swatch, blue Shaded swatch and arrow."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key entries lie on white without a surrounding frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The blue-bordered swatch matches the one shaded box's border shape and the text says 'live after cutover'; dashed swatch matches the role columns."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Black key text on white; white numerals in black circles."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:097a1bdcfa81fb8d1d51aa484e69f5add0d16fd13e08da932e0b8b82dd408187",
+      "checklist": "sha256:01b84b73b349efdca4a4f48f469884910e1c6887dacfa6139b00e43394566793",
+      "images": {
+        "house": "sha256:5269075cb6129bf012c2b0201670a816bde0fbfde9e31d11288d198c826f9703"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "migration-flow-source-tool-target": {
+            "answer": "yes",
+            "evidence": "Three dashed columns On premises, Migration tool, Cloud target hold invoice files and orders, Apache Airflow and AWS DMS, then bucket, replica and primary."
+          },
+          "migration-flow-workload-inventories": {
+            "answer": "yes",
+            "evidence": "Sources 'invoice files, 18 terabytes' (NetApp) and 'orders, 2.1 terabytes' (Oracle 19c) map to invoices bucket, orders replica and orders primary."
+          },
+          "migration-flow-replication-mode": {
+            "answer": "yes",
+            "evidence": "Apache Airflow 'Nightly incremental copy' and AWS DMS 'Full load, then sync' show each tool's transfer mode."
+          },
+          "migration-flow-cutover-meaning": {
+            "answer": "yes",
+            "evidence": "Step 5 'Cutover: repoint app' runs from orders replica down to orders primary, which serves the orders app."
+          },
+          "migration-flow-live-destination": {
+            "answer": "yes",
+            "evidence": "orders primary is the only blue shaded box, placed in the After cutover row below the Before cutover rows."
+          },
+          "migration-flow-workload-focus": {
+            "answer": "yes",
+            "evidence": "Tools and inventories are all at system level and support the title's invoice-files-first, orders-database-waits move."
+          },
+          "migration-flow-notation-key": {
+            "answer": "yes",
+            "evidence": "Key shows dashed Role, blue 'Shaded: live after cutover' and the numbered Move arrow, covering every mark."
+          },
+          "migration-flow-notation-in-place": {
+            "answer": "n/a",
+            "evidence": "A legend is shown at lower right, and arrows carry only step numbers."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each card has a bold name, and circled numbers on arrows map to Steps like '4 Applies changes'."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Writes invoice files' step matches invoices bucket 'Holds invoice copies'; 'Cutover: repoint app' matches title's cutover."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bar chart; boxed cards in three dashed columns."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "DMS is introduced inline as 'DATABASE MIGRATION SERVICE (DMS)' in the card."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on light grey cards and on the pale blue live box, white numerals on dark circles."
+          },
+          "legend-only-if-needed": {
+            "answer": "no",
+            "evidence": "The Role swatch and Move arrow repeat what column headers and numbered Steps already name; the live box also says LIVE in its own card text."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked chart with a key: the legend shows a dashed Role box, a blue Shaded swatch and a Move arrow for the node cards."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key entries sit in a bare row at the right of the Steps heading with no box around them."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The Shaded swatch has the same blue border as the orders primary card, the dashed swatch matches the column frames, and each has words."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key text is dark on white and swatch borders are dark grey and bright blue."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:097a1bdcfa81fb8d1d51aa484e69f5add0d16fd13e08da932e0b8b82dd408187",
+      "checklist": "sha256:447a04854cf8712e1c4b347f4cabd8ea46800e07ccde99792bb2d206d438ec60",
+      "images": {
+        "house": "sha256:5269075cb6129bf012c2b0201670a816bde0fbfde9e31d11288d198c826f9703"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "migration-flow-source-tool-target": {
+            "answer": "yes",
+            "evidence": "Three dashed columns On premises, Migration tool, Cloud target, with steps 1-4 crossing left to right."
+          },
+          "migration-flow-workload-inventories": {
+            "answer": "yes",
+            "evidence": "Sources 'invoice files, 18 terabytes' and 'orders, Oracle 2.1 terabytes' map to targets invoices bucket and orders replica/primary."
+          },
+          "migration-flow-replication-mode": {
+            "answer": "yes",
+            "evidence": "Airflow card says 'Nightly incremental copy'; AWS DMS says 'Full load, then sync' and replica 'In sync until cutover'."
+          },
+          "migration-flow-cutover-meaning": {
+            "answer": "yes",
+            "evidence": "Step 5 'Cutover: repoint app' leads from the orders replica to the orders primary card 'Serves the orders app'."
+          },
+          "migration-flow-live-destination": {
+            "answer": "yes",
+            "evidence": "orders primary is blue shaded with a heavy border, in the 'After cutover' row apart from the gray replica."
+          },
+          "migration-flow-workload-focus": {
+            "answer": "yes",
+            "evidence": "Only the two sources, two tools and three targets appear at the same system level, supporting the invoice-then-orders title."
+          },
+          "migration-flow-notation-key": {
+            "answer": "yes",
+            "evidence": "Key explains dashed Role box, 'Shaded: live after cutover' and the Move arrow."
+          },
+          "migration-flow-notation-in-place": {
+            "answer": "n/a",
+            "evidence": "A legend is shown, so the no-legend condition is absent: the key lists a dashed Role box, a blue 'Shaded: live after cutover' swatch and a Move arrow."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Cards are named invoice files, Apache Airflow, AWS DMS, orders primary, with type text underneath."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Steps match cards: 'Writes invoice files' for invoices bucket, 'Applies changes' for replica sync."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the bold row labels Before cutover and After cutover sit left of gray cards, not bars."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "DMS is spelled out on its card as 'DATABASE MIGRATION SERVICE (DMS)' right below the name."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on light gray and pale blue cards, plus gray column titles on white, are readable."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key: the key shows a dashed Role box, a pale-blue shaded swatch and an arrow, with no stacked segments."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key sits as an open row at right of Steps heading with no box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Dashed rectangle, blue heavy-border swatch and arrow differ in shape and are paired with text."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "'Role', 'Shaded: live after cutover' and 'Move, numbered in Steps' are dark navy on white, clearly above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:097a1bdcfa81fb8d1d51aa484e69f5add0d16fd13e08da932e0b8b82dd408187",
+      "checklist": "sha256:447a04854cf8712e1c4b347f4cabd8ea46800e07ccde99792bb2d206d438ec60",
+      "images": {
+        "house": "sha256:5269075cb6129bf012c2b0201670a816bde0fbfde9e31d11288d198c826f9703"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "migration-flow-source-tool-target": {
+            "answer": "yes",
+            "evidence": "Three dashed columns named On premises, Migration tool, Cloud target hold invoice files and orders, Apache Airflow and AWS DMS, then invoices bucket and orders replica."
+          },
+          "migration-flow-workload-inventories": {
+            "answer": "yes",
+            "evidence": "invoice files (NetApp file share, 18 terabytes) and orders (Oracle Database 19c, 2.1 terabytes) map to invoices bucket (Amazon S3) and orders replica/primary (Aurora PostgreSQL)."
+          },
+          "migration-flow-replication-mode": {
+            "answer": "yes",
+            "evidence": "Airflow says \"Nightly incremental copy\" and AWS DMS says \"Full load, then sync\", with step 4 \"Applies changes\"."
+          },
+          "migration-flow-cutover-meaning": {
+            "answer": "yes",
+            "evidence": "Step 5 \"Cutover: repoint app\" runs from orders replica down to orders primary, the point where the orders workload goes live."
+          },
+          "migration-flow-live-destination": {
+            "answer": "yes",
+            "evidence": "orders primary is in the After cutover row and shaded blue with a heavy outline, labelled LIVE, set apart from the grey replica row; the key says \"Shaded: live after cutover\"."
+          },
+          "migration-flow-workload-focus": {
+            "answer": "yes",
+            "evidence": "Rows and cards stay at system and service level and show invoices moving first then the orders database, matching the title."
+          },
+          "migration-flow-notation-key": {
+            "answer": "yes",
+            "evidence": "Key explains the dashed Role box, the blue Shaded swatch and the Move arrow; the Steps list 1 to 5 covers badges. Before/After cutover row labels are named in place."
+          },
+          "migration-flow-notation-in-place": {
+            "answer": "n/a",
+            "evidence": "A legend is shown: the key row has Role, Shaded: live after cutover and Move entries above the Steps list."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Badges sit on arrows and the Steps list names them (3 Writes invoice files); cards carry bold names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title's \"invoice files\" and \"orders database\" match the card names invoice files and orders, and \"cutover\" matches the row label and step 5."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: cards sit in three dashed columns with numbered arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "AWS DMS is expanded on its card as DATABASE MIGRATION SERVICE (DMS); NetApp, Airflow, S3 and Aurora PostgreSQL are established names."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on pale grey cards and on the light blue orders primary card, with white numerals on dark badges."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked bars: the key shows a dashed Role box, a blue Shaded swatch and a Move arrow, and the diagram is made of cards in three dashed columns."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key sits in a row on white with no enclosing box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The Shaded entry has a blue-outlined swatch and the words \"live after cutover\", matching the blue-outlined orders primary card, and Role uses a dashed swatch matching the dashed columns."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The words \"Shaded: live after cutover\" and \"Move, numbered in Steps\" are dark text on white background, above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:b91eac29894838bfc3f28f2d0b05ca9d5b70f8cc9bbf5410fe7730d82a3a8ecc",
+      "checklist": "sha256:447a04854cf8712e1c4b347f4cabd8ea46800e07ccde99792bb2d206d438ec60",
+      "images": {
+        "house": "sha256:c16e814ccb1086ee9a12a36f4d6447e50a73e5f979022bd2389bff1c142f0fca"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "migration-flow-source-tool-target": {
+            "answer": "yes",
+            "evidence": "Three dashed columns named On premises, Migration tool and Cloud target, with arrows 1 to 4 moving left to right."
+          },
+          "migration-flow-workload-inventories": {
+            "answer": "yes",
+            "evidence": "Sources are invoice files (NetApp share, 18 terabytes) and orders (Oracle 19c, 2.1 terabytes); targets are invoices bucket (S3), orders replica and orders primary (Aurora PostgreSQL)."
+          },
+          "migration-flow-replication-mode": {
+            "answer": "yes",
+            "evidence": "Apache Airflow card says 'Nightly incremental copy' and AWS DMS card says 'Full load, then sync', with replica 'In sync until cutover'."
+          },
+          "migration-flow-cutover-meaning": {
+            "answer": "yes",
+            "evidence": "Step 5 'Cutover: repoint app' leads from the orders replica into the orders primary card at the switch point."
+          },
+          "migration-flow-live-destination": {
+            "answer": "yes",
+            "evidence": "orders primary is in the After cutover row with a blue shaded heavy outline and 'LIVE, AURORA POSTGRESQL', apart from the grey replica."
+          },
+          "migration-flow-workload-focus": {
+            "answer": "yes",
+            "evidence": "Two tool cards and matching source and target inventory cards, all at the same card level, support the invoice and orders move in the title."
+          },
+          "migration-flow-notation-key": {
+            "answer": "yes",
+            "evidence": "Key explains dashed Role boxes, blue shaded live-after-cutover, and the numbered Move arrow; Steps list defines 1 to 5."
+          },
+          "migration-flow-notation-in-place": {
+            "answer": "n/a",
+            "evidence": "A legend is shown at the bottom (Role, Shaded, Move), so the in-place condition does not apply."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Cards are named invoice files, Apache Airflow, AWS DMS, orders primary; row labels Before cutover and After cutover sit beside rows."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Cutover' in the title, row label and step 5 is used consistently; 'orders' and 'invoice files' are the same terms in title and cards."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars; the exhibit is a three-column migration diagram."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "DMS is expanded in the AWS DMS card as 'DATABASE MIGRATION SERVICE (DMS)'; no other invented abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on pale grey and pale blue cards, dark bold row labels on white."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked bar; the key shows diagram marks only."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key entries sit in a plain row with no enclosing box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Swatches show a dashed outline, a blue filled box and an arrow, each beside text such as 'Role' and 'Shaded: live after cutover'."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key text is dark on white and clear."
           }
         }
       }

@@ -37,7 +37,7 @@ export const ciCdScenario: Scenario = {
     ["Image build", "Unit tests", "Image scan", "Staging", "Production"].every((name) =>
       texts(end).some((text) => text.includes(name)),
     ) &&
-    lineLabels(end).length === 5 &&
+    lineLabels(end).length === 6 &&
     lineLabels(end).every((label) => !label.includes("[")) &&
     lineLabels(end).filter((label) => label.includes("cart:2.4")).length === 5,
   reason: "tool",

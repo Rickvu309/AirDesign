@@ -92,7 +92,18 @@
         "id": "C4C",
         "section": "General / Key; Elements / Meaning of shapes, colours and borders; Relationships / Meaning of arrowheads and line styles"
       },
-      "basis": "standard"
+      "basis": "standard",
+      "when": "a legend is shown"
+    },
+    {
+      "id": "event-driven-notation-in-place",
+      "rule": "Can every line style, border and mark be read in place: each route names what it carries, the highlighted route is the relationship the title follows, and each group is named where it is drawn?",
+      "source": {
+        "id": "C4C",
+        "section": "General / Key; Elements / Meaning of shapes, colours and borders; Relationships / Meaning of arrowheads and line styles"
+      },
+      "basis": "standard",
+      "when": "no legend is shown"
     }
   ],
   "range": [
@@ -140,18 +151,18 @@
       "what": "Clear gap between peer objects on a route or in repeated lanes",
       "how": "At the fitted size, subtract the facing outline or footprint coordinates along the axis separating the sampled peer parts, stage groups or lanes. Use a stage gap only when the reference sample names two stages.",
       "min": 24,
-      "max": 240,
+      "max": 333,
       "unit": "px",
-      "basis": "Observed rounded range from 4 published figures. Each reference names the sampled geometry. The range describes the reference drawings."
+      "basis": "Observed rounded range from 4 published figures. Each reference names the sampled geometry. The range describes the reference drawings. The upper bound comes from the target design, the product mockup of the event-driven slide (House, 1920 by 1080), which carries an action line and a protocol line in every gutter: the publisher column's footprint ends at x 309 and the topic's starts at x 642, the topic's ends at x 782 and the subscriptions' starts at x 1112, and the subscriptions' ends at x 1304 and the consumers' starts at x 1608, gaps of 333, 330 and 304 px. A wider gap is a fault to fix in the drawing."
     },
     {
       "id": "event-driven-zone-padding",
       "what": "Clear inset from a zone to one of its immediate children",
       "how": "At the fitted size, subtract the sampled inner zone boundary and outer child footprint coordinates on the named side. A figure without a framed zone contributes no padding sample.",
       "min": 10,
-      "max": 57,
+      "max": 122,
       "unit": "px",
-      "basis": "Observed rounded range from 3 published figures. Each reference names the sampled geometry. The range describes the reference drawings."
+      "basis": "Observed rounded range from 3 published figures. Each reference names the sampled geometry. The range describes the reference drawings. The upper bound comes from the target design, the product mockup of this slide (House, 1920 by 1080): its Pub/Sub field starts at x 520 and the topic's footprint at x 642, and the subscriptions' footprint ends at x 1304 inside a field ending at x 1400, insets of 122 and 96 px. A wider inset is a fault to fix in the drawing."
     }
   ],
   "instead": ["legend-only-if-needed"]

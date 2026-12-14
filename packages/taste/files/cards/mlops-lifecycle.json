@@ -77,7 +77,18 @@
         "id": "C4C",
         "section": "General / Key, Elements / Meaning of shapes, colours and borders, Relationships / Meaning of arrowheads and line styles"
       },
-      "basis": "standard"
+      "basis": "standard",
+      "when": "a legend is shown"
+    },
+    {
+      "id": "mlops-lifecycle-notation-in-place",
+      "rule": "Can every line style, border and mark be read in place: each route names what it carries, the highlighted route is the relationship the title follows, and each group is named where it is drawn?",
+      "source": {
+        "id": "C4C",
+        "section": "General / Key, Elements / Meaning of shapes, colours and borders, Relationships / Meaning of arrowheads and line styles"
+      },
+      "basis": "standard",
+      "when": "no legend is shown"
     }
   ],
   "range": [
@@ -106,16 +117,5 @@
       "expected": "Split by model family or retraining trigger, and repeat the dataset and model version identities across views."
     }
   ],
-  "measures": [
-    {
-      "id": "mlops-lifecycle-zone-padding",
-      "what": "Inset from a sampled zone boundary to a child",
-      "how": "At the fitted size, measure perpendicularly from the sampled zone edge to its named child’s facing outline or footprint. Unframed figures contribute no sample.",
-      "min": 11,
-      "max": 33,
-      "unit": "px",
-      "basis": "Observed min–max of the pixel-rounded samples in 3 published figures. These bounds describe reference artwork at the fitted size. Our phase zones use 24 px insets, inside the range."
-    }
-  ],
-  "instead": ["legend-only-if-needed"]
+  "measures": []
 }

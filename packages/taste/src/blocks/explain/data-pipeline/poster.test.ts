@@ -157,7 +157,7 @@ describe("data-pipeline poster", () => {
     }
   })
 
-  it("names each card's type and outlines every job in a neutral line, with badges in text on the page", () => {
+  it("names each card's type and outlines every card in a neutral line, with badges in text on the page", () => {
     const drawn = laid(poster)
     const nodes = [...drawn.grown.doom.nodes.values()]
     const names = nodes.map((node) => doom.propOf(node, "name") ?? "")
@@ -165,9 +165,7 @@ describe("data-pipeline poster", () => {
     for (const { name, type } of poster.elements) {
       const words = doom.propOf(named(`${name} label`), "text")?.chars.replaceAll("\u00a0", " ")
       expect(words?.startsWith(type.toUpperCase()), name).toBe(true)
-      expect(doom.propOf(named(name), "strokes")?.[0], name).toMatchObject({
-        color: { var: type === "Dataset" ? "accent1" : "text2" },
-      })
+      expect(doom.propOf(named(name), "strokes")?.[0], name).toMatchObject({ color: { var: "text2" } })
     }
     for (const name of ["Step 1", names.find((each) => / step 1$/.test(each))!])
       expect(doom.propOf(named(name), "fills")?.[0], name).toMatchObject({ color: { var: "text" } })

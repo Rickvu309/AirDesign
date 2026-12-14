@@ -107,7 +107,7 @@ describe("stage columns", () => {
   it("widens a gutter to hold its labels in a block's own line count", () => {
     const links = [link("Orders", "Check schema", "Reads every order row")]
     const gutter = (labelLines?: number) => {
-      const own = { width: 1400, gutterLimit: 220, ...(labelLines === undefined ? {} : { labelLines }) }
+      const own = { width: 1400, gutterLimit: 220, beside: true, ...(labelLines === undefined ? {} : { labelLines }) }
       const { child } = stageLayout({ parts, links, refuse, ...own }, kit)
       const [collect, clean] = child.children.map((each) => each.props?.box as { x: number; w: number })
       return clean!.x - collect!.x - collect!.w
@@ -117,7 +117,7 @@ describe("stage columns", () => {
 
   it("names each lane in plain text and breaks the rule between lanes around a drop's label", () => {
     const links = [link("Orders", "Returns", "Promotes the build"), link("Returns", "Check keys")]
-    const { named } = drawing(links, parts, { drops: true, laneBands: true })
+    const { named } = drawing(links, parts, { drops: true, laneBands: true, beside: true })
     expect(named("Lane 1").box.w).toBeLessThan(named("Collect").box.x)
     const rules = ["Lane rule 1.1", "Lane rule 1.2"].map((name) => named(name).box)
     const drop = named("Orders to Returns")
@@ -156,13 +156,13 @@ describe("stage columns", () => {
   })
 
   it("takes a block's own card floor, inset, gutter limit and row gap", () => {
-    const own = { cardFloor: 200, inset: 12, gutterLimit: 160, rowGap: 16 }
+    const own = { cardFloor: 200, inset: 12, gutterLimit: 160, rowGap: 16, beside: true }
     const links = [
       link("Orders", "Check schema"),
       link("Returns", "Check keys"),
       link("Check schema", "Order facts", "Reconciles rows"),
     ]
-    expect(() => stageLayout({ parts, links, refuse, width: 1200 }, kit)).toThrow(
+    expect(() => stageLayout({ parts, links, refuse, width: 1200, beside: true }, kit)).toThrow(
       /shorten "Reconciles rows" on Check schema to Order facts to two words/,
     )
     const { child } = stageLayout({ parts, links, refuse, width: 1200, ...own }, kit)
@@ -179,8 +179,8 @@ describe("stage columns", () => {
       doom.propOf(fold.nodes.get(doom.readNodeId(layer.id)!), "name") === name
         ? layer
         : layer.children.map((each) => find(each, name)).find((found) => found !== undefined)
-    const top = find(named("Collect"), "Orders")!
-    const below = find(named("Collect"), "Returns")!
+    const top = find(layers[0]!, "Orders")!
+    const below = find(layers[0]!, "Returns")!
     expect(below.box.y - top.box.y - top.box.h).toBe(own.rowGap)
     expect(lineProblems(fold, layers)).toEqual([])
   })
@@ -208,22 +208,19 @@ describe("stage columns", () => {
     expect(() => drawing([link("Returns", "Check schema", "Reads")])).toThrow(/Returns to Check schema.*two words/)
   })
 
-  it("uses the available width while keeping the title and key centred over the stages", () => {
+  it("spreads the stages across the whole width under a left-aligned finding, with no key", () => {
     function inRoom(w: number) {
       const tree = block("data-pipeline", {}, { theme, size, room: { w } })
       const { doom: fold, slides } = doom.doomFromTree({ theme, size, slides: [{ children: [tree] }] })
       const [root] = doom.resolveSlide(fold, slides[0]!, doom.measureWith({}))
-      const [title, system, key] = root!.children
-      const centre = ({ x, w }: Pick<doom.Props["box"], "x" | "w">) => x + w / 2
-      for (const child of [title!, system!, key!]) expect(centre(child.box)).toBeCloseTo(w / 2, 0)
-      const [left, middle] = system!.children
-      return { card: left!.box.w, gutter: middle!.box.x - left!.box.x - left!.box.w }
+      const children = root!.children
+      expect(children).toHaveLength(2)
+      const [title, system] = children
+      expect(title!.box.x).toBe(0)
+      expect(system!.box.w).toBeGreaterThan(w * 0.9)
+      return system!.box.w
     }
-    const narrow = inRoom(1248)
-    const wide = inRoom(1680)
-    expect(wide.card).toBeGreaterThan(narrow.card)
-    expect(wide.gutter).toBeGreaterThanOrEqual(narrow.gutter)
-    expect(wide.gutter).toBeLessThanOrEqual(115)
+    expect(inRoom(1680)).toBeGreaterThan(inRoom(1248))
   })
 
   it("places four stages on a wide slide and asks the author to split them on a standard slide", () => {
@@ -287,6 +284,7 @@ describe("stage columns", () => {
     const { named, placedAt } = drawing(
       [link("Clean", "Order facts", "Sends rows"), link("Clean", "Orders", "Retries rows")],
       oneLane,
+      { beside: true, gutterLimit: 320 },
     )
     const clean = placedAt("Clean")
     const top = placedAt("Check schema")

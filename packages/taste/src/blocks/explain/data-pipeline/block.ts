@@ -1,14 +1,14 @@
-import { BlockPropertyError, choice, counts, filled, items, quote } from "../../../tree/index.js"
-import { type LayoutFrame, noPadding } from "../../../tree/index.js"
+import { BlockPropertyError, choice, counts, filled, items, quote, names } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
-import { linkKey } from "../../../families/labels/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { place, posterSizes } from "../../../families/zones/index.js"
-import type { Rect as Box } from "../../../families/zones/index.js"
-import { stageLayout } from "../../../families/pipelines/index.js"
+import { posterSizes } from "../../../families/zones/index.js"
+import { stageLayout, stageSlide, pathLights, stageFills } from "../../../families/pipelines/index.js"
 import { stagePoster } from "../../../families/pipelines/index.js"
 import type { ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
+import { type LayoutFrame, noPadding } from "../../../tree/index.js"
+import { place } from "../../../families/zones/index.js"
+import type { Rect as Box } from "../../../families/zones/index.js"
 
 const parts = [
   {
@@ -17,7 +17,7 @@ const parts = [
     type: "Dataset",
     technology: "Amazon S3",
     does: "Raw orders",
-    icon: "aws/s3",
+    icon: "lucide/database",
   },
   {
     name: "tax_raw",
@@ -25,23 +25,23 @@ const parts = [
     type: "Dataset",
     technology: "Amazon S3",
     does: "Tax events",
-    icon: "aws/s3",
+    icon: "lucide/database",
   },
   {
     name: "Order schema",
     layer: "Quality checks",
     type: "Job",
     technology: "Glue",
-    does: "Enforces order schema",
-    icon: "aws/glue",
+    does: "Checks order fields, joins tax",
+    icon: "lucide/list-checks",
   },
   {
     name: "Duplicate removal",
     layer: "Quality checks",
     type: "Job",
     technology: "Glue Spark",
-    does: "Drops duplicate tax events",
-    icon: "tech/spark",
+    does: "Drops repeated tax events",
+    icon: "lucide/list-filter",
   },
   {
     name: "orders_clean",
@@ -49,7 +49,7 @@ const parts = [
     type: "Dataset",
     technology: "Amazon S3",
     does: "Clean orders",
-    icon: "aws/s3",
+    icon: "lucide/database",
   },
   {
     name: "tax_clean",
@@ -57,7 +57,7 @@ const parts = [
     type: "Dataset",
     technology: "Amazon S3",
     does: "Unique tax events",
-    icon: "aws/s3",
+    icon: "lucide/database",
   },
 ] satisfies readonly ZonePart[]
 
@@ -129,13 +129,29 @@ function lineage(elements: readonly ZonePart[], flows: readonly ZoneLink[]) {
   }
 }
 
-function system(elements: readonly ZonePart[], flows: readonly ZoneLink[], width: number, kit: Kit) {
+function joins(elements: readonly ZonePart[], flows: readonly ZoneLink[]) {
+  const inputs = (name: string) => flows.filter(({ to }) => to.trim() === name).length
+  const joined = new Set(
+    elements.filter((part) => !dataset(part) && inputs(part.name.trim()) >= 2).map(({ name }) => name.trim()),
+  )
+  return ({ to }: ZoneLink) => joined.has(to.trim())
+}
+
+function system(
+  elements: readonly ZonePart[],
+  flows: readonly ZoneLink[],
+  width: number,
+  kit: Kit,
+  path?: readonly string[],
+  title = "",
+) {
   const most = kit.number("{sizing.dataPipeline.stages}")
   if (new Set(elements.map(({ layer }) => layer.trim())).size > most)
     refuse("elements", `this format holds up to ${String(most)} stages. Split it across slides`)
   lineage(elements, flows)
   return stageLayout(
     {
+      title,
       parts: elements,
       links: flows,
       width,
@@ -144,47 +160,11 @@ function system(elements: readonly ZonePart[], flows: readonly ZoneLink[], width
         across: kit.number("{sizing.dataPipeline.partsPerStage}"),
       },
       cardStyle: (part) => (dataset(part) ? { tone: "light", emphasis: "emphasised" } : { tone: "quiet" }),
+      lights: pathLights(path, elements, joins(elements, flows)),
       refuse,
     },
     kit,
   ).child
-}
-
-function key(kit: Kit, sizing: Parameters<Kit["part"]>[2]) {
-  return kit.part(
-    "legend",
-    {
-      name: "Key",
-      sampleSize: "diagram",
-      entries: [
-        { part: "swatch", props: { mark: "group" }, words: "Stage" },
-        { part: "arrow", words: linkKey("Lineage: data", "transport") },
-      ],
-    },
-    sizing,
-  )
-}
-
-function posterKey(kit: Kit, at: Box): LayoutFrame {
-  return {
-    type: "frame",
-    name: "Key row",
-    props: { ...place(at), layout: { mode: "row", gap: 0, padding: noPadding, align: "center-right" } },
-    children: [
-      kit.part(
-        "legend",
-        {
-          name: "Key",
-          sampleSize: "diagram",
-          entries: [
-            { part: "swatch", props: { mark: "group" }, words: "Stage" },
-            { part: "arrow", words: "Lineage step, numbered as in Steps" },
-          ],
-        },
-        { sizing: { w: "hug", h: "hug" } },
-      ),
-    ],
-  }
 }
 
 function posterOf(
@@ -224,7 +204,7 @@ function posterOf(
       links,
       room,
       limits: { most: poster.stages, across: poster.across },
-      cardStyle: (part) => (dataset(part) ? { tone: "light", emphasis: "emphasised" } : { tone: "quiet" }),
+      cardStyle: () => ({ tone: "quiet" }),
       refuse,
       split: cut,
       key: (at) => posterKey(kit, at),
@@ -255,6 +235,28 @@ function posterOf(
   } as const
 }
 
+function posterKey(kit: Kit, at: Box): LayoutFrame {
+  return {
+    type: "frame",
+    name: "Key row",
+    props: { ...place(at), layout: { mode: "row", gap: 0, padding: noPadding, align: "center-right" } },
+    children: [
+      kit.part(
+        "legend",
+        {
+          name: "Key",
+          sampleSize: "diagram",
+          entries: [
+            { part: "swatch", props: { mark: "group" }, words: "Stage" },
+            { part: "arrow", words: "Lineage step, numbered as in Steps" },
+          ],
+        },
+        { sizing: { w: "hug", h: "hug" } },
+      ),
+    ],
+  }
+}
+
 export const dataPipeline = defineBlock({
   name: "data-pipeline",
   evidence: ["Named datasets and the jobs that transform them by stage"],
@@ -262,14 +264,17 @@ export const dataPipeline = defineBlock({
   checkLines: true,
   purpose: "Trace named datasets and transform jobs across pipeline stages.",
   guidance:
-    "Use for dataset lineage through several named parts per stage. List stages in left-to-right order through elements.layer. Set type to Dataset for a named store and Job for a named transform. Give every job a schema or quality operation in does and connect it to an input and an output dataset. Use two words or more in says to name what moves or changes, and use over for how it travels. Use up to three stages on a 4:3 slide and four on a wide slide. Size auto turns a larger flow, up to five stages and 20 parts, into a poster on a wide slide that numbers each link and lists its says in Steps; keep names and jobs short there. Split a larger flow by stage or dataset family. Forward links join neighbouring stages. Place return links on bottom cards. For a single named source-to-destination route or no named datasets, use pipeline. Write the finding the lineage explains in title.",
+    "Use for dataset lineage through several named parts per stage. List stages in left-to-right order through elements.layer. Set type to Dataset for a named store and Job for a named transform. Give every job a schema or quality operation in does and connect it to an input and an output dataset. Use two words or more in says to name what moves or changes, and use over for how it travels. Use up to three stages on a 4:3 slide and four on a wide slide. Size auto turns a larger flow, up to five stages and 20 parts, into a poster on a wide slide that numbers each link and lists its says in Steps; keep names and jobs short there. Split a larger flow by stage or dataset family. Forward links join neighbouring stages. Place return links on bottom cards. For a single named source-to-destination route or no named datasets, use pipeline. Write the finding the lineage explains in title. List the parts of the one relationship to light in path, in order, or set path to [] to light none; a path naming no part lights the inputs of a job that joins two datasets.",
   layout: "graph",
+  leastWhenNarrow: true,
+  fill: (props, kit) => (formOf(props) === "poster" ? [] : stageFills(kit, props.elements, props.links, props)),
   fitWidth: true,
   formOf,
   minimum: { w: "{sizing.dataPipeline.minimum.w}", h: "{sizing.dataPipeline.minimum.h}" },
   props: {
     size: choice(sizes, "auto"),
     title: filled("Tax events enrich point-of-sale orders"),
+    path: names(["orders_raw", "tax_raw", "Order schema", "orders_clean"], { min: 0, max: 6 }),
     elements: items(
       ["name", "layer", "type", "technology", "does"],
       parts,
@@ -289,27 +294,7 @@ export const dataPipeline = defineBlock({
     if (!fits(input, slide)) refuse("size", "use auto or poster for a larger flow")
     const body = kit.number("{layout.region.body.w}")
     const w = Math.min(body, Math.max(kit.number("{sizing.dataPipeline.minimum.w}"), width ?? body))
-    const child = system(elements, links, w, kit)
-    const columnWidth = child.props.box.w
-    const aligned = {
-      box: { x: 0, y: 0, w: columnWidth, h: 0, rotation: 0, flipH: false, flipV: false },
-      sizing: { w: "fixed", h: "hug" },
-    } satisfies Parameters<Kit["part"]>[2]
-    const h = kit.number("{layout.region.body.h}")
-    const heading = kit.part("label", { name: "Finding", text: title, size: "heading", align: "center" }, aligned)
-    const legend = key(kit, aligned)
-    return {
-      type: "frame",
-      name: "Data pipeline",
-      props: {
-        box: { x: 0, y: 0, w, h, rotation: 0, flipH: false, flipV: false },
-        sizing: {
-          w: "fixed",
-          h: "fixed",
-        },
-        layout: { mode: "column", gap: "{gap.group}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "center-center" },
-      },
-      children: [heading, child, legend],
-    }
+    const child = system(elements, links, w, kit, input.path, title)
+    return stageSlide(kit, { name: "Data pipeline", title, child, w })
   },
 })

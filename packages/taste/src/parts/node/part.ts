@@ -45,6 +45,7 @@ export const node = definePart({
     icon: text(""),
     category: choice(categories, "execution"),
     tile: choice(tileSizes, "spacious"),
+    only: choice(["all", "tile"], "all"),
   },
   variants: [...emphases, ...kinds],
   settings: {
@@ -167,6 +168,7 @@ export const node = definePart({
       icon,
       category,
       tile: tileSize,
+      only,
       ...words
     },
     {
@@ -204,6 +206,7 @@ export const node = definePart({
         },
         tileLook,
         kit,
+        only,
       )
     if (tone === "flow")
       return {

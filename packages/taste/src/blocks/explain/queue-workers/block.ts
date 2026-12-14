@@ -1,12 +1,10 @@
-import { BlockPropertyError, filled, items } from "../../../tree/index.js"
-import type { Kit } from "../../../parts/index.js"
-import { linkKey } from "../../../families/labels/index.js"
+import { BlockPropertyError, filled, items, names } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { stageLayout } from "../../../families/pipelines/index.js"
+import { stageLayout, stageSlide, pathLights, stageFills } from "../../../families/pipelines/index.js"
 import type { ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 
-const pool = "Workers"
+const pool = "Competing workers"
 
 const parts = [
   {
@@ -15,7 +13,7 @@ const parts = [
     type: "Queue",
     technology: "Service Bus",
     does: "",
-    icon: "azure/service-bus",
+    icon: "lucide/inbox",
   },
   ...[1, 2].map((at) => ({
     name: `Worker ${String(at)}`,
@@ -23,23 +21,23 @@ const parts = [
     type: "Worker",
     technology: "App Service",
     does: "",
-    icon: "azure/app-service",
+    icon: "lucide/cog",
   })),
   {
-    name: "invoice-dead-letter",
+    name: "dead-invoices",
     layer: "Dead letter",
     type: "Queue",
     technology: "Service Bus",
     does: "",
-    icon: "azure/service-bus",
+    icon: "lucide/archive-x",
   },
 ] satisfies readonly ZonePart[]
 
 const links = [
   { from: "invoice-jobs", to: "Worker 1", says: "One job", over: "HTTPS" },
   { from: "invoice-jobs", to: "Worker 2", says: "One job", over: "HTTPS" },
-  { from: pool, to: "invoice-jobs", says: "Failed job visible again after 30 s", over: "HTTPS" },
-  { from: pool, to: "invoice-dead-letter", says: "Failed on 5th receive", over: "HTTPS" },
+  { from: pool, to: "invoice-jobs", says: "Visible again after 30 s", over: "HTTPS" },
+  { from: pool, to: "dead-invoices", says: "Failed on 5th receive", over: "HTTPS" },
 ] satisfies readonly ZoneLink[]
 
 const refuse = (field: string, note: string): never => {
@@ -101,18 +99,21 @@ export const queueWorkers = defineBlock({
   checkLines: true,
   purpose: "Show one work queue feeding a worker pool, with its retry and dead-letter exit.",
   guidance:
-    "Use for competing consumers: one work queue, a pool of identical workers, a retry back into the same queue and a dead-letter exit. List stages left to right through elements.layer, such as an optional producer, the work queue, the worker pool and the dead-letter queue. Give the queue type Queue, each worker type Worker with the same technology and does, and the dead-letter queue type Dead-letter queue. Link the queue to each worker. Link the pool by its layer name back to the queue, saying what makes the job visible again, such as after a 30 s visibility timeout, and to the dead-letter queue, saying when, such as after 5 receives. Use up to four workers. Use two words or more in says and how it travels in over. For a topic that fans out to different consumers, use event-driven. Write the finding the retry and exit show in title.",
+    "Use for competing consumers: one work queue, a pool of identical workers, a retry back into the same queue and a dead-letter exit. List stages left to right through elements.layer, such as an optional producer, the work queue, the worker pool and the dead-letter queue. Give the queue type Queue, each worker type Worker with the same technology and does, and the dead-letter queue type Dead-letter queue. Link the queue to each worker. Link the pool by its layer name back to the queue, saying what makes the job visible again, such as after a 30 s visibility timeout, and to the dead-letter queue, saying when, such as after 5 receives. Use up to four workers. Use two words or more in says and how it travels in over. For a topic that fans out to different consumers, use event-driven. Write the finding the retry and exit show in title. List the parts of the one relationship to light in path, in order, or set path to [] to light none; a path naming no part lights the pool's retry and dead-letter links.",
   layout: "sequence",
+  leastWhenNarrow: true,
+  fill: (props, kit) => stageFills(kit, props.elements, props.links, props),
   fitWidth: true,
   minimum: { w: "{sizing.queueWorkers.minimum.w}", h: "{sizing.queueWorkers.minimum.h}" },
   props: {
     title: filled("Visible again after 30 s, dead letter on 5th receive"),
+    path: names(["Competing workers", "invoice-jobs", "dead-invoices"], { min: 0, max: 6 }),
     elements: items(["name", "layer", "type", "technology", "does"], parts, { min: 4, max: 8 }, ["icon"]),
     links: items(["from", "to", "says", "over"], links, { min: 4, max: 10 }),
   },
   variants: [],
   advice: "Shorten a link label, or split other job types over their own work queue.",
-  build: ({ title, elements, links }, kit, _form, width) => {
+  build: ({ title, path, elements, links }, kit, _form, width) => {
     const stages = new Set(elements.map(({ layer }) => layer.trim()))
     const most = kit.number("{sizing.queueWorkers.stages}")
     if (stages.size > most) refuse("elements", `this format holds up to ${String(most)} stages. Split it across slides`)
@@ -121,6 +122,7 @@ export const queueWorkers = defineBlock({
     const w = Math.min(body, Math.max(kit.number("{sizing.queueWorkers.minimum.w}"), width ?? body))
     const child = stageLayout(
       {
+        title,
         parts: elements,
         gutterLimit: kit.number("{sizing.queueWorkers.gutter.max}"),
         labelLines: kit.number("{sizing.queueWorkers.labelLines}"),
@@ -131,36 +133,12 @@ export const queueWorkers = defineBlock({
         width: w,
         limits: { most, across: kit.number("{sizing.queueWorkers.workers}") },
         cardStyle: () => ({ tone: "quiet" }),
+        gutterReturns: false,
+        lights: pathLights(path, elements, ({ from }) => !elements.some(({ name }) => name.trim() === from.trim())),
         refuse,
       },
       kit,
     ).child
-    const aligned = {
-      box: { x: 0, y: 0, w: child.props.box.w, h: 0, rotation: 0, flipH: false, flipV: false },
-      sizing: { w: "fixed", h: "hug" },
-    } satisfies Parameters<Kit["part"]>[2]
-    const heading = kit.part("label", { name: "Finding", text: title, size: "heading", align: "center" }, aligned)
-    const legend = kit.part(
-      "legend",
-      {
-        name: "Key",
-        sampleSize: "diagram",
-        entries: [
-          { part: "swatch", props: { mark: "group" }, words: "Stage" },
-          { part: "arrow", words: linkKey("Job moves", "protocol") },
-        ],
-      },
-      aligned,
-    )
-    return {
-      type: "frame",
-      name: "Queue workers",
-      props: {
-        box: { x: 0, y: 0, w, h: kit.number("{layout.region.body.h}"), rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "fixed" },
-        layout: { mode: "column", gap: "{gap.group}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "center-center" },
-      },
-      children: [heading, child, legend],
-    }
+    return stageSlide(kit, { name: "Queue workers", title, child, w })
   },
 })

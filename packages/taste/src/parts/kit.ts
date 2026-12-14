@@ -72,9 +72,20 @@ export function partKits({
       seriesKeyEntryWidth(text) {
         return keyEntryWidth(this, text)
       },
-      labelSize: (text, style = "caption", width) => {
+      labelSize: (text, style = "caption", width, size) => {
         spendBuild((text.length + fixedFacts.measureCallChars) * fixedFacts.measureCharSteps)
-        return labelMeasure(textFromMarkdown(text, style), theme, width ?? null)
+        const parsed = textFromMarkdown(text, style)
+        const sized =
+          size === undefined
+            ? parsed
+            : {
+                ...parsed,
+                spans: (parsed.spans.length === 0 ? [{ end: parsed.chars.length }] : parsed.spans).map((span) => ({
+                  ...span,
+                  size,
+                })),
+              }
+        return labelMeasure(sized, theme, width ?? null)
       },
       number: (reference) => numberVariable(variables, reference.slice(1, -1)),
       tight: (reference) => squeeze[reference.slice(1, -1)] ?? numberVariable(variables, reference.slice(1, -1)),

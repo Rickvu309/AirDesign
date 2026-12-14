@@ -1,88 +1,76 @@
 {
   "block": "migration-flow",
-  "definition": "sha256:e5145b9ebb2e728c0f6e2b2736abf6f1fdac65cbadc439ad1a55102401b21f6f",
-  "checklist": "sha256:0d3d90e95149ac35262df052ce14b8cf46f97540205fbdb9b6c93f899d13ada7",
+  "definition": "sha256:d85b527ccdd972e65f725112ee7fd204d04f06ac420a831ae67dda644818951f",
+  "checklist": "sha256:12a08dfbf11132ec9e4fb79473ac5509a03c5b5bac821bc3a5f6a841a98950bb",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-14",
   "images": {
-    "house": "sha256:99ec3875cf5e26571ad95a7cb52d35bde05591d7b74a102fb7e25838a930b181"
+    "house": "sha256:08a3560c20bae34b0e52216bf02f07f7bb974fb562cc5f81cc2a2c679073737a"
   },
   "answers": {
     "house": {
       "migration-flow-source-tool-target": {
         "answer": "yes",
-        "evidence": "Three dashed columns read On premises, Migration tool, Cloud target, linked left to right by the 'Reads redo logs' and 'Applies changes' arrows."
+        "evidence": "Columns headed On premises (orders, Oracle Database 19c), Migration tool (AWS DMS) and Cloud target (orders replica, Aurora PostgreSQL) run left to right, with After cutover beyond."
       },
       "migration-flow-workload-inventories": {
         "answer": "yes",
-        "evidence": "Source is Oracle Database 19c 'orders' at 2.1 terabytes; targets are Aurora PostgreSQL 'orders replica' and 'orders primary'."
+        "evidence": "The source is the 2.1-terabyte 'orders' Oracle Database 19c that serves the app, and the destinations are 'orders replica' and 'orders primary' on Aurora PostgreSQL."
       },
       "migration-flow-replication-mode": {
         "answer": "yes",
-        "evidence": "AWS DMS card says 'Full load, then sync', with LogMiner reading redo logs and a 'stream' arrow applying changes to the replica."
+        "evidence": "AWS DMS is captioned 'Full load, then sync', fed by 'Reads redo logs LogMiner' and writing 'Applies changes stream', so the initial copy continues as change capture."
       },
       "migration-flow-cutover-meaning": {
         "answer": "yes",
-        "evidence": "A downward arrow from orders replica to orders primary is labelled 'Cutover: repoint app endpoint', naming the action that makes Aurora live."
+        "evidence": "The blue link from orders replica to orders primary is labelled 'Cutover: repoint app endpoint', naming the switching action at the point the workload goes live."
       },
       "migration-flow-live-destination": {
         "answer": "yes",
-        "evidence": "orders primary sits alone in the After cutover row as a blue-shaded, blue-bordered card labelled LIVE, 'Serves the orders app'."
+        "evidence": "orders primary stands in its own 'After cutover' column, marked 'Live' and 'Serves the orders app', separated from the replica by the blue cutover arrow."
       },
       "migration-flow-workload-focus": {
         "answer": "yes",
-        "evidence": "One database (orders), one replication service (DMS) and one Aurora target, all at database level, match the title's Oracle-to-repoint story."
+        "evidence": "All four nodes are database or migration-service level (Oracle 19c, AWS DMS, two Aurora PostgreSQL databases) and all concern the orders workload from the title."
+      },
+      "migration-flow-notation-key": {
+        "answer": "n/a",
+        "evidence": "No legend is drawn; columns are headed in place and links carry captions such as 'Reads redo logs LogMiner'."
+      },
+      "migration-flow-notation-in-place": {
+        "answer": "yes",
+        "evidence": "Each link names its content (redo logs, changes stream, repoint app endpoint), the blue link is the repointing the title turns on, and each column is headed On premises, Migration tool, Cloud target, After cutover."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Each card has a bold name: orders, AWS DMS, orders replica, orders primary."
+        "evidence": "All four nodes are named in large bold type: orders, AWS DMS, orders replica, orders primary."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Black uppercase and body text on pale grey cards and on the pale-blue live card is high contrast."
+        "evidence": "Black names and descriptions on white; the grey product lines (Aurora PostgreSQL) are dark enough to exceed 4.5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "'Reads redo logs LogMiner' sits on the source-to-DMS arrow and 'Cutover: repoint app endpoint' on the vertical replica-to-primary arrow."
+        "evidence": "Each caption sits within its own connector, e.g. 'Applies changes stream' between AWS DMS and orders replica."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The cutover label 'repoint app' echoes the title's 'until the app is repointed', and 'Applies changes' matches the DMS 'then sync'."
+        "evidence": "The cutover label's 'repoint app' echoes the title's 'until the app is repointed', and 'In sync until cutover' reuses the cutover term."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: a three-column migration path with before/after cutover rows."
+        "evidence": "No horizontal bars: four large icon tiles joined by captioned arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The tool card spells out 'Database Migration Service (DMS)' above 'AWS DMS', and arrow labels use full words: 'Reads redo logs', 'Applies changes', 'Cutover: repoint app endpoint'."
+        "evidence": "DMS is expanded beneath AWS DMS as 'Database Migration Service (DMS)'; no other abbreviation is introduced."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Arrow labels are dark text on white space between the dashed columns, well above 4.5:1."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack: the key has Role, Shaded live and Move arrow entries for a flow diagram."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "Role, Shaded and Move entries run in an open line along the bottom left with no surrounding box."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Dashed outline, solid blue outline and arrow glyph swatches let entries be matched by line style and shape, not hue alone."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Key text 'Shaded: live after cutover' and 'Move: data or action transport' is dark on white."
-      },
-      "migration-flow-notation-key": {
-        "answer": "no",
-        "evidence": "Key explains the dashed Role frames and grey arrows, but its 'Shaded: live after cutover' entry repeats what is already labelled in place: the shaded orders primary card carries the LIVE eyebrow and sits in the row labelled After cutover."
+        "evidence": "Grey captions like 'Reads redo logs LogMiner' and blue 'Cutover:' on white both read above 4.5:1."
       }
     }
   },
@@ -199,6 +187,230 @@
           "migration-flow-notation-key": {
             "answer": "no",
             "evidence": "Key explains the dashed Role box, Shaded live card and Move arrow, but the light-grey fill of the source, tool and replica cards is not explained."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:e5145b9ebb2e728c0f6e2b2736abf6f1fdac65cbadc439ad1a55102401b21f6f",
+      "checklist": "sha256:0d3d90e95149ac35262df052ce14b8cf46f97540205fbdb9b6c93f899d13ada7",
+      "images": {
+        "house": "sha256:99ec3875cf5e26571ad95a7cb52d35bde05591d7b74a102fb7e25838a930b181"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "migration-flow-source-tool-target": {
+            "answer": "yes",
+            "evidence": "Three dashed columns read On premises, Migration tool, Cloud target, linked left to right by the 'Reads redo logs' and 'Applies changes' arrows."
+          },
+          "migration-flow-workload-inventories": {
+            "answer": "yes",
+            "evidence": "Source is Oracle Database 19c 'orders' at 2.1 terabytes; targets are Aurora PostgreSQL 'orders replica' and 'orders primary'."
+          },
+          "migration-flow-replication-mode": {
+            "answer": "yes",
+            "evidence": "AWS DMS card says 'Full load, then sync', with LogMiner reading redo logs and a 'stream' arrow applying changes to the replica."
+          },
+          "migration-flow-cutover-meaning": {
+            "answer": "yes",
+            "evidence": "A downward arrow from orders replica to orders primary is labelled 'Cutover: repoint app endpoint', naming the action that makes Aurora live."
+          },
+          "migration-flow-live-destination": {
+            "answer": "yes",
+            "evidence": "orders primary sits alone in the After cutover row as a blue-shaded, blue-bordered card labelled LIVE, 'Serves the orders app'."
+          },
+          "migration-flow-workload-focus": {
+            "answer": "yes",
+            "evidence": "One database (orders), one replication service (DMS) and one Aurora target, all at database level, match the title's Oracle-to-repoint story."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each card has a bold name: orders, AWS DMS, orders replica, orders primary."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Black uppercase and body text on pale grey cards and on the pale-blue live card is high contrast."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'Reads redo logs LogMiner' sits on the source-to-DMS arrow and 'Cutover: repoint app endpoint' on the vertical replica-to-primary arrow."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The cutover label 'repoint app' echoes the title's 'until the app is repointed', and 'Applies changes' matches the DMS 'then sync'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: a three-column migration path with before/after cutover rows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The tool card spells out 'Database Migration Service (DMS)' above 'AWS DMS', and arrow labels use full words: 'Reads redo logs', 'Applies changes', 'Cutover: repoint app endpoint'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Arrow labels are dark text on white space between the dashed columns, well above 4.5:1."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: the key has Role, Shaded live and Move arrow entries for a flow diagram."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Role, Shaded and Move entries run in an open line along the bottom left with no surrounding box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Dashed outline, solid blue outline and arrow glyph swatches let entries be matched by line style and shape, not hue alone."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key text 'Shaded: live after cutover' and 'Move: data or action transport' is dark on white."
+          },
+          "migration-flow-notation-key": {
+            "answer": "no",
+            "evidence": "Key explains the dashed Role frames and grey arrows, but its 'Shaded: live after cutover' entry repeats what is already labelled in place: the shaded orders primary card carries the LIVE eyebrow and sits in the row labelled After cutover."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:862c1f9c5ca1fd0a733a2c95e5847a3d86443734c9ddb62b6a836b5b70505072",
+      "checklist": "sha256:3ffdcdedbb4c8fc1fbf57bf10f6dc3c8dfa7ea5569f1d4d3f35f27e8fbfdfdda",
+      "images": {
+        "house": "sha256:7eb3c3fdab9c557ba49771d4bbe002c953e29759fcfe7e46b7a109e0618f5b7f"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "migration-flow-source-tool-target": {
+            "answer": "yes",
+            "evidence": "The columns are headed On premises (orders, Oracle Database 19c), Migration tool (AWS DMS) and Cloud target (orders replica, Aurora PostgreSQL), joined left to right by arrows."
+          },
+          "migration-flow-workload-inventories": {
+            "answer": "yes",
+            "evidence": "The source is the 2.1 TB 'orders' Oracle Database 19c that 'Serves the app', and the destinations are 'orders replica' and 'orders primary' on Aurora PostgreSQL."
+          },
+          "migration-flow-replication-mode": {
+            "answer": "yes",
+            "evidence": "AWS DMS is captioned 'Full load, then sync'. The links read 'Reads redo logs LogMiner' and 'Applies changes stream', showing the initial copy continuing as change capture."
+          },
+          "migration-flow-cutover-meaning": {
+            "answer": "yes",
+            "evidence": "The blue arrow from orders replica to orders primary is labelled 'Cutover: repoint app endpoint', which names the action that makes Aurora live."
+          },
+          "migration-flow-live-destination": {
+            "answer": "yes",
+            "evidence": "orders primary sits in its own 'After cutover' column, captioned 'Serves the orders app' and 'Live', apart from the replica that is 'In sync until cutover'."
+          },
+          "migration-flow-workload-focus": {
+            "answer": "yes",
+            "evidence": "All four nodes are database or migration-service level (Oracle DB, DMS, two Aurora instances) and all concern the single orders workload in the title."
+          },
+          "migration-flow-notation-key": {
+            "answer": "yes",
+            "evidence": "Each arrow has an inline label. The only blue route is the repoint cutover that the title ('until the app is repointed') is about, and the four columns are headed in place."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "The nodes carry large bold names: orders, AWS DMS, orders replica and orders primary."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "The large black names and captions sit on white, and the navy database tiles carry white icons. The grey sub-captions such as 'Aurora PostgreSQL' are dark enough for AA."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The three link labels each sit in a gap of their own arrow, for example 'Applies changes stream' between DMS and orders replica, so their targets are unambiguous."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'repoint app endpoint' echoes the title's 'the app is repointed', and the target names keep the workload term 'orders' used in the title."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: four large icon tiles in a single left-to-right row with captions."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "DMS is expanded as 'Database Migration Service' directly beneath AWS DMS. TB is a standard unit, and no other short forms appear."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The blue bold 'Cutover:' and the grey link text 'Reads redo logs LogMiner' sit on white with ample contrast."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:862c1f9c5ca1fd0a733a2c95e5847a3d86443734c9ddb62b6a836b5b70505072",
+      "checklist": "sha256:12a08dfbf11132ec9e4fb79473ac5509a03c5b5bac821bc3a5f6a841a98950bb",
+      "images": {
+        "house": "sha256:7eb3c3fdab9c557ba49771d4bbe002c953e29759fcfe7e46b7a109e0618f5b7f"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "migration-flow-source-tool-target": {
+            "answer": "yes",
+            "evidence": "Columns On premises (orders, Oracle Database 19c), Migration tool (AWS DMS) and Cloud target (orders replica, Aurora PostgreSQL) run left to right with arrows between them."
+          },
+          "migration-flow-workload-inventories": {
+            "answer": "yes",
+            "evidence": "The source is named 'orders, Serves the app, 2.1 TB, Oracle Database 19c' and the destinations 'orders replica' and 'orders primary' on Aurora PostgreSQL."
+          },
+          "migration-flow-replication-mode": {
+            "answer": "yes",
+            "evidence": "AWS DMS reads 'Full load, then sync', the inbound line says 'Reads redo logs LogMiner' and the outbound 'Applies changes stream', so the initial copy continues as change replication."
+          },
+          "migration-flow-cutover-meaning": {
+            "answer": "yes",
+            "evidence": "The blue arrow from orders replica to orders primary is labelled 'Cutover: repoint app endpoint', naming the action that makes the target live."
+          },
+          "migration-flow-live-destination": {
+            "answer": "yes",
+            "evidence": "orders primary stands in its own 'After cutover' column, captioned 'Live, Serves the orders app', separate from the replica that is 'In sync until cutover'."
+          },
+          "migration-flow-workload-focus": {
+            "answer": "yes",
+            "evidence": "All four tiles are database or service level (Oracle source, DMS, two Aurora instances) and all serve the orders move in the title."
+          },
+          "migration-flow-notation-key": {
+            "answer": "n/a",
+            "evidence": "No legend is shown; each arrow carries its own text, e.g. 'Applies changes stream'."
+          },
+          "migration-flow-notation-in-place": {
+            "answer": "yes",
+            "evidence": "Each arrow names what it carries, the blue 'Cutover: repoint app' arrow is the repointing the title names, and the four groups are headed On premises, Migration tool, Cloud target, After cutover."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "The four tiles are named orders, AWS DMS, orders replica and orders primary in large bold text."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Large black names and black captions on white exceed 4.5:1; grey third lines like 'Aurora PostgreSQL' are mid-dark grey."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each caption block sits directly under its own tile, and 'Reads redo logs LogMiner' sits on the arrow between orders and AWS DMS."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's 'orders', 'app' and 'repointed' match 'Serves the orders app' and 'repoint app endpoint'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: four tiles in a single row connected by arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "DMS is expanded under the node as 'Database Migration Service' and TB is a standard unit; no new short form is coined."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey arrow labels like 'Applies changes stream' are dark slate on white, and the blue 'Cutover:' is strong blue on white, readable at AA."
           }
         }
       }

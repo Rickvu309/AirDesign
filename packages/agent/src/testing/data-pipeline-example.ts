@@ -29,18 +29,13 @@ const genericFlow = {
 
 const dataPipelineExample = {
   prompt:
-    "Draw the AWS lakehouse that joins tax events to point-of-sale orders. Land orders_raw and tax_raw in Amazon S3 Bronze. Show a Glue job that enforces the order schema and joins tax events, and a Glue Spark job on the other tax branch that drops duplicate tax events. Store orders_clean and tax_clean separately in Amazon S3 Silver. Distinguish the named datasets from their jobs and label every lineage link with the data it carries and its transport.",
+    "Draw the AWS lakehouse that joins tax events to point-of-sale orders. Land orders_raw and tax_raw in Amazon S3 Bronze. Show a Glue job that checks the order fields and joins tax events, and a Glue Spark job on the other tax branch that drops repeated tax events. Store orders_clean and tax_clean separately in Amazon S3 Silver. Distinguish the named datasets from their jobs and label every lineage link with the data it carries and its transport.",
   script: (slide: string) => pipelineScript(slide, { elements: pipelineElements() }),
   wrong: (slide: string) => pipelineScript(slide, genericFlow),
 }
 
 const onDeck = (end: doom.Doom) => [...end.nodes.values()].filter((node) => doom.onDeck(end.nodes, node.id))
 const texts = (end: doom.Doom) => onDeck(end).map((node) => doom.propOf(node, "text")?.chars ?? "")
-const icons = (end: doom.Doom) =>
-  onDeck(end).flatMap((node) => {
-    const geometry = doom.propOf(node, "geometry")
-    return geometry?.kind === "icon" ? [geometry.name] : []
-  })
 const lineLabels = (end: doom.Doom) =>
   onDeck(end).flatMap((node) => {
     const text = doom.propOf(node, "text")?.chars ?? ""
@@ -52,14 +47,15 @@ export const dataPipelineScenario: Scenario = {
   ...dataPipelineExample,
   theme: "technical",
   landed: (end) =>
-    icons(end).filter((icon) => icon.startsWith("aws/")).length === 2 &&
-    icons(end).includes("tech/spark") &&
+    ["Dataset, S3", "Job, Glue", "Job, Glue Spark"].every((technology) =>
+      texts(end).some((text) => text.includes(technology)),
+    ) &&
     ["orders_raw", "tax_raw", "orders_clean", "tax_clean"].every((name) =>
       texts(end).some((text) => text.includes(name)),
     ) &&
     lineLabels(end).length === 5 &&
     lineLabels(end).every((label) => /S3$/.test(label)) &&
-    texts(end).some((text) => text.includes("Enforces order schema")) &&
-    texts(end).some((text) => text.includes("Drops duplicate tax events")),
+    texts(end).some((text) => text.includes("Checks order fields")) &&
+    texts(end).some((text) => text.includes("Drops repeated tax events")),
   reason: "tool",
 }

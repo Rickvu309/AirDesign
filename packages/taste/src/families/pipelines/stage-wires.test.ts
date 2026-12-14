@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { stageLayout } from "./stage-layout.js"
+import { stageLayout } from "./stage-room.js"
 import type { ZoneLink } from "../zones/index.js"
 import { kitFor } from "../../parts/index.js"
 import { styles } from "../../variables/index.js"
@@ -21,7 +21,7 @@ const kit = kitFor({ name: "stage-fixture" }, { theme, variables: variablesOf(th
 const refuse = (field: string, note: string): never => {
   throw new Error(`${field}: ${note}`)
 }
-const drawing = (links: readonly ZoneLink[]) => stageLayout({ parts, links, refuse }, kit)
+const drawing = (links: readonly ZoneLink[]) => stageLayout({ parts, links, refuse, beside: true }, kit)
 const refusal = (links: readonly ZoneLink[]) => {
   try {
     drawing(links)

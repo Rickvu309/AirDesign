@@ -92,7 +92,18 @@
         "id": "C4C",
         "section": "General / Key; Elements / Meaning of shapes, colours and borders; Relationships / Meaning of arrowheads and line styles"
       },
-      "basis": "standard"
+      "basis": "standard",
+      "when": "a legend is shown"
+    },
+    {
+      "id": "observability-pipeline-notation-in-place",
+      "rule": "Can every line style, border and mark be read in place: each route names what it carries, the highlighted route is the relationship the title follows, and each group is named where it is drawn?",
+      "source": {
+        "id": "C4C",
+        "section": "General / Key; Elements / Meaning of shapes, colours and borders; Relationships / Meaning of arrowheads and line styles"
+      },
+      "basis": "standard",
+      "when": "no legend is shown"
     }
   ],
   "range": [
@@ -151,7 +162,8 @@
       "min": 8,
       "max": 90,
       "unit": "px",
-      "basis": "Observed rounded range from 4 published figures. Each reference names the sampled geometry. The range describes the reference drawings."
+      "basis": "Observed rounded range from 4 published figures. Each reference names the sampled geometry. The range describes the reference drawings. Retired for the slide form: the slide draws its stages under headings with no framed zone, so it contributes no padding sample, as the how says. The poster keeps its framed stages and is measured.",
+      "applicability": ["poster"]
     }
   ],
   "instead": ["legend-only-if-needed"]

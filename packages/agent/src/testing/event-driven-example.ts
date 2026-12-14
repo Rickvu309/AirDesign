@@ -36,7 +36,8 @@ export const eventDrivenScenario: Scenario = {
   wrong: (slide) => eventScript(slide, workerPool),
   theme: "technical",
   landed: (end) =>
-    texts(end).some((text) => text.includes("orders") && text.includes("Order placed, Order paid")) &&
+    texts(end).includes("orders") &&
+    texts(end).includes("Order placed, Order paid") &&
     ["shipping-sub", "email-sub", "Shipping", "Email"].every((name) =>
       texts(end).some((text) => text.includes(name)),
     ) &&

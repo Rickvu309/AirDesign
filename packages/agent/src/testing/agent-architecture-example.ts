@@ -1,4 +1,4 @@
-import { blockInsert, icons, lineLabels, sampleOf, texts } from "./ai-example-checks.js"
+import { blockInsert, lineLabels, sampleOf, texts } from "./ai-example-checks.js"
 import type { Scenario } from "./suite-architecture.js"
 
 const twoAgents = () =>
@@ -23,8 +23,8 @@ export const agentArchitectureScenario: Scenario = {
     ["Support chat", "Support agent", "Content filter", "Reasoning model", "Session memory", "Order lookup"].every(
       (name) => texts(end).some((text) => text.includes(name)),
     ) &&
-    icons(end).includes("aws/lambda") &&
+    texts(end).some((text) => text.includes("AWS Lambda")) &&
     lineLabels(end).length === 7 &&
-    lineLabels(end).some((label) => label.replaceAll("\n", " ") === "Order status result Lambda"),
+    lineLabels(end).some((label) => label.replaceAll("\n", " ") === "Return status tool result"),
   reason: "tool",
 }

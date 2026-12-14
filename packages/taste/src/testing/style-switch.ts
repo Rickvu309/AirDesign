@@ -51,12 +51,23 @@ const rootOf = (fold: doom.Doom, name: string) => doom.childrenOf(fold, slideNam
 
 type Painted = { readonly background: readonly doom.ResolvedPaint[]; readonly nodes: readonly unknown[] }
 
-const withoutIds = (nodes: readonly doom.Resolved[]): readonly unknown[] =>
-  nodes.map(({ id: _id, children, ...painted }) => ({ ...painted, children: withoutIds(children) }))
+const withoutIds = (nodes: readonly doom.Resolved[], nameOf: (id: string) => unknown): readonly unknown[] =>
+  nodes.map(({ id: _id, children, geometry, ...painted }) => ({
+    ...painted,
+    geometry:
+      geometry !== null && geometry.kind === "line" && geometry.over !== undefined
+        ? { ...geometry, over: nameOf(geometry.over) }
+        : geometry,
+    children: withoutIds(children, nameOf),
+  }))
 
 function paintedOf(fold: doom.Doom, name: string): Painted {
   const slide = slideNamed(fold, name).id
-  return { background: doom.slideBackground(fold, slide), nodes: withoutIds(doom.resolveSlide(fold, slide, measure)) }
+  const nameOf = (id: string) => doom.propOf(fold.nodes.get(doom.readNodeId(id)!), "name")
+  return {
+    background: doom.slideBackground(fold, slide),
+    nodes: withoutIds(doom.resolveSlide(fold, slide, measure), nameOf),
+  }
 }
 
 type Values = Readonly<Record<string, unknown>> | undefined

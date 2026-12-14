@@ -45,6 +45,7 @@ export type Kit = LayerKit & {
     text: string,
     style?: TextStyleName,
     width?: number,
+    size?: number,
   ) => { readonly w: number; readonly h: number }
   readonly part: (name: string, props?: Readonly<Record<string, unknown>>, place?: Place) => PartNode
 }

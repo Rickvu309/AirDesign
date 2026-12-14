@@ -1,4 +1,4 @@
 {
   "stamp": 9,
-  "oldTabsSafe": "Stays at 9 when House, Consulting and Editorial drop sizing.hybridConnectivity.icons: no block reads it any more, and an older tab draws hybrid connectivity with its own code and its own copy of the variable, so its drawings and the values it writes match what it drew before."
+  "oldTabsSafe": "Stays at 9 when House, Consulting and Editorial drop sizing.stageLayout.icons: no block reads it any more, and an older tab draws the pipeline blocks with its own code and its own copy of the variable, so its drawings and the values it writes match what it drew before."
 }

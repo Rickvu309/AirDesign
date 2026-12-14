@@ -20,6 +20,6 @@ export const ragPipelineScenario: Scenario = {
     ) &&
     ["Index", "Query"].every((lane) => texts(end).includes(lane)) &&
     lineLabels(end).length === 6 &&
-    lineLabels(end).some((label) => label.replaceAll("\n", " ") === "Query and chunks prompt"),
+    lineLabels(end).some((label) => label.replaceAll("\n", " ") === "Send query and chunks prompt"),
   reason: "tool",
 }

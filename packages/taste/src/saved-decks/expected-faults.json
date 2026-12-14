@@ -530,58 +530,60 @@
     "other words changed: lost [\"FY21\",\"FY25\",\"24%\",\"31%\"], gained [\"FY21: 24%\",\"FY25: 31%\",\"0%\",\"10%\",\"20%\",\"30%\",\"40%\"]"
   ],
   "data change: event-driven, saved 2026-12-07-ce84cfeece, standard, at elements.0.does": [
-    "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
+    "other words changed: lost [\"CLOUD RUN Payments Charges cards\",\"PUB/SUB orders Order placed, Order paid\",\"PUB/SUB shipping-sub Keeps 7 days\",\"PU..., gained [\"Pub/Sub\",\"orders\",\"Order placed, Order paid\",\"shipping-sub\",\"Keeps 7 days\",\"email-sub\",\"Retries 5 times\",\"Checkout\"..."
   ],
   "data change: event-driven, saved 2026-12-07-ce84cfeece, standard, at elements.1.does": [
-    "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
+    "other words changed: lost [\"CLOUD RUN Checkout Takes orders\",\"PUB/SUB orders Order placed, Order paid\",\"PUB/SUB shipping-sub Keeps 7 days\",\"PUB..., gained [\"Pub/Sub\",\"orders\",\"Order placed, Order paid\",\"shipping-sub\",\"Keeps 7 days\",\"email-sub\",\"Retries 5 times\",\"Checkout\"..."
   ],
   "data change: event-driven, saved 2026-12-07-ce84cfeece, standard, at elements.2.does": [
-    "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
+    "other words changed: lost [\"CLOUD RUN Checkout Takes orders\",\"CLOUD RUN Payments Charges cards\",\"PUB/SUB shipping-sub Keeps 7 days\",\"PUB/SUB em..., gained [\"Pub/Sub\",\"orders\",\"shipping-sub\",\"Keeps 7 days\",\"email-sub\",\"Retries 5 times\",\"Checkout\",\"Takes orders, Cloud Run\",..."
   ],
   "data change: event-driven, saved 2026-12-07-ce84cfeece, standard, at elements.3.does": [
-    "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
+    "other words changed: lost [\"CLOUD RUN Checkout Takes orders\",\"CLOUD RUN Payments Charges cards\",\"PUB/SUB orders Order placed, Order paid\",\"PUB/..., gained [\"Pub/Sub\",\"orders\",\"Order placed, Order paid\",\"shipping-sub\",\"email-sub\",\"Retries 5 times\",\"Checkout\",\"Takes orders,..."
   ],
   "data change: event-driven, saved 2026-12-07-ce84cfeece, standard, at elements.4.does": [
-    "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
+    "other words changed: lost [\"CLOUD RUN Checkout Takes orders\",\"CLOUD RUN Payments Charges cards\",\"PUB/SUB orders Order placed, Order paid\",\"PUB/..., gained [\"Pub/Sub\",\"orders\",\"Order placed, Order paid\",\"shipping-sub\",\"Keeps 7 days\",\"email-sub\",\"Checkout\",\"Takes orders, Cl..."
   ],
   "data change: event-driven, saved 2026-12-07-ce84cfeece, standard, at elements.5.does": [
-    "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
+    "other words changed: lost [\"CLOUD RUN Checkout Takes orders\",\"CLOUD RUN Payments Charges cards\",\"PUB/SUB orders Order placed, Order paid\",\"PUB/..., gained [\"Pub/Sub\",\"orders\",\"Order placed, Order paid\",\"shipping-sub\",\"Keeps 7 days\",\"email-sub\",\"Retries 5 times\",\"Checkout\"..."
   ],
   "data change: event-driven, saved 2026-12-07-ce84cfeece, standard, at elements.6.does": [
-    "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
+    "other words changed: lost [\"CLOUD RUN Checkout Takes orders\",\"CLOUD RUN Payments Charges cards\",\"PUB/SUB orders Order placed, Order paid\",\"PUB/..., gained [\"Pub/Sub\",\"orders\",\"Order placed, Order paid\",\"shipping-sub\",\"Keeps 7 days\",\"email-sub\",\"Retries 5 times\",\"Checkout\"..."
   ],
   "data change: event-driven, saved 2026-12-07-ce84cfeece, standard, at title": [
-    "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
+    "other words changed: lost [\"CLOUD RUN Checkout Takes orders\",\"CLOUD RUN Payments Charges cards\",\"PUB/SUB orders Order placed, Order paid\",\"PUB/..., gained [\"Pub/Sub\",\"orders\",\"Order placed, Order paid\",\"shipping-sub\",\"Keeps 7 days\",\"email-sub\",\"Retries 5 times\",\"Checkout\"..."
   ],
   "data change: event-driven, saved 2026-12-07-ce84cfeece, wide, at elements.0.does": [
-    "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
+    "other words changed: lost [\"CLOUD RUN Payments Charges cards\",\"TOPIC · PUB/SUB orders Order placed, Order paid\",\"SUBSCRIPTION PUB/SUB shipping-..., gained [\"Pub/Sub\",\"orders\",\"Order placed, Order paid\",\"shipping-sub\",\"Keeps 7 days\",\"email-sub\",\"Retries 5 times\",\"Checkout\"..."
   ],
   "data change: event-driven, saved 2026-12-07-ce84cfeece, wide, at elements.1.does": [
-    "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
+    "other words changed: lost [\"CLOUD RUN Checkout Takes orders\",\"TOPIC · PUB/SUB orders Order placed, Order paid\",\"SUBSCRIPTION PUB/SUB shipping-s..., gained [\"Pub/Sub\",\"orders\",\"Order placed, Order paid\",\"shipping-sub\",\"Keeps 7 days\",\"email-sub\",\"Retries 5 times\",\"Checkout\"..."
   ],
   "data change: event-driven, saved 2026-12-07-ce84cfeece, wide, at elements.2.does": [
-    "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
+    "other words changed: lost [\"CLOUD RUN Checkout Takes orders\",\"CLOUD RUN Payments Charges cards\",\"SUBSCRIPTION PUB/SUB shipping-sub Keeps 7 days..., gained [\"Pub/Sub\",\"orders\",\"shipping-sub\",\"Keeps 7 days\",\"email-sub\",\"Retries 5 times\",\"Checkout\",\"Takes orders, Cloud Run\",..."
   ],
   "data change: event-driven, saved 2026-12-07-ce84cfeece, wide, at elements.3.does": [
-    "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
+    "other words changed: lost [\"CLOUD RUN Checkout Takes orders\",\"CLOUD RUN Payments Charges cards\",\"TOPIC · PUB/SUB orders Order placed, Order pai..., gained [\"Pub/Sub\",\"orders\",\"Order placed, Order paid\",\"shipping-sub\",\"email-sub\",\"Retries 5 times\",\"Checkout\",\"Takes orders,..."
   ],
   "data change: event-driven, saved 2026-12-07-ce84cfeece, wide, at elements.4.does": [
-    "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
+    "other words changed: lost [\"CLOUD RUN Checkout Takes orders\",\"CLOUD RUN Payments Charges cards\",\"TOPIC · PUB/SUB orders Order placed, Order pai..., gained [\"Pub/Sub\",\"orders\",\"Order placed, Order paid\",\"shipping-sub\",\"Keeps 7 days\",\"email-sub\",\"Checkout\",\"Takes orders, Cl..."
   ],
   "data change: event-driven, saved 2026-12-07-ce84cfeece, wide, at elements.5.does": [
-    "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
+    "other words changed: lost [\"CLOUD RUN Checkout Takes orders\",\"CLOUD RUN Payments Charges cards\",\"TOPIC · PUB/SUB orders Order placed, Order pai..., gained [\"Pub/Sub\",\"orders\",\"Order placed, Order paid\",\"shipping-sub\",\"Keeps 7 days\",\"email-sub\",\"Retries 5 times\",\"Checkout\"..."
   ],
   "data change: event-driven, saved 2026-12-07-ce84cfeece, wide, at elements.6.does": [
-    "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
+    "other words changed: lost [\"CLOUD RUN Checkout Takes orders\",\"CLOUD RUN Payments Charges cards\",\"TOPIC · PUB/SUB orders Order placed, Order pai..., gained [\"Pub/Sub\",\"orders\",\"Order placed, Order paid\",\"shipping-sub\",\"Keeps 7 days\",\"email-sub\",\"Retries 5 times\",\"Checkout\"..."
   ],
   "data change: event-driven, saved 2026-12-07-ce84cfeece, wide, at links.4.over": [
-    "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
+    "old words kept: Event-driven system/System/shipping-sub to Shipping shows Order events pull, expected \"New words\"",
+    "other words changed: lost [\"CLOUD RUN Checkout Takes orders\",\"CLOUD RUN Payments Charges cards\",\"TOPIC · PUB/SUB orders Order placed, Order pai..., gained [\"Pub/Sub\",\"orders\",\"Order placed, Order paid\",\"shipping-sub\",\"Keeps 7 days\",\"email-sub\",\"Retries 5 times\",\"Checkout\"..."
   ],
   "data change: event-driven, saved 2026-12-07-ce84cfeece, wide, at links.5.over": [
-    "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
+    "old words kept: Event-driven system/System/email-sub to Email shows Order events push, expected \"New words\"",
+    "other words changed: lost [\"CLOUD RUN Checkout Takes orders\",\"CLOUD RUN Payments Charges cards\",\"TOPIC · PUB/SUB orders Order placed, Order pai..., gained [\"Pub/Sub\",\"orders\",\"Order placed, Order paid\",\"shipping-sub\",\"Keeps 7 days\",\"email-sub\",\"Retries 5 times\",\"Checkout\"..."
   ],
   "data change: event-driven, saved 2026-12-07-ce84cfeece, wide, at title": [
-    "other words changed: lost [], gained [\"Shaded: fans each event out to every subscription\"]"
+    "other words changed: lost [\"CLOUD RUN Checkout Takes orders\",\"CLOUD RUN Payments Charges cards\",\"TOPIC · PUB/SUB orders Order placed, Order pai..., gained [\"Pub/Sub\",\"orders\",\"Order placed, Order paid\",\"shipping-sub\",\"Keeps 7 days\",\"email-sub\",\"Retries 5 times\",\"Checkout\"..."
   ],
   "data change: gap-analysis, saved 2026-12-04-a47bd72236, standard, at rows.1.0": [
     "other words changed: lost [\"Current\",\"Target\",\"39 min\",\"25 min\",\"21 min\",\"25 min\",\"25 min\",\"25 min\",\"x\",\"25 min\"], gained [\"Current 39 min\",\"Target 25 min\",\"Current 21 min\",\"Target 25 min\",\"Current 25 min\",\"Target 25 min\",\"Current x\",\"Targ..."
@@ -1238,67 +1240,67 @@
     "other words changed: lost [\"100%\"], gained [\"Share of the total\"]"
   ],
   "data change: migration-flow, saved 2026-12-07-ce84cfeece, standard, at elements.0.layer": [
-    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+    "other words changed: lost [\"SOURCE ORACLE DATABASE 19C orders\",\"MIGRATION TOOL AWS DMS Full load, then sync\",\"TARGET AURORA POSTGRESQL orders r..., gained [\"orders\",\"Source Oracle Database 19c\",\"AWS DMS\",\"Full load, then sync\",\"orders replica\",\"Aurora PostgreSQL\",\"orders ..."
   ],
   "data change: migration-flow, saved 2026-12-07-ce84cfeece, standard, at elements.1.does": [
-    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+    "other words changed: lost [\"SOURCE ORACLE DATABASE 19C orders\",\"TARGET AURORA POSTGRESQL orders replica\",\"LIVE AURORA POSTGRESQL orders primary..., gained [\"orders\",\"Source Oracle Database 19c\",\"AWS DMS\",\"orders replica\",\"Aurora PostgreSQL\",\"orders primary\",\"Live Aurora P..."
   ],
   "data change: migration-flow, saved 2026-12-07-ce84cfeece, standard, at elements.3.lane": [
-    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+    "other words changed: lost [\"SOURCE ORACLE DATABASE 19C orders\",\"MIGRATION TOOL AWS DMS Full load, then sync\",\"TARGET AURORA POSTGRESQL orders r..., gained [\"orders\",\"Source Oracle Database 19c\",\"AWS DMS\",\"Full load, then sync\",\"orders replica\",\"Aurora PostgreSQL\",\"orders ..."
   ],
   "data change: migration-flow, saved 2026-12-07-ce84cfeece, standard, at links.0.says": [
-    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+    "other words changed: lost [\"SOURCE ORACLE DATABASE 19C orders\",\"MIGRATION TOOL AWS DMS Full load, then sync\",\"TARGET AURORA POSTGRESQL orders r..., gained [\"orders\",\"Source Oracle Database 19c\",\"AWS DMS\",\"Full load, then sync\",\"orders replica\",\"Aurora PostgreSQL\",\"orders ..."
   ],
   "data change: migration-flow, saved 2026-12-07-ce84cfeece, standard, at links.1.says": [
-    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+    "other words changed: lost [\"SOURCE ORACLE DATABASE 19C orders\",\"MIGRATION TOOL AWS DMS Full load, then sync\",\"TARGET AURORA POSTGRESQL orders r..., gained [\"orders\",\"Source Oracle Database 19c\",\"AWS DMS\",\"Full load, then sync\",\"orders replica\",\"Aurora PostgreSQL\",\"orders ..."
   ],
   "data change: migration-flow, saved 2026-12-07-ce84cfeece, standard, at links.2.over": [
-    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+    "other words changed: lost [\"SOURCE ORACLE DATABASE 19C orders\",\"MIGRATION TOOL AWS DMS Full load, then sync\",\"TARGET AURORA POSTGRESQL orders r..., gained [\"orders\",\"Source Oracle Database 19c\",\"AWS DMS\",\"Full load, then sync\",\"orders replica\",\"Aurora PostgreSQL\",\"orders ..."
   ],
   "data change: migration-flow, saved 2026-12-07-ce84cfeece, standard, at links.2.says": [
-    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+    "other words changed: lost [\"SOURCE ORACLE DATABASE 19C orders\",\"MIGRATION TOOL AWS DMS Full load, then sync\",\"TARGET AURORA POSTGRESQL orders r..., gained [\"orders\",\"Source Oracle Database 19c\",\"AWS DMS\",\"Full load, then sync\",\"orders replica\",\"Aurora PostgreSQL\",\"orders ..."
   ],
   "data change: migration-flow, saved 2026-12-07-ce84cfeece, standard, at title": [
-    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+    "other words changed: lost [\"SOURCE ORACLE DATABASE 19C orders\",\"MIGRATION TOOL AWS DMS Full load, then sync\",\"TARGET AURORA POSTGRESQL orders r..., gained [\"orders\",\"Source Oracle Database 19c\",\"AWS DMS\",\"Full load, then sync\",\"orders replica\",\"Aurora PostgreSQL\",\"orders ..."
   ],
   "data change: migration-flow, saved 2026-12-07-ce84cfeece, wide, at elements.0.does": [
-    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+    "other words changed: lost [\"MIGRATION TOOL DATABASE MIGRATION SERVICE (DMS) AWS DMS Full load, then sync\",\"TARGET AURORA POSTGRESQL orders repl..., gained [\"orders\",\"Source Oracle Database 19c\",\"AWS DMS\",\"Full load, then sync\",\"Database Migration Service (DMS)\",\"orders re..."
   ],
   "data change: migration-flow, saved 2026-12-07-ce84cfeece, wide, at elements.0.layer": [
-    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+    "other words changed: lost [\"SOURCE ORACLE DATABASE 19C orders 2.1 terabytes\",\"MIGRATION TOOL DATABASE MIGRATION SERVICE (DMS) AWS DMS Full load..., gained [\"orders\",\"2.1 terabytes\",\"Source Oracle Database 19c\",\"AWS DMS\",\"Full load, then sync\",\"Database Migration Service (..."
   ],
   "data change: migration-flow, saved 2026-12-07-ce84cfeece, wide, at elements.1.does": [
-    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+    "other words changed: lost [\"SOURCE ORACLE DATABASE 19C orders 2.1 terabytes\",\"TARGET AURORA POSTGRESQL orders replica In sync until cutover\",\"L..., gained [\"orders\",\"2.1 terabytes\",\"Source Oracle Database 19c\",\"AWS DMS\",\"Database Migration Service (DMS)\",\"orders replica\",..."
   ],
   "data change: migration-flow, saved 2026-12-07-ce84cfeece, wide, at elements.2.does": [
-    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+    "other words changed: lost [\"SOURCE ORACLE DATABASE 19C orders 2.1 terabytes\",\"MIGRATION TOOL DATABASE MIGRATION SERVICE (DMS) AWS DMS Full load..., gained [\"orders\",\"2.1 terabytes\",\"Source Oracle Database 19c\",\"AWS DMS\",\"Full load, then sync\",\"Database Migration Service (..."
   ],
   "data change: migration-flow, saved 2026-12-07-ce84cfeece, wide, at elements.3.does": [
-    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+    "other words changed: lost [\"SOURCE ORACLE DATABASE 19C orders 2.1 terabytes\",\"MIGRATION TOOL DATABASE MIGRATION SERVICE (DMS) AWS DMS Full load..., gained [\"orders\",\"2.1 terabytes\",\"Source Oracle Database 19c\",\"AWS DMS\",\"Full load, then sync\",\"Database Migration Service (..."
   ],
   "data change: migration-flow, saved 2026-12-07-ce84cfeece, wide, at elements.3.lane": [
-    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+    "other words changed: lost [\"SOURCE ORACLE DATABASE 19C orders 2.1 terabytes\",\"MIGRATION TOOL DATABASE MIGRATION SERVICE (DMS) AWS DMS Full load..., gained [\"orders\",\"2.1 terabytes\",\"Source Oracle Database 19c\",\"AWS DMS\",\"Full load, then sync\",\"Database Migration Service (..."
   ],
   "data change: migration-flow, saved 2026-12-07-ce84cfeece, wide, at links.0.over": [
-    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+    "other words changed: lost [\"SOURCE ORACLE DATABASE 19C orders 2.1 terabytes\",\"MIGRATION TOOL DATABASE MIGRATION SERVICE (DMS) AWS DMS Full load..., gained [\"orders\",\"2.1 terabytes\",\"Source Oracle Database 19c\",\"AWS DMS\",\"Full load, then sync\",\"Database Migration Service (..."
   ],
   "data change: migration-flow, saved 2026-12-07-ce84cfeece, wide, at links.0.says": [
-    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+    "other words changed: lost [\"SOURCE ORACLE DATABASE 19C orders 2.1 terabytes\",\"MIGRATION TOOL DATABASE MIGRATION SERVICE (DMS) AWS DMS Full load..., gained [\"orders\",\"2.1 terabytes\",\"Source Oracle Database 19c\",\"AWS DMS\",\"Full load, then sync\",\"Database Migration Service (..."
   ],
   "data change: migration-flow, saved 2026-12-07-ce84cfeece, wide, at links.1.over": [
-    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+    "other words changed: lost [\"SOURCE ORACLE DATABASE 19C orders 2.1 terabytes\",\"MIGRATION TOOL DATABASE MIGRATION SERVICE (DMS) AWS DMS Full load..., gained [\"orders\",\"2.1 terabytes\",\"Source Oracle Database 19c\",\"AWS DMS\",\"Full load, then sync\",\"Database Migration Service (..."
   ],
   "data change: migration-flow, saved 2026-12-07-ce84cfeece, wide, at links.1.says": [
-    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+    "other words changed: lost [\"SOURCE ORACLE DATABASE 19C orders 2.1 terabytes\",\"MIGRATION TOOL DATABASE MIGRATION SERVICE (DMS) AWS DMS Full load..., gained [\"orders\",\"2.1 terabytes\",\"Source Oracle Database 19c\",\"AWS DMS\",\"Full load, then sync\",\"Database Migration Service (..."
   ],
   "data change: migration-flow, saved 2026-12-07-ce84cfeece, wide, at links.2.over": [
-    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+    "other words changed: lost [\"SOURCE ORACLE DATABASE 19C orders 2.1 terabytes\",\"MIGRATION TOOL DATABASE MIGRATION SERVICE (DMS) AWS DMS Full load..., gained [\"orders\",\"2.1 terabytes\",\"Source Oracle Database 19c\",\"AWS DMS\",\"Full load, then sync\",\"Database Migration Service (..."
   ],
   "data change: migration-flow, saved 2026-12-07-ce84cfeece, wide, at links.2.says": [
-    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+    "other words changed: lost [\"SOURCE ORACLE DATABASE 19C orders 2.1 terabytes\",\"MIGRATION TOOL DATABASE MIGRATION SERVICE (DMS) AWS DMS Full load..., gained [\"orders\",\"2.1 terabytes\",\"Source Oracle Database 19c\",\"AWS DMS\",\"Full load, then sync\",\"Database Migration Service (..."
   ],
   "data change: migration-flow, saved 2026-12-07-ce84cfeece, wide, at title": [
-    "other words changed: lost [], gained [\"Shaded: live after cutover\"]"
+    "other words changed: lost [\"SOURCE ORACLE DATABASE 19C orders 2.1 terabytes\",\"MIGRATION TOOL DATABASE MIGRATION SERVICE (DMS) AWS DMS Full load..., gained [\"orders\",\"2.1 terabytes\",\"Source Oracle Database 19c\",\"AWS DMS\",\"Full load, then sync\",\"Database Migration Service (..."
   ],
   "data change: multi-region-failover, saved 2026-12-07-ce84cfeece, standard, at links.1.says": [
     "other words changed: lost [\"Global routing\",\"LOAD BALANCER Front Door\",\"Web tier\",\"KUBERNETES Shop East\",\"KUBERNETES Shop West\",\"Data tier\",\"DA..., gained [\"East US 2 primary offline\",\"Shop East\",\"Kubernetes\",\"Azure SQL East\",\"Database\",\"Shop West\",\"Kubernetes\",\"Azure SQL..."
@@ -4904,5 +4906,522 @@
   ],
   "data change: deployment-view, saved 2026-12-07-ce84cfeece, standard, at links.0.over": [
     "other words changed: lost [\"Dashed frame: deployment node (×n = instance count)\",\"Card: container instance\",\"CONTAINER Web application (Java) S..., gained [\"Web application (Java)\",\"Serves pages 1 container instance per host\",\"API application (Java)\",\"Runs the API 1 conta..."
+  ],
+  "data change: iot-edge, saved 2026-12-07-ce84cfeece, wide, at title": [
+    "other words changed: lost [\"DEVICE GROUP Vibration sensors On 12 pumps\",\"DEVICE GROUP Temperature sensors On 8 motors\",\"GATEWAY Line 3 gateway ..., gained [\"AWS IoT Core\",\"Routes to Timestream, Ingestion\",\"Vibration sensors\",\"On 12 pumps\",\"Temperature sensors\",\"On 8 motor..."
+  ],
+  "data change: iot-edge, saved 2026-12-07-ce84cfeece, wide, at subtitle": [
+    "other words changed: lost [\"DEVICE GROUP Vibration sensors On 12 pumps\",\"DEVICE GROUP Temperature sensors On 8 motors\",\"GATEWAY Line 3 gateway ..., gained [\"AWS IoT Core\",\"Routes to Timestream, Ingestion\",\"Vibration sensors\",\"On 12 pumps\",\"Temperature sensors\",\"On 8 motor..."
+  ],
+  "data change: iot-edge, saved 2026-12-07-ce84cfeece, wide, at elements.0.does": [
+    "other words changed: lost [\"DEVICE GROUP Temperature sensors On 8 motors\",\"GATEWAY Line 3 gateway Buffers 24 hours\",\"INGESTION AWS IoT Core Rou..., gained [\"AWS IoT Core\",\"Routes to Timestream, Ingestion\",\"Vibration sensors\",\"Temperature sensors\",\"On 8 motors\",\"Line 3 gat..."
+  ],
+  "data change: iot-edge, saved 2026-12-07-ce84cfeece, wide, at elements.1.does": [
+    "other words changed: lost [\"DEVICE GROUP Vibration sensors On 12 pumps\",\"GATEWAY Line 3 gateway Buffers 24 hours\",\"INGESTION AWS IoT Core Route..., gained [\"AWS IoT Core\",\"Routes to Timestream, Ingestion\",\"Vibration sensors\",\"On 12 pumps\",\"Temperature sensors\",\"Line 3 gat..."
+  ],
+  "data change: iot-edge, saved 2026-12-07-ce84cfeece, wide, at elements.2.layer": [
+    "other words changed: lost [\"DEVICE GROUP Vibration sensors On 12 pumps\",\"DEVICE GROUP Temperature sensors On 8 motors\",\"GATEWAY Line 3 gateway ..., gained [\"AWS IoT Core\",\"Routes to Timestream, Ingestion\",\"Vibration sensors\",\"On 12 pumps\",\"Temperature sensors\",\"On 8 motor..."
+  ],
+  "data change: iot-edge, saved 2026-12-07-ce84cfeece, wide, at elements.2.does": [
+    "other words changed: lost [\"DEVICE GROUP Vibration sensors On 12 pumps\",\"DEVICE GROUP Temperature sensors On 8 motors\",\"INGESTION AWS IoT Core ..., gained [\"AWS IoT Core\",\"Routes to Timestream, Ingestion\",\"Vibration sensors\",\"On 12 pumps\",\"Temperature sensors\",\"On 8 motor..."
+  ],
+  "data change: iot-edge, saved 2026-12-07-ce84cfeece, wide, at elements.3.layer": [
+    "other words changed: lost [\"DEVICE GROUP Vibration sensors On 12 pumps\",\"DEVICE GROUP Temperature sensors On 8 motors\",\"GATEWAY Line 3 gateway ..., gained [\"AWS IoT Core\",\"Routes to Timestream, Ingestion\",\"Vibration sensors\",\"On 12 pumps\",\"Temperature sensors\",\"On 8 motor..."
+  ],
+  "data change: iot-edge, saved 2026-12-07-ce84cfeece, wide, at elements.3.does": [
+    "other words changed: lost [\"DEVICE GROUP Vibration sensors On 12 pumps\",\"DEVICE GROUP Temperature sensors On 8 motors\",\"GATEWAY Line 3 gateway ..., gained [\"AWS IoT Core\",\"Vibration sensors\",\"On 12 pumps\",\"Temperature sensors\",\"On 8 motors\",\"Line 3 gateway\",\"Buffers 24 ho..."
+  ],
+  "data change: iot-edge, saved 2026-12-07-ce84cfeece, wide, at links.0.says": [
+    "other words changed: lost [\"DEVICE GROUP Vibration sensors On 12 pumps\",\"DEVICE GROUP Temperature sensors On 8 motors\",\"GATEWAY Line 3 gateway ..., gained [\"AWS IoT Core\",\"Routes to Timestream, Ingestion\",\"Vibration sensors\",\"On 12 pumps\",\"Temperature sensors\",\"On 8 motor..."
+  ],
+  "data change: iot-edge, saved 2026-12-07-ce84cfeece, wide, at links.1.says": [
+    "other words changed: lost [\"DEVICE GROUP Vibration sensors On 12 pumps\",\"DEVICE GROUP Temperature sensors On 8 motors\",\"GATEWAY Line 3 gateway ..., gained [\"AWS IoT Core\",\"Routes to Timestream, Ingestion\",\"Vibration sensors\",\"On 12 pumps\",\"Temperature sensors\",\"On 8 motor..."
+  ],
+  "data change: iot-edge, saved 2026-12-07-ce84cfeece, wide, at links.2.says": [
+    "other words changed: lost [\"DEVICE GROUP Vibration sensors On 12 pumps\",\"DEVICE GROUP Temperature sensors On 8 motors\",\"GATEWAY Line 3 gateway ..., gained [\"AWS IoT Core\",\"Routes to Timestream, Ingestion\",\"Vibration sensors\",\"On 12 pumps\",\"Temperature sensors\",\"On 8 motor..."
+  ],
+  "data change: agent-architecture, saved 2026-12-07-ce84cfeece, wide, at title": [
+    "other words changed: lost [\"CHANNEL Support chat Sends prompts\",\"GUARDRAIL BEDROCK Content filter Screens prompts\",\"MEMORY DYNAMODB Session mem..., gained [\"Support chat\",\"Sends prompts\",\"Channel\",\"Content filter\",\"Screens prompts\",\"Guardrail, Bedrock\",\"Session memory\",\"K..."
+  ],
+  "data change: agent-architecture, saved 2026-12-07-ce84cfeece, wide, at elements.0.layer": [
+    "other words changed: lost [\"CHANNEL Support chat Sends prompts\",\"GUARDRAIL BEDROCK Content filter Screens prompts\",\"MEMORY DYNAMODB Session mem..., gained [\"Support chat\",\"Sends prompts\",\"Channel\",\"Content filter\",\"Screens prompts\",\"Guardrail, Bedrock\",\"Session memory\",\"K..."
+  ],
+  "data change: agent-architecture, saved 2026-12-07-ce84cfeece, wide, at elements.0.does": [
+    "other words changed: lost [\"GUARDRAIL BEDROCK Content filter Screens prompts\",\"MEMORY DYNAMODB Session memory Keeps order history\",\"AGENT AGENT..., gained [\"Support chat\",\"Channel\",\"Content filter\",\"Screens prompts\",\"Guardrail, Bedrock\",\"Session memory\",\"Keeps order histo..."
+  ],
+  "data change: agent-architecture, saved 2026-12-07-ce84cfeece, wide, at elements.1.does": [
+    "other words changed: lost [\"CHANNEL Support chat Sends prompts\",\"MEMORY DYNAMODB Session memory Keeps order history\",\"AGENT AGENTCORE Support a..., gained [\"Support chat\",\"Sends prompts\",\"Channel\",\"Content filter\",\"Guardrail, Bedrock\",\"Session memory\",\"Keeps order history..."
+  ],
+  "data change: agent-architecture, saved 2026-12-07-ce84cfeece, wide, at elements.2.does": [
+    "other words changed: lost [\"CHANNEL Support chat Sends prompts\",\"GUARDRAIL BEDROCK Content filter Screens prompts\",\"AGENT AGENTCORE Support age..., gained [\"Support chat\",\"Sends prompts\",\"Channel\",\"Content filter\",\"Screens prompts\",\"Guardrail, Bedrock\",\"Session memory\",\"D..."
+  ],
+  "data change: agent-architecture, saved 2026-12-07-ce84cfeece, wide, at elements.3.does": [
+    "other words changed: lost [\"CHANNEL Support chat Sends prompts\",\"GUARDRAIL BEDROCK Content filter Screens prompts\",\"MEMORY DYNAMODB Session mem..., gained [\"Support chat\",\"Sends prompts\",\"Channel\",\"Content filter\",\"Screens prompts\",\"Guardrail, Bedrock\",\"Session memory\",\"K..."
+  ],
+  "data change: agent-architecture, saved 2026-12-07-ce84cfeece, wide, at elements.4.does": [
+    "other words changed: lost [\"CHANNEL Support chat Sends prompts\",\"GUARDRAIL BEDROCK Content filter Screens prompts\",\"MEMORY DYNAMODB Session mem..., gained [\"Support chat\",\"Sends prompts\",\"Channel\",\"Content filter\",\"Screens prompts\",\"Guardrail, Bedrock\",\"Session memory\",\"K..."
+  ],
+  "data change: agent-architecture, saved 2026-12-07-ce84cfeece, wide, at elements.5.does": [
+    "other words changed: lost [\"CHANNEL Support chat Sends prompts\",\"GUARDRAIL BEDROCK Content filter Screens prompts\",\"MEMORY DYNAMODB Session mem..., gained [\"Support chat\",\"Sends prompts\",\"Channel\",\"Content filter\",\"Screens prompts\",\"Guardrail, Bedrock\",\"Session memory\",\"K..."
+  ],
+  "data change: queue-workers, saved 2026-12-07-ce84cfeece, wide, at title": [
+    "other words changed: lost [\"QUEUE · SERVICE BUS invoice-jobs\",\"WORKER · APP SERVICE Worker 1\",\"WORKER · APP SERVICE Worker 2\",\"QUEUE · SERVICE ..., gained [\"Worker 1\",\"App Service\",\"Worker 2\",\"App Service\",\"invoice-jobs\",\"Service Bus\",\"invoice-dead-letter\",\"Queue, Service..."
+  ],
+  "data change: agent-architecture, saved 2026-12-07-ce84cfeece, wide, at links.0.says": [
+    "other words changed: lost [\"CHANNEL Support chat Sends prompts\",\"GUARDRAIL BEDROCK Content filter Screens prompts\",\"MEMORY DYNAMODB Session mem..., gained [\"Support chat\",\"Sends prompts\",\"Channel\",\"Content filter\",\"Screens prompts\",\"Guardrail, Bedrock\",\"Session memory\",\"K..."
+  ],
+  "data change: queue-workers, saved 2026-12-07-ce84cfeece, wide, at elements.0.layer": [
+    "other words changed: lost [\"QUEUE · SERVICE BUS invoice-jobs\",\"WORKER · APP SERVICE Worker 1\",\"WORKER · APP SERVICE Worker 2\",\"QUEUE · SERVICE ..., gained [\"Worker 1\",\"App Service\",\"Worker 2\",\"App Service\",\"invoice-jobs\",\"invoice-dead-letter\",\"Queue, Service Bus\"]"
+  ],
+  "data change: agent-architecture, saved 2026-12-07-ce84cfeece, wide, at links.0.over": [
+    "other words changed: lost [\"CHANNEL Support chat Sends prompts\",\"GUARDRAIL BEDROCK Content filter Screens prompts\",\"MEMORY DYNAMODB Session mem..., gained [\"Support chat\",\"Sends prompts\",\"Channel\",\"Content filter\",\"Screens prompts\",\"Guardrail, Bedrock\",\"Session memory\",\"K..."
+  ],
+  "data change: queue-workers, saved 2026-12-07-ce84cfeece, wide, at elements.3.layer": [
+    "other words changed: lost [\"QUEUE · SERVICE BUS invoice-jobs\",\"WORKER · APP SERVICE Worker 1\",\"WORKER · APP SERVICE Worker 2\",\"QUEUE · SERVICE ..., gained [\"Worker 1\",\"App Service\",\"Worker 2\",\"App Service\",\"invoice-jobs\",\"Service Bus\",\"invoice-dead-letter\",\"Queue, Service..."
+  ],
+  "data change: agent-architecture, saved 2026-12-07-ce84cfeece, wide, at links.1.says": [
+    "other words changed: lost [\"CHANNEL Support chat Sends prompts\",\"GUARDRAIL BEDROCK Content filter Screens prompts\",\"MEMORY DYNAMODB Session mem..., gained [\"Support chat\",\"Sends prompts\",\"Channel\",\"Content filter\",\"Screens prompts\",\"Guardrail, Bedrock\",\"Session memory\",\"K..."
+  ],
+  "data change: agent-architecture, saved 2026-12-07-ce84cfeece, wide, at links.2.says": [
+    "other words changed: lost [\"CHANNEL Support chat Sends prompts\",\"GUARDRAIL BEDROCK Content filter Screens prompts\",\"MEMORY DYNAMODB Session mem..., gained [\"Support chat\",\"Sends prompts\",\"Channel\",\"Content filter\",\"Screens prompts\",\"Guardrail, Bedrock\",\"Session memory\",\"K..."
+  ],
+  "data change: agent-architecture, saved 2026-12-07-ce84cfeece, wide, at links.3.says": [
+    "other words changed: lost [\"CHANNEL Support chat Sends prompts\",\"GUARDRAIL BEDROCK Content filter Screens prompts\",\"MEMORY DYNAMODB Session mem..., gained [\"Support chat\",\"Sends prompts\",\"Channel\",\"Content filter\",\"Screens prompts\",\"Guardrail, Bedrock\",\"Session memory\",\"K..."
+  ],
+  "data change: agent-architecture, saved 2026-12-07-ce84cfeece, wide, at links.4.says": [
+    "other words changed: lost [\"CHANNEL Support chat Sends prompts\",\"GUARDRAIL BEDROCK Content filter Screens prompts\",\"MEMORY DYNAMODB Session mem..., gained [\"Support chat\",\"Sends prompts\",\"Channel\",\"Content filter\",\"Screens prompts\",\"Guardrail, Bedrock\",\"Session memory\",\"K..."
+  ],
+  "data change: agent-architecture, saved 2026-12-07-ce84cfeece, wide, at links.5.says": [
+    "other words changed: lost [\"CHANNEL Support chat Sends prompts\",\"GUARDRAIL BEDROCK Content filter Screens prompts\",\"MEMORY DYNAMODB Session mem..., gained [\"Support chat\",\"Sends prompts\",\"Channel\",\"Content filter\",\"Screens prompts\",\"Guardrail, Bedrock\",\"Session memory\",\"K..."
+  ],
+  "data change: agent-architecture, saved 2026-12-07-ce84cfeece, wide, at links.6.says": [
+    "other words changed: lost [\"CHANNEL Support chat Sends prompts\",\"GUARDRAIL BEDROCK Content filter Screens prompts\",\"MEMORY DYNAMODB Session mem..., gained [\"Support chat\",\"Sends prompts\",\"Channel\",\"Content filter\",\"Screens prompts\",\"Guardrail, Bedrock\",\"Session memory\",\"K..."
+  ],
+  "data change: rag-pipeline, saved 2026-12-07-ce84cfeece, wide, at title": [
+    "other words changed: lost [\"CORPUS · AMAZON S3 Policies\",\"APP · AMPLIFY Chat app Asks questions\",\"JOB · BEDROCK Indexing job Chunks and embeds\"..., gained [\"Policies\",\"Corpus, Amazon S3\",\"Chat app\",\"Asks questions\",\"Amplify\",\"Indexing job\",\"Chunks and embeds\",\"Bedrock\",\"Q..."
+  ],
+  "data change: rag-pipeline, saved 2026-12-07-ce84cfeece, wide, at elements.1.does": [
+    "other words changed: lost [\"CORPUS · AMAZON S3 Policies\",\"JOB · BEDROCK Indexing job Chunks and embeds\",\"SERVICE · LAMBDA Query service Builds ..., gained [\"Policies\",\"Corpus, Amazon S3\",\"Chat app\",\"Amplify\",\"Indexing job\",\"Chunks and embeds\",\"Bedrock\",\"Query service\",\"Bu..."
+  ],
+  "data change: rag-pipeline, saved 2026-12-07-ce84cfeece, wide, at elements.2.does": [
+    "other words changed: lost [\"CORPUS · AMAZON S3 Policies\",\"APP · AMPLIFY Chat app Asks questions\",\"SERVICE · LAMBDA Query service Builds prompt\"..., gained [\"Policies\",\"Corpus, Amazon S3\",\"Chat app\",\"Asks questions\",\"Amplify\",\"Indexing job\",\"Bedrock\",\"Query service\",\"Build..."
+  ],
+  "data change: rag-pipeline, saved 2026-12-07-ce84cfeece, wide, at elements.3.does": [
+    "other words changed: lost [\"CORPUS · AMAZON S3 Policies\",\"APP · AMPLIFY Chat app Asks questions\",\"JOB · BEDROCK Indexing job Chunks and embeds\"..., gained [\"Policies\",\"Corpus, Amazon S3\",\"Chat app\",\"Asks questions\",\"Amplify\",\"Indexing job\",\"Chunks and embeds\",\"Bedrock\",\"Q..."
+  ],
+  "data change: rag-pipeline, saved 2026-12-07-ce84cfeece, wide, at elements.4.does": [
+    "other words changed: lost [\"CORPUS · AMAZON S3 Policies\",\"APP · AMPLIFY Chat app Asks questions\",\"JOB · BEDROCK Indexing job Chunks and embeds\"..., gained [\"Policies\",\"Corpus, Amazon S3\",\"Chat app\",\"Asks questions\",\"Amplify\",\"Indexing job\",\"Chunks and embeds\",\"Bedrock\",\"Q..."
+  ],
+  "data change: rag-pipeline, saved 2026-12-07-ce84cfeece, wide, at elements.5.does": [
+    "other words changed: lost [\"CORPUS · AMAZON S3 Policies\",\"APP · AMPLIFY Chat app Asks questions\",\"JOB · BEDROCK Indexing job Chunks and embeds\"..., gained [\"Policies\",\"Corpus, Amazon S3\",\"Chat app\",\"Asks questions\",\"Amplify\",\"Indexing job\",\"Chunks and embeds\",\"Bedrock\",\"Q..."
+  ],
+  "data change: rag-pipeline, saved 2026-12-07-ce84cfeece, wide, at links.0.says": [
+    "other words changed: lost [\"CORPUS · AMAZON S3 Policies\",\"APP · AMPLIFY Chat app Asks questions\",\"JOB · BEDROCK Indexing job Chunks and embeds\"..., gained [\"Policies\",\"Corpus, Amazon S3\",\"Chat app\",\"Asks questions\",\"Amplify\",\"Indexing job\",\"Chunks and embeds\",\"Bedrock\",\"Q..."
+  ],
+  "data change: rag-pipeline, saved 2026-12-07-ce84cfeece, wide, at links.1.says": [
+    "other words changed: lost [\"CORPUS · AMAZON S3 Policies\",\"APP · AMPLIFY Chat app Asks questions\",\"JOB · BEDROCK Indexing job Chunks and embeds\"..., gained [\"Policies\",\"Corpus, Amazon S3\",\"Chat app\",\"Asks questions\",\"Amplify\",\"Indexing job\",\"Chunks and embeds\",\"Bedrock\",\"Q..."
+  ],
+  "data change: rag-pipeline, saved 2026-12-07-ce84cfeece, wide, at links.2.says": [
+    "other words changed: lost [\"CORPUS · AMAZON S3 Policies\",\"APP · AMPLIFY Chat app Asks questions\",\"JOB · BEDROCK Indexing job Chunks and embeds\"..., gained [\"Policies\",\"Corpus, Amazon S3\",\"Chat app\",\"Asks questions\",\"Amplify\",\"Indexing job\",\"Chunks and embeds\",\"Bedrock\",\"Q..."
+  ],
+  "data change: rag-pipeline, saved 2026-12-07-ce84cfeece, wide, at links.3.says": [
+    "other words changed: lost [\"CORPUS · AMAZON S3 Policies\",\"APP · AMPLIFY Chat app Asks questions\",\"JOB · BEDROCK Indexing job Chunks and embeds\"..., gained [\"Policies\",\"Corpus, Amazon S3\",\"Chat app\",\"Asks questions\",\"Amplify\",\"Indexing job\",\"Chunks and embeds\",\"Bedrock\",\"Q..."
+  ],
+  "data change: rag-pipeline, saved 2026-12-07-ce84cfeece, wide, at links.4.says": [
+    "other words changed: lost [\"CORPUS · AMAZON S3 Policies\",\"APP · AMPLIFY Chat app Asks questions\",\"JOB · BEDROCK Indexing job Chunks and embeds\"..., gained [\"Policies\",\"Corpus, Amazon S3\",\"Chat app\",\"Asks questions\",\"Amplify\",\"Indexing job\",\"Chunks and embeds\",\"Bedrock\",\"Q..."
+  ],
+  "data change: rag-pipeline, saved 2026-12-07-ce84cfeece, wide, at links.5.says": [
+    "other words changed: lost [\"CORPUS · AMAZON S3 Policies\",\"APP · AMPLIFY Chat app Asks questions\",\"JOB · BEDROCK Indexing job Chunks and embeds\"..., gained [\"Policies\",\"Corpus, Amazon S3\",\"Chat app\",\"Asks questions\",\"Amplify\",\"Indexing job\",\"Chunks and embeds\",\"Bedrock\",\"Q..."
+  ],
+  "data change: agent-architecture, saved 2026-12-07-ce84cfeece, standard, at title": [
+    "other words changed: lost [\"GUARDRAIL BEDROCK Content filter Screens prompts\",\"MEMORY DYNAMODB Session memory Keeps order history\",\"AGENT AGENT..., gained [\"Content filter\",\"Screens prompts\",\"Guardrail, Bedrock\",\"Session memory\",\"Keeps order history\",\"DynamoDB\",\"Support a..."
+  ],
+  "data change: agent-architecture, saved 2026-12-07-ce84cfeece, standard, at elements.1.does": [
+    "other words changed: lost [\"MEMORY DYNAMODB Session memory Keeps order history\",\"AGENT AGENTCORE Support agent Decides next step\",\"MODEL · CLAU..., gained [\"Content filter\",\"Guardrail, Bedrock\",\"Session memory\",\"Keeps order history\",\"DynamoDB\",\"Support agent\",\"Decides nex..."
+  ],
+  "data change: agent-architecture, saved 2026-12-07-ce84cfeece, standard, at elements.2.does": [
+    "other words changed: lost [\"GUARDRAIL BEDROCK Content filter Screens prompts\",\"AGENT AGENTCORE Support agent Decides next step\",\"MODEL · CLAUDE..., gained [\"Content filter\",\"Screens prompts\",\"Guardrail, Bedrock\",\"Session memory\",\"DynamoDB\",\"Support agent\",\"Decides next st..."
+  ],
+  "data change: agent-architecture, saved 2026-12-07-ce84cfeece, standard, at elements.3.does": [
+    "other words changed: lost [\"GUARDRAIL BEDROCK Content filter Screens prompts\",\"MEMORY DYNAMODB Session memory Keeps order history\",\"MODEL · CLA..., gained [\"Content filter\",\"Screens prompts\",\"Guardrail, Bedrock\",\"Session memory\",\"Keeps order history\",\"DynamoDB\",\"Support a..."
+  ],
+  "data change: mlops-lifecycle, saved 2026-12-07-ce84cfeece, wide, at title": [
+    "other words changed: lost [\"DATASET Churn data v12 Frozen copy\",\"TRAINING Training job Builds model v8\",\"MONITOR Drift monitor Compares v12\",\"R..., gained [\"Churn data v12\",\"Frozen copy\",\"Dataset\",\"Training job\",\"Builds model v8\",\"Drift monitor\",\"Compares v12\",\"Model regi..."
+  ],
+  "data change: agent-architecture, saved 2026-12-07-ce84cfeece, standard, at elements.4.does": [
+    "other words changed: lost [\"GUARDRAIL BEDROCK Content filter Screens prompts\",\"MEMORY DYNAMODB Session memory Keeps order history\",\"AGENT AGENT..., gained [\"Content filter\",\"Screens prompts\",\"Guardrail, Bedrock\",\"Session memory\",\"Keeps order history\",\"DynamoDB\",\"Support a..."
+  ],
+  "data change: mlops-lifecycle, saved 2026-12-07-ce84cfeece, wide, at elements.0.layer": [
+    "other words changed: lost [\"DATASET Churn data v12 Frozen copy\",\"TRAINING Training job Builds model v8\",\"MONITOR Drift monitor Compares v12\",\"R..., gained [\"Churn data v12\",\"Frozen copy\",\"Dataset\",\"Training job\",\"Builds model v8\",\"Drift monitor\",\"Compares v12\",\"Model regi..."
+  ],
+  "data change: agent-architecture, saved 2026-12-07-ce84cfeece, standard, at elements.5.does": [
+    "other words changed: lost [\"GUARDRAIL BEDROCK Content filter Screens prompts\",\"MEMORY DYNAMODB Session memory Keeps order history\",\"AGENT AGENT..., gained [\"Content filter\",\"Screens prompts\",\"Guardrail, Bedrock\",\"Session memory\",\"Keeps order history\",\"DynamoDB\",\"Support a..."
+  ],
+  "data change: mlops-lifecycle, saved 2026-12-07-ce84cfeece, wide, at elements.0.does": [
+    "other words changed: lost [\"TRAINING Training job Builds model v8\",\"MONITOR Drift monitor Compares v12\",\"REGISTRY Model registry churn-prod\",\"E..., gained [\"Churn data v12\",\"Dataset\",\"Training job\",\"Builds model v8\",\"Drift monitor\",\"Compares v12\",\"Model registry\",\"churn-p..."
+  ],
+  "data change: agent-architecture, saved 2026-12-07-ce84cfeece, standard, at links.1.says": [
+    "other words changed: lost [\"GUARDRAIL BEDROCK Content filter Screens prompts\",\"MEMORY DYNAMODB Session memory Keeps order history\",\"AGENT AGENT..., gained [\"Content filter\",\"Screens prompts\",\"Guardrail, Bedrock\",\"Session memory\",\"Keeps order history\",\"DynamoDB\",\"Support a..."
+  ],
+  "data change: mlops-lifecycle, saved 2026-12-07-ce84cfeece, wide, at elements.1.does": [
+    "other words changed: lost [\"DATASET Churn data v12 Frozen copy\",\"MONITOR Drift monitor Compares v12\",\"REGISTRY Model registry churn-prod\",\"ENDP..., gained [\"Churn data v12\",\"Frozen copy\",\"Dataset\",\"Training job\",\"Drift monitor\",\"Compares v12\",\"Model registry\",\"churn-prod\"..."
+  ],
+  "data change: agent-architecture, saved 2026-12-07-ce84cfeece, standard, at links.2.says": [
+    "other words changed: lost [\"GUARDRAIL BEDROCK Content filter Screens prompts\",\"MEMORY DYNAMODB Session memory Keeps order history\",\"AGENT AGENT..., gained [\"Content filter\",\"Screens prompts\",\"Guardrail, Bedrock\",\"Session memory\",\"Keeps order history\",\"DynamoDB\",\"Support a..."
+  ],
+  "data change: mlops-lifecycle, saved 2026-12-07-ce84cfeece, wide, at elements.2.does": [
+    "other words changed: lost [\"DATASET Churn data v12 Frozen copy\",\"TRAINING Training job Builds model v8\",\"REGISTRY Model registry churn-prod\",\"E..., gained [\"Churn data v12\",\"Frozen copy\",\"Dataset\",\"Training job\",\"Builds model v8\",\"Drift monitor\",\"Model registry\",\"churn-pr..."
+  ],
+  "data change: agent-architecture, saved 2026-12-07-ce84cfeece, standard, at links.3.says": [
+    "old words kept: Agent architecture/System/Support agent to Reasoning model shows Plan request Bedrock, expected \"New words\"",
+    "other words changed: lost [\"GUARDRAIL BEDROCK Content filter Screens prompts\",\"MEMORY DYNAMODB Session memory Keeps order history\",\"AGENT AGENT..., gained [\"Content filter\",\"Screens prompts\",\"Guardrail, Bedrock\",\"Session memory\",\"Keeps order history\",\"DynamoDB\",\"Support a..."
+  ],
+  "data change: mlops-lifecycle, saved 2026-12-07-ce84cfeece, wide, at elements.3.does": [
+    "other words changed: lost [\"DATASET Churn data v12 Frozen copy\",\"TRAINING Training job Builds model v8\",\"MONITOR Drift monitor Compares v12\",\"E..., gained [\"Churn data v12\",\"Frozen copy\",\"Dataset\",\"Training job\",\"Builds model v8\",\"Drift monitor\",\"Compares v12\",\"Model regi..."
+  ],
+  "data change: agent-architecture, saved 2026-12-07-ce84cfeece, standard, at links.4.says": [
+    "old words kept: Agent architecture/System/Support agent to Order lookup shows Order ID call Lambda, expected \"New words\"",
+    "other words changed: lost [\"GUARDRAIL BEDROCK Content filter Screens prompts\",\"MEMORY DYNAMODB Session memory Keeps order history\",\"AGENT AGENT..., gained [\"Content filter\",\"Screens prompts\",\"Guardrail, Bedrock\",\"Session memory\",\"Keeps order history\",\"DynamoDB\",\"Support a..."
+  ],
+  "data change: mlops-lifecycle, saved 2026-12-07-ce84cfeece, wide, at elements.4.does": [
+    "other words changed: lost [\"DATASET Churn data v12 Frozen copy\",\"TRAINING Training job Builds model v8\",\"MONITOR Drift monitor Compares v12\",\"R..., gained [\"Churn data v12\",\"Frozen copy\",\"Dataset\",\"Training job\",\"Builds model v8\",\"Drift monitor\",\"Compares v12\",\"Model regi..."
+  ],
+  "data change: agent-architecture, saved 2026-12-07-ce84cfeece, standard, at links.5.says": [
+    "other words changed: lost [\"GUARDRAIL BEDROCK Content filter Screens prompts\",\"MEMORY DYNAMODB Session memory Keeps order history\",\"AGENT AGENT..., gained [\"Content filter\",\"Screens prompts\",\"Guardrail, Bedrock\",\"Session memory\",\"Keeps order history\",\"DynamoDB\",\"Support a..."
+  ],
+  "data change: agent-architecture, saved 2026-12-07-ce84cfeece, standard, at links.6.says": [
+    "other words changed: lost [\"GUARDRAIL BEDROCK Content filter Screens prompts\",\"MEMORY DYNAMODB Session memory Keeps order history\",\"AGENT AGENT..., gained [\"Content filter\",\"Screens prompts\",\"Guardrail, Bedrock\",\"Session memory\",\"Keeps order history\",\"DynamoDB\",\"Support a..."
+  ],
+  "data change: mlops-lifecycle, saved 2026-12-07-ce84cfeece, wide, at links.0.over": [
+    "other words changed: lost [\"DATASET Churn data v12 Frozen copy\",\"TRAINING Training job Builds model v8\",\"MONITOR Drift monitor Compares v12\",\"R..., gained [\"Churn data v12\",\"Frozen copy\",\"Dataset\",\"Training job\",\"Builds model v8\",\"Drift monitor\",\"Compares v12\",\"Model regi..."
+  ],
+  "data change: ci-cd-pipeline, saved 2026-12-07-ce84cfeece, wide, at title": [
+    "other words changed: lost [\"JENKINS Image build GitLab cart 3f9c2a1\",\"JENKINS Unit tests All 1,240 pass\",\"DOCKER Image scan Finds 0 flaws\",\"KUB..., gained [\"Source\",\"cart\",\"Commit 3f9c2a1\",\"GitLab\",\"Image build\",\"Tags cart:2.4\",\"Jenkins\",\"Unit tests\",\"All 1,240 pass\",\"Jen..."
+  ],
+  "data change: mlops-lifecycle, saved 2026-12-07-ce84cfeece, wide, at links.1.over": [
+    "other words changed: lost [\"DATASET Churn data v12 Frozen copy\",\"TRAINING Training job Builds model v8\",\"MONITOR Drift monitor Compares v12\",\"R..., gained [\"Churn data v12\",\"Frozen copy\",\"Dataset\",\"Training job\",\"Builds model v8\",\"Drift monitor\",\"Compares v12\",\"Model regi..."
+  ],
+  "data change: ci-cd-pipeline, saved 2026-12-07-ce84cfeece, wide, at elements.0.technology": [
+    "other words changed: lost [\"JENKINS Unit tests All 1,240 pass\",\"DOCKER Image scan Finds 0 flaws\",\"KUBERNETES Staging Runs cart:2.4\",\"KUBERNETES..., gained [\"Source\",\"cart\",\"Commit 3f9c2a1\",\"Image build\",\"Tags cart:2.4\",\"Jenkins\",\"Unit tests\",\"All 1,240 pass\",\"Jenkins\",\"Im..."
+  ],
+  "data change: mlops-lifecycle, saved 2026-12-07-ce84cfeece, wide, at links.2.over": [
+    "other words changed: lost [\"DATASET Churn data v12 Frozen copy\",\"TRAINING Training job Builds model v8\",\"MONITOR Drift monitor Compares v12\",\"R..., gained [\"Churn data v12\",\"Frozen copy\",\"Dataset\",\"Training job\",\"Builds model v8\",\"Drift monitor\",\"Compares v12\",\"Model regi..."
+  ],
+  "data change: ci-cd-pipeline, saved 2026-12-07-ce84cfeece, wide, at elements.2.does": [
+    "other words changed: lost [\"JENKINS Image build GitLab cart 3f9c2a1\",\"DOCKER Image scan Finds 0 flaws\",\"KUBERNETES Staging Runs cart:2.4\",\"KUBE..., gained [\"Source\",\"cart\",\"Commit 3f9c2a1\",\"GitLab\",\"Image build\",\"Tags cart:2.4\",\"Jenkins\",\"Unit tests\",\"Jenkins\",\"Image scan..."
+  ],
+  "data change: mlops-lifecycle, saved 2026-12-07-ce84cfeece, wide, at links.3.says": [
+    "other words changed: lost [\"DATASET Churn data v12 Frozen copy\",\"TRAINING Training job Builds model v8\",\"MONITOR Drift monitor Compares v12\",\"R..., gained [\"Churn data v12\",\"Frozen copy\",\"Dataset\",\"Training job\",\"Builds model v8\",\"Drift monitor\",\"Compares v12\",\"Model regi..."
+  ],
+  "data change: ci-cd-pipeline, saved 2026-12-07-ce84cfeece, wide, at elements.3.does": [
+    "other words changed: lost [\"JENKINS Image build GitLab cart 3f9c2a1\",\"JENKINS Unit tests All 1,240 pass\",\"KUBERNETES Staging Runs cart:2.4\",\"KU..., gained [\"Source\",\"cart\",\"Commit 3f9c2a1\",\"GitLab\",\"Image build\",\"Tags cart:2.4\",\"Jenkins\",\"Unit tests\",\"All 1,240 pass\",\"Jen..."
+  ],
+  "data change: mlops-lifecycle, saved 2026-12-07-ce84cfeece, wide, at links.3.over": [
+    "other words changed: lost [\"DATASET Churn data v12 Frozen copy\",\"TRAINING Training job Builds model v8\",\"MONITOR Drift monitor Compares v12\",\"R..., gained [\"Churn data v12\",\"Frozen copy\",\"Dataset\",\"Training job\",\"Builds model v8\",\"Drift monitor\",\"Compares v12\",\"Model regi..."
+  ],
+  "data change: mlops-lifecycle, saved 2026-12-07-ce84cfeece, wide, at links.4.over": [
+    "other words changed: lost [\"DATASET Churn data v12 Frozen copy\",\"TRAINING Training job Builds model v8\",\"MONITOR Drift monitor Compares v12\",\"R..., gained [\"Churn data v12\",\"Frozen copy\",\"Dataset\",\"Training job\",\"Builds model v8\",\"Drift monitor\",\"Compares v12\",\"Model regi..."
+  ],
+  "data change: ci-cd-pipeline, saved 2026-12-07-ce84cfeece, wide, at links.1.says": [
+    "other words changed: lost [\"JENKINS Image build GitLab cart 3f9c2a1\",\"JENKINS Unit tests All 1,240 pass\",\"DOCKER Image scan Finds 0 flaws\",\"KUB..., gained [\"Source\",\"cart\",\"Commit 3f9c2a1\",\"GitLab\",\"Image build\",\"Tags cart:2.4\",\"Jenkins\",\"Unit tests\",\"All 1,240 pass\",\"Jen..."
+  ],
+  "data change: multi-agent-system, saved 2026-12-07-ce84cfeece, wide, at title": [
+    "other words changed: lost [\"ORCHESTRATOR Planning lead\",\"Demand\",\"SPECIALIST AGENT Demand analyst Builds the sales forecast\",\"Stock\",\"SPECIALIS..., gained [\"Orchestrator\",\"Planning lead\",\"Specialists\",\"Demand analyst\",\"Builds the sales forecast\",\"Stock planner\",\"Finds sto..."
+  ],
+  "data change: multi-agent-system, saved 2026-12-07-ce84cfeece, wide, at elements.1.does": [
+    "other words changed: lost [\"ORCHESTRATOR Planning lead\",\"Demand\",\"Stock\",\"SPECIALIST AGENT Stock planner Finds stock gaps\",\"SHARED MEMORY Task ..., gained [\"Orchestrator\",\"Planning lead\",\"Specialists\",\"Demand analyst\",\"Stock planner\",\"Finds stock gaps\",\"Shared memory\",\"Ta..."
+  ],
+  "data change: ci-cd-pipeline, saved 2026-12-07-ce84cfeece, wide, at links.2.says": [
+    "other words changed: lost [\"JENKINS Image build GitLab cart 3f9c2a1\",\"JENKINS Unit tests All 1,240 pass\",\"DOCKER Image scan Finds 0 flaws\",\"KUB..., gained [\"Source\",\"cart\",\"Image build\",\"Unit tests\",\"Image scan\",\"Release\",\"Starts on push webhook\"]"
+  ],
+  "data change: multi-agent-system, saved 2026-12-07-ce84cfeece, wide, at elements.2.does": [
+    "other words changed: lost [\"ORCHESTRATOR Planning lead\",\"Demand\",\"SPECIALIST AGENT Demand analyst Builds the sales forecast\",\"Stock\",\"SHARED ME..., gained [\"Orchestrator\",\"Planning lead\",\"Specialists\",\"Demand analyst\",\"Builds the sales forecast\",\"Stock planner\",\"Shared me..."
+  ],
+  "data change: ci-cd-pipeline, saved 2026-12-07-ce84cfeece, wide, at links.3.says": [
+    "other words changed: lost [\"JENKINS Image build GitLab cart 3f9c2a1\",\"JENKINS Unit tests All 1,240 pass\",\"DOCKER Image scan Finds 0 flaws\",\"KUB..., gained [\"Source\",\"cart\",\"Commit 3f9c2a1\",\"GitLab\",\"Image build\",\"Tags cart:2.4\",\"Jenkins\",\"Unit tests\",\"All 1,240 pass\",\"Jen..."
+  ],
+  "data change: multi-agent-system, saved 2026-12-07-ce84cfeece, wide, at links.0.says": [
+    "old words kept: Multi-agent system/System/Planning lead to Demand analyst shows Sales forecast request task, expected \"New words\"",
+    "other words changed: lost [\"ORCHESTRATOR Planning lead\",\"Demand\",\"SPECIALIST AGENT Demand analyst Builds the sales forecast\",\"Stock\",\"SPECIALIS..., gained [\"Orchestrator\",\"Planning lead\",\"Specialists\",\"Demand analyst\",\"Builds the sales forecast\",\"Stock planner\",\"Finds sto..."
+  ],
+  "data change: ci-cd-pipeline, saved 2026-12-07-ce84cfeece, wide, at links.4.says": [
+    "other words changed: lost [\"JENKINS Image build GitLab cart 3f9c2a1\",\"JENKINS Unit tests All 1,240 pass\",\"DOCKER Image scan Finds 0 flaws\",\"KUB..., gained [\"Source\",\"cart\",\"Commit 3f9c2a1\",\"GitLab\",\"Image build\",\"Tags cart:2.4\",\"Jenkins\",\"Unit tests\",\"All 1,240 pass\",\"Jen..."
+  ],
+  "data change: multi-agent-system, saved 2026-12-07-ce84cfeece, wide, at links.2.says": [
+    "old words kept: Multi-agent system/System/Planning lead to Stock planner shows Stock gap request task, expected \"New words\"",
+    "other words changed: lost [\"ORCHESTRATOR Planning lead\",\"Demand\",\"SPECIALIST AGENT Demand analyst Builds the sales forecast\",\"Stock\",\"SPECIALIS..., gained [\"Orchestrator\",\"Planning lead\",\"Specialists\",\"Demand analyst\",\"Builds the sales forecast\",\"Stock planner\",\"Finds sto..."
+  ],
+  "data change: streaming-pipeline, saved 2026-12-07-ce84cfeece, wide, at title": [
+    "other words changed: lost [\"PRODUCER · FARGATE Click tracker\",\"PARTITION · KAFKA clickstream-0\",\"PARTITION · KAFKA clickstream-1\",\"MEMBER · FAR..., gained [\"clickstream-0\",\"Partition, Kafka\",\"clickstream-1\",\"Partition, Kafka\",\"Click tracker\",\"Fargate\",\"sessionizer-1\",\"Mem..."
+  ],
+  "data change: streaming-pipeline, saved 2026-12-07-ce84cfeece, wide, at links.0.says": [
+    "other words changed: lost [\"PRODUCER · FARGATE Click tracker\",\"PARTITION · KAFKA clickstream-0\",\"PARTITION · KAFKA clickstream-1\",\"MEMBER · FAR..., gained [\"clickstream-0\",\"Partition, Kafka\",\"clickstream-1\",\"Partition, Kafka\",\"Click tracker\",\"Fargate\",\"sessionizer-1\",\"Mem..."
+  ],
+  "data change: streaming-pipeline, saved 2026-12-07-ce84cfeece, wide, at retention": [
+    "other words changed: lost [\"PRODUCER · FARGATE Click tracker\",\"PARTITION · KAFKA clickstream-0\",\"PARTITION · KAFKA clickstream-1\",\"MEMBER · FAR..., gained [\"clickstream-0\",\"Partition, Kafka\",\"clickstream-1\",\"Partition, Kafka\",\"Click tracker\",\"Fargate\",\"sessionizer-1\",\"Mem..."
+  ],
+  "data change: observability-pipeline, saved 2026-12-07-ce84cfeece, wide, at title": [
+    "other words changed: lost [\"KUBERNETES Checkout\",\"KUBERNETES Web pods\",\"KUBERNETES Payments\",\"PROMETHEUS Scraper\",\"CLOUDWATCH Log agent\",\"X-RAY..., gained [\"Checkout\",\"Web pods\",\"Payments\",\"Scraper\",\"Log agent\",\"Trace agent\",\"Prometheus\",\"Keeps 15 days, Backend\",\"CloudWat..."
+  ],
+  "data change: observability-pipeline, saved 2026-12-07-ce84cfeece, wide, at elements.6.does": [
+    "other words changed: lost [\"KUBERNETES Checkout\",\"KUBERNETES Web pods\",\"KUBERNETES Payments\",\"PROMETHEUS Scraper\",\"CLOUDWATCH Log agent\",\"X-RAY..., gained [\"Checkout\",\"Web pods\",\"Payments\",\"Scraper\",\"Log agent\",\"Trace agent\",\"Prometheus\",\"Keeps 15 days, Backend\",\"CloudWat..."
+  ],
+  "data change: observability-pipeline, saved 2026-12-07-ce84cfeece, wide, at elements.7.does": [
+    "other words changed: lost [\"KUBERNETES Checkout\",\"KUBERNETES Web pods\",\"KUBERNETES Payments\",\"PROMETHEUS Scraper\",\"CLOUDWATCH Log agent\",\"X-RAY..., gained [\"Checkout\",\"Web pods\",\"Payments\",\"Scraper\",\"Log agent\",\"Trace agent\",\"Prometheus\",\"CloudWatch\",\"Keeps 30 days, Backe..."
+  ],
+  "data change: observability-pipeline, saved 2026-12-07-ce84cfeece, wide, at elements.8.does": [
+    "other words changed: lost [\"KUBERNETES Checkout\",\"KUBERNETES Web pods\",\"KUBERNETES Payments\",\"PROMETHEUS Scraper\",\"CLOUDWATCH Log agent\",\"X-RAY..., gained [\"Checkout\",\"Web pods\",\"Payments\",\"Scraper\",\"Log agent\",\"Trace agent\",\"Prometheus\",\"Keeps 15 days, Backend\",\"CloudWat..."
+  ],
+  "data change: observability-pipeline, saved 2026-12-07-ce84cfeece, wide, at links.0.says": [
+    "old words kept: Observability pipeline/System/Web pods to Log agent shows Log lines push, expected \"New words\"",
+    "other words changed: lost [\"KUBERNETES Checkout\",\"KUBERNETES Web pods\",\"KUBERNETES Payments\",\"PROMETHEUS Scraper\",\"CLOUDWATCH Log agent\",\"X-RAY..., gained [\"Checkout\",\"Web pods\",\"Payments\",\"Scraper\",\"Log agent\",\"Trace agent\",\"Prometheus\",\"Keeps 15 days, Backend\",\"CloudWat..."
+  ],
+  "data change: observability-pipeline, saved 2026-12-07-ce84cfeece, wide, at links.1.says": [
+    "old words kept: Observability pipeline/System/Checkout to Scraper shows Latency metrics pull, expected \"New words\"",
+    "other words changed: lost [\"KUBERNETES Checkout\",\"KUBERNETES Web pods\",\"KUBERNETES Payments\",\"PROMETHEUS Scraper\",\"CLOUDWATCH Log agent\",\"X-RAY..., gained [\"Checkout\",\"Web pods\",\"Payments\",\"Scraper\",\"Log agent\",\"Trace agent\",\"Prometheus\",\"Keeps 15 days, Backend\",\"CloudWat..."
+  ],
+  "data change: observability-pipeline, saved 2026-12-07-ce84cfeece, wide, at links.2.says": [
+    "old words kept: Observability pipeline/System/Payments to Trace agent shows Request spans push, expected \"New words\"",
+    "other words changed: lost [\"KUBERNETES Checkout\",\"KUBERNETES Web pods\",\"KUBERNETES Payments\",\"PROMETHEUS Scraper\",\"CLOUDWATCH Log agent\",\"X-RAY..., gained [\"Checkout\",\"Web pods\",\"Payments\",\"Scraper\",\"Log agent\",\"Trace agent\",\"Prometheus\",\"Keeps 15 days, Backend\",\"CloudWat..."
+  ],
+  "data change: observability-pipeline, saved 2026-12-07-ce84cfeece, wide, at links.3.says": [
+    "old words kept: Observability pipeline/System/Log agent to CloudWatch shows Parsed logs write, expected \"New words\"",
+    "other words changed: lost [\"KUBERNETES Checkout\",\"KUBERNETES Web pods\",\"KUBERNETES Payments\",\"PROMETHEUS Scraper\",\"CLOUDWATCH Log agent\",\"X-RAY..., gained [\"Checkout\",\"Web pods\",\"Payments\",\"Scraper\",\"Log agent\",\"Trace agent\",\"Prometheus\",\"Keeps 15 days, Backend\",\"CloudWat..."
+  ],
+  "data change: ci-cd-pipeline, saved 2026-12-07-ce84cfeece, standard, at title": [
+    "other words changed: lost [\"JENKINS Image build cart 3f9c2a1\",\"JENKINS Unit tests\",\"DOCKER Image scan\",\"KUBERNETES Staging\",\"KUBERNETES Product..., gained [\"Image build\",\"cart 3f9c2a1, Jenkins\",\"Unit tests\",\"Jenkins\",\"Image scan\",\"Docker\",\"Kubernetes\",\"Release\",\"Kubernetes\"]"
+  ],
+  "data change: ci-cd-pipeline, saved 2026-12-07-ce84cfeece, standard, at links.1.says": [
+    "old words kept: Release pipeline/System/Image build to Unit tests shows Tests cart:2.4 Jenkins, expected \"New words\"",
+    "other words changed: lost [\"JENKINS Image build cart 3f9c2a1\",\"JENKINS Unit tests\",\"DOCKER Image scan\",\"KUBERNETES Staging\",\"KUBERNETES Product..., gained [\"Image build\",\"cart 3f9c2a1, Jenkins\",\"Unit tests\",\"Jenkins\",\"Image scan\",\"Docker\",\"Kubernetes\",\"Release\",\"Kubernetes\"]"
+  ],
+  "data change: ci-cd-pipeline, saved 2026-12-07-ce84cfeece, standard, at links.2.says": [
+    "old words kept: Release pipeline/System/Image build to Image scan shows Scans cart:2.4 Docker, expected \"New words\"",
+    "other words changed: lost [\"JENKINS Image build cart 3f9c2a1\",\"JENKINS Unit tests\",\"DOCKER Image scan\",\"KUBERNETES Staging\",\"KUBERNETES Product..., gained [\"Image build\",\"Unit tests\",\"Jenkins\",\"Image scan\",\"Docker\",\"Kubernetes\",\"Release\",\"Kubernetes\"]"
+  ],
+  "data change: observability-pipeline, saved 2026-12-07-ce84cfeece, wide, at links.4.says": [
+    "old words kept: Observability pipeline/System/Scraper to Prometheus shows Time series write, expected \"New words\"",
+    "other words changed: lost [\"KUBERNETES Checkout\",\"KUBERNETES Web pods\",\"KUBERNETES Payments\",\"PROMETHEUS Scraper\",\"CLOUDWATCH Log agent\",\"X-RAY..., gained [\"Checkout\",\"Web pods\",\"Payments\",\"Scraper\",\"Log agent\",\"Trace agent\",\"Prometheus\",\"Keeps 15 days, Backend\",\"CloudWat..."
+  ],
+  "data change: ci-cd-pipeline, saved 2026-12-07-ce84cfeece, standard, at links.3.says": [
+    "other words changed: lost [\"JENKINS Image build cart 3f9c2a1\",\"JENKINS Unit tests\",\"DOCKER Image scan\",\"KUBERNETES Staging\",\"KUBERNETES Product..., gained [\"Image build\",\"cart 3f9c2a1, Jenkins\",\"Unit tests\",\"Jenkins\",\"Image scan\",\"Docker\",\"Kubernetes\",\"Release\",\"Kubernetes\"]"
+  ],
+  "data change: ci-cd-pipeline, saved 2026-12-07-ce84cfeece, standard, at links.4.says": [
+    "other words changed: lost [\"JENKINS Image build cart 3f9c2a1\",\"JENKINS Unit tests\",\"DOCKER Image scan\",\"KUBERNETES Staging\",\"KUBERNETES Product..., gained [\"Image build\",\"cart 3f9c2a1, Jenkins\",\"Unit tests\",\"Jenkins\",\"Image scan\",\"Docker\",\"Kubernetes\",\"Release\",\"Kubernetes\"]"
+  ],
+  "data change: observability-pipeline, saved 2026-12-07-ce84cfeece, wide, at links.5.says": [
+    "old words kept: Observability pipeline/System/Trace agent to X-Ray shows Sampled traces write, expected \"New words\"",
+    "other words changed: lost [\"KUBERNETES Checkout\",\"KUBERNETES Web pods\",\"KUBERNETES Payments\",\"PROMETHEUS Scraper\",\"CLOUDWATCH Log agent\",\"X-RAY..., gained [\"Checkout\",\"Web pods\",\"Payments\",\"Scraper\",\"Log agent\",\"Trace agent\",\"Prometheus\",\"Keeps 15 days, Backend\",\"CloudWat..."
+  ],
+  "data change: observability-pipeline, saved 2026-12-07-ce84cfeece, wide, at links.6.says": [
+    "old words kept: Observability pipeline/System/Prometheus to Slow checkout shows Tail latency query, expected \"New words\"",
+    "other words changed: lost [\"KUBERNETES Checkout\",\"KUBERNETES Web pods\",\"KUBERNETES Payments\",\"PROMETHEUS Scraper\",\"CLOUDWATCH Log agent\",\"X-RAY..., gained [\"Checkout\",\"Web pods\",\"Payments\",\"Scraper\",\"Log agent\",\"Trace agent\",\"Prometheus\",\"Keeps 15 days, Backend\",\"CloudWat..."
+  ],
+  "data change: observability-pipeline, saved 2026-12-07-ce84cfeece, wide, at links.7.says": [
+    "old words kept: Observability pipeline/System/X-Ray to Trace view shows Slow traces query, expected \"New words\"",
+    "other words changed: lost [\"KUBERNETES Checkout\",\"KUBERNETES Web pods\",\"KUBERNETES Payments\",\"PROMETHEUS Scraper\",\"CLOUDWATCH Log agent\",\"X-RAY..., gained [\"Checkout\",\"Web pods\",\"Payments\",\"Scraper\",\"Log agent\",\"Trace agent\",\"Prometheus\",\"Keeps 15 days, Backend\",\"CloudWat..."
+  ],
+  "data change: data-pipeline, saved 2026-12-07-ce84cfeece, wide, at title": [
+    "other words changed: lost [\"DATASET · AMAZON S3 orders_raw Raw orders\",\"DATASET · AMAZON S3 tax_raw Tax events\",\"JOB · GLUE Order schema Enforc..., gained [\"orders_raw\",\"Raw orders, Dataset, S3\",\"tax_raw\",\"Tax events, Dataset, S3\",\"Order schema\",\"Enforces order schema, Jo..."
+  ],
+  "data change: data-pipeline, saved 2026-12-07-ce84cfeece, wide, at elements.2.does": [
+    "other words changed: lost [\"DATASET · AMAZON S3 orders_raw Raw orders\",\"DATASET · AMAZON S3 tax_raw Tax events\",\"JOB · GLUE SPARK Duplicate rem..., gained [\"orders_raw\",\"Raw orders, Dataset, S3\",\"tax_raw\",\"Tax events, Dataset, S3\",\"Order schema\",\"Duplicate removal\",\"Drops..."
+  ],
+  "data change: observability-pipeline, saved 2026-12-07-ce84cfeece, wide, at links.8.says": [
+    "old words kept: Observability pipeline/System/Slow checkout to oncall-pages shows Pages on-call page, expected \"New words\"",
+    "other words changed: lost [\"KUBERNETES Checkout\",\"KUBERNETES Web pods\",\"KUBERNETES Payments\",\"PROMETHEUS Scraper\",\"CLOUDWATCH Log agent\",\"X-RAY..., gained [\"Checkout\",\"Web pods\",\"Payments\",\"Scraper\",\"Log agent\",\"Trace agent\",\"Prometheus\",\"Keeps 15 days, Backend\",\"CloudWat..."
+  ],
+  "data change: data-pipeline, saved 2026-12-07-ce84cfeece, wide, at elements.3.does": [
+    "other words changed: lost [\"DATASET · AMAZON S3 orders_raw Raw orders\",\"DATASET · AMAZON S3 tax_raw Tax events\",\"JOB · GLUE Order schema Enforc..., gained [\"orders_raw\",\"tax_raw\",\"Order schema\",\"Duplicate removal\",\"orders_clean\",\"tax_clean\"]"
+  ],
+  "data change: data-pipeline, saved 2026-12-07-ce84cfeece, standard, at title": [
+    "other words changed: lost [\"DATASET AMAZON S3 orders_raw Raw orders\",\"DATASET AMAZON S3 tax_raw Tax events\",\"JOB · GLUE Order schema Enforces o..., gained [\"orders_raw\",\"Raw orders, Dataset, S3\",\"tax_raw\",\"Tax events, Dataset, S3\",\"Order schema\",\"Enforces order schema, Jo..."
+  ],
+  "data change: data-pipeline, saved 2026-12-07-ce84cfeece, standard, at elements.2.does": [
+    "other words changed: lost [\"DATASET AMAZON S3 orders_raw Raw orders\",\"DATASET AMAZON S3 tax_raw Tax events\",\"JOB · GLUE SPARK Duplicate removal..., gained [\"orders_raw\",\"Raw orders, Dataset, S3\",\"tax_raw\",\"Tax events, Dataset, S3\",\"Order schema\",\"Duplicate removal\",\"Drops..."
+  ],
+  "data change: data-pipeline, saved 2026-12-07-ce84cfeece, standard, at elements.3.does": [
+    "other words changed: lost [\"DATASET AMAZON S3 orders_raw Raw orders\",\"DATASET AMAZON S3 tax_raw Tax events\",\"JOB · GLUE Order schema Enforces o..., gained [\"orders_raw\",\"Raw orders, Dataset, S3\",\"tax_raw\",\"Tax events, Dataset, S3\",\"Order schema\",\"Enforces order schema, Jo..."
+  ],
+  "data change: queue-workers, saved 2026-12-07-ce84cfeece, standard, at title": [
+    "other words changed: lost [\"QUEUE SERVICE BUS invoice-jobs\",\"WORKER APP SERVICE Worker 1\",\"WORKER APP SERVICE Worker 2\",\"QUEUE SERVICE BUS invo..., gained [\"Worker 1\",\"App Service\",\"Worker 2\",\"App Service\",\"invoice-jobs\",\"Service Bus\",\"invoice-dead-letter\",\"Queue, Service..."
+  ],
+  "data change: queue-workers, saved 2026-12-07-ce84cfeece, standard, at elements.0.layer": [
+    "other words changed: lost [\"QUEUE SERVICE BUS invoice-jobs\",\"WORKER APP SERVICE Worker 1\",\"WORKER APP SERVICE Worker 2\",\"QUEUE SERVICE BUS invo..., gained [\"Worker 1\",\"App Service\",\"Worker 2\",\"App Service\",\"invoice-jobs\",\"invoice-dead-letter\",\"Queue, Service Bus\"]"
+  ],
+  "data change: queue-workers, saved 2026-12-07-ce84cfeece, standard, at elements.3.layer": [
+    "other words changed: lost [\"QUEUE SERVICE BUS invoice-jobs\",\"WORKER APP SERVICE Worker 1\",\"WORKER APP SERVICE Worker 2\",\"QUEUE SERVICE BUS invo..., gained [\"Worker 1\",\"App Service\",\"Worker 2\",\"App Service\",\"invoice-jobs\",\"Service Bus\",\"invoice-dead-letter\",\"Queue, Service..."
+  ],
+  "data change: rag-pipeline, saved 2026-12-07-ce84cfeece, standard, at title": [
+    "other words changed: lost [\"CORPUS AMAZON S3 Policies\",\"APP · AMPLIFY Chat app Asks questions\",\"JOB · BEDROCK Indexing job Chunks and embeds\",\"..., gained [\"Policies\",\"Corpus, Amazon S3\",\"Chat app\",\"Asks questions\",\"Amplify\",\"Indexing job\",\"Chunks and embeds\",\"Bedrock\",\"Q..."
+  ],
+  "data change: rag-pipeline, saved 2026-12-07-ce84cfeece, standard, at elements.1.does": [
+    "other words changed: lost [\"CORPUS AMAZON S3 Policies\",\"JOB · BEDROCK Indexing job Chunks and embeds\",\"SERVICE LAMBDA Query service Builds prom..., gained [\"Policies\",\"Corpus, Amazon S3\",\"Chat app\",\"Amplify\",\"Indexing job\",\"Chunks and embeds\",\"Bedrock\",\"Query service\",\"Bu..."
+  ],
+  "data change: rag-pipeline, saved 2026-12-07-ce84cfeece, standard, at elements.2.does": [
+    "other words changed: lost [\"CORPUS AMAZON S3 Policies\",\"APP · AMPLIFY Chat app Asks questions\",\"SERVICE LAMBDA Query service Builds prompt\",\"ST..., gained [\"Policies\",\"Corpus, Amazon S3\",\"Chat app\",\"Asks questions\",\"Amplify\",\"Indexing job\",\"Bedrock\",\"Query service\",\"Build..."
+  ],
+  "data change: rag-pipeline, saved 2026-12-07-ce84cfeece, standard, at elements.3.does": [
+    "other words changed: lost [\"CORPUS AMAZON S3 Policies\",\"APP · AMPLIFY Chat app Asks questions\",\"JOB · BEDROCK Indexing job Chunks and embeds\",\"..., gained [\"Policies\",\"Corpus, Amazon S3\",\"Chat app\",\"Asks questions\",\"Amplify\",\"Indexing job\",\"Chunks and embeds\",\"Bedrock\",\"Q..."
+  ],
+  "data change: rag-pipeline, saved 2026-12-07-ce84cfeece, standard, at elements.4.does": [
+    "other words changed: lost [\"CORPUS AMAZON S3 Policies\",\"APP · AMPLIFY Chat app Asks questions\",\"JOB · BEDROCK Indexing job Chunks and embeds\",\"..., gained [\"Policies\",\"Corpus, Amazon S3\",\"Chat app\",\"Asks questions\",\"Amplify\",\"Indexing job\",\"Chunks and embeds\",\"Bedrock\",\"Q..."
+  ],
+  "data change: rag-pipeline, saved 2026-12-07-ce84cfeece, standard, at elements.5.does": [
+    "other words changed: lost [\"CORPUS AMAZON S3 Policies\",\"APP · AMPLIFY Chat app Asks questions\",\"JOB · BEDROCK Indexing job Chunks and embeds\",\"..., gained [\"Policies\",\"Corpus, Amazon S3\",\"Chat app\",\"Asks questions\",\"Amplify\",\"Indexing job\",\"Chunks and embeds\",\"Bedrock\",\"Q..."
+  ],
+  "data change: rag-pipeline, saved 2026-12-07-ce84cfeece, standard, at links.0.says": [
+    "old words kept: RAG pipeline/System/Policies to Indexing job shows Policy files S3, expected \"New words\"",
+    "other words changed: lost [\"CORPUS AMAZON S3 Policies\",\"APP · AMPLIFY Chat app Asks questions\",\"JOB · BEDROCK Indexing job Chunks and embeds\",\"..., gained [\"Policies\",\"Corpus, Amazon S3\",\"Chat app\",\"Asks questions\",\"Amplify\",\"Indexing job\",\"Chunks and embeds\",\"Bedrock\",\"Q..."
+  ],
+  "data change: rag-pipeline, saved 2026-12-07-ce84cfeece, standard, at links.1.says": [
+    "other words changed: lost [\"CORPUS AMAZON S3 Policies\",\"APP · AMPLIFY Chat app Asks questions\",\"JOB · BEDROCK Indexing job Chunks and embeds\",\"..., gained [\"Policies\",\"Corpus, Amazon S3\",\"Chat app\",\"Asks questions\",\"Amplify\",\"Indexing job\",\"Chunks and embeds\",\"Bedrock\",\"Q..."
+  ],
+  "data change: rag-pipeline, saved 2026-12-07-ce84cfeece, standard, at links.2.says": [
+    "old words kept: RAG pipeline/System/Chat app to Query service shows Policy query web, expected \"New words\"",
+    "other words changed: lost [\"CORPUS AMAZON S3 Policies\",\"APP · AMPLIFY Chat app Asks questions\",\"JOB · BEDROCK Indexing job Chunks and embeds\",\"..., gained [\"Policies\",\"Corpus, Amazon S3\",\"Chat app\",\"Asks questions\",\"Amplify\",\"Indexing job\",\"Chunks and embeds\",\"Bedrock\",\"Q..."
+  ],
+  "data change: rag-pipeline, saved 2026-12-07-ce84cfeece, standard, at links.3.says": [
+    "other words changed: lost [\"CORPUS AMAZON S3 Policies\",\"APP · AMPLIFY Chat app Asks questions\",\"JOB · BEDROCK Indexing job Chunks and embeds\",\"..., gained [\"Policies\",\"Corpus, Amazon S3\",\"Chat app\",\"Asks questions\",\"Amplify\",\"Indexing job\",\"Chunks and embeds\",\"Bedrock\",\"Q..."
+  ],
+  "data change: rag-pipeline, saved 2026-12-07-ce84cfeece, standard, at links.4.says": [
+    "other words changed: lost [\"CORPUS AMAZON S3 Policies\",\"APP · AMPLIFY Chat app Asks questions\",\"JOB · BEDROCK Indexing job Chunks and embeds\",\"..., gained [\"Policies\",\"Corpus, Amazon S3\",\"Chat app\",\"Asks questions\",\"Amplify\",\"Indexing job\",\"Chunks and embeds\",\"Bedrock\",\"Q..."
+  ],
+  "data change: rag-pipeline, saved 2026-12-07-ce84cfeece, standard, at links.5.says": [
+    "other words changed: lost [\"CORPUS AMAZON S3 Policies\",\"APP · AMPLIFY Chat app Asks questions\",\"JOB · BEDROCK Indexing job Chunks and embeds\",\"..., gained [\"Policies\",\"Corpus, Amazon S3\",\"Chat app\",\"Asks questions\",\"Amplify\",\"Indexing job\",\"Chunks and embeds\",\"Bedrock\",\"Q..."
+  ],
+  "data change: streaming-pipeline, saved 2026-12-07-ce84cfeece, standard, at title": [
+    "other words changed: lost [\"PRODUCER FARGATE Click tracker\",\"PARTITION KAFKA clickstream-0\",\"PARTITION KAFKA clickstream-1\",\"MEMBER FARGATE ses..., gained [\"clickstream-0\",\"Partition, Kafka\",\"clickstream-1\",\"Partition, Kafka\",\"Click tracker\",\"Fargate\",\"sessionizer-1\",\"Mem..."
+  ],
+  "data change: streaming-pipeline, saved 2026-12-07-ce84cfeece, standard, at links.0.says": [
+    "old words kept: Streaming pipeline/System/Click tracker to clickstream shows Page clicks Kafka, expected \"New words\"",
+    "other words changed: lost [\"PRODUCER FARGATE Click tracker\",\"PARTITION KAFKA clickstream-0\",\"PARTITION KAFKA clickstream-1\",\"MEMBER FARGATE ses..., gained [\"clickstream-0\",\"Partition, Kafka\",\"clickstream-1\",\"Partition, Kafka\",\"Click tracker\",\"Fargate\",\"sessionizer-1\",\"Mem..."
+  ],
+  "data change: streaming-pipeline, saved 2026-12-07-ce84cfeece, standard, at retention": [
+    "other words changed: lost [\"PRODUCER FARGATE Click tracker\",\"PARTITION KAFKA clickstream-0\",\"PARTITION KAFKA clickstream-1\",\"MEMBER FARGATE ses..., gained [\"clickstream-0\",\"Partition, Kafka\",\"clickstream-1\",\"Partition, Kafka\",\"Click tracker\",\"Fargate\",\"sessionizer-1\",\"Mem..."
+  ],
+  "data change: event-driven, saved 2026-12-07-ce84cfeece, standard, at links.4.over": [
+    "old words kept: Event-driven system/System/shipping-sub to Shipping shows Order events pull, expected \"New words\"",
+    "other words changed: lost [\"CLOUD RUN Checkout Takes orders\",\"CLOUD RUN Payments Charges cards\",\"PUB/SUB orders Order placed, Order paid\",\"PUB/..., gained [\"Pub/Sub\",\"orders\",\"Order placed, Order paid\",\"shipping-sub\",\"Keeps 7 days\",\"email-sub\",\"Retries 5 times\",\"Checkout\"..."
+  ],
+  "data change: event-driven, saved 2026-12-07-ce84cfeece, standard, at links.5.over": [
+    "old words kept: Event-driven system/System/email-sub to Email shows Order events push, expected \"New words\"",
+    "other words changed: lost [\"CLOUD RUN Checkout Takes orders\",\"CLOUD RUN Payments Charges cards\",\"PUB/SUB orders Order placed, Order paid\",\"PUB/..., gained [\"Pub/Sub\",\"orders\",\"Order placed, Order paid\",\"shipping-sub\",\"Keeps 7 days\",\"email-sub\",\"Retries 5 times\",\"Checkout\"..."
+  ],
+  "data change: iot-edge, saved 2026-12-07-ce84cfeece, standard, at title": [
+    "other words changed: lost [\"DEVICE GROUP Vibration sensors On 12 pumps\",\"DEVICE GROUP Temperature sensors On 8 motors\",\"GATEWAY Line 3 gateway ..., gained [\"AWS IoT Core\",\"Routes to Timestream, Ingestion\",\"Vibration sensors\",\"On 12 pumps\",\"Temperature sensors\",\"On 8 motor..."
+  ],
+  "data change: iot-edge, saved 2026-12-07-ce84cfeece, standard, at subtitle": [
+    "other words changed: lost [\"DEVICE GROUP Vibration sensors On 12 pumps\",\"DEVICE GROUP Temperature sensors On 8 motors\",\"GATEWAY Line 3 gateway ..., gained [\"AWS IoT Core\",\"Routes to Timestream, Ingestion\",\"Vibration sensors\",\"On 12 pumps\",\"Temperature sensors\",\"On 8 motor..."
+  ],
+  "data change: iot-edge, saved 2026-12-07-ce84cfeece, standard, at elements.0.does": [
+    "other words changed: lost [\"DEVICE GROUP Temperature sensors On 8 motors\",\"GATEWAY Line 3 gateway Buffers 24 hours\",\"INGESTION AWS IoT Core Rou..., gained [\"AWS IoT Core\",\"Routes to Timestream, Ingestion\",\"Vibration sensors\",\"Temperature sensors\",\"On 8 motors\",\"Line 3 gat..."
+  ],
+  "data change: iot-edge, saved 2026-12-07-ce84cfeece, standard, at elements.1.does": [
+    "other words changed: lost [\"DEVICE GROUP Vibration sensors On 12 pumps\",\"GATEWAY Line 3 gateway Buffers 24 hours\",\"INGESTION AWS IoT Core Route..., gained [\"AWS IoT Core\",\"Routes to Timestream, Ingestion\",\"Vibration sensors\",\"On 12 pumps\",\"Temperature sensors\",\"Line 3 gat..."
+  ],
+  "data change: iot-edge, saved 2026-12-07-ce84cfeece, standard, at elements.2.layer": [
+    "other words changed: lost [\"DEVICE GROUP Vibration sensors On 12 pumps\",\"DEVICE GROUP Temperature sensors On 8 motors\",\"GATEWAY Line 3 gateway ..., gained [\"AWS IoT Core\",\"Routes to Timestream, Ingestion\",\"Vibration sensors\",\"On 12 pumps\",\"Temperature sensors\",\"On 8 motor..."
+  ],
+  "data change: iot-edge, saved 2026-12-07-ce84cfeece, standard, at elements.2.does": [
+    "other words changed: lost [\"DEVICE GROUP Vibration sensors On 12 pumps\",\"DEVICE GROUP Temperature sensors On 8 motors\",\"INGESTION AWS IoT Core ..., gained [\"AWS IoT Core\",\"Routes to Timestream, Ingestion\",\"Vibration sensors\",\"On 12 pumps\",\"Temperature sensors\",\"On 8 motor..."
+  ],
+  "data change: iot-edge, saved 2026-12-07-ce84cfeece, standard, at elements.3.layer": [
+    "other words changed: lost [\"DEVICE GROUP Vibration sensors On 12 pumps\",\"DEVICE GROUP Temperature sensors On 8 motors\",\"GATEWAY Line 3 gateway ..., gained [\"AWS IoT Core\",\"Routes to Timestream, Ingestion\",\"Vibration sensors\",\"On 12 pumps\",\"Temperature sensors\",\"On 8 motor..."
+  ],
+  "data change: iot-edge, saved 2026-12-07-ce84cfeece, standard, at elements.3.does": [
+    "other words changed: lost [\"DEVICE GROUP Vibration sensors On 12 pumps\",\"DEVICE GROUP Temperature sensors On 8 motors\",\"GATEWAY Line 3 gateway ..., gained [\"AWS IoT Core\",\"Vibration sensors\",\"On 12 pumps\",\"Temperature sensors\",\"On 8 motors\",\"Line 3 gateway\",\"Buffers 24 ho..."
+  ],
+  "data change: iot-edge, saved 2026-12-07-ce84cfeece, standard, at links.0.says": [
+    "other words changed: lost [\"DEVICE GROUP Vibration sensors On 12 pumps\",\"DEVICE GROUP Temperature sensors On 8 motors\",\"GATEWAY Line 3 gateway ..., gained [\"AWS IoT Core\",\"Routes to Timestream, Ingestion\",\"Vibration sensors\",\"On 12 pumps\",\"Temperature sensors\",\"On 8 motor..."
+  ],
+  "data change: iot-edge, saved 2026-12-07-ce84cfeece, standard, at links.1.says": [
+    "other words changed: lost [\"DEVICE GROUP Vibration sensors On 12 pumps\",\"DEVICE GROUP Temperature sensors On 8 motors\",\"GATEWAY Line 3 gateway ..., gained [\"AWS IoT Core\",\"Routes to Timestream, Ingestion\",\"Vibration sensors\",\"On 12 pumps\",\"Temperature sensors\",\"On 8 motor..."
+  ],
+  "data change: iot-edge, saved 2026-12-07-ce84cfeece, standard, at links.2.says": [
+    "other words changed: lost [\"DEVICE GROUP Vibration sensors On 12 pumps\",\"DEVICE GROUP Temperature sensors On 8 motors\",\"GATEWAY Line 3 gateway ..., gained [\"AWS IoT Core\",\"Routes to Timestream, Ingestion\",\"Vibration sensors\",\"On 12 pumps\",\"Temperature sensors\",\"On 8 motor..."
+  ],
+  "data change: migration-flow, saved 2026-12-07-ce84cfeece, standard, at links.0.over": [
+    "other words changed: lost [\"SOURCE ORACLE DATABASE 19C orders\",\"MIGRATION TOOL AWS DMS Full load, then sync\",\"TARGET AURORA POSTGRESQL orders r..., gained [\"orders\",\"Source Oracle Database 19c\",\"AWS DMS\",\"Full load, then sync\",\"orders replica\",\"Aurora PostgreSQL\",\"orders ..."
+  ],
+  "data change: migration-flow, saved 2026-12-07-ce84cfeece, standard, at links.1.over": [
+    "other words changed: lost [\"SOURCE ORACLE DATABASE 19C orders\",\"MIGRATION TOOL AWS DMS Full load, then sync\",\"TARGET AURORA POSTGRESQL orders r..., gained [\"orders\",\"Source Oracle Database 19c\",\"AWS DMS\",\"Full load, then sync\",\"orders replica\",\"Aurora PostgreSQL\",\"orders ..."
+  ],
+  "data change: mlops-lifecycle, saved 2026-12-07-ce84cfeece, standard, at title": [
+    "other words changed: lost [\"DATASET Churn data v12 Frozen copy\",\"TRAINING Training job Builds model v8\",\"MONITOR Drift monitor Compares v12\",\"R..., gained [\"Churn data v12\",\"Frozen copy\",\"Dataset\",\"Training job\",\"Builds model v8\",\"Drift monitor\",\"Compares v12\",\"Model regi..."
+  ],
+  "data change: mlops-lifecycle, saved 2026-12-07-ce84cfeece, standard, at elements.0.layer": [
+    "other words changed: lost [\"DATASET Churn data v12 Frozen copy\",\"TRAINING Training job Builds model v8\",\"MONITOR Drift monitor Compares v12\",\"R..., gained [\"Churn data v12\",\"Frozen copy\",\"Dataset\",\"Training job\",\"Builds model v8\",\"Drift monitor\",\"Compares v12\",\"Model regi..."
+  ],
+  "data change: mlops-lifecycle, saved 2026-12-07-ce84cfeece, standard, at elements.0.does": [
+    "other words changed: lost [\"TRAINING Training job Builds model v8\",\"MONITOR Drift monitor Compares v12\",\"REGISTRY Model registry churn-prod\",\"E..., gained [\"Churn data v12\",\"Dataset\",\"Training job\",\"Builds model v8\",\"Drift monitor\",\"Compares v12\",\"Model registry\",\"churn-p..."
+  ],
+  "data change: mlops-lifecycle, saved 2026-12-07-ce84cfeece, standard, at elements.1.does": [
+    "other words changed: lost [\"DATASET Churn data v12 Frozen copy\",\"MONITOR Drift monitor Compares v12\",\"REGISTRY Model registry churn-prod\",\"ENDP..., gained [\"Churn data v12\",\"Frozen copy\",\"Dataset\",\"Training job\",\"Drift monitor\",\"Compares v12\",\"Model registry\",\"churn-prod\"..."
+  ],
+  "data change: mlops-lifecycle, saved 2026-12-07-ce84cfeece, standard, at elements.2.does": [
+    "other words changed: lost [\"DATASET Churn data v12 Frozen copy\",\"TRAINING Training job Builds model v8\",\"REGISTRY Model registry churn-prod\",\"E..., gained [\"Churn data v12\",\"Frozen copy\",\"Dataset\",\"Training job\",\"Builds model v8\",\"Drift monitor\",\"Model registry\",\"churn-pr..."
+  ],
+  "data change: mlops-lifecycle, saved 2026-12-07-ce84cfeece, standard, at elements.3.does": [
+    "other words changed: lost [\"DATASET Churn data v12 Frozen copy\",\"TRAINING Training job Builds model v8\",\"MONITOR Drift monitor Compares v12\",\"E..., gained [\"Churn data v12\",\"Frozen copy\",\"Dataset\",\"Training job\",\"Builds model v8\",\"Drift monitor\",\"Compares v12\",\"Model regi..."
+  ],
+  "data change: mlops-lifecycle, saved 2026-12-07-ce84cfeece, standard, at elements.4.does": [
+    "other words changed: lost [\"DATASET Churn data v12 Frozen copy\",\"TRAINING Training job Builds model v8\",\"MONITOR Drift monitor Compares v12\",\"R..., gained [\"Churn data v12\",\"Frozen copy\",\"Dataset\",\"Training job\",\"Builds model v8\",\"Drift monitor\",\"Compares v12\",\"Model regi..."
+  ],
+  "data change: mlops-lifecycle, saved 2026-12-07-ce84cfeece, standard, at links.0.over": [
+    "other words changed: lost [\"DATASET Churn data v12 Frozen copy\",\"TRAINING Training job Builds model v8\",\"MONITOR Drift monitor Compares v12\",\"R..., gained [\"Churn data v12\",\"Frozen copy\",\"Dataset\",\"Training job\",\"Builds model v8\",\"Drift monitor\",\"Compares v12\",\"Model regi..."
+  ],
+  "data change: mlops-lifecycle, saved 2026-12-07-ce84cfeece, standard, at links.1.over": [
+    "other words changed: lost [\"DATASET Churn data v12 Frozen copy\",\"TRAINING Training job Builds model v8\",\"MONITOR Drift monitor Compares v12\",\"R..., gained [\"Churn data v12\",\"Frozen copy\",\"Dataset\",\"Training job\",\"Builds model v8\",\"Drift monitor\",\"Compares v12\",\"Model regi..."
+  ],
+  "data change: mlops-lifecycle, saved 2026-12-07-ce84cfeece, standard, at links.3.says": [
+    "other words changed: lost [\"DATASET Churn data v12 Frozen copy\",\"TRAINING Training job Builds model v8\",\"MONITOR Drift monitor Compares v12\",\"R..., gained [\"Churn data v12\",\"Frozen copy\",\"Dataset\",\"Training job\",\"Builds model v8\",\"Drift monitor\",\"Compares v12\",\"Model regi..."
+  ],
+  "data change: multi-agent-system, saved 2026-12-07-ce84cfeece, standard, at title": [
+    "other words changed: lost [\"ORCHESTRATOR Planning lead\",\"Demand\",\"SPECIALIST AGENT Demand analyst Builds the sales forecast\",\"Stock\",\"SPECIALIS..., gained [\"Orchestrator\",\"Planning lead\",\"Specialists\",\"Demand analyst\",\"Builds the sales forecast\",\"Stock planner\",\"Finds sto..."
+  ],
+  "data change: multi-agent-system, saved 2026-12-07-ce84cfeece, standard, at elements.1.does": [
+    "other words changed: lost [\"ORCHESTRATOR Planning lead\",\"Demand\",\"Stock\",\"SPECIALIST AGENT Stock planner Finds stock gaps\",\"SHARED MEMORY Task ..., gained [\"Orchestrator\",\"Planning lead\",\"Specialists\",\"Demand analyst\",\"Stock planner\",\"Finds stock gaps\",\"Shared memory\",\"Ta..."
+  ],
+  "data change: multi-agent-system, saved 2026-12-07-ce84cfeece, standard, at elements.2.does": [
+    "other words changed: lost [\"ORCHESTRATOR Planning lead\",\"Demand\",\"SPECIALIST AGENT Demand analyst Builds the sales forecast\",\"Stock\",\"SHARED ME..., gained [\"Orchestrator\",\"Planning lead\",\"Specialists\",\"Demand analyst\",\"Builds the sales forecast\",\"Stock planner\",\"Shared me..."
+  ],
+  "data change: multi-agent-system, saved 2026-12-07-ce84cfeece, standard, at links.0.says": [
+    "old words kept: Multi-agent system/System/Planning lead to Demand analyst shows Sales forecast request task, expected \"New words\"",
+    "other words changed: lost [\"ORCHESTRATOR Planning lead\",\"Demand\",\"SPECIALIST AGENT Demand analyst Builds the sales forecast\",\"Stock\",\"SPECIALIS..., gained [\"Orchestrator\",\"Planning lead\",\"Specialists\",\"Demand analyst\",\"Builds the sales forecast\",\"Stock planner\",\"Finds sto..."
+  ],
+  "data change: multi-agent-system, saved 2026-12-07-ce84cfeece, standard, at links.2.says": [
+    "old words kept: Multi-agent system/System/Planning lead to Stock planner shows Stock gap request task, expected \"New words\"",
+    "other words changed: lost [\"ORCHESTRATOR Planning lead\",\"Demand\",\"SPECIALIST AGENT Demand analyst Builds the sales forecast\",\"Stock\",\"SPECIALIS..., gained [\"Orchestrator\",\"Planning lead\",\"Specialists\",\"Demand analyst\",\"Builds the sales forecast\",\"Stock planner\",\"Finds sto..."
+  ],
+  "data change: observability-pipeline, saved 2026-12-07-ce84cfeece, standard, at title": [
+    "other words changed: lost [\"Stage\",\"Signal delivery\"], gained []"
+  ],
+  "data change: observability-pipeline, saved 2026-12-07-ce84cfeece, standard, at links.0.says": [
+    "other words changed: lost [\"Stage\",\"Signal delivery\"], gained []"
+  ],
+  "data change: observability-pipeline, saved 2026-12-07-ce84cfeece, standard, at links.1.says": [
+    "other words changed: lost [\"Stage\",\"Signal delivery\"], gained []"
+  ],
+  "data change: observability-pipeline, saved 2026-12-07-ce84cfeece, standard, at links.1.over": [
+    "other words changed: lost [\"Stage\",\"Signal delivery\"], gained []"
+  ],
+  "data change: observability-pipeline, saved 2026-12-07-ce84cfeece, standard, at links.2.says": [
+    "other words changed: lost [\"Stage\",\"Signal delivery\"], gained []"
+  ],
+  "data change: observability-pipeline, saved 2026-12-07-ce84cfeece, standard, at links.3.says": [
+    "other words changed: lost [\"Stage\",\"Signal delivery\"], gained []"
+  ],
+  "data change: observability-pipeline, saved 2026-12-07-ce84cfeece, standard, at links.4.says": [
+    "other words changed: lost [\"Stage\",\"Signal delivery\"], gained []"
+  ],
+  "data change: observability-pipeline, saved 2026-12-07-ce84cfeece, standard, at links.5.says": [
+    "other words changed: lost [\"Stage\",\"Signal delivery\"], gained []"
+  ],
+  "data change: observability-pipeline, saved 2026-12-07-ce84cfeece, standard, at links.6.says": [
+    "other words changed: lost [\"Stage\",\"Signal delivery\"], gained []"
+  ],
+  "data change: observability-pipeline, saved 2026-12-07-ce84cfeece, standard, at links.7.says": [
+    "other words changed: lost [\"Stage\",\"Signal delivery\"], gained []"
   ]
 }

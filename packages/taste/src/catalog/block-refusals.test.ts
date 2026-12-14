@@ -50,18 +50,18 @@ describe("a block's refusal names the prop the agent sent", () => {
     expect(error.message).toBe("bar: rows[0][0] is 9,000 bytes; keep it to 8,000 bytes or fewer.")
   })
 
-  it("names the path and the bytes that fit when a block changes the text's case before its part", () => {
-    const schema = definitionNamed("migration-flow")!.props as Readonly<Record<string, { readonly default: unknown }>>
+  it("names the path and the bytes that fit when a block joins the text with other words before drawing it", () => {
+    const schema = definitionNamed("data-pipeline")!.props as Readonly<Record<string, { readonly default: unknown }>>
     const elements = schema["elements"]!.default as readonly object[]
     const sent = (technology: string) => ({
       elements: elements.map((element, at) => (at === 1 ? { ...element, technology } : element)),
     })
     const long = "Quarterly revenue by region and product ".repeat(200).slice(0, limits.valueBytes)
-    const error = refusal("migration-flow", sent(long))
+    const error = refusal("data-pipeline", sent(long))
     expect(error.field).toBe("elements[1].technology")
     const most = Number(/keep it to ([\d,]+) bytes/u.exec(error.message)![1]!.replaceAll(",", ""))
-    expect(refusal("migration-flow", sent(long.slice(0, most))).message).not.toMatch(/elements\[1\]\.technology|fit\./u)
-    expect(refusal("migration-flow", sent(long.slice(0, most + 1))).field).toBe("elements[1].technology")
+    expect(refusal("data-pipeline", sent(long.slice(0, most))).message).not.toMatch(/elements\[1\]\.technology|fit\./u)
+    expect(refusal("data-pipeline", sent(long.slice(0, most + 1))).field).toBe("elements[1].technology")
   })
 
   it("names the path of a control character a part refuses", () => {

@@ -1,82 +1,648 @@
 {
   "block": "multi-agent-system",
   "variant": "poster",
-  "definition": "sha256:081ad47e80c1f655a447c19226616cc48f07f772cd1ff7a8cbe2f2e9c8d4311a",
-  "checklist": "sha256:84ab6c6d837e5023052d866daf9fb4480c2d0cd41de9f64e3b2afb8ae6857a6f",
+  "definition": "sha256:6bb8644f8a28e048dd9a452146361e6eed7cae00346add9b9889d69fe92caad1",
+  "checklist": "sha256:15f3915565a819ddcf0a7f4b0a4a633515f5d7837eb73ac601b9b8e4ef316842",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-14",
   "images": {
-    "house": "sha256:50b2c6001f7166d270932956c8e40b326306167edd4097313509c80c7c3da0a3"
+    "house": "sha256:6fdf6e36ec7f4fe5dbc9e458611a9cdb2c0279376e8d21f1753f8588d055d2a0"
   },
   "answers": {
     "house": {
       "multi-agent-system-roles-and-lanes": {
         "answer": "yes",
-        "evidence": "Planning lead (ORCHESTRATOR) spans the top; four dashed lanes Demand, Stock, Supply, Pricing hold specialists with distinct jobs like 'Quotes new suppliers' and 'Checks price margins'."
+        "evidence": "Top bar names Planning lead ORCHESTRATOR; four lanes hold Demand analyst, Stock planner, Supplier scout and Price checker, each with a task like 'Quotes new suppliers'."
       },
       "multi-agent-system-delegated-work": {
         "answer": "yes",
-        "evidence": "Each downward request arrow is numbered and the Steps list names the work: 1 Requests forecast, 4 Requests gaps, 7 Requests quotes, 10 Requests margins."
+        "evidence": "Each solid downward handoff is numbered and the Steps list names its work: 1 Requests forecast, 4 Requests gaps, 7 Requests quotes, 10 Requests margins."
       },
       "multi-agent-system-returned-results": {
         "answer": "yes",
-        "evidence": "Dashed upward arrows 3, 6, 9 and 12 ('Returns forecast/gaps/quotes/margins') run from each specialist back to Planning lead."
+        "evidence": "Dashed up-arrows 3, 6, 9 and 12 run from each specialist back to the Planning lead bar, labelled Returns forecast, gaps, quotes and margins."
       },
       "multi-agent-system-shared-memory": {
         "answer": "yes",
-        "evidence": "One full-width 'Task ledger – SHARED MEMORY' bar receives write arrows 2, 5, 8 and 11 from all four agents."
+        "evidence": "One bottom bar 'Task ledger SHARED MEMORY' receives write arrows 2, 5, 8 and 11 from all four specialists."
       },
       "multi-agent-system-focus": {
         "answer": "yes",
-        "evidence": "Only orchestrator, four specialist roles and the ledger are drawn; runtime (Vertex AI, Firestore) is confined to key icons."
+        "evidence": "Cards show only agent names, roles and tasks; Vertex AI and Firestore appear only as small icons explained in the key, with no tool internals on the path."
       },
       "multi-agent-system-notation-key": {
         "answer": "yes",
-        "evidence": "Key covers dashed Lane, solid numbered request/write arrow, dashed Returned result arrow, and the Vertex AI agent and Firestore ledger icons."
+        "evidence": "Key explains the dashed Lane box, solid Request or write arrow, dashed Returned result arrow, and the Vertex AI agent and Firestore task ledger icons, which the cards do not name."
+      },
+      "multi-agent-system-notation-in-place": {
+        "answer": "n/a",
+        "evidence": "A legend is shown: a row with Lane, Request or write, Returned result and two icon entries sits above the Steps list."
       },
       "multi-agent-system-step-order": {
         "answer": "yes",
-        "evidence": "Numbers run lane by lane left to right: 1–3 Demand, 4–6 Stock, 7–9 Supply, 10–12 Pricing, each request -> write -> return."
+        "evidence": "Numbers run 1-3 in Demand, 4-6 in Stock, 7-9 in Supply, 10-12 in Pricing, each request, write, return in order from left to right."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each numbered disc sits beside its own arrow, e.g. 8 on the Supplier scout write arrow, and the Steps list decodes it."
+        "evidence": "Each lane title like Supply sits at the top left of its dashed box and each step badge sits beside its own arrow."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Step wording reuses agent terms: 'Requests quotes' for Supplier scout 'Quotes new suppliers', 'Writes margins' for 'Checks price margins'."
+        "evidence": "Steps reuse the card wording: 'Requests gaps' matches 'Finds stock gaps' and the title's 'task ledger' matches the Task ledger bar."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: four agent lanes between an orchestrator bar and a ledger bar."
+        "evidence": "No horizontal bars: four agent lanes hang between an orchestrator bar and a shared-memory bar."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviation is coined; only the product name 'Vertex AI agent' contains AI."
+        "evidence": "Labels are spelled out (SPECIALIST AGENT, SHARED MEMORY); the only short form is the product name Vertex AI in the key."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Step numerals are white on black discs and step text is dark on white."
+        "evidence": "Black agent text sits on light grey cards and the grey lane titles like Pricing are dark enough on white."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack: the key gives a lane frame, two arrow types, two icons and a 12-item step list."
+        "evidence": "No stack: the key lists lane, arrow and icon entries for an agent diagram with twelve numbered steps."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "Steps and notation sit in open rows under the ledger bar with no box around them."
+        "evidence": "The key row runs across the white background beside the Steps heading with no box around it."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Requests and results differ by solid versus dashed arrows, and step numbers tie each key line to a disc."
+        "evidence": "Solid versus dashed arrow lines tell request from return, and the agent and ledger entries use their distinct icon shapes."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Key text such as 'Returned result' and 'Writes quotes' is dark on white."
+        "evidence": "Key labels like 'Returned result' and 'Firestore task ledger' are dark grey on white."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:081ad47e80c1f655a447c19226616cc48f07f772cd1ff7a8cbe2f2e9c8d4311a",
+      "checklist": "sha256:84ab6c6d837e5023052d866daf9fb4480c2d0cd41de9f64e3b2afb8ae6857a6f",
+      "images": {
+        "house": "sha256:50b2c6001f7166d270932956c8e40b326306167edd4097313509c80c7c3da0a3"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "multi-agent-system-roles-and-lanes": {
+            "answer": "yes",
+            "evidence": "Planning lead (ORCHESTRATOR) spans the top; four dashed lanes Demand, Stock, Supply, Pricing hold specialists with distinct jobs like 'Quotes new suppliers' and 'Checks price margins'."
+          },
+          "multi-agent-system-delegated-work": {
+            "answer": "yes",
+            "evidence": "Each downward request arrow is numbered and the Steps list names the work: 1 Requests forecast, 4 Requests gaps, 7 Requests quotes, 10 Requests margins."
+          },
+          "multi-agent-system-returned-results": {
+            "answer": "yes",
+            "evidence": "Dashed upward arrows 3, 6, 9 and 12 ('Returns forecast/gaps/quotes/margins') run from each specialist back to Planning lead."
+          },
+          "multi-agent-system-shared-memory": {
+            "answer": "yes",
+            "evidence": "One full-width 'Task ledger – SHARED MEMORY' bar receives write arrows 2, 5, 8 and 11 from all four agents."
+          },
+          "multi-agent-system-focus": {
+            "answer": "yes",
+            "evidence": "Only orchestrator, four specialist roles and the ledger are drawn; runtime (Vertex AI, Firestore) is confined to key icons."
+          },
+          "multi-agent-system-notation-key": {
+            "answer": "yes",
+            "evidence": "Key covers dashed Lane, solid numbered request/write arrow, dashed Returned result arrow, and the Vertex AI agent and Firestore ledger icons."
+          },
+          "multi-agent-system-step-order": {
+            "answer": "yes",
+            "evidence": "Numbers run lane by lane left to right: 1–3 Demand, 4–6 Stock, 7–9 Supply, 10–12 Pricing, each request -> write -> return."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each numbered disc sits beside its own arrow, e.g. 8 on the Supplier scout write arrow, and the Steps list decodes it."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Step wording reuses agent terms: 'Requests quotes' for Supplier scout 'Quotes new suppliers', 'Writes margins' for 'Checks price margins'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: four agent lanes between an orchestrator bar and a ledger bar."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviation is coined; only the product name 'Vertex AI agent' contains AI."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Step numerals are white on black discs and step text is dark on white."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: the key gives a lane frame, two arrow types, two icons and a 12-item step list."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Steps and notation sit in open rows under the ledger bar with no box around them."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Requests and results differ by solid versus dashed arrows, and step numbers tie each key line to a disc."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key text such as 'Returned result' and 'Writes quotes' is dark on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:081ad47e80c1f655a447c19226616cc48f07f772cd1ff7a8cbe2f2e9c8d4311a",
+      "checklist": "sha256:b395aa484f903c7e65ddc6b6520ad52093bf451e0ba66423ff12c3e36292b48d",
+      "images": {
+        "house": "sha256:50b2c6001f7166d270932956c8e40b326306167edd4097313509c80c7c3da0a3"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "multi-agent-system-roles-and-lanes": {
+            "answer": "yes",
+            "evidence": "A full-width Planning lead ORCHESTRATOR band sits above four dashed lanes (Demand, Stock, Supply, Pricing). Each lane holds a named SPECIALIST AGENT with its own task, such as 'Quotes new suppliers'."
+          },
+          "multi-agent-system-delegated-work": {
+            "answer": "yes",
+            "evidence": "The four downward request arrows (1, 4, 7, 10) are decoded as 'Requests forecast', 'Requests gaps', 'Requests quotes' and 'Requests margins', matching each specialist's job."
+          },
+          "multi-agent-system-returned-results": {
+            "answer": "yes",
+            "evidence": "Dashed upward arrows 3, 6, 9 and 12 run from each specialist back to the Planning lead band ('Returns forecast' to 'Returns margins')."
+          },
+          "multi-agent-system-shared-memory": {
+            "answer": "yes",
+            "evidence": "One Task ledger SHARED MEMORY band spans the bottom and receives write arrows 2, 5, 8 and 11 from all four specialists."
+          },
+          "multi-agent-system-focus": {
+            "answer": "yes",
+            "evidence": "Only the orchestrator, four specialist roles and the ledger appear. Vertex AI and Firestore are reduced to small icons explained in the key, off the path."
+          },
+          "multi-agent-system-notation-key": {
+            "answer": "no",
+            "evidence": "The arrows carry only badges 1 to 12, and the solid/dashed distinction needs the key ('Request or write' vs 'Returned result'). No route is highlighted."
+          },
+          "multi-agent-system-step-order": {
+            "answer": "yes",
+            "evidence": "The numbers run lane by lane from left to right: request 1, write 2, return 3 in Demand, then 4 to 6 in Stock, 7 to 9 in Supply and 10 to 12 in Pricing."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each specialist card is named in bold inside its own named lane. Each badge sits beside one arrow, for example 8 on Supplier scout's write to the ledger."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The step texts reuse the card wording: 'Requests quotes' matches 'Quotes new suppliers', 'Writes margins' matches 'Checks price margins', and 'task ledger' matches the title."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the agent names (Demand analyst, Stock planner, Supplier scout, Price checker) head grey cards inside four dashed lanes, linked to the Planning lead and Task ledger by numbered vertical arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The only short form is 'AI' in the product name 'Vertex AI agent' in the key. Labels such as 'SPECIALIST AGENT' and 'SHARED MEMORY' are full words."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black text sits on light grey bands and cards, and the white badge numerals sit on black, all above AA."
+          },
+          "legend-only-if-needed": {
+            "answer": "no",
+            "evidence": "The separate key carries twelve step meanings and the solid/dashed arrow meanings, which could have been written beside each arrow."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: the key lists numbered requests, writes and returns plus lane, arrow and product-icon entries."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key sits directly on white beneath the Task ledger band, with no frame around it."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The entries match by numerals on the badges and by line pattern: a solid arrow for request or write, a dashed arrow for returned result, and a dashed box for lane."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Entries such as 'Returns margins' are black on white, and the numerals are white on black discs."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:081ad47e80c1f655a447c19226616cc48f07f772cd1ff7a8cbe2f2e9c8d4311a",
+      "checklist": "sha256:50647b8c72cde45c0692cdc58cf8a082dfd22ce5dddcc1b15ff1c34c3f6acc74",
+      "images": {
+        "house": "sha256:50b2c6001f7166d270932956c8e40b326306167edd4097313509c80c7c3da0a3"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "multi-agent-system-roles-and-lanes": {
+            "answer": "yes",
+            "evidence": "A full-width 'Planning lead ORCHESTRATOR' band sits on top, over four named specialist lanes (Demand analyst, Stock planner, Supplier scout, Price checker), each stating its job, e.g. 'Quotes new suppliers'."
+          },
+          "multi-agent-system-delegated-work": {
+            "answer": "yes",
+            "evidence": "Each downward request step names the job in the key: 1 'Requests forecast', 4 'Requests gaps', 7 'Requests quotes', 10 'Requests margins'."
+          },
+          "multi-agent-system-returned-results": {
+            "answer": "yes",
+            "evidence": "Dashed upward arrows 3, 6, 9 and 12 ('Returns forecast', 'Returns gaps', 'Returns quotes', 'Returns margins') go from each specialist back up to the Planning lead band."
+          },
+          "multi-agent-system-shared-memory": {
+            "answer": "yes",
+            "evidence": "One 'Task ledger SHARED MEMORY' band runs along the bottom and all four specialists write to it via steps 2, 5, 8 and 11."
+          },
+          "multi-agent-system-focus": {
+            "answer": "yes",
+            "evidence": "Every card is an agent role or the ledger; Vertex AI and Firestore appear only as small icons explained in the key, with no tool internals."
+          },
+          "multi-agent-system-notation-key": {
+            "answer": "yes",
+            "evidence": "The key explains the dashed Lane box, solid 'Request or write' arrow, dashed 'Returned result' arrow and the Vertex AI and Firestore icons, which the cards themselves do not name."
+          },
+          "multi-agent-system-notation-in-place": {
+            "answer": "n/a",
+            "evidence": "A legend is shown: Steps 1-12 plus Lane, arrow-style and icon entries below the diagram."
+          },
+          "multi-agent-system-step-order": {
+            "answer": "yes",
+            "evidence": "Numbers run left to right, lane by lane: request, write, return for Demand (1-3), then Stock (4-6), Supply (7-9), Pricing (10-12)."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each lane title (Demand, Stock, Supply, Pricing) sits inside its own dashed box, and each step disc sits beside the arrow it numbers."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's 'Planning lead', 'four agents' and 'one task ledger' match the top band, the four 'SPECIALIST AGENT' cards and the 'Task ledger' band."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: four vertical lanes between a top orchestrator band and a bottom ledger band."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only 'AI' in the product name Vertex AI appears in short form; role labels are spelled out."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black text on the pale grey bands and cards, e.g. 'Checks price margins', reads well above 4.5:1."
+          },
+          "legend-only-if-needed": {
+            "answer": "no",
+            "evidence": "Twelve short step meanings such as 'Writes quotes' could be printed beside the arrows, but are placed in a separate Steps key."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: the key lists twelve numbered agent hand-offs grouped by lane."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The Steps list and notation entries sit on bare white with no box around them."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Entries match by numerals in discs and by line style (solid versus dashed arrow) and icon shape, not by colour."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key text such as 'Returned result' and 'Requests margins' is near-black on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:081ad47e80c1f655a447c19226616cc48f07f772cd1ff7a8cbe2f2e9c8d4311a",
+      "checklist": "sha256:15f3915565a819ddcf0a7f4b0a4a633515f5d7837eb73ac601b9b8e4ef316842",
+      "images": {
+        "house": "sha256:50b2c6001f7166d270932956c8e40b326306167edd4097313509c80c7c3da0a3"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "multi-agent-system-roles-and-lanes": {
+            "answer": "yes",
+            "evidence": "The top band names Planning lead as ORCHESTRATOR. Four lanes (Demand, Stock, Supply, Pricing) hold specialists with distinct jobs: 'Builds the sales forecast', 'Finds stock gaps', 'Quotes new suppliers' and 'Checks price margins'."
+          },
+          "multi-agent-system-delegated-work": {
+            "answer": "yes",
+            "evidence": "Each downward request arrow is numbered with a named task: 1 'Requests forecast', 4 'Requests gaps', 7 'Requests quotes', 10 'Requests margins'."
+          },
+          "multi-agent-system-returned-results": {
+            "answer": "yes",
+            "evidence": "Dashed arrows 3, 6, 9 and 12 rise from each specialist back to the Planning lead band, labelled 'Returns forecast/gaps/quotes/margins'."
+          },
+          "multi-agent-system-shared-memory": {
+            "answer": "yes",
+            "evidence": "A single 'Task ledger, SHARED MEMORY' band across the bottom receives writes from all four specialists through steps 2, 5, 8 and 11."
+          },
+          "multi-agent-system-focus": {
+            "answer": "yes",
+            "evidence": "The cards stay at role level (orchestrator, four specialists, ledger). Vertex AI and Firestore appear only as small icons explained in the key, not as focal boxes."
+          },
+          "multi-agent-system-notation-key": {
+            "answer": "yes",
+            "evidence": "The key covers the dashed Lane box, the solid request/write arrow, the dashed returned-result arrow, the Vertex AI agent icon and the Firestore ledger icon. Those icons sit in cards named for roles, not products, so the key adds information."
+          },
+          "multi-agent-system-notation-in-place": {
+            "answer": "n/a",
+            "evidence": "A legend is shown: the row next to Steps defines Lane, request arrow, returned-result dashed arrow and the two product icons, so the no-legend condition is absent."
+          },
+          "multi-agent-system-step-order": {
+            "answer": "yes",
+            "evidence": "The numbers run lane by lane from left to right: request, write and return for Demand (1-3), then Stock (4-6), Supply (7-9) and Pricing (10-12)."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Agent names head their own grey cards inside named lanes, and each step number sits next to its arrow. The two-digit numbers 10-12 crowd their circles but stay readable."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's 'Planning lead' and 'task ledger' are the exact names on the orchestrator band and the bottom Task ledger band."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the figure shows an orchestrator band, four dashed agent lanes and a shared ledger band joined by vertical arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The labels are spelled-out words (SPECIALIST AGENT, SHARED MEMORY, Checks price margins). The only short form is the product name 'Vertex AI'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black agent names and role text sit on light grey bands and cards, with strong contrast."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key: the key lists Lane, two arrow styles and two product icons above twelve numbered steps."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The legend row and Steps grid sit unframed on white beneath the Task ledger band."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Requests and writes are solid arrows and returned results are dashed arrows, and the two icons differ in shape (a bar glyph and stacked chevrons), so the entries do not rely on colour."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key labels such as 'Returned result' and 'Firestore task ledger' are dark grey on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:081ad47e80c1f655a447c19226616cc48f07f772cd1ff7a8cbe2f2e9c8d4311a",
+      "checklist": "sha256:15f3915565a819ddcf0a7f4b0a4a633515f5d7837eb73ac601b9b8e4ef316842",
+      "images": {
+        "house": "sha256:50b2c6001f7166d270932956c8e40b326306167edd4097313509c80c7c3da0a3"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "multi-agent-system-roles-and-lanes": {
+            "answer": "yes",
+            "evidence": "A full-width Planning lead band is marked ORCHESTRATOR, above four dashed lanes Demand, Stock, Supply, Pricing, each holding one SPECIALIST AGENT with its own job such as 'Quotes new suppliers' or 'Checks price margins'."
+          },
+          "multi-agent-system-delegated-work": {
+            "answer": "yes",
+            "evidence": "Each downward handoff from the lead is numbered with its work: 1 Requests forecast, 4 Requests gaps, 7 Requests quotes, 10 Requests margins."
+          },
+          "multi-agent-system-returned-results": {
+            "answer": "yes",
+            "evidence": "Dashed up-arrows 3, 6, 9 and 12 run from each specialist back to the Planning lead band, listed as Returns forecast, gaps, quotes and margins."
+          },
+          "multi-agent-system-shared-memory": {
+            "answer": "yes",
+            "evidence": "One full-width Task ledger band marked SHARED MEMORY receives write arrows 2, 5, 8 and 11 from all four specialists."
+          },
+          "multi-agent-system-focus": {
+            "answer": "yes",
+            "evidence": "Cards stay at role level (ORCHESTRATOR, SPECIALIST AGENT, SHARED MEMORY); the runtime is relegated to small Vertex AI and Firestore icons explained in the key, and no tool internals appear."
+          },
+          "multi-agent-system-notation-key": {
+            "answer": "yes",
+            "evidence": "The key explains the dashed Lane frame, the solid 'Request or write' arrow, the dashed 'Returned result' arrow and the two product icons, which the cards themselves do not name."
+          },
+          "multi-agent-system-notation-in-place": {
+            "answer": "n/a",
+            "evidence": "A legend is shown: Steps 1-12 with Lane, solid-arrow, dashed-arrow and two icon entries along the bottom."
+          },
+          "multi-agent-system-step-order": {
+            "answer": "yes",
+            "evidence": "Numbers run lane by lane left to right, each as request, write, return: 1-3 Demand, 4-6 Stock, 7-9 Supply, 10-12 Pricing."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each badge sits next to one arrow, e.g. 8 on the line from Supplier scout down into the Task ledger, matching 'Writes quotes'."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Step wording matches card roles: 'Requests quotes' for Supplier scout's 'Quotes new suppliers', 'Writes forecast' for 'Builds the sales forecast'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: two full-width grey bands bracket four dashed specialist lanes."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations are coined; all type lines are full words like SPECIALIST AGENT and SHARED MEMORY, and AI only appears in Vertex AI."
+          },
+          "label-contrast": {
+            "answer": "no",
+            "evidence": "Card text is black on light grey, but the two-digit badges 10, 11 and 12 overflow their black discs, leaving parts of the white digits against the pale band and page."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked segments: the key lists twelve numbered agent steps and five notation entries."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The Steps grid and notation entries sit on the open white page below the Task ledger band, with no frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Solid versus dashed arrow shapes separate requests from returned results, steps match by number, and the two icons are shown by their own shapes."
+          },
+          "legend-contrast": {
+            "answer": "no",
+            "evidence": "Most key text is black on white, but the legend badges for steps 10, 11 and 12 crowd two white digits past their small black circles, weakening their contrast."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:d15bfcb3a5555ab94139b03591d9341078c7f15c79a3b3196ba328e26d261926",
+      "checklist": "sha256:15f3915565a819ddcf0a7f4b0a4a633515f5d7837eb73ac601b9b8e4ef316842",
+      "images": {
+        "house": "sha256:a458c0cc6d663c97e64cec7a9bd31d8a95df33dbe0a804b718c01d315b2cddaf"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "multi-agent-system-roles-and-lanes": {
+            "answer": "yes",
+            "evidence": "The top band names 'Planning lead ORCHESTRATOR'; four dashed lanes hold separately named specialists with distinct jobs: Demand analyst builds the forecast, Stock planner finds gaps, Supplier scout quotes suppliers, Price checker checks margins."
+          },
+          "multi-agent-system-delegated-work": {
+            "answer": "yes",
+            "evidence": "Each downward handoff is numbered with the request: 1 Requests forecast, 4 Requests gaps, 7 Requests quotes, 10 Requests margins."
+          },
+          "multi-agent-system-returned-results": {
+            "answer": "yes",
+            "evidence": "Dashed upward arrows 3, 6, 9, 12 (Returns forecast, gaps, quotes, margins) run from each specialist back to the Planning lead band."
+          },
+          "multi-agent-system-shared-memory": {
+            "answer": "yes",
+            "evidence": "One 'Task ledger SHARED MEMORY' band at the bottom receives writes from all four specialists via steps 2, 5, 8, 11."
+          },
+          "multi-agent-system-focus": {
+            "answer": "yes",
+            "evidence": "Cards show only roles and tasks; the runtime choices Vertex AI and Firestore appear only as small icons explained in the key, and no tool internals are drawn."
+          },
+          "multi-agent-system-notation-key": {
+            "answer": "yes",
+            "evidence": "The key explains the dashed Lane box, solid 'Request or write' arrow, dashed 'Returned result' arrow, and the Vertex AI agent and Firestore task ledger icons, which the cards do not name."
+          },
+          "multi-agent-system-notation-in-place": {
+            "answer": "n/a",
+            "evidence": "A legend is shown: a row with Lane, request/write arrow, returned-result arrow and two service icons, above a 12-step list."
+          },
+          "multi-agent-system-step-order": {
+            "answer": "yes",
+            "evidence": "Numbers run lane by lane left to right, each as request, write, return: 1-3 Demand, 4-6 Stock, 7-9 Supply, 10-12 Pricing."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each agent's bold name heads its own grey card inside its named lane, and each numbered circle sits right beside the arrow it labels."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's 'Planning lead', 'agents' and 'task ledger' match the 'Planning lead', 'SPECIALIST AGENT' and 'Task ledger' labels."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: an orchestrator band, four agent lanes and a shared-memory band joined by vertical arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The only short form is the established 'AI' in 'Vertex AI agent'; all other labels are full words."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black card text on the pale grey fills and grey lane titles like 'Supply' on white both read clearly."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked chart: the key covers a lane outline, two arrow styles, two service icons and steps 1-12."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The Steps list and notation row sit directly on white under the Task ledger band with no frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Entries match by line pattern and shape: solid versus dashed arrows, dashed lane outline, distinct icon shapes, and step numbers matching the circles."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key text like 'Returned result' and 'Firestore task ledger' is near-black on white, with white numerals in black circles."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:4cc623a17454bf8674db3076120151db14c999eaeb355a444a4b9ed920bb5000",
+      "checklist": "sha256:15f3915565a819ddcf0a7f4b0a4a633515f5d7837eb73ac601b9b8e4ef316842",
+      "images": {
+        "house": "sha256:9f963b1eb3c3a16fd00e851263f653bf4750f60acca7dec364f3b86c337131ee"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "multi-agent-system-roles-and-lanes": {
+            "answer": "yes",
+            "evidence": "Top band 'Planning lead ORCHESTRATOR' sits above four named lanes: Demand analyst builds the sales forecast, Stock planner finds stock gaps, Supplier scout quotes new suppliers, Price checker checks price margins."
+          },
+          "multi-agent-system-delegated-work": {
+            "answer": "yes",
+            "evidence": "Each down arrow from Planning lead is numbered and named: 1 Requests forecast, 4 Requests gaps, 7 Requests quotes, 10 Requests margins."
+          },
+          "multi-agent-system-returned-results": {
+            "answer": "yes",
+            "evidence": "Dashed up arrows 3, 6, 9, 12 run from each specialist back to Planning lead, labelled Returns forecast, gaps, quotes and margins."
+          },
+          "multi-agent-system-shared-memory": {
+            "answer": "yes",
+            "evidence": "One bottom band 'Task ledger SHARED MEMORY' receives write arrows 2, 5, 8, 11 from all four specialists."
+          },
+          "multi-agent-system-focus": {
+            "answer": "yes",
+            "evidence": "Cards show agent roles and tasks only (SPECIALIST AGENT, 'Finds stock gaps'); runtime choices Vertex AI and Firestore appear only as legend icon entries, not in the flow."
+          },
+          "multi-agent-system-notation-key": {
+            "answer": "yes",
+            "evidence": "Key below explains the dashed Lane box, the solid 'Request or write' arrow, the dashed 'Returned result' arrow and the two icons (Vertex AI agent, Firestore task ledger) that no card names."
+          },
+          "multi-agent-system-notation-in-place": {
+            "answer": "n/a",
+            "evidence": "A legend is shown: a row under the diagram with Lane, solid request arrow, dashed returned-result arrow and two service icons."
+          },
+          "multi-agent-system-step-order": {
+            "answer": "yes",
+            "evidence": "Numbers run lane by lane left to right: request, write, return as 1-3 for Demand, 4-6 Stock, 7-9 Supply, 10-12 Pricing."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Lane headings (Demand, Stock, Supply, Pricing) sit inside their dashed boxes, and each badge sits beside the single arrow it numbers."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Step text matches card wording: 'Finds stock gaps' on Stock planner and steps 4-6 'Requests/Writes/Returns gaps'; 'Task ledger' in the title, band and legend."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the slide shows an orchestrator band, four agent lanes and a shared-memory band linked by vertical arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Labels are written in full words, e.g. 'SPECIALIST AGENT', 'Quotes new suppliers', 'SHARED MEMORY'; the one abbreviation, 'AI', belongs to the established product name 'Vertex AI agent'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Agent names and roles are near-black on light grey cards; step numbers are white on dark navy circles."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked chart: the key covers lane boxes, solid and dashed arrows and two service icons."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key row (Lane, arrows, Vertex AI agent, Firestore task ledger) runs across white space beside 'Steps' with no surrounding frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Solid versus dashed arrow lines distinguish requests from returns, the Lane swatch is a dashed box, and each icon has a distinct shape."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Legend text such as 'Returned result' and 'Firestore task ledger' is dark grey on white with strong contrast."
+          }
+        }
+      }
+    }
+  ]
 }

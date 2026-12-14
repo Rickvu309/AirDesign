@@ -1,84 +1,72 @@
 {
   "block": "rag-pipeline",
-  "definition": "sha256:11b99f8ef19c0a279f63f88406fb3a64f753e8600fd80fc2e108775191c5adc1",
-  "checklist": "sha256:08d1ec192252667f9e54f38b9cbe7adc46b50070eaed3613caeab354ffba9694",
+  "definition": "sha256:91a9583929e5ced5f20582b8bdb45319b9ed4f7d98a6b86aafca7fc09e09b3c5",
+  "checklist": "sha256:5c29059c927f8763c4413bda8c9564f56641504d5bc5036ac893caf21d4699f6",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-14",
   "images": {
-    "house": "sha256:52d288ea63248f616c19286777ad7ffa39150bb9e349cd34b1aadb2ec499e9e9"
+    "house": "sha256:aadf59dbe05ced8101e870b4310f5847cceb2491c65bad0474ee0b6c5ea3ad35"
   },
   "answers": {
     "house": {
       "rag-pipeline-indexing-path": {
         "answer": "yes",
-        "evidence": "Index row: S3 corpus 'Policies' sends 'Policy files S3' to Bedrock 'Indexing job' (Chunks and embeds), which sends 'Policy vectors Aurora' to the Aurora 'Policy index'."
+        "evidence": "Policies (Corpus, Amazon S3) send 'Policy files S3' to the Indexing job (Chunks and embeds, Bedrock), which writes 'Chunk vectors Aurora' into Policy index."
       },
       "rag-pipeline-shared-store": {
         "answer": "yes",
-        "evidence": "The blue-bordered Policy index is the one store both rows touch: the Index row writes policy vectors into it and the Query service's 'Fetches chunks Aurora' line reaches it from below."
+        "evidence": "The Index lane's chunk-vector arrow and the Query lane's blue 'Fetch top policy chunks Aurora' line both end at the single Policy index card."
       },
       "rag-pipeline-grounded-generation": {
         "answer": "yes",
-        "evidence": "Query service fetches chunks, builds the prompt, sends 'Query and chunks prompt' to Claude 'Answer model', which returns 'Cited answer web' to the Chat app."
+        "evidence": "Query service fetches top policy chunks, then the blue 'Send query and chunks prompt' arrow goes to Answer model (Claude), whose 'Cited answer HTTPS' returns to Chat app."
       },
       "rag-pipeline-title": {
         "answer": "yes",
-        "evidence": "Title 'Chat app answers only from indexed policies' names the use case: a chat app answering policy questions from the index."
+        "evidence": "Title 'Chat app answers only from indexed policies' names the policy Q&A use case served by the Index and Query lanes."
       },
       "rag-pipeline-notation-key": {
+        "answer": "n/a",
+        "evidence": "No legend is shown: row labels Index and Query, column headers and labelled arrows carry all the notation."
+      },
+      "rag-pipeline-notation-in-place": {
         "answer": "yes",
-        "evidence": "Key covers the blue-bordered Shared store, grey-filled Part, dashed Stage and the arrow 'Link: what moves, protocol in bold'; service icons sit in cards that name their service."
+        "evidence": "Every arrow names its payload and transport (e.g. 'Policy query HTTPS', 'Cited answer HTTPS'); the blue fetch-and-prompt route is the grounding the title stresses; lanes are named Index and Query at left."
       },
       "rag-pipeline-focus": {
         "answer": "yes",
-        "evidence": "Only six parts appear, all on the index or answer path: Policies, Indexing job, Policy index, Chat app, Query service, Answer model."
+        "evidence": "Only six stages appear (corpus, indexing job, index, chat app, query service, answer model), all needed to index policies and answer a question."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Every card has a bold name: Policies, Indexing job, Policy index, Chat app, Query service, Answer model."
+        "evidence": "Each of the six nodes is named: Policies, Indexing job, Policy index, Chat app, Query service, Answer model."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Card text is dark navy on light grey cards and on the pale-blue Policy index card, well above 4.5:1."
+        "evidence": "Large bold node names are near-black on white; grey service lines like 'Bedrock' and 'Lambda' are dark enough for AA."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Link labels sit in gaps of their own connector, e.g. 'Policy query web' between Chat app and Query service, and Index/Query row labels sit level with their rows."
+        "evidence": "Captions sit directly under their tiles, e.g. 'Answer model Cites sources Claude' beneath the sparkle tile, and arrow labels break the arrow they name."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Title's 'Chat app' and 'indexed policies' match the card names 'Chat app', 'Policies' and 'Policy index'."
+        "evidence": "The title's 'Chat app' and 'indexed policies' match the 'Chat app', 'Policies' and 'Policy index' node names."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: a two-row architecture diagram across Sources, Processing and Store and model stages."
+        "evidence": "No horizontal bars: two lanes of icon tiles with arrows between them."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Abbreviations are limited to the established service name S3; other labels are spelled out, e.g. 'Chunks and embeds', 'Cites sources'."
+        "evidence": "The abbreviations used are S3 and HTTPS, both standard; node labels are full words like 'Chunks and embeds' and 'Cites sources'."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Connector labels are near-black on white with bold protocols; stage headings like 'Processing' are mid-grey bold on white at roughly 5:1."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack: the key lists Shared store, Part, Stage and Link samples for a flow diagram."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The key row along the bottom sits on open white with no frame around it."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Each key sample reproduces the mark's form: a blue outlined rectangle, a flat grey tile, a dashed rectangle and an arrow line."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Key text such as 'Shared store' and 'protocol in bold' is dark grey and black on white."
+        "evidence": "Blue 'Fetch top policy' and 'Send query and chunks' text and grey 'chunks Aurora' sub-labels sit on white at readable contrast."
       }
     }
   },
@@ -159,6 +147,286 @@
           "legend-contrast": {
             "answer": "yes",
             "evidence": "The key words, such as 'Shared store' and 'protocol in bold', are dark on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:11b99f8ef19c0a279f63f88406fb3a64f753e8600fd80fc2e108775191c5adc1",
+      "checklist": "sha256:08d1ec192252667f9e54f38b9cbe7adc46b50070eaed3613caeab354ffba9694",
+      "images": {
+        "house": "sha256:52d288ea63248f616c19286777ad7ffa39150bb9e349cd34b1aadb2ec499e9e9"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "rag-pipeline-indexing-path": {
+            "answer": "yes",
+            "evidence": "Index row: S3 corpus 'Policies' sends 'Policy files S3' to Bedrock 'Indexing job' (Chunks and embeds), which sends 'Policy vectors Aurora' to the Aurora 'Policy index'."
+          },
+          "rag-pipeline-shared-store": {
+            "answer": "yes",
+            "evidence": "The blue-bordered Policy index is the one store both rows touch: the Index row writes policy vectors into it and the Query service's 'Fetches chunks Aurora' line reaches it from below."
+          },
+          "rag-pipeline-grounded-generation": {
+            "answer": "yes",
+            "evidence": "Query service fetches chunks, builds the prompt, sends 'Query and chunks prompt' to Claude 'Answer model', which returns 'Cited answer web' to the Chat app."
+          },
+          "rag-pipeline-title": {
+            "answer": "yes",
+            "evidence": "Title 'Chat app answers only from indexed policies' names the use case: a chat app answering policy questions from the index."
+          },
+          "rag-pipeline-notation-key": {
+            "answer": "yes",
+            "evidence": "Key covers the blue-bordered Shared store, grey-filled Part, dashed Stage and the arrow 'Link: what moves, protocol in bold'; service icons sit in cards that name their service."
+          },
+          "rag-pipeline-focus": {
+            "answer": "yes",
+            "evidence": "Only six parts appear, all on the index or answer path: Policies, Indexing job, Policy index, Chat app, Query service, Answer model."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every card has a bold name: Policies, Indexing job, Policy index, Chat app, Query service, Answer model."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Card text is dark navy on light grey cards and on the pale-blue Policy index card, well above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Link labels sit in gaps of their own connector, e.g. 'Policy query web' between Chat app and Query service, and Index/Query row labels sit level with their rows."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title's 'Chat app' and 'indexed policies' match the card names 'Chat app', 'Policies' and 'Policy index'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: a two-row architecture diagram across Sources, Processing and Store and model stages."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Abbreviations are limited to the established service name S3; other labels are spelled out, e.g. 'Chunks and embeds', 'Cites sources'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Connector labels are near-black on white with bold protocols; stage headings like 'Processing' are mid-grey bold on white at roughly 5:1."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: the key lists Shared store, Part, Stage and Link samples for a flow diagram."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key row along the bottom sits on open white with no frame around it."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Each key sample reproduces the mark's form: a blue outlined rectangle, a flat grey tile, a dashed rectangle and an arrow line."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key text such as 'Shared store' and 'protocol in bold' is dark grey and black on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:54e9e1576b06695f92f806cf82b61e07df0ad0b200bf7579f4d3513c8f55b8ac",
+      "checklist": "sha256:e7e16a499ce0838742a268bc182e5f554acffe352e09fb0c53304aa471377e2e",
+      "images": {
+        "house": "sha256:f078b5df106e16b765ce563dafc14c1c179fe486756cd15c7843cdab437b5bb4"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "rag-pipeline-indexing-path": {
+            "answer": "yes",
+            "evidence": "In the Index row, the Policies corpus (Amazon S3) sends 'Policy files' to the Indexing job ('Chunks and embeds, Bedrock'), which sends 'Policy vectors' to the Policy index on Aurora."
+          },
+          "rag-pipeline-shared-store": {
+            "answer": "yes",
+            "evidence": "The Index row's 'Policy vectors' line and the Query row's blue 'Request policy chunks' line both end at the same Policy index node."
+          },
+          "rag-pipeline-grounded-generation": {
+            "answer": "no",
+            "evidence": "The blue 'Request policy chunks' arrow only points into Policy index, and no arrow brings the retrieved chunks back to Query service. The 'Send query and chunks' line therefore appears without a visible source for the chunks."
+          },
+          "rag-pipeline-title": {
+            "answer": "yes",
+            "evidence": "The title 'Chat app answers only from indexed policies' names the policy-question use case that the Index and Query rows serve."
+          },
+          "rag-pipeline-notation-key": {
+            "answer": "yes",
+            "evidence": "All six lines carry inline names. The blue routes (Request policy chunks, Send query and chunks) are the grounding the title stresses, and the Index/Query rows and three columns are named in place."
+          },
+          "rag-pipeline-focus": {
+            "answer": "yes",
+            "evidence": "Only six stages appear: corpus, indexing job, index, chat app, query service and answer model. There are no auth, logging or infrastructure extras."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "The six nodes carry bold names: Policies, Indexing job, Policy index, Chat app, Query service and Answer model."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "The bold names and captions are black on white, and the navy tiles (Policy index, Query service, Answer model) carry white icons."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label breaks its own line, for example 'Cited answer web' on the return loop from Answer model to Chat app."
+          },
+          "label-plain-terms": {
+            "answer": "no",
+            "evidence": "The line into the store says 'Policy vectors' while the Policy index caption calls them 'Chunk vectors', and 'Cited answer web' adds an unexplained 'web'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: six icon nodes in Index and Query rows across Sources, Processing and Store and model columns."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No short forms are coined. S3, Bedrock, Aurora, Lambda, Amplify and Claude are product names, and the labels use full words."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The blue bold 'Send query and chunks' and the grey 'Policy files' sit on white with AA-level contrast."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:483b0582bc9c9a7c27a9ae9d518602ff97fd9c211b900e797a4432f28eacd561",
+      "checklist": "sha256:5c29059c927f8763c4413bda8c9564f56641504d5bc5036ac893caf21d4699f6",
+      "images": {
+        "house": "sha256:90701ae3d3a5033f1406c34d8b3d793730e49427cd336913dd250b971ac848ec"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "rag-pipeline-indexing-path": {
+            "answer": "yes",
+            "evidence": "In the Index row, Policies (Corpus, Amazon S3) sends 'Policy files' to Indexing job ('Chunks and embeds, Bedrock'), which writes 'Chunk vectors' into Policy index (Aurora)."
+          },
+          "rag-pipeline-shared-store": {
+            "answer": "yes",
+            "evidence": "Policy index receives the grey 'Chunk vectors' write from the Index row and the blue 'Request policy chunks' read from the Query service in the Query row."
+          },
+          "rag-pipeline-grounded-generation": {
+            "answer": "yes",
+            "evidence": "Query service ('Builds prompt') sends blue 'Send query and chunks' to Answer model ('Cites sources, Claude'), which returns 'Cited answer HTTPS' to Chat app."
+          },
+          "rag-pipeline-title": {
+            "answer": "yes",
+            "evidence": "The title 'Chat app answers only from indexed policies' names the policy-question use case that both rows serve."
+          },
+          "rag-pipeline-notation-key": {
+            "answer": "n/a",
+            "evidence": "No legend is shown; rows are headed Index and Query and every line carries text like 'Policy query'."
+          },
+          "rag-pipeline-notation-in-place": {
+            "answer": "yes",
+            "evidence": "Every line names its payload, the blue lines are the retrieval and grounded prompt that make answers come 'only from indexed policies', and rows (Index, Query) and columns (Sources, Processing, Store and model) are named in place."
+          },
+          "rag-pipeline-focus": {
+            "answer": "yes",
+            "evidence": "Only six nodes appear, each needed to index the policies or answer the question; no auth, monitoring or infrastructure is drawn."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All six tiles are named: Policies, Indexing job, Policy index, Chat app, Query service, Answer model."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Bold black names and black captions such as 'Builds prompt, Lambda' on white exceed 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Captions sit beneath their tiles, and 'Cited answer HTTPS' sits on the long return line from Answer model to Chat app."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's 'Chat app' and 'indexed policies' match the 'Chat app' tile and 'Policy index' / 'Policies' tiles."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: two rows (Index, Query) of icon tiles joined by labelled arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only HTTPS and product names (Amazon S3, Bedrock, Aurora) appear; labels are otherwise plain words."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey labels ('Chunk vectors') are dark slate on white and blue 'Request policy chunks' is strong blue on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:c76fb140ecee0f365220ccadfb0c0ad0b351b36c4315e2656a2e2809504884e3",
+      "checklist": "sha256:5c29059c927f8763c4413bda8c9564f56641504d5bc5036ac893caf21d4699f6",
+      "images": {
+        "house": "sha256:c6e2f497f0395b24dbe9803f977fca83457a134af472ec86bcf9373e69879bb6"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "rag-pipeline-indexing-path": {
+            "answer": "yes",
+            "evidence": "In the Index row, Policies (Corpus, Amazon S3) sends 'Policy files S3' to Indexing job (Chunks and embeds, Bedrock), which writes 'Chunk vectors Aurora' into Policy index."
+          },
+          "rag-pipeline-shared-store": {
+            "answer": "yes",
+            "evidence": "Policy index sits between the Index and Query rows: the indexing job writes chunk vectors into it and the Query service's blue 'Request policy chunks Aurora' arrow reaches the same tile."
+          },
+          "rag-pipeline-grounded-generation": {
+            "answer": "no",
+            "evidence": "The blue 'Request policy chunks' arrow only points from Query service into Policy index, and no link brings retrieved chunks back, so the chunks in 'Send query and chunks prompt' appear without a drawn retrieval return."
+          },
+          "rag-pipeline-title": {
+            "answer": "yes",
+            "evidence": "The title 'Chat app answers only from indexed policies' names the policy question-answering use case served by both the Index and Query rows."
+          },
+          "rag-pipeline-notation-key": {
+            "answer": "n/a",
+            "evidence": "No legend is drawn; rows Index and Query and columns Sources, Processing, Store and model are labelled in place."
+          },
+          "rag-pipeline-notation-in-place": {
+            "answer": "yes",
+            "evidence": "Each link names its payload and transport (e.g. 'Policy query HTTPS', 'Cited answer HTTPS'), the blue links are the retrieval and grounded prompt behind 'answers only from indexed policies', and rows and columns are named."
+          },
+          "rag-pipeline-focus": {
+            "answer": "yes",
+            "evidence": "Only six stages appear, corpus, indexing job, index, chat app, query service and answer model, all needed to index policies and answer a question."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All six tiles are named in large bold type: Policies, Indexing job, Policy index, Chat app, Query service, Answer model."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Black names and black role lines on white, with mid-grey product names like Bedrock and Aurora still above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each caption sits on a single link, e.g. 'Cited answer HTTPS' on the long bottom return from Answer model to Chat app."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Captions reuse node terms: 'Chunk vectors' matches Policy index, 'Send query and chunks prompt' matches Query service's 'Builds prompt'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: six icon tiles in Index and Query rows joined by arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only established short forms appear (S3, HTTPS); nothing is shortened to fit."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey captions like 'Policy files S3' and the blue 'Request policy' and 'Send query and chunks' on white read above 4.5:1."
           }
         }
       }

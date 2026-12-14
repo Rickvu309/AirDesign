@@ -58,7 +58,7 @@
     },
     {
       "id": "ci-cd-pipeline-environment-lanes",
-      "rule": "Do stage columns show the order of the work, with promotion moving the release between named lanes that represent deployment environments?",
+      "rule": "Do stage columns show the order of the work, with promotion moving the release through named deployment environments in order, drawn as stages or as named lanes?",
       "source": {
         "id": "G4-DELIVERY-AWS-CDK",
         "section": "Architecture / Target architecture (“deploys a solution to three independent environments: Dev … Test … Prod”, in order). Stage columns and environment lanes are the A1 convention."
@@ -81,10 +81,20 @@
         "id": "C4C",
         "section": "General, Elements and Relationships, with the key recommendation in C4N / Notation / Diagrams."
       },
-      "basis": "standard"
+      "basis": "standard",
+      "when": "a legend is shown"
+    },
+    {
+      "id": "ci-cd-pipeline-notation-in-place",
+      "rule": "Can every line style, border and mark be read in place: each route names what it carries, the highlighted route is the relationship the title follows, and each group is named where it is drawn?",
+      "source": {
+        "id": "C4C",
+        "section": "General, Elements and Relationships, with the key recommendation in C4N / Notation / Diagrams."
+      },
+      "basis": "standard",
+      "when": "no legend is shown"
     }
   ],
-  "instead": ["legend-only-if-needed"],
   "range": [
     {
       "case": "Smallest box, 1608 × 568 px (estimate)",
@@ -130,9 +140,9 @@
       "what": "Clear gap between linked stage elements",
       "how": "Fit the source artboard or indicated full PDF page uniformly within 1920 × 1080 px, then measure the stated clear edge-to-edge distance along its axis. Use the tool tile, card, icon or enclosing tool frame shown in the exhibit.",
       "min": 74,
-      "max": 189,
+      "max": 333,
       "unit": "px",
-      "basis": "Measured, no published source. Sampled gaps in reference order are 115.2, 126.7, 74.9 and 188.3 px."
+      "basis": "Measured, no published source. Sampled gaps in reference order are 115.2, 126.7, 74.9 and 188.3 px. The upper bound comes from the target design, the product mockup of the event-driven slide (House, 1920 by 1080), which carries an action line and a protocol line in every gutter: the publisher column's footprint ends at x 309 and the topic's starts at x 642, the topic's ends at x 782 and the subscriptions' starts at x 1112, and the subscriptions' ends at x 1304 and the consumers' starts at x 1608, gaps of 333, 330 and 304 px. A wider gap is a fault to fix in the drawing."
     },
     {
       "id": "ci-cd-pipeline-zone-padding",
@@ -141,7 +151,9 @@
       "min": 16,
       "max": 41,
       "unit": "px",
-      "basis": "Measured, no published source. The four frame-to-content insets are approximately 38.4, 40.3, 28.8 and 35.1 px. Labelled cards (G4-54) add a kind line; at 28 px stage insets the 4:3 slide needs 848 px against the 680 px body, so 16 px is the floor that fits every format. Reference figures show 28-41 px."
+      "basis": "Measured, no published source. The four frame-to-content insets are approximately 38.4, 40.3, 28.8 and 35.1 px. Labelled cards (G4-54) add a kind line; at 28 px stage insets the 4:3 slide needs 848 px against the 680 px body, so 16 px is the floor that fits every format. Reference figures show 28-41 px. Retired for the slide form: the slide draws its stages under headings with no framed zone, so it contributes no padding sample, as the how says. The poster keeps its framed stages and is measured.",
+      "applicability": ["poster"]
     }
-  ]
+  ],
+  "instead": ["legend-only-if-needed"]
 }

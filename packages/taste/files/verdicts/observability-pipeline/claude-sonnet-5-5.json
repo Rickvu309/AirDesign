@@ -1,89 +1,303 @@
 {
   "block": "observability-pipeline",
-  "definition": "sha256:7432fe8894f6f87b92c2b2367593a643fe4e392d4bc2df175e65cdc70263b2f6",
-  "checklist": "sha256:d492bbf9a14d46630e30a67398749aff9f50596db981734b0b25a7c59032abc0",
+  "definition": "sha256:b0664696eb1eb4d89c86e00ffb0e8f5294ce6a0d2b042f65b3f14efee48ba58f",
+  "checklist": "sha256:4616d20d82ded4ca63999c516305812e77eedf3dac9cbac0251f28cd41f7544f",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-14",
   "images": {
-    "house": "sha256:b18946ef95c1ab163c7720971131bc57cb6ed3894f58981044da2e67db2dcda6"
+    "house": "sha256:3b5523faf909563ad45bb682a7d828a68bf484bcdefd295dd05ad218a83547d5"
   },
   "answers": {
     "house": {
       "observability-pipeline-titled-path": {
         "answer": "yes",
-        "evidence": "Title 'Checkout latency pages on-call; traces show why' names the workload question."
+        "evidence": "Title \"Checkout latency pages on-call; traces show why\" names the workload and the operational question."
       },
       "observability-pipeline-signal-lanes": {
         "answer": "yes",
-        "evidence": "Left-side rows Metrics, Logs, Traces run from Kubernetes sources to Scraper, Log agent and Trace agent in the Collect stage."
+        "evidence": "Rows labelled Metrics, Logs and Traces each run from a source (Checkout, Web pods, Payments) into a collector (Scraper, Log agent, Trace agent)."
       },
       "observability-pipeline-typed-collection": {
         "answer": "yes",
-        "evidence": "Scraper → Prometheus, Log agent → CloudWatch, Trace agent → X-Ray, with pull, push and write labels."
+        "evidence": "Edges say \"Time series write\", \"Parsed logs write\", \"Sampled traces write\" into Prometheus (15 days), CloudWatch (30 days) and X-Ray, one backend per signal."
       },
       "observability-pipeline-dashboard-path": {
         "answer": "yes",
-        "evidence": "Grafana 'Trace view' dashboard reads X-Ray via 'Slow traces query'."
+        "evidence": "The Trace view Dashboard card is fed from X-Ray by the edge \"Slow traces query\"."
       },
       "observability-pipeline-alert-branch": {
         "answer": "yes",
-        "evidence": "Grafana alert rule 'Slow checkout' reads Prometheus ('Tail latency query') and 'Pages on-call' to EventBridge oncall-pages."
+        "evidence": "Blue route: Prometheus to Slow checkout (Alert rule) by \"Query tail latency query\", then to oncall-pages (Destination) by \"Page on-call page\"."
       },
       "observability-pipeline-scope": {
         "answer": "yes",
-        "evidence": "Boxes are services (Kubernetes, Prometheus, Grafana, EventBridge) from source to response."
+        "evidence": "Boxes are services and surfaces (Prometheus, CloudWatch, X-Ray, alert rule, on-call destination) running from source through Respond."
       },
       "observability-pipeline-notation-key": {
+        "answer": "n/a",
+        "evidence": "No legend is shown: only column headers Source to Respond and row labels Metrics, Logs, Traces."
+      },
+      "observability-pipeline-notation-in-place": {
         "answer": "yes",
-        "evidence": "Key explains dashed Stage frame and Signal delivery arrow."
+        "evidence": "Every route names its payload in place, the blue alert route is the title's pages on-call relationship, and lanes and stages are named by row and column labels."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Every card is named, e.g. Checkout, Scraper, Prometheus, Trace view, oncall-pages."
+        "evidence": "Each icon has a bold name: Checkout, Scraper, Prometheus, Slow checkout, oncall-pages, Web pods, Log agent, CloudWatch, Payments, Trace agent, X-Ray, Trace view."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Names such as Scraper, Prometheus, Slow checkout and Trace view are dark text on pale grey tiles."
+        "evidence": "Prometheus, CloudWatch, X-Ray and the other node names are large bold near-black on white; the lighter \"Keeps 15 days\" lines are dark grey and still clearly legible."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "'Latency metrics pull', 'Log lines push', 'Request spans push' each sit on their own row's arrow."
+        "evidence": "Edge labels sit in gaps of their own lines, so \"Slow traces query\" is clearly on the X-Ray to Trace view line."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "push, pull, write and query are used the same way across the three rows."
+        "evidence": "Title's \"on-call\" and \"traces\" match the oncall-pages card, \"Page on-call page\" label and Traces row."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bars: stage columns with three signal rows."
+        "evidence": "No horizontal bars: three rows of icon cards joined by arrows, with row labels at the left."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No short forms are coined; X-Ray, Prometheus and Grafana are product names."
+        "evidence": "Only established names appear (Prometheus, CloudWatch, X-Ray); no invented abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Link labels such as 'Latency metrics pull' and 'Slow traces query' are dark navy on white."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack: key is two samples (Stage and Signal delivery)."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "Key row at the bottom left has no enclosing box."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "A dashed rectangle sample and an arrow sample, each named in text."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Key labels 'Stage' and 'Signal delivery' are dark navy on white at bottom left."
+        "evidence": "Blue \"Query\" and \"Page\" labels are bold blue on white and grey labels are dark slate on white."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:7432fe8894f6f87b92c2b2367593a643fe4e392d4bc2df175e65cdc70263b2f6",
+      "checklist": "sha256:d492bbf9a14d46630e30a67398749aff9f50596db981734b0b25a7c59032abc0",
+      "images": {
+        "house": "sha256:b18946ef95c1ab163c7720971131bc57cb6ed3894f58981044da2e67db2dcda6"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "observability-pipeline-titled-path": {
+            "answer": "yes",
+            "evidence": "Title 'Checkout latency pages on-call; traces show why' names the workload question."
+          },
+          "observability-pipeline-signal-lanes": {
+            "answer": "yes",
+            "evidence": "Left-side rows Metrics, Logs, Traces run from Kubernetes sources to Scraper, Log agent and Trace agent in the Collect stage."
+          },
+          "observability-pipeline-typed-collection": {
+            "answer": "yes",
+            "evidence": "Scraper → Prometheus, Log agent → CloudWatch, Trace agent → X-Ray, with pull, push and write labels."
+          },
+          "observability-pipeline-dashboard-path": {
+            "answer": "yes",
+            "evidence": "Grafana 'Trace view' dashboard reads X-Ray via 'Slow traces query'."
+          },
+          "observability-pipeline-alert-branch": {
+            "answer": "yes",
+            "evidence": "Grafana alert rule 'Slow checkout' reads Prometheus ('Tail latency query') and 'Pages on-call' to EventBridge oncall-pages."
+          },
+          "observability-pipeline-scope": {
+            "answer": "yes",
+            "evidence": "Boxes are services (Kubernetes, Prometheus, Grafana, EventBridge) from source to response."
+          },
+          "observability-pipeline-notation-key": {
+            "answer": "yes",
+            "evidence": "Key explains dashed Stage frame and Signal delivery arrow."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every card is named, e.g. Checkout, Scraper, Prometheus, Trace view, oncall-pages."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Names such as Scraper, Prometheus, Slow checkout and Trace view are dark text on pale grey tiles."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'Latency metrics pull', 'Log lines push', 'Request spans push' each sit on their own row's arrow."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "push, pull, write and query are used the same way across the three rows."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars: stage columns with three signal rows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No short forms are coined; X-Ray, Prometheus and Grafana are product names."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Link labels such as 'Latency metrics pull' and 'Slow traces query' are dark navy on white."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: key is two samples (Stage and Signal delivery)."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key row at the bottom left has no enclosing box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "A dashed rectangle sample and an arrow sample, each named in text."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key labels 'Stage' and 'Signal delivery' are dark navy on white at bottom left."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:d0c3309f59a39cbae625c9534340395b208f07f5b4a910adae82148cde710238",
+      "checklist": "sha256:bf3f6cc139846b352cf80920fabf71bab35f1d6ab702d6a134ee1bf76dc04d74",
+      "images": {
+        "house": "sha256:4f8a3d9718599b97e783ba45e4961fc1ca651874b1ad830fbd119a18b4cc0081"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "observability-pipeline-titled-path": {
+            "answer": "yes",
+            "evidence": "Title 'Checkout latency pages on-call; traces show why' names the checkout workload and the question."
+          },
+          "observability-pipeline-signal-lanes": {
+            "answer": "yes",
+            "evidence": "Rows labelled Metrics, Logs, Traces each run from a source (Checkout, Web pods, Payments) to a collector (Scraper, Log agent, Trace agent)."
+          },
+          "observability-pipeline-typed-collection": {
+            "answer": "yes",
+            "evidence": "Scraper 'Time series write' to Prometheus, Log agent 'Parsed logs write' to CloudWatch, Trace agent 'Sampled traces write' to X-Ray; each backend serves one signal."
+          },
+          "observability-pipeline-dashboard-path": {
+            "answer": "yes",
+            "evidence": "Trace view reads X-Ray via 'Slow traces query'."
+          },
+          "observability-pipeline-alert-branch": {
+            "answer": "yes",
+            "evidence": "Blue branch from Prometheus 'Query tail latency query' to the 'Slow checkout' alert, then 'Page on-call page' to oncall-pages."
+          },
+          "observability-pipeline-scope": {
+            "answer": "yes",
+            "evidence": "Nodes are services and surfaces (Prometheus, CloudWatch, X-Ray, Trace view, oncall-pages) from sources to Respond column."
+          },
+          "observability-pipeline-notation-key": {
+            "answer": "yes",
+            "evidence": "Every route is labelled (e.g. 'Log lines push'); blue marks the alert route the title follows; rows and columns are named at the edges."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All 14 nodes have bold names: Checkout, Scraper, Prometheus, Slow checkout, oncall-pages, Web pods, Log agent, CloudWatch, Payments, Trace agent, X-Ray, Trace view."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Bold black names on white; grey retention lines like 'Keeps 15 days' remain legible."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'Slow traces query' lies on the X-Ray to Trace view line; 'Page on-call page' is on the alert to oncall-pages line."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title's 'on-call' and 'traces' recur in 'oncall-pages' and 'Trace view'; 'latency' matches 'Latency metrics pull'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars; three lane rows of icon nodes."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only product names (Prometheus, CloudWatch, X-Ray); no invented short forms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey and blue route labels on white background are readable."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:d0c3309f59a39cbae625c9534340395b208f07f5b4a910adae82148cde710238",
+      "checklist": "sha256:4616d20d82ded4ca63999c516305812e77eedf3dac9cbac0251f28cd41f7544f",
+      "images": {
+        "house": "sha256:4f8a3d9718599b97e783ba45e4961fc1ca651874b1ad830fbd119a18b4cc0081"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "observability-pipeline-titled-path": {
+            "answer": "yes",
+            "evidence": "Title 'Checkout latency pages on-call; traces show why' names the checkout workload and the latency question."
+          },
+          "observability-pipeline-signal-lanes": {
+            "answer": "yes",
+            "evidence": "Rows labelled Metrics, Logs and Traces each run from sources (Checkout, Web pods, Payments) to Scraper, Log agent, Trace agent."
+          },
+          "observability-pipeline-typed-collection": {
+            "answer": "yes",
+            "evidence": "Scraper writes to Prometheus, Log agent to CloudWatch, Trace agent to X-Ray, each backend with its own retention, none shared."
+          },
+          "observability-pipeline-dashboard-path": {
+            "answer": "yes",
+            "evidence": "Trace view reads X-Ray via 'Slow traces query'."
+          },
+          "observability-pipeline-alert-branch": {
+            "answer": "yes",
+            "evidence": "Blue branch: Prometheus 'Query tail latency query' to the Slow checkout alert, then 'Page on-call page' to oncall-pages."
+          },
+          "observability-pipeline-scope": {
+            "answer": "yes",
+            "evidence": "Boxes are services and surfaces (Prometheus, Slow checkout, oncall-pages), from source to response."
+          },
+          "observability-pipeline-notation-key": {
+            "answer": "n/a",
+            "evidence": "No legend; lanes, stages and arrows are labelled in place."
+          },
+          "observability-pipeline-notation-in-place": {
+            "answer": "yes",
+            "evidence": "Arrows say 'Latency metrics pull', 'Parsed logs write', blue marks the alert route, lanes and stages are headed."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every node has a bold name beneath it, e.g. Checkout, Scraper, Prometheus, Slow checkout, Trace view."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark names on white; grey 'Keeps 15 days' lines still above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Labels like 'Parsed logs write' sit on the Log agent to CloudWatch arrow, so the target is clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Page on-call page' and the node 'oncall-pages' use the same wording; 'Slow traces query' matches Trace view."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Row labels Metrics, Logs, Traces sit at the left of node rows, not beside bars."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Names are real services (Prometheus, CloudWatch, X-Ray) and 'oncall-pages' is the actual destination name."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey three-line arrow labels and bold blue 'Query' and 'Page' read clearly on white."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -1,5 +1,5 @@
 import type { Layer } from "../../../../testing/layers.js"
-import { elementNameSize, zonePadding } from "../../../../testing/measures/stage-names.js"
+import { elementNameSize, stageGaps, stageInsets } from "../../../../testing/measures/pipeline-columns.js"
 
 const lanesOf = (layers: readonly Layer[]) =>
   layers.find(({ name }) => name === "Lanes") ?? layers.find(({ name }) => name === "System")
@@ -27,6 +27,7 @@ const handoffGaps = (layers: readonly Layer[]) => {
 
 export const multiAgentSystem = {
   "multi-agent-system-element-name-size": elementNameSize,
-  "multi-agent-system-peer-gap": (layers: readonly Layer[]) => [...laneGaps(layers), ...handoffGaps(layers)],
-  "multi-agent-system-zone-padding": (layers: readonly Layer[]) => zonePadding(layers, lanesOf(layers)),
+  "multi-agent-system-peer-gap": (layers: readonly Layer[]) =>
+    layers.some(({ name }) => name === "Lanes") ? [...laneGaps(layers), ...handoffGaps(layers)] : stageGaps(layers),
+  "multi-agent-system-zone-padding": (layers: readonly Layer[]) => stageInsets(layers, lanesOf(layers)),
 }
