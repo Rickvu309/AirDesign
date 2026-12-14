@@ -36,6 +36,7 @@ const looks = {
   squashLeast: "{sizing.balloon.squashLeast}",
   squashMost: "{sizing.balloon.squashMost}",
   squashSteps: "{sizing.balloon.squashSteps}",
+  swell: "{sizing.balloon.swell}",
   edge: "{sizing.balloon.edge}",
   shoutReach: "{sizing.balloon.shoutReach}",
   cloudReach: "{sizing.balloon.cloudReach}",
@@ -183,6 +184,8 @@ export const balloon = defineBlock({
   fitHeight: true,
   build: ({ text: words, then, style, tail }, kit, _form, width, height) => {
     const size = letterOf(style, kit)
+    if (words.trim() === "")
+      throw new BlockPropertyError("text", "balloon: the text is empty. Give the words the balloon says.")
     for (const [field, value] of [
       ["text", words],
       ["then", then],

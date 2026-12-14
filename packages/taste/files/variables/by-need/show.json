@@ -17,6 +17,7 @@
     "sizing.balloon.squashLeast": 0.55,
     "sizing.balloon.squashMost": 1.1,
     "sizing.balloon.squashSteps": 8,
+    "sizing.balloon.swell": 1.6,
     "sizing.balloon.edge": 0.12,
     "sizing.balloon.shoutReach": 1.24,
     "sizing.balloon.cloudReach": 1.16,

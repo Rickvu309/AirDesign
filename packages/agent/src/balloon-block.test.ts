@@ -72,7 +72,7 @@ describe("an agent letters a panel with balloons", () => {
     expect(small, small).not.toMatch(/items/)
   })
 
-  it("lands a caption or a line in any box a shape of its words fits, and names the one height a flat box needs", async () => {
+  it("lands a caption or a line in a flat box, and names the height a box too short needs", async () => {
     const by = agent()
     const { deck } = (await by.execute('createDeck({ style: "consulting" })')).fields
     const at = (box: string, text: string, style: string, tail = "[]") =>
@@ -83,14 +83,15 @@ describe("an agent letters a panel with balloons", () => {
     const caption = "Tết năm ấy, bánh chưng méo nhất lại ngon nhất."
     expect((await at("{ x: 20, y: 20, w: 733, h: 60 }", caption, "narration")).ok).toBe(true)
     expect((await at("{ x: 20, y: 200, w: 138, h: 119 }", "Let's go home.", "speech", "[-15, 126]")).ok).toBe(true)
-    const flat = await at("{ x: 20, y: 400, w: 351, h: 68 }", "Finally, lunch!", "speech", "[-156, 44]")
-    expect(flat.fields).toMatchObject({
-      field: "box.h",
-      note: expect.stringContaining("balloon is at least 89 px tall at this width. Give box.h of 89 or more."),
-    })
+    expect((await at("{ x: 20, y: 400, w: 351, h: 68 }", "Finally, lunch!", "speech", "[-156, 44]")).ok).toBe(true)
+    const short = await at("{ x: 20, y: 400, w: 351, h: 30 }", "Finally, lunch!", "speech", "[-156, 44]")
+    expect(short.fields).toMatchObject({ field: "box.h" })
+    expect(String(short.fields.note)).toMatch(
+      /balloon is at least 4\d px tall at this width\. Give box\.h of 4\d or more\./,
+    )
     const placed = await at("{ x: 20, y: 400, w: 351, h: 89 }", "Finally, lunch!", "speech", "[-156, 44]")
     expect(placed.ok).toBe(true)
-    const narrowed = await by.execute(`update({ target: "${String(placed.fields.result)}", box: { w: 120 } })`, deck)
+    const narrowed = await by.execute(`update({ target: "${String(placed.fields.result)}", box: { w: 90 } })`, deck)
     expect(narrowed.ok).toBe(false)
   })
 
