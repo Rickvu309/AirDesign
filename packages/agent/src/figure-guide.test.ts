@@ -410,7 +410,24 @@ describe("the figure guide", () => {
   })
 
   const products = guide("products")?.markdown ?? ""
-  const recipes = ["camera", "watch", "phone", "earbuds", "sneaker", "chair", "espresso", "lamp"]
+  const recipes = [
+    "camera",
+    "watch",
+    "phone",
+    "earbuds",
+    "sneaker",
+    "chair",
+    "espresso",
+    "lamp",
+    "kettle",
+    "headphones",
+    "speaker",
+    "controller",
+    "drone",
+    "smartwatch",
+    "toothbrush",
+    "keyboard",
+  ]
   it.each(recipes)("draws every label in the %s product recipe", { timeout: scriptLimits.ms }, async (model) => {
     const name = `product-${model}`
     expect(studio).toContain("`products`")

@@ -13,7 +13,7 @@ See `figure` for technical drawings. Read a topic with `airdesign_read_skill({ n
 - `studio-materials`: finishes, patterns, grain and printed text.
 - `studio-light`: light direction, exposure, shadows, environment presets and light panels.
 - `studio-explain`: exploded groups, poses across slides, dimensions and section cuts.
-- `products`: a camera, a watch, a phone, earbuds, a shoe, a chair, an espresso machine and a desk lamp.
+- `products`: sixteen launch products, from a camera and a kettle to a drone and a keyboard.
 - `mechanisms`: a differential, a gearbox, an engine cylinder, a pump, a disc brake and a ball bearing.
 - `construction`: a steel end plate connection and a timber frame wall.
 
