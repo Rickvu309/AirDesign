@@ -28,7 +28,7 @@ import {
   rowsOf,
   type SheetInput,
   technologyOf,
-  tileChoices,
+  posterTiers,
 } from "./poster-grid.js"
 
 type Place = "below" | "above" | "left" | "right"
@@ -226,12 +226,7 @@ function sheetLayout(
     return { own, text, width, at, up, down, alone }
   }
   const [large, small, least] = [kit.number("{space.1400}"), kit.number("{space.1200}"), kit.number("{space.900}")]
-  const plain = tileChoices(large, small, least)
-  const formed = (form: PosterForm, smallest: boolean) =>
-    plain
-      .filter(([side]) => (side === least) === smallest)
-      .map(([side, shown, beside]) => [side, shown, beside, form] as const)
-  const tiers = [formed("poster", false), formed("poster", true), formed("compact", false), formed("compact", true)]
+  const tiers = posterTiers(large, small, least)
   const choices = tiers.flat()
   const fieldTop = tall + kit.number("{space.150}")
   const fieldBottom = kit.number("{space.100}")

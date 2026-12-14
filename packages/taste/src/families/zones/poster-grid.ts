@@ -160,3 +160,12 @@ export const tileChoices = (large: number, small: number, least: number) =>
     [least, true, true],
     [least, false, true],
   ] as const
+
+export function posterTiers(large: number, small: number, least: number) {
+  const plain = tileChoices(large, small, least)
+  const formed = (form: "poster" | "compact", smallest: boolean) =>
+    plain
+      .filter(([side]) => (side === least) === smallest)
+      .map(([side, shown, beside]) => [side, shown, beside, form] as const)
+  return [formed("poster", false), formed("poster", true), formed("compact", false), formed("compact", true)]
+}
