@@ -133,6 +133,7 @@ export type Rows = {
 }
 
 const spread = counts({ most: 3 })
+const reach = counts({ most: 1.5 })
 
 function tiers(input: RowsInput, kit: Kit, { word: wordOf }: Laying): readonly Kit[] {
   const given = input.limits.cardWidth ?? kit.number("{sizing.serviceCard.w}")
@@ -168,14 +169,16 @@ function fitted(given: RowsInput, plain: Kit, laying: Laying): Rows {
   const input = limit === 0 && given.fillHeight === undefined ? { ...given, fillHeight: 0 } : given
   let last: Rows | undefined
   let failure: unknown
-  for (const each of tiers(input, kit, laying)) {
+  let settled = 0
+  for (const [index, each] of tiers(input, kit, laying).entries()) {
     try {
       const laid = filled(input, each, laying)
       if (limit > 0 && laid.width <= limit) {
         last = laid
+        settled = index
         break
       }
-      last = last === undefined || laid.width < last.width ? laid : last
+      if (last === undefined || laid.width < last.width) [last, settled] = [laid, index]
     } catch (error) {
       spent(error)
       failure = error
@@ -195,15 +198,17 @@ function fitted(given: RowsInput, plain: Kit, laying: Laying): Rows {
   if (limit > 0 && last.width > limit && kit.number("{sizing.rows.level}") > 0)
     return fitted(given, leveled(plain, { "{sizing.rows.level}": 0 }), laying)
   const tall = input.fillHeight
-  if (tall === undefined || last.height <= tall) return last
+  if (tall === undefined || last.height <= tall || last.height > tall * reach.most) return last
   const stackedTile = kit.number("{sizing.rows.stackedTile}")
-  const tiles = [kit.number("{part.node.tile.compact}"), kit.number("{size.96}")].filter((side) => side < stackedTile)
+  const tiles = [kit.number("{sizing.rows.compactTile}"), kit.number("{sizing.rows.smallTile}")].filter(
+    (side) => side < stackedTile,
+  )
   const sized = (side: number) => ({ "{sizing.rows.stackedTile}": side })
-  const least = sized(tiles.at(-1) ?? stackedTile)
+  const smallest = sized(tiles.at(-1) ?? stackedTile)
   const smaller = [
     ...tiles.map((side) => leveled(kit, sized(side))),
-    ...(kit.number("{sizing.rows.level}") > 0 ? [leveled(kit, { ...least, "{sizing.rows.level}": 0 })] : []),
-    leveled(kit, { ...least, "{sizing.rows.level}": 0, "{sizing.rows.short}": 1 }),
+    ...(kit.number("{sizing.rows.level}") > 0 ? [leveled(kit, { ...smallest, "{sizing.rows.level}": 0 })] : []),
+    leveled(kit, { ...smallest, "{sizing.rows.level}": 0, "{sizing.rows.short}": 1 }),
     leveled(kit, { ...sized(kit.number("{sizing.rows.tile}")), "{sizing.rows.level}": 0, "{sizing.rows.short}": 1 }),
   ]
   const laidAt = (each: Kit) => {
@@ -213,14 +218,29 @@ function fitted(given: RowsInput, plain: Kit, laying: Laying): Rows {
     }
     return undefined
   }
-  let best = last
-  for (const each of smaller) {
-    const laid = laidAt(each)
-    if (laid === undefined) continue
-    if (laid.height <= tall) return laid
-    if (laid.height < best.height) best = laid
+  const tried = new Map<number, Rows | undefined>()
+  const at = (index: number) =>
+    tried.has(index) ? tried.get(index) : tried.set(index, laidAt(smaller[index]!)).get(index)
+  const fits = (index: number) => {
+    const laid = at(index)
+    return laid !== undefined && laid.height <= tall
   }
-  return best
+  let high = smaller.length - 1
+  const quick = tiers(input, smaller[high]!, laying)[settled]
+  const glance = quick === undefined ? undefined : attempt(() => filled(input, quick, laying))
+  if (glance !== undefined && glance.width <= limit && glance.height > tall)
+    return glance.height < last.height ? glance : last
+  if (!fits(high)) {
+    const least = at(high)
+    return least !== undefined && least.height < last.height ? least : last
+  }
+  let low = 0
+  while (low < high) {
+    const middle = Math.floor((low + high) / 2)
+    if (fits(middle)) high = middle
+    else low = middle + 1
+  }
+  return at(high)!
 }
 
 function spent(error: unknown) {
