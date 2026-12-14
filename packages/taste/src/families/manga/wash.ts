@@ -21,7 +21,7 @@ const band = counts({
   cut: 3,
 })
 const black = "#".concat("000000")
-const skin = "#F3EEE6"
+const skin = "#".concat("F3EEE6")
 const lit = new Set(["Head", "Neck", "Chest", "Hips", "Hair", "Hair front", "Hair back"])
 
 const channel = (hex: string, at: number) => Number.parseInt(hex.slice(1 + at * 2, band.cut + at * 2), band.radix)

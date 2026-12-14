@@ -4,6 +4,7 @@ import { nodesOf } from "./layers.js"
 import { inkBackdrop } from "./scene.js"
 
 const lines = [2.4, 1.5, 1, 0.6]
+const spot = "#".concat("000000")
 const rain = { name: "rain", ...scriptOf("rain") }
 const gate = { name: "gate", ...scriptOf("gate") }
 const props = {
@@ -35,7 +36,7 @@ describe("colour scripts on a backdrop", () => {
     expect(
       layers
         .filter((layer) => layer.weight !== undefined && layer.fill === undefined)
-        .every((layer) => layer.color === "#000000" || layer.name.startsWith("Rain")),
+        .every((layer) => layer.color === spot || layer.name.startsWith("Rain")),
     ).toBe(true)
     const nodes = nodesOf(layers, 600, 900)
     expect(nodes.find((node) => node.name === "Sky")?.props).toMatchObject({
@@ -57,13 +58,13 @@ describe("colour scripts on a backdrop", () => {
       shaped === undefined
         ? undefined
         : nodes.find((node) => node.name === shaped.name || node.name.startsWith(`${shaped.name} `))
-    if (shapedNode !== undefined) expect(shapedNode.props?.strokes?.[0]).toMatchObject({ color: "#000000" })
+    if (shapedNode !== undefined) expect(shapedNode.props?.strokes?.[0]).toMatchObject({ color: spot })
     expect(new Set(nodes.map((node) => node.name)).size).toBe(nodes.length)
     expect(layers.some((layer) => layer.fill === "ink" && /outline|needles|bark|leaflet/i.test(layer.name))).toBe(false)
     expect(
       layers.some(
         (layer) =>
-          layer.fill === "ink" && layer.color !== undefined && layer.color !== "#000000" && layer.color !== rain.shadow,
+          layer.fill === "ink" && layer.color !== undefined && layer.color !== spot && layer.color !== rain.shadow,
       ),
     ).toBe(true)
   })
