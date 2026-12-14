@@ -77,7 +77,7 @@ const refusal = (raw: unknown) => {
 
 describe("triangulate", () => {
   it("draws a sharp box as twelve triangles with flat outward normals", () => {
-    const triangles = run({ kind: "box", size: [4, 2, 6] })
+    const triangles = run({ kind: "box", size: [4, 2, 6], bevel: 0 })
     expect(triangles).toHaveLength(12)
     expectClosed(triangles, 48, 1e-9)
     for (const [a, b, c] of triangles) expect(new Set([a.n, b.n, c.n].map(key)).size).toBe(1)
@@ -109,7 +109,7 @@ describe("triangulate", () => {
   })
 
   it("draws a cylinder centred on z with a true hole through it", () => {
-    const triangles = run({ kind: "cylinder", radius: 5, height: 4, bore: 2, segments: 64 })
+    const triangles = run({ kind: "cylinder", radius: 5, height: 4, bore: 2, segments: 64, bevel: 0 })
     expectClosed(triangles, Math.PI * (25 - 4) * 4 * Math.sin((2 * Math.PI) / 64) * (64 / (2 * Math.PI)), 1e-6)
     const radii = triangles.flat().map((v) => Math.hypot(v.p[0], v.p[1]))
     expect(Math.min(...radii)).toBeCloseTo(2, 9)
@@ -150,6 +150,7 @@ describe("triangulate", () => {
         [10, 0],
       ],
       segments: 64,
+      bevel: 0,
     })
     expectClosed(triangles, 250 * Math.PI, 0.01)
     const rim = triangles.flat().filter((v) => Math.abs(Math.hypot(v.p[0], v.p[1]) - 5) < 1e-9)
@@ -208,11 +209,11 @@ describe("triangulate", () => {
       [1, 3],
       [0, 3],
     ]
-    const triangles = run({ kind: "extrude", outline, height: 2 })
+    const triangles = run({ kind: "extrude", outline, height: 2, bevel: 0 })
     expectClosed(triangles, 12, 1e-9)
     const top = triangles.filter((tri) => tri.every((v) => v.p[2] === 1 && v.n[2] === 1))
     expect(area(top)).toBeCloseTo(6, 9)
-    expect(volume(run({ kind: "extrude", outline: [...outline].reverse(), height: 2 }))).toBeCloseTo(12, 9)
+    expect(volume(run({ kind: "extrude", outline: [...outline].reverse(), height: 2, bevel: 0 }))).toBeCloseTo(12, 9)
   })
 
   it("bores holes through an extrude with walls facing into each hole", () => {
@@ -237,6 +238,7 @@ describe("triangulate", () => {
         kind: "extrude",
         outline,
         height: 2,
+        bevel: 0,
         holes: [{ outline: window }, { center: [3, 3], radius: 1, segments: 16 }],
       })
       expectClosed(triangles, (100 - 4 - ring(16)) * 2, 1e-9)
@@ -312,8 +314,8 @@ describe("triangulate", () => {
         ].map(([x, y]) => ({ center: [x! * at, y! * at], radius: 1.7, segments: 16 })),
       ),
     ]
-    const solid = volume(run({ kind: "extrude", outline, height: 3 }))
-    const bored = run({ kind: "extrude", outline, height: 3, holes })
+    const solid = volume(run({ kind: "extrude", outline, height: 3, bevel: 0 }))
+    const bored = run({ kind: "extrude", outline, height: 3, bevel: 0, holes })
     expectClosed(
       bored,
       solid - 3 * (20 * 6.5 ** 2 * Math.sin(Math.PI / 20) + 8 * 8 * 1.7 ** 2 * Math.sin(Math.PI / 8)),

@@ -4,8 +4,14 @@ import { readStudio } from "./studio-scene.js"
 
 type Shape = Readonly<Record<string, unknown>>
 
-const plate = { kind: "box", size: [40, 30, 6] }
-const drill = (x: number, y: number, radius = 2) => ({ kind: "cylinder", radius, height: 10, at: [x, y, 0] })
+const plate = { kind: "box", size: [40, 30, 6], bevel: 0 }
+const drill = (x: number, y: number, radius = 2) => ({
+  kind: "cylinder",
+  radius,
+  height: 10,
+  at: [x, y, 0],
+  bevel: 0,
+})
 
 function solid(shape: Shape) {
   const flat = trianglesOf(shape, meshBudget.triangles)
@@ -79,13 +85,13 @@ describe("boolean studio shapes", () => {
   })
 
   it("keeps both ends of a fine bore open on a large face", () => {
-    const sheet = { kind: "box", size: [100, 100, 2] }
+    const sheet = { kind: "box", size: [100, 100, 2], bevel: 0 }
     const bore = { ...drill(0, 0, 0.1), segments: 16 }
     expectSolid({ kind: "boolean", op: "subtract", shapes: [sheet, bore] }, 20000 - prism(0.1, 2, 16))
   })
 
   it("keeps the small facets where an angled drill crosses a curved wall", () => {
-    const sleeve = { kind: "cylinder", radius: 10, height: 40, bore: 7, segments: 16 }
+    const sleeve = { kind: "cylinder", radius: 10, height: 40, bore: 7, segments: 16, bevel: 0 }
     const cutter = { ...drill(0, 0), height: 50, segments: 16, at: [0, 0, 3], rotate: [57, 0, 11] }
     const corners = solid({ kind: "boolean", op: "subtract", shapes: [sleeve, cutter] })
     expect(openEdges(corners)).toBe(0)
@@ -109,7 +115,7 @@ describe("boolean studio shapes", () => {
         op: "intersect",
         shapes: [
           { kind: "sphere", radius: 10 + index, segments: 40 },
-          { kind: "box", size: [1, 1, 1] },
+          { kind: "box", size: [1, 1, 1], bevel: 0 },
         ],
       },
     }))
@@ -119,13 +125,13 @@ describe("boolean studio shapes", () => {
   })
 
   it("cuts a pocket whose floor and rim share planes with the plate", () => {
-    const pocket = { kind: "box", size: [10, 8, 3], at: [0, 0, 1.5] }
+    const pocket = { kind: "box", size: [10, 8, 3], at: [0, 0, 1.5], bevel: 0 }
     expectSolid({ kind: "boolean", op: "subtract", shapes: [plate, pocket] }, 40 * 30 * 6 - 10 * 8 * 3)
   })
 
   it("cross drills a turned shaft with a rotated cutter", () => {
-    const shaft = { kind: "cylinder", radius: 5, height: 30 }
-    const cross = { kind: "cylinder", radius: 1.5, height: 20, rotate: [90, 0, 0], at: [0, 0, 6] }
+    const shaft = { kind: "cylinder", radius: 5, height: 30, bevel: 0 }
+    const cross = { kind: "cylinder", radius: 1.5, height: 20, rotate: [90, 0, 0], at: [0, 0, 6], bevel: 0 }
     const whole = volume(solid(shaft))
     const corners = solid({ kind: "boolean", op: "subtract", shapes: [shaft, cross] })
     expect(openEdges(corners)).toBe(0)
@@ -140,22 +146,26 @@ describe("boolean studio shapes", () => {
   })
 
   it("refuses a cutter that removes everything and names the fix", () => {
-    const block = { kind: "box", size: [100, 100, 100] }
+    const block = { kind: "box", size: [100, 100, 100], bevel: 0 }
     expect(() =>
       trianglesOf({ kind: "boolean", op: "subtract", shapes: [plate, block] }, meshBudget.triangles),
     ).toThrow(/boolean leaves nothing.*smaller cutter/)
   })
 
   it("joins and intersects solids", () => {
-    const a = { kind: "box", size: [10, 10, 10] }
-    const b = { kind: "box", size: [10, 10, 10], at: [5, 5, 5] }
+    const a = { kind: "box", size: [10, 10, 10], bevel: 0 }
+    const b = { kind: "box", size: [10, 10, 10], at: [5, 5, 5], bevel: 0 }
     expectSolid({ kind: "boolean", op: "union", shapes: [a, b] }, 2000 - 125)
     expectSolid({ kind: "boolean", op: "intersect", shapes: [a, b] }, 125)
   })
 
   it("nests booleans with their own scale", () => {
-    const holed = { kind: "boolean", op: "subtract", shapes: [{ kind: "box", size: [10, 10, 10] }, drill(0, 0, 1)] }
-    const cube = { kind: "box", size: [4, 4, 4], scale: [2, 2, 1] }
+    const holed = {
+      kind: "boolean",
+      op: "subtract",
+      shapes: [{ kind: "box", size: [10, 10, 10], bevel: 0 }, drill(0, 0, 1)],
+    }
+    const cube = { kind: "box", size: [4, 4, 4], scale: [2, 2, 1], bevel: 0 }
     expectSolid({ kind: "boolean", op: "intersect", shapes: [holed, cube] }, 8 * 8 * 4 - prism(1, 4))
   })
 

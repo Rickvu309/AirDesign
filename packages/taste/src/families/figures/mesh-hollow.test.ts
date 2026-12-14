@@ -171,6 +171,7 @@ describe("a lathe with a wall", () => {
       ],
       wall: 0.5,
       segments: 128,
+      bevel: 0,
     })
     expectClosed(cup, polygon(128) * (16 * 8 - 3.5 ** 2 * 7.5), 1e-6)
     const top = cup.flat().filter((v) => v.p[2] > 8 - 1e-9)
@@ -187,6 +188,7 @@ describe("a lathe with a wall", () => {
         ],
         wall: 0.5,
         segments: 128,
+        bevel: 0,
       }),
       polygon(128) * (4 - 2.25) * 10,
       1e-6,
@@ -232,6 +234,7 @@ describe("a lathe with a wall", () => {
         [12, 1],
       ],
       wall: 1.5,
+      bevel: 0,
     }
     expect(refusal({ ...vase, wall: 1 })).toMatch(/wall of at most 0.99/)
     const note = refusal(vase)
@@ -252,6 +255,7 @@ describe("a lathe with a wall", () => {
           [0, 3],
         ],
         wall: 0.1,
+        bevel: 0,
       }),
     ).toMatch(/crosses or doubles back/)
   })

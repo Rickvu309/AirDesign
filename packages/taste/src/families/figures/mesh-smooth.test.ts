@@ -216,7 +216,7 @@ describe("smooth surfaces", () => {
   const hole = { center: [5, 3], radius: 2, segments: 24 }
 
   it("rounds an extrude's top and bottom edges and keeps its hole walls", () => {
-    const plain = run({ kind: "extrude", outline: plate, holes: [hole], height: 2 })
+    const plain = run({ kind: "extrude", outline: plate, holes: [hole], height: 2, bevel: 0 })
     const rounded = run({ kind: "extrude", outline: plate, holes: [hole], height: 2, bevel: 0.4 })
     expectClosed(rounded)
     expect(volume(rounded)).toBeLessThan(volume(plain))

@@ -1,6 +1,8 @@
-import { counts } from "../../tree/index.js"
+import { BlockPropertyError, counts } from "../../tree/index.js"
 import { figureCaps } from "./facts.js"
-import { boolean, checkBooleanWork, isBoolean } from "./solids/index.js"
+import { checkBooleanWork, isBoolean } from "./solids/index.js"
+import { buildBoolean } from "./mesh-cut-bevel.js"
+import { edgeMode, withEdgeMode } from "./mesh-default-edge.js"
 import { triangulate, type Vertex } from "./mesh.js"
 import { machined } from "./mesh-machine.js"
 import { isSculpt, sculpt } from "./mesh-sculpt.js"
@@ -49,7 +51,12 @@ function full(): never {
 export function trianglesOf(shape: unknown, room: number, phase = 0, budget = { used: 0 }): Float64Array {
   const json = keyOf(shape)
   const kept = json === undefined || waitsForStored(json) ? undefined : json
-  const key = kept === undefined || !phase ? kept : `${String(phase)}:${kept}`
+  const key =
+    kept === undefined
+      ? undefined
+      : !phase
+        ? `${edgeMode()}:${String(room)}:${kept}`
+        : `${edgeMode()}:${String(room)}:${String(phase)}:${kept}`
   const found = key === undefined ? undefined : entries.get(key)
   const limit = room * meshBudget.triangle
   if (found) {
@@ -79,12 +86,24 @@ export function trianglesOf(shape: unknown, room: number, phase = 0, budget = { 
     write(c)
   }
   const draw = (part: unknown, each: typeof emit) =>
-    isSculpt(part) ? sculpt(part, each) : (machined(part, phase) ?? triangulate)(part, each)
+    isSculpt(part)
+      ? sculpt(part, each)
+      : (machined(part, phase) ?? ((raw, out) => triangulate(raw, out, room)))(part, each)
   let work = 0
   if (isBoolean(shape)) {
-    work = boolean(shape, emit, draw, budget.used)
+    const built = buildBoolean(shape, room, draw, budget.used)
+    for (const [a, b, c] of built.triangles) emit(a, b, c)
+    work = built.work
     budget.used += work
-  } else draw(shape, emit)
+  } else {
+    try {
+      draw(shape, emit)
+    } catch (error) {
+      if (!(error instanceof BlockPropertyError) || !/120,000 triangles/.test(error.message)) throw error
+      used = 0
+      withEdgeMode("sharp", () => draw(shape, emit))
+    }
+  }
   const result = used === record.length ? record : record.slice(0, used)
   if (key !== undefined) {
     const count = used / meshBudget.triangle
