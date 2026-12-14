@@ -341,6 +341,10 @@ describe("a character an agent names in its own words", () => {
     })
     expect(near({ outfit: "red sundress" }, "look")?.value).toEqual({ outfit: "dress" })
     expect(near({ outfit: "pilot suit" }, "look")?.value).toEqual({ outfit: "flightSuit" })
+    expect(near({ outfit: "boys' uniform" }, "look")?.value).toEqual({ outfit: "schoolboy" })
+    expect(near({ outfit: "male school uniform" }, "look")?.value).toEqual({ outfit: "schoolboy" })
+    expect(near({ outfit: "black uniform" }, "look")?.value).toEqual({ outfit: "gakuran" })
+    expect(near({ outfit: "stand collar" }, "look")?.value).toEqual({ outfit: "gakuran" })
     expect(near({ hair: "zigzag" }, "look")).toEqual({
       value: {},
       notes: [expect.stringMatching(/^look\.hair "zigzag" is left out, so the default draws\./u)],

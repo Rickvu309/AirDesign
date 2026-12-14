@@ -45,7 +45,7 @@ describe("a character with a look the library lacks", () => {
     expect(swapped.join(" ")).toMatch(/look\.outfit "spacesuit" is drawn as "flightSuit"/u)
     expect(swapped.join(" ")).toMatch(/look\.hair "mohawk" is drawn as "short"/u)
     expect(swapped.join(" ")).toMatch(/holding\.right "flashlight" is drawn as "lantern"/u)
-    expect(swapped.join(" ")).toMatch(/school, casual, home/u)
+    expect(swapped.join(" ")).toMatch(/school, schoolboy, gakuran, casual, home/u)
     expect(String(answer.fields.note)).toContain('"spacesuit"')
     const props = originOf(by.saved())!.props as { look: Record<string, string>; holding: Record<string, string> }
     expect(props.look).toEqual({ build: "adult", outfit: "flightSuit", hair: "short" })
