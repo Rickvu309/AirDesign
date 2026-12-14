@@ -18,11 +18,16 @@ export type FigureProblem = { readonly node: NodeId; readonly code: Found["code"
 const isPin = (pin: unknown): pin is { readonly on: string; readonly label: string } =>
   typeof pin === "object" && pin !== null && typeof (pin as { on?: unknown }).on === "string"
 
-function hiddenLabels(doom: Doom, figure: NodeId, pins: unknown): readonly FigureProblem[] {
+function hiddenLabels(
+  doom: Doom,
+  figure: NodeId,
+  pins: unknown,
+  told: ReadonlySet<string> = new Set(),
+): readonly FigureProblem[] {
   const names = new Set(descendantsOf(doom, figure).map((each) => propOf(each, "name")))
   if (!Array.isArray(pins) || names.has("Pins")) return []
   return pins.filter(isPin).flatMap(({ on, label }) =>
-    names.has(`Label: ${on}`)
+    names.has(`Label: ${on}`) || told.has(on)
       ? []
       : [
           {
@@ -58,16 +63,17 @@ export function figureProblems(doom: Doom, slides: readonly NodeId[]): readonly 
   const sized = { tail: Number(sizes[markSizes.tail]), dot: Number(sizes[markSizes.dot]) }
   return figures.flatMap(({ node, slide }) => {
     const given = propOf(node, "origin")!.props as Readonly<Record<string, unknown>>
-    if (given.studio && typeof given.studio === "object" && Object.keys(given.studio).length)
+    if (given.studio && typeof given.studio === "object" && Object.keys(given.studio).length) {
+      const studio = studioProblems(
+        doom,
+        node,
+        { ...Object.fromEntries(Object.entries(props).map(([key, { default: value }]) => [key, value])), ...given },
+        { w: Number(sizes["layout.slide.w"]), h: Number(sizes["layout.slide.h"]) },
+        Number(sizes["layout.region.body.w"]),
+      )
       return [
-        ...studioProblems(
-          doom,
-          node,
-          { ...Object.fromEntries(Object.entries(props).map(([key, { default: value }]) => [key, value])), ...given },
-          { w: Number(sizes["layout.slide.w"]), h: Number(sizes["layout.slide.h"]) },
-          Number(sizes["layout.region.body.w"]),
-        ).map(({ code, says }) => ({ node: node.id, code, says })),
-        ...hiddenLabels(doom, node.id, given.pins),
+        ...studio.map(({ code, says }) => ({ node: node.id, code, says })),
+        ...hiddenLabels(doom, node.id, given.pins, new Set(studio.flatMap(({ on }) => (on === undefined ? [] : [on])))),
         ...pinPointProblems(node.id, given, props),
         ...printFallbacks(given.parts).map(({ part, text, font, drawnIn }) => ({
           node: node.id,
@@ -75,6 +81,7 @@ export function figureProblems(doom: Doom, slides: readonly NodeId[]): readonly 
           says: `${quote(part)} prints ${quote(text)} in ${drawnIn}, because studio prints hold outlines only for Geist, Source Serif 4 and Source Code Pro, not ${font}. Set its font to ${quote(drawnIn)}.`,
         })),
       ]
+    }
     const raw = Object.fromEntries(sceneKeys.map((key) => [key, given[key] ?? props[key]!.default]))
     const title = [titleOf(doom, slide), given.title].filter((each) => typeof each === "string").join(" ")
     try {
