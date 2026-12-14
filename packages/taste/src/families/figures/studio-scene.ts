@@ -1,7 +1,8 @@
 import { storedMeshesIn, storedMeshOf } from "./stored-mesh.js"
 import { bytesOf } from "@airdesign/doom"
 import { BlockPropertyError, counts } from "../../tree/index.js"
-import { type Point, type Camera, dot, viewOf, project, depthOf } from "./camera.js"
+import { type Point, type Camera, dot } from "./camera.js"
+import { studioFrame } from "./studio-frame.js"
 import { figureCaps, figureFacts } from "./facts.js"
 import { metric } from "./mesh-thread.js"
 import { withEdgeMode } from "./mesh-default-edge.js"
@@ -207,8 +208,7 @@ function studioOf(raw: Readonly<Record<string, unknown>>): Studio {
   const grains = new Map<number, ReturnType<typeof grainOf>>()
   const prints = new Map<number, ReturnType<typeof printOf>>()
   const inks: Surface[] = []
-  const view = viewOf(camera)
-  const screen = (v: Point): Point => [...project(v, view), depthOf(v, view)]
+  const { screen } = studioFrame(camera)
   const placed: Placement[] = []
   for (const [id, p] of parts.entries()) {
     const name = names[id]!

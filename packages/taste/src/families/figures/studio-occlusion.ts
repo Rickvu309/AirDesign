@@ -1,6 +1,7 @@
 import { type Lens, pointAt } from "./studio-lens.js"
 import { counts } from "../../tree/index.js"
-import { type Camera, type Point, depthOf, project, viewOf } from "./camera.js"
+import type { Camera, Point } from "./camera.js"
+import { studioFrame } from "./studio-frame.js"
 import { cross, unit as normalize } from "./mesh-math.js"
 import { type Faces, stride } from "./studio-scene.js"
 import type { Cut } from "./studio-section.js"
@@ -29,14 +30,13 @@ const sky = counts({
 type Occlusion = { strength: number; radius?: number | undefined }
 
 function directions(camera: Camera) {
-  const view = viewOf(camera)
+  const { screen } = studioFrame(camera)
   const golden = Math.PI * (sky.turn - Math.sqrt(sky.root))
   return Array.from({ length: sky.directions }, (_, k) => {
     const up = 1 - ((k + pixelCenter) / sky.directions) * (1 - sky.lowest)
     const around = Math.sqrt(1 - up * up)
     const world: Point = [Math.cos(k * golden) * around, Math.sin(k * golden) * around, up]
-    const [x, y] = project(world, view)
-    return normalize([x, y, depthOf(world, view)])
+    return normalize(screen(world))
   })
 }
 

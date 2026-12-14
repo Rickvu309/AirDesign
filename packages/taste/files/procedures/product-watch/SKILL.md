@@ -58,8 +58,8 @@ add("Minute hand","Polish",{kind:"extrude",outline:hand(14.2,0.85,2.4),height:0.
 add("Second hand","Red",{kind:"extrude",outline:[[-0.2,-4],[0.2,-4],[0.12,15],[-0.12,15]],height:0.2},{at:[0,0,10.5],rotate:[0,0,160]});
 add("Pinion","Polish",{kind:"cylinder",radius:0.9,height:1.6,segments:24},{at:[0,0,10]});
 add("Crystal","Glass",{kind:"lathe",segments:96,profile:[[10.4,0],[10.4,16.6],[11.4,16.5],[12.2,13],[12.6,6],[12.7,0]]});
-add("Crown","Knurl",{kind:"cylinder",radius:2.8,height:3.6,bevel:0.5,segments:40},{rotate:[0,90,0],at:[-23.2,0,4.6]});
-add("Crown stem","Case",{kind:"cylinder",radius:1.6,height:2.4,segments:24},{rotate:[0,90,0],at:[-21,0,4.6]});
+add("Crown","Knurl",{kind:"cylinder",radius:2.8,height:3.6,bevel:0.5,segments:40},{rotate:[0,90,0],at:[23.2,0,4.6]});
+add("Crown stem","Case",{kind:"cylinder",radius:1.6,height:2.4,segments:24},{rotate:[0,90,0],at:[21,0,4.6]});
 const pins = [
   {on:"Case",label:"Brushed steel case"},
   {on:"Dial",label:"Sunburst dial"},

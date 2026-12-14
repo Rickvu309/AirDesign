@@ -61,5 +61,5 @@ const pins = [
   {on:"Focus",label:"Focus on the screen"}
 ];
 insert({kind:"block",block:"figure",parent:slide,parts,pins,
-  camera:{azimuth:109,elevation:17},studio:{materials,exposure:1.12,ground:0.28}});
+  camera:{azimuth:-109,elevation:17},studio:{materials,exposure:1.12,ground:0.28}});
 ```

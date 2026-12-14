@@ -41,13 +41,13 @@ layout.forEach((keys,i) => {
   let x = -7.5 * u;
   const y = r((2 - i) * u);
   for (const [count,w,material,name] of keys) {
-    const centre = r(-x - w * u / 2);
+    const centre = r(x + w * u / 2);
     if (material === "Knob") add("Knob","Knurl",{kind:"cylinder",radius:0.75,height:1.6,bevel:0.2,segments:48},[centre,y,top + 0.8]);
     else if (material === "Open") {
       add("Switch","Switch",{kind:"box",size:[1.6,1.6,1.3],bevel:0.25},[centre,y,top + 0.65]);
       add("Stem","Stem",{kind:"box",size:[0.7,0.24,0.8]},[centre,y,top + 1.7]);
       add("Stem cross","Stem",{kind:"box",size:[0.24,0.7,0.8]},[centre,y,top + 1.7]);
-    } else add(name,material,cap(w),[centre,y,top + 0.7],count > 1 ? {repeat:{count,step:[r(-w * u),0,0]}} : {});
+    } else add(name,material,cap(w),[centre,y,top + 0.7],count > 1 ? {repeat:{count,step:[r(w * u),0,0]}} : {});
     x += count * w * u;
   };
 });

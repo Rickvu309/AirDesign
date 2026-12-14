@@ -137,7 +137,7 @@ function triangle(
   const cut = section?.cut
   const open = cut !== undefined && !cut.whole[partAt(id + 1)]
   if (open && gone(faces, a, cut) && gone(faces, b, cut) && gone(faces, c, cut)) return work
-  const back = open && !see && det < 0 ? 1 : 0
+  const back = open && !see && det > 0 ? 1 : 0
   const { a: pa, b: pb, c: pc, k: pk } = section?.plane ?? { a: 0, b: 0, c: 0, k: 0 }
   const caps = section?.caps
   const left = Math.max(0, Math.ceil(Math.min(x, bx, cx))),
@@ -195,7 +195,7 @@ function triangle(
       if (!visible) continue
       owner[i] = id + 1
       if (caps && !see) caps[i] = back
-      else if (caps && see && open && det < 0 && d > section!.solid.near[i]!) {
+      else if (caps && see && open && det > 0 && d > section!.solid.near[i]!) {
         section!.solid.near[i] = d
         section!.solid.owner[i] = id + 1
         caps[i] = 1

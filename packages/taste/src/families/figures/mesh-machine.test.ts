@@ -104,7 +104,7 @@ describe("machine parts in a studio scene", () => {
         for (const j of [i, i + 6, i + 12]) {
           const y = (faces[j + 1]! + faces[j + 2]!) * Math.SQRT1_2
           const z = (faces[j + 2]! - faces[j + 1]!) * Math.SQRT1_2
-          if (z > base + 1 && z < base + 5.8) points.push([faces[j]!, y, z])
+          if (z > base + 1 && z < base + 5.8) points.push([-faces[j]!, y, z])
         }
       return points
     }
