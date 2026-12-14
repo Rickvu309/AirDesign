@@ -26,7 +26,13 @@ function boundsOf(segments: readonly PathSegment[]): Bounds {
 }
 
 const meets = ([a0, a1, a2, a3]: Bounds, [b0, b1, b2, b3]: Bounds) => a0 < b2 && b0 < a2 && a1 < b3 && b1 < a3
-const keyOf = (s: Stroke) => `${s.fill ?? ""}/${s.stroke ?? ""}/${String(s.width ?? 0)}`
+const keyOf = (s: Stroke) =>
+  `${s.fill ?? ""}/${s.stroke ?? ""}/${String(s.width ?? 0)}${s.color === undefined ? "" : `/${s.color}`}`
+const fillsOf = (stroke: Stroke): readonly Fill[] => {
+  if (stroke.fill === undefined) return []
+  if (stroke.color !== undefined) return [{ kind: "solid", color: stroke.color }]
+  return paints[stroke.fill]
+}
 const charsOf = (segments: readonly PathSegment[]) =>
   segments.reduce((sum, s) => sum + (s.kind === "cubic" ? f.cubicChars : s.kind === "close" ? 1 : f.pointChars), 0)
 const lineOf = (line: number | undefined) => Math.max(f.thinnest, Math.round((line ?? 1) * f.hundredths) / f.hundredths)
@@ -104,8 +110,15 @@ export function characterLayers(strokes: readonly Stroke[], width: number, heigh
         geometry: { kind: "path", d },
         box: { ...originBox(across, down), x: left, y: top },
         absolute: true,
-        fills: first.fill === undefined ? [] : paints[first.fill],
-        strokes: first.stroke === undefined ? [] : paints[first.stroke].slice(-1),
+        fills: fillsOf(first),
+        strokes:
+          first.stroke === undefined
+            ? []
+            : first.color !== undefined && first.stroke === "ink"
+              ? [{ kind: "solid", color: "#000000" }]
+              : first.color !== undefined && first.fill === undefined
+                ? [{ kind: "solid", color: first.color }]
+                : paints[first.stroke].slice(-1),
         ...line,
       },
     })

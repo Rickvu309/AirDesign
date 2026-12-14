@@ -9,6 +9,8 @@ import { type HandShape, drawHand, handGrip } from "./hands.js"
 import { type HeldName, bladeOf, gripAt, gripOf, handFor, heldStrokes, raiseOf } from "./held.js"
 import { type EyeStyle, type Expression, type Mark, drawHead } from "./head.js"
 import { type Piece, type Stroke, inked, moved } from "./ink.js"
+import { type ScriptName } from "./scripts.js"
+import { wash } from "./wash.js"
 import { type OutfitName, dress, outfitOf } from "./outfits.js"
 import { type Owned, outlined } from "./overlap.js"
 import { type Partner, type PoseName, bladeFor, poses, thingOf } from "./poses.js"
@@ -66,6 +68,7 @@ export type CharacterSpec = {
   readonly marks: readonly Mark[]
   readonly flow?: number
   readonly light?: number
+  readonly script?: ScriptName
   readonly holding?: Partial<Readonly<Record<Side, HeldName>>>
   readonly with?: ThingName | "none"
   readonly partner?: Partial<Look>
@@ -451,7 +454,8 @@ export function drawCharacter(spec: CharacterSpec, box: Box): readonly Stroke[] 
       : ["rightPalm", "touch"]
   const place = frameOf(figure, spec.shot, box, held)
   const line = Math.min(place.scale, frameOf(figure, "bust", box, held).scale)
-  return inked(figure.pieces, { contour: f.contour, interior: f.interior }).map((stroke) =>
+  const drawn = inked(figure.pieces, { contour: f.contour, interior: f.interior }).map((stroke) =>
     moved(stroke, { ...place, line }),
   )
+  return spec.script === undefined ? drawn : wash(drawn, spec.script, spec.light ?? 45)
 }
