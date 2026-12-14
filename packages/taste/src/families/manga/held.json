@@ -710,6 +710,12 @@
       "heads": 0.55,
       "span": 112,
       "follow": false,
+      "hand": "wrap",
+      "raise": [
+        [30, 0, 5],
+        [100, 0, 0],
+        [0, 40, 0]
+      ],
       "strokes": [
         [
           "Foot",
@@ -823,6 +829,12 @@
       "heads": 0.55,
       "span": 126,
       "follow": false,
+      "hand": "wrap",
+      "raise": [
+        [30, 0, 5],
+        [100, 0, 0],
+        [0, 40, 0]
+      ],
       "strokes": [
         [
           "Handle",
@@ -921,6 +933,7 @@
       "heads": 0.75,
       "span": 140,
       "follow": false,
+      "hand": "cradle",
       "strokes": [
         [
           "Foot ring",
@@ -1046,9 +1059,14 @@
       ]
     },
     "chopsticks": {
-      "heads": 1.0,
+      "heads": 1,
       "span": 160,
       "follow": true,
+      "hand": "pinch",
+      "raise": [
+        [30, 0, 5],
+        [105, 0, 0]
+      ],
       "strokes": [
         [
           "Stick",
@@ -1216,9 +1234,10 @@
       ]
     },
     "banh-chung": {
-      "heads": 1.0,
+      "heads": 1,
       "span": 158,
       "follow": false,
+      "hand": "cradle",
       "strokes": [
         ["Ground shadow", "M-70 101L0 131L72 101L0 119Z", "shade", "", 0],
         ["Left leaves", "M-66 41L0 67L0 125L-66 99Z", "paper", "", 0],
@@ -1340,6 +1359,12 @@
       "heads": 1.1,
       "span": 156,
       "follow": false,
+      "hand": "cradle",
+      "raise": [
+        [20, 0, 8],
+        [95, 0, 0],
+        [0, 85, 0]
+      ],
       "strokes": [
         ["Ribbon", "M52 60L58 60L58 75L55 71L52 75Z", "paper", "", 0],
         ["Ribbon", "M52 60L58 60L58 75L55 71L52 75Z", "shade", "", 0],
@@ -1367,9 +1392,15 @@
       ]
     },
     "letter": {
-      "heads": 1.0,
+      "heads": 1,
       "span": 170,
       "follow": false,
+      "hand": "cradle",
+      "raise": [
+        [25, 0, 5],
+        [100, 0, 0],
+        [0, 85, 0]
+      ],
       "strokes": [
         ["Back", "M-6 -62L152 -62L152 4L-6 4Z", "paper", "ink", 2.37],
         ["Flap shadow", "M-6 -62L73 -20L152 -62L73 -16Z", "tone", "", 0],
@@ -1390,6 +1421,11 @@
       "heads": 0.65,
       "span": 158,
       "follow": true,
+      "hand": "pinch",
+      "raise": [
+        [30, 0, 5],
+        [105, 0, 0]
+      ],
       "strokes": [
         [
           "Button",
@@ -1435,6 +1471,12 @@
       "heads": 0.7,
       "span": 134,
       "follow": false,
+      "hand": "cradle",
+      "raise": [
+        [25, 0, 5],
+        [115, 0, 0],
+        [0, -85, 0]
+      ],
       "strokes": [
         [
           "Side buttons",

@@ -57,13 +57,15 @@ describe("props in a hand", () => {
         )
         const grip = marks.rightGrip!
         const prop = pieces.find(({ strokes }) => strokes[0]?.name === "Katana")!
-        const hand = pieces.find(({ strokes }) => strokes.some(({ name }) => name === "Right palm"))!
+        const parts = pieces.filter(({ strokes }) =>
+          strokes.some(({ name }) => /^Right (palm|thumb|.* finger)$/.test(name)),
+        )
         const where = `${name} at ${String(turn)}`
         expect(inside(grip, boxOf([prop.strokes[wrap]!.d])), where).toBe(true)
-        expect(inside(grip, boxOf(hand.strokes.map(({ d }) => d))), where).toBe(true)
-        expect(prop.depth, where).toBeLessThan(hand.depth)
+        expect(inside(grip, boxOf(parts.flatMap(({ strokes }) => strokes.map(({ d }) => d)))), where).toBe(true)
+        expect(prop.depth, where).toBeLessThan(Math.max(...parts.map(({ depth }) => depth)))
         expect(
-          hand.strokes.some(({ name }) => name === "Right thumb"),
+          parts.some(({ strokes }) => strokes.some(({ name }) => name === "Right thumb")),
           where,
         ).toBe(true)
       }

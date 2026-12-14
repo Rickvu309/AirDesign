@@ -1,7 +1,7 @@
 import { pathSegments } from "@airdesign/doom"
 import { mangaFacts as f } from "./facts.js"
 import held from "./held.json" with { type: "json" }
-import hands from "./hands.json" with { type: "json" }
+import { type HandShape, handGrip } from "./hands.js"
 import { type Paint, type Stroke, mapped } from "./ink.js"
 import type { Placed, Side } from "./skeleton.js"
 import { type Flat, type Vec3, type View, apply, flat, nearness, plus, scaled } from "./view.js"
@@ -13,6 +13,7 @@ type Prop = {
   readonly heads: number
   readonly span: number
   readonly follow: boolean
+  readonly hand?: HandShape
   readonly bind?: number
   readonly clear?: readonly string[]
   readonly raise?: readonly (readonly number[])[]
@@ -21,15 +22,23 @@ type Prop = {
 const props = held.props as Readonly<Record<HeldName, Prop>>
 
 type Face = { readonly at: Flat; readonly near: number }
-type Hold = { readonly wrist: Placed; readonly hand: number; readonly view: View; readonly face?: Face }
+type Hold = {
+  readonly wrist: Placed
+  readonly hand: number
+  readonly view: View
+  readonly face?: Face
+  readonly shape?: HandShape
+}
+
+export const handFor = (kind: HeldName): HandShape => props[kind].hand ?? "grip"
 
 const titleOf = (kind: string) => {
   const words = kind.replaceAll("-", " ")
   return words.charAt(0).toUpperCase() + words.slice(1)
 }
 
-export function gripAt(side: Side, { wrist, hand, view }: Hold): Vec3 {
-  const [x = 0, y = 0, z = 0] = hands.grip.at
+export function gripAt(side: Side, { wrist, hand, view, shape = "grip" }: Hold): Vec3 {
+  const [x, y, z] = handGrip(shape).at
   const mirror = side === "right" ? -1 : 1
   return plus(wrist.at, apply(wrist.turn, scaled([x * mirror, y, z], hand * nearness(wrist.at, view))))
 }
@@ -39,7 +48,9 @@ export function gripOf(side: Side, hold: Hold): { at: Flat; toward: Flat; near: 
   const near = nearness(wrist.at, view)
   const at = gripAt(side, hold)
   const [gx, gy] = flat(at, view)
-  const [tx, ty] = flat(plus(at, apply(wrist.turn, [0, 0, 1])), view)
+  const [ax, ay, az] = handGrip(hold.shape ?? "grip").axis
+  const mirror = side === "right" ? -1 : 1
+  const [tx, ty] = flat(plus(at, apply(wrist.turn, [ax * mirror, ay, az])), view)
   return { at: [gx, gy], toward: [tx - gx, ty - gy], near }
 }
 
@@ -49,11 +60,10 @@ export function bladeOf(kind: HeldName, side: Side, hold: Hold) {
   return { at: gripAt(side, hold), toward: apply(hold.wrist.turn, [0, 0, 1]), reach: (bind / span) * heads }
 }
 
-export function raiseOf(kind: HeldName): readonly [Vec3, Vec3] | undefined {
-  const [shoulder, elbow] = props[kind].raise ?? []
-  if (shoulder === undefined || elbow === undefined) return undefined
-  const vec = ([a = 0, b = 0, c = 0]: readonly number[]): Vec3 => [a, b, c]
-  return [vec(shoulder), vec(elbow)]
+export function raiseOf(kind: HeldName): readonly Vec3[] | undefined {
+  const raise = props[kind].raise
+  if (raise === undefined || raise.length < 2) return undefined
+  return raise.map(([a = 0, b = 0, c = 0]): Vec3 => [a, b, c])
 }
 
 function crosses([px, py]: Flat, [qx, qy]: Flat, [x0, y0, x1, y1]: readonly number[]) {

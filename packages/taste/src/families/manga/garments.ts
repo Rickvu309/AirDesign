@@ -329,8 +329,12 @@ export function clothe(
     const fore = next.findIndex((piece) => piece.strokes[0]?.name === `${s === "left" ? "Left" : "Right"} forearm`)
     const team = next[fore]?.group
     if (team === undefined) continue
+    const mates = next.filter((piece, i) => i !== fore && piece.group === team)
+    const base = Math.min(...mates.map(({ depth }) => depth))
     next = next.map((piece, i) =>
-      i !== fore && piece.group === team ? { ...piece, depth: next[fore]!.depth + f.smallest * g.hand } : piece,
+      i !== fore && piece.group === team
+        ? { ...piece, depth: next[fore]!.depth + f.smallest * g.hand + piece.depth - base }
+        : piece,
     )
   }
   const gone = new Set([
