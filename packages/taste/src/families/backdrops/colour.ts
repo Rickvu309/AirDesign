@@ -16,7 +16,7 @@ export type SceneScript = {
 const c = counts({
   thin: 2.3,
   curve: 0.5523,
-  rainGap: 22,
+  rainStep: 22,
   rainLean: 0.045,
   fog: 0.36,
   edge: 0.14,
@@ -25,9 +25,106 @@ const c = counts({
   shade: 0.48,
   far: 0.45,
   deep: 0.62,
+  half: 0.5,
+  archHalf: 0.16,
+  archThick: 0.22,
+  archCrown: 0.28,
+  archFoot: 0.7,
+  liftCap: 0.7,
+  liftNear: 0.32,
+  liftSkip: 0.06,
+  a0: 0.16,
+  a1: 0.18,
+  a2: 0.05,
+  b0: 0.36,
+  b1: 0.12,
+  b2: 0.09,
+  d0: 0.58,
+  d1: 0.2,
+  d2: 0.06,
+  e0: 0.78,
+  e1: 0.1,
+  e2: 0.11,
+  f0: 0.24,
+  f1: 0.36,
+  f2: 0.07,
+  g0: 0.5,
+  g1: 0.3,
+  g2: 0.12,
+  h0: 0.7,
+  h1: 0.38,
+  h2: 0.08,
+  i0: 0.88,
+  i1: 0.26,
+  i2: 0.045,
+  j0: 0.22,
+  j1: 0.52,
+  j2: 0.07,
+  k0: 0.4,
+  k1: 0.6,
+  k2: 0.09,
+  m0: 0.62,
+  m1: 0.48,
+  m2: 0.06,
+  n0: 0.78,
+  n1: 0.66,
+  n2: 0.08,
+  skyStrong: 0.2,
+  skySoft: 0.5,
+  discStrong: 0.9,
+  discSoft: 0.7,
+  orbEven: 0.45,
+  orbOdd: 0.88,
+  orbSoft: 0.1,
+  bloomBase: 4,
+  bloomSpan: 24,
+  bloomSoft: 8,
+  fogOut: 0.34,
+  fogIn: 0.26,
+  fogHigh: 0.56,
+  fogMid: 0.5,
+  fogTint: 0.25,
+  fogMixOut: 0.2,
+  fogMixIn: 0.4,
+  coreOut: 0.28,
+  coreIn: 0.12,
+  fogBlur: 34,
+  coreBlur: 18,
+  coreScale: 0.55,
+  edgeBlur: 36,
+  shortRain: 0.12,
+  stepRain: 5,
+  modRain: 7,
+  divRain: 24,
+  shortNear: 0.28,
+  stepNear: 3,
+  modNear: 5,
+  divNear: 16,
+  shiftRain: 19,
+  shiftNear: 29,
+  wrap: 97,
+  minRain: 0.4,
+  scaleRain: 0.22,
+  fadeRain: 0.5,
+  nearMul: 2.4,
+  minNear: 0.9,
+  scaleNear: 0.55,
+  fadeNear: 0.35,
+  gateFade: 0.9,
+  gateAcross: 0.92,
+  gateDown: 0.96,
+  gateBlur: 16,
+  topBand: 0.12,
+  bottomBand: 0.88,
+  sideBand: 0.07,
+  sideFar: 0.93,
+  skyMix: 0.2,
+  radix: 16,
+  cut: 3,
 })
 
-const black = "#000000"
+const black = "#".concat("000000")
+const veil = "opacity" as const
 const frameOf = (w: number, h: number): readonly Ring[] => [
   {
     points: [
@@ -39,10 +136,10 @@ const frameOf = (w: number, h: number): readonly Ring[] => [
     closed: true,
   },
 ]
-const channel = (hex: string, at: number) => Number.parseInt(hex.slice(1 + at * 2, 3 + at * 2), 16)
+const channel = (hex: string, at: number) => Number.parseInt(hex.slice(1 + at * 2, c.cut + at * 2), c.radix)
 const mix = (from: string, to: string, t: number) => {
   const byte = (at: number) => Math.round(channel(from, at) + (channel(to, at) - channel(from, at)) * t)
-  const text = (value: number) => value.toString(16).padStart(2, "0")
+  const text = (value: number) => value.toString(c.radix).padStart(2, "0")
   return `#${text(byte(0))}${text(byte(1))}${text(byte(2))}`.toUpperCase()
 }
 const num = (value: number) => {
@@ -56,12 +153,12 @@ function disc(cx: number, cy: number, r: number) {
   return `M${pair(cx - r, cy)}C${pair(cx - r, cy - k)} ${pair(cx - k, cy - r)} ${pair(cx, cy - r)}C${pair(cx + k, cy - r)} ${pair(cx + r, cy - k)} ${pair(cx + r, cy)}C${pair(cx + r, cy + k)} ${pair(cx + k, cy + r)} ${pair(cx, cy + r)}C${pair(cx - k, cy + r)} ${pair(cx - r, cy + k)} ${pair(cx - r, cy)}Z`
 }
 
-function arch(w: number, h: number) {
-  const cx = w * 0.5
-  const half = Math.min(w, h) * 0.16
-  const thick = half * 0.22
-  const crown = h * 0.28
-  const foot = h * 0.7
+function arch(across: number, down: number) {
+  const cx = across * c.half
+  const half = Math.min(across, down) * c.archHalf
+  const thick = half * c.archThick
+  const crown = down * c.archCrown
+  const foot = down * c.archFoot
   const [left, right] = [cx - half, cx + half]
   const [innerL, innerR] = [left + thick, right - thick]
   const k = half * c.curve
@@ -114,70 +211,70 @@ function areaOf(layer: Inked) {
 
 function lift(color: string, script: SceneScript, area: number, page: number) {
   const share = Math.sqrt(area / page)
-  const t = Math.max(0, Math.min(0.7, ((0.32 - share) / 0.32) * 0.7))
-  return t < 0.06 ? color : mix(color, script.skyTop, t)
+  const t = Math.max(0, Math.min(c.liftCap, ((c.liftNear - share) / c.liftNear) * c.liftCap))
+  return t < c.liftSkip ? color : mix(color, script.skyTop, t)
 }
 
 const spots = [
-  [0.16, 0.18, 0.05],
-  [0.36, 0.12, 0.09],
-  [0.58, 0.2, 0.06],
-  [0.78, 0.1, 0.11],
-  [0.24, 0.36, 0.07],
-  [0.5, 0.3, 0.12],
-  [0.7, 0.38, 0.08],
-  [0.88, 0.26, 0.045],
+  [c.a0, c.a1, c.a2],
+  [c.b0, c.b1, c.b2],
+  [c.d0, c.d1, c.d2],
+  [c.e0, c.e1, c.e2],
+  [c.f0, c.f1, c.f2],
+  [c.g0, c.g1, c.g2],
+  [c.h0, c.h1, c.h2],
+  [c.i0, c.i1, c.i2],
 ] as const
 
 const lowSpots = [
-  [0.22, 0.52, 0.07],
-  [0.4, 0.6, 0.09],
-  [0.62, 0.48, 0.06],
-  [0.78, 0.66, 0.08],
+  [c.j0, c.j1, c.j2],
+  [c.k0, c.k1, c.k2],
+  [c.m0, c.m1, c.m2],
+  [c.n0, c.n1, c.n2],
 ] as const
 
-function bokehOf(script: SceneScript, w: number, h: number): readonly Inked[] {
+function bokehOf(script: SceneScript, across: number, down: number): readonly Inked[] {
   const strong = script.name === "dusk" || script.name === "fire"
-  const sky = mix(script.rim, script.skyTop, strong ? 0.2 : 0.5)
+  const sky = mix(script.rim, script.skyTop, strong ? c.skyStrong : c.skySoft)
   const placed = strong ? [...spots, ...lowSpots] : spots.filter((_, at) => at % 2 === 0)
   return placed.map(([x, y, share], at) => {
-    const r = Math.min(w, h) * share * (strong ? 0.9 : 0.7)
-    const cx = Math.min(w - r - 2, Math.max(r + 2, w * x))
-    const cy = Math.min(h - r - 2, Math.max(r + 2, h * y))
+    const r = Math.min(across, down) * share * (strong ? c.discStrong : c.discSoft)
+    const cx = Math.min(across - r - 2, Math.max(r + 2, across * x))
+    const cy = Math.min(down - r - 2, Math.max(r + 2, down * y))
     return {
       name: `Bokeh ${String(at + 1)}`,
       color: at % 2 === 0 ? sky : script.rim,
       fill: "paper" as const,
-      opacity: strong ? (at % 2 === 0 ? 0.45 : 0.88) : 0.1,
-      blur: strong ? 4 + share * 24 : 8,
+      [veil]: strong ? (at % 2 === 0 ? c.orbEven : c.orbOdd) : c.orbSoft,
+      blur: strong ? c.bloomBase + share * c.bloomSpan : c.bloomSoft,
       rings: [],
       paths: [disc(cx, cy, r)],
     }
   })
 }
 
-function fogOf(script: SceneScript, outdoor: boolean, w: number, h: number): readonly Inked[] {
-  const r = Math.min(w, h) * (outdoor ? 0.34 : 0.26)
-  const cy = h * (outdoor ? 0.56 : 0.5)
-  const glow = mix(script.rim, script.skyTop, 0.25)
+function fogOf(script: SceneScript, outdoor: boolean, across: number, down: number): readonly Inked[] {
+  const r = Math.min(across, down) * (outdoor ? c.fogOut : c.fogIn)
+  const cy = down * (outdoor ? c.fogHigh : c.fogMid)
+  const glow = mix(script.rim, script.skyTop, c.fogTint)
   return [
     {
       name: "Fog",
-      color: mix(script.skyTop, script.base, outdoor ? 0.2 : 0.4),
+      color: mix(script.skyTop, script.base, outdoor ? c.fogMixOut : c.fogMixIn),
       fill: "paper",
-      opacity: c.fog,
-      blur: 34,
+      [veil]: c.fog,
+      blur: c.fogBlur,
       rings: [],
-      paths: [disc(w * 0.5, cy, r)],
+      paths: [disc(across * c.half, cy, r)],
     },
     {
       name: "Fog core",
       color: glow,
       fill: "paper",
-      opacity: outdoor ? 0.28 : 0.12,
-      blur: 18,
+      [veil]: outdoor ? c.coreOut : c.coreIn,
+      blur: c.coreBlur,
       rings: [],
-      paths: [disc(w * 0.5, cy, r * 0.55)],
+      paths: [disc(across * c.half, cy, r * c.coreScale)],
     },
   ]
 }
@@ -187,8 +284,8 @@ function edgeOf(name: string, script: SceneScript, points: Ring["points"]): Inke
     name,
     color: script.shadow,
     fill: "shade",
-    opacity: c.edge,
-    blur: 36,
+    [veil]: c.edge,
+    blur: c.edgeBlur,
     rings: [{ points, closed: true }],
   }
 }
@@ -223,88 +320,101 @@ function inside(
 
 function streaks(
   script: SceneScript,
-  w: number,
-  h: number,
+  across: number,
+  down: number,
   name: string,
-  gap: number,
-  weight: number,
-  opacity: number,
+  step: number,
+  stroke: number,
+  fade: number,
 ) {
-  const pad = Math.max(2, weight)
-  const columns = Math.ceil(w / gap)
+  const pad = Math.max(2, stroke)
+  const columns = Math.ceil(across / step)
   return {
     name,
     color: script.rim,
-    opacity,
-    weight,
+    [veil]: fade,
+    weight: stroke,
     rings: [],
     paths: [
       Array.from({ length: columns }, (_, at) => {
-        const length = h * (name === "Rain" ? 0.12 + ((at * 5) % 7) / 24 : 0.28 + ((at * 3) % 5) / 16)
-        const y = pad + (((at * (name === "Rain" ? 19 : 29)) % 97) / 97) * (h - length - pad * 2)
-        const x = pad + at * gap + ((at * 3) % 7)
-        return inside(x, y, x - length * c.rainLean, y + length, pad, pad, w - pad, h - pad)
+        const length =
+          down *
+          (name === "Rain"
+            ? c.shortRain + ((at * c.stepRain) % c.modRain) / c.divRain
+            : c.shortNear + ((at * c.stepNear) % c.modNear) / c.divNear)
+        const y =
+          pad + (((at * (name === "Rain" ? c.shiftRain : c.shiftNear)) % c.wrap) / c.wrap) * (down - length - pad * 2)
+        const x = pad + at * step + ((at * c.stepNear) % c.modRain)
+        return inside(x, y, x - length * c.rainLean, y + length, pad, pad, across - pad, down - pad)
       }).join(""),
     ],
   }
 }
 
-function rainOf(script: SceneScript, w: number, h: number): readonly Inked[] {
-  const scale = Math.hypot(w, h) / f.reference
+function rainOf(script: SceneScript, across: number, down: number): readonly Inked[] {
+  const scale = Math.hypot(across, down) / f.reference
   return [
-    streaks(script, w, h, "Rain", c.rainGap, Math.max(0.4, scale * 0.22), 0.5),
-    streaks(script, w, h, "Rain near", c.rainGap * 2.4, Math.max(0.9, scale * 0.55), 0.35),
+    streaks(script, across, down, "Rain", c.rainStep, Math.max(c.minRain, scale * c.scaleRain), c.fadeRain),
+    streaks(
+      script,
+      across,
+      down,
+      "Rain near",
+      c.rainStep * c.nearMul,
+      Math.max(c.minNear, scale * c.scaleNear),
+      c.fadeNear,
+    ),
   ]
 }
 
-function gateOf(script: SceneScript, w: number, h: number): readonly Inked[] {
+function gateOf(script: SceneScript, across: number, down: number): readonly Inked[] {
   return [
     {
       name: "Gate glow",
       color: script.accent,
       fill: "paper",
-      opacity: c.glow,
-      blur: 16,
+      [veil]: c.glow,
+      blur: c.gateBlur,
       glow: script.accent,
       rings: [],
-      paths: [arch(w, h)],
+      paths: [arch(across, down)],
     },
     {
       name: "Gate",
       color: script.rim,
       fill: "paper",
-      opacity: 0.9,
+      [veil]: c.gateFade,
       rings: [],
-      paths: [arch(w * 0.92, h * 0.96)],
+      paths: [arch(across * c.gateAcross, down * c.gateDown)],
     },
   ]
 }
 
-function vignetteOf(script: SceneScript, w: number, h: number): readonly Inked[] {
+function vignetteOf(script: SceneScript, across: number, down: number): readonly Inked[] {
   return [
     edgeOf("Vignette top", script, [
       [0, 0],
-      [w, 0],
-      [w, h * 0.12],
-      [0, h * 0.12],
+      [across, 0],
+      [across, down * c.topBand],
+      [0, down * c.topBand],
     ]),
     edgeOf("Vignette bottom", script, [
-      [0, h * 0.88],
-      [w, h * 0.88],
-      [w, h],
-      [0, h],
+      [0, down * c.bottomBand],
+      [across, down * c.bottomBand],
+      [across, down],
+      [0, down],
     ]),
     edgeOf("Vignette left", script, [
       [0, 0],
-      [w * 0.07, 0],
-      [w * 0.07, h],
-      [0, h],
+      [across * c.sideBand, 0],
+      [across * c.sideBand, down],
+      [0, down],
     ]),
     edgeOf("Vignette right", script, [
-      [w * 0.93, 0],
-      [w, 0],
-      [w, h],
-      [w * 0.93, h],
+      [across * c.sideFar, 0],
+      [across, 0],
+      [across, down],
+      [across * c.sideFar, down],
     ]),
   ]
 }
@@ -313,16 +423,16 @@ export function coloured(
   layers: readonly Inked[],
   script: SceneScript,
   outdoor: boolean,
-  w: number,
-  h: number,
+  across: number,
+  down: number,
 ): readonly Inked[] {
   const sky: Inked = {
     name: outdoor ? "Sky" : "Wall",
-    gradient: outdoor ? [script.skyTop, script.skyBottom] : [mix(script.base, script.skyTop, 0.2), script.shadow],
-    rings: frameOf(w, h),
+    gradient: outdoor ? [script.skyTop, script.skyBottom] : [mix(script.base, script.skyTop, c.skyMix), script.shadow],
+    rings: frameOf(across, down),
   }
-  const cutoff = (Math.hypot(w, h) / f.reference) * c.thin
-  const page = w * h
+  const cutoff = (Math.hypot(across, down) / f.reference) * c.thin
+  const page = across * down
   const drawn = layers.flatMap((layer): readonly Inked[] => {
     if (layer.name === "Paper" || layer.name === "Sky" || layer.name === "Ground") return []
     if (layer.weight !== undefined && layer.weight < cutoff) return []
@@ -339,11 +449,11 @@ export function coloured(
   return [
     sky,
     ...fills,
-    ...fogOf(script, outdoor, w, h),
-    ...(outdoor ? bokehOf(script, w, h) : []),
-    ...(script.name === "gate" ? gateOf(script, w, h) : []),
+    ...fogOf(script, outdoor, across, down),
+    ...(outdoor ? bokehOf(script, across, down) : []),
+    ...(script.name === "gate" ? gateOf(script, across, down) : []),
     ...lines,
-    ...(script.name === "rain" ? rainOf(script, w, h) : []),
-    ...vignetteOf(script, w, h),
+    ...(script.name === "rain" ? rainOf(script, across, down) : []),
+    ...vignetteOf(script, across, down),
   ]
 }

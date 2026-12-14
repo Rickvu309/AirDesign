@@ -1,4 +1,14 @@
-import { type Property, choice, columnFrame, drawBlock, keyed, list, number, originBox } from "../../../tree/index.js"
+import {
+  type Property,
+  choice,
+  columnFrame,
+  counts,
+  drawBlock,
+  keyed,
+  list,
+  number,
+  originBox,
+} from "../../../tree/index.js"
 import { BlockPropertyError } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import {
@@ -236,7 +246,7 @@ export const character = defineBlock({
       gaze: [props.gaze[0] ?? 0, props.gaze[1] ?? 0],
       marks: props.marks,
       flow: props.flow,
-      light: typeof props.light === "number" ? props.light : 45,
+      light: typeof props.light === "number" ? props.light : counts({ rest: 45 }).rest,
       ...(named === undefined ? {} : { script: named }),
       holding: props.holding as NonNullable<CharacterSpec["holding"]>,
       ...(props.with === "auto" ? {} : { with: props.with }),

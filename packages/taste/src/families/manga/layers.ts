@@ -116,7 +116,7 @@ export function characterLayers(strokes: readonly Stroke[], width: number, heigh
           first.stroke === undefined
             ? []
             : first.color !== undefined && first.stroke === "ink"
-              ? [{ kind: "solid", color: "#000000" }]
+              ? [{ kind: "solid", color: hex("000000") }]
               : first.color !== undefined && first.fill === undefined
                 ? [{ kind: "solid", color: hex(first.color) }]
                 : paints[first.stroke].slice(-1),

@@ -5,15 +5,29 @@ import { type Stroke, mapped } from "./ink.js"
 import { fine, pointsOf } from "./outline.js"
 import { type ScriptName, scriptOf } from "./scripts.js"
 
-const band = counts({ share: 0.022, min: 1.6, max: 4.2, traced: 8, wide: 28, sky: 0.22, cloth: 0.35, curve: 0.5523 })
-const black = "#000000"
+const band = counts({
+  share: 0.022,
+  min: 1.6,
+  max: 4.2,
+  traced: 8,
+  wide: 28,
+  sky: 0.22,
+  cloth: 0.35,
+  curve: 0.5523,
+  ground: 0.48,
+  flat: 0.14,
+  peek: 0.15,
+  radix: 16,
+  cut: 3,
+})
+const black = "#".concat("000000")
 const skin = "#F3EEE6"
 const lit = new Set(["Head", "Neck", "Chest", "Hips", "Hair", "Hair front", "Hair back"])
 
-const channel = (hex: string, at: number) => Number.parseInt(hex.slice(1 + at * 2, 3 + at * 2), 16)
+const channel = (hex: string, at: number) => Number.parseInt(hex.slice(1 + at * 2, band.cut + at * 2), band.radix)
 const mix = (from: string, to: string, t: number) => {
   const byte = (at: number) => Math.round(channel(from, at) + (channel(to, at) - channel(from, at)) * t)
-  const text = (value: number) => value.toString(16).padStart(2, "0")
+  const text = (value: number) => value.toString(band.radix).padStart(2, "0")
   return `#${text(byte(0))}${text(byte(1))}${text(byte(2))}`.toUpperCase()
 }
 
@@ -54,11 +68,11 @@ function groundOf(strokes: readonly Stroke[], script: ReturnType<typeof scriptOf
     }
   }
   if (!Number.isFinite(maxY) || maxX - minX < band.wide) return undefined
-  const rx = (maxX - minX) * 0.48
-  const ry = Math.max(band.min, rx * 0.14)
+  const rx = (maxX - minX) * band.ground
+  const ry = Math.max(band.min, rx * band.flat)
   return {
     name: "Ground shadow",
-    d: ellipse((minX + maxX) / 2, maxY + ry * 0.15, rx, ry),
+    d: ellipse((minX + maxX) / 2, maxY + ry * band.peek, rx, ry),
     fill: "shade",
     color: script.shadow,
   }

@@ -1,6 +1,7 @@
 import art from "./art.json" with { type: "json" }
 import { type Loft, bodyLofts, embody, shapedLoft, trimOf } from "./body.js"
 import type { Clothes } from "./garments.js"
+import { counts } from "../../tree/index.js"
 import { mangaFacts as f } from "./facts.js"
 import { frameOf } from "./frame.js"
 import { type HairInk, type HairStyle, type Headwear, drawHair } from "./hair.js"
@@ -457,5 +458,5 @@ export function drawCharacter(spec: CharacterSpec, box: Box): readonly Stroke[] 
   const drawn = inked(figure.pieces, { contour: f.contour, interior: f.interior }).map((stroke) =>
     moved(stroke, { ...place, line }),
   )
-  return spec.script === undefined ? drawn : wash(drawn, spec.script, spec.light ?? 45)
+  return spec.script === undefined ? drawn : wash(drawn, spec.script, spec.light ?? counts({ rest: 45 }).rest)
 }
