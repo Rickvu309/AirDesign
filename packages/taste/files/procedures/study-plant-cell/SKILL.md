@@ -35,25 +35,25 @@ add("Cytoplasm","cytoplasm",{kind:"box",size:[L-2*t-2,W/2-t-1,H-2*t-2],bevel:2},
 const front = 0.4;
 const cutBlob = (name,material,radius,at,scale) =>
   add(name,material,{kind:"sphere",radius,segments:48,sweep:180},[at[0],front,at[2]],{scale,rotate:[0,0,180]});
-cutBlob("Central vacuole","vacuole",1,[10,0,0],[36,24,19]);
-cutBlob("Nucleus","nucleus",9,[-34,0,9],[1,1,1]);
-cutBlob("Nucleolus","nucleolus",3.2,[-33,0,10],[1,1,1]);
+cutBlob("Central vacuole","vacuole",1,[-10,0,0],[36,24,19]);
+cutBlob("Nucleus","nucleus",9,[34,0,9],[1,1,1]);
+cutBlob("Nucleolus","nucleolus",3.2,[33,0,10],[1,1,1]);
 const chloroplast = (i,x,z,turn) => {
   add("Chloroplast "+i,"chloroplast",{kind:"sphere",radius:1,segments:32,sweep:180},[x,front,z],{scale:[8,4,4],rotate:[0,turn,180]});
   for (let k=-2;k<=2;k++) add("Granum "+i+" "+k,"granum",{kind:"cylinder",radius:1.4,height:2.2,segments:16},
     [x+k*2.9*Math.cos(turn*Math.PI/180),front+0.2,z-k*2.9*Math.sin(turn*Math.PI/180)],{rotate:[90,0,0]});
 };
-chloroplast(1,-40,-14,10);
-chloroplast(2,40,-19,-8);
-chloroplast(3,-16,-21,0);
-chloroplast(4,46,16,20);
-chloroplast(5,-14,20,-15);
-chloroplast(6,20,22,8);
-chloroplast(7,47,-2,90);
-chloroplast(8,12,-22,-4);
-add("Mitochondrion","mitochondrion",{kind:"sphere",radius:1,segments:32,sweep:180},[-44,front,-2],{scale:[4,2.6,2.6],rotate:[0,70,180]});
-for (let k=0;k<4;k++) add("Golgi "+k,"golgi",{kind:"tube",points:[[-26+k*2.2,front+0.6,-8],[-23+k*2.2,front+0.6,-13],[-19+k*2.2,front+0.6,-14]],radius:0.9,segments:10});
-add("Rough ER","er",{kind:"tube",points:[[-46,front+0.6,12],[-48,front+0.6,4],[-45,front+0.6,-4],[-38,front+0.6,-7]],radius:1.1,segments:12});
+chloroplast(1,40,-14,-10);
+chloroplast(2,-40,-19,8);
+chloroplast(3,16,-21,0);
+chloroplast(4,-46,16,-20);
+chloroplast(5,14,20,15);
+chloroplast(6,-20,22,-8);
+chloroplast(7,-47,-2,-90);
+chloroplast(8,-12,-22,4);
+add("Mitochondrion","mitochondrion",{kind:"sphere",radius:1,segments:32,sweep:180},[44,front,-2],{scale:[4,2.6,2.6],rotate:[0,-70,180]});
+for (let k=0;k<4;k++) add("Golgi "+k,"golgi",{kind:"tube",points:[[26-k*2.2,front+0.6,-8],[23-k*2.2,front+0.6,-13],[19-k*2.2,front+0.6,-14]],radius:0.9,segments:10});
+add("Rough ER","er",{kind:"tube",points:[[46,front+0.6,12],[48,front+0.6,4],[45,front+0.6,-4],[38,front+0.6,-7]],radius:1.1,segments:12});
 const pins = [
   {on:"Cell wall",label:"Cell wall of cellulose gives shape"},
   {on:"Cell membrane",label:"Cell membrane"},
@@ -64,5 +64,5 @@ const pins = [
   {on:"Golgi 2",label:"Golgi body packages proteins"}
 ];
 insert({kind:"block",block:"figure",parent:slide,parts,pins,
-  camera:{azimuth:68,elevation:30},studio:{materials,exposure:1.06,ground:0.2}});
+  camera:{azimuth:112,elevation:30},studio:{materials,exposure:1.06,ground:0.2}});
 ```

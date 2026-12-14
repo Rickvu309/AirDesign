@@ -26,7 +26,7 @@ const add = (name,material,shape,at=[0,0,0],options={}) =>
   parts.push({name,material,shape,at,...options});
 const pupil = 5;
 const section = (name,material,profile) =>
-  add(name,material,{kind:"lathe",profile,sweep:180,segments:48},[0,parts.length*0.06,0],{rotate:[180,90,0]});
+  add(name,material,{kind:"lathe",profile,sweep:180,segments:48},[0,parts.length*0.06,0],{rotate:[180,-90,0]});
 const arc = (r,start,end) => Array.from({length:33},(_,i)=>{
   const a = (start+(end-start)*i/32)*Math.PI/180;
   return [r*Math.cos(a),r*Math.sin(a)].map(n=>Math.round(n*1000)/1000);
@@ -40,24 +40,24 @@ section("Cornea","blue",[[33.92,21.2],[39,17],[42,12],[44,6],[44.6,0],
   [42.6,0],[42,6],[40,11],[37,15],[31.38,19.61]]);
 section("Iris","iris",[[30,21],[32,pupil],[30.3,pupil],[27,20]]);
 section("Ciliary body","rim",[[31.38,19.61],[29,23],[20,31],[17,29],[22,22],[28,18]]);
-add("Lens","lens",{kind:"sphere",radius:16,segments:64},[-22,0,0],{scale:[0.5,1,1]});
+add("Lens","lens",{kind:"sphere",radius:16,segments:64},[22,0,0],{scale:[0.5,1,1]});
 for (const side of [-1,1]) {
   for (let i=0;i<4;i++) add("Zonule "+side+" "+i,"white",{kind:"tube",radius:0.36,
-    points:[[-20-i*1.7,0,side*14.4],[-21-i*2,0,side*24]],segments:8});
+    points:[[20+i*1.7,0,side*14.4],[21+i*2,0,side*24]],segments:8});
 };
 add("Optic nerve","nerve",{kind:"tube",radius:6,segments:48,
-  points:[[34,-6,0],[44,-6,-9],[53,-9,-13],[67,-10,-14]]});
+  points:[[-34,-6,0],[-44,-6,-9],[-53,-9,-13],[-67,-10,-14]]});
 for (const side of [-1,1]) for (let i=0;i<3;i++) {
   const points = Array.from({length:18},(_,j)=>{
     const a = j*(0.085+i*0.014), b = 0.35+i*0.52+0.05*Math.sin(j);
-    const x = 32.9*Math.cos(a), d = 32.9*Math.sin(a);
+    const x = -32.9*Math.cos(a), d = 32.9*Math.sin(a);
     return [x,-d*Math.sin(b),side*d*Math.cos(b)];
   });
   add("Retinal branch "+side+" "+i,"vessel",{kind:"tube",points,radius:0.5,segments:8,smooth:false});
 };
 materials.push({name:"light",color:"#f2b705",roughness:0.4});
 for (const z of [-14,0,14]) add("Light ray "+z,"light",{kind:"arrow",radius:0.7,head:5,
-  points:[[-92,1.5,z],[-70,1.5,z],[-46,1.5,z*0.94],[-31,1.5,z*0.3],[0,1.5,z*0.16],[32,1.5,0]]});
+  points:[[92,1.5,z],[70,1.5,z],[46,1.5,z*0.94],[31,1.5,z*0.3],[0,1.5,z*0.16],[-32,1.5,0]]});
 const pins = [
   {on:"Cornea",label:"Cornea bends incoming light"},
   {on:"Light ray 14",label:"Light enters"},
@@ -68,5 +68,5 @@ const pins = [
   {on:"Sclera",label:"Sclera protects the eye"}
 ];
 insert({kind:"block",block:"figure",parent:slide,parts,pins,
-  camera:{azimuth:112,elevation:26},studio:{materials,shadows:{occlusion:0},exposure:1.1,ground:0}});
+  camera:{azimuth:68,elevation:26},studio:{materials,shadows:{occlusion:0},exposure:1.1,ground:0}});
 ```

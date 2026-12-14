@@ -10,7 +10,7 @@ description: "Run this to draw a fabric smart speaker cut open to show its woofe
 ```
 const colour = "#7a828c";
 const finish = "aluminum";
-const angle = -40;
+const angle = 40;
 const slide = insert({kind:"slide"});
 insert({kind:"text",parent:slide,textStyle:"title",text:"One small speaker that fills the room from every side"});
 const materials = [
@@ -27,8 +27,8 @@ const materials = [
 const parts = [];
 const add = (name,material,shape,at,more = {}) => parts.push({name,material,shape,at,...more});
 add("Plinth","Rubber",{kind:"cylinder",radius:6.4,height:1.2,bevel:0.4,segments:72},[0,0,0.6]);
-add("Cover","Fabric",{kind:"lathe",segments:96,sweep:270,wall:0.5,profile:[[0,0],[0,6.8],[0.8,7.4],[17.6,7.4],[18.4,6.9],[18.4,0]]},[0,0,1.2]);
-add("Chassis","Cut",{kind:"cylinder",radius:6.85,height:0.5,sweep:270,segments:72},[0,0,11]);
+add("Cover","Fabric",{kind:"lathe",segments:96,sweep:270,wall:0.5,profile:[[0,0],[0,6.8],[0.8,7.4],[17.6,7.4],[18.4,6.9],[18.4,0]]},[0,0,1.2],{rotate:[0,0,90]});
+add("Chassis","Cut",{kind:"cylinder",radius:6.85,height:0.5,sweep:270,segments:72},[0,0,11],{rotate:[0,0,90]});
 add("Woofer","Cone",{kind:"lathe",segments:72,profile:[[0,0],[0,6],[0.5,6],[3.4,2.1],[4,2.1],[4,0]]},[0,0,2.6]);
 add("Surround","Rubber",{kind:"torus",radius:5.9,tube:0.45,segments:72},[0,0,2.8]);
 add("Magnet","Magnet",{kind:"cylinder",radius:2.6,height:2.4,bevel:0.4,segments:48},[0,0,7.8]);

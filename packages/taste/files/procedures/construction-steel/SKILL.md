@@ -41,9 +41,9 @@ add(`Washer ${tag}`, "Galvanised",{kind:"fastener",form:"washer",size:bolt},[fac
 add(`Nut ${tag}`, "Galvanised",{kind:"fastener",form:"hex nut",size:bolt},[face-ctf-4,s*gauge/2,z],{rotate:[0,-90,0]});
 };
 const pins=[
-{on:"Beam",label:"457 UB beam"},{on:"End plate",label:"Extended end plate, 20 mm"},{on:"Bolt 1b",label:"Preloaded "+bolt+" bolts, grade 8.8"},{on:"Web weld b",label:"Fillet welds to the end plate"},{on:"Stiffener top b",label:"Web stiffener at the flange"},{on:"Column",label:"254 UC column"}
+{on:"Beam",label:"457 UB beam"},{on:"End plate",label:"Extended end plate, 20 mm"},{on:"Bolt 1a",label:"Preloaded "+bolt+" bolts, grade 8.8"},{on:"Web weld a",label:"Fillet welds to the end plate"},{on:"Stiffener top a",label:"Web stiffener at the flange"},{on:"Column",label:"254 UC column"}
 ];
 const v=variables({}),left=v["layout.margin.side"],upper=v["layout.region.body.y"],wide=v["layout.region.body.w"],high=v["layout.region.body.h"];
 insert({kind:"text",parent:slide,textStyle:"body2",box:{x:left,y:upper,w:wide*0.3,h:high},text:"**1. Weld.** In the shop the beam is fillet welded to a 20 mm end plate that extends above the top\u00a0flange.\n\n**2. Bolt.** On site, preloaded bolts pass through the end plate and the column\u00a0flange.\n\n**3. Pull.** The top bolts carry the tension from the beam's moment, and the bottom flange pushes on the\u00a0column.\n\n**4. Stiffen.** Web stiffeners in line with the beam flanges stop the column flange and web from\u00a0buckling."});
-insert({kind:"block",block:"figure",parent:slide,box:{x:left+wide*0.32,y:upper,w:wide*0.68,h:v["layout.region.source.y"]-upper},parts,pins,pose:{apart},groups:[{name:"Beam end",apart:[260,0,0]},{name:"Bolts",apart:[430,0,0]}],camera:{azimuth:28,elevation:18},studio:{materials,ground:0.4,exposure:1.08,light:[-0.3,0.6,0.8],environment:{preset:"softbox",rotation:-30,intensity:1.1},shadows:{softness:0.45,occlusion:0.8,radius:120}}});
+insert({kind:"block",block:"figure",parent:slide,box:{x:left+wide*0.32,y:upper,w:wide*0.68,h:v["layout.region.source.y"]-upper},parts,pins,pose:{apart},groups:[{name:"Beam end",apart:[260,0,0]},{name:"Bolts",apart:[430,0,0]}],camera:{azimuth:-28,elevation:18},studio:{materials,ground:0.4,exposure:1.08,light:[-0.3,0.6,0.8],environment:{preset:"softbox",rotation:-30,intensity:1.1},shadows:{softness:0.45,occlusion:0.8,radius:120}}});
 ```

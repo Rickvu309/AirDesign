@@ -44,14 +44,14 @@ const winding = (name,material,color,x,turns,radius) => {
       bevel:0.5,segments:56},[x,0,end*28]);
     const lead = (id,mat,points,width) =>
       add(name+id+end,mat,{kind:"tube",points,radius:width,segments:20});
-    const dy = end*s;
+    const dy = -end*s;
     lead(" wire ",material,[[u,0,z],[u,dy*7,z],[u+s*5,dy*13,z],[u+s*13,dy*14,z]],radius);
     lead(" lead ",color,[[u+s*13,dy*14,z],[u+s*20,dy*14,z],[u+s*31,dy*14,z]],radius+0.55);
     lead(" tip ",material,[[u+s*31,dy*14,z],[u+s*38,dy*14,z]],radius);
   }
 };
-winding("Primary","primary","red",-46,primary,1.34);
-winding("Secondary","secondary","blue",46,secondary,2.7);
+winding("Primary","primary","red",46,primary,1.34);
+winding("Secondary","secondary","blue",-46,secondary,2.7);
 const pins = [
   {on:"Primary",label:"Primary winding, "+primary+" turns"},
   {on:"Secondary",label:"Secondary winding, "+secondary+" turns"},
@@ -60,5 +60,5 @@ const pins = [
   {on:"Secondary lead 1",label:"Half the input voltage"}
 ];
 insert({kind:"block",block:"figure",parent:slide,parts,pins,
-  camera:{azimuth:68,elevation:23},studio:{materials,exposure:1.1,ground:0.3}});
+  camera:{azimuth:112,elevation:23},studio:{materials,exposure:1.1,ground:0.3}});
 ```

@@ -10,7 +10,7 @@ description: "Run this to draw a compact mechanical keyboard with one keycap lif
 ```
 const colour = "#8494a6";
 const finish = "aluminum";
-const angle = -72;
+const angle = -108;
 const slide = insert({kind:"slide"});
 insert({kind:"text",parent:slide,textStyle:"title",text:"Swap any switch in seconds, no soldering needed"});
 const u = 1.9;
@@ -54,7 +54,7 @@ layout.forEach((keys,i) => {
 add("Case","Case",{kind:"box",size:[r(15 * u + 1.4),r(5 * u + 1.4),2.4],bevel:0.6},[0,0,0.9]);
 add("Plate","Plate",{kind:"box",size:[r(15 * u),r(5 * u),0.3]},[0,0,2.15]);
 add("Pads","Rubber",{kind:"box",size:[r(15 * u),1.2,0.3],bevel:0.1},[0,-3.6,-0.45],{repeat:{count:2,step:[0,7.2,0]}});
-add("Loose cap","Cream",cap(1),[r(0.5 * u),-8.4,-0.6]);
+add("Loose cap","Cream",cap(1),[r(-0.5 * u),-8.4,-0.6]);
 const pins = [
   {on:"Switch",label:"Pull a switch, press in a new one"},
   {on:"Loose cap",label:"Thick PBT keycaps"},

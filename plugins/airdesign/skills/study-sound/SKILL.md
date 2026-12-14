@@ -43,11 +43,11 @@ const dimensions = [{from:{on:"Pressure",at:[90,0,32]},to:{on:"Pressure",at:[150
 const pins = [
   {on:"Speaker cone",label:"Cone pushes and pulls the air"},
   {on:`Air particles ${at(90)}`,label:"Compression: crowded, high pressure"},
-  {on:`Air particles ${at(60)}`,at:[0,1.05,-15],label:"Rarefaction: spread out, low pressure"},
+  {on:`Air particles ${at(60)}`,at:[0,-1.05,-15],label:"Rarefaction: spread out, low pressure"},
   {on:"Pressure",label:"Air pressure along the tube"},
   {on:"Particles vibrate",label:"Each particle only moves back and forth"},
   {on:"Wave travels",label:"The wave carries energy at 343 m/s"}
 ];
 insert({kind:"block",block:"figure",parent:slide,parts,pins,
-  camera:{azimuth:90,elevation:16},studio:{materials,dimensions,exposure:1.05,ground:0}});
+  camera:{azimuth:-90,elevation:16},studio:{materials,dimensions,exposure:1.05,ground:0}});
 ```
