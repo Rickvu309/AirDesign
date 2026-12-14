@@ -58,12 +58,12 @@ const scowl = (beat: Beat) => ["angry", "furious", "determined"].includes(beat)
 export function eyebrow(
   beat: Beat,
   outline = "M-.58 .08Q-.33 -.13 -.06 -.06L.39 -.02Q.51 .03 .38 .07Q.04 .03 -.19 0Q-.36 -.01 -.58 .08Z",
-  shape?: { readonly weight: number; readonly angle: number; readonly drop: number; readonly span: number },
+  shape?: { readonly bulk: number; readonly angle: number; readonly drop: number; readonly span: number },
 ) {
   const { angle, brow: height } = acting[beat]
   const mad = scowl(beat)
   const a = ((angle + (shape?.angle ?? 0)) * Math.PI) / facts.halfTurn
-  const bulk = (mad ? lidShape.heavy : lidShape.fine) * (shape?.weight ?? 1)
+  const bulk = (mad ? lidShape.heavy : lidShape.fine) * (shape?.bulk ?? 1)
   const span = shape?.span ?? 1
   const drop = shape?.drop ?? 0
   return fill(
@@ -83,7 +83,7 @@ export function eye(
   raised: boolean,
   standalone = false,
   shape?: {
-    readonly weight: number
+    readonly bulk: number
     readonly angle: number
     readonly drop: number
     readonly span: number
