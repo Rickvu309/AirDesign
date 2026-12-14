@@ -8,7 +8,7 @@ import { type HairInk, type HairStyle, type Headwear, drawHair } from "./hair.js
 import { type FaceName } from "./face.js"
 import { type HandShape, drawHand, handGrip } from "./hands.js"
 import { colourFx, ordered } from "../fx/index.js"
-import { type HeldName, bladeOf, gripAt, gripOf, handFor, heldStrokes, raiseOf } from "./held.js"
+import { type HeldName, bladeOf, gripAt, gripOf, handFor, heldStrokes, bothHands, onHilt, raised } from "./held.js"
 import { type FxName, type ScriptName, scripts } from "./scripts.js"
 import { type EyeStyle, type Expression, type Mark, drawHead } from "./head.js"
 import { coloured } from "./colour.js"
@@ -139,11 +139,13 @@ function posed(spec: CharacterSpec) {
     [`${side}Shoulder`, `${side}Elbow`, `${side}Wrist`].some((joint) => joint in spec.pose.joints)
   const shaped = { ...preset.hands, ...spec.pose.hands }
   const { right: _, ...left } = spec.holding ?? {}
-  const holding: Held = {
+  const asking: Held = {
     ...preset.holding,
-    ...armed(bladeFor(spec.pose.name, thing), shaped),
+    ...armed(bladeFor(spec.pose.name, thing), asked("left") ? {} : shaped),
     ...(touch === undefined ? spec.holding : left),
   }
+  const blade = touch === undefined && !asked("left") ? bothHands(asking, shaped.left) : undefined
+  const holding: Held = blade === undefined ? asking : { ...asking, left: blade }
   const gripped = Object.fromEntries(
     (Object.entries(holding) as [Side, HeldName][]).map(([side, kind]) => [side, handFor(kind)]),
   )
@@ -154,7 +156,9 @@ function posed(spec: CharacterSpec) {
     ...spec.pose.hands,
   }
   const hanging = skeletonOf(build, given)
-  const lifted: Angles = { ...given, ...raised(holding, hanging, spec.pose.joints) }
+  const lifted: Angles = blade
+    ? { ...given, ...onHilt(blade, build, given, spec.view) }
+    : { ...given, ...raised(holding, hanging, spec.pose.joints) }
   if (touch === undefined || asked("right"))
     return { build, preset, thing, holding, hands, angles: lifted, skeleton: skeletonOf(build, lifted) }
   const held: Angles = { ...lifted, ...(asked("left") ? {} : touchHold(touch)) }
@@ -170,21 +174,6 @@ type Held = Partial<Record<Side, HeldName>>
 
 const armed = (blade: HeldName | undefined, hands: Partial<Readonly<Record<Side, HandShape>>>): Held =>
   blade === undefined ? {} : { right: blade, ...(hands.left === "grip" ? { left: blade } : {}) }
-
-function raised(holding: Held, skeleton: Skeleton, asked: Angles): Angles {
-  if (holding.left !== undefined && holding.left === holding.right) return {}
-  return Object.fromEntries(
-    sides.flatMap((side) => {
-      const kind = holding[side]
-      const raise = kind === undefined ? undefined : raiseOf(kind)
-      const { joints } = skeleton
-      if (raise === undefined || asked[`${side}Shoulder`] !== undefined || asked[`${side}Elbow`] !== undefined)
-        return []
-      if (joints[`${side}Wrist`].at[1] >= joints.chest.at[1]) return []
-      return raise.map((angles, i) => [`${side}${["Shoulder", "Elbow", "Wrist"][i]!}`, angles])
-    }),
-  )
-}
 
 const pointOf = (skeleton: Skeleton, name: string, view: View): Vec3 => {
   const side = sides.find((each) => name === `${each}Grip`)

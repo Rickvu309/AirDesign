@@ -15,6 +15,7 @@ export type Loft = {
   readonly sections: readonly Section[]
   readonly paint: Paint
   readonly bias: number
+  readonly hang?: Section
 }
 export type Trim = {
   readonly name: string
@@ -49,6 +50,7 @@ export const loftOf = (raw: Raw): Loft => ({
   sections: raw.sections as readonly Section[],
   paint: (raw.paint as Paint | undefined) ?? "paper",
   bias: (raw.bias as number | undefined) ?? 0,
+  ...(raw.hang === undefined ? {} : { hang: raw.hang as Section }),
 })
 
 export const bodyLofts: readonly Loft[] = bySide(art.lofts as readonly Raw[]).map(loftOf)
@@ -91,8 +93,21 @@ export function shapedLoft(loft: Loft, skeleton: Skeleton, view: View, girth: nu
       }),
     )
   })
+  if (loft.hang !== undefined) {
+    const [drop = 0, wide = 0, deep = 0] = loft.hang
+    const centre = plus(from.at, scaled(unit(plus(bone, [0, -1, 0])), Math.hypot(...along) * drop))
+    const [sx, , sz] = unit([side[0], 0, side[2]])
+    for (const turn of ring) {
+      const [c, s] = [Math.cos(turn) * wide * girth, Math.sin(turn) * deep * girth]
+      points.push(flat(plus(centre, [sx * c - sz * s, 0, sz * c + sx * s]), view))
+    }
+  }
   if (loft.name === "Chest") {
-    for (const side of sides) points.push(flat(skeleton.joints[`${side}Shoulder`].at, view))
+    for (const side of sides) {
+      const [shoulder, elbow] = [skeleton.joints[`${side}Shoulder`].at, skeleton.joints[`${side}Elbow`].at]
+      const lat = elbow[1] > shoulder[1] ? b.lat : 0
+      points.push(flat(shoulder, view), flat(plus(shoulder, scaled(plus(elbow, scaled(shoulder, -1)), lat)), view))
+    }
   }
   const outline = evened(hull(points))
   const depthOf = (a: Joint, b: Joint) =>
@@ -173,6 +188,7 @@ const b = counts({
   chinSide: 0.04,
   chinDrop: 0.11,
   traced: 8,
+  lat: 0.3,
 })
 
 const facing = (turn: number) => {

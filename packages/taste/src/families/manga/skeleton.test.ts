@@ -22,6 +22,16 @@ describe("the skeleton", () => {
     }
   })
 
+  it("gives the adult manhwa proportions, seven and a half heads with long legs, and keeps the teen and child", () => {
+    const legs = (name: keyof typeof builds) => skeletonOf(builds[name], {}).joints.pelvis.at[1] / builds[name].heads
+    expect(builds.adult.heads).toBeGreaterThan(7.45)
+    expect(builds.adult.heads).toBeLessThan(7.55)
+    expect(legs("adult")).toBeGreaterThan(0.49)
+    expect(legs("adult")).toBeGreaterThan(legs("teen") + 0.01)
+    expect(builds.teen.heads).toBeCloseTo(6.202, 3)
+    expect(builds.child.heads).toBeCloseTo(4.812, 3)
+  })
+
   it("swings a thigh forward and bends the knee back, never past straight", () => {
     const build = builds.teen
     const kicked = skeletonOf(build, { leftHip: [90, 0, 0], leftKnee: [-90, 0, 0] }).joints
