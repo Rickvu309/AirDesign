@@ -9,7 +9,25 @@
     "gentle": "smile"
   },
   "pose": {
-    "fall": "fallBack"
+    "fall": "fallBack",
+    "cycle": "ride",
+    "cycling": "ride",
+    "riding": "ride",
+    "bike": "ride",
+    "pushBike": "push",
+    "fallOffBike": "fallOff",
+    "sitChair": "sitOn",
+    "sitBench": "sitOn",
+    "carryBox": "carry",
+    "piggyBack": "piggyback",
+    "hugging": "hug",
+    "embrace": "hug",
+    "holdingHands": "holdHands",
+    "bowJapanese": "bowDeep",
+    "bowVietnamese": "bowFolded",
+    "confession": "confess",
+    "giveLetter": "confessLetter",
+    "reachForward": "reachOut"
   },
   "held": {
     "umbrella": "umbrella-open"

@@ -73,7 +73,10 @@
         "rightKnee": [-10, 0, 0],
         "rightAnkle": [6, 0, 0]
       },
-      "hands": { "left": "relaxed", "right": "relaxed" }
+      "hands": {
+        "left": "relaxed",
+        "right": "relaxed"
+      }
     },
     "walk": {
       "joints": {
@@ -92,7 +95,10 @@
         "rightKnee": [-32, 0, 0],
         "rightAnkle": [18, 0, 0]
       },
-      "hands": { "left": "relaxed", "right": "relaxed" }
+      "hands": {
+        "left": "relaxed",
+        "right": "relaxed"
+      }
     },
     "run": {
       "joints": {
@@ -112,7 +118,10 @@
         "rightKnee": [-95, 0, 0],
         "rightAnkle": [-30, 0, 0]
       },
-      "hands": { "left": "fist", "right": "fist" }
+      "hands": {
+        "left": "fist",
+        "right": "fist"
+      }
     },
     "sit": {
       "joints": {
@@ -130,7 +139,10 @@
         "rightKnee": [-70, 0, 0],
         "rightAnkle": [-10, 0, 0]
       },
-      "hands": { "left": "relaxed", "right": "relaxed" }
+      "hands": {
+        "left": "relaxed",
+        "right": "relaxed"
+      }
     },
     "point": {
       "joints": {
@@ -145,7 +157,10 @@
         "rightHip": [-6, 0, 8],
         "rightKnee": [-4, 0, 0]
       },
-      "hands": { "left": "relaxed", "right": "point" }
+      "hands": {
+        "left": "relaxed",
+        "right": "point"
+      }
     },
     "wave": {
       "joints": {
@@ -161,7 +176,10 @@
         "leftKnee": [-8, 0, 0],
         "rightHip": [0, 0, -4]
       },
-      "hands": { "left": "relaxed", "right": "open" }
+      "hands": {
+        "left": "relaxed",
+        "right": "open"
+      }
     },
     "standRelaxed": {
       "joints": {
@@ -179,7 +197,10 @@
         "leftAnkle": [10, 0, 0],
         "rightHip": [0, 0, 6]
       },
-      "hands": { "left": "relaxed", "right": "relaxed" }
+      "hands": {
+        "left": "relaxed",
+        "right": "relaxed"
+      }
     },
     "handsOnHips": {
       "joints": {
@@ -197,7 +218,10 @@
         "rightHip": [6, 0, 12],
         "rightKnee": [-8, 0, 0]
       },
-      "hands": { "left": "fist", "right": "fist" }
+      "hands": {
+        "left": "fist",
+        "right": "fist"
+      }
     },
     "armsCrossed": {
       "joints": {
@@ -215,7 +239,10 @@
         "leftWrist": [0, 0, -60],
         "rightWrist": [0, 0, -60]
       },
-      "hands": { "left": "relaxed", "right": "relaxed" }
+      "hands": {
+        "left": "relaxed",
+        "right": "relaxed"
+      }
     },
     "sprint": {
       "joints": {
@@ -235,7 +262,10 @@
         "rightKnee": [-30, 0, 0],
         "rightAnkle": [-35, 0, 0]
       },
-      "hands": { "left": "palmOut", "right": "palmOut" }
+      "hands": {
+        "left": "palmOut",
+        "right": "palmOut"
+      }
     },
     "jump": {
       "joints": {
@@ -254,7 +284,10 @@
         "rightKnee": [-90, 0, 0],
         "rightAnkle": [-35, 0, 0]
       },
-      "hands": { "left": "open", "right": "open" }
+      "hands": {
+        "left": "open",
+        "right": "open"
+      }
     },
     "land": {
       "joints": {
@@ -274,7 +307,10 @@
         "rightKnee": [-120, 0, 0],
         "rightAnkle": [40, 0, 0]
       },
-      "hands": { "left": "open", "right": "open" }
+      "hands": {
+        "left": "open",
+        "right": "open"
+      }
     },
     "sitFloor": {
       "joints": {
@@ -292,7 +328,10 @@
         "rightHip": [95, 0, 8],
         "rightKnee": [-110, 0, 0]
       },
-      "hands": { "left": "relaxed", "right": "relaxed" }
+      "hands": {
+        "left": "relaxed",
+        "right": "relaxed"
+      }
     },
     "kneel": {
       "joints": {
@@ -310,7 +349,10 @@
         "rightKnee": [-95, 0, 0],
         "rightAnkle": [-40, 0, 0]
       },
-      "hands": { "left": "relaxed", "right": "relaxed" }
+      "hands": {
+        "left": "relaxed",
+        "right": "relaxed"
+      }
     },
     "crouch": {
       "joints": {
@@ -330,7 +372,10 @@
         "rightKnee": [-140, 0, 0],
         "rightAnkle": [20, 0, 0]
       },
-      "hands": { "left": "relaxed", "right": "open" }
+      "hands": {
+        "left": "relaxed",
+        "right": "open"
+      }
     },
     "lie": {
       "joints": {
@@ -347,7 +392,10 @@
         "rightHip": [0, 0, 4],
         "rightKnee": [-6, 0, 0]
       },
-      "hands": { "left": "relaxed", "right": "relaxed" }
+      "hands": {
+        "left": "relaxed",
+        "right": "relaxed"
+      }
     },
     "reach": {
       "joints": {
@@ -366,7 +414,10 @@
         "rightHip": [-2, 0, -2],
         "rightAnkle": [-40, 0, 0]
       },
-      "hands": { "left": "relaxed", "right": "open" }
+      "hands": {
+        "left": "relaxed",
+        "right": "open"
+      }
     },
     "think": {
       "joints": {
@@ -382,7 +433,10 @@
         "rightHip": [10, 0, 6],
         "rightKnee": [-14, 0, 0]
       },
-      "hands": { "left": "relaxed", "right": "fist" }
+      "hands": {
+        "left": "relaxed",
+        "right": "fist"
+      }
     },
     "cry": {
       "joints": {
@@ -402,7 +456,10 @@
         "rightHip": [6, 0, -4],
         "rightKnee": [-14, 0, 0]
       },
-      "hands": { "left": "palmOut", "right": "palmOut" }
+      "hands": {
+        "left": "palmOut",
+        "right": "palmOut"
+      }
     },
     "punch": {
       "joints": {
@@ -420,7 +477,10 @@
         "rightKnee": [-6, 0, 0],
         "rightAnkle": [10, 0, 0]
       },
-      "hands": { "left": "fist", "right": "fist" }
+      "hands": {
+        "left": "fist",
+        "right": "fist"
+      }
     },
     "kick": {
       "joints": {
@@ -439,7 +499,10 @@
         "rightKnee": [-8, 0, 0],
         "rightAnkle": [-30, 0, 0]
       },
-      "hands": { "left": "fist", "right": "fist" }
+      "hands": {
+        "left": "fist",
+        "right": "fist"
+      }
     },
     "guard": {
       "joints": {
@@ -457,7 +520,10 @@
         "rightHip": [-10, 0, 12],
         "rightKnee": [-30, 0, 0]
       },
-      "hands": { "left": "fist", "right": "fist" }
+      "hands": {
+        "left": "fist",
+        "right": "fist"
+      }
     },
     "swordReady": {
       "joints": {
@@ -477,7 +543,10 @@
         "rightHip": [-16, 0, 14],
         "rightKnee": [-30, 0, 0]
       },
-      "hands": { "left": "grip", "right": "grip" }
+      "hands": {
+        "left": "grip",
+        "right": "grip"
+      }
     },
     "fallBack": {
       "joints": {
@@ -495,7 +564,10 @@
         "rightHip": [40, 0, 4],
         "rightKnee": [-20, 0, 0]
       },
-      "hands": { "left": "open", "right": "open" }
+      "hands": {
+        "left": "open",
+        "right": "open"
+      }
     },
     "lookBack": {
       "joints": {
@@ -512,7 +584,10 @@
         "rightHip": [8, 0, 6],
         "rightKnee": [-14, 0, 0]
       },
-      "hands": { "left": "relaxed", "right": "relaxed" }
+      "hands": {
+        "left": "relaxed",
+        "right": "relaxed"
+      }
     },
     "hugSelf": {
       "joints": {
@@ -530,7 +605,10 @@
         "rightHip": [10, 0, -6],
         "rightKnee": [-20, 0, 0]
       },
-      "hands": { "left": "relaxed", "right": "relaxed" }
+      "hands": {
+        "left": "relaxed",
+        "right": "relaxed"
+      }
     },
     "bow": {
       "joints": {
@@ -546,7 +624,10 @@
         "leftHip": [16, 0, -2],
         "rightHip": [16, 0, -2]
       },
-      "hands": { "left": "palmOut", "right": "palmOut" }
+      "hands": {
+        "left": "palmOut",
+        "right": "palmOut"
+      }
     },
     "holdBoth": {
       "joints": {
@@ -559,7 +640,10 @@
         "rightElbow": [140, 0, 0],
         "rightWrist": [15, 30, -60]
       },
-      "hands": { "left": "grip", "right": "grip" }
+      "hands": {
+        "left": "grip",
+        "right": "grip"
+      }
     },
     "lunge": {
       "joints": {
@@ -580,7 +664,412 @@
         "rightKnee": [-48, 0, 0],
         "rightAnkle": [-6, 0, 0]
       },
-      "hands": { "left": "open", "right": "grip" }
+      "hands": {
+        "left": "open",
+        "right": "grip"
+      }
+    },
+    "ride": {
+      "joints": {
+        "pelvis": [22, 0, 0],
+        "spine": [8, 0, 0],
+        "chest": [4, 0, 0],
+        "neck": [-14, 0, 0],
+        "head": [-12, 0, 0],
+        "leftShoulder": [84, 0, 6],
+        "leftElbow": [40, 0, 0],
+        "leftWrist": [-10, 0, 0],
+        "rightShoulder": [82, 0, 6],
+        "rightElbow": [42, 0, 0],
+        "rightWrist": [-10, 0, 0],
+        "leftHip": [94, 0, 4],
+        "leftKnee": [-98, 0, 0],
+        "leftAnkle": [12, 0, 0],
+        "rightHip": [58, 0, 4],
+        "rightKnee": [-42, 0, 0],
+        "rightAnkle": [-6, 0, 0]
+      },
+      "hands": {
+        "left": "grip",
+        "right": "grip"
+      },
+      "act": "ride",
+      "with": ["bicycle", "scooter", "motorbike"],
+      "fits": {
+        "scooter": {
+          "joints": {
+            "pelvis": [0, 0, 0],
+            "spine": [2, 0, 0],
+            "chest": [0, 0, 0],
+            "neck": [0, 0, 0],
+            "head": [-2, 0, 0],
+            "leftShoulder": [52, 0, 8],
+            "leftElbow": [40, 0, 0],
+            "rightShoulder": [50, 0, 8],
+            "rightElbow": [42, 0, 0],
+            "leftHip": [82, 0, 8],
+            "leftKnee": [-78, 0, 0],
+            "leftAnkle": [0, 0, 0],
+            "rightHip": [80, 0, 8],
+            "rightKnee": [-74, 0, 0],
+            "rightAnkle": [0, 0, 0]
+          }
+        },
+        "motorbike": {
+          "joints": {
+            "pelvis": [30, 0, 0],
+            "spine": [12, 0, 0],
+            "chest": [6, 0, 0],
+            "neck": [-22, 0, 0],
+            "head": [-18, 0, 0],
+            "leftShoulder": [100, 0, 10],
+            "leftElbow": [24, 0, 0],
+            "rightShoulder": [98, 0, 10],
+            "rightElbow": [26, 0, 0],
+            "leftHip": [92, 0, 10],
+            "leftKnee": [-112, 0, 0],
+            "leftAnkle": [0, 0, 0],
+            "rightHip": [90, 0, 10],
+            "rightKnee": [-110, 0, 0],
+            "rightAnkle": [0, 0, 0]
+          }
+        }
+      }
+    },
+    "push": {
+      "joints": {
+        "pelvis": [0, -6, 2],
+        "spine": [4, 0, 0],
+        "chest": [0, -6, -3],
+        "head": [-2, -10, 0],
+        "leftShoulder": [-22, 0, 7],
+        "leftElbow": [14, 0, 0],
+        "rightShoulder": [40, 0, 14],
+        "rightElbow": [22, 0, 0],
+        "rightWrist": [-10, 0, 0],
+        "leftHip": [26, 0, 1],
+        "leftKnee": [-12, 0, 0],
+        "leftAnkle": [-8, 0, 0],
+        "rightHip": [-16, 0, 1],
+        "rightKnee": [-30, 0, 0],
+        "rightAnkle": [16, 0, 0]
+      },
+      "hands": {
+        "left": "relaxed",
+        "right": "grip"
+      },
+      "act": "push",
+      "with": ["bicycle", "scooter", "motorbike"]
+    },
+    "fallOff": {
+      "joints": {
+        "pelvis": [-60, 0, 25],
+        "spine": [-10, 0, 0],
+        "chest": [-10, 0, -6],
+        "neck": [25, 0, 0],
+        "head": [15, 10, 0],
+        "leftShoulder": [150, 0, 30],
+        "leftElbow": [30, 0, 0],
+        "rightShoulder": [110, 0, 70],
+        "rightElbow": [20, 0, 0],
+        "leftHip": [100, 0, 20],
+        "leftKnee": [-70, 0, 0],
+        "rightHip": [40, 0, 10],
+        "rightKnee": [-20, 0, 0]
+      },
+      "hands": {
+        "left": "open",
+        "right": "open"
+      },
+      "act": "fall",
+      "with": ["bicycle", "scooter", "motorbike"]
+    },
+    "sitOn": {
+      "joints": {
+        "pelvis": [-4, 0, 2],
+        "spine": [-4, 0, 0],
+        "chest": [8, 0, -2],
+        "head": [6, 8, 2],
+        "leftShoulder": [24, 0, 8],
+        "leftElbow": [50, 0, 0],
+        "rightShoulder": [20, 0, 8],
+        "rightElbow": [55, 0, 0],
+        "leftHip": [86, 0, 5],
+        "leftKnee": [-88, 0, 0],
+        "rightHip": [80, 0, -2],
+        "rightKnee": [-70, 0, 0],
+        "rightAnkle": [-10, 0, 0]
+      },
+      "hands": {
+        "left": "relaxed",
+        "right": "relaxed"
+      },
+      "act": "seat",
+      "with": ["chair", "bench", "step"]
+    },
+    "carry": {
+      "joints": {
+        "spine": [-6, 0, 0],
+        "chest": [-2, 0, 0],
+        "head": [8, 0, 0],
+        "leftShoulder": [30, 0, 22],
+        "leftElbow": [78, 0, 0],
+        "leftWrist": [0, -80, 0],
+        "rightShoulder": [30, 0, 22],
+        "rightElbow": [78, 0, 0],
+        "rightWrist": [0, -80, 0],
+        "leftHip": [10, 0, 2],
+        "leftKnee": [-6, 0, 0],
+        "rightHip": [-6, 0, 2],
+        "rightKnee": [-14, 0, 0],
+        "rightAnkle": [8, 0, 0]
+      },
+      "hands": {
+        "left": "open",
+        "right": "open"
+      },
+      "act": "carry",
+      "with": ["box"]
+    },
+    "shoulderBag": {
+      "joints": {
+        "pelvis": [0, -4, 4],
+        "spine": [2, 0, -2],
+        "chest": [0, 6, -4],
+        "head": [2, 6, 2],
+        "leftShoulder": [-6, 0, 8],
+        "leftElbow": [12, 0, 0],
+        "rightShoulder": [22, -40, -4],
+        "rightElbow": [112, 0, 0],
+        "leftHip": [6, 0, -2],
+        "rightHip": [-4, 0, 4],
+        "rightKnee": [-12, 0, 0],
+        "rightAnkle": [6, 0, 0]
+      },
+      "hands": {
+        "left": "relaxed",
+        "right": "grip"
+      },
+      "act": "bag",
+      "with": ["bag"]
+    },
+    "piggyback": {
+      "joints": {
+        "pelvis": [18, 0, 0],
+        "spine": [10, 0, 0],
+        "chest": [4, 0, 0],
+        "neck": [-14, 0, 0],
+        "head": [-10, 0, 0],
+        "leftShoulder": [-20, 0, 26],
+        "leftElbow": [70, 0, 0],
+        "rightShoulder": [-20, 0, 26],
+        "rightElbow": [72, 0, 0],
+        "leftHip": [24, 0, 2],
+        "leftKnee": [-14, 0, 0],
+        "rightHip": [8, 0, 2],
+        "rightKnee": [-34, 0, 0],
+        "rightAnkle": [12, 0, 0]
+      },
+      "hands": {
+        "left": "relaxed",
+        "right": "relaxed"
+      },
+      "act": "back",
+      "with": ["child"],
+      "partner": {
+        "turn": 0,
+        "from": "chest",
+        "to": "pelvis",
+        "build": "child",
+        "joints": {
+          "pelvis": [20, 0, 0],
+          "spine": [8, 0, 0],
+          "chest": [4, 0, 0],
+          "neck": [-10, 0, 6],
+          "head": [-8, -10, 14],
+          "leftShoulder": [80, -20, 80],
+          "leftElbow": [95, 0, 0],
+          "rightShoulder": [76, -20, 80],
+          "rightElbow": [100, 0, 0],
+          "leftHip": [100, 0, 38],
+          "leftKnee": [-90, 0, 0],
+          "rightHip": [96, 0, 38],
+          "rightKnee": [-86, 0, 0]
+        },
+        "hands": {
+          "left": "relaxed",
+          "right": "relaxed"
+        },
+        "shift": [0.45, -0.55, -0.95]
+      }
+    },
+    "hug": {
+      "joints": {
+        "chest": [6, 0, 0],
+        "neck": [6, 0, 0],
+        "head": [8, 28, 10],
+        "leftShoulder": [78, -24, 84],
+        "leftElbow": [92, 0, 0],
+        "rightShoulder": [100, -20, 80],
+        "rightElbow": [88, 0, 0],
+        "leftHip": [4, 0, 2],
+        "rightHip": [-4, 0, 2],
+        "rightKnee": [-14, 0, 0],
+        "rightAnkle": [8, 0, 0]
+      },
+      "hands": {
+        "left": "relaxed",
+        "right": "relaxed"
+      },
+      "act": "hug",
+      "with": ["partner"],
+      "partner": {
+        "turn": 180,
+        "from": "chest",
+        "to": "chest",
+        "ground": true,
+        "shift": [0.4, 0, 0.95]
+      }
+    },
+    "holdHands": {
+      "joints": {
+        "pelvis": [-2, 4, -4],
+        "spine": [-2, 0, 2],
+        "chest": [4, -6, 4],
+        "head": [4, -18, -4],
+        "leftShoulder": [-4, 0, 4],
+        "leftElbow": [10, 0, 0],
+        "rightShoulder": [6, 0, 18],
+        "rightElbow": [10, 0, 0],
+        "leftHip": [8, 0, 6],
+        "leftKnee": [-14, 0, 0],
+        "rightHip": [0, 0, 4]
+      },
+      "hands": {
+        "left": "relaxed",
+        "right": "grip"
+      },
+      "act": "hands",
+      "with": ["partner"],
+      "partner": {
+        "turn": 0,
+        "from": "rightGrip",
+        "to": "leftGrip",
+        "mirror": true,
+        "ground": true,
+        "shift": [0, 0, 0]
+      }
+    },
+    "bowDeep": {
+      "joints": {
+        "pelvis": [44, 0, 0],
+        "spine": [4, 0, 0],
+        "chest": [2, 0, 0],
+        "neck": [6, 0, 0],
+        "head": [8, 0, 0],
+        "leftShoulder": [8, 0, -2],
+        "leftElbow": [6, 0, 0],
+        "rightShoulder": [10, 0, -2],
+        "rightElbow": [6, 0, 0],
+        "leftHip": [44, 0, -2],
+        "rightHip": [44, 0, -2]
+      },
+      "hands": {
+        "left": "relaxed",
+        "right": "relaxed"
+      }
+    },
+    "bowFolded": {
+      "joints": {
+        "pelvis": [18, 0, 0],
+        "spine": [12, 0, 0],
+        "chest": [6, 0, 0],
+        "neck": [16, 0, 0],
+        "head": [16, 0, 0],
+        "leftShoulder": [40, -75, 20],
+        "leftElbow": [100, 0, 0],
+        "leftWrist": [0, 0, -60],
+        "rightShoulder": [30, -75, 20],
+        "rightElbow": [100, 0, 0],
+        "rightWrist": [0, 0, -60],
+        "leftHip": [18, 0, -2],
+        "rightHip": [20, 0, -2],
+        "rightKnee": [-4, 0, 0]
+      },
+      "hands": {
+        "left": "relaxed",
+        "right": "relaxed"
+      }
+    },
+    "confess": {
+      "joints": {
+        "pelvis": [-2, 0, 0],
+        "spine": [4, 0, 0],
+        "chest": [6, 0, 0],
+        "neck": [12, 0, 0],
+        "head": [20, 0, 0],
+        "leftShoulder": [22, -17, -4],
+        "leftElbow": [80, 0, 0],
+        "rightShoulder": [24, -18, -4],
+        "rightElbow": [78, 0, 0],
+        "leftHip": [0, 14, -6],
+        "leftKnee": [-10, 0, 0],
+        "rightHip": [4, -14, -6],
+        "rightKnee": [-4, 0, 0]
+      },
+      "hands": {
+        "left": "relaxed",
+        "right": "relaxed"
+      },
+      "marks": ["blush"]
+    },
+    "confessLetter": {
+      "joints": {
+        "pelvis": [12, 0, 0],
+        "spine": [10, 0, 0],
+        "chest": [4, 0, 0],
+        "neck": [10, 0, 0],
+        "head": [16, 0, 0],
+        "leftShoulder": [104, -14, -12],
+        "leftElbow": [10, 0, 0],
+        "leftWrist": [-10, 0, 0],
+        "rightShoulder": [102, -14, -12],
+        "rightElbow": [12, 0, 0],
+        "rightWrist": [-10, 0, 0],
+        "leftHip": [12, 0, -2],
+        "rightHip": [18, 0, -2],
+        "rightKnee": [-8, 0, 0]
+      },
+      "hands": {
+        "left": "grip",
+        "right": "grip"
+      },
+      "holding": {
+        "left": "letter",
+        "right": "letter"
+      },
+      "marks": ["blush"]
+    },
+    "reachOut": {
+      "joints": {
+        "pelvis": [4, -8, 0],
+        "spine": [8, 0, 0],
+        "chest": [6, 10, 0],
+        "head": [-6, 0, 0],
+        "leftShoulder": [-20, 0, 12],
+        "leftElbow": [20, 0, 0],
+        "rightShoulder": [90, 0, 0],
+        "rightElbow": [0, 0, 0],
+        "leftHip": [26, 0, 2],
+        "leftKnee": [-28, 0, 0],
+        "rightHip": [-14, 0, 2],
+        "rightKnee": [-10, 0, 0],
+        "rightAnkle": [10, 0, 0]
+      },
+      "hands": {
+        "left": "relaxed",
+        "right": "open"
+      }
     }
   }
 }

@@ -49,6 +49,7 @@ export function poseCells(names: readonly PoseName[] = poseNames, cell = { w: 15
           look: { ...sheetBase.look, outfit: "casual" },
           pose: { name, joints: {} },
           view: { turn, tilt: 0, lean: 0 },
+          with: "none",
         },
         { w: cell.w - 10, h: cell.h - 10 },
       ),
@@ -90,6 +91,43 @@ export function heldCells(holding: NonNullable<CharacterSpec["holding"]>, cell =
       ...cell,
       strokes: drawCharacter(
         { ...sheetBase, holding, pose: { name, joints: {} }, view: { turn, tilt: 0, lean: 0 } },
+        { w: cell.w - 10, h: cell.h - 10 },
+      ),
+    })),
+  )
+}
+
+export const actTurns = [-45, 0, 45, 90] as const
+export const actRows: readonly Partial<CharacterSpec>[] = [
+  { pose: { name: "ride", joints: {} }, with: "bicycle", expression: "determined" },
+  { pose: { name: "ride", joints: {} }, with: "scooter", expression: "smile" },
+  { pose: { name: "ride", joints: {} }, with: "motorbike", expression: "determined" },
+  { pose: { name: "push", joints: {} }, expression: "smile" },
+  { pose: { name: "fallOff", joints: {} }, expression: "surprised" },
+  { pose: { name: "sitOn", joints: {} }, with: "chair" },
+  { pose: { name: "sitOn", joints: {} }, with: "bench", expression: "smile" },
+  { pose: { name: "sitOn", joints: {} }, with: "step", expression: "sad" },
+  { pose: { name: "carry", joints: {} } },
+  { pose: { name: "shoulderBag", joints: {} }, expression: "smile" },
+  { pose: { name: "piggyback", joints: {} }, expression: "laugh" },
+  { pose: { name: "hug", joints: {} }, expression: "cry" },
+  { pose: { name: "holdHands", joints: {} }, expression: "smile" },
+  { pose: { name: "bowDeep", joints: {} } },
+  { pose: { name: "bowFolded", joints: {} } },
+  { pose: { name: "confess", joints: {} }, expression: "embarrassed" },
+  { pose: { name: "confessLetter", joints: {} }, expression: "embarrassed" },
+  { pose: { name: "kneel", joints: {} } },
+  { pose: { name: "reachOut", joints: {} }, expression: "determined" },
+]
+
+export function actCells(rows: readonly Partial<CharacterSpec>[], cell = { w: 260, h: 300 }): readonly Cell[] {
+  return rows.flatMap((row, i) =>
+    actTurns.map((turn, t) => ({
+      x: t * cell.w,
+      y: i * cell.h,
+      ...cell,
+      strokes: drawCharacter(
+        { ...sheetBase, ...row, view: { turn, tilt: 0, lean: 0 } },
         { w: cell.w - 10, h: cell.h - 10 },
       ),
     })),

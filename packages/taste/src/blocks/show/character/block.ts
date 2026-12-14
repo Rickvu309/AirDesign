@@ -6,6 +6,7 @@ import {
   type Fields,
   buildNames,
   characterAliases,
+  characterCap,
   characterCaps,
   characterLayers,
   drawCharacter,
@@ -21,6 +22,7 @@ import {
   poseNames,
   poseRefusal,
   shots,
+  thingNames,
 } from "../../../families/manga/index.js"
 
 const isObject = (value: unknown): value is Fields =>
@@ -79,6 +81,20 @@ const holding = keyed(
   `{ left?, right?: ${heldNames.join(" | ")} }: a prop held in that hand`,
 )
 
+const things = ["auto", ...thingNames, "none"] as const
+const acting: Property<(typeof things)[number]> = {
+  ...choice(things, "auto"),
+  type: `${things.join(" | ")}: what the pose acts with, drawn under or in the hands. auto, or a thing the pose cannot use, takes the pose's own; none leaves it out`,
+}
+const partner = keyed(
+  lookNames,
+  {},
+  {},
+  `{ ${Object.entries(lookNames)
+    .map(([key, each]) => `${key}?: ${each.join(" | ")}`)
+    .join(", ")} }: the second person's look in hug, holdHands and piggyback`,
+)
+
 const view: Property<Readonly<Record<string, number>>> = {
   type: "{ turn: -360 to 360, tilt: -60 to 60, lean: -45 to 45 } in degrees, each optional",
   default: { turn: 0, tilt: 0, lean: 0 },
@@ -106,6 +122,7 @@ const guidance = [
   "Set flow to sweep the hair tips in degrees from vertical. Negative angles sweep left and positive angles sweep right.",
   'Put a prop in a hand with holding: { right: "katana", left: "katana-sheath" }. The hand closes around the prop\'s grip at every pose and turn. A sword, a furled umbrella, chopsticks or a pen follows the fist; a cup, a bag or an open umbrella stays upright. Raise the forearm for an open umbrella: pose: { name: "stand", joints: { rightShoulder: [40, 0, 10], rightElbow: [110, 0, 0] } }.',
   'build: "elderly" is shorter and stooped, with age lines on the face, and wears outfit: "home" (a loose buttoned blouse and trousers) unless you name another; give it hairInk: "tone" or "white" for grey hair.',
+  'One pose acts with a thing or a second person at every turn: ride draws a bicycle under the rider (with: "scooter" or "motorbike"), push walks one, fallOff throws it down, sitOn draws a chair (with: "bench" or "step"), carry holds a box, shoulderBag, piggyback carries a child, hug and holdHands draw a partner (partner: { build, hair, outfit }). bowDeep, bowFolded, confess, confessLetter, kneel and reachOut need nothing. with: "none" leaves the thing out when the panel already draws it; a thing the pose cannot use draws the pose\'s own.',
   'shot: "hands" is a close-up of the hands and what they hold. Two hands on one umbrella: pose: "holdBoth", holding: { right: "umbrella-open", left: "umbrella-open" } draws one umbrella with both hands on its shaft.',
 ].join("\n\n")
 
@@ -127,6 +144,8 @@ export const character = defineBlock({
     expression: choice(expressionNames, "neutral", characterAliases.expression),
     gaze,
     holding,
+    with: acting,
+    partner,
     marks: list(choice(markNames, "blush"), [], characterCaps.marks),
     flow: number(0, "hair flow in degrees from -90 to 90", (value) => inRange(value, characterCaps.flow)),
     light: number(
@@ -161,11 +180,13 @@ export const character = defineBlock({
       flow: props.flow,
       light: props.light,
       holding: props.holding as NonNullable<CharacterSpec["holding"]>,
+      ...(props.with === "auto" ? {} : { with: props.with }),
+      partner: props.partner as NonNullable<CharacterSpec["partner"]>,
     }
     const refusal = poseRefusal(spec.pose.joints)
     if (refusal !== undefined) throw new BlockPropertyError("pose", `character: ${refusal}`)
     const layers = characterLayers(drawCharacter(spec, { w, h }), w, h)
-    const most = characterCaps.layers + characterCaps.heldLayers * Object.keys(props.holding).length
+    const most = characterCap(spec)
     if (layers.length > most)
       throw new BlockPropertyError(
         "look",

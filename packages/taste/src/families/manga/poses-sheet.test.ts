@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest"
 import { handShapes } from "./hands.js"
 import { outfitNames } from "./outfits.js"
 import { poseNames } from "./poses.js"
-import { bodyCells, handCells, heldCells, poseCells } from "./testing/poses.js"
+import { actCells, actRows, bodyCells, handCells, heldCells, poseCells } from "./testing/poses.js"
 import { type Cell, sheetSvg } from "./testing/sheet.js"
 
 const out = process.env.MANGA_SHEET
@@ -29,22 +29,25 @@ describe("the pose and hand sheets", () => {
     await save("hands", cells)
   })
 
-  it("dresses every outfit in six poses at five turns, lit and flat", { timeout: 90_000 }, async () => {
-    for (const outfit of outfitNames)
+  for (const outfit of outfitNames)
+    it(`dresses the ${outfit} outfit in six poses at five turns, lit and flat`, { timeout: 60_000 }, async () => {
       for (const light of [45, undefined]) {
         const cells = bodyCells(outfit, light)
         expect(cells.every((cell) => cell.strokes.length > 30)).toBe(true)
         await save(`body-${outfit}-${light === undefined ? "flat" : "lit"}`, cells)
       }
-  })
+    })
 
-  it("draws every pose at five turns", { timeout: 60_000 }, async () => {
-    for (let page = 0; page * 9 < poseNames.length; page++) {
-      const cells = poseCells(poseNames.slice(page * 9, page * 9 + 9))
-      expect(cells.every((cell) => cell.strokes.length > 40)).toBe(true)
-      await save(`poses-${String(page + 1)}`, cells)
-    }
-  })
+  for (let page = 0; page * 9 < poseNames.length; page++)
+    it(
+      `draws poses ${String(page * 9 + 1)} to ${String(Math.min(poseNames.length, page * 9 + 9))} at five turns`,
+      { timeout: 60_000 },
+      async () => {
+        const cells = poseCells(poseNames.slice(page * 9, page * 9 + 9))
+        expect(cells.every((cell) => cell.strokes.length > 40)).toBe(true)
+        await save(`poses-${String(page + 1)}`, cells)
+      },
+    )
 
   it("puts props in the hands in six poses at five turns", { timeout: 120_000 }, async () => {
     for (const holding of [
@@ -60,4 +63,15 @@ describe("the pose and hand sheets", () => {
       await save(`held-${Object.values(holding).join("-")}`, cells)
     }
   })
+
+  for (let page = 0; page * 5 < actRows.length; page++)
+    it(
+      `draws acting rows ${String(page * 5 + 1)} to ${String(Math.min(actRows.length, page * 5 + 5))} at four turns`,
+      { timeout: 60_000 },
+      async () => {
+        const cells = actCells(actRows.slice(page * 5, page * 5 + 5))
+        expect(cells.every((cell) => cell.strokes.length > 40)).toBe(true)
+        await save(`acts-${String(page + 1)}`, cells)
+      },
+    )
 })

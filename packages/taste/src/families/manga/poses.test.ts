@@ -66,6 +66,7 @@ describe("the poses", () => {
       "armsCrossed",
       "handsOnHips",
       "holdBoth",
+      "confess",
     ]
     for (const name of poseNames.filter((each) => !still.includes(each))) {
       const { joints } = skeletonOf(builds.teen, poses[name].joints)

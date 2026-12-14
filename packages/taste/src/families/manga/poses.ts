@@ -1,8 +1,30 @@
 import type { HandShape } from "./hands.js"
+import type { HeldName } from "./held.js"
 import data from "./poses.json" with { type: "json" }
 import { type Angles, type PoseJoint, type Side, sides } from "./skeleton.js"
+import type { Act, ThingName } from "./things.js"
 
-export type Pose = { readonly joints: Angles; readonly hands: Readonly<Record<Side, HandShape>> }
+export type Partner = {
+  readonly turn: number
+  readonly from: string
+  readonly to: string
+  readonly shift: readonly number[]
+  readonly mirror?: boolean
+  readonly ground?: boolean
+  readonly build?: string
+  readonly joints?: Angles
+  readonly hands?: Readonly<Record<Side, HandShape>>
+}
+export type Pose = {
+  readonly joints: Angles
+  readonly hands: Readonly<Record<Side, HandShape>>
+  readonly act?: Act
+  readonly with?: readonly ThingName[]
+  readonly fits?: Readonly<Record<string, { readonly joints: Angles }>>
+  readonly holding?: Readonly<Partial<Record<Side, HeldName>>>
+  readonly marks?: readonly string[]
+  readonly partner?: Partner
+}
 
 export const poses = data.poses as unknown as Readonly<Record<keyof typeof data.poses, Pose>>
 
@@ -29,4 +51,10 @@ export function poseRefusal(joints: Angles): string | undefined {
     return `${joint} ${axes[axis]!} is ${String(angles[axis])} degrees and it bends from ${String(low)} to ${String(high)}`
   }
   return undefined
+}
+
+export function thingOf(pose: PoseName, asked: ThingName | "none" | undefined): ThingName | undefined {
+  const own = poses[pose].with ?? []
+  if (asked === "none") return undefined
+  return asked !== undefined && own.includes(asked) ? asked : own[0]
 }

@@ -6,6 +6,7 @@ export {
   type Look,
   type Shot,
   buildNames,
+  characterCap,
   characterCaps,
   drawCharacter,
   shots,
@@ -19,4 +20,5 @@ export { characterLayers } from "./layers.js"
 export { outfitNames } from "./outfits.js"
 export { poseNames, poseRefusal } from "./poses.js"
 export { poseJoints } from "./skeleton.js"
+export { thingNames } from "./things.js"
 export { type View, project } from "./view.js"

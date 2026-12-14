@@ -97,18 +97,29 @@ describe("the character", () => {
 
   it("stays under its layer cap for every pose and shot", { timeout: 120_000 }, () => {
     const marks = ["blush", "sweat", "anger"]
-    for (const pose of poseNames) expect(shapes(tree({ pose, view: { turn: 35 }, marks }))).toBeLessThanOrEqual(120)
+    for (const pose of poseNames)
+      expect(shapes(tree({ pose, view: { turn: 35 }, marks, with: "none" })), pose).toBeLessThanOrEqual(
+        pose === "confessLetter" ? 160 : 120,
+      )
     for (const shot of shots) expect(shapes(tree({ shot, view: { turn: -45 }, marks }))).toBeLessThanOrEqual(120)
   })
 
-  it("stays under its layer cap in every outfit with a bun in every pose", { timeout: 120_000 }, () => {
-    for (const outfit of outfitNames)
+  for (const outfit of outfitNames)
+    it(`stays under its layer cap in the ${outfit} outfit with a bun in every pose`, { timeout: 60_000 }, () => {
       for (const pose of poseNames)
         expect(
-          shapes(tree({ pose, look: { outfit, hair: "bun" }, view: { turn: 35 }, marks: ["blush", "sweat", "anger"] })),
+          shapes(
+            tree({
+              pose,
+              look: { outfit, hair: "bun" },
+              view: { turn: 35 },
+              marks: ["blush", "sweat", "anger"],
+              with: "none",
+            }),
+          ),
           `${outfit} ${pose}`,
-        ).toBeLessThanOrEqual(120)
-  })
+        ).toBeLessThanOrEqual(pose === "confessLetter" ? 160 : 120)
+    })
 
   it("puts a named prop in each hand and stays under its layer cap", { timeout: 60_000 }, () => {
     const names = (node: Node & { readonly name?: string }): string[] => [
@@ -173,6 +184,50 @@ describe("the character", () => {
     const one = laid({ ...props, holding: { right: "umbrella-open" } }, room)
     expect(umbrellas(boxes).length).toBeGreaterThan(0)
     expect(umbrellas(boxes)).toHaveLength(umbrellas(one).length)
+  })
+
+  it("draws a rider on a bicycle from one pose name and swaps the vehicle with with", () => {
+    const room = { w: 400, h: 400 }
+    expect(laid({ pose: "ride" }, room).has("Front tyre")).toBe(true)
+    expect(laid({ pose: "ride", with: "scooter" }, room).has("Leg shield")).toBe(true)
+    expect(laid({ pose: "ride", with: "none" }, room).has("Front tyre")).toBe(false)
+    expect(laid({ pose: "sitOn", with: "bench" }, room).has("Backrest")).toBe(true)
+  })
+
+  it("draws the pose's own thing when with names one the pose cannot use", () => {
+    const room = { w: 400, h: 400 }
+    expect(laid({ pose: "hug", with: "scooter" }, room)).toEqual(laid({ pose: "hug" }, room))
+    expect(laid({ pose: "stand", with: "bicycle" }, room).has("Front tyre")).toBe(false)
+    expect(refusal({ pose: "ride", with: "rocket" })).toMatch(/auto \| bicycle \| scooter/)
+  })
+
+  it("draws two people for a hug and a piggyback, the partner in the look it is given", { timeout: 60_000 }, () => {
+    const count = (props: object) => shapes(tree(props) as Node)
+    expect(count({ pose: "hug" })).toBeGreaterThan(count({ pose: "hug", with: "none" }) * 1.6)
+    expect(count({ pose: "piggyback" })).toBeGreaterThan(count({ pose: "piggyback", with: "none" }) * 1.6)
+    expect(JSON.stringify(tree({ pose: "hug", partner: { build: "adult", hair: "long" } }))).not.toBe(
+      JSON.stringify(tree({ pose: "hug" })),
+    )
+    expect(refusal({ pose: "hug", partner: { hair: "mohawk" } })).toMatch(/partner\.hair "mohawk" is not one of/)
+  })
+
+  it("stays under its layer cap for every pose that acts with a thing", { timeout: 120_000 }, () => {
+    for (const pose of [
+      "ride",
+      "push",
+      "fallOff",
+      "sitOn",
+      "carry",
+      "shoulderBag",
+      "piggyback",
+      "hug",
+      "holdHands",
+      "confessLetter",
+    ])
+      for (const turn of [-45, 0, 45, 90])
+        expect(refusal({ pose, view: { turn } }), `${pose} at ${String(turn)}`).toBe("accepted")
+    for (const vehicle of ["scooter", "motorbike"])
+      expect(refusal({ pose: "ride", with: vehicle, view: { turn: 45 } })).toBe("accepted")
   })
 
   it("keeps its box when an update changes the expression and pose", () => {
