@@ -55,14 +55,14 @@ describe("product shots", () => {
   it("keeps the glass clear when highlighting the dial and hides the dial behind opaque glass", () => {
     expect(render([dial, cover], {}, { pins, highlight: "Dial" }).pins).toHaveLength(2)
     const opaque = render([dial, cover], {}, { pins }, { ...glass, transmission: 0 })
-    expect(opaque.pins.map((p) => p.on)).toEqual(["Cover"])
+    expect(opaque.pins.map((p) => p.on)).toEqual(["Dial", "Cover"])
     expect(center(opaque)[3]).toBe(255)
   })
   it("does not reveal a lens through a solid part", () => {
     const rear = { ...cover, shape, at: [0, 0, 0] }
     const front = { ...dial, at: cover.at, shape: cover.shape }
     const screen = render([front, rear], {}, { pins })
-    expect(screen.pins.map((p) => p.on)).toEqual(["Dial"])
+    expect(screen.pins.map((p) => p.on)).toEqual(["Dial", "Cover"])
     expect(center(screen)).toEqual(center(render([front])))
   })
   it("names the part with a malformed profile", () => {

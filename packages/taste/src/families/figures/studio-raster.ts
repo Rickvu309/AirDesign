@@ -5,6 +5,7 @@ import type { Raster } from "./studio-png.js"
 import { type Pass, camera, pixel, pixelCenter, resampler, sampling, sweep } from "./studio-depth.js"
 import { anchors, partAt, spotted } from "./studio-anchors.js"
 import { pinPoints } from "./studio-pin-point.js"
+import { standIn } from "./studio-stand-in.js"
 import { inkLayer } from "./studio-ink.js"
 import { contact, floorBasis } from "./studio-floor.js"
 import { antialias, edges } from "./studio-sharp.js"
@@ -380,10 +381,13 @@ export function rasterize(scene: Studio, quality: "drag" | "view" | "print") {
     const spot = exact[at]
     if (spot) return [{ point: spot, on, at }]
     const part = scene.names.indexOf(on)
-    const i = found.get(part)
-    if (i === undefined) return []
     const flat = (n: number) =>
       [x0 + ((n % width) + pixelCenter) / scale, y0 + (Math.floor(n / width) + pixelCenter) / scale] as const
+    const i = found.get(part)
+    if (i === undefined) {
+      const stand = standIn(seen, pass, part)
+      return stand === undefined ? [] : [{ point: flat(stand), on, at }]
+    }
     const spare = spots.get(part)
     return [{ point: flat(i), on, at, ...(spare?.length ? { spots: spare.map(flat) } : {}) }]
   })

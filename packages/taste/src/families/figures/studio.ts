@@ -32,6 +32,7 @@ function compose(
       {
         ...room.labels,
         heights: pins.map((p) => room.labels.heights[p.at]!),
+        ...(room.labels.steps ? { steps: pins.map((p) => room.labels.steps![p.at]) } : {}),
       },
       pins.map((p) => ("spots" in p ? p.spots : undefined)),
     )

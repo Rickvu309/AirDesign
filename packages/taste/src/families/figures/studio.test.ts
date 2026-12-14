@@ -26,7 +26,8 @@ describe("studio figures", () => {
   it("keeps the near material and its label regardless of insertion order", () => {
     const first = draw([front, rear]),
       last = draw([rear, front])
-    expect(first.pins.map((p) => p.on)).toEqual(["Front"])
+    expect(first.pins.map((p) => p.on)).toEqual(["Front", "Rear"])
+    expect(first.pins).toEqual(last.pins)
     expect(mid(first)).toEqual(mid(last))
     expect(mid(first)[0]).toBeGreaterThan(mid(first)[2]!)
     expect(first.bitmap.pixels[3]).toBe(0)
@@ -37,7 +38,16 @@ describe("studio figures", () => {
     const apart = draw(parts, { groups, pose: { apart: 1 } })
     expect(apart.pins).toHaveLength(2)
     expect(apart.bitmap.height).toBeLessThan(apart.bitmap.width / 2)
-    expect(draw(parts, { groups, pose: { apart: 0 } }).pins).toHaveLength(1)
+    const shut = draw(parts, { groups, pose: { apart: 0 } }).pins
+    expect(shut.map((p) => p.on)).toEqual(["Front", "Rear"])
+    expect(shut[1]!.point).not.toEqual(apart.pins[1]!.point)
+  })
+  it("puts the dot of a part that shows nowhere on the part in front of it", () => {
+    const { pins } = draw([front, rear], { pins: [{ on: rear.name, label: "Hub" }] })
+    const [hub] = pins
+    const [x, y] = [hub!.point[0], hub!.point[1]]
+    const { pins: alone } = draw([front], { pins: [{ on: front.name, label: "Cap" }] })
+    expect(Math.hypot(x - alone[0]!.point[0], y - alone[0]!.point[1])).toBeLessThan(2)
   })
   it("shows the inner material through the real bore of a rotated ring", () => {
     const ring = { ...front, rotate: [0, 60, 0], shape: { kind: "cylinder", height: 1, radius: 3, bore: 1 } }

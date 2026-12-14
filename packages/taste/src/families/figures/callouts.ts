@@ -1,7 +1,8 @@
 import type { Flat } from "./camera.js"
 import type { Tally } from "./depth.js"
 import { figureFacts as f } from "./facts.js"
-import { crosses, spread } from "./callout-spread.js"
+import { crosses, faults, spread } from "./callout-spread.js"
+import { type Side, stepOrder, stepSplits } from "./callout-steps.js"
 
 type Hull = {
   readonly part: string
@@ -16,8 +17,9 @@ export type Labels = {
   readonly line: number
   readonly inset: number
   readonly heights: readonly number[]
+  readonly steps?: readonly (number | undefined)[]
 }
-export type Side = "left" | "right"
+export type { Side }
 export type Callout = {
   readonly on: string
   readonly side: Side
@@ -121,8 +123,8 @@ export function arrange(
   const shown = labels !== undefined && anchors.length > 0
   const middle = (minX + maxX) / 2
   const sides: Side[] = anchors.map(([x]) => (x < middle ? "left" : "right"))
-  const need = (side: Side) =>
-    sides.reduce((sum, each, at) => (each === side ? sum + labels!.heights[at]! + labels!.space : sum), -labels!.space)
+  const need = (side: Side, of: readonly Side[] = sides) =>
+    of.reduce((sum, each, at) => (each === side ? sum + labels!.heights[at]! + labels!.space : sum), -labels!.space)
   const moves = (from: Side) => {
     const mine = sides.flatMap((each, at) => (each === from ? [at] : []))
     if (mine.length < 2 || need(from) <= room.h) return false
@@ -133,66 +135,91 @@ export function arrange(
     return true
   }
   if (shown) for (let turns = 0; turns < anchors.length && (moves("left") || moves("right")); turns++);
-  const columns = shown ? (["left", "right"] as const).filter((side) => sides.includes(side)) : []
   const aside = labels === undefined ? 0 : labels.w + labels.gap
-  const scale = Math.min((room.w - columns.length * aside - 2 * room.pad) / spanX, (room.h - 2 * room.pad) / spanY)
-  const [drawnW, drawnH] = [spanX * scale + 2 * room.pad, spanY * scale + 2 * room.pad]
-  const start = (room.w - drawnW - columns.length * aside) / 2
-  const drawLeft = start + (columns.includes("left") ? aside : 0)
-  const [inX, inY] = [drawLeft + room.pad, (room.h - drawnH) / 2 + room.pad]
-  const place = ([x, y]: Flat): Flat => [(x - minX) * scale + inX, (y - minY) * scale + inY]
-  if (!shown) return { place, callouts: [] as readonly Callout[] }
-  const points = anchors.map(place)
-  const columnX = (side: Side) => (side === "left" ? start : drawLeft + drawnW + labels.gap)
-  const edgeX = (side: Side) =>
-    side === "left" ? columnX(side) + labels.w + labels.inset : columnX(side) - labels.inset
-  const endOf = (at: number, top: number): Flat => [
-    edgeX(sides[at]!),
-    top + Math.min(labels.heights[at]!, labels.line) / 2,
-  ]
-  const choices = anchors.map((_, at) => spots?.[at]?.map(place) ?? [])
-  const stack = (points: readonly Flat[]) => {
-    const tops = new Map<number, number>()
-    for (const side of columns) {
-      const order = sides
-        .flatMap((each, at) => (each === side ? [at] : []))
-        .sort((a, b) => points[a]![1] - points[b]![1])
-      const want = points.map(([, y]) => y)
-      let placed = stacked(order, want, labels.heights, { band: room.h, space: labels.space, line: labels.line })
-      const leader = (at: number): readonly [Flat, Flat] => [endOf(at, placed.get(at)!), points[at]!]
-      const crossing = () => {
-        for (let k = 0; k < order.length; k++)
-          for (let l = k + 1; l < order.length; l++)
-            if (crosses(leader(order[k]!), leader(order[l]!))) return [k, l] as const
-        return undefined
-      }
-      for (
-        let turns = 0, pair = crossing();
-        pair !== undefined && turns < order.length ** 2;
-        turns++, pair = crossing()
-      ) {
-        const [k, l] = pair
-        ;[order[k], order[l]] = [order[l]!, order[k]!]
-        placed = stacked(order, want, labels.heights, { band: room.h, space: labels.space, line: labels.line })
-      }
-      for (const [at, y] of placed) tops.set(at, y)
-    }
-    return tops
+  const sized = (sides: readonly Side[]) => {
+    const columns = shown ? (["left", "right"] as const).filter((side) => sides.includes(side)) : []
+    const scale = Math.min((room.w - columns.length * aside - 2 * room.pad) / spanX, (room.h - 2 * room.pad) / spanY)
+    const [drawnW, drawnH] = [spanX * scale + 2 * room.pad, spanY * scale + 2 * room.pad]
+    const start = (room.w - drawnW - columns.length * aside) / 2
+    const drawLeft = start + (columns.includes("left") ? aside : 0)
+    const [inX, inY] = [drawLeft + room.pad, (room.h - drawnH) / 2 + room.pad]
+    const place = ([x, y]: Flat): Flat => [(x - minX) * scale + inX, (y - minY) * scale + inY]
+    return { columns, place, start, drawLeft, drawnW, scale }
   }
-  const { points: dots, tops } = spread(
-    points,
-    choices,
-    names,
-    (points, tops) => points.map((point, at): readonly [Flat, Flat] => [point, endOf(at, tops.get(at)!)]),
-    stack,
-    { crowd: labels.line, graze: labels.line / 2 },
-  )
+  if (!shown) return { place: sized(sides).place, callouts: [] as readonly Callout[] }
+  const steps = labels.steps ?? anchors.map(() => undefined)
+  const reach = { crowd: labels.line, graze: labels.line / 2 }
+  const laid = (sides: readonly Side[], ordered: boolean) => {
+    const { columns, place, start, drawLeft, drawnW, scale } = sized(sides)
+    const points = anchors.map(place)
+    const columnX = (side: Side) => (side === "left" ? start : drawLeft + drawnW + labels.gap)
+    const edgeX = (side: Side) =>
+      side === "left" ? columnX(side) + labels.w + labels.inset : columnX(side) - labels.inset
+    const endOf = (at: number, top: number): Flat => [
+      edgeX(sides[at]!),
+      top + Math.min(labels.heights[at]!, labels.line) / 2,
+    ]
+    const lead = (points: readonly Flat[], tops: ReadonlyMap<number, number>) =>
+      points.map((point, at): readonly [Flat, Flat] => [point, endOf(at, tops.get(at)!)])
+    const stack = (points: readonly Flat[]) => {
+      const tops = new Map<number, number>()
+      for (const side of columns) {
+        const byHeight = sides
+          .flatMap((each, at) => (each === side ? [at] : []))
+          .sort((a, b) => points[a]![1] - points[b]![1])
+        const order = ordered ? [...stepOrder(byHeight, steps)] : byHeight
+        const want = points.map(([, y]) => y)
+        let placed = stacked(order, want, labels.heights, { band: room.h, space: labels.space, line: labels.line })
+        const leader = (at: number): readonly [Flat, Flat] => [endOf(at, placed.get(at)!), points[at]!]
+        const crossing = () => {
+          for (let k = 0; k < order.length; k++)
+            for (let l = k + 1; l < order.length; l++)
+              if (crosses(leader(order[k]!), leader(order[l]!))) return [k, l] as const
+          return undefined
+        }
+        for (
+          let turns = 0, pair = ordered ? undefined : crossing();
+          pair !== undefined && turns < order.length ** 2;
+          turns++, pair = crossing()
+        ) {
+          const [k, l] = pair
+          ;[order[k], order[l]] = [order[l]!, order[k]!]
+          placed = stacked(order, want, labels.heights, { band: room.h, space: labels.space, line: labels.line })
+        }
+        for (const [at, y] of placed) tops.set(at, y)
+      }
+      return tops
+    }
+    return { sides, scale, place, points, columnX, endOf, lead, stack }
+  }
+  const fits = (of: readonly Side[]) =>
+    (["left", "right"] as const).every(
+      (side) => of.filter((each) => each === side).length < 2 || need(side, of) <= room.h,
+    )
+  const base = laid(sides, false)
+  const spanOf = (leaders: readonly (readonly [Flat, Flat])[]) =>
+    leaders.reduce((sum, [[x0, y0], [x1, y1]]) => sum + Math.hypot(x1 - x0, y1 - y0), 0)
+  const reach0 = spanOf(base.lead(base.points, base.stack(base.points)))
+  const tried = stepSplits(sides, steps)
+    .filter(fits)
+    .map((each) => {
+      const layout = laid(each, true)
+      const leaders = layout.lead(layout.points, layout.stack(layout.points))
+      const tangled = leaders.some((a, k) => leaders.slice(k + 1).some((b) => crosses(a, b)))
+      const tally = faults(layout.points, leaders, names, reach).reduce((sum, each) => sum + each, 0)
+      return { layout, tangled, tally, length: spanOf(leaders) }
+    })
+    .filter(({ layout, tangled, length }) => !tangled && layout.scale >= base.scale && length <= reach0)
+    .toSorted((a, b) => a.tally - b.tally || a.length - b.length)
+  const chosen = tried[0]?.layout ?? base
+  const choices = anchors.map((_, at) => spots?.[at]?.map(chosen.place) ?? [])
+  const { points: dots, tops } = spread(chosen.points, choices, names, chosen.lead, chosen.stack, reach)
   const callouts = anchors.map((_, at): Callout => ({
     on: names[at]!,
-    side: sides[at]!,
+    side: chosen.sides[at]!,
     point: dots[at]!,
-    end: endOf(at, tops.get(at)!),
-    label: { x: columnX(sides[at]!), y: tops.get(at)!, w: labels.w, h: labels.heights[at]! },
+    end: chosen.endOf(at, tops.get(at)!),
+    label: { x: chosen.columnX(chosen.sides[at]!), y: tops.get(at)!, w: labels.w, h: labels.heights[at]! },
   }))
-  return { place, callouts }
+  return { place: chosen.place, callouts }
 }

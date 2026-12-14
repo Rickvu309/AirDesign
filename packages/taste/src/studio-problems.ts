@@ -121,7 +121,14 @@ export function studioProblems(
   const picture = model ? pictureOf(model) : undefined
   const hiddenNames = new Set(read.view.hidden.map(({ on }) => on))
   const pins = picture
-    ? read.view.pins.flatMap(({ on, across, behind }): readonly Said[] => {
+    ? read.view.pins.flatMap(({ on, across, behind, over }): readonly Said[] => {
+        if (over !== undefined && !hiddenNames.has(on))
+          return [
+            {
+              code: "figure-pin-off",
+              says: `${quote(on)} shows nowhere from this camera, or too thin to see, so its dot sits on ${quote(over)}, in front of it. Turn the camera, cut the figure open with studio.section, or give ${quote(over)} a material with finish:"ghost" so ${quote(on)} shows.`,
+            },
+          ]
         if (behind !== undefined)
           return [
             {
@@ -139,7 +146,16 @@ export function studioProblems(
         ]
       })
     : []
-  const hidden = picture ? read.view.hidden.map(hiddenProblem) : []
+  const moved = new Map(read.view.pins.flatMap(({ on, over }) => (over === undefined ? [] : [[on, over] as const])))
+  const hidden = picture
+    ? read.view.hidden.map((each) => {
+        const found = hiddenProblem(each)
+        const over = moved.get(each.on)
+        return over === undefined
+          ? found
+          : { ...found, says: `${found.says} Until then its dot sits on ${quote(over)}, in front of it.` }
+      })
+    : []
   return [
     ...read.geometry,
     ...(model ? smallProblem(doom, read.view, figure, model, slide, body) : []),
