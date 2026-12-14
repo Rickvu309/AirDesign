@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest"
 import { colourArt as art } from "./colour-art.js"
 import { drawCharacter } from "./character.js"
 import { characterLayers } from "./layers.js"
-import { scriptOf } from "./scripts.js"
+import { pointsOf } from "./outline.js"
+import { scriptNames, scriptOf } from "./scripts.js"
 import { sheetBase } from "./testing/sheet.js"
 
 const hunter = {
@@ -70,6 +71,33 @@ describe("colour pass", () => {
       fills: [{ kind: "solid", color: head?.color }],
     })
     expect(layers.length).toBeLessThanOrEqual(160)
+  })
+
+  it("keeps lit skin light under every script and shades the neck under the jaw", { timeout: 20_000 }, () => {
+    const down = (d: string) => pointsOf(d).map(([, y]) => y)
+    for (const script of scriptNames) {
+      const strokes = drawCharacter({ ...schoolboy, script }, { w: 300, h: 640 })
+      const head = strokes.find((stroke) => stroke.name === "Head")?.color
+      const neck = strokes.find((stroke) => stroke.name === "Neck")
+      const shade = strokes.find((stroke) => stroke.name === "Chin shadow")
+      expect(head, script).toBeDefined()
+      expect(lightOf(head!), script).toBeGreaterThan(lightOf(art.skin.base) - 12)
+      expect(neck?.color, script).toBe(head)
+      expect(
+        strokes.some((stroke) => stroke.name === "Neck shadow"),
+        script,
+      ).toBe(false)
+      expect(shade?.d, script).toBeTruthy()
+      expect(shade?.color, script).toBe(strokes.find((stroke) => stroke.name === "Nose shadow")?.color)
+      expect(lightOf(shade!.color!), script).toBeLessThan(lightOf(neck!.color!) - 40)
+      const neckDown = down(neck!.d)
+      const shadeDown = down(shade!.d)
+      const top = Math.min(...neckDown)
+      const tall = Math.max(...neckDown) - top
+      expect(Math.max(...shadeDown) - Math.min(...shadeDown), script).toBeLessThan(tall * 0.28)
+      expect(Math.min(...shadeDown), script).toBeLessThan(top + tall * 0.15)
+      expect(Math.max(...shadeDown), script).toBeLessThan(top + tall * 0.28)
+    }
   })
 
   it("gives each eye style its own iris", { timeout: 20_000 }, () => {
