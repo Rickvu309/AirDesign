@@ -34,9 +34,12 @@ function openLines(code: string): readonly string[] {
 describe("the scripts the guides show", () => {
   it("are found", () => {
     expect(scripts.map(({ guide }) => guide).sort()).toEqual([
+      "archetype-branching",
       "archetype-cutaway",
       "archetype-exploded",
       "archetype-landform",
+      "archetype-layers",
+      "archetype-organelle",
       "archetype-process",
       "construction-steel",
       "construction-stud",
