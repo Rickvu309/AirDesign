@@ -72,6 +72,7 @@ describe("the scripts the guides show", () => {
       "studio-materials",
       "studio-shapes",
       "studio-shapes",
+      "studio-shapes",
       "study-brain",
       "study-cell",
       "study-eye",

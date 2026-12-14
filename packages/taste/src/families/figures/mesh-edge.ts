@@ -120,8 +120,8 @@ function holds(loops: readonly (readonly Pair[])[], miters: readonly (readonly P
   return true
 }
 
-function ringsOf(top: number, radius: number, rounded: boolean): readonly (readonly [Ring, Ring])[] {
-  const steps = rounded ? meshFacts.bevelSteps : 1
+function ringsOf(top: number, radius: number, rounded: boolean, arcSteps: number): readonly (readonly [Ring, Ring])[] {
+  const steps = rounded ? arcSteps : 1
   const arc = (sign: number): Ring[] =>
     Array.from({ length: steps + 1 }, (_, at) => {
       const turn = ((at / steps) * Math.PI) / 2
@@ -149,6 +149,21 @@ function ringsOf(top: number, radius: number, rounded: boolean): readonly (reado
   return bands
 }
 
+export function bevelRoom(outline: readonly Pair[], holes: readonly (readonly Pair[])[], height: number): number {
+  const top = height / 2
+  const loops = solidLoops(outline, holes)
+  const miters = loops.map(inward)
+  if (holds(loops, miters, top)) return top
+  let low = 0
+  let high = top
+  for (let step = 0; step < edgeFacts.search; step += 1) {
+    const mid = (low + high) / 2
+    if (holds(loops, miters, mid)) low = mid
+    else high = mid
+  }
+  return low
+}
+
 export function edgedExtrude(
   outline: readonly Pair[],
   holes: readonly (readonly Pair[])[],
@@ -156,6 +171,7 @@ export function edgedExtrude(
   radius: number,
   rounded: boolean,
   emit: Emit,
+  arcSteps: number = meshFacts.bevelSteps,
 ) {
   const word = rounded ? "bevel" : "chamfer"
   const top = height / 2
@@ -183,7 +199,7 @@ export function edgedExtrude(
       p: [loop[at]![0] + miter[at]![0] * ring.inset, loop[at]![1] + miter[at]![1] * ring.inset, ring.z],
       n: unit([n[0] * ring.out, n[1] * ring.out, ring.up]),
     })
-    for (const [low, high] of ringsOf(top, radius, rounded))
+    for (const [low, high] of ringsOf(top, radius, rounded, arcSteps))
       for (let at = 0; at < count; at++) {
         const next = (at + 1) % count
         const start = smoothed(normals, at, (at + count - 1) % count)

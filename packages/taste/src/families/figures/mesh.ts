@@ -1,3 +1,4 @@
+import { BlockPropertyError } from "../../tree/index.js"
 import type { Point } from "./camera.js"
 import { figureFacts } from "./facts.js"
 import {
@@ -17,6 +18,14 @@ import {
   unit,
 } from "./mesh-math.js"
 import { chamferedBox, edgedExtrude } from "./mesh-edge.js"
+import {
+  defaultBox,
+  defaultCylinder,
+  defaultExtrude,
+  roundedLathe,
+  triangleRoom,
+  useTriangleRoom,
+} from "./mesh-default-edge.js"
 import { loft } from "./mesh-loft.js"
 import { machineKinds } from "./mesh-machine.js"
 import { cylinderBands, helix, latheBands, revolve, sphereBands, torusBands } from "./mesh-revolve.js"
@@ -34,7 +43,7 @@ const fields: Readonly<Record<string, readonly string[]>> = {
   cylinder: ["radius", "height", "bore", "bevel", "segments", "sweep"],
   sphere: ["radius", "segments", "sweep"],
   torus: ["radius", "tube", "segments", "sweep"],
-  lathe: ["profile", "segments", "sweep", "wall"],
+  lathe: ["profile", "segments", "sweep", "wall", "bevel"],
   helix: ["radius", "tube", "height", "turns", "segments"],
   tube: ["points", "radius", "segments", "smooth", "wall"],
   extrude: ["outline", "height", "holes", "bevel", "chamfer"],
@@ -101,17 +110,22 @@ function box(shape: Shape, emit: Emit) {
       `a box needs size as [width, depth, height], each from ${String(figureFacts.smallest)} to ${String(figureFacts.reach)}`,
     )
   const halves = (size as readonly number[]).map((side) => side / 2)
-  const bevel = optional(shape, "bevel")
-  const chamfer = optional(shape, "chamfer")
-  if (bevel > 0 && chamfer > 0) refuse("a box takes bevel or chamfer, not both")
-  if (bevel > Math.min(...halves)) refuse("a box's bevel can be at most half its smallest side")
+  const explicit = shape.bevel !== undefined || shape.chamfer !== undefined
+  const givenBevel = explicit ? optional(shape, "bevel") : 0
+  const chamfer = explicit ? optional(shape, "chamfer") : 0
+  if (givenBevel > 0 && chamfer > 0) refuse("a box takes bevel or chamfer, not both")
+  if (givenBevel > Math.min(...halves)) refuse("a box's bevel can be at most half its smallest side")
   if (chamfer > Math.min(...halves)) refuse("a box's chamfer can be at most half its smallest side")
   if (chamfer > 0) {
     chamferedBox(halves, chamfer, emit)
     return
   }
+  const chosen = explicit
+    ? { radius: givenBevel, steps: givenBevel > 0 ? meshFacts.bevelSteps / 2 : 0 }
+    : defaultBox(size as readonly number[], triangleRoom())
+  const bevel = chosen.radius
+  const steps = chosen.steps
   const inner = halves.map((half) => half - bevel)
-  const steps = bevel > 0 ? meshFacts.bevelSteps / 2 : 0
   const slopes = Array.from({ length: steps }, (_, at) =>
     Math.tan(((steps - at) * Math.PI) / meshFacts.quadrants / steps),
   )
@@ -173,19 +187,44 @@ function cylinder(shape: Shape, emit: Emit) {
   const radius = measure(shape, "radius")
   const height = measure(shape, "height")
   const bore = optional(shape, "bore")
-  const bevel = optional(shape, "bevel")
+  const explicit = shape.bevel !== undefined
+  const given = explicit ? optional(shape, "bevel") : 0
   if (bore >= radius - figureFacts.smallest) refuse("a cylinder's bore must be narrower than its radius")
-  const room = Math.min(height / 2, bore > 0 ? (radius - bore) / 2 : radius)
-  if (bevel > room) refuse(`a cylinder's bevel can be at most half its height and half its wall, here ${String(room)}`)
-  revolve(cylinderBands(radius, height, bore, bevel), segmentsOf(shape, meshFacts.roundSegments), emit, sweepOf(shape))
+  const limit = Math.min(height / 2, bore > 0 ? (radius - bore) / 2 : radius)
+  if (given > limit)
+    refuse(`a cylinder's bevel can be at most half its height and half its wall, here ${String(limit)}`)
+  const segments = segmentsOf(shape, meshFacts.roundSegments)
+  const sweep = sweepOf(shape)
+  const chosen = explicit
+    ? { radius: given, steps: meshFacts.bevelSteps }
+    : defaultCylinder({ radius, height, bore, segments, sweep }, triangleRoom())
+  revolve(cylinderBands(radius, height, bore, chosen.radius, chosen.steps), segments, emit, sweep)
 }
 
 function lathe(shape: Shape, emit: Emit) {
   const open = shape.wall !== undefined
   const profile = pairs(list(shape, "profile", open ? 2 : figureFacts.triple, meshFacts.mostOutline, 2))
   if (profile.some(([, r]) => r < 0)) refuse("a lathe profile gives each point as [z, r] with r at least 0")
-  const loop = open ? walledProfile(profile, measure(shape, "wall", thinnestWall)) : profile
-  revolve(latheBands(loop), segmentsOf(shape, meshFacts.roundSegments), emit, sweepOf(shape))
+  const explicit = shape.bevel !== undefined
+  const bevel = explicit ? optional(shape, "bevel") : undefined
+  const segments = segmentsOf(shape, meshFacts.roundSegments)
+  const sweep = sweepOf(shape)
+  const wall = open ? measure(shape, "wall", thinnestWall) : 0
+  const rounded = bevel === 0 ? profile : roundedLathe(profile, bevel, open, segments, sweep, triangleRoom())
+  const draw = (line: readonly Pair[]) => {
+    const loop = open ? walledProfile(line, wall) : line
+    revolve(latheBands(loop), segments, emit, sweep)
+  }
+  if (bevel !== undefined) {
+    draw(rounded)
+    return
+  }
+  try {
+    draw(rounded)
+  } catch (error) {
+    if (!(error instanceof BlockPropertyError)) throw error
+    draw(profile)
+  }
 }
 
 function torus(shape: Shape, emit: Emit) {
@@ -308,11 +347,27 @@ function holesOf(shape: Shape): readonly (readonly Pair[])[] {
 function edged(shape: Shape, emit: Emit) {
   const outline = pairs(list(shape, "outline", figureFacts.triple, meshFacts.mostOutline, 2))
   const height = measure(shape, "height")
-  const bevel = optional(shape, "bevel")
-  const chamfer = optional(shape, "chamfer")
+  const holes = holesOf(shape)
+  const explicit = shape.bevel !== undefined || shape.chamfer !== undefined
+  const bevel = explicit ? optional(shape, "bevel") : 0
+  const chamfer = explicit ? optional(shape, "chamfer") : 0
   if (bevel > 0 && chamfer > 0) refuse("an extrude takes bevel or chamfer, not both")
-  if (bevel > 0 || chamfer > 0) edgedExtrude(outline, holesOf(shape), height, bevel || chamfer, bevel > 0, emit)
-  else extrude(outline, holesOf(shape), height, emit)
+  if (bevel > 0 || chamfer > 0) {
+    edgedExtrude(outline, holes, height, bevel || chamfer, bevel > 0, emit)
+    return
+  }
+  if (!explicit) {
+    const chosen = defaultExtrude(outline, holes, height, triangleRoom())
+    if (chosen.radius > 0 && chosen.steps > 0) {
+      try {
+        edgedExtrude(outline, holes, height, chosen.radius, true, emit, chosen.steps)
+        return
+      } catch (error) {
+        if (!(error instanceof BlockPropertyError)) throw error
+      }
+    }
+  }
+  extrude(outline, holes, height, emit)
 }
 
 const makers: Readonly<Record<string, (shape: Shape, emit: Emit) => void>> = {
@@ -344,7 +399,8 @@ const makers: Readonly<Record<string, (shape: Shape, emit: Emit) => void>> = {
   extrude: (shape, emit) => edged(shape, emit),
 }
 
-export function triangulate(raw: unknown, emit: (a: Vertex, b: Vertex, c: Vertex) => void): void {
+export function triangulate(raw: unknown, emit: (a: Vertex, b: Vertex, c: Vertex) => void, room = 120_000): void {
+  useTriangleRoom(room)
   if (!isShape(raw)) refuse("give each shape as an object with a kind")
   const kind = raw.kind
   const known = typeof kind === "string" && Object.hasOwn(fields, kind) ? fields[kind] : undefined

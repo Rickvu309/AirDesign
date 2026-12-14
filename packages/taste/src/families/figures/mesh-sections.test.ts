@@ -58,7 +58,7 @@ function expectClosed(triangles: readonly Triangle[], expected: number, toleranc
 }
 
 const shapes = [
-  { name: "cylinder", raw: { kind: "cylinder", radius: 2, height: 3 }, full: Math.PI * 4 * 3 },
+  { name: "cylinder", raw: { kind: "cylinder", radius: 2, height: 3, bevel: 0 }, full: Math.PI * 4 * 3 },
   {
     name: "bored bevelled cylinder",
     raw: { kind: "cylinder", radius: 2, height: 3, bore: 1, bevel: 0.2 },
@@ -79,6 +79,7 @@ const shapes = [
         [1, 0],
         [0, 0],
       ],
+      bevel: 0,
     },
     full: (35 * Math.PI) / 3,
   },
@@ -105,15 +106,15 @@ describe("closed section views", () => {
       [4, 2],
     ]
     const closed = [...open, open[0]]
-    const cone = { kind: "lathe", sweep: 270, segments: 16 }
+    const cone = { kind: "lathe", sweep: 270, segments: 16, bevel: 0 }
     expect(run({ ...cone, profile: closed })).toEqual(run({ ...cone, profile: open }))
-    const plate = { kind: "extrude", height: 1 }
+    const plate = { kind: "extrude", height: 1, bevel: 0 }
     expect(run({ ...plate, outline: closed })).toEqual(run({ ...plate, outline: open }))
     expect(() => run({ ...cone, profile: [...closed, open[0]] })).toThrow()
   })
 
   it("starts at +x and turns counter-clockwise about z", () => {
-    const triangles = run({ kind: "cylinder", radius: 1, height: 1, sweep: 90 })
+    const triangles = run({ kind: "cylinder", radius: 1, height: 1, sweep: 90, bevel: 0 })
     for (const [a, b, c] of triangles)
       for (const { p } of [a, b, c]) {
         expect(p[0]).toBeGreaterThanOrEqual(-1e-9)

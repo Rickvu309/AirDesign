@@ -5,7 +5,7 @@ import { partAt } from "./studio-anchors.js"
 import { stride, type Studio } from "./studio-scene.js"
 import { eye, pointAt, projected, viewDepths } from "./studio-lens.js"
 
-const spot = counts({ depth: 0.005, grid: 400, places: 10 })
+const spot = counts({ depth: 0.005, grid: 400, places: 1000 })
 const corner = counts({ b: 6, c: 12, id: 18 })
 
 type Axes = {

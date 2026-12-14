@@ -38,7 +38,7 @@ describe("studio pin at a point", () => {
   })
 
   it("puts the dot on the named point through a wide lens", () => {
-    const corner = [20, 10, 5] as const
+    const corner = [18, 8, 5] as const
     const camera = { azimuth: 60, elevation: 30, lens: 12 }
     const pinned = readStudio({
       studio: { materials },

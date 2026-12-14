@@ -135,11 +135,11 @@ export function torusBands(radius: number, tube: number, segments: number): read
   )
 }
 
-function arc(cr: number, cz: number, radius: number, from: number): readonly Band[] {
+function arc(cr: number, cz: number, radius: number, from: number, arcSteps: number): readonly Band[] {
   if (radius <= 0) return []
   return chain(
-    Array.from({ length: meshFacts.bevelSteps + 1 }, (_, at) => {
-      const angle = (from + (figureFacts.quarterTurn * at) / meshFacts.bevelSteps) * radiansPer
+    Array.from({ length: arcSteps + 1 }, (_, at) => {
+      const angle = (from + (figureFacts.quarterTurn * at) / arcSteps) * radiansPer
       const c = Math.cos(angle)
       const s = Math.sin(angle)
       return ring(cr + radius * c, cz + radius * s, c, s)
@@ -150,22 +150,28 @@ function arc(cr: number, cz: number, radius: number, from: number): readonly Ban
 const flat = (a: Pair, b: Pair, normal: Pair): readonly Band[] =>
   a[0] === b[0] && a[1] === b[1] ? [] : [[ring(a[0], a[1], ...normal), ring(b[0], b[1], ...normal)]]
 
-export function cylinderBands(radius: number, height: number, bore: number, bevel: number): readonly Band[] {
+export function cylinderBands(
+  radius: number,
+  height: number,
+  bore: number,
+  bevel: number,
+  arcSteps: number = meshFacts.bevelSteps,
+): readonly Band[] {
   const top = height / 2
   const inner = bore > 0 ? bevel : 0
   const outer: readonly Band[] = [
     ...flat([bore + inner, -top], [radius - bevel, -top], [0, -1]),
-    ...arc(radius - bevel, -top + bevel, bevel, -figureFacts.quarterTurn),
+    ...arc(radius - bevel, -top + bevel, bevel, -figureFacts.quarterTurn, arcSteps),
     ...flat([radius, -top + bevel], [radius, top - bevel], [1, 0]),
-    ...arc(radius - bevel, top - bevel, bevel, 0),
+    ...arc(radius - bevel, top - bevel, bevel, 0, arcSteps),
     ...flat([radius - bevel, top], [bore + inner, top], [0, 1]),
   ]
   if (bore <= 0) return outer
   return [
     ...outer,
-    ...arc(bore + bevel, top - bevel, bevel, figureFacts.quarterTurn),
+    ...arc(bore + bevel, top - bevel, bevel, figureFacts.quarterTurn, arcSteps),
     ...flat([bore, top - bevel], [bore, -top + bevel], [-1, 0]),
-    ...arc(bore + bevel, -top + bevel, bevel, figureFacts.halfTurn),
+    ...arc(bore + bevel, -top + bevel, bevel, figureFacts.halfTurn, arcSteps),
   ]
 }
 

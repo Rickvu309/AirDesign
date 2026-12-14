@@ -4,6 +4,7 @@ import { BlockPropertyError, counts } from "../../tree/index.js"
 import { type Point, type Camera, dot, viewOf, project, depthOf } from "./camera.js"
 import { figureCaps, figureFacts } from "./facts.js"
 import { metric } from "./mesh-thread.js"
+import { withEdgeMode } from "./mesh-default-edge.js"
 import { meshBudget, trianglesOf } from "./studio-geometry.js"
 import { number, triple, place, nameOf, readPose, readGroups, type Pin } from "./scene.js"
 import { type Lens, lensOf, readFraming } from "./studio-lens.js"
@@ -146,7 +147,7 @@ export type Studio = {
   shadows: Shadows
 }
 
-export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
+function studioOf(raw: Readonly<Record<string, unknown>>): Studio {
   const json = JSON.stringify(raw)
   const bytes = bytesOf(json)
   const missing = storedMeshesIn(raw.parts).filter(({ sha256 }) => storedMeshOf(sha256) === undefined)
@@ -350,4 +351,21 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
     ground,
     shadows,
   }
+}
+
+const tightBudget = (error: unknown): boolean =>
+  error instanceof BlockPropertyError && /120,000 triangles/.test(error.message)
+
+export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
+  try {
+    return withEdgeMode("round", () => studioOf(raw))
+  } catch (error) {
+    if (!tightBudget(error)) throw error
+  }
+  try {
+    return withEdgeMode("cheap", () => studioOf(raw))
+  } catch (error) {
+    if (!tightBudget(error)) throw error
+  }
+  return withEdgeMode("sharp", () => studioOf(raw))
 }
