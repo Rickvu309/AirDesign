@@ -18,14 +18,16 @@ describe("dynamic view walkthrough", () => {
     it(`numbers each step with a marker on its line on the ${format.name} slide`, () => {
       for (const { theme } of styles) {
         const drawn = block("dynamic-view", {}, { theme, size: format.size }) as Drawn
+        const marks = all(drawn).filter((each) => each.name?.endsWith(" step") === true)
+        expect(marks).toHaveLength(4)
+        const actions = marks.map((mark) => words(named(drawn, `${mark.name!} action`)!).replace(/\\n/g, " "))
         for (const [number, action] of [
           [1, "Submit credentials"],
           [2, "Verify sign-in"],
           [3, "Request account summary"],
           [4, "Read balances"],
         ] as const) {
-          expect(named(drawn, `Step ${String(number)}`)).toBeDefined()
-          expect(words(named(drawn, `Step ${String(number)} action`)!).replace(/\\n/g, " ")).toContain(action)
+          expect(actions.some((each) => each.includes(action))).toBe(true)
           expect(words(drawn)).not.toContain(`${String(number)}  ${action}`)
         }
         expect(named(drawn, "Steps in order")).toBeUndefined()

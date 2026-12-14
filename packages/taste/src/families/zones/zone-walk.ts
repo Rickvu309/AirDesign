@@ -54,7 +54,7 @@ export function walkMarks(
     const toward = Math.sign(leg.end - leg.x) || 1
     const shift = nth * pitch
     return stepOnLine(kit, {
-      name: `Step ${String(number)}`,
+      name: `${name} step${nth === 0 ? "" : ` ${String(nth + 1)}`}`,
       number,
       at: upright
         ? { x: leg.x, y: top + (leg.from + leg.to) / 2 + shift * Math.sign(leg.to - leg.from) }
