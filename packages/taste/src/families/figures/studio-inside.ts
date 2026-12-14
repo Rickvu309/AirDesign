@@ -68,31 +68,39 @@ function samplesOf(world: Float64Array, body: Body) {
   return out
 }
 
-function insideShare(samples: ReturnType<typeof samplesOf>, host: Bucket, world: Float64Array, offset: number) {
-  const { n, across, deep, x0, y0, cells } = host
-  const enclosed = (px: number, py: number, pz: number) => {
-    const gx = Math.floor((px - x0) / across),
-      gy = Math.floor((py - y0) / deep)
-    if (gx < 0 || gy < 0 || gx >= n || gy >= n) return false
-    let above = 0,
-      below = 0
-    for (const t of cells[gy * n + gx]!) {
-      const q = t * nine
-      const ux = world[q + slot.bx]! - world[q]!,
-        uy = world[q + slot.by]! - world[q + 1]!,
-        vx = world[q + slot.cx]! - world[q]!,
-        vy = world[q + slot.cy]! - world[q + 1]!
-      const det = ux * vy - uy * vx
-      if (!det) continue
-      const s = ((px - world[q]!) * vy - (py - world[q + 1]!) * vx) / det,
-        r = ((py - world[q + 1]!) * ux - (px - world[q]!) * uy) / det
-      if (s < 0 || r < 0 || s + r > 1) continue
-      if (world[q + 2]! + s * (world[q + slot.bz]! - world[q + 2]!) + r * (world[q + slot.cz]! - world[q + 2]!) > pz)
-        above++
-      else below++
-    }
-    return above % 2 === 1 && below % 2 === 1
+function enclosedIn(
+  { n, across, deep, x0, y0, cells }: Bucket,
+  world: Float64Array,
+  px: number,
+  py: number,
+  pz: number,
+) {
+  const gx = Math.floor((px - x0) / across),
+    gy = Math.floor((py - y0) / deep)
+  if (gx < 0 || gy < 0 || gx >= n || gy >= n) return false
+  let above = 0,
+    below = 0
+  for (const t of cells[gy * n + gx]!) {
+    const q = t * nine
+    const ux = world[q + slot.bx]! - world[q]!,
+      uy = world[q + slot.by]! - world[q + 1]!,
+      vx = world[q + slot.cx]! - world[q]!,
+      vy = world[q + slot.cy]! - world[q + 1]!
+    const det = ux * vy - uy * vx
+    if (!det) continue
+    const s = ((px - world[q]!) * vy - (py - world[q + 1]!) * vx) / det,
+      r = ((py - world[q + 1]!) * ux - (px - world[q]!) * uy) / det
+    if (s < 0 || r < 0 || s + r > 1) continue
+    if (world[q + 2]! + s * (world[q + slot.bz]! - world[q + 2]!) + r * (world[q + slot.cz]! - world[q + 2]!) > pz)
+      above++
+    else below++
   }
+  return above % 2 === 1 && below % 2 === 1
+}
+
+function insideShare(samples: ReturnType<typeof samplesOf>, host: Bucket, world: Float64Array, offset: number) {
+  const { across, deep } = host
+  const enclosed = (px: number, py: number, pz: number) => enclosedIn(host, world, px, py, pz)
   let inside = 0
   for (const { at, normal } of samples) {
     const px = at[0] + across * grid.nudge,
@@ -123,5 +131,17 @@ export function insideOf(world: Float64Array, bodies: readonly Body[], offset: n
       sampled.set(mine, samples)
     }
     return insideShare(samples, bucket, world, offset)
+  }
+}
+
+export function pointInside(world: Float64Array, bodies: readonly Body[]) {
+  const buckets = new Map<number, Bucket>()
+  return (host: number, [x, y, z]: readonly number[]) => {
+    let bucket = buckets.get(host)
+    if (!bucket) {
+      bucket = bucketOf(world, bodies[host]!)
+      buckets.set(host, bucket)
+    }
+    return enclosedIn(bucket, world, x! + bucket.across * grid.nudge, y! + bucket.deep * grid.lean, z!)
   }
 }

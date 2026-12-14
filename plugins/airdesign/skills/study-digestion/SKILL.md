@@ -54,7 +54,7 @@ coil.push([13,2,-10],[17,1,-13]);
 add("Small intestine","small",{kind:"tube",points:coil,radius:1.8});
 add("Large intestine","large",{kind:"sculpt",resolution:80,blend:2,primitives:[
   {kind:"sphere",at:[19,0,-14],radius:5},
-  {kind:"capsule",points:[[19,0,-14],[20,0,4],[20,1,20],[14,4,24],[0,5,22],[-14,4,24],[-23,1,23],[-25,0,8],[-24,0,-10],[-18,0,-18],[-8,0,-18]],radius:4.2},
+  {kind:"capsule",points:[[19,0,-14],[20,0,4],[20,1,20],[14,4,24],[0,5,22],[-14,4,24],[-20,1,23],[-21,0,8],[-20,0,-10],[-16,0,-18],[-8,0,-18]],radius:4.2},
   {kind:"capsule",points:[[19,0,-17],[18,0,-22],[16,1,-25]],radius:1.2}
 ]});
 add("Rectum","rectum",{kind:"tube",points:[[-8,0,-18],[-2,0,-21],[0,0,-28],[0,0,-34]],radius:3.6});
@@ -62,7 +62,7 @@ const flow = (name,points) => add(name,"flow",{kind:"arrow",radius:0.9,points});
 flow("Swallowing",[[5,8,90],[5,6,78],[3,6,67]]);
 flow("Up the colon",[[27,6,-10],[28,6,4],[27,6,16]]);
 flow("Across the colon",[[12,12,30],[0,13,31],[-12,12,30]]);
-flow("Down the colon",[[-32,6,16],[-33,6,2],[-32,6,-10]]);
+flow("Down the colon",[[-28,6,16],[-29,6,2],[-28,6,-10]]);
 flow("Out",[[0,0,-36],[0,0,-42],[0,0,-48]]);
 const pins = [
   {on:"Mouth",label:"Mouth: teeth chew, saliva starts digestion"},

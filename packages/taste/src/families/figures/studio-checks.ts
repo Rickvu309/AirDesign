@@ -7,6 +7,7 @@ import { type Body, type Box, insideOf } from "./studio-inside.js"
 import { withoutPointers } from "./studio-pointers.js"
 import { seated } from "./studio-seat.js"
 import { studioView } from "./studio-view.js"
+import { arrowHeadProblems, pokeProblems } from "./studio-assembly.js"
 
 const grid = counts({
   cells: 96,
@@ -45,8 +46,11 @@ const corners = [0, slot.second, slot.third] as const
 const idAt = slot.id
 const nine = slot.nine
 
-type StudioProblem = {
-  readonly code: Extract<FigureProblem["code"], "figure-floating" | "figure-buried">
+export type StudioProblem = {
+  readonly code: Extract<
+    FigureProblem["code"],
+    "figure-floating" | "figure-buried" | "figure-poking" | "figure-arrow-buried"
+  >
   readonly says: string
 }
 
@@ -58,7 +62,7 @@ const named = (names: readonly string[]) =>
     : names.slice(0, grid.named).map(quote).join(", ") +
       (names.length > grid.named ? ` and ${String(names.length - grid.named)} more` : "")
 
-function worldOf(scene: Studio) {
+export function worldOf(scene: Studio) {
   const { world } = studioFrame(scene.camera)
   const { faces } = scene
   const out = new Float64Array((faces.length / stride) * nine)
@@ -72,7 +76,7 @@ function worldOf(scene: Studio) {
   return out
 }
 
-function bodiesOf(scene: Studio, world: Float64Array) {
+export function bodiesOf(scene: Studio, world: Float64Array) {
   const index = new Map<number, number>()
   const bodies: Body[] = []
   const owner = new Int32Array(scene.faces.length / stride)
@@ -226,7 +230,7 @@ function across(a: Box, b: Box) {
   })
 }
 
-function wall(world: Float64Array, body: Body, from: readonly number[], axis: number, sign: number) {
+export function wall(world: Float64Array, body: Body, from: readonly number[], axis: number, sign: number) {
   let nearest = Infinity
   for (const t of body.triangles) {
     const o = t * nine
@@ -293,6 +297,7 @@ function studioChecks(scene: Studio, kinds: readonly string[]): readonly StudioP
   const boxes = members.map((list) => list.reduce((box, at) => merge(box, bodies[at]!.box), empty()))
   const share = insideOf(world, bodies, cell * grid.skin)
   const held = new Set<number>()
+  const solid = (body: number) => (scene.surfaces[bodies[body]!.part]?.transmission ?? 0) <= grid.opaque
   for (let which = 0; which < made; which++) if (boxes[which]![2] <= all[2] + grid.ground * cell) held.add(which)
   for (let changed = true; changed;) {
     changed = false
@@ -302,10 +307,11 @@ function studioChecks(scene: Studio, kinds: readonly string[]): readonly StudioP
         if (!held.has(other)) return false
         return list.some(
           (host) =>
-            within(bodies[host]!.box, boxes[which]!, cell) ||
+            (solid(host) && within(bodies[host]!.box, boxes[which]!, cell)) ||
             within(boxes[which]!, bodies[host]!.box, 0) ||
             members[which]!.some(
-              (mine) => within(bodies[host]!.box, bodies[mine]!.box, cell) && share(mine, host) >= grid.held,
+              (mine) =>
+                solid(host) && within(bodies[host]!.box, bodies[mine]!.box, cell) && share(mine, host) >= grid.held,
             ),
         )
       })
@@ -347,7 +353,11 @@ function studioChecks(scene: Studio, kinds: readonly string[]): readonly StudioP
       ({ which, near, names, move, gap }) =>
         !seated(which, names, move, gap, scene.ground, pinned, boxes, bodies, held, island, slot.upper) &&
         ((near === undefined ? scene.ground > 0 : across(boxes[which]!, near)) ||
-          bodies.some((body, at) => held.has(island[at]!) && across(boxes[which]!, body.box))),
+          bodies.some(
+            (body, at) =>
+              held.has(island[at]!) &&
+              (across(boxes[which]!, body.box) || (!solid(at) && within(body.box, boxes[which]!, cell))),
+          )),
     )
     .toSorted((a, b) => b.volume - a.volume)
   const merged = new Map<string, (typeof floating)[number] & { count: number }>()
@@ -397,9 +407,18 @@ function studioChecks(scene: Studio, kinds: readonly string[]): readonly StudioP
       says: `${quote(name)} sits ${String(Math.round(inside * grid.percent))}% inside ${quote(around)}, an opaque part, so the reader cannot see it. Move ${quote(name)} along ${out.sign}${"xyz"[out.axis]!} by ${String(round(out.by))} so half of it stands out, or give ${quote(around)} a glass material.`,
     })
   }
-  return found
+  return [...found, ...pokeProblems({ scene, world, bodies, cell, extent, solid }, wall)]
+}
+
+function arrowsIn(scene: Studio, kinds: readonly string[]) {
+  if (!kinds.includes("arrow")) return []
+  const world = worldOf(scene)
+  return arrowHeadProblems(scene, world, bodiesOf(scene, world).bodies, kinds, wall)
 }
 
 export function studioRead(shown: Studio, assembled: Studio, kinds: readonly string[]) {
-  return { geometry: studioChecks(withoutPointers(assembled, kinds), kinds), view: studioView(shown) }
+  return {
+    geometry: [...studioChecks(withoutPointers(assembled, kinds), kinds), ...arrowsIn(assembled, kinds)],
+    view: studioView(shown),
+  }
 }
