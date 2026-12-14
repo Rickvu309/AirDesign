@@ -1,60 +1,68 @@
 {
   "block": "cache-pattern",
-  "definition": "sha256:5ce4752fe3ad367ba6b7b6395e73d3f0bc685ad82ed1d4e28233776712927611",
-  "checklist": "sha256:9b20af87863c84e01136feb4ae1b91d77e2783de4ed39ea7c435cefb0a50eeb4",
+  "definition": "sha256:066ae3e7efaee3678536dabcb26d377412790cbde6280585c588531908626d2e",
+  "checklist": "sha256:5cfe4eb68ccb32a69c813c26c046f3cc43aa5aec6671abf046a3962cdbf482c2",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "images": {
-    "house": "sha256:62f42bad6fac8f0214853b3e183df732fbcb16726d4c11175c5f0605c6a3d3ab"
+    "house": "sha256:800af4bc70d2891cefa6c8f68dca6dc6085b052b66dbccf32cdcc3d409cdf4cc"
   },
   "answers": {
     "house": {
       "cache-pattern-policy": {
         "answer": "yes",
-        "evidence": "Top-right tag reads 'Cache-aside'; three nodes Catalogue (Web app, App Service), Redis (Azure Cache for Redis) and Product store (PostgreSQL) carry the application, cache and store roles."
+        "evidence": "Grey tag 'Cache-aside' at top right names one policy; Catalogue (web app), Redis (cache) and Product store (PostgreSQL) show the three roles left to right."
       },
       "cache-pattern-read-branches": {
         "answer": "yes",
-        "evidence": "Blue arrow Redis to Catalogue 'Hit: returns cached product'; grey elbow 'Miss: reads product row' runs Catalogue to Product store and a grey arrow 'Fill: caches row for 5 minutes' goes Catalogue to Redis."
+        "evidence": "Blue 'Hit: returns cached product' arrow runs Redis to Catalogue; the miss is the top line 'Miss: reads product row' from Catalogue to Product store, then 'Fill: caches row for 5 minutes' from Catalogue to Redis."
       },
       "cache-pattern-cache-aside-owner": {
         "answer": "yes",
-        "evidence": "Catalogue itself draws the miss read to Product store and the fill to Redis; writes are numbered 'Write 1: updates product row' to the store before 'Write 2: evicts product key' to Redis."
+        "evidence": "Catalogue itself reads the row on a miss and fills Redis; writes are numbered 'Write 1: updates product row' to the store before 'Write 2: evicts product key' to Redis."
       },
       "cache-pattern-read-through-owner": {
         "answer": "n/a",
-        "evidence": "Policy is cache-aside, not read-through: the miss elbow leaves the Catalogue box, not Redis, and goes straight over to Product store."
+        "evidence": "Policy is not read-through: the tag says Cache-aside and the Catalogue app, not Redis, draws the miss line to the Product store."
       },
       "cache-pattern-write-behind-order": {
         "answer": "n/a",
-        "evidence": "Policy is cache-aside, not write-behind: writes go to Product store first (Write 1) and then evict the Redis key (Write 2), with no deferred persist route."
+        "evidence": "Policy is not write-behind: writes go to the Product store first ('Write 1') and then evict the Redis key ('Write 2'), with no deferred persistence route."
       },
       "cache-pattern-route-key": {
         "answer": "yes",
-        "evidence": "The single blue hit arrow is the route the heading 'A catalogue hit skips PostgreSQL' claims, navy fill marks its two ends Catalogue and Redis against the white outlined Product store, and each of the four grey lines carries its own Miss/Write/Fill caption."
+        "evidence": "Every grey line carries its own inline label, the single blue line is the hit route the heading 'A catalogue hit skips PostgreSQL' claims, and the solid navy fill marks the two nodes on that hit route while Product store stays outlined."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each node name sits directly under its icon tile and each flow label sits on its own line, e.g. 'Write 2: evicts product key' just above the third horizontal arrow into Redis."
+        "evidence": "Each arrow label sits directly on or above its own line (e.g. 'Write 2: evicts product key' on the lowest arrow), and node names sit under their boxes."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Heading words 'catalogue' and 'PostgreSQL' reappear as the node name Catalogue and as the Product store's technology line PostgreSQL."
+        "evidence": "Heading's 'catalogue' and 'PostgreSQL' match the Catalogue node and the PostgreSQL subtitle under Product store; arrows reuse 'product row' from 'Caches product rows'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: three square icon tiles joined by labelled arrows and elbow lines."
+        "evidence": "No horizontal bars: it is a three-node flow diagram with five horizontal labelled arrows between Catalogue, Redis and Product store."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No shortened forms are coined; labels spell out 'Azure Cache for Redis', 'App Service' and 'caches row for 5 minutes'."
+        "evidence": "Labels are spelled out ('Miss: reads product row', 'Fill: caches row for 5 minutes'); only product names Redis and PostgreSQL appear, no invented short forms."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy flow labels and node names on white, blue bold hit label on white, and the mid-grey technology lines like 'Web app, App Service' are still clearly dark enough on white."
+        "evidence": "Arrow labels are near-black on white, the bold blue hit label is a saturated blue on white (about 5.5:1), and grey tech subtitles like 'Azure Cache for Redis' are mid-dark grey on white."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All three nodes carry bold names: Catalogue, Redis and Product store, each with a role line and technology line."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White browser and lightning icons sit on navy squares; node names are large near-black bold on white, well above 4.5:1."
       }
     }
   },
@@ -303,6 +311,126 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Arrow labels and node names are near-black on white, the Hit label is a saturated blue on white, and the mid-grey subtitles such as \"Azure Cache for Redis\" and the Cache-aside tag stay clearly dark enough to read."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:5ce4752fe3ad367ba6b7b6395e73d3f0bc685ad82ed1d4e28233776712927611",
+      "checklist": "sha256:9b20af87863c84e01136feb4ae1b91d77e2783de4ed39ea7c435cefb0a50eeb4",
+      "images": {
+        "house": "sha256:62f42bad6fac8f0214853b3e183df732fbcb16726d4c11175c5f0605c6a3d3ab"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "cache-pattern-policy": {
+            "answer": "yes",
+            "evidence": "Top-right tag reads 'Cache-aside'; three nodes Catalogue (Web app, App Service), Redis (Azure Cache for Redis) and Product store (PostgreSQL) carry the application, cache and store roles."
+          },
+          "cache-pattern-read-branches": {
+            "answer": "yes",
+            "evidence": "Blue arrow Redis to Catalogue 'Hit: returns cached product'; grey elbow 'Miss: reads product row' runs Catalogue to Product store and a grey arrow 'Fill: caches row for 5 minutes' goes Catalogue to Redis."
+          },
+          "cache-pattern-cache-aside-owner": {
+            "answer": "yes",
+            "evidence": "Catalogue itself draws the miss read to Product store and the fill to Redis; writes are numbered 'Write 1: updates product row' to the store before 'Write 2: evicts product key' to Redis."
+          },
+          "cache-pattern-read-through-owner": {
+            "answer": "n/a",
+            "evidence": "Policy is cache-aside, not read-through: the miss elbow leaves the Catalogue box, not Redis, and goes straight over to Product store."
+          },
+          "cache-pattern-write-behind-order": {
+            "answer": "n/a",
+            "evidence": "Policy is cache-aside, not write-behind: writes go to Product store first (Write 1) and then evict the Redis key (Write 2), with no deferred persist route."
+          },
+          "cache-pattern-route-key": {
+            "answer": "yes",
+            "evidence": "The single blue hit arrow is the route the heading 'A catalogue hit skips PostgreSQL' claims, navy fill marks its two ends Catalogue and Redis against the white outlined Product store, and each of the four grey lines carries its own Miss/Write/Fill caption."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each node name sits directly under its icon tile and each flow label sits on its own line, e.g. 'Write 2: evicts product key' just above the third horizontal arrow into Redis."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Heading words 'catalogue' and 'PostgreSQL' reappear as the node name Catalogue and as the Product store's technology line PostgreSQL."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: three square icon tiles joined by labelled arrows and elbow lines."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No shortened forms are coined; labels spell out 'Azure Cache for Redis', 'App Service' and 'caches row for 5 minutes'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy flow labels and node names on white, blue bold hit label on white, and the mid-grey technology lines like 'Web app, App Service' are still clearly dark enough on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:3365273cb421222fc2963a7dddbeba3e5457eec924e3c1f9533b0e7312b17caa",
+      "checklist": "sha256:5cfe4eb68ccb32a69c813c26c046f3cc43aa5aec6671abf046a3962cdbf482c2",
+      "images": {
+        "house": "sha256:b8698a8c85d3583fa707ffa855274ee0f7abe8bd44613025fe638afc0ab0763e"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "cache-pattern-policy": {
+            "answer": "yes",
+            "evidence": "'Cache-aside' tag at top right names the policy; Catalogue (web app), Redis (cache) and Product store (PostgreSQL) are the three named nodes."
+          },
+          "cache-pattern-read-branches": {
+            "answer": "yes",
+            "evidence": "Blue 'Hit: returns cached product' runs Redis to Catalogue; 'Miss: reads product row' runs Catalogue to Product store and 'Fill: caches row for 5 minutes' runs Catalogue to Redis."
+          },
+          "cache-pattern-cache-aside-owner": {
+            "answer": "yes",
+            "evidence": "Catalogue itself reads the row on a miss and fills Redis; writes are numbered 'Write 1: updates product row' to the store before 'Write 2: evicts product key' in Redis."
+          },
+          "cache-pattern-read-through-owner": {
+            "answer": "n/a",
+            "evidence": "Policy is not read-through: it is labelled Cache-aside, and the Catalogue app, not Redis, draws the miss line to the Product store."
+          },
+          "cache-pattern-write-behind-order": {
+            "answer": "n/a",
+            "evidence": "Policy is not write-behind: writes go to the Product store first (Write 1) and Redis only gets an eviction (Write 2)."
+          },
+          "cache-pattern-route-key": {
+            "answer": "yes",
+            "evidence": "Every grey connector carries its own Miss/Write 1/Fill/Write 2 label; the single blue line is the hit route the heading 'A catalogue hit skips PostgreSQL' claims; no key is drawn."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each route label sits directly above its own arrow between Catalogue, Redis and Product store, and each node name sits under its icon."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Heading words 'catalogue' and 'PostgreSQL' match the node label 'Catalogue' and the Product store subtitle 'PostgreSQL'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: this is a three-node flow with five labelled arrows between Catalogue, Redis and Product store."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Labels are spelled out ('Product store', 'Azure Cache for Redis', 'Web app, App Service') with no shortened forms invented."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey subtitle 'Web app, App Service' and the 'Cache-aside' tag measure 6.2:1 on white; the blue hit label is bold on white."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All three nodes are named in bold: Catalogue, Redis, Product store."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Node names are navy on white; the lightest node text, the 'PostgreSQL' tech line, is grey #56636F at 6.2:1."
           }
         }
       }

@@ -125,16 +125,12 @@ function dimensions(elements: readonly ZonePart[], segments: readonly Segment[],
         : "{sizing.requestPath.width.four}"
   const w = kit.number(width)
   const inset = kit.number("{sizing.requestPath.inset}")
-  const compact = elements.length > sizes.sample
   const edge = kit.number("{sizing.requestPath.edge}")
   const centers = elements.map((_, at) =>
     elements.length < 2 ? w / 2 : edge + (at * (w - 2 * edge)) / (elements.length - 1),
   )
   const row = serviceRow(elements, kit, {
     width: w,
-    anatomy: compact ? "compact" : "spacious",
-    tile: kit.number(compact ? "{sizing.requestPath.tile.compact}" : "{sizing.requestPath.tile}"),
-    inset: kit.number(compact ? "{sizing.requestPath.symbolInset.compact}" : "{sizing.requestPath.symbolInset}"),
     centers,
     text: Math.min(2 * edge, (w - 2 * edge) / Math.max(1, elements.length - 1) - kit.number("{space.300}")),
   })
@@ -263,15 +259,7 @@ export const requestPath = defineBlock({
   },
   variants: [],
   fill: (_props, kit) =>
-    grownKits(kit, [
-      "{sizing.requestPath.tile}",
-      "{sizing.requestPath.tile.compact}",
-      "{sizing.requestPath.symbolInset}",
-      "{sizing.requestPath.symbolInset.compact}",
-      "{sizing.requestPath.allocations}",
-      "{sizing.requestPath.bar}",
-      "{sizing.requestPath.top}",
-    ]),
+    grownKits(kit, ["{sizing.requestPath.allocations}", "{sizing.requestPath.bar}", "{sizing.requestPath.top}"]),
   checkInput: (raw) => {
     if (typeof raw !== "object" || raw === null) return
     if (!("elements" in raw || "links" in raw || "hops" in raw || "budget" in raw)) return

@@ -1,56 +1,64 @@
 {
   "block": "request-path",
-  "definition": "sha256:753ff20e93bfd690e684336495e591ac420b88e7ea05fd26098f9cde68e6d2cb",
-  "checklist": "sha256:8186f9f52758ae07de27dbff951a2bd9a82d53eeb27b2fe0ecdbe543c9cfd2b3",
+  "definition": "sha256:2eef87d15bf352aed7a898a401abecec4bd8a0cea4b6005efa8fc682c21d6f48",
+  "checklist": "sha256:a46728588fba06756527c205324c15fef8a146086c1ba106c21c412f592763a2",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:d51ef83f3e8bc1fbfbb7b265177d1dbb10f3d8a6807c09c467129c0c406e4d3e"
+    "house": "sha256:9ad5662b5f904d7799e71eebf8917f1914a9719a38cbf1d7c3d35d69721ab639"
   },
   "answers": {
     "house": {
       "request-path-request-scope": {
         "answer": "yes",
-        "evidence": "Title 'The orders store takes half the checkout budget' and the strip 'Checkout budget (99th percentile): 300 ms' scope all four hops (Edge, Load balancer, Checkout API, Orders store) to one checkout request."
+        "evidence": "Title 'The orders store takes half the checkout budget' and all four hops (Edge, Load balancer, Checkout API, Orders store) are steps of one checkout request."
       },
       "request-path-request-order": {
         "answer": "yes",
-        "evidence": "Hops run left to right Edge, Load balancer, Checkout API, Orders store, joined by arrows labelled HTTPS, HTTPS and SQL; Edge (CloudFront) is included as part of the request."
+        "evidence": "Left-to-right chain Edge, Load balancer, Checkout API, Orders store, joined by HTTPS, HTTPS and SQL arrows."
       },
       "request-path-hop-allocation": {
         "answer": "yes",
-        "evidence": "Each hop has its ms figure under it (20, 20, 80, 150 ms), and a strip spanning the full width below shows Edge, Load balancer, Checkout API, Orders store 50% and a transit segment, under the 300 ms budget heading."
+        "evidence": "Hop row shows 20 ms, 20 ms, 80 ms and 150 ms under each hop; a full-width strip 'Checkout budget (99th percentile): 300 ms' spans the chain with matching segments."
       },
       "request-path-end-to-end-budget": {
         "answer": "yes",
-        "evidence": "One named budget, 'Checkout budget (99th percentile): 300 ms', covers the whole strip. A separate grey segment is labelled 'Network transit 30 ms'. 20+20+80+150+30 adds up to 300."
+        "evidence": "One named budget 'Checkout budget (99th percentile): 300 ms' covers the chain, with a separate 'Network transit 30 ms' segment at the right end of the strip."
       },
       "request-path-timing-meaning": {
         "answer": "n/a",
-        "evidence": "No measured timings are shown: only planned allocations (20, 20, 80, 150 ms) and a 300 ms budget strip, with no measured spans or nested spans."
+        "evidence": "No measured timings: every number (20, 20, 80, 150 ms and 30 ms transit) is a budget allocation, with no separate measured spans or nested spans."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each icon has a bold name directly beneath it (Edge, Load balancer, Checkout API, Orders store). Strip segments are named in-segment or by a tick-linked label (Load balancer, Network transit 30 ms)."
+        "evidence": "Strip segments are named Edge, Checkout API and Orders store 50%; the small unlabelled segment is named by a tick and the 'Load balancer' callout below it, and 'Network transit 30 ms' has its own tick."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Hop names match between the hop row and the strip (Edge, Load balancer, Checkout API, Orders store). The title uses 'orders store' and 'checkout budget', the same terms as the labels, with no synonyms."
+        "evidence": "Strip labels Edge, Load balancer, Checkout API and Orders store match the node names above, and the heading says 'orders store' and 'checkout budget'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the budget is one segmented horizontal strip with labels inside its segments or below it on ticks, not a stack of labelled bars."
+        "evidence": "No category labels beside horizontal bars: the single budget strip has its labels inside the segments or on ticks beneath."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Labels use established terms: HTTPS and SQL on the arrows, 'Checkout API', 'ms', and product names CloudFront, Fargate, Aurora. Hop names are written out in full ('Load balancer', 'Network transit 30 ms', 'Orders store')."
+        "evidence": "Only ms, HTTPS, SQL, API and product names such as CloudFront, Fargate and Aurora appear; no invented short forms."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on white for titles and hop names, mid-grey on white for the CloudFront/Aurora subtitles (about 5:1), blue 150 ms and SQL on white, and white bold 'Orders store 50%' on saturated blue. All read clearly above 4.5:1."
+        "evidence": "White 'Orders store 50%' on saturated blue (about 5.7:1); dark text on light-grey segments; the blue '150 ms' and 'SQL' labels are on white."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each of the four icon tiles has a bold name beneath: Edge, Load balancer, Checkout API, Orders store."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Navy names and role lines on white; grey product lines (CloudFront, Fargate) at about 5:1; white icon on the navy Orders store tile."
       }
     }
   },
@@ -275,6 +283,58 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Dark navy text on light grey segments, white bold text on the saturated blue Orders store segment, and blue 150 ms on white are all clearly legible."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:753ff20e93bfd690e684336495e591ac420b88e7ea05fd26098f9cde68e6d2cb",
+      "checklist": "sha256:8186f9f52758ae07de27dbff951a2bd9a82d53eeb27b2fe0ecdbe543c9cfd2b3",
+      "images": {
+        "house": "sha256:d51ef83f3e8bc1fbfbb7b265177d1dbb10f3d8a6807c09c467129c0c406e4d3e"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "request-path-request-scope": {
+            "answer": "yes",
+            "evidence": "Title 'The orders store takes half the checkout budget' and the strip 'Checkout budget (99th percentile): 300 ms' scope all four hops (Edge, Load balancer, Checkout API, Orders store) to one checkout request."
+          },
+          "request-path-request-order": {
+            "answer": "yes",
+            "evidence": "Hops run left to right Edge, Load balancer, Checkout API, Orders store, joined by arrows labelled HTTPS, HTTPS and SQL; Edge (CloudFront) is included as part of the request."
+          },
+          "request-path-hop-allocation": {
+            "answer": "yes",
+            "evidence": "Each hop has its ms figure under it (20, 20, 80, 150 ms), and a strip spanning the full width below shows Edge, Load balancer, Checkout API, Orders store 50% and a transit segment, under the 300 ms budget heading."
+          },
+          "request-path-end-to-end-budget": {
+            "answer": "yes",
+            "evidence": "One named budget, 'Checkout budget (99th percentile): 300 ms', covers the whole strip. A separate grey segment is labelled 'Network transit 30 ms'. 20+20+80+150+30 adds up to 300."
+          },
+          "request-path-timing-meaning": {
+            "answer": "n/a",
+            "evidence": "No measured timings are shown: only planned allocations (20, 20, 80, 150 ms) and a 300 ms budget strip, with no measured spans or nested spans."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each icon has a bold name directly beneath it (Edge, Load balancer, Checkout API, Orders store). Strip segments are named in-segment or by a tick-linked label (Load balancer, Network transit 30 ms)."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Hop names match between the hop row and the strip (Edge, Load balancer, Checkout API, Orders store). The title uses 'orders store' and 'checkout budget', the same terms as the labels, with no synonyms."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the budget is one segmented horizontal strip with labels inside its segments or below it on ticks, not a stack of labelled bars."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Labels use established terms: HTTPS and SQL on the arrows, 'Checkout API', 'ms', and product names CloudFront, Fargate, Aurora. Hop names are written out in full ('Load balancer', 'Network transit 30 ms', 'Orders store')."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on white for titles and hop names, mid-grey on white for the CloudFront/Aurora subtitles (about 5:1), blue 150 ms and SQL on white, and white bold 'Orders store 50%' on saturated blue. All read clearly above 4.5:1."
           }
         }
       }

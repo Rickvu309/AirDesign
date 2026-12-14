@@ -108,13 +108,15 @@ function formOf(input: Counts) {
 }
 
 function sizesOf(kit: Kit): FailoverSizes {
+  const bare = kit.number("{part.node.tile.bare}") > 0
   return {
-    tile: kit.number("{sizing.multiRegionFailover.tile}"),
-    tileMost: kit.number("{sizing.multiRegionFailover.tile.most}"),
-    tileMid: kit.number("{sizing.multiRegionFailover.tile.mid}"),
-    tileLeast: kit.number("{sizing.multiRegionFailover.tile.least}"),
-    posterTile: kit.number("{sizing.multiRegionFailover.poster.tile}"),
-    textGap: kit.number("{sizing.multiRegionFailover.textGap}"),
+    tiles: bare
+      ? [["spacious", 0]]
+      : (["spacious", "compact", "row"] as const).map(
+          (size) => [size, kit.number(`{part.node.tile.${size}}`)] as const,
+        ),
+    posterTile: bare ? ["compact", 0] : ["compact", kit.number("{part.node.tile.compact}")],
+    textGap: bare ? 0 : kit.number("{sizing.multiRegionFailover.textGap}"),
     textMost: kit.number("{sizing.multiRegionFailover.textMost}"),
     textSteps: [
       kit.number("{sizing.multiRegionFailover.textStep.1}"),
@@ -125,11 +127,6 @@ function sizesOf(kit: Kit): FailoverSizes {
     slack: kit.number("{sizing.multiRegionFailover.slack}"),
     share: kit.number("{sizing.multiRegionFailover.share}"),
     head: kit.number("{sizing.multiRegionFailover.head}"),
-    symbol: kit.number("{sizing.multiRegionFailover.symbol}"),
-    symbolWeight: kit.number("{stroke.icon}"),
-    outline: kit.number("{sizing.multiRegionFailover.outline}"),
-    lostOutline: kit.number("{sizing.multiRegionFailover.outline.lost}"),
-    outlineWeight: kit.number("{stroke.thin}"),
     failed: kit.number("{sizing.multiRegionFailover.failed}"),
     statusInset: kit.number("{sizing.multiRegionFailover.status.inset}"),
     statusGap: kit.number("{sizing.multiRegionFailover.status.gap}"),

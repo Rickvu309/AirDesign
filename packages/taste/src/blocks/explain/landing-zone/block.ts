@@ -161,7 +161,6 @@ function sizesOf(kit: Kit): LandingSizes {
     row: kit.number("{sizing.landingZone.row}"),
     rule: kit.number("{sizing.landingZone.rule}"),
     ruleShade: kit.number("{sizing.landingZone.ruleShade}"),
-    strip: kit.number("{sizing.landingZone.strip}"),
     lit: kit.number("{sizing.landingZone.lit}"),
     line: kit.number("{stroke.regular}"),
     openLine: kit.number("{stroke.thin}"),

@@ -1,10 +1,11 @@
 import { grownKits } from "../../../families/services/index.js"
-import { BlockPropertyError, choice, fixedFacts, items, type Item, text } from "../../../tree/index.js"
+import { BlockPropertyError, choice, counts, fixedFacts, items, type Item, text } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { rowBox, rowFrame, rowPlace, rowRoute, serviceRow } from "../../../families/services/index.js"
 import { layersOf, type ZonePart } from "../../../families/zones/index.js"
 
+const stacking = counts({ labels: 3 })
 const policies = ["cache-aside", "read-through", "write-behind"] as const
 type Policy = (typeof policies)[number]
 type Route = Item<"kind" | "from" | "to" | "says">
@@ -153,71 +154,58 @@ function dimensions(
 ) {
   const width: `{${string}}` = form === "spread" ? "{sizing.cachePattern.spreadWidth}" : "{sizing.cachePattern.width}"
   const w = kit.number(width)
-  const hub = kit.number("{sizing.cachePattern.hub}")
   const clear = kit.number("{space.200}")
   const lineGap = kit.number("{space.100}")
   const text = kit.number(form === "spread" ? "{sizing.cachePattern.text}" : "{sizing.cachePattern.compactText}")
   const least = text + kit.number("{space.300}")
-  const wanted = gutters.map((labels) =>
-    labels.length === 0
-      ? hub + 2 * clear
-      : hub +
-        2 * clear +
-        Math.max(kit.number("{sizing.cachePattern.lane}"), ...labels.map((label) => kit.labelSize(label).w)),
-  )
+  const lane = kit.number("{sizing.cachePattern.lane}")
+  const ends = kit.number("{part.node.tile.hub}") + 2 * clear
+  const wanted = gutters.map((labels) => ends + Math.max(lane, ...labels.map((label) => kit.labelSize(label).w)))
   const span = w - text
   const share = gutters[0]!.length === gutters[1]!.length ? fixedFacts.half : wanted[0]! / (wanted[0]! + wanted[1]!)
   const first = Math.min(span - least, Math.max(least, span * share))
   const centers = [text / 2, text / 2 + first, w - text / 2]
-  const sized = (side: number) => {
-    const rooms = [0, 1].map((gutter) => centers[gutter + 1]! - centers[gutter]! - side - 2 * clear)
-    const heights = gutters.map((labels, gutter) =>
-      labels.map((label) => Math.ceil(kit.labelSize(label, "caption", rooms[gutter]).h)),
-    )
-    const stacks = heights.map((each) => each.reduce((sum, h) => sum + h + lineGap + clear, 0) - clear)
-    return { rooms, heights, stacks }
-  }
-  const grow = (side: number): number => {
-    const next = Math.max(hub, ...sized(side).stacks.map((stack) => stack + 2 * clear))
-    return next <= side || next > hub * kit.number("{sizing.zonePoster.fill.widest}") ? side : grow(next)
-  }
-  const tile = grow(hub)
-  const { rooms, heights, stacks } = sized(tile)
-  if (strict && stacks.some((stack) => stack + 2 * clear > tile))
-    refuse("routes", "shorten the says of the routes between two neighbours so their labels fit beside the tiles")
-  const row = serviceRow(elements, kit, {
-    width: w,
-    anatomy: "spacious",
-    tile,
-    inset: kit.number("{sizing.cachePattern.symbolInset}"),
-    centers,
-    text,
-  })
-  const ports = heights.map((each, gutter) =>
-    each.map(
-      (_h, at) =>
-        (row.tile - stacks[gutter]!) / 2 +
-        each.slice(0, at + 1).reduce((sum, h) => sum + h + lineGap + clear, 0) -
-        clear,
+  const plan = { width: w, centers, text, hub: elements[1]?.name ?? "" }
+  const measuring = serviceRow(elements, kit, plan)
+  const rooms = [0, 1].map((gutter) => measuring.left(gutter + 1) - measuring.right(gutter) - 2 * clear)
+  const heights = gutters.map((labels, gutter) =>
+    labels.map((label) =>
+      Math.ceil(
+        Math.max(
+          kit.labelSize(label, "caption", rooms[gutter]).h,
+          kit.labelSize(`**${label}**`, "label", rooms[gutter]).h,
+        ),
+      ),
     ),
   )
+  const offsetsOf = (each: readonly number[], spaced: number) => {
+    const steps = each.slice(1).map((h) => h + lineGap + spaced)
+    const spread = steps.reduce((sum, step) => sum + step, 0)
+    return steps.reduce((list, step) => [...list, list.at(-1)! + step], [-spread / 2])
+  }
+  const spreads = heights.map((each) =>
+    each.length < stacking.labels ? 0 : Math.max(...offsetsOf(each, clear).map(Math.abs)),
+  )
+  const row = serviceRow(elements, kit, { ...plan, least: 2 * (Math.max(...spreads) + lineGap) })
+  const ports = heights.map((each, gutter) => {
+    if (each.length < stacking.labels) return each.map(() => 0)
+    const room = Math.min(row.side(gutter), row.side(gutter + 1)) / 2 - lineGap
+    const fits = (offsets: readonly number[]) => offsets.every((offset) => Math.abs(offset) <= room)
+    const roomy = offsetsOf(each, clear)
+    if (fits(roomy)) return roomy
+    const tight = offsetsOf(each, lineGap)
+    if (strict && !fits(tight))
+      refuse("routes", "shorten the says of the routes between two neighbours so their labels fit beside the tiles")
+    return tight
+  })
   const heading = kit.labelSize("**Cache**", "body").h + kit.number("{space.300}")
   const band = kit.number("{sizing.cachePattern.band}")
-  const top = heading + bypasses * band + (bypasses > 0 ? kit.number("{space.300}") : 0)
-  const content = top + row.tile + row.h
+  const lifted = bypasses * band + (bypasses > 0 ? kit.number("{space.300}") : 0)
+  const content = heading + lifted + row.tile + row.h
   const h = Math.max(content, kit.number("{sizing.serviceTile.body}"))
-  return {
-    row,
-    width,
-    heading,
-    band,
-    rooms,
-    heights,
-    ports,
-    top: top + (h - content) / 2,
-    lift: (h - content) / 2 + kit.number("{space.100}"),
-    h,
-  }
+  const lift = (h - content) / 2
+  const top = heading + lifted + lift
+  return { row, width, heading, band, rooms, heights, ports, top, lift, axis: Math.round(top + row.tile / 2), h }
 }
 
 function sketch(elements: readonly ZonePart[], routes: readonly Route[]) {
@@ -263,12 +251,7 @@ export const cachePattern = defineBlock({
     ),
   },
   forms: ["spread", "compact"],
-  fill: (_props, kit) =>
-    grownKits(
-      kit,
-      ["{sizing.cachePattern.hub}", "{sizing.cachePattern.band}", "{sizing.cachePattern.symbolInset}"],
-      ["wider"],
-    ),
+  fill: (_props, kit) => grownKits(kit, ["{sizing.cachePattern.band}"], ["wider"]),
   variants: ["read-through", "write-behind"],
   variantDefaults: {
     "read-through": { routes: routes["read-through"] },
@@ -323,7 +306,7 @@ export const cachePattern = defineBlock({
     const gutters = [0, 1].map((gutter) =>
       routed.filter((each) => !each.bypass && each.gutter === gutter).toSorted((a, b) => order(a.leg) - order(b.leg)),
     )
-    const { row, width, heading, band, rooms, heights, ports, top, lift, h } = dimensions(
+    const { row, width, heading, band, rooms, heights, ports, top, lift, axis, h } = dimensions(
       ordered,
       bypasses.length,
       gutters.map((each) => each.map(labelOf)),
@@ -369,7 +352,6 @@ export const cachePattern = defineBlock({
       const index = inGutter.indexOf(route)
       const room = rooms[gutter]!
       const x = row.right(gutter) + clear
-      const center = row.tile / 2
       const arrowOf = (port: number) =>
         rowRoute(
           kit,
@@ -382,7 +364,7 @@ export const cachePattern = defineBlock({
             emphasis,
           },
           [],
-          { along: port / row.tile, lit: litWeight },
+          { along: [row.along(roles.indexOf(leg.from), port), row.along(roles.indexOf(leg.to), port)], lit: litWeight },
         )
       const words = (name: string, text: string, size: string, lit: boolean, y: number, below: boolean) => {
         const style = size === "heading-compact" ? "body" : size === "small" ? "label" : size
@@ -392,17 +374,17 @@ export const cachePattern = defineBlock({
         return kit.part(
           "label",
           { name, text, size, align: "center", ...(lit ? { emphasis: "emphasised" } : {}) },
-          rowPlace(room, height, x, top + (below ? y + clear : y - height - clear)),
+          rowPlace(room, height, x, axis + (below ? y + clear : y - height - clear)),
         )
       }
       if (inGutter.length === 1)
         return [
-          arrowOf(center),
-          words(`${leg.title} label`, wordOf(route), "heading-compact", leg.lit, center, false),
-          words(`${leg.title} action`, capitalised(route.says), "body2", false, center, true),
+          arrowOf(0),
+          words(`${leg.title} label`, wordOf(route), "heading-compact", leg.lit, 0, false),
+          words(`${leg.title} action`, capitalised(route.says), "body2", false, 0, true),
         ]
       if (inGutter.length === 2) {
-        const port = center + (index === 0 ? -1 : 1) * clear * 2
+        const port = (index === 0 ? -1 : 1) * clear * 2
         return [
           arrowOf(port),
           words(`${leg.title} label`, labelOf(route), leg.lit ? "small" : "caption", leg.lit, port, index === 1),
@@ -421,7 +403,7 @@ export const cachePattern = defineBlock({
             align: "center",
             emphasis: leg.lit ? "emphasised" : "default",
           },
-          rowPlace(room, height, x, top + port - height - lineGap),
+          rowPlace(room, height, x, axis + port - height - lineGap),
         ),
       ]
     })

@@ -118,6 +118,5 @@
   "evidenceNotes": [
     "The insurance and cargo figures are different scenarios from one publisher. Microsoft’s third example supports grouping and scale only. The notation sources supply the pattern and role rules.",
     "Review 12-05: the element-name ink measure (30-74 px) was dropped because its floor is above the ink of our 24-28 px names (Geist cap height 0.71 em, about 20 px at 28 px), and the references are explainer figures, not slides. The zone-inset measure was dropped because it rested on one observation and A1's scope draws no enclosing domain zone. Their figures stay in the reference notes."
-  ],
-  "instead": ["legend-only-if-needed"]
+  ]
 }

@@ -1,7 +1,17 @@
 import { type ColorVar, type NodeId, textFromMarkdown } from "@airdesign/doom"
 import type { Child, LayoutFrame, Place, TemplateProps } from "../../../tree/index.js"
 import { drawBlock, keysOf } from "../../../tree/index.js"
-import { type FailoverSizes, icon, measured, paint, saysLines, surface, symbolOf, wordsOf } from "./failover-marks.js"
+import {
+  type FailoverSizes,
+  type TileSize,
+  icon,
+  measured,
+  paint,
+  saysLines,
+  surface,
+  symbolOf,
+  wordsOf,
+} from "./failover-marks.js"
 import type { Kit } from "../../../parts/index.js"
 import type { ZoneLink, ZonePart } from "../../../families/zones/index.js"
 
@@ -86,7 +96,12 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
   )
   const baseGap = Math.max(sizes.regionGap, crossH + sizes.clear - sizes.tab)
   const measures = new Map<number, ReadonlyMap<string, ReturnType<typeof measured>>>()
-  const attempt = ([anatomy, tile, most, split]: readonly [Anatomy, number, number, boolean]) => {
+  const attempt = ([anatomy, [tileSize, tile], most, split]: readonly [
+    Anatomy,
+    readonly [TileSize, number],
+    number,
+    boolean,
+  ]) => {
     const words =
       measures.get(most) ??
       new Map(spots.map(({ part }) => [part.name, measured(wordsOf(part), most, sizes.slack, sizes.share, kit)]))
@@ -122,10 +137,9 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
     const used = widths.reduce((sum, w) => sum + w, 0) + gaps.reduce((sum, w) => sum + w, 0) + sizes.pad
     const fieldH = 2 * sizes.pad + depth * rowHeight + (depth - 1) * sizes.pad
     const height = 2 * (sizes.tab + fieldH) + baseGap
-    return { anatomy, tile, split, words, footprint, widths, rowHeight, gaps, used, fieldH, height }
+    return { anatomy, tileSize, tile, split, words, footprint, widths, rowHeight, gaps, used, fieldH, height }
   }
-  const tiles = (anatomy: Anatomy) =>
-    anatomy === "beside" ? [sizes.tileMost, sizes.tileMid, sizes.tile, sizes.tileLeast] : [sizes.posterTile]
+  const tiles = (anatomy: Anatomy) => (anatomy === "beside" ? sizes.tiles : [sizes.posterTile])
   const plans = prefer.flatMap((anatomy) =>
     tiles(anatomy).flatMap((tile) =>
       [false, ...sizes.textSteps.map(() => true)].map(
@@ -146,7 +160,7 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
     (narrowest > room.w
       ? refuse("box.w", `give the diagram a box at least ${String(narrowest)} px wide`)
       : refuse("box.h", `give the diagram a box at least ${String(lowest)} px tall`))
-  const { anatomy, tile, split, words, footprint, widths, rowHeight, gaps, used, fieldH, height } = chosen
+  const { anatomy, tileSize, tile, split, words, footprint, widths, rowHeight, gaps, used, fieldH, height } = chosen
   const spare = (room.w - used) / gaps.length
   const xs: number[] = []
   widths.reduce((x, w, at) => {
@@ -165,7 +179,7 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
     })
     .flatMap((link) => {
       const column = spots.find((spot) => spot.part.name === link.to)!.column
-      const x = xs[column]! + (anatomy === "beside" ? tile / 2 : widths[column]! / 2)
+      const x = xs[column]! + (anatomy === "beside" && tile > 0 ? tile / 2 : widths[column]! / 2)
       const side = sideWords(link)
       const wide = Math.ceil(Math.max(...side.map((words) => kit.labelSize(words, "caption").w))) + sizes.slack
       const regionTab =
@@ -185,7 +199,10 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
   const service = (spot: Spot, origin: { readonly x: number; readonly y: number }): Child => {
     const { part, key, column, region, row } = spot
     const state = stateOf(part.name)
-    const size = footprint(part.name)
+    const bare = tile === 0
+    const size = bare
+      ? { w: anatomy === "beside" ? widths[column]! : footprint(part.name).w, h: rowHeight }
+      : footprint(part.name)
     const text = words.get(part.name)!
     const cy = centreY(region, row)
     const x = xs[column]! + (anatomy === "below" ? (widths[column]! - size.w) / 2 : 0)
@@ -199,10 +216,8 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
       anatomy === "beside"
         ? { x: 0, y: (size.h - tile) / 2, w: tile, h: tile }
         : { x: (size.w - tile) / 2, y: 0, w: tile, h: tile }
-    const glyph = Math.round(tile * sizes.symbol)
-    const ink: ColorVar = state === "path" ? "background" : state === "lost" ? "text2" : "text"
     const textX = anatomy === "beside" ? tile + sizes.textGap : 0
-    const textY = anatomy === "beside" ? (size.h - text.h) / 2 : tile + sizes.textGap
+    const textY = bare ? 0 : anatomy === "beside" ? (size.h - text.h) / 2 : tile + sizes.textGap
     const shown = wordsOf(part)
     const lines = text.lines.map(([row]) =>
       kit.part(
@@ -217,41 +232,42 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
         { sizing: { w: "fill", h: "hug" } },
       ),
     )
-    const textW = anatomy === "beside" ? text.w : size.w
+    const textW = anatomy === "beside" && !bare ? text.w : size.w
     return {
       type: "frame",
       name: key,
       props: { ...place(box), layout: { mode: "none" } },
       children: [
-        surface(
-          `${key} tile`,
-          tileBox,
-          {
-            radius: "{radius.card}",
-            fills: [paint(state === "path" ? "text" : "background")],
-            ...(state === "path"
-              ? {}
-              : {
-                  strokes: [paint("text2", state === "lost" ? sizes.lostOutline : sizes.outline)],
-                  stroke: { weight: sizes.outlineWeight, align: "inside", dash: "solid" },
-                }),
-          },
-          [
-            icon(
-              `${key} symbol`,
-              symbolOf(part),
-              { x: (tile - glyph) / 2, y: (tile - glyph) / 2, w: glyph, h: glyph },
-              ink,
-              sizes.symbolWeight,
-            ),
-          ],
-        ),
+        ...(tile === 0
+          ? []
+          : [
+              kit.part(
+                "node",
+                {
+                  name: `${key} tile`,
+                  text: " ",
+                  treatment: "service",
+                  icon: symbolOf(part),
+                  emphasis: state === "path" ? "emphasised" : state === "lost" ? "muted" : "default",
+                  tile: tileSize,
+                },
+                place(tileBox),
+              ),
+            ]),
         {
           type: "frame",
-          name: `${key} words`,
+          name: tile === 0 ? `${key} tile` : `${key} words`,
           props: {
-            box: { x: textX, y: textY, w: textW, h: text.h, rotation: 0, flipH: false, flipV: false },
-            sizing: { w: "fixed", h: "hug" },
+            box: {
+              x: textX,
+              y: textY,
+              w: textW,
+              h: bare ? rowHeight : text.h,
+              rotation: 0,
+              flipH: false,
+              flipV: false,
+            },
+            sizing: { w: "fixed", h: bare ? "fixed" : "hug" },
             layout: {
               mode: "column",
               gap: 0,
@@ -283,7 +299,7 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
         })
         .map(({ to, says = "", over }) => {
           const column = spots.find((spot) => spot.part.name === to)!.column
-          const x = xs[column]! + (anatomy === "beside" ? tile / 2 : widths[column]! / 2)
+          const x = xs[column]! + (anatomy === "beside" && tile > 0 ? tile / 2 : widths[column]! / 2)
           const wide =
             Math.ceil(Math.max(kit.labelSize(says.trim(), "caption").w, kit.labelSize(over.trim(), "caption").w)) +
             sizes.slack
@@ -341,7 +357,7 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
 
   const spotOf = new Map(spots.map((spot) => [spot.part.name, spot]))
   const tileCentre = ({ column, region, row }: Spot) => ({
-    x: xs[column]! + (anatomy === "beside" ? tile / 2 : widths[column]! / 2),
+    x: xs[column]! + (anatomy === "beside" && tile > 0 ? tile / 2 : widths[column]! / 2),
     y: anatomy === "beside" ? centreY(region, row) : centreY(region, row) - rowHeight / 2 + tile / 2,
   })
   const alongBend = (from: Spot, to: Spot) => {

@@ -1,64 +1,64 @@
 {
   "block": "landing-zone",
-  "definition": "sha256:8bbd2732563fa528bbec0081d0cbe7decb0087b9abcf8a7161ed38a2c36cb235",
-  "checklist": "sha256:010811e2830bb10631b05e8355f592da965757b27f2c3d3907c4627b097f2b6d",
+  "definition": "sha256:ac62b7cf7ea2bb937f2994efa41bace54f76726b388d5b4e46da073f7c289bd9",
+  "checklist": "sha256:6a2135a4af462abf267030c4412a0cc70ef155249e5e5b8c191c20f2a6da9462",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "images": {
-    "house": "sha256:3e7936eb862262b8d80cb5c3bd408a3c07eba091dcf83eabbdc4eed3729f351c"
+    "house": "sha256:cea3c791679526a37c6bb161541057e2f453dc914571663e21f04cce24f67529"
   },
   "answers": {
     "house": {
       "landing-zone-resource-hierarchy": {
         "answer": "yes",
-        "evidence": "Halden Foods organization root branches to the Security, Infrastructure and Workloads groups, whose leaves are typed accounts: Log Archive, Audit, Network (Shared service), Live shop and Test shop (Workload)."
+        "evidence": "'Halden Foods organization root' sits on top, three groups (Security, Infrastructure, Workloads) below, and typed leaf accounts Log Archive, Audit, Network (Shared service) and Live shop, Test shop (Workload) at the bottom."
       },
       "landing-zone-policy-scope": {
         "answer": "yes",
-        "evidence": "Guardrail 1 is filled beside the organization root, 2 beside Security, 3 beside Workloads and 4 beside Live shop, so each assignment point is visible."
+        "evidence": "Badge 1 'Deny leaving the organization' is beside the root, 2 'Keep AWS CloudTrail on' under Security, 3 'Region allow-list' under Workloads, and 4 'Deny public buckets' under the Live shop account."
       },
       "landing-zone-inheritance": {
         "answer": "yes",
-        "evidence": "A blue bracket runs from guardrail 3 (Region allow-list) under Workloads down to Live shop and Test shop, and blue outlined 3 appears in both their Applies strips."
+        "evidence": "Blue connector lines run from badge 3 'Region allow-list' under Workloads down to both Live shop and Test shop, matching the heading about both workload accounts inheriting it."
       },
       "landing-zone-shared-platform": {
         "answer": "yes",
-        "evidence": "Log Archive, Audit and Network are captioned 'Shared service' and sit under Security and Infrastructure, apart from the two accounts captioned 'Workload'."
+        "evidence": "Log Archive, Audit and Network each carry a 'Shared service' caption and sit under Security and Infrastructure, apart from Live shop and Test shop captioned 'Workload' under Workloads."
       },
       "landing-zone-account-control-strip": {
         "answer": "yes",
-        "evidence": "Every account has an 'Applies' row of circled numbers under it, e.g. Applies 1 2 for Log Archive and Applies 1 3 4 for Live shop."
+        "evidence": "Log Archive and Audit hang from the Security guardrail, Network from Infrastructure, and Live shop and Test shop from the Workloads guardrail, each with its connector line going up to its group."
       },
       "landing-zone-key": {
         "answer": "yes",
-        "evidence": "Assigned numbers are filled discs beside their rule text (1, 2, 3, 4) while the Applies strips show outlined rings; the blue 3 ring ties to the blue filled 3, so no key is drawn."
+        "evidence": "Numbers 1 to 4 each appear exactly once as a filled round badge beside their rule text; no legend or second numbered list is drawn."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold dark navy title and group headings on white; grey subtitle with the SCP explanation is darker grey on white."
+        "evidence": "Heading and group names are near-black bold on white; subtitle 'Halden Foods in AWS Organizations...' is mid-dark grey on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Account names sit directly over their Shared service or Workload captions and guardrail text sits right beside its numbered disc."
+        "evidence": "Account names are bold with their type caption directly beneath; guardrail text sits right next to its numbered badge, e.g. badge 4 beside 'Deny public buckets' under Live shop."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title says 'region allow-list' and the guardrail 3 label reads 'Region allow-list'; the subtitle defines guardrail as service control policy."
+        "evidence": "Subtitle defines 'a guardrail is a service control policy (SCP)' and the tree uses plain rule phrasing such as 'Region allow-list' that matches the heading's 'region allow-list'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the exhibit is a tree of org root, three groups and five accounts joined by connector lines."
+        "evidence": "No horizontal bars: this is a tree of group headings and account leaves with elbow connectors."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The only abbreviation, SCP, is spelled out in the subtitle as service control policy; eu-west-1 is a real region code."
+        "evidence": "SCP is spelled out in the subtitle as service control policy before use; the tree labels use full words (AWS CloudTrail, Region allow-list) and no invented short forms."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on white throughout, white numerals on dark grey or blue discs, and grey Applies and caption text that stays readable on white."
+        "evidence": "Rule text is near-black on white, 'Shared service' and 'Workload' captions are mid-dark grey on white, and badge numerals are white on dark grey or blue discs."
       }
     }
   },
@@ -138,6 +138,135 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:8bbd2732563fa528bbec0081d0cbe7decb0087b9abcf8a7161ed38a2c36cb235",
+      "checklist": "sha256:010811e2830bb10631b05e8355f592da965757b27f2c3d3907c4627b097f2b6d",
+      "images": {
+        "house": "sha256:3e7936eb862262b8d80cb5c3bd408a3c07eba091dcf83eabbdc4eed3729f351c"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "landing-zone-resource-hierarchy": {
+            "answer": "yes",
+            "evidence": "Halden Foods organization root branches to the Security, Infrastructure and Workloads groups, whose leaves are typed accounts: Log Archive, Audit, Network (Shared service), Live shop and Test shop (Workload)."
+          },
+          "landing-zone-policy-scope": {
+            "answer": "yes",
+            "evidence": "Guardrail 1 is filled beside the organization root, 2 beside Security, 3 beside Workloads and 4 beside Live shop, so each assignment point is visible."
+          },
+          "landing-zone-inheritance": {
+            "answer": "yes",
+            "evidence": "A blue bracket runs from guardrail 3 (Region allow-list) under Workloads down to Live shop and Test shop, and blue outlined 3 appears in both their Applies strips."
+          },
+          "landing-zone-shared-platform": {
+            "answer": "yes",
+            "evidence": "Log Archive, Audit and Network are captioned 'Shared service' and sit under Security and Infrastructure, apart from the two accounts captioned 'Workload'."
+          },
+          "landing-zone-account-control-strip": {
+            "answer": "yes",
+            "evidence": "Every account has an 'Applies' row of circled numbers under it, e.g. Applies 1 2 for Log Archive and Applies 1 3 4 for Live shop."
+          },
+          "landing-zone-key": {
+            "answer": "yes",
+            "evidence": "Assigned numbers are filled discs beside their rule text (1, 2, 3, 4) while the Applies strips show outlined rings; the blue 3 ring ties to the blue filled 3, so no key is drawn."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold dark navy title and group headings on white; grey subtitle with the SCP explanation is darker grey on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Account names sit directly over their Shared service or Workload captions and guardrail text sits right beside its numbered disc."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title says 'region allow-list' and the guardrail 3 label reads 'Region allow-list'; the subtitle defines guardrail as service control policy."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the exhibit is a tree of org root, three groups and five accounts joined by connector lines."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The only abbreviation, SCP, is spelled out in the subtitle as service control policy; eu-west-1 is a real region code."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on white throughout, white numerals on dark grey or blue discs, and grey Applies and caption text that stays readable on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:ac62b7cf7ea2bb937f2994efa41bace54f76726b388d5b4e46da073f7c289bd9",
+      "checklist": "sha256:6a2135a4af462abf267030c4412a0cc70ef155249e5e5b8c191c20f2a6da9462",
+      "images": {
+        "house": "sha256:cea3c791679526a37c6bb161541057e2f453dc914571663e21f04cce24f67529"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "landing-zone-resource-hierarchy": {
+            "answer": "yes",
+            "evidence": "Halden Foods organization root sits on top, with Security, Infrastructure and Workloads groups below it, and typed leaves under them: Log Archive and Audit (Shared service), Network (Shared service), Live shop and Test shop (Workload)."
+          },
+          "landing-zone-policy-scope": {
+            "answer": "yes",
+            "evidence": "Badge 1 'Deny leaving the organization' is beside the root, 2 'Keep AWS CloudTrail on' is under the Security heading, 3 'Region allow-list' is under Workloads, and 4 'Deny public buckets' sits under Live shop."
+          },
+          "landing-zone-inheritance": {
+            "answer": "yes",
+            "evidence": "A blue connector runs from badge 3 'Region allow-list' under Workloads down to both Live shop and Test shop, matching the title 'Both workload accounts inherit one region allow-list'."
+          },
+          "landing-zone-shared-platform": {
+            "answer": "yes",
+            "evidence": "Log Archive, Audit and Network carry a grey 'Shared service' subtitle under the Security and Infrastructure groups, while Live shop and Test shop say 'Workload' under the Workloads group."
+          },
+          "landing-zone-account-control-strip": {
+            "answer": "yes",
+            "evidence": "Log Archive and Audit hang from a bracket under Security's rule 2, Network hangs from a line under Infrastructure, and Live shop and Test shop hang from the blue bracket under Workloads, so each account traces up to its group."
+          },
+          "landing-zone-key": {
+            "answer": "yes",
+            "evidence": "Numbers 1 to 4 each appear once as a filled circle beside the rule text where assigned (3 in blue, the others grey), and there is no separate key or list."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black bold title on white, and the grey subtitle 'Halden Foods in AWS Organizations: a guardrail is a service control policy (SCP)' is mid-dark grey on white, at about 5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Group names Security, Infrastructure and Workloads sit above their rule lines, and account names Log Archive, Audit, Network, Live shop and Test shop sit directly above their type subtitles."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's 'region allow-list' matches badge 3 'Region allow-list', and the subtitle's 'guardrail' and 'service control policy (SCP)' match the numbered rules; 'Workload' labels match 'workload accounts' in the title."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: this is a tree of lines, brackets and numbered badges."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "SCP is expanded in the subtitle as 'service control policy (SCP)'; labels use 'AWS CloudTrail' and 'eu-west-1, eu-central-1', which are real service and region names, and nothing is shortened to fit."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy and near-black label text and white-on-grey or white-on-blue number badges sit on white, and the grey 'Shared service' and 'Workload' subtitles are mid-dark grey on white at roughly 5:1."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "house": {
+      "judgedHash": "sha256:d98922c85034b0c860033eb2037829c5f82bb7a0b240fe84571129191a0cc906",
+      "freshHash": "sha256:cea3c791679526a37c6bb161541057e2f453dc914571663e21f04cce24f67529",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    }
+  }
 }

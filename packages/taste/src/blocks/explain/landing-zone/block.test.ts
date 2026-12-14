@@ -43,8 +43,6 @@ function laid(props: unknown, on: Parameters<typeof block>[2] = deck) {
 }
 
 const sample = { groups: haldenGroups, accounts: haldenAccounts, guardrails: haldenGuardrails }
-const strip = (names: readonly string[], account: string) =>
-  names.filter((name) => /^Control \d+: /u.test(name) && name.endsWith(`: ${account}`))
 
 describe("landing-zone", () => {
   for (const format of formats)
@@ -57,7 +55,7 @@ describe("landing-zone", () => {
           "Group: Infrastructure",
           "Group: Workloads",
         ])
-        expect(names.filter((name) => name.startsWith("Control strip: "))).toHaveLength(5)
+        expect(names.filter((name) => name.startsWith("Control strip: "))).toEqual([])
       })
 
   for (const { id, theme } of styles)
@@ -67,13 +65,10 @@ describe("landing-zone", () => {
       expect(Math.min(...texts.flat().map(({ size }) => size))).toBeGreaterThanOrEqual(24)
     })
 
-  it("marks each guardrail where it is assigned and lists it in every account below", () => {
+  it("numbers each guardrail once, where it is assigned on the tree", () => {
     const { names } = laid({})
     expect(names.filter((name) => name.startsWith("Guardrail mark: "))).toHaveLength(4)
-    expect(strip(names, "Log Archive")).toEqual(["Control 1: Log Archive", "Control 2: Log Archive"])
-    expect(strip(names, "Network")).toEqual(["Control 1: Network"])
-    expect(strip(names, "Live shop")).toEqual(["Control 1: Live shop", "Control 3: Live shop", "Control 4: Live shop"])
-    expect(strip(names, "Test shop")).toEqual(["Control 1: Test shop", "Control 3: Test shop"])
+    expect(names.filter((name) => /^Control \d+: /u.test(name))).toEqual([])
   })
 
   it("keeps a guardrail with an unconfirmed scope out of the inherited lists", () => {
@@ -85,7 +80,7 @@ describe("landing-zone", () => {
     expect(
       texts.some((runs) => runs.map(({ text }) => text).join("") === "Keep AWS CloudTrail on (scope unconfirmed)"),
     ).toBe(true)
-    expect(strip(names, "Log Archive")).toEqual(["Control 1: Log Archive"])
+    expect(names.filter((name) => /^Control \d+: /u.test(name))).toEqual([])
   })
 
   it("draws the smallest landing zone, one shared and one workload account", () => {
@@ -129,7 +124,7 @@ describe("landing-zone", () => {
     expect(doom.propOf(root, "origin")?.form).toBe("poster")
     expect(doom.propOf(root, "box")).toMatchObject({ w: 1760, h: 880 })
     expect(problems).toEqual([])
-    expect(names.filter((name) => name.startsWith("Control strip: "))).toHaveLength(12)
+    expect(names.filter((name) => name.startsWith("Control strip: "))).toEqual([])
     expect(Math.min(...texts.flat().map(({ size }) => size))).toBe(24)
   })
 
@@ -147,14 +142,14 @@ describe("landing-zone", () => {
   })
 })
 
-it("labels the inherited strip in place and draws no key", () => {
+it("draws no key and no second list of guardrail numbers", () => {
   const theme = styles[0]!.theme
   const size = formats[0]!.size
   const tree = block("landing-zone", {}, { theme, size })
   const { doom: drawn } = doom.doomFromTree({ theme, size, slides: [{ children: [tree] }] })
   const names = [...drawn.nodes.values()].map((node) => doom.propOf(node, "name") ?? "")
   expect(names.filter((name) => /^(Key|Line key|Mark key)$/u.test(name))).toEqual([])
-  expect(names.filter((name) => name.startsWith("Applies: "))).not.toHaveLength(0)
+  expect(names.filter((name) => name.startsWith("Applies: "))).toEqual([])
 })
 
 const litReach = (props: object) => {

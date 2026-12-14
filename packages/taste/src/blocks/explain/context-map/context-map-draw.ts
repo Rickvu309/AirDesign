@@ -1,15 +1,12 @@
 import type { Child } from "../../../tree/index.js"
 import type { Context } from "./sample.js"
 import type { Kit } from "../../../parts/index.js"
-import type { LegendEntry } from "../../../parts/index.js"
 import { type Box, cellsFrame, gridCell, placed } from "../../../families/services/index.js"
 import { type ContextMap, type Link, type Role, relations, roles } from "./context-map-model.js"
 
 type Sizes = ReturnType<typeof sizesOf>
 
-export type Given = Readonly<
-  Record<"pad" | "tag" | "gap" | "gapMost" | "card" | "cardLeast" | "row" | "keyGap", number>
->
+export type Given = Readonly<Record<"pad" | "tag" | "gap" | "gapMost" | "card" | "cardLeast" | "row", number>>
 
 function sizesOf(kit: Kit, given: Given, room: number, map: ContextMap) {
   const { columns, rows } = map.grid
@@ -204,6 +201,52 @@ function linkMarks(kit: Kit, map: Lit, link: Link, sizes: Sizes): readonly Child
   return marks
 }
 
+function expansionOf(map: ContextMap) {
+  const used = new Set(map.links.flatMap(({ up, down }) => [...up, ...down]))
+  const asymmetric = map.links.some(({ symmetric }) => !symmetric)
+  const words = [
+    ...(asymmetric ? ["Upstream (U)", "Downstream (D)"] : []),
+    ...(["upstream", "downstream"] as const).flatMap((side) =>
+      (Object.keys(roles) as Role[])
+        .filter((role) => used.has(role) && roles[role].side === side)
+        .map((role) => roles[role].words),
+    ),
+  ]
+  return words.map((each, at) => (at === 0 ? each : each.charAt(0).toLowerCase() + each.slice(1))).join(", ")
+}
+
+function expansion(kit: Kit, map: Lit, sizes: Sizes): { readonly mark: Child; readonly below: number } | undefined {
+  const words = expansionOf(map)
+  if (words === "") return undefined
+  const sideways = (link: Link) => !link.symmetric && rowOf(map, link) !== undefined
+  const first = map.lit !== undefined && sideways(map.lit) ? map.lit : map.links.find(sideways)
+  const { tag, line } = sizes
+  const place = (x: number, y: number, w: number) => {
+    const h = Math.ceil(kit.labelSize(words, "caption", w).h)
+    return { box: { x, y, w, h }, h }
+  }
+  const under = () => {
+    const at = place(0, sizes.h + 2 * tag, sizes.w)
+    return { at, below: at.h + 2 * tag }
+  }
+  const beside = () => {
+    if (first === undefined) return undefined
+    const [a, b] = first.ends
+    const [one, two] = [boxOf(map, a, sizes), boxOf(map, b, sizes)]
+    const [near, far] = one.x < two.x ? [one, two] : [two, one]
+    const left = near.x + near.w + tag
+    const at = place(left, near.y + near.h / 2 + tag + line + tag, far.x - tag - left)
+    const floor = near.y + near.h + (near.y + near.h < sizes.h ? sizes.rowGap - tag : tag + at.h)
+    if (at.box.y + at.h > floor || at.h > (line + 1) * kit.number("{sizing.contextMap.besideLines}")) return undefined
+    return { at, below: Math.max(0, at.box.y + at.h - sizes.h) }
+  }
+  const { at, below } = beside() ?? under()
+  return {
+    mark: placed(kit, "label", { name: "Tag words", text: words, size: "caption", emphasis: "muted" }, at.box),
+    below,
+  }
+}
+
 export function drawMap(
   kit: Kit,
   given: Given,
@@ -214,51 +257,15 @@ export function drawMap(
 ) {
   const map: Lit = { ...plain, lit: litOf(plain, focus, refuse) }
   const sizes = sizesOf(kit, given, room, map)
+  const words = expansion(kit, map, sizes)
   const children = [
     ...map.contexts.map((context) => card(context, boxOf(map, context.name.trim(), sizes), sizes.style)),
     ...map.links.flatMap((link) => linkMarks(kit, map, link, sizes)),
+    ...(words === undefined ? [] : [words.mark]),
   ]
-  return { frame: cellsFrame("Context map", sizes.w, sizes.h, children), w: sizes.w }
+  return { frame: cellsFrame("Context map", sizes.w, sizes.h + (words?.below ?? 0), children), w: sizes.w }
 }
 
 export function widthOf(kit: Kit, given: Given, map: ContextMap) {
   return sizesOf(kit, given, 0, map).w
-}
-
-export function keyOf(kit: Kit, given: Given, map: ContextMap): Child {
-  const used = new Set(map.links.flatMap(({ up, down }) => [...up, ...down]))
-  const asymmetric = map.links.some(({ symmetric }) => !symmetric)
-  const text = (key: string, words: string) => ({ part: "text" as const, key, words })
-  const sides = (["upstream", "downstream"] as const).map((side) =>
-    (Object.keys(roles) as Role[])
-      .filter((role) => used.has(role) && roles[role].side === side)
-      .map((role) => text(roles[role].code, roles[role].words)),
-  )
-  const columns: (readonly [string, readonly LegendEntry[]])[] = [
-    ["Key", asymmetric ? [text("U", "Upstream (U)"), text("D", "Downstream (D)")] : []],
-    ["Key: upstream roles", sides[0]!],
-    ["Key: downstream roles", sides[1]!],
-  ]
-  return {
-    type: "frame",
-    name: "Keys",
-    props: {
-      sizing: { w: "hug", h: "hug" },
-      layout: {
-        mode: "row",
-        gap: given.keyGap,
-        padding: { t: 0, r: 0, b: 0, l: 0 },
-        align: "top-left",
-      },
-    },
-    children: columns
-      .filter(([, entries]) => entries.length > 0)
-      .map(([name, entries]) =>
-        kit.part(
-          "legend",
-          { name, entries, flow: "column", sampleSize: "diagram" },
-          { sizing: { w: "hug", h: "hug" } },
-        ),
-      ),
-  }
 }
