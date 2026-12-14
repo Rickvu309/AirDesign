@@ -23,9 +23,10 @@ import { layerClash } from "./layer-clash.js"
 import { type Dash, dashedLines } from "./zone-dashes.js"
 import { posterLayout, type PosterOptions } from "./zone-poster.js"
 import { checkPath } from "./zone-path.js"
-import { type Channel, connect, linkRoom, zoneArrows, type ZoneLink } from "./zone-links.js"
+import { type Channel, connect, type Leg, linkRoom, zoneArrows, type ZoneLink } from "./zone-links.js"
 import { checkLinks } from "./zone-check-links.js"
 import { routeIn } from "./zone-route.js"
+import { stepOnLine } from "../labels/index.js"
 export { checkLinks } from "./zone-check-links.js"
 
 export type { ZoneLink } from "./zone-links.js"
@@ -37,6 +38,13 @@ export type ZonePart = Item<
 export type Zone = Item<"name" | "icon", "within" | "does" | "kind">
 
 export type Refuse = (field: string, note: string) => never
+export type WalkStep = {
+  readonly from: string
+  readonly to: string
+  readonly number: number
+  readonly action: string
+  readonly protocol: string
+}
 export type LayerLimits = { readonly most: number; readonly across: number }
 export type KeyFor = (name: string) => string
 
@@ -153,7 +161,7 @@ export function zoneLayout(
   {
     parts,
     zones,
-    links,
+    links: linksGiven,
     path: given = [],
     limits,
     growth,
@@ -179,8 +187,10 @@ export function zoneLayout(
     hops = [],
     offline = [],
     route,
+    steps = [],
     refuse,
   }: {
+    readonly steps?: readonly WalkStep[]
     readonly needsOver?: boolean
     readonly headRoom?: number
     readonly spreadPorts?: boolean
@@ -214,6 +224,11 @@ export function zoneLayout(
   kit: Kit,
 ): { readonly child: LayoutFrame; readonly lanes: ReadonlyMap<string, readonly Channel[]> } {
   const fields = fieldsGiven && form === "slide" && kit.number("{sizing.zoneService.fields}") > 0
+  const walkRoom = fields && steps.length > 0 ? kit.number("{space.300}") : 0
+  const walk = steps.map((step) => ({ ...step, action: inLines(step.action, kit.number(stepLines)) }))
+  const said = (link: ZoneLink) =>
+    walk.filter(({ from, to }) => from === link.from.trim() && to === link.to.trim()).map(({ action }) => action)
+  const links = linksGiven.map((link) => (said(link).length === 0 ? link : { ...link, says: said(link).join("\n") }))
   const layers = layersOf(parts, limits, refuse)
   const crowded = layers.some((layer) => parts.filter((part) => part.layer.trim() === layer).length > 1)
   const rowed = fields && (crowded || tile === "row") && kit.number("{sizing.zoneService.stack}") === 0
@@ -395,9 +410,10 @@ export function zoneLayout(
         ? new Set(layers.filter((layer) => parts.filter((part) => part.layer.trim() === layer).length === 1))
         : new Set(),
       fields,
+      walkRoom,
     )
     const clear = bands.length === 0 ? gutters : bandGutters(gutters, inset)
-    const { lines, lanes, short } = zoneArrows(
+    const { lines, lanes, short, legs } = zoneArrows(
       {
         cables: across,
         parts,
@@ -411,11 +427,22 @@ export function zoneLayout(
         spread: spreadPorts,
         visual,
         nearSource: fields,
+        ...(walkRoom > 0
+          ? {
+              rowPitch:
+                height +
+                walkRoom +
+                (zones.length === 0 ? 2 * kit.number("{sizing.zoneService.rowGap}") : kit.number("{gap.group}")),
+            }
+          : {}),
         ...(tiled
           ? {
               tile: {
                 side: serviceLook(kit, compact ? "compact" : "spacious").tile,
-                pitch: height + (compact ? kit.number("{gap.related}") : 2 * kit.number("{sizing.zoneService.rowGap}")),
+                pitch:
+                  height +
+                  walkRoom +
+                  (compact ? kit.number("{gap.related}") : 2 * kit.number("{sizing.zoneService.rowGap}")),
               },
             }
           : fields && stacks === undefined
@@ -424,6 +451,7 @@ export function zoneLayout(
                   side: height,
                   pitch:
                     height +
+                    walkRoom +
                     (zones.length === 0 ? 2 * kit.number("{sizing.zoneService.rowGap}") : kit.number("{gap.group}")),
                 },
               }
@@ -440,7 +468,7 @@ export function zoneLayout(
       },
       kit,
     )
-    return { card, row, height, stacks, child, columns, zoneSides, cardTop, lines, lanes, short }
+    return { card, row, height, stacks, child, columns, zoneSides, cardTop, lines, lanes, short, legs }
   }
   let laid = pass(roomy)
   for (let tries = 0; tries < fixedFacts.bandWideningPasses && laid.short.size > 0; tries++) {
@@ -456,7 +484,16 @@ export function zoneLayout(
   )
   const lightUp = (drawn: readonly Child[]) =>
     tiled || anatomy ? litLines(drawn, { links, path: emphasisePath ? path : [], hops, offline, keyFor }) : drawn
-  const lines = lightUp(dashedLines(laid.lines, dashes))
+  const walked = walkMarks(walk, laid.legs, cardTop, keyFor, kit)
+  const lines = lightUp(dashedLines(laid.lines, dashes)).map((line) =>
+    walked.links.has(line.name) && line.type === "shape" && "props" in line && line.props !== undefined
+      ? drawBlock({
+          type: line.type,
+          name: line.name,
+          props: Object.fromEntries(Object.entries(line.props).filter(([key]) => key !== "text")),
+        } as TemplateNode)
+      : line,
+  )
   const held =
     fields && stacks !== undefined
       ? (band: string, field: { readonly x: number; readonly y: number }) => {
@@ -500,7 +537,7 @@ export function zoneLayout(
         )
   const drawing: LayoutFrame =
     bands.length === 0
-      ? { ...child, children: [...child.children, ...lines, ...upright] }
+      ? { ...child, children: [...child.children, ...lines, ...upright, ...walked.marks] }
       : {
           type: "frame",
           name: "System",
@@ -510,4 +547,52 @@ export function zoneLayout(
             : [child, ...frames, ...lines, ...upright],
         }
   return { child: drawing, lanes }
+}
+
+const stepLines = "{sizing.zoneService.stepLines}"
+
+function inLines(words: string, most: number): string {
+  const each = words.trim().split(/\s+/u)
+  if (most < 2 || each.length < 2) return words.trim()
+  const half = words.trim().length / 2
+  let split = 1
+  for (let at = 1; at < each.length; at += 1)
+    if (Math.abs(each.slice(0, at).join(" ").length - half) < Math.abs(each.slice(0, split).join(" ").length - half))
+      split = at
+  return `${each.slice(0, split).join(" ")}\n${each.slice(split).join(" ")}`
+}
+
+function walkMarks(
+  steps: readonly WalkStep[],
+  legs: ReadonlyMap<string, Leg>,
+  top: number,
+  keyFor: KeyFor,
+  kit: Kit,
+): { readonly links: ReadonlySet<string>; readonly marks: readonly Child[] } {
+  const links = new Set<string>()
+  const counted = new Map<string, number>()
+  const pitch = kit.number("{part.marker-number.step}") + 2 * kit.number("{part.marker-number.step.ring}")
+  const marks = steps.flatMap(({ from, to, number, action, protocol }) => {
+    const name = `${keyFor(from)} to ${keyFor(to)}`
+    const leg = legs.get(name)
+    if (leg === undefined) return []
+    links.add(name)
+    const nth = counted.get(name) ?? 0
+    counted.set(name, nth + 1)
+    const upright = Math.abs(leg.to - leg.from) >= pitch + 2 * kit.number("{space.100}")
+    const toward = Math.sign(leg.end - leg.x) || 1
+    const shift = nth * pitch
+    return stepOnLine(kit, {
+      name: `Step ${String(number)}`,
+      number,
+      at: upright
+        ? { x: leg.x, y: top + (leg.from + leg.to) / 2 + shift * Math.sign(leg.to - leg.from) }
+        : { x: (leg.from === leg.to ? leg.x : (leg.x + leg.end) / 2) + shift * toward, y: top + leg.to },
+      leg: upright ? "upright" : "level",
+      open: toward > 0 ? "right" : "left",
+      action,
+      protocol,
+    })
+  })
+  return { links, marks }
 }

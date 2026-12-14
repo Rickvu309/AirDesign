@@ -23,13 +23,16 @@ export function zonedSystem(
   stacks?: StackRows,
   lone: ReadonlySet<string> = new Set(),
   fields = false,
+  least = 0,
 ) {
   const inset = kit.number("{part.boundary.zone.inset}")
   const heading = kit.number("{part.boundary.zone.icon}") + kit.number("{part.boundary.zone.gap}")
   const depthOf = ({ members }: Row): number =>
     Math.max(0, ...members.map(({ member, inner }) => (member.kind === "zone" ? 1 + depthOf(inner) : 0)))
   const deepest = depthOf(row)
-  const cardTop = Math.max(heading, deepest * (inset + heading))
+  const room =
+    fields && stacks === undefined && deepest > 0 ? Math.max(least, kit.number("{sizing.zoneService.fieldRoom}")) : 0
+  const cardTop = Math.max(heading, deepest * (inset + heading)) + room
   const gutters = new Map<number, Gutter>()
   const columns = new Map<number, Gutter>()
   const zoneSides = new Map<string, Gutter>()
@@ -89,9 +92,11 @@ export function zonedSystem(
                 mode: "column",
                 gap:
                   grouping === "band"
-                    ? 2 * kit.number("{sizing.zoneService.rowGap}")
-                    : kit.space(grouping === "compact" ? "{gap.related}" : "{gap.group}"),
-                padding: { ...flat, t: depth === 0 ? 0 : lower },
+                    ? 2 * kit.number("{sizing.zoneService.rowGap}") + least
+                    : least > 0
+                      ? kit.number(grouping === "compact" ? "{gap.related}" : "{gap.group}") + least
+                      : kit.space(grouping === "compact" ? "{gap.related}" : "{gap.group}"),
+                padding: { ...flat, t: depth === 0 ? 0 : lower, b: depth === 0 ? 0 : room },
                 align: "top-left",
               },
             } satisfies Place)

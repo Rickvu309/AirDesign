@@ -18,20 +18,18 @@ type Slide = {
 }
 
 export function dynamicSlide({ parts, zones, links, steps, scope, title, caption, limits }: Slide, kit: Kit) {
-  const told = (from: string, to: string) =>
+  const same = (one: string, two: string) => one.trim() === two.trim()
+  const local = (name: string) =>
     steps.flatMap((step, at) =>
-      step.from.trim() === from.trim() && step.to.trim() === to.trim()
-        ? [`${String(at + 1)}  ${step.does.trim()}`]
-        : [],
+      same(step.from, name) && same(step.to, name) ? [`${String(at + 1)}  ${step.does.trim()}`] : [],
     )
-  const local = (name: string) => told(name, name)
-  const numbered = links.map((link) => {
-    const words = told(link.from, link.to)
-    return words.length === 0 ? link : { ...link, says: words.join(", ") }
+  const walk = steps.flatMap(({ from, to, does }, at) => {
+    const link = links.find((each) => same(each.from, from) && same(each.to, to))
+    return link === undefined || same(from, to)
+      ? []
+      : [{ from: from.trim(), to: to.trim(), number: at + 1, action: does.trim(), protocol: link.over.trim() }]
   })
-  const lit = links.filter(({ from, to }) =>
-    steps.some((step) => step.from.trim() === from.trim() && step.to.trim() === to.trim()),
-  )
+  const lit = links.filter(({ from, to }) => walk.some((step) => same(step.from, from) && same(step.to, to)))
   const drawn = parts.map((part) => {
     const kind = part.type.trim().toLowerCase() === scope ? "" : part.type.trim()
     const checks = local(part.name)
@@ -46,12 +44,13 @@ export function dynamicSlide({ parts, zones, links, steps, scope, title, caption
     {
       parts: drawn,
       zones,
-      links: numbered,
+      links,
       limits,
       growth: kit.number("{sizing.dynamicView.growth}"),
       routing: "lanes",
       fields: true,
       hops: lit,
+      steps: walk,
       shaded: [...new Set(lit.flatMap(({ from, to }) => [from.trim(), to.trim()]))],
       needsOver: false,
       refuse,
