@@ -403,7 +403,7 @@ const makers: Readonly<Record<string, (shape: Shape, emit: Emit) => void>> = {
 export function triangulate(
   raw: unknown,
   emit: (a: Vertex, b: Vertex, c: Vertex) => void,
-  room = sceneTriangleRoom,
+  room: number = sceneTriangleRoom,
 ): void {
   useTriangleRoom(room)
   if (!isShape(raw)) refuse("give each shape as an object with a kind")
