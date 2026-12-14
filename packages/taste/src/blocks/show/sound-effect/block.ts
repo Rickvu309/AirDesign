@@ -136,6 +136,7 @@ export const soundEffect = defineBlock({
   },
   variants: [],
   fitWidth: true,
+  growsToMinimum: true,
   fitHeight: true,
   build: (props, kit, _form, width, height): LayoutFrame => {
     const sound = letterSound(props, lookOf(kit))

@@ -28,6 +28,7 @@ describe("the taste entry", () => {
       "fitAt",
       "fitMeasure",
       "formats",
+      "growthOf",
       "guide",
       "guides",
       "headlineProblems",

@@ -1,11 +1,11 @@
 import * as doom from "@airdesign/doom"
-import { block, BlockPropertyError, nearestOf, spareHeld, variablesOf } from "@airdesign/taste"
+import { block, BlockPropertyError, growthOf, nearestOf, spareHeld, variablesOf } from "@airdesign/taste"
 
 import { refused } from "../answer.js"
 import { handBackIfDrawn } from "../call-budget.js"
 import { blockPictures, expanded, roomOf } from "../block-edit.js"
 import { blockFreeBox, freeBelow, spareBack, underTitle } from "../block-free-box.js"
-import { belowMinimum } from "../box-minimum.js"
+import { belowMinimum, grownNote, grownToMinimum, leastSizing, roomOfParent } from "../box-minimum.js"
 import { deckPicturesAndIcons, deckPlace, drawnFromDeck } from "../deck-redraw.js"
 import { blockIconRefusal } from "../icon-names.js"
 import { pasteBox } from "../kit-paste.js"
@@ -37,8 +37,8 @@ async function insertBlock(at: OperationContext, fields: Readonly<Record<string,
   if (typeof name === "string" && drawnFromDeck({ block: name, props: {} })) return insertDeckBlock(at, fields)
   const near = nearestOf(name, asked)
   const props = await blockPictures(at, name, near.props)
-  const given = pasteBox(rawBox)
-  if ("fields" in given) at.refuse(given)
+  const pasted = pasteBox(rawBox)
+  if ("fields" in pasted) at.refuse(pasted)
   const drawn = (room?: Partial<doom.Props["box"]>, free?: number, top = false) =>
     expanded(at, "block", String(name), ({ theme, size, values }) =>
       block(name, props, {
@@ -60,6 +60,18 @@ async function insertBlock(at: OperationContext, fields: Readonly<Record<string,
       throw error
     }
   }
+  const least =
+    pasted.box === undefined || !growthOf(name)
+      ? undefined
+      : grownToMinimum(
+          leastSizing(
+            (w) => (tried(w === undefined ? undefined : { w })?.props as Partial<doom.Props> | undefined)?.sizing,
+            pasted.box.w,
+          ),
+          pasted.box,
+          roomOfParent(at.view, into.id),
+        )
+  const given = least === undefined ? pasted : { box: least }
   let natural: doom.TreeNode | undefined
   const own = () => (natural ??= drawn())
   const free = async () => {
@@ -101,7 +113,10 @@ async function insertBlock(at: OperationContext, fields: Readonly<Record<string,
   const short = belowMinimum(String(name), (piece.props as Partial<doom.Props>).sizing, box, layout)
   if (short !== undefined) at.refuse(short)
   const added = roots(at, await at.step({ op: "paste", parent: into.id, piece, box }))
-  at.swapped(near.notes)
+  at.swapped([
+    ...near.notes,
+    ...(least === undefined || added[0] === undefined ? [] : [grownNote(String(name), added[0], box)]),
+  ])
   return added
 }
 

@@ -54,7 +54,7 @@ describe("an agent letters a panel with balloons", () => {
     expect(JSON.stringify(set.fields)).toContain("off-font")
   })
 
-  it("lands in a bench-sized box and refuses only a box too small, naming it and offering a shorter line", async () => {
+  it("lands in a bench-sized box and grows a box too small to the least that draws, naming it", async () => {
     const by = agent()
     const { deck } = (await by.execute('createDeck({ style: "consulting" })')).fields
     const at = (box: string, text: string) =>
@@ -66,13 +66,11 @@ describe("an agent letters a panel with balloons", () => {
     const small = JSON.stringify(
       (await at("{ x: 40, y: 40, w: 120, h: 60 }", "Mỗi năm vào đêm này, biển lại đưa mẹ về.")).fields,
     )
-    expect(small, small).toMatch(
-      /balloon(: give a box| is) at least \d{1,7} px (wide|tall)\.( Give box\.[wh] of \d{1,7} or more\.)? Or shorten the line\./,
-    )
-    expect(small, small).not.toMatch(/items/)
+    expect(small, small).toMatch(/"ok":true/)
+    expect(small, small).toMatch(/balloon \S+ grew to box \{ x: \d{1,7}, y: \d{1,7}, w: \d{1,7}, h: \d{1,7} \}/)
   })
 
-  it("lands a caption or a line in a flat box, and names the height a box too short needs", async () => {
+  it("lands a caption or a line in a flat box, and grows a box too short to the height it needs", async () => {
     const by = agent()
     const { deck } = (await by.execute('createDeck({ style: "consulting" })')).fields
     const at = (box: string, text: string, style: string, tail = "[]") =>
@@ -85,14 +83,13 @@ describe("an agent letters a panel with balloons", () => {
     expect((await at("{ x: 20, y: 200, w: 138, h: 119 }", "Let's go home.", "speech", "[-15, 126]")).ok).toBe(true)
     expect((await at("{ x: 20, y: 400, w: 351, h: 68 }", "Finally, lunch!", "speech", "[-156, 44]")).ok).toBe(true)
     const short = await at("{ x: 20, y: 400, w: 351, h: 30 }", "Finally, lunch!", "speech", "[-156, 44]")
-    expect(short.fields).toMatchObject({ field: "box.h" })
-    expect(String(short.fields.note)).toMatch(
-      /balloon is at least 4\d px tall at this width\. Give box\.h of 4\d or more\./,
-    )
+    expect(short.ok).toBe(true)
+    expect(String(short.fields.note)).toMatch(/grew to box \{ x: 20, y: 39\d, w: 351, h: 4\d \}/)
     const placed = await at("{ x: 20, y: 400, w: 351, h: 89 }", "Finally, lunch!", "speech", "[-156, 44]")
     expect(placed.ok).toBe(true)
     const narrowed = await by.execute(`update({ target: "${String(placed.fields.result)}", box: { w: 90 } })`, deck)
-    expect(narrowed.ok).toBe(false)
+    expect(narrowed.ok).toBe(true)
+    expect(String(narrowed.fields.note)).toContain(`balloon ${String(placed.fields.result)} grew to box`)
   })
 
   it("relettering refits the words in the filled balloon, and undo brings back the first words", async () => {

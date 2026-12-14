@@ -1,9 +1,79 @@
 import * as doom from "@airdesign/doom"
-import { blockOf, fitAt, variablesOf } from "@airdesign/taste"
+import { blockOf, fitAt, growthOf, variablesOf } from "@airdesign/taste"
 
 import { refused, type Answer } from "./answer.js"
 
 type Size = { readonly w?: number; readonly h?: number }
+type Placed = Size & { readonly x?: number; readonly y?: number }
+
+function grownStart(start: number, length: number, least: number, room: number | undefined): number {
+  const centred = Math.round(start - (least - length) / 2)
+  if (room === undefined) return centred
+  const [low, high] = [Math.min(start, 0), Math.max(start + length, room)]
+  return high - least < low ? centred : Math.min(Math.max(centred, low), high - least)
+}
+
+export function roomOfParent(view: doom.Doom, id: doom.NodeId | undefined): Size {
+  const box = doom.propOf(view.nodes.get(id as doom.NodeId), "box")
+  return box ?? doom.deckOf(view).size
+}
+
+export function grownToMinimum<B extends Placed>(
+  sizing: doom.Props["sizing"] | undefined,
+  box: B,
+  room: Size,
+): B | undefined {
+  const leastOf = (given: number | undefined, least: number | undefined) =>
+    given !== undefined && least !== undefined && given < least ? least : given
+  const [w, h] = [leastOf(box.w, sizing?.minW), leastOf(box.h, sizing?.minH)]
+  if (w === box.w && h === box.h) return undefined
+  const along = (start: number | undefined, length: number | undefined, least: number | undefined, space?: number) =>
+    start === undefined || length === undefined || least === undefined || least === length
+      ? start
+      : grownStart(start, length, least, space)
+  return {
+    ...box,
+    ...(w === undefined ? {} : { w }),
+    ...(h === undefined ? {} : { h }),
+    ...(box.x === undefined ? {} : { x: along(box.x, box.w, w, room.w) }),
+    ...(box.y === undefined ? {} : { y: along(box.y, box.h, h, room.h) }),
+  }
+}
+
+type Sizing = doom.Props["sizing"] | undefined
+
+export function leastSizing(sizingAt: (w?: number) => Sizing, w: number | undefined): Sizing {
+  const at = sizingAt(w)
+  if (at !== undefined || w === undefined) return at
+  const least = sizingAt()?.minW
+  return least === undefined || least <= w ? undefined : sizingAt(least)
+}
+
+export function grownNote(block: string, id: string, box: Placed): string {
+  const sides = (["x", "y", "w", "h"] as const).flatMap((key) =>
+    box[key] === undefined ? [] : [`${key}: ${String(box[key])}`],
+  )
+  return `${block} ${id} grew to box { ${sides.join(", ")} }, the least it draws in.`
+}
+
+export function grownResize(
+  view: doom.Doom,
+  intent: doom.Intent,
+): { readonly intent: doom.Intent; readonly note: string } | undefined {
+  if (intent.op !== "update" || intent.box === undefined) return undefined
+  const node = view.nodes.get(intent.target as doom.NodeId)
+  const [block, was] = [doom.propOf(node, "origin")?.block, doom.propOf(node, "box")]
+  if (node === undefined || block === undefined || was === undefined || !growthOf(block)) return undefined
+  const given = Object.fromEntries(Object.entries(intent.box).filter(([, value]) => typeof value === "number"))
+  const asked = { ...was, ...given }
+  const least = grownToMinimum(doom.propOf(node, "sizing"), asked, roomOfParent(view, doom.parentOf(node)?.id)) ?? asked
+  const fits = fitAt(view, node.id, least)
+  if (fits === undefined || (fits.w === asked.w && fits.h === asked.h)) return undefined
+  return {
+    intent: { ...intent, box: { ...intent.box, x: fits.x, y: fits.y, w: fits.w, h: fits.h } },
+    note: grownNote(block, node.id, fits),
+  }
+}
 
 const sides = [
   { side: "w", limit: "minW", word: "wide" },

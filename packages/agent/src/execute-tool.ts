@@ -409,7 +409,9 @@ async function executeOn(
   const note = [
     ...(dropped === undefined ? [] : [`This deck has no run "${dropped}", so the call ran without it.`]),
     leadOf(landed, plan.shared === true),
-    ...(plan.swapped.length === 0 ? [] : [`${plan.swapped.join(" ")} Change one with update({ target, props }).`]),
+    ...(plan.swapped.length === 0
+      ? []
+      : [`${plan.swapped.join(" ")} Change one with update({ target, props }) or update({ target, box }).`]),
     ...(landed === undefined ? [] : problemsNote(landed.problems)),
     ...(runId === undefined ? [] : ["Send runId with your next call, and to airdesign_stop_run when you are done."]),
     ...shots.notes,
