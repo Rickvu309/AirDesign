@@ -53,11 +53,12 @@ export function skirtOf(skirt: Skirt, skeleton: Skeleton, view: View, light: num
   const rx = Math.max(skirt.flare * girth * drop, spread + girth * k.room)
   const rz = girth * (skirt.flare * k.depth + (k.lap - skirt.flare * k.depth) * level)
   const count = skirt.pleats * 2
+  const pleated = (skirt.tuck ?? k.tuck) < 1
   const rim = Array.from({ length: count + 1 }, (_, i) => {
     const a = (i / count) * Math.PI * 2
     const [c, s] = [Math.cos(a), Math.sin(a)]
-    const inner = i % 2 === 1
-    const tuck = inner ? k.tuck : 1
+    const inner = pleated && i % 2 === 1
+    const tuck = inner ? (skirt.tuck ?? k.tuck) : 1
     const share = (c + 1) * k.half
     const centre = lerp(right.at, left.at, share)
     const front = lerp(right.front, left.front, share)
@@ -94,7 +95,7 @@ export function skirtOf(skirt: Skirt, skeleton: Skeleton, view: View, light: num
     const shade = dark.length === 0 ? "" : combinePaths("intersect", [union(dark), d], fine)
     if (shade.length > k.traced) strokes.push({ name: "Skirt shadow", d: shade, fill: darker(skirt.paint) })
   }
-  for (const { at } of panels.filter(({ at, i }) => i % 2 === 1 && at.facing > k.pleat))
+  for (const { at } of panels.filter(({ at, i }) => pleated && i % 2 === 1 && at.facing > k.pleat))
     strokes.push({ name: "Pleat", d: `M${at.top.join(" ")}L${at.low.join(" ")}`, stroke: "ink" })
   return strokes
 }

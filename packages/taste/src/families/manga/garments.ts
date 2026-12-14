@@ -22,7 +22,13 @@ import { type Skeleton, sides } from "./skeleton.js"
 import { skirtOf } from "./skirt.js"
 import { type Flat, type Vec3, type View, apply, flat, plus, project } from "./view.js"
 
-type Top = { readonly sleeve: number; readonly ease: number; readonly hem: number; readonly paint: Paint }
+type Top = {
+  readonly sleeve: number
+  readonly ease: number
+  readonly hem: number
+  readonly paint: Paint
+  readonly tails?: readonly string[]
+}
 export type Bottom =
   | {
       readonly kind: "skirt"
@@ -31,6 +37,7 @@ export type Bottom =
       readonly flare: number
       readonly length: number
       readonly pleats: number
+      readonly tuck?: number
     }
   | { readonly kind: "trousers"; readonly paint: Paint; readonly ease: number; readonly hem: number }
 export type Clothes = { readonly top?: Top; readonly bottom?: Bottom }
@@ -239,7 +246,10 @@ export function clothe(
       }),
     )
     const whole = softened(
-      closed(eased(union([take("Chest"), take("Waist"), lap, ...caps]), top?.ease ?? 0), girth * g.round),
+      closed(
+        eased(union([take("Chest"), take("Waist"), lap, ...caps, ...(top?.tails ?? []).map(take)]), top?.ease ?? 0),
+        girth * g.round,
+      ),
       girth * g.round,
     )
     const opened = cut(whole, collar)
@@ -325,6 +335,7 @@ export function clothe(
   }
   const gone = new Set([
     "Waist",
+    ...(top?.tails ?? []),
     ...sides.flatMap((s) => [
       `${s === "left" ? "Left" : "Right"} upper arm`,
       `${s === "left" ? "Left" : "Right"} thigh`,

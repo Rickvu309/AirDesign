@@ -83,6 +83,11 @@ export const cuts = {
       "M-30 -30Q-22 -50 5 -47Q-21 -48 -30 -30ZM-21 -36Q-8 -50 21 -43Q-10 -48 -21 -36ZM-8 -34Q10 -33 19 -25Q6 -33 -8 -34Z",
     fly: "M-28 -39Q-16 -55 3 -55M20 -46Q39 -44 46 -32",
   },
+  bun: {
+    ...tied,
+    fringe: "Q32 -9 30 14L28 0Q22 -16 4 -24L10 -15Q-6 -22 -14 -33Q-14 -20 -22 -8L-24 -16Q-30 -6 -30 14Q-35 -3 -37 -10",
+    fly: "M-8 -46Q-2 -36 -18 -22M-30 -11Q-34 8 -28 20M24 -26Q36 2 27 24",
+  },
   braid: {
     ...tied,
     fringe: temple + parted + returnLock,
@@ -103,3 +108,4 @@ export const stubble =
   "M-37 -19L-36 -12L-35 -17ZM-32 -19L-32 -11L-30 -17ZM-27 -19L-28 -13L-25 -18ZM-24 -19L-23 -11L-22 -17ZM-19 -18L-20 -9L-17 -16ZM-16 -18L-14 -13L-14 -18ZM-11 -18L-12 -10L-9 -16ZM-7 -18L-6 -12L-5 -17ZM-34 -11L-35 -7L-33 -10ZM-26 -10L-25 -6L-25 -11ZM-15 -9L-16 -5L-14 -8ZM-32 -6L-32 -3L-31 -5ZM-22 -5L-21 -2L-21 -6Z"
 
 export { default as rig } from "./hair.json" with { type: "json" }
+export { bun as knot } from "./ties.js"

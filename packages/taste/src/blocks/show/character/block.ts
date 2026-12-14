@@ -37,7 +37,7 @@ const lookNames = {
   hairInk: hairInks,
 } as const
 const lookDefault = { build: "teen", hair: "bob", eyes: "round", outfit: "school", hairInk: "black" } as const
-const look = keyed(lookNames, lookDefault)
+const look = keyed(lookNames, lookDefault, { outfit: characterAliases.outfit, hair: characterAliases.hair })
 
 const isJoints = (value: unknown) =>
   isObject(value) &&
