@@ -43,16 +43,16 @@ add("Starch granule","starch",{kind:"sphere",radius:1,segments:32},[12,face,-12]
 add("Chloroplast DNA","dna",{kind:"torus",radius:3,tube:0.7,segments:32},[-8,face,12],{rotate:[90,0,0]});
 add("Ribosomes","ribosome",{kind:"sphere",radius:1,segments:12},[-16,face,-10],{repeat:{count:4,step:[3,0,-1.2]}});
 add("Calvin cycle","carbon",{kind:"arrow",arc:[7,300],radius:0.8,head:4},[0,face+1.5,0],{rotate:[90,0,0]});
-add("Sunlight","light",{kind:"arrow",radius:1.2,points:[[-40,40,42],[-30,20,26],[-24,face+3,15]]});
+add("Sunlight","light",{kind:"arrow",radius:1.2,points:[[-78,30,4],[-60,14,8],[-42,face+3,9]]});
 add("ATP and NADPH","energy",{kind:"arrow",radius:0.6,head:3,points:[[-18,face+2,6],[-12,face+2,5],[-7.5,face+2,3]]});
 add("Carbon dioxide in","carbon",{kind:"arrow",radius:0.8,points:[[30,30,38],[12,14,22],[2,face+3,9]]});
 add("Sugar to starch","energy",{kind:"arrow",radius:0.6,head:3,points:[[2,face+2,-6.5],[5,face+2,-8.5],[8,face+2,-10.5]]});
 const pins = [
   {on:"Outer membrane",label:"Outer membrane"},
   {on:"Inner membrane",label:"Inner membrane"},
-  {on:"Granum 4",label:"Granum: a stack of thylakoids"},
-  {on:"Sunlight",label:"Light reactions in thylakoids make ATP, NADPH"},
-  {on:"Calvin cycle",label:"Calvin cycle in the stroma fixes CO2"},
+  {on:"Granum 1",label:"Grana: thylakoid stacks run the light reactions"},
+  {on:"Sunlight",label:"Sunlight drives them, making ATP and NADPH"},
+  {on:"Calvin cycle",label:"Calvin cycle in the stroma fixes carbon dioxide"},
   {on:"Starch granule",label:"Starch stores the sugar made"},
   {on:"Chloroplast DNA",label:"Own DNA and ribosomes"}
 ];
