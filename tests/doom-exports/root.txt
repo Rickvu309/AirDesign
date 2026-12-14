@@ -251,6 +251,7 @@ parentOf
 parseTheme
 pasteWrites
 pathFadeSteps
+pathHolds
 pathIslands
 pathLimit
 pathRibbon

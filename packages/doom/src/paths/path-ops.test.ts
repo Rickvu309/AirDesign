@@ -2,11 +2,24 @@ import { areaIdentities, pathArea } from "./testing/path-area.js"
 import { describe, expect, it } from "vitest"
 import { pathSegments } from "../layout/index.js"
 import { subpathsOf, windingAt } from "./flatten.js"
-import { clipPath, combinePaths, offsetPath, pathIslands, simplifyPath } from "./path-ops.js"
+import { clipPath, combinePaths, offsetPath, pathHolds, pathIslands, simplifyPath } from "./path-ops.js"
 
 const square = (x: number, y: number, s: number) => `M${x} ${y}H${x + s}V${y + s}H${x}Z`
 const circle = (cx: number, cy: number, r: number) =>
   `M${cx - r} ${cy}A${r} ${r} 0 1 0 ${cx + r} ${cy}A${r} ${r} 0 1 0 ${cx - r} ${cy}Z`
+
+describe("pathHolds", () => {
+  it("tells points inside a curved outline from points outside it, holes included", () => {
+    const holds = pathHolds(combinePaths("subtract", [circle(50, 50, 40), circle(50, 50, 20)]))
+    expect([
+      holds({ x: 50, y: 15 }),
+      holds({ x: 50, y: 50 }),
+      holds({ x: 95, y: 50 }),
+      holds({ x: 21, y: 50 }),
+    ]).toEqual([true, false, false, true])
+    expect(pathHolds("")({ x: 0, y: 0 })).toBe(false)
+  })
+})
 
 describe("combinePaths", () => {
   it("adds, cuts, overlaps and excludes two squares that share part of an edge", () => {

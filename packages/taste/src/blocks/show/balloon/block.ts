@@ -20,6 +20,8 @@ import {
   letteringFacts,
   lookNames,
   naturalSize,
+  stressOf,
+  stressRuns,
 } from "../../../families/lettering/index.js"
 
 const looks = {
@@ -116,11 +118,15 @@ const guidance = [
   "Style speech is a soft oval, thought a cloud with shrinking bubbles, shout a spiky burst in capitals, whisper a dashed oval, radio a jagged outline for a phone or speaker, narration a square caption box with no tail.",
   "tail is the speaker's mouth as [x, y] from the box's top left. The tail runs to just short of the mouth and stays inside the box, so stretch the box toward the speaker until it reaches the mouth; a mouth outside the box ends the tail at the box edge. Leave tail [] for no tail. For a voice off panel, let the box touch the panel edge and point past it.",
   "then adds a second beat for the same speaker: a second balloon joined by a neck, below the first.",
+  'Wrap a word in ** to stress it in bold italic, as in "Lại **trễ** nữa!". Letter a panel\'s balloons in the order they are read: top before bottom, then in the direction the panels run. Findings name a balloon that covers a face or another balloon, or reads out of order, with the place to move it.',
   "To reletter, update props text; the balloon refits.",
 ].join("\n\n")
 
-const layer = (stroke: Stroke, height: number, letter: Letter | undefined, style: string, house: number) => {
+type Lettering = { readonly letter: Letter; readonly stress: ReturnType<typeof stressOf> }
+
+const layer = (stroke: Stroke, height: number, lettering: Lettering | undefined, style: string, house: number) => {
   const { x, y, w, h } = stroke.bounds
+  const letter = lettering?.letter
   const chars = letter?.lines.join("\n") ?? ""
   return drawBlock({
     type: "shape",
@@ -136,16 +142,15 @@ const layer = (stroke: Stroke, height: number, letter: Letter | undefined, style
         : {
             text: {
               chars,
-              spans: [
-                {
-                  end: chars.length,
-                  font: letteringFace,
-                  bold: true,
-                  size: letter.size === house ? letterAlias(style) : letter.size,
-                  color: paint.ink,
-                  ...(letter.upper ? { case: "upper" as const } : {}),
-                },
-              ],
+              spans: stressRuns(chars, lettering!.stress).map(({ end, stressed }) => ({
+                end,
+                font: letteringFace,
+                bold: true,
+                ...(stressed ? { italic: true } : {}),
+                size: letter.size === house ? letterAlias(style) : letter.size,
+                color: paint.ink,
+                ...(letter.upper ? { case: "upper" as const } : {}),
+              })),
               paras: letter.lines.map(() => ({ align: "center" as const, lineHeight: letter.leading / letter.size })),
               style: "body" as const,
               resize: "fixed" as const,
@@ -172,13 +177,20 @@ export const balloon = defineBlock({
   advice,
   minimum: ({ text: words, then, style }, _form, kit) => ({
     w: leastAt(
-      { text: words, then, size: letterOf(style, kit), least: leastOf(kit), style, tail: undefined },
+      {
+        text: stressOf(words).plain,
+        then: stressOf(then).plain,
+        size: letterOf(style, kit),
+        least: leastOf(kit),
+        style,
+        tail: undefined,
+      },
       lookOf(kit),
       0,
     ).w,
   }),
   props: {
-    text: text("Anh đến muộn rồi.", "the words in the balloon"),
+    text: text("Anh đến muộn rồi.", "the words in the balloon; wrap a word in ** to stress it"),
     then: text("", "a second beat for the same speaker in a joined balloon, or empty"),
     style: choice(balloonStyles, "speech"),
     tail: point,
@@ -201,7 +213,15 @@ export const balloon = defineBlock({
           `balloon: a balloon holds up to ${String(letteringFacts.mostCharacters)} characters and this has ${String([...value].length)}. Split the words into two balloons.`,
         )
     const look = lookOf(kit)
-    const ask = { text: words, then, size, least: leastOf(kit), style, tail: mouthOf(tail) }
+    const stress = [stressOf(words), stressOf(then)]
+    const ask = {
+      text: stress[0]!.plain,
+      then: stress[1]!.plain,
+      size,
+      least: leastOf(kit),
+      style,
+      tail: mouthOf(tail),
+    }
     const natural = width === undefined ? stretched(naturalSize(ask, look), kit) : naturalSize(ask, look)
     const { places } = letteringFacts
     const even = (value: number) => Math.round(value * places) / places
@@ -229,15 +249,16 @@ export const balloon = defineBlock({
     return plotFrame(
       "Balloon block",
       plot,
-      lettered.strokes.map((stroke) =>
-        layer(
+      lettered.strokes.map((stroke) => {
+        const at = lettered.letters.findIndex(({ on }) => on === stroke.name)
+        return layer(
           stroke,
           room.h,
-          lettered.letters.find(({ on }) => on === stroke.name),
+          at < 0 ? undefined : { letter: lettered.letters[at]!, stress: stress[at]! },
           style,
           size,
-        ),
-      ),
+        )
+      }),
     )
   },
 })

@@ -41,6 +41,13 @@ const redraw = (s, to, from) => {
 }
 `
 
+const balloonMove = (node: string, note: string) => {
+  const to = note.match(/to x (-?\d{1,5}), y (-?\d{1,5})(?: with tail \[(-?\d{1,5}), (-?\d{1,5})\])?/)
+  if (to === null) return undefined
+  const tail = to[3] === undefined ? "" : `\nupdate({ target: "${node}", props: { tail: [${to[3]}, ${to[4]!}] } })`
+  return `update({ target: "${node}", box: { x: ${to[1]!}, y: ${to[2]!} } })${tail}`
+}
+
 const slideOf = (note: string) => note.match(/slide \d+ \(([a-z0-9]+:\d+)\)/)![1]!
 
 type Figure = {
@@ -109,6 +116,12 @@ const follow: Record<string, Follow | string> = {
   "sound-cut": ({ node, note }) => {
     const to = note.match(/Move it to x (-?\d{1,5}), y (-?\d{1,5})/)
     return to === null ? undefined : `update({ target: "${node!}", box: { x: ${to[1]!}, y: ${to[2]!} } })`
+  },
+  "balloon-on-face": ({ node, note }) => balloonMove(node!, note),
+  "balloon-on-balloon": ({ node, note }) => balloonMove(node!, note),
+  "balloon-order": ({ node, note }) => {
+    const swap = note.match(/move it (to x .+?) and .+?\(([a-z0-9]+:\d{1,9})\) (to x .+?)\.$/)
+    return swap === null ? undefined : `${balloonMove(node!, swap[1]!)}\n${balloonMove(swap[2]!, swap[3]!)}`
   },
   "source-moves": ({ node, note }) => {
     const [, way, px] = note.match(/move it (down|up) (\d+) px/)!
