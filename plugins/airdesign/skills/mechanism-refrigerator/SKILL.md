@@ -44,7 +44,7 @@ const coil = (x0, x1, top, rows, gap) => {
 };
 const pipe = (name, material, points) => add(name, material, {kind:"tube", points, radius:3, smooth:false, segments:16});
 add("Compressor", "Shell", {kind:"lathe", profile:[[0, 0], [0, 32], [44, 32], [58, 22], [64, 0]], segments:48}, [120, 0, -120]);
-add("Compressor feet", "Shell", {kind:"box", size:[80, 50, 4], bevel:1}, [120, 0, -122]);
+add("Compressor feet", "Shell", {kind:"box", size:[2 * 40, 50, 4], bevel:1}, [120, 0, -122]);
 pipe("Discharge line", "Hot gas", [[120, 0, -56], [120, 0, 120], [110, 0, 120]]);
 coil(110, -90, 120, 5, 12);
 coil(-110, 10, -50, 5, 14);
@@ -58,8 +58,8 @@ add("Evaporator", "Cold mix", {kind:"tube", points:coils[1], radius:3, smooth:fa
 add("Evaporator fins", "Fin", {kind:"box", size:[0.8, 16, 64], bevel:0}, [-106, 0, -78], {repeat:{count:14, step:[9, 0, 0]}});
 pipe("Suction line", "Cool vapour", [[10, 0, -106], [70, 0, -106], [70, 0, -96], [92, 0, -96]]);
 add("Cabinet", "Cabinet", {kind:"boolean", op:"subtract", shapes:[
-  {kind:"box", size:[170, 80, 110], bevel:3},
-  {kind:"box", size:[150, 80, 90], at:[0, -12, 0]}
+  {kind:"box", size:[170, 2 * 40, 110], bevel:3},
+  {kind:"box", size:[150, 2 * 40, 90], at:[0, -12, 0]}
 ]}, [-50, 6, -78]);
 add("Heat out", "Heat out", {kind:"arrow", points:[[0, 0, 140], [0, 0, 175]], radius:3, head:14}, [-60, 0, 0], {repeat:{count:3, step:[60, 0, 0]}});
 add("Heat in", "Heat in", {kind:"arrow", points:[[0, -95, -60], [0, -30, -70]], radius:3, head:14}, [-95, 0, 0], {repeat:{count:3, step:[45, 0, 0]}});

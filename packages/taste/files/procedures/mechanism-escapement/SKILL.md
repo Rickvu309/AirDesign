@@ -5,7 +5,7 @@ description: "Run this to draw a pendulum clock's anchor escapement: escape whee
 
 # Anchor escapement
 
-`swing` is the pendulum angle in degrees, and the anchor rocks with it. The wheel turns until a tooth tip rests on the pallet that reaches deeper, while the other pallet sits half a tooth away. `length` is the pendulum's real length in millimetres. The title gives its beat from 2π√(L/g), and `teeth` gives the time the wheel takes to turn once. The rod is drawn shorter than `length`.
+`swing` is the pendulum angle in degrees, and the anchor rocks with it. The wheel turns until a tooth tip rests on the pallet that reaches deeper, while the other pallet sits half a tooth away. `length` is the pendulum's real length in millimetres. The title gives its beat from 2π√(L/g), and `teeth` gives the time for one turn of the wheel. The rod is drawn shorter than `length`.
 
 ```
 const swing = 3;

@@ -1,11 +1,11 @@
 ---
 name: mechanism-cam
-description: "Run this to draw a camshaft with a knife-edge, a roller and a flat-faced follower, each in its guide with a return spring."
+description: "Run this to draw a camshaft with a knife-edge, a roller and a flat-faced follower, each in its guide with a spring."
 ---
 
 # Cam and followers
 
-`turn` is the camshaft angle, and the three cams are keyed 120° apart. The profile is a cycloidal rise of `lift` over `rise` degrees, a dwell, a cycloidal return and a dwell on the `base` circle. Each follower's height comes from the profile: the knife edge sits on the radius under it, the roller centre on the offset curve and the flat face on the highest point. The labels give each follower's lift. `angle` is the azimuth.
+`turn` is the camshaft angle, and the three cams are keyed 120° apart. The profile is a cycloidal rise of `lift` over `rise` degrees, a dwell, a cycloidal fall and a dwell on the `base` circle. Each follower's height comes from the profile: the knife edge sits on the radius under it, the roller centre on the offset curve and the flat face on the highest point. The labels give each follower's lift. `angle` is the azimuth.
 
 ```
 const turn = 40;
@@ -75,7 +75,7 @@ add("Guide beam", "Frame", {kind:"boolean", op:"subtract", shapes:[
 for (const y of [-180, 180]) add("Column " + y, "Frame", {kind:"box", size:[34, 14, 187], bevel:2}, [0, y < 0 ? -187 : 187, 38.5]);
 add("Base plate", "Frame", {kind:"box", size:[110, 400, 10], bevel:1.5}, [0, 0, -60]);
 add("Camshaft", "Roller", {kind:"cylinder", radius:7, height:390, segments:32}, [0, 0, 0], across);
-const arc = Array.from({length:9}, (_, i) => [round(58 * Math.cos(rad(80 + i * 18))), -126, round(64 * Math.sin(rad(80 + i * 18)))]);
+const arc = Array.from({length:9}, (_, i) => [round(58 * Math.cos(rad(2 * 40 + i * 18))), -126, round(64 * Math.sin(rad(2 * 40 + i * 18)))]);
 add("Camshaft turns", "Move", {kind:"arrow", points:arc, radius:2, head:12});
 pins.push({on:"Camshaft turns", label:"Cams keyed 120 degrees apart"});
 pins.push({on:"Roller spring", label:"Springs keep each follower on its cam"});
