@@ -1,9 +1,9 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { block, formats, styles } from "../../../index.js"
+import { block, formats, rebuildOf, styles } from "../../../index.js"
 import { character } from "./block.js"
-import { outfitNames, poseNames, shots } from "../../../families/manga/index.js"
+import { outfitNames, poseNames, scriptOf, shots } from "../../../families/manga/index.js"
 
 const neutral = styles.find(({ id }) => id === "neutral")!.theme
 const size = formats[0]!.size
@@ -412,5 +412,20 @@ describe("a cast name", () => {
       "face?: plain | soft | sharp | bold | long | young | lean | broad | fine",
     )
     expect(character.guidance).toContain("which face")
+  })
+
+  it("paints a colour script, and a redraw to a number puts the ink back", () => {
+    const rain = scriptOf("rain")
+    const room = { w: 220, h: 400 }
+    const deck = { theme: neutral, size, room }
+    const drawn = block("character", { light: "rain" }, deck)
+    const origin = (drawn.props as doom.Props).origin
+    if (origin === undefined) throw new Error("character root has no origin")
+    const { base, next } = rebuildOf(origin, { light: 45 }, deck)
+    expect(JSON.stringify(base)).toContain(rain.rim)
+    expect(JSON.stringify(next)).not.toContain(rain.rim)
+    expect(JSON.stringify(block("character", { light: 45 }, deck))).not.toContain(rain.rim)
+    expect(character.props.light.accepts("rain")).toBe(true)
+    expect(character.props.light.accepts("ink")).toBe(false)
   })
 })

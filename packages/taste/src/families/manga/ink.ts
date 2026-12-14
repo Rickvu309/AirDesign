@@ -9,6 +9,7 @@ export type Stroke = {
   readonly fill?: Paint
   readonly stroke?: Paint
   readonly width?: number
+  readonly color?: string
 }
 export type Place = {
   readonly scale: number

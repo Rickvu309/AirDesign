@@ -1,0 +1,50 @@
+{
+  "fire": {
+    "base": "#C86A28",
+    "accent": "#D4232C",
+    "shadow": "#1C0E09",
+    "rim": "#FFC56A",
+    "skyTop": "#F4A24A",
+    "skyBottom": "#4A1A0C"
+  },
+  "rain": {
+    "base": "#5E7388",
+    "accent": "#C8343A",
+    "shadow": "#0C1218",
+    "rim": "#D4EEF6",
+    "skyTop": "#8AA6BA",
+    "skyBottom": "#1A242E"
+  },
+  "gate": {
+    "base": "#2A62C8",
+    "accent": "#7AEEFF",
+    "shadow": "#080E24",
+    "rim": "#A8E4FF",
+    "skyTop": "#162448",
+    "skyBottom": "#04060E"
+  },
+  "shadow": {
+    "base": "#5C4E78",
+    "accent": "#B07CFF",
+    "shadow": "#100A16",
+    "rim": "#E4D2FF",
+    "skyTop": "#3A3050",
+    "skyBottom": "#0C0812"
+  },
+  "dusk": {
+    "base": "#E8A070",
+    "accent": "#F06060",
+    "shadow": "#2A181C",
+    "rim": "#FFE0B8",
+    "skyTop": "#F6B078",
+    "skyBottom": "#C46A62"
+  },
+  "day": {
+    "base": "#C5D0DA",
+    "accent": "#2F6FD8",
+    "shadow": "#2A323C",
+    "rim": "#FFFFFF",
+    "skyTop": "#E4EEF6",
+    "skyBottom": "#9AADC2"
+  }
+}

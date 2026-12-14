@@ -23,6 +23,11 @@ export type Ring = { readonly points: readonly Flat[]; readonly closed: boolean 
 export type Inked = {
   readonly name: string
   readonly fill?: Paint
+  readonly color?: string
+  readonly gradient?: readonly [string, string]
+  readonly opacity?: number
+  readonly blur?: number
+  readonly glow?: string
   readonly weight?: number
   readonly rings: readonly Ring[]
   readonly paths?: readonly string[]

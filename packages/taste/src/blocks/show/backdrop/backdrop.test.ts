@@ -1,7 +1,10 @@
 import { pathLimit, pathSegments } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
+import { block, formats, styles } from "../../../index.js"
 import { BlockPropertyError } from "../../../tree/index.js"
 import { backdropCaps, inkBackdrop, nodesOf, settingNames } from "../../../families/backdrops/index.js"
+import { scriptOf } from "../../../families/manga/index.js"
+import { backdrop } from "./block.js"
 
 const lines = [2.4, 1.5, 1, 0.6]
 type Props = Parameters<typeof inkBackdrop>[0]
@@ -25,6 +28,19 @@ const refusal = (more: Partial<Props>) => {
 }
 
 describe("backdrop block", () => {
+  it("paints a colour script and leaves a numbered light as ink", () => {
+    const rain = scriptOf("rain")
+    const theme = styles.find(({ id }) => id === "neutral")!.theme
+    const size = formats[0]!.size
+    const room = { w: 640, h: 480 }
+    const coloured = block("backdrop", { setting: "street", light: "rain" }, { theme, size, room })
+    const ink = block("backdrop", { setting: "street", light: 210 }, { theme, size, room })
+    expect(JSON.stringify(coloured)).toContain(rain.skyTop)
+    expect(JSON.stringify(ink)).not.toContain(rain.skyTop)
+    expect(backdrop.props.light.accepts("gate")).toBe(true)
+    expect(backdrop.props.light.accepts("ink")).toBe(false)
+  })
+
   it.each(settingNames.filter((name) => name !== "none"))(
     "draws %s at worm, eye and bird height, day and night, within the layer cap",
     (setting) => {

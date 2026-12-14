@@ -71,18 +71,55 @@ function drawnOf(layer: Inked, paths: readonly string[], name: string, width: nu
   return nodeOf(layer, name, d, x0, y0, w, h, height)
 }
 
+function paintOfLayer(layer: Inked): { readonly fill?: Fill; readonly opacity?: Alias | number } {
+  if (layer.gradient !== undefined)
+    return {
+      fill: {
+        kind: "gradient",
+        shape: "linear",
+        angle: 90,
+        stops: [
+          { at: 0, color: layer.gradient[0] },
+          { at: 1, color: layer.gradient[1] },
+        ],
+      },
+    }
+  if (layer.color !== undefined && (layer.fill !== undefined || layer.weight === undefined))
+    return { fill: { kind: "solid", color: layer.color } }
+  if (layer.fill === undefined) return {}
+  const paint = paintOf[layer.fill]
+  return { fill: paint.fill, ...(paint.opacity === undefined ? {} : { opacity: paint.opacity }) }
+}
+
 function nodeOf(layer: Inked, name: string, d: string, x0: number, y0: number, w: number, h: number, height: number) {
+  const painted = paintOfLayer(layer)
+  const effects = [
+    ...(layer.blur === undefined ? [] : [{ kind: "layerBlur" as const, radius: layer.blur }]),
+    ...(layer.glow === undefined
+      ? []
+      : [{ kind: "dropShadow" as const, color: layer.glow, opacity: 0.85, x: 0, y: 0, blur: 18, spread: 6 }]),
+  ]
   return drawBlock({
     type: "shape",
     name,
     props: {
       geometry: { kind: "path", d },
       plot: { x: [x0, x0 + w] as const, y: [height - y0 - h, height - y0] as const },
-      fills: layer.fill === undefined ? [] : [paintOf[layer.fill].fill],
-      ...(layer.fill === undefined || paintOf[layer.fill].opacity === undefined
+      fills: painted.fill === undefined ? [] : [painted.fill],
+      ...(layer.opacity === undefined && painted.opacity === undefined
         ? {}
-        : { opacity: paintOf[layer.fill].opacity }),
-      strokes: layer.weight === undefined ? [] : [ink],
+        : { opacity: layer.opacity ?? painted.opacity }),
+      strokes:
+        layer.weight === undefined
+          ? []
+          : [
+              layer.color === undefined
+                ? ink
+                : layer.fill === undefined
+                  ? { kind: "solid", color: layer.color }
+                  : { kind: "solid", color: "#000000" },
+            ],
+      ...(effects.length === 0 ? {} : { effects }),
       stroke: { weight: layer.weight ?? "{stroke.hairline}", align: "center", dash: "solid" },
     },
   })

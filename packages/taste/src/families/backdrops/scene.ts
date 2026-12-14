@@ -1,6 +1,7 @@
 import { BlockPropertyError, quote } from "../../tree/index.js"
 import { type Camera, type Flat, type Point, viewOf } from "./camera.js"
 import { backdropCaps as caps, backdropFacts as f } from "./facts.js"
+import { type SceneScript, coloured } from "./colour.js"
 import { type Inked, inkShot } from "./ink.js"
 import { type Kind, type Side, type Thing, type Time, kinds, sides, solidKinds } from "./marks.js"
 import { type Piece, piecesOf } from "./objects.js"
@@ -16,6 +17,7 @@ export type Backdrop = {
   readonly time: Time
   readonly light: number
   readonly objects: readonly Fields[]
+  readonly script?: SceneScript
 }
 
 const sizes = new Map(
@@ -197,7 +199,7 @@ export function readBackdrop({ setting, camera, objects }: Backdrop): Read {
 export function inkBackdrop(backdrop: Backdrop, w: number, h: number, lines: readonly number[]): readonly Inked[] {
   const read = readBackdrop(backdrop)
   const angle = (backdrop.light * Math.PI) / f.halfTurn
-  return inkShot({
+  const shot = inkShot({
     pieces: read.pieces,
     view: viewOf(read.camera, w, h, read.ground),
     light: [Math.sin(angle), Math.cos(angle)],
@@ -205,4 +207,5 @@ export function inkBackdrop(backdrop: Backdrop, w: number, h: number, lines: rea
     outdoor: read.outdoor,
     lines,
   })
+  return backdrop.script === undefined ? shot : coloured(shot, backdrop.script, read.outdoor, w, h)
 }
