@@ -27,19 +27,18 @@ function lengthened(value: unknown, [step, ...rest]: Path): unknown {
 const namesOf = (node: doom.TreeNode): readonly string[] => [node.name ?? "", ...(node.children ?? []).flatMap(namesOf)]
 
 describe("a block given words longer than a layer name holds", () => {
-  for (const { name, props } of blocks())
-    it(`${name} draws them or refuses them, and names no layer past Doom's limit`, () => {
-      const defaults = Object.fromEntries(Object.entries(props).map(([key, { default: value }]) => [key, value]))
-      for (const path of wordsIn(defaults)) {
+  for (const { name, props } of blocks()) {
+    const defaults = Object.fromEntries(Object.entries(props).map(([key, { default: value }]) => [key, value]))
+    for (const path of wordsIn(defaults))
+      it(`${name} ${path.join(".")} draws them or refuses them, and names no layer past Doom's limit`, () => {
         let tree: doom.TreeNode
         try {
           tree = block(name, lengthened(defaults, path), { theme, size })
         } catch (error) {
-          if (error instanceof BlockPropertyError) continue
+          if (error instanceof BlockPropertyError) return
           throw error
         }
-        const over = namesOf(tree).filter((each) => each.length > doom.limits.name)
-        expect(over, `${name} ${path.join(".")}`).toEqual([])
-      }
-    }, 15_000)
+        expect(namesOf(tree).filter((each) => each.length > doom.limits.name)).toEqual([])
+      })
+  }
 })

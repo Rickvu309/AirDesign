@@ -24,9 +24,11 @@ export function squeezed(variables: Variables, spacing: Spacing, by: number): Re
 
 export function nearFit<T>(fault: string, attempt: (by: number) => T | undefined): T | undefined {
   if (!nearMissHeight(fault)) return undefined
-  for (let step = steps - 1; step >= 0; step -= 1) {
+  const tightest = attempt(0)
+  if (tightest === undefined) return undefined
+  for (let step = steps - 1; step > 0; step -= 1) {
     const tried = attempt(step / steps)
     if (tried !== undefined) return tried
   }
-  return undefined
+  return tightest
 }

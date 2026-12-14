@@ -1,4 +1,10 @@
+import type { Variables } from "@airdesign/doom"
 import type { Room } from "../families/kit/index.js"
+
+export const widthSteps = (variables: Variables) => ({
+  step: Number(variables["sizing.blockFit.widthStep"]),
+  halvings: Number(variables["sizing.blockFit.halvings"]),
+})
 
 export function widthThatFits(
   choose: (room: Room) => { readonly laid?: { readonly fault: unknown } },

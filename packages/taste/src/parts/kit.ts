@@ -1,4 +1,4 @@
-import { channels, contrastRatio, numberVariable, textFromMarkdown, type Theme, type Variables } from "@airdesign/doom"
+import { channels, contrastRatio, numberVariable, type Theme, type Variables } from "@airdesign/doom"
 import type { Child, LayoutFrame, TemplateNode } from "../tree/index.js"
 import {
   asPart,
@@ -9,6 +9,7 @@ import {
   type PartNode,
   spendBuild,
 } from "../tree/index.js"
+import { labelText } from "./label-text.js"
 import { deckStyle, labelMeasure, newDeckTheme } from "../variables/index.js"
 import { formats, variablesOf } from "../variables/index.js"
 import type { Group, Kit } from "./define-part.js"
@@ -74,18 +75,7 @@ export function partKits({
       },
       labelSize: (text, style = "caption", width, size) => {
         spendBuild((text.length + fixedFacts.measureCallChars) * fixedFacts.measureCharSteps)
-        const parsed = textFromMarkdown(text, style)
-        const sized =
-          size === undefined
-            ? parsed
-            : {
-                ...parsed,
-                spans: (parsed.spans.length === 0 ? [{ end: parsed.chars.length }] : parsed.spans).map((span) => ({
-                  ...span,
-                  size,
-                })),
-              }
-        return labelMeasure(sized, theme, width ?? null)
+        return labelMeasure(labelText(text, style, size), theme, width ?? null)
       },
       number: (reference) => numberVariable(variables, reference.slice(1, -1)),
       tight: (reference) => squeeze[reference.slice(1, -1)] ?? numberVariable(variables, reference.slice(1, -1)),
