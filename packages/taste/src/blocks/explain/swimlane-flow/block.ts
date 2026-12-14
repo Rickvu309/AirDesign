@@ -71,7 +71,13 @@ export const swimlaneFlow = defineBlock({
     const spaced =
       given.length <= kit.number("{layout.region.swimlaneFlow.wideGapStepLimit}") &&
       available >= kit.number("{layout.region.swimlaneFlow.compactBelow}")
-    const sizing = { w: "fill", h: "fill" } as const
+    const gap = spaced ? "{space.400}" : "{space.300}"
+    const inset = kit.number("{part.node.inset.detail}")
+    const flowWidth = available - kit.number("{part.swimlane.band}") - 2 * kit.number("{part.swimlane.inset}")
+    const stepWidth = (flowWidth - 2 * endWidth - kit.number(gap) * (columns - 1)) / given.length
+    const tallest = Math.max(...given.map(({ step }) => kit.labelSize(step, "caption", stepWidth - 2 * inset).h))
+    const sizing = { w: "fill", h: "fill", minH: Math.ceil(tallest + 2 * inset) } as const
+    const end = { textPart: "label", size: "detail", align: "center", tone: "plain", weight: "regular" } as const
     const content = (owner: string, at: number): LayoutFrame =>
       gridFrame(
         `Steps: ${laneKeys[at]!}`,
@@ -83,7 +89,7 @@ export const swimlaneFlow = defineBlock({
             { px: endWidth },
           ],
           rows: ["hug"],
-          gap: spaced ? "{space.500}" : "{space.300}",
+          gap,
           padding: { ...noPadding, t: "{space.100}", b: "{space.100}" },
         },
         [
@@ -91,7 +97,7 @@ export const swimlaneFlow = defineBlock({
             ? [
                 kit.part(
                   "node",
-                  { name: "Start", text: "Start", textPart: "label", kind: "start", size: "detail", align: "center" },
+                  { name: "Start", text: "Start", kind: "start", ...end },
                   { sizing, cell: { row: 0, col: 0 } },
                 ),
               ]
@@ -101,7 +107,7 @@ export const swimlaneFlow = defineBlock({
               ? [
                   kit.part(
                     "node",
-                    { name: keys[order]!, text: step, textPart: "label", size: "detail" },
+                    { name: keys[order]!, text: step, textPart: "label", size: "detail", weight: "regular" },
                     { sizing, cell: { row: 0, col: order + 1 } },
                   ),
                 ]
@@ -111,7 +117,7 @@ export const swimlaneFlow = defineBlock({
             ? [
                 kit.part(
                   "node",
-                  { name: "End", text: "End", textPart: "label", kind: "end", size: "detail", align: "center" },
+                  { name: "End", text: "End", kind: "end", ...end },
                   { sizing, cell: { row: 0, col: columns - 1 } },
                 ),
               ]
