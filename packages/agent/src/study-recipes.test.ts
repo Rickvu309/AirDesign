@@ -31,7 +31,7 @@ const recipes = [
   "dna",
   "nephron",
   "subduction",
-  "earth",
+  "earth-layers",
   "atom",
   "lens",
   "circuit",
