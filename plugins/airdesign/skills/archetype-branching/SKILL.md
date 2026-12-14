@@ -9,7 +9,7 @@ The worked example is one lobule of a compound acinar gland, the kind in a saliv
 
 Change these, and leave the camera:
 
-- `generations`: from the trunk out. `radius` is `[thick end, thin end]`. `spread` is the angle between the two children. `rise` lifts one child and drops the other. The first generation is a single duct and ignores `spread`.
+- `generations`: from the trunk out. `radius` is `[thick end, thin end]`. `spread` is the angle between the two children. `rise` lifts one child up and the other the opposite direction. The first generation is a single duct and ignores `spread`.
 - `tipKind`: `"sac"` (cells around a lumen), `"lobe"` (a longer ending) or `"point"` (the tube just ends).
 - `sheath`: `true` draws the septum. Set it `false` for a vessel tree or a shoot, which has no lobule wall.
 - For an arteriole, narrow each generation, set `tipKind` to `"point"`, turn the arrow around (the path array runs toward the tips) and name the branches. For a shoot, use wood colours, `"point"` or a bud as `"sac"`, and no sheath.
@@ -53,26 +53,26 @@ generations.forEach((gen, index) => {
   if (index === 0) {
     duct(gen.name, gen.name, gen, {x:q(-gen.length), y:0, z:0}, nodes[0], true);
     inside.push(nodes[0]);
-    return;
-  }
-  const next = [];
-  let nth = 0;
-  nodes.forEach((node) => {
-    [-1, 1].forEach((side) => {
-      nth += 1;
-      const angle = node.angle + side * gen.spread;
-      const to = {
-        x:q(node.x + gen.length * Math.cos(rad(angle))),
-        y:q(node.y + gen.length * Math.sin(rad(angle))),
-        z:q(node.z + side * gen.rise),
-        angle
-      };
-      duct(gen.name + " " + nth, gen.name, gen, node, to, false);
-      inside.push(to);
-      next.push(to);
+  } else {
+    const next = [];
+    let nth = 0;
+    nodes.forEach((node) => {
+      [-1, 1].forEach((side) => {
+        nth += 1;
+        const angle = node.angle + side * gen.spread;
+        const to = {
+          x:q(node.x + gen.length * Math.cos(rad(angle))),
+          y:q(node.y + gen.length * Math.sin(rad(angle))),
+          z:q(node.z + side * gen.rise),
+          angle
+        };
+        duct(gen.name + " " + nth, gen.name, gen, node, to, false);
+        inside.push(to);
+        next.push(to);
+      });
     });
-  });
-  nodes = next;
+    nodes = next;
+  }
 });
 if (tipKind !== "point") {
   nodes.forEach((node, index) => {

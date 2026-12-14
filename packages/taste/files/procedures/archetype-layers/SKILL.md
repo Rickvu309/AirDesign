@@ -11,7 +11,7 @@ Change these, and leave the camera:
 
 - `layers`: name, thickness, colour, label. An empty label is not pinned. Thicknesses add outward from `lumen`.
 - `lumen`: 0 fills the core with the first layer (pith, yolk). Above 0 leaves a hollow centre (an artery's lumen, a Haversian canal) and the first layer is a wall.
-- `form`: `"shells"` for concentric layers, `"beds"` for slabs with one corner cut off (a retina, or a gut wall of mucosa, submucosa, muscularis and serosa).
+- `form`: `"shells"` for concentric layers, `"beds"` for slabs with one corner cut (a retina, or a gut wall of mucosa, submucosa, muscularis and serosa).
 - `sweep`: degrees kept, from local +x. 270 opens a quarter. 180 opens half.
 - `rays` and `rayTo`: radial sheets, 0 for an artery, an osteon or an egg. They stop at the named layer.
 - `pores`: openings on the cut face of a named layer. Vessel pores in earlywood, or osteocytes on a lamella. Count 0 draws none.
@@ -55,11 +55,12 @@ const parts = [];
 const add = (name,material,shape,at=[0,0,0],options={}) =>
   parts.push({name,material,shape,at,...options});
 let radius = lumen;
-const built = layers.map((layer) => {
+const built = [];
+for (const layer of layers) {
   const inner = q(radius);
   radius = q(radius + layer.thickness);
-  return {...layer, inner, outer:radius};
-});
+  built.push({...layer, inner, outer:radius});
+};
 const materials = [
   ...layers.map((layer) => ({name:layer.name, color:layer.color, roughness:0.84})),
   {name:"Pore", color:"#3a2414", roughness:0.55},
@@ -82,8 +83,8 @@ if (form === "beds") {
 } else {
   built.forEach((layer) => {
     const shape = layer.inner <= 0
-      ? {kind:"cylinder", radius:layer.outer, height:slice, segments:80, sweep, bevel:0}
-      : {kind:"cylinder", radius:layer.outer, bore:layer.inner, height:slice, segments:80, sweep, bevel:0};
+      ? {kind:"cylinder", radius:layer.outer, height:slice, segments:40*2, sweep, bevel:0}
+      : {kind:"cylinder", radius:layer.outer, bore:layer.inner, height:slice, segments:40*2, sweep, bevel:0};
     add(layer.name, layer.name, shape);
   });
   const stop = built.find((layer) => layer.name === rayTo) ?? built[built.length - 1];
@@ -102,14 +103,15 @@ if (form === "beds") {
   }
   pores.forEach((ring) => {
     const host = built.find((layer) => layer.name === ring.layer);
-    if (!host || ring.count < 1) return;
-    const at = q((host.inner + host.outer) / 2);
-    for (let i = 0; i < ring.count; i++) {
-      const angle = q(20 + (sweep - 40) * (ring.count === 1 ? 0.5 : i / (ring.count - 1)));
-      const a = angle * Math.PI / 180;
-      add("Pore " + ring.layer + " " + (i + 1), "Pore",
-        {kind:"cylinder", radius:ring.radius, height:0.28, segments:16, bevel:0},
-        [q(at * Math.cos(a)), q(at * Math.sin(a)), q(slice / 2 + 0.02)]);
+    if (host && ring.count >= 1) {
+      const at = q((host.inner + host.outer) / 2);
+      for (let i = 0; i < ring.count; i++) {
+        const angle = q(20 + (sweep - 40) * (ring.count === 1 ? 0.5 : i / (ring.count - 1)));
+        const a = angle * Math.PI / 180;
+        add("Pore " + ring.layer + " " + (i + 1), "Pore",
+          {kind:"cylinder", radius:ring.radius, height:0.28, segments:16, bevel:0},
+          [q(at * Math.cos(a)), q(at * Math.sin(a)), q(slice / 2 + 0.02)]);
+      }
     }
   });
 };
