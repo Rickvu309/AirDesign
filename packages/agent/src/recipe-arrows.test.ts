@@ -86,6 +86,14 @@ const claims: readonly (readonly [string, readonly string[]])[] = [
   ["mechanism-pump", ["Water in", "Water out"]],
   ["mechanism-brake", ["Inner squeeze", "Outer squeeze", "Fluid in"]],
   ["mechanism-bearing", ["Shaft turn"]],
+  ["mechanism-lock", ["Plug turn"]],
+  ["mechanism-escapement", ["Wheel steps", "Pendulum swings"]],
+  ["mechanism-steering", ["Wheel turns", "Rack slides"]],
+  ["mechanism-refrigerator", ["Heat out", "Heat in", "Flow up", "Flow down", "Flow back"]],
+  ["mechanism-jack", ["Screw turns", "Saddle lifts"]],
+  ["mechanism-piston-pump", ["Water drawn in", "Crank turns"]],
+  ["mechanism-cam", ["Camshaft turns"]],
+  ["mechanism-universal-joint", ["Input spin", "Output spin"]],
 ]
 
 it.each(claims)("draws the flow the %s recipe's title claims", { timeout: scriptLimits.ms }, async (page, names) => {

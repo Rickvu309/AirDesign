@@ -14,7 +14,7 @@ See `figure` for technical drawings. Read a topic with `airdesign_read_skill({ n
 - `studio-light`: light direction, exposure, shadows, environment presets and light panels.
 - `studio-explain`: exploded groups, poses across slides, dimensions and section cuts.
 - `products`: sixteen launch products, from a camera and a kettle to a drone and a keyboard.
-- `mechanisms`: a differential, a gearbox, an engine cylinder, a pump, a disc brake and a ball bearing.
+- `mechanisms`: gears, engines, pumps, a refrigerator, brakes, bearings, steering, a jack, joints, cams, a clock escapement and a lock.
 - `construction`: a steel end plate connection and a timber frame wall.
 
 ## Reach a figure worth shipping

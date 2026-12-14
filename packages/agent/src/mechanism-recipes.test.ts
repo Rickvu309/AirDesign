@@ -24,7 +24,23 @@ async function newDeck() {
     callTool("airdesign_execute", { deck: created.fields.deck, script }, { ...session, once: next() }, host)
 }
 
-const recipes = ["differential", "gearbox", "engine", "pump", "turbofan", "brake", "bearing"]
+const recipes = [
+  "differential",
+  "gearbox",
+  "engine",
+  "pump",
+  "turbofan",
+  "brake",
+  "bearing",
+  "lock",
+  "escapement",
+  "steering",
+  "refrigerator",
+  "jack",
+  "piston-pump",
+  "cam",
+  "universal-joint",
+]
 
 it.each(recipes)("draws every label in the %s mechanism recipe", { timeout: scriptLimits.ms }, async (model) => {
   const name = `mechanism-${model}`
@@ -73,4 +89,36 @@ it("moves the parts together when a recipe's named number changes", { timeout: 2
   const second = await read("gearbox", "const gear = 2;", "const gear = 3;")
   expect(part(second, "Sleeve 2").at[0]).toBe(-66)
   expect(part(second, "Gear 3 on output").material).toBe("Engaged")
+})
+
+it("follows each new recipe's named number with true motion", { timeout: 4 * scriptLimits.ms }, async () => {
+  const read = async (model: string, from: string, to: string) => {
+    const shown = /\n```\n([\s\S]*?)\n```/.exec(guide(`mechanism-${model}`)!.markdown)![1]!
+    expect(shown).toContain(from)
+    const script = shown.replace(from, to)
+    const send = await newDeck()
+    const made = await send(script)
+    expect(made.ok, JSON.stringify(made.fields).slice(0, 900)).toBe(true)
+    expect(made.fields.problems).toEqual([])
+    const props = await send(`get({target:${JSON.stringify(made.fields.result)}}).origin.props`)
+    return props.fields.result as { parts: { name: string; at: number[]; rotate?: number[] }[] }
+  }
+  const at = (props: Awaited<ReturnType<typeof read>>, name: string) => props.parts.find((each) => each.name === name)!
+  const locked = await read("lock", "const key = true;", "const key = false;")
+  expect(at(locked, "Driver pin 1").at[2]! - 4.5).toBeLessThan(12)
+  expect(locked.parts.some((each) => each.name === "Plug turn")).toBe(false)
+  expect(locked.parts.some((each) => each.name === "Key")).toBe(false)
+  const turning = await read("steering", "const wheel = 60;", "const wheel = 0;")
+  expect(turning.parts.some((each) => each.name === "Rack slides")).toBe(false)
+  const out = await read("piston-pump", "const crank = 110;", "const crank = 270;")
+  expect(at(out, "Delivery valve").at[2]! - 60).toBe(18)
+  expect(at(out, "Suction valve").at[2]! + 60).toBe(7)
+  const joint = await read("universal-joint", "const turn = 40;", "const turn = 60;")
+  expect(Math.tan((at(joint, "Output yoke").rotate![0]! * Math.PI) / 180)).toBeCloseTo(
+    Math.tan(Math.PI / 3) / Math.cos(Math.PI / 6),
+    2,
+  )
+  const low = await read("jack", "const turns = 30;", "const turns = 10;")
+  const high = await read("jack", "const turns = 30;", "const turns = 40;")
+  expect(at(high, "Saddle pad").at[2]! - at(low, "Saddle pad").at[2]!).toBeGreaterThan(20)
 })
