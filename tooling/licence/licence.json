@@ -319,6 +319,11 @@
   ],
   "thirdParty": [
     {
+      "name": "Open Peeps by Pablo Stanley, path data taken from peepstudio/public/peeps/atoms",
+      "licence": "CC0-1.0",
+      "files": ["packages/taste/src/families/peeps/art.json"]
+    },
+    {
       "name": "Figure block geometry, ported from the anatomy agent skill",
       "licence": "MIT",
       "files": ["packages/taste/src/families/figures/LICENSE"]
