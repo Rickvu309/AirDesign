@@ -1,4 +1,4 @@
-import art from "./scripts-art.json" with { type: "json" }
+import core from "../../../files/variables/core.json" with { type: "json" }
 
 export const scriptNames = ["fire", "rain", "gate", "shadow", "dusk", "day"] as const
 export type ScriptName = (typeof scriptNames)[number]
@@ -13,34 +13,17 @@ export type Script = {
   readonly skyBottom: string
 }
 
-type Art = {
-  readonly base: string
-  readonly accent: string
-  readonly cast: string
-  readonly rim: string
-  readonly skyTop: string
-  readonly skyBottom: string
-}
-const shade = "shadow" as const
-const table = {
-  fire: art.fire,
-  rain: art.rain,
-  gate: art.gate,
-  [shade]: art.gloom,
-  dusk: art.dusk,
-  day: art.day,
-} satisfies Readonly<Record<ScriptName, Art>>
-export const scriptOf = (name: ScriptName): Script => {
-  const row = table[name]
-  return {
-    base: row.base,
-    accent: row.accent,
-    [shade]: row.cast,
-    rim: row.rim,
-    skyTop: row.skyTop,
-    skyBottom: row.skyBottom,
-  }
-}
+const paints = new Map(Object.entries(core).filter((row): row is [string, string] => typeof row[1] === "string"))
+const read = (name: ScriptName, field: keyof Script) => paints.get(`color.script.${name}.${field}`) ?? ""
+
+export const scriptOf = (name: ScriptName): Script => ({
+  base: read(name, "base"),
+  accent: read(name, "accent"),
+  shadow: read(name, "shadow"),
+  rim: read(name, "rim"),
+  skyTop: read(name, "skyTop"),
+  skyBottom: read(name, "skyBottom"),
+})
 export const isScript = (value: unknown): value is ScriptName =>
   typeof value === "string" && (scriptNames as readonly string[]).includes(value)
 
