@@ -37,10 +37,10 @@ async function drawn(code: string) {
   expect(made.fields.problems).toEqual([])
   const read = await run(`
     const props = get({target:${JSON.stringify(made.fields.result)}}).origin.props;
-    ({parts: props.parts, pins: props.pins.map(pin => pin.on)})
+    ({parts: props.parts, pins: props.pins.map(pin => pin.on), at: props.pins.find(pin => pin.on === "Oak stair")?.at})
   `)
   expect(read.ok, JSON.stringify(read.fields).slice(0, 900)).toBe(true)
-  return read.fields.result as { parts: Part[]; pins: string[] }
+  return read.fields.result as { parts: Part[]; pins: string[]; at?: number[] }
 }
 
 const top = (part: Part) => part.at[2]! + part.shape.size![2]! / 2
@@ -78,6 +78,8 @@ describe("the loft archetype", () => {
     "double-height living room",
     "duplex with a stair to the upper floor",
     "mezzanine bedroom over the dining room",
+    "living room with a gallery above",
+    "loft conversion with a sleeping platform",
   ])("comes up in the first three guides found for %j", async (query) => {
     const run = await send()
     const answer = await run(`find({ query: ${JSON.stringify(query)}, kind: "guide" })`)
@@ -89,7 +91,7 @@ describe("the loft archetype", () => {
     "lands the stair's top tread on a loft at %i cm, behind railings, cut to show both levels",
     { timeout: scriptLimits.ms },
     async (level) => {
-      const { parts, pins } = await drawn(script().replace("L=270,", `L=${String(level)},`))
+      const { parts, pins, at: pinned } = await drawn(script().replace("L=270,", `L=${String(level)},`))
       const { stairTop, floorTop, upper, lower, edge, rise } = landing(parts)
       const width = parts.find((part) => part.name === "Plank floor")!.shape.size![0]!
       expect(lower[0]).toBeLessThanOrEqual(width / 2)
@@ -109,6 +111,18 @@ describe("the loft archetype", () => {
       expect(parts.filter((part) => part.seen === false).map((part) => part.name)).toEqual(
         expect.arrayContaining(["left enclosure", "front enclosure", "Ceiling"]),
       )
+      const bottom = (part: Part) => part.at[2]! - part.shape.size![2]! / 2
+      const slab = bottom(named("Loft slab"))
+      for (const beam of ["Edge beam", "Front beam"]) expect(top(named(beam)), beam).toBeCloseTo(slab, 6)
+      const columns = named("Columns")
+      expect(bottom(columns)).toBeCloseTo(0, 6)
+      expect(top(columns)).toBeCloseTo(bottom(named("Edge beam")), 6)
+      expect(columns.repeat!.count).toBeGreaterThanOrEqual(2)
+      expect(Math.abs(columns.at[0]! - named("Edge beam").at[0]!)).toBeLessThan(1)
+      const stair = named("Oak stair")
+      const [, along, height] = pinned!
+      expect(Math.abs(along!)).toBeLessThan((stair.shape.steps! * stair.shape.tread!) / 2)
+      expect((height! * stair.shape.steps!) / level).toBeCloseTo(Math.round((height! * stair.shape.steps!) / level), 1)
       const at = (name: string) => named(name).at[2]!
       expect(pins.some((on) => at(on) >= level)).toBe(true)
       expect(pins.some((on) => at(on) < level / 2)).toBe(true)

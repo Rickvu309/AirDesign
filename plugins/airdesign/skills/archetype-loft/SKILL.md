@@ -1,16 +1,16 @@
 ---
 name: archetype-loft
-description: "Run this to draw a loft, duplex or mezzanine home on two levels for a client: a double-height living space, an upper floor, a stair whose oak treads land on it, railings, and a dollhouse cut that shows both levels, with finish labels and width and depth in metres."
+description: "Run this to draw a loft, duplex or mezzanine home on two levels for a client: a double-height living space, an upper floor, a stair whose oak treads land on it, a steel beam and columns that carry it, railings, and a dollhouse cut that shows both levels, with finish labels and width and depth in metres."
 ---
 
 # Loft
 
-Run the whole script. It draws one double-height room of height `H` with a loft at `L` along the left wall, a straight stair along the back wall whose top tread lands on the loft edge, and railings on the loft edge and the open side of the stair. The front and left walls are cut low, so both levels and the loft slab show.
+Run the whole script. It draws one double-height room of height `H` with a loft at `L` along the left wall, a straight stair along the back wall whose top tread lands on the loft edge, a steel beam on two columns under the loft's open edges, and railings on the loft edge and the open side of the stair. The front and left walls are cut low, so both levels and the loft slab show.
 
-- Keep `L` from 250 to 300 and `H` near `2*L`. The stair takes `L/18` risers, rounded, and its treads fill the width beside the loft, so keep `W-M` at least `1.2*L` for treads 21 deep. The stair, its rail and the loft gap all follow `L`, so change `L`, never the stair alone.
-- Furniture on the loft stands at height `L`. The room under the loft has 2.5 m of headroom: put dining, a desk or a sofa there.
+- Keep `L` from 250 to 300 and `H` near `2*L`. The stair takes `L/18` risers, rounded, and its treads fill the width beside the loft, so keep `W-M` at least `1.2*L` for treads 21 deep. The stair, its rail, the beam and the loft gap all follow `L`, so change `L`, never the stair alone. A stair whose top tread meets no floor is named in `problems`.
+- Furniture on the loft stands at height `L`. The room under the loft has 2.3 m of headroom below the beam: put dining, a desk or a sofa there, clear of the columns.
 - Windows are at most 300 tall. For glass up a double-height wall, stack two windows with a 16 cm transom, as here.
-- Pin parts by name. When a note offers a point, use that point; it shows clear of the parts in front.
+- Pin parts by name. The stair's pin sits on its middle tread. When a note offers a point, use that point; it shows clear of the parts in front.
 - For one room on one floor use `archetype-room`. For a section through a whole house use `archetype-house`.
 
 ```
@@ -64,7 +64,10 @@ add(name,door?"Oak":"Dark",{kind,width,height,depth:T,finishes:door?{handles:"St
 add("Ceiling","Ceiling",box(W+2*T,D+2*T,6),[0,0,H+3],{seen:false});
 add("Loft slab","Wall",box(M,D,18),[-W/2+M/2,0,L-11]);
 add("Loft floor","Floor",box(M,D,2),[-W/2+M/2,0,L-1]);
-add("Oak stair","Wall",{kind:"stair",width:90,steps,height:L,tread,finishes:{treads:"Oak"}},[edge+run/2,D/2-45,0],{rotate:[0,0,90]});
+add("Edge beam","Steel",box(16,D,20),[edge-8,0,L-30]);
+add("Front beam","Steel",box(M-16,16,20),[edge-M/2,-D/2+8,L-30]);
+add("Columns","Steel",box(14,14,L-40),[edge-8,-D/2+8,L/2-20],{repeat:{count:2,step:[0,D/2,0],turn:0}});
+add("Oak stair","Steel",{kind:"stair",width:90,steps,height:L,tread,finishes:{treads:"Oak"}},[edge+run/2,D/2-45,0],{rotate:[0,0,90]});
 const gap=D/2-90,rail=gap+D/2;
 add("Loft balusters","Steel",box(2,2,96),[edge-3,-D/2+6,L+48],{repeat:{count:Math.floor((rail-12)/12)+1,step:[0,12,0],turn:0}});
 add("Loft rail","Oak",box(6,rail,5),[edge-3,(gap-D/2)/2,L+98]);
@@ -82,9 +85,10 @@ add("Rug","Rug",{kind:"rug",width:240,depth:300,finishes:{binding:"Fabric"}},[16
 add("Sofa","Fabric",{kind:"sofa",finishes:{base:"Dark",cushions:"Accent"}},[130,-190,0],turn(180));
 add("Coffee table","Dark",{kind:"coffeeTable",finishes:{top:"Oak"}},[130,-70,2]);
 add("Fig","Stone",{kind:"plant",finishes:{stem:"Dark",leaves:"Leaf",shoots:"Shoot"}},[280,-210,0]);
-const pins=[["Bed","Linen bed on the loft"],["Loft rail","Oak and steel railing"],["Oak stair",steps+" oak treads up "+L/100+" m"],["Tall window",H/100+" m of glass"],["Table","Dining under the loft"],["Sofa","Linen sofa"]].map(([on,label])=>({on,label}));
+const mid=Math.ceil(steps/2);
+const pins=[["Bed","Linen bed on the loft"],["Oak stair",steps+" oak treads up "+L/100+" m",[0,tread*(mid-0.5)-run/2,mid*L/steps]],["Tall window",H/100+" m of glass"],["Columns","Steel beam and columns"],["Table","Dining under the loft"],["Sofa","Linen sofa"]].map(([on,label,at])=>({on,label,...(at?{at:at.map(r)}:{})}));
 const dim=(a,b,value)=>({from:{on:"Floor slab",at:a},to:{on:"Floor slab",at:b},value,unit:"m",offset:20});
 const dimensions=[dim([-W/2,D/2+T,H+7],[W/2,D/2+T,H+7],W/100),dim([W/2+T,-D/2,H+7],[W/2+T,D/2,H+7],D/100)];
-insert({kind:"block",block:"figure",parent:slide,box:{x:m,y:top+titleH+u,w,h:v["layout.region.body.y"]+v["layout.region.body.h"]-top-titleH},parts,pins,camera:{azimuth:-125,elevation:36},
+insert({kind:"block",block:"figure",parent:slide,box:{x:m,y:top+titleH+u,w,h:v["layout.region.body.y"]+v["layout.region.body.h"]-top-titleH},parts,pins,camera:{azimuth:-110,elevation:32},
 studio:{materials,dimensions,ground:0.17,room:{sun:[1,-0.3,0.6],sky:2}}});
 ```
