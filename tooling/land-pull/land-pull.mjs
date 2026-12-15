@@ -129,6 +129,12 @@ export const awaitChecks = async ({
   limitMs = 180000,
 }) => {
   const started = now()
+  let told
+  const tell = (line) => {
+    if (line === told) return
+    told = line
+    say(line)
+  }
   for (;;) {
     const state = readPull({ read, repository, number })
     if (state.merged || state.armed || checkCount(state) > 0) return { ok: true, state }
@@ -141,7 +147,7 @@ export const awaitChecks = async ({
         message: `no check has started on the head of pull request ${number} after ${seconds} seconds. ${consequence}Look at: gh pr checks ${number}${follow ? ", then run pnpm land --watch" : ""}`,
       }
     }
-    say(
+    tell(
       !follow
         ? "waiting for a ci check to start on the head"
         : "waiting for a ci check to start on the head. main has no merge queue, so land arms no auto-merge: once ci passes it rechecks this head against the newest main and merges it itself",

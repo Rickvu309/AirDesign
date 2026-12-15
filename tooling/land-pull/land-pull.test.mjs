@@ -108,9 +108,14 @@ const waiting = async ({ reads, limitMs = 60000 }) => {
 }
 const started = [{ __typename: "CheckRun", name: "check (source)", conclusion: null, status: "IN_PROGRESS" }]
 
+const waitingLine =
+  "waiting for a ci check to start on the head. main has no merge queue, so land arms no auto-merge: once ci passes it rechecks this head against the newest main and merges it itself"
 const early = await waiting({ reads: [answer(), answer(), answer({ contexts: started })] })
 same("it waits until a check is on the head", [early.state.ok, early.reads(), early.clock()], [true, 3, 20000])
-same("and says it is waiting", early.said.length > 0, true)
+same("and says it is waiting once", early.said, [waitingLine])
+
+const repeatedWait = await waiting({ reads: [answer(), answer(), answer(), answer({ contexts: started })] })
+same("the same waiting line again is not said", repeatedWait.said, [waitingLine])
 
 const never = await waiting({ reads: [answer()] })
 same("it gives up when no check appears", never.state.ok, false)
@@ -119,9 +124,7 @@ if (!never.state.message.includes("no check has started")) {
 }
 
 const freeWait = await waiting({ reads: [answer(), answer({ contexts: started })] })
-same("it says land arms nothing and merges the head itself", freeWait.said, [
-  "waiting for a ci check to start on the head. main has no merge queue, so land arms no auto-merge: once ci passes it rechecks this head against the newest main and merges it itself",
-])
+same("it says land arms nothing and merges the head itself", freeWait.said, [waitingLine])
 same("the give-up message does not name the queue", never.state.message.includes("queue"), false)
 
 same("an armed pull request needs no wait", (await waiting({ reads: [answer({ armed: true })] })).reads(), 1)

@@ -142,3 +142,28 @@ same(
   disarmed.said.some((line) => line.includes("was switched off. Arm it again")),
   false,
 )
+
+const armedQueue =
+  "main has no merge queue, and auto-merge is armed, so GitHub would merge it without the recheck; land switches it off"
+const stillArmed = await follow({
+  reads: [answer({ armed: true, contexts: running }), answer({ armed: true, contexts: running }), answer()],
+  merge: async () => 0,
+})
+same("an armed queue line is said once while the pull request stays armed", stillArmed.said, [
+  `follow: required checks are running: ci; ${armedQueue}`,
+  `follow: ${armedQueue}`,
+  "follow: required checks passed (ci); main has no merge queue; land merges the head itself once ci passes and the recheck passes",
+])
+
+const sameChecks = await follow({
+  reads: [
+    answer({ contexts: running }),
+    answer({ contexts: running }),
+    answer({ contexts: running }),
+    answer({ merged: true }),
+  ],
+})
+same("an unchanged follow line is said once", sameChecks.said, [
+  "follow: required checks are running: ci; main has no merge queue; land merges the head itself once ci passes and the recheck passes",
+  "follow: merged. pull request 394 is on main.",
+])
