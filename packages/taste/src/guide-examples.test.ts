@@ -37,6 +37,7 @@ describe("the scripts the guides show", () => {
       "archetype-branching",
       "archetype-cutaway",
       "archetype-exploded",
+      "archetype-house",
       "archetype-landform",
       "archetype-layers",
       "archetype-linkage",

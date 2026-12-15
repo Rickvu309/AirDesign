@@ -23,7 +23,7 @@ See `figure` for technical drawings. Read topics with `airdesign_read_skill({ na
 
 Rename Shell to the cover and Tooth to the part readers should recognise. The bearing only shows fields.
 
-1. Keep the shapes from the closest `study`, `products`, `mechanisms` or `construction` recipe. Otherwise run `archetype-cutaway` (a machine in a casing), `archetype-exploded` (a product in layers), `archetype-linkage` (panels or arms on pins moved by rams), `archetype-process` (stations a flow passes through), `archetype-landform`, `archetype-layers` (living layers), `archetype-branching` (branching tubes) or `archetype-room` (interiors).
+1. Keep the shapes from the closest `study`, `products`, `mechanisms` or `construction` recipe. Otherwise run `archetype-cutaway` (a machine in a casing), `archetype-exploded` (a product in layers), `archetype-linkage` (panels or arms on pins moved by rams), `archetype-process` (stations a flow passes through), `archetype-landform`, `archetype-layers` (living layers), `archetype-branching` (branching tubes), `archetype-room` (interiors) or `archetype-house` (a house section).
 2. Frame the action. Cut through each shell with `sweep` under 360, or `{kind:"boolean",op:"subtract",shapes:[shell,{kind:"box",size:[80,40,80],at:[40,0,0]}]}` on a loft or sculpt. Enlarge the decisive part with `scale`.
 3. Give each part its distinguishing detail before its finish: gear `teeth`, a spout or vessel `{kind:"tube",points:[[0,0,0],[0,0,16],[14,0,24]],radius:3.5,wall:0.5}`, folds, or chloroplast spheres. Then set `finish`, `grain` or `pattern`. A word on a product is `print:[{text:"1.7 L",size:3.5,at:[0,0,12],facing:"+y"}]`.
 4. After each insert read `problems` and apply each `note`.
