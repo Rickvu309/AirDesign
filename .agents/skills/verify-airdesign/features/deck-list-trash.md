@@ -13,4 +13,3 @@ Journey `deck-list-trash` and `tests/browser/home.spec.ts` drive the list, Trash
 
 - With more than one deck, scope a card's buttons to `[data-deck="<id>"]`.
 - `Edited just now` holds only right after the edit. Assert names and server state, not times.
-- The `Undo` toast disappears after a few seconds. Click it at once.

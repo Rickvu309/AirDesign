@@ -1,6 +1,6 @@
 # Look
 
-`look`, `compare`, `sheet` and `states` are commands of `../bin/verify-airdesign.mjs`. Each prints one JSON line with counts and paths.
+`look`, `compare`, `sheet` and `states` are commands of `../bin/verify-airdesign.mjs`. Each prints one JSON line: `states` lists the named states, and the others give counts and paths.
 
 ## look
 

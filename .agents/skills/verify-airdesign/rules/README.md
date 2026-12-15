@@ -1,6 +1,6 @@
 # Holds: check a rule in any order
 
-Each `specs/<topic>` holds a TLA+ model and a replay that drives its edges through the real code. A pass covers the model under its bounds and the code the replay drives. It does not cover code outside them. Each spec's `covers.json` names its entry in this folder.
+Each `specs/<topic>` holds a TLA+ model, and a replay elsewhere in the repo drives its edges through the real code. `tooling/test-selection/spec-replays.mjs` names the topics with no replay and why. A pass covers the model under its bounds and the code the replay drives. It does not cover code outside them. Each spec's `covers.json` names its entry in this folder.
 
 ## Find the checks your change touches
 

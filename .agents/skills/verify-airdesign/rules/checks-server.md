@@ -56,4 +56,4 @@ A tab's held catch-up never stays parked behind an edit that already landed, whe
 
 - `NoParkedBehind`: once the listener is trusted and no notification is on its way, a catch-up parked behind the deck's rev was woken.
 
-Registering the waiter after the read (before b8591c656) or trusting a new connection without waking every waiter (before ded7d7391) breaks it. Leaves out the screenshot lease, a tab that leaves, and the aira topic (stop). No replay: `apps/api/src/listen-wake.test.ts` runs the named schedules against the real listener.
+Registering the waiter after the read (before b8591c656) or trusting a new connection without waking every waiter (before 928c337cd) breaks it. Leaves out the screenshot lease, a tab that leaves, and the aira topic (stop). No replay: `apps/api/src/listen-wake.test.ts` runs the named schedules against the real listener.

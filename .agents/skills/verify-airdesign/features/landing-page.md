@@ -2,7 +2,7 @@
 
 After: sign-in
 
-`pnpm test:browser tests/browser/site-mobile.spec.ts` checks the site's phone rules; journey `landing-pages` captures the `landing-*` look states.
+`pnpm test:browser tests/browser/site-mobile.spec.ts` checks the site's phone rules; journey `landing-pages` captures the `landing-*` look states except `landing-product-paused`, `landing-product-playing` and `landing-product-reduced`, which drive themselves: run `$V look <run> <state>`.
 
 ## Gotchas
 
