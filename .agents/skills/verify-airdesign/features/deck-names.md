@@ -2,7 +2,7 @@
 
 After: grid-view
 
-`tests/browser/editor-page.spec.ts` and `tests/browser/editor-deck-name-follows-slide-one.spec.ts` hold renaming; journey `deck-list-trash` renames a new deck; look states use `../look/renaming.mjs` and `../look/deck-listing.mjs`.
+`tests/browser/editor-page.spec.ts` and `tests/browser/editor-deck-name-follows-slide-one.spec.ts` hold renaming; `tests/browser/home.spec.ts` holds deck search and All decks; journey `deck-list-trash` renames a new deck; look states use `../look/renaming.mjs` and `../look/deck-listing.mjs`.
 
 ## Gotchas
 
