@@ -30,6 +30,14 @@ const n = counts({
   plate: 0.28,
   traced: 8,
   samples: 3,
+  band: 4,
+  spread: 4,
+  pair: 0.5,
+  near: 0.28,
+  far: 0.72,
+  high: 0.2,
+  mid: 0.45,
+  low: 0.7,
 })
 
 const titleOf = (side: Side) => (side === "left" ? "Left" : "Right")
@@ -169,7 +177,7 @@ function flap(name: string, corners: readonly Flat[], fill: Paint): Stroke {
 function hemBand(points: readonly Flat[], girth: number): Stroke | undefined {
   if (points.length < 2) return undefined
   const low = Math.max(...points.map(([, y]) => y))
-  const hem = points.filter(([, y]) => y > low - girth * n.hem * 4)
+  const hem = points.filter(([, y]) => y > low - girth * n.hem * n.band)
   if (hem.length < 2) return undefined
   const [a, b] = [hem[0]!, hem[hem.length - 1]!]
   const lift = girth * n.hem
@@ -193,9 +201,10 @@ export function sew(pieces: readonly Piece[], skeleton: Skeleton, view: View): P
       next = replace(next, tail, polygon(corners))
       const mid = (a: Flat, b: Flat): Flat => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
       const band = hemBand(corners, girth)
+      const [topIn, topOut, bottomOut, bottomIn] = [corners[0]!, corners[1]!, corners[2]!, corners[corners.length - 1]!]
       const tone = flap(
         `${title} coat tail shadow`,
-        [corners[0]!, mid(corners[0]!, corners[1]!), mid(corners[3]!, corners[2]!), corners[3]!],
+        [topIn, mid(topIn, topOut), mid(bottomIn, bottomOut), bottomIn],
         "shade",
       )
       next = add(next, tail, band === undefined ? [tone] : [band, tone])
@@ -255,7 +264,7 @@ export function sew(pieces: readonly Piece[], skeleton: Skeleton, view: View): P
     if (elbow![1] > shoulder![1] + girth * n.raised) {
       const into = intoOf(joints.neck.at, shoulder!, elbow!, view)
       const chest = clothAt(next, flat(shoulder!, view), ["Chest"])
-      const lines = [-0.5, 0.5].map((i) => tuck(crease(flat(shoulder!, view), elbowAt, into, girth, i), chest))
+      const lines = [-n.pair, n.pair].map((i) => tuck(crease(flat(shoulder!, view), elbowAt, into, girth, i), chest))
       next = add(
         next,
         "Chest",
@@ -273,9 +282,9 @@ export function sew(pieces: readonly Piece[], skeleton: Skeleton, view: View): P
           "Hang fold",
           tuck(
             [
-              [from[0] + (to[0] - from[0]) * 0.28, from[1] + (to[1] - from[1]) * 0.28],
+              [from[0] + (to[0] - from[0]) * n.near, from[1] + (to[1] - from[1]) * n.near],
               [mid[0] + normal[0] * girth * n.sag, mid[1] + normal[1] * girth * n.sag],
-              [from[0] + (to[0] - from[0]) * 0.72, from[1] + (to[1] - from[1]) * 0.72],
+              [from[0] + (to[0] - from[0]) * n.far, from[1] + (to[1] - from[1]) * n.far],
             ],
             elbowCloth,
           ),
@@ -294,7 +303,7 @@ export function sew(pieces: readonly Piece[], skeleton: Skeleton, view: View): P
     next = add(
       next,
       "Chest",
-      [0.2, 0.45, 0.7].map((t) =>
+      [n.high, n.mid, n.low].map((t) =>
         line("Waist fold", [
           [waist[0] - across, waist[1] + (belly[1] - waist[1]) * t],
           [waist[0], waist[1] + (belly[1] - waist[1]) * t + girth * n.bow],
@@ -360,7 +369,7 @@ export function sew(pieces: readonly Piece[], skeleton: Skeleton, view: View): P
   }
   if ([...names].some((name) => name.endsWith("coat tail"))) {
     const left = flat(joints.leftShoulder.at, view)
-    const x = left[0] * n.flare * 4 + chest[0] * (1 - n.flare * 4)
+    const x = left[0] * n.flare * n.spread + chest[0] * (1 - n.flare * n.spread)
     const y = chest[1] + girth * n.inner
     next = add(next, "Chest", [
       flap(
