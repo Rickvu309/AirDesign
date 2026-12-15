@@ -70,3 +70,11 @@
     title(s, "The ram pushes the block")
     block(s, "figure", {"title":"","subtitle":"","camera":{"azimuth":35,"elevation":25},"studio":{"materials":[{"name":"Steel","finish":"steel"},{"name":"Flow","color":"#d04020","roughness":0.5}]},"parts":[{"name":"Block","material":"Steel","shape":{"kind":"box","size":[20,20,20]},"at":[0,0,10]},{"name":"Push","material":"Flow","shape":{"kind":"arrow","points":[[-40,0,10],[0,0,10]],"radius":1},"at":[0,0,0]}]}, { w: width, h: v["layout.region.body.h"] })
     source(s)
+- name: a studio living room seen from an eye that stands behind a fig
+  finds:
+    - figure-view-blocked
+  script: |
+    const s = slide()
+    title(s, "The sofa faces the window")
+    block(s, "figure", {"title":"","subtitle":"","camera":{"eye":[0,-180,140],"azimuth":-90,"elevation":8},"studio":{"materials":[{"name":"Plaster","finish":"stone"},{"name":"Leaf","finish":"plastic"}]},"parts":[{"name":"Floor","material":"Plaster","shape":{"kind":"box","size":[500,400,4]},"at":[0,0,-2]},{"name":"Back wall","material":"Plaster","shape":{"kind":"box","size":[500,10,270]},"at":[0,205,135]},{"name":"Sofa","material":"Plaster","shape":{"kind":"sofa"},"at":[0,150,0]},{"name":"Fig","material":"Leaf","shape":{"kind":"plant"},"at":[0,-110,0]}]}, { w: width, h: v["layout.region.body.h"] })
+    source(s)
