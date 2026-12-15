@@ -44,7 +44,7 @@ const worstFirst = [
   "figure-hairline-gap",
   "figure-detail-off",
   "squeezed-chart",
-  "figure-small",
+  "drawing-small",
   "empty-band",
   "title-number",
   "low-contrast",
