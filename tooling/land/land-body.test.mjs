@@ -18,7 +18,7 @@ same(
 same(
   "it names the line, the file and says to delete it",
   attributed.said.at(-1),
-  `STOPPED at body: /tmp/body.md has the attribution line "${generated}". Delete that line, then run pnpm land again.`,
+  `STOPPED at body: /tmp/body.md has the attribution line "${generated}". Delete that line, then run pnpm land again. Check the title and the body before landing: pnpm land --check --title "..." --body-file <file>.`,
 )
 const prAttributed = harness({
   pull: { number: 645, baseRefName: "main", url: "u", title: "Add land", body: pull645.replaceAll("\n", "\r\n") },
@@ -28,7 +28,7 @@ same("before the check", prAttributed.log.includes("stamp"), false)
 same(
   "it names the pull request, the line and how to edit the body",
   prAttributed.said.at(-1),
-  `STOPPED at body: the body of pull request 645 has the attribution line "${generated}". Delete that line: write the body to a file without it and run pnpm land --body-file <file>.`,
+  `STOPPED at body: the body of pull request 645 has the attribution line "${generated}". Delete that line: write the body to a file without it and run pnpm land --body-file <file>. Check the title and the body before landing: pnpm land --check --title "..." --body-file <file>.`,
 )
 const editedAttributed = harness({
   bodyText: pull645,
@@ -43,7 +43,7 @@ same(
 same(
   "it names the file",
   editedAttributed.said.at(-1),
-  `STOPPED at body: /tmp/body.md has the attribution line "${generated}". Delete that line, then run pnpm land again.`,
+  `STOPPED at body: /tmp/body.md has the attribution line "${generated}". Delete that line, then run pnpm land again. Check the title and the body before landing: pnpm land --check --title "..." --body-file <file>.`,
 )
 same(
   "a body that only mentions Claude Code passes",

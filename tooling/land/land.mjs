@@ -40,7 +40,7 @@ const valueFlags = ["--pr", "--head", "--title", "--body-file"]
 const switchFlags = ["--status", "--watch", "--check", "--no-follow", "--help", "-h"]
 
 export const usage = [
-  "usage: pnpm land [--title <text> --body-file <path>] [--no-follow] [--check]",
+  "usage: pnpm land [--title <text> --body-file <path>] [--watch] [--no-follow] [--check]",
   "       pnpm land --watch [--pr <number> [--head <reviewed sha>]]",
   "       pnpm land --status [--pr <number>]",
   "       pnpm land --help",
@@ -145,6 +145,7 @@ const readyStep = (number) =>
   `pnpm where --ready ${number}, which waits for every check on the head and prints READY or what failed`
 
 const openAdvice = `Open one against main: pnpm land --title "..." --body-file <file>.`
+const checkBeforeLanding = `Check the title and the body before landing: pnpm land --check --title "..." --body-file <file>.`
 
 const pause = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds))
 
@@ -164,9 +165,16 @@ export const land = async (ctx) => {
     say("STOPPED: --watch and --no-follow cannot be used together.")
     return 1
   }
+  if (args.watch && args.pr !== undefined && (args.title !== undefined || args.bodyFile !== undefined)) {
+    say(
+      'STOPPED: --watch --pr follows that pull request. Set its title and body from its branch: pnpm land --title "..." --body-file <file> --watch.',
+    )
+    return 1
+  }
   const line = (step, text) => say(`${step.padEnd(11)}${text}`)
   const stop = (step, why) => {
-    throw new Stop(`STOPPED at ${step}: ${why}`)
+    const rest = step === "title" || step === "body" ? ` ${checkBeforeLanding}` : ""
+    throw new Stop(`STOPPED at ${step}: ${why}${rest}`)
   }
   const read = ctx.read ?? readWithRetry({ run: (command) => succeeds(gh(command), `gh ${command[0]}`), say })
   const repository =
@@ -210,10 +218,12 @@ export const land = async (ctx) => {
     return code
   }
   try {
-    const byNumber = args.pr !== undefined && (args.status || args.watch)
+    const setsCopy = args.title !== undefined || args.bodyFile !== undefined
+    const followOnly = args.watch && !args.checkOnly && !setsCopy
+    const byNumber = args.pr !== undefined && (args.status || followOnly)
     const ownBranch = byNumber ? undefined : currentBranch(git)
     succeeds(git(["fetch", "origin", "main"]), "could not fetch origin/main")
-    if (args.status || args.watch) {
+    if (args.status || followOnly) {
       const pull = findPull({ gh, repository, branch: ownBranch, number: args.pr })
       if (pull === undefined) stop("pull request", `${ownBranch} has no open pull request. ${openAdvice}`)
       const branch = ownBranch ?? pull.headRefName

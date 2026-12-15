@@ -51,6 +51,11 @@ same(
   placeholder.stoppedAt.startsWith("STOPPED at body: line 7 still holds the placeholder PUBLISHED_IMAGES"),
   true,
 )
+same(
+  "and names the command that checks a title and a body without landing",
+  placeholder.stoppedAt.includes(`pnpm land --check --title "..." --body-file <file>`),
+  true,
+)
 
 const unshown = await landWith({
   pullBody: "## Proof\n\nRan it.\n",
