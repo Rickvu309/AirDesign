@@ -74,6 +74,19 @@ describe("the studio guide pages", () => {
     },
   )
 
+  it("lays out the finish board from the materials page", { timeout: scriptLimits.ms }, async () => {
+    const read = await made(fenced(page("studio-materials"), "## Interior finishes"))
+    const saved = await read("get({target}).origin.props.studio.materials.map(m=>m.pattern.kind)")
+    expect(saved.fields.result, JSON.stringify(saved.fields).slice(0, 600)).toEqual([
+      "planks",
+      "tile",
+      "wood",
+      "concrete",
+      "terrazzo",
+      "quartz",
+    ])
+  })
+
   it("imports the wedge from the shapes page as one studio part", { timeout: scriptLimits.ms }, async () => {
     const read = await made(fenced(page("studio-shapes"), "## Import a model"))
     const saved = await read("get({target}).origin.props.parts.map(p=>[p.name,p.shape.kind])")

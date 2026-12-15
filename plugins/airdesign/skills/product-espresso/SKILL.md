@@ -19,7 +19,7 @@ const materials = [
   {name:"Chrome",finish:"chrome",roughness:0.05},
   {name:"Grille",finish,roughness:0.3,pattern:{kind:"grille",pitch:1.1}},
   {name:"Bakelite",finish:"plastic",color:"#17181a",roughness:0.3,coat:0.5},
-  {name:"Walnut",pattern:{kind:"wood",pitch:0.9},roughness:0.4,coat:0.5},
+  {name:"Walnut",pattern:{kind:"wood",pitch:4},roughness:0.4,coat:0.5},
   {name:"Face",color:"#f2efe6",roughness:0.4},
   {name:"Glass",finish:"glass",color:"#f2f7f8"},
   {name:"Cup",finish:"enamel",color:"#f5f2ec",roughness:0.2,coat:0.8},

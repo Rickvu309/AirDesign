@@ -25,6 +25,11 @@ describe("studio surface patterns", () => {
     "frosted",
     "sandblasted",
     "galvanized",
+    "planks",
+    "tile",
+    "concrete",
+    "terrazzo",
+    "quartz",
   ])("gives %s its own finish, color variation and relief", (kind) => {
     const painted = draw({ kind })
     expect(differences(painted, draw({ kind, bump: 0 }))).toBeGreaterThan(100)
@@ -60,7 +65,69 @@ describe("studio surface patterns", () => {
     [{ kind: "wood", strength: 2 }, "pattern strength"],
     [{ kind: "wood", bump: -1 }, "pattern bump"],
     [{ kind: "wood", url: "external" }, "drop url"],
+    [{ kind: "wood", laying: "bond" }, "laying is for tile and planks"],
+    [{ kind: "tile", laying: "diagonal" }, "laying is grid, bond or herringbone"],
   ] as const)("refuses %j with a repair", (pattern, message) => {
     expect(() => sample(pattern)).toThrow(message)
+  })
+})
+
+const floor = (pattern: object, size: readonly [number, number, number], elevation = 30) =>
+  rasterize(
+    readStudio({
+      camera: { azimuth: 30, elevation },
+      studio: { materials: [{ name: "Finish", pattern }] },
+      parts: [{ name: "Panel", shape: { kind: "box", size }, material: "Finish" }],
+    }),
+    "drag",
+  ).bitmap
+const plainOf = (pattern: object) => ({ ...pattern, strength: 0, bump: 0 })
+
+function crossings({ width, height, pixels }: { width: number; height: number; pixels: Uint8ClampedArray }) {
+  const light = (x: number, y: number) => pixels[(x + y * width) * 4]! + pixels[(x + y * width) * 4 + 1]!
+  const count = (values: readonly number[]) => {
+    const mean = values.reduce((a, b) => a + b, 0) / values.length
+    let side = 0,
+      turns = 0
+    for (const value of values) {
+      const now = value > mean + 4 ? 1 : value < mean - 4 ? -1 : side
+      if (side && now !== side) turns++
+      side = now
+    }
+    return turns
+  }
+  const middle = (n: number) => Math.floor(n / 2)
+  const span = (n: number) => Array.from({ length: Math.floor(n / 2) }, (_, i) => i + Math.floor(n / 4))
+  return Math.max(
+    count(span(width).map((x) => light(x, middle(height)))),
+    count(span(height).map((y) => light(middle(width), y))),
+  )
+}
+
+describe("studio patterns at their real size", () => {
+  it.each([400, 20])("shows plank seams and tones on a %i cm floor of 18 cm planks", (side) => {
+    const planks = { kind: "planks", pitch: 18 }
+    const size = [side, side, 2] as const
+    expect(differences(floor(planks, size).pixels, floor(plainOf(planks), size).pixels)).toBeGreaterThan(2000)
+  })
+
+  it("keeps a linen sofa textured when each thread is smaller than a pixel", () => {
+    const linen = { kind: "fabric", pitch: 0.3 }
+    const sofa = [220, 90, 40] as const
+    expect(differences(floor(linen, sofa).pixels, floor(plainOf(linen), sofa).pixels)).toBeGreaterThan(2000)
+  })
+
+  it("draws a 15 cm oak board as many fine grain lines, not a few broad waves", () => {
+    expect(crossings(floor({ kind: "wood", pitch: 15 }, [30, 30, 1], 80))).toBeGreaterThan(16)
+  })
+
+  it.each(["bond", "herringbone"])("lays tile in %s apart from the grid", (laying) => {
+    const size = [120, 120, 2] as const
+    expect(
+      differences(
+        floor({ kind: "tile", pitch: 15, laying }, size).pixels,
+        floor({ kind: "tile", pitch: 15 }, size).pixels,
+      ),
+    ).toBeGreaterThan(400)
   })
 })
