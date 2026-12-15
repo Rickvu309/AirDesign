@@ -12,7 +12,7 @@ import {
 import { type Child, columnFrame, gridFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { personFaces, personMark, type PersonFace } from "../../../families/peeps/bust.js"
+import { personFaces, personMark, type PersonFace } from "../../../families/peeps/index.js"
 
 export const contactRules = counts({ most: 12, fewColumns: 3, manyColumns: 4, manyFrom: 7 })
 const faceSizes = ["large", "medium", "small"] as const

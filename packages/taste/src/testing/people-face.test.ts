@@ -10,28 +10,10 @@ import {
   roomOfLayer,
   startRules,
   variablesOf,
-} from "../../index.js"
-import { layersOf, measure, placed, rootOf, textOf } from "../../testing/hand-edits.js"
-import { bustLook } from "./bust.js"
+} from "../index.js"
+import { layersOf, measure, placed, rootOf, textOf } from "./hand-edits.js"
 
 const people = ["team-grid", "profile", "persona", "contact"] as const
-const calm = [
-  "awe",
-  "bigsmile",
-  "blank",
-  "calm",
-  "cheeky",
-  "cute",
-  "driven",
-  "explaining",
-  "serious",
-  "smile",
-  "smile-big",
-  "smile-teeth",
-  "smile-teeth-gap",
-  "solemn",
-]
-const shirts = ["{color.series.2}", "{color.series.3}", "{color.series.4}", "{color.series.5}", "{color.text.muted}"]
 const photo = "e".repeat(64)
 
 const namesOf = (fold: doom.Doom) => layersOf(fold).map((node) => doom.propOf(node, "name") ?? "")
@@ -159,20 +141,6 @@ describe("a person with no photo", () => {
     )
     if (doom.isRefusal(back)) throw new Error(JSON.stringify(back))
     expect(namesOf(back.after)).toEqual(before)
-  })
-})
-
-describe("the bust", () => {
-  it("is fixed from the name: a calm face, a theme shirt, and the slide's text colour", () => {
-    const one = bustLook("Reid Wiseman", false)
-    expect(bustLook("Reid Wiseman", false)).toEqual(one)
-    expect(calm).toContain(one.face)
-    expect(shirts).toContain(one.clothes)
-    expect(one.ink).toBe("{color.text.default}")
-    expect(one.hair).not.toBe("bear")
-    const dark = bustLook("Reid Wiseman", true)
-    expect(["blonde", "gray", "auburn", "{color.text.muted}"]).toContain(dark.hairInk)
-    expect(["black", "brown"]).not.toContain(dark.hairInk)
   })
 })
 

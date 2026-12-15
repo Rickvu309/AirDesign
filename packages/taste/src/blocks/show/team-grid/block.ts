@@ -13,7 +13,7 @@ import { type Child, columnFrame, gridFrame, noPadding, originBox } from "../../
 import type { Kit } from "../../../parts/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { personFaces, personMark, type PersonFace } from "../../../families/peeps/bust.js"
+import { personFaces, personMark, type PersonFace } from "../../../families/peeps/index.js"
 
 export const teamRules = counts({ fewest: 2, oneRow: 5, most: 10, listed: 16 })
 type Member = { readonly name: string; readonly role: string; readonly detail: string; readonly picture: string }

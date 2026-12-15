@@ -12,7 +12,7 @@ import {
 import { type LayoutFrame, columnFrame, originBox } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { personFaces, personMark } from "../../../families/peeps/bust.js"
+import { personFaces, personMark } from "../../../families/peeps/index.js"
 import { none } from "../../../families/tables/index.js"
 
 const limit = counts({ most: 3, listed: 16 })

@@ -4,8 +4,7 @@ import { choiceDesc } from "@/design/control-desc"
 import { ChoiceControl } from "@/design/controls/choice"
 import type { Palette } from "@/design/color-choices"
 import type { PanelControl } from "@/design/panel"
-import { faceWrites, shownFace } from "../deck-session/face-writes"
-import type { EditorClient } from "../deck-session/index"
+import { faceWrites, shownFace, type EditorClient } from "../deck-session/index"
 import { DesignSection } from "./design-sections"
 
 const faces = ["bust", "initials"] as const

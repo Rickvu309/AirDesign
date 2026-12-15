@@ -12,7 +12,7 @@ import {
 import { type Child, columnFrame, gridFrame, originBox, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { personFaces, personMark, type PersonFace } from "../../../families/peeps/bust.js"
+import { personFaces, personMark, type PersonFace } from "../../../families/peeps/index.js"
 
 export const profileRules = counts({ fewest: 3, oneColumn: 6, most: 9 })
 type Fact = Item<"label" | "value">

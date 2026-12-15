@@ -12,6 +12,7 @@ public:
   - color-picker.tsx
   - control-desc.ts
   - control-views.ts
+  - controls/choice.tsx
   - controls/color.tsx
   - controls/number.tsx
   - controls/union.tsx
