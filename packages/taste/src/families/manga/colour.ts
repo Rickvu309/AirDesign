@@ -182,7 +182,7 @@ function swatch(stroke: Stroke, look: CharacterSpec["look"], paint: ReturnType<t
   if (name === "Sclera") return { base: art.sclera }
   if (name === "Lower lip" || name === "Upper lip" || name === "Tongue")
     return { base: mix(art.lip, paint.skin.base, name === "Upper lip" ? c.lipMix * c.upperLip : c.lipMix) }
-  if (name === "Concha") return { base: paint.skin.shadow ?? paint.skin.base }
+  if (name === "Concha" || name === "Ear bowl") return { base: paint.skin.shadow ?? paint.skin.base }
   if (skinName(name) || (fill !== undefined && bareLimb(name, fill))) return paint.skin
   if (clothName(name)) return paint.cloth(fill)
   return undefined

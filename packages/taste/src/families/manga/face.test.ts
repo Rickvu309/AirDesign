@@ -23,7 +23,7 @@ describe("a face of one's own", () => {
     const art = drawHead({ ...plainHead, face: "plain" }, { turn: 0, tilt: 0, lean: 0 })
     expect(art).toEqual(drawHead(plainHead, { turn: 0, tilt: 0, lean: 0 }))
     expect(createHash("sha256").update(JSON.stringify(art)).digest("hex")).toBe(
-      "191047f1e8b0e4f77c05262ad732e69f8f8797bceadb359de1bdc86350230292",
+      "8ba6e4df9220a733e30406a562ae670c8683f74bbb34b5560f855d848d24acc2",
     )
   })
 

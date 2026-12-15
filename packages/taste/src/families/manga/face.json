@@ -58,7 +58,7 @@
     "taper": 1.5,
     "jawMark": 0.3
   },
-  "ear": { "temple": 0.34, "recede": 0.001, "rise": 0.02, "depth": 0.16, "travel": 0.105, "scale": 0.62 },
+  "ear": { "temple": 0.36, "recede": 0.001, "rise": 0.1, "depth": 0.16, "travel": 0.105, "scale": 0.62 },
   "eye": {
     "unit": 0.2,
     "retreat": 0.09,

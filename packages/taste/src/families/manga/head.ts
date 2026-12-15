@@ -3,7 +3,7 @@ import { type FaceName, faceOf, faceOutline, facePoint, faceSpacing, hollowCheek
 import art from "./face.json" with { type: "json" }
 import { eye, openEye, eyebrow, warp } from "./eyes.js"
 import { mangaFacts as facts } from "./facts.js"
-import { aged, ear, extras, mouths, line, fill } from "./head-art.js"
+import { aged, ear, earBowl, extras, mouths, line, fill } from "./head-art.js"
 import { clamp, headFrame, landmarkAt, mix } from "./head-view.js"
 import { type Stroke, placed } from "./ink.js"
 import type { Flat, View } from "./view.js"
@@ -136,8 +136,9 @@ export function drawHead(
       (far ? -1 : 1) * (atBack ? -1 : 1) * (far ? 1 - Math.min(turn, facts.halfTurn - turn) / angles.earTaper : 1)
     const group = atBack || (far && turn >= angles.earBehind) ? behind : face
     const earScale = art.ear.scale
-    for (const s of atBack ? ear.slice(0, 1) : ear)
-      group.push(place(s, (x, y) => [cx + width * x * earScale, cy + y * earScale]))
+    const atEar = (x: number, y: number): Flat => [cx + width * x * earScale, cy + y * earScale]
+    for (const s of atBack ? ear.slice(0, 1) : ear) group.push(place(s, atEar))
+    if (!atBack && turn > facts.rightAngle) group.push(place(earBowl, atEar))
   }
   if (turn >= angles.nearEnd) return { behind, face, front: over }
   const retreat = clamp((turn - facts.rightAngle) / (angles.nearEnd - facts.rightAngle))

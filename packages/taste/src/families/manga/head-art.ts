@@ -203,3 +203,4 @@ export const ear = [
   fill("Concha", "M-.04 .02Q-.01 -.04 .015 .03Q.0 .08 -.03 .05Z", "tone"),
   line("Helix", "M-.055 -.08Q-.06 .02 -.03 .1", pens.contour),
 ]
+export const earBowl = fill("Ear bowl", "M-.03 -.08Q-.055 .0 -.02 .09Q.0 .02 -.03 -.08Z", "tone")
