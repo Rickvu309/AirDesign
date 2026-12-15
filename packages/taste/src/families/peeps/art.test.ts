@@ -57,11 +57,12 @@ describe("peep art", () => {
   it("points aliases at a real part and leaves that part's own name alone", () => {
     const choices = peepChoices()
     expect(choices.alias.pose.bust).toBe("bust-tee")
-    expect(choices.alias.pose.standing).toBe("stand-shirt")
+    expect(choices.alias.pose.standing).toBe("stand-easing")
     expect(choices.alias.pose.sitting).toBe("sit-mid")
     expect(choices.alias.hair["short-1"]).toBe("short")
+    expect(choices.pose).toContain("stand-shirt")
     expect(choices.defaults).toMatchObject({
-      pose: "bust-tee",
+      pose: "stand-easing",
       face: "smile",
       hair: "short",
       beard: "none",

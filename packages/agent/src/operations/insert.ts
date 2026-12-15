@@ -8,6 +8,7 @@ import { blockFreeBox, freeBelow, spareBack, underTitle } from "../block-free-bo
 import { belowMinimum, grownNote, grownToMinimum, leastSizing, roomOfParent } from "../box-minimum.js"
 import { deckPicturesAndIcons, deckPlace, drawnFromDeck } from "../deck-redraw.js"
 import { castProps, followCast, unnamedAlike } from "../cast.js"
+import { peepVariety } from "../peep-variety.js"
 import { blockIconRefusal } from "../icon-names.js"
 import { pasteBox } from "../kit-paste.js"
 import { defineOperation, roots, type OperationContext } from "../operation.js"
@@ -38,9 +39,12 @@ async function insertBlock(at: OperationContext, fields: Readonly<Record<string,
   if (typeof name === "string" && drawnFromDeck({ block: name, props: {} })) return insertDeckBlock(at, fields)
   const near = nearestOf(name, asked)
   const cast = castProps(at.view, String(name), near.props)
-  const props = await blockPictures(at, name, cast.props)
+  const pictured = await blockPictures(at, name, cast.props)
   const pasted = pasteBox(rawBox)
   if ("fields" in pasted) at.refuse(pasted)
+  const into = at.node(parent, "parent")
+  const variety = peepVariety(at.view, into.id, name, asked, pictured)
+  const props = variety.props
   const drawn = (room?: Partial<doom.Props["box"]>, free?: number, top = false) =>
     expanded(at, "block", String(name), ({ theme, size, values }) =>
       block(name, props, {
@@ -52,7 +56,6 @@ async function insertBlock(at: OperationContext, fields: Readonly<Record<string,
         ...(top ? { top } : {}),
       }),
     )
-  const into = at.node(parent, "parent")
   const attempts = new Map<string, doom.TreeNode | undefined>()
   const keyOf = (room: Partial<doom.Props["box"]> | undefined, anchor: boolean) =>
     JSON.stringify([roomOf(room), anchor])
@@ -131,6 +134,7 @@ async function insertBlock(at: OperationContext, fields: Readonly<Record<string,
   at.swapped([
     ...near.notes,
     ...cast.notes,
+    ...(variety.note === undefined ? [] : [variety.note]),
     ...unnamedAlike(at.view, String(name), added[0]),
     ...(least === undefined || added[0] === undefined ? [] : [grownNote(String(name), added[0], box)]),
   ])

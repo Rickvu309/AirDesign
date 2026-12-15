@@ -1,37 +1,71 @@
 {
   "block": "peep",
-  "definition": "sha256:df9ee2739f85348f4d46f910cd88ece679adbc6ee594213263b471fe14a8195d",
-  "checklist": "sha256:595c500aad3e68f9a2087431c57b9fccdfc6f2990a0964a56e286f1a583eaa33",
+  "definition": "sha256:557826b036f08c1e604214fb9bbf770b8eb28689610d6d78d3606bad6093e48e",
+  "checklist": "sha256:6a70a6d618b1f4ac360283b4e4bfd23a7482f310b6701e747cfbbc8f63c1e608",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
   "date": "2026-12-15",
   "images": {
-    "house": "sha256:674e554db72cd06869e95e15eccd46fe98463498f071456cc99af0357f0e8896"
+    "house": "sha256:384ec30723f964c9f5cc02cfe660f254802cc08768df87a13906bcf800486a76"
   },
   "answers": {
     "house": {
       "peep-one-person": {
         "answer": "yes",
-        "evidence": "A single figure is drawn alone on the white background: one short-haired person in a red shirt, with no other people in the frame."
+        "evidence": "A single figure stands alone at the centre of an otherwise empty white canvas: a short-haired person in an open red-orange shirt, black cropped trousers and red sneakers, with no second figure anywhere."
       },
-      "peep-bust": {
+      "peep-stands": {
         "answer": "yes",
-        "evidence": "The figure shows the head, a short neck and the shirted torso with short sleeves, and the drawing is cut off flat at the bottom edge around chest and belly level, so no hips, legs or feet appear."
+        "evidence": "The full body is drawn: a head with short dark hair, a torso in a red tee under an open shirt, two black trouser legs set in a wide stance, and two red sneakers with dark circular eyelets planted at the bottom."
       },
       "peep-outline": {
         "answer": "yes",
-        "evidence": "Dark hand-drawn strokes trace the jaw line on the right side of the face, the small curled ear on the left, the sloping shoulders, the sleeve hems and the scooped neckline of the red shirt."
+        "evidence": "Thick dark hand-drawn strokes trace the rounded jaw and the small ear on the head, the curved shoulders and rolled sleeve cuffs of the open shirt, plus the collar, shirt hem and shoe outlines; line weight varies slightly like an inked drawing."
       },
       "peep-flat-fills": {
         "answer": "yes",
-        "evidence": "The face and neck are one uniform peach tone and the shirt is one uniform coral red; neither area contains a gradient or shading, only the line strokes drawn over them."
+        "evidence": "The face and neck are one flat peach skin tone, and the shirt and tee are one flat red-orange; neither area shows a gradient, hatching or inner shadow, only uniform colour bounded by the outline."
       },
       "peep-smile": {
         "answer": "yes",
-        "evidence": "Two small dark oval eyes with curved brows and a small curved smiling mouth sit on the peach skin, below the dark brown hair and clear of it, with a small curl for the nose between them."
+        "evidence": "On the peach face, below the hairline, two small dark eyes with tiny brow ticks sit above a small nose curl and a short curved smile line at the lower right of the face, all clear of the dark hair."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:df9ee2739f85348f4d46f910cd88ece679adbc6ee594213263b471fe14a8195d",
+      "checklist": "sha256:595c500aad3e68f9a2087431c57b9fccdfc6f2990a0964a56e286f1a583eaa33",
+      "images": {
+        "house": "sha256:674e554db72cd06869e95e15eccd46fe98463498f071456cc99af0357f0e8896"
+      },
+      "date": "2026-12-15",
+      "answers": {
+        "house": {
+          "peep-one-person": {
+            "answer": "yes",
+            "evidence": "A single figure is drawn alone on the white background: one short-haired person in a red shirt, with no other people in the frame."
+          },
+          "peep-bust": {
+            "answer": "yes",
+            "evidence": "The figure shows the head, a short neck and the shirted torso with short sleeves, and the drawing is cut off flat at the bottom edge around chest and belly level, so no hips, legs or feet appear."
+          },
+          "peep-outline": {
+            "answer": "yes",
+            "evidence": "Dark hand-drawn strokes trace the jaw line on the right side of the face, the small curled ear on the left, the sloping shoulders, the sleeve hems and the scooped neckline of the red shirt."
+          },
+          "peep-flat-fills": {
+            "answer": "yes",
+            "evidence": "The face and neck are one uniform peach tone and the shirt is one uniform coral red; neither area contains a gradient or shading, only the line strokes drawn over them."
+          },
+          "peep-smile": {
+            "answer": "yes",
+            "evidence": "Two small dark oval eyes with curved brows and a small curved smiling mouth sit on the peach skin, below the dark brown hair and clear of it, with a small curl for the nose between them."
+          }
+        }
+      }
+    }
+  ]
 }
