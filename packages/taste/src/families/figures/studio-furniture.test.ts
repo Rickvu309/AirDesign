@@ -36,6 +36,20 @@ function bounds(scene: ReturnType<typeof piece>) {
 
 describe("furniture dimensions in centimetres", () => {
   it.each([
+    ["wardrobe", 180, 230],
+    ["kitchen", 300, 116],
+    ["island", 210, 90],
+    ["shelf", 100, 180],
+    ["door", 90, 220],
+    ["window", 180, 150],
+    ["stair", 90, 288],
+    ["fridge", 80, 185],
+    ["oven", 60, 60],
+    ["washer", 60, 85],
+    ["wc", 38, 78],
+    ["basin", 80, 105],
+    ["shower", 90, 210],
+    ["altar", 153, 127],
     ["sofa", 280, 85],
     ["armchair", 90, 85],
     ["chair", 48, 82],
@@ -58,6 +72,19 @@ describe("furniture dimensions in centimetres", () => {
     const view = rasterize(scene, "drag")
     expect(view.pins.map((p) => p.on)).toEqual(["Item"])
     expect(view.bitmap.pixels.some((value) => value > 0)).toBe(true)
+  })
+  it("keeps the worktop clear when the sink and hob move to the island", () => {
+    expect(bounds(piece({ kind: "kitchen", sink: false, hob: false })).high[2]).toBeCloseTo(90)
+    expect(bounds(piece({ kind: "island", sink: true, hob: true })).high[2]).toBeGreaterThan(110)
+  })
+  it("turns the upper flight at the landing", () => {
+    expect(bounds(piece({ kind: "stair", steps: 4 })).high[2]).toBeCloseTo(72)
+    expect(() => piece({ kind: "stair", steps: 4, height: 288 })).toThrow(/height.*48.*88/)
+    const left = bounds(piece({ kind: "stair", turn: "left" })),
+      right = bounds(piece({ kind: "stair", turn: "right" }))
+    expect(left.low[0]).toBeCloseTo(-right.high[0]!)
+    expect(left.high[0]).toBeCloseTo(45)
+    expect(right.high[0]).toBeGreaterThan(200)
   })
   it("mirrors the extended seat without moving the back", () => {
     const edge = (chaise: string) => {
@@ -83,7 +110,21 @@ describe("furniture dimensions in centimetres", () => {
     expect(bounds(scene).high[0]).toBeCloseTo(185)
     expect(scene.names).toEqual(["Item"])
   })
+  it("shows through a pane and keeps the frame solid", () => {
+    const alpha = (glass?: string) => {
+      const {
+        bitmap: { pixels },
+      } = rasterize(piece({ kind: "window", finishes: { glass } }), "drag")
+      return pixels.filter((v, i) => i % 4 === 3 && v === 255).length
+    }
+    expect(alpha()).toEqual(alpha("Clear"))
+    expect(alpha("Clear")).toBeLessThan(alpha("Oak") / 2)
+  })
   it.each([
+    [{ kind: "island", depth: 70, sink: true }, /depth.*83/],
+    [{ kind: "stair", turn: "back" }, /turn.*left/],
+    [{ kind: "kitchen", sink: "yes" }, /sink.*true/],
+    [{ kind: "window", finishes: { glass: "Air" } }, /glass.*studio.materials/],
     [{ kind: "sofa", seats: 2.5 }, /seats.*whole/],
     [{ kind: "bed", width: -1 }, /width.*number/],
     [{ kind: "rug", finishes: { drawer: "Oak" } }, /binding.*drawer/],

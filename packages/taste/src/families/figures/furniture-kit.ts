@@ -1,7 +1,7 @@
 import { counts } from "../../tree/index.js"
 import design from "./furniture.json" with { type: "json" }
 import type { Point } from "./camera.js"
-import { amount, choice, count, type Shape } from "./mesh-machine-kit.js"
+import { amount, choice, count, flag, type Shape } from "./mesh-machine-kit.js"
 import { exact, fail, isRecord } from "./scene-read.js"
 
 export type Component = { shape: unknown; at?: Point; rotate?: Point; role?: string; finish?: string }
@@ -36,6 +36,7 @@ export function kitOf(shape: Shape) {
   const size = (key: string, value: number, low: number, high: number) => amount(shape, read(key), low, high, value)
   const many = (key: string, value: number, low: number, high: number) => count(shape, read(key), low, high, value)
   const pick = (key: string, values: string[]) => choice(shape, read(key), values, values[0]!)
+  const yes = (key: string, value: boolean) => flag(shape, read(key), value)
   const done = () => {
     exact(shape, "parts", fields, String(shape.kind) + " takes " + fields.join(", "))
     exact(finishes, "parts", [...roles], String(shape.kind) + " finishes take " + [...roles].join(", "))
@@ -47,7 +48,7 @@ export function kitOf(shape: Shape) {
   const width = (base?: number) => dimension("width", 0, base)
   const depth = () => dimension("depth", 1)
   const height = () => dimension("height", 2)
-  return { width, depth, height, add, box, disc, tube, lathe, size, many, pick, done, kind: shape.kind }
+  return { width, depth, height, add, box, disc, tube, lathe, size, many, pick, yes, done, kind: shape.kind }
 }
 
 export function cloth(rows: Point[][], subdivide = 1) {
