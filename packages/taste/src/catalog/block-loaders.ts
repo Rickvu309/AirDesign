@@ -149,6 +149,7 @@ export const blockLoaders = {
     "owners-table": () => import("../blocks/plan/owners-table/block.js"),
     phases: () => import("../blocks/plan/phases/block.js"),
     "plan-table": () => import("../blocks/plan/plan-table/block.js"),
+    "product-list": () => import("../blocks/plan/product-list/block.js"),
     "progress-tracker": () => import("../blocks/plan/progress-tracker/block.js"),
     "resource-plan": () => import("../blocks/plan/resource-plan/block.js"),
     "risk-register": () => import("../blocks/plan/risk-register/block.js"),

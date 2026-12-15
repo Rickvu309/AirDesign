@@ -15,6 +15,7 @@ import { nowNextLater } from "../../../blocks/plan/now-next-later/testing/measur
 import { ownersTable } from "../../../blocks/plan/owners-table/testing/measure.js"
 import { phases } from "../../../blocks/plan/phases/testing/measure.js"
 import { planTable } from "../../../blocks/plan/plan-table/testing/measure.js"
+import { productList } from "../../../blocks/plan/product-list/testing/measure.js"
 import { progressTracker } from "../../../blocks/plan/progress-tracker/testing/measure.js"
 import { resourcePlan } from "../../../blocks/plan/resource-plan/testing/measure.js"
 import { riskRegister } from "../../../blocks/plan/risk-register/testing/measure.js"
@@ -42,6 +43,7 @@ export const plan = {
   "owners-table": ownersTable,
   phases,
   "plan-table": planTable,
+  "product-list": productList,
   "progress-tracker": progressTracker,
   "resource-plan": resourcePlan,
   "risk-register": riskRegister,

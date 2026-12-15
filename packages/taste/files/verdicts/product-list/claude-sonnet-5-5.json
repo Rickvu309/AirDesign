@@ -1,0 +1,95 @@
+{
+  "block": "product-list",
+  "definition": "sha256:ebdaef7093f90f96b559db780e8fa41a824d215d07ccbf9eaf90d7ee38d283e6",
+  "checklist": "sha256:b53dd2993b9aa17dfdb42da55687ff1193a28c587e282978c9a0b93f2470c455",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-15",
+  "images": {
+    "house": "sha256:c76691bd63ae10b7c97dc5552da2b1555b0d4e81b65e4a409d90bb7f49810dfd"
+  },
+  "answers": {
+    "house": {
+      "product-list-by-room": {
+        "answer": "yes",
+        "evidence": "Bold room names Living room, Kitchen and Main bedroom each appear once in the first column on the first row of their group, with faint divider lines between groups."
+      },
+      "product-list-row-facts": {
+        "answer": "yes",
+        "evidence": "Every row has Item, Size, Finish, Qty, Each and Million VND in the same fixed columns, e.g. Oak stool, 45 cm seat, WD-01, 3, 4, 12."
+      },
+      "product-list-room-subtotal": {
+        "answer": "yes",
+        "evidence": "A grey line 'Subtotal 118', 'Subtotal 108' and 'Subtotal 34' sits directly under each bold room name at the start of its group, and the amounts match the line sums."
+      },
+      "product-list-one-total": {
+        "answer": "yes",
+        "evidence": "A single bold 'Total 260' row closes the table below a heavy dark rule, with the bold figure right-aligned under the line-cost column."
+      },
+      "product-list-unit": {
+        "answer": "yes",
+        "evidence": "The unit is stated once in the last column header 'Million VND'; cost cells hold bare numbers like 62, 12 and 260 with no currency or unit text. Only physical sizes carry cm or m."
+      },
+      "product-list-figures-right": {
+        "answer": "yes",
+        "evidence": "Qty, Each and Million VND values are right-aligned to their headers; for example 62, 38, 18 and the single-digit 4 end on the same right edge in Each, and 96, 12, 34 line up in the cost column."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are separated by padding and thin divider lines only; no blank rows or empty columns appear between the header, the groups and the total."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Item text and bold room names are near-black navy on white, and the grey header labels and subtotal lines are a dark mid-grey on white that reads well above 4.5:1."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:f4b459648bacecc8d627f3f065119743bd622d684c2a5f2b5a2ee174cd665d80",
+      "checklist": "sha256:b53dd2993b9aa17dfdb42da55687ff1193a28c587e282978c9a0b93f2470c455",
+      "images": {
+        "house": "sha256:846d06b03011723d1ccbb5965eef938a41a0234bc30a2c4f888494f3b2d53921"
+      },
+      "date": "2026-12-15",
+      "answers": {
+        "house": {
+          "product-list-by-room": {
+            "answer": "yes",
+            "evidence": "Living room (3 items), Kitchen (2 items) and Main bedroom (1 item) each appear once in bold in the Room column at the top of their group, with a faint hairline between groups."
+          },
+          "product-list-row-facts": {
+            "answer": "yes",
+            "evidence": "Every row fills the same columns: Item (Linen sofa), Size (280 x 95 cm), Finish (FB-01), Qty (1), Each (62) and Million VND line cost (62); the kitchen stool row reads 3 x 4 = 12."
+          },
+          "product-list-room-subtotal": {
+            "answer": "yes",
+            "evidence": "Each room name has a grey line beneath it in the room column, reading 'Subtotal 118', 'Subtotal 108' and 'Subtotal 34', placed at the start of the group."
+          },
+          "product-list-one-total": {
+            "answer": "yes",
+            "evidence": "The list ends with a single bold 'Total' row showing bold 260 under the line-cost column, set off by a heavy dark rule above it; no other total row exists."
+          },
+          "product-list-unit": {
+            "answer": "yes",
+            "evidence": "The currency and unit 'Million VND' appears once, in the header over the last column; the cells hold bare numbers like 62, 38 and 96 with no VND or unit repeated."
+          },
+          "product-list-figures-right": {
+            "answer": "yes",
+            "evidence": "Qty, Each and Million VND values are right-aligned under right-aligned headers, so the digits line up at the right edge, for example 4 and 96 under Each and 12 and 96 under Million VND."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Groups are separated by row padding and thin hairlines; there are no empty spacer rows or blank spacer columns, and every column carries content."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Body text and bold room names are near-black navy on white, and the grey header labels and subtotal text are a dark slate grey on white, which reads well above 4.5:1."
+          }
+        }
+      }
+    }
+  ]
+}

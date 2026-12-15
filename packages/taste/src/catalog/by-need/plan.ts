@@ -16,6 +16,7 @@ import { nowNextLater } from "../../blocks/plan/now-next-later/block.js"
 import { ownersTable } from "../../blocks/plan/owners-table/block.js"
 import { phases } from "../../blocks/plan/phases/block.js"
 import { planTable } from "../../blocks/plan/plan-table/block.js"
+import { productList } from "../../blocks/plan/product-list/block.js"
 import { progressTracker } from "../../blocks/plan/progress-tracker/block.js"
 import { resourcePlan } from "../../blocks/plan/resource-plan/block.js"
 import { riskRegister } from "../../blocks/plan/risk-register/block.js"
@@ -43,6 +44,7 @@ export const plan = inNeed("plan", [
   ownersTable,
   phases,
   planTable,
+  productList,
   progressTracker,
   resourcePlan,
   riskRegister,
