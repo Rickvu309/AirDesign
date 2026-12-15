@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
-import { guide, hitsOf } from "@airdesign/taste"
+import { floorPlan, guide, hitsOf } from "@airdesign/taste"
 import { describe, expect, it } from "vitest"
 import vm from "node:vm"
 
@@ -29,7 +29,7 @@ type Views = {
 
 function views(code: string): Views {
   const context = {} as Views
-  vm.createContext(context)
+  vm.createContext(Object.assign(context, { floorPlan }))
   vm.runInContext(
     `${helper()}\n${code.slice(0, code.indexOf("variables("))}\nthis.plan=plan;this.planRooms=planRooms;this.figure=figure;this.items=items;`,
     context,

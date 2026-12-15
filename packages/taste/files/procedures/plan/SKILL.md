@@ -3,31 +3,88 @@ name: plan
 description: "Run this for a floor plan, a furnished plan, a house plan or a room layout of an apartment, home, house or residential interior, with walls, doors, windows and furniture."
 ---
 
-70 m² clear. Edit rooms and title. Skip the cover for one plan. Metres, y down, inside corners anticlockwise. E(wall from 0,offset,width,hinge), N(wall,offset,width), F(kind,x,y,w,d,turn). Zones: public, sleep, wet. Max 8 rooms. For room-spreads pass plan(rooms,{camera:[9.2,2.4,184]}).locator (x,y,degrees clockwise from right). north:true if north is up.
+# Furnished plan
+
+For one plan skip the cover. Run the script below in `airdesign_execute`. Pick a layout, set **lot to the brief's outside dimensions in metres** and keep just that room list. The house outlines and fittings follow L across the slide and D down it. Check the resulting footprint and total before you finish.
+
+- `terrace` runs from street at left to garden at right. Set lot to [depth, frontage]. Both long walls are party walls. `garage` has a double garage and L stair. Set lot to [frontage, depth] with street below. Adapt for other houses. Set `street` and any `party` sides using left, right, top or bottom. Both front and garage doors must face the street. Put windows only on exposed walls.
+- `apartment` has 70 m² clear. For a requested clear area pass `{clearArea:70}` with that number changed to the brief. For a footprint use `{lot:[L,D]}` including walls. Fix mismatches by resizing outlines. The dimension lines measure inside for one room, outside for a whole plan.
+- List inside corners anticlockwise, y down. The script's `R` takes x and y at top left, then width and depth. Walls run 0 down the left, 1 along the bottom, 2 up the right, 3 back across the top. Leave 0.1 m between rooms. Outer walls add 0.2 m each side unless you set `wall`. Use one outline for an open room. Name up to eight rooms. Tint with `public`, `sleep` or `wet`.
+- Measure openings from the start of each wall. List each once. `E` takes wall, offset, width and hinge. It swings from 'start' or 'end'. Add 'front' for an entry arrow or 'garage' for an overhead door. Use `N` with wall, offset and width for a window.
+- `F` takes kind, centre x and y, width, depth and clockwise turn in degrees. The car nose and stair ascent point up at 0°. A straight stair climbs right at 90°. The L stair turns right on a 1 m landing and continues in dashes past the cut. Check furniture, door swings, room labels and the route from entry to stair on a screenshot. Move the `mark` labels with your rooms or use the numbered fallback.
+- `floorPlan({rooms,lot,street,party,clearArea,north,camera})` returns drawing paths and editable labels. Each key gives the inside size (maximum spans for irregular rooms) and area. For a room spread, `floorPlan({rooms,camera:[9.2,2.4,184]}).locator` gives paths and viewBox without dimensions. The camera looks clockwise from the right. Pass `north:true` only when north is up.
 
 ```js
-const plan=(f,{camera:k,north:I}={})=>{const A=[],M=Math,p=M.min,b=M.max,Y=M.hypot,Q=M.abs,Z=M.cos,W=M.sin,At=M.atan2,rt=M.round,tt=M.PI,st=o=>rt(o*1e3)/1e3,L=(o,t,n,e,r)=>A.push({d:o,fill:t,stroke:n,...e?{strokeWidth:e}:{},...r?{dash:r}:{}}),G=(o,t,n=K,e=.015)=>L(j([o,t]),'none',n,e),j=(o,t)=>o.map((n,e)=>(e?'L':'M')+st(n[0])+' '+st(n[1])).join('')+(t?'Z':''),C='text',K='text+26',q='text+43',O='background',at='accent3+62',_=f.map((o,t)=>{if(!o.outline||o.outline.length<3)throw new Error('outline needs 3 points');return o.outline.map((n,e)=>{const r=o.outline[(e+1)%o.outline.length],s=r[0]-n[0],i=r[1]-n[1],a=Y(s,i)||1;return{i:e,a:n,b:r,ux:s/a,uy:i/a,nx:-i/a,ny:s/a,len:a,ri:t,thick:o.wall||.2,shares:[]}})}),$=(o,t)=>(t[0]-o.a[0])*o.ux+(t[1]-o.a[1])*o.uy,V=(o,t)=>[o.a[0]+o.ux*t,o.a[1]+o.uy*t];for(let o=0;o<_.length;o++)for(const t of _[o])for(let n=o+1;n<_.length;n++)for(const e of _[n]){if(t.ux*e.ux+t.uy*e.uy>-.98)continue;const r=(e.a[0]-t.a[0])*t.nx+(e.a[1]-t.a[1])*t.ny;if(r<.04||r>.4)continue;const s=$(t,e.a),i=$(t,e.b),a=b(0,p(s,i)),l=p(t.len,b(s,i));if(l-a<.05)continue;const c=$(e,V(t,a)),u=$(e,V(t,l));t.shares.push({lo:a,hi:l,gap:r,own:1,f:e}),e.shares.push({lo:p(c,u),hi:b(c,u),gap:r,own:0,f:t})}let z=1/0,P=1/0,v=-1/0,H=-1/0;const ht=o=>{z=p(z,o[0]),P=p(P,o[1]),v=b(v,o[0]),H=b(H,o[1])},dt=(o,t)=>{let n=0;for(let e=0;e<o.length;e++){const r=o[e],s=o[(e+1)%o.length];r[1]>t[1]!=s[1]>t[1]&&r[0]+(t[1]-r[1])*(s[0]-r[0])/(s[1]-r[1])>t[0]&&n++}return n%2==1},wt=o=>Q(o.reduce((t,[n,e],r)=>t+n*o.at(r-1)[1]-e*o.at(r-1)[0],0))/2,pt=o=>{const t=(o.turn||0)*tt/180,n=Z(t),e=W(t);return(r,s)=>[o.at[0]+n*r-e*s,o.at[1]+e*r+n*s]},g=(o,t,n,e,r,s=O)=>L(j([o(t,n),o(t+e,n),o(t+e,n+r),o(t,n+r)],1),s||'none',K,.017),J=(o,t,n,e,r,s,i,a)=>{const l=[];for(let c=0;c<28;c++)l.push(o(t+Z(c*tt/14)*e,n+W(c*tt/14)*r));L(j(l,1),s||O,i||K,a||.017)},U=(o,t,n,e=.015,r)=>L(j(t.map(s=>o(...s))),'none',n,e,r),xt=o=>{const t=pt(o),n=o.size[0],e=o.size[1],r=-n/2,s=-e/2,i=o.kind;if(i=='rug')return g(t,r,s,n,e,'background2'),g(t,r+.06,s+.06,n-.12,e-.12,O);if(i=='plant'){for(let a=0;a<6;a++)J(t,.11*Z(a),.11*W(a),n/5,e/5,'accent2+60','accent2');return}if(i=='bed'){const a=p(.42,e*.22),l=n*.38,c=s+.18+a+.08;g(t,r,s,n,e),g(t,r,s,n,p(.12,e*.08),at),g(t,r+.08,s+.18,l,a),g(t,r+n-l-.08,s+.18,l,a),g(t,r+.05,c,n-.1,s+e-.05-c,'background2'),U(t,[[r+.05,c+.22],[r+.27,c],[-r-.05,c]],K);return}if(i=='sofa'){const a=p(.16,n*.12),l=p(.24,e*.32),c=n>2?3:n>1?2:1,u=(n-a*2)/c;g(t,r,s,n,e),g(t,r,s,a,e),g(t,r+n-a,s,a,e),g(t,r+a,s,n-a*2,l);for(let d=0;d<c;d++)g(t,r+a+d*u+.03,s+l+.04,u-.06,e-l-.1);return}if(i=='dining'||i=='table'){if(J(t,0,0,n/2,e/2),i=='dining')for(const a of[[0,-1],[0,1],[-1,0],[1,0]])g(t,a[0]*(n/2+.24)-.36/2,a[1]*(e/2+.24)-.36/2,.36,.36);return}if(i=='kitchen'){g(t,r,s,n,e,at),J(t,-n*.22,0,p(.16,e*.28),p(.12,e*.22),O,C,.025);for(let a=0;a<4;a++)J(t,n*.12+a%2*.18,a<2?-.1:.1,.05,.05);return}if(i=='wc'){g(t,r,s,n,e*.28),J(t,0,s+e*.62,n*.42,e*.3);return}if(i=='basin'){J(t,0,.04,n*.42,e*.36),U(t,[[0,-e/2],[0,0]],C,.025);return}if(i=='shower'){g(t,r,s,n,e,0),U(t,[[r,s],[r+n,s+e]],q,.015),U(t,[[r+n,s],[r,s+e]],q,.015),U(t,[[r,s+.08],[r,s+e-.08]],K,.015,'dot');return}if(i=='wardrobe'){g(t,r,s,n,e,at),U(t,[[r+.06,s+.14],[r+n-.06,s+.14]],K,.015,'dash'),U(t,[[0,s+.14],[0,s+e]],K,.015);return}i=='desk'&&(g(t,r,s,n,e*.62,at),g(t,-.22,s+e*.62+.06,.44,.36))},gt={public:'accent3+84',sleep:'accent2+86',wet:'background2'};for(const {zone:z,outline:r}of f)if(gt[z]){
-L(j(r,1),gt[z],'none',0);
-if(r.length!=4)continue;const [[a,b],[c,d],[e,h],[u,v]]=r;
-if(a==c&&d==h&&e==u&&v==b){
-let s='';
-for(let y=b+.25;y<d-.01;y+=.25)s+=j([[a,y],[e,y]]);
-if(s)L(s,'none','text+86',.009);
-}}
-const Lt=(o,t,n,e)=>{const r=$(t,V(o,n)),s=$(t,V(o,n+e));return[p(r,s),b(r,s)]},Tt=o=>{const t=[],n=(e,r)=>{for(const s of[...e.doors||[],...e.windows||[]])s.wall===r.i&&t.push(r==o?[s.at,s.at+s.width]:Lt(r,o,s.at,s.width))};n(f[o.ri],o);for(const e of o.shares)n(f[e.f.ri],e.f);return t},jt=(o,t,n)=>{const e=n.filter(i=>i[1]>o+.01&&i[0]<t-.01).map(i=>[b(o,i[0]),p(t,i[1])]).sort((i,a)=>i[0]-a[0]),r=[];let s=o;for(const[i,a]of e)i>s+.01&&r.push([s,i]),s=b(s,a);return s<t-.01&&r.push([s,t]),r},yt=(o,t)=>{const n=t?o.len:0,e=o.shares.find(r=>n>=r.lo-.03&&n<=r.hi+.03);return e?e.gap:o.thick},it=f.flatMap(o=>o.furniture||[]);for(const o of it)o.kind=='rug'&&xt(o);for(const o of _)o.forEach((t,n)=>{const e=Tt(t);let r=0;const s=[];for(const l of t.shares.slice().sort((c,u)=>c.lo-u.lo))l.lo>r+.01&&s.push([r,l.lo,t.thick,0]),l.own&&s.push([b(r,l.lo),l.hi,l.gap,1]),r=b(r,l.hi);r<t.len-.01&&s.push([r,t.len,t.thick,0]);const i=o[(n+o.length-1)%o.length],a=o[(n+1)%o.length];for(const[l,c,u,d]of s)for(const[m,R]of jt(l,c,e)){let ut=m,vt=R;!l&&!m&&i.ux*t.uy<=i.uy*t.ux&&(ut-=yt(i,1)),R==t.len&&t.ux*a.uy<=t.uy*a.ux&&(vt+=yt(a,0));const Mt=St=>[St[0]+t.nx*u,St[1]+t.ny*u],Ft=V(t,ut),Bt=V(t,vt),Nt=Mt(Bt),Pt=Mt(Ft);L(j([Ft,Bt,Nt,Pt],1),C,'none',0),d||(ht(Nt),ht(Pt))}});const bt=(o,t,n)=>{const e=t.hinge=='end'?t.at+t.width:t.at,r=t.hinge=='end'?-1:1,[s,i]=V(o,e),a=At(r*o.uy,r*o.ux),l=(n?-1:1)*r*tt/2,c=[];for(let u=0;u<=8;u++){const d=a+l*u/8;c.push([s+Z(d)*t.width,i+W(d)*t.width])}return{hx:s,hy:i,cang:a,sweep:l,width:t.width,pts:c,into:n}},Ct=(o,t)=>{const n=(t.turn||0)*tt/180,e=Z(n),r=W(n),s=o[0]-t.at[0],i=o[1]-t.at[1];return Q(e*s+r*i)<=t.size[0]/2+.05&&Q(-r*s+e*i)<=t.size[1]/2+.05},Ht=(o,t)=>Y(o[0]-t[0],o[1]-t[1])<.25,ct=[],mt=(o,t,n)=>{const e=_[o][t.wall];if(!e||t.at<0||t.at+t.width>e.len+.001)throw new Error(n+' past wall '+t.wall);return e};let ot;f.forEach((o,t)=>{for(const n of o.doors||[]){const e=mt(t,n,'door.at'),r=l=>{const c=bt(e,n,l);let u=0;for(let d=3;d<=8;d++){const m=c.pts[d];l&&!dt(o.outline,m)&&u++;for(const R of ct)R.pts.some(ut=>Ht(m,ut))&&u++;for(const R of it)R.kind!='rug'&&Ct(m,R)&&u++}return u},s=n.into!==false,i=r(!s)<r(s)?!s:s,a=bt(e,n,i);n.name&&!ot&&(ot={text:n.name,x:V(e,n.at+n.width/2)[0],y:H+.38}),G([a.hx,a.hy],a.pts.at(-1),C,.036),L(j(a.pts),'none',q,.015),a.room=o.name,a.wall=n.wall,a.asked=s,ct.push(a)}}),f.forEach((o,t)=>{for(const n of o.windows||[]){const e=mt(t,n,'window.at'),r=n.at+n.width/2,s=e.shares.find(d=>r>=d.lo&&r<=d.hi);if(s&&!s.own)continue;const i=s?s.gap:e.thick,a=d=>V(e,d),l=(d,m)=>[d[0]+e.nx*i*m,d[1]+e.ny*i*m],c=a(n.at),u=a(n.at+n.width);for(const d of[0,.5,1])G(l(c,d),l(u,d),C,.025);G(l(a(r),0),l(a(r),1),C,.025)}});for(const o of it)o.kind!='rug'&&xt(o);if(z==1/0)for(const o of f)for(const t of o.outline)ht(t);if(k!=null){if(!Array.isArray(k)||k.length!=3||!k.every(Number.isFinite))throw new Error('camera needs [x,y,turn] in metres and degrees');const[o,t,n]=k,e=pt({at:[o,t],turn:n}),r='accent1';L(j([e(0,0),e(.8,-.4),e(.8,.4)],1),'accent1+65',r,.017),J(e,0,0,.18,.18,r,O,.03),U(e,[[-.05,-.065],[.055,0],[-.05,.065]],O,.03)}const locator={paths:[...A],viewBox:[z,P,v-z,H-P]},et=P-.42,nt=z-.42,kt=(o,t)=>G([o-.07,t+.07],[o+.07,t-.07],K,.028),S=f[1]?0:f[0].wall||.2,[B,X,T,R]=[z+S,v-S,P+S,H-S];for(const o of[B,X])G([o,P-.08],[o,et-.1],q),kt(o,et);for(const o of[T,R])G([z-.08,o],[nt-.1,o],q),kt(nt,o);G([B,et],[X,et],q),G([nt,T],[nt,R],q);const D=H+.46,zt=o=>o.toFixed(2)+' m',lt=[{text:zt(X-B),x:(B+X)/2,y:et-.27},{text:zt(R-T),x:nt-.28,y:(T+R)/2,turn:-90}];for(let o=0;o<=2;o++){let t=z+o;o<2&&L(j([[t,D],[t+1,D],[t+1,D+.09],[t,D+.09]],1),o?O:C,C,.01),lt.push({text:o==2?'2 m':o+'',x:t,y:D+.42})}if(ot&&lt.push(ot),I){for(let o of[-1,1])L(j([[v,D-.24],[v+.13*o,D+.12],[v,D+.04]],1),o<0?C:O,C,.014);lt.push({text:'N',x:v-.5,y:D-.07})}const It=(o,h)=>{const t=o.map(c=>c[0]),n=o.map(c=>c[1]),e=p(...t),r=b(...t),s=p(...n),i=b(...n);let a=[(e+r)/2,(s+i)/2],l=-1;for(let c=s+.35;c<i-.2;c+=.35)for(let u=e+.35;u<r-.2;u+=.35){if(!dt(o,[u,c]))continue;let d=p(...h.map(m=>{const[x,y]=V(m,p(m.len,b(0,$(m,[u,c]))));return Y(u-x,c-y)}));for(const m of it)d=p(d,Y(u-m.at[0],c-m.at[1])-b(...m.size)/2);for(const m of ct)d=p(d,Y(u-m.hx,c-m.hy)-m.width);d>l&&(l=d,a=[u,c])}return a},Et={},Vt=f.map((o,t)=>{const n=rt(wt(o.outline)*100+1e-8)/100;Et[o.name]=n;const e=It(o.outline,_[t]);return{code:(t+1+'').padStart(2,'0'),name:o.name,area:n,x:e[0],y:e[1]}}),ft={w:st(v-z),h:st(H-P)};return ft.area=rt(ft.w*ft.h*100)/100,{total:rt(f.reduce((o,t)=>o+wt(t.outline),0)*100+1e-8)/100,locator,paths:A,view:[z-1.2,P-.9,v-z+1.7,H-P+1.85],keys:Vt,areas:Et,swings:ct,footprint:ft,labels:lt,entry:ot}};
-const F=(f,k,I,A,p,b=0)=>({kind:f,at:[k,I],size:[A,p],turn:b}),E=(f,k,I,A,p)=>({wall:f,at:k,width:I,hinge:A,name:p}),N=E;
-const rooms=[
+const plan=(rooms,options)=>{const p=floorPlan({rooms,...options});if(p.entry)p.entry=p.labels.at(-1);return p};
+const F=(kind,x,y,w,d,turn=0)=>({kind,at:[x,y],size:[w,d],turn});
+const E=(wall,at,width,hinge='start',kind='door')=>({wall,at,width,hinge,kind});
+const N=(wall,at,width)=>({wall,at,width});
+const R=(x,y,w,d)=>[[x,y],[x,y+d],[x+w,y+d],[x+w,y]];
+const layout='apartment';
+const terrace=layout==='terrace',garage=layout==='garage';
+const lot=terrace?[12,5.8]:[13.6,10.2], [L,D]=lot;
+const options=terrace?{lot,street:'left',party:['top','bottom']}:garage?{lot,street:'bottom'}:{clearArea:70};
+const a=Math.round(L*5.6)/10,b=(a+L)/2,c=(L+10.3)/2;
+const rooms=terrace?[
+  {name:'Entry and stair',outline:R(.2,.2,a-.2,2.3),doors:[E(0,1.05,1,'end','front')],furniture:[F('stair',3.8,.76,1,4.2,90)]},
+  {name:'Sitting room',zone:'public',outline:R(.2,2.6,a-2,D-2.8),doors:[E(3,.26,.9)],windows:[N(0,.28,D-3.36)],
+   furniture:[F('sofa',2.2,D-.69,2.45,.88,180),F('rug',2.2,D-1.8,3,1.65),F('table',2.2,D-1.84,1.12,.65),F('plant',.61,D-.61,.62,.62)]},
+  {name:'WC',zone:'wet',outline:R(a-1.7,2.6,1.7,D-2.8),doors:[E(3,.15,.8)],furniture:[F('wc',a-.55,D-.6,.4,.7,180),F('basin',a-1.45,D-1.37,.6,.45,-90)]},
+  {name:'Kitchen and dining',zone:'public',outline:R(a+.1,.2,L-a-.3,D-.4),doors:[E(0,1.08,1),E(2,D-1.8,1,'end')],windows:[N(2,.84,D-2.95)],
+   furniture:[F('kitchen',b-.05,D-.54,L-a-.36,.62,180),F('dining',b,2.53,1.5,1.05),F('plant',a+.6,.72,.64,.64)]}
+]:garage?[
+  {name:'Entry and stair',outline:[[6.2,D-6.2],[6.2,D-.2],[8.7,D-.2],[8.7,D-2.4],[10.4,D-2.4],[10.4,D-6.2]],
+   doors:[E(1,.55,1.05,'start','front'),E(4,1.6,.95)],windows:[N(1,1.82,.52)],furniture:[F('stairL',7.8,D-4.6,3.1,3.1)]},
+  {name:'Garage',outline:R(.2,D-6.2,5.9,6),doors:[E(1,.35,5.2,'start','garage'),E(2,1.45,.9)],windows:[N(0,.55,1.6)],
+   furniture:[F('car',1.72,D-3.1,1.82,4.56),F('car',4.55,D-3.1,1.86,4.68)]},
+  {name:'Powder room (WC)',zone:'wet',outline:R(8.8,D-2.3,1.6,2.1),doors:[E(0,.12,.8)],windows:[N(1,.3,.9)],
+   furniture:[F('wc',9.96,D-.6,.42,.7,180),F('basin',10.14,D-1.77,.65,.45,90)]},
+  {name:'Open living area',zone:'public',outline:[[.2,.2],[.2,D-6.3],[10.5,D-6.3],[10.5,D-.2],[L-.2,D-.2],[L-.2,.2]],
+   windows:[N(0,.66,1.9),N(3,.34,L-11.38),N(4,4,2.8),N(5,1,3),N(5,L-8.5,3.1),N(5,L-4.9,3.6)],
+   furniture:[F('kitchen',2.56,.53,4.6,.62),F('dining',7.25,(D-6.1)/2,1.82,1.1),F('plant',L-.78,.82,.78,.78),F('rug',c,D-2.4,2.5,3),F('sofa',L-.7,D-2.33,2.6,.9,90),F('table',c-.38,D-2.4,.6,1.14),F('sofa',c-.23,D-.72,1,.84,180)]}
+]:[
 {name:'Living',zone:'public',outline:[[3.85,.2],[3.85,3.4],[9.75,3.4],[9.75,.2]],doors:[E(1,.3,.9)],windows:[N(3,1.3,2.6)],furniture:[F('rug',6.8,1.55,3.1,1.7),F('sofa',7.2,2.9,2.3,.82,180),F('sofa',5.8,1.36,.85,.8,-64),F('table',7,1.62,.9,.9),F('plant',9.2,.62,.46,.46)]},
 {name:'Kitchen and dining',zone:'public',outline:[[6.05,3.5],[6.05,7.8],[9.75,7.8],[9.75,3.5]],doors:[E(0,.2,.85)],windows:[N(2,1.7,1.8)],furniture:[F('dining',8.1,5.15,1.1,1.1),F('kitchen',7.9,7.45,3.6,.6)]},
 {name:'Main bedroom',zone:'sleep',outline:[[.2,.2],[.2,3.4],[3.75,3.4],[3.75,.2]],doors:[E(1,2.4,.85)],windows:[N(3,.8,1.8)],furniture:[F('bed',2.22,1.3,1.55,2),F('table',1.02,.6,.45,.45),F('table',3.35,.6,.45,.45),F('wardrobe',.53,2.48,1.7,.6,-90)]},
 {name:'Guest bedroom',zone:'sleep',outline:[[.2,4.8],[.2,7.8],[3.75,7.8],[3.75,4.8]],doors:[E(3,.25,.8)],windows:[N(1,1.9,1.4)],furniture:[F('bed',1.25,5.64,1.35,2,-90),F('desk',2.9,7.45,1.2,.55,180),F('wardrobe',1.15,7.45,1.7,.6,180)]},
 {name:'Bathroom',zone:'wet',outline:[[3.85,4.8],[3.85,7.8],[5.95,7.8],[5.95,4.8]],doors:[E(3,.25,.8,'end')],windows:[N(1,1,.6)],furniture:[F('shower',4.45,7.2,1,1),F('wc',5.5,7.4,.4,.66,180),F('basin',5.7,5.4,.6,.4,90)]},
 {name:'Entry hall',outline:[[.2,3.5],[.2,4.7],[5.95,4.7],[5.95,3.5]],doors:[E(0,.15,.9)]}];
-const M=plan(rooms);
+const M=plan(rooms,options);
 const W=1920,H=1080,m=120,t=90,col=504,X=W-m-col,rule=2;
 variables({size:{w:W,h:H},colors:{background:'#fcfaf5',background2:'#eae5dc',text:'#302d26',text2:'#655f54',accent1:'#775c21',accent2:'#6b7259',accent3:'#bf9166'},fonts:{heading:'Spectral',body:'Be Vietnam Pro'}});
-const S=insert({kind:'slide'}),art=draw({parent:S,viewBox:M.view,box:{x:m,y:t,w:X-m,h:H-2*t},paths:M.paths}),B=get({target:art.id}).box,[x,y,w,h]=art.space.viewBox,T=(f,k,I,A,p='text',b='caption',Y='left',Q=0,Z=36)=>insert({kind:'text',parent:S,textStyle:b,color:p,align:Y,alignV:'center',box:{x:k,y:I,w:A,h:Z},text:f,rotation:Q}),gold='accent1',gray='text2';
-for(const f of[...M.labels,...M.keys]){const k=f.code?58:124;T(f.code||f.text,B.x+(f.x-x)*B.w/w-k/2,B.y+(f.y-y)*B.h/h-18,k,f.code?gold:gray,f.code?'label':'caption','center',f.turn)};
-T('FURNISHED PLAN',X,t,500,gold,'label'),T('Two bedrooms,\n'+M.total+' m² clear',X,146,500,'text','title','left',0,144),T('Room',X,330,300,gray);const value=(f,k,I='text',A='body2')=>T(f,1640,k,160,I,A,'right');value('Clear m²',330,gray,'caption');let row=392,step=Math.min(64,395/M.keys.length);for(const f of M.keys)T(f.code,X,row,50,gold,'label'),T(f.name,X+62,row,294,'text','body2'),value(f.area.toFixed(2),row),row+=step;insert({parent:S,kind:'shape',shape:'rect',fill:'text+65',box:{x:X,y:row-13,w:col,h:rule}});T('Total clear area',X,row,330,'text','label'),value(M.total.toFixed(2),row,'text','label'),T(M.footprint.area+' m² footprint including walls. Clear area excludes walls and thresholds.',X,876,col,gray,'caption','left',0,110);
+const S=insert({kind:'slide'}),art=draw({parent:S,viewBox:M.view,box:{x:m,y:t,w:X-m,h:H-2*t-(options.street?100:0)},paths:M.paths}),B=get({target:art.id}).box,[x,y,w,h]=art.space.viewBox,T=(f,k,I,A,p='text',b='caption',Y='left',Q=0,Z=36)=>insert({kind:'text',parent:S,textStyle:b,color:p,align:Y,alignV:'center',box:{x:k,y:I,w:A,h:Z},text:f,rotation:Q}),gold='accent1',gray='text2';
+for(const f of M.labels){const k=Math.max(92,f.text.length*14);T(f.text,B.x+(f.x-x)*B.w/w-k/2,B.y+(f.y-y)*B.h/h-18,k,gray,'caption','center',f.turn)};
+const mark=(name,u,v,turn=0)=>T(name,B.x+(u-x)*B.w/w-149,B.y+(v-y)*B.h/h-18,298,gold,'label','center',turn);
+if(garage){
+ mark('Garage',3.15,D-3.2,-90);mark('Stair up',8.30,D-4.18);mark('WC',9.34,D-.95);
+ mark('Kitchen',2.56,(D-5.4)/2);mark('Dining',9.75,(D-6.1)/2);mark('Living',c,D-4.8);
+}else if(terrace){
+ mark('Entry',1,.76);mark('Stair up',3.8,1.87);mark('Sitting room',2.05,2.9);
+ mark('WC',a-.63,D-1.65);mark('Kitchen and dining',b,D-1.39);
+}else for(const f of M.keys)mark(f.code,f.x,f.y);
+T('FURNISHED PLAN',X,t,500,gold,'label');
+T((options.street?'Ground floor,':'Two bedrooms,')+'\n'+M.total+' m² clear',X,133,col,'text','title','left',0,144);
+const value=(f,k,I='text',A='body2')=>T(f,1640,k,160,I,A,'right');
+T('Room and inside size',X,302,346,gray);value('Clear m²',302,gray,'caption');
+let row=356,step=Math.min(98,474/M.keys.length);
+for(const f of M.keys){
+ if(!options.street)T(f.code,X,row,50,gold,'label');const left=options.street?X:X+54;
+ T(f.name,left,row,324,'text','body2');value(f.area.toFixed(2),row);
+ T(f.size,left,row+31,330,gray);row+=step;
+};
+insert({parent:S,kind:'shape',shape:'rect',fill:'text+65',box:{x:X,y:row-6,w:col,h:rule}});
+T('Total clear area',X,row+4,330,'text','label');value(M.total.toFixed(2),row+4,'text','label');
+T(M.footprint.area+' m² footprint including walls. Clear area excludes walls and thresholds.',X,876,col,gray,'caption','left',0,110);
+if(options.street){
+ const light=(side,room)=>M.windows.filter(f=>f.side===side&&f.room===room).reduce((n,f)=>n+f.width,0).toFixed(2)+' m';
+ const note=(p,title,detail)=>{T(title,p,908,535,gold,'label');T(detail,p,946,550,gray)};
+ if(terrace){
+  note(m,'Street daylight',light('left','Sitting room')+' window lights the sitting room');
+  note(m+555,'Garden daylight',light('right','Kitchen and dining')+' window lights the dining table');
+ }else{
+  note(m,'Street side','Living area, '+(L-10.7).toFixed(2)+' × 6.10 m');
+  note(m+555,'Kitchen and dining',light('top','Open living area')+' of rear windows');
+ }
+};
 ({areas:M.areas,swings:M.swings,footprint:M.footprint})
 ```

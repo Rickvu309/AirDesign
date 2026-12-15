@@ -168,6 +168,19 @@ const worst: Readonly<Record<string, ((at: Swept) => string) | typeof own>> = {
   variables: () => "variables({ colors: { accent1: variables({}).colors.accent2 } })",
   get: () => `get({ target: slide })`,
   findings: () => `findings({ target: slide })`,
+  floorPlan: () =>
+    `floorPlan({ rooms: Array.from({ length: 8 }, (_, i) => {
+      const x = -98 + 24.5 * i
+      return {
+        name: "Hall " + i,
+        outline: [[x, 0], [x, 24.4], [x + 24.4, 24.4], [x + 24.4, 0]],
+        doors: Array.from({ length: 24 }, (_, at) => ({ wall: 1, at, width: 0.9 })),
+        windows: Array.from({ length: 24 }, (_, at) => ({ wall: 3, at, width: 0.9 })),
+        furniture: Array.from({ length: 24 }, (_, k) => ({
+          kind: "stairL", at: [x + 2 + k % 6 * 4, 3 + Math.floor(k / 6) * 5], size: [3, 4]
+        }))
+      }
+    }) }).areas`,
   find: own,
   icons: own,
   shapes: own,
