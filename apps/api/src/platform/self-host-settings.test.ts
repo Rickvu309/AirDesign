@@ -43,6 +43,7 @@ describe("readStartSettings for a self-host", () => {
       signals: { key: undefined, host: undefined },
       linear: undefined,
       logoDevKey: undefined,
+      pexelsKey: undefined,
       intercom: undefined,
     })
   })

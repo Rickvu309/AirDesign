@@ -21,6 +21,7 @@ public:
       listen.ts,
       logo-dev.ts,
       logo-set.ts,
+      pexels.ts,
       folder-original-store.ts,
       local-original-store.ts,
       mail.ts,

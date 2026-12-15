@@ -6,7 +6,7 @@ order: 6
 
 # Self-host settings
 
-AirDesign reads these 51 settings. With `docker compose`, put them in a file named `.env` beside `compose.yaml`. Compose sets `ADMIN_DATABASE_URL` and `FILES_FOLDER` itself, so `.env` cannot change them.
+AirDesign reads these 52 settings. With `docker compose`, put them in a file named `.env` beside `compose.yaml`. Compose sets `ADMIN_DATABASE_URL` and `FILES_FOLDER` itself, so `.env` cannot change them.
 
 On your own server no allowance or plan limit of the hosted service applies until you set it: `AIRA_WEEKLY_ALLOWANCE` is `off`, `AIRA_WEEKLY_CEILING` is `off`, `AIRA_COUNTRY_CHECK` is `off`, `ACCOUNT_DECKS` is `off` and `ACCOUNT_STORAGE_GB` is `off`. The hosted service uses `AIRA_WEEKLY_ALLOWANCE=4`, `AIRA_WEEKLY_CEILING=200`, `AIRA_COUNTRY_CHECK=on`, `ACCOUNT_DECKS=5000` and `ACCOUNT_STORAGE_GB=20`. The limits that keep one account from overloading your machine or your mail stay on.
 
@@ -339,6 +339,13 @@ How many brands each account may look up in an hour that no earlier lookup found
 Adds Logo.dev to brand logo search. Without it, search uses the bundled logos and each brand's own site.
 
 - Value: a Logo.dev secret key, such as `sk_your_key`.
+- Default: `off`.
+
+### PEXELS_API_KEY
+
+Lets agents search Pexels for free stock photos, each with its photographer's credit. Without it, photo search tells the agent it is not set up.
+
+- Value: a Pexels API key, such as `your-pexels-key`.
 - Default: `off`.
 
 ### INTERCOM_MESSENGER_SECRET

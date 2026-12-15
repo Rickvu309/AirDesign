@@ -80,6 +80,25 @@ export type UploadLink =
   | { readonly ok: true; readonly url: string; readonly expires: string }
   | { readonly ok: false; readonly refusal: "owner" | "server" }
 
+export type PhotoAsk = {
+  readonly query: string
+  readonly orientation: "landscape" | "portrait" | "square" | undefined
+  readonly count: number
+}
+
+export type Photo = {
+  readonly image: string
+  readonly width: number
+  readonly height: number
+  readonly alt: string
+  readonly credit: string
+  readonly page: string
+}
+
+export type PhotosFound =
+  | { readonly ok: true; readonly photos: readonly Photo[] }
+  | { readonly ok: false; readonly refusal: "limit" | "many" | "server" }
+
 export type TraceCrop = Pick<doom.Box, "x" | "y" | "w" | "h">
 
 export type Traced = { readonly rgba: Uint8Array; readonly width: number; readonly height: number }
@@ -134,6 +153,7 @@ export type DeckHost = {
   readonly images?: (deck: DeckId, names: readonly string[]) => Promise<NamedImages>
   readonly releaseImages?: (deck: DeckId) => Promise<void>
   readonly uploadLink?: (deck: DeckId) => Promise<UploadLink>
+  readonly photos?: (ask: PhotoAsk) => Promise<PhotosFound>
   readonly traceImage?: (deck: DeckId, asset: StoredPicture, size: number, crop?: TraceCrop) => Promise<TraceResult>
   readonly measure?: (
     folds: readonly doom.Doom[],

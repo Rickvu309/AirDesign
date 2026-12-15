@@ -346,6 +346,7 @@ async function mcpRoute(visit: Visit): Promise<void> {
         ...(options.originals === undefined ? {} : { originals: options.originals }),
         ...(options.imageNet === undefined ? {} : { imageNet: options.imageNet }),
         logos: countedFinder(visit, called.email),
+        photos: options.photos,
         accountLimits: options.accountLimits,
         screenshots: options.screenshots,
         decks: options.decks,

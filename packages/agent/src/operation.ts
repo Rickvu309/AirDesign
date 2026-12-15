@@ -32,7 +32,7 @@ export type OperationContext = {
 export const stepped = ["paste", "rebuild", "define"] as const
 type Stepped = Extract<doom.Intent, { readonly op: (typeof stepped)[number] }>
 
-export type AccountHost = Pick<DeckHost, "templates" | "template" | "sharing" | "uploadLink">
+export type AccountHost = Pick<DeckHost, "templates" | "template" | "sharing" | "uploadLink" | "photos">
 
 export type Creation = {
   readonly name: string | undefined

@@ -51,6 +51,7 @@ import type { AgentKey } from "../oauth/agent-key.js"
 import type { PeopleOf, Tell } from "./deck-share.js"
 import { crossing, noteRead, noteTemplates, reachOf, type Reach } from "./agent-reach.js"
 import { shownLogoAddress } from "../platform/logo-dev.js"
+import { searchesOnce, type PhotoSearch } from "../platform/pexels.js"
 
 const measureBudget = 2_500
 
@@ -231,6 +232,7 @@ type AgentHostDeps = {
   readonly originals?: OriginalStore
   readonly imageNet?: PinnedNet
   readonly logos?: LogoFinder
+  readonly photos?: PhotoSearch | undefined
   readonly screenshots?: DeckScreenshots
   readonly screenshotWait?: number | undefined
   readonly decks?: DeckCache
@@ -430,6 +432,7 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
         return undefined
       }
     },
+    ...(deps.photos === undefined ? {} : { photos: searchesOnce(deps.photos) }),
     uploadLink: async (deck) => {
       try {
         return await imageUploadLink(db, deck, email, deps.origin)

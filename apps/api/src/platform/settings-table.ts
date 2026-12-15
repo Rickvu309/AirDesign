@@ -433,6 +433,15 @@ export const settings = [
     readBy: ["start"],
   },
   {
+    name: "PEXELS_API_KEY",
+    group: "Services",
+    what: "Lets agents search Pexels for free stock photos, each with its photographer's credit. Without it, photo search tells the agent it is not set up.",
+    shape: "a Pexels API key",
+    example: "your-pexels-key",
+    fallback: "off",
+    readBy: ["start"],
+  },
+  {
     name: "INTERCOM_MESSENGER_SECRET",
     group: "Services",
     what: "Signs people into the Intercom support chat. It also needs AIRA_USER_SECRET and a web build with an Intercom app id.",
