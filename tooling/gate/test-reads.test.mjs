@@ -235,6 +235,28 @@ same(
   readersOf(real, "apps/site/public/favicon-art.svg").includes("apps/web/worker/favicon.test.ts"),
   true,
 )
+const catalogChecks = [
+  "packages/taste/src/catalog/find-asks.test.ts",
+  "packages/agent/src/guide-drift.test.ts",
+  "packages/taste/src/guide-links.test.ts",
+  "packages/taste/src/guide-examples.test.ts",
+]
+const pinsCatalog = (file) => catalogChecks.map((test) => pinnedBy(real, [file]).includes(test))
+same(
+  "the four catalog checks are pinned to a guide, which they read through guides()",
+  pinsCatalog("packages/taste/files/air-mode/SKILL.md"),
+  [true, true, true, true],
+)
+same(
+  "the four catalog checks are pinned to a block, which find indexes",
+  pinsCatalog("packages/taste/src/blocks/show/contact/block.ts"),
+  [true, true, true, true],
+)
+same(
+  "a guide does not pin a test that only reads one style",
+  pinnedBy(real, ["packages/taste/files/air-mode/SKILL.md"]).includes("packages/taste/src/styles.test.ts"),
+  false,
+)
 
 const toolingFor = (changed) =>
   proofPlan({ base: "main", head: "head", changed, reads: real }).steps.find((step) => step.kind === "script-tests")
