@@ -19,6 +19,7 @@ export type StudioView = {
     readonly over?: string
   }[]
   readonly hidden: readonly Hidden[]
+  readonly shares: ReadonlyMap<number, number>
 }
 
 export function studioView(scene: Studio): StudioView {
@@ -57,5 +58,10 @@ export function studioView(scene: Studio): StudioView {
     const rim = anchors({ ids: open, width, height }, [part]).size
     return { on, across, ...(most && !rim ? { behind: scene.names[most[0]]! } : {}) }
   })
-  return { width, pins, hidden: standing ? [] : hiddenParts(scene, pass, clear) }
+  const shares = new Map<number, number>()
+  for (const [id, count] of seen) {
+    const part = partAt(id)
+    shares.set(part, (shares.get(part) ?? 0) + count / ids.length)
+  }
+  return { width, pins, hidden: standing ? [] : hiddenParts(scene, pass, clear), shares }
 }

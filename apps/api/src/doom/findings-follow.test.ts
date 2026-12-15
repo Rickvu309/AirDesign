@@ -240,6 +240,7 @@ update({ target: b.id, box: { x: a.box.x, y: a.box.y } })`
   "off-font": "names the deck's fonts, not which one this layer takes",
   "font-pair": "names a choice of fonts, not one",
   "low-resolution": "asks for a larger picture or a smaller layer, with no size",
+  "figure-view-blocked": "asks to move a plant or lamp out of the view, with no place",
   "line-crosses-text": "asks to move a layer clear, with no place",
   "line-behind-box": "asks to route around a box, with no route",
   "line-bends": "asks to reroute, with no route",

@@ -19,6 +19,7 @@ const trace = counts({
   far: 1e6,
   closest: 25,
   key: 0.6,
+  darkest: 0.5,
   target: 0.5,
   neutral: 0.7,
   lowest: 0.25,
@@ -412,6 +413,7 @@ export function roomLight(
   }
   const mean = [0, 0, 0]
   const levels: number[] = []
+  const incident: number[] = []
   for (let g = 0; g < spot.length; g++)
     if (spot[g]! >= 0) for (let j = 0; j < axes; j++) mean[j] = mean[j]! + indirect[g * axes + j]!
   const grey = lum(mean) || 1
@@ -421,10 +423,12 @@ export function roomLight(
     if (i < 0) continue
     for (let j = 0; j < axes; j++) indirect[g * axes + j] = indirect[g * axes + j]! * balance[j]!
     const tint = albedo[surfaceAt(ids[i]!)] ?? [1, 1, 1]
-    levels.push(lum([0, 1, 2].map((j) => (indirect[g * axes + j]! + sunGrid[g]! * sunColor[j]!) * tint[j]!)))
+    const falling = [0, 1, 2].map((j) => indirect[g * axes + j]! + sunGrid[g]! * sunColor[j]!)
+    levels.push(lum(falling.map((v, j) => v * tint[j]!)))
+    incident.push(lum(falling))
   }
-  levels.sort((a, b) => a - b)
-  const keyLevel = levels[Math.floor(levels.length * trace.key)] || 1
+  const keyOf = (list: number[]) => list.sort((a, b) => a - b)[Math.floor(list.length * trace.key)] || 1
+  const keyLevel = Math.max(keyOf(levels), keyOf(incident) * trace.darkest)
   const exposure = Math.min(trace.highest, Math.max(trace.lowest, trace.target / keyLevel))
   const at = new Float64Array(axes)
   const gather = (i: number, nx: number, ny: number, nz: number, out: Float64Array, ring: number) => {

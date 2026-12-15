@@ -43,6 +43,7 @@ const worstFirst = [
   "figure-arrow-buried",
   "figure-hairline-gap",
   "figure-detail-off",
+  "figure-view-blocked",
   "squeezed-chart",
   "drawing-small",
   "empty-band",
