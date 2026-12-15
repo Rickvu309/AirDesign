@@ -17,7 +17,12 @@ export function emotionPath(track: readonly (Point | null)[]) {
 export function journeyRows(
   kit: Kit,
   lows: readonly boolean[],
-  { compact, roomy, hasFeelings }: { compact: boolean; roomy: boolean; hasFeelings: boolean },
+  {
+    compact,
+    roomy,
+    hasFeelings,
+    divider,
+  }: { compact: boolean; roomy: boolean; hasFeelings: boolean; divider: `{${string}}` },
 ) {
   const columns = [
     { fr: compact ? "{layout.region.journeyMap.laneShare}" : "{layout.region.journeyMap.wideLaneShare}" },
@@ -71,7 +76,7 @@ export function journeyRows(
         fills: lows[col] ? [{ kind: "solid", color: "{color.surface.raised}" }] : [],
         ...(rule
           ? {
-              strokes: [{ kind: "solid", color: header ? "{color.text.default}" : "{part.row.color}" }],
+              strokes: [{ kind: "solid", color: header ? "{color.text.default}" : divider }],
               stroke: {
                 weight: "{stroke.thin}",
                 align: "inside",
