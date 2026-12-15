@@ -65,6 +65,33 @@ same(
   adapter.reach(["packages/taste/src/start-content.ts"]),
   starts.toSorted(),
 )
+const mangaBlocks = ["block/backdrop", "block/balloon", "block/character", "block/sound-effect", ...starts].sort()
+same(
+  "a manga source file reaches the blocks that draw it",
+  adapter.reach(["packages/taste/src/families/manga/character.ts"]),
+  mangaBlocks,
+)
+same(
+  "a json file a drawing imports reaches the blocks that draw it",
+  adapter.reach(["packages/taste/src/families/manga/art.json"]),
+  mangaBlocks,
+)
+same(
+  "a furniture file reaches the figure block that draws it",
+  adapter.reach(["packages/taste/src/families/figures/furniture.json"]),
+  ["block/figure", ...starts].sort(),
+)
+same(
+  "a block reaches the parts whose sample draws that block",
+  adapter.reach(["packages/taste/src/blocks/explain/bpmn-process/block.ts"]),
+  ["block/bpmn-process", "part/bpmn-pool", "part/bpmn-symbol", ...starts].sort(),
+)
+same("the package door reaches no unit", adapter.reach(["packages/taste/src/index.ts"]), [])
+same(
+  "the parts door, which drawing calls through, reaches every unit",
+  adapter.reach(["packages/taste/src/parts/kit-for.ts"]),
+  undefined,
+)
 same(
   "Doom, this adapter, a style and the shared variables reach every unit",
   [

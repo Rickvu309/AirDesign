@@ -35,10 +35,10 @@ const src = `${taste}src/`
 const everything = undefined
 const notDrawn = /\.(test|spec)\.(ts|tsx|mjs|js)$|\.md$|(^|\/)(pack\.yml|README\.md)$/
 
+const doors = new Set([src + "index.ts", src + "testing/index.ts"])
+
 const registries = new Set(
   [
-    "index.ts",
-    "testing/index.ts",
     "testing/units.ts",
     "catalog/block-list.ts",
     "parts/index.ts",
@@ -107,6 +107,7 @@ function sourceReach(file) {
   const queue = [file]
   while (queue.length > 0) {
     const at = queue.shift()
+    if (doors.has(at)) continue
     const own = unitsOfFile().get(at) ?? []
     if (registries.has(at) && own.length === 0) return everything
     for (const id of own) reached.add(id)
@@ -119,16 +120,27 @@ function sourceReach(file) {
       }
   }
   const parts = [...reached].filter((id) => id.startsWith("part/")).map((id) => id.slice("part/".length))
-  return parts.length === 0 ? [...reached] : [...reached, ...placing(parts)]
+  const blocks = [...reached].filter((id) => id.startsWith("block/")).map((id) => id.slice("block/".length))
+  const sampled = Object.entries(testing.blockUses)
+    .filter(([, use]) => blocks.includes(use.block))
+    .map(([part]) => `part/${part}`)
+  return [...new Set([...reached, ...sampled, ...(parts.length === 0 ? [] : placing(parts))])]
 }
 
-const drawsAll = ["packages/doom/src/", "tooling/skiair/", "skiair.config.mjs", "apps/api/src/source-hooks.ts"]
+const drawsAll = [
+  "packages/doom/src/",
+  "tooling/skiair/",
+  "skiair.config.mjs",
+  "apps/api/src/source-hooks.ts",
+  src + "testing/index.ts",
+]
 
 function reachOne(file) {
   if (notDrawn.test(file)) return []
   if (drawsAll.some((each) => file.startsWith(each))) return everything
   if (!file.startsWith(taste) || file.startsWith(`${taste}gold/`)) return []
-  if (file.startsWith(src)) return file.endsWith(".ts") || dataBlock.test(file) ? sourceReach(file) : everything
+  if (file.startsWith(src))
+    return file.endsWith(".ts") || file.endsWith(".json") || dataBlock.test(file) ? sourceReach(file) : everything
   const kit = /^packages\/taste\/files\/procedures\/kit\/([^/]+)\.json$/.exec(file)
   if (kit !== null) return [`kit/${kit[1]}`]
   const variables = testing.variablesOfFile(file)
