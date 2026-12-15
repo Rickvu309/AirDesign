@@ -2,7 +2,7 @@ import { BlockPropertyError, filled, items, keysOf, text, type Point, counts } f
 import { fixedFacts } from "../../../tree/index.js"
 import { type Child, columnFrame, gridFrame, originBox, plotFrame } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { gridOf, none, ruledRows, stacked } from "../../../families/tables/index.js"
+import { gridOf, none, ruledRows, stacked, tableRow } from "../../../families/tables/index.js"
 
 const rules = counts({ phases: 5, actions: 3 })
 const advice =
@@ -40,6 +40,7 @@ export const journeyMap = defineBlock({
   layout: "grid",
   minimum: { w: "{sizing.journeyMap.minimum.w}", h: "{sizing.journeyMap.minimum.h}" },
   fitWidth: true,
+  fitHeight: true,
   advice,
   props: {
     title: text("The file list stalls applicants", "where this actor has the most friction"),
@@ -92,7 +93,7 @@ export const journeyMap = defineBlock({
     ),
   },
   variants: [],
-  build: ({ title, actor, scenario, phases }, kit, _form, width) => {
+  build: ({ title, actor, scenario, phases }, kit, _form, width, height) => {
     const names = keysOf(phases.map(({ phase }) => phase))
     const given = phases.map(({ phase, actions, thought, feeling, reason, opportunity }, col) => {
       const entries =
@@ -128,6 +129,9 @@ export const journeyMap = defineBlock({
     const compact =
       (width ?? kit.number("{layout.region.body.w}")) < kit.number("{layout.region.journeyMap.compactBelow}")
     const feelingHeight = compact ? "{sizing.journeyMap.compact.feeling}" : "{sizing.journeyMap.feeling}"
+    const least = kit.number("{sizing.journeyMap.minimum.h}")
+    const grow = height !== undefined && height >= least
+    const feelingSizing = { w: "fill", h: grow ? "fill" : "fixed" } as const
     const columns = [
       { fr: compact ? "{layout.region.journeyMap.laneShare}" : "{layout.region.journeyMap.wideLaneShare}" },
       ...given.map(() => ({ fr: "{layout.region.journeyMap.phaseShare}" }) as const),
@@ -165,7 +169,7 @@ export const journeyMap = defineBlock({
       {
         cell: { row: 0, col: 1, colSpan: given.length },
         box: originBox(0, feelingHeight),
-        sizing: { w: "fill", h: "fixed" },
+        sizing: feelingSizing,
         padding: none,
         x: { kind: "linear", min: 0, max: given.length },
         y: { kind: "linear", min: 0, max: 1 },
@@ -203,7 +207,7 @@ export const journeyMap = defineBlock({
       {
         cell: { row: 0, col: 0 },
         box: originBox(0, feelingHeight),
-        sizing: { w: "fill", h: "fixed" },
+        sizing: feelingSizing,
         columns: [{ fr: 1 }],
         rows: ["hug", { fr: 1 }, "hug", { fr: 1 }, "hug"],
         padding: none,
@@ -237,11 +241,38 @@ export const journeyMap = defineBlock({
       opportunity === "" ? [] : [label(`Improve: ${key}`, opportunity)],
     )
     const hasOpportunity = given.some(({ opportunity }) => opportunity !== "")
+    const tall = {
+      sizing: { w: "fill", h: "fill" },
+      layout: {
+        mode: "grid",
+        columns,
+        rows: [{ fr: 1 }],
+        gap: 0,
+        padding: { ...none, t: "{space.025}", b: "{space.025}" },
+      },
+    } as const
+    const rowNames = [
+      "Actions",
+      "Thoughts",
+      "Feeling",
+      "Feeling evidence",
+      ...(hasOpportunity ? ["Opportunities"] : []),
+    ]
+    const feelingAt = ["Header", ...rowNames].indexOf("Feeling")
+    const rows = ruledRows(kit, {
+      header: given.map(({ phase, key }, col) =>
+        cell(`Phase: ${key}`, col + 1, [kit.part("cell", { name: "Phase heading", text: phase, weight: "bold" })]),
+      ),
+      body: [actions, thoughts, [scale, curve], [lane("Why"), ...evidence], ...(hasOpportunity ? [opportunities] : [])],
+      rowNames,
+      total: false,
+      grid,
+    }).map((row, at) => (grow && at === feelingAt ? tableRow(kit, "Feeling", [scale, curve], tall) : row))
     return columnFrame(
       "Journey map",
       {
-        box: originBox("{layout.region.body.w}", "{sizing.journeyMap.minimum.h}"),
-        sizing: { w: "fixed", h: "hug" },
+        box: originBox("{layout.region.body.w}", grow ? height : least),
+        sizing: { w: "fixed", h: grow ? "fixed" : "hug" },
         padding: none,
       },
       [
@@ -259,27 +290,7 @@ export const journeyMap = defineBlock({
             }),
           ],
         },
-        ...ruledRows(kit, {
-          header: given.map(({ phase, key }, col) =>
-            cell(`Phase: ${key}`, col + 1, [kit.part("cell", { name: "Phase heading", text: phase, weight: "bold" })]),
-          ),
-          body: [
-            actions,
-            thoughts,
-            [scale, curve],
-            [lane("Why"), ...evidence],
-            ...(hasOpportunity ? [opportunities] : []),
-          ],
-          rowNames: [
-            "Actions",
-            "Thoughts",
-            "Feeling",
-            "Feeling evidence",
-            ...(hasOpportunity ? ["Opportunities"] : []),
-          ],
-          total: false,
-          grid,
-        }),
+        ...rows,
       ],
     )
   },
