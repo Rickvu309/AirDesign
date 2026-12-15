@@ -1,7 +1,7 @@
 import { counts } from "../../tree/index.js"
 import { mangaFacts as f } from "./facts.js"
 import type { Placed } from "./skeleton.js"
-import { type Flat, type Vec3, type View, apply, flat, nearness, plus, project } from "./view.js"
+import { type Flat, type Vec3, type View, apply, bulk, flat, plus, project } from "./view.js"
 
 const s = counts({
   under: 0.9,
@@ -18,7 +18,7 @@ type Foot = { readonly ankle: Placed; readonly height: number; readonly length: 
 const ring = Array.from({ length: f.loftRing }, (_, i) => (i / f.loftRing) * Math.PI * 2)
 
 export function lastPoints(rows: readonly Row[], { ankle, height, length, girth }: Foot, view: View): Flat[] {
-  const near = girth * nearness(ankle.at, view)
+  const near = girth * bulk(ankle.at, view)
   return rows.flatMap(([z = 0, top = 0, bottom = 0, wide = 0]) =>
     ring.map((turn) => {
       const y = (top + bottom) / 2 + (Math.sin(turn) * (top - bottom)) / 2
