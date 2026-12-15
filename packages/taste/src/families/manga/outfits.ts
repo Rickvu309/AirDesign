@@ -66,6 +66,7 @@ const between = (from: Vec3, to: Vec3, t: number): Vec3 => [
 const marks: Readonly<Record<string, readonly (readonly (readonly number[])[])[]>> = art.marks
 
 function laid(spot: ClothSpot, skeleton: Skeleton, view: View): readonly Stroke[] {
+  if (spot.shape.startsWith("fold-")) return []
   const lines = marks[spot.shape] ?? []
   const [from, to] = [skeleton.joints[spot.from].at, skeleton.joints[spot.to].at]
   const [a, b] = [flat(between(from, to, spot.along), view), flat(between(from, to, spot.along + spot.span), view)]

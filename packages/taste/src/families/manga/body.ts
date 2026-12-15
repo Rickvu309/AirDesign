@@ -2,6 +2,7 @@ import { combinePaths } from "@airdesign/doom"
 import { counts } from "../../tree/index.js"
 import art from "./art.json" with { type: "json" }
 import { mangaFacts as f } from "./facts.js"
+import { sew } from "./folds.js"
 import { type Clothes, clothe } from "./garments.js"
 import { type Paint, type Piece, type Stroke, curve, evened, hull, loop, mapped } from "./ink.js"
 import { type Last, lastPoints } from "./shoe.js"
@@ -295,7 +296,8 @@ export function embody(
       }
     }
   }
-  if (light === undefined || !Number.isFinite(light)) return next.filter((piece) => titled(piece).length > 0)
+  if (light === undefined || !Number.isFinite(light))
+    return sew(next, skeleton, view).filter((piece) => titled(piece).length > 0)
   if (facing(view.turn)) {
     const rad = (light * Math.PI) / f.halfTurn
     const face = next[at("Head")]?.strokes.find((each) => each.name === "Head")?.d ?? ""
@@ -312,5 +314,5 @@ export function embody(
         ],
       }
   }
-  return next.filter((piece) => titled(piece).length > 0)
+  return sew(next, skeleton, view).filter((piece) => titled(piece).length > 0)
 }
