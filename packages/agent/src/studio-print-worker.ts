@@ -4,7 +4,7 @@ import { extname } from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
 import { parentPort } from "node:worker_threads"
 
-export type PrintAsk = { readonly key: string }
+export type PrintAsk = { readonly key: string; readonly meshes: readonly (readonly [string, Uint8Array])[] }
 export type PrintAnswer = { readonly key: string; readonly ms: number; readonly print?: unknown }
 
 if (extname(fileURLToPath(import.meta.url)) === ".ts") {
@@ -23,14 +23,15 @@ if (extname(fileURLToPath(import.meta.url)) === ".ts") {
   })
 }
 
-const { studioPrints } = await import("@airdesign/taste")
+const { keepStoredMesh, studioPrints } = await import("@airdesign/taste")
 
 const threadMs = () => {
   const { user, system } = process.threadCpuUsage()
   return (user + system) / 1000
 }
 
-parentPort!.on("message", ({ key }: PrintAsk) => {
+parentPort!.on("message", ({ key, meshes }: PrintAsk) => {
+  for (const [sha256, bytes] of meshes) keepStoredMesh(sha256, bytes)
   const since = threadMs()
   let print: unknown
   try {

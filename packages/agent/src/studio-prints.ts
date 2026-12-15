@@ -3,7 +3,7 @@ import { availableParallelism } from "node:os"
 import { extname } from "node:path"
 import { fileURLToPath } from "node:url"
 import { Worker } from "node:worker_threads"
-import { studioPrints } from "@airdesign/taste"
+import { shelvedMeshes, studioPrints } from "@airdesign/taste"
 
 import { spentAway } from "./call-budget.js"
 import type { PrintAnswer, PrintAsk } from "./studio-print-worker.js"
@@ -96,7 +96,7 @@ function pump(): void {
     }, studioPool.deadlineMs)
     deadline.unref()
     running.set(worker, { job, deadline })
-    const ask: PrintAsk = { key: job.key }
+    const ask: PrintAsk = { key: job.key, meshes: shelvedMeshes(job.key) }
     worker.postMessage(ask)
   }
 }

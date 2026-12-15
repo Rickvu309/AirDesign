@@ -10,5 +10,12 @@ export { pinPointNotes } from "./studio-pin-point.js"
 export { drawStudio, keepStudio, keptStudio, paintStudio, placeStudio, studioPrints } from "./studio.js"
 export type { Marked } from "./studio-dimensions.js"
 export { studioRead } from "./studio-checks.js"
-export { keepStoredMesh, waitingMeshesOf } from "./stored-mesh.js"
+export {
+  keepStoredMesh,
+  shelvedMeshes,
+  storedMeshesIn,
+  storedModelsIn,
+  storeModels,
+  waitingMeshesOf,
+} from "./stored-mesh.js"
 export { stepLabels } from "./callout-steps.js"

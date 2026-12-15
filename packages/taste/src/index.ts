@@ -29,7 +29,15 @@ export { figureProblems, type FigureProblem } from "./figure-problems.js"
 export { soundProblems } from "./sound-problems.js"
 export { balloonProblems, type PanelProblem } from "./balloon-problems.js"
 export { importModel as modelOf, type ModelFormat, modelFormats } from "./families/models/index.js"
-export { keepStoredMesh, studioPrints, waitingMeshesOf } from "./families/figures/index.js"
+export {
+  keepStoredMesh,
+  shelvedMeshes,
+  storedMeshesIn,
+  storedModelsIn,
+  storeModels,
+  studioPrints,
+  waitingMeshesOf,
+} from "./families/figures/index.js"
 export { staleNumbers, type StaleNumber } from "./stale-numbers.js"
 export { numbersApart, totalsApart } from "./printed-numbers.js"
 export { iconProblems, type IconProblem } from "./icon-problems.js"

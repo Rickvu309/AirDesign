@@ -1,9 +1,9 @@
 import { createHash } from "node:crypto"
-import type * as doom from "@airdesign/doom"
+import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, sketchAt } from "../../../catalog/index.js"
-import { keepStoredMesh, waitingMeshesOf } from "../../../families/figures/index.js"
+import { keepStoredMesh, storedModelsIn, storeModels, waitingMeshesOf } from "../../../families/figures/index.js"
 import { importModel } from "../../../families/models/index.js"
 import { binaryStl, ringMesh } from "../../../testing/model-files.js"
 import { BlockPropertyError } from "../../../tree/index.js"
@@ -99,5 +99,60 @@ describe("a figure part whose mesh is stored once by its digest", { timeout: 60_
     expect(waitingMeshesOf(sceneOf(ring, { kind: "mesh", data: ring.data }))).toEqual([])
     keepStoredMesh(ring.sha256, ring.bytes)
     expect(waitingMeshesOf(twice)).toEqual([])
+  })
+
+  it("stores a large mesh once by its digest, so the scene holds a short name and draws the same picture", async () => {
+    const ring = importedRing(8)
+    const inline = { ...sceneOf(ring, { kind: "mesh", data: ring.data }) }
+    const twin = { ...inline, parts: [...inline.parts, { ...inline.parts[0], name: "Twin" }] }
+    const kept: Uint8Array[] = []
+    const keep = async (bytes: Uint8Array) => {
+      kept.push(bytes)
+      return createHash("sha256").update(bytes).digest("hex")
+    }
+    const stored = (await storeModels(twin, keep)) as typeof twin
+    expect(kept).toEqual([ring.bytes])
+    expect(stored.parts.map((part) => part.shape)).toEqual([
+      { kind: "mesh", stored: ring.sha256 },
+      { kind: "mesh", stored: ring.sha256 },
+    ])
+    expect(JSON.stringify(stored).length).toBeLessThan(JSON.stringify(twin).length - 2 * ring.data.length + 400)
+    expect(waitingMeshesOf(stored)).toEqual([])
+    expect(picture(stored)).toBe(picture(twin))
+  })
+
+  it("keeps a small mesh, a mesh it could not store and bytes that are no mesh, inline", async () => {
+    const ring = importedRing(9)
+    const props = sceneOf(ring, { kind: "mesh", data: ring.data })
+    expect(await storeModels(props, async () => undefined)).toEqual(props)
+    const garbled = sceneOf(ring, { kind: "mesh", data: "A".repeat(2048) })
+    expect(await storeModels(garbled, async () => "f".repeat(64))).toEqual(garbled)
+    const small = sceneOf(ring, { kind: "mesh", data: ring.data.slice(0, 400) })
+    let asked = 0
+    expect(await storeModels(small, async () => String(++asked))).toEqual(small)
+    expect(asked).toBe(0)
+  })
+
+  it("lists the stored models a deck's figures name, and nothing else", () => {
+    const ring = importedRing(2)
+    const box = { box: { x: 0, y: 0, w: 10, h: 10, rotation: 0, flipH: false, flipV: false } }
+    const props = sceneOf(ring, { kind: "mesh", stored: ring.sha256 }) as doom.Props["origin"]["props"]
+    const grown = doom.doomFromTree({
+      theme: deck.theme,
+      size: deck.size,
+      slides: [
+        {
+          children: [
+            { type: "frame", name: "Sofa", props: { ...box, origin: { block: "figure", props } } },
+            {
+              type: "frame",
+              name: "Note",
+              props: { ...box, origin: { block: "callout", props: { parts: props.parts ?? null } } },
+            },
+          ],
+        },
+      ],
+    })
+    expect([...storedModelsIn(grown.doom.nodes.values())]).toEqual([ring.sha256])
   })
 })

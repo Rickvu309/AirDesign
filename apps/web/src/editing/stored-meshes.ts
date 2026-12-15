@@ -25,23 +25,34 @@ export async function loadMeshes(
   return wanted.filter((sha256) => !found.has(sha256))
 }
 
+const missingRetry = 30_000
+
 export function useStoredMeshes(deck: string, meshes: readonly string[], read: typeof readMedia = readMedia): void {
   const asked = useRef(new Set<string>())
+  const missing = useRef(new Set<string>())
   const [retries, setRetries] = useState(0)
 
   useEffect(() => {
     const again = () => {
-      asked.current.clear()
+      if (missing.current.size === 0) return
+      for (const sha256 of missing.current) asked.current.delete(sha256)
+      missing.current.clear()
       setRetries((was) => was + 1)
     }
+    const timer = setInterval(again, missingRetry)
     window.addEventListener("online", again)
-    return () => window.removeEventListener("online", again)
+    return () => {
+      clearInterval(timer)
+      window.removeEventListener("online", again)
+    }
   }, [])
 
   useEffect(() => {
     const wanted = meshes.filter((sha256) => !asked.current.has(sha256))
     if (wanted.length === 0) return
     for (const sha256 of wanted) asked.current.add(sha256)
-    void loadMeshes(deck, wanted, read)
+    void loadMeshes(deck, wanted, read).then((lost) => {
+      for (const sha256 of lost) missing.current.add(sha256)
+    })
   }, [deck, meshes, read, retries])
 }

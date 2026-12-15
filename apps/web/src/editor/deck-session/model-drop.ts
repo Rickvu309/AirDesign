@@ -1,6 +1,8 @@
 import * as doom from "@airdesign/doom"
-import { block, BlockPropertyError, modelOf } from "@airdesign/taste"
+import { keepMedia } from "@airdesign/live"
+import { block, BlockPropertyError, modelOf, storeModels } from "@airdesign/taste"
 import { loadBlocks } from "@airdesign/taste/browser"
+import { shareMesh } from "@/editing/figure-draws"
 import { intentWrites } from "./editor-intents"
 import type { Point } from "@/editing/slide-geometry"
 
@@ -14,6 +16,20 @@ export const isModelFile = (file: File) => modelName.test(file.name)
 export async function modelBytes(file: Blob): Promise<Uint8Array> {
   return new Uint8Array(await file.slice(0, modelFileBytes + 1).arrayBuffer())
 }
+
+type KeepModel = (bytes: Uint8Array) => Promise<string | undefined>
+
+export const keptIn =
+  (deck: string): KeepModel =>
+  async (bytes) => {
+    try {
+      const sha256 = await keepMedia(deck, bytes)
+      shareMesh(sha256, bytes)
+      return sha256
+    } catch {
+      return undefined
+    }
+  }
 
 export type ModelDrop =
   | {
@@ -39,6 +55,7 @@ export async function modelWrites(
   slide: doom.NodeId,
   at: Point | null,
   mint: () => doom.NodeId,
+  keep: KeepModel,
 ): Promise<ModelDrop> {
   const model = modelOf(bytes)
   if (!model.ok) return { ok: false, notice: "model-unread" }
@@ -46,7 +63,10 @@ export async function modelWrites(
   const now = view()
   const deck = doom.deckOf(now)
   const box = boxAt(deck.size, at)
-  const props = { camera: start.camera, studio: { ...model.studio, ground: start.ground }, parts: model.parts }
+  const props = await storeModels(
+    { camera: start.camera, studio: { ...model.studio, ground: start.ground }, parts: model.parts },
+    keep,
+  )
   const minted: doom.NodeId[] = []
   try {
     const piece = block("figure", props, { ...deck, room: { w: box.w, h: box.h } })

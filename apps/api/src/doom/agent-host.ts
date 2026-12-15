@@ -41,7 +41,8 @@ import { accountLimitsOf, type AccountLimits } from "../platform/account-limits.
 import { roomForCopies, roomForDeck } from "./account-room.js"
 import { findLogos, type LogoFinder } from "./brand-logo.js"
 import { imageUploadLink } from "./image-upload.js"
-import { dropMedia, keepMedia, mediaView, storedMedia, storedPixelSize } from "./media.js"
+import { dropMedia, heldBytes, keepMedia, keepModel, mediaView, storedMedia, storedPixelSize } from "./media.js"
+import { deckMedia } from "./deck-media.js"
 import { busy, type Crop, drawSvg } from "../platform/svg-draw.js"
 import type { RedactTemplate } from "./redact-template.js"
 import { findTemplates, getTemplate, useTemplate } from "./templates.js"
@@ -420,6 +421,19 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
         fetching.delete(found)
       }
     },
+    models: {
+      keep: async (deck, bytes) => {
+        try {
+          const stored = await keepModel(db, deck, bytes, email, deps.originals, limits.stored)
+          if (!stored.ok) return undefined
+          if (stored.fresh) freshOf(deck).add(stored.sha256)
+          return stored.sha256
+        } catch {
+          return undefined
+        }
+      },
+      read: (deck, sha256s) => heldBytes(db, deck, sha256s, deps.originals).catch(() => new Map()),
+    },
     traceImage: async (deck, asset, size, crop) => {
       if (!Number.isInteger(size) || size < traceSides.least || size > traceSides.most) return undefined
       if (crop !== undefined && !cropShaped(crop)) return undefined
@@ -448,7 +462,7 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
       const answer = await openDoom(db, { deck, onces: [] }, email)
       const fold = answer.ok ? doom.readFold(answer.fold) : undefined
       if (fold === undefined) return
-      const used = doom.imageAssets(fold)
+      const used = deckMedia(fold)
       await dropMedia(
         db,
         deck,
