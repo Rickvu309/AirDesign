@@ -104,10 +104,10 @@ describe("org chart", () => {
 
   it("draws a vacant post with a dashed outline and says it is vacant", () => {
     const chart = drawn()
-    expect(chart.words("Forecast role")).toBe("Forecast\nVacant")
-    expect(chart.dash("Forecast role")).toBe("dash")
-    expect(chart.words("Budget role")).toBe("Budget\nHannah Price")
-    expect(chart.dash("Budget role")).toBe("solid")
+    expect(chart.words("Forecast")).toBe("Forecast\nVacant")
+    expect(chart.dash("Forecast")).toBe("dash")
+    expect(chart.words("Budget")).toBe("Budget\nHannah Price")
+    expect(chart.dash("Budget")).toBe("solid")
   })
 
   it("names the organisation, the date and where the structure came from", () => {

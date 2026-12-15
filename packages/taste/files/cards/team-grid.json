@@ -113,7 +113,7 @@
     },
     {
       "case": "A missing photo",
-      "expected": "Use the same frame with the person's initials when only some photos are missing, and report it; when no one has a photo, refuse and point to a list or contact block rather than draw empty frames."
+      "expected": "A person with no photo shows a drawn bust in the same box. Set face to initials to show initials instead. A picture stays the photo. Give photos for all or for none."
     },
     {
       "case": "Photos of different shapes and quality",

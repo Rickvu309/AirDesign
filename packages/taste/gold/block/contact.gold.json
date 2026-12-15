@@ -3,164 +3,164 @@
   "unit": "block/contact",
   "looks": {
     "clinical.contrast.standard": {
-      "data": "sha256:6b1d1bbca4ab19ab627d4ddab94c9093e18728aa55dfcb22f47ca0e143cd6196",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:f5ad0c6d9a50a3e94f7f0932ebdcc1561c1ca29542f7baf44247026733b8dbd0",
+      "by": "A person with no photo draws a bust, and this sample has no photos.",
+      "at": "2026-12-15"
     },
     "clinical.contrast.wide": {
-      "data": "sha256:f7a57dd7ec5eb935a7c4d9a887a0df2f4b5c4684d7323c6978609d5b8ea5f030",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:f3ea48260eeeecd63896615809156a7c17ffc61f869d8855e8ac58668e4c4870",
+      "by": "A person with no photo draws a bust, and this sample has no photos.",
+      "at": "2026-12-15"
     },
     "clinical.dense.standard": {
-      "data": "sha256:6434994f6440a40f4e063eae2bfa4fe13f8b4a660a32c4ec2809f79d759d88c2",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:ff303c7dc93224c6a381ab5ebb69184f4935d3ccf31ffff09d6cdc1d4293dff2",
+      "by": "A person with no photo draws a bust, and this sample has no photos.",
+      "at": "2026-12-15"
     },
     "clinical.dense.wide": {
-      "data": "sha256:b6c0fff91358e4e168dcd3fd171b903a120a47f0cf6577c40d5f0eab09b90a5e",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:f84875393f44a15740dc63cfcea9b3713273ba6c5e3ef0e565e0d662258bff38",
+      "by": "A person with no photo draws a bust, and this sample has no photos.",
+      "at": "2026-12-15"
     },
     "clinical.standard": {
-      "data": "sha256:25db9e60f6bc96383e44e0aae32efed9eeb848406c90538b672d9c72d51f30f0",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:ffca7939b103c80f73c82e5a71f924615e3f063a10cba894baf77b171af045a5",
+      "by": "A person with no photo draws a bust, and this sample has no photos.",
+      "at": "2026-12-15"
     },
     "clinical.wide": {
-      "data": "sha256:2e03cd6962590a297831fea9d546fbb41a0f0a9af66a62e461a19001c753bc60",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:d6257e18a5c216ef7dc25cded88afa6b90f611fd41335bba1a24c5778d922e83",
+      "by": "A person with no photo draws a bust, and this sample has no photos.",
+      "at": "2026-12-15"
     },
     "consulting.dense.standard": {
-      "data": "sha256:507fb1ab9b901fd01133ab1792421a3c55cdc061bb467b67e010925745d0fee4",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:fd6155eab2e525fda07c51dfd3e29699fbc9e165654f1c4afe9f18c132751294",
+      "by": "A person with no photo draws a bust, and this sample has no photos.",
+      "at": "2026-12-15"
     },
     "consulting.dense.wide": {
-      "data": "sha256:f7baed6dd28d7d1a2745ca5a76b495a241cd7bf853315f511031044d160c7aed",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:af236fb61e65a072d48eec8998b606e75cef4bcf5e3a3e1ef6f68dcd8985a18b",
+      "by": "A person with no photo draws a bust, and this sample has no photos.",
+      "at": "2026-12-15"
     },
     "consulting.standard": {
-      "data": "sha256:ef80498fc2340d436b41eda6f1183be9f2a9bf9336a459d5879f52b1d507d030",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:8d66f1783990f0a1a98f93aef5bc08beef656cb341651d3be9edcc2e4b395bbb",
+      "by": "A person with no photo draws a bust, and this sample has no photos.",
+      "at": "2026-12-15"
     },
     "consulting.wide": {
-      "data": "sha256:14b5f02a45b3ed56fd7e3bd91db7b4f21b3088290f7114e555313589a71a4e07",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:acd88a45b57d89b44693489e4307208c44b3e8138010542936dc82f9b871a259",
+      "by": "A person with no photo draws a bust, and this sample has no photos.",
+      "at": "2026-12-15"
     },
     "editorial.research.standard": {
-      "data": "sha256:3b5b9e8fbce0e74e976931ac89a8db20c593e68c3db2fb96e9fb50ab6e63fcb3",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:0b5d9967a3ce5dd3f109ed0b0c9623e109ec90097926b524fe12c7e35bd095e2",
+      "by": "A person with no photo draws a bust, and this sample has no photos.",
+      "at": "2026-12-15"
     },
     "editorial.research.wide": {
-      "data": "sha256:282b6340b5c324ddd11e5c569b1adb0d77f7c839879a592d44bfc494808af838",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:7fa32758833bc807492d11ac8538479514ac2fb73c01f985bbde2377df0ea9e2",
+      "by": "A person with no photo draws a bust, and this sample has no photos.",
+      "at": "2026-12-15"
     },
     "editorial.standard": {
-      "data": "sha256:3b5b9e8fbce0e74e976931ac89a8db20c593e68c3db2fb96e9fb50ab6e63fcb3",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:0b5d9967a3ce5dd3f109ed0b0c9623e109ec90097926b524fe12c7e35bd095e2",
+      "by": "A person with no photo draws a bust, and this sample has no photos.",
+      "at": "2026-12-15"
     },
     "editorial.wide": {
-      "data": "sha256:282b6340b5c324ddd11e5c569b1adb0d77f7c839879a592d44bfc494808af838",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:7fa32758833bc807492d11ac8538479514ac2fb73c01f985bbde2377df0ea9e2",
+      "by": "A person with no photo draws a bust, and this sample has no photos.",
+      "at": "2026-12-15"
     },
     "house.standard": {
-      "data": "sha256:490569f962935d6fcbc341d5d500c2b16ed62dc7a708f8b93d77762b5b49aad3",
-      "by": "no judge",
-      "at": "2026-12-09"
+      "data": "sha256:94ccf2a39dd3af74568a02ace7960ef90e27039ae95aee06c19b8421ff79c5f7",
+      "by": "A person with no photo draws a bust, and this sample has no photos.",
+      "at": "2026-12-15"
     },
     "house.wide": {
-      "data": "sha256:b6661799bcc7e2e8d2f7d13f60bb34b8df4f1d85a71a7db3aff5a5859a6a056c",
-      "by": "no judge",
-      "at": "2026-12-09"
+      "data": "sha256:b1ee65dee1310a19c060ae8b853ce288d8bf5a52d685224de598e6bcc5999fb6",
+      "by": "A person with no photo draws a bust, and this sample has no photos.",
+      "at": "2026-12-15"
     },
     "midnight.briefing.standard": {
-      "data": "sha256:ea2fbd8976bb2b7bf0eb632da3f61db5583d0e2940d58660fb72d254a243127f",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:ed65460fe2090950250ab3170205cdac4062bab085300495bea0f739fbefc57c",
+      "by": "A person with no photo draws a bust, and this sample has no photos.",
+      "at": "2026-12-15"
     },
     "midnight.briefing.wide": {
-      "data": "sha256:64832c64adbabeb21e6daac8a61acea7b73ce630eaf9ca55e0cd2031e4508c71",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:a9f1cbfddebb997070de769e9c9f502af8ffede2b0fa19895d99b9c0f9a8041a",
+      "by": "A person with no photo draws a bust, and this sample has no photos.",
+      "at": "2026-12-15"
     },
     "midnight.growth.standard": {
-      "data": "sha256:cb12cbabfd19960e0ae64b1a1ac1946541aec3641c199ce90a69bce7841a8686",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:80779834a8e41ff9337b15c3e6b44edb687544a30246f35f9c31049d38dadaaf",
+      "by": "A person with no photo draws a bust, and this sample has no photos.",
+      "at": "2026-12-15"
     },
     "midnight.growth.wide": {
-      "data": "sha256:2270a4a5dba12b08ecca1d855cc963620a41dcb92ab7dc6791fff5416eecc9f0",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:636c5add886afd3e5d1729f1586bf111720c54e314d1b602610d2548cd5229e9",
+      "by": "A person with no photo draws a bust, and this sample has no photos.",
+      "at": "2026-12-15"
     },
     "midnight.standard": {
-      "data": "sha256:cb12cbabfd19960e0ae64b1a1ac1946541aec3641c199ce90a69bce7841a8686",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:80779834a8e41ff9337b15c3e6b44edb687544a30246f35f9c31049d38dadaaf",
+      "by": "A person with no photo draws a bust, and this sample has no photos.",
+      "at": "2026-12-15"
     },
     "midnight.wide": {
-      "data": "sha256:2270a4a5dba12b08ecca1d855cc963620a41dcb92ab7dc6791fff5416eecc9f0",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:636c5add886afd3e5d1729f1586bf111720c54e314d1b602610d2548cd5229e9",
+      "by": "A person with no photo draws a bust, and this sample has no photos.",
+      "at": "2026-12-15"
     },
     "neutral.calm.standard": {
-      "data": "sha256:53830f92f49fa38bb0eec5500071d33e9f8405df89a130cfd6e9831acd3ca4d4",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:0b5d7778496d3c9d646858799416f1b2de976b4228a082e5720fb8a73455c0b3",
+      "by": "A person with no photo draws a bust, and this sample has no photos.",
+      "at": "2026-12-15"
     },
     "neutral.calm.wide": {
-      "data": "sha256:e6542d2163ec323337526a8eb37c2744156883e6a9f221ee80fd9396bbefad35",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:33ccd0b980ba5e090b44d02bfe57b804aa035328d39518225b69308733c003c5",
+      "by": "A person with no photo draws a bust, and this sample has no photos.",
+      "at": "2026-12-15"
     },
     "neutral.dense.standard": {
-      "data": "sha256:91cf9177a441c3954540f2a9047cc97550d07df1cba5301f0bcbedb91e280126",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:dcadaf5d99f41621cdff873679167f511c7ed61fd82acb6967da3ed6c4ed1e67",
+      "by": "A person with no photo draws a bust, and this sample has no photos.",
+      "at": "2026-12-15"
     },
     "neutral.dense.wide": {
-      "data": "sha256:2738dd5a8aeca53d1b12230c6a0172eb4dc7e0b896e34a182d5e2672ae3a4c2a",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:6a3921107c85c0cfe130643ce5717e41a1366ead0d6c9af4da77ef766ec2f0b2",
+      "by": "A person with no photo draws a bust, and this sample has no photos.",
+      "at": "2026-12-15"
     },
     "neutral.standard": {
-      "data": "sha256:53830f92f49fa38bb0eec5500071d33e9f8405df89a130cfd6e9831acd3ca4d4",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:0b5d7778496d3c9d646858799416f1b2de976b4228a082e5720fb8a73455c0b3",
+      "by": "A person with no photo draws a bust, and this sample has no photos.",
+      "at": "2026-12-15"
     },
     "neutral.wide": {
-      "data": "sha256:e6542d2163ec323337526a8eb37c2744156883e6a9f221ee80fd9396bbefad35",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:33ccd0b980ba5e090b44d02bfe57b804aa035328d39518225b69308733c003c5",
+      "by": "A person with no photo draws a bust, and this sample has no photos.",
+      "at": "2026-12-15"
     },
     "technical.dense.standard": {
-      "data": "sha256:455582f4325884ef06f07c0e61f8a27a781d83a90830c1bcdbac60ffc0ba3941",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:43ac9480443692ee851ac158247ac431aeb6bcb3284a7960f48d7e523cf1d804",
+      "by": "A person with no photo draws a bust, and this sample has no photos.",
+      "at": "2026-12-15"
     },
     "technical.dense.wide": {
-      "data": "sha256:627c704a59ed93bf72d466dd1e14432f08fc44080b17b984a058e026d82f3e11",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:92f8273024aadb41d3338ed18a5836d5497e29d7a6a7a6aac01263f4ab9b5ba4",
+      "by": "A person with no photo draws a bust, and this sample has no photos.",
+      "at": "2026-12-15"
     },
     "technical.standard": {
-      "data": "sha256:fb6cb10dda8c9d673e0985fec3f41df7ff4f1c40b8fd601defe01727e4dac74c",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:5c56c826d7b0978d929f91dca6b37805c48e624294e9836d4c1fe87097b90243",
+      "by": "A person with no photo draws a bust, and this sample has no photos.",
+      "at": "2026-12-15"
     },
     "technical.wide": {
-      "data": "sha256:c86fea7615d92845eeef8c52e90aea2f4d6868f2e950ad73d0e8842b66d1920b",
-      "by": "skiair adoption",
-      "at": "2026-12-07"
+      "data": "sha256:f73e427de6fbc0942b872025ef160a542cf463513a727ab91782fb972e5841cc",
+      "by": "A person with no photo draws a bust, and this sample has no photos.",
+      "at": "2026-12-15"
     }
   }
 }

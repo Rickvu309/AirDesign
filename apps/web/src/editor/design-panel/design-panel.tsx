@@ -33,6 +33,8 @@ import { HiddenLockedLayers } from "./hidden-locked"
 import { clearedValues } from "./own-values"
 import { geometryOf } from "@/editing/slide-geometry"
 import { figureAbove } from "@/editing/figure-turn"
+import { personAbove } from "../deck-session/face-writes"
+import { FaceRow } from "./face-row"
 import { FigureRow } from "./figure-row"
 import type { EditorClient } from "../deck-session/index"
 import { sameIds, useDoomSlice } from "@/lib/doom-slice"
@@ -214,6 +216,7 @@ export const DesignPanel = memo(function DesignPanel(props: Props) {
   const name = doom.propOf(selected, "name")
   const layerName = ids.length === 1 ? name || panelTitle(model) : undefined
   const figure = ids.length === 1 ? figureAbove(view, only) : undefined
+  const person = ids.length === 1 ? personAbove(view, only) : undefined
   const removeLayout =
     action === "detach" && only !== undefined ? (
       <RemoveAutoLayoutButton
@@ -239,6 +242,7 @@ export const DesignPanel = memo(function DesignPanel(props: Props) {
     ) : null
   const figureRow =
     figure === undefined ? null : <FigureRow client={client} view={view} block={figure} palette={palette} />
+  const faceRow = person === undefined ? null : <FaceRow client={client} view={view} block={person} palette={palette} />
   return (
     <ElementDesign
       model={model}
@@ -260,10 +264,11 @@ export const DesignPanel = memo(function DesignPanel(props: Props) {
         <ElementTitleActions onMatch={undefined} model={model} onReplace={(_node, file) => replaceImage(ids, file)} />
       }
       afterTitle={
-        removeLayout === null && figureRow === null ? null : (
+        removeLayout === null && figureRow === null && faceRow === null ? null : (
           <>
             {removeLayout}
             {figureRow}
+            {faceRow}
           </>
         )
       }

@@ -100,7 +100,7 @@
     },
     {
       "case": "A missing photo for one person",
-      "expected": "Use the same frame with the person's initials, so every card keeps the same parts; when no one has a photo, draw no photo frames."
+      "expected": "A person with no photo shows a drawn bust in the same frame. Set face to initials to show initials instead. A picture stays the photo. When no one has a photo, the busts keep every card the same size."
     },
     {
       "case": "A missing phone or email",

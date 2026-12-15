@@ -13,6 +13,8 @@ export const designCopy = {
   background: "Background",
   theme: "Theme",
   figure: "Figure",
+  face: "Face",
+  faceRefused: "Choose Bust or Initials.",
   appearance: "Appearance",
   opacity: "Opacity",
   figureAngle: "Angle",
