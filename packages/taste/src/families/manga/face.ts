@@ -1,7 +1,7 @@
 import { pathSegments } from "@airdesign/doom"
 import art from "./face.json" with { type: "json" }
-import { fill, line } from "./head-art.js"
-import { loop, type Stroke } from "./ink.js"
+import { mangaFacts as facts } from "./facts.js"
+import { line } from "./head-art.js"
 import type { Flat } from "./view.js"
 
 export const faceNames = ["plain", "soft", "sharp", "bold", "long", "young", "lean", "broad", "fine"] as const
@@ -28,12 +28,14 @@ type Face = {
   readonly spacing: number
   readonly eye: number
   readonly hollow: number
+  readonly lash: number
+  readonly lip: number
 }
 
 const arches = {
-  thin: "M-.5 .055Q-.26 -.07 .04 -.015L.38 .02Q.44 .04 .34 .058Q0 .02 -.2 .012Q-.34 .02 -.5 .055Z",
-  straight: "M-.58 .02L.42 .012Q.5 .04 .4 .072L-.54 .078Z",
-  heavy: "M-.66 -.01L.5 -.02L.54 .15L-.64 .16Z",
+  thin: "M-.56 .01Q-.3 -.1 .04 -.03L.4 .0Q.5 .07 .34 .12Q.02 .07 -.18 .06Q-.38 .04 -.56 .01Z",
+  straight: "M-.64 -.05L.48 -.06L.5 .11L-.62 .12Z",
+  heavy: "M-.68 -.08L.52 -.09L.56 .16L-.66 .18Z",
 }
 
 const archOf = (name: string) => (name === "thin" || name === "straight" || name === "heavy" ? name : "")
@@ -60,6 +62,8 @@ const drawn = (name: FaceName): Face => {
     spacing: row.spacing,
     eye: row.eye,
     hollow: row.hollow,
+    lash: row.lash,
+    lip: row.lip,
   }
 }
 
@@ -151,6 +155,7 @@ export function faceOutline(d: string, turn: number, move: (x: number, y: number
   const band = art.bands.match
   const even = raw.map((point) => {
     if (front === 0) return point
+    if (point[1] > 0.05 && point[1] < 0.34) return point
     let width = 0
     let count = 0
     for (const other of raw) {
@@ -167,7 +172,43 @@ export function faceOutline(d: string, turn: number, move: (x: number, y: number
     const y = point[1]
     return [x, y]
   })
-  return loop(even.map((point) => move(point[0], point[1])))
+  const round = (n: number) => Math.round(n * facts.thousandths) / facts.thousandths
+  let moved = even.map((point) => move(point[0], point[1]))
+  for (let pass = 0; pass < 6; pass++) {
+    let hot = false
+    moved = moved.map((point, i) => {
+      const prev = moved.at(i - 1)!
+      const next = moved[(i + 1) % moved.length]!
+      const ux = point[0] - prev[0]
+      const uy = point[1] - prev[1]
+      const vx = next[0] - point[0]
+      const vy = next[1] - point[1]
+      const bend = Math.abs((Math.atan2(ux * vy - uy * vx, ux * vx + uy * vy) * facts.halfTurn) / Math.PI)
+      if (bend < 72 || point[1] < 0.22 || point[1] > 0.42) return point
+      hot = true
+      const pull = 0.65
+      const midX = (prev[0] + next[0]) / 2
+      const midY = (prev[1] + next[1]) / 2
+      return [point[0] * (1 - pull) + midX * pull, point[1] * (1 - pull) + midY * pull] as Flat
+    })
+    if (!hot) break
+  }
+  const kept: Flat[] = []
+  for (const point of moved) {
+    const prev = kept.at(-1)
+    if (prev !== undefined && Math.hypot(point[0] - prev[0], point[1] - prev[1]) < 0.012) continue
+    kept.push(point)
+  }
+  const first = kept[0]
+  const last = kept.at(-1)
+  if (
+    first !== undefined &&
+    last !== undefined &&
+    kept.length > 3 &&
+    Math.hypot(first[0] - last[0], first[1] - last[1]) < 0.012
+  )
+    kept.pop()
+  return `M${kept.map(([x, y]) => `${String(round(x))} ${String(round(y))}`).join("L")}Z`
 }
 
 export function faceSpacing(near: number, far: number, spacing: number): readonly [number, number] {
@@ -182,8 +223,3 @@ export const hollowCheek = [
   line("Hollow", "M-.2 .18Q-.15 .26 -.11 .34", pens.contour),
   line("Hollow", "M.2 .18Q.15 .26 .11 .34", pens.contour),
 ]
-export const noseMark: Record<Exclude<NoseMark, "plain">, readonly Stroke[]> = {
-  dot: [fill("Nose", "M0 .205C.02 .205 .02 .245 0 .245C-.02 .245 -.02 .205 0 .205Z")],
-  line: [line("Nose", "M.003 .175L.006 .23", pens.detail)],
-  bridge: [line("Nose", "M.002 .145L.008 .23", pens.detail)],
-}

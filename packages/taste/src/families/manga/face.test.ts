@@ -23,7 +23,7 @@ describe("a face of one's own", () => {
     const art = drawHead({ ...plainHead, face: "plain" }, { turn: 0, tilt: 0, lean: 0 })
     expect(art).toEqual(drawHead(plainHead, { turn: 0, tilt: 0, lean: 0 }))
     expect(createHash("sha256").update(JSON.stringify(art)).digest("hex")).toBe(
-      "46fe79a59b5454e30378a1b767a6890862a6b573fb1e94933eb6e89b43bdc720",
+      "191047f1e8b0e4f77c05262ad732e69f8f8797bceadb359de1bdc86350230292",
     )
   })
 
@@ -207,6 +207,112 @@ describe("a face of one's own", () => {
     )
     writeFileSync(join(out, "quarter.png"), await png(sheet(quarter, "Turns 30, 40 and 50, hair hidden")))
   }, 120_000)
+})
+
+describe("a manhwa head", () => {
+  const head = (face: FaceName, turn = 0, expression: CharacterSpec["expression"] = "neutral") =>
+    drawHead({ ...plainHead, face, expression }, { turn, tilt: 0, lean: 0 }).face
+
+  const span = (strokes: readonly Stroke[], name: string) => {
+    const points = strokes
+      .filter((stroke) => stroke.name === name)
+      .flatMap(({ d }) => pathSegments(d, true).flatMap((edge) => (edge.kind === "close" ? [] : [edge.to])))
+    const ys = points.map((point) => point.y)
+    const xs = points.map((point) => point.x)
+    return { w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) }
+  }
+
+  it("draws a bridge and a nostril on every face", () => {
+    for (const face of faceNames)
+      for (const turn of [0, 40, 70]) {
+        const art = head(face, turn)
+        const bridge = art.find((stroke) => stroke.name === "Nose")
+        expect(bridge?.d.length, `${face} ${String(turn)}`).toBeGreaterThan(8)
+        expect(span(art, "Nose").h, `${face} ${String(turn)}`).toBeGreaterThan(0.08)
+        expect(
+          art.some((stroke) => stroke.name === "Nostril" && stroke.fill === "ink"),
+          `${face} ${String(turn)}`,
+        ).toBe(true)
+        expect(
+          art.some((stroke) => stroke.name === "Nose shadow"),
+          `${face} ${String(turn)}`,
+        ).toBe(true)
+      }
+  })
+
+  it("draws the closed mouth as an upper lip and a lower lip", () => {
+    for (const expression of ["neutral", "smile", "sad", "determined", "embarrassed"] as const) {
+      const art = head("plain", 20, expression)
+      const upper = art.find((stroke) => stroke.name === "Upper lip")
+      const lower = art.find((stroke) => stroke.name === "Lower lip")
+      expect(upper?.d.endsWith("Z"), expression).toBe(true)
+      expect(lower?.d.endsWith("Z"), expression).toBe(true)
+      expect(lower?.fill, expression).toBe("tone")
+      expect(span(art, "Lower lip").h, expression).toBeGreaterThan(span(art, "Upper lip").h * 0.8)
+    }
+  })
+
+  it("gives a male face a wider jaw and a heavier brow than a fine face", () => {
+    const jaw = (face: FaceName) => {
+      const points = pathSegments(head(face).find((stroke) => stroke.name === "Head")!.d, true).flatMap((edge) =>
+        edge.kind === "close" ? [] : [edge.to],
+      )
+      const band = points.filter((point) => point.y > 0.26 && point.y < 0.4)
+      return Math.max(...band.map((point) => point.x)) - Math.min(...band.map((point) => point.x))
+    }
+    expect(jaw("bold")).toBeGreaterThan(jaw("fine"))
+    expect(jaw("sharp")).toBeGreaterThan(jaw("soft"))
+    expect(span(head("bold"), "Brow").h).toBeGreaterThan(span(head("fine"), "Brow").h * 1.4)
+    expect(span(head("broad"), "Brow").h).toBeGreaterThan(span(head("young"), "Brow").h)
+  })
+
+  it("lashes a soft face and leaves a sharp face with a lid line", () => {
+    const lashes = (face: FaceName) =>
+      head(face).filter((stroke) => stroke.name === "Lash tips" || stroke.name === "Lashes").length
+    expect(lashes("soft")).toBeGreaterThan(lashes("sharp"))
+    expect(lashes("fine")).toBeGreaterThan(0)
+    expect(lashes("bold")).toBe(0)
+    expect(head("sharp").some((stroke) => stroke.name === "Lower lid" && stroke.d.length > 12)).toBe(true)
+  })
+
+  it("changes brow, eye and mouth together", () => {
+    for (const expression of ["angry", "smile", "sad", "scared"] as const) {
+      const calm = head("sharp", 25)
+      const acted = head("sharp", 25, expression)
+      const joined = (art: readonly Stroke[], names: readonly string[]) =>
+        art
+          .filter((stroke) => names.includes(stroke.name))
+          .map((stroke) => stroke.d)
+          .join("|")
+      expect(joined(acted, ["Brow"]), expression).not.toBe(joined(calm, ["Brow"]))
+      expect(joined(acted, ["Upper lid", "Iris"]), expression).not.toBe(joined(calm, ["Upper lid", "Iris"]))
+      expect(joined(acted, ["Upper lip", "Lower lip", "Mouth", "Lip"]), expression).not.toBe(
+        joined(calm, ["Upper lip", "Lower lip", "Mouth", "Lip"]),
+      )
+    }
+  })
+
+  it("paints cel shadows under the brow, beside the nose, under the lip and below the jaw", () => {
+    const strokes = drawCharacter(
+      {
+        look: { build: "adult", hair: "short", eyes: "sharp", outfit: "coat", hairInk: "black", face: "sharp" },
+        pose: { name: "stand", joints: {} },
+        view: { turn: -35, tilt: 0, lean: 0 },
+        shot: "face",
+        expression: "neutral",
+        gaze: [0, 0],
+        marks: [],
+        light: 60,
+        script: "dusk",
+      },
+      { w: 420, h: 480 },
+    )
+    for (const name of ["Brow shadow", "Nose shadow", "Lip shadow", "Jaw shadow"]) {
+      const shadow = strokes.find((stroke) => stroke.name === name)
+      expect(shadow?.d.length, name).toBeGreaterThan(8)
+      expect(shadow?.color, name).toBe(strokes.find((stroke) => stroke.name === "Nose shadow")?.color)
+    }
+  })
 })
 
 function turnsOf(d: string): { x: number; y: number; angle: number }[] {

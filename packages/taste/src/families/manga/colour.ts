@@ -20,9 +20,9 @@ const c = counts({
   plane: 0.28,
   fold: 0.1,
   jaw: 0.06,
-  cheek: 0.2,
+  cheek: 0.05,
   shine: 0.28,
-  brow: 0.85,
+  brow: 0.22,
   rim: 0.02,
   rimMin: 1.6,
   rimMax: 4.2,
@@ -61,7 +61,10 @@ const skinShadow = (name: string) =>
   name === "Chin shadow" ||
   name === "Nose plane" ||
   name === "Nose shadow" ||
-  name === "Brow shadow"
+  name === "Brow shadow" ||
+  name === "Lip shadow" ||
+  name === "Jaw shadow" ||
+  name === "Cheek shadow"
 const skinName = (name: string) =>
   name === "Head" || name === "Neck" || name === "Ear" || /palm|finger|thumb|knuckle/.test(name)
 const bareLimb = (name: string, fill: Stroke["fill"]) => fill === "paper" && /forearm|shin|upper arm|thigh/.test(name)
@@ -176,7 +179,8 @@ function swatch(stroke: Stroke, look: CharacterSpec["look"], paint: ReturnType<t
   if (name === "Pupil" || name === "Mouth") return { base: art.pupil }
   if (name === "Catchlight" || name === "Teeth") return { base: name === "Teeth" ? art.sclera : art.catch }
   if (name === "Sclera") return { base: art.sclera }
-  if (name === "Lower lip" || name === "Tongue") return { base: mix(art.lip, paint.skin.base, c.lipMix) }
+  if (name === "Lower lip" || name === "Upper lip" || name === "Tongue")
+    return { base: mix(art.lip, paint.skin.base, name === "Upper lip" ? c.lipMix * 0.7 : c.lipMix) }
   if (name === "Concha") return { base: paint.skin.shadow ?? paint.skin.base }
   if (skinName(name) || (fill !== undefined && bareLimb(name, fill))) return paint.skin
   if (clothName(name)) return paint.cloth(fill)
@@ -276,14 +280,16 @@ export function coloured(strokes: readonly Stroke[], spec: CharacterSpec): reado
       (drawn.name === "Hips" && (names.has("Seat shadow") || names.has("Skirt shade")))
     const wide = span(drawn.d, light)
     if (drawn.name === "Head" && wide >= c.min && chosen.shadow !== undefined) {
-      const jaw = shadowOf(drawn.d, f.rightAngle, wide * c.jaw)
-      if (jaw.length > c.traced)
-        out.push({
-          name: "Jaw shadow",
-          d: jaw,
-          fill: "shade",
-          color: chosen.shadow,
-        })
+      if (!names.has("Jaw shadow")) {
+        const jaw = shadowOf(drawn.d, f.rightAngle, wide * c.jaw)
+        if (jaw.length > c.traced)
+          out.push({
+            name: "Jaw shadow",
+            d: jaw,
+            fill: "shade",
+            color: chosen.shadow,
+          })
+      }
       const cheek = cheekOf(drawn.d, light)
       if (cheek.length > c.traced)
         out.push({

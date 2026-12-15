@@ -57,7 +57,7 @@ const scowl = (beat: Beat) => ["angry", "furious", "determined"].includes(beat)
 
 export function eyebrow(
   beat: Beat,
-  outline = "M-.58 .08Q-.33 -.13 -.06 -.06L.39 -.02Q.51 .03 .38 .07Q.04 .03 -.19 0Q-.36 -.01 -.58 .08Z",
+  outline = "M-.62 .02Q-.34 -.12 -.04 -.03L.42 .0Q.54 .08 .36 .14Q.02 .08 -.2 .07Q-.4 .05 -.62 .02Z",
   shape?: { readonly bulk: number; readonly angle: number; readonly drop: number; readonly span: number },
 ) {
   const { angle, brow: height } = acting[beat]
@@ -88,6 +88,7 @@ export function eye(
     readonly drop: number
     readonly span: number
     readonly outline?: string
+    readonly lash?: number
   },
 ): Stroke[] {
   const { opening, iris: size } = acting[beat]
@@ -144,12 +145,12 @@ export function eye(
   const rim = [upper, lower].flatMap((fn) =>
     Array.from({ length: lidShape.samples }, (_, j) => fn(j / lidShape.samples)),
   )
-  const thick = style === "round" ? lidShape.thick : lidShape.thin
+  const thick = style === "round" || style === "calm" ? lidShape.thick : lidShape.thin
   const lid = `M${pair(end)}C${at(x2 - lidShape.innerPull, y2 - thick * lidShape.innerInk)} ${at(x1 - lidShape.outerPull, y1 - thick * lidShape.outerInk)} ${stroke(lidShape.wing)}L${pair(start)}C${at(x1, y1)} ${at(x2, y2)} ${pair(end)}Z`
-  const fan = style === "round" || style === "sharp" ? stroke(lidShape.fan, -high * lidShape.lashRise) : ""
-  const lash = fan
-    ? `M${pair(lower(lidShape.lashStart))}L${at(lidShape.lashTip, low + lidShape.lashDrop)}L${pair(lower(lidShape.lashEnd))}Z`
-    : ""
+  const lashWeight = shape?.lash ?? 0.35
+  const fan = lashWeight >= 0.8 ? stroke(lidShape.fan, -high * lidShape.lashRise) : ""
+  const lash = lashWeight >= 0.8 ? `M${pair(lower(0.72))}L${at(-0.34, low + 0.02)}L${pair(lower(0.62))}Z` : ""
+  const ticks = lashWeight >= 0.8 ? stroke("M-.46 -.04L-.58 -.14M-.32 -.08L-.4 -.16", -high * 0.3) : ""
   const fold = stroke(mad || beat === "smug" ? lidShape.crease : lidShape.fold, -high)
   const stress = wide || beat === "sleepy" ? stroke(lidShape.stress, low) : ""
   const bottom = `M${pair(lower(lidShape.lowerCut))}Q${at(0, low * lidShape.lowerPull)} ${pair(lower(lidShape.lowerRun))}M${pair(lower(lidShape.lowerTail))}L${pair(lower(lidShape.lowerTip))}`
@@ -160,9 +161,10 @@ export function eye(
     ...(standalone ? [fill("Sclera", "M" + rim.map(pair).join("L") + "Z", "paper")] : []),
     ...openEye(rim, [x, y], [(iris * size) / 2, (tall * size) / 2], light),
     fill("Upper lid", standalone ? lid : lid + fan + lash),
-    ...(standalone && fan ? [fill("Lash tips", fan), fill("Lower lash", lash)] : []),
+    ...(standalone && fan !== "" ? [fill("Lash tips", fan), ...(lash === "" ? [] : [fill("Lower lash", lash)])] : []),
+    ...(ticks === "" ? [] : [line("Lashes", ticks)]),
     brow,
-    line("Lower lid", bottom + fold + stress + (mad ? "M.5 -.35Q.53 -.24 .62 -.21" : "")),
+    line("Lower lid", bottom + fold + stress + (mad ? "M.5 -.35Q.53 -.24 .62 -.21" : ""), art.pens.lip),
   ]
 }
 

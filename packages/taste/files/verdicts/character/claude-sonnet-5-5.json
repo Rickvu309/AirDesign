@@ -1,6 +1,6 @@
 {
   "block": "character",
-  "definition": "sha256:64a7321ff39b3224fd2aea15d2632e1f9e9c5e3a91114ac43f04ed6920830ad9",
+  "definition": "sha256:192373c5f6fda7ba39da31a3ed897b43d5cc2a38b63932cc3b6ccad5f217e638",
   "checklist": "sha256:955eb2478a8d8e5ad55fc0fd5d53d5636ee13ef97449881fd31d2e9f61797bd3",
   "judge": {
     "vendor": "anthropic",
@@ -8,29 +8,29 @@
   },
   "date": "2026-12-15",
   "images": {
-    "house": "sha256:37d3303d34dbe400fcc3298bca4c7d252552313547752d8b65355fd6aead2bac"
+    "house": "sha256:40479d43838e3c92120d5d87a87cf25fabdbbeae03d4bfa37db035ed833c5b65"
   },
   "answers": {
     "house": {
       "character-head-count": {
         "answer": "yes",
-        "evidence": "Skull top to chin is about 105 px (y≈300–405) on a figure about 650 px tall (y≈297–948), so roughly 6.2 heads. That fits a teen schoolgirl near the 6.5 guide."
+        "evidence": "The skull runs from about y=300 to the chin at about y=402, roughly 100px, and the figure stands from about y=296 to y=948, roughly 6.4 heads, which fits a teen."
       },
       "character-head-unit": {
         "answer": "yes",
-        "evidence": "Arms hang straight. The elbow creases sit around y≈600, close to the sweater hem and waist at y≈630. The cuffs and wrists are at y≈655, just below the figure's halfway line at y≈622."
+        "evidence": "With the arms hanging, the sleeve creases (elbows) sit near y=570 close to the sweater hem and waist at about y=630, and the cuffs and wrists at about y=650 fall near the midpoint of the figure's height (about y=622)."
       },
       "character-joints-bend": {
         "answer": "yes",
-        "evidence": "The pose is a straight standing front view. Arms hang straight and both legs are straight with small knee marks. Nothing bends past straight, and there is no hyperextension at the elbows or knees."
+        "evidence": "In this standing pose the arms and legs hang straight with the elbow creases at about y=570 and the knees showing no backward bend, so nothing is hyperextended."
       },
       "character-line-weight": {
         "answer": "yes",
-        "evidence": "The outer contour of the sweater, sleeves, hands and skirt is a thick dark outline. Interior lines such as the bow, buttons, cuff lines, pleat edges and knee marks are much thinner. The legs' outer lines are lighter than the torso's, but still heavier than the interior detail."
+        "evidence": "The outer contour of the sweater, sleeves, skirt hem and hands is a thick dark stroke, while interior lines such as the pleats, bow, cuff and sleeve creases are noticeably thinner."
       },
       "character-limbs-joined": {
         "answer": "yes",
-        "evidence": "Each sleeve runs from the shoulder in one closed outline down to a cuff, with the hand outlined directly below it. The legs hang from under the skirt hem with no loose ends, and the neck joins the collar. I see no visible gaps at the shoulders, hips, elbows or knees."
+        "evidence": "Both sleeves flow from the shoulders at about y=430 into the torso outline with no gaps, the hands close as complete outlines at about y=650-720, and the legs emerge cleanly from under the skirt hem at about y=740."
       }
     }
   },
