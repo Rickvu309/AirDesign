@@ -10,6 +10,7 @@ door:
     design-media.ts: [storePicture, useShownPicture]
     editor-intents.ts: [intentWrites, madeOf, removeIntents]
     editor-toast.tsx: [EditorToaster]
+    face-writes.ts: [faceWrites, personAbove, shownFace]
     figure-writes.ts: [figureWrites, finishFigures, writeTurn]
     grid-move.ts: [GridMoveSide, gridAnchor, gridMovePlacement, sameGroups]
     layer-menu.tsx: [LayerMenu]
