@@ -50,6 +50,94 @@ const colours = (nodes: readonly Node[]) => nodes.flatMap((node) => node.props?.
 
 const tone = (name: string) => String(variablesOf(neutral, size)[name]).toLowerCase()
 
+const pathToken = /([A-Za-z])|(-?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?)/g
+
+function pathPoints(d: string) {
+  const points: { x: number; y: number }[] = []
+  let command = ""
+  let cx = 0
+  let cy = 0
+  let sx = 0
+  let sy = 0
+  let args: number[] = []
+  const run = () => {
+    const relative = command === command.toLowerCase()
+    const op = command.toLowerCase()
+    if (op === "m" || op === "l") {
+      for (let index = 0; index + 1 < args.length; index += 2) {
+        const x = relative ? cx + args[index]! : args[index]!
+        const y = relative ? cy + args[index + 1]! : args[index + 1]!
+        points.push({ x, y })
+        cx = x
+        cy = y
+        if (op === "m" && index === 0) {
+          sx = x
+          sy = y
+        }
+      }
+    } else if (op === "c") {
+      for (let index = 0; index + 5 < args.length; index += 6) {
+        const ox = relative ? cx : 0
+        const oy = relative ? cy : 0
+        points.push({ x: ox + args[index]!, y: oy + args[index + 1]! })
+        points.push({ x: ox + args[index + 2]!, y: oy + args[index + 3]! })
+        cx = ox + args[index + 4]!
+        cy = oy + args[index + 5]!
+        points.push({ x: cx, y: cy })
+      }
+    } else if (op === "z") {
+      cx = sx
+      cy = sy
+    }
+  }
+  for (const match of d.matchAll(pathToken)) {
+    if (match[1] !== undefined) {
+      if (command !== "") run()
+      command = match[1]
+      args = []
+      continue
+    }
+    if (match[2] !== undefined) args.push(Number(match[2]))
+  }
+  if (command !== "") run()
+  return points
+}
+
+function spanOf(points: readonly { readonly x: number; readonly y: number }[]) {
+  const xs = points.map((point) => point.x)
+  const ys = points.map((point) => point.y)
+  const minX = Math.min(...xs)
+  const minY = Math.min(...ys)
+  return { x: minX, y: minY, w: Math.max(...xs) - minX, h: Math.max(...ys) - minY }
+}
+
+function inkOf(props: object, room: { readonly w: number; readonly h: number }) {
+  const grown = doom.doomFromTree({
+    theme: neutral,
+    size,
+    slides: [{ children: [block("peep", props, { theme: neutral, size, room })] }],
+  })
+  const points: { x: number; y: number }[] = []
+  let peep = { x: 0, y: 0, w: 0, h: 0 }
+  const visit = (nodes: readonly doom.Resolved[], at: { readonly x: number; readonly y: number }) => {
+    for (const node of nodes) {
+      const own = { x: at.x + node.box.x, y: at.y + node.box.y, w: node.box.w, h: node.box.h }
+      const name = doom.propOf(grown.doom.nodes.get(node.id as doom.NodeId)!, "name") ?? ""
+      if (name === "Peep") peep = own
+      const geometry = node.geometry
+      if (geometry?.kind === "path") {
+        for (const point of pathPoints(geometry.d)) {
+          const x = node.box.flipH ? own.w - point.x : point.x
+          points.push({ x: own.x + x, y: own.y + point.y })
+        }
+      }
+      visit(node.children, own)
+    }
+  }
+  visit(doom.resolveSlide(grown.doom, grown.slides[0]!, measure), { x: 0, y: 0 })
+  return { points, peep }
+}
+
 function laid(props: object, room: { readonly w: number; readonly h: number }) {
   const grown = doom.doomFromTree({
     theme: neutral,
@@ -70,8 +158,11 @@ function laid(props: object, room: { readonly w: number; readonly h: number }) {
 }
 
 describe("a peep", () => {
-  it("draws a bust with short hair and a smile when nothing is chosen", () => {
+  it("draws a standing person with two legs, short hair and a smile when nothing is chosen", () => {
     const drawn = shapes({})
+    const body = (pose: string) => shapes({ pose }).find((node) => node.name === "Body")?.props?.geometry?.d
+    expect(drawn.find((node) => node.name === "Body")?.props?.geometry?.d).toBe(body("stand-easing"))
+    expect(body("stand-easing")).not.toBe(body("stand-shirt"))
     const names = drawn.map((node) => node.name)
     expect(names).toContain("Head")
     expect(names).toContain("Face")
@@ -93,9 +184,10 @@ describe("a peep", () => {
   it("treats bust, standing and sitting as the named poses", () => {
     const body = (pose: string) => shapes({ pose }).find((node) => node.name === "Body")?.props?.geometry?.d
     expect(body("bust")).toBe(body("bust-tee"))
-    expect(body("standing")).toBe(body("stand-shirt"))
+    expect(body("standing")).toBe(body("stand-easing"))
     expect(body("sitting")).toBe(body("sit-mid"))
     expect(body("standing")).not.toBe(body("bust"))
+    expect(body("stand-shirt")).not.toBe(body("standing"))
   })
 
   it("refuses a part it does not have", () => {
@@ -134,26 +226,54 @@ describe("a peep", () => {
     expect(shapes({ flip: "yes" }).every((node) => node.props?.box?.flipH === true)).toBe(true)
   })
 
-  it("fits a square, a wide and a tall box with the whole person inside", () => {
-    for (const room of [
+  it("fits every pose inside a square, a wide and a tall box, standing and sitting on the bottom", () => {
+    const rooms = [
       { w: 480, h: 480 },
       { w: 720, h: 240 },
       { w: 200, h: 640 },
-    ]) {
-      const { boxes } = laid({}, room)
-      const person = boxes.get("Peep")!
-      expect(person.x).toBeGreaterThanOrEqual(0)
-      expect(person.y).toBeGreaterThanOrEqual(0)
-      expect(person.x + person.w).toBeLessThanOrEqual(room.w + 1)
-      expect(person.y + person.h).toBeLessThanOrEqual(room.h + 1)
-      expect(Math.abs(person.x + person.w / 2 - room.w / 2)).toBeLessThan(2)
-      expect(Math.abs(person.y + person.h / 2 - room.h / 2)).toBeLessThan(2)
-      expect(person.w / person.h).toBeGreaterThan(0.7)
-      expect(person.w / person.h).toBeLessThan(0.78)
+    ]
+    const casts: readonly { readonly props: object; readonly anchor: "bottom" | "middle" }[] = [
+      { props: {}, anchor: "bottom" },
+      { props: { pose: "stand-shirt" }, anchor: "bottom" },
+      { props: { pose: "sit-mid" }, anchor: "bottom" },
+      { props: { pose: "sit-bike" }, anchor: "bottom" },
+      { props: { pose: "sit-bike", flip: "yes" }, anchor: "bottom" },
+      { props: { pose: "sit-wheelchair" }, anchor: "bottom" },
+      { props: { pose: "bust-tee" }, anchor: "middle" },
+      { props: { pose: "stand-easing", hair: "afro", accessory: "glasses-4" }, anchor: "bottom" },
+    ]
+    for (const room of rooms) {
+      for (const cast of casts) {
+        const { points, peep } = inkOf(cast.props, room)
+        expect(points.length).toBeGreaterThan(10)
+        let minX = Infinity
+        let minY = Infinity
+        let maxX = -Infinity
+        let maxY = -Infinity
+        for (const point of points) {
+          expect(point.x).toBeGreaterThanOrEqual(-1)
+          expect(point.y).toBeGreaterThanOrEqual(-1)
+          expect(point.x).toBeLessThanOrEqual(room.w + 1)
+          expect(point.y).toBeLessThanOrEqual(room.h + 1)
+          minX = Math.min(minX, point.x)
+          minY = Math.min(minY, point.y)
+          maxX = Math.max(maxX, point.x)
+          maxY = Math.max(maxY, point.y)
+        }
+        expect(Math.abs((minX + maxX) / 2 - room.w / 2)).toBeLessThan(2)
+        if (cast.anchor === "bottom") expect(Math.abs(maxY - room.h)).toBeLessThan(2)
+        else expect(Math.abs((minY + maxY) / 2 - room.h / 2)).toBeLessThan(2)
+        expect(Math.max((maxX - minX) / room.w, (maxY - minY) / room.h)).toBeGreaterThan(0.95)
+        expect(minX).toBeGreaterThanOrEqual(peep.x - 1)
+        expect(minY).toBeGreaterThanOrEqual(peep.y - 1)
+        expect(maxX).toBeLessThanOrEqual(peep.x + peep.w + 1)
+        expect(maxY).toBeLessThanOrEqual(peep.y + peep.h + 1)
+      }
     }
-    const standing = laid({ pose: "standing" }, { w: 480, h: 480 }).boxes.get("Peep")!
-    expect(standing.w / standing.h).toBeGreaterThan(0.3)
-    expect(standing.w / standing.h).toBeLessThan(0.42)
+    const standing = inkOf({}, { w: 480, h: 480 })
+    const span = spanOf(standing.points)
+    expect(span.w / span.h).toBeGreaterThan(0.2)
+    expect(span.w / span.h).toBeLessThan(0.55)
   })
 
   it("resolves the flat colours", () => {

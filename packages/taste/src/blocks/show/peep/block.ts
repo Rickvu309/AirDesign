@@ -11,10 +11,12 @@ const lights = ["none", "fire", "rain", "gate", "shadow", "dusk", "day"] as cons
 const flips = ["no", "yes"] as const
 
 const guidance = [
-  "A peep is a hand-drawn flat person. With no options it is a bust, short hair and a smile.",
+  "A peep is a hand-drawn flat person. With no options it stands on two legs, with short hair and a smile.",
   'pose is "bust", "standing" or "sitting", or a named pose. face, hair, beard and accessory take a part name. beard and accessory take "none".',
   'skin, hairInk, clothes and ink are named colours. light names a colour script and recolours the clothes. flip "yes" mirrors the person.',
-  "The person fits the box on a slide or in a comic. Manga stays the ink character and the speech balloons.",
+  "The person fits the box it is given, at any aspect. Standing and sitting poses sit on the bottom centre. A bust stays centred.",
+  "Several peeps on one slide, inserted without a pose, hair or face, each take a different pose, hair, face and clothes. The answer names what each one got. A pose, hair, face or colour you set stays.",
+  "Manga stays the ink character and the speech balloons.",
 ].join("\n\n")
 
 export const peep = defineBlock({

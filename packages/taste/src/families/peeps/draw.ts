@@ -1,5 +1,6 @@
 import raw from "./art.json" with { type: "json" }
 import { BlockPropertyError, columnFrame, drawBlock, originBox, type LayoutFrame } from "../../tree/index.js"
+import { partExtent, unionExtent, type Extent } from "./extent.js"
 
 type Drawn = readonly [string, string | readonly string[], number?]
 type Part = { readonly view: readonly [number, number, number, number]; readonly paths: readonly Drawn[] }
@@ -151,18 +152,35 @@ function worn(
   return shapesOf(name, taken(field, table, picked), origin, scale, flip, span, look)
 }
 
+function contentOf(look: PeepLook, pose: Pose, frame: Frame): Extent {
+  const head = frame.head
+  const worn = (field: "hair" | "face" | "beard" | "accessory", picked: string, origin: Spot) =>
+    picked === "none" ? undefined : partExtent(taken(field, art[field], picked), origin)
+  const bounds = unionExtent(
+    [
+      partExtent(pose, frame.pose),
+      worn("hair", look.hair, head),
+      worn("face", look.face, shifted(head, art.anchors.face)),
+      worn("beard", look.beard, shifted(head, art.anchors.beard)),
+      worn("accessory", look.accessory, shifted(head, art.anchors.accessory)),
+    ].flatMap((extent) => (extent === undefined ? [] : [extent])),
+  )
+  return bounds ?? { x: 0, y: 0, w: frame.canvas[0], h: frame.canvas[1] }
+}
+
 export function drawPeep(look: PeepLook, w: number, h: number): LayoutFrame {
   const pose = art.pose[look.pose]
   if (pose === undefined) throw new BlockPropertyError("pose", `peep: ${look.pose} is not a pose`)
   const frame = art.anchors[pose.kind]
-  const [canvasW, canvasH] = frame.canvas
-  const scale = Math.min(w / canvasW, h / canvasH)
-  const dw = canvasW * scale
-  const dh = canvasH * scale
+  const bounds = contentOf(look, pose, frame)
+  const scale = Math.min(w / bounds.w, h / bounds.h)
+  const dw = bounds.w * scale
+  const dh = bounds.h * scale
   const flip = look.flip === "yes"
   const ox = (w - dw) / 2
-  const oy = (h - dh) / 2
+  const oy = pose.kind === "bust" ? (h - dh) / 2 : h - dh
   const head = frame.head
+  const moved = (origin: Spot): Spot => [origin[0] - bounds.x, origin[1] - bounds.y]
   const person = columnFrame(
     "Peep",
     {
@@ -172,16 +190,16 @@ export function drawPeep(look: PeepLook, w: number, h: number): LayoutFrame {
       clip: true,
     },
     [
-      ...shapesOf("Body", pose, frame.pose, scale, flip, dw, look),
-      ...worn("Head", "hair", art.hair, look.hair, head, scale, flip, dw, look),
-      ...worn("Face", "face", art.face, look.face, shifted(head, art.anchors.face), scale, flip, dw, look),
-      ...worn("Beard", "beard", art.beard, look.beard, shifted(head, art.anchors.beard), scale, flip, dw, look),
+      ...shapesOf("Body", pose, moved(frame.pose), scale, flip, dw, look),
+      ...worn("Head", "hair", art.hair, look.hair, moved(head), scale, flip, dw, look),
+      ...worn("Face", "face", art.face, look.face, moved(shifted(head, art.anchors.face)), scale, flip, dw, look),
+      ...worn("Beard", "beard", art.beard, look.beard, moved(shifted(head, art.anchors.beard)), scale, flip, dw, look),
       ...worn(
         "Accessory",
         "accessory",
         art.accessory,
         look.accessory,
-        shifted(head, art.anchors.accessory),
+        moved(shifted(head, art.anchors.accessory)),
         scale,
         flip,
         dw,

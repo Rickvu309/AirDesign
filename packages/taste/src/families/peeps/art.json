@@ -14,7 +14,7 @@
     "standing": { "canvas": [1179, 3291], "pose": [-121, 634], "head": [404, 180] },
     "wide": { "canvas": [3200, 3000], "pose": [239, 637], "head": [665, 180] }
   },
-  "defaults": { "pose": "bust-tee", "face": "smile", "hair": "short", "beard": "none", "accessory": "none" },
+  "defaults": { "pose": "stand-easing", "face": "smile", "hair": "short", "beard": "none", "accessory": "none" },
   "alias": {
     "pose": {
       "blazer-black-tee": "bust-blazer-black-tee",
@@ -133,7 +133,7 @@
       "walking-color-pants": "stand-walking-color-pants",
       "walking-color-tee": "stand-walking-color-tee",
       "bust": "bust-tee",
-      "standing": "stand-shirt",
+      "standing": "stand-easing",
       "sitting": "sit-mid"
     },
     "hair": {

@@ -3,8 +3,9 @@ enforce_folder_privacy: true
 visible_to: []
 public: [index.ts]
 max_public_names: 5
-max_lines: 230
+max_lines: 450
 layout: ["*.ts", "*.json", "*.md"]
 door:
   index.ts:
     draw.ts: [PeepLook, drawPeep, peepChoices]
+    variety.ts: [assignPeep]
