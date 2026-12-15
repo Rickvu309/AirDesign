@@ -24,7 +24,7 @@
     source(s)
 - name: a studio rail drawn as a thin strip between two label columns
   finds:
-    - figure-small
+    - drawing-small
   script: |
     const s = slide()
     title(s, "Six carriages ride one rail")

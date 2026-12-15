@@ -9,11 +9,16 @@ import {
   printFallbacks,
   readScene,
 } from "./families/figures/index.js"
+import { type DrawingSmall, drawingSmall } from "./drawing-small.js"
 import { studioProblems } from "./studio-problems.js"
 import { pinPointProblems } from "./studio-pin-problems.js"
 import { variablesOf } from "./variables/index.js"
 
-export type FigureProblem = { readonly node: NodeId; readonly code: Found["code"]; readonly says: string }
+export type FigureProblem = {
+  readonly node: NodeId
+  readonly code: Found["code"] | DrawingSmall["code"]
+  readonly says: string
+}
 
 const isPin = (pin: unknown): pin is { readonly on: string; readonly label: string } =>
   typeof pin === "object" && pin !== null && typeof (pin as { on?: unknown }).on === "string"
@@ -50,7 +55,25 @@ function titleOf(doom: Doom, slide: NodeId): string {
     .join(" ")
 }
 
+function smallDrawings(doom: Doom, slides: readonly NodeId[]): readonly FigureProblem[] {
+  const { theme, size, values } = deckOf(doom)
+  const sizes = variablesOf(theme, size, values)
+  const number = (name: string) => Number(sizes[name])
+  const top = number("layout.region.title.y")
+  const bottom = number("layout.region.body.y") + number("layout.region.body.h")
+  const page = {
+    body: { w: number("layout.region.body.w"), h: number("layout.region.body.h") },
+    space: { x: number("layout.margin.side"), y: top, w: number("layout.region.body.w"), h: bottom - top },
+    gap: number("gap.group"),
+  }
+  return slides.flatMap((slide) => (doom.nodes.get(slide)?.type === "slide" ? drawingSmall(doom, slide, page) : []))
+}
+
 export function figureProblems(doom: Doom, slides: readonly NodeId[]): readonly FigureProblem[] {
+  return [...smallDrawings(doom, slides), ...figureFaults(doom, slides)]
+}
+
+function figureFaults(doom: Doom, slides: readonly NodeId[]): readonly FigureProblem[] {
   const figures = slides.flatMap((slide) =>
     descendantsOf(doom, slide)
       .filter((node) => propOf(node, "origin")?.block === "figure" && propOf(node, "hidden") !== true)
@@ -64,13 +87,10 @@ export function figureProblems(doom: Doom, slides: readonly NodeId[]): readonly 
   return figures.flatMap(({ node, slide }) => {
     const given = propOf(node, "origin")!.props as Readonly<Record<string, unknown>>
     if (given.studio && typeof given.studio === "object" && Object.keys(given.studio).length) {
-      const studio = studioProblems(
-        doom,
-        node,
-        { ...Object.fromEntries(Object.entries(props).map(([key, { default: value }]) => [key, value])), ...given },
-        { w: Number(sizes["layout.slide.w"]), h: Number(sizes["layout.slide.h"]) },
-        Number(sizes["layout.region.body.w"]),
-      )
+      const studio = studioProblems(doom, node, {
+        ...Object.fromEntries(Object.entries(props).map(([key, { default: value }]) => [key, value])),
+        ...given,
+      })
       return [
         ...studio.map(({ code, says }) => ({ node: node.id, code, says })),
         ...hiddenLabels(doom, node.id, given.pins, new Set(studio.flatMap(({ on }) => (on === undefined ? [] : [on])))),

@@ -1,0 +1,80 @@
+import * as doom from "@airdesign/doom"
+import { testTheme } from "@airdesign/doom/testing"
+import { describe, expect, it } from "vitest"
+
+import { scriptLimits } from "./budget.js"
+import { callTool, type DeckHost } from "./index.js"
+import { memoryDecks } from "./testing/memory-decks.js"
+
+const host: DeckHost = memoryDecks(() => doom.doomFromTree({ theme: testTheme, slides: [] }).doom)
+let calls = 0
+const next = () => `drawing-small${String((calls += 1))}`
+
+type Said = { readonly code: string; readonly note: string }
+
+async function problemsOf(script: string): Promise<readonly Said[]> {
+  const session = { agent: "drawing-small", mint: next }
+  const created = await callTool("airdesign_execute", { script: "createDeck()" }, session, host)
+  const answer = await callTool(
+    "airdesign_execute",
+    { deck: created.fields.deck, script },
+    { ...session, once: next() },
+    host,
+  )
+  expect(answer.ok, JSON.stringify(answer.fields).slice(0, 600)).toBe(true)
+  return answer.fields.problems as readonly Said[]
+}
+
+const small = (problems: readonly Said[]) => problems.filter(({ code }) => code === "drawing-small")
+
+const plan = (w: number, h: number, box: string) => `const s=insert({kind:"slide"});
+insert({parent:s,kind:"text",textStyle:"title",text:"Ground floor",box:{x:120,y:80,w:1680,h:72}});
+const paths=[];
+for(let i=0;i<16;i++)paths.push({d:"M0 "+(i*${h}/16)+"L${w} "+(i*${h}/16),stroke:"text",strokeWidth:2,fill:"none"});
+paths.push({d:"M0 0L${w} 0L${w} ${h}L0 ${h}Z",stroke:"text",strokeWidth:4,fill:"none"});
+draw({parent:s,paths,viewBox:[0,0,${w},${h}],box:${box}});`
+
+const room = (box: string, pins: string) => `const s=insert({kind:"slide"});
+insert({parent:s,kind:"text",textStyle:"title",text:"The island seats three",box:{x:120,y:80,w:1680,h:72}});
+insert({kind:"block",block:"figure",parent:s,box:${box},camera:{azimuth:-35,elevation:30},
+parts:[{name:"Floor",material:"Oak",shape:{kind:"box",size:[400,300,4]},at:[0,0,2]},{name:"Island",material:"Oak",shape:{kind:"box",size:[200,80,90]},at:[0,0,49]},{name:"Top",material:"Oak",shape:{kind:"box",size:[210,90,4]},at:[0,0,96]}],
+pins:${pins},studio:{materials:[{name:"Oak",finish:"wood"}]}});`
+
+describe("drawing-small", () => {
+  it("names a long plan drawn as a strip down a wide slide, with a quarter turn as the fix", async () => {
+    const found = small(await problemsOf(plan(500, 2000, "{x:120,y:180,w:1176,h:860}")))
+    expect(found).toHaveLength(1)
+    expect(found[0]!.note).toMatch(/of the slide's body/)
+    expect(found[0]!.note).toMatch(/quarter turn/)
+  })
+
+  it("names a square plan held short by a caption and asks to fill the empty sides", async () => {
+    const caption =
+      'insert({parent:s,kind:"text",textStyle:"caption",text:"Concept layout. Verify on site.",box:{x:120,y:740,w:1680,h:40}});'
+    const found = small(await problemsOf(plan(1000, 1000, "{x:120,y:200,w:1680,h:500}") + caption))
+    expect(found).toHaveLength(1)
+    expect(found[0]!.note).toMatch(/stays empty\. Fill that space/)
+  })
+
+  it("stays quiet when the same plan runs across the slide", async () => {
+    expect(small(await problemsOf(plan(2000, 500, "{x:120,y:180,w:1680,h:860}")))).toEqual([])
+  })
+
+  it(
+    "names a labelled room squeezed into half the body and gives the block a box to grow into",
+    { timeout: scriptLimits.ms },
+    async () => {
+      const pins =
+        '[{on:"Island",label:"Walnut island"},{on:"Top",label:"Quartz top"},{on:"Floor",label:"Terrazzo floor"}]'
+      const found = small(await problemsOf(room("{x:120,y:280,w:816,h:520}", pins)))
+      expect(found).toHaveLength(1)
+      const box = found[0]!.note.match(/box: (\{ x: 120, y: \d+, w: 1680, h: \d+ \})/)?.[1]
+      expect(box, found[0]!.note).toBeDefined()
+      expect(small(await problemsOf(room(box!, pins)))).toEqual([])
+    },
+  )
+
+  it("stays quiet on a room that fills the body", { timeout: scriptLimits.ms }, async () => {
+    expect(small(await problemsOf(room("{x:120,y:176,w:1680,h:860}", "[]")))).toEqual([])
+  })
+})

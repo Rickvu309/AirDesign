@@ -54,7 +54,8 @@ const slides = corpus()
 const read = layoutChecked.chars - 4_000
 const planted = (texts: readonly (readonly [string, string, string])[], size: number, at: string) =>
   texts.map((shape) => `text(first, "body", ${made(shape, size)}, ${at})`).join("\n")
-const placeFor = (kind: string) => (kind === "empty-band" ? "across(0, 100)" : "across(200, 100)")
+const placeFor = (kind: string) =>
+  kind === "empty-band" ? "across(0, 100)" : kind === "drawing-small" ? "across(400, 100)" : "across(200, 100)"
 
 it.for(
   findingKinds().flatMap((kind, at) => [

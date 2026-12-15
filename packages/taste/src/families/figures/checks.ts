@@ -28,7 +28,6 @@ export type FigureProblem = Found & {
     | "figure-buried"
     | "figure-poking"
     | "figure-arrow-buried"
-    | "figure-small"
     | "figure-pin-off"
 }
 

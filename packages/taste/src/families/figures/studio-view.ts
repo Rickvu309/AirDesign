@@ -11,7 +11,6 @@ import { eye, projected, seenCut } from "./studio-lens.js"
 const grid = counts({ view: 400 })
 
 export type StudioView = {
-  readonly cover: number
   readonly width: number
   readonly pins: readonly {
     readonly on: string
@@ -34,11 +33,9 @@ export function studioView(scene: Studio): StudioView {
   const pass = sweep(faces, front, grid.view, clear, floor, undefined, seenCut(standing, scene.cut), frame)
   const { ids, front: glass, width, height } = pass
   const seen = new Map<number, number>()
-  let drawn = 0
   for (let i = 0; i < ids.length; i++) {
     const id = ids[i]! || glass[i] || 0
     if (!id) continue
-    drawn++
     seen.set(id, (seen.get(id) ?? 0) + 1)
   }
   const pins = scene.pins.map(({ on }) => {
@@ -60,5 +57,5 @@ export function studioView(scene: Studio): StudioView {
     const rim = anchors({ ids: open, width, height }, [part]).size
     return { on, across, ...(most && !rim ? { behind: scene.names[most[0]]! } : {}) }
   })
-  return { cover: drawn / (width * height), width, pins, hidden: standing ? [] : hiddenParts(scene, pass, clear) }
+  return { width, pins, hidden: standing ? [] : hiddenParts(scene, pass, clear) }
 }

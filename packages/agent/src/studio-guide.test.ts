@@ -39,7 +39,7 @@ describe("the studio guide pages", () => {
       "figure-buried",
       "figure-poking",
       "figure-arrow-buried",
-      "figure-small",
+      "drawing-small",
       "figure-pin-off",
     ])
       expect(studio).toContain(`\`${code}\`: `)

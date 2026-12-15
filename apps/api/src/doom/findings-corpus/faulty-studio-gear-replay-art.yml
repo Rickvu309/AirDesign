@@ -1,6 +1,6 @@
 - name: a replayed agent gear set squeezed between two label columns
   finds:
-    - figure-small
+    - drawing-small
   script: |
     const s = slide()
     title(s, "The planet gears share the load")

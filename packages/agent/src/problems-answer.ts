@@ -98,9 +98,10 @@ function shown(problems: Problems, lead: string, where: string): readonly string
 export const problemsNote = (problems: Problems) => shown(problems, words.edit, "get each slide this call touched")
 export const readProblemsNote = (laid: Problems) => shown(laid, words.read, "get one slide at a time")
 
+const drawn = ({ code }: Problem) => code.startsWith("figure-") || code === "drawing-small"
 const figureFirst = (problems: readonly Problem[]) => [
-  ...problems.filter(({ code }) => code.startsWith("figure-")),
-  ...problems.filter(({ code }) => !code.startsWith("figure-")),
+  ...problems.filter(drawn),
+  ...problems.filter((each) => !drawn(each)),
 ]
 
 export function listed(

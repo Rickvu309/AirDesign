@@ -249,7 +249,7 @@ update({ target: b.id, box: { x: a.box.x, y: a.box.y } })`
   "figure-slabs": "asks for the real machine's parts",
   "figure-title-part": "asks for a part drawn from the real machine or new title words",
   "figure-label-hidden": "asks to turn the camera, with no angle",
-  "figure-small": "offers a choice of a wider block, pins on one side or a turned camera",
+  "drawing-small": "offers a box or a quarter turn, which the drawing's own script redraws into",
   "figure-arrows-outside": "asks for a new arrow, with no place",
 }
 
