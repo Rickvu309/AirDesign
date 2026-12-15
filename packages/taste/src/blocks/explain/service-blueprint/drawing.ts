@@ -10,10 +10,17 @@ export function box(
   lane: Lane,
   mark: Mark | undefined,
   grow: boolean,
-  roomy: boolean,
+  density: "large" | "regular" | "compact",
 ): Child {
   const tint = tints[lane]
-  const inset = roomy ? "{space.200}" : lane === "customer" ? "{space.150}" : "{space.100}"
+  const inset =
+    density === "large"
+      ? "{space.200}"
+      : lane === "customer"
+        ? "{space.150}"
+        : density === "compact"
+          ? "{space.050}"
+          : "{space.100}"
   return drawBlock({
     type: "frame",
     name,
@@ -34,7 +41,12 @@ export function box(
       fills: [paperOf(kit, tint, mark)],
       ...ringOf(mark, tint),
     },
-    children: [words(`${name} words`, action, { size: roomy ? "{size.28}" : "{size.24}", color: inkOf(kit, lane) })],
+    children: [
+      words(`${name} words`, action, {
+        size: density === "large" ? "{size.28}" : "{size.24}",
+        color: inkOf(kit, lane),
+      }),
+    ],
   })
 }
 
