@@ -8,6 +8,7 @@ dependencies:
     packages/taste/src/families/fx,
     packages/taste/src/families/props,
     packages/taste/src/families/shapes,
+    packages/taste/src/variables,
   ]
 enforce_folder_privacy: true
 visible_to: [packages/taste/src/families/backdrops, packages/taste/src/families/face]

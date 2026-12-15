@@ -1,4 +1,4 @@
-import core from "../../../files/variables/core.json" with { type: "json" }
+import { baseVariables } from "../../variables/index.js"
 
 export const scriptNames = ["fire", "rain", "gate", "shadow", "dusk", "day"] as const
 export type ScriptName = (typeof scriptNames)[number]
@@ -13,7 +13,9 @@ export type Script = {
   readonly skyBottom: string
 }
 
-const paints = new Map(Object.entries(core).filter((row): row is [string, string] => typeof row[1] === "string"))
+const paints = new Map(
+  Object.entries(baseVariables).filter((row): row is [string, string] => typeof row[1] === "string"),
+)
 const read = (name: ScriptName, field: keyof Script) => paints.get(`color.script.${name}.${field}`) ?? ""
 
 export const scriptOf = (name: ScriptName): Script => ({
