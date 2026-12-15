@@ -42,6 +42,7 @@ describe("the scripts the guides show", () => {
       "archetype-linkage",
       "archetype-linkage",
       "archetype-process",
+      "archetype-room",
       "construction-steel",
       "construction-stud",
       "execute",
