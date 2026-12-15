@@ -68,7 +68,15 @@ function page() {
     plan?: (
       rooms: readonly unknown[],
       opts?: unknown,
-    ) => { areas: Record<string, number>; swings: Swing[]; footprint: { area: number } }
+    ) => {
+      areas: Record<string, number>
+      swings: Swing[]
+      footprint: { area: number }
+      total: number
+      paths: { d: string; fill?: string }[]
+      locator: { paths: { d: string; fill?: string }[]; viewBox: number[] }
+      keys: { code: string; x: number; y: number }[]
+    }
     rooms?: { name: string; outline: number[][] }[]
   } = {}
   vm.createContext(context)
@@ -87,11 +95,45 @@ describe("the furnished plan guide", () => {
     }
   })
 
+  it("keeps the room number clear of the inside corner of an L-shaped hall", () => {
+    const { plan } = page().context
+    const hall = {
+      name: "Hall",
+      outline: [
+        [0, 0],
+        [0, 4],
+        [1.1, 4],
+        [1.1, 1.1],
+        [5, 1.1],
+        [5, 0],
+      ],
+    }
+    const key = plan!([hall]).keys[0]!
+    expect(Math.min(key.x, key.y)).toBeGreaterThan(0.25)
+    expect(Math.min(key.x, key.y)).toBeLessThan(0.85)
+  })
+
+  it("marks the view in plan coordinates without renumbering the rooms", () => {
+    const { plan, rooms } = page().context
+    const plain = plan!(rooms!)
+    const view = plan!(rooms!, { camera: [4, 1, 90] })
+    expect(view.keys).toEqual(plain.keys)
+    expect(view.keys.map(({ code }) => code)).toEqual(["01", "02", "03", "04", "05", "06"])
+    const fan = view.paths.find(({ fill }) => fill === "accent1+65")
+    expect(fan?.d).toBe("M4 1L4.4 1.8L3.6 1.8Z")
+    expect(plain.paths).not.toContainEqual(fan)
+    expect(view.locator.paths).toContainEqual(fan)
+    expect(view.locator.viewBox).toEqual([0, 0, 9.95, 8])
+    expect(view.locator.paths.length).toBeLessThan(view.paths.length)
+    expect(() => plan!(rooms!, { camera: [4, 1] })).toThrow(/camera.*turn/)
+  })
+
   it("draws the sample from outline areas, with swings that stay apart", { timeout: scriptLimits.ms }, async () => {
     const { script, context } = page()
     const plan = context.plan!
     const rooms = context.rooms!
     const honest = Object.fromEntries(rooms.map((room) => [room.name, areaOf(room.outline)]))
+    expect(plan(rooms).total).toBe(70)
     const session = { agent: "plan-guide", mint: () => "plan-guide" }
     const created = await callTool("airdesign_execute", { script: "createDeck()" }, session, host)
     expect(created.ok, JSON.stringify(created.fields).slice(0, 400)).toBe(true)
@@ -109,8 +151,8 @@ describe("the furnished plan guide", () => {
       footprint: { w: number; h: number; area: number }
     }
     expect(result.areas).toEqual(honest)
-    expect(result.footprint).toEqual({ w: 10, h: 7, area: 70 })
-    expect(Object.values(honest).reduce((sum, area) => sum + area, 0)).toBeLessThan(70)
+    expect(result.footprint).toEqual({ w: 9.95, h: 8, area: 79.6 })
+    expect(Object.values(honest).reduce((sum, area) => sum + area, 0)).toBeCloseTo(70)
     expect(result.swings.find((swing) => swing.room === "Bathroom")).toMatchObject({ into: false, asked: true })
     for (const swing of result.swings) {
       for (const other of result.swings) {
