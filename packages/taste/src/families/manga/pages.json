@@ -1,0 +1,156 @@
+{
+  "poses": {
+    "pockets": {
+      "joints": {
+        "pelvis": [2, 8, -6],
+        "spine": [-4, 0, 4],
+        "chest": [-2, -6, 4],
+        "neck": [4, -4, 0],
+        "head": [0, -14, -2],
+        "leftShoulder": [-10, -80, 18],
+        "leftElbow": [55, 0, 0],
+        "leftWrist": [-20, -40, 0],
+        "rightShoulder": [10, -80, 30],
+        "rightElbow": [50, 0, 0],
+        "rightWrist": [-30, -60, 0],
+        "leftHip": [4, 0, 10],
+        "leftKnee": [-8, 0, 0],
+        "leftAnkle": [4, 0, 0],
+        "rightHip": [14, 0, -4],
+        "rightKnee": [-22, 0, 0],
+        "rightAnkle": [8, 0, 0]
+      },
+      "hands": {
+        "left": "relaxed",
+        "right": "relaxed"
+      }
+    },
+    "walkAway": {
+      "joints": {
+        "pelvis": [6, 168, 3],
+        "spine": [4, -8, -2],
+        "chest": [2, -12, -3],
+        "neck": [-4, -18, 2],
+        "head": [-2, -28, 2],
+        "leftShoulder": [28, 0, 6],
+        "leftElbow": [16, 0, 0],
+        "rightShoulder": [12, 0, 6],
+        "rightElbow": [16, 0, 0],
+        "leftHip": [32, 0, 4],
+        "leftKnee": [-6, 0, 0],
+        "leftAnkle": [0, 0, 0],
+        "rightHip": [6, 0, 4],
+        "rightKnee": [-8, 0, 0],
+        "rightAnkle": [4, 0, 0]
+      },
+      "hands": {
+        "left": "relaxed",
+        "right": "relaxed"
+      }
+    },
+    "crouchLand": {
+      "joints": {
+        "pelvis": [26, -12, 4],
+        "spine": [16, 8, -2],
+        "chest": [6, 14, -4],
+        "neck": [-16, -6, 0],
+        "head": [-6, -4, 0],
+        "leftShoulder": [72, 10, 8],
+        "leftElbow": [6, 0, 0],
+        "leftWrist": [-6, 0, 0],
+        "rightShoulder": [-6, 0, 34],
+        "rightElbow": [22, 0, 0],
+        "leftHip": [86, 0, 14],
+        "leftKnee": [-146, 0, 0],
+        "leftAnkle": [24, 0, 0],
+        "rightHip": [54, 0, 8],
+        "rightKnee": [-132, 0, 0],
+        "rightAnkle": [20, 0, 0]
+      },
+      "hands": {
+        "left": "open",
+        "right": "fist"
+      }
+    },
+    "plant": {
+      "joints": {
+        "pelvis": [26, -14, 6],
+        "spine": [20, 8, -4],
+        "chest": [14, 12, -4],
+        "neck": [16, 6, 2],
+        "head": [18, 10, 2],
+        "rightShoulder": [46, 6, 2],
+        "rightElbow": [6, 0, 0],
+        "rightWrist": [-30, -60, 40],
+        "leftShoulder": [24, -16, 14],
+        "leftElbow": [100, 0, 0],
+        "leftWrist": [0, -10, 0],
+        "leftHip": [104, 0, 10],
+        "leftKnee": [-148, 0, 0],
+        "leftAnkle": [32, 0, 0],
+        "rightHip": [48, 0, 10],
+        "rightKnee": [-64, 0, 0],
+        "rightAnkle": [4, 0, 0]
+      },
+      "hands": {
+        "left": "relaxed",
+        "right": "grip"
+      },
+      "act": "duel",
+      "with": ["katana", "sword"]
+    },
+    "slam": {
+      "joints": {
+        "pelvis": [10, -24, 0],
+        "spine": [-6, 8, -2],
+        "chest": [2, 24, -2],
+        "neck": [10, -8, 0],
+        "head": [6, -4, 0],
+        "leftShoulder": [120, 0, 45],
+        "leftElbow": [45, 0, 0],
+        "leftWrist": [-35, 45, 0],
+        "rightShoulder": [120, 0, 45],
+        "rightElbow": [45, 0, 0],
+        "rightWrist": [-35, 45, 0],
+        "rightHip": [70, 0, 10],
+        "rightKnee": [-102, 0, 0],
+        "rightAnkle": [14, 0, 0],
+        "leftHip": [-34, 0, 14],
+        "leftKnee": [-8, 0, 0],
+        "leftAnkle": [-18, 0, 0]
+      },
+      "hands": {
+        "left": "open",
+        "right": "grip"
+      },
+      "act": "duel",
+      "with": ["katana", "sword"]
+    },
+    "dash": {
+      "joints": {
+        "pelvis": [28, -32, 6],
+        "spine": [14, 12, -4],
+        "chest": [6, 24, -6],
+        "neck": [-12, -12, 2],
+        "head": [-4, -8, 0],
+        "rightShoulder": [-35, 0, 10],
+        "rightElbow": [20, 0, 0],
+        "rightWrist": [0, -80, 55],
+        "leftShoulder": [48, -6, 14],
+        "leftElbow": [36, 0, 0],
+        "rightHip": [64, 0, 6],
+        "rightKnee": [-98, 0, 0],
+        "rightAnkle": [12, 0, 0],
+        "leftHip": [-40, 0, 12],
+        "leftKnee": [-4, 0, 0],
+        "leftAnkle": [-8, 0, 0]
+      },
+      "hands": {
+        "left": "open",
+        "right": "grip"
+      },
+      "act": "duel",
+      "with": ["katana", "sword"]
+    }
+  }
+}

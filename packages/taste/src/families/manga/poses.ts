@@ -1,5 +1,6 @@
 import type { HandShape } from "./hands.js"
 import type { HeldName } from "./held.js"
+import pages from "./pages.json" with { type: "json" }
 import data from "./poses.json" with { type: "json" }
 import { type Angles, type PoseJoint, type Side, sides } from "./skeleton.js"
 import type { Act, ThingName } from "./things.js"
@@ -28,7 +29,9 @@ export type Pose = {
   readonly partner?: Partner
 }
 
-export const poses = data.poses as unknown as Readonly<Record<keyof typeof data.poses, Pose>>
+const listed = { ...data.poses, ...pages.poses }
+
+export const poses = listed as unknown as Readonly<Record<keyof typeof listed, Pose>>
 
 export type PoseName = keyof typeof poses
 export const poseNames = Object.keys(poses) as readonly PoseName[]
