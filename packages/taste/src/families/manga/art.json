@@ -105,16 +105,19 @@
     "headCentre": [0, 0.5, 0.03],
     "headBack": [0, 0, -0.5]
   },
-  "bends": { "Elbow": [0, 160], "Knee": [-160, 0] },
+  "bends": {
+    "Elbow": [0, 160],
+    "Knee": [-160, 0]
+  },
   "lofts": [
     {
       "name": "Hips",
       "from": "pelvis",
       "to": "spine",
       "sections": [
-        [-0.2, 0.56, 0.36],
-        [0.35, 0.48, 0.31],
-        [1, 0.36, 0.24]
+        [-0.2, 0.5, 0.35],
+        [0.35, 0.45, 0.3],
+        [1, 0.33, 0.23]
       ],
       "bias": -0.06
     },
@@ -123,9 +126,9 @@
       "from": "spine",
       "to": "chest",
       "sections": [
-        [0, 0.34, 0.22],
-        [0.5, 0.32, 0.21],
-        [1, 0.38, 0.24]
+        [0, 0.32, 0.22],
+        [0.5, 0.3, 0.21],
+        [1, 0.37, 0.24]
       ],
       "bias": -0.07
     },
@@ -135,8 +138,11 @@
       "to": "neck",
       "sections": [
         [0, 0.4, 0.26],
-        [0.68, 0.53, 0.34],
-        [1, 0.3, 0.2]
+        [0.5, 0.5, 0.33],
+        [0.7, 0.54, 0.33],
+        [0.8, 0.42, 0.27],
+        [0.9, 0.28, 0.2],
+        [1, 0.19, 0.17]
       ],
       "bias": -0.06
     },
@@ -145,9 +151,9 @@
       "from": "neck",
       "to": "head",
       "sections": [
-        [-0.4, 0.17, 0.17],
-        [0, 0.16, 0.16],
-        [1.1, 0.14, 0.14]
+        [-0.4, 0.2, 0.19],
+        [0, 0.19, 0.18],
+        [1.1, 0.16, 0.16]
       ],
       "bias": -0.04
     },
@@ -156,10 +162,12 @@
       "from": "{side}Shoulder",
       "to": "{side}Elbow",
       "sections": [
-        [-0.05, 0.16, 0.16],
-        [0.12, 0.165, 0.155],
-        [0.5, 0.13, 0.125],
-        [1, 0.1, 0.1]
+        [0, 0.14, 0.14],
+        [0.14, 0.172, 0.16, 0, 0.02],
+        [0.42, 0.13, 0.13],
+        [0.62, 0.155, 0.145, 0, 0, 0.025],
+        [0.9, 0.115, 0.105],
+        [1, 0.108, 0.1]
       ]
     },
     {
@@ -167,9 +175,11 @@
       "from": "{side}Elbow",
       "to": "{side}Wrist",
       "sections": [
-        [0, 0.1, 0.1],
-        [0.25, 0.115, 0.105],
-        [1, 0.072, 0.065]
+        [0, 0.11, 0.105],
+        [0.22, 0.142, 0.125],
+        [0.6, 0.1, 0.09],
+        [0.9, 0.074, 0.066],
+        [1, 0.078, 0.07]
       ]
     },
     {
@@ -178,9 +188,10 @@
       "to": "{side}Knee",
       "sections": [
         [-0.06, 0.27, 0.25],
-        [0.12, 0.26, 0.25],
-        [0.45, 0.21, 0.21],
-        [1, 0.15, 0.15]
+        [0.12, 0.27, 0.26],
+        [0.45, 0.22, 0.22, 0, 0, 0.02],
+        [0.85, 0.15, 0.155],
+        [1, 0.145, 0.15]
       ],
       "bias": -0.45
     },
@@ -189,9 +200,12 @@
       "from": "{side}Knee",
       "to": "{side}Ankle",
       "sections": [
-        [0, 0.155, 0.155],
-        [0.3, 0.165, 0.165],
-        [1, 0.095, 0.095]
+        [0, 0.145, 0.15],
+        [0.1, 0.135, 0.14],
+        [0.32, 0.165, 0.165, 0, 0, -0.04],
+        [0.7, 0.105, 0.1],
+        [0.88, 0.078, 0.078],
+        [1, 0.088, 0.088]
       ]
     },
     {
@@ -224,8 +238,14 @@
   ],
   "outfits": {
     "school": {
-      "widen": { "Chest": 1.04, "Waist": 1.06 },
-      "paint": { "Left shoe": "ink", "Right shoe": "ink" },
+      "widen": {
+        "Chest": 1.04,
+        "Waist": 1.06
+      },
+      "paint": {
+        "Left shoe": "ink",
+        "Right shoe": "ink"
+      },
       "lofts": [
         {
           "name": "Skirt",
@@ -342,8 +362,20 @@
         }
       ],
       "clothes": {
-        "top": { "sleeve": 1.86, "ease": 0.035, "hem": 0.22, "paint": "paper" },
-        "bottom": { "kind": "skirt", "paint": "tone", "waist": 0.15, "flare": 0.95, "length": 0.55, "pleats": 8 }
+        "top": {
+          "sleeve": 1.86,
+          "ease": 0.035,
+          "hem": 0.22,
+          "paint": "paper"
+        },
+        "bottom": {
+          "kind": "skirt",
+          "paint": "tone",
+          "waist": 0.15,
+          "flare": 0.95,
+          "length": 0.55,
+          "pleats": 8
+        }
       }
     },
     "schoolboy": {
@@ -764,8 +796,15 @@
       }
     },
     "casual": {
-      "widen": { "Chest": 1.1, "Waist": 1.12, "Hips": 1.04 },
-      "paint": { "Left shoe": "shade", "Right shoe": "shade" },
+      "widen": {
+        "Chest": 1.1,
+        "Waist": 1.12,
+        "Hips": 1.04
+      },
+      "paint": {
+        "Left shoe": "shade",
+        "Right shoe": "shade"
+      },
       "lofts": [],
       "trims": [
         {
@@ -803,13 +842,30 @@
         }
       ],
       "clothes": {
-        "top": { "sleeve": 0.5, "ease": 0.04, "hem": -0.2, "paint": "paper" },
-        "bottom": { "kind": "trousers", "paint": "tone", "ease": 0.035, "hem": 0.93 }
+        "top": {
+          "sleeve": 0.5,
+          "ease": 0.04,
+          "hem": -0.2,
+          "paint": "paper"
+        },
+        "bottom": {
+          "kind": "trousers",
+          "paint": "tone",
+          "ease": 0.035,
+          "hem": 0.93
+        }
       }
     },
     "home": {
-      "widen": { "Chest": 1.08, "Waist": 1.14, "Hips": 1.06 },
-      "paint": { "Left shoe": "tone", "Right shoe": "tone" },
+      "widen": {
+        "Chest": 1.08,
+        "Waist": 1.14,
+        "Hips": 1.06
+      },
+      "paint": {
+        "Left shoe": "tone",
+        "Right shoe": "tone"
+      },
       "lofts": [],
       "trims": [
         {
@@ -920,13 +976,30 @@
         }
       ],
       "clothes": {
-        "top": { "sleeve": 1.78, "ease": 0.07, "hem": -0.45, "paint": "paper" },
-        "bottom": { "kind": "trousers", "paint": "shade", "ease": 0.06, "hem": 0.95 }
+        "top": {
+          "sleeve": 1.78,
+          "ease": 0.07,
+          "hem": -0.45,
+          "paint": "paper"
+        },
+        "bottom": {
+          "kind": "trousers",
+          "paint": "shade",
+          "ease": 0.06,
+          "hem": 0.95
+        }
       }
     },
     "suit": {
-      "widen": { "Chest": 1.1, "Waist": 1.1, "Hips": 1.05 },
-      "paint": { "Left shoe": "ink", "Right shoe": "ink" },
+      "widen": {
+        "Chest": 1.1,
+        "Waist": 1.1,
+        "Hips": 1.05
+      },
+      "paint": {
+        "Left shoe": "ink",
+        "Right shoe": "ink"
+      },
       "lofts": [],
       "trims": [
         {
@@ -1081,13 +1154,30 @@
         }
       ],
       "clothes": {
-        "top": { "sleeve": 1.92, "ease": 0.05, "hem": -0.45, "paint": "shade" },
-        "bottom": { "kind": "trousers", "paint": "shade", "ease": 0.045, "hem": 0.95 }
+        "top": {
+          "sleeve": 1.92,
+          "ease": 0.05,
+          "hem": -0.45,
+          "paint": "shade"
+        },
+        "bottom": {
+          "kind": "trousers",
+          "paint": "shade",
+          "ease": 0.045,
+          "hem": 0.95
+        }
       }
     },
     "blazer": {
-      "widen": { "Chest": 1.08, "Waist": 1.08, "Hips": 1.04 },
-      "paint": { "Left shoe": "ink", "Right shoe": "ink" },
+      "widen": {
+        "Chest": 1.08,
+        "Waist": 1.08,
+        "Hips": 1.04
+      },
+      "paint": {
+        "Left shoe": "ink",
+        "Right shoe": "ink"
+      },
       "lofts": [],
       "trims": [
         {
@@ -1247,13 +1337,30 @@
         }
       ],
       "clothes": {
-        "top": { "sleeve": 1.9, "ease": 0.045, "hem": -0.3, "paint": "shade" },
-        "bottom": { "kind": "trousers", "paint": "tone", "ease": 0.04, "hem": 0.94 }
+        "top": {
+          "sleeve": 1.9,
+          "ease": 0.045,
+          "hem": -0.3,
+          "paint": "shade"
+        },
+        "bottom": {
+          "kind": "trousers",
+          "paint": "tone",
+          "ease": 0.04,
+          "hem": 0.94
+        }
       }
     },
     "office": {
-      "widen": { "Chest": 1.04, "Waist": 1.02, "Hips": 1.02 },
-      "paint": { "Left shoe": "ink", "Right shoe": "ink" },
+      "widen": {
+        "Chest": 1.04,
+        "Waist": 1.02,
+        "Hips": 1.02
+      },
+      "paint": {
+        "Left shoe": "ink",
+        "Right shoe": "ink"
+      },
       "lofts": [
         {
           "name": "Skirt",
@@ -1369,7 +1476,12 @@
         }
       ],
       "clothes": {
-        "top": { "sleeve": 1.88, "ease": 0.035, "hem": 0.22, "paint": "paper" },
+        "top": {
+          "sleeve": 1.88,
+          "ease": 0.035,
+          "hem": 0.22,
+          "paint": "paper"
+        },
         "bottom": {
           "kind": "skirt",
           "paint": "shade",
@@ -1382,8 +1494,15 @@
       }
     },
     "coat": {
-      "widen": { "Chest": 1.14, "Waist": 1.16, "Hips": 1.1 },
-      "paint": { "Left shoe": "ink", "Right shoe": "ink" },
+      "widen": {
+        "Chest": 1.14,
+        "Waist": 1.16,
+        "Hips": 1.1
+      },
+      "paint": {
+        "Left shoe": "ink",
+        "Right shoe": "ink"
+      },
       "lofts": [
         {
           "name": "{Side} coat tail",
@@ -1562,12 +1681,24 @@
           "paint": "tone",
           "open": ["Left coat tail", "Right coat tail"]
         },
-        "bottom": { "kind": "trousers", "paint": "shade", "ease": 0.04, "hem": 0.95 }
+        "bottom": {
+          "kind": "trousers",
+          "paint": "shade",
+          "ease": 0.04,
+          "hem": 0.95
+        }
       }
     },
     "jumpsuit": {
-      "widen": { "Chest": 1.1, "Waist": 1.14, "Hips": 1.08 },
-      "paint": { "Left shoe": "ink", "Right shoe": "ink" },
+      "widen": {
+        "Chest": 1.1,
+        "Waist": 1.14,
+        "Hips": 1.08
+      },
+      "paint": {
+        "Left shoe": "ink",
+        "Right shoe": "ink"
+      },
       "lofts": [],
       "trims": [
         {
@@ -1673,13 +1804,29 @@
         }
       ],
       "clothes": {
-        "top": { "sleeve": 1.8, "ease": 0.06, "hem": 0.22, "paint": "tone" },
-        "bottom": { "kind": "trousers", "paint": "tone", "ease": 0.06, "hem": 0.95 }
+        "top": {
+          "sleeve": 1.8,
+          "ease": 0.06,
+          "hem": 0.22,
+          "paint": "tone"
+        },
+        "bottom": {
+          "kind": "trousers",
+          "paint": "tone",
+          "ease": 0.06,
+          "hem": 0.95
+        }
       }
     },
     "dress": {
-      "widen": { "Chest": 1.04, "Waist": 1.04 },
-      "paint": { "Left shoe": "ink", "Right shoe": "ink" },
+      "widen": {
+        "Chest": 1.04,
+        "Waist": 1.04
+      },
+      "paint": {
+        "Left shoe": "ink",
+        "Right shoe": "ink"
+      },
       "lofts": [
         {
           "name": "Skirt",
@@ -1775,7 +1922,12 @@
       ],
       "cloth": [],
       "clothes": {
-        "top": { "sleeve": 0.6, "ease": 0.06, "hem": 0.8, "paint": "tone" },
+        "top": {
+          "sleeve": 0.6,
+          "ease": 0.06,
+          "hem": 0.8,
+          "paint": "tone"
+        },
         "bottom": {
           "kind": "skirt",
           "paint": "tone",
@@ -1788,8 +1940,15 @@
       }
     },
     "flightSuit": {
-      "widen": { "Chest": 1.12, "Waist": 1.14, "Hips": 1.08 },
-      "paint": { "Left shoe": "ink", "Right shoe": "ink" },
+      "widen": {
+        "Chest": 1.12,
+        "Waist": 1.14,
+        "Hips": 1.08
+      },
+      "paint": {
+        "Left shoe": "ink",
+        "Right shoe": "ink"
+      },
       "lofts": [],
       "trims": [
         {
@@ -2022,13 +2181,30 @@
         }
       ],
       "clothes": {
-        "top": { "sleeve": 1.92, "ease": 0.065, "hem": -0.45, "paint": "tone" },
-        "bottom": { "kind": "trousers", "paint": "tone", "ease": 0.07, "hem": 0.95 }
+        "top": {
+          "sleeve": 1.92,
+          "ease": 0.065,
+          "hem": -0.45,
+          "paint": "tone"
+        },
+        "bottom": {
+          "kind": "trousers",
+          "paint": "tone",
+          "ease": 0.07,
+          "hem": 0.95
+        }
       }
     },
     "kimono": {
-      "widen": { "Chest": 1.1, "Waist": 1.18, "Hips": 1.12 },
-      "paint": { "Left shoe": "paper", "Right shoe": "paper" },
+      "widen": {
+        "Chest": 1.1,
+        "Waist": 1.18,
+        "Hips": 1.12
+      },
+      "paint": {
+        "Left shoe": "paper",
+        "Right shoe": "paper"
+      },
       "lofts": [
         {
           "name": "Skirt",
@@ -2158,7 +2334,12 @@
         }
       ],
       "clothes": {
-        "top": { "sleeve": 1.72, "ease": 0.1, "hem": 0.12, "paint": "tone" },
+        "top": {
+          "sleeve": 1.72,
+          "ease": 0.1,
+          "hem": 0.12,
+          "paint": "tone"
+        },
         "bottom": {
           "kind": "skirt",
           "paint": "tone",
@@ -2171,8 +2352,15 @@
       }
     },
     "aoDai": {
-      "widen": { "Chest": 1.02, "Waist": 1.0, "Hips": 1.04 },
-      "paint": { "Left shoe": "ink", "Right shoe": "ink" },
+      "widen": {
+        "Chest": 1.02,
+        "Waist": 1.0,
+        "Hips": 1.04
+      },
+      "paint": {
+        "Left shoe": "ink",
+        "Right shoe": "ink"
+      },
       "lofts": [
         {
           "name": "Ao dai panel",
@@ -2290,8 +2478,19 @@
         }
       ],
       "clothes": {
-        "top": { "sleeve": 1.97, "ease": 0.035, "hem": -0.45, "paint": "tone", "tails": ["Ao dai panel"] },
-        "bottom": { "kind": "trousers", "paint": "paper", "ease": 0.1, "hem": 0.98 }
+        "top": {
+          "sleeve": 1.97,
+          "ease": 0.035,
+          "hem": -0.45,
+          "paint": "tone",
+          "tails": ["Ao dai panel"]
+        },
+        "bottom": {
+          "kind": "trousers",
+          "paint": "paper",
+          "ease": 0.1,
+          "hem": 0.98
+        }
       }
     }
   },
@@ -2341,5 +2540,70 @@
         [0.15, 0.86]
       ]
     ]
-  }
+  },
+  "bodies": {
+    "male": {
+      "span": 1.07,
+      "hip": 0.95,
+      "widen": {
+        "Chest": 1.08,
+        "Waist": 0.97,
+        "Hips": 0.96,
+        "Neck": 1.08,
+        "upper arm": 1.08,
+        "forearm": 1.06
+      },
+      "sections": {}
+    },
+    "female": {
+      "span": 0.9,
+      "hip": 1.08,
+      "widen": {
+        "Chest": 0.92,
+        "Waist": 0.84,
+        "Hips": 1.16,
+        "Neck": 0.86,
+        "upper arm": 0.86,
+        "forearm": 0.86,
+        "thigh": 1.06,
+        "shin": 0.94
+      },
+      "sections": {
+        "Chest": [
+          [0, 0.4, 0.26],
+          [0.42, 0.46, 0.33, 0, 0, 0.03],
+          [0.58, 0.5, 0.36, 0, 0, 0.06],
+          [0.7, 0.54, 0.33],
+          [0.8, 0.42, 0.27],
+          [0.9, 0.28, 0.2],
+          [1, 0.19, 0.17]
+        ]
+      }
+    }
+  },
+  "anatomy": [
+    {
+      "name": "Neck tendon",
+      "on": "Neck",
+      "joint": "neck",
+      "pen": 0.018,
+      "mirror": true,
+      "points": [
+        [0.11, 0.2, 0.04],
+        [0.075, 0.08, 0.11],
+        [0.03, -0.04, 0.15]
+      ]
+    },
+    {
+      "name": "Forearm line",
+      "on": "{Side} forearm",
+      "joint": "{side}Elbow",
+      "pen": 0.016,
+      "points": [
+        [0.05, -0.03, 0.09],
+        [0.065, -0.2, 0.08],
+        [0.045, -0.4, 0.05]
+      ]
+    }
+  ]
 }

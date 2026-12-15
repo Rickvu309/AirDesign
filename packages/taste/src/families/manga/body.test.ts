@@ -1,4 +1,4 @@
-import { combinePaths, pathIslands, pathLimit, pathSegments } from "@airdesign/doom"
+import { combinePaths, pathHolds, pathIslands, pathLimit, pathSegments } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import { characterLayers } from "./layers.js"
 import { type CharacterSpec, drawCharacter, figureOf } from "./character.js"
@@ -21,15 +21,7 @@ const outfits = outfitNames
 const contours = (d: string) => pathSegments(d).filter((segment) => segment.kind === "move").length
 const ring = (d: string): Flat[] =>
   pathSegments(d).flatMap((segment) => (segment.kind === "close" ? [] : [[segment.to.x, segment.to.y] as Flat]))
-const holds = (d: string, [px, py]: Flat) => {
-  const points = ring(d)
-  let hit = false
-  for (let i = 0, k = points.length - 1; i < points.length; k = i++) {
-    const [a, b] = [points[i]!, points[k]!]
-    if (a[1] > py !== b[1] > py && px < ((b[0] - a[0]) * (py - a[1])) / (b[1] - a[1]) + a[0]) hit = !hit
-  }
-  return hit
-}
+const holds = (d: string, [x, y]: Flat) => pathHolds(d)({ x, y })
 const area = (d: string) =>
   pathIslands(d).reduce((sum, island) => {
     const points = ring(island)

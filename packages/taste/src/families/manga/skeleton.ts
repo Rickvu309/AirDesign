@@ -2,7 +2,8 @@ import art from "./art.json" with { type: "json" }
 import { type Turn, type Vec3, about, apply, identity, plus, times } from "./view.js"
 
 type Proportions = (typeof art.builds)["teen"]
-export type Build = Proportions & { readonly heads: number }
+type Sections = Readonly<Record<string, readonly (readonly number[])[]>>
+export type Build = Proportions & { readonly heads: number; readonly span?: number; readonly sections?: Sections }
 
 const rig = art.rig
 const torsoOf = (b: Proportions) => b.shoulder * rig.torso
@@ -16,6 +17,18 @@ export const builds = {
   teen: sized(art.builds.teen),
   adult: sized(art.builds.adult),
   elderly: sized(art.builds.elderly),
+}
+
+export const bodyNames = Object.keys(art.bodies) as readonly (keyof typeof art.bodies)[]
+export type BodyName = (typeof bodyNames)[number]
+
+export function bodied(build: Build, body: BodyName | undefined): Build {
+  if (body === undefined) return build
+  const shape = art.bodies[body]
+  const widen: Record<string, number> = { ...build.widen }
+  for (const [part, k] of Object.entries(shape.widen)) widen[part] = (widen[part] ?? 1) * k
+  const sections: Sections = shape.sections
+  return { ...build, span: (build.span ?? 1) * shape.span, hip: build.hip * shape.hip, widen, sections }
 }
 
 export const sides = ["left", "right"] as const
@@ -61,7 +74,7 @@ export function skeletonOf(build: Build, angles: Angles): Skeleton {
   for (const side of sides) {
     const out = side === "left" ? 1 : -1
     place(`${side}Shoulder`, "chest", [
-      out * build.shoulder * rig.shoulderOut,
+      out * build.shoulder * rig.shoulderOut * (build.span ?? 1),
       torso * rig.shoulderUp,
       rig.shoulderBack,
     ])

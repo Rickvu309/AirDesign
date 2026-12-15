@@ -16,10 +16,12 @@ import { type Owned, outlined } from "./overlap.js"
 import { type Partner, type PoseName, bladeFor, poses, thingOf } from "./poses.js"
 import {
   type Angles,
+  type BodyName,
   type Joint,
   type PoseJoint,
   type Side,
   type Skeleton,
+  bodied,
   builds,
   poseJoints,
   sides,
@@ -52,6 +54,7 @@ export type Look = {
   readonly hairInk: HairInk
   readonly face?: FaceName
   readonly headwear?: Headwear
+  readonly body?: BodyName
 }
 type PoseSpec = {
   readonly name: PoseName
@@ -119,7 +122,7 @@ const loosened = ({ top, bottom }: Clothes, ease: number): Clothes => ({
 type Figure = { readonly pieces: readonly Piece[]; readonly marks: Readonly<Record<string, Flat>> }
 
 function posed(spec: CharacterSpec) {
-  const build = builds[spec.look.build]
+  const build = bodied(builds[spec.look.build], spec.look.body)
   const preset = poses[spec.pose.name]
   const thing = thingOf(spec.pose.name, spec.with)
   const fit = thing === undefined ? {} : (preset.fits?.[thing]?.joints ?? {})
@@ -283,6 +286,7 @@ export function figureOf(spec: CharacterSpec): Figure {
   const outfit = outfitOf(look.outfit)
   const lofts: readonly Loft[] = [...bodyLofts, ...outfit.lofts].map((loft) => ({
     ...loft,
+    sections: build.sections?.[loft.name] ?? loft.sections,
     paint: outfit.paint[loft.name] ?? loft.paint,
   }))
   const held: { readonly side: Side; readonly strokes: readonly Stroke[] }[] = []

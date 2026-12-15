@@ -12,11 +12,32 @@ const o = counts({
   inward: 1.1,
   armpit: 1.6,
   traced: 8,
+  samples: 6,
 })
 
 export const fine = o.fine
 export const pointsOf = (d: string): Flat[] =>
   pathSegments(d).flatMap((segment) => (segment.kind === "close" ? [] : [[segment.to.x, segment.to.y] as Flat]))
+const mixed = (a: Flat, c: Flat, u: number): Flat => [a[0] + (c[0] - a[0]) * u, a[1] + (c[1] - a[1]) * u]
+export const tracedOf = (d: string): Flat[] => {
+  const out: Flat[] = []
+  for (const segment of pathSegments(d)) {
+    if (segment.kind === "close") continue
+    const to: Flat = [segment.to.x, segment.to.y]
+    const from = out[out.length - 1]
+    if (segment.kind === "cubic" && from !== undefined) {
+      const c1: Flat = [segment.c1.x, segment.c1.y]
+      const c2: Flat = [segment.c2.x, segment.c2.y]
+      for (let k = 1; k < o.samples; k++) {
+        const u = k / o.samples
+        const [q0, q1, q2] = [mixed(from, c1, u), mixed(c1, c2, u), mixed(c2, to, u)]
+        out.push(mixed(mixed(q0, q1, u), mixed(q1, q2, u), u))
+      }
+    }
+    out.push(to)
+  }
+  return out
+}
 export const union = (paths: readonly string[]) => {
   const ready = paths.filter((d) => d.length > 0)
   return ready.length < 2 ? (ready[0] ?? "") : combinePaths("union", ready, fine)
@@ -38,6 +59,13 @@ const largest = (d: string) => {
   const islands = pathIslands(d)
   return islands.length < 2 ? d : islands.reduce((best, each) => (areaOf(each) > areaOf(best) ? each : best))
 }
+export const solid = (d: string): string =>
+  pathIslands(d)
+    .map((island) => {
+      const rings = island.split(/(?=M)/)
+      return rings.reduce((best, each) => (areaOf(each) > areaOf(best) ? each : best))
+    })
+    .join("")
 export const grown = (d: string, k: number): string => {
   if (d.length === 0 || k === 0) return d
   for (let tries = 0, tolerance = fine; tries <= 2; tries++, tolerance /= 2) {

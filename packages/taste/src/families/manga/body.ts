@@ -1,10 +1,11 @@
-import { combinePaths } from "@airdesign/doom"
+import { combinePaths, pathHolds } from "@airdesign/doom"
 import { counts } from "../../tree/index.js"
 import art from "./art.json" with { type: "json" }
 import { mangaFacts as f } from "./facts.js"
 import { type Clothes, clothe } from "./garments.js"
 import { type Paint, type Piece, type Stroke, curve, evened, hull, loop, mapped } from "./ink.js"
 import { type Last, lastPoints } from "./shoe.js"
+import { quad, tracedOf, union } from "./outline.js"
 import { type Joint, type Skeleton, sides } from "./skeleton.js"
 import { type Flat, type Vec3, type View, apply, flat, nearness, plus, project, scaled } from "./view.js"
 
@@ -60,6 +61,87 @@ export const loftOf = (raw: Raw): Loft => ({
 
 export const bodyLofts: readonly Loft[] = bySide(art.lofts as readonly Raw[]).map(loftOf)
 
+type Mark = {
+  readonly name: string
+  readonly on: string
+  readonly joint: Joint
+  readonly pen: number
+  readonly points: readonly Vec3[]
+}
+const anatomy: readonly Mark[] = bySide(art.anatomy as readonly Raw[]).flatMap((raw) => {
+  const mark = raw as unknown as Mark
+  const out = sides.some((side) => mark.joint.startsWith(side) && side === "right") ? -1 : 1
+  const turned = (k: number) => mark.points.map(([x, y, z]): Vec3 => [x * k, y, z])
+  return raw.mirror === true ? [1, -1].map((k) => ({ ...mark, points: turned(k) })) : [{ ...mark, points: turned(out) }]
+})
+
+const mixed = (a: Flat, c: Flat, u: number): Flat => [a[0] + (c[0] - a[0]) * u, a[1] + (c[1] - a[1]) * u]
+
+function taper(name: string, points: readonly Flat[], width: number): Stroke {
+  const count = points.length
+  const edge = (k: number) =>
+    points.map((p, i): Flat => {
+      const [a, c] = [points[Math.max(0, i - 1)]!, points[Math.min(count - 1, i + 1)]!]
+      const length = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1
+      const half = (width / 2) * Math.sin((Math.PI * i) / (count - 1)) * k
+      return [p[0] - ((c[1] - a[1]) / length) * half, p[1] + ((c[0] - a[0]) / length) * half]
+    })
+  return { name, d: loop([...edge(1), ...edge(-1).toReversed().slice(1, -1)]), fill: "ink" }
+}
+
+function marked(pieces: Piece[], skeleton: Skeleton, view: View): void {
+  const girth = skeleton.build.girth
+  for (const mark of anatomy) {
+    const host = pieces.findIndex((piece) => piece.strokes[0]?.name === mark.on)
+    const shape = pieces[host]?.strokes[0]?.d ?? ""
+    if (shape.length === 0) continue
+    const joint = skeleton.joints[mark.joint]
+    const middle = mark.points[Math.floor(mark.points.length / 2)] ?? [0, 0, 0]
+    const normal = apply(joint.turn, [middle[0], 0, middle[2]])
+    if (project(plus(joint.at, normal), view)[2] - project(joint.at, view)[2] < b.facing * Math.hypot(...normal))
+      continue
+    const [p0, p1, p2] = mark.points.map((p) => flat(plus(joint.at, apply(joint.turn, scaled(p, girth))), view))
+    if (p0 === undefined || p1 === undefined || p2 === undefined) continue
+    const holds = pathHolds(shape)
+    const runs: Flat[][] = [[]]
+    for (let k = 0; k <= b.samples; k++) {
+      const u = k / b.samples
+      const at = mixed(mixed(p0, p1, u), mixed(p1, p2, u), u)
+      if (holds({ x: at[0], y: at[1] })) runs[runs.length - 1]!.push(at)
+      else runs.push([])
+    }
+    const run = runs.reduce((best, each) => (each.length > best.length ? each : best))
+    if (run.length < f.third) continue
+    pieces[host] = { ...pieces[host]!, strokes: [...pieces[host]!.strokes, taper(mark.name, run, mark.pen * girth)] }
+  }
+}
+
+const mix = (a: number, c: number, u: number) => a + (c - a) * u
+
+function smooth(sections: readonly Section[]): readonly Section[] {
+  if (sections.length < f.third) return sections
+  const full = sections.map((section) => Array.from({ length: b.fields }, (_, n) => section[n] ?? 0))
+  const at = (i: number) => full[Math.max(0, Math.min(full.length - 1, i))]!
+  return full.flatMap((section, i) => {
+    if (i === full.length - 1) return [section]
+    const [before, after, beyond] = [at(i - 1), at(i + 1), at(i + 2)]
+    return Array.from({ length: b.steps }, (_, k) => {
+      const u = k / b.steps
+      return section.map((p1, n) => {
+        const [p0 = 0, p2 = 0, p3 = 0] = [before[n], after[n], beyond[n]]
+        if (n === 0) return mix(p1, p2, u)
+        const [c1, c2] = [p1 + (p2 - p0) * f.tangent, p2 - (p3 - p1) * f.tangent]
+        const [q0, q1, q2] = [mix(p1, c1, u), mix(c1, c2, u), mix(c2, p2, u)]
+        const value = mix(mix(q0, q1, u), mix(q1, q2, u), u)
+        return Math.max(Math.min(p1, p2), Math.min(Math.max(p1, p2), value))
+      })
+    })
+  })
+}
+const spread = (points: readonly Flat[]) => {
+  const xs = points.map(([x]) => x)
+  return xs.length === 0 ? 0 : Math.max(...xs) - Math.min(...xs)
+}
 const ring = Array.from({ length: f.loftRing }, (_, i) => (i / f.loftRing) * Math.PI * 2)
 const caps = Array.from({ length: f.sweepCaps }, (_, i) => (i / (f.sweepCaps - 1) - 1 / 2) * 2 * f.capSpan)
 const unit = (v: Vec3): Vec3 => {
@@ -91,8 +173,8 @@ export function shapedLoft(loft: Loft, skeleton: Skeleton, view: View, girth: nu
     const [x, , z] = apply(pelvis.turn, [wide * out * girth, 0, -back * girth])
     return [x, 0, z]
   }
-  const points = loft.sections.flatMap(([t = 0, across = 0, deep = 0, back = 0, wide = 0]) => {
-    const centre = plus(plus(from.at, scaled(along, t)), drift(back, wide))
+  const rings = smooth(loft.sections).map(([t = 0, across = 0, deep = 0, back = 0, wide = 0, ahead = 0]) => {
+    const centre = plus(plus(plus(from.at, scaled(along, t)), drift(back, wide)), scaled(front, ahead * girth))
     const near = limb ? girth * nearness(centre, view) : girth
     const [a, d] = [across * near, deep * near]
     return ring.flatMap((turn) =>
@@ -106,6 +188,7 @@ export function shapedLoft(loft: Loft, skeleton: Skeleton, view: View, girth: nu
       }),
     )
   })
+  const points = rings.flat()
   if (loft.hang !== undefined) {
     const [drop = 0, wide = 0, deep = 0, back = 0, out = 0] = loft.hang
     const centre = plus(
@@ -118,16 +201,28 @@ export function shapedLoft(loft: Loft, skeleton: Skeleton, view: View, girth: nu
       points.push(flat(plus(centre, [sx * c - sz * s, 0, sz * c + sx * s]), view))
     }
   }
+  const reach: Flat[] = []
   if (loft.name === "Chest") {
     for (const side of sides) {
       const [shoulder, elbow] = [skeleton.joints[`${side}Shoulder`].at, skeleton.joints[`${side}Elbow`].at]
       const lat = elbow[1] > shoulder[1] ? b.lat : 0
-      points.push(flat(shoulder, view), flat(plus(shoulder, scaled(plus(elbow, scaled(shoulder, -1)), lat)), view))
+      reach.push(flat(shoulder, view), flat(plus(shoulder, scaled(plus(elbow, scaled(shoulder, -1)), lat)), view))
     }
   }
   const foot = { ankle: from, height: skeleton.build.ankle, length: skeleton.build.foot, girth }
   if (loft.last !== undefined) points.push(...lastPoints(loft.last.upper, foot, view))
-  const outline = evened(hull(points))
+  const widest = rings.reduce<readonly Flat[]>((best, each) => (spread(each) > spread(best) ? each : best), [])
+  const outline =
+    loft.hang === undefined && loft.last === undefined && rings.length > 2
+      ? evened(
+          tracedOf(
+            union([
+              ...rings.slice(1).map((each, i) => quad(hull([...rings[i]!, ...each]))),
+              ...(reach.length > 0 ? [quad(hull([...widest, ...reach]))] : []),
+            ]),
+          ),
+        )
+      : evened(hull([...points, ...reach]))
   const depthOf = (a: Joint, b: Joint) =>
     project(scaled(plus(skeleton.joints[a].at, skeleton.joints[b].at), f.middle), view)[2]
   const toward = (a: Joint, b: Joint) => {
@@ -208,6 +303,10 @@ const b = counts({
   chinDrop: 0.11,
   traced: 8,
   lat: 0.3,
+  steps: 3,
+  fields: 6,
+  facing: 0.2,
+  samples: 8,
 })
 
 const facing = (turn: number) => {
@@ -223,6 +322,7 @@ export function embody(
   clothes: Clothes,
 ): Piece[] {
   const next = clothe(pieces, skeleton, view, light, clothes)
+  marked(next, skeleton, view)
   const at = (name: string) => next.findIndex((piece) => piece.strokes.some((stroke) => stroke.name === name))
   const rewrite = (name: string, edit: (stroke: Stroke) => Stroke) => {
     const index = at(name)

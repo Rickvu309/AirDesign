@@ -13,7 +13,7 @@ dependencies:
 enforce_folder_privacy: true
 visible_to: [packages/taste/src/families/backdrops, packages/taste/src/families/face]
 public: [index.ts]
-max_public_names: 42
+max_public_names: 47
 max_lines: 5020
 layout: ["*.ts", "*.json", "testing/*.ts"]
 door:
@@ -35,5 +35,5 @@ door:
     face.ts: [faceNames]
     outfits.ts: [outfitNames]
     scripts.ts: [Script, ScriptName, fxNames, isScript, scriptNames, scriptOf, scripts, trueInk]
-    skeleton.ts: [poseJoints]
+    skeleton.ts: [bodyNames, poseJoints]
     touch.ts: [touches]

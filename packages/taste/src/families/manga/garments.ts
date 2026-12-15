@@ -14,6 +14,7 @@ import {
   pointsOf,
   shadowOf,
   softened,
+  solid,
   union,
   unitOf,
   within,
@@ -225,7 +226,7 @@ export function clothe(
     const own = next[hips]!.strokes
     const trousers = bottom?.kind === "trousers" ? bottom : undefined
     const kept = trousers === undefined ? grown(own[0]!.d, -girth * g.seatIn) : eased(own[0]!.d, trousers.ease)
-    const d = closed(union([kept, ...seat]), girth * g.seatClose)
+    const d = solid(closed(union([kept, ...seat]), girth * g.seatClose))
     const paint = trousers?.paint ?? own[0]!.fill
     next[hips] = {
       ...next[hips]!,

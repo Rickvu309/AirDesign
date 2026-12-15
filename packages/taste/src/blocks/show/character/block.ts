@@ -4,6 +4,7 @@ import { defineBlock } from "../../../families/kit/index.js"
 import {
   type CharacterSpec,
   type Fields,
+  bodyNames,
   buildNames,
   characterCast,
   characterAliases,
@@ -47,6 +48,7 @@ const lookNames = {
   hairInk: hairInks,
   face: faceNames,
   headwear: headwearNames,
+  body: bodyNames,
 } as const
 const { look: lookDefault, fresh: castLook } = characterCast
 const lookAliases = { outfit: characterAliases.outfit, hair: characterAliases.hair }
@@ -172,7 +174,7 @@ const guidance = [
   "Set flow to sweep the hair tips in degrees from vertical. Negative angles sweep left and positive angles sweep right.",
   'Put a prop in a hand with holding: { right: "katana", left: "katana-sheath" }. The hand closes around the prop\'s grip at every pose and turn. A sword, a furled umbrella, chopsticks or a pen follows the fist; a cup, a bag or an open umbrella stays upright. An open umbrella lifts a hanging arm to hold it overhead and leans its shaft clear of the face. A left hand shaped "grip", as in swordReady, cut and slash, closes on the same hilt below the right hand. cut raises the blade overhead and slash follows through after the swing; both draw a katana, or a sword with with: "sword".',
   'A pilot wears outfit: "flightSuit" with headwear: "helmet". A look, holding or with value the block lacks draws the nearest one it has, and the answer names the swap and the choices, so fix it with update instead of sending the page again.',
-  'build: "elderly" is shorter and stooped, with age lines on the face, and wears outfit: "home" (a loose buttoned blouse and trousers) unless you name another; give it hairInk: "tone" or "white" for grey hair.',
+  'body: "male" broadens the shoulders and "female" narrows the waist and widens the hips on any build; leave it out for the plain shape. build: "elderly" is shorter and stooped, with age lines on the face, and wears outfit: "home" (a loose buttoned blouse and trousers) unless you name another; give it hairInk: "tone" or "white" for grey hair.',
   'One pose acts with a thing or a second person at every turn: ride draws a bicycle under the rider (with: "scooter" or "motorbike"), push walks one, fallOff throws it down, sitOn draws a chair (with: "bench" or "step"), carry holds a box, shoulderBag, piggyback carries a child, hug and holdHands draw a partner (partner: { build, hair, outfit }). clash, parry and lunge with: "katana" or "sword" draw a partner in a sword fight, the two blades crossing at one point; turn 90 shows both in profile. lunge alone draws one person. bowDeep, bowFolded, confess, confessLetter, kneel and reachOut need nothing. with: "none" leaves the thing out when the panel already draws it; a thing the pose cannot use draws the pose\'s own.',
   'touch lays the right hand open on a cheek, a shoulder or a hand: "cheek", "shoulder" and "hand" touch the person, "partnerCheek", "partnerShoulder" and "partnerHand" draw a partner (partner: { build, hair, outfit }) beside them, turned toward them. It frees the right hand of any prop; turn -35 shows both faces. A cup, a phone, a book or a pen lifts a hanging hand to the chest, and each prop gets its own grip: fingers around a cup, a pinch for a pen.',
   'shot: "hands" is a close-up of the hands and what they hold, or of the touch. Two hands on one umbrella: pose: "holdBoth", holding: { right: "umbrella-open", left: "umbrella-open" } draws one umbrella with both hands on its shaft. shot: "eyes" or "mouth" is an extreme crop of that feature.',
