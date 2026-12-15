@@ -87,7 +87,7 @@ describe("the contact block", () => {
     expect(text("Person: Lena Berg line 1")).toBe("+44 20 7946 0562")
   })
 
-  it("gives every person a face of one size: their photo when given, their initials in quiet ink otherwise", () => {
+  it("gives every person a face of one size: their photo when given, a drawn bust otherwise", () => {
     const [first, ...rest] = team.slice(0, 3)
     const { layers, variables } = drawn({ people: [{ ...first, picture: photo }, ...rest] })
     const side = Number(variables["sizing.avatar.large"])
@@ -96,20 +96,22 @@ describe("the contact block", () => {
     )
     for (const face of faces) expect(face.box).toMatchObject({ w: side, h: side })
     expect(doom.propOf(faces[0]!.stored, "fills")?.[0]).toMatchObject({ kind: "image", asset: photo })
-    expect(doom.propOf(faces[1]!.stored, "text")?.chars).toBe("SO")
-    expect(doom.propOf(faces[1]!.stored, "text")?.spans[0]).toMatchObject({ color: { var: "text2" } })
+    expect(layers.has("Person: Sam Okafor face Body")).toBe(true)
+    expect(doom.propOf(faces[1]!.stored, "text")).toBeUndefined()
   })
 
-  it("sets each name larger than the initials and no smaller than any other text in its card, at every face size", () => {
+  it("sets each name no smaller than any other text in its card, at every face size", () => {
     const sizeOf = (layer: { readonly resolved: doom.Resolved } | undefined) =>
       layer!.resolved.text!.lines.flatMap((line) => line.runs).find((run) => run.text.trim() !== "")!.size
     for (const { id } of styles)
       for (const people of [team.slice(0, 3), team, [...team, ...team.slice(0, 5)]]) {
         const { layers } = drawn({ people }, id)
         const name = sizeOf(layers.get("Person: Maya Chen name"))
-        expect(sizeOf(layers.get("Person: Maya Chen face")), `${id} ${String(people.length)}`).toBeLessThan(name)
         for (const other of ["role", "line 1", "line 2"])
-          expect(sizeOf(layers.get(`Person: Maya Chen ${other}`))).toBeLessThanOrEqual(name)
+          expect(
+            sizeOf(layers.get(`Person: Maya Chen ${other}`)),
+            `${id} ${String(people.length)}`,
+          ).toBeLessThanOrEqual(name)
       }
   })
 

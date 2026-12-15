@@ -80,12 +80,18 @@ export function peepChoices() {
   }
 }
 
+function tone(value: string, family: string): `{${string}}` {
+  if (value.startsWith("{")) return value as `{${string}}`
+  return `{${family}.${value}}`
+}
+
 function paint(role: string, look: PeepLook): `{${string}}` {
-  if (role === "s") return `{color.peep.skin.${look.skin}}`
-  if (role === "h") return `{color.peep.hair.${look.hairInk}}`
+  if (role === "s") return tone(look.skin, "color.peep.skin")
+  if (role === "h") return tone(look.hairInk, "color.peep.hair")
   if (role === "c")
-    return look.light === "none" ? `{color.peep.clothes.${look.clothes}}` : `{color.script.${look.light}.base}`
+    return look.light === "none" ? tone(look.clothes, "color.peep.clothes") : `{color.script.${look.light}.base}`
   if (role === "p") return "{color.peep.paper}"
+  if (look.ink.startsWith("{")) return look.ink as `{${string}}`
   return look.ink === "black" ? "{color.script.black}" : "{color.peep.ink}"
 }
 

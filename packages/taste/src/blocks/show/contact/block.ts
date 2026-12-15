@@ -2,6 +2,7 @@ import { BlockPropertyError, type Entry, filled, picture, records, text, keysOf,
 import { type Child, columnFrame, gridFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
+import { personBust } from "../../../families/peeps/bust.js"
 
 export const contactRules = counts({ most: 12, fewColumns: 3, manyColumns: 4, manyFrom: 7 })
 const faceSizes = ["large", "medium", "small"] as const
@@ -75,13 +76,14 @@ function card(
       wrap: true,
     },
     [
-      kit.part("avatar", {
-        name: `${label} face`,
-        person: person.name,
-        picture: person.picture,
-        size,
-        emphasis: person.picture === "" ? "muted" : "default",
-      }),
+      person.picture === ""
+        ? personBust(kit, `${label} face`, person.name, size)
+        : kit.part("avatar", {
+            name: `${label} face`,
+            person: person.name,
+            picture: person.picture,
+            size,
+          }),
       words,
     ],
   )
@@ -94,7 +96,7 @@ export const contact = defineBlock({
   name: "contact",
   evidence: ["Names, photos and roles"],
   purpose: "Close a deck with the people to contact, each with role, phone and email.",
-  guidance: `Give each person a name, a role and at least a phone number or an email address, every phone number in one style. Give picture only for a real photo of that person; others show their initials. List at most ${String(contactRules.most)} people, and nine or more only on a wide slide; for more, give the team's shared address as one entry.`,
+  guidance: `Give each person a name, a role and at least a phone number or an email address, every phone number in one style. Give picture only for a real photo of that person; others show a drawn bust. List at most ${String(contactRules.most)} people, and nine or more only on a wide slide; for more, give the team's shared address as one entry.`,
   layout: "grid",
   minimum: { w: "{sizing.contact.minimum.w}" },
   props: {
