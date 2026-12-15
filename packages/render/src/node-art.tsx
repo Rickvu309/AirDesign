@@ -117,6 +117,7 @@ export const NodeArt = memo(function NodeArt({
                     d={geometry.d}
                     fill={pathFill.color}
                     fillOpacity={pathFill.opacity === 1 ? undefined : pathFill.opacity}
+                    {...(geometry.fillRule === undefined ? {} : { fillRule: geometry.fillRule })}
                     {...(seamStroke ? { stroke: pathFill.color, strokeWidth: 2, strokeLinejoin: "round" } : {})}
                   />
                 </svg>

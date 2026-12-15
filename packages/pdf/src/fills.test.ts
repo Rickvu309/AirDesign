@@ -46,6 +46,22 @@ describe("fills", () => {
     ])
   })
 
+  it("punches an evenodd hole", async () => {
+    const { at } = await show([
+      node("ring", {
+        box: box(0, 0, 100, 100),
+        fills: [solid(redHex)],
+        geometry: {
+          kind: "path",
+          d: "M0 0L100 0L100 100L0 100ZM25 25L75 25L75 75L25 75Z",
+          fillRule: "evenodd",
+        },
+      }),
+    ])
+    expect(at(10, 10)).toEqual(red)
+    expect(at(50, 50)).toEqual(white)
+  })
+
   it("fills a path with its seam stroke only when it is fully opaque", async () => {
     const d = "M0 0L100 0L100 100Z"
     const { at } = await show([

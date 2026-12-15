@@ -242,7 +242,17 @@ function shapeGeometry(geometry: Props["geometry"] | undefined, box: Box): Resol
   if (geometry === undefined || geometry.kind === "rect" || geometry.kind === "ellipse" || inKindTable(geometry))
     return geometry ?? { kind: "rect" }
   if (geometry.kind === "preset") return { kind: "preset", name: geometry.name, adjust: geometry.adjust ?? [] }
-  if (geometry.kind === "path") return { ...geometry, ...scalePath(geometry.d, box.w, box.h) }
+  if (geometry.kind === "path") {
+    const joined = geometry.more === undefined ? geometry.d : geometry.d + geometry.more.join("")
+    const scaled = scalePath(joined, box.w, box.h)
+    return {
+      kind: "path",
+      d: scaled.d,
+      ...(scaled.bounds === undefined ? {} : { bounds: scaled.bounds }),
+      ...(geometry.fillStroke === undefined ? {} : { fillStroke: geometry.fillStroke }),
+      ...(geometry.fillRule === undefined ? {} : { fillRule: geometry.fillRule }),
+    }
+  }
   return { kind: "rect" }
 }
 

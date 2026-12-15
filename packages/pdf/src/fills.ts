@@ -22,12 +22,13 @@ export function paintBody(content: Content, node: doom.Resolved, outline: doom.O
   const only = fills.length === 1 ? fills[0] : undefined
   if (geometry?.kind === "path" && only?.kind === "solid") {
     const seam = geometry.fillStroke === true && node.opacity === 1 && only.opacity === 1
+    const rule = geometry.fillRule === "evenodd" ? "*" : ""
     const shape = pathOps(geometry.d)
     content.saved(() => {
       if (!seam) content.op(`0 0 ${String(w)} ${String(h)} re W n`)
       content.alpha(only.opacity).fillColor(only.color)
-      if (seam) content.strokeColor(only.color).op(`2 w 1 j ${shape} B`)
-      else content.op(`${shape} f`)
+      if (seam) content.strokeColor(only.color).op(`2 w 1 j ${shape} B${rule}`)
+      else content.op(`${shape} f${rule}`)
     })
     return
   }

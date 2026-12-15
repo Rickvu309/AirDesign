@@ -233,6 +233,7 @@ export const blockLoaders = {
     "location-map": () => import("../blocks/show/location-map/block.js"),
     "logo-wall": () => import("../blocks/show/logo-wall/block.js"),
     "medical-image-panel": () => import("../blocks/show/medical-image-panel/block.js"),
+    peep: () => import("../blocks/show/peep/block.js"),
     persona: () => import("../blocks/show/persona/block.js"),
     "picture-and-text": () => import("../blocks/show/picture-and-text/block.js"),
     "picture-grid": () => import("../blocks/show/picture-grid/block.js"),

@@ -1,0 +1,55 @@
+{
+  "name": "peep",
+  "kind": "block",
+  "job": "Draw one hand-drawn flat person for a slide or a comic. With no options the person is a bust, short hair and a smile.",
+  "references": [
+    {
+      "title": "Pablo Stanley, Open Peeps",
+      "url": "https://www.openpeeps.com/",
+      "what was measured": "Read as a summary, not measured: the library is hand-drawn people in flat colour with a dark outline, mixed from a bust, a face and hair. The default drawing is that bust."
+    },
+    {
+      "title": "Wikipedia, Inking (drawing technique)",
+      "url": "https://en.wikipedia.org/wiki/Inking_(drawing_technique)",
+      "what was measured": "Read as a summary, not measured: a figure is enclosed by a darker outline than the marks inside it, so the silhouette reads at a glance."
+    },
+    {
+      "title": "Andrew Loomis, Figure Drawing for All It's Worth (1943), the bust",
+      "url": "https://archive.org/details/loomis-figure-drawing-for-all-its-worth",
+      "what was measured": "Read as a summary, not measured: a bust study shows the head, the neck and the torso and leaves the legs out."
+    }
+  ],
+  "rules": [
+    {
+      "id": "peep-one-person",
+      "rule": "Is exactly one person drawn?",
+      "source": { "id": "WIKI-INKING", "section": "Line art" },
+      "basis": "convention"
+    },
+    {
+      "id": "peep-bust",
+      "rule": "Does the person show the head, the neck and the torso, and stop above the hips, with no legs and no feet?",
+      "source": { "id": "LOOMIS-FIGURE", "section": "the bust" },
+      "basis": "references"
+    },
+    {
+      "id": "peep-outline",
+      "rule": "Do dark hand-drawn lines trace the jaw, the ear, and the shoulders and sleeves of the shirt?",
+      "source": { "id": "WIKI-INKING", "section": "Line weight" },
+      "basis": "convention"
+    },
+    {
+      "id": "peep-flat-fills",
+      "rule": "Are the skin and the shirt each one flat colour, with no gradient and no shadow inside either area?",
+      "source": { "id": "WIKI-INKING", "section": "Line art" },
+      "basis": "convention"
+    },
+    {
+      "id": "peep-smile",
+      "rule": "Do the eyes and a smiling mouth show on the face, clear of the hair?",
+      "source": { "id": "LOOMIS-FIGURE", "section": "the head" },
+      "basis": "references"
+    }
+  ],
+  "measures": []
+}
