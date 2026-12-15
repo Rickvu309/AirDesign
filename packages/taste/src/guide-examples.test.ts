@@ -43,6 +43,7 @@ describe("the scripts the guides show", () => {
       "archetype-layers",
       "archetype-linkage",
       "archetype-linkage",
+      "archetype-loft",
       "archetype-process",
       "archetype-room",
       "archetype-room",
