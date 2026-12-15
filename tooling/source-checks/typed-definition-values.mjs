@@ -69,17 +69,17 @@ export function definitionValues(root, paths) {
   const found = []
   const reported = new Set()
 
-  function record(node, field, value) {
+  function record(node, field, value, kind) {
     if (reported.has(node)) return
     reported.add(node)
     const { file } = locations.get(node)
     const line = file.script.slice(0, node.start).split("\n").length
-    found.push({ source: "definition", where: `${file.where}:${line}`, field, value })
+    found.push({ source: "definition", where: `${file.where}:${line}`, field, value, kind })
   }
 
-  function reportExpression(node, key) {
+  function reportExpression(node, key, kind) {
     const { file } = locations.get(node)
-    record(node, key, file.script.slice(node.start, node.end))
+    record(node, key, file.script.slice(node.start, node.end), kind)
   }
 
   function scalarInputs(node) {
@@ -195,7 +195,7 @@ export function definitionValues(root, paths) {
     const value = constant(node)
     const allowance = allowances.get(node)
     if (allowance === "fact" && !inPlot(origin)) {
-      record(node, key, value)
+      record(node, key, value, "fact")
       return
     }
     if (typeof value === "number") {
@@ -205,16 +205,19 @@ export function definitionValues(root, paths) {
         !inPlot(origin) &&
         !(allowance !== "count" && coordinate && [0.5, 1].includes(Math.abs(value)))
       )
-        record(node, key, value)
+        record(node, key, value, allowance === "count" ? "count" : "number")
       return
     }
     if (typeof value === "string") {
-      if (
-        (field === "path" && numericPath(value) && !inPartSettings(node) && !blockOutline(node, value)) ||
-        (field === "paint" && hex.test(value)) ||
-        ((field === "geometry" || field === "paint") && numberText.test(value))
-      )
-        record(node, key, value)
+      const kind =
+        field === "path" && numericPath(value) && !inPartSettings(node) && !blockOutline(node, value)
+          ? "path"
+          : field === "paint" && hex.test(value)
+            ? "colour"
+            : (field === "geometry" || field === "paint") && numberText.test(value)
+              ? "number-text"
+              : undefined
+      if (kind !== undefined) record(node, key, value, kind)
       return
     }
     if (
@@ -223,7 +226,7 @@ export function definitionValues(root, paths) {
       !inPartSettings(node) &&
       numericPath(node.quasis.map(({ value }) => value.cooked).join("0"))
     ) {
-      reportExpression(node, key)
+      reportExpression(node, key, "path-template")
       return
     }
     if (variableReads.has(node)) return
@@ -232,13 +235,14 @@ export function definitionValues(root, paths) {
       inputs.some(unsupportedInput) ||
       (node.type === "BinaryExpression" && (repeatsParameter(node) || Math.abs(arithmeticOffset(node)) > 2))
     ) {
-      reportExpression(node, key)
+      reportExpression(node, key, "expression")
     }
     if (!inPlot(origin))
-      for (const input of inputs) if (allowances.get(input) === "fact") record(input, key, constant(input))
+      for (const input of inputs) if (allowances.get(input) === "fact") record(input, key, constant(input), "fact")
     if (node.type !== "BinaryExpression" || field !== "geometry") return
     for (const count of countsOf(node))
-      if (!(coordinate && node.operator === "/" && repeatsFrom(origin, count))) record(count, key, constant(count))
+      if (!(coordinate && node.operator === "/" && repeatsFrom(origin, count)))
+        record(count, key, constant(count), "count")
   }
 
   function inPartSettings(node) {
@@ -299,7 +303,7 @@ export function definitionValues(root, paths) {
       ![0, 0.5, 1, 2].includes(Math.abs(value)) &&
       scalarInputs(node).every((input) => arithmetic.has(input.value) && !allowances.has(input))
     ) {
-      record(node, "arithmetic", value)
+      record(node, "arithmetic", value, "arithmetic")
       return
     }
     const { left, right, operator } = node
@@ -308,13 +312,14 @@ export function definitionValues(root, paths) {
       leaves(left).some((value) => allowances.get(value) !== "fact") &&
       typeof resolvedConstant(left) === "number"
     )
-      for (const count of countsOf(right)) record(count, "position", constant(count))
+      for (const count of countsOf(right)) record(count, "position", constant(count), "position")
     if (operator === "*")
       for (const [measure, multiplier] of [
         [left, right],
         [right, left],
       ])
-        if (readsDimension(measure)) for (const count of countsOf(multiplier)) record(count, "size", constant(count))
+        if (readsDimension(measure))
+          for (const count of countsOf(multiplier)) record(count, "size", constant(count), "size")
   }
 
   function inReportedExpression(node) {
@@ -325,7 +330,13 @@ export function definitionValues(root, paths) {
 
   for (const file of files) {
     if (file.errors.length > 0)
-      found.push({ source: "definition", where: file.where, field: "parse", value: file.errors[0].message })
+      found.push({
+        source: "definition",
+        where: file.where,
+        field: "parse",
+        value: file.errors[0].message,
+        kind: "parse",
+      })
     for (const node of file.nodes) {
       if (node.type === "Property" && !(file.json && declaresNamedValues(node, file))) inspectProperty(node)
       if (file.json) continue
@@ -337,7 +348,7 @@ export function definitionValues(root, paths) {
         !allowances.has(node) &&
         !inReportedExpression(node)
       )
-        record(node, node.raw, node.value)
+        record(node, node.raw, node.value, "literal")
     }
   }
   return found
