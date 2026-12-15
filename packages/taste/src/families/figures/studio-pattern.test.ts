@@ -30,6 +30,9 @@ describe("studio surface patterns", () => {
     "concrete",
     "terrazzo",
     "quartz",
+    "zellige",
+    "fluted",
+    "reeded",
   ])("gives %s its own finish, color variation and relief", (kind) => {
     const painted = draw({ kind })
     expect(differences(painted, draw({ kind, bump: 0 }))).toBeGreaterThan(100)
@@ -65,7 +68,7 @@ describe("studio surface patterns", () => {
     [{ kind: "wood", strength: 2 }, "pattern strength"],
     [{ kind: "wood", bump: -1 }, "pattern bump"],
     [{ kind: "wood", url: "external" }, "drop url"],
-    [{ kind: "wood", laying: "bond" }, "laying is for tile and planks"],
+    [{ kind: "wood", laying: "bond" }, "laying is for tile, zellige and planks"],
     [{ kind: "tile", laying: "diagonal" }, "laying is grid, bond or herringbone"],
   ] as const)("refuses %j with a repair", (pattern, message) => {
     expect(() => sample(pattern)).toThrow(message)
@@ -129,5 +132,72 @@ describe("studio patterns at their real size", () => {
         floor({ kind: "tile", pitch: 15 }, size).pixels,
       ),
     ).toBeGreaterThan(400)
+  })
+})
+
+const lightAt = ({ width, pixels }: { width: number; pixels: Uint8ClampedArray }, x: number, y: number) => {
+  const at = (Math.round(x) + Math.round(y) * width) * 4
+  return pixels[at]! + pixels[at + 1]! + pixels[at + 2]!
+}
+
+describe("handmade tile and patterned glass", () => {
+  it("gives each zellige tile its own tone, unlike machine tile", () => {
+    const spread = (kind: string) => {
+      const bitmap = rasterize(
+        readStudio({
+          camera: { azimuth: -90, elevation: 90 },
+          studio: { materials: [{ name: "Glaze", pattern: { kind, pitch: 10 } }] },
+          parts: [{ name: "Wall", shape: { kind: "box", size: [100, 100, 1] }, material: "Glaze" }],
+        }),
+        "drag",
+      ).bitmap
+      const means = Array.from({ length: 64 }, (_, i) => {
+        const [cx, cy] = [
+          ((1 + (i % 8) + 0.5) / 10) * bitmap.width,
+          ((1 + Math.floor(i / 8) + 0.5) / 10) * bitmap.height,
+        ]
+        let sum = 0
+        for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) sum += lightAt(bitmap, cx + dx, cy + dy)
+        return sum / 49
+      })
+      const mean = means.reduce((a, b) => a + b, 0) / means.length
+      return Math.sqrt(means.reduce((a, b) => a + (b - mean) ** 2, 0) / means.length)
+    }
+    expect(spread("zellige")).toBeGreaterThan(spread("tile") * 2)
+  })
+
+  it.each(["fluted", "reeded"])("smears a sharp edge behind %s glass, where clear glass keeps it", (kind) => {
+    const edge = (glass: object) => {
+      const bitmap = rasterize(
+        readStudio({
+          camera: { azimuth: 0, elevation: 0 },
+          studio: {
+            materials: [
+              { name: "Red", finish: "copper", metalness: 0, roughness: 0.9 },
+              { name: "Blue", finish: "enamel", metalness: 0, roughness: 0.9 },
+              { name: "Pane", ...glass },
+            ],
+          },
+          parts: [
+            { name: "Left", material: "Red", shape: { kind: "box", size: [2, 50, 60] }, at: [0, -25, 0] },
+            { name: "Right", material: "Blue", shape: { kind: "box", size: [2, 50, 60] }, at: [0, 25, 0] },
+            { name: "Screen", material: "Pane", shape: { kind: "box", size: [1, 80, 40] }, at: [30, 0, 0] },
+          ],
+        }),
+        "drag",
+      ).bitmap
+      const y = Math.floor(bitmap.height / 2)
+      const red = (x: number) => {
+        const at = (x + y * bitmap.width) * 4
+        return bitmap.pixels[at]! - bitmap.pixels[at + 2]!
+      }
+      const row = Array.from({ length: bitmap.width }, (_, x) => red(x))
+      const top = Math.max(...row),
+        low = Math.min(...row)
+      return row.filter((value) => value > low + (top - low) * 0.2 && value < top - (top - low) * 0.2).length
+    }
+    const clear = edge({ finish: "glass" })
+    expect(clear).toBeLessThan(6)
+    expect(edge({ pattern: { kind, pitch: kind === "reeded" ? 1 : 2.5 } })).toBeGreaterThan(clear * 4)
   })
 })

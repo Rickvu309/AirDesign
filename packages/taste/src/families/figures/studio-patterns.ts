@@ -13,6 +13,7 @@ import {
   woodRelief,
   type Laying,
 } from "./studio-floors.js"
+import { fluteRelief, zelligeRelief } from "./studio-glazes.js"
 import { clamp, frac, hash, mix, noise as periodic, smooth, tau, wrap } from "./studio-noise.js"
 
 const finishes = {
@@ -32,12 +33,16 @@ const finishes = {
   concrete: counts({ red: 0.36, green: 0.35, blue: 0.33, roughness: 0.86 }),
   terrazzo: counts({ red: 0.74, green: 0.71, blue: 0.66, roughness: 0.32, coat: 0.25 }),
   quartz: counts({ red: 0.82, green: 0.81, blue: 0.78, roughness: 0.2, coat: 0.45 }),
+  zellige: counts({ red: 0.72, green: 0.75, blue: 0.71, roughness: 0.18, coat: 0.5 }),
+  fluted: counts({ red: 0.84, green: 0.95, blue: 1, roughness: 0.06, transmission: 0.88 }),
+  reeded: counts({ red: 0.84, green: 0.95, blue: 1, roughness: 0.06, transmission: 0.88 }),
 }
 
 type Kind = keyof typeof finishes
 export type Pattern = { kind: Kind; pitch: number; strength: number; bump: number; laying?: Laying }
 
-const laid: readonly string[] = ["tile", "planks"]
+const laid: readonly string[] = ["tile", "planks", "zellige"]
+const bending: readonly string[] = ["fluted", "reeded"]
 
 export function patternSpec(raw: unknown, name: string): Pattern {
   const label = name + " pattern"
@@ -51,7 +56,7 @@ export function patternSpec(raw: unknown, name: string): Pattern {
   if (typeof raw.kind !== "string" || !Object.hasOwn(finishes, raw.kind))
     return fail("studio", label + " kind is " + listed(Object.keys(finishes)))
   if (raw.laying !== undefined && !laid.includes(raw.kind))
-    return fail("studio", label + " laying is for tile and planks; drop laying")
+    return fail("studio", label + " laying is for tile, zellige and planks; drop laying")
   if (raw.laying !== undefined && !layings.some((each) => each === raw.laying))
     return fail("studio", label + " laying is " + listed(layings))
   const unit = number(0, 1)
@@ -195,6 +200,11 @@ function relief(kind: Kind, col: number, row: number, laying: Laying, units: num
       return terrazzoRelief(col, row, units)
     case "quartz":
       return quartzRelief(col, row, units)
+    case "zellige":
+      return zelligeRelief(col, row, laying, units)
+    case "fluted":
+    case "reeded":
+      return fluteRelief(col, kind === "reeded")
     case "marble": {
       const cloud =
         broadNoise(col, row, grid.bias) +
@@ -269,6 +279,9 @@ const layouts: Partial<Record<Kind, Layout>> = {
   terrazzo: { ...counts({ steps: 32, units: 8, fade: 4 }), centred: true },
   quartz: { ...counts({ steps: 32, units: 8, fade: 4 }), centred: true },
   fabric: { ...counts({ steps: 16, units: 32, fade: 32 }), centred: true },
+  zellige: { ...counts({ steps: 64, units: 8, fade: 4 }), centred: true },
+  fluted: { ...counts({ steps: 32, units: 16, fade: 4 }), centred: true },
+  reeded: { ...counts({ steps: 32, units: 16, fade: 4 }), centred: true },
 }
 
 type Level = { readonly tile: Float32Array; readonly side: number }
@@ -410,5 +423,9 @@ export function patternOf(pattern: Pattern, center: Point, axes: readonly [Point
     result.z = tz * inv
     return result
   }
-  return { sample, visible: (scale: number) => span * scale > grid.minimum }
+  return {
+    sample,
+    visible: (scale: number) => span * scale > grid.minimum,
+    ...(bending.includes(kind) && { bend: span / fadeUnits }),
+  }
 }

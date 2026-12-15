@@ -18,6 +18,7 @@ import { eye, projected, seenCut, stretchAt, viewDepths } from "./studio-lens.js
 import { defocus } from "./studio-focus.js"
 import { ghostPainter, seeThrough } from "./studio-ghost.js"
 import { roomLight, roomShine } from "./studio-room.js"
+import { refraction } from "./studio-refract.js"
 
 const ambientLight = counts({ taps: 10, reach: 0.045, angle: 2.4, range: 0.075, bias: 0.04, floor: 0.24, gain: 0.2 })
 
@@ -80,6 +81,7 @@ function shade(
   const reuse = sample && !quick
   const fine = reuse ? scale / 2 : scale
   const patterns = new Map([...scene.patterns].filter(([, pattern]) => pattern.visible(fine)))
+  const bends = new Map([...patterns].flatMap(([id, { bend }]) => (bend === undefined ? [] : [[id, bend] as const])))
   const output = new Uint8ClampedArray(width * height * pixel.channels)
   const tolerance = quick ? sampling.dragNormal : sampling.sameNormal
   const rowChannels = normals.length / height
@@ -120,9 +122,12 @@ function shade(
   const body = new Float64Array(pixel.rgb),
     shine = new Float64Array(pixel.rgb),
     behind = new Float64Array(pixel.rgb)
+  const bender = bends.size && clear ? refraction(width, height) : undefined
   let vx = 0,
     vy = 0,
-    vz = 1
+    vz = 1,
+    tiltX = 0,
+    tiltY = 0
   const lit = (
     id: number,
     nx: number,
@@ -137,6 +142,8 @@ function shade(
     cut = false,
   ) => {
     const detail = patterns.size && !cut ? patterns.get(id)?.sample(wx, wy, wz, fine, nx, ny, nz) : undefined
+    tiltX = detail ? detail.x - nx : 0
+    tiltY = detail ? detail.y - ny : 0
     if (detail) {
       nx = detail.x
       ny = detail.y
@@ -200,7 +207,8 @@ function shade(
         sample &&
         !ghostPixel &&
         (x % 2 || y % 2) &&
-        (reuse || !(patterns.has(ids[i]!) || (glass && patterns.has(glass))))
+        (reuse || !(patterns.has(ids[i]!) || (glass && patterns.has(glass)))) &&
+        !(glass && bends.has(glass))
       ) {
         const ref = i - (x % 2) - (y % 2) * width
         if (
@@ -225,6 +233,7 @@ function shade(
             for (let j = 0; j < pixel.channels; j++) output[i * pixel.channels + j] = from[ref * pixel.channels + j]!
           }
           if (capped && !glass) hatchInk(output, i * pixel.channels, lines!(wx, wy, partAt(ids[i]!)))
+          bender?.copy(i, ref)
           continue
         }
       }
@@ -249,6 +258,7 @@ function shade(
           }
           behind[j] = body[j]! * texture + shine[j]!
         }
+        bender?.keep(i, behind)
         if (!glass) display(behind, output, i * pixel.channels)
         output[i * pixel.channels + pixel.alpha] = pixel.max
         if (capped && !glass) {
@@ -276,6 +286,24 @@ function shade(
       )
       const passed = through * (1 - surface.dielectric - (1 - surface.dielectric) * (1 - cosV) ** surface.fresnelPower)
       const tintDepth = 1 - through * Math.min(1, cosV)
+      const rib = bender && bends.get(glass)
+      if (rib) {
+        for (let j = 0; j < pixel.rgb; j++)
+          reflected[j] = (body[j]! + shine[j]!) * (mark ? 1 - passed * mark.coverage : 1)
+        const distance = ids[i] ? (glassDepth[i]! - depth[i]!) * scale : Infinity
+        bender!.defer(
+          i,
+          glass,
+          reflected,
+          passed,
+          tintDepth,
+          [tiltX, tiltY],
+          distance,
+          rib * scale,
+          sheen && { sheen, wx, wy },
+        )
+        continue
+      }
       for (let j = 0; j < pixel.rgb; j++) {
         const reflection = (body[j]! + shine[j]!) * (mark ? 1 - passed * mark.coverage : 1)
         behind[j] = reflection + passed * (1 - tintDepth * (1 - color[j]!)) * behind[j]!
@@ -294,6 +322,19 @@ function shade(
     }
   }
   for (let y = 0; y < height; y++) row(y)
+  bender?.finish(
+    output,
+    (glass) => finishes[surfaceAt(glass)]!,
+    display,
+    (extra, i, glass, out, cover) => {
+      const { sheen, wx, wy } = extra as {
+        sheen: Parameters<NonNullable<typeof ink>["onGlass"]>[0]
+        wx: number
+        wy: number
+      }
+      ink?.onGlass(sheen, i, glass, wx, wy, out, cover)
+    },
+  )
   return { width, height, pixels: output }
 }
 

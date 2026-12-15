@@ -62,6 +62,11 @@ const terrazzo = counts({
   smallLeast: 0.22,
   smallSpread: 0.16,
   jitter: 0.62,
+  lobe: 0.14,
+  facet: 0.08,
+  turns: 7,
+  oval: 2,
+  facets: 3,
   low: 0.3,
   squash: 0.45,
   corner: 0.72,
@@ -84,12 +89,23 @@ const quartz = counts({
   cloudRate: 0.5,
   low: 0.2,
   span: 0.6,
-  depth: 0.0005,
+  depth: 0.001,
+  share: 0.7,
+  least: 0.45,
+  warp: 0.7,
+  warpRate: 0.5,
 })
 
-type Piece = { readonly id: number; readonly along: number; readonly across: number; readonly edge: number }
+export type Piece = { readonly id: number; readonly along: number; readonly across: number; readonly edge: number }
 
-function pieceOf(col: number, row: number, length: number, laying: Laying, random: boolean, units: number): Piece {
+export function pieceOf(
+  col: number,
+  row: number,
+  length: number,
+  laying: Laying,
+  random: boolean,
+  units: number,
+): Piece {
   const edgeOf = (along: number, across: number) => Math.min(across, 1 - across, along, length - along)
   if (laying === "herringbone") {
     const x = Math.floor(col),
@@ -184,7 +200,12 @@ function chips(col: number, row: number, rate: number, share: number, least: num
       const u = Math.abs(dx * Math.cos(turn) + dy * Math.sin(turn)),
         v = Math.abs(dy * Math.cos(turn) - dx * Math.sin(turn)) / (1 - terrazzo.squash * hash(ci, cj, seeds.speck))
       const r = least + hash(ci, cj, seeds.row) * spread
-      const d = Math.max(u, v, (u + v) * terrazzo.corner)
+      const angle = Math.atan2(v, u) + pick * tau * terrazzo.turns
+      const rough =
+        1 +
+        Math.sin(terrazzo.oval * angle) * terrazzo.lobe +
+        Math.sin(terrazzo.facets * angle + pick * tau) * terrazzo.facet
+      const d = Math.max(u, v, (u + v) * terrazzo.corner) * rough
       const cover = smooth(clamp((r - d) / terrazzo.soft))
       if (cover > 0) return chipTones[Math.floor(pick * chipTones.length)]! * cover
     }
@@ -200,14 +221,18 @@ export function terrazzoRelief(col: number, row: number, units: number): Relief 
 }
 
 export function quartzRelief(col: number, row: number, units: number): Relief {
+  const bentCol = col + noise(col, row, quartz.warpRate, quartz.warpRate, units) * quartz.warp,
+    bentRow = row + noise(row, col, quartz.warpRate, quartz.warpRate, units) * quartz.warp
   const layer = (rate: number, amount: number, seed: number) => {
-    const [x, y] = [col * rate, row * rate]
+    const [x, y] = [bentCol * rate, bentRow * rate]
     const [i, j] = [Math.floor(x), Math.floor(y)]
     const cells = units * rate
     const [ci, cj] = [wrap(i, cells), wrap(j, cells)]
     const cx = quartz.low + hash(ci, cj, seed) * quartz.span,
       cy = quartz.low + hash(cj, ci, seed) * quartz.span
-    const cover = smooth(clamp((quartz.spot - Math.hypot(x - i - cx, y - j - cy)) / quartz.soft))
+    if (hash(cj, ci, seed ^ seeds.row) > quartz.share) return 0
+    const spot = quartz.spot * (quartz.least + (1 - quartz.least) * hash(ci, cj, seed ^ seeds.spread))
+    const cover = smooth(clamp((spot - Math.hypot(x - i - cx, y - j - cy)) / quartz.soft))
     const shade = hash(ci, cj, seed + 1)
     const value = shade > quartz.bright ? quartz.glint : (shade - 1 / 2) * 2
     return cover * value * amount

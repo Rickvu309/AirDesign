@@ -5,7 +5,7 @@ description: "Run this for a material and finish board beside a 3D kitchen islan
 
 # Finish board
 
-Run this wide House example as one slide. Two figures share the same materials. Look down on actual samples on the left and show how they meet in use on the right. Keep existing branding with `variables({})` in a styled deck.
+Run this wide House example as one slide. Two figures share the same materials. Lay physical samples on the left, lit from one side with real thickness and a soft shadow, and show how they meet in use on the right. Keep existing branding with `variables({})` in a styled deck.
 
 ```
 const v=variables({colors:{background:"#fcfaf5",background2:"#eae5dc",text:"#302d26",text2:"#655f54",accent1:"#805929",accent2:"#6b7259",accent3:"#bf9166"},fonts:{heading:"Spectral",body:"Be Vietnam Pro"}});
@@ -19,20 +19,22 @@ const samples=[
 ["WD-01","Walnut","Cabinet fronts",178,{color:"#77452d",pattern:{kind:"wood",pitch:15}}],
 ["MT-01","Brass","Bar pulls",102,{finish:"brass",color:"#dfb15b",roughness:.34,grain:{kind:"brushed",pitch:.15}}],
 ["TZ-01","Terrazzo","Kitchen floor",202,{color:"#d9cdbb",pattern:{kind:"terrazzo",pitch:2}}]];
-const materials=samples.map(([name,,,,finish])=>({name,...finish}));
+const materials=[...samples.map(([name,,,,finish])=>({name,...finish})),{name:"Backing",color:"#e6e0d5",roughness:.95}];
 const figure=(box,camera,parts)=>insert({parent:slide,kind:"block",block:"figure",box,camera,parts,studio:{materials,ground:0,light:[-.55,-.7,.7]}});
 const boards=[];
 let y=250;
 for(const [code,name,place,h] of samples){
 const cy=(590-y-h/2)/10;
-boards.push({name,material:code==="MT-01"?"WD-01":code,at:[0,cy,0],shape:{kind:"box",size:[48,h/10,1],bevel:.12}});
+const t=code==="ST-01"?2:1.8;
+boards.push({name,material:code==="MT-01"?"WD-01":code,at:[0,cy,t/2],shape:{kind:"box",size:[44,h/10-2,t],bevel:.3}});
 say("label",code,636,y+h/2-48,180,"accent1");
 say("body2",name,636,y+h/2-13,210);
 say("caption",place,636,y+h/2+26,212,"text2");
 y+=h+16;
 };
-boards.push({name:"Pull",material:"MT-01",at:[0,boards[2].at[1],1.5],shape:{kind:"cylinder",height:31,radius:1,bevel:.12},rotate:[0,90,0]});
-figure(at(110,238,500,704),{azimuth:-90,elevation:90,zoom:1.02},boards);
+boards.push({name:"Pull",material:"MT-01",at:[0,boards[2].at[1],2.8],shape:{kind:"cylinder",height:31,radius:1,bevel:.12},rotate:[0,90,0]});
+boards.push({name:"Board",material:"Backing",at:[0,0,-.4],shape:{kind:"box",size:[50,70.4,.8],bevel:.2}});
+figure(at(110,238,500,704),{azimuth:-90,elevation:90},boards);
 figure(at(815,238,1010,706),{azimuth:-59,elevation:26,zoom:.96},[
 {name:"Floor",material:"TZ-01",at:[0,0,-1],shape:{kind:"box",size:[308,210,2]}},
 {name:"Island",material:"WD-01",at:[0,0,0],shape:{kind:"island",width:230,doors:4,drawers:3,finishes:{top:"ST-01",handles:"MT-01"}}},
