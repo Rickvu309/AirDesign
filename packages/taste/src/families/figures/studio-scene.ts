@@ -15,7 +15,8 @@ import { grainOf, type Grain } from "./studio-grain.js"
 import { finishes, finishTune, markOf, type Mark } from "./studio-finish.js"
 import { patternSpec, patternOf, patternFinish, type Pattern } from "./studio-patterns.js"
 import { colorOf, readEnvironment } from "./studio-environment.js"
-import { faceId } from "./studio-anchors.js"
+import { furniture, localMesh } from "./studio-furniture.js"
+import { copyLimit, faceId } from "./studio-anchors.js"
 import { type Placement, placement } from "./studio-pin-point.js"
 import { readShadows, type Shadows } from "./studio-shadows.js"
 import { partMovers, rotation } from "./studio-pose.js"
@@ -40,7 +41,7 @@ const lighting = counts({
   mutedRoughness: 0.7,
 })
 
-const caps = counts({ copies: 512, materials: 64 })
+const caps = counts({ materials: 64 })
 const origin: Point = [0, 0, 0]
 const angle = Math.PI / figureFacts.halfTurn
 const unit = number(0, 1)
@@ -218,6 +219,7 @@ function studioOf(raw: Readonly<Record<string, unknown>>): Studio {
   const grains = new Map<number, ReturnType<typeof grainOf>>()
   const prints = new Map<number, ReturnType<typeof printOf>>()
   const inks: Surface[] = []
+  let printCount = 0
   const { screen } = studioFrame(camera)
   const placed: Placement[] = []
   for (const [id, p] of parts.entries()) {
@@ -227,7 +229,7 @@ function studioOf(raw: Readonly<Record<string, unknown>>): Studio {
     const group = groups.find((g) => g.name === p.group)
     if (p.group !== undefined && !group) return fail("groups", name + " needs a group from groups")
     const offset = group?.apart ?? origin
-    paints.push(
+    const shade = (material: Surface): Surface =>
       highlight === undefined || lit(name)
         ? material
         : {
@@ -238,8 +240,8 @@ function studioOf(raw: Readonly<Record<string, unknown>>): Studio {
             coat: 0,
             transmission: material.transmission,
             ...(material.ghost === undefined ? {} : { ghost: material.ghost }),
-          },
-    )
+          }
+    paints.push(shade(material))
     const printed = p.print === undefined ? undefined : readPrints(p.print, name, materials)
     const inkAt = (printed ?? []).map(
       (print) =>
@@ -247,13 +249,14 @@ function studioOf(raw: Readonly<Record<string, unknown>>): Studio {
         parts.length -
         1,
     )
-    if (inks.length > printCaps.perScene)
+    printCount += inkAt.length
+    if (printCount > printCaps.perScene)
       return fail("parts", `a studio scene holds ${String(printCaps.perScene)} prints`)
     const [x, y, z] = p.at === undefined ? origin : place(p.at, name + " at")
     const [sx, sy, sz] = p.scale === undefined ? ([1, 1, 1] as const) : scaleOf(p.scale, name + " scale")
     const [rx, ry, rz] = p.rotate === undefined ? origin : place(p.rotate, name + " rotate")
     const repeat = p.repeat === undefined ? undefined : record(p.repeat, "repeat", ["count", "turn", "step", "center"])
-    const count = repeat ? number(1, caps.copies, true)(repeat.count, "repeat count") : 1
+    const count = repeat ? number(1, copyLimit, true)(repeat.count, "repeat count") : 1
     const turn = repeat?.turn === undefined ? 0 : number(-model.turn, model.turn)(repeat.turn, "repeat turn")
     const [ox, oy] = repeat?.center === undefined ? origin : place(repeat.center, "repeat center")
     const [dx, dy, dz] = repeat?.step === undefined ? origin : place(repeat.step, "repeat step")
@@ -270,38 +273,44 @@ function studioOf(raw: Readonly<Record<string, unknown>>): Studio {
         [b0, b1, b2] = screen(rot(0, 1, 0)),
         [c0, c1, c2] = screen(rot(0, 0, 1))
       const [mx, my, mz] = screen(moved.place([tx, ty, tz]))
-      const { grain, pattern, mark } = paints[id]!
-      if (grain?.strength || pattern || mark) {
-        const center: Point = [mx, my, mz]
-        const axes = [
-          [a0, a1, a2],
-          [b0, b1, b2],
-          [c0, c1, c2],
-        ] as const
-        const size: Point = [sx, sy, sz]
-        const pixel = faceId(id, i) + 1
-        if (grain?.strength) grains.set(pixel, grainOf(grain, center, axes, size))
-        else if (mark) grains.set(pixel, markOf(mark, center, axes))
-        if (pattern && (pattern.strength || pattern.bump)) patterns.set(pixel, patternOf(pattern, center, axes, size))
-      }
-      if (printed)
-        prints.set(
-          faceId(id, i) + 1,
-          printOf(
-            printed,
-            inkAt,
-            [mx, my, mz],
-            [
-              [a0, a1, a2],
-              [b0, b1, b2],
-              [c0, c1, c2],
-            ],
-            [sx, sy, sz],
-          ),
-        )
       return { a0, a1, a2, b0, b1, b2, c0, c1, c2, mx, my, mz, pixel: faceId(id, i) }
     })
     placed.push(placement(copies[0]!, [sx, sy, sz]))
+    const painted = (paint: Surface, slot: number) =>
+      copies.map((copy, i) => {
+        const { a0, a1, a2, b0, b1, b2, c0, c1, c2, mx, my, mz } = copy
+        const pixel = faceId(id, i, slot)
+        const { grain, pattern, mark } = paint
+        if (grain?.strength || pattern || mark) {
+          const center: Point = [mx, my, mz]
+          const axes = [
+            [a0, a1, a2],
+            [b0, b1, b2],
+            [c0, c1, c2],
+          ] as const
+          const size: Point = [sx, sy, sz]
+          const key = pixel + 1
+          if (grain?.strength) grains.set(key, grainOf(grain, center, axes, size))
+          else if (mark) grains.set(key, markOf(mark, center, axes))
+          if (pattern && (pattern.strength || pattern.bump)) patterns.set(key, patternOf(pattern, center, axes, size))
+        }
+        if (printed)
+          prints.set(
+            pixel + 1,
+            printOf(
+              printed,
+              inkAt,
+              [mx, my, mz],
+              [
+                [a0, a1, a2],
+                [b0, b1, b2],
+                [c0, c1, c2],
+              ],
+              [sx, sy, sz],
+            ),
+          )
+        return slot ? { ...copy, pixel } : copy
+      })
     try {
       const shape = p.shape
       let phase = 0
@@ -316,14 +325,30 @@ function studioOf(raw: Readonly<Record<string, unknown>>): Studio {
         const turns = (rz * angle) / (2 * Math.PI)
         phase = (dot([x, y, z], axis) / (sz * pitch) - turns) % 1
       }
-      const local = trianglesOf(shape, Math.floor((meshBudget.triangles - used / stride) / count), phase, budget)
-      const end = used + (local.length / meshBudget.triangle) * count * stride
-      if (end > buffer.length) {
-        const grown = new Float64Array(Math.min(Math.max(end, buffer.length * 2), meshBudget.triangles * stride))
-        grown.set(buffer)
-        buffer = grown
+      const layers = new Map<Surface, typeof copies>()
+      const pieces = furniture(shape)
+      for (const piece of pieces) {
+        const paint: Surface | undefined = piece.finish ? materials.get(piece.finish) : material
+        if (!paint) return fail("parts", "finishes." + (piece.role ?? "") + " needs a material from studio.materials")
+        let layer = layers.get(paint)
+        if (!layer) {
+          const color = paint === material ? paints[id]! : shade(paint)
+          const slot = paint === material ? 0 : parts.length + inks.push(color) - 1
+          layer = painted(color, slot)
+          layers.set(paint, layer)
+        }
+        const local = localMesh(
+          piece,
+          trianglesOf(piece.shape, Math.floor((meshBudget.triangles - used / stride) / count), phase, budget),
+        )
+        const end = used + (local.length / meshBudget.triangle) * count * stride
+        if (end > buffer.length) {
+          const grown = new Float64Array(Math.min(Math.max(end, buffer.length * 2), meshBudget.triangles * stride))
+          grown.set(buffer)
+          buffer = grown
+        }
+        used = transformed(buffer, used, local, layer, sx, sy, sz)
       }
-      used = transformed(buffer, used, local, copies, sx, sy, sz)
     } catch (error) {
       if (!(error instanceof BlockPropertyError)) throw error
       return fail(error.field, name + ": " + error.message.replace(/^figure: /, ""))

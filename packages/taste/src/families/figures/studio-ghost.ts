@@ -1,6 +1,6 @@
 import { counts } from "../../tree/index.js"
 import type { Point } from "./camera.js"
-import { partAt } from "./studio-anchors.js"
+import { partAt, surfaceAt } from "./studio-anchors.js"
 import { pixel } from "./studio-depth.js"
 
 const look = counts({
@@ -85,7 +85,7 @@ export function ghostPainter(
     const id = front[i]!
     if (!id) return false
     const part = partAt(id)
-    const surface = surfaces[part]
+    const surface = surfaces[surfaceAt(id)]
     const strength = surface?.ghost
     if (strength === undefined || !surface) return false
     const p = i * pixel.rgb

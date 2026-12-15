@@ -3,7 +3,7 @@ import { counts } from "../../tree/index.js"
 import { type Studio, type Surface } from "./studio-scene.js"
 import type { Raster } from "./studio-png.js"
 import { type Pass, camera, pixel, pixelCenter, resampler, sampling, sweep } from "./studio-depth.js"
-import { anchors, partAt, spotted } from "./studio-anchors.js"
+import { anchors, partAt, spotted, surfaceAt } from "./studio-anchors.js"
 import { pinPoints } from "./studio-pin-point.js"
 import { standIn } from "./studio-stand-in.js"
 import { inkLayer } from "./studio-ink.js"
@@ -129,7 +129,7 @@ function shade(
     wz: number,
     ao: number,
     open = 1,
-    part = partAt(id),
+    part = surfaceAt(id),
     cut = false,
   ) => {
     const detail = patterns.size && !cut ? patterns.get(id)?.sample(wx, wy, wz, fine, nx, ny, nz) : undefined
@@ -186,7 +186,7 @@ function shade(
       const { mark, sheen } = ink?.marks(i, ids[i]!, glass ?? 0, wx, wy, depth[i]!, [nx, ny, nz]) ?? {}
       const pair = (x - (x % 2)) * pixel.rgb
       const capped = caps.length > 0 && caps[i] === 1
-      const ghostPixel = paintGhost !== undefined && !!glass && scene.surfaces[partAt(glass)]?.ghost !== undefined
+      const ghostPixel = paintGhost !== undefined && !!glass && scene.surfaces[surfaceAt(glass)]?.ghost !== undefined
       if (
         sample &&
         !ghostPixel &&
@@ -229,7 +229,7 @@ function shade(
         const seen = sky?.(x, y, i)
         const ao = (occlusion?.(x, y, i, nx, ny, nz) ?? 1) * (seen ? seen[0]! : 1)
         const open = seen ? seen[1]! : 1
-        lit(ids[i]!, nx, ny, nz, wx, wy, depth[i]!, ao, open, partAt(ids[i]!), capped)
+        lit(ids[i]!, nx, ny, nz, wx, wy, depth[i]!, ao, open, surfaceAt(ids[i]!), capped)
         ink?.over(mark, ids[i]!, [nx, ny, nz], wx, wy, depth[i]!, ao, open)
         for (let j = 0; j < pixel.rgb; j++) {
           if (grain && base && gloss && !(x % 2 || y % 2)) {
@@ -250,7 +250,7 @@ function shade(
         if (!ids[i]) ink?.onGlass(sheen, i, glass, wx, wy, output, 1)
         continue
       }
-      const part = partAt(glass),
+      const part = surfaceAt(glass),
         through = clear![part]!,
         { color, tint, darkest } = finishes[part]!
       const cosV = lit(

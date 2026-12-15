@@ -1,7 +1,7 @@
 import { counts, quote } from "../../tree/index.js"
 import type { Flat, Point } from "./camera.js"
 import { camera as front, sweep } from "./studio-depth.js"
-import { partAt } from "./studio-anchors.js"
+import { partAt, surfaceAt, copyId } from "./studio-anchors.js"
 import { stride, type Studio } from "./studio-scene.js"
 import { eye, pointAt, projected, seenCut, viewDepths } from "./studio-lens.js"
 import { seeThrough, showsThrough } from "./studio-ghost.js"
@@ -97,7 +97,7 @@ function fronts(scene: Studio, wanted: readonly Wanted[]) {
         y = point[1]
       if (x < left || x > right || y < top || y > bottom) continue
       const part = partAt(faces[a + corner.id]! + 1)
-      if (part !== own && clear(part)) continue
+      if (part !== own && clear(surfaceAt(faces[a + corner.id]! + 1))) continue
       const bx = px - ax,
         by = py - ay,
         cx = qx - ax,
@@ -172,7 +172,7 @@ function nearestShown(scene: Studio, part: number, wanted: Point) {
     least = Infinity
   for (let i = 0; i < ids.length; i++) {
     const own = clear(part) ? glass[i] : ids[i]
-    if (own !== part + 1) continue
+    if (!own || copyId(own - 1) !== part) continue
     const z = clear(part) ? glassDepth[i]! : depth[i]!
     const here: Point = [
       ...pointAt(lens, x0 + ((i % width) + 1 / 2) / scale, y0 + (Math.floor(i / width) + 1 / 2) / scale, z),

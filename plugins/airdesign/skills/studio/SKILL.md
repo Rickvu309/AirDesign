@@ -5,9 +5,10 @@ description: "Run this to render realistic 3D products and detailed components w
 
 # Studio
 
-See `figure` for technical drawings. Read a topic with `airdesign_read_skill({ name })` before you use its fields:
+See `figure` for technical drawings. Read topics with `airdesign_read_skill({ name })`.
 
 - `studio-shapes`: boxes, cylinders, lathes, tubes, lofts, extrudes, sweeps, springs and hollow walls, with a glass bottle.
+- `studio-furniture`: sofas, tables, beds, curtains, lamps and plants.
 - `studio-forms`: subdivided meshes, sculpted forms and terrain.
 - `studio-machined`: gears, chains, belts, threads, fasteners, holes and pockets.
 - `studio-materials`: finishes, patterns, grain and printed text.
@@ -19,12 +20,12 @@ See `figure` for technical drawings. Read a topic with `airdesign_read_skill({ n
 
 ## Reach a figure worth shipping
 
-Do these steps in order. Rename Shell to the shell that hides the action, and Tooth to the part a reader must recognise with no label. The bearing below is a field sample: do not start a slide from it.
+Rename Shell to the cover and Tooth to the part readers should recognise. The bearing only shows fields.
 
-1. Start from the closest recipe on `study` (a lesson), `products` (a launch slide), `mechanisms` (a working machine) or `construction` (a building detail). Run its script and keep its shapes. No recipe? Run an archetype: `archetype-cutaway` (a machine in a casing), `archetype-exploded` (a product in layers), `archetype-linkage` (panels or arms on pins moved by rams), `archetype-process` (stations a flow passes through), `archetype-landform`, `archetype-layers` (living layers), `archetype-branching` or `archetype-room`.
-2. Choose the view around what the reader must see. Cut through every shell: `sweep` under 360, or `{kind:"boolean",op:"subtract",shapes:[shell,{kind:"box",size:[80,40,80],at:[40,0,0]}]}` on a loft or sculpt. Enlarge the decisive part with `scale`.
+1. Keep the shapes from the closest `study`, `products`, `mechanisms` or `construction` recipe. Otherwise run `archetype-cutaway` (a machine in a casing), `archetype-exploded` (a product in layers), `archetype-linkage` (panels or arms on pins moved by rams), `archetype-process` (stations a flow passes through), `archetype-landform`, `archetype-layers` (living layers), `archetype-branching` (branching tubes) or `archetype-room` (interiors).
+2. Frame the action. Cut through each shell with `sweep` under 360, or `{kind:"boolean",op:"subtract",shapes:[shell,{kind:"box",size:[80,40,80],at:[40,0,0]}]}` on a loft or sculpt. Enlarge the decisive part with `scale`.
 3. Give each part its distinguishing detail before its finish: gear `teeth`, a spout or vessel `{kind:"tube",points:[[0,0,0],[0,0,16],[14,0,24]],radius:3.5,wall:0.5}`, folds, or chloroplast spheres. Then set `finish`, `grain` or `pattern`. A word on a product is `print:[{text:"1.7 L",size:3.5,at:[0,0,12],facing:"+y"}]`.
-4. After every insert, read `problems` and apply each `note` before the next insert.
+4. After each insert read `problems` and apply each `note`.
 5. Check labels at slide size: `screenshot` the slide and move a leader that misses its part or crosses another.
 
 ```
