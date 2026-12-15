@@ -86,10 +86,21 @@ const cameraScale = (depth: number) => {
   return base * (1 + extra)
 }
 
-export function nearness(point: Vec3, view: View): number {
-  if (view.centre === undefined) return 1
+const depthPast = (point: Vec3, centre: Vec3, view: View) => {
   const turn = turnOf(view)
-  return cameraScale(apply(turn, point)[2] - apply(turn, view.centre)[2])
+  return apply(turn, point)[2] - apply(turn, centre)[2]
+}
+
+export function nearness(point: Vec3, view: View): number {
+  const centre = view.centre
+  if (centre === undefined) return 1
+  return lensOf(f.lens, depthPast(point, centre, view))
+}
+
+export function bulk(point: Vec3, view: View): number {
+  const centre = view.centre
+  if (centre === undefined) return 1
+  return cameraScale(depthPast(point, centre, view))
 }
 
 export const flat = (point: Vec3, view: View): Flat => {

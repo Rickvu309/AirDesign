@@ -7,7 +7,7 @@ import { type Clothes, clothe } from "./garments.js"
 import { type Paint, type Piece, type Stroke, curve, evened, hull, loop, mapped } from "./ink.js"
 import { type Last, lastPoints } from "./shoe.js"
 import { type Joint, type Skeleton, sides } from "./skeleton.js"
-import { type Flat, type Vec3, type View, apply, flat, nearness, plus, project, scaled } from "./view.js"
+import { type Flat, type Vec3, type View, apply, bulk, flat, plus, project, scaled } from "./view.js"
 
 type Section = readonly number[]
 export type Loft = {
@@ -94,7 +94,7 @@ export function shapedLoft(loft: Loft, skeleton: Skeleton, view: View, girth: nu
   }
   const points = loft.sections.flatMap(([t = 0, across = 0, deep = 0, back = 0, wide = 0]) => {
     const centre = plus(plus(from.at, scaled(along, t)), drift(back, wide))
-    const near = limb ? girth * nearness(centre, view) : girth
+    const near = limb ? girth * bulk(centre, view) : girth
     const [a, d] = [across * near, deep * near]
     return ring.flatMap((turn) =>
       caps.map((cap) => {

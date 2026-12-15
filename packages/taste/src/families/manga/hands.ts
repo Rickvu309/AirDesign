@@ -2,7 +2,7 @@ import { mangaFacts as f } from "./facts.js"
 import data from "./hands.json" with { type: "json" }
 import { type Piece, type Stroke, curve, evened, hull, loop } from "./ink.js"
 import type { Placed, Side } from "./skeleton.js"
-import { type Flat, type Vec3, type View, apply, nearness, plus, project, scaled } from "./view.js"
+import { type Flat, type Vec3, type View, apply, bulk, plus, project, scaled } from "./view.js"
 
 type Curl = readonly [number, number, number]
 
@@ -76,7 +76,7 @@ type DrawnHand = Piece & { readonly front: readonly Stroke[] }
 
 export function drawHand(hand: HandShape, side: Side, { wrist, size, view, around }: HandPose): DrawnHand {
   const mirror = side === "right" ? -1 : 1
-  const sized = size * nearness(wrist.at, view)
+  const sized = size * bulk(wrist.at, view)
   const world = ([x, y, z]: Vec3): Vec3 => plus(wrist.at, apply(wrist.turn, scaled([x * mirror, y, z], sized)))
   const seen = (p: Vec3) => project(world(p), view)
   const ball = (centre: Vec3, radius: number): readonly Flat[] => {

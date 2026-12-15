@@ -37,7 +37,7 @@ import {
   touchHold,
   touchPartner,
 } from "./touch.js"
-import { type Flat, type Vec3, type View, about, apply, flat, nearness, plus, project, scaled } from "./view.js"
+import { type Flat, type Vec3, type View, about, apply, bulk, flat, plus, project, scaled } from "./view.js"
 
 export type BuildName = keyof typeof builds
 export const buildNames = Object.keys(builds) as readonly BuildName[]
@@ -307,7 +307,7 @@ export function figureOf(spec: CharacterSpec): Figure {
   const [cx, cy, cz] = project(centre, view)
   const [, , backZ] = project(plus(centre, apply(head.turn, asVec(art.rig.headBack))), view)
   const at: Flat = [cx, cy]
-  const near = nearness(centre, view)
+  const near = bulk(centre, view)
   const local = (strokes: readonly Stroke[]) => strokes.map((stroke) => moved(stroke, { scale: near, at }))
   const face = drawHead(
     {
