@@ -32,6 +32,7 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
     "color.emphasis",
     "color.rule",
     "color.logo.card",
+    ...each("color.serviceBlueprint", ["blue", "teal", "sky", "mint", "blueText", "tealText"]),
     ...["fire", "rain", "gate", "shadow", "dusk", "day"].flatMap((script) =>
       each(`color.script.${script}`, ["base", "accent", "shadow", "rim", "skyTop", "skyBottom"]),
     ),
@@ -46,7 +47,7 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
     ...each("color.window.title", ["top", "bottom", "edge", "glow", "words", "header", "accent", "mark", "markInk"]),
     "color.zoneService.badge",
   ],
-  fontFamily: each("font", ["heading", "body", "mono"]),
+  fontFamily: each("font", ["heading", "body", "mono", "serviceBlueprint"]),
   fontSize: each("size", [16, 18, 20, 22, 24, 28, 32, 36, 40, 48, 56, 64, 72, 80, 88, 96, 108, 120, 132, 144]),
   fontWeight: each("weight", ["regular", "medium", "semibold", "bold"]),
   lineHeight: each("leading", textStyles),

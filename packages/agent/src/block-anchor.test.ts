@@ -218,3 +218,30 @@ ${titled}const b = insert({ kind: "block", parent: s, ${strip}, box: { x: v["lay
     expect(frame.h).toBe(body.h)
   })
 })
+
+describe("service blueprint placement", () => {
+  const blueprint = 'block: "service-blueprint"'
+  it("uses the slide margins and leaves room for the actual title", async () => {
+    const bare = await placed(blueprint, { title: false })
+    const titled = await placed(blueprint + ', title: ""')
+    const long = await placed(blueprint + ', title: ""', {
+      title: false,
+      above:
+        'insert({ parent: s, kind: "text", textStyle: "title", text: "The customer waits three days for news while the returns team tests the kettle" })\n',
+    })
+    expect(bare.frame.y).toBeLessThan(titled.frame.y)
+    expect(titled.frame.y).toBeLessThan(long.frame.y)
+    expect(long.frame.y).toBeLessThan(long.body.y)
+    for (const { frame, ink, problems } of [bare, titled, long]) {
+      expect(problems).toEqual([])
+      expect(frame.y + frame.h).toBe(1080 - bare.frame.y)
+      expect(ink.end).toBeCloseTo(frame.y + frame.h)
+    }
+  })
+
+  it("keeps a supplied box", async () => {
+    const box = { x: 120, y: 250, w: 1680, h: 730 }
+    const { frame } = await placed(blueprint, { box: JSON.stringify(box) })
+    expect(frame).toMatchObject(box)
+  })
+})

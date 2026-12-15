@@ -1,73 +1,279 @@
 {
   "block": "service-blueprint",
-  "definition": "sha256:93f6075ae8cb876a20e0aedef1af127d0a2a370fbee8f964719dd34a06a068ae",
-  "checklist": "sha256:766736b45e7b44e2cf3e628f02cff39e8767938b1d3386b0c9cba04f01e5b68f",
+  "definition": "sha256:1074dee6987a549cd27e563ae2d0c0ef66a04cc481f26ee54db95f8f4d52a644",
+  "checklist": "sha256:ecb8c06ef1a98d148545c06c7253c89bb594d04648a3cbd8546dc40a8aaa4107",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "images": {
-    "house": "sha256:1bbc2c52b106c7b51d8911af2b79331cd2eed23be070ee79510384ddb5bc937d"
+    "house": "sha256:65bea3d02ce56ad08f98f0ba1a099bc967e97c18b94fac3e4d25984fb64c366d"
   },
   "answers": {
     "house": {
       "blueprint-title-persona": {
         "answer": "yes",
-        "evidence": "Bold title 'Refunds stall in the test queue' with subtitle 'Online shopper, returns a faulty kettle' naming the persona and the single return scenario."
+        "evidence": "Headline 'Refunds stall in the test queue' in near-black #051c2c states the finding, and the italic line beneath, 'Online shopper returns a faulty kettle', names the persona (online shopper) and the single scenario (returning a faulty kettle)."
       },
       "blueprint-phases-steps": {
         "answer": "yes",
-        "evidence": "Phase headings Ask, Send back (spanning Locker and Tracking columns) and Get refund run left to right with underlines, and the four customer actions sit in columns beneath them."
+        "evidence": "Bold phases Ask, Send back, Get refund run left to right over dark rules; Send back's rule spans two columns (Locker 1 day, Tracking 3 days), so the four customer actions Reports the fault, Drops the parcel, Waits for news, Gets the refund each sit in a column under their phase."
       },
       "blueprint-lanes": {
         "answer": "yes",
-        "evidence": "Left-hand lane labels read Customer actions, Frontstage, Backstage, Support processes top to bottom, followed by an extra Improve row at the bottom."
+        "evidence": "Right-aligned left labels run top to bottom: CUSTOMER ACTIONS, FRONTSTAGE, BACKSTAGE, SUPPORT PROCESSES, in the required order, with EVIDENCE AND TIME above and an IMPROVE row below; frontstage boxes are pale blue, backstage and support boxes mint, so the line of visibility also splits the fill colours."
       },
       "blueprint-three-lines": {
         "answer": "yes",
-        "evidence": "A dashed line under the customer row, a solid line under frontstage and a dashed line under backstage each span all four columns, labelled Line of interaction, Line of visibility and Line of internal interaction at left."
+        "evidence": "LINE OF INTERACTION (dashed, y~530), LINE OF VISIBILITY (solid, y~640) and LINE OF INTERNAL INTERACTION (dashed, wrapped onto two label lines, y~765) each run from x~458 to ~1800, across all four step columns, with bold near-black names at the left."
       },
       "blueprint-visibility-heavier": {
         "answer": "yes",
-        "evidence": "Line of visibility is a thick solid dark rule while the interaction and internal-interaction lines are thin grey dashes, so the solid heavy style is reserved for visibility."
+        "evidence": "The interaction and internal-interaction lines share one thin dark dashed pattern, while the line of visibility is a continuous, visibly thicker near-black stroke, so visibility is the only solid and heaviest boundary."
       },
       "blueprint-evidence-top": {
         "answer": "yes",
-        "evidence": "An 'Evidence and time' row (Order page 5 min, Locker 1 day, Tracking 3 days, Bank app 5 days) sits directly above each customer action card under the phase rule."
+        "evidence": "The EVIDENCE AND TIME row sits directly under the phase rules and above each customer action: Order page 5 min over Reports the fault, Locker 1 day over Drops the parcel, Tracking 3 days over Waits for news, Bank app 5 days over Gets the refund, evidence left and time right-aligned."
       },
       "blueprint-arrows": {
         "answer": "yes",
-        "evidence": "Horizontal arrows chain Reports the fault → Drops the parcel → Waits for news → Gets the refund, and vertical arrows run down each column, e.g. Drops the parcel down to Courier scans the parcel then Courier tracking."
+        "evidence": "Open chevron arrowheads chain the four customer actions left to right; Ask has a two-headed arrow across the line of interaction and blue then teal arrows down to Checks the warranty and Logs the claim; Drops the parcel drops one long blue arrow past the empty frontstage cell to Scans the parcel; in Tracking and Get refund, teal and blue arrows climb from support to frontstage and up into Waits for news and Gets the refund, returning results to the customer."
       },
       "blueprint-ownership": {
         "answer": "yes",
-        "evidence": "Grey owner sublabels under each lane name: Frontstage 'Support team', Backstage 'Operations', Support processes 'IT and finance'."
+        "evidence": "Each employee/process lane carries an italic owner under its name: FRONTSTAGE / SUPPORT TEAM, BACKSTAGE / OPERATIONS, SUPPORT PROCESSES / IT AND FINANCE, in the lane's own blue or teal."
       },
       "blueprint-legible": {
         "answer": "yes",
-        "evidence": "Card text such as 'Courier scans the parcel' fits inside its grey box, lane and line names sit in a clear left gutter, and the two-line 'Line of internal interaction' label clears the Backstage owner text; arrows only touch box edges."
+        "evidence": "Box text is about 22px at 1920 wide and never collides; arrowheads end at box edges (the tips into Waits for news and Gets the refund touch their outlines but stop short of the words), and the wrapped LINE OF INTERNAL INTERACTION label clears SUPPORT PROCESSES below it. The roughly 270px of empty band above the title is spare room, not overlap."
       },
       "blueprint-key": {
         "answer": "yes",
-        "evidence": "Top-right key shows a solid blue outline for Moment of truth (Gets the refund), a dashed outline for Unsupported moment (Waits for news) and a pale fill for Assumption (Drops the parcel)."
+        "evidence": "Top-right key matches all three marks: heavy blue outline = Moment of truth (Gets the refund), dashed outline = Unsupported moment (Waits for news), pale fill = Assumption (Drops the parcel). Weak point: the assumption swatch and box fill #f1f7fb measure only 1.08:1 against the white page, so that mark is barely visible."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each line name is vertically centred on its rule, each lane name lines up with its row of cards, and the Improve note 'Refund on the courier scan' sits under the Tracking column it refers to."
+        "evidence": "Each lane and line label sits level with its row or rule, the evidence and time pairs share a column with the action below them, and the one IMPROVE note 'Refund at scan' sits under the Tracking column, below Queues the test, so it clearly points at that step."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain wording is reused consistently: the Improve note 'Refund on the courier scan' echoes the card 'Courier scans the parcel', and 'Email confirms refund' matches the customer step 'Gets the refund'."
+        "evidence": "Words stay the same across the exhibit: the headline's 'test queue' matches 'Queues the test' and 'Tests the kettle', 'parcel' repeats in Drops, Scans and Tracks the parcel, 'claim' in Logs and Closes the claim, and 'refund' in the Get refund phase, Gets/Confirms the refund and Refund at scan."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the exhibit is a grid of rectangular action cards with lane labels left-aligned in a gutter at the slide's left."
+        "evidence": "No horizontal bars: this is a lane grid of filled action boxes, and its lane labels are right-aligned to a shared edge near x~420 beside the boxes."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Card and heading text is near-black on white, pale grey or light periwinkle fills; the mid-grey owner, line-name and key text on white appears dark enough to reach about 4.5:1."
+        "evidence": "Measured: the lowest text pair is blue #235f8d on pale-blue box #dbe9f4 at 5.49:1; teal #08655e on mint #cfeee9 is 5.62:1, grey key text #56636f on white is 6.16:1, and the title and line names #051c2c on white are 17.4:1, all above 4.5:1."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:93f6075ae8cb876a20e0aedef1af127d0a2a370fbee8f964719dd34a06a068ae",
+      "checklist": "sha256:766736b45e7b44e2cf3e628f02cff39e8767938b1d3386b0c9cba04f01e5b68f",
+      "images": {
+        "house": "sha256:1bbc2c52b106c7b51d8911af2b79331cd2eed23be070ee79510384ddb5bc937d"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "blueprint-title-persona": {
+            "answer": "yes",
+            "evidence": "Bold title 'Refunds stall in the test queue' with subtitle 'Online shopper, returns a faulty kettle' naming the persona and the single return scenario."
+          },
+          "blueprint-phases-steps": {
+            "answer": "yes",
+            "evidence": "Phase headings Ask, Send back (spanning Locker and Tracking columns) and Get refund run left to right with underlines, and the four customer actions sit in columns beneath them."
+          },
+          "blueprint-lanes": {
+            "answer": "yes",
+            "evidence": "Left-hand lane labels read Customer actions, Frontstage, Backstage, Support processes top to bottom, followed by an extra Improve row at the bottom."
+          },
+          "blueprint-three-lines": {
+            "answer": "yes",
+            "evidence": "A dashed line under the customer row, a solid line under frontstage and a dashed line under backstage each span all four columns, labelled Line of interaction, Line of visibility and Line of internal interaction at left."
+          },
+          "blueprint-visibility-heavier": {
+            "answer": "yes",
+            "evidence": "Line of visibility is a thick solid dark rule while the interaction and internal-interaction lines are thin grey dashes, so the solid heavy style is reserved for visibility."
+          },
+          "blueprint-evidence-top": {
+            "answer": "yes",
+            "evidence": "An 'Evidence and time' row (Order page 5 min, Locker 1 day, Tracking 3 days, Bank app 5 days) sits directly above each customer action card under the phase rule."
+          },
+          "blueprint-arrows": {
+            "answer": "yes",
+            "evidence": "Horizontal arrows chain Reports the fault → Drops the parcel → Waits for news → Gets the refund, and vertical arrows run down each column, e.g. Drops the parcel down to Courier scans the parcel then Courier tracking."
+          },
+          "blueprint-ownership": {
+            "answer": "yes",
+            "evidence": "Grey owner sublabels under each lane name: Frontstage 'Support team', Backstage 'Operations', Support processes 'IT and finance'."
+          },
+          "blueprint-legible": {
+            "answer": "yes",
+            "evidence": "Card text such as 'Courier scans the parcel' fits inside its grey box, lane and line names sit in a clear left gutter, and the two-line 'Line of internal interaction' label clears the Backstage owner text; arrows only touch box edges."
+          },
+          "blueprint-key": {
+            "answer": "yes",
+            "evidence": "Top-right key shows a solid blue outline for Moment of truth (Gets the refund), a dashed outline for Unsupported moment (Waits for news) and a pale fill for Assumption (Drops the parcel)."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each line name is vertically centred on its rule, each lane name lines up with its row of cards, and the Improve note 'Refund on the courier scan' sits under the Tracking column it refers to."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain wording is reused consistently: the Improve note 'Refund on the courier scan' echoes the card 'Courier scans the parcel', and 'Email confirms refund' matches the customer step 'Gets the refund'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the exhibit is a grid of rectangular action cards with lane labels left-aligned in a gutter at the slide's left."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Card and heading text is near-black on white, pale grey or light periwinkle fills; the mid-grey owner, line-name and key text on white appears dark enough to reach about 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:2f3d4442c86993491c4d0de0e0be921ae47b4b2f99fb7e07e878ab93ec2952c9",
+      "checklist": "sha256:5f41faed3d88254c79534a95db8ca7fb389423f3e8f40e4ded5c19a0c7b30560",
+      "images": {
+        "house": "sha256:dbda8d37d3fbcb028e301318021c0a76f8f875e3cdad1c25a63f92dc4e5ce660"
+      },
+      "date": "2026-12-15",
+      "answers": {
+        "house": {
+          "blueprint-title-persona": {
+            "answer": "yes",
+            "evidence": "Bold title 'Refunds stall in the test queue' states the finding; subtitle names the segment 'Online shopper' in bold and the one scenario 'returns a faulty kettle'."
+          },
+          "blueprint-phases-steps": {
+            "answer": "yes",
+            "evidence": "Phase headings Ask, Send back, Get refund run left to right over rules; Send back spans two columns (Drops the parcel, Waits for news) and each customer action sits in a column under its phase."
+          },
+          "blueprint-lanes": {
+            "answer": "yes",
+            "evidence": "Left labels read top to bottom Customer actions, Frontstage, Backstage, Support processes, each beside its own row of boxes, followed by an extra Improve row."
+          },
+          "blueprint-three-lines": {
+            "answer": "yes",
+            "evidence": "Line of interaction (dashed), Line of visibility (solid) and Line of internal interaction (dashed) each run the full width across all four columns and are named in grey at the left."
+          },
+          "blueprint-visibility-heavier": {
+            "answer": "yes",
+            "evidence": "Line of visibility is the only solid dark rule; the interaction and internal interaction lines are both dashed, so solid means visibility alone and dashed means the two interaction boundaries."
+          },
+          "blueprint-evidence-top": {
+            "answer": "yes",
+            "evidence": "An 'Evidence and time' row sits above each customer action: Order page 5 min, Locker 1 day, Tracking 3 days, Bank app 5 days, each directly over its action box."
+          },
+          "blueprint-arrows": {
+            "answer": "yes",
+            "evidence": "Right arrows chain Reports the fault, Drops the parcel, Waits for news, Gets the refund; down arrows hand off Drops the parcel to Scans the parcel to Tracks the parcel; up arrows send Queues the test to Tests the kettle to Sends the decision to Waits for news, and Transfers the funds up to Gets the refund."
+          },
+          "blueprint-ownership": {
+            "answer": "yes",
+            "evidence": "Under each lane name a grey owner line: Frontstage 'Support team', Backstage 'Operations', Support processes 'IT and finance'."
+          },
+          "blueprint-legible": {
+            "answer": "yes",
+            "evidence": "All action labels, lane names and the wrapped 'Line of internal interaction' read clearly at slide size; arrows cross the dashed and solid lines only at their shafts, and arrowheads stop at box edges, though the heads into 'Waits for news' and 'Gets the refund' sit very close to the first letter."
+          },
+          "blueprint-key": {
+            "answer": "yes",
+            "evidence": "Top-right key explains all three marks: blue outline = Moment of truth (Gets the refund), dashed border = Unsupported moment (Waits for news), pale fill = Assumption (Drops the parcel); the assumption swatch is very faint against white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Lane and line names are right-aligned directly beside the row or rule they name, and evidence/time labels sit directly above their own action box."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels reuse the title's plain words: the title's 'test queue' matches the action 'Queues the test', and 'refund' recurs in Gets the refund, Confirms the refund and Refund at first scan."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the exhibit is a grid of filled action boxes in four columns, with right-aligned lane names at the left."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black and dark grey text on white and on pale blue and pale grey-green boxes, plus the bright blue 'Refund at first scan' on white, all read as well above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:efa6a5164cbb55b475127cfaa60ba0973c50f5b76fbf1d23e51abf2a983c9840",
+      "checklist": "sha256:ecb8c06ef1a98d148545c06c7253c89bb594d04648a3cbd8546dc40a8aaa4107",
+      "images": {
+        "house": "sha256:4f274889a864039634c37ccd4853662db5c38d89f16341fb536edddac95d4c6a"
+      },
+      "date": "2026-12-15",
+      "answers": {
+        "house": {
+          "blueprint-title-persona": {
+            "answer": "yes",
+            "evidence": "Bold title 'Refunds stall in the test queue' states the finding; the subtitle names the persona in bold, 'Online shopper', and the single scenario 'returns a faulty kettle'."
+          },
+          "blueprint-phases-steps": {
+            "answer": "yes",
+            "evidence": "Phase headings Ask, Send back and Get refund run left to right over rules; Ask holds 'Reports the fault', Send back spans 'Drops the parcel' and 'Waits for news', and Get refund holds 'Gets the refund'."
+          },
+          "blueprint-lanes": {
+            "answer": "yes",
+            "evidence": "Bold lane names at the left read top to bottom: Customer actions, Frontstage, Backstage, Support processes, each with its own row of boxes, followed by an Improve row."
+          },
+          "blueprint-three-lines": {
+            "answer": "yes",
+            "evidence": "Line of interaction (dashed), line of visibility (solid) and line of internal interaction (dashed, wrapped onto two lines) each run from x=424 to the right edge across all four columns and are named in grey at the left."
+          },
+          "blueprint-visibility-heavier": {
+            "answer": "yes",
+            "evidence": "Both the line of interaction and the line of internal interaction use the same thin black dashes; only the line of visibility is a continuous, thicker solid black rule."
+          },
+          "blueprint-evidence-top": {
+            "answer": "yes",
+            "evidence": "An 'Evidence and time' row sits directly under the phase rules and above each customer action: Order page 5 min, Locker 1 day, Tracking 3 days, Bank app 5 days."
+          },
+          "blueprint-arrows": {
+            "answer": "yes",
+            "evidence": "Open blue chevron arrows chain Reports the fault > Drops the parcel > Waits for news > Gets the refund; green arrows run down from Confirms the fault and Drops the parcel to backstage and support, and up from Queues the test and Transfers the funds through to Waits for news and Gets the refund."
+          },
+          "blueprint-ownership": {
+            "answer": "yes",
+            "evidence": "Each employee or process lane has a grey owner under its name: Frontstage 'Support team', Backstage 'Operations', Support processes 'IT and finance'."
+          },
+          "blueprint-legible": {
+            "answer": "yes",
+            "evidence": "Every box label (e.g. 'Checks the warranty', 'Queues the test') sits inside its box clear of arrows, which run in the box gaps or below text; the three line names and four lane names sit in a clear left gutter with no overlap."
+          },
+          "blueprint-key": {
+            "answer": "yes",
+            "evidence": "Top-right key shows a solid blue box 'Moment of truth' (matching Gets the refund), a dashed box 'Unsupported moment' (matching Waits for news) and a pale swatch 'Assumption' (matching the lighter Drops the parcel box)."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each lane name is level with its row of boxes, each line name is level with its rule, and evidence labels sit directly above the column they describe, so the target of each label is unambiguous."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels use one plain vocabulary throughout: 'parcel' in Drops the parcel, Scans the parcel and Tracks the parcel; 'claim' in Logs the claim and Closes the claim; 'refund' in title, Get refund phase and Confirms the refund."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bar chart: the exhibit is a four-column lane grid of filled action boxes with lane names right-aligned in a left gutter."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black box text sits on pale blue and pale grey-green fills, grey line names and owners are mid-dark grey on white, and the bright blue 'Refund at first scan' is on white; all read well above 4.5:1."
+          }
+        }
+      }
+    }
+  ]
 }

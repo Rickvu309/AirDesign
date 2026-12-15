@@ -1,73 +1,196 @@
 {
   "block": "service-blueprint",
-  "definition": "sha256:93f6075ae8cb876a20e0aedef1af127d0a2a370fbee8f964719dd34a06a068ae",
-  "checklist": "sha256:766736b45e7b44e2cf3e628f02cff39e8767938b1d3386b0c9cba04f01e5b68f",
+  "definition": "sha256:1074dee6987a549cd27e563ae2d0c0ef66a04cc481f26ee54db95f8f4d52a644",
+  "checklist": "sha256:ecb8c06ef1a98d148545c06c7253c89bb594d04648a3cbd8546dc40a8aaa4107",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-14",
-  "images": {
-    "house": "sha256:1bbc2c52b106c7b51d8911af2b79331cd2eed23be070ee79510384ddb5bc937d"
-  },
-  "answers": {
-    "house": {
-      "blueprint-title-persona": {
-        "answer": "yes",
-        "evidence": "Bold title 'Refunds stall in the test queue' with subtitle 'Online shopper, returns a faulty kettle' naming the persona and the single returns scenario."
+  "date": "2026-12-15",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:93f6075ae8cb876a20e0aedef1af127d0a2a370fbee8f964719dd34a06a068ae",
+      "checklist": "sha256:766736b45e7b44e2cf3e628f02cff39e8767938b1d3386b0c9cba04f01e5b68f",
+      "images": {
+        "house": "sha256:1bbc2c52b106c7b51d8911af2b79331cd2eed23be070ee79510384ddb5bc937d"
       },
-      "blueprint-phases-steps": {
-        "answer": "yes",
-        "evidence": "Phase headings Ask, Send back (spanning two columns) and Get refund run left to right over a rule, with the four customer action boxes (Reports the fault, Drops the parcel, Waits for news, Gets the refund) in columns beneath their phase."
+      "date": "2026-12-15",
+      "answers": {
+        "house": {
+          "blueprint-title-persona": {
+            "answer": "yes",
+            "evidence": "Bold title 'Refunds stall in the test queue' with subtitle 'Online shopper, returns a faulty kettle' naming the persona and the single returns scenario."
+          },
+          "blueprint-phases-steps": {
+            "answer": "yes",
+            "evidence": "Phase headings Ask, Send back (spanning two columns) and Get refund run left to right over a rule, with the four customer action boxes (Reports the fault, Drops the parcel, Waits for news, Gets the refund) in columns beneath their phase."
+          },
+          "blueprint-lanes": {
+            "answer": "yes",
+            "evidence": "Left-hand lane names in order top to bottom: Customer actions, Frontstage, Backstage, Support processes, each with its own row of grey boxes (Agent confirms the fault, Checks the warranty, Order system and so on)."
+          },
+          "blueprint-three-lines": {
+            "answer": "yes",
+            "evidence": "Line of interaction, Line of visibility and Line of internal interaction are each named at the left and run horizontally across all four step columns, between customer and frontstage, frontstage and backstage, and backstage and support."
+          },
+          "blueprint-visibility-heavier": {
+            "answer": "yes",
+            "evidence": "The line of visibility is a thick solid dark grey rule, while the line of interaction and line of internal interaction are thin dashed lines; dashed is used only for those two, solid only for visibility."
+          },
+          "blueprint-evidence-top": {
+            "answer": "yes",
+            "evidence": "Evidence row sits above the customer action boxes in each column: Order page, Locker, Tracking, Bank app, each paired with a duration (5 min, 1 day, 3 days, 5 days)."
+          },
+          "blueprint-arrows": {
+            "answer": "yes",
+            "evidence": "Horizontal arrows link the four customer actions in order, and vertical arrows run down each column from customer action through frontstage and backstage to the support process boxes."
+          },
+          "blueprint-ownership": {
+            "answer": "yes",
+            "evidence": "Lane labels carry owners in lighter text: Frontstage - Support team, Backstage - Operations, Support processes - IT and finance."
+          },
+          "blueprint-legible": {
+            "answer": "yes",
+            "evidence": "All box text, lane names, line names and the legend are large and clear at slide size, with no overlaps; the 'Refund on the courier scan' note under Tracking sits clear of the Test log box."
+          },
+          "blueprint-key": {
+            "answer": "yes",
+            "evidence": "Legend at top right shows a thick blue outlined swatch for Moment of truth (Gets the refund), a dashed outlined swatch for Unsupported moment (Waits for news) and a pale tint swatch for Assumption (Drops the parcel)."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each lane and line name sits at the left level with its own row or rule, for example 'Backstage / Operations' beside the Checks the warranty row, so it is clear what each label names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels use plain words such as 'Customer actions', 'Frontstage', 'Support processes' and 'Moment of truth', and the same terms are used in the legend and lane names without a different synonym."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the image is a blueprint grid of rectangular action boxes in four columns with lane labels left-aligned at the left edge."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold lane names and title are near-black on white; the lighter grey line names and owner text such as 'Line of interaction' and 'Support team' are mid-dark grey on white and read clearly, and box text is dark on pale blue or light grey fills."
+          }
+        }
       },
-      "blueprint-lanes": {
-        "answer": "yes",
-        "evidence": "Left-hand lane names in order top to bottom: Customer actions, Frontstage, Backstage, Support processes, each with its own row of grey boxes (Agent confirms the fault, Checks the warranty, Order system and so on)."
-      },
-      "blueprint-three-lines": {
-        "answer": "yes",
-        "evidence": "Line of interaction, Line of visibility and Line of internal interaction are each named at the left and run horizontally across all four step columns, between customer and frontstage, frontstage and backstage, and backstage and support."
-      },
-      "blueprint-visibility-heavier": {
-        "answer": "yes",
-        "evidence": "The line of visibility is a thick solid dark grey rule, while the line of interaction and line of internal interaction are thin dashed lines; dashed is used only for those two, solid only for visibility."
-      },
-      "blueprint-evidence-top": {
-        "answer": "yes",
-        "evidence": "Evidence row sits above the customer action boxes in each column: Order page, Locker, Tracking, Bank app, each paired with a duration (5 min, 1 day, 3 days, 5 days)."
-      },
-      "blueprint-arrows": {
-        "answer": "yes",
-        "evidence": "Horizontal arrows link the four customer actions in order, and vertical arrows run down each column from customer action through frontstage and backstage to the support process boxes."
-      },
-      "blueprint-ownership": {
-        "answer": "yes",
-        "evidence": "Lane labels carry owners in lighter text: Frontstage - Support team, Backstage - Operations, Support processes - IT and finance."
-      },
-      "blueprint-legible": {
-        "answer": "yes",
-        "evidence": "All box text, lane names, line names and the legend are large and clear at slide size, with no overlaps; the 'Refund on the courier scan' note under Tracking sits clear of the Test log box."
-      },
-      "blueprint-key": {
-        "answer": "yes",
-        "evidence": "Legend at top right shows a thick blue outlined swatch for Moment of truth (Gets the refund), a dashed outlined swatch for Unsupported moment (Waits for news) and a pale tint swatch for Assumption (Drops the parcel)."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each lane and line name sits at the left level with its own row or rule, for example 'Backstage / Operations' beside the Checks the warranty row, so it is clear what each label names."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Labels use plain words such as 'Customer actions', 'Frontstage', 'Support processes' and 'Moment of truth', and the same terms are used in the legend and lane names without a different synonym."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: the image is a blueprint grid of rectangular action boxes in four columns with lane labels left-aligned at the left edge."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Bold lane names and title are near-black on white; the lighter grey line names and owner text such as 'Line of interaction' and 'Support team' are mid-dark grey on white and read clearly, and box text is dark on pale blue or light grey fills."
-      }
+      "retired": [
+        {
+          "style": "house",
+          "rule": "blueprint-title-persona",
+          "reasons": [
+            "Reviewed the previous grey cards. Opus and Grok independently reviewed the new blue and mint drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "blueprint-phases-steps",
+          "reasons": [
+            "Reviewed the previous grey cards. Opus and Grok independently reviewed the new blue and mint drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "blueprint-lanes",
+          "reasons": [
+            "Reviewed the previous grey cards. Opus and Grok independently reviewed the new blue and mint drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "blueprint-three-lines",
+          "reasons": [
+            "Reviewed the previous grey cards. Opus and Grok independently reviewed the new blue and mint drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "blueprint-visibility-heavier",
+          "reasons": [
+            "Reviewed the previous grey cards. Opus and Grok independently reviewed the new blue and mint drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "blueprint-evidence-top",
+          "reasons": [
+            "Reviewed the previous grey cards. Opus and Grok independently reviewed the new blue and mint drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "blueprint-arrows",
+          "reasons": [
+            "Reviewed the previous grey cards. Opus and Grok independently reviewed the new blue and mint drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "blueprint-ownership",
+          "reasons": [
+            "Reviewed the previous grey cards. Opus and Grok independently reviewed the new blue and mint drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "blueprint-legible",
+          "reasons": [
+            "Reviewed the previous grey cards. Opus and Grok independently reviewed the new blue and mint drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "blueprint-key",
+          "reasons": [
+            "Reviewed the previous grey cards. Opus and Grok independently reviewed the new blue and mint drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "label-identifies-target",
+          "reasons": [
+            "Reviewed the previous grey cards. Opus and Grok independently reviewed the new blue and mint drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "label-plain-terms",
+          "reasons": [
+            "Reviewed the previous grey cards. Opus and Grok independently reviewed the new blue and mint drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "label-bar-category-alignment",
+          "reasons": [
+            "Reviewed the previous grey cards. Opus and Grok independently reviewed the new blue and mint drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "label-contrast",
+          "reasons": [
+            "Reviewed the previous grey cards. Opus and Grok independently reviewed the new blue and mint drawing."
+          ],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

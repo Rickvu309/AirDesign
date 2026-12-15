@@ -1,16 +1,9 @@
 import { BlockPropertyError, counts, drawBlock, filled, items, keysOf, quote, text } from "../../../tree/index.js"
-import {
-  type Child,
-  type TemplateNode,
-  columnFrame,
-  gridFrame,
-  noPadding,
-  originBox,
-  rowFrame,
-} from "../../../tree/index.js"
-import type { Kit } from "../../../parts/index.js"
+import { type Child, columnFrame, gridFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
+import { arrow, box, separator } from "./drawing.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { type Lane, type Mark, laneKinds, markKinds, ringOf, tints, marksKey } from "./marks.js"
+import { type Lane, type Mark, laneKinds, inkOf, markKinds, tints, marksKey } from "./marks.js"
+import { words } from "./words.js"
 
 const rules = counts({ fewest: 3, most: 6, lanes: 4 })
 const advice =
@@ -19,84 +12,6 @@ const lineNames = ["Line of interaction", "Line of visibility", "Line of interna
 
 const refuse = (field: string, note: string): never => {
   throw new BlockPropertyError(field, `service-blueprint: ${note}`)
-}
-
-function box(kit: Kit, name: string, words: string, lane: Lane, mark: Mark | undefined, grow: boolean): Child {
-  const tint = tints[lane]
-  return drawBlock({
-    type: "frame",
-    name,
-    props: {
-      box: originBox(0, "{sizing.serviceBlueprint.box}"),
-      sizing: { w: "fill", h: grow ? "fill" : "fixed" },
-      layout: {
-        mode: "column",
-        gap: 0,
-        padding: {
-          t: grow ? "{space.100}" : "{space.025}",
-          r: "{space.100}",
-          b: grow ? "{space.100}" : "{space.025}",
-          l: "{space.100}",
-        },
-        align: grow ? "top-left" : "center-left",
-      },
-      fills: [
-        {
-          kind: "solid",
-          color: { var: tint.color },
-          opacity: kit.number(mark === "assumption" ? tint.pale : tint.full),
-        },
-      ],
-      ...ringOf(mark),
-    },
-    children: [
-      kit.part(
-        "label",
-        { name: `${name} words`, text: words, size: "caption" },
-        { sizing: { w: "fill", h: "hug" } },
-      ) as TemplateNode,
-    ],
-  })
-}
-
-function separator(kit: Kit, name: string, heavy: boolean): Child {
-  return rowFrame(`${name} band`, { sizing: { w: "fill", h: "hug" }, gap: "{space.300}", align: "center-left" }, [
-    kit.part(
-      "label",
-      { name: `${name} name`, text: name, size: "caption", emphasis: "muted" },
-      { box: originBox(kit.number("{sizing.serviceBlueprint.band}"), 0), sizing: { w: "fixed", h: "hug" } },
-    ),
-    drawBlock({
-      type: "shape",
-      name,
-      props: {
-        box: originBox(0, 0),
-        sizing: { w: "fill", h: "fixed" },
-        geometry: { kind: "path", d: "M0 0H1" },
-        fills: [],
-        strokes: [{ kind: "solid", color: { var: "text2" } }],
-        stroke: { weight: heavy ? "{stroke.heavy}" : "{stroke.thin}", align: "center", dash: heavy ? "solid" : "dash" },
-      },
-    }),
-  ])
-}
-
-function arrow(name: string, from: string, to: string, down: boolean, both: boolean): Child {
-  return drawBlock({
-    type: "shape",
-    name,
-    props: {
-      strokes: [{ kind: "solid", color: { var: "text2" } }],
-      stroke: { weight: "{stroke.thin}", align: "center", dash: "solid" },
-      geometry: {
-        kind: "line",
-        start: { node: from as never, site: down ? "b" : "r" },
-        end: { node: to as never, site: down ? "t" : "l" },
-        route: "straight",
-        arrows: [both ? "triangle" : "none", "triangle"],
-      },
-    },
-  })
 }
 
 const laneOf = (value: string | undefined, field: string): Lane | undefined => {
@@ -111,8 +26,9 @@ export const serviceBlueprint = defineBlock({
   evidence: ["Roles and handoffs in a workflow or experience"],
   purpose: "Show what staff and systems do behind each customer step.",
   guidance:
-    "Name one persona and one scenario. Give three to six steps in time order, each with its phase and the customer action; steps of one phase sit together. Add per step what the customer meets (evidence), its duration (time), and the frontstage, backstage and support actions; leave a cell empty when nothing happens there. Set exchange to frontstage, backstage or support when the link from the lane above goes both ways. Mark an action with marks: step (the customer action), lane, and mark as truth, unsupported or assumption. Tie each improve note to its step.",
+    "Name one persona and one scenario. Give three to six steps in time order, each with its phase and the customer action; steps of one phase sit together. Add per step what the customer meets (evidence), its duration (time), and the frontstage, backstage and support actions; leave a cell empty when nothing happens there. Handoffs go down the column by default. Set direction to up when a result goes back to the customer. Set exchange to frontstage, backstage or support when the link with the preceding action goes both ways. Mark an action with marks: step (the customer action), lane, and mark as truth, unsupported or assumption. Tie each improve note to its step. For your own steps, supply matching marks or an empty marks list.",
   layout: "grid",
+  fills: "margins",
   minimum: { w: "{sizing.serviceBlueprint.minimum.w}", h: "{sizing.serviceBlueprint.minimum.h}" },
   fitWidth: true,
   fitHeight: true,
@@ -141,9 +57,9 @@ export const serviceBlueprint = defineBlock({
           customer: "Reports the fault",
           evidence: "Order page",
           time: "5 min",
-          frontstage: "Agent confirms the fault",
+          frontstage: "Confirms the fault",
           backstage: "Checks the warranty",
-          support: "Order system",
+          support: "Logs the claim",
           exchange: "frontstage",
         },
         {
@@ -151,31 +67,33 @@ export const serviceBlueprint = defineBlock({
           customer: "Drops the parcel",
           evidence: "Locker",
           time: "1 day",
-          backstage: "Courier scans the parcel",
-          support: "Courier tracking",
+          backstage: "Scans the parcel",
+          support: "Tracks the parcel",
         },
         {
           phase: "Send back",
           customer: "Waits for news",
           evidence: "Tracking",
           time: "3 days",
-          frontstage: "Email confirms arrival",
+          frontstage: "Sends the decision",
           backstage: "Tests the kettle",
-          support: "Test log",
-          improve: "Refund on the courier scan",
+          support: "Queues the test",
+          direction: "up",
+          improve: "Refund at scan",
         },
         {
           phase: "Get refund",
           customer: "Gets the refund",
           evidence: "Bank app",
           time: "5 days",
-          frontstage: "Email confirms refund",
-          backstage: "Finance pays out",
-          support: "Payments platform",
+          frontstage: "Confirms the refund",
+          backstage: "Closes the claim",
+          support: "Transfers the funds",
+          direction: "up",
         },
       ],
       { min: rules.fewest, max: rules.most },
-      ["evidence", "time", "frontstage", "backstage", "support", "exchange", "improve"],
+      ["evidence", "time", "frontstage", "backstage", "support", "direction", "exchange", "improve"],
       advice,
     ),
     marks: items(
@@ -191,7 +109,7 @@ export const serviceBlueprint = defineBlock({
     ),
   },
   variants: [],
-  build: ({ title, persona, scenario, lanes, steps, marks }, kit, _form, _width, height) => {
+  build: ({ title, persona, scenario, lanes, steps, marks }, kit, _form, width, height) => {
     const laneNames = lanes.map(({ lane }) => lane.trim())
     if (laneNames.some((name) => name === "")) refuse("lanes", "name every lane")
     for (const { phase, customer } of steps) {
@@ -232,9 +150,11 @@ export const serviceBlueprint = defineBlock({
       evidence: step.evidence?.trim() ?? "",
       time: step.time?.trim() ?? "",
       improve: step.improve?.trim() ?? "",
+      direction: step.direction?.trim().toLowerCase() || "down",
       exchange: laneOf(step.exchange, "steps"),
     }))
-    for (const { exchange, key, cells } of given) {
+    for (const { exchange, key, cells, direction } of given) {
+      if (direction !== "up" && direction !== "down") refuse("steps", `set direction in ${quote(key)} to up or down`)
       if (exchange === "customer")
         refuse("steps", `set exchange in ${quote(key)} to the lower lane of the two-way link`)
       if (exchange !== undefined && cells[exchange] === "")
@@ -245,7 +165,16 @@ export const serviceBlueprint = defineBlock({
     const hasImprove = given.some(({ improve }) => improve !== "")
     const least = kit.number("{sizing.serviceBlueprint.minimum.h}")
     const grow = height !== undefined && height > least
+    const spare = (height ?? least) - least
+    const cellHeight = kit.number("{sizing.serviceBlueprint.box}")
+    const spacious = spare >= cellHeight
+    const span = width ?? kit.number("{layout.region.body.w}")
+    const wide = span > kit.number("{sizing.serviceBlueprint.minimum.w}")
+    const across = wide && title.trim() === "" ? markKinds.length : 2
     const band = kit.number("{sizing.serviceBlueprint.band}")
+    const roomy = span >= (band + kit.number("{space.400}")) * (given.length + 1)
+    const large = roomy && spare >= 2 * cellHeight
+    const gap = roomy ? "{space.500}" : span < band * given.length ? "{space.200}" : "{space.300}"
     const fill = { sizing: { w: "fill", h: "hug" } } as const
     const rowOf = (
       name: string,
@@ -254,7 +183,7 @@ export const serviceBlueprint = defineBlock({
       align: "top-left" | "center-left" = "top-left",
       tall = false,
     ) =>
-      rowFrame(name, { sizing: { w: "fill", h: tall ? "fill" : "hug" }, gap: "{space.300}", align }, [
+      rowFrame(name, { sizing: { w: "fill", h: tall ? "fill" : "hug" }, gap, align }, [
         head,
         ...cells.map(
           (cell, col) =>
@@ -262,13 +191,15 @@ export const serviceBlueprint = defineBlock({
             columnFrame(`${name} empty ${String(col + 1)}`, tall ? { sizing: { w: "fill", h: "fill" } } : fill, []),
         ),
       ])
-    const bandLabel = (name: string, words: string, owner = "") =>
-      columnFrame(`Band: ${name}`, { box: originBox(band, 0), sizing: { w: "fixed", h: "hug" } }, [
-        kit.part("label", { name, text: `**${words}**`, size: "small" }),
+    const bandLabel = (name: string, label: string, owner = "", lane: Lane = "customer") => {
+      const color = inkOf(kit, lane)
+      return columnFrame(`Band: ${name}`, { box: originBox(band, 0), sizing: { w: "fixed", h: "hug" } }, [
+        words(name, label, { size: "{size.24}", caps: true, bold: true, color, align: "right" }),
         ...(owner === ""
           ? []
-          : [kit.part("label", { name: `${name} owner`, text: owner, size: "caption", emphasis: "muted" })]),
+          : [words(`${name} owner`, owner, { size: "{size.24}", italic: true, caps: true, color, align: "right" })]),
       ])
+    }
     const groups = phases.reduce<{ readonly phase: string; readonly from: number; readonly count: number }[]>(
       (found, phase, step) => {
         const last = found.at(-1)
@@ -286,7 +217,7 @@ export const serviceBlueprint = defineBlock({
           sizing: { w: "fill", h: "hug" },
           columns: [{ px: band }, ...given.map(() => ({ fr: 1 }) as const)],
           rows: ["hug"],
-          gap: "{space.300}",
+          gap,
         },
         groups.map(({ phase, from, count }, group) =>
           drawBlock({
@@ -300,56 +231,48 @@ export const serviceBlueprint = defineBlock({
               stroke: { weight: "{stroke.thin}", align: "inside", dash: "solid", sides: { b: "{stroke.thin}" } },
             },
             children: [
-              kit.part("label", {
-                name: `Phase name: ${phaseKeys[group]!}`,
-                text: `**${phase}**`,
-                size: "small",
-              }) as TemplateNode,
+              words(`Phase name: ${phaseKeys[group]!}`, phase, { size: large ? "{size.28}" : "{size.24}", bold: true }),
             ],
           }),
         ),
       ),
     ]
-    if (hasEvidence || hasTime) {
-      const named = hasEvidence && hasTime ? "Evidence and time" : hasEvidence ? "Evidence" : "Time"
+    const together = wide && !spacious && hasTime && hasEvidence
+    const detail = { size: "{size.24}", color: inkOf(kit, "customer") } as const
+    const times = given.map(({ key, time }) =>
+      time === ""
+        ? undefined
+        : words(`Time: ${key}`, time, { ...detail, hug: together, align: together ? "right" : "left" }),
+    )
+    if (hasTime && !together) rows.push(rowOf("Duration", bandLabel("Time", "Time"), times))
+    if (hasEvidence) {
+      const label = together ? "Evidence and time" : "Evidence"
       rows.push(
         rowOf(
           "Evidence",
-          bandLabel(named, named),
-          given.map(({ key, evidence, time }) =>
-            evidence === "" && time === ""
-              ? undefined
-              : rowFrame(`Evidence: ${key}`, { ...fill, gap: "{space.100}" }, [
-                  ...(evidence === ""
-                    ? []
-                    : [kit.part("label", { name: `Seen: ${key}`, text: evidence, size: "caption" }, fill)]),
-                  ...(time === ""
-                    ? []
-                    : [
-                        kit.part(
-                          "label",
-                          { name: `Time: ${key}`, text: time, size: "caption", emphasis: "muted", align: "right" },
-                          { sizing: { w: "hug", h: "hug" } },
-                        ),
-                      ]),
-                ]),
-          ),
+          bandLabel(label, label),
+          given.map(({ key, evidence }, col) => {
+            const seen = evidence === "" ? undefined : words(`Seen: ${key}`, evidence, detail)
+            const time = times[col]
+            if (!together || !time) return seen
+            return rowFrame(`Evidence: ${key}`, { ...fill, gap: "{space.100}" }, seen ? [seen, time] : [time])
+          }),
         ),
       )
     }
     const name = (lane: Lane, key: string) => `${laneNames[laneKinds.indexOf(lane)]!}: ${key}`
     for (const [order, lane] of laneKinds.entries()) {
-      if (order > 0) rows.push(separator(kit, lineNames[order - 1]!, order === 2))
+      if (order > 0) rows.push(separator(kit, lineNames[order - 1]!, order === 2, gap))
       rows.push(
         rowOf(
           `Lane: ${laneNames[order]!}`,
-          bandLabel(`Lane: ${laneNames[order]!}`, laneNames[order]!, lanes[order]!.owner?.trim() ?? ""),
+          bandLabel(`Lane: ${laneNames[order]!}`, laneNames[order]!, lanes[order]!.owner?.trim() ?? "", lane),
           given.map(({ key, cells }, col) =>
             cells[lane] === ""
               ? undefined
-              : box(kit, name(lane, key), cells[lane], lane, marked.get(`${lane} ${String(col)}`), grow),
+              : box(kit, name(lane, key), cells[lane], lane, marked.get(`${lane} ${String(col)}`), grow, large),
           ),
-          grow ? "top-left" : "center-left",
+          "center-left",
           grow,
         ),
       )
@@ -360,9 +283,7 @@ export const serviceBlueprint = defineBlock({
           "Improve",
           bandLabel("Improve", "Improve"),
           given.map(({ key, improve }) =>
-            improve === ""
-              ? undefined
-              : kit.part("label", { name: `Improve: ${key}`, text: improve, size: "caption" }, fill),
+            improve === "" ? undefined : words(`Improve: ${key}`, improve, { ...detail, bold: true }),
           ),
         ),
       )
@@ -374,30 +295,25 @@ export const serviceBlueprint = defineBlock({
             `Next: ${given[step]!.key} to ${key}`,
             name("customer", given[step]!.key),
             name("customer", key),
-            false,
-            false,
+            "next",
+            "customer",
           ),
         ),
-      ...given.flatMap(({ key, cells, exchange }) => {
-        const filledLanes = laneKinds.filter((lane) => cells[lane] !== "")
-        return filledLanes
-          .slice(1)
-          .map((lane, step) =>
-            arrow(
-              `Link: ${key} ${filledLanes[step]!} to ${lane}`,
-              name(filledLanes[step]!, key),
-              name(lane, key),
-              true,
-              exchange === lane,
-            ),
-          )
+      ...given.flatMap(({ key, cells, exchange, direction }) => {
+        const actions = laneKinds.filter((lane) => cells[lane] !== "")
+        return actions.slice(1).map((lane, step) => {
+          const above = actions[step]!
+          const way = exchange === lane ? "both" : direction === "up" ? "up" : "down"
+          const [from, to] = way === "up" ? [lane, above] : [above, lane]
+          return arrow(`Link: ${key} ${from} to ${to}`, name(from, key), name(to, key), way, from)
+        })
       }),
     ]
     const used = markKinds.flatMap((kind) => {
       const spot = [...marked].find(([, each]) => each === kind)?.[0]
       return spot === undefined ? [] : [{ kind, tint: tints[spot.split(" ")[0] as Lane] }]
     })
-    const legend: Child[] = used.length === 0 ? [] : [marksKey(kit, used)]
+    const legend: Child[] = used.length === 0 ? [] : [marksKey(kit, used, across)]
     return columnFrame(
       "Service blueprint",
       {
@@ -408,17 +324,19 @@ export const serviceBlueprint = defineBlock({
       [
         rowFrame("Blueprint top", { sizing: { w: "fill", h: "hug" }, gap: "{space.300}" }, [
           columnFrame("Blueprint heading", { sizing: { w: "fill", h: "hug" }, gap: "{space.050}" }, [
-            ...(title.trim() === "" ? [] : [kit.part("label", { name: "Title", text: `**${title}**`, size: "minor" })]),
-            kit.part("label", {
-              name: "Persona and scenario",
-              text: `${persona.trim()}, ${scenario.trim()}`,
-              size: "caption",
-              emphasis: "muted",
+            ...(title.trim() === "" ? [] : [words("Title", title, { size: spacious ? "{size.48}" : "{size.28}" })]),
+            words("Persona and scenario", `${persona.trim()} ${scenario.trim()}`, {
+              size: "{size.24}",
+              italic: true,
             }),
           ]),
           ...legend,
         ]),
-        columnFrame("Blueprint", { sizing: { w: "fill", h: grow ? "fill" : "hug" }, gap: "{space.050}" }, rows),
+        columnFrame(
+          "Blueprint",
+          { sizing: { w: "fill", h: grow ? "fill" : "hug" }, gap: spacious ? "{space.100}" : "{space.050}" },
+          rows,
+        ),
         ...arrows,
       ],
     )

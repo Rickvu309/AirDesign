@@ -8,10 +8,11 @@ const { theme } = styles.find(({ id }) => id === "consulting")!
 
 type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 
-function drawn(props: object, format = 0) {
+function drawn(props: object, format = 0, room = {}) {
   const { size } = formats[format]!
-  const tree = block("service-blueprint", props, { theme, size })
+  const tree = block("service-blueprint", props, { theme, size, room })
   const grown = doom.doomFromTree({ theme, size, slides: [{ children: [tree] }] })
+  const nodes = new Map<string, doom.Node>()
   const boxes = new Map<string, Box>()
   const strokes = new Map<string, { readonly weight: number; readonly dash: string }>()
   const walk = (resolved: readonly doom.Resolved[], at: { readonly x: number; readonly y: number }) => {
@@ -20,6 +21,7 @@ function drawn(props: object, format = 0) {
       const layer = grown.doom.nodes.get(node.id as doom.NodeId)!
       const name = doom.propOf(layer, "name") ?? ""
       boxes.set(name, box)
+      nodes.set(name, layer)
       const stroke = doom.propOf(layer, "stroke") as { weight: number; dash: string } | undefined
       if (stroke !== undefined) strokes.set(name, stroke)
       walk(node.children, box)
@@ -28,6 +30,7 @@ function drawn(props: object, format = 0) {
   walk(doom.resolveSlide(grown.doom, grown.slides[0]!, estimate), { x: 0, y: 0 })
   return {
     text: JSON.stringify(tree),
+    node: (name: string) => nodes.get(name)!,
     box: (name: string) => boxes.get(name),
     stroke: (name: string) => strokes.get(name),
     problems: () => doom.layoutProblems(grown.doom, [grown.slides[0]!], estimate, problemRules),
@@ -49,6 +52,21 @@ describe("service-blueprint", () => {
     expect(blueprint.problems()).toEqual([])
   })
 
+  it("groups visible work in blue and internal work in mint with distinct owner labels", () => {
+    const map = drawn({})
+    const fill = (name: string) => doom.propOf(map.node(name), "fills")?.[0]
+    const text = (name: string) => doom.propOf(map.node(name), "text")?.spans[0]
+    const customer = fill("Customer actions: Reports the fault")
+    const backstage = fill("Backstage: Reports the fault")
+    expect(customer).toEqual(fill("Frontstage: Reports the fault"))
+    expect(backstage).toEqual(fill("Support processes: Reports the fault"))
+    expect(customer).not.toEqual(backstage)
+    expect(text("Lane: Backstage")).toMatchObject({ font: "Montserrat", bold: true, case: "upper" })
+    expect(text("Lane: Backstage owner")).toMatchObject({ font: "Montserrat", italic: true })
+    expect(text("Backstage: Reports the fault words")?.color).toEqual(text("Lane: Backstage")?.color)
+    expect(text("Lane: Customer actions")?.color).not.toEqual(text("Lane: Backstage")?.color)
+  })
+
   it("draws the line of visibility solid and heavier than the two dashed lines", () => {
     const blueprint = drawn({})
     const [interaction, visibility, internal] = lines.map((line) => blueprint.stroke(line)!)
@@ -56,6 +74,19 @@ describe("service-blueprint", () => {
     expect(interaction!.dash).toBe("dash")
     expect(internal!.dash).toBe("dash")
     expect(visibility!.weight).toBeGreaterThan(interaction!.weight)
+  })
+
+  it("uses an open head at each receiving end and keeps the arrows as strong as the visibility line", () => {
+    const map = drawn({})
+    const next = "Next: Drops the parcel to Waits for news"
+    const both = "Link: Reports the fault customer to frontstage"
+    const back = "Link: Gets the refund support to backstage"
+    for (const link of [next, both, back]) {
+      expect(map.stroke(link)?.weight).toBe(map.stroke("Line of visibility")!.weight)
+      expect(doom.propOf(map.node(link), "geometry")).toMatchObject({
+        arrows: [link === both ? "arrow" : "none", "arrow"],
+      })
+    }
   })
 
   it("leaves an empty cell empty and still links the actions around it", () => {
@@ -84,7 +115,35 @@ describe("service-blueprint", () => {
     { phase: "Fix", customer: "Gets a new kettle" },
   ]
 
+  it.each([0, 1])("lines up time and evidence above each action in format %i", (format) => {
+    const map = drawn({ title: "" }, format, { h: format === 0 ? 830 : 680 })
+    const time = map.box("Time: Waits for news")!
+    const seen = map.box("Seen: Waits for news")!
+    const action = map.box("Customer actions: Waits for news")!
+    expect(time.y + time.h).toBeLessThanOrEqual(seen.y)
+    expect(seen.y + seen.h).toBeLessThanOrEqual(action.y)
+    expect(time.x).toBe(action.x)
+    expect(seen.x).toBe(action.x)
+    expect(map.box("Improve: Waits for news")!.x).toBe(action.x)
+    expect(map.problems()).toEqual([])
+  })
+
+  it("routes a result from support up to the customer across a blank lane", () => {
+    const result = drawn({
+      steps: [...steps.slice(0, 2), { ...steps[2], support: "Sends a replacement", direction: "up" }],
+      marks: [],
+    })
+    expect(doom.propOf(result.node("Link: Gets a new kettle support to customer"), "geometry")).toMatchObject({
+      start: { node: result.node("Support processes: Gets a new kettle").id, site: "t" },
+      end: { node: result.node("Customer actions: Gets a new kettle").id, site: "b" },
+      arrows: ["none", "arrow"],
+    })
+    expect(result.box("Time")).toBeUndefined()
+    expect(result.box("Evidence")).toBeUndefined()
+  })
+
   it.each([
+    ["an unknown handoff direction", { steps: [{ ...steps[0], direction: "left" }, ...steps.slice(1)] }, "direction"],
     ["a lane with no name", { lanes: [{ lane: "" }, { lane: "B" }, { lane: "C" }, { lane: "D" }] }, /name every lane/],
     ["a step with no action", { steps: [...steps, { phase: "Fix", customer: " " }] }, /customer action/],
     ["a step with no phase", { steps: [...steps, { phase: "", customer: "Rates it" }] }, /phase/],
