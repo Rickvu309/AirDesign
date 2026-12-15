@@ -78,9 +78,14 @@ describe("a figure a person studies", () => {
       { on: "Handle hub", label: "Handle turns the screw" },
       { on: "Bench plate", label: "Bolted to the bench" },
     ]
-    const { minW, minH } = (
-      block("figure", { ...viseScene, pins }, deck).props as { sizing: { minW: number; minH: number } }
-    ).sizing
+    const sizingAt = (room?: { readonly w: number }) =>
+      (
+        block("figure", { ...viseScene, pins }, { ...deck, ...(room && { room }) }).props as {
+          sizing: { minW: number; minH: number }
+        }
+      ).sizing
+    const { minW } = sizingAt()
+    const { minH } = sizingAt({ w: minW })
     const laid = laidBlock("figure", { ...viseScene, pins }, { ...deck, room: { w: minW, h: minH } })
     expect(laid.problems).toEqual([])
     const figure = laid.boxes.get("Figure")!
@@ -90,6 +95,34 @@ describe("a figure a person studies", () => {
       expect(label.x + label.w).toBeLessThanOrEqual(figure.x + figure.w)
       expect(label.y + label.h).toBeLessThanOrEqual(figure.y + figure.h + 0.5)
     }
+  })
+
+  it("fits a named figure in an 800 px box beside a board, with its labels in one column", () => {
+    const pins = [
+      { on: "Moving jaw", label: "Clamps the work" },
+      { on: "Lead screw", label: "One turn moves the jaw 2 mm" },
+      { on: "Fixed jaw", label: "Fixed jaw" },
+      { on: "Handle hub", label: "Handle turns the screw" },
+      { on: "Bench plate", label: "Bolted to the bench" },
+    ]
+    const room = { w: 800, h: 640 }
+    const sizing = (block("figure", { ...viseScene, pins }, { ...deck, room }).props as { sizing: { minW: number } })
+      .sizing
+    expect(sizing.minW).toBeLessThanOrEqual(room.w)
+    const laid = laidBlock("figure", { ...viseScene, pins }, { ...deck, room })
+    expect(laid.problems).toEqual([])
+    const figure = laid.boxes.get("Figure")!
+    expect(figure.w).toBeLessThanOrEqual(room.w)
+    const labels = pins.map(({ on }) => laid.boxes.get(`Label: ${on}`)!)
+    expect(new Set(labels.map(({ x }) => x)).size).toBe(1)
+    for (const label of labels) {
+      expect(label.x).toBeGreaterThanOrEqual(figure.x)
+      expect(label.x + label.w).toBeLessThanOrEqual(figure.x + figure.w)
+      expect(label.y + label.h).toBeLessThanOrEqual(figure.y + figure.h + 0.5)
+    }
+    const byTop = labels.toSorted((a, b) => a.y - b.y)
+    for (let at = 1; at < byTop.length; at++)
+      expect(byTop[at]!.y).toBeGreaterThanOrEqual(byTop[at - 1]!.y + byTop[at - 1]!.h)
   })
 
   it("leaves out the label of a part hidden at this angle and keeps each other label on its own part", () => {
