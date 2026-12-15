@@ -5,6 +5,7 @@ import { define } from "./define.js"
 import { draw } from "./draw.js"
 import { find } from "./find.js"
 import { findings } from "./findings.js"
+import { floorPlan } from "./floor-plan.js"
 import { get } from "./get.js"
 import { group } from "./group.js"
 import { icons } from "./icons.js"
@@ -39,6 +40,7 @@ export const operations = {
   draw,
   find,
   findings,
+  floorPlan,
   get,
   group,
   icons,

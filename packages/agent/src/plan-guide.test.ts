@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
-import { guide, hitsOf } from "@airdesign/taste"
+import { floorPlan, guide, hitsOf } from "@airdesign/taste"
 import { describe, expect, it } from "vitest"
 import vm from "node:vm"
 
@@ -73,14 +73,22 @@ function page() {
       swings: Swing[]
       footprint: { area: number }
       total: number
-      paths: { d: string; fill?: string }[]
-      locator: { paths: { d: string; fill?: string }[]; viewBox: number[] }
+      paths: { d: string; fill?: string; strokeWidth?: number }[]
+      locator: { paths: { d: string; fill?: string; strokeWidth?: number }[]; viewBox: number[] }
       keys: { code: string; x: number; y: number }[]
       labels: { text: string }[]
     }
     rooms?: { name: string; outline: number[][] }[]
   } = {}
-  vm.createContext(context)
+  vm.createContext(
+    Object.assign(context, {
+      floorPlan: (fields: Parameters<typeof floorPlan>[0]) => {
+        const result = floorPlan(fields)
+        if ("note" in result) throw new Error(result.note)
+        return result
+      },
+    }),
+  )
   vm.runInContext(`${script.slice(0, at)}\nthis.plan=plan;this.rooms=rooms;`, context)
   return { script, context }
 }
@@ -94,6 +102,130 @@ describe("the furnished plan guide", () => {
         .map((hit) => hit.unit.name)
       expect(names, query).toContain("plan")
     }
+  })
+
+  it("opens the garage without a swing and shows the parked car", () => {
+    const { plan } = page().context
+    const garage = {
+      name: "Garage",
+      outline: [
+        [0, 0],
+        [0, 6],
+        [6, 6],
+        [6, 0],
+      ],
+      doors: [{ kind: "garage", wall: 1, at: 0.5, width: 5 }],
+    }
+    const empty = plan!([garage])
+    expect(empty.swings).toEqual([])
+    const parked = plan!([{ ...garage, furniture: [{ kind: "car", at: [1.5, 3], size: [1.8, 4.6] }] }])
+    expect(parked.locator.paths.length).toBeGreaterThan(empty.locator.paths.length)
+    expect(parked.footprint).toEqual(empty.footprint)
+  })
+
+  it("keeps a threshold at the front door and a continuous sill on the facade", () => {
+    const { plan } = page().context
+    const entry = plan!([
+      {
+        name: "Entry",
+        outline: [
+          [0, 0],
+          [0, 4],
+          [6, 4],
+          [6, 0],
+        ],
+        doors: [{ kind: "front", wall: 1, at: 1, width: 1 }],
+        windows: [{ wall: 3, at: 1, width: 4 }],
+      },
+    ])
+    expect(entry.swings).toMatchObject([{ hx: 1, hy: 4, into: true }])
+    expect(entry.locator.paths).toContainEqual(expect.objectContaining({ d: "M1 4L2 4L2 4.2L1 4.2Z" }))
+    expect(entry.locator.paths).toContainEqual(expect.objectContaining({ d: "M5 -0.1L1 -0.1" }))
+  })
+
+  it("turns the ascent arrow with the stair and dashes treads beyond the cut", () => {
+    const { plan } = page().context
+    const flight = (kind: string, size: number[], turn: number) =>
+      plan!([
+        {
+          name: "Hall",
+          outline: [
+            [0, 0],
+            [0, 6],
+            [6, 6],
+            [6, 0],
+          ],
+          furniture: [{ kind, at: [3, 3], size, turn }],
+        },
+      ]).locator.paths
+    const straight = flight("stair", [1, 4], 90)
+    const bent = flight("stairL", [3, 3], 0)
+    for (const paths of [straight, bent]) {
+      expect(paths).toContainEqual(expect.objectContaining({ dash: "dash" }))
+      expect(paths.filter((p) => p.strokeWidth === 0.025)).toHaveLength(2)
+    }
+    expect(straight).toContainEqual(expect.objectContaining({ d: "M1.12 3L4.8 3" }))
+    expect(bent).toContainEqual(expect.objectContaining({ d: "M2 4.38L2 2L4.3 2" }))
+    expect(() => flight("stairL", [1, 4], 0)).toThrow(/size.*landing/)
+  })
+
+  it("checks the outer lot separately from the clear floor and dimensions every room", () => {
+    const { plan, rooms } = page().context
+    const inside = plan!(rooms!, { lot: [9.95, 8], clearArea: 70 })
+    expect(inside.keys[0]).toMatchObject({ size: "5.90 × 3.20 m" })
+    expect(() => plan!(rooms!, { lot: [9.75, 7.8] })).toThrow(/lot.*9.95.*8.*outline/)
+    expect(() => plan!(rooms!, { clearArea: 79.6 })).toThrow(/clearArea.*70.*wall/)
+  })
+
+  it("keeps windows off a party wall and every shared part of a wall", () => {
+    const { plan } = page().context
+    const room = {
+      name: "Hall",
+      outline: [
+        [0, 0],
+        [0, 5],
+        [4, 5],
+        [4, 0],
+      ],
+      doors: [{ kind: "front", wall: 0, at: 0.5, width: 1 }],
+    }
+    const side = {
+      name: "Side",
+      outline: [
+        [4.1, 0],
+        [4.1, 2],
+        [6, 2],
+        [6, 0],
+      ],
+    }
+    const windowAt = (wall: number, at: number) => ({ ...room, windows: [{ wall, at, width: 1 }] })
+    expect(() => plan!([windowAt(2, 2.5), side])).toThrow(/windows.*outside/)
+    expect(() => plan!([windowAt(2, 0.5), side])).not.toThrow()
+    expect(() => plan!([windowAt(1, 1)], { street: "left", party: ["top", "bottom"] })).toThrow(/windows.*party/)
+  })
+
+  it("marks both street entrances and refuses missing or misplaced doors", () => {
+    const { plan } = page().context
+    const options = { street: "bottom" }
+    const room = {
+      name: "Bay",
+      outline: [
+        [0, 0],
+        [0, 6],
+        [6, 6],
+        [6, 0],
+      ],
+      furniture: [{ kind: "car", at: [2, 3], size: [1.8, 4.6] }],
+    }
+    const front = { kind: "front", wall: 1, at: 4, width: 1 },
+      garage = { kind: "garage", wall: 1, at: 0.2, width: 3.2 }
+    expect(() => plan!([room], options)).toThrow(/doors.*front/)
+    expect(() => plan!([{ ...room, doors: [front] }], options)).toThrow(/doors.*garage/)
+    expect(() => plan!([{ ...room, doors: [front, { ...garage, wall: 0 }] }], options)).toThrow(
+      /garage.*street.*bottom/,
+    )
+    const drawn = plan!([{ ...room, doors: [front, garage] }], options)
+    expect(drawn.labels.map((l) => l.text)).toEqual(expect.arrayContaining(["Front entry", "Overhead door 3.20 m"]))
   })
 
   it("keeps the room number clear of the inside corner of an L-shaped hall", () => {
@@ -148,6 +280,21 @@ describe("the furnished plan guide", () => {
     expect(view.locator.viewBox).toEqual([0, 0, 9.95, 8])
     expect(view.locator.paths.length).toBeLessThan(view.paths.length)
     expect(() => plan!(rooms!, { camera: [4, 1] })).toThrow(/camera.*turn/)
+  })
+
+  it.each([
+    ["terrace", 12.5, 6.2],
+    ["garage", 14.5, 10.5],
+  ] as const)("fits the %s to the requested outside dimensions", async (layout, w, h) => {
+    const session = { agent: layout, mint: () => layout }
+    const created = await callTool("airdesign_execute", { script: "createDeck()" }, session, host)
+    const script = page()
+      .script.replace("layout='apartment'", "layout='" + layout + "'")
+      .replace(/const lot=.*?, \[L,D\]/, "const lot=" + JSON.stringify([w, h]) + ", [L,D]")
+    const made = await callTool("airdesign_execute", { deck: created.fields.deck, script }, session, host)
+    expect(made.ok, JSON.stringify(made.fields).slice(0, 500)).toBe(true)
+    expect(made.fields.problems).toEqual([])
+    expect(made.fields.result).toMatchObject({ footprint: { w, h, area: w * h } })
   })
 
   it("draws the sample from outline areas, with swings that stay apart", { timeout: scriptLimits.ms }, async () => {
@@ -238,6 +385,6 @@ describe("the furnished plan guide", () => {
         ],
         {},
       ),
-    ).toThrow(/door\.at/)
+    ).toThrow(/doors\[0\]\.at.*width/)
   })
 })

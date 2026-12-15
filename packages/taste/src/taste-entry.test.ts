@@ -30,6 +30,7 @@ describe("the taste entry", () => {
       "findKinds",
       "fitAt",
       "fitMeasure",
+      "floorPlan",
       "formats",
       "growthOf",
       "guide",
