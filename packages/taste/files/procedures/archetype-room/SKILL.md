@@ -5,7 +5,7 @@ description: "Run this to draw a room or home interior in 3D for a client: a liv
 
 # Room
 
-Run the whole script. Set `room` to "living", "bedroom", "kitchen" (island) or "dining". For a bed wall or a second view set `eye=true`. Keep the cutaway for dimensions and labels.
+Run the whole script. Set `room` to "living", "bedroom", "kitchen" (island) or "dining". For a bed wall or a second view set `eye=true`. Keep the cutaway for dimensions and labels. For a top-lit room set `skylight=true`: a glazed opening in the ceiling lets a high sun fall on the room as a pool of daylight.
 
 - Start from the measured plan. Use cm. Facing each wall from inside, measure `at` from its centre, positive right. `near` cuts front and right walls. A plan or section needs its own scale, openings and dimensions.
 - Point `sun` toward the window. Keep the ceiling and full walls with `seen:false` behind the cut so they still block light. See `studio-light`.
@@ -16,6 +16,7 @@ Run the whole script. Set `room` to "living", "bedroom", "kitchen" (island) or "
 ```
 const room="living";
 const eye=false;
+const skylight=false;
 const W=500,D=400,H=270,T=12;
 const dining=room==="dining",kitchen=dining||room==="kitchen",sleep=room==="bedroom";
 const near=eye?H:24;
@@ -65,7 +66,9 @@ const finishes=door?{handles:"Brass",frame:"Dark"}:{glass:"Glass"};
 add(name,door?"Oak":"Dark",{kind,width,height,depth:T,finishes},[...spot(at,-T/2),sill],{rotate:[0,0,t]});
 };
 };
-add("Ceiling","Ceiling",box(W+2*T,D+2*T,6),[0,0,H+3],{seen:eye});
+const sky=rect(40,200,30,150),lid=rect(-W/2-T,W/2+T,-D/2-T,D/2+T);
+add("Ceiling","Ceiling",skylight?{kind:"extrude",outline:lid,holes:[{outline:sky}],height:6,bevel:0}:box(W+2*T,D+2*T,6),[0,0,skylight?H:H+3],{seen:eye});
+if (skylight) add("Skylight","Glass",{kind:"extrude",outline:sky,height:1,bevel:0},[0,0,H+5],{seen:eye});
 const turn=t=>({rotate:[0,0,t]});
 const pendant=(x,y,z,width=52)=>{
 add("Ceiling track","Ceiling",box(x+W/2,4,2),[(x-W/2)/2,y,H-1]);
@@ -130,7 +133,7 @@ const dim=(a,b,value)=>({from:{on:"Floor slab",at:a},to:{on:"Floor slab",at:b},v
 const dimensions=[dim([-W/2,D/2+T,z],[W/2,D/2+T,z],W/100),dim([-W/2-T,-D/2,z],[-W/2-T,D/2,z],D/100)];
 const camera=eye?{eye:kitchen?[232,-190,150]:[sleep?220:-197,0,130],azimuth:kitchen?-45:sleep?0:180,elevation:kitchen?17:11,lens:kitchen?21:26}:{azimuth:-55,elevation:32};
 insert({kind:"block",block:"figure",parent:slide,box:{x:m,y:top+titleH+u,w,h:v["layout.region.body.y"]+v["layout.region.body.h"]-top-titleH},parts,pins,camera,
-studio:{materials,dimensions:eye?[]:dimensions,ground:0.17,exposure:eye&&kitchen?0.76:1,room:{sun:[sleep?0.56:-0.48,1,0.64],sky:2}}});
+studio:{materials,dimensions:eye?[]:dimensions,ground:0.17,room:{sun:skylight?[0.3,0.4,1]:[sleep?0.56:-0.48,1,0.64],sky:2}}});
 ```
 
 Price the rooms with `product-list`: it adds every line, room and the total. Give each item a `picture`, an https address or a hash. Over 10 items, list one room per slide with `rooms:["Kitchen"]`. `view:"rooms"` gives the budget by room.

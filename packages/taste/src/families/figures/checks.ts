@@ -29,6 +29,7 @@ export type FigureProblem = Found & {
     | "figure-poking"
     | "figure-arrow-buried"
     | "figure-pin-off"
+    | "figure-view-blocked"
 }
 
 type Body = SolidPart | RoundPart

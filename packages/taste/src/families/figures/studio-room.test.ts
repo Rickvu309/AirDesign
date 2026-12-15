@@ -81,6 +81,26 @@ describe("studio room light", () => {
     expect(lamp.median).toBeGreaterThan(120)
   }, 60_000)
 
+  it("keeps a dark wood floor dark under pale walls instead of lifting it to the walls' tone", () => {
+    const painted = (color: string) =>
+      floorLight(
+        rasterize(
+          readStudio({
+            studio: {
+              materials: materials.map((each) => (each.name === "Floor" ? { ...each, color } : each)),
+              room: { sun },
+            },
+            camera: plan,
+            parts: shell,
+          }),
+          "print",
+        ),
+      )
+    const deep = painted(testTheme.colors.negative)
+    const pale = painted(testTheme.colors.background)
+    expect(deep.median).toBeLessThan(pale.median * 0.6)
+  }, 120_000)
+
   it("refuses room values with the field and the fix", () => {
     expect(refusal({ room: [1, 2] })).toMatch(/studio room is an object \{ sun, sky \}/)
     expect(refusal({ room: { sun: [0, 1, -0.2] } })).toMatch(/studio room sun .* z is above 0/)

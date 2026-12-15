@@ -134,7 +134,12 @@ function surfaces(raw: unknown) {
   return byName
 }
 
-const glazing = surfaces([{ name: "Pane", finish: "glass" }]).get("Pane")!
+const fitted = surfaces([
+  { name: "Pane", finish: "glass" },
+  { name: "Metal", finish: "steel" },
+])
+const glazing = fitted.get("Pane")!
+const metalRoles = new Set(["handles", "hardware", "sink"])
 
 export const stride = model.faceStride
 export type Faces = Float64Array
@@ -361,7 +366,14 @@ function studioOf(raw: Readonly<Record<string, unknown>>): Studio {
       const pieces = furniture(shape)
       for (const piece of pieces) {
         const pane = piece.role === "glass" && isRecord(shape) && (shape.kind === "window" || shape.kind === "shower")
-        const paint: Surface | undefined = piece.finish ? materials.get(piece.finish) : pane ? glazing : material
+        const fitting = !piece.finish && piece.role !== undefined && metalRoles.has(piece.role)
+        const paint: Surface | undefined = piece.finish
+          ? materials.get(piece.finish)
+          : pane
+            ? glazing
+            : fitting
+              ? fitted.get("Metal")
+              : material
         if (!paint) return fail("parts", "finishes." + (piece.role ?? "") + " needs a material from studio.materials")
         let layer = layers.get(paint)
         if (!layer) {

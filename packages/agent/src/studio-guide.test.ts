@@ -41,6 +41,7 @@ describe("the studio guide pages", () => {
       "figure-arrow-buried",
       "drawing-small",
       "figure-pin-off",
+      "figure-view-blocked",
     ])
       expect(studio).toContain(`\`${code}\`: `)
   })

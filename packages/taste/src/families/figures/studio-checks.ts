@@ -9,6 +9,7 @@ import { withoutPointers } from "./studio-pointers.js"
 import { seated } from "./studio-seat.js"
 import { studioView } from "./studio-view.js"
 import { arrowHeadProblems, pokeProblems } from "./studio-assembly.js"
+import { blockingProblems } from "./studio-blocking.js"
 
 const grid = counts({
   cells: 96,
@@ -418,8 +419,13 @@ function arrowsIn(scene: Studio, kinds: readonly string[]) {
 }
 
 export function studioRead(shown: Studio, assembled: Studio, kinds: readonly string[]) {
+  const view = studioView(shown)
   return {
-    geometry: [...studioChecks(withoutPointers(assembled, kinds), kinds), ...arrowsIn(assembled, kinds)],
-    view: studioView(shown),
+    geometry: [
+      ...studioChecks(withoutPointers(assembled, kinds), kinds),
+      ...arrowsIn(assembled, kinds),
+      ...blockingProblems(shown, view.shares, kinds),
+    ],
+    view,
   }
 }

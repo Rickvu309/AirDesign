@@ -243,6 +243,12 @@ function productsFrame(props: ListProps, kit: Kit): readonly Child[] {
   const roomy = listed <= listRules.roomy
   const pictureW: Size = roomy ? "{sizing.productList.picture.large.w}" : "{sizing.productList.picture.small.w}"
   const pictureH: Size = roomy ? "{sizing.productList.picture.large.h}" : "{sizing.productList.picture.small.h}"
+  const lines = rooms.flatMap((room) => room.lines)
+  const kept = columnOrder.filter(
+    (name) =>
+      (name !== "Size" || lines.some(({ size }) => size !== "")) &&
+      (name !== "Finish" || lines.some(({ code }) => code !== "")),
+  )
   const restShares = (
     [
       "{layout.region.productList.item}",
@@ -252,7 +258,9 @@ function productsFrame(props: ListProps, kit: Kit): readonly Child[] {
       "{layout.region.productList.each}",
       "{layout.region.productList.cost}",
     ] as const
-  ).map((name) => kit.number(name))
+  )
+    .filter((_, at) => kept.includes(columnOrder[at]!))
+    .map((name) => kit.number(name))
   const restFr = restShares.reduce((sum, each) => sum + each, 0)
   const roomFr = kit.number("{layout.region.productList.room}")
   const outer = gridOf(shared([roomFr, restFr]), gutter, (kind) => ({
@@ -272,9 +280,11 @@ function productsFrame(props: ListProps, kit: Kit): readonly Child[] {
     kit.part("cell", { name, text: words, ...more }, place)
   const figure = (value: Money | undefined) => (value === undefined ? "" : moneyWords(value, digits))
   const pictureSpace = pictured ? [blank("Picture", pictureW, 0, at(0))] : []
-  const column = (name: Column) => at(first + columnOrder.indexOf(name))
+  const column = (name: Column) => at(first + kept.indexOf(name))
+  const shownCells = (cells: readonly (readonly [Column, Child])[]) =>
+    cells.filter(([name]) => kept.includes(name)).map(([, each]) => each)
   const head = (name: Column, words: string, end = false) =>
-    cell(name, words, column(name), { role: "head", ...(end ? { align: "end" } : {}) })
+    [name, cell(name, words, column(name), { role: "head", ...(end ? { align: "end" } : {}) })] as const
   const header = ruledHeading(
     kit,
     "Header",
@@ -286,12 +296,14 @@ function productsFrame(props: ListProps, kit: Kit): readonly Child[] {
         "Columns",
         [
           ...pictureSpace,
-          head("Item", "Item"),
-          head("Size", "Size"),
-          head("Finish", "Finish"),
-          head("Qty", "Qty", true),
-          head("Each", "Each", true),
-          head("Cost", props.unit.trim(), true),
+          ...shownCells([
+            head("Item", "Item"),
+            head("Size", "Size"),
+            head("Finish", "Finish"),
+            head("Qty", "Qty", true),
+            head("Each", "Each", true),
+            head("Cost", props.unit.trim(), true),
+          ]),
         ],
         at(1),
       ),
@@ -324,12 +336,14 @@ function productsFrame(props: ListProps, kit: Kit): readonly Child[] {
       const size = roomy ? {} : { role: "compact" }
       return lineGrid(`Line: ${key}`, [
         ...photo,
-        cell("Item", each.name, column("Item"), size),
-        cell("Size", each.size, column("Size"), size),
-        cell("Finish", each.code, column("Finish"), size),
-        cell("Qty", String(each.quantity), column("Qty"), { ...size, ...end }),
-        cell("Each", figure(each.price), column("Each"), { ...size, ...end }),
-        cell("Cost", figure(each.cost), column("Cost"), { ...size, ...end }),
+        ...shownCells([
+          ["Item", cell("Item", each.name, column("Item"), size)],
+          ["Size", cell("Size", each.size, column("Size"), size)],
+          ["Finish", cell("Finish", each.code, column("Finish"), size)],
+          ["Qty", cell("Qty", String(each.quantity), column("Qty"), { ...size, ...end })],
+          ["Each", cell("Each", figure(each.price), column("Each"), { ...size, ...end })],
+          ["Cost", cell("Cost", figure(each.cost), column("Cost"), { ...size, ...end })],
+        ]),
       ])
     }
     return tableRow(

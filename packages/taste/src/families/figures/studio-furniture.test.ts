@@ -131,3 +131,12 @@ describe("furniture dimensions in centimetres", () => {
     [{ kind: "bed", length: 1 }, /depth.*length/],
   ] as const)("refuses %o with a repair", (shape, error) => expect(() => piece(shape)).toThrow(error))
 })
+
+describe("fittings with no finish of their own", () => {
+  it("draws a kitchen's handles, tap and sink in steel, not in the cabinet's wood", () => {
+    const metal = (scene: ReturnType<typeof piece>) => scene.surfaces.filter(({ metalness }) => metalness === 1).length
+    expect(metal(piece({ kind: "kitchen" }))).toBe(1)
+    expect(metal(piece({ kind: "kitchen", finishes: { handles: "Oak", hardware: "Oak", sink: "Oak" } }))).toBe(0)
+    expect(metal(piece({ kind: "sofa" }))).toBe(0)
+  })
+})

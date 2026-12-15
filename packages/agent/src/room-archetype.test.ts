@@ -117,6 +117,17 @@ describe("the room archetype", () => {
     expect(parts.find((part) => part.name === "Front wall")?.material).toBe("Wall")
   })
 
+  it("opens a glazed skylight in the ceiling under a high sun", { timeout: scriptLimits.ms }, async () => {
+    const { room, parts } = await drawn(script().replace("const skylight=false;", "const skylight=true;"))
+    const named = (name: string) => parts.find((part) => part.name === name)!
+    const ceiling = named("Ceiling")
+    expect(ceiling.shape.holes).toHaveLength(1)
+    expect(ceiling.seen).toBe(false)
+    expect(named("Skylight").material).toBe("Glass")
+    expect(named("Skylight").at[2]).toBeGreaterThan(ceiling.at[2]!)
+    expect(room.sun[2]).toBeGreaterThan(Math.hypot(room.sun[0]!, room.sun[1]!))
+  })
+
   it.each([
     ["bedroom", "bed"],
     ["kitchen", "island"],

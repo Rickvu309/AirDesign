@@ -65,6 +65,30 @@ describe("the product list", () => {
     ])
   })
 
+  it("leaves out the size and finish columns when no product on the slide fills them", () => {
+    const bare = (item: typeof sofa) => ({
+      room: item.room,
+      name: item.name,
+      quantity: item.quantity,
+      price: item.price,
+    })
+    const { rows } = drawn({ unit: "Million VND", items: [bare(sofa), bare(stool)] })
+    expect(rows.map(({ texts }) => texts)).toEqual([
+      ["Room", "Item", "Qty", "Each", "Million VND"],
+      ["Living room", "Subtotal 62.0", "Linen sofa", "1", "62.0", "62.0"],
+      ["Kitchen", "Subtotal 12.6", "Oak stool", "3", "4.2", "12.6"],
+      ["Total", "74.6"],
+    ])
+    expect(drawn({ unit: "Million VND", items: [{ ...bare(sofa), code: "FB-01" }] }).rows[0]!.texts).toEqual([
+      "Room",
+      "Item",
+      "Finish",
+      "Qty",
+      "Each",
+      "Million VND",
+    ])
+  })
+
   it("leaves the picture column out when no product has a picture", () => {
     expect(drawn({ unit: "Million VND", items: [sofa, stool] }).pictures).toEqual([])
   })
