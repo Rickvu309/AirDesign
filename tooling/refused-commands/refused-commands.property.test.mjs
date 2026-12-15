@@ -31,6 +31,8 @@ const allowed = [
   "git commit --verbose -m x",
   "git push origin x",
   "git log --grep stash",
+  "git stash list",
+  "git stash show -p stash@{1}",
   "kill 123",
   "ps aux",
   "gh pr view 1",

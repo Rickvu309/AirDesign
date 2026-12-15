@@ -41,19 +41,21 @@ for (const command of [
   "git stash",
   "git stash pop",
   "git stash -u",
+  "git stash -m kept",
+  "git stash -- apps/web",
   "git stash push -m 'mine' -- apps/web",
-  "cd x && git stash list",
-  "git stash list | head",
+  "git stash clear",
+  "git stash save wip",
+  "git stash branch other",
   "git -C /home/quanvm/wt/shapes stash apply stash@{0}",
   "git status; git stash; git rebase origin/main; git stash pop",
   "out=$(git stash create)",
   "git fetch && (git stash && git pull)",
-  "git stash show -p stash@{1}\n",
-  'echo "$(git stash list)"',
   "git stash -q && git stash apply -q && git checkout origin/main -- src/editor/slide-menu.tsx",
   "git stash push -q packages/render/src/passage.tsx; uptime; git stash pop -q; git diff --stat",
   'git stash store -m "kept" 1f61382c02ad2c5597a5ba9be631df6458f62ca4',
   "git stash drop stash@{1} && git stash list | head -2",
+  "git stash list && git stash pop",
 ]) {
   same(`a stash is refused: ${JSON.stringify(command)}`, kindOf(command), "stash")
 }
@@ -153,6 +155,14 @@ for (const command of [
   'git commit -m "$(cat <<\'EOF\'\nRefuse "git commit -n" and "git stash" for agents\n\nEOF\n)"',
   "cat > brief.md <<'EOF'\n## Hard limits\n- No `--no-verify`. Keep work in progress as commits (the git stash is shared).\nEOF\necho ok",
   "git reflog refs/stash",
+  "git stash list",
+  "git stash show",
+  "git stash show -p stash@{1}",
+  "cd x && git stash list",
+  "git stash list | head",
+  'echo "$(git stash list)"',
+  "git stash list && git status",
+  "git -C /home/quanvm/wt/shapes stash show",
   "git diff 1f61382c^1 1f61382c",
   "",
 ]) {
@@ -167,6 +177,11 @@ const stash = refusedCommand("git stash")
 same("a stash refusal says every worktree shares the stash", /shares one `git stash`/.test(stash.message), true)
 same("a stash refusal names the commit to keep work in", /git commit -m wip/.test(stash.message), true)
 same("a stash refusal says how to read an old entry", /git reflog refs\/stash/.test(stash.message), true)
+same(
+  "a stash refusal names git stash list and git stash show",
+  /git stash list/.test(stash.message) && /git stash show/.test(stash.message),
+  true,
+)
 same(
   "a kill refusal names the own-runs stop",
   /verify-airdesign\.mjs stop/.test(refusedCommand("pkill -f vite").message),

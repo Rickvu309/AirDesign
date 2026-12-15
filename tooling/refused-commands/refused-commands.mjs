@@ -237,7 +237,7 @@ const gitRefusal = (args) => {
     } else index += 1
   }
   const [subcommand, ...rest] = args.slice(index)
-  if (subcommand === "stash") return refusals.stash
+  if (subcommand === "stash" && rest[0] !== "list" && rest[0] !== "show") return refusals.stash
   if (subcommand === "commit" && (hooksEmptied || commitSkipsHooks(rest))) return refusals.commit
   if (subcommand === "push" && deletesGreen(rest)) return refusals.green
   if (subcommand === "push" && (hooksEmptied || rest.some(skipsHooks))) return refusals.push
@@ -332,7 +332,7 @@ const refusals = {
   stash: {
     kind: "stash",
     message:
-      "Refused: every worktree shares one `git stash`, so another agent can pop or drop your entry. Keep work in progress as a commit with `git commit -m wip`, then rebase or switch branches. To read an old entry, run `git reflog refs/stash` and `git diff <hash>^1 <hash>`.",
+      "Refused: every worktree shares one `git stash`, so another agent can pop or drop your entry. Keep work in progress as a commit with `git commit -m wip`, then rebase or switch branches. To read an old entry, run `git stash list` or `git stash show`, or `git reflog refs/stash` and `git diff <hash>^1 <hash>`.",
   },
 }
 
