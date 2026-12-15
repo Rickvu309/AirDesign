@@ -89,6 +89,35 @@ describe("studio pin at a point", () => {
     expect(pinOf(moved)).not.toEqual(pinOf(plain))
   })
 
+  it("names a hidden point's replacement clear of the part that hides it", () => {
+    const rug = { name: "Rug", material: "Red", shape: { kind: "box", size: [200, 160, 2] }, at: [0, 0, 1] }
+    const table = { name: "Table", material: "Blue", shape: { kind: "box", size: [80, 60, 30] }, at: [10, 0, 17] }
+    const pinned = (at: readonly number[]) =>
+      readStudio({
+        studio: { materials },
+        camera: { azimuth: 35, elevation: 35 },
+        parts: [rug, table],
+        pins: [{ on: "Rug", label: "Wool rug", at }],
+      })
+    const [note] = pinPointNotes(pinned([10, 0, 1]))
+    const [, near] = note!.match(/Pin at (\[[^\]]+\])/)!
+    const moved = pinned(JSON.parse(near!) as number[])
+    expect(pinPointNotes(moved)).toEqual([])
+    const { bitmap, low, high, pins } = rasterize(moved, "print")
+    const scale = bitmap.width / (high[0] - low[0])
+    const [cx, cy] = [(pins[0]!.point[0] - low[0]) * scale, (pins[0]!.point[1] - low[1]) * scale]
+    const reach = bitmap.width * 0.02
+    const blue = (x: number, y: number) => {
+      const i = (Math.round(y) * bitmap.width + Math.round(x)) * 4
+      const [r, , b] = [bitmap.pixels[i]!, bitmap.pixels[i + 1]!, bitmap.pixels[i + 2]!]
+      return b > r + 40
+    }
+    for (let a = 0; a < 16; a++) {
+      const turn = (a / 16) * 2 * Math.PI
+      expect(blue(cx + reach * Math.cos(turn), cy + reach * Math.sin(turn)), `ring ${String(a)}`).toBe(false)
+    }
+  })
+
   it("sees a point on a section cap and not one the section cuts away", () => {
     const section = { at: [0, 0, 0], toward: [1, 0, 0], whole: [] }
     const cut = (at: readonly number[]) =>

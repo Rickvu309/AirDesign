@@ -6,7 +6,7 @@ import { stride, type Studio } from "./studio-scene.js"
 import { eye, pointAt, projected, seenCut, viewDepths } from "./studio-lens.js"
 import { seeThrough, showsThrough } from "./studio-ghost.js"
 
-const spot = counts({ depth: 0.005, grid: 400, places: 1000 })
+const spot = counts({ depth: 0.005, grid: 400, places: 1000, clear: 10 })
 const corner = counts({ b: 6, c: 12, id: 18 })
 
 type Axes = {
@@ -148,8 +148,7 @@ export function pinPoints(scene: Studio): readonly (Flat | undefined)[] {
 const rounded = (value: number) => Math.round(value * spot.places) / spot.places
 const written = (point: Point) => `[${point.map((value) => String(rounded(value) || 0)).join(", ")}]`
 
-function nearestShown(scene: Studio, part: number, wanted: Point) {
-  const clear = clearOf(scene)
+function shownPass(scene: Studio) {
   const lens = opened(scene)
   const seen = eye(scene.lens)
   const frame = scene.lens && {
@@ -167,12 +166,75 @@ function nearestShown(scene: Studio, part: number, wanted: Point) {
     frame,
   )
   if (lens) viewDepths(lens, [pass.depth, pass.glassDepth])
+  return pass
+}
+
+type Shown = ReturnType<typeof shownPass>
+
+function occluders({ ids, depth, width, height, x0, x1, y0, y1 }: Shown, part: number) {
+  const slack = Math.max(x1 - x0, y1 - y0) * spot.depth
+  const mark = new Uint8Array(ids.length)
+  for (let y = 0, i = 0; y < height; y++)
+    for (let x = 0; x < width; x++, i++) {
+      if (!ids[i] || partAt(ids[i]!) === part) continue
+      for (let dy = -1; dy <= 1 && !mark[i]; dy++)
+        for (let dx = -1; dx <= 1; dx++) {
+          const [nx, ny] = [x + dx, y + dy]
+          if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue
+          const j = ny * width + nx
+          if (ids[j] && partAt(ids[j]!) === part && depth[i]! > depth[j]! + slack) {
+            mark[i] = 1
+            break
+          }
+        }
+    }
+  return mark
+}
+
+function clearance(pass: Shown, mark: Uint8Array) {
+  const { width, height } = pass
+  const far = new Float32Array(mark.length).fill(Infinity)
+  const reach = (i: number, j: number, step: number) => {
+    if (far[j]! + step < far[i]!) far[i] = far[j]! + step
+  }
+  for (let y = 0, i = 0; y < height; y++)
+    for (let x = 0; x < width; x++, i++) {
+      if (mark[i]) far[i] = 0
+      if (x > 0) reach(i, i - 1, 1)
+      if (y > 0) {
+        reach(i, i - width, 1)
+        if (x > 0) reach(i, i - width - 1, Math.SQRT2)
+        if (x < width - 1) reach(i, i - width + 1, Math.SQRT2)
+      }
+    }
+  for (let y = height - 1, i = mark.length - 1; y >= 0; y--)
+    for (let x = width - 1; x >= 0; x--, i--) {
+      if (x < width - 1) reach(i, i + 1, 1)
+      if (y < height - 1) {
+        reach(i, i + width, 1)
+        if (x < width - 1) reach(i, i + width + 1, Math.SQRT2)
+        if (x > 0) reach(i, i + width - 1, Math.SQRT2)
+      }
+    }
+  return far
+}
+
+function nearestShown(scene: Studio, pass: Shown, part: number, wanted: Point) {
+  const clear = clearOf(scene)
+  const lens = opened(scene)
   const { ids, depth, width, x0, y0, scale, front: glass, glassDepth } = pass
+  const room = clearance(pass, occluders(pass, part))
+  const own = (i: number) => {
+    const id = clear(part) ? glass[i] : ids[i]
+    return id !== undefined && id > 0 && copyId(id - 1) === part
+  }
+  let widest = 0
+  for (let i = 0; i < ids.length; i++) if (own(i)) widest = Math.max(widest, room[i]!)
+  const need = Math.min(spot.clear, widest)
   let best: Point | undefined,
     least = Infinity
   for (let i = 0; i < ids.length; i++) {
-    const own = clear(part) ? glass[i] : ids[i]
-    if (!own || copyId(own - 1) !== part) continue
+    if (!own(i) || room[i]! < need) continue
     const z = clear(part) ? glassDepth[i]! : depth[i]!
     const here: Point = [
       ...pointAt(lens, x0 + ((i % width) + 1 / 2) / scale, y0 + (Math.floor(i / width) + 1 / 2) / scale, z),
@@ -186,14 +248,16 @@ function nearestShown(scene: Studio, part: number, wanted: Point) {
 
 export function pinPointNotes(scene: Studio): readonly string[] {
   const exact = pinPoints(scene)
+  if (scene.pins.every(({ at }, index) => at === undefined || exact[index] !== undefined)) return []
+  const pass = shownPass(scene)
   return scene.pins.flatMap(({ on, at }, index) => {
     if (at === undefined || exact[index] !== undefined) return []
     const part = scene.names.indexOf(on)
-    const near = nearestShown(scene, part, scene.places[part]!.at(at))
+    const near = nearestShown(scene, pass, part, scene.places[part]!.at(at))
     const lead = `The point ${written(at)} pinned on ${quote(on)} is hidden or off its surface at this angle, so its dot falls back to where ${quote(on)} shows.`
     return [
       near
-        ? `${lead} Pin at ${written(near)}, the nearest point of ${quote(on)} that shows, or turn the camera.`
+        ? `${lead} Pin at ${written(near)}, the nearest point of ${quote(on)} that shows clear of the parts in front, or turn the camera.`
         : `${lead} No point of ${quote(on)} shows: turn the camera.`,
     ]
   })
