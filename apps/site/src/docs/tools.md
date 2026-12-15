@@ -207,6 +207,7 @@ Input:
 | `air-mode` | AirDesign's way of making slides. Read it before any deck work: it sends you to a playbook and names the principles, rules and procedures to read. |
 | `edit-slides` | Read when the person asks to change one or more named slides. |
 | `from-template` | Read when the person names a template to build a deck from, by its name or its link. |
+| `interior-concept` | Read when the person asks for a multi-slide interior concept deck or a client presentation for a home or apartment. |
 | `new-deck` | Read when the person asks for a new deck from a brief, notes, data or a document. |
 | `redesign-deck` | Read when the person hands you an existing deck to fix, tidy, shorten or make look better. |
 | `restyle` | Read when the person asks to change a deck's brand, colours, fonts or style. |

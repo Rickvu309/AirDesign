@@ -1,0 +1,48 @@
+---
+name: finish-board
+description: "Run this for a material and finish board beside a 3D kitchen island or room view."
+---
+
+# Finish board
+
+Run this wide House example as one slide. Two figures share the same materials. Look down on actual samples on the left and show how they meet in use on the right. Keep existing branding with `variables({})` in a styled deck.
+
+```
+const v=variables({colors:{background:"#fcfaf5",background2:"#eae5dc",text:"#302d26",text2:"#655f54",accent1:"#805929",accent2:"#6b7259",accent3:"#bf9166"},fonts:{heading:"Spectral",body:"Be Vietnam Pro"}});
+const slide=insert({kind:"slide"});
+const at=(x,y,w,h)=>({x,y,w,h});
+const say=(textStyle,text,x,y,w,color="text",lines=1)=>insert({parent:slide,kind:"text",textStyle,text,color,box:at(x,y,w,lines*Math.ceil(v["text."+textStyle].fontSize*v["text."+textStyle].lineHeight))});
+say("label","KITCHEN FINISHES",120,76,680,"accent1");
+say("title","Walnut and brass below a pale quartz top",120,125,1680);
+const samples=[
+["ST-01","Quartz","Worktop",150,{color:"#ede8dd",pattern:{kind:"quartz",pitch:1}}],
+["WD-01","Walnut","Cabinet fronts",178,{color:"#77452d",pattern:{kind:"wood",pitch:15}}],
+["MT-01","Brass","Bar pulls",102,{finish:"brass",color:"#dfb15b",roughness:.34,grain:{kind:"brushed",pitch:.15}}],
+["TZ-01","Terrazzo","Kitchen floor",202,{color:"#d9cdbb",pattern:{kind:"terrazzo",pitch:2}}]];
+const materials=samples.map(([name,,,,finish])=>({name,...finish}));
+const figure=(box,camera,parts)=>insert({parent:slide,kind:"block",block:"figure",box,camera,parts,studio:{materials,ground:0,light:[-.55,-.7,.7]}});
+const boards=[];
+let y=250;
+for(const [code,name,place,h] of samples){
+const cy=(590-y-h/2)/10;
+boards.push({name,material:code==="MT-01"?"WD-01":code,at:[0,cy,0],shape:{kind:"box",size:[48,h/10,1],bevel:.12}});
+say("label",code,636,y+h/2-48,180,"accent1");
+say("body2",name,636,y+h/2-13,210);
+say("caption",place,636,y+h/2+26,212,"text2");
+y+=h+16;
+};
+boards.push({name:"Pull",material:"MT-01",at:[0,boards[2].at[1],1.5],shape:{kind:"cylinder",height:31,radius:1,bevel:.12},rotate:[0,90,0]});
+figure(at(110,238,500,704),{azimuth:-90,elevation:90,zoom:1.02},boards);
+figure(at(815,238,1010,706),{azimuth:-59,elevation:26,zoom:.96},[
+{name:"Floor",material:"TZ-01",at:[0,0,-1],shape:{kind:"box",size:[308,210,2]}},
+{name:"Island",material:"WD-01",at:[0,0,0],shape:{kind:"island",width:230,doors:4,drawers:3,finishes:{top:"ST-01",handles:"MT-01"}}},
+{name:"Bowl",material:"MT-01",at:[52,-6,90],shape:{kind:"lathe",profile:[[0,0],[0,8],[2,10],[10,19],[10,18],[2,8],[2,0]]}},
+{name:"Vessel",material:"ST-01",at:[-65,10,90],shape:{kind:"lathe",profile:[[0,0],[0,7],[6,10],[20,8],[25,4],[34,4]],wall:.6}}]);
+say("caption","3D finish study. Compare physical samples in the kitchen before ordering.",120,966,1680,"text2");
+```
+
+## Adapt the board
+
+- Read `studio-materials` and `studio-fixtures`. Keep grain and speckle at real scale in centimetres. Show a brass pull on the door finish. For a room use `PL-01` plaster with `pattern:{kind:"concrete",pitch:60,strength:.25}`, `WD-01` oak floor with `pattern:{kind:"planks",pitch:18}`, or `TL-01` glazed tile with `pattern:{kind:"tile",pitch:7.5,laying:"bond"}`. Use the matching view from `archetype-room`.
+- Size samples by surface area. For measured faces multiply the available height after gutters by each face’s share of the total area. Give very small hardware its own detail on the joinery as shown. Keep the floor low. For a different set change the pull and its backing together.
+- Keep each code beside its sample and on the product list. Name the finish, location, maker and reference when supplied. Prefer the person's actual supplier images at full opacity for approvals. Keep illustrative renders labelled and check physical samples in daylight.
