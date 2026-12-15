@@ -1,10 +1,19 @@
 import { BlockPropertyError, choice, filled, keysOf, text, counts, quote } from "../../../tree/index.js"
 import { type Post, posts } from "../../../org-posts.js"
 import { orgChartComparisonSample } from "./comparison-sample.js"
-import { type Child, type LayoutFrame, columnFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
+import {
+  type Child,
+  type LayoutFrame,
+  columnFrame,
+  drawBlock,
+  noPadding,
+  originBox,
+  rowFrame,
+} from "../../../tree/index.js"
 import { sourceLine } from "../../../families/charts/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
+import { bustFrame } from "../../../families/peeps/bust.js"
 
 const rules = counts({ posts: 30, ranks: 5 })
 
@@ -75,22 +84,44 @@ const postWidth = { minW: "{sizing.post}", maxW: "{sizing.post}" } as const
 
 type KeyOf = (post: Post) => string
 
+function blankFace(name: string, side: number): Child {
+  return drawBlock({
+    type: "shape",
+    name,
+    props: {
+      geometry: { kind: "rect" },
+      box: originBox(side, side),
+      sizing: { w: "fixed", h: "fixed" },
+      fills: [],
+    },
+  })
+}
+
 function box(kit: Kit, post: Post, key: string, place: { readonly rank?: number; readonly h: "fill" | "hug" }): Child {
-  return kit.part(
+  const person = shownPerson(post)
+  const named = person !== ""
+  const graph = place.rank === undefined ? {} : { graph: { rank: place.rank } }
+  const node = kit.part(
     "node",
     {
-      name: key,
+      name: named ? `${key} role` : key,
       text: roleOf(post),
       textPart: "label",
-      does: shownPerson(post),
+      does: person,
       size: "detail",
       align: "center",
       outline: post.vacant === true ? "dashed" : "solid",
     },
-    {
-      sizing: { w: "fill", h: place.h, ...postWidth },
-      ...(place.rank === undefined ? {} : { graph: { rank: place.rank } }),
-    },
+    named ? { sizing: { w: "fill", h: place.h } } : { sizing: { w: "fill", h: place.h, ...postWidth }, ...graph },
+  )
+  if (!named) return node
+  const side = Math.round(kit.number("{sizing.avatar.small}") * 0.75)
+  const face =
+    person === "Vacant" ? blankFace(`${key} face`, side) : bustFrame(`${key} face`, person, side, kit.lightOnDark)
+  return columnFrame(
+    key,
+    { sizing: { w: "fill", h: place.h, ...postWidth }, gap: "{space.050}", align: "top-center", ...graph },
+    [face, node],
   )
 }
 
@@ -165,7 +196,7 @@ export const orgChart = defineBlock({
   evidence: ["Reporting lines, owners or handoffs"],
   purpose: "Show who reports to whom in a reporting tree.",
   guidance:
-    "Give one head post, or select comparison and give two heads in current, then proposed order. Nest reports under each head, up to five ranks and thirty posts per tree. Name a person in every post of a rank or in none. Mark an empty post vacant, and an adviser who manages no one staff to draw it beside its manager.",
+    "Give one head post, or select comparison and give two heads in current, then proposed order. Nest reports under each head, up to five ranks and thirty posts per tree. Name a person in every post of a rank or in none. A named person is drawn as a bust above the post; a vacant post is not. Mark an empty post vacant, and an adviser who manages no one staff to draw it beside its manager.",
   layout: "graph",
   minimum: { w: "{sizing.orgChart.minimum.w}" },
   props: {

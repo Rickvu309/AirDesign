@@ -3,6 +3,7 @@ import { type Child, columnFrame, gridFrame, noPadding, originBox } from "../../
 import type { Kit } from "../../../parts/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
+import { personBust } from "../../../families/peeps/bust.js"
 
 export const teamRules = counts({ fewest: 2, oneRow: 5, most: 10, listed: 16 })
 type Member = { readonly name: string; readonly role: string; readonly detail: string; readonly picture: string }
@@ -35,7 +36,9 @@ function personOf(kit: Kit, member: Member, key: string, at: number, columns: nu
       sizing: { w: "fill", h: "hug" },
       layout: { mode: "column", gap: "{space.300}", padding: noPadding, align: "top-center" },
       children: [
-        kit.part("avatar", { name: `${name} photo`, person: member.name, picture: member.picture, size }),
+        member.picture === ""
+          ? personBust(kit, `${name} photo`, member.name, size)
+          : kit.part("avatar", { name: `${name} photo`, person: member.name, picture: member.picture, size }),
         columnFrame(`${name} words`, { sizing: { w: "fill", h: "hug" }, gap: "{space.050}", align: "top-center" }, [
           kit.part("header", { name: `${name} name`, text: member.name, size: "smaller", align: "center" }),
           kit.part("label", {
@@ -64,7 +67,7 @@ export const teamGrid = defineBlock({
   name: "team-grid",
   evidence: ["Names, photos and roles"],
   purpose: "Introduce the people behind the work as equal photos, each with the name and role beneath.",
-  guidance: `Give two to ${String(teamRules.most)} people, the lead first, then one order the audience can see (seniority, or the order of the work). Give each a role that says what they do on this work, and an optional detail that says why they suit it ("Former chief of the astronaut office"), every detail in the same form. Give picture for a real photo of that person; a person without one shows initials, so give photos for all or for none. Up to five people sit in one row, six to ten in two. One person goes in profile; more than ten in a table.`,
+  guidance: `Give two to ${String(teamRules.most)} people, the lead first, then one order the audience can see (seniority, or the order of the work). Give each a role that says what they do on this work, and an optional detail that says why they suit it ("Former chief of the astronaut office"), every detail in the same form. Give picture for a real photo of that person; a person without one shows a drawn bust, so give photos for all or for none. Up to five people sit in one row, six to ten in two. One person goes in profile; more than ten in a table.`,
   layout: "grid",
   minimum: { w: "{sizing.teamGrid.minimum.w}" },
   props: {
