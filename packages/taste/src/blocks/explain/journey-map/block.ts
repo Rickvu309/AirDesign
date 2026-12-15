@@ -139,10 +139,12 @@ export const journeyMap = defineBlock({
     const lowest = (level: number) => level === low && (low < high || level === kit.number(feelingLevels.low))
     const least = kit.number("{sizing.journeyMap.minimum.h}")
     const grow = height !== undefined && height >= least
+    const body = kit.number("{layout.region.body.w}")
     const span =
-      width === undefined ? "{layout.region.body.w}" : Math.max(width, kit.number("{sizing.journeyMap.minimum.w}"))
-    const compact =
-      (width ?? kit.number("{layout.region.body.w}")) < kit.number("{layout.region.journeyMap.compactBelow}")
+      width === undefined || width === body
+        ? "{layout.region.body.w}"
+        : Math.max(width, kit.number("{sizing.journeyMap.minimum.w}"))
+    const compact = (width ?? body) < kit.number("{layout.region.journeyMap.compactBelow}")
     const roomy = (height ?? least) >= least + kit.number("{size.120}")
     const feelingHeight = compact ? "{sizing.journeyMap.compact.feeling}" : "{sizing.journeyMap.feeling}"
     const feelingSizing = { w: "fill", h: grow ? "fill" : "fixed" } as const

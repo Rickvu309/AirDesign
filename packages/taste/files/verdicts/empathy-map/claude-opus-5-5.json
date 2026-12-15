@@ -1,6 +1,6 @@
 {
   "block": "empathy-map",
-  "definition": "sha256:3a267470fbdbf72f467cbf8acace9388725a4ddebcca7bdcaeedd9e394a92dab",
+  "definition": "sha256:6ebeed8bd59874d9efd0250a49468419bb041b4eb787439f6336c4e3ea948331",
   "checklist": "sha256:1c6afea6cfa354c9419cf3baba5169f26871fb76bbfb703b78c26e4a7f967264",
   "judge": {
     "vendor": "anthropic",
@@ -8,53 +8,53 @@
   },
   "date": "2026-12-15",
   "images": {
-    "house": "sha256:7246266d991dadb9a71d7869bc88ec4ce1a6a5f0e3dcda66739f9f35db0085dc"
+    "house": "sha256:564ef0adf7fc687671105c6946b81c45f163969b7c4edb23c791eb15de415bc6"
   },
   "answers": {
     "house": {
       "empathy-map-focus": {
         "answer": "yes",
-        "evidence": "A person icon labelled 'Mara' sits at the centre crossing, and the title 'Waiting for a library book' names the situation."
+        "evidence": "Title 'Waiting for a library book' names the situation and the centre badge with a person icon and 'Mara' names the one person."
       },
       "empathy-map-labels": {
         "answer": "yes",
-        "evidence": "Four bold headings surround Mara's centre line: Says top left and Thinks top right, above Does bottom left and Feels bottom right."
+        "evidence": "Bold headings Says and Thinks sit in the top half, Does and Feels in the bottom half, split by a horizontal rule and a vertical divider that meet at the Mara badge in the middle."
       },
       "empathy-map-statements": {
         "answer": "yes",
-        "evidence": "Says holds quoted speech such as “I can pick it up today.” and “I’ll check again later.”, while Thinks holds unquoted private questions such as 'Did I pick the right branch?' and 'Will I miss the last bus?'."
+        "evidence": "Says holds quoted speech such as “The site says it’s here.” while Thinks holds unquoted private questions such as 'Did I pick the right branch?' and 'Will I miss the last bus?'."
       },
       "empathy-map-observations": {
         "answer": "yes",
-        "evidence": "Does lists visible acts ('Saves the hold receipt', 'Calls before leaving work'), while Feels pairs an emotion with its cause ('Relieved by the pickup text', 'Unsure what pending means')."
+        "evidence": "Does lists observable actions ('Saves the hold receipt', 'Calls before leaving work'); Feels pairs an emotion with its cause ('Unsure what pending means', 'Relieved by the pickup text')."
       },
       "empathy-map-evidence": {
         "answer": "yes",
-        "evidence": "Grey text at the top right reads 'Illustrative example', which marks the map as an illustration rather than research findings."
+        "evidence": "Grey tag 'Illustrative example' at the top right, on the title line, marks the content as an illustration rather than research findings."
       },
       "empathy-map-order": {
         "answer": "yes",
-        "evidence": "The quadrants have no arrows, numbers or connectors. Only thin rules and Mara's centre line divide them, so any quadrant can be read first."
+        "evidence": "No arrows, numbers or step markers; the four quadrants are equal blocks with matching heading weight, so none implies a first step."
       },
       "empathy-map-grouping": {
         "answer": "yes",
-        "evidence": "Each heading has three notes stacked right below it with thin separators, kept inside its quadrant by a vertical rule and Mara's horizontal line. All text is the same dark navy, so grouping comes from position alone."
+        "evidence": "Each set of three notes sits directly under its heading, separated by thin rules and fenced by the vertical divider and the central horizontal line; all text is the same dark ink, so grouping relies on position alone."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each quadrant heading sits right above its three notes, 'Mara' sits beside the person icon at the centre, and the title names the scenario above the grid."
+        "evidence": "The 'Mara' label sits immediately right of the person icon on the centre line, so it plainly names that figure; quadrant headings sit directly above their notes."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Headings use the plain words Says, Thinks, Does and Feels. The notes use everyday terms such as 'hold receipt', 'pickup text' and 'branch', which match the library-book title."
+        "evidence": "Labels use plain words (Says, Thinks, Does, Feels, Mara) and the notes keep the same everyday terms, such as 'pickup', 'hold receipt' and 'branch', with no jargon swap."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the exhibit is a four-quadrant text grid around a centre person icon, with rule lines in place of bars."
+        "evidence": "No horizontal bars: the slide is a four-quadrant text grid of short notes on ruled lines around a centre person badge."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Sampled pixels: dark #051C2C headings and notes on white are 17.4:1, and the grey 'Illustrative example' #56636F on white is 6.2:1."
+        "evidence": "Headings and notes are near-black navy on white; the lightest essential text, the grey 'Illustrative example' tag, is a mid grey that reads well above 4.5:1 on the white background."
       }
     }
   },
@@ -111,6 +111,62 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Note text is dark navy on white cards and the headings are bold navy on pastel lavender, green, peach and yellow; only the secondary 'Illustrative example' is grey, still readable on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:3a267470fbdbf72f467cbf8acace9388725a4ddebcca7bdcaeedd9e394a92dab",
+      "checklist": "sha256:1c6afea6cfa354c9419cf3baba5169f26871fb76bbfb703b78c26e4a7f967264",
+      "images": {
+        "house": "sha256:7246266d991dadb9a71d7869bc88ec4ce1a6a5f0e3dcda66739f9f35db0085dc"
+      },
+      "date": "2026-12-15",
+      "answers": {
+        "house": {
+          "empathy-map-focus": {
+            "answer": "yes",
+            "evidence": "A person icon labelled 'Mara' sits at the centre crossing, and the title 'Waiting for a library book' names the situation."
+          },
+          "empathy-map-labels": {
+            "answer": "yes",
+            "evidence": "Four bold headings surround Mara's centre line: Says top left and Thinks top right, above Does bottom left and Feels bottom right."
+          },
+          "empathy-map-statements": {
+            "answer": "yes",
+            "evidence": "Says holds quoted speech such as “I can pick it up today.” and “I’ll check again later.”, while Thinks holds unquoted private questions such as 'Did I pick the right branch?' and 'Will I miss the last bus?'."
+          },
+          "empathy-map-observations": {
+            "answer": "yes",
+            "evidence": "Does lists visible acts ('Saves the hold receipt', 'Calls before leaving work'), while Feels pairs an emotion with its cause ('Relieved by the pickup text', 'Unsure what pending means')."
+          },
+          "empathy-map-evidence": {
+            "answer": "yes",
+            "evidence": "Grey text at the top right reads 'Illustrative example', which marks the map as an illustration rather than research findings."
+          },
+          "empathy-map-order": {
+            "answer": "yes",
+            "evidence": "The quadrants have no arrows, numbers or connectors. Only thin rules and Mara's centre line divide them, so any quadrant can be read first."
+          },
+          "empathy-map-grouping": {
+            "answer": "yes",
+            "evidence": "Each heading has three notes stacked right below it with thin separators, kept inside its quadrant by a vertical rule and Mara's horizontal line. All text is the same dark navy, so grouping comes from position alone."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each quadrant heading sits right above its three notes, 'Mara' sits beside the person icon at the centre, and the title names the scenario above the grid."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Headings use the plain words Says, Thinks, Does and Feels. The notes use everyday terms such as 'hold receipt', 'pickup text' and 'branch', which match the library-book title."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the exhibit is a four-quadrant text grid around a centre person icon, with rule lines in place of bars."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Sampled pixels: dark #051C2C headings and notes on white are 17.4:1, and the grey 'Illustrative example' #56636F on white is 6.2:1."
           }
         }
       }
