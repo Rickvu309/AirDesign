@@ -15,6 +15,7 @@ import { nowNextLater } from "../../../blocks/plan/now-next-later/testing/fixtur
 import { ownersTable } from "../../../blocks/plan/owners-table/testing/fixture.js"
 import { phases } from "../../../blocks/plan/phases/testing/fixture.js"
 import { planTable } from "../../../blocks/plan/plan-table/testing/fixture.js"
+import { productList } from "../../../blocks/plan/product-list/testing/fixture.js"
 import { progressTracker } from "../../../blocks/plan/progress-tracker/testing/fixture.js"
 import { resourcePlan } from "../../../blocks/plan/resource-plan/testing/fixture.js"
 import { riskRegister } from "../../../blocks/plan/risk-register/testing/fixture.js"
@@ -42,6 +43,7 @@ export const plan = {
   "owners-table": ownersTable,
   phases,
   "plan-table": planTable,
+  "product-list": productList,
   "progress-tracker": progressTracker,
   "resource-plan": resourcePlan,
   "risk-register": riskRegister,

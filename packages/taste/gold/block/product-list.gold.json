@@ -1,0 +1,166 @@
+{
+  "skiair": "gold 1",
+  "unit": "block/product-list",
+  "looks": {
+    "clinical.contrast.standard": {
+      "data": "sha256:4cf35a2240cab547db940a0079e9fc19eb741967a26ff394a708853fd7bd6db2",
+      "by": "new block: products by room with photos and computed totals",
+      "at": "2026-12-15"
+    },
+    "clinical.contrast.wide": {
+      "data": "sha256:c415341ff5ad1994cd4bd06a27c100fa9d56aa967c95cc8b0052abf360146851",
+      "by": "new block: products by room with photos and computed totals",
+      "at": "2026-12-15"
+    },
+    "clinical.dense.standard": {
+      "data": "sha256:14424b7a8a73f9319984cc8056cbaa198a01baa056fd6ae4b443018d54eb3642",
+      "by": "new block: products by room with photos and computed totals",
+      "at": "2026-12-15"
+    },
+    "clinical.dense.wide": {
+      "data": "sha256:7ad1770db64cbe998b93431a19778bb7aa58b48be401a0f31e2b793495b87c3c",
+      "by": "new block: products by room with photos and computed totals",
+      "at": "2026-12-15"
+    },
+    "clinical.standard": {
+      "data": "sha256:e5115e35f7e01af6279fae81c9f5808b697e54bc84ed9b8b749e0b1eabcee096",
+      "by": "new block: products by room with photos and computed totals",
+      "at": "2026-12-15"
+    },
+    "clinical.wide": {
+      "data": "sha256:886eef50ded2cf5b8ae7c51467808a63871fb146e6741dbf4098cc3fdfa7a872",
+      "by": "new block: products by room with photos and computed totals",
+      "at": "2026-12-15"
+    },
+    "consulting.dense.standard": {
+      "data": "sha256:f1d8f35513fb39e624666cec2acb8333b6a2103193e1dcdff2bbd4bea1639ae5",
+      "by": "new block: products by room with photos and computed totals",
+      "at": "2026-12-15"
+    },
+    "consulting.dense.wide": {
+      "data": "sha256:98fcd8daca43b21c3f938562aff3b14b46c64432f145f03fc3b405e87ec28642",
+      "by": "new block: products by room with photos and computed totals",
+      "at": "2026-12-15"
+    },
+    "consulting.standard": {
+      "data": "sha256:b7ac059dd159a8c536789d1a2ef59584de6f00235bff5ba9440467cbd8d6f99f",
+      "by": "new block: products by room with photos and computed totals",
+      "at": "2026-12-15"
+    },
+    "consulting.wide": {
+      "data": "sha256:6ec25f0b862497ee8a929a00c16577b9c08413925a5dfb4b4b54e481b02a0e73",
+      "by": "new block: products by room with photos and computed totals",
+      "at": "2026-12-15"
+    },
+    "editorial.research.standard": {
+      "data": "sha256:fd4e915939c0abab2b0fa104854346381971826b39b6e3689b9a56d8099dc288",
+      "by": "new block: products by room with photos and computed totals",
+      "at": "2026-12-15"
+    },
+    "editorial.research.wide": {
+      "data": "sha256:bce60ba6b19125e92fa0819036b9c1dc27c6db8daea2a648851901f3cb2c92e6",
+      "by": "new block: products by room with photos and computed totals",
+      "at": "2026-12-15"
+    },
+    "editorial.standard": {
+      "data": "sha256:fd4e915939c0abab2b0fa104854346381971826b39b6e3689b9a56d8099dc288",
+      "by": "new block: products by room with photos and computed totals",
+      "at": "2026-12-15"
+    },
+    "editorial.wide": {
+      "data": "sha256:bce60ba6b19125e92fa0819036b9c1dc27c6db8daea2a648851901f3cb2c92e6",
+      "by": "new block: products by room with photos and computed totals",
+      "at": "2026-12-15"
+    },
+    "house.standard": {
+      "data": "sha256:e7c3c37e9bf7edd7c1aba859eba47ee1bd01df6d3fe9fa19e1c1d6e765905d06",
+      "by": "new block: products by room with photos and computed totals",
+      "at": "2026-12-15"
+    },
+    "house.wide": {
+      "data": "sha256:78f913cccde746ec0e210e50c386afd571f5bf05e3020a77d2335209d7d5da2e",
+      "by": "new block: products by room with photos and computed totals",
+      "at": "2026-12-15"
+    },
+    "midnight.briefing.standard": {
+      "data": "sha256:d80170e0d562722abdb441777fa411e09f602f868f8c188df18b3f765874094d",
+      "by": "new block: products by room with photos and computed totals",
+      "at": "2026-12-15"
+    },
+    "midnight.briefing.wide": {
+      "data": "sha256:77f156efa0c015a5b73bc475d3e8e44d4ed587c035380d145fb12c40c21220b1",
+      "by": "new block: products by room with photos and computed totals",
+      "at": "2026-12-15"
+    },
+    "midnight.growth.standard": {
+      "data": "sha256:61cfabe8892d973e5cd9de335c36c9e2daa9298afc691eb4307a6a1090d6bb7d",
+      "by": "new block: products by room with photos and computed totals",
+      "at": "2026-12-15"
+    },
+    "midnight.growth.wide": {
+      "data": "sha256:4c4000dd197b6222105c4fa135d844ea58e09fdc54035ad464d657db208bbff2",
+      "by": "new block: products by room with photos and computed totals",
+      "at": "2026-12-15"
+    },
+    "midnight.standard": {
+      "data": "sha256:61cfabe8892d973e5cd9de335c36c9e2daa9298afc691eb4307a6a1090d6bb7d",
+      "by": "new block: products by room with photos and computed totals",
+      "at": "2026-12-15"
+    },
+    "midnight.wide": {
+      "data": "sha256:4c4000dd197b6222105c4fa135d844ea58e09fdc54035ad464d657db208bbff2",
+      "by": "new block: products by room with photos and computed totals",
+      "at": "2026-12-15"
+    },
+    "neutral.calm.standard": {
+      "data": "sha256:2df5707cf905b68be68354995625fa94f49964d0474165e1126055928ce6b465",
+      "by": "new block: products by room with photos and computed totals",
+      "at": "2026-12-15"
+    },
+    "neutral.calm.wide": {
+      "data": "sha256:fb8400bd80041ed3f77f075738027f1d6a01462a322c7f0cea89994f2b630c16",
+      "by": "new block: products by room with photos and computed totals",
+      "at": "2026-12-15"
+    },
+    "neutral.dense.standard": {
+      "data": "sha256:e0483baf9aefb64e0ab94371bee196ac2a81bc2b15591bc3397286a49554b5f3",
+      "by": "new block: products by room with photos and computed totals",
+      "at": "2026-12-15"
+    },
+    "neutral.dense.wide": {
+      "data": "sha256:4e0ba0545cb38ec6c0f5780b12146777f293bf64817015c7c297f9d6eedc22f1",
+      "by": "new block: products by room with photos and computed totals",
+      "at": "2026-12-15"
+    },
+    "neutral.standard": {
+      "data": "sha256:2df5707cf905b68be68354995625fa94f49964d0474165e1126055928ce6b465",
+      "by": "new block: products by room with photos and computed totals",
+      "at": "2026-12-15"
+    },
+    "neutral.wide": {
+      "data": "sha256:fb8400bd80041ed3f77f075738027f1d6a01462a322c7f0cea89994f2b630c16",
+      "by": "new block: products by room with photos and computed totals",
+      "at": "2026-12-15"
+    },
+    "technical.dense.standard": {
+      "data": "sha256:44bec75e23c641e6d4ad876d7ba2d0b1269463a9249d5fe56df26aa10f716b61",
+      "by": "new block: products by room with photos and computed totals",
+      "at": "2026-12-15"
+    },
+    "technical.dense.wide": {
+      "data": "sha256:e49bfd3b7afa6278925790093b8e3f681138d6e2a1c16166710b36f899b08dd9",
+      "by": "new block: products by room with photos and computed totals",
+      "at": "2026-12-15"
+    },
+    "technical.standard": {
+      "data": "sha256:670d4e6a8bdb26fed51976a5beb1f37e34577c69609194987741f8a213d14bc0",
+      "by": "new block: products by room with photos and computed totals",
+      "at": "2026-12-15"
+    },
+    "technical.wide": {
+      "data": "sha256:18728a8d0e8a6dba2b29222eaea817100990b6b37793bee8bbff1efbd0dc611c",
+      "by": "new block: products by room with photos and computed totals",
+      "at": "2026-12-15"
+    }
+  }
+}

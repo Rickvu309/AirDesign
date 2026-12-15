@@ -132,3 +132,12 @@ const camera=eye?{eye:kitchen?[232,-190,150]:[sleep?220:-197,0,130],azimuth:kitc
 insert({kind:"block",block:"figure",parent:slide,box:{x:m,y:top+titleH+u,w,h:v["layout.region.body.y"]+v["layout.region.body.h"]-top-titleH},parts,pins,camera,
 studio:{materials,dimensions:eye?[]:dimensions,ground:0.17,exposure:eye&&kitchen?0.76:1,room:{sun:[sleep?0.56:-0.48,1,0.64],sky:2}}});
 ```
+
+Price the rooms with `product-list`: it adds every line, room and the total. Give each item a `picture`, an https address or a hash. Over 10 items, list one room per slide with `rooms:["Kitchen"]`. `view:"rooms"` gives the budget by room.
+
+```
+const items=[{room:"Living room",name:"Linen sofa",size:"280 x 95 cm",code:"FB-01",quantity:1,price:62},
+{room:"Kitchen",name:"Dining chair",size:"45 cm seat",code:"WD-01",quantity:4,price:3.5}];
+insert({kind:"block",block:"product-list",parent:insert({kind:"slide"}),unit:"Million VND",items});
+insert({kind:"block",block:"product-list",parent:insert({kind:"slide"}),unit:"Million VND",view:"rooms",items});
+```

@@ -1,0 +1,95 @@
+{
+  "block": "product-list",
+  "definition": "sha256:ebdaef7093f90f96b559db780e8fa41a824d215d07ccbf9eaf90d7ee38d283e6",
+  "checklist": "sha256:b53dd2993b9aa17dfdb42da55687ff1193a28c587e282978c9a0b93f2470c455",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-15",
+  "images": {
+    "house": "sha256:c76691bd63ae10b7c97dc5552da2b1555b0d4e81b65e4a409d90bb7f49810dfd"
+  },
+  "answers": {
+    "house": {
+      "product-list-by-room": {
+        "answer": "yes",
+        "evidence": "Three groups (Living room, Kitchen, Main bedroom) each name their room once in bold in the Room column beside the first item only; later rows like Oak slat wall and Oak stool leave the Room cell blank."
+      },
+      "product-list-row-facts": {
+        "answer": "yes",
+        "evidence": "Every product row fills the same Item, Size, Finish, Qty, Each and Million VND columns, e.g. Oak stool | 45 cm seat | WD-01 | 3 | 4 | 12."
+      },
+      "product-list-room-subtotal": {
+        "answer": "yes",
+        "evidence": "Each room name is followed directly underneath by a grey labelled subtotal at the top of its group: Living room Subtotal 118, Kitchen Subtotal 108, Main bedroom Subtotal 34, all matching their line costs."
+      },
+      "product-list-one-total": {
+        "answer": "yes",
+        "evidence": "A single bold Total row closes the list below a heavy dark rule, with bold 260 aligned under the Million VND line-cost column (118+108+34)."
+      },
+      "product-list-unit": {
+        "answer": "yes",
+        "evidence": "The unit appears once as the right-hand header 'Million VND' above the line costs; cells such as 62, 96, 12 and the 260 total carry bare numbers with no currency or unit suffix."
+      },
+      "product-list-figures-right": {
+        "answer": "yes",
+        "evidence": "Qty, Each and Million VND values are right-aligned to their column edges, so single-digit 4 sits under the units digit of 96 and 12 lines up under 96 and 62."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Room groups are separated by vertical padding and thin light-grey hairlines between Living room, Kitchen and Main bedroom, with no blank spacer rows or empty columns inserted in the table."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Item text and bold room names are near-black on plain white; the lighter grey column headers and 'Subtotal' lines are a mid-dark slate grey that still reads clearly, estimated above 4.5:1 on white."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:f4b459648bacecc8d627f3f065119743bd622d684c2a5f2b5a2ee174cd665d80",
+      "checklist": "sha256:b53dd2993b9aa17dfdb42da55687ff1193a28c587e282978c9a0b93f2470c455",
+      "images": {
+        "house": "sha256:846d06b03011723d1ccbb5965eef938a41a0234bc30a2c4f888494f3b2d53921"
+      },
+      "date": "2026-12-15",
+      "answers": {
+        "house": {
+          "product-list-by-room": {
+            "answer": "yes",
+            "evidence": "Three groups (Living room with sofa, slat wall and rug; Kitchen with cabinets and stool; Main bedroom with oak bed), each room name in bold only on the first row of its group, with thin rules between groups."
+          },
+          "product-list-row-facts": {
+            "answer": "yes",
+            "evidence": "Every row fills the same Item, Size, Finish, Qty, Each and Million VND columns, e.g. Oak stool | 45 cm seat | WD-01 | 3 | 4 | 12."
+          },
+          "product-list-room-subtotal": {
+            "answer": "yes",
+            "evidence": "Directly under each bold room name sits a grey 'Subtotal' line at the top of the group: Subtotal 118 under Living room, Subtotal 108 under Kitchen, Subtotal 34 under Main bedroom."
+          },
+          "product-list-one-total": {
+            "answer": "yes",
+            "evidence": "After the bedroom group a heavy dark rule precedes a single 'Total' row with bold 260 aligned under the Million VND line-cost column (118+108+34)."
+          },
+          "product-list-unit": {
+            "answer": "yes",
+            "evidence": "The unit appears only as the right-most header 'Million VND' above the line costs; cells hold bare numbers like 62, 96 and 260 with no currency repeated."
+          },
+          "product-list-figures-right": {
+            "answer": "yes",
+            "evidence": "Qty, Each and Million VND figures are right-aligned to their header edges: single-digit 4 sits flush right under 62/38/96 in Each, and 12 lines up under 96 in the cost column."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Room groups are separated by vertical padding and a thin light-grey hairline; there are no blank spacer rows or empty columns between Item, Size, Finish and the figure columns."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Item text and figures are near-black on white; the lighter slate-grey column headers and 'Subtotal' lines are still a dark grey well above 4.5:1 on the white background."
+          }
+        }
+      }
+    }
+  ]
+}

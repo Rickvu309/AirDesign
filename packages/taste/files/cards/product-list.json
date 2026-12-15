@@ -1,0 +1,92 @@
+{
+  "name": "product-list",
+  "kind": "block",
+  "layout": "grid",
+  "job": "List the products an interior proposal buys, room by room: each with its picture, name, size, finish code, quantity, price of one and line cost, each room with its subtotal and one total for the list. The rooms view gives the budget by room from the same items. Use the budget table for a plan's costs by period, and a table for other exact figures.",
+  "references": [
+    {
+      "title": "Cedreo, Interior design presentation boards",
+      "url": "https://cedreo.com/blog/interior-design-presentation-board/",
+      "what was measured": "Read in summary, 2026-12-15: the FF&E page gives each product its photo, name, size, finish, lead time and price, and design development decks carry this schedule."
+    },
+    {
+      "title": "Interior Design Community, Setting client budget expectations",
+      "url": "https://interiordesigncommunity.com/client-budget-expectations/",
+      "what was measured": "Read in summary, 2026-12-15: budgets shown early and by room, with the preferred option first and one clear total, keep a client from meeting a real figure late."
+    },
+    {
+      "title": "Rayon, Interior design material board guide",
+      "url": "https://template.rayon.design/guides/interior-design-material-board",
+      "what was measured": "Read in summary, 2026-12-15: each material carries a code such as WD-01 that matches across the board, the drawings and the product schedule."
+    },
+    {
+      "title": "AirDesign housing study, West Lake apartment",
+      "what was measured": "Built and printed 2026-12-15 at 1920 by 1080: a budget of six rooms and a reserve in million VND, room first, amount next and what it covers last, one total row under a rule, figures at 28 px set right."
+    }
+  ],
+  "rules": [
+    {
+      "id": "product-list-by-room",
+      "rule": "Are the products grouped by room, with each room named once at the start of its group?",
+      "source": { "id": "IDC-BUDGET", "section": "Budgets shown by room" },
+      "basis": "references"
+    },
+    {
+      "id": "product-list-row-facts",
+      "rule": "Does each product row give, in the same columns, the name, the size, the finish code, the quantity, the price of one and the line cost?",
+      "source": { "id": "CEDREO-BOARD", "section": "FF&E page: product name, size, finish and price beside its photo" },
+      "basis": "references"
+    },
+    {
+      "id": "product-list-room-subtotal",
+      "rule": "Does each room carry its own labelled subtotal with its name, at the start of its group?",
+      "source": { "id": "IDC-BUDGET", "section": "Room-by-room totals" },
+      "basis": "references"
+    },
+    {
+      "id": "product-list-one-total",
+      "rule": "Does the list end with one total row, set apart by a rule and bold figures, under the line costs?",
+      "source": { "id": "IDC-BUDGET", "section": "One clear total" },
+      "basis": "references"
+    },
+    {
+      "id": "product-list-unit",
+      "rule": "Is the currency and unit stated once, in the header above the line costs, with no unit repeated in the cells?",
+      "source": { "id": "AF-T", "section": "Units in the column header, or in the title when all columns share one" },
+      "basis": "standard"
+    },
+    {
+      "id": "product-list-figures-right",
+      "rule": "Are quantities, prices and costs set right in their columns, so the digits line up?",
+      "source": { "id": "AF-T", "section": "Right-align numbers" },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum width of 1120 px. Six products in three rooms in million VND keep every figure on one line."
+    },
+    {
+      "case": "Six products or fewer",
+      "expected": "Pictures 96 by 72 px; seven to ten products take 60 by 45 px pictures so ten rows fit the 680 px body."
+    },
+    {
+      "case": "More than ten products",
+      "expected": "Refuse and ask for the same items with rooms naming one or two rooms per slide, and the rooms view for the whole home."
+    },
+    {
+      "case": "A product not priced yet",
+      "expected": "Leave its price and cost empty, leave it out of every total and say so in a note under the list; never print a zero."
+    },
+    {
+      "case": "Some rooms shown",
+      "expected": "The total adds the rooms shown, and a note names how many rooms are shown and what all rooms total."
+    },
+    {
+      "case": "Full Vietnamese dong",
+      "expected": "Print plain thousands such as 62,000,000; refuse when a figure would wrap, so a larger unit such as Million VND is chosen."
+    }
+  ],
+  "measures": []
+}
