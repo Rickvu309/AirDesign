@@ -5,13 +5,11 @@ description: "Run these layouts for a project cover, a plan beside a room view, 
 
 # Present the home
 
-Use House wide. On a new unbranded deck set the variables in the cover once. Keep existing colours and fonts with `variables({})`. Set a short section at (120,76), a one-line title at (120,125) and start the body at 238. Write only client-facing words in text and table cells.
+Use House wide. On a new unbranded deck set the variables in the cover once. Keep existing colours and fonts with `variables({})`. For a plan or comparison set a short section at (120,76), a one-line title at (120,125) and start the body at 238. Write only client-facing words in text and table cells.
 
 ## Cover
 
-Read `archetype-room`, `studio-furniture` and `studio-light`. Use the project shell with the shaped sofa, rug, coffee table, curtain and plant. For a window on the left try `studio.room={sun:[-.7,-.25,.5]}`. Use the standing eye in `studio-explain`, starting with a 35 mm lens. Step back until the seat, light source and floor read together. Check the picture.
-
-In the room script keep its parts, studio and camera. In place of the final slide and figure inserts, define the `cover` helper below. Pass it the room figure props, project name, location and short brief including any known limit. Use a line break in a long name. For another view read the saved figure with `get({target}).origin.props`.
+Open with the room at eye level. In `archetype-room` keep the script through `const studio=` with `eye=true`. Replace the rest with this helper and add `const first=cover({camera,studio,parts},"Willow House","Tây Hồ, Hà Nội","Two bedrooms")`. With `home`, replace its cover from `const cover=` up to `const one=` and use the local `figure` helper with `{room:view.room,view}` to supply the first argument. Keep the 3:2 image full height. Use a short project name and put any spending limit in the brief. For another angle read `get({target}).origin.props`.
 
 ```
 const cover=({camera,studio,parts},name,place,brief)=>{
@@ -19,11 +17,11 @@ const v=variables({colors:{background:"#fcfaf5",background2:"#eae5dc",text:"#302
 const slide=insert({kind:"slide"});
 const at=(x,y,w,h)=>({x,y,w,h});
 const say=(textStyle,text,x,y,w,color="text",lines=1)=>insert({parent:slide,kind:"text",textStyle,text,color,box:at(x,y,w,lines*Math.ceil(v["text."+textStyle].fontSize*v["text."+textStyle].lineHeight))});
-say("label","INTERIOR CONCEPT",120,100,540,"accent1");
-say("display",name,120,350,510,"text",2);
-say("body2",place,120,592,490,"text2");
-say("caption",brief,120,946,540,"text2");
-insert({parent:slide,kind:"block",block:"figure",box:at(626,0,1190,1080),camera,studio,parts});
+say("label","CONCEPT",48,68,296,"accent1");
+say("title",name,48,360,296,"text",3);
+say("body2",place,48,592,296,"text2",2);
+say("caption",brief,48,870,296,"text2",4);
+insert({parent:slide,kind:"block",block:"figure",box:at(368,0,1552,1080),camera,studio,parts});
 return slide;
 };
 ```
