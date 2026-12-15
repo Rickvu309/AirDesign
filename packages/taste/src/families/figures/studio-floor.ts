@@ -16,6 +16,7 @@ const contactShadow = counts({
   alpha: 3,
   cast: 0.55,
   fade: 0.25,
+  edgeOn: 1e-6,
 })
 
 type Lit = (x: number, y: number, z: number, cos: number, nx: number, ny: number, nz: number) => number
@@ -60,6 +61,7 @@ export function contact(
   lens?: Lens,
 ) {
   const { sinE, cosE } = viewOf(camera)
+  if (sinE < contactShadow.edgeOn && !(lens && lens.distance !== Infinity)) return undefined
   let top = -Infinity
   for (const d of map.depth) if (d > top) top = d
   if (top === -Infinity) return undefined

@@ -29,7 +29,7 @@ Work in millimetres in the studio's right-handed world with z up. End shafts flu
 
 List each `group` in `groups` with the offset `apart` it travels at `pose.apart` 1, in its real direction of removal. Change `pose`, `camera` or `highlight` across slides.
 
-Camera `azimuth` 40 looks from +x+y, 125 from -x+y. `elevation` runs 10 to 80, usually 30, 45 for a dial. A studio camera also takes `lens` 12 to 400 mm, `target` part, `zoom` 0.1 to 10, `aperture` 1 to 32 and `focus` part or distance.
+Camera `azimuth` 40 looks from +x+y, 125 from -x+y. `elevation` runs 0 to 90, usually 30, 45 for a dial: 0 is a true elevation, 90 a true plan. A studio camera also takes `lens` 12 to 400 mm, `target` part, `zoom` 0.1 to 10, `aperture` 1 to 32, `focus` part or distance, and `eye` to stand inside a room.
 
 1. Check `findings({ kind: 'block', block: 'figure', ...figure })`.
 2. After the cover, insert a slide with the claim in a text with `textStyle: 'title'`. Give the figure no `title` or `box`. It takes as much of the body as is free.

@@ -3,7 +3,7 @@ import type { Flat, Point } from "./camera.js"
 import { camera as front, sweep } from "./studio-depth.js"
 import { partAt } from "./studio-anchors.js"
 import { stride, type Studio } from "./studio-scene.js"
-import { eye, pointAt, projected, viewDepths } from "./studio-lens.js"
+import { eye, pointAt, projected, seenCut, viewDepths } from "./studio-lens.js"
 import { seeThrough, showsThrough } from "./studio-ghost.js"
 
 const spot = counts({ depth: 0.005, grid: 400, places: 1000 })
@@ -140,7 +140,8 @@ export function pinPoints(scene: Studio): readonly (Flat | undefined)[] {
   return scene.pins.map(({ at }) => {
     if (at === undefined) return undefined
     const { point } = wanted[k]!
-    return seen[k++] ? [point[0], point[1]] : undefined
+    const ahead = !opened(scene) || point[2] > 0
+    return seen[k++] && ahead ? [point[0], point[1]] : undefined
   })
 }
 
@@ -162,7 +163,7 @@ function nearestShown(scene: Studio, part: number, wanted: Point) {
     seeThrough(scene.surfaces),
     undefined,
     undefined,
-    scene.cut,
+    seenCut(lens, scene.cut),
     frame,
   )
   if (lens) viewDepths(lens, [pass.depth, pass.glassDepth])

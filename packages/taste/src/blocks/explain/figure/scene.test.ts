@@ -52,7 +52,7 @@ describe("figure scene", () => {
     const scene = sample()
     parts(scene)[0] = { ...parts(scene)[0], at: [0, 0, 90_000] }
     expect(refusal(scene)).toMatch(/5,000/)
-    expect(refusal({ ...sample(), camera: { azimuth: 30, elevation: 95 } })).toMatch(/elevation.*80/)
+    expect(refusal({ ...sample(), camera: { azimuth: 30, elevation: 95 } })).toMatch(/elevation.*0 to 90/)
     expect(refusal({ ...sample(), pose: { apart: 2 } })).toMatch(/apart.*0 to 1/)
   })
 

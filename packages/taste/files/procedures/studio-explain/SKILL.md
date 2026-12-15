@@ -55,6 +55,14 @@ insert({kind:"block",block:"figure",parent:slide,camera:{azimuth:30,elevation:25
   studio:{materials,dimensions,section:{toward:[1,0,0],whole:["Shaft"]}}});
 ```
 
+## Stand inside a room
+
+Add `eye:[x,y,z]` at eye height, such as 150 cm up. `azimuth` turns the view: -90 looks toward +y, 180 toward +x. `elevation` from -30 to 30 looks down or up and keeps verticals vertical. The lens is a true 35 mm unless you set `lens`: a wider one makes a room look bigger than it is.
+
+```
+update({target, props:{camera:{eye:[0,-150,150],azimuth:-90,elevation:8}}});
+```
+
 ## Show flow and turning
 
 A shape `{kind:"arrow",points,radius}` runs a smooth shaft through `points` to a cone head at the last point. `head` is its length (default 6 times `radius`). `both:true` puts a head on each end. Give `arc:[radius,degrees]` instead of `points` for a turn around the shape's z axis, counterclockwise from +x; `rotate` the part to aim the axis. Arrows may float clear of the model. Give them a bright material no other part uses, and draw the path the title claims: blood, oil, current, load or speed. For stations a flow passes through in order, run `archetype-process`.

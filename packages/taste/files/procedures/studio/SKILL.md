@@ -8,11 +8,11 @@ description: "Run this to render realistic 3D products and detailed components w
 See `figure` for technical drawings. Read a topic with `airdesign_read_skill({ name })` before you use its fields:
 
 - `studio-shapes`: boxes, cylinders, lathes, tubes, lofts, extrudes, sweeps, springs and hollow walls, with a glass bottle.
-- `studio-forms`: subdivided meshes, sculpted organic forms and terrain for landforms.
-- `studio-machined`: gears of every form, chains, belts, threads, fasteners, holes and pockets.
+- `studio-forms`: subdivided meshes, sculpted forms and terrain.
+- `studio-machined`: gears, chains, belts, threads, fasteners, holes and pockets.
 - `studio-materials`: finishes, patterns, grain and printed text.
 - `studio-light`: light direction, exposure, shadows, environment presets and light panels.
-- `studio-explain`: exploded groups, poses across slides, dimensions and section cuts.
+- `studio-explain`: exploded groups, poses across slides, dimensions, section cuts and eye-level rooms.
 - `products`: sixteen launch products.
 - `mechanisms`: gears, engines, pumps, brakes, steering, joints, cams, clocks and locks.
 - `construction`: a steel end plate connection and a timber frame wall.
@@ -69,7 +69,7 @@ update({target, props:{parts:parts.map(p => p.name === "Outer race" ? {...p, rot
 
 ## Frame and check
 
-Camera `azimuth` 40 looks from +x+y, 125 from -x+y. `elevation` runs 10 to 80, usually 30, 45 for a dial.
+Camera `azimuth` 40 looks from +x+y, 125 from -x+y. `elevation` runs 0 (true elevation) to 90 (true plan), usually 30, 45 for a dial.
 
 For a close-up add `lens` (12 to 400), `target`, `zoom` (0.1 to 10) and `aperture` (1 to 32, needs `lens`) with `focus`.
 
