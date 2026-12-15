@@ -48,6 +48,8 @@ const shapes = (props: object, room?: { readonly w: number; readonly h: number }
 
 const colours = (nodes: readonly Node[]) => nodes.flatMap((node) => node.props?.fills?.map((fill) => fill.color) ?? [])
 
+const tone = (name: string) => String(variablesOf(neutral, size)[name]).toLowerCase()
+
 function laid(props: object, room: { readonly w: number; readonly h: number }) {
   const grown = doom.doomFromTree({
     theme: neutral,
@@ -77,10 +79,10 @@ describe("a peep", () => {
     expect(names.some((name) => name?.startsWith("Beard"))).toBe(false)
     expect(drawn.some((node) => node.name === "Head" && node.props?.geometry?.fillRule === "evenodd")).toBe(true)
     const paint = colours(drawn)
-    expect(paint).toContain("#f6c7a8")
-    expect(paint).toContain("#3a2a22")
-    expect(paint).toContain("#e85d4c")
-    expect(paint).toContain("#231f20")
+    expect(paint).toContain(tone("color.peep.skin.warm"))
+    expect(paint).toContain(tone("color.peep.hair.brown"))
+    expect(paint).toContain(tone("color.peep.clothes.coral"))
+    expect(paint).toContain(tone("color.peep.ink"))
     for (const node of drawn) {
       const geometry = node.props?.geometry
       expect((geometry?.d ?? "").length).toBeLessThanOrEqual(pathLimit)
@@ -104,22 +106,22 @@ describe("a peep", () => {
 
   it("paints skin, hair, clothes and ink, and a colour script recolours the clothes", () => {
     const plain = colours(shapes({ ink: "black" }))
-    expect(plain).toContain("#000000")
-    expect(plain).not.toContain("#231f20")
+    expect(plain).toContain(tone("color.script.black"))
+    expect(plain).not.toContain(tone("color.peep.ink"))
     const lit = colours(shapes({ light: "fire" }))
-    expect(lit).toContain("#c86a28")
-    expect(lit).not.toContain("#e85d4c")
-    expect(lit).toContain("#f6c7a8")
-    expect(lit).toContain("#3a2a22")
+    expect(lit).toContain(tone("color.script.fire.base"))
+    expect(lit).not.toContain(tone("color.peep.clothes.coral"))
+    expect(lit).toContain(tone("color.peep.skin.warm"))
+    expect(lit).toContain(tone("color.peep.hair.brown"))
   })
 
   it("draws a beard, glasses and a bald head without hair paint", () => {
     const cast = shapes({ hair: "bald", beard: "goatee", accessory: "glasses-4" })
     const paint = colours(cast.filter((node) => node.name?.startsWith("Head")))
-    expect(paint).toContain("#f6c7a8")
-    expect(paint).not.toContain("#3a2a22")
+    expect(paint).toContain(tone("color.peep.skin.warm"))
+    expect(paint).not.toContain(tone("color.peep.hair.brown"))
     expect(cast.some((node) => node.name === "Beard")).toBe(true)
-    expect(colours(cast.filter((node) => node.name?.startsWith("Accessory")))).toContain("#ffffff")
+    expect(colours(cast.filter((node) => node.name?.startsWith("Accessory")))).toContain(tone("color.peep.paper"))
   })
 
   it("mirrors each shape across the person", () => {
@@ -159,10 +161,10 @@ describe("a peep", () => {
       const fill = node.fills[0]
       return [...(fill?.kind === "solid" ? [fill.color] : []), ...node.children.flatMap(visit)]
     })
-    expect(paints).toContain("#f6c7a8")
-    expect(paints).toContain("#3a2a22")
-    expect(paints).toContain("#e85d4c")
-    expect(paints).toContain("#231f20")
+    expect(paints).toContain(tone("color.peep.skin.warm"))
+    expect(paints).toContain(tone("color.peep.hair.brown"))
+    expect(paints).toContain(tone("color.peep.clothes.coral"))
+    expect(paints).toContain(tone("color.peep.ink"))
   })
 })
 
