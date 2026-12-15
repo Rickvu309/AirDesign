@@ -33,6 +33,7 @@ const c = counts({
   blue: 5,
   browSlide: 0.35,
   lipMix: 0.35,
+  upperLip: 0.7,
   chinKeep: 0.24,
 })
 
@@ -180,7 +181,7 @@ function swatch(stroke: Stroke, look: CharacterSpec["look"], paint: ReturnType<t
   if (name === "Catchlight" || name === "Teeth") return { base: name === "Teeth" ? art.sclera : art.catch }
   if (name === "Sclera") return { base: art.sclera }
   if (name === "Lower lip" || name === "Upper lip" || name === "Tongue")
-    return { base: mix(art.lip, paint.skin.base, name === "Upper lip" ? c.lipMix * 0.7 : c.lipMix) }
+    return { base: mix(art.lip, paint.skin.base, name === "Upper lip" ? c.lipMix * c.upperLip : c.lipMix) }
   if (name === "Concha") return { base: paint.skin.shadow ?? paint.skin.base }
   if (skinName(name) || (fill !== undefined && bareLimb(name, fill))) return paint.skin
   if (clothName(name)) return paint.cloth(fill)

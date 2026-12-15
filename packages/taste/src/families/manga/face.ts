@@ -155,7 +155,7 @@ export function faceOutline(d: string, turn: number, move: (x: number, y: number
   const band = art.bands.match
   const even = raw.map((point) => {
     if (front === 0) return point
-    if (point[1] > 0.05 && point[1] < 0.34) return point
+    if (point[1] > art.bands.noseLow && point[1] < art.bands.noseHigh) return point
     let width = 0
     let count = 0
     for (const other of raw) {
@@ -174,7 +174,7 @@ export function faceOutline(d: string, turn: number, move: (x: number, y: number
   })
   const round = (n: number) => Math.round(n * facts.thousandths) / facts.thousandths
   let moved = even.map((point) => move(point[0], point[1]))
-  for (let pass = 0; pass < 6; pass++) {
+  for (let pass = 0; pass < art.bands.easePasses; pass++) {
     let hot = false
     moved = moved.map((point, i) => {
       const prev = moved.at(i - 1)!
@@ -184,9 +184,9 @@ export function faceOutline(d: string, turn: number, move: (x: number, y: number
       const vx = next[0] - point[0]
       const vy = next[1] - point[1]
       const bend = Math.abs((Math.atan2(ux * vy - uy * vx, ux * vx + uy * vy) * facts.halfTurn) / Math.PI)
-      if (bend < 72 || point[1] < 0.22 || point[1] > 0.42) return point
+      if (bend < art.bands.easeBend || point[1] < art.bands.easeFrom || point[1] > art.bands.easeTo) return point
       hot = true
-      const pull = 0.65
+      const pull = art.bands.easePull
       const midX = (prev[0] + next[0]) / 2
       const midY = (prev[1] + next[1]) / 2
       return [point[0] * (1 - pull) + midX * pull, point[1] * (1 - pull) + midY * pull] as Flat
@@ -196,7 +196,7 @@ export function faceOutline(d: string, turn: number, move: (x: number, y: number
   const kept: Flat[] = []
   for (const point of moved) {
     const prev = kept.at(-1)
-    if (prev !== undefined && Math.hypot(point[0] - prev[0], point[1] - prev[1]) < 0.012) continue
+    if (prev !== undefined && Math.hypot(point[0] - prev[0], point[1] - prev[1]) < art.bands.easeJoin) continue
     kept.push(point)
   }
   const first = kept[0]
@@ -204,8 +204,8 @@ export function faceOutline(d: string, turn: number, move: (x: number, y: number
   if (
     first !== undefined &&
     last !== undefined &&
-    kept.length > 3 &&
-    Math.hypot(first[0] - last[0], first[1] - last[1]) < 0.012
+    kept.length > art.bands.easeKeep &&
+    Math.hypot(first[0] - last[0], first[1] - last[1]) < art.bands.easeJoin
   )
     kept.pop()
   return `M${kept.map(([x, y]) => `${String(round(x))} ${String(round(y))}`).join("L")}Z`

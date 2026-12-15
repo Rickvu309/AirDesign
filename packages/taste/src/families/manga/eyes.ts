@@ -147,10 +147,13 @@ export function eye(
   )
   const thick = style === "round" || style === "calm" ? lidShape.thick : lidShape.thin
   const lid = `M${pair(end)}C${at(x2 - lidShape.innerPull, y2 - thick * lidShape.innerInk)} ${at(x1 - lidShape.outerPull, y1 - thick * lidShape.outerInk)} ${stroke(lidShape.wing)}L${pair(start)}C${at(x1, y1)} ${at(x2, y2)} ${pair(end)}Z`
-  const lashWeight = shape?.lash ?? 0.35
-  const fan = lashWeight >= 0.8 ? stroke(lidShape.fan, -high * lidShape.lashRise) : ""
-  const lash = lashWeight >= 0.8 ? `M${pair(lower(0.72))}L${at(-0.34, low + 0.02)}L${pair(lower(0.62))}Z` : ""
-  const ticks = lashWeight >= 0.8 ? stroke("M-.46 -.04L-.58 -.14M-.32 -.08L-.4 -.16", -high * 0.3) : ""
+  const lashWeight = shape?.lash ?? lidShape.lashWeight
+  const shown = lashWeight >= lidShape.lashOn
+  const fan = shown ? stroke(lidShape.fan, -high * lidShape.lashRise) : ""
+  const lash = shown
+    ? `M${pair(lower(lidShape.lashFrom))}L${at(-lidShape.lashOut, low + lidShape.lashLow)}L${pair(lower(lidShape.lashTo))}Z`
+    : ""
+  const ticks = shown ? stroke("M-.46 -.04L-.58 -.14M-.32 -.08L-.4 -.16", -high * lidShape.tickRise) : ""
   const fold = stroke(mad || beat === "smug" ? lidShape.crease : lidShape.fold, -high)
   const stress = wide || beat === "sleepy" ? stroke(lidShape.stress, low) : ""
   const bottom = `M${pair(lower(lidShape.lowerCut))}Q${at(0, low * lidShape.lowerPull)} ${pair(lower(lidShape.lowerRun))}M${pair(lower(lidShape.lowerTail))}L${pair(lower(lidShape.lowerTip))}`

@@ -112,7 +112,7 @@ export function drawHead(
     "paper",
   )
   face.push(skull)
-  if (turn < angles.nearEnd && look.jaw > 0.3) {
+  if (turn < angles.nearEnd && look.jaw > bone.jawMark) {
     face.push(
       place(
         fill("Jaw shadow", "M-.22 .42Q-.08 .48 .02 .5Q.14 .48 .2 .42Q.06 .46 .0 .46Q-.1 .46 -.22 .42Z", "tone"),
@@ -135,7 +135,7 @@ export function drawHead(
     const width =
       (far ? -1 : 1) * (atBack ? -1 : 1) * (far ? 1 - Math.min(turn, facts.halfTurn - turn) / angles.earTaper : 1)
     const group = atBack || (far && turn >= angles.earBehind) ? behind : face
-    const earScale = 0.62
+    const earScale = art.ear.scale
     for (const s of atBack ? ear.slice(0, 1) : ear)
       group.push(place(s, (x, y) => [cx + width * x * earScale, cy + y * earScale]))
   }
