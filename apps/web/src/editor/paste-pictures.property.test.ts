@@ -104,3 +104,24 @@ it("keeps every pasted picture readable in the deck it lands in, whichever deck 
     { numRuns: 20 },
   )
 })
+
+it("carries a pasted figure's stored model into the deck it lands in", async () => {
+  const sha256 = await keepMedia("deck-one", new Uint8Array([7, 7, 7]))
+  const parts = [{ name: "Sofa", material: "Fabric", shape: { kind: "mesh", stored: sha256 } }]
+  const source = grow([
+    {
+      type: "frame",
+      name: "Sofa",
+      props: { box: spot(0, 0, 100, 100), origin: { block: "figure", props: { parts } } },
+    },
+  ])
+  const target = grow([])
+  const copying = opened("deck-one", source.view, source.slides[0]!, "c")
+  const pasting = opened("deck-two", target.view, target.slides[0]!, "p")
+  const roots = source.view.children.get(source.slides[0]!) ?? []
+  arranged("copy", { ...copying.context(), selection: { ids: roots, inside: null } } as never)
+  const before = pasting.client.view()
+  arranged("paste", pasting.context() as never)
+  await vi.waitFor(() => expect(pasting.client.view()).not.toBe(before))
+  expect([...(await readMedia("deck-two", [sha256])).keys()]).toEqual([sha256])
+})

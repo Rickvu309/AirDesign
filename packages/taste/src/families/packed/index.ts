@@ -1,1 +1,1 @@
-export { pack, packedFacts, unpack, unpackBytes } from "./packed.js"
+export { fromBase64, pack, packedFacts, unpack, unpackBytes } from "./packed.js"

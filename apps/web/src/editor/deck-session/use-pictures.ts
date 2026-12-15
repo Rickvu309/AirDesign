@@ -8,7 +8,7 @@ import type { ThinNotice } from "./thin-notice"
 import { intentWrites } from "./editor-intents"
 import { flushPictures } from "./use-media-flush"
 import { pastedPicture } from "./pasted-picture"
-import { isModelFile, modelBytes, modelWrites } from "./model-drop"
+import { isModelFile, keptIn, modelBytes, modelWrites } from "./model-drop"
 import { logoNatural, pictureBox } from "./picture-box"
 import type { Point } from "@/editing/slide-geometry"
 import type { EditorClient } from "./use-deck"
@@ -106,12 +106,21 @@ export function useDoomPictures(args: {
 
   const placeModel = useCallback(async (file: File, at: Point | null) => {
     const now = latest.current
-    const made = await modelWrites(await modelBytes(file), () => now.client.view(), now.slide, at, now.client.mint)
+    const keep = keptIn(now.deck)
+    const made = await modelWrites(
+      await modelBytes(file),
+      () => now.client.view(),
+      now.slide,
+      at,
+      now.client.mint,
+      keep,
+    )
     if (!made.ok) {
       setNotice(made.notice)
       return
     }
     if (!now.client.push(made.writes).ok) return
+    void flushPictures(now.deck)
     now.onPlaced(made.placed)
     setNotice(made.simplified ? "model-simplified" : null)
   }, [])

@@ -16,6 +16,7 @@ import { tellRedraws } from "./redraw-truth.js"
 import { leavingMeasure } from "./leaving-measure.js"
 import { problemsNote, listed } from "./problems-answer.js"
 import { onceIds } from "./once-ids.js"
+import { loadModels } from "./stored-models.js"
 import { withOtherRuns } from "./other-runs.js"
 import { scriptPool, type OpAnswer } from "./script-pool.js"
 import { laterFaults } from "./later-faults.js"
@@ -361,6 +362,7 @@ async function executeOn(
     })
   const lastRead = await host.agentReads.last(opened.deck, agent.id).catch(() => null)
   if (lastRead === null) return refused("store")
+  await loadModels(host, opened)
   const plan = newPlan(opened, host, once, agent, input.runId, pendingFonts)
   const end = await scripts.run({
     account: host.account,

@@ -111,6 +111,11 @@ export type Crossing =
   | { readonly hold: Extract<PersonAsk, { readonly kind: "copy" }> }
   | { readonly mark?: () => Promise<void> }
 
+export type Models = {
+  readonly keep: (deck: DeckId, bytes: Uint8Array) => Promise<string | undefined>
+  readonly read: (deck: DeckId, sha256s: readonly string[]) => Promise<ReadonlyMap<string, Uint8Array>>
+}
+
 export type Admitted = { readonly ok: true } | { readonly ok: false; readonly text: string }
 
 export type DeckHost = {
@@ -151,6 +156,7 @@ export type DeckHost = {
     nodes: readonly doom.NodeId[],
   ) => Promise<doom.LayerPositions | doom.Doom | undefined>
   readonly images?: (deck: DeckId, names: readonly string[]) => Promise<NamedImages>
+  readonly models?: Models
   readonly releaseImages?: (deck: DeckId) => Promise<void>
   readonly uploadLink?: (deck: DeckId) => Promise<UploadLink>
   readonly photos?: (ask: PhotoAsk) => Promise<PhotosFound>

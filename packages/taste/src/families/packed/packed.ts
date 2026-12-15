@@ -51,7 +51,7 @@ function toBase64(bytes: Uint8Array): string {
   return text
 }
 
-function fromBase64(text: string): Uint8Array {
+export function fromBase64(text: string): Uint8Array {
   const trimmed = text.endsWith("==") ? text.slice(0, -2) : text.endsWith("=") ? text.slice(0, -1) : text
   if (trimmed.length % packedFacts.quad === 1) refuse("is cut short")
   const out = new Uint8Array(Math.floor((trimmed.length * packedFacts.trio) / packedFacts.quad))

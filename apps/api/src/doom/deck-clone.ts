@@ -5,6 +5,7 @@ import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
 import { chargedSql } from "./account-room.js"
 import { nodeRows, writeNodesSql } from "./doom-rows.js"
+import { deckMedia } from "./deck-media.js"
 import { mediaKey } from "./media.js"
 import { viewKeys } from "./picture-view.js"
 
@@ -164,7 +165,7 @@ export async function cloneDeck(
   const landed = doom.applyEdit(doom.emptyDoom, { ...read, rev: doom.rev(1) })
   if (doom.isRefusal(landed)) return { ok: false, refusal: "payload" }
   if (into.room !== undefined && !(await into.room(0))) return { ok: false, refusal: "limit" }
-  const sources = await from.media([...doom.imageAssets(landed)].flatMap((asset) => readStoredPicture(asset) ?? []))
+  const sources = await from.media([...deckMedia(landed)].flatMap((asset) => readStoredPicture(asset) ?? []))
   const copied = await copyObjects(db, store, sources, (sha) => mediaKey(into.email, into.deck, sha), into.email)
   if (!Array.isArray(copied)) return copied as Refused
   if (into.room !== undefined && copied.length > 0 && !(await into.room(copiedBytes(copied)))) {

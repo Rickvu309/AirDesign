@@ -174,6 +174,11 @@ export function newPlan(
 
 const tracesPerCall = 4
 
+function modelsOf({ host: { models }, opened: { deck } }: Plan): Pick<OperationContext, "models"> {
+  if (models === undefined) return {}
+  return { models: { keep: (bytes) => models.keep(deck, bytes), read: (sha256s) => models.read(deck, sha256s) } }
+}
+
 type Nodes = { readonly view: { readonly nodes: ReadonlyMap<doom.NodeId, doom.Node> } }
 
 export function opRefusal(
@@ -396,6 +401,7 @@ export function contextOf(plan: Plan, op: number, verb: Verb): OperationContext 
       laidOnce(view ?? plan, plan.host, plan.opened.deck, view ?? plan.view, slides, holds),
     fetches: plan.host.images !== undefined,
     images: (names, field) => fetched(plan, op, verb, names, field),
+    ...modelsOf(plan),
     traceImage: async (asset, size, crop) => {
       if (plan.traced >= tracesPerCall) return "many"
       plan.traced += 1

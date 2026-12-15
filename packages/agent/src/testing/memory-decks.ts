@@ -5,7 +5,15 @@ import { starts, testTheme } from "@airdesign/doom/testing"
 import type { DeckHost, Landed } from "../deck-host.js"
 import { shortHash } from "../once-ids.js"
 
-export type MemoryDecks = DeckHost & { readonly decks: Map<DeckId, doom.Doom> }
+export type MemoryDecks = DeckHost & {
+  readonly decks: Map<DeckId, doom.Doom>
+  readonly media: Map<DeckId, Map<string, Uint8Array>>
+}
+
+const digestOf = async (bytes: Uint8Array) =>
+  [...new Uint8Array(await crypto.subtle.digest("SHA-256", Uint8Array.from(bytes)))]
+    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .join("")
 
 export type MemoryTemplate = {
   readonly summary: TemplateSummary
@@ -45,6 +53,7 @@ export function memoryDecks(
   const logs = new Map<DeckId, { edit: doom.Landed; replaced: unknown }[]>()
   const reads = new Map<string, doom.Rev>()
   const bases = new Map<DeckId, doom.Doom>()
+  const media = new Map<DeckId, Map<string, Uint8Array>>()
   for (const [id, fold] of initial) {
     const read = readDeckId(id)
     if (!read.ok) throw new Error(id)
@@ -72,6 +81,22 @@ export function memoryDecks(
     sendFeedback: async () => ({ ok: true }),
     admit: async () => ({ ok: true }),
     decks,
+    media,
+    models: {
+      keep: async (deck, bytes) => {
+        const sha256 = await digestOf(bytes)
+        const held = media.get(deck) ?? media.set(deck, new Map()).get(deck)!
+        held.set(sha256, bytes)
+        return sha256
+      },
+      read: async (deck, sha256s) =>
+        new Map(
+          sha256s.flatMap((sha256) => {
+            const bytes = media.get(deck)?.get(sha256)
+            return bytes === undefined ? [] : [[sha256, bytes] as const]
+          }),
+        ),
+    },
     landedAt: async (deck, once) => decks.get(deck)?.onces.get(once),
     agentReads: {
       last: async (deck, agent) => reads.get(`${deck}:${agent}`),

@@ -1,5 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { keepMedia, ownMedia, readMedia } from "@airdesign/live"
+import { storedModelsIn } from "@airdesign/taste"
 import type { GestureId } from "@/lib/gestures"
 import { flipIntents, ungrouped, wrapped } from "./arrange-intents"
 import { intentWrites, removeIntents } from "../deck-session/index"
@@ -38,7 +39,9 @@ function pictures(copy: Held): readonly string[] {
   const found = new Set<string>()
   for (const root of copy.roots) {
     const node = copy.view.nodes.get(root)
-    for (const each of node === undefined ? [] : [node, ...doom.descendantsOf(copy.view, root)]) {
+    const held = node === undefined ? [] : [node, ...doom.descendantsOf(copy.view, root)]
+    for (const sha256 of storedModelsIn(held)) found.add(sha256)
+    for (const each of held) {
       const painted = each as { readonly fills?: readonly doom.Paint[]; readonly strokes?: readonly doom.Paint[] }
       for (const paint of [...(painted.fills ?? []), ...(painted.strokes ?? [])])
         if (paint.kind === "image" && doom.embeddedPng(paint.asset) === null) found.add(paint.asset)

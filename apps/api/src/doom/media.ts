@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto"
-import { type DeckId, type StoredPicture, type WireRefusal, storedPicture } from "@airdesign/catalog"
+import { type DeckId, type StoredPicture, type WireRefusal, readStoredPicture, storedPicture } from "@airdesign/catalog"
 import { type PixelSize, limits, mediaAlpha, mediaSize, mediaTypeOf } from "@airdesign/doom"
 
 import type { OriginalStore } from "../platform/original-store.js"
@@ -226,6 +226,35 @@ export async function storedPixelSize(
   pixelSizes.set(row.key, size)
   if (pixelSizes.size > pixelSizesKept) pixelSizes.delete(pixelSizes.keys().next().value!)
   return size
+}
+
+export async function keepModel(
+  db: Sql,
+  deck: DeckId,
+  bytes: Uint8Array,
+  email: string,
+  store: OriginalStore | undefined,
+  stores: number,
+): ReturnType<typeof keepMedia> {
+  const sha256 = digestOf(bytes)
+  if ((await held(db, deck, sha256)) === undefined) return keepMedia(db, deck, bytes, email, store, stores)
+  return (await unowned(db, deck, email)) ?? { ok: true, sha256, fresh: false }
+}
+
+export async function heldBytes(
+  db: Sql,
+  deck: DeckId,
+  sha256s: readonly string[],
+  store: OriginalStore | undefined,
+): Promise<ReadonlyMap<string, Uint8Array>> {
+  const found = new Map<string, Uint8Array>()
+  if (store === undefined) return found
+  for (const sha256 of sha256s.flatMap((each) => readStoredPicture(each) ?? [])) {
+    const row = await held(db, deck, sha256)
+    const bytes = row === undefined ? undefined : namedBytes(await store.read(row.key), sha256, store)
+    if (bytes !== undefined) found.set(sha256, bytes)
+  }
+  return found
 }
 
 export async function downloadMedia(

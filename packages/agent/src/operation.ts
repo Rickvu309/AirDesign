@@ -21,6 +21,10 @@ export type OperationContext = {
   readonly laid: (slides: readonly doom.NodeId[], view?: doom.Doom, holds?: Holds) => Promise<Laid>
   readonly fetches: boolean
   readonly images: (names: readonly string[], field: string) => Promise<NamedImages>
+  readonly models?: {
+    readonly keep: (bytes: Uint8Array) => Promise<string | undefined>
+    readonly read: (sha256s: readonly string[]) => Promise<ReadonlyMap<string, Uint8Array>>
+  }
   readonly traceImage: (asset: StoredPicture, size: number, crop?: TraceCrop) => Promise<TraceResult | "many">
   readonly pictures: (nodes: readonly doom.Node[]) => Promise<ReadonlyMap<string, doom.Natural>>
   readonly named: (name: unknown, ids: readonly string[]) => void

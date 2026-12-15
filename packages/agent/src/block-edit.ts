@@ -1,6 +1,13 @@
 import { readStoredPicture } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
-import { BlockPropertyError, picturesOf, rebuildOf } from "@airdesign/taste"
+import {
+  BlockPropertyError,
+  keepStoredMesh,
+  picturesOf,
+  rebuildOf,
+  storedMeshesIn,
+  storeModels,
+} from "@airdesign/taste"
 
 import { refused } from "./answer.js"
 import { redrawRoom } from "./block-free-box.js"
@@ -32,7 +39,28 @@ export function expanded<T>(
   }
 }
 
-export async function blockPictures(at: OperationContext, name: unknown, raw: unknown) {
+const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
+  typeof value === "object" && value !== null && !Array.isArray(value)
+
+async function blockModels(at: OperationContext, name: unknown, raw: unknown): Promise<unknown> {
+  const models = at.models
+  if (name !== "figure" || models === undefined || !isRecord(raw)) return raw
+  const named = storedMeshesIn(raw.parts)
+  const held = named.length === 0 ? new Map() : await models.read([...new Set(named.map(({ sha256 }) => sha256))])
+  for (const [sha256, bytes] of held) keepStoredMesh(sha256, bytes)
+  const lost = named.find(({ sha256 }) => !held.has(sha256))
+  if (lost !== undefined)
+    at.refuse(
+      refused("field", {
+        field: "parts",
+        note: `figure: ${lost.name}: this deck holds no stored model ${lost.sha256.slice(0, 8)}. Copy the parts of a figure in this deck, or give the mesh as data from importModel`,
+      }),
+    )
+  return storeModels(raw, models.keep)
+}
+
+export async function blockPictures(at: OperationContext, name: unknown, given: unknown) {
+  const raw = await blockModels(at, name, given)
   const { named } = picturesOf(name, raw)
   if (!at.fetches || named.length === 0) return raw
   const outside = named.filter(({ name: picture }) => readStoredPicture(picture) === undefined)

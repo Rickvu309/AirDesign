@@ -12,6 +12,7 @@ import { styleOf } from "@airdesign/taste"
 import type { OriginalStore } from "../platform/original-store.js"
 import { type Sql, withLock } from "../platform/pool.js"
 import { type Held, cleanFold, cloneDeck, copiedBytes, copyObjects, dropCopies } from "./deck-clone.js"
+import { deckMedia } from "./deck-media.js"
 import { type PeopleOf, type Tell, inviteOnce } from "./deck-share.js"
 import { openDoom, openSql } from "./doom-deck.js"
 import { withRoom } from "./deck-room.js"
@@ -423,7 +424,7 @@ export async function publishTemplate(
     if (preview === undefined || doom.isRefusal(preview)) return refused("payload")
     if (await firstTooLarge(db, row.deck, preview, store)) return refused("pictures")
     const author = (await people([email])).get(email)
-    const sources = (await db.query<Held>(sourcesSql, [row.deck, [...doom.imageAssets(clean)], parsed.template])).rows
+    const sources = (await db.query<Held>(sourcesSql, [row.deck, [...deckMedia(clean)], parsed.template])).rows
     const copied = await copyObjects(db, store, sources, (sha) => templateKey(parsed.template, sha), email)
     if (!Array.isArray(copied)) return copied as Refused
     if (room !== undefined && copied.length > 0 && !(await room(copiedBytes(copied)))) {
@@ -448,7 +449,7 @@ export async function publishTemplate(
       JSON.stringify(themeSummaryOf(clean)),
       JSON.stringify(copied),
       parsed.visibility ?? null,
-      [...doom.imageAssets(clean)],
+      [...deckMedia(clean)],
     ])
     if (landed.rows.length === 0) {
       await dropCopies(db, copied, email)
