@@ -1,5 +1,5 @@
-import core from "../../../files/variables/core.json" with { type: "json" }
 import { counts } from "../../tree/index.js"
+import { baseVariables } from "../../variables/index.js"
 import { mangaFacts as f } from "./facts.js"
 import type { Stroke } from "./ink.js"
 import { pointsOf } from "./outline.js"
@@ -88,12 +88,13 @@ export function groundShadow(
   const ry = Math.max(band.blurMin, across * (band.flat + band.long * dropped))
   const cx = (contact.minX + contact.maxX) / 2 - Math.cos(rad) * across * band.shift * dropped
   const cy = contact.maxY + ry * band.peek
+  const named = baseVariables["opacity.400"]
   return {
     name: "Ground shadow",
     d: ellipse(cx, cy, rx, ry),
     fill: "shade",
     color: scriptOf(name).shadow,
-    opacity: core["opacity.400"],
+    opacity: typeof named === "number" ? named : 0,
     blur: Math.max(band.blurMin, Math.round(ry * band.feather)),
   }
 }

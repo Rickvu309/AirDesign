@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import core from "../../../files/variables/core.json" with { type: "json" }
+import { baseVariables } from "../../variables/index.js"
 import { type CharacterSpec, type Shot, drawCharacter } from "./character.js"
 import type { Stroke } from "./ink.js"
 import { pointsOf } from "./outline.js"
@@ -23,7 +23,7 @@ describe("the contact shadow", () => {
     const strokes = drawn({ light: 90 })
     const shadow = shadowOf(strokes)
     const soles = strokes.filter((stroke) => stroke.name.endsWith("sole"))
-    expect(shadow?.opacity).toBe(core["opacity.400"])
+    expect(shadow?.opacity).toBe(baseVariables["opacity.400"])
     expect(shadow?.blur).toBeGreaterThan(0)
     expect(shadow?.color).toBe(scriptOf("day").shadow)
     const body = widthOf(strokes.filter((stroke) => stroke.fill !== undefined && stroke.name !== "Ground shadow"))
