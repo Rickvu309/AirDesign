@@ -16,7 +16,7 @@ insert({kind:"text",parent:slide,textStyle:"title",text:"A woven seat and a curv
 const r = (v) => Math.round(v * 1000) / 1000 || 0;
 const materials = [
   {name:"Weave",color:colour,roughness:0.85,pattern:{kind:"fabric",pitch:1.1,strength:0.4,bump:0.7}},
-  {name:"Walnut",color:"#6b4228",pattern:{kind:"wood",pitch:1.4,strength:0.5},roughness:0.35,coat:0.6},
+  {name:"Walnut",color:"#6b4228",pattern:{kind:"wood",pitch:6,strength:0.5},roughness:0.35,coat:0.6},
   {name:"Metal",finish,roughness:0.2}
 ];
 const parts = [];

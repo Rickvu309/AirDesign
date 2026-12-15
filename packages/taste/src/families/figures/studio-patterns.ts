@@ -3,6 +3,17 @@ import type { Point } from "./camera.js"
 import { figureFacts } from "./facts.js"
 import { number } from "./scene.js"
 import { exact, fail, isRecord, listed } from "./scene-read.js"
+import {
+  concreteRelief,
+  layings,
+  plankRelief,
+  quartzRelief,
+  terrazzoRelief,
+  tileRelief,
+  woodRelief,
+  type Laying,
+} from "./studio-floors.js"
+import { clamp, frac, hash, mix, noise as periodic, smooth, tau, wrap } from "./studio-noise.js"
 
 const finishes = {
   wood: counts({ red: 0.24, green: 0.083, blue: 0.032, roughness: 0.46, coat: 0.22 }),
@@ -16,23 +27,42 @@ const finishes = {
   frosted: counts({ red: 0.66, green: 0.84, blue: 0.91, roughness: 0.55, transmission: 0.59 }),
   sandblasted: counts({ red: 0.5, green: 0.52, blue: 0.56, roughness: 0.66, metalness: 1 }),
   galvanized: counts({ red: 0.51, green: 0.57, blue: 0.63, roughness: 0.46, metalness: 1 }),
+  planks: counts({ red: 0.45, green: 0.27, blue: 0.13, roughness: 0.5, coat: 0.15 }),
+  tile: counts({ red: 0.8, green: 0.79, blue: 0.76, roughness: 0.22, coat: 0.4 }),
+  concrete: counts({ red: 0.36, green: 0.35, blue: 0.33, roughness: 0.86 }),
+  terrazzo: counts({ red: 0.74, green: 0.71, blue: 0.66, roughness: 0.32, coat: 0.25 }),
+  quartz: counts({ red: 0.82, green: 0.81, blue: 0.78, roughness: 0.2, coat: 0.45 }),
 }
 
 type Kind = keyof typeof finishes
-export type Pattern = { kind: Kind; pitch: number; strength: number; bump: number }
+export type Pattern = { kind: Kind; pitch: number; strength: number; bump: number; laying?: Laying }
+
+const laid: readonly string[] = ["tile", "planks"]
 
 export function patternSpec(raw: unknown, name: string): Pattern {
   const label = name + " pattern"
   if (!isRecord(raw)) return fail("studio", label + " needs an object with a kind")
-  exact(raw, "studio", ["kind", "pitch", "strength", "bump"], label + " takes kind, pitch, strength and bump")
+  exact(
+    raw,
+    "studio",
+    ["kind", "pitch", "strength", "bump", "laying"],
+    label + " takes kind, pitch, strength, bump and laying",
+  )
   if (typeof raw.kind !== "string" || !Object.hasOwn(finishes, raw.kind))
     return fail("studio", label + " kind is " + listed(Object.keys(finishes)))
+  if (raw.laying !== undefined && !laid.includes(raw.kind))
+    return fail("studio", label + " laying is for tile and planks; drop laying")
+  if (raw.laying !== undefined && !layings.some((each) => each === raw.laying))
+    return fail("studio", label + " laying is " + listed(layings))
   const unit = number(0, 1)
   return {
     kind: raw.kind as Kind,
     pitch: raw.pitch === undefined ? 1 : number(figureFacts.smallest, figureFacts.reach)(raw.pitch, label + " pitch"),
     strength: raw.strength === undefined ? 1 : unit(raw.strength, label + " strength"),
     bump: raw.bump === undefined ? 1 : unit(raw.bump, label + " bump"),
+    ...(laid.includes(raw.kind) && {
+      laying: (raw.laying as Laying | undefined) ?? (raw.kind === "planks" ? "bond" : "grid"),
+    }),
   }
 }
 
@@ -48,14 +78,7 @@ const grid = counts({
   cutoff: 0.001,
   minimum: 4,
   fade: 8,
-})
-const scatter = counts({
-  horizontal: 1597334677,
-  vertical: 3812015801,
-  mix: 2246822507,
-  high: 16,
-  low: 13,
-  range: 4294967296,
+  corners: 4,
 })
 const flakes = counts({
   seedX: 7,
@@ -77,20 +100,6 @@ const hide = counts({
   depth: 0.038,
   round: 0.05,
   pores: 0.012,
-})
-const wood = counts({
-  bend: 0.25,
-  drift: 1.3,
-  wave: 0.25,
-  ripple: 0.24,
-  sharp: 6,
-  fiber: 0.75,
-  pores: 13,
-  fleck: 0.51,
-  ring: 0.29,
-  shade: 0.62,
-  depth: 0.004,
-  groove: 0.004,
 })
 const marble = counts({
   tilt: 0.25,
@@ -131,34 +140,16 @@ const weave = counts({
   resin: 0.027,
   yarn: 0.065,
   depth: 0.004,
+  heather: 0.2,
+  blotch: 0.25,
+  blotchTone: 0.12,
+  slub: 0.125,
+  slubTone: 0.16,
+  seed: 9,
 })
-const { steps, repeats, channels } = grid
-const side = steps * repeats
-const mask = side - 1
-const tau = Math.PI * 2
-const mix = (a: number, b: number, t: number) => a + (b - a) * t
-const clamp = (x: number) => Math.min(1, Math.max(0, x))
-const smooth = (t: number) => t * t * (grid.cubic - 2 * t)
-const wrap = (x: number, period: number) => x - period * Math.floor(x / period)
-const frac = (x: number) => x - Math.floor(x)
-
-function hash(x: number, y: number, seed = 0) {
-  let n = Math.imul(x, scatter.horizontal) ^ Math.imul(y, scatter.vertical) ^ seed
-  n = Math.imul(n ^ (n >>> scatter.high), scatter.mix)
-  return ((n ^ (n >>> scatter.low)) >>> 0) / scatter.range
-}
-
-function noise(x: number, y: number, rate: number, across = rate, period: number = repeats) {
-  const u = wrap(x * rate, period * rate),
-    v = wrap(y * across, period * across)
-  const i = Math.floor(u),
-    j = Math.floor(v)
-  const k = (i + 1) % (period * rate),
-    l = (j + 1) % (period * across)
-  const t = smooth(u - i)
-  return mix(mix(hash(i, j), hash(k, j), t), mix(hash(i, l), hash(k, l), t), smooth(v - j)) - grid.bias
-}
-
+const { repeats, channels } = grid
+const noise = (x: number, y: number, rate: number, across = rate, period: number = repeats) =>
+  periodic(x, y, rate, across, period)
 const broadNoise = (x: number, y: number, rate: number, across = rate) => noise(x, y, rate, across, repeats / 2)
 
 function cells(x: number, y: number, leather: boolean) {
@@ -190,16 +181,20 @@ function cells(x: number, y: number, leather: boolean) {
   ] as const
 }
 
-function relief(kind: Kind, col: number, row: number): readonly [number, number] {
+function relief(kind: Kind, col: number, row: number, laying: Laying, units: number): readonly [number, number] {
   switch (kind) {
-    case "wood": {
-      const v =
-        row + broadNoise(col, row, wood.bend, grid.bias) * wood.drift + broadNoise(col, row, wood.wave, 1) * wood.ripple
-      const ring = ((1 + Math.cos(tau * v)) / 2) ** wood.sharp
-      const fibers = broadNoise(col, v, wood.fiber, wood.pores)
-      const value = broadNoise(col, v, wood.bend, 1) * wood.shade + fibers * wood.fleck - ring * wood.ring
-      return [value, fibers * wood.depth - ring * wood.groove]
-    }
+    case "wood":
+      return woodRelief(col, row, units)
+    case "planks":
+      return plankRelief(col, row, laying, units)
+    case "tile":
+      return tileRelief(col, row, laying, units)
+    case "concrete":
+      return concreteRelief(col, row, units)
+    case "terrazzo":
+      return terrazzoRelief(col, row, units)
+    case "quartz":
+      return quartzRelief(col, row, units)
     case "marble": {
       const cloud =
         broadNoise(col, row, grid.bias) +
@@ -250,26 +245,76 @@ function relief(kind: Kind, col: number, row: number): readonly [number, number]
       const strand = Math.sin(Math.PI * frac(across))
       const thread = Math.cos(tau * across * weave.threads)
       const tone = (over ? 1 : -1) * (carbon ? weave.carbon : weave.fabric) + thread * weave.sheen
+      const yarn = carbon
+        ? 0
+        : (hash(wrap(Math.floor(across), units), Number(over), weave.seed) - grid.bias) * weave.heather +
+          noise(col, row, weave.blotch, weave.blotch, units) * weave.blotchTone +
+          noise(col, row, weave.slub, 1, units) * weave.slubTone
       return [
-        tone + strand * weave.strand - weave.shade,
+        tone + yarn + strand * weave.strand - weave.shade,
         strand * (carbon ? weave.resin : weave.yarn) + thread * weave.depth,
       ]
     }
   }
 }
 
-const tiles = new Map<Kind, { tile: Float32Array; pitchSteps: number }>()
-function tileOf(kind: Kind) {
-  const found = tiles.get(kind)
+type Layout = { readonly steps: number; readonly units: number; readonly fade: number; readonly centred?: true }
+const plain: Layout = counts({ steps: grid.steps, units: grid.repeats, fade: 1 })
+const layouts: Partial<Record<Kind, Layout>> = {
+  marble: counts({ steps: 32, units: 8, fade: 1 }),
+  wood: { ...counts({ steps: 64, units: 8, fade: 4 }), centred: true },
+  planks: { ...counts({ steps: 32, units: 16, fade: 4 }), centred: true },
+  tile: { ...counts({ steps: 64, units: 8, fade: 4 }), centred: true },
+  concrete: { ...counts({ steps: 32, units: 8, fade: 4 }), centred: true },
+  terrazzo: { ...counts({ steps: 32, units: 8, fade: 4 }), centred: true },
+  quartz: { ...counts({ steps: 32, units: 8, fade: 4 }), centred: true },
+  fabric: { ...counts({ steps: 16, units: 32, fade: 32 }), centred: true },
+}
+
+type Level = { readonly tile: Float32Array; readonly side: number }
+type Tiled = { readonly levels: readonly Level[]; readonly pitchSteps: number; readonly fade: number }
+
+function shrunk({ tile, side }: Level): Level {
+  const half = side / 2
+  const out = new Float32Array(half * half * channels)
+  for (let row = 0; row < half; row++)
+    for (let col = 0; col < half; col++)
+      for (let k = 0; k < channels; k++) {
+        const at = (x: number, y: number) => tile[(x + y * side) * channels + k]!
+        const [x, y] = [col * 2, row * 2]
+        out[(col + row * half) * channels + k] =
+          (at(x, y) + at(x + 1, y) + at(x, y + 1) + at(x + 1, y + 1)) / grid.corners
+      }
+  return { tile: out, side: half }
+}
+
+const tiles = new Map<string, Tiled>()
+function tileOf(kind: Kind, laying: Laying) {
+  const key = kind + " " + laying
+  const found = tiles.get(key)
   if (found) return found
-  const pitchSteps = kind === "wood" || kind === "marble" ? steps * 2 : steps
+  const layout = layouts[kind] ?? plain
+  const pitchSteps = layout.steps
+  const side = layout.steps * layout.units
+  const mask = side - 1
   const tile = new Float32Array(side * side * channels)
   const heights = new Float32Array(side * side)
+  let total = 0
   for (let i = 0; i < heights.length; i++) {
-    const [tone, height] = relief(kind, (i % side) / pitchSteps, Math.floor(i / side) / pitchSteps)
+    const [tone, height] = relief(
+      kind,
+      (i % side) / pitchSteps,
+      Math.floor(i / side) / pitchSteps,
+      laying,
+      layout.units,
+    )
     tile[i * channels] = Math.max(-grid.depth, tone)
+    total += tile[i * channels]!
     heights[i] = height
   }
+  if (layout.centred)
+    for (let i = 0; i < heights.length; i++)
+      tile[i * channels] = Math.max(-grid.depth, tile[i * channels]! - total / heights.length)
   const at = (col: number, row: number) => heights[(col & mask) + (row & mask) * side]!
   for (let row = 0; row < side; row++)
     for (let col = 0; col < side; col++) {
@@ -277,27 +322,33 @@ function tileOf(kind: Kind) {
       tile[i + 1] = ((at(col - 1, row) - at(col + 1, row)) * pitchSteps) / 2
       tile[i + 2] = ((at(col, row - 1) - at(col, row + 1)) * pitchSteps) / 2
     }
-  const map = { tile, pitchSteps }
-  tiles.set(kind, map)
+  const levels: Level[] = [{ tile, side }]
+  while (levels.at(-1)!.side > 1) levels.push(shrunk(levels.at(-1)!))
+  const map = { levels, pitchSteps, fade: layout.fade }
+  tiles.set(key, map)
   return map
 }
 
 export function patternOf(pattern: Pattern, center: Point, axes: readonly [Point, Point, Point], size: Point) {
-  const { kind, pitch, strength, bump } = pattern
-  const { tile, pitchSteps } = tileOf(kind)
+  const { kind, pitch, strength, bump, laying = "grid" } = pattern
+  const { levels, pitchSteps, fade: fadeUnits } = tileOf(kind, laying)
+  const top = levels.length - 1
   const [a, b, c] = axes
   const [sx, sy, sz] = size
   const xy = pitch * Math.min(sx, sy),
     xz = pitch * Math.min(sx, sz),
     yz = pitch * Math.min(sy, sz)
-  const span = Math.max(xy, xz, yz)
+  const span = Math.max(xy, xz, yz) * fadeUnits
   const rate = pitchSteps / pitch
   const result = { x: 0, y: 0, z: 0, tone: 1 }
   const gradient = new Float64Array(channels)
-  function plane(u: number, v: number, weight: number, along: number, across: number) {
-    if (weight < grid.cutoff) return
-    const x = Math.floor(u),
-      y = Math.floor(v)
+  function read(u: number, v: number, weight: number, along: number, across: number, level: number) {
+    const { tile, side } = levels[level]!
+    const mask = side - 1
+    const shrink = 2 ** level
+    const [lu, lv] = [u / shrink, v / shrink]
+    const x = Math.floor(lu),
+      y = Math.floor(lv)
     const left = x & mask,
       right = (x + 1) & mask
     const top = (y & mask) * side,
@@ -305,16 +356,26 @@ export function patternOf(pattern: Pattern, center: Point, axes: readonly [Point
     const sample = (k: number) =>
       weight *
       mix(
-        mix(tile[(top + left) * channels + k]!, tile[(top + right) * channels + k]!, u - x),
-        mix(tile[(bottom + left) * channels + k]!, tile[(bottom + right) * channels + k]!, u - x),
-        v - y,
+        mix(tile[(top + left) * channels + k]!, tile[(top + right) * channels + k]!, lu - x),
+        mix(tile[(bottom + left) * channels + k]!, tile[(bottom + right) * channels + k]!, lu - x),
+        lv - y,
       )
     result.tone += sample(0) * strength
     gradient[along] = gradient[along]! + sample(1)
     gradient[across] = gradient[across]! + sample(2)
   }
+  function plane(u: number, v: number, weight: number, along: number, across: number, pixels: number) {
+    if (weight < grid.cutoff) return
+    const level = Math.min(top, Math.max(0, Math.log2(pitchSteps / pixels)))
+    const low = Math.floor(level)
+    const blend = level - low
+    if (!blend) return read(u, v, weight, along, across, low)
+    read(u, v, weight * (1 - blend), along, across, low)
+    read(u, v, weight * blend, along, across, low + 1)
+  }
   const sample = (x: number, y: number, z: number, scale: number, nx: number, ny: number, nz: number) => {
-    const fade = (step: number) => smooth(clamp((step * scale * nz - grid.minimum) / grid.fade))
+    const fade = (step: number) => smooth(clamp((step * fadeUnits * scale * nz - grid.minimum) / grid.fade))
+    const pixels = (step: number) => step * scale * Math.max(nz, grid.cutoff)
     const dx = x - center[0],
       dy = y - center[1],
       dz = z - center[2]
@@ -332,9 +393,9 @@ export function patternOf(pattern: Pattern, center: Point, axes: readonly [Point
     const total = wa + wb + wc || 1
     result.tone = 1
     gradient.fill(0)
-    plane(u, v, (wc / total) * fade(xy), 0, 1)
-    plane(u, w, (wb / total) * fade(xz), 0, 2)
-    plane(v, w, (wa / total) * fade(yz), 1, 2)
+    plane(u, v, (wc / total) * fade(xy), 0, 1, pixels(xy))
+    plane(u, w, (wb / total) * fade(xz), 0, 2, pixels(xz))
+    plane(v, w, (wa / total) * fade(yz), 1, 2, pixels(yz))
     const slope = (k: number) => (a[k]! * gradient[0]! + b[k]! * gradient[1]! + c[k]! * gradient[2]!) * bump
     const gx = slope(0),
       gy = slope(1),
