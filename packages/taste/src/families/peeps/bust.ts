@@ -1,5 +1,9 @@
+import type { Kit } from "../../parts/index.js"
 import { type Child, type LayoutFrame } from "../../tree/index.js"
 import { drawPeep, peepChoices, type PeepLook } from "./draw.js"
+
+export const personFaces = ["bust", "initials"] as const
+export type PersonFace = (typeof personFaces)[number]
 
 const clothes = [
   "{color.series.2}",
@@ -60,10 +64,14 @@ export function bustLook(person: string, lightOnDark: boolean): PeepLook {
   }
 }
 
+function isFrame(node: Child): node is LayoutFrame {
+  return node.type === "frame" && Array.isArray(node.children)
+}
+
 function titled(node: Child, title: string): Child {
   const name = `${title} ${node.name}`
-  if (node.type === "frame") return { ...node, name, children: node.children.map((child) => titled(child, title)) }
-  return { ...node, name }
+  if (!isFrame(node)) return { ...node, name }
+  return { ...node, name, children: node.children.map((child) => titled(child, title)) }
 }
 
 const sides = {
@@ -79,6 +87,27 @@ export function personBust(
   size: keyof typeof sides,
 ): LayoutFrame {
   return bustFrame(title, person, kit.number(sides[size]), kit.lightOnDark)
+}
+
+export function personMark(
+  kit: Kit,
+  title: string,
+  person: string,
+  size: keyof typeof sides,
+  picture: string,
+  face: PersonFace,
+  appearance?: "portrait",
+): Child {
+  if (picture !== "")
+    return kit.part("avatar", {
+      name: title,
+      person,
+      picture,
+      size,
+      ...(appearance === undefined ? {} : { appearance }),
+    })
+  if (face === "initials") return kit.part("avatar", { name: title, person, size, appearance: "initials" })
+  return personBust(kit, title, person, size)
 }
 
 export function bustFrame(title: string, person: string, side: number, lightOnDark: boolean): LayoutFrame {

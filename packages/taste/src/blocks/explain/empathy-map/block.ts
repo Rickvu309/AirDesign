@@ -1,7 +1,6 @@
 import { BlockPropertyError, choice, counts, filled, items, keysOf, text } from "../../../tree/index.js"
 import { type Child, columnFrame, drawBlock, gridFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { personBust } from "../../../families/peeps/bust.js"
 
 const groups = [
   { kind: "says", label: "Says" },
@@ -142,7 +141,7 @@ export const empathyMap = defineBlock({
       "Person",
       { sizing: { w: "hug", h: "hug" }, align: "center-center", gap: "{space.100}" },
       [
-        personBust(kit, "Person icon", person, "small"),
+        kit.part("avatar", { name: "Person icon", person, appearance: "person", size: "small" }),
         kit.part("label", { name: "Name", text: person, size: roomy ? "heading-compact" : "subheading", fit: "hug" }),
       ],
     )

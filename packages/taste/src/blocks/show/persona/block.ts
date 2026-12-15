@@ -12,7 +12,7 @@ import {
 import { type LayoutFrame, columnFrame, originBox } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { personBust } from "../../../families/peeps/bust.js"
+import { personFaces, personMark } from "../../../families/peeps/bust.js"
 import { none } from "../../../families/tables/index.js"
 
 const limit = counts({ most: 3, listed: 16 })
@@ -39,7 +39,7 @@ export const persona = defineBlock({
   evidence: ["Stakeholder influence or a representative user's needs"],
   purpose: "Show the design needs of one typical user through a fictional person.",
   guidance:
-    "Name one realistic fictional user and their role. Say what brings them to the product. Give up to three specific goals and three frustrations that would affect what you build. Give picture only for a real portrait; without one, the person shows a drawn bust. Use tentative for an illustrative persona. Use research-based when research supports it. Use findings-and-implications for more needs.",
+    'Name one realistic fictional user and their role. Say what brings them to the product. Give up to three specific goals and three frustrations that would affect what you build. Give picture only for a real portrait; without one, the person shows a drawn bust. Set face to "initials" to show initials instead of the drawn bust. A picture stays the photo. Use tentative for an illustrative persona. Use research-based when research supports it. Use findings-and-implications for more needs.',
   layout: "grid",
   minimum: { w: "{sizing.persona.minimum.w}", h: "{sizing.persona.minimum.h}" },
   props: {
@@ -61,17 +61,24 @@ export const persona = defineBlock({
       `one to three short frustrations. ${split}`,
     ),
     marker: itemOrder(),
+    face: choice(personFaces, "bust"),
   },
+  savedDefaults: { face: "initials" },
   variants: [],
-  build: ({ person, role, context, picture, status, goals, frustrations, marker }, kit) => {
+  build: ({ person, role, context, picture, status, goals, frustrations, marker, face }, kit) => {
     for (const [field, items] of Object.entries({ goals, frustrations })) {
       if (items.length === 0 || items.length > limit.most)
         throw new BlockPropertyError(field, `persona: give one to three ${field}. ${split}`)
     }
-    const portrait =
-      picture === ""
-        ? personBust(kit, "Portrait", person, "large")
-        : kit.part("avatar", { name: "Portrait", person, picture, size: "large", appearance: "portrait" })
+    const portrait = personMark(
+      kit,
+      "Portrait",
+      person,
+      "large",
+      picture,
+      face,
+      picture === "" ? undefined : "portrait",
+    )
     return kit.part(
       "card",
       { name: "Persona", corners: "round" },

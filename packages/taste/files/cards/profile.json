@@ -118,7 +118,7 @@
     },
     {
       "case": "No picture",
-      "expected": "Draw a person's initials in the circle, or the organisation's name as text where its logo would sit; never a stock image."
+      "expected": "A person with no photo shows a drawn bust. Set face to initials to show initials in the circle. An organisation with no logo shows its name. Never a stock image. A picture stays the photo."
     },
     {
       "case": "Several people",

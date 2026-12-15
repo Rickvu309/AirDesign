@@ -93,7 +93,7 @@
     },
     {
       "case": "Missing value or asset",
-      "expected": "Omit an unavailable image and use the role as the visual lead. Label an unvalidated persona Tentative."
+      "expected": "A person with no picture shows a drawn bust. Set face to initials to show initials instead. A picture stays the portrait. Label an unvalidated persona Tentative."
     },
     {
       "case": "Outside the supported range",

@@ -53,6 +53,19 @@ const additionalInputs: Readonly<Record<string, readonly Readonly<Record<string,
   bubble: [{ named: ["Training"] }],
   "competitor-grid": [{ logos: [{ company: "Ours", picture: logo }] }],
   "dot-plot": [{ join: "gap" }],
+  contact: [
+    {
+      people: [
+        {
+          name: "Maya Chen",
+          role: "Engagement partner",
+          phone: "+44 20 7946 0321",
+          email: "maya@fathom.example",
+          picture: samplePictures["artemis-ii-koch.jpg"],
+        },
+      ],
+    },
+  ],
   "customer-quote": [{ logo }],
   "head-to-head": [{ focus: "On-time deliveries (%, higher)", leftLogo: logo }],
   "positioning-map": [nearbyOfferings],

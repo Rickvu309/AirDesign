@@ -24,6 +24,8 @@ export const optionCopy: Readonly<Record<string, string>> = {
   ...connectionWords,
   ...layoutWords,
   ...guideWords,
+  "face.bust": "Bust",
+  "face.initials": "Initials",
   name: "Name",
   id: "Text style",
   size: "Size",
