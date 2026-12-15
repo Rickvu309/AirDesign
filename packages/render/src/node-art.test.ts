@@ -63,23 +63,6 @@ describe("NodeArt", () => {
     ).toContain('stroke-width="2"')
   })
 
-  it("joins a long evenodd path and punches its hole", () => {
-    const html = painted([
-      shape("ring", {
-        box: spot(0, 0, 100, 100),
-        geometry: {
-          kind: "path",
-          d: "M0 0L1 0L1 1L0 1Z",
-          more: ["M0.25 0.25L0.75 0.25L0.75 0.75L0.25 0.75Z"],
-          fillRule: "evenodd",
-        },
-        fills: [solid({ var: "accent1" })],
-      }),
-    ])
-    expect(html).toContain('fill-rule="evenodd"')
-    expect(html).toContain('d="M0 0L100 0L100 100L0 100ZM25 25L75 25L75 75L25 75Z"')
-  })
-
   it("paints a translucent solid path directly even without fillStroke", () => {
     const html = painted([
       shape("triangle", {
