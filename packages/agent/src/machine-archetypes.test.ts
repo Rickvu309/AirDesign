@@ -22,18 +22,21 @@ async function newDeck() {
     callTool("airdesign_execute", { deck: created.fields.deck, script }, { ...session, once: next() }, host)
 }
 
-const scriptOf = (name: string) => /\n```\n([\s\S]*?)\n```/.exec(guide(name)!.markdown)![1]!
+const scriptsOf = (name: string) =>
+  [...guide(name)!.markdown.matchAll(/\n```\n([\s\S]*?)\n```/g)].map((found) => found[1]!)
+const scriptOf = (name: string, marker?: string) =>
+  scriptsOf(name).find((script) => marker === undefined || script.includes(marker))!
 
 type Props = {
-  parts: { name: string; at: number[]; shape: Record<string, unknown> }[]
+  parts: { name: string; at: number[]; rotate: number[]; shape: Record<string, unknown> }[]
   pins: { label: string }[]
   groups?: { name: string; apart: number[] }[]
   studio: { section?: { whole: string[] } }
 }
 
 async function drawn(name: string, from?: string, to?: string) {
-  const shown = scriptOf(name)
-  if (from !== undefined) expect(shown).toContain(from)
+  const shown = scriptOf(name, from)
+  expect(shown).toBeDefined()
   const send = await newDeck()
   const made = await send(from === undefined ? shown : shown.replace(from, to!))
   expect(made.ok, JSON.stringify(made.fields).slice(0, 900)).toBe(true)
@@ -47,7 +50,7 @@ async function drawn(name: string, from?: string, to?: string) {
   return { props, visible: visible.map((text) => text.replace(/ /g, " ")) }
 }
 
-const archetypes = ["archetype-cutaway", "archetype-exploded"]
+const archetypes = ["archetype-cutaway", "archetype-exploded", "archetype-linkage"]
 
 it("sends a reader with no recipe from the studio page to each machine archetype", () => {
   const studio = guide("studio")!.markdown
@@ -58,6 +61,8 @@ it("sends a reader with no recipe from the studio page to each machine archetype
   }
   expect(guide("products")!.markdown).toContain("`archetype-exploded`")
   expect(guide("mechanisms")!.markdown).toContain("`archetype-cutaway`")
+  expect(guide("mechanisms")!.markdown).toContain("`archetype-linkage`")
+  expect(guide("products")!.markdown).toContain("`archetype-linkage`")
 })
 
 it.each(archetypes)("draws every label in the %s archetype", { timeout: scriptLimits.ms }, async (name) => {
@@ -94,5 +99,51 @@ it(
     expect(new Set(travel).size).toBe(travel.length)
     const wider = await drawn("archetype-exploded", "const gap=60;", "const gap=66;")
     expect(wider.props.groups!.at(-1)!.apart[0]).toBeGreaterThan(props.groups!.at(-1)!.apart[0]!)
+  },
+)
+
+const endOf = (part: Props["parts"][number], sign: number) => {
+  const half = (part.shape.height as number) / 2
+  const turn = (part.rotate[1]! * Math.PI) / 180
+  return [part.at[0]! + sign * half * Math.sin(turn), part.at[2]! + sign * half * Math.cos(turn)]
+}
+
+it("opens the linkage page with the short lid script and keeps the drawbridge below it", () => {
+  const [first, second] = scriptsOf("archetype-linkage")
+  expect(first).toContain("const lid=hinge(pivot,open);")
+  expect(second).toContain("const open=55;")
+  expect(guide("archetype-linkage")!.description).toMatch(/\blid\b.*\bpedal\b/)
+})
+
+it("draws every label in the drawbridge linkage", { timeout: scriptLimits.ms }, async () => {
+  const { props, visible } = await drawn("archetype-linkage", "const open=55;", "const open=55;")
+  expect(visible).toEqual(props.pins.map((pin) => pin.label).sort())
+})
+
+it.each([
+  ["drawbridge", 0, "const open=55;", 4],
+  ["drawbridge", 30, "const open=55;", 4],
+  ["drawbridge", 80, "const open=55;", 4],
+  ["lid", 0, "const open=50;", 2],
+  ["lid", 35, "const open=50;", 2],
+  ["lid", 80, "const open=50;", 2],
+])(
+  "keeps every %s cylinder pinned at both ends at %i degrees",
+  { timeout: scriptLimits.ms },
+  async (_sample, open, line, count) => {
+    const { props } = await drawn("archetype-linkage", line, line.replace(/\d+/, String(open)))
+    const named = new Map(props.parts.map((part) => [part.name, part]))
+    const rods = props.parts.filter((part) => part.name.endsWith(" rod"))
+    expect(rods).toHaveLength(count)
+    for (const rod of rods) {
+      const ram = rod.name.slice(0, -" rod".length)
+      const top = named.get(`${ram} rod pin`)!
+      const bottom = named.get(`${ram} base pin`)!
+      const barrel = named.get(`${ram} barrel`)!
+      const [x, z] = endOf(rod, 1)
+      expect(Math.hypot(x! - top.at[0]!, z! - top.at[2]!)).toBeLessThan(0.05)
+      const [bx, bz] = endOf(barrel, -1)
+      expect(Math.hypot(bx! - bottom.at[0]!, bz! - bottom.at[2]!)).toBeLessThan(0.05)
+    }
   },
 )

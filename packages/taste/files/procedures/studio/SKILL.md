@@ -21,11 +21,11 @@ See `figure` for technical drawings. Read a topic with `airdesign_read_skill({ n
 
 Do these steps in order. Rename Shell to the shell that hides the action, and Tooth to the part a reader must recognise with no label. The bearing below is a field sample: do not start a slide from it.
 
-1. Start from the closest recipe on `study` (a lesson), `products` (a launch slide), `mechanisms` (a working machine) or `construction` (a building detail). Run its script and keep its shapes. No recipe for your subject? Run the archetype for its structure: `archetype-cutaway` (a machine in a casing), `archetype-exploded` (a product in layers), `archetype-process` (stations a flow passes through) or `archetype-landform` (a landform).
-2. Choose the view around what the reader must see. Cut through every shell: `sweep` under 360, or `{kind:"boolean",op:"subtract",shapes:[shell,{kind:"box",size:[80,40,80],at:[40,0,0]}]}` on a loft or sculpt. Enlarge the decisive part with `scale`. Omit figure `title` and `box`.
+1. Start from the closest recipe on `study` (a lesson), `products` (a launch slide), `mechanisms` (a working machine) or `construction` (a building detail). Run its script and keep its shapes. No recipe? Run an archetype: `archetype-cutaway` (a machine in a casing), `archetype-exploded` (a product in layers), `archetype-linkage` (panels or arms on pins moved by rams), `archetype-process` (stations a flow passes through), `archetype-landform`, `archetype-layers` (living layers) or `archetype-branching` (branching tubes).
+2. Choose the view around what the reader must see. Cut through every shell: `sweep` under 360, or `{kind:"boolean",op:"subtract",shapes:[shell,{kind:"box",size:[80,40,80],at:[40,0,0]}]}` on a loft or sculpt. Enlarge the decisive part with `scale`.
 3. Give each part its distinguishing detail before its finish: gear `teeth`, a spout or vessel `{kind:"tube",points:[[0,0,0],[0,0,16],[14,0,24]],radius:3.5,wall:0.5}`, folds, or chloroplast spheres. Then set `finish`, `grain` or `pattern`. A word on a product is `print:[{text:"1.7 L",size:3.5,at:[0,0,12],facing:"+y"}]`.
 4. After every insert, read `problems` and apply each `note` before the next insert.
-5. Check labels at slide size. Pin three to seven visible parts, `screenshot` the slide, and move a leader that misses its part or crosses another.
+5. Check labels at slide size: `screenshot` the slide and move a leader that misses its part or crosses another.
 
 ```
 const slide=get().slides[0];
@@ -83,5 +83,3 @@ update({target, props:{camera:{azimuth:35,elevation:42,lens:85,target:"Balls",ap
 4. Check `findings({target:slide})` and `screenshot({target:slide})` for joints, labels and focus.
 
 `figure-floating`: a part touches nothing. `figure-buried`: a part hides in an opaque one. `figure-poking`: a part pokes out of its holder. `figure-arrow-buried`: an arrow head is buried. `figure-small`: the model covers under 3% of the slide. `figure-pin-off`: a pin's dot hides its part, or glass shows another part through it.
-
-No living-thing recipe? Stacked layers `archetype-layers`. Branching tubes `archetype-branching`.
