@@ -17,6 +17,7 @@ import { hatching, ink as hatchInk, matte } from "./studio-section.js"
 import { eye, projected, seenCut, stretchAt, viewDepths } from "./studio-lens.js"
 import { defocus } from "./studio-focus.js"
 import { ghostPainter, seeThrough } from "./studio-ghost.js"
+import { roomLight, roomShine } from "./studio-room.js"
 
 const ambientLight = counts({ taps: 10, reach: 0.045, angle: 2.4, range: 0.075, bias: 0.04, floor: 0.24, gain: 0.2 })
 
@@ -73,6 +74,7 @@ function shade(
   clear?: Float32Array,
   seam?: Uint8Array,
   shadow?: ReturnType<typeof keyShadow>,
+  room?: ReturnType<typeof roomLight>,
 ) {
   const { width, height, ids, depth, normals, x0, y0, x1, y1, scale, front, glassDepth, glassNormals, caps } = pass
   const reuse = sample && !quick
@@ -87,8 +89,10 @@ function shade(
   const paintGhost = ghostPainter(scene.surfaces, front, glassNormals, width, height, light, display)
   const illuminate = lighting(scene.environment)
   const strength = scene.shadows.occlusion
-  const occlusion = quick || !strength ? undefined : ambient(pass, strength)
-  const sky = quick ? undefined : skyOf(scene, pass, { strength, radius: scene.shadows.radius }, clear)
+  const traced = room !== undefined
+  const occlusion = quick || !strength || traced ? undefined : ambient(pass, strength)
+  const sky = quick || traced ? undefined : skyOf(scene, pass, { strength, radius: scene.shadows.radius }, clear)
+  let here = -1
   const cutAt = scene.surfaces.length
   const lines = caps.length ? hatching(Math.max(x1 - x0, y1 - y0), scale) : undefined
   const plain = caps.length && sample ? new Uint8ClampedArray(output.length) : undefined
@@ -147,8 +151,11 @@ function shade(
     const cosine = nx * light[0] + ny * light[1] + nz * light[2]
     const visible =
       cosine <= -wrap ? 0 : !shadow ? 1 : cut && cosine <= 0 ? 0 : shadow(wx, wy, wz, Math.max(0, cosine), nx, ny, nz)
-    illuminate(reflected, rx, ry, rz, roughness, visible)
-    if (albedo[0] || albedo[1] || albedo[2]) illuminate(diffuse, nx, ny, nz, 1, visible)
+    illuminate(reflected, rx, ry, rz, roughness, room ? 0 : visible)
+    if (room && here >= 0) {
+      for (let j = 0; j < pixel.rgb; j++) reflected[j] = reflected[j]! * roomShine
+      room.light(here, diffuse)
+    } else if (albedo[0] || albedo[1] || albedo[2]) illuminate(diffuse, nx, ny, nz, 1, visible)
     const lean = 1 - roughness
     const bias = Math.min(lean * lean, 2 ** (-split.grazing * cosV)) * lean + split.bias - split.roughBias * roughness
     const scaleTerm = -split.scale * bias + split.scale - split.roughScale * roughness
@@ -164,7 +171,9 @@ function shade(
       const f = f0[j]!
       const spec = reflected[j]! * (f * scaleTerm + biasTerm) * (1 + f * flat) * specularOcclusion
       body[j] = scene.exposure * (albedo[j]! * diffuse[j]! * ao + spec) * under * (detail?.tone ?? 1)
-      shine[j] = scene.exposure * (coatLight[j]! * fresnelCoat * specularOcclusion + color[j]! * emission)
+      shine[j] =
+        scene.exposure *
+        (coatLight[j]! * fresnelCoat * specularOcclusion + color[j]! * emission * (room ? room.glow : 1))
     }
     return cosV
   }
@@ -229,7 +238,9 @@ function shade(
         const seen = sky?.(x, y, i)
         const ao = (occlusion?.(x, y, i, nx, ny, nz) ?? 1) * (seen ? seen[0]! : 1)
         const open = seen ? seen[1]! : 1
+        here = i
         lit(ids[i]!, nx, ny, nz, wx, wy, depth[i]!, ao, open, surfaceAt(ids[i]!), capped)
+        here = -1
         ink?.over(mark, ids[i]!, [nx, ny, nz], wx, wy, depth[i]!, ao, open)
         for (let j = 0; j < pixel.rgb; j++) {
           if (grain && base && gloss && !(x % 2 || y % 2)) {
@@ -327,8 +338,11 @@ export function reduce({ width, height, pixels }: Raster, factor: number): Raste
 export function rasterize(scene: Studio, quality: "drag" | "view" | "print") {
   const clear = seeThrough(scene.surfaces)
   const light = normalize(scene.light)
+  const lightRoom = quality === "print" && scene.room !== undefined
   const shadow =
-    quality === "drag" ? undefined : keyShadow(scene.faces, light, scene.shadows.softness, clear, scene.cut)
+    quality === "drag" || lightRoom
+      ? undefined
+      : keyShadow(scene.faces, light, scene.shadows.softness, clear, scene.cut)
   const floor = scene.ground
     ? contact(
         sweep(
@@ -393,7 +407,10 @@ export function rasterize(scene: Studio, quality: "drag" | "view" | "print") {
     return [{ point: flat(i), on, at, ...(spare?.length ? { spots: spare.map(flat) } : {}) }]
   })
   const seam = quality === "print" ? edges(pass) : undefined
-  const bitmap = shade(scene, pass, quality === "drag", quality !== "view", clear, seam, shadow)
+  const room = lightRoom
+    ? roomLight(scene.room!.light, scene.room!.faces, scene.surfaces, pass, clear, lens, scene.camera)
+    : undefined
+  const bitmap = shade(scene, pass, quality === "drag", quality !== "view", clear, seam, shadow, room)
   floor?.paint(pass, bitmap.pixels)
   const shown = seam ? antialias(pass, seam, bitmap, resampler(seen, pass, seam, clear, cut, eye(lens))) : bitmap
   if (lens) defocus(shown, pass, lens)

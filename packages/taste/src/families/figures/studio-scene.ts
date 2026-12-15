@@ -24,6 +24,7 @@ import { inkOf, printCaps, printOf, readPrints } from "./studio-print.js"
 import { type Measure, readDimensions } from "./studio-measure.js"
 import { type Cut, planeOf, readSection } from "./studio-section.js"
 import { transformed } from "./studio-place.js"
+import { type Room, readRoom } from "./studio-room-read.js"
 
 const model = counts({ minScale: 0.0001, maxScale: 1000, faceStride: 19, initialFaces: 1024, turn: 360 })
 
@@ -159,6 +160,7 @@ export type Studio = {
   exposure: number
   ground: number
   shadows: Shadows
+  room?: { readonly light: Room; readonly faces: Faces }
 }
 
 function studioOf(raw: Readonly<Record<string, unknown>>): Studio {
@@ -184,7 +186,9 @@ function studioOf(raw: Readonly<Record<string, unknown>>): Studio {
     "shadows",
     "dimensions",
     "section",
+    "room",
   ])
+  const room = readRoom(studio.room)
   const materials = surfaces(studio.materials)
   const ground = studio.ground === undefined ? 0 : unit(studio.ground, "studio ground")
   const shadows = readShadows(studio.shadows)
@@ -201,13 +205,38 @@ function studioOf(raw: Readonly<Record<string, unknown>>): Studio {
   if (!Array.isArray(raw.parts) || !raw.parts.length || raw.parts.length > figureCaps.parts)
     return fail("parts", `give studio 1 to ${String(figureCaps.parts)} parts`)
   const parts = raw.parts.map((p: unknown) =>
-    record(p, "studio part", ["name", "material", "shape", "at", "rotate", "scale", "group", "repeat", "print"]),
+    record(p, "studio part", [
+      "name",
+      "material",
+      "shape",
+      "at",
+      "rotate",
+      "scale",
+      "group",
+      "repeat",
+      "print",
+      "seen",
+    ]),
   )
   const names = parts.map((p) => nameOf(p.name, "part name"))
   const all = [...names, ...groups.map((g) => g.name)]
   if (new Set(all).size !== all.length) return fail("parts", "give each part and group a distinct name")
   const highlight = readHighlight(raw.highlight, all)
   const pins = readPins(raw.pins, names, true)
+  const unseen = new Set<number>()
+  for (const [id, p] of parts.entries()) {
+    if (p.seen === undefined || p.seen === true) continue
+    if (p.seen !== false) return fail("parts", names[id]! + " seen is true or false")
+    if (!room)
+      return fail(
+        "parts",
+        names[id]! + " seen:false is for studio.room, where a part the camera leaves out still blocks the light",
+      )
+    if (pins.some(({ on }) => on === names[id]))
+      return fail("pins", names[id]! + " is not seen, so pin a part the camera shows")
+    unseen.add(id)
+  }
+  const spans: (readonly [number, number])[] = []
   const moverOf = partMovers(pose.parts, parts, names, groups, apart)
   const dimensions = readDimensions(studio.dimensions, names)
   const section = readSection(studio.section, all)
@@ -328,6 +357,7 @@ function studioOf(raw: Readonly<Record<string, unknown>>): Studio {
         phase = (dot([x, y, z], axis) / (sz * pitch) - turns) % 1
       }
       const layers = new Map<Surface, typeof copies>()
+      const start = used
       const pieces = furniture(shape)
       for (const piece of pieces) {
         const pane = piece.role === "glass" && isRecord(shape) && (shape.kind === "window" || shape.kind === "shower")
@@ -352,6 +382,7 @@ function studioOf(raw: Readonly<Record<string, unknown>>): Studio {
         }
         used = transformed(buffer, used, local, layer, sx, sy, sz)
       }
+      if (unseen.has(id)) spans.push([start, used])
     } catch (error) {
       if (!(error instanceof BlockPropertyError)) throw error
       return fail(error.field, name + ": " + error.message.replace(/^figure: /, ""))
@@ -359,7 +390,8 @@ function studioOf(raw: Readonly<Record<string, unknown>>): Studio {
   }
   const uncut = (name: string) =>
     section?.whole.some((each) => each === name || parts[names.indexOf(name)]?.group === each) === true
-  const faces = buffer.subarray(0, used)
+  const whole = buffer.subarray(0, used)
+  const faces = spans.length ? withoutSpans(whole, spans) : whole
   const lens = lensOf(framing, faces, names)
   return {
     key,
@@ -386,7 +418,21 @@ function studioOf(raw: Readonly<Record<string, unknown>>): Studio {
     exposure,
     ground,
     shadows,
+    ...(room ? { room: { light: room, faces: whole } } : {}),
   }
+}
+
+function withoutSpans(all: Faces, spans: readonly (readonly [number, number])[]): Faces {
+  const kept = new Float64Array(all.length - spans.reduce((sum, [a, b]) => sum + b - a, 0))
+  let from = 0,
+    at = 0
+  for (const [a, b] of spans) {
+    kept.set(all.subarray(from, a), at)
+    at += a - from
+    from = b
+  }
+  kept.set(all.subarray(from), at)
+  return kept
 }
 
 const tightBudget = (error: unknown): boolean =>
