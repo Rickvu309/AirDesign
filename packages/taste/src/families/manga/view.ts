@@ -79,10 +79,17 @@ export function project(point: Vec3, view: View): Vec3 {
   return [across * k, -up * k, depth]
 }
 
+const cameraScale = (depth: number) => {
+  const base = lensOf(f.lens, depth)
+  if (depth < f.nearStart) return base
+  const extra = depth > f.nearFade ? f.nearTail : Math.min(f.nearBoost, (depth - f.nearStart) * f.nearGain)
+  return base * (1 + extra)
+}
+
 export function nearness(point: Vec3, view: View): number {
   if (view.centre === undefined) return 1
   const turn = turnOf(view)
-  return lensOf(f.lens, apply(turn, point)[2] - apply(turn, view.centre)[2])
+  return cameraScale(apply(turn, point)[2] - apply(turn, view.centre)[2])
 }
 
 export const flat = (point: Vec3, view: View): Flat => {

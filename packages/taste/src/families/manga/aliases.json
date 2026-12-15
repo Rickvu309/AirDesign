@@ -41,7 +41,15 @@
     "chop": "cut",
     "overheadCut": "cut",
     "swing": "slash",
-    "slashing": "slash"
+    "slashing": "slash",
+    "handsInPockets": "pockets",
+    "inPockets": "pockets",
+    "walkingAway": "walkAway",
+    "crouchLanding": "crouchLand",
+    "planted": "plant",
+    "overhead": "slam",
+    "overheadSlam": "slam",
+    "lowDash": "dash"
   },
   "held": {
     "umbrella": "umbrella-open"
