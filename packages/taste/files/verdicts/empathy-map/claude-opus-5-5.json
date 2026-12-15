@@ -1,0 +1,119 @@
+{
+  "block": "empathy-map",
+  "definition": "sha256:3a267470fbdbf72f467cbf8acace9388725a4ddebcca7bdcaeedd9e394a92dab",
+  "checklist": "sha256:1c6afea6cfa354c9419cf3baba5169f26871fb76bbfb703b78c26e4a7f967264",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-15",
+  "images": {
+    "house": "sha256:7246266d991dadb9a71d7869bc88ec4ce1a6a5f0e3dcda66739f9f35db0085dc"
+  },
+  "answers": {
+    "house": {
+      "empathy-map-focus": {
+        "answer": "yes",
+        "evidence": "A person icon labelled 'Mara' sits at the centre crossing, and the title 'Waiting for a library book' names the situation."
+      },
+      "empathy-map-labels": {
+        "answer": "yes",
+        "evidence": "Four bold headings surround Mara's centre line: Says top left and Thinks top right, above Does bottom left and Feels bottom right."
+      },
+      "empathy-map-statements": {
+        "answer": "yes",
+        "evidence": "Says holds quoted speech such as “I can pick it up today.” and “I’ll check again later.”, while Thinks holds unquoted private questions such as 'Did I pick the right branch?' and 'Will I miss the last bus?'."
+      },
+      "empathy-map-observations": {
+        "answer": "yes",
+        "evidence": "Does lists visible acts ('Saves the hold receipt', 'Calls before leaving work'), while Feels pairs an emotion with its cause ('Relieved by the pickup text', 'Unsure what pending means')."
+      },
+      "empathy-map-evidence": {
+        "answer": "yes",
+        "evidence": "Grey text at the top right reads 'Illustrative example', which marks the map as an illustration rather than research findings."
+      },
+      "empathy-map-order": {
+        "answer": "yes",
+        "evidence": "The quadrants have no arrows, numbers or connectors. Only thin rules and Mara's centre line divide them, so any quadrant can be read first."
+      },
+      "empathy-map-grouping": {
+        "answer": "yes",
+        "evidence": "Each heading has three notes stacked right below it with thin separators, kept inside its quadrant by a vertical rule and Mara's horizontal line. All text is the same dark navy, so grouping comes from position alone."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each quadrant heading sits right above its three notes, 'Mara' sits beside the person icon at the centre, and the title names the scenario above the grid."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headings use the plain words Says, Thinks, Does and Feels. The notes use everyday terms such as 'hold receipt', 'pickup text' and 'branch', which match the library-book title."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is a four-quadrant text grid around a centre person icon, with rule lines in place of bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Sampled pixels: dark #051C2C headings and notes on white are 17.4:1, and the grey 'Illustrative example' #56636F on white is 6.2:1."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:0d5ae074e9b8a22cb331c976bd58b469665806eb0567558b18156c5a8e83131c",
+      "checklist": "sha256:1c6afea6cfa354c9419cf3baba5169f26871fb76bbfb703b78c26e4a7f967264",
+      "images": {
+        "house": "sha256:4d90bbdb1c5b17c67213fb502da8c8f291f215845de55365a3cd596773ba5a64"
+      },
+      "date": "2026-12-15",
+      "answers": {
+        "house": {
+          "empathy-map-focus": {
+            "answer": "yes",
+            "evidence": "The title 'Waiting for a library book' names the situation and a dashed centre pill with a person icon names the one person, Mara."
+          },
+          "empathy-map-labels": {
+            "answer": "yes",
+            "evidence": "Four named panels surround the Mara pill: lavender Says and green Thinks in the top row, peach Does and yellow Feels in the bottom row."
+          },
+          "empathy-map-statements": {
+            "answer": "yes",
+            "evidence": "Says holds quoted speech like '“The site says it’s here.”' while Thinks holds unquoted private worries such as 'Will I miss the last bus?' and 'Did I pick the right branch?'"
+          },
+          "empathy-map-observations": {
+            "answer": "yes",
+            "evidence": "Does lists visible acts ('Saves the hold receipt', 'Calls before leaving work') and Feels pairs an emotion with its cause ('Relieved by the pickup text', 'Hopeful about a nearby copy')."
+          },
+          "empathy-map-evidence": {
+            "answer": "yes",
+            "evidence": "Grey text 'Illustrative example' at the top right, level with the title, marks the content as an illustration rather than research findings."
+          },
+          "empathy-map-order": {
+            "answer": "yes",
+            "evidence": "There are no arrows or numbers; the four panels are the same size and balanced around Mara, with only a dashed horizontal divider through the middle."
+          },
+          "empathy-map-grouping": {
+            "answer": "yes",
+            "evidence": "Each panel's three white cards sit 8 px apart with its heading centred against them, Says and Thinks just below their cards and Does and Feels just above, while a wider gap of about 32 px separates the left and right panels."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The bold headings Says, Thinks, Does and Feels each sit inside the panel they name, centred under or over its three cards, and 'Mara' sits beside the person icon."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The headings are the plain verbs Says, Thinks, Does and Feels, and the notes keep to the title's library hold words like 'hold receipt', 'pick it up' and 'pickup text'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the exhibit is a two-by-two grid of pastel panels holding white note cards around a centre name pill."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Note text is dark navy on white cards and the headings are bold navy on pastel lavender, green, peach and yellow; only the secondary 'Illustrative example' is grey, still readable on white."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -379,6 +379,11 @@
     "Map of CloudFront locations serving requests from the S3 origin",
     "Content delivery paths from users through points of presence"
   ],
+  "empathy-map": [
+    "A reader’s words, thoughts, actions and emotions while waiting for a book",
+    "What a shopper says, thinks, does and feels about a return",
+    "Group one participant’s interview notes into four quadrants"
+  ],
   "entity-relationship": [
     "Database tables for customers, orders and order lines with keys and cardinality",
     "ER diagram of our CRM data model",

@@ -1,0 +1,61 @@
+{
+  "block": "journey-map",
+  "definition": "sha256:813c0eaecf6e3097125fc6871f25b0431f1ce72ac2247a46b282a41071ab4233",
+  "checklist": "sha256:0765fcffa5719fff418eff3c2166458e6168fa1b22e4728a829377010497e1c8",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.3-astra"
+  },
+  "date": "2026-12-15",
+  "images": {
+    "house": "sha256:b40f90a56de3a7b5405d32853588b0888a6bdad1bbc8a03b54f2fb6ed0990638"
+  },
+  "answers": {
+    "house": {
+      "journey-map-lens": {
+        "answer": "yes",
+        "evidence": "The subtitle above the stage headings names a small-business owner applying for a grant."
+      },
+      "journey-map-phases": {
+        "answer": "yes",
+        "evidence": "From left to right the owner finds grants, checks eligibility, gathers files, applies online and sees the award."
+      },
+      "journey-map-aligned-lanes": {
+        "answer": "yes",
+        "evidence": "Under Apply online the owner uploads files and sends the form, wonders whether it arrived and has a middling feeling because no receipt arrives."
+      },
+      "journey-map-feeling": {
+        "answer": "yes",
+        "evidence": "The shaded Get files column contains the blue dot at the trough and the explanation ‘File list is unclear’ below it."
+      },
+      "journey-map-opportunity": {
+        "answer": "yes",
+        "evidence": "‘Add a sales example’ sits under the unclear threshold and ‘Name the files’ under the unclear file list."
+      },
+      "journey-map-known-gap": {
+        "answer": "n/a",
+        "evidence": "No stage lacks feeling evidence. All five have a dot and a reason from ‘Deadline is clear’ through ‘Grant awarded’."
+      },
+      "journey-map-reading-order": {
+        "answer": "yes",
+        "evidence": "The circles run down each column in pairs, 1–2, 3–4, 5–6, 7–8 and 9–10."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Better and Worse flank the vertical range of the Feeling curve, and Low point sits directly under the highlighted marker."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "‘Get files’ uses the same everyday noun as the owner's question ‘Which files do they mean?’ and the suggestion ‘Name the files’."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars with category labels. The chart tracks feeling with a curved line across five stages."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The navy headings and slate thoughts read clearly on white and pale gray, and the bold deep blue Low point stands out on the shaded column."
+      }
+    }
+  }
+}

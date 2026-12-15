@@ -4,6 +4,30 @@ import { beforeAll, describe, expect, it } from "vitest"
 import { agent, ignoringEmptyPictures } from "./testing/block-size.js"
 
 describe("a block's size", () => {
+  it.each(["journey-map", "empathy-map"])(
+    "keeps a custom %s inside the slide on a switch to standard",
+    async (name) => {
+      const by = agent(formats[0]!.size)
+      const { deck, slides } = await by.made()
+      const { minimum } = blocks().find((block) => block.name === name)!
+      const box = { x: 110, y: 280, ...minimum }
+      const placed = await by.execute(
+        `insert(${JSON.stringify({ kind: "block", block: name, parent: slides[0], box })})`,
+        deck,
+      )
+      expect(placed.ok, JSON.stringify(placed.fields)).toBe(true)
+      const size = formats[1]!.size
+      const changed = await by.execute(
+        `variables({size: ${JSON.stringify(size)}}); get({target:"${placed.fields.result}"}).box`,
+        deck,
+      )
+      expect(changed.ok, JSON.stringify(changed.fields)).toBe(true)
+      const frame = changed.fields.result as { x: number; w: number }
+      expect(frame.w).toBeGreaterThanOrEqual(minimum.w)
+      expect(frame.x + frame.w).toBeLessThanOrEqual(size.w)
+    },
+  )
+
   it.each([
     { name: "bar", variant: "stacked" },
     { name: "kpi", variant: "row" },
@@ -166,6 +190,36 @@ describe("a block without a box", () => {
         expect(underTitle.y).toBeGreaterThan(body.y)
         expect(underTitle.y + underTitle.h).toBe(empty.y + empty.h)
       }
+    },
+  )
+
+  it.each(blocks().filter((listed) => listed.fills === "margins"))(
+    "makes room under $name for a source added later and restores the map on undo",
+    async ({ name: block }) => {
+      const author = agent(formats[0]!.size)
+      const { deck, slides } = await author.made()
+      const first = await author.execute(
+        `${titled(slides[0]!)}
+        const map = insert({ kind: "block", block: "${block}", parent: "${slides[0]}" })
+        ;({ map, box: get({ target: map }).box })`,
+        deck,
+      )
+      const { map, box } = first.fields.result
+      const second = await author.execute(
+        `const v = variables({})
+        const y = v["layout.region.source.y"]
+        insert({ kind: "text", parent: "${slides[0]}", textStyle: "caption", text: "Source: Customer interviews",
+          box: { x: v["layout.margin.side"], y, w: v["layout.region.body.w"], h: 30 } })
+        const frame = get({ target: "${map}" }).box
+        ;({ bottom: frame.y + frame.h, y, gap: v["gap.group"] })`,
+        deck,
+      )
+      expect(second.ok, JSON.stringify(second.fields)).toBe(true)
+      const { bottom, y, gap } = second.fields.result
+      expect(bottom).toBe(y - gap)
+      expect(second.fields.problems ?? []).toEqual([])
+      expect((await author.undoRun(deck, String(second.fields.runId))).ok).toBe(true)
+      expect((await author.execute(`get({ target: "${map}" }).box`, deck)).fields.result).toEqual(box)
     },
   )
 

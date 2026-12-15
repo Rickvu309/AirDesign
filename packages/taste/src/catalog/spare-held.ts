@@ -26,10 +26,11 @@ export function spareHeld(fold: Doom, parent: NodeId, at?: Spot) {
   const filled = layersIn(fold, parent).flatMap((node) => {
     const origin = propOf(node, "origin")
     const box = propOf(node, "box")
-    if (origin === undefined || box === undefined || definitionNamed(origin.block) === undefined) return []
-    if (!holds(box, at)) return []
+    if (origin === undefined || box === undefined || !holds(box, at)) return []
+    const definition = definitionNamed(origin.block)
+    if (definition === undefined) return []
     const { fills } = drawnAt(origin, deck, box)
-    if (!fills) return []
+    if (!fills && (at === undefined || definition.fills !== "margins")) return []
     const plain = drawnAt(origin, deck, { w: box.w }).tree
     const { doom: laid, slides } = laidOut(origin.block, plainAt(plain), deck)
     const [drawn] = resolveSlide(laid, slides[0]!, fitMeasure)

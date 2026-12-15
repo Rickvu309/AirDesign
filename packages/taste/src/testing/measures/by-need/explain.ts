@@ -27,6 +27,7 @@ import { deploymentView } from "../../../blocks/explain/deployment-view/testing/
 import { driverEquation } from "../../../blocks/explain/driver-equation/testing/measure.js"
 import { dynamicView } from "../../../blocks/explain/dynamic-view/testing/measure.js"
 import { edgeNetwork } from "../../../blocks/explain/edge-network/testing/measure.js"
+import { empathyMap } from "../../../blocks/explain/empathy-map/testing/measure.js"
 import { entityRelationship } from "../../../blocks/explain/entity-relationship/testing/measure.js"
 import { eventDriven } from "../../../blocks/explain/event-driven/testing/measure.js"
 import { figure } from "../../../blocks/explain/figure/testing/measure.js"
@@ -119,6 +120,7 @@ export const explain = {
   "driver-equation": driverEquation,
   "dynamic-view": dynamicView,
   "edge-network": edgeNetwork,
+  "empathy-map": empathyMap,
   "entity-relationship": entityRelationship,
   "event-driven": eventDriven,
   figure,

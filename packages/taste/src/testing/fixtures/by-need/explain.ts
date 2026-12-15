@@ -15,6 +15,7 @@ import { dependencyMap } from "../../../blocks/explain/dependency-map/testing/fi
 import { deploymentView } from "../../../blocks/explain/deployment-view/testing/fixture.js"
 import { driverEquation } from "../../../blocks/explain/driver-equation/testing/fixture.js"
 import { dynamicView } from "../../../blocks/explain/dynamic-view/testing/fixture.js"
+import { empathyMap } from "../../../blocks/explain/empathy-map/testing/fixture.js"
 import { entityRelationship } from "../../../blocks/explain/entity-relationship/testing/fixture.js"
 import { eventDriven } from "../../../blocks/explain/event-driven/testing/fixture.js"
 import { figure } from "../../../blocks/explain/figure/testing/fixture.js"
@@ -81,6 +82,7 @@ export const explain = {
   "deployment-view": deploymentView,
   "driver-equation": driverEquation,
   "dynamic-view": dynamicView,
+  "empathy-map": empathyMap,
   "entity-relationship": entityRelationship,
   "event-driven": eventDriven,
   figure,

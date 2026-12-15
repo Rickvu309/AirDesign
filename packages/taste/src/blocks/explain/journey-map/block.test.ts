@@ -1,14 +1,24 @@
+import { doomFromTree, propOf } from "@airdesign/doom"
 import { expect, it } from "vitest"
 import { block, formats, styles } from "../../../index.js"
 
 const context = { theme: styles[0]!.theme, size: formats[0]!.size }
+
+function feelingLine(props: object) {
+  const tree = block("journey-map", props, context)
+  const { doom } = doomFromTree({ ...context, slides: [{ children: [tree] }] })
+  const line = [...doom.nodes.values()].find((node) => propOf(node, "name") === "Feeling line")
+  const geometry = line && propOf(line, "geometry")
+  if (geometry?.kind !== "path") throw new Error("Expected a path for the feeling line")
+  return geometry.d
+}
 
 it("draws one unbroken feeling line and tags only the low point", () => {
   const result = JSON.stringify(block("journey-map", {}, context))
   expect(result).toContain("Small-business owner applying for a grant")
   expect(result.match(/"chars":"Low point"/g)).toHaveLength(1)
   expect(result).toContain('"chars":"File list is unclear"')
-  expect(result.match(/"d":"M[^"]+"/g)?.find((path) => /M.*M/.test(path))).toBeUndefined()
+  expect(feelingLine({}).match(/M/g)).toHaveLength(1)
 })
 
 it("breaks the feeling line at a phase with no researched feeling", () => {
@@ -22,7 +32,7 @@ it("breaks the feeling line at a phase with no researched feeling", () => {
   const result = JSON.stringify(block("journey-map", { phases }, context))
   expect(result).not.toContain("Not yet researched")
   expect(result).not.toContain("Point: Apply online")
-  expect(result.match(/"d":"M[^"]+"/g)?.find((path) => /M.*M/.test(path))).toBeDefined()
+  expect(feelingLine({ phases }).match(/M/g)).toHaveLength(2)
 })
 
 it("refuses a sixth phase with advice to split the map", () => {
@@ -76,4 +86,80 @@ it("fits five phases with three actions each and a two-line phase heading", () =
 it("labels the direction of the feeling scale and names the reasons row", () => {
   const result = JSON.stringify(block("journey-map", {}, context))
   for (const words of ["Better", "Worse", "Why"]) expect(result).toContain(`"chars":"${words}"`)
+})
+
+it("numbers actions across phase boundaries and leaves a missing feeling unconnected", () => {
+  const result = JSON.stringify(
+    block(
+      "journey-map",
+      {
+        phases: [
+          { phase: "Start", actions: "Picks a book\nSelects a branch", feeling: "high", reason: "Available nearby" },
+          { phase: "Wait" },
+          { phase: "Collect", actions: "Checks out the book", feeling: "neutral", reason: "No queue" },
+        ],
+      },
+      context,
+    ),
+  )
+  expect(result.match(/"name":"Step number /g)).toHaveLength(3)
+  expect(result).toContain('"name":"Step number 3"')
+  expect(result).not.toContain("Feeling line")
+})
+
+it("can attach a goal to the map and an owner to an opportunity", () => {
+  const result = JSON.stringify(
+    block(
+      "journey-map",
+      {
+        goal: "Collect the book today",
+        phases: [
+          { phase: "Start", actions: "Searches the catalogue" },
+          { phase: "Wait", opportunity: "Show pickup time", owner: "Branch staff" },
+        ],
+      },
+      context,
+    ),
+  )
+  expect(result).toContain('"chars":"Collect the book today"')
+  expect(result).toContain('"chars":"Branch staff"')
+})
+
+it("does not label a neutral phase as a low point when the other feeling is unknown", () => {
+  const result = JSON.stringify(
+    block(
+      "journey-map",
+      { phases: [{ phase: "Start", feeling: "neutral", reason: "No change" }, { phase: "Wait" }] },
+      context,
+    ),
+  )
+  expect(result).not.toContain("Low point")
+})
+
+it("keeps older unnumbered actions available and rejects an owner without an opportunity", () => {
+  const plain = JSON.stringify(block("journey-map", { numbering: "none" }, context))
+  expect(plain).not.toContain("Step number")
+  expect(plain).toContain("Searches city site")
+  expect(() =>
+    block("journey-map", { phases: [{ phase: "Start" }, { phase: "Queue", owner: "Staff" }] }, context),
+  ).toThrow(expect.objectContaining({ field: "phases" }))
+})
+
+it("shows only the rows a researcher can fill when feelings are unknown throughout", () => {
+  const result = JSON.stringify(
+    block(
+      "journey-map",
+      {
+        phases: [
+          { phase: "Reserve", actions: "Chooses a branch" },
+          { phase: "Collect", actions: "Shows the receipt" },
+        ],
+      },
+      context,
+    ),
+  )
+  expect(result).not.toContain("Feeling plot")
+  expect(result).not.toContain("Feeling scale")
+  expect(result).not.toContain('"chars":"Thoughts"')
+  expect(result).toContain('"chars":"Shows the receipt"')
 })

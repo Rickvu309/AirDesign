@@ -1,0 +1,61 @@
+{
+  "block": "empathy-map",
+  "definition": "sha256:3a267470fbdbf72f467cbf8acace9388725a4ddebcca7bdcaeedd9e394a92dab",
+  "checklist": "sha256:1c6afea6cfa354c9419cf3baba5169f26871fb76bbfb703b78c26e4a7f967264",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.3-astra"
+  },
+  "date": "2026-12-15",
+  "images": {
+    "house": "sha256:7246266d991dadb9a71d7869bc88ec4ce1a6a5f0e3dcda66739f9f35db0085dc"
+  },
+  "answers": {
+    "house": {
+      "empathy-map-focus": {
+        "answer": "yes",
+        "evidence": "The central figure is named Mara and the upper-left title gives her situation as waiting for a library book."
+      },
+      "empathy-map-labels": {
+        "answer": "yes",
+        "evidence": "Around Mara, Says is above Does on the left and Thinks is above Feels on the right."
+      },
+      "empathy-map-statements": {
+        "answer": "yes",
+        "evidence": "Says quotes ‘I can pick it up today.’ Thinks shows unquoted doubts such as ‘Is it on the shelf yet?’"
+      },
+      "empathy-map-observations": {
+        "answer": "yes",
+        "evidence": "Checking the app at lunch is a visible action under Does. Relief prompted by the pickup text appears under Feels."
+      },
+      "empathy-map-evidence": {
+        "answer": "yes",
+        "evidence": "The upper-right caption explicitly identifies the whole map as an ‘Illustrative example’."
+      },
+      "empathy-map-order": {
+        "answer": "yes",
+        "evidence": "Only straight dividers extend from Mara toward the edges. Each quadrant has an equally prominent heading and unnumbered notes with no directional arrows."
+      },
+      "empathy-map-grouping": {
+        "answer": "yes",
+        "evidence": "Each set of three notes lines up below its bold heading, with the center cross separating the four groups even in monochrome."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Mara's name sits beside the person icon in the central break, and Says sits directly over the quotations."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The everyday heading Feels introduces plain emotion words like Hopeful, Unsure and Relieved."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No categories sit beside horizontal bars. Thin rules separate lines of text within each quadrant."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Mara's name, the quadrant headings and all twelve notes are dark navy on white. The smaller Illustrative example caption is a distinctly dark slate against white."
+      }
+    }
+  }
+}
