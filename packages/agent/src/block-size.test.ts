@@ -108,7 +108,7 @@ describe("a block without a box", () => {
     body.y = under.y + under.h
   `
 
-  it.each(blocks().filter((listed) => !("fills" in listed)))(
+  it.each(blocks().filter((listed) => listed.fills === undefined))(
     "places $name at the top of the slide's free body area, as tall as what it fills",
     async ({ name: block }) => {
       const { deck, slides } = created
@@ -142,7 +142,34 @@ describe("a block without a box", () => {
     },
   )
 
-  it.each(blocks().filter((listed) => "fills" in listed))(
+  it.each(blocks().filter((listed) => listed.fills === "margins"))(
+    "places $name inside the margins in both formats, leaving room for a title",
+    async ({ name: block }) => {
+      for (const { name: format, size } of formats) {
+        const agentForSize = agent(size)
+        const { deck, slides } = (await agentForSize.execute(`createDeck({ format: "${format}" })`)).fields
+        const answer = await agentForSize.execute(
+          `
+          const place = parent => insert({ kind: "block", block: "${block}", parent })
+          const empty = get({ target: place(insert({ kind: "slide" })) }).box
+          ${titled(slides[0]!, block)}
+          const underTitle = get({ target: place("${slides[0]}") }).box
+          ;({ empty, underTitle, body })
+        `,
+          deck,
+        )
+        expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
+        const { empty, underTitle, body } = answer.fields.result
+        expect(empty).toMatchObject({ x: body.x, w: body.w })
+        expect(empty.y).toBeGreaterThan(0)
+        expect(empty.y + empty.h).toBe(size.h - empty.y)
+        expect(underTitle.y).toBeGreaterThan(body.y)
+        expect(underTitle.y + underTitle.h).toBe(empty.y + empty.h)
+      }
+    },
+  )
+
+  it.each(blocks().filter((listed) => listed.fills === "slide"))(
     "places $name over the whole of an empty slide, and refuses it beside other layers",
     async ({ name: block }) => {
       const { deck } = await by.made()

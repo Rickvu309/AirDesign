@@ -170,7 +170,7 @@ export function testBlocks(need: Need, { after, through, file = 1, total = 1 }: 
       .map(({ name, ...listed }) => ({
         name: `block ${name}`,
         draw: (slide: string) =>
-          `insert({ kind: "block", block: "${name}", parent: "${slide}", box: ${"fills" in listed ? "{ x: 0, y: 0 }" : "{ x: 120, y: 280 }"} })`,
+          `insert({ kind: "block", block: "${name}", parent: "${slide}", box: ${listed.fills === "slide" ? "{ x: 0, y: 0 }" : "{ x: 120, y: 280 }"} })`,
       })),
     file,
     total,

@@ -172,7 +172,7 @@ function expandedText(props: Props, admit: (props: Props) => Props | undefined) 
 }
 
 export function blockUndoInputs(entry: Entry): readonly Request[] {
-  const whole = "fills" in entry
+  const whole = entry.fills === "slide"
   const wide = {
     x: whole ? 0 : Number(variables["layout.margin.side"]),
     y: 0,
