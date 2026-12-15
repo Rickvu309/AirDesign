@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 
-import { peepChoices, peepNotice } from "./index.js"
+import { peepChoices } from "./index.js"
 
 const art = JSON.parse(readFileSync(new URL("./art.json", import.meta.url), "utf8")) as {
   readonly notice: { readonly art: string; readonly by: string; readonly licence: string; readonly source: string }
@@ -45,7 +45,6 @@ describe("peep art", () => {
       licence: "CC0-1.0",
       source: "peepstudio/public/peeps/atoms",
     })
-    expect(peepNotice()).toEqual(art.notice)
   })
 
   it("keeps each stored span inside the path limit", () => {
