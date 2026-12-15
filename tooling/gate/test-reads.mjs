@@ -13,6 +13,15 @@ const readsTheScanMisses = {
   "packages/taste/src/quality-cards/": qualityCardReads,
   "packages/taste/src/quality-cards-calendar-heat-map/": qualityCardReads,
 }
+const catalogChecks = new Set([
+  "packages/taste/src/catalog/find-asks.test.ts",
+  "packages/agent/src/guide-drift.test.ts",
+  "packages/taste/src/guide-links.test.ts",
+  "packages/taste/src/guide-examples.test.ts",
+])
+const catalogRead = (file) =>
+  (file.startsWith("packages/taste/files/") && file.endsWith("/SKILL.md")) ||
+  /^packages\/taste\/src\/blocks\/.+\/block\.ts$/.test(file)
 const missedReadsOf = (test) =>
   Object.entries(readsTheScanMisses).flatMap(([reader, reads]) => (test.startsWith(reader) ? reads : []))
 const importedScript = /^(?:scripts|tooling\/[^/]+)\/[^/]+\.mjs$/
@@ -116,6 +125,7 @@ const namesIn = (text, test) => {
 export const testReads = (root, files) => {
   const tracked = new Set(files)
   const inFolder = folders(files)
+  const catalog = files.filter(catalogRead)
   return Object.fromEntries(
     files
       .filter((file) => testFile.test(file) && fs.existsSync(path.join(root, file)))
@@ -124,7 +134,8 @@ export const testReads = (root, files) => {
         const links = names
           .flatMap((found) => linksFor({ ...found, from: test }, tracked, inFolder))
           .filter((link) => link !== test)
-        return [test, [...new Set([...links, ...missedReadsOf(test)])].sort()]
+        const throughProduct = catalogChecks.has(test) ? catalog : []
+        return [test, [...new Set([...links, ...missedReadsOf(test), ...throughProduct])].sort()]
       }),
   )
 }
