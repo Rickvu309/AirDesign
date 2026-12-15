@@ -36,6 +36,7 @@ const production: Readonly<Record<string, string>> = {
   LINEAR_FEEDBACK_LABEL_ID: "feedback",
   LINEAR_AGENT_LABEL_ID: "agent",
   LOGO_DEV_SECRET_KEY: "sk_not_real",
+  PEXELS_API_KEY: "pexels-not-real",
   INTERCOM_MESSENGER_SECRET: "messenger-not-real",
   SMOKE_TOKEN: "smoke-not-real",
 }
@@ -85,6 +86,7 @@ describe("production's variables as they are today", () => {
       forwardSecret: "forward-secret-not-real",
       believeNoFront: false,
       logoDevKey: "sk_not_real",
+      pexelsKey: "pexels-not-real",
       compareFontLayout: false,
       commit: "4acc95d3ec",
       smokeToken: "smoke-not-real",

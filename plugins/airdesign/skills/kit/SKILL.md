@@ -44,3 +44,7 @@ Pieces are editable layers, not deck templates: `const [piece] = copy({ from: "k
 ## Logos
 
 Swap each slot, a text layer, with `replace({ target, kind: "picture", fill: { image: "brand:stripe.com" } })`, then `balance({ targets })` the whole group in that call: each logo keeps its ratio and its box, and all share one area. On a wall or strip add `recolor: "text2"`; keep brand colours on a cover or header. Keep logos at least `sizing.logoSmallest` tall, and never stretch or crop one.
+
+## Photos
+
+`photos({ query, orientation?, count? })` finds free stock photos on Pexels, such as `photos({ query: "warm oak living room" }).photos`. Each has `image`, `width`, `height`, `alt`, `credit` and `page`. Set `image` as a picture fill or a picture block's tile, and print every photo's `credit` on that slide's source line at `layout.region.source.y`. If it answers that photo search is not set up, ask the person for their photos and use `uploadLink()`.

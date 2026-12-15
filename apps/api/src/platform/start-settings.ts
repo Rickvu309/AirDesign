@@ -100,6 +100,7 @@ type StartSettings = {
   readonly inviteMails: InviteMails
   readonly believeNoFront: boolean
   readonly logoDevKey: string | undefined
+  readonly pexelsKey: string | undefined
   readonly accountLimits: AccountLimits
   readonly compareFontLayout: boolean
   readonly aira: {
@@ -334,6 +335,7 @@ export function readStartSettings(env: Environment): StartSettings | StartRefusa
     inviteMails: invites,
     believeNoFront: airaOn && countries && value(env, "FORWARD_SECRET") === undefined,
     logoDevKey: value(env, "LOGO_DEV_SECRET_KEY"),
+    pexelsKey: value(env, "PEXELS_API_KEY"),
     accountLimits: limits,
     compareFontLayout: value(env, "NODE_ENV") === "development" && value(env, "AIRDESIGN_COMPARE_FONT_LAYOUT") === "1",
     aira: { on: airaOn, key: airaKey, secret: airaSecret, model, limits: { allowance, countries, ceiling } },

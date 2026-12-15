@@ -24,6 +24,7 @@ function agent() {
     measure: async () => ({ measure: estimate, missing: new Map() }),
     sharing: async (ask) => ({ ok: true, value: { done: ask.verb } }),
     uploadLink: async () => ({ ok: true, url: "https://upload.example/u/1", expires: "2026-12-08T10:00:00Z" }),
+    photos: async () => ({ ok: true, photos: [] }),
     edit: async (deck, edit) => {
       sent.push(JSON.parse(JSON.stringify(edit.writes)))
       return decks.edit(deck, edit)
@@ -152,7 +153,7 @@ function stoppingDeck(): OperationContext {
 
 function stoppingAccount(): AccountContext {
   return {
-    host: { templates: stop, template: stop, sharing: stop, uploadLink: stop },
+    host: { templates: stop, template: stop, sharing: stop, uploadLink: stop, photos: stop },
     deck: "deck" as DeckId,
     refuse: stop,
     shared: stop,

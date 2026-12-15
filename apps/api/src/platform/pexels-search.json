@@ -1,0 +1,61 @@
+{
+  "page": 1,
+  "per_page": 4,
+  "photos": [
+    {
+      "id": 1571460,
+      "width": 6000,
+      "height": 4000,
+      "url": "https://www.pexels.com/photo/living-room-with-oak-floor-1571460/",
+      "photographer": "Vecislavas  Popa",
+      "photographer_url": "https://www.pexels.com/@vecislavas",
+      "photographer_id": 1,
+      "avg_color": "#8C7A68",
+      "src": {
+        "original": "https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg",
+        "large2x": "https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "large": "https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+      },
+      "liked": false,
+      "alt": "Living room with an oak floor and a linen sofa"
+    },
+    {
+      "id": 2724749,
+      "width": 3000,
+      "height": 4500,
+      "url": "https://www.pexels.com/photo/2724749/",
+      "photographer": "Ana Phạm",
+      "photographer_url": "https://www.pexels.com/@ana",
+      "src": { "original": "https://images.pexels.com/photos/2724749/pexels-photo-2724749.jpeg" },
+      "alt": "Bedroom with a rattan headboard"
+    },
+    {
+      "id": 3,
+      "width": 1200,
+      "height": 800,
+      "url": "https://www.pexels.com/photo/3/",
+      "photographer": "Small Photo",
+      "src": { "original": "https://images.pexels.com/photos/3/pexels-photo-3.jpeg" },
+      "alt": ""
+    },
+    {
+      "id": 4,
+      "width": 4000,
+      "height": 3000,
+      "url": "https://www.pexels.com/photo/4/",
+      "photographer": "Elsewhere",
+      "src": { "original": "https://tracker.example/photos/4.jpeg" },
+      "alt": "Not on Pexels' image host"
+    },
+    {
+      "id": 5,
+      "width": 4000,
+      "height": 3000,
+      "url": "https://www.pexels.com/photo/5/",
+      "photographer": "",
+      "src": { "original": "https://images.pexels.com/photos/5/pexels-photo-5.jpeg" },
+      "alt": "No photographer to credit"
+    }
+  ],
+  "total_results": 5
+}

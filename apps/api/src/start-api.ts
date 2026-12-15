@@ -22,6 +22,7 @@ import { FontSource } from "./platform/font-source.js"
 import { createSignals, type Signals } from "./signals/signals.js"
 import { watchThread } from "./signals/thread-watch.js"
 import { truthTally } from "./signals/truth-tally.js"
+import { pexelsSearch } from "./platform/pexels.js"
 
 type Environment = Readonly<Record<string, string | undefined>>
 
@@ -59,6 +60,7 @@ export function startApi(
     fontLibrary,
     forwardSecret,
     logoDevKey,
+    pexelsKey,
     accountLimits,
     aira,
     signals,
@@ -124,6 +126,7 @@ export function startApi(
     ...(front === undefined ? {} : { forwardSecret: front }),
     inviteMails: settings.inviteMails,
     ...(logoDevKey === undefined ? {} : { logoDevKey }),
+    ...(pexelsKey === undefined ? {} : { photos: pexelsSearch(pexelsKey) }),
     accountLimits,
     aira: {
       on: aira.on,

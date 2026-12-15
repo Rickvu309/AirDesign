@@ -184,6 +184,7 @@ const worst: Readonly<Record<string, ((at: Swept) => string) | typeof own>> = {
   share: own,
   unshare: own,
   uploadLink: own,
+  photos: own,
   createDeck: own,
 }
 
