@@ -10,6 +10,7 @@ exclude:
   - "apps/web/src/testing/**"
 tests: true
 homes: true
+budget_headroom: 0.1
 test_exempt:
   - "apps/web/src/gesture-keys.test.ts"
   - "apps/web/src/real-words.test.ts"

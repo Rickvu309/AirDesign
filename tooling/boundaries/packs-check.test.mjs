@@ -1,6 +1,9 @@
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs"
+import { tmpdir } from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { checkPacks, driftOf, findingLine } from "./packs-check.mjs"
+import { runCli } from "ts-packwerk"
+import { checkPacks, findingLine } from "./packs-check.mjs"
 import { same } from "../shared/same.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
@@ -30,7 +33,7 @@ same(
 )
 
 same(
-  "a door over its budget names the way through for a real feature",
+  "a door over its budget keeps the tool's words",
   findingLine({
     rule: "door_budget",
     file: "packages/agent/pack.yml",
@@ -40,7 +43,7 @@ same(
     message:
       "packages/agent has 21 public names, over its max_public_names of 20; added since the budget was set: newName; make a name private (ts-packwerk door packages/agent lists the ones nobody uses), or raise max_public_names to 21 in packages/agent/pack.yml",
   }),
-  "packages/agent/pack.yml:1:1  door_budget  packages/agent has 21 public names, over its max_public_names of 20; added since the budget was set: newName; make a name private (ts-packwerk door packages/agent lists the ones nobody uses), or raise max_public_names to 21 in packages/agent/pack.yml; when a feature needs the names, set the limit about 10% above the new count and say why in the pull request body (tooling/boundaries/packs-check.rule.md)",
+  "packages/agent/pack.yml:1:1  door_budget  packages/agent has 21 public names, over its max_public_names of 20; added since the budget was set: newName; make a name private (ts-packwerk door packages/agent lists the ones nobody uses), or raise max_public_names to 21 in packages/agent/pack.yml",
 )
 
 same(
@@ -56,22 +59,40 @@ same(
   "packages/taste/src/blocks/plan/a/block.ts:1:1  unit  unit a imports b from unit b; a block shares code with another block through a family: move what both need into packages/taste/src/families/<family>/, the family whose name says what it draws (tooling/boundaries/packs-check.rule.md)",
 )
 
-const budget = (name, limit, count) => ({ budget: name, limit, count, left: limit - count })
+const folder = mkdtempSync(path.join(tmpdir(), "packs-advice-"))
+const write = (file, text) => {
+  const full = path.join(folder, file)
+  mkdirSync(path.dirname(full), { recursive: true })
+  writeFileSync(full, text)
+}
+write("packwerk.yml", 'include: ["**/*.ts"]\nbudget_headroom: 0.1\n')
+write("package.json", "{}\n")
+write("kit/pack.yml", "max_lines: 1\n")
+write("kit/a.ts", "export const a = 1\n\nexport const b = 2\n")
+const refresh = async () => {
+  const out = []
+  const status = await runCli(["docs", "--out", "packs.md", "--root", folder], {
+    out: (line) => out.push(line),
+    err: (line) => out.push(line),
+  })
+  if (status !== 0) throw new Error(out.join("\n"))
+}
+await refresh()
+const first = await checkPacks(folder, { page: "packs.md" })
+const raised = first.lines.find((line) => line.includes("raise max_lines to "))
+const number = raised?.match(/raise max_lines to (\d+)/)?.[1]
+same("an over-budget pack is told a limit above its count", number, "10")
 same(
-  "a limit about 10% above its count is quiet",
-  driftOf("packages/agent", budget("max_lines", 7010, 6364)),
-  undefined,
+  "the drift finding names that same limit",
+  first.lines.find((line) => line.includes("budget_drift"))?.match(/set it to about (\d+)/)?.[1],
+  number,
 )
-same(
-  "a limit at its exact count is named",
-  driftOf("packages/agent", budget("max_lines", 6364, 6364)),
-  "packages/agent/pack.yml  budget_drift  packages/agent max_lines of 6364 sits at its count of 6364; set it to about 7010, 10% above (tooling/boundaries/packs-check.rule.md)",
-)
-same(
-  "a limit far above its count is named",
-  driftOf(".", budget("max_public_names", 40, 20)),
-  "pack.yml  budget_drift  . max_public_names of 40 sits far above its count of 20; set it to about 22, 10% above (tooling/boundaries/packs-check.rule.md)",
-)
-same("a pack with nothing counted is left alone", driftOf("scripts", budget("max_lines", 0, 0)), undefined)
+write("kit/pack.yml", `max_lines: ${number}\n`)
+await refresh()
+same("following the printed max_lines advice passes the next check", await checkPacks(folder, { page: "packs.md" }), {
+  status: 0,
+  lines: [],
+})
+rmSync(folder, { recursive: true, force: true })
 
 console.log("packs-check tests passed")
