@@ -243,15 +243,8 @@ function shapeGeometry(geometry: Props["geometry"] | undefined, box: Box): Resol
     return geometry ?? { kind: "rect" }
   if (geometry.kind === "preset") return { kind: "preset", name: geometry.name, adjust: geometry.adjust ?? [] }
   if (geometry.kind === "path") {
-    const joined = geometry.more === undefined ? geometry.d : geometry.d + geometry.more.join("")
-    const scaled = scalePath(joined, box.w, box.h)
-    return {
-      kind: "path",
-      d: scaled.d,
-      ...(scaled.bounds === undefined ? {} : { bounds: scaled.bounds }),
-      ...(geometry.fillStroke === undefined ? {} : { fillStroke: geometry.fillStroke }),
-      ...(geometry.fillRule === undefined ? {} : { fillRule: geometry.fillRule }),
-    }
+    const { more, ...rest } = geometry
+    return { ...rest, ...scalePath(more ? rest.d + more.join("") : rest.d, box.w, box.h) }
   }
   return { kind: "rect" }
 }
