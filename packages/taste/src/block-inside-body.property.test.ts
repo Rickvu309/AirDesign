@@ -28,7 +28,7 @@ function outcome({
 }: typeof boxes extends fc.Arbitrary<infer R> ? R : never) {
   const variables = variablesOf(theme, size)
   const listed = blocks(variables, theme).find((each) => each.name === name)!
-  const whole = "fills" in listed
+  const whole = listed.fills === "slide"
   const body = {
     x: whole ? 0 : Number(variables["layout.margin.side"]),
     y: whole ? 0 : Number(variables["layout.region.body.y"]),

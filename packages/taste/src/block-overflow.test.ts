@@ -95,7 +95,7 @@ function placed(name: string, props: Value, deck: Deck): Outcome {
     throw error
   }
   const v = variablesOf(deck.theme, deck.size)
-  const whole = "fills" in listed
+  const whole = listed.fills === "slide"
   const at = whole ? { x: 0, y: 0 } : { x: Number(v["layout.margin.side"]), y: Number(v["layout.region.body.y"]) }
   const held = Number(v[whole ? "layout.slide.h" : "layout.region.body.h"])
   const own = tree.props as doom.Props
