@@ -13,7 +13,7 @@ See `figure` for technical drawings. Read topics with `airdesign_read_skill({ na
 - `studio-forms`: subdivided meshes, sculpted forms and terrain.
 - `studio-machined`: gears, chains, belts, threads, fasteners, holes and pockets.
 - `studio-materials`: finishes, patterns, grain and printed text.
-- `studio-light`: light direction, exposure, shadows, environment presets and light panels.
+- `studio-light`: light direction, exposure, shadows, environment presets, light panels, and sun and lamps in a room.
 - `studio-explain`: exploded groups, poses across slides, dimensions, section cuts and eye-level rooms.
 - `products`: sixteen launch products.
 - `mechanisms`: gears, engines, pumps, brakes, steering, joints, cams, clocks and locks.
