@@ -71,7 +71,7 @@ export function journeyRows(
         fills: lows[col] ? [{ kind: "solid", color: "{color.surface.raised}" }] : [],
         ...(rule
           ? {
-              strokes: [{ kind: "solid", color: header ? "{color.text.default}" : "{color.rule}" }],
+              strokes: [{ kind: "solid", color: header ? "{color.text.default}" : "{part.row.color}" }],
               stroke: {
                 weight: "{stroke.thin}",
                 align: "inside",

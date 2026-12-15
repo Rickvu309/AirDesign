@@ -3,548 +3,164 @@
   "unit": "block/empathy-map",
   "looks": {
     "clinical.contrast.standard": {
-      "data": "sha256:64228b0249ddeb4b61bb5bd2a549009038f95247e7ecd40e2b829ae1861136e2",
+      "data": "sha256:7920b6398531de6f07c2c7f933216940acae94393d8b4d6769b770d0b47cc8c7",
       "by": "no judge",
-      "at": "2026-12-15",
-      "findings": [
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Feels"
-        },
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Thinks"
-        }
-      ]
+      "at": "2026-12-15"
     },
     "clinical.contrast.wide": {
-      "data": "sha256:7490f052f3964f19c58ef84eda9bbc4a1c36cbf5a52dcf674edc19ee6dae3972",
+      "data": "sha256:fed68eedbba81b539a4e11e39b425f571445331b099d2b5de9c5e6e8414536e3",
       "by": "no judge",
-      "at": "2026-12-15",
-      "findings": [
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Feels"
-        },
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Thinks"
-        }
-      ]
+      "at": "2026-12-15"
     },
     "clinical.dense.standard": {
-      "data": "sha256:3cc8fc2603ef13839bc790450935f3e98aab330addfd22df065b5a5ea7f864d8",
+      "data": "sha256:69990a21ac3c1f783b3838b7d3627c377dd94232a0be379f3ad51733a052ae73",
       "by": "no judge",
-      "at": "2026-12-15",
-      "findings": [
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Feels"
-        },
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Thinks"
-        }
-      ]
+      "at": "2026-12-15"
     },
     "clinical.dense.wide": {
-      "data": "sha256:88f2536ef68ba09eb79ab8d115acd878857b0e3abf7afeae0e603f9548c84586",
+      "data": "sha256:206b5c0410689bb546a3f485301601c6a5e7ba74dcd31d0b230cac0eac34e521",
       "by": "no judge",
-      "at": "2026-12-15",
-      "findings": [
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Feels"
-        },
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Thinks"
-        }
-      ]
+      "at": "2026-12-15"
     },
     "clinical.standard": {
-      "data": "sha256:5590e7f7237cf7c70da6417c790f7a3ae28f7f599a024a7261272dffb369a54e",
+      "data": "sha256:3921006750fc482da290a271dc0ab34a9e078bd016bbc70e976bb86cce4d13a2",
       "by": "no judge",
-      "at": "2026-12-15",
-      "findings": [
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Feels"
-        },
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Thinks"
-        }
-      ]
+      "at": "2026-12-15"
     },
     "clinical.wide": {
-      "data": "sha256:498cfebd72d1c476db88dfab4923395328e420f4292aa1917b6e616a9e660cf5",
+      "data": "sha256:26d2cb9b1d7609c5748e02000b5ed261d7e4bc54c5b3e40df942671b585bf9fd",
       "by": "no judge",
-      "at": "2026-12-15",
-      "findings": [
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Feels"
-        },
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Thinks"
-        }
-      ]
+      "at": "2026-12-15"
     },
     "consulting.dense.standard": {
-      "data": "sha256:e22fa09a532de8f43af059f244a4fbf93366c1f1c58aecd9cafb2e98075c19a5",
+      "data": "sha256:3e35ac4e1c89a9e55c774ea658101ccd1ce16cc9c07d0b0156281eb947f6ddc2",
       "by": "no judge",
-      "at": "2026-12-15",
-      "findings": [
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Feels"
-        },
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Thinks"
-        }
-      ]
+      "at": "2026-12-15"
     },
     "consulting.dense.wide": {
-      "data": "sha256:be77cebba6dd4c074be0f3e7f61d1d47caa776ef180122ee0bd1a04907a78b36",
+      "data": "sha256:e8cde208fe441a36ec4e893abec13aaf87d7e7afbb7a593a0fe38894e9075b49",
       "by": "no judge",
-      "at": "2026-12-15",
-      "findings": [
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Feels"
-        },
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Thinks"
-        }
-      ]
+      "at": "2026-12-15"
     },
     "consulting.standard": {
-      "data": "sha256:0f1bfd1560d8a60dab3795165e3eb5ad75000ac6455b9c3a8af072be907252ed",
+      "data": "sha256:a9a211d37c26ad53187cb550da973f7765ffbef0c9fcc38d1e591b31de55dc2b",
       "by": "no judge",
-      "at": "2026-12-15",
-      "findings": [
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Feels"
-        },
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Thinks"
-        }
-      ]
+      "at": "2026-12-15"
     },
     "consulting.wide": {
-      "data": "sha256:541834d639a85bbf8e6fd86c00ad7bb1f05ba8392bac1da25c2e4b7bd2b75483",
+      "data": "sha256:44480a2fd7ab467852ea9930437088293898ff335963cc2f048c2862a910efa8",
       "by": "no judge",
-      "at": "2026-12-15",
-      "findings": [
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Feels"
-        },
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Thinks"
-        }
-      ]
+      "at": "2026-12-15"
     },
     "editorial.research.standard": {
-      "data": "sha256:da28ed388785b0acd332563e7130bdf21c8be17129043878392dc8f36fb27c0d",
+      "data": "sha256:00a6980410f9fcabd1fe7a84bca44ac00a6713c1c47930f0bf5e4f05cd7ba844",
       "by": "no judge",
-      "at": "2026-12-15",
-      "findings": [
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Feels"
-        },
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Thinks"
-        }
-      ]
+      "at": "2026-12-15"
     },
     "editorial.research.wide": {
-      "data": "sha256:33d345daf8cb28d09a8792c754c1814b5f87493a00841fd158d130fca29de52b",
+      "data": "sha256:5e725e96adcfe9b0e5248b2b8da589dcc1a32f3e70bab36923b7b4dcf5df59a5",
       "by": "no judge",
-      "at": "2026-12-15",
-      "findings": [
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Feels"
-        },
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Thinks"
-        }
-      ]
+      "at": "2026-12-15"
     },
     "editorial.standard": {
-      "data": "sha256:da28ed388785b0acd332563e7130bdf21c8be17129043878392dc8f36fb27c0d",
+      "data": "sha256:00a6980410f9fcabd1fe7a84bca44ac00a6713c1c47930f0bf5e4f05cd7ba844",
       "by": "no judge",
-      "at": "2026-12-15",
-      "findings": [
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Feels"
-        },
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Thinks"
-        }
-      ]
+      "at": "2026-12-15"
     },
     "editorial.wide": {
-      "data": "sha256:33d345daf8cb28d09a8792c754c1814b5f87493a00841fd158d130fca29de52b",
+      "data": "sha256:5e725e96adcfe9b0e5248b2b8da589dcc1a32f3e70bab36923b7b4dcf5df59a5",
       "by": "no judge",
-      "at": "2026-12-15",
-      "findings": [
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Feels"
-        },
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Thinks"
-        }
-      ]
+      "at": "2026-12-15"
     },
     "house.standard": {
-      "data": "sha256:399d73af6f6a43825d6114065215069fc909361380d541c9fa082757ffb1dae9",
+      "data": "sha256:c3456f007a7a0009c3463872a7ca4fe92d5f075bcfc9414587568001d9c7cdcc",
       "by": "no judge",
-      "at": "2026-12-15",
-      "findings": [
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Feels"
-        },
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Thinks"
-        }
-      ]
+      "at": "2026-12-15"
     },
     "house.wide": {
-      "data": "sha256:f670f17c6d2accfe4dd573ca2a2525743dcbf1426c68b94e74ba069319384db9",
+      "data": "sha256:be19c966c8d33ec1481634b1dc076bd7dc3a2bd117b44e99ef57fe3c58734e20",
       "by": "no judge",
-      "at": "2026-12-15",
-      "findings": [
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Feels"
-        },
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Thinks"
-        }
-      ]
+      "at": "2026-12-15"
     },
     "midnight.briefing.standard": {
-      "data": "sha256:7393294f52398799859b3425a52b3c5177c702c4794fb00fef74920dcbf9b63c",
+      "data": "sha256:cd65e92c65d768484b41a5c5857d2ce1a2da800f1f1ed997ec635bccc8d1e95a",
       "by": "no judge",
-      "at": "2026-12-15",
-      "findings": [
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Feels"
-        },
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Thinks"
-        }
-      ]
+      "at": "2026-12-15"
     },
     "midnight.briefing.wide": {
-      "data": "sha256:ae88f16c6603ec60450f3eb482628dacd10a4607c56dc6a03a6a5bc8326ad2e2",
+      "data": "sha256:ab5c5d586e30a8c6d359f69143d4cf84d6dd2b113d8e09f369cb807ae3536a11",
       "by": "no judge",
-      "at": "2026-12-15",
-      "findings": [
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Feels"
-        },
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Thinks"
-        }
-      ]
+      "at": "2026-12-15"
     },
     "midnight.growth.standard": {
-      "data": "sha256:a273bb1620fb81697f413fd003ce2ab8c3551f3ace2cf83a2104ce0469cea188",
+      "data": "sha256:e987285c308cde17ea47d546949198d6e48a9ddd0a860483ab6667d30e430d93",
       "by": "no judge",
-      "at": "2026-12-15",
-      "findings": [
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Feels"
-        },
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Thinks"
-        }
-      ]
+      "at": "2026-12-15"
     },
     "midnight.growth.wide": {
-      "data": "sha256:6208aa4b423c261b479f5ed05bf366c4ff9e3fb9fcab36f81d736a82f7a1d348",
+      "data": "sha256:25ac4ee8c2171f6762b16a11cab1c489708b9120d15bbfea0eb7d46976b347ac",
       "by": "no judge",
-      "at": "2026-12-15",
-      "findings": [
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Feels"
-        },
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Thinks"
-        }
-      ]
+      "at": "2026-12-15"
     },
     "midnight.standard": {
-      "data": "sha256:a273bb1620fb81697f413fd003ce2ab8c3551f3ace2cf83a2104ce0469cea188",
+      "data": "sha256:e987285c308cde17ea47d546949198d6e48a9ddd0a860483ab6667d30e430d93",
       "by": "no judge",
-      "at": "2026-12-15",
-      "findings": [
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Feels"
-        },
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Thinks"
-        }
-      ]
+      "at": "2026-12-15"
     },
     "midnight.wide": {
-      "data": "sha256:6208aa4b423c261b479f5ed05bf366c4ff9e3fb9fcab36f81d736a82f7a1d348",
+      "data": "sha256:25ac4ee8c2171f6762b16a11cab1c489708b9120d15bbfea0eb7d46976b347ac",
       "by": "no judge",
-      "at": "2026-12-15",
-      "findings": [
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Feels"
-        },
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Thinks"
-        }
-      ]
+      "at": "2026-12-15"
     },
     "neutral.calm.standard": {
-      "data": "sha256:9811db57b5ac7a7a43d929616092eed5240f3adcc3fb8c539fcb50f592ff5f9f",
+      "data": "sha256:d846f4ef732dc5fd5d9578970f35faea329e53eeddff5b43ededb9ff26c1c05e",
       "by": "no judge",
-      "at": "2026-12-15",
-      "findings": [
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Feels"
-        },
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Thinks"
-        }
-      ]
+      "at": "2026-12-15"
     },
     "neutral.calm.wide": {
-      "data": "sha256:cad112d9e1369e261dfc362d1981bcccd204d36d80b1ebdb5cfaae8c127589f2",
+      "data": "sha256:0cc9cad68b2191ca56b808cf6b0f855838a14c4296cdce968ee629dafe603f21",
       "by": "no judge",
-      "at": "2026-12-15",
-      "findings": [
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Feels"
-        },
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Thinks"
-        }
-      ]
+      "at": "2026-12-15"
     },
     "neutral.dense.standard": {
-      "data": "sha256:999e85c4221e2dd44b4e974e2d6228db4bc3a316a61a68065fe8c9a12495f11e",
+      "data": "sha256:e4504afc92fd370176250b23c87528ec96a0a51d5652ed8466731f2309381689",
       "by": "no judge",
-      "at": "2026-12-15",
-      "findings": [
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Feels"
-        },
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Thinks"
-        }
-      ]
+      "at": "2026-12-15"
     },
     "neutral.dense.wide": {
-      "data": "sha256:853a92480ec0b6ef69d5b446fc267583d9732bc0814e172430cf5a20d0f61f8f",
+      "data": "sha256:5a4969ab2430280012cf69cb38608f2011ded0a23523e2588287065bc25b197c",
       "by": "no judge",
-      "at": "2026-12-15",
-      "findings": [
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Feels"
-        },
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Thinks"
-        }
-      ]
+      "at": "2026-12-15"
     },
     "neutral.standard": {
-      "data": "sha256:9811db57b5ac7a7a43d929616092eed5240f3adcc3fb8c539fcb50f592ff5f9f",
+      "data": "sha256:d846f4ef732dc5fd5d9578970f35faea329e53eeddff5b43ededb9ff26c1c05e",
       "by": "no judge",
-      "at": "2026-12-15",
-      "findings": [
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Feels"
-        },
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Thinks"
-        }
-      ]
+      "at": "2026-12-15"
     },
     "neutral.wide": {
-      "data": "sha256:cad112d9e1369e261dfc362d1981bcccd204d36d80b1ebdb5cfaae8c127589f2",
+      "data": "sha256:0cc9cad68b2191ca56b808cf6b0f855838a14c4296cdce968ee629dafe603f21",
       "by": "no judge",
-      "at": "2026-12-15",
-      "findings": [
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Feels"
-        },
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Thinks"
-        }
-      ]
+      "at": "2026-12-15"
     },
     "technical.dense.standard": {
-      "data": "sha256:34f9123222f71872fa5d71be59e262bfc38c062316b2887176dec1fa74e04aba",
+      "data": "sha256:63af8de62894fe4118782c9e8d225e7493912f8952f5c00d79a3b1a53d07f4c2",
       "by": "no judge",
-      "at": "2026-12-15",
-      "findings": [
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Feels"
-        },
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Thinks"
-        }
-      ]
+      "at": "2026-12-15"
     },
     "technical.dense.wide": {
-      "data": "sha256:d9c36d4f51eba4dd01cd508ea032fd9e07d0e31d757108bd86cfd50da6901d46",
+      "data": "sha256:46425520e2e647854ef4813bf733c5872f1ef32cc33eabe7667694968cf6fb35",
       "by": "no judge",
-      "at": "2026-12-15",
-      "findings": [
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Feels"
-        },
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Thinks"
-        }
-      ]
+      "at": "2026-12-15"
     },
     "technical.standard": {
-      "data": "sha256:88e29a4bc2c5de95890aa25ef7089f53e4b25baf5b555395a0c98bd8d02b8a1c",
+      "data": "sha256:0d91ef39c7a90a2f79a5a0e1c4e24dbf9c07bf6ea12d257ecea58b80c615c1a9",
       "by": "no judge",
-      "at": "2026-12-15",
-      "findings": [
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Feels"
-        },
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Thinks"
-        }
-      ]
+      "at": "2026-12-15"
     },
     "technical.wide": {
-      "data": "sha256:acdc60c7221edee208336e634831fe23fb5f4de7e5e30731f6d61d4472106905",
+      "data": "sha256:3f678493523f878ef9f0576bdfb3cf9ec7af479076f7200c3386016937af2d03",
       "by": "no judge",
-      "at": "2026-12-15",
-      "findings": [
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Feels"
-        },
-        {
-          "code": "accent-bar",
-          "message": "{\"side\":\"left\",\"thickness\":2,\"mark\":\"stroke\",\"on\":\"words\",\"coloured\":false,\"certain\":false}",
-          "at": "Quadrant: Thinks"
-        }
-      ]
+      "at": "2026-12-15"
     }
   }
 }
