@@ -1,0 +1,135 @@
+{
+  "name": "empathy-map",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Give a team one view of a person’s words, thoughts, actions and feelings in one situation. Use a journey map to trace changes over time.",
+  "references": [
+    {
+      "title": "Empathy Mapping: The First Step in Design Thinking",
+      "page": null,
+      "what was measured": "Worked example for an online return. One central person, four fields and six notes per field. The headings face the centre. Lilac and green sit above peach and yellow."
+    },
+    {
+      "title": "Empathy map poster",
+      "page": null,
+      "what was measured": "The blank worksheet gives each of four perspectives the same area around the person."
+    },
+    {
+      "title": "A UX research firm’s visual-design guide to mapping methods",
+      "page": null,
+      "what was measured": "Uses heading size, alignment and consistent treatment to separate labels from observations."
+    },
+    {
+      "title": "UX Mapping Methods Compared: A Cheat Sheet",
+      "page": null,
+      "what was measured": "One person or segment. Four perspectives have equal weight without a timeline."
+    }
+  ],
+  "rules": [
+    {
+      "id": "empathy-map-focus",
+      "rule": "Can the reader identify the one person or segment and the situation being considered?",
+      "source": {
+        "id": "FIELD-empathy-mapping",
+        "section": "One User vs. Multiple-Users Empathy Maps"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "empathy-map-labels",
+      "rule": "Do four named groups surround the person, with Says and Thinks above Does and Feels?",
+      "source": {
+        "id": "FIELD-empathy-mapping",
+        "section": "Format of an Empathy Map"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "empathy-map-statements",
+      "rule": "Are the person’s words in Says distinct from the beliefs or questions in Thinks?",
+      "source": {
+        "id": "FIELD-empathy-mapping",
+        "section": "Format of an Empathy Map, Says and Thinks"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "empathy-map-observations",
+      "rule": "Can a reader distinguish observed behavior in Does from emotions and their causes in Feels?",
+      "source": {
+        "id": "FIELD-empathy-mapping",
+        "section": "Format of an Empathy Map, Does and Feels"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "empathy-map-evidence",
+      "rule": "Is the source clear enough to distinguish an illustration from findings based on research?",
+      "source": {
+        "id": "FIELD-empathy-mapping",
+        "section": "Definition: Empathy Map"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "empathy-map-order",
+      "rule": "Can the reader look at any quadrant first without an arrow or numbering that implies a sequence?",
+      "source": {
+        "id": "FIELD-empathy-mapping",
+        "section": "Format of an Empathy Map"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "empathy-map-grouping",
+      "rule": "Can each note be matched to its heading by proximity even without color?",
+      "source": {
+        "id": "FIELD-ux-mapping-visual-design",
+        "section": "Alignment, spacing and text hierarchy"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1104 x 668 px",
+      "expected": "Keep the person at the centre with the four headings around them. Wrap notes within their own fields."
+    },
+    {
+      "case": "One note",
+      "expected": "Keep the other headings and leave their fields empty."
+    },
+    {
+      "case": "Six notes in a quadrant",
+      "expected": "Use two rows of three notes, all editable."
+    },
+    {
+      "case": "Seven notes in a quadrant",
+      "expected": "Name the group and suggest a separate slide."
+    },
+    {
+      "case": "Unknown category or blank note",
+      "expected": "Ask for an observation with a named perspective."
+    }
+  ],
+  "measures": [
+    {
+      "id": "empathy-map-quadrants",
+      "what": "Perspectives",
+      "how": "Count the named fields that hold notes.",
+      "min": 4,
+      "max": 4,
+      "unit": "count",
+      "basis": "Standard. The four perspectives in the empathy map definition."
+    },
+    {
+      "id": "empathy-map-notes",
+      "what": "Individual notes",
+      "how": "Count the note text layers across the four fields.",
+      "min": 1,
+      "max": 24,
+      "unit": "count",
+      "basis": "Measured, no published source. A single observation up to the six per field in the worked return example."
+    }
+  ]
+}

@@ -81,6 +81,16 @@
         "section": "AirDesign convention. The reference supplies context for this block."
       },
       "basis": "convention"
+    },
+    {
+      "id": "journey-map-reading-order",
+      "rule": "If the actions are numbered, do the numbers progress down a phase and continue across phases without gaps or repeats?",
+      "when": "numbered actions",
+      "source": {
+        "id": "FIELD-journey-mapping-101",
+        "section": "Switching Mobile Plans example"
+      },
+      "basis": "references"
     }
   ],
   "range": [
@@ -126,7 +136,7 @@
       "min": 8,
       "max": 16,
       "unit": "count",
-      "basis": "Measured, no published source. Observations in reference order: 8, 16, 9, —. Descriptive. The 15-action slide limit protects the 680 px body."
+      "basis": "Measured, no published source. Observations in reference order: 8, 16, 9, —. Descriptive. The 15-action slide limit allows up to three actions in each of five phases."
     },
     {
       "id": "journey-map-phase-width-ratio",

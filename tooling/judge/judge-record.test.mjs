@@ -73,6 +73,11 @@ const settle = (overrides = {}) => {
     ...overrides,
   })
 }
+await test("records Astra design reviews under OpenAI only", () => {
+  const model = "gpt-6.3-astra"
+  assert.doesNotThrow(() => assertJudgeVendor({ model, vendor: "openai" }, { recording: true }))
+  assert.throws(() => settle({ model, dryRun: true }), /gpt-6\.3-astra.*openai.*anthropic/)
+})
 await test("record refuses a vendor that does not match the named model", () => {
   assert.throws(() => settle({ model: "gpt-6.2-sol", dryRun: true }), /gpt-6\.2-sol.*openai.*anthropic/)
 })

@@ -1,67 +1,14 @@
 {
   "block": "journey-map",
-  "definition": "sha256:d7e0416f72af609181cf4e4dc0ec81d413fad74a28207064756788e22063954a",
-  "checklist": "sha256:69f5a9eb7515ab6005253ed2adc8b6b5e9b3ef1694899a639a14fd90433069ae",
+  "definition": "sha256:813c0eaecf6e3097125fc6871f25b0431f1ce72ac2247a46b282a41071ab4233",
+  "checklist": "sha256:0765fcffa5719fff418eff3c2166458e6168fa1b22e4728a829377010497e1c8",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-14",
-  "images": {
-    "house": "sha256:9b19a1f45950062565035ff6560aa7b6e085891993a0de52d612b34d067307a5"
-  },
-  "answers": {
-    "house": {
-      "journey-map-lens": {
-        "answer": "yes",
-        "evidence": "Above the grid, bold title 'The file list stalls applicants' and grey subtitle 'Small-business owner applying for a grant' name the actor (small-business owner) and scenario (applying for a grant) before the stage headings."
-      },
-      "journey-map-phases": {
-        "answer": "yes",
-        "evidence": "Five bold column headings run left to right: Find grants, Qualify, Get files, Apply online, See award - a recognizable chronological grant-application sequence."
-      },
-      "journey-map-aligned-lanes": {
-        "answer": "yes",
-        "evidence": "Actions (e.g. 'Finds tax records', 'Scans the lease') and first-person Thoughts (e.g. 'Which files do they mean?') sit in the same columns under Get files, all from the owner's viewpoint; each lane's text lines up under its phase heading."
-      },
-      "journey-map-feeling": {
-        "answer": "yes",
-        "evidence": "The Feeling line between Better and Worse dips to a blue 'Low point' tag in the Get files column, and the Why lane directly below says in bold 'File list is unclear', giving the stage and the reason."
-      },
-      "journey-map-opportunity": {
-        "answer": "yes",
-        "evidence": "The Improve lane has 'Add a sales example' under Qualify (Why: 'Threshold is unclear') and 'Name the files' under Get files (Why: 'File list is unclear'), so each opportunity sits in the column of its matching pain point."
-      },
-      "journey-map-known-gap": {
-        "answer": "n/a",
-        "evidence": "No phase lacks feeling evidence: all five columns have a point on the Feeling line (dots under Find grants, Qualify, Apply online, See award, and the Low point tag marks Get files), with a Why entry in every column."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Lane labels Actions, Thoughts, Feeling, Why, Improve sit at the left of their rows, and the blue 'Low point' tag sits directly on the line's lowest vertex in the Get files column, so each label clearly names its row or point."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The 'Low point' tag matches the Why text 'File list is unclear' and the title's 'file list'; 'Better'/'Worse' axis words and lane names are plain everyday terms with no jargon or conflicting synonyms."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: the exhibit is a table-style journey grid with a thin grey feeling line and dots; the lane labels at left are left-aligned text, not bar category labels."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White bold text on the saturated blue 'Low point' tag is well above 4.5:1; the mid-grey lane labels and Better/Worse text on white look about 6-7:1, and the dark navy headings are near black on white."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "Rows are separated only by thin grey hairline rules and padding; there are no empty spacer rows or columns. The empty Improve cells under Find grants, Apply online and See award are blank content cells, not spacers."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Cell text such as 'Searches city site' and 'Threshold is unclear' is dark navy/charcoal on a plain white background, and the grey row headers (Actions, Thoughts, Why, Improve) are dark enough to clear 4.5:1 on white."
-      }
-    }
-  },
+  "date": "2026-12-15",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:8cc9146663f304cedfbcacd7e8e907e291f3a95056e305402b4bd6f8e771daa6",
@@ -242,6 +189,164 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:d7e0416f72af609181cf4e4dc0ec81d413fad74a28207064756788e22063954a",
+      "checklist": "sha256:69f5a9eb7515ab6005253ed2adc8b6b5e9b3ef1694899a639a14fd90433069ae",
+      "images": {
+        "house": "sha256:9b19a1f45950062565035ff6560aa7b6e085891993a0de52d612b34d067307a5"
+      },
+      "date": "2026-12-15",
+      "answers": {
+        "house": {
+          "journey-map-lens": {
+            "answer": "yes",
+            "evidence": "Above the grid, bold title 'The file list stalls applicants' and grey subtitle 'Small-business owner applying for a grant' name the actor (small-business owner) and scenario (applying for a grant) before the stage headings."
+          },
+          "journey-map-phases": {
+            "answer": "yes",
+            "evidence": "Five bold column headings run left to right: Find grants, Qualify, Get files, Apply online, See award - a recognizable chronological grant-application sequence."
+          },
+          "journey-map-aligned-lanes": {
+            "answer": "yes",
+            "evidence": "Actions (e.g. 'Finds tax records', 'Scans the lease') and first-person Thoughts (e.g. 'Which files do they mean?') sit in the same columns under Get files, all from the owner's viewpoint; each lane's text lines up under its phase heading."
+          },
+          "journey-map-feeling": {
+            "answer": "yes",
+            "evidence": "The Feeling line between Better and Worse dips to a blue 'Low point' tag in the Get files column, and the Why lane directly below says in bold 'File list is unclear', giving the stage and the reason."
+          },
+          "journey-map-opportunity": {
+            "answer": "yes",
+            "evidence": "The Improve lane has 'Add a sales example' under Qualify (Why: 'Threshold is unclear') and 'Name the files' under Get files (Why: 'File list is unclear'), so each opportunity sits in the column of its matching pain point."
+          },
+          "journey-map-known-gap": {
+            "answer": "n/a",
+            "evidence": "No phase lacks feeling evidence: all five columns have a point on the Feeling line (dots under Find grants, Qualify, Apply online, See award, and the Low point tag marks Get files), with a Why entry in every column."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Lane labels Actions, Thoughts, Feeling, Why, Improve sit at the left of their rows, and the blue 'Low point' tag sits directly on the line's lowest vertex in the Get files column, so each label clearly names its row or point."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The 'Low point' tag matches the Why text 'File list is unclear' and the title's 'file list'; 'Better'/'Worse' axis words and lane names are plain everyday terms with no jargon or conflicting synonyms."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the exhibit is a table-style journey grid with a thin grey feeling line and dots; the lane labels at left are left-aligned text, not bar category labels."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White bold text on the saturated blue 'Low point' tag is well above 4.5:1; the mid-grey lane labels and Better/Worse text on white look about 6-7:1, and the dark navy headings are near black on white."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Rows are separated only by thin grey hairline rules and padding; there are no empty spacer rows or columns. The empty Improve cells under Find grants, Apply online and See award are blank content cells, not spacers."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Cell text such as 'Searches city site' and 'Threshold is unclear' is dark navy/charcoal on a plain white background, and the grey row headers (Actions, Thoughts, Why, Improve) are dark enough to clear 4.5:1 on white."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "house",
+          "rule": "journey-map-lens",
+          "reasons": [
+            "The numbered actions, low point and reading order changed. Opus 5.5 and GPT-6.3 Astra reviewed the new drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "journey-map-phases",
+          "reasons": [
+            "The numbered actions, low point and reading order changed. Opus 5.5 and GPT-6.3 Astra reviewed the new drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "journey-map-aligned-lanes",
+          "reasons": [
+            "The numbered actions, low point and reading order changed. Opus 5.5 and GPT-6.3 Astra reviewed the new drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "journey-map-feeling",
+          "reasons": [
+            "The numbered actions, low point and reading order changed. Opus 5.5 and GPT-6.3 Astra reviewed the new drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "journey-map-opportunity",
+          "reasons": [
+            "The numbered actions, low point and reading order changed. Opus 5.5 and GPT-6.3 Astra reviewed the new drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "journey-map-known-gap",
+          "reasons": [
+            "The numbered actions, low point and reading order changed. Opus 5.5 and GPT-6.3 Astra reviewed the new drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "label-identifies-target",
+          "reasons": [
+            "The numbered actions, low point and reading order changed. Opus 5.5 and GPT-6.3 Astra reviewed the new drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "label-plain-terms",
+          "reasons": [
+            "The numbered actions, low point and reading order changed. Opus 5.5 and GPT-6.3 Astra reviewed the new drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "label-bar-category-alignment",
+          "reasons": [
+            "The numbered actions, low point and reading order changed. Opus 5.5 and GPT-6.3 Astra reviewed the new drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "label-contrast",
+          "reasons": [
+            "The numbered actions, low point and reading order changed. Opus 5.5 and GPT-6.3 Astra reviewed the new drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "cell-spacers",
+          "reasons": [
+            "The numbered actions, low point and reading order changed. Opus 5.5 and GPT-6.3 Astra reviewed the new drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "cell-contrast",
+          "reasons": [
+            "The numbered actions, low point and reading order changed. Opus 5.5 and GPT-6.3 Astra reviewed the new drawing."
+          ],
+          "settledBy": []
+        }
+      ]
     }
   ]
 }

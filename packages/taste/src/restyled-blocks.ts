@@ -15,6 +15,7 @@ import {
 
 import { BlockPropertyError, BuildBudgetError, CallBudgetError, withinBudget } from "./tree/index.js"
 import { variablesOf } from "./variables/index.js"
+import { savedProps } from "./catalog/block-lookup.js"
 import { block, definitionNamed, filledKit, filledTree, linkedTree, roomOfLayer } from "./catalog/index.js"
 
 const boxSides = ["x", "y", "w", "h"] as const
@@ -71,14 +72,15 @@ function restyledNode(node: Node, origin: Props["origin"], definition: Definitio
   const { before, prior, variables, resized, monoChanged } = at
   const { theme, size, values } = at.deck
   const form = origin.form !== undefined && definition.forms.includes(origin.form) ? origin.form : definition.forms[0]!
+  const props = resized ? savedProps(definition, origin) : origin.props
   const held = propOf(node, "box")
   const fitWidth = definition.fitWidth === true
   const fitHeight = definition.fitHeight === true && propOf(node, "sizing")?.h === "fixed"
   let was: ReturnType<typeof definition.build>
   try {
     was = definition.build(
-      origin.props,
-      filledKit(definition, origin.props, {
+      props,
+      filledKit(definition, props, {
         theme: before.theme,
         size: before.size,
         values: before.values,
@@ -107,7 +109,7 @@ function restyledNode(node: Node, origin: Props["origin"], definition: Definitio
   let nextForm = form
   if (definition.forms.length > 1) {
     try {
-      const fitted = block(origin.block, origin.props, { theme, size, values, room: room ?? {} })
+      const fitted = block(origin.block, props, { theme, size, values, room: room ?? {} })
       const fittedOrigin = typeof fitted.props === "function" ? undefined : fitted.props?.origin
       nextForm = fittedOrigin?.form ?? definition.forms[0]!
     } catch (error) {
@@ -115,8 +117,8 @@ function restyledNode(node: Node, origin: Props["origin"], definition: Definitio
     }
   }
   const next = definition.build(
-    origin.props,
-    filledKit(definition, origin.props, { theme, size, values, room: room ?? {} }),
+    props,
+    filledKit(definition, props, { theme, size, values, room: room ?? {} }),
     nextForm,
     fitWidth ? room?.w : undefined,
     fitHeight ? room?.h : undefined,

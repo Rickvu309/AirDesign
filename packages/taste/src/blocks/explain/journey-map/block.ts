@@ -1,8 +1,8 @@
-import { BlockPropertyError, filled, items, keysOf, text, type Point, counts } from "../../../tree/index.js"
-import { fixedFacts } from "../../../tree/index.js"
+import { BlockPropertyError, choice, filled, items, keysOf, text, type Point, counts } from "../../../tree/index.js"
+import { fixedFacts, drawBlock, noPadding, rowFrame } from "../../../tree/index.js"
 import { type Child, columnFrame, gridFrame, originBox, plotFrame } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { gridOf, none, ruledRows, stacked, tableRow } from "../../../families/tables/index.js"
+import { journeyRows, emotionPath } from "./drawing.js"
 
 const rules = counts({ phases: 5, actions: 3 })
 const advice =
@@ -36,16 +36,20 @@ export const journeyMap = defineBlock({
   evidence: ["Roles and handoffs in a workflow or experience"],
   purpose: "Show where one actor encounters friction in an experience.",
   guidance:
-    "Name one actor and one scenario. Give two to five phases in time order. Separate up to three actions per phase with newlines. Use one thought in the actor’s words, quoted only if you have an exact quote. Give feeling as low, neutral or high with a concrete reason. Leave feeling, actions or thought empty where it is unresearched: the block draws nothing there and breaks the feeling line. Tie each opportunity to the problem shown in its phase.",
+    "Name one actor and one scenario. Give two to five phases in time order. Separate up to three actions per phase with newlines. Use one thought in the actor’s words, quoted only if you have an exact quote. Give feeling as low, neutral or high with a concrete reason. Leave feeling, actions or thought empty where it is unresearched: the block draws nothing there and breaks the feeling line. Add a goal if known. Tie each opportunity to the problem in its phase and name its owner if known.",
   layout: "grid",
   minimum: { w: "{sizing.journeyMap.minimum.w}", h: "{sizing.journeyMap.minimum.h}" },
+  fills: "margins",
   fitWidth: true,
   fitHeight: true,
   advice,
+  savedDefaults: { numbering: "none" },
   props: {
+    numbering: choice(["continuous", "none"], "continuous"),
     title: text("The file list stalls applicants", "where this actor has the most friction"),
     actor: filled("Small-business owner", "one actor in one line of text"),
     scenario: filled("applying for a grant", "one scenario in one line of text, such as applying for a grant"),
+    goal: text("", "what the actor wants to achieve, if known"),
     phases: items(
       ["phase"],
       [
@@ -88,14 +92,14 @@ export const journeyMap = defineBlock({
         },
       ],
       { min: 2, max: rules.phases },
-      ["actions", "thought", "feeling", "reason", "opportunity"],
+      ["actions", "thought", "feeling", "reason", "opportunity", "owner"],
       advice,
     ),
   },
   variants: [],
-  build: ({ title, actor, scenario, phases }, kit, _form, width, height) => {
+  build: ({ title, actor, scenario, goal, phases, numbering }, kit, _form, width, height) => {
     const names = keysOf(phases.map(({ phase }) => phase))
-    const given = phases.map(({ phase, actions, thought, feeling, reason, opportunity }, col) => {
+    const given = phases.map(({ phase, actions, thought, feeling, reason, opportunity, owner }, col) => {
       const entries =
         actions
           ?.split("\n")
@@ -113,7 +117,10 @@ export const journeyMap = defineBlock({
           "phases",
           `journey-map: give the reason for feeling in ${phase}, or leave an unresearched feeling empty.`,
         )
+      if (owner?.trim() && !opportunity?.trim())
+        throw new BlockPropertyError("phases", `journey-map: give the opportunity that ${owner} owns in ${phase}.`)
       return {
+        owner: owner?.trim() ?? "",
         key: names[col]!,
         phase,
         entries,
@@ -123,42 +130,24 @@ export const journeyMap = defineBlock({
         opportunity: opportunity?.trim() ?? "",
       }
     })
-    const low = Math.min(...given.flatMap(({ level }) => (level === null ? [] : [level])))
-    const high = Math.max(...given.flatMap(({ level }) => (level === null ? [] : [level])))
+    const levels = given.flatMap(({ level }) => (level === null ? [] : [level]))
+    const low = Math.min(...levels)
+    const high = Math.max(...levels)
+    const hasFeelings = levels.length > 0
+    const hasThoughts = given.some(({ thought }) => thought !== "")
+    const hasActions = given.some(({ entries }) => entries.length > 0)
     const lowest = (level: number) => level === low && (low < high || level === kit.number(feelingLevels.low))
-    const compact =
-      (width ?? kit.number("{layout.region.body.w}")) < kit.number("{layout.region.journeyMap.compactBelow}")
-    const feelingHeight = compact ? "{sizing.journeyMap.compact.feeling}" : "{sizing.journeyMap.feeling}"
     const least = kit.number("{sizing.journeyMap.minimum.h}")
     const grow = height !== undefined && height >= least
+    const span =
+      width === undefined ? "{layout.region.body.w}" : Math.max(width, kit.number("{sizing.journeyMap.minimum.w}"))
+    const compact =
+      (width ?? kit.number("{layout.region.body.w}")) < kit.number("{layout.region.journeyMap.compactBelow}")
+    const roomy = (height ?? least) >= least + kit.number("{size.120}")
+    const feelingHeight = compact ? "{sizing.journeyMap.compact.feeling}" : "{sizing.journeyMap.feeling}"
     const feelingSizing = { w: "fill", h: grow ? "fill" : "fixed" } as const
-    const columns = [
-      { fr: compact ? "{layout.region.journeyMap.laneShare}" : "{layout.region.journeyMap.wideLaneShare}" },
-      ...given.map(() => ({ fr: "{layout.region.journeyMap.phaseShare}" }) as const),
-    ] as const
-    const grid = gridOf(columns, 0, (kind) => ({
-      ...none,
-      t: kind === "head" ? "{space.200}" : "{space.025}",
-      b: "{space.025}",
-    }))
-    const cell = (name: string, col: number, children: readonly Child[]): Child =>
-      columnFrame(
-        name,
-        {
-          cell: { row: 0, col },
-          sizing: { w: "fill", h: "hug" },
-          gap: "{space.025}",
-          padding: { ...none, r: "{space.050}", l: col === 0 ? 0 : "{space.100}" },
-        },
-        children,
-      )
-    const label = (name: string, words: string, muted = false) =>
-      kit.part("label", { name, text: words, size: "caption", emphasis: muted ? "muted" : "default" })
-    const lane = (name: string) => cell(`Lane: ${name}`, 0, [label(name, `**${name}**`, true)])
-    const band = (field: string, render: (phase: (typeof given)[number]) => readonly Child[]) => [
-      lane(field),
-      ...given.map((phase, col) => cell(`${field}: ${phase.key}`, col + 1, render(phase))),
-    ]
+    const lows = given.map(({ level }) => level !== null && lowest(level))
+    const { row, cell, lane, step } = journeyRows(kit, lows, { compact, roomy, hasFeelings })
     const middle = (col: number) => col + fixedFacts.half
     const track = given.map(({ level }, col): Point | null =>
       level === null ? null : [middle(col) / given.length, 1 - level],
@@ -170,18 +159,39 @@ export const journeyMap = defineBlock({
         cell: { row: 0, col: 1, colSpan: given.length },
         box: originBox(0, feelingHeight),
         sizing: feelingSizing,
-        padding: none,
+        padding: noPadding,
         x: { kind: "linear", min: 0, max: given.length },
         y: { kind: "linear", min: 0, max: 1 },
       },
       [
+        ...lows.flatMap((focus, col) =>
+          focus
+            ? [
+                drawBlock({
+                  type: "shape",
+                  name: `Feeling band: ${given[col]!.key}`,
+                  props: {
+                    geometry: { kind: "rect" },
+                    plot: { x: [col, col + 1], y: [0, 1] },
+                    fills: [{ kind: "solid", color: "{color.surface.raised}" }],
+                  },
+                }),
+              ]
+            : [],
+        ),
         ...(hasLine
           ? [
-              kit.part(
-                "line",
-                { name: "Feeling line", points: track, emphasis: "muted" },
-                { plot: { x: [0, given.length], y: [0, 1] } },
-              ),
+              drawBlock({
+                type: "shape",
+                name: "Feeling line",
+                props: {
+                  plot: { x: [0, given.length], y: [0, 1] },
+                  geometry: { kind: "path", d: emotionPath(track) },
+                  fills: [],
+                  strokes: [{ kind: "solid", color: "{color.text.default}" }],
+                  stroke: { weight: "{stroke.heavy}", align: "center", dash: "solid" },
+                },
+              }),
             ]
           : []),
         ...given.flatMap(({ level, key }, col) =>
@@ -192,9 +202,7 @@ export const journeyMap = defineBlock({
                   "point",
                   {
                     name: `Point: ${key}`,
-                    ...(lowest(level)
-                      ? { emphasis: "emphasised", treatment: "label", text: "Low point" }
-                      : { tone: "ink" }),
+                    tone: lows[col] ? "accent" : "ink",
                   },
                   { plot: { x: middle(col), y: level } },
                 ),
@@ -210,7 +218,7 @@ export const journeyMap = defineBlock({
         sizing: feelingSizing,
         columns: [{ fr: 1 }],
         rows: ["hug", { fr: 1 }, "hug", { fr: 1 }, "hug"],
-        padding: none,
+        padding: { ...noPadding, r: "{space.150}" },
       },
       [
         kit.part("label", { name: "Better", text: "Better", size: "caption", emphasis: "muted", align: "right" }),
@@ -226,71 +234,171 @@ export const journeyMap = defineBlock({
         ),
       ],
     )
-    const actions = band("Actions", ({ key, entries }) =>
-      entries.length === 0 ? [] : entries.map((words, at) => label(`Action: ${key} ${String(at + 1)}`, words)),
+    let number = 0
+    const actions = given.map(({ key, entries }, col) =>
+      cell(
+        `Actions: ${key}`,
+        col,
+        entries.map((words, at) => {
+          number += 1
+          const name = `Action: ${key} ${String(at + 1)}`
+          const action = kit.part("label", {
+            name,
+            text: words,
+            size: roomy && !compact ? "body2" : "caption",
+          })
+          return numbering === "none" ? action : step(key, number, action, lows[col]!)
+        }),
+      ),
     )
-    const thoughts = band("Thoughts", ({ key, thought }) => (thought === "" ? [] : [label(`Thought: ${key}`, thought)]))
+    const thoughts = given.map(({ key, thought }, col) =>
+      cell(
+        `Thoughts: ${key}`,
+        col,
+        thought
+          ? [
+              kit.part("label", {
+                name: `Thought: ${key}`,
+                text: thought,
+                size: roomy && !compact ? "body2" : "caption",
+                emphasis: "muted",
+                align: "center",
+              }),
+            ]
+          : [],
+      ),
+    )
     const evidence = given.map(({ key, level, reason }, col) =>
       cell(
         `Feeling note: ${key}`,
-        col + 1,
-        level === null ? [] : [label(`Evidence: ${key}`, lowest(level) ? `**${reason}**` : reason)],
+        col,
+        level === null
+          ? []
+          : [
+              ...(lows[col]
+                ? [
+                    kit.part("label", {
+                      name: `Minimum: ${key}`,
+                      text: "Low point",
+                      align: "center",
+                      size: "caption",
+                      emphasis: "emphasised",
+                    }),
+                  ]
+                : []),
+              kit.part("label", {
+                name: `Evidence: ${key}`,
+                text: reason,
+                align: "center",
+                size: "caption",
+                weight: lows[col] ? "bold" : "regular",
+              }),
+            ],
+        "reason",
       ),
     )
-    const opportunities = band("Improve", ({ key, opportunity }) =>
-      opportunity === "" ? [] : [label(`Improve: ${key}`, opportunity)],
-    )
-    const hasOpportunity = given.some(({ opportunity }) => opportunity !== "")
-    const tall = {
-      sizing: { w: "fill", h: "fill" },
-      layout: {
-        mode: "grid",
-        columns,
-        rows: [{ fr: 1 }],
-        gap: 0,
-        padding: { ...none, t: "{space.025}", b: "{space.025}" },
-      },
-    } as const
-    const rowNames = [
-      "Actions",
-      "Thoughts",
-      "Feeling",
-      "Feeling evidence",
-      ...(hasOpportunity ? ["Opportunities"] : []),
-    ]
-    const feelingAt = ["Header", ...rowNames].indexOf("Feeling")
-    const rows = ruledRows(kit, {
-      header: given.map(({ phase, key }, col) =>
-        cell(`Phase: ${key}`, col + 1, [kit.part("cell", { name: "Phase heading", text: phase, weight: "bold" })]),
+    const opportunities = given.map(({ key, opportunity, owner }, col) =>
+      cell(
+        `Improve: ${key}`,
+        col,
+        [
+          ...(opportunity
+            ? [
+                kit.part("label", {
+                  name: `Improve: ${key}`,
+                  text: opportunity,
+                  align: "center",
+                  size: "caption",
+                  weight: "bold",
+                }),
+              ]
+            : []),
+          ...(owner
+            ? [
+                kit.part("label", {
+                  name: `Owner: ${key}`,
+                  text: owner,
+                  align: "center",
+                  size: "caption",
+                  emphasis: "muted",
+                }),
+              ]
+            : []),
+        ],
+        "footer",
       ),
-      body: [actions, thoughts, [scale, curve], [lane("Why"), ...evidence], ...(hasOpportunity ? [opportunities] : [])],
-      rowNames,
-      total: false,
-      grid,
-    }).map((row, at) => (grow && at === feelingAt ? tableRow(kit, "Feeling", [scale, curve], tall) : row))
+    )
     return columnFrame(
       "Journey map",
       {
-        box: originBox("{layout.region.body.w}", grow ? height : least),
+        box: originBox(span, grow ? height : least),
         sizing: { w: "fixed", h: grow ? "fixed" : "hug" },
-        padding: none,
       },
       [
-        {
-          type: "frame",
-          name: "Journey heading",
-          props: { sizing: { w: "fill", h: "hug" }, layout: stacked },
-          children: [
-            ...(title.trim() === "" ? [] : [kit.part("label", { name: "Title", text: `**${title}**`, size: "minor" })]),
-            kit.part("label", {
-              name: "Actor and scenario",
-              text: `${actor} ${scenario}`,
-              size: "caption",
-              emphasis: "muted",
-            }),
+        rowFrame(
+          "Journey heading",
+          {
+            sizing: { w: "fill", h: "hug" },
+            align: "center-left",
+            gap: "{space.200}",
+            padding: { ...noPadding, b: roomy ? "{space.250}" : "{space.100}" },
+          },
+          [
+            columnFrame("Context", { sizing: { w: "fill", h: "hug" }, gap: "{space.050}" }, [
+              ...(title.trim() === ""
+                ? []
+                : [
+                    kit.part("label", {
+                      name: "Title",
+                      text: title,
+                      size: roomy ? "heading" : "subheading",
+                      weight: "bold",
+                    }),
+                  ]),
+              kit.part("label", {
+                name: "Actor and scenario",
+                text: `${actor} ${scenario}`,
+                emphasis: title.trim() ? "muted" : "default",
+                size: title.trim() ? "caption" : "subheading",
+              }),
+            ]),
+            ...(goal.trim()
+              ? [
+                  columnFrame("Expectation", { sizing: { w: "fill", h: "hug" } }, [
+                    kit.part("label", { name: "Goal heading", text: "Goal", weight: "bold", size: "caption" }),
+                    kit.part("label", { name: "Goal", text: goal.trim(), size: "caption" }),
+                  ]),
+                ]
+              : []),
           ],
-        },
-        ...rows,
+        ),
+        row(
+          "Header",
+          given.map(({ phase, key }, col) =>
+            cell(
+              `Phase: ${key}`,
+              col,
+              [
+                kit.part("label", {
+                  name: "Phase heading",
+                  text: phase,
+                  weight: "bold",
+                  align: "center",
+                  size: roomy && !compact ? "heading-compact" : "caption",
+                }),
+              ],
+              "header",
+            ),
+          ),
+        ),
+        ...(hasActions ? [row("Actions", [lane("Actions"), ...actions], grow && !hasFeelings)] : []),
+        ...(hasThoughts ? [row("Thoughts", [lane("Thoughts"), ...thoughts], grow && !hasFeelings)] : []),
+        ...(hasFeelings
+          ? [row("Feeling", [scale, curve], grow), row("Feeling evidence", [lane("Why"), ...evidence])]
+          : []),
+        ...(given.some(({ opportunity }) => opportunity !== "")
+          ? [row("Opportunities", [lane("Improve"), ...opportunities])]
+          : []),
       ],
     )
   },

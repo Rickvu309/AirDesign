@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { expect, it } from "vitest"
 
 import { placementRules, rebuildOf, refitBlocks, roomOfLayer, staleNumbers, startRules, variablesOf } from "../index.js"
+import { switchVariables } from "../testing/switch-style.js"
 import { charsOf, layersOf, measure, restyled, restyledTo, savedDecks, slideOnly } from "./saved-decks.js"
 
 let edits = 0
@@ -388,4 +389,32 @@ it.each([
   const again = edit(switched, name === "architecture" ? { size: "auto" } : { description: "Tracks returns" })
   expect(words(again)).not.toContain(classic)
   expect(words(edit(again, { notation: "classic" }))).toContain(classic)
+})
+
+it("keeps an older journey unnumbered when changing slide format until the author turns numbering on", () => {
+  const { fold, root } = savedBlock("journey-map")
+  const { after } = switchVariables(fold, { op: "variables", size: { w: 1440, h: 1080 } })
+  const numbers = (deck: doom.Doom) =>
+    doom
+      .descendantsOf(deck, root)
+      .map(charsOf)
+      .filter((text) => /^\d+$/.test(text ?? ""))
+  expect(numbers(after)).toEqual([])
+  const numbered = redrawn(after, root, { numbering: "continuous" }).landing.after
+  expect(numbers(numbered)).toContain("1")
+  expect(numbers(redrawn(numbered, root, { numbering: "none" }).landing.after)).toEqual([])
+})
+
+it("keeps the low point label and updates its reason on a saved journey", () => {
+  const { fold, root } = savedBlock("journey-map")
+  const { phases } = doom.propOf(fold.nodes.get(root), "origin")!.props as {
+    phases: readonly { feeling?: string; reason?: string }[]
+  }
+  const { landing } = redrawn(fold, root, {
+    phases: phases.map((phase) => (phase.feeling === "low" ? { ...phase, reason: "The lease is missing" } : phase)),
+  })
+  const words = doom.descendantsOf(landing.after, root).map(charsOf)
+  expect(words.filter((text) => text === "Low point")).toHaveLength(1)
+  expect(words).toContain("The lease is missing")
+  expect(words.join(" ")).not.toContain("File list is unclear")
 })

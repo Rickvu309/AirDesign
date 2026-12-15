@@ -67,6 +67,7 @@ export const blockLoaders = {
     "driver-equation": () => import("../blocks/explain/driver-equation/block.js"),
     "dynamic-view": () => import("../blocks/explain/dynamic-view/block.js"),
     "edge-network": () => import("../blocks/explain/edge-network/block.js"),
+    "empathy-map": () => import("../blocks/explain/empathy-map/block.js"),
     "entity-relationship": () => import("../blocks/explain/entity-relationship/block.js"),
     "event-driven": () => import("../blocks/explain/event-driven/block.js"),
     figure: () => import("../blocks/explain/figure/block.js"),

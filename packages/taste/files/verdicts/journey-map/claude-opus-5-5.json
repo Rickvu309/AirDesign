@@ -1,64 +1,60 @@
 {
   "block": "journey-map",
-  "definition": "sha256:d7e0416f72af609181cf4e4dc0ec81d413fad74a28207064756788e22063954a",
-  "checklist": "sha256:69f5a9eb7515ab6005253ed2adc8b6b5e9b3ef1694899a639a14fd90433069ae",
+  "definition": "sha256:813c0eaecf6e3097125fc6871f25b0431f1ce72ac2247a46b282a41071ab4233",
+  "checklist": "sha256:0765fcffa5719fff418eff3c2166458e6168fa1b22e4728a829377010497e1c8",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "images": {
-    "house": "sha256:9b19a1f45950062565035ff6560aa7b6e085891993a0de52d612b34d067307a5"
+    "house": "sha256:b40f90a56de3a7b5405d32853588b0888a6bdad1bbc8a03b54f2fb6ed0990638"
   },
   "answers": {
     "house": {
       "journey-map-lens": {
         "answer": "yes",
-        "evidence": "Under the title 'The file list stalls applicants', the grey subtitle 'Small-business owner applying for a grant' names the actor and scenario above the five stage headings."
+        "evidence": "Under the title 'The file list stalls applicants', the grey subtitle 'Small-business owner applying for a grant' names one actor and one scenario, and it sits above the five phase headings."
       },
       "journey-map-phases": {
         "answer": "yes",
-        "evidence": "Headings run left to right as Find grants, Qualify, Get files, Apply online, See award, which follow the grant process from search to award in order."
+        "evidence": "Headings run left to right as Find grants, Qualify, Get files, Apply online, See award, which follows a grant application in time from search to award."
       },
       "journey-map-aligned-lanes": {
         "answer": "yes",
-        "evidence": "Each column keeps the owner's own steps, e.g. under Get files the actions 'Finds tax records / Scans the lease' sit above the thought 'Which files do they mean?' and the lowest feeling dot."
+        "evidence": "Each column holds the owner's own actions (e.g. 5 Finds tax records, 6 Scans the lease), a first-person thought ('Which files do they mean?') and a feeling dot, all under the same phase heading."
       },
       "journey-map-feeling": {
         "answer": "yes",
-        "evidence": "The grey feeling line dips to a blue 'Low point' tag in the Get files column, and directly below it the bold Why cell reads 'File list is unclear'; the high ends at Find grants and See award match 'Deadline is clear' and 'Grant awarded'."
+        "evidence": "The curve dips to a blue dot in the shaded Get files column, labelled 'Low point' in blue, with the Why row directly below reading 'File list is unclear'. The highs at Find grants and See award line up with 'Deadline is clear' and 'Grant awarded'."
       },
       "journey-map-opportunity": {
         "answer": "yes",
-        "evidence": "The Improve row puts 'Add a sales example' under Qualify, below 'Threshold is unclear', and 'Name the files' under Get files, below 'File list is unclear'."
+        "evidence": "The Improve row has only two entries, each under the pain it fixes: 'Add a sales example' under Qualify's 'Threshold is unclear', and 'Name the files' under Get files' 'File list is unclear'."
       },
       "journey-map-known-gap": {
         "answer": "n/a",
-        "evidence": "No phase lacks feeling evidence: all five columns get a plotted point, with the Get files point marked by the blue 'Low point' tag and the other four shown as navy dots."
+        "evidence": "No phase without feeling evidence: each of the five phases has a plotted dot on the Better to Worse curve, each with its own Why reason."
+      },
+      "journey-map-reading-order": {
+        "answer": "yes",
+        "evidence": "Grey circle badges run 1-2 under Find grants, 3-4 under Qualify, 5-6 under Get files, 7-8 under Apply online and 9-10 under See award, with no gaps or repeats."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The blue 'Low point' tag sits right at the bottom of the V in the feeling line over Get files, and 'Better'/'Worse' sit at the top and bottom of the feeling band's vertical scale."
+        "evidence": "Lane labels Actions, Thoughts, Feeling, Why and Improve sit at the left of their rows. Better and Worse mark the top and bottom of the curve, and 'Low point' sits directly under the blue dot it names."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The 'Low point' tag and the 'Better'/'Worse' axis words are plain language, and the low point's cause 'File list is unclear' uses the same 'file list' wording as the title 'The file list stalls applicants'."
+        "evidence": "The title's 'file list' is the same term as the Why entry 'File list is unclear' and its fix 'Name the files'. Lane names are plain words such as Actions, Thoughts and Feeling."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars appear; the only chart is a five-point grey line in the Feeling row, with left-aligned slate row labels Actions, Thoughts, Feeling, Why, Improve."
+        "evidence": "No horizontal bars: the exhibit is a five-column grid with a smooth feeling curve and dots, so no category labels sit beside bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The white bold 'Low point' text sits on a saturated royal-blue fill, and the mid-grey 'Better'/'Worse' and slate row labels on white look darker than about #767676, so they appear to pass 4.5:1."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "Rows are separated by thin grey rules and padding, with no blank spacer rows or columns; the empty Improve cells under Find grants, Apply online and See award are real cells with no content, not spacers."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Cell text such as 'Searches city site' and 'Which files do they mean?' is near-black navy on white, and the slate-grey row headers and grey subtitle are also dark enough to look above 4.5:1."
+        "evidence": "Sampled pixels: grey text #56636F on white is 6.2:1 and on the #F2F4F6 band is 5.6:1. Blue 'Low point' #2251FF on the band is 5.2:1, and dark #051C2C body text is 15.7 to 17.4:1."
       }
     }
   },
@@ -239,6 +235,122 @@
           "cell-contrast": {
             "answer": "yes",
             "evidence": "Cell text such as 'Checks last year's sales' and 'Did they get my form?' is dark navy on a plain white background, well above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:d7e0416f72af609181cf4e4dc0ec81d413fad74a28207064756788e22063954a",
+      "checklist": "sha256:69f5a9eb7515ab6005253ed2adc8b6b5e9b3ef1694899a639a14fd90433069ae",
+      "images": {
+        "house": "sha256:9b19a1f45950062565035ff6560aa7b6e085891993a0de52d612b34d067307a5"
+      },
+      "date": "2026-12-14",
+      "answers": {
+        "house": {
+          "journey-map-lens": {
+            "answer": "yes",
+            "evidence": "Under the title 'The file list stalls applicants', the grey subtitle 'Small-business owner applying for a grant' names the actor and scenario above the five stage headings."
+          },
+          "journey-map-phases": {
+            "answer": "yes",
+            "evidence": "Headings run left to right as Find grants, Qualify, Get files, Apply online, See award, which follow the grant process from search to award in order."
+          },
+          "journey-map-aligned-lanes": {
+            "answer": "yes",
+            "evidence": "Each column keeps the owner's own steps, e.g. under Get files the actions 'Finds tax records / Scans the lease' sit above the thought 'Which files do they mean?' and the lowest feeling dot."
+          },
+          "journey-map-feeling": {
+            "answer": "yes",
+            "evidence": "The grey feeling line dips to a blue 'Low point' tag in the Get files column, and directly below it the bold Why cell reads 'File list is unclear'; the high ends at Find grants and See award match 'Deadline is clear' and 'Grant awarded'."
+          },
+          "journey-map-opportunity": {
+            "answer": "yes",
+            "evidence": "The Improve row puts 'Add a sales example' under Qualify, below 'Threshold is unclear', and 'Name the files' under Get files, below 'File list is unclear'."
+          },
+          "journey-map-known-gap": {
+            "answer": "n/a",
+            "evidence": "No phase lacks feeling evidence: all five columns get a plotted point, with the Get files point marked by the blue 'Low point' tag and the other four shown as navy dots."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The blue 'Low point' tag sits right at the bottom of the V in the feeling line over Get files, and 'Better'/'Worse' sit at the top and bottom of the feeling band's vertical scale."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The 'Low point' tag and the 'Better'/'Worse' axis words are plain language, and the low point's cause 'File list is unclear' uses the same 'file list' wording as the title 'The file list stalls applicants'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars appear; the only chart is a five-point grey line in the Feeling row, with left-aligned slate row labels Actions, Thoughts, Feeling, Why, Improve."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The white bold 'Low point' text sits on a saturated royal-blue fill, and the mid-grey 'Better'/'Worse' and slate row labels on white look darker than about #767676, so they appear to pass 4.5:1."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Rows are separated by thin grey rules and padding, with no blank spacer rows or columns; the empty Improve cells under Find grants, Apply online and See award are real cells with no content, not spacers."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Cell text such as 'Searches city site' and 'Which files do they mean?' is near-black navy on white, and the slate-grey row headers and grey subtitle are also dark enough to look above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:3104eb3e2da0da0cf8b513c671dad40b08578bcb342532c76734680580344758",
+      "checklist": "sha256:0765fcffa5719fff418eff3c2166458e6168fa1b22e4728a829377010497e1c8",
+      "images": {
+        "house": "sha256:9a65981cf31dba7cbc068963195794d29c32bcaa91e96ac3e8657717d3ef5b23"
+      },
+      "date": "2026-12-15",
+      "answers": {
+        "house": {
+          "journey-map-lens": {
+            "answer": "yes",
+            "evidence": "Above the stage headings, a person icon sits beside the title 'The file list stalls applicants' and the subtitle 'Small-business owner applying for a grant', so the actor and scenario come before the five columns."
+          },
+          "journey-map-phases": {
+            "answer": "yes",
+            "evidence": "The column headings run Find grants, Qualify, Get files, Apply online, See award, which is the real order of a grant application from search to result."
+          },
+          "journey-map-aligned-lanes": {
+            "answer": "yes",
+            "evidence": "Each column holds that phase's own actions and thought for the one applicant, e.g. Get files has 'Finds tax records', 'Scans the lease' and the thought 'Which files do they mean?', and See award has 'Opens the email' with 'Now I can order stock.'"
+          },
+          "journey-map-feeling": {
+            "answer": "yes",
+            "evidence": "The curve bottoms out in the Get files column at a blue 'Low point' tag, with the bold reason 'File list is unclear' directly below it in the Why row; the highs in Find grants and See award line up with 'Deadline is clear' and 'Grant awarded'."
+          },
+          "journey-map-opportunity": {
+            "answer": "yes",
+            "evidence": "The Improve row puts 'Add a sales example' under Qualify, where the thought is 'Does my shop qualify?' and the action is checking last year's sales, and 'Name the files' under Get files beside 'File list is unclear'."
+          },
+          "journey-map-known-gap": {
+            "answer": "n/a",
+            "evidence": "No phase lacks feeling evidence: the curve has a dot in all five columns, high in Find grants and See award, middle in Qualify and Apply online, and the low point in Get files."
+          },
+          "journey-map-reading-order": {
+            "answer": "yes",
+            "evidence": "Numbered circles go 1 and 2 down Find grants, 3 and 4 down Qualify, then 5-6, 7-8 and 9-10 across the next columns, an unbroken run from 1 to 10 that reads top to bottom then left to right."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Left-hand row labels Actions, Thoughts, Feeling, Why and Improve sit level with their rows, Better and Worse mark the top and bottom of the feeling band, and 'Low point' sits on the curve's lowest spot."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title says 'file list' and the Get files column repeats it as 'File list is unclear' and 'Name the files'; the rows use everyday words like Actions, Thoughts and Feeling rather than jargon."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the map is five tinted columns of action cards and thought boxes over a single smooth feeling curve."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text sits on white cards and pale column tints, 'Low point' is white on saturated blue, and the grey Better, Worse and row labels read as mid-dark slate on white, all clearly legible."
           }
         }
       }
