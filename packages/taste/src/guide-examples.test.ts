@@ -52,6 +52,8 @@ describe("the scripts the guides show", () => {
       "execute",
       "figure",
       "finish-board",
+      "home",
+      "home",
       "manga",
       "manga-colour",
       "mechanism-bearing",

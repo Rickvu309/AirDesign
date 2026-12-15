@@ -31,7 +31,7 @@ describe("find on asks kept apart", () => {
   })
 
   it("places the first reviewer's asks", () => {
-    expect(placed(reviewed)).toEqual({ first: 48, topThree: 59 })
+    expect(placed(reviewed)).toEqual({ first: 48, topThree: 60 })
   })
 
   it("places the held-out asks no ranking change was tuned on", () => {

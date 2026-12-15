@@ -7,23 +7,23 @@ description: "Run this to render realistic 3D products and detailed components w
 
 See `figure` for technical drawings. Read topics with `airdesign_read_skill({ name })`.
 
-- `studio-shapes`: boxes, cylinders, lathes, tubes, lofts, extrudes, sweeps, springs and hollow walls, with a glass bottle.
+- `studio-shapes`: boxes, cylinders, lathes, tubes, lofts, extrudes, sweeps, springs and hollow walls.
 - `studio-furniture`: sofas, tables, beds, curtains, lamps and plants.
 - `studio-fixtures`: a kitchen, appliances, bathroom, windows, doors, stairs and altar cabinet.
 - `studio-forms`: subdivided meshes, sculpted forms and terrain.
 - `studio-machined`: gears, chains, belts, threads, fasteners, holes and pockets.
 - `studio-materials`: finishes, patterns, grain and printed text.
-- `studio-light`: light direction, exposure, shadows, environment presets, light panels, and sun and lamps in a room.
+- `studio-light`: light direction, exposure, shadows, presets, panels, and sun and lamps in a room.
 - `studio-explain`: exploded groups, poses across slides, dimensions, section cuts and eye-level rooms.
 - `products`: sixteen launch products.
 - `mechanisms`: gears, engines, pumps, brakes, steering, joints, cams, clocks and locks.
-- `construction`: a steel end plate connection and a timber frame wall.
+- `construction`: a steel end plate and a timber frame wall.
 
 ## Reach a figure worth shipping
 
 Rename Shell to the cover and Tooth to the part readers should recognise. The bearing only shows fields.
 
-1. Start with the closest `study`, `products`, `mechanisms` or `construction` recipe. For wall elevations or joinery use `archetype-elevation`. Otherwise run `archetype-cutaway` (cased machine), `archetype-exploded` (a product in layers), `archetype-linkage` (pinned arms and rams), `archetype-process` (stations), `archetype-landform`, `archetype-layers` (living layers), `archetype-branching` (branching tubes), `archetype-room` (interiors), `archetype-loft` (a loft or double-height room) or `archetype-house` (a house section).
+1. Start with the closest `study`, `products`, `mechanisms` or `construction` recipe. For wall elevations or joinery use `archetype-elevation`. Otherwise run `archetype-cutaway` (cased machine), `archetype-exploded` (a product in layers), `archetype-linkage` (pinned arms and rams), `archetype-process` (stations), `archetype-landform`, `archetype-layers` (living layers), `archetype-branching` (branching tubes), `archetype-room` (a room), `home` (a home), `archetype-loft` (a loft or double-height room) or `archetype-house` (a house section).
 2. Frame the action. Cut through each shell with `sweep` under 360, or `{kind:"boolean",op:"subtract",shapes:[shell,{kind:"box",size:[80,40,80],at:[40,0,0]}]}` on a loft or sculpt. Enlarge the decisive part with `scale`.
 3. Give each part its distinguishing detail before its finish: gear `teeth`, a spout or vessel `{kind:"tube",points:[[0,0,0],[0,0,16],[14,0,24]],radius:3.5,wall:0.5}`, folds, or chloroplast spheres. Then set `finish`, `grain` or `pattern`. A word on a product is `print:[{text:"1.7 L",size:3.5,at:[0,0,12],facing:"+y"}]`.
 4. After each insert read `problems` and apply each `note`.

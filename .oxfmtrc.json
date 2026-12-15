@@ -18,6 +18,8 @@
     "apps/site/src/landing/product-demo/editor-demo-art.html",
     "packages/taste/files/procedures/plan/SKILL.md",
     "plugins/airdesign/skills/plan/SKILL.md",
+    "packages/taste/files/procedures/home/SKILL.md",
+    "plugins/airdesign/skills/home/SKILL.md",
     "dist",
     ".astro",
     "test-results",

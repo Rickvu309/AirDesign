@@ -37,6 +37,8 @@ export function kitOf(shape: Shape) {
   const many = (key: string, value: number, low: number, high: number) => count(shape, read(key), low, high, value)
   const pick = (key: string, values: string[]) => choice(shape, read(key), values, values[0]!)
   const yes = (key: string, value: boolean) => flag(shape, read(key), value)
+  const raw = (key: string) => shape[read(key)]
+  const allow = (...names: string[]) => names.forEach((name) => roles.add(name))
   const done = () => {
     exact(shape, "parts", fields, String(shape.kind) + " takes " + fields.join(", "))
     exact(finishes, "parts", [...roles], String(shape.kind) + " finishes take " + [...roles].join(", "))
@@ -48,7 +50,24 @@ export function kitOf(shape: Shape) {
   const width = (base?: number) => dimension("width", 0, base)
   const depth = () => dimension("depth", 1)
   const height = () => dimension("height", 2)
-  return { width, depth, height, add, box, disc, tube, lathe, size, many, pick, yes, done, kind: shape.kind }
+  return {
+    width,
+    depth,
+    height,
+    add,
+    box,
+    disc,
+    tube,
+    lathe,
+    size,
+    many,
+    pick,
+    yes,
+    raw,
+    allow,
+    done,
+    kind: shape.kind,
+  }
 }
 
 export function cloth(rows: Point[][], subdivide = 1) {
