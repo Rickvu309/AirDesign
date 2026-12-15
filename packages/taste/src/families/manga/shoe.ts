@@ -40,7 +40,8 @@ export function soleOval({ ankle, height, length, girth }: Foot, view: View): Fl
   const toe = plus(ankle.at, apply(ankle.turn, [0, drop, length]))
   const side = plus(ankle.at, apply(ankle.turn, [girth * s.wide, drop, length * f.middle]))
   const seen = [centre, heel, toe, side].map((point) => flat(point, view))
-  const [at, back, front, out] = [seen[0]!, seen[1]!, seen[2]!, seen[3]!]
+  const [at, back, front] = [seen[0]!, seen[1]!, seen[2]!]
+  const out = seen[seen.length - 1]!
   const major: Flat = [(front[0] - back[0]) / 2, (front[1] - back[1]) / 2]
   const minor: Flat = [out[0] - at[0], out[1] - at[1]]
   return Array.from({ length: s.samples }, (_, i) => {
