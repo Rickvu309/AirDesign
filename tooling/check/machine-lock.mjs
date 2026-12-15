@@ -238,8 +238,9 @@ export const takeMachineLock = async ({
     }
     if (holder) break
     const place = Math.max(1, ahead - slots + 2)
-    if (told !== place) say(waitLine(place, recentRunSeconds(log, 20, lane), lane))
-    told = place
+    const line = waitLine(place, recentRunSeconds(log, 20, lane), lane)
+    if (told !== line) say(line)
+    told = line
     await pause(poll)
   }
   leave()

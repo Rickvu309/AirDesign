@@ -72,9 +72,18 @@ export const followPull = async ({
   const started = now()
   let confirmedHead
   let lastLine
+  let lastQueue
   const speak = (line) => {
-    if (line !== lastLine) say(`follow: ${line}`)
-    lastLine = line
+    const text = `follow: ${line}`
+    if (text === lastLine) return
+    lastLine = text
+    say(text)
+  }
+  const sayQueue = (line) => {
+    const text = `follow: ${line}`
+    if (text === lastQueue) return
+    lastQueue = text
+    say(text)
   }
   const failedRun = (pull) => {
     const run = failedRunFor({ gh, repository, branch, head: pull.head })
@@ -171,7 +180,7 @@ export const followPull = async ({
     }
     speak(`${summary(pull)}; ${queueLine(pull)}`)
     if (pull.armed) {
-      say(`follow: ${queueLine(pull)}`)
+      sayQueue(queueLine(pull))
       const disarmed = gh(["pr", "merge", String(number), "--disable-auto"])
       if (disarmed.status !== 0) {
         say(
