@@ -7,7 +7,8 @@ import { fileURLToPath } from "node:url"
 import { requirePinnedNode } from "./node-version.cjs"
 import { changeMap, readChangeGraph } from "../test-selection/change-map.mjs"
 import { blockProofLine } from "../test-selection/block-proof.mjs"
-import { run, runCheck, stopEveryGroup } from "../check/check.mjs"
+import { runCheck, stepRunner, stopEveryGroup } from "../check/check.mjs"
+import { ciAlsoLine, gateEnd } from "./gate-summary.mjs"
 import { checkSteps } from "../check/check-steps.mjs"
 import { changedFiles, worktreeFiles } from "../shared/git-files.mjs"
 import { fetchMainOnce, stampChecked, workingTree } from "./checked.mjs"
@@ -269,16 +270,34 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   process.env.TMPDIR = ownTemp
   let left
   let result
+  let stamped = false
+  const seen = []
+  const runSeen = stepRunner({
+    limitOf: (name) => checkSteps.stepLimit(name, false),
+    foldPass: true,
+    onFinish: (step) => {
+      const held = step.status !== 0 && !checkSteps.warns(step.name, "")
+      seen.push({ ...step, held })
+      if (held) return "hold"
+    },
+  })
   try {
     result = await runGate({
       all: process.argv.includes("--all"),
-      run,
+      run: runSeen,
       later: async () => {
         const base = execFileSync("git", ["merge-base", against, "HEAD"], { cwd: root, encoding: "utf8" }).trim()
         const graph = readChangeGraph(root)
         const changed = changedFiles(root, base, { untracked: true })
         const { map, files: tests, reach } = await selectLocalUnitTests({ folderRoot: root, base, changed, graph })
-        left = ciAlsoRuns(map, tests.length, reach, checkSteps.skippedByGate(changed), blockProofLine(root, changed))
+        left = ciAlsoLine({
+          everything: map.everything,
+          because: map.because,
+          parts: map.everything ? [] : Object.keys(partNames).filter((part) => map.parts[part]),
+          moreUnit: Math.max(0, reach - tests.length),
+          skipped: checkSteps.skippedByGate(changed),
+          blockProof: blockProofLine(root, changed),
+        })
         const tracked = new Set(worktreeFiles(root))
         const scripts = Object.assign(
           {},
@@ -293,8 +312,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       },
       stamp: () => {
         stampChecked(root, tree)
-        console.log(`gate passed ${tree.slice(0, 8)}: a commit with exactly these files may be pushed`)
-        console.log("Run pnpm sweep to list cleanup candidates.")
+        stamped = true
       },
     })
   } catch (error) {
@@ -305,17 +323,22 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     else process.env.TMPDIR = previousTemp
   }
   const seconds = timeMetric(root, "gate-duration", started)
-  console.log(seconds.line)
-  if (seconds.over !== undefined) {
-    console.log(
-      `gate load: 1-minute average ${loadAtStart.toFixed(1)} → ${os.loadavg()[0].toFixed(1)} on ${String(os.availableParallelism())} cores`,
-    )
-    console.error(seconds.over)
+  const ending = gateEnd({
+    stamped,
+    failed: result.failed,
+    seen,
+    metricLine: seconds.line,
+    loadLine:
+      seconds.over === undefined
+        ? undefined
+        : `gate load: 1-minute average ${loadAtStart.toFixed(1)} → ${os.loadavg()[0].toFixed(1)} on ${String(os.availableParallelism())} cores`,
+    over: seconds.over,
+    ciLine: left,
+    tree,
+  })
+  for (const write of ending) {
+    const stream = write.stream === "error" ? process.stderr : process.stdout
+    stream.write(write.text)
   }
-  if (left !== undefined)
-    console.log(left.length === 0 ? "CI will also run: nothing more" : `CI will also run: ${left.join(", ")}`)
-  if (result.failed.length > 0) {
-    console.error(`failed: ${result.failed.join(", ")}`)
-    process.exit(1)
-  }
+  if (result.failed.length > 0) process.exit(1)
 }
