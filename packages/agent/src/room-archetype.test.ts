@@ -7,12 +7,17 @@ import { scriptLimits } from "./budget.js"
 import { callTool, type DeckHost } from "./index.js"
 import { memoryDecks } from "./testing/memory-decks.js"
 
-const host: DeckHost = memoryDecks(() => doom.doomFromTree({ theme: testTheme, slides: [] }).doom)
+const host: DeckHost = {
+  ...memoryDecks(() => doom.doomFromTree({ theme: testTheme, slides: [] }).doom),
+  measure: async () => ({ measure: doom.measureWith({}), missing: new Map() }),
+}
 let calls = 0
 const next = () => `room${String((calls += 1))}`
 
 const page = () => guide("archetype-room")?.markdown ?? ""
 const script = () => /\n```\n([\s\S]*?)\n```/.exec(page())?.[1] ?? ""
+
+const cutaway = () => script().replace("const eye=true;", "const eye=false;")
 
 type Part = {
   name: string
@@ -22,6 +27,8 @@ type Part = {
   at: number[]
 }
 type Drawn = {
+  picture: { w: number; h: number }
+  camera: { eye?: number[] }
   room: { sun: number[]; sky: number }
   floor: { kind: string; pitch: number }
   parts: Part[]
@@ -45,7 +52,8 @@ async function drawn(code: string): Promise<Drawn> {
   const read = await run(`
     const figure = get({target:${JSON.stringify(made.fields.result)}});
     const props = figure.origin.props;
-    ({room: props.studio.room, floor: props.studio.materials.find(m => m.name === "Floor").pattern,
+    ({picture: figure.nodes.find(n => n.kind === "picture").box, camera: props.camera,
+      room: props.studio.room, floor: props.studio.materials.find(m => m.name === "Floor").pattern,
       parts: props.parts.map(({name, material, seen, shape: {kind, size, height, holes, outline}, at}) =>
         ({name, material, seen, shape: {kind, size, height, holes, outline}, at})),
       labels: props.pins.map(pin => pin.label).sort(),
@@ -82,7 +90,7 @@ describe("the room archetype", () => {
   })
 
   it("draws a lit, labelled room whose pendant hangs from the ceiling", { timeout: scriptLimits.ms }, async () => {
-    const { room, floor, parts, labels, texts, values } = await drawn(script())
+    const { room, floor, parts, labels, texts, values } = await drawn(cutaway())
     expect(texts.map((text) => text.replace(/\\(.)/g, "$1").replace(/\u00a0/g, " ")).sort()).toEqual(
       expect.arrayContaining(labels),
     )
@@ -108,8 +116,11 @@ describe("the room archetype", () => {
     expect(walls.map((part) => part.material)).toEqual(["Dark", "Dark"])
   })
 
-  it("stands the client inside the room at eye level", { timeout: scriptLimits.ms }, async () => {
-    const { parts, labels, values } = await drawn(script().replace("const eye=false;", "const eye=true;"))
+  it("opens at eye level with traced light across most of the slide", { timeout: scriptLimits.ms }, async () => {
+    const { parts, labels, values, picture, room, camera } = await drawn(script())
+    expect(camera.eye).toHaveLength(3)
+    expect(room.sky).toBeGreaterThan(0)
+    expect(picture.w * picture.h).toBeGreaterThan(1920 * 1080 * 0.75)
     expect(values).toEqual([])
     expect(parts.every((part) => part.seen !== false)).toBe(true)
     expect(labels).toEqual([])
@@ -117,16 +128,22 @@ describe("the room archetype", () => {
     expect(parts.find((part) => part.name === "Front wall")?.material).toBe("Wall")
   })
 
-  it("opens a glazed skylight in the ceiling under a high sun", { timeout: scriptLimits.ms }, async () => {
-    const { room, parts } = await drawn(script().replace("const skylight=false;", "const skylight=true;"))
-    const named = (name: string) => parts.find((part) => part.name === name)!
-    const ceiling = named("Ceiling")
-    expect(ceiling.shape.holes).toHaveLength(1)
-    expect(ceiling.seen).toBe(false)
-    expect(named("Skylight").material).toBe("Glass")
-    expect(named("Skylight").at[2]).toBeGreaterThan(ceiling.at[2]!)
-    expect(room.sun[2]).toBeGreaterThan(Math.hypot(room.sun[0]!, room.sun[1]!))
-  })
+  it.each([true, false])(
+    "opens a glazed skylight under a high sun with eye=%s",
+    { timeout: scriptLimits.ms },
+    async (eye) => {
+      const { room, parts } = await drawn(
+        (eye ? script() : cutaway()).replace("const skylight=false;", "const skylight=true;"),
+      )
+      const named = (name: string) => parts.find((part) => part.name === name)!
+      const ceiling = named("Ceiling")
+      expect(ceiling.shape.holes).toHaveLength(1)
+      expect(ceiling.seen).toBe(eye)
+      expect(named("Skylight").material).toBe("Glass")
+      expect(named("Skylight").at[2]).toBeGreaterThan(ceiling.at[2]!)
+      expect(room.sun[2]).toBeGreaterThan(Math.hypot(room.sun[0]!, room.sun[1]!))
+    },
+  )
 
   it.each([
     ["bedroom", "bed"],
@@ -136,7 +153,7 @@ describe("the room archetype", () => {
     "furnishes the %s preset with its own finish labels and a 90 cm cut",
     { timeout: scriptLimits.ms },
     async (room, item) => {
-      const code = script()
+      const code = cutaway()
         .replace('room="living"', 'room="' + room + '"')
         .replace("eye?H:24", "eye?H:90")
       const { parts, labels } = await drawn(code)

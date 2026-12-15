@@ -1,21 +1,21 @@
 ---
 name: archetype-room
-description: "Run this to draw a room or home interior in 3D for a client: a living room, bedroom, kitchen, dining room, home office or bathroom as a dollhouse view with walls, doors, windows, a plank floor, ceiling and pendant, furniture, finish labels and width and depth in metres."
+description: "Run this to draw a room or home interior in 3D for a client: a living room, bedroom, kitchen, dining room, home office or bathroom at eye level or as a dollhouse view with walls, doors, windows, a plank floor, ceiling and pendant, furniture, finish labels and width and depth in metres."
 ---
 
 # Room
 
-Run the whole script. Set `room` to "living", "bedroom", "kitchen" (island) or "dining". For a bed wall or a second view set `eye=true`. Keep the cutaway for dimensions and labels. For a top-lit room set `skylight=true`: a glazed opening in the ceiling lets a high sun fall on the room as a pool of daylight.
+On a wide slide, lead with the full-height room. Keep the title and one note beside it. Run again with `eye=false` for the labelled dollhouse, or run only that for a single cutaway. Set `room` to "living", "bedroom", "kitchen" (island) or "dining". For new decks see `room-spreads`.
 
-- Start from the measured plan. Use cm. Facing each wall from inside, measure `at` from its centre, positive right. `near` cuts front and right walls. A plan or section needs its own scale, openings and dimensions.
-- Point `sun` toward the window. Keep the ceiling and full walls with `seen:false` behind the cut so they still block light. See `studio-light`.
-- Place furniture at the centre of its footprint. Turn 0 faces -y, 90 faces +x. Each piece is one part. See `studio-furniture` and `studio-fixtures` for sizes and finishes.
-- Check the entry, circulation and pins in the rendered room. On a finish board, draw samples from the same `materials` and give more space to finishes that cover more of the room. See `studio-materials`.
-- Choose one palette for the home. The living room pairs oak with clay. For Japandi use pale oak `ad8963`, flax `e4dac8` and olive `777e5b`. For Indochine pair dark timber `432a22` with ivory `ecdebd` and jade `216356`. Update the title and labels to match.
+- Use plan dimensions in cm. Facing a wall from inside, measure `at` right from centre. `near` cuts front and right.
+- Aim `camera.eye` from the opposite wall at one group. Check the edges, entry and pins. Move back before widening the lens.
+- Point `sun` at the window or set `skylight=true`. Walls and ceiling with `seen:false` still block light. See `studio-light`.
+- Centre each piece. Turn 0 faces -y, 90 faces +x. See `studio-furniture` and `studio-fixtures`.
+- Match labels and samples to `materials`. Try Japandi oak ad8963, flax e4dac8 and olive 777e5b or Indochine timber 432a22, ivory ecdebd and jade 216356.
 
 ```
 const room="living";
-const eye=false;
+const eye=true;
 const skylight=false;
 const W=500,D=400,H=270,T=12;
 const dining=room==="dining",kitchen=dining||room==="kitchen",sleep=room==="bedroom";
@@ -23,14 +23,12 @@ const near=eye?H:24;
 const openings=[
 {name:"Window",wall:"back",kind:"window",at:sleep||kitchen?-50:60,width:180,height:kitchen?135:220,sill:kitchen?105:20},
 {name:"Entry",wall:"front",kind:"door",at:sleep?-110:130,width:90,height:210}];
-const slide=insert({kind:"slide"});
-const claim=dining?"An oak table seats six by the window":kitchen?"The island seats three opposite the cook":sleep?"Olive wool and pale oak frame the bed":"The chaise sits beside the window";
-const v=variables({}),m=v["layout.margin.side"],w=v["layout.region.body.w"],u=v["gap.group"],top=v["gap.section"],titleH=top+u;
-insert({kind:"text",parent:slide,textStyle:"title",text:claim,box:{x:m,y:top,w,h:titleH}});
+const title=dining?"A table\nfor six":kitchen?"Three at\nthe island":sleep?"Pale oak\nand olive":"A chaise\nin the sun";
+const note=dining?"Oak and linen":kitchen?"Oak and quartz":sleep?"Linen and wool":"Oak and linen";
 const materials=[["Wall","f4ecdd"],["Floor","b99473",{pattern:{kind:"planks",pitch:20},roughness:0.66}],
 ["Ceiling","efe8dc"],["Dark","42281f",{roughness:0.5}],
-["Glass","f7f8f6",{finish:"glass",roughness:0.08}],["Oak",sleep?"ad8963":"875738",{pattern:{kind:"wood",pitch:15,strength:0.43,bump:0.18},roughness:0.56}],
-["Fabric","d6c5ad",{pattern:{kind:"fabric",pitch:0.3,strength:0.5,bump:0.55}}],["Accent",sleep?"777e5b":"b75531"],["Linen","f5ead6"],
+["Glass","f7f8f6",{finish:"glass",roughness:0.08}],["Oak",sleep?"ad8963":"875738",{pattern:{kind:"wood",pitch:3,strength:0.43,bump:0.18},roughness:0.56}],
+["Fabric","d6c5ad",{pattern:{kind:"fabric",pitch:1.6,strength:0.5,bump:0.55}}],["Accent",sleep?"777e5b":"b75531"],["Linen","f5ead6"],
 ["Rug","e2d3ba",{pattern:{kind:"fabric",pitch:1,strength:0.6,bump:0.6},roughness:1}],["Stone","e4d8c6",{pattern:{kind:"quartz",pitch:4},roughness:0.38}],
 ["Shade","fff2db",{emission:0.68}],["Celadon","83856b",{roughness:0.32,coat:0.42}],["Leaf","526438"],["Shoot","90934c"],
 ["Brass","b58a52",{finish:"brass",roughness:0.32}],["Steel","b1aaa3",{finish:"steel",roughness:0.35}]].map(([name,color,more])=>({name,color:"#"+color,roughness:0.9,...more}));
@@ -71,8 +69,8 @@ add("Ceiling","Ceiling",skylight?{kind:"extrude",outline:lid,holes:[{outline:sky
 if (skylight) add("Skylight","Glass",{kind:"extrude",outline:sky,height:1,bevel:0},[0,0,H+5],{seen:eye});
 const turn=t=>({rotate:[0,0,t]});
 const pendant=(x,y,z,width=52)=>{
-add("Ceiling track","Ceiling",box(x+W/2,4,2),[(x-W/2)/2,y,H-1]);
-add("Pendant","Dark",{kind:"pendant",height:H-z-2,width,finishes:{shade:"Shade"}},[x,y,z]);
+if (!eye) add("Ceiling track","Ceiling",box(x+W/2,4,2),[(x-W/2)/2,y,H-1]);
+add("Pendant","Dark",{kind:"pendant",height:H-z-(eye?0:2),width,finishes:{shade:"Shade"}},[x,y,z]);
 };
 const plant=(x,y)=>add("Fig","Stone",{kind:"plant",finishes:{stem:"Dark",leaves:"Leaf",shoots:"Shoot"}},[x,y,0]);
 const dish=(x,y,z)=>add("Dish","Celadon",{kind:"lathe",profile:[[0,0],[0,6],[2,9],[6,15],[6,14],[2,7],[1,0]]},[x,y,z]);
@@ -91,19 +89,22 @@ add("Oak ledge","Oak",box(10,320,114),[-W/2+5,0,57]);
 add("Wardrobe","Oak",{kind:"wardrobe",width:170,doors:4,finishes:{handles:"Brass",base:"Dark"}},[145,D/2-30,0]);
 add("Bedside ledge","Oak",box(42,48,8,1),[-W/2+31,-134,44]);
 pendant(-W/2+31,-134,128,38);
-plant(-190,142);
+add("Bedside table","Oak",box(42,48,8,1),[-W/2+31,134,44]);
+add("Lamp","Celadon",{kind:"tableLamp",finishes:{shade:"Shade"}},[-W/2+31,134,48]);
+add("Drapes","Linen",{kind:"curtain",width:70,height:H,finishes:{rail:"Dark"}},[-168,D/2-16,0]);
 print(-1,0,174);
 labels=[["Bed","Linen bedding"],["Oak ledge","Oak panelling"],["Wardrobe","Oak wardrobe"],["Rug","Wool rug"]];
 } else if (kitchen) {
-plant(-186,22);
+plant(-197,78);
+print(-1,-42,155);
 const finishes={base:"Dark",top:"Stone",handles:"Brass"};
 add("Kitchen run","Oak",{kind:"kitchen",width:340,finishes:{...finishes,hardware:"Steel",sink:"Steel",hob:"Dark"}},[-30,D/2-32.5,0]);
 add("Fridge","Steel",{kind:"fridge",finishes:{base:"Dark",handles:"Dark"}},[189,D/2-42,0]);
 if (dining) {
-add("Table","Oak",{kind:"diningTable"},[20,-38,0]);
-for (const s of [-1,1]) add("Chairs "+s,"Dark",{kind:"chair",finishes:{seat:"Fabric"}},[-40,-38+s*64,0],{...turn(s>0?0:180),repeat:{count:3,step:[60,0,0],turn:0}});
-pendant(20,-38,148);
-dish(20,-38,75);
+add("Table","Oak",{kind:"diningTable"},[20,-20,0]);
+for (const s of [-1,1]) add("Chairs "+s,"Dark",{kind:"chair",finishes:{seat:"Fabric"}},[-40,-20+s*64,0],{...turn(s>0?0:180),repeat:{count:3,step:[60,0,0],turn:0}});
+pendant(20,-20,148);
+dish(20,-20,75);
 } else {
 add("Island","Oak",{kind:"island",finishes},[20,-15,0],turn(180));
 add("Stools","Dark",{kind:"stool",finishes:{seat:"Oak"}},[-46,-72,0],{repeat:{count:3,step:[66,0,0],turn:0}});
@@ -119,21 +120,33 @@ add("Media ledge","Oak",box(40,220,12,1),[-W/2+24,0,38]);
 add("Album","Dark",box(24,32,3,0.3),[50,-56,39.5],turn(-9));
 add("Pages","Linen",box(24.1,32.1,2.4),[50,-56,39.5],turn(-9));
 dish(62,-22,38);
-if (eye) print(1,80,156);
+if (eye) {
+print(1,24,152);
+add("Panelling","Oak",box(3,94,H),[W/2-1.5,-153,H/2]);
+add("Reeds","Dark",box(2,2,H),[W/2-4,-195,H/2],{repeat:{count:15,step:[0,6,0],turn:0}});
+};
 add("Slats","Oak",box(4,5,H),[-W/2+2,-120,H/2],{repeat:{count:31,turn:0,step:[0,8,0]}});
 add("TV","Dark",box(5,144,82),[-W/2+6,0,120]);
-plant(-165,140);
-add("Curtains","Linen",{kind:"curtain",width:76,height:H,finishes:{rail:"Dark"}},[155,D/2-16,0]);
-pendant(55,-38,150);
-labels=[["Slats","Oak battens"],["Sofa","Linen chaise",[-80,-93,42]],["Coffee table","Oak table",[24,-12,36]],["Rug","Wool rug"],["Curtains","Linen curtains"]];
+plant(76,150);
+add("Curtains","Linen",{kind:"curtain",width:70,height:H,finishes:{rail:"Dark"}},[166,D/2-16,0]);
+pendant(109,-105,147,43);
+labels=[["Slats","Oak battens"],["Sofa","Linen L sofa",[-80,-93,42]],["Coffee table","Oak table",[24,-12,36]],["Rug","Wool rug"],["Curtains","Linen curtains"]];
 };
 const pins=eye?[]:[...labels,["Pendant","Paper pendant",sleep?[0,-19,14]:null]].map(([on,label,at])=>({on,label,...(at?{at}:{})}));
 const z=H+7;
 const dim=(a,b,value)=>({from:{on:"Floor slab",at:a},to:{on:"Floor slab",at:b},value,unit:"m",offset:20});
 const dimensions=[dim([-W/2,D/2+T,z],[W/2,D/2+T,z],W/100),dim([-W/2-T,-D/2,z],[-W/2-T,D/2,z],D/100)];
-const camera=eye?{eye:kitchen?[232,-190,150]:[sleep?220:-197,0,130],azimuth:kitchen?-45:sleep?0:180,elevation:kitchen?17:11,lens:kitchen?21:26}:{azimuth:-55,elevation:32};
-insert({kind:"block",block:"figure",parent:slide,box:{x:m,y:top+titleH+u,w,h:v["layout.region.body.y"]+v["layout.region.body.h"]-top-titleH},parts,pins,camera,
-studio:{materials,dimensions:eye?[]:dimensions,ground:0.17,room:{sun:skylight?[0.3,0.4,1]:[sleep?0.56:-0.48,1,0.64],sky:2}}});
+const camera=eye?{eye:kitchen?[W/2-10,-D/2+8,143]:[sleep?W/2-12:50-W/2,0,122],azimuth:kitchen?-42:sleep?0:180,elevation:kitchen?18:9,lens:kitchen?20:sleep?29:25}:{azimuth:-55,elevation:32};
+const studio={materials,dimensions:eye?[]:dimensions,ground:0.17,room:{sun:skylight?[0.3,0.4,1]:[sleep?0.56:-0.48,1,0.64],sky:2}};
+const slide=insert({kind:"slide"});
+const frame=(x,y,w,h)=>({x,y,w,h});
+const say=(text,textStyle,x,y,w,h,color="text")=>insert({kind:"text",parent:slide,text,textStyle,color,box:frame(x,y,w,h)});
+if (eye) {
+say(room==="living"?"LIVING ROOM":room.toUpperCase(),"label",40,68,328,48,"accent1");
+say(title,"title",40,386,328,300);
+say(note,"body2",40,916,328,120,"text2");
+} else say(title.replace("\n"," "),"title",120,40,1680,80);
+insert({kind:"block",block:"figure",parent:slide,box:eye?frame(368,0,1552,1080):frame(48,120,1824,944),parts,pins,camera,studio});
 ```
 
 Price the rooms with `product-list`: it adds every line, room and the total. Give each item a `picture`, an https address or a hash. Over 10 items, list one room per slide with `rooms:["Kitchen"]`. `view:"rooms"` gives the budget by room.

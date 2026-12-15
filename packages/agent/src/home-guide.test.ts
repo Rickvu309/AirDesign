@@ -8,7 +8,10 @@ import { scriptLimits } from "./budget.js"
 import { callTool, type DeckHost } from "./index.js"
 import { memoryDecks } from "./testing/memory-decks.js"
 
-const host: DeckHost = memoryDecks(() => doom.doomFromTree({ theme: testTheme, slides: [] }).doom)
+const host: DeckHost = {
+  ...memoryDecks(() => doom.doomFromTree({ theme: testTheme, slides: [] }).doom),
+  measure: async () => ({ measure: doom.measureWith({}), missing: new Map() }),
+}
 
 const fenced = (name: string) => /```[a-z]*\n([\s\S]*?)\n```/.exec(guide(name)?.markdown ?? "")?.[1] ?? ""
 const helper = () => fenced("plan").slice(0, fenced("plan").indexOf("\nconst F="))
@@ -80,7 +83,7 @@ describe("the home page", () => {
   })
 
   it(
-    "draws the plan beside the room, then the budget by room from the same items",
+    "opens inside the room, then shows the plan and budget from the same items",
     { timeout: scriptLimits.ms * 2 },
     async () => {
       const session = { agent: "home-guide", mint: () => "home-guide" }
@@ -102,6 +105,12 @@ describe("the home page", () => {
       expect(footprint).toBe(70)
       const living = items.filter((item) => item.room === "Living")
       expect(living.reduce((sum, item) => sum + item.price * item.quantity, 0)).toBeCloseTo(107.7)
+      const first = await run('get({target:get().slides.at(-3)}).nodes.find(n=>n.kind==="picture").box', "home-first")
+      expect(first.ok).toBe(true)
+      const picture = first.fields.result as { w: number; h: number }
+      expect(picture.w * picture.h).toBeGreaterThan(1920 * 1080 * 0.75)
+      const plan = await run("get({target:get().slides.at(-2)}).nodes.map(n=>n.text).filter(Boolean)", "home-plan")
+      expect(JSON.stringify(plan.fields.result)).toContain("Main bedroom")
       const read = await run("get({target:get().slides.at(-1)})", "home-read")
       expect(JSON.stringify(read.fields.result)).toContain("product-list")
     },
