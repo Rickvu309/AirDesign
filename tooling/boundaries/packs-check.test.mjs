@@ -81,11 +81,25 @@ await refresh()
 const first = await checkPacks(folder, { page: "packs.md" })
 const raised = first.lines.find((line) => line.includes("raise max_lines to "))
 const number = raised?.match(/raise max_lines to (\d+)/)?.[1]
+const drift = first.lines.find((line) => line.includes("budget_drift"))
+const count = drift?.match(/sits below its count of (\d+)/)?.[1]
 same("an over-budget pack is told a limit above its count", number, "10")
+same("the drift finding names that same limit", drift?.match(/set it to about (\d+)/)?.[1], number)
+same("a limit below its count is described as sitting below it", count !== undefined, true)
+const driftLine = async (limit) => {
+  write("kit/pack.yml", `max_lines: ${limit}\n`)
+  await refresh()
+  return (await checkPacks(folder, { page: "packs.md" })).lines.find((line) => line.includes("budget_drift"))
+}
 same(
-  "the drift finding names that same limit",
-  first.lines.find((line) => line.includes("budget_drift"))?.match(/set it to about (\d+)/)?.[1],
-  number,
+  "a limit equal to its count is described as sitting at it",
+  (await driftLine(count))?.includes("sits at its count"),
+  true,
+)
+same(
+  "a limit far above its count is described as sitting far above it",
+  (await driftLine("40"))?.includes("sits far above its count"),
+  true,
 )
 write("kit/pack.yml", `max_lines: ${number}\n`)
 await refresh()
