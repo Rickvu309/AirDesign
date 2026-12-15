@@ -1,6 +1,6 @@
 import raw from "./art.json" with { type: "json" }
 import { BlockPropertyError, columnFrame, drawBlock, originBox, type LayoutFrame } from "../../tree/index.js"
-import { partExtent, unionExtent, type Extent } from "./extent.js"
+import { fitPath, packPath, partExtent, pathExtent, unionExtent, type Extent } from "./extent.js"
 
 type Drawn = readonly [string, string | readonly string[], number?]
 type Part = { readonly view: readonly [number, number, number, number]; readonly paths: readonly Drawn[] }
@@ -97,16 +97,18 @@ function placed(x: number, y: number, w: number, h: number, flip: boolean, span:
 
 function shapesOf(name: string, part: Part, origin: Spot, scale: number, flip: boolean, span: number, look: PeepLook) {
   const [vx, vy, vw, vh] = part.view
-  const x = (origin[0] + vx) * scale
-  const y = (origin[1] + vy) * scale
-  const bw = vw * scale
-  const bh = vh * scale
   return part.paths.flatMap((path, index) => {
     const body = path[1]
     const spans = typeof body === "string" ? [body] : [...body]
-    const d = spans[0]
-    if (d === undefined) return []
-    const rest = spans.slice(1)
+    const drawn = pathExtent(spans.join(""))
+    const fitted = packPath(spans.map((piece) => fitPath(piece, drawn ?? { x: 0, y: 0, w: 0, h: 0 })).join(""))
+    const d = fitted[0]
+    if (drawn === undefined || d === undefined) return []
+    const rest = fitted.slice(1)
+    const bw = drawn.w * vw * scale
+    const bh = drawn.h * vh * scale
+    const x = (origin[0] + vx + drawn.x * vw) * scale
+    const y = (origin[1] + vy + drawn.y * vh) * scale
     return [
       drawBlock({
         type: "shape",

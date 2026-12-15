@@ -118,6 +118,7 @@ function inkOf(props: object, room: { readonly w: number; readonly h: number }) 
     slides: [{ children: [block("peep", props, { theme: neutral, size, room })] }],
   })
   const points: { x: number; y: number }[] = []
+  const frames: { x: number; y: number; w: number; h: number }[] = []
   let peep = { x: 0, y: 0, w: 0, h: 0 }
   const visit = (nodes: readonly doom.Resolved[], at: { readonly x: number; readonly y: number }) => {
     for (const node of nodes) {
@@ -126,6 +127,7 @@ function inkOf(props: object, room: { readonly w: number; readonly h: number }) 
       if (name === "Peep") peep = own
       const geometry = node.geometry
       if (geometry?.kind === "path") {
+        frames.push(own)
         for (const point of pathPoints(geometry.d)) {
           const x = node.box.flipH ? own.w - point.x : point.x
           points.push({ x: own.x + x, y: own.y + point.y })
@@ -135,7 +137,7 @@ function inkOf(props: object, room: { readonly w: number; readonly h: number }) 
     }
   }
   visit(doom.resolveSlide(grown.doom, grown.slides[0]!, measure), { x: 0, y: 0 })
-  return { points, peep }
+  return { points, peep, frames }
 }
 
 function laid(props: object, room: { readonly w: number; readonly h: number }) {
@@ -244,8 +246,14 @@ describe("a peep", () => {
     ]
     for (const room of rooms) {
       for (const cast of casts) {
-        const { points, peep } = inkOf(cast.props, room)
+        const { points, peep, frames } = inkOf(cast.props, room)
         expect(points.length).toBeGreaterThan(10)
+        for (const frame of frames) {
+          expect(frame.x).toBeGreaterThanOrEqual(-1)
+          expect(frame.y).toBeGreaterThanOrEqual(-1)
+          expect(frame.x + frame.w).toBeLessThanOrEqual(room.w + 1)
+          expect(frame.y + frame.h).toBeLessThanOrEqual(room.h + 1)
+        }
         let minX = Infinity
         let minY = Infinity
         let maxX = -Infinity

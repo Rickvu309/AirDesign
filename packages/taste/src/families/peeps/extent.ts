@@ -90,6 +90,51 @@ export function pathExtent(d: string): Extent | undefined {
   return { x: minX, y: minY, w: maxX - minX, h: maxY - minY }
 }
 
+const places = Number("1e6")
+
+export function fitPath(d: string, box: Extent): string {
+  let out = ""
+  let command = ""
+  let at = 0
+  const write = (value: number) => {
+    const rounded = Math.round(value * places) / places
+    out += (at > 0 ? " " : "") + String(rounded)
+    at += 1
+  }
+  for (const match of d.matchAll(token)) {
+    if (match[1] !== undefined) {
+      command = match[1]
+      at = 0
+      out += command
+      continue
+    }
+    if (match[2] === undefined) continue
+    const value = Number(match[2])
+    const across = at % 2 === 0
+    const size = across ? box.w : box.h
+    const origin = across ? box.x : box.y
+    const relative = command.toLowerCase() === command
+    write(size === 0 ? 0 : (relative ? value : value - origin) / size)
+  }
+  return out
+}
+
+const pathLimit = Number("4000")
+
+export function packPath(text: string): readonly string[] {
+  const out: string[] = []
+  let rest = text
+  while (rest.length > pathLimit) {
+    let at = pathLimit
+    while (at > 0 && rest[at] !== " " && rest[at]?.toLowerCase() === rest[at]?.toUpperCase()) at -= 1
+    if (at === 0) at = pathLimit
+    out.push(rest.slice(0, at))
+    rest = rest.slice(at)
+  }
+  if (rest.length > 0) out.push(rest)
+  return out
+}
+
 export function partExtent(part: Part, origin: readonly [number, number]): Extent | undefined {
   const [vx, vy, vw, vh] = part.view
   const pieces: Extent[] = []
