@@ -1,3 +1,4 @@
+import core from "../../../files/variables/core.json" with { type: "json" }
 import { counts } from "../../tree/index.js"
 import { mangaFacts as f } from "./facts.js"
 import type { Stroke } from "./ink.js"
@@ -5,13 +6,37 @@ import { pointsOf } from "./outline.js"
 import { type ScriptName, scriptOf } from "./scripts.js"
 
 const band = counts({
-  min: 1.6,
-  wide: 28,
   curve: 0.5523,
-  ground: 0.48,
-  flat: 0.14,
-  peek: 0.15,
+  wide: 0.62,
+  reach: 0.22,
+  flat: 0.12,
+  long: 0.08,
+  peek: 0.7,
+  shift: 0.45,
+  feather: 0.45,
+  blurMin: 2,
+  raised: 1.4,
+  lift: 0.8,
 })
+
+type Bounds = { readonly minX: number; readonly maxX: number; readonly minY: number; readonly maxY: number }
+type Frame = { readonly w: number; readonly h: number }
+
+function boundsOf(d: string): Bounds | undefined {
+  const points = pointsOf(d)
+  if (points.length === 0) return undefined
+  let minX = Infinity
+  let maxX = -Infinity
+  let minY = Infinity
+  let maxY = -Infinity
+  for (const [x, y] of points) {
+    minX = Math.min(minX, x)
+    maxX = Math.max(maxX, x)
+    minY = Math.min(minY, y)
+    maxY = Math.max(maxY, y)
+  }
+  return { minX, maxX, minY, maxY }
+}
 
 function ellipse(cx: number, cy: number, rx: number, ry: number) {
   const [kx, ky] = [rx * band.curve, ry * band.curve]
@@ -28,26 +53,47 @@ function ellipse(cx: number, cy: number, rx: number, ry: number) {
   ].join("")
 }
 
-export function groundShadow(strokes: readonly Stroke[], name: ScriptName): Stroke | undefined {
-  const script = scriptOf(name)
-  let minX = Infinity
-  let maxX = -Infinity
-  let maxY = -Infinity
-  for (const stroke of strokes) {
-    if (stroke.fill === undefined) continue
-    for (const [x, y] of pointsOf(stroke.d)) {
-      minX = Math.min(minX, x)
-      maxX = Math.max(maxX, x)
-      maxY = Math.max(maxY, y)
-    }
+export function groundShadow(
+  strokes: readonly Stroke[],
+  name: ScriptName,
+  light: number,
+  frame: Frame,
+): Stroke | undefined {
+  const soles = strokes.flatMap((stroke) => {
+    if (stroke.fill === undefined || !stroke.name.endsWith("sole")) return []
+    const box = boundsOf(stroke.d)
+    return box === undefined ? [] : [box]
+  })
+  if (soles.length === 0) return undefined
+  const ground = Math.max(...soles.map((sole) => sole.maxY))
+  const planted = soles.filter((sole) => ground - sole.maxY <= Math.max(sole.maxY - sole.minY, 1) * band.raised)
+  const contact = {
+    minX: Math.min(...planted.map((sole) => sole.minX)),
+    maxX: Math.max(...planted.map((sole) => sole.maxX)),
+    maxY: Math.max(...planted.map((sole) => sole.maxY)),
   }
-  if (!Number.isFinite(maxY) || maxX - minX < band.wide) return undefined
-  const rx = (maxX - minX) * band.ground
-  const ry = Math.max(band.min, rx * band.flat)
+  if (contact.maxY < 0 || contact.maxY > frame.h) return undefined
+  let below = contact.maxY
+  for (const stroke of strokes) {
+    if (stroke.fill === undefined || stroke.name.endsWith("sole")) continue
+    const box = boundsOf(stroke.d)
+    if (box !== undefined) below = Math.max(below, box.maxY)
+  }
+  const thick = Math.max(...planted.map((sole) => sole.maxY - sole.minY))
+  if (below - contact.maxY > thick * band.lift) return undefined
+  const rad = (light * Math.PI) / f.halfTurn
+  const dropped = 1 - Math.max(0, Math.sin(rad))
+  const across = contact.maxX - contact.minX
+  const rx = across * (band.wide + band.reach * dropped)
+  const ry = Math.max(band.blurMin, across * (band.flat + band.long * dropped))
+  const cx = (contact.minX + contact.maxX) / 2 - Math.cos(rad) * across * band.shift * dropped
+  const cy = contact.maxY + ry * band.peek
   return {
     name: "Ground shadow",
-    d: ellipse((minX + maxX) / 2, maxY + ry * band.peek, rx, ry),
+    d: ellipse(cx, cy, rx, ry),
     fill: "shade",
-    color: script.shadow,
+    color: scriptOf(name).shadow,
+    opacity: core["opacity.400"],
+    blur: Math.max(band.blurMin, Math.round(ry * band.feather)),
   }
 }
