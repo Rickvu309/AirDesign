@@ -102,8 +102,16 @@ const hungLine = (name, command, args, limit, running) =>
 
 const print = (text, stream) => (stream === "error" ? process.stderr : process.stdout).write(text)
 
+const passText = (name, seconds, output, { live, foldPass }) => {
+  const show = !live && checkSteps.showsOutput(name) ? output : ""
+  const body = show.trim() === "" ? [] : show.trimEnd().split("\n")
+  return foldPass && body.length > 8
+    ? `ok ${name} ${seconds}s, ${body.length} lines of output\n`
+    : `${show}ok ${name} ${seconds}s\n`
+}
+
 export const stepRunner =
-  ({ limitOf, say = print, eventName = "", failedFiles = new Set(), live = false }) =>
+  ({ limitOf, say = print, eventName = "", failedFiles = new Set(), live = false, onFinish, foldPass = false }) =>
   ([name, command, args, extra]) =>
     new Promise((resolve) => {
       const limit = limitOf(name)
@@ -135,20 +143,34 @@ export const stepRunner =
         finished = true
         clearTimeout(timer)
         const seconds = ((Date.now() - started) / 1000).toFixed(1)
-        if (status !== 0 || hung) {
-          const prefix = live ? "" : output
-          const newline = output && !output.endsWith("\n") ? "\n" : ""
-          say(
-            `${prefix}${newline}${checkSteps.warns(name, eventName) && !hung ? "warn" : "fail"} ${name} ${seconds}s\n`,
-            "error",
-          )
-        } else {
-          say(`${!live && checkSteps.showsOutput(name) ? output : ""}ok ${name} ${seconds}s\n`)
+        const resolved = hung ? "hung" : status
+        const hint = checkSteps.failureHint(name)
+        const held =
+          onFinish?.({
+            name,
+            command,
+            args,
+            env: extra,
+            status: resolved,
+            seconds,
+            output,
+            hint,
+          }) === "hold"
+        if (!held) {
+          if (status !== 0 || hung) {
+            const prefix = live ? "" : output
+            const newline = output && !output.endsWith("\n") ? "\n" : ""
+            say(
+              `${prefix}${newline}${checkSteps.warns(name, eventName) && !hung ? "warn" : "fail"} ${name} ${seconds}s\n`,
+              "error",
+            )
+          } else {
+            say(passText(name, seconds, output, { live, foldPass }))
+          }
+          if (status !== 0 && hint !== undefined) say(`${hint}\n`, "error")
         }
         if (status !== 0) for (const test of failedTests(output)) failedFiles.add(test.file)
-        const hint = checkSteps.failureHint(name)
-        if (status !== 0 && hint !== undefined) say(`${hint}\n`, "error")
-        resolve(hung ? "hung" : status)
+        resolve(resolved)
       }
       child.on("error", (error) => {
         record(`${error.message}\n`, "error")
