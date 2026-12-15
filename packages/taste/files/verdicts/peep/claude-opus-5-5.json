@@ -1,6 +1,6 @@
 {
   "block": "peep",
-  "definition": "sha256:557826b036f08c1e604214fb9bbf770b8eb28689610d6d78d3606bad6093e48e",
+  "definition": "sha256:1cef8a65b689fc12383137bbdabc1ab13f1d6377d24d509e3de55914480f20c4",
   "checklist": "sha256:6a70a6d618b1f4ac360283b4e4bfd23a7482f310b6701e747cfbbc8f63c1e608",
   "judge": {
     "vendor": "anthropic",
@@ -8,29 +8,29 @@
   },
   "date": "2026-12-15",
   "images": {
-    "house": "sha256:384ec30723f964c9f5cc02cfe660f254802cc08768df87a13906bcf800486a76"
+    "house": "sha256:9a62bbe5cd269e1501da80f990aa7f9097aefd58918bbc3aa51786c153f33736"
   },
   "answers": {
     "house": {
       "peep-one-person": {
         "answer": "yes",
-        "evidence": "A single short-haired figure stands alone at the centre of a blank white canvas, with no other people drawn."
+        "evidence": "A single short-haired figure in a red open shirt, black trousers and red sneakers stands alone in the centre of a white canvas."
       },
       "peep-stands": {
         "answer": "yes",
-        "evidence": "Shows the head with brown hair, the torso in a coral open shirt over a coral tee, two black trouser legs and two coral high-top sneakers."
+        "evidence": "The figure shows the head with dark hair, a torso in a red shirt over a red tee, two black trouser legs with a wide stance, and two red high-top sneakers."
       },
       "peep-outline": {
         "answer": "yes",
-        "evidence": "Thick dark wobbly strokes trace the rounded jaw, the small curled ear on the left side of the head, and the shirt's shoulders, collar and rolled sleeve cuffs."
+        "evidence": "A thick dark brush line runs along the jaw from ear to chin and circles the small ear on the left. It also traces the rounded shoulders, the rolled cuffs and the sleeve edges of the red overshirt."
       },
       "peep-flat-fills": {
         "answer": "yes",
-        "evidence": "Face, neck and ear are one even peach tone, and the shirt and tee are one even coral red, with no gradient or shading inside either area."
+        "evidence": "The face and hand are a single flat peach, and the overshirt and tee are one uniform coral-red. Neither area has any gradient or shadow shape."
       },
       "peep-smile": {
         "answer": "yes",
-        "evidence": "Two small dot eyes under short brow strokes and a little upturned curved mouth sit on the peach face, below and to the right of the dark brown hair."
+        "evidence": "Two small dark dot eyes with short brow strokes and a small upturned curved smile sit on the peach face below the dark hairline. They are clear of the hair, which stays on the top and left side of the head."
       }
     }
   },
@@ -63,6 +63,38 @@
           "peep-smile": {
             "answer": "yes",
             "evidence": "Two dark oval eyes with brows and a small upturned curved mouth sit on the peach face, below and right of the dark brown hair."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:557826b036f08c1e604214fb9bbf770b8eb28689610d6d78d3606bad6093e48e",
+      "checklist": "sha256:6a70a6d618b1f4ac360283b4e4bfd23a7482f310b6701e747cfbbc8f63c1e608",
+      "images": {
+        "house": "sha256:384ec30723f964c9f5cc02cfe660f254802cc08768df87a13906bcf800486a76"
+      },
+      "date": "2026-12-15",
+      "answers": {
+        "house": {
+          "peep-one-person": {
+            "answer": "yes",
+            "evidence": "A single short-haired figure stands alone at the centre of a blank white canvas, with no other people drawn."
+          },
+          "peep-stands": {
+            "answer": "yes",
+            "evidence": "Shows the head with brown hair, the torso in a coral open shirt over a coral tee, two black trouser legs and two coral high-top sneakers."
+          },
+          "peep-outline": {
+            "answer": "yes",
+            "evidence": "Thick dark wobbly strokes trace the rounded jaw, the small curled ear on the left side of the head, and the shirt's shoulders, collar and rolled sleeve cuffs."
+          },
+          "peep-flat-fills": {
+            "answer": "yes",
+            "evidence": "Face, neck and ear are one even peach tone, and the shirt and tee are one even coral red, with no gradient or shading inside either area."
+          },
+          "peep-smile": {
+            "answer": "yes",
+            "evidence": "Two small dot eyes under short brow strokes and a little upturned curved mouth sit on the peach face, below and to the right of the dark brown hair."
           }
         }
       }

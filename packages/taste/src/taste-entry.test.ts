@@ -12,6 +12,7 @@ describe("the taste entry", () => {
       "accentBars",
       "accentContrast",
       "accentRatios",
+      "assignPeep",
       "balancedLogos",
       "balloonProblems",
       "bare",

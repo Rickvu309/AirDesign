@@ -1,6 +1,6 @@
 {
   "block": "peep",
-  "definition": "sha256:557826b036f08c1e604214fb9bbf770b8eb28689610d6d78d3606bad6093e48e",
+  "definition": "sha256:1cef8a65b689fc12383137bbdabc1ab13f1d6377d24d509e3de55914480f20c4",
   "checklist": "sha256:6a70a6d618b1f4ac360283b4e4bfd23a7482f310b6701e747cfbbc8f63c1e608",
   "judge": {
     "vendor": "anthropic",
@@ -8,29 +8,29 @@
   },
   "date": "2026-12-15",
   "images": {
-    "house": "sha256:384ec30723f964c9f5cc02cfe660f254802cc08768df87a13906bcf800486a76"
+    "house": "sha256:9a62bbe5cd269e1501da80f990aa7f9097aefd58918bbc3aa51786c153f33736"
   },
   "answers": {
     "house": {
       "peep-one-person": {
         "answer": "yes",
-        "evidence": "A single figure stands alone at the centre of an otherwise empty white canvas: a short-haired person in an open red-orange shirt, black cropped trousers and red sneakers, with no second figure anywhere."
+        "evidence": "A single short-haired figure stands centered on the white canvas in a coral open shirt and black cropped trousers; no other person appears."
       },
       "peep-stands": {
         "answer": "yes",
-        "evidence": "The full body is drawn: a head with short dark hair, a torso in a red tee under an open shirt, two black trouser legs set in a wide stance, and two red sneakers with dark circular eyelets planted at the bottom."
+        "evidence": "The figure shows a head with dark hair, a torso in a coral open shirt over a coral tee, two black trouser legs, and two coral sneakers with dark laces and eyelets planted on the ground."
       },
       "peep-outline": {
         "answer": "yes",
-        "evidence": "Thick dark hand-drawn strokes trace the rounded jaw and the small ear on the head, the curved shoulders and rolled sleeve cuffs of the open shirt, plus the collar, shirt hem and shoe outlines; line weight varies slightly like an inked drawing."
+        "evidence": "Thick dark wobbly hand-drawn strokes trace the cheek and jaw, a small curled ear line on the left side of the head, and the shoulders, rolled cuffs and hem of the open coral shirt."
       },
       "peep-flat-fills": {
         "answer": "yes",
-        "evidence": "The face and neck are one flat peach skin tone, and the shirt and tee are one flat red-orange; neither area shows a gradient, hatching or inner shadow, only uniform colour bounded by the outline."
+        "evidence": "The face and neck are one flat peach tone and the shirt and tee are one flat coral red; both areas show no gradient, shading or shadow inside them."
       },
       "peep-smile": {
         "answer": "yes",
-        "evidence": "On the peach face, below the hairline, two small dark eyes with tiny brow ticks sit above a small nose curl and a short curved smile line at the lower right of the face, all clear of the dark hair."
+        "evidence": "Two small dark dot eyes with tiny brows and a small curved smile sit on the peach face below the dark hair, which covers only the top and side of the head, leaving the face clear."
       }
     }
   },
@@ -63,6 +63,38 @@
           "peep-smile": {
             "answer": "yes",
             "evidence": "Two small dark oval eyes with curved brows and a small curved smiling mouth sit on the peach skin, below the dark brown hair and clear of it, with a small curl for the nose between them."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:557826b036f08c1e604214fb9bbf770b8eb28689610d6d78d3606bad6093e48e",
+      "checklist": "sha256:6a70a6d618b1f4ac360283b4e4bfd23a7482f310b6701e747cfbbc8f63c1e608",
+      "images": {
+        "house": "sha256:384ec30723f964c9f5cc02cfe660f254802cc08768df87a13906bcf800486a76"
+      },
+      "date": "2026-12-15",
+      "answers": {
+        "house": {
+          "peep-one-person": {
+            "answer": "yes",
+            "evidence": "A single figure stands alone at the centre of an otherwise empty white canvas: a short-haired person in an open red-orange shirt, black cropped trousers and red sneakers, with no second figure anywhere."
+          },
+          "peep-stands": {
+            "answer": "yes",
+            "evidence": "The full body is drawn: a head with short dark hair, a torso in a red tee under an open shirt, two black trouser legs set in a wide stance, and two red sneakers with dark circular eyelets planted at the bottom."
+          },
+          "peep-outline": {
+            "answer": "yes",
+            "evidence": "Thick dark hand-drawn strokes trace the rounded jaw and the small ear on the head, the curved shoulders and rolled sleeve cuffs of the open shirt, plus the collar, shirt hem and shoe outlines; line weight varies slightly like an inked drawing."
+          },
+          "peep-flat-fills": {
+            "answer": "yes",
+            "evidence": "The face and neck are one flat peach skin tone, and the shirt and tee are one flat red-orange; neither area shows a gradient, hatching or inner shadow, only uniform colour bounded by the outline."
+          },
+          "peep-smile": {
+            "answer": "yes",
+            "evidence": "On the peach face, below the hairline, two small dark eyes with tiny brow ticks sit above a small nose curl and a short curved smile line at the lower right of the face, all clear of the dark hair."
           }
         }
       }
