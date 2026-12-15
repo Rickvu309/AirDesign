@@ -149,7 +149,12 @@ export const journeyMap = defineBlock({
     const feelingHeight = compact ? "{sizing.journeyMap.compact.feeling}" : "{sizing.journeyMap.feeling}"
     const feelingSizing = { w: "fill", h: grow ? "fill" : "fixed" } as const
     const lows = given.map(({ level }) => level !== null && lowest(level))
-    const { row, cell, lane, step } = journeyRows(kit, lows, { compact, roomy, hasFeelings })
+    const { row, cell, lane, step } = journeyRows(kit, lows, {
+      compact,
+      roomy,
+      hasFeelings,
+      divider: "{part.journey-map.divider}",
+    })
     const middle = (col: number) => col + fixedFacts.half
     const track = given.map(({ level }, col): Point | null =>
       level === null ? null : [middle(col) / given.length, 1 - level],

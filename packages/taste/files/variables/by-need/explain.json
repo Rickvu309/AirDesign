@@ -182,6 +182,8 @@
     "sizing.streamingPipeline.laneStep": "{space.300}",
     "sizing.streamingPipeline.inset": 33,
     "sizing.streamingPipeline.card": 232,
+    "part.empathy-map.divider": "{color.rule}",
+    "part.journey-map.divider": "{color.rule}",
     "part.worked-example.marker-number.ink.muted": "text2",
     "part.keycap.size": "{space.600}",
     "part.keycap.inset": "{space.150}",

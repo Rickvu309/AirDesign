@@ -96,7 +96,7 @@ export const empathyMap = defineBlock({
               layout: { mode: "column", align: "center-left", gap: 0, padding: { ...noPadding, r: gap } },
               ...(at >= columns
                 ? {
-                    strokes: [{ kind: "solid", color: "{part.row.color}" }],
+                    strokes: [{ kind: "solid", color: "{part.empathy-map.divider}" }],
                     stroke: { weight: "{stroke.thin}", align: "inside", dash: "solid", sides: { t: "{stroke.thin}" } },
                   }
                 : {}),
@@ -156,7 +156,7 @@ export const empathyMap = defineBlock({
           sizing: upright ? { w: "fixed", h: "fill" } : { w: "fill", h: "fixed" },
           geometry: { kind: "path", d: upright ? "M0 0V1" : "M0 0H1" },
           fills: [],
-          strokes: [{ kind: "solid", color: upright ? "{part.row.color}" : "{color.text.default}" }],
+          strokes: [{ kind: "solid", color: upright ? "{part.empathy-map.divider}" : "{color.text.default}" }],
           stroke: { weight: "{stroke.thin}", align: "center", dash: "solid" },
         },
       })
