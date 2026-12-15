@@ -23,6 +23,7 @@ Driving commands are in `../SKILL.md`; `V` is `.agents/skills/verify-airdesign/b
 - [Add a text layer and delete a layer](./element-edits.md)
 - [Add a picture](./picture-add.md)
 - [Insert a shape](./shape-insert.md)
+- [Search actions, icons and logos](./actions-search.md)
 - [Bring an element forward or send it backward](./element-order.md)
 - [Group and ungroup elements](./group-elements.md)
 - [Auto layout frames](./auto-layout-frame.md)
@@ -36,6 +37,9 @@ Driving commands are in `../SKILL.md`; `V` is `.agents/skills/verify-airdesign/b
 - [Slide size](./slide-size.md): `slide-size`
 - [Export a PDF](./export-pdf.md)
 - [Export a PowerPoint file](./export-pptx.md)
+- [Export as PNG](./export-png.md)
+- [Share a deck](./share-deck.md)
+- [Community](./community.md)
 - [Mask layers](./layer-masks.md)
 - [Send feedback](./send-feedback.md): `send-feedback`
 - [Delete account](./delete-account.md)
@@ -46,4 +50,5 @@ Driving commands are in `../SKILL.md`; `V` is `.agents/skills/verify-airdesign/b
 - [Usage page](./usage-page.md): `usage-page`
 - [Sign in](./sign-in.md): `account-name`, `sign-in-mail`, `sign-in-pages`
 - [Landing page on a phone](./landing-page.md): `landing-pages`
+- [Join the Pro waitlist](./waitlist.md)
 - [Run it yourself with no outside service](./self-host.md): `outside-hosts`
