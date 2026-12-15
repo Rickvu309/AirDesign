@@ -18,8 +18,9 @@ export function kitValues(piece, where) {
   const found = []
   const typed = (holder, key, field) => {
     const value = holder?.[key]
-    if ((typeof value === "number" && value !== 0) || (typeof value === "string" && hexColor.test(value)))
-      found.push({ source: "kit", where, field, value })
+    if (typeof value === "number" && value !== 0) found.push({ source: "kit", where, field, value, kind: "number" })
+    else if (typeof value === "string" && hexColor.test(value))
+      found.push({ source: "kit", where, field, value, kind: "colour" })
   }
   const misused = (value, field) => {
     if (Array.isArray(value)) for (const each of value) misused(each, field)
@@ -28,7 +29,8 @@ export function kitValues(piece, where) {
     else {
       const name = typeof value === "string" ? alias.exec(value)?.[1] : undefined
       const problem = name === undefined ? undefined : bindingProblem(name, field)
-      if (problem !== undefined) found.push({ source: "kit", where, field: field.join("."), value: problem })
+      if (problem !== undefined)
+        found.push({ source: "kit", where, field: field.join("."), value: problem, kind: "binding" })
     }
   }
   const walk = (node, inFlow) => {
@@ -70,7 +72,8 @@ export function guideValues(markdown, where) {
   markdown.split("\n").forEach((line, index) => {
     for (const match of line.matchAll(prosePixels)) {
       const value = Number(match[2] ?? match[3] ?? match[4] ?? match[5] ?? match[6])
-      if (value !== 0) found.push({ source: "guide", where: `${where}:${index + 1}`, field: match[0], value })
+      if (value !== 0)
+        found.push({ source: "guide", where: `${where}:${index + 1}`, field: match[0], value, kind: "guide" })
     }
   })
   return found
@@ -108,7 +111,9 @@ export function doomValues(root) {
     return readFileSync(full, "utf8")
       .split("\n")
       .flatMap((line, index) =>
-        form.test(line) ? [{ source: "doom", where: `${file}:${index + 1}`, field, value: line.trim() }] : [],
+        form.test(line)
+          ? [{ source: "doom", where: `${file}:${index + 1}`, field, value: line.trim(), kind: "doom" }]
+          : [],
       )
   })
 }
@@ -133,16 +138,90 @@ export function typedValues(root) {
   return [...kit, ...guides, ...definitions, ...doomValues(root)]
 }
 
+const nameAsKit = "name it as a kit variable"
+
+const bindingReason = (problem) => {
+  if (problem.endsWith("belongs to no category")) return `${problem}. Name a kit variable in a known category.`
+  if (problem.includes("takes no variable")) return `${problem}. Remove the name.`
+  const scope = /not ([^.]+)$/.exec(problem)?.[1]
+  return scope === undefined
+    ? `${problem}. Use a kit variable this field accepts.`
+    : `${problem}. Use a kit variable for ${scope}.`
+}
+
+export const reasonFor = (site) => {
+  const key = site.field
+  switch (site.kind) {
+    case "number":
+      return `A bare number on ${key}; ${nameAsKit}.`
+    case "colour":
+      return `A bare colour on ${key}; ${nameAsKit}.`
+    case "fact":
+      return `A fixed fact used as ${key}; ${nameAsKit}.`
+    case "path":
+      return "A path with bare coordinates; name them as kit variables."
+    case "number-text":
+      return `A number written as text on ${key}; ${nameAsKit}.`
+    case "path-template":
+      return "A path built from bare coordinates; name them as kit variables."
+    case "expression":
+      return `An expression hides a design value; ${nameAsKit}.`
+    case "count":
+      return `A count used as a design value; ${nameAsKit}.`
+    case "arithmetic":
+      return "Arithmetic of bare numbers; name the result as a kit variable."
+    case "position":
+      return "A count used to place something; name the position as a kit variable."
+    case "size":
+      return "A count used to size something; name the size as a kit variable."
+    case "literal":
+      return `A bare number in a definition; ${nameAsKit}.`
+    case "parse":
+      return `This file did not parse (${site.value}); fix the syntax error.`
+    case "guide":
+      return `A size written in a guide (${JSON.stringify(key)}); ${nameAsKit}.`
+    case "doom":
+      return `${key.charAt(0).toUpperCase()}${key.slice(1)}; ${nameAsKit}.`
+    case "binding":
+      return bindingReason(site.value)
+    default:
+      return `A design value with no name; ${nameAsKit}.`
+  }
+}
+
+const shownValue = (value) => {
+  const text = typeof value === "string" ? value : JSON.stringify(value)
+  return (text ?? "undefined").replaceAll("\n", " ")
+}
+
+export const siteLine = (site) => {
+  const why = reasonFor(site)
+  if (site.kind === "parse") return `${site.source} ${site.where}: ${why}`
+  if (site.kind === "binding") return `${site.source} ${site.where} ${site.field}: ${why}`
+  return `${site.source} ${site.where} ${shownValue(site.value)}: ${why}`
+}
+
+export const summaryLine = (found) => {
+  const count = (source) => found.filter((each) => each.source === source).length
+  return `typed values: ${found.length} (kit ${count("kit")}, guide ${count("guide")}, definition ${count("definition")}, doom ${count("doom")})`
+}
+
+export const recheckLine =
+  "Re-run only this check with node tooling/source-checks/typed-values.mjs. The rule is tooling/source-checks/typed-values.rule.md."
+
+export const reportLines = (found) => {
+  const lines = found.map(siteLine)
+  lines.push(summaryLine(found))
+  if (found.length > 0) lines.push(recheckLine)
+  return lines
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
   const found = typedValues(root)
-  for (const each of found) console.error(`${each.source} ${each.where} ${each.field} ${JSON.stringify(each.value)}`)
-  const count = (source) => found.filter((each) => each.source === source).length
-  console.log(
-    `typed values: ${found.length} (kit ${count("kit")}, guide ${count("guide")}, definition ${count("definition")}, doom ${count("doom")})`,
-  )
+  const lines = reportLines(found)
   if (found.length > 0) {
-    console.log("Read design values by name.")
+    for (const line of lines) console.error(line)
     process.exitCode = 1
-  }
+  } else console.log(lines[0])
 }

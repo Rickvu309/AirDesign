@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
 
-import { guideValues, kitValues, typedValues } from "./typed-values.mjs"
+import { guideValues, kitValues, reportLines, siteLine, typedValues } from "./typed-values.mjs"
 import { same } from "../shared/same.mjs"
 
 const plantedHex = ["#", "16191d"].join("")
@@ -435,4 +435,131 @@ it("reads the shape library a block draws from as drawing data, not design value
     typedValues(root).map(({ value }) => value),
     [12, 30],
   )
+})
+
+function reportFixture(files) {
+  const root = mkdtempSync(path.join(tmpdir(), "typed-values-"))
+  execFileSync("git", ["init", "-q"], { cwd: root })
+  try {
+    mkdirSync(path.join(root, "packages/taste/src"), { recursive: true })
+    for (const [file, text] of Object.entries(files)) {
+      const full = path.join(root, file)
+      mkdirSync(path.dirname(full), { recursive: true })
+      writeFileSync(full, text)
+    }
+    return reportLines(typedValues(root))
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+}
+
+it("prints why a bare number is flagged and how to re-run the check", (what) => {
+  const lines = reportFixture({
+    "packages/taste/src/blocks/probe.ts": "export const faces = [[2, 7, 6]]\n",
+  })
+  same(
+    what,
+    lines.find((line) => line.includes(" 7: ")),
+    "definition packages/taste/src/blocks/probe.ts:1 7: A bare number in a definition; name it as a kit variable.",
+  )
+  same(
+    what,
+    lines.at(-1),
+    "Re-run only this check with node tooling/source-checks/typed-values.mjs. The rule is tooling/source-checks/typed-values.rule.md.",
+  )
+})
+
+it("prints a different reason for a kit number, a guide size, a count and a hidden expression", (what) => {
+  const kit = reportLines(
+    kitValues(piece({ layout: { mode: "column", gap: 8, padding: { t: "{space.350}" } } }), "sample.json"),
+  )
+  same(what, kit[0], "kit sample.json 8: A bare number on layout.gap; name it as a kit variable.")
+  const guide = reportLines(guideValues("A bar is never 64 px.\n", "kit/SKILL.md"))
+  same(what, guide[0], 'guide kit/SKILL.md:1 64: A size written in a guide ("64 px"); name it as a kit variable.')
+  const counted = reportFixture({
+    "packages/taste/src/blocks/probe.ts":
+      'import { counts } from "../block-props.js"\nconst sizes = counts({ items: 7 })\nconst width = sizes.items\nconst box = { w: width }\n',
+  })
+  same(
+    what,
+    counted.find((line) => line.includes(" 7: ")),
+    "definition packages/taste/src/blocks/probe.ts:2 7: A count used as a design value; name it as a kit variable.",
+  )
+  const hidden = reportFixture({
+    "packages/taste/src/blocks/probe.ts": 'const frame = (t, kit) => ({ w: Number("24") })\n',
+  })
+  same(
+    what,
+    hidden[0],
+    'definition packages/taste/src/blocks/probe.ts:1 Number("24"): An expression hides a design value; name it as a kit variable.',
+  )
+})
+
+it("says which variable a kit name may set", (what) => {
+  const child = {
+    type: "shape",
+    name: "Label",
+    props: { text: { padding: { t: "{inset.card}", b: "{stroke.thin}" } } },
+  }
+  const lines = reportLines(
+    kitValues(piece({ layout: { mode: "column", gap: "{radius.card}" } }, [child]), "sample.json"),
+  )
+  same(
+    what,
+    lines.find((line) => line.startsWith("kit sample.json layout.gap:")),
+    "kit sample.json layout.gap: radius.card may set radius, not gap. Use a kit variable for gap.",
+  )
+})
+
+it("names the doom form it found", (what) => {
+  const lines = reportFixture({
+    "packages/doom/src/model/painted-face.ts": "const boldWeight = 700\n",
+  })
+  same(
+    what,
+    lines[0],
+    "doom packages/doom/src/model/painted-face.ts:1 const boldWeight = 700: A typed painted weight; name it as a kit variable.",
+  )
+})
+
+it("names a reused fact, a path and a colour apart from a bare number", (what) => {
+  const lines = reportFixture({
+    "packages/taste/src/tree/fixed-facts.ts":
+      "const facts = (values) => values\nexport const fixedFacts = facts({ cardCorner: 12 })\n",
+    "packages/taste/src/blocks/probe.ts": `import { fixedFacts } from "../tree/fixed-facts.js"\nconst frame = { radius: fixedFacts.cardCorner, d: "M0 0 L23 100", fill: ${JSON.stringify(plantedHex)} }\n`,
+  })
+  same(
+    what,
+    lines.find((line) => line.includes(" 12: ")),
+    "definition packages/taste/src/tree/fixed-facts.ts:2 12: A fixed fact used as radius; name it as a kit variable.",
+  )
+  same(
+    what,
+    lines.find((line) => line.includes("M0 0")),
+    "definition packages/taste/src/blocks/probe.ts:2 M0 0 L23 100: A path with bare coordinates; name them as kit variables.",
+  )
+  same(
+    what,
+    lines.find((line) => line.includes(plantedHex)),
+    `definition packages/taste/src/blocks/probe.ts:2 ${plantedHex}: A bare colour on fill; name it as a kit variable.`,
+  )
+  same(
+    what,
+    lines.some((line) => line.includes("with no name")),
+    false,
+  )
+})
+
+it("prints a finding whose value does not stringify", (what) => {
+  same(
+    what,
+    siteLine({ source: "definition", where: "file.ts:1", field: "w", value: undefined, kind: "number" }),
+    "definition file.ts:1 undefined: A bare number on w; name it as a kit variable.",
+  )
+})
+
+it("stays quiet about the re-run when nothing is flagged", (what) => {
+  same(what, reportFixture({ "packages/taste/src/blocks/probe.ts": "export const faces = [[0, 1, 2]]\n" }), [
+    "typed values: 0 (kit 0, guide 0, definition 0, doom 0)",
+  ])
 })
