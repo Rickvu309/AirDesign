@@ -1,5 +1,5 @@
 import { counts } from "../../tree/index.js"
-import { partAt } from "./studio-anchors.js"
+import { partAt, surfaceAt } from "./studio-anchors.js"
 import { type Cut, type clipper, gone } from "./studio-section.js"
 import { type Faces, stride } from "./studio-scene.js"
 
@@ -32,7 +32,7 @@ function straddling({ faces, cut, clear }: Fill) {
   for (let a = 0; a < faces.length; a += stride) {
     const id = faces[a + slot.id]!
     const part = partAt(id + 1)
-    if (cut.whole[part] || (clear && clear[part]! > 0)) continue
+    if (cut.whole[part] || (clear && clear[surfaceAt(id + 1)]! > 0)) continue
     let side = sides.get(id) ?? 0
     for (let v = 0; v < slot.corners; v++) side |= gone(faces, a + v * slot.vertex, cut) ? slot.gone : slot.kept
     sides.set(id, side)

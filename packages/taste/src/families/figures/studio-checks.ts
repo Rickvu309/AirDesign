@@ -1,4 +1,5 @@
 import { counts, quote } from "../../tree/index.js"
+import { copyId } from "./studio-anchors.js"
 import { studioFrame } from "./studio-frame.js"
 import type { FigureProblem } from "./checks.js"
 import { figureCaps } from "./facts.js"
@@ -81,7 +82,7 @@ function bodiesOf(scene: Studio, world: Float64Array) {
   const bodies: Body[] = []
   const owner = new Int32Array(scene.faces.length / stride)
   for (let t = 0; t < owner.length; t++) {
-    const key = scene.faces[t * stride + idAt]!
+    const key = copyId(scene.faces[t * stride + idAt]!)
     let at = index.get(key)
     if (at === undefined) {
       at = bodies.length

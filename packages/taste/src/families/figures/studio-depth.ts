@@ -3,7 +3,7 @@ import { counts } from "../../tree/index.js"
 import type { Point } from "./camera.js"
 import { type Faces, stride } from "./studio-scene.js"
 import { fail } from "./scene-read.js"
-import { partAt } from "./studio-anchors.js"
+import { partAt, surfaceAt } from "./studio-anchors.js"
 import { type Bounds, cover } from "./studio-floor.js"
 import { type Cut, capped, clipper, gone, kept } from "./studio-section.js"
 import { fillCut } from "./studio-cut-fill.js"
@@ -269,7 +269,7 @@ export function sweep(
   const section = cut && plane ? { cut, plane, caps, solid, ...(behind ? { behind } : {}) } : undefined
   let work = 0
   for (let a = 0; a < faces.length; a += stride) {
-    const see = clear !== undefined && clear[partAt(faces[a + layout.id]! + 1)]! > 0
+    const see = clear !== undefined && clear[surfaceAt(faces[a + layout.id]! + 1)]! > 0
     if (see && !visible) continue
     work = triangle(faces, a, basis, grid, see ? glass : solid, undefined, work, see, section, eye)
   }
@@ -352,7 +352,7 @@ export function resampler(faces: Faces, pass: Pass, seam: Uint8Array, clear?: Fl
     const section = cut && plane ? { cut, plane, caps, solid, behind } : undefined
     let work = 0
     for (let a = 0; a < faces.length; a += stride) {
-      const see = clear !== undefined && clear[partAt(faces[a + layout.id]! + 1)]! > 0
+      const see = clear !== undefined && clear[surfaceAt(faces[a + layout.id]! + 1)]! > 0
       work = triangle(faces, a, camera, grid, see ? glass : solid, skip, work, see, section, eye)
     }
     let focused: Uint8Array | undefined, only: Skip | undefined

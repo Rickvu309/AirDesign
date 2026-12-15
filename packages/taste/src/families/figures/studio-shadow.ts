@@ -4,7 +4,7 @@ import { cross, unit as normalize } from "./mesh-math.js"
 import { type Faces, stride } from "./studio-scene.js"
 import type { Cut } from "./studio-section.js"
 import { pixelCenter, sampling, sweep } from "./studio-depth.js"
-import { partAt } from "./studio-anchors.js"
+import { surfaceAt } from "./studio-anchors.js"
 
 const key = counts({
   bias: 1,
@@ -154,7 +154,7 @@ function lookup(
 function glassOnly(faces: Faces, clear: Float32Array) {
   const kept: number[] = []
   for (let a = 0; a < faces.length; a += stride)
-    if (clear[partAt(faces[a + key.id]! + 1)]! > 0) for (let i = a; i < a + stride; i++) kept.push(faces[i]!)
+    if (clear[surfaceAt(faces[a + key.id]! + 1)]! > 0) for (let i = a; i < a + stride; i++) kept.push(faces[i]!)
   return Float64Array.from(kept)
 }
 

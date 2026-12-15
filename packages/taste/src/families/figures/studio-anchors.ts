@@ -4,7 +4,11 @@ import { counts } from "../../tree/index.js"
 const span = figureCaps.parts + 1
 const pick = counts({ settle: 0.35, inner: 0.8, least: 2, lattice: 96, spots: 96 })
 
-export const faceId = (part: number, copy: number) => copy * span + part
+export const copyLimit = counts({ copies: 512 }).copies
+const surfaceStride = copyLimit * span
+export const faceId = (part: number, copy: number, surface = 0) => surface * surfaceStride + copy * span + part
+export const copyId = (face: number) => face % surfaceStride
+export const surfaceAt = (pixel: number) => (pixel < surfaceStride ? partAt(pixel) : Math.floor(pixel / surfaceStride))
 export const partAt = (pixel: number) => (pixel % span) - 1
 
 type Mask = { ids: Uint32Array; width: number; height: number }
