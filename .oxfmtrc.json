@@ -16,6 +16,8 @@
     "apps/api/logos/trusted-logos.json",
     "pnpm-lock.yaml",
     "apps/site/src/landing/product-demo/editor-demo-art.html",
+    "packages/taste/files/procedures/plan/SKILL.md",
+    "plugins/airdesign/skills/plan/SKILL.md",
     "dist",
     ".astro",
     "test-results",
