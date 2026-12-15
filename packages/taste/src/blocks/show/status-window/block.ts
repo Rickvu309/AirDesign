@@ -80,7 +80,7 @@ const guidance = [
 
 type Line = { readonly words: string; readonly width: number }
 
-const wrap = (words: string, size: number, room: number): readonly string[] =>
+const wrap = (words: string, size: number, room: number, upper = false): readonly string[] =>
   words
     .split("\n")
     .map((para) => para.trim().split(/\s+/u).filter(Boolean))
@@ -89,9 +89,9 @@ const wrap = (words: string, size: number, room: number): readonly string[] =>
       para.reduce<Line[]>((lines, word) => {
         const last = lines.at(-1)
         const joined = last === undefined ? word : `${last.words} ${word}`
-        const width = widthOf(joined, size, false)
+        const width = widthOf(joined, size, upper)
         if (last !== undefined && width <= room) return [...lines.slice(0, -1), { words: joined, width }]
-        return [...lines, { words: word, width: widthOf(word, size, false) }]
+        return [...lines, { words: word, width: widthOf(word, size, upper) }]
       }, []),
     )
     .map(({ words: line }) => line)
@@ -103,15 +103,15 @@ const fewest = (words: string, size: number, room: number): readonly string[] =>
     : balanced(words, size, room)
 }
 
-const balanced = (words: string, size: number, room: number): readonly string[] => {
-  const count = wrap(words, size, room).length
+const balanced = (words: string, size: number, room: number, upper = false): readonly string[] => {
+  const count = wrap(words, size, room, upper).length
   let [low, high] = [0, room]
   for (let round = 0; round < f.balanceRounds; round++) {
     const middle = (low + high) / 2
-    if (wrap(words, size, middle).length > count) low = middle
+    if (wrap(words, size, middle, upper).length > count) low = middle
     else high = middle
   }
-  return wrap(words, size, high)
+  return wrap(words, size, high, upper)
 }
 
 const solid = (style: WindowStyle, hue: Hue, opacity?: number) => ({
@@ -160,7 +160,7 @@ const frameLook = (style: WindowStyle, s: WindowLook) => {
 
 type Lettered = {
   readonly lines: readonly string[]
-  readonly spans: readonly { readonly end: number; readonly color: `{${string}}` }[]
+  readonly spans: readonly { readonly end: number; readonly color: `{${string}}`; readonly case?: "upper" }[]
   readonly alias: `{${string}}`
   readonly leading: number
   readonly align: "left" | "center"
@@ -173,7 +173,13 @@ const textOf = (parts: readonly Lettered[], padding: { t: number; r: number; b: 
   return {
     chars: parts.map(({ lines }) => lines.join("\n")).join("\n"),
     spans: parts.flatMap(({ spans, alias }, at) =>
-      spans.map(({ end, color }) => ({ end: end + starts[at]!, font: letteringFace, bold: true, size: alias, color })),
+      spans.map(({ end, ...look }) => ({
+        end: end + starts[at]!,
+        font: letteringFace,
+        bold: true,
+        size: alias,
+        ...look,
+      })),
     ),
     paras: parts.flatMap(({ lines, align, leading }) => lines.map(() => ({ align, lineHeight: leading }))),
     style: "body" as const,
@@ -219,35 +225,47 @@ export const statusWindow = defineBlock({
       )
     const size = sizesOf(kit)
     const s = lookOf(kit)
-    const w = Math.max(width ?? kit.number("{layout.region.window.w}"), least(kit))
     const notice = style === "notice"
     const padX = notice ? s.padX : s.titlePadX
     const stress = stressOf(said)
+    const heading = notice ? title : `[${title}]`
+    const markOf = (px: number) => (notice ? px * (2 * s.markRadius + s.markGap) : 0)
+    const widest = (words: string, px: number, upper: boolean) =>
+      Math.max(...words.split(/\s+/u).map((word) => widthOf(word, px, upper)))
+    const narrowest = Math.max(
+      least(kit),
+      Math.ceil(widest(heading, size.body, notice) + markOf(size.body) + 2 * padX),
+      Math.ceil(widest(stress.plain, size.body, false) + 2 * padX),
+    )
+    const w = Math.max(width ?? kit.number("{layout.region.window.w}"), narrowest)
+    const controlRoom = 2 * (s.controlRight + 2 * s.control + s.controlGap)
+    const steps = [
+      ...(notice ? [{ controls: true, alias: headerSize, px: size.header }] : []),
+      { controls: false, alias: headerSize, px: size.header },
+      { controls: false, alias: bodySize, px: size.body },
+    ]
+    const roomOf = (step: (typeof steps)[number]) => w - (step.controls ? controlRoom : 2 * padX) - markOf(step.px)
+    const step = steps.find((each) => widthOf(heading, each.px, notice) <= roomOf(each)) ?? steps.at(-1)!
+    const headings = balanced(heading, step.px, roomOf(step), notice)
     const lines = fewest(stress.plain, size.body, w - 2 * padX)
-    if (lines.length > f.mostLines)
-      throw new BlockPropertyError(
-        "text",
-        `status-window: a window holds up to ${String(f.mostLines)} lines and these words take ${String(lines.length)} at ${String(w)} px wide. Shorten the words or widen box.w.`,
-      )
-    const heading = notice ? title.toLocaleUpperCase("vi") : `[${title}]`
-    const headerHigh = size.header * s.headerLeading
-    const headerWide = widthOf(heading, size.header, false)
-    const markWide = notice ? size.header * (2 * s.markRadius + s.markGap) : 0
-    const controlRoom = notice ? 2 * (s.controlRight + 2 * s.control + s.controlGap) : 2 * padX
-    if (headerWide + markWide > w - controlRoom)
-      throw new BlockPropertyError(
-        "title",
-        `status-window: the title is ${String(Math.ceil(headerWide + markWide))} px wide and this window holds ${String(Math.floor(w - controlRoom))} px of title. Shorten the title or widen box.w.`,
-      )
+    const headerHigh = step.px * s.headerLeading * headings.length
+    const headerWide = Math.max(...headings.map((line) => widthOf(line, step.px, notice)))
+    const markWide = markOf(step.px)
     const leading = size.body * s.leading
     const bodyTop = s.padTop + headerHigh + s.headerGap
     const need = Math.ceil(bodyTop + lines.length * leading + s.padBottom)
     const h = need
     const groupLeft = notice ? (w - headerWide - markWide) / 2 : padX
     const header: Lettered = {
-      lines: [heading],
-      spans: [{ end: heading.length, color: paintOf(style, "header") }],
-      alias: headerSize,
+      lines: headings,
+      spans: [
+        {
+          end: headings.join("\n").length,
+          color: paintOf(style, "header"),
+          ...(notice ? { case: "upper" as const } : {}),
+        },
+      ],
+      alias: step.alias,
       leading: s.headerLeading,
       align: "left",
     }
@@ -293,30 +311,32 @@ export const statusWindow = defineBlock({
       ...(notice
         ? [
             ...sheenPieces(w, bodyTop - s.headerGap / 2, s),
-            ...controlPieces(w, s),
-            ...markPieces(groupLeft + size.header * s.markRadius, s.padTop + headerHigh / 2, size.header, s),
+            ...(step.controls ? controlPieces(w, s) : []),
+            ...markPieces(groupLeft + step.px * s.markRadius, s.padTop + headerHigh / 2, step.px, s),
             ...rulePieces(w, bodyTop - s.headerGap / 2, s),
           ]
         : []),
     ]
+    const sizing = {
+      w: "fixed",
+      h: "fixed",
+      minH: need,
+      ...(narrowest > least(kit) ? { minW: narrowest } : {}),
+    } as const
     const plot = {
       box: originBox(w, h),
-      sizing: { w: "fixed", h: "fixed", minH: need },
+      sizing,
       x: { kind: "linear", min: 0, max: w },
       y: { kind: "linear", min: 0, max: h },
     } as const
-    return columnFrame(
-      "Status window block",
-      { box: originBox(w, h), sizing: { w: "fixed", h: "fixed", minH: need }, align: "top-center" },
-      [
-        drawBlock(
-          plotFrame("Status window", plot, [
-            frame,
-            ...pieces.map((piece) => shape(style, piece, h)),
-            ...(notice ? [lettering] : []),
-          ]),
-        ),
-      ],
-    )
+    return columnFrame("Status window block", { box: originBox(w, h), sizing, align: "top-center" }, [
+      drawBlock(
+        plotFrame("Status window", plot, [
+          frame,
+          ...pieces.map((piece) => shape(style, piece, h)),
+          ...(notice ? [lettering] : []),
+        ]),
+      ),
+    ])
   },
 })

@@ -1,6 +1,7 @@
 import { type Text, type Theme, measureWith } from "@airdesign/doom"
 import { expect, it } from "vitest"
 import { fitMeasure, labelMeasure } from "./fit-measure.js"
+import { letteringAdvance, letteringFace } from "./lettering-widths.js"
 import { style } from "./styles.js"
 
 const house = style("house")!.theme
@@ -44,4 +45,13 @@ it("lays out a House label with a digit at least as wide as it paints, whatever 
     const label = text(chars, { style: "caption" })
     expect(labelMeasure(label, house, null).w, chars).toBeGreaterThanOrEqual(fitMeasure(label, house, null).w)
   }
+})
+
+it("measures manga lettering at the widths the lettering is drawn with, marks and all", () => {
+  for (const chars of ["NHIỆM VỤ KHẨN CẤP", "Rời khỏi khu rừng trước bình minh."])
+    for (const bold of [false, true]) {
+      const words = text(chars, { spans: [{ end: chars.length, font: letteringFace, bold, size: 28 }], wrap: "none" })
+      const drawn = [...chars.normalize("NFC")].reduce((total, char) => total + letteringAdvance(char), 0) * 28
+      expect(fitMeasure(words, house, null).w).toBeCloseTo(drawn, 0)
+    }
 })

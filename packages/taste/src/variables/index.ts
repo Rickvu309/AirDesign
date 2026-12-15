@@ -15,3 +15,4 @@ export {
 } from "./styles.js"
 export { type Format, baseVariables, formats, variableLayersOf, variablesOf } from "./variables.js"
 export { fitMeasure, fitServes, labelMeasure } from "./fit-measure.js"
+export { letteringAdvance, letteringFace } from "./lettering-widths.js"

@@ -67,4 +67,25 @@ describe("an agent floats a status window over art", () => {
     expect((await by.undo(deck, changed.fields.runId)).fields).toMatchObject({ ok: true })
     expect(words(by.saved(), id)).toEqual(first)
   })
+
+  it.for([278, 320, 371])("lands the quest notice an agent sent at %i px", async (w) => {
+    const by = agent()
+    const { deck } = (await by.execute('createDeck({ style: "consulting" })')).fields
+    const placed = await by.execute(
+      `insert({ kind: "block", block: "status-window", parent: get().slides[0], box: { x: 130, y: 60, w: ${String(w)}, h: 92 }, style: "notice", title: "NHIỆM VỤ KHẨN CẤP", text: "Rời khỏi khu rừng **trước bình minh**." })`,
+      deck,
+    )
+    expect(placed.fields, JSON.stringify(placed.fields)).toMatchObject({ ok: true })
+  })
+
+  it("grows a box too narrow for one long word in the title, and says so", async () => {
+    const by = agent()
+    const { deck } = (await by.execute('createDeck({ style: "consulting" })')).fields
+    const placed = await by.execute(
+      `insert({ kind: "block", block: "status-window", parent: get().slides[0], box: { x: 130, y: 60, w: 240 }, title: "SIÊUCẤPVÔĐỊCHTHẦNTHÁNHBẤTBẠI", text: "Đã mở khoá." })`,
+      deck,
+    )
+    expect(placed.fields, JSON.stringify(placed.fields)).toMatchObject({ ok: true })
+    expect(JSON.stringify(placed.fields)).toMatch(/status-window \S+ grew to box/)
+  })
 })
