@@ -10,6 +10,7 @@ import { seated } from "./studio-seat.js"
 import { studioView } from "./studio-view.js"
 import { arrowHeadProblems, pokeProblems } from "./studio-assembly.js"
 import { blockingProblems } from "./studio-blocking.js"
+import { stairProblems } from "./studio-stair.js"
 
 const grid = counts({
   cells: 96,
@@ -409,7 +410,11 @@ function studioChecks(scene: Studio, kinds: readonly string[]): readonly StudioP
       says: `${quote(name)} sits ${String(Math.round(inside * grid.percent))}% inside ${quote(around)}, an opaque part, so the reader cannot see it. Move ${quote(name)} along ${out.sign}${"xyz"[out.axis]!} by ${String(round(out.by))} so half of it stands out, or give ${quote(around)} a glass material.`,
     })
   }
-  return [...found, ...pokeProblems({ scene, world, bodies, cell, extent, solid, share }, wall)]
+  return [
+    ...found,
+    ...stairProblems(scene, world, kinds, (t) => copyId(scene.faces[t * stride + idAt]!), span),
+    ...pokeProblems({ scene, world, bodies, cell, extent, solid, share }, wall),
+  ]
 }
 
 function arrowsIn(scene: Studio, kinds: readonly string[]) {
