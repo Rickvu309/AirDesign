@@ -10,76 +10,35 @@ import {
 } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
+import { type Lane, type Mark, laneKinds, markKinds, ringOf, tints, marksKey } from "./marks.js"
 
 const rules = counts({ fewest: 3, most: 6, lanes: 4 })
 const advice =
   "Split a longer service into one zoomed-in blueprint per phase, or give an overview with one step per phase."
-const laneKinds = ["customer", "frontstage", "backstage", "support"] as const
-type Lane = (typeof laneKinds)[number]
-const markKinds = ["truth", "unsupported", "assumption"] as const
-type Mark = (typeof markKinds)[number]
-const markWords: Readonly<Record<Mark, string>> = {
-  truth: "Moment of truth",
-  unsupported: "Unsupported moment",
-  assumption: "Assumption",
-}
 const lineNames = ["Line of interaction", "Line of visibility", "Line of internal interaction"] as const
 
 const refuse = (field: string, note: string): never => {
   throw new BlockPropertyError(field, `service-blueprint: ${note}`)
 }
 
-const tints: Readonly<
-  Record<Lane, { readonly color: "accent1" | "text2"; readonly full: `{${string}}`; readonly pale: `{${string}}` }>
-> = {
-  customer: {
-    color: "accent1",
-    full: "{layout.region.serviceBlueprint.customerTint}",
-    pale: "{layout.region.serviceBlueprint.customerPale}",
-  },
-  frontstage: {
-    color: "text2",
-    full: "{layout.region.serviceBlueprint.staffTint}",
-    pale: "{layout.region.serviceBlueprint.staffPale}",
-  },
-  backstage: {
-    color: "text2",
-    full: "{layout.region.serviceBlueprint.staffTint}",
-    pale: "{layout.region.serviceBlueprint.staffPale}",
-  },
-  support: {
-    color: "text2",
-    full: "{layout.region.serviceBlueprint.supportTint}",
-    pale: "{layout.region.serviceBlueprint.supportPale}",
-  },
-}
-
-const ringOf = (mark: Mark | undefined): Pick<NonNullable<TemplateNode["props"]>, "strokes" | "stroke"> =>
-  mark === "truth"
-    ? {
-        strokes: [{ kind: "solid", color: { var: "accent1" } }],
-        stroke: { weight: "{stroke.heavy}", align: "inside", dash: "solid" },
-      }
-    : mark === "unsupported"
-      ? {
-          strokes: [{ kind: "solid", color: { var: "text2" } }],
-          stroke: { weight: "{stroke.thin}", align: "inside", dash: "dash" },
-        }
-      : {}
-
-function box(kit: Kit, name: string, words: string, lane: Lane, mark: Mark | undefined): Child {
+function box(kit: Kit, name: string, words: string, lane: Lane, mark: Mark | undefined, grow: boolean): Child {
   const tint = tints[lane]
   return drawBlock({
     type: "frame",
     name,
     props: {
       box: originBox(0, "{sizing.serviceBlueprint.box}"),
-      sizing: { w: "fill", h: "fixed" },
+      sizing: { w: "fill", h: grow ? "fill" : "fixed" },
       layout: {
         mode: "column",
         gap: 0,
-        padding: { t: "{space.025}", r: "{space.100}", b: "{space.025}", l: "{space.100}" },
-        align: "center-left",
+        padding: {
+          t: grow ? "{space.100}" : "{space.025}",
+          r: "{space.100}",
+          b: grow ? "{space.100}" : "{space.025}",
+          l: "{space.100}",
+        },
+        align: grow ? "top-left" : "center-left",
       },
       fills: [
         {
@@ -156,6 +115,7 @@ export const serviceBlueprint = defineBlock({
   layout: "grid",
   minimum: { w: "{sizing.serviceBlueprint.minimum.w}", h: "{sizing.serviceBlueprint.minimum.h}" },
   fitWidth: true,
+  fitHeight: true,
   advice,
   props: {
     title: text("Refunds stall in the test queue", "the finding this blueprint shows"),
@@ -231,7 +191,7 @@ export const serviceBlueprint = defineBlock({
     ),
   },
   variants: [],
-  build: ({ title, persona, scenario, lanes, steps, marks }, kit) => {
+  build: ({ title, persona, scenario, lanes, steps, marks }, kit, _form, _width, height) => {
     const laneNames = lanes.map(({ lane }) => lane.trim())
     if (laneNames.some((name) => name === "")) refuse("lanes", "name every lane")
     for (const { phase, customer } of steps) {
@@ -283,6 +243,8 @@ export const serviceBlueprint = defineBlock({
     const hasEvidence = given.some(({ evidence }) => evidence !== "")
     const hasTime = given.some(({ time }) => time !== "")
     const hasImprove = given.some(({ improve }) => improve !== "")
+    const least = kit.number("{sizing.serviceBlueprint.minimum.h}")
+    const grow = height !== undefined && height > least
     const band = kit.number("{sizing.serviceBlueprint.band}")
     const fill = { sizing: { w: "fill", h: "hug" } } as const
     const rowOf = (
@@ -290,10 +252,15 @@ export const serviceBlueprint = defineBlock({
       head: Child,
       cells: readonly (Child | undefined)[],
       align: "top-left" | "center-left" = "top-left",
+      tall = false,
     ) =>
-      rowFrame(name, { sizing: { w: "fill", h: "hug" }, gap: "{space.300}", align }, [
+      rowFrame(name, { sizing: { w: "fill", h: tall ? "fill" : "hug" }, gap: "{space.300}", align }, [
         head,
-        ...cells.map((cell, col) => cell ?? columnFrame(`${name} empty ${String(col + 1)}`, fill, [])),
+        ...cells.map(
+          (cell, col) =>
+            cell ??
+            columnFrame(`${name} empty ${String(col + 1)}`, tall ? { sizing: { w: "fill", h: "fill" } } : fill, []),
+        ),
       ])
     const bandLabel = (name: string, words: string, owner = "") =>
       columnFrame(`Band: ${name}`, { box: originBox(band, 0), sizing: { w: "fixed", h: "hug" } }, [
@@ -380,9 +347,10 @@ export const serviceBlueprint = defineBlock({
           given.map(({ key, cells }, col) =>
             cells[lane] === ""
               ? undefined
-              : box(kit, name(lane, key), cells[lane], lane, marked.get(`${lane} ${String(col)}`)),
+              : box(kit, name(lane, key), cells[lane], lane, marked.get(`${lane} ${String(col)}`), grow),
           ),
-          "center-left",
+          grow ? "top-left" : "center-left",
+          grow,
         ),
       )
     }
@@ -429,62 +397,12 @@ export const serviceBlueprint = defineBlock({
       const spot = [...marked].find(([, each]) => each === kind)?.[0]
       return spot === undefined ? [] : [{ kind, tint: tints[spot.split(" ")[0] as Lane] }]
     })
-    const legend: Child[] =
-      used.length === 0
-        ? []
-        : [
-            gridFrame(
-              "Marks key",
-              {
-                sizing: { w: "hug", h: "hug" },
-                columns: ["hug", "hug"],
-                rows: used.filter((_, order) => order % 2 === 0).map(() => "hug" as const),
-                gap: "{space.050}",
-              },
-              used.map(({ kind, tint }, order) =>
-                rowFrame(
-                  `Mark: ${markWords[kind]}`,
-                  {
-                    cell: { row: Math.floor(order / 2), col: order % 2 },
-                    sizing: { w: "hug", h: "hug" },
-                    gap: "{space.100}",
-                    padding: { ...noPadding, r: "{space.200}" },
-                    align: "center-left",
-                  },
-                  [
-                    drawBlock({
-                      type: "frame",
-                      name: `Key swatch: ${markWords[kind]}`,
-                      props: {
-                        box: originBox("{sizing.serviceBlueprint.swatch.w}", "{sizing.serviceBlueprint.swatch.h}"),
-                        sizing: { w: "fixed", h: "fixed" },
-                        fills: [
-                          {
-                            kind: "solid",
-                            color: { var: tint.color },
-                            opacity: kit.number(kind === "assumption" ? tint.pale : tint.full),
-                          },
-                        ],
-                        ...ringOf(kind),
-                      },
-                      children: [],
-                    }),
-                    kit.part("label", {
-                      name: `Key: ${markWords[kind]}`,
-                      text: markWords[kind],
-                      size: "caption",
-                      emphasis: "muted",
-                    }),
-                  ],
-                ),
-              ),
-            ),
-          ]
+    const legend: Child[] = used.length === 0 ? [] : [marksKey(kit, used)]
     return columnFrame(
       "Service blueprint",
       {
-        box: originBox("{layout.region.body.w}", "{sizing.serviceBlueprint.minimum.h}"),
-        sizing: { w: "fixed", h: "hug" },
+        box: originBox("{layout.region.body.w}", grow ? height : least),
+        sizing: { w: "fixed", h: grow ? "fixed" : "hug" },
         gap: "{space.200}",
       },
       [
@@ -500,7 +418,7 @@ export const serviceBlueprint = defineBlock({
           ]),
           ...legend,
         ]),
-        columnFrame("Blueprint", { sizing: { w: "fill", h: "hug" }, gap: "{space.050}" }, rows),
+        columnFrame("Blueprint", { sizing: { w: "fill", h: grow ? "fill" : "hug" }, gap: "{space.050}" }, rows),
         ...arrows,
       ],
     )
