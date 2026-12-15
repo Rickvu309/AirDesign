@@ -23,7 +23,8 @@ describe("status-window", () => {
     expect(layers.map(({ name }) => name)).toEqual(
       expect.arrayContaining(["Frame", "Top rail", "Minimise", "Close", "Mark", "Mark sign", "Rule", "Header"]),
     )
-    expect(chars(named(layers, "Header"))).toBe("THÔNG BÁO")
+    expect(chars(named(layers, "Header"))).toBe("Thông báo")
+    expect(named(layers, "Header")!.props.text.spans[0].case).toBe("upper")
     expect(chars(named(layers, "Frame")).replaceAll("\n", " ")).toContain("Chìa khoá cổng")
     expect(named(layers, "Frame")!.props.text.paras.every(({ align }: { align: string }) => align === "center")).toBe(
       true,
@@ -96,8 +97,7 @@ describe("status-window", () => {
     expect(frame(tall).plot).toEqual(frame(fitted).plot)
   })
 
-  it("refuses empty words and more lines than a window holds", () => {
+  it("refuses empty words", () => {
     expect(() => draw({ text: "  " })).toThrow(/text is empty/)
-    expect(() => draw({ text: "Một.\nHai.\nBa.\nBốn.\nNăm." })).toThrow(/holds up to 4 lines/)
   })
 })

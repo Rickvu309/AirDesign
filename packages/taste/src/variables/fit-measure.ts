@@ -1,5 +1,14 @@
-import { type FontFace, type FontWidths, type Measure, type Text, type Theme, measureWith } from "@airdesign/doom"
+import {
+  type FontFace,
+  type FontWidths,
+  type Measure,
+  type Text,
+  type Theme,
+  fontFace,
+  measureWith,
+} from "@airdesign/doom"
 import served from "../../files/fonts/served-widths.json" with { type: "json" }
+import { letteringAdvance, letteringFace } from "./lettering-widths.js"
 
 type Served = {
   readonly scale: number
@@ -41,7 +50,16 @@ function widthsOf({ scale, chars, faces }: Served): FontWidths {
   )
 }
 
-const table = measureWith(widthsOf(served as Served))
+const lettering: FontFace = {
+  ascent: 0,
+  descent: 0,
+  advances: Object.fromEntries([...served.chars].map((char) => [char, letteringAdvance(char)])),
+}
+const table = measureWith({
+  ...widthsOf(served as Served),
+  [fontFace(letteringFace, false, false)]: lettering,
+  [fontFace(letteringFace, true, false)]: lettering,
+})
 const estimate = measureWith({})
 const known = new Set(served.chars)
 

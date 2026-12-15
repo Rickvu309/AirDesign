@@ -44,7 +44,7 @@ export const windowLookNames = [
 ] as const
 export type WindowLook = Readonly<Record<(typeof windowLookNames)[number], number>>
 
-export const windowFacts = counts({ mostLines: 4, mostCharacters: 160, balanceRounds: 12, places: 1000 })
+export const windowFacts = counts({ mostCharacters: 160, balanceRounds: 12, places: 1000 })
 
 type Point = readonly [number, number]
 export type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }

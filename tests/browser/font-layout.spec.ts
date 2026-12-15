@@ -203,6 +203,7 @@ test("the shipped Node and Chromium engines agree on styled glyphs and line offs
     "x",
     "core",
     "wide",
+    "lettering-widths",
     "variables",
     "newer-build",
     "usage-load",
