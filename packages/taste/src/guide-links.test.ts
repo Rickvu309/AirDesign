@@ -46,9 +46,18 @@ describe("guide links", () => {
     expect([...names].filter((name) => !reachedFrom("air-mode").has(name))).toEqual([])
   })
 
-  it("sends each request in air-mode to one of the seven playbooks", () => {
+  it("sends each request in air-mode to one of the eight playbooks", () => {
     expect(inFolder("playbooks").sort()).toEqual(
-      ["add-exhibit", "edit-slides", "from-template", "new-deck", "redesign-deck", "restyle", "review-deck"].sort(),
+      [
+        "add-exhibit",
+        "edit-slides",
+        "from-template",
+        "interior-concept",
+        "new-deck",
+        "redesign-deck",
+        "restyle",
+        "review-deck",
+      ].sort(),
     )
   })
 
