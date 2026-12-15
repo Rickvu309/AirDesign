@@ -1,1 +1,1 @@
-export { drawPeep, peepChoices, peepNotice, type PeepLook } from "./draw.js"
+export { drawPeep, peepChoices, type PeepLook } from "./draw.js"

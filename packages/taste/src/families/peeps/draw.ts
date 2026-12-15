@@ -61,10 +61,6 @@ function usable(table: Readonly<Record<string, string>>, parts: Parts) {
   )
 }
 
-export function peepNotice() {
-  return art.notice
-}
-
 export function peepChoices() {
   return {
     pose: Object.keys(art.pose),
