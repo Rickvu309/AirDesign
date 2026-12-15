@@ -40,7 +40,7 @@ export function blockFreeBox(
   }
   if (listed?.fills === "slide") return wholeSlide(view, parent, name)
   const least = listed?.forms.length === 1 ? { w: sizing?.minW ?? 0, h: sizing?.minH } : (listed?.minimum ?? { w: 0 })
-  const area = doom.contentAreaOf(view, parent, placementRules)
+  const area = doom.contentAreaOf(view, parent, placementRules, listed?.fills)
   if (area === undefined || area.w < least.w || area.h < (least.h ?? 0))
     return refused("field", {
       field: "box",

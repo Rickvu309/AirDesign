@@ -78,7 +78,7 @@ export type BlockSpec<S extends Schema, F extends string> = {
   readonly labelsApart?: true
   readonly guidance?: string
   readonly layout: "plot" | "grid" | "graph" | "sequence"
-  readonly fills?: "slide"
+  readonly fills?: "slide" | "margins"
   readonly minimum: Minimum | Readonly<Record<F, Minimum>> | ((props: Values<S>, form: F, kit: Kit) => Minimum)
   readonly props: S
   readonly checkInput?: (raw: unknown) => void

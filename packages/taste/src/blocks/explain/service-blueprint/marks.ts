@@ -18,60 +18,84 @@ const markWords: Readonly<Record<Mark, string>> = {
   unsupported: "Unsupported moment",
   assumption: "Assumption",
 }
-export const tints: Readonly<
-  Record<Lane, { readonly color: "accent1" | "text2"; readonly full: `{${string}}`; readonly pale: `{${string}}` }>
-> = {
+const visible = {
+  color: "{color.serviceBlueprint.blue}",
+  paper: "{color.serviceBlueprint.sky}",
+  ink: "{color.serviceBlueprint.blueText}",
+} as const
+const internal = {
+  color: "{color.serviceBlueprint.teal}",
+  paper: "{color.serviceBlueprint.mint}",
+  ink: "{color.serviceBlueprint.tealText}",
+} as const
+
+export const tints = {
   customer: {
-    color: "accent1",
+    ...visible,
     full: "{layout.region.serviceBlueprint.customerTint}",
     pale: "{layout.region.serviceBlueprint.customerPale}",
   },
   frontstage: {
-    color: "text2",
+    ...visible,
     full: "{layout.region.serviceBlueprint.staffTint}",
     pale: "{layout.region.serviceBlueprint.staffPale}",
   },
   backstage: {
-    color: "text2",
+    ...internal,
     full: "{layout.region.serviceBlueprint.staffTint}",
     pale: "{layout.region.serviceBlueprint.staffPale}",
   },
   support: {
-    color: "text2",
+    ...internal,
     full: "{layout.region.serviceBlueprint.supportTint}",
     pale: "{layout.region.serviceBlueprint.supportPale}",
   },
-}
+} as const
 
-export const ringOf = (mark: Mark | undefined): Pick<NonNullable<TemplateNode["props"]>, "strokes" | "stroke"> =>
+type Tint = (typeof tints)[Lane]
+
+export const inkOf = (kit: Kit, lane: Lane) => (kit.lightOnDark ? tints[lane].paper : tints[lane].ink)
+
+export const paperOf = (kit: Kit, tint: Tint, mark?: Mark) => ({
+  kind: "solid" as const,
+  color: kit.lightOnDark || mark === "assumption" ? tint.color : tint.paper,
+  opacity: kit.number(
+    mark === "assumption" ? tint.pale : kit.lightOnDark ? tint.full : "{layout.region.serviceBlueprint.paperTint}",
+  ),
+})
+
+export const ringOf = (
+  mark: Mark | undefined,
+  tint: Tint,
+): Pick<NonNullable<TemplateNode["props"]>, "strokes" | "stroke"> =>
   mark === "truth"
     ? {
-        strokes: [{ kind: "solid", color: { var: "accent1" } }],
+        strokes: [{ kind: "solid", color: tint.color }],
         stroke: { weight: "{stroke.heavy}", align: "inside", dash: "solid" },
       }
     : mark === "unsupported"
       ? {
-          strokes: [{ kind: "solid", color: { var: "text2" } }],
+          strokes: [{ kind: "solid", color: tint.color }],
           stroke: { weight: "{stroke.thin}", align: "inside", dash: "dash" },
         }
       : {}
 
-type Used = { readonly kind: Mark; readonly tint: (typeof tints)[Lane] }
+type Used = { readonly kind: Mark; readonly tint: Tint }
 
-export const marksKey = (kit: Kit, used: readonly Used[]): Child =>
+export const marksKey = (kit: Kit, used: readonly Used[], across: number): Child =>
   gridFrame(
     "Marks key",
     {
       sizing: { w: "hug", h: "hug" },
-      columns: ["hug", "hug"],
-      rows: used.filter((_, order) => order % 2 === 0).map(() => "hug" as const),
+      columns: used.slice(0, across).map(() => "hug" as const),
+      rows: used.filter((_, order) => order % across === 0).map(() => "hug" as const),
       gap: "{space.050}",
     },
     used.map(({ kind, tint }, order) =>
       rowFrame(
         `Mark: ${markWords[kind]}`,
         {
-          cell: { row: Math.floor(order / 2), col: order % 2 },
+          cell: { row: Math.floor(order / across), col: order % across },
           sizing: { w: "hug", h: "hug" },
           gap: "{space.100}",
           padding: { ...noPadding, r: "{space.200}" },
@@ -84,14 +108,8 @@ export const marksKey = (kit: Kit, used: readonly Used[]): Child =>
             props: {
               box: originBox("{sizing.serviceBlueprint.swatch.w}", "{sizing.serviceBlueprint.swatch.h}"),
               sizing: { w: "fixed", h: "fixed" },
-              fills: [
-                {
-                  kind: "solid",
-                  color: { var: tint.color },
-                  opacity: kit.number(kind === "assumption" ? tint.pale : tint.full),
-                },
-              ],
-              ...ringOf(kind),
+              fills: [paperOf(kit, tint, kind)],
+              ...ringOf(kind, tint),
             },
             children: [],
           }),

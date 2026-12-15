@@ -42,7 +42,7 @@ function touching(drawn: Resolved, apart: number) {
 export function faultIn(
   { doom: fold, drawn, variables }: Laid,
   slide: NodeId,
-  fills: "slide" | undefined,
+  fills: "slide" | "margins" | undefined,
   checkLines: true | undefined,
   free = Infinity,
   labelsApart: number | undefined = undefined,

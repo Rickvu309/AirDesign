@@ -1,0 +1,143 @@
+{
+  "block": "service-blueprint",
+  "definition": "sha256:1074dee6987a549cd27e563ae2d0c0ef66a04cc481f26ee54db95f8f4d52a644",
+  "checklist": "sha256:ecb8c06ef1a98d148545c06c7253c89bb594d04648a3cbd8546dc40a8aaa4107",
+  "judge": {
+    "vendor": "xai",
+    "model": "grok-4.7"
+  },
+  "date": "2026-12-15",
+  "images": {
+    "house": "sha256:65bea3d02ce56ad08f98f0ba1a099bc967e97c18b94fac3e4d25984fb64c366d"
+  },
+  "answers": {
+    "house": {
+      "blueprint-title-persona": {
+        "answer": "yes",
+        "evidence": "The navy title reads Refunds stall in the test queue, and the italic line under it names one segment and one scenario: Online shopper returns a faulty kettle."
+      },
+      "blueprint-phases-steps": {
+        "answer": "yes",
+        "evidence": "Ask, Send back and Get refund sit left to right on navy underlines. Ask covers Reports the fault, the Send back underline runs across both Drops the parcel and Waits for news, and Get refund covers Gets the refund."
+      },
+      "blueprint-lanes": {
+        "answer": "yes",
+        "evidence": "Under the evidence row the named lanes stack Customer actions, Frontstage, Backstage, then Support processes, with the three service lines between them."
+      },
+      "blueprint-three-lines": {
+        "answer": "yes",
+        "evidence": "Line of interaction, Line of visibility and Line of internal interaction are labeled in the left gutter and each stroke runs from x=504 through x=1799, crossing all four step columns."
+      },
+      "blueprint-visibility-heavier": {
+        "answer": "yes",
+        "evidence": "Both interaction rules are the same 2px navy dash, 11px on and 4px off. Visibility is a heavier 4px solid navy rule, opened only where a vertical arrow crosses it."
+      },
+      "blueprint-evidence-top": {
+        "answer": "yes",
+        "evidence": "Evidence is given in a row above the customer boxes: Order page with 5 min, Locker with 1 day, Tracking with 3 days, and Bank app with 5 days, each in the column of the action beneath it."
+      },
+      "blueprint-arrows": {
+        "answer": "yes",
+        "evidence": "Open blue chevrons point right from Reports the fault through Drops the parcel and Waits for news to Gets the refund. Open arrowheads also drop from the early handoffs, and the return path points up into Waits for news and Gets the refund."
+      },
+      "blueprint-ownership": {
+        "answer": "yes",
+        "evidence": "Each staffed lane names an owner in smaller italic under the lane name: Frontstage says Support team, Backstage says Operations, and Support processes says IT and finance."
+      },
+      "blueprint-legible": {
+        "answer": "yes",
+        "evidence": "Inside the compact band from about y=286 to y=898, the action labels, lane names and line names stay off the rules and arrow shafts. Line of internal interaction wraps above and below its dash with a clear gap."
+      },
+      "blueprint-key": {
+        "answer": "yes",
+        "evidence": "Gets the refund carries a solid blue border, Waits for news a dashed blue border, and Drops the parcel the pale fill. The key at the upper right names those three marks Moment of truth, Unsupported moment and Assumption."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Lane names sit on the same row as their boxes, phase names sit on the underline that spans their columns, and each evidence label sits in the column above its customer action. The key words sit beside their swatches."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The labels reuse the title and subtitle words in ordinary phrases: faulty kettle becomes Tests the kettle, the test queue becomes Queues the test, and refund becomes Gets the refund."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels sit beside horizontal bars. Four action boxes read Reports the fault, Drops the parcel, Waits for news, Gets the refund."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Title navy (4,28,44) is 17.4:1 on white. Body blue (32,92,140) is 7.1:1 on white, 5.7:1 on the blue fill, 6.5:1 on the pale fill and 5.7:1 on the teal fill. The tightest essential type, the italic owners, is 4.8:1 and 4.6:1 on white."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:2f3d4442c86993491c4d0de0e0be921ae47b4b2f99fb7e07e878ab93ec2952c9",
+      "checklist": "sha256:5f41faed3d88254c79534a95db8ca7fb389423f3e8f40e4ded5c19a0c7b30560",
+      "images": {
+        "house": "sha256:dbda8d37d3fbcb028e301318021c0a76f8f875e3cdad1c25a63f92dc4e5ce660"
+      },
+      "date": "2026-12-15",
+      "answers": {
+        "house": {
+          "blueprint-title-persona": {
+            "answer": "yes",
+            "evidence": "The bold title reads “Refunds stall in the test queue,” and the grey line under it names the segment and scenario: “Online shopper returns a faulty kettle.”"
+          },
+          "blueprint-phases-steps": {
+            "answer": "yes",
+            "evidence": "Phase headings run left to right as Ask, Send back, and Get refund, with customer boxes under them: Reports the fault; then Drops the parcel and Waits for news under Send back; then Gets the refund."
+          },
+          "blueprint-lanes": {
+            "answer": "yes",
+            "evidence": "Named rows stack Customer actions, Frontstage, Backstage, then Support processes, with Evidence and time above the customer row."
+          },
+          "blueprint-three-lines": {
+            "answer": "yes",
+            "evidence": "Line of interaction, Line of visibility, and Line of internal interaction are each named in the left margin and drawn across all four step columns."
+          },
+          "blueprint-visibility-heavier": {
+            "answer": "no",
+            "evidence": "The line of visibility is a thick solid navy rule, but the line of interaction and the line of internal interaction are the same thin dashed stroke, so one dash style stands for two lines."
+          },
+          "blueprint-evidence-top": {
+            "answer": "yes",
+            "evidence": "Each column has evidence above its customer box: Order page and 5 min, Locker and 1 day, Tracking and 3 days, Bank app and 5 days."
+          },
+          "blueprint-arrows": {
+            "answer": "yes",
+            "evidence": "Blue arrows link Reports the fault, Drops the parcel, Waits for news, and Gets the refund left to right; down-arrows hand off to Scans the parcel and Logs the claim, and up-arrows return Sends the decision and Confirms the refund to the customer."
+          },
+          "blueprint-ownership": {
+            "answer": "yes",
+            "evidence": "Frontstage is tagged Support team, Backstage is tagged Operations, and Support processes is tagged IT and finance."
+          },
+          "blueprint-legible": {
+            "answer": "yes",
+            "evidence": "Action labels such as Checks the warranty and Queues the test, the lane names, and the wrapped “Line of internal interaction” sit clear of the rules and boxes."
+          },
+          "blueprint-key": {
+            "answer": "yes",
+            "evidence": "The key maps a blue outline to Moment of truth on Gets the refund, a dashed outline to Unsupported moment on Waits for news, and a pale fill to Assumption on Drops the parcel."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Lane names sit on the row they name, Ask / Send back / Get refund sit on the phase rules, and the key swatches sit beside Moment of truth, Unsupported moment, and Assumption."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The key uses the same words the marks imply, and the lane labels repeat Frontstage, Backstage, and Support processes with no second name for those rows."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: four columns of action boxes run under Ask, Send back, and Get refund, from Reports the fault to Gets the refund."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Navy action text on the white and pale blue boxes is about 12:1 or darker, grey line names and the “Online shopper” line are about 6.2:1 on white, and the blue “Refund at first scan” note is about 5.7:1."
+          }
+        }
+      }
+    }
+  ]
+}

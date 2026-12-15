@@ -64,7 +64,7 @@
     },
     {
       "id": "blueprint-visibility-heavier",
-      "rule": "Is the line of visibility drawn heavier or solid so it stands apart from the two other lines, with each line style used for one meaning?",
+      "rule": "Does one dashed style mark both interaction boundaries (customer and internal), with a heavier solid line reserved for visibility?",
       "source": {
         "id": "FIELD-ux-mapping-visual-design",
         "section": "Creating a Consistent Visual System (\"Assign one use to each variation\")"
@@ -83,7 +83,7 @@
     },
     {
       "id": "blueprint-arrows",
-      "rule": "Do arrows show how the actions depend on each other, with customer steps linked in order and links down a column between lanes?",
+      "rule": "Do clearly visible open arrowheads link customer actions in time order and point from each handoff to the action it enables, including results sent back up to the customer?",
       "source": {
         "id": "FIELD-service-blueprints-definition",
         "section": "Secondary Elements / Arrows (\"they indicate relationships, and more importantly, dependencies\")"
