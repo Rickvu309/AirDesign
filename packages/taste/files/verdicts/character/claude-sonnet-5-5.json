@@ -1,6 +1,6 @@
 {
   "block": "character",
-  "definition": "sha256:b6e80a9819dd4808680ecbf8bf1b310731ea507f0454c1dd5296861c60a3d9d7",
+  "definition": "sha256:433cddc2877db1d46877fdb47e6c12e62ca2b9e86d687e3a333dc4624432fa8b",
   "checklist": "sha256:955eb2478a8d8e5ad55fc0fd5d53d5636ee13ef97449881fd31d2e9f61797bd3",
   "judge": {
     "vendor": "anthropic",
@@ -8,7 +8,7 @@
   },
   "date": "2026-12-15",
   "images": {
-    "house": "sha256:9219ef7f9399d62a6cc5d7ce99f9fa78356836d50e0d5fefc079d233b6fce567"
+    "house": "sha256:c8712db99cbc778ca084689a3b89ef922233855b8384a623a8add745220bf12e"
   },
   "answers": {
     "house": {
@@ -360,6 +360,38 @@
       "checklist": "sha256:955eb2478a8d8e5ad55fc0fd5d53d5636ee13ef97449881fd31d2e9f61797bd3",
       "images": {
         "house": "sha256:40479d43838e3c92120d5d87a87cf25fabdbbeae03d4bfa37db035ed833c5b65"
+      },
+      "date": "2026-12-15",
+      "answers": {
+        "house": {
+          "character-head-count": {
+            "answer": "yes",
+            "evidence": "The skull runs from about y=300 to the chin at about y=402, roughly 100px, and the figure stands from about y=296 to y=948, roughly 6.4 heads, which fits a teen."
+          },
+          "character-head-unit": {
+            "answer": "yes",
+            "evidence": "With the arms hanging, the sleeve creases (elbows) sit near y=570 close to the sweater hem and waist at about y=630, and the cuffs and wrists at about y=650 fall near the midpoint of the figure's height (about y=622)."
+          },
+          "character-joints-bend": {
+            "answer": "yes",
+            "evidence": "In this standing pose the arms and legs hang straight with the elbow creases at about y=570 and the knees showing no backward bend, so nothing is hyperextended."
+          },
+          "character-line-weight": {
+            "answer": "yes",
+            "evidence": "The outer contour of the sweater, sleeves, skirt hem and hands is a thick dark stroke, while interior lines such as the pleats, bow, cuff and sleeve creases are noticeably thinner."
+          },
+          "character-limbs-joined": {
+            "answer": "yes",
+            "evidence": "Both sleeves flow from the shoulders at about y=430 into the torso outline with no gaps, the hands close as complete outlines at about y=650-720, and the legs emerge cleanly from under the skirt hem at about y=740."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:b6e80a9819dd4808680ecbf8bf1b310731ea507f0454c1dd5296861c60a3d9d7",
+      "checklist": "sha256:955eb2478a8d8e5ad55fc0fd5d53d5636ee13ef97449881fd31d2e9f61797bd3",
+      "images": {
+        "house": "sha256:9219ef7f9399d62a6cc5d7ce99f9fa78356836d50e0d5fefc079d233b6fce567"
       },
       "date": "2026-12-15",
       "answers": {

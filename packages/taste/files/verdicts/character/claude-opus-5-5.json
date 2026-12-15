@@ -1,6 +1,6 @@
 {
   "block": "character",
-  "definition": "sha256:b6e80a9819dd4808680ecbf8bf1b310731ea507f0454c1dd5296861c60a3d9d7",
+  "definition": "sha256:433cddc2877db1d46877fdb47e6c12e62ca2b9e86d687e3a333dc4624432fa8b",
   "checklist": "sha256:955eb2478a8d8e5ad55fc0fd5d53d5636ee13ef97449881fd31d2e9f61797bd3",
   "judge": {
     "vendor": "anthropic",
@@ -8,7 +8,7 @@
   },
   "date": "2026-12-15",
   "images": {
-    "house": "sha256:9219ef7f9399d62a6cc5d7ce99f9fa78356836d50e0d5fefc079d233b6fce567"
+    "house": "sha256:c8712db99cbc778ca084689a3b89ef922233855b8384a623a8add745220bf12e"
   },
   "answers": {
     "house": {
@@ -488,6 +488,38 @@
       "checklist": "sha256:955eb2478a8d8e5ad55fc0fd5d53d5636ee13ef97449881fd31d2e9f61797bd3",
       "images": {
         "house": "sha256:40479d43838e3c92120d5d87a87cf25fabdbbeae03d4bfa37db035ed833c5b65"
+      },
+      "date": "2026-12-15",
+      "answers": {
+        "house": {
+          "character-head-count": {
+            "answer": "yes",
+            "evidence": "The head runs from about y=305 at the skull top to the chin at about y=405, so it is roughly 100px; the figure runs from about y=305 to the shoe soles at about y=948, roughly 643px, or about 6.4 heads, which fits a teen schoolgirl."
+          },
+          "character-head-unit": {
+            "answer": "yes",
+            "evidence": "With the arms hanging, the elbow crease marks sit at about y=565-575, near the sweater waist above the hem at about y=630, and the wrists and cuffs sit at about y=650, close to the figure's midpoint of about y=625."
+          },
+          "character-joints-bend": {
+            "answer": "yes",
+            "evidence": "Both arms hang straight from shoulder to wrist and both legs run straight from the skirt hem (about y=740) to the shoes (about y=940), with no elbow or knee bent past straight."
+          },
+          "character-line-weight": {
+            "answer": "yes",
+            "evidence": "The outer contour of the sweater, skirt, arms and legs is drawn in a thick dark stroke, while the interior collar, bow, elbow creases and sock lines at about y=885 are drawn in thin strokes."
+          },
+          "character-limbs-joined": {
+            "answer": "yes",
+            "evidence": "The sleeves join the sweater's shoulder outline at about y=430-450, the hands close off at the cuffs at about y=650, and both legs meet the skirt hem at about y=740, with no visible gaps or loose line ends."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:b6e80a9819dd4808680ecbf8bf1b310731ea507f0454c1dd5296861c60a3d9d7",
+      "checklist": "sha256:955eb2478a8d8e5ad55fc0fd5d53d5636ee13ef97449881fd31d2e9f61797bd3",
+      "images": {
+        "house": "sha256:9219ef7f9399d62a6cc5d7ce99f9fa78356836d50e0d5fefc079d233b6fce567"
       },
       "date": "2026-12-15",
       "answers": {
