@@ -64,6 +64,7 @@ describe("the scripts the guides show", () => {
       "mechanism-steering",
       "mechanism-turbofan",
       "mechanism-universal-joint",
+      "plan",
       "product-camera",
       "product-chair",
       "product-computer-keyboard",
