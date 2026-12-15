@@ -190,7 +190,7 @@ describe("the floating check", () => {
         kind: "arrow",
         points: [
           [0, 0, 5],
-          [0, 0, 65],
+          [0, 0, 85],
         ],
         radius: 2,
       },

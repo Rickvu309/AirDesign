@@ -82,6 +82,6 @@ update({target, props:{camera:{azimuth:35,elevation:42,lens:85,target:"Balls",ap
 3. Add `pins:[{on:partName,label}]` for three to seven visible parts.
 4. Check `findings({target:slide})` and `screenshot({target:slide})` for joints, labels and focus.
 
-Figure findings come first in `problems`. Read them after each insert and apply the move each one names before anything else. `figure-floating`: a part touches nothing, or hangs loose inside glass. `figure-buried`: a part hides inside an opaque one. `figure-poking`: a part's end pokes out through the part it sits in. `figure-arrow-buried`: an arrow's head ends inside an opaque part. `figure-small`: the model covers under 3% of the slide. `figure-pin-off`: a pin's dot hides its part, or a part behind glass shows through it.
+`figure-floating`: a part touches nothing. `figure-buried`: a part hides in an opaque one. `figure-poking`: a part pokes out of its holder. `figure-arrow-buried`: an arrow head is buried. `figure-small`: the model covers under 3% of the slide. `figure-pin-off`: a pin's dot hides its part, or glass shows another part through it.
 
 No living-thing recipe? Stacked layers `archetype-layers`. Branching tubes `archetype-branching`.
