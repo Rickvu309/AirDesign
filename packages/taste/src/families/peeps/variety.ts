@@ -56,7 +56,7 @@ const pools = { pose: poses, hair: hairs, face: faces, clothes, skin: skins, hai
 const varied = ["pose", "hair", "face", "clothes", "skin", "hairInk"] as const
 type Field = (typeof varied)[number]
 
-export type PeepTaken = { readonly [K in Field]: readonly string[] }
+type PeepTaken = { readonly [K in Field]: readonly string[] }
 
 const listed = (words: readonly string[]) =>
   words.length < 2 ? words.join("") : `${words.slice(0, -1).join(", ")} and ${words.at(-1)!}`
