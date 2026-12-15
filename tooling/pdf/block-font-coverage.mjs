@@ -33,6 +33,9 @@ for (const file of styleFiles) {
     if (typeof mono === "string") families.add(familyOf(mono))
   }
 }
+const core = new URL("../../packages/taste/files/variables/core.json", import.meta.url)
+for (const [name, value] of Object.entries(JSON.parse(await readFile(core, "utf8"))))
+  if (name.startsWith("font.") && typeof value === "string") families.add(familyOf(value))
 families.add("Noto Sans Symbols 2")
 const lettering = new URL("../../packages/taste/files/fonts/lettering-widths.json", import.meta.url)
 families.add(JSON.parse(await readFile(lettering, "utf8")).face)
