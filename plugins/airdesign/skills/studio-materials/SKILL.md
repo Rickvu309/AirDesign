@@ -13,7 +13,7 @@ Give parts a unique `name`, `material` and `shape`. Materials need a `name` and 
 
 - Tune `metalness`, `roughness`, `coat`, `transmission` (0 to 1). Only the nearest glass shows. Put solids behind it. `emission` (0 to 8) brightens the surface alone.
 - Try `grain:{kind:"turned",pitch:0.24,strength:0.45}` on materials. `kind:"brushed"` draws along local x.
-- Try `{name:"Walnut",pattern:{kind:"wood",pitch:15}}` in centimetres. Choose wood, planks, tile, concrete, terrazzo, quartz, stone, marble, carbon (fiber weave), knurl, grille, fabric, leather, frosted, sandblasted or galvanized. Override a pattern’s finish with `finish` or material values.
+- Try `{name:"Walnut",pattern:{kind:"wood",pitch:15}}` in centimetres. Choose wood, planks, tile, zellige, concrete, terrazzo, quartz, fluted, reeded, stone, marble, carbon (fiber weave), knurl, grille, fabric, leather, frosted, sandblasted or galvanized. Override a pattern’s finish with `finish` or material values.
 - Set `pitch` (0.01 to 5,000) to the real size of one feature in your scene's unit, so a 4 m floor and a 20 cm sample both read. `strength` sets color variation and `bump` relief (both 0 to 1). All default to 1. Grille holes are shaded. For openings use an extrude with holes.
 
 ```
@@ -36,14 +36,18 @@ Sizes are in centimetres; convert them to your unit.
 - `concrete`: cloudy cement with pinholes. `pitch` is the cloud size, about 60.
 - `terrazzo`: dense chips of mixed tone. `pitch` is the chip spacing, about 2.
 - `quartz`: fine even speckle, about 1. `marble` is for veined stone only.
+- `zellige`: handmade glazed tile. Each tile has its own tone and tilt, a glossy wavy glaze and thin grout. `pitch` is the tile side, about 10. `laying` as for tile.
+- `fluted` and `reeded`: patterned glass whose ribs bend and smear what stands behind. `pitch` is the rib width, about 2.5 for fluted and 1 for reeded. Ribs run along the part's z, so stand the pane upright with solids behind it.
 - `fabric`: `pitch` is the thread, about 0.3 for linen and 1 for a rug or boucle. Far away the weave becomes yarn tone.
+- For a finish board, lay samples 1 to 2 thick on a backing board, lit from one side, as `finish-board` shows.
 
 ```
 const slide=insert({kind:"slide"});
-const finish=[["Oak floor",{kind:"planks",pitch:18},"#c49a6c"],["Subway tile",{kind:"tile",pitch:7.5,laying:"bond"},"#e4e8e4"],["Walnut",{kind:"wood",pitch:15},"#6b4426"],["Concrete",{kind:"concrete",pitch:60},"#9a958e"],["Terrazzo",{kind:"terrazzo",pitch:2},"#ece6dc"],["Quartz",{kind:"quartz",pitch:1},"#efece6"]];
-insert({kind:"block",block:"figure",parent:slide,camera:{azimuth:20,elevation:60},
-  studio:{materials:finish.map(([name,pattern,color])=>({name,pattern,color}))},
-  parts:finish.map(([name],i)=>({name,material:name,shape:{kind:"box",size:[30,30,2]},at:[(i%3)*36,-Math.floor(i/3)*36,1]}))});
+const finish=[["Oak floor",{kind:"planks",pitch:18},"#c49a6c"],["Subway tile",{kind:"tile",pitch:7.5,laying:"bond"},"#e4e8e4"],["Zellige",{kind:"zellige",pitch:10},"#5f8f86"],["Walnut",{kind:"wood",pitch:15},"#6b4426"],["Concrete",{kind:"concrete",pitch:60},"#9a958e"],["Terrazzo",{kind:"terrazzo",pitch:2},"#ece6dc"],["Quartz",{kind:"quartz",pitch:1},"#efece6"],["Fluted glass",{kind:"fluted",pitch:2.5}]];
+const parts=finish.map(([name],i)=>({name,material:name,shape:{kind:"box",size:[30,30,1.5],bevel:0.3},at:[(i%4)*36,-Math.floor(i/4)*36,0.75]}));
+parts.push({name:"Board",material:"Board",shape:{kind:"box",size:[150,78,1]},at:[54,-18,-0.5]});
+insert({kind:"block",block:"figure",parent:slide,camera:{azimuth:-90,elevation:90},
+  studio:{materials:[...finish.map(([name,pattern,color])=>({name,pattern,color})),{name:"Board",color:"#e6e0d5",roughness:0.95}],light:[-0.55,-0.7,0.7]},parts});
 ```
 
 ## Print on a part
