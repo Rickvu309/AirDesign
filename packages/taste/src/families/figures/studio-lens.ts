@@ -5,8 +5,6 @@ import { readCamera } from "./scene.js"
 import { exact, fail, isRecord } from "./scene-read.js"
 import { partAt } from "./studio-anchors.js"
 import type { Bounds } from "./studio-floor.js"
-import type { Cut } from "./studio-section.js"
-import { type Standing, eyeLens, eyeOptics, readEye } from "./studio-eye.js"
 
 const optics = counts({
   shortest: 12,
@@ -27,9 +25,9 @@ const optics = counts({
 
 const axes = figureFacts.triple
 
-const fields = ["azimuth", "elevation", "lens", "target", "zoom", "focus", "aperture", "eye"]
+const fields = ["azimuth", "elevation", "lens", "target", "zoom", "focus", "aperture"]
 const shape =
-  "camera takes azimuth, elevation and, for studio, lens (mm), target (a part), zoom, focus (a part or a number), aperture (f-number) and eye ([x, y, z] to stand inside)"
+  "camera takes azimuth, elevation and, for studio, lens (mm), target (a part), zoom, focus (a part or a number) and aperture (f-number)"
 
 type Framing = {
   readonly lens?: number
@@ -37,7 +35,6 @@ type Framing = {
   readonly zoom: number
   readonly focus?: string | number
   readonly aperture?: number
-  readonly eye?: Standing
 }
 
 export type Lens = {
@@ -46,7 +43,6 @@ export type Lens = {
   readonly window?: Bounds
   readonly focus?: number
   readonly pupil: number
-  readonly standing?: boolean
 }
 
 const bounded = (value: unknown, field: string, low: number, high: number, unit: string) =>
@@ -60,20 +56,6 @@ const text = (value: unknown, field: string) =>
 export function readFraming(raw: unknown): { camera: Camera; framing?: Framing } {
   if (!isRecord(raw)) return { camera: readCamera(raw) }
   exact(raw, "camera", fields, shape)
-  if (raw.eye !== undefined) {
-    const { camera, eye } = readEye(raw)
-    return {
-      camera,
-      framing: {
-        lens:
-          raw.lens === undefined
-            ? eyeOptics.normal
-            : bounded(raw.lens, "lens", optics.shortest, optics.longest, "a focal length in mm"),
-        zoom: raw.zoom === undefined ? 1 : bounded(raw.zoom, "zoom", optics.fewestZoom, optics.mostZoom, "a number"),
-        eye,
-      },
-    }
-  }
   const { lens, target, zoom, focus, aperture, ...angles } = raw
   const camera = readCamera(raw.azimuth === undefined && raw.elevation === undefined ? undefined : angles)
   if ([lens, target, zoom, focus, aperture].every((value) => value === undefined)) return { camera }
@@ -145,10 +127,6 @@ export function lensOf(framing: Framing | undefined, faces: Float64Array, names:
   const framed = target === undefined ? all : boxes[target]
   if (framed === undefined || all === undefined)
     return fail("camera", "camera target has no visible extent: give that part a shape with faces, or leave target off")
-  if (framing.eye) {
-    const reach = Math.max(radius(all), figureFacts.smallest)
-    return eyeLens(framing.eye, (reach * optics.halfFrame) / (framing.lens ?? eyeOptics.normal) / framing.zoom, reach)
-  }
   const center = middle(framed)
   const reach = Math.max(radius(framed), figureFacts.smallest) / framing.zoom
   const distance =
@@ -293,27 +271,6 @@ export const stretchAt = (lens: Lens, depth: number) =>
 export const pointAt = (lens: Lens | undefined, x: number, y: number, depth: number): readonly [number, number] => {
   if (!lens) return [x, y]
   const k = stretchAt(lens, depth)
-  return [lens.center[0] + (x - lens.center[0]) * k, lens.center[1] + (y - lens.center[1]) * k]
-}
-
-export function seenCut(lens: Lens | undefined, cut: Cut | undefined): Cut | undefined {
-  if (cut === undefined || lens === undefined || lens.distance === Infinity) return cut
-  const { distance, center } = lens
-  const [nx, ny, nd] = cut.normal
-  const across = nx * center[0] + ny * center[1]
-  return {
-    normal: [nx, ny, across + nd * (center[2] + distance) - cut.offset],
-    offset: across + nd * distance,
-    whole: cut.whole,
-    facing: cut.normal,
-  }
-}
-
-export function seenAt(lens: Lens | undefined, [x, y, depth]: Point): readonly [number, number] | undefined {
-  if (lens === undefined || lens.distance === Infinity) return [x, y]
-  const ahead = lens.distance - (depth - lens.center[2])
-  if (ahead < lens.distance * optics.near) return undefined
-  const k = lens.distance / ahead
   return [lens.center[0] + (x - lens.center[0]) * k, lens.center[1] + (y - lens.center[1]) * k]
 }
 

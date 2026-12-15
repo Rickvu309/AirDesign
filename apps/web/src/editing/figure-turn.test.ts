@@ -10,17 +10,9 @@ describe("turning a figure by hand", () => {
     expect(dragged(start, -720, 0).azimuth).toBe(wrapped(-40 + 360))
   })
 
-  it("stops at a true plan from straight above and a true elevation from level, however far a drag goes", () => {
-    expect(dragged(start, 0, 5000).elevation).toBe(90)
-    expect(dragged(start, 0, -5000).elevation).toBe(0)
-  })
-
-  it("keeps an eye view's verticals vertical: a drag looks at most 30 degrees down or up", () => {
-    const standing = { ...start, elevation: 0, standing: true }
-    expect(dragged(standing, 0, 5000).elevation).toBe(30)
-    expect(dragged(standing, 0, -5000).elevation).toBe(-30)
-    const camera = { eye: [0, -150, 150], azimuth: -90 }
-    expect(poseProps(dragged(standing, 10, 0), { camera }).camera).toEqual({ ...camera, azimuth: -45, elevation: 0 })
+  it("never looks from underneath or straight down, however far a drag goes", () => {
+    expect(dragged(start, 0, 5000).elevation).toBe(turnStops.high)
+    expect(dragged(start, 0, -5000).elevation).toBe(turnStops.low)
   })
 
   it("keeps the taken-apart pose while it turns", () => {

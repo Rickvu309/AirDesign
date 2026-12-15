@@ -8,7 +8,7 @@ import { metric } from "./mesh-thread.js"
 import { withEdgeMode } from "./mesh-default-edge.js"
 import { meshBudget, trianglesOf } from "./studio-geometry.js"
 import { number, triple, place, nameOf, readPose, readGroups, type Pin } from "./scene.js"
-import { type Lens, lensOf, readFraming, seenAt } from "./studio-lens.js"
+import { type Lens, lensOf, readFraming } from "./studio-lens.js"
 import { exact, fail, isRecord } from "./scene-read.js"
 import { readHighlight, readPins } from "./teach.js"
 import { grainOf, type Grain } from "./studio-grain.js"
@@ -341,10 +341,13 @@ function studioOf(raw: Readonly<Record<string, unknown>>): Studio {
     apart,
     names,
     pins,
-    measures: dimensions.flatMap(({ spots, ...rest }) => {
-      const points = spots.map(({ on, at }) => seenAt(lens, placed[names.indexOf(on)]!.at(at)))
-      return points.every((point) => point !== undefined) ? [{ ...rest, points }] : []
-    }),
+    measures: dimensions.map(({ spots, ...rest }) => ({
+      ...rest,
+      points: spots.map(({ on, at }) => {
+        const [x, y] = placed[names.indexOf(on)]!.at(at)
+        return [x, y] as const
+      }),
+    })),
     ...(section ? { cut: planeOf(section, screen, uncut, names) } : {}),
     places: placed,
     faces,

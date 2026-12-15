@@ -87,7 +87,6 @@ describe("the scripts the guides show", () => {
       "studio-explain",
       "studio-explain",
       "studio-explain",
-      "studio-explain",
       "studio-forms",
       "studio-forms",
       "studio-forms",

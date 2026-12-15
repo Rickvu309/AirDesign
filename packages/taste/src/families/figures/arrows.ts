@@ -207,7 +207,7 @@ const shows = (needs: readonly Need[], facing: Point) =>
 function nearestCamera(needs: readonly Need[], camera: Camera, work: { work: number }): Camera | undefined {
   let best: { readonly camera: Camera; readonly cost: number } | undefined
   for (let azimuth = -f.halfTurn; azimuth < f.halfTurn; azimuth += f.cameraStep)
-    for (let elevation = f.lowestSuggested; elevation <= f.highestSuggested; elevation += f.cameraStep) {
+    for (let elevation = f.lowestElevation; elevation <= f.highestElevation; elevation += f.cameraStep) {
       work.work += needs.length
       if (!shows(needs, toward(viewOf({ azimuth, elevation })))) continue
       const turned = Math.abs(((azimuth - camera.azimuth + f.azimuthLimit + f.halfTurn) % f.azimuthLimit) - f.halfTurn)

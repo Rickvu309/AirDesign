@@ -20,12 +20,7 @@ const hatch = counts({
   blue: 0.0722,
 })
 
-export type Cut = {
-  readonly normal: Point
-  readonly offset: number
-  readonly whole: Uint8Array
-  readonly facing?: Point
-}
+export type Cut = { readonly normal: Point; readonly offset: number; readonly whole: Uint8Array }
 export type SectionSpec = { readonly at: Point; readonly toward: Point; readonly whole: readonly string[] }
 
 export function readSection(raw: unknown, names: readonly string[]): SectionSpec | undefined {

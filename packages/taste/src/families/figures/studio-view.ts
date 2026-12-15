@@ -6,7 +6,6 @@ import { seeThrough } from "./studio-ghost.js"
 import { type Hidden, hiddenParts } from "./studio-hidden.js"
 import type { Studio } from "./studio-scene.js"
 import { coverOf, standIn } from "./studio-stand-in.js"
-import { eye, projected, seenCut } from "./studio-lens.js"
 
 const grid = counts({ view: 400 })
 
@@ -24,14 +23,10 @@ export type StudioView = {
 
 export function studioView(scene: Studio): StudioView {
   const clear = seeThrough(scene.surfaces)
-  const standing = scene.lens?.standing ? scene.lens : undefined
-  const faces = standing ? projected(scene.faces, standing) : scene.faces
-  const floor =
-    scene.ground && !standing
-      ? contact(sweep(scene.faces, floorBasis(scene.camera), sampling.drag), scene.camera, scene.ground)?.bounds
-      : undefined
-  const frame = standing && { ...(standing.window ? { window: standing.window } : {}), eye: eye(standing)! }
-  const pass = sweep(faces, front, grid.view, clear, floor, undefined, seenCut(standing, scene.cut), frame)
+  const floor = scene.ground
+    ? contact(sweep(scene.faces, floorBasis(scene.camera), sampling.drag), scene.camera, scene.ground)?.bounds
+    : undefined
+  const pass = sweep(scene.faces, front, grid.view, clear, floor, undefined, scene.cut)
   const { ids, front: glass, width, height } = pass
   const seen = new Map<number, number>()
   let drawn = 0
@@ -46,7 +41,7 @@ export function studioView(scene: Studio): StudioView {
     let shown = 0
     for (const [id, count] of seen) if (partAt(id) === part) shown += count
     const across = (2 * Math.sqrt(shown / Math.PI)) / width
-    const stand = shown === 0 ? standIn(faces, pass, part) : undefined
+    const stand = shown === 0 ? standIn(scene.faces, pass, part) : undefined
     if (stand !== undefined) return { on, across, over: scene.names[coverOf(pass, stand)]! }
     if (!clear?.[part]) return { on, across }
     const under = new Map<number, number>()
@@ -60,5 +55,5 @@ export function studioView(scene: Studio): StudioView {
     const rim = anchors({ ids: open, width, height }, [part]).size
     return { on, across, ...(most && !rim ? { behind: scene.names[most[0]]! } : {}) }
   })
-  return { cover: drawn / (width * height), width, pins, hidden: standing ? [] : hiddenParts(scene, pass, clear) }
+  return { cover: drawn / (width * height), width, pins, hidden: hiddenParts(scene, pass, clear) }
 }
