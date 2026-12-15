@@ -271,5 +271,32 @@
     "pan": 0.6,
     "rise": 0.48,
     "quarter": 0.25
+  },
+  "rooms": {
+    "most": 24,
+    "corners": 64,
+    "reach": 5000,
+    "storey": 270,
+    "lowest": 200,
+    "highest": 600,
+    "wall": 12,
+    "thinnest": 5,
+    "thickest": 60,
+    "share": 45,
+    "parallel": 0.98,
+    "facing": 0.2,
+    "doorway": 210,
+    "sill": 40,
+    "glazing": 180,
+    "slab": 2,
+    "deepest": 30,
+    "skirting": 8,
+    "trim": 1.5,
+    "frame": 5,
+    "glass": 1,
+    "mullion": 4,
+    "split": 120,
+    "swing": 70,
+    "least": 0.5
   }
 }

@@ -4,6 +4,7 @@ import { appliance, bath } from "./furniture-appliances.js"
 import { chair, table, curtain, rug, plant, lamp } from "./furniture-living.js"
 import { sofa, bed } from "./furniture-soft.js"
 import { type Build, type Component, kitOf } from "./furniture-kit.js"
+import { rooms } from "./furniture-rooms.js"
 import { isRecord } from "./scene-read.js"
 import { rotation } from "./studio-pose.js"
 import { meshBudget } from "./studio-geometry.js"
@@ -36,6 +37,7 @@ const builders: Readonly<Record<string, Build>> = {
   pendant: lamp,
   tableLamp: lamp,
   floorLamp: lamp,
+  rooms,
 }
 export function furniture(shape: unknown): Component[] {
   if (!isRecord(shape) || typeof shape.kind !== "string" || !Object.hasOwn(builders, shape.kind)) return [{ shape }]
