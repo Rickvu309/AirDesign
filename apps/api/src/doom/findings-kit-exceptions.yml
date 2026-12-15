@@ -22,9 +22,6 @@
 - block: number-with-picture
   finds: missing-image
   because: Placed with no picture, it keeps an empty frame for one, and the finding rightly asks for it.
-- block: persona
-  finds: missing-image
-  because: Placed with no picture, it keeps an empty frame for one, and the finding rightly asks for it.
 - block: picture-and-text
   finds: missing-image
   because: Placed with no picture, it keeps an empty frame for one, and the finding rightly asks for it.

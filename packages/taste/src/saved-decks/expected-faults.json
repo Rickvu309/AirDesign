@@ -189,7 +189,7 @@
     "other words changed: lost [], gained [\"Contact the team\"]"
   ],
   "data change: contact, saved 2026-11-30-427ca49077, standard, at people.0.name": [
-    "other words changed: lost [], gained [\"Contact the team\"]"
+    "other words changed: lost [\"MC\"], gained [\"Contact the team\",\"NW\"]"
   ],
   "data change: contact, saved 2026-11-30-427ca49077, standard, at people.0.phone": [
     "other words changed: lost [], gained [\"Contact the team\"]"
@@ -201,7 +201,7 @@
     "other words changed: lost [], gained [\"Contact the team\"]"
   ],
   "data change: contact, saved 2026-11-30-427ca49077, standard, at people.1.name": [
-    "other words changed: lost [], gained [\"Contact the team\"]"
+    "other words changed: lost [\"SO\"], gained [\"Contact the team\",\"NW\"]"
   ],
   "data change: contact, saved 2026-11-30-427ca49077, standard, at people.1.phone": [
     "other words changed: lost [], gained [\"Contact the team\"]"
@@ -213,7 +213,7 @@
     "other words changed: lost [], gained [\"Contact the team\"]"
   ],
   "data change: contact, saved 2026-11-30-427ca49077, standard, at people.2.name": [
-    "other words changed: lost [], gained [\"Contact the team\"]"
+    "other words changed: lost [\"LB\"], gained [\"Contact the team\",\"NW\"]"
   ],
   "data change: contact, saved 2026-11-30-427ca49077, standard, at people.2.phone": [
     "other words changed: lost [], gained [\"Contact the team\"]"
@@ -225,7 +225,7 @@
     "other words changed: lost [], gained [\"Contact the team\"]"
   ],
   "data change: contact, saved 2026-11-30-427ca49077, wide, at people.0.name": [
-    "other words changed: lost [], gained [\"Contact the team\"]"
+    "other words changed: lost [\"MC\"], gained [\"Contact the team\",\"NW\"]"
   ],
   "data change: contact, saved 2026-11-30-427ca49077, wide, at people.0.phone": [
     "other words changed: lost [], gained [\"Contact the team\"]"
@@ -237,7 +237,7 @@
     "other words changed: lost [], gained [\"Contact the team\"]"
   ],
   "data change: contact, saved 2026-11-30-427ca49077, wide, at people.1.name": [
-    "other words changed: lost [], gained [\"Contact the team\"]"
+    "other words changed: lost [\"SO\"], gained [\"Contact the team\",\"NW\"]"
   ],
   "data change: contact, saved 2026-11-30-427ca49077, wide, at people.1.phone": [
     "other words changed: lost [], gained [\"Contact the team\"]"
@@ -249,7 +249,7 @@
     "other words changed: lost [], gained [\"Contact the team\"]"
   ],
   "data change: contact, saved 2026-11-30-427ca49077, wide, at people.2.name": [
-    "other words changed: lost [], gained [\"Contact the team\"]"
+    "other words changed: lost [\"LB\"], gained [\"Contact the team\",\"NW\"]"
   ],
   "data change: contact, saved 2026-11-30-427ca49077, wide, at people.2.phone": [
     "other words changed: lost [], gained [\"Contact the team\"]"
@@ -261,7 +261,7 @@
     "other words changed: lost [], gained [\"Contact the team\"]"
   ],
   "data change: contact, saved 2026-12-04-a47bd72236, standard, at people.0.name": [
-    "other words changed: lost [], gained [\"Contact the team\"]"
+    "other words changed: lost [\"MC\"], gained [\"Contact the team\",\"NW\"]"
   ],
   "data change: contact, saved 2026-12-04-a47bd72236, standard, at people.0.phone": [
     "other words changed: lost [], gained [\"Contact the team\"]"
@@ -273,7 +273,7 @@
     "other words changed: lost [], gained [\"Contact the team\"]"
   ],
   "data change: contact, saved 2026-12-04-a47bd72236, standard, at people.1.name": [
-    "other words changed: lost [], gained [\"Contact the team\"]"
+    "other words changed: lost [\"SO\"], gained [\"Contact the team\",\"NW\"]"
   ],
   "data change: contact, saved 2026-12-04-a47bd72236, standard, at people.1.phone": [
     "other words changed: lost [], gained [\"Contact the team\"]"
@@ -285,7 +285,7 @@
     "other words changed: lost [], gained [\"Contact the team\"]"
   ],
   "data change: contact, saved 2026-12-04-a47bd72236, standard, at people.2.name": [
-    "other words changed: lost [], gained [\"Contact the team\"]"
+    "other words changed: lost [\"LB\"], gained [\"Contact the team\",\"NW\"]"
   ],
   "data change: contact, saved 2026-12-04-a47bd72236, standard, at people.2.phone": [
     "other words changed: lost [], gained [\"Contact the team\"]"
@@ -297,7 +297,7 @@
     "other words changed: lost [], gained [\"Contact the team\"]"
   ],
   "data change: contact, saved 2026-12-04-a47bd72236, wide, at people.0.name": [
-    "other words changed: lost [], gained [\"Contact the team\"]"
+    "other words changed: lost [\"MC\"], gained [\"Contact the team\",\"NW\"]"
   ],
   "data change: contact, saved 2026-12-04-a47bd72236, wide, at people.0.phone": [
     "other words changed: lost [], gained [\"Contact the team\"]"
@@ -309,7 +309,7 @@
     "other words changed: lost [], gained [\"Contact the team\"]"
   ],
   "data change: contact, saved 2026-12-04-a47bd72236, wide, at people.1.name": [
-    "other words changed: lost [], gained [\"Contact the team\"]"
+    "other words changed: lost [\"SO\"], gained [\"Contact the team\",\"NW\"]"
   ],
   "data change: contact, saved 2026-12-04-a47bd72236, wide, at people.1.phone": [
     "other words changed: lost [], gained [\"Contact the team\"]"
@@ -321,13 +321,31 @@
     "other words changed: lost [], gained [\"Contact the team\"]"
   ],
   "data change: contact, saved 2026-12-04-a47bd72236, wide, at people.2.name": [
-    "other words changed: lost [], gained [\"Contact the team\"]"
+    "other words changed: lost [\"LB\"], gained [\"Contact the team\",\"NW\"]"
   ],
   "data change: contact, saved 2026-12-04-a47bd72236, wide, at people.2.phone": [
     "other words changed: lost [], gained [\"Contact the team\"]"
   ],
   "data change: contact, saved 2026-12-04-a47bd72236, wide, at people.2.role": [
     "other words changed: lost [], gained [\"Contact the team\"]"
+  ],
+  "data change: contact, saved 2026-12-07-ce84cfeece, standard, at people.0.name": [
+    "other words changed: lost [\"MC\"], gained [\"NW\"]"
+  ],
+  "data change: contact, saved 2026-12-07-ce84cfeece, standard, at people.1.name": [
+    "other words changed: lost [\"SO\"], gained [\"NW\"]"
+  ],
+  "data change: contact, saved 2026-12-07-ce84cfeece, standard, at people.2.name": [
+    "other words changed: lost [\"LB\"], gained [\"NW\"]"
+  ],
+  "data change: contact, saved 2026-12-07-ce84cfeece, wide, at people.0.name": [
+    "other words changed: lost [\"MC\"], gained [\"NW\"]"
+  ],
+  "data change: contact, saved 2026-12-07-ce84cfeece, wide, at people.1.name": [
+    "other words changed: lost [\"SO\"], gained [\"NW\"]"
+  ],
+  "data change: contact, saved 2026-12-07-ce84cfeece, wide, at people.2.name": [
+    "other words changed: lost [\"LB\"], gained [\"NW\"]"
   ],
   "data change: critical-path, saved 2026-12-04-a47bd72236, standard, at calendar": [
     "other words changed: lost [\"Critical path\"], gained []"
