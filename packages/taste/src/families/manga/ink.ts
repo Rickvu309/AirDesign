@@ -45,6 +45,15 @@ export function curve(points: readonly Flat[]): string {
 const lead = (from: Flat, to: Flat, back: Flat, share: number) =>
   point([from[0] + (to[0] - back[0]) * share, from[1] + (to[1] - back[1]) * share])
 
+export function polygon(points: readonly Flat[]): string {
+  if (points.length < f.third) return ""
+  return pathOf([
+    { kind: "move", to: point(points[0]!) },
+    ...points.slice(1).map((at) => ({ kind: "line" as const, to: point(at) })),
+    { kind: "close" },
+  ])
+}
+
 export function loop(points: readonly Flat[]): string {
   const count = points.length
   if (count < f.third) return ""
