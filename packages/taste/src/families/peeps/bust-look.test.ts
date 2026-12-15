@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { bustLook } from "./bust.js"
+import { bustLook } from "./draw.js"
 
 const calm = [
   "awe",

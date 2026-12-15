@@ -7,6 +7,5 @@ max_lines: 640
 layout: ["*.ts", "*.json", "*.md"]
 door:
   index.ts:
-    bust.ts: [personFaces, PersonFace, personMark]
-    draw.ts: [PeepLook, drawPeep, peepChoices]
+    draw.ts: [PeepLook, drawPeep, peepChoices, personFaces, PersonFace, personMark]
     variety.ts: [assignPeep]
