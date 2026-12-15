@@ -5,21 +5,31 @@ const axes = ["options", "steps", "parts", "reasons"]
 const strength = { failed: 0, open: 1, passed: 2 }
 const deepestBranch = 2
 const wordsIn = (text) => String(text).trim().split(/\s+/).filter(Boolean).length
-const codeWords = [
-  /`/,
-  /\b[\w.-]+\/[\w./-]+\b/,
-  /\.(m?js|ts|tsx|json|md|tla|cfg)\b/,
-  /\b[a-z]+[A-Z]\w*/,
-  /\b\w+_\w+/,
-  /\(\)|=>/,
+const shorthand = [
+  [/`[^`]*`?/, "code"],
+  [/\b[\w.-]+\/[\w./-]+\b/, "a path"],
+  [/\b\w+\.(m?js|ts|tsx|json|md|tla|cfg)\b/, "a file name"],
+  [/\b[a-z]+[A-Z]\w*/, "a code name"],
+  [/\b\w+_\w+/, "a code name"],
+  [/\w*\(\)|=>/, "code"],
+  [/\{[^}]*\}?|\[[^\]]*\]?|[}\]]/, "code or a statistics interval"],
+  [/\bp\s*[=<]\s*0?\.\d+|\b(?:lower|upper) bound\b/i, "statistics shorthand"],
+  [
+    /#\d+|\bPR \d+|\bpull request \d+|\b(?:before|after|since) (?!19\d\d\b|20\d\d\b)\d{3,5}\b/i,
+    "a pull request number",
+  ],
+  [/\b[a-z]+-\d+\b/i, "a run label"],
 ]
 const longest = { answer: 22, claim: 16, covers: 14, question: 16, detail: 28 }
 
 export function unplain(text, limit) {
   if (typeof text !== "string") return null
   if (wordsIn(text) > limit) return `keep it to ${String(limit)} words; this has ${String(wordsIn(text))}`
-  if (codeWords.some((pattern) => pattern.test(text)))
-    return "write it the way you would say it to the owner, and leave code names to the evidence"
+  for (const [pattern, kind] of shorthand) {
+    const found = pattern.exec(text)
+    if (found)
+      return `"${found[0]}" is ${kind}; say what it means the way you would to the owner, and leave the exact form to the evidence`
+  }
   return null
 }
 
@@ -162,5 +172,11 @@ export function readTree(input, { resolves }) {
     refuse("shape", "answer", "the answer needs two to four branches beneath it")
   if (input.answer.chosen === true) refuse("vertical", "answer", "only the options of a decide answer can be chosen")
   const answer = readNode(input.answer, { label: "answer", depth: 0 }, { kind: input.kind, resolves, refuse })
+  if (answer.verdict === "failed" && /^\s*yes\b/i.test(answer.claim))
+    refuse(
+      "honest",
+      "answer",
+      'the answer says yes, but its evidence failed; answer "Partly" or "No" and say what failed',
+    )
   return { refusals, tree: refusals.length === 0 ? { kind: input.kind, question: input.question, ...answer } : null }
 }

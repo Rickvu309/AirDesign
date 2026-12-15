@@ -228,6 +228,45 @@ describe("the rules a tree must keep", () => {
     })
   })
 
+  it("plain: code, statistics shorthand, pull request numbers and run labels are refused and named", () => {
+    const shorthand = [
+      'look: { name: "Mai" } casts Mai in every panel',
+      "Slides improve: 62% [52, 72], both judges agree",
+      "Haiku wins 62% of pairs, p = 0.022",
+      "Haiku wins 62% of pairs, lower bound 52%",
+      "Every recipe was judged against its picture before 3468",
+      "This fixes the fault from #3468 for good",
+      "Every after-5 page lands with one look per name",
+    ]
+    for (const claim of shorthand) {
+      const input = result()
+      input.answer.children[0].claim = claim
+      const { refusals } = readTree(input, { resolves })
+      expect(
+        refusals.map((refusal) => refusal.rule),
+        claim,
+      ).toEqual(["plain"])
+      expect(refusals[0].message, claim).toMatch(/"[^"]+"/)
+    }
+  })
+
+  it("plain: everyday numbers, sizes and dashed words still read as plain", () => {
+    const input = result()
+    input.answer.children[0].claim = "Judges chose the new render 49 times in 2026, and 9 tied"
+    input.answer.children[1].claim = "The house fits a 16 m lot and reads right-to-left"
+    input.answer.children[2].claim = "Poses read in solid black at -45, 0 and 45 degrees"
+    expect(rules(input)).toEqual([])
+  })
+
+  it("an answer that says yes rests on evidence that holds", () => {
+    const input = result()
+    input.answer.claim = "Yes: precise and quiet, though the win rate did not move"
+    input.answer.children[2].evidence[0].verdict = "failed"
+    expect(rules(input)).toEqual(["honest"])
+    input.answer.claim = "Partly: precise and quiet, though the win rate did not move"
+    expect(rules(input)).toEqual([])
+  })
+
   it("weakest support: a verdict lives on evidence, never on a claim", () => {
     const input = result()
     input.answer.verdict = "passed"
