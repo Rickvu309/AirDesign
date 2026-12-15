@@ -34,12 +34,14 @@ const faces = [
 
 const choices = peepChoices()
 const hair = choices.hair.filter((name) => name !== "bear")
+const fnvOffset = Number.parseInt("2166136261")
+const fnvPrime = Number.parseInt("16777619")
 
 function mix(text: string): number {
-  let hash = 2166136261
+  let hash = fnvOffset
   for (const char of text.trim().toLocaleLowerCase()) {
     hash ^= char.codePointAt(0)!
-    hash = Math.imul(hash, 16777619)
+    hash = Math.imul(hash, fnvPrime)
   }
   return hash >>> 0
 }
