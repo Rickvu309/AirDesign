@@ -18,6 +18,7 @@ import { iconGrid } from "../../blocks/show/icon-grid/block.js"
 import { locationMap } from "../../blocks/show/location-map/block.js"
 import { logoWall } from "../../blocks/show/logo-wall/block.js"
 import { medicalImagePanel } from "../../blocks/show/medical-image-panel/block.js"
+import { peep } from "../../blocks/show/peep/block.js"
 import { persona } from "../../blocks/show/persona/block.js"
 import { pictureAndText } from "../../blocks/show/picture-and-text/block.js"
 import { pictureGrid } from "../../blocks/show/picture-grid/block.js"
@@ -53,6 +54,7 @@ export const show = inNeed("show", [
   locationMap,
   logoWall,
   medicalImagePanel,
+  peep,
   persona,
   pictureAndText,
   pictureGrid,

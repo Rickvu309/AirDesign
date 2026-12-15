@@ -1,0 +1,37 @@
+{
+  "block": "peep",
+  "definition": "sha256:df9ee2739f85348f4d46f910cd88ece679adbc6ee594213263b471fe14a8195d",
+  "checklist": "sha256:595c500aad3e68f9a2087431c57b9fccdfc6f2990a0964a56e286f1a583eaa33",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-15",
+  "images": {
+    "house": "sha256:674e554db72cd06869e95e15eccd46fe98463498f071456cc99af0357f0e8896"
+  },
+  "answers": {
+    "house": {
+      "peep-one-person": {
+        "answer": "yes",
+        "evidence": "A single figure is drawn alone on the white background: one short-haired person in a red shirt, with no other people in the frame."
+      },
+      "peep-bust": {
+        "answer": "yes",
+        "evidence": "The figure shows the head, a short neck and the shirted torso with short sleeves, and the drawing is cut off flat at the bottom edge around chest and belly level, so no hips, legs or feet appear."
+      },
+      "peep-outline": {
+        "answer": "yes",
+        "evidence": "Dark hand-drawn strokes trace the jaw line on the right side of the face, the small curled ear on the left, the sloping shoulders, the sleeve hems and the scooped neckline of the red shirt."
+      },
+      "peep-flat-fills": {
+        "answer": "yes",
+        "evidence": "The face and neck are one uniform peach tone and the shirt is one uniform coral red; neither area contains a gradient or shading, only the line strokes drawn over them."
+      },
+      "peep-smile": {
+        "answer": "yes",
+        "evidence": "Two small dark oval eyes with curved brows and a small curved smiling mouth sit on the peach skin, below the dark brown hair and clear of it, with a small curl for the nose between them."
+      }
+    }
+  }
+}

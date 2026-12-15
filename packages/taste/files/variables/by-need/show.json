@@ -167,6 +167,8 @@
     "sizing.character.minimum.closeW": 56,
     "sizing.character.minimum.h": 100,
     "sizing.character.minimum.w": 60,
+    "sizing.peep.minimum.h": 72,
+    "sizing.peep.minimum.w": 48,
     "sizing.codeBlock.minimum.h": 336,
     "sizing.codeBlock.minimum.w": 1000,
     "sizing.codeBlock.notes": 328,

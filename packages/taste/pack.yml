@@ -46,6 +46,7 @@ dependencies:
     packages/taste/src/families/backdrops,
     packages/taste/src/families/creatures,
     packages/taste/src/families/machines,
+    packages/taste/src/families/peeps,
   ]
 public:
   runtime: [src/index.ts]

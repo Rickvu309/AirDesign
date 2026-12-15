@@ -35,7 +35,13 @@ export type Geometry =
   | { readonly kind: "rect" }
   | { readonly kind: "ellipse" }
   | { readonly kind: "preset"; readonly name: string; readonly adjust?: readonly number[] }
-  | { readonly kind: "path"; readonly d: string; readonly fillStroke?: boolean }
+  | {
+      readonly kind: "path"
+      readonly d: string
+      readonly fillStroke?: boolean
+      readonly fillRule?: "evenodd"
+      readonly more?: readonly string[]
+    }
   | TableGeometry
   | {
       readonly kind: "line"
@@ -66,7 +72,10 @@ export const readGeometry: Reader<Geometry> = variant("kind", {
   rect: object({}),
   ellipse: object({}),
   preset: object({ name: matching(/^[A-Za-z0-9]+$/, 40) }, { adjust: list(finite(-1_000_000, 1_000_000), 12) }),
-  path: object({ d: readPathData }, { fillStroke: boolean }),
+  path: object(
+    { d: readPathData },
+    { fillStroke: boolean, fillRule: literal(["evenodd"]), more: list(readPathData, 16, 1) },
+  ),
   ...tableReaders,
   line: object(
     {

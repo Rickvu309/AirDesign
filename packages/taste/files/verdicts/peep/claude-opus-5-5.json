@@ -1,0 +1,37 @@
+{
+  "block": "peep",
+  "definition": "sha256:df9ee2739f85348f4d46f910cd88ece679adbc6ee594213263b471fe14a8195d",
+  "checklist": "sha256:595c500aad3e68f9a2087431c57b9fccdfc6f2990a0964a56e286f1a583eaa33",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-15",
+  "images": {
+    "house": "sha256:674e554db72cd06869e95e15eccd46fe98463498f071456cc99af0357f0e8896"
+  },
+  "answers": {
+    "house": {
+      "peep-one-person": {
+        "answer": "yes",
+        "evidence": "A single short-haired man in a red shirt stands centred on a white background, with no other figure anywhere."
+      },
+      "peep-bust": {
+        "answer": "yes",
+        "evidence": "The figure shows the head, a red turtleneck-style neck and the shirted torso, cut off at a flat bottom edge around waist height, with no legs or feet."
+      },
+      "peep-outline": {
+        "answer": "yes",
+        "evidence": "Thick dark brush lines trace the right jawline down to the chin, circle the left ear, and run along both shoulders and the short sleeve hems and arm edges."
+      },
+      "peep-flat-fills": {
+        "answer": "yes",
+        "evidence": "The face, ear and neck are one even peach tone, and the shirt is one uniform coral red, with no gradient or shading inside either area."
+      },
+      "peep-smile": {
+        "answer": "yes",
+        "evidence": "Two dark oval eyes with brows and a small upturned curved mouth sit on the peach face, below and right of the dark brown hair."
+      }
+    }
+  }
+}
