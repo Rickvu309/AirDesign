@@ -328,6 +328,7 @@ const withoutRepeatedItemText: ReadonlySet<string> = new Set([
   "list",
   "number-with-picture",
   "org-chart",
+  "peep",
   "picture-and-text",
   "picture-with-caption",
   "pros-and-cons",
