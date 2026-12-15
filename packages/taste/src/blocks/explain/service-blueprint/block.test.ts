@@ -4,11 +4,12 @@ import { describe, expect, it } from "vitest"
 import { block, formats, problemRules, styles } from "../../../index.js"
 
 const estimate = doom.measureWith({})
-const { theme } = styles.find(({ id }) => id === "consulting")!
+const consulting = styles.find(({ id }) => id === "consulting")!.theme
+const house = styles.find(({ id }) => id === "house")!.theme
 
 type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 
-function drawn(props: object, format = 0, room = {}) {
+function drawn(props: object, format = 0, room = {}, theme = consulting) {
   const { size } = formats[format]!
   const tree = block("service-blueprint", props, { theme, size, room })
   const grown = doom.doomFromTree({ theme, size, slides: [{ children: [tree] }] })
@@ -108,7 +109,8 @@ describe("service-blueprint", () => {
     expect(drawn({}, 1).problems()).toEqual([])
   })
 
-  const refused = (props: object) => () => block("service-blueprint", props, { theme, size: formats[0]!.size })
+  const refused = (props: object) => () =>
+    block("service-blueprint", props, { theme: consulting, size: formats[0]!.size })
   const steps = [
     { phase: "Ask", customer: "Calls the shop" },
     { phase: "Ask", customer: "Gives the order number" },
@@ -125,6 +127,54 @@ describe("service-blueprint", () => {
     expect(time.x).toBe(action.x)
     expect(seen.x).toBe(action.x)
     expect(map.box("Improve: Waits for news")!.x).toBe(action.x)
+    expect(map.problems()).toEqual([])
+  })
+
+  it("keeps a two-line improvement in the original standard slide box after an edit", () => {
+    const map = drawn(
+      {
+        scenario: "gets a refund",
+        steps: [
+          { phase: "Ask", customer: "Reports the fault", frontstage: "Agent confirms the fault" },
+          { phase: "Send back", customer: "Drops the parcel" },
+          { phase: "Send back", customer: "Waits for news", improve: "Refund on the courier scan" },
+          {
+            phase: "Get refund",
+            customer: "Gets the refund",
+            evidence: "Bank app",
+            time: "5 days",
+            support: "Payments platform",
+          },
+        ],
+      },
+      1,
+      { w: 1248, h: 680 },
+      house,
+    )
+    const note = map.box("Improve: Waits for news")!
+    expect(note.y + note.h).toBeLessThanOrEqual(680)
+    expect(map.problems()).toEqual([])
+  })
+
+  it("keeps long words intact across five steps on a standard slide", () => {
+    const map = drawn(
+      {
+        title: "",
+        persona: "Library member",
+        scenario: "borrows a book",
+        steps: [
+          { phase: "Find", customer: "Finds a book", backstage: "Looks up availability" },
+          { phase: "Collect", customer: "Picks it up" },
+          { phase: "Borrow", customer: "Scans card", frontstage: "Verifies membership" },
+          { phase: "Borrow", customer: "Checks out book" },
+          { phase: "Borrow", customer: "Saves receipt" },
+        ],
+        marks: [],
+      },
+      1,
+      { w: 1248, h: 680 },
+      house,
+    )
     expect(map.problems()).toEqual([])
   })
 

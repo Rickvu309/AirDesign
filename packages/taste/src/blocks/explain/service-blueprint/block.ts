@@ -174,7 +174,10 @@ export const serviceBlueprint = defineBlock({
     const band = kit.number("{sizing.serviceBlueprint.band}")
     const roomy = span >= (band + kit.number("{space.400}")) * (given.length + 1)
     const large = roomy && spare >= 2 * cellHeight
-    const gap = roomy ? "{space.500}" : span < band * given.length ? "{space.200}" : "{space.300}"
+    const narrow = span < band * given.length
+    const gap = roomy ? "{space.500}" : narrow ? "{space.200}" : "{space.300}"
+    const rowGap = spacious ? "{space.100}" : wide ? "{space.050}" : "{space.025}"
+    const density = large ? "large" : narrow ? "compact" : "regular"
     const fill = { sizing: { w: "fill", h: "hug" } } as const
     const rowOf = (
       name: string,
@@ -270,7 +273,7 @@ export const serviceBlueprint = defineBlock({
           given.map(({ key, cells }, col) =>
             cells[lane] === ""
               ? undefined
-              : box(kit, name(lane, key), cells[lane], lane, marked.get(`${lane} ${String(col)}`), grow, large),
+              : box(kit, name(lane, key), cells[lane], lane, marked.get(`${lane} ${String(col)}`), grow, density),
           ),
           "center-left",
           grow,
@@ -332,11 +335,7 @@ export const serviceBlueprint = defineBlock({
           ]),
           ...legend,
         ]),
-        columnFrame(
-          "Blueprint",
-          { sizing: { w: "fill", h: grow ? "fill" : "hug" }, gap: spacious ? "{space.100}" : "{space.050}" },
-          rows,
-        ),
+        columnFrame("Blueprint", { sizing: { w: "fill", h: grow ? "fill" : "hug" }, gap: rowGap }, rows),
         ...arrows,
       ],
     )
