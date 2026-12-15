@@ -290,7 +290,7 @@ export function sweep(
         work = triangle(faces, a, basis, grid, target, only, work, false, cutting, eye)
       },
     })
-  if (plane) capped({ caps, depth, normals, width }, plane, cut.normal)
+  if (plane) capped({ caps, depth, normals, width }, plane, cut.facing ?? cut.normal)
   for (let i = 0; i < seen; i++) if (glass.near[i]! <= depth[i]!) glass.owner[i] = 0
   return {
     width,
@@ -372,7 +372,7 @@ export function resampler(faces: Faces, pass: Pass, seam: Uint8Array, clear?: Fl
           work = triangle(faces, a, camera, grid, target, only, work, false, cutting, eye)
         },
       })
-    if (plane) capped({ caps, depth: solid.near, normals: solid.facing, width }, plane, cut.normal)
+    if (plane) capped({ caps, depth: solid.near, normals: solid.facing, width }, plane, cut.facing ?? cut.normal)
     if (seen) for (const i of spots) if (glass.near[i]! <= solid.near[i]!) glass.owner[i] = 0
     return {
       ...pass,

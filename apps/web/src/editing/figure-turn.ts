@@ -9,6 +9,7 @@ export type FigurePose = {
   readonly elevation: number
   readonly apart: number
   readonly parts?: Json
+  readonly standing?: boolean
 }
 
 type Saved = doom.Props["origin"]["props"]
@@ -21,7 +22,7 @@ export type LiveFigure = {
 }
 
 const figureBlock = "figure"
-export const turnStops = { low: 10, high: 80, step: 15, tilt: 10, perPixel: 0.5 } as const
+export const turnStops = { low: 0, high: 90, level: 30, step: 15, tilt: 10, perPixel: 0.5 } as const
 
 export function figureAbove(view: doom.Doom, id: doom.NodeId | undefined): doom.NodeId | undefined {
   for (let at = id; at !== undefined; at = doom.propOf(view.nodes.get(at), "parent")?.id)
@@ -33,10 +34,11 @@ export function poseOf(view: doom.Doom, block: doom.NodeId): FigurePose | undefi
   const origin = doom.propOf(view.nodes.get(block), "origin")
   if (origin === undefined || unloadedBlocks([origin.block]).length > 0) return undefined
   const { camera, pose } = propsAt(origin) as {
-    camera: Omit<FigurePose, "apart">
+    camera: { azimuth: number; elevation?: number; eye?: unknown }
     pose: { apart: number; parts?: Json }
   }
-  return { azimuth: camera.azimuth, elevation: camera.elevation, ...pose }
+  const standing = camera.eye !== undefined
+  return { azimuth: camera.azimuth, elevation: camera.elevation ?? 0, ...(standing ? { standing } : {}), ...pose }
 }
 
 export const isStudio = (origin: doom.Props["origin"]): boolean =>
@@ -61,13 +63,16 @@ export const wrapped = (degrees: number) => {
   return Math.round((turned === -180 ? 180 : turned) * 10) / 10
 }
 
-const tilted = (degrees: number) => Math.round(Math.min(turnStops.high, Math.max(turnStops.low, degrees)) * 10) / 10
+const tilted = (degrees: number, standing = false) => {
+  const [low, high] = standing ? [-turnStops.level, turnStops.level] : [turnStops.low, turnStops.high]
+  return Math.round(Math.min(high, Math.max(low, degrees)) * 10) / 10
+}
 
 export function dragged(start: FigurePose, dx: number, dy: number): FigurePose {
   return {
     ...start,
     azimuth: wrapped(start.azimuth - dx * turnStops.perPixel),
-    elevation: tilted(start.elevation + dy * turnStops.perPixel),
+    elevation: tilted(start.elevation + dy * turnStops.perPixel, start.standing),
   }
 }
 
@@ -77,7 +82,7 @@ export function stepped(pose: FigurePose, key: string): FigurePose {
   return {
     ...pose,
     azimuth: wrapped(pose.azimuth + turn * turnStops.step),
-    elevation: tilted(pose.elevation + tilt * turnStops.tilt),
+    elevation: tilted(pose.elevation + tilt * turnStops.tilt, pose.standing),
   }
 }
 

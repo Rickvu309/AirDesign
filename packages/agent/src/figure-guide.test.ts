@@ -85,7 +85,7 @@ const refused: readonly (readonly [string, Readonly<Record<string, unknown>>])[]
     { parts: [lit, { name: "Rod", kind: "rod", tone: "base", at: [0, 0, 8], axis: "z", length: 4, radius: 1 }] },
   ],
   ["a bad name", { parts: [lit, post("<b>", 0)] }],
-  ["a camera too low", { parts: [lit], camera: { azimuth: 40, elevation: 5 } }],
+  ["a camera below the floor", { parts: [lit], camera: { azimuth: 40, elevation: -5 } }],
   ["a camera key it does not read", { parts: [lit], camera: { azimuth: 40, elevation: 30, zoom: 2 } }],
   ["a pose past 1", { parts: [lit], pose: { apart: 2 } }],
   [

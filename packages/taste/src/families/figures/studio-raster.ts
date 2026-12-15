@@ -14,7 +14,7 @@ import { keyShadow } from "./studio-shadow.js"
 import { lighting, wrap } from "./studio-light.js"
 import { srgb, display } from "./studio-tone.js"
 import { hatching, ink as hatchInk, matte } from "./studio-section.js"
-import { eye, projected, stretchAt, viewDepths } from "./studio-lens.js"
+import { eye, projected, seenCut, stretchAt, viewDepths } from "./studio-lens.js"
 import { defocus } from "./studio-focus.js"
 import { ghostPainter, seeThrough } from "./studio-ghost.js"
 
@@ -348,6 +348,7 @@ export function rasterize(scene: Studio, quality: "drag" | "view" | "print") {
     : undefined
   const lens = scene.lens
   const seen = lens ? projected(scene.faces, lens) : scene.faces
+  const cut = seenCut(lens, scene.cut)
   const frame = lens && { ...(lens.window ? { window: lens.window } : {}), ...(eye(lens) ? { eye: eye(lens)! } : {}) }
   const pass = sweep(
     seen,
@@ -356,7 +357,7 @@ export function rasterize(scene: Studio, quality: "drag" | "view" | "print") {
     clear,
     floor?.bounds,
     undefined,
-    scene.cut,
+    cut,
     frame,
   )
   if (lens) viewDepths(lens, [pass.depth, pass.glassDepth])
@@ -394,7 +395,7 @@ export function rasterize(scene: Studio, quality: "drag" | "view" | "print") {
   const seam = quality === "print" ? edges(pass) : undefined
   const bitmap = shade(scene, pass, quality === "drag", quality !== "view", clear, seam, shadow)
   floor?.paint(pass, bitmap.pixels)
-  const shown = seam ? antialias(pass, seam, bitmap, resampler(seen, pass, seam, clear, scene.cut, eye(lens))) : bitmap
+  const shown = seam ? antialias(pass, seam, bitmap, resampler(seen, pass, seam, clear, cut, eye(lens))) : bitmap
   if (lens) defocus(shown, pass, lens)
   return {
     bitmap: shown,
