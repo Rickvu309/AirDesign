@@ -9,6 +9,7 @@ See `figure` for technical drawings. Read topics with `airdesign_read_skill({ na
 
 - `studio-shapes`: boxes, cylinders, lathes, tubes, lofts, extrudes, sweeps, springs and hollow walls, with a glass bottle.
 - `studio-furniture`: sofas, tables, beds, curtains, lamps and plants.
+- `studio-fixtures`: a kitchen, appliances, bathroom, windows, doors, stairs and altar cabinet.
 - `studio-forms`: subdivided meshes, sculpted forms and terrain.
 - `studio-machined`: gears, chains, belts, threads, fasteners, holes and pockets.
 - `studio-materials`: finishes, patterns, grain and printed text.

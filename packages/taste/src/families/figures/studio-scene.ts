@@ -133,6 +133,8 @@ function surfaces(raw: unknown) {
   return byName
 }
 
+const glazing = surfaces([{ name: "Pane", finish: "glass" }]).get("Pane")!
+
 export const stride = model.faceStride
 export type Faces = Float64Array
 export type Studio = {
@@ -328,7 +330,8 @@ function studioOf(raw: Readonly<Record<string, unknown>>): Studio {
       const layers = new Map<Surface, typeof copies>()
       const pieces = furniture(shape)
       for (const piece of pieces) {
-        const paint: Surface | undefined = piece.finish ? materials.get(piece.finish) : material
+        const pane = piece.role === "glass" && isRecord(shape) && (shape.kind === "window" || shape.kind === "shower")
+        const paint: Surface | undefined = piece.finish ? materials.get(piece.finish) : pane ? glazing : material
         if (!paint) return fail("parts", "finishes." + (piece.role ?? "") + " needs a material from studio.materials")
         let layer = layers.get(paint)
         if (!layer) {
