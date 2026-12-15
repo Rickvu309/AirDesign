@@ -63,7 +63,10 @@ function litOf(scene: Lit) {
   return (on: string) => lit.has(on)
 }
 
-const labelsOf = (kit: Kit, scene: Lit) => {
+const twoSided = (kit: Kit) =>
+  kit.number("{sizing.figure.minimum.w}") + 2 * (kit.number("{sizing.figure.label.w}") + kit.number("{space.300}"))
+
+const labelsOf = (kit: Kit, scene: Lit, wide: number) => {
   const w = kit.number("{sizing.figure.label.w}")
   const lit = litOf(scene)
   const { steps, texts } = stepLabels(scene.pins.map(({ label }) => label))
@@ -75,6 +78,7 @@ const labelsOf = (kit: Kit, scene: Lit) => {
     inset: kit.number("{space.100}"),
     heights: scene.pins.map(({ on }, at) => kit.labelSize(lit(on) ? `**${texts[at]!}**` : texts[at]!, "body2", w).h),
     steps,
+    ...(wide < twoSided(kit) && { single: true as const }),
   }
 }
 
@@ -86,6 +90,7 @@ const headerOf = (title: string, subtitle: string, kit: Kit, w: number) =>
 const leastOf = (
   { title, subtitle, pins }: { readonly title: string; readonly subtitle: string; readonly pins: readonly Fields[] },
   kit: Kit,
+  columns: 1 | 2,
 ) => {
   const least = kit.number("{sizing.figure.minimum.w}")
   if (pins.length === 0) return { w: least }
@@ -94,11 +99,11 @@ const leastOf = (
     kit.number("{space.300}"),
     kit.number("{gap.group}"),
   ]
-  const w = least + 2 * (column + gap)
+  const w = least + columns * (column + gap)
   const tallest = pins
     .map(({ label }) => kit.labelSize(`**${String(label)}**`, "body2", column).h)
     .toSorted((a, b) => b - a)
-    .slice(0, Math.ceil(pins.length / 2))
+    .slice(0, Math.ceil(pins.length / columns))
   const labels = tallest.reduce((sum, h) => sum + h, 0) + space * (tallest.length - 1)
   return { w, h: Math.ceil(labels + headerOf(title.trim(), subtitle.trim(), kit, w)) }
 }
@@ -126,9 +131,9 @@ const marksOf = (kit: Kit, scene: Lit) =>
       }
     : {}
 
-const looks = (kit: Kit, scene: Lit) => ({
+const looks = (kit: Kit, scene: Lit, wide: number) => ({
   ...marksOf(kit, scene),
-  labels: labelsOf(kit, scene),
+  labels: labelsOf(kit, scene, wide),
   pad: kit.number("{sizing.figure.pad}"),
   shade: [
     "{opacity.figure.shade.0}",
@@ -184,7 +189,7 @@ export const figure = defineBlock({
   layout: "plot",
   purpose: "Show how a product or machine works with a realistic 3D model, cutaway or exploded view.",
   guidance,
-  minimum: (props, _form, kit) => leastOf(props, kit),
+  minimum: (props, _form, kit) => ({ w: leastOf(props, kit, 1).w }),
   props: {
     title: text("", titleMeaning),
     subtitle: text("", subtitleMeaning),
@@ -219,10 +224,11 @@ export const figure = defineBlock({
     const read = Object.keys(studio).length ? (keptStudio(scene) ?? readStudio(scene)) : readScene(technical)
     const gap = kit.number("{space.300}")
     const w = width ?? kit.number("{layout.region.body.w}")
+    const { h: minH } = leastOf({ title, subtitle, pins: scene.pins }, kit, w < twoSided(kit) ? 1 : 2)
     const header = chartHeader({ title: title.trim(), subtitle: subtitle.trim() }, kit)
     const used = headerOf(title.trim(), subtitle.trim(), kit, w)
     const room = { w, h: Math.max(gap, (height ?? kit.number("{layout.region.body.h}")) - used) }
-    const frame = { ...room, ...looks(kit, read) }
+    const frame = { ...room, ...looks(kit, read, w) }
     const painted = "lit" in read ? paintStudio(read, frame) : paintFigure(read, frame)
     if (!painted.fits)
       throw new BlockPropertyError(
@@ -281,7 +287,12 @@ export const figure = defineBlock({
     const drawing = drawBlock(plotFrame("Figure", plot, [...painted.layers, ...named, ...measured]))
     return columnFrame(
       "Figure block",
-      { box: originBox(w, 0), sizing: { w: "fixed", h: "hug" }, gap, align: "top-center" },
+      {
+        box: originBox(w, 0),
+        sizing: { w: "fixed", h: "hug", ...(minH === undefined ? {} : { minH }) },
+        gap,
+        align: "top-center",
+      },
       title.trim() === "" && subtitle.trim() === "" ? [drawing] : [header, drawing],
     )
   },
@@ -293,15 +304,15 @@ export const figure = defineBlock({
       return placeStudio(drawn, {
         w,
         h,
-        ...looks(kit, { pins: drawn.labels, lit: (on) => drawn.lit.includes(on), measures: drawn.measures }),
+        ...looks(kit, { pins: drawn.labels, lit: (on) => drawn.lit.includes(on), measures: drawn.measures }, w),
       })
     const { studio, ...technical } = scene
     const read = Object.keys(studio).length ? readStudio(scene) : readScene(technical)
     if ("lit" in read)
-      return placeStudio(drawStudio(read, rough === true ? "drag" : "view"), { w, h, ...looks(kit, read) })
+      return placeStudio(drawStudio(read, rough === true ? "drag" : "view"), { w, h, ...looks(kit, read, w) })
     return liveFigure(
       read,
-      { w, h, ...looks(kit, read) },
+      { w, h, ...looks(kit, read, w) },
       (alias) => kit.number(alias),
       (color) => resolveColor(color, theme),
       rough === true,

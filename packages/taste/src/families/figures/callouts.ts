@@ -18,6 +18,7 @@ export type Labels = {
   readonly inset: number
   readonly heights: readonly number[]
   readonly steps?: readonly (number | undefined)[]
+  readonly single?: true
 }
 export type { Side }
 export type Callout = {
@@ -122,7 +123,9 @@ export function arrange(
   const [spanX, spanY] = [Math.max(maxX - minX, f.slack), Math.max(maxY - minY, f.slack)]
   const shown = labels !== undefined && anchors.length > 0
   const middle = (minX + maxX) / 2
+  const single = labels?.single === true
   const sides: Side[] = anchors.map(([x]) => (x < middle ? "left" : "right"))
+  if (single) sides.fill(sides.filter((side) => side === "right").length * 2 >= sides.length ? "right" : "left")
   const need = (side: Side, of: readonly Side[] = sides) =>
     of.reduce((sum, each, at) => (each === side ? sum + labels!.heights[at]! + labels!.space : sum), -labels!.space)
   const moves = (from: Side) => {
@@ -134,7 +137,7 @@ export function arrange(
     sides[nearest] = from === "left" ? "right" : "left"
     return true
   }
-  if (shown) for (let turns = 0; turns < anchors.length && (moves("left") || moves("right")); turns++);
+  if (shown && !single) for (let turns = 0; turns < anchors.length && (moves("left") || moves("right")); turns++);
   const aside = labels === undefined ? 0 : labels.w + labels.gap
   const sized = (sides: readonly Side[]) => {
     const columns = shown ? (["left", "right"] as const).filter((side) => sides.includes(side)) : []
@@ -200,7 +203,7 @@ export function arrange(
   const spanOf = (leaders: readonly (readonly [Flat, Flat])[]) =>
     leaders.reduce((sum, [[x0, y0], [x1, y1]]) => sum + Math.hypot(x1 - x0, y1 - y0), 0)
   const reach0 = spanOf(base.lead(base.points, base.stack(base.points)))
-  const tried = stepSplits(sides, steps)
+  const tried = (single ? [] : stepSplits(sides, steps))
     .filter(fits)
     .map((each) => {
       const layout = laid(each, true)
