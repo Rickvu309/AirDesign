@@ -59,8 +59,8 @@ function smallDrawings(doom: Doom, slides: readonly NodeId[]): readonly FigurePr
   const { theme, size, values } = deckOf(doom)
   const sizes = variablesOf(theme, size, values)
   const number = (name: string) => Number(sizes[name])
-  const top = number("layout.region.title.y")
-  const bottom = number("layout.region.body.y") + number("layout.region.body.h")
+  const top = number("layout.region.body.y")
+  const bottom = number("layout.slide.h") - number("layout.region.title.y")
   const page = {
     body: { w: number("layout.region.body.w"), h: number("layout.region.body.h") },
     space: { x: number("layout.margin.side"), y: top, w: number("layout.region.body.w"), h: bottom - top },

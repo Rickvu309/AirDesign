@@ -40,6 +40,12 @@ insert({kind:"block",block:"figure",parent:s,box:${box},camera:{azimuth:-35,elev
 parts:[{name:"Floor",material:"Oak",shape:{kind:"box",size:[400,300,4]},at:[0,0,2]},{name:"Island",material:"Oak",shape:{kind:"box",size:[200,80,90]},at:[0,0,49]},{name:"Top",material:"Oak",shape:{kind:"box",size:[210,90,4]},at:[0,0,96]}],
 pins:${pins},studio:{materials:[{name:"Oak",finish:"wood"}]}});`
 
+const cutaway = `const s=insert({kind:"slide"});
+insert({parent:s,kind:"text",textStyle:"title",text:"One room, two beds",box:{x:120,y:40,w:1680,h:65}});
+insert({kind:"block",block:"figure",parent:s,box:{x:120,y:170,w:1680,h:680},camera:{azimuth:-35,elevation:30},
+parts:[{name:"Floor",material:"Oak",shape:{kind:"box",size:[300,300,4]},at:[0,0,2]},{name:"Back wall",material:"Oak",shape:{kind:"box",size:[300,10,250]},at:[0,145,129]},{name:"Side wall",material:"Oak",shape:{kind:"box",size:[10,300,250]},at:[-145,0,129]},{name:"Bed",material:"Oak",shape:{kind:"box",size:[90,200,45]},at:[80,40,27]}],
+pins:[{on:"Bed",label:"Oak bed"},{on:"Back wall",label:"Sage wall"}],studio:{materials:[{name:"Oak",finish:"wood"}]}});`
+
 describe("drawing-small", () => {
   it("names a long plan drawn as a strip down a wide slide, with a quarter turn as the fix", async () => {
     const found = small(await problemsOf(plan(500, 2000, "{x:120,y:180,w:1176,h:860}")))
@@ -54,6 +60,25 @@ describe("drawing-small", () => {
     const found = small(await problemsOf(plan(1000, 1000, "{x:120,y:200,w:1680,h:500}") + caption))
     expect(found).toHaveLength(1)
     expect(found[0]!.note).toMatch(/stays empty\. Fill that space/)
+  })
+
+  it(
+    "names a labelled cutaway left at the body's height under a short title, and its box clears it",
+    { timeout: scriptLimits.ms },
+    async () => {
+      const found = small(await problemsOf(cutaway))
+      expect(found).toHaveLength(1)
+      const box = found[0]!.note.match(/box: (\{ x: 120, y: \d+, w: 1680, h: \d+ \})/)?.[1]
+      expect(box, found[0]!.note).toBeDefined()
+      expect(small(await problemsOf(cutaway.replace("{x:120,y:170,w:1680,h:680}", box!)))).toEqual([])
+    },
+  )
+
+  it("never asks a plan only a little taller than wide, held beside its schedule, to turn", async () => {
+    const schedule =
+      'insert({parent:s,kind:"text",textStyle:"body2",text:"Home office 9.6 m2",box:{x:1296,y:200,w:504,h:600}});'
+    const found = small(await problemsOf(plan(1000, 1450, "{x:120,y:180,w:1152,h:700}") + schedule))
+    expect(found).toEqual([])
   })
 
   it("stays quiet when the same plan runs across the slide", async () => {

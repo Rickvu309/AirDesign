@@ -15,7 +15,17 @@ type Drawing = {
 type Page = { readonly body: Size; readonly space: Rect; readonly gap: number }
 export type DrawingSmall = { readonly node: NodeId; readonly code: "drawing-small"; readonly says: string }
 
-const facts = counts({ share: 0.45, grow: 1.25, empty: 0.5, paths: 12, percent: 100 })
+const facts = counts({
+  share: 0.6,
+  grow: 1.2,
+  empty: 0.5,
+  beside: 400,
+  labels: 680,
+  dimensions: 80,
+  long: 1.5,
+  paths: 12,
+  percent: 100,
+})
 
 const whole = (value: number) => String(Math.round(value))
 const areaOf = ({ w, h }: Size) => w * h
@@ -58,7 +68,8 @@ function unionOf(boxes: readonly Rect[]): Rect {
 }
 
 function roomAround(held: Rect, others: readonly Rect[], { space, gap }: Page): Rect {
-  let [left, top, right, bottom] = [space.x, space.y, space.x + space.w, space.y + space.h]
+  const floor = held.y < space.y ? Number.NEGATIVE_INFINITY : space.y
+  let [left, top, right, bottom] = [space.x, floor, space.x + space.w, space.y + space.h]
   for (const box of others) {
     const across = box.x < held.x + held.w && box.x + box.w > held.x
     const level = box.y < held.y + held.h && box.y + box.h > held.y
@@ -67,14 +78,15 @@ function roomAround(held: Rect, others: readonly Rect[], { space, gap }: Page): 
     else if (level && box.x + box.w <= held.x) left = Math.max(left, box.x + box.w + gap)
     else if (level && box.x >= held.x + held.w) right = Math.min(right, box.x - gap)
   }
-  top = Math.min(top, held.y)
+  top = Math.min(top === Number.NEGATIVE_INFINITY ? space.y : top, held.y)
   return { x: left, y: top, w: right - left, h: Math.max(bottom, held.y + held.h) - top }
 }
 
 const fit = (size: Size, room: Size) => Math.min(room.w / size.w, room.h / size.h)
 
 function figureGrowth({ box, painted }: Drawing, room: Rect): number {
-  return fit(painted, { w: room.w - (box.w - painted.w), h: room.h - (box.h - painted.h) })
+  const labels = Math.min(box.w - painted.w, facts.labels)
+  return fit(painted, { w: room.w - labels, h: room.h - Math.min(box.h - painted.h, facts.dimensions) })
 }
 
 const filled = (empty: number) =>
@@ -90,7 +102,8 @@ function grown(drawings: readonly Drawing[], room: Rect): string | undefined {
   if (only) {
     const along = fit(only.painted, room)
     const turned = fit({ w: only.painted.h, h: only.painted.w }, room)
-    if (turned >= facts.grow && turned > along * facts.grow)
+    const { w, h } = only.painted
+    if (Math.max(w, h) >= Math.min(w, h) * facts.long && turned >= facts.grow && turned > along * facts.grow)
       return `Its long side runs down a slide that is wider than tall: give it a quarter turn so it runs across, then draw it again with box: ${boxed(room)}.`
     if (along < facts.grow) return undefined
     return `Draw it again with box: ${boxed(room)}, the free space around it, which it fills at its own shape.`
@@ -113,8 +126,10 @@ export function drawingSmall(doom: Doom, slide: NodeId, page: Page): readonly Dr
     return box === undefined || drawings.some((each) => each.node === node) || centred(box, held) ? [] : [box]
   })
   const room = roomAround(held, others, page)
-  const empty = 1 - areaOf(drawings[0]!.painted) / areaOf(room)
-  const bare = drawings.length === 1 && drawings[0]!.bare && empty >= facts.empty
+  const first = drawings[0]!
+  const empty = 1 - areaOf(first.painted) / areaOf(room)
+  const beside = (room.w - first.painted.w) / 2 >= facts.beside
+  const bare = drawings.length === 1 && first.bare && beside && empty >= facts.empty
   const fix = grown(drawings, room) ?? (bare ? filled(empty) : undefined)
   if (fix === undefined) return []
   const largest = drawings.toSorted((a, b) => areaOf(b.painted) - areaOf(a.painted))[0]!
