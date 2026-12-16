@@ -58,7 +58,7 @@ export type Transformed = {
 
 const nothing: Transformed = { writes: [], guides: [], label: null }
 
-export const isRotateGrip = (grip: TransformGrip): grip is RotateGrip => grip.startsWith("rotate-")
+const isRotateGrip = (grip: TransformGrip): grip is RotateGrip => grip.startsWith("rotate-")
 
 export function transformable(view: doom.Doom, id: doom.NodeId): boolean {
   const node = view.nodes.get(id)

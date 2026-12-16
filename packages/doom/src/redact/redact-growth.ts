@@ -18,7 +18,7 @@ export type Laid = {
 const overflowNeeds = (problems: readonly LayoutProblem[]): ReadonlyMap<NodeId, number> =>
   new Map(problems.flatMap((problem) => (problem.code === "overflow" ? [[problem.node, problem.need] as const] : [])))
 
-export function* overflowsSteps(
+function* overflowsSteps(
   doom: Doom,
   slide: NodeId,
   measure: Measure,

@@ -1,5 +1,5 @@
 import { kitFor } from "../parts/index.js"
-import { definitionNamed } from "./block-names.js"
+import { definitionNamed } from "../catalog/block-names.js"
 
 export function partsOf(
   name: string,
