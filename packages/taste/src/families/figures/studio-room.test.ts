@@ -116,3 +116,42 @@ describe("studio room light", () => {
     expect(refusal({ room: { sun } }, shell, [{ on: "Ceiling", label: "Ceiling" }])).toMatch(/Ceiling is not seen/)
   })
 })
+
+it("keeps the sunlit patch on white tiles below paper white without losing the shaded wall", () => {
+  const wall = (name: string, size: number[], at: number[]) => ({ name, material: "White", shape: box(size), at })
+  const {
+    bitmap: { pixels },
+  } = rasterize(
+    readStudio({
+      camera: { eye: [0, -112, 126], azimuth: -90, elevation: 6, lens: 19 },
+      studio: {
+        materials: [{ name: "White", color: testTheme.colors.background, pattern: { kind: "tile", pitch: 15 } }],
+        room: { sun: [-1, -0.7, 0.5], sky: 1 },
+      },
+      parts: [
+        wall("Floor", [300, 240, 4], [0, 0, -2]),
+        wall("Ceiling", [300, 240, 4], [0, 0, 252]),
+        wall("Front", [300, 10, 250], [0, -125, 125]),
+        wall("Back", [300, 10, 250], [0, 125, 125]),
+        wall("Right", [10, 240, 250], [155, 0, 125]),
+        wall("Left", [10, 132, 250], [-155, 54, 125]),
+        wall("Header", [10, 108, 30], [-155, -66, 235]),
+        wall("Sill", [10, 108, 70], [-155, -66, 35]),
+      ],
+    }),
+    "print",
+  )
+  let white = 0,
+    lit = 0,
+    dark = 0
+  for (let i = 0; i < pixels.length; i += 4) {
+    const value = (pixels[i]! + pixels[i + 1]! + pixels[i + 2]!) / 3
+    if (value > 244) white++
+    if (value > 218) lit++
+    if (value < 128) dark++
+  }
+  const area = pixels.length / 4
+  expect(white / area).toBeLessThan(0.01)
+  expect(lit / area).toBeGreaterThan(0.1)
+  expect(dark / area).toBeLessThan(0.25)
+}, 60_000)

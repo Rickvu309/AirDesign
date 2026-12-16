@@ -21,6 +21,8 @@ const trace = counts({
   key: 0.6,
   darkest: 0.5,
   target: 0.5,
+  shoulder: 0.8,
+  headroom: 0.42,
   neutral: 0.7,
   lowest: 0.25,
   highest: 64,
@@ -507,6 +509,14 @@ export function roomLight(
     if (!gather(i, nx, ny, nz, out, 0) && !gather(i, nx, ny, nz, out, trace.reach)) out.set(average)
     const direct = sunlit(i, nx, ny, nz)
     for (let j = 0; j < axes; j++) out[j] = exposure * (out[j]! + direct * sunColor[j]!)
+    if (!lens?.standing) return
+    const tint = albedo[surfaceAt(ids[i]!)]!
+    const peak = Math.max(out[0]! * tint[0]!, out[1]! * tint[1]!, out[2]! * tint[2]!)
+    if (peak > trace.shoulder) {
+      const excess = peak - trace.shoulder
+      const gain = (trace.shoulder + excess / (1 + excess / trace.headroom)) / peak
+      for (let j = 0; j < axes; j++) out[j] = out[j]! * gain
+    }
   }
   return { light, glow: exposure * trace.lamp }
 }

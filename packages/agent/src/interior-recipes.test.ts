@@ -51,6 +51,7 @@ const examples = [
     8,
   ],
   ["finish-board", 0, "", "WD-01", 2],
+  ["small-room", 0, "", "SHOWER ROOM", 1],
   ["room-spreads", 0, `cover(${room},"Willow House","Tây Hồ, Hà Nội","Two bedrooms");`, "Willow House", 1],
   [
     "room-spreads",
@@ -68,6 +69,7 @@ describe("interior concept decks", () => {
     for (const page of ["air-mode", "new-deck"]) expect(guide(page)?.markdown).toContain("`interior-concept`")
     for (const page of [
       "archetype-room",
+      "small-room",
       "plan",
       "studio-furniture",
       "studio-light",
@@ -76,6 +78,13 @@ describe("interior concept decks", () => {
       "room-spreads",
     ])
       expect(guide("interior-concept")?.markdown).toContain(`\`${page}\``)
+  })
+
+  it("pairs the shower with its glass sample on a small room board", { timeout: 2 * scriptLimits.ms }, async () => {
+    const script = guide("small-room")?.markdown.split("```")[1] ?? ""
+    const result = await render(script.replace("const board=false;", "const board=true;"))
+    expect(result.pictures).toBe(2)
+    expect(result.words).toContain("GL-01")
   })
 
   it.each(examples)(
