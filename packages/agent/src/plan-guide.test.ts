@@ -76,6 +76,7 @@ function page() {
       paths: { d: string; fill?: string }[]
       locator: { paths: { d: string; fill?: string }[]; viewBox: number[] }
       keys: { code: string; x: number; y: number }[]
+      labels: { text: string }[]
     }
     rooms?: { name: string; outline: number[][] }[]
   } = {}
@@ -111,6 +112,27 @@ describe("the furnished plan guide", () => {
     const key = plan!([hall]).keys[0]!
     expect(Math.min(key.x, key.y)).toBeGreaterThan(0.25)
     expect(Math.min(key.x, key.y)).toBeLessThan(0.85)
+  })
+
+  it("dimensions one room by its clear inside, the size a brief gives", () => {
+    const { plan, rooms } = page().context
+    const room = {
+      name: "Guest bedroom",
+      outline: [
+        [0, 0],
+        [0, 3.2],
+        [3, 3.2],
+        [3, 0],
+      ],
+    }
+    const drawn = plan!([room])
+    expect(drawn.labels.map(({ text }) => text).slice(0, 2)).toEqual(["3.00 m", "3.20 m"])
+    expect(drawn.total).toBe(9.6)
+    expect(
+      plan!(rooms!)
+        .labels.map(({ text }) => text)
+        .slice(0, 2),
+    ).toEqual(["9.95 m", "8.00 m"])
   })
 
   it("marks the view in plan coordinates without renumbering the rooms", () => {
