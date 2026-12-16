@@ -229,9 +229,7 @@
     "nosing": 3,
     "tread": 27,
     "shallow": 21,
-    "deep": 40,
-    "stringer": 5,
-    "string": 30
+    "deep": 40
   },
   "appliance": {
     "front": 4,
