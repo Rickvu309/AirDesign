@@ -127,7 +127,8 @@ function shade(
     vy = 0,
     vz = 1,
     tiltX = 0,
-    tiltY = 0
+    tiltY = 0,
+    perUnit = fine
   const lit = (
     id: number,
     nx: number,
@@ -141,7 +142,8 @@ function shade(
     part = surfaceAt(id),
     cut = false,
   ) => {
-    const detail = patterns.size && !cut ? patterns.get(id)?.sample(wx, wy, wz, fine, nx, ny, nz) : undefined
+    const facing = lens ? Math.abs(nx * vx + ny * vy + nz * vz) : nz
+    const detail = patterns.size && !cut ? patterns.get(id)?.sample(wx, wy, wz, perUnit, facing, nx, ny, nz) : undefined
     tiltX = detail ? detail.x - nx : 0
     tiltY = detail ? detail.y - ny : 0
     if (detail) {
@@ -192,6 +194,7 @@ function shade(
       const sx = x0 + (x + pixelCenter) / scale,
         sy = y0 + (y + pixelCenter) / scale
       const stretch = lens ? stretchAt(lens, ids[i] ? depth[i]! : glassDepth[i]!) : 1
+      perUnit = fine / stretch
       const wx = lens ? lens.center[0] + (sx - lens.center[0]) * stretch : sx,
         wy = lens ? lens.center[1] + (sy - lens.center[1]) * stretch : sy
       const grain = scene.grains.size ? scene.grains.get(ids[i]!) : undefined

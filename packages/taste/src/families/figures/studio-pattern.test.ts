@@ -124,6 +124,20 @@ describe("studio patterns at their real size", () => {
     expect(crossings(floor({ kind: "wood", pitch: 15 }, [30, 30, 1], 80))).toBeGreaterThan(16)
   })
 
+  it.each(["planks", "wood"])("shows %s on a floor seen from eye level", (kind) => {
+    const standing = (pattern: object) =>
+      rasterize(
+        readStudio({
+          camera: { eye: [0, -250, 150], azimuth: -90 },
+          studio: { materials: [{ name: "Finish", pattern }] },
+          parts: [{ name: "Floor", shape: { kind: "box", size: [600, 600, 2] }, material: "Finish", at: [0, 0, -1] }],
+        }),
+        "drag",
+      ).bitmap.pixels
+    const pattern = { kind, pitch: 18 }
+    expect(differences(standing(pattern), standing(plainOf(pattern)))).toBeGreaterThan(2000)
+  })
+
   it.each(["bond", "herringbone"])("lays tile in %s apart from the grid", (laying) => {
     const size = [120, 120, 2] as const
     expect(
