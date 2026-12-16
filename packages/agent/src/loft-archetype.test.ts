@@ -119,7 +119,17 @@ describe("the loft archetype", () => {
       expect(top(columns)).toBeCloseTo(bottom(named("Edge beam")), 6)
       expect(columns.repeat!.count).toBeGreaterThanOrEqual(2)
       expect(Math.abs(columns.at[0]! - named("Edge beam").at[0]!)).toBeLessThan(1)
+      const edgeOf = named("Loft slab").at[1]! - named("Loft slab").shape.size![1]! / 2
+      expect(edgeOf + named("Plank floor").shape.size![1]! / 2).toBeGreaterThanOrEqual(80)
+      const frontRail = named("Front rail")
+      expect(Math.abs(frontRail.at[1]! - edgeOf)).toBeLessThan(10)
+      expect(frontRail.shape.size![0]).toBeCloseTo(named("Loft slab").shape.size![0]!, 6)
+      expect(top(frontRail) - level).toBeGreaterThanOrEqual(95)
+      expect(named("Front balusters").repeat!.count).toBeGreaterThan(15)
+      expect(Math.abs(named("Front beam").at[1]! - edgeOf)).toBeLessThan(10)
       const stair = named("Oak stair")
+      expect(stair.at[2]).toBe(0)
+      expect((stair.shape as { open?: boolean }).open).toBe(true)
       const [, along, height] = pinned!
       expect(Math.abs(along!)).toBeLessThan((stair.shape.steps! * stair.shape.tread!) / 2)
       expect((height! * stair.shape.steps!) / level).toBeCloseTo(Math.round((height! * stair.shape.steps!) / level), 1)

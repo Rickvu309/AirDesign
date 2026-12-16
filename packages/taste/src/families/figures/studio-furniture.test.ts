@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest"
+import { furniture } from "./studio-furniture.js"
 import { readStudio, stride } from "./studio-scene.js"
 import { rasterize } from "./studio-raster.js"
 import { studioFrame } from "./studio-frame.js"
@@ -85,6 +86,22 @@ describe("furniture dimensions in centimetres", () => {
     expect(left.low[0]).toBeCloseTo(-right.high[0]!)
     expect(left.high[0]).toBeCloseTo(45)
     expect(right.high[0]).toBeGreaterThan(200)
+  })
+  it("opens the risers between two cut stringers that stand on the floor", () => {
+    const under = (shape: object) =>
+      furniture(shape).filter(({ at, shape: form }) => {
+        const size = (form as { size: number[] }).size
+        return Math.abs(at![0]!) < size[0]! / 2 && Math.abs(at![1]!) < size[1]! / 2 && at![2]! - size[2]! / 2 < 1
+      })
+    expect(under({ kind: "stair", steps: 15 })).toHaveLength(1)
+    expect(under({ kind: "stair", steps: 15, open: true })).toEqual([])
+    const open = furniture({ kind: "stair", steps: 15, open: true })
+    const strings = open.filter(({ role }) => role === "stringers")
+    expect(strings).toHaveLength(30)
+    expect(Math.min(...strings.map(({ at, shape }) => at![2]! - (shape as { size: number[] }).size[2]! / 2))).toBe(0)
+    expect(bounds(piece({ kind: "stair", steps: 15, open: true })).high[2]).toBeCloseTo(
+      bounds(piece({ kind: "stair", steps: 15 })).high[2]!,
+    )
   })
   it("mirrors the extended seat without moving the back", () => {
     const edge = (chaise: string) => {
