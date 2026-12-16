@@ -26,7 +26,7 @@ const v=variables({}),m=v["layout.margin.side"],w=v["layout.region.body.w"],u=v[
 insert({kind:"text",parent:slide,textStyle:"title",text:"An oak stair rises to a sleeping loft over the dining table",box:{x:m,y:top,w,h:titleH}});
 const materials=[["Wall","f4ecdd"],["Floor","b99473",{pattern:{kind:"planks",pitch:20},roughness:0.66}],
 ["Ceiling","efe8dc"],["Dark","42281f",{roughness:0.5}],
-["Glass","f7f8f6",{finish:"glass",roughness:0.08}],["Oak","875738",{pattern:{kind:"wood",pitch:15,strength:0.43,bump:0.18},roughness:0.56}],
+["Glass","f7f8f6",{finish:"glass",roughness:0.08}],["Oak","875738",{pattern:{kind:"wood",pitch:30,strength:0.9,bump:0.18},roughness:0.56}],
 ["Fabric","d6c5ad",{pattern:{kind:"fabric",pitch:0.3,strength:0.5,bump:0.55}}],["Accent","b75531"],["Linen","f5ead6"],
 ["Rug","e2d3ba",{pattern:{kind:"fabric",pitch:1,strength:0.6,bump:0.6},roughness:1}],["Stone","e4d8c6",{pattern:{kind:"quartz",pitch:4},roughness:0.38}],
 ["Shade","fff2db",{emission:0.68}],["Leaf","526438"],["Shoot","90934c"],
