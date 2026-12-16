@@ -111,8 +111,6 @@ export const blank = { title: opened.ids["Opening title"]! }
 
 export const person: doom.Author = { kind: "person", id: "quan" }
 
-export const revOfDeck = grown.doom.rev
-
 const templateDeck = (title: string) =>
   doom.doomFromTree({
     theme: testTheme,

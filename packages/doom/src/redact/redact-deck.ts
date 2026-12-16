@@ -47,7 +47,7 @@ export type Placeholders = {
   readonly sensitive: readonly string[]
 }
 
-export type RedactOptions = {
+type RedactOptions = {
   readonly keepImages: boolean
   readonly measure: Measure
   readonly rules: ProblemRules
@@ -59,7 +59,7 @@ export type RedactOptions = {
   readonly fonts: RedactFonts
 }
 
-export type RedactFonts = {
+type RedactFonts = {
   readonly served: (family: string) => boolean
   readonly fallback: { readonly heading: string; readonly body: string }
 }
@@ -86,7 +86,7 @@ function cutsOf(text: Text): readonly number[] {
   return [...cuts].sort((left, right) => left - right)
 }
 
-export function paragraphsOf(text: Text): Paragraphs {
+function paragraphsOf(text: Text): Paragraphs {
   const cuts = cutsOf(text)
   const paragraphs: string[][] = [[]]
   for (let at = 1; at < cuts.length; at += 1) {
@@ -161,7 +161,7 @@ export function redactable(doom: Doom): Redactable {
   }
 }
 
-export function* redactSecrets(
+function* redactSecrets(
   source: Redactable,
   reported: readonly string[],
   common: readonly string[],

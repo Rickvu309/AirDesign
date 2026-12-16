@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs"
 import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
 
-import { partsOf } from "./catalog/index.js"
+import { partsOf } from "./testing/parts-of.js"
 import { block, blocks, formats, styles } from "./index.js"
 import { parts } from "./parts/index.js"
 

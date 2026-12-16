@@ -54,7 +54,6 @@ import { checkJoins, resolved } from "./template-joins.js"
 export { blockDefinitions, definitionNamed, isRetired, loadBlocks, unloadedBlocks } from "./block-names.js"
 export { picturesOf } from "./pictures-of.js"
 export { castOf, growthOf, nearestOf } from "./nearest-of.js"
-export { partsOf } from "./parts-of.js"
 export { roomOfLayer } from "./block-room.js"
 
 let defaultVariables: Variables | undefined

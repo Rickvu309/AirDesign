@@ -75,7 +75,7 @@ const fraction = (value: unknown, fallback: number): number => {
   return raw.trim().endsWith("%") ? number(raw) / 100 : number(raw, fallback)
 }
 
-export function parseTransform(value: unknown): Matrix {
+function parseTransform(value: unknown): Matrix {
   let matrix = identity
   for (const [, name, args] of (text(value) ?? "").matchAll(/(?<!\w)(\w+)\s*\(([^)]*)\)/g)) {
     const v = (args ?? "")
@@ -125,7 +125,7 @@ type Ink =
   | { readonly kind: "color"; readonly hex: doom.Hex; readonly alpha: number }
   | { readonly kind: "url"; readonly id: string }
 
-export function parseColor(raw: string | undefined, current: string | undefined): Ink {
+function parseColor(raw: string | undefined, current: string | undefined): Ink {
   const value = (raw ?? "").trim()
   if (value === "" || value === "none" || value === "transparent") return { kind: "none" }
   const url = /^url\(\s*['"]?#([^'")]+)(?:['"]\s*)?\)/.exec(value)
@@ -155,7 +155,7 @@ export function parseColor(raw: string | undefined, current: string | undefined)
   return known === undefined ? { kind: "none" } : { kind: "color", hex: known, alpha: 1 }
 }
 
-export function ellipseOps(cx: number, cy: number, rx: number, ry: number): string {
+function ellipseOps(cx: number, cy: number, rx: number, ry: number): string {
   const [kx, ky] = [rx * kappa, ry * kappa]
   const c = (...values: number[]) => `${values.map(num).join(" ")} c`
   return [
@@ -207,7 +207,7 @@ function pointsOps(raw: unknown, close: boolean): string | null {
   return ops.join(" ")
 }
 
-export function shapeOps([tag, attributes]: SvgNode): string | null {
+function shapeOps([tag, attributes]: SvgNode): string | null {
   switch (tag) {
     case "path": {
       const d = text(attributes["d"])
@@ -236,7 +236,7 @@ export function shapeOps([tag, attributes]: SvgNode): string | null {
   }
 }
 
-export function mapOps(ops: string, [a, b, c, d, e, f]: Matrix): string {
+function mapOps(ops: string, [a, b, c, d, e, f]: Matrix): string {
   if (a === 1 && b === 0 && c === 0 && d === 1 && e === 0 && f === 0) return ops
   const out: string[] = []
   let values: number[] = []
