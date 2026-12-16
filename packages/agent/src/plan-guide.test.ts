@@ -320,6 +320,16 @@ describe("the furnished plan guide", () => {
       footprint: { w: number; h: number; area: number }
     }
     expect(result.areas).toEqual(honest)
+    const labels = await callTool(
+      "airdesign_execute",
+      {
+        deck: created.fields.deck,
+        script: "get({target:get().slides.at(-1)}).nodes.filter(n=>n.kind==='text'&&n.box.x<1200).map(n=>n.text)",
+      },
+      session,
+      host,
+    )
+    expect(labels.fields.result).toEqual(expect.arrayContaining(["Living", "Main", "Guest bedroom", "Entry hall"]))
     expect(result.footprint).toEqual({ w: 9.95, h: 8, area: 79.6 })
     expect(Object.values(honest).reduce((sum, area) => sum + area, 0)).toBeCloseTo(70)
     expect(result.swings.find((swing) => swing.room === "Bathroom")).toMatchObject({ into: false, asked: true })

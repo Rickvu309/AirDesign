@@ -115,6 +115,15 @@
     "oneArm": 14,
     "small": 32
   },
+  "bunk": {
+    "single": 90,
+    "rise": 112,
+    "post": 5,
+    "guard": 42,
+    "ladder": 38,
+    "rungs": 6,
+    "pitch": 24
+  },
   "bedding": {
     "single": 80,
     "king": 240,

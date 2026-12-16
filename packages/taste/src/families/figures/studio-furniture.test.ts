@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest"
+import { furniture } from "./studio-furniture.js"
 import { readStudio, stride } from "./studio-scene.js"
 import { rasterize } from "./studio-raster.js"
 import { studioFrame } from "./studio-frame.js"
@@ -120,7 +121,21 @@ describe("furniture dimensions in centimetres", () => {
     expect(alpha()).toEqual(alpha("Clear"))
     expect(alpha("Clear")).toBeLessThan(alpha("Oak") / 2)
   })
+  it("fits a ladder from the floor to the upper bunk at the end of the bed", () => {
+    const shape = { kind: "bed", width: 90, depth: 190, bunk: true, finishes: { ladder: "Metal" } }
+    const { low, high } = bounds(piece(shape))
+    expect(low[2]).toBeCloseTo(0)
+    expect(high[2]).toBeGreaterThan(180)
+    const ladder = furniture(shape).filter((part) => part.finish === "Metal")
+    const rungs = ladder.filter((part) => (part.shape as { size: number[] }).size[0]! > 30)
+    expect(rungs.length).toBeGreaterThanOrEqual(5)
+    expect(rungs.every((rung) => rung.at![1] < -95)).toBe(true)
+    expect(rungs.at(0)!.at![2]).toBeLessThan(30)
+    expect(rungs.at(-1)!.at![2]).toBeGreaterThan(130)
+    expect(ladder.length).toBe(rungs.length + 2)
+  })
   it.each([
+    [{ kind: "bed", bunk: "yes" }, /bunk.*true or false/],
     [{ kind: "island", depth: 70, sink: true }, /depth.*83/],
     [{ kind: "stair", turn: "back" }, /turn.*left/],
     [{ kind: "kitchen", sink: "yes" }, /sink.*true/],

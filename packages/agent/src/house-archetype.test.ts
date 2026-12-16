@@ -90,6 +90,12 @@ describe("the house archetype", () => {
     const well = shapes("Lightwell")[0]!
     expect(well.h).toBeGreaterThan(750)
     expect(shapes("Stair")).toHaveLength(6)
+    expect(shapes("Landing")).toHaveLength(3)
+    expect(shapes("Street door")).toHaveLength(1)
+    expect(shapes("Garden door")).toHaveLength(1)
+    expect(shapes("Window").length).toBeGreaterThanOrEqual(4)
+    expect(JSON.stringify(read.fields.result)).toContain("m²")
+    expect(JSON.stringify(read.fields.result)).toContain("oak")
     expect(shapes("Party wall hatch")).toHaveLength(2)
     expect(shapes("Slab hatch")).toHaveLength(9)
     for (const slab of shapes("Slab")) {

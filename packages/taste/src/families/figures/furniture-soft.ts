@@ -70,9 +70,10 @@ export const sofa: Build = ({ kind, width, depth, size, many, pick, box, add }) 
 }
 
 const bedding = design.bedding
-export const bed: Build = ({ size, height, box, add }) => {
+export const bed: Build = ({ size, height, box, add: part, yes }) => {
+  const bunk = yes("bunk", false)
   const c = bedding,
-    w = size("width", design.sizes.bed[0]!, c.single, c.king),
+    w = size("width", bunk ? design.bunk.single : design.sizes.bed[0]!, c.single, c.king),
     d = size("depth", design.sizes.bed[1]!, c.short, c.long),
     h = height(),
     a = w / 2,
@@ -82,6 +83,27 @@ export const bed: Build = ({ size, height, box, add }) => {
   box("base", [0, 0, base - c.frame / 2], [w + c.ledge, d + c.frame, c.frame], 2)
   box("headboard", [0, b + c.frame / 2, (h + base) / 2], [w + c.board, c.ledge, h - base], c.corner)
   box("", [0, 0, base + c.mattress / 2], [w, d, c.mattress], c.corner)
+  if (bunk) {
+    const { rise, post, guard, ladder, rungs, pitch } = design.bunk
+    const top = rise + c.level + guard
+    const end = b + (c.frame + post) / 2
+    box("base", [0, 0, rise + base - c.frame / 2], [w + c.ledge, d + c.frame, c.frame], 2)
+    box("", [0, 0, rise + base + c.mattress / 2], [w, d, c.mattress], c.corner)
+    box("headboard", [0, end, (top + rise + base) / 2], [w, post, top - rise - base])
+    for (const side of sides) {
+      const x = side * (a + c.corner)
+      for (const y of sides) box("base", [x, y * end, top / 2], [post, post, top])
+      for (const z of [top - post, top - guard / 2]) box("base", [x, 0, z], [post, d + c.post, post])
+      box("ladder", [(side * ladder) / 2, -end, top / 2], [post, post, top])
+      const span = a + c.corner - ladder / 2
+      box("base", [(side * (span + ladder)) / 2, -end, top - guard / 2], [span, post, guard])
+    }
+    for (let i = 1; i <= rungs; i++) box("ladder", [0, -end, i * pitch], [ladder, post, post], 1)
+  }
+  const add: typeof part = (role, form, at = [0, 0, 0], rotate) => {
+    part(role, form, at, rotate)
+    if (bunk) part(role, form, [at[0], at[1], at[2] + design.bunk.rise], rotate)
+  }
   const pairs = w < c.full ? 1 : 2,
     span = Math.min(w / pairs, c.full - c.stack)
   for (let i = 0; i < pairs; i++) {

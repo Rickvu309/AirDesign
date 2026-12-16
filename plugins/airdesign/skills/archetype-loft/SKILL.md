@@ -8,7 +8,7 @@ description: "Run this to draw a loft, duplex or mezzanine home on two levels fo
 Run the whole script. It draws one double-height room of height `H` with a loft at `L` along the left wall, a straight stair along the back wall whose top tread lands on the loft edge, a steel beam on two columns under the loft's open edges, and railings on the loft edge and the open side of the stair. The front and left walls are cut low, so both levels and the loft slab show.
 
 - Keep `L` from 250 to 300 and `H` near `2*L`. The stair takes `L/18` risers, rounded, and its treads fill the width beside the loft, so keep `W-M` at least `1.2*L` for treads 21 deep. The stair, its rail, the beam and the loft gap all follow `L`, so change `L`, never the stair alone. A stair whose top tread meets no floor is named in `problems`.
-- Furniture on the loft stands at height `L`. The room under the loft has 2.3 m of headroom below the beam: put dining, a desk or a sofa there, clear of the columns.
+- Furniture on the loft stands at height `L`. Mark the ground, loft and ceiling levels. The example has 2.3 m of headroom below the beam: put dining, a desk or a sofa there, clear of the columns.
 - Windows are at most 300 tall. For glass up a double-height wall, stack two windows with a 16 cm transom, as here.
 - Pin parts by name. The stair's pin sits on its middle tread. When a note offers a point, use that point; it shows clear of the parts in front.
 - For one room on one floor use `archetype-room`. For a section through a whole house use `archetype-house`.
@@ -23,7 +23,9 @@ const openings=[
 {name:"Entry",wall:"front",kind:"door",at:-150,width:90,height:210}];
 const slide=insert({kind:"slide"});
 const v=variables({}),m=v["layout.margin.side"],w=v["layout.region.body.w"],u=v["gap.group"],top=v["gap.section"],titleH=top+u;
-insert({kind:"text",parent:slide,textStyle:"title",text:"An oak stair rises to a sleeping loft over the dining table",box:{x:m,y:top,w,h:titleH}});
+insert({kind:"text",parent:slide,textStyle:"title",text:"An oak stair leads to the sleeping loft",box:{x:m,y:top,w,h:titleH}});
+const level=n=>(n/100).toFixed(2)+" m",area=a=>(a*D/10000).toFixed(1)+" m²";
+insert({kind:"text",parent:slide,textStyle:"body2",color:"text2",text:"Ground +0.00 m, "+area(W)+"     /     Loft +"+level(L)+", "+area(M)+"     /     Ceiling +"+level(H),box:{x:m,y:top+titleH,w,h:titleH}});
 const materials=[["Wall","f4ecdd"],["Floor","b99473",{pattern:{kind:"planks",pitch:20},roughness:0.66}],
 ["Ceiling","efe8dc"],["Dark","42281f",{roughness:0.5}],
 ["Glass","f7f8f6",{finish:"glass",roughness:0.08}],["Oak","875738",{pattern:{kind:"wood",pitch:30,strength:0.9,bump:0.18},roughness:0.56}],
@@ -86,9 +88,9 @@ add("Sofa","Fabric",{kind:"sofa",finishes:{base:"Dark",cushions:"Accent"}},[130,
 add("Coffee table","Dark",{kind:"coffeeTable",finishes:{top:"Oak"}},[130,-70,2]);
 add("Fig","Stone",{kind:"plant",finishes:{stem:"Dark",leaves:"Leaf",shoots:"Shoot"}},[280,-210,0]);
 const mid=Math.ceil(steps/2);
-const pins=[["Bed","Linen bed on the loft"],["Oak stair",steps+" oak treads up "+L/100+" m",[0,tread*(mid-0.5)-run/2,mid*L/steps]],["Tall window",H/100+" m of glass"],["Columns","Steel beam and columns"],["Table","Dining under the loft"],["Sofa","Linen sofa"]].map(([on,label,at])=>({on,label,...(at?{at:at.map(r)}:{})}));
+const pins=[["Bed","Linen bed on the loft"],["Oak stair",steps+" oak treads up "+L/100+" m",[0,tread*(mid-0.5)-run/2,mid*L/steps]],["Tall window","Two tiers of windows"],["Columns","Steel beam and columns"],["Table","Dining under the loft"],["Sofa","Linen sofa"]].map(([on,label,at])=>({on,label,...(at?{at:at.map(r)}:{})}));
 const dim=(a,b,value)=>({from:{on:"Floor slab",at:a},to:{on:"Floor slab",at:b},value,unit:"m",offset:20});
 const dimensions=[dim([-W/2,D/2+T,H+7],[W/2,D/2+T,H+7],W/100),dim([W/2+T,-D/2,H+7],[W/2+T,D/2,H+7],D/100)];
-insert({kind:"block",block:"figure",parent:slide,box:{x:m,y:top+titleH+u,w,h:v["layout.region.body.y"]+v["layout.region.body.h"]-top-titleH},parts,pins,camera:{azimuth:-110,elevation:32},
+insert({kind:"block",block:"figure",parent:slide,box:{x:m,y:top+2*titleH,w,h:v["layout.region.body.y"]+v["layout.region.body.h"]-top-2*titleH+u},parts,pins,camera:{azimuth:-110,elevation:32},
 studio:{materials,dimensions,ground:0.17,room:{sun:[1,-0.3,0.6],sky:2}}});
 ```

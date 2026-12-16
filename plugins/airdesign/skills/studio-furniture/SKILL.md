@@ -62,7 +62,7 @@ Set the part's `material` first. Override any listed surface in `shape.finishes`
 - `sofa` 280 × 98, seat at 42. Set `seats` (2 to 6 as space allows), `arms` (width of each, 18), `cushions` (0 to 2) and `chaise` ("left", "right" as seen from the front or "none"). The chaise extends 82 toward you. Keep the centre of the regular sofa at `at`. `armchair` 90 × 88 has one seat, 14 arms and at most one cushion. Both take base, seat, back and cushions finishes.
 - `chair` 48 × 52 × 82 and `stool` 42 × 65 take seat. Pair the chair with a 75 high table.
 - `coffeeTable` 92 × 36 and `diningTable` 180 × 90 × 75 take top. Use `form:"round"` or `form:"rectangle"`. Only rectangles take `depth`.
-- `bed` 180 × 200 × 107 takes base, headboard, pillows, shams, duvet and throw. Set mattress width and depth and headboard height. Leave 13 beyond each side and both ends for bedding and frame.
+- `bed` 180 × 200 × 107 takes base, headboard, pillows, shams, duvet and throw. Set mattress width and depth and headboard height. Leave 13 beyond each side and both ends for bedding and frame. For two bunks use one `{kind:"bed",bunk:true,width:90,depth:190,finishes:{base:"Oak",ladder:"Oak"}}`. Both mattresses share a footprint. Turn the end ladder toward the aisle. Keep the upper guard visible.
 - `rug` 324 × 224 × 2 takes binding. `curtain` 100 × 12 × 260 takes rail and 3 to 32 `pleats`.
 - `pendant` 52 × 120, `floorLamp` 46 × 155 and `tableLamp` 32 × 48 take shade. A pendant starts at the shade bottom and ends at the ceiling rose. Emission brightens the shade itself.
 - `plant` about 94 × 185 takes stem, leaves and shoots. The part material colours the pot.

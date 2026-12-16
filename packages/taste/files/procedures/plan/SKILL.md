@@ -11,7 +11,7 @@ For one plan skip the cover. Run the script below in `airdesign_execute`. Pick a
 - `apartment` has 70 m² clear. For a requested clear area pass `{clearArea:70}` with that number changed to the brief. For a footprint use `{lot:[L,D]}` including walls. Fix mismatches by resizing outlines. The dimension lines measure inside for one room, outside for a whole plan.
 - List inside corners anticlockwise, y down. The script's `R` takes x and y at top left, then width and depth. Walls run 0 down the left, 1 along the bottom, 2 up the right, 3 back across the top. Leave 0.1 m between rooms. Outer walls add 0.2 m each side unless you set `wall`. Use one outline for an open room. Name up to eight rooms. Tint with `public`, `sleep` or `wet`.
 - Measure openings from the start of each wall. List each once. `E` takes wall, offset, width and hinge. It swings from 'start' or 'end'. Add 'front' for an entry arrow or 'garage' for an overhead door. Use `N` with wall, offset and width for a window.
-- `F` takes kind, centre x and y, width, depth and clockwise turn in degrees. The car nose and stair ascent point up at 0°. A straight stair climbs right at 90°. The L stair turns right on a 1 m landing and continues in dashes past the cut. Check furniture, door swings, room labels and the route from entry to stair on a screenshot. Move the `mark` labels with your rooms or use the numbered fallback.
+- `F` takes kind, centre x and y, width, depth and clockwise turn in degrees. The car nose and stair ascent point up at 0°. A straight stair climbs right at 90°. The L stair turns right on a 1 m landing and continues in dashes past the cut. Check furniture, door swings, room labels and the route from entry to stair on a screenshot. Put a short name in each room. Move the `mark` labels into clear space away from openings and furniture. Keep the full names in the schedule.
 - `floorPlan({rooms,lot,street,party,clearArea,north,camera})` returns drawing paths and editable labels. Each key gives the inside size (maximum spans for irregular rooms) and area. For a room spread, `floorPlan({rooms,camera:[9.2,2.4,184]}).locator` gives paths and viewBox without dimensions. The camera looks clockwise from the right. Pass `north:true` only when north is up.
 
 ```js
@@ -61,14 +61,18 @@ if(garage){
 }else if(terrace){
  mark('Entry',1,.76);mark('Stair up',3.8,1.87);mark('Sitting room',2.05,2.9);
  mark('WC',a-.63,D-1.65);mark('Kitchen and dining',b,D-1.39);
-}else for(const f of M.keys)mark(f.code,f.x,f.y);
+}else {
+ mark('Living',8.97,1.65);mark('Kitchen',6.91,6.58);mark('Dining',8.85,6.58);
+ mark('Main',1.7,2.85);mark('Guest bedroom',2.13,6.65);
+ mark('Bath',4.63,5.88);mark('Entry hall',2.71,4.08);
+};
 T('FURNISHED PLAN',X,t,500,gold,'label');
 T((options.street?'Ground floor,':'Two bedrooms,')+'\n'+M.total+' m² clear',X,133,col,'text','title','left',0,144);
 const value=(f,k,I='text',A='body2')=>T(f,1640,k,160,I,A,'right');
 T('Room and inside size',X,302,346,gray);value('Clear m²',302,gray,'caption');
 let row=356,step=Math.min(98,474/M.keys.length);
 for(const f of M.keys){
- if(!options.street)T(f.code,X,row,50,gold,'label');const left=options.street?X:X+54;
+ const left=X;
  T(f.name,left,row,324,'text','body2');value(f.area.toFixed(2),row);
  T(f.size,left,row+31,330,gray);row+=step;
 };

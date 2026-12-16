@@ -7,7 +7,7 @@ description: "Run this for a section through a tube house or townhouse (nhà ố
 
 For a renovation pitch, run this script in one execute call on a new wide deck. Show the section on the first slide. Skip the cover. The example replaces only the starter title and subtitle. For a furnished plan use `plan`. For one room use `archetype-room`.
 
-Edit the first lines in metres. W and L give the lot width and depth. The street is left. The stair returns beside the lightwell (giếng trời). The small plan shows the cut between the two party walls. Each floors row gives the storey height, then short front and rear room names in English and Vietnamese. Match the furniture to the names if you change the use, for example to a garage (nhà xe). Treat unmeasured dimensions as proposals.
+Edit the first lines in metres. W and L give the lot width and depth. The street is left. The stair returns beside the lightwell (giếng trời). The small plan shows the cut between the two party walls. Each floors row gives the storey height, then short front and rear room names in English and Vietnamese. Match the furniture to the names if you change the use, for example to a garage (nhà xe). Draw the street and garden doors, windows and stair returns. Mark each level and give the front and rear floor areas, finishes and access beside the cut. Treat unmeasured dimensions as proposals.
 
 ```
 const W=4,L=16,garden=3,well=1.8;
@@ -44,7 +44,7 @@ path("M"+p(B,H+.23)+"L"+p(C,H+.23)+"L"+p(B,0)+"Z",fresh?"accent4+73":paper,"none
 box(B-.12,H+.17,well+.24,.09,paper,ink,2.5,"Skylight");
 for(const x of [B-.12,C])cut(x,H,.12,.17,"Curb");
 mark("Skylight",B+well/2,H+.7,160,gold,"label");
-mark("Lightwell   /   Giếng trời",B+well/2,H/2,350,gold,"label",-90);
+
 const seat=(x,y)=>{box(x,y,.53,.45,oak);box(x,y,.06,.86)};
 const table=(x,y,w)=>{for(const a of [x+.08,x+w-.14])box(a,y,.06,.74);box(x,y+.74,w,.08,oak)};
 const bed=(x,y)=>{box(x,y,.12,1,oak);box(x+.12,y+.12,2,.28,oak);box(x+.12,y+.4,2,.2);box(x+.16,y+.6,.48,.14);box(x+.79,y+.4,1.35,.25,"accent2+66")};
@@ -63,7 +63,12 @@ const sill=i==3&&x?1.1:i ? .78 : 0;
 if(sill)cut(x,z,.2,sill,"Sill");
 if(i==3&&x)continue;
 cut(x,z+2.5,.2,b-z-2.5,"Lintel");
-box(x+.05,z+sill,.1,2.5-sill,paper,ink,2.5,"Glazing");
+if(i)box(x+.05,z+sill,.1,2.5-sill,"accent2+76",ink,2.5,"Window");
+else{
+box(x+.05,z,.1,2.14,oak,ink,2,x?"Garden door":"Street door");
+box(x+.05,z+2.15,.1,.35,paper,ink,2,"Transom");
+line(x-.05,z+1,x+.25,z+1,gold,4)};
+
 line(x,z+2.15,x+.2,z+2.15,ink,3.5)};
 line(-.72,top,-.08,top);tick(-.54,top);
 mark(m(h),-1.75,z+h/2,120);
@@ -72,6 +77,14 @@ mark("0"+(i+1)+"  "+f,A/2+.1,b-.65,A*k-8,ink,"label");
 mark(v,A/2+.1,b-1.22,A*k-10);
 mark(r,(C+D)/2,b-.65,(D-C)*k-6,ink,"label");
 mark(u,(C+D)/2,b-1.22,(D-C)*k-6);
+if(i){
+for(const level of [z,z+1.02]){
+for(const [x,y] of [[A,B+.26],[C-.26,C]]){
+line(x,level,y,level,gray,1.8);
+paths.at(-1).dash="dash";
+}
+}
+}
 if(i<3){
 const a=A+2.43;
 cut(a,z+h/2-.16,B-a,.16,"Landing");
@@ -103,6 +116,7 @@ for(const x of [1.65,2.35])line(x,z+.18,x,z+.78,fine);
 line(C+.55,z,C+.55,z+1.29);line(C+2.6,z,C+2.6,z+1.29);line(C+.55,z+1.29,C+2.6,z+1.29);
 for(const x of [C+.72,C+1.53])box(x,z+.48,.65,.81,"accent2+75")};
 z=top};
+mark("Lightwell   /   Giếng trời",B+well/2,H/2,350,gold,"label",-90);
 cut(0,-.23,D,.23);
 cut(0,-.52,L,.29,"Ground");
 box(D,-.23,garden,.23,leaf,"none");
@@ -145,11 +159,13 @@ for(const x of [.25,L-.25])path("M"+p(x-.26,.8)+"L"+p(x+.26,.8)+"L"+p(x,1.4)+"Z"
 
 const side=(t,y,c=ink,a="body2",h=82)=>tag(t,1296,y,504,c,a,"left",h);
 side("TUBE HOUSE   /   "+W+" × "+L+" m",86,gold,"label",36);
-side("Daylight on\nevery landing",144,ink,"title",148);
-side("A "+well+" m lightwell brings daylight from the skylight to the living room.",316,ink,"body2",126);
-side("The kitchen opens onto a "+garden+" m rear garden. The drying yard above stays open to the sky.",454,ink,"body2",156);
+const area=length=>((W-.48)*(length-.2)).toFixed(1)+" m²";
+side("A stair beside\nthe lightwell",136,ink,"title",144);
+side("The flights turn on oak landings. A gallery behind the "+well+" m lightwell connects the rear rooms.",289,ink,"body2",152);
+side("Front bay   "+area(A)+"      Rear bay   "+area(D-C),455,gold,"label",42);
+side("Street and garden doors below, tall windows above. Terrazzo at entry, oak in the bedrooms.",506,ink,"caption",102);
 side("Nhà ống   /   Party walls on both sides",621,gold,"label",40);
-side("Renovation concept. Verify storey heights and openings on site.",902,gray,"caption",86);
+side("Dashed lines show the gallery beyond the cut. Confirm heights and openings on site.",902,gray,"caption",102);
 draw({parent:s,paths,name:"Party walls and section line"});
 paths.length=0;
 for(let i=0;i<2;i++)box(i,-.8,1,.16,i?paper:ink,ink,1);
