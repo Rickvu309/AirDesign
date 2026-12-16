@@ -5,10 +5,10 @@ description: "Run this to draw a room or home interior in 3D for a client: a liv
 
 # Room
 
-On a wide slide, lead with the full-height room. Keep the title and one note beside it. Run again with `eye=false` for the labelled dollhouse, or run only that for a single cutaway. Set `room` to "living", "bedroom", "kitchen" (island) or "dining". For new decks see `room-spreads`.
+For wet rooms or up to 10 m², run `small-room` facing the fixture wall. Otherwise lead with the full-height room on a wide slide. Run again with `eye=false` for the labelled dollhouse, or run only that for a single cutaway. Set `room` to "living", "bedroom", "kitchen" (island) or "dining". For new decks see `room-spreads`.
 
 - Use plan dimensions in cm. Facing a wall from inside, measure `at` right from centre. `near` cuts front and right.
-- Aim `camera.eye` from the opposite wall at one group. Check the edges, entry and pins. Move back before widening the lens.
+- Aim from opposite the group. For the back wall use `azimuth:-90` (+y), left 0, right 180. Check the edges, entry and pins.
 - Point `sun` at the window or set `skylight=true`. Walls and ceiling with `seen:false` still block light. See `studio-light`.
 - Centre each piece. Turn 0 faces -y, 90 faces +x. See `studio-furniture` and `studio-fixtures`.
 - Match labels and samples to `materials`. Try Japandi oak ad8963, flax e4dac8 and olive 777e5b or Indochine timber 432a22, ivory ecdebd and jade 216356.

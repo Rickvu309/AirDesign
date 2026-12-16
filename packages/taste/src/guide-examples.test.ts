@@ -94,6 +94,7 @@ describe("the scripts the guides show", () => {
       "room-spreads",
       "room-spreads",
       "room-spreads",
+      "small-room",
       "studio",
       "studio",
       "studio",

@@ -215,3 +215,44 @@ describe("handmade tile and patterned glass", () => {
     expect(edge({ pattern: { kind, pitch: kind === "reeded" ? 1 : 2.5 } })).toBeGreaterThan(clear * 4)
   })
 })
+
+it("shows distinct vertical flutes in front of a plain wall at eye level", () => {
+  const {
+    bitmap: { width, height, pixels },
+  } = rasterize(
+    readStudio({
+      camera: { eye: [0, -240, 125], azimuth: -90, elevation: 0, lens: 25 },
+      studio: {
+        materials: [
+          { name: "Plaster", finish: "stone" },
+          { name: "Pane", pattern: { kind: "fluted", pitch: 2.5 } },
+        ],
+        room: { sky: 2 },
+      },
+      parts: [
+        {
+          name: "Behind",
+          material: "Plaster",
+          shape: { kind: "box", size: [520, 10, 300], bevel: 0 },
+          at: [0, 120, 150],
+        },
+        { name: "Screen", material: "Pane", shape: { kind: "box", size: [140, 1, 200], bevel: 0 }, at: [0, 0, 105] },
+      ],
+    }),
+    "print",
+  )
+  const column = (x: number) => {
+    let green = 0
+    for (let y = Math.floor(height / 3); y < Math.floor(height / 3) + 100; y++)
+      green += pixels[(y * width + x) * 4 + 1]!
+    return green / 100
+  }
+  const pitch = (width * 25 * 2.5) / (36 * 239.5)
+  let visible = 0
+  for (let k = -20; k < 20; k++) {
+    const x = width / 2 + k * pitch
+    const band = Array.from({ length: Math.floor(pitch) }, (_, i) => column(Math.round(x) + i))
+    if (Math.max(...band) - Math.min(...band) > 13) visible++
+  }
+  expect(visible).toBeGreaterThan(34)
+}, 60_000)

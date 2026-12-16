@@ -5,6 +5,8 @@ description: "Run this for a material and finish board beside a 3D kitchen islan
 
 # Finish board
 
+For a wet room or up to 10 m² use `small-room` with `board=true` to show the whole fixture wall beside matching samples.
+
 Run this wide House example as one slide. Two figures share the same materials. Lay physical samples on the left, lit from one side with real thickness and a soft shadow, and show the island at eye level in the light from the side window. Keep existing branding with `variables({})` in a styled deck.
 
 ```

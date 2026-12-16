@@ -5,6 +5,8 @@ description: "Run this to fit kitchens, bathrooms, storage, doors, windows and s
 
 # Studio fixtures
 
+For a wet room or up to 10 m² run `small-room`. Its eye view frames the whole fixture wall.
+
 ## Seat three at the island
 
 Run this on a wide slide. Place stools on the overhang side. The drawers face the cook, who stands between the two worktops. Look from above to check appliance and aisle clearances.

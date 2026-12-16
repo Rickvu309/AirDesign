@@ -1,7 +1,16 @@
 import { counts } from "../../tree/index.js"
 import { pixel } from "./studio-depth.js"
 
-const bend = counts({ bendRatio: 0.5, reach: 3, full: 0.5, spread: 0.3, smear: 0.8, taps: 7, least: 1e-6 })
+const bend = counts({
+  bendRatio: 0.5,
+  reach: 3,
+  full: 0.5,
+  ribLoss: 0.4,
+  spread: 0.3,
+  smear: 0.8,
+  taps: 7,
+  least: 1e-6,
+})
 const slot = counts({
   at: 0,
   glass: 1,
@@ -55,7 +64,7 @@ export function refraction(width: number, height: number) {
       reflection[0]!,
       reflection[1]!,
       reflection[2]!,
-      passed,
+      passed * (1 - bend.ribLoss * lean),
       tintDepth,
       tilt[0] * scale,
       tilt[1] * scale,

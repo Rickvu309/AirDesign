@@ -277,23 +277,25 @@ function shade(
       const part = surfaceAt(glass),
         through = clear![part]!,
         { color, tint, darkest } = finishes[part]!
+      const rib = bender && bends.get(glass)
+      const pane = rib && lens ? stretchAt(lens, glassDepth[i]!) : 1
+      if (rib) perUnit = scale / pane
       const cosV = lit(
         glass,
         glassNormals[i * pixel.rgb]!,
         glassNormals[i * pixel.rgb + 1]!,
         glassNormals[i * pixel.rgb + 2]!,
-        wx,
-        wy,
+        rib && lens ? lens.center[0] + (sx - lens.center[0]) * pane : wx,
+        rib && lens ? lens.center[1] + (sy - lens.center[1]) * pane : wy,
         glassDepth[i]!,
         1,
       )
       const passed = through * (1 - surface.dielectric - (1 - surface.dielectric) * (1 - cosV) ** surface.fresnelPower)
       const tintDepth = 1 - through * Math.min(1, cosV)
-      const rib = bender && bends.get(glass)
       if (rib) {
         for (let j = 0; j < pixel.rgb; j++)
           reflected[j] = (body[j]! + shine[j]!) * (mark ? 1 - passed * mark.coverage : 1)
-        const distance = ids[i] ? (glassDepth[i]! - depth[i]!) * scale : Infinity
+        const distance = ids[i] ? ((glassDepth[i]! - depth[i]!) * scale) / pane : Infinity
         bender!.defer(
           i,
           glass,
@@ -302,7 +304,7 @@ function shade(
           tintDepth,
           [tiltX, tiltY],
           distance,
-          rib * scale,
+          (rib * scale) / pane,
           sheen && { sheen, wx, wy },
         )
         continue
