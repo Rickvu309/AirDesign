@@ -386,9 +386,18 @@ export function patternOf(pattern: Pattern, center: Point, axes: readonly [Point
     read(u, v, weight * (1 - blend), along, across, low)
     read(u, v, weight * blend, along, across, low + 1)
   }
-  const sample = (x: number, y: number, z: number, scale: number, nx: number, ny: number, nz: number) => {
-    const fade = (step: number) => smooth(clamp((step * fadeUnits * scale * nz - grid.minimum) / grid.fade))
-    const pixels = (step: number) => step * scale * Math.max(nz, grid.cutoff)
+  const sample = (
+    x: number,
+    y: number,
+    z: number,
+    scale: number,
+    facing: number,
+    nx: number,
+    ny: number,
+    nz: number,
+  ) => {
+    const fade = (step: number) => smooth(clamp((step * fadeUnits * scale * facing - grid.minimum) / grid.fade))
+    const pixels = (step: number) => step * scale * Math.max(facing, grid.cutoff)
     const dx = x - center[0],
       dy = y - center[1],
       dz = z - center[2]
