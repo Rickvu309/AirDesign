@@ -58,18 +58,18 @@ function stairSays(scene: Studio, world: Float64Array, all: readonly Flat[], cop
     world,
     own.filter(({ z }) => z > top - 1),
   )
-  const levels = [...new Set(own.map(({ z }) => z).filter((z) => z < top - 1))].toSorted((p, q) => q - p)
-  const lower = levels
-    .map((z) => ({
-      z,
-      at: centre(
-        world,
-        own.filter((flat) => Math.abs(flat.z - z) < 1),
-      ),
-    }))
-    .find(({ at }) => Math.hypot(at.x - tread.x, at.y - tread.y) > Math.min(tread.w, tread.d) / 2)
+  const lower = own
+    .filter(({ z }) => z < top - 1)
+    .toSorted((a, b) => b.z - a.z)
+    .find((flat) => {
+      const each = centre(world, [flat])
+      return Math.hypot(each.x - tread.x, each.y - tread.y) > Math.min(tread.w, tread.d) / 2
+    })
   if (!lower) return undefined
-  const below = lower.at
+  const below = centre(
+    world,
+    own.filter(({ z }) => Math.abs(z - lower.z) < 1),
+  )
   const step = Math.hypot(tread.x - below.x, tread.y - below.y)
   const [dx, dy] =
     Math.abs(tread.x - below.x) > Math.abs(tread.y - below.y)

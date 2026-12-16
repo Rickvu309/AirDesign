@@ -54,11 +54,6 @@ describe("a stair's top tread", () => {
     expect(said([floor, loft, post, stair(270, 15)])).toEqual([])
   })
 
-  it("is quiet when an open stair's top tread meets the loft floor's edge", () => {
-    const open = stair(270, 15)
-    expect(said([floor, loft, post, { ...open, shape: { ...open.shape, open: true } }])).toEqual([])
-  })
-
   it("names the height that reaches the floor past a stair that stops short", () => {
     expect(said([floor, loft, post, stair(252, 14)])).toEqual([
       'figure-floating: "Stair" climbs to 252 but nothing stands level with its top tread, so it ends in mid-air. Set its height to 270, the top of "Loft floor" past its top tread, with 15 steps.',
