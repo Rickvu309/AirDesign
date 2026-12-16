@@ -1,22 +1,22 @@
 ---
 name: home
-description: "Run this for a whole apartment or house deck, a client presentation of several rooms of one home: one home description draws its plan with a camera marker, eye-level views, a dollhouse of the floor and a product list with the budget by room."
+description: "Run this for a whole apartment or house deck, a client presentation of several rooms of one home: one description draws its plan, eye-level views, a dollhouse and a product list with the budget by room."
 ---
 
 # Home
 
-Use a wide slide. Open with a full-height view from inside. The plan on the next slide marks where you stand. Run again after edits to update every view and price.
+Open with a full-height view from inside; the plan after it marks where you stand. Rerun after edits.
 
 Copy the `plan` helper unchanged above this script, from `const plan=` up to `const F=`.
 
-- `rooms`: corners in metres with y down, as on the `plan` page. Side `wall` 0 runs from corner 0 to corner 1. Doors and windows take `wall`, `at` (metres from the side's start) and `width`; windows also take `sill` and `height`, doors `hinge`. `floor` names a finish.
-- `finishes`: `[code, name, hex, more]`. A piece's `finish` and a room's `floor` name a code, such as WD-01, so the finish board and the rows use the same codes.
-- `pieces`: a `kind` from `studio-furniture` or `studio-fixtures`, its `room`, `at` in metres on the plan, `turn` in degrees and `shape` for its sizes in centimetres and its `finishes`. A `product` with `name`, `price` in `unit`, `quantity` and `picture` makes a `product-list` item, coded by its finish.
-- `views` in plan metres. Stand at `from`, look toward `to`. Aim across the window light. Check both ends of the sofa. For a dollhouse pass `{room}` to the local `figure` helper or `{}` for the whole floor.
-- Set `area` to the brief's m² including walls. Check the outlines before pricing.
+- `rooms`: outlines, doors and windows as on the `plan` page; windows also take `sill` and `height`. `floor` names a finish.
+- `finishes`: `[code, name, hex, more]`. A piece's `finish` and a room's `floor` name a code, so the finish board and the rows use the same codes.
+- `pieces`: a `kind` from `studio-furniture` or `studio-fixtures`, `room`, `at` in metres, `turn` and `shape` in cm with `finishes`. A `product` (`name`, `price` in `unit`, `quantity`, `picture`) makes a `product-list` row.
+- `views` in plan metres. Look from `from` toward `to`; the eye backs toward the wall behind, short of furniture. Aim across the window light. For a dollhouse pass `{room}` to the local `figure` helper or `{}` for the whole floor.
+- Set `area` to the brief's m² including walls.
 
 ```
-if (typeof plan!=='function') throw 'Copy the plan helper from the plan page, from const plan= up to const F=, above this script';
+if (typeof plan!=='function') throw 'Copy the plan helper from the plan page above this script';
 const drawn=plan;
 const home={area:70,unit:'Million VND',height:270,walls:'PL-01',
 finishes:[['PL-01','Warm white plaster','f4ecdd'],['WD-01','Oiled oak boards','c49a6c',{pattern:{kind:'planks',pitch:18}}],['TL-01','Pale stone tile','e4e2dc',{pattern:{kind:'tile',pitch:30}}],['WD-02','Walnut veneer','71442f',{pattern:{kind:'wood',pitch:30,strength:.9}}],['FB-01','Cream linen','d6c5ad',{pattern:{kind:'fabric',pitch:1.6,strength:.5,bump:.55}}],['RG-01','Wool rug','e2d3ba',{pattern:{kind:'fabric',pitch:2.1,strength:.6,bump:.6}}],['ST-01','Travertine','ddc9aa',{pattern:{kind:'stone',pitch:3.2}}],['LT-01','Chestnut leather','7a3d24'],['DK-01','Dark bronze','42281f'],['GL-01','Clear glass','f7f8f6',{finish:'glass',roughness:.08}],['SH-01','Paper shade','fff2db',{emission:.6}],['LF-01','Leaf green','5f6b3a']],
@@ -43,15 +43,16 @@ pieces:[
 {kind:'wc',room:'Bathroom',at:[6.15,6.4],turn:180,finish:'ST-01',product:{name:'Wall-hung WC',price:9}},
 {kind:'basin',room:'Bathroom',at:[6.2,5.15],turn:90,finish:'ST-01',shape:{width:60},product:{name:'Stone basin',price:11}}],
 views:[{room:'Living',from:[3.82,.52],to:[7.42,2.18]}]};
-const S={sofa:[280,98],armchair:[90,88],coffeeTable:[92,60],diningTable:[180,90],bed:[180,200],rug:[324,224],plant:[60,60],wardrobe:[180,60],kitchen:[300,65],island:[210,95],shelf:[100,32],altar:[153,69],wc:[38,68],basin:[80,50],shower:[90,90]};
-const P={sofa:'sofa',armchair:'sofa',bed:'bed',coffeeTable:'table',diningTable:'dining',rug:'rug',plant:'plant',wardrobe:'wardrobe',shelf:'wardrobe',altar:'wardrobe',kitchen:'kitchen',island:'kitchen',wc:'wc',basin:'basin',shower:'shower'};
+const S={sofa:[280,98],armchair:[90,88],chair:[48,52],stool:[42,42],coffeeTable:[92,60],diningTable:[180,90],bed:[180,200],rug:[324,224],plant:[94,94],floorLamp:[46,46],wardrobe:[180,60],kitchen:[300,65],island:[210,95],shelf:[100,32],altar:[153,69],fridge:[80,70],oven:[60,58],washer:[60,60],wc:[38,68],basin:[80,50],shower:[90,90]};
 const named=home.pieces.map((p,i)=>({...p,name:p.product?.name??p.kind+' '+(i+1)}));
-const sized=p=>{const s=S[p.kind]??[60,60],w=p.shape?.width??s[0],d=p.shape?.form==='round'?w:p.shape?.depth??s[1],e=p.kind==='bed'?26:0;return [(w+e)/100,(d+e)/100]};
-const planRooms=home.rooms.map(r=>({...r,furniture:named.filter(p=>p.room===r.name&&P[p.kind]).map(p=>({kind:P[p.kind],at:p.at,size:sized(p),turn:p.turn??0}))}));
+const sized=p=>{const s=S[p.kind]??[60,60],f=p.shape?.form,o=f==='round'||p.kind==='coffeeTable'&&f!=='rectangle',w=p.shape?.width??(o&&p.kind==='diningTable'?110:s[0]),d=o||p.kind==='stool'?w:p.shape?.depth??s[1],e=p.kind==='bed'?26:0;return [(w+e)/100,(d+e)/100]};
+const planRooms=home.rooms.map(r=>({...r,furniture:named.filter(p=>p.room===r.name&&S[p.kind]).map(p=>({kind:p.kind,at:p.at,size:sized(p),turn:p.turn??0}))}));
 const cm=([x,y])=>[Math.round(x*100),Math.round(-y*100)];
 const centi=o=>Object.fromEntries(Object.entries(o).map(([k,x])=>[k,k!=='wall'&&typeof x==='number'?Math.round(x*100):x]));
+const stand=v=>{const o=home.rooms.find(r=>r.name===v.room).outline,[a,b]=v.to,n=Math.hypot(v.from[0]-a,v.from[1]-b),x=(v.from[0]-a)/n,y=(v.from[1]-b)/n;let h=1/0;o.forEach((p,i)=>{const q=o[(i+1)%o.length],e=q[0]-p[0],f=q[1]-p[1],k=x*f-y*e,s=((p[0]-a)*f-(p[1]-b)*e)/k,w=((p[0]-a)*y-(p[1]-b)*x)/k;if(k&&s>0&&w>=0&&w<=1)h=Math.min(h,s)});for(const p of home.pieces.filter(p=>p.room===v.room&&S[p.kind]&&p.kind!=='rug')){const c=(p.at[0]-a)*x+(p.at[1]-b)*y,r=Math.max(...sized(p))/2+.1;if(c>n&&Math.abs((p.at[0]-a)*y-(p.at[1]-b)*x)<r)h=Math.min(h,c-r+.5)};const t=Math.max(n,h-.5);return {...v,from:[a+x*t,b+y*t]}};
+home.views=home.views.map(stand);
 const look=home.views[0],M=drawn(planRooms,{camera:[...look.from,Math.atan2(look.to[1]-look.from[1],look.to[0]-look.from[0])*180/Math.PI]});
-if (Math.abs(M.footprint.area-home.area)>home.area*.05) throw 'The plan covers '+M.footprint.area+' m² and the brief asks for '+home.area+' m²: resize the outlines before building';
+if (Math.abs(M.footprint.area-home.area)>home.area*.05) throw 'The plan covers '+M.footprint.area+' m² and the brief asks for '+home.area+' m²: resize the outlines';
 const shell=home.rooms.map(r=>({name:r.name,outline:r.outline.map(cm),doors:(r.doors??[]).map(({name,...d},i)=>({...centi(d),into:M.swings.filter(s=>s.room===r.name)[i].into})),windows:(r.windows??[]).map(centi)}));
 const materials=home.finishes.map(([name,label,color,more])=>({name,color:'#'+color,roughness:.9,...more}));
 const azimuthOf=v=>Math.atan2(v.to[1]-v.from[1],v.from[0]-v.to[0])*180/Math.PI;
@@ -67,7 +68,7 @@ parts.push({name:r.name+' ceiling',material:home.walls,seen:!!view,at:[0,0,home.
 if (cut!==undefined) parts.push({name:'Full walls',material:home.walls,seen:false,shape:rooms});
 for (const p of named.filter(p=>show.includes(p.room))) parts.push({name:p.name,material:p.finish,at:[...cm(p.at),p.kind==='pendant'?home.height-120:0],rotate:[0,0,-(p.turn??0)],shape:{kind:p.kind,...p.shape}});
 const pins=view?[]:named.filter(p=>p.product&&show.includes(p.room)&&p.kind!=='rug').slice(0,4).map(p=>({on:p.name,label:p.finish+'  '+p.name}));
-const camera=view?{eye:[...cm(view.from),126],azimuth:azimuthOf(view),elevation:10,lens:27}:{azimuth:-55,elevation:room?38:48};
+const camera=view?{eye:[...cm(view.from),122],azimuth:azimuthOf(view),elevation:9,lens:M.areas[view.room]>10?25:20}:{azimuth:-55,elevation:room?38:48};
 return {parts,pins,camera,studio:{materials,room:{sun:[-.12,1,.64],sky:2},exposure:1.04}};
 };
 const items=named.filter(p=>p.product).map(p=>({room:p.room,name:p.name,code:p.finish,size:sized(p).map(n=>Math.round(n*100)).join(' x ')+' cm',quantity:p.product.quantity??1,price:p.product.price,...p.product.picture?{picture:p.product.picture}:{}}));
@@ -99,7 +100,7 @@ insert({kind:'block',block:'product-list',parent:cost,unit:home.unit,view:'rooms
 ({footprint:M.footprint.area,items});
 ```
 
-Draw one figure per run. For a dollhouse of the whole floor, keep everything above `const cover=` and end with:
+One figure per run. For a whole-floor dollhouse, keep the script above `const cover=` and end with:
 
 ```
 const two=insert({kind:'slide'});
