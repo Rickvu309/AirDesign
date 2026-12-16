@@ -7,9 +7,15 @@ description: "Run these layouts for a project cover, a plan beside a room view, 
 
 Use House wide. On a new unbranded deck set the variables in the cover once. Keep existing colours and fonts with `variables({})`. For a plan or comparison set a short section at (120,76), a one-line title at (120,125) and start the body at 238. Write only client-facing words in text and table cells.
 
+## One home
+
+In `home` the room helper takes the name, zone, floor, left, top, right, bottom, door, window and label position. Use metres. Set mark to [x,y]. Use distinct short room names. Leave clear space for it. For an irregular room list inside corners anticlockwise with y down as in `plan`. A view looks from one point toward another in those same coordinates. Stand clear of the door swing. In a bunk room face the long side from across the room. Set `bunk:true` on the bed and give its base and ladder a wood finish. Edit the one description and rebuild all affected pages together.
+
+Use the piece helper with kind, room, centre in metres, finish code, shape in centimetres, clockwise turn, product name and price per unit. For multiples set quantity on the product. Read `kit/product-list` for pictures and pricing. Use at most five priced rooms plus the three allowances per budget. For more, group the fees, works and reserve on a separate cost summary. Keep the same finish code on the board. Attach the cost to the piece once.
+
 ## Cover
 
-Open with the room at eye level. In `archetype-room` keep the script through `const studio=` with `eye=true`. Replace the rest with this helper and add `const first=cover({camera,studio,parts},"Willow House","Tây Hồ, Hà Nội","Two bedrooms")`. With `home`, replace its cover from `const cover=` up to `const one=` and use the local `figure` helper with `{room:view.room,view}` to supply the first argument. Keep the 3:2 image full height. Use a short project name and put any spending limit in the brief. For another angle read `get({target}).origin.props`.
+Open with the room at eye level. In `archetype-room` keep the script through `const studio=` with `eye=true`. Replace the rest with this helper and add `const first=cover({camera,studio,parts},"Willow House","Tây Hồ, Hà Nội","Two bedrooms")`. For several rooms keep the `home` cover and its camera marker. Keep the 3:2 image full height. Use a short project name and put any spending limit in the brief. For another angle read `get({target}).origin.props`.
 
 ```
 const cover=({camera,studio,parts},name,place,brief)=>{
@@ -28,9 +34,9 @@ return slide;
 
 ## Plan beside the room
 
-Reuse the furnished drawing from `plan`. Keep the full plan with dimensions for its own page. Here use just its walls, openings and furniture centred in the left column, preserving scale. Add an ochre dot and pale fan in plan coordinates from the eye toward the seat. Convert centimetres to metres and reverse y for a plan with y down. Place a second view of the same room on the right. Keep labels outside. Name one clear path through the room.
+Reuse the furnished drawing from `plan`. Keep the full plan with dimensions for its own page. Here use just its walls, openings and furniture centred in the left column, preserving scale. Use `floorPlan({rooms,camera:[x,y,angle]}).locator` for the drawing. The marker starts at the eye and looks clockwise from the right toward the seat. Convert centimetres to metres and reverse y for a plan with y down. Place a second view of the same room on the right. Keep labels outside. Name one clear path through the room.
 
-Pass the `spread` helper the locator drawing, room figure props, room name, title and note. Supply the drawing’s paths and viewBox (the plan helper returns it as `view`). Include the camera mark in the paths. Keep one scale by matching the locator box to the viewBox ratio.
+Pass the `spread` helper the locator drawing, room figure props, room name, title and note. The locator supplies paths and viewBox with the camera mark. Keep one scale by matching the locator box to the viewBox ratio.
 
 ```
 const spread=({paths,viewBox},{camera,parts,studio},room,title,note)=>{
@@ -72,7 +78,7 @@ return slide;
 
 ## Budget by room
 
-These figures show an illustrative allocation. Use the actual room names and costs. When the brief gives only a limit, propose a clearly labelled split within it and separate the reserve. Never present the limit as a quote. Use null for an unknown amount. Give known inclusions, exclusions and the pricing date. Tie the next decision to what still needs checking.
+These figures show an illustrative allocation. Use the actual room names and costs. When the brief gives only a limit, show a proposed split that adds to the limit. Name installation, design fees and reserve when included. Show the balance unallocated if prices are pending. Never present the limit as a quote. Use null for an unknown amount. Give known inclusions, exclusions and the pricing date. Tie the next decision to what still needs checking.
 
 ```
 const v=variables({});

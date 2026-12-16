@@ -5,15 +5,21 @@ description: "Read when the person asks for a multi-slide interior concept deck 
 
 # Interior concept
 
-**You own the view of this home.** Open inside it. Give the first room the full height of the slide. Use the same openings, furniture, finishes and room names on every page. Never put directions to the agent on a slide.
+**You own the view of this home.** Run `outline`. List the rooms the client wants to see. Count the pages before you draw. Keep the requested length. Put only words for the client on slides.
 
-1. Run `outline`. Keep the requested count. For four slides use a furnished room cover with the brief and limit, a mood board with the palette, the furnished plan with the camera marked, then allowances by room and a decision. For a board and a room only, go straight to those pages.
-2. Read `room-spreads` and `choose-style`. If `air-mode` lists `home`, start there so one description drives the plan, views and product rows. Read `archetype-room` for the shell, `studio-furniture` for the finished seating or bed, `studio-fixtures` for fitted pieces and `studio-light` for window light. For wet rooms or up to 10 m² run `small-room` facing the whole fixture wall. For larger rooms run `archetype-room` with `eye=true`. Use `camera.eye` and `studio.room` with sun through the window. Use the wide cover in `room-spreads` so the room fills three quarters of the slide. Keep the title short and set it beside the view with one note. Leave pins and dimensions for the dollhouse on a later page. If asked for just a cutaway, use `eye=false` alone.
-3. In a longer proposal add who lives here and what needs to change. Give the spending limit early if supplied. Describe unmeasured layouts as concepts. Never invent a survey, quote or household routine.
-4. Run `mood-board` for one direction. Use the person's images or the 3D still life. Carry those finishes into the rooms.
-5. Read `plan` for the furnished layout. If a second angle helps, pair it with the locator in `room-spreads`. Walk from the entrance to a seat. Show each requested room. For renovations with a site photo use the matched before and after there.
-6. Set `board=true` in `small-room` or run `finish-board` for coded, textured samples. Keep those codes on drawings and product rows.
-7. For priced products check `kit` for a product list. If available, reuse its items with `view:"rooms"` for the budget. For allowances or without that block, use the table in `room-spreads`. Read `recompute-totals` and `end-on-the-ask`. Close with the next decision and any known milestones.
-8. Run `check-slide` on every page, then `final-check`. Check the cover and plan against each other, including which side the window is on. Remove any unused title slide.
+## Several rooms or a whole apartment
 
-**Reply:** Name the direction, the views and the decision. Flag any missing measurements, photos or prices.
+**Read `home` now. Run its script once, then execute every returned `next` script separately.** This gives each room its own eye-level picture and key plan, all from the same furniture and openings. Finish those pictures before adding boards.
+
+- Open inside the first room. Give the project, location, direction and limit where known. Follow with the dimensioned plan, the remaining rooms and the budget. For four pages use the living room, plan, bedroom and budget. If the client asks for more rooms than fit, pair two views on one page with their key plans.
+- Adapt the outlines, windows and pieces to this home. Keep names, materials and finish codes identical across views. Use `studio-furniture` for seating and beds, including a bunk with its ladder. For a loft read `archetype-loft`. For a section read `archetype-house`.
+- Put names on the `plan` itself and show areas. Check the total against the brief. Distinguish the footprint from clear floor area. Label unmeasured layouts as concepts.
+- Carry the same items into `kit/product-list`. Reconcile the entire limit with room costs, works, fees and reserve. Label proposals as allowances. Leave missing quotes open. Read `recompute-totals`. Close with what to approve and what needs measuring.
+
+## One room or a board
+
+Use `small-room` for wet rooms or up to 10 m² and `archetype-room` otherwise. Use `studio-light` for the window and `studio-fixtures` for fittings. Keep a requested cutaway. Use `room-spreads` for a cover, matched site photo and proposal, or a room beside its key plan. Run `mood-board` with the client's pictures or a 3D material study. Run `finish-board` for textured samples with codes beside the matching joinery.
+
+Run `check-slide` and `final-check`. Inspect each room next to the plan. Check which wall has the window, which way the bed faces and where the door swings. Fix any empty view or blocked camera. Remove the starter slide.
+
+**Reply:** Name the direction, the views and the decision. Flag missing measurements, photos or prices.

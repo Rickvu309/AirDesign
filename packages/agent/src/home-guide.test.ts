@@ -160,28 +160,53 @@ describe("the home page", () => {
       expect(created.ok, JSON.stringify(created.fields).slice(0, 400)).toBe(true)
       const run = (script: string, once: string) =>
         callTool("airdesign_execute", { deck: created.fields.deck, script }, { ...session, once }, host)
-      const bare = await run(fenced("home"), "home-bare")
-      expect(JSON.stringify(bare.fields)).toContain("Copy the plan helper from the plan page")
       const off = await run(`${helper()}\n${fenced("home").replace("area:70", "area:90")}`, "home-off")
       expect(JSON.stringify(off.fields)).toContain("The plan covers 70 m² and the brief asks for 90 m²")
-      const made = await run(`${helper()}\n${fenced("home")}`, "home-made")
+      const over = await run(fenced("home").replace("limit:600", "limit:300"), "over")
+      expect(JSON.stringify(over.fields)).toContain("Over limit by 150.7")
+      const made = await run(fenced("home"), "home-made")
       expect(made.ok, JSON.stringify(made.fields).slice(0, 1200)).toBe(true)
       expect(made.fields.problems, JSON.stringify(made.fields.problems)).toEqual([])
-      const { footprint, items } = made.fields.result as {
+      const { footprint, items, next } = made.fields.result as {
         footprint: number
+        next: string[]
         items: { room: string; price: number; quantity: number }[]
       }
       expect(footprint).toBe(70)
+      expect(next).toHaveLength(3)
+      expect(items.reduce((sum, item) => sum + item.price * item.quantity, 0)).toBeCloseTo(600)
       const living = items.filter((item) => item.room === "Living")
       expect(living.reduce((sum, item) => sum + item.price * item.quantity, 0)).toBeCloseTo(107.7)
-      const first = await run('get({target:get().slides.at(-3)}).nodes.find(n=>n.kind==="picture").box', "home-first")
+      const first = await run('get({target:get().slides.at(-6)}).nodes.find(n=>n.kind==="picture").box', "home-first")
       expect(first.ok).toBe(true)
       const picture = first.fields.result as { w: number; h: number }
       expect(picture.w * picture.h).toBeGreaterThan(1920 * 1080 * 0.75)
-      const plan = await run("get({target:get().slides.at(-2)}).nodes.map(n=>n.text).filter(Boolean)", "home-plan")
+      const keys = await run(
+        "get().slides.slice(-6,-1).map(target=>get({target}).nodes.filter(n=>n.kind==='path').length)",
+        "keys",
+      )
+      expect((keys.fields.result as number[]).every((count) => count > 0)).toBe(true)
+      const plan = await run("get({target:get().slides.at(-5)}).nodes.map(n=>n.text).filter(Boolean)", "home-plan")
       expect(JSON.stringify(plan.fields.result)).toContain("Main bedroom")
       const read = await run("get({target:get().slides.at(-1)})", "home-read")
       expect(JSON.stringify(read.fields.result)).toContain("product-list")
+      const budget = await run("get({target:get().slides.at(-1)}).nodes.map(n=>n.text).filter(Boolean)", "budget")
+      expect(budget.fields.result).toEqual(
+        expect.arrayContaining(["**Design fee**", "**Works**", "**Reserve**", "**600.0**"]),
+      )
+      const bedroom = await run(next[1]!, "bedroom")
+      expect(bedroom.ok, JSON.stringify(bedroom.fields).slice(0, 600)).toBe(true)
+      expect(bedroom.fields.problems).toEqual([])
+      const props = await run(
+        `const p=get({target:${JSON.stringify(bedroom.fields.result)}}).origin.props;
+        ({eye:p.camera.eye,room:p.parts[0].shape.show,pieces:p.parts.map(n=>n.name)})`,
+        "check-bedroom",
+      )
+      expect(props.fields.result).toMatchObject({
+        eye: expect.arrayContaining([122]),
+        room: ["Main bedroom"],
+        pieces: expect.arrayContaining(["Linen bed", "Walnut wardrobe"]),
+      })
     },
   )
 })

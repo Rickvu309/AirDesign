@@ -35,6 +35,9 @@ async function drawn(code: string) {
   const made = await run(code)
   expect(made.ok, JSON.stringify(made.fields).slice(0, 900)).toBe(true)
   expect(made.fields.problems).toEqual([])
+  const words = await run("get({target:get().slides.at(-1)}).nodes.map(n=>n.text).filter(Boolean)")
+  expect(words.fields.result).toContainEqual(expect.stringMatching(/Loft .*\+\d+\.\d{2} m/))
+  expect(JSON.stringify(words.fields.result)).toContain("m²")
   const read = await run(`
     const props = get({target:${JSON.stringify(made.fields.result)}}).origin.props;
     ({parts: props.parts, pins: props.pins.map(pin => pin.on), at: props.pins.find(pin => pin.on === "Oak stair")?.at})
