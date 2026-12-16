@@ -4,6 +4,9 @@ const symbols = [
   "plant",
   "bed",
   "sofa",
+  "armchair",
+  "chair",
+  "stool",
   "dining",
   "table",
   "kitchen",
@@ -12,10 +15,23 @@ const symbols = [
   "shower",
   "wardrobe",
   "desk",
+  "appliance",
+  "lamp",
   "car",
   "stair",
   "stairL",
 ] as const
+const sameAs: Readonly<Record<string, (typeof symbols)[number]>> = {
+  coffeeTable: "table",
+  diningTable: "table",
+  island: "kitchen",
+  shelf: "wardrobe",
+  altar: "wardrobe",
+  fridge: "appliance",
+  oven: "appliance",
+  washer: "appliance",
+  floorLamp: "lamp",
+}
 
 export class PlanError extends Error {
   readonly field: string
@@ -109,7 +125,11 @@ function room(value: unknown, index: number) {
   const furniture = list(r.furniture, key + ".furniture").map((item, i) => {
     const field = key + ".furniture[" + String(i) + "]"
     const piece = object(item, field),
-      kind = choice(piece.kind, symbols, field + ".kind")
+      kind = choice(
+        typeof piece.kind === "string" && Object.hasOwn(sameAs, piece.kind) ? sameAs[piece.kind] : piece.kind,
+        symbols,
+        field + ".kind",
+      )
     const size = point(piece.size, field + ".size", 0.01)
     if (kind === "stairL" && Math.min(...size) < 1.8)
       throw new PlanError(field + ".size", "Give the L stair at least 1.8 m each way for a 1 m landing.")

@@ -180,10 +180,11 @@ export function symbol(drawing: Drawing, piece: Piece) {
         [-x - 0.05, fold],
       ])
     }
-    case "sofa": {
+    case "sofa":
+    case "armchair": {
       const arm = Math.min(0.16, w * 0.12),
         back = Math.min(0.24, d * 0.32),
-        seats = w > 2 ? 3 : w > 1 ? 2 : 1,
+        seats = kind === "armchair" ? 1 : w > 2 ? 3 : w > 1 ? 2 : 1,
         pitch = (w - arm * 2) / seats
       rect(x, y, w, d)
       rect(x, y, arm, d)
@@ -192,6 +193,20 @@ export function symbol(drawing: Drawing, piece: Piece) {
       for (let i = 0; i < seats; i++) rect(x + arm + i * pitch + 0.03, y + back + 0.04, pitch - 0.06, d - back - 0.1)
       return
     }
+    case "chair":
+      rect(x, y, w, d)
+      return rect(x, y, w, Math.min(0.08, d * 0.18), wood)
+    case "stool":
+      return oval(0, 0, w / 2, d / 2)
+    case "appliance":
+      rect(x, y, w, d)
+      return path([
+        [x, y],
+        [-x, -y],
+      ])
+    case "lamp":
+      oval(0, 0, w / 2, d / 2)
+      return oval(0, 0, w / 5, d / 5, wood)
     case "table":
     case "dining":
       oval(0, 0, w / 2, d / 2)
