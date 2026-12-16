@@ -34,7 +34,7 @@ export const opening: Build = ({ kind, width, depth, height, size, many, pick, b
   }
 }
 
-export const stair: Build = ({ width, size, many, pick, box }) => {
+export const stair: Build = ({ width, size, many, pick, yes, box }) => {
   const c = design.steps,
     w = width(),
     n = many("steps", c.risers, c.fewest, c.most)
@@ -45,6 +45,7 @@ export const stair: Build = ({ width, size, many, pick, box }) => {
     bend = turn === "straight" ? n : Math.floor(n / 2)
   const sign = turn === "left" ? -1 : 1
   const run = bend * d + (bend === n ? 0 : w)
+  const open = yes("open", false)
   for (let i = 0; i < n; i++) {
     const landing = i === bend,
       across = i > bend
@@ -53,7 +54,16 @@ export const stair: Build = ({ width, size, many, pick, box }) => {
     const a = across ? d : w,
       b = i >= bend ? w : d
     const level = (i + 1) * rise - c.nosing
-    box("", [x, y, level / 2], [a, b, level])
+    if (!open || landing) box("", [x, y, level / 2], [a, b, level])
+    else {
+      const low = Math.max(0, level - c.string)
+      for (const side of sides) {
+        const at: [number, number, number] = across
+          ? [x, y + (side * (b - c.stringer)) / 2, (low + level) / 2]
+          : [x + (side * (a - c.stringer)) / 2, y, (low + level) / 2]
+        box("stringers", at, across ? [a, c.stringer, level - low] : [c.stringer, b, level - low])
+      }
+    }
     box("treads", [x, y, level + c.nosing / 2], [a - (across ? 1 : 0), b - (landing || across ? 0 : 1), c.nosing])
   }
 }
