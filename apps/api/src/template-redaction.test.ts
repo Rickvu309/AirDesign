@@ -403,8 +403,8 @@ describe("the model spend of making a template", () => {
     const most = model.asked.reduce(
       (total, call) =>
         total +
-        (doom.bytesOf(call.system) + doom.bytesOf(call.user) + doom.bytesOf(JSON.stringify(call.schema))) * 2_000 +
-        call.max_tokens * 10_000,
+        (doom.bytesOf(call.system) + doom.bytesOf(call.user) + doom.bytesOf(JSON.stringify(call.schema))) * 4_000 +
+        call.max_tokens * 20_000,
       0,
     )
     const used = (await readUsage(db, one, at)).used * 1e9

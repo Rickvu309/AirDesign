@@ -24,7 +24,7 @@ const screenshotted = {
   type: "tool_result",
   tool_use_id: read.id,
   content: [
-    { type: "text", text: `Slide 1 (256) at revision 4: ${"y".repeat(1_200_000)}` },
+    { type: "text", text: `Slide 1 (256) at revision 4: ${"y".repeat(600_000)}` },
     { type: "image", source: { type: "base64", media_type: "image/jpeg", data } },
   ],
 }
@@ -109,7 +109,7 @@ it("sends a read's screenshot to the model, holds a screenshot's token ceiling a
   const words = bytesOf(JSON.stringify(messages)) - data.length + screenshotTokenCeiling
   const input = bytesOf(airaSystem(deck)) + bytesOf(JSON.stringify(airaTools)) + words + 64
   const held = await admin.query<{ ceiling: string }>("select ceiling from session.aira_turn where email = $1", [email])
-  expect(Number(held.rows[0]?.ceiling)).toBe(input * 2_000 + airaMaxTokens * 10_000)
+  expect(Number(held.rows[0]?.ceiling)).toBe(input * 4_000 + airaMaxTokens * 20_000)
   const long = [
     ...messages.slice(0, -1),
     { role: "user", content: [{ ...screenshotted, content: [{ type: "text", text: "x".repeat(airaBodyCap) }] }] },

@@ -18,8 +18,8 @@ import { DeckListen, openPool, type Mail, type Sql } from "./index.js"
 const vietnam = { [countryHeader]: "VN" }
 const deck = "replicadeck"
 const asked = [{ role: "user", content: "How should slide two open?" }]
-const turnCharge = 1_904_000
-const stoppedCharge = 412 * 2_000 + airaMaxTokens * 10_000 + 200 * 2_500 + 100 * 100
+const turnCharge = 3_808_000
+const stoppedCharge = 412 * 4_000 + airaMaxTokens * 20_000 + 200 * 5_000 + 100 * 200
 const wednesday = Date.UTC(2026, 10, 11, 12)
 const toolLimit = "Ninety tool calls in five minutes. The next tool call can run in 300 seconds."
 const turnLimit = "One hundred twenty turns in five minutes. The next turn can start in 300 seconds."
