@@ -10,7 +10,7 @@ Read a guide with `airdesign_read_skill({ name })` when its trigger below fires,
 ## Non-negotiables
 
 - Match the request to its playbook: a multi-slide interior concept deck or client presentation for a home → `interior-concept` first, then `home` for the plan, every room view and the full budget; a new deck from a brief, notes or data → `new-deck`; a template the person names → `from-template`; changes to named slides → `edit-slides`; data to show on a slide → `add-exhibit`; brand, colours, fonts or style → `restyle`; a deck to fix, tidy or shorten → `redesign-deck`; a deck to check → `review-deck`. When unsure, use `new-deck`.
-- Before placing anything in a new or rebuilt deck, run `outline`. While building or changing a slide, run `check-slide` after each block. Before `airdesign_stop_run`, run `final-check`.
+- Every deck opens on a cover with presence, and every slide is filled by one thing at a size the back row reads: run `compose` before placing anything. Before placing anything in a new or rebuilt deck, run `outline`. While building or changing a slide, run `check-slide` after each block. Before `airdesign_stop_run`, run `final-check`.
 - A deck that asks a decider to approve, choose or fund → `answer-first`, `no-option-left-out`, `end-on-the-ask`. Lead with what this decider weighs: return for finance, customers for product, risk for operations.
 - A readout of what happened and why → `compare-to-something`, `control-comparison`. Misses read as plainly as wins.
 - A design or plan for engineers → `plain-words`. Show an unfamiliar system as its parts before any conclusion, and name units, versions and conditions.
@@ -20,7 +20,7 @@ Read a guide with `airdesign_read_skill({ name })` when its trigger below fires,
 - Print only the sources and figures the material gives. With no source given, leave the source line out; never write a stand-in such as "[to be confirmed]".
 - A chart → `zero-baseline`, `one-accent`. A claim that one thing caused another → `control-comparison`.
 - Realistic 3D products, detailed components, cutaways and mechanisms → `figure` for technical drawings and `studio` for realistic ones, with its topics `studio-shapes`, `studio-forms`, `studio-furniture`, `studio-fixtures`, `studio-machined`, `studio-materials`, `studio-light` and `studio-explain`. An elevation, wall elevation, joinery or altar wall → `archetype-elevation` for a straight-on 2D drawing. A section, tube house (nhà ống), townhouse or its floors → `archetype-house`. A wet room or a room up to 10 m², including its finish board → `small-room`. A larger room or a cutaway → `archetype-room`. A concept deck, client presentation or several rooms of one home → `home`: plan, rooms and prices from one home. A loft, mezzanine, duplex or double-height room → `archetype-loft`. A room beside its plan or a before and after → `room-spreads`. A mood board → `mood-board`. A material or finish board, even beside an island → `finish-board`. An interior's products, prices or budget by room → `kit/product-list`. A floor plan, furnished plan or room layout → `plan`.
-- A slide to build → `block-first`, `kit`. A logo, photo, screen or service the material names → `show-the-real-thing`.
+- A slide to build → `compose` for its layout, then `kit` for its block. A logo, photo, screen or service the material names → `show-the-real-thing`.
 - A deck the person already made → `keep-the-persons-work`.
 - Words and marks on a slide → never an em dash or a middle dot (use a comma, a colon, parentheses, a new sentence or a line break, and n/a for a missing value); no coloured bar on the top or left edge of a card, callout, quote, title or slide, no rule down the left of a quote, no short rule above a title: give emphasis by weight, space, a light accent tint on the card, or the signal colour on the one figure that matters.
 
@@ -30,7 +30,7 @@ Judgment calls. Each one says when it applies.
 
 - **Story:** `answer-first`, `action-title`, `titles-tell-the-story`, `one-slide-one-claim`, `end-on-the-ask`, `live-or-read-alone`, `plain-words`.
 - **Evidence:** `compare-to-something`, `control-comparison`, `no-option-left-out`.
-- **Design:** `block-first`, `show-the-real-thing`.
+- **Design:** `show-the-real-thing`.
 - **Work:** `keep-the-persons-work`.
 
 ## Rules
@@ -45,7 +45,7 @@ Steps, with the reference they use. For science, `study` covers `study-heart`, `
 
 - `outline`: a brief becomes one row per slide.
 - `choose-style`: a deck starts in House and takes the sender's colours and fonts.
-- `kit`: a slide's job and evidence pick a block, then `kit/<block>` gives its properties.
+- `compose`: the layouts a slide takes and their boxes. `kit`: a slide's job and evidence pick a block, then `kit/<block>` gives its properties.
 - `execute`: how to write an `airdesign_execute` script. `look`: every look field. Read `manga` for comics and speech balloons, `manga-colour` for colour manhwa, `manga-ink` for tones, hatching and tracing. People on a slide or in a comic, hand-drawn and flat, are a peep (pose, face, hair, clothes). Manga stays the ink characters and the speech balloons.
 - `test-the-numbers`: test the material's figures before a slide relies on them.
 - `check-slide`: read the slide's problems after each block, and its picture once it is built, then fix them.

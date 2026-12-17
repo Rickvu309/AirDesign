@@ -20,6 +20,8 @@
     "plugins/airdesign/skills/plan/SKILL.md",
     "packages/taste/files/procedures/home/SKILL.md",
     "plugins/airdesign/skills/home/SKILL.md",
+    "packages/taste/files/procedures/compose/SKILL.md",
+    "plugins/airdesign/skills/compose/SKILL.md",
     "dist",
     ".astro",
     "test-results",
