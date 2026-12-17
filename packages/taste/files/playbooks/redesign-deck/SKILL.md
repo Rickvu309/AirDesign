@@ -8,10 +8,10 @@ description: "Read when the person hands you an existing deck to fix, tidy, shor
 **You own the argument, and every figure stays.**
 
 1. Read the deck with `get()`. Recover its ask and its mode, and list every figure in it so none changes or goes missing by accident.
-2. Keep the deck's style unless it is broken. A broken one gets `choose-style`.
+2. Keep the deck's colours and fonts unless they are broken. A broken one gets `choose-style`.
 3. Run `outline` on what the deck says. A slide stays only if the story breaks without it; merge or cut the rest, and cut material that is merely interesting (`one-slide-one-claim`, `deck-length`).
 4. Move the answer to the front (`answer-first`). Rewrite label titles as claims (`action-title`) in `plain-words`. Turn a data dump into groups, each with what to do about it.
-5. Rebuild each slide with a `kit` block where one fits (`block-first`), and apply `recompute-totals`.
+5. Read `compose`. Rebuild each slide in one of its layouts with a `kit` block where one fits, open on a cover and vary the layouts, and apply `recompute-totals`.
 6. Run `check-slide` on each slide as you rebuild it, then check that every listed figure is still there.
 7. Run `final-check`.
 
