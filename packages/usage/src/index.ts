@@ -2,11 +2,11 @@ export const allowance = 4_000_000_000
 const searchFee = 10_000_000
 
 const listPrice = {
-  input: 2_000,
-  output: 10_000,
-  write5m: 2_500,
-  write1h: 4_000,
-  read: 100,
+  input: 4_000,
+  output: 20_000,
+  write5m: 5_000,
+  write1h: 8_000,
+  read: 200,
 } as const
 
 type OpenTurn = {

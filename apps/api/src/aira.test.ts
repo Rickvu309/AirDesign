@@ -19,7 +19,7 @@ const vietnam = { [countryHeader]: "VN" }
 const words = "How should slide two open?"
 const deck = "airadeck"
 const asked = [{ role: "user", content: words }]
-const turnCharge = 1_904_000
+const turnCharge = 3_808_000
 const answered = "Lead with the claim. Then show the evidence."
 const nano = 1_000_000_000
 const wednesday = Date.UTC(2026, 10, 11, 12)
@@ -75,7 +75,7 @@ beforeAll(async () => {
   const chosenServed = await serveWith(listen, deck, {
     on: true,
     key: fakeKey,
-    model: "claude-opus-5-5",
+    model: "claude-sonnet-5-5",
     effort: "high",
   })
   main = served.base
@@ -161,7 +161,7 @@ async function turnsOf(email: string): Promise<TurnRow[]> {
 
 function heldCeiling(messages: unknown): number {
   const input = bytesOf(airaSystem(deck)) + bytesOf(JSON.stringify(airaTools)) + bytesOf(JSON.stringify(messages)) + 64
-  return input * 2_000 + airaMaxTokens * 10_000
+  return input * 4_000 + airaMaxTokens * 20_000
 }
 
 function userId(email: string): string {
@@ -217,7 +217,7 @@ describe("POST /aira/turn settles a model turn once", () => {
     const account = await signIn()
     replay.play({ name: "dropped.sse" })
     const reply = await turn(account)
-    const charged = 412 * 2_000 + airaMaxTokens * 10_000 + 200 * 2_500 + 100 * 100
+    const charged = 412 * 4_000 + airaMaxTokens * 20_000 + 200 * 5_000 + 100 * 200
     expect(reply.status).toBe(200)
     expect(endOf(reply)).toMatchObject({ ok: false, refusal: "dropped", usage: { used: charged / nano } })
     expect(await ledgerOf(account.email)).toMatchObject({ spent: String(charged), hold: "0", turn: null })
@@ -433,13 +433,13 @@ describe("POST /aira/turn pins the call and logs no person data", () => {
     expect(sent?.key).toBe(fakeKey)
     expect(JSON.stringify(sent?.call.tools)).not.toMatch(/"\$ref"|"\$defs"/)
     expect(sent?.call).toEqual({
-      model: "claude-sonnet-5-5",
+      model: "claude-opus-5-5",
       max_tokens: 32_000,
       system: airaSystem(deck),
       tools: airaTools,
       messages: asked,
       metadata: { user_id: userId(account.email) },
-      output_config: { effort: "low" },
+      output_config: { effort: "medium" },
     })
     expect(sent?.call.metadata.user_id).not.toContain(account.email)
     const [row] = await turnsOf(account.email)
@@ -454,11 +454,11 @@ describe("POST /aira/turn pins the call and logs no person data", () => {
 })
 
 describe("POST /aira/turn asks for the model and effort its settings choose", () => {
-  it("sends the chosen model and effort instead of Sonnet 5.5 at low", async () => {
+  it("sends the chosen model and effort instead of Opus 5.5 at medium", async () => {
     const account = await signIn()
     const reply = await turn(account, { deck, messages: asked }, vietnam, chosen)
     expect(reply.status).toBe(200)
-    expect(replay.calls.at(-1)?.call).toMatchObject({ model: "claude-opus-5-5", output_config: { effort: "high" } })
+    expect(replay.calls.at(-1)?.call).toMatchObject({ model: "claude-sonnet-5-5", output_config: { effort: "high" } })
   })
 })
 

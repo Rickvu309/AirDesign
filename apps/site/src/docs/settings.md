@@ -212,8 +212,8 @@ A secret that turns each account into an id, sent instead of the address to the 
 
 The Claude model Aira uses.
 
-- Value: a Claude model id, such as `claude-opus-5-5`.
-- Default: `claude-sonnet-5-5`.
+- Value: a Claude model id, such as `claude-sonnet-5-5`.
+- Default: `claude-opus-5-5`.
 
 ### ANTHROPIC_BASE_URL
 

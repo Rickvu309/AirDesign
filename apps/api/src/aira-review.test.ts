@@ -91,7 +91,7 @@ it("opens a fresh high-effort review turn and charges the reported usage", async
       ],
     },
   ])
-  await charged(email, 1_904_000, "settled")
+  await charged(email, 3_808_000, "settled")
 })
 
 it("stops a review by the exchange ask and charges the stopped call once", async () => {
@@ -106,7 +106,7 @@ it("stops a review by the exchange ask and charges the stopped call once", async
     expect(replay.calls.at(-1)?.signal.aborted).toBe(true)
     expect((await pending).text).toContain('"refusal":"dropped"')
     expect((await stop()).status).toBe(200)
-    const spent = 412 * 2_000 + airaMaxTokens * 10_000 + 200 * 2_500 + 100 * 100
+    const spent = 412 * 4_000 + airaMaxTokens * 20_000 + 200 * 5_000 + 100 * 200
     await charged(email, spent, "dropped")
   } finally {
     replay.release()

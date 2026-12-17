@@ -18,8 +18,8 @@ import { DeckListen, openPool, type Mail, type Sql } from "./index.js"
 const vietnam = { [countryHeader]: "VN" }
 const deck = "airadeck"
 const asked = [{ role: "user", content: "How should slide two open?" }]
-const turnCharge = 1_904_000
-const stoppedCharge = 412 * 2_000 + airaMaxTokens * 10_000 + 200 * 2_500 + 100 * 100
+const turnCharge = 3_808_000
+const stoppedCharge = 412 * 4_000 + airaMaxTokens * 20_000 + 200 * 5_000 + 100 * 200
 const wednesday = Date.UTC(2026, 10, 11, 12)
 
 type Account = { readonly email: string; readonly cookie: string }
@@ -169,7 +169,7 @@ async function closedAt(email: string, spent: number, outcome: string): Promise<
 
 function reserveOf(): number {
   const input = bytesOf(airaSystem(deck)) + bytesOf(JSON.stringify(airaTools)) + bytesOf(JSON.stringify(asked)) + 64
-  return input * 2_000 + airaMaxTokens * 10_000
+  return input * 4_000 + airaMaxTokens * 20_000
 }
 
 describe("a person who leaves a turn stops its model call and pays for what it could have used", () => {

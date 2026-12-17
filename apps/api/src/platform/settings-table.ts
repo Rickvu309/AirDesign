@@ -245,8 +245,8 @@ export const settings = [
     group: "Aira",
     what: "The Claude model Aira uses.",
     shape: "a Claude model id",
-    example: "claude-opus-5-5",
-    fallback: "claude-sonnet-5-5",
+    example: "claude-sonnet-5-5",
+    fallback: "claude-opus-5-5",
     readBy: ["start"],
   },
   {

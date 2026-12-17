@@ -230,7 +230,7 @@ it("captures the committed Aira charge, elapsed time, outcome and model", async 
   events("aira_turn_completed", email, [
     {
       outcome: "settled",
-      cost_cents: 0.1904,
+      cost_cents: 0.3808,
       latency_ms: 137,
       model: "test-sonnet",
       timestamp: new Date(wednesday + 137).toISOString(),
@@ -262,7 +262,7 @@ it("reports a stale turn once with its original model even when its stream later
   const [dropped, settled] = rows
   expect(rows).toHaveLength(2)
   expect(dropped).toMatchObject({ outcome: "dropped", charged: dropped?.ceiling })
-  expect(settled).toMatchObject({ outcome: "settled", charged: "1904000" })
+  expect(settled).toMatchObject({ outcome: "settled", charged: "3808000" })
   events("aira_turn_completed", email, [
     {
       outcome: "dropped",
@@ -273,7 +273,7 @@ it("reports a stale turn once with its original model even when its stream later
     },
     {
       outcome: "settled",
-      cost_cents: 0.1904,
+      cost_cents: 0.3808,
       latency_ms: 137,
       model: "replacement-sonnet",
       timestamp: new Date(wednesday + staleTurn + 137).toISOString(),

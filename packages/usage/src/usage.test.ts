@@ -27,7 +27,7 @@ describe("usage", () => {
       usOnly: false,
     })
     expect(settled.accepted).toBe(true)
-    expect(settled.ledger.spent).toBe(10_018_600)
+    expect(settled.ledger.spent).toBe(10_037_200)
 
     const reservedUs = usage(openLedger(), {
       command: "reserve",
@@ -53,7 +53,7 @@ describe("usage", () => {
       usOnly: true,
     })
     expect(settledUs.accepted).toBe(true)
-    expect(settledUs.ledger.spent).toBe(10_020_460)
+    expect(settledUs.ledger.spent).toBe(10_040_920)
   })
 
   it("holds the reserve on the open turn and clears both together", () => {
@@ -67,7 +67,7 @@ describe("usage", () => {
       searchOn: false,
       usOnly: false,
     })
-    expect(reserved.ledger.open).toEqual({ turn: "row", hold: 2_000 })
+    expect(reserved.ledger.open).toEqual({ turn: "row", hold: 4_000 })
     const released = usage(reserved.ledger, { command: "release", id: "row" })
     expect(released.ledger.open).toBeNull()
   })
@@ -96,10 +96,10 @@ describe("usage", () => {
       usOnly: false,
     } as const
     const roomy = usage(openLedger(), turn).ledger
-    expect(roomy.open).toEqual({ turn: "row", hold: 30_000 })
-    expect(usage(roomy, cost).ledger.spent).toBe(35_000)
-    const nearly = usage({ ...openLedger(), spent: allowance - 30_000 }, turn).ledger
-    expect(nearly.open).toEqual({ turn: "row", hold: 30_000 })
+    expect(roomy.open).toEqual({ turn: "row", hold: 60_000 })
+    expect(usage(roomy, cost).ledger.spent).toBe(70_000)
+    const nearly = usage({ ...openLedger(), spent: allowance - 60_000 }, turn).ledger
+    expect(nearly.open).toEqual({ turn: "row", hold: 60_000 })
     expect(usage(nearly, cost).ledger.spent).toBe(allowance)
   })
 })
@@ -131,13 +131,13 @@ describe("a stopped turn", () => {
 
   it("is charged what it reported, never more than its reserve, and closes", () => {
     const reserved = usage(openLedger(), reserve).ledger
-    expect(reserved.open).toEqual({ turn: "row", hold: 12_000 })
+    expect(reserved.open).toEqual({ turn: "row", hold: 24_000 })
     expect(usage(reserved, stop("row", 0, 1))).toEqual({
       accepted: true,
-      ledger: { ...reserved, spent: 10_000, open: null },
+      ledger: { ...reserved, spent: 20_000, open: null },
     })
-    expect(usage(reserved, stop("row", 1, 1)).ledger.spent).toBe(12_000)
-    expect(usage(reserved, stop("row", 9, 9)).ledger.spent).toBe(12_000)
+    expect(usage(reserved, stop("row", 1, 1)).ledger.spent).toBe(24_000)
+    expect(usage(reserved, stop("row", 9, 9)).ledger.spent).toBe(24_000)
   })
 
   it("is charged once, and a stop of another turn changes nothing", () => {

@@ -17,8 +17,8 @@ function text(spec: Spec, key: string): string {
 }
 
 const nanodollarsPerMicrodollar = 1_000
-const halfTokens = 200_000
-const allTokens = 400_000
+const halfTokens = 100_000
+const allTokens = 200_000
 
 function usageLedger(spec: Spec): Ledger {
   const turn = text(spec, "turn")
