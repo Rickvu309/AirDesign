@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import { themeProblems } from "@airdesign/doom/testing"
 import { iconProblems, lineProblems, problemRules, style } from "@airdesign/taste"
 
-import { isMonoFont } from "../spoken.js"
+import { isMonoFont } from "./mono-font.js"
 import { bpmnProcess } from "./bpmn-scenario.js"
 import { classDiagram } from "./class-diagram-scenario.js"
 import { dataPipelineScenario } from "./data-pipeline-example.js"

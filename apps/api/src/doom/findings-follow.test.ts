@@ -133,17 +133,6 @@ update({ target: "${node!}", size: ${size}, text: words.filter((_, at) => words.
       ? undefined
       : `update({ target: "${rule}", box: { ${to[1]!}: ${to[2]!} } })`
   },
-  "off-scale": ({ node, note }) => {
-    const style = note.match(/the nearest text style is (\w+) \((\d+)\)/)
-    if (style !== null) return `update({ target: "${node!}", textStyle: "${style[1]!}", size: ${style[2]!} })`
-    const corner = note.match(/the nearest is (\d+)/)?.[1]
-    return corner === undefined ? undefined : `update({ target: "${node!}", radius: ${corner} })`
-  },
-  "off-palette": ({ node, note }) => {
-    const [, color, to] = note.match(/(#[0-9a-f]{6}) is not a theme colour.+the nearest is (\w+)/)!
-    return `const n = nodeOf("${node!}")
-update({ target: "${node!}", ...(n.fill === "${color!}" ? { fill: "${to!}" } : { color: "${to!}" }) })`
-  },
   "em-dash": ({ node, note }) => {
     if (note.includes("a lone dash marks a missing value"))
       return `update({ target: "${node!}", text: nodeOf("${node!}").text.replace(/[\\u2013\\u2014]/, "n/a") })`
@@ -237,7 +226,6 @@ update({ target: b.id, box: { x: a.box.x, y: a.box.y } })`
   overlap: "asks to move one layer clear of another, with no place",
   "off-slide": "asks to bring the layer back, with no place",
   "broken-word": "asks for room or fewer words, with no width",
-  "off-font": "names the deck's fonts, not which one this layer takes",
   "font-pair": "names a choice of fonts, not one",
   "low-resolution": "asks for a larger picture or a smaller layer, with no size",
   "figure-view-blocked": "asks to move a plant or lamp out of the view, with no place",

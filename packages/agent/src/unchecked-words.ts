@@ -23,8 +23,8 @@ function namesOf(nodes: readonly doom.NodeId[]): string {
 const counted = (count: number) => count.toLocaleString("en")
 
 export const words = {
-  edit: "Each problem names what is off on a slide or off the deck's own choices, and the fix: fix it unless the person asked for it.",
-  read: "Each problem names what is off on the slides read, and the fix: fix it unless the person asked for it.",
+  edit: "Each problem names what is off on a slide, and the fix: fix it unless you or the person meant it.",
+  read: "Each problem names what is off on the slides read, and the fix: fix it unless you or the person meant it.",
   clear: "Layout clear: no overflow, overlap, line crossings, off-slide or small text.",
   more: (count: number, where: string) => `${String(count)} more are not listed: ${where}.`,
   unread: (nodes: readonly doom.NodeId[]) => {

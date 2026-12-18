@@ -21,7 +21,6 @@ import { type Turns, turns } from "./hand-back.js"
 import { madeInTab } from "./once-ids.js"
 import { imageAssets, pictureSizes } from "./picture-sizes.js"
 import { type Problem, worded } from "./problem-words.js"
-import { spoken } from "./spoken.js"
 import { type Heavy, words } from "./unchecked-words.js"
 import { printsAway } from "./studio-prints.js"
 
@@ -223,10 +222,10 @@ function measuredTogether(fresh: readonly (Fresh & { readonly chars: number })[]
 
 export type Holds = (found: Found) => boolean
 
-function keptOf(fold: doom.Doom, found: readonly Found[], holds: Holds, omitted: Record<string, number>): Found[] {
+function keptOf(found: readonly Found[], holds: Holds, omitted: Record<string, number>): Found[] {
   const seen = new Map<string, number>()
   return found.filter((each) => {
-    if (!holds(each) || !spoken(fold, each)) return false
+    if (!holds(each)) return false
     const count = (seen.get(each.code) ?? 0) + 1
     seen.set(each.code, count)
     if (count <= layoutChecked.kept) return true
@@ -343,7 +342,7 @@ export async function scoped(fold: doom.Doom, checked: Checked, holds: Holds = (
               ...(band === null || personsOwn(check.held) ? [] : [band]),
               ...check.layout.filter(({ code }) => code !== "empty-band"),
             ]
-      const kept = [keptOf(fold, layoutFound, holds, omitted), keptOf(fold, check.pictured, holds, omitted)]
+      const kept = [keptOf(layoutFound, holds, omitted), keptOf(check.pictured, holds, omitted)]
       layout.push([...worded(fold, kept[0]!)])
       pictured.push([...worded(fold, kept[1]!)])
       const found = layoutFound.length + check.pictured.length

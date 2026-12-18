@@ -22,10 +22,9 @@ const region = grown.ids.Region!
 const rule = grown.ids["Note rule"]!
 const figures = grown.ids.Figures!
 const id = "t:6" as doom.NodeId
-const theme = doom.deckOf(fold).theme
 
 describe("the agent words each problem Doom measures", () => {
-  it.each<[string, doom.LayoutProblem | doom.ThemeProblem, string]>([
+  it.each<[string, doom.LayoutProblem, string]>([
     [
       "spilled words",
       { code: "overflow", node: id, need: 60, room: 30 },
@@ -135,21 +134,6 @@ describe("the agent words each problem Doom measures", () => {
       "a word broken across lines",
       { code: "broken-word", node: id, word: "operating" },
       't:6: "operating" breaks across two lines; give the box room for its longest word or use fewer words.',
-    ],
-    [
-      "a size off the scale",
-      { code: "off-scale", node: id, size: 72, style: "bigNumber", to: 80 },
-      "t:6: size 72 is off the deck's type scale; the nearest text style is bigNumber (80).",
-    ],
-    [
-      "a colour off the palette",
-      { code: "off-palette", node: id, color: theme.colors.accent4, to: "accent5" },
-      `t:6: ${theme.colors.accent4} is not a theme colour, so a new template will not recolour it; the nearest is accent5 (${theme.colors.accent5}).`,
-    ],
-    [
-      "a font off the theme",
-      { code: "off-font", node: id, font: "Comic Neue", to: ["Inter", "Lora"] },
-      `t:6: "Comic Neue" is not the deck's heading or body font ("Inter", "Lora").`,
     ],
   ])("says what to fix for %s", (_, problem, words) => {
     expect(problemNote(fold, problem)).toBe(words)

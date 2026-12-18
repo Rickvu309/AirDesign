@@ -4,7 +4,6 @@ import { describe, expect, it } from "vitest"
 
 import { callTool, type Session } from "./index.js"
 import { memoryDecks } from "./testing/memory-decks.js"
-import { offPalette } from "./testing/off-palette-art.js"
 
 function agent() {
   const host = memoryDecks(
@@ -33,24 +32,6 @@ const words = (fold: doom.Doom, id: doom.NodeId) =>
 const placing = `insert({ kind: "block", block: "status-window", parent: get().slides[0], box: { x: 600, y: 80, w: 360 }, title: "Cảnh báo", text: "Phát hiện **Cổng hạng A** ở phía bắc." })`
 
 describe("an agent floats a status window over art", () => {
-  it("hears no palette finding about the window's own colours", async () => {
-    const by = agent()
-    const { deck } = (await by.execute('createDeck({ style: "consulting" })')).fields
-    const placed = await by.execute(placing, deck)
-    expect(placed.fields, JSON.stringify(placed.fields)).toMatchObject({ ok: true })
-    expect(JSON.stringify(placed.fields)).not.toContain("off-palette")
-  })
-
-  it("still hears about a raw colour it sets on its own layer", async () => {
-    const by = agent()
-    const { deck } = (await by.execute('createDeck({ style: "consulting" })')).fields
-    const set = await by.execute(
-      `insert({ kind: "shape", shape: "rect", parent: get().slides[0], box: { x: 0, y: 0, w: 100, h: 100 }, fill: "${offPalette}" })`,
-      deck,
-    )
-    expect(JSON.stringify(set.fields)).toContain("off-palette")
-  })
-
   it("rewrites the window when its text changes, and undo brings back the first words", async () => {
     const by = agent()
     const { deck } = (await by.execute('createDeck({ style: "consulting" })')).fields

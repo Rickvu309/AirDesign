@@ -6,7 +6,7 @@ import type { PlacementRules } from "./placement-rules.js"
 import type { StartRules } from "./start-rules.js"
 import type { NodeId } from "../model/index.js"
 import { rev } from "../model/index.js"
-import { deckNode, kindOf, propOf } from "../model/index.js"
+import { kindOf } from "../model/index.js"
 import { applyStep, countsOf } from "../history/index.js"
 import { changingWrites } from "../model/index.js"
 import { type Refit, landCompiled, refitOver, settledStep } from "../history/index.js"
@@ -14,14 +14,12 @@ import { measureWith } from "../layout/index.js"
 import { isRefusal } from "../model/index.js"
 import type { Author, Edit, Doom, Write } from "../model/index.js"
 import { onTop } from "../history/index.js"
-import { type ThemeProblem, themeProblems } from "../findings/index.js"
 
 export type AddedNode = { readonly id: NodeId; readonly change: number; readonly kind: string }
 export type IntentEdit = {
   readonly edit: Edit
   readonly after: Doom
   readonly added: readonly AddedNode[]
-  readonly problems: readonly ThemeProblem[]
   readonly droppedEdits: readonly NodeId[]
 }
 type EditBy = {
@@ -181,14 +179,7 @@ export function intentSession(doom: Doom, by: EditBy): IntentSession {
       return [{ id: node.id, change: at, kind: kindOf(node) }]
     })
     const added = [...made, ...filled].sort((one, two) => one.change - two.change)
-    const deck = deckNode(landed)
-    const [theme, size] = [propOf(deck, "theme"), propOf(deck, "size")]
-    const variables =
-      theme === undefined || size === undefined
-        ? undefined
-        : by.placement.variables(theme, size, propOf(deck, "values"))
-    const problems = themeProblems(landed, all, variables)
-    return { edit, after: landed, added, problems, droppedEdits: droppedEditsOf(writes) }
+    return { edit, after: landed, added, droppedEdits: droppedEditsOf(writes) }
   }
   return { view: () => view, step, finish }
 }

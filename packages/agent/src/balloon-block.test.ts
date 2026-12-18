@@ -44,27 +44,6 @@ insert({ kind: "block", block: "balloon", parent: panel, box: { x: 40, y: 420, w
 said`
 
 describe("an agent letters a panel with balloons", () => {
-  it.fails("hears no off-scale size for words the balloon itself set smaller to fit its box", async () => {
-    const by = agent()
-    const { deck } = (await by.execute('createDeck({ style: "consulting" })')).fields
-    const set = await by.execute(
-      `const panel = insert({ kind: "frame", name: "Panel", parent: get().slides[0], box: { x: 160, y: 60, w: 600, h: 520 }, clip: true })
-insert({ kind: "block", block: "balloon", parent: panel, box: { x: 220, y: 150, w: 180, h: 120 }, text: "Anh đến muộn rồi." })`,
-      deck,
-    )
-    expect(JSON.stringify(set.fields)).not.toContain("off-scale")
-  })
-
-  it("still hears about a lettering face it sets on its own text", async () => {
-    const by = agent()
-    const { deck } = (await by.execute('createDeck({ style: "consulting" })')).fields
-    const set = await by.execute(
-      'insert({ kind: "text", parent: get().slides[0], text: "Hả?", font: "Barlow Condensed" })',
-      deck,
-    )
-    expect(JSON.stringify(set.fields)).toContain("off-font")
-  })
-
   it("lands in a bench-sized box and grows a box too small to the least that draws, naming it", async () => {
     const by = agent()
     const { deck } = (await by.execute('createDeck({ style: "consulting" })')).fields
@@ -108,7 +87,6 @@ insert({ kind: "block", block: "balloon", parent: panel, box: { x: 220, y: 150, 
     const { deck } = (await by.execute('createDeck({ style: "consulting" })')).fields
     const lettered = await by.execute(panel, deck)
     expect(lettered.fields, JSON.stringify(lettered.fields)).toMatchObject({ ok: true })
-    expect(JSON.stringify(lettered.fields)).not.toContain("off-font")
     const id = lettered.fields.result as doom.NodeId
     expect(words(by.saved(), id)).toEqual(["Anh đến muộn rồi."])
     const before = outline(by.saved(), id).box

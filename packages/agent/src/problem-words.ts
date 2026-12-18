@@ -1,5 +1,4 @@
 import * as doom from "@airdesign/doom"
-import { spoken } from "./spoken.js"
 import {
   type AccentBar,
   type BrandProblem,
@@ -35,7 +34,6 @@ export type BlockDetached = {
 export type Finding =
   | doom.LayoutProblem
   | doom.PictureProblem
-  | doom.ThemeProblem
   | BrandProblem
   | FigureProblem
   | PanelProblem
@@ -268,14 +266,6 @@ export function problemNote(fold: doom.Doom, problem: Finding): Said {
         : say`${node}: Shorten the text to keep the last word with the rest.`
     case "broken-word":
       return say`${node}: ${quote(problem.word)} breaks across two lines; give the box room for its longest word or use fewer words.`
-    case "off-scale":
-      if ("corner" in problem)
-        return say`${node}: radius ${problem.corner} is off the deck's corner scale; the nearest is ${problem.to}.`
-      return say`${node}: size ${problem.size} is off the deck's type scale; the nearest text style is ${problem.style} (${problem.to}).`
-    case "off-palette":
-      return say`${node}: ${colourWords(problem.color)} is not a theme colour, so a new template will not recolour it; the nearest is ${problem.to} (${colourWords(doom.deckOf(fold).theme.colors[problem.to])}).`
-    case "off-font":
-      return say`${node}: ${quote(problem.font)} is not the deck's heading or body font (${joined(problem.to.map(quote), ", ")}).`
     case "missing-image":
       if (problem.unreadable === true)
         return say`${named(fold, node)}: its picture file cannot be read, so it shows empty; give it the picture again, or remove it.`
@@ -327,4 +317,4 @@ export function problemNote(fold: doom.Doom, problem: Finding): Said {
 }
 
 export const worded = (fold: doom.Doom, problems: readonly Finding[]): readonly Problem[] =>
-  problems.flatMap((problem) => (spoken(fold, problem) ? [{ ...problem, note: problemNote(fold, problem) }] : []))
+  problems.map((problem) => ({ ...problem, note: problemNote(fold, problem) }))

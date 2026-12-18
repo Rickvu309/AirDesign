@@ -72,7 +72,7 @@ describe("layout problems in the answers, measured by the host with the deck's f
     expect(answer.rev).toBe(rev + 1)
     expect(answer.problems).toMatchObject([{ code: "overlap", node: title }])
     expect(answer.problems[0]!.note).toContain(answer.result)
-    expect(answer.note).toContain("fix it unless the person asked for it")
+    expect(answer.note).toContain("fix it unless you or the person meant it")
   })
 
   it("reads each layer at the size it paints and lists the problems of the slides it read", async () => {

@@ -108,7 +108,6 @@ Text
 TextPatch
 TextStyleName
 Theme
-ThemeProblem
 TreeNode
 TreeRefused
 TreeSlide
@@ -141,6 +140,7 @@ childrenOf
 cleanSvg
 clipPath
 colorVariable
+colorVars
 combinePaths
 compileIntents
 completedEdit
@@ -339,7 +339,6 @@ textGrownPast
 textLimits
 textLooks
 textToMarkdown
-themeProblems
 themeVariables
 tinted
 touchedSlides

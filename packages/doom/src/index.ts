@@ -3,7 +3,6 @@ export {
   type MissingGlyphs,
   type PictureProblem,
   type ProblemRules,
-  type ThemeProblem,
   deckBands,
   layoutProblems,
   missingGlyphsIn,
@@ -12,7 +11,6 @@ export {
   slideLayoutChecked,
   slideLayoutProblems,
   slideShape,
-  themeProblems,
   touchedSlides,
   unmeasuredTexts,
 } from "./findings/index.js"
@@ -143,10 +141,10 @@ export {
   resolveSlideChecked,
   resolveSlideSteps,
   roundedRectPath,
-  segmentsPath,
   routeDistance,
   routeSegments,
   routeSpots,
+  segmentsPath,
   shapeNames,
   siteSpot,
   slideBackground,
@@ -244,6 +242,7 @@ export {
   channels,
   childrenOf,
   colorVariable,
+  colorVars,
   completedEdit,
   contrastRatio,
   coverCrop,
@@ -351,6 +350,15 @@ export {
   wrapRotation,
 } from "./model/index.js"
 export {
+  type PathOperation,
+  clipPath,
+  combinePaths,
+  offsetPath,
+  pathHolds,
+  pathIslands,
+  simplifyPath,
+} from "./paths/index.js"
+export {
   type Draw,
   type Paragraphs,
   type PlaceholderVocabulary,
@@ -365,12 +373,3 @@ export {
   redactDeckSteps,
   redactable,
 } from "./redact/index.js"
-export {
-  type PathOperation,
-  clipPath,
-  combinePaths,
-  offsetPath,
-  pathHolds,
-  pathIslands,
-  simplifyPath,
-} from "./paths/index.js"

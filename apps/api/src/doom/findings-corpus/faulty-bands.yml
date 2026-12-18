@@ -47,7 +47,6 @@
     source(s)
 - name: chart labels drawn by hand at 18 px
   finds:
-    - off-scale
     - small-text
   script: |
     const s = slide()
@@ -61,7 +60,6 @@
     source(s)
 - name: table cells drawn by hand at 20 px
   finds:
-    - off-scale
     - small-text
   script: |
     const s = slide()
