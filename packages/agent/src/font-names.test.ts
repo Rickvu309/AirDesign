@@ -38,7 +38,7 @@ function agent() {
 }
 
 describe("a raw size and font over the protocol", () => {
-  it("lands a font the catalog serves under its own name, and names a size off the scale", async () => {
+  it("lands a font the catalog serves under its own name and a raw size, with no problem about either", async () => {
     const call = agent()
     const { deck, slides } = (await call("execute", { script: "createDeck()" })).fields as {
       deck: string
@@ -51,12 +51,7 @@ describe("a raw size and font over the protocol", () => {
       script: scriptOf([{ op: "update", target: title, font: "montserrat", size: 72 }]),
     })
     expect(landed.ok).toBe(true)
-    expect(landed.fields).toMatchObject({
-      problems: [
-        { code: "off-scale", size: 72, style: expect.any(String), to: expect.any(Number) },
-        { code: "off-font", font: "Montserrat" },
-      ],
-    })
+    expect(landed.fields.problems).toEqual([])
     const read = await readOf(call, deck)
     expect(String(read.fields.layers)).toContain('size=72 font="Montserrat"')
   })
@@ -94,25 +89,6 @@ describe("a raw size and font over the protocol", () => {
     expect(String(read.fields.layers)).toContain('font="Inter"')
     expect(String(read.fields.layers)).toContain("weight=ExtraBold")
     expect(String(read.fields.layers)).not.toContain("Inter ExtraBold")
-  })
-
-  it("names no off-font problem for a weight set on the deck's own family", async () => {
-    const call = agent()
-    const { deck, rev, slides } = (await call("execute", { script: "createDeck()" })).fields as {
-      deck: string
-      rev: number
-      slides: string[]
-    }
-    let base = rev
-    for (const weight of ["Medium", "ExtraBold", "Regular", "Bold"]) {
-      const landed = await call("execute", {
-        deck,
-        script: scriptOf([{ op: "update", target: `${slides[0]!}.title`, weight }]),
-      })
-      expect(landed.ok).toBe(true)
-      expect(JSON.stringify(landed.fields)).not.toContain("off-font")
-      base += 1
-    }
   })
 
   it("refuses a font the catalog does not serve, and lands nothing", async () => {

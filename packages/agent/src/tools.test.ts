@@ -190,20 +190,15 @@ describe("changes in execute", () => {
     expect(String((await read(by, deck)).fields.layers)).toContain('text="Hello **there**"')
   })
 
-  it("lands a hex colour and names the nearest theme colour in the answer's JSON, and finds nothing on names", async () => {
+  it("lands a hex colour and a theme colour alike, with no problem about either", async () => {
     const by = agent()
     const { deck, slides } = await created(by)
     const landed = await by.call(
       "execute",
       edit(deck, [{ op: "update", target: `${slides[0]!}.title`, text: "Sales grew", color: offTheme }]),
     )
-    const answer = landed.fields as { note: string; problems: { code: string; note: string }[] }
     expect(landed.ok).toBe(true)
-    expect(answer.note).toContain("fix it unless the person asked for it")
-    expect(answer.problems).toMatchObject([{ code: "off-palette", color: offTheme, to: expect.any(String) }])
-    expect(answer.problems[0]!.note).toContain(
-      `${offTheme} is not a theme colour, so a new template will not recolour it`,
-    )
+    expect(landed.fields.problems).toEqual([])
     const plain = await by.call(
       "execute",
       edit(

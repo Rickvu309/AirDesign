@@ -30,7 +30,7 @@ Only the person, in the editor, lets more people see a deck or template: `share(
 ## The script
 
 - Each operation below is a global function that takes one object of fields and answers at once. `insert` returns the new id, so one script can add a slide and fill it.
-- Compute sizes and positions with arithmetic, never by guess. Take margins, regions, gaps, corners and strokes from `variables({})` by name instead of typing pixels.
+- Compute sizes and positions with arithmetic, never by guess. `variables({})` gives the slide's margins and regions by name; every other size is yours to choose.
 - `print(...)` or `console.log(...)` adds a line to the answer's `logs`, up to 50. The value of the last expression comes back as `result`, cut at 20,000 characters.
 - A refused operation throws an Error naming the operation's number and what to fix. Uncaught, no edit lands and the answer gives the line. An edit script may catch it and continue. A failed operation in a creation script creates no deck.
 - The sandbox has no network, files, modules, timers or `await`. A script runs at most 20 seconds and 64 MB, is at most 100,000 characters, and makes at most 100 changes. Split bigger work over several calls.
@@ -71,7 +71,7 @@ get({ target: s }).problems
   - `text`: markdown. The first `textStyle: "title"` names the slide. Height follows text from the box top. With `alignV: "center"` or `"bottom"` it keeps box height while text fits.
   - `shape`: preset `shape` such as `rect` or `ellipse`, with optional text.
   - `line`: connector with `from`, `to`, `route`, `arrow`. `path`: SVG commands in `d`, 0 to 1 across the box.
-  - `frame`: holds layers with `layout`, `gap`, `padding`, `clip`. For tables use the `table` block.
+  - `frame`: holds layers with `layout`, `gap`, `padding`, `clip`.
   - `picture`: `fill: { image }` takes a user-provided https URL (PNG, JPEG, GIF, WebP, SVG), `brand:<name or domain>` for a logo or a hash from `get().pictures`. For local files use `uploadLink()`. Shows all visible ink. Use `fit: "fill"` to cover the box. `icon`: set `icon` to a Lucide or pack name like `trending-up` or `aws/lambda` from `icons({ query, pack? })`.
 - `insert({ kind: "slide", after?, group?, ...look })` returns the new slide id. Appends unless `after` names a slide. Use a slide group id for `group`, or `"new"` with `after` a group or `null`.
 - `update({ target, ...look })` changes a layer or a slide. A `box` with only some of `x`, `y`, `w` and `h` keeps the rest. `target` is an id, `<slide>.title`, `<slide>.subtitle`, `<slide>.body`, or `*.title` for every slide's title. Change a `block=` layer's figures with `update({ target, props })`.
@@ -92,16 +92,16 @@ get({ target: s }).problems
 
 ## Look fields
 
-Sizes are pixels on a 1920 by 1080 slide. Name the deck's own colours and text styles first, so a new theme restyles the deck. The `look` skill lists every other field.
+Sizes are pixels on the deck's slide, 1920 by 1080 for 16:9. The `look` guide lists every field, value and limit: read it before you design.
 
-- Colours: `text`, `background`, `text2`, `background2`, `accent1` to `accent6`, `link`. Add `+1` to `+100` to lighten or `-1` to `-100` to darken (`accent1+40`), or give `#rrggbb` when the person asks for it.
-- `textStyle`: `display`, `bigNumber`, `title`, `heading`, `body`, `body2`, `caption`, `label`. It sets size, font, weight and spacing together. Text style fields go on the text inside a frame, never on the frame.
+- Colours: `text`, `background`, `text2`, `background2`, `accent1` to `accent6`, `link`. Add `+1` to `+100` to lighten or `-1` to `-100` to darken (`accent1+40`), or give any `#rrggbb`.
+- `textStyle`: `display`, `bigNumber`, `title`, `heading`, `body`, `body2`, `caption`, `label`. It sets size, font, weight and spacing together, and `size`, `font`, `weight`, `lineHeight`, `letterSpacing` and `case` set them one by one. Text style fields go on the text inside a frame, never on the frame.
 - Bind `radius`, `gap`, `padding`, `strokeWidth`, `opacity` or `box` sides by name, as `gap: "{gap.group}"`, to follow style changes.
 
 ## The answer
 
 - `names` gives the id of each layer named with `name`; other new ids are what their operations returned.
-- `problems` lists what is off on the slides the call touched, such as overflow, overlap, small text or a colour off the deck's own choices, and how to fix each. Fix each one unless the person asked for it.
+- `problems` lists what is off on the slides the call touched, such as overflow, overlap, small text or low contrast, and how to fix each. Fix each one unless you or the person meant it.
 - `result`, `logs` and `screenshots` hold what the script returned, printed and asked to see.
 - Send `runId` with every later call in your turn, and to `airdesign_stop_run` when you are done.
 

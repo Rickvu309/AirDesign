@@ -398,7 +398,7 @@ export const intentsSchema = {
     id: { type: "string", pattern: "^[a-z0-9]{1,16}:[0-9]{1,12}$" },
     color: {
       type: "string",
-      pattern: /^((text|background|text2|background2|accent[1-6]|link)([+-][0-9]{1,3})?|#[0-9a-fA-F]{6})$/.source,
+      pattern: `^((${colorVars.join("|")})([+-][0-9]{1,3})?|#[0-9a-fA-F]{6})$`,
     },
     change: {
       type: "object",

@@ -140,6 +140,7 @@ door:
         orderKeyBetween,
         paintedFace,
         paletteColorVars,
+        colorVars,
         paraWrite,
         paragraphAligns,
         parentOf,
@@ -243,7 +244,6 @@ door:
         MissingGlyphs,
         PictureProblem,
         ProblemRules,
-        ThemeProblem,
         layoutProblems,
         missingGlyphsIn,
         pictureProblems,
@@ -252,7 +252,6 @@ door:
         slideLayoutChecked,
         slideLayoutProblems,
         slideShape,
-        themeProblems,
         touchedSlides,
         unmeasuredTexts,
       ]

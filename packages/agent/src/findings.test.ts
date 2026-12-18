@@ -6,7 +6,6 @@ import { describe, expect, it } from "vitest"
 
 import { callTool, type DeckHost, type Session } from "./index.js"
 import { memoryDecks } from "./testing/memory-decks.js"
-import { offTheme } from "./testing/suite-art.js"
 
 type Finding = { readonly code: string; readonly node?: string; readonly name?: string; readonly note: string }
 type Found = {
@@ -147,21 +146,6 @@ const faults: readonly (readonly [string, string, string, string?])[] = [
     `insert({ parent: s, kind: "icon", icon: "trending-up", box: { x: 160, y: 300, w: 64, h: 64 } })`,
     `insert({ parent: s, kind: "icon", icon: "trending-up", box: { x: 160, y: 300, w: 64, h: 64 } })`,
     "clinical",
-  ],
-  [
-    "off-scale",
-    `insert({ parent: s, kind: "text", text: "Revenue grew", size: 37, box: { x: 160, y: 300, w: 900, h: 60 } })`,
-    `insert({ parent: s, kind: "text", text: "Revenue grew", textStyle: "body", box: { x: 160, y: 300, w: 900, h: 60 } })`,
-  ],
-  [
-    "off-palette",
-    `insert({ parent: s, kind: "shape", fill: "${offTheme}", box: { x: 160, y: 300, w: 400, h: 100 } })`,
-    `insert({ parent: s, kind: "shape", fill: "accent1", box: { x: 160, y: 300, w: 400, h: 100 } })`,
-  ],
-  [
-    "off-font",
-    `insert({ parent: s, kind: "text", text: "Revenue grew", font: "Comic Neue", box: { x: 160, y: 300, w: 900, h: 60 } })`,
-    `insert({ parent: s, kind: "text", text: "Revenue grew", box: { x: 160, y: 300, w: 900, h: 60 } })`,
   ],
 ]
 
@@ -376,15 +360,10 @@ const found = findings({ target: "${slide}" });
       (_, at) =>
         `insert({ parent: "${slide}", kind: "shape", box: { x: 1850, y: ${String(at * 80)}, w: 200, h: 60 } })`,
     )
-    const found = (
-      await run(
-        `${shapes.join("\n")}\ninsert({ parent: "${slide}", kind: "shape", fill: "${offTheme}", box: { x: 160, y: 300, w: 400, h: 100 } })\nfindings()`,
-        id,
-      )
-    ).result as Found
+    const found = (await run(`${shapes.join("\n")}\nfindings()`, id)).result as Found
     expect(found.findings).toHaveLength(10)
     expect(found.findings.every((each) => each.code === "off-slide")).toBe(true)
-    expect(found.more).toEqual({ "off-slide": 2, "off-palette": 1 })
+    expect(found.more).toEqual({ "off-slide": 2 })
   })
 
   it("keeps to the layers a selection names", async () => {
@@ -393,13 +372,13 @@ const found = findings({ target: "${slide}" });
     const found = (
       await run(
         `const off = insert({ parent: "${slide}", kind: "shape", box: { x: 1850, y: 100, w: 200, h: 60 } })
-const odd = insert({ parent: "${slide}", kind: "shape", fill: "${offTheme}", box: { x: 160, y: 300, w: 400, h: 100 } })
+const odd = insert({ parent: "${slide}", kind: "text", text: "Up \u2014 then down", box: { x: 160, y: 300, w: 900, h: 100 } })
 findings({ targets: [odd] })`,
         id,
       )
     ).result as Found
     expect(found.checked).toMatch(/^1 selected layer and 0 layers inside: /)
-    expect(found.findings.map(({ code }) => code)).toEqual(["off-palette"])
+    expect(found.findings.map(({ code }) => code)).toEqual(["em-dash"])
   })
 
   it("says the layout went unchecked when the fonts cannot be read, so no one takes it for clean", async () => {

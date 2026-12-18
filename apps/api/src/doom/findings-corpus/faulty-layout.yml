@@ -32,28 +32,11 @@
     source(s, "Photo: company archive")
 - name: a label at 9 px
   finds:
-    - off-scale
     - small-text
   script: |
     const s = slide()
     title(s, "Freight costs took three points of margin")
     text(s, "body", "Margin by region and quarter", { x: left, y: 300, w: 900, h: 40 }, { size: 9 })
-    source(s)
-- name: body text at 37 px, off the type scale
-  finds:
-    - off-scale
-  script: |
-    const s = slide()
-    title(s, "Freight costs took three points of margin")
-    text(s, "body", "Margin by region and quarter", { x: left, y: 300, w: 900, h: 60 }, { size: 37 })
-    source(s)
-- name: body text in Inter on a consulting deck
-  finds:
-    - off-font
-  script: |
-    const s = slide()
-    title(s, "Freight costs took three points of margin")
-    text(s, "body", "Margin by region and quarter", { x: left, y: 300, w: 900, h: 60 }, { font: "Inter" })
     source(s)
 - name: an icon on a consulting deck, which uses none
   finds:

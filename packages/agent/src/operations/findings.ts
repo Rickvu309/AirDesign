@@ -8,7 +8,6 @@ import {
   placeholderProblems,
   problemRules,
   quote,
-  variablesOf,
 } from "@airdesign/taste"
 
 import { refused } from "../answer.js"
@@ -80,8 +79,7 @@ const blind = {
   layout: "The layout went unchecked: this server cannot measure text. Overflow and overlap are unknown.",
   pictures: "Pictures went unchecked: the server could not read picture files.",
 }
-const ownChecks =
-  "placeholder text, icons, figures, sound effects, em dashes and middle dots, accent bars, and colours, type sizes and fonts off the deck's own"
+const ownChecks = "placeholder text, icons, figures, sound effects, em dashes and middle dots, and accent bars"
 
 const counted = (count: number, one: string) => `${String(count)} ${one}${count === 1 ? "" : "s"}`
 
@@ -94,11 +92,7 @@ function ownChoices(view: doom.Doom, layers: readonly doom.NodeId[]): readonly P
       return value === undefined ? [] : [{ node, prop, value }]
     }),
   )
-  const { theme, size, values } = doom.deckOf(view)
-  return worded(view, [
-    ...doom.themeProblems(view, writes, variablesOf(theme, size, values)),
-    ...markProblems(view, writes),
-  ])
+  return worded(view, markProblems(view, writes))
 }
 
 type Scope = {

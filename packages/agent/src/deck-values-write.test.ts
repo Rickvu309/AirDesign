@@ -141,30 +141,16 @@ it.each([
   },
 )
 
-it("reads corners and colours against the deck's own look, the style plus the deck's values, in findings and in edit answers", async () => {
+it("lands a raw corner and a raw colour with no problem about either", async () => {
   const by = agent()
   const made = await by.call("execute", { script: 'createDeck({ name: "Brand", style: "consulting" })' })
   const deck = made.fields.deck as string
-  const shapes = `const s = get().slides[0]
-insert({ parent: s, kind: "shape", name: "Fourteen", shape: "rect", radius: 14, fill: "${brandHex}", box: { x: 100, y: 100, w: 200, h: 200 } })
-insert({ parent: s, kind: "shape", name: "Thirteen", shape: "rect", radius: 13, fill: "accent1", box: { x: 400, y: 100, w: 200, h: 200 } })`
-  const notes = (answer: Answer) =>
-    ((answer.fields.problems ?? []) as readonly { readonly note: string }[]).map(({ note }) => note).join("\n")
-  const plain = await by.call("execute", { deck, script: shapes })
-  expect(notes(plain)).toMatch(/radius 14 is off the deck's corner scale; the nearest is 16/)
-  expect(notes(plain)).toMatch(/radius 13 is off the deck's corner scale/)
-  expect(notes(plain)).toContain(`${brandHex} is not a theme colour`)
-  await by.call("execute", {
+  const landed = await by.call("execute", {
     deck,
-    script: `variables({ values: { "radius.card": 14, "color.series.7": "${brandHex}" } })`,
+    script: `insert({ parent: get().slides[0], kind: "shape", shape: "rect", radius: 13, fill: "${brandHex}", box: { x: 100, y: 100, w: 200, h: 200 } })`,
   })
-  const found = await by.call("execute", { deck, script: "findings({}).findings.map((f) => f.note).join('\\n')" })
-  expect(String(found.fields.result)).not.toMatch(/radius 14 is off/)
-  expect(String(found.fields.result)).toMatch(/radius 13 is off the deck's corner scale; the nearest is 1[24]\./)
-  expect(String(found.fields.result)).not.toContain(brandHex)
-  const again = await by.call("execute", { deck, script: shapes })
-  expect(notes(again)).not.toMatch(/radius 14 is off/)
-  expect(notes(again)).toMatch(/radius 13 is off the deck's corner scale; the nearest is 1[24]\./)
+  expect(landed.ok, JSON.stringify(landed.fields)).toBe(true)
+  expect(landed.fields.problems).toEqual([])
 })
 
 it("pastes a layer bound to a name into another deck at that deck's value, either way", async () => {
