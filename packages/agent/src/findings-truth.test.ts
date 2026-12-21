@@ -12,9 +12,12 @@ type Found = {
   readonly checked: string
   readonly clean: boolean
   readonly findings: readonly Finding[]
+  readonly advisories?: readonly Finding[]
   readonly refuses?: { readonly field: string; readonly note: string }
   readonly note?: string
 }
+
+const seen = (found: Found) => [...found.findings, ...(found.advisories ?? [])]
 
 const large = "b".repeat(64)
 const themeOf = (id: string) => styles.find((style) => style.id === id)!.theme
@@ -148,8 +151,8 @@ describe("findings takes a block only with kind block, as insert does", () => {
         (await deck()).id,
       )
     ).result as Found
-    expect(found.findings).not.toHaveLength(0)
-    for (const { name, note } of found.findings) expect(note.split(name!).length - 1, note).toBe(1)
+    expect(seen(found)).not.toHaveLength(0)
+    for (const { name, note } of seen(found)) expect(note.split(name!).length - 1, note).toBe(1)
   })
 })
 
@@ -193,22 +196,23 @@ describe("a fix line applied as written clears its finding and raises no other",
     const { run, deck } = agent()
     const { id, slide } = await deck()
     const before = (await run(`const s = "${slide}"\n${bad};\nfindings({ target: s })`, id)).result as Found
-    const named = before.findings.find((each) => each.code === code)
+    const named = seen(before).find((each) => each.code === code)
     expect(named, JSON.stringify(before)).toBeDefined()
     const ids = Object.fromEntries([
-      ...before.findings.flatMap((each) => (each.name === undefined ? [] : [[each.name, each.node!] as const])),
+      ...seen(before).flatMap((each) => (each.name === undefined ? [] : [[each.name, each.node!] as const])),
       ...[...named!.note.matchAll(/"?(\w+)"? \(([^)]+:\d+)\)/g)].map(([, name, node]) => [name!, node!] as const),
     ])
     const applied = await run(`${fix(named!.note, ids)}\nfindings({ target: "${slide}" })`, id)
     const after = applied.result as Found
     expect(after, `${named!.note} ${JSON.stringify(applied)}`).toMatchObject({ clean: true, findings: [] })
+    expect(after.advisories, JSON.stringify(after)).toBeUndefined()
   })
 
   it("widens a lone word's box only as far as the last word and some room need, far short of one line", async () => {
     const { run, deck } = agent()
     const { id, slide } = await deck()
     const found = (await run(`const s = "${slide}"\n${fixes[0]![1]};\nfindings({ target: s })`, id)).result as Found
-    const extra = Number(/by (\d+) px/.exec(found.findings.find((each) => each.code === "lone-word")!.note)![1])
+    const extra = Number(/by (\d+) px/.exec(seen(found).find((each) => each.code === "lone-word")!.note)![1])
     expect(extra).toBeGreaterThan(0)
     expect(extra).toBeLessThan(400)
   })

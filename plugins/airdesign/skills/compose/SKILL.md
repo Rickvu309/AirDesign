@@ -34,8 +34,8 @@ Before the first slide, choose a direction that fits this sender and this reader
 Take `screenshot({ target: slide })` of every slide and look at it. Keep changing the slide until all of these hold:
 
 - One thing is seen first, and it is the slide's point. The cover's title is the largest type in the deck.
-- The page is used, down to its lower third: nothing small floats in empty space, and empty space is there on purpose. `findings({ target: slide })` naming `empty-band` means the slide is unfinished.
-- Every word reads from the back of a room: words people must read are 32 pixels or larger, and only a source line, an axis label or a small label goes down to 24.
+- The page is used: nothing small floats in empty space, and empty space is there on purpose. `findings({ target: slide })` lists an `empty-band` advisory when a band of the body is empty; fill it, or keep it when the space is the design.
+- Every word reads from the back of a room: words people must read are 28 pixels or larger, and a caption, an eyebrow, an axis label or a source line goes down to 16.
 - Edges line up, gaps repeat, and nothing collides or is cut off.
 - The slide does not look like its neighbours: vary the composition from slide to slide while the look stays one.
 - It looks like work an expert designer would sign, not like a default.

@@ -65,8 +65,9 @@ async function drawn(code: string): Promise<Drawn> {
 }
 
 describe("the room archetype", () => {
-  it("is read from air-mode and the studio index, inside the page cap", () => {
-    for (const from of ["air-mode", "studio"]) expect(guide(from)?.markdown, from).toContain("`archetype-room`")
+  it("is read from the studio index, which air-mode names, inside the page cap", () => {
+    expect(guide("air-mode")?.markdown).toContain("`studio`")
+    expect(guide("studio")?.markdown).toContain("`archetype-room`")
     expect(guide("archetype-room")?.listed).toBe(false)
     expect(guide("archetype-room")?.files[0]?.size).toBeLessThanOrEqual(12_000)
   })

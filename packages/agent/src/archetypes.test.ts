@@ -45,8 +45,8 @@ const pages = [
 ] as const
 
 describe("the archetypes", () => {
-  it.each(pages)("sends a reader to %s from air-mode and the pages that read it", (name, from) => {
-    for (const page of ["air-mode", ...from]) expect(guide(page)?.markdown, page).toContain(`\`${name}\``)
+  it.each(pages)("sends a reader to %s from the studio index and the pages that read it", (name, from) => {
+    for (const page of from) expect(guide(page)?.markdown, page).toContain(`\`${name}\``)
     expect(guide(name)?.listed).toBe(false)
     expect(guide(name)?.markdown).toContain("Change these to make your subject:")
   })

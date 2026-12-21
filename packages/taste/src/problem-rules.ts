@@ -6,7 +6,7 @@ import wide from "../files/variables/formats/wide.json" with { type: "json" }
 
 export const problemRules: ProblemRules = {
   onHeight: wide["layout.slide.h"],
-  readable: core["size.24"],
+  readable: core["size.16"],
   contrast: {
     min: core["layout.quality.minContrast"],
     large: { size: core["size.40"], min: core["layout.quality.largeTextMinContrast"] },

@@ -45,7 +45,7 @@
     title(s, "Revenue grew in each of the last five years")
     block(s, "column", {}, { y: 600, w: width, h: 360 })
     source(s)
-- name: chart labels drawn by hand at 18 px
+- name: chart labels drawn by hand at 12 px
   finds:
     - small-text
   script: |
@@ -55,12 +55,10 @@
     values.forEach((value, at) => {
       const tall = 560 * value / 100
       fill(s, { x: 160 + at * 336, y: 900 - tall, w: 200, h: tall }, at === 4 ? "accent1" : "background2")
-      text(s, "label", "FY" + String(2021 + at) + " actuals", { x: 175 + at * 336, y: 912, w: 170, h: 30 }, { size: 18 })
+      text(s, "label", "FY" + String(2021 + at) + " actuals", { x: 175 + at * 336, y: 912, w: 170, h: 30 }, { size: 12 })
     })
     source(s)
-- name: table cells drawn by hand at 20 px
-  finds:
-    - small-text
+- name: table cells drawn by hand at 20 px, small on purpose and still read
   script: |
     const s = slide()
     title(s, "Italy grew fastest of our three markets")

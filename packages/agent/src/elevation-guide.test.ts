@@ -23,7 +23,7 @@ async function send() {
 
 describe("wall elevations", () => {
   it("routes a drawing ahead of a room view", () => {
-    for (const from of ["air-mode", "studio"]) {
+    for (const from of ["studio"]) {
       const index = guide(from)!.markdown
       expect(index).toContain("`archetype-elevation`")
       expect(index.indexOf("`archetype-elevation`")).toBeLessThan(index.indexOf("`archetype-room`"))

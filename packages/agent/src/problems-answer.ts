@@ -13,6 +13,7 @@ import {
   staleNumbers,
 } from "@airdesign/taste"
 
+import { advisoryCodes, parted } from "./advisories.js"
 import { layoutChecked, shownProblems } from "./budget.js"
 import type { DeckId } from "@airdesign/catalog"
 
@@ -38,6 +39,8 @@ const spareIn = (fold: doom.Doom) => (node: doom.NodeId, box: { x: number; y: nu
 export type Layout = "measured" | "untouched" | "fault" | Unmeasured
 export type Problems = {
   readonly problems: readonly Problem[]
+  readonly advisories?: readonly Problem[]
+  readonly advisoriesOmitted?: Readonly<Record<string, number>>
   readonly layout: Layout
   readonly unread?: readonly doom.NodeId[]
   readonly heavy?: readonly Heavy[]
@@ -55,7 +58,6 @@ const layoutCodes: ReadonlySet<string> = new Set([
   "overlap",
   "off-slide",
   "small-text",
-  "lone-word",
   "broken-word",
   "line-crosses-text",
   "line-behind-box",
@@ -64,8 +66,6 @@ const layoutCodes: ReadonlySet<string> = new Set([
   "line-corner",
   "rule-crosses-text",
   "low-contrast",
-  "empty-band",
-  "title-number",
   "panel-number",
 ])
 
@@ -322,7 +322,27 @@ export async function layoutOf(
   return scoped(fold, await checkedOf(host, deck, fold, touched), holds)
 }
 
-export async function scoped(fold: doom.Doom, checked: Checked, holds: Holds = () => true): Promise<Laid> {
+const countsWhere = (counts: Readonly<Record<string, number>>, advice: boolean) =>
+  Object.fromEntries(Object.entries(counts).filter(([code]) => advisoryCodes.has(code) === advice))
+
+const split = (laid: Laid): Laid => {
+  const { omitted: _omitted, ...rest } = laid
+  const { problems, advisories } = parted([...laid.problems, ...(laid.advisories ?? [])])
+  const omitted = countsWhere(laid.omitted ?? {}, false)
+  const advisoriesOmitted = countsWhere({ ...laid.advisoriesOmitted, ...laid.omitted }, true)
+  return {
+    ...rest,
+    problems,
+    ...(advisories.length === 0 ? {} : { advisories }),
+    ...(Object.keys(omitted).length === 0 ? {} : { omitted }),
+    ...(Object.keys(advisoriesOmitted).length === 0 ? {} : { advisoriesOmitted }),
+  }
+}
+
+export const scoped = async (fold: doom.Doom, checked: Checked, holds: Holds = () => true): Promise<Laid> =>
+  split(await scopedAll(fold, checked, holds))
+
+async function scopedAll(fold: doom.Doom, checked: Checked, holds: Holds): Promise<Laid> {
   if ("laid" in checked) return checked.laid
   try {
     const { each, offStyle, heavy, blind, around } = checked

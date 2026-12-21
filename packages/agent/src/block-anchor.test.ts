@@ -34,7 +34,7 @@ async function placed(block: string, { title = true, box = "", above = "" } = {}
     `const v = variables({})
 const s = insert({ kind: "slide" })
 ${title ? titled : ""}${above}const b = insert({ kind: "block", parent: s, ${block}${box === "" ? "" : `, box: ${box}`} })
-;({ s, b, body: { y: v["layout.region.body.y"], h: v["layout.region.body.h"] }, problems: findings({ target: s }).findings })`,
+;({ s, b, body: { y: v["layout.region.body.y"], h: v["layout.region.body.h"] }, problems: (({ findings: f, advisories: a = [] }) => [...f, ...a])(findings({ target: s })) })`,
     deck,
   )
   expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
@@ -84,14 +84,14 @@ describe("a block that cannot fill the body", () => {
     const by = agent()
     const { deck } = (await by.execute('createDeck({ style: "house" })')).fields
     const first = await by.execute(
-      `const s = insert({ kind: "slide" })\n${titled}insert({ kind: "block", parent: s, ${strip} })\n;({ s, problems: findings({ target: s }).findings })`,
+      `const s = insert({ kind: "slide" })\n${titled}insert({ kind: "block", parent: s, ${strip} })\n;({ s, problems: (({ findings: f, advisories: a = [] }) => [...f, ...a])(findings({ target: s })) })`,
       deck,
     )
     const { s, problems } = first.fields.result as { s: string; problems: readonly { code: string; note: string }[] }
     const note = problems.find(({ code }) => code === "empty-band")!.note
     const box = note.match(/\{ x: \d+, y: \d+, w: \d+, h: \d+ \}/)![0]
     const second = await by.execute(
-      `insert({ kind: "block", block: "column", parent: "${s}", box: ${box} })\n;findings({ target: "${s}" }).findings.map(({ code }) => code)`,
+      `insert({ kind: "block", block: "column", parent: "${s}", box: ${box} })\n;(({ findings: f, advisories: a = [] }) => [...f, ...a])(findings({ target: "${s}" })).map(({ code }) => code)`,
       deck,
     )
     expect(second.fields.result).toEqual([])
@@ -153,7 +153,7 @@ ${titled}const b = insert({ kind: "block", parent: s, ${strip}, box: { x: v["lay
     const by = agent()
     const { deck } = (await by.execute('createDeck({ style: "house" })')).fields
     const first = await by.execute(
-      `const s = insert({ kind: "slide" })\n${titled}const b = insert({ kind: "block", parent: s, ${block}${box} })\n;({ s, b, problems: findings({ target: s }).findings })`.replace(
+      `const s = insert({ kind: "slide" })\n${titled}const b = insert({ kind: "block", parent: s, ${block}${box} })\n;({ s, b, problems: (({ findings: f, advisories: a = [] }) => [...f, ...a])(findings({ target: s })) })`.replace(
         "const s =",
         "const v = variables({})\nconst s =",
       ),
@@ -173,7 +173,10 @@ ${titled}const b = insert({ kind: "block", parent: s, ${strip}, box: { x: v["lay
       grow === undefined
         ? `insert({ kind: "block", block: "column", parent: "${s}", box: ${band} })`
         : `update({ target: "${b}", box: ${grow} })`
-    const second = await by.execute(`${fix}\n;findings({ target: "${s}" }).findings.map(({ code }) => code)`, deck)
+    const second = await by.execute(
+      `${fix}\n;(({ findings: f, advisories: a = [] }) => [...f, ...a])(findings({ target: "${s}" })).map(({ code }) => code)`,
+      deck,
+    )
     expect(second.fields.result, note).toEqual([])
     const fold = by.saved()
     const root = doom.resolveSlide(fold, s as doom.NodeId, doom.measureWith({})).find((layer) => layer.id === b)!

@@ -8,7 +8,10 @@ import { memoryDecks } from "./testing/memory-decks.js"
 type Found = {
   readonly clean: boolean
   readonly findings: readonly { readonly code: string; readonly note: string }[]
+  readonly advisories?: readonly { readonly code: string; readonly note: string }[]
 }
+
+const seen = (found: Found) => [...found.findings, ...(found.advisories ?? [])]
 
 const blank = () =>
   doom.doomFromTree({ theme: styles.find((style) => style.id === "consulting")!.theme, slides: [{ children: [] }] })
@@ -54,7 +57,7 @@ ${title("t", "Costs fell")}
 ${body}`
 
 const shapeCodes = new Set(["placeholder", "empty-band", "squeezed-chart", "body-gap", "source-moves"])
-const shapeFound = async (script: string) => (await found(script)).findings.filter(({ code }) => shapeCodes.has(code))
+const shapeFound = async (script: string) => seen(await found(script)).filter(({ code }) => shapeCodes.has(code))
 const deck = (...bodies: readonly string[]) =>
   bodies.map((body, at) => (at === 0 ? body : `{ const s = insert({ kind: "slide" })\n${body} }`)).join("\n")
 const words = (on: string, said: string, y: number, h = 40, x = 120, w = 1680) =>
@@ -93,10 +96,12 @@ const cases: readonly (readonly [string, string, string])[] = [
 describe("findings names what a designer sees on a slide or across slides, with the fix", () => {
   it.each(cases)("names %s once, and nothing on a slide that looks close but is fine", async (code, bad, good) => {
     const faulty = await found(bad)
-    const named = faulty.findings.filter((each) => each.code === code)
+    const named = seen(faulty).filter((each) => each.code === code)
     expect(named, JSON.stringify(faulty)).toHaveLength(1)
     expect(named[0]!.note).toMatch(/; .+\.$/)
-    expect(await found(good)).toMatchObject({ clean: true, findings: [] })
+    const fine = await found(good)
+    expect(fine).toMatchObject({ clean: true, findings: [] })
+    expect(seen(fine)).toEqual([])
   })
 })
 

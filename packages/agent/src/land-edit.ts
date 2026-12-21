@@ -3,6 +3,7 @@ import * as doom from "@airdesign/doom"
 import { brandProblems, markProblems, quote } from "@airdesign/taste"
 
 import { hostRefused, refused, type Answer } from "./answer.js"
+import { parted } from "./advisories.js"
 import { detachedBlocks, writtenNow } from "./block-detached.js"
 import { worded } from "./problem-words.js"
 import { type Problems, layoutOf } from "./problems-answer.js"
@@ -308,7 +309,7 @@ export async function landEdit(
       problems: [
         ...worded(compiled.after, [
           ...droppedProblem(compiled.droppedEdits),
-          ...brandProblems(compiled.after, compiled.edit.writes),
+          ...parted(brandProblems(compiled.after, compiled.edit.writes)).problems,
           ...markProblems(compiled.after, compiled.edit.writes, opened.fold),
           ...detachedBlocks(opened.fold, compiled.edit.writes),
         ]),

@@ -117,6 +117,7 @@ type Answer = {
   readonly result?: {
     readonly clean: boolean
     readonly findings: readonly Said[]
+    readonly advisories?: readonly Said[]
     readonly more?: Record<string, number>
   }
 }
@@ -174,7 +175,7 @@ function readerOn(style: string, open: ReturnType<typeof opener>, deck: string):
     if (!answer.ok || answer.result === undefined) return { refused: answer.note ?? JSON.stringify(answer) }
     const found = [
       ...new Map(
-        [...(answer.problems ?? []), ...answer.result.findings].map((each) => [
+        [...(answer.problems ?? []), ...answer.result.findings, ...(answer.result.advisories ?? [])].map((each) => [
           `${each.code} ${each.node ?? ""} ${each.note}`,
           each,
         ]),

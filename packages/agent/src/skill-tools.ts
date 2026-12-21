@@ -36,7 +36,7 @@ function skillIndex() {
   const markdown = [
     "# AirDesign skills",
     "",
-    "Call `airdesign_read_skill` with a skill name to read its guide. Start with `air-mode`; it names every other guide.",
+    "Call `airdesign_read_skill` with a skill name to read its guide. Start with `air-mode`; it sends you to a playbook and to the indexes that lead to every other guide.",
     "",
     ...entries.map((entry) => `- \`${entry.name}\`: ${entry.when}`),
   ].join("\n")
