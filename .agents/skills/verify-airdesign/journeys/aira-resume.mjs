@@ -165,7 +165,6 @@ async function driveCheckpoint(kit, point) {
   aira([
     ...slides.flatMap((slide, index) => (index === 0 && left === 4 ? [] : [check(index, slide)])),
     { name: "turn.sse" },
-    { name: "scripted-text.sse", fill: { text: JSON.stringify("{}") } },
   ])
   await nextCheck.release()
   await expect(outline.locator('[data-plan-state="done"]')).toHaveCount(rows.length, { timeout: 20_000 })

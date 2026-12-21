@@ -49,15 +49,11 @@ export function anthropicRequest(call: ModelCall): Anthropic.MessageCreateParams
   return {
     model: call.model,
     max_tokens: call.max_tokens,
-    ...(call.tools.length === 0
-      ? { system: call.system, messages: call.messages.map(messageParam) }
-      : {
-          system: [{ type: "text" as const, text: call.system, cache_control: ephemeral }],
-          tools: call.tools.map(toolParam),
-          ...(call.runContext === undefined
-            ? { messages: call.messages.map(messageParam), cache_control: ephemeral }
-            : { messages: runMessages(call, call.runContext) }),
-        }),
+    system: [{ type: "text" as const, text: call.system, cache_control: ephemeral }],
+    tools: call.tools.map(toolParam),
+    ...(call.runContext === undefined
+      ? { messages: call.messages.map(messageParam), cache_control: ephemeral }
+      : { messages: runMessages(call, call.runContext) }),
     metadata: { user_id: call.metadata.user_id },
     output_config: { effort: call.output_config.effort },
     stream: true,

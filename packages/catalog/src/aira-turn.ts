@@ -1,5 +1,5 @@
 import { bytesOf } from "@airdesign/doom"
-import { airaPlanTool, readReviewPlan, type ReviewPlan } from "./aira-plan.js"
+import { airaPlanTool } from "./aira-plan.js"
 import { airaAskTool } from "./aira-ask.js"
 import { catalog, projectTools, toolInputSchema } from "./catalog.js"
 import { type ModelTool, modelTool } from "./model-tool.js"
@@ -74,10 +74,6 @@ export type ModelMessage =
   | { readonly role: "assistant"; readonly content: readonly ReplyBlock[] }
 
 export type ModelInput = ModelMessage | { readonly role: "user"; readonly content: readonly ResultBlock[] }
-
-export type ReviewRequest = Readonly<ReviewPlan> & {
-  readonly batches: readonly { readonly keys: readonly string[]; readonly image: ImageBlock }[]
-}
 
 export type { ModelTool } from "./model-tool.js"
 
@@ -340,41 +336,6 @@ export function readTurn(raw: unknown): TurnRead {
   if (typeof outline !== "string" || !outline.trim() || typeof progress !== "string" || !progress.trim())
     return { ok: false }
   return { ok: true, deck: deck.deck, messages, ask, runContext: { outline, progress } }
-}
-
-export function readReviewTurn(raw: unknown) {
-  const body = fieldsOf(raw)
-  if (body === undefined || !named(body, ["deck", "review"], ["ask"])) return undefined
-  const ask = body.ask
-  if (ask !== undefined && !(typeof ask === "string" && askId.test(ask))) return undefined
-  const deck = readDeckId(body.deck)
-  const review = fieldsOf(body.review)
-  if (!deck.ok || review === undefined || !named(review, ["brief", "rows", "batches"])) return undefined
-  const plan = readReviewPlan({ brief: review.brief, rows: review.rows })
-  const batches = review.batches
-  if (plan === undefined || !Array.isArray(batches) || batches.length === 0 || batches.length > airaScreenshotCap)
-    return undefined
-  const remaining = new Set(plan.rows.map(({ key }) => key))
-  const content: ResultBlock[] = [{ type: "text", text: JSON.stringify(plan) }]
-  let bytes = 0
-  for (const rawBatch of batches) {
-    const batch = fieldsOf(rawBatch)
-    if (batch === undefined || !named(batch, ["keys", "image"])) return undefined
-    const { keys } = batch
-    if (!Array.isArray(keys) || keys.length === 0 || keys.length > 4) return undefined
-    if (!keys.every((key) => typeof key === "string" && remaining.delete(key))) return undefined
-    const image = resultBlock(batch.image, true)
-    if (image?.type !== "image") return undefined
-    bytes += image.source.data.length
-    if (bytes > airaScreenshotBytes) return undefined
-    content.push({ type: "text", text: JSON.stringify({ keys }) }, image)
-  }
-  return {
-    deck: deck.deck,
-    ask,
-    messages: [{ role: "user", content } satisfies ModelInput],
-    screenshots: { count: batches.length, bytes },
-  }
 }
 
 function stopCall(raw: unknown): StopCall | undefined {

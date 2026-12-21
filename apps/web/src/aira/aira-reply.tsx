@@ -4,7 +4,6 @@ import { agentRunsCopy } from "@/copy/agent-runs-copy"
 import { cn } from "@/lib/class-names"
 import { Fragment, type ReactNode } from "react"
 import { Button, buttonVariants } from "@/components/ui/button"
-import type { StepStatus } from "@/components/ai-elements/chain-of-thought"
 import { StepReason, StepsRow } from "@/aira/aira-steps-row"
 import { Message, MessageResponse } from "@/components/ai-elements/message"
 import { airaFontIssue, airaFontRequest, airaCopy, airaNewcomersBodyOn } from "@/copy/aira-copy"
@@ -14,8 +13,7 @@ import { PopoverContent } from "@/components/ui/popover"
 import type { WeekUsage } from "@/aira/aira-wire"
 import { surfaceShadow } from "@/components/ui/shadows"
 import { EditorIcon } from "@/components/ui/editor-icons"
-import type { AiraEnd, AiraExchange, AiraStep, ToolState } from "@/aira/aira-loop"
-import { AiraReviewLine } from "@/aira/aira-review-line"
+import type { AiraEnd, AiraExchange, AiraStep } from "@/aira/aira-loop"
 import { AiraQuestionCard } from "@/aira/aira-question"
 import { AiraPlan, AiraRunSummary, type RunSlides } from "@/aira/aira-run-views"
 import { AiraActivity, type Activity } from "@/aira/aira-activity"
@@ -28,13 +26,6 @@ import { cardClass, cardTitle, ContinueCard, FailedMark, LimitMark } from "@/air
 
 const cardBody = "text-[length:var(--type-dense)] leading-[1.5] text-quiet"
 const interrupted: Partial<Record<AiraEnd, { readonly title: string; readonly hint: string }>> = airaCopy.interrupted
-
-const statusOf: Readonly<Record<ToolState, StepStatus | undefined>> = {
-  working: "running",
-  done: undefined,
-  refused: "error",
-  stopped: "stopped",
-}
 
 function PieceView({
   piece,
@@ -51,7 +42,6 @@ function PieceView({
 }) {
   if (piece.kind === "question") return <AiraQuestionCard step={piece} onAnswer={onAnswer} />
   if (piece.kind === "steps") return <StepsRow row={piece} activeTool={activeTool} />
-  if (piece.kind === "review") return <AiraReviewLine piece={piece} status={statusOf[piece.state]} />
   return (
     <MessageResponse inking={inking} nib={nib}>
       {piece.text}
@@ -467,10 +457,9 @@ export function ExchangeView({
   )
   const last = exchange.steps.at(-1)
   const waiting = last?.kind === "question" && last.answer === undefined
-  const reviewLatest = steps.at(-1)?.kind === "review"
   const shownByItself = exchange.end === "working" && (phase === "writing" || phase === "tool")
   const activity =
-    (exchange.end === "working" && !waiting && !reviewLatest && !shownByItself) ||
+    (exchange.end === "working" && !waiting && !shownByItself) ||
     (exchange.end === "stopped" && resume === undefined) ? (
       <AiraActivity phase={exchange.end === "stopped" ? "stopped" : phase} />
     ) : null

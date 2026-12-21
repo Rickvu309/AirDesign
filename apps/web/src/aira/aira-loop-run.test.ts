@@ -13,7 +13,6 @@ const slide = "s:256"
 const plan = (id: string, input: Record<string, unknown>) => ({ lines: [ended([call(id, "airdesign_plan", input)])] })
 const check = (id: string, key = "s1") => plan(id, { check: key, slide })
 const finished = { lines: [ended([{ type: "text", text: "Done" }])] }
-const earlyFinishes = [finished, finished]
 const jpeg = "/9j/4AAQSkZJRgABAQ=="
 
 function checked(problems: readonly { code: string; note: string }[], slideId = slide) {
@@ -32,7 +31,7 @@ describe("Aira's Run", () => {
         check("first"),
         check("second"),
         plan("leave", { leave: "s3", reason: "No forecast" }),
-        ...earlyFinishes,
+        finished,
       ],
       [checked([problem]), checked([])],
     )
@@ -42,16 +41,13 @@ describe("Aira's Run", () => {
     expect(states).toContainEqual(["checking", "planned", "planned"])
     expect(done.exchanges[0]?.run?.rows).toMatchObject([
       { key: "s1", slide, state: "done", attempts: 1, looked: true, problems: [] },
-      { key: "s2", state: "left", reason: "not finished", attempts: 0, looked: false },
+      { key: "s2", state: "planned", attempts: 0, looked: false },
       { key: "s3", state: "left", reason: "No forecast", looked: false },
     ])
     expect(shown.some((chat) => chat.exchanges[0]?.run?.rows[0]?.problems?.includes(problem.note))).toBe(true)
     expect(link.toolsSent()).toEqual([edit, edit])
     expect(done.exchanges[0]?.end).toBe("done")
-    expect(link.turnsSent().at(-1)?.at(-1)).toEqual({
-      role: "user",
-      content: "Row s2 is not checked. Check it, or leave it with a reason.",
-    })
+    expect(link.turnsSent()).toHaveLength(5)
     expect(link.sent.find((sent) => sent.path === "/mcp")?.body).toMatchObject({
       params: {
         arguments: {
@@ -73,27 +69,24 @@ describe("Aira's Run", () => {
     })
   })
 
-  it("keeps pushing unchecked rows while each push checks one, and leaves them after a push that checks none", async () => {
-    const link = scripted(
-      [
-        plan("plan", { brief, rows }),
-        finished,
-        check("first", "s1"),
-        finished,
-        plan("second", { check: "s2", slide: "s:300" }),
-        finished,
-        finished,
-      ],
-      [checked([]), checked([], "s:300")],
-    )
-    const { done } = await asking(airaChat(deck), "Build the board update", link)
-    expect(link.turnsSent()).toHaveLength(7)
-    expect(done.exchanges[0]?.run?.rows).toMatchObject([
-      { key: "s1", state: "done" },
-      { key: "s2", state: "done" },
-      { key: "s3", state: "left", reason: "not finished" },
-    ])
-    expect(done.exchanges[0]?.end).toBe("done")
+  it("finishes when Aira ends its reply, with no reminder turn, review turn or hidden check", async () => {
+    const link = scripted([plan("plan", { brief, rows }), check("first"), finished], [checked([])])
+    const { done } = await asking(airaChat(deck), "Build the board update", link, {
+      changedSlides: async () => new Map([[slide, "4:3"]]),
+    })
+    expect(link.turnsSent()).toHaveLength(3)
+    expect(link.sent.filter(({ body }) => "review" in body)).toEqual([])
+    expect(link.toolsSent()).toEqual([edit])
+    expect(done.exchanges[0]).toMatchObject({
+      end: "done",
+      run: {
+        rows: [
+          { key: "s1", state: "done", looked: true },
+          { key: "s2", state: "planned" },
+          { key: "s3", state: "planned" },
+        ],
+      },
+    })
   })
 
   it("keeps progress by row key and refuses to move a done row", async () => {
@@ -106,7 +99,7 @@ describe("Aira's Run", () => {
         plan("revise", { brief, rows: revised }),
         plan("move", { brief, rows: [...revised].reverse() }),
         plan("undo-check", { leave: "s1", reason: "Changed my mind" }),
-        ...earlyFinishes,
+        finished,
       ],
       [checked([])],
     )
@@ -114,7 +107,7 @@ describe("Aira's Run", () => {
     expect(done.exchanges[0]?.run?.rows).toMatchObject([
       { key: "s1", slide, state: "done", looked: true },
       { key: "s3", title: "The forecast is missing", state: "left", reason: "No forecast" },
-      { key: "s2", state: "left", reason: "not finished" },
+      { key: "s2", state: "planned" },
     ])
     for (const [index, id] of [
       [5, "move"],
@@ -134,7 +127,7 @@ describe("Aira's Run", () => {
     },
   ])("handles missing screenshots and measurements with $fields", async ({ fields, state, attempts }) => {
     const link = scripted(
-      [plan("plan", { brief, rows }), check("check"), finished, { status: 502, body: {} }],
+      [plan("plan", { brief, rows }), check("check"), finished],
       [{ structuredContent: { ok: true, result: { id: slide, kind: "slide", problems: [] }, ...fields } }],
     )
     const { done } = await asking(airaChat(deck), "Build the board update", link)
@@ -144,7 +137,7 @@ describe("Aira's Run", () => {
   it("keeps a row checking if the screenshot does not fit in the model turn", async () => {
     const answer = checked([])
     const link = scripted(
-      [plan("plan", { brief, rows }), check("check"), finished, { status: 502, body: {} }],
+      [plan("plan", { brief, rows }), check("check"), finished],
       [{ ...answer, content: [{ type: "image", data: "a".repeat(730_004), mimeType: "image/jpeg" }] }],
     )
     const { done } = await asking(airaChat(deck), "Build the board update", link)
@@ -168,7 +161,6 @@ describe("Aira's Run", () => {
           ],
         },
         finished,
-        { status: 502, body: {} },
       ],
       [checked([]), checked([], secondSlide)],
     )
@@ -233,40 +225,6 @@ describe("Aira's Run", () => {
     expect(done.exchanges[0]?.run?.rows[0]).toMatchObject({ state: "done", attempts: 3 })
   })
 
-  it("sends a single fresh review and requires flagged rows to be checked again", async () => {
-    const lines = [ended([{ type: "text", text: '{"s1":["Make revenue the focal point."]}' }])]
-    const link = scripted(
-      [plan("plan", { brief, rows: rows.slice(0, 1) }), check("first"), finished, { lines }, check("fixed"), finished],
-      [checked([]), checked([])],
-    )
-    const { done, shown } = await asking(airaChat(deck), "Build the board update", link, {
-      captureReview: async () => [jpeg],
-    })
-    const review = link.sent.filter(({ body }) => "review" in body)
-    expect(review).toHaveLength(1)
-    expect(review[0]?.body).toEqual({
-      deck,
-      ask: expect.any(String),
-      review: {
-        brief,
-        rows: [{ key: "s1", title: rows[0]?.title }],
-        batches: [
-          { keys: ["s1"], image: { type: "image", source: { type: "base64", media_type: "image/jpeg", data: jpeg } } },
-        ],
-      },
-    })
-    expect(link.turnsSent()[4]?.at(-1)).toMatchObject({
-      role: "user",
-      content: expect.stringContaining("s1: Make revenue the focal point."),
-    })
-    expect(shown.some((chat) => chat.exchanges[0]?.run?.rows[0]?.state === "checking")).toBe(true)
-    expect(done.exchanges[0]).toMatchObject({
-      end: "done",
-      steps: expect.arrayContaining([{ kind: "review", state: "done", fixes: 1 }]),
-      run: { rows: [{ key: "s1", state: "done", looked: true }] },
-    })
-  })
-
   it.each([
     { old: { structuredContent: { ok: true, result: { id: slide, kind: "slide", problems: [] } } }, bound: slide },
     { old: { structuredContent: { ok: false, refusal: "dead" }, isError: true }, bound: "s:300" },
@@ -279,7 +237,6 @@ describe("Aira's Run", () => {
         plan("owned", { check: "s2", slide }),
         plan("rebuilt", { check: "s1", slide: "s:300" }),
         finished,
-        { status: 502, body: {} },
       ],
       [checked([problem]), old, checked([], "s:300")],
     )
@@ -297,7 +254,33 @@ describe("Aira's Run", () => {
     expect(scripts).toHaveLength(bound === slide ? 2 : 3)
   })
 
-  it("reopens a done row when a later edit changes its slide", async () => {
+  it("clears a failed check's problems when Aira repairs that slide and finishes without checking again", async () => {
+    const problem = { code: "off-slide", note: "Move the title onto the slide." }
+    const link = scripted(
+      [
+        plan("plan", { brief, rows: rows.slice(0, 1) }),
+        check("failed"),
+        { lines: [ended([call("repair", edit, { deck, script: "" })])] },
+        finished,
+      ],
+      [checked([problem]), { structuredContent: { ok: true, deck, rev: 7, runId: "run-1" } }],
+    )
+    const marks = [new Map([[slide, "4:3"]]), new Map([[slide, "7:3"]])]
+    let asked = 0
+    const { done, shown } = await asking(airaChat(deck), "Build the board update", link, {
+      changedSlides: async () => marks[asked++] ?? new Map(),
+    })
+    expect(shown.some((chat) => chat.exchanges[0]?.run?.rows[0]?.problems?.includes(problem.note))).toBe(true)
+    expect(asked).toBe(2)
+    expect(done.exchanges[0]).toMatchObject({
+      end: "done",
+      run: { rows: [{ key: "s1", slide, state: "checking", attempts: 0, looked: false }] },
+    })
+    expect(done.exchanges[0]?.run?.rows[0]).not.toHaveProperty("problems")
+  })
+
+  it("reopens a done row when a later edit changes its slide, clearing its earlier failed check", async () => {
+    const problem = { code: "off-slide", note: "Move the title onto the slide." }
     const other = "s:400"
     const edits = (id: string) => ({ lines: [ended([call(id, edit, { deck, script: "" })])] })
     const landed = (rev: number) => ({ structuredContent: { ok: true, deck, rev, runId: "run-1" } })
@@ -316,14 +299,13 @@ describe("Aira's Run", () => {
     const link = scripted(
       [
         plan("plan", { brief, rows: rows.slice(0, 1) }),
+        check("failed"),
         check("first"),
         edits("elsewhere"),
         edits("same-slide"),
         finished,
-        check("again"),
-        finished,
       ],
-      [checked([]), landed(7), landed(8), checked([])],
+      [checked([problem]), checked([]), landed(7), landed(8)],
     )
     const { done, shown } = await asking(airaChat(deck), "Build the board update", link, {
       changedSlides: async (runs, rev) => {
@@ -338,31 +320,12 @@ describe("Aira's Run", () => {
     ])
     const states = shown.map((chat) => chat.exchanges[0]?.run?.rows[0]?.state)
     expect(states.lastIndexOf("checking")).toBeGreaterThan(states.indexOf("done"))
-    expect(link.turnsSent()[5]?.at(-1)).toEqual({
-      role: "user",
-      content: "Row s1 is not checked. Check it, or leave it with a reason.",
-    })
+    expect(shown.some((chat) => chat.exchanges[0]?.run?.rows[0]?.attempts === 1)).toBe(true)
+    expect(link.turnsSent()).toHaveLength(6)
     expect(done.exchanges[0]).toMatchObject({
       end: "done",
-      run: { rows: [{ key: "s1", slide, state: "done", looked: true }] },
+      run: { rows: [{ key: "s1", slide, state: "checking", attempts: 0, looked: false }] },
     })
-  })
-
-  it("finishes immediately when the reviewer finds nothing", async () => {
-    const link = scripted(
-      [
-        plan("plan", { brief, rows: rows.slice(0, 1) }),
-        check("checked"),
-        finished,
-        { lines: [ended([{ type: "text", text: "{}" }])] },
-      ],
-      [checked([])],
-    )
-    const { done } = await asking(airaChat(deck), "Build the board update", link, { captureReview: async () => [jpeg] })
-    expect(link.turnsSent()).toHaveLength(4)
-    expect(done.exchanges[0]).toMatchObject({
-      end: "done",
-      steps: expect.arrayContaining([{ kind: "review", state: "done", fixes: 0 }]),
-    })
+    expect(done.exchanges[0]?.run?.rows[0]).not.toHaveProperty("problems")
   })
 })

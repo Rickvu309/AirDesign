@@ -30,22 +30,6 @@ export function checkedCount(run: Run | undefined): number {
   return run?.rows.filter((row) => row.state === "done").length ?? 0
 }
 
-export function runEndGate(run: Run, stalled: boolean) {
-  const keys = run.rows.filter(unfinished).map(({ key }) => key)
-  if (keys.length === 0) return { kind: "complete" } as const
-  if (!stalled) {
-    const text =
-      keys.length === 1
-        ? `Row ${keys[0]} is not checked. Check it, or leave it with a reason.`
-        : `Rows ${keys.join(", ")} are not checked. Check them, or leave them with a reason.`
-    return { kind: "continue", text } as const
-  }
-  const rows = run.rows.map((row): RunRow =>
-    unfinished(row) ? { ...row, state: "left", reason: "not finished" } : row,
-  )
-  return { kind: "left", run: { ...run, rows } } as const
-}
-
 function unplannedBrief(asked: string): Run["brief"] {
   const answer = asked.trim()
   const fitted = answer.length > 500 ? `${answer.slice(0, 499)}…` : answer
@@ -96,21 +80,29 @@ export async function changedSlidesRun({
 export function reopenRows(run: Run, keys: ReadonlySet<string>): Run {
   return {
     ...run,
-    rows: run.rows.map((row) => (keys.has(row.key) ? { ...row, state: "checking", looked: false } : row)),
+    rows: run.rows.map((row) => {
+      if (!keys.has(row.key)) return row
+      const { problems: _problems, ...kept } = row
+      return { ...kept, state: "checking", attempts: 0, looked: false }
+    }),
   }
 }
 
-export function unmarkedDoneRows(run: Run | undefined, checked: CheckedMarks): readonly RunRow[] {
-  return run?.rows.filter((row) => row.state === "done" && !checked.has(row)) ?? []
+function checkedOnce(row: RunRow): boolean {
+  return row.state === "done" || (row.state === "checking" && row.attempts > 0)
+}
+
+export function unmarkedCheckedRows(run: Run | undefined, checked: CheckedMarks): readonly RunRow[] {
+  return run?.rows.filter((row) => checkedOnce(row) && !checked.has(row)) ?? []
 }
 
 export function markCheckedRows(rows: readonly RunRow[], checked: CheckedMarks, marks: SlideMarks): void {
   for (const row of rows) checked.set(row, marks.get(row.slide ?? ""))
 }
 
-export function editedDoneRows(run: Run, checked: CheckedMarks, marks: SlideMarks): ReadonlySet<string> {
+export function editedCheckedRows(run: Run, checked: CheckedMarks, marks: SlideMarks): ReadonlySet<string> {
   const edited = run.rows.filter(
-    (row) => row.state === "done" && checked.has(row) && checked.get(row) !== marks.get(row.slide ?? ""),
+    (row) => checkedOnce(row) && checked.has(row) && checked.get(row) !== marks.get(row.slide ?? ""),
   )
   return new Set(edited.map(({ key }) => key))
 }

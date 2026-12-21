@@ -6,7 +6,6 @@ import type { AiraTarget } from "@/aira/aira-target"
 import { AiraPanel, type AiraStart } from "@/aira/aira-panel"
 import type { RunSlides } from "@/aira/aira-run-views"
 import type { WelcomePlace } from "@/aira/aira-welcome"
-import { captureReviewSlides } from "@/editing/slide-capture"
 import { useDoomSlice, type LiveView } from "@/lib/doom-slice"
 import { undoAgentRun } from "./agent-undo"
 import { slideIdsChangedByRuns, slidesChangedByRuns, viewAtRev } from "./changed-slides"
@@ -94,7 +93,6 @@ export const AiraDeckPanel = memo(function AiraDeckPanel({
       hasSlides={hasSlides ?? false}
       undo={undo}
       pendingFonts={() => pendingDoomFonts(document)}
-      captureReview={(options) => captureReviewSlides(deck.server(), assetUrl, options)}
       undoneRun={(run) => deck.view().runs.get(run)?.undone}
       runSlides={runSlides}
       runs={deck}

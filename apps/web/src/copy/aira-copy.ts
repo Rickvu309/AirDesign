@@ -168,16 +168,16 @@ export const airaCopy = {
   runSummary: "Run summary",
   stoppedBeforeCheck: "Stopped before this slide was checked.",
   uncheckedSlide: "This slide was not checked.",
+  checkFailed: "This slide did not pass its check.",
+  noChecksPassed: (total: number) =>
+    englishPlural.select(total) === "one" ? "The slide did not pass its check" : "No slides passed their check",
+  slideProblems: (count: number) =>
+    englishPlural.select(count) === "one"
+      ? "1 layout problem was found on this slide."
+      : `${englishNumber.format(count)} layout problems were found on this slide.`,
   untitledSlide: "Untitled slide",
   openRunSlide: (number: number) => `Open slide ${String(number)}`,
   rowState: { planned: "Planned", checking: "Checking", done: "Done", left: "Not finished" },
-  reviewingSlides: (count: number) =>
-    englishPlural.select(count) === "one" ? "Reviewing 1 slide" : `Reviewing ${englishNumber.format(count)} slides`,
-  reviewFixes: (count: number) =>
-    englishPlural.select(count) === "one" ? "Review found 1 fix" : `Review found ${englishNumber.format(count)} fixes`,
-  reviewClear: "Slides reviewed",
-  reviewUnavailable: "Unable to review slides",
-  reviewStopped: "Review stopped",
   askAira: "Ask Aira",
   send: "Send",
   attachFiles: "Attach files",

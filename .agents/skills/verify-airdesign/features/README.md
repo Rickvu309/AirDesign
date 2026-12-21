@@ -45,7 +45,7 @@ Driving commands are in `../SKILL.md`; `V` is `.agents/skills/verify-airdesign/b
 - [Delete account](./delete-account.md)
 - [Ask Aira through the server](./aira-turn.md): `aira-panel`
 - [Connected agents](./connected-agents.md): `connected-agents`, `consulting-mcp`, `execute-agent`, `hostile-content`
-- [Ask Aira in the Agent panel](./aira-panel.md): `aira-attachments`, `aira-chat-context`, `aira-panel`, `aira-resume`, `aira-review`, `aira-run-views`, `aira-unplanned-check`
+- [Ask Aira in the Agent panel](./aira-panel.md): `aira-attachments`, `aira-chat-context`, `aira-panel`, `aira-repair-check`, `aira-resume`, `aira-run-views`, `aira-unplanned-check`
 - [Agent recipes and kit pieces](./agent-recipes.md)
 - [Usage page](./usage-page.md): `usage-page`
 - [Sign in](./sign-in.md): `account-name`, `sign-in-mail`, `sign-in-pages`

@@ -340,11 +340,10 @@ export function AiraRunSummary({
   readonly children: ReactNode
 }) {
   const unfinished = run.rows.filter(({ state }) => state !== "done")
-  const verdict = airaCopy.runVerdict(
-    checkedCount(run),
-    run.rows.length,
-    run.rows.filter(({ looked }) => looked).length,
-  )
+  const verdict =
+    checkedCount(run) === 0 && run.rows.some(({ attempts }) => attempts > 0)
+      ? airaCopy.noChecksPassed(run.rows.length)
+      : airaCopy.runVerdict(checkedCount(run), run.rows.length, run.rows.filter(({ looked }) => looked).length)
   return (
     <section
       className={cn(runCard, "flex flex-col gap-2.5")}
@@ -357,17 +356,21 @@ export function AiraRunSummary({
       </p>
       {unfinished.length === 0 ? null : (
         <ul className="flex flex-col gap-1.5 leading-4.5">
-          {unfinished.map(({ key, title, reason }) => (
+          {unfinished.map(({ key, title, reason, problems, attempts }) => (
             <li key={key} className="flex min-w-0 items-start gap-1.5 [overflow-wrap:anywhere]">
               <EditorIcon name="minus" size={13} className="mt-0.5 shrink-0" tone="quiet" />
               <div className="min-w-0">
                 <p>{title}</p>
                 <p className="text-muted-foreground">
-                  {reason === undefined
-                    ? stopped
-                      ? airaCopy.stoppedBeforeCheck
-                      : airaCopy.uncheckedSlide
-                    : airaCopy.rowLeftReason(reason)}
+                  {reason !== undefined
+                    ? airaCopy.rowLeftReason(reason)
+                    : problems !== undefined && problems.length > 0
+                      ? airaCopy.slideProblems(problems.length)
+                      : attempts > 0
+                        ? airaCopy.checkFailed
+                        : stopped
+                          ? airaCopy.stoppedBeforeCheck
+                          : airaCopy.uncheckedSlide}
                 </p>
               </div>
             </li>

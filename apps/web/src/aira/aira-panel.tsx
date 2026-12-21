@@ -52,7 +52,6 @@ export function AiraPanel({
   hidden,
   opened,
   pendingFonts,
-  captureReview,
   changedSlides,
   undo: undoRun,
   online = true,
@@ -73,7 +72,6 @@ export function AiraPanel({
   hidden: boolean
   opened?: () => Promise<unknown>
   pendingFonts?: () => readonly string[]
-  captureReview?: AskOptions["captureReview"]
   changedSlides?: AskOptions["changedSlides"]
   undo: UndoRun
   online?: boolean
@@ -262,7 +260,6 @@ export function AiraPanel({
       after: finishing.current,
       ...(opened === undefined ? {} : { opened: opened() }),
       ...(pendingFonts === undefined ? {} : { pendingFonts }),
-      ...(captureReview === undefined ? {} : { captureReview }),
       ...(changedSlides === undefined ? {} : { changedSlides }),
       conversation: history.conversation,
     })

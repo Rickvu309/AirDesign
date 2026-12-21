@@ -20,7 +20,6 @@ export type FailedStep = {
 export type ReplyPiece =
   | Extract<AiraStep, { kind: "question" }>
   | { readonly kind: "text"; readonly text: string }
-  | Extract<AiraStep, { kind: "review" }>
   | {
       readonly kind: "steps"
       readonly finished: readonly StepLine[]
@@ -92,7 +91,7 @@ export function replyPieces(steps: readonly AiraStep[]): readonly ReplyPiece[] {
     }
     pieces.push(...rowsOf(group))
     group = []
-    if (step.kind === "text" || step.kind === "question" || step.kind === "review") pieces.push(step)
+    if (step.kind === "text" || step.kind === "question") pieces.push(step)
   }
   pieces.push(...rowsOf(group))
   return pieces

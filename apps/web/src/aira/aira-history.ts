@@ -273,14 +273,6 @@ function readStep(raw: unknown): AiraStep | undefined {
     return { ...read, refusal: step.refusal, ...(fontIssue === undefined ? {} : { fontIssue }) }
   }
   if (step.kind === "retry") return { kind: "retry" }
-  if (step.kind === "review") {
-    const { state, slides, fixes } = step
-    if (state === "stopped" || state === "refused") return { kind: "review", state }
-    if (state === "working" && typeof slides === "number" && Number.isSafeInteger(slides) && slides > 0)
-      return { kind: "review", state, slides }
-    if (state === "done" && typeof fixes === "number" && Number.isSafeInteger(fixes) && fixes >= 0)
-      return { kind: "review", state, fixes }
-  }
   return undefined
 }
 
@@ -288,7 +280,7 @@ function readExchange(raw: unknown): AiraExchange | undefined {
   const exchange = fieldsOf(raw)
   if (exchange === undefined || typeof exchange.asked !== "string" || !Array.isArray(exchange.steps)) return undefined
   if (typeof exchange.end !== "string" || !ends.has(exchange.end) || !Array.isArray(exchange.runs)) return undefined
-  const steps = exchange.steps.map(readStep)
+  const steps = exchange.steps.filter((step) => fieldsOf(step)?.kind !== "review").map(readStep)
   const runs = exchange.runs.filter((run): run is string => typeof run === "string")
   if (steps.some((step) => step === undefined) || runs.length !== exchange.runs.length) return undefined
   const names = (raw: unknown) =>

@@ -4,7 +4,7 @@ import { EditorIcon } from "@/components/ui/editor-icons"
 import { cn } from "@/lib/class-names"
 import "./aira-motion.css"
 
-export type StepStatus = "queued" | "running" | "error" | "stopped"
+type StepStatus = "queued" | "running" | "error" | "stopped"
 
 const lineClass =
   "flex min-h-6 max-w-full min-w-0 items-center gap-1.5 text-[length:var(--type-dense)] text-muted-foreground"
