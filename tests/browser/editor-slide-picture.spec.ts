@@ -92,9 +92,17 @@ test("an agent reading a Doom deck with picture gets the slide as the open tab p
   })
 
   let blocked = true
+  const sent: string[] = []
   await page.route("**/doom/screenshots", async (route) => {
-    if (blocked) await route.abort()
-    else await route.fallback()
+    if (blocked) {
+      await route.abort()
+      return
+    }
+    const body = route.request().postDataJSON() as {
+      readonly screenshots?: { readonly images?: readonly { readonly slide: string; readonly data: string }[] }
+    }
+    for (const image of body.screenshots?.images ?? []) if (image.slide === opened.slide) sent.push(image.data)
+    await route.fallback()
   })
   await landTitle(stack, opened, "w:2", "Costs fell")
   await expect(page.locator("[data-slide-box]").getByText("Costs fell")).toBeVisible()
@@ -106,8 +114,14 @@ test("an agent reading a Doom deck with picture gets the slide as the open tab p
 
   blocked = false
   await expect
-    .poll(async () => (await read(stack, opened, { slide: opened.slide })).images.length, { timeout: 20_000 })
-    .toBe(1)
+    .poll(
+      async () => {
+        const data = (await read(stack, opened, { slide: opened.slide })).images[0]?.data
+        return data !== undefined && sent.includes(data)
+      },
+      { timeout: 20_000, message: "the agent gets the picture the tab sent once it sends again" },
+    )
+    .toBe(true)
 })
 
 test("a picture whose bytes this device does not hold says it is still uploading, in its box", async ({

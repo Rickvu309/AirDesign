@@ -105,7 +105,15 @@ async function screenshots(plan: Plan, host: DeckHost) {
   const now = await host.open(plan.opened.deck)
   if (!now.ok || host.screenshots === undefined)
     return { images, shown, notes: ["No screenshots: the deck could not be painted."] }
-  const wanted = plan.shots.slice(0, shotsPerCall)
+  const asked = plan.shots.slice(0, shotsPerCall)
+  const wanted = asked.filter((slide) => doom.onDeck(now.fold.nodes, slide))
+  for (const slide of asked)
+    if (!wanted.includes(slide)) notes.push(`No screenshot of ${slide}: it is no longer on the deck.`)
+  if (plan.shots.length > asked.length)
+    notes.push(
+      `Screenshots of the first ${String(shotsPerCall)} slides asked for only. Ask for the rest in another call.`,
+    )
+  if (wanted.length === 0) return { images, shown, notes }
   const shots = await host.screenshots(now.deck, now.fold, wanted)
   if (shots === "no painter")
     return {
@@ -113,6 +121,7 @@ async function screenshots(plan: Plan, host: DeckHost) {
       shown,
       status: "no-painter",
       notes: [
+        ...notes,
         "No screenshots: screenshots come from an AirDesign tab with this deck open, and none is open. Use get for measured boxes and problems, or ask the person to open the deck.",
       ],
     }
@@ -129,10 +138,6 @@ async function screenshots(plan: Plan, host: DeckHost) {
   if (waiting.length > 0)
     notes.push(
       `No screenshot of ${waiting.join(", ")} yet: the open AirDesign tab did not paint it in time. Use get for measured boxes and problems.`,
-    )
-  if (plan.shots.length > wanted.length)
-    notes.push(
-      `Screenshots of the first ${String(shotsPerCall)} slides asked for only. Ask for the rest in another call.`,
     )
   return { images, shown, notes, rev: now.rev }
 }
