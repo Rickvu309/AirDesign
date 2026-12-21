@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto"
 
-import type { DeckHost, NamedImage, UndoHost } from "@airdesign/agent"
+import type { DeckHost, NamedImage, SlideShot, UndoHost } from "@airdesign/agent"
 import {
   brandImage,
   type DeckId,
@@ -477,18 +477,21 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
           screenshots: async (deck, fold, slides) => {
             const keys = slides.map((slide) => ({ slide, key: slideKey(fold, slide) }))
             const taken = await shots.take(shelfOf(deck, email), keys, wait)
-            if (taken !== "no painter") return taken
+            const tab = taken === "no painter" ? new Map<doom.NodeId, SlideShot>() : taken
+            const unsent = keys.filter(({ slide }) => !tab.has(slide))
+            if (unsent.length === 0) return tab
             const asset = async (sha256: StoredPicture) => {
               const view = await storedMedia(db, deck, sha256, deps.originals, limits.stored)
               return view === "busy" ? undefined : view
             }
             const sources = { fonts, asset }
             const painted = await Promise.all(
-              keys.map(({ slide, key }) =>
+              unsent.map(({ slide, key }) =>
                 shots.pictures.paint({ account: email, key: `${deck}:${key}`, fold, slide, sources }),
               ),
             )
-            return new Map(keys.map(({ slide }, at) => [slide, painted[at]!]))
+            const server = new Map(unsent.map(({ slide }, at) => [slide, painted[at]!]))
+            return new Map(keys.map(({ slide }) => [slide, tab.get(slide) ?? server.get(slide)!]))
           },
         }),
     ...on(db, deps.decks),

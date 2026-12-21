@@ -184,7 +184,7 @@ describe("an open tab sends the screenshot of each slide of a Doom deck, and an 
     }
   })
 
-  it("waits a moment for a screenshot on its way, then says plainly there is none current", async () => {
+  it("waits a moment for a screenshot on its way, then paints the slide on the server when the tab sends none", async () => {
     const { cookie, client, made } = await opened()
     try {
       const { rev, slides } = await keysOf(made.deck, cookie)
@@ -197,9 +197,13 @@ describe("an open tab sends the screenshot of each slide of a Doom deck, and an 
       const started = Date.now()
       const answer = await read(client, made.deck, { slide })
       expect(Date.now() - started).toBeGreaterThanOrEqual(100)
-      const blocks = answer.content as readonly Block[]
-      expect(blocks.some((block) => block.type === "image")).toBe(false)
-      expect((answer.structuredContent as { note: string }).note).toContain(`No screenshot of ${slide!} yet`)
+      expect(answer.structuredContent).toMatchObject({ ok: true, screenshots: [slide] })
+      expect((answer.structuredContent as { note: string }).note).not.toContain("No screenshot")
+      const images = (answer.content as readonly Block[]).filter((block) => block.type === "image")
+      expect(images).toHaveLength(1)
+      expect(images[0]!.data).not.toBe(shot)
+      const picture = await sharp(Buffer.from(images[0]!.data!, "base64")).metadata()
+      expect([picture.format, picture.width, picture.height]).toEqual(["jpeg", 1280, 720])
     } finally {
       await client.close()
     }
