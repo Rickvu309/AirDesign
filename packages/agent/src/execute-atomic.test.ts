@@ -107,9 +107,9 @@ describe("a refused operation the script catches leaves nothing behind", () => {
   })
 })
 
-describe("each operation takes one change of the call's hundred", () => {
+describe("each operation takes one change of the call's limit", () => {
   const filled = (slide: string) =>
-    `for (let i = 0; i < 97; i++) insert({ parent: "${slide}", kind: "shape", box: ${box(10)} })`
+    `for (let i = 0; i < ${String(doom.limits.batch - 3)}; i++) insert({ parent: "${slide}", kind: "shape", box: ${box(10)} })`
 
   it("fits a replace, a styled group and a styled slide in the last three changes", async () => {
     const by = await opened()
@@ -126,7 +126,7 @@ describe("each operation takes one change of the call's hundred", () => {
     expect(doom.slidesOf(by.fold())).toHaveLength(2)
   })
 
-  it("refuses the operation past the hundredth change", async () => {
+  it("refuses the operation past the last change a call takes", async () => {
     const by = await opened()
     const answer = await by.call({
       deck: by.deck,
@@ -138,6 +138,6 @@ describe("each operation takes one change of the call's hundred", () => {
         `insert({ kind: "slide" })`,
       ].join("\n"),
     })
-    expect(answer.fields).toMatchObject({ ok: false, refusal: "limit", op: 101 })
+    expect(answer.fields).toMatchObject({ ok: false, refusal: "limit", op: doom.limits.batch + 1 })
   })
 })

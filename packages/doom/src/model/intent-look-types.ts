@@ -4,6 +4,7 @@ import type { InnerLook } from "./intent-inner-shadow.js"
 import type { SlideLook } from "./intent-slide-look.js"
 import type { WeightName } from "./painted-face.js"
 import type { Arrow } from "./geometry.js"
+import type { Align9, Cell, Sizing, Track } from "./layout.js"
 import type { EffectStyleName, IntentColor, Px, Sides } from "./paint.js"
 import type { CropSides } from "./picture-crop.js"
 import type { TextStyleName } from "./text.js"
@@ -12,8 +13,15 @@ export type IntentGradient = {
   readonly gradient: readonly IntentColor[]
   readonly angle?: number
   readonly radial?: boolean
+  readonly opacity?: number
 }
-export type IntentFill = IntentColor | "none" | { readonly image: string } | IntentGradient
+export type IntentPaint =
+  | IntentColor
+  | { readonly color: IntentColor; readonly opacity?: number }
+  | { readonly image: string; readonly opacity?: number }
+  | IntentGradient
+export type IntentFill = IntentPaint | "none" | readonly IntentPaint[]
+export type IntentTracks = number | readonly Track[]
 export type IntentBox = { readonly x: Px; readonly y: Px; readonly w: Px; readonly h: Px }
 export type IntentLook = {
   readonly d?: string
@@ -22,7 +30,8 @@ export type IntentLook = {
   readonly stroke?: IntentColor | "none"
   readonly strokeWidth?: Px
   readonly color?: IntentColor
-  readonly radius?: Px
+  readonly radius?: Px | readonly [Px, Px, Px, Px]
+  readonly strokeSides?: Partial<Sides> | "none"
   readonly effect?: EffectStyleName | "none"
   readonly effectOpacity?: number
   readonly link?: string | "none"
@@ -33,8 +42,13 @@ export type IntentLook = {
   readonly insert?: IntentInsert
   readonly language?: string
   readonly textStyle?: TextStyleName
-  readonly align?: "left" | "center" | "right" | "justify"
-  readonly layout?: "row" | "column" | "none"
+  readonly align?: "left" | "center" | "right" | "justify" | Align9
+  readonly layout?: "row" | "column" | "grid" | "none"
+  readonly columns?: IntentTracks
+  readonly rows?: IntentTracks
+  readonly wrap?: boolean
+  readonly sizing?: Partial<Sizing>
+  readonly cell?: Cell | "none"
   readonly gap?: Px
   readonly padding?: Px | Sides
   readonly icon?: string

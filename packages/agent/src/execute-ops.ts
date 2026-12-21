@@ -15,7 +15,7 @@ import { measuredSteps } from "./land-edit.js"
 import { charsAhead, copiesPastRoom, laidAhead } from "./lay-ahead.js"
 import { leavingMeasure } from "./leaving-measure.js"
 import { laidOnce } from "./read-nodes.js"
-import { imageName, imageProblem, type NamedImage, type NamedImages, pictureSizes, withAsset } from "./named-image.js"
+import { imageNames, imageProblem, type NamedImage, type NamedImages, pictureSizes, withAsset } from "./named-image.js"
 import { handBack } from "./hand-back.js"
 import { onceIds } from "./once-ids.js"
 import { type Redrawn, redrawnBy } from "./redraw-truth.js"
@@ -234,8 +234,8 @@ async function fetched(plan: Plan, op: number, verb: Verb, names: readonly strin
 }
 
 async function withImages(plan: Plan, op: number, verb: Verb, intent: doom.Intent) {
-  const name = plan.host.images === undefined ? undefined : imageName(intent)
-  const found: NamedImages | undefined = name === undefined ? undefined : await fetched(plan, op, verb, [name], "fill")
+  const names = plan.host.images === undefined ? [] : imageNames(intent)
+  const found: NamedImages | undefined = names.length === 0 ? undefined : await fetched(plan, op, verb, names, "fill")
   const problem = imageProblem(intent, found)
   if (problem !== undefined) stop(plan, op, verb, problem)
   if (found === undefined) return intent

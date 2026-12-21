@@ -65,13 +65,13 @@ export type PlotPlace = {
   readonly between?: "centres" | "marks"
 }
 
-const readTrack: Reader<Track> = oneOf<Track>(
+export const readTrack: Reader<Track> = oneOf<Track>(
   object({ fr: finite(0.01, 1_000) }),
   object({ px: size }),
   literal(["hug"]),
 )
 
-const readAlign: Reader<Align9> = literal<Align9>([
+export const readAlign: Reader<Align9> = literal<Align9>([
   "top-left",
   "top-center",
   "top-right",
@@ -118,7 +118,7 @@ export const readLayout: Reader<Layout> = variant("mode", {
   ),
 })
 
-const sizeMode = literal(["fixed", "hug", "fill"] as const)
+export const sizeMode = literal(["fixed", "hug", "fill"] as const)
 
 const readSizes = object({ w: sizeMode, h: sizeMode }, { minW: size, maxW: size, minH: size, maxH: size })
 

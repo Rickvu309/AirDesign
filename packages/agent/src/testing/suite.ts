@@ -511,9 +511,9 @@ export const suite: readonly SuiteRow[] = [
   ),
   row(
     "batch-limit",
-    "Send a hundred and one changes in one call.",
+    "Send five hundred and one changes in one call.",
     { steps: [refused("limit")], landed: unchanged },
-    [edit(Array.from({ length: 101 }, (_, at) => ({ op: "update", target: named.note, name: `Note ${String(at)}` })))],
+    [edit(Array.from({ length: 501 }, (_, at) => ({ op: "update", target: named.note, name: `Note ${String(at)}` })))],
     one({ op: "update", target: named.note, name: "Note" }),
     "tool",
   ),

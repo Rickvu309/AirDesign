@@ -16,7 +16,7 @@ export const limits = {
   elements: 5_000,
   body: 1_000_000,
   form: 16_384,
-  batch: 100,
+  batch: 500,
   notify: 8_000,
   name: 200,
   delete: 100,

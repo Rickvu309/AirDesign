@@ -86,10 +86,10 @@ door:
     intent-end.ts: [IntentEnd, endSchema, readEnd]
     intent-fields.ts: [Field, choice, field, flag, number, string]
     intent-ids.ts: [idSchema, readAfter, readGroup, readId]
-    intent-inner-shadow.ts: [innerShadowFields]
+    intent-inner-shadow.ts: [shadowFields]
     intent-insert.ts: [insertField, insertLinkedRun]
     intent-link.ts: [linkField]
-    intent-look-types.ts: [IntentBox, IntentFill, IntentGradient, IntentLook]
+    intent-look-types.ts: [IntentBox, IntentFill, IntentGradient, IntentLook, IntentPaint, IntentTracks]
     intent-slide-look.ts: [slideLookFields]
     kind-fields.ts: [LayerKind, LookField, LookVerb, NodeKind, layerKinds, lookFieldsOf, nodeKinds, unfitField]
     kind-icon.ts: [lineIcon]
@@ -97,7 +97,8 @@ door:
       [GeometryIn, KindRecord, ShapeIn, TableGeometry, TableKind, inKindTable, kindGeometry, kindRecord, kinds, ownsArt]
     language.ts: [languageField]
     layer-kind.ts: [kindOf]
-    layout.ts: [Align9, AxisPlace, GraphPlace, Layout, PlotPlace, Scale, Sizing, Track]
+    layout.ts:
+      [Align9, AxisPlace, GraphPlace, Layout, PlotPlace, Scale, Sizing, Track, readAlign, readCell, readTrack, sizeMode]
     limits.ts: [bytesOf, firstPiece, limits]
     line-end-holder.ts: [holdsLineEnd]
     link.ts: [readLinkAddress, withScheme]
@@ -144,10 +145,12 @@ door:
         colorMatching,
         detailOf,
         finite,
+        integer,
         list,
         literal,
         matching,
         object,
+        quad,
         union,
         variant,
         words,

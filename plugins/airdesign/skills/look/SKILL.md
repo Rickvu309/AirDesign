@@ -9,10 +9,10 @@ This is the whole surface. Every field below is yours to set on any layer, with 
 
 ## Layer kinds and their fields
 
-- Every layer: `box`, `name`, `hidden`, `locked`, `opacity`, `effect`, `effectOpacity`, `innerShadow`, `blur`, `rotation`, `flip`, `mask`.
+- Every layer: `box`, `name`, `hidden`, `locked`, `opacity`, `effect`, `effectOpacity`, `dropShadow`, `innerShadow`, `blur`, `backgroundBlur`, `sizing`, `cell`, `rotation`, `flip`, `mask`.
 - `shape` and `text`: the paint fields, the text fields and `shape`. A text layer is a shape whose box follows its words, so it takes a fill, a stroke, a radius and an effect too.
 - `path`: the paint fields, the text fields, `d`, `fillStroke`.
-- `frame`: the paint fields, `layout`, `gap`, `padding`, `align`, `clip`.
+- `frame`: the paint fields, `layout`, `columns`, `rows`, `wrap`, `gap`, `padding`, `align`, `clip`.
 - `picture`: the paint fields, `shape`, `fit`, `crop`, `recolor`.
 - `line`: `stroke`, `strokeWidth`, `radius`, `dash`, `arrow`, `startArrow`, `from`, `to`, `route`, `lane`, `gap`, `labelAt`, and for its label `text`, `textStyle`, `align`, `color`, `size`, `font`, `weight`, `lineHeight`, `letterSpacing`, `case`, `underline`, `strike`.
 - `icon`: `icon`, `stroke` for its colour, `strokeWidth`.
@@ -27,13 +27,16 @@ This is the whole surface. Every field below is yours to set on any layer, with 
 
 ## Paint
 
-- `fill`: a colour, `"none"`, `{ image }`, or `{ gradient: [colours], angle?, radial? }`. A gradient takes 2 to 8 colours, spread evenly; `angle` is in degrees; `radial: true` runs from the centre out and ignores `angle`. A slide takes `fill` too, a gradient or a picture included.
+- `fill`: a colour, `"none"`, `{ color, opacity? }`, `{ image, opacity? }`, or `{ gradient: [colours], angle?, radial?, opacity? }`. A gradient takes 2 to 8 colours, spread evenly; `angle` is in degrees; `radial: true` runs from the centre out and ignores `angle`. `opacity` is 0 to 1. A slide takes `fill` too, a gradient or a picture included.
+- Stack fills as a list of 1 to 8 of those, the last on top: `fill: [{ image }, { gradient: ["text", "text"], angle: 90, opacity: 0.6 }]` lays a scrim over a photo in one layer.
 - `stroke`: a colour or `"none"`. `strokeWidth`: 0 to 200. `dash`: `solid`, `dash`, `dot`.
-- `radius`: 0 to 10,000. A new shape takes the theme's card radius unless you give one; `radius: 0` is square, and half the short side is a pill.
+- `strokeSides: { t?, r?, b?, l? }`, each 0 to 200, draws only the sides named, at those widths: `{ b: 2 }` is a rule under a header. `"none"` goes back to the full outline.
+- `radius`: 0 to 10,000, or four corners `[topLeft, topRight, bottomRight, bottomLeft]`. A new shape takes the theme's card radius unless you give one; `radius: 0` is square, and half the short side is a pill.
 - `opacity`: 0 to 1.
 - `effect`: `soft`, `lifted`, `glow`, `none`, the theme's three shadows. `effectOpacity`: 0 to 1, how strong that shadow is.
-- `innerShadow`: `{ color, x, y, blur, spread, opacity? }` or `"none"`. `x`, `y` and `spread` run -1,000 to 1,000, `blur` 0 to 1,000.
+- `dropShadow` and `innerShadow`: `{ color, x, y, blur, spread, opacity? }` or `"none"`. `x`, `y` and `spread` run -1,000 to 1,000, `blur` 0 to 1,000. A `dropShadow` replaces the drop shadows of `effect`.
 - `blur`: 0 to 1,000, blurs the layer itself. A blurred ellipse with a gradient fill makes a soft glow or a colour wash behind other layers.
+- `backgroundBlur`: 0 to 1,000, blurs what lies behind the layer, for frosted glass over a photo. The PDF leaves it out, so give the layer a fill that reads alone.
 - `mask: true` makes a layer the mask of the layers after it in its frame. `clip: true` on a frame cuts its children at its edge.
 
 ## Type
@@ -48,7 +51,7 @@ This is the whole surface. Every field below is yours to set on any layer, with 
   - `color`: the colour of the words.
 - `text` is markdown, up to 8,000 bytes: `**bold**`, `*italic*`, `++underline++`, `~~strike~~`, `[label](url)`, `- ` bullets and `1. ` lists, indented for nested levels, a blank line between paragraphs. `insert: { at, text, link }` on `update` adds linked words without replacing the rest.
 - Size, font, weight, colour, spacing and case apply to the whole layer. For a line with two sizes or two colours, place two text layers, or put them in a `row` frame.
-- Placement: `align` (`left`, `center`, `right`, `justify`), `alignV` (`top`, `center`, `bottom`), `padding` (0 to 1,000, or `{ t, r, b, l }` with all four), `spaceBefore`, `spaceAfter` (0 to 1,000).
+- Placement: `align` (`left`, `center`, `right`, `justify`, or a place such as `top-left` that sets `alignV` too), `alignV` (`top`, `center`, `bottom`), `padding` (0 to 1,000, or `{ t, r, b, l }` with all four), `spaceBefore`, `spaceAfter` (0 to 1,000).
 - A text layer's height follows its words from the box top. With `alignV: "center"` or `"bottom"` it keeps the box height while the words fit.
 - `link`: a URL, a slide id to jump to, or `"none"`, on a text, shape or path layer.
 - `language`: a tag such as `vi` or `pt-BR`, up to 63 characters, for a layer in another language than the deck's.
@@ -71,7 +74,12 @@ Any other outline is a `path`: `d` holds SVG path commands, up to 4,000 characte
 
 ## Frames
 
-`layout`: `row`, `column` or `none`. `gap`: 0 to 1,000. `padding` as for text. `align`: `left`, `center`, `right`. `clip`. A frame with a layout places its children in order and sizes itself around them; with `none`, children keep their own boxes. A frame takes a fill, a stroke, a radius and an effect, so it is also a card.
+`layout`: `row`, `column`, `grid` or `none`. `gap`: 0 to 1,000. `padding` as for text. `clip`. A frame with a layout places its children in order; with `none`, children keep their own boxes. A frame takes a fill, a stroke, a radius and an effect, so it is also a card.
+
+- `row` and `column`: `align` is `left`, `center`, `right` or one of the nine places `top-left`, `top-center`, `top-right`, `center-left`, `center-center`, `center-right`, `bottom-left`, `bottom-center`, `bottom-right`. `wrap: true` starts a new line when a row is full.
+- `grid`: `columns` (1 to 24) and `rows` (1 to 64), each a count of equal tracks or a list of tracks: `{ fr }` (0.01 to 1,000) shares the room left, `{ px }` (0 to 100,000) is fixed, `"hug"` fits its content. `columns: [{ fr: 2 }, { fr: 1 }]` is a two-thirds, one-third split.
+- A child of a grid takes `cell: { row, col, rowSpan?, colSpan? }`, counted from 0 (`row` 0 to 63, `col` 0 to 23, `rowSpan` 1 to 64, `colSpan` 1 to 24), or `"none"` to place it in order again.
+- A child of any layout takes `sizing: { w?, h?, minW?, maxW?, minH?, maxH? }`. `w` and `h` are `fixed`, `hug` or `fill`; `fill` takes the room its row, column or cell gives. Limits are 0 to 100,000. Sides you leave out keep their value.
 
 ## Connectors
 

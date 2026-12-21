@@ -1,4 +1,5 @@
-import type { IntentBox, IntentFill, IntentLook } from "../model/index.js"
+import type { IntentBox, IntentFill, IntentLook, IntentPaint, IntentTracks } from "../model/index.js"
+import { type Align9, type Track, readAlign, readTrack, sizeMode } from "../model/index.js"
 import { languageField } from "../model/index.js"
 import { readAngle, readRotation } from "../model/index.js"
 import { arrowField, startArrowField } from "../model/index.js"
@@ -8,7 +9,7 @@ import { insertField } from "../model/index.js"
 import { linkField } from "../model/index.js"
 import { limits } from "../model/index.js"
 import { type Field, choice, field, flag, number, string } from "../model/index.js"
-import { innerShadowFields } from "../model/index.js"
+import { shadowFields } from "../model/index.js"
 import { slideLookFields } from "../model/index.js"
 import { idSchema, readAfter, readGroup, readId } from "../model/index.js"
 import { type LayerKind, type LookField, type NodeKind, layerKinds, nodeKinds } from "../model/index.js"
@@ -33,10 +34,12 @@ import {
   boolean,
   detailOf,
   finite,
+  integer,
   list,
   literal,
   matching,
   object,
+  quad,
   union,
   variant,
   words,
@@ -135,6 +138,89 @@ const readIconName = matching(/^([a-z0-9-]+\/)?[a-z0-9-]+$/, 80, { code: "icon-n
 
 const boxSides = { x: px(), y: px(), w: size, h: size }
 
+const fraction = { type: "number", minimum: 0, maximum: 1 } as const
+const paintSchemas = [
+  colorSchema,
+  {
+    type: "object",
+    additionalProperties: false,
+    required: ["color"],
+    properties: { color: colorSchema, opacity: fraction },
+  },
+  {
+    type: "object",
+    additionalProperties: false,
+    required: ["image"],
+    properties: { image: { type: "string" }, opacity: fraction },
+  },
+  {
+    type: "object",
+    additionalProperties: false,
+    required: ["gradient"],
+    properties: {
+      gradient: { type: "array", items: colorSchema, minItems: 2, maxItems: 8 },
+      angle: { type: "number" },
+      radial: { type: "boolean" },
+      opacity: fraction,
+    },
+  },
+]
+const readOpacity = { opacity: finite(0, 1) }
+const paintReaders: readonly Reader<IntentPaint>[] = [
+  readColor,
+  object({ color: readColor }, readOpacity),
+  object({ image: words(limits.address, 1) }, readOpacity),
+  object({ gradient: list(readColor, 8, 2) }, { angle: readAngle, radial: boolean, ...readOpacity }),
+]
+const readIntentPaint = union<IntentPaint>({ code: "fill" }, paintReaders)
+
+const readGridCell = object(
+  { row: integer(0, 63), col: integer(0, 23) },
+  { rowSpan: integer(1, 64), colSpan: integer(1, 24) },
+)
+
+const textAligns = ["left", "center", "right", "justify"] as const
+const aligns9: readonly Align9[] = (["top", "center", "bottom"] as const).flatMap((v) =>
+  (["left", "center", "right"] as const).map((h) => `${v}-${h}` as const),
+)
+const sizeModes = ["fixed", "hug", "fill"] as const
+const extent = finite(0, 100_000)
+
+const tracksField = (most: number) =>
+  field<IntentTracks>(
+    {
+      anyOf: [
+        { type: "integer", minimum: 1, maximum: most },
+        {
+          type: "array",
+          minItems: 1,
+          maxItems: most,
+          items: {
+            anyOf: [
+              {
+                type: "object",
+                additionalProperties: false,
+                required: ["fr"],
+                properties: { fr: { type: "number", minimum: 0.01, maximum: 1_000 } },
+              },
+              {
+                type: "object",
+                additionalProperties: false,
+                required: ["px"],
+                properties: { px: { type: "number", minimum: 0, maximum: 100_000 } },
+              },
+              { const: "hug" },
+            ],
+          },
+        },
+      ],
+    },
+    union<IntentTracks>({ code: "integer-range", min: 1, max: most }, [
+      integer(1, most),
+      list<Track>(readTrack, most, 1),
+    ]),
+  )
+
 type LookFields = { readonly [K in keyof IntentLook]-?: Field<Exclude<IntentLook[K], undefined>> }
 
 const lookFields: LookFields & { readonly [K in LookField]: Field<unknown> } = {
@@ -150,37 +236,46 @@ const lookFields: LookFields & { readonly [K in LookField]: Field<unknown> } = {
   fill: field(
     {
       anyOf: [
-        colorSchema,
+        ...paintSchemas,
+        { const: "none" },
+        { type: "array", items: { anyOf: paintSchemas }, minItems: 1, maxItems: 8 },
+      ],
+    },
+    union<IntentFill>({ code: "fill" }, [readNone, ...paintReaders, list(readIntentPaint, 8, 1)]),
+  ),
+  stroke: field({ anyOf: [colorSchema, { const: "none" }] }, union({ code: "color-or-none" }, [readColor, readNone])),
+  strokeWidth: number(0, 200),
+  strokeSides: field<Partial<Sides> | "none">(
+    {
+      anyOf: [
         { const: "none" },
         {
           type: "object",
           additionalProperties: false,
-          required: ["image"],
-          properties: { image: { type: "string" } },
-        },
-        {
-          type: "object",
-          additionalProperties: false,
-          required: ["gradient"],
-          properties: {
-            gradient: { type: "array", items: colorSchema, minItems: 2, maxItems: 8 },
-            angle: { type: "number" },
-            radial: { type: "boolean" },
-          },
+          properties: Object.fromEntries(
+            ["t", "r", "b", "l"].map((side) => [side, { type: "number", minimum: 0, maximum: 200 }]),
+          ),
         },
       ],
     },
-    union<IntentFill>({ code: "fill" }, [
-      readColor,
+    union<Partial<Sides> | "none">({ code: "stroke-sides" }, [
       readNone,
-      object({ image: words(limits.address, 1) }),
-      object({ gradient: list(readColor, 8, 2) }, { angle: readAngle, radial: boolean }),
+      object({}, { t: finite(0, 200), r: finite(0, 200), b: finite(0, 200), l: finite(0, 200) }),
     ]),
   ),
-  stroke: field({ anyOf: [colorSchema, { const: "none" }] }, union({ code: "color-or-none" }, [readColor, readNone])),
-  strokeWidth: number(0, 200),
   color: field({ ...colorSchema }, readColor),
-  radius: number(0, 10_000),
+  radius: field<Px | readonly [Px, Px, Px, Px]>(
+    {
+      anyOf: [
+        { type: "number", minimum: 0, maximum: 10_000 },
+        { type: "array", items: { type: "number", minimum: 0, maximum: 10_000 }, minItems: 4, maxItems: 4 },
+      ],
+    },
+    union<Px | readonly [Px, Px, Px, Px]>({ code: "number-range", min: 0, max: 10_000 }, [
+      finite(0, 10_000),
+      quad(finite(0, 10_000)),
+    ]),
+  ),
   effect: choice<EffectStyleName | "none">([...effectStyleNames, "none"]),
   effectOpacity: number(0, 1),
   link: linkField,
@@ -190,8 +285,53 @@ const lookFields: LookFields & { readonly [K in LookField]: Field<unknown> } = {
   text: string(limits.valueBytes),
   insert: insertField,
   textStyle: choice(textStyleNames),
-  align: choice(["left", "center", "right", "justify"]),
-  layout: choice(["row", "column", "none"]),
+  align: field<NonNullable<IntentLook["align"]>>(
+    { enum: [...textAligns, ...aligns9] },
+    union<NonNullable<IntentLook["align"]>>({ code: "one-of", options: [...textAligns, ...aligns9] }, [
+      literal(textAligns),
+      readAlign,
+    ]),
+  ),
+  layout: choice(["row", "column", "grid", "none"]),
+  columns: tracksField(24),
+  rows: tracksField(64),
+  wrap: flag(),
+  sizing: field<NonNullable<IntentLook["sizing"]>>(
+    {
+      type: "object",
+      additionalProperties: false,
+      properties: {
+        w: { enum: [...sizeModes] },
+        h: { enum: [...sizeModes] },
+        ...Object.fromEntries(
+          ["minW", "maxW", "minH", "maxH"].map((limit) => [limit, { type: "number", minimum: 0, maximum: 100_000 }]),
+        ),
+      },
+    },
+    object({}, { w: sizeMode, h: sizeMode, minW: extent, maxW: extent, minH: extent, maxH: extent }),
+  ),
+  cell: field<NonNullable<IntentLook["cell"]>>(
+    {
+      anyOf: [
+        { const: "none" },
+        {
+          type: "object",
+          additionalProperties: false,
+          required: ["row", "col"],
+          properties: {
+            row: { type: "integer", minimum: 0, maximum: 63 },
+            col: { type: "integer", minimum: 0, maximum: 23 },
+            rowSpan: { type: "integer", minimum: 1, maximum: 64 },
+            colSpan: { type: "integer", minimum: 1, maximum: 24 },
+          },
+        },
+      ],
+    },
+    union<NonNullable<IntentLook["cell"]>>({ code: "one-of", options: ["none", "row", "col"] }, [
+      readNone,
+      readGridCell,
+    ]),
+  ),
   gap: number(0, 1_000),
   padding: field<Px | Sides>(
     {
@@ -251,7 +391,7 @@ const lookFields: LookFields & { readonly [K in LookField]: Field<unknown> } = {
   flip: choice(["none", "h", "v", "hv"]),
   notes: field({ type: "string" }, words(limits.valueBytes)),
   ...slideLookFields,
-  ...innerShadowFields(readColor),
+  ...shadowFields(readColor),
 }
 
 const readTarget = matching(/^([a-z0-9]{1,16}:[0-9]{1,12}(\.(title|subtitle|body))?|\*\.(title|subtitle|body))$/, 440, {

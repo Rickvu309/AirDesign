@@ -85,7 +85,7 @@ describe("readIntent", () => {
     refused({ op: "update", target: "t:3", opacity: 2 })
     refused({ op: "update", target: "nope", text: "x" })
     refused({ op: "update", target: "t:3", textStyle: "huge" })
-    refused({ op: "update", target: "t:3", layout: "grid" })
+    refused({ op: "update", target: "t:3", layout: "masonry" })
     refused({ op: "insert", kind: "slide", layout: "Blank" })
     refused({ op: "paint" })
     expect(readIntent({ op: "detach", target: "t:3" })).toMatchObject({ refused: "shape", field: "op" })
@@ -153,6 +153,7 @@ describe("the advertised schema", () => {
       "fillStroke",
       "stroke",
       "strokeWidth",
+      "strokeSides",
       "color",
       "radius",
       "effect",
@@ -167,6 +168,11 @@ describe("the advertised schema", () => {
       "language",
       "align",
       "layout",
+      "columns",
+      "rows",
+      "wrap",
+      "sizing",
+      "cell",
       "gap",
       "padding",
       "icon",
@@ -205,6 +211,8 @@ describe("the advertised schema", () => {
       "spaceAfter",
       "blur",
       "innerShadow",
+      "dropShadow",
+      "backgroundBlur",
       "theme",
       "colors",
       "fonts",

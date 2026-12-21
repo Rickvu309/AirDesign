@@ -114,10 +114,17 @@ export { cropField } from "./intent-crop.js"
 export { type IntentEnd, endSchema, readEnd } from "./intent-end.js"
 export { type Field, choice, field, flag, number, string } from "./intent-fields.js"
 export { idSchema, readAfter, readGroup, readId } from "./intent-ids.js"
-export { innerShadowFields } from "./intent-inner-shadow.js"
+export { shadowFields } from "./intent-inner-shadow.js"
 export { insertField, insertLinkedRun } from "./intent-insert.js"
 export { linkField } from "./intent-link.js"
-export { type IntentBox, type IntentFill, type IntentGradient, type IntentLook } from "./intent-look-types.js"
+export {
+  type IntentBox,
+  type IntentFill,
+  type IntentGradient,
+  type IntentLook,
+  type IntentPaint,
+  type IntentTracks,
+} from "./intent-look-types.js"
 export { slideLookFields } from "./intent-slide-look.js"
 export {
   type LayerKind,
@@ -153,6 +160,10 @@ export {
   type Scale,
   type Sizing,
   type Track,
+  readAlign,
+  readCell,
+  readTrack,
+  sizeMode,
 } from "./layout.js"
 export { bytesOf, firstPiece, limits } from "./limits.js"
 export { holdsLineEnd } from "./line-end-holder.js"
@@ -236,10 +247,12 @@ export {
   colorMatching,
   detailOf,
   finite,
+  integer,
   list,
   literal,
   matching,
   object,
+  quad,
   union,
   variant,
   words,

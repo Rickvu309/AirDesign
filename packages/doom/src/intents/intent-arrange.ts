@@ -251,7 +251,9 @@ function wrap(
 }
 
 export function compileGroup(draft: Draft, intent: Op<"group">): void {
-  const { op: _op, targets, layout, clip, ...look } = intent
+  const { op: _op, targets, layout: asked, clip, ...rest } = intent
+  const layout = asked === "grid" ? undefined : asked
+  const look = asked === "grid" ? { ...rest, layout: asked } : rest
   fitKind("update", "frame", look)
   const frame = wrap(draft, targets, layout, clip)
   if (Object.values(look).some((value) => value !== undefined))

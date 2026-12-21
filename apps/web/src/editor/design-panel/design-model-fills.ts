@@ -86,7 +86,7 @@ export function fillSections(input: ModelInput, kind: PanelKind): PanelSection[]
   }
   const fills = propOf(node, "fills")
   const held = shownFill(fills)
-  const image = fills?.findLast((paint) => paint.visible !== false)
+  const image = fills?.findLast((paint) => paint.kind === "image" && paint.visible !== false)
   const paint = doomControl({ trait: "fills", field: "paint" }, fillCopy.value, paintDesc, { value: held })
   const placement =
     image?.kind === "image"

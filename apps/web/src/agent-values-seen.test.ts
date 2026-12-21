@@ -87,6 +87,14 @@ const seen: Readonly<Record<string, Seen>> = {
   spaceAfter: { declined: "One simple panel. Ask the agent for space between paragraphs." },
   blur: { declined: "agent-only by the owner's lean workspace direction (2026-11-24)" },
   innerShadow: { declined: "agent-only by the owner's lean workspace direction (2026-11-24)" },
+  dropShadow: { declined: "agent-only by the owner's lean workspace direction (2026-11-24)" },
+  backgroundBlur: { declined: "agent-only by the owner's lean workspace direction (2026-11-24)" },
+  strokeSides: { declined: "Layer styling belongs to the deck design and its agent." },
+  columns: { declined: "One simple panel. Agents still set auto layout." },
+  rows: { declined: "One simple panel. Agents still set auto layout." },
+  wrap: { declined: "One simple panel. Agents still set auto layout." },
+  sizing: { declined: "One simple panel. Agents still set auto layout." },
+  cell: { declined: "One simple panel. Agents still set auto layout." },
   theme: { person: ["panel:theme"] },
   colors: { declined: "agent-only by the owner's lean workspace direction (2026-11-24)" },
   fonts: { declined: "agent-only by the owner's lean workspace direction (2026-11-24)" },
@@ -103,6 +111,13 @@ const owedToPerson = [
   "spaceAfter",
   "blur",
   "innerShadow",
+  "dropShadow",
+  "backgroundBlur",
+  "columns",
+  "rows",
+  "wrap",
+  "sizing",
+  "cell",
 ]
 
 const structural = new Set(["op", "kind", "group", "direction", "theme", "colors", "fonts", "nameFollows"])

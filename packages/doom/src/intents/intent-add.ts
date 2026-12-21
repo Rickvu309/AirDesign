@@ -3,7 +3,20 @@ import type { LayerKind } from "../model/index.js"
 import { type TableKind, inKindTable, kindGeometry, kindRecord } from "../model/index.js"
 import { shapeGeometry } from "../layout/index.js"
 import { type Draft, create, fitKind, living, put, stop } from "./intent-draft.js"
-import { askedArrow, labelOfLook, layoutOf, solid, surfaceOf, textOfLook, turnOf, type Now } from "./intent-look.js"
+import {
+  askedArrow,
+  imageOf,
+  labelOfLook,
+  layoutOf,
+  placedText,
+  sidesOf,
+  solid,
+  surfaceOf,
+  textOfLook,
+  turnOf,
+  type Now,
+} from "./intent-look.js"
+import { needsTheme } from "./intent-effects.js"
 import type { StartRules } from "./start-rules.js"
 import { type Area, areaFor, defaultsOf, themeOf } from "./intent-place.js"
 import { laneOf, lineEnds, spanOfEnds } from "./intent-line-ends.js"
@@ -21,8 +34,7 @@ type Add = Extract<Intent, { op: "insert"; kind: LayerKind }>
 
 const titleStyles: ReadonlySet<Text["style"]> = new Set(["display", "title"])
 function surfaced(draft: Draft, look: IntentLook, now: Now = {}, align: StrokeStyle["align"] = "inside") {
-  const themed = look.effectOpacity !== undefined || look.blur !== undefined || look.innerShadow !== undefined
-  return surfaceOf(look, defaultsOf(draft), now, align, themed ? themeOf(draft) : undefined)
+  return surfaceOf(look, defaultsOf(draft), now, align, needsTheme(look) ? themeOf(draft) : undefined)
 }
 
 const givenBox = (look: IntentLook, area: Area, h: number = area.h, grows = false): Box => ({
@@ -85,10 +97,12 @@ function addWords(
   if (intent.link !== undefined && intent.link !== "none" && made === undefined)
     stop("shape", undefined, "link", "needs", { code: "needs-text" })
   if (kind === "text" && made !== undefined && intent.box === undefined && isLaidOut(parent)) {
+    const hugging = { w: "fill", h: "hug" } as const
+    const surface = surfaced(draft, intent, { sizing: hugging })
     create(draft, "shape", parent.id, {
-      ...surfaced(draft, intent),
+      ...surface,
       geometry: { kind: "rect" },
-      sizing: { w: "fill", h: "hug" },
+      sizing: surface.sizing ?? hugging,
       text: made,
     })
     return
@@ -97,6 +111,7 @@ function addWords(
     kind === "text" && made !== undefined && starts !== undefined
       ? emptyPlaceholderFor(draft, slide, made.style, intent.box !== undefined, starts)
       : undefined
+  const pinned = intent.box !== undefined && intent.sizing?.h === "fixed"
   if (empty !== undefined) {
     const held = propOf(empty, "text") as Text
     const { textStyle: _, ...unstyled } = intent
@@ -107,7 +122,14 @@ function addWords(
         stroke: propOf(empty, "stroke"),
         box: propOf(empty, "box"),
       }),
-      text: { ...held, chars: next.chars, spans: next.spans, paras: next.paras, alignV: next.alignV },
+      text: {
+        ...held,
+        chars: next.chars,
+        spans: next.spans,
+        paras: next.paras,
+        alignV: next.alignV,
+        ...(pinned ? { resize: "fixed" as const } : {}),
+      },
     })
     return
   }
@@ -120,7 +142,8 @@ function addWords(
   const hugs = !labelled && made !== undefined
   const wordsHigh = (w: number) => Math.max(1, Math.round(textHeight(made!, themeOf(draft), w)))
   const high = !hugs ? area.h : intent.box === undefined ? Math.min(area.h, wordsHigh(area.w)) : wordsHigh(intent.box.w)
-  const held = intent.box !== undefined && (intent.alignV ?? "top") !== "top" && high <= intent.box.h
+  const alignV = placedText(intent).alignV
+  const held = pinned || (intent.box !== undefined && (alignV ?? "top") !== "top" && high <= intent.box.h)
   const grows = hugs && !held
   const filled = labelled && intent.fill === undefined && intent.stroke === undefined
   create(draft, "shape", parent.id, {
@@ -136,7 +159,7 @@ function addWords(
           text: {
             ...made,
             resize: grows ? "height" : "fixed",
-            ...(labelled ? { alignV: intent.alignV ?? "center" } : {}),
+            ...(labelled ? { alignV: alignV ?? "center" } : {}),
           },
         }),
   })
@@ -188,6 +211,8 @@ function addFrame(draft: Draft, parent: Node, intent: Add): void {
   if (intent.align === "justify") stop("shape", undefined, "align", "form", { code: "horizontal-align" })
   const area = areaFor(draft, parent, intent.box)
   const layout = layoutOf(intent, undefined, defaultsOf(draft).gap)
+  const unlaid = (["columns", "rows", "wrap"] as const).find((field) => intent[field] !== undefined)
+  if (layout === undefined && unlaid !== undefined) stop("shape", undefined, unlaid, "needs", { code: "needs-layout" })
   create(draft, "frame", parent.id, {
     ...surfaced(draft, intent),
     box: givenBox(intent, area),
@@ -202,10 +227,9 @@ const centred = (area: Area, size: { readonly w: number; readonly h: number }) =
 })
 
 function addPicture(draft: Draft, parent: Node, intent: Add): void {
-  if (typeof intent.fill !== "object" || !("image" in intent.fill))
-    stop("shape", undefined, "fill", "form", { code: "picture-fill" })
+  const image = imageOf(intent.fill) ?? stop("shape", undefined, "fill", "form", { code: "picture-fill" })
   const area = areaFor(draft, parent, intent.box)
-  const natural = draft.reading.pictures?.get(intent.fill.image)
+  const natural = draft.reading.pictures?.get(image)
   const fitted =
     intent.box !== undefined || natural === undefined ? area : { ...area, ...centred(area, pictureFit(natural, area)) }
   const box = givenBox(intent, fitted)
@@ -215,12 +239,23 @@ function addPicture(draft: Draft, parent: Node, intent: Add): void {
     create(draft, "shape", parent.id, { ...picture, box })
     return
   }
+  const { sizing, cell, ...inside } = picture
+  const placed = sizing !== undefined || cell !== undefined
   const card = create(draft, "frame", parent.id, {
+    ...(sizing === undefined ? {} : { sizing }),
+    ...(cell === undefined ? {} : { cell }),
+    ...(placed
+      ? { layout: { mode: "column" as const, gap: 0, padding: sidesOf(inset), align: "top-left" as const } }
+      : {}),
     box: { ...box, x: box.x - inset, y: box.y - inset, w: box.w + 2 * inset, h: box.h + 2 * inset },
     fills: [{ kind: "solid", color: cardFill }],
     radius: cardRadius,
   })
-  create(draft, "shape", card, { ...picture, box: { ...zeroBox, x: inset, y: inset, w: box.w, h: box.h } })
+  create(draft, "shape", card, {
+    ...inside,
+    ...(placed ? { sizing: { w: "fill" as const, h: "fill" as const } } : {}),
+    box: { ...zeroBox, x: inset, y: inset, w: box.w, h: box.h },
+  })
 }
 
 function addTableKind(draft: Draft, parent: Node, intent: Add, kind: TableKind): void {
