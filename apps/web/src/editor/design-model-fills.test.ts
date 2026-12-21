@@ -48,6 +48,47 @@ describe("a picture's panel", () => {
   })
 })
 
+describe("a photo under a gradient scrim", () => {
+  it("keeps the fill mode and recolor of the photo below the scrim", () => {
+    const stacked = doom.doomFromTree({
+      theme: testTheme,
+      slides: [
+        {
+          children: [
+            {
+              type: "shape",
+              name: "photo",
+              props: {
+                box: { x: 500, y: 300, w: 200, h: 100, rotation: 0, flipH: false, flipV: false },
+                geometry: { kind: "rect" },
+                fills: [
+                  { kind: "image", asset: "a".repeat(64), fit: "fill" },
+                  {
+                    kind: "gradient",
+                    shape: "linear",
+                    angle: 90,
+                    stops: [
+                      { at: 0, color: { var: "text" } },
+                      { at: 1, color: { var: "text" } },
+                    ],
+                    opacity: 0.6,
+                  },
+                ],
+              },
+            },
+          ],
+        },
+      ],
+    })
+    const shown = nodeModel({ view: stacked.doom, id: stacked.ids.photo!, theme: testTheme, slides: stacked.slides })
+      .sections.flatMap((section) => section.strips.flat())
+      .filter((control) => control.trait === "image")
+      .map((control) => control.field)
+    expect(shown).toContain("mode")
+    expect(shown).toContain("recolor")
+  })
+})
+
 describe("a picture's recolor", () => {
   const recolor = () => controls.find((control) => control.trait === "image" && control.field === "recolor")!
   const after = (value: unknown) => {

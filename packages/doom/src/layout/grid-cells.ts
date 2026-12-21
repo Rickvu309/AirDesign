@@ -13,10 +13,14 @@ type Cell = {
 }
 
 export function cellsOf(grid: Grid, flow: readonly Node[]): readonly Cell[] {
-  const taken = new Set<string>()
-  const cover = (row: number, col: number, rows: number, cols: number) => {
-    for (let r = row; r < row + rows; r += 1)
-      for (let c = col; c < col + cols; c += 1) taken.add(`${String(r)}:${String(c)}`)
+  const width = grid.columns.length
+  const spans: (readonly [number, number, number, number])[] = []
+  const cover = (row: number, col: number, rows: number, cols: number) =>
+    spans.push([row, row + rows, col, Math.min(col + cols, width)])
+  const holder = (at: number) => {
+    const row = Math.floor(at / width)
+    const col = at % width
+    return spans.find(([top, bottom, left, right]) => row >= top && row < bottom && col >= left && col < right)
   }
   for (const node of flow) {
     const cell = propOf(node, "cell")
@@ -27,8 +31,8 @@ export function cellsOf(grid: Grid, flow: readonly Node[]): readonly Cell[] {
     const cell = propOf(node, "cell")
     if (cell !== undefined)
       return { node, row: cell.row, col: cell.col, rows: cell.rowSpan ?? 1, cols: cell.colSpan ?? 1 }
-    const width = grid.columns.length
-    while (taken.has(`${String(Math.floor(next / width))}:${String(next % width)}`)) next += 1
+    for (let held = holder(next); held !== undefined; held = holder(next))
+      next = Math.floor(next / width) * width + held[3]
     const row = Math.floor(next / width)
     const col = next % width
     cover(row, col, 1, 1)

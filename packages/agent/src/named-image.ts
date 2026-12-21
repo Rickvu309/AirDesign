@@ -62,11 +62,21 @@ export const imageReasons = {
 const usable = (name: string) =>
   webImage(name) || readStoredPicture(name) !== undefined || brandImage(name) !== undefined
 
-export function imageName(intent: doom.Intent): string | undefined {
-  const fill = "fill" in intent ? intent.fill : undefined
-  const name = typeof fill === "object" && "image" in fill ? fill.image : undefined
-  return name === undefined || !usable(name) ? undefined : name
-}
+type Fill = NonNullable<Extract<doom.Intent, { op: "update" }>["fill"]>
+type Painted = Exclude<Fill, readonly unknown[]>
+
+const paintsOf = (fill: Fill | undefined): readonly Painted[] =>
+  fill === undefined ? [] : Array.isArray(fill) ? fill : [fill as Painted]
+
+const imageOf = (paint: Painted) => (typeof paint === "object" && "image" in paint ? paint.image : undefined)
+
+const imagesIn = (intent: doom.Intent): readonly string[] =>
+  paintsOf("fill" in intent ? intent.fill : undefined).flatMap((paint) => {
+    const image = imageOf(paint)
+    return image === undefined ? [] : [image]
+  })
+
+export const imageNames = (intent: doom.Intent): readonly string[] => [...new Set(imagesIn(intent).filter(usable))]
 
 export function pictureSizes(images: NamedImages): ReadonlyMap<string, doom.Natural> {
   return new Map(
@@ -90,10 +100,17 @@ export function pictureSizes(images: NamedImages): ReadonlyMap<string, doom.Natu
 
 export function withAsset(intent: doom.Intent, images: NamedImages): doom.Intent {
   const fill = "fill" in intent ? intent.fill : undefined
-  const found = typeof fill === "object" && "image" in fill ? images.get(fill.image) : undefined
-  if (found?.ok !== true) return intent
-  const named = intent.op === "insert" && intent.name === undefined && found.brand !== undefined
-  return { ...intent, fill: { image: found.asset }, ...(named ? { name: found.brand!.name } : {}) } as doom.Intent
+  if (fill === undefined || imagesIn(intent).length === 0) return intent
+  const stored = (paint: Painted): Painted => {
+    const image = imageOf(paint)
+    const found = image === undefined ? undefined : images.get(image)
+    return found?.ok === true ? { ...(paint as object), image: found.asset } : paint
+  }
+  const first = images.get(imagesIn(intent)[0]!)
+  const brand = first?.ok === true ? first.brand : undefined
+  const named = intent.op === "insert" && intent.name === undefined && brand !== undefined
+  const next = Array.isArray(fill) ? (fill as readonly Painted[]).map(stored) : stored(fill as Painted)
+  return { ...intent, fill: next, ...(named ? { name: brand.name } : {}) } as doom.Intent
 }
 
 const personFetches =
@@ -120,9 +137,11 @@ export function pictureProblem(address: string, field: string, images: NamedImag
 }
 
 export function imageProblem(intent: doom.Intent, images: NamedImages | undefined): Answer | undefined {
-  const fill = "fill" in intent ? intent.fill : undefined
-  const address = typeof fill === "object" && "image" in fill ? fill.image : undefined
-  return address === undefined ? undefined : pictureProblem(address, "fill", images)
+  for (const address of imagesIn(intent)) {
+    const problem = pictureProblem(address, "fill", images)
+    if (problem !== undefined) return problem
+  }
+  return undefined
 }
 
 export function fetchedAddresses(images: Iterable<NamedImage>): readonly string[] {

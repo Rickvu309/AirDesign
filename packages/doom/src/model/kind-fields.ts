@@ -14,11 +14,15 @@ const common = [
   "effectOpacity",
   "blur",
   "innerShadow",
+  "dropShadow",
+  "backgroundBlur",
+  "sizing",
+  "cell",
   "rotation",
   "flip",
   "mask",
 ] as const
-const painted = ["fill", "stroke", "strokeWidth", "radius", "dash"] as const
+const painted = ["fill", "stroke", "strokeWidth", "strokeSides", "radius", "dash"] as const
 const words = [
   "text",
   "insert",
@@ -81,7 +85,7 @@ const listed = {
     ...labelWords,
     "labelAt",
   ] as const,
-  frame: [...common, ...painted, "layout", "gap", "padding", "align", "clip"] as const,
+  frame: [...common, ...painted, "layout", "columns", "rows", "wrap", "gap", "padding", "align", "clip"] as const,
   picture: [...common, ...painted, "shape", "fit", "crop", "recolor"] as const,
   ...tableFields,
 }

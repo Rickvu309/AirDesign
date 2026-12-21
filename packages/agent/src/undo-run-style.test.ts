@@ -154,7 +154,7 @@ it("heals an undo of nearly 5,000 layers in pieces that each stay far inside one
     return edit(at, sent)
   }
   Object.assign(by.host, { edit: spied })
-  const per = doom.limits.batch - 1
+  const per = Math.floor(doom.limits.elements / doom.limits.slides) - 1
   const slides = Array.from(
     { length: doom.limits.slides - 1 },
     () =>

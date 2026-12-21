@@ -33,7 +33,7 @@ Only the person, in the editor, lets more people see a deck or template: `share(
 - Compute sizes and positions with arithmetic, never by guess. `variables({})` gives the slide's margins and regions by name; every other size is yours to choose.
 - `print(...)` or `console.log(...)` adds a line to the answer's `logs`, up to 50. The value of the last expression comes back as `result`, cut at 20,000 characters.
 - A refused operation throws an Error naming the operation's number and what to fix. Uncaught, no edit lands and the answer gives the line. An edit script may catch it and continue. A failed operation in a creation script creates no deck.
-- The sandbox has no network, files, modules, timers or `await`. A script runs at most 20 seconds and 64 MB, is at most 100,000 characters, and makes at most 100 changes. Split bigger work over several calls.
+- The sandbox has no network, files, modules, timers or `await`. A script runs at most 20 seconds and 64 MB, is at most 100,000 characters, and makes at most 500 changes. Split bigger work over several calls.
 
 ```
 const v = variables({});

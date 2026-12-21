@@ -5,6 +5,7 @@ import type { NodeKind } from "../model/index.js"
 import { insertLinkedRun } from "../model/index.js"
 import { askedArrow, labelOfLook, layoutOf, surfaceOf, textOfLook } from "./intent-look.js"
 import { type TableGeometry, inKindTable, kindGeometry, kindRecord, ownsArt } from "../model/index.js"
+import { needsTheme } from "./intent-effects.js"
 import { laneOf, lineEnds } from "./intent-line-ends.js"
 import { defaultsOf, themeOf } from "./intent-place.js"
 import { notesText } from "../model/index.js"
@@ -132,6 +133,7 @@ export function compileSet(draft: Draft, given: SetIntent): void {
     layout: propOf(node, "layout"),
     text: propOf(node, "text"),
     effects: propOf(node, "effects"),
+    sizing: propOf(node, "sizing"),
   }
   const geometry = propOf(node, "geometry")
   const stroked = geometry?.kind === "line" || geometry?.kind === "path" || ownsArt(geometry) ? "center" : "inside"
@@ -154,22 +156,14 @@ export function compileSet(draft: Draft, given: SetIntent): void {
         : textOfLook(intent, held, "body", themeOf(draft))
   const written = worded ?? (intent.insert === undefined ? undefined : held)
   const text = resizedBy(written ?? now.text, intent.box, now.box) ?? written
-  const layout = node.type === "frame" ? layoutOf(intent, now.layout, defaultsOf(draft).gap) : undefined
-  const asked = (["layout", "gap", "padding", "align"] as const).find(
+  const layout = node.type === "frame" ? layoutOf(intent, now.layout, defaultsOf(draft).gap, node.id) : undefined
+  const asked = (["layout", "columns", "rows", "wrap", "gap", "padding", "align"] as const).find(
     (field) => node.type === "frame" && intent[field] !== undefined,
   )
   if (asked !== undefined && layout === undefined) stop("shape", node.id, asked, "needs", { code: "needs-layout" })
   const shaped = geometryOf(draft, node, intent)
   const values: Values = {
-    ...surfaceOf(
-      intent,
-      defaultsOf(draft),
-      now,
-      stroked,
-      intent.effectOpacity === undefined && intent.blur === undefined && intent.innerShadow === undefined
-        ? undefined
-        : themeOf(draft),
-    ),
+    ...surfaceOf(intent, defaultsOf(draft), now, stroked, needsTheme(intent) ? themeOf(draft) : undefined),
     ...(text === undefined ? {} : { text }),
     ...(layout === undefined ? {} : { layout }),
     ...(shaped === undefined ? {} : { geometry: shaped }),
@@ -185,4 +179,5 @@ export function compileSet(draft: Draft, given: SetIntent): void {
     )
   put(draft, node.id, values)
   if (intent.link === "none") draft.writes.push({ node: node.id, prop: "link", value: null })
+  if (intent.cell === "none") draft.writes.push({ node: node.id, prop: "cell", value: null })
 }

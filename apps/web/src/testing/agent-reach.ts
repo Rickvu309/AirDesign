@@ -153,6 +153,14 @@ export const sample: Readonly<Record<string, unknown>> = {
   spaceAfter: 8,
   blur: 8,
   innerShadow: { color: "accent1", x: 0, y: 2, blur: 4, spread: 0 },
+  dropShadow: { color: "text", x: 0, y: 12, blur: 24, spread: 0, opacity: 0.2 },
+  backgroundBlur: 16,
+  strokeSides: { b: 2 },
+  columns: 2,
+  rows: [{ px: 120 }, { fr: 1 }],
+  wrap: true,
+  sizing: { w: "fill" },
+  cell: { row: 0, col: 1 },
 }
 
 export const reach: Readonly<Record<string, Entry>> = {

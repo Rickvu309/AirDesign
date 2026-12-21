@@ -30,6 +30,37 @@ describe("intentWrites", () => {
     expect(added).toEqual(["frame", "shape"])
   })
 
+  it("puts a carded picture's cell and sizing on its card, which the grid places", () => {
+    const logo = "c".repeat(64)
+    const made = intentWrites(
+      agentDeck(),
+      [
+        change({
+          op: "insert",
+          kind: "picture",
+          parent: ids.slide,
+          fill: { image: logo },
+          cell: { row: 1, col: 0 },
+          sizing: { w: "fill" },
+        }),
+      ],
+      { ...by(), pictures: new Map([[logo, { width: 300, height: 100, alpha: false }]]) },
+    )
+    if (isRefusal(made)) throw new Error(made.refused)
+    const card = made.writes.find((write) => write.prop === "type" && write.value === "frame")!.node
+    const placed = made.writes.filter((write) => write.prop === "cell" || write.prop === "sizing")
+    const picture = made.writes.find((write) => write.prop === "type" && write.value === "shape")!.node
+    expect(placed.map((write) => [write.node, write.prop, write.value])).toEqual([
+      [card, "sizing", { w: "fill", h: "fixed" }],
+      [card, "cell", { row: 1, col: 0 }],
+      [picture, "sizing", { w: "fill", h: "fill" }],
+    ])
+    expect(made.writes.find((write) => write.node === card && write.prop === "layout")?.value).toMatchObject({
+      mode: "column",
+      gap: 0,
+    })
+  })
+
   it("compiles each change on the one before and hands back plain writes", () => {
     const doom = agentDeck()
     const made = intentWrites(

@@ -142,6 +142,58 @@ describe("readForAgent", () => {
     expect(line).toContain("maxW=360 minH=72")
   })
 
+  it("names a grid's tracks, a cell, stroke sides, stacked fills and every effect", () => {
+    const laid = apply(doom, [
+      {
+        node: ids.card,
+        prop: "layout",
+        value: {
+          mode: "grid",
+          columns: [{ fr: 1 }, { px: 240 }, "hug"],
+          rows: [{ fr: 1 }, { fr: 1 }],
+          gap: 16,
+          padding: { t: 8, r: 8, b: 8, l: 8 },
+        },
+      },
+      { node: ids.card, prop: "cell", value: { row: 1, col: 2, colSpan: 2 } },
+      { node: ids.card, prop: "sizing", value: { w: "fill", h: "hug" } },
+    ])
+    const styled = build(
+      laid,
+      change({
+        op: "update",
+        target: ids.card,
+        stroke: "accent1",
+        strokeSides: { b: 4 },
+        fill: ["accent2", { color: "text", opacity: 0.4 }],
+        backgroundBlur: 20,
+        dropShadow: { color: "text", x: 0, y: 24, blur: 48, spread: -8, opacity: 0.2 },
+      }),
+    )
+    const line = lines(readForAgent(styled, "all")).find((line) => line.trim().startsWith(ids.card))
+    expect(line).toContain("layout=grid columns=1fr,240px,hug rows=2 gap=16 padding=8")
+    expect(line).toContain("cell=1,2/1x2")
+    expect(line).toContain("strokeSides=0,0,4,0")
+    expect(line).toContain("fill=accent2,text@0.4")
+    expect(line).toContain("backgroundBlur=20 dropShadow=text,0,24,48,-8@0.2")
+  })
+
+  it("names a layer's sizing and a flow's align when that layer is read on its own", () => {
+    const placed = apply(doom, [
+      {
+        node: ids.card,
+        prop: "layout",
+        value: { mode: "row", gap: 8, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "center-right" },
+      },
+      { node: ids.card, prop: "sizing", value: { w: "hug", h: "fill" } },
+    ])
+    const own = lines(readForAgent(placed, "all", undefined, ids.card)).find((line) => line.trim().startsWith(ids.card))
+    expect(own).toContain("align=center-right sizing=hug,fill")
+    const all = lines(readForAgent(placed, "all")).find((line) => line.trim().startsWith(ids.card))
+    expect(all).not.toContain("sizing=")
+    expect(all).not.toContain("align=")
+  })
+
   it("names a frame, a line, an icon and a role", () => {
     const frame = read.find((line) => line.includes(more.frame))!
     expect(frame).toContain(`${more.frame} frame`)

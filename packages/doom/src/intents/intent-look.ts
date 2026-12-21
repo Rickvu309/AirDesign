@@ -1,9 +1,12 @@
 import type { IntentColor, IntentFill, IntentLook } from "./intent-read.js"
+import type { IntentPaint, IntentTracks, NodeId, Sizing, Track } from "../model/index.js"
 import { labelStyle } from "../layout/index.js"
 import type { Arrow } from "../model/index.js"
 import { shapeGeometry } from "../layout/index.js"
-import { namedColor, sameColor as samePaint, sameValue } from "../model/index.js"
-import type { Values } from "./intent-draft.js"
+import { sameValue } from "../model/index.js"
+import { type Values, stop } from "./intent-draft.js"
+import { effectsOf } from "./intent-effects.js"
+import { colorOf } from "./intent-color.js"
 import type { Align9, Layout } from "../model/index.js"
 import { withScheme } from "../model/index.js"
 import { textFromMarkdown } from "../model/index.js"
@@ -15,8 +18,6 @@ import {
   type Paint,
   type Sides,
   type StrokeStyle,
-  effectStyleNames,
-  readHex,
 } from "../model/index.js"
 import type { Defaults } from "./placement-rules.js"
 import { type Theme, textFont } from "../model/index.js"
@@ -33,6 +34,7 @@ export type Now = {
   readonly layout?: Layout | undefined
   readonly text?: Text | undefined
   readonly effects?: readonly Effect[] | EffectStyleName | undefined
+  readonly sizing?: Sizing | undefined
 }
 
 export function askedArrow(asked: boolean | Arrow | undefined, kept: Arrow): Arrow {
@@ -41,22 +43,30 @@ export function askedArrow(asked: boolean | Arrow | undefined, kept: Arrow): Arr
   return asked
 }
 
-function colorOf(color: IntentColor): Color {
-  if (color.startsWith("#")) return readHex(color)
-  const parsed = namedColor(color)
-  if (parsed === undefined) throw new Error(`Invalid intent colour ${color}`)
-  return parsed
-}
 export const solid = (color: IntentColor): Paint => ({ kind: "solid", color: colorOf(color) })
+
+const faded = (opacity: number | undefined) => (opacity === undefined ? {} : { opacity })
+
+function paintOf(paint: IntentPaint): Paint {
+  if (typeof paint !== "object") return solid(paint)
+  if ("color" in paint) return { ...solid(paint.color), ...faded(paint.opacity) }
+  if ("image" in paint) return { kind: "image", asset: paint.image, fit: "fit", ...faded(paint.opacity) }
+  const last = paint.gradient.length - 1
+  const shape = paint.radial === true ? ("radial" as const) : ("linear" as const)
+  const stops = paint.gradient.map((color, at) => ({ at: at / last, color: colorOf(color) }))
+  return { kind: "gradient", shape, angle: paint.angle ?? 0, stops, ...faded(paint.opacity) }
+}
 
 function paintsOf(fill: IntentFill): readonly Paint[] {
   if (fill === "none") return []
-  if (typeof fill !== "object") return [solid(fill)]
-  if ("image" in fill) return [{ kind: "image", asset: fill.image, fit: "fit" }]
-  const last = fill.gradient.length - 1
-  const shape = fill.radial === true ? ("radial" as const) : ("linear" as const)
-  const stops = fill.gradient.map((color, at) => ({ at: at / last, color: colorOf(color) }))
-  return [{ kind: "gradient", shape, angle: fill.angle ?? 0, stops }]
+  return Array.isArray(fill) ? fill.map(paintOf) : [paintOf(fill as IntentPaint)]
+}
+
+export const imageOf = (fill: IntentFill | undefined): string | undefined => {
+  if (fill === undefined || fill === "none") return undefined
+  const paints: readonly IntentPaint[] = Array.isArray(fill) ? fill : [fill as IntentPaint]
+  for (const paint of paints) if (typeof paint === "object" && "image" in paint) return paint.image
+  return undefined
 }
 
 type Image = Extract<Paint, { kind: "image" }>
@@ -90,80 +100,28 @@ export const turnOf = (look: IntentLook): Partial<Box> => ({
   ...(look.flip === undefined ? {} : { flipH: look.flip.includes("h"), flipV: look.flip.includes("v") }),
 })
 
-function sameEffect(a: Effect, b: Effect): boolean {
-  if (a.kind !== b.kind) return false
-  if ("radius" in a || "radius" in b) return "radius" in a && "radius" in b && a.radius === b.radius
-  return a.x === b.x && a.y === b.y && a.blur === b.blur && a.spread === b.spread && samePaint(a.color, b.color)
-}
+const fixed: Sizing = { w: "fixed", h: "fixed" }
 
-function styleName(held: Now["effects"], theme: Theme | undefined): EffectStyleName | undefined {
-  if (theme === undefined || held === undefined) return undefined
-  if (typeof held === "string") return effectStyleNames.find((name) => name === held)
-  return effectStyleNames.find((name) => {
-    const style = theme.effectStyles[name]
-    return style.length === held.length && style.every((effect, at) => sameEffect(effect, held[at]!))
-  })
-}
+const sizingOf = (look: IntentLook, now: Sizing | undefined): Sizing | undefined =>
+  look.sizing === undefined ? undefined : { ...(now ?? fixed), ...look.sizing }
 
-function writtenEffects(look: IntentLook, held: Now["effects"], theme: Theme | undefined): Values["effects"] {
-  if (look.effect === undefined && look.effectOpacity === undefined) return undefined
-  if (look.effect === "none") return []
-  if (look.effectOpacity === undefined) return look.effect
-  const opacity = look.effectOpacity
-  const name = look.effect ?? styleName(held, theme)
-  if (name === undefined || theme === undefined) return undefined
-  return theme.effectStyles[name].map((effect) => ("color" in effect ? { ...effect, opacity } : effect))
-}
-
-const listed = (
-  effects: readonly Effect[] | EffectStyleName | undefined,
-  theme: Theme | undefined,
-): readonly Effect[] => {
-  if (effects === undefined) return []
-  return typeof effects === "string" ? (theme === undefined ? [] : theme.effectStyles[effects]) : effects
-}
-
-const heldEffects = (
-  produced: readonly Effect[] | EffectStyleName | undefined,
-  now: Now["effects"],
-): readonly Effect[] | EffectStyleName | undefined => (produced !== undefined ? produced : now)
-
-function effectsOf(
+function strokeOf(
   look: IntentLook,
-  now: Now["effects"],
-  shadowOpacity: number,
-  theme?: Theme,
-): readonly Effect[] | EffectStyleName | undefined {
-  let current = writtenEffects(look, now, theme)
-  if (look.blur !== undefined) {
-    const base = heldEffects(current, now)
-    const list = listed(base, theme)
-    if (look.blur === 0 && !list.some((effect) => effect.kind === "layerBlur")) current = base === undefined ? [] : base
-    else {
-      const kept = list.filter((effect) => effect.kind !== "layerBlur")
-      current = look.blur === 0 ? kept : [...kept, { kind: "layerBlur", radius: look.blur }]
-    }
+  weight: number | undefined,
+  now: StrokeStyle | undefined,
+  align: StrokeStyle["align"],
+  strokeWeight: number,
+): StrokeStyle | undefined {
+  if (weight === undefined && look.strokeSides === undefined) return undefined
+  const held = now ?? { align, dash: "solid" as const, weight: strokeWeight }
+  const { sides: _sides, ...bare } = held
+  const sides = look.strokeSides === undefined ? held.sides : look.strokeSides === "none" ? undefined : look.strokeSides
+  return {
+    ...bare,
+    ...(weight === undefined ? {} : { weight }),
+    ...(look.dash === undefined ? {} : { dash: look.dash }),
+    ...(sides === undefined ? {} : { sides }),
   }
-  if (look.innerShadow === undefined) return current
-  const base = heldEffects(current, now)
-  const list = listed(base, theme)
-  if (look.innerShadow === "none" && !list.some((effect) => effect.kind === "innerShadow"))
-    return base === undefined ? [] : base
-  const kept = list.filter((effect) => effect.kind !== "innerShadow")
-  if (look.innerShadow === "none") return kept
-  const shadow = look.innerShadow
-  return [
-    ...kept,
-    {
-      kind: "innerShadow",
-      color: colorOf(shadow.color),
-      x: shadow.x,
-      y: shadow.y,
-      blur: shadow.blur,
-      spread: shadow.spread,
-      opacity: shadow.opacity ?? shadowOpacity,
-    },
-  ]
 }
 
 export function surfaceOf(
@@ -180,14 +138,15 @@ export function surfaceOf(
   const fills = look.fill === undefined ? now.fills : paintsOf(look.fill)
   const fitting = look.fit !== undefined || look.crop !== undefined || look.recolor !== undefined
   const painted = !fitting || fills === undefined ? fills : fitted(fills, look)
-  const dash = look.dash === undefined ? {} : { dash: look.dash }
+  const stroke = strokeOf(look, weight, now.stroke, align, strokeWeight)
+  const sizing = sizingOf(look, now.sizing)
   const effects = effectsOf(look, now.effects, shadowOpacity, theme)
   return {
     ...(look.fill === undefined && !fitting ? {} : { fills: painted ?? [] }),
     ...(look.stroke === undefined ? {} : { strokes: look.stroke === "none" ? [] : [solid(look.stroke)] }),
-    ...(weight === undefined
-      ? {}
-      : { stroke: { ...(now.stroke ?? { align, dash: "solid" as const }), weight, ...dash } }),
+    ...(stroke === undefined ? {} : { stroke }),
+    ...(sizing === undefined ? {} : { sizing }),
+    ...(look.cell === undefined || look.cell === "none" ? {} : { cell: look.cell }),
     ...(look.shape === undefined ? {} : { geometry: shapeGeometry(look.shape) }),
     ...(look.radius === undefined ? {} : { radius: look.radius }),
     ...(effects === undefined ? {} : { effects }),
@@ -212,32 +171,53 @@ export function surfaceOf(
 
 const horizontal = { left: "left", center: "center", right: "right" } as const
 
-function alignWith(previous: Align9 | undefined, align: keyof typeof horizontal): Align9 {
-  return `${previous?.split("-")[0] ?? "top"}-${horizontal[align]}` as Align9
+function alignWith(previous: Align9 | undefined, align: NonNullable<IntentLook["align"]>): Align9 {
+  if (align.includes("-")) return align as Align9
+  return `${previous?.split("-")[0] ?? "top"}-${horizontal[align as keyof typeof horizontal]}` as Align9
 }
 
-export function layoutOf(look: IntentLook, now: Layout | undefined, fallbackGap: number): Layout | undefined {
-  if (look.layout === undefined && look.gap === undefined && look.padding === undefined && look.align === undefined)
-    return undefined
-  if (look.layout === "none") return { mode: "none" }
+const tracksOf = (tracks: IntentTracks | undefined): readonly Track[] | undefined =>
+  typeof tracks === "number" ? Array.from({ length: tracks }, () => ({ fr: 1 })) : tracks
+
+const layoutFields = ["layout", "columns", "rows", "wrap", "gap", "padding", "align"] as const
+
+export function layoutOf(
+  look: IntentLook,
+  now: Layout | undefined,
+  fallbackGap: number,
+  node?: NodeId,
+): Layout | undefined {
+  if (layoutFields.every((field) => look[field] === undefined)) return undefined
+  if (look.layout === "none") {
+    const unused = (["columns", "rows", "wrap"] as const).find((field) => look[field] !== undefined)
+    if (unused !== undefined) stop("shape", node, unused, "needs", { code: "needs-layout" })
+    return { mode: "none" }
+  }
   const mode = look.layout ?? (now?.mode === "row" || now?.mode === "column" || now?.mode === "grid" ? now.mode : null)
   if (mode === null || look.align === "justify") return undefined
   const carried = now?.mode === mode ? now : undefined
+  const padding = (held: Sides | undefined) =>
+    look.padding === undefined ? (held ?? sidesOf(0)) : sidesOf(look.padding)
   if (mode === "grid") {
-    if (carried?.mode !== "grid") return undefined
-    return {
-      ...carried,
-      gap: look.gap ?? carried.gap,
-      padding: look.padding === undefined ? carried.padding : sidesOf(look.padding),
-    }
+    const grid = carried?.mode === "grid" ? carried : undefined
+    const flowOnly = look.align !== undefined ? "align" : look.wrap !== undefined ? "wrap" : undefined
+    if (flowOnly !== undefined) stop("shape", node, flowOnly, "needs", { code: "flow-layout" })
+    const columns = tracksOf(look.columns) ?? grid?.columns
+    const rows = tracksOf(look.rows) ?? grid?.rows
+    if (columns === undefined || rows === undefined)
+      stop("shape", node, columns === undefined ? "columns" : "rows", "missing", { code: "grid-tracks" })
+    return { mode, columns, rows, gap: look.gap ?? grid?.gap ?? fallbackGap, padding: padding(grid?.padding) }
   }
+  const tracked = look.columns !== undefined ? "columns" : look.rows !== undefined ? "rows" : undefined
+  if (tracked !== undefined) stop("shape", node, tracked, "needs", { code: "grid-tracks" })
   const flow = carried?.mode === "row" || carried?.mode === "column" ? carried : undefined
   const align = look.align === undefined ? (flow?.align ?? "top-left") : alignWith(flow?.align, look.align)
+  const wrap = look.wrap ?? flow?.wrap
   return {
     mode,
-    ...(flow?.wrap === undefined ? {} : { wrap: flow.wrap }),
+    ...(wrap === undefined ? {} : { wrap }),
     gap: look.gap ?? flow?.gap ?? fallbackGap,
-    padding: look.padding === undefined ? (flow?.padding ?? sidesOf(0)) : sidesOf(look.padding),
+    padding: padding(flow?.padding),
     align,
   }
 }
@@ -310,7 +290,7 @@ function keptLineHeight(now: Text): number | undefined {
   return first !== undefined && now.paras.every((para) => para.lineHeight === first) ? first : undefined
 }
 
-const askedLook = (look: IntentLook): TextPatch =>
+const askedLook = (look: PlacedLook): TextPatch =>
   Object.fromEntries(
     Object.entries({
       size: look.size,
@@ -322,12 +302,27 @@ const askedLook = (look: IntentLook): TextPatch =>
     }).filter(([, value]) => value !== undefined),
   )
 
+const vertical = { top: "top", center: "center", bottom: "bottom" } as const
+
+type PlacedLook = Omit<IntentLook, "align"> & { readonly align?: Para["align"] }
+
+export function placedText(look: IntentLook): PlacedLook {
+  const [v, h] = look.align?.split("-") ?? []
+  if (h === undefined) return look as PlacedLook
+  return {
+    ...look,
+    align: horizontal[h as keyof typeof horizontal],
+    alignV: look.alignV ?? vertical[v as keyof typeof vertical],
+  }
+}
+
 export function textOfLook(
-  look: IntentLook,
+  given: IntentLook,
   now: Text | undefined,
   fallback: TextStyleName,
   theme: Theme,
 ): Text | undefined {
+  const look = placedText(given)
   if (look.padding === undefined && textKeys.every((key) => look[key] === undefined)) return undefined
   const style = look.textStyle ?? now?.style ?? fallback
   const words = look.text

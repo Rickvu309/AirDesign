@@ -61,15 +61,18 @@ const fieldForms = {
   "needs-text": "a text layer",
   "crop-fit": "fit crop, or no fit.",
   "insert-or-text": "Insert or text, not both.",
-  "needs-layout": "a row or column layout",
+  "needs-layout": "a row, column or grid layout",
+  "flow-layout": "a row or column layout",
+  "grid-tracks": "A grid layout with columns and rows, each a count or a list of tracks.",
   "content-room": "A box the block's content fits in.",
   "line-attachment": "A shape or an image on the same slide, not the line itself.",
   "path-data": "SVG path data.",
-  "horizontal-align": "left, center or right.",
+  "stroke-sides": "none, or widths from 0 to 200 for any of t, r, b and l.",
+  "horizontal-align": "left, center, right, or a place such as top-left or center-center.",
   "picture-fill":
     "An object with image: an https address, brand:<name or domain> for a logo, or an asset read from the deck.",
   "named-icon": "An icon name such as star, arrow-right or trending-up.",
-  batch: "One to one hundred changes.",
+  batch: "One to five hundred changes.",
 } satisfies Record<
   Exclude<
     Expectation,

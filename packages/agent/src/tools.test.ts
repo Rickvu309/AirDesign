@@ -347,7 +347,21 @@ describe("changes in execute", () => {
     expect(refused.fields).toMatchObject({ ok: false, refusal: "field", op: 1, field: "parent", fault: "form" })
   })
 
-  it("refuses a call over 100 changes at the operation that passes it, an empty script and an unknown field", async () => {
+  it("takes a call of more than one hundred changes", async () => {
+    const by = agent()
+    const { deck, slides } = await created(by)
+    const change = { op: "insert", kind: "shape", parent: slides[0], box: { x: 0, y: 0, w: 10, h: 10 } }
+    const many = await by.call(
+      "execute",
+      edit(
+        deck,
+        Array.from({ length: 150 }, () => change),
+      ),
+    )
+    expect(many.fields).toMatchObject({ ok: true })
+  })
+
+  it("refuses a call over 500 changes at the operation that passes it, an empty script and an unknown field", async () => {
     const by = agent()
     const { deck, rev, slides } = await created(by)
     const change = { op: "insert", kind: "text", parent: slides[0], text: "A", box: { x: 0, y: 0, w: 100, h: 50 } }
@@ -355,11 +369,11 @@ describe("changes in execute", () => {
       "execute",
       edit(
         deck,
-        Array.from({ length: 101 }, () => change),
+        Array.from({ length: 501 }, () => change),
       ),
     )
-    expect(many.fields).toMatchObject({ ok: false, refusal: "limit", op: 101 })
-    expect(String(many.fields.note)).toContain("at most 100 changes")
+    expect(many.fields).toMatchObject({ ok: false, refusal: "limit", op: 501 })
+    expect(String(many.fields.note)).toContain("at most 500 changes")
     expect((await by.call("execute", { deck, script: "" })).fields).toMatchObject({ ok: false, refusal: "field" })
     expect((await by.call("execute", { ...edit(deck, [change]), actor: "person" })).fields).toMatchObject({
       ok: false,

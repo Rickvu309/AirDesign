@@ -1,6 +1,7 @@
 import {
   type Box,
   type Color,
+  type Effect,
   type Doom,
   type End,
   type Geometry,
@@ -10,6 +11,7 @@ import {
   type Node,
   type NodeId,
   type Paint,
+  type Props,
   type Para,
   type Sides,
   type Span,
@@ -64,10 +66,12 @@ function oneWords(paint: Paint): string {
   return paint.shape === "radial" ? `radial(${stops})` : `gradient(${stops}@${num(paint.angle)})`
 }
 
+const fadeWords = (paint: Paint) => (paint.opacity === undefined || paint.opacity === 1 ? "" : `@${num(paint.opacity)}`)
+
 export function paintWords(paints: readonly Paint[]): string {
   return paints
     .filter((paint) => paint.visible !== false)
-    .map(oneWords)
+    .map((paint) => `${oneWords(paint)}${fadeWords(paint)}`)
     .join(",")
 }
 
@@ -79,10 +83,26 @@ const sidesWords = (sides: Sides) =>
 const scaleWords = (scale: Extract<Layout, { mode: "plot" }>["x"]) =>
   scale.kind === "band" ? `band:${String(scale.count)}` : `linear:${num(scale.min)}..${num(scale.max)}`
 
+type Track = Extract<Layout, { mode: "grid" }>["columns"][number]
+
+const trackWord = (track: Track) =>
+  track === "hug" ? "hug" : "fr" in track ? `${num(track.fr)}fr` : `${num(track.px)}px`
+
+const trackWords = (tracks: readonly Track[]) =>
+  tracks.every((track) => trackWord(track) === "1fr") ? String(tracks.length) : tracks.map(trackWord).join(",")
+
 function layoutWords(layout: Layout): readonly string[] {
   if (layout.mode === "none") return []
-  if (layout.mode === "grid")
-    return [`layout=grid`, `cols=${layout.columns.length}`, `rows=${layout.rows.length}`, `gap=${num(layout.gap)}`]
+  if (layout.mode === "grid") {
+    const padding = sidesWords(layout.padding)
+    return [
+      `layout=grid`,
+      `columns=${trackWords(layout.columns)}`,
+      `rows=${trackWords(layout.rows)}`,
+      `gap=${num(layout.gap)}`,
+      ...(padding === "0" ? [] : [`padding=${padding}`]),
+    ]
+  }
   const padding = sidesWords(layout.padding)
   if (layout.mode === "plot")
     return [
@@ -100,8 +120,34 @@ function layoutWords(layout: Layout): readonly string[] {
       `rankGap=${num(layout.rankGap)}`,
       ...(padding === "0" ? [] : [`padding=${padding}`]),
     ]
-  return [`layout=${layout.mode}`, `gap=${num(layout.gap)}`, ...(padding === "0" ? [] : [`padding=${padding}`])]
+  return [
+    `layout=${layout.mode}`,
+    `gap=${num(layout.gap)}`,
+    ...(padding === "0" ? [] : [`padding=${padding}`]),
+    ...(layout.wrap === true ? ["wrap"] : []),
+  ]
 }
+
+function placedWords(layout: Layout | undefined, sizing: Props["sizing"] | undefined): readonly string[] {
+  const flow = layout?.mode === "row" || layout?.mode === "column" ? layout : undefined
+  return [
+    ...(flow === undefined || flow.align === "top-left" ? [] : [`align=${flow.align}`]),
+    ...(sizing === undefined || (sizing.w === "fixed" && sizing.h === "fixed")
+      ? []
+      : [`sizing=${sizing.w},${sizing.h}`]),
+  ]
+}
+
+const shadowWords = (shadow: Extract<Effect, { kind: "dropShadow" | "innerShadow" }>) =>
+  `${shadow.kind}=${colorWords(shadow.color)},${num(shadow.x)},${num(shadow.y)},${num(shadow.blur)},${num(shadow.spread)}${shadow.opacity === undefined ? "" : `@${num(shadow.opacity)}`}`
+
+const effectWords = (effect: Effect) =>
+  "radius" in effect
+    ? `${effect.kind === "layerBlur" ? "blur" : effect.kind}=${num(effect.radius)}`
+    : shadowWords(effect)
+
+const strokeSideWords = (sides: Partial<Sides>) =>
+  [sides.t, sides.r, sides.b, sides.l].map((side) => num(side ?? 0)).join(",")
 
 const limitKeys = ["minW", "maxW", "minH", "maxH"] as const
 
@@ -135,22 +181,12 @@ function looksOf(node: Node, detail: boolean): readonly string[] {
   if (stroke !== undefined && strokes !== undefined && strokes.length > 0) out.push(`strokeWidth=${num(stroke.weight)}`)
   if (stroke !== undefined && stroke.dash !== "solid" && strokes !== undefined && strokes.length > 0)
     out.push(`dash=${stroke.dash}`)
+  if (stroke?.sides !== undefined && strokes !== undefined && strokes.length > 0)
+    out.push(`strokeSides=${strokeSideWords(stroke.sides)}`)
   if (radius !== undefined && radius !== 0)
     out.push(`radius=${typeof radius === "number" ? num(radius) : radius.map(num).join(",")}`)
   if (typeof effects === "string") out.push(`effect=${effects}`)
-  else if (effects !== undefined && effects.length > 0) {
-    const blur = effects.find((effect) => effect.kind === "layerBlur")
-    if (effects.some((effect) => effect.kind !== "layerBlur" && effect.kind !== "innerShadow"))
-      out.push("effect=custom")
-    if (blur !== undefined && "radius" in blur) out.push(`blur=${num(blur.radius)}`)
-    for (const shadow of effects) {
-      if (shadow.kind !== "innerShadow") continue
-      const opacity = shadow.opacity === undefined ? "" : `@${num(shadow.opacity)}`
-      out.push(
-        `innerShadow=${colorWords(shadow.color)},${num(shadow.x)},${num(shadow.y)},${num(shadow.blur)},${num(shadow.spread)}${opacity}`,
-      )
-    }
-  }
+  else if (effects !== undefined) out.push(...effects.map(effectWords))
   if (opacity !== undefined && opacity !== 1) out.push(`opacity=${num(opacity)}`)
   if (propOf(node, "hidden") === true) out.push("hidden")
   if (propOf(node, "locked") === true) out.push("locked")
@@ -158,7 +194,13 @@ function looksOf(node: Node, detail: boolean): readonly string[] {
   const layout = propOf(node, "layout")
   if (layout !== undefined && node.type === "frame") out.push(...layoutWords(layout))
   const sizing = propOf(node, "sizing")
+  if (detail) out.push(...placedWords(layout, sizing))
   for (const key of limitKeys) if (sizing?.[key] !== undefined) out.push(`${key}=${num(sizing[key])}`)
+  const cell = propOf(node, "cell")
+  if (cell !== undefined)
+    out.push(
+      `cell=${String(cell.row)},${String(cell.col)}${cell.rowSpan === undefined && cell.colSpan === undefined ? "" : `/${String(cell.rowSpan ?? 1)}x${String(cell.colSpan ?? 1)}`}`,
+    )
   if (text !== undefined) out.push(...textRead(text).looks)
   if (geometry?.kind === "ellipse") out.push("shape=ellipse")
   if (geometry?.kind === "preset") out.push(`shape=${geometry.name}`)

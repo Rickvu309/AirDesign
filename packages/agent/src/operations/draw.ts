@@ -191,6 +191,9 @@ async function inkLayers(at: OperationContext, field: string, item: unknown, sca
   return { layers, look, target }
 }
 
+const pictured = (fill: unknown): boolean =>
+  Array.isArray(fill) ? fill.some(pictured) : typeof fill === "object" && fill !== null && "image" in fill
+
 export const draw = defineOperation({
   name: "draw",
   fields: ["parent", "paths", "viewBox", "box", "name"],
@@ -240,6 +243,8 @@ export const draw = defineOperation({
           d: part.d,
           box: { x: x + b.x * scale, y: y + b.y * scale, w: b.w * scale, h: b.h * scale },
         }
+        if (pictured((path as { readonly fill?: unknown }).fill))
+          return invalid(at, field, "Use a solid color or gradient to fill a path.")
         if (existing) {
           if (path.box.x < -1e-8 || path.box.y < -1e-8)
             return invalid(
@@ -252,7 +257,7 @@ export const draw = defineOperation({
         }
         const read = doom.readIntent({ op: "insert", kind: "path", parent: into, ...path })
         if ("refused" in read) return at.refuse(doomRefused(read, { field: field + "." + (read.field ?? "d") }))
-        if (read.op !== "insert" || read.kind !== "path" || (typeof read.fill === "object" && "image" in read.fill))
+        if (read.op !== "insert" || read.kind !== "path")
           return invalid(at, field, "Use a solid color or gradient to fill a path.")
         const { name: label, ...props } = doom.surfaceOf(read, defaults, {}, "center")
         children.push({
