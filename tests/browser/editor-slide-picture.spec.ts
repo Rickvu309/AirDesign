@@ -99,8 +99,10 @@ test("an agent reading a Doom deck with picture gets the slide as the open tab p
   await landTitle(stack, opened, "w:2", "Costs fell")
   await expect(page.locator("[data-slide-box]").getByText("Costs fell")).toBeVisible()
   const behind = await read(stack, opened, { slide: opened.slide })
-  expect(behind.images).toHaveLength(0)
-  expect(behind.answer.note).toContain(`No screenshot of ${opened.slide} yet`)
+  expect(behind.images, "the server paints the new slide when the tab sends none").toHaveLength(1)
+  expect(jpeg(behind.images[0]?.data)).toBe(true)
+  expect(behind.images[0]?.data).not.toBe(first.images[0]?.data)
+  expect(behind.answer.screenshots).toEqual([opened.slide])
 
   blocked = false
   await expect
