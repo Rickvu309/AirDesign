@@ -1,7 +1,7 @@
 import { airaAskTool, airaPlanTool, sentWithoutScreenshots } from "@airdesign/catalog"
 import type { FontIssue } from "@/aira/aira-answers"
 import { calledSteps } from "@/aira/aira-called-steps"
-import type { AiraChat, AiraEnd, AiraEvent, AiraExchange, AiraStep, ToolState } from "@/aira/aira-loop"
+import type { AiraChat, AiraEvent, AiraExchange, AiraStep, ToolState } from "@/aira/aira-loop"
 
 export function withRun(runs: readonly string[], run: string | undefined): readonly string[] {
   return run === undefined || runs.includes(run) ? runs : [...runs, run]
@@ -51,13 +51,8 @@ function withoutFailure({ undoFailed: _, ...exchange }: AiraExchange): AiraExcha
   return exchange
 }
 
-function ended(steps: readonly AiraStep[], end: AiraEnd): readonly AiraStep[] {
-  return steps.map((step) => {
-    if (step.kind === "tool" && step.state === "working") return { ...step, state: "stopped" }
-    if (step.kind === "review" && step.state === "working")
-      return { kind: "review", state: end === "stopped" ? "stopped" : "refused" }
-    return step
-  })
+function ended(steps: readonly AiraStep[]): readonly AiraStep[] {
+  return steps.map((step) => (step.kind === "tool" && step.state === "working" ? { ...step, state: "stopped" } : step))
 }
 
 export function airaStep(chat: AiraChat, event: AiraEvent): AiraChat {
@@ -153,26 +148,10 @@ export function airaStep(chat: AiraChat, event: AiraEvent): AiraChat {
       const run = event.run
       return run === undefined ? next : changeLast(next, (last) => ({ ...last, run }))
     }
-    case "run-left":
     case "run-reopened":
       return changeLast(chat, (last) => ({ ...last, run: event.run }))
     case "run-unplanned":
       return changeLast(chat, (last) => ({ ...last, run: event.run, unplanned: true }))
-    case "review-start":
-      return changeLast(chat, (last) => ({
-        ...last,
-        steps: [...last.steps, { kind: "review", state: "working", slides: event.slides }],
-      }))
-    case "review-done":
-      return changeLast({ ...chat, usage: event.usage }, (last) => ({
-        ...last,
-        run: event.run,
-        steps: last.steps.map((step) =>
-          step.kind === "review" && step.state === "working"
-            ? { kind: "review", state: "done", fixes: event.fixes }
-            : step,
-        ),
-      }))
     case "landed":
       return changeLast(chat, (last) => ({
         ...last,
@@ -184,7 +163,7 @@ export function airaStep(chat: AiraChat, event: AiraEvent): AiraChat {
       return changeLast(next, (last) => ({
         ...last,
         end: event.end,
-        steps: ended(last.steps, event.end),
+        steps: ended(last.steps),
         ...(event.pageClosed === true ? { pageClosed: true } : {}),
       }))
     }

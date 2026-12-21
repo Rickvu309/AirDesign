@@ -179,6 +179,41 @@ it("summarizes an interrupted run from row states and keeps the reason and Undo"
   expect(summary).toContain(`>${productCopy.undo}</button>`)
 })
 
+it("names what a finished run's failed checks found, apart from slides never checked", () => {
+  const failed = (key: string, problems?: readonly string[]): RunRow => ({
+    key,
+    job: "results",
+    title: `Title ${key}`,
+    state: "checking",
+    slide: `s:${key}`,
+    attempts: 1,
+    looked: true,
+    ...(problems === undefined ? {} : { problems }),
+  })
+  const untouched: RunRow = { key: "u", job: "results", title: "Title u", state: "planned", attempts: 0, looked: false }
+  const view = renderToStaticMarkup(
+    <ExchangeView
+      exchange={{
+        asked: "Build the deck",
+        run: { ...run, rows: [failed("a", ["Move the title onto the slide."]), failed("b"), untouched] },
+        steps: [],
+        end: "done",
+        runs: ["edit"],
+      }}
+      resets={undefined}
+      onUndo={() => undefined}
+      onRetry={undefined}
+    />,
+  )
+  const summary = view.match(/<section\b[^>]*data-aira-summary[^>]*>(.*?)<\/section>/su)?.[1] ?? ""
+  expect(summary).toContain(airaCopy.slideProblems(1))
+  expect(summary).not.toContain("Move the title onto the slide.")
+  expect(summary).toContain(airaCopy.checkFailed)
+  expect(summary).toContain(airaCopy.noChecksPassed(3))
+  expect(summary).not.toContain(airaCopy.runVerdict(0, 3, 0))
+  expect(summary.split(airaCopy.uncheckedSlide)).toHaveLength(2)
+})
+
 it("shows no outline for rows built from the slides Aira changed without a plan, only the summary", () => {
   const view = renderToStaticMarkup(
     <ExchangeView

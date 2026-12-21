@@ -192,7 +192,7 @@ describe("long Aira requests", () => {
       [
         { lines: [ended([plan])] },
         ...calls.map((each) => ({ lines: [ended([each])] })),
-        ...Array.from({ length: 2 }, () => ({ lines: [ended([{ type: "text", text: "Done" }])] })),
+        { lines: [ended([{ type: "text", text: "Done" }])] },
       ],
       calls.map(() => ({ text: result })),
     )
@@ -217,7 +217,7 @@ describe("long Aira requests", () => {
       outline: expect.stringContaining("The results use consistent units"),
       progress: expect.stringContaining("Unlisted rows are planned"),
     })
-    expect(link.turnsSent().at(-2)?.at(-1)).toMatchObject({
+    expect(link.turnsSent().at(-1)?.at(-1)).toMatchObject({
       content: [{ tool_use_id: `call_${String(count - 1)}`, content: result }],
     })
   })

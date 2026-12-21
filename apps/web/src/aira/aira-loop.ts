@@ -20,18 +20,16 @@ import { airaStep, withRun } from "@/aira/aira-step"
 import { callTool, closeRuns, stopTool } from "@/aira/aira-tool-call"
 import { personQuestion, personSaid, type Conversation } from "@/aira/aira-person"
 import type { AiraRequest, AiraTarget } from "@/aira/aira-target"
-import { reviewInstructions, reviewRows, reviewSlides, type CaptureReview } from "@/aira/aira-review"
 export { airaStep } from "@/aira/aira-step"
 
 import {
   callPlan,
   changedSlidesRun,
   checkedCount,
-  editedDoneRows,
+  editedCheckedRows,
   markCheckedRows,
   reopenRows,
-  runEndGate,
-  unmarkedDoneRows,
+  unmarkedCheckedRows,
   type CheckedMarks,
   type PlanEvent,
   type SlideMarks,
@@ -61,10 +59,7 @@ export type AiraEvent =
   | { readonly type: "tool"; readonly id: string; readonly name: string }
   | { readonly type: "reply-dropped"; readonly steps: readonly AiraStep[] }
   | PlanEvent
-  | { readonly type: "run-left" | "run-reopened"; readonly run: Run }
-  | { readonly type: "run-unplanned"; readonly run: Run }
-  | { readonly type: "review-start"; readonly slides: number }
-  | { readonly type: "review-done"; readonly fixes: number; readonly usage: WeekUsage; readonly run: Run }
+  | { readonly type: "run-reopened" | "run-unplanned"; readonly run: Run }
   | {
       readonly type: "replied"
       readonly messages: readonly ModelMessage[]
@@ -105,7 +100,6 @@ export type AskOptions = {
   readonly after?: Promise<AiraChat | undefined>
   readonly opened?: Promise<unknown>
   readonly pendingFonts?: () => readonly string[]
-  readonly captureReview?: CaptureReview
   readonly changedSlides?: (runs: readonly string[], rev: number, signal: AbortSignal) => Promise<SlideMarks>
   readonly conversation?: () => Conversation | undefined
 }
@@ -241,7 +235,6 @@ async function converse(
   let cutOutput = 0
   let pushedAt: string | undefined
   const progress = () => `${String(checkedCount(chat.exchanges.at(-1)?.run))} ${String(landedRev)} ${String(cutOutput)}`
-  const stalledSincePush = () => pushedAt === progress()
   let stopped: Promise<unknown> = Promise.resolve()
   let cut: { readonly once: string; readonly id: string } | undefined
   const checked: CheckedMarks = new WeakMap()
@@ -289,10 +282,9 @@ async function converse(
     update({ type: "replied", ...context.stored, content, usage: turned.usage })
     if (calls.length === 0 && !capped) {
       const exchange = chat.exchanges.at(-1)
-      let run = exchange?.run
-      if (run === undefined && exchange !== undefined && options.changedSlides !== undefined) {
+      if (exchange !== undefined && exchange.run === undefined && options.changedSlides !== undefined) {
         const slides = [...(await options.changedSlides(exchange.runs, landedRev, signal)).keys()]
-        run = await changedSlidesRun({
+        const run = await changedSlidesRun({
           asked: exchange.asked,
           slides,
           deck: chat.deck,
@@ -307,48 +299,6 @@ async function converse(
           break
         }
         if (run !== undefined) update({ type: "run-unplanned", run })
-      }
-      if (run !== undefined) {
-        const gate = runEndGate(run, stalledSincePush())
-        if (gate.kind === "continue") {
-          pushedAt = progress()
-          sent = userMessage([], { text: gate.text })
-          continue
-        }
-        if (gate.kind === "left") {
-          run = gate.run
-          update({ type: "run-left", run })
-        }
-        const rows = reviewRows(run)
-        if (
-          options.captureReview !== undefined &&
-          rows.length > 0 &&
-          !exchange?.steps.some((step) => step.kind === "review")
-        ) {
-          const reviewed = await reviewSlides({
-            run,
-            rows,
-            capture: options.captureReview,
-            send,
-            ask,
-            deck: chat.deck,
-            signal,
-            update,
-          })
-          if (reviewed.kind === "ended") {
-            if (reviewed.end === "stopped") stopped = stopAsk(send, ask)
-            update({ type: "end", end: reviewed.end, usage: reviewed.usage })
-            break
-          }
-          const { findings, usage } = reviewed
-          const fixes = [...findings.values()].reduce((sum, faults) => sum + faults.length, 0)
-          const reviewedRun = fixes === 0 ? run : reopenRows(run, new Set(findings.keys()))
-          update({ type: "review-done", fixes, usage, run: reviewedRun })
-          if (fixes > 0) {
-            sent = userMessage([], { text: reviewInstructions(findings) })
-            continue
-          }
-        }
       }
       showText()
       update({ type: "end", end: "done" })
@@ -395,7 +345,7 @@ async function converse(
         rpc += 2
         continue
       }
-      const unmarked = unmarkedDoneRows(chat.exchanges.at(-1)?.run, checked)
+      const unmarked = unmarkedCheckedRows(chat.exchanges.at(-1)?.run, checked)
       const baseline = unmarked.length === 0 ? undefined : await slideMarks()
       if (baseline !== undefined) markCheckedRows(unmarked, checked, baseline)
       options.onToolStart?.(call)
@@ -435,14 +385,14 @@ async function converse(
       const current = chat.exchanges.at(-1)?.run
       if (called.landed?.deck !== chat.deck || current?.rows.some((row) => checked.has(row)) !== true) continue
       const marks = await slideMarks()
-      const edited = marks === undefined ? new Set<string>() : editedDoneRows(current, checked, marks)
+      const edited = marks === undefined ? new Set<string>() : editedCheckedRows(current, checked, marks)
       if (edited.size > 0) update({ type: "run-reopened", run: reopenRows(current, edited) })
     }
     if (signal.aborted) {
       update({ type: "end", end: "stopped" })
       break
     }
-    if (capped && stalledSincePush()) {
+    if (capped && pushedAt === progress()) {
       update({ type: "end", end: "cut-off" })
       break
     }

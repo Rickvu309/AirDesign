@@ -1,10 +1,4 @@
-import {
-  airaRoutes,
-  type AiraRunContext,
-  type ModelMessage,
-  type ReplyBlock,
-  type ReviewRequest,
-} from "@airdesign/catalog"
+import { airaRoutes, type AiraRunContext, type ModelMessage, type ReplyBlock } from "@airdesign/catalog"
 import type { AiraEnd, AiraEvent } from "@/aira/aira-loop"
 import { airaLine, bodyLines, weekUsage, type WeekUsage } from "@/aira/aira-wire"
 import { fieldsOf } from "@/lib/fields-of"
@@ -20,9 +14,7 @@ type Turned =
   | { readonly kind: "dropped"; readonly end: AiraEnd; readonly usage?: WeekUsage | undefined }
   | { readonly kind: "ended"; readonly end: AiraEnd; readonly usage?: WeekUsage | undefined }
 
-type TurnInput =
-  | { readonly messages: readonly ModelMessage[]; readonly runContext?: AiraRunContext }
-  | { readonly review: ReviewRequest }
+type TurnInput = { readonly messages: readonly ModelMessage[]; readonly runContext?: AiraRunContext }
 
 async function refusedTurn(response: Response): Promise<Turned> {
   const body = fieldsOf(await response.json().catch(() => undefined))

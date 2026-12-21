@@ -140,6 +140,13 @@ describe("a saved chat", () => {
     expect(unplanned?.exchanges[0]).toMatchObject({ run, unplanned: true })
   })
 
+  it("reads a chat saved with a slide review step and keeps every other step", () => {
+    const chat = doneChat()
+    const stored = JSON.parse(JSON.stringify(saved(chat))) as { exchanges: { steps: unknown[] }[] }
+    stored.exchanges[0]?.steps.push({ kind: "review", state: "done", fixes: 1 })
+    expect(readSavedChat(stored, deck)?.exchanges[0]?.steps).toEqual(chat.exchanges[0]?.steps)
+  })
+
   it("keeps the first ask whole, the title from it, the steps, the runs, and no usage", () => {
     const kept = saved({ ...doneChat(), usage: { used: 1, allowed: 2, resets: "2026-11-16T00:00:00.000Z" } })
     expect(kept).toMatchObject({ id: "c1", deck, title: asked, asked, started: 1_000, updated: 2_000 })

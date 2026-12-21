@@ -107,7 +107,6 @@ update({ target: ${JSON.stringify(renewals)}, box: { x: 120 } })
     plan("leave", { leave: "renewals", reason }),
     check("retention", third),
     text(complete),
-    text("{}"),
   ])
 
   const revision = callGate()
@@ -132,14 +131,9 @@ update({ target: ${JSON.stringify(renewals)}, box: { x: 120 } })
   return { panel, revision, repair, sent, opened }
 }
 
-async function finishView({ page, airaRoutes }, panel, repair) {
-  const reviewed = page.waitForResponse(
-    (reply) =>
-      new URL(reply.url()).pathname === airaRoutes.turn.path && reply.request().postDataJSON()?.review !== undefined,
-  )
+async function finishView(panel, repair) {
   repair.release()
-  expect((await reviewed).ok()).toBe(true)
-  await expect(panel.getByRole("button", { name: "Stop" })).toHaveCount(0)
+  await expect(panel.getByRole("button", { name: "Stop" })).toHaveCount(0, { timeout: 30_000 })
   await expect(panel.getByText(complete, { exact: true })).toHaveCount(0)
   await panel.locator("[data-aira-summary]").getByRole("button", { name: airaCopy.showReply }).click()
   await expect(panel.getByText(complete, { exact: true })).toBeVisible()
@@ -151,7 +145,7 @@ export async function lookAtRun(kit, stage) {
   revision.release()
   await repair.entered
   if (stage === "progress") return
-  await finishView(kit, panel, repair)
+  await finishView(panel, repair)
 }
 
 export default async function drive(kit) {
@@ -202,7 +196,7 @@ export default async function drive(kit) {
   await expect(entry(page, 2)).toHaveAttribute("aria-current", "true")
   await expect(page.locator("[data-slide-box]").getByText("72%", { exact: true })).toBeVisible()
 
-  await finishView(kit, panel, repair)
+  await finishView(panel, repair)
   await expect(dock).toHaveCount(0)
   await expect(summary.locator("[data-aira-verdict]")).toHaveText(airaCopy.runVerdict(2, 3, 2))
   await expect(summary).toContainText(reason)
