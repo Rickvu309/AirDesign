@@ -5,7 +5,7 @@
     "clinical.contrast.standard": {
       "data": "sha256:fdfea3eac2b9fbc360107c782955ff6af5454a3e13e55ddf3401d38915373cf1",
       "by": "no judge",
-      "at": "2026-12-10",
+      "at": "2026-12-21",
       "findings": [
         {
           "code": "overflow",
@@ -16,38 +16,13 @@
           "code": "overflow",
           "message": "{\"need\":146,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24,\"wraps\":{\"lines\":4,\"now\":3,\"wide\":315,\"keep\":34}}",
-          "at": "Long text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Number text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
         }
       ]
     },
     "clinical.contrast.wide": {
       "data": "sha256:af921174ce5c234ac74febbf4852035a7cb1a3124f02bcc7c47cccd91323ec69",
       "by": "no judge",
-      "at": "2026-12-10",
+      "at": "2026-12-21",
       "findings": [
         {
           "code": "overflow",
@@ -58,38 +33,13 @@
           "code": "overflow",
           "message": "{\"need\":146,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24,\"wraps\":{\"lines\":4,\"now\":3,\"wide\":315,\"keep\":34}}",
-          "at": "Long text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Number text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
         }
       ]
     },
     "clinical.dense.standard": {
       "data": "sha256:e3b4e13f27e5ef3bdead2dc8d88fcb589a6ff1a07a73f3b2b1ea62b50d2558c4",
       "by": "no judge",
-      "at": "2026-12-10",
+      "at": "2026-12-21",
       "findings": [
         {
           "code": "overflow",
@@ -100,38 +50,13 @@
           "code": "overflow",
           "message": "{\"need\":146,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24,\"wraps\":{\"lines\":4,\"now\":3,\"wide\":315,\"keep\":34}}",
-          "at": "Long text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Number text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
         }
       ]
     },
     "clinical.dense.wide": {
       "data": "sha256:f6795f3261493c57f94e5306dcba2601e21370896620cf701046d0e82acb2fcf",
       "by": "no judge",
-      "at": "2026-12-10",
+      "at": "2026-12-21",
       "findings": [
         {
           "code": "overflow",
@@ -142,38 +67,13 @@
           "code": "overflow",
           "message": "{\"need\":146,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24,\"wraps\":{\"lines\":4,\"now\":3,\"wide\":315,\"keep\":34}}",
-          "at": "Long text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Number text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
         }
       ]
     },
     "clinical.standard": {
       "data": "sha256:e3b4e13f27e5ef3bdead2dc8d88fcb589a6ff1a07a73f3b2b1ea62b50d2558c4",
       "by": "no judge",
-      "at": "2026-12-10",
+      "at": "2026-12-21",
       "findings": [
         {
           "code": "overflow",
@@ -184,38 +84,13 @@
           "code": "overflow",
           "message": "{\"need\":146,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24,\"wraps\":{\"lines\":4,\"now\":3,\"wide\":315,\"keep\":34}}",
-          "at": "Long text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Number text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
         }
       ]
     },
     "clinical.wide": {
       "data": "sha256:f6795f3261493c57f94e5306dcba2601e21370896620cf701046d0e82acb2fcf",
       "by": "no judge",
-      "at": "2026-12-10",
+      "at": "2026-12-21",
       "findings": [
         {
           "code": "overflow",
@@ -226,38 +101,13 @@
           "code": "overflow",
           "message": "{\"need\":146,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24,\"wraps\":{\"lines\":4,\"now\":3,\"wide\":315,\"keep\":34}}",
-          "at": "Long text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Number text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
         }
       ]
     },
     "consulting.dense.standard": {
       "data": "sha256:d0411b7073f9645c99b48e33fe378ff2d7d174f6621f761e845f3129617d39f9",
       "by": "no judge",
-      "at": "2026-12-10",
+      "at": "2026-12-21",
       "findings": [
         {
           "code": "overflow",
@@ -268,38 +118,13 @@
           "code": "overflow",
           "message": "{\"need\":146,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24,\"wraps\":{\"lines\":4,\"now\":3,\"wide\":315,\"keep\":34}}",
-          "at": "Long text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Number text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
         }
       ]
     },
     "consulting.dense.wide": {
       "data": "sha256:33378ee31a17a437b9ae4907fa50746e2c2ff49c7716fa9063f9630eae16a22d",
       "by": "no judge",
-      "at": "2026-12-10",
+      "at": "2026-12-21",
       "findings": [
         {
           "code": "overflow",
@@ -310,38 +135,13 @@
           "code": "overflow",
           "message": "{\"need\":146,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24,\"wraps\":{\"lines\":4,\"now\":3,\"wide\":315,\"keep\":34}}",
-          "at": "Long text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Number text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
         }
       ]
     },
     "consulting.standard": {
       "data": "sha256:90bffa983f01b36bc91c88ceb64a913c2e67731745dc33cd792607733950fc20",
       "by": "no judge",
-      "at": "2026-12-10",
+      "at": "2026-12-21",
       "findings": [
         {
           "code": "overflow",
@@ -352,38 +152,13 @@
           "code": "overflow",
           "message": "{\"need\":150,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24,\"wraps\":{\"lines\":4,\"now\":3,\"wide\":315,\"keep\":34}}",
-          "at": "Long text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Number text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
         }
       ]
     },
     "consulting.wide": {
       "data": "sha256:1d429695e512a3b742c249f75a44b0b6d540981c17a2539ef9c43de668e5f809",
       "by": "no judge",
-      "at": "2026-12-10",
+      "at": "2026-12-21",
       "findings": [
         {
           "code": "overflow",
@@ -394,38 +169,13 @@
           "code": "overflow",
           "message": "{\"need\":150,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24,\"wraps\":{\"lines\":4,\"now\":3,\"wide\":315,\"keep\":34}}",
-          "at": "Long text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Number text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
         }
       ]
     },
     "editorial.research.standard": {
       "data": "sha256:ad837e7ebde5b804ca6b4cdaac9af68efeaf57808fc6fdabb5c0fe6ff4f758e0",
       "by": "no judge",
-      "at": "2026-12-10",
+      "at": "2026-12-21",
       "findings": [
         {
           "code": "overflow",
@@ -436,38 +186,13 @@
           "code": "overflow",
           "message": "{\"need\":152,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24,\"wraps\":{\"lines\":4,\"now\":3,\"wide\":315,\"keep\":34}}",
-          "at": "Long text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Number text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
         }
       ]
     },
     "editorial.research.wide": {
       "data": "sha256:869f127b95d417ae99f33a0878ec2b143c550ee52b0a05597f3e23833199e695",
       "by": "no judge",
-      "at": "2026-12-10",
+      "at": "2026-12-21",
       "findings": [
         {
           "code": "overflow",
@@ -478,38 +203,13 @@
           "code": "overflow",
           "message": "{\"need\":152,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24,\"wraps\":{\"lines\":4,\"now\":3,\"wide\":315,\"keep\":34}}",
-          "at": "Long text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Number text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
         }
       ]
     },
     "editorial.standard": {
       "data": "sha256:ddef6dee89e6255ded31ef55a5c8f0ee70f4b3225419b9d51cabaead2ac1aa3f",
       "by": "no judge",
-      "at": "2026-12-10",
+      "at": "2026-12-21",
       "findings": [
         {
           "code": "overflow",
@@ -520,38 +220,13 @@
           "code": "overflow",
           "message": "{\"need\":152,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24,\"wraps\":{\"lines\":4,\"now\":3,\"wide\":315,\"keep\":34}}",
-          "at": "Long text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Number text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
         }
       ]
     },
     "editorial.wide": {
       "data": "sha256:02357aca395771129f6d2b9e7bd8903e3d7a9434dce6c4064807fb10f2d26767",
       "by": "no judge",
-      "at": "2026-12-10",
+      "at": "2026-12-21",
       "findings": [
         {
           "code": "overflow",
@@ -562,38 +237,13 @@
           "code": "overflow",
           "message": "{\"need\":152,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24,\"wraps\":{\"lines\":4,\"now\":3,\"wide\":315,\"keep\":34}}",
-          "at": "Long text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Number text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
         }
       ]
     },
     "house.standard": {
       "data": "sha256:097d0e2f91da5a71f19afa3a17d20b62a5e27984da982629f5012c6c4c44556c",
       "by": "no judge",
-      "at": "2026-12-10",
+      "at": "2026-12-21",
       "findings": [
         {
           "code": "overflow",
@@ -604,38 +254,13 @@
           "code": "overflow",
           "message": "{\"need\":150,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24,\"wraps\":{\"lines\":4,\"now\":3,\"wide\":315,\"keep\":34}}",
-          "at": "Long text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Number text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
         }
       ]
     },
     "house.wide": {
       "data": "sha256:f345dd5374917e307638ade45c0ea3dd4cfe6c4d4662df2e3f00c7c49cf99bd8",
       "by": "no judge",
-      "at": "2026-12-10",
+      "at": "2026-12-21",
       "findings": [
         {
           "code": "overflow",
@@ -646,38 +271,13 @@
           "code": "overflow",
           "message": "{\"need\":150,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24,\"wraps\":{\"lines\":4,\"now\":3,\"wide\":315,\"keep\":34}}",
-          "at": "Long text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Number text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
         }
       ]
     },
     "midnight.briefing.standard": {
       "data": "sha256:9d0ede21c793baf7b0d0284af0c0a291f8295fa6bf721137bd03b9fe9cc00368",
       "by": "no judge",
-      "at": "2026-12-10",
+      "at": "2026-12-21",
       "findings": [
         {
           "code": "overflow",
@@ -688,38 +288,13 @@
           "code": "overflow",
           "message": "{\"need\":152,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24,\"wraps\":{\"lines\":4,\"now\":3,\"wide\":315,\"keep\":34}}",
-          "at": "Long text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Number text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
         }
       ]
     },
     "midnight.briefing.wide": {
       "data": "sha256:6abd22f54788e8fb1961dc8f289276f2b4d74f1ba92763e9e4808fadaabeb767",
       "by": "no judge",
-      "at": "2026-12-10",
+      "at": "2026-12-21",
       "findings": [
         {
           "code": "overflow",
@@ -730,38 +305,13 @@
           "code": "overflow",
           "message": "{\"need\":152,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24,\"wraps\":{\"lines\":4,\"now\":3,\"wide\":315,\"keep\":34}}",
-          "at": "Long text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Number text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
         }
       ]
     },
     "midnight.growth.standard": {
       "data": "sha256:9a198d4472d612bc7880f570a71064ac0f554431eb93afb06e8883709e8f0df2",
       "by": "no judge",
-      "at": "2026-12-10",
+      "at": "2026-12-21",
       "findings": [
         {
           "code": "overflow",
@@ -772,38 +322,13 @@
           "code": "overflow",
           "message": "{\"need\":152,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24,\"wraps\":{\"lines\":4,\"now\":3,\"wide\":315,\"keep\":34}}",
-          "at": "Long text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Number text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
         }
       ]
     },
     "midnight.growth.wide": {
       "data": "sha256:34339f45879a04836f3e122cb5ad9e1c447255fe61d9e7c1ee9f202193ed283b",
       "by": "no judge",
-      "at": "2026-12-10",
+      "at": "2026-12-21",
       "findings": [
         {
           "code": "overflow",
@@ -814,38 +339,13 @@
           "code": "overflow",
           "message": "{\"need\":152,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24,\"wraps\":{\"lines\":4,\"now\":3,\"wide\":315,\"keep\":34}}",
-          "at": "Long text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Number text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
         }
       ]
     },
     "midnight.standard": {
       "data": "sha256:9d0ede21c793baf7b0d0284af0c0a291f8295fa6bf721137bd03b9fe9cc00368",
       "by": "no judge",
-      "at": "2026-12-10",
+      "at": "2026-12-21",
       "findings": [
         {
           "code": "overflow",
@@ -856,38 +356,13 @@
           "code": "overflow",
           "message": "{\"need\":152,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24,\"wraps\":{\"lines\":4,\"now\":3,\"wide\":315,\"keep\":34}}",
-          "at": "Long text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Number text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
         }
       ]
     },
     "midnight.wide": {
       "data": "sha256:6abd22f54788e8fb1961dc8f289276f2b4d74f1ba92763e9e4808fadaabeb767",
       "by": "no judge",
-      "at": "2026-12-10",
+      "at": "2026-12-21",
       "findings": [
         {
           "code": "overflow",
@@ -898,38 +373,13 @@
           "code": "overflow",
           "message": "{\"need\":152,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24,\"wraps\":{\"lines\":4,\"now\":3,\"wide\":315,\"keep\":34}}",
-          "at": "Long text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Number text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
         }
       ]
     },
     "neutral.calm.standard": {
       "data": "sha256:591d9e1d735240ce06da778877b7a861bf37828e5c4c93cfdc5b0e6d899000ab",
       "by": "no judge",
-      "at": "2026-12-10",
+      "at": "2026-12-21",
       "findings": [
         {
           "code": "overflow",
@@ -940,38 +390,13 @@
           "code": "overflow",
           "message": "{\"need\":146,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24,\"wraps\":{\"lines\":4,\"now\":3,\"wide\":315,\"keep\":34}}",
-          "at": "Long text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Number text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
         }
       ]
     },
     "neutral.calm.wide": {
       "data": "sha256:2da3762b9bd2a847faaf895a1172cd41f0f6c09b66642476a8bd76393da707a2",
       "by": "no judge",
-      "at": "2026-12-10",
+      "at": "2026-12-21",
       "findings": [
         {
           "code": "overflow",
@@ -982,38 +407,13 @@
           "code": "overflow",
           "message": "{\"need\":146,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24,\"wraps\":{\"lines\":4,\"now\":3,\"wide\":315,\"keep\":34}}",
-          "at": "Long text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Number text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
         }
       ]
     },
     "neutral.dense.standard": {
       "data": "sha256:ec438206103675aaee3429d5e65373abb4d4b351298d31b1af01a958671c8d96",
       "by": "no judge",
-      "at": "2026-12-10",
+      "at": "2026-12-21",
       "findings": [
         {
           "code": "overflow",
@@ -1024,38 +424,13 @@
           "code": "overflow",
           "message": "{\"need\":146,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24,\"wraps\":{\"lines\":4,\"now\":3,\"wide\":315,\"keep\":34}}",
-          "at": "Long text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Number text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
         }
       ]
     },
     "neutral.dense.wide": {
       "data": "sha256:94e6449671a4ce9c49644d3d662790bacd60fe62635e472d88a10c9efdc66051",
       "by": "no judge",
-      "at": "2026-12-10",
+      "at": "2026-12-21",
       "findings": [
         {
           "code": "overflow",
@@ -1066,38 +441,13 @@
           "code": "overflow",
           "message": "{\"need\":146,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24,\"wraps\":{\"lines\":4,\"now\":3,\"wide\":315,\"keep\":34}}",
-          "at": "Long text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Number text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
         }
       ]
     },
     "neutral.standard": {
       "data": "sha256:ec438206103675aaee3429d5e65373abb4d4b351298d31b1af01a958671c8d96",
       "by": "no judge",
-      "at": "2026-12-10",
+      "at": "2026-12-21",
       "findings": [
         {
           "code": "overflow",
@@ -1108,38 +458,13 @@
           "code": "overflow",
           "message": "{\"need\":146,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24,\"wraps\":{\"lines\":4,\"now\":3,\"wide\":315,\"keep\":34}}",
-          "at": "Long text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Number text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
         }
       ]
     },
     "neutral.wide": {
       "data": "sha256:94e6449671a4ce9c49644d3d662790bacd60fe62635e472d88a10c9efdc66051",
       "by": "no judge",
-      "at": "2026-12-10",
+      "at": "2026-12-21",
       "findings": [
         {
           "code": "overflow",
@@ -1150,38 +475,13 @@
           "code": "overflow",
           "message": "{\"need\":146,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24,\"wraps\":{\"lines\":4,\"now\":3,\"wide\":315,\"keep\":34}}",
-          "at": "Long text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Number text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
         }
       ]
     },
     "technical.dense.standard": {
       "data": "sha256:813958c395f59dfeefc89b9adc5714e72998a34f2e3cabac358affcee05b16b8",
       "by": "no judge",
-      "at": "2026-12-10",
+      "at": "2026-12-21",
       "findings": [
         {
           "code": "overflow",
@@ -1192,38 +492,13 @@
           "code": "overflow",
           "message": "{\"need\":135,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24,\"wraps\":{\"lines\":4,\"now\":3,\"wide\":315,\"keep\":34}}",
-          "at": "Long text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Number text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
         }
       ]
     },
     "technical.dense.wide": {
       "data": "sha256:ef589ab00999b6e44490d7020c222afa14e386add3f7ba038ee5622b1b189032",
       "by": "no judge",
-      "at": "2026-12-10",
+      "at": "2026-12-21",
       "findings": [
         {
           "code": "overflow",
@@ -1234,38 +509,13 @@
           "code": "overflow",
           "message": "{\"need\":135,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24,\"wraps\":{\"lines\":4,\"now\":3,\"wide\":315,\"keep\":34}}",
-          "at": "Long text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Number text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
         }
       ]
     },
     "technical.standard": {
       "data": "sha256:813958c395f59dfeefc89b9adc5714e72998a34f2e3cabac358affcee05b16b8",
       "by": "no judge",
-      "at": "2026-12-10",
+      "at": "2026-12-21",
       "findings": [
         {
           "code": "overflow",
@@ -1276,38 +526,13 @@
           "code": "overflow",
           "message": "{\"need\":135,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24,\"wraps\":{\"lines\":4,\"now\":3,\"wide\":315,\"keep\":34}}",
-          "at": "Long text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Number text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
         }
       ]
     },
     "technical.wide": {
       "data": "sha256:ef589ab00999b6e44490d7020c222afa14e386add3f7ba038ee5622b1b189032",
       "by": "no judge",
-      "at": "2026-12-10",
+      "at": "2026-12-21",
       "findings": [
         {
           "code": "overflow",
@@ -1318,31 +543,6 @@
           "code": "overflow",
           "message": "{\"need\":135,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24,\"wraps\":{\"lines\":4,\"now\":3,\"wide\":315,\"keep\":34}}",
-          "at": "Long text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Number text#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "sample#0: Sample Entry"
         }
       ]
     }

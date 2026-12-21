@@ -44,6 +44,10 @@ const source = insert({ parent: s, kind: "text", textStyle: "caption", text: "So
 
 const bandOf = (problems: readonly Said[] = []) => problems.find(({ code }) => code === "empty-band")
 
+type Run = ReturnType<typeof agent>
+const advice = async (run: Run, deck?: string) =>
+  ((await run("findings()", deck)).result as { readonly advisories?: readonly Said[] }).advisories ?? []
+
 const boxIn = (note: string, after: string) => {
   const found = note.slice(note.indexOf(after)).match(/\{ x: (-?\d+), y: (-?\d+), w: (\d+), h: (\d+) \}/)
   if (found === null) throw new Error(`no box after "${after}" in: ${note}`)
@@ -137,12 +141,13 @@ insert({ parent: s, kind: "text", textStyle: "caption", text: "Plan was $3.8M", 
   },
 ]
 
-describe("an empty band under the body is named in the edit's answer, and its fix clears it", () => {
+describe("an empty band under the body is named as advice, never as a problem, and its fix clears it", () => {
   it.each(cases)("$name", async ({ build, follow }) => {
     const run = agent()
     const { deck } = await run("createDeck()")
     const made = await run(`${head}${build}`, deck)
-    const named = bandOf(made.problems)
+    expect(bandOf(made.problems)).toBeUndefined()
+    const named = bandOf(await advice(run, deck))
     expect(named, JSON.stringify(made)).toBeDefined()
     expect(named!.note).toMatch(/; .+\.$/)
     const fixed = await run(
@@ -151,6 +156,7 @@ describe("an empty band under the body is named in the edit's answer, and its fi
     )
     expect(fixed.ok, JSON.stringify(fixed)).toBe(true)
     expect(fixed.problems ?? [], JSON.stringify(fixed.problems)).toEqual([])
+    expect(await advice(run, deck)).toEqual([])
   })
 
   it("does not loop with body-gap: a sparse slide moved to the middle of a deck's body stays clear", async () => {
@@ -167,14 +173,15 @@ insert({ parent: card, kind: "text", textStyle: "bigNumber", text: "$4.2M" })
 ${[1, 2, 3].map(filled).join("\n")}`,
       deck,
     )
-    const named = bandOf(made.problems)
+    const named = bandOf(await advice(run, deck))
     expect(named, JSON.stringify(made.problems)).toBeDefined()
     const fixed = await run(
       `const s = get().slides[0]\nconst [title, source] = get({ target: s }).nodes.filter((n) => n.parent === s && n.kind === "text").map((n) => n.id)\n${moving(named!.note)}\n;findings()`,
       deck,
     )
-    const found = fixed.result as { readonly findings: readonly Said[] }
+    const found = fixed.result as { readonly findings: readonly Said[]; readonly advisories?: readonly Said[] }
     expect(found.findings, JSON.stringify(found)).toEqual([])
+    expect(found.advisories ?? [], JSON.stringify(found)).toEqual([])
   })
 
   it("names labels under the readable size with the size and width that fit, and following it leaves no problem", async () => {
@@ -183,7 +190,7 @@ ${[1, 2, 3].map(filled).join("\n")}`,
     const made = await run(
       `${head};[0, 1, 2, 3, 4].forEach((at) => {
   insert({ parent: s, kind: "shape", fill: "accent1", box: { x: 160 + at * 336, y: 400, w: 200, h: 500 } })
-  insert({ parent: s, kind: "text", textStyle: "label", size: 18, text: "FY" + String(2021 + at) + " actuals", box: { x: 175 + at * 336, y: 912, w: 170, h: 30 } })
+  insert({ parent: s, kind: "text", textStyle: "label", size: 12, text: "FY" + String(2021 + at) + " actuals", box: { x: 175 + at * 336, y: 912, w: 170, h: 30 } })
 })`,
       deck,
     )
@@ -204,7 +211,7 @@ ${[1, 2, 3].map(filled).join("\n")}`,
     const said = "Freight costs rose nine percent as carriers added fuel surcharges in every region we serve"
     const made = await run(
       `${head}insert({ parent: s, kind: "shape", fill: "accent1", box: { x: 120, y: 280, w: 1200, h: 680 } })
-insert({ parent: s, kind: "text", textStyle: "caption", size: 18, text: "${said}", box: { x: 1400, y: 300, w: 420, h: 120 } })`,
+insert({ parent: s, kind: "text", textStyle: "caption", size: 12, text: "${said}", box: { x: 1500, y: 300, w: 320, h: 120 } })`,
       deck,
     )
     const small = (made.problems ?? []).find(({ code }) => code === "small-text")
@@ -212,7 +219,7 @@ insert({ parent: s, kind: "text", textStyle: "caption", size: 18, text: "${said}
     const keep = Number(small!.note.match(/about (\d+) characters/)![1])
     const words = said.split(" ")
     const cut = words.filter((_, at) => words.slice(0, at + 1).join(" ").length <= keep).join(" ")
-    const fixed = await run(`update({ target: "${small!.node!}", size: 24, text: "${cut}" })`, deck)
+    const fixed = await run(`update({ target: "${small!.node!}", size: 16, text: "${cut}" })`, deck)
     expect(fixed.ok, JSON.stringify(fixed)).toBe(true)
     const left = (fixed.problems ?? []).map(({ code }) => code)
     expect(left, JSON.stringify(fixed.problems)).not.toContain("small-text")
@@ -241,11 +248,12 @@ insert({ parent: s, kind: "text", textStyle: "caption", size: 18, text: "${said}
         { node: made(1), prop: "fills", value: [{ kind: "solid", color: { var: "accent1" } }] },
       ],
     } as never) as doom.Doom
-    const titled = await agent(new Map([["deck", person]]))(
+    const run = agent(new Map([["deck", person]]))
+    const titled = await run(
       `insert({ parent: "${slide}", kind: "text", textStyle: "title", text: "Where we sell", box: { x: 120, y: 80, w: 1680, h: 70 } })\ninsert({ parent: "${slide}", kind: "text", textStyle: "caption", text: "Source: company filings", box: { x: 120, y: 990, w: 1680, h: 32 } })`,
       "deck",
     )
     expect(titled.ok, JSON.stringify(titled)).toBe(true)
-    expect(bandOf(titled.problems)).toBeUndefined()
+    expect(bandOf(await advice(run, "deck"))).toBeUndefined()
   })
 })

@@ -8,7 +8,6 @@ import { callTool, type DeckHost } from "./index.js"
 import { memoryDecks } from "./testing/memory-decks.js"
 
 const index = guide("study")?.markdown ?? ""
-const airMode = guide("air-mode")?.markdown ?? ""
 const host: DeckHost = {
   ...memoryDecks(() => doom.doomFromTree({ theme: testTheme, slides: [] }).doom),
   screenshots: async (_deck, _fold, slides) => new Map(slides.map((slide) => [slide, "QUFB"])),
@@ -47,7 +46,6 @@ const recipes = [
 it.each(recipes)("draws every label in the %s study recipe", { timeout: scriptLimits.ms }, async (model) => {
   const name = `study-${model}`
   expect(index).toContain(`\`${name}\``)
-  expect(airMode).toContain(`\`${name}\``)
   const page = guide(name)
   expect(page?.listed).toBe(false)
   expect(page?.files[0]?.size).toBeLessThanOrEqual(12_000)

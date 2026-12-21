@@ -22,8 +22,9 @@ async function send() {
 }
 
 describe("the house archetype", () => {
-  it("is read from air-mode and the studio index, inside the page cap", () => {
-    for (const from of ["air-mode", "studio"]) expect(guide(from)?.markdown, from).toContain("`archetype-house`")
+  it("is read from the studio index, which air-mode names, inside the page cap", () => {
+    expect(guide("air-mode")?.markdown).toContain("`studio`")
+    expect(guide("studio")?.markdown).toContain("`archetype-house`")
     expect(guide("archetype-house")?.listed).toBe(false)
     expect(guide("archetype-house")?.files[0]?.size).toBeLessThanOrEqual(11_850)
     expect(scripts()).toHaveLength(1)

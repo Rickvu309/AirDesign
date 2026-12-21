@@ -210,7 +210,7 @@ describe("changes in execute", () => {
     expect(plain.fields.problems).toEqual([])
   })
 
-  it("names an icon placed in a style that uses none, and finds nothing in a style that allows icons", async () => {
+  it("advises on an icon placed in a style that uses none without blocking, and finds nothing in a style that allows icons", async () => {
     const by = agent()
     const iconIn = async (stored?: string) => {
       const made = await by.call("execute", { script: 'createDeck({ style: "house" })' })
@@ -235,12 +235,17 @@ describe("changes in execute", () => {
         "execute",
         edit(deck, [{ op: "insert", kind: "icon", parent: slides[0], icon: "star" }]),
       )
-      return landed.fields as { problems: { code: string; note: string }[] }
+      const found = await by.call("execute", { deck, script: "findings()" })
+      return {
+        problems: (landed.fields as { problems: unknown[] }).problems,
+        advisories: (found.fields.result as { advisories?: { code: string; note: string }[] }).advisories ?? [],
+      }
     }
     const house = await iconIn()
-    expect(house.problems).toMatchObject([{ code: "icon-off-style", style: "House" }])
-    expect(house.problems[0]!.note).toContain("the House style uses no icons; remove this icon")
-    expect((await iconIn("technical")).problems).toEqual([])
+    expect(house.problems).toEqual([])
+    expect(house.advisories).toMatchObject([{ code: "icon-off-style" }])
+    expect(house.advisories[0]!.note).toContain("the House style uses no icons; remove this icon")
+    expect(await iconIn("technical")).toEqual({ problems: [], advisories: [] })
   })
 
   it("answers only the root of what a block insert created", async () => {

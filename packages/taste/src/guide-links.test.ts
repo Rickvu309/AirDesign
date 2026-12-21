@@ -37,9 +37,11 @@ describe("guide links", () => {
       for (const linked of linksOf(each.name)) expect(names, `${each.name} names ${linked}`).toContain(linked)
   })
 
-  it("names every playbook, principle, rule and procedure in air-mode itself", () => {
+  it("names every playbook, principle and rule in air-mode itself, and leaves recipes to their indexes", () => {
     const named = new Set(linksOf("air-mode"))
-    expect([...names].filter((name) => name !== "air-mode" && !named.has(name))).toEqual([])
+    const core = all.filter((each) => ["playbooks", "principles", "rules"].includes(each.folder))
+    expect(core.map((each) => each.name).filter((name) => !named.has(name))).toEqual([])
+    expect([...named].filter((name) => /^(study|product|mechanism|archetype|studio)-/.test(name))).toEqual([])
   })
 
   it("reaches every guide from air-mode by following the names in it", () => {

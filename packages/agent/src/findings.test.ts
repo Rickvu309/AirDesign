@@ -5,6 +5,7 @@ import { drawUnit, looks, ownCode, samplesOf, unitDecks, units } from "@airdesig
 import { describe, expect, it } from "vitest"
 
 import { callTool, type DeckHost, type Session } from "./index.js"
+import { advisoryCodes } from "./advisories.js"
 import { memoryDecks } from "./testing/memory-decks.js"
 
 type Finding = { readonly code: string; readonly node?: string; readonly name?: string; readonly note: string }
@@ -12,6 +13,7 @@ type Found = {
   readonly checked: string
   readonly clean: boolean
   readonly findings: readonly Finding[]
+  readonly advisories?: readonly Finding[]
   readonly more?: Readonly<Record<string, number>>
   readonly refuses?: { readonly field: string; readonly note: string }
   readonly note?: string
@@ -68,7 +70,11 @@ function agent(start: () => doom.Doom = blank(), measure?: DeckHost["measure"]) 
   return { run, deck }
 }
 
-const codes = (found: Found) => [...found.findings.map(({ code }) => code), ...Object.keys(found.more ?? {})]
+const codes = (found: Found) => [
+  ...found.findings.map(({ code }) => code),
+  ...(found.advisories ?? []).map(({ code }) => code),
+  ...Object.keys(found.more ?? {}),
+]
 
 const faults: readonly (readonly [string, string, string, string?])[] = [
   [
@@ -159,8 +165,9 @@ describe("findings names the faults of a slide on request, with the fix, and nev
       const one = await faulty.deck()
       await faulty.run(`const s = "${one.slide}"\n${bad}`, one.id)
       const found = (await faulty.run(`findings({ target: "${one.slide}" })`, one.id)).result as Found
-      expect(found.clean).toBe(false)
-      const named = found.findings.find((each) => each.code === code)
+      const advice = advisoryCodes.has(code ?? "")
+      expect(found.clean).toBe(advice)
+      const named = (advice ? (found.advisories ?? []) : found.findings).find((each) => each.code === code)
       expect(named, JSON.stringify(found)).toBeDefined()
       expect(named!.node).toBeTypeOf("string")
       expect(named!.note).toMatch(/\.$/)
@@ -174,6 +181,7 @@ describe("findings names the faults of a slide on request, with the fix, and nev
       const clear = (await fine.run(`const s = "${other.slide}"\n${good}\nfindings({ target: s })`, other.id))
         .result as Found
       expect(clear).toMatchObject({ clean: true, findings: [] })
+      expect(clear.advisories).toBeUndefined()
       expect(clear.checked).toContain(checkedLayout)
     },
   )
@@ -253,8 +261,6 @@ const ownSampleFaults: readonly (readonly [string, string])[] = [
   ["part/cycle-arc", "broken-word"],
   ["part/row", "broken-word"],
   ["part/sparkline", "broken-word"],
-  ["part/cell", "small-text"],
-  ["part/header-row", "small-text"],
   ["part/gridline", "overflow"],
   ["part/highlight", "overflow"],
 ]
@@ -313,8 +319,9 @@ const found = findings({ target: "${slide}" });
     expect(fold()).toBe(before)
     const found = tried.result as Found
     expect(found.checked).toContain("icon-grid, drawn apart on a blank 1920×1080 slide in this deck's style")
-    expect(found.findings).not.toHaveLength(0)
-    for (const each of found.findings)
+    expect(found.findings).toEqual([])
+    expect(found.advisories).not.toHaveLength(0)
+    for (const each of found.advisories ?? [])
       expect(each).toEqual({
         code: "icon-off-style",
         name: expect.stringContaining("icon"),

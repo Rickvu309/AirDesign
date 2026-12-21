@@ -31,6 +31,10 @@ function agent(initial: ReadonlyMap<string, doom.Doom> = new Map()) {
   }
 }
 
+type Run = ReturnType<typeof agent>
+const advice = async (run: Run, deck?: string) =>
+  ((await run("findings()", deck)).result as { readonly advisories?: readonly Said[] }).advisories ?? []
+
 const titled = (words: string) => `const s = get().slides[0]
 insert({ parent: s, kind: "text", textStyle: "title", text: ${JSON.stringify(words)}, box: { x: 120, y: 80, w: 1680, h: 70 } })
 insert({ parent: s, kind: "text", textStyle: "caption", text: "Source: company filings", box: { x: 120, y: 990, w: 1680, h: 32 } })
@@ -68,26 +72,29 @@ const exhibits = [
   { name: "a table", build: `insert({ kind: "block", block: "table", parent: s, ${body} })` },
 ]
 
-describe("a title's figure that nothing shows large is named in the edit's answer, and its fix lands clean", () => {
+describe("a title's figure that nothing shows large is named as advice, never as a problem, and its fix clears it", () => {
   it.each(exhibits)("$name", async ({ build }) => {
     const run = agent()
     const { deck } = await run("createDeck()")
     const made = await run(`${titled(claim)}${build}`, deck)
     expect(made.ok, JSON.stringify(made)).toBe(true)
-    const [named] = of(made.problems, "title-number")
+    expect(of(made.problems, "title-number")).toEqual([])
+    const [named] = of(await advice(run, deck), "title-number")
     expect(named?.note, JSON.stringify(made.problems)).toMatch(
       /the title claims "38%" and nothing on the slide shows it large/,
     )
     const fixed = await run(followed(named!.note), deck)
     expect(fixed.ok, JSON.stringify(fixed)).toBe(true)
     expect(fixed.problems ?? [], JSON.stringify(fixed.problems)).toEqual([])
+    expect(of(await advice(run, deck), "title-number")).toEqual([])
   })
 
   it("gives a 20-year column chart the width its labels need and the panel the rest", async () => {
     const run = agent()
     const { deck } = await run("createDeck()")
     const made = await run(`${titled(claim)}${column(20)}`, deck)
-    const note = of(made.problems, "title-number")[0]!.note
+    expect(made.ok).toBe(true)
+    const note = of(await advice(run, deck), "title-number")[0]!.note
     const [chart, panel] = [...note.matchAll(/w: (\d+)/g)].map(([, w]) => Number(w))
     expect(chart).toBeGreaterThan(1232)
     expect(chart! + 48 + panel!).toBe(1680)
@@ -105,7 +112,7 @@ insert({ parent: s, kind: "text", textStyle: "label", text: "${String(41 + at * 
       )
       .join("\n")
     const made = await run(`${titled("Automated warehouses ship twice as many orders per worker")}${bars}`, deck)
-    const note = of(made.problems, "title-number")[0]?.note ?? ""
+    const note = of(await advice(run, deck), "title-number")[0]?.note ?? ""
     expect(note, JSON.stringify(made.problems)).toMatch(/the title claims "twice" .* fit its layers from \{ x: 140/)
     expect(note).toMatch(/value: "2x"/)
   })
@@ -147,7 +154,7 @@ insert({ kind: "block", block: "headline-number", parent: s, box: { x: 1256, y: 
     const { deck } = await run("createDeck()")
     const made = await run(script, deck)
     expect(made.ok, JSON.stringify(made)).toBe(true)
-    expect(of(made.problems, "title-number"), JSON.stringify(made.problems)).toEqual([])
+    expect(of(await advice(run, deck), "title-number"), JSON.stringify(made.problems)).toEqual([])
     expect(of(made.problems, "panel-number"), JSON.stringify(made.problems)).toEqual([])
   })
 
@@ -169,9 +176,10 @@ insert({ kind: "block", block: "headline-number", parent: s, box: { x: 1256, y: 
         },
       ],
     } as never) as doom.Doom
-    const made = await agent(new Map([["deck", person]]))(`${titled(claim)}${column(6)}`, "deck")
+    const run = agent(new Map([["deck", person]]))
+    const made = await run(`${titled(claim)}${column(6)}`, "deck")
     expect(made.ok, JSON.stringify(made)).toBe(true)
-    expect(of(made.problems, "title-number"), JSON.stringify(made.problems)).toEqual([])
+    expect(of(await advice(run, "deck"), "title-number"), JSON.stringify(made.problems)).toEqual([])
   })
 })
 

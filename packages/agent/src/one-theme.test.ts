@@ -61,12 +61,14 @@ it("lands a brand colour that fails contrast and tells the agent what to do, in 
   const changed = await by.execute(`variables({ colors: { accent1: "${coral}" } })`, deck)
   expect(changed.fields.ok).toBe(true)
   expect(doom.deckOf([...by.decks.values()][0]!).theme.colors.accent1).toBe(coral)
-  expect((changed.fields.problems as { code: string }[]).map(({ code }) => code)).toEqual([
-    "brand-contrast",
-    "brand-hue",
-  ])
+  expect((changed.fields.problems as { code: string }[]).map(({ code }) => code)).toEqual(["brand-contrast"])
   const found = await by.execute("findings()", deck)
-  const result = found.fields.result as { findings: { code: string }[]; clean: boolean }
-  expect(result.findings.map(({ code }) => code)).toEqual(expect.arrayContaining(["brand-contrast", "brand-hue"]))
+  const result = found.fields.result as {
+    findings: { code: string }[]
+    advisories?: { code: string }[]
+    clean: boolean
+  }
+  expect(result.findings.map(({ code }) => code)).toEqual(["brand-contrast"])
+  expect((result.advisories ?? []).map(({ code }) => code)).toEqual(["brand-hue"])
   expect(result.clean).toBe(false)
 })

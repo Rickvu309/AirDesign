@@ -10,6 +10,7 @@ import {
   quote,
 } from "@airdesign/taste"
 
+import { parted } from "../advisories.js"
 import { refused } from "../answer.js"
 import { blockPictures, roomOf } from "../block-edit.js"
 import { blockFreeBox } from "../block-free-box.js"
@@ -72,14 +73,13 @@ const worstFirst = [
 
 const rank = (code: string) => (worstFirst.includes(code) ? worstFirst.indexOf(code) : worstFirst.length)
 
-const layoutChecks =
-  "overflow, overlap, off-slide, small text, broken and lone words, contrast, lines, empty bands, squeezed charts, title figures shown large, title gaps, source lines, "
+const layoutChecks = "overflow, overlap, off-slide, small text, broken words, contrast, lines, squeezed charts, "
 const pictureChecks = "pictures, "
 const blind = {
   layout: "The layout went unchecked: this server cannot measure text. Overflow and overlap are unknown.",
   pictures: "Pictures went unchecked: the server could not read picture files.",
 }
-const ownChecks = "placeholder text, icons, figures, sound effects, em dashes and middle dots, and accent bars"
+const ownChecks = "placeholder text, figures and sound effects, and advisories that never block"
 
 const counted = (count: number, one: string) => `${String(count)} ${one}${count === 1 ? "" : "s"}`
 
@@ -124,21 +124,25 @@ async function answer(at: OperationContext, { view, slides, where, inside, sketc
     ...(problemRules.shape === undefined ? [] : doom.shapeProblems(laid.shapes ?? [], problemRules.shape)),
     ...step.value,
   ]
-  const found = [
+  const all = [
     ...laid.problems,
+    ...(laid.advisories ?? []),
     ...ownChoices(view, layers),
     ...worded(view, shaped),
     ...(deck === undefined ? [] : worded(view, brandProblems(view))),
   ]
     .filter((each) => holds(each.node) || ("with" in each && holds(each.with)))
     .toSorted((a, b) => rank(a.code) - rank(b.code))
+  const { problems: found, advisories } = parted(all)
   const unread = (laid.unread ?? []).filter(holds)
   const skipped = laid.heavy ?? []
   const measured = laid.layout === "measured" && skipped.length < slides.length
   const pictured = laid.pictures !== "unchecked"
+  const room = Math.max(0, shownProblems - found.length)
   const more: Record<string, number> = {}
-  for (const { code } of found.slice(shownProblems)) more[code] = (more[code] ?? 0) + 1
-  for (const [code, count] of Object.entries(laid.omitted ?? {})) more[code] = (more[code] ?? 0) + count
+  for (const { code } of [...found.slice(shownProblems), ...advisories.slice(room)]) more[code] = (more[code] ?? 0) + 1
+  for (const [code, count] of Object.entries({ ...laid.omitted, ...laid.advisoriesOmitted }))
+    more[code] = (more[code] ?? 0) + count
   const note = [
     ...layoutWords({ ...laid, problems: found, unread }),
     ...(laid.layout === "untouched" && slides.length > 0 ? [blind.layout] : []),
@@ -155,21 +159,23 @@ async function answer(at: OperationContext, { view, slides, where, inside, sketc
             said,
           )
           .replace(/\bn:\d+\b/g, quoted)
+  const told = ({ code, node, note: said }: Problem) => {
+    const slide = sketch === undefined ? doom.slideOf(view, node as doom.NodeId) : undefined
+    const name = nameOf(node)
+    return {
+      code,
+      ...(sketch === undefined ? { node } : {}),
+      ...(slide === undefined || slide === node ? {} : { slide }),
+      ...(name === undefined ? {} : { name }),
+      note: named(said),
+    }
+  }
   return {
     checked: `${where}: ${measured ? layoutChecks : ""}${measured && pictured ? pictureChecks : ""}${ownChecks}`,
     clean: measured && pictured && unread.length === 0 && skipped.length === 0 && found.length === 0,
-    findings: found.slice(0, shownProblems).map(({ code, node, note: said }) => {
-      const slide = sketch === undefined ? doom.slideOf(view, node as doom.NodeId) : undefined
-      const name = nameOf(node)
-      return {
-        code,
-        ...(sketch === undefined ? { node } : {}),
-        ...(slide === undefined || slide === node ? {} : { slide }),
-        ...(name === undefined ? {} : { name }),
-        note: named(said),
-      }
-    }),
-    ...(found.length > shownProblems ? { more } : {}),
+    findings: found.slice(0, shownProblems).map(told),
+    ...(room === 0 || advisories.length === 0 ? {} : { advisories: advisories.slice(0, room).map(told) }),
+    ...(found.length > shownProblems || advisories.length > room ? { more } : {}),
     ...(note === "" ? {} : { note }),
   }
 }
