@@ -426,7 +426,11 @@ export function landEdit(doom: Doom, landed: Landed, known: Known): Landing | Re
   if (landed.runUndo !== undefined && (turned === undefined || (landed.author.kind !== "person" && !ownUndo)))
     return refuse("shape")
   if (landed.runUndo !== undefined && turned !== undefined)
-    work.runs.set(landed.runUndo.run, { ...turned, undone: landed.runUndo.undone })
+    work.runs.set(landed.runUndo.run, {
+      ...turned,
+      undone: landed.runUndo.undone,
+      ...(landed.author.kind === "person" && landed.runUndo.undone ? { phase: "stopped" as const } : {}),
+    })
   const name = landed.author.kind === "agent" ? landed.author.run : undefined
   const own = name === undefined ? undefined : work.runs.get(name)
   if (name !== undefined && own !== undefined) {

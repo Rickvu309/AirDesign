@@ -1,7 +1,7 @@
 import { undoStaysNote, type DoomRunTimes } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import type { DoomDeck, Redoable } from "@airdesign/live"
-import { useEffect, useState } from "react"
+import { useEffect, useState, useSyncExternalStore } from "react"
 import {
   DropdownMenuGroup,
   DropdownMenuItem,
@@ -13,27 +13,29 @@ import { cn } from "@/lib/class-names"
 import { agentRunMeta, agentRunRead, agentRunsCopy, agentShownName, redoBlocked } from "@/copy/agent-runs-copy"
 import { age } from "@/copy/deck-time-copy"
 import { undoCopy } from "@/copy/undo-copy"
+import type { EditingRuns } from "@/editing/use-editing-now"
 import { useDoomSlice } from "@/lib/doom-slice"
 import { undoAgentRun } from "./agent-undo"
 import { layerLabel } from "./layer-label"
 
 export type RunsDeck = Pick<DoomDeck, "deck" | "view" | "subscribe" | "undoRun" | "redoRun" | "redoable" | "runTimes">
 
+export type ShownRuns = { readonly deck: RunsDeck; readonly editing: EditingRuns }
+
 type RunRead = Extract<DoomRunTimes, { readonly ok: true }>["reads"][string]
 
 const shownRuns = 8
 const dayLength = 86_400_000
 
-type Row = Pick<doom.ListedRun, "id" | "name" | "phase" | "undone"> & { readonly slides: number }
+type Row = Pick<doom.ListedRun, "id" | "name" | "undone"> & { readonly slides: number }
 
 const rowsOf = (view: doom.Doom): readonly Row[] =>
   doom
     .runsOf(view)
     .slice(0, shownRuns)
-    .map(({ id, name, phase, undone, changedSlides }) => ({
+    .map(({ id, name, undone, changedSlides }) => ({
       id,
       name,
-      phase,
       undone,
       slides: changedSlides?.length ?? 0,
     }))
@@ -44,7 +46,6 @@ const sameRows = (held: readonly Row[], next: readonly Row[]) =>
     (row, at) =>
       row.id === next[at]!.id &&
       row.undone === next[at]!.undone &&
-      row.phase === next[at]!.phase &&
       row.slides === next[at]!.slides &&
       row.name === next[at]!.name,
   )
@@ -63,8 +64,9 @@ function redoNote(view: doom.Doom, found: RedoAnswer | undefined): string | unde
   return found.attempted && found.reason !== "nothing" ? agentRunsCopy.redoFailed : undefined
 }
 
-export function AgentRunsGroup({ deck, now }: { readonly deck: RunsDeck; readonly now: number }) {
+export function AgentRunsGroup({ deck, editing, now }: ShownRuns & { readonly now: number }) {
   const rows = useDoomSlice(deck, rowsOf, sameRows)
+  const editingRuns = useSyncExternalStore(editing.subscribe, editing.runs)
   const [times, setTimes] = useState<ReadonlyMap<string, number>>(new Map())
   const [reads, setReads] = useState<ReadonlyMap<string, RunRead>>(new Map())
   const [redos, setRedos] = useState<ReadonlyMap<string, RedoAnswer>>(new Map())
@@ -149,29 +151,29 @@ export function AgentRunsGroup({ deck, now }: { readonly deck: RunsDeck; readonl
           const at = times.get(row.id)
           const tooOld = at !== undefined && now - at > doom.limits.undoDays * dayLength
           const state = turning.get(row.id)
+          const isEditing = editingRuns.has(row.id)
           const busy = state === "undoing" || state === "redoing"
           const found = redos.get(row.id)
           const blocked = row.undone ? redoNote(deck.view(), found) : undefined
           const note =
             typeof state === "object"
               ? state.note
-              : row.phase === "running"
+              : isEditing
                 ? undefined
                 : tooOld && !row.undone
                   ? agentRunsCopy.undoTooOld(doom.limits.undoDays)
                   : blocked
           const name = agentShownName(row.name)
           const read = reads.get(row.id)
-          const meta =
-            row.phase === "running"
-              ? agentRunsCopy.editing
-              : agentRunMeta({
-                  slides: row.slides,
-                  undone: row.undone,
-                  ago: at === undefined ? undefined : age(at, now),
-                })
+          const meta = isEditing
+            ? agentRunsCopy.editing
+            : agentRunMeta({
+                slides: row.slides,
+                undone: row.undone,
+                ago: at === undefined ? undefined : age(at, now),
+              })
           const action =
-            row.phase === "running" || (tooOld && !row.undone)
+            isEditing || (tooOld && !row.undone)
               ? undefined
               : row.undone
                 ? found === undefined || found.ok || found.reason === "offline"

@@ -4,8 +4,8 @@
     {
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["takesBackDelete", "write", "staysDeleted", "landEdit"],
-      "digest": "18b21367ed46",
-      "blob": "264df18caaf460c638b4be6609be1cd890c5f6c7"
+      "digest": "7946714876e3",
+      "blob": "dc5855b1f4d012cd6bb30b016f062ce00e504ebe"
     },
     {
       "file": "packages/live/src/doom-queue.ts",
@@ -16,8 +16,8 @@
     {
       "file": "packages/doom/src/history/invert.ts",
       "names": ["invert"],
-      "digest": "f758c2ebb6f3",
-      "blob": "a354da4649da3ab86d161d2fc11c4b952427e68d"
+      "digest": "feaa1eadaad2",
+      "blob": "e2604877fe365947eafee23fa80401d81bd2150a"
     },
     {
       "file": "packages/doom/src/history/view-of.ts",
