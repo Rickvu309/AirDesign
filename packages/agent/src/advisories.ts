@@ -8,6 +8,11 @@ export const advisoryCodes: ReadonlySet<string> = new Set([
   "title-number",
   "brand-hue",
   "figure-slabs",
+  "em-dash",
+  "middle-dot",
+  "accent-bar",
+  "squeezed-chart",
+  "drawing-small",
 ])
 
 const advisory = ({ code }: { readonly code: string }) => advisoryCodes.has(code)

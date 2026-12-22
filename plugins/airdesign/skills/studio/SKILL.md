@@ -84,4 +84,4 @@ update({target, props:{camera:{azimuth:35,elevation:42,lens:85,target:"Balls",ap
 3. Add `pins:[{on:partName,label}]` for three to seven visible parts.
 4. Check `findings({target:slide})` and `screenshot({target:slide})` for joints, labels and focus.
 
-`figure-floating`: a part touches nothing. `figure-buried`: it hides in an opaque part. `figure-poking`: it pokes out of its holder. `figure-arrow-buried`: an arrow head is buried. `drawing-small`: drawings under 45% of the body. `figure-pin-off`: a dot hides its part. `figure-view-blocked`: a plant or lamp fills the view.
+`figure-floating`: a part touches nothing. `figure-buried`: it hides in an opaque part. `figure-poking`: it pokes out of its holder. `figure-arrow-buried`: an arrow head is buried. `drawing-small`: advice when drawings fill under 45% of the body. `figure-pin-off`: a dot hides its part. `figure-view-blocked`: a plant or lamp fills the view.

@@ -5,6 +5,6 @@ description: "Apply when writing a slide's points."
 
 # Body length
 
-A slide body holds at most five points and about 40 words. When it needs more, split the slide or cut words.
+A slide body holds about five points and 40 words by default, as much as a reader takes in while the speaker talks. When it needs more, split the slide or cut words; a slide read alone can carry more.
 
-`get()` does not check it yet, so check it yourself.
+`get()` leaves it to you: judge it on the screenshot.

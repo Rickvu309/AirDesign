@@ -2,6 +2,7 @@ import { readNamedDeck, readRun } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { figureProblems } from "@airdesign/taste"
 
+import { parted } from "./advisories.js"
 import { answered, hostRefused, refused, type Answer } from "./answer.js"
 import type { DeckHost } from "./deck-host.js"
 import { worded } from "./problem-words.js"
@@ -14,13 +15,15 @@ function openFigures(
 ) {
   const slides = doom.slidesOf(fold).map(({ id }) => id)
   const changed = run.changedSlides ?? (run.slide === undefined ? slides : [run.slide])
-  const found = worded(
-    fold,
-    figureProblems(
+  const found = parted(
+    worded(
       fold,
-      slides.filter((slide) => changed.includes(slide)),
+      figureProblems(
+        fold,
+        slides.filter((slide) => changed.includes(slide)),
+      ),
     ),
-  )
+  ).problems
   if (found.length === 0) return { note: "", fields: {} }
   const more = found.length - shownOpen
   return {

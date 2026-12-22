@@ -12,17 +12,19 @@ const next = () => `drawing-small${String((calls += 1))}`
 
 type Said = { readonly code: string; readonly note: string }
 
-async function problemsOf(script: string): Promise<readonly Said[]> {
+async function advisoriesOf(script: string): Promise<readonly Said[]> {
   const session = { agent: "drawing-small", mint: next }
   const created = await callTool("airdesign_execute", { script: "createDeck()" }, session, host)
-  const answer = await callTool(
-    "airdesign_execute",
-    { deck: created.fields.deck, script },
-    { ...session, once: next() },
-    host,
-  )
+  const run = (code: string) =>
+    callTool("airdesign_execute", { deck: created.fields.deck, script: code }, { ...session, once: next() }, host)
+  const answer = await run(script)
   expect(answer.ok, JSON.stringify(answer.fields).slice(0, 600)).toBe(true)
-  return answer.fields.problems as readonly Said[]
+  expect(small(answer.fields.problems as readonly Said[])).toEqual([])
+  const found = (await run("findings()")).fields.result as {
+    readonly clean: boolean
+    readonly advisories?: readonly Said[]
+  }
+  return found.advisories ?? []
 }
 
 const small = (problems: readonly Said[]) => problems.filter(({ code }) => code === "drawing-small")
@@ -48,7 +50,7 @@ pins:[{on:"Bed",label:"Oak bed"},{on:"Back wall",label:"Sage wall"}],studio:{mat
 
 describe("drawing-small", () => {
   it("names a long plan drawn as a strip down a wide slide, with a quarter turn as the fix", async () => {
-    const found = small(await problemsOf(plan(500, 2000, "{x:120,y:180,w:1176,h:860}")))
+    const found = small(await advisoriesOf(plan(500, 2000, "{x:120,y:180,w:1176,h:860}")))
     expect(found).toHaveLength(1)
     expect(found[0]!.note).toMatch(/of the slide's body/)
     expect(found[0]!.note).toMatch(/quarter turn/)
@@ -57,7 +59,7 @@ describe("drawing-small", () => {
   it("names a square plan held short by a caption and asks to fill the empty sides", async () => {
     const caption =
       'insert({parent:s,kind:"text",textStyle:"caption",text:"Concept layout. Verify on site.",box:{x:120,y:740,w:1680,h:40}});'
-    const found = small(await problemsOf(plan(1000, 1000, "{x:120,y:200,w:1680,h:500}") + caption))
+    const found = small(await advisoriesOf(plan(1000, 1000, "{x:120,y:200,w:1680,h:500}") + caption))
     expect(found).toHaveLength(1)
     expect(found[0]!.note).toMatch(/stays empty\. Fill that space/)
   })
@@ -66,23 +68,23 @@ describe("drawing-small", () => {
     "names a labelled cutaway left at the body's height under a short title, and its box clears it",
     { timeout: scriptLimits.ms },
     async () => {
-      const found = small(await problemsOf(cutaway))
+      const found = small(await advisoriesOf(cutaway))
       expect(found).toHaveLength(1)
       const box = found[0]!.note.match(/box: (\{ x: 120, y: \d+, w: 1680, h: \d+ \})/)?.[1]
       expect(box, found[0]!.note).toBeDefined()
-      expect(small(await problemsOf(cutaway.replace("{x:120,y:170,w:1680,h:680}", box!)))).toEqual([])
+      expect(small(await advisoriesOf(cutaway.replace("{x:120,y:170,w:1680,h:680}", box!)))).toEqual([])
     },
   )
 
   it("never asks a plan only a little taller than wide, held beside its schedule, to turn", async () => {
     const schedule =
       'insert({parent:s,kind:"text",textStyle:"body2",text:"Home office 9.6 m2",box:{x:1296,y:200,w:504,h:600}});'
-    const found = small(await problemsOf(plan(1000, 1450, "{x:120,y:180,w:1152,h:700}") + schedule))
+    const found = small(await advisoriesOf(plan(1000, 1450, "{x:120,y:180,w:1152,h:700}") + schedule))
     expect(found).toEqual([])
   })
 
   it("stays quiet when the same plan runs across the slide", async () => {
-    expect(small(await problemsOf(plan(2000, 500, "{x:120,y:180,w:1680,h:860}")))).toEqual([])
+    expect(small(await advisoriesOf(plan(2000, 500, "{x:120,y:180,w:1680,h:860}")))).toEqual([])
   })
 
   it(
@@ -91,15 +93,15 @@ describe("drawing-small", () => {
     async () => {
       const pins =
         '[{on:"Island",label:"Walnut island"},{on:"Top",label:"Quartz top"},{on:"Floor",label:"Terrazzo floor"}]'
-      const found = small(await problemsOf(room("{x:120,y:280,w:816,h:520}", pins)))
+      const found = small(await advisoriesOf(room("{x:120,y:280,w:816,h:520}", pins)))
       expect(found).toHaveLength(1)
       const box = found[0]!.note.match(/box: (\{ x: 120, y: \d+, w: 1680, h: \d+ \})/)?.[1]
       expect(box, found[0]!.note).toBeDefined()
-      expect(small(await problemsOf(room(box!, pins)))).toEqual([])
+      expect(small(await advisoriesOf(room(box!, pins)))).toEqual([])
     },
   )
 
   it("stays quiet on a room that fills the body", { timeout: scriptLimits.ms }, async () => {
-    expect(small(await problemsOf(room("{x:120,y:176,w:1680,h:860}", "[]")))).toEqual([])
+    expect(small(await advisoriesOf(room("{x:120,y:176,w:1680,h:860}", "[]")))).toEqual([])
   })
 })

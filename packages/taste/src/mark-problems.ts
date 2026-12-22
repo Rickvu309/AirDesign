@@ -52,8 +52,6 @@ function marksOf(chars: string, code: MarkCode): readonly RegExpExecArray[] {
   return found
 }
 
-const marksIn = (chars: string, code: MarkCode): number => marksOf(chars, code).length
-
 function rewritten(words: string, code: MarkCode): string {
   if (code === "em-dash" && lone.test(words)) return "n/a"
   let written = ""
@@ -71,10 +69,10 @@ function rewritten(words: string, code: MarkCode): string {
   return written + words.slice(from)
 }
 
-function problemsIn(node: NodeId, chars: string, before: string | undefined): readonly MarkProblem[] {
+function problemsIn(node: NodeId, chars: string): readonly MarkProblem[] {
   return (["em-dash", "middle-dot"] as const).flatMap((code) => {
     const found = marksOf(chars, code)
-    if (found.length === 0 || found.length <= (before === undefined ? 0 : marksIn(before, code))) return []
+    if (found.length === 0) return []
     const { index: at, 0: mark } = found[0]!
     const { start, end } = excerpt(chars, at, mark.length)
     const words = chars.slice(start, end).trim()
@@ -84,14 +82,13 @@ function problemsIn(node: NodeId, chars: string, before: string | undefined): re
   })
 }
 
-export function markProblems(after: Doom, writes: readonly Write[], before?: Doom): readonly MarkProblem[] {
+export function markProblems(after: Doom, writes: readonly Write[]): readonly MarkProblem[] {
   const seen = new Set<NodeId>()
   return writes.flatMap((write) => {
     if (write.prop !== "text" || write.value === null || seen.has(write.node)) return []
     seen.add(write.node)
     const now = propOf(after.nodes.get(write.node), "text")
     if (now === undefined || propOf(after.nodes.get(write.node), "hidden") === true) return []
-    const was = before === undefined ? undefined : (propOf(before.nodes.get(write.node), "text")?.chars ?? "")
-    return problemsIn(write.node, now.chars, was)
+    return problemsIn(write.node, now.chars)
   })
 }
