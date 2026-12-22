@@ -3,6 +3,7 @@ import { expect, it } from "vitest"
 import { block, formats, styles } from "../../../index.js"
 import { layersOf } from "../../../testing/layers.js"
 import { sequenceDiagram } from "./testing/measure.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const { theme } = styles[0]!
 const { size } = formats[0]!
@@ -43,8 +44,17 @@ it("fits five participants and ten messages and accepts one exchange without a r
       expect(() =>
         block("sequence-diagram", { participants, messages: messages.slice(0, count) }, { theme: style.theme, size }),
       ).not.toThrow()
-  expect(() => draw({ participants, messages: [...messages, messages[0]] })).toThrow(/messages.*smaller scenario/i)
-  expect(() => draw({ participants: [...participants, "Bank"], messages })).toThrow(/participants.*smaller scenario/i)
+  expect(notedDraw("sequence-diagram", {}).notes).toEqual([])
+  const six = notedDraw("sequence-diagram", { participants: [...participants, "Bank"], messages: messages.slice(0, 5) })
+  expect(six).toMatchObject({ refused: undefined, problems: [] })
+  expect(six.notes).toEqual([
+    { field: "participants", code: "block-count", note: expect.stringMatching(/6 participants.*smaller scenario/) },
+  ])
+  const long = notedDraw("sequence-diagram", { participants, messages: [...messages, ...messages.slice(0, 4)] })
+  expect(long.notes).toEqual([
+    { field: "messages", code: "block-count", note: expect.stringMatching(/14 messages.*smaller scenario/) },
+  ])
+  expect(long.refused).toMatch(/^box: .*px of height/)
 })
 
 it("refuses missing actors and draws an explicitly external endpoint", () => {

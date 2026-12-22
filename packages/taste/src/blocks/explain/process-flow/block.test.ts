@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import { drawn } from "../../../testing/drawn-chart.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const steps = [
   { name: "Grind", how: "Coarse, by the kilo" },
@@ -39,4 +40,31 @@ describe("the process flow block", () => {
   it("refuses a current step that is not one of the steps", () => {
     expect(() => drawn("process-flow", { steps, current: "Brew" })).toThrow(/current/)
   })
+})
+
+it.each([
+  [
+    "two steps",
+    { focus: "", steps: Array.from({ length: 2 }, (_, at) => ({ name: `Item ${String(at + 1)}`, how: "By hand" })) },
+    { field: "steps", code: "block-count", note: /before and after/ },
+  ],
+  [
+    "a seventh step",
+    { focus: "", steps: Array.from({ length: 7 }, (_, at) => ({ name: `Item ${String(at + 1)}`, how: "By hand" })) },
+    { field: "steps", code: "block-count", note: /7 steps are more than the 6/ },
+  ],
+])("notes %s and still draws it", (_, props, note) => {
+  const drawn = notedDraw("process-flow", props)
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+  expect(drawn.notes).toContainEqual({ ...note, note: expect.stringMatching(note.note) })
+})
+
+it("keeps its sample free of notes and refuses by measure what does not fit", () => {
+  expect(notedDraw("process-flow", {}).notes).toEqual([])
+  expect(
+    notedDraw("process-flow", {
+      focus: "",
+      steps: Array.from({ length: 12 }, (_, at) => ({ name: `Dispatch ${String(at)}`, how: "By hand" })),
+    }).refused,
+  ).toMatch(/^box: /)
 })

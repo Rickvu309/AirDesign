@@ -1,8 +1,19 @@
-import { BlockPropertyError, choice, focusIn, items, keysOf, text, counts, quote } from "../../../tree/index.js"
+import {
+  pastMost,
+  advise,
+  BlockPropertyError,
+  choice,
+  focusIn,
+  items,
+  keysOf,
+  text,
+  counts,
+  quote,
+} from "../../../tree/index.js"
 import { drawBlock, type Child, columnFrame, originBox, rowFrame } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
-const rules = counts({ roomySteps: 4 })
+const rules = counts({ fewest: 3, most: 6, roomySteps: 4 })
 
 export const processFlow = defineBlock({
   name: "process-flow",
@@ -21,7 +32,7 @@ export const processFlow = defineBlock({
         { name: "Hand to carrier", how: "Two carriers, one daily pickup" },
         { name: "Deliver", how: "Next day for 94% of parcels" },
       ],
-      { min: 3, max: 6 },
+      { min: rules.fewest, max: rules.most, deferMax: true, least: 2 },
     ),
     focus: text("Pick and pack"),
     current: text(
@@ -39,6 +50,17 @@ export const processFlow = defineBlock({
         "steps",
         `process-flow: two steps are named ${quote(twice)}; give each step its own name`,
       )
+    if (steps.length < rules.fewest)
+      advise(
+        "steps",
+        "block-count",
+        `two steps are fewer than the ${String(rules.fewest)} or more a process reads well with. Add the steps between, or show a before and after.`,
+      )
+    pastMost("steps", steps.length, rules.most, {
+      things: "steps",
+      reads: "a process",
+      fix: "Group neighbouring steps under one name, or split the process across two slides.",
+    })
     const current = names.indexOf(focusIn("process-flow", now, names, "current"))
     const focused = focus === "" ? current : names.indexOf(focusIn("process-flow", focus, names))
     const progress = current >= 0

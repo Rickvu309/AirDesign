@@ -1,4 +1,4 @@
-import { BlockPropertyError, choice, counts, filled, items, keysOf, text } from "../../../tree/index.js"
+import { pastMost, BlockPropertyError, choice, counts, filled, items, keysOf, text } from "../../../tree/index.js"
 import { type Child, columnFrame, drawBlock, gridFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
@@ -46,7 +46,7 @@ export const empathyMap = defineBlock({
         { kind: "feels", note: "Unsure what pending means" },
         { kind: "feels", note: "Relieved by the pickup text" },
       ],
-      { min: 1, max: groups.length * limit.perGroup },
+      { min: 1, max: groups.length * limit.perGroup, deferMax: true },
       [],
       "Up to six short notes of each kind",
     ),
@@ -74,8 +74,11 @@ export const empathyMap = defineBlock({
     const gap = roomy ? "{space.200}" : "{space.100}"
     const quadrants = groups.map((group, index) => {
       const entries = given.filter(({ group: where }) => group === where)
-      if (entries.length > limit.perGroup)
-        throw new BlockPropertyError("notes", `empathy-map: keep at most six notes in ${group.label}. ${advice}`)
+      pastMost("notes", entries.length, limit.perGroup, {
+        things: `notes in ${group.label}`,
+        reads: "a group",
+        fix: advice,
+      })
       const keys = keysOf(entries.map(({ note }) => note))
       const top = index < limit.across
       const columns = entries.length > limit.rows ? 2 : 1

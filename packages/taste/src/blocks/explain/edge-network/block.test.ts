@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 import { BlockPropertyError, block, blockOf, formats, styles } from "../../../index.js"
 import { layersOf } from "../../../testing/layers.js"
 import { sampleLinks } from "./sample.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const deck = { theme: styles[0]!.theme, size: formats[0]!.size }
 
@@ -153,4 +154,14 @@ it("lights the two legs into the shared cache, in any link order, and clears the
   expect(litLegNames({ ...defaults, links: [...sampleLinks].reverse() })).toEqual(both)
   expect(litLegNames({ focus: [] })).toEqual([])
   expect(litLegNames({ focus: ["Dublin"] })).toEqual(["Leg: Frankfurt to Dublin"])
+})
+
+it("notes a leg with no protocol and more legs than read well, and refuses only a crowded map", () => {
+  expect(notedDraw("edge-network", {}).notes).toEqual([])
+  const defaults = Object.fromEntries(
+    Object.entries(blockOf("edge-network")!.props).map(([key, { default: value }]) => [key, value]),
+  )
+  const silent = notedDraw("edge-network", { ...defaults, links: sampleLinks.map((link) => ({ ...link, over: "" })) })
+  expect(silent).toMatchObject({ refused: undefined, problems: [] })
+  expect(silent.notes[0]).toMatchObject({ field: "links", code: "block-form", note: expect.stringContaining("over") })
 })

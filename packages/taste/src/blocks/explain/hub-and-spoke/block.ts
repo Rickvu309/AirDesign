@@ -1,4 +1,14 @@
-import { BlockPropertyError, type Item, items, keysOf, text, counts, quote } from "../../../tree/index.js"
+import {
+  pastMost,
+  advise,
+  BlockPropertyError,
+  type Item,
+  items,
+  keysOf,
+  text,
+  counts,
+  quote,
+} from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -26,7 +36,7 @@ function anchor(key: string, radius: number, left: boolean, row: number, rows: n
   }
 }
 
-function spoke(kit: Kit, { name, detail = "" }: Spoke, key: string, rank: number): Child {
+function spoke(kit: Kit, { name, detail = "" }: Spoke, key: string, rank: number, crowded: boolean): Child {
   return kit.part(
     "node",
     {
@@ -38,7 +48,7 @@ function spoke(kit: Kit, { name, detail = "" }: Spoke, key: string, rank: number
     },
     {
       box: { ...box("{sizing.hub.item}"), h: 0 },
-      sizing: { w: "fixed", h: "hug", minH: "{sizing.step}" },
+      sizing: { w: "fixed", h: "hug", minH: crowded ? "{sizing.step.small}" : "{sizing.step}" },
       graph: { rank },
     },
   )
@@ -65,7 +75,7 @@ export const hubAndSpoke = defineBlock({
         { name: "Stores", detail: "Spots members at the till" },
         { name: "Logistics", detail: "Ships to verified sites" },
       ],
-      { min: rules.fewest, max: rules.most },
+      { min: rules.fewest, max: rules.most, deferMax: true, least: 2 },
       ["detail"],
       "With two items, compare them side by side; past eight, group them under three to five named groups or use a list",
     ),
@@ -79,7 +89,19 @@ export const hubAndSpoke = defineBlock({
       if (named.indexOf(name) !== at)
         throw new BlockPropertyError("items", `hub-and-spoke: two items are named ${quote(name)}; name each item once`)
     })
+    if (given.length < rules.fewest)
+      advise(
+        "items",
+        "block-count",
+        `two items are fewer than the ${String(rules.fewest)} or more a hub reads well with. Compare them side by side.`,
+      )
+    pastMost("items", given.length, rules.most, {
+      things: "items",
+      reads: "a hub",
+      fix: "Group them under three to five named groups, or use a list.",
+    })
     const keys = keysOf(named)
+    const crowded = given.length > rules.most
     const left = Math.ceil(given.length / 2)
     const radius = kit.number("{sizing.hub}") / 2
     const sides = given.map((_, at) => (at < left ? 0 : 2))
@@ -98,12 +120,12 @@ export const hubAndSpoke = defineBlock({
               arrange: "ranks",
               ranks: ["hug", "hug", "hug"],
               rankGap: "{space.350}",
-              gap: "{gap.group}",
+              gap: crowded ? "{space.100}" : "{gap.group}",
               padding: noPadding,
             },
           },
           children: [
-            ...given.flatMap((item, at) => (sides[at] === 0 ? [spoke(kit, item, keys[at]!, 0)] : [])),
+            ...given.flatMap((item, at) => (sides[at] === 0 ? [spoke(kit, item, keys[at]!, 0, crowded)] : [])),
             kit.part(
               "set",
               { name: "Hub" },
@@ -136,7 +158,7 @@ export const hubAndSpoke = defineBlock({
                 ],
               },
             ),
-            ...given.flatMap((item, at) => (sides[at] === 2 ? [spoke(kit, item, keys[at]!, 2)] : [])),
+            ...given.flatMap((item, at) => (sides[at] === 2 ? [spoke(kit, item, keys[at]!, 2, crowded)] : [])),
             ...given.map((_, at) =>
               kit.part("connector", {
                 weight: "thin",

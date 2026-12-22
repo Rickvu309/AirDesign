@@ -1,7 +1,14 @@
 import type { Kit } from "../../../parts/index.js"
 import { columnFrame } from "../../../tree/index.js"
 import { bodyFrame } from "../../../families/services/index.js"
-import { type Zone, type ZoneLink, type ZonePart, type ZoneStep, zoneLayout } from "../../../families/zones/index.js"
+import {
+  type LayerLimits,
+  type Zone,
+  type ZoneLink,
+  type ZonePart,
+  type ZoneStep,
+  zoneLayout,
+} from "../../../families/zones/index.js"
 import { refusal } from "../../../families/flows/index.js"
 
 const refuse = refusal("dynamic-view")
@@ -14,7 +21,7 @@ type Slide = {
   readonly scope: string
   readonly title: string
   readonly caption: string
-  readonly limits: { readonly most: number; readonly across: number }
+  readonly limits: LayerLimits
 }
 
 export function dynamicSlide({ parts, zones, links, steps, scope, title, caption, limits }: Slide, kit: Kit) {

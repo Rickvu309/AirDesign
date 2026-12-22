@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, styles } from "../../../index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const estimate = doom.measureWith({})
 const { theme } = styles.find(({ id }) => id === "consulting")!
@@ -81,19 +82,46 @@ describe("fishbone", () => {
 
   it.each([
     ["no effect", { effect: " " }, /state the effect/],
-    ["two categories", { categories: named(2) }, /cause and effect/],
-    ["seven categories", { categories: named(7) }, /merge neighbouring categories/],
     [
       "a category named twice",
       { categories: [...named(2), { name: "Group 1", causes: "" }] },
       /two categories are named/,
     ],
-    [
-      "five causes on one bone",
-      { categories: [...named(2), { name: "Parts", causes: "A\nB\nC\nD\nE" }] },
-      /note or a table/,
-    ],
   ])("refuses %s, naming the fix", (_, props, note) => {
     expect(refused({ ...late, ...props })).toThrow(note)
   })
+})
+
+it.each([
+  [
+    "two categories",
+    { categories: Array.from({ length: 2 }, (_, at) => ({ name: `Item ${String(at + 1)}`, causes: "A cause" })) },
+    { field: "categories", code: "block-count", note: /thin fishbone/ },
+  ],
+  [
+    "seven categories",
+    { categories: Array.from({ length: 7 }, (_, at) => ({ name: `Item ${String(at + 1)}`, causes: "A cause" })) },
+    { field: "categories", code: "block-count", note: /7 categories are more than the 6 .* Merge neighbouring/ },
+  ],
+  [
+    "five causes on a bone",
+    { categories: Array.from({ length: 3 }, (_, at) => ({ name: `Item ${String(at + 1)}`, causes: "A\nB\nC\nD\nE" })) },
+    { field: "categories", code: "block-count", note: /5 causes in "Item 1" are more than the 4/ },
+  ],
+])("notes %s and still draws it", (_, props, note) => {
+  const drawn = notedDraw("fishbone", props)
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+  expect(drawn.notes).toContainEqual({ ...note, note: expect.stringMatching(note.note) })
+})
+
+it("keeps its sample free of notes and refuses by measure what does not fit", () => {
+  expect(notedDraw("fishbone", {}).notes).toEqual([])
+  expect(
+    notedDraw("fishbone", {
+      categories: Array.from({ length: 4 }, (_, at) => ({
+        name: `Item ${String(at + 1)}`,
+        causes: "A\nB\nC\nD\nE\nF\nG\nH\nI\nJ",
+      })),
+    }).refused,
+  ).toMatch(/^box: .*px/)
 })

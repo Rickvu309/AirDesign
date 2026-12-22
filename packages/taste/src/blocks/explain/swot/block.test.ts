@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, blocks, formats, problemRules, style, styles, variablesOf } from "../../../index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const estimate = doom.measureWith({})
 const forms = blocks().find(({ name }) => name === "swot")!.forms
@@ -135,15 +136,6 @@ describe("the SWOT", () => {
     expect(two.problems).toEqual([])
   })
 
-  it("refuses more points than a group holds, naming the property and what to do instead", () => {
-    const seven = Array.from({ length: 7 }, (_, at) => `Point ${String(at + 1)}`).join("\n")
-    const many = refusal({ opportunities: seven })
-    expect(many).toMatchObject({ field: "opportunities" })
-    expect(many.message).toMatch(/opportunities/)
-    expect(many.message).toMatch(/own slide/)
-    expect(refusal({ strengths: seven })).toMatchObject({ field: "strengths" })
-  })
-
   it("sets smaller words in a box too narrow for the regular form", () => {
     const { theme } = style("consulting")!
     const formIn = (room?: { readonly w: number }) =>
@@ -155,4 +147,27 @@ describe("the SWOT", () => {
     expect(formIn()).toBeUndefined()
     expect(formIn({ w: forms[1]!.minimum.w })).toBe("compact")
   })
+})
+
+it.each([
+  [
+    "a seventh point in a group",
+    { opportunities: "One\nTwo\nThree\nFour\nFive\nSix\nSeven", threats: "One", strengths: "One", weaknesses: "One" },
+    {
+      field: "opportunities",
+      code: "block-count",
+      note: /7 points are more than the 6 .* give opportunities its own slide/,
+    },
+  ],
+])("notes %s and still draws it", (_, props, note) => {
+  const drawn = notedDraw("swot", props)
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+  expect(drawn.notes).toContainEqual({ ...note, note: expect.stringMatching(note.note) })
+})
+
+it("keeps its sample free of notes and refuses by measure what does not fit", () => {
+  expect(notedDraw("swot", {}).notes).toEqual([])
+  expect(
+    notedDraw("swot", { threats: Array.from({ length: 12 }, (_, at) => `Point ${String(at)}`).join("\n") }).refused,
+  ).toMatch(/^box: .*px/)
 })

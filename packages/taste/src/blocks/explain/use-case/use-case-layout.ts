@@ -1,5 +1,8 @@
+import { advise, type Item, quote } from "../../../tree/index.js"
+import { networkRules } from "../../../families/graphs/index.js"
+
 export type Association = { readonly actor: string; readonly goal: string }
-export type Relation = {
+type Relation = {
   readonly from: string
   readonly to: string
   readonly kind: "include" | "extend"
@@ -174,4 +177,64 @@ export const sample = {
     { from: "Book a pickup", to: "Ship a return", kind: "extend" },
     { from: "Text a receipt", to: "Refund a return", kind: "extend" },
   ],
+}
+
+export const alternatives =
+  "Use system-context for systems and neighbours, or sequence-diagram for messages in one scenario."
+export const { refuse, named } = networkRules("use-case", alternatives)
+export const relationAdvice = "Give a base, an included behaviour and an extension using both «include» and «extend»."
+
+export const wish = (field: string, note: string) => advise(field, "block-form", note)
+
+export function relationsOf(
+  raw: readonly Item<"from" | "to" | "kind", "condition">[],
+  names: ReadonlyMap<string, { readonly key: string }>,
+): Relation[] {
+  const pairs = new Set<string>()
+  const relations = raw.map<Relation>(({ from: source, to: target, kind, condition: clause = "" }) => {
+    const from = source.trim()
+    const to = target.trim()
+    const condition = clause.trim()
+    if (!names.has(from) || !names.has(to)) refuse("relations", "use two listed use-case names for every relationship")
+    if (from === to) refuse("relations", "each relationship must connect distinct use cases")
+    if (kind !== "include" && kind !== "extend") return refuse("relations", relationAdvice)
+    if (kind === "include" && condition !== "") refuse("relations", "only «extend» accepts a condition")
+    const pair = JSON.stringify([from, to].sort())
+    if (pairs.has(pair)) refuse("relations", "use one relationship per pair of use cases")
+    pairs.add(pair)
+    return { from, to, kind, condition }
+  })
+  const reach = (start: string, aim: string, visited = new Set<string>()): boolean => {
+    if (start === aim) return true
+    if (visited.has(start)) return false
+    visited.add(start)
+    return relations.some(({ from, to }) => from === start && reach(to, aim, visited))
+  }
+  if (relations.some(({ from, to }) => reach(to, from)))
+    refuse("relations", "use independent behaviour without a circular dependency")
+  if (!relations.some(({ kind }) => kind === "include") || !relations.some(({ kind }) => kind === "extend"))
+    wish("relations", `the diagram does not show both UML relationships. ${relationAdvice} ${alternatives}`)
+  return relations
+}
+
+export function associationsOf(
+  raw: readonly Association[],
+  actors: ReadonlyMap<string, { readonly key: string }>,
+  goals: ReadonlyMap<string, { readonly key: string }>,
+): Association[] {
+  const pairs = new Set<string>()
+  const associations = raw.map(({ actor: role, goal: useCase }) => {
+    const actor = role.trim()
+    const goal = useCase.trim()
+    if (!actors.has(actor) || !goals.has(goal))
+      refuse("associations", "connect each listed actor to a listed use-case goal")
+    const pair = JSON.stringify([actor, goal])
+    if (pairs.has(pair)) refuse("associations", "list each actor and goal pair once")
+    pairs.add(pair)
+    return { actor, goal }
+  })
+  const idle = [...actors.keys()].find((name) => !associations.some(({ actor }) => actor === name))
+  if (idle !== undefined)
+    wish("associations", `${quote(idle)} has no goal. Connect each actor to at least one use case. ${alternatives}`)
+  return associations
 }

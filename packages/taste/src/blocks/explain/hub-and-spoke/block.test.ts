@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, styles } from "../../../index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const estimate = doom.measureWith({})
 const { theme } = styles.find(({ id }) => id === "consulting")!
@@ -77,10 +78,34 @@ describe("hub-and-spoke", () => {
 
   it.each([
     ["no hub", { hub: " " }, /name what the items share/],
-    ["two items", { items: [{ name: "A" }, { name: "B" }] }, /compare them side by side/],
-    ["nine items", { items: Array.from({ length: 9 }, (_, at) => ({ name: `Team ${String(at)}` })) }, /named groups/],
     ["an item named twice", { items: [{ name: "A" }, { name: "B" }, { name: "A" }] }, /named "A"/],
   ])("refuses %s, naming the fix", (_, props, note) => {
     expect(refused({ ...desk, ...props })).toThrow(note)
   })
+})
+
+it.each([
+  [
+    "two items",
+    { items: Array.from({ length: 2 }, (_, at) => ({ name: `Item ${String(at + 1)}`, detail: "Does one thing" })) },
+    { field: "items", code: "block-count", note: /side by side/ },
+  ],
+  [
+    "ten items",
+    { items: Array.from({ length: 10 }, (_, at) => ({ name: `Item ${String(at + 1)}`, detail: "Does one thing" })) },
+    { field: "items", code: "block-count", note: /10 items are more than the 8 .* named groups/ },
+  ],
+])("notes %s and still draws it", (_, props, note) => {
+  const drawn = notedDraw("hub-and-spoke", props)
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+  expect(drawn.notes).toContainEqual({ ...note, note: expect.stringMatching(note.note) })
+})
+
+it("keeps its sample free of notes and refuses by measure what does not fit", () => {
+  expect(notedDraw("hub-and-spoke", {}).notes).toEqual([])
+  expect(
+    notedDraw("hub-and-spoke", {
+      items: Array.from({ length: 16 }, (_, at) => ({ name: `Item ${String(at + 1)}`, detail: "Does one thing" })),
+    }).refused,
+  ).toMatch(/^box: .*px/)
 })

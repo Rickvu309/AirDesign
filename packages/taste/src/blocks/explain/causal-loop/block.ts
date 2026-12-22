@@ -1,4 +1,4 @@
-import { items, text, counts, quote } from "../../../tree/index.js"
+import { pastMost, items, text, counts, quote } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, gridFrame, originBox, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -39,7 +39,10 @@ function routes(
       refuse("loops", `list two or more different variables around ${quote(name)} without repeating the first one`)
   }
   const names = [...new Set(paths.flatMap(({ steps }) => steps))]
-  if (names.length > rules.variables) refuse("loops", `use at most ${String(rules.variables)} variables`)
+  const told = { reads: "one causal loop diagram", fix: "Show the dominant feedback loop on its own slide." }
+  pastMost("loops", names.length, rules.variables, { things: "variables", ...told })
+  pastMost("loops", loops.length, rules.loops, { things: "loops", ...told })
+  pastMost("links", links.length, rules.links, { things: "links", ...told })
   const variables = named(
     "loops",
     names.map((name) => ({ name })),
@@ -157,7 +160,7 @@ function ring(kit: Kit, loop: Loop, compact: boolean): LayoutFrame {
     )
   }
 
-  const columns = count > rings.regularNodes ? rings.wideColumns : rings.columns
+  const columns = count > rings.regularNodes ? Math.max(rings.wideColumns, Math.ceil(count / 2) - 1) : rings.columns
   const last = columns - 1
   const rim: readonly Slot[] = [
     ...Array.from({ length: columns }, (_, col) => ({ row: 0, col })),
@@ -261,7 +264,7 @@ export const causalLoop = defineBlock({
           goal: "<40",
         },
       ],
-      { min: 1, max: rules.loops },
+      { min: 1, max: rules.loops, deferMax: true },
       ["goal"],
       advice,
     ),
@@ -275,7 +278,7 @@ export const causalLoop = defineBlock({
         { from: "Staffing pressure", to: "Staffed hours", sign: "+", delay: "delay" },
         { from: "Staffed hours", to: serviceBacklog, sign: "−" },
       ],
-      { min: 1, max: rules.links },
+      { min: 1, max: rules.links, deferMax: true },
       ["delay"],
       advice,
     ),

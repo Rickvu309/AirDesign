@@ -1,4 +1,4 @@
-import { drawBlock, columnFrame, gridFrame, originBox, rowFrame, quote } from "../../../tree/index.js"
+import { pastMost, drawBlock, columnFrame, gridFrame, originBox, rowFrame, quote } from "../../../tree/index.js"
 import { propOf, readNodeId } from "@airdesign/doom"
 import { filled, items, keysOf, names, text, counts } from "../../../tree/index.js"
 import type { LayoutFrame, LayoutProps } from "../../../tree/index.js"
@@ -97,7 +97,7 @@ export const sequenceDiagram = defineBlock({
     subtitle: text("Online permit payment"),
     participants: names(
       ["Resident", "Portal", "Card service"],
-      { min: 2, max: limit.participants },
+      { min: 2, max: limit.participants, deferMax: true },
       `different participant names. ${advice}`,
     ),
     messages: items(
@@ -108,13 +108,13 @@ export const sequenceDiagram = defineBlock({
         { from: "Card service", to: "Portal", label: "Payment cleared", kind: "reply" },
         { from: "Portal", to: "Resident", label: "Email receipt", kind: "signal" },
       ],
-      { min: 1, max: limit.messages },
+      { min: 1, max: limit.messages, deferMax: true },
       ["kind"],
       advice,
     ),
     path: names(
       ["Payment cleared", "Email receipt"],
-      { min: 0, max: limit.messages },
+      { min: 0, max: limit.messages, deferMax: true },
       "message labels to light, or none",
     ),
   },
@@ -128,6 +128,9 @@ export const sequenceDiagram = defineBlock({
   variants: [],
   fit,
   build: ({ heading, subtitle, participants, messages, path }, kit) => {
+    const told = { reads: "one sequence", fix: advice }
+    pastMost("participants", participants.length, limit.participants, { things: "participants", ...told })
+    pastMost("messages", messages.length, limit.messages, { things: "messages", ...told })
     const lit = new Set(
       routeOf(
         path,

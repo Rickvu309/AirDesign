@@ -1,5 +1,5 @@
 import type { Item } from "../../../tree/index.js"
-import { type Child, originBox, rowFrame, quote } from "../../../tree/index.js"
+import { type Child, originBox, rowFrame, quote, advise } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { cardRoom, iconBeside, labelledWords, marked } from "../../../families/labels/index.js"
 import { type Refuse, serviceCard, type Zone, type ZonePart } from "../../../families/zones/index.js"
@@ -48,9 +48,18 @@ export function clusterParts(
   const words = [...access, ...partitions, ...storage].flatMap(({ name, technology, does }) => [name, technology, does])
   const pods = words.find((each) => orchestrated.test(each))
   if (pods !== undefined)
-    refuse("partitions", `${pods} names orchestrated pods or a control plane: use kubernetes-cluster`)
+    advise(
+      "partitions",
+      "block-form",
+      `${quote(pods)} names orchestrated pods or a control plane. A kubernetes-cluster block shows those better.`,
+    )
   const slot = words.find((each) => racked.test(each))
-  if (slot !== undefined) refuse("partitions", `${slot} names physical equipment in slots: use rack`)
+  if (slot !== undefined)
+    advise(
+      "partitions",
+      "block-form",
+      `${quote(slot)} names physical equipment in slots. A rack block shows that better.`,
+    )
   const roles = access.map(({ name, type }) => `${name} ${type}`)
   if (!roles.some((role) => login.test(role)))
     refuse("access", "give the login node where users submit jobs, such as type Login node")

@@ -1,4 +1,4 @@
-import { quote } from "../../tree/index.js"
+import { advise, quote } from "../../tree/index.js"
 import { level, stacked } from "./stage-turns.js"
 import { checkDrop } from "./stage-drops.js"
 import { keysFor, layersOf } from "../zones/index.js"
@@ -18,7 +18,7 @@ export function stageGrid({
   readonly returnsAnywhere?: boolean
   readonly frameEnds?: boolean
 }) {
-  const stages = layersOf(parts, limits, refuse)
+  const stages = layersOf(parts, { ...limits, advised: true }, refuse)
   const rows = [...new Set(parts.map(({ lane }) => lane?.trim() ?? ""))]
   const namedRows = rows.some((row) => row !== "")
   const rowNames = rows.map((row) => row || "Unassigned")
@@ -68,8 +68,13 @@ export function stageGrid({
           refuse("links", `${name}: move ${quote(part.name)} to the bottom of its stage so the return clears the cards`)
       }
     if (says.trim().split(/\s+/).length < 2)
-      refuse("links", `${name}: use two words or more in says to name what moves or changes, such as "Reads sales"`)
-    if (over.trim() === "") refuse("links", `${name}: use over to name how it travels, such as S3 or SQL`)
+      advise(
+        "links",
+        "block-form",
+        `${name}: use two words or more in says to name what moves or changes, such as "Reads sales".`,
+      )
+    if (over.trim() === "")
+      advise("links", "block-form", `${name}: use over to name how it travels, such as S3 or SQL.`)
     return { name, from, to, says: says.trim(), over: over.trim() }
   })
   return { parts, stages, rows, namedRows, rowNames, keyFor, cells, edges }

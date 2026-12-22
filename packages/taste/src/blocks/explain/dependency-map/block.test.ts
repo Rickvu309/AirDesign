@@ -1,6 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { expect, it } from "vitest"
 import { block, formats, styles } from "../../../index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const { theme } = styles[0]!
 const { size } = formats[0]!
@@ -38,4 +39,29 @@ it("names an unresolved prerequisite and refuses unknown endpoints", () => {
   expect(() => block("dependency-map", { ...props, links: [{ from: "Portal", to: "" }] }, { theme, size })).toThrow(
     /links.*prerequisite/,
   )
+})
+
+const ranked = (counts: readonly number[]) => {
+  const items = counts.flatMap((count, rank) =>
+    Array.from({ length: count }, (_, at) => ({
+      name: `I${String(rank + 1)}${String(at + 1)}`,
+      rank: String(rank + 1),
+    })),
+  )
+  return {
+    focus: "I11",
+    items,
+    links: items.slice(1).map(({ name, rank }) => ({ from: `I${String(Number(rank) - 1)}1`, to: name })),
+  }
+}
+
+it("draws a crowded rank with a note, refuses thirteen items in px and a rank whose arrows cross", () => {
+  expect(notedDraw("dependency-map", {}).notes).toEqual([])
+  const wide = notedDraw("dependency-map", ranked([1, 7]))
+  expect(wide).toMatchObject({ refused: undefined, problems: [] })
+  expect(wide.notes).toEqual([{ field: "items", code: "block-count", note: expect.stringContaining("7 items") }])
+  const tall = notedDraw("dependency-map", ranked([1, 4, 4, 4]))
+  expect(tall.notes).toContainEqual(expect.objectContaining({ note: expect.stringContaining("13 items") }))
+  expect(tall.refused).toMatch(/^box: .*px of height/)
+  expect(notedDraw("dependency-map", ranked([1, 8])).refused).toMatch(/^items: .*arrows cross past 7/)
 })

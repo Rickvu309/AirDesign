@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, styles } from "../../../index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const estimate = doom.measureWith({})
 const { theme } = styles.find(({ id }) => id === "consulting")!
@@ -79,17 +80,10 @@ describe("decision-tree", () => {
   })
 
   const refused = (props: object) => () => block("decision-tree", props, { theme, size })
-  const outcome = (name: string) => ({ answer: name, outcome: name })
 
   it.each([
     ["no first question", { question: " " }, /ask the first question/],
-    ["one question", { answers: [outcome("Yes"), outcome("No")] }, /comparison, or a flowchart step/],
-    ["one answer", { answers: [refund.answers[0]] }, /2 to 4/],
-    [
-      "five answers",
-      { answers: ["A", "B", "C", "D", "E"].map((each) => ({ ...refund.answers[0], answer: each })) },
-      /2 to 4/,
-    ],
+    ["one answer", { answers: [refund.answers[0]] }, /two or more/],
     ["an unlabelled answer", { answers: [refund.answers[0], { answer: "", outcome: "Store credit" }] }, /label every/],
     ["an answer given twice", { answers: [refund.answers[0], { ...refund.answers[1], answer: "Yes" }] }, /"Yes" twice/],
     [
@@ -106,13 +100,62 @@ describe("decision-tree", () => {
     expect(refused({ ...refund, ...props })).toThrow(note)
   })
 
-  it("refuses more than sixteen outcomes, sending the rest to a second slide or a table", () => {
+  it("refuses by height a tree of sixty-four outcomes", () => {
     const four = (depth: number): object[] =>
       ["A", "B", "C", "D"].map((answer) =>
         depth === 0
           ? { answer, outcome: `Outcome ${answer}` }
           : { answer, question: `Question ${answer} ${String(depth)}?`, answers: four(depth - 1) },
       )
-    expect(refused({ question: "First?", answers: four(2) })).toThrow(/second slide, or show the conditions/)
+    expect(refused({ question: "First?", answers: four(2) })).toThrow(/px of height/)
   })
+})
+
+const asked = (deep: number): object[] =>
+  deep === 1
+    ? [
+        { answer: "Yes", outcome: "Approved" },
+        { answer: "No", outcome: "Refused" },
+      ]
+    : [
+        { answer: "Yes", question: `Check ${String(deep)}?`, answers: asked(deep - 1) },
+        { answer: "No", outcome: `Stop ${String(deep)}` },
+      ]
+
+it.each([
+  [
+    "one question",
+    {
+      question: "Which kind is it?",
+      answers: Array.from({ length: 2 }, (_, at) => ({ answer: `Kind ${String(at)}`, outcome: `Desk ${String(at)}` })),
+    },
+    { field: "answers", code: "block-form", note: /one decision/ },
+  ],
+  [
+    "five answers",
+    {
+      question: "Which kind is it?",
+      answers: Array.from({ length: 5 }, (_, at) => ({ answer: `Kind ${String(at)}`, outcome: `Desk ${String(at)}` })),
+    },
+    { field: "answers", code: "block-count", note: /5 answers to "Which kind is it\?" are more than the 4/ },
+  ],
+  [
+    "six questions in a row",
+    { answers: asked(6) },
+    { field: "answers", code: "block-count", note: /6 questions in a row are more than the 5 .* second slide/ },
+  ],
+])("notes %s and still draws it", (_, props, note) => {
+  const drawn = notedDraw("decision-tree", props)
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+  expect(drawn.notes).toContainEqual({ ...note, note: expect.stringMatching(note.note) })
+})
+
+it("keeps its sample free of notes and refuses by measure what does not fit", () => {
+  expect(notedDraw("decision-tree", {}).notes).toEqual([])
+  expect(
+    notedDraw("decision-tree", {
+      question: "Which kind is it?",
+      answers: Array.from({ length: 20 }, (_, at) => ({ answer: `Kind ${String(at)}`, outcome: `Desk ${String(at)}` })),
+    }).refused,
+  ).toMatch(/^box: .*px/)
 })

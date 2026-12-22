@@ -1,4 +1,15 @@
-import { BlockPropertyError, counts, drawBlock, filled, items, keysOf, quote, text } from "../../../tree/index.js"
+import {
+  pastMost,
+  advise,
+  BlockPropertyError,
+  counts,
+  drawBlock,
+  filled,
+  items,
+  keysOf,
+  quote,
+  text,
+} from "../../../tree/index.js"
 import { type Child, columnFrame, gridFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
 import { arrow, box, separator } from "./drawing.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -92,7 +103,7 @@ export const serviceBlueprint = defineBlock({
           direction: "up",
         },
       ],
-      { min: rules.fewest, max: rules.most },
+      { min: rules.fewest, max: rules.most, deferMax: true, least: 1 },
       ["evidence", "time", "frontstage", "backstage", "support", "direction", "exchange", "improve"],
       advice,
     ),
@@ -103,7 +114,7 @@ export const serviceBlueprint = defineBlock({
         { step: "Drops the parcel", lane: "customer", mark: "assumption" },
         { step: "Gets the refund", lane: "customer", mark: "truth" },
       ],
-      { min: 0, max: rules.most * rules.lanes },
+      { min: 0, max: rules.most * rules.lanes, deferMax: true },
       [],
       "Mark is truth, unsupported or assumption",
     ),
@@ -116,6 +127,13 @@ export const serviceBlueprint = defineBlock({
       if (phase.trim() === "") refuse("steps", "name the phase of every step")
       if (customer.trim() === "") refuse("steps", "name the customer action of every step with a verb and its object")
     }
+    if (steps.length < rules.fewest)
+      advise(
+        "steps",
+        "block-count",
+        `a blueprint reads best with ${String(rules.fewest)} to ${String(rules.most)} steps; this gives ${String(steps.length)}. Add the customer steps before and after.`,
+      )
+    pastMost("steps", steps.length, rules.most, { things: "steps", reads: "a blueprint", fix: `${advice}` })
     const phases = steps.map(({ phase }) => phase.trim())
     const split = phases.find((phase, at) => at > 0 && phases[at - 1] !== phase && phases.slice(0, at).includes(phase))
     if (split !== undefined) refuse("steps", `keep the steps of ${quote(split)} together, in time order`)

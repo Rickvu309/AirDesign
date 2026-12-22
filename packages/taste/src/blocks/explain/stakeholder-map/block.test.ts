@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, styles } from "../../../index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const estimate = doom.measureWith({})
 const { theme } = styles.find(({ id }) => id === "consulting")!
@@ -80,11 +81,6 @@ describe("stakeholder-map", () => {
       { stakeholders: [...ward.stakeholders, { name: "Consultants", group: "Staff" }] },
       /named twice/,
     ],
-    [
-      "six groups",
-      { stakeholders: ["A", "B", "C", "D", "E", "F"].map((group) => ({ name: `In ${group}`, group })), links: [] },
-      /5 at most/,
-    ],
     ["a link to a stranger", { links: [{ from: "Ward nurses", to: "Mayor", says: "Calls" }] }, /not a stakeholder/],
     ["an unlabelled link", { links: [{ from: "Consultants", to: "Trust board", says: " " }] }, /say what passes/],
     [
@@ -100,4 +96,72 @@ describe("stakeholder-map", () => {
   ])("refuses %s, naming the fix", (_, props, note) => {
     expect(refused({ ...ward, ...props })).toThrow(note)
   })
+})
+
+it.each([
+  [
+    "two stakeholders",
+    {
+      links: [],
+      stakeholders: Array.from({ length: 2 }, (_, at) => ({
+        name: `Party ${String(at + 1)}`,
+        group: `Group ${String(at % 2)}`,
+      })),
+    },
+    { field: "stakeholders", code: "block-count", note: /3 or more/ },
+  ],
+  [
+    "a sixth group",
+    {
+      links: [],
+      stakeholders: Array.from({ length: 12 }, (_, at) => ({
+        name: `Party ${String(at + 1)}`,
+        group: `Group ${String(at % 6)}`,
+      })),
+    },
+    { field: "stakeholders", code: "block-count", note: /6 groups are more than the 5 .* table/ },
+  ],
+  [
+    "a twenty-seventh stakeholder",
+    {
+      links: [],
+      stakeholders: Array.from({ length: 27 }, (_, at) => ({
+        name: `Party ${String(at + 1)}`,
+        group: `Group ${String(at % 7)}`,
+      })),
+    },
+    { field: "stakeholders", code: "block-count", note: /27 stakeholders are more than the 26/ },
+  ],
+])("notes %s and still draws it", (_, props, note) => {
+  const drawn = notedDraw("stakeholder-map", props)
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+  expect(drawn.notes).toContainEqual({ ...note, note: expect.stringMatching(note.note) })
+})
+
+it("keeps its sample free of notes and refuses by measure what does not fit", () => {
+  expect(notedDraw("stakeholder-map", {}).notes).toEqual([])
+  expect(
+    notedDraw("stakeholder-map", {
+      links: [],
+      stakeholders: Array.from({ length: 60 }, (_, at) => ({
+        name: `Party ${String(at + 1)}`,
+        group: `Group ${String(at % 5)}`,
+      })),
+    }).refused,
+  ).toMatch(/^box: .*px/)
+})
+
+it("notes a thirteenth link", () => {
+  const stakeholders = Array.from({ length: 20 }, (_, at) => ({
+    name: `Party ${String(at)}`,
+    group: `Group ${String(Math.floor(at / 5))}`,
+  }))
+  const links = Array.from({ length: 13 }, (_, at) => ({
+    from: `Party ${String(at)}`,
+    to: `Party ${String(at + 5)}`,
+    says: "Asks",
+  }))
+  const drawn = notedDraw("stakeholder-map", { stakeholders, links })
+  expect(drawn.notes).toContainEqual(expect.objectContaining({ field: "links", code: "block-count" }))
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
 })

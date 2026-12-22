@@ -1,4 +1,4 @@
-import { choice, focusIn, items, text, keysOf } from "../../../tree/index.js"
+import { pastMost, choice, counts, focusIn, items, text, keysOf } from "../../../tree/index.js"
 import {
   type Child,
   type LayoutFrame,
@@ -15,6 +15,8 @@ const joins = { "×": "Times", "+": "Plus", "−": "Minus", "÷": "Over" } as co
 const hug = { w: "hug", h: "hug" } as const
 const inset = { t: "{inset.card}", r: "{inset.card}", b: "{inset.card}", l: "{inset.card}" } as const
 const rowInset = { ...inset, t: "{space.600}", b: "{space.600}" } as const
+
+const rules = counts({ fewest: 2, most: 4 })
 
 type Form = "row" | "result below" | "stacked"
 type Places = {
@@ -103,7 +105,7 @@ export const driverEquation = defineBlock({
         { name: "Visits", note: "40K a store each year, flat" },
         { name: "Spend", note: "$20 a visit, up 6%" },
       ],
-      { min: 2, max: 4 },
+      { min: rules.fewest, max: rules.most, deferMax: true },
     ),
     sign: choice(
       signs.filter((each) => each !== "="),
@@ -121,6 +123,11 @@ export const driverEquation = defineBlock({
       focus,
       drivers.map(({ name }) => name),
     )
+    pastMost("drivers", drivers.length, rules.most, {
+      things: "drivers",
+      reads: "one equation",
+      fix: "Multiply or add up the drivers that move together under one name.",
+    })
     const places = placesOf(form, drivers.length)
     const boxed = form === "row"
     const keys = keysOf(drivers.map(({ name }) => name))

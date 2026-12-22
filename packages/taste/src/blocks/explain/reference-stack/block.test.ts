@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest"
 import { block, blockOf, formats, styles } from "../../../index.js"
 import { drawnBlock as drawn } from "../../../testing/drawn-block.js"
 import { referenceStackPoster } from "./testing/poster-sample.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const name = "reference-stack"
 const wide = formats.find(({ name }) => name === "wide")!
@@ -95,10 +96,7 @@ describe(name, () => {
     expect(() => nodesOf({ focus: ["Billing"] })).toThrow(/no rail is named Billing/)
   })
 
-  it("refuses fewer than two rails and a rail over some bands, naming layers", () => {
-    expect(() => block(name, { rails: [{ name: "Security" }] }, deck)).toThrow(
-      /use layers for bands, chips or a single bracket/,
-    )
+  it("refuses no rails and a rail over some bands, naming layers", () => {
     expect(() => block(name, { rails: [] }, deck)).toThrow(/use layers/)
     expect(() =>
       block(name, { rails: [{ name: "Security" }, { name: "Billing", from: "Analytics", to: "Storage" }] }, deck),
@@ -106,26 +104,34 @@ describe(name, () => {
     expect(() => block(name, { groups: [] }, deck)).toThrow(/bracket: use layers/)
   })
 
-  it("asks for chips, distinct names and at least two bands", () => {
-    expect(() => block(name, { bands: [bands[0]] }, deck)).toThrow(/at least 2 bands/)
+  it("asks for chips and distinct names", () => {
     expect(() => block(name, { bands: [bands[0], { name: "Storage", chips: [] }] }, deck)).toThrow(
       /at least one capability chip/,
     )
     expect(() => block(name, { bands: [bands[0], bands[0]] }, deck)).toThrow(/two bands are named/)
   })
 
-  it("moves a stack larger than a slide to the poster, and splits one larger than the poster", () => {
+  it("moves a stack larger than a slide to the poster, and notes what reads worse", () => {
     const tall = { bands: [...bands, { name: "Edge", chips: ["Content delivery"] }] }
     expect((block(name, tall, deck).props as { name?: string }).name ?? block(name, tall, deck).name).toBe(
       "Reference stack poster",
     )
-    expect(() => block(name, { ...tall, size: "slide" }, deck)).toThrow(/use size auto or poster/)
     const many = {
       size: "poster",
       bands: Array.from({ length: 9 }, (_, at) => ({ name: `Level ${String(at)}`, chips: [`Part ${String(at)}`] })),
     }
-    expect(() => block(name, many, deck)).toThrow(/split it/)
     const four = { ...referenceStackPoster, rails: [...rails, { name: "Cost control" }] }
-    expect(() => block(name, four, deck)).toThrow(/holds 3 chips and a band holds 2 beside 4 rails/)
+    expect(notedDraw(name, {}).notes).toEqual([])
+    for (const [props, field, said] of [
+      [{ ...tall, size: "slide" }, "bands", "Use size auto or poster"],
+      [many, "bands", "9 bands are more than the 8 a poster"],
+      [four, "bands", "more than the 2 a band beside 4 rails"],
+      [{ bands: [bands[0]] }, "bands", "one band"],
+      [{ rails: [{ name: "Security" }] }, "rails", "one rail"],
+    ] as const) {
+      const drawn = notedDraw(name, props)
+      expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+      expect(drawn.notes[0]).toMatchObject({ field, code: "block-count", note: expect.stringContaining(said) })
+    }
   })
 })

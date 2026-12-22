@@ -1,4 +1,4 @@
-import { items, text, counts, quote } from "../../../tree/index.js"
+import { pastMost, advise, items, text, counts, quote } from "../../../tree/index.js"
 import { type Child, columnFrame, originBox } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { flat, networkRules, rankNames } from "../../../families/graphs/index.js"
@@ -31,7 +31,7 @@ export const conceptMap = defineBlock({
         { name: "Storm runoff", rank: "4", example: "car parks" },
         { name: "Critical sites", rank: "4" },
       ],
-      { min: 2, max: rules.most },
+      { min: 2, max: rules.most, deferMax: true },
       ["example"],
       advice,
     ),
@@ -48,7 +48,7 @@ export const conceptMap = defineBlock({
         { from: "Flood barriers", to: "Critical sites", says: "protect" },
         { from: "Wetlands", to: "Flood barriers", says: "slow flow to" },
       ],
-      { min: 1, max: rules.links },
+      { min: 1, max: rules.links, deferMax: true },
       [],
       advice,
     ),
@@ -56,6 +56,8 @@ export const conceptMap = defineBlock({
   variants: [],
   build: ({ question, concepts, links }, kit) => {
     if (question.trim() === "") refuse("question", "ask the focus question")
+    pastMost("concepts", concepts.length, rules.most, { things: "concepts", reads: "a concept map", fix: advice })
+    pastMost("links", links.length, rules.links, { things: "links", reads: "a concept map", fix: advice })
     const byName = named("concepts", concepts)
     const rows = ranked("concepts", byName, rules.across)
     const edges = joined(links, byName)
@@ -63,14 +65,26 @@ export const conceptMap = defineBlock({
     const reached = new Set([rows[0]![0]!.name])
     for (const node of byName.values()) {
       if (!edges.some(({ from, to }) => from === node.name || to === node.name))
-        refuse("concepts", `connect ${quote(node.name)} with a proposition`)
+        advise(
+          "concepts",
+          "block-form",
+          `no link joins ${quote(node.name)} to the map. Connect it with a proposition, or leave it out.`,
+        )
     }
     for (const _ of byName)
       for (const { from, to } of edges) {
         if (reached.has(from)) reached.add(to)
         if (reached.has(to)) reached.add(from)
       }
-    if (reached.size !== byName.size) refuse("links", "connect all branches to the focus")
+    const apart = [...byName.values()].find(
+      ({ name }) => !reached.has(name) && edges.some(({ from, to }) => from === name || to === name),
+    )
+    if (apart !== undefined)
+      advise(
+        "links",
+        "block-form",
+        `the branch with ${quote(apart.name)} does not reach ${quote(rows[0]![0]!.name)}. Link every branch to the focus.`,
+      )
     const nodes = rows.flatMap((row, rank) =>
       row.map(({ key, name, example }): Child => {
         const placement = {
@@ -109,7 +123,12 @@ export const conceptMap = defineBlock({
       const two = byName.get(to)!
       const rank = rankNames.findIndex((name) => name === one.rank)
       const step = rankNames.findIndex((name) => name === two.rank) - rank
-      if (Math.abs(step) > 1) refuse("links", `keep ${quote(from)} to ${quote(to)} in the same or neighbouring ranks`)
+      if (Math.abs(step) > 1)
+        advise(
+          "links",
+          "block-form",
+          `${quote(from)} to ${quote(to)} skips a rank. Keep links in the same or neighbouring ranks.`,
+        )
       const direction =
         step === 0 ? (rows[rank]!.indexOf(one) < rows[rank]!.indexOf(two) ? "right" : "left") : step > 0 ? "down" : "up"
       return kit.part("connector", {

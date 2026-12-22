@@ -1,4 +1,4 @@
-import { BlockPropertyError, counts, filled, items, names, quote } from "../../../tree/index.js"
+import { pastMost, BlockPropertyError, counts, filled, items, names, quote, advise } from "../../../tree/index.js"
 import type { Item } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -85,20 +85,32 @@ function scope({ zones, elements, links }: Input, form: RowsForm) {
     const two = domainOf.get(to.trim())
     return one !== undefined && two !== undefined && one !== two
   })
-  if (!crossing) refuse("links", `Link two systems in different domains with a labelled flow. ${neighbours}`)
+  if (!crossing)
+    advise(
+      "links",
+      "block-form",
+      "no flow crosses between domains. Link two systems in different domains with a labelled flow.",
+    )
   const systems = [...domainOf.keys()]
   const hub = systems.find((name) => links.every(({ from, to }) => from.trim() === name || to.trim() === name))
   if (systems.length > 2 && links.length > 2 && hub !== undefined)
-    refuse("links", `${quote(hub)} joins every flow, so it is a focal system. ${neighbours}`)
+    advise("links", "block-form", `${quote(hub)} joins every flow, so it is a focal system. ${neighbours}`)
   const limits = form === "poster" ? poster : slide
-  const domains = limits.domains
-  if (!fits({ size: "auto", estate: "", finding: "", zones, elements, links, path: [] }, limits)) {
-    const larger = form === "poster" ? split : `Use size poster for a larger estate. ${split}`
-    refuse(
-      "elements",
-      `Use up to ${String(domains)} domains with up to ${String(limits.perDomain)} systems each, ${String(limits.outside)} outsiders and ${String(limits.links)} flows. ${larger}`,
-    )
-  }
+  const told =
+    form === "poster"
+      ? { reads: "a poster", fix: split }
+      : { reads: "a slide", fix: `Use size poster for a larger estate. ${split}` }
+  pastMost("zones", zones.length, limits.domains, { things: "domains", ...told })
+  for (const { name } of zones)
+    pastMost("elements", elements.filter(({ layer }) => layer.trim() === name.trim()).length, limits.perDomain, {
+      things: `systems in ${quote(name)}`,
+      ...told,
+    })
+  pastMost("elements", elements.length - domainOf.size, limits.outside, {
+    things: "people and outside systems",
+    ...told,
+  })
+  pastMost("links", links.length, limits.links, { things: "flows", ...told })
   return domainOf
 }
 
@@ -274,7 +286,7 @@ export const systemLandscape = defineBlock({
       ["protocolMeaning"],
       "Say what crosses in says and the protocol in over. Use protocolMeaning to explain a protocol under the map.",
     ),
-    path: names(["Shipment tracker", "Billing system"], { min: 0, max: poster.links + 1 }),
+    path: names(["Shipment tracker", "Billing system"], { min: 0, max: poster.links + 1, deferMax: true }),
   },
   fitWidth: true,
   fitHeight: true,

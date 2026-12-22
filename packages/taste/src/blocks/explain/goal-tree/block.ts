@@ -1,9 +1,9 @@
-import { BlockPropertyError, choice, keysOf, text, counts, quote } from "../../../tree/index.js"
+import { pastMost, advise, BlockPropertyError, choice, keysOf, text, counts, quote } from "../../../tree/index.js"
 import { type SubGoal, goalJoins, subgoals } from "../../../tree-props.js"
 import { type Child, columnFrame, noPadding, originBox } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
-const rules = counts({ split: 4, levels: 3, leaves: 12 })
+const rules = counts({ split: 4, levels: 3, leaves: 12, deepest: 6 })
 
 const operators = { plus: "+", times: "×", none: "" } as const
 
@@ -19,13 +19,16 @@ function placed(root: SubGoal): readonly Placed[] {
   const walk = (goal: SubGoal, depth: number, parent: number | undefined) => {
     const kids = goal.subgoals ?? []
     if (kids.length === 1)
-      refuse(
-        `${quote(goal.goal)} has one sub-goal, which only restates it; split it into 2 to ${String(rules.split)} or show it as a KPI with its target`,
+      advise(
+        "subgoals",
+        "block-form",
+        `${quote(goal.goal)} has one sub-goal, which only restates it. Split it into 2 to ${String(rules.split)}, or show it as a KPI with its target.`,
       )
-    if (kids.length > rules.split)
-      refuse(
-        `${quote(goal.goal)} splits into ${String(kids.length)}; a goal takes 2 to ${String(rules.split)} sub-goals`,
-      )
+    pastMost("subgoals", kids.length, rules.split, {
+      things: `sub-goals under ${quote(goal.goal)}`,
+      reads: "a goal",
+      fix: "Group the ones that move together under one sub-goal.",
+    })
     all.push({ goal, depth, ...(parent === undefined ? {} : { parent }) })
     const at = all.length - 1
     for (const kid of kids) walk(kid, depth + 1, at)
@@ -48,28 +51,31 @@ export const goalTree = defineBlock({
   props: {
     goal: text("Cut operating costs by 2027"),
     measure: text("Target €12M, now €4.6M"),
-    subgoals: subgoals(
-      [
-        {
-          goal: "Reduce energy costs",
-          measure: "Target €5M, now €2.1M",
-          subgoals: [
-            { goal: "Reduce store power use", measure: "Target €3M, now €1.6M" },
-            { goal: "Lower the energy unit price", measure: "Target €2M, now €0.5M" },
-          ],
-        },
-        {
-          goal: "Reduce logistics costs",
-          measure: "Target €4M, now €1.7M",
-          subgoals: [
-            { goal: "Increase truck fill", measure: "Target €2.5M, now €1.2M" },
-            { goal: "Reduce empty return miles", measure: "Target €1.5M, now €0.5M" },
-          ],
-        },
-        { goal: "Reduce overhead costs", measure: "Target €3M, now €0.8M" },
-      ],
-      rules.levels,
-    ),
+    subgoals: {
+      ...subgoals(
+        [
+          {
+            goal: "Reduce energy costs",
+            measure: "Target €5M, now €2.1M",
+            subgoals: [
+              { goal: "Reduce store power use", measure: "Target €3M, now €1.6M" },
+              { goal: "Lower the energy unit price", measure: "Target €2M, now €0.5M" },
+            ],
+          },
+          {
+            goal: "Reduce logistics costs",
+            measure: "Target €4M, now €1.7M",
+            subgoals: [
+              { goal: "Increase truck fill", measure: "Target €2.5M, now €1.2M" },
+              { goal: "Reduce empty return miles", measure: "Target €1.5M, now €0.5M" },
+            ],
+          },
+          { goal: "Reduce overhead costs", measure: "Target €3M, now €0.8M" },
+        ],
+        rules.deepest,
+      ),
+      type: subgoals([], rules.levels).type,
+    },
     joins: choice([...goalJoins, "root-plus"], "plus"),
     balancing: text("Keep shelf availability at 97% or above"),
   },
@@ -82,11 +88,10 @@ export const goalTree = defineBlock({
     const rootJoin = joins === "root-plus" ? "plus" : joins
     const all = placed({ goal, measure, join: rootJoin, subgoals: tree })
     const leaves = all.filter(({ goal: each }) => (each.subgoals ?? []).length === 0)
-    if (leaves.length > rules.leaves)
-      refuse(
-        `the tree has ${String(leaves.length)} leaves; keep ${String(rules.leaves)} at most, or give each branch its own slide with the goal on each`,
-      )
     const levels = Math.max(...all.map(({ depth }) => depth))
+    const fix = "Give each branch its own slide with the goal on each."
+    pastMost("subgoals", leaves.length, rules.leaves, { things: "leaves", reads: "a goal tree", fix })
+    pastMost("subgoals", levels, rules.levels, { things: "levels below the goal", reads: "a goal tree", fix })
     const keys = keysOf(all.map(({ goal: each }) => each.goal))
     const compact = form === "compact"
     const nodes = all.map(({ goal: each, depth }, at): Child => {

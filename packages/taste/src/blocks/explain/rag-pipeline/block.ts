@@ -1,7 +1,24 @@
-import { BlockPropertyError, choice, counts, filled, items, names } from "../../../tree/index.js"
+import {
+  pastMost,
+  BlockPropertyError,
+  choice,
+  counts,
+  filled,
+  items,
+  names,
+  advise,
+  quote,
+} from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { stageLayout, stageSlide, pathLights, stageFills, stagePosterFills } from "../../../families/pipelines/index.js"
+import {
+  pathRead,
+  stageLayout,
+  stageSlide,
+  pathLights,
+  stageFills,
+  stagePosterFills,
+} from "../../../families/pipelines/index.js"
 import { stagePosterPage } from "../../../families/pipelines/index.js"
 import type { ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
@@ -75,13 +92,13 @@ const links = [
 const refuse = (field: string, note: string): never => {
   throw new BlockPropertyError(field, `rag-pipeline: ${note}`)
 }
+const wish = (field: string, note: string) => advise(field, "block-form", note)
 
 const role = (pattern: RegExp) => (part: ZonePart) => pattern.test(part.type.trim())
 const corpus = role(/^corpus$/i)
 const indexer = role(/^job$/i)
 const store = role(/^store$/i)
 const model = role(/^model$/i)
-const noCorpus = "a tool-and-model chain with no indexed corpus: use agent-architecture"
 
 const slide = counts({ stages: 4, across: 3, elements: 9, links: 12 })
 const poster = counts({ stages: 5, across: 4, elements: 15, links: 24, zones: 7 })
@@ -111,22 +128,41 @@ const split = (field: string, note: string): never =>
   refuse(field, `${note}. Split it into indexing and query views, and give both the same retrieval-store name`)
 
 function grounding(elements: readonly ZonePart[], flows: readonly ZoneLink[]) {
-  if (!elements.some(corpus) || !elements.some(store)) refuse("elements", noCorpus)
   const stores = elements.filter(store)
-  if (stores.length > 1) refuse("elements", "draw one retrieval store that both lanes use")
+  const [first] = stores
+  if (!elements.some(corpus) || first === undefined)
+    wish(
+      "elements",
+      "no part has type Corpus, or none has type Store. Add them. For a tool-and-model chain with no indexed corpus, use agent-architecture.",
+    )
+  if (stores.length > 1)
+    wish(
+      "elements",
+      `${String(stores.length)} retrieval stores are more than the 1 this block reads well with. Draw the one both lanes use.`,
+    )
+  if (!elements.some(indexer))
+    wish("elements", "no part has type Job. Add the indexing job that chunks and embeds the corpus.")
+  if (!elements.some(model)) wish("elements", "no part has type Model. Add the model that writes the grounded answer.")
   const lanes = [...new Set(elements.map(({ lane = "" }) => lane.trim()))]
-  if (lanes.length !== 2 || lanes.includes(""))
-    refuse("elements", "put every part in one of two lanes: the indexing lane first, then the query lane")
+  if (lanes.length !== 2 || lanes.includes("")) {
+    wish(
+      "elements",
+      "retrieval reads best in two lanes. Put every part in the indexing lane first, then the query lane.",
+    )
+    return
+  }
+  if (first === undefined) return
   const [indexing, query] = lanes as [string, string]
-  const shared = stores[0]!.name.trim()
+  const shared = first.name.trim()
   const laneOf = new Map(elements.map(({ name, lane = "" }) => [name.trim(), lane.trim()]))
   const kind = new Map(elements.map((part) => [part.name.trim(), part]))
   const into = (name: string) => flows.filter(({ to }) => to.trim() === name).map(({ from }) => from.trim())
-  if (!elements.some(indexer))
-    refuse("elements", "add the indexing job that chunks and embeds the corpus, with type Job")
-  if (!elements.some(model)) refuse("elements", "add the model that writes the grounded answer, with type Model")
-  const writers = into(shared).filter((name) => laneOf.get(name) === indexing && indexer(kind.get(name)!))
-  if (writers.length === 0) refuse("links", `link the indexing Job in the ${indexing} lane to ${shared}`)
+  const writers = into(shared).filter((name) => {
+    const part = kind.get(name)
+    return part !== undefined && laneOf.get(name) === indexing && indexer(part)
+  })
+  if (elements.some(indexer) && writers.length === 0)
+    wish("links", `no indexing Job in the ${indexing} lane writes to ${quote(shared)}. Link it.`)
   const fed = (name: string, seen: ReadonlySet<string>): boolean =>
     into(name).some((from) => {
       const part = kind.get(from)
@@ -135,13 +171,15 @@ function grounding(elements: readonly ZonePart[], flows: readonly ZoneLink[]) {
     })
   for (const name of writers)
     if (!fed(name, new Set([name])))
-      refuse("links", `link the corpus to ${name} so the reader can follow it into ${shared}`)
+      wish("links", `no corpus reaches ${quote(name)}. Link it so the reader can follow it into ${quote(shared)}.`)
   const readers = into(shared).filter((name) => laneOf.get(name) === query)
-  if (readers.length === 0) refuse("links", `link the ${query} lane to ${shared} to show the retrieval read`)
+  if (readers.length === 0)
+    wish("links", `nothing in the ${query} lane reads ${quote(shared)}. Link them to show the retrieval.`)
   const grounded = elements
     .filter(model)
     .some((part) => into(part.name.trim()).some((from) => from === shared || readers.includes(from)))
-  if (!grounded) refuse("links", `link ${shared} or its reader to the model with the retrieved chunks`)
+  if (elements.some(model) && !grounded)
+    wish("links", `no retrieved chunks reach the model. Link ${quote(shared)} or its reader to it.`)
 }
 
 const cardStyle = (part: ZonePart) =>
@@ -195,11 +233,12 @@ function posterOf(
   path?: readonly string[],
 ) {
   grounding(elements, links)
-  if (!fits({ size: "poster", elements, links }, poster))
-    split(
-      "size",
-      `the poster fits up to ${String(poster.stages)} stages, ${String(poster.across)} parts in a stage and ${String(poster.elements)} parts`,
-    )
+  const told = {
+    reads: "a poster",
+    fix: "Split it into indexing and query views, and give both the same retrieval-store name.",
+  }
+  pastMost("elements", elements.length, poster.elements, { things: "parts", ...told })
+  pastMost("links", links.length, poster.links, { things: "links", ...told })
   return stagePosterPage(
     {
       name: "RAG pipeline",
@@ -238,7 +277,7 @@ export const ragPipeline = defineBlock({
   props: {
     size: choice(sizes, "auto"),
     title: filled("Chat app answers only from indexed policies"),
-    path: names(["Query service", "Policy index", "Answer model"], { min: 0, max: 6 }),
+    path: names(["Query service", "Policy index", "Answer model"], { min: 0, max: 6, deferMax: true }),
     elements: items(
       ["name", "layer", "lane", "type", "technology", "does"],
       parts,
@@ -250,9 +289,12 @@ export const ragPipeline = defineBlock({
   variants: [],
   advice: "Shorten a link label, or split it into indexing and query views that share the store name.",
   build: (input, kit, _form, width) => {
+    pathRead(input.path)
     const { title, elements, links } = input
     if (formOf(input) === "poster") return posterOf(title, elements, links, kit, input.path)
-    if (!fits(input, slide)) refuse("size", "use auto or poster for a larger system")
+    const told = { reads: "a slide", fix: "Use size auto or poster for a larger system." }
+    pastMost("elements", elements.length, slide.elements, { things: "parts", ...told })
+    pastMost("links", links.length, slide.links, { things: "links", ...told })
     const body = kit.number("{layout.region.body.w}")
     const w = Math.min(body, Math.max(kit.number("{sizing.ragPipeline.minimum.w}"), width ?? body))
     const child = system(elements, links, w, kit, input.path, title)

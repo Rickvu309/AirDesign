@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, blocks, formats, lineProblems, problemRules, styles } from "../../../index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const estimate = doom.measureWith({})
 const small = {
@@ -52,18 +53,19 @@ it("draws commits as monospace IDs on branch tracks with ordered merge parents, 
   expect(named("Notation key")).toBeUndefined()
 })
 
-it("refuses a history without a fork and a merge and names timeline", () => {
+it("notes a history without a fork and a merge and names timeline", () => {
   const [root, fix, next] = small.commits
   const unmerged = { ...small, branches: [{ name: "main", tip: "77c2a05" }, small.branches[1]] }
-  expect(() => draw({ ...unmerged, commits: [root, fix, next] })).toThrow(
-    /git-graph: commits: .*merge commit.*timeline/u,
-  )
-  expect(() =>
-    draw({
-      ...small,
-      commits: [root, { ...fix, parents: "" }, { ...small.commits[3], parents: "a8c1b26 d93f0e1" }],
-    }),
-  ).toThrow(/fork.*timeline/u)
+  for (const props of [
+    { ...unmerged, commits: [root, fix, next] },
+    { ...small, commits: [root, { ...fix, parents: "" }, { ...small.commits[3], parents: "a8c1b26 d93f0e1" }] },
+  ]) {
+    const drawn = notedDraw("git-graph", props)
+    expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+    expect(drawn.notes).toEqual([
+      { field: "commits", code: "block-form", note: expect.stringMatching(/fork.*merge commit.*timeline/u) },
+    ])
+  }
 })
 
 it("refuses an ambiguous history", () => {
@@ -79,7 +81,6 @@ it("refuses an ambiguous history", () => {
   expect(() => draw({ ...small, branches: [{ name: "main", tip: "fffffff" }, small.branches[1]] })).toThrow(
     /point main at a listed commit/u,
   )
-  expect(() => draw({ ...small, branches: [{ name: "main" }, small.branches[1]] })).toThrow(/at least one branch tip/u)
 })
 
 it("stacks two branch tips on one commit, each centred on it", () => {
@@ -128,7 +129,7 @@ it("centres every tip and tag on the commit it points at, stacked with no overla
   }
 })
 
-it("holds seven ancestry columns on a wide slide and refuses an eighth", () => {
+it("holds seven ancestry columns on a wide slide and notes an eighth", () => {
   const ids = ["1a00001", "1a00002", "1a00003", "1a00004", "1a00005", "1a00006", "1a00007", "1a00008"]
   const history = (count: number) => ({
     heading: "The fix joined main after five more main commits",
@@ -145,7 +146,11 @@ it("holds seven ancestry columns on a wide slide and refuses an eighth", () => {
   const layers = doom.resolveSlide(deck, slide, estimate)
   expect(doom.slideLayoutProblems(deck, slide, layers, estimate, problemRules)).toEqual([])
   expect(lineProblems(deck, layers)).toEqual([])
-  expect(() => draw(history(8))).toThrow(/at most 7 ancestry columns/u)
+  const eight = notedDraw("git-graph", history(8))
+  expect(eight).toMatchObject({ refused: undefined, problems: [] })
+  expect(eight.notes).toEqual([
+    { field: "commits", code: "block-count", note: expect.stringContaining("8 ancestry columns") },
+  ])
 })
 
 it("starts the root at its declared minimum height", () => {
@@ -171,4 +176,32 @@ describe.each(styles.map(({ id, theme }) => ({ id, theme })))("in $id", ({ theme
       }
     },
   )
+})
+
+const straight = (count: number) => {
+  const id = (at: number) => `1a00${at.toString(16).padStart(3, "0")}`
+  return {
+    heading: "Main moves on",
+    tags: [],
+    branches: [{ name: "main", tip: id(count) }],
+    commits: Array.from({ length: count }, (_, at) => ({
+      id: id(at + 1),
+      branch: "main",
+      ...(at === 0 ? {} : { parents: id(at) }),
+    })),
+  }
+}
+
+it("notes a history with no tip and refuses one whose IDs run together", () => {
+  expect(notedDraw("git-graph", {}).notes).toEqual([])
+  const loose = notedDraw("git-graph", { ...straight(4), branches: [{ name: "main" }] })
+  expect(loose).toMatchObject({ refused: undefined, problems: [] })
+  expect(loose.notes).toContainEqual({
+    field: "branches",
+    code: "block-form",
+    note: expect.stringContaining("no branch points at a commit"),
+  })
+  const crowded = notedDraw("git-graph", straight(20))
+  expect(crowded.notes).toContainEqual(expect.objectContaining({ note: expect.stringContaining("20 commits") }))
+  expect(crowded.refused).toMatch(/^commits: .*overlaps/)
 })

@@ -188,26 +188,23 @@ export function readersOf(mesh: Mesh, group: Group) {
 }
 
 export function fitsSlide(mesh: Mesh) {
-  if (mesh.domains.length > slide.domains || mesh.platform.parts.length > slide.platform) return false
-  const sides = mesh.consumers.map((group) => new Set(readersOf(mesh, group).map(sideOf)))
   return (
-    sides.every((each) => each.size === 1) &&
-    mesh.consumers.every(({ parts }) => parts.length <= slide.consumers) &&
-    new Set(sides.map((each) => [...each][0])).size === sides.length
+    drawsOnSlide(mesh) &&
+    mesh.platform.parts.length <= slide.platform &&
+    mesh.consumers.every(({ parts }) => parts.length <= slide.consumers)
   )
 }
 
+export function drawsOnSlide(mesh: Mesh) {
+  if (mesh.domains.length > slide.domains) return false
+  const sides = mesh.consumers.map((group) => new Set(readersOf(mesh, group).map(sideOf)))
+  return sides.every((each) => each.size === 1) && new Set(sides.map((each) => [...each][0])).size === sides.length
+}
+
 export function posterProblem(mesh: Mesh): string | undefined {
-  const parts = mesh.domains.length * 2 + 2 + mesh.platform.parts.length + mesh.consumers.flatMap((g) => g.parts).length
-  const zones = mesh.domains.length + 2 + mesh.consumers.length
   if (mesh.domains.length > poster.domains) return `the poster draws up to ${String(poster.domains)} domains`
-  if (parts > poster.parts || zones > poster.zones)
-    return `the poster draws up to ${String(poster.parts)} parts in ${String(poster.zones)} zones`
-  if (mesh.platform.parts.length > poster.platform)
-    return `the poster draws up to ${String(poster.platform)} platform parts`
   if (mesh.consumers.length > 1) return "the poster draws one consuming domain"
   const group = mesh.consumers[0]!
-  if (group.parts.length > poster.consumers) return `the poster draws up to ${String(poster.consumers)} consumers`
   if (new Set(readersOf(mesh, group).map(rowOf)).size > 1) return "the poster's consumers read one row of domains"
   return undefined
 }

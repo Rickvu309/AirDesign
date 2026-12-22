@@ -1,3 +1,4 @@
+import { advise } from "../../tree/index.js"
 import type { Refuse } from "./zone-layout.js"
 import type { ZoneLink } from "./zone-links.js"
 
@@ -14,8 +15,10 @@ export function checkLinks(
     refuse,
     replies = false,
     needsOver = true,
+    advised = false,
   }: {
     readonly needsOver?: boolean
+    readonly advised?: boolean
     readonly zoned: boolean
     readonly neighboursOnly: boolean
     readonly next?: ReadonlyMap<string, string>
@@ -24,6 +27,7 @@ export function checkLinks(
     readonly replies?: boolean
   },
 ): void {
+  const wish = advised ? (field: string, note: string) => advise(field, "block-form", `${note}.`) : refuse
   const joined = links.map(({ from, to }) => `${from} to ${to}`)
   const repeated = twice(joined)
   if (repeated !== undefined) refuse("links", `${repeated} is linked twice: say both in one label`)
@@ -48,8 +52,8 @@ export function checkLinks(
           : `${from} to ${to} must join neighbouring layers: move a part to the layer next to the other`,
       )
     if ((!zoned || says.trim() !== "") && says.trim().split(/\s+/).length < 2)
-      refuse("links", `${from} to ${to}: say what the link does in two words or more, such as "Places orders"`)
+      wish("links", `${from} to ${to}: say what the link does in two words or more, such as "Places orders"`)
     if (needsOver && over.trim() === "")
-      refuse("links", `${from} to ${to}: name how it travels, such as HTTPS, SQL or events`)
+      wish("links", `${from} to ${to}: name how it travels, such as HTTPS, SQL or events`)
   }
 }

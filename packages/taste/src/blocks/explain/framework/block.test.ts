@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, styles } from "../../../index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const estimate = doom.measureWith({})
 const { theme } = styles.find(({ id }) => id === "consulting")!
@@ -72,20 +73,49 @@ describe("framework", () => {
 
   const refused = (props: object) => () => block("framework", props, { theme, size })
 
-  it.each([
-    ["two elements", { elements: pillars.elements.slice(0, 2) }, /compare them side by side/],
-    [
-      "ten elements",
-      { elements: Array.from({ length: 10 }, (_, at) => ({ name: `E${String(at)}`, findings: "" })) },
-      /two slides/,
-    ],
-    ["an element named twice", { elements: [...pillars.elements, pillars.elements[0]] }, /appears twice/],
-    [
-      "five findings",
-      { elements: [...pillars.elements.slice(0, 2), { name: "X", findings: "a\nb\nc\nd\ne" }] },
-      /keep the 4/,
-    ],
-  ])("refuses %s, naming the fix", (_, props, note) => {
-    expect(refused({ ...pillars, ...props })).toThrow(note)
-  })
+  it.each([["an element named twice", { elements: [...pillars.elements, pillars.elements[0]] }, /appears twice/]])(
+    "refuses %s, naming the fix",
+    (_, props, note) => {
+      expect(refused({ ...pillars, ...props })).toThrow(note)
+    },
+  )
+})
+
+it.each([
+  [
+    "two elements",
+    { elements: Array.from({ length: 2 }, (_, at) => ({ name: `Item ${String(at + 1)}`, findings: "One finding" })) },
+    { field: "elements", code: "block-count", note: /compare two side by side/ },
+  ],
+  [
+    "ten elements",
+    {
+      elements: Array.from({ length: 10 }, (_, at) => ({
+        name: `Item ${String(at + 1)}`,
+        findings: "One finding\nAnother one",
+      })),
+    },
+    { field: "elements", code: "block-count", note: /10 elements are more than the 9 .* two slides/ },
+  ],
+  [
+    "five findings",
+    { elements: Array.from({ length: 3 }, (_, at) => ({ name: `Item ${String(at + 1)}`, findings: "A\nB\nC\nD\nE" })) },
+    { field: "elements", code: "block-count", note: /5 findings in "Item 1" are more than the 4/ },
+  ],
+])("notes %s and still draws it", (_, props, note) => {
+  const drawn = notedDraw("framework", props)
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+  expect(drawn.notes).toContainEqual({ ...note, note: expect.stringMatching(note.note) })
+})
+
+it("keeps its sample free of notes and refuses by measure what does not fit", () => {
+  expect(notedDraw("framework", {}).notes).toEqual([])
+  expect(
+    notedDraw("framework", {
+      elements: Array.from({ length: 9 }, (_, at) => ({
+        name: `Item ${String(at + 1)}`,
+        findings: "A\nB\nC\nD\nE\nF",
+      })),
+    }).refused,
+  ).toMatch(/^box: .*px/)
 })

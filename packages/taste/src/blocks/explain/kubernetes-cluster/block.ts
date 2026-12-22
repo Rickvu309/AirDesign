@@ -1,4 +1,4 @@
-import { BlockPropertyError, choice, counts, items, names, text } from "../../../tree/index.js"
+import { pastMost, BlockPropertyError, choice, counts, items, names, text } from "../../../tree/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { bodyFrame, hostFrame, narrowed, stacked } from "../../../families/services/index.js"
@@ -101,7 +101,7 @@ export const kubernetesCluster = defineBlock({
     size: choice(sizes, "auto"),
     title: text("Payments reads a ledger that runs only on memory nodes", titleMeaning),
     cluster: text("Amazon Elastic Kubernetes Service (EKS) cluster shop-prod"),
-    roles: names(roles, { min: 1, max: poster.roles }),
+    roles: names(roles, { min: 1, max: poster.roles, deferMax: true }),
     services: items(["name", "namespace", "selector"], services, { min: 1, max: poster.services, deferMax: true }),
     workloads: items(["name", "kind", "namespace", "pool", "replicas", "label"], workloads, {
       min: 1,
@@ -115,12 +115,14 @@ export const kubernetesCluster = defineBlock({
   build: (input, kit) => {
     const { title, cluster, roles, services, workloads, links } = input
     const onPoster = formOf(input) === "poster"
-    if (!onPoster && !fits(input, slide)) refuse("size", "use auto or poster for a larger cluster")
-    if (onPoster && !fits({ ...input, workloads: [] }, poster))
-      split(
-        "size",
-        `the poster fits up to ${String(poster.workloads)} workloads and ${String(poster.services)} Services`,
-      )
+    const most = onPoster ? poster : slide
+    const told = onPoster
+      ? { reads: "a poster", fix: "Split the cluster by namespace." }
+      : { reads: "a slide", fix: "Use size auto or poster for a larger cluster." }
+    pastMost("roles", roles.length, most.roles, { things: "control-plane roles", ...told })
+    pastMost("services", services.length, most.services, { things: "Services", ...told })
+    pastMost("workloads", workloads.length, most.workloads, { things: "workloads", ...told })
+    pastMost("links", links.length, most.links, { things: "links", ...told })
     const drawn = clusterParts(
       { roles, services, workloads, links, limits: onPoster ? poster : slide, slide: !onPoster },
       onPoster ? split : refuse,
@@ -151,7 +153,7 @@ export const kubernetesCluster = defineBlock({
                 sheet: true,
                 banner: { label: "Control plane", text: drawn.roles.map(({ name: role }) => role).join(", ") },
               },
-              limits: { most: poster.pools + 1, across: poster.workloads },
+              limits: { most: poster.pools + 1, across: poster.workloads, advised: true },
               growth: 1,
               form: "poster",
               refuse: split,
@@ -167,7 +169,7 @@ export const kubernetesCluster = defineBlock({
           parts: drawn.parts,
           zones: drawn.zones,
           links: drawn.links,
-          limits: { most: slide.pools + 1, across: slide.services + 1 },
+          limits: { most: slide.pools + 1, across: slide.services + 1, advised: true },
           growth: kit.number("{sizing.kubernetesCluster.growth}"),
           neighboursOnly: true,
           routing: "lanes",
@@ -190,7 +192,7 @@ export const kubernetesCluster = defineBlock({
         links: drawn.links,
         hops: drawn.links.filter(({ to }) => to.trim() === target),
         shaded: links[0] === undefined ? [] : [links[0].from.trim(), links[0].to.trim()],
-        limits: { most: slide.pools + 1, across: slide.services + 1 },
+        limits: { most: slide.pools + 1, across: slide.services + 1, advised: true },
         growth: kit.number("{sizing.kubernetesCluster.growth}"),
         neighboursOnly: true,
         routing: "lanes",

@@ -1,10 +1,22 @@
-import { BlockPropertyError, choice, filled, items, keysOf, text, type Point, counts } from "../../../tree/index.js"
+import {
+  pastMost,
+  advise,
+  BlockPropertyError,
+  choice,
+  filled,
+  items,
+  keysOf,
+  quote,
+  text,
+  type Point,
+  counts,
+} from "../../../tree/index.js"
 import { fixedFacts, drawBlock, noPadding, rowFrame } from "../../../tree/index.js"
 import { type Child, columnFrame, gridFrame, originBox, plotFrame } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { journeyRows, emotionPath } from "./drawing.js"
 
-const rules = counts({ phases: 5, actions: 3 })
+const rules = counts({ fewest: 2, phases: 5, actions: 3 })
 const advice =
   "Split by actor or scenario. Use an overview and a second slide for a detailed phase, or a swimlane flow for hand-offs."
 const scaleRows = counts({ feeling: 2, worse: 4 })
@@ -91,13 +103,16 @@ export const journeyMap = defineBlock({
           reason: "Grant awarded",
         },
       ],
-      { min: 2, max: rules.phases },
+      { min: rules.fewest, max: rules.phases, deferMax: true, least: 1 },
       ["actions", "thought", "feeling", "reason", "opportunity", "owner"],
       advice,
     ),
   },
   variants: [],
   build: ({ title, actor, scenario, goal, phases, numbering }, kit, _form, width, height) => {
+    if (phases.length < rules.fewest)
+      advise("phases", "block-count", "one phase shows no journey. Add the phases before and after it.")
+    pastMost("phases", phases.length, rules.phases, { things: "phases", reads: "a journey map", fix: advice })
     const names = keysOf(phases.map(({ phase }) => phase))
     const given = phases.map(({ phase, actions, thought, feeling, reason, opportunity, owner }, col) => {
       const entries =
@@ -107,11 +122,12 @@ export const journeyMap = defineBlock({
           .filter(Boolean) ?? []
       const position = feelingOf(feeling?.trim())
       const level = position === null ? null : kit.number(position)
-      if (phase.trim() === "" || entries.length > rules.actions)
-        throw new BlockPropertyError(
-          "phases",
-          `journey-map: give a name and up to three actions for each phase. ${advice}`,
-        )
+      if (phase.trim() === "") throw new BlockPropertyError("phases", "journey-map: name every phase.")
+      pastMost("phases", entries.length, rules.actions, {
+        things: `actions in ${quote(phase)}`,
+        reads: "a phase",
+        fix: advice,
+      })
       if (level !== null && !reason?.trim())
         throw new BlockPropertyError(
           "phases",

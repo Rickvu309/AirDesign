@@ -1,8 +1,8 @@
-import { BlockPropertyError, keysOf, names, text, counts } from "../../../tree/index.js"
+import { pastMost, BlockPropertyError, keysOf, names, text, counts } from "../../../tree/index.js"
 import { type LayoutFrame, columnFrame, gridFrame, originBox } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
-const rules = counts({ fewest: 3, most: 10, listed: 12, smallRing: 8, columns: 3, wideColumns: 4 })
+const rules = counts({ fewest: 3, most: 10, smallRing: 8, columns: 3, wideColumns: 4 })
 
 type Slot = readonly [row: number, col: number]
 
@@ -20,7 +20,7 @@ const angleOf = ([row, col]: Slot, columns: number) => (Math.atan2(col - (column
 const apart = (one: number, two: number) => Math.min(Math.abs(one - two), turn - Math.abs(one - two))
 
 function ringOf(count: number): { readonly columns: number; readonly slots: readonly Slot[] } {
-  const columns = count <= rules.smallRing ? rules.columns : rules.wideColumns
+  const columns = count <= rules.smallRing ? rules.columns : Math.max(rules.wideColumns, Math.ceil(count / 2) - 1)
   const free = [...around(columns)]
   const taken = Array.from({ length: count }, (_, at) => {
     const aim = (turn * at) / count
@@ -57,8 +57,10 @@ export const cycle = defineBlock({
   minimum: { w: "{sizing.cycle.minimum.w}" },
   props: {
     steps: names(["More sellers join", "Choice widens", "More buyers come", "Sales per seller rise"], {
-      min: 2,
-      max: rules.listed,
+      min: rules.fewest,
+      max: rules.most,
+      deferMax: true,
+      least: 2,
     }),
     hub: text("Growth flywheel"),
   },
@@ -66,8 +68,11 @@ export const cycle = defineBlock({
   build: ({ steps, hub }, kit) => {
     if (steps.length < rules.fewest)
       refuse("two steps that feed each other are a pair, not a cycle: use cause and effect, or add the steps between")
-    if (steps.length > rules.most)
-      refuse(`keep ${String(rules.most)} steps at most: group them into three to five named phases`)
+    pastMost("steps", steps.length, rules.most, {
+      things: "steps",
+      reads: "a cycle",
+      fix: "Group them into three to five named phases.",
+    })
     const named = steps.map((step) => step.trim())
     if (named.includes(hub.trim())) refuse("the hub names the loop, so it cannot repeat a step")
     const keys = keysOf(named, (at) => `Step ${String(at + 1)}`, ["Hub"])

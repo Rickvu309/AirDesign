@@ -1,4 +1,5 @@
 import {
+  advise,
   itemOrder,
   type ListMarker,
   BlockPropertyError,
@@ -34,14 +35,15 @@ const refuse = (field: string, note: string): never => {
 
 function checked(stages: readonly Stage[], gates: readonly Gate[]) {
   if (stages.length < rules.fewest)
-    refuse(
+    advise(
       "stages",
-      "two stages hold one decision; use decisions needed, or a recommendation with the one decision it asks for",
+      "block-count",
+      `two stages hold one decision; a stage gate reads best with ${String(rules.fewest)} to ${String(rules.most)}. Use decisions needed, or a recommendation with the one decision it asks for.`,
     )
   if (stages.length > rules.most)
     refuse(
       "stages",
-      `${String(rules.most)} stages is the cap; group the stages under the gate that closes each group, and list the smaller steps as activities`,
+      `${String(rules.most)} stages is the most one row holds; group the stages under the gate that closes each group, and list the smaller steps as activities`,
     )
   if (gates.length !== stages.length - 1)
     refuse(
@@ -172,7 +174,7 @@ export const stageGate = defineBlock({
           activities: "Run the first year of service\nSettle the final accounts\nPublish the lessons learned",
         },
       ],
-      { min: 2, max: 11 },
+      { min: rules.fewest, max: rules.most, deferMax: true, least: 2 },
     ),
     gates: items(
       ["name", "criteria"],
@@ -181,7 +183,7 @@ export const stageGate = defineBlock({
         { name: "Contract award", criteria: "Go when the best bid fits the approved budget" },
         { name: "Hand-over approval", criteria: "Go when the safety tests pass and staff are trained" },
       ],
-      { min: 1, max: 10 },
+      { min: rules.fewest - 1, max: rules.most - 1, deferMax: true, least: 0 },
     ),
     current: text("Design", 'text matching the stage the project is in now, or "" to show no standing'),
     marker: itemOrder("number"),

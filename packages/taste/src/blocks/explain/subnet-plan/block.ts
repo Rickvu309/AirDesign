@@ -269,9 +269,13 @@ export const subnetPlan = defineBlock({
     subtitle: text(vpcSubtitle, subtitleMeaning),
     vpc: filled(vpcName, "the network's name"),
     range: filled(vpcRange, "the network's IPv4 range, such as 10.0.0.0/16"),
-    zones: names(vpcZones, { min: 1, max: most.zones }, "availability zones from left to right"),
-    tiers: names(vpcTiers, { min: 1, max: most.tiers }, "tiers from top to bottom"),
-    subnets: items(["name", "zone", "tier", "cidr", "routeTable"], vpcSubnets, { min: 0, max: most.subnets }),
+    zones: names(vpcZones, { min: 1, max: most.zones, deferMax: true }, "availability zones from left to right"),
+    tiers: names(vpcTiers, { min: 1, max: most.tiers, deferMax: true }, "tiers from top to bottom"),
+    subnets: items(["name", "zone", "tier", "cidr", "routeTable"], vpcSubnets, {
+      min: 0,
+      max: most.subnets,
+      deferMax: true,
+    }),
     routeTables,
     focus: text(
       "",

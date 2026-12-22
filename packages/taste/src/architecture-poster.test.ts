@@ -6,6 +6,7 @@ import { problemRules } from "./problem-rules.js"
 import { style } from "./variables/index.js"
 import { architectureCorpus } from "./testing/architecture-corpus.js"
 import { formats } from "./variables/index.js"
+import { notedDraw } from "./testing/noted-draw.js"
 
 const deck = { theme: style("consulting")!.theme, size: formats[0]!.size }
 const measure = doom.measureWith({})
@@ -31,7 +32,13 @@ describe("architecture poster gate", () => {
   }
 
   it("can request slide or poster explicitly", () => {
-    expect(() => block("architecture", { ...full, size: "slide" }, deck)).toThrow("use auto or poster")
+    const small = notedDraw("architecture", { ...full, size: "slide" }, deck)
+    expect(small.notes).toContainEqual({
+      field: "elements",
+      code: "block-count",
+      note: expect.stringContaining("Use size auto or poster"),
+    })
+    expect(small.refused).toBeDefined()
     const poster = block("architecture", { ...full, size: "poster" }, deck)
     const grown = doom.doomFromTree({ ...deck, slides: [{ children: [poster] }] })
     const root = doom.childrenOf(grown.doom, grown.slides[0]!)[0]!
@@ -42,13 +49,17 @@ describe("architecture poster gate", () => {
     expect(() => block("architecture", { size: "poster" }, deck)).not.toThrow()
   })
 
-  it("offers a cut when the poster's part count is exceeded", () => {
+  it("notes a cut when the poster's part count is exceeded", () => {
     const elements = [
       ...full.elements,
       ...full.elements.slice(0, 3).map((part, i) => ({ ...part, name: `Extra ${i + 1}` })),
     ]
-    expect(() => block("architecture", { ...full, elements }, deck)).toThrow(
-      /fits up to 20 parts and 14 zones\. To fit it, split it into two diagrams between ".+" and ".+"/,
-    )
+    const { notes, refused } = notedDraw("architecture", { ...full, elements }, deck)
+    expect(notes).toContainEqual({
+      field: "elements",
+      code: "block-count",
+      note: expect.stringMatching(/more than the 20 a poster reads well with\. Split the system into two diagrams/),
+    })
+    expect(refused).toMatch(/px of height and the poster has \d+\. To fit it, split it into two diagrams between/)
   })
 })

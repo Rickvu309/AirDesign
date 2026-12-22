@@ -1,6 +1,7 @@
-import { BlockPropertyError, counts, filled, items, names } from "../../../tree/index.js"
+import { BlockPropertyError, counts, filled, items, names, advise, quote } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import {
+  pathRead,
   buildStageBlock,
   lanesInOrder,
   stageFormOf,
@@ -52,6 +53,7 @@ const links = [
 const refuse = (field: string, note: string): never => {
   throw new BlockPropertyError(field, `ci-cd-pipeline: ${note}`)
 }
+const wish = (field: string, note: string) => advise(field, "block-form", note)
 
 const least = counts({ lanes: 2 })
 const version = /:v?\d+(?:\.\d+)+\b/iy
@@ -80,45 +82,47 @@ const headed = ({ type, layer }: ZonePart) =>
 
 function release(elements: readonly ZonePart[], flows: readonly ZoneLink[]) {
   if (elements.some(({ name, type }) => /\bmodel\b/i.test(`${name} ${type}`)))
-    refuse("elements", "a model release goes through training and a registry: use mlops-lifecycle")
+    wish("elements", "a model release goes through training and a registry, which mlops-lifecycle shows better.")
   const named = new Map(elements.map((part) => [part.name.trim(), part]))
   const laneOf = (name: string) => named.get(name.trim())?.lane?.trim() ?? ""
   const artifacts = new Set(flows.flatMap(({ says }) => versionsIn(says ?? "")))
   const gates = elements.filter(gate)
-  if (artifacts.size === 0)
-    refuse(
+  const builds = elements.filter(build)
+  const [artifact] = artifacts
+  if (artifact === undefined)
+    wish(
       "links",
-      gates.length > 0
-        ? 'follow one versioned artifact, such as "cart:2.4", in the says of each link. For go/no-go criteria alone, use stage-gate'
-        : 'follow one versioned artifact, such as "cart:2.4", in the says of each link. For generic stages, use pipeline',
+      `no link names a versioned artifact. Follow one, such as "cart:2.4", in the says of each link. For ${gates.length > 0 ? "go/no-go criteria alone, use stage-gate" : "generic stages, use pipeline"}.`,
     )
   if (artifacts.size > 1)
-    refuse("links", `follow one artifact through the release, not ${[...artifacts].join(" and ")}`)
-  const [artifact] = artifacts
-  const builds = elements.filter(build)
-  if (builds.length === 0) refuse("elements", `set type to Build on the part that produces ${String(artifact)}`)
-  for (const { name } of builds)
-    if (!flows.some(({ from, says }) => from.trim() === name.trim() && (says ?? "").includes(artifact!)))
-      refuse("links", `show ${String(artifact)} leaving ${name}, the build output`)
+    wish(
+      "links",
+      `the links follow ${[...artifacts].join(" and ")}, and a release reads best with one artifact. Draw one, or split the artifacts over slides.`,
+    )
+  if (builds.length === 0)
+    wish("elements", `no part has type Build. Set it on the part that produces ${artifact ?? "the artifact"}.`)
   if (gates.length === 0)
-    refuse("elements", "name each test gate with type Test gate. For generic stages, use pipeline")
-  for (const { name } of gates) {
+    wish("elements", "no part has type Test gate. Name each test gate, or use pipeline for generic stages.")
+  for (const { name } of gates)
     if (!flows.some(({ from }) => from.trim() === name.trim()))
-      refuse("links", `link ${name} to where the release goes when it passes`)
-  }
+      wish("links", `no link leaves ${quote(name)}. Link it to where the release goes when it passes.`)
   const lanes = [...new Set(elements.map(({ lane }) => lane?.trim() ?? ""))]
   if (lanes.includes("") || lanes.length < least.lanes)
-    refuse(
+    wish(
       "elements",
-      "put every part in a lane, one per deployment environment, such as Staging and Production, with the source and build in the first. For generic stages, use pipeline",
+      "the parts do not name two deployment environments. Put every part in a lane, such as Staging and Production, with the source and build in the first, or use pipeline for generic stages.",
     )
+  if (artifact === undefined) return
+  for (const { name } of builds)
+    if (!flows.some(({ from, says }) => from.trim() === name.trim() && (says ?? "").includes(artifact)))
+      wish("links", `no link shows ${artifact} leaving ${quote(name)}. Name it on the link from the build.`)
   const promotions = flows.filter(({ from, to }) => laneOf(from) !== laneOf(to))
   for (const { from, to, says } of promotions)
-    if (!(says ?? "").includes(artifact!))
-      refuse("links", `say which release ${from} to ${to} moves, such as "Promotes ${String(artifact)}"`)
+    if (!(says ?? "").includes(artifact))
+      wish("links", `${from} to ${to} does not say which release it moves. Name it, such as "Promotes ${artifact}".`)
   for (const lane of lanes.slice(1))
     if (!promotions.some(({ to }) => laneOf(to) === lane))
-      refuse("links", `promote ${String(artifact)} into the ${lane} lane from the lane before it`)
+      wish("links", `nothing promotes ${artifact} into the ${lane} lane. Link it from the lane before.`)
 }
 
 const fromSource = ({ name, technology, does }: ZonePart, withTool: boolean) =>
@@ -199,18 +203,19 @@ export const ciCdPipeline = defineBlock({
   props: {
     size: stageSize,
     title: filled("Two test gates guard cart:2.4 before production"),
-    path: names(["Unit tests", "Image scan", "Staging"], { min: 0, max: 6 }),
+    path: names(["Unit tests", "Image scan", "Staging"], { min: 0, max: 6, deferMax: true }),
     elements: items(
       ["name", "layer", "type", "technology", "does"],
       parts,
-      { min: 4, max: poster.elements, deferMax: true },
+      { min: 4, max: poster.elements, deferMax: true, least: 2 },
       ["icon", "lane"],
     ),
-    links: items(["from", "to", "says", "over"], links, { min: 3, max: poster.links, deferMax: true }),
+    links: items(["from", "to", "says", "over"], links, { min: 3, max: poster.links, deferMax: true, least: 1 }),
   },
   variants: [],
   advice: "Shorten a link label or split the release at an environment.",
   build: (input, kit, _form, width) => {
+    pathRead(input.path)
     release(input.elements, input.links)
     const details = kit.number("{sizing.ciCdPipeline.details}") > 0
     const folded = folding(input, kit.number("{sizing.ciCdPipeline.stages}"), details)

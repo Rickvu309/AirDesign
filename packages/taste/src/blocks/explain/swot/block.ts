@@ -1,4 +1,4 @@
-import { itemOrder, BlockPropertyError, text, counts as itemCounts } from "../../../tree/index.js"
+import { pastMost, itemOrder, text, counts as itemCounts } from "../../../tree/index.js"
 import { type Child, columnFrame, gridFrame, originBox } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 const counts = itemCounts({ points: 6 })
@@ -18,11 +18,11 @@ const pointsIn = (property: string, written: string): readonly string[] => {
     .split("\n")
     .map((line) => line.trim())
     .filter((line) => line !== "")
-  if (lines.length > counts.points)
-    throw new BlockPropertyError(
-      property,
-      `swot: ${property} has ${String(lines.length)} points and a group holds at most ${String(counts.points)}. Cut to the points that decide the position, or give ${property} its own slide and keep the four groups as the summary.`,
-    )
+  pastMost(property, lines.length, counts.points, {
+    things: "points",
+    reads: "a group",
+    fix: `Cut to the points that decide the position, or give ${property} its own slide and keep the four groups as the summary.`,
+  })
   return lines
 }
 

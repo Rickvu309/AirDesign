@@ -48,5 +48,5 @@ export const bpmnProcess: Scenario = {
     )
   },
   wrong: (slide) => bpmnScript(slide, { ...expenseApproval, messages: [] }),
-  reason: "tool",
+  reason: "landed",
 }

@@ -1,4 +1,14 @@
-import { BlockPropertyError, choice, counts, type Item, items, keysOf, text, quote } from "../../../tree/index.js"
+import {
+  pastMost,
+  BlockPropertyError,
+  choice,
+  counts,
+  type Item,
+  items,
+  keysOf,
+  text,
+  quote,
+} from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { grownKits } from "./grown-kits.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -75,8 +85,11 @@ function groupsOf(
   const replicas = parts.filter(({ type }) => type === "replica")
   if (shards.length < 2 || replicas.length === 0 || links.length === 0)
     signature("parts", "give at least two shards and link each shard to its replicas")
-  if (shards.length > limits.shards)
-    refuse("parts", "show at most five shards and split larger key spaces into windows")
+  pastMost("parts", shards.length, limits.shards, {
+    things: "shards",
+    reads: "a slide",
+    fix: "Split a larger key space into windows.",
+  })
   if (parts.length !== shards.length + replicas.length) refuse("parts", 'use type "shard" or "replica" for every part')
   const named = byName(parts, "parts")
   const hosts = byName(zones, "zones")
@@ -85,6 +98,7 @@ function groupsOf(
     zoned: true,
     neighboursOnly: true,
     refuse,
+    advised: true,
   })
   const owned = new Set<string>()
   for (const { from, to } of links) {
@@ -117,8 +131,11 @@ function replicaWords(replicas: readonly Part[], hosts: ReadonlyMap<string, stri
     ordered.length > limits.roles
       ? roles.map((role) => ordered.filter((replica) => roleOf(replica) === role))
       : ordered.map((replica) => [replica])
-  if (grouped.length > limits.roles)
-    refuse("parts", "show up to three role rows per shard. Split groups with more roles")
+  pastMost("parts", grouped.length, limits.roles, {
+    things: "role rows in one shard",
+    reads: "a shard card",
+    fix: "Split groups with more roles.",
+  })
   return grouped.map((copies) => {
     const first = copies[0]!
     const places = [...new Set(copies.map(({ layer }) => hosts.get(layer)!))]
@@ -162,18 +179,20 @@ const block = defineBlock({
         { label: "Bucket 040–059", shard: "Shard 2" },
         { label: "Bucket 060–079", shard: "Shard 3" },
       ],
-      { min: 0, max: limits.ranges },
+      { min: 0, max: limits.ranges, deferMax: true },
       [],
       "Split a larger key space into titled windows",
     ),
     parts: items(
       ["name", "layer", "type", "technology", "does"],
       partitionExample.parts,
-      { min: 0, max: limits.parts },
+      { min: 0, max: limits.parts, deferMax: true },
       ["icon", "role"],
     ),
-    zones: items(["name", "icon"], partitionExample.zones, { min: 0, max: limits.hosts }, ["within"]),
-    links: items(["from", "to", "over"], partitionExample.links, { min: 0, max: limits.replicas }, ["says"]),
+    zones: items(["name", "icon"], partitionExample.zones, { min: 0, max: limits.hosts, deferMax: true }, ["within"]),
+    links: items(["from", "to", "over"], partitionExample.links, { min: 0, max: limits.replicas, deferMax: true }, [
+      "says",
+    ]),
     hot: items(["target", "name", "load"], [{ target: "range", name: "Bucket 020–039", load: "34% of writes" }], {
       min: 0,
       max: 1,
@@ -187,6 +206,11 @@ const block = defineBlock({
       refuse("bounds", "state which ends of adjacent ranges are inclusive")
     if (ranges.length < 2 || ranges.some(({ label }) => !label.trim()))
       signature("ranges", "give at least two labelled intervals or buckets")
+    pastMost("ranges", ranges.length, limits.ranges, {
+      things: "ranges",
+      reads: "a slide",
+      fix: "Split a larger key space into titled windows.",
+    })
     byName(
       ranges.map(({ label: name }) => ({ name })),
       "ranges",
@@ -206,7 +230,10 @@ const block = defineBlock({
 
     const least = widthOf(shards.length, kit)
     if (least > kit.number("{layout.region.body.w}"))
-      refuse("parts", "five shards need a wide slide. Show up to four in this format")
+      refuse(
+        "parts",
+        `${String(shards.length)} shards need ${String(least)} px and the slide has ${String(kit.number("{layout.region.body.w}"))} px. Show fewer shards${shards.length > limits.shards ? "" : ", or use a wide slide"}`,
+      )
     const side = kit.number(sideSize)
     const gap = kit.number(shardGap)
     const right = kit.number("{sizing.dataPartitioning.replica.right}")

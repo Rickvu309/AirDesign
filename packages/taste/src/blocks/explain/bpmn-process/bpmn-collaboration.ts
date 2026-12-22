@@ -1,10 +1,18 @@
-import { counts, filled, items, names, type Values, quote } from "../../../tree/index.js"
+import { pastMost, counts, filled, items, names, type Values, quote, advise } from "../../../tree/index.js"
 import { eventOf, processKinds } from "../../../tree/index.js"
 import { networkRules } from "../../../families/graphs/index.js"
 
 const advice = "Use swimlane-flow for task ownership, or flowchart for plain branching."
 const { named, joined, refuse } = networkRules("bpmn-process", advice)
 const limits = counts({ columns: 7, rows: 2, pools: 3, objects: 14, flows: 18, messages: 4 })
+const hard = counts({ columns: 24, rows: 12, pools: 12 })
+const wish = (field: string, note: string) => advise(field, "block-form", note)
+const past = (field: string, given: number, most: number, things: string) =>
+  pastMost(field, given, most, {
+    things,
+    reads: "one process",
+    fix: "Split the diagram at a hand-off, or draw a participant as a black-box pool.",
+  })
 
 const store = "Store"
 const provider = "Bank"
@@ -44,10 +52,13 @@ const sampleMessages = [
 
 export const processProps = {
   heading: filled("Orders ship only on approval; the bank settles at day end"),
-  pools: items(["name"], samplePools, { min: 0, max: limits.pools }),
-  nodes: items(["name", "pool", "kind", "column"], sampleNodes, { min: 0, max: limits.objects }, ["row", "label"]),
-  flows: items(["from", "to"], sampleFlows, { min: 0, max: limits.flows }, ["label"]),
-  messages: items(["from", "to", "label"], sampleMessages, { min: 0, max: limits.messages }),
+  pools: items(["name"], samplePools, { min: 0, max: limits.pools, deferMax: true }),
+  nodes: items(["name", "pool", "kind", "column"], sampleNodes, { min: 0, max: limits.objects, deferMax: true }, [
+    "row",
+    "label",
+  ]),
+  flows: items(["from", "to"], sampleFlows, { min: 0, max: limits.flows, deferMax: true }, ["label"]),
+  messages: items(["from", "to", "label"], sampleMessages, { min: 0, max: limits.messages, deferMax: true }),
   path: names(
     [
       "Order placed",
@@ -60,7 +71,7 @@ export const processProps = {
       "Settle funds",
       "Settled",
     ],
-    { min: 0, max: limits.objects },
+    { min: 0, max: limits.objects, deferMax: true },
     "node names along the sequence to light, or none",
   ),
 }
@@ -73,9 +84,19 @@ function slot(value: string, maximum: number, field: string) {
 }
 
 export function readProcess(input: Values<typeof processProps>) {
+  if (input.pools.length > hard.pools)
+    refuse("pools", `a slide has height for ${String(hard.pools)} pools at most: split the process at a hand-off`)
   const pools = named("pools", input.pools)
+  if (pools.size === 0) refuse("pools", "name the participant whose process this is")
   if (pools.size < 2 || input.messages.length === 0)
-    refuse("messages", "join at least two named participant pools by message flow")
+    wish(
+      "messages",
+      `no message flow joins two participant pools. Add one, or use swimlane-flow for task ownership and flowchart for plain branching.`,
+    )
+  past("pools", pools.size, limits.pools, "pools")
+  past("nodes", input.nodes.length, limits.objects, "nodes")
+  past("flows", input.flows.length, limits.flows, "sequence flows")
+  past("messages", input.messages.length, limits.messages, "messages")
 
   const nodes = named(
     "nodes",
@@ -84,16 +105,21 @@ export function readProcess(input: Values<typeof processProps>) {
         processKinds.find((value) => value === node.kind.trim()) ??
         refuse("nodes", `${quote(node.kind)} is not a supported BPMN event, gateway or task type`)
       const pool = pools.get(node.pool.trim()) ?? refuse("nodes", `give ${quote(node.name)} a listed pool`)
-      const row = slot(node.row ?? "1", limits.rows, "row")
-      const column = slot(node.column, limits.columns, "column")
+      const row = slot(node.row ?? "1", hard.rows, "row")
+      const column = slot(node.column, hard.columns, "column")
       return { ...node, pool, kind, row, column, label: (node.label ?? node.name).trim() }
     }),
   )
   const columns = Math.max(...[...nodes.values()].map(({ column }) => column + 1))
+  past("nodes", columns, limits.columns, "columns")
+  past("nodes", Math.max(...[...nodes.values()].map(({ row }) => row + 1)), limits.rows, "rows in a pool")
   if (![...nodes.values()].some(({ kind }) => kind === "exclusive" || kind === "parallel"))
-    refuse("nodes", "add an exclusive or parallel gateway")
+    wish("nodes", "the process has no gateway. Add an exclusive or parallel one, or use process-flow for plain steps.")
   if (![...nodes.values()].some(({ kind }) => kind === "parallel" || eventOf(kind)?.stage === "intermediate"))
-    refuse("nodes", "add a typed intermediate event or a parallel gateway")
+    wish(
+      "nodes",
+      "the process has no intermediate event or parallel gateway. Add one, or use flowchart for plain branching.",
+    )
 
   const flows = joined(input.flows, nodes).map((flow) => {
     const from = nodes.get(flow.from)!
@@ -117,7 +143,7 @@ export function readProcess(input: Values<typeof processProps>) {
     if (new Set(steps.map(({ row, column }) => `${row},${column}`)).size !== steps.length)
       refuse("nodes", `use each row and column position once in ${quote(pool.name)}`)
     const rows = Math.max(...steps.map(({ row }) => row + 1))
-    if (!steps.some(({ row }) => row === 0)) refuse("nodes", `begin ${quote(pool.name)} in row 1`)
+    if (!steps.some(({ row }) => row === 0)) wish("nodes", `${quote(pool.name)} leaves row 1 empty. Begin it in row 1.`)
     for (const node of steps) {
       const incoming = flows.filter(({ to }) => to === node).length
       const outgoing = flows.filter(({ from }) => from === node).length
@@ -172,7 +198,7 @@ export function readProcess(input: Values<typeof processProps>) {
     return { from, to, label, index, column, down }
   })
   if (new Set(messages.flatMap(({ from, to }) => [from.pool, to.pool])).size !== pools.size)
-    refuse("messages", "connect each pool by at least one message flow")
+    wish("messages", "a pool has no message flow. Connect each pool by at least one, or leave it out.")
   return { pools: rowsByPool, nodes, flows, messages, columns }
 }
 

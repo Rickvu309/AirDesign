@@ -25,7 +25,7 @@ export const hop: Property<Time> = {
   accepts: (value): value is Time => isTime(value) && Object.keys(value).length === 2,
 }
 
-export const pathSizes = counts({ least: 2, sample: 3, most: 4 })
+export const pathSizes = counts({ least: 2, sample: 3, most: 4, drawn: 12 })
 
 const edge = {
   name: "Edge",
@@ -73,7 +73,8 @@ export const checkoutBudget = {
 export const checkoutHops = list(
   hop,
   [hop.default, { name: "Load balancer", ms: 20 }, { name: "Checkout API", ms: 80 }, { name: "Orders store", ms: 150 }],
-  pathSizes.most,
+  pathSizes.drawn,
+  `a list of up to ${String(pathSizes.most)} items, each ${hop.type}`,
 )
 const [edgeTime, ingressTime, ...serviceTimes] = checkoutHops.default
 

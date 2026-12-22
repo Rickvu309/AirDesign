@@ -1,6 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { expect, it } from "vitest"
 import { block, formats, styles } from "../../../index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const { theme } = styles[0]!
 const { size } = formats[0]!
@@ -35,4 +36,37 @@ it("closes a two-variable loop and refuses an unknown sign or missing feedback l
     /links.*sign/,
   )
   expect(() => block("causal-loop", { ...props, links: links.slice(0, 1) }, options)).toThrow(/links.*close/)
+})
+
+const ringOf = (count: number, name = "V") => ({
+  name: `Loop ${name}`,
+  path: Array.from({ length: count }, (_, at) => `${name}${String(at)}`).join(" → "),
+  links: Array.from({ length: count }, (_, at) => ({
+    from: `${name}${String(at)}`,
+    to: `${name}${String((at + 1) % count)}`,
+    sign: "+",
+  })),
+})
+const mapOf = (rings: readonly ReturnType<typeof ringOf>[]) => ({
+  loops: rings.map(({ name, path }) => ({ name, path })),
+  links: rings.flatMap(({ links }) => links),
+})
+
+it("draws a ring past nine variables and a fourth loop with a note, and refuses six loops in px", () => {
+  expect(notedDraw("causal-loop", {}).notes).toEqual([])
+  for (const [rings, note] of [
+    [[ringOf(10)], "10 variables"],
+    [[ringOf(14)], "14 variables"],
+    [["A", "B", "C", "D"].map((name) => ringOf(3, name)), "4 loops"],
+  ] as const) {
+    const drawn = notedDraw("causal-loop", mapOf(rings))
+    expect(drawn, note).toMatchObject({ refused: undefined, problems: [] })
+    expect(drawn.notes).toContainEqual({
+      field: "loops",
+      code: "block-count",
+      note: expect.stringContaining(note),
+    })
+  }
+  const six = ["A", "B", "C", "D", "E", "F"].map((name) => ringOf(3, name))
+  expect(notedDraw("causal-loop", mapOf(six)).refused).toMatch(/^box: .*px of width/)
 })

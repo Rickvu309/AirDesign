@@ -190,7 +190,13 @@ export function stepZoneLayout(
   const layers = layersOf(parts, limits, refuse)
   const rankOf = ranksOf(parts, layers)
   const topology = links.map(({ from, to, over }) => ({ from, to, over }))
-  checkLinks(topology, rankOf, { zoned: true, neighboursOnly: true, refuse, replies: true })
+  checkLinks(topology, rankOf, {
+    zoned: true,
+    neighboursOnly: true,
+    refuse,
+    replies: true,
+    advised: limits.advised === true,
+  })
   const zoned = zonesOf(
     zones,
     layers,

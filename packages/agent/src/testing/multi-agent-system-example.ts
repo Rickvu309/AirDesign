@@ -22,5 +22,5 @@ export const multiAgentSystemScenario: Scenario = {
     ) &&
     lineLabels(end).length === 6 &&
     lineLabels(end).filter((label) => label.endsWith("task")).length === 2,
-  reason: "tool",
+  reason: "landed",
 }

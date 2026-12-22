@@ -1,4 +1,15 @@
-import { BlockPropertyError, choice, counts, drawBlock, keysOf, text, type Property } from "../../../tree/index.js"
+import {
+  pastMost,
+  BlockPropertyError,
+  choice,
+  counts,
+  drawBlock,
+  keysOf,
+  text,
+  type Property,
+  advise,
+  quote,
+} from "../../../tree/index.js"
 import type { Child, LayoutFrame, TemplateNode } from "../../../tree/index.js"
 import {
   bankDomains,
@@ -25,6 +36,9 @@ const origin = { x: 0, y: 0, w: 0, h: 0, rotation: 0, flipH: false, flipV: false
 function refuse(field: string, note: string): never {
   throw new BlockPropertyError(field, `capability-map: ${note}`)
 }
+
+const splitFix = "Split the map by domain over two diagrams."
+const wish = (field: string, note: string) => advise(field, "block-form", note)
 
 const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
   typeof value === "object" && value !== null && !Array.isArray(value)
@@ -79,8 +93,6 @@ function checkInput(raw: unknown) {
   if (["rows", "columns", "scores", "values", "axes"].some((field) => Object.hasOwn(raw, field)))
     refuse("domains", scoreGrid)
   if (["levels", "maturity", "steps", "stages"].some((field) => Object.hasOwn(raw, field))) refuse("domains", maturity)
-  if (isRecord(raw.status) && typeof raw.status.dimension === "string" && /maturity/iu.test(raw.status.dimension))
-    refuse("status", maturity)
   if (["systems", "elements", "parts", "links", "zones"].some((field) => Object.hasOwn(raw, field)))
     refuse("domains", systems)
   if (Object.hasOwn(raw, "capabilities") || Object.hasOwn(raw, "subcapabilities"))
@@ -95,10 +107,10 @@ function checkInput(raw: unknown) {
       if (isName(capability))
         refuse("domains", `${capability} has no subcapability level: give each capability its subcapabilities`)
       if (!isRecord(capability)) continue
-      if (!Array.isArray(capability.subcapabilities) || capability.subcapabilities.length === 0)
+      if (!Array.isArray(capability.subcapabilities))
         refuse(
           "domains",
-          `capability ${String(capability.name)} has no subcapability level: give it at least one subcapability`,
+          `capability ${String(capability.name)} has no subcapability level: give it its subcapabilities, or an empty list`,
         )
     }
   }
@@ -138,6 +150,18 @@ function formOf({ size, domains: list }: Input) {
   return size === "auto" && !fits(list, slide) ? "poster" : undefined
 }
 
+function countsRead(list: readonly Domain[], most: Limits, reads: string, fix: string) {
+  const counted = tally(list)
+  const told = { reads, fix }
+  pastMost("domains", counted.domains, most.domains, { things: "domains", ...told })
+  pastMost("domains", counted.capabilities, most.capabilities, { things: "capabilities", ...told })
+  pastMost("domains", counted.subcapabilities, most.subcapabilities, { things: "subcapabilities", ...told })
+  pastMost("domains", Math.max(0, ...list.map(({ capabilities }) => rowsOf(capabilities))), most.rows, {
+    things: "capabilities and subcapabilities in one domain",
+    ...told,
+  })
+}
+
 type Checked = { readonly marks: ReadonlyMap<string, Tone> | undefined }
 
 function checked(list: readonly Domain[], given: Status | null): Checked {
@@ -164,12 +188,21 @@ function checked(list: readonly Domain[], given: Status | null): Checked {
     capabilities.flatMap(({ subcapabilities }) => subcapabilities),
     "subcapability",
   )
+  const bare = capabilities.find(({ subcapabilities }) => subcapabilities.length === 0)
+  if (bare !== undefined)
+    wish(
+      "domains",
+      `${quote(bare.name)} has no subcapabilities. Name what it is made of so every capability reads alike.`,
+    )
   const marked = capabilities.filter(({ status }) => status !== undefined && status.trim() !== "")
   if (marked.length === 0) return { marks: undefined }
   if (given === null) refuse("status", "give status with its dimension and categories for the capability statuses")
   if (given.dimension.trim() === "") refuse("status", "name the one status dimension")
   const names = given.categories.map(({ name }) => name.trim())
-  if (names.length < 2) refuse("status", "give two to four status categories")
+  if (names.length < 2)
+    wish("status", "one status category marks no difference. Give two to four, or set status to null.")
+  if (/maturity/iu.test(given.dimension))
+    wish("status", "maturity steps read better in maturity-assessment. Use it, or name another status dimension.")
   if (names.some((name) => name === "") || new Set(names).size !== names.length)
     refuse("status", "give each status category its own name")
   if (new Set(given.categories.map(({ tone }) => tone)).size !== names.length)
@@ -195,7 +228,11 @@ function tileHeight(list: readonly Domain[], width: number, kit: Kit) {
         subcapabilities.map((name) => {
           const { h } = kit.labelSize(name.trim(), "caption", room)
           if (Math.round(h / line) > labels.lines)
-            refuse("domains", `shorten ${name.trim()} to a business name that fits two lines`)
+            advise(
+              "domains",
+              "block-words",
+              `${quote(name.trim())} runs to ${String(Math.round(h / line))} lines, and a subcapability reads best on ${String(labels.lines)} or fewer. Shorten it to a business name.`,
+            )
           return h
         }),
       ),
@@ -421,11 +458,7 @@ export const capabilityMap = defineBlock({
     const { title, subtitle, domains: list, status: given, focus } = input
     const header = chartHeader({ title: title.trim(), subtitle: subtitle.trim() }, kit)
     if (formOf(input) === "poster") {
-      if (!fits(list, poster))
-        refuse(
-          "domains",
-          `the poster fits up to ${String(poster.domains)} domains, ${String(poster.capabilities)} capabilities and ${String(poster.subcapabilities)} subcapabilities, with ${String(poster.rows)} capabilities and subcapabilities in one domain. To fit it, split it into two diagrams by domain`,
-        )
+      countsRead(list, poster, "a poster", splitFix)
       const w = kit.number("{sizing.zonePoster.w}")
       return {
         type: "frame",
@@ -438,7 +471,7 @@ export const capabilityMap = defineBlock({
         children: [header, ...drawing(list, given, focus, w, kit)],
       }
     }
-    if (!fits(list, slide)) refuse("size", "use auto or poster for a larger map")
+    countsRead(list, slide, "a slide", "Use size auto or poster for a larger map.")
     return {
       type: "frame",
       name: "Capability map",

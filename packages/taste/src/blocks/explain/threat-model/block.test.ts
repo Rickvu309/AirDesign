@@ -1,5 +1,6 @@
 import { expect, it } from "vitest"
 import { block, formats, styles } from "../../../index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const deck = { size: formats[0]!.size, theme: styles[0]!.theme }
 const zones = [{ name: "Internet" }, { name: "Shop VPC" }]
@@ -35,16 +36,16 @@ it("refuses a brief without threats and names the close block", () => {
   )
 })
 
-it("needs a STRIDE kind, a target in the drawing and a stated response", () => {
+it("needs a STRIDE kind and a target in the drawing, and notes an unstated response", () => {
   expect(() => block("threat-model", { ...props, threats: [{ ...threats[0], kind: "Fraud" }] }, deck)).toThrow(
     /STRIDE kind/,
   )
   expect(() => block("threat-model", { ...props, threats: [{ ...threats[0], on: "Payments" }] }, deck)).toThrow(
     /pin "Payments"/,
   )
-  expect(() => block("threat-model", { ...props, threats: [{ ...threats[0], response: "Use TLS" }] }, deck)).toThrow(
-    /Mitigate: /,
-  )
+  const vague = notedDraw("threat-model", { ...props, threats: [{ ...threats[0], response: "Use TLS" }] })
+  expect(vague).toMatchObject({ refused: undefined, problems: [] })
+  expect(vague.notes).toEqual([{ field: "threats", code: "block-words", note: expect.stringContaining("Mitigate: ") }])
 })
 
 it("prints no response for a threat without one and pins a crossing threat beside the trust boundary", () => {
@@ -63,4 +64,29 @@ it("keeps every element of a zone on its side of the boundary", () => {
   const line = named(tree, "Trust boundary: Internet | Shop VPC")!.props.box
   expect(named(tree, "DFD node: Shopper")!.props.box.x).toBeLessThan(line.x)
   expect(named(tree, "DFD node: Checkout")!.props.box.x).toBeGreaterThan(line.x)
+})
+
+it("draws one zone with a note, and refuses a fifth threat whose pin overlaps and a seventh element", () => {
+  expect(notedDraw("threat-model", {}).notes).toEqual([])
+  const one = notedDraw("threat-model", {
+    ...props,
+    zones: zones.slice(0, 1),
+    elements: elements.map((each) => ({ ...each, zone: "Internet" })),
+  })
+  expect(one).toMatchObject({ refused: undefined, problems: [] })
+  expect(one.notes).toEqual([{ field: "zones", code: "block-count", note: expect.stringContaining("1 trust zone") }])
+  const five = notedDraw("threat-model", {
+    ...props,
+    threats: Array.from({ length: 5 }, (_, at) => ({ ...threats[0], says: `Fault ${String(at + 1)}` })),
+  })
+  expect(five.notes).toEqual([{ field: "threats", code: "block-count", note: expect.stringContaining("5 threats") }])
+  expect(five.refused).toMatch(/^box: .*overlaps/)
+  const extra = Array.from({ length: 4 }, (_, at) => `Log ${String(at + 1)}`)
+  const seven = notedDraw("threat-model", {
+    ...props,
+    elements: [...elements, ...extra.map((name) => ({ name, type: "store", zone: "Shop VPC" }))],
+    links: [...links, ...extra.map((name) => ({ from: "Checkout", to: name, says: `Row ${name}` }))],
+  })
+  expect(seven.notes).toContainEqual(expect.objectContaining({ note: expect.stringContaining("7 elements") }))
+  expect(seven.refused).toMatch(/^box\.w: .*more room/)
 })

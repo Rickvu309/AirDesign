@@ -1,7 +1,7 @@
-import { BlockPropertyError, filled, items, text, names } from "../../../tree/index.js"
+import { pastMost, BlockPropertyError, filled, items, text, names, advise, counts } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { stageLayout, stageSlide, pathLights, stageFills } from "../../../families/pipelines/index.js"
+import { pathRead, stageLayout, stageSlide, pathLights, stageFills } from "../../../families/pipelines/index.js"
 import type { ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 
@@ -48,40 +48,45 @@ const links = [
 const refuse = (field: string, note: string): never => {
   throw new BlockPropertyError(field, `streaming-pipeline: ${note}`)
 }
+const wish = (field: string, note: string) => advise(field, "block-form", note)
 
 const signature =
   "a partition key, a retention policy, named partitions owned by members of a consumer group, and a window or checkpoint. For batch ingest or lakehouse tiers, use data-pipeline"
 
 const partition = (part: ZonePart) => /\bpartition\b/i.test(part.type)
+const limits = counts({ elements: 10, links: 10 })
+const split = "Split the topic or the consumer group over two slides."
 const times = /\b(event|ingestion|processing)[ -]time\b/i
 
 function checkPolicy(key: string, window: string, checkpoint: string) {
-  if (window === "" && checkpoint === "") refuse("window", `name a window or a checkpoint: ${signature}`)
+  if (window === "" && checkpoint === "") wish("window", `no window or checkpoint is named. Name one: ${signature}.`)
   if (window !== "" && !window.toLowerCase().includes(key.toLowerCase()))
-    refuse("window", `name the record key ${key} the windows group by, such as "5-minute event-time windows by ${key}"`)
+    wish(
+      "window",
+      `the window does not name the record key ${key} it groups by. Add it, such as "5-minute event-time windows by ${key}".`,
+    )
   if (window !== "" && !times.test(window))
-    refuse("window", "say whether the window runs on event time, ingestion time or processing time")
+    wish("window", "the window does not say its time basis. Add event time, ingestion time or processing time.")
   if (checkpoint !== "" && !(/\bstate\b/i.test(checkpoint) && /\b(offsets?|positions?)\b/i.test(checkpoint)))
-    refuse(
+    wish(
       "checkpoint",
-      'name the state and the offsets a restore brings back, such as "Window state and offsets to S3"',
+      'the checkpoint does not name the state and the offsets a restore brings back. Name both, such as "Window state and offsets to S3".',
     )
 }
 
 function mapping(elements: readonly ZonePart[], flows: readonly ZoneLink[], kit: Kit) {
   const partitions = elements.filter(partition)
   const topics = [...new Set(partitions.map(({ layer }) => layer.trim()))]
-  if (partitions.length < 2 || topics.length !== 1)
-    refuse(
-      "elements",
-      `name two or more partitions of one topic, with type Partition and the topic as layer: ${signature}`,
-    )
+  if (topics.length !== 1)
+    refuse("elements", `name the partitions of one topic, with type Partition and the topic as layer: ${signature}`)
+  if (partitions.length < 2)
+    wish("elements", "1 partition is fewer than the 2 this block reads well with. Name each partition of the topic.")
   const most = kit.number("{sizing.streamingPipeline.lanes}")
-  if (partitions.length > most)
-    refuse(
-      "elements",
-      `a slide holds up to ${String(most)} partition lanes: split the topic or the group over two slides`,
-    )
+  pastMost("elements", partitions.length, most, {
+    things: "partitions",
+    reads: "a slide",
+    fix: "Split the topic or the group over two slides.",
+  })
   const owners = partitions.map(({ name }) => {
     const out = flows.filter(({ from }) => from.trim() === name.trim())
     const target = elements.find((part) => out.length === 1 && part.name.trim() === out[0]!.to.trim())
@@ -116,9 +121,18 @@ export const streamingPipeline = defineBlock({
   minimum: { w: "{sizing.streamingPipeline.minimum.w}", h: "{sizing.streamingPipeline.minimum.h}" },
   props: {
     title: filled("Each sessionizer member owns one clickstream partition"),
-    path: names(["clickstream-0", "clickstream-1", "sessionizer-1", "sessionizer-2"], { min: 0, max: 6 }),
-    elements: items(["name", "layer", "type", "technology", "does"], parts, { min: 3, max: 10 }, ["icon"]),
-    links: items(["from", "to", "says", "over"], links, { min: 3, max: 10 }),
+    path: names(["clickstream-0", "clickstream-1", "sessionizer-1", "sessionizer-2"], {
+      min: 0,
+      max: 6,
+      deferMax: true,
+    }),
+    elements: items(
+      ["name", "layer", "type", "technology", "does"],
+      parts,
+      { min: 3, max: limits.elements, deferMax: true },
+      ["icon"],
+    ),
+    links: items(["from", "to", "says", "over"], links, { min: 3, max: limits.links, deferMax: true, least: 1 }),
     key: filled("session_id"),
     retention: filled("7 days"),
     window: text("5-minute event time by session_id"),
@@ -135,10 +149,11 @@ export const streamingPipeline = defineBlock({
   variants: [],
   advice: "Shorten a link label, or split the topic or consumer group over two slides.",
   build: ({ title, path, elements, links, key, retention, window, checkpoint }, kit, _form, width) => {
+    pathRead(path)
     checkPolicy(key.trim(), window.trim(), checkpoint.trim())
-    const stages = new Set(elements.map(({ layer }) => layer.trim()))
     const most = kit.number("{sizing.streamingPipeline.stages}")
-    if (stages.size > most) refuse("elements", `this format holds up to ${String(most)} stages. Split it across slides`)
+    pastMost("elements", elements.length, limits.elements, { things: "parts", reads: "one topic", fix: split })
+    pastMost("links", links.length, limits.links, { things: "links", reads: "one topic", fix: split })
     const roles = mapping(elements, links, kit)
     const notes = new Map([
       [roles.topic, `Topic keyed by ${key.trim()}\nRetention: ${retention.trim()}`],

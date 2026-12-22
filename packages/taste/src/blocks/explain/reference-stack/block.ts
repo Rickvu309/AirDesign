@@ -1,4 +1,4 @@
-import { choice, items, keysOf, text, type Property, quote } from "../../../tree/index.js"
+import { pastMost, choice, items, keysOf, text, type Property, quote, advise } from "../../../tree/index.js"
 import { drawBlock, noPadding, type LayoutFrame, type Place } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { chartHeader, titleMeaning } from "../../../families/charts/index.js"
@@ -37,16 +37,25 @@ function formOf(input: Input) {
 }
 
 function checked({ bands: list, rails }: Input, limits: Limits, form: "slide" | "poster") {
-  const more = form === "slide" ? "use size auto or poster for a larger stack" : "split it into two stacks"
-  if (list.length < least.bands) refuse("bands", `give at least ${String(least.bands)} bands`)
-  if (list.length > limits.bands) refuse("bands", `the ${form} fits up to ${String(limits.bands)} bands; ${more}`)
-  if (rails.length > limits.rails) refuse("rails", `the ${form} fits up to ${String(limits.rails)} rails; ${more}`)
-  const chips = list.flatMap(({ chips }) => chips.map(nameOf))
-  if (chips.length > limits.chips)
-    refuse(
-      "bands",
-      `the ${form} fits up to ${String(limits.chips)} chips; move finer capabilities to a slide per band, or ${more}`,
+  const more = form === "slide" ? "Use size auto or poster for a larger stack." : "Split it into two stacks."
+  const reads = `a ${form}`
+  if (list.length === 0) refuse("bands", "give the bands of the stack")
+  if (list.length < least.bands)
+    advise("bands", "block-count", "one band shows no stack. A reference stack reads best with two or more.")
+  if (rails.length < least.rails)
+    advise(
+      "rails",
+      "block-count",
+      `one rail is fewer than the ${String(least.rails)} a stack reads well with. Add concerns that span every band, or show the bands in a layers block.`,
     )
+  const chips = list.flatMap(({ chips }) => chips.map(nameOf))
+  pastMost("bands", list.length, limits.bands, { things: "bands", reads, fix: more })
+  pastMost("rails", rails.length, limits.rails, { things: "rails", reads, fix: more })
+  pastMost("bands", chips.length, limits.chips, {
+    things: "chips",
+    reads,
+    fix: `Move finer capabilities to a slide per band. ${more}`,
+  })
   const distinct = (names: readonly string[], field: string, kind: string) => {
     const seen = new Set<string>()
     for (const name of names) {
@@ -69,11 +78,11 @@ function checked({ bands: list, rails }: Input, limits: Limits, form: "slide" | 
   distinct(chips, "bands", "chip")
   for (const { name, chips: held } of list) {
     if (held.length === 0) refuse("bands", `give ${name.trim()} at least one capability chip`)
-    if (held.length > limits.across)
-      refuse(
-        "bands",
-        `${name.trim()} holds ${String(held.length)} chips and a band holds ${String(limits.across)} beside ${String(rails.length)} rails; move the finer capabilities to a slide for that band`,
-      )
+    pastMost("bands", held.length, limits.across, {
+      things: `chips in ${quote(name.trim())}`,
+      reads: `a band beside ${String(rails.length)} rails`,
+      fix: "Move the finer capabilities to a slide for that band.",
+    })
   }
 }
 
@@ -394,7 +403,7 @@ export const referenceStack = defineBlock({
     size: choice(sizes, "auto"),
     title: text("Security, governance and operations span every level of the data platform", titleMeaning),
     bands,
-    rails: items(["name"], concerns, { min: least.rails, max: poster.rails, deferMax: true }, ["icon"]),
+    rails: items(["name"], concerns, { min: least.rails, max: poster.rails, deferMax: true, least: 1 }, ["icon"]),
     focus: focusProp,
   },
   variants: [],

@@ -1,6 +1,7 @@
-import { BlockPropertyError, counts, filled, items, names } from "../../../tree/index.js"
+import { BlockPropertyError, counts, filled, items, names, advise, quote } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import {
+  pathRead,
   buildStageBlock,
   lanesInOrder,
   stageFormOf,
@@ -61,6 +62,7 @@ const links = [
 const refuse = (field: string, note: string): never => {
   throw new BlockPropertyError(field, `migration-flow: ${note}`)
 }
+const wish = (field: string, note: string) => advise(field, "block-form", note)
 
 const roles = counts({ stages: 3 })
 const elsewhere =
@@ -71,41 +73,44 @@ const live = (part: ZonePart) => /^live$/i.test(part.type.trim())
 function move(elements: readonly ZonePart[], flows: readonly ZoneLink[]) {
   const stages = [...new Set(elements.map(({ layer }) => layer.trim()))]
   if (stages.length !== roles.stages)
-    refuse(
+    wish(
       "elements",
-      `name three stages in order through elements.layer: the source, the migration or replication tool, then the cloud target. ${elsewhere}`,
+      `${String(stages.length)} stages are given, and a migration reads best with three: the source, the migration or replication tool, then the cloud target. ${elsewhere}.`,
     )
-  const [, middle, target] = stages
+  const target = stages.at(-1)!
   const named = new Map(elements.map((part) => [part.name.trim(), part]))
-  const tools = elements.filter((part) => part.layer.trim() === middle)
-  if (tools.length === 0 || !tools.every(tool))
-    refuse("elements", `set type to Migration tool on every part in ${String(middle)}. ${elsewhere}`)
+  const tools = elements.filter(tool)
+  if (tools.length === 0)
+    wish("elements", `no part has type Migration tool. Set it on the tool that moves the data. ${elsewhere}.`)
   for (const { name, does } of tools)
     if (does.trim() === "")
-      refuse("elements", `name the transfer mode of ${name} in its does, such as "Full load, then sync"`)
+      wish(
+        "elements",
+        `${quote(name)} does not name its transfer mode. Put it in does, such as "Full load, then sync".`,
+      )
   const lanes = [...new Set(elements.map(({ lane }) => lane?.trim() ?? ""))]
   if (lanes.includes("") || lanes.length !== 2)
-    refuse(
+    wish(
       "elements",
-      "put every part in one of two lanes: the replication path first, then the live destination after cutover, such as Before cutover and After cutover",
+      "a cutover reads best in two lanes: the replication path first, then the live destination. Name them, such as Before cutover and After cutover.",
     )
   const destinations = elements.filter(live)
   if (
     destinations.length === 0 ||
-    destinations.some((part) => part.layer.trim() !== target || part.lane?.trim() !== lanes[1])
+    destinations.some((part) => part.layer.trim() !== target || (part.lane?.trim() ?? "") !== lanes.at(-1))
   )
-    refuse(
+    wish(
       "elements",
-      `set type to Live on the destination in service after cutover, in ${String(target)} and the ${String(lanes[1])} lane`,
+      `type Live reads best on the destination in service after cutover. Set it on a part in ${target}, in the last lane.`,
     )
   const cutovers = flows.filter(({ from, to }) => {
     const [source, destination] = [named.get(from.trim()), named.get(to.trim())]
     return source !== undefined && destination !== undefined && live(destination) && !live(source)
   })
   if (cutovers.length === 0 || cutovers.some(({ from }) => named.get(from.trim())?.layer.trim() !== target))
-    refuse(
+    wish(
       "links",
-      `link the replicated target straight down to its live destination in ${String(target)}, and say the action that makes it live, such as "Cutover: repoint app". ${elsewhere}`,
+      `no link shows the replicated target becoming the live destination. Link them in ${target} and say the action, such as "Cutover: repoint app". ${elsewhere}.`,
     )
 }
 
@@ -154,18 +159,19 @@ export const migrationFlow = defineBlock({
   props: {
     size: stageSize,
     title: filled("Oracle serves orders until the app is repointed"),
-    path: names(["orders replica", "orders primary"], { min: 0, max: 6 }),
+    path: names(["orders replica", "orders primary"], { min: 0, max: 6, deferMax: true }),
     elements: items(
       ["name", "layer", "type", "technology", "does"],
       parts,
-      { min: 4, max: poster.elements, deferMax: true },
+      { min: 4, max: poster.elements, deferMax: true, least: 2 },
       ["icon", "lane"],
     ),
-    links: items(["from", "to", "says", "over"], links, { min: 3, max: poster.links, deferMax: true }),
+    links: items(["from", "to", "says", "over"], links, { min: 3, max: poster.links, deferMax: true, least: 1 }),
   },
   variants: [],
   advice: "Shorten a link label or split the move by workload or migration wave.",
   build: (input, kit, _form, width) => {
+    pathRead(input.path)
     move(input.elements, input.links)
     const details = kit.number("{sizing.migrationFlow.details}") > 0
     const elements = input.elements.map((part) => ({

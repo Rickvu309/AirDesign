@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Finding, keysOf, text, counts, quote } from "../../../tree/index.js"
+import { pastMost, advise, BlockPropertyError, type Finding, keysOf, text, counts, quote } from "../../../tree/index.js"
 import { type Branch, branches } from "../../../tree-props.js"
 import { type Child, noPadding, originBox, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
@@ -6,7 +6,7 @@ import { defineBlock } from "../../../families/kit/index.js"
 
 type Placed = { readonly branch: Branch; readonly depth: number; readonly parent: string | undefined }
 
-const rules = counts({ split: 4, levels: 3, leaves: 12, fullSizeLeaves: 8, fullSizeChars: 80 })
+const rules = counts({ split: 4, levels: 3, leaves: 12, fullSizeLeaves: 8, fullSizeChars: 80, deepest: 6 })
 
 const statusWords: Readonly<Record<Finding, string>> = { proven: "Proven", disproven: "Disproven", open: "Open" }
 const tones = { proven: "emphasised", disproven: "muted", open: "default" } as const
@@ -19,10 +19,17 @@ function placed(question: string, tree: readonly Branch[]): readonly Placed[] {
   const all: Placed[] = []
   const walk = (branch: Branch, depth: number, parent: string | undefined) => {
     const kids = branch.children ?? []
-    if (kids.length === 1 || kids.length > rules.split)
-      refuse(
-        `${quote(branch.text)} splits into ${String(kids.length)}; a split takes 2 to ${String(rules.split)} parts`,
+    if (kids.length === 1)
+      advise(
+        "branches",
+        "block-form",
+        `${quote(branch.text)} has one branch, which only restates it. Split it into 2 to ${String(rules.split)} that together cover it, or merge the two.`,
       )
+    pastMost("branches", kids.length, rules.split, {
+      things: `branches under ${quote(branch.text)}`,
+      reads: "a split",
+      fix: "Group the ones that belong together under one branch.",
+    })
     if (kids.length > 0 && branch.status !== undefined)
       refuse(`${quote(branch.text)} has children, so they carry its status; remove its status`)
     if (kids.length === 0 && branch.status === undefined)
@@ -90,48 +97,53 @@ export const issueTree = defineBlock({
   fitWidth: true,
   props: {
     question: text("Why did operating profit fall 12% in Q3?"),
-    branches: branches(
-      [
-        {
-          text: "Revenue fell",
-          children: [
-            { text: "Prices fell: list prices and discounts held", status: "disproven" },
-            {
-              text: "Volume fell",
-              children: [
-                { text: "Fewer customers: active accounts down 9%", status: "proven" },
-                { text: "Each customer ordered less: basket size flat", status: "disproven" },
-              ],
-            },
-            { text: "Mix shifted to cheaper products: premium share held", status: "disproven" },
-          ],
-        },
-        {
-          text: "Costs rose",
-          children: [
-            { text: "Cost of goods rose: supplier invoices due in October", status: "open" },
-            { text: "Operating costs rose: flat at $41M", status: "disproven" },
-          ],
-        },
-      ],
-      rules.levels,
-    ),
+    branches: {
+      ...branches(
+        [
+          {
+            text: "Revenue fell",
+            children: [
+              { text: "Prices fell: list prices and discounts held", status: "disproven" },
+              {
+                text: "Volume fell",
+                children: [
+                  { text: "Fewer customers: active accounts down 9%", status: "proven" },
+                  { text: "Each customer ordered less: basket size flat", status: "disproven" },
+                ],
+              },
+              { text: "Mix shifted to cheaper products: premium share held", status: "disproven" },
+            ],
+          },
+          {
+            text: "Costs rose",
+            children: [
+              { text: "Cost of goods rose: supplier invoices due in October", status: "open" },
+              { text: "Operating costs rose: flat at $41M", status: "disproven" },
+            ],
+          },
+        ],
+        rules.deepest,
+      ),
+      type: branches([], rules.levels).type,
+    },
   },
   variants: [],
   build: ({ question, branches: tree }, kit, _form, width) => {
     if (question.trim() === "")
       throw new BlockPropertyError("question", "issue-tree: ask the question the tree answers")
-    if (tree.length < 2 || tree.length > rules.split)
-      refuse(`the question splits into ${String(tree.length)}; a split takes 2 to ${String(rules.split)} branches`)
+    if (tree.length === 0) refuse("give the question the branches that answer it")
     const all = placed(question, tree)
     const leaves = all.filter(isLeaf)
     const levels = Math.max(...leaves.map(({ depth }) => depth))
     if (levels < 2)
-      refuse(`give every branch its hypotheses: a tree takes 2 to ${String(rules.levels)} levels under the question`)
-    if (leaves.length > rules.leaves)
-      refuse(
-        `the tree has ${String(leaves.length)} leaves; keep ${String(rules.leaves)} at most, or give each branch its own slide`,
+      advise(
+        "branches",
+        "block-form",
+        `the tree has one level; it reads best with 2 to ${String(rules.levels)} under the question. Give each branch its hypotheses, or list the answers.`,
       )
+    const fix = "Give each branch its own slide."
+    pastMost("branches", leaves.length, rules.leaves, { things: "leaves", reads: "an issue tree", fix })
+    pastMost("branches", levels, rules.levels, { things: "levels", reads: "an issue tree", fix })
     const small =
       leaves.length > rules.fullSizeLeaves || leaves.some(({ branch }) => branch.text.length > rules.fullSizeChars)
     const compact =

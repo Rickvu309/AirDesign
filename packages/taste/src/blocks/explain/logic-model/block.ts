@@ -1,8 +1,8 @@
-import { itemOrder, filled, keysOf, list, text, counts } from "../../../tree/index.js"
+import { pastMost, itemOrder, filled, keysOf, list, text, counts } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { gridFrame, originBox } from "../../../tree/index.js"
 
-const rules = counts({ entries: 4, assumptionsRow: 3 })
+const rules = counts({ entries: 4, hardMost: 24, assumptionsRow: 3 })
 const advice = "Keep one model per programme. Use a pipeline for recurring work stages."
 
 const roles = [
@@ -14,7 +14,7 @@ const roles = [
 ] as const
 
 const entries = (fallback: readonly string[]) =>
-  list(filled("Energy advisers"), fallback, rules.entries, `a list of up to four short entries. ${advice}`)
+  list(filled("Energy advisers"), fallback, rules.hardMost, `a list of up to four short entries. ${advice}`)
 
 export const logicModel = defineBlock({
   name: "logic-model",
@@ -39,6 +39,8 @@ export const logicModel = defineBlock({
   variants: [],
   build: (props, kit, _form, width) => {
     const { marker } = props
+    for (const [key, title] of roles)
+      pastMost(key, props[key].length, rules.entries, { things: "entries", reads: title, fix: advice })
     const active = roles.filter(([key]) => key !== "impact" || props.impact.length > 0)
     const assumptions = props.assumptions.trim()
     const planned = 2

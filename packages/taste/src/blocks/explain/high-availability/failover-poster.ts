@@ -1,4 +1,4 @@
-import { quote } from "../../../tree/index.js"
+import { quote, advise } from "../../../tree/index.js"
 import type { LayoutFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { zoneLayout, type ZonePart } from "../../../families/zones/index.js"
@@ -32,7 +32,11 @@ export function failoverPoster(
   const cut = (field: string, reason: string): never => refuse(field, `${reason}. To fit it, ${split}`)
   const empty = parts.find(({ does }) => does.trim() === "")
   if (empty !== undefined)
-    refuse("elements", `give ${quote(empty.name)} a does line, such as ${quote(job)}: poster cards show it`)
+    advise(
+      "elements",
+      "block-form",
+      `${quote(empty.name)} has no does line, and poster cards show one. Give it one, such as ${quote(job)}.`,
+    )
   const onPath = ({ from, to }: ZoneLink) => path.slice(1).some((next, at) => path[at] === from && next === to)
   const unsaid = links.find((link) => onPath(link) && saysOf(link) === "")
   if (unsaid !== undefined)
@@ -58,7 +62,7 @@ export function failoverPoster(
           ...(region === undefined ? {} : { frame: region }),
           links,
           path,
-          limits: { most: Math.max(layers.length, limits.layers), across: limits.across },
+          limits: { most: Math.max(layers.length, limits.layers), across: limits.across, advised: true },
           growth: 1,
           form: "poster",
           emphasisePath: true,

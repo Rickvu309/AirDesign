@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { expect, it } from "vitest"
 
 import { block, formats, lineProblems, problemRules, styles } from "../../../index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const name = "hybrid-connectivity"
 const measure = doom.measureWith({})
@@ -57,17 +58,22 @@ it.each(formats.flatMap(({ name, size }) => styles.map(({ id, theme }) => [`${na
 
 const deck = { theme: styles[0]!.theme, size: formats[0]!.size }
 
-it("names the missing capacity and endpoint", () => {
-  expect(() => block(name, { ...smallest, links: [{ ...primary, over: "Direct Connect" }] }, deck)).toThrow(
-    /bandwidth in Mbps or Gbps.*hub-and-spoke-network.*architecture/,
-  )
+it("notes a link with no bandwidth or no circuit, and refuses a missing endpoint", () => {
+  for (const [over, missing] of [
+    ["Direct Connect", "names no bandwidth"],
+    ["10 Gbps", "names no circuit or tunnel"],
+  ] as const) {
+    const drawn = notedDraw(name, { ...smallest, links: [{ ...primary, over }] })
+    expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+    expect(drawn.notes).toEqual([{ field: "links", code: "block-form", note: expect.stringContaining(missing) }])
+  }
   expect(() => block(name, { ...smallest, path: [primary.from] }, deck)).toThrow(/both gateways on the normal route/)
   expect(() => block(name, { ...smallest, links: [{ ...primary, to: "Cloud workload" }] }, deck)).toThrow(
     /Cloud workload.*terminating gateway/,
   )
 })
 
-it("explains how to name the provider and when to split a slide", () => {
+it("explains how to name the provider and notes more parts and links than a slide reads well with", () => {
   const third = { name: "Equinix DC2", icon: "" }
   expect(() => block(name, { zones: [...nested.zones.slice(0, 2), third] }, deck)).toThrow(
     /two top-level estate zones.*provider location.*over/,
@@ -79,10 +85,26 @@ it("explains how to name the provider and when to split a slide", () => {
     technology: "Ethernet",
     does: "Feeds the router",
   }
-  expect(() => block(name, { elements: [...elements, extra] }, deck)).toThrow(/more than 2 parts.*split it/)
-  expect(() =>
-    block(name, { size: "slide", links: [primary, backup, { ...backup, from: "Core router" }] }, deck),
-  ).toThrow(/use auto or poster for a larger estate/)
+  const crowded = notedDraw(name, { elements: [...elements, extra] })
+  expect(crowded).toMatchObject({ refused: undefined, problems: [] })
+  expect(crowded.notes.map(({ note }) => note)).toEqual([expect.stringContaining("more than the 2 parts")])
+  const pairs = [1, 2, 3, 4].map((at) => ({
+    parts: [
+      { ...elements[0]!, name: `Router ${String(at)}` },
+      { ...elements[2]!, name: `Gateway ${String(at)}` },
+    ],
+    link: { ...primary, from: `Router ${String(at)}`, to: `Gateway ${String(at)}` },
+  }))
+  const many = notedDraw(name, {
+    size: "slide",
+    title: "",
+    elements: pairs.flatMap(({ parts }) => parts),
+    links: pairs.map(({ link }) => link),
+    path: ["Router 1", "Gateway 1"],
+    focus: [],
+  })
+  expect(many).toMatchObject({ refused: undefined, problems: [] })
+  expect(many.notes[0]).toMatchObject({ field: "links", code: "block-count" })
 })
 
 it("asks for the normal link label and the backup condition", () => {

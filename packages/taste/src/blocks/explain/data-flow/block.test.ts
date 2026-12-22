@@ -1,5 +1,6 @@
 import { expect, it } from "vitest"
 import { block, formats, styles } from "../../../index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const deck = { size: formats[0]!.size, theme: styles[0]!.theme }
 const elements = [
@@ -29,7 +30,15 @@ it("requires the expanded process to conserve the parent payload and direction",
 })
 
 it("requires the DFD roles and numbered child processes", () => {
-  expect(() => block("data-flow", { ...props, elements: elements.slice(0, -1) }, deck)).toThrow(/store.*flowchart/)
+  const storeless = notedDraw("data-flow", {
+    ...props,
+    elements: elements.slice(0, -1),
+    childLinks: childLinks.slice(0, 2),
+  })
+  expect(storeless).toMatchObject({ refused: undefined, problems: [] })
+  expect(storeless.notes).toEqual([
+    { field: "elements", code: "block-form", note: expect.stringMatching(/no store.*flowchart/) },
+  ])
   const renumbered = elements.map((node) => (node.number === "2.1" ? { ...node, number: "3.1" } : node))
   expect(() => block("data-flow", { ...props, elements: renumbered }, deck)).toThrow(/number.*2\./)
   expect(() => block("data-flow", { ...props, zones: [{ name: "Public" }] }, deck)).toThrow(/use threat-model/i)
@@ -66,4 +75,35 @@ it("draws four subprocesses and two stores with the same interfaces as the paren
 it("keeps the store read and write separate when they join the same process", () => {
   const reply = { from: "Ledger", to: "Reserve units", says: "Stock rows" }
   expect(() => block("data-flow", { ...props, childLinks: [...childLinks, reply] }, deck)).not.toThrow()
+})
+
+const expansion = (count: number) => {
+  const children = Array.from({ length: count }, (_, at) => ({
+    name: `Child ${String(at + 1)}`,
+    layer: "child",
+    type: "process",
+    number: `2.${String(at + 1)}`,
+  }))
+  return {
+    ...props,
+    elements: [...elements.slice(0, 2), ...children, elements.at(-1)!],
+    childLinks: [
+      { from: "Customer", to: "Child 1", says: "Order lines" },
+      ...children.slice(1).map(({ name }, at) => ({ from: `Child ${String(at + 1)}`, to: name, says: `Step ${name}` })),
+      { from: "Child 1", to: "Ledger", says: "Stock hold" },
+    ],
+  }
+}
+
+it("notes an expansion outside two to four children and refuses one the grid cannot hold", () => {
+  expect(notedDraw("data-flow", {}).notes).toEqual([])
+  for (const [count, note] of [
+    [1, "1 child process is fewer than the 2"],
+    [5, "5 child processes are more than the 4"],
+  ] as const) {
+    const drawn = notedDraw("data-flow", expansion(count))
+    expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+    expect(drawn.notes).toEqual([{ field: "elements", code: "block-count", note: expect.stringContaining(note) }])
+  }
+  expect(notedDraw("data-flow", expansion(7)).refused).toMatch(/^box\.w: .*more room/)
 })

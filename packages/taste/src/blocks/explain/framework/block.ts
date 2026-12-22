@@ -1,4 +1,6 @@
 import {
+  pastMost,
+  advise,
   itemOrder,
   type ListMarker,
   BlockPropertyError,
@@ -72,7 +74,7 @@ export const framework = defineBlock({
         { name: "Legal", findings: "New homes must use low-carbon heat\nMost installs need no planning permission" },
         { name: "Environmental", findings: "Grid carbon falls each year\nOne install saves 2 tonnes of CO2 a year" },
       ],
-      { min: rules.fewest, max: rules.most },
+      { min: rules.fewest, max: rules.most, deferMax: true, least: 1 },
       [],
       "With two elements, compare them side by side; past nine, split the model across two slides by its own grouping or use a table with one row per element",
     ),
@@ -88,13 +90,27 @@ export const framework = defineBlock({
       if (named.indexOf(name) !== at)
         throw new BlockPropertyError("elements", `framework: ${quote(name)} appears twice; give each element one box`)
     })
-    for (const element of given)
-      if (pointsOf(element).length > rules.points)
-        throw new BlockPropertyError(
-          "elements",
-          `framework: ${quote(element.name)} holds ${String(pointsOf(element).length)} findings; keep the ${String(rules.points)} that matter for this subject`,
-        )
-    const columns = given.length === rules.square ? 2 : Math.min(rules.wide, given.length)
+    if (given.length < rules.fewest)
+      advise(
+        "elements",
+        "block-count",
+        `a model of ${String(given.length)} reads thin; a framework reads best with ${String(rules.fewest)} to ${String(rules.most)} elements. Add the missing elements, or compare two side by side.`,
+      )
+    pastMost("elements", given.length, rules.most, {
+      things: "elements",
+      reads: "a framework",
+      fix: "Split the model across two slides by its own grouping, or use a table with one row per element.",
+    })
+    for (const element of [...given, ...(enabler as readonly Element[])])
+      pastMost("elements", pointsOf(element).length, rules.points, {
+        things: `findings in ${quote(element.name)}`,
+        reads: "an element",
+        fix: "Keep the ones that matter for this subject.",
+      })
+    const columns =
+      given.length === rules.square
+        ? 2
+        : Math.min(Math.max(rules.wide, Math.ceil(given.length / rules.wide)), given.length)
     const rows = Math.ceil(given.length / columns)
     const [spanning] = enabler as readonly Element[]
     const keys = keysOf(named, undefined, spanning === undefined ? [] : [spanning.name.trim()])
@@ -109,7 +125,7 @@ export const framework = defineBlock({
             sizing: { w: "fill", h: "hug" },
             columns: Array.from({ length: columns }, () => ({ fr: 1 })),
             rows: Array.from({ length: rows + (spanning === undefined ? 0 : 1) }, () => "hug" as const),
-            gap: "{space.200}",
+            gap: given.length > rules.most ? "{space.150}" : "{space.200}",
           },
           [
             ...given.map((element, at) =>

@@ -1,4 +1,4 @@
-import { BlockPropertyError, counts, filled, items, names, quote } from "../../../tree/index.js"
+import { pastMost, BlockPropertyError, counts, filled, items, names, quote, advise } from "../../../tree/index.js"
 import type { LayoutFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -20,6 +20,7 @@ const advice = "Use threat-model for threats or trust boundaries. Use flowchart 
 function refuse(field: string, message: string): never {
   throw new BlockPropertyError(field, `data-flow: ${message}. ${advice}`)
 }
+const split = "Split the diagram by process, one expansion each."
 const flat = { t: 0, r: 0, b: 0, l: 0 }
 const limits = counts({ parents: 2, children: 4, counterparts: 2, parts: 10, links: 12 })
 const parentNumber = /^[1-9]\d*$/u
@@ -73,22 +74,32 @@ function partsOf(elements: readonly Element[], expand: string) {
   }
   const all = [...parts.values()]
   for (const type of dfdRoles)
-    if (!all.some((part) => part.type === type)) refuse("elements", `include at least one ${type}`)
+    if (!all.some((part) => part.type === type))
+      advise(
+        "elements",
+        "block-form",
+        `the flow has no ${type}. Include one if data comes from, passes through or rests in it. Use flowchart for the order of steps.`,
+      )
   const parent = all.filter(({ layer }) => layer === "parent")
   const child = all.filter(({ layer }) => layer === "child")
   const anchor = parts.get(expand)
   if (anchor?.type !== "process" || anchor.layer !== "parent" || anchor.number === undefined)
     return refuse("expand", "name a numbered parent process to expand")
   const { number } = anchor
-  if (parent.filter(({ type }) => type === "process").length > limits.parents)
-    refuse("elements", "show up to two processes in the parent")
+  const past = (given: number, most: number, things: string) =>
+    pastMost("elements", given, most, { things, reads: "one data flow", fix: split })
+  past(parent.filter(({ type }) => type === "process").length, limits.parents, "processes in the parent")
   const children = child.filter(({ type }) => type === "process")
-  if (children.length < 2 || children.length > limits.children)
-    refuse("elements", "expand the parent process into two to four child processes")
-  if (parent.filter(({ type }) => type === "entity").length > limits.counterparts)
-    refuse("elements", "show up to two external entities")
-  if (all.filter(({ type }) => type === "store").length > limits.counterparts)
-    refuse("elements", "show up to two data stores")
+  if (children.length === 0) refuse("elements", "expand the parent process into its child processes")
+  if (children.length < 2)
+    advise(
+      "elements",
+      "block-count",
+      "1 child process is fewer than the 2 an expansion reads well with. Split it, or leave the expansion out.",
+    )
+  past(children.length, limits.children, "child processes")
+  past(parent.filter(({ type }) => type === "entity").length, limits.counterparts, "external entities")
+  past(all.filter(({ type }) => type === "store").length, limits.counterparts, "data stores")
   for (const part of children)
     if (!part.number?.startsWith(`${number}.`))
       refuse("elements", `number ${quote(part.name)} under ${number}, such as ${number}.1`)
@@ -231,14 +242,20 @@ export const dataFlow = defineBlock({
     elements: items(
       ["name", "type", "layer"],
       orderElements,
-      { min: 0, max: limits.parts },
+      { min: 0, max: limits.parts, deferMax: true },
       ["number", "technology", "does", "icon"],
       advice,
     ),
-    links: items(["from", "to"], orderLinks, { min: 0, max: limits.links }, ["says", "over"], advice),
-    childLinks: items(["from", "to"], orderChildLinks, { min: 0, max: limits.links }, ["says", "over"], advice),
+    links: items(["from", "to"], orderLinks, { min: 0, max: limits.links, deferMax: true }, ["says", "over"], advice),
+    childLinks: items(
+      ["from", "to"],
+      orderChildLinks,
+      { min: 0, max: limits.links, deferMax: true },
+      ["says", "over"],
+      advice,
+    ),
     expand: filled("Fulfil"),
-    path: names(["Fulfil", "Warehouse"], { min: 0, max: limits.parts }),
+    path: names(["Fulfil", "Warehouse"], { min: 0, max: limits.parts, deferMax: true }),
     zones: unsupported("zones"),
     threats: unsupported("threats"),
     steps: unsupported("steps"),
@@ -246,6 +263,9 @@ export const dataFlow = defineBlock({
   variants: [],
   fitWidth: true,
   build: ({ heading, elements, links, childLinks, expand, path }, kit, _form, roomW) => {
+    pastMost("elements", elements.length, limits.parts, { things: "parts", reads: "one data flow", fix: split })
+    pastMost("links", links.length, limits.links, { things: "links", reads: "one level", fix: split })
+    pastMost("childLinks", childLinks.length, limits.links, { things: "links", reads: "one level", fix: split })
     const focus = expand.trim()
     const { parts, parent, child, number } = partsOf(elements, focus)
     const allParentLinks = linksOf(links, "links", parts, focus)

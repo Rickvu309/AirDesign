@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, blockOf, formats, problemRules, styles } from "../../../index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const estimate = doom.measureWith({})
 const { theme } = styles.find(({ id }) => id === "consulting")!
@@ -73,9 +74,13 @@ describe("venn", () => {
 
   it.each([
     ["one set", { sets: [{ name: "Alone" }] }, /statement or a list/],
+    [
+      "a set name past its circle",
+      { sets: [{ name: "Customers who buy online" }, { name: "B" }], zones: [] },
+      /needs \d+ px of width and its zone holds \d+ px.*fewer words/,
+    ],
     ["four sets", { sets: ["A", "B", "C", "D"].map((name) => ({ name })) }, /options table or a scorecard/],
     ["a set named twice", { sets: [{ name: "A" }, { name: "A" }], zones: [] }, /named "A"/],
-    ["a long set name", { sets: [{ name: "Customers who buy online" }, { name: "B" }], zones: [] }, /fewer words/],
     ["a zone of one set", { zones: [{ in: "Buy online", says: "Only" }] }, /two or more of the sets/],
     ["a zone of an unknown set", { zones: [{ in: "Buy online + Phone", says: "Calls" }] }, /two or more of the sets/],
     [
@@ -91,4 +96,25 @@ describe("venn", () => {
   ])("refuses %s, naming the fix", (_, props, note) => {
     expect(refused(props)).toThrow(note)
   })
+})
+
+it.each([
+  [
+    "a set name past twelve characters",
+    { sets: [{ name: "Buy it all online" }, { name: "Phone" }], zones: [] },
+    { field: "sets", code: "block-words", note: /"Buy it all online" has 17 characters/ },
+  ],
+  [
+    "zone words past fourteen characters",
+    { zones: [{ in: "Buy online + Buy in store", says: "Most of our best" }] },
+    { field: "zones", code: "block-words", note: /"Most of our best" has 16 characters/ },
+  ],
+])("notes %s and still draws it", (_, props, note) => {
+  const drawn = notedDraw("venn", props)
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+  expect(drawn.notes).toContainEqual({ ...note, note: expect.stringMatching(note.note) })
+})
+
+it("keeps its sample free of notes", () => {
+  expect(notedDraw("venn", {}).notes).toEqual([])
 })

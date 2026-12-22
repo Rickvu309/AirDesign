@@ -1,4 +1,6 @@
 import {
+  pastMost,
+  advise,
   BlockPropertyError,
   choice,
   filled,
@@ -52,7 +54,7 @@ export const stakeholderMap = defineBlock({
         { name: "Board", group: "Company", stance: "for", influence: "high" },
         { name: "Logistics team", group: "Company", stance: "for", influence: "medium" },
       ],
-      { min: rules.fewest, max: rules.most },
+      { min: rules.fewest, max: rules.most, deferMax: true, least: 1 },
     ),
     links: items(
       ["from", "to", "says"],
@@ -64,7 +66,7 @@ export const stakeholderMap = defineBlock({
         { from: "Local businesses", to: "Highways team", says: "Access" },
         { from: "Logistics team", to: "Highways team", says: "Traffic plan" },
       ],
-      { min: 0, max: rules.links },
+      { min: 0, max: rules.links, deferMax: true },
     ),
   },
   variants: [],
@@ -74,11 +76,20 @@ export const stakeholderMap = defineBlock({
     const twice = names.find((each, at) => names.indexOf(each) !== at)
     if (twice !== undefined) refuse("stakeholders", `${quote(twice)} is named twice; name each stakeholder once`)
     const groups = [...new Set(stakeholders.map(({ group = "" }) => group.trim()))]
-    if (groups.length > rules.groups)
-      refuse(
+    if (names.length < rules.fewest)
+      advise(
         "stakeholders",
-        `the map has ${String(groups.length)} groups; keep ${String(rules.groups)} at most and show a group's stance once, or move the full list to a table`,
+        "block-count",
+        `a map reads best with ${String(rules.fewest)} or more stakeholders; this gives ${String(names.length)}. Add the others who matter to the decision, or state where they stand in a sentence.`,
       )
+    const fix = "Show a group's stance once, or move the full list to a table."
+    pastMost("stakeholders", names.length, rules.most, { things: "stakeholders", reads: "a map", fix })
+    pastMost("stakeholders", groups.length, rules.groups, { things: "groups", reads: "a map", fix })
+    pastMost("links", links.length, rules.links, {
+      things: "links",
+      reads: "a map",
+      fix: "Keep the links that bear on the decision.",
+    })
     const ranks = stakeholders.map(({ group = "" }) => groups.indexOf(group.trim()))
     const rows = ranks.map((rank, at) => ranks.slice(0, at).filter((earlier) => earlier === rank).length)
     const keys = keysOf(names)

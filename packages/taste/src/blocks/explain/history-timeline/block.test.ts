@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, blocks, formats, problemRules, style, styles } from "../../../index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const estimate = doom.measureWith({})
 const { minimum } = blocks().find(({ name }) => name === "history-timeline")!
@@ -100,7 +101,7 @@ describe("the history timeline", () => {
     expect(line.words("Date: Today")).toBe("Nov 2026")
   })
 
-  it("refuses an event after today, events out of order, a guessed date and two events, with the card's advice", () => {
+  it("refuses an event after today, events out of order and a guessed date, with the card's advice", () => {
     const later = refusal({ events: [event("2019", "A"), event("2022", "B"), event("2027", "C")], today: "2026" })
     expect(later.field).toBe("events")
     expect(later.message).toContain("use a timeline for past and planned events")
@@ -110,10 +111,54 @@ describe("the history timeline", () => {
     expect(refusal({ events: [event("May 5th", "A"), event("2018", "B"), event("2020", "C")] }).message).toContain(
       "the period it falls in",
     )
-    expect(refusal({ events: [event("2019", "A"), event("2020", "B")] }).message).toContain("before and after")
     expect(refusal({ today: "" }).field).toBe("today")
     expect(
       refusal({ events: [{ date: "2019", event: "A", change: "" }, event("2020", "B"), event("2021", "C")] }).message,
     ).toContain("what changed")
   })
+})
+
+it.each([
+  [
+    "two events",
+    {
+      today: "2026",
+      events: Array.from({ length: 2 }, (_, at) => ({
+        date: String(2024 + at),
+        event: `Event ${String(at + 1)}`,
+        change: "Up 4%",
+      })),
+    },
+    { field: "events", code: "block-count", note: /two events are thin .* before and after/ },
+  ],
+  [
+    "thirteen events",
+    {
+      today: "2026",
+      events: Array.from({ length: 13 }, (_, at) => ({
+        date: String(2013 + at),
+        event: `Event ${String(at + 1)}`,
+        change: "Up 4%",
+      })),
+    },
+    { field: "events", code: "block-count", note: /13 events are more than the 12 .* eras/ },
+  ],
+])("notes %s and still draws it", (_, props, note) => {
+  const drawn = notedDraw("history-timeline", props)
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+  expect(drawn.notes).toContainEqual({ ...note, note: expect.stringMatching(note.note) })
+})
+
+it("keeps its sample free of notes and refuses by measure what does not fit", () => {
+  expect(notedDraw("history-timeline", {}).notes).toEqual([])
+  expect(
+    notedDraw("history-timeline", {
+      today: "2026",
+      events: Array.from({ length: 40 }, (_, at) => ({
+        date: String(1986 + at),
+        event: `Event ${String(at + 1)}`,
+        change: "Up 4%",
+      })),
+    }).refused,
+  ).toMatch(/^(box|events): /)
 })

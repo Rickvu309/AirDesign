@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import { block, blockOf } from "./catalog/index.js"
 import { styles } from "./variables/index.js"
+import { notedDraw } from "./testing/noted-draw.js"
 import { sampleOf } from "./testing/samples.js"
 import { formats, variablesOf } from "./variables/index.js"
 
@@ -57,11 +58,14 @@ describe("agent-architecture entry stage", () => {
     expect(drawn).not.toContain("Entry")
     expect(drawn).toContain("Inputs")
   })
-  it("refuses a Channel part a brief gives on a 4:3 slide and names the fix", () => {
-    const deck = { theme: styles[0]!.theme, size: formats[1]!.size }
+  it("notes a fourth stage a brief gives on a 4:3 slide and refuses it by the px its columns need", () => {
     const given = blockOf("agent-architecture")!.props.elements!.default as readonly Record<string, string>[]
     const elements = given.map((part) => (part.type === "Channel" ? { ...part, does: "Sends web prompts" } : part))
-    expect(() => block("agent-architecture", { elements }, deck)).toThrow(/use a wide slide, or drop the Channel part/u)
+    const drawn = notedDraw("agent-architecture", { elements }, { size: formats[1]!.size })
+    expect(drawn.notes).toEqual([
+      { field: "elements", code: "block-count", note: expect.stringContaining("4 layers are more than the 3") },
+    ])
+    expect(drawn.refused).toMatch(/^elements: .*need \d+ px/u)
   })
   it("names the memory contents the same on the card and on both links", () => {
     const text = stages(formats[0]!.size).join("\n").replace(/\s+/gu, " ")

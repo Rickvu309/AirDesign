@@ -2,6 +2,7 @@ import { expect, it } from "vitest"
 import { block, formats, styles } from "../../../index.js"
 import { layersOf } from "../../../testing/layers.js"
 import { systemContext } from "./testing/measure.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const theme = styles[0]!.theme
 const wide = formats[0]!
@@ -81,25 +82,42 @@ it("draws every party as a square tile, people as a person symbol, and ink only 
   expect(classic.find(({ name }) => name === "Key")?.chars).toContain("system in scope")
 })
 
-it("refuses a generic relationship without inventing an interaction", () => {
-  expect(() =>
-    block(
-      "system-context",
-      {
-        neighbours: [
-          { name: "Member", kind: "person", description: "Borrows books", direction: "in", interaction: "Uses" },
-          {
-            name: "Catalogue",
-            kind: "system",
-            description: "Lists books",
-            direction: "out",
-            interaction: "Checks stock in",
-          },
-        ],
-      },
-      deck,
-    ),
-  ).toThrow(/neighbours.*intent/i)
+const member = {
+  name: "Member",
+  kind: "person",
+  description: "Borrows books",
+  direction: "in",
+  interaction: "Renews books",
+}
+
+it("notes a generic relationship and a single neighbour, and draws both", () => {
+  expect(notedDraw("system-context", {}).notes).toEqual([])
+  for (const [neighbours, code, said] of [
+    [[member], "block-count", "one neighbour"],
+    [
+      [1, 2, 3, 4].map((at) => ({
+        ...member,
+        name: `Member ${String(at)}`,
+        interaction: at === 1 ? "Uses" : "Renews books",
+      })),
+      "block-form",
+      "intent",
+    ],
+  ] as const) {
+    const drawn = notedDraw("system-context", { path: [], neighbours })
+    expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+    expect(drawn.notes).toEqual([{ field: "neighbours", code, note: expect.stringContaining(said) }])
+  }
+})
+
+it("refuses a relationship with no words and a seventh neighbour", () => {
+  const silent = [
+    { ...member, interaction: "" },
+    { ...member, name: "Librarian" },
+  ]
+  expect(notedDraw("system-context", { path: [], neighbours: silent }).refused).toMatch(/^neighbours/)
+  const seven = Array.from({ length: 7 }, (_, at) => ({ ...member, name: `Member ${String(at)}` }))
+  expect(notedDraw("system-context", { path: [], neighbours: seven }).refused).toContain("2 to 6")
 })
 
 it("draws six neighbours on a wide slide and refuses the same scope in 4:3", () => {

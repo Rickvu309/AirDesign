@@ -1,4 +1,4 @@
-import { BlockPropertyError, filled, items, keysOf, text, counts } from "../../../tree/index.js"
+import { pastMost, advise, BlockPropertyError, filled, items, keysOf, text, counts } from "../../../tree/index.js"
 import { type LayoutFrame, originBox } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { flat } from "../../../families/graphs/index.js"
@@ -42,7 +42,7 @@ export const workedExample = defineBlock({
         { equation: "2y = 4", operation: "Subtract 10 from both sides" },
         { equation: "y = 2", operation: "Divide both sides by 2" },
       ],
-      count,
+      { ...count, deferMax: true, least: 1 },
       [],
       advice,
     ),
@@ -54,6 +54,13 @@ export const workedExample = defineBlock({
     const equation = (name: string, value: string, bold = false) =>
       kit.part("equation", { name, terms: terms(value), size: "body", weight: bold ? "bold" : "regular" })
 
+    pastMost("steps", steps.length, count.max, { things: "steps", reads: "a worked example", fix: advice })
+    if (steps.length < count.min)
+      advise(
+        "steps",
+        "block-count",
+        "one step shows no method. Add the steps between the problem and the result, each with its operation.",
+      )
     const keys = keysOf(steps.map(({ equation }) => equation))
     const rows = steps.map(({ equation: expression, operation }, at): LayoutFrame => {
       const number = at + 1

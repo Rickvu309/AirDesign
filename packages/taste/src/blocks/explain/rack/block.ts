@@ -1,4 +1,4 @@
-import { filled, keysOf, text, whole, type Point } from "../../../tree/index.js"
+import { pastMost, filled, keysOf, text, whole, type Point } from "../../../tree/index.js"
 import type { Child, LayoutFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { type Device, edgeFace, edgeHeight, edgeSubtitle, edgeTitle } from "./sample.js"
@@ -6,7 +6,18 @@ import { type Box, cellsFrame, gridCell, placed, roomOf } from "../../../familie
 import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { fixedFacts } from "../../../tree/index.js"
-import { type Run, checkInput, checked, devices, emptyRuns, most, refuse, spanWords, spread } from "./rack-model.js"
+import {
+  type Run,
+  checkInput,
+  checked,
+  devices,
+  emptyRuns,
+  most,
+  tallest,
+  refuse,
+  spanWords,
+  spread,
+} from "./rack-model.js"
 import { leaderLines } from "./rack-leaders.js"
 import { rowBox } from "../../../families/services/index.js"
 
@@ -227,11 +238,11 @@ function drawing(height: number, list: readonly Device[], room: number, kit: Kit
   if (unlabelled !== undefined)
     refuse("devices", `reserve at least enough units to label ${spanWords(unlabelled)} in place, or leave them empty`)
   const called = items.filter((item) => item.look === "device" && !inside(item))
-  if (called.length > most.callouts)
-    refuse(
-      "devices",
-      `a slide names ${String(most.callouts)} short devices beside the rack: split the elevation by unit range`,
-    )
+  pastMost("devices", called.length, most.callouts, {
+    things: "devices named beside the rack",
+    reads: "a slide",
+    fix: "Split the elevation by unit range.",
+  })
   const calloutH = Math.ceil(
     Math.max(0, ...called.map((item) => kit.labelSize(item.words, "caption", sizes.calloutW).h)),
   )
@@ -241,6 +252,12 @@ function drawing(height: number, list: readonly Device[], room: number, kit: Kit
     kit.number("{sizing.rack.calloutGap}"),
     sizes.h,
   )
+  const short = Math.max(0, ...tops.slice(1).map((top, at) => tops[at]! + calloutH - top))
+  if (short > 0)
+    refuse(
+      "devices",
+      `the ${String(called.length)} names beside the rack are ${String(Math.ceil(short))} px too close to read: shorten them, or split the elevation by unit range`,
+    )
   const children: Child[] = [
     ...frameLines(height, sizes, kit),
     ...scale(height, sizes, kit),
@@ -295,7 +312,7 @@ export const rack = defineBlock({
     title: text(edgeTitle, titleMeaning),
     subtitle: text(edgeSubtitle, subtitleMeaning),
     face: filled(edgeFace, "the rack face drawn, such as Front or Rear"),
-    height: whole(edgeHeight, most.units),
+    height: { ...whole(edgeHeight, tallest), type: whole(edgeHeight, most.units).type },
     devices,
     focus: text(
       "",

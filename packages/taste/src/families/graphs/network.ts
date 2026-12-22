@@ -1,4 +1,4 @@
-import { BlockPropertyError, filled, keysOf, quote } from "../../tree/index.js"
+import { advise, BlockPropertyError, filled, keysOf, quote } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
 import type { LayoutFrame } from "../../tree/index.js"
 
@@ -45,7 +45,13 @@ export function networkRules(block: string, advice: string) {
     if (listed.some((rank, at) => rank !== rankNames[at]))
       refuse(field, "number occupied ranks consecutively from 1 to 4")
     const rows = listed.map((rank) => [...items.values()].filter((item) => item.rank === rank))
-    if (rows.some((row) => row.length > across)) refuse(field, `use at most ${String(across)} items in a rank`)
+    const widest = Math.max(...rows.map((row) => row.length))
+    if (widest > across)
+      advise(
+        field,
+        "block-count",
+        `${String(widest)} items in one rank are more than the ${String(across)} a rank reads well with. ${advice}`,
+      )
     return rows
   }
 

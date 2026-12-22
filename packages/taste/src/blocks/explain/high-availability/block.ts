@@ -1,4 +1,4 @@
-import { BlockPropertyError, choice, counts, items, names, text, quote } from "../../../tree/index.js"
+import { pastMost, BlockPropertyError, choice, counts, items, names, text, quote, advise } from "../../../tree/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { failoverPoster } from "./failover-poster.js"
@@ -58,10 +58,18 @@ function availability(
   if (zones.length < 2) refuse("zones", "give two availability zones that mirror the same parts, or use architecture")
   const region = zones.find((name) => regional.test(name))
   if (region !== undefined)
-    refuse("zones", `${region} names a region: for regions failing over, use multi-region-failover`)
+    advise(
+      "zones",
+      "block-form",
+      `${quote(region)} names a region. A multi-region-failover block shows regions failing over better.`,
+    )
   const cell = zones.find((name) => cellular.test(name))
   if (cell !== undefined)
-    refuse("zones", `${cell} names a cell: for failures contained by routing keys, use cell-architecture`)
+    advise(
+      "zones",
+      "block-form",
+      `${quote(cell)} names a cell. A cell-architecture block shows failures contained by routing keys better.`,
+    )
   if (!zones.includes(lost))
     refuse("lost", `name the failed zone, one of ${zones.join(", ")}, so the drawing shows what survives`)
   const banded = elements.filter((part) => zoneOf(part) !== "")
@@ -154,7 +162,16 @@ export const highAvailability = defineBlock({
     const zones = raw.map((zone) => zone.trim())
     const failed = lost.trim()
     const onPoster = formOf(input) === "poster"
-    if (!onPoster && !fitsSlide({ ...input, zones })) refuse("size", "use auto or poster for a larger system")
+    const most = onPoster ? poster : limits
+    const told = onPoster
+      ? { reads: "a poster", fix: "Split the tiers over two diagrams and repeat the load balancer in both." }
+      : { reads: "a slide", fix: "Use size auto or poster for a larger system." }
+    const layers = new Set(elements.map(({ layer }) => layer.trim())).size
+    pastMost("zones", zones.length, most.zones, { things: "zones", ...told })
+    pastMost("elements", layers, most.layers, { things: "layers", ...told })
+    pastMost("elements", elements.length, most.parts, { things: "parts", ...told })
+    pastMost("links", links.length, most.links, { things: "links", ...told })
+    pastMost("path", path.length, most.path, { things: "parts on the path", ...told })
     availability(elements, zones, links, path, failed)
     if (!onPoster && elements.filter((part) => zoneOf(part) === "").length > 1)
       refuse(
@@ -163,16 +180,6 @@ export const highAvailability = defineBlock({
       )
     const drawn = (zone: string) => (zone === failed ? lostName(zone) : zone)
     if (onPoster) {
-      const layers = new Set(elements.map(({ layer }) => layer.trim())).size
-      const cut = (field: string, note: string) =>
-        refuse(
-          field,
-          `${note}. To fit it, split it into two diagrams, one per group of tiers, and repeat the load balancer in both`,
-        )
-      if (zones.length > poster.zones) cut("zones", `the poster takes up to ${String(poster.zones)} zones`)
-      if (layers > poster.layers) cut("elements", `the poster takes up to ${String(poster.layers)} layers`)
-      if (elements.length > poster.parts) cut("elements", `the poster takes up to ${String(poster.parts)} parts`)
-      if (links.length > poster.links) cut("links", `the poster takes up to ${String(poster.links)} links`)
       return failoverPoster(
         {
           name: "High availability poster",
@@ -192,7 +199,10 @@ export const highAvailability = defineBlock({
         kit,
       )
     }
-    const width = room ?? kit.number("{layout.region.body.w}")
+    const width = Math.max(
+      kit.number("{sizing.highAvailability.minimum.w}"),
+      room ?? kit.number("{layout.region.body.w}"),
+    )
     const titled = title.trim() !== ""
     const gap = kit.number("{gap.group}")
     const above = titled ? Math.ceil(kit.labelSize(`**${title.trim()}**`, "body", width).h) + gap : 0

@@ -3,6 +3,7 @@ import { expect, it } from "vitest"
 
 import { block, formats, lineProblems, problemRules, styles } from "../../../index.js"
 import { layersOf } from "../../../testing/layers.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const measure = doom.measureWith({})
 const start = { name: "CardPayment", operations: "+charge(sum: Money): Receipt" }
@@ -23,17 +24,27 @@ it("draws UML marks and visibility in place with no key", () => {
     }
 })
 
-it("refuses records and plain associations with a pointer to entity-relationship", () => {
+it("notes records and plain associations with a pointer to entity-relationship", () => {
   const classifiers = [
     { name: "Customer", attributes: "id: UUID" },
     { name: "Order", attributes: "id: UUID" },
   ]
   const links = [{ from: "Customer", to: "Order", kind: "association" }]
   const deck = { theme: styles[0]!.theme, size: formats[0]!.size }
-  expect(() => block("class-diagram", { classifiers, links }, deck)).toThrow(/operation signature.*entity-relationship/)
-  expect(() => block("class-diagram", { classifiers: [start, end], links: [] }, deck)).toThrow(
-    /typed UML.*entity-relationship/,
-  )
+  for (const props of [
+    { classifiers, links },
+    { classifiers: [start, end], links: [] },
+  ]) {
+    const drawn = notedDraw("class-diagram", props)
+    expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+    expect(drawn.notes).toEqual([
+      {
+        field: "classifiers",
+        code: "block-form",
+        note: expect.stringMatching(/operation signature.*typed UML.*entity-relationship/),
+      },
+    ])
+  }
   expect(() =>
     block(
       "class-diagram",
@@ -98,4 +109,28 @@ it.each([
       expect(lineProblems(fold, layers, "all")).toEqual([])
       expect(doom.layoutProblems(fold, slides, measure, problemRules)).toEqual([])
     }
+})
+
+const classes = (count: number, attributes: number) => ({
+  path: [],
+  classifiers: Array.from({ length: count }, (_, at) => ({
+    name: `C${String(at + 1)}`,
+    operations: "+run(): Int",
+    attributes: Array.from({ length: attributes }, (_, field) => `+a${String(field)}: Int`).join("\n"),
+  })),
+  links: [{ from: "C1", to: "C2", kind: "composition" }],
+})
+
+it("draws a long classifier with a note and refuses a third row in px", () => {
+  expect(notedDraw("class-diagram", {}).notes).toEqual([])
+  const long = notedDraw("class-diagram", classes(2, 9))
+  expect(long).toMatchObject({ refused: undefined, problems: [] })
+  expect(long.notes).toContainEqual({
+    field: "classifiers",
+    code: "block-count",
+    note: expect.stringContaining('"C1" has 10 member lines'),
+  })
+  const many = notedDraw("class-diagram", classes(7, 1))
+  expect(many.notes).toContainEqual(expect.objectContaining({ note: expect.stringContaining("7 classifiers") }))
+  expect(many.refused).toMatch(/^box: .*px of height/)
 })

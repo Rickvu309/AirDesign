@@ -1,4 +1,4 @@
-import { BlockPropertyError, choice, counts, items, names, quote, text } from "../../../tree/index.js"
+import { pastMost, BlockPropertyError, choice, counts, items, names, quote, text, advise } from "../../../tree/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { hubPoster, poster } from "./hub-and-spoke-network-poster.js"
@@ -66,12 +66,20 @@ function network(
   links: readonly ZoneLink[],
   path: readonly string[],
   route: string,
-  most: number,
+  onPoster: boolean,
 ) {
+  const most = onPoster ? poster : limits
+  const told = onPoster
+    ? { reads: "a poster", fix: "Split the spokes over two diagrams and repeat the hub in both." }
+    : { reads: "a slide", fix: "Use size auto or poster for a larger network." }
   const layers = [...new Set(elements.map(({ layer }) => layer.trim()))]
   const close = [...layers, ...elements.map(zoneOf)].find((name) => onPremises.test(name))
   if (close !== undefined)
-    refuse("elements", `${close} is on premises: for links to on-premises sites, use hybrid-connectivity`)
+    advise(
+      "elements",
+      "block-form",
+      `${quote(close)} is on premises. A hybrid-connectivity block shows links to on-premises sites better.`,
+    )
   if (layers.length !== limits.layers)
     refuse(
       "elements",
@@ -97,11 +105,9 @@ function network(
   const spokes = [...new Set(spokeParts.map(zoneOf))]
   if (spokes.length < 2)
     refuse("elements", "name at least two spoke networks; for a generic hub with no network content, use hub-and-spoke")
-  if (spokes.length > most)
-    refuse(
-      "elements",
-      `a ${most === limits.spokes ? "slide" : "poster"} takes up to ${String(most)} spokes, not ${String(spokes.length)}: split it`,
-    )
+  pastMost("elements", spokes.length, most.spokes, { things: "spokes", ...told })
+  pastMost("elements", elements.length, most.parts, { things: "parts", ...told })
+  pastMost("links", links.length, most.links, { things: "links", ...told })
   const spokeOf = new Map(spokeParts.map((each) => [each.name, zoneOf(each)]))
   for (const spoke of spokes)
     if (
@@ -170,14 +176,7 @@ export const hubAndSpokeNetwork = defineBlock({
   build: (input, kit) => {
     const { title, elements, links, path, route } = input
     const onPoster = formOf(input) === "poster"
-    if (!onPoster && !fitsSlide(input)) refuse("size", "use auto or poster for a larger network")
-    const { hub, spokes, source } = network(
-      elements,
-      links,
-      path,
-      route.trim(),
-      onPoster ? poster.spokes : limits.spokes,
-    )
+    const { hub, spokes, source } = network(elements, links, path, route.trim(), onPoster)
     if (onPoster)
       return hubPoster({ title, elements, links, path, route: route.trim(), hub, spokes, source }, refuse, kit)
     const { child } = zoneLayout(
@@ -187,7 +186,7 @@ export const hubAndSpokeNetwork = defineBlock({
         zones: [{ name: hub, icon: "" }, ...spokes.map((name) => ({ name, icon: "" }))],
         links,
         path,
-        limits: { most: limits.layers, across: limits.across },
+        limits: { most: limits.layers, across: limits.across, advised: true },
         growth: kit.number("{sizing.hubAndSpokeNetwork.growth}"),
         neighboursOnly: true,
         routing: "lanes",

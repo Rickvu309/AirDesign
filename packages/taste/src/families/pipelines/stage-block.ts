@@ -1,4 +1,4 @@
-import { type Child, choice } from "../../tree/index.js"
+import { pastMost, type Child, choice, counts } from "../../tree/index.js"
 import { type LayoutFrame, noPadding } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
 import type { StageLayoutInput } from "./stage-layout.js"
@@ -56,6 +56,15 @@ function fits({ elements, links }: Pick<StageInput, "elements" | "links">, limit
   )
 }
 
+function countsRead(
+  { elements, links }: Pick<StageInput, "elements" | "links">,
+  most: Limits,
+  told: { readonly reads: string; readonly fix: string },
+) {
+  pastMost("elements", elements.length, most.elements, { things: "parts", ...told })
+  pastMost("links", links.length, most.links, { things: "links", ...told })
+}
+
 export function stageFormOf(slide: Limits) {
   return (input: Pick<StageInput, "size" | "elements" | "links">) => {
     if (input.size === "poster") return "poster"
@@ -71,13 +80,13 @@ function posterOf(spec: StageBlock, { title, elements, links, path }: StageInput
   const { refuse, poster } = spec
   const stages = [...new Set(elements.map(({ layer }) => layer.trim()))]
   const split = (field: string, note: string): never => refuse(field, `${note}. ${spec.splitBy(stages)}`)
-  if (!fits({ elements, links }, poster))
-    split(
-      "size",
-      `the poster fits up to ${String(poster.stages)} stages, ${String(poster.across)} parts in a stage and ${String(poster.elements)} parts`,
-    )
+  countsRead({ elements, links }, poster, { reads: "a poster", fix: `${spec.splitBy(stages)}.` })
   const zones = stages.length + new Set(elements.flatMap(({ lane }) => (lane?.trim() ? [lane.trim()] : []))).size
-  if (zones > poster.zones) split("elements", `the poster fits up to ${String(poster.zones)} stages and lanes together`)
+  pastMost("elements", zones, poster.zones, {
+    things: "stages and lanes together",
+    reads: "a poster",
+    fix: `${spec.splitBy(stages)}.`,
+  })
   return stagePosterPage(
     {
       name: spec.frame,
@@ -107,6 +116,16 @@ export function lanesInOrder(elements: readonly ZonePart[], into: (lane: string)
   })
 }
 
+const longest = counts({ path: 6 })
+
+export function pathRead(path: readonly string[]): void {
+  pastMost("path", path.length, longest.path, {
+    things: "names in path",
+    reads: "one lit relationship",
+    fix: "Name only the parts the title is about.",
+  })
+}
+
 export function pathLights(
   path: readonly string[] | undefined,
   elements: readonly ZonePart[],
@@ -125,7 +144,7 @@ export function pathLights(
 export function buildStageBlock(spec: StageBlock, input: StageInput, kit: Kit, width?: number): LayoutFrame {
   const { title, elements, links } = input
   if (stageFormOf(spec.slide)(input) === "poster") return posterOf(spec, input, kit)
-  if (!fits(input, spec.slide)) spec.refuse("size", "use auto or poster for a larger system")
+  countsRead(input, spec.slide, { reads: "a slide", fix: "Use size auto or poster for a larger system." })
   const body = kit.number("{layout.region.body.w}")
   const w = Math.min(body, Math.max(kit.number(spec.minimum.w), width ?? body))
   const compact = spec.compact !== undefined && kit.number(spec.compact) > 0

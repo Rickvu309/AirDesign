@@ -3,6 +3,7 @@ import { expect, it } from "vitest"
 
 import { block, formats, styles } from "../../../index.js"
 import { layersOf } from "../../../testing/layers.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const name = "five-forces"
 const wide = formats.find(({ name }) => name === "wide")!
@@ -73,14 +74,11 @@ it.each(styles)("fits two evidence points for every force in $id at the wide min
   expect(() => block(name, evidence, { theme, size: wide.size, room: { w: 1580, h: 580 } })).not.toThrow()
 })
 
-it("draws two points only in a wide box and refuses more evidence with a property and an alternative", () => {
+it("draws two points only in a wide box and names the width it needs", () => {
   const two = "Fare alerts\nNo change fees"
   expect(() => nodesOf({ buyers: two }, wide, { w: 1580, h: 580 })).not.toThrow()
   expect(() => nodesOf({ buyers: two }, standard)).toThrow(/one point per force.*supporting slide/i)
   expect(() => nodesOf({ buyers: two }, wide, { w: 1157, h: 666 })).toThrow(/1580/)
-  expect(() => nodesOf({ buyers: `${two}\nThree-way bids` })).toThrow(
-    expect.objectContaining({ field: "buyers", message: expect.stringMatching(/one-force evidence slide/) }),
-  )
 })
 
 it("refuses a moderate rating and asks for a decision based on the driver", () => {
@@ -100,4 +98,21 @@ it("distinguishes the strongest force among the strong assessments", () => {
   expect(words.get("Threat of substitutes rating")).toBe("Weak: Few direct rail routes")
   expect(words.get("Buyer power rating")).toBe("Strong (highest): Low switching costs")
   expect([...words.values()].filter((text) => text?.includes("(highest)"))).toHaveLength(1)
+})
+
+it.each([
+  [
+    "a third point on a force",
+    { buyers: "Fare alerts\nNo change fees\nThree-way bids" },
+    { field: "buyers", code: "block-count", note: /3 points are more than the 2 .* one-force evidence slide/ },
+  ],
+])("notes %s and still draws it", (_, props, note) => {
+  const drawn = notedDraw("five-forces", props)
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+  expect(drawn.notes).toContainEqual({ ...note, note: expect.stringMatching(note.note) })
+})
+
+it("keeps its sample free of notes and refuses by measure what does not fit", () => {
+  expect(notedDraw("five-forces", {}).notes).toEqual([])
+  expect(notedDraw("five-forces", { buyers: "One\nTwo\nThree\nFour\nFive" }).refused).toMatch(/^box: .*px/)
 })

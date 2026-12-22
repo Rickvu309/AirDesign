@@ -1,8 +1,10 @@
 import { textLayer } from "../../../parts/index.js"
-import { BlockPropertyError, type Item, items, keysOf, quote } from "../../../tree/index.js"
+import { pastMost, BlockPropertyError, counts, type Item, items, keysOf, quote } from "../../../tree/index.js"
 import { drawBlock, type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
+
+const rules = counts({ most: 16, columns: 2, crowded: 3 })
 
 type Shortcut = Item<"group" | "action" | "keys">
 
@@ -124,9 +126,14 @@ function groupsOf(shortcuts: readonly Shortcut[]) {
 function columnsOf<T extends { readonly shortcuts: readonly unknown[] }>(groups: readonly T[]) {
   if (groups.length === 1) return [groups]
   const total = groups.reduce((sum, { shortcuts }) => sum + shortcuts.length, 0)
+  const crowded = total > rules.most
+  const columns = Array.from({ length: crowded ? rules.crowded : rules.columns }, (): T[] => [])
   let filled = 0
-  const split = groups.findIndex(({ shortcuts }) => (filled += shortcuts.length) >= total / 2) + 1
-  return [groups.slice(0, split), groups.slice(split)]
+  for (const group of groups) {
+    columns[Math.floor((filled * columns.length) / total)]!.push(group)
+    filled += group.shortcuts.length
+  }
+  return crowded ? columns.filter((column) => column.length > 0) : columns
 }
 
 function groupFrame(
@@ -181,11 +188,16 @@ export const keyboardShortcuts = defineBlock({
         { group: "Formulas", action: "Cycle reference types", keys: "F4" },
         { group: "Formulas", action: "Recalculate all workbooks", keys: "F9" },
       ],
-      { min: 1, max: 16 },
+      { min: 1, max: rules.most, deferMax: true },
     ),
   },
   variants: [],
   build: ({ shortcuts }, kit) => {
+    pastMost("shortcuts", shortcuts.length, rules.most, {
+      things: "shortcuts",
+      reads: "a slide",
+      fix: "Keep the ones people use most, or give each task its own slide.",
+    })
     const groups = groupsOf(shortcuts)
     const groupKeys = keysOf(groups.map(({ name }) => name))
     const actionKeys = keysOf(shortcuts.map(({ action }) => action))
@@ -202,7 +214,11 @@ export const keyboardShortcuts = defineBlock({
     )
     return rowFrame(
       "Keyboard shortcuts",
-      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{space.1200}" },
+      {
+        box: originBox("{layout.region.body.w}", 0),
+        sizing: { w: "fixed", h: "hug" },
+        gap: shortcuts.length > rules.most ? "{gap.section}" : "{space.1200}",
+      },
       columns,
     )
   },

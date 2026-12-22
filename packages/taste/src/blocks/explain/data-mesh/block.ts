@@ -1,4 +1,4 @@
-import { choice, items, text } from "../../../tree/index.js"
+import { pastMost, choice, items, text, quote } from "../../../tree/index.js"
 import type { LayoutFrame } from "../../../tree/index.js"
 import {
   retailElements,
@@ -15,6 +15,7 @@ import { defineBlock } from "../../../families/kit/index.js"
 import { drawBand, drawWires, drawZone, sizesOf, type Wire } from "./data-mesh-draw.js"
 import { type Plan, posterPlan, slidePlan } from "./data-mesh-forms.js"
 import {
+  drawsOnSlide,
   fitsSlide,
   hubAndSpoke,
   type Mesh,
@@ -92,12 +93,21 @@ function formOf(input: Input) {
 function planOf(input: Input, kit: Kit): { readonly mesh: Mesh; readonly plan: Plan } {
   const mesh = meshFor(input)
   const form = formOf(input)
+  const most = form === "poster" ? poster : slide
+  const told =
+    form === "poster"
+      ? { reads: "a poster", fix: "Split the mesh by domain over two diagrams." }
+      : { reads: "a slide", fix: "Use size auto or poster for a larger mesh." }
+  pastMost("elements", mesh.platform.parts.length, most.platform, { things: "platform parts", ...told })
+  for (const { name, parts } of mesh.consumers)
+    pastMost("elements", parts.length, most.consumers, { things: `consumers in ${quote(name)}`, ...told })
   if (form === "poster") {
+    pastMost("elements", input.elements.length, poster.parts, { things: "parts", ...told })
     const problem = posterProblem(mesh)
     if (problem !== undefined) refuse("elements", `${problem}. To fit it, split it into two diagrams`)
     return { mesh, plan: posterPlan(mesh, kit, meshSizes(kit, true)) }
   }
-  if (!fitsSlide(mesh))
+  if (!drawsOnSlide(mesh))
     refuse(
       "size",
       `a slide draws ${String(slide.domains)} domains, one each side of the catalogue, and consumers that read one side; use auto or poster`,
@@ -162,13 +172,13 @@ export const dataMesh = defineBlock({
     elements: items(
       ["name", "layer", "type", "technology", "does"],
       retailElements,
-      { min: 0, max: 2 * poster.parts },
+      { min: 0, max: 2 * poster.parts, deferMax: true },
       ["icon"],
     ),
-    zones: items(["name", "icon"], retailZones, { min: 0, max: 2 * poster.zones }, ["within"]),
-    links: items(["from", "to", "over"], retailLinks, { min: 0, max: 2 * poster.parts }, ["says"]),
-    products: items(["name", "owner", "port"], retailProducts, { min: 0, max: 2 * poster.domains }),
-    consumers: items(["name", "owner"], retailConsumers, { min: 0, max: 2 * poster.consumers }),
+    zones: items(["name", "icon"], retailZones, { min: 0, max: 2 * poster.zones, deferMax: true }, ["within"]),
+    links: items(["from", "to", "over"], retailLinks, { min: 0, max: 2 * poster.parts, deferMax: true }, ["says"]),
+    products: items(["name", "owner", "port"], retailProducts, { min: 0, max: 2 * poster.domains, deferMax: true }),
+    consumers: items(["name", "owner"], retailConsumers, { min: 0, max: 2 * poster.consumers, deferMax: true }),
     focus: text(
       "",
       "the product whose reads to light, by name; empty lights every read through a port, none lights nothing",

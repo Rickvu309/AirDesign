@@ -1,4 +1,12 @@
-import { type Child, drawBlock, fixedFacts, noPadding, originBox, type TemplateNode } from "../../../tree/index.js"
+import {
+  BlockPropertyError,
+  type Child,
+  drawBlock,
+  fixedFacts,
+  noPadding,
+  originBox,
+  type TemplateNode,
+} from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { textLayer } from "../../../parts/index.js"
 import {
@@ -203,11 +211,14 @@ export function failoverSlide(
         2 * pad,
     ),
   )
-  const widthOf = (part: ZonePart) =>
-    Math.min(
-      Math.floor(column) - between,
-      Math.max(wideOf(part), Math.floor(column) - kit.number("{sizing.highAvailability.gap}")),
+  const most = Math.floor(column) - between
+  if (most < memberTile)
+    throw new BlockPropertyError(
+      "box",
+      `high-availability: ${String(roleCount)} tiers and their link labels need ${String(fieldX + roleCount * (between + memberTile))} px of width and the slide has ${String(Math.floor(width))} px. Shorten the labels, or use size auto or poster`,
     )
+  const widthOf = (part: ZonePart) =>
+    Math.min(most, Math.max(wideOf(part), Math.floor(column) - kit.number("{sizing.highAvailability.gap}")))
   const cardH = besides
     ? Math.max(...zoned.map((part) => serviceHeight(kit, wordsOf(part), form, widthOf(part))))
     : memberTile + textH

@@ -1,9 +1,19 @@
-import { BlockPropertyError, type Item, items, keysOf, text, counts, quote } from "../../../tree/index.js"
+import {
+  pastMost,
+  advise,
+  BlockPropertyError,
+  type Item,
+  items,
+  keysOf,
+  text,
+  counts,
+  quote,
+} from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { columnFrame, originBox, rowFrame } from "../../../tree/index.js"
 
-const rules = counts({ causes: 5, listed: 9 })
+const rules = counts({ fewest: 2, causes: 5 })
 
 type Cause = Item<"name" | "evidence" | "role">
 
@@ -23,7 +33,12 @@ function checkCauses(causes: readonly Cause[], effect: string): void {
   if (twice !== undefined) refuse("causes", `two causes are named ${quote(twice)}; give each cause its own name`)
   const odd = causes.find(({ role }) => !roles.includes(role))
   if (odd !== undefined) refuse("causes", `${odd.name} must be a main or a contributing cause, not ${quote(odd.role)}`)
-  if (!causes.some(({ role }) => role === "main")) refuse("causes", "name at least one main cause")
+  if (!causes.some(({ role }) => role === "main"))
+    advise(
+      "causes",
+      "block-form",
+      "every cause is contributing, so none stands out. Mark the cause that did most as main.",
+    )
 }
 
 function ordered(causes: readonly Cause[]): readonly Cause[] {
@@ -91,15 +106,21 @@ export const causeAndEffect = defineBlock({
           role: "contributing",
         },
       ],
-      { min: 2, max: rules.listed },
+      { min: rules.fewest, max: rules.causes, deferMax: true, least: 1 },
     ),
   },
   variants: [],
   build: ({ effect, causes }, kit) => {
-    if (causes.length > rules.causes)
-      refuse(
+    pastMost("causes", causes.length, rules.causes, {
+      things: "causes",
+      reads: "one argument",
+      fix: "Group them under fewer named causes and give each its evidence, or split the argument across two slides.",
+    })
+    if (causes.length < rules.fewest)
+      advise(
         "causes",
-        `${String(causes.length)} causes are too many to argue at once: group them under ${String(rules.causes)} named causes at most and give each its evidence, or split the argument across two slides`,
+        "block-count",
+        "one cause makes a thin argument. Add the other causes, or state the cause and its effect in a sentence.",
       )
     checkCauses(causes, effect)
     const shown = ordered(causes)

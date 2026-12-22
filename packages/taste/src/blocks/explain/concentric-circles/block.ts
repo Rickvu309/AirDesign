@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Item, items, keysOf, text, counts, quote } from "../../../tree/index.js"
+import { pastMost, BlockPropertyError, type Item, items, keysOf, text, counts, quote } from "../../../tree/index.js"
 import { type Child, columnFrame, noPadding, originBox } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -15,6 +15,13 @@ const refuse = (field: string, note: string): never => {
   throw new BlockPropertyError(field, `concentric-circles: ${note}`)
 }
 
+function sizeOf(kit: Kit, at: number, count: number) {
+  if (count <= rules.most) return sizes[at]!
+  const core = kit.number("{sizing.ring.4}")
+  const widest = kit.number("{sizing.ring.1}") + kit.number("{space.600}")
+  return core + ((widest - core) * (count - 1 - at)) / (count - 1)
+}
+
 function ring(
   kit: Kit,
   rings: readonly Ring[],
@@ -27,11 +34,12 @@ function ring(
   const lit = name.trim() === focus
   const words = [`**${name.trim()}**`, ...(valued ? [value.trim() === "" ? notEstimated : value.trim()] : [])]
   const core = at === rings.length - 1
+  const size = sizeOf(kit, at, rings.length)
   return kit.part(
     "set",
-    { name: `Ring: ${keys[at]!}`, emphasis: lit ? "emphasised" : "default" },
+    { name: `Ring: ${keys[at]!}`, emphasis: lit ? "emphasised" : rings.length > rules.most ? "muted" : "default" },
     {
-      box: originBox(sizes[at]!, sizes[at]!),
+      box: originBox(size, size),
       sizing: { w: "fixed", h: "fixed" },
       layout: {
         mode: "column",
@@ -75,7 +83,7 @@ export const concentricCircles = defineBlock({
         { name: "Fleet leasing", value: "£3.1bn" },
         { name: "Small fleets", value: "£0.9bn" },
       ],
-      { min: rules.fewest, max: rules.most },
+      { min: rules.fewest, max: rules.most, deferMax: true },
       ["value"],
       "One ring holds nothing inside it: show the figure as a KPI or a statement. Past four rings, merge neighbouring levels or use a pyramid or layers",
     ),
@@ -87,6 +95,11 @@ export const concentricCircles = defineBlock({
     named.forEach((name, at) => {
       if (name === "") refuse("rings", "name every ring")
       if (named.indexOf(name) !== at) refuse("rings", `two rings are named ${quote(name)}; name each ring once`)
+    })
+    pastMost("rings", rings.length, rules.most, {
+      things: "rings",
+      reads: "a set of circles",
+      fix: "Merge neighbouring levels, or use a pyramid or layers.",
     })
     const lit = focus.trim()
     if (lit !== "" && !named.includes(lit))

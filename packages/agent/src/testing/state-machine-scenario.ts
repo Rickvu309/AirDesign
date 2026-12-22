@@ -63,5 +63,5 @@ export const stateMachineScenario: Scenario = {
   },
   wrong: (slide) =>
     accessScript(slide, { ...access, transitions: access.transitions.map(({ from, to }) => ({ from, to })) }),
-  reason: "tool",
+  reason: "landed",
 }

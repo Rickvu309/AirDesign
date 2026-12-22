@@ -1,4 +1,14 @@
-import { BlockPropertyError, counts, items, keysOf, text, type Property, quote } from "../../../tree/index.js"
+import {
+  pastMost,
+  BlockPropertyError,
+  counts,
+  items,
+  keysOf,
+  text,
+  type Property,
+  quote,
+  advise,
+} from "../../../tree/index.js"
 import { drawBlock, type LayoutFrame } from "../../../tree/index.js"
 import { fixedFacts } from "../../../tree/index.js"
 import type { MapBounds, MapRegion } from "../../../tree/index.js"
@@ -56,8 +66,7 @@ const coordinates: Property<Positions> = {
     Frankfurt: [8.68, 50.11],
     Dublin: [-6.26, 53.35],
   },
-  accepts: (value): value is Positions =>
-    isRecord(value) && Object.keys(value).length <= limits.parts && Object.values(value).every(isCoordinates),
+  accepts: (value): value is Positions => isRecord(value) && Object.values(value).every(isCoordinates),
 }
 
 const isRole = (value: string): value is Role => roles.some((role) => role === value)
@@ -143,7 +152,8 @@ function legsOf(links: readonly ZoneLink[], sites: readonly Site[]): readonly Le
     if (destinations.has(link.to)) refuse("links", `give ${link.from} to ${link.to} once`)
     destinations.add(link.to)
     seen.set(link.from, destinations)
-    if (link.over.trim() === "") refuse("links", `name the protocol from ${link.from} to ${link.to} in over`)
+    if (link.over.trim() === "")
+      advise("links", "block-form", `${link.from} to ${link.to} names no protocol. Give it in over, such as HTTPS.`)
     return { ...link, start, end }
   })
   if (!legs.some(({ start }) => start.type === "viewer")) refuse("links", "show a viewer reaching a point of presence")
@@ -197,16 +207,19 @@ export const edgeNetwork = defineBlock({
     parts: items(
       ["name", "layer", "type", "technology", "does"],
       sampleParts,
-      { min: 0, max: limits.parts },
+      { min: 0, max: limits.parts, deferMax: true },
       ["icon"],
       "Use viewer, pop, regional-cache or origin for type. Leave layer empty.",
     ),
     zones: items(["name", "icon"], [], { min: 0, max: 0 }, ["within"], "Leave empty."),
-    links: items(["from", "to", "over"], sampleLinks, { min: 0, max: limits.links }, ["says"]),
+    links: items(["from", "to", "over"], sampleLinks, { min: 0, max: limits.links, deferMax: true }, ["says"]),
     coordinates,
   },
   variants: [],
   build: ({ title, subtitle, parts, links, coordinates, focus }, kit, form): LayoutFrame => {
+    const told = { reads: "a map", fix: "Split crowded routes into regional maps." }
+    pastMost("parts", parts.length, limits.parts, { things: "endpoints", ...told })
+    pastMost("links", links.length, limits.links, { things: "legs", ...told })
     const sites = sitesOf(parts, coordinates, kit.icons !== "none")
     const legs = legsOf(links, sites)
     const compact = form === "compact"

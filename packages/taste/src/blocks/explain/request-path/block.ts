@@ -1,5 +1,5 @@
 import { grownKits } from "../../../families/services/index.js"
-import { BlockPropertyError, counts, items, type Property, text, quote } from "../../../tree/index.js"
+import { pastMost, BlockPropertyError, counts, items, type Property, text, quote } from "../../../tree/index.js"
 import type { LayoutFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { shades } from "../../../parts/index.js"
@@ -244,11 +244,11 @@ export const requestPath = defineBlock({
     elements: items(
       ["name", "layer", "type", "technology", "does"],
       [],
-      { min: 0, max: sizes.most },
+      { min: 0, max: sizes.most, deferMax: true },
       ["icon"],
       "For five or more, split the path",
     ),
-    links: items(["from", "to", "over"], [], { min: 0, max: 3 }, ["says"]),
+    links: items(["from", "to", "over"], [], { min: 0, max: 3, deferMax: true }, ["says"]),
     zones: items(["name", "icon"], [], { min: 0, max: 0 }, ["within"]),
     hops: { ...checkoutHops, default: [] as readonly Time[] },
     budget: total,
@@ -297,15 +297,18 @@ export const requestPath = defineBlock({
     const { title, budget } = input
     const { elements, links, hops } = systemFor(input, kit)
     const plan = budget ?? noBudget()
-    if (elements.length === sizes.most && !wideSample(kit))
-      refuse("elements", "four hops need a wide slide; use one or split the path")
-    const layers = layersOf(elements, { most: sizes.most, across: 1 }, refuse)
+    pastMost("elements", elements.length, kit.number("{sizing.requestPath.hopLimit}"), {
+      things: "hops",
+      reads: "this slide",
+      fix: "Split the path over two slides.",
+    })
+    const layers = layersOf(elements, { most: elements.length, across: 1 }, refuse)
     const ranks = ranksOf(elements, layers)
     const path = elements.map(({ name }) => name)
     checkLinks(
       links.map(({ from, to, over }) => ({ from, to, over })),
       ranks,
-      { zoned: true, neighboursOnly: true, refuse },
+      { zoned: true, neighboursOnly: true, refuse, advised: true },
     )
     checkPath(path, links, refuse)
     const timings = new Map(hops.map(({ name, ms }) => [name, ms]))

@@ -1,7 +1,7 @@
-import { counts, type Item, quote } from "../../../tree/index.js"
+import { pastMost, counts, type Item, quote, advise } from "../../../tree/index.js"
 import type { LayoutFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
-import { alternative, bandwidth, cloud, gateway, onPremises, refuse } from "./hybrid-rules.js"
+import { alternative, cloud, gateway, onPremises, refuse, transportRead } from "./hybrid-rules.js"
 import { zoneLayout, type ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 import { zonePosterPage } from "../../../families/zones/index.js"
@@ -43,10 +43,11 @@ function saysOf(link: ZoneLink) {
 }
 
 export function hybridPoster({ title, elements, zones, links, path }: Input, kit: Kit): LayoutFrame {
-  if (zones.length < 2 || zones.length > poster.frames)
-    split("zones", `the poster takes two to ${String(poster.frames)} named frames`)
-  if (elements.length > poster.parts) split("elements", `the poster takes up to ${String(poster.parts)} parts`)
-  if (links.length > poster.links) split("links", `the poster takes up to ${String(poster.links)} links`)
+  const told = { reads: "a poster", fix: "Split it at the provider location and repeat the gateway in both diagrams." }
+  pastMost("zones", zones.length, poster.frames, { things: "frames", ...told })
+  pastMost("elements", elements.length, poster.parts, { things: "parts", ...told })
+  pastMost("links", links.length, poster.links, { things: "links", ...told })
+  pastMost("path", path.length, poster.path, { things: "parts on the path", ...told })
   const estates = estatesOf(zones)
   const byZone = new Map(zones.map((zone) => [zone.name.trim(), zone]))
   const estateOf = (layer: string) => {
@@ -79,7 +80,11 @@ export function hybridPoster({ title, elements, zones, links, path }: Input, kit
     if (![...homeOf.values()].includes(name.trim())) refuse("elements", `give ${quote(name)} a part. ${alternative}`)
   const empty = ordered.find(({ does }) => does.trim() === "")
   if (empty !== undefined)
-    refuse("elements", `give ${quote(empty.name)} a does line, such as "Primary route to AWS": poster cards show it`)
+    advise(
+      "elements",
+      "block-form",
+      `${quote(empty.name)} has no does line, and poster cards show one. Give it one, such as "Primary route to AWS".`,
+    )
   const byName = new Map(ordered.map((part) => [part.name.trim(), part]))
   const transport = links.filter(({ from, to }) => {
     for (const name of [from, to])
@@ -95,13 +100,10 @@ export function hybridPoster({ title, elements, zones, links, path }: Input, kit
     for (const name of [from, to])
       if (!gateway.test(byName.get(name.trim())!.type))
         refuse("links", `${quote(name)} needs a terminating gateway, router or VPN device in elements. ${alternative}`)
-    if (!bandwidth.test(over))
-      refuse("links", `give ${quote(from)} to ${quote(to)} its bandwidth in Mbps or Gbps in over. ${alternative}`)
-    if (!/\p{L}/u.test(over.replace(bandwidth, "")))
-      refuse("links", `name the circuit or tunnel for ${quote(from)} to ${quote(to)} in over. ${alternative}`)
+    transportRead({ from, to, over })
   }
-  if (path.length === 1 || path.length > poster.path || (transport.length > 1 && path.length === 0))
-    refuse("path", "give the parts of the normal route in order, two to four. A single link can leave path empty")
+  if (path.length === 1 || (transport.length > 1 && path.length === 0))
+    refuse("path", "give the parts of the normal route in order, two or more. A single link can leave path empty")
   const onPath = ({ from, to }: ZoneLink) => path.slice(1).some((next, at) => path[at] === from && next === to)
   for (const link of links.filter(onPath)) {
     if (saysOf(link) === "")
@@ -126,7 +128,7 @@ export function hybridPoster({ title, elements, zones, links, path }: Input, kit
           zones,
           links,
           path,
-          limits: { most: poster.layers, across: poster.across },
+          limits: { most: poster.layers, across: poster.across, advised: true },
           growth: 1,
           form: "poster",
           spread: true,

@@ -97,6 +97,6 @@ export const microservicesMapScenario: Scenario = {
       lines.some(({ dashed, text }) => !dashed && text.includes("POST /charges"))
     )
   },
-  wrong: (_, script) => script.replaceAll('"kind":"event"', '"kind":"call"'),
+  wrong: (_, script) => script.replace('"team":"Checkout team"', '"team":""'),
   reason: "tool",
 }

@@ -1,9 +1,10 @@
-import { counts, type Property } from "../../../tree/index.js"
+import { pastMost, counts, type Property } from "../../../tree/index.js"
 import { type Context, type Relationship, insurerRelationships } from "./sample.js"
 import { distinct, isRecord, isWords, refuser } from "../../../families/services/index.js"
 
-export const most = counts({ contexts: 6, relationships: 7, columns: 3, rows: 2 })
+export const most = counts({ contexts: 6, relationships: 7, columns: 3, rows: 2, placed: 8 })
 export const refuse: (field: string, note: string) => never = refuser("context-map")
+const split = "Split the map around one integration question."
 export const plainLinks = "plain related-to links: use system-landscape or dependency-map"
 
 export const relations = {
@@ -76,8 +77,7 @@ const isRelationship = (value: unknown): value is Relationship =>
 export const relationships: Property<readonly Relationship[]> = {
   type: `up to ${String(most.relationships)} relationships, each { upstream, downstream, pattern: customer-supplier or upstream-downstream, upstreamPatterns?: [open-host-service, published-language], downstreamPattern?: anticorruption-layer or conformist } or { between: [a, b], pattern: partnership or shared-kernel }`,
   default: insurerRelationships,
-  accepts: (value): value is readonly Relationship[] =>
-    Array.isArray(value) && value.length <= most.relationships && value.every(isRelationship),
+  accepts: (value): value is readonly Relationship[] => Array.isArray(value) && value.every(isRelationship),
 }
 
 export function checkInput(raw: unknown) {
@@ -159,10 +159,13 @@ export type Grid = {
   readonly cell: ReadonlyMap<string, { readonly column: number; readonly row: number }>
 }
 
+const columnsFor = (count: number) => Math.max(most.columns, Math.ceil(count / most.rows))
+
 function shapesFor(count: number): readonly (readonly [number, number])[] {
   const all: (readonly [number, number])[] = []
   for (let rows = 1; rows <= most.rows; rows += 1)
-    for (let columns = 1; columns <= most.columns; columns += 1) if (columns * rows >= count) all.push([columns, rows])
+    for (let columns = 1; columns <= columnsFor(count); columns += 1)
+      if (columns * rows >= count) all.push([columns, rows])
   return all.sort((a, b) => a[1] - b[1] || a[0] - b[0])
 }
 
@@ -206,8 +209,13 @@ export type ContextMap = { readonly contexts: readonly Context[]; readonly links
 
 export function mapOf(contexts: readonly Context[], list: readonly Relationship[]): ContextMap {
   if (contexts.length < 2) refuse("contexts", "draw at least two bounded contexts")
-  if (contexts.length > most.contexts)
-    refuse("contexts", `a slide holds ${String(most.contexts)} contexts: split the map around one integration question`)
+  if (contexts.length > most.placed)
+    refuse(
+      "contexts",
+      `a map places up to ${String(most.placed)} contexts: split the map around one integration question`,
+    )
+  pastMost("contexts", contexts.length, most.contexts, { things: "contexts", reads: "a slide", fix: split })
+  pastMost("relationships", list.length, most.relationships, { things: "relationships", reads: "a slide", fix: split })
   if (list.length === 0) refuse("relationships", `give at least one typed relationship; for ${plainLinks}`)
   const names = contexts.map(({ name }) => name.trim())
   distinct(names, "context", (note) => refuse("contexts", note))
@@ -224,7 +232,7 @@ export function mapOf(contexts: readonly Context[], list: readonly Relationship[
   if (grid === undefined)
     refuse(
       "relationships",
-      `a slide draws each relationship between side-by-side contexts in ${String(most.rows)} rows of ${String(most.columns)}, at most 3 per context; split the map around one integration question and repeat shared context names`,
+      `a slide draws each relationship between side-by-side contexts in ${String(most.rows)} rows of ${String(columnsFor(names.length))}, at most 3 per context; split the map around one integration question and repeat shared context names`,
     )
   return { contexts, links, grid }
 }

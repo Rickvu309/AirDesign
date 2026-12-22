@@ -1,4 +1,4 @@
-import { itemOrder, type ListMarker, BlockPropertyError, filled, text, counts } from "../../../tree/index.js"
+import { pastMost, itemOrder, type ListMarker, filled, text, counts } from "../../../tree/index.js"
 import { type LayoutProps, columnFrame, gridFrame, originBox } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -25,11 +25,11 @@ function area(
     .split("\n")
     .map((line) => line.trim())
     .filter(Boolean)
-  if (lines.length > limit.entries)
-    throw new BlockPropertyError(
-      field,
-      `business-model-canvas: keep at most ${limit.entries} entries in ${title}. ${advice}`,
-    )
+  pastMost(field, lines.length, limit.entries, {
+    things: `entries in ${title}`,
+    reads: "an area",
+    fix: advice,
+  })
   return kit.part(
     "titled-box",
     {

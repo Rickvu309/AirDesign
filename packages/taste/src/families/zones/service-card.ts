@@ -1,5 +1,14 @@
 import type { TextStyleName } from "@airdesign/doom"
-import { type Child, type Place, type TemplateNode, drawBlock, noPadding, originBox, quote } from "../../tree/index.js"
+import {
+  type Child,
+  type Place,
+  type TemplateNode,
+  advise,
+  drawBlock,
+  noPadding,
+  originBox,
+  quote,
+} from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
 import { textLayer } from "../../parts/index.js"
 
@@ -245,16 +254,16 @@ export function wordsFit(
     readonly technology?: string
     readonly does?: string
   }[],
-  refuse: (field: string, note: string) => never,
 ): void {
   const most = kit.number("{sizing.zoneService.words}")
   for (const part of parts)
     for (const key of ["name", "type", "technology", "does"] as const) {
       const words = (part[key] ?? "").trim()
       if (words.length > most)
-        refuse(
+        advise(
           field,
-          `shorten ${key} of ${quote(part.name.trim().slice(0, most))} to ${String(most)} characters or fewer so it fits its card`,
+          "block-words",
+          `${key} of ${quote(part.name.trim().slice(0, most))} has ${String(words.length)} characters, and a card reads best at ${String(most)} or fewer. Shorten it.`,
         )
     }
 }

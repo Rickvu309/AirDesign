@@ -4,6 +4,7 @@ import { expect, it } from "vitest"
 import { block, blockOf, formats, styles } from "../../../index.js"
 import { drawnBlock as drawn } from "../../../testing/drawn-block.js"
 import { variablesOf } from "../../../variables/index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const name = "multi-region-failover"
 const deck = { theme: styles[0]!.theme, size: formats[0]!.size }
@@ -54,8 +55,61 @@ it("keeps the failover route out of the primary region", () => {
   expect(() => block(name, { path: ["Front Door", "Shop East"] }, deck)).toThrow(/failover route.*West US 2/)
 })
 
-it("sends zones in one region to high-availability", () => {
-  expect(() => block(name, { primary: "eu-west-1a", standby: "eu-west-1b" }, deck)).toThrow(/high-availability/)
+it("notes that zones in one region read better in high-availability", () => {
+  const zoned = JSON.parse(
+    JSON.stringify(defaults).replaceAll("East US 2", "eu-west-1a").replaceAll("West US 2", "eu-west-1b"),
+  ) as object
+  const drawn = notedDraw(name, zoned)
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+  expect(drawn.notes).toEqual([
+    { field: "primary", code: "block-form", note: expect.stringContaining("high-availability") },
+  ])
+})
+
+const tiered = (tiers: number, size: string) => {
+  const ranks = Array.from({ length: tiers }, (_, at) => at + 1)
+  const part = (name: string, layer: string, zone = "", does = "Does work") => ({
+    name,
+    layer,
+    zone,
+    does,
+    type: "Service",
+    technology: "Go",
+  })
+  return {
+    size,
+    primary: "East",
+    standby: "West",
+    elements: [
+      part("DNS", "Edge", "", ""),
+      ...["East", "West"].flatMap((zone) =>
+        ranks.map((at) => part(`T${String(at)} ${zone}`, `Tier ${String(at)}`, zone)),
+      ),
+    ],
+    links: [
+      ...["East", "West"].flatMap((zone) =>
+        ranks.map((at) => ({
+          from: at === 1 ? "DNS" : `T${String(at - 1)} ${zone}`,
+          to: `T${String(at)} ${zone}`,
+          says: "Calls it",
+          over: "TCP",
+        })),
+      ),
+      { from: `T${String(tiers)} East`, to: `T${String(tiers)} West`, says: "Copies rows", over: "TCP" },
+    ],
+    path: ["DNS", ...ranks.map((at) => `T${String(at)} West`)],
+  }
+}
+
+it("notes more tiers than a slide or poster reads well with, and refuses only a box too small", () => {
+  expect(notedDraw(name, {}).notes).toEqual([])
+  const slide = notedDraw(name, tiered(3, "slide"))
+  expect(slide).toMatchObject({ refused: undefined, problems: [] })
+  expect(slide.notes.map(({ field }) => field)).toEqual(["elements", "path", "elements"])
+  const poster = notedDraw(name, tiered(4, "poster"))
+  expect(poster).toMatchObject({ refused: undefined, problems: [] })
+  expect(poster.notes.map(({ code }) => code)).toEqual(["block-count", "block-form", "block-count"])
+  expect(notedDraw(name, tiered(5, "slide")).refused).toMatch(/^box\.w: .*px wide/)
 })
 
 it("keeps the steady-state copy solid and names both regions' roles in their tabs", () => {

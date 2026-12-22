@@ -1,4 +1,4 @@
-import { itemOrder, BlockPropertyError, choice, filled, text, counts } from "../../../tree/index.js"
+import { pastMost, itemOrder, choice, filled, text, counts } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { columnFrame, gridFrame, type LayoutProps, originBox } from "../../../tree/index.js"
 
@@ -80,11 +80,7 @@ export const fiveForces = defineBlock({
     const { marker } = props
     const assessments = forces.map((force) => {
       const points = linesOf(props[force.field])
-      if (points.length > limits.evidence)
-        throw new BlockPropertyError(
-          force.field,
-          `five-forces: keep at most ${limits.evidence} points per force. ${advice}`,
-        )
+      pastMost(force.field, points.length, limits.evidence, { things: "points", reads: "a force", fix: advice })
       const rating = points.length === 0 ? "unassessed" : props[force.rating]
       return { ...force, points, rating }
     })

@@ -4,7 +4,7 @@ import type { Kit } from "../../parts/index.js"
 import { fixedFacts } from "../../tree/index.js"
 import { linkKey } from "../labels/index.js"
 import { stepZoneLayout } from "./step-zone-layout.js"
-import { keysFor, type Zone, type ZoneLink, type ZonePart, type ZoneStep } from "../zones/index.js"
+import { keysFor, type LayerLimits, type Zone, type ZoneLink, type ZonePart, type ZoneStep } from "../zones/index.js"
 import type { LaneAnchor } from "../zones/index.js"
 
 type Refuse = (field: string, note: string) => never
@@ -148,7 +148,7 @@ export function stepRoute(
     readonly title: string
     readonly caption: string
     readonly boundary: string
-    readonly limits: { readonly most: number; readonly across: number }
+    readonly limits: LayerLimits
     readonly gap: number
     readonly refuse: Refuse
   },

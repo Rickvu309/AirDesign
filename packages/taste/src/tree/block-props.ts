@@ -175,13 +175,20 @@ export function rows(fallback: readonly Row[]): Property<readonly Row[]> {
 
 const isFilled = (value: unknown): value is string => text("").accepts(value) && value.trim() !== ""
 const finite = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value)
-const between = (list: readonly unknown[], { min, max, deferMax }: Count) =>
-  list.length >= min && (deferMax === true || list.length <= max)
+const between = (list: readonly unknown[], { min, max, deferMax, least = min }: Count) =>
+  list.length >= least &&
+  list.length <= (deferMax === true ? Math.max(fixedFacts.deferredLeast, max * fixedFacts.deferredTimes) : max)
 const distinct = (list: readonly string[]) => new Set(list).size === list.length
 const counted = ({ min, max, best }: Count) =>
   `${min === max ? String(min) : `${String(min)} to ${String(max)}`}${best === undefined ? "" : ` (${best} read best)`}`
 
-type Count = { readonly min: number; readonly max: number; readonly best?: string; readonly deferMax?: true }
+type Count = {
+  readonly min: number
+  readonly max: number
+  readonly best?: string
+  readonly deferMax?: true
+  readonly least?: number
+}
 
 export function row(fallback: readonly [name: string, value: number]): Property<readonly [string, number]> {
   return {

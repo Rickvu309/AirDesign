@@ -1,4 +1,6 @@
 import {
+  pastMost,
+  advise,
   itemOrder,
   type ListMarker,
   BlockPropertyError,
@@ -45,12 +47,16 @@ const refuse = (field: string, note: string): never => {
 
 function checked(stages: readonly Stage[]) {
   if (stages.length < rules.fewest)
-    refuse("stages", "two stages are not a chain; use a comparison or a before and after")
-  if (stages.length > rules.most)
-    refuse(
+    advise(
       "stages",
-      "ten stages is the cap; group neighbouring stages under one name, or split the chain into upstream and downstream slides",
+      "block-count",
+      `two stages make a short chain; it reads best with ${String(rules.fewest)} to ${String(rules.most)}. Add the stages between, or use a comparison or a before and after.`,
     )
+  pastMost("stages", stages.length, rules.most, {
+    things: "stages",
+    reads: "a value chain",
+    fix: "Group neighbouring stages under one name, or split the chain into upstream and downstream slides.",
+  })
   const names = stages.map(({ name }) => name.trim())
   names.forEach((name, at) => {
     if (name === "") refuse("stages", `name stage ${String(at + 1)}`)
@@ -160,7 +166,7 @@ export const valueChain = defineBlock({
           value: "60% of the price",
         },
       ],
-      { min: 2, max: 11 },
+      { min: rules.fewest, max: rules.most, deferMax: true, least: 2 },
     ),
     support: text(
       "**Across every stage:** fair-trade certification and bean tracing",

@@ -1,4 +1,4 @@
-import { filled, items, names, text, counts, quote } from "../../../tree/index.js"
+import { pastMost, filled, items, names, text, counts, quote, advise } from "../../../tree/index.js"
 import { type LayoutFrame, columnFrame, gridFrame, originBox, rowFrame } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { flat, graphFills, gridTrack, networkRules, routeOf } from "../../../families/graphs/index.js"
@@ -50,7 +50,7 @@ export const entityRelationship = defineBlock({
         { name: "Order line", fields: "order_id  PK, FK\nline_number  PK\nproduct_id  FK\nquantity" },
         { name: "Product", fields: "product_id  PK\nsku  UK\nname" },
       ],
-      { min: 2, max: limits.entities },
+      { min: 2, max: limits.entities, deferMax: true },
       [],
       advice,
     ),
@@ -82,18 +82,20 @@ export const entityRelationship = defineBlock({
           identity: "non-identifying",
         },
       ],
-      { min: 1, max: limits.links },
+      { min: 1, max: limits.links, deferMax: true },
       [],
       advice,
     ),
     note: text(""),
     path: names(
       ["Customer", "Order", "Order line"],
-      { min: 0, max: limits.entities },
+      { min: 0, max: limits.entities, deferMax: true },
       "entity names along the relationship to light, or none",
     ),
   },
   build: ({ heading, entities, links, note, path }, kit, _form, room) => {
+    pastMost("entities", entities.length, limits.entities, { things: "entities", reads: "one diagram", fix: advice })
+    pastMost("links", links.length, limits.links, { things: "links", reads: "one diagram", fix: advice })
     const width = Math.min(room ?? Infinity, kit.number("{layout.region.entityRelationship.w}"))
     const channel = kit.number("{sizing.entityRelationship.channel}")
     const inset = kit.number("{part.titled-box.compact.inset}")
@@ -130,7 +132,7 @@ export const entityRelationship = defineBlock({
       entities.map((entity, at) => {
         const row = Math.floor(at / across)
         const col = at % across
-        return { ...entity, row: row * 2, col: (row === 0 ? col : across - 1 - col) * 2 }
+        return { ...entity, row: row * 2, col: (row % 2 === 0 ? col : across - 1 - col) * 2 }
       }),
     )
     const route = routeOf(
@@ -141,6 +143,7 @@ export const entityRelationship = defineBlock({
       () => (links[0] === undefined ? [] : [links[0].from.trim(), links[0].to.trim()]),
     )
     const lit = new Set(route.slice(1).map((name, at) => [route[at]!, name].sort().join("\n")))
+    const ranks = Math.ceil(entities.length / across)
     const tallest = (row: number) =>
       Math.max(0, ...[...located.values()].filter((entity) => entity.row === row).map(fieldCount))
     const gap = kit.number("{part.titled-box.compact.gap}")
@@ -150,8 +153,10 @@ export const entityRelationship = defineBlock({
     const needed =
       kit.labelSize(`**${heading}**`, "body", width).h +
       kit.number("{space.300}") +
-      boxHeight(tallest(0)) +
-      (tallest(2) === 0 ? 0 : kit.number("{sizing.entityRelationship.rankGap}") + boxHeight(tallest(2)))
+      Array.from({ length: ranks }, (_, rank) => boxHeight(tallest(rank * 2))).reduce(
+        (sum, h) => sum + h,
+        (ranks - 1) * kit.number("{sizing.entityRelationship.rankGap}"),
+      )
     const noted = note.trim() === "" ? 0 : kit.labelSize(note.trim(), "caption", width).h + kit.number("{space.300}")
     const snakeWidth = (width - (limits.across - 1) * channel) / limits.across
     const snakeFits = entities.every(
@@ -164,8 +169,13 @@ export const entityRelationship = defineBlock({
         : "body2"
     const boxes = [...located.values()].map(({ name, key, fields, row, col }) => {
       const rows = fieldsOf(fields)
-      if (rows.length > limits.fields || rows.some(({ line }) => !line.trim()))
-        refuse("entities", `give ${quote(name)} up to five nonempty field rows`)
+      if (rows.some(({ line }) => !line.trim())) refuse("entities", `give ${quote(name)} no empty field row`)
+      if (rows.length > limits.fields)
+        advise(
+          "entities",
+          "block-count",
+          `${quote(name)} has ${String(rows.length)} fields, and an entity reads well with ${String(limits.fields)}. Keep its keys and the fields the finding needs.`,
+        )
       const fieldNames = new Set<string>()
       const children = rows.map(({ identifier: first, keys }) => {
         const identifier = first || refuse("entities", `give ${quote(name)} a field identifier`)
@@ -233,7 +243,9 @@ export const entityRelationship = defineBlock({
         refuse("links", "state whether each relationship is identifying or non-identifying")
       const horizontal = start.row === end.row
       const reverse = horizontal ? start.col > end.col : start.row > end.row
-      if (horizontal ? Math.abs(start.col - end.col) !== 2 : start.col !== end.col)
+      if (
+        horizontal ? Math.abs(start.col - end.col) !== 2 : start.col !== end.col || Math.abs(start.row - end.row) !== 2
+      )
         refuse("links", `place ${quote(from)} next to ${quote(to)} so their relationship clears the other boxes`)
       const emphasis = lit.has(pair) ? "emphasised" : "default"
       const line = kit.part("branch", {
@@ -312,7 +324,7 @@ export const entityRelationship = defineBlock({
             sizing: { w: "fill", h: "hug" },
             padding: flat,
             columns: Array.from({ length: cols }, (_, col) => (col % 2 ? "hug" : { fr: 1 })),
-            rows: entities.length > across ? ["hug", "hug", "hug"] : ["hug"],
+            rows: Array.from({ length: 2 * ranks - 1 }, () => "hug" as const),
           },
           [
             ...Array.from({ length: (cols - 1) / 2 }, (_, at) =>
@@ -322,15 +334,13 @@ export const entityRelationship = defineBlock({
                 { w: "{sizing.entityRelationship.channel}", h: 0 },
               ),
             ),
-            ...(entities.length <= across
-              ? []
-              : [
-                  gridTrack(
-                    "Rank channel",
-                    { row: 1, col: 0 },
-                    { w: 0, h: kit.number("{sizing.entityRelationship.rankGap}") as 0 },
-                  ),
-                ]),
+            ...Array.from({ length: ranks - 1 }, (_, at) =>
+              gridTrack(
+                at === 0 ? "Rank channel" : `Rank channel ${String(at + 1)}`,
+                { row: at * 2 + 1, col: 0 },
+                { w: 0, h: kit.number("{sizing.entityRelationship.rankGap}") as 0 },
+              ),
+            ),
             ...boxes,
             ...relationships,
           ],

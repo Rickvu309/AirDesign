@@ -5,6 +5,7 @@ import { block, blockOf, formats, styles } from "../../../index.js"
 import { kitFor } from "../../../parts/index.js"
 import { drawnBlock as drawn } from "../../../testing/drawn-block.js"
 import { variablesOf } from "../../../variables/index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const name = "service-mesh"
 const deck = { theme: styles[0]!.theme, size: formats[0]!.size }
@@ -95,13 +96,29 @@ it("marks mTLS on the proxy-to-proxy hop only", () => {
   expect(() => block(name, { links: local }, deck)).toThrow(/proxy-to-proxy hop/)
 })
 
-it("takes two pods on a slide and asks to split a third", () => {
+it("notes a third pod and a link with no protocol, and refuses a single pod", () => {
   const third = [
     ...elements,
     { name: "Cart service", layer: "Workloads", zone: "Cart pod", type: "Workload", technology: "", does: "" },
     { name: "Cart sidecar", layer: "Sidecar proxies", zone: "Cart pod", type: "Proxy", technology: "", does: "" },
   ]
-  expect(() => block(name, { elements: third }, deck)).toThrow(/Split it by call/)
+  const cart = [
+    ...links,
+    { from: "Payments sidecar", to: "Cart sidecar", over: "mTLS" },
+    { from: "Cart sidecar", to: "Cart service", over: "HTTP" },
+    { from: "Istiod", to: "Cart sidecar", over: "xDS" },
+  ]
+  expect(notedDraw(name, {}).notes).toEqual([])
+  const three = notedDraw(name, { elements: third, links: cart })
+  expect(three.notes[0]).toMatchObject({
+    field: "elements",
+    note: expect.stringContaining("3 pods are more than the 2"),
+  })
+  expect(three.refused).toMatch(/^box: .*px of height/)
+  const silent = links.map((link) => (link.from === "Istiod" ? { ...link, over: "" } : link))
+  const quiet = notedDraw(name, { links: silent })
+  expect(quiet).toMatchObject({ refused: undefined, problems: [] })
+  expect(new Set(quiet.notes.map(({ code }) => code))).toEqual(new Set(["block-form"]))
   const one = elements.filter(({ zone }) => zone !== "Payments pod")
   const own = links.filter(({ from, to }) => !`${from} ${to}`.includes("Payments"))
   const path = ["Checkout service", "Checkout sidecar", "Istiod", "Payments service"]

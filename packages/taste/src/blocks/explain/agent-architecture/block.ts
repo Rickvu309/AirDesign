@@ -1,8 +1,8 @@
 import { sameValue } from "@airdesign/doom"
-import { BlockPropertyError, filled, items, quote, names } from "../../../tree/index.js"
+import { pastMost, BlockPropertyError, filled, items, quote, names, advise } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { stageLayout, stageSlide, pathLights, stageFills } from "../../../families/pipelines/index.js"
+import { pathRead, stageLayout, stageSlide, pathLights, stageFills } from "../../../families/pipelines/index.js"
 import type { ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 
@@ -70,6 +70,7 @@ const sampleLinks = [
 const refuse = (field: string, note: string): never => {
   throw new BlockPropertyError(field, `agent-architecture: ${note}`)
 }
+const wish = (field: string, note: string) => advise(field, "block-form", note)
 
 const role = (pattern: RegExp) => (part: ZonePart) => pattern.test(part.type.trim())
 const agent = role(/^agent$/i)
@@ -92,47 +93,69 @@ function system(
   title = "",
 ) {
   const agents = elements.filter(agent)
-  if (agents.length > 1)
-    refuse("elements", "two or more deciding agents: use multi-agent-system, or keep exactly one part of type Agent")
-  if (elements.some(role(/^(index|vector index|corpus|vector store|retrieval store)$/i)))
-    refuse("elements", "retrieval over an indexed corpus: use rag-pipeline")
   const [decider] = agents
   if (decider === undefined) refuse("elements", "name the one deciding part with type Agent")
+  if (agents.length > 1)
+    wish(
+      "elements",
+      `${String(agents.length)} parts have type Agent, and this block reads best with one. Keep one deciding part, or use multi-agent-system.`,
+    )
+  if (elements.some(role(/^(index|vector index|corpus|vector store|retrieval store)$/i)))
+    wish("elements", "these parts retrieve over an indexed corpus, which rag-pipeline shows better.")
   const one = decider!.name.trim()
+  const deciders = new Set(agents.map(({ name }) => name.trim()))
   for (const { kind, is } of required)
-    if (!elements.some(is)) refuse("elements", `add the agent's ${kind.toLowerCase()} with type ${kind}`)
+    if (!elements.some(is))
+      wish(
+        "elements",
+        `no part has type ${kind}. Add the agent's ${kind.toLowerCase()}, or leave it out if it has none.`,
+      )
   const named = (name: string) => elements.find((part) => part.name.trim() === name.trim())
   const unknown = elements.find((part) => !agent(part) && !capability(part) && !guardrail(part) && !channel(part))
   if (unknown !== undefined)
-    refuse("elements", `give ${quote(unknown.name)} type Agent, Model, Tool, Memory, Guardrail or Channel`)
-  if (elements.filter(channel).length > 1) refuse("elements", "give one Channel: the app the prompt comes from")
-  if (elements.some(channel) && kit.number("{sizing.agentArchitecture.entry}") === 0)
-    refuse(
+    wish(
       "elements",
-      "a Channel needs a fourth stage that 4:3 slides lack: use a wide slide, or drop the Channel part",
+      `${quote(unknown.name)} has none of the types Agent, Model, Tool, Memory, Guardrail or Channel. Give it one so its role reads.`,
     )
-  const joins = (a: string, b: string) => flows.some(({ from, to }) => from.trim() === a && to.trim() === b)
+  pastMost("elements", elements.filter(channel).length, 1, {
+    things: "Channel parts",
+    reads: "one agent",
+    fix: "Give the one app the prompt comes from.",
+  })
+  const joins = (a: string, b: string) =>
+    flows.some(
+      ({ from, to }) =>
+        (a === "" ? deciders.has(from.trim()) : from.trim() === a) &&
+        (b === "" ? deciders.has(to.trim()) : to.trim() === b),
+    )
   for (const part of elements.filter(capability)) {
     const name = part.name.trim()
-    const used = joins(one, name) || (role(/^memory$/i)(part) && joins(name, one))
-    if (!used) refuse("links", `link ${one} to ${quote(part.name)} to show the access it uses`)
+    if (!joins("", name) && !(role(/^memory$/i)(part) && joins(name, "")))
+      wish(
+        "links",
+        `no link runs from ${quote(one)} to ${quote(part.name)}. Link them to show the access the agent uses.`,
+      )
   }
   for (const part of elements.filter(role(/^tool$/i)))
-    if (!joins(part.name.trim(), one)) refuse("links", `return the result of ${quote(part.name)} to ${quote(one)}`)
+    if (!joins(part.name.trim(), ""))
+      wish("links", `${quote(part.name)} returns nothing to ${quote(one)}. Link its result back to the agent.`)
   for (const part of elements.filter(guardrail))
     if (!flows.some(({ from, to }) => [from.trim(), to.trim()].includes(part.name.trim())))
-      refuse("links", `put ${quote(part.name)} on the exchange it checks`)
+      wish("links", `no link reaches ${quote(part.name)}. Put it on the exchange it checks.`)
   for (const part of elements.filter(channel))
     if (
       !flows.some(
         ({ from, to }) => from.trim() === part.name.trim() && named(to) !== undefined && guardrail(named(to)!),
       )
     )
-      refuse("links", `link ${quote(part.name)} to the guardrail to show the prompt it sends`)
+      wish("links", `${quote(part.name)} sends no prompt to a guardrail. Link them to show what is checked.`)
   for (const { from, to } of flows) {
     const ends = [named(from), named(to)]
     if (ends.every((end) => end !== undefined && capability(end)))
-      refuse("links", `${from} to ${to}: capabilities answer the agent, so link each one to ${one}`)
+      wish(
+        "links",
+        `${quote(from)} answers ${quote(to)} directly. Link each one to ${quote(one)} if the agent is between them.`,
+      )
   }
   return stageLayout(
     {
@@ -174,14 +197,21 @@ export const agentArchitecture = defineBlock({
   minimum: { w: "{sizing.agentArchitecture.minimum.w}", h: "{sizing.agentArchitecture.minimum.h}" },
   props: {
     title: filled("Support agent alone calls its model, memory and tool"),
-    path: names(["Support agent", "Reasoning model", "Order lookup", "Session memory"], { min: 0, max: 6 }),
-    elements: items(["name", "layer", "type", "technology", "does"], sampleParts, { min: 2, max: 9 }, ["icon"]),
-    links: items(["from", "to", "says", "over"], sampleLinks, { min: 1, max: 12 }),
+    path: names(["Support agent", "Reasoning model", "Order lookup", "Session memory"], {
+      min: 0,
+      max: 6,
+      deferMax: true,
+    }),
+    elements: items(["name", "layer", "type", "technology", "does"], sampleParts, { min: 2, max: 9, deferMax: true }, [
+      "icon",
+    ]),
+    links: items(["from", "to", "says", "over"], sampleLinks, { min: 1, max: 12, deferMax: true }),
   },
   variants: [],
   spacing: { "space.200": "{space.100}" },
   advice: "Shorten a link label or split independent tool paths across slides that repeat the agent.",
   build: ({ title, path, elements, links }, kit, _form, width) => {
+    pathRead(path)
     const body = kit.number("{layout.region.body.w}")
     const w = Math.min(body, Math.max(kit.number("{sizing.agentArchitecture.minimum.w}"), width ?? body))
     const entry = new Set(sampleParts.filter(channel).map(({ name }) => name))

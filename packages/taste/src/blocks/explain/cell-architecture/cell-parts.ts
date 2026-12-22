@@ -1,7 +1,7 @@
 import type { Item } from "../../../tree/index.js"
 import type { Refuse, Zone, ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
-import { quote } from "../../../tree/index.js"
+import { quote, advise } from "../../../tree/index.js"
 
 export type Router = Item<"name" | "type" | "technology" | "does", "icon" | "over">
 export type Role = Item<"name" | "type" | "technology" | "does" | "over", "icon">
@@ -48,9 +48,10 @@ export function cellParts(
     )
   const zoned = cells.find(({ name }) => mirrored.test(name))
   if (zoned !== undefined)
-    refuse(
+    advise(
       "cells",
-      `${zoned.name} names a mirrored zone: for mirrored zones with no router or blast radius, use high-availability`,
+      "block-form",
+      `${quote(zoned.name)} names a mirrored zone. A high-availability block shows mirrored zones better.`,
     )
   if (cells.length < 2) refuse("cells", "give at least two cells, each a full copy of the stack")
   const unkeyed = cells.find(({ keys }) => keys.trim() === "")
@@ -67,8 +68,6 @@ export function cellParts(
   if (failure.trim() === "")
     refuse("failure", "say what failed and who it reaches, such as database down: 50% of orders")
   if (roles.length === 0) refuse("roles", "give the roles every cell runs, such as API, workers and database")
-  const unroute = roles.find(({ over }) => over.trim() === "")
-  if (unroute !== undefined) refuse("roles", `say how traffic reaches ${unroute.name} in over, such as HTTPS`)
   const entry = router.at(-1)!
   const parts: ZonePart[] = [
     ...router.map(({ name, type, technology, does, icon = "" }) => ({

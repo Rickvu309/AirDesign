@@ -1,6 +1,7 @@
 import { expect, it } from "vitest"
 import { block, formats, styles } from "../../../index.js"
 import { layersOf } from "../../../testing/layers.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const { theme } = styles[0]!
 const format = formats[0]!
@@ -30,4 +31,31 @@ it("accepts a single proposition and refuses a link without a phrase", () => {
   expect(() => block("concept-map", { concepts, links: [{ ...link, says: "" }] }, options)).toThrow(
     /links.*linking phrase/,
   )
+})
+
+const mapOf = (ranks: readonly number[]) => {
+  const all = ranks.flatMap((count, rank) =>
+    Array.from({ length: count }, (_, at) => ({
+      name: `C${String(rank + 1)}${String(at + 1)}`,
+      rank: String(rank + 1),
+    })),
+  )
+  return {
+    concepts: all,
+    links: all.slice(1).map(({ name, rank }) => ({ from: `C${String(Number(rank) - 1)}1`, to: name, says: "uses" })),
+  }
+}
+
+it("notes a crowded rank, too many concepts and a loose branch, and draws what fits", () => {
+  expect(notedDraw("concept-map", {}).notes).toEqual([])
+  const wide = notedDraw("concept-map", mapOf([1, 4]))
+  expect(wide).toMatchObject({ refused: undefined, problems: [] })
+  expect(wide.notes).toEqual([{ field: "concepts", code: "block-count", note: expect.stringContaining("4 items") }])
+  const many = notedDraw("concept-map", mapOf([1, 3, 3, 6]))
+  expect(many.notes[0]).toMatchObject({ code: "block-count", note: expect.stringContaining("13 concepts") })
+  expect(many.refused).toMatch(/^box: .*px of width/)
+  const loose = mapOf([1, 2])
+  const lone = notedDraw("concept-map", { ...loose, links: loose.links.slice(1) })
+  expect(lone).toMatchObject({ refused: undefined, problems: [] })
+  expect(lone.notes).toEqual([{ field: "concepts", code: "block-form", note: expect.stringContaining("C21") }])
 })

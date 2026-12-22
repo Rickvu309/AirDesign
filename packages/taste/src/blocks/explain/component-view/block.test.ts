@@ -6,6 +6,7 @@ import { problemRules } from "../../../problem-rules.js"
 import { styles } from "../../../variables/index.js"
 import { sampleOf } from "../../../testing/samples.js"
 import { formats } from "../../../variables/index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const measure = doom.measureWith({})
 
@@ -245,4 +246,46 @@ describe("component-view signature", () => {
       })),
     ).toThrow(/Shorten the longest word/)
   })
+})
+
+it("notes more people and neighbours than read well, and refuses only what cannot fit", () => {
+  const some = (count: number, name: string) => Array.from({ length: count }, (_, at) => `${name} ${String(at + 1)}`)
+  const view = (inside: number, people: number, side: number) => {
+    const kept = some(inside, "Part")
+    const outside = [
+      ...some(people, "User").map((name) => ({ name, type: "Person" })),
+      ...some(side, "Service").map((name) => ({ name, type: "Container" })),
+    ]
+    const words = { technology: "Java", does: "Does work" }
+    return {
+      path: [],
+      elements: [
+        ...kept.map((name) => ({
+          name,
+          layer: "Order service",
+          type: "Component",
+          provides: "Data",
+          requires: "Data",
+          ...words,
+        })),
+        ...outside.map((part) => ({ ...part, layer: "", ...words })),
+      ],
+      links: [
+        ...kept.slice(1).map((to, at) => ({ from: kept[at]!, to, says: "Calls it", over: "Call" })),
+        ...outside.map(({ name }, at) => ({ from: name, to: kept[at % inside]!, says: "Asks it", over: "HTTPS" })),
+      ],
+    }
+  }
+  expect(notedDraw("component-view", {}).notes).toEqual([])
+  for (const [people, side, said] of [
+    [3, 0, "3 people are more than the 2"],
+    [0, 4, "4 neighbouring containers and software systems are more than the 3"],
+  ] as const) {
+    const drawn = notedDraw("component-view", view(4, people, side))
+    expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+    expect(drawn.notes).toEqual([{ field: "elements", code: "block-count", note: expect.stringContaining(said) }])
+  }
+  const many = notedDraw("component-view", view(11, 0, 0))
+  expect(many.notes[0]).toMatchObject({ code: "block-count", note: expect.stringContaining("11 components") })
+  expect(many.refused).toMatch(/^box: .*px of height/)
 })

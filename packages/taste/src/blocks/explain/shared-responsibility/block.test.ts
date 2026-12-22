@@ -5,6 +5,7 @@ import { azureLayers } from "./sample.js"
 import { deck, laidBlock } from "../../../testing/laid-block.js"
 import { styles } from "../../../variables/index.js"
 import { formats } from "../../../variables/index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 describe("shared-responsibility", () => {
   for (const format of formats)
@@ -44,4 +45,28 @@ describe("shared-responsibility", () => {
   ])("refuses %j", (props, note) => {
     expect(() => block("shared-responsibility", props, deck)).toThrow(note)
   })
+})
+
+const stackOf = (layers: number, models: number) => ({
+  title: "",
+  models: Array.from({ length: models }, (_, at) => `Model ${String(at + 1)}`),
+  layers: Array.from({ length: layers }, (_, row) => ({
+    name: `Layer ${String(row + 1)}`,
+    owners: Array.from({ length: models }, () => (row < layers / 2 ? "customer" : "provider")),
+  })),
+})
+
+it.each([
+  [9, 3, "layers", "9 layers are more than the 8"],
+  [5, 1, "models", "one service model"],
+  [5, 5, "models", "5 service models are more than the 4"],
+])("notes a stack of %i layers and %i models and draws it", (layers, models, field, said) => {
+  const drawn = notedDraw("shared-responsibility", stackOf(layers, models))
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+  expect(drawn.notes).toEqual([{ field, code: "block-count", note: expect.stringContaining(said) }])
+})
+
+it("draws the sample with no note and refuses a stack taller than the slide by its height", () => {
+  expect(notedDraw("shared-responsibility", {}).notes).toEqual([])
+  expect(notedDraw("shared-responsibility", stackOf(12, 3)).refused).toMatch(/^box: .*px of height/)
 })

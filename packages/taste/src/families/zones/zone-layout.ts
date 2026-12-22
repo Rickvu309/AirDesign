@@ -19,7 +19,7 @@ import { cardHeightOf, cardsFor } from "./zone-node-cards.js"
 import { serviceLook } from "./service-card.js"
 import { zonedSystem } from "./zone-system.js"
 import { litLines } from "./zone-route-look.js"
-import { layerClash } from "./layer-clash.js"
+import { type LayerLimits, layersOf } from "./zone-layers.js"
 import { type Dash, dashedLines } from "./zone-dashes.js"
 import { posterLayout, type PosterOptions } from "./zone-poster.js"
 import { checkPath } from "./zone-path.js"
@@ -28,6 +28,7 @@ import { checkLinks } from "./zone-check-links.js"
 import { routeIn } from "./zone-route.js"
 import { stepLines, unsaid, walkLinks, type WalkStep, walkMarks } from "./zone-walk.js"
 export { checkLinks } from "./zone-check-links.js"
+export { type LayerLimits, layersOf } from "./zone-layers.js"
 
 export type { ZoneLink } from "./zone-links.js"
 export type ZoneStep = Item<"from" | "to" | "does">
@@ -38,31 +39,9 @@ export type ZonePart = Item<
 export type Zone = Item<"name" | "icon", "within" | "does" | "kind">
 
 export type Refuse = (field: string, note: string) => never
-export type LayerLimits = { readonly most: number; readonly across: number }
 export type KeyFor = (name: string) => string
 
 const twice = (list: readonly string[]) => list.find((each, at) => list.indexOf(each) !== at)
-
-export function layersOf(
-  elements: readonly ZonePart[],
-  { most, across }: LayerLimits,
-  refuse: Refuse,
-): readonly string[] {
-  const named = elements.map(({ name }) => name.trim())
-  if (named.includes("")) refuse("elements", "name every part")
-  const repeated = twice(named)
-  if (repeated !== undefined) refuse("elements", `two parts are named ${quote(repeated)}; give each its own name`)
-  const layers = [...new Set(elements.map(({ layer }) => layer.trim()))]
-  if (layers.includes("")) refuse("elements", "put every part in a layer")
-  if (layers.length < 2 || layers.length > most)
-    refuse("elements", `a system takes 2 to ${String(most)} layers, not ${String(layers.length)}`)
-  const crowded = layers.find((layer) => elements.filter((each) => each.layer.trim() === layer).length > across)
-  if (crowded !== undefined)
-    refuse("elements", `${crowded} holds more than ${String(across)} parts: merge parts, or split the system`)
-  const clash = named.find((name) => layers.includes(name))
-  if (clash !== undefined) refuse("elements", layerClash(clash, elements, [...named, ...layers]))
-  return layers
-}
 
 export function ranksOf(parts: readonly ZonePart[], layers: readonly string[]): ReadonlyMap<string, number> {
   return new Map(parts.map(({ name, layer }) => [name, layers.indexOf(layer.trim())]))
@@ -245,6 +224,7 @@ export function zoneLayout(
     sameLayer: form === "poster",
     refuse,
     needsOver,
+    advised: limits.advised === true,
   })
   checkPath(path, links, refuse)
   const zoned = zonesOf(

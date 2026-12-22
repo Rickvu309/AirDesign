@@ -1,6 +1,17 @@
-import { BlockPropertyError, filled, focusIn, items, keysOf, text, counts } from "../../../tree/index.js"
+import {
+  pastMost,
+  advise,
+  BlockPropertyError,
+  filled,
+  focusIn,
+  items,
+  keysOf,
+  quote,
+  text,
+  counts,
+} from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { columnFrame, noPadding, originBox } from "../../../tree/index.js"
+import { columnFrame, type LayoutFrame, noPadding, originBox } from "../../../tree/index.js"
 
 const rules = counts({ fewest: 4, regularStages: 5, stages: 6 })
 const advice =
@@ -42,11 +53,17 @@ export const pipeline = defineBlock({
         { name: "Post decisions" },
         { name: "Claims ledger" },
       ],
-      { min: 2, max: rules.stages },
+      { min: 2, max: rules.stages, deferMax: true },
       ["note"],
       advice,
     ),
-    split: items(["name"], [{ name: "Review exceptions" }], { min: 0, max: rules.stages }, ["note"], advice),
+    split: items(
+      ["name"],
+      [{ name: "Review exceptions" }],
+      { min: 0, max: rules.stages, deferMax: true },
+      ["note"],
+      advice,
+    ),
     from: text("Sort claims"),
     to: text("Post decisions"),
     workload: text("Routine claims"),
@@ -81,18 +98,19 @@ export const pipeline = defineBlock({
       refuse("transfer", 'A transfer is drawn only on a two-stage route. Give "" and name each handoff as a stage.')
     const otherCount = branch ? start + 1 + alternate.length + main.length - join : main.length
     const count = Math.max(main.length, otherCount)
-    if (count > rules.stages) refuse("stages", advice)
+    pastMost("stages", count, rules.stages, { things: "stages on one route", reads: "a pipeline", fix: advice })
     if (main.length !== 2 && Math.min(main.length, otherCount) < rules.fewest)
-      refuse(
+      advise(
         "stages",
-        "Give each route four to six stages, counting endpoints, or use process flow for a shorter operation.",
+        "block-count",
+        "a route of three stages is shorter than the four to six a pipeline reads well with, counting endpoints. Name the handoff between them, or use process flow for a shorter operation.",
       )
     const lit = focusIn("pipeline", focus.trim(), names)
     if (
       lit !== "" &&
       !(stages.find(({ name }) => name.trim() === lit) ?? split.find(({ name }) => name.trim() === lit))?.note?.trim()
     )
-      refuse("focus", "Add a brief note that says what happens at the emphasized stage.")
+      advise("focus", "block-form", `${quote(lit)} is emphasized but has no note. Say briefly what happens there.`)
     const keys = keysOf(names, (at) => (at === 0 ? "Unknown source" : "Unknown destination")).map(
       (key) => `Stage: ${key}`,
     )
@@ -101,6 +119,23 @@ export const pipeline = defineBlock({
       if (at >= main.length) return start + 1 + at - main.length
       return at < join ? at : at + Math.max(0, count - main.length)
     }
+    const middleRanks = (first: number, held: number) =>
+      Array.from(
+        { length: Math.max(0, count - 1 - (main.length - 1 - join) - first - held) },
+        (_, at) => first + held + at,
+      )
+    const spacer = (rank: number): LayoutFrame => ({
+      type: "frame",
+      name: `Open rank ${String(rank + 1)}`,
+      props: {
+        box: originBox(0, "{sizing.pipeline.node}"),
+        sizing: { w: "fill", h: "fixed" },
+        graph: { rank },
+      },
+      children: [],
+    })
+    const mainSpacers = branch ? middleRanks(start + 1, join - start - 1).map(spacer) : []
+    const splitSpacers = branch ? middleRanks(start + 1, alternate.length).map(spacer) : []
     const line = (from: string, to: string, label = "") =>
       kit.part("flow-arrow", { name: `${from} → ${to}`, from, to, label })
     const mainKeys = keys.slice(0, main.length)
@@ -130,6 +165,7 @@ export const pipeline = defineBlock({
             },
           },
           children: [
+            ...mainSpacers,
             ...[...stages, ...split].map(({ note }, at) => {
               const name = names[at]!
               const source = at === 0
@@ -159,6 +195,7 @@ export const pipeline = defineBlock({
                 { graph: { rank: rankOf(at) }, sizing: { w: "fill", h: "hug", minH: "{sizing.pipeline.node}" } },
               )
             }),
+            ...splitSpacers,
             ...mainKeys.slice(1).map((to, at) => line(mainKeys[at]!, to, main.length === 2 ? transfer : "")),
             ...otherKeys.slice(1).map((to, at) => line(otherKeys[at]!, to)),
           ],

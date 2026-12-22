@@ -1,4 +1,4 @@
-import { quote } from "../../../tree/index.js"
+import { pastMost, quote } from "../../../tree/index.js"
 import { BlockPropertyError, counts, items, names, text } from "../../../tree/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -67,8 +67,9 @@ function mesh(elements: readonly ZonePart[], links: readonly ZoneLink[], path: r
   if (loose !== undefined) refuse("elements", `${loose.name} needs its pod in zone`)
   const pods = [...new Set(inLayer(workloads).map(zoneOf))]
   if (pods.length < 2) refuse("elements", "give at least two pods, each a workload with its own sidecar proxy")
-  if (pods.length > limits.pods)
-    refuse("elements", `a slide takes up to ${String(limits.pods)} pods, not ${String(pods.length)}: split it by call`)
+  const told = { reads: "a slide", fix: "Split it by call." }
+  pastMost("elements", pods.length, limits.pods, { things: "pods", ...told })
+  pastMost("links", links.length, limits.links, { things: "links", ...told })
   const pairOf = new Map<string, { readonly workload: string; readonly proxy: string }>()
   for (const pod of pods) {
     const [workload, ...moreWorkloads] = inLayer(workloads).filter((each) => zoneOf(each) === pod)
@@ -135,11 +136,11 @@ export const serviceMesh = defineBlock({
     elements: items(
       ["name", "layer", "type", "technology", "does"],
       elements,
-      { min: 3, max: limits.parts },
+      { min: 3, max: limits.parts, deferMax: true },
       ["zone", "icon"],
       "Split it by call if there are more pods.",
     ),
-    links: items(["from", "to", "over"], links, { min: 2, max: limits.links }, ["says"]),
+    links: items(["from", "to", "over"], links, { min: 2, max: limits.links, deferMax: true }, ["says"]),
     path: names(["Checkout service", "Checkout sidecar", "Payments sidecar", "Payments service"], {
       min: limits.path,
       max: limits.path,
@@ -156,7 +157,7 @@ export const serviceMesh = defineBlock({
   advice: "Use shorter link labels or split it by call.",
   build: ({ title, elements, links, path, security }, kit) => {
     mesh(elements, links, path)
-    wordsFit(kit, "elements", elements, refuse)
+    wordsFit(kit, "elements", elements)
     const pods = [...new Set(elements.map(zoneOf).filter((zone) => zone !== ""))]
     const { child } = zoneLayout(
       {
@@ -165,7 +166,7 @@ export const serviceMesh = defineBlock({
         zones: pods.map((name) => ({ name, icon: "" })),
         links,
         path,
-        limits: { most: limits.layers, across: limits.pods },
+        limits: { most: limits.layers, across: limits.pods, advised: true },
         growth: kit.number("{sizing.serviceMesh.growth}"),
         routing: "lanes",
         emphasisePath: true,

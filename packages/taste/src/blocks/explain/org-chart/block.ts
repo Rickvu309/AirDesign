@@ -1,4 +1,14 @@
-import { BlockPropertyError, choice, filled, keysOf, text, counts, quote } from "../../../tree/index.js"
+import {
+  pastMost,
+  advise,
+  BlockPropertyError,
+  choice,
+  filled,
+  keysOf,
+  text,
+  counts,
+  quote,
+} from "../../../tree/index.js"
 import { type Post, posts } from "../../../org-posts.js"
 import { orgChartComparisonSample } from "./comparison-sample.js"
 import { type Child, type LayoutFrame, columnFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
@@ -6,7 +16,7 @@ import { sourceLine } from "../../../families/charts/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
-const rules = counts({ posts: 30, ranks: 5 })
+const rules = counts({ posts: 30, ranks: 5, deepest: 7 })
 
 type Placed = { readonly post: Post; readonly rank: number; readonly manager: Post | undefined }
 const refuse = (note: string): never => {
@@ -51,21 +61,29 @@ function placed(head: Post): readonly Placed[] {
         : `two posts are named ${quote(twice)}: give each its own name, such as ${quote(`${twice} (North)`)}`,
     )
   }
-  if (all.length > rules.posts)
-    refuse(
-      `the chart has ${String(all.length)} posts; draw up to ${String(rules.posts)}: collapse repeated peers into one post that states the count, such as "+4 regional managers", and expand a branch on its own slide`,
-    )
+  pastMost("posts", all.length, rules.posts, {
+    things: "posts",
+    reads: "a chart",
+    fix: 'Collapse repeated peers into one post that states the count, such as "+4 regional managers", and expand a branch on its own slide.',
+  })
   const ranks = Math.max(...all.map(({ rank }) => rank)) + 1
-  if (ranks > rules.ranks)
+  if (ranks > rules.deepest)
     refuse(
-      `the chart is ${String(ranks)} ranks deep; draw up to ${String(rules.ranks)}: show the top ranks here and expand a branch on its own slide`,
+      `the chart is ${String(ranks)} ranks deep, and a slide has height for ${String(rules.deepest)} at most: show the top ranks here and expand a branch on its own slide`,
     )
+  pastMost("posts", ranks, rules.ranks, {
+    things: "ranks",
+    reads: "a chart",
+    fix: "Show the top ranks here and expand a branch on its own slide.",
+  })
   for (let rank = 0; rank < ranks; rank += 1) {
     const level = all.filter((each) => each.rank === rank && each.post.vacant !== true)
     const named = level.filter(({ post }) => shownPerson(post) !== "")
     if (named.length > 0 && named.length < level.length)
-      refuse(
-        `${roleOf(level.find(({ post }) => shownPerson(post) === "")!.post)} shows no person while ${roleOf(named[0]!.post)} on its rank does: name a person in every post of a rank, or in none`,
+      advise(
+        "posts",
+        "block-form",
+        `${quote(roleOf(level.find(({ post }) => shownPerson(post) === "")!.post))} shows no person while ${quote(roleOf(named[0]!.post))} on its rank does. Name a person in every post of a rank, or in none.`,
       )
   }
   return all

@@ -16,6 +16,7 @@ import {
 import {
   advice,
   checkInput,
+  countsRead,
   limits,
   linksOf,
   partsOf,
@@ -75,14 +76,27 @@ export const threatModel = defineBlock({
   minimum: { w: "{sizing.threatModel.minimum.w}", h: "{sizing.threatModel.minimum.h}" },
   props: {
     heading: filled("Only the threat to Order records still lacks a mitigation"),
-    zones: items(["name"], paymentZones, { min: 0, max: limits.zones }, [], advice),
-    elements: items(["name", "type", "zone"], paymentElements, { min: 0, max: limits.parts }, ["number"], advice),
-    links: items(["from", "to", "says"], paymentLinks, { min: 0, max: limits.links }, [], advice),
-    threats: items(["on", "kind", "says"], paymentThreats, { min: 0, max: limits.threats }, ["response"], advice),
-    path: names(["Fulfilment", "Order records"], { min: 0, max: limits.parts }),
+    zones: items(["name"], paymentZones, { min: 0, max: limits.zones, deferMax: true }, [], advice),
+    elements: items(
+      ["name", "type", "zone"],
+      paymentElements,
+      { min: 0, max: limits.parts, deferMax: true },
+      ["number"],
+      advice,
+    ),
+    links: items(["from", "to", "says"], paymentLinks, { min: 0, max: limits.links, deferMax: true }, [], advice),
+    threats: items(
+      ["on", "kind", "says"],
+      paymentThreats,
+      { min: 0, max: limits.threats, deferMax: true },
+      ["response"],
+      advice,
+    ),
+    path: names(["Fulfilment", "Order records"], { min: 0, max: limits.parts, deferMax: true }),
   },
   variants: [],
   build: ({ heading, zones: rawZones, elements, links: rawLinks, threats: rawThreats, path }, kit) => {
+    countsRead({ zones: rawZones.length, parts: elements.length, links: rawLinks.length, threats: rawThreats.length })
     const zones = zonesOf(rawZones)
     const parts = partsOf(elements, zones)
     const links = linksOf(rawLinks, parts)

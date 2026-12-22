@@ -5,6 +5,7 @@ import { edgeDevices } from "./sample.js"
 import { deck, laidBlock } from "../../../testing/laid-block.js"
 import { styles } from "../../../variables/index.js"
 import { formats } from "../../../variables/index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 describe("rack", () => {
   for (const format of formats)
@@ -84,4 +85,25 @@ describe("rack", () => {
     expect(problems).toEqual([])
     expect((boxes.get("Unit 10")!.y - boxes.get("Unit 12")!.y) / 2).toBeGreaterThan(15)
   })
+})
+
+const servers = (height: number, count: number) => ({
+  height,
+  devices: Array.from({ length: count }, (_, at) => ({
+    name: "Dell R660",
+    role: `Server ${String(at + 1)}`,
+    start: at + 1,
+    units: 1,
+    kind: "device",
+  })),
+})
+
+it("notes a tall rack and a tenth callout, and refuses each when it cannot fit in px", () => {
+  expect(notedDraw("rack", {}).notes).toEqual([])
+  const tall = notedDraw("rack", servers(48, 2))
+  expect(tall.notes).toEqual([{ field: "height", code: "block-count", note: expect.stringContaining("48 units") }])
+  expect(tall.refused).toMatch(/^box: .*px of height/)
+  const named = notedDraw("rack", servers(42, 12))
+  expect(named.notes).toEqual([{ field: "devices", code: "block-count", note: expect.stringContaining("12 devices") }])
+  expect(named.refused).toMatch(/^devices: .*px too close/)
 })

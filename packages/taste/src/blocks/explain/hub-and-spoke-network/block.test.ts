@@ -3,6 +3,7 @@ import { expect, it } from "vitest"
 import { block, blockOf, formats, styles } from "../../../index.js"
 import { drawnBlock as drawn } from "../../../testing/drawn-block.js"
 import { variablesOf } from "../../../variables/index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const name = "hub-and-spoke-network"
 const deck = { theme: styles[0]!.theme, size: formats[0]!.size }
@@ -65,9 +66,49 @@ it("asks for two spokes, each attached to the hub control", () => {
   expect(() => block(name, { links: detached }, deck)).toThrow(/attach Data 10\.4\.0\.0\/16 to the hub/)
 })
 
-it("sends on-premises networks to hybrid-connectivity", () => {
+it("notes that on-premises networks read better in hybrid-connectivity", () => {
   const site = elements.map((part) =>
     part.name === "Admin portal" ? { ...part, zone: "On-premises 10.9.0.0/16" } : part,
   )
-  expect(() => block(name, { elements: site }, deck)).toThrow(/hybrid-connectivity/)
+  const drawn = notedDraw(name, { elements: site })
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+  expect(drawn.notes).toEqual([
+    { field: "elements", code: "block-form", note: expect.stringContaining("hybrid-connectivity") },
+  ])
+})
+
+const spread = (spokes: number, size: string) => {
+  const hub = { name: "Hub firewall", layer: "Hub", zone: "Hub network", type: "Firewall" }
+  const parts = Array.from({ length: spokes }, (_, at) => ({
+    name: `App ${String(at + 1)}`,
+    layer: at % 2 === 0 ? "Left" : "Right",
+    zone: `Spoke ${String(at + 1)} 10.${String(at + 1)}.0.0/16`,
+    type: "Service",
+  }))
+  const side = (layer: string) => parts.filter((part) => part.layer === layer)
+  return {
+    size,
+    elements: [...side("Left"), hub, ...side("Right")].map((part) => ({ ...part, technology: "Go", does: "" })),
+    links: parts.map(({ name: app, layer }) => ({
+      ...(layer === "Left" ? { from: app, to: hub.name } : { from: hub.name, to: app }),
+      says: "Sends traffic",
+      over: "Peering",
+    })),
+    path: ["App 1", hub.name, "App 2"],
+    route: "10.2.0.0/16 via Hub firewall",
+  }
+}
+
+it("notes more spokes than read well and refuses only what cannot fit", () => {
+  expect(notedDraw(name, {}).notes).toEqual([])
+  const five = notedDraw(name, spread(5, "slide"))
+  expect(five.notes[0]).toMatchObject({
+    field: "elements",
+    note: expect.stringContaining("5 spokes are more than the 4"),
+  })
+  expect(five.refused).toMatch(/^box: .*px of height/)
+  const poster = notedDraw(name, spread(5, "poster"))
+  expect(poster).toMatchObject({ refused: undefined, problems: [] })
+  expect(poster.notes).toEqual([{ field: "elements", code: "block-form", note: expect.stringContaining("does line") }])
+  expect(notedDraw(name, spread(8, "poster")).notes[0]).toMatchObject({ note: expect.stringContaining("8 spokes") })
 })

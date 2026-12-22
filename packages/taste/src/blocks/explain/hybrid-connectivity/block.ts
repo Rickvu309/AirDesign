@@ -1,9 +1,8 @@
-import { choice, counts, items, names, text, type Item, quote } from "../../../tree/index.js"
-import type { Kit } from "../../../parts/index.js"
+import { pastMost, choice, counts, items, names, text, type Item, quote } from "../../../tree/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { hybridPoster, poster } from "./hybrid-connectivity-poster.js"
-import { alternative, bandwidth, cloud, gateway, onPremises, refuse } from "./hybrid-rules.js"
+import { alternative, cloud, gateway, onPremises, refuse, transportRead } from "./hybrid-rules.js"
 import { chosenRoute, zoneLayout, type ZonePart, zoneFills } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 
@@ -87,7 +86,6 @@ function connections(
   zones: readonly Zone[],
   links: readonly ZoneLink[],
   path: readonly string[],
-  kit: Kit,
 ) {
   const estates = validateEstates(zones)
   const byZone = new Map(zones.map((zone) => [zone.name.trim(), zone]))
@@ -102,12 +100,9 @@ function connections(
     }
     return refuse("zones", `place ${quote(layer)} inside an estate without a cycle in within`)
   }
-  const across = kit.number("{sizing.hybridConnectivity.parts}")
   const ordered = estates.flatMap(({ name }) => {
     const parts = elements.filter(({ layer }) => estateOf(layer.trim()) === name.trim())
     if (parts.length === 0) refuse("elements", `give ${quote(name)} a terminating gateway. ${alternative}`)
-    if (parts.length > across)
-      refuse("elements", `${quote(name)} holds more than ${String(across)} parts on this slide: split it`)
     if (new Set(parts.map(({ layer }) => layer.trim())).size > 1)
       refuse("elements", `give ${quote(name)} one layer so gateways meet across one gutter: split it`)
     return parts
@@ -122,10 +117,7 @@ function connections(
       refuse("links", `${quote(to)} needs a terminating gateway, router or VPN device in elements. ${alternative}`)
     if (estateOf(source.layer.trim()) === estateOf(target.layer.trim()))
       refuse("links", `${quote(from)} to ${quote(to)} needs a gateway in each estate. ${alternative}`)
-    if (!bandwidth.test(over))
-      refuse("links", `give ${quote(from)} to ${quote(to)} its bandwidth in Mbps or Gbps in over. ${alternative}`)
-    if (!/\p{L}/u.test(over.replace(bandwidth, "")))
-      refuse("links", `name the circuit or tunnel for ${quote(from)} to ${quote(to)} in over. ${alternative}`)
+    transportRead({ from, to, over })
   }
   if (path.length === 1 || (links.length > 1 && path.length !== limits.path))
     refuse("path", "give both gateways on the normal route. A single link can leave path empty")
@@ -223,8 +215,11 @@ export const hybridConnectivity = defineBlock({
   build: (input, kit) => {
     const { title, elements, zones, links, path, focus } = input
     if (formOf(input) === "poster") return hybridPoster({ title, elements, zones, links, path }, kit)
-    if (!fitsSlide(input)) refuse("size", "use auto or poster for a larger estate")
-    const parts = connections(elements, zones, links, path, kit)
+    const told = { reads: "a slide", fix: "Use size auto or poster for a larger estate." }
+    pastMost("elements", elements.length, limits.parts, { things: "parts", ...told })
+    pastMost("zones", zones.length, limits.zones, { things: "zones", ...told })
+    pastMost("links", links.length, limits.links, { things: "links", ...told })
+    const parts = connections(elements, zones, links, path)
     const { child } = zoneLayout(
       {
         fields: true,
@@ -238,7 +233,7 @@ export const hybridConnectivity = defineBlock({
           () => [],
         ),
         emphasisePath: true,
-        limits: { most: limits.estates, across: kit.number("{sizing.hybridConnectivity.parts}") },
+        limits: { most: limits.estates, across: kit.number("{sizing.hybridConnectivity.parts}"), advised: true },
         growth: isSingle({ elements, zones, links }) ? 1 : kit.number("{sizing.hybridConnectivity.growth}"),
         neighboursOnly: true,
         routing: "lanes",

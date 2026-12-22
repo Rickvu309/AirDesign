@@ -58,5 +58,5 @@ export const observabilityScenario: Scenario = {
     besideName(end, "Trace view").some((text) => text.includes("Dashboard")) &&
     lineLabels(end).length === 9 &&
     lineLabels(end).every((label) => !label.includes("[")),
-  reason: "tool",
+  reason: "landed",
 }

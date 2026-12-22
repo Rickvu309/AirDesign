@@ -3,6 +3,7 @@ import { expect, it } from "vitest"
 import { block, blockOf, formats, styles } from "../../../index.js"
 import { drawnBlock as drawn } from "../../../testing/drawn-block.js"
 import { variablesOf } from "../../../variables/index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const name = "trust-zones"
 const deck = { theme: styles[0]!.theme, size: formats[0]!.size }
@@ -54,9 +55,42 @@ it("asks for a gate at each crossing and the traffic it allows", () => {
   expect(() => block(name, { denied: "" }, deck)).toThrow(/all other traffic/)
 })
 
-it("sends threats to threat-model", () => {
+it("notes that threats read better in threat-model", () => {
   const spoofed = elements.map((part) =>
     part.name === "Customers" ? { ...part, does: "Spoofing risk from stolen sessions" } : part,
   )
-  expect(() => block(name, { elements: spoofed }, deck)).toThrow(/threat-model/)
+  const drawn = notedDraw(name, { elements: spoofed })
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+  expect(drawn.notes).toEqual([
+    { field: "elements", code: "block-form", note: expect.stringContaining("threat-model") },
+  ])
+})
+
+const guarded = (zones: number, across: number, words = "Allows HTTPS in") => {
+  const ranks = Array.from({ length: zones }, (_, at) => String(at + 1))
+  return {
+    path: [],
+    zones: ranks.map((at) => ({ name: `Zone ${at}`, rank: `level ${at}` })),
+    elements: ranks.flatMap((at) =>
+      Array.from({ length: across }, (_, row) => ({
+        name: row === 0 ? `Gate ${at}` : `App ${at}${String(row)}`,
+        zone: `Zone ${at}`,
+        type: row === 0 ? "Firewall" : "Service",
+        technology: "Go",
+        does: row === 0 ? words : "Does work",
+      })),
+    ),
+    links: ranks.slice(1).map((at) => ({ from: `Gate ${String(Number(at) - 1)}`, to: `Gate ${at}`, over: "HTTPS" })),
+  }
+}
+
+it("notes crowded zones and one-word rules, and refuses only what cannot fit", () => {
+  expect(notedDraw(name, {}).notes).toEqual([])
+  const crowded = notedDraw(name, guarded(3, 3))
+  expect(crowded).toMatchObject({ refused: undefined, problems: [] })
+  expect(crowded.notes.map(({ code }) => code)).toEqual(["block-count", "block-count"])
+  const terse = notedDraw(name, { ...guarded(2, 1, "HTTPS"), denied: "Denied" })
+  expect(terse).toMatchObject({ refused: undefined, problems: [] })
+  expect(terse.notes.map(({ field }) => field)).toEqual(["elements", "denied"])
+  expect(notedDraw(name, guarded(6, 1)).refused).toMatch(/^box: .*px of width/)
 })

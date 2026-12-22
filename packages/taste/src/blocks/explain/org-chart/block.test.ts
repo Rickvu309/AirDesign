@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, styles } from "../../../index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const estimate = doom.measureWith({})
 const { theme } = styles.find(({ id }) => id === "consulting")!
@@ -140,33 +141,6 @@ describe("org chart", () => {
       /two posts are named "Director"/,
     ],
     [
-      "more than thirty posts",
-      {
-        posts: [
-          post(
-            "Director",
-            Array.from({ length: 6 }, (_, team) =>
-              post(
-                `Team ${String(team)}`,
-                Array.from({ length: 4 }, (_, at) => post(`Analyst ${String(team)}.${String(at)}`)),
-              ),
-            ),
-          ),
-        ],
-      },
-      /31 posts.*states the count/,
-    ],
-    [
-      "more than five ranks",
-      { posts: [post("A", [post("B", [post("C", [post("D", [post("E", [post("F")])])])])])] },
-      /6 ranks deep/,
-    ],
-    [
-      "a person on one post of a rank and not another",
-      { posts: [post("Director", [named("Sales"), post("Marketing")])] },
-      /Marketing shows no person while Sales/,
-    ],
-    [
       "a vacant post that names a person",
       {
         posts: [
@@ -221,4 +195,37 @@ describe("org chart", () => {
   ])("refuses %s", (_, props, message) => {
     expect(refused(props)).toThrow(message)
   })
+})
+
+const line = (ranks: number, rank = 1): object => ({
+  role: `Rank ${String(rank)}`,
+  ...(rank < ranks ? { reports: [line(ranks, rank + 1)] } : {}),
+})
+
+it.each([
+  ["a sixth rank", { posts: [line(6)] }, { field: "posts", code: "block-count", note: /6 ranks are more than the 5/ }],
+  [
+    "a person on some posts of a rank",
+    { posts: [{ role: "Director", reports: [{ role: "Sales", person: "Ann Lee" }, { role: "Marketing" }] }] },
+    { field: "posts", code: "block-form", note: /"Marketing" shows no person while "Sales"/ },
+  ],
+])("notes %s and still draws it", (_, props, note) => {
+  const drawn = notedDraw("org-chart", props)
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+  expect(drawn.notes).toContainEqual({ ...note, note: expect.stringMatching(note.note) })
+})
+
+it("keeps its sample free of notes", () => {
+  expect(notedDraw("org-chart", {}).notes).toEqual([])
+})
+
+it("notes a thirty-first post, and refuses by width or depth what the slide cannot hold", () => {
+  const reports = Array.from({ length: 30 }, (_, at) => ({ role: `Region ${String(at)}` }))
+  const many = notedDraw("org-chart", { posts: [{ role: "Director", reports }] })
+  expect(many.notes[0]).toMatchObject({
+    code: "block-count",
+    note: expect.stringMatching(/31 posts .* states the count/),
+  })
+  expect(many.refused).toMatch(/^box: .*px of width/)
+  expect(notedDraw("org-chart", { posts: [line(8)] }).refused).toMatch(/8 ranks deep/)
 })

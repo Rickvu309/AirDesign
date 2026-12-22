@@ -1,4 +1,4 @@
-import { counts, filled, items, names, text, quote } from "../../../tree/index.js"
+import { pastMost, counts, filled, items, names, text, quote, advise } from "../../../tree/index.js"
 import { type Child, columnFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import type { ends, tips } from "../../../parts/index.js"
@@ -226,8 +226,12 @@ export const classDiagram = defineBlock({
   }),
   props: {
     heading: filled("Payment sessions own each attempt"),
-    classifiers: items(["name"], samples, { min: 2, max: limits.classifiers }, ["kind", "attributes", "operations"]),
-    links: items(["from", "to"], sampleLinks, { min: 0, max: limits.links }, ["kind", "label"]),
+    classifiers: items(["name"], samples, { min: 2, max: limits.classifiers, deferMax: true }, [
+      "kind",
+      "attributes",
+      "operations",
+    ]),
+    links: items(["from", "to"], sampleLinks, { min: 0, max: limits.links, deferMax: true }, ["kind", "label"]),
     aliases: text(""),
     path: names(["Attempt", "PaymentSession"], { min: 0, max: limits.pair }, "the two classifiers to light, or none"),
   },
@@ -238,7 +242,12 @@ export const classDiagram = defineBlock({
   build: ({ heading, classifiers, links, aliases, path }, kit, _form, room) => {
     const columns = columnsOf(classifiers.length, kit)
     const rows = Math.ceil(classifiers.length / columns)
-    if (rows > limits.rows) refuse("classifiers", "use at most four classifiers on a 4:3 slide")
+    pastMost("classifiers", classifiers.length, columns * limits.rows, {
+      things: "classifiers",
+      reads: "a slide this wide",
+      fix: advice,
+    })
+    pastMost("links", links.length, limits.links, { things: "links", reads: "one class diagram", fix: advice })
     const limit = rows > 1 ? limits.compactMembers : limits.members
     const rankGap = kit.number("{sizing.classDiagram.rankGap}")
     const least = kit.number(
@@ -271,7 +280,11 @@ export const classDiagram = defineBlock({
           )
         const methods = signatures.flatMap((operation) => operationLines(kit, operation, inner))
         if (fields.length + methods.length > limit)
-          refuse("classifiers", `give ${quote(name)} at most ${String(limit)} member lines including continuations`)
+          advise(
+            "classifiers",
+            "block-count",
+            `${quote(name)} has ${String(fields.length + methods.length)} member lines, continuations included, and a classifier reads well with ${String(limit)}. Keep the members the finding needs.`,
+          )
         const col = at % columns
         const row = Math.floor(at / columns)
         const keyword = kind === "interface"
@@ -291,9 +304,10 @@ export const classDiagram = defineBlock({
       ![...nodes.values()].some(({ methods }) => methods.length > 0) ||
       !typedLinks.some(({ kind }) => kind !== "association")
     )
-      refuse(
+      advise(
         "classifiers",
-        `show an operation signature with visibility and at least one typed UML relationship. ${alternative}`,
+        "block-form",
+        `the diagram shows no operation signature with visibility, or no typed UML relationship. Add both. ${alternative}`,
       )
     const route = routeOf(
       path,
@@ -310,6 +324,7 @@ export const classDiagram = defineBlock({
         ...[...nodes.values()].filter((node) => node.row === row).map(({ height }) => Math.ceil(height)),
       ),
     )
+    const top = (row: number) => heights.slice(0, row).reduce((sum, h) => sum + h + rankGap, 0)
     const pairs = new Set<string>()
     const marks = new Map<string, Child[]>()
     const connections = edges.flatMap(({ from, to, kind, name, label = "" }) => {
@@ -336,7 +351,6 @@ export const classDiagram = defineBlock({
       )
       marks.set(to, [...(marks.get(to) ?? []), ...drawings])
       const words = label.trim()
-      const top = (row: number) => (row === 0 ? 0 : heights[0]! + rankGap)
       const level = dy === 0
       const lift = kit.number("{space.400}")
       const labelBox = level
@@ -348,7 +362,7 @@ export const classDiagram = defineBlock({
           )
         : box(
             a.col * (width + bay) + width / 2 + kit.number("{space.300}"),
-            heights[0]! + rankGap / 2 - kit.labelSize(words, "body2").h / 2,
+            top(Math.max(a.row, b.row)) - rankGap / 2 - kit.labelSize(words, "body2").h / 2,
             width / 2,
             kit.labelSize(words, "body2").h,
           )
@@ -384,7 +398,7 @@ export const classDiagram = defineBlock({
         "classifier",
         { name: `Classifier: ${key}` },
         {
-          box: box(col * (width + bay), row === 0 ? 0 : heights[0]! + rankGap, width, heights[row]!),
+          box: box(col * (width + bay), top(row), width, heights[row]!),
           sizing: fixed,
           layout: { mode: "column", gap: 0, padding: flat, align: "top-left" },
           children: [

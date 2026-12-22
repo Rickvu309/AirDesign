@@ -1,7 +1,8 @@
 import { type NodeId, propOf } from "@airdesign/doom"
-import { BlockPropertyError, choice, items, names, counts, quote } from "../../../tree/index.js"
+import { BlockPropertyError, choice, items, names, quote } from "../../../tree/index.js"
 import { type Child, columnFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
 import type { Kit, LegendEntry } from "../../../parts/index.js"
+import { countsRead, formOf, poster, rules, sizes } from "./architecture-size.js"
 import { architectureIcons, architectureZones } from "./architecture-icons.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { hubSlide } from "./hub-slide.js"
@@ -13,7 +14,6 @@ import {
   ranksOf,
   zoneFills,
   zoneLayout,
-  type Zone,
   type ZoneLink,
   type ZonePart,
 } from "../../../families/zones/index.js"
@@ -21,43 +21,7 @@ import { cardHeightOf, cardsFor } from "../../../families/zones/index.js"
 import { checkPath, wordsFit } from "../../../families/zones/index.js"
 import { linesRunningTogether } from "../../../line-problems.js"
 
-const rules = counts({ layers: 3, zoned: 4, across: 3, elements: 9, links: 12, path: 6, zones: 6 })
-
 const entered = { ...noPadding, t: "{space.100}" } as const
-
-const poster = counts({ layers: 16, across: 8, elements: 20, links: 26, path: 20, zones: 14 })
-const sizes = ["auto", "slide", "poster"] as const
-type Counts = {
-  readonly size: (typeof sizes)[number]
-  readonly elements: readonly ZonePart[]
-  readonly links: readonly unknown[]
-  readonly path: readonly string[]
-  readonly zones: readonly Zone[]
-}
-
-function fitsCounts({ elements, links, path, zones }: Counts, limits: typeof rules | typeof poster) {
-  return (
-    elements.length <= limits.elements &&
-    links.length <= limits.links &&
-    path.length <= limits.path &&
-    zones.length <= limits.zones
-  )
-}
-
-function fits(input: Counts, limits: typeof rules | typeof poster, layers: number) {
-  const rows = input.elements.map(({ layer }) => layer.trim())
-  return (
-    fitsCounts(input, limits) &&
-    new Set(rows).size <= layers &&
-    rows.every((layer) => rows.filter((name) => name === layer).length <= limits.across)
-  )
-}
-
-function formOf(input: Counts) {
-  if (input.size === "poster") return "poster"
-  const fitsSlide = fits(input, rules, input.zones.length === 0 ? rules.layers : rules.zoned)
-  return input.size === "auto" && !fitsSlide ? "poster" : undefined
-}
 
 function neighboursOnly(
   elements: readonly ZonePart[],
@@ -296,15 +260,17 @@ export const architecture = defineBlock({
           `${note}. To fit it, split it into two diagrams between ${quote(before)} and ${quote(after)} and use a handoff in both.`,
         )
       }
-      if (!fits(input, poster, poster.layers))
-        split("size", `the poster fits up to ${poster.elements} parts and ${poster.zones} zones`)
+      countsRead(input, poster, {
+        reads: "a poster",
+        fix: "Split the system into two diagrams at a boundary and name the handoff in both.",
+      })
       return zoneLayout(
         {
           parts: elements,
           zones,
           links,
           path,
-          limits: { most: poster.layers, across: poster.across },
+          limits: { most: poster.layers, across: poster.across, advised: true },
           growth: 1,
           form: "poster",
           cards: "bracketed",
@@ -314,7 +280,7 @@ export const architecture = defineBlock({
         kit,
       ).child
     }
-    if (!fitsCounts(input, rules)) refuse("size", "use auto or poster for a larger system")
+    countsRead(input, rules, { reads: "a slide", fix: "Use size auto or poster for a larger system." })
 
     if (zones.length > 0) {
       const symbolic =
@@ -327,7 +293,7 @@ export const architecture = defineBlock({
           zones,
           links,
           path,
-          limits: { most: rules.zoned, across: rules.across },
+          limits: { most: rules.zoned, across: rules.across, advised: true },
           growth: kit.number("{sizing.architecture.growth}"),
           neighboursOnly: true,
           routing: "lanes",
@@ -353,10 +319,11 @@ export const architecture = defineBlock({
         [child, ...(visual || path.length < 2 ? [] : [keyOf(kit, input, "Network zone")])],
       )
     }
-    const layers = layersOf(elements, { most: rules.layers, across: rules.across }, refuse)
+    const layers = layersOf(elements, { most: rules.layers, across: rules.across, advised: true }, refuse)
     const rankOf = ranksOf(elements, layers)
     const adjacent = neighboursOnly(elements, links)
-    if (adjacent) checkLinks(links, rankOf, { zoned: false, neighboursOnly: true, refuse, needsOver: false })
+    if (adjacent)
+      checkLinks(links, rankOf, { zoned: false, neighboursOnly: true, refuse, needsOver: false, advised: true })
     const columns = layers.map((layer) => elements.filter((element) => element.layer.trim() === layer))
     const forward = links.every(({ from, to }) => rankOf.get(from.trim())! < rankOf.get(to.trim())!)
     const backward = links.every(({ from, to }) => rankOf.get(from.trim())! > rankOf.get(to.trim())!)
@@ -365,7 +332,7 @@ export const architecture = defineBlock({
     const room = undefined
     if (symbols) {
       checkPath(path, links, refuse)
-      wordsFit(kit, "elements", elements, refuse)
+      wordsFit(kit, "elements", elements)
     }
     const hub = symbols
       ? hubSlide(
@@ -407,7 +374,7 @@ export const architecture = defineBlock({
           zones,
           links,
           path,
-          limits: { most: rules.layers, across: rules.across },
+          limits: { most: rules.layers, across: rules.across, advised: true },
           growth: kit.number("{sizing.architecture.growth}"),
           emphasisePath: visual,
           shaded,

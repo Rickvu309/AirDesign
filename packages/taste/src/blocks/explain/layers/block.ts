@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Item, items, keysOf, counts, quote } from "../../../tree/index.js"
+import { pastMost, BlockPropertyError, type Item, items, keysOf, counts, quote } from "../../../tree/index.js"
 import {
   type Child,
   type LayoutFrame,
@@ -11,7 +11,7 @@ import {
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
-const rules = counts({ fewest: 2, most: 5, mostParts: 5, groups: 3 })
+const rules = counts({ fewest: 2, most: 5, mostParts: 5, groups: 3, partsAcross: 8 })
 
 type Band = Item<"name" | "parts" | "gives">
 type Group = Item<"name" | "from" | "to">
@@ -34,12 +34,22 @@ function checked(bands: readonly Band[], groups: readonly Group[]) {
     if (name === "") refuse("bands", "name every band")
     if (named.indexOf(name) !== at) refuse("bands", `two bands are named ${quote(name)}; draw one band per level`)
   })
+  pastMost("bands", bands.length, rules.most, {
+    things: "bands",
+    reads: "a stack",
+    fix: "Group finer levels as parts inside one band.",
+  })
+  pastMost("groups", groups.length, rules.groups, {
+    things: "groups",
+    reads: "a stack",
+    fix: "Keep the groups the slide is about.",
+  })
   for (const band of bands)
-    if (partsOf(band).length > rules.mostParts)
-      refuse(
-        "bands",
-        `${quote(band.name)} holds ${String(partsOf(band).length)} parts; keep ${String(rules.mostParts)} at most and show the finer detail on a slide of its own`,
-      )
+    pastMost("bands", partsOf(band).length, rules.mostParts, {
+      things: `parts in ${quote(band.name)}`,
+      reads: "a band",
+      fix: "Show the finer detail on a slide of its own.",
+    })
   const taken = new Set<number>()
   return groups.map(({ name, from, to }) => {
     const top = named.indexOf(from.trim())
@@ -63,12 +73,19 @@ const middle = (name: string, child: Child, cell: { readonly row: number; readon
 function band(kit: Kit, { name, gives, ...rest }: Band, key: string, at: number): Child {
   const parts = partsOf({ name, gives, ...rest })
   const partKeys = keysOf(parts)
+  const partRows = Math.max(1, Math.ceil(parts.length / rules.partsAcross))
+  const partColumns = Math.ceil(parts.length / partRows)
   const held: Child =
     parts.length === 0
       ? kit.part("caption", { name: `Parts: ${key}`, text: empty, emphasis: "muted" })
       : gridFrame(
           `Parts: ${key}`,
-          { sizing: { w: "fill", h: "hug" }, columns: parts.map(() => ({ fr: 1 })), rows: ["hug"], gap: "{space.150}" },
+          {
+            sizing: { w: "fill", h: "hug" },
+            columns: Array.from({ length: partColumns }, () => ({ fr: 1 })),
+            rows: Array.from({ length: partRows }, () => "hug" as const),
+            gap: "{space.150}",
+          },
           parts.map((part, each) =>
             kit.part(
               "node",
@@ -154,9 +171,9 @@ export const layers = defineBlock({
           gives: "Runs and secures the data and products above",
         },
       ],
-      { min: rules.fewest, max: rules.most },
+      { min: rules.fewest, max: rules.most, deferMax: true },
     ),
-    groups: items<"name" | "from" | "to">(["name", "from", "to"], [], { min: 0, max: rules.groups }),
+    groups: items<"name" | "from" | "to">(["name", "from", "to"], [], { min: 0, max: rules.groups, deferMax: true }),
   },
   variants: [],
   build: ({ bands, groups }, kit) => {

@@ -1,4 +1,14 @@
-import { BlockPropertyError, type Item, items, keysOf, text, counts, quote } from "../../../tree/index.js"
+import {
+  pastMost,
+  advise,
+  BlockPropertyError,
+  type Item,
+  items,
+  keysOf,
+  text,
+  counts,
+  quote,
+} from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, gridFrame, noPadding, originBox } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -12,15 +22,16 @@ const refuse = (field: string, note: string): never => {
 
 function checked(tiers: readonly Tier[], order: string): readonly Tier[] {
   if (tiers.length < rules.fewest)
-    refuse(
+    advise(
       "tiers",
-      `give at least ${String(rules.fewest)} tiers; two levels are a pair, so use comparison, or a statement that names the top level`,
+      "block-count",
+      `two levels are a pair; a pyramid reads best with ${String(rules.fewest)} to ${String(rules.most)}. Add the levels between, or use a comparison or a statement that names the top level.`,
     )
-  if (tiers.length > rules.most)
-    refuse(
-      "tiers",
-      `seven tiers is the cap; group neighbouring levels under one name, or use a ranked list when every level needs its own row`,
-    )
+  pastMost("tiers", tiers.length, rules.most, {
+    things: "tiers",
+    reads: "a pyramid",
+    fix: "Group neighbouring levels under one name, or use a ranked list when every level needs its own row.",
+  })
   const named = tiers.map(({ name }) => name.trim())
   named.forEach((name, at) => {
     if (name === "") refuse("tiers", `name tier ${String(at + 1)}`)
@@ -122,7 +133,7 @@ export const pyramid = defineBlock({
         { name: "Affluent clients", caption: "$25k to $100k invested, 210,000 clients" },
         { name: "Everyday clients", caption: "Under $25k invested, 1.4M clients" },
       ],
-      { min: 2, max: 8 },
+      { min: rules.fewest, max: rules.most, deferMax: true, least: 2 },
     ),
     order: text("Assets per client rise to the top"),
   },

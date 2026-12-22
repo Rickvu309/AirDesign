@@ -1,4 +1,4 @@
-import { BlockPropertyError, counts, filled, items, names, quote } from "../../../tree/index.js"
+import { pastMost, BlockPropertyError, counts, filled, items, names, quote, advise } from "../../../tree/index.js"
 import type { LayoutFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -45,14 +45,15 @@ function scope({ parts, zones, links }: ContainerInput, form: RowsForm, kit: Kit
   const inside = parts.filter(({ layer }) => layer.trim() === system)
   const limit = form === "poster" ? poster.across : kit.number("{sizing.containerView.across}")
   const most = form === "poster" ? poster.across * poster.rows : Math.min(limit * 2, limits.slideContainers)
-  if (form === "slide" && parts.length > limits.elements)
-    refuse("elements", `Use up to ${String(limits.elements)} elements on a slide. Use size poster for more. ${split}`)
-  if (links.length > (form === "poster" ? poster.links : limits.links))
-    refuse("links", `Use up to ${String(form === "poster" ? poster.links : limits.links)} links. ${split}`)
-  if (inside.length < 2 || inside.length > most) {
-    const larger = form === "poster" ? "" : " Use size poster for up to nine."
-    refuse("elements", `Put 2 to ${String(most)} containers in ${quote(system)}.${larger} ${neighbours} ${split}`)
-  }
+  const told =
+    form === "poster"
+      ? { reads: "a poster", fix: split }
+      : { reads: "a slide", fix: `Use size poster for more. ${split}` }
+  const fullest = form === "poster" ? poster : limits
+  pastMost("elements", parts.length, fullest.elements, { things: "elements", ...told })
+  pastMost("links", links.length, fullest.links, { things: "links", ...told })
+  pastMost("elements", inside.length, most, { things: "containers", ...told })
+  if (inside.length < 2) refuse("elements", `Put two or more containers in ${quote(system)}. ${neighbours}`)
   for (const { name, type, technology } of inside) {
     if (/\bcomponents?\b|^person$/iu.test(type.trim()))
       refuse("elements", `${quote(name)} must be a running application or data store. ${neighbours}`)
@@ -62,8 +63,12 @@ function scope({ parts, zones, links }: ContainerInput, form: RowsForm, kit: Kit
   const names = new Set(inside.map(({ name }) => name.trim()))
   const outside = parts.filter(({ layer }) => layer.trim() !== system)
   if (outside.length === 0)
-    refuse("elements", `Add a person or external system that links directly to a container. ${neighbours}`)
-  if (outside.length > limits.outside) refuse("elements", `Use up to four people and external systems. ${split}`)
+    advise(
+      "elements",
+      "block-form",
+      "no person or external system shows who the containers serve. Add one that links directly to a container.",
+    )
+  pastMost("elements", outside.length, limits.outside, { things: "people and external systems", ...told })
   for (const { name } of outside) {
     const key = name.trim()
     if (
@@ -317,6 +322,7 @@ export const containerView = defineBlock({
     path: names(["Closure service", "Alert worker", "Closure store"], {
       min: 0,
       max: poster.links + 1,
+      deferMax: true,
     }),
   },
   fitWidth: true,

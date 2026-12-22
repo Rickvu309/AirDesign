@@ -6,6 +6,8 @@ export const fixedFacts = facts({
   shareTotalTolerance: 1,
   chartAxisLimit: 1e15,
   blockBuildSteps: 6_000_000,
+  deferredTimes: 4,
+  deferredLeast: 24,
   blockDrawnLayers: 2_000,
   labelTouch: 4,
   labelTouchEstimated: 1,

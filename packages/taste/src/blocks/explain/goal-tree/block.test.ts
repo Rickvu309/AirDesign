@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, styles } from "../../../index.js"
 import { sampleOf } from "../../../testing/samples.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const estimate = doom.measureWith({})
 const { theme } = styles.find(({ id }) => id === "consulting")!
@@ -116,20 +117,43 @@ describe("goal-tree", () => {
   it.each([
     ["no goal", { goal: " " }, /name the goal/],
     ["no sub-goals", { subgoals: [] }, /2 to 4 sub-goals/],
-    ["one sub-goal", { subgoals: [leaf("Increase orders")] }, /KPI with its target/],
-    ["five sub-goals", { subgoals: ["A", "B", "C", "D", "E"].map(leaf) }, /2 to 4 sub-goals/],
     ["a goal named twice", { subgoals: [leaf("Increase orders"), leaf("Increase orders")] }, /appears twice/],
-    [
-      "more than twelve leaves",
-      {
-        subgoals: ["A", "B", "C", "D"].map((name) => ({
-          goal: name,
-          subgoals: ["1", "2", "3", "4"].map((each) => leaf(`${name}${each}`)),
-        })),
-      },
-      /twelve|12 at most/,
-    ],
   ])("refuses %s, naming the fix", (_, props, note) => {
     expect(refused({ ...revenue, ...props })).toThrow(note)
   })
+})
+
+const split = (deep: number): object[] => [
+  deep === 1 ? { goal: "Cut the last cost" } : { goal: `Cut level ${String(deep)}`, subgoals: split(deep - 1) },
+  { goal: `Hold level ${String(deep)}` },
+]
+
+it.each([
+  [
+    "one sub-goal",
+    { subgoals: Array.from({ length: 1 }, (_, at) => ({ goal: `Cut cost ${String(at)}` })) },
+    { field: "subgoals", code: "block-form", note: /KPI with its target/ },
+  ],
+  [
+    "five sub-goals",
+    { subgoals: Array.from({ length: 5 }, (_, at) => ({ goal: `Cut cost ${String(at)}` })) },
+    { field: "subgoals", code: "block-count", note: /5 sub-goals under "Cut operating costs by 2027"/ },
+  ],
+  [
+    "a fourth level",
+    { subgoals: split(4) },
+    { field: "subgoals", code: "block-count", note: /4 levels below the goal are more than the 3/ },
+  ],
+])("notes %s and still draws it", (_, props, note) => {
+  const drawn = notedDraw("goal-tree", props)
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+  expect(drawn.notes).toContainEqual({ ...note, note: expect.stringMatching(note.note) })
+})
+
+it("keeps its sample free of notes and refuses by measure what does not fit", () => {
+  expect(notedDraw("goal-tree", {}).notes).toEqual([])
+  expect(
+    notedDraw("goal-tree", { subgoals: Array.from({ length: 13 }, (_, at) => ({ goal: `Cut cost ${String(at)}` })) })
+      .refused,
+  ).toMatch(/^box: .*px/)
 })

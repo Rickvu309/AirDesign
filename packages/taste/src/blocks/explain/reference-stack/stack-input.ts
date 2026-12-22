@@ -97,11 +97,7 @@ export function checkInput(raw: unknown) {
   if (Object.hasOwn(raw, "groups") || Object.hasOwn(raw, "brackets"))
     refuse("rails", `a concern over some bands is a bracket: ${closeBlock}`)
   if (!Array.isArray(raw.rails)) return
-  if (raw.rails.length < least.rails)
-    refuse(
-      "rails",
-      `give at least ${String(least.rails)} concerns that span every band, each its own rail; with fewer, ${closeBlock}`,
-    )
+  if (raw.rails.length === 0) refuse("rails", `give the concerns that span every band; with none, ${closeBlock}`)
   for (const rail of raw.rails)
     if (isRecord(rail) && ["from", "to", "bands", "spans"].some((field) => Object.hasOwn(rail, field)))
       refuse(

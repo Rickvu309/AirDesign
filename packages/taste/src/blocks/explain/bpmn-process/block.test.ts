@@ -4,18 +4,65 @@ import { expect, it } from "vitest"
 import { block, formats, lineProblems, problemRules, styles } from "../../../index.js"
 import { layersOf } from "../../../testing/layers.js"
 import { bpmnProcess } from "./block.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const estimate = doom.measureWith({})
 const deck = { theme: styles[0]!.theme, size: formats[0]!.size }
 
-it("refuses a process with no message flow and points to simpler blocks", () => {
-  expect(() => block("bpmn-process", { messages: [] }, deck)).toThrow(
-    expect.objectContaining({
-      name: "Error",
-      field: "messages",
-      message: expect.stringMatching(/message flow.*swimlane-flow.*flowchart/),
-    }),
-  )
+it("notes a process with no message flow and points to simpler blocks", () => {
+  expect(notedDraw("bpmn-process", {}).notes).toEqual([])
+  const alone = notedDraw("bpmn-process", { messages: [] })
+  expect(alone).toMatchObject({ refused: undefined, problems: [] })
+  expect(alone.notes).toContainEqual({
+    field: "messages",
+    code: "block-form",
+    note: expect.stringMatching(/message flow.*swimlane-flow.*flowchart/),
+  })
+})
+
+const splitInto = (rows: number, last = 5) => {
+  const node = (name: string, kind: string, column: number, row = 1) => ({
+    name,
+    pool: "Shop",
+    kind,
+    column: String(column),
+    row: String(row),
+  })
+  const tasks = Array.from({ length: rows }, (_, at) => node(`Task ${String(at + 1)}`, "task", 3, at + 1))
+  return {
+    pools: [{ name: "Shop" }],
+    messages: [],
+    path: [],
+    nodes: [
+      node("Go", "start", 1),
+      node("Fork", "parallel", 2),
+      ...tasks,
+      node("Join", "parallel", 4),
+      node("Done", "end", last),
+    ],
+    flows: [
+      { from: "Go", to: "Fork" },
+      ...tasks.flatMap(({ name }) => [
+        { from: "Fork", to: name },
+        { from: name, to: "Join" },
+      ]),
+      { from: "Join", to: "Done" },
+    ],
+  }
+}
+
+it("draws past two rows with a note and refuses a pool too wide or too tall in px", () => {
+  const four = notedDraw("bpmn-process", splitInto(4))
+  expect(four).toMatchObject({ refused: undefined, problems: [] })
+  expect(four.notes).toContainEqual({
+    field: "nodes",
+    code: "block-count",
+    note: expect.stringContaining("4 rows in a pool are more than the 2"),
+  })
+  expect(notedDraw("bpmn-process", splitInto(6)).refused).toMatch(/^box: .*px of height/)
+  const wide = notedDraw("bpmn-process", splitInto(2, 12))
+  expect(wide.notes).toContainEqual(expect.objectContaining({ note: expect.stringContaining("12 columns") }))
+  expect(wide.refused).toMatch(/^box: .*px of width/)
 })
 
 it("refuses an unsupported event stage and a message inside a pool", () => {

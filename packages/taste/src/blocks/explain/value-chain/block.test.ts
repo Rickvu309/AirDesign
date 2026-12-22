@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, blocks, formats, problemRules, style, styles } from "../../../index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const estimate = doom.measureWith({})
 const { minimum } = blocks().find(({ name }) => name === "value-chain")!
@@ -148,13 +149,46 @@ describe("the value chain", () => {
     expect(long.problems).toEqual([])
   })
 
-  it("refuses two stages, eleven stages and two stages of one name, with the card's advice", () => {
-    expect(refusal({ stages: [stage("Make"), stage("Sell")] }).message).toContain("before and after")
-    const eleven = refusal({ stages: Array.from({ length: 11 }, (_, at) => stage(`Stage ${String(at + 1)}`)) })
-    expect(eleven.field).toBe("stages")
-    expect(eleven.message).toContain("upstream and downstream")
+  it("refuses two stages of one name, with the card's advice", () => {
     expect(refusal({ stages: [stage("Make"), stage("Make"), stage("Sell")], focus: "" }).message).toContain(
       'two stages are named "Make"',
     )
   })
+})
+
+it.each([
+  [
+    "two stages",
+    {
+      focus: "",
+      stages: Array.from({ length: 2 }, (_, at) => ({ name: `Do ${String(at + 1)}`, detail: "Hand", value: "" })),
+    },
+    { field: "stages", code: "block-count", note: /before and after/ },
+  ],
+  [
+    "an eleventh stage",
+    {
+      focus: "",
+      stages: Array.from({ length: 11 }, (_, at) => ({ name: `Do ${String(at + 1)}`, detail: "Hand", value: "" })),
+    },
+    { field: "stages", code: "block-count", note: /11 stages are more than the 10 .* upstream and downstream/ },
+  ],
+])("notes %s and still draws it", (_, props, note) => {
+  const drawn = notedDraw("value-chain", props)
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+  expect(drawn.notes).toContainEqual({ ...note, note: expect.stringMatching(note.note) })
+})
+
+it("keeps its sample free of notes and refuses by measure what does not fit", () => {
+  expect(notedDraw("value-chain", {}).notes).toEqual([])
+  expect(
+    notedDraw("value-chain", {
+      focus: "",
+      stages: Array.from({ length: 13 }, (_, at) => ({
+        name: `Processing ${String(at + 1)}`,
+        detail: "Hand",
+        value: "",
+      })),
+    }).refused,
+  ).toMatch(/^box: /)
 })

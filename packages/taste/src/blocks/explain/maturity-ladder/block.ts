@@ -1,4 +1,14 @@
-import { BlockPropertyError, type Item, items, keysOf, text, counts, quote } from "../../../tree/index.js"
+import {
+  pastMost,
+  advise,
+  BlockPropertyError,
+  type Item,
+  items,
+  keysOf,
+  text,
+  counts,
+  quote,
+} from "../../../tree/index.js"
 import {
   type Child,
   type LayoutFrame,
@@ -11,7 +21,7 @@ import {
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
-const rules = counts({ fewest: 3, most: 6, typical: 4, stepRows: 2 })
+const rules = counts({ fewest: 3, most: 6, widest: 12, typical: 4, stepRows: 2 })
 
 type Level = Item<"name" | "description" | "next">
 const inset = { t: "{inset.text}", r: "{inset.text}", b: "{inset.text}", l: "{inset.text}" } as const
@@ -29,15 +39,21 @@ function placed(names: readonly string[], field: "current" | "target", given: st
 
 function checked(levels: readonly Level[], current: string, target: string) {
   if (levels.length < rules.fewest)
+    advise(
+      "levels",
+      "block-count",
+      `two levels are a current and a target state; a ladder reads best with ${String(rules.fewest)} to ${String(rules.most)}. Add the levels between, or use before-and-after.`,
+    )
+  if (levels.length > rules.widest)
     refuse(
       "levels",
-      `give at least ${String(rules.fewest)} levels; two levels are a current and a target state, so use before-and-after`,
+      `${String(levels.length)} levels leave no room for words on a step; ${String(rules.widest)} is the most a ladder holds`,
     )
-  if (levels.length > rules.most)
-    refuse(
-      "levels",
-      `six levels is the cap; merge neighbouring levels, or move the descriptions to a table with one row per level`,
-    )
+  pastMost("levels", levels.length, rules.most, {
+    things: "levels",
+    reads: "a ladder",
+    fix: "Merge neighbouring levels, or move the descriptions to a table with one row per level.",
+  })
   const names = levels.map(({ name }) => name.trim())
   names.forEach((name, at) => {
     if (name === "") refuse("levels", `name level ${String(at + 1)}`)
@@ -166,7 +182,7 @@ export const maturityLadder = defineBlock({
         },
         { name: "Automated", description: "Checks flag bad data within a day", next: "" },
       ],
-      { min: 2, max: 7 },
+      { min: rules.fewest, max: rules.most, deferMax: true, least: 2 },
     ),
     current: text("Repeatable"),
     target: text("Defined"),

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { block } from "./catalog/index.js"
 import { styles } from "./variables/index.js"
+import { notedDraw } from "./testing/noted-draw.js"
 import { formats } from "./variables/index.js"
 
 const { theme } = styles[0]!
@@ -14,6 +15,12 @@ const part = (name: string, layer: string, lane: string, type: string, does = "R
   does,
 })
 const link = (from: string, to: string, says: string) => ({ from, to, says, over: "ECR" })
+
+const textOf = (name: string, props: object) => {
+  const drawn = notedDraw(name, props)
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+  return drawn.notes.map(({ note }) => note).join("\n")
+}
 
 describe("ci-cd-pipeline", () => {
   const release = [
@@ -35,24 +42,24 @@ describe("ci-cd-pipeline", () => {
   it("names pipeline for stages with no versioned artifact", () => {
     const generic = steps.map((step) => ({ ...step, says: step.says.replace(" api:1.8", " code") }))
     const plain = release.map((each) => ({ ...each, type: each.type === "Test gate" ? "" : each.type }))
-    expect(() => block("ci-cd-pipeline", { elements: plain, links: generic }, deck)).toThrow("use pipeline")
+    expect(textOf("ci-cd-pipeline", { elements: plain, links: generic })).toContain("use pipeline")
   })
 
   it("names stage-gate for gates with no versioned artifact", () => {
     const generic = steps.map((step) => ({ ...step, says: step.says.replace(" api:1.8", " code") }))
-    expect(() => block("ci-cd-pipeline", { elements: release, links: generic }, deck)).toThrow("use stage-gate")
+    expect(textOf("ci-cd-pipeline", { elements: release, links: generic })).toContain("use stage-gate")
   })
 
   it("names mlops-lifecycle for a model release", () => {
     const model = release.map((each, index) => (index === 0 ? { ...each, name: "Model training" } : each))
     const renamed = steps.map((step) => ({ ...step, from: step.from === "Image build" ? "Model training" : step.from }))
-    expect(() => block("ci-cd-pipeline", { elements: model, links: renamed }, deck)).toThrow("use mlops-lifecycle")
+    expect(textOf("ci-cd-pipeline", { elements: model, links: renamed })).toContain("mlops-lifecycle shows better")
   })
 
-  it("refuses a promotion that loses the artifact", () => {
+  it("notes a promotion that loses the artifact", () => {
     const lost = steps.map((step) => (step.to === "Production" ? { ...step, says: "Promotes release" } : step))
-    expect(() => block("ci-cd-pipeline", { elements: release, links: lost }, deck)).toThrow(
-      'say which release Staging to Production moves, such as "Promotes api:1.8"',
+    expect(textOf("ci-cd-pipeline", { elements: release, links: lost })).toContain(
+      'Staging to Production does not say which release it moves. Name it, such as "Promotes api:1.8"',
     )
   })
 })
@@ -84,25 +91,21 @@ describe("migration-flow", () => {
       link("customers", "orders replica", "Copies rows"),
       steps[2]!,
     ]
-    expect(() => block("migration-flow", { elements: direct, links: copied }, deck)).toThrow(
+    expect(textOf("migration-flow", { elements: direct, links: copied })).toContain(
       "For general data movement, use data-pipeline. To compare current and target architectures, use migration-current-target",
     )
   })
 
-  it("refuses a tool with no transfer mode", () => {
+  it("notes a tool with no transfer mode", () => {
     const silent = move.map((each) => (each.name === "AWS DMS" ? { ...each, does: "" } : each))
-    expect(() => block("migration-flow", { elements: silent, links: steps }, deck)).toThrow(
-      'name the transfer mode of AWS DMS in its does, such as "Full load, then sync"',
+    expect(textOf("migration-flow", { elements: silent, links: steps })).toContain(
+      '"AWS DMS" does not name its transfer mode. Put it in does, such as "Full load, then sync".',
     )
   })
 
-  it("refuses a move with no cutover", () => {
-    expect(() =>
-      block(
-        "migration-flow",
-        { elements: move, links: [...steps.slice(0, 2), link("AWS DMS", "orders primary", "Applies changes")] },
-        deck,
-      ),
-    ).toThrow("link the replicated target straight down to its live destination")
+  it("notes a move with no cutover", () => {
+    expect(textOf("migration-flow", { elements: move, links: steps.slice(0, 2) })).toContain(
+      "no link shows the replicated target becoming the live destination",
+    )
   })
 })

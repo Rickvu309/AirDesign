@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Item, items, keysOf, counts } from "../../../tree/index.js"
+import { pastMost, advise, BlockPropertyError, type Item, items, keysOf, counts } from "../../../tree/index.js"
 import {
   type Child,
   type LayoutFrame,
@@ -33,20 +33,29 @@ const refuse = (note: string): never => {
 
 function iconsOf(steps: readonly Step[]): readonly string[] {
   if (steps.length < rules.fewest)
-    refuse("show three steps or more; show two states as before-and-after, or write one sentence with an arrow")
-  if (steps.length > rules.most)
-    refuse("show five steps at most; use process-flow for six or more, or group them into three to five phases")
+    advise(
+      "steps",
+      "block-count",
+      "two steps are fewer than the three or more this reads well with. Show two states as before-and-after, or write one sentence with an arrow.",
+    )
+  pastMost("steps", steps.length, rules.most, {
+    things: "steps",
+    reads: "an explanation",
+    fix: "Use process-flow for a longer run, or group them into three to five phases.",
+  })
   steps.forEach(({ label }, at) => {
     if (label.trim() === "") refuse(`give step ${String(at + 1)} a label`)
   })
   const icons = steps.map(({ icon = "" }) => icon.trim())
   const given = icons.filter((icon) => icon !== "")
   if (given.length === 0) return []
-  if (given.length < icons.length) refuse("give every step an icon or none")
+  if (given.length < icons.length)
+    advise("steps", "block-form", "some steps have an icon and some do not. Give every step an icon, or none.")
   const wrong = given.find((icon) => !iconName.test(icon))
   if (wrong !== undefined) refuse(`the icon ${JSON.stringify(wrong)} must be a Lucide icon name, such as credit-card`)
   const families = new Set(given.map((icon) => (icon.includes("/") ? icon.slice(0, icon.indexOf("/")) : "lucide")))
-  if (families.size > 1) refuse("draw every icon from one icon family")
+  if (families.size > 1)
+    advise("steps", "block-form", "the icons come from more than one icon family. Draw every icon from one.")
   return icons
 }
 
@@ -126,7 +135,7 @@ export const howItWorks = defineBlock({
         { label: "Watch it add up", caption: "See it in the app the next day" },
         { label: "Get paid monthly", caption: "Sent to your bank on the 1st" },
       ],
-      { min: 2, max: 6 },
+      { min: rules.fewest, max: rules.most, deferMax: true, least: 2 },
       ["icon"],
     ),
   },

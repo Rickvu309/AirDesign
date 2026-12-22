@@ -4327,6 +4327,15 @@
   "data change: threat-model, saved 2026-12-07-ce84cfeece, wide, at threats.3.says": [
     "other words changed: lost [\"Rectangle · external entity Oval · numbered process Parallel lines · data store Arrow · data flow Dashed line · tru..., gained [\"1. Information disclosure: Card data exposed Mitigate: encrypt in transit\",\"2. Spoofing: Forged webhook marks order..."
   ],
+  "data change: threat-model, saved 2026-12-07-ce84cfeece, wide, at threats.0.response": [
+    "other words changed: lost [\"Rectangle · external entity Oval · numbered process Parallel lines · data store Arrow · data flow Dashed line · tru..., gained [\"2. Spoofing: Forged webhook marks order paid Mitigate: verify its signature\",\"3. Denial of service: Bots flood chec..."
+  ],
+  "data change: threat-model, saved 2026-12-07-ce84cfeece, wide, at threats.1.response": [
+    "other words changed: lost [\"Rectangle · external entity Oval · numbered process Parallel lines · data store Arrow · data flow Dashed line · tru..., gained [\"1. Information disclosure: Card data exposed Mitigate: encrypt in transit\",\"3. Denial of service: Bots flood checko..."
+  ],
+  "data change: threat-model, saved 2026-12-07-ce84cfeece, wide, at threats.2.response": [
+    "other words changed: lost [\"Rectangle · external entity Oval · numbered process Parallel lines · data store Arrow · data flow Dashed line · tru..., gained [\"1. Information disclosure: Card data exposed Mitigate: encrypt in transit\",\"2. Spoofing: Forged webhook marks order..."
+  ],
   "data change: component-view, saved 2026-12-07-ce84cfeece, standard, at elements.1.does": [
     "other words changed: lost [\"Order service\",\"COMPONENT · JAVA Stock check Checks stock Provides: Stock\",\"COMPONENT · JAVA Price rules Prices ord..., gained [\"Order service Spring Boot, Java\",\"Order intake\",\"Stock check\",\"Checks stock, Component Provides Stock\",\"Price rules..."
   ],
@@ -4462,6 +4471,15 @@
     "other words changed: lost [\"SOFTWARE SYSTEM Customer portal Takes bookings Owner: Digital team\",\"SOFTWARE SYSTEM Quote engine Prices quotes Own..., gained [\"Customer portal\",\"Takes bookings\",\"Owner: Digital team\",\"Quote engine\",\"Prices quotes\",\"Owner: Pricing team\",\"Shipm..."
   ],
   "data change: threat-model, saved 2026-12-07-ce84cfeece, standard, at threats.3.says": [
+    "other words changed: lost [\"Rectangle · external entity Oval · numbered process Parallel lines · data store Arrow · data flow Dashed line · tru..., gained [\"1. Information disclosure: Card data exposed Mitigate: encrypt in transit\",\"2. Spoofing: Forged webhook marks order..."
+  ],
+  "data change: threat-model, saved 2026-12-07-ce84cfeece, standard, at threats.0.response": [
+    "other words changed: lost [\"Rectangle · external entity Oval · numbered process Parallel lines · data store Arrow · data flow Dashed line · tru..., gained [\"2. Spoofing: Forged webhook marks order paid Mitigate: verify its signature\",\"3. Denial of service: Bots flood chec..."
+  ],
+  "data change: threat-model, saved 2026-12-07-ce84cfeece, standard, at threats.1.response": [
+    "other words changed: lost [\"Rectangle · external entity Oval · numbered process Parallel lines · data store Arrow · data flow Dashed line · tru..., gained [\"1. Information disclosure: Card data exposed Mitigate: encrypt in transit\",\"3. Denial of service: Bots flood checko..."
+  ],
+  "data change: threat-model, saved 2026-12-07-ce84cfeece, standard, at threats.2.response": [
     "other words changed: lost [\"Rectangle · external entity Oval · numbered process Parallel lines · data store Arrow · data flow Dashed line · tru..., gained [\"1. Information disclosure: Card data exposed Mitigate: encrypt in transit\",\"2. Spoofing: Forged webhook marks order..."
   ],
   "data change: microservices-map, saved 2026-12-07-ce84cfeece, standard, at product": [
@@ -4614,6 +4632,18 @@
     "other words changed: lost [\"SERVICE payments selector app=payments\",\"DEPLOYMENT payments Pods 3 desired replicas app=payments\"], gained [\"payments\",\"selector app=payments\",\"payments Pods\",\"3 desired replicas on General nodes app=payments\",\"Deployment\",\"..."
   ],
   "data change: kubernetes-cluster, saved 2026-12-07-ce84cfeece, wide, at links.0.over": [
+    "other words changed: lost [\"SERVICE payments selector app=payments\",\"DEPLOYMENT payments Pods 3 desired replicas app=payments\",\"STATEFULSET led..., gained [\"payments\",\"selector app=payments\",\"payments Pods\",\"3 desired replicas on General nodes app=payments\",\"Deployment\",\"..."
+  ],
+  "data change: kubernetes-cluster, saved 2026-12-07-ce84cfeece, wide, at roles.0": [
+    "other words changed: lost [\"SERVICE payments selector app=payments\",\"DEPLOYMENT payments Pods 3 desired replicas app=payments\",\"STATEFULSET led..., gained [\"payments\",\"selector app=payments\",\"payments Pods\",\"3 desired replicas on General nodes app=payments\",\"Deployment\",\"..."
+  ],
+  "data change: kubernetes-cluster, saved 2026-12-07-ce84cfeece, wide, at roles.1": [
+    "other words changed: lost [\"SERVICE payments selector app=payments\",\"DEPLOYMENT payments Pods 3 desired replicas app=payments\",\"STATEFULSET led..., gained [\"payments\",\"selector app=payments\",\"payments Pods\",\"3 desired replicas on General nodes app=payments\",\"Deployment\",\"..."
+  ],
+  "data change: kubernetes-cluster, saved 2026-12-07-ce84cfeece, wide, at roles.2": [
+    "other words changed: lost [\"SERVICE payments selector app=payments\",\"DEPLOYMENT payments Pods 3 desired replicas app=payments\",\"STATEFULSET led..., gained [\"payments\",\"selector app=payments\",\"payments Pods\",\"3 desired replicas on General nodes app=payments\",\"Deployment\",\"..."
+  ],
+  "data change: kubernetes-cluster, saved 2026-12-07-ce84cfeece, wide, at roles.3": [
     "other words changed: lost [\"SERVICE payments selector app=payments\",\"DEPLOYMENT payments Pods 3 desired replicas app=payments\",\"STATEFULSET led..., gained [\"payments\",\"selector app=payments\",\"payments Pods\",\"3 desired replicas on General nodes app=payments\",\"Deployment\",\"..."
   ],
   "data change: service-mesh, saved 2026-12-07-ce84cfeece, wide, at title": [
@@ -4862,6 +4892,18 @@
   "data change: kubernetes-cluster, saved 2026-12-07-ce84cfeece, standard, at links.0.over": [
     "other words changed: lost [\"SERVICE payments selector app=payments\",\"DEPLOYMENT payments Pods 3 desired replicas app=payments\",\"STATEFULSET led..., gained [\"payments\",\"selector app=payments\",\"payments Pods\",\"3 desired replicas on General nodes app=payments\",\"Deployment\",\"..."
   ],
+  "data change: kubernetes-cluster, saved 2026-12-07-ce84cfeece, standard, at roles.0": [
+    "other words changed: lost [\"SERVICE payments selector app=payments\",\"DEPLOYMENT payments Pods 3 desired replicas app=payments\",\"STATEFULSET led..., gained [\"payments\",\"selector app=payments\",\"payments Pods\",\"3 desired replicas on General nodes app=payments\",\"Deployment\",\"..."
+  ],
+  "data change: kubernetes-cluster, saved 2026-12-07-ce84cfeece, standard, at roles.1": [
+    "other words changed: lost [\"SERVICE payments selector app=payments\",\"DEPLOYMENT payments Pods 3 desired replicas app=payments\",\"STATEFULSET led..., gained [\"payments\",\"selector app=payments\",\"payments Pods\",\"3 desired replicas on General nodes app=payments\",\"Deployment\",\"..."
+  ],
+  "data change: kubernetes-cluster, saved 2026-12-07-ce84cfeece, standard, at roles.2": [
+    "other words changed: lost [\"SERVICE payments selector app=payments\",\"DEPLOYMENT payments Pods 3 desired replicas app=payments\",\"STATEFULSET led..., gained [\"payments\",\"selector app=payments\",\"payments Pods\",\"3 desired replicas on General nodes app=payments\",\"Deployment\",\"..."
+  ],
+  "data change: kubernetes-cluster, saved 2026-12-07-ce84cfeece, standard, at roles.3": [
+    "other words changed: lost [\"SERVICE payments selector app=payments\",\"DEPLOYMENT payments Pods 3 desired replicas app=payments\",\"STATEFULSET led..., gained [\"payments\",\"selector app=payments\",\"payments Pods\",\"3 desired replicas on General nodes app=payments\",\"Deployment\",\"..."
+  ],
   "data change: tenancy-model, saved 2026-12-07-ce84cfeece, standard, at title": [
     "other words changed: lost [\"TENANT Acme Standard plan\",\"TENANT Birch Standard plan\",\"TENANT Cobalt Premium plan\",\"CONTAINERS Shop app\",\"DATABAS..., gained [\"Acme\",\"Standard plan\",\"Birch\",\"Standard plan\",\"Cobalt\",\"Premium plan\",\"Shop app\",\"Containers\",\"Shared orders\",\"Data..."
   ],
@@ -4920,6 +4962,12 @@
     "other words changed: lost [\"PERSON Customer Signs in\",\"SOFTWARE SYSTEM AWS Cognito Checks users\",\"CONTAINER REACT Banking web Shows pages\",\"CON..., gained [\"Customer\",\"Signs in\",\"Person\",\"Cognito\",\"Checks users\",\"Software system, AWS\",\"Banking web\",\"Shows pages\",\"React\",\"..."
   ],
   "data change: hybrid-connectivity, saved 2026-12-07-ce84cfeece, wide, at links.0.says": [
+    "other words changed: lost [\"ROUTER · CISCO ASR Core router\",\"GATEWAY · FORTIGATE VPN device\",\"GATEWAY · AWS Transit gateway\",\"GATEWAY · AWS VPN..., gained [\"Core router\",\"Router\",\"Cisco ASR\",\"VPN device\",\"Gateway\",\"FortiGate\",\"Transit gateway\",\"Gateway\",\"AWS\",\"VPN gateway..."
+  ],
+  "data change: hybrid-connectivity, saved 2026-12-07-ce84cfeece, wide, at links.0.over": [
+    "other words changed: lost [\"ROUTER · CISCO ASR Core router\",\"GATEWAY · FORTIGATE VPN device\",\"GATEWAY · AWS Transit gateway\",\"GATEWAY · AWS VPN..., gained [\"Core router\",\"Router\",\"Cisco ASR\",\"VPN device\",\"Gateway\",\"FortiGate\",\"Transit gateway\",\"Gateway\",\"AWS\",\"VPN gateway..."
+  ],
+  "data change: hybrid-connectivity, saved 2026-12-07-ce84cfeece, wide, at links.1.over": [
     "other words changed: lost [\"ROUTER · CISCO ASR Core router\",\"GATEWAY · FORTIGATE VPN device\",\"GATEWAY · AWS Transit gateway\",\"GATEWAY · AWS VPN..., gained [\"Core router\",\"Router\",\"Cisco ASR\",\"VPN device\",\"Gateway\",\"FortiGate\",\"Transit gateway\",\"Gateway\",\"AWS\",\"VPN gateway..."
   ],
   "data change: deployment-view, saved 2026-12-07-ce84cfeece, standard, at links.0.over": [
@@ -4997,6 +5045,12 @@
   "data change: queue-workers, saved 2026-12-07-ce84cfeece, wide, at elements.3.layer": [
     "other words changed: lost [\"QUEUE · SERVICE BUS invoice-jobs\",\"WORKER · APP SERVICE Worker 1\",\"WORKER · APP SERVICE Worker 2\",\"QUEUE · SERVICE ..., gained [\"Worker 1\",\"App Service\",\"Worker 2\",\"App Service\",\"invoice-jobs\",\"Service Bus\",\"invoice-dead-letter\",\"Queue, Service..."
   ],
+  "data change: queue-workers, saved 2026-12-07-ce84cfeece, wide, at links.2.says": [
+    "other words changed: lost [\"QUEUE · SERVICE BUS invoice-jobs\",\"WORKER · APP SERVICE Worker 1\",\"WORKER · APP SERVICE Worker 2\",\"QUEUE · SERVICE ..., gained [\"Worker 1\",\"App Service\",\"Worker 2\",\"App Service\",\"invoice-jobs\",\"Service Bus\",\"invoice-dead-letter\",\"Queue, Service..."
+  ],
+  "data change: queue-workers, saved 2026-12-07-ce84cfeece, wide, at links.3.says": [
+    "other words changed: lost [\"QUEUE · SERVICE BUS invoice-jobs\",\"WORKER · APP SERVICE Worker 1\",\"WORKER · APP SERVICE Worker 2\",\"QUEUE · SERVICE ..., gained [\"Worker 1\",\"App Service\",\"Worker 2\",\"App Service\",\"invoice-jobs\",\"Service Bus\",\"invoice-dead-letter\",\"Queue, Service..."
+  ],
   "data change: agent-architecture, saved 2026-12-07-ce84cfeece, wide, at links.1.says": [
     "other words changed: lost [\"CHANNEL Support chat Sends prompts\",\"GUARDRAIL BEDROCK Content filter Screens prompts\",\"MEMORY DYNAMODB Session mem..., gained [\"Support chat\",\"Sends prompts\",\"Channel\",\"Content filter\",\"Screens prompts\",\"Guardrail, Bedrock\",\"Session memory\",\"K..."
   ],
@@ -5013,6 +5067,9 @@
     "other words changed: lost [\"CHANNEL Support chat Sends prompts\",\"GUARDRAIL BEDROCK Content filter Screens prompts\",\"MEMORY DYNAMODB Session mem..., gained [\"Support chat\",\"Sends prompts\",\"Channel\",\"Content filter\",\"Screens prompts\",\"Guardrail, Bedrock\",\"Session memory\",\"K..."
   ],
   "data change: agent-architecture, saved 2026-12-07-ce84cfeece, wide, at links.6.says": [
+    "other words changed: lost [\"CHANNEL Support chat Sends prompts\",\"GUARDRAIL BEDROCK Content filter Screens prompts\",\"MEMORY DYNAMODB Session mem..., gained [\"Support chat\",\"Sends prompts\",\"Channel\",\"Content filter\",\"Screens prompts\",\"Guardrail, Bedrock\",\"Session memory\",\"K..."
+  ],
+  "data change: agent-architecture, saved 2026-12-07-ce84cfeece, wide, at elements.4.type": [
     "other words changed: lost [\"CHANNEL Support chat Sends prompts\",\"GUARDRAIL BEDROCK Content filter Screens prompts\",\"MEMORY DYNAMODB Session mem..., gained [\"Support chat\",\"Sends prompts\",\"Channel\",\"Content filter\",\"Screens prompts\",\"Guardrail, Bedrock\",\"Session memory\",\"K..."
   ],
   "data change: rag-pipeline, saved 2026-12-07-ce84cfeece, wide, at title": [
@@ -5049,6 +5106,9 @@
     "other words changed: lost [\"CORPUS · AMAZON S3 Policies\",\"APP · AMPLIFY Chat app Asks questions\",\"JOB · BEDROCK Indexing job Chunks and embeds\"..., gained [\"Policies\",\"Corpus, Amazon S3\",\"Chat app\",\"Asks questions\",\"Amplify\",\"Indexing job\",\"Chunks and embeds\",\"Bedrock\",\"Q..."
   ],
   "data change: rag-pipeline, saved 2026-12-07-ce84cfeece, wide, at links.5.says": [
+    "other words changed: lost [\"CORPUS · AMAZON S3 Policies\",\"APP · AMPLIFY Chat app Asks questions\",\"JOB · BEDROCK Indexing job Chunks and embeds\"..., gained [\"Policies\",\"Corpus, Amazon S3\",\"Chat app\",\"Asks questions\",\"Amplify\",\"Indexing job\",\"Chunks and embeds\",\"Bedrock\",\"Q..."
+  ],
+  "data change: rag-pipeline, saved 2026-12-07-ce84cfeece, wide, at elements.4.type": [
     "other words changed: lost [\"CORPUS · AMAZON S3 Policies\",\"APP · AMPLIFY Chat app Asks questions\",\"JOB · BEDROCK Indexing job Chunks and embeds\"..., gained [\"Policies\",\"Corpus, Amazon S3\",\"Chat app\",\"Asks questions\",\"Amplify\",\"Indexing job\",\"Chunks and embeds\",\"Bedrock\",\"Q..."
   ],
   "data change: agent-architecture, saved 2026-12-07-ce84cfeece, standard, at title": [
@@ -5140,6 +5200,15 @@
   "data change: mlops-lifecycle, saved 2026-12-07-ce84cfeece, wide, at links.4.over": [
     "other words changed: lost [\"DATASET Churn data v12 Frozen copy\",\"TRAINING Training job Builds model v8\",\"MONITOR Drift monitor Compares v12\",\"R..., gained [\"Churn data v12\",\"Frozen copy\",\"Dataset\",\"Training job\",\"Builds model v8\",\"Drift monitor\",\"Compares v12\",\"Model regi..."
   ],
+  "data change: mlops-lifecycle, saved 2026-12-07-ce84cfeece, wide, at elements.2.type": [
+    "other words changed: lost [\"DATASET Churn data v12 Frozen copy\",\"TRAINING Training job Builds model v8\",\"MONITOR Drift monitor Compares v12\",\"R..., gained [\"Churn data v12\",\"Training job\",\"Builds model v8\",\"Drift monitor\",\"Model registry\",\"churn-prod\",\"Churn endpoint\",\"Se..."
+  ],
+  "data change: mlops-lifecycle, saved 2026-12-07-ce84cfeece, wide, at links.1.says": [
+    "other words changed: lost [\"DATASET Churn data v12 Frozen copy\",\"TRAINING Training job Builds model v8\",\"MONITOR Drift monitor Compares v12\",\"R..., gained [\"Churn data v12\",\"Frozen copy\",\"Dataset\",\"Training job\",\"Builds model v8\",\"Drift monitor\",\"Compares v12\",\"Model regi..."
+  ],
+  "data change: mlops-lifecycle, saved 2026-12-07-ce84cfeece, wide, at links.4.says": [
+    "other words changed: lost [\"DATASET Churn data v12 Frozen copy\",\"TRAINING Training job Builds model v8\",\"MONITOR Drift monitor Compares v12\",\"R..., gained [\"Churn data v12\",\"Frozen copy\",\"Dataset\",\"Training job\",\"Builds model v8\",\"Drift monitor\",\"Compares v12\",\"Model regi..."
+  ],
   "data change: ci-cd-pipeline, saved 2026-12-07-ce84cfeece, wide, at links.1.says": [
     "other words changed: lost [\"JENKINS Image build GitLab cart 3f9c2a1\",\"JENKINS Unit tests All 1,240 pass\",\"DOCKER Image scan Finds 0 flaws\",\"KUB..., gained [\"Source\",\"cart\",\"Commit 3f9c2a1\",\"GitLab\",\"Image build\",\"Tags cart:2.4\",\"Jenkins\",\"Unit tests\",\"All 1,240 pass\",\"Jen..."
   ],
@@ -5165,6 +5234,9 @@
   "data change: ci-cd-pipeline, saved 2026-12-07-ce84cfeece, wide, at links.4.says": [
     "other words changed: lost [\"JENKINS Image build GitLab cart 3f9c2a1\",\"JENKINS Unit tests All 1,240 pass\",\"DOCKER Image scan Finds 0 flaws\",\"KUB..., gained [\"Source\",\"cart\",\"Commit 3f9c2a1\",\"GitLab\",\"Image build\",\"Tags cart:2.4\",\"Jenkins\",\"Unit tests\",\"All 1,240 pass\",\"Jen..."
   ],
+  "data change: ci-cd-pipeline, saved 2026-12-07-ce84cfeece, wide, at links.5.says": [
+    "other words changed: lost [\"JENKINS Image build GitLab cart 3f9c2a1\",\"JENKINS Unit tests All 1,240 pass\",\"DOCKER Image scan Finds 0 flaws\",\"KUB..., gained [\"Source\",\"cart\",\"Commit 3f9c2a1\",\"GitLab\",\"Image build\",\"Tags cart:2.4\",\"Jenkins\",\"Unit tests\",\"All 1,240 pass\",\"Jen..."
+  ],
   "data change: multi-agent-system, saved 2026-12-07-ce84cfeece, wide, at links.2.says": [
     "old words kept: Multi-agent system/System/Planning lead to Stock planner shows Stock gap request task, expected \"New words\"",
     "other words changed: lost [\"ORCHESTRATOR Planning lead\",\"Demand\",\"SPECIALIST AGENT Demand analyst Builds the sales forecast\",\"Stock\",\"SPECIALIS..., gained [\"Orchestrator\",\"Planning lead\",\"Specialists\",\"Demand analyst\",\"Builds the sales forecast\",\"Stock planner\",\"Finds sto..."
@@ -5176,6 +5248,9 @@
     "other words changed: lost [\"PRODUCER · FARGATE Click tracker\",\"PARTITION · KAFKA clickstream-0\",\"PARTITION · KAFKA clickstream-1\",\"MEMBER · FAR..., gained [\"clickstream-0\",\"Partition, Kafka\",\"clickstream-1\",\"Partition, Kafka\",\"Click tracker\",\"Fargate\",\"sessionizer-1\",\"Mem..."
   ],
   "data change: streaming-pipeline, saved 2026-12-07-ce84cfeece, wide, at retention": [
+    "other words changed: lost [\"PRODUCER · FARGATE Click tracker\",\"PARTITION · KAFKA clickstream-0\",\"PARTITION · KAFKA clickstream-1\",\"MEMBER · FAR..., gained [\"clickstream-0\",\"Partition, Kafka\",\"clickstream-1\",\"Partition, Kafka\",\"Click tracker\",\"Fargate\",\"sessionizer-1\",\"Mem..."
+  ],
+  "data change: streaming-pipeline, saved 2026-12-07-ce84cfeece, wide, at window": [
     "other words changed: lost [\"PRODUCER · FARGATE Click tracker\",\"PARTITION · KAFKA clickstream-0\",\"PARTITION · KAFKA clickstream-1\",\"MEMBER · FAR..., gained [\"clickstream-0\",\"Partition, Kafka\",\"clickstream-1\",\"Partition, Kafka\",\"Click tracker\",\"Fargate\",\"sessionizer-1\",\"Mem..."
   ],
   "data change: observability-pipeline, saved 2026-12-07-ce84cfeece, wide, at title": [
@@ -5227,6 +5302,9 @@
   "data change: ci-cd-pipeline, saved 2026-12-07-ce84cfeece, standard, at links.4.says": [
     "other words changed: lost [\"JENKINS Image build cart 3f9c2a1\",\"JENKINS Unit tests\",\"DOCKER Image scan\",\"KUBERNETES Staging\",\"KUBERNETES Product..., gained [\"Image build\",\"cart 3f9c2a1, Jenkins\",\"Unit tests\",\"Jenkins\",\"Image scan\",\"Docker\",\"Kubernetes\",\"Release\",\"Kubernetes\"]"
   ],
+  "data change: ci-cd-pipeline, saved 2026-12-07-ce84cfeece, standard, at links.5.says": [
+    "other words changed: lost [\"JENKINS Image build cart 3f9c2a1\",\"JENKINS Unit tests\",\"DOCKER Image scan\",\"KUBERNETES Staging\",\"KUBERNETES Product..., gained [\"Image build\",\"cart 3f9c2a1, Jenkins\",\"Unit tests\",\"Jenkins\",\"Image scan\",\"Docker\",\"Kubernetes\",\"Release\",\"Kubernetes\"]"
+  ],
   "data change: observability-pipeline, saved 2026-12-07-ce84cfeece, wide, at links.5.says": [
     "old words kept: Observability pipeline/System/Trace agent to X-Ray shows Sampled traces write, expected \"New words\"",
     "other words changed: lost [\"KUBERNETES Checkout\",\"KUBERNETES Web pods\",\"KUBERNETES Payments\",\"PROMETHEUS Scraper\",\"CLOUDWATCH Log agent\",\"X-RAY..., gained [\"Checkout\",\"Web pods\",\"Payments\",\"Scraper\",\"Log agent\",\"Trace agent\",\"Prometheus\",\"Keeps 15 days, Backend\",\"CloudWat..."
@@ -5270,6 +5348,12 @@
   "data change: queue-workers, saved 2026-12-07-ce84cfeece, standard, at elements.3.layer": [
     "other words changed: lost [\"QUEUE SERVICE BUS invoice-jobs\",\"WORKER APP SERVICE Worker 1\",\"WORKER APP SERVICE Worker 2\",\"QUEUE SERVICE BUS invo..., gained [\"Worker 1\",\"App Service\",\"Worker 2\",\"App Service\",\"invoice-jobs\",\"Service Bus\",\"invoice-dead-letter\",\"Queue, Service..."
   ],
+  "data change: queue-workers, saved 2026-12-07-ce84cfeece, standard, at links.2.says": [
+    "other words changed: lost [\"QUEUE SERVICE BUS invoice-jobs\",\"WORKER APP SERVICE Worker 1\",\"WORKER APP SERVICE Worker 2\",\"QUEUE SERVICE BUS invo..., gained [\"Worker 1\",\"App Service\",\"Worker 2\",\"App Service\",\"invoice-jobs\",\"Service Bus\",\"invoice-dead-letter\",\"Queue, Service..."
+  ],
+  "data change: queue-workers, saved 2026-12-07-ce84cfeece, standard, at links.3.says": [
+    "other words changed: lost [\"QUEUE SERVICE BUS invoice-jobs\",\"WORKER APP SERVICE Worker 1\",\"WORKER APP SERVICE Worker 2\",\"QUEUE SERVICE BUS invo..., gained [\"Worker 1\",\"App Service\",\"Worker 2\",\"App Service\",\"invoice-jobs\",\"Service Bus\",\"invoice-dead-letter\",\"Queue, Service..."
+  ],
   "data change: rag-pipeline, saved 2026-12-07-ce84cfeece, standard, at title": [
     "other words changed: lost [\"CORPUS AMAZON S3 Policies\",\"APP · AMPLIFY Chat app Asks questions\",\"JOB · BEDROCK Indexing job Chunks and embeds\",\"..., gained [\"Policies\",\"Corpus, Amazon S3\",\"Chat app\",\"Asks questions\",\"Amplify\",\"Indexing job\",\"Chunks and embeds\",\"Bedrock\",\"Q..."
   ],
@@ -5308,6 +5392,9 @@
   "data change: rag-pipeline, saved 2026-12-07-ce84cfeece, standard, at links.5.says": [
     "other words changed: lost [\"CORPUS AMAZON S3 Policies\",\"APP · AMPLIFY Chat app Asks questions\",\"JOB · BEDROCK Indexing job Chunks and embeds\",\"..., gained [\"Policies\",\"Corpus, Amazon S3\",\"Chat app\",\"Asks questions\",\"Amplify\",\"Indexing job\",\"Chunks and embeds\",\"Bedrock\",\"Q..."
   ],
+  "data change: rag-pipeline, saved 2026-12-07-ce84cfeece, standard, at elements.4.type": [
+    "other words changed: lost [\"CORPUS AMAZON S3 Policies\",\"APP · AMPLIFY Chat app Asks questions\",\"JOB · BEDROCK Indexing job Chunks and embeds\",\"..., gained [\"Policies\",\"Corpus, Amazon S3\",\"Chat app\",\"Asks questions\",\"Amplify\",\"Indexing job\",\"Chunks and embeds\",\"Bedrock\",\"Q..."
+  ],
   "data change: streaming-pipeline, saved 2026-12-07-ce84cfeece, standard, at title": [
     "other words changed: lost [\"PRODUCER FARGATE Click tracker\",\"PARTITION KAFKA clickstream-0\",\"PARTITION KAFKA clickstream-1\",\"MEMBER FARGATE ses..., gained [\"clickstream-0\",\"Partition, Kafka\",\"clickstream-1\",\"Partition, Kafka\",\"Click tracker\",\"Fargate\",\"sessionizer-1\",\"Mem..."
   ],
@@ -5316,6 +5403,9 @@
     "other words changed: lost [\"PRODUCER FARGATE Click tracker\",\"PARTITION KAFKA clickstream-0\",\"PARTITION KAFKA clickstream-1\",\"MEMBER FARGATE ses..., gained [\"clickstream-0\",\"Partition, Kafka\",\"clickstream-1\",\"Partition, Kafka\",\"Click tracker\",\"Fargate\",\"sessionizer-1\",\"Mem..."
   ],
   "data change: streaming-pipeline, saved 2026-12-07-ce84cfeece, standard, at retention": [
+    "other words changed: lost [\"PRODUCER FARGATE Click tracker\",\"PARTITION KAFKA clickstream-0\",\"PARTITION KAFKA clickstream-1\",\"MEMBER FARGATE ses..., gained [\"clickstream-0\",\"Partition, Kafka\",\"clickstream-1\",\"Partition, Kafka\",\"Click tracker\",\"Fargate\",\"sessionizer-1\",\"Mem..."
+  ],
+  "data change: streaming-pipeline, saved 2026-12-07-ce84cfeece, standard, at window": [
     "other words changed: lost [\"PRODUCER FARGATE Click tracker\",\"PARTITION KAFKA clickstream-0\",\"PARTITION KAFKA clickstream-1\",\"MEMBER FARGATE ses..., gained [\"clickstream-0\",\"Partition, Kafka\",\"clickstream-1\",\"Partition, Kafka\",\"Click tracker\",\"Fargate\",\"sessionizer-1\",\"Mem..."
   ],
   "data change: event-driven, saved 2026-12-07-ce84cfeece, standard, at links.4.over": [
@@ -5395,6 +5485,16 @@
   "data change: mlops-lifecycle, saved 2026-12-07-ce84cfeece, standard, at links.3.says": [
     "other words changed: lost [\"DATASET Churn data v12 Frozen copy\",\"TRAINING Training job Builds model v8\",\"MONITOR Drift monitor Compares v12\",\"R..., gained [\"Churn data v12\",\"Frozen copy\",\"Dataset\",\"Training job\",\"Builds model v8\",\"Drift monitor\",\"Compares v12\",\"Model regi..."
   ],
+  "data change: mlops-lifecycle, saved 2026-12-07-ce84cfeece, standard, at elements.2.type": [
+    "other words changed: lost [\"DATASET Churn data v12 Frozen copy\",\"TRAINING Training job Builds model v8\",\"MONITOR Drift monitor Compares v12\",\"R..., gained [\"Churn data v12\",\"Frozen copy\",\"Dataset\",\"Training job\",\"Builds model v8\",\"Drift monitor\",\"Compares v12\",\"Model regi..."
+  ],
+  "data change: mlops-lifecycle, saved 2026-12-07-ce84cfeece, standard, at links.1.says": [
+    "other words changed: lost [\"DATASET Churn data v12 Frozen copy\",\"TRAINING Training job Builds model v8\",\"MONITOR Drift monitor Compares v12\",\"R..., gained [\"Churn data v12\",\"Frozen copy\",\"Dataset\",\"Training job\",\"Builds model v8\",\"Drift monitor\",\"Compares v12\",\"Model regi..."
+  ],
+  "data change: mlops-lifecycle, saved 2026-12-07-ce84cfeece, standard, at links.4.says": [
+    "old words kept: MLOps lifecycle/System/Drift monitor to Training job shows Drift > 0.2 alert Event Grid, expected \"New words\"",
+    "other words changed: lost [\"DATASET Churn data v12 Frozen copy\",\"TRAINING Training job Builds model v8\",\"MONITOR Drift monitor Compares v12\",\"R..., gained [\"Churn data v12\",\"Frozen copy\",\"Dataset\",\"Training job\",\"Builds model v8\",\"Drift monitor\",\"Compares v12\",\"Model regi..."
+  ],
   "data change: multi-agent-system, saved 2026-12-07-ce84cfeece, standard, at title": [
     "other words changed: lost [\"ORCHESTRATOR Planning lead\",\"Demand\",\"SPECIALIST AGENT Demand analyst Builds the sales forecast\",\"Stock\",\"SPECIALIS..., gained [\"Orchestrator\",\"Planning lead\",\"Specialists\",\"Demand analyst\",\"Builds the sales forecast\",\"Stock planner\",\"Finds sto..."
   ],
@@ -5446,6 +5546,12 @@
     "other words changed: lost [\"SOFTWARE SYSTEM AWS Cognito Checks users\",\"CONTAINER REACT Banking web Shows pages\",\"CONTAINER AURORA Ledger Stores..., gained [\"Customer\",\"Person\",\"Cognito\",\"Checks users\",\"Software system, AWS\",\"Banking web\",\"Shows pages\",\"React\",\"Ledger\",\"St..."
   ],
   "data change: hybrid-connectivity, saved 2026-12-07-ce84cfeece, standard, at links.0.says": [
+    "other words changed: lost [\"ROUTER CISCO ASR Core router\",\"GATEWAY FORTIGATE VPN device\",\"GATEWAY AWS Transit gateway\",\"GATEWAY AWS VPN gateway..., gained [\"Core router\",\"Router\",\"Cisco ASR\",\"VPN device\",\"Gateway\",\"FortiGate\",\"Transit gateway\",\"Gateway\",\"AWS\",\"VPN gateway..."
+  ],
+  "data change: hybrid-connectivity, saved 2026-12-07-ce84cfeece, standard, at links.0.over": [
+    "other words changed: lost [\"ROUTER CISCO ASR Core router\",\"GATEWAY FORTIGATE VPN device\",\"GATEWAY AWS Transit gateway\",\"GATEWAY AWS VPN gateway..., gained [\"Core router\",\"Router\",\"Cisco ASR\",\"VPN device\",\"Gateway\",\"FortiGate\",\"Transit gateway\",\"Gateway\",\"AWS\",\"VPN gateway..."
+  ],
+  "data change: hybrid-connectivity, saved 2026-12-07-ce84cfeece, standard, at links.1.over": [
     "other words changed: lost [\"ROUTER CISCO ASR Core router\",\"GATEWAY FORTIGATE VPN device\",\"GATEWAY AWS Transit gateway\",\"GATEWAY AWS VPN gateway..., gained [\"Core router\",\"Router\",\"Cisco ASR\",\"VPN device\",\"Gateway\",\"FortiGate\",\"Transit gateway\",\"Gateway\",\"AWS\",\"VPN gateway..."
   ],
   "data change: dynamic-view, saved 2026-12-07-ce84cfeece, standard, at parts.5.does": [

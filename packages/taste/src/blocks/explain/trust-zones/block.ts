@@ -1,4 +1,4 @@
-import { BlockPropertyError, counts, items, text, quote, names } from "../../../tree/index.js"
+import { pastMost, BlockPropertyError, counts, items, text, quote, names, advise } from "../../../tree/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { zoneLayout, zoneFills } from "../../../families/zones/index.js"
@@ -71,7 +71,11 @@ function policy(
     ...links.flatMap(({ says = "", over }) => [says, over]),
   ]
   if (words.some((each) => threats.test(each)))
-    refuse("elements", "threats and mitigations belong in threat-model; keep trust-zones to zones, gates and policy")
+    advise(
+      "elements",
+      "block-form",
+      "threats and mitigations read better in a threat-model block. Keep this one to zones, gates and policy.",
+    )
   const named = ranked.map(({ name }) => name.trim())
   const unranked = ranked.find(({ name, rank }) => name.trim() === "" || rank.trim() === "")
   if (unranked !== undefined)
@@ -100,16 +104,28 @@ function policy(
         "links",
         `${from} to ${to} crosses into ${zoneOf.get(to) ?? to} with no gate: set the type of the part at the boundary to its control, such as Firewall, Web application firewall or Private endpoint; for zones without controls, use architecture`,
       )
-    if (control.does.trim().split(/\s+/).length < 2)
+    if (control.does.trim() === "")
       refuse(
         "elements",
         `${quote(control.name)} guards a crossing: say in its does what it allows, such as "Allows HTTPS from the internet"`,
       )
+    if (control.does.trim().split(/\s+/).length < 2)
+      advise(
+        "elements",
+        "block-form",
+        `${quote(control.name)} guards a crossing in one word. Say what it allows, such as "Allows HTTPS from the internet".`,
+      )
   }
-  if (denied.trim().split(/\s+/).length < 2)
+  if (denied.trim() === "")
     refuse(
       "denied",
       'say once what happens to all other traffic, such as "Everything else is denied in both directions"',
+    )
+  if (denied.trim().split(/\s+/).length < 2)
+    advise(
+      "denied",
+      "block-form",
+      'one word leaves the rule unclear. Say what happens to all other traffic, such as "Everything else is denied in both directions".',
     )
 }
 
@@ -130,28 +146,31 @@ export const trustZones = defineBlock({
       ? { w: "{sizing.trustZones.four.w}", h: "{sizing.trustZones.minimum.h}" }
       : { w: "{sizing.trustZones.minimum.w}", h: "{sizing.trustZones.minimum.h}" },
   props: {
-    path: names(sampleRoute, { min: 0, max: limits.parts }),
+    path: names(sampleRoute, { min: 0, max: limits.parts, deferMax: true }),
     title: text("Only HTTPS and SQL cross into more trusted zones", titleMeaning),
     zones: items(
       ["name", "rank"],
       zones,
-      { min: 2, max: limits.zones },
+      { min: 2, max: limits.zones, deferMax: true },
       [],
       "Split it across slides if there are more zones.",
     ),
     elements: items(
       ["name", "zone", "type", "technology", "does"],
       elements,
-      { min: 2, max: limits.parts },
+      { min: 2, max: limits.parts, deferMax: true },
       ["icon"],
       "Split it across slides if there are more parts.",
     ),
-    links: items(["from", "to", "over"], links, { min: 1, max: limits.links }, ["says"]),
+    links: items(["from", "to", "over"], links, { min: 1, max: limits.links, deferMax: true }, ["says"]),
     denied: text("Everything else is denied in both directions"),
   },
   variants: [],
   advice: "Use shorter names, fewer zones, or split it across slides.",
   build: ({ title, zones: ranked, elements, links, denied, path }, kit) => {
+    const told = { reads: "a slide", fix: "Split it across slides." }
+    pastMost("elements", elements.length, limits.parts, { things: "parts", ...told })
+    pastMost("links", links.length, limits.links, { things: "links", ...told })
     policy(ranked, elements, links, denied)
     const drawn = new Map(ranked.map((zone) => [zone.name.trim(), zoneName(zone)]))
     const parts = elements.map(({ zone, ...part }) => ({ ...part, layer: drawn.get(zone.trim())! }))
@@ -163,7 +182,7 @@ export const trustZones = defineBlock({
         parts,
         zones: ranked.map((zone) => ({ name: zoneName(zone), icon: "" })),
         links,
-        limits: { most: limits.zones, across: limits.across },
+        limits: { most: limits.zones, across: limits.across, advised: true },
         growth: kit.number("{sizing.trustZones.growth}"),
         neighboursOnly: true,
         routing: "lanes",

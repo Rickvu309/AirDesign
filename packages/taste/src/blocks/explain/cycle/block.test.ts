@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, styles } from "../../../index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const estimate = doom.measureWith({})
 const { theme } = styles.find(({ id }) => id === "consulting")!
@@ -77,9 +78,32 @@ describe("cycle", () => {
 
   it.each([
     ["two steps", { steps: pdsa.slice(0, 2) }, /a pair, not a cycle/],
-    ["eleven steps", { steps: Array.from({ length: 11 }, (_, at) => `Step ${String(at)}`) }, /phases/],
     ["a hub that repeats a step", { steps: pdsa, hub: "Do the test" }, /hub names the loop/],
   ])("refuses %s", (_, props, message) => {
     expect(refused(props)).toThrow(message)
   })
+})
+
+it.each([
+  [
+    "eleven steps",
+    { steps: Array.from({ length: 11 }, (_, at) => `Step ${String(at + 1)}`) },
+    { field: "steps", code: "block-count", note: /11 steps are more than the 10 .* phases/ },
+  ],
+  [
+    "fourteen steps",
+    { steps: Array.from({ length: 14 }, (_, at) => `Step ${String(at + 1)}`) },
+    { field: "steps", code: "block-count", note: /14 steps/ },
+  ],
+])("notes %s and still draws it", (_, props, note) => {
+  const drawn = notedDraw("cycle", props)
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+  expect(drawn.notes).toContainEqual({ ...note, note: expect.stringMatching(note.note) })
+})
+
+it("keeps its sample free of notes and refuses by measure what does not fit", () => {
+  expect(notedDraw("cycle", {}).notes).toEqual([])
+  expect(
+    notedDraw("cycle", { steps: Array.from({ length: 40 }, (_, at) => `Step ${String(at + 1)}`) }).refused,
+  ).toMatch(/^box: .*px/)
 })

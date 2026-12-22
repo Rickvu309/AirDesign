@@ -164,9 +164,9 @@ describe("the issue tree block", () => {
     )
   })
 
-  it("stops with a sentence the agent can act on for a split into one, a missing status, 13 leaves or 4 levels", async () => {
+  it("draws a split into one, and stops with a sentence the agent can act on for a missing status, a twice-named branch or a tree too tall", async () => {
     const one = [smallestTree[0]!, { text: "Product", children: [{ text: "Only", status: "open" }] }]
-    expect(await refused(blockScript("issue-tree", { branches: one }))).toContain('\\"Product\\" splits into 1')
+    await clean("neutral", blockScript("issue-tree", { branches: one }))
     const bare = [smallestTree[0]!, { text: "Product", children: [{ text: "A" }, { text: "B", status: "open" }] }]
     expect(await refused(blockScript("issue-tree", { branches: bare }))).toContain(
       "needs a status: proven, disproven or open",
@@ -181,7 +181,7 @@ describe("the issue tree block", () => {
         ],
       },
     ]
-    expect(await refused(blockScript("issue-tree", { branches: many }))).toContain("the tree has 14 leaves")
+    expect(await refused(blockScript("issue-tree", { branches: many }))).toMatch(/needs \d+ px of height/)
     const deep = [
       {
         text: "D",
@@ -190,9 +190,9 @@ describe("the issue tree block", () => {
           { text: "D2", status: "open" },
         ],
       },
-      smallestTree[1]!,
+      { text: "E", status: "open" },
     ]
-    expect(await refused(blockScript("issue-tree", { branches: deep }))).toContain("at most 3 levels deep")
+    await clean("neutral", blockScript("issue-tree", { branches: deep }))
     const twice = [smallestTree[0]!, { text: "Price", children: smallestTree[1]!.children }]
     expect(await refused(blockScript("issue-tree", { branches: twice }))).toContain('\\"Price\\" appears twice')
   })

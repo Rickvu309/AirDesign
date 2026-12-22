@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, blocks, formats, problemRules, style, styles, variablesOf } from "../../../index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const estimate = doom.measureWith({})
 const { minimum } = blocks().find(({ name }) => name === "layers")!
@@ -115,13 +116,11 @@ describe("the layers block", () => {
     expect(layers.box("Group name: Run by the platform team")!.x).toBeGreaterThan(bracket.x + bracket.w)
   })
 
-  it("refuses a band named twice, too many parts in a band, and groups that miss, reverse or share bands", () => {
+  it("refuses a band named twice and groups that miss, reverse or share bands", () => {
     expect(refusal({ bands: stack.map((band) => ({ ...band, name: "Apps" })) })).toMatchObject({
       field: "bands",
       message: expect.stringContaining("one band per level"),
     })
-    const crowded = stack.map((band, at) => (at === 0 ? { ...band, parts: "A\nB\nC\nD\nE\nF" } : band))
-    expect(refusal({ bands: crowded })).toMatchObject({ field: "bands", message: expect.stringContaining("slide") })
     const group = (from: string, to: string) => ({ name: "Group", from, to })
     expect(refusal({ bands: stack, groups: [group("Apps", "Data")] })).toMatchObject({ field: "groups" })
     expect(refusal({ bands: stack, groups: [group("Platform", "Apps")] })).toMatchObject({
@@ -133,4 +132,48 @@ describe("the layers block", () => {
     ).toMatchObject({ field: "groups", message: expect.stringContaining("two groups") })
     expect(refusal({ bands: stack.slice(0, 1) })).toMatchObject({ field: "bands" })
   })
+})
+
+it.each([
+  [
+    "a sixth band",
+    { bands: Array.from({ length: 6 }, (_, at) => ({ name: `Item ${String(at + 1)}`, parts: "One\nTwo", gives: "" })) },
+    { field: "bands", code: "block-count", note: /6 bands are more than the 5/ },
+  ],
+  [
+    "nine parts in a band",
+    {
+      bands: Array.from({ length: 3 }, (_, at) => ({
+        name: `Item ${String(at + 1)}`,
+        parts: "A\nB\nC\nD\nE\nF\nG\nH\nI",
+        gives: "",
+      })),
+    },
+    { field: "bands", code: "block-count", note: /9 parts in "Item 1" are more than the 5/ },
+  ],
+  [
+    "a fourth group",
+    {
+      bands: Array.from({ length: 4 }, (_, at) => ({ name: `Item ${String(at + 1)}`, parts: "One\nTwo", gives: "" })),
+      groups: Array.from({ length: 4 }, (_, at) => ({
+        name: `Team ${String(at)}`,
+        from: `Item ${String(at + 1)}`,
+        to: `Item ${String(at + 1)}`,
+      })),
+    },
+    { field: "groups", code: "block-count", note: /4 groups are more than the 3/ },
+  ],
+])("notes %s and still draws it", (_, props, note) => {
+  const drawn = notedDraw("layers", props)
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+  expect(drawn.notes).toContainEqual({ ...note, note: expect.stringMatching(note.note) })
+})
+
+it("keeps its sample free of notes and refuses by measure what does not fit", () => {
+  expect(notedDraw("layers", {}).notes).toEqual([])
+  expect(
+    notedDraw("layers", {
+      bands: Array.from({ length: 12 }, (_, at) => ({ name: `Item ${String(at + 1)}`, parts: "One\nTwo", gives: "" })),
+    }).refused,
+  ).toMatch(/^box: .*px/)
 })

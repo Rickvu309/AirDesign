@@ -194,19 +194,15 @@ const refusing = new Set([
   "deployment-view",
   "git-graph",
   "high-availability",
-  "kubernetes-cluster",
   "microservices-map",
   "migration-current-target",
-  "mlops-lifecycle",
-  "multi-agent-system",
   "multi-region-failover",
-  "observability-pipeline",
   "request-path",
   "service-mesh",
   "state-machine",
   "tenancy-model",
 ])
-const moving = new Set(["context-map", "data-flow"])
+const moving = new Set(["context-map", "data-flow", "kubernetes-cluster", "observability-pipeline"])
 const stepping = new Set(["container-view"])
 const postering = new Set(["cell-architecture", "hpc-cluster"])
 

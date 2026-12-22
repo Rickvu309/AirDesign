@@ -17,6 +17,20 @@ export function advise(field: string, code: BlockNoteCode, note: string): void {
   if (noting !== undefined) added(noting, { field, code, note })
 }
 
+export function pastMost(
+  field: string,
+  given: number,
+  most: number,
+  { things, reads, fix }: { readonly things: string; readonly reads: string; readonly fix: string },
+): void {
+  if (given > most)
+    advise(
+      field,
+      "block-count",
+      `${String(given)} ${things} are more than the ${String(most)} ${reads} reads well with. ${fix}`,
+    )
+}
+
 export const noteKey = (block: string, props: unknown): string => `${block}\n${JSON.stringify(props)}`
 
 export function noted<T>(key: string, build: () => T): T {
