@@ -24,8 +24,8 @@ import { type Theme, textFont } from "../model/index.js"
 import type { Box } from "../model/index.js"
 import { zeroBox } from "../model/index.js"
 import { familyOf, storedFace, type WeightName } from "../model/index.js"
-import type { Para, Span, Text, TextStyleName } from "../model/index.js"
-import { type TextPatch, lookWrite, paraWrite, styleWrite } from "../model/index.js"
+import type { Para, Text, TextStyleName } from "../model/index.js"
+import { type TextPatch, lookWrite, paraWrite, styleWrite, wordsWrite } from "../model/index.js"
 
 export type Now = {
   readonly fills?: readonly Paint[] | undefined
@@ -232,12 +232,6 @@ export function uniformAlign(text: Text): Text["paras"][number]["align"] {
   return text.paras.every((para) => para.align === first) ? first : undefined
 }
 
-function coloured(text: Text, color: Color): Text {
-  if (text.chars === "") return text
-  const spans = text.spans.length === 0 ? [{ end: text.chars.length }] : text.spans
-  return { ...text, spans: spans.map((span) => ({ ...span, color })) }
-}
-
 const textKeys = [
   "language",
   "text",
@@ -257,44 +251,12 @@ const textKeys = [
   "spaceAfter",
 ] as const
 
-function same<K extends keyof Span>(text: Text, key: K): Span[K] | undefined {
-  const first = text.spans[0]?.[key]
-  return first !== undefined && text.spans.every((span) => span[key] === first) ? first : undefined
-}
-
-function keptLook(now: Text): TextPatch {
-  const kept = { size: same(now, "size"), font: same(now, "font"), tracking: same(now, "tracking") }
-  const marks = { case: same(now, "case"), underline: same(now, "underline"), strike: same(now, "strike") }
-  return Object.fromEntries(Object.entries({ ...kept, ...marks }).filter(([, value]) => value !== undefined))
-}
-
-function keptMarks(text: Text, now: Text, keeping: boolean): Text {
-  const kept = {
-    ...(keeping ? { bold: same(now, "bold"), italic: same(now, "italic") } : {}),
-    figures: same(now, "figures"),
-  }
-  const marks = Object.entries(kept).filter(([, value]) => value !== undefined)
-  if (marks.length === 0 || text.chars === "") return text
-  const spans = text.spans.length === 0 ? [{ end: text.chars.length }] : text.spans
-  return {
-    ...text,
-    spans: spans.map((span) => ({
-      ...span,
-      ...Object.fromEntries(marks.filter(([key]) => span[key as keyof Span] === undefined)),
-    })),
-  }
-}
-
-function keptLineHeight(now: Text): number | undefined {
-  const first = now.paras[0]?.lineHeight
-  return first !== undefined && now.paras.every((para) => para.lineHeight === first) ? first : undefined
-}
-
 const askedLook = (look: PlacedLook): TextPatch =>
   Object.fromEntries(
     Object.entries({
       size: look.size,
       font: look.font,
+      color: look.color === undefined ? undefined : colorOf(look.color),
       tracking: look.letterSpacing,
       case: look.case,
       underline: look.underline,
@@ -325,38 +287,14 @@ export function textOfLook(
   const look = placedText(given)
   if (look.padding === undefined && textKeys.every((key) => look[key] === undefined)) return undefined
   const style = look.textStyle ?? now?.style ?? fallback
-  const words = look.text
-  const replacing = words !== undefined && now !== undefined
-  const keeping = replacing && look.textStyle === undefined
-  let text: Text
-  if (words === undefined)
-    text = now === undefined ? textFromMarkdown("", style) : look.textStyle === undefined ? now : styleWrite(now, style)
-  else {
-    const made = textFromMarkdown(words, style)
-    text =
-      now === undefined
-        ? made
-        : {
-            ...made,
-            resize: now.resize,
-            ...(now.language === undefined ? {} : { language: now.language }),
-            ...(keeping && now.fontRole !== undefined ? { fontRole: now.fontRole } : {}),
-            alignV: now.alignV,
-            ...(now.wrap === "words" ? { wrap: now.wrap } : {}),
-            ...(now.padding === undefined ? {} : { padding: now.padding }),
-            ...(now.overflow === undefined ? {} : { overflow: now.overflow }),
-          }
-  }
-  const align = look.align ?? (replacing ? uniformAlign(now) : undefined)
-  if (align !== undefined) text = { ...text, paras: text.paras.map((para) => ({ ...para, align })) }
-  const color = look.color !== undefined ? colorOf(look.color) : replacing ? uniformColor(now) : undefined
-  if (color !== undefined) text = coloured(text, color)
-  if (replacing) text = keptMarks(text, now, keeping)
-  const patch = { ...(keeping ? keptLook(now) : {}), ...askedLook(look) }
+  const base =
+    now === undefined ? textFromMarkdown("", style) : look.textStyle === undefined ? now : styleWrite(now, style)
+  let text = look.text === undefined ? base : wordsWrite(base, look.text)
+  const patch = askedLook(look)
   if (Object.keys(patch).length > 0) text = lookWrite(text, patch)
-  const lineHeight = look.lineHeight ?? (keeping ? keptLineHeight(now) : undefined)
   const para: Para = {
-    ...(lineHeight === undefined ? {} : { lineHeight }),
+    ...(look.align === undefined ? {} : { align: look.align }),
+    ...(look.lineHeight === undefined ? {} : { lineHeight: look.lineHeight }),
     ...(look.spaceBefore === undefined ? {} : { spaceBefore: look.spaceBefore }),
     ...(look.spaceAfter === undefined ? {} : { spaceAfter: look.spaceAfter }),
   }

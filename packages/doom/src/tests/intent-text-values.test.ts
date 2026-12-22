@@ -3,8 +3,8 @@ import type { Intent } from "../intents/index.js"
 import { readIntent } from "../intents/index.js"
 import { compileIntent } from "../intents/index.js"
 import { agentDeck, build, minter, started } from "../testing/agent-fixtures.js"
-import { propOf } from "../model/index.js"
-import type { Doom } from "../model/index.js"
+import { propOf, textToMarkdown } from "../model/index.js"
+import type { Doom, Text } from "../model/index.js"
 import { ids, land, revOf, sampleDeck, textOf } from "../testing/sample-deck.js"
 import { placement } from "../testing/placement-rules.js"
 import { starts } from "../testing/start-rules.js"
@@ -100,5 +100,87 @@ describe("new words keep the look a person gave the old ones", () => {
       { end: 12, bold: true, size: 31, font: "Inter", underline: true, strike: true, tracking: 2, case: "upper" },
     ])
     expect(textAt(doom).paras).toEqual([{ lineHeight: 1.4 }])
+  })
+
+  const seeded = (text: Text) => {
+    const before = sampleDeck()
+    return started(
+      land(before, [{ node: ids.title, prop: "text", value: text, base: revOf(before, ids.title, "text")! }]),
+    )
+  }
+  const rich: Text = {
+    chars: "Big red\nsecond",
+    spans: [
+      { end: 3, size: 60, color: { var: "accent1" } },
+      { end: 4 },
+      { end: 7, italic: true, font: "Inter Medium", tracking: 2 },
+      { end: 14, figures: "tabular" },
+    ],
+    paras: [
+      { align: "center", spaceBefore: 10, spaceAfter: 20, lineHeight: 1.4, wrap: "pretty", maxLines: 2 },
+      { align: "right", spaceBefore: 10, spaceAfter: 20, lineHeight: 1.4 },
+    ],
+    style: "body",
+    resize: "fixed",
+    alignV: "top",
+    overflow: "ellipsis",
+  }
+
+  it("changes nothing when an agent sends back the words it read", () => {
+    const doom = build(seeded(rich), set(ids.title, { text: textToMarkdown(rich) }))
+    expect(textAt(doom)).toEqual(rich)
+  })
+
+  it("keeps a word a person un-bolded inside a bold style", () => {
+    const title: Text = { ...textOf("Bold not"), style: "title", spans: [{ end: 5 }, { end: 8, bold: false }] }
+    const doom = build(seeded(title), set(ids.title, { text: textToMarkdown(title) }))
+    expect(textAt(doom)).toEqual(title)
+  })
+
+  it("fixes a typo and leaves every other word's look alone", () => {
+    const doom = build(seeded(rich), set(ids.title, { text: "Big *red*\nsecnod" }))
+    expect(textAt(doom).chars).toBe("Big red\nsecnod")
+    expect(textAt(doom).spans).toEqual(rich.spans)
+    expect(textAt(doom).paras).toEqual(rich.paras)
+  })
+
+  it("gives new words the look of the words before them, as typing does", () => {
+    const doom = build(seeded(rich), set(ids.title, { text: "Bigger *red*\nsecond" }))
+    expect(textAt(doom).spans).toEqual([
+      { end: 6, size: 60, color: { var: "accent1" } },
+      { end: 7 },
+      { end: 10, italic: true, font: "Inter Medium", tracking: 2 },
+      { end: 17, figures: "tabular" },
+    ])
+  })
+
+  it("gives a new paragraph the look of the one it split from", () => {
+    const doom = build(seeded(rich), set(ids.title, { text: "Big *red*\nsecond\nthird" }))
+    expect(textAt(doom).spans.at(-1)).toEqual({ end: 20, figures: "tabular" })
+    expect(textAt(doom).paras).toEqual([rich.paras[0], rich.paras[1], rich.paras[1]])
+  })
+
+  it("keeps spacing set on every paragraph when the words change", () => {
+    const spaced: Text = {
+      ...textOf("one\ntwo"),
+      paras: [
+        { spaceBefore: 8, spaceAfter: 8 },
+        { spaceBefore: 8, spaceAfter: 8 },
+      ],
+    }
+    const doom = build(seeded(spaced), set(ids.title, { text: "first\nsecond" }))
+    expect(textAt(doom).paras).toEqual(spaced.paras)
+  })
+
+  it("takes bold, links and lists from the words, and a look field over every word", () => {
+    const doom = build(seeded(rich), set(ids.title, { text: "Big **red**\n- [second](https://a.b)", color: "text2" }))
+    expect(textAt(doom).spans).toEqual([
+      { end: 3, size: 60, color: { var: "text2" } },
+      { end: 4, color: { var: "text2" } },
+      { end: 7, bold: true, font: "Inter Medium", tracking: 2, color: { var: "text2" } },
+      { end: 8, figures: "tabular", color: { var: "text2" } },
+      { end: 14, figures: "tabular", link: "https://a.b", color: { var: "text2" } },
+    ])
+    expect(textAt(doom).paras[1]).toEqual({ ...rich.paras[1], list: "bullet" })
   })
 })

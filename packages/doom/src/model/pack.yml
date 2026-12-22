@@ -180,7 +180,8 @@ door:
     slide-key.ts: [slideKeyText]
     stroke-dash.ts: [strokeDash]
     text-faces.ts: [Face, FaceNeeds, doomFaces]
-    text-writes.ts: [TextPatch, lookWrite, paraWrite, styleWrite]
+    text-writes.ts:
+      [TextPatch, TextRun, lookAt, lookWrite, paraWrite, replaceRange, runSpans, styleWrite, textRuns, wordsWrite]
     text.ts: [Para, Span, Text, TextStyleName, paragraphAligns, readText, textLimits, textStyleNames]
     theme.ts: [Theme, ThemeKey, parseTheme, readTheme, textFont, themeGroupOf, themeKeys, themeValueAt, withThemeValue]
     utf8.ts: [utf8Bytes, utf8Text]
