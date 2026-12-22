@@ -1,7 +1,7 @@
 import { creditsCopy } from "../../apps/web/src/copy/credits-copy"
 import { productCopy } from "../../apps/web/src/copy/product-copy"
 import { undoCopy } from "../../apps/web/src/copy/undo-copy"
-import { expect } from "@playwright/test"
+import { expect, type Page } from "@playwright/test"
 import { test } from "./deck-test"
 
 test("a normal deck name stays whole on the trash notice", async ({ page }) => {
@@ -79,8 +79,9 @@ test("Trash Undo and Close dismiss by touch on a phone", async ({ browser }) => 
   }
 })
 
-test("multiline errors keep Try again and Close inside one white card", async ({ page }) => {
-  const longName = "Quarterly Pricing Strategy Review for RegionalEnterpriseLeads2026"
+const longName = "Quarterly Pricing Strategy Review for RegionalEnterpriseLeads2026"
+
+async function failMoveToTrash(page: Page) {
   await page.setViewportSize({ width: 1470, height: 923 })
   await page.route("**/account/profile", (route) =>
     route.fulfill({ json: { ok: true, account: { email: "person@example.com", name: "Person", format: "wide" } } }),
@@ -108,6 +109,21 @@ test("multiline errors keep Try again and Close inside one white card", async ({
   await page.goto("/")
   await page.getByRole("button", { name: `${longName} actions` }).click()
   await page.getByRole("menuitem", { name: productCopy.moveToTrash }).click()
+}
+
+test("a failed move keeps its notice and focus on Try again when the window narrows to the phone layout", async ({
+  page,
+}) => {
+  await failMoveToTrash(page)
+  const retry = page.getByRole("button", { name: productCopy.payTryAgain, exact: true })
+  await retry.focus()
+  await page.setViewportSize({ width: 320, height: 700 })
+  await expect(page.locator("[data-mobile-home]")).toBeVisible()
+  await expect(retry).toBeFocused()
+})
+
+test("multiline errors keep Try again and Close inside one white card", async ({ page }) => {
+  await failMoveToTrash(page)
 
   const notice = page.locator("[data-sonner-toast]")
   const text = notice.getByText(productCopy.moveFailed, { exact: true })

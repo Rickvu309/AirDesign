@@ -20,6 +20,7 @@ import { updateMessenger } from "./account/messenger"
 import { messengerRoute } from "./account/messenger-route"
 import { useMessenger } from "./account/use-messenger"
 import { followDeckLinks } from "./lib/deck-links"
+import { PageToaster } from "@/components/ui/page-notice"
 import { useScreenLayout } from "./lib/screen-layout"
 import { lazyPage } from "./page-load-failed"
 
@@ -105,13 +106,16 @@ function AppRoutes() {
     )
   if (path === "/" || path === "/all" || path === "/trash")
     return (
-      <Home
-        key={layout}
-        mobile={aira}
-        section={homeSection(path)}
-        navigate={navigate}
-        onListed={() => setListed(true)}
-      />
+      <>
+        <Home
+          key={layout}
+          mobile={aira}
+          section={homeSection(path)}
+          navigate={navigate}
+          onListed={() => setListed(true)}
+        />
+        <PageToaster />
+      </>
     )
   if (path === "/aira") return <AiraPage navigate={navigate} />
   if (path === templatePaths.community) return <CommunityPage navigate={navigate} />

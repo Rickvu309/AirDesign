@@ -1,5 +1,5 @@
 import { post, answered } from "@/decks/deck-request"
-import { PageToaster, settle, showFailed, showStatus, type ToastId } from "@/components/ui/page-notice"
+import { settle, showFailed, showStatus, type ToastId } from "@/components/ui/page-notice"
 import { MobileHome } from "@/decks/mobile-home"
 import { deckRoutes } from "@airdesign/catalog"
 import { dropDeck, sendQueued, starDeck } from "@airdesign/live"
@@ -409,7 +409,6 @@ export function Home({
       <p role="status" className="sr-only">
         {said}
       </p>
-      <PageToaster />
     </>
   )
   if (mobile)
