@@ -89,6 +89,8 @@ get({ target: s }).problems
 - `screenshot({ target })` adds a screenshot of the slide holding `target`, taken once the edit lands, up to 4 slides a call.
 - `draw({parent,paths,name?,viewBox?,box?})` returns `{id,paths,space}` (frame, path ids, coordinates). Paint back to front locally or fit `viewBox:[x,y,w,h]` into `box`. Use SVG `d` (optional closed-shape `tone`), smooth `points` ([x,y,width?]), nonoverlapping SVG or pressure `marks` with optional `between`, or image `trace` (see `manga-ink`). Set name, fill, stroke, strokeWidth, dash, opacity. Paths may split. Redraw one with `draw({...art.space,paths:[{target:art.paths[0],d}]})`.
   - `draw({parent:slide,paths:[{d:"M0 0L10 10"},{points:[[0,5,0],[4,1,2],[9,5,0]]}]})`
+- `draw({parent,svg,name?,box?})` turns a whole SVG document into editable layers in one frame and returns `{id,layers,skipped?}`. Without `box`, SVG units are the parent's pixels, so `viewBox="0 0 1920 1080"` covers a 16:9 slide; with `box`, the viewBox fits it. Shapes, paths, `<g>` (its `id` names the layer), transforms, `<text>` and `<tspan>` in catalog fonts, linear and radial gradients, opacity, `clip-path`, `<use>` and `<style>` classes all map. Colours take any CSS colour or a theme colour such as `accent1+40`. `skipped` names what did not map.
+  - `draw({parent:slide,svg:'<svg viewBox="0 0 1920 1080"><rect x="120" y="300" width="400" height="240" rx="16" fill="accent1"/><text x="140" y="380" font-family="Inter" font-size="56" font-weight="700" fill="background">+12%</text></svg>'})`
 
 ## Look fields
 
