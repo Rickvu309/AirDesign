@@ -32,6 +32,8 @@ type Borrowed = Worker | "busy" | "crash"
 const workerFile = new URL(`./script-worker${extname(fileURLToPath(import.meta.url))}`, import.meta.url)
 const cores = availableParallelism()
 const poolSize = Math.max(2, Math.min(4, cores - 1))
+const accountShare = poolSize - 1
+const accountQueue = 8
 const spinMs = cores >= 4 ? 1 : 0
 const accountsRemembered = 10_000
 
@@ -44,8 +46,9 @@ function replyOf(answer: OpAnswer): OpReply {
 
 export function scriptPool(verbs: readonly string[]) {
   const idle: Worker[] = []
-  const running = new Set<string>()
-  const waiting = new Map<string, (borrowed: Borrowed) => void>()
+  const running = new Map<string, number>()
+  const waiting = new Map<string, ((borrowed: Borrowed) => void)[]>()
+  let held = 0
 
   function startWorker(): Worker {
     const worker = new Worker(workerFile)
@@ -77,11 +80,18 @@ export function scriptPool(verbs: readonly string[]) {
   const lastStart = (account: string): number =>
     startedAt.get(account) ?? (waitedFrom.get(account) ?? starts) - poolSize
 
+  const runningOf = (account: string): number => running.get(account) ?? 0
+
   function next(): string | undefined {
     let chosen: string | undefined
     for (const account of waiting.keys()) {
-      if (running.has(account)) continue
-      if (chosen === undefined || lastStart(account) < lastStart(chosen)) chosen = account
+      if (runningOf(account) >= accountShare) continue
+      if (
+        chosen === undefined ||
+        runningOf(account) < runningOf(chosen) ||
+        (runningOf(account) === runningOf(chosen) && lastStart(account) < lastStart(chosen))
+      )
+        chosen = account
     }
     return chosen
   }
@@ -93,12 +103,15 @@ export function scriptPool(verbs: readonly string[]) {
   }
 
   function wake(): void {
-    while (running.size < poolSize) {
+    while (held < poolSize) {
       const account = next()
       if (account === undefined) return
-      const take = waiting.get(account)!
-      waiting.delete(account)
-      waitedFrom.delete(account)
+      const queue = waiting.get(account)!
+      const take = queue.shift()!
+      if (queue.length === 0) {
+        waiting.delete(account)
+        waitedFrom.delete(account)
+      }
       let worker: Worker
       try {
         worker = idle.pop() ?? startWorker()
@@ -106,7 +119,8 @@ export function scriptPool(verbs: readonly string[]) {
         take("crash")
         continue
       }
-      running.add(account)
+      held += 1
+      running.set(account, runningOf(account) + 1)
       started(account)
       take(worker)
       return
@@ -114,10 +128,13 @@ export function scriptPool(verbs: readonly string[]) {
   }
 
   function borrow(account: string): Promise<Borrowed> {
-    if (waiting.has(account)) return Promise.resolve("busy")
+    const queue = waiting.get(account)
+    if (queue !== undefined && queue.length >= accountQueue) return Promise.resolve("busy")
     return new Promise((resolve) => {
-      waiting.set(account, resolve)
-      waitedFrom.set(account, starts)
+      if (queue === undefined) {
+        waiting.set(account, [resolve])
+        waitedFrom.set(account, starts)
+      } else queue.push(resolve)
       wake()
     })
   }
@@ -131,7 +148,10 @@ export function scriptPool(verbs: readonly string[]) {
     return new Promise((resolve) => {
       let settled = false
       const release = () => {
-        running.delete(account)
+        held -= 1
+        const left = runningOf(account) - 1
+        if (left === 0) running.delete(account)
+        else running.set(account, left)
         wake()
       }
       const finish = (end: ScriptEnd, keep: boolean) => {

@@ -56,21 +56,17 @@ describe("script pool", () => {
     expect(refused).toMatchObject({ ok: false, stop: "busy" })
     const other = await scripts.run({ account: "other", script: "1 + 1", operation: holding })
     expect(other).toMatchObject({ ok: true, result: 2 })
-    expect(order).toEqual(names.slice(0, share))
-    let done = false
-    const all = Promise.all(ends.slice(0, -1)).then((each) => {
-      done = true
-      return each
-    })
-    while (!done) {
-      for (const [who, free] of held) {
-        held.delete(who)
-        free()
-      }
-      await new Promise((resolve) => setImmediate(resolve))
+    expect([...order].sort()).toEqual(names.slice(0, share).sort())
+    for (const who of names.slice(share, -1)) {
+      const [first, free] = held.entries().next().value!
+      held.delete(first)
+      free()
+      while (!held.has(who) && order.length < names.length - 1) await new Promise((resolve) => setImmediate(resolve))
+      expect(order.at(-1)).toBe(who)
     }
-    expect((await all).every((end) => end.ok)).toBe(true)
-    expect(order).toEqual(names.slice(0, -1))
+    for (const free of held.values()) free()
+    held.clear()
+    expect((await Promise.all(ends.slice(0, -1))).every((end) => end.ok)).toBe(true)
   })
 
   it("runs a script, answers each operation at once and keeps the last value and the logs", async () => {
