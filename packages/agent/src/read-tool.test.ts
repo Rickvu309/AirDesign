@@ -76,6 +76,18 @@ describe("the deck's theme in get", () => {
   })
 })
 
+describe("the deck's size in get and variables", () => {
+  it("reads the size an agent set, not the nearest preset", async () => {
+    const call = agent()
+    const { deck } = (await call("execute", { script: "createDeck()" })).fields as { deck: string }
+    const set = await call("execute", { deck, script: 'variables({ size: { w: 1080, h: 1920 } })["layout.slide.w"]' })
+    expect(set.fields).toMatchObject({ result: 1080 })
+    expect((await readOf(call, deck)).fields).toMatchObject({ size: { w: 1080, h: 1920 } })
+    const after = await call("execute", { deck, script: 'variables({})["layout.slide.h"]' })
+    expect(after.fields).toMatchObject({ result: 1920 })
+  })
+})
+
 it("reads a deck without listing templates and refuses template lookup", async () => {
   const call = agent()
   const { deck } = (await call("execute", { script: "createDeck()" })).fields as { deck: string }

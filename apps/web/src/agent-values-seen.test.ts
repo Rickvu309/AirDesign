@@ -1,3 +1,4 @@
+import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import { agentFields, agentOps, reach, sample } from "@/testing/agent-reach"
 
@@ -101,6 +102,10 @@ const seen: Readonly<Record<string, Seen>> = {
   nameFollows: { person: ["strip:deck-name"] },
 }
 
+const deckSeen: Readonly<Record<string, Seen>> = {
+  size: { declined: "One simple panel. A deck's size is picked when it is made; ask the agent to change it." },
+}
+
 const owedToPerson = [
   "align",
   "layout",
@@ -170,6 +175,18 @@ describe("every value an agent sets names where a person sees it and changes it"
       expect(seen[field]).toMatchObject({ declined: expect.stringContaining("One simple panel.") })
       expect(owedToPerson).toContain(field)
     }
+  })
+
+  it("tracks the deck's size as the deck field it is, apart from a text layer's size", () => {
+    expect(seen.size).toEqual({ person: ["panel:text.size"] })
+    expect(doom.readIntent({ op: "variables", size: { w: 1080, h: 1920 } })).toEqual({
+      op: "variables",
+      size: { w: 1080, h: 1920 },
+    })
+    expect(doom.readIntent({ op: "update", target: "s:1", size: { w: 1080, h: 1920 } })).toMatchObject({
+      field: "size",
+    })
+    expect(deckSeen.size).toMatchObject({ declined: expect.stringContaining("deck's size") })
   })
 
   it("lets a person rename a layer from the design panel", () => {

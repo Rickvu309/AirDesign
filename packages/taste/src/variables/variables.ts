@@ -66,6 +66,7 @@ export function variableLayersOf(theme: Theme, size: Size, values: DeckValues = 
   return [
     baseVariables,
     formatOf(size).variables,
+    { "layout.slide.w": size.w, "layout.slide.h": size.h },
     (found?.style ?? fallback).variables,
     variant?.variables ?? {},
     fitServes(theme) ? servedWidths : {},
