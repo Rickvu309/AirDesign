@@ -12,7 +12,7 @@ import { DeckListen, openPool, type Mail } from "./index.js"
 const origins = { publicOrigin: "https://app.example", siteOrigin: "https://site.example" }
 const secret = "test-user-secret-not-real-0123456789abcdef"
 const wednesday = Date.UTC(2026, 10, 11, 12)
-const turnCharge = 3_808_000
+const turnCharge = 1_904_000
 const nano = 1_000_000_000
 const mails: Mail[] = []
 const replay = new Replay()

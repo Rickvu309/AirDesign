@@ -92,7 +92,7 @@ it("sends a read's screenshot to the model, holds a screenshot's token ceiling a
     screenshotTokenCeiling
   const input = bytesOf(airaSystem) + bytesOf(JSON.stringify(airaTools)) + words + 64
   const held = await admin.query<{ ceiling: string }>("select ceiling from session.aira_turn where email = $1", [email])
-  expect(Number(held.rows[0]?.ceiling)).toBe(input * 5_000 + airaMaxTokens * 20_000)
+  expect(Number(held.rows[0]?.ceiling)).toBe(input * 2_500 + airaMaxTokens * 10_000)
   const long = [
     ...messages.slice(0, -1),
     { role: "user", content: [{ ...screenshotted, content: [{ type: "text", text: "x".repeat(airaBodyCap) }] }] },
