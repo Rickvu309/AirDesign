@@ -9,6 +9,7 @@ import { penDrawing } from "../vector-pen.js"
 import { emptyTone, readTone, toneLayers } from "../vector-tone.js"
 import { traceLayers } from "../vector-trace.js"
 import { shapedLayers } from "../vector-ops.js"
+import { compileSvg, relativeTo } from "../svg-layers.js"
 
 type Fields = Record<string, unknown>
 const object = (v: unknown): v is Fields => typeof v === "object" && v !== null && !Array.isArray(v)
@@ -191,16 +192,56 @@ async function inkLayers(at: OperationContext, field: string, item: unknown, sca
   return { layers, look, target }
 }
 
+function svgBox(at: OperationContext, box: unknown) {
+  if (box === undefined) return undefined
+  if (
+    !object(box) ||
+    Object.keys(box).some((key) => !sides.includes(key)) ||
+    !sides.every((k) => Number.isFinite(box[k])) ||
+    !((box.w as number) > 0 && (box.h as number) > 0)
+  )
+    return invalid(at, "box", "Give the destination box as {x, y, w, h} with a positive width and height.")
+  return box as Record<"x" | "y" | "w" | "h", number>
+}
+
+const counted = (layer: doom.TreeNode): number =>
+  1 + (layer.children ?? []).reduce((total, child) => total + counted(child), 0)
+
+async function svgDrawing(at: OperationContext, fields: Readonly<Record<string, unknown>>) {
+  const { parent, svg, box, name, paths, viewBox } = fields
+  const into = at.node(parent, "parent").id
+  if (paths !== undefined || viewBox !== undefined)
+    return invalid(at, "svg", "Give either svg or paths. The SVG's own viewBox places it in box.")
+  if (typeof svg !== "string" || svg.trim() === "") return invalid(at, "svg", "Give the SVG document as a string.")
+  if (name !== undefined && (typeof name !== "string" || !name.trim() || name.length > doom.limits.name))
+    return invalid(at, "name", "Give the drawing a short name.")
+  const compiled = compileSvg(svg, svgBox(at, box), name)
+  if (typeof compiled === "string") return invalid(at, "svg", compiled)
+  const piece = relativeTo(compiled.piece, { x: 0, y: 0 })
+  if (counted(piece) > doom.limits.elements)
+    return at.refuse(refused("limit", { field: "svg", note: "Split this SVG into fewer elements." }))
+  const [id, ...layers] = await at.step({ op: "paste", parent: into, piece })
+  at.named(name, [id!])
+  const skipped = compiled.skipped.slice(0, 12)
+  if (skipped.length > 0)
+    at.swapped([
+      `draw left out or changed ${String(compiled.skipped.length)} SVG feature${compiled.skipped.length === 1 ? "" : "s"}: ${skipped.map((s) => (s.at === "" ? s.note : `${s.at}: ${s.note}`)).join(" ")}`,
+    ])
+  return { id, layers, ...(skipped.length === 0 ? {} : { skipped }) }
+}
+
 const pictured = (fill: unknown): boolean =>
   Array.isArray(fill) ? fill.some(pictured) : typeof fill === "object" && fill !== null && "image" in fill
 
 export const draw = defineOperation({
   name: "draw",
-  fields: ["parent", "paths", "viewBox", "box", "name"],
+  fields: ["parent", "paths", "svg", "viewBox", "box", "name"],
   writes: true,
   example:
     'draw({ parent: slide, paths: [{ d: "M100 250Q200 100 300 250Z", fill: "accent1" }, { points: [[100,250,0],[200,175,12],[300,250,0]], fill: "text" }] })',
-  run: async (at, { parent, paths, viewBox, box, name }) => {
+  run: async (at, fields) => {
+    if (fields.svg !== undefined) return svgDrawing(at, fields)
+    const { parent, paths, viewBox, box, name } = fields
     const container = at.node(parent, "parent")
     const into = container.id
     const { x, y, scale } = placement(at, viewBox, box)

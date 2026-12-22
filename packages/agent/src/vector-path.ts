@@ -70,7 +70,7 @@ function extrema(p: number, q: number, r: number, s: number) {
     })
 }
 
-function bounds(segments: readonly Segment[]): Box | undefined {
+export function bounds(segments: readonly Segment[]): Box | undefined {
   let x = Infinity,
     y = Infinity,
     right = -Infinity,
