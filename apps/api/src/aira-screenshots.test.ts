@@ -1,11 +1,11 @@
 import { randomBytes } from "node:crypto"
 
-import { airaBodyCap, airaTools, countryHeader, screenshotTokenCeiling } from "@airdesign/catalog"
+import { airaBodyCap, airaTools, countryHeader, screenshotTokenCeiling, type ModelMessage } from "@airdesign/catalog"
 import { bytesOf } from "@airdesign/doom"
 import { Client } from "pg"
 import { afterAll, beforeAll, expect, it } from "vitest"
 
-import { airaMaxTokens, airaSystem } from "./aira/aira.js"
+import { airaMaxTokens, airaMessages, airaSystem } from "./aira/aira.js"
 import { Replay } from "./testing/aira-replay.js"
 import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail, type Sql } from "./index.js"
@@ -85,9 +85,12 @@ it("sends a read's screenshot to the model, holds a screenshot's token ceiling a
   replay.play({ name: "turn.sse" })
   const turn = await ask(main, "POST", "/aira/turn", { deck, messages }, cookie, vietnam)
   expect(turn.status).toBe(200)
-  expect(replay.calls.at(-1)?.call).toMatchObject({ messages })
-  const words = bytesOf(JSON.stringify(messages)) - data.length + screenshotTokenCeiling
-  const input = bytesOf(airaSystem(deck)) + bytesOf(JSON.stringify(airaTools)) + words + 64
+  expect(replay.calls.at(-1)?.call).toMatchObject({ messages: airaMessages(deck, messages as readonly ModelMessage[]) })
+  const words =
+    bytesOf(JSON.stringify(airaMessages(deck, messages as readonly ModelMessage[]))) -
+    data.length +
+    screenshotTokenCeiling
+  const input = bytesOf(airaSystem) + bytesOf(JSON.stringify(airaTools)) + words + 64
   const held = await admin.query<{ ceiling: string }>("select ceiling from session.aira_turn where email = $1", [email])
   expect(Number(held.rows[0]?.ceiling)).toBe(input * 5_000 + airaMaxTokens * 20_000)
   const long = [

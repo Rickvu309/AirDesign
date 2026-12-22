@@ -13,7 +13,7 @@ const fakeKey = "test-key-not-real"
 const call: ModelCall = {
   model: airaModel,
   max_tokens: airaMaxTokens,
-  system: airaSystem("airadeck"),
+  system: airaSystem,
   tools: airaTools,
   messages: [
     { role: "user", content: "How should slide two open?" },

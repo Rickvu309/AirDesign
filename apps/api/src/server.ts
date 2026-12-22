@@ -39,7 +39,7 @@ import { DeckCache } from "./doom/deck-cache.js"
 import { DeckScreenshots } from "./doom/deck-screenshots.js"
 import { DeckFollowers } from "./doom/deck-followers.js"
 import type { Accepted, PostRoute, SignedJson } from "./platform/json-route.js"
-import { serveMcp, serveServerCard } from "./mcp/mcp.js"
+import { mcpSession, serveMcp, serveServerCard } from "./mcp/mcp.js"
 import { sameSecret } from "./platform/secrets.js"
 import { checkedResource, readUrl } from "./platform/resource.js"
 import { requireDomain, requireOrigin } from "./platform/start-origins.js"
@@ -318,11 +318,7 @@ async function mcpRoute(visit: Visit): Promise<void> {
     return
   }
   const at = now()
-  const session: Parameters<typeof serveMcp>[1] = {
-    agent: called.agentKey,
-    name: called.agentName,
-    mint: () => `${called.agentKey}-${mint()}`,
-  }
+  const session = mcpSession(called.agentKey, called.agentName, called.source, mint)
   await serveMcp(
     {
       ...agentHost({

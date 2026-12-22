@@ -1,6 +1,6 @@
 import { readdirSync } from "node:fs"
 
-import { callTool, guides, type Answer, type Session } from "@airdesign/agent"
+import { callTool, guide, guides, type Answer, type Session } from "@airdesign/agent"
 import { evalDeckId, memoryDecks, suite } from "@airdesign/agent/testing/evals"
 import { blocks, type Need, styles } from "@airdesign/taste"
 import { expect, it } from "vitest"
@@ -23,7 +23,7 @@ async function largestAnswers(kitPageNames: Iterable<string>): Promise<{
   const styleSizes: Record<string, number> = {}
   const skillDetails: SkillDetail[] = []
   let calls = 0
-  const session: Session = { agent: "eval", mint: () => `call${String((calls += 1))}` }
+  const session: Session = { agent: "eval", guided: true, mint: () => `call${String((calls += 1))}` }
   const call = async (decks: ReturnType<typeof memoryDecks>, name: string, raw: unknown) => {
     const answer = await callTool(name, raw, session, decks)
     const size = sizeOf(answer)
@@ -160,6 +160,19 @@ it("keeps the largest answer of each tool on the eval decks under its stated siz
       size,
       `${tool} over its ${String(stated)}-byte cap${tool in capReasons ? `: ${capReasons[tool]}` : ""}`,
     ).toBeLessThanOrEqual(stated)
+  }
+})
+
+const carriedCap = 64_000
+
+it("keeps the guides an outside agent gets at once, in one answer, under their stated size", async () => {
+  const decks = memoryDecks(() => suite[0]!.task.deck())
+  const outside: Session = { agent: "outside", mint: () => "carried" }
+  const carried = ["air-mode", "new-deck", "execute", "look"]
+  for (const name of carried) {
+    const answer = await callTool("airdesign_read_skill", { name }, outside, decks)
+    for (const each of carried) expect(answer.fields.text, name).toContain(guide(each)!.markdown)
+    expect(sizeOf(answer), name).toBeLessThanOrEqual(carriedCap)
   }
 })
 

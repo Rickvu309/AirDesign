@@ -2,6 +2,7 @@ import { guide, guides, offeredStyles, style, styleText } from "@airdesign/taste
 import { describe, expect, it } from "vitest"
 
 import { callTool, type DeckHost, type Session } from "./index.js"
+import { carriedGuides, carriedNote, carriedPages } from "./instructions.js"
 import { getStyleTool, readSkillTool } from "./skill-tools.js"
 import { memoryDecks, started } from "./testing/memory-decks.js"
 
@@ -209,11 +210,23 @@ describe("airdesign_read_skill and airdesign_get_style", () => {
   })
 
   it("opens a guide by a lenient name", () => {
-    expect(readSkillTool({ name: " execute.md " }).fields).toEqual({
+    expect(readSkillTool({ name: " execute.md " }, false).fields).toEqual({
       ok: true,
       name: "execute",
       text: guide("execute")!.markdown,
       note: "Skill execute.",
     })
+  })
+
+  it("hands an outside agent every guide a deck needs when it reads one of them, and one guide otherwise", () => {
+    for (const name of carriedGuides) {
+      expect(readSkillTool({ name }, true).fields).toEqual({
+        ok: true,
+        name,
+        text: carriedPages(),
+        note: `Skill ${name}. ${carriedNote}`,
+      })
+    }
+    expect(readSkillTool({ name: "compose" }, true).fields).toMatchObject({ text: guide("compose")!.markdown })
   })
 })

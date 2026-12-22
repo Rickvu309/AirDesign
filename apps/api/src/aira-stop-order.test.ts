@@ -1,12 +1,12 @@
 import { randomBytes } from "node:crypto"
 import { request } from "node:http"
 
-import { airaTools, countryHeader } from "@airdesign/catalog"
+import { airaTools, countryHeader, type ModelMessage } from "@airdesign/catalog"
 import { bytesOf } from "@airdesign/doom"
 import { Client } from "pg"
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest"
 
-import { airaMaxTokens, airaSystem } from "./aira/aira.js"
+import { airaMaxTokens, airaMessages, airaSystem } from "./aira/aira.js"
 import { Closing } from "./aira/aira-closing.js"
 import { Replay } from "./testing/aira-replay.js"
 import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
@@ -15,7 +15,7 @@ import { DeckListen, openPool, type Mail } from "./index.js"
 
 const vietnam = { [countryHeader]: "VN" }
 const deck = "airadeck"
-const asked = [{ role: "user", content: "How should slide two open?" }]
+const asked: readonly ModelMessage[] = [{ role: "user", content: "How should slide two open?" }]
 const turnCharge = 3_808_000
 const wednesday = Date.UTC(2026, 10, 11, 12)
 
@@ -133,7 +133,8 @@ async function turnsOf(email: string) {
 }
 
 function reserveOf(): number {
-  const input = bytesOf(airaSystem(deck)) + bytesOf(JSON.stringify(airaTools)) + bytesOf(JSON.stringify(asked)) + 64
+  const input =
+    bytesOf(airaSystem) + bytesOf(JSON.stringify(airaTools)) + bytesOf(JSON.stringify(airaMessages(deck, asked))) + 64
   return input * 5_000 + airaMaxTokens * 20_000
 }
 

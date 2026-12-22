@@ -1,7 +1,7 @@
 import { guide } from "@airdesign/taste"
 import { expect, it } from "vitest"
 
-import { instructions } from "./index.js"
+import { carriedGuides, carriedInstructions, carriedPages, instructions } from "./instructions.js"
 
 it("guides agents through slide edits with execute, without the old tools or linked templates", () => {
   expect(instructions).toContain("airdesign_execute")
@@ -10,15 +10,24 @@ it("guides agents through slide edits with execute, without the old tools or lin
   expect(instructions).not.toMatch(/Chart a series|clustered-chart|kind component|grammar 1/)
 })
 
-it("sends the agent to air-mode before it designs, and the guide opens", () => {
-  const line = instructions
-    .split("\n")
-    .find((each) => each.includes("airdesign_read_skill") && each.includes("`air-mode`"))
-  expect(line).toContain("Before designing, read the `air-mode` guide with airdesign_read_skill")
+it("sends an outside agent to air-mode once, which brings every guide a deck needs", () => {
+  expect(instructions).toContain(
+    "Before designing, read `air-mode` with airdesign_read_skill: it brings every guide a deck needs at once.",
+  )
+  expect(instructions).not.toContain("Read the `execute` guide")
   expect(guide("air-mode")?.markdown).toContain("# Air mode")
 })
 
-it("calls the execute reference a guide and reserves skill for the tool name", () => {
-  expect(instructions).toContain("`execute` guide")
+it("names guides as guides and reserves skill for the tool name", () => {
   expect(instructions).not.toMatch(/\bskills?\b/i)
+  expect(carriedInstructions().split("<guide")[0]).not.toMatch(/\bskills?\b/i)
+})
+
+it("carries air-mode, the deck playbook, execute and look word for word from the guide files", () => {
+  expect(carriedGuides).toEqual(["air-mode", "new-deck", "execute", "look"])
+  for (const name of carriedGuides)
+    expect(carriedPages()).toContain(`<guide name="${name}">\n${guide(name)!.markdown}\n</guide>`)
+  expect(carriedInstructions()).toContain("`air-mode`, `new-deck`, `execute` and `look` follow in full")
+  expect(carriedInstructions()).toContain(carriedPages())
+  expect(carriedInstructions()).not.toContain("Start with airdesign_get_app_state")
 })

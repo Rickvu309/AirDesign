@@ -4,12 +4,12 @@ import { once } from "node:events"
 import { request } from "node:http"
 import type { Socket } from "node:net"
 
-import { airaTools, countryHeader, doomRoutes } from "@airdesign/catalog"
+import { airaTools, countryHeader, doomRoutes, type ModelMessage } from "@airdesign/catalog"
 import { bytesOf } from "@airdesign/doom"
 import { Client } from "pg"
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest"
 
-import { airaMaxTokens, airaSystem, settleTurn } from "./aira/aira.js"
+import { airaMaxTokens, airaMessages, airaSystem, settleTurn } from "./aira/aira.js"
 import { Closing } from "./aira/aira-closing.js"
 import { Replay } from "./testing/aira-replay.js"
 import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
@@ -17,7 +17,7 @@ import { DeckListen, openPool, type Mail, type Sql } from "./index.js"
 
 const vietnam = { [countryHeader]: "VN" }
 const deck = "airadeck"
-const asked = [{ role: "user", content: "How should slide two open?" }]
+const asked: readonly ModelMessage[] = [{ role: "user", content: "How should slide two open?" }]
 const turnCharge = 3_808_000
 const stoppedCharge = 412 * 4_000 + airaMaxTokens * 20_000 + 200 * 5_000 + 100 * 200
 const wednesday = Date.UTC(2026, 10, 11, 12)
@@ -168,7 +168,8 @@ async function closedAt(email: string, spent: number, outcome: string): Promise<
 }
 
 function reserveOf(): number {
-  const input = bytesOf(airaSystem(deck)) + bytesOf(JSON.stringify(airaTools)) + bytesOf(JSON.stringify(asked)) + 64
+  const input =
+    bytesOf(airaSystem) + bytesOf(JSON.stringify(airaTools)) + bytesOf(JSON.stringify(airaMessages(deck, asked))) + 64
   return input * 5_000 + airaMaxTokens * 20_000
 }
 

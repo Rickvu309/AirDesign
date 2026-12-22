@@ -86,8 +86,10 @@ it("records what an outside agent gets for every probe", { timeout: 1_800_000 },
     for (const name of names(probe.over!)) {
       const asked = filled(probe.args, name) as Readonly<Record<string, unknown>>
       const args = probe.deck === true ? { deck: evalDeckId, ...asked } : asked
-      const answer = await record(`${probe.tool} ${JSON.stringify(asked)}`, probe.tool, args)
-      if (probe.over === "guides") guideBytes[name] = doom.bytesOf(JSON.stringify(asSent(answer)))
+      await record(`${probe.tool} ${JSON.stringify(asked)}`, probe.tool, args)
+      if (probe.over !== "guides") continue
+      const alone = await callTool(probe.tool, args, { ...session, guided: true }, fresh())
+      guideBytes[name] = doom.bytesOf(JSON.stringify(asSent(alone)))
     }
   }
   for (const [index, row] of suite.entries()) {

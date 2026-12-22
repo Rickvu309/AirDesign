@@ -13,11 +13,12 @@ import {
   readTurn,
   type AiraRunContext,
   type ModelInput,
+  type ModelMessage,
   type ModelTool,
   type ReplyBlock,
 } from "@airdesign/catalog"
 import { bytesOf } from "@airdesign/doom"
-import { instructions } from "@airdesign/agent"
+import { carriedInstructions } from "@airdesign/agent"
 import { allowance, usage } from "@airdesign/usage"
 import { airaOffered, capOf, hostedLimits, type AiraLimits } from "./aira-limits.js"
 import { ceilingRefusal, sharedSpend } from "./shared-spend.js"
@@ -59,8 +60,17 @@ const airaPlanning = `Work like a senior designer who ships. For a new deck or s
 const airaConversation = `A message may include a "Selected edit target (stable IDs)" block for the instruction that follows. Edit only those slide IDs, or only the listed layer IDs when present, unless the person explicitly asks for a wider scope. Use the IDs even if slides have moved. If a target is gone, say so and leave other slides and layers alone. A later instruction can supply its own target.
 Use ${airaAskTool.name} by itself, at most once per request, only when the answer would materially change the work and you cannot infer it from the brief or deck. Ask one question with two to four short options. If the person delegates the decision or no question is needed, use your judgment.`
 
-export function airaSystem(deck: string): string {
-  return `${airaRole}\n\n${airaPlanning}\n\n${airaConversation}\n\nThe deck for this conversation is ${deck}.\n\n${instructions}`
+export const airaSystem = `${airaRole}\n\n${airaPlanning}\n\n${airaConversation}\n\n${carriedInstructions()}`
+
+export function airaMessages(deck: string, messages: readonly ModelMessage[]): readonly ModelMessage[] {
+  const [first, ...rest] = messages
+  if (first?.role !== "user") return messages
+  const named = { type: "text" as const, text: `The deck for this conversation is ${deck}.` }
+  const content =
+    typeof first.content === "string"
+      ? [named, { type: "text" as const, text: first.content }]
+      : [named, ...first.content]
+  return [{ role: "user", content }, ...rest]
 }
 
 export type ModelCall = {
@@ -423,9 +433,9 @@ export async function airaTurn(
       { ...settings, key: settings.key, secret: settings.secret },
       account,
       {
-        messages: parsed.messages,
+        messages: airaMessages(parsed.deck, parsed.messages),
         ...(runContext === undefined ? {} : { runContext }),
-        system: airaSystem(parsed.deck),
+        system: airaSystem,
         tools: airaTools,
         effort: settings.effort ?? airaEffort,
       },

@@ -12,6 +12,7 @@ import { undoRunTool } from "./undo-tool.js"
 export type Session = {
   readonly agent: string
   readonly name?: string
+  readonly guided?: boolean
   readonly mint: () => string
   once?: string | undefined
   said?: ReturnType<typeof person.said>
@@ -51,7 +52,7 @@ async function toolCall(
       return told(result.ok, result)
     }
     case "read_skill":
-      return readSkillTool(raw)
+      return readSkillTool(raw, session.guided !== true)
     case "get_style":
       return getStyleTool(raw)
     case "execute":
