@@ -160,6 +160,12 @@ describe("the product list", () => {
     expect(error.message).toContain("such as 62")
   })
 
+  it("refuses a price with too many decimals on a later row, naming that product", () => {
+    const error = refusal({ unit: "Million VND", items: [sofa, { ...rug, price: 0.000001 }] })
+    expect(error.field).toBe("items")
+    expect(error.message).toContain("Wool rug")
+  })
+
   it("refuses a room the items never name", () => {
     const error = refusal({ unit: "Million VND", rooms: ["Hall"], items: [sofa] })
     expect(error.field).toBe("rooms")

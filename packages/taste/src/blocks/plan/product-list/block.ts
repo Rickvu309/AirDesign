@@ -153,13 +153,14 @@ function moneyWords(value: Money, digits: number): string {
 }
 
 function roomsOf({ items: given, unit }: ListProps) {
-  const digits = Math.max(0, ...given.flatMap(({ price }) => (typeof price === "number" ? [decimalsOf(price)] : [])))
+  const prices = given.map(({ name, price }) => amountOf(name.trim(), "price", price, unit))
+  const digits = Math.max(0, ...prices.map((price) => (price === undefined ? 0 : decimalsOf(price))))
   const shown = 10n ** BigInt(digits)
   const named = new Map<string, Line[]>()
-  for (const item of given) {
+  for (const [at, item] of given.entries()) {
     const name = item.name.trim()
     const quantity = amountOf(name, "quantity", item.quantity, unit)!
-    const price = amountOf(name, "price", item.price, unit)
+    const price = prices[at]
     const cost = price === undefined ? undefined : roundTo(cents(quantity) * cents(price), hundred * hundred, shown)
     const room = item.room.trim()
     const lines = named.get(room) ?? []
