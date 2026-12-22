@@ -1,8 +1,8 @@
-import { BlockPropertyError, icon, items, text, keysOf, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, icon, items, text, keysOf, counts } from "../../../tree/index.js"
 import { type Child, columnFrame, gridFrame, originBox } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
-const rules = counts({ most: 4 })
+const rules = counts({ fewest: 2, most: 4, listed: 8 })
 
 const refuse = (field: string, note: string): never => {
   throw new BlockPropertyError(field, `message-with-support: ${note}`)
@@ -35,7 +35,9 @@ export const messageWithSupport = defineBlock({
         { heading: "Similar costs", body: "Rents and wages come within 5% of what our Nordic stores pay", icon: "" },
         { heading: "Ready supply", body: "Our Hamburg depot can reach every Benelux store within one day", icon: "" },
       ],
-      { min: 2, max: rules.most },
+      { min: 1, max: rules.listed },
+      [],
+      `${String(rules.fewest)} to ${String(rules.most)} read best`,
     ),
   },
   variants: [],
@@ -46,28 +48,50 @@ export const messageWithSupport = defineBlock({
     if (unnamed !== -1) refuse("supports", `give support ${String(unnamed + 1)} a heading of one to three words`)
     const bodies = supports.filter(({ body }) => body.trim() !== "").length
     if (bodies !== 0 && bodies !== supports.length)
-      refuse("supports", "give every support a body, or leave every body empty, so the columns stay level")
+      advise(
+        "supports",
+        "block-form",
+        "some supports have a body and some do not, so the cards look uneven. Give every support a body, or none.",
+      )
     const icons = supports.map(({ icon: name }) => name.trim()).filter((name) => name !== "")
     if (icons.length !== 0 && icons.length !== supports.length)
-      refuse("supports", "give every support an icon, or none, so the columns keep the same parts")
+      advise(
+        "supports",
+        "block-form",
+        "some supports have an icon and some do not, so the headings do not line up. Give every support an icon, or none.",
+      )
     const unknown = icons.find((name) => !iconName.accepts(name))
     if (unknown !== undefined) refuse("supports", `${JSON.stringify(unknown)} is no icon name; ${iconName.type}`)
-    if (new Set(icons.map(setOf)).size > 1) refuse("supports", "take every icon from one icon set")
+    if (new Set(icons.map(setOf)).size > 1)
+      advise("supports", "block-form", "the icons come from more than one icon set. Take every icon from one set.")
+    if (supports.length < rules.fewest)
+      advise(
+        "supports",
+        "block-count",
+        `one support is thin backing for a message; it reads best with ${String(rules.fewest)} to ${String(rules.most)}. Add another, or put the message and its support in a statement block.`,
+      )
+    if (supports.length > rules.most)
+      advise(
+        "supports",
+        "block-count",
+        `${String(supports.length)} supports are more than the ${String(rules.most)} a message reads well with. Group them, or use a list.`,
+      )
+    const columns = supports.length > rules.most ? Math.ceil(supports.length / 2) : supports.length
     const inset = "{inset.card}"
     const column = (gap: `{${string}}`, padding: `{${string}}` | 0) =>
       ({ mode: "column", gap, padding: { t: padding, r: padding, b: padding, l: padding }, align: "top-left" }) as const
     const keys = keysOf(supports.map(({ heading }) => heading))
-    const children: Child[] = supports.map(({ heading, body }, at) => {
+    const children: Child[] = supports.map(({ heading, body, icon: symbol }, at) => {
       const title = kit.part("header", { name: "Heading", text: heading, size: "minor", lines: headingLines[form] })
       const top: Child =
-        icons.length === 0
+        symbol.trim() === ""
           ? title
           : {
               type: "frame",
               name: "Header",
               props: { sizing: { w: "fill", h: "hug" }, layout: column("{gap.related}", 0) },
               children: [
-                kit.part("icon-badge", { name: "Icon", icon: icons[at]!, size: "small", emphasis: "emphasised" }),
+                kit.part("icon-badge", { name: "Icon", icon: symbol.trim(), size: "small", emphasis: "emphasised" }),
                 title,
               ],
             }
@@ -75,7 +99,7 @@ export const messageWithSupport = defineBlock({
         "card",
         { name: `Support: ${keys[at]!}`, corners: "round" },
         {
-          cell: { row: 0, col: at },
+          cell: { row: Math.floor(at / columns), col: at % columns },
           sizing: { w: "fill", h: "fill" },
           layout: column("{space.400}", inset),
           children: [
@@ -96,8 +120,8 @@ export const messageWithSupport = defineBlock({
           "Supports",
           {
             sizing: { w: "fill", h: "hug" },
-            columns: supports.map(() => ({ fr: 1 })),
-            rows: ["hug"],
+            columns: Array.from({ length: columns }, () => ({ fr: 1 })),
+            rows: Array.from({ length: Math.ceil(supports.length / columns) }, () => "hug" as const),
             gap: "{space.400}",
           },
           children,

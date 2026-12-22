@@ -1,4 +1,4 @@
-import { BlockPropertyError, filled, text, counts } from "../../../tree/index.js"
+import { advise, filled, text, counts } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { columnFrame, noPadding, originBox } from "../../../tree/index.js"
 
@@ -37,14 +37,16 @@ export const definition = defineBlock({
   build: ({ term, spelled, meaning, source }, kit, form) => {
     const said = meaning.trim()
     if (!sentence.test(said))
-      throw new BlockPropertyError(
+      advise(
         "meaning",
-        "definition: write the meaning as one or two complete sentences, starting with a capital and ending with a full stop.",
+        "block-form",
+        "the meaning is not a complete sentence. Write one or two, starting with a capital and ending with a full stop.",
       )
     if (wordsIn(said) > rules.words)
-      throw new BlockPropertyError(
+      advise(
         "meaning",
-        "definition: cut the meaning to about forty words: what kind of thing it is and what sets it apart. Move examples to the speaker notes or the next slide.",
+        "block-words",
+        `the meaning has ${String(wordsIn(said))} words, and a definition reads best at about 40 or fewer. Keep what kind of thing it is and what sets it apart, and move examples to the presenter notes or the next slide.`,
       )
     const borrowed = source.trim().replace(sourcePrefix, "")
     const working = () =>

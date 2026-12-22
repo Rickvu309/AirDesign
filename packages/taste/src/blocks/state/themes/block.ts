@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Item, items, keysOf, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, type Item, items, keysOf, counts } from "../../../tree/index.js"
 import { type Child, columnFrame, gridFrame, originBox } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
@@ -12,9 +12,17 @@ const refuse = (note: string): never => {
 }
 
 function checked(themes: readonly Theme[]): readonly Theme[] {
-  if (themes.length < rules.fewest || themes.length > rules.most)
-    refuse(
-      `give two to six themes, three or four by default, not ${String(themes.length)}. ${themes.length < rules.fewest ? "One finding is a statement or a customer-quote block." : "Group related themes, or split them by audience across slides."}`,
+  if (themes.length < rules.fewest)
+    advise(
+      "themes",
+      "block-count",
+      `one theme makes a thin block; it reads best with ${String(rules.fewest)} to ${String(rules.most)}. Put one finding in a statement or a customer-quote block.`,
+    )
+  if (themes.length > rules.most)
+    advise(
+      "themes",
+      "block-count",
+      `${String(themes.length)} themes are more than the ${String(rules.most)} a slide reads well with. Group related themes, or split them by audience across slides.`,
     )
   themes.forEach(({ theme, quote, by, raised = "" }, at) => {
     const n = String(at + 1)
@@ -26,8 +34,10 @@ function checked(themes: readonly Theme[]): readonly Theme[] {
     if (quote.trim() !== "" && by.trim() === "")
       refuse(`say who gave theme ${n}'s quote, as a role or a group, never a private person's name`)
     if (wordsIn(quote) > rules.quoteWords)
-      refuse(
-        `theme ${n}'s quote runs past about thirty words. Edit it to the passage that makes the point and mark cuts with an ellipsis.`,
+      advise(
+        `themes.${String(at)}.quote`,
+        "block-words",
+        `theme ${n}'s quote has ${String(wordsIn(quote))} words, and one reads best at about thirty. Edit it to the passage that makes the point, with an ellipsis (…) for any gap.`,
       )
   })
   return themes

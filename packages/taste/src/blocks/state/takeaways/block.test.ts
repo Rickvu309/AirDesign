@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 
 import { block, blocks, formats, problemRules, style, styles, variablesOf } from "../../../index.js"
 import { sampleOf } from "../../../testing/samples.js"
+import { drawnNotes, noted, saysOf } from "../../../testing/drawn-notes.js"
 
 const estimate = doom.measureWith({})
 const least = blocks().find(({ name }) => name === "takeaways")!.minimum.w
@@ -135,25 +136,49 @@ describe("the takeaways", () => {
   it("takes six to nine points with leads only", () => {
     const leads = ["Sales rose 8%", "Margins held", "Churn fell", "Costs fell 6%", "Stock turns rose", "Returns fell"]
     expect(drawn({ points: leads.map((lead) => point(lead)) }).problems).toEqual([])
-    expect(refusal({ points: leads.map((lead) => point(lead, "A fact")) })).toMatchObject({
-      field: "points",
-      message: expect.stringContaining("leads only"),
-    })
+    expect(drawnNotes("takeaways", { points: leads.map((lead) => point(lead)) }).notes).toEqual([])
   })
 
-  it("refuses fewer than three points, more than nine, and a lead past twenty words, saying what to do", () => {
-    expect(refusal({ points: [point("One"), point("Two")] })).toMatchObject({
-      field: "points",
-      message: expect.stringContaining("statement block"),
-    })
-    expect(refusal({ points: Array.from({ length: 10 }, (_, at) => point(`Point ${String(at)}`)) })).toMatchObject({
-      field: "points",
-      message: expect.stringContaining("two slides"),
-    })
-    const long = "word ".repeat(21).trim()
-    expect(refusal({ points: [point("One"), point(long), point("Three")] })).toMatchObject({
-      field: "points",
-      message: expect.stringContaining("point 2"),
-    })
+  it("refuses no points and a point with no lead", () => {
+    expect(refusal({ points: [] })).toMatchObject({ field: "points" })
+    expect(refusal({ points: [point("One"), point(" "), point("Three")] }).message).toContain("lead")
+  })
+
+  it("adds no note to its own sample", () => {
+    expect(drawnNotes("takeaways", {}).notes).toEqual([])
+  })
+
+  it.each([
+    ["two points", { points: [point("One"), point("Two")] }, [noted("points", "block-count", "statement block")]],
+    [
+      "ten points",
+      { points: Array.from({ length: 10 }, (_, at) => point(`Point ${String(at)}`)) },
+      [noted("points", "block-count", "10 points")],
+    ],
+    [
+      "a lead past twenty words",
+      { points: [point("One"), point("word ".repeat(21).trim()), point("Three")] },
+      [noted("points.1.lead", "block-words", "21 words")],
+    ],
+    [
+      "six points with support",
+      { points: Array.from({ length: 6 }, (_, at) => point(`Point ${String(at)}`, "A fact")) },
+      [noted("points", "block-form", "6 points with support")],
+    ],
+  ])("notes %s and draws it", (_, props, expected) => {
+    const { notes, problems } = drawnNotes("takeaways", props)
+    expect(saysOf(notes, expected)).toEqual(expected)
+    expect(problems).toEqual([])
+  })
+
+  it("sets points past one column's height in two columns, read down then across", () => {
+    const leads = ["Sales rose 8%", "Margins held", "Churn fell", "Costs fell 6%", "Stock turns rose", "Returns fell"]
+    const { layer, problems } = drawn({ points: leads.map((lead) => point(lead, "A fact")) })
+    const [first, second, , fourth] = leads.map((lead) => layer(`Takeaway: ${lead}`).box)
+    expect(second!.x).toBe(first!.x)
+    expect(second!.y).toBeGreaterThan(first!.y)
+    expect(fourth!.y).toBe(first!.y)
+    expect(fourth!.x).toBeGreaterThan(first!.x + first!.w)
+    expect(problems).toEqual([])
   })
 })

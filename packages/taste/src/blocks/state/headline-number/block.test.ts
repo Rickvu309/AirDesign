@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, BlockPropertyError, formats, styles } from "../../../index.js"
+import { drawnNotes, noted, saysOf } from "../../../testing/drawn-notes.js"
 
 const { theme } = styles.find(({ id }) => id === "house")!
 const { size } = formats[0]!
@@ -36,9 +37,25 @@ describe("the headline-number block", () => {
     expect(words).toBeUndefined()
   })
 
-  it("refuses a value with no figure and words past one line, naming the prop", () => {
-    expect(refused({ value: "Most" })).toBe("value")
-    expect(refused({ words: Array.from({ length: 21 }, () => "word").join(" ") })).toBe("words")
+  it("refuses an empty value, naming the prop, and words too long for the column", () => {
+    expect(refused({ words: Array.from({ length: 80 }, () => "word").join(" ") })).toBe("box")
     expect(refused({ value: "" })).toBe("value")
+  })
+
+  it("adds no note to its own sample", () => {
+    expect(drawnNotes("headline-number", {}).notes).toEqual([])
+  })
+
+  it.each([
+    ["a value with no digit", { value: "Half" }, [noted("value", "block-form", "no digit")]],
+    [
+      "words past one line",
+      { words: Array.from({ length: 24 }, () => "in").join(" ") },
+      [noted("words", "block-words", "24 words")],
+    ],
+  ])("notes %s and draws it", (_, props, expected) => {
+    const { notes, problems } = drawnNotes("headline-number", props)
+    expect(saysOf(notes, expected)).toEqual(expected)
+    expect(problems).toEqual([])
   })
 })

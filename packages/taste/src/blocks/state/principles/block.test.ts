@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest"
 
 import { BlockPropertyError, block, formats, styles } from "../../../index.js"
 import { drawn } from "../../../testing/drawn-chart.js"
+import { drawnNotes, noted, saysOf } from "../../../testing/drawn-notes.js"
 
 const { theme } = styles[0]!
 const { size } = formats[0]!
@@ -49,18 +50,34 @@ describe("principles", () => {
     const drawing = drawn("principles", { principles: [three[0]!, points], marker: "plain" })
     expect(drawing.has("Number: Keep one van per route")).toBe(false)
     expect(drawing.text("Explanation: Keep one van per route").paras).toHaveLength(3)
-    const four = principle("Keep one van per route", "One\nTwo\nThree\nFour")
-    expect(refusal({ principles: [three[0]!, four] }).message).toContain("three short points")
   })
 
-  it("refuses one principle, ten, a name past six words and a name with no explanation", () => {
-    expect(refusal({ principles: [three[0]!] }).message).toContain("statement")
+  it("refuses a name with no explanation, and ten rows only for their height", () => {
     expect(
-      refusal({ principles: Array.from({ length: 10 }, (_, at) => principle(`Rule ${String(at)}`)) }).message,
-    ).toContain("split them by area")
-    expect(
-      refusal({ principles: [three[0]!, principle("Always serve the nearest depot first in town")] }).message,
-    ).toContain("six words")
+      refusal({ principles: Array.from({ length: 10 }, (_, at) => principle(`Rule ${String(at)}`)) }),
+    ).toMatchObject({ field: "box", message: expect.stringMatching(/needs \d+ px of height/) })
     expect(refusal({ principles: [three[0]!, principle("Keep one van", "")] })).toMatchObject({ field: "principles" })
+  })
+
+  it("adds no note to its own sample", () => {
+    expect(drawnNotes("principles", {}).notes).toEqual([])
+  })
+
+  it.each([
+    ["one principle", { principles: [three[0]!] }, [noted("principles", "block-count", "statement block")]],
+    [
+      "a name past six words",
+      { principles: [three[0]!, principle("Always serve the nearest depot first in town")] },
+      [noted("principles.1.name", "block-words", "8 words")],
+    ],
+    [
+      "a fourth point",
+      { principles: [three[0]!, principle("Keep one van", "One\nTwo\nThree\nFour")] },
+      [noted("principles.1.explanation", "block-count", "4 points")],
+    ],
+  ])("notes %s and draws it", (_, props, expected) => {
+    const { notes, problems } = drawnNotes("principles", props)
+    expect(saysOf(notes, expected)).toEqual(expected)
+    expect(problems).toEqual([])
   })
 })

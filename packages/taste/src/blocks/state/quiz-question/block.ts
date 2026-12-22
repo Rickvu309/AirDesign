@@ -1,9 +1,9 @@
-import { BlockPropertyError, choice, filled, keysOf, list, text, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, choice, filled, keysOf, list, text, counts, quote } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { columnFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
 
-const letters = ["A", "B", "C", "D", "E"] as const
-const rules = counts({ fewest: 3, inputLimit: 20 })
+const letters = ["A", "B", "C", "D", "E", "F"] as const
+const rules = counts({ fewest: 3, most: 5, inputLimit: 20 })
 const negative = /\b(?:not|except|never)\b/giu
 const strongOrNegative = /\*\*[^*]+\*\*|__[^_]+__|\b(?:not|except|never)\b/giu
 
@@ -28,21 +28,38 @@ export const quizQuestion = defineBlock({
     if (alternatives.length > letters.length)
       throw new BlockPropertyError(
         "alternatives",
-        "quiz-question: give up to five alternatives. Cut weak choices or split the assessment into separate questions.",
+        "quiz-question: give up to six alternatives; the letters run from A to F. Cut weak choices or split the assessment into separate questions.",
       )
-    if (mode === "binary" ? alternatives.length !== 2 : alternatives.length < rules.fewest)
+    if (mode === "binary" ? alternatives.length !== 2 : alternatives.length < 2)
       throw new BlockPropertyError(
         "alternatives",
         mode === "binary"
           ? "quiz-question: give exactly two choices for a binary prompt."
-          : "quiz-question: give at least three plausible alternatives.",
+          : "quiz-question: give at least two alternatives to choose between.",
       )
     const choices = alternatives.map((item) => item.trim().replace(/\s+/gu, " "))
-    if (choices.some((item) => item === "" || /\b(?:all|none) of the above\b/iu.test(item)))
-      throw new BlockPropertyError(
+    if (choices.includes(""))
+      throw new BlockPropertyError("alternatives", "quiz-question: give each alternative its answer text.")
+    if (mode !== "binary" && choices.length < rules.fewest)
+      advise(
         "alternatives",
-        "quiz-question: give each alternative its own independent answer text.",
+        "block-count",
+        `two alternatives make an easy guess; a multiple choice question reads best with ${String(rules.fewest)} to ${String(rules.most)}. Add a plausible one, or set mode to binary.`,
       )
+    if (choices.length > rules.most)
+      advise(
+        "alternatives",
+        "block-count",
+        `${String(choices.length)} alternatives are more than the ${String(rules.most)} a question reads well with. Cut weak choices, or split the assessment into separate questions.`,
+      )
+    choices.forEach((option, at) => {
+      if (/\b(?:all|none) of the above\b/iu.test(option))
+        advise(
+          `alternatives.${String(at)}`,
+          "block-form",
+          `${quote(option)} depends on the other choices, so it tests elimination more than understanding. Give each alternative its own independent answer.`,
+        )
+    })
     if (new Set(choices.map((option) => option.toLowerCase())).size !== choices.length)
       throw new BlockPropertyError("alternatives", "quiz-question: give each alternative a different answer.")
     if (answerKey !== "" && letters.indexOf(answerKey) >= choices.length)

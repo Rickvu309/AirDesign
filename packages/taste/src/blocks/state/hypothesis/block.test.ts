@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest"
 
 import { BlockPropertyError, block, formats, styles } from "../../../index.js"
 import { drawn } from "../../../testing/drawn-chart.js"
+import { drawnNotes, noted, saysOf } from "../../../testing/drawn-notes.js"
 
 const { theme } = styles[0]!
 const { size } = formats[0]!
@@ -36,15 +37,36 @@ describe("hypothesis", () => {
     expect(drawing.text("Rated").chars).toBe("Not yet tested")
   })
 
-  it("refuses a question, a status off the set, eight hypotheses and a claim past twenty words", () => {
-    expect(refusal({ hypotheses: [claim("Do members spend more?")] }).message).toContain("not a question")
+  it("refuses a blank hypothesis and a status off the set", () => {
+    expect(refusal({ hypotheses: [claim(" ")] }).message).toContain("state hypothesis 1")
     expect(refusal({ hypotheses: [claim("Members spend more", "", "Likely")] }).message).toContain(
       "Supported or Rejected",
     )
-    expect(
-      refusal({ hypotheses: Array.from({ length: 8 }, (_, at) => claim(`Claim ${String(at)}`)) }).message,
-    ).toContain("issue-tree")
-    const long = Array.from({ length: 21 }, () => "word").join(" ")
-    expect(refusal({ hypotheses: [claim(long)] }).message).toContain("one claim")
+  })
+
+  it("adds no note to its own sample", () => {
+    expect(drawnNotes("hypothesis", {}).notes).toEqual([])
+  })
+
+  it.each([
+    [
+      "a question",
+      { hypotheses: [claim("Do members spend more?")] },
+      [noted("hypotheses.0.hypothesis", "block-form", "is a question")],
+    ],
+    [
+      "eight hypotheses",
+      { hypotheses: Array.from({ length: 8 }, (_, at) => claim(`Claim ${String(at)}`)) },
+      [noted("hypotheses", "block-count", "8 hypotheses")],
+    ],
+    [
+      "a claim past twenty words",
+      { hypotheses: [claim("word ".repeat(30).trim())] },
+      [noted("hypotheses.0.hypothesis", "block-words", "30 words")],
+    ],
+  ])("notes %s and draws it", (_, props, expected) => {
+    const { notes, problems } = drawnNotes("hypothesis", props)
+    expect(saysOf(notes, expected)).toEqual(expected)
+    expect(problems).toEqual([])
   })
 })

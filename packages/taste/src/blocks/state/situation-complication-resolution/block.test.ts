@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 
 import { BlockPropertyError, block, formats, styles } from "../../../index.js"
 import { drawn } from "../../../testing/drawn-chart.js"
+import { drawnNotes, noted, saysOf } from "../../../testing/drawn-notes.js"
 
 const { theme } = styles[0]!
 const { size } = formats[0]!
@@ -43,12 +44,29 @@ describe("situation, complication, resolution", () => {
     expect([formOf(1680), formOf(1248), formOf(1000), formOf(752)]).toEqual(["across", "across", "down", "down"])
   })
 
-  it("refuses the framework's own names as labels and a situation past two sentences", () => {
-    expect(refusal({ situationLabel: "Situation" })).toMatchObject({ field: "situationLabel" })
-    expect(refusal({ resolutionLabel: "R:" })).toMatchObject({ field: "resolutionLabel" })
-    expect(refusal({ situation: "We sell in 40 stores. Sales grew 2%. Margins held." }).message).toContain(
-      "two sentences",
-    )
-    expect(refusal({ complication: "One\nTwo\nThree\nFour" }).message).toContain("three short points")
+  it("refuses a missing part", () => {
+    expect(refusal({ complication: " " })).toMatchObject({ field: "complication" })
+  })
+
+  it("adds no note to its own sample", () => {
+    expect(drawnNotes("situation-complication-resolution", {}).notes).toEqual([])
+  })
+
+  it.each([
+    [
+      "the framework's own name as a label",
+      { situationLabel: "Situation", resolutionLabel: "R:" },
+      [noted("situationLabel", "block-form", '"Situation"'), noted("resolutionLabel", "block-form", '"R:"')],
+    ],
+    [
+      "a situation past two sentences",
+      { situation: "We sell in 40 stores. Sales grew 2%. Margins held." },
+      [noted("situation", "block-words", "3 sentences")],
+    ],
+    ["a fourth point", { complication: "One\nTwo\nThree\nFour" }, [noted("complication", "block-count", "4 points")]],
+  ])("notes %s and draws it", (_, props, expected) => {
+    const { notes, problems } = drawnNotes("situation-complication-resolution", props)
+    expect(saysOf(notes, expected)).toEqual(expected)
+    expect(problems).toEqual([])
   })
 })

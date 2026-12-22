@@ -1,4 +1,14 @@
-import { itemOrder, type ListMarker, BlockPropertyError, filled, keysOf, text, counts } from "../../../tree/index.js"
+import {
+  itemOrder,
+  type ListMarker,
+  advise,
+  BlockPropertyError,
+  filled,
+  keysOf,
+  text,
+  counts,
+  quote,
+} from "../../../tree/index.js"
 import { type Child, columnFrame, noPadding, originBox } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -25,19 +35,22 @@ function checked(parts: readonly Part[]): readonly Part[] {
         `situation-complication-resolution: give the ${property}. Without all three parts this is a statement or a problem-and-solution block.`,
       )
     if (framework.test(label.trim()))
-      throw new BlockPropertyError(
+      advise(
         `${property}Label`,
-        `situation-complication-resolution: label the part with a plain role, such as "Today", "What has changed" or "What we propose", or with its own one-line message, never the framework's name`,
+        "block-form",
+        `${quote(label.trim())} is the framework's name, not something the audience needs. Label the part with a plain role, such as "Today", "What has changed" or "What we propose", or with its own one-line message.`,
       )
     if (linesOf(words).length > rules.points)
-      throw new BlockPropertyError(
+      advise(
         property,
-        `situation-complication-resolution: ${property} has more than three points. Keep three short points and move the detail to the slides that follow.`,
+        "block-count",
+        `the ${property} has ${String(linesOf(words).length)} points, more than the ${String(rules.points)} a part reads well with. Move the detail to the slides that follow.`,
       )
     if (!lead && linesOf(words).length === 1 && sentencesIn(words) > rules.setupSentences)
-      throw new BlockPropertyError(
+      advise(
         property,
-        `situation-complication-resolution: keep the ${property} to two sentences, the facts the next part depends on.`,
+        "block-words",
+        `the ${property} has ${String(sentencesIn(words))} sentences, and it reads best with ${String(rules.setupSentences)}. Keep the facts the next part depends on.`,
       )
   }
   return parts

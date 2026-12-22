@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, blocks, formats, problemRules, style, styles, variablesOf } from "../../../index.js"
+import { drawnNotes, noted, saysOf } from "../../../testing/drawn-notes.js"
 
 const estimate = doom.measureWith({})
 const least = blocks().find(({ name }) => name === "list")!.minimum.w
@@ -100,22 +101,43 @@ describe("the list", () => {
     expect(drawn({ heading: "" }).named("Heading")).toBeUndefined()
   })
 
-  it("refuses fewer than two items or more than seven, a third level and an empty item", () => {
-    expect(refusal({ items: ["Only one"] })).toMatchObject({
+  it("refuses no items and an empty item", () => {
+    expect(refusal({ items: [] })).toMatchObject({
       field: "items",
-      message: expect.stringContaining("statement"),
-    })
-    expect(refusal({ items: Array.from({ length: 8 }, (_, at) => `Item ${String(at)}`) })).toMatchObject({
-      field: "items",
-      message: expect.stringContaining("Group"),
-    })
-    expect(refusal({ marker: "number", items: ["Procurement\nFewer suppliers\n  - In Europe", "IT"] })).toMatchObject({
-      field: "items",
-      message: expect.stringContaining("third level"),
+      message: expect.stringContaining("at least one item"),
     })
     expect(refusal({ items: ["Procurement", "  "] })).toMatchObject({
       field: "items",
       message: expect.stringContaining("empty"),
     })
+  })
+
+  it("adds no note to its own sample", () => {
+    expect(drawnNotes("list", {}).notes).toEqual([])
+  })
+
+  it.each([
+    ["one item", { items: ["Only one"] }, [noted("items", "block-count", "statement block")]],
+    [
+      "eleven items",
+      { items: Array.from({ length: 11 }, (_, at) => `Item ${String(at)}`) },
+      [noted("items", "block-count", "11 items")],
+    ],
+    [
+      "a third level",
+      { marker: "number", items: ["Procurement\nFewer suppliers\n  - In Europe", "IT"] },
+      [noted("items.0", "block-form", '"In Europe" is a third level')],
+    ],
+  ])("notes %s and draws it", (_, props, expected) => {
+    const { notes, problems } = drawnNotes("list", props)
+    expect(saysOf(notes, expected)).toEqual(expected)
+    expect(problems).toEqual([])
+  })
+
+  it("keeps a third level a level deeper, and reads sub-points indented alike as one level", () => {
+    const levels = (items: readonly string[]) => itemsOf({ items }).paras.map(({ level }) => level ?? 0)
+    expect(levels(["Procurement\nFewer suppliers\n  - In Europe", "IT"])).toEqual([0, 1, 2, 0])
+    expect(levels(["Procurement\n  - Fewer suppliers\n  - Shorter contracts", "IT"])).toEqual([0, 1, 1, 0])
+    expect(drawnNotes("list", { items: ["Procurement\n  - Fewer suppliers", "IT"] }).notes).toEqual([])
   })
 })

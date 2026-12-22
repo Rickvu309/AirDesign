@@ -1,4 +1,4 @@
-import { itemOrder, BlockPropertyError, filled, list, text, keysOf, counts, quote } from "../../../tree/index.js"
+import { itemOrder, advise, BlockPropertyError, filled, list, text, keysOf, counts } from "../../../tree/index.js"
 import { type Child, columnFrame, noPadding, originBox } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
@@ -13,14 +13,16 @@ function checkStatement(statement: string): string {
   const said = statement.trim()
   if (said === "") refuse("statement", 'say what to do in one sentence, such as "Close the Leeds plant by June"')
   if (said.includes("\n") || /[.!?]["')\]]?\s+\p{Lu}/u.test(said))
-    refuse(
+    advise(
       "statement",
-      "one block holds one recommendation: give each its own block, or list them with the list block as a numbered recommendations overview",
+      "block-form",
+      "this reads as more than one recommendation, and the block reads best with one. Give each its own block, or list them in a numbered list block.",
     )
   if (wordsIn(said) > rules.words)
-    refuse(
+    advise(
       "statement",
-      `the recommendation runs to ${String(wordsIn(said))} words; cut it to ${String(rules.words)} or fewer: who acts, the action and its purpose`,
+      "block-words",
+      `the recommendation has ${String(wordsIn(said))} words, and one reads best at ${String(rules.words)} or fewer. Cut it to who acts, the action and its purpose.`,
     )
   return said
 }
@@ -32,16 +34,19 @@ function checkReasons(reasons: readonly string[]): readonly string[] {
       "a recommendation without reasons is a statement: use the statement block, or give two to four reasons",
     )
   if (reasons.length > rules.reasons)
-    refuse(
+    advise(
       "reasons",
-      `give at most ${String(rules.reasons)} reasons, not ${String(reasons.length)}: merge reasons, or move detail to a backup slide`,
+      "block-count",
+      `${String(reasons.length)} reasons are more than the ${String(rules.reasons)} a recommendation reads well with. Merge some, or move detail to a backup slide.`,
     )
-  const long = reasons.find((reason) => wordsIn(reason) > rules.words)
-  if (long !== undefined)
-    refuse(
-      "reasons",
-      `${quote(long)} runs past ${String(rules.words)} words: keep the point and move the detail to a backup slide`,
-    )
+  reasons.forEach((reason, at) => {
+    if (wordsIn(reason) > rules.words)
+      advise(
+        `reasons.${String(at)}`,
+        "block-words",
+        `reason ${String(at + 1)} has ${String(wordsIn(reason))} words, and one reads best at ${String(rules.words)} or fewer. Keep the point and move the detail to a backup slide.`,
+      )
+  })
   return reasons.map((reason) => reason.trim())
 }
 

@@ -1,6 +1,7 @@
 import {
   itemOrder,
   type ListMarker,
+  advise,
   BlockPropertyError,
   choice,
   filled,
@@ -32,21 +33,35 @@ const linesOf = (said: string) =>
 function checkPairs(pairs: readonly Pair[]) {
   if (pairs.length === 0) refuse("give at least one problem with its solution")
   if (pairs.length > rules.rows)
-    refuse(
-      `pair at most ${String(rules.rows)} problems with their solutions, not ${String(pairs.length)}: merge points, or split over two slides`,
+    advise(
+      "pairs",
+      "block-count",
+      `${String(pairs.length)} pairs are more than the ${String(rules.rows)} a slide reads well with. Merge points, or split them over two slides.`,
     )
   const rows = pairs.map(({ problem, solution }) => ({ problem: linesOf(problem), solution: linesOf(solution) }))
   const missing = rows.findIndex(({ problem, solution }) => problem.length === 0 || solution.length === 0)
   if (missing !== -1) refuse(`row ${String(missing + 1)} needs both its problem and the solution that answers it`)
-  const crowded = rows.findIndex(({ problem, solution }) => problem.length > 1 || solution.length > rules.actions)
-  if (crowded !== -1)
-    refuse(
-      `row ${String(crowded + 1)}: state its problem in one line and answer it in at most ${String(rules.actions)} actions, one a line`,
-    )
+  rows.forEach(({ problem, solution }, at) => {
+    const n = String(at + 1)
+    if (problem.length > 1)
+      advise(
+        `pairs.${String(at)}.problem`,
+        "block-form",
+        `row ${n} holds ${String(problem.length)} problems, and a row reads best with one. State its problem in one line, or give each problem its own row.`,
+      )
+    if (solution.length > rules.actions)
+      advise(
+        `pairs.${String(at)}.solution`,
+        "block-count",
+        `row ${n} answers its problem with ${String(solution.length)} actions, more than the ${String(rules.actions)} that read well beside it. Keep the ones that matter most.`,
+      )
+  })
   const actions = rows.reduce((total, { solution }) => total + solution.length, 0)
   if (actions > rules.points)
-    refuse(
-      `the solution holds ${String(actions)} actions; keep it to ${String(rules.points)} or fewer, or split over two slides`,
+    advise(
+      "pairs",
+      "block-count",
+      `the solution holds ${String(actions)} actions in all, and it reads best with ${String(rules.points)} or fewer. Cut the weakest, or split them over two slides.`,
     )
   return rows
 }

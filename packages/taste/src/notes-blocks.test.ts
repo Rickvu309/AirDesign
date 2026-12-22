@@ -33,12 +33,6 @@ describe("disclaimer", () => {
     expect(bodies).toHaveLength(2)
     expect(bodies.every(({ fontSize }) => fontSize === look!.theme.textStyles.body2.size)).toBe(true)
   })
-
-  it("refuses more than two notices", () => {
-    expect(() =>
-      block("disclaimer", { notices: Array(3).fill({ heading: "Notice", text: "An important qualification." }) }, deck),
-    ).toThrow(/disclaimer block on a dedicated slide/u)
-  })
 })
 
 describe("references", () => {
@@ -46,11 +40,5 @@ describe("references", () => {
     const tree = block("references", { startAt: 12, entries: ["First citation.", "Second citation."] }, deck)
     const numbers = tree.children?.[0]?.children?.[1]?.children?.map((row) => row.children?.[0]?.props)
     expect(numbers).toMatchObject([{ text: { chars: "12." } }, { text: { chars: "13." } }])
-  })
-
-  it("refuses more than twelve references", () => {
-    expect(() => block("references", { entries: Array(13).fill("A brief citation.") }, deck)).toThrow(
-      /references block on the next slide/u,
-    )
   })
 })

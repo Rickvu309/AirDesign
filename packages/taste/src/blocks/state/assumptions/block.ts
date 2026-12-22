@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Item, items, text, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, type Item, items, text, counts } from "../../../tree/index.js"
 import { columnFrame, originBox } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { ratedRows } from "../../../families/tables/index.js"
@@ -24,15 +24,25 @@ function levelOf(confidence: string, at: number): (typeof levels)[number] {
 }
 
 function checked(assumptions: readonly Assumption[]): readonly Assumption[] {
-  if (assumptions.length < rules.fewest || assumptions.length > rules.most)
-    refuse(
-      `give two to eight assumptions, not ${String(assumptions.length)}. ${assumptions.length < rules.fewest ? "One assumption belongs in a callout-box beside the result it qualifies." : "Keep the eight that move the result most and move the full list to an appendix table."}`,
+  if (assumptions.length < rules.fewest)
+    advise(
+      "assumptions",
+      "block-count",
+      `one assumption makes a thin table; it reads best with ${String(rules.fewest)} to ${String(rules.most)}. Put a single assumption in a callout-box beside the result it qualifies.`,
+    )
+  if (assumptions.length > rules.most)
+    advise(
+      "assumptions",
+      "block-count",
+      `${String(assumptions.length)} assumptions are more than the ${String(rules.most)} a table reads well with. Keep the ${String(rules.most)} that move the result most and move the full list to an appendix table.`,
     )
   assumptions.forEach(({ assumption }, at) => {
     if (assumption.trim() === "") refuse(`state assumption ${String(at + 1)}`)
     if (wordsIn(assumption) > rules.words)
-      refuse(
-        `assumption ${String(at + 1)} runs past twenty words. Cut it to the claim and its value; move the reasoning to the speaker notes.`,
+      advise(
+        `assumptions.${String(at)}.assumption`,
+        "block-words",
+        `assumption ${String(at + 1)} has ${String(wordsIn(assumption))} words, and one reads best at ${String(rules.words)} or fewer. Cut it to the claim and its value, and move the reasoning to the presenter notes.`,
       )
   })
   return assumptions

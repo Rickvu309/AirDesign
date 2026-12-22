@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest"
 
 import { BlockPropertyError, block, formats, styles } from "../../../index.js"
 import { drawn } from "../../../testing/drawn-chart.js"
+import { drawnNotes, noted, saysOf } from "../../../testing/drawn-notes.js"
 
 const { theme } = styles[0]!
 const { size } = formats[0]!
@@ -37,23 +38,49 @@ describe("findings and implications", () => {
     expect(drawing.problems()).toEqual([])
   })
 
-  it("lists up to three implications of one finding and refuses a fourth", () => {
+  it("lists up to three implications of one finding", () => {
     const many = pair(
       "Delivery costs rose 9% this year.",
       "Charge for next-day delivery\nKeep standard delivery free\nReview the courier contract",
     )
     const drawing = drawn("findings-and-implications", { pairs: [two[0], many] })
     expect(drawing.text("Implication: Delivery costs rose 9% this year.").paras).toHaveLength(3)
-    expect(refusal({ pairs: [two[0], pair("Costs rose 9%.", "One\nTwo\nThree\nFour")] }).message).toContain("three")
   })
 
-  it("refuses one pair, seven, a finding with no implication and a finding past twenty-five words", () => {
-    expect(refusal({ pairs: [two[0]] }).message).toContain("problem-and-solution")
-    expect(refusal({ pairs: Array.from({ length: 7 }, (_, at) => pair(`Finding ${String(at)}`)) }).message).toContain(
-      "themes",
-    )
+  it("refuses a finding with no implication and an implication with no finding", () => {
     expect(refusal({ pairs: [two[0], pair("Costs rose 9%.", "")] }).message).toContain("takeaways")
-    const long = Array.from({ length: 26 }, () => "word").join(" ")
-    expect(refusal({ pairs: [two[0], pair(long)] }).message).toContain("fact and its number")
+    expect(refusal({ pairs: [two[0], pair(" ")] }).message).toContain("give pair 2 a finding")
+  })
+
+  it("adds no note to its own sample", () => {
+    expect(drawnNotes("findings-and-implications", {}).notes).toEqual([])
+  })
+
+  it.each([
+    ["one pair", { pairs: [two[0]] }, [noted("pairs", "block-count", "problem-and-solution")]],
+    [
+      "seven pairs",
+      { pairs: Array.from({ length: 7 }, (_, at) => pair(`Finding ${String(at)}`, "Act on it")) },
+      [noted("pairs", "block-count", "7 findings")],
+    ],
+    [
+      "a finding past twenty-five words",
+      { pairs: [two[0], pair("word ".repeat(30).trim())] },
+      [noted("pairs.1.finding", "block-words", "30 words")],
+    ],
+    [
+      "an implication past thirty words",
+      { pairs: [two[0], pair("Costs rose 9%.", "word ".repeat(40).trim())] },
+      [noted("pairs.1.implication", "block-words", "40 words")],
+    ],
+    [
+      "a fourth implication",
+      { pairs: [two[0], pair("Costs rose 9%.", "One\nTwo\nThree\nFour")] },
+      [noted("pairs.1.implication", "block-count", "4 implications")],
+    ],
+  ])("notes %s and draws it", (_, props, expected) => {
+    const { notes, problems } = drawnNotes("findings-and-implications", props)
+    expect(saysOf(notes, expected)).toEqual(expected)
+    expect(problems).toEqual([])
   })
 })

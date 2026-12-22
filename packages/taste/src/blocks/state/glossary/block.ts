@@ -1,29 +1,22 @@
-import { BlockPropertyError, choice, filled, items, keysOf, type Item, counts } from "../../../tree/index.js"
+import {
+  advise,
+  BlockPropertyError,
+  choice,
+  filled,
+  items,
+  keysOf,
+  type Item,
+  counts,
+  quote,
+} from "../../../tree/index.js"
 import { type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
-import { defineBlock, type Laid } from "../../../families/kit/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 import { gridOf, none, ruledHeading, tableRow } from "../../../families/tables/index.js"
 
-const limit = counts({ fewest: 2, single: 8, wrapped: 6, paired: 16, listed: 32, lines: 2 })
+const limit = counts({ fewest: 2, single: 8, paired: 16, listed: 32, meaning: 20, expansion: 6 })
+const wordsIn = (said: string) => said.split(/\s+/).filter((word) => word !== "").length
 const split = "Split longer lists alphabetically across glossary blocks."
-const refuse = (note: string): never => {
-  throw new BlockPropertyError("entries", `glossary: ${note} ${split}`)
-}
-
-function fitEntries({ drawn }: Laid) {
-  const columns = drawn.children[1]?.children ?? []
-  for (const column of columns) {
-    const entries = column.children.slice(1)
-    const lengths = entries.map(({ children }) => Math.max(...children.map(({ text }) => text?.lines.length ?? 0)))
-    if (lengths.some((lines) => lines > (columns.length > 1 ? 1 : limit.lines)))
-      refuse(
-        columns.length > 1 ? "Keep each abbreviation and its expansion on one line." : "Keep each entry to two lines.",
-      )
-    if (entries.length > limit.wrapped && lengths.some((lines) => lines > 1))
-      refuse("Show up to six entries when any entry wraps.")
-  }
-}
-
 const alphabetical = new Intl.Collator("en", { sensitivity: "base", numeric: true })
 
 function columnOf(
@@ -75,7 +68,7 @@ export const glossary = defineBlock({
   evidence: ["Terms to introduce or a question that checks understanding"],
   purpose: "Give the meanings of the terms used in the deck.",
   guidance:
-    "Give each preferred term and its meaning. The entries sort alphabetically. Include an abbreviation’s expansion in its meaning, and distinguish multiple senses in their term labels. Leave an unapproved meaning empty to mark it pending. The list fits eight short entries or six two-line entries. Use abbreviations for up to sixteen short expansions in two columns, or definition for a single term.",
+    "Give each preferred term and its meaning. The entries sort alphabetically. Include an abbreviation’s expansion in its meaning, and distinguish multiple senses in their term labels. Leave an unapproved meaning empty to mark it pending. The list reads best with up to eight short entries, and sets more in two columns. Use abbreviations for up to sixteen short expansions, or definition for a single term.",
   layout: "grid",
   minimum: { w: "{sizing.glossary.minimum.w}", h: "{sizing.glossary.minimum.h}" },
   props: {
@@ -99,19 +92,37 @@ export const glossary = defineBlock({
     format: choice(["definitions", "abbreviations"], "definitions"),
   },
   variants: [],
-  fit: fitEntries,
   build: ({ title, entries, format }, kit) => {
     const terse = format === "abbreviations"
+    if (entries.length === 0) throw new BlockPropertyError("entries", "glossary: give at least one term.")
+    if (entries.some(({ term }) => term.trim() === ""))
+      throw new BlockPropertyError("entries", "glossary: give every entry a term.")
+    const [most, words] = terse ? [limit.paired, limit.expansion] : [limit.single, limit.meaning]
     if (entries.length < limit.fewest)
-      throw new BlockPropertyError("entries", "glossary: give two or more terms. Use definition for one term.")
-    if (entries.length > (terse ? limit.paired : limit.single))
-      refuse(terse ? "Show up to sixteen short abbreviations." : "Show up to eight short entries.")
-    if (entries.some(({ term }) => term.trim() === "")) refuse("Give every entry a term.")
+      advise(
+        "entries",
+        "block-count",
+        "one term makes a thin glossary; it reads best with two or more. Use definition for one term.",
+      )
+    if (entries.length > most)
+      advise(
+        "entries",
+        "block-count",
+        `${String(entries.length)} ${terse ? "abbreviations" : "terms"} are more than the ${String(most)} a glossary reads well with. ${split}`,
+      )
+    entries.forEach(({ term, meaning }, at) => {
+      if (wordsIn(meaning) > words)
+        advise(
+          `entries.${String(at)}.meaning`,
+          "block-words",
+          `the ${terse ? "expansion" : "meaning"} of ${quote(term.trim())} has ${String(wordsIn(meaning))} words, and one reads best at ${String(words)} or fewer. Cut it to what the term means here.`,
+        )
+    })
     const listed = entries
       .map(({ term, meaning }) => ({ term: term.trim(), meaning: meaning.trim() }))
       .sort((a, b) => alphabetical.compare(a.term, b.term))
     const keys = keysOf(listed.map(({ term }) => term))
-    const paired = terse && listed.length > limit.single
+    const paired = listed.length > limit.single
     const middle = paired ? Math.ceil(listed.length / 2) : listed.length
     return columnFrame(
       "Glossary",

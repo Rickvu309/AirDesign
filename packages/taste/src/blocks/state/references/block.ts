@@ -1,9 +1,12 @@
-import { BlockPropertyError, keysOf, list, text, whole, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, keysOf, list, text, whole, counts } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { columnFrame, originBox, rowFrame } from "../../../tree/index.js"
+import { type Child, columnFrame, originBox, rowFrame } from "../../../tree/index.js"
 
-const limits = counts({ entries: 12, wrapped: 7, lines: 2, lastNumber: 99 })
-const split = "Continue numbering in a references block on the next slide."
+const limits = counts({ entries: 12, wrapped: 7, line: 45, characters: 90, lastNumber: 99 })
+const continued = "Continue numbering in a references block on the next slide."
+
+const citationColumn = (name: string, citations: readonly Child[]): Child =>
+  columnFrame(name, { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}" }, citations)
 
 export const references = defineBlock({
   name: "references",
@@ -27,28 +30,57 @@ export const references = defineBlock({
         "Hoare CAR. Proof of a program: FIND.\nCommun ACM. 1971;14(1):39-45.",
       ],
       limits.lastNumber,
-      `1 to ${String(limits.entries)} citations per slide. Use up to ${String(limits.wrapped)} if any wraps. Use at most two lines per citation and keep the last citation number within ${String(limits.lastNumber)}. Shorten long locators and continue on the next slide with the next citation number in startAt`,
+      `citations, 1 to ${String(limits.entries)} on a slide reading best, each about two lines. Keep the last citation number within ${String(limits.lastNumber)}. Shorten long locators and continue on the next slide with the next citation number in startAt`,
     ),
   },
   variants: [],
-  advice: split,
-  fit: ({ drawn }) => {
-    const rows = drawn.children[0]?.children[1]?.children ?? []
-    const lines = rows.map((row) => row.children[1]?.text?.lines.length ?? 0)
-    const long = lines.findIndex((count) => count > limits.lines)
-    if (long !== -1)
-      throw new BlockPropertyError(
-        "entries",
-        `references: entry ${String(long + 1)} takes more than two lines. Use a compact locator and keep the work identifiable.`,
-      )
-    if (rows.length > limits.wrapped && lines.some((count) => count > 1))
-      throw new BlockPropertyError("entries", `references: use up to seven entries when any wraps. ${split}`)
-  },
+  advice: continued,
   build: ({ entries, startAt }, kit) => {
     if (entries.length === 0) throw new BlockPropertyError("entries", "references: add at least one citation.")
-    if (entries.length > limits.entries || startAt + entries.length - 1 > limits.lastNumber)
-      throw new BlockPropertyError("entries", `references: use up to 12 citations numbered within 1–99. ${split}`)
+    if (startAt + entries.length - 1 > limits.lastNumber)
+      throw new BlockPropertyError(
+        "entries",
+        `references: citations are numbered from 1 to ${String(limits.lastNumber)}, and these run to ${String(startAt + entries.length - 1)}. Lower startAt or list fewer.`,
+      )
+    if (entries.length > limits.entries)
+      advise(
+        "entries",
+        "block-count",
+        `${String(entries.length)} citations are more than the ${String(limits.entries)} a slide reads well with. ${continued}`,
+      )
+    entries.forEach((entry, at) => {
+      const characters = [...entry.trim()].length
+      if (characters > limits.characters)
+        advise(
+          `entries.${String(at)}`,
+          "block-words",
+          `entry ${String(at + 1)} has ${String(characters)} characters, and one reads best at ${String(limits.characters)} or fewer, about two lines. Use a compact locator and keep the work identifiable.`,
+        )
+    })
     const keys = keysOf(entries)
+    const citations = entries.map((entry, index) => {
+      const number = startAt + index
+      const key = keys[index]!
+      return rowFrame(`Citation: ${key}`, { sizing: { w: "fill", h: "hug" } }, [
+        kit.part(
+          "marker-number",
+          { name: `Citation number: ${key}`, number, emphasis: "muted", treatment: "citation" },
+          {
+            box: originBox("{sizing.references.indent}", 0),
+            sizing: { w: "fixed", h: "hug" },
+          },
+        ),
+        kit.part("list-item", {
+          name: `Citation text: ${key}`,
+          presentation: "plain",
+          size: "note",
+          text: entry.trim() === "" ? "Citation to confirm" : entry,
+        }),
+      ])
+    })
+    const wraps = entries.some((entry) => entry.includes("\n") || [...entry.trim()].length > limits.line)
+    const split = citations.length > (wraps ? limits.wrapped : limits.entries)
+    const half = Math.ceil(citations.length / 2)
     return columnFrame(
       "References",
       {
@@ -58,33 +90,20 @@ export const references = defineBlock({
       [
         columnFrame(
           "Bibliography",
-          { sizing: { w: "fill", h: "hug", maxW: "{sizing.references.column}" }, gap: "{space.350}" },
+          {
+            sizing: { w: "fill", h: "hug", ...(split ? {} : { maxW: "{sizing.references.column}" as const }) },
+            gap: "{space.350}",
+          },
           [
             kit.part("label", { name: "Bibliography heading", text: "References", size: "small" }),
-            columnFrame(
-              "Citations",
-              { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}" },
-              entries.map((entry, index) => {
-                const number = startAt + index
-                const key = keys[index]!
-                return rowFrame(`Citation: ${key}`, { sizing: { w: "fill", h: "hug" } }, [
-                  kit.part(
-                    "marker-number",
-                    { name: `Citation number: ${key}`, number, emphasis: "muted", treatment: "citation" },
-                    {
-                      box: originBox("{sizing.references.indent}", 0),
-                      sizing: { w: "fixed", h: "hug" },
-                    },
-                  ),
-                  kit.part("list-item", {
-                    name: `Citation text: ${key}`,
-                    presentation: "plain",
-                    size: "note",
-                    text: entry.trim() === "" ? "Citation to confirm" : entry,
-                  }),
-                ])
-              }),
-            ),
+            ...(split
+              ? [
+                  rowFrame("Columns", { sizing: { w: "fill", h: "hug" }, gap: "{gap.section}" }, [
+                    citationColumn("Citations", citations.slice(0, half)),
+                    citationColumn("Later citations", citations.slice(half)),
+                  ]),
+                ]
+              : [citationColumn("Citations", citations)]),
           ],
         ),
       ],

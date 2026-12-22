@@ -8,15 +8,6 @@ const deck = { theme: styles[0]!.theme, size: formats[0]!.size }
 const draw = (name: string, props: unknown = {}) => block(name, props, deck)
 
 describe("learning and funding blocks", () => {
-  it("asks for an observable objective and redirects an overlong list", () => {
-    expect(() => draw("learning-objectives", { objectives: ["Know the process", "Count the errors"] })).toThrow(
-      /observable action/,
-    )
-    expect(() =>
-      draw("learning-objectives", { objectives: Array.from({ length: 7 }, (_, at) => `Count batch ${at + 1}`) }),
-    ).toThrow(/separate slide/)
-  })
-
   it("presents independent learning objectives as bullets", () => {
     const drawn = JSON.stringify(draw("learning-objectives"))
     expect(drawn.match(/"list":"bullet"/g)).toHaveLength(3)
@@ -39,10 +30,6 @@ describe("learning and funding blocks", () => {
     expect(JSON.stringify(draw("quiz-question", { stem }))).toContain("does NOT belong")
     expect(JSON.stringify(draw("quiz-question"))).not.toContain("Correct answer")
     expect(JSON.stringify(draw("quiz-question", { answerKey: "B" }))).toContain("Correct answer")
-    expect(() => draw("quiz-question", { answerKey: "E" })).toThrow(/existing choice/)
-    expect(() => draw("quiz-question", { alternatives: ["Cost", "Revenue", "None of the above"] })).toThrow(
-      /independent/,
-    )
   })
 
   it("shows the raise in the donut and names each use once with its amount and share", () => {

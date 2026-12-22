@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 import { BlockPropertyError, block, formats, styles } from "../../../index.js"
 import { drawn } from "../../../testing/drawn-chart.js"
 import { isText, layersOf } from "../../../testing/layers.js"
+import { drawnNotes, noted, saysOf } from "../../../testing/drawn-notes.js"
 
 const { theme } = styles[0]!
 const { size } = formats[0]!
@@ -38,10 +39,31 @@ describe("definition", () => {
     expect(drawing.has("Working")).toBe(false)
   })
 
-  it("refuses a meaning that is not a sentence and one past about forty words", () => {
-    expect(refusal({ meaning: "share of revenue kept" })).toMatchObject({ field: "meaning" })
-    expect(refusal({ meaning: `${Array.from({ length: 43 }, () => "Word").join(" ")}.` }).message).toContain(
-      "forty words",
-    )
+  it("refuses an empty meaning and one too long for the slide's height", () => {
+    expect(refusal({ meaning: " " })).toMatchObject({ field: "meaning" })
+    expect(refusal({ meaning: `${Array.from({ length: 200 }, () => "Word").join(" ")}.` })).toMatchObject({
+      field: "box",
+    })
+  })
+
+  it("adds no note to its own sample", () => {
+    expect(drawnNotes("definition", {}).notes).toEqual([])
+  })
+
+  it.each([
+    [
+      "a meaning that is not a sentence",
+      { meaning: "share of revenue kept" },
+      [noted("meaning", "block-form", "complete sentence")],
+    ],
+    [
+      "a meaning past about forty words",
+      { meaning: `Word ${"word ".repeat(59).trim()}.` },
+      [noted("meaning", "block-words", "60 words")],
+    ],
+  ])("notes %s and draws it", (_, props, expected) => {
+    const { notes, problems } = drawnNotes("definition", props)
+    expect(saysOf(notes, expected)).toEqual(expected)
+    expect(problems).toEqual([])
   })
 })

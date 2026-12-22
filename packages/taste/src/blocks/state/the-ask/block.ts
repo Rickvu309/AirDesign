@@ -1,8 +1,8 @@
-import { BlockPropertyError, items, text, keysOf, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, items, text, keysOf, counts } from "../../../tree/index.js"
 import { type Child, columnFrame, originBox, rowFrame } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
-const rules = counts({ most: 3 })
+const rules = counts({ most: 3, listed: 6 })
 
 const terms = /\b(valuation|pre-money|post-money|premoney|postmoney|term sheet|liquidation preference|equity stake)\b/i
 
@@ -28,7 +28,9 @@ export const theAsk = defineBlock({
         { amount: "$3.6M", use: "Fund stock and wages for three months" },
         { amount: "$2.0M", use: "Launch marketing in three countries" },
       ],
-      { min: 0, max: rules.most },
+      { min: 0, max: rules.listed },
+      [],
+      "Two or three read best",
     ),
   },
   variants: [],
@@ -36,16 +38,32 @@ export const theAsk = defineBlock({
     if (ask.trim() === "") refuse("ask", "say in one sentence what the audience is asked for and what it pays for")
     const said = [figure, ask, ...uses.flatMap(({ amount, use }) => [amount, use])].join(" ")
     if (terms.test(said))
-      refuse(
+      advise(
         "ask",
-        "leave valuation and deal terms out of the ask; put them on their own terms slide or in the appendix",
+        "block-form",
+        "the ask names a valuation or deal terms, and it reads best without them. Put them on their own terms slide or in the appendix.",
       )
     if (uses.length === 1)
-      refuse("uses", "fold a single use into the ask sentence and leave uses empty, or give two or three uses")
+      advise(
+        "uses",
+        "block-count",
+        "one use makes a thin breakdown. Fold it into the ask sentence and leave uses empty, or give two or three.",
+      )
+    if (uses.length > rules.most)
+      advise(
+        "uses",
+        "block-count",
+        `${String(uses.length)} uses are more than the ${String(rules.most)} an ask reads well with. Group the smaller ones.`,
+      )
     const unnamed = uses.findIndex(({ use }) => use.trim() === "")
     if (unnamed !== -1) refuse("uses", `say what use ${String(unnamed + 1)} pays for or leads to`)
     const priced = uses.filter(({ amount }) => amount.trim() !== "").length
-    if (priced !== 0 && priced !== uses.length) refuse("uses", "give every use its amount, or none")
+    if (priced !== 0 && priced !== uses.length)
+      advise(
+        "uses",
+        "block-form",
+        "some uses have an amount and some do not, so the breakdown looks unfinished. Give every use its amount, or none.",
+      )
     const decision = figure.trim() === ""
     const keys = keysOf(uses.map(({ use }) => use))
     const headline: Child[] = decision
@@ -74,7 +92,7 @@ export const theAsk = defineBlock({
                       align: "top-left",
                     },
                     children: [
-                      ...(priced === 0
+                      ...(amount.trim() === ""
                         ? []
                         : [
                             kit.part("value-label", {

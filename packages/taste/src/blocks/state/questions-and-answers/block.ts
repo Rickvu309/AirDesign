@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Item, items, keysOf, text, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, type Item, items, keysOf, text, counts } from "../../../tree/index.js"
 import { type Child, columnFrame, noPadding, originBox } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { tableRow } from "../../../families/tables/index.js"
@@ -13,19 +13,34 @@ const refuse = (note: string): never => {
 }
 
 function checked(pairs: readonly Pair[]): readonly Pair[] {
-  if (pairs.length < rules.fewest || pairs.length > rules.most)
-    refuse(
-      `give two to five questions, not ${String(pairs.length)}. ${pairs.length < rules.fewest ? "One question on its own belongs in the question block." : "Split them by topic across slides, or move the rest to an appendix."}`,
+  if (pairs.length < rules.fewest)
+    advise(
+      "questions",
+      "block-count",
+      `one question makes a thin block; it reads best with ${String(rules.fewest)} to ${String(rules.most)}. Put one question on its own in the question block.`,
+    )
+  if (pairs.length > rules.most)
+    advise(
+      "questions",
+      "block-count",
+      `${String(pairs.length)} questions are more than the ${String(rules.most)} a slide reads well with. Split them by topic across slides, or move the rest to an appendix.`,
     )
   pairs.forEach(({ question, answer }, at) => {
     const n = String(at + 1)
+    if (question.trim() === "") refuse(`write question ${n}, as the audience would ask it`)
     if (!question.trim().endsWith("?"))
-      refuse(`question ${n} must be a question the audience would ask, ending with a question mark`)
+      advise(
+        `questions.${String(at)}.question`,
+        "block-form",
+        `question ${n} does not end with a question mark. Ask it as the audience would, or put headed ideas in text-columns or a list.`,
+      )
     if (answer.trim() === "")
       refuse(`question ${n} has no answer yet. An open question belongs in the question block or in decisions-needed.`)
     if (wordsIn(answer) > rules.answerWords)
-      refuse(
-        `answer ${n} runs past two lines. Open with the answer and its one reason, and move the rest to the speaker notes or an appendix.`,
+      advise(
+        `questions.${String(at)}.answer`,
+        "block-words",
+        `answer ${n} has ${String(wordsIn(answer))} words, and one reads best at ${String(rules.answerWords)} or fewer. Open with the answer and its one reason, and move the rest to the presenter notes or an appendix.`,
       )
   })
   return pairs
