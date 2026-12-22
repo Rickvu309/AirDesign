@@ -1,0 +1,3 @@
+# A deck-bench run passes only when the deck read back from the stack has slides and a picture of each, and every arm is scored by the one scorer built in the repository that runs the trial
+
+`deck.ts score` opens the deck the agent made (never a redesign brief's start deck while another exists) through `/doom/open`, scores it with `benchDeck` from the built `packages/agent/dist`, not from the arm's checkout, so a change to findings cannot grade itself. It keeps `fold.json`, `bench.json`, one `slide-NN.jpg` per slide and their contact sheet as `slide.jpg`, which `trial judge` reads with the task's `pictureQuestion`. Setup refuses a brief file that no longer matches `deckBriefs`. `tooling/trial/tasks/deck-bench/deck.test.ts` holds it.

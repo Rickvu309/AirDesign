@@ -1,0 +1,1 @@
+Make an architecture review for moving checkout from a monolith to 6 services behind an API gateway with an event bus. p99 latency must stay under 250 ms; we handle 12,000 orders a minute at peak. Audience: Senior engineers reviewing a design.

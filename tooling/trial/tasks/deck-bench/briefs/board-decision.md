@@ -1,0 +1,1 @@
+Make a board deck asking approval to close the Leeds plant. It loses £4.1M a year, moving output to Sheffield costs £6.5M once, and the payback is 19 months. 230 roles are affected; 140 move to Sheffield. Audience: Board members voting on one decision.

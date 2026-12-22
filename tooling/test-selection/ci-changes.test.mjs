@@ -215,6 +215,7 @@ try {
         "packages/live/",
         "packages/mcp/",
         "tests/",
+        "tooling/trial/",
       ],
     ],
   )

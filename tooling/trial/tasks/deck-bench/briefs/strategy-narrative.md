@@ -1,0 +1,1 @@
+Make a strategy deck for a regional grocer facing discounters. Three moves over 3 years: private label to 30% of sales, 40 stores remodelled, and a loyalty app reaching 2 million members. Audience: Executive team aligning on direction.

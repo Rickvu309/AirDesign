@@ -44,6 +44,7 @@ export type Task = {
   readonly setup?: string
   readonly checks: readonly Check[]
   readonly judge?: string
+  readonly pictureQuestion?: string
   readonly teardown?: string
   readonly primary?: Primary
   readonly stepMinutes: number
@@ -205,6 +206,7 @@ export const parseTask = (source: string, file: string): Task => {
     ...optional("setup", text(raw["setup"], "setup", false)),
     checks: parseChecks(raw["checks"]),
     ...optional("judge", text(raw["judge"], "judge", false)),
+    ...optional("pictureQuestion", text(raw["pictureQuestion"], "pictureQuestion", false)),
     ...optional("teardown", text(raw["teardown"], "teardown", false)),
     ...optional("primary", parsePrimary(raw["primary"])),
     stepMinutes: minutesOf(raw["stepMinutes"], "stepMinutes", 10),

@@ -1,0 +1,1 @@
+Make a competitive analysis of Northwind against Contoso, Fabrikam and Tailspin across price, setup time, integrations and support. Northwind sets up in 2 days against 3 weeks for Contoso. Audience: Sales leaders preparing for deals.

@@ -1,0 +1,1 @@
+Make the Q3 business review. Revenue $48.2M, up 17% year on year. Gross margin 61%. Net revenue retention 118%. Churn fell from 2.9% to 2.1%. Cash on hand $92M. Audience: Leadership team reading before a review.
