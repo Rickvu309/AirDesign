@@ -6,6 +6,7 @@ import { pathToFileURL } from "node:url"
 import { formatHeaders } from "../../../../packages/catalog/src/deck-format.ts"
 import type { RunRecord } from "../../src/attempt.ts"
 import { frame, pictureName } from "../../src/judge.ts"
+import { medianOf, rankSum } from "../../src/stats.ts"
 import { readPlan, readRecords } from "../../src/trial.ts"
 import { callTool, type Session, type ToolAnswer } from "../three-slides/deck.ts"
 
@@ -248,7 +249,93 @@ export const telemetryOf = (record: RunRecord): Record<string, number> => ({
   cost: record.counts.costUsd,
 })
 
-export type Scored = { readonly arm: string; readonly brief: string; readonly index: number; readonly score: Score }
+export type FirstEdit = { readonly requests: number; readonly tokensIn: number }
+
+type Line = {
+  readonly type?: string
+  readonly message?: {
+    readonly id?: string
+    readonly usage?: Readonly<Record<string, number>>
+    readonly content?: readonly {
+      readonly type?: string
+      readonly id?: string
+      readonly name?: string
+      readonly tool_use_id?: string
+      readonly content?: unknown
+    }[]
+  }
+}
+
+const landed = /\\?"runId\\?"/
+
+export const firstEdit = (transcript: string): FirstEdit | undefined => {
+  const lines = transcript
+    .split("\n")
+    .filter((line) => line.trim() !== "")
+    .map((line) => JSON.parse(line) as Line)
+  const asked = new Map<string, readonly string[]>()
+  const seen: string[] = []
+  const spent = new Map<string, number>()
+  for (const line of lines) {
+    const id = line.message?.id
+    if (line.type === "assistant" && id !== undefined) {
+      if (!spent.has(id)) {
+        seen.push(id)
+        const usage = line.message?.usage ?? {}
+        spent.set(
+          id,
+          (usage["input_tokens"] ?? 0) +
+            (usage["cache_read_input_tokens"] ?? 0) +
+            (usage["cache_creation_input_tokens"] ?? 0),
+        )
+      }
+      for (const block of line.message?.content ?? [])
+        if (block.type === "tool_use" && block.name?.endsWith("airdesign_execute") === true && block.id !== undefined)
+          asked.set(block.id, seen.slice())
+    }
+    if (line.type === "user")
+      for (const block of line.message?.content ?? []) {
+        const before = block.tool_use_id === undefined ? undefined : asked.get(block.tool_use_id)
+        if (block.type === "tool_result" && before !== undefined && landed.test(JSON.stringify(block.content)))
+          return { requests: before.length, tokensIn: before.reduce((sum, each) => sum + (spent.get(each) ?? 0), 0) }
+      }
+  }
+  return undefined
+}
+
+export type Scored = {
+  readonly arm: string
+  readonly brief: string
+  readonly index: number
+  readonly score: Score
+  readonly first?: FirstEdit
+}
+
+const middle = (values: readonly number[]) =>
+  values.length === 0
+    ? "n/a"
+    : `${String(Math.round(medianOf(values)))} (${String(Math.min(...values))}-${String(Math.max(...values))})`
+
+export const firstEditReport = (scored: readonly Scored[], arms: readonly string[]): string => {
+  const [base, other] = armsOf(scored, arms)
+  const firsts = (arm: Arm) =>
+    scored
+      .filter((each) => arm.scores.includes(each.score))
+      .flatMap((each) => (each.first === undefined ? [] : [each.first]))
+  const [a, b] = [firsts(base), firsts(other)]
+  const row = (label: string, of: (each: FirstEdit) => number) => {
+    const p = a.length > 0 && b.length > 0 ? rankSum(a.map(of), b.map(of)).toFixed(3) : "n/a"
+    return `| ${label} | ${middle(a.map(of))} | ${middle(b.map(of))} | ${p} |`
+  }
+  return [
+    `## To the first edit\n\nMedian (range) up to the first \`airdesign_execute\` call that landed an edit; ${String(a.length)} and ${String(b.length)} runs reached one.`,
+    "",
+    `| Metric | ${base.name} | ${other.name} | p (rank sum) |`,
+    "| --- | --- | --- | --- |",
+    row("Model requests", (each) => each.requests),
+    row("Tokens in", (each) => each.tokensIn),
+  ].join("\n")
+}
 
 export const armsOf = (scored: readonly Scored[], arms: readonly string[]): readonly [Arm, Arm] => {
   const of = (name: string, keep: (each: Scored) => boolean) => ({
@@ -270,6 +357,7 @@ export const reportOf = (scorer: Scorer, scored: readonly Scored[], arms: readon
     return `## ${title}\n\n${scorer.armReport(base, other)}`
   }
   return [
+    firstEditReport(scored, arms),
     section("All briefs", scored),
     ...briefs.map((brief) =>
       section(
@@ -294,11 +382,14 @@ const report = async (target: string | undefined): Promise<void> => {
       continue
     }
     const score = JSON.parse(readFileSync(file, "utf8")) as Score
+    const transcript = path.join(folder, "runs", record.id, String(record.attempt), "transcript.jsonl")
+    const first = existsSync(transcript) ? firstEdit(readFileSync(transcript, "utf8")) : undefined
     scored.push({
       arm: record.arm,
       brief: record.brief ?? "",
       index: record.index,
       score: { ...score, telemetry: telemetryOf(record) },
+      ...(first === undefined ? {} : { first }),
     })
   }
   console.log(reportOf(await loadScorer(), scored, arms))

@@ -7,6 +7,8 @@ import {
   armsOf,
   briefOf,
   briefText,
+  firstEdit,
+  firstEditReport,
   pickDeck,
   reportOf,
   sheetGrid,
@@ -88,11 +90,13 @@ describe("the deck bench task", () => {
     ])
   })
 
-  it("reports every brief together, then each brief alone", () => {
+  it("reports the first edit, every brief together, then each brief alone", () => {
     const stand = { armReport: (base: Arm, other: Arm) => `${turnsOf(base)} ${turnsOf(other)}` } as Scorer
     const runs = [scored("main", "b", 1, 1), scored("change", "b", 1, 2), scored("main", "a", 1, 3)]
-    expect(reportOf(stand, runs, ["main", "change"])).toBe(
-      "## All briefs\n\nmain:1,3 change:2\n\n## a\n\nmain:3 change:\n\n## b\n\nmain:1 change:2",
+    const report = reportOf(stand, runs, ["main", "change"])
+    expect(report.startsWith("## To the first edit")).toBe(true)
+    expect(report.split("## All briefs")[1]).toBe(
+      "\n\nmain:1,3 change:2\n\n## a\n\nmain:3 change:\n\n## b\n\nmain:1 change:2",
     )
   })
 
@@ -109,5 +113,43 @@ describe("the deck bench task", () => {
       outputTokens: 50,
       cost: 0.5,
     })
+  })
+
+  it("counts requests and tokens in up to the first script that landed an edit", () => {
+    const said = (id: string, input: number, use?: string) =>
+      JSON.stringify({
+        type: "assistant",
+        message: {
+          id,
+          usage: { input_tokens: input, cache_read_input_tokens: 10, cache_creation_input_tokens: 1 },
+          content: use === undefined ? [] : [{ type: "tool_use", id: use, name: "mcp__airdesign__airdesign_execute" }],
+        },
+      })
+    const answered = (use: string, content: unknown) =>
+      JSON.stringify({ type: "user", message: { content: [{ type: "tool_result", tool_use_id: use, content }] } })
+    const transcript = [
+      said("m1", 100),
+      said("m1", 100, "read"),
+      answered("read", '{"ok":true,"note":"Nothing changed: the script only read the deck."}'),
+      said("m2", 200, "make"),
+      answered("make", '{"ok":true,"deck":"d","rev":1}'),
+      said("m3", 300, "edit"),
+      answered("edit", [{ type: "image" }, { type: "text", text: '{"ok":true,"rev":2,"runId":"r1"}' }]),
+      said("m4", 400),
+    ].join("\n")
+    expect(firstEdit(transcript)).toEqual({ requests: 3, tokensIn: 633 })
+    expect(firstEdit(transcript.split("\n").slice(0, 5).join("\n"))).toBeUndefined()
+  })
+
+  it("sets the first edit of the first arm against the second", () => {
+    const runs = [
+      { ...scored("main", "a", 1, 1), first: { requests: 4, tokensIn: 50_000 } },
+      { ...scored("change", "a", 1, 1), first: { requests: 2, tokensIn: 20_000 } },
+      scored("change", "a", 2, 1),
+    ]
+    const table = firstEditReport(runs, ["main", "change"])
+    expect(table).toContain("1 and 1 runs reached one")
+    expect(table).toContain("| Model requests | 4 (4-4) | 2 (2-2) | 1.000 |")
+    expect(table).toContain("| Tokens in | 50000 (50000-50000) | 20000 (20000-20000) | 1.000 |")
   })
 })
