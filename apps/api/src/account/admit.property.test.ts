@@ -5,13 +5,13 @@ import { type LimitKind, admit, emptyLog } from "./admit.js"
 
 const limits = {
   deck: [5, 60_000],
-  tool: [90, 300_000],
+  tool: [300, 300_000],
   turn: [120, 300_000],
   template: [10, 3_600_000],
   logo: [120, 3_600_000],
   client: [20, 3_600_000],
 } as const
-const accountTools = 300
+const accountTools = 600
 
 type Ask = { readonly kind: LimitKind; readonly agent: string; readonly after: number }
 
@@ -28,9 +28,9 @@ const ask: fc.Arbitrary<Ask> = fc.record({
     "logo",
     "client",
   ),
-  agent: fc.constantFrom("a", "b", "c", "d"),
+  agent: fc.constantFrom("a", "a", "b", "c"),
   after: fc.oneof(
-    { weight: 300, arbitrary: fc.integer({ min: 0, max: 10 }) },
+    { weight: 3000, arbitrary: fc.integer({ min: 0, max: 10 }) },
     { weight: 1, arbitrary: fc.constantFrom(60_000, 300_000, 3_600_000) },
     { weight: 1, arbitrary: fc.integer({ min: 0, max: 400_000 }) },
   ),
@@ -38,7 +38,7 @@ const ask: fc.Arbitrary<Ask> = fc.record({
 
 it("admits exactly the asks under every limit in their window, and names when a refused ask would pass", () => {
   fc.assert(
-    fc.property(fc.array(ask, { minLength: 400, maxLength: 1500, size: "max" }), (asks) => {
+    fc.property(fc.array(ask, { minLength: 800, maxLength: 1600, size: "max" }), (asks) => {
       const kept: { kind: LimitKind; agent: string; at: number }[] = []
       let log = emptyLog()
       let now = 1_000_000
@@ -63,4 +63,4 @@ it("admits exactly the asks under every limit in their window, and names when a 
     }),
     { numRuns: 60, endOnFailure: true },
   )
-})
+}, 60_000)

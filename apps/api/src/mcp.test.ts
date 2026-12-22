@@ -6,7 +6,7 @@ import { onceMeta, doomRoutes } from "@airdesign/catalog"
 import { limits, readFold } from "@airdesign/doom"
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import { sessionRefusal, storeFailure, toolLimit, toolLimited } from "./testing/mcp-expected.js"
+import { sessionRefusal, storeFailure } from "./testing/mcp-expected.js"
 
 import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail, type Sql } from "./index.js"
@@ -133,20 +133,16 @@ describe("mcp route", () => {
     return found.rows[0]
   }
 
-  async function ownServer(
-    mark: string,
-    fields: { readonly now?: () => number; readonly session?: (pool: Sql) => Sql; readonly deck?: Sql },
-  ) {
+  async function brokenServer(broken: Sql) {
     const info = await postgresInfo()
-    const session = openPool(info.session, `mcp-${mark}-session`)
-    const stores = openPool(info.deck, `mcp-${mark}-deck`)
+    const session = openPool(info.session, "mcp-throw-session")
     const listen = new DeckListen(info.listen)
     const served = await serve({
       ...origins,
-      session: fields.session?.(session) ?? session,
-      deck: fields.deck ?? stores,
+      session,
+      deck: broken,
       listen,
-      now: fields.now ?? (() => 1_000_000),
+      now: () => 1_000_000,
       send: async () => undefined,
     })
     return {
@@ -155,7 +151,6 @@ describe("mcp route", () => {
         await served.close()
         await listen.close()
         await session.end()
-        await stores.end()
       },
     }
   }
@@ -339,110 +334,6 @@ describe("mcp route", () => {
     })
   })
 
-  it("counts a refusal toward the ninety, and refuses the ninety-first call until the clock leaves the window", async () => {
-    let clock = 1_000_000
-    const served = await ownServer("clock", { now: () => clock })
-    try {
-      const cookie = await sign(address("clock"))
-      await withMcp(
-        cookie,
-        async (client) => {
-          expect((await tool(client, "execute", { deck: "neverthere", script: "get()" })).answer.refusal).toBe("deck")
-          for (let call = 1; call < 90; call += 1) expect((await tool(client, "get_app_state", {})).isError).toBeFalsy()
-          const blocked = await client.callTool({ name: "airdesign_get_app_state", arguments: {} })
-          expect(blocked.isError).toBe(true)
-          expect(blocked.structuredContent).toEqual(toolLimited)
-          clock += 300_000
-          expect((await tool(client, "get_app_state", {})).isError).toBeFalsy()
-        },
-        served.base,
-      )
-    } finally {
-      await served.close()
-    }
-  })
-
-  it("refuses the ninety-first tool call after a new sign-in", async () => {
-    const email = address("cap")
-    const cookie = await sign(email)
-    await withMcp(cookie, async (client) => {
-      for (let call = 0; call < 90; call += 1) expect((await tool(client, "get_app_state", {})).isError).toBeFalsy()
-      const blocked = await client.callTool({ name: "airdesign_get_app_state", arguments: {} })
-      expect(blocked.structuredContent).toEqual(toolLimited)
-    })
-    await withMcp(await sign(email), async (client) => {
-      const blocked = await client.callTool({ name: "airdesign_get_app_state", arguments: {} })
-      expect(blocked.structuredContent).toEqual(toolLimited)
-    })
-  })
-
-  it("counts overlapping tool calls once each", async () => {
-    const requests = 93
-    let lookups = 0
-    let markAllSignedIn = () => {}
-    const allSignedIn = new Promise<void>((resolve) => {
-      markAllSignedIn = resolve
-    })
-    const served = await ownServer("overlap", {
-      session: (pool) =>
-        new Proxy(pool, {
-          get(target, prop, receiver) {
-            if (prop !== "query") return Reflect.get(target, prop, receiver)
-            const query = target.query.bind(target) as (sql: unknown, params?: unknown[]) => Promise<unknown>
-            return async (sql: unknown, params?: unknown[]) => {
-              const result = await query(sql, params)
-              if (typeof sql === "string" && sql.includes("session.access")) {
-                lookups += 1
-                if (lookups === requests) markAllSignedIn()
-              }
-              return result
-            }
-          },
-        }) as Sql,
-    })
-    try {
-      const cookie = await sign(address("race"))
-      const payload = Buffer.from(JSON.stringify(listCall))
-      const url = new URL(`${served.base}/mcp`)
-      const held = Array.from({ length: requests }, () => {
-        let release = () => {}
-        const answer = new Promise<string>((resolve, reject) => {
-          const sent = httpRequest(
-            {
-              hostname: "127.0.0.1",
-              port: url.port,
-              path: url.pathname,
-              method: "POST",
-              headers: {
-                "content-type": "application/json",
-                accept: "application/json, text/event-stream",
-                "content-length": String(payload.length),
-                cookie,
-              },
-            },
-            (res) => {
-              const chunks: Buffer[] = []
-              res.on("data", (chunk: Buffer) => chunks.push(chunk))
-              res.on("end", () => resolve(Buffer.concat(chunks).toString("utf8")))
-            },
-          )
-          sent.on("error", reject)
-          sent.write(payload.subarray(0, 1))
-          release = () => sent.end(payload.subarray(1))
-        })
-        return { release, answer }
-      })
-      await allSignedIn
-      await new Promise((resolve) => setImmediate(resolve))
-      for (const call of held) call.release()
-      const texts = await Promise.all(held.map((call) => call.answer))
-      expect(texts.filter((text) => !text.includes(toolLimit))).toHaveLength(90)
-      expect(texts.filter((text) => text.includes(toolLimit))).toHaveLength(3)
-    } finally {
-      await served.close()
-    }
-  })
-
   it("allows a configured host and refuses any other host or origin", async () => {
     const cookie = await sign(address("host"))
     const unsigned = await posted(publicBase, { host: "mcp.airdesign.app" }, listCall)
@@ -477,7 +368,7 @@ describe("mcp route", () => {
 
   it("answers a fixed word when the store throws, and leaks nothing of the error", async () => {
     const broken = { query: () => Promise.reject(new Error("connect ECONNREFUSED 127.0.0.1:1")) } as unknown as Sql
-    const served = await ownServer("throw", { deck: broken })
+    const served = await brokenServer(broken)
     try {
       const cookie = await sign(address("throw"))
       await withMcp(

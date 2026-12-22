@@ -21,7 +21,7 @@ const asked = [{ role: "user", content: "How should slide two open?" }]
 const turnCharge = 3_808_000
 const stoppedCharge = 412 * 4_000 + airaMaxTokens * 20_000 + 200 * 5_000 + 100 * 200
 const wednesday = Date.UTC(2026, 10, 11, 12)
-const toolLimit = "Ninety tool calls in five minutes. The next tool call can run in 300 seconds."
+const toolLimit = "Three hundred tool calls in five minutes. The next tool call can run in 300 seconds."
 const turnLimit = "One hundred twenty turns in five minutes. The next turn can start in 300 seconds."
 
 type Account = { readonly email: string; readonly cookie: string }
@@ -193,11 +193,11 @@ async function listed(client: McpClient) {
 }
 
 describe("the limits an account's calls share hold on every server and after a restart", () => {
-  it("refuses the ninety-first tool call when the ninety landed on two servers, and on a server started after", async () => {
+  it("refuses the three hundred and first tool call when the three hundred landed on two servers, and on a server started after", async () => {
     const account = await signIn()
     for (const on of [first, second]) {
       await withMcp(account.cookie, on, async (client) => {
-        for (let call = 0; call < 45; call += 1) {
+        for (let call = 0; call < 150; call += 1) {
           expect((await listed(client)).isError).toBeFalsy()
         }
       })
@@ -207,7 +207,7 @@ describe("the limits an account's calls share hold on every server and after a r
         expect((await listed(client)).structuredContent).toEqual({ ok: false, refusal: "rate", note: toolLimit })
       })
     }
-  })
+  }, 60_000)
 
   it("refuses the hundred-twenty-first Aira turn when the hundred twenty ran on two servers, and on a server started after", async () => {
     const account = await signIn()
@@ -220,7 +220,7 @@ describe("the limits an account's calls share hold on every server and after a r
       expect(refused.json).toEqual({ ok: false, refusal: "rate", text: turnLimit })
     }
     expect(await ledgerOf(account.email)).toEqual({ spent: String(120 * turnCharge), hold: "0", turn: null })
-  })
+  }, 60_000)
 })
 
 describe("an agent's run on a deck", () => {
