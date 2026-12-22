@@ -1,8 +1,9 @@
+import { screenshotWidths } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { DoomSlide, waitForDoomFonts } from "@airdesign/render"
 import { createElement } from "react"
 import { paintedElement, PictureFontError } from "./painted-picture"
-import { encodeScreenshot, screenshotFit, whiteCanvas } from "./slide-screenshots"
+import { encodeScreenshot, whiteCanvas } from "./slide-screenshots"
 import type { SlideCapture } from "./slide-screenshot-report"
 
 function paintSlide(
@@ -45,7 +46,7 @@ export async function captureSlide(
   slide: doom.NodeId,
   assetUrl: (asset: string) => string | undefined,
 ): Promise<SlideCapture> {
-  const canvas = await slideCanvas(view, slide, assetUrl, Math.min(screenshotFit.width, doom.deckOf(view).size.w))
+  const canvas = await slideCanvas(view, slide, assetUrl, Math.min(screenshotWidths.usual, doom.deckOf(view).size.w))
   if (canvas === "fonts") return { failure: "fonts" }
   return canvas === null ? null : encodeScreenshot(canvas)
 }

@@ -3,6 +3,8 @@ import { knownKeys, recordOf } from "./wire.js"
 
 export const screenshotBytes = 600_000
 
+export const screenshotWidths = { least: 320, usual: 1_280, most: 1_920 } as const
+
 export const screenshotType = "image/jpeg"
 
 export type SlideKey = { readonly slide: NodeId; readonly key: string }

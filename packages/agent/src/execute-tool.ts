@@ -114,7 +114,7 @@ async function screenshots(plan: Plan, host: DeckHost) {
       `Screenshots of the first ${String(shotsPerCall)} slides asked for only. Ask for the rest in another call.`,
     )
   if (wanted.length === 0) return { images, shown, notes }
-  const shots = await host.screenshots(now.deck, now.fold, wanted)
+  const shots = await host.screenshots(now.deck, now.fold, wanted, plan.shotWidth)
   if (shots === "no painter")
     return {
       images,

@@ -82,13 +82,14 @@ async function heldSince(
   },
   email: string,
   signal: AbortSignal,
+  gone: AbortSignal = signal,
 ) {
   let first: string | undefined | null = parsed.role ?? null
   for (;;) {
     const answered = new AbortController()
     const hold = AbortSignal.any([signal, answered.signal])
     const woken = options.listen.wait(hold, { deck: parsed.deck }).then(() => false)
-    const jobs = parsed.paints ? options.screenshots.lease(shelfOf(parsed.deck, email), hold) : woken
+    const jobs = parsed.paints ? options.screenshots.lease(shelfOf(parsed.deck, email), hold, gone) : woken
     try {
       await options.listen.ready()
       if (signal.aborted) return undefined
@@ -162,7 +163,7 @@ export function doomViewHost(options: DoomOptions, email: string, hold = viewHol
         const parsed = await painting(options, read, email)
         const held =
           parsed.wait === true
-            ? await heldSince(options, parsed, email, AbortSignal.any([signal, AbortSignal.timeout(hold)]))
+            ? await heldSince(options, parsed, email, AbortSignal.any([signal, AbortSignal.timeout(hold)]), signal)
             : undefined
         return held ?? unheldSince(options, parsed, email)
       }),

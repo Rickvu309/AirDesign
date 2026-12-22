@@ -249,6 +249,66 @@ describe("an open tab sends the screenshot of each slide of a Doom deck, and an 
     }
   })
 
+  it("paints on the server and asks no tab when the tab that followed the deck has closed", async () => {
+    const { cookie, client, made } = await opened()
+    try {
+      const { rev, slides } = await keysOf(made.deck, cookie)
+      const openDeck = async () => {
+        const state = await client.callTool({ name: "airdesign_get_app_state", arguments: {} })
+        return (state.structuredContent as { openDeck: { deck: string } | null }).openDeck?.deck ?? null
+      }
+      const closed = new AbortController()
+      const following = fetch(`${base}/doom/since`, {
+        method: "POST",
+        signal: closed.signal,
+        headers: { cookie, "content-type": "application/json" },
+        body: JSON.stringify({ deck: made.deck, rev, wait: true }),
+      }).catch(() => undefined)
+      await expect.poll(openDeck, { timeout: 4_000 }).toBe(made.deck)
+      closed.abort()
+      await following
+      await expect.poll(openDeck, { timeout: 4_000 }).toBeNull()
+      const answer = await read(client, made.deck, { slide: slides[0] })
+      expect(answer.structuredContent).toMatchObject({ ok: true, screenshots: [slides[0]] })
+      const told = await ask(base, "POST", "/doom/since", { deck: made.deck, rev }, cookie)
+      expect(told.json).toEqual(stampFormat({ ok: true, deck: made.deck, rev, role: "owner", edits: [] }))
+    } finally {
+      await client.close()
+    }
+  })
+
+  it("paints at the width the agent asks, up to the slide's own, without asking the open tab", async () => {
+    const { cookie, client, made } = await opened()
+    try {
+      const { rev, keyOf, slides } = await keysOf(made.deck, cookie)
+      const [slide] = slides
+      await send(made.deck, rev, { keys: [{ slide, key: keyOf(slide!) }], images: [] }, cookie)
+      const sized = async (width: number) => {
+        const answer = await client.callTool({
+          name: "airdesign_execute",
+          arguments: {
+            deck: made.deck,
+            script: `screenshot({ target: ${JSON.stringify(slide)}, width: ${String(width)} })`,
+          },
+        })
+        const [picture] = (answer.content as readonly Block[]).filter((block) => block.type === "image")
+        const { width: w, height: h } = await sharp(Buffer.from(picture!.data!, "base64")).metadata()
+        return [w, h]
+      }
+      expect(await sized(1920)).toEqual([1920, 1080])
+      expect(await sized(640)).toEqual([640, 360])
+      const told = await ask(base, "POST", "/doom/since", { deck: made.deck, rev }, cookie)
+      expect(told.json).toEqual(stampFormat({ ok: true, deck: made.deck, rev, role: "owner", edits: [] }))
+      const wide = await client.callTool({
+        name: "airdesign_execute",
+        arguments: { deck: made.deck, script: `screenshot({ target: ${JSON.stringify(slide)}, width: 4000 })` },
+      })
+      expect((wide.structuredContent as { note: string }).note).toContain("from 320 to 1920")
+    } finally {
+      await client.close()
+    }
+  })
+
   it("never shows an agent a screenshot another account's tab sent, and paints it on the server instead", async () => {
     const { cookie, client, made } = await opened()
     try {

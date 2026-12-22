@@ -86,7 +86,7 @@ get({ target: s }).problems
   - `get({ target })` returns `{ id, kind, box, parent, children, nodes, layers, problems }` for a slide or layer. Compute positions from `nodes`, the subtree in tree order with `{ id, kind, role, parent, box, text, textStyle, fill, color, children }`. Boxes use the deck's fonts.
   - `get()` returns `{ name, size, slides, style, theme, pictures, layers, problems }`, with `size` as `{ w, h }`. If given `next`, continue with `get({ cursor: next })`. An applied variant adds `variant`. Custom themes have null `style`. `theme` holds `{ colors, fonts, sizes }`.
   - `get({ find: "words" })` finds layers by line. `layers` lists id, kind, `@x,y`, size and look per line, in the field names `update` takes.
-- `screenshot({ target })` adds a screenshot of the slide holding `target`, taken once the edit lands, up to 4 slides a call.
+- `screenshot({ target, width? })` shows the slide holding `target` once the edit lands, up to 4 a call; `width` 320-1920, default 1280.
 - `draw({parent,paths,name?,viewBox?,box?})` returns `{id,paths,space}` (frame, path ids, coordinates). Paint back to front locally or fit `viewBox:[x,y,w,h]` into `box`. Use SVG `d` (optional closed-shape `tone`), smooth `points` ([x,y,width?]), nonoverlapping SVG or pressure `marks` with optional `between`, or image `trace` (see `manga-ink`). Set name, fill, stroke, strokeWidth, dash, opacity. Paths may split. Redraw one with `draw({...art.space,paths:[{target:art.paths[0],d}]})`.
   - `draw({parent:slide,paths:[{d:"M0 0L10 10"},{points:[[0,5,0],[4,1,2],[9,5,0]]}]})`
 

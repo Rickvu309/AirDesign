@@ -18,7 +18,7 @@ describe("a device painter's lease on a deck", () => {
   it("answers a screenshot from a painter that holds a lease, with no editor tab open", async () => {
     const screenshots = new DeckScreenshots()
     const painter = new AbortController()
-    const asked = screenshots.lease(deck, painter.signal)
+    const asked = screenshots.lease(deck, painter.signal, painter.signal)
     const taken = screenshots.take(deck, [{ slide, key }], 5_000)
     expect(await asked).toBe(true)
     expect(screenshots.wantedAmong(deck, [slide])).toEqual([slide])
@@ -35,15 +35,15 @@ describe("a device painter's lease on a deck", () => {
     expect(screenshots.wantedAmong(deck, [slide])).toEqual([])
   })
 
-  it("keeps the lease while the painter waits and for a few seconds after it stops", () => {
+  it("keeps the lease while the painter waits and for a few seconds after its hold ends", () => {
     let now = 1_000
     const screenshots = new DeckScreenshots(undefined, () => now)
     expect(screenshots.leased(deck)).toBe(false)
-    const painter = new AbortController()
-    void screenshots.lease(deck, painter.signal)
+    const hold = new AbortController()
+    void screenshots.lease(deck, hold.signal, new AbortController().signal)
     now += 60_000
     expect(screenshots.leased(deck)).toBe(true)
-    painter.abort()
+    hold.abort()
     now += leaseGrace - 1
     expect(screenshots.leased(deck)).toBe(true)
     now += 1
@@ -51,5 +51,15 @@ describe("a device painter's lease on a deck", () => {
     screenshots.keep(deck, 3, painted)
     expect(screenshots.leased(deck)).toBe(true)
     expect(screenshots.leased(deckOf("other"))).toBe(false)
+  })
+
+  it("lets go of the lease at once when the painter hangs up", () => {
+    let now = 1_000
+    const screenshots = new DeckScreenshots(undefined, () => now)
+    const painter = new AbortController()
+    void screenshots.lease(deck, painter.signal, painter.signal)
+    now += 60_000
+    painter.abort()
+    expect(screenshots.leased(deck)).toBe(false)
   })
 })

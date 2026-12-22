@@ -36,6 +36,7 @@ export type PictureRequest = {
   readonly key: string
   readonly fold: doom.Doom
   readonly slide: doom.NodeId
+  readonly width?: number
   readonly sources: PictureSources
 }
 
@@ -109,7 +110,7 @@ export class ServerPictures {
     this.file = file
   }
 
-  paint({ account, key, fold, slide, sources }: PictureRequest): Promise<ServerShot> {
+  paint({ account, key, fold, slide, width: asked, sources }: PictureRequest): Promise<ServerShot> {
     const held = this.held.get(key)
     if (held !== undefined) {
       this.held.delete(key)
@@ -120,7 +121,7 @@ export class ServerPictures {
     if (mine >= this.limits.waitingPerAccount || (mine > 0 && this.waiting.length >= this.limits.waiting))
       return Promise.resolve(busy(slide))
     const { size } = doom.deckOf(fold)
-    const scale = Math.min(1, this.limits.width / size.w, this.limits.height / size.h)
+    const scale = Math.min(1, (asked ?? this.limits.width) / size.w, this.limits.height / size.h)
     const width = Math.max(1, Math.round(size.w * scale))
     const height = Math.max(1, Math.min(this.limits.height, Math.ceil((width * size.h) / size.w)))
     return new Promise((resolve) => {
