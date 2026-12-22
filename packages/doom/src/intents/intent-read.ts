@@ -46,6 +46,7 @@ import {
   words,
   wrongForm,
 } from "../model/index.js"
+import { embeddedPngLimits } from "../model/index.js"
 import type { DeckDefinitions, Refusal } from "../model/index.js"
 import { textStyleNames } from "../model/index.js"
 import { type Theme, readTheme } from "../model/index.js"
@@ -180,10 +181,14 @@ const readGradient: Reader<IntentGradient> = refined(
   "stops",
   { code: "gradient-stops" },
 )
+const imageAddress = words(limits.address, 1)
+const dataImage = words(embeddedPngLimits.chars, 1)
+const readImage: Reader<string> = (raw) =>
+  typeof raw === "string" && raw.startsWith("data:") ? dataImage(raw) : imageAddress(raw)
 const paintReaders: readonly Reader<IntentPaint>[] = [
   readColor,
   object({ color: readColor }, readOpacity),
-  object({ image: words(limits.address, 1) }, readOpacity),
+  object({ image: readImage }, readOpacity),
   readGradient,
 ]
 const readIntentPaint = union<IntentPaint>({ code: "fill" }, paintReaders)

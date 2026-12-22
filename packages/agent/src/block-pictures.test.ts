@@ -4,7 +4,7 @@ import { testTheme } from "@airdesign/doom/testing"
 import { describe, expect, it } from "vitest"
 
 import { callTool, type DeckHost, type Session } from "./index.js"
-import type { NamedImage } from "./named-image.js"
+import { imageReasons, type NamedImage } from "./named-image.js"
 import { memoryDecks } from "./testing/memory-decks.js"
 
 const harbour = "https://images.example.com/harbour.jpg"
@@ -104,9 +104,7 @@ describe("a picture an agent gives a block", () => {
     })
     expect((await place("harbour.jpg")).fields).toMatchObject({
       field: "picture",
-      note: expect.stringContaining(
-        "is not an https address, brand:<name or domain>, or an image hash from this deck or uploadLink()",
-      ),
+      note: expect.stringContaining(imageReasons.unknown),
     })
     expect(doom.childrenOf(by.decks.decks.get(deck as never)!, slides[0] as doom.NodeId)).toEqual([])
   })

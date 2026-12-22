@@ -15,7 +15,7 @@ export const summaryMost = 80
 
 const forms = {
   fields: "One of deck, script, runId, summary.",
-  script: `JavaScript, 1 to ${scriptBytes.toLocaleString("en")} characters.`,
+  script: `JavaScript, 1 to ${scriptBytes.toLocaleString("en")} characters. A picture too big for that goes through uploadLink().`,
   runId: "The runId a call answered: 1 to 64 of letters, digits, _ or -.",
   summary: `A short label for this call, 1 to ${String(summaryMost)} characters.`,
 } as const

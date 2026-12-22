@@ -15,7 +15,8 @@ import * as doom from "@airdesign/doom"
 
 import { servedFontMetrics } from "../platform/font-metrics.js"
 import type { FontSource } from "../platform/font-source.js"
-import { fetchImage, type FetchWatch } from "../platform/image-fetch.js"
+import { dataImageBytes } from "../platform/data-image.js"
+import { fetchImage, readImage, type FetchWatch } from "../platform/image-fetch.js"
 import { imageAddress } from "../platform/web-address.js"
 import { pictureHosts } from "./picture-hosts.js"
 import { inkColor } from "../platform/picture-ink.js"
@@ -117,6 +118,8 @@ async function fetchedImage(
   watch: FetchWatch,
   email: string,
 ): Promise<Fetched | Unfetched | Unasked> {
+  const data = dataImageBytes(name)
+  if (data !== null) return readImage(data, email)
   const brand = brandImage(name)
   if (brand === undefined) {
     const address = imageAddress(name)
