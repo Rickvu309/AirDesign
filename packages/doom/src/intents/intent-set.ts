@@ -11,9 +11,10 @@ import { laneOf, lineEnds } from "./intent-line-ends.js"
 import { defaultsOf, themeOf } from "./intent-place.js"
 import { notesText } from "../model/index.js"
 import { resizedBy } from "./intent-resize.js"
-import { bakeLayout } from "../layout/index.js"
+import { bakeLayout, groupWrites, isGroup } from "../layout/index.js"
 import { measureWith } from "../layout/index.js"
 import { type NodeId, readNodeId } from "../model/index.js"
+import { type Box, zeroBox } from "../model/index.js"
 import type { Geometry, Point } from "../model/index.js"
 import type { Doom, Node } from "../model/index.js"
 import { descendantsOf, isLive, propOf, slideOf, slidesOf } from "../model/index.js"
@@ -130,6 +131,19 @@ function kindLook(node: Node, intent: SetIntent): SetIntent {
   return look === undefined ? intent : { ...intent, ...look }
 }
 
+function resizeGroup(draft: Draft, node: Node, asked: NonNullable<SetIntent["box"]>, values: Values): void {
+  const boxes = sourceBoxes(draft, [node.id])
+  const { x, y, w, h } = { ...(boxes?.get(node.id) ?? zeroBox), ...asked }
+  const { rotation, flipH, flipV } = values.box ?? zeroBox
+  const to = { center: { x: x + w / 2, y: y + h / 2 }, w, h, rotation }
+  const [own, ...inside] = groupWrites(draft.doom, (id) => boxes?.get(id), node, to, {
+    keepRatio: false,
+    anchor: { x: -1, y: -1 },
+  })
+  put(draft, node.id, { ...values, ...(own === undefined ? {} : { box: { ...(own.value as Box), flipH, flipV } }) })
+  draft.writes.push(...inside)
+}
+
 export function compileSet(draft: Draft, given: SetIntent): void {
   if (given.insert !== undefined && given.target.startsWith("*."))
     stop("shape", undefined, "insert", "needs", { code: "needs-text" })
@@ -203,7 +217,9 @@ export function compileSet(draft: Draft, given: SetIntent): void {
         (write) => write.node !== node.id || !(write.prop in values),
       ),
     )
-  put(draft, node.id, values)
+  const scales = intent.box !== undefined && intent.layout === undefined && intent.sizing === undefined && isGroup(node)
+  if (scales) resizeGroup(draft, node, intent.box, values)
+  else put(draft, node.id, values)
   if (intent.link === "none") draft.writes.push({ node: node.id, prop: "link", value: null })
   if (intent.cell === "none") draft.writes.push({ node: node.id, prop: "cell", value: null })
 }

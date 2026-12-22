@@ -197,6 +197,15 @@ door:
       ]
     src/layout/index.ts:
       [
+        Limits,
+        Scaling,
+        groupWrites,
+        heldBox,
+        heldScale,
+        heldSide,
+        isGroup,
+        limitsOf,
+        turned,
         Arrowhead,
         Bounds,
         FadeStep,

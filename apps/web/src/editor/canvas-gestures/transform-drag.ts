@@ -7,15 +7,11 @@ import {
   resizeBox,
   resizeSelection,
   rotatedAngle,
-  turned,
-  type Limits,
   type ResizeGrip,
   type RotateGrip,
   type TransformGrip,
 } from "./transform-math"
 import { croppedPaint } from "./crop-drag"
-import { isGroup } from "@/design/layer-kind"
-import { limitsOf, scaledChildren, type Scaling } from "./group-scale"
 import { memberOf, type Member } from "./selection-frame"
 import { apply, invert, type Bounds, type Placed, type Point, type SlideGeometry } from "@/editing/slide-geometry"
 
@@ -145,8 +141,8 @@ function held(
   least: Least | undefined,
   asked: { readonly w: number; readonly h: number } | undefined,
   ratio: boolean,
-): Limits {
-  const own = limitsOf(view, id)
+): doom.Limits {
+  const own = doom.limitsOf(view.nodes.get(id))
   const fit = asked === undefined ? undefined : least?.get(id)?.least(asked, ratio)
   if (fit === undefined) return own
   const most = (a: number | undefined, b: number) => (a === undefined ? b : Math.max(a, b))
@@ -177,7 +173,7 @@ function freelyResized(
   dx: number,
   dy: number,
   modifiers: { readonly keepRatio: boolean; readonly fromCenter: boolean },
-  limits: (id: doom.NodeId) => Limits = (id) => limitsOf(view, id),
+  limits: (id: doom.NodeId) => doom.Limits = (id) => doom.limitsOf(view.nodes.get(id)),
 ): Resized {
   const frames = new Map<doom.NodeId, Tilted>()
   const [only] = members
@@ -279,39 +275,29 @@ function textResize(
   return heightChanged || widthChanged ? "fixed" : text.resize
 }
 
-function placedWrites(input: TransformInput, member: Member, next: Tilted, scaling: Scaling): readonly doom.Write[] {
+function placedWrites(
+  input: TransformInput,
+  member: Member,
+  next: Tilted,
+  scaling: doom.Scaling,
+): readonly doom.Write[] {
   const { view, geometry, grip } = input
   const placed = geometry.byId.get(member.id) as Placed
   const node = view.nodes.get(member.id)!
   const parent = placed.parent === null ? undefined : geometry.byId.get(placed.parent)
-  const local = parent === undefined ? next.center : apply(invert(parent.content), next.center)
+  const center = parent === undefined ? next.center : apply(invert(parent.content), next.center)
+  const rotation = doom.wrapRotation(next.rotation - (parent?.rotation ?? 0))
+  if (doom.isGroup(node)) {
+    const laid = (id: doom.NodeId) => geometry.byId.get(id)?.node.box
+    return doom.groupWrites(view, laid, node, { center, w: next.w, h: next.h, rotation }, scaling)
+  }
   const w = Math.max(1, Math.round(next.w))
   const h = Math.max(1, Math.round(next.h))
-  const stored = doom.propOf(node, "box") ?? doom.unfittedBox(placed.node.box)
-  const rotation = doom.wrapRotation(next.rotation - (parent?.rotation ?? 0))
-  const fit = placed.node.box.fit
-  const across = w / (member.w || 1)
-  const down = h / (member.h || 1)
-  const scalePoint = ({ x, y }: Point) => ({ x: x * across, y: y * down })
-  const shift = doom.fitShift(
-    { w, h, rotation },
-    fit === undefined ? undefined : { origin: scalePoint(fit.origin), pivot: scalePoint(fit.pivot) },
-  )
-  const box = {
-    ...stored,
-    x: Math.round(local.x - w / 2 - shift.x),
-    y: Math.round(local.y - h / 2 - shift.y),
-    w,
-    h,
-    rotation,
-  }
+  const stored = doom.propOf(node, "box") ?? placed.node.box
+  const box = { ...stored, x: Math.round(center.x - w / 2), y: Math.round(center.y - h / 2), w, h, rotation }
   const widthChanged = w !== Math.round(member.w)
   const heightChanged = h !== Math.round(member.h)
   const writes: doom.Write[] = [{ node: member.id, prop: "box", value: box }]
-  if (isGroup(view, member.id)) {
-    if (widthChanged || heightChanged) writes.push(...scaledChildren(view, geometry, member.id, across, down, scaling))
-    return writes
-  }
   const sizing = doom.propOf(node, "sizing") ?? { w: "fixed" as const, h: "fixed" as const }
   const fixed = {
     ...sizing,
@@ -375,9 +361,9 @@ export function transformedBy(input: TransformInput): Transformed {
   const grip = input.grip as ResizeGrip
   const by = { x: input.at.x - input.origin.x, y: input.at.y - input.origin.y }
   const anchor = anchorOf(grip, input.fromCenter)
-  const scaling = (member: Member): Scaling => ({
+  const scaling = (member: Member): doom.Scaling => ({
     keepRatio: keepsRatio(input, members),
-    anchor: members.length === 1 ? anchor : turned(anchor, -member.rotation),
+    anchor: members.length === 1 ? anchor : doom.turned(anchor, -member.rotation),
   })
   const placed = (moved: Resized) =>
     members.flatMap((member) => placedWrites(input, member, moved.frames.get(member.id)!, scaling(member)))

@@ -13,18 +13,20 @@ export const storedBox = (node: Node): Box => prop(node, "box") ?? nothing
 export const layoutOf = (node: Node): Layout => prop(node, "layout") ?? { mode: "none" }
 export const isLine = (node: Node) => prop(node, "geometry")?.kind === "line"
 
-export function freeGroup(node: Node): boolean {
+export function isGroup(node: Node | undefined): boolean {
+  if (node?.type !== "frame") return false
   const sizing = prop(node, "sizing")
   return (
-    node.type === "frame" &&
     sizing?.w === "hug" &&
     sizing.h === "hug" &&
     layoutOf(node).mode === "none" &&
     (prop(node, "fills") ?? []).length === 0 &&
-    (prop(node, "strokes") ?? []).length === 0 &&
-    prop(node, "clip") !== true &&
-    prop(node, "mask") !== true
+    (prop(node, "strokes") ?? []).length === 0
   )
+}
+
+export function freeGroup(node: Node): boolean {
+  return isGroup(node) && prop(node, "clip") !== true && prop(node, "mask") !== true
 }
 
 export function modes(node: Node): { readonly w: Mode; readonly h: Mode } {
