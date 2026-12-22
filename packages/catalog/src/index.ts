@@ -73,7 +73,6 @@ export {
   mediaViewPath,
   mediaViewRoute,
   deckPaths,
-  oauthRoutes,
   oauthPaths,
   signInElsewherePath,
   frontRoute,
@@ -91,6 +90,7 @@ export {
   type EditRefusal,
   type WireRefusal,
 } from "./deck-routes.js"
+export { oauthRoutes } from "./oauth-routes.js"
 export {
   clientFormat,
   deckFormat,
