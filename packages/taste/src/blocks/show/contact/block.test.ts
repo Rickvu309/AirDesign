@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, blocks, formats, problemRules, style, styles, variablesOf } from "../../../index.js"
+import { drawnWith, noted } from "../../../testing/noted.js"
 
 const estimate = doom.measureWith({})
 const least = blocks().find(({ name }) => name === "contact")!.minimum.w
@@ -142,17 +143,24 @@ describe("the contact block", () => {
     expect(twelve.layers.get("Person: Maya Chen face")!.box.h).toBe(Number(twelve.variables["sizing.avatar.small"]))
   })
 
-  it("refuses a person with no name or no way to reach them, more than twelve people, and people taller than the body", () => {
+  it("refuses a person with no name and people taller than the body", () => {
     const [first] = team
     expect(refusal({ people: [{ ...first, name: "" }] })).toMatchObject({ field: "people" })
-    expect(refusal({ people: [{ name: "Maya Chen", role: "Engagement partner" }] })).toMatchObject({
-      field: "people",
-      message: expect.stringContaining("Maya Chen"),
-    })
-    expect(refusal({ people: Array.from({ length: 13 }, () => first) })).toMatchObject({ field: "people" })
     expect(refusal({ people: [...team, ...team.slice(0, 5)] }, standard)).toMatchObject({
       field: "box",
       message: expect.stringContaining("team address"),
     })
+    expect(refusal({ people: Array.from({ length: 13 }, () => first) })).toMatchObject({ field: "box" })
+  })
+
+  it("notes more than twelve people and a person no one can reach, and draws them", () => {
+    const people = Array.from({ length: 16 }, (_, at) => ({
+      name: `Person ${String(at + 1)}`,
+      email: "team@fathom.example",
+    }))
+    expect(noted("contact", { people })).toEqual(drawnWith(["people", "block-count", "16 people"]))
+    expect(noted("contact", { people: [{ name: "Maya Chen", role: "Engagement partner" }] })).toEqual(
+      drawnWith(["people.0", "block-form", "Maya Chen has no phone number"]),
+    )
   })
 })

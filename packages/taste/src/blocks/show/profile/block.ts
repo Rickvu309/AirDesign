@@ -1,4 +1,5 @@
 import {
+  advise,
   BlockPropertyError,
   choice,
   filled,
@@ -23,10 +24,19 @@ const refuse = (note: string): never => {
 
 function factsOf(facts: readonly Fact[]): readonly Fact[] {
   const given = facts.filter(({ value }) => value.trim() !== "")
+  if (given.length === 0) refuse("give the facts the point needs, each a short label and its value.")
   if (given.length < profileRules.fewest)
-    refuse("give three facts or more, each a short label and its value. A name with fewer facts fits a caption.")
+    advise(
+      "facts",
+      "block-count",
+      `${String(given.length)} ${given.length === 1 ? "fact makes" : "facts make"} a thin profile; it reads best with three or more. A name with fewer facts fits a caption.`,
+    )
   if (given.length > profileRules.most)
-    refuse(`keep the ${String(profileRules.most)} facts the point needs, and move the rest to a table.`)
+    advise(
+      "facts",
+      "block-count",
+      `${String(given.length)} facts are more than the ${String(profileRules.most)} a profile reads well with. Keep those the point needs, and move the rest to a table.`,
+    )
   given.forEach(({ label }, at) => {
     if (label.trim() === "") refuse(`give fact ${String(at + 1)} a label, such as Founded.`)
   })

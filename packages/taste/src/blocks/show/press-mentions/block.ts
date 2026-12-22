@@ -1,5 +1,6 @@
 import {
   aspect,
+  advise,
   BlockPropertyError,
   type Entry,
   filled,
@@ -26,18 +27,24 @@ const counted = (words: string) => words.split(/\s+/).filter((word) => /\p{L}|\p
 
 function mentionsOf(mentions: readonly Entry[]): readonly Mention[] {
   if (mentions.length < pressRules.fewest)
-    refuse("mentions", "give three mentions or more. Quote one or two in the text, or use a customer quote.")
-  if (mentions.length > pressRules.most)
-    refuse(
+    advise(
       "mentions",
-      `${String(mentions.length)} mentions are too many to read at a glance. Keep the ${String(pressRules.most)} that back the claim.`,
+      "block-count",
+      `${String(mentions.length)} ${mentions.length === 1 ? "mention makes" : "mentions make"} thin coverage; the block reads best with three or more. Quote one or two in the text, or use a customer quote.`,
+    )
+  if (mentions.length > pressRules.most)
+    advise(
+      "mentions",
+      "block-count",
+      `${String(mentions.length)} mentions are more than the ${String(pressRules.most)} that read at a glance. Keep those that back the claim.`,
     )
   return mentions.map(({ publication = "", line = "", picture = "", ratio = "" }, at) => {
     const said = line.trim()
     if (counted(said) > pressRules.mostWords)
-      refuse(
+      advise(
         `mentions.${String(at)}.line`,
-        `mention ${String(at + 1)} runs to ${String(counted(said))} words. Cut it to the headline, or the sentence that makes the claim, with an ellipsis (…) for any gap.`,
+        "block-words",
+        `mention ${String(at + 1)} has ${String(counted(said))} words, and a line reads best at ${String(pressRules.mostWords)} or fewer. Cut it to the headline, or the sentence that makes the claim, with an ellipsis (…) for any gap.`,
       )
     const given = ratio.trim() === "" ? pictureRatio.default : Number(ratio)
     if (!pictureRatio.accepts(given))

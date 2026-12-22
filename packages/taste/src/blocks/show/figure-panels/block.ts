@@ -1,4 +1,14 @@
-import { aspect, BlockPropertyError, filled, keysOf, picture, records, text, counts } from "../../../tree/index.js"
+import {
+  aspect,
+  advise,
+  BlockPropertyError,
+  filled,
+  keysOf,
+  picture,
+  records,
+  text,
+  counts,
+} from "../../../tree/index.js"
 import { type LayoutFrame, columnFrame, gridFrame, noPadding, originBox } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { pictureBox } from "../../../families/pictures/index.js"
@@ -41,10 +51,12 @@ export const figurePanels = defineBlock({
   advice: split,
   bodyWidthAdvice: { field: "panels", note: `4:3 holds up to four panels. ${split}` },
   build: ({ title, finding, aspect, panels, credit }, kit) => {
+    if (panels.length === 0) throw new BlockPropertyError("panels", "Give the panels the figure shows.")
     if (panels.length < rules.fewest)
-      throw new BlockPropertyError(
+      advise(
         "panels",
-        "Give at least two panels. Use annotated-picture or the matching chart block for one.",
+        "block-count",
+        "one panel has nothing to compare with. Give two or more, or use annotated-picture or the matching chart block.",
       )
 
     const columns = panels.length > rules.standard ? rules.columns : rules.fewest
@@ -71,7 +83,12 @@ export const figurePanels = defineBlock({
     const keys = keysOf(panels.map(({ picture, caption }) => picture || caption || ""))
     const shown = panels.map(({ picture: image = "", caption = "", missing = "" }, at) => {
       const letter = letters.charAt(at)
-      if (caption.trim() === "") throw new BlockPropertyError("panels", `Give a caption for panel ${letter}.`)
+      if (caption.trim() === "")
+        advise(
+          `panels.${String(at)}.caption`,
+          "block-form",
+          `panel ${letter} has no caption. Say in a few words what it shows.`,
+        )
       if (image === "" && missing.trim() === "")
         throw new BlockPropertyError(
           "panels",

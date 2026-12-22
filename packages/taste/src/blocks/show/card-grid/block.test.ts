@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 
 import { block, blocks, formats, problemRules, styles } from "../../../index.js"
 import { sampleOf } from "../../../testing/samples.js"
+import { drawnWith, noted } from "../../../testing/noted.js"
 
 const estimate = doom.measureWith({})
 const neutral = styles.find(({ id }) => id === "neutral")!.theme
@@ -75,9 +76,20 @@ describe("the card grid", () => {
     expect(five.get("Card: Example 4")!.y).toBeGreaterThan(five.get("Card: Example 1")!.y)
   })
 
-  it("refuses one card, more than six, and a card with no line", () => {
-    expect(refusal({ cards: examples(1) })).toMatch(/two cards or more/)
-    expect(refusal({ cards: examples(7) })).toMatch(/too many to compare/)
-    expect(refusal({ cards: [...examples(2), { title: "Alone" }] })).toMatch(/give card 3 a line/)
+  it("refuses a card with no title", () => {
+    expect(refusal({ cards: [...examples(2), { line: "No title here." }] })).toMatch(/give card 3 a title/)
+  })
+
+  it("notes one card, more than six and a card with no line, and draws them", () => {
+    expect(noted("card-grid", { cards: examples(1) })).toEqual(drawnWith(["cards", "block-count", "one card"]))
+    const eight = examples(8).map((each) => ({ ...each, line: "One short line." }))
+    expect(noted("card-grid", { cards: eight })).toEqual(drawnWith(["cards", "block-count", "8 cards"]))
+    expect(noted("card-grid", { cards: [...examples(2), { title: "Alone" }] })).toEqual(
+      drawnWith(["cards.2.line", "block-form", "card 3 has no line"]),
+    )
+    const { layers } = drawn({ cards: eight })
+    const rows = new Set(eight.map(({ title }) => layers.get(`Card: ${title}`)!.y))
+    expect(rows.size).toBe(2)
+    expect(refusal({ cards: examples(12) })).toMatch(/needs \d+ px of height/)
   })
 })

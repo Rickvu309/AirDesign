@@ -2,6 +2,7 @@ import { isRefusal, propOf, props, readNodeId, type Resolved } from "@airdesign/
 
 import {
   aspect,
+  advise,
   BlockPropertyError,
   choice,
   filled,
@@ -163,9 +164,10 @@ function arrowsOf(raw: string, letter: string, inset: number): readonly Arrow[] 
     .map((line) => line.trim())
     .filter(Boolean)
   if (lines.length > rules.arrowsPerView)
-    throw new BlockPropertyError(
-      "views",
-      `Give view ${letter} up to four arrows and describe the other landmarks in the caption.`,
+    advise(
+      `views.${String(letters.indexOf(letter))}.arrow`,
+      "block-count",
+      `view ${letter} has ${String(lines.length)} arrows, more than the ${String(rules.arrowsPerView)} one image reads well with. Describe the other landmarks in the caption.`,
     )
   return lines.map((line) => {
     const coords = line.split(",").map((item) => (item.trim() === "" ? NaN : Number(item)))
@@ -283,10 +285,15 @@ export const medicalImagePanel = defineBlock({
   },
   bodyWidthAdvice: { field: "views", note: `4:3 holds up to three views. ${split}` },
   build: ({ title, finding, aspect, views, sizeMatters, size, credit }, kit) => {
+    if (views.length === 0) throw new BlockPropertyError("views", "Give the views the panel compares.")
     if (views.length < rules.fewest)
-      throw new BlockPropertyError("views", "Give at least two comparable views. Use annotated-picture for one view.")
+      advise(
+        "views",
+        "block-count",
+        "one view has nothing to compare with. Give two or more comparable views, or use annotated-picture.",
+      )
     const limit =
-      views.length === rules.fewest
+      views.length <= rules.fewest
         ? viewLimits.pair
         : views.length === rules.standard
           ? viewLimits.three
@@ -431,7 +438,7 @@ export const medicalImagePanel = defineBlock({
           x: 0,
           y: 0,
           w:
-            views.length === rules.fewest
+            views.length <= rules.fewest
               ? "{layout.region.medicalImagePanel.pair.w}"
               : "{layout.region.medicalImagePanel.w}",
           h: "{layout.region.medicalImagePanel.h}",

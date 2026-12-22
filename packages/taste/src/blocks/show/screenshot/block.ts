@@ -1,6 +1,6 @@
 import { type Resolved, propOf } from "@airdesign/doom"
 
-import { BlockPropertyError, choice, picture, spots, text, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, choice, picture, spots, text, counts } from "../../../tree/index.js"
 import { joinLastWords } from "../../../tree/index.js"
 import { devices } from "../../../parts/index.js"
 import { defineBlock, type Laid } from "../../../families/kit/index.js"
@@ -9,7 +9,7 @@ import { columnFrame, plotFrame } from "../../../tree/index.js"
 const unit = { kind: "linear", min: 0, max: 1 } as const
 const screenLeast = { w: "{sizing.screenshot.minimum.screen.w}", h: "{sizing.screenshot.minimum.screen.h}" } as const
 const phoneLeast = { w: "{sizing.screenshot.minimum.phone.w}", h: "{sizing.screenshot.minimum.phone.h}" } as const
-const rules = counts({ callouts: 2, characters: 24 })
+const rules = counts({ callouts: 2, listed: 6, characters: 24 })
 
 type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 
@@ -64,17 +64,28 @@ export const screenshot = defineBlock({
   props: {
     picture: picture(),
     device: choice(devices, "none"),
-    callouts: spots([], rules.callouts, "for more, zoom a crop of the detail instead"),
+    callouts: spots(
+      [],
+      rules.listed,
+      `${String(rules.callouts)} or fewer read best; for more, zoom a crop of the detail instead`,
+    ),
     caption: text("", "one sentence that says what the screen shows, or empty when the slide title says it"),
   },
   variants: [],
   fit: fitCallouts,
   build: ({ picture, device, callouts, caption }, kit) => {
+    if (callouts.length > rules.callouts)
+      advise(
+        "callouts",
+        "block-count",
+        `${String(callouts.length)} callouts are more than the ${String(rules.callouts)} a screen reads well with. Zoom a crop of the detail instead.`,
+      )
     callouts.forEach(({ text }, at) => {
       if ([...text].length > rules.characters)
-        throw new BlockPropertyError(
-          "callouts",
-          `screenshot: callout ${String(at + 1)} runs to ${String([...text].length)} characters. Keep a callout to a few words, at most ${String(rules.characters)} characters, and move a longer note into the text beside the screen.`,
+        advise(
+          `callouts.${String(at)}.text`,
+          "block-words",
+          `callout ${String(at + 1)} has ${String([...text].length)} characters, and one reads best at ${String(rules.characters)} or fewer. Keep it to a few words, and move a longer note into the text beside the screen.`,
         )
     })
     const shown = kit.part(

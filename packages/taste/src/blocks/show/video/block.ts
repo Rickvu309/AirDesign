@@ -1,5 +1,5 @@
 import { drawBlock, columnFrame, noPadding, originBox } from "../../../tree/index.js"
-import { address, BlockPropertyError, filled, picture, text } from "../../../tree/index.js"
+import { address, advise, filled, picture, text } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 const clipLength = /^(\d{1,2}:)?\d{1,2}:\d{2}$/
 
@@ -80,7 +80,11 @@ export const video = defineBlock({
   build: ({ poster, video: clip, caption, length }, kit) => {
     const time = length.trim()
     if (time !== "" && !clipLength.test(time))
-      throw new BlockPropertyError("length", "video: give length as minutes and seconds, such as 2:06.")
+      advise(
+        "length",
+        "block-form",
+        `"${time}" reads best as minutes and seconds, such as 2:06. Give the clip's length in that form.`,
+      )
     return columnFrame(
       "Video",
       {

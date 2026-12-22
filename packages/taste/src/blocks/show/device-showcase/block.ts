@@ -1,13 +1,4 @@
-import {
-  BlockPropertyError,
-  choice,
-  type Entry,
-  filled,
-  keysOf,
-  picture,
-  records,
-  counts,
-} from "../../../tree/index.js"
+import { advise, choice, type Entry, filled, keysOf, picture, records, counts } from "../../../tree/index.js"
 import { type Child, columnFrame, originBox, rowFrame } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
@@ -16,15 +7,14 @@ const desktops = ["browser", "laptop"] as const
 
 type Screen = { readonly picture: string; readonly label: string }
 
-const refuse = (note: string): never => {
-  throw new BlockPropertyError("screens", `device-showcase: ${note}`)
-}
-
 function screensOf(screens: readonly Entry[]): readonly Screen[] {
-  if (screens.length < deviceShowcaseRules.fewest) refuse("give two screens or more; one screen goes in screenshot.")
+  if (screens.length < deviceShowcaseRules.fewest)
+    advise("screens", "block-count", "one screen shows no flow. Give two or three, or use screenshot for one.")
   if (screens.length > deviceShowcaseRules.most)
-    refuse(
-      `${String(screens.length)} screens are too small to read side by side. Pick the ${String(deviceShowcaseRules.most)} that make the point, or use picture-grid.`,
+    advise(
+      "screens",
+      "block-count",
+      `${String(screens.length)} screens are more than the ${String(deviceShowcaseRules.most)} that stay readable together. Pick those that make the point, or use picture-grid.`,
     )
   return screens.map(({ picture = "", label = "" }) => ({ picture, label: label.trim() }))
 }
@@ -44,13 +34,15 @@ export const deviceShowcase = defineBlock({
         [{ label: "Find the deck" }, { label: "Edit the slides" }, { label: "Present the deck" }],
         { min: 1, max: deviceShowcaseRules.listed },
       ),
-      type: `${String(deviceShowcaseRules.fewest)} to ${String(deviceShowcaseRules.most)} screen records. Give each a picture as an HTTPS address or deck asset hash and a short one-line label. Use screenshot for one view or picture-grid for a larger set`,
+      type: `up to ${String(deviceShowcaseRules.listed)} screen records, ${String(deviceShowcaseRules.fewest)} or ${String(deviceShowcaseRules.most)} reading best. Give each a picture as an HTTPS address or deck asset hash and a short one-line label. Use screenshot for one view or picture-grid for a larger set`,
     },
   },
   variants: [],
   build: ({ device, screens }, kit) => {
     const shown = screensOf(screens)
     const keys = keysOf(shown.map(({ label }) => label))
+    const columns = shown.length <= deviceShowcaseRules.most ? shown.length : Math.ceil(shown.length / 2)
+    const lines = Array.from({ length: Math.ceil(shown.length / columns) }, (_, row) => row)
     const outline = ({ picture: screen }: Screen, at: number): Child =>
       kit.part(
         "device-frame",
@@ -65,14 +57,37 @@ export const deviceShowcase = defineBlock({
     return columnFrame(
       "Device showcase",
       {
-        box: originBox("{layout.region.body.w}", "{layout.region.tiles.h}"),
+        box: originBox(
+          "{layout.region.body.w}",
+          lines.length > 1 ? "{layout.region.body.h}" : "{layout.region.tiles.h}",
+        ),
         sizing: { w: "fixed", h: "fixed" },
         gap: "{gap.group}",
         align: "top-center",
       },
       [
-        rowFrame("Devices", { sizing: { w: "fill", h: "fill" }, gap: "{space.1400}" }, shown.map(outline)),
-        rowFrame("Labels", { sizing: { w: "fill", h: "hug" }, gap: "{space.1400}" }, shown.map(labelOf)),
+        ...lines.flatMap((row) => {
+          const own = row === 0 ? "" : ` ${String(row + 1)}`
+          const inRow = (drawn: readonly Child[]): readonly Child[] => {
+            const given = drawn.slice(row * columns, (row + 1) * columns)
+            const open = Array.from({ length: columns - given.length }, (_, at) =>
+              columnFrame(`Open place ${String(at + 1)}`, { sizing: { w: "fill", h: "hug" } }, []),
+            )
+            return [...given, ...open]
+          }
+          return [
+            rowFrame(
+              `Devices${own}`,
+              { sizing: { w: "fill", h: "fill" }, gap: "{space.1400}" },
+              inRow(shown.map(outline)),
+            ),
+            rowFrame(
+              `Labels${own}`,
+              { sizing: { w: "fill", h: "hug" }, gap: "{space.1400}" },
+              inRow(shown.map(labelOf)),
+            ),
+          ]
+        }),
       ],
     )
   },

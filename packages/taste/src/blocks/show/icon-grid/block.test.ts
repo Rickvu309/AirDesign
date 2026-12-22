@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 
 import { block, blocks, formats, problemRules, styles } from "../../../index.js"
 import { sampleOf } from "../../../testing/samples.js"
+import { drawnWith, noted } from "../../../testing/noted.js"
 
 const estimate = doom.measureWith({})
 const neutral = styles.find(({ id }) => id === "neutral")!.theme
@@ -88,13 +89,29 @@ describe("the icon grid", () => {
     expect(plain.get("Item: Feature 1 label")!.y).toBe(plain.get("Items")!.y)
   })
 
-  it("refuses too few or too many items, a long label, icons on some items only and an icon used twice", () => {
-    expect(refusal({ items: features(2) })).toMatch(/three items or more/)
-    expect(refusal({ items: features(17) })).toMatch(/too many to scan/)
-    expect(refusal({ items: [...features(2), { label: "One label of far too many words", icon: "star" }] })).toMatch(
-      /Keep a label to 5 words/,
+  it("refuses an item with no label and a name that is no icon", () => {
+    expect(refusal({ items: [...features(2), { label: " " }] })).toMatch(/give item 3 a label/)
+    expect(refusal({ items: features(3).map((each) => ({ ...each, icon: "A Truck" })) })).toMatch(/Lucide icon name/)
+  })
+
+  it("notes few or many items, a long label and icons that are missing, repeated or mixed, and draws them", () => {
+    const plain = (count: number) => Array.from({ length: count }, (_, at) => ({ label: `Item ${String(at + 1)}` }))
+    for (const count of [1, 2, 17, 24])
+      expect(noted("icon-grid", { items: plain(count) })).toEqual(
+        drawnWith(["items", "block-count", `${String(count)} item`]),
+      )
+    expect(noted("icon-grid", { items: [...plain(2), { label: "One label of far too many words" }] })).toEqual(
+      drawnWith(["items.2.label", "block-words", "7 words"]),
     )
-    expect(refusal({ items: [...features(2), { label: "No icon" }] })).toMatch(/an icon, or none/)
-    expect(refusal({ items: [...features(2), { label: "Twice", icon: "truck" }] })).toMatch(/its own icon/)
+    const iconed = (...icons: readonly string[]) => ({
+      items: icons.map((icon, at) => ({ label: `Item ${String(at + 1)}`, icon })),
+    })
+    expect(noted("icon-grid", iconed("truck", "star", ""))).toEqual(drawnWith(["items", "block-form", "some do not"]))
+    expect(noted("icon-grid", iconed("truck", "star", "truck"))).toEqual(
+      drawnWith(["items", "block-form", "share an icon"]),
+    )
+    expect(noted("icon-grid", iconed("truck", "star", "tabler/map"))).toEqual(
+      drawnWith(["items", "block-form", "different icon families"]),
+    )
   })
 })

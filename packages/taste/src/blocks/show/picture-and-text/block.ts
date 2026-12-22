@@ -1,6 +1,8 @@
-import { itemOrder, choice, filled, list, picture, text } from "../../../tree/index.js"
+import { advise, counts, itemOrder, choice, filled, list, picture, text } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { columnFrame, originBox, rowFrame } from "../../../tree/index.js"
+
+const rules = counts({ most: 5, listed: 10 })
 
 export const pictureAndText = defineBlock({
   name: "picture-and-text",
@@ -20,13 +22,20 @@ export const pictureAndText = defineBlock({
         "Its lamp is already lit at dusk.",
         "Open water lies all around it.",
       ],
-      5,
+      rules.listed,
+      `up to ${String(rules.listed)} points, each one line of text that is not empty; three to ${String(rules.most)} read best`,
     ),
     side: choice(["right", "left"], "right"),
     marker: itemOrder(),
   },
   variants: [],
   build: ({ picture, header, points, side, marker }, kit) => {
+    if (points.length > rules.most)
+      advise(
+        "points",
+        "block-count",
+        `${String(points.length)} points are more than the ${String(rules.most)} that read well beside a picture. Keep those the picture shows, or split the slide.`,
+      )
     const words = columnFrame("Points", { sizing: { w: "fill", h: "hug" }, gap: "{space.400}" }, [
       ...(header === "" ? [] : [kit.part("header", { name: "Header", text: header })]),
       ...(points.length === 0 ? [] : [kit.part("list-item", { name: "Point list", text: points.join("\n"), marker })]),

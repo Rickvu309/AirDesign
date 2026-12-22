@@ -1,4 +1,4 @@
-import { aspect, filled, keysOf, picture, spots, text, counts } from "../../../tree/index.js"
+import { advise, aspect, filled, keysOf, picture, spots, text, counts } from "../../../tree/index.js"
 import { type LayoutFrame, columnFrame, gridFrame, originBox, plotFrame, rowFrame } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { pictureBox } from "../../../families/pictures/index.js"
@@ -8,7 +8,7 @@ const minimum = {
   compact: { w: "{sizing.annotatedPicture.minimum.compact.w}", h: "{sizing.annotatedPicture.minimum.compact.h}" },
 } as const
 const unit = { kind: "linear", min: 0, max: 1 } as const
-const rules = counts({ notes: 6 })
+const rules = counts({ most: 6, listed: 12 })
 
 export const annotatedPicture = defineBlock({
   name: "annotated-picture",
@@ -28,13 +28,19 @@ export const annotatedPicture = defineBlock({
         { text: "Mast camera", x: 0.543, y: 0.196 },
         { text: "Atsah sample tube", x: 0.407, y: 0.86 },
       ],
-      rules.notes,
-      "split more features across annotated-picture blocks",
+      rules.listed,
+      `${String(rules.most)} or fewer read best; split more features across annotated-picture blocks`,
     ),
     caption: text("Jezero Crater (NASA/JPL-Caltech/MSSS)"),
   },
   variants: [],
   build: ({ picture, aspect, title, notes, caption }, kit, form) => {
+    if (notes.length > rules.most)
+      advise(
+        "notes",
+        "block-count",
+        `${String(notes.length)} notes are more than the ${String(rules.most)} one picture reads well with. Keep the features the point needs, or split them across annotated-picture blocks.`,
+      )
     const box = pictureBox(aspect, {
       w: kit.number(
         form === "compact"

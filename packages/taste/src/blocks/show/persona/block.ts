@@ -1,6 +1,7 @@
 import {
   itemOrder,
   type ListMarker,
+  advise,
   BlockPropertyError,
   choice,
   filled,
@@ -9,7 +10,7 @@ import {
   picture,
   counts,
 } from "../../../tree/index.js"
-import { type LayoutFrame, columnFrame, originBox } from "../../../tree/index.js"
+import { type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { personFaces, personMark } from "../../../families/peeps/index.js"
@@ -52,13 +53,13 @@ export const persona = defineBlock({
       filled(""),
       ["See which bays are free", "Send drivers a new bay before arrival"],
       limit.listed,
-      `one to three short goals. ${split}`,
+      `one or more short goals, up to ${String(limit.most)} reading best. ${split}`,
     ),
     frustrations: list(
       filled(""),
       ["Finding a free bay by radio", "Relaying the same change to two teams"],
       limit.listed,
-      `one to three short frustrations. ${split}`,
+      `one or more short frustrations, up to ${String(limit.most)} reading best. ${split}`,
     ),
     marker: itemOrder(),
     face: choice(personFaces, "bust"),
@@ -67,9 +68,16 @@ export const persona = defineBlock({
   variants: [],
   build: ({ person, role, context, picture, status, goals, frustrations, marker, face }, kit) => {
     for (const [field, items] of Object.entries({ goals, frustrations })) {
-      if (items.length === 0 || items.length > limit.most)
-        throw new BlockPropertyError(field, `persona: give one to three ${field}. ${split}`)
+      if (items.length === 0) throw new BlockPropertyError(field, `persona: give one to three ${field}.`)
+      if (items.length > limit.most)
+        advise(
+          field,
+          "block-count",
+          `${String(items.length)} ${field} are more than the ${String(limit.most)} a persona reads well with. Keep those that change what you build. ${split}`,
+        )
     }
+    const long = Math.max(goals.length, frustrations.length) > limit.most
+    const needs = [points("Goals", goals, kit, marker), points("Frustrations", frustrations, kit, marker)]
     const portrait = personMark(
       kit,
       "Portrait",
@@ -83,7 +91,7 @@ export const persona = defineBlock({
       "card",
       { name: "Persona", corners: "round" },
       {
-        box: originBox("{layout.region.persona.w}", "{layout.region.persona.h}"),
+        box: originBox(long ? "{layout.region.statement.w}" : "{layout.region.persona.w}", "{layout.region.persona.h}"),
         sizing: { w: "fixed", h: "hug" },
         layout: {
           mode: "row",
@@ -105,8 +113,9 @@ export const persona = defineBlock({
               kit.part("label", { name: "Role", text: role, size: "small" }),
               kit.part("label", { name: "Context", text: context, size: "minor" }),
             ]),
-            points("Goals", goals, kit, marker),
-            points("Frustrations", frustrations, kit, marker),
+            ...(long
+              ? [rowFrame("Needs", { sizing: { w: "fill", h: "hug" }, gap: "{gap.section}", padding: none }, needs)]
+              : needs),
           ]),
         ],
       },

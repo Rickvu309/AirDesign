@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, styles } from "../../../index.js"
 import { sampleOf } from "../../../testing/samples.js"
+import { drawnWith, noted } from "../../../testing/noted.js"
 
 const estimate = doom.measureWith({})
 const neutral = styles.find(({ id }) => id === "neutral")!.theme
@@ -67,8 +68,19 @@ describe("the device showcase", () => {
     },
   )
 
-  it("refuses one screen and more than three", () => {
-    expect(refusal({ screens: [{ label: "Alone" }] })).toMatch(/one screen goes in screenshot/)
-    expect(refusal({ screens: [1, 2, 3, 4].map((n) => ({ label: `Step ${String(n)}` })) })).toMatch(/too small to read/)
+  it("notes one screen and more than three, and draws them in two rows of one size until a label breaks", () => {
+    const screens = (count: number) => Array.from({ length: count }, (_, at) => ({ label: `Step ${String(at + 1)}` }))
+    expect(noted("device-showcase", { screens: screens(1) })).toEqual(
+      drawnWith(["screens", "block-count", "use screenshot"]),
+    )
+    for (const count of [4, 5, 8])
+      expect(noted("device-showcase", { screens: screens(count) })).toEqual(
+        drawnWith(["screens", "block-count", `${String(count)} screens`]),
+      )
+    const { layers } = drawn({ screens: screens(5) })
+    const boxes = screens(5).map(({ label }) => layers.get(`Screen: ${label}`)!)
+    expect(new Set(boxes.map(({ w, h }) => `${w.toFixed(1)}x${h.toFixed(1)}`)).size).toBe(1)
+    expect(new Set(boxes.map(({ y }) => y)).size).toBe(2)
+    expect(refusal({ screens: screens(8).map(() => ({ label: "x".repeat(40) })) })).toMatch(/two lines/)
   })
 })

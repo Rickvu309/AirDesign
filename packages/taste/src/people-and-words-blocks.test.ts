@@ -22,9 +22,8 @@ describe("people and words", () => {
     expect(() => draw(name)).not.toThrow()
   })
 
-  it("keeps the persona's goals and frustrations separate and limits each list", () => {
+  it("keeps the persona's goals and frustrations separate", () => {
     expect(wordsOf("persona")).toEqual(expect.arrayContaining(["Goals", "Frustrations", "Illustrative persona"]))
-    expect(() => draw("persona", { goals: repeat(4, "See which dock is free") })).toThrow(/findings-and-implications/)
   })
 
   it("names each speaker in order and sets transcriber notes apart", () => {
@@ -43,21 +42,6 @@ describe("people and words", () => {
     expect(again!.box.x + again!.box.w).toBe(transcript.box.x + transcript.box.w)
     expect(report!.box.w / transcript.box.w).toBeCloseTo(0.78, 2)
     expect(problem!.box.x).toBe(report!.box.x)
-    expect(() => draw("conversation", { turns: repeat(7, { speaker: "Driver", words: "Is bay 4 free?" }) })).toThrow(
-      /transcript/,
-    )
-  })
-
-  it("accepts six short turns and sends five wrapped turns to a transcript", () => {
-    expect(() => draw("conversation", { turns: repeat(6, { speaker: "Driver", words: "Which bay?" }) })).not.toThrow()
-    expect(() =>
-      draw("conversation", {
-        turns: repeat(5, {
-          speaker: "Driver",
-          words: "Can you tell me where to go when the bay on my booking is still occupied?",
-        }),
-      }),
-    ).toThrow(/transcript/)
   })
 
   it("draws sixteen short abbreviations in two pairs and eight one-line definitions", () => {

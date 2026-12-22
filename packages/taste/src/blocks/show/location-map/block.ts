@@ -1,4 +1,4 @@
-import { BlockPropertyError, keysOf, names, text, counts, quote } from "../../../tree/index.js"
+import { advise, BlockPropertyError, keysOf, names, text, counts, quote } from "../../../tree/index.js"
 import { fixedFacts } from "../../../tree/index.js"
 import {
   columnFrame,
@@ -25,7 +25,7 @@ import { type Plotted, plotted } from "../../../plotted-property.js"
 import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
-const rules = counts({ most: 12, keyColumn: 6 })
+const rules = counts({ most: 12, listed: 20, keyColumn: 6 })
 const pinWidth = "layout.region.locationMap.pin.w"
 const pinHeight = "layout.region.locationMap.pin.h"
 const flat = { t: 0, r: 0, b: 0, l: 0 }
@@ -165,10 +165,10 @@ function mapPlot(
 
 function keyOf(sites: readonly Site[], compact: boolean, kit: Kit): LayoutFrame {
   const entries = sites.map(({ key, name, number }) => ({ part: "text", key, words: `${String(number)}  ${name}` }))
+  const long = entries.length > rules.most
+  const split = long ? Math.ceil(entries.length / 2) : rules.keyColumn
   const columns =
-    compact && entries.length > rules.keyColumn
-      ? [entries.slice(0, rules.keyColumn), entries.slice(rules.keyColumn)]
-      : [entries]
+    long || (compact && entries.length > split) ? [entries.slice(0, split), entries.slice(split)] : [entries]
   return {
     type: "frame",
     name: "Key columns",
@@ -257,22 +257,28 @@ export const locationMap = defineBlock({
           ["Newport depot", -2.99835, 51.58774],
           ["Plymouth depot", -4.14305, 50.37153],
         ],
-        { min: 1, max: rules.most },
+        { min: 1, max: rules.listed },
       ),
-      type: `one to ${String(rules.most)} [name, longitude, latitude] sites in importance order, coordinates in WGS84 or null when unknown. ${guidance}`,
+      type: `up to ${String(rules.listed)} [name, longitude, latitude] sites, ${String(rules.most)} or fewer reading best, in importance order, coordinates in WGS84 or null when unknown. ${guidance}`,
     },
     regions: names(["TLF", "TLG", "TLH", "TLI", "TLJ", "TLK", "TLL"], { min: 1, max: regions.size }, "outline codes"),
     insetRegions: names([], { min: 0, max: regions.size }, "outline codes for the inset"),
     insetTitle: text("", "the place shown in the inset"),
     insetSites: names(
       [],
-      { min: 0, max: rules.most },
+      { min: 0, max: rules.listed },
       "site names to show in the inset even if they fall in the main view",
     ),
     source: text("", "site data attribution, with the map attribution supplied automatically"),
   },
   variants: [],
   build: ({ title, subtitle, items, regions, insetRegions, insetTitle, insetSites, source }, kit, form) => {
+    if (items.length > rules.most)
+      advise(
+        "items",
+        "block-count",
+        `${String(items.length)} sites are more than the ${String(rules.most)} a map key reads well with. Keep the sites the point needs, or list them in the comparison block.`,
+      )
     const land = regionsOf("regions", regions)
     const insetLand = regionsOf("insetRegions", insetRegions)
     const bounds = viewport(land)

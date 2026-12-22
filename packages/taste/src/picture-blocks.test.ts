@@ -23,13 +23,6 @@ describe("picture evidence blocks", () => {
         "Source locator",
       ]),
     )
-    expect(() =>
-      block(
-        "document-excerpt",
-        { passages: Array(3).fill({ text: "Words", left: 0, top: 0, right: 1, bottom: 1 }) },
-        context,
-      ),
-    ).toThrow(/table/)
   })
 
   it("draws a marker for the feature and repeats its number by the note", () => {
@@ -48,9 +41,6 @@ describe("picture evidence blocks", () => {
     const { doom } = doomFromTree({ theme, size: format.size, slides: [{ children: [plate] }] })
     const photo = [...doom.nodes.values()].find((node) => propOf(node, "name") === "Photo")
     expect(propOf(photo, "fills")).toEqual([{ kind: "solid", color: { var: "background2" } }])
-    expect(() =>
-      block("annotated-picture", { notes: Array(7).fill({ text: "Wheel", x: 0.5, y: 0.5 }) }, context),
-    ).toThrow(/annotated-picture blocks/)
   })
 
   it("keeps the round caps outside the annotated features", () => {
@@ -89,9 +79,6 @@ describe("picture evidence blocks", () => {
     expect(rows?.map((tiles) => tiles?.length)).toEqual([3, 3])
     expect(rows?.flatMap((tiles) => tiles?.map(({ name }) => name))).toEqual(
       scenes.map(({ caption }) => `Scene: ${caption}`),
-    )
-    expect(() => block("storyboard", { scenes: [...scenes, { caption: "Another scene" }] }, context)).toThrow(
-      /storyboard blocks/,
     )
   })
 })

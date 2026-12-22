@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 
 import { block, blocks, formats, problemRules, styles } from "../../../index.js"
 import { sampleOf } from "../../../testing/samples.js"
+import { drawnWith, noted } from "../../../testing/noted.js"
 
 const estimate = doom.measureWith({})
 const neutral = styles.find(({ id }) => id === "neutral")!.theme
@@ -74,9 +75,18 @@ describe("the team grid", () => {
     expect(eight.get("Person: Person 1 photo")!.box.h).toBeLessThan(five.get("Person: Person 1 photo")!.box.h)
   })
 
-  it("refuses one person, more than ten, and a person with no role", () => {
-    expect(refusal({ people: crew(1) })).toMatch(/goes in a profile/)
-    expect(refusal({ people: crew(11) })).toMatch(/too many to recognise/)
-    expect(refusal({ people: [...crew(2), { name: "Sam Okafor" }] })).toMatch(/give Sam Okafor a role/)
+  it("refuses a person with no name", () => {
+    expect(refusal({ people: [...crew(2), { role: "Pilot" }] })).toMatch(/give person 3 a name/)
+  })
+
+  it("notes one person, more than ten and a person with no role, and draws them", () => {
+    expect(noted("team-grid", { people: crew(1) })).toEqual(drawnWith(["people", "block-count", "Use a profile"]))
+    for (const count of [11, 16])
+      expect(noted("team-grid", { people: crew(count) })).toEqual(
+        drawnWith(["people", "block-count", `${String(count)} people`]),
+      )
+    expect(noted("team-grid", { people: [...crew(2), { name: "Sam Okafor" }] })).toEqual(
+      drawnWith(["people.2.role", "block-form", "Sam Okafor has no role"]),
+    )
   })
 })

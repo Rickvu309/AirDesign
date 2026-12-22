@@ -1,11 +1,11 @@
-import { BlockPropertyError, choice, filled, text, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, choice, filled, text, counts } from "../../../tree/index.js"
 import { codeLines } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { flat } from "../../../families/graphs/index.js"
 import { columnFrame, gridFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 
-const limits = counts({ lines: 14, regularLines: 8 })
+const limits = counts({ regularLines: 8 })
 const advice =
   "Use one pair per operation. Label any excerpt. Use terminal-output for a shell call or sequence-diagram for several calls."
 const refuse = (field: string, reason: string): never => {
@@ -14,7 +14,6 @@ const refuse = (field: string, reason: string): never => {
 
 function jsonBody(field: string, body: string) {
   const lines = codeLines(body)
-  if (lines.length > limits.lines) refuse(field, "show up to fourteen lines or move the body to a continuation slide")
   if (body.trim() === "") return ""
   try {
     JSON.parse(body)
@@ -22,7 +21,11 @@ function jsonBody(field: string, body: string) {
     return refuse(field, "give a valid JSON example or leave the body empty")
   }
   if (lines.some((line) => (/^ */u.exec(line)?.[0].length ?? 0) % 2 !== 0) || body.includes("\t"))
-    refuse(field, "use two spaces per level of JSON indentation")
+    advise(
+      field,
+      "block-form",
+      "the body mixes its indentation, and JSON reads best with two spaces per level. Indent it with two spaces.",
+    )
   return lines.join("\n")
 }
 
@@ -88,11 +91,22 @@ export const apiExample = defineBlock({
     _form,
     width,
   ) => {
-    if (!/^\/(?!\/)[^\s#]*$/u.test(path))
-      refuse("path", "give one endpoint path and put any base URL in the request note")
-    if (!/^[1-5]\d{2} \S[^\r\n]*$/u.test(status)) refuse("status", "give an HTTP status code and its phrase")
+    if (!/^\S+$/u.test(path)) refuse("path", "give one endpoint path with no spaces")
+    if (!/^\/(?!\/)[^#]*$/u.test(path))
+      advise(
+        "path",
+        "block-form",
+        "the path reads best from its first slash, without a base URL or a fragment. Put the base URL in the request note.",
+      )
+    if (!/^[1-5]\d{2}(?: \S[^\r\n]*)?$/u.test(status)) refuse("status", "give an HTTP status code and its phrase")
+    if (!status.includes(" "))
+      advise("status", "block-form", "the status is a bare code. Add its phrase, such as 200 OK.")
     if (/^[45]/u.test(status) && responseNote.trim() === "")
-      refuse("responseNote", "say what the status means for this endpoint")
+      advise(
+        "responseNote",
+        "block-form",
+        `the response is an error with no explanation. Say what ${status} means for this endpoint.`,
+      )
     const lineOf = (field: string, body: string) =>
       field === ""
         ? 0

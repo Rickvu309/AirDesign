@@ -1,4 +1,5 @@
 import {
+  advise,
   BlockPropertyError,
   type Entry,
   choice,
@@ -14,7 +15,7 @@ import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { personFaces, personMark, type PersonFace } from "../../../families/peeps/index.js"
 
-export const contactRules = counts({ most: 12, fewColumns: 3, manyColumns: 4, manyFrom: 7 })
+export const contactRules = counts({ most: 12, listed: 16, fewColumns: 3, manyColumns: 4, manyFrom: 7 })
 const faceSizes = ["large", "medium", "small"] as const
 
 const refuse = (note: string): never => {
@@ -36,8 +37,10 @@ function personOf(entry: Entry, at: number): Person {
     return value === "" ? [] : [{ key, value }]
   })
   if (lines.length === 0)
-    refuse(
-      `give ${name} a phone number or an email address. A person no one can reach does not belong on a contact slide.`,
+    advise(
+      `people.${String(at)}`,
+      "block-form",
+      `${name} has no phone number or email address. Give one, or leave out a person no one can reach.`,
     )
   return { name, role: (entry.role ?? "").trim(), lines, picture: entry.picture ?? "" }
 }
@@ -63,18 +66,22 @@ function card(
           ? []
           : [kit.part("label", { name: `${label} role`, text: person.role, size: "caption", emphasis: "muted" })]),
       ]),
-      columnFrame(
-        `${label} reach`,
-        { sizing: { w: "fill", h: "hug" }, gap: roomy ? "{space.100}" : 0 },
-        person.lines.map(({ key, value }, index) =>
-          kit.part("key-value", {
-            name: `${label} line ${String(index + 1)}`,
-            key,
-            value,
-            treatment: "contact-value",
-          }),
-        ),
-      ),
+      ...(person.lines.length === 0
+        ? []
+        : [
+            columnFrame(
+              `${label} reach`,
+              { sizing: { w: "fill", h: "hug" }, gap: roomy ? "{space.100}" : 0 },
+              person.lines.map(({ key, value }, index) =>
+                kit.part("key-value", {
+                  name: `${label} line ${String(index + 1)}`,
+                  key,
+                  value,
+                  treatment: "contact-value",
+                }),
+              ),
+            ),
+          ]),
     ],
   )
   const profile = rowFrame(
@@ -109,13 +116,19 @@ export const contact = defineBlock({
         { name: "Sam Okafor", role: "Operations lead", phone: "+44 20 7946 0784", email: "sam@fathom.example" },
         { name: "Lena Berg", role: "Finance lead", phone: "+44 20 7946 0562", email: "lena@fathom.example" },
       ],
-      { min: 1, max: contactRules.most },
+      { min: 1, max: contactRules.listed },
     ),
     face: choice(personFaces, "bust"),
   },
   savedDefaults: { face: "initials" },
   variants: [],
   build: ({ title, people, face }, kit) => {
+    if (people.length > contactRules.most)
+      advise(
+        "people",
+        "block-count",
+        `${String(people.length)} people are more than the ${String(contactRules.most)} a contact slide reads well with. Give the team's shared address as one entry.`,
+      )
     const listed = people.map(personOf)
     const columns = listed.length >= contactRules.manyFrom ? contactRules.manyColumns : contactRules.fewColumns
     const rows = Math.ceil(listed.length / columns)

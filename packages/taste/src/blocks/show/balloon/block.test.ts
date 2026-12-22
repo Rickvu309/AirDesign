@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest"
 import { block, formats, style } from "../../../index.js"
 import { type Look, letterBalloon, lookNames } from "../../../families/lettering/index.js"
 import variables from "../../../../files/variables/by-need/show.json" with { type: "json" }
+import { drawnWith, noted } from "../../../testing/noted.js"
 
 const look = Object.fromEntries(
   lookNames.map((name) => [name, (variables.base as Record<string, unknown>)[`sizing.balloon.${name}`] as number]),
@@ -355,12 +356,14 @@ describe("the balloon block", () => {
     expect(sizing.minW).toBeLessThan(150)
   })
 
-  it("refuses a beat longer than a balloon holds", () => {
-    const error = refusal({ text: "Khoan đã.", then: Array.from({ length: 5 }, () => words).join(" ") })
-    expect(error.field).toBe("then")
-    expect(error.message).toBe(
-      "balloon: a balloon holds up to 240 characters and this has 269. Split the words into two balloons.",
+  it("notes a beat longer than reads best and draws it, and refuses one past what a balloon can letter", () => {
+    const long = Array.from({ length: 5 }, () => words).join(" ")
+    expect(noted("balloon", { text: "Khoan đã.", then: long })).toEqual(
+      drawnWith(["then", "block-words", "269 characters"]),
     )
+    const error = refusal({ text: "Khoan đã.", then: `${long} ${long}` })
+    expect(error.field).toBe("then")
+    expect(error.message).toMatch(/holds up to 480 characters and this has 539/)
   })
 
   it.each(["", "   "])("names empty words %j as the fault rather than a box of 0 x 0 px", (text) => {

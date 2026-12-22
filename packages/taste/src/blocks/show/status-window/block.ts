@@ -1,4 +1,5 @@
 import {
+  advise,
   BlockPropertyError,
   choice,
   columnFrame,
@@ -219,9 +220,10 @@ export const statusWindow = defineBlock({
     if (said.trim() === "")
       throw new BlockPropertyError("text", "status-window: the text is empty. Give the one to three lines it shows.")
     if ([...said].length > f.mostCharacters)
-      throw new BlockPropertyError(
+      advise(
         "text",
-        `status-window: a window holds up to ${String(f.mostCharacters)} characters and this has ${String([...said].length)}. Split it into two windows.`,
+        "block-words",
+        `the text has ${String([...said].length)} characters, and a window reads best at ${String(f.mostCharacters)} or fewer. Split it into two windows.`,
       )
     const size = sizesOf(kit)
     const s = lookOf(kit)

@@ -6,6 +6,7 @@ import { medicalImagePanel } from "./testing/measure.js"
 import type { Layer } from "../../../testing/layers.js"
 import { sampleOf } from "../../../testing/samples.js"
 import { refusal } from "../../../testing/refusal.js"
+import { drawnWith, noted } from "../../../testing/noted.js"
 
 const { theme } = styles[0]!
 const [wide, standard] = formats
@@ -127,16 +128,24 @@ describe("medical image panel", () => {
     })
   })
 
-  it("refuses unsupported counts with a recommendation", () => {
-    expect(refusal("medical-image-panel", { views: views(1) })).toMatchObject({
-      field: "views",
-      message: expect.stringContaining("annotated-picture"),
-    })
+  it("refuses no views, more than its letters and more than the slide holds", () => {
+    expect(refusal("medical-image-panel", { views: [] })).toMatchObject({ field: "views" })
     expect(refusal("medical-image-panel", { views: views(5) })).toMatchObject({
       field: "views",
       message: expect.stringContaining("Split"),
     })
     expect(() => draw({ views: views(4) }, standard!.size)).toThrow(/three views.*Split/)
+  })
+
+  it("notes one view and a view with more than four arrows, and draws them", () => {
+    expect(noted("medical-image-panel", { views: views(1) })).toEqual(
+      drawnWith(["views", "block-count", "annotated-picture"]),
+    )
+    const arrow = [0.15, 0.3, 0.45, 0.6, 0.75].map((x) => `${String(x)}, 0.2, ${String(x)}, 0.4`).join("\n")
+    const pointed = { ...view, picture: "a".repeat(64), clearance: "cleared", arrow }
+    expect(noted("medical-image-panel", { views: [pointed, view] })).toEqual(
+      drawnWith(["views.0.arrow", "block-count", "5 arrows"]),
+    )
   })
 
   it("refuses missing metadata, image clearance and calibration when size is the finding", () => {

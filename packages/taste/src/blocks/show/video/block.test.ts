@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, styles } from "../../../index.js"
 import { sampleOf } from "../../../testing/samples.js"
+import { drawnWith, noted } from "../../../testing/noted.js"
 
 const estimate = doom.measureWith({})
 const neutral = styles.find(({ id }) => id === "neutral")!.theme
@@ -58,8 +59,11 @@ describe("the video", () => {
     },
   )
 
-  it("refuses a length that is not minutes and seconds", () => {
-    expect(() => drawn({ length: "two minutes" })).toThrow(/minutes and seconds/)
+  it("notes a length that is not minutes and seconds, and prints it as given", () => {
+    expect(noted("video", { length: "two minutes" })).toEqual(drawnWith(["length", "block-form", "such as 2:06"]))
+    expect(doom.propOf(drawn({ length: "two minutes" }).layers.get("Caption")!.node, "text")?.chars).toMatch(
+      /\(two minutes\)$/,
+    )
   })
 
   it("reports an insecure clip address or a poster without an asset hash at its field", () => {

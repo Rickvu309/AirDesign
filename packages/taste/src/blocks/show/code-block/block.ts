@@ -1,5 +1,5 @@
 import { textLayer } from "../../../parts/index.js"
-import { BlockPropertyError, filled, items, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, filled, items, counts } from "../../../tree/index.js"
 import {
   drawBlock,
   type Child,
@@ -86,16 +86,23 @@ export const codeBlock = defineBlock({
   build: ({ introduction, file, code, notes }, kit, form) => {
     const lines = codeLines(code)
     if (lines.length > limits.lines)
-      throw new BlockPropertyError(
+      advise(
         "code",
-        "code-block: show up to 12 lines. Split the listing across code-block blocks or move the full listing to an appendix.",
+        "block-count",
+        `${String(lines.length)} lines are more than the ${String(limits.lines)} a listing reads well with. Split it across code-block blocks, or move the full listing to an appendix.`,
       )
-    if (lines.some((line) => [...line].length > limits.columns))
-      throw new BlockPropertyError("code", "code-block: break lines at a valid boundary within 80 characters.")
+    const longest = Math.max(...lines.map((line) => [...line].length))
+    if (longest > limits.columns)
+      advise(
+        "code",
+        "block-words",
+        `a line has ${String(longest)} characters, and one reads best at ${String(limits.columns)} or fewer. Break it at a valid boundary.`,
+      )
     if (notes.length > limits.notes)
-      throw new BlockPropertyError(
+      advise(
         "notes",
-        "code-block: use up to two notes. Split the listing across code-block blocks.",
+        "block-count",
+        `${String(notes.length)} notes are more than the ${String(limits.notes)} a listing reads well with. Keep the lines the point needs, or split the listing across code-block blocks.`,
       )
     const annotations = notes
       .map(({ line, text }) => {

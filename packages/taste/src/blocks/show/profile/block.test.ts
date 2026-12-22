@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 
 import { block, blocks, formats, problemRules, styles } from "../../../index.js"
 import { sampleOf } from "../../../testing/samples.js"
+import { drawnWith, noted } from "../../../testing/noted.js"
 
 const estimate = doom.measureWith({})
 const neutral = styles.find(({ id }) => id === "neutral")!.theme
@@ -81,9 +82,15 @@ describe("the profile", () => {
     expect(kept.has("Fact: Staff")).toBe(false)
   })
 
-  it("refuses fewer than three facts with values, more than nine, and a value without its label", () => {
-    expect(refusal({ facts: facts(2) })).toMatch(/three facts or more/)
-    expect(refusal({ facts: facts(10) })).toMatch(/keep the 9 facts/)
+  it("refuses facts with no values and a value without its label", () => {
+    expect(refusal({ facts: [{ label: "Founded", value: "" }] })).toMatch(/give the facts/)
     expect(refusal({ facts: [...facts(3), { label: "", value: "1795" }] })).toMatch(/give fact 4 a label/)
+  })
+
+  it("notes few or many facts, and draws them", () => {
+    for (const count of [1, 2, 10, 16])
+      expect(noted("profile", { facts: facts(count) })).toEqual(
+        drawnWith(["facts", "block-count", `${String(count)} fact`]),
+      )
   })
 })

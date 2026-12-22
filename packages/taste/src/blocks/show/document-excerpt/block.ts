@@ -1,5 +1,6 @@
 import {
   aspect,
+  advise,
   BlockPropertyError,
   filled,
   fraction,
@@ -19,7 +20,7 @@ const minimum = {
   compact: { w: "{sizing.documentExcerpt.minimum.compact.w}", h: "{sizing.documentExcerpt.minimum.compact.h}" },
 } as const
 const unit = { kind: "linear", min: 0, max: 1 } as const
-const rules = counts({ fewest: 1, most: 2 })
+const rules = counts({ fewest: 1, most: 2, listed: 6 })
 type Passage = {
   readonly text: string
   readonly left: number
@@ -82,13 +83,19 @@ export const documentExcerpt = defineBlock({
           bottom: 0.592,
         },
       ],
-      rules.most,
-      `one or two passages, each ${passage.type}. Use separate document-excerpt blocks or a table for more`,
+      rules.listed,
+      `up to ${String(rules.listed)} passages, one or two reading best, each ${passage.type}. Use separate document-excerpt blocks or a table for more`,
     ),
   },
   variants: [],
   build: ({ picture, aspect, title, locator, passages }, kit, form) => {
     if (passages.length < rules.fewest) throw new BlockPropertyError("passages", "Give one or two passages to quote.")
+    if (passages.length > rules.most)
+      advise(
+        "passages",
+        "block-count",
+        `${String(passages.length)} passages are more than the ${String(rules.most)} one page reads well with. Use separate document-excerpt blocks, or a table to compare clauses.`,
+      )
     const withPage = picture !== ""
     const keys = keysOf(passages.map(({ text }) => text))
     const excerpts = passages.map((passage, at) => ({ ...passage, name: `Passage: ${keys[at]!}` }))

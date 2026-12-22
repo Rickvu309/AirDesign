@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import type * as doom from "@airdesign/doom"
 import { block, formats, styles } from "../../../index.js"
+import { drawnWith, noted } from "../../../testing/noted.js"
 
 const deck = { theme: styles.find(({ id }) => id === "neutral")!.theme, size: formats[0]!.size }
 type Shape = { readonly name: string; readonly props: Record<string, any> }
@@ -69,13 +70,15 @@ describe("a status window fits what agents send", () => {
     expect(wrapped.box.h).toBeGreaterThan(shrunk.box.h)
   })
 
-  it("takes as many lines as its words need at a narrow width, up to its character limit", () => {
+  it("takes as many lines as its words need at a narrow width, and notes a text past 160 characters", () => {
     const text =
       "Kẻ gác cổng đã dùng **Cuồng Nộ**. Mọi chỉ số tăng gấp **2 lần** trong **3 phút**. Hãy rời khỏi cổng ngay."
     const { box, layers } = draw({ text }, 240)
     expect(box.w).toBe(240)
     expect(String(named(layers, "Frame")!.props.text.chars).split("\n").length).toBeGreaterThan(4)
-    expect(() => draw({ text: "x".repeat(161) }, 240)).toThrow(/up to 160 characters/)
+    expect(noted("status-window", { text: `${text} ${text}` })).toEqual(
+      drawnWith(["text", "block-words", "characters, and a window"]),
+    )
   })
 
   it.for(["Zqxmarker", "Thông báo", "nhiệm vụ khẩn cấp"])(

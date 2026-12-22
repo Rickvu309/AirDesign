@@ -1,4 +1,4 @@
-import { BlockPropertyError, filled, text, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, filled, text, counts } from "../../../tree/index.js"
 import { codeLines } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { flat } from "../../../families/graphs/index.js"
@@ -9,6 +9,16 @@ const rootRow = "/dev/sda1       90% /"
 const advice = "Use a relevant excerpt or a separate slide. Use api-example to pair an HTTP request with its response."
 const refuse = (field: string, reason: string): never => {
   throw new BlockPropertyError(field, `terminal-output: ${field}: ${reason}. ${advice}`)
+}
+
+const adviseWidth = (field: string, lines: readonly string[], fix: string) => {
+  const longest = Math.max(...lines.map((line) => [...line].length))
+  if (longest > limits.columns)
+    advise(
+      field,
+      "block-words",
+      `a line takes ${String(longest)} columns, and one reads best within ${String(limits.columns)}. ${fix}`,
+    )
 }
 
 export const terminalOutput = defineBlock({
@@ -43,21 +53,38 @@ export const terminalOutput = defineBlock({
   variants: [],
   build: ({ heading, command, output, focus, placeholder, placeholderMeaning, check }, kit) => {
     const input = codeLines(command)
-    if (input.length > limits.input || input.some((line) => line.trim() === "" || /^\s*\$\s/u.test(line)))
-      refuse("command", "give one command on up to two lines without shell prompts")
+    if (input.some((line) => line.trim() === "" || /^\s*\$\s/u.test(line)))
+      refuse("command", "give one command without blank lines or shell prompts")
+    if (input.length > limits.input)
+      advise(
+        "command",
+        "block-count",
+        `the command takes ${String(input.length)} lines, and one reads best on ${String(limits.input)} or fewer. Drop the flags the point does not need.`,
+      )
     if (
       input.some((line, at) => line.endsWith(" \\") !== at < input.length - 1) ||
       input.slice(1).some((line) => !/^ {4}\S/u.test(line))
     )
-      refuse("command", "end the first line with a space and a continuation backslash, then indent four spaces")
+      refuse(
+        "command",
+        "end each line but the last with a space and a continuation backslash, then indent the next four spaces",
+      )
     const transcript = input.map((line) => `$ ${line}`)
-    if (transcript.some((line) => [...line].length > limits.columns))
-      refuse("command", "break the command at a shell boundary within 64 columns")
+    adviseWidth("command", transcript, "Break the command at a shell boundary.")
     const stdout = codeLines(output)
-    if (stdout.length > limits.output || stdout.some((line) => [...line].length > limits.columns))
-      refuse("output", "show up to twelve lines within 64 columns, keeping values and headers whole")
+    if (stdout.length > limits.output)
+      advise(
+        "output",
+        "block-count",
+        `${String(stdout.length)} lines are more than the ${String(limits.output)} an output reads well with. Keep the relevant lines, and mark a gap with three periods on a line by themselves.`,
+      )
+    adviseWidth("output", stdout, "Drop the columns the point does not need, and keep values and headers whole.")
     if (stdout.some((line) => line.trim() === "…"))
-      refuse("output", "mark omitted lines with three periods on a line by themselves")
+      advise(
+        "output",
+        "block-form",
+        "an ellipsis character marks skipped lines and may look like output. Use three periods on a line by themselves.",
+      )
     if (
       placeholder !== "" &&
       (!/^[A-Z][A-Z_0-9]*$/u.test(placeholder) || !command.split(/[^\w]+/u).includes(placeholder))
