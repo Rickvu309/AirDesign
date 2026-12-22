@@ -89,6 +89,7 @@ get({ target: s }).problems
   - `get({ find: "words" })` finds layers by line. `layers` lists id, kind, `@x,y`, size and look per line, in the field names `update` takes.
   - `limit` reads more: slides for `get()`, up to 3,000 lines for `find` or 500 problems for `target`.
 - `screenshot({ target, width?, limit? })` shows the slide holding `target` once the edit lands, up to 4 a call, or `limit` up to 10; `width` 320-1920, default 1280.
+- `screenshot()` adds the whole deck on numbered contact sheets, up to 25 slides a sheet; `width` and `limit` apply only with a `target`.
 - `draw({parent,paths,name?,viewBox?,box?})` returns `{id,paths,space}` (frame, path ids, coordinates). Paint back to front locally or fit `viewBox:[x,y,w,h]` into `box`. Use SVG `d` (optional closed-shape `tone`), smooth `points` ([x,y,width?]), nonoverlapping SVG or pressure `marks` with optional `between`, or image `trace` (see `manga-ink`). Set name, fill, stroke, strokeWidth, dash, opacity. Paths may split. Redraw one with `draw({...art.space,paths:[{target:art.paths[0],d}]})`.
   - `draw({parent:slide,paths:[{d:"M0 0L10 10"},{points:[[0,5,0],[4,1,2],[9,5,0]]}]})`
 - `exportDeck({ format, slides? })` links a `pdf`, `pptx` or `png` download in `exports`.

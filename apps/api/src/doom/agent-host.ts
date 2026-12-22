@@ -26,7 +26,7 @@ import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
 import type { DeckCache } from "./deck-cache.js"
 import { deckExporter } from "./agent-export.js"
-import { deckPainter } from "./agent-screenshots.js"
+import { deckPainter, deckSheet } from "./agent-screenshots.js"
 import type { DeckScreenshots } from "./deck-screenshots.js"
 import {
   createDoom,
@@ -496,6 +496,7 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
             originals: deps.originals,
             stores: limits.stored,
           }),
+          sheet: deckSheet(shots, email),
         }),
     ...on(db, deps.decks),
     withUndo: (deck, undo) => guarded(() => withDoomWrite(db, deck, email, (client) => undo(on(client))))(),

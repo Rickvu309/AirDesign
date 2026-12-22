@@ -309,6 +309,40 @@ describe("an open tab sends the screenshot of each slide of a Doom deck, and an 
     }
   })
 
+  it("paints every slide on the server when no tab follows the deck, and lays the whole deck on one numbered sheet", async () => {
+    const { client, made } = await opened()
+    try {
+      const added = await client.callTool({
+        name: "airdesign_execute",
+        arguments: {
+          deck: made.deck,
+          script: `Array.from({ length: 7 }, (_, at) => {
+            const slide = insert({ kind: "slide" })
+            insert({ kind: "text", parent: slide, text: "Point " + at })
+            return slide
+          })`,
+        },
+      })
+      const slides = [made.slides[0], ...(added.structuredContent as { result: string[] }).result]
+      const answer = await client.callTool({
+        name: "airdesign_execute",
+        arguments: { deck: made.deck, script: "screenshot()" },
+      })
+      expect(answer.structuredContent).toMatchObject({ ok: true, sheets: [slides] })
+      expect(String((answer.structuredContent as { note: string }).note)).not.toContain("blank on the sheet")
+      const images = (answer.content as readonly Block[]).filter((block) => block.type === "image")
+      expect(images).toHaveLength(1)
+      const picture = await sharp(Buffer.from(images[0]!.data!, "base64")).metadata()
+      expect([picture.format, picture.width, picture.height]).toEqual([
+        "jpeg",
+        24 + 5 * (400 + 24),
+        24 + 2 * (36 + 225 + 24),
+      ])
+    } finally {
+      await client.close()
+    }
+  })
+
   it("never shows an agent a screenshot another account's tab sent, and paints it on the server instead", async () => {
     const { cookie, client, made } = await opened()
     try {

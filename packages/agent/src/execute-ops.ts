@@ -47,6 +47,7 @@ export type Plan = {
   readonly redraws: Redrawn[]
   readonly names: Map<string, string>
   readonly shots: doom.NodeId[]
+  wholeDeck: boolean
   shotWidth?: number
   shotLimit?: number
   limited: boolean
@@ -174,6 +175,7 @@ export function newPlan(
     shots: [],
     limited: false,
     exports: [],
+    wholeDeck: false,
     ahead,
     prints: printsOf(host.account),
   }
@@ -409,6 +411,9 @@ export function contextOf(plan: Plan, op: number, verb: Verb): OperationContext 
     exportDeck: (format, slides) => {
       const ask = { format, slides }
       if (!plan.exports.some((each) => doom.sameValue(each, ask))) plan.exports.push(ask)
+    },
+    sheet: () => {
+      plan.wholeDeck = true
     },
     laid: (slides, view, holds) =>
       laidOnce(view ?? plan, plan.host, plan.opened.deck, view ?? plan.view, slides, holds),

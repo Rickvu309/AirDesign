@@ -17,6 +17,7 @@ A new deck from a brief, notes or data → `new-deck`. A multi-slide interior co
 - Give each slide one point, seen first, and vary the composition from slide to slide while the look stays one: full-bleed statements, big numbers, a chart beside its takeaway, a picture edge to edge. Empty space is fine when it is on purpose.
 - Nothing is under `size.16`. Words people read from across the room take `size.28` or more by default; captions, eyebrows, axis labels and sources sit smaller.
 - Take `screenshot({ target: slide })` of each slide and look at it as a designer. Keep changing it until it looks like work an expert would sign.
+- Before you finish, take `screenshot()` and look at the whole deck at once: variety from slide to slide, one look throughout, and the story in order.
 - `problems` and `findings` hold physical faults only: words that overflow or overlap, layers off the slide, unreadable text, low contrast, broken or missing pictures, placeholders such as "[to be confirmed]" (with no source given, leave the source line out). Fix every one. `advisories` are taste notes, such as a lone word, an empty band, an em dash, an accent bar, a squeezed chart or a drawing shown small. They never block: judge each on the screenshot, follow it when it improves the slide, and keep your choice when it is on purpose.
 - `compose` has the canvas in detail, `look` every value a layer can take, `execute` every operation, and `kit` blocks for charts, tables and diagrams drawn from data.
 

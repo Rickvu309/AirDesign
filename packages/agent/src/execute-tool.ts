@@ -4,6 +4,7 @@ import * as doom from "@airdesign/doom"
 
 import { answered, doomRefused, hostRefused, refused, told, unadmitted, type Answer } from "./answer.js"
 import { mostAsked, resultChars, shotsPerCall } from "./budget.js"
+import { contactSheets, shotsWithDeck } from "./contact-sheets.js"
 import { resultOf } from "./script-result.js"
 import { readAnswer } from "./deck-read.js"
 import { wordsAhead } from "./agent-read.js"
@@ -107,10 +108,11 @@ async function screenshots(plan: Plan, host: DeckHost) {
   const images: string[] = []
   const shown: string[] = []
   const notes: string[] = []
-  if (plan.shots.length === 0) return { images, shown, notes }
+  const sheets: string[][] = []
+  if (plan.shots.length === 0 && !plan.wholeDeck) return { images, shown, notes, sheets }
   const now = await host.open(plan.opened.deck)
   if (!now.ok || host.screenshots === undefined)
-    return { images, shown, notes: ["No screenshots: the deck could not be painted."] }
+    return { images, shown, sheets, notes: ["No screenshots: the deck could not be painted."] }
   const most = plan.shotLimit ?? shotsPerCall
   const asked = plan.shots.slice(0, most)
   const wanted = asked.filter((slide) => doom.onDeck(now.fold.nodes, slide))
@@ -118,12 +120,14 @@ async function screenshots(plan: Plan, host: DeckHost) {
     if (!wanted.includes(slide)) notes.push(`No screenshot of ${slide}: it is no longer on the deck.`)
   if (plan.shots.length > asked.length)
     notes.push(`Screenshots of the first ${String(most)} slides asked for only. Ask for the rest in another call.`)
-  if (wanted.length === 0) return { images, shown, notes }
-  const shots = await host.screenshots(now.deck, now.fold, wanted, plan.shotWidth)
-  if (shots === "no painter")
+  const deck = plan.wholeDeck ? doom.slidesOf(now.fold).map(({ id }) => id) : []
+  if (wanted.length === 0 && deck.length === 0) return { images, shown, notes, sheets }
+  const { shots, sheeted } = await shotsWithDeck(host.screenshots, now, wanted, deck, plan.shotWidth)
+  if (shots === "no painter" || sheeted === "no painter")
     return {
       images,
       shown,
+      sheets,
       status: "no-painter",
       notes: [
         ...notes,
@@ -144,7 +148,13 @@ async function screenshots(plan: Plan, host: DeckHost) {
     notes.push(
       `No screenshot of ${waiting.join(", ")} yet: the open AirDesign tab did not paint it in time. Use get for measured boxes and problems.`,
     )
-  return { images, shown, notes, rev: now.rev }
+  if (deck.length > 0) {
+    const laid = await contactSheets(host, now.fold, deck, sheeted)
+    images.push(...laid.images)
+    sheets.push(...laid.sheets)
+    notes.push(...laid.notes)
+  }
+  return { images, shown, notes, sheets, rev: now.rev }
 }
 
 function leadOf(landed: Landed | undefined, shared: boolean): string {
@@ -449,8 +459,11 @@ async function executeOn(
       ...fetchedOf(plan.found),
       ...(end.logs.length === 0 ? {} : { logs: end.logs }),
       ...(shots.shown.length === 0 ? {} : { screenshots: shots.shown }),
+      ...(shots.sheets.length === 0 ? {} : { sheets: shots.sheets }),
       ...(shots.status === undefined ? {} : { screenshotStatus: shots.status }),
-      ...(shots.rev === undefined || shots.rev === rev || shots.shown.length === 0 ? {} : { screenshotRev: shots.rev }),
+      ...(shots.rev === undefined || shots.rev === rev || shots.images.length === 0
+        ? {}
+        : { screenshotRev: shots.rev }),
       ...(exports.files.length === 0 ? {} : { exports: exports.files }),
       ...(slide === undefined ? {} : { slide }),
     }),

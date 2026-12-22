@@ -16,6 +16,13 @@ export type ExportJob = {
   readonly slides: readonly string[]
 }
 
+export type SheetJob = {
+  readonly id: number
+  readonly tiles: readonly { readonly number: number; readonly data?: string }[]
+  readonly size: { readonly w: number; readonly h: number }
+  readonly bytes: number
+}
+
 export type Asked =
   | { readonly kind: "family"; readonly name: string }
   | { readonly kind: "file"; readonly name: string; readonly file: string }
@@ -29,9 +36,11 @@ export type Made =
 export type FromPainter =
   | { readonly ask: number; readonly question: Asked }
   | { readonly done: number; readonly made: Made }
+  | { readonly ready: true }
 
 export type ToPainter =
   | { readonly answer: number; readonly value: unknown }
   | { readonly answer: number; readonly failed: true }
   | { readonly job: PaintJob }
   | { readonly export: ExportJob }
+  | { readonly sheet: SheetJob }
