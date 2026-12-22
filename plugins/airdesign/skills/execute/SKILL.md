@@ -103,10 +103,11 @@ Sizes are pixels on the deck's slide, 1920 by 1080 for 16:9. The `look` guide li
 - `names` gives the id of each layer named with `name`; other new ids are what their operations returned.
 - `problems` lists what is off on the slides the call touched, such as overflow, overlap, small text or low contrast, and how to fix each. Fix each one unless you or the person meant it.
 - Send `runId` with every later call in your turn, and to `airdesign_stop_run` when you are done.
+- To build faster, split the slides across parallel agents once the look is set: each agent starts its own run with its first call, keeps its own `runId`, changes only its own slides and stops its own run.
 
 ## Refusals
 
 - `person-protected`: a person changed that layer during your run. Leave it.
 - `field`, `dead`, `kind`, `limit`: the note names the operation, its number and line, and what to change.
 - `script`: the script threw, or ran past its time or memory. Nothing landed.
-- `busy`: another of your scripts is waiting. Try again when it finishes.
+- `busy`: too many of your scripts are waiting. Try again when one finishes.
