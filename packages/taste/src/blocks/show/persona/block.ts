@@ -77,7 +77,7 @@ export const persona = defineBlock({
         )
     }
     const long = Math.max(goals.length, frustrations.length) > limit.most
-    const needs = [points("Goals", goals, kit, marker), points("Frustrations", frustrations, kit, marker)]
+    const needs = () => [points("Goals", goals, kit, marker), points("Frustrations", frustrations, kit, marker)]
     const portrait = personMark(
       kit,
       "Portrait",
@@ -114,8 +114,8 @@ export const persona = defineBlock({
               kit.part("label", { name: "Context", text: context, size: "minor" }),
             ]),
             ...(long
-              ? [rowFrame("Needs", { sizing: { w: "fill", h: "hug" }, gap: "{gap.section}", padding: none }, needs)]
-              : needs),
+              ? [rowFrame("Needs", { sizing: { w: "fill", h: "hug" }, gap: "{gap.section}", padding: none }, needs())]
+              : needs()),
           ]),
         ],
       },
