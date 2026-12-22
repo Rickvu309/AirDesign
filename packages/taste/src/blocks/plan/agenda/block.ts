@@ -1,5 +1,7 @@
 import {
+  advise,
   BlockPropertyError,
+  counts,
   filled,
   focusIn,
   type Emphasis,
@@ -16,6 +18,7 @@ import { plainAccent } from "../../../families/labels/index.js"
 const slots = ["time", "lead", "purpose"] as const
 type Topic = Item<"topic", (typeof slots)[number]>
 
+const agendaRules = counts({ fewest: 2, most: 7, listed: 12 })
 const betweenSlots = ", "
 const grouping = "Group the topics into three to five sections and list the sub-topics on each section divider."
 const topicLine = filled("")
@@ -81,7 +84,7 @@ export const agenda = defineBlock({
         { topic: "Germany entry decision", time: "30 min", lead: "Lea", purpose: "Decision" },
         { topic: "Germany hiring plan", time: "15 min", lead: "Jonas", purpose: "Discussion" },
       ],
-      { min: 2, max: 7 },
+      { min: 1, max: agendaRules.listed },
       [...slots],
       grouping,
     ),
@@ -89,6 +92,18 @@ export const agenda = defineBlock({
   },
   variants: [],
   build: ({ items: topics, focus }, kit) => {
+    if (topics.length < agendaRules.fewest)
+      advise(
+        "items",
+        "block-count",
+        "One item is a topic, not an agenda. Add the other items, or name it in the title.",
+      )
+    if (topics.length > agendaRules.most)
+      advise(
+        "items",
+        "block-count",
+        `${String(topics.length)} items are more than the ${String(agendaRules.most)} an agenda reads well with. ${grouping}`,
+      )
     const lit = focusIn(
       "agenda",
       focus,

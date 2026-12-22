@@ -1,5 +1,6 @@
 import { expect, it } from "vitest"
 import { block, formats, styles } from "../../../index.js"
+import { drawnNotes } from "../../../testing/drawn-notes.js"
 
 const context = { theme: styles[0]!.theme, size: formats[0]!.size }
 const draw = (props: object) => JSON.stringify(block("resource-plan", props, context))
@@ -60,4 +61,23 @@ it("compares capacity below total demand and makes bars optional", () => {
   expect(result.indexOf('"name":"Total"')).toBeLessThan(result.indexOf('"name":"Capacity"'))
   expect(result).not.toContain("Demand bars")
   expect(draw({ bars: "show" })).toContain("Demand bars")
+})
+
+it("notes seven or more periods and nine or more resource rows, and draws them", () => {
+  const plan = (periods: number, rows: number) => ({
+    periods: Array.from({ length: periods }, (_, at) => `Wk ${String(at + 1)}`),
+    rows: Array.from({ length: rows }, (_, at) => [`Role ${String(at + 1)}`, Array.from({ length: periods }, () => 8)]),
+    capacity: [],
+  })
+  expect(drawnNotes("resource-plan", plan(6, 8))).toMatchObject({ notes: [], problems: [] })
+  for (const [periods, rows, field, said] of [
+    [7, 2, "periods", "7 periods"],
+    [12, 2, "periods", "12 periods"],
+    [2, 9, "rows", "9 resource rows"],
+    [2, 12, "rows", "12 resource rows"],
+  ] as const)
+    expect(drawnNotes("resource-plan", plan(periods, rows)), said).toMatchObject({
+      notes: [{ field, code: "block-count", note: expect.stringContaining(said) }],
+      problems: [],
+    })
 })

@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Item, items, keysOf, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, type Item, items, keysOf, counts } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { answers } from "../../../parts/index.js"
@@ -39,16 +39,18 @@ function groupsOf(given: readonly Check[]) {
   const names = groups.map(({ name }) => name)
   const repeated = names.find((name, at) => names.indexOf(name) !== at)
   if (repeated !== undefined)
-    throw new BlockPropertyError(
+    advise(
       "items",
-      `checklist: list the items of the group ${quoted(repeated)} together, one group after another.`,
+      "block-form",
+      `the group ${quoted(repeated)} appears in more than one place, so its heading prints again each time. List its items together.`,
     )
-  const full = groups.find(({ checks }) => checks.length > rules.mostPerGroup)
-  if (full !== undefined)
-    throw new BlockPropertyError(
-      "items",
-      `checklist: the group ${quoted(full.name)} holds ${String(full.checks.length)} items; keep a group to at most seven and give the rest a stage of their own.`,
-    )
+  for (const { name, checks } of groups)
+    if (checks.length > rules.mostPerGroup)
+      advise(
+        "items",
+        "block-count",
+        `${name === "" ? "the list" : `the group ${quoted(name)}`} holds ${String(checks.length)} items, more than the ${String(rules.mostPerGroup)} that read well together. Give the rest a stage of their own.`,
+      )
   return groups
 }
 

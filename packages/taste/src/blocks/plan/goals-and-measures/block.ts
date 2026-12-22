@@ -1,4 +1,4 @@
-import { BlockPropertyError, filled, type Item, items, keysOf, counts, text } from "../../../tree/index.js"
+import { advise, BlockPropertyError, filled, type Item, items, keysOf, counts, text } from "../../../tree/index.js"
 import { fixedFacts } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, gridFrame, noPadding, rowFrame } from "../../../tree/index.js"
 import type { states } from "../../../parts/index.js"
@@ -76,9 +76,10 @@ function goalsOf(measures: readonly Measure[]) {
   const names = goals.map(({ goal }) => goal)
   const repeated = names.find((name, at) => names.indexOf(name) !== at)
   if (repeated !== undefined)
-    throw new BlockPropertyError(
+    advise(
       "measures",
-      `goals-and-measures: list the measures of the goal ${JSON.stringify(repeated)} together, one goal after another.`,
+      "block-form",
+      `the goal ${JSON.stringify(repeated)} appears in more than one place, so it is named again each time. List its measures together.`,
     )
   const empty = measures.find(({ goal, measure }) => goal.trim() === "" || measure.trim() === "")
   if (empty !== undefined)
@@ -92,19 +93,27 @@ function goalsOf(measures: readonly Measure[]) {
       "measures",
       `goals-and-measures: give ${JSON.stringify(untargeted.measure)} a target. For headline figures alone use the kpi block.`,
     )
-  if (goals.length < goalRules.fewest || goals.length > goalRules.most)
-    throw new BlockPropertyError(
+  if (goals.length < goalRules.fewest)
+    advise("measures", "block-form", "One goal with its measures reads better as progress bars or a kpi.")
+  if (goals.length > goalRules.most)
+    advise(
       "measures",
-      `goals-and-measures: give two to five goals, not ${String(goals.length)}. ${goals.length < goalRules.fewest ? "One goal with its measures reads better as progress bars or a kpi." : advice}`,
+      "block-count",
+      `${String(goals.length)} goals are more than the ${String(goalRules.most)} that read well. Keep the goals that matter most and move the rest to a backup slide.`,
     )
-  const crowded = goals.find((each) => each.measures.length > goalRules.measuresEach)
-  if (crowded !== undefined)
-    throw new BlockPropertyError(
-      "measures",
-      `goals-and-measures: give ${JSON.stringify(crowded.goal)} at most three measures. ${advice}`,
-    )
+  for (const { goal, measures: own } of goals)
+    if (own.length > goalRules.measuresEach)
+      advise(
+        "measures",
+        "block-count",
+        `${JSON.stringify(goal)} has ${String(own.length)} measures, more than the ${String(goalRules.measuresEach)} that read well for one goal. ${advice}`,
+      )
   if (measures.length > goalRules.rows)
-    throw new BlockPropertyError("measures", `goals-and-measures: show at most eight measures. ${advice}`)
+    advise(
+      "measures",
+      "block-count",
+      `${String(measures.length)} measures are more than the ${String(goalRules.rows)} that read well in one table. ${advice}`,
+    )
   return goals
 }
 

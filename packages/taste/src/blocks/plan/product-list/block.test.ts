@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, style, formats } from "../../../index.js"
+import { drawnNotes } from "../../../testing/drawn-notes.js"
 
 const estimate = doom.measureWith({})
 
@@ -135,11 +136,21 @@ describe("the product list", () => {
     ])
   })
 
-  it("refuses more products than a slide holds and says to split by room", () => {
-    const many = Array.from({ length: 11 }, (_, at) => ({ ...sofa, name: `Chair ${String(at + 1)}` }))
-    const error = refusal({ unit: "Million VND", items: many })
-    expect(error.field).toBe("items")
-    expect(error.message).toContain("rooms")
+  it("notes eleven products and nine rooms, draws them, and refuses more products than a slide's body holds", () => {
+    const many = (count: number, room: (at: number) => string = () => "Hall") =>
+      Array.from({ length: count }, (_, at) => ({ room: room(at), name: `Chair ${String(at + 1)}`, price: 4 }))
+    const notes = (said: string) => ({
+      notes: [{ field: "items", code: "block-count", note: expect.stringContaining(said) }],
+      problems: [],
+    })
+    expect(drawnNotes("product-list", { items: many(10) })).toMatchObject({ notes: [], problems: [] })
+    expect(drawnNotes("product-list", { items: many(11) })).toMatchObject(notes("11 products"))
+    expect(drawnNotes("product-list", { items: many(14) })).toMatchObject(notes("14 products"))
+    const rooms = many(9, (at) => `Room ${String(at + 1)}`)
+    expect(drawnNotes("product-list", { view: "rooms", items: rooms })).toMatchObject(notes("9 rooms"))
+    const tall = refusal({ items: many(20) })
+    expect(tall.field).toBe("box")
+    expect(tall.message).toContain("rooms")
   })
 
   it("refuses a price that is not a number and names the fix", () => {

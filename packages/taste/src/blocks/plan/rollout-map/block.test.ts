@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest"
 import { block, formats, newDeckTheme, styles } from "../../../index.js"
 import { layersOf } from "../../../testing/layers.js"
 import { switchStyle } from "../../../testing/switch-style.js"
+import { drawnNotes } from "../../../testing/drawn-notes.js"
 
 vi.mock("../../../../files/procedures/choose-style/styles/technical.json", async (original) => {
   const { default: style } = await original<{
@@ -66,19 +67,7 @@ describe("rollout map", () => {
     expect(layers.find(({ name }) => name === "Region label: TLM")?.chars).toBe("Scotland (4)")
   })
 
-  it("refuses two rollout regions, more than twelve regions or more than five phases with advice", () => {
-    expect(() =>
-      block(
-        "rollout-map",
-        {
-          regions: [
-            ["TLC", 1],
-            ["TLD", 1],
-          ],
-        },
-        deck,
-      ),
-    ).toThrow(/launch table/i)
+  it("refuses more than twelve regions or more than five phases with advice", () => {
     expect(() =>
       block("rollout-map", { regions: Array.from({ length: 13 }, (_, i) => [`area-${i}`, 1]) }, deck),
     ).toThrow(/shared phase key/i)
@@ -118,5 +107,19 @@ describe("rollout map", () => {
     expect(missingRegion?.fills).toEqual(missingSwatch?.fills)
     expect(missingRegion?.strokes).toEqual(missingSwatch?.strokes)
     expect(phaseSwatch?.fills).not.toEqual(missingSwatch?.fills)
+  })
+
+  it("notes one or two regions and draws them", () => {
+    const codes = ["TLI", "TLJ", "TLK"]
+    const regions = (count: number) => ({ regions: codes.slice(0, count).map((code) => [code, 1]) })
+    expect(drawnNotes("rollout-map", regions(3))).toMatchObject({ notes: [], problems: [] })
+    for (const [count, said] of [
+      [1, "One region makes"],
+      [2, "2 regions make"],
+    ] as const)
+      expect(drawnNotes("rollout-map", regions(count))).toMatchObject({
+        notes: [{ field: "regions", code: "block-count", note: expect.stringContaining(said) }],
+        problems: [],
+      })
   })
 })

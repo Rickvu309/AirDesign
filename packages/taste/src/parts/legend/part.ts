@@ -59,7 +59,7 @@ export type LegendEntry =
   | { readonly part: "text"; readonly words: string; readonly key: string; readonly muted?: boolean }
 
 const words = text("")
-const limits = counts({ row: 6, keys: 12 })
+const limits = counts({ row: 6, keys: 12, allocations: 21 })
 const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
   typeof value === "object" && value !== null && !Array.isArray(value)
 
@@ -218,7 +218,7 @@ export const legend = definePart({
     treatment: choice(["samples", "allocations", "map-site", "scale", "phase-scale"], "samples"),
     ...scaleKeyProps,
     site: text(""),
-    allocations: items<"label" | "amount">(["label", "amount"], [], { min: 0, max: limits.row }),
+    allocations: items<"label" | "amount">(["label", "amount"], [], { min: 0, max: limits.allocations }),
     marker: choice(["none", "numbered"], "none"),
     total: text(""),
     sampleSize: choice(["square", "diagram", "message", "cell", "native", "proportional"], "square"),

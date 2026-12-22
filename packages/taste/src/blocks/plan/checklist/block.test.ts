@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, blocks, formats, problemRules, style, styles, variablesOf } from "../../../index.js"
+import { drawnNotes } from "../../../testing/drawn-notes.js"
 
 const estimate = doom.measureWith({})
 const least = blocks().find(({ name }) => name === "checklist")!.minimum.w
@@ -136,19 +137,21 @@ describe("the checklist", () => {
     expect(rows.length).toBe(2)
   })
 
-  it("refuses an unknown answer, a group of eight, a split group and more items than a body holds", () => {
+  it("refuses an unknown answer and more items than a body holds, and notes a group of eight and a split group", () => {
     const odd = refusal({ items: [{ group: "", check: "Train the store managers", state: "started" }] })
     expect(odd).toMatchObject({ field: "items" })
     expect(odd.message).toMatch(/"to do", "done", "not applicable"/)
     const many = (count: number, group = "Before opening") =>
       Array.from({ length: count }, (_, at) => ({ group, check: `Check number ${String(at + 1)}`, state: "to do" }))
-    const full = refusal({ items: many(8) })
-    expect(full).toMatchObject({ field: "items" })
-    expect(full.message).toMatch(/at most seven/)
-    const split = refusal({
-      items: [...many(2), ...many(1, "Opening week"), ...many(1)],
+    expect(drawnNotes("checklist", { items: many(7) })).toMatchObject({ notes: [], problems: [] })
+    expect(drawnNotes("checklist", { items: many(8) })).toMatchObject({
+      notes: [{ field: "items", code: "block-count", note: expect.stringContaining("8 items") }],
+      problems: [],
     })
-    expect(split.message).toMatch(/one group after another/)
+    expect(drawnNotes("checklist", { items: [...many(2), ...many(1, "Opening week"), ...many(1)] })).toMatchObject({
+      notes: [{ field: "items", code: "block-form", note: expect.stringContaining("Before opening") }],
+      problems: [],
+    })
     const tall = refusal({ items: [...many(7), ...many(7, "Opening week"), ...many(6, "First month")] })
     expect(tall).toMatchObject({ field: "box" })
     expect(tall.message).toMatch(/a stage to a slide/)

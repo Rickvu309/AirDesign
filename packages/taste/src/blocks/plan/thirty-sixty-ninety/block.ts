@@ -1,6 +1,7 @@
 import {
   itemOrder,
   type ListMarker,
+  advise,
   BlockPropertyError,
   type Item,
   items,
@@ -28,7 +29,7 @@ function windowFrame(
   window: Window,
   at: number,
   kit: Kit,
-  { planMarker, cell }: { readonly planMarker: ListMarker; readonly cell?: Place["cell"] },
+  { key, planMarker, cell }: { readonly key: string; readonly planMarker: ListMarker; readonly cell?: Place["cell"] },
 ): Child {
   const span = spans[at]!
   const focus = window.focus.trim()
@@ -38,10 +39,18 @@ function windowFrame(
       `30-60-90: give ${span} its focus, one verb such as Learn, Decide or Deliver.`,
     )
   const actions = linesOf(window.actions)
-  if (actions.length < windowRules.fewest || actions.length > windowRules.most)
-    throw new BlockPropertyError(
+  if (actions.length === 0) throw new BlockPropertyError("windows", `30-60-90: give ${span} its actions, one a line.`)
+  if (actions.length < windowRules.fewest)
+    advise(
       "windows",
-      `30-60-90: give ${span} two to five actions, one a line, not ${String(actions.length)}. ${actions.length > windowRules.most ? "Move the detail to a plan table." : "A window with one action is a milestone."}`,
+      "block-count",
+      `${span} has one action, which reads as a milestone. Add the actions that lead to it.`,
+    )
+  if (actions.length > windowRules.most)
+    advise(
+      "windows",
+      "block-count",
+      `${span} has ${String(actions.length)} actions, more than the ${String(windowRules.most)} that read well in a window. Move the detail to a plan table.`,
     )
   const result = window.result.trim()
   const keys = keysOf(actions)
@@ -50,7 +59,7 @@ function windowFrame(
     throw new BlockPropertyError("windows", `30-60-90: set the marker for ${span} to ${actionOrder.type}.`)
   return kit.part(
     "titled-box",
-    { name: `Window: ${focus}`, title: `${span}: ${focus}` },
+    { name: `Window: ${key}`, title: `${span}: ${focus}` },
     {
       sizing: { w: "fill", h: "fill" },
       ...(cell === undefined ? {} : { cell }),
@@ -84,7 +93,7 @@ function windowFrame(
                   },
                   children: [
                     kit.part("label", { name: "Result name", text: "Result", size: "small", emphasis: "muted" }),
-                    kit.part("note", { name: `Result words: ${focus}`, text: result, emphasis: "emphasised" }),
+                    kit.part("note", { name: `Result words: ${key}`, text: result, emphasis: "emphasised" }),
                   ],
                 },
               ),
@@ -139,10 +148,12 @@ export const thirtySixtyNinety = defineBlock({
       )
     const focuses = windows.map(({ focus }) => focus.trim().toLowerCase())
     if (new Set(focuses).size !== focuses.length)
-      throw new BlockPropertyError(
+      advise(
         "windows",
-        "30-60-90: give each window its own focus, such as Learn, Decide and Deliver.",
+        "block-form",
+        "two windows share a focus, so the plan reads as standing still. Give each window its own, such as Learn, Decide and Deliver.",
       )
+    const windowKeys = keysOf(windows.map(({ focus }) => focus))
     const heading = title.trim()
     const titled = heading !== ""
     return {
@@ -172,7 +183,11 @@ export const thirtySixtyNinety = defineBlock({
             ]
           : []),
         ...windows.map((window, at) =>
-          windowFrame(window, at, kit, { planMarker: marker, cell: titled ? { row: 1, col: at } : undefined }),
+          windowFrame(window, at, kit, {
+            key: windowKeys[at]!,
+            planMarker: marker,
+            cell: titled ? { row: 1, col: at } : undefined,
+          }),
         ),
       ],
     }

@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, styles } from "../../../index.js"
+import { drawnNotes } from "../../../testing/drawn-notes.js"
 
 const estimate = doom.measureWith({})
 const { size } = formats[0]!
@@ -195,5 +196,19 @@ describe("the phases block", () => {
     expect(eleven.message).toContain("10")
     expect(refusal({ ...programme, focus: "Open in Germany" }).field).toBe("focus")
     expect(refusal({ phases: named(3, () => "Same phase"), focus: "" }).message).toContain("Same phase")
+  })
+
+  it("notes one or two phases and draws them", () => {
+    expect(drawnNotes("phases", programme)).toMatchObject({ notes: [], problems: [] })
+    for (const [count, said] of [
+      [1, "One phase makes"],
+      [2, "2 phases make"],
+    ] as const)
+      expect(
+        drawnNotes("phases", { phases: named(count, (at) => `Stage ${String(at + 1)}`), focus: "" }),
+      ).toMatchObject({
+        notes: [{ field: "phases", code: "block-count", note: expect.stringContaining(said) }],
+        problems: [],
+      })
   })
 })

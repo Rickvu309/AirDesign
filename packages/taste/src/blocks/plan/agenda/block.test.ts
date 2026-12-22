@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, styles } from "../../../index.js"
+import { drawnNotes } from "../../../testing/drawn-notes.js"
 
 const estimate = doom.measureWith({})
 const { theme } = styles.find(({ id }) => id === "consulting")!
@@ -159,12 +160,29 @@ describe("the agenda block", () => {
   })
 
   it.each([
-    [{ items: [...board.items, ...board.items] }, "items", "Group the topics"],
-    [{ items: [board.items[0]!] }, "items", "2 to 7"],
+    [{ items: [] }, "items", "1 to 12"],
     [{ focus: "Germany" }, "focus", "Germany entry decision"],
   ])("refuses %j, naming %s", (change, field, said) => {
     expect(() => block("agenda", { ...board, ...change }, { theme, size })).toThrow(
       expect.objectContaining({ field, message: expect.stringContaining(said) }),
     )
+  })
+
+  it("notes one item and more than seven, draws them, and refuses more than a slide's body holds", () => {
+    const items = (count: number) => ({
+      items: Array.from({ length: count }, (_, at) => ({ topic: `Market ${String(at + 1)}` })),
+      focus: "",
+    })
+    expect(drawnNotes("agenda", items(7))).toMatchObject({ notes: [], problems: [] })
+    for (const [count, said] of [
+      [1, "not an agenda"],
+      [8, "8 items"],
+      [9, "Group the topics"],
+    ] as const)
+      expect(drawnNotes("agenda", items(count)), said).toMatchObject({
+        notes: [{ field: "items", code: "block-count", note: expect.stringContaining(said) }],
+        problems: [],
+      })
+    expect(() => drawn(items(12))).toThrow(expect.objectContaining({ field: "box" }))
   })
 })

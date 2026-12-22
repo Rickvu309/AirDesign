@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, style, formats } from "../../../index.js"
+import { drawnNotes } from "../../../testing/drawn-notes.js"
 
 const estimate = doom.measureWith({})
 
@@ -74,26 +75,38 @@ describe("the budget table", () => {
     expect(rows.at(-1)!.texts).toEqual(["Total", "200", "110", "310"])
   })
 
-  it("refuses a missing unit, one period, seven periods, one line, nine lines and a figure it cannot read", () => {
+  it("refuses a missing unit, a table with no period and a figure it cannot read", () => {
     const lines = [
       ["Fit-out", "100", "50"],
       ["Vans", "60", "20"],
     ]
     expect(refusal({ rows: [["", "2027", "2028"], ...lines] }).message).toMatch(/currency and unit/)
-    expect(
-      refusal({
-        rows: [
-          ["$ thousand", "2027"],
-          ["Fit-out", "100"],
-          ["Vans", "60"],
-        ],
-      }).message,
-    ).toMatch(/at least two periods/)
-    const seven = ["$ thousand", "1", "2", "3", "4", "5", "6", "7"]
-    expect(refusal({ rows: [seven, ["Fit-out", "1"], ["Vans", "1"]] }).message).toMatch(/at most six periods/)
-    expect(refusal({ rows: [header, ["Fit-out", "100", "50"]] }).message).toMatch(/at least two cost lines/)
-    const nine = Array.from({ length: 9 }, (_, at) => [`Line ${String(at + 1)}`, "1", "1"])
-    expect(refusal({ rows: [header, ...nine] }).message).toMatch(/at most eight cost lines/)
+    expect(refusal({ rows: [["$ thousand"], ["Fit-out"]] }).message).toMatch(/at least one period/)
     expect(refusal({ rows: [header, ["Fit-out", "40-60", "50"], ["Vans", "60", "20"]] }).message).toMatch(/450e/)
+  })
+
+  it("notes one period, seven or more periods, one line and nine lines, and draws them", () => {
+    const table = (periods: number, lines: number) => ({
+      rows: [
+        ["$ thousand", ...Array.from({ length: periods }, (_, at) => String(2027 + at))],
+        ...Array.from({ length: lines }, (_, at) => [
+          `Line ${String(at + 1)}`,
+          ...Array.from({ length: periods }, () => "120"),
+        ]),
+      ],
+    })
+    expect(drawnNotes("budget-table", {})).toMatchObject({ notes: [], problems: [] })
+    for (const [periods, lines, code, said] of [
+      [1, 3, "block-form", "kpi"],
+      [7, 3, "block-count", "7 periods"],
+      [10, 3, "block-count", "10 periods"],
+      [3, 1, "block-form", "column chart"],
+      [3, 9, "block-count", "9 cost lines"],
+    ] as const)
+      expect(drawnNotes("budget-table", table(periods, lines)), said).toMatchObject({
+        notes: [{ field: "rows", code, note: expect.stringContaining(said) }],
+        problems: [],
+      })
+    expect(refusal(table(3, 14))).toMatchObject({ field: "box" })
   })
 })

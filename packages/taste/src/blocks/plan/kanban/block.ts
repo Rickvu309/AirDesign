@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Item, items, keysOf, counts, quote } from "../../../tree/index.js"
+import { advise, BlockPropertyError, type Item, items, keysOf, counts, quote } from "../../../tree/index.js"
 import { type Child, originBox, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -68,7 +68,7 @@ export const kanban = defineBlock({
   evidence: ["Work items and their current status"],
   purpose: "Show where each piece of work stands.",
   guidance:
-    'One column per state of the workflow, in the order work moves, from where it starts (To do) to where it is finished (Done): three to five states. Give a state a limit to print it in the heading, such as "In progress: 2 of 3". Each card is one work item of the same kind, named as a verb and a noun, in the state it is in now, with at most an owner and one tag; five cards a column is the most. An empty state reads None. For outcomes by time horizon use now next later, for dates the roadmap, and for done and not done the checklist.',
+    'One column per state of the workflow, in the order work moves, from where it starts (To do) to where it is finished (Done): three to five states. Give a state a limit to print it in the heading, such as "In progress: 2 of 3". Each card is one work item of the same kind, named as a verb and a noun, in the state it is in now, with at most an owner and one tag; a column reads best with five cards or fewer. An empty state reads None. For outcomes by time horizon use now next later, for dates the roadmap, and for done and not done the checklist.',
   layout: "grid",
   minimum: { w: "{sizing.kanban.minimum.w}" },
   props: {
@@ -96,11 +96,16 @@ export const kanban = defineBlock({
   variants: [],
   build: ({ states, cards }, kit) => {
     if (states.length < boardRules.fewest)
-      throw new BlockPropertyError("states", "kanban: give at least three states. Done and not done is a checklist.")
-    if (states.length > boardRules.most)
-      throw new BlockPropertyError(
+      advise(
         "states",
-        "kanban: show at most five states. Merge the states that need no separate decision.",
+        "block-form",
+        `${states.length === 1 ? "One state makes" : `${String(states.length)} states make`} a thin board; it reads best with ${String(boardRules.fewest)} to ${String(boardRules.most)}. Show done and not done in a checklist.`,
+      )
+    if (states.length > boardRules.most)
+      advise(
+        "states",
+        "block-count",
+        `${String(states.length)} states are more than the ${String(boardRules.most)} a board reads well with. Merge the states that need no separate decision.`,
       )
     const names = states.map(({ name }) => name.trim())
     const repeated = names.find((name, at) => name === "" || names.indexOf(name) !== at)
@@ -120,9 +125,10 @@ export const kanban = defineBlock({
         work.state.trim() === names[at] ? [{ work, key: cardKeys[index]! }] : [],
       )
       if (held.length > boardRules.cards)
-        throw new BlockPropertyError(
+        advise(
           "cards",
-          `kanban: ${quote(state.name)} holds ${String(held.length)} cards; show at most five a state and count the rest in the heading.`,
+          "block-count",
+          `${quote(state.name)} holds ${String(held.length)} cards, more than the ${String(boardRules.cards)} a column reads well with. Keep the ones that need attention and count the rest in the heading.`,
         )
       return kit.part(
         "titled-box",

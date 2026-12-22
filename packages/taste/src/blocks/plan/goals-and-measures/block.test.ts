@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, style, formats } from "../../../index.js"
+import { drawnNotes } from "../../../testing/drawn-notes.js"
 
 const estimate = doom.measureWith({})
 
@@ -116,7 +117,7 @@ describe("goals and measures", () => {
     expect(marks.map((mark) => mark.children.map(nameOf))).toEqual([["Across"], ["Stem", "Dot"]])
   })
 
-  it("refuses a measure without a target, a status or progress it cannot read, and goals out of range", () => {
+  it("refuses a measure without a target and a status or progress it cannot read", () => {
     const two = [measure("Faster delivery", "Days"), measure("Lower cost", "Cost")]
     expect(refusal({ measures: [measure("Faster delivery", "Days", { target: "" }), two[1]] }).message).toMatch(
       /a target/,
@@ -127,11 +128,30 @@ describe("goals and measures", () => {
     expect(refusal({ measures: [measure("Faster delivery", "Days", { progress: "140" }), two[1]] }).message).toMatch(
       /0 to 100/,
     )
-    expect(refusal({ measures: [two[0]] }).message).toMatch(/two to five goals/)
-    const six = Array.from({ length: 6 }, (_, at) => measure(`Goal ${String(at + 1)}`, "Days"))
-    expect(refusal({ measures: six }).message).toMatch(/two to five goals/)
-    const four = Array.from({ length: 4 }, (_, at) => measure("Faster delivery", `Measure ${String(at + 1)}`))
-    expect(refusal({ measures: [...four, two[1]] }).message).toMatch(/at most three measures/)
-    expect(refusal({ measures: [two[0], two[1], measure("Faster delivery", "Late")] }).message).toMatch(/together/)
+  })
+
+  it("notes one goal, six goals, four measures for a goal, nine measures and a split goal, and draws them", () => {
+    const cost = measure("Lower cost", "Cost")
+    const each = (count: number, goal: (at: number) => string) =>
+      Array.from({ length: count }, (_, at) => measure(goal(at), `Measure ${String(at + 1)}`))
+    const goalsOf = (count: number) => each(count, (at) => `Goal ${String(at + 1)}`)
+    const notesFor = (measures: readonly object[]) => {
+      const { notes, problems } = drawnNotes("goals-and-measures", { measures })
+      expect(problems).toEqual([])
+      expect(notes.every(({ field }) => field === "measures")).toBe(true)
+      return notes.map(({ code, note }) => `${code}: ${note}`)
+    }
+    expect(drawnNotes("goals-and-measures", {})).toMatchObject({ notes: [], problems: [] })
+    expect(notesFor([cost])).toEqual([expect.stringMatching(/^block-form: One goal/)])
+    expect(notesFor(goalsOf(6))).toEqual([expect.stringMatching(/^block-count: 6 goals/)])
+    expect(notesFor([...each(4, () => "Faster delivery"), cost])).toEqual([
+      expect.stringMatching(/^block-count: "Faster delivery" has 4 measures/),
+    ])
+    expect(notesFor(each(9, (at) => `Goal ${String(Math.floor(at / 3) + 1)}`))).toEqual([
+      expect.stringMatching(/^block-count: 9 measures/),
+    ])
+    expect(notesFor([measure("Faster delivery", "Days"), cost, measure("Faster delivery", "Late")])).toEqual([
+      expect.stringMatching(/^block-form: the goal "Faster delivery" appears/),
+    ])
   })
 })

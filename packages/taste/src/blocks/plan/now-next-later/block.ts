@@ -1,6 +1,7 @@
 import {
   itemOrder,
   type ListMarker,
+  advise,
   BlockPropertyError,
   type Item,
   items,
@@ -14,7 +15,7 @@ import { defineBlock } from "../../../families/kit/index.js"
 
 type Priority = Item<"horizon" | "outcome" | "team" | "date">
 
-const rules = counts({ mostPerHorizon: 5 })
+const rules = counts({ mostPerHorizon: 5, horizons: 3, listed: 5, items: 25 })
 const datePattern =
   /\b(19|20)\d{2}\b|\b[qh][1-4]\b|\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b|\bweek\b|\bmonth\b/i
 const quoted = (said: string) => JSON.stringify(said)
@@ -25,8 +26,9 @@ function itemFrame(
   number: number,
   kit: Kit,
   marker: ListMarker,
+  full: boolean,
 ): LayoutFrame {
-  return columnFrame(`Item: ${key}`, { sizing: { w: "fill", h: "hug" }, gap: "{space.100}" }, [
+  return columnFrame(`Item: ${key}`, { sizing: { w: "fill", h: "hug" }, gap: full ? "{space.050}" : "{space.100}" }, [
     kit.part("list-item", {
       name: "Outcome",
       text: outcome,
@@ -45,9 +47,16 @@ function itemFrame(
 function columnsOf(horizons: readonly string[], given: readonly Priority[]) {
   const dated = horizons.find((horizon) => datePattern.test(horizon))
   if (dated !== undefined)
-    throw new BlockPropertyError(
+    advise(
       "horizons",
-      `now-next-later: ${quoted(dated)} reads as a date; name the columns for horizons, such as Now, Next and Later.`,
+      "block-form",
+      `${quoted(dated)} reads as a date, and this block shows order without dates. Name the column for its horizon, such as Now, Next or Later, or use the roadmap.`,
+    )
+  if (horizons.length > rules.horizons)
+    advise(
+      "horizons",
+      "block-count",
+      `${String(horizons.length)} horizons are more than the ${String(rules.horizons)} that read well. Merge the furthest ones into Later.`,
     )
   const empty = given.find(({ outcome }) => outcome.trim() === "")
   if (empty !== undefined)
@@ -60,9 +69,10 @@ function columnsOf(horizons: readonly string[], given: readonly Priority[]) {
     )
   const promises = given.filter(({ date }) => date.trim() !== "").length
   if (promises * 2 > given.length)
-    throw new BlockPropertyError(
+    advise(
       "items",
-      `now-next-later: ${String(promises)} of ${String(given.length)} items carry a date, so this is a schedule, not a set of horizons; use the roadmap or milestones block, and keep a date here only where it is committed.`,
+      "block-form",
+      `${String(promises)} of ${String(given.length)} items carry a date, which reads as a schedule. Use the roadmap or milestones block, or keep a date only where it is committed.`,
     )
   const stray = given.find(({ horizon }) => !horizons.includes(horizon))
   if (stray !== undefined)
@@ -74,12 +84,13 @@ function columnsOf(horizons: readonly string[], given: readonly Priority[]) {
     horizon,
     priorities: given.filter((item) => item.horizon === horizon),
   }))
-  const full = columns.find(({ priorities }) => priorities.length > rules.mostPerHorizon)
-  if (full !== undefined)
-    throw new BlockPropertyError(
-      "items",
-      `now-next-later: the horizon ${quoted(full.horizon)} holds ${String(full.priorities.length)} items; show at most five and group the rest into themes.`,
-    )
+  for (const { horizon, priorities } of columns)
+    if (priorities.length > rules.mostPerHorizon)
+      advise(
+        "items",
+        "block-count",
+        `the horizon ${quoted(horizon)} holds ${String(priorities.length)} items, more than the ${String(rules.mostPerHorizon)} that read well. Group the rest into themes.`,
+      )
   return columns
 }
 
@@ -92,7 +103,11 @@ export const nowNextLater = defineBlock({
   layout: "grid",
   minimum: { w: "{sizing.nowNextLater.minimum.w}" },
   props: {
-    horizons: names(["Now", "Next", "Later"], { min: 2, max: 3 }, "different horizon names, the nearest first"),
+    horizons: names(
+      ["Now", "Next", "Later"],
+      { min: 2, max: rules.listed },
+      "different horizon names, the nearest first",
+    ),
     items: items(
       ["horizon", "outcome", "team", "date"],
       [
@@ -103,7 +118,7 @@ export const nowNextLater = defineBlock({
         { horizon: "Next", outcome: "Online orders doubled in Benelux", team: "Digital", date: "" },
         { horizon: "Later", outcome: "Germany opened at Nordic margins", team: "Stores", date: "" },
       ],
-      { min: 1, max: 15 },
+      { min: 1, max: rules.items },
     ),
     marker: itemOrder("number"),
   },
@@ -113,17 +128,25 @@ export const nowNextLater = defineBlock({
     const outcomeKeys = keysOf(given.map(({ outcome }) => outcome))
     const keyOf = new Map(given.map((item, at) => [item, outcomeKeys[at]!]))
     let number = 0
-    const columns = columnsOf(horizons, given).map(({ horizon, priorities }, at): Child => {
+    const shown = columnsOf(horizons, given)
+    const full = shown.some(({ priorities }) => priorities.length > rules.mostPerHorizon)
+    const columns = shown.map(({ horizon, priorities }, at): Child => {
       const inside: readonly Child[] =
         priorities.length === 0
           ? [kit.part("note", { name: "Empty", text: "Nothing planned yet", emphasis: "muted" })]
-          : priorities.map((priority) => itemFrame(priority, keyOf.get(priority)!, (number += 1), kit, marker))
+          : priorities.map((priority) => itemFrame(priority, keyOf.get(priority)!, (number += 1), kit, marker, full))
       return kit.part(
         "titled-box",
         { name: `Horizon: ${horizonKeys[at]!}`, title: horizon },
         {
           sizing: { w: "fill", h: "fill" },
-          children: [columnFrame("Priorities", { sizing: { w: "fill", h: "hug" }, gap: "{gap.group}" }, inside)],
+          children: [
+            columnFrame(
+              "Priorities",
+              { sizing: { w: "fill", h: "hug" }, gap: full ? "{gap.related}" : "{gap.group}" },
+              inside,
+            ),
+          ],
         },
       )
     })

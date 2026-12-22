@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Item, items, keysOf, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, type Item, items, keysOf, counts } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, gridFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -29,20 +29,29 @@ function optionsOf(decision: Decision, at: number) {
     return { text: said === "" ? line : said, pick: picked.test(line) }
   })
   const named = JSON.stringify(decision.decision)
-  if (options.length < decisionRules.fewestOptions)
+  const picks = options.filter(({ pick }) => pick).length
+  if (options.length === 0)
     throw new BlockPropertyError(
       "decisions",
-      `decisions-needed: give decision ${String(at)} (${named}) at least ${String(decisionRules.fewestOptions)} options, one a line, or "Approve" and "Decline" when it is a yes-or-no approval.`,
+      `decisions-needed: give decision ${String(at)} (${named}) its options, one a line, or "Approve" and "Decline" when it is a yes-or-no approval.`,
+    )
+  if (options.length < decisionRules.fewestOptions)
+    advise(
+      "decisions",
+      "block-count",
+      `decision ${String(at)} (${named}) has one option, which leaves nothing to choose. Add the alternative, or "Approve" and "Decline" when it is a yes-or-no approval.`,
     )
   if (options.length > decisionRules.mostOptions)
-    throw new BlockPropertyError(
+    advise(
       "decisions",
-      `decisions-needed: show at most ${String(decisionRules.mostOptions)} options for decision ${String(at)} (${named}). Keep the one you recommend and its closest alternative, and move the rest to a backup slide.`,
+      "block-count",
+      `decision ${String(at)} (${named}) has ${String(options.length)} options, more than the ${String(decisionRules.mostOptions)} that read well. Keep the one you recommend and its closest alternatives, and move the rest to a backup slide.`,
     )
-  if (options.filter(({ pick }) => pick).length > 1)
-    throw new BlockPropertyError(
+  if (picks > 1)
+    advise(
       "decisions",
-      `decisions-needed: recommend one option for decision ${String(at)} (${named}) by starting it with +, or none while the choice is open.`,
+      "block-form",
+      `decision ${String(at)} (${named}) recommends ${String(picks)} options. Start only the one you recommend with +, or none while the choice is open.`,
     )
   const empty = options.find(({ text }) => text === "")
   if (empty !== undefined)
@@ -65,6 +74,7 @@ function optionsFrame(shown: readonly Head[], decision: Decision, at: number, ki
   const options = optionsOf(decision, at)
   const keys = keysOf(options.map(({ text }) => text))
   const marked = options.some(({ pick }) => pick)
+  const tags = keysOf(options.map(({ pick }) => (pick ? recommended : "")))
   return gridFrame(
     optionsHead,
     {
@@ -78,11 +88,7 @@ function optionsFrame(shown: readonly Head[], decision: Decision, at: number, ki
     options.flatMap(({ text, pick }, row) =>
       pick
         ? [
-            kit.part(
-              "tag",
-              { name: recommended, text: recommended, emphasis: "emphasised" },
-              { cell: { row, col: 0 } },
-            ),
+            kit.part("tag", { name: tags[row]!, text: recommended, emphasis: "emphasised" }, { cell: { row, col: 0 } }),
             kit.part(
               "cell",
               { name: `Option: ${keys[row]!}`, text, emphasis: "emphasised" },
@@ -159,7 +165,7 @@ export const decisionsNeeded = defineBlock({
   evidence: ["A proposed decision and its reasons"],
   purpose: "Ask a group to decide.",
   guidance:
-    "State each decision so the group can answer it, and hold only items that need a decision. Write the options one to a line, two to four of them, and start the one you recommend with + ; leave every option unmarked while the choice is open. Name who decides, a person or body with the authority, and the meeting or date it is needed by. Leave who decides or the date empty while it is not known: the cell stays empty, and a column no decision fills is left out. Seven decisions is the most.",
+    "State each decision so the group can answer it, and hold only items that need a decision. Write the options one to a line, two to four of them, and start the one you recommend with + ; leave every option unmarked while the choice is open. Name who decides, a person or body with the authority, and the meeting or date it is needed by. Leave who decides or the date empty while it is not known: the cell stays empty, and a column no decision fills is left out. The block reads best with seven decisions or fewer.",
   layout: "sequence",
   minimum: { w: "{sizing.decisionsNeeded.minimum.w}" },
   props: {
@@ -191,9 +197,10 @@ export const decisionsNeeded = defineBlock({
   variants: [],
   build: ({ decisions }, kit) => {
     if (decisions.length > decisionRules.most)
-      throw new BlockPropertyError(
+      advise(
         "decisions",
-        `decisions-needed: ask for at most ${String(decisionRules.most)} decisions. ${advice}`,
+        "block-count",
+        `${String(decisions.length)} decisions are more than the ${String(decisionRules.most)} one slide reads well with. ${advice}`,
       )
     const unstated = decisions.findIndex(({ decision }) => decision.trim() === "")
     if (unstated >= 0)

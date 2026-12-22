@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, styles } from "../../../index.js"
+import { drawnNotes } from "../../../testing/drawn-notes.js"
 
 const estimate = doom.measureWith({})
 const { theme } = styles.find(({ id }) => id === "consulting")!
@@ -226,18 +227,32 @@ describe("the gantt block", () => {
 
   const sixteen = Array.from({ length: 16 }, (_, at) => ({ ...pair.tasks[0]!, task: `Task ${String(at + 1)}` }))
   it.each([
-    [{ tasks: sixteen }, "tasks", "roadmap"],
     [{ tasks: [{ ...pair.tasks[0]!, start: "2027-02" }] }, "tasks", "2027-03-15"],
     [{ tasks: [{ ...pair.tasks[0]!, start: "2027-02-30" }] }, "tasks", "2027-03-15"],
     [{ tasks: [{ ...pair.tasks[0]!, start: "2027-04-01" }] }, "tasks", "before it starts"],
     [{ tasks: [{ ...pair.tasks[0]!, group: "Prepare" }, pair.tasks[1]!] }, "tasks", "every task a group"],
     [{ milestones: [{ group: "Launch", milestone: "Go", date: "2027-03-01" }] }, "milestones", "Launch"],
-    [{ tasks: [{ ...pair.tasks[0]!, end: "2030-12-31" }] }, "tasks", "roadmap"],
+    [{ tasks: [{ ...pair.tasks[0]!, end: "2040-12-31" }] }, "tasks", "half-years"],
     [{ today: "14 April" }, "today", "2027-03-15"],
     [{ focus: "Launch" }, "focus", "Hire store crews"],
   ])("refuses %j, naming %s", (change, field, said) => {
     expect(() => block("gantt", { ...pair, ...change }, { theme, size })).toThrow(
       expect.objectContaining({ field, message: expect.stringContaining(said) }),
     )
+  })
+
+  it("notes a sixteenth task and a plan past twelve quarters, and draws them, in half-years once quarters stop fitting", () => {
+    const until = (end: string) => ({ ...pair, tasks: [{ ...pair.tasks[0]!, end }, pair.tasks[1]!] })
+    for (const [props, said] of [
+      [{ tasks: sixteen, milestones: [], today: "" }, "16 tasks"],
+      [until("2031-12-31"), "20 quarters"],
+      [until("2035-12-31"), "36 quarters"],
+    ] as const)
+      expect(drawnNotes("gantt", props), said).toMatchObject({
+        notes: [{ field: "tasks", code: "block-count", note: expect.stringContaining(said) }],
+        problems: [],
+      })
+    expect(drawn(until("2031-12-31")).text("Period 4")).toBe("Q4")
+    expect(drawn(until("2035-12-31")).text("Period 4")).toBe("H2")
   })
 })

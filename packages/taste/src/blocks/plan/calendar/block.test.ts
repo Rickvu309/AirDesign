@@ -1,5 +1,7 @@
 import { expect, it } from "vitest"
 import { block, formats, styles } from "../../../index.js"
+import { drawn } from "../../../testing/drawn-chart.js"
+import { drawnNotes } from "../../../testing/drawn-notes.js"
 
 const context = { theme: styles[0]!.theme, size: formats[0]!.size }
 const draw = (props: object) => JSON.stringify(block("calendar", props, context))
@@ -39,14 +41,15 @@ it("fits six calendar rows and two short entries on a day at minimum width", () 
   expect(JSON.stringify(tree)).not.toContain("Date: 2027-04-30")
 })
 
-it("preserves the full name in a date-keyed note and offers a week view for crowding", () => {
+it("preserves the full name in a date-keyed note and notes a crowded day, offering a week view", () => {
   const date = "2027-09-10"
   const event = { name: "Annual volunteer orientation", short: "Volunteer day", date, time: "10 am" }
   const events = [event, { name: "Story hour", date }, { name: "Book swap", date }]
   expect(draw({ events: [event] })).toContain("10 Sep: Volunteer day (Annual volunteer orientation)")
-  expect(() => draw({ events })).toThrow(
-    expect.objectContaining({ field: "events", message: expect.stringContaining("week view") }),
-  )
+  expect(drawnNotes("calendar", { events, focus: "" })).toMatchObject({
+    notes: [{ field: "events", code: "block-count", note: expect.stringContaining("2027-09-10 takes 4 lines") }],
+    problems: [],
+  })
   expect(draw({ events, weekOf: date })).toContain("6 September 2027 to 12 September 2027")
 })
 
@@ -54,4 +57,16 @@ it("keeps every event in the default sample attached to a date", () => {
   const result = draw({})
   expect(result).not.toContain("Date to confirm")
   expect(result).toContain('"chars":"11–13 Sep: Book drive"')
+})
+
+it("gives the week of a crowded day a taller row, tightens the quiet weeks and refuses a day no slide can hold", () => {
+  const crowded = (count: number) => ({
+    events: Array.from({ length: count }, (_, at) => ({ name: `Visit ${String(at + 1)}`, date: "2027-09-15" })),
+    focus: "",
+  })
+  const slotOf = (count: number, day: string) => drawn("calendar", crowded(count)).at(`Day slot: ${day}`).h
+  expect(slotOf(3, "2027-09-15")).toBeGreaterThan(slotOf(2, "2027-09-15"))
+  expect(slotOf(3, "2027-09-22")).toBeLessThan(slotOf(2, "2027-09-22"))
+  expect(drawnNotes("calendar", crowded(6)).problems).toEqual([])
+  expect(() => draw(crowded(8))).toThrow(expect.objectContaining({ field: "box" }))
 })

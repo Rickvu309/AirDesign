@@ -1,6 +1,8 @@
-import { focusIn, items, text, keysOf } from "../../../tree/index.js"
+import { advise, counts, focusIn, items, text, keysOf } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { columnFrame, originBox, rowFrame } from "../../../tree/index.js"
+
+const timelineRules = counts({ fewest: 2, most: 8, listed: 12 })
 
 export const timeline = defineBlock({
   name: "timeline",
@@ -20,12 +22,24 @@ export const timeline = defineBlock({
         { date: "Q1 2028", label: "Hire in Germany", note: "120 roles in two hubs" },
         { date: "Q2 2028", label: "Open in Germany", note: "First 30 stores" },
       ],
-      { min: 2, max: 8 },
+      { min: 1, max: timelineRules.listed },
     ),
     focus: text(""),
   },
   variants: [],
   build: ({ steps, focus }, kit) => {
+    if (steps.length < timelineRules.fewest)
+      advise(
+        "steps",
+        "block-count",
+        "One step shows no order. Add the steps around it, or state the date in a sentence.",
+      )
+    if (steps.length > timelineRules.most)
+      advise(
+        "steps",
+        "block-count",
+        `${String(steps.length)} steps are more than the ${String(timelineRules.most)} a timeline reads well with. Keep the steps the title needs, or split the timeline across two slides.`,
+      )
     const lit = focusIn(
       "timeline",
       focus,

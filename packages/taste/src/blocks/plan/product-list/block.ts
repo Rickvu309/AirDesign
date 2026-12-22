@@ -1,4 +1,5 @@
 import {
+  advise,
   BlockPropertyError,
   choice,
   counts,
@@ -100,7 +101,7 @@ const listProps = {
   unit: filled("Million VND", "the currency and scale every price is in, such as Million VND, VND or $ thousand"),
   items,
   view: choice(["products", "rooms"], "products"),
-  rooms: list(filled("Living room"), [], listRules.mostRooms),
+  rooms: list(filled("Living room"), [], listRules.mostItems),
 }
 
 type ListProps = Values<typeof listProps>
@@ -174,9 +175,10 @@ function roomsOf({ items: given, unit }: ListProps) {
     })
   }
   if (named.size > listRules.mostRooms)
-    throw new BlockPropertyError(
+    advise(
       "items",
-      `product-list: ${String(named.size)} rooms are too many for one budget. Join the smallest rooms into one, such as Hall and storage.`,
+      "block-count",
+      `${String(named.size)} rooms are more than the ${String(listRules.mostRooms)} one budget reads well with. Join the smallest rooms into one, such as Hall and storage.`,
     )
   const rooms: readonly Room[] = [...named].map(([name, lines]) => ({
     name,
@@ -236,9 +238,10 @@ function productsFrame(props: ListProps, kit: Kit): readonly Child[] {
   const rooms = shownRooms(all, props.rooms, props.view)
   const listed = rooms.reduce((sum, { lines }) => sum + lines.length, 0)
   if (listed > listRules.mostListed)
-    throw new BlockPropertyError(
+    advise(
       "items",
-      `product-list: ${String(listed)} products are too many for one slide; it lists at most ${String(listRules.mostListed)}. ${advice}`,
+      "block-count",
+      `${String(listed)} products are more than the ${String(listRules.mostListed)} one slide reads well with. ${advice}`,
     )
   const roomy = listed <= listRules.roomy
   const pictureW: Size = roomy ? "{sizing.productList.picture.large.w}" : "{sizing.productList.picture.small.w}"
@@ -450,7 +453,7 @@ export const productList = defineBlock({
   name: "product-list",
   evidence: ["Exact figures, budgets or capacity by period"],
   purpose: "List an interior's products by room with prices, room subtotals and one total.",
-  guidance: `Give every product once in items, in the order the rooms should read: its room, its name, its picture, its size, the finish code from the finish board, its quantity and the price of one in the unit. Leave price null when it is not priced yet. The block multiplies each line and adds every room and the total, so the figures always add up. It lists at most ${String(listRules.mostListed)} products on one slide: for more, give the same items with rooms naming one or two rooms per slide. View rooms draws the budget by room from the same items, with what each room covers.`,
+  guidance: `Give every product once in items, in the order the rooms should read: its room, its name, its picture, its size, the finish code from the finish board, its quantity and the price of one in the unit. Leave price null when it is not priced yet. The block multiplies each line and adds every room and the total, so the figures always add up. A slide reads best with ${String(listRules.mostListed)} products or fewer: for more, give the same items with rooms naming one or two rooms per slide. View rooms draws the budget by room from the same items, with what each room covers.`,
   layout: "grid",
   minimum: { w: "{sizing.productList.minimum.w}" },
   props: listProps,

@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, blocks, formats, problemRules, style, styles, variablesOf } from "../../../index.js"
+import { drawnNotes } from "../../../testing/drawn-notes.js"
 
 const estimate = doom.measureWith({})
 const least = blocks().find(({ name }) => name === "now-next-later")!.minimum.w
@@ -134,39 +135,36 @@ describe("the now next later block", () => {
     expect(crowded?.message).toContain("a slide's body holds")
   })
 
-  it("refuses a horizon named for a date, an item with no team, six items in a horizon, and a mostly dated plan", () => {
-    const dates = refusal({
-      ...twoColumns,
-      horizons: ["Q1 2027", "Mid-term"],
-      items: [{ horizon: "Q1 2027", outcome: "Nordic margin held at plan", team: "Commercial", date: "" }],
-    })
-    expect(dates).toMatchObject({ field: "horizons" })
-    expect(dates.message).toMatch(/Now, Next and Later/)
+  it("refuses an item with no team and an item in no horizon", () => {
     const unowned = refusal({
       ...twoColumns,
       items: [{ horizon: "Today", outcome: "Nordic margin held at plan", team: "", date: "" }],
     })
     expect(unowned).toMatchObject({ field: "items" })
     expect(unowned.message).toMatch(/names no team/)
-    const many = refusal({
-      ...twoColumns,
-      items: Array.from({ length: 6 }, (_, at) => ({
-        horizon: "Today",
-        outcome: `Outcome ${String(at + 1)} in place`,
-        team: "Stores",
-        date: "",
-      })),
-    })
-    expect(many).toMatchObject({ field: "items" })
-    expect(many.message).toMatch(/at most five/)
-    const dated = refusal({
-      ...twoColumns,
-      items: twoColumns.items.map((item) => ({ ...item, date: "Dec 2027" })),
-    })
-    expect(dated).toMatchObject({ field: "items" })
-    expect(dated.message).toMatch(/roadmap/)
     expect(refusal({ ...twoColumns, items: [{ ...twoColumns.items[0]!, horizon: "Later" }] })).toMatchObject({
       field: "items",
     })
+  })
+
+  it("notes a horizon named for a date, four horizons, six items in a horizon and a mostly dated plan, and draws them", () => {
+    const item = (horizon: string, at = 0) => ({
+      horizon,
+      outcome: `Outcome ${String(at + 1)} in place`,
+      team: "Stores",
+      date: "",
+    })
+    const horizons = ["Now", "Next", "Later", "Someday"]
+    expect(drawnNotes("now-next-later", {})).toMatchObject({ notes: [], problems: [] })
+    for (const [props, field, code, said] of [
+      [{ horizons: ["Q1 2027", "Mid-term"], items: [item("Q1 2027")] }, "horizons", "block-form", "reads as a date"],
+      [{ horizons, items: horizons.map(item) }, "horizons", "block-count", "4 horizons"],
+      [{ items: Array.from({ length: 6 }, (_, at) => item("Now", at)) }, "items", "block-count", "6 items"],
+      [{ items: [{ ...item("Now"), date: "Dec 2027" }] }, "items", "block-form", "roadmap"],
+    ] as const)
+      expect(drawnNotes("now-next-later", props), said).toMatchObject({
+        notes: [{ field, code, note: expect.stringContaining(said) }],
+        problems: [],
+      })
   })
 })

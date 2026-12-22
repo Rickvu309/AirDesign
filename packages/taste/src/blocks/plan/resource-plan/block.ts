@@ -1,4 +1,5 @@
 import {
+  advise,
   BlockPropertyError,
   choice,
   filled,
@@ -15,7 +16,7 @@ import { digitsOf, shown } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { gridOf, none, ruledHeading, ruledRows } from "../../../families/tables/index.js"
 
-const rules = counts({ periods: 6, categories: 8, compactAfter: 5 })
+const rules = counts({ periods: 6, categories: 8, compactAfter: 5, mostPeriods: 12, mostCategories: 16 })
 const advice = "Split the plan along dates, or roll up categories with the same unit."
 const over = "↑"
 const sum = (values: readonly (number | null)[]): number | null =>
@@ -34,7 +35,7 @@ export const resourcePlan = defineBlock({
     unit: filled("staff hours"),
     periods: names(
       ["Apr ’27", "May ’27", "Jun ’27", "Jul ’27"],
-      { min: 2, max: rules.periods },
+      { min: 1, max: rules.mostPeriods },
       `different consecutive dates. ${advice}`,
     ),
     rows: series(
@@ -43,20 +44,32 @@ export const resourcePlan = defineBlock({
         ["Installation", [16, 48, 112, 72]],
         ["Training", [0, 16, 48, null]],
       ],
-      { min: 2, max: rules.categories },
+      { min: 1, max: rules.mostCategories },
       `two to eight [name, allocations] rows, with one allocation per period or null when unknown. ${advice}`,
     ),
     capacity: list(
       reference(null),
       [160, 176, 192, 144],
-      rules.periods,
-      `up to six capacity values or nulls. ${advice}`,
+      rules.mostPeriods,
+      `one capacity value or null per period, or an empty list. ${advice}`,
     ),
     bars: choice(["show", "hide"], "hide"),
   },
   variants: [],
   advice,
   build: ({ title, unit, periods, rows, capacity, bars }, kit) => {
+    if (periods.length > rules.periods)
+      advise(
+        "periods",
+        "block-count",
+        `${String(periods.length)} periods are more than the ${String(rules.periods)} a resource plan reads well with. ${advice}`,
+      )
+    if (rows.length > rules.categories)
+      advise(
+        "rows",
+        "block-count",
+        `${String(rows.length)} resource rows are more than the ${String(rules.categories)} a resource plan reads well with. ${advice}`,
+      )
     const invalid = rows.find(
       ([, values]) => values.length !== periods.length || values.some((value) => value !== null && value < 0),
     )

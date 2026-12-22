@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, blocks, formats, problemRules, styles, variablesOf } from "../../../index.js"
+import { drawnNotes } from "../../../testing/drawn-notes.js"
 
 const estimate = doom.measureWith({})
 const { theme } = styles.find(({ id }) => id === "consulting")!
@@ -227,19 +228,31 @@ describe("the workstreams block", () => {
   }))
 
   it.each([
-    [{ work: [plan.work[0], plan.work[1]] }, "work", "Gantt"],
-    [{ work: seven }, "work", "families"],
     [{ work: [{ ...plan.work[0]!, team: " " }, plan.work[2]] }, "work", "team"],
     [{ work: [{ ...plan.work[0]!, start: "Q1 2027" }, plan.work[2]] }, "work", "2027-03"],
     [{ work: [{ ...plan.work[0]!, start: "2027-08" }, plan.work[2]] }, "work", "before"],
     [{ handoffs: [{ team: "Finance", handoff: "Budget set", date: "2027-03" }] }, "handoffs", "Stores"],
     [{ handoffs: [{ team: "Stores", handoff: "Order app ready", date: "June" }] }, "handoffs", "2027-03"],
-    [{ period: "month", work: [plan.work[0], { ...plan.work[2]!, end: "2028-06" }] }, "period", "quarter"],
+    [{ period: "month", work: [plan.work[0], { ...plan.work[2]!, end: "2029-06" }] }, "period", "quarter"],
     [{ focus: "Launch" }, "focus", "Tech"],
   ])("refuses %j, naming %s", (change, field, said) => {
     expect(() => block("workstreams", { ...plan, ...change }, { theme, size })).toThrow(
       expect.objectContaining({ field, message: expect.stringContaining(said) }),
     )
+  })
+
+  it("notes one team, seven teams and a plan past twelve periods, and draws them", () => {
+    const long = { period: "month", work: [plan.work[0], { ...plan.work[2]!, end: "2028-06" }] }
+    expect(drawnNotes("workstreams", {})).toMatchObject({ notes: [], problems: [] })
+    for (const [props, field, code, said] of [
+      [{ work: [seven[0]] }, "work", "block-form", "Gantt"],
+      [{ work: seven }, "work", "block-count", "7 teams"],
+      [long, "period", "block-count", "18 months"],
+    ] as const)
+      expect(drawnNotes("workstreams", { handoffs: [], ...props }), said).toMatchObject({
+        notes: [{ field, code, note: expect.stringContaining(said) }],
+        problems: [],
+      })
   })
 })
 

@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest"
 import { block, blocks, formats, problemRules, style, styles, variablesOf } from "../../../index.js"
 import { layersOf } from "../../../testing/layers.js"
 import { measures } from "../../../testing/measures/index.js"
+import { drawnNotes } from "../../../testing/drawn-notes.js"
 
 const estimate = doom.measureWith({})
 const least = blocks().find(({ name }) => name === "decisions-needed")!.minimum.w
@@ -156,14 +157,22 @@ describe("decisions needed", () => {
     expect(refusal({ decisions: [decision({ decision: " " })] }).message).toContain("state decision 1")
   })
 
-  it("refuses one option, five options, two recommendations and an eighth decision", () => {
-    expect(refusal({ decisions: [decision({ options: "+ $14M for 40 stores" })] }).message).toContain("at least 2")
-    expect(refusal({ decisions: [decision({ options: "+ a\nb\nc\nd\ne" })] }).message).toContain("at most 4 options")
-    expect(refusal({ decisions: [decision({ options: "+ a\n+ b" })] }).message).toContain("recommend one option")
-    const over = refusal({ decisions: many(8) })
-    expect(over.field).toBe("decisions")
-    expect(over.message).toContain("at most 7 decisions")
-    expect(over.message).toContain("backup slide")
+  it("notes one option, five options, two recommendations and an eighth decision, draws them, and refuses no option", () => {
+    const options = (said: string) => ({ decisions: [decision({ options: said })] })
+    const draws = (props: object, ...said: readonly (readonly [code: string, note: string])[]) =>
+      expect(drawnNotes("decisions-needed", props)).toMatchObject({
+        notes: said.map(([code, note]) => ({ field: "decisions", code, note: expect.stringContaining(note) })),
+        problems: [],
+      })
+    draws({})
+    draws(options("+ $14M for 40 stores"), ["block-count", "one option"])
+    draws(options("+ a\nb\nc\nd\ne"), ["block-count", "5 options"])
+    draws(options("+ a\n+ b"), ["block-form", "recommends 2 options"])
+    const eight = many(8).map((each) => ({ ...each, options: "Approve" }))
+    const [over, ...rest] = drawnNotes("decisions-needed", { decisions: eight }).notes
+    expect(over).toMatchObject({ code: "block-count", note: expect.stringContaining("8 decisions") })
+    expect(rest).toHaveLength(8)
+    expect(refusal(options(" ")).message).toContain("its options")
   })
 
   it("refuses more decisions than a slide's body holds, with the room they need", () => {

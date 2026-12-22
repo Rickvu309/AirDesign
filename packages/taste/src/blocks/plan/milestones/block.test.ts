@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, styles } from "../../../index.js"
+import { drawnNotes } from "../../../testing/drawn-notes.js"
 
 const estimate = doom.measureWith({})
 const { theme } = styles.find(({ id }) => id === "consulting")!
@@ -165,7 +166,6 @@ describe("the milestones block", () => {
   })
 
   it.each([
-    [{ milestones: [...dates, ...dates, dates[0]!] }, "milestones", "12"],
     [{ milestones: [{ date: "March 2027", label: "Pilot", state: "planned" }, dates[5]!] }, "milestones", "2027-03"],
     [{ milestones: [dates[2]!, dates[1]!] }, "milestones", "date order"],
     [{ milestones: [dates[1]!, { ...dates[2]!, date: "2027-03" }] }, "milestones", "date order"],
@@ -181,5 +181,19 @@ describe("the milestones block", () => {
     expect(() => block("milestones", { ...plan, ...change }, { theme, size })).toThrow(
       expect.objectContaining({ field, message: expect.stringContaining(said) }),
     )
+  })
+
+  it("notes a thirteenth milestone and draws it", () => {
+    const monthly = (count: number) =>
+      Array.from({ length: count }, (_, at) => ({
+        date: `${String(2027 + Math.floor(at / 12))}-${String((at % 12) + 1).padStart(2, "0")}`,
+        label: `Store ${String(at + 1)}`,
+        state: "planned",
+      }))
+    expect(drawnNotes("milestones", { milestones: monthly(12) })).toMatchObject({ notes: [], problems: [] })
+    expect(drawnNotes("milestones", { milestones: monthly(13) })).toMatchObject({
+      notes: [{ field: "milestones", code: "block-count", note: expect.stringContaining("13 milestones") }],
+      problems: [],
+    })
   })
 })
