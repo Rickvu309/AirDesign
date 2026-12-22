@@ -11,6 +11,7 @@ import { ServerPictures } from "../picture/server-pictures.js"
 
 const screenshotsCap = 200_000_000
 export const leaseGrace = 5_000
+export const silentFor = 60_000
 
 export type Shelf = string & { readonly shelf: unique symbol }
 
@@ -50,6 +51,7 @@ export class DeckScreenshots {
   private readonly painters = new Map<Shelf, Set<() => void>>()
   private readonly tabs = new Map<string, Set<OpenTab>>()
   private readonly renewed = new Map<Shelf, number>()
+  private readonly silent = new Map<Shelf, number>()
   private bytes = 0
   private readonly cap: number
   private readonly now: () => number
@@ -110,7 +112,13 @@ export class DeckScreenshots {
     return false
   }
 
-  lease(shelf: Shelf, signal: AbortSignal): Promise<boolean> {
+  private quiet(shelf: Shelf): boolean {
+    const until = this.silent.get(shelf)
+    if (until !== undefined && until <= this.now()) this.silent.delete(shelf)
+    return until !== undefined && until > this.now()
+  }
+
+  lease(shelf: Shelf, signal: AbortSignal, gone: AbortSignal): Promise<boolean> {
     this.renewed.set(shelf, this.now())
     return new Promise((resolve) => {
       if (signal.aborted) {
@@ -124,7 +132,8 @@ export class DeckScreenshots {
         resolve(true)
       }
       const stop = () => {
-        this.renewed.set(shelf, this.now())
+        if (gone.aborted) this.renewed.delete(shelf)
+        else this.renewed.set(shelf, this.now())
         const left = this.painters.get(shelf)
         left?.delete(wake)
         if (left?.size === 0) this.painters.delete(shelf)
@@ -136,8 +145,17 @@ export class DeckScreenshots {
     })
   }
 
-  async take(shelf: Shelf, slides: readonly ScreenshotKey[], wait: number): Promise<Taken | "no painter"> {
+  async take(
+    shelf: Shelf,
+    slides: readonly ScreenshotKey[],
+    wait: number,
+    answered = wait,
+  ): Promise<Taken | "no painter"> {
     if (!this.leased(shelf)) return "no painter"
+    if (this.quiet(shelf)) {
+      this.want(shelf, slides)()
+      return "no painter"
+    }
     const before = slides.map(({ slide, key }) => this.fontFailure(shelf, slide, key))
     const current = (): Taken =>
       new Map(
@@ -150,13 +168,16 @@ export class DeckScreenshots {
       )
     let taken = current()
     if (taken.size === slides.length) return taken
-    const until = AbortSignal.timeout(wait)
+    const heard = AbortSignal.timeout(Math.max(wait, answered))
+    let until = AbortSignal.timeout(wait)
     const release = this.want(shelf, slides)
     try {
       while (taken.size < slides.length && !until.aborted) {
         await this.wait(shelf, until)
+        if (!until.aborted) until = heard
         taken = current()
       }
+      if (taken.size === 0) this.silent.set(shelf, this.now() + silentFor)
       return taken
     } finally {
       release()
@@ -165,6 +186,7 @@ export class DeckScreenshots {
 
   keep(shelf: Shelf, revision: number, screenshots: SlideScreenshots): readonly NodeId[] {
     this.renewed.set(shelf, this.now())
+    this.silent.delete(shelf)
     const was = this.shelves.get(shelf)
     if (was !== undefined && was.revision > revision) return missingOf(was)
     const keys = new Map(screenshots.keys.map(({ slide, key }) => [slide, key]))

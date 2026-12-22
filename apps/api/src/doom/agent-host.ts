@@ -8,6 +8,7 @@ import {
   type person,
   readDeckId,
   readStoredPicture,
+  screenshotWidths,
   type StoredPicture,
   type TemplateSummary,
 } from "@airdesign/catalog"
@@ -55,6 +56,9 @@ import { shownLogoAddress } from "../platform/logo-dev.js"
 import { searchesOnce, type PhotoSearch } from "../platform/pexels.js"
 
 const measureBudget = 2_500
+
+const tabHeadStart = 3_000
+const tabAnswer = 15_000
 
 const traceSides = { least: 16, most: 1_600 } as const
 
@@ -253,7 +257,7 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
   const limits = accountLimitsOf(deps)
   const images: ImageStore = { stores: limits.stored, originals: deps.originals, net: deps.imageNet, logos: deps.logos }
   const shots = deps.screenshots
-  const wait = deps.screenshotWait ?? 15_000
+  const wait = deps.screenshotWait ?? tabHeadStart
   const kept = new Map<DeckId, Set<StoredPicture>>()
   const fetching = new Set<Promise<unknown>>()
   const freshOf = (deck: DeckId) => kept.get(deck) ?? kept.set(deck, new Set()).get(deck)!
@@ -474,9 +478,12 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
       ? {}
       : {
           openTab: () => shots.openTab(email),
-          screenshots: async (deck, fold, slides) => {
+          screenshots: async (deck, fold, slides, width) => {
             const keys = slides.map((slide) => ({ slide, key: slideKey(fold, slide) }))
-            const taken = await shots.take(shelfOf(deck, email), keys, wait)
+            const usual = Math.min(screenshotWidths.usual, doom.deckOf(fold).size.w)
+            const pixels = width ?? usual
+            const taken =
+              pixels === usual ? await shots.take(shelfOf(deck, email), keys, wait, tabAnswer) : "no painter"
             const tab = taken === "no painter" ? new Map<doom.NodeId, SlideShot>() : taken
             const unsent = keys.filter(({ slide }) => !tab.has(slide))
             if (unsent.length === 0) return tab
@@ -487,7 +494,14 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
             const sources = { fonts, asset }
             const painted = await Promise.all(
               unsent.map(({ slide, key }) =>
-                shots.pictures.paint({ account: email, key: `${deck}:${key}`, fold, slide, sources }),
+                shots.pictures.paint({
+                  account: email,
+                  key: `${deck}:${key}:${String(pixels)}`,
+                  fold,
+                  slide,
+                  width: pixels,
+                  sources,
+                }),
               ),
             )
             const server = new Map(unsent.map(({ slide }, at) => [slide, painted[at]!]))

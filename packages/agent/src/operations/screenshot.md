@@ -1,1 +1,1 @@
-- `screenshot({ target })` adds a screenshot of the slide holding `target`, taken once the edit lands, up to 4 slides a call.
+- `screenshot({ target, width? })` shows the slide holding `target` once the edit lands, up to 4 a call; `width` 320-1920, default 1280.

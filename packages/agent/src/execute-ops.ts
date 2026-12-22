@@ -46,6 +46,7 @@ export type Plan = {
   readonly redraws: Redrawn[]
   readonly names: Map<string, string>
   readonly shots: doom.NodeId[]
+  shotWidth?: number
   retired?: string
   readonly swapped: string[]
   refused?: { readonly op: number; readonly said: string; readonly answer: Readonly<Record<string, unknown>> }
@@ -394,8 +395,9 @@ export function contextOf(plan: Plan, op: number, verb: Verb): OperationContext 
         [node, ...doom.descendantsOf(plan.view, node).map(({ id }) => id)].some((id) => held.has(id))
       )
     },
-    screenshot: (slide) => {
+    screenshot: (slide, width) => {
       if (!plan.shots.includes(slide)) plan.shots.push(slide)
+      plan.shotWidth = Math.max(width, plan.shotWidth ?? width)
     },
     laid: (slides, view, holds) =>
       laidOnce(view ?? plan, plan.host, plan.opened.deck, view ?? plan.view, slides, holds),

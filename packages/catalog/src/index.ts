@@ -164,7 +164,7 @@ export {
 } from "./share-wire.js"
 export { readExecute, summaryMost } from "./execute-wire.js"
 export { readAppState } from "./read-wire.js"
-export { screenshotBytes, screenshotType, type SlideScreenshots } from "./slide-screenshots-wire.js"
+export { screenshotBytes, screenshotType, screenshotWidths, type SlideScreenshots } from "./slide-screenshots-wire.js"
 
 export { mcpRoutes, oauthAuthorizePath, onceMeta, pendingFontsMeta, readOnce } from "./mcp-routes.js"
 export { person } from "./person-ask.js"

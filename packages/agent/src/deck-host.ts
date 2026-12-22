@@ -171,6 +171,7 @@ export type DeckHost = {
     deck: DeckId,
     fold: doom.Doom,
     slides: readonly doom.NodeId[],
+    width?: number,
   ) => Promise<ReadonlyMap<doom.NodeId, SlideShot> | "no painter">
   readonly truth?: Truth
 }

@@ -17,7 +17,7 @@ export type OperationContext = {
   readonly refuse: (answer: Answer) => never
   readonly detached: (node: doom.NodeId) => string
   readonly guarded: (node: doom.NodeId) => boolean
-  readonly screenshot: (slide: doom.NodeId) => void
+  readonly screenshot: (slide: doom.NodeId, width: number) => void
   readonly laid: (slides: readonly doom.NodeId[], view?: doom.Doom, holds?: Holds) => Promise<Laid>
   readonly fetches: boolean
   readonly images: (names: readonly string[], field: string) => Promise<NamedImages>

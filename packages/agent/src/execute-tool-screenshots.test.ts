@@ -75,4 +75,29 @@ describe("screenshots in an execute answer", () => {
     expect(answer.screenshots).toEqual(["QUFB"])
     expect(String(answer.fields.note)).toMatch(/No screenshot of \S+: it is no longer on the deck\./)
   })
+
+  it("asks for one picture width a call, the widest asked, 1280 when none is asked, and refuses one past the slide", async () => {
+    const widths: (number | undefined)[] = []
+    const by = agent({
+      screenshots: async (_deck, _fold, slides, width) => {
+        widths.push(width)
+        return new Map(slides.map((slide) => [slide, "QUFB"]))
+      },
+    })
+    const { deck, slides } = await by.made()
+    const target = JSON.stringify(slides[0])
+    await by.call("execute", { deck, script: `screenshot({ target: ${target} })` })
+    await by.call("execute", {
+      deck,
+      script: `const s = insert({ kind: "slide" }); screenshot({ target: s, width: 640 }); screenshot({ target: ${target}, width: 1920 })`,
+    })
+    await by.call("execute", {
+      deck,
+      script: `screenshot({ target: ${target}, width: 640 }); screenshot({ target: ${target} })`,
+    })
+    expect(widths).toEqual([1280, 1920, 1280])
+    const wide = await by.call("execute", { deck, script: `screenshot({ target: ${target}, width: 1921 })` })
+    expect(wide.ok).toBe(false)
+    expect(String(wide.fields.note)).toContain("from 320 to 1920, or leave width out for 1280")
+  })
 })

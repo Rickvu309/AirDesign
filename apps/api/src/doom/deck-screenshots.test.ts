@@ -2,7 +2,7 @@ import { readDeckId, type SlideScreenshots } from "@airdesign/catalog"
 import { screenshotsWantedMilliseconds } from "@airdesign/catalog"
 import { nodeId, type NodeId } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
-import { DeckScreenshots, type Shelf, shelfOf } from "./deck-screenshots.js"
+import { DeckScreenshots, type Shelf, shelfOf, silentFor } from "./deck-screenshots.js"
 
 function deckOf(name: string): Shelf {
   const read = readDeckId(name)
@@ -248,7 +248,7 @@ describe("the slides an agent has asked to see", () => {
     const screenshots = new DeckScreenshots()
     const stop = new AbortController()
     let woken: boolean | undefined
-    const waiting = screenshots.lease(deck, stop.signal).then((asked) => (woken = asked))
+    const waiting = screenshots.lease(deck, stop.signal, stop.signal).then((asked) => (woken = asked))
     const other = deckOf("other")
     screenshots.keep(other, 1, report([[first, "a"]]))
     const unrelated = screenshots.take(other, [{ slide: first, key: key("a") }], 1_000)
@@ -260,7 +260,7 @@ describe("the slides an agent has asked to see", () => {
     screenshots.keep(deck, 1, report([[first, "a"]], [image(first, "a")]))
     await taking
     const gone = new AbortController()
-    const left = screenshots.lease(deck, gone.signal)
+    const left = screenshots.lease(deck, gone.signal, gone.signal)
     gone.abort()
     expect(await left).toBe(false)
   })
@@ -272,7 +272,7 @@ describe("the slides an agent has asked to see", () => {
     const [mine, theirs] = [shelfOf(read.deck, "owner@example.com"), shelfOf(read.deck, "editor@example.com")]
     const asked = new AbortController()
     let woken: boolean | undefined
-    void screenshots.lease(theirs, asked.signal).then((wanted) => (woken = wanted))
+    void screenshots.lease(theirs, asked.signal, asked.signal).then((wanted) => (woken = wanted))
     screenshots.keep(theirs, 1, report([[first, "a"]], [image(first, "a", "WldX")]))
     expect(await screenshots.take(mine, [{ slide: first, key: key("a") }], 1_000)).toBe("no painter")
     screenshots.keep(mine, 1, report([[first, "a"]]))
@@ -284,5 +284,43 @@ describe("the slides an agent has asked to see", () => {
     expect(screenshots.fresh(theirs, first, key("a"))).toBe("WldX")
     expect(woken).toBeUndefined()
     asked.abort()
+  })
+
+  it("paints on the server at once for a minute after a painter lets an ask pass unanswered, still asking it, until it reports again", async () => {
+    let now = 1_000
+    const screenshots = new DeckScreenshots(undefined, () => now)
+    const painter = new AbortController()
+    void screenshots.lease(deck, painter.signal, painter.signal)
+    const asked = [{ slide: first, key: key("a") }]
+    expect(await screenshots.take(deck, asked, 10)).toEqual(new Map())
+    const nudged = screenshots.lease(deck, painter.signal, painter.signal)
+    expect(await screenshots.take(deck, asked, 60_000)).toBe("no painter")
+    expect(await nudged).toBe(true)
+    expect(screenshots.wantedAmong(deck, [first])).toEqual([])
+    screenshots.keep(deck, 1, report([[first, "a"]], [image(first, "a")]))
+    expect(await screenshots.take(deck, asked, 60_000)).toEqual(new Map([[first, "QUFB"]]))
+    const later = [{ slide: first, key: key("b") }]
+    expect(await screenshots.take(deck, later, 10)).toEqual(new Map())
+    now += silentFor
+    const back = new AbortController()
+    void screenshots.lease(deck, back.signal, back.signal)
+    expect(await screenshots.take(deck, later, 10)).toEqual(new Map())
+    painter.abort()
+    back.abort()
+  })
+
+  it("waits past its head start only for a painter that reports after the ask, as one loading a font does", async () => {
+    const screenshots = new DeckScreenshots()
+    const painter = new AbortController()
+    void screenshots.lease(deck, painter.signal, painter.signal)
+    const asked = [{ slide: first, key: key("a") }]
+    expect(await screenshots.take(deck, asked, 10, 60_000)).toEqual(new Map())
+    screenshots.keep(deck, 1, report([[first, "a"]]))
+    const taking = screenshots.take(deck, asked, 10, 60_000)
+    screenshots.keep(deck, 1, report([[first, "a"]]))
+    await new Promise((resolve) => setTimeout(resolve, 40))
+    screenshots.keep(deck, 1, report([[first, "a"]], [image(first, "a")]))
+    expect(await taking).toEqual(new Map([[first, "QUFB"]]))
+    painter.abort()
   })
 })

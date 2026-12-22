@@ -1,8 +1,6 @@
 import { screenshotBytes as screenshotLimit } from "@airdesign/catalog"
 import { paintFrames } from "./paint-frames"
 
-export const screenshotFit = { width: 1280, height: 720 } as const
-
 const screenshotQualities = [0.85, 0.6] as const
 
 function base64(bytes: Uint8Array): string {
