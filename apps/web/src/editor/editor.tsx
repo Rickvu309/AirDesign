@@ -56,7 +56,7 @@ import { addAfterKey, useSlideStrip } from "./slide-list/index"
 import type { Tool } from "./canvas-gestures/index"
 import { useDeckSize, useDoomDeck, type EditorClient, type OpenOptions } from "./deck-session/index"
 import { useSaveNotice } from "@/editing/save-shown"
-import { useEditingNow } from "./shell/index"
+import { useEditingNow } from "@/editing/use-editing-now"
 import { slideNumber } from "@/lib/slide-numbering"
 import { deckName, renameDeck } from "./deck-session/index"
 import type { EditorStart } from "./shell/index"
@@ -439,6 +439,7 @@ function Editing({
             <div className={cn("flex min-h-0 flex-1 flex-col", panel === "agent" ? null : "hidden")}>
               <AiraDeckPanel
                 deck={client}
+                editingRuns={editingRuns}
                 Slide={Thumb}
                 target={aira.target}
                 hasSlides={aira.hasSlides}

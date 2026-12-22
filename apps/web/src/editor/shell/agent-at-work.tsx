@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import { useSyncExternalStore } from "react"
 import { agentEditingMark, agentShownName } from "@/copy/agent-runs-copy"
 import { sameIds, useDoomSlice, type LiveView } from "@/lib/doom-slice"
-import type { EditingRuns } from "./use-editing-now"
+import type { EditingRuns } from "@/editing/use-editing-now"
 
 function LiveDot() {
   return <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-primary motion-safe:animate-pulse" />

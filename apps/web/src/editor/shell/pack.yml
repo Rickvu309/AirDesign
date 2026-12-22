@@ -51,7 +51,6 @@ door:
     use-canvas-room.ts: [useCanvasRoom]
     use-changed-state.ts: [useChangedState]
     use-current-slide.ts: [useCurrentSlide]
-    use-editing-now.ts: [useEditingNow]
     use-slide-ids.ts: [useSlideIds]
     watched.ts: [watchedValue]
     zoom-menu.tsx: [ZoomMenu]

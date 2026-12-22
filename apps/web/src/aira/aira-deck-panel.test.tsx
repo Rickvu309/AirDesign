@@ -18,12 +18,15 @@ const deck = {
   redoable: async () => ({ ok: false, reason: "nothing" }) as const,
   runTimes: async () => ({ times: new Map(), reads: new Map() }),
 }
+const editingRuns = { subscribe: () => () => undefined, runs: () => new Set<string>() }
 const assetUrl = () => undefined
 const NoSlide = () => null
 
 describe("the Agent side of the Doom editor", () => {
   it("is today's Aira panel: the empty state and the Ask Aira composer, with no column of its own", () => {
-    const markup = renderToStaticMarkup(<AiraDeckPanel deck={deck} assetUrl={assetUrl} Slide={NoSlide} />)
+    const markup = renderToStaticMarkup(
+      <AiraDeckPanel deck={deck} editingRuns={editingRuns} assetUrl={assetUrl} Slide={NoSlide} />,
+    )
     expect(markup).toContain("data-aira-panel")
     expect(markup).toContain("data-aira-welcome")
     expect(markup).toContain(airaCopy.askAira)
@@ -42,7 +45,12 @@ describe("the Agent side of the Doom editor", () => {
     })
     if (doom.isRefusal(edited)) throw new Error(edited.refused)
     const markup = renderToStaticMarkup(
-      <AiraDeckPanel deck={{ ...deck, view: () => edited }} assetUrl={assetUrl} Slide={NoSlide} />,
+      <AiraDeckPanel
+        deck={{ ...deck, view: () => edited }}
+        editingRuns={editingRuns}
+        assetUrl={assetUrl}
+        Slide={NoSlide}
+      />,
     )
     expect(markup).not.toContain("Claude Code")
     expect(markup).toContain("data-aira-welcome")

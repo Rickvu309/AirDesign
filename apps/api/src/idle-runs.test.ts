@@ -72,7 +72,7 @@ async function runsOf(deck: string): Promise<ReadonlyMap<string, Run>> {
   return folded.fold.runs
 }
 
-it("stops a run whose last write landed before the cutoff, as its own agent, and leaves a newer run running", async () => {
+it("stops a run whose last write landed before the cutoff, as its own agent, and leaves the same agent's newer run running", async () => {
   const deck = await madeDeck()
   expect(
     await editDoom(
@@ -85,8 +85,8 @@ it("stops a run whose last write landed before the cutoff, as its own agent, and
   expect(
     await editDoom(
       decks,
-      { deck, edit: started("busy", "codex") },
-      standIn(owner.email, { kind: "agent", id: "codex" }),
+      { deck, edit: started("busy", "claude") },
+      standIn(owner.email, { kind: "agent", id: "claude" }),
     ),
   ).toMatchObject({ ok: true })
   await endIdleRuns(decks, new Date(Date.now() - runIdle))

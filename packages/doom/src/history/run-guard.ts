@@ -7,8 +7,6 @@ export function guardRun(work: { readonly runs: Map<string, Run> }, landed: Land
   const run = author.run === undefined ? undefined : work.runs.get(author.run)
   if (phase === "start") {
     if (run !== undefined || author.run === undefined) return refuse("run-fenced")
-    for (const [name, other] of work.runs)
-      if (other.phase === "running" && other.agent === author.id) work.runs.set(name, { ...other, phase: "stopped" })
     work.runs.set(author.run, {
       phase: "running",
       guarded: new Set(),

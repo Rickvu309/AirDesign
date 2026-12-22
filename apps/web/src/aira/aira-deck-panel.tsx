@@ -6,6 +6,7 @@ import type { AiraTarget } from "@/aira/aira-target"
 import { AiraPanel, type AiraStart } from "@/aira/aira-panel"
 import type { RunSlides } from "@/aira/aira-run-views"
 import type { WelcomePlace } from "@/aira/aira-welcome"
+import type { EditingRuns } from "@/editing/use-editing-now"
 import { useDoomSlice, type LiveView } from "@/lib/doom-slice"
 import { undoAgentRun } from "./agent-undo"
 import { slideIdsChangedByRuns, slidesChangedByRuns, viewAtRev } from "./changed-slides"
@@ -39,6 +40,7 @@ function RunSlide({
 
 export const AiraDeckPanel = memo(function AiraDeckPanel({
   deck,
+  editingRuns,
   assetUrl,
   Slide,
   start,
@@ -54,6 +56,7 @@ export const AiraDeckPanel = memo(function AiraDeckPanel({
     DoomDeck,
     "deck" | "undoRun" | "redoRun" | "redoable" | "runTimes" | "view" | "server" | "subscribe"
   >
+  readonly editingRuns: EditingRuns
   readonly assetUrl: (asset: string) => string | undefined
   readonly Slide: SlidePicture
   readonly start?: AiraStart
@@ -84,6 +87,7 @@ export const AiraDeckPanel = memo(function AiraDeckPanel({
       subscribe: deck.subscribe,
     }
   }, [deck, slides, Slide, assetUrl, onSlide])
+  const runs = useMemo(() => ({ deck, editing: editingRuns }), [deck, editingRuns])
   return (
     <AiraPanel
       key={deck.deck}
@@ -95,7 +99,7 @@ export const AiraDeckPanel = memo(function AiraDeckPanel({
       pendingFonts={() => pendingDoomFonts(document)}
       undoneRun={(run) => deck.view().runs.get(run)?.undone}
       runSlides={runSlides}
-      runs={deck}
+      runs={runs}
       changedSlides={async (runs, rev, signal) => slidesChangedByRuns(await viewAtRev(deck, rev, signal), runs)}
       {...(welcome === undefined ? {} : { welcome })}
       {...(start === undefined ? {} : { start })}

@@ -215,6 +215,20 @@ async function stops(world: World, by: Agent, run: ModelRun): Promise<World> {
   }
 }
 
+async function swept(world: World, run: ModelRun): Promise<World> {
+  const id = world.ids[run]
+  if (id === undefined) throw new Error(`run ${run} never started`)
+  const { host, now } = hosted(world)
+  const stopped = await host.edit(deck, {
+    once: `${id}:idle`,
+    author: { kind: "agent", id: agentKeys[ownerOf(run)], run: id },
+    writes: [],
+    phase: "stop",
+  })
+  if (!stopped.ok) throw new Error(`the idle sweep was refused ${JSON.stringify(stopped)}`)
+  return { ...world, server: now(), out: "swept" }
+}
+
 async function reads(world: World, by: Agent): Promise<World> {
   const done = await call(world, by, "execute", { deck, script: `get({ target: "${start.x}" })` })
   return {
@@ -258,6 +272,8 @@ async function step(world: World, action: string): Promise<readonly World[]> {
     return outcomes
   }
   if (action === "AgentStops") return Promise.all(agentNames.flatMap((by) => named.map((run) => stops(world, by, run))))
+  if (action === "Sweep")
+    return Promise.all(named.filter((run) => phaseOf(world, run) === "running").map((run) => swept(world, run)))
   if (action === "Done") return [world]
   throw new Error(`${action} is not connected`)
 }
@@ -289,7 +305,17 @@ async function replayed(graph: Graph, failures: string[]) {
   }
   const reached = new Map<string, World>([[first[0], empty]])
   const queued = [first[0]]
-  const seen = { edges: 0, landed: 0, fenced: 0, stopped: 0, already: 0, restarted: 0, stale: 0, reread: 0 }
+  const seen = {
+    edges: 0,
+    landed: 0,
+    fenced: 0,
+    stopped: 0,
+    already: 0,
+    siblings: 0,
+    swept: 0,
+    stale: 0,
+    reread: 0,
+  }
   const edges = edgesBySource(graph)
   while (queued.length > 0) {
     const from = queued.shift() as string
@@ -322,11 +348,13 @@ async function replayed(graph: Graph, failures: string[]) {
         if (target.out === "run-fenced") seen.fenced += 1
         if (target.out === "stopped") seen.stopped += 1
         if (target.out === "already") seen.already += 1
+        if (target.out === "swept") seen.swept += 1
         if (edge.action === "AgentStarts" && target.out === "landed") {
-          const stoppedNow = modelRuns.filter(
-            (run) => source[`p${run}`] === "running" && target[`p${run}`] === "stopped",
-          )
-          if (stoppedNow.length > 0) seen.restarted += 1
+          const kept = agentNames.some((by) => {
+            const runs = owned[by]
+            return runs.filter((run) => target[`p${run}`] === "running").length > 1
+          })
+          if (kept) seen.siblings += 1
         }
       }
       if (!reached.has(edge.to)) {
@@ -341,7 +369,7 @@ async function replayed(graph: Graph, failures: string[]) {
 }
 
 describe("agents replay", () => {
-  it("drives every edge of two agents' runs on one deck through the real execute and stop_run", async () => {
+  it("drives every edge of two agents' runs on one deck, two runs of one agent at once among them, through the real execute and stop_run", async () => {
     assertJar(jarPath())
     const spec = topics(root).find((topic: { name: string }) => topic.name === "agents")
     if (spec === undefined) throw new Error("no agents spec")
@@ -356,7 +384,8 @@ describe("agents replay", () => {
     expect(seen.fenced).toBeGreaterThan(0)
     expect(seen.stopped).toBeGreaterThan(0)
     expect(seen.already).toBeGreaterThan(0)
-    expect(seen.restarted).toBeGreaterThan(0)
+    expect(seen.siblings).toBeGreaterThan(0)
+    expect(seen.swept).toBeGreaterThan(0)
     expect(seen.stale).toBeGreaterThan(0)
     expect(seen.reread).toBeGreaterThan(0)
   }, 60_000)

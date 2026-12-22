@@ -18,15 +18,15 @@ const blank = () =>
     ],
   }).doom
 
-function agentOn(decks: MemoryDecks, id: string, name?: string) {
+function agentOn(decks: MemoryDecks, id: string, name?: string, tag = id) {
   let calls = 0
   const session: Session = {
     agent: id,
     ...(name === undefined ? {} : { name }),
-    mint: () => `${id}-${String((calls += 1))}`,
+    mint: () => `${tag}-${String((calls += 1))}`,
   }
   return (op: string, args: unknown): Promise<Answer> => {
-    session.once = `${id}-call${String((calls += 1))}`
+    session.once = `${tag}-call${String((calls += 1))}`
     return callTool(names[op] ?? op, args, session, decks)
   }
 }
@@ -99,5 +99,29 @@ describe("runs by other agents", () => {
     expect(read.otherRuns[0]?.agent).toBe(shown)
     expect(read.note).toContain(`The agent named ${JSON.stringify(shown)} has a run open`)
     expect(read.note).not.toMatch(/[\u202e\n]/u)
+  })
+})
+
+describe("runs of one agent at once", () => {
+  it("lets two sessions of one agent each start a run and go on in it, neither run fencing the other", async () => {
+    const decks = memoryDecks(blank)
+    const first = agentOn(decks, "claude", "Claude Code", "first")
+    const second = agentOn(decks, "claude", "Claude Code", "second")
+    const { deck, slides } = (await first("execute", { script: "createDeck()" })).fields as {
+      deck: string
+      slides: string[]
+    }
+    const text = (slide: string | undefined, words: string) =>
+      scriptOf([{ op: "insert", kind: "text", parent: slide, text: words }])
+    const one = (await first("execute", { deck, script: text(slides[0], "One") })).fields as { runId: string }
+    const two = (await second("execute", { deck, script: text(slides[1], "Two") })).fields as { runId: string }
+    expect(one.runId).not.toBe(two.runId)
+    const more = await first("execute", { deck, runId: one.runId, script: text(slides[0], "Three") })
+    const again = await second("execute", { deck, runId: two.runId, script: text(slides[1], "Four") })
+    expect(more.fields).toMatchObject({ ok: true, runId: one.runId })
+    expect(again.fields).toMatchObject({ ok: true, runId: two.runId })
+    const runs = decks.decks.get(deck as never)?.runs
+    expect(runs?.get(one.runId)).toMatchObject({ phase: "running", agent: "claude", slide: slides[0] })
+    expect(runs?.get(two.runId)).toMatchObject({ phase: "running", agent: "claude", slide: slides[1] })
   })
 })

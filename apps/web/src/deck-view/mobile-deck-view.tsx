@@ -22,6 +22,7 @@ import { deckViewCopy } from "@/copy/deck-view-copy"
 import { productCopy } from "@/copy/product-copy"
 import { slideListCopy } from "@/copy/slide-list-copy"
 import { useAssetUrls } from "@/editing/use-asset-urls"
+import { useEditingNow } from "@/editing/use-editing-now"
 import { useSlideScreenshots } from "@/editing/use-slide-screenshots"
 import { cn } from "@/lib/class-names"
 import { composing } from "@/lib/composing"
@@ -101,6 +102,7 @@ function AiraLayout({
   const [stage, room] = useRoom("aira")
   const glow = useRef<HTMLDivElement>(null)
   useSlideArrival(glow, view, client.caught)
+  const editingRuns = useEditingNow(client, Date.now)
   useEffect(() => {
     if (focusOnOpen) stage.current?.focus({ preventScroll: true })
   }, [focusOnOpen, stage])
@@ -226,6 +228,7 @@ function AiraLayout({
           <div className="mx-auto flex min-h-0 w-full max-w-150 flex-1 flex-col pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]">
             <AiraDeckPanel
               deck={client}
+              editingRuns={editingRuns}
               assetUrl={assetUrl}
               Slide={ChatSlide}
               target={target}

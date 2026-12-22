@@ -65,6 +65,7 @@ async function replay(route: readonly Edge[]) {
   let landed = 0
   let others = 0
   let pressed = false
+  let fenced = false
   const other = async (writes: readonly doom.Write[]) => {
     others += 1
     const edit: doom.Edit = {
@@ -85,6 +86,16 @@ async function replay(route: readonly Edge[]) {
         ...(landed === 1 ? { phase: "start" as const } : {}),
       }
       expect(await remote.edit({ deck: "run-undo-rework", edit })).toMatchObject({ ok: true })
+    } else if (action === "AgentWritesLate") {
+      const late = await remote.edit({
+        deck: "run-undo-rework",
+        edit: {
+          once: "agent-late",
+          author: { kind: "agent", id: "aira", run: "run-1" },
+          writes: [{ node: layers[landed]!, prop: "box", value: box(10) }],
+        },
+      })
+      fenced = !late.ok && late.refusal === "edit" && late.refused === "run-fenced"
     } else if (action === "Press") {
       await mine.catchUp()
       expect((await mine.undoRun("run-1")).ok).toBe(true)
@@ -109,6 +120,7 @@ async function replay(route: readonly Edge[]) {
     undone: fold.runs.get("run-1")?.undone === true,
     pressed,
     queued: mine.pending().length > 0,
+    fenced,
     told: mine.notices().some((notice) => notice.refused === "stale"),
   }
 }

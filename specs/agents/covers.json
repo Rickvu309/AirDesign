@@ -4,50 +4,56 @@
     {
       "file": "packages/agent/src/execute-tool.ts",
       "names": ["executeTool"],
-      "digest": "5d66ec350d0b",
-      "blob": "ffb53a992e15d32d2e933fb0ecf12dde4b370723"
+      "digest": "a9ce448993bf",
+      "blob": "831a4ba7573eeedf1007ae694a8d408cc747a22b"
     },
     {
       "file": "packages/agent/src/stop-tool.ts",
       "names": ["stopRunTool"],
-      "digest": "863eedf5c9c7",
-      "blob": "15e086ee619d32a7b187b77778f8bcf9e3620bfa"
+      "digest": "858a4105da58",
+      "blob": "81b545a18807556ba4c0d2265169919eca9296ff"
     },
     {
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["landEdit", "protect"],
-      "digest": "03872fc94c9e",
-      "blob": "264df18caaf460c638b4be6609be1cd890c5f6c7"
+      "digest": "14a2df8bb109",
+      "blob": "9138721efd229fe7ac86cea47e73e55c928dbb97"
     },
     {
       "file": "packages/agent/src/land-edit.ts",
       "names": ["landEdit"],
-      "digest": "b91459ac86cb",
-      "blob": "fe8543583aebf5e987a2c304bf8c125e9380915b"
+      "digest": "4720ced66528",
+      "blob": "5e1f996a41efa1475c292403e77c4f9e15e75591"
     },
     {
       "file": "packages/agent/src/execute-ops.ts",
       "names": ["runOperation", "newPlan"],
-      "digest": "826b7030aa34",
-      "blob": "078324b4cdba2f0ae1385eeb17fe32640d057ab3"
+      "digest": "70d68aa54adb",
+      "blob": "1ff503b83190f8a46e241925158cef3baac0f341"
     },
     {
       "file": "packages/agent/src/call-tool.ts",
       "names": ["callTool"],
-      "digest": "fe67f44a2bd2",
-      "blob": "1dac87eba61bc1084824d2422c3bb4a52916a909"
+      "digest": "315031f2567b",
+      "blob": "4b510faf35130fea34a3fbcc04ddd9eb504f3fa2"
     },
     {
       "file": "packages/doom/src/intents/intent-edit.ts",
       "names": ["intentSession"],
-      "digest": "144edca8462a",
-      "blob": "d9d7529fa41d776845be67a9769d48f46e3c9a03"
+      "digest": "3da126a10993",
+      "blob": "a7c2c856ca82c1b50c480bab39a71545e24d2a9b"
     },
     {
       "file": "packages/doom/src/history/run-guard.ts",
       "names": ["guardRun"],
-      "digest": "7b39158ee8c0",
-      "blob": "9b6d96526b050f36d1d7bf0ad3eb3f48d178961c"
+      "digest": "a8592218f14f",
+      "blob": "3cd7156c3b452e936e71f2deffb3427aa876acf9"
+    },
+    {
+      "file": "apps/api/src/doom/idle-runs.ts",
+      "names": ["endIdleRuns"],
+      "digest": "30c1e4f4a724",
+      "blob": "cff8d8b201d8d5c3ac59ebd2bdcca262b5fb722c"
     }
   ]
 }
