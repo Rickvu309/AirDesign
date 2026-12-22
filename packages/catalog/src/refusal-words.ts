@@ -78,7 +78,10 @@ const fieldForms = {
 } satisfies Record<
   Exclude<
     Expectation,
-    { readonly min: number } | { readonly max: number } | { readonly options: readonly string[] }
+    | { readonly min: number }
+    | { readonly max: number }
+    | { readonly has: number }
+    | { readonly options: readonly string[] }
   >["code"],
   string
 >
@@ -97,6 +100,10 @@ function expectationWords(expect: Expectation): string {
       return `One of ${expect.options.join(", ")}.`
     case "path-length":
       return `SVG path data, up to ${expect.max} characters.`
+    case "words-found":
+      if (expect.has === 0) return "Words this text holds, without markdown marks."
+      if (expect.has === 1) return "This text holds these words once. Leave nth out."
+      return `This text holds these words ${counted(expect.has)} times. Add nth, 1 to ${counted(expect.has)}, or find more of the words.`
     case "text-paragraphs":
       return `A text of at most ${counted(expect.max)} paragraphs; this one has ${counted(expect.has)}. Split it across text layers.`
     case "text-spans":

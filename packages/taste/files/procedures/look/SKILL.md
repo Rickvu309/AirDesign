@@ -14,7 +14,7 @@ This is the whole surface. Every field below is yours to set on any layer, with 
 - `path`: the paint fields, the text fields, `d`, `fillStroke`.
 - `frame`: the paint fields, `layout`, `columns`, `rows`, `wrap`, `gap`, `padding`, `align`, `clip`.
 - `picture`: the paint fields, `shape`, `fit`, `crop`, `recolor`.
-- `line`: `stroke`, `strokeWidth`, `radius`, `dash`, `arrow`, `startArrow`, `from`, `to`, `route`, `lane`, `gap`, `labelAt`, and for its label `text`, `textStyle`, `align`, `color`, `size`, `font`, `weight`, `lineHeight`, `letterSpacing`, `case`, `underline`, `strike`.
+- `line`: `stroke`, `strokeWidth`, `radius`, `dash`, `arrow`, `startArrow`, `from`, `to`, `route`, `lane`, `gap`, `labelAt`, and for its label `text`, `ranges`, `textStyle`, `align`, `color`, `size`, `font`, `weight`, `lineHeight`, `letterSpacing`, `case`, `underline`, `strike`.
 - `icon`: `icon`, `stroke` for its colour, `strokeWidth`.
 - `slide`: `fill`, `name`, `hidden`, `notes`, `skipped`, `transition`.
 
@@ -50,7 +50,7 @@ This is the whole surface. Every field below is yours to set on any layer, with 
   - `case`: `none`, `upper`, `lower`, `title`. `underline`, `strike`: true or false.
   - `color`: the colour of the words.
 - `text` is markdown, up to 8,000 bytes: `**bold**`, `*italic*`, `++underline++`, `~~strike~~`, `[label](url)`, `- ` bullets and `1. ` lists, indented for nested levels, a blank line between paragraphs. `insert: { at, text, link }` on `update` adds linked words without replacing the rest.
-- Size, font, weight, colour, spacing and case apply to the whole layer. For a line with two sizes or two colours, place two text layers, or put them in a `row` frame.
+- `ranges` styles part of a text, over the layer's own look: `ranges: [{ find: "42%", size: 160, color: "accent1" }]` sets a large number beside small words. Each of up to 400 takes `color`, `size`, `font`, `weight`, `letterSpacing`, `case`, `underline`, `strike`, and `align` for the whole paragraph. `find` is the words as shown, without markdown marks. If the text holds them more than once, add `nth`, counted from 1. `get` prints `ranges` in the same form.
 - Placement: `align` (`left`, `center`, `right`, `justify`, or a place such as `top-left` that sets `alignV` too), `alignV` (`top`, `center`, `bottom`), `padding` (0 to 1,000, or `{ t, r, b, l }` with all four), `spaceBefore`, `spaceAfter` (0 to 1,000).
 - A text layer's height follows its words from the box top. With `alignV: "center"` or `"bottom"` it keeps the box height while the words fit.
 - `link`: a URL, a slide id to jump to, or `"none"`, on a text, shape or path layer.

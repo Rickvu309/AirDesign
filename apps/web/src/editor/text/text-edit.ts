@@ -39,19 +39,7 @@ export function toggleMark(text: doom.Text, from: number, to: number, mark: Mark
   if (low === high) return text
   const inside = doom.textRuns(text).filter((run) => run.end > low && run.start < high)
   const on = inside.every((run) => lit(run.look, mark, base))
-  const runs = doom.textRuns(text).flatMap((run): Run[] => {
-    if (run.end <= low || run.start >= high) return [run]
-    const parts: Run[] = []
-    if (run.start < low) parts.push({ start: run.start, end: low, look: run.look })
-    parts.push({
-      start: Math.max(run.start, low),
-      end: Math.min(run.end, high),
-      look: withMark(run.look, mark, !on, base),
-    })
-    if (run.end > high) parts.push({ start: high, end: run.end, look: run.look })
-    return parts
-  })
-  return { ...text, spans: doom.runSpans(runs) }
+  return doom.withRange(text, low, high, (look) => withMark(look, mark, !on, base))
 }
 
 export function markOn(text: doom.Text, from: number, to: number, mark: Mark, base: Base, pending?: Look): boolean {
@@ -85,16 +73,7 @@ export function linkedWords(text: doom.Text, anchor: number, focus: number): Lin
 }
 
 export function linkWords(text: doom.Text, from: number, to: number, link: string | null): doom.Text {
-  const runs = doom.textRuns(text).flatMap((run): Run[] => {
-    if (run.end <= from || run.start >= to) return [run]
-    const { link: _was, ...rest } = run.look
-    return [
-      { start: run.start, end: from, look: run.look },
-      { start: Math.max(run.start, from), end: Math.min(run.end, to), look: link === null ? rest : { ...rest, link } },
-      { start: to, end: run.end, look: run.look },
-    ]
-  })
-  return { ...text, spans: doom.runSpans(runs) }
+  return doom.withRange(text, from, to, ({ link: _was, ...rest }) => (link === null ? rest : { ...rest, link }))
 }
 
 export type TextSlice = {
@@ -164,24 +143,17 @@ export function filterSliceLinks(slice: TextSlice, keep: (link: string) => boole
   return { ...slice, spans: doom.runSpans(runs) }
 }
 
-function paragraphsTouching(text: doom.Text, from: number, to: number): readonly number[] {
-  const first = breaksIn(text.chars.slice(0, Math.min(from, to)))
-  const last = breaksIn(text.chars.slice(0, Math.max(from, to)))
-  return Array.from({ length: last - first + 1 }, (_, at) => first + at)
-}
-
 export function withParagraphs(
   text: doom.Text,
   from: number,
   to: number,
   change: (para: doom.Para) => doom.Para,
 ): doom.Text {
-  const touched = new Set(paragraphsTouching(text, from, to))
-  return { ...text, paras: text.paras.map((para, at) => (touched.has(at) ? change(para) : para)) }
+  return doom.withParagraphs(text, Math.min(from, to), Math.max(from, to), change)
 }
 
 export function toggledList(text: doom.Text, from: number, to: number, kind: "bullet" | "number"): doom.Text {
-  const touched = paragraphsTouching(text, from, to)
+  const touched = doom.paragraphsTouching(text.chars, Math.min(from, to), Math.max(from, to))
   const on = touched.every((at) => text.paras[at]?.list === kind)
   return withParagraphs(text, from, to, (para) => {
     const { list: _list, level: _level, startAt: _startAt, ...rest } = para

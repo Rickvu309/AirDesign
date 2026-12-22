@@ -7,7 +7,12 @@ type Named = { readonly field: string; readonly font: string }
 function fontsOf(intent: doom.Intent): readonly Named[] {
   if (intent.op === "variables")
     return Object.entries(intent.fonts ?? {}).map(([slot, font]) => ({ field: `fonts.${slot}`, font }))
-  return "font" in intent && intent.font !== undefined ? [{ field: "font", font: intent.font }] : []
+  return [
+    ...("font" in intent && intent.font !== undefined ? [{ field: "font", font: intent.font }] : []),
+    ...("ranges" in intent ? (intent.ranges ?? []) : []).flatMap(({ font }, at) =>
+      font === undefined ? [] : [{ field: `ranges.${at}.font`, font }],
+    ),
+  ]
 }
 
 function served(intent: doom.Intent): doom.Intent {
@@ -17,7 +22,17 @@ function served(intent: doom.Intent): doom.Intent {
       ...intent,
       fonts: Object.fromEntries(Object.entries(intent.fonts).map(([slot, font]) => [slot, family(font)])),
     }
-  return "font" in intent && intent.font !== undefined ? { ...intent, font: family(intent.font) } : intent
+  return {
+    ...intent,
+    ...("font" in intent && intent.font !== undefined ? { font: family(intent.font) } : {}),
+    ...("ranges" in intent && intent.ranges !== undefined
+      ? {
+          ranges: intent.ranges.map((range) =>
+            range.font === undefined ? range : { ...range, font: family(range.font) },
+          ),
+        }
+      : {}),
+  }
 }
 
 export function withCatalogFonts(intent: doom.Intent): doom.Intent | Answer {

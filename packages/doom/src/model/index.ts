@@ -114,7 +114,7 @@ export { type NodeId, type Rev, nodeId, readNodeId, readRev, rev } from "./ids.j
 export { arrowField, startArrowField } from "./intent-arrow.js"
 export { cropField } from "./intent-crop.js"
 export { type IntentEnd, endSchema, readEnd } from "./intent-end.js"
-export { type Field, choice, field, flag, number, string } from "./intent-fields.js"
+export { type Field, choice, field, flag, number, pickFrom, string } from "./intent-fields.js"
 export { idSchema, readAfter, readGroup, readId } from "./intent-ids.js"
 export { shadowFields } from "./intent-inner-shadow.js"
 export { insertField, insertLinkedRun } from "./intent-insert.js"
@@ -125,6 +125,7 @@ export {
   type IntentGradient,
   type IntentLook,
   type IntentPaint,
+  type IntentRange,
   type IntentTracks,
 } from "./intent-look-types.js"
 export { slideLookFields } from "./intent-slide-look.js"
@@ -290,10 +291,15 @@ export {
   lookAt,
   lookWrite,
   paraWrite,
+  paragraphsTouching,
+  patched,
+  placesOf,
   replaceRange,
   runSpans,
   styleWrite,
   textRuns,
+  withParagraphs,
+  withRange,
   wordsWrite,
 } from "./text-writes.js"
 export {

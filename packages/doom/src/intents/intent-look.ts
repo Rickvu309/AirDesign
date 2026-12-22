@@ -25,7 +25,19 @@ import type { Box, Geometry } from "../model/index.js"
 import { zeroBox } from "../model/index.js"
 import { familyOf, storedFace, type WeightName } from "../model/index.js"
 import type { Para, Text, TextStyleName } from "../model/index.js"
-import { type TextPatch, lookWrite, paraWrite, styleWrite, wordsWrite } from "../model/index.js"
+import {
+  type IntentRange,
+  type TextPatch,
+  type TextRun,
+  lookWrite,
+  paraWrite,
+  patched,
+  placesOf,
+  styleWrite,
+  withParagraphs,
+  withRange,
+  wordsWrite,
+} from "../model/index.js"
 
 export type Now = {
   readonly fills?: readonly Paint[] | undefined
@@ -255,6 +267,7 @@ export function uniformAlign(text: Text): Text["paras"][number]["align"] {
 const textKeys = [
   "language",
   "text",
+  "ranges",
   "textStyle",
   "align",
   "color",
@@ -271,7 +284,7 @@ const textKeys = [
   "spaceAfter",
 ] as const
 
-const askedLook = (look: PlacedLook): TextPatch =>
+const askedLook = (look: PlacedLook | IntentRange): TextPatch =>
   Object.fromEntries(
     Object.entries({
       size: look.size,
@@ -322,6 +335,7 @@ export function textOfLook(
   if (look.weight !== undefined) text = weightOn(text, look.weight, look.font, theme)
   if (look.padding !== undefined) text = { ...text, padding: sidesOf(look.padding) }
   if (look.language !== undefined) text = { ...text, language: look.language }
+  if (look.ranges !== undefined) text = rangesOn(text, look.ranges, theme)
   return look.alignV === undefined ? text : { ...text, alignV: look.alignV }
 }
 
@@ -331,21 +345,46 @@ export function labelOfLook(look: IntentLook, now: Text | undefined, theme: Them
   return made === undefined ? undefined : { ...made, resize: "widthAndHeight" }
 }
 
+function placeOf(chars: string, { find, nth }: IntentRange, at: number): number {
+  const places = placesOf(chars, find)
+  const place = nth === undefined && places.length > 1 ? undefined : places[(nth ?? 1) - 1]
+  const field = nth === undefined || places.length === 0 ? "find" : "nth"
+  return place ?? stop("shape", undefined, `ranges.${at}.${field}`, "form", { code: "words-found", has: places.length })
+}
+
+function rangesOn(text: Text, ranges: readonly IntentRange[], theme: Theme): Text {
+  const themeFont = textFont(text, theme)
+  return ranges.reduce((held, range, at) => {
+    const from = placeOf(held.chars, range, at)
+    const to = from + range.find.length
+    const { align, weight, font } = range
+    const looked = withRange(held, from, to, (was) => {
+      const look = patched(was, askedLook(range))
+      return weight === undefined ? look : weighted(look, weight, font, themeFont)
+    })
+    return align === undefined ? looked : withParagraphs(looked, from, to, (para) => ({ ...para, align }))
+  }, text)
+}
+
+function weighted<Look extends TextRun["look"]>(
+  look: Look,
+  weight: WeightName,
+  askedFont: string | undefined,
+  themeFont: string,
+): Look {
+  const stored = storedFace(familyOf(askedFont ?? look.font ?? themeFont), weight)
+  const next = { ...look, bold: stored.bold }
+  if (stored.font !== themeFont) return { ...next, font: stored.font }
+  const { font: _font, ...rest } = next
+  return rest as Look
+}
+
 function weightOn(text: Text, weight: WeightName, askedFont: string | undefined, theme: Theme): Text {
   if (text.chars.length === 0) return text
   const themeFont = textFont(text, theme)
   const spans = text.spans.length === 0 ? [{ end: text.chars.length }] : text.spans
   return {
     ...text,
-    spans: spans.map((span) => {
-      const family = familyOf(askedFont ?? span.font ?? themeFont)
-      const stored = storedFace(family, weight)
-      const next = { ...span, bold: stored.bold }
-      if (stored.font === themeFont) {
-        const { font: _font, ...rest } = next
-        return rest
-      }
-      return { ...next, font: stored.font }
-    }),
+    spans: spans.map((span) => weighted(span, weight, askedFont, themeFont)),
   }
 }

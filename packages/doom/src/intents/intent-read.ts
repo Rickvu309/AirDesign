@@ -3,7 +3,6 @@ import { type Align9, type Track, readAlign, readTrack, sizeMode } from "../mode
 import { languageField } from "../model/index.js"
 import { readAngle, readRotation } from "../model/index.js"
 import { arrowField, startArrowField } from "../model/index.js"
-import { weightNames } from "../model/index.js"
 import { endSchema, readEnd } from "../model/index.js"
 import { insertField } from "../model/index.js"
 import { linkField } from "../model/index.js"
@@ -54,7 +53,8 @@ import { textStyleNames } from "../model/index.js"
 import { type Theme, readTheme } from "../model/index.js"
 import { pathLimit, readPathData } from "../model/index.js"
 import { shapeNames } from "../layout/index.js"
-import { cropField } from "../model/index.js"
+import { cropField, paragraphAligns, pickFrom } from "../model/index.js"
+import { rangesOf, wordLooksOf } from "./word-looks.js"
 import { type NamedLook, namedValues } from "./intent-named.js"
 import { readDeckSize, type Props } from "../model/index.js"
 import { type ValueChanges, readValueChanges } from "../model/index.js"
@@ -133,6 +133,7 @@ export type IntentRefusal = Refusal & {
 const colorSchema = { $ref: "#/$defs/color" }
 const tintedName = new RegExp(`^(${colorVars.join("|")})([+-](100|[1-9][0-9]?))?$`)
 export const readColor = colorMatching(tintedName, 16, { code: "theme-color" }) as Reader<IntentColor>
+
 const id = () => field<NodeId>(idSchema, readId)
 
 const readNone = literal(["none"] as const)
@@ -200,7 +201,6 @@ const readGridCell = object(
   { rowSpan: integer(1, 64), colSpan: integer(1, 24) },
 )
 
-const textAligns = ["left", "center", "right", "justify"] as const
 const aligns9: readonly Align9[] = (["top", "center", "bottom"] as const).flatMap((v) =>
   (["left", "center", "right"] as const).map((h) => `${v}-${h}` as const),
 )
@@ -246,6 +246,8 @@ type LookFields = { readonly [K in keyof IntentLook]-?: Field<Exclude<IntentLook
 
 const adjustNumber = number(-adjustReach, adjustReach)
 
+const wordLooks = wordLooksOf(field({ ...colorSchema }, readColor), field({ type: "string" }, readFontName))
+
 const lookFields: LookFields & { readonly [K in LookField]: Field<unknown> } = {
   language: languageField,
   d: field(
@@ -286,7 +288,6 @@ const lookFields: LookFields & { readonly [K in LookField]: Field<unknown> } = {
       object({}, { t: finite(0, 200), r: finite(0, 200), b: finite(0, 200), l: finite(0, 200) }),
     ]),
   ),
-  color: field({ ...colorSchema }, readColor),
   radius: field<Px | readonly [Px, Px, Px, Px]>(
     {
       anyOf: [
@@ -309,9 +310,9 @@ const lookFields: LookFields & { readonly [K in LookField]: Field<unknown> } = {
   insert: insertField,
   textStyle: choice(textStyleNames),
   align: field<NonNullable<IntentLook["align"]>>(
-    { enum: [...textAligns, ...aligns9] },
-    union<NonNullable<IntentLook["align"]>>({ code: "one-of", options: [...textAligns, ...aligns9] }, [
-      literal(textAligns),
+    { enum: [...paragraphAligns, ...aligns9] },
+    union<NonNullable<IntentLook["align"]>>({ code: "one-of", options: [...paragraphAligns, ...aligns9] }, [
+      literal(paragraphAligns),
       readAlign,
     ]),
   ),
@@ -397,14 +398,9 @@ const lookFields: LookFields & { readonly [K in LookField]: Field<unknown> } = {
   }),
   hidden: flag(),
   locked: flag(),
-  size: number(1, 2_000),
-  font: field({ type: "string" }, readFontName),
-  weight: choice(weightNames),
   lineHeight: number(0.5, 5),
-  letterSpacing: number(-100, 100),
-  case: choice(["none", "upper", "lower", "title"]),
-  underline: flag(),
-  strike: flag(),
+  ...wordLooks,
+  ranges: rangesOf(wordLooks),
   dash: choice(["solid", "dash", "dot"]),
   fit: choice(["fill", "fit", "crop", "tile"]),
   crop: cropField,
@@ -473,14 +469,6 @@ const placeFields = {
   ),
   nameFollows: flag(),
 } as const
-
-const pickFrom = <T extends { readonly [P in keyof T]: Field<unknown> }, K extends keyof T>(
-  source: T,
-  keys: readonly K[],
-) =>
-  Object.fromEntries(keys.map((key) => [key, source[key].read])) as {
-    [P in K]: T[P] extends Field<infer V> ? Reader<V> : never
-  }
 
 const lookReaders = pickFrom(lookFields, Object.keys(lookFields) as (keyof typeof lookFields)[])
 const readLayerKind = literal(layerKinds)

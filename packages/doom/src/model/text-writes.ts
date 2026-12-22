@@ -134,20 +134,46 @@ function without<Look extends TextRun["look"]>(span: Look, keys: readonly (keyof
   return kept
 }
 
+export function patched<Look extends TextRun["look"]>(look: Look, patch: TextPatch): Look {
+  const next = { ...look, ...patch }
+  return patch.case === "none" ? without(next as Look, ["case"]) : (next as Look)
+}
+
 export function lookWrite(text: Text, patch: TextPatch): Text {
-  return withSpans(text, (span) => {
-    let next: Span = span
-    if (patch.size !== undefined) next = { ...next, size: patch.size }
-    if (patch.font !== undefined) next = { ...next, font: patch.font }
-    if (patch.bold !== undefined) next = { ...next, bold: patch.bold }
-    if (patch.italic !== undefined) next = { ...next, italic: patch.italic }
-    if (patch.underline !== undefined) next = { ...next, underline: patch.underline }
-    if (patch.strike !== undefined) next = { ...next, strike: patch.strike }
-    if (patch.color !== undefined) next = { ...next, color: patch.color }
-    if (patch.tracking !== undefined) next = { ...next, tracking: patch.tracking }
-    if (patch.case !== undefined) next = patch.case === "none" ? without(next, ["case"]) : { ...next, case: patch.case }
-    return next
+  return withSpans(text, (span) => patched(span, patch))
+}
+
+export function withRange(
+  text: Text,
+  from: number,
+  to: number,
+  change: (look: TextRun["look"]) => TextRun["look"],
+): Text {
+  const runs = textRuns(text).flatMap((run): TextRun[] => {
+    if (run.end <= from || run.start >= to) return [run]
+    return [
+      { ...run, end: from },
+      { start: Math.max(run.start, from), end: Math.min(run.end, to), look: change(run.look) },
+      { ...run, start: to },
+    ]
   })
+  return { ...text, spans: runSpans(runs) }
+}
+
+export function paragraphsTouching(chars: string, from: number, to: number): readonly number[] {
+  const first = breaksIn(chars.slice(0, from))
+  return Array.from({ length: breaksIn(chars.slice(from, to)) + 1 }, (_, at) => first + at)
+}
+
+export function withParagraphs(text: Text, from: number, to: number, change: (para: Para) => Para): Text {
+  const touched = new Set(paragraphsTouching(text.chars, from, to))
+  return { ...text, paras: text.paras.map((para, at) => (touched.has(at) ? change(para) : para)) }
+}
+
+export function placesOf(chars: string, words: string): readonly number[] {
+  const places: number[] = []
+  for (let at = chars.indexOf(words); at !== -1; at = chars.indexOf(words, at + 1)) places.push(at)
+  return places
 }
 
 export function paraWrite(text: Text, patch: Para): Text {
