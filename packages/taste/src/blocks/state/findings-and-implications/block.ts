@@ -1,6 +1,7 @@
 import {
   itemOrder,
   type ListMarker,
+  advise,
   BlockPropertyError,
   filled,
   type Item,
@@ -33,9 +34,17 @@ const refuse = (note: string): never => {
 }
 
 function checked(pairs: readonly Pair[]): readonly Pair[] {
-  if (pairs.length < rules.fewest || pairs.length > rules.most)
-    refuse(
-      `give two to six findings, not ${String(pairs.length)}. ${pairs.length < rules.fewest ? "One finding and its consequence is a statement or a problem-and-solution block." : "Group the findings under themes, or split them across slides."}`,
+  if (pairs.length < rules.fewest)
+    advise(
+      "pairs",
+      "block-count",
+      `one finding makes a thin block; it reads best with ${String(rules.fewest)} to ${String(rules.most)}. Put one finding and its consequence in a statement or a problem-and-solution block.`,
+    )
+  if (pairs.length > rules.most)
+    advise(
+      "pairs",
+      "block-count",
+      `${String(pairs.length)} findings are more than the ${String(rules.most)} a slide reads well with. Group them under themes, or split them across slides.`,
     )
   pairs.forEach(({ finding, implication }, at) => {
     const n = String(at + 1)
@@ -43,12 +52,22 @@ function checked(pairs: readonly Pair[]): readonly Pair[] {
     if (implication.trim() === "")
       refuse(`finding ${n} has no implication. A finding without its consequence belongs in takeaways or an appendix.`)
     if (wordsIn(finding) > rules.findingWords)
-      refuse(`finding ${n} runs past ${String(rules.findingWords)} words. Cut it to the fact and its number.`)
+      advise(
+        `pairs.${String(at)}.finding`,
+        "block-words",
+        `finding ${n} has ${String(wordsIn(finding))} words, and one reads best at ${String(rules.findingWords)} or fewer. Cut it to the fact and its number.`,
+      )
     if (linesOf(implication).length > rules.points)
-      refuse(`finding ${n} has more than three implications. Keep the three that matter most.`)
+      advise(
+        `pairs.${String(at)}.implication`,
+        "block-count",
+        `finding ${n} has ${String(linesOf(implication).length)} implications, more than the ${String(rules.points)} that read well beside it. Keep the ones that matter most.`,
+      )
     if (wordsIn(implication) > rules.implicationWords)
-      refuse(
-        `implication ${n} runs past ${String(rules.implicationWords)} words. Say what to do or what follows, briefly.`,
+      advise(
+        `pairs.${String(at)}.implication`,
+        "block-words",
+        `implication ${n} has ${String(wordsIn(implication))} words, and one reads best at ${String(rules.implicationWords)} or fewer. Say what to do or what follows, briefly.`,
       )
   })
   return pairs

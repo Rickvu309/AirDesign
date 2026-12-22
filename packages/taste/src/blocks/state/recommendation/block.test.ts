@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, styles } from "../../../index.js"
+import { drawnNotes, noted, saysOf } from "../../../testing/drawn-notes.js"
 
 const estimate = doom.measureWith({})
 const [wide] = formats
@@ -90,30 +91,49 @@ describe("recommendation", () => {
 
   it.each([
     ["no reasons", { reasons: [] }, /statement block/],
-    ["a sixth reason", { reasons: ["A b c", "D e f", "G h i", "J k l", "M n o", "P q r"] }, /at most 5 reasons/],
-    ["a reason over twenty words", { reasons: [`${"word ".repeat(21)}`.trim(), "Short reason"] }, /backup slide/],
     ["an empty statement", { statement: " " }, /say what to do/],
+  ])("refuses %s with advice, naming the property", (_, props, advice) => {
+    const error = refusal(props)
+    expect(error.message).toMatch(advice)
+    expect(error.field).toBe(Object.keys(props)[0])
+  })
+
+  it("adds no note to its own sample", () => {
+    expect(drawnNotes("recommendation", {}).notes).toEqual([])
+  })
+
+  it.each([
+    [
+      "a sixth reason",
+      { reasons: ["A b c", "D e f", "G h i", "J k l", "M n o", "P q r"] },
+      [noted("reasons", "block-count", "6 reasons")],
+    ],
+    [
+      "a reason over twenty words",
+      { reasons: ["word ".repeat(21).trim(), "Short reason"] },
+      [noted("reasons.0", "block-words", "21 words")],
+    ],
     [
       "a statement over twenty words",
       {
         statement:
           "Move every one of our regional warehouses into a single new hub in the Midlands so that we cut costs and keep delivery fast",
       },
-      /cut it to 20 or fewer/,
+      [noted("statement", "block-words", "24 words")],
     ],
     [
       "two recommendations on two lines",
       { statement: "Close the Leeds plant\nOpen a hub in Hull" },
-      /one recommendation/,
+      [noted("statement", "block-form", "more than one recommendation")],
     ],
     [
       "two recommendations in two sentences",
       { statement: "Close the Leeds plant. Open a hub in Hull." },
-      /one recommendation/,
+      [noted("statement", "block-form", "more than one recommendation")],
     ],
-  ])("refuses %s with advice, naming the property", (_, props, advice) => {
-    const error = refusal(props)
-    expect(error.message).toMatch(advice)
-    expect(error.field).toBe(Object.keys(props)[0])
+  ])("notes %s and draws it", (_, props, expected) => {
+    const { notes, problems } = drawnNotes("recommendation", props)
+    expect(saysOf(notes, expected)).toEqual(expected)
+    expect(problems).toEqual([])
   })
 })

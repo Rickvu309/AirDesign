@@ -60,34 +60,9 @@ describe("people and words", () => {
     ).toThrow(/transcript/)
   })
 
-  it("limits the summary to five short points", () => {
-    expect(() => draw("summary-box", { points: repeat(6, "The pilot needs approval.") })).toThrow(/takeaways/)
-    expect(() => draw("summary-box", { points: [repeat(21, "word").join(" "), "Approve the pilot."] })).toThrow(
-      /20 words/,
-    )
-  })
-
-  it("accepts sixteen short abbreviations in two pairs and refuses a longer appendix", () => {
+  it("draws sixteen short abbreviations in two pairs and eight one-line definitions", () => {
     const entries = repeat(16, { term: "ETA", meaning: "Estimated time of arrival" })
     expect(() => draw("glossary", { entries, format: "abbreviations" })).not.toThrow()
-    expect(() => draw("glossary", { entries })).toThrow(/glossary blocks/)
-    expect(() => draw("glossary", { entries: [...entries, entries[0]], format: "abbreviations" })).toThrow(
-      /glossary blocks/,
-    )
-  })
-
-  it("accepts eight one-line definitions and sends long rows to another glossary", () => {
-    expect(() =>
-      draw("glossary", { entries: repeat(8, { term: "ETA", meaning: "Estimated time of arrival" }) }),
-    ).not.toThrow()
-    expect(() =>
-      draw("glossary", {
-        entries: repeat(7, {
-          term: "Bay assignment",
-          meaning:
-            "The bay that a driver should use for unloading a delivery after dispatch has confirmed that it is available for the whole slot.",
-        }),
-      }),
-    ).toThrow(/glossary blocks/)
+    expect(() => draw("glossary", { entries: entries.slice(0, 8) })).not.toThrow()
   })
 })

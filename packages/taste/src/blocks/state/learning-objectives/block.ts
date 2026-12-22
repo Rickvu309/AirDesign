@@ -1,4 +1,4 @@
-import { itemOrder, BlockPropertyError, filled, keysOf, list, text, counts } from "../../../tree/index.js"
+import { itemOrder, advise, BlockPropertyError, filled, keysOf, list, text, counts } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { columnFrame, originBox } from "../../../tree/index.js"
 
@@ -30,21 +30,35 @@ export const learningObjectives = defineBlock({
   },
   variants: [],
   build: ({ heading, objectives, marker }, kit) => {
-    if (objectives.length < rules.fewest)
-      throw new BlockPropertyError("objectives", "learning-objectives: give at least two observable learner outcomes.")
-    if (objectives.length > rules.most)
-      throw new BlockPropertyError(
-        "objectives",
-        "learning-objectives: keep up to six objectives and give the next lesson or phase a separate slide.",
-      )
     const actions = objectives.map((item) => item.trim().replace(/\s+/gu, " "))
-    if (new Set(actions.map((action) => action.toLowerCase())).size !== actions.length)
-      throw new BlockPropertyError("objectives", "learning-objectives: give each objective a distinct outcome.")
-    if (actions.some((action) => action === "" || vague.test(action)))
-      throw new BlockPropertyError(
+    if (actions.length === 0 || actions.includes(""))
+      throw new BlockPropertyError("objectives", "learning-objectives: write what learners will do in every objective.")
+    if (actions.length < rules.fewest)
+      advise(
         "objectives",
-        "learning-objectives: start each objective with an observable action such as find, calculate or explain. Use agenda for session topics.",
+        "block-count",
+        `one objective makes a thin list; it reads best with ${String(rules.fewest)} to ${String(rules.most)}. Add another outcome learners can show, or use a statement block.`,
       )
+    if (actions.length > rules.most)
+      advise(
+        "objectives",
+        "block-count",
+        `${String(actions.length)} objectives are more than the ${String(rules.most)} a lesson reads well with. Give the next lesson or phase a separate slide.`,
+      )
+    if (new Set(actions.map((action) => action.toLowerCase())).size !== actions.length)
+      advise(
+        "objectives",
+        "block-form",
+        "two objectives say the same thing. Give each a distinct outcome, or drop one.",
+      )
+    actions.forEach((action, at) => {
+      if (vague.test(action))
+        advise(
+          `objectives.${String(at)}`,
+          "block-form",
+          `objective ${String(at + 1)} starts with something no one can observe. Start with an action such as find, calculate or explain, and use agenda for session topics.`,
+        )
+    })
     const keys = keysOf(actions)
     return columnFrame(
       "Learning objectives",

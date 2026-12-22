@@ -1,4 +1,4 @@
-import { BlockPropertyError, filled, text, counts } from "../../../tree/index.js"
+import { advise, filled, text, counts } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { columnFrame, originBox } from "../../../tree/index.js"
 
@@ -26,15 +26,29 @@ export const question = defineBlock({
   variants: [],
   build: ({ lead, question: asked, followUp }, kit) => {
     const words = asked.trim()
-    if (!words.endsWith("?") || asks(words) > 1 || asks(followUp) > 0)
-      throw new BlockPropertyError(
-        asks(followUp) > 0 ? "followUp" : "question",
-        "question: ask exactly one question, ending with a question mark. Several questions with answers belong in questions-and-answers.",
+    if (!words.endsWith("?"))
+      advise(
+        "question",
+        "block-form",
+        "the question does not end with a question mark. Ask it as a question, or put a claim in a statement block.",
+      )
+    if (asks(words) > 1)
+      advise(
+        "question",
+        "block-form",
+        `this asks ${String(asks(words))} questions, and the block reads best with one. Keep the one that frames the section; several questions with answers belong in questions-and-answers.`,
+      )
+    if (asks(followUp) > 0)
+      advise(
+        "followUp",
+        "block-form",
+        "the follow-up asks a second question, and the block reads best with one. Use the line for context, or put both questions in questions-and-answers.",
       )
     if (wordsIn(words) > rules.words)
-      throw new BlockPropertyError(
+      advise(
         "question",
-        "question: cut the question to about ten words and move the context to followUp, beneath it. The type stays large.",
+        "block-words",
+        `the question has ${String(wordsIn(words))} words, and it reads best at about ten. Move the context to followUp, beneath it.`,
       )
     return columnFrame(
       "Question",

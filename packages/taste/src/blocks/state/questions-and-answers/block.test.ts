@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest"
 
 import { BlockPropertyError, block, formats, styles } from "../../../index.js"
 import { drawn } from "../../../testing/drawn-chart.js"
+import { drawnNotes, noted, saysOf } from "../../../testing/drawn-notes.js"
 
 const { theme } = styles[0]!
 const { size } = formats[0]!
@@ -33,16 +34,35 @@ describe("questions and answers", () => {
     expect(drawing.problems()).toEqual([])
   })
 
-  it("refuses one question and six, naming where they belong", () => {
-    expect(refusal({ questions: [two[0]] }).message).toContain("question block")
-    const six = Array.from({ length: 6 }, (_, at) => pair(`Will price ${String(at)} rise?`))
-    expect(refusal({ questions: six }).message).toContain("Split them by topic")
+  it("refuses a question with no answer and an answer with no question", () => {
+    expect(refusal({ questions: [two[0], pair("Who do I call?", "")] }).message).toContain("decisions-needed")
+    expect(refusal({ questions: [two[0], pair(" ")] }).message).toContain("write question 2")
   })
 
-  it("refuses a question with no answer, a heading that is not a question and an answer past two lines", () => {
-    expect(refusal({ questions: [two[0], pair("Who do I call?", "")] }).message).toContain("decisions-needed")
-    expect(refusal({ questions: [two[0], pair("Prices", "They hold.")] }).message).toContain("question mark")
-    const long = Array.from({ length: 31 }, () => "word").join(" ")
-    expect(refusal({ questions: [two[0], pair("Who do I call?", long)] }).message).toContain("one reason")
+  it("adds no note to its own sample", () => {
+    expect(drawnNotes("questions-and-answers", {}).notes).toEqual([])
+  })
+
+  it.each([
+    ["one question", { questions: [two[0]] }, [noted("questions", "block-count", "question block")]],
+    [
+      "six questions",
+      { questions: Array.from({ length: 6 }, (_, at) => pair(`Will price ${String(at)} rise?`)) },
+      [noted("questions", "block-count", "6 questions")],
+    ],
+    [
+      "a heading that is not a question",
+      { questions: [two[0], pair("Prices", "They hold.")] },
+      [noted("questions.1.question", "block-form", "question mark")],
+    ],
+    [
+      "an answer past two lines",
+      { questions: [two[0], pair("Who do I call?", "word ".repeat(40).trim())] },
+      [noted("questions.1.answer", "block-words", "40 words")],
+    ],
+  ])("notes %s and draws it", (_, props, expected) => {
+    const { notes, problems } = drawnNotes("questions-and-answers", props)
+    expect(saysOf(notes, expected)).toEqual(expected)
+    expect(problems).toEqual([])
   })
 })

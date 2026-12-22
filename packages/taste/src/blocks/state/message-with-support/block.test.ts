@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, styles } from "../../../index.js"
 import { problemsWithoutIcons } from "../../../testing/icons.js"
+import { drawnNotes, noted, saysOf } from "../../../testing/drawn-notes.js"
 
 const estimate = doom.measureWith({})
 const { size } = formats[0]!
@@ -124,23 +125,58 @@ describe("message with support", () => {
   const refused = (props: object) => () => block("message-with-support", props, { theme: themeOf("neutral"), size })
 
   it.each([
-    ["a fifth support", { supports: [...supports, ...supports.slice(0, 2)] }, /supports must be a list of 2 to 4/],
-    ["a single support", { supports: supports.slice(0, 1) }, /supports must be a list of 2 to 4/],
-    [
-      "a body for some supports only",
-      { supports: [supports[0], { ...supports[1], body: "" }, supports[2]] },
-      /every support a body/,
-    ],
+    ["no supports", { supports: [] }, /supports must be a list of 1 to 8/],
     [
       "a support with no heading",
       { supports: [supports[0], { ...supports[1], heading: " " }, supports[2]] },
       /support 2 a heading/,
     ],
-    ["icons for some supports only", { supports: withIcons("wallet", "truck") }, /every support an icon, or none/],
     ["a name that is no icon", { supports: withIcons("wallet", "truck", "Big Truck") }, /no icon name/],
-    ["icons from two sets", { supports: withIcons("wallet", "truck", "tabler/home") }, /one icon set/],
     ["an empty message", { message: "" }, /write the message/],
   ])("refuses %s, naming the property and what to do", (_, props, message) => {
     expect(refused(props)).toThrow(message)
+  })
+
+  it("adds no note to its own sample", () => {
+    expect(drawnNotes("message-with-support", {}).notes).toEqual([])
+  })
+
+  it.each([
+    ["one support", { supports: supports.slice(0, 1) }, [noted("supports", "block-count", "one support")]],
+    [
+      "eight supports",
+      { supports: Array.from({ length: 8 }, (_, at) => ({ ...supports[at % 3]!, heading: `Reason ${String(at)}` })) },
+      [noted("supports", "block-count", "8 supports")],
+    ],
+    [
+      "a body for some supports only",
+      { supports: [supports[0], { ...supports[1], body: "" }, supports[2]] },
+      [noted("supports", "block-form", "have a body and some do not")],
+    ],
+    [
+      "icons for some supports only",
+      { supports: withIcons("wallet", "", "truck") },
+      [noted("supports", "block-form", "have an icon and some do not")],
+    ],
+    [
+      "icons from two sets",
+      { supports: withIcons("wallet", "truck", "tabler/home") },
+      [noted("supports", "block-form", "more than one icon set")],
+    ],
+  ])("notes %s and draws it", (_, props, expected) => {
+    const { notes, problems } = drawnNotes("message-with-support", props)
+    expect(saysOf(notes, expected)).toEqual(expected)
+    expect(problems).toEqual([])
+  })
+
+  it("sets five supports in two rows of up to three, and keeps an icon on the support that has one", () => {
+    const five = Array.from({ length: 5 }, (_, at) => ({ ...supports[0]!, heading: `Reason ${String(at)}` }))
+    const cards = drawn({ supports: five }).supports
+    expect(new Set(cards.map(({ y }) => y)).size).toBe(2)
+    expect(cards.map(({ x }) => cards.filter((card) => card.x === x).length)).toEqual([2, 2, 1, 2, 2])
+    const mixed = drawn({ supports: withIcons("", "truck") })
+    expect(mixed.icons).toHaveLength(1)
+    expect(mixed.icons[0]!.x).toBeGreaterThan(mixed.supports[1]!.x)
+    expect(mixed.icons[0]!.x).toBeLessThan(mixed.supports[2]!.x)
   })
 })

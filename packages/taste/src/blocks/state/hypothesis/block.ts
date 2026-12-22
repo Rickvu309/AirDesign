@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Item, items, text, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, type Item, items, text, counts } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { ratedRows } from "../../../families/tables/index.js"
 
@@ -23,16 +23,26 @@ function statusOf(status: string, at: number): (typeof statuses)[number] {
 
 function checked(hypotheses: readonly Hypothesis[]): readonly Hypothesis[] {
   if (hypotheses.length > rules.most)
-    refuse(
-      `test at most seven hypotheses on a slide, not ${String(hypotheses.length)}. Use issue-tree to break a question into hypotheses.`,
+    advise(
+      "hypotheses",
+      "block-count",
+      `${String(hypotheses.length)} hypotheses are more than the ${String(rules.most)} a slide reads well with. Keep the ones that would change what is done, or use issue-tree to break a question into hypotheses.`,
     )
   hypotheses.forEach(({ hypothesis }, at) => {
     const said = hypothesis.trim()
-    if (said === "" || said.endsWith("?"))
-      refuse(`state hypothesis ${String(at + 1)} as a claim that could turn out false, not a question or a topic`)
+    const field = `hypotheses.${String(at)}.hypothesis`
+    if (said === "") refuse(`state hypothesis ${String(at + 1)} as a claim that could turn out false`)
+    if (said.endsWith("?"))
+      advise(
+        field,
+        "block-form",
+        `hypothesis ${String(at + 1)} is a question, and a test reads best against a claim. State it as a claim that could turn out false.`,
+      )
     if (wordsIn(said) > rules.words)
-      refuse(
-        `hypothesis ${String(at + 1)} runs past twenty words. Cut it to one claim, and split a hypothesis that joins two claims into two rows.`,
+      advise(
+        field,
+        "block-words",
+        `hypothesis ${String(at + 1)} has ${String(wordsIn(said))} words, and one reads best at ${String(rules.words)} or fewer. Cut it to one claim, and split a hypothesis that joins two claims into two rows.`,
       )
   })
   return hypotheses

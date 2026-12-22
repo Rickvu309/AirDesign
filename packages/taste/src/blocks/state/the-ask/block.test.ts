@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, styles } from "../../../index.js"
+import { drawnNotes, noted, saysOf } from "../../../testing/drawn-notes.js"
 
 const estimate = doom.measureWith({})
 const { size } = formats[0]!
@@ -118,18 +119,46 @@ describe("the ask", () => {
   const refused = (props: object) => () => block("the-ask", props, { theme: themeOf("neutral"), size })
 
   it.each([
-    ["a fourth use", { uses: [...uses, { amount: "$1.0M", use: "A reserve" }] }, /uses must be a list of 0 to 3/],
-    ["a single use", { uses: uses.slice(0, 1) }, /fold a single use into the ask sentence/],
-    ["an amount for some uses only", { uses: [uses[0], { ...uses[1], amount: "" }, uses[2]] }, /every use its amount/],
     ["a use that says nothing", { uses: [uses[0], { ...uses[1], use: "" }, uses[2]] }, /what use 2 pays for/],
-    ["a valuation", { ask: "to open 40 stores at a $60M pre-money valuation" }, /own terms slide/],
-    [
-      "deal terms in a use",
-      { uses: [uses[0], uses[1], { amount: "$2.0M", use: "Term sheet by March" }] },
-      /own terms slide/,
-    ],
     ["an empty ask", { ask: " " }, /say in one sentence/],
   ])("refuses %s, naming the property and what to do", (_, props, message) => {
     expect(refused(props)).toThrow(message)
+  })
+
+  it("adds no note to its own sample", () => {
+    expect(drawnNotes("the-ask", {}).notes).toEqual([])
+  })
+
+  it.each([
+    [
+      "a fourth use",
+      { uses: [...uses, { amount: "$1.0M", use: "A reserve" }] },
+      [noted("uses", "block-count", "4 uses")],
+    ],
+    [
+      "six uses",
+      { uses: Array.from({ length: 6 }, (_, at) => ({ amount: "$1.0M", use: `Open region ${String(at)}` })) },
+      [noted("uses", "block-count", "6 uses")],
+    ],
+    ["a single use", { uses: uses.slice(0, 1) }, [noted("uses", "block-count", "one use")]],
+    [
+      "an amount for some uses only",
+      { uses: [uses[0], { ...uses[1], amount: "" }, uses[2]] },
+      [noted("uses", "block-form", "every use its amount")],
+    ],
+    [
+      "a valuation",
+      { ask: "to open 40 stores at a $60M pre-money valuation" },
+      [noted("ask", "block-form", "deal terms")],
+    ],
+    [
+      "deal terms in a use",
+      { uses: [uses[0], uses[1], { amount: "$2.0M", use: "Term sheet by March" }] },
+      [noted("ask", "block-form", "deal terms")],
+    ],
+  ])("notes %s and draws it", (_, props, expected) => {
+    const { notes, problems } = drawnNotes("the-ask", props)
+    expect(saysOf(notes, expected)).toEqual(expected)
+    expect(problems).toEqual([])
   })
 })

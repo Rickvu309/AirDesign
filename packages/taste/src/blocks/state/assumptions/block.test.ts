@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest"
 
 import { BlockPropertyError, block, formats, styles } from "../../../index.js"
 import { drawn } from "../../../testing/drawn-chart.js"
+import { drawnNotes, noted, saysOf } from "../../../testing/drawn-notes.js"
 
 const { theme } = styles[0]!
 const { size } = formats[0]!
@@ -45,15 +46,31 @@ describe("assumptions", () => {
     )
   })
 
-  it("refuses a confidence off the scale, one assumption, nine and an assumption past twenty words", () => {
+  it("refuses a confidence off the scale, a blank assumption, and nine rows only for their height", () => {
     expect(refusal({ assumptions: [two[0], row("Rents stay flat", "0%", "Likely")] }).message).toContain(
       "High, Medium or Low",
     )
-    expect(refusal({ assumptions: [two[0]] }).message).toContain("callout-box")
-    expect(refusal({ assumptions: Array.from({ length: 9 }, (_, at) => row(`Rule ${String(at)}`)) }).message).toContain(
-      "appendix table",
-    )
-    const long = Array.from({ length: 21 }, () => "word").join(" ")
-    expect(refusal({ assumptions: [two[0], row(long)] }).message).toContain("twenty words")
+    expect(refusal({ assumptions: [two[0], row(" ")] }).message).toContain("state assumption 2")
+    expect(refusal({ assumptions: Array.from({ length: 9 }, (_, at) => row(`Rule ${String(at)}`)) })).toMatchObject({
+      field: "box",
+      message: expect.stringMatching(/needs \d+ px of height/),
+    })
+  })
+
+  it("adds no note to its own sample", () => {
+    expect(drawnNotes("assumptions", {}).notes).toEqual([])
+  })
+
+  it.each([
+    ["one assumption", { assumptions: [two[0]] }, [noted("assumptions", "block-count", "callout-box")]],
+    [
+      "an assumption past twenty words",
+      { assumptions: [two[0], row("word ".repeat(30).trim())] },
+      [noted("assumptions.1.assumption", "block-words", "30 words")],
+    ],
+  ])("notes %s and draws it", (_, props, expected) => {
+    const { notes, problems } = drawnNotes("assumptions", props)
+    expect(saysOf(notes, expected)).toEqual(expected)
+    expect(problems).toEqual([])
   })
 })

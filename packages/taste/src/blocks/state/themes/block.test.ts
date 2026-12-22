@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest"
 
 import { BlockPropertyError, block, formats, styles } from "../../../index.js"
 import { drawn } from "../../../testing/drawn-chart.js"
+import { drawnNotes, noted, saysOf } from "../../../testing/drawn-notes.js"
 
 const { theme } = styles[0]!
 const { size } = formats[0]!
@@ -46,15 +47,28 @@ describe("themes", () => {
     expect(refusal({ themes: [theme1, { ...theme2, raised: "" }] }).message).toContain("nothing supports it")
   })
 
-  it("refuses a quote with no source, a quote past about thirty words and seven themes", () => {
+  it("refuses a quote with no source, and seven themes only for their height", () => {
     expect(refusal({ themes: [theme1, { ...theme1, theme: "Vans leave late", by: "" }] }).message).toContain(
       "role or a group",
     )
-    const long = Array.from({ length: 34 }, () => "word").join(" ")
-    expect(refusal({ themes: [theme1, { ...theme1, theme: "Vans leave late", quote: long }] }).message).toContain(
-      "ellipsis",
-    )
     const seven = Array.from({ length: 7 }, (_, at) => ({ ...theme1, theme: `Finding ${String(at)}` }))
-    expect(refusal({ themes: seven })).toMatchObject({ field: "themes" })
+    expect(refusal({ themes: seven })).toMatchObject({ field: "box" })
+  })
+
+  it("adds no note to its own sample", () => {
+    expect(drawnNotes("themes", {}).notes).toEqual([])
+  })
+
+  it.each([
+    ["one theme", { themes: [theme1] }, [noted("themes", "block-count", "customer-quote")]],
+    [
+      "a quote past about thirty words",
+      { themes: [theme1, { ...theme1, theme: "Vans leave late", quote: "word ".repeat(40).trim() }] },
+      [noted("themes.1.quote", "block-words", "40 words")],
+    ],
+  ])("notes %s and draws it", (_, props, expected) => {
+    const { notes, problems } = drawnNotes("themes", props)
+    expect(saysOf(notes, expected)).toEqual(expected)
+    expect(problems).toEqual([])
   })
 })

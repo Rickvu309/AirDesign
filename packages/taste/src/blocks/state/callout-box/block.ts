@@ -1,4 +1,4 @@
-import { itemOrder, BlockPropertyError, filled, text, counts } from "../../../tree/index.js"
+import { itemOrder, advise, BlockPropertyError, filled, text, counts } from "../../../tree/index.js"
 import { type Child, columnFrame, originBox } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
@@ -42,10 +42,17 @@ export const calloutBox = defineBlock({
         "note",
         "callout-box: give the note its words. A box with only its label says nothing.",
       )
-    if (lines.length > rules.points || wordsIn(note) > rules.words)
-      throw new BlockPropertyError(
+    if (lines.length > rules.points)
+      advise(
         "note",
-        "callout-box: a callout holds up to three short sentences or points, fifty words at most. Move the detail to a footnote, the speaker notes or an appendix slide.",
+        "block-count",
+        `${String(lines.length)} points are more than the ${String(rules.points)} a callout reads well with. Keep the ones that qualify the content, and move the rest to a footnote, the presenter notes or an appendix slide.`,
+      )
+    if (wordsIn(note) > rules.words)
+      advise(
+        "note",
+        "block-words",
+        `the note has ${String(wordsIn(note))} words, and a callout reads best at ${String(rules.words)} or fewer. Move the detail to a footnote, the presenter notes or an appendix slide.`,
       )
     const said: Child =
       lines.length === 1

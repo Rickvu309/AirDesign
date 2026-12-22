@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest"
 
 import { BlockPropertyError, block, formats, styles } from "../../../index.js"
 import { drawn } from "../../../testing/drawn-chart.js"
+import { drawnNotes, noted, saysOf } from "../../../testing/drawn-notes.js"
 
 const { theme } = styles[0]!
 const { size } = formats[0]!
@@ -33,10 +34,26 @@ describe("callout box", () => {
     expect(drawing.text("Note").paras).toHaveLength(3)
   })
 
-  it("refuses an empty note, a fourth point, a note past fifty words and an icon name that is not one", () => {
+  it("refuses an empty note and an icon name that is not one", () => {
     expect(refusal({ note: " " })).toMatchObject({ field: "note" })
-    expect(refusal({ note: "One\nTwo\nThree\nFour" }).message).toContain("appendix")
-    expect(refusal({ note: Array.from({ length: 51 }, () => "word").join(" ") })).toMatchObject({ field: "note" })
     expect(refusal({ icon: "Warning Sign" })).toMatchObject({ field: "icon" })
+  })
+
+  it("adds no note to its own sample", () => {
+    expect(drawnNotes("callout-box", {}).notes).toEqual([])
+  })
+
+  it.each([
+    ["a fourth point", { note: "One\nTwo\nThree\nFour" }, [noted("note", "block-count", "4 points")]],
+    [
+      "ten points",
+      { note: Array.from({ length: 10 }, (_, at) => `Point ${String(at)}`).join("\n") },
+      [noted("note", "block-count", "10 points")],
+    ],
+    ["a note past fifty words", { note: "word ".repeat(100).trim() }, [noted("note", "block-words", "100 words")]],
+  ])("notes %s and draws it", (_, props, expected) => {
+    const { notes, problems } = drawnNotes("callout-box", props)
+    expect(saysOf(notes, expected)).toEqual(expected)
+    expect(problems).toEqual([])
   })
 })

@@ -1,4 +1,4 @@
-import { itemOrder, BlockPropertyError, filled, keysOf, list, counts } from "../../../tree/index.js"
+import { itemOrder, advise, BlockPropertyError, filled, keysOf, list, counts } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { none } from "../../../families/tables/index.js"
 import { columnFrame, originBox } from "../../../tree/index.js"
@@ -24,17 +24,34 @@ export const summaryBox = defineBlock({
         "We need approval to trial one approver per depot for two weeks.",
       ],
       limit.listed,
-      `two to five short points. ${split}`,
+      `up to ${String(limit.listed)} short points, two to five reading best. ${split}`,
     ),
     marker: itemOrder(),
   },
   variants: [],
   build: ({ title, points, marker }, kit) => {
-    if (points.length < limit.fewest || points.length > limit.most)
-      throw new BlockPropertyError("points", `summary-box: give two to five points. ${split}`)
-    const long = points.findIndex((point) => point.trim().split(/\s+/u).length > limit.words)
-    if (long >= 0)
-      throw new BlockPropertyError("points", `summary-box: keep point ${String(long + 1)} to 20 words. ${split}`)
+    if (points.length === 0) throw new BlockPropertyError("points", "summary-box: give at least one point.")
+    if (points.length < limit.fewest)
+      advise(
+        "points",
+        "block-count",
+        `one point makes a thin summary; it reads best with ${String(limit.fewest)} to ${String(limit.most)}. Add the evidence or the action sought, or use a statement block.`,
+      )
+    if (points.length > limit.most)
+      advise(
+        "points",
+        "block-count",
+        `${String(points.length)} points are more than the ${String(limit.most)} a summary reads well with. ${split}`,
+      )
+    points.forEach((point, at) => {
+      const words = point.trim().split(/\s+/u).length
+      if (words > limit.words)
+        advise(
+          `points.${String(at)}`,
+          "block-words",
+          `point ${String(at + 1)} has ${String(words)} words, and one reads best at ${String(limit.words)} or fewer. Keep the point and move the evidence to its own slide.`,
+        )
+    })
     const keys = keysOf(points)
     return columnFrame(
       "Summary box",

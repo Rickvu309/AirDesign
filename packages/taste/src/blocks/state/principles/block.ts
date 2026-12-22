@@ -1,6 +1,7 @@
 import {
   itemOrder,
   type ListMarker,
+  advise,
   BlockPropertyError,
   choice,
   type Item,
@@ -27,21 +28,37 @@ const refuse = (note: string): never => {
 }
 
 function checked(principles: readonly Principle[]): readonly Principle[] {
-  if (principles.length < rules.fewest || principles.length > rules.most)
-    refuse(
-      `give two to nine principles, three to five by default, not ${String(principles.length)}. ${principles.length < rules.fewest ? "One rule is a statement block." : "Merge principles or split them by area across slides."}`,
+  if (principles.length < rules.fewest)
+    advise(
+      "principles",
+      "block-count",
+      `one principle makes a thin block; it reads best with ${String(rules.fewest)} to ${String(rules.most)}. Put one rule in a statement block.`,
+    )
+  if (principles.length > rules.most)
+    advise(
+      "principles",
+      "block-count",
+      `${String(principles.length)} principles are more than the ${String(rules.most)} a slide reads well with. Merge some, or split them by area across slides.`,
     )
   principles.forEach(({ name, explanation }, at) => {
     const n = String(at + 1)
     if (name.trim() === "") refuse(`give principle ${n} a name`)
     if (wordsIn(name) > rules.nameWords)
-      refuse(`principle ${n}'s name runs past six words. Cut it and move the rest into its explanation.`)
+      advise(
+        `principles.${String(at)}.name`,
+        "block-words",
+        `principle ${n}'s name has ${String(wordsIn(name))} words, and one reads best at ${String(rules.nameWords)} or fewer. Cut it and move the rest into its explanation.`,
+      )
     if (explanation.trim() === "")
       refuse(
         `principle ${n} has no explanation. Say what it means in practice or why it matters; names alone are a list.`,
       )
     if (linesOf(explanation).length > rules.points)
-      refuse(`principle ${n} has more than three points. Keep three short points at most, with no second level.`)
+      advise(
+        `principles.${String(at)}.explanation`,
+        "block-count",
+        `principle ${n} has ${String(linesOf(explanation).length)} points, more than the ${String(rules.points)} that read well beside its name. Keep the ones that say what it means in practice.`,
+      )
   })
   return principles
 }

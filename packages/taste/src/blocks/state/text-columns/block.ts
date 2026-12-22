@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Item, items, keysOf, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, type Item, items, keysOf, counts } from "../../../tree/index.js"
 import { type Child, gridFrame, noPadding, originBox } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
@@ -25,25 +25,39 @@ function compares(columns: readonly Column[]): boolean {
 }
 
 function checked(columns: readonly Column[]): readonly Column[] {
-  if (columns.length < rules.fewest || columns.length > rules.most)
-    refuse(
-      `give two to four columns, not ${String(columns.length)}. ${columns.length < rules.fewest ? "One idea is a statement block." : "Five or more ideas belong in a list, or in takeaways for one-sentence points."}`,
+  if (columns.length < rules.fewest)
+    advise(
+      "columns",
+      "block-count",
+      `one column has nothing beside it; the block reads best with ${String(rules.fewest)} to ${String(rules.most)}. Put one idea in a statement block.`,
+    )
+  if (columns.length > rules.most)
+    advise(
+      "columns",
+      "block-count",
+      `${String(columns.length)} columns are more than the ${String(rules.most)} that read well side by side. Put more ideas in a list, or in takeaways for one-sentence points.`,
     )
   columns.forEach(({ heading, text }, at) => {
     if (heading.trim() === "") refuse(`give column ${String(at + 1)} a heading`)
     if (text.trim() === "")
       refuse(`column ${String(at + 1)} has a heading but no text. Give it text or drop it; headings alone are a list.`)
     if (wordsIn(text) > rules.words)
-      refuse(
-        `column ${String(at + 1)} runs past ${String(rules.words)} words. Cut it to the point, or split the ideas across two slides.`,
+      advise(
+        `columns.${String(at)}.text`,
+        "block-words",
+        `column ${String(at + 1)} has ${String(wordsIn(text))} words, and one reads best at ${String(rules.words)} or fewer. Cut it to the point, or split the ideas across two slides.`,
       )
   })
   if (compares(columns))
-    refuse(
-      "the columns compare the same attributes line by line. Use options-table or table for an attribute grid; text columns hold parallel ideas.",
+    advise(
+      "columns",
+      "block-form",
+      "the columns compare the same attributes line by line, and text columns read best with parallel ideas. Use options-table or table for an attribute grid.",
     )
   return columns
 }
+
+const acrossOf = (count: number) => (count > rules.most ? Math.ceil(count / Math.ceil(count / rules.most)) : count)
 
 export const textColumns = defineBlock({
   name: "text-columns",
@@ -54,9 +68,9 @@ export const textColumns = defineBlock({
   layout: "grid",
   minimum: ({ columns }) => ({
     w:
-      columns.length <= rules.fewest
+      acrossOf(columns.length) <= rules.fewest
         ? "{sizing.textColumns.minimum.two.w}"
-        : columns.length < rules.most
+        : acrossOf(columns.length) < rules.most
           ? "{sizing.textColumns.minimum.three.w}"
           : "{sizing.textColumns.minimum.four.w}",
   }),
@@ -83,12 +97,18 @@ export const textColumns = defineBlock({
   variants: [],
   build: ({ columns }, kit) => {
     const keys = keysOf(checked(columns).map(({ heading }) => heading))
-    const cell = (col: number, row: number) => ({
-      cell: { row, col },
+    const across = acrossOf(columns.length)
+    const bands = Math.ceil(columns.length / across)
+    const cell = (at: number, line: 0 | 1) => ({
+      cell: { row: Math.floor(at / across) * 2 + line, col: at % across },
       layout: {
         mode: "column" as const,
         gap: 0,
-        padding: { ...noPadding, r: "{space.500}" as const },
+        padding: {
+          ...noPadding,
+          r: "{space.500}" as const,
+          ...(line === 0 && at >= across ? { t: "{gap.group}" as const } : {}),
+        },
         align: "top-left" as const,
       },
     })
@@ -118,8 +138,8 @@ export const textColumns = defineBlock({
       {
         box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug" },
-        columns: columns.map(() => ({ fr: 1 })),
-        rows: ["hug", "hug"],
+        columns: Array.from({ length: across }, () => ({ fr: 1 })),
+        rows: Array.from({ length: bands * 2 }, () => "hug" as const),
         gap: "{gap.related}",
       },
       laid,

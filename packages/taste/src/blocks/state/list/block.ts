@@ -1,6 +1,7 @@
 import {
   itemOrder,
   type ListMarker,
+  advise,
   BlockPropertyError,
   list as listOf,
   text,
@@ -19,14 +20,22 @@ function itemLines(items: readonly string[], marker: ListMarker): string {
     .map((item, at) => {
       const [head = "", ...under] = item.split("\n").filter((line) => line.trim() !== "")
       if (head.trim() === "") throw new BlockPropertyError("items", `list: item ${String(at + 1)} is empty`)
-      const deeper = under.find((line) => /^\s{2,}/.test(line))
-      if (deeper !== undefined)
-        throw new BlockPropertyError(
-          "items",
-          `list: ${quote(deeper.trim())} is a third level. Keep one level of sub-points under an item.`,
+      const depths = under.map((line) => Math.floor(/^\s*/u.exec(line)![0].length / 2))
+      const shallowest = Math.min(...depths)
+      const deeper = depths.findIndex((depth) => depth > shallowest)
+      if (deeper !== -1)
+        advise(
+          `items.${String(at)}`,
+          "block-form",
+          `${quote(under[deeper]!.replace(subPoint, "").trim())} is a third level, and a list reads best with one level of sub-points. Move it up a level, or into its own list.`,
         )
       const top = `${marker === "number" ? `${String(at + 1)}.` : "-"} ${head.trim()}`
-      return [top, ...under.map((line) => `  - ${line.replace(subPoint, "").trim()}`)].join("\n")
+      return [
+        top,
+        ...under.map(
+          (line, below) => `${"  ".repeat(1 + depths[below]! - shallowest)}- ${line.replace(subPoint, "").trim()}`,
+        ),
+      ].join("\n")
     })
     .join("\n")
 }
@@ -56,10 +65,18 @@ export const list = defineBlock({
   },
   variants: ["number"],
   build: ({ heading, items, marker }, kit) => {
-    if (items.length < counts.fewest || items.length > counts.most)
-      throw new BlockPropertyError(
+    if (items.length === 0) throw new BlockPropertyError("items", "list: give at least one item.")
+    if (items.length < counts.fewest)
+      advise(
         "items",
-        `list: give two to seven items, not ${String(items.length)}. ${items.length < counts.fewest ? "One point belongs in a statement block." : "Group the items under headings or split them across two slides."}`,
+        "block-count",
+        `one item makes a thin list; it reads best with ${String(counts.fewest)} to ${String(counts.most)}. Put one point in a statement block.`,
+      )
+    if (items.length > counts.most)
+      advise(
+        "items",
+        "block-count",
+        `${String(items.length)} items are more than the ${String(counts.most)} a list reads well with. Group them under headings, or split them across two slides.`,
       )
     const points = kit.part("list-item", { name: "Items", text: itemLines(items, marker), marker, size: "small" })
     const content =

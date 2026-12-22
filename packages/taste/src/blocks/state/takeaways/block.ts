@@ -1,6 +1,7 @@
 import { type Child, type LayoutFrame, columnFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import {
+  advise,
   BlockPropertyError,
   filled,
   itemOrder,
@@ -100,47 +101,72 @@ export const takeaways = defineBlock({
   },
   variants: ["number"],
   build: ({ points, marker, title }, kit) => {
-    if (points.length < counts.fewest || points.length > counts.most)
-      throw new BlockPropertyError(
+    if (points.length < counts.fewest)
+      advise(
         "points",
-        `takeaways: give three to nine points, not ${String(points.length)}. ${points.length < counts.fewest ? "Fewer points belong in a statement block." : "Split them across two slides."}`,
+        "block-count",
+        `${String(points.length)} given, and takeaways read best with ${String(counts.fewest)} to ${String(counts.most)} points. Put fewer in a statement block.`,
       )
-    const long = points.findIndex(({ lead }) => wordsIn(lead) > counts.leadWords)
-    if (long !== -1)
-      throw new BlockPropertyError(
+    if (points.length > counts.most)
+      advise(
         "points",
-        `takeaways: point ${String(long + 1)}'s lead runs past twenty words. Cut it to the conclusion and move the rest to its support.`,
+        "block-count",
+        `${String(points.length)} points are more than the ${String(counts.most)} takeaways read well with. Split them across two slides.`,
       )
-    if (points.length > counts.withSupport && points.some(({ support }) => support.trim() !== ""))
-      throw new BlockPropertyError(
+    points.forEach(({ lead }, at) => {
+      if (wordsIn(lead) > counts.leadWords)
+        advise(
+          `points.${String(at)}.lead`,
+          "block-words",
+          `point ${String(at + 1)}'s lead has ${String(wordsIn(lead))} words, and one reads best at ${String(counts.leadWords)} or fewer. Cut it to the conclusion and move the rest to its support.`,
+        )
+    })
+    const supported = points.some(({ support }) => support.trim() !== "")
+    const split = points.length > (supported ? counts.withSupport : counts.most)
+    if (supported && points.length > counts.withSupport)
+      advise(
         "points",
-        "takeaways: six or more points take leads only. Empty every support, or keep five points.",
+        "block-form",
+        `${String(points.length)} points with support crowd the slide; past ${String(counts.withSupport)}, takeaways read best as leads only. Empty every support, or keep ${String(counts.withSupport)} points.`,
       )
     const keys = keysOf(points.map(({ lead }) => lead))
+    const rows = points.map(({ lead, support }, at) =>
+      kit.part(
+        "rule",
+        { name: `Takeaway: ${keys[at]!}` },
+        {
+          sizing: { w: "fill", h: "hug" },
+          layout: { mode: "column", gap: 0, padding: { t: "{space.300}", r: 0, b: 0, l: 0 }, align: "top-left" },
+          children: [
+            takeaway(kit, {
+              name: `Point: ${keys[at]!}`,
+              lead,
+              support: support.trim(),
+              marker: marker === "number" ? "number" : "bullet",
+              number: at + 1,
+            }),
+          ],
+        },
+      ),
+    )
+    const half = Math.ceil(rows.length / 2)
     return columnFrame(
       "Takeaways",
       { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.group}" },
       [
         ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title.trim() })]),
-        ...points.map(({ lead, support }, at) =>
-          kit.part(
-            "rule",
-            { name: `Takeaway: ${keys[at]!}` },
-            {
-              sizing: { w: "fill", h: "hug" },
-              layout: { mode: "column", gap: 0, padding: { t: "{space.300}", r: 0, b: 0, l: 0 }, align: "top-left" },
-              children: [
-                takeaway(kit, {
-                  name: `Point: ${keys[at]!}`,
-                  lead,
-                  support: support.trim(),
-                  marker: marker === "number" ? "number" : "bullet",
-                  number: at + 1,
-                }),
-              ],
-            },
-          ),
-        ),
+        ...(split
+          ? [
+              rowFrame("Columns", { sizing: { w: "fill", h: "hug" }, gap: "{gap.section}" }, [
+                columnFrame(
+                  "First points",
+                  { sizing: { w: "fill", h: "hug" }, gap: "{gap.group}" },
+                  rows.slice(0, half),
+                ),
+                columnFrame("Later points", { sizing: { w: "fill", h: "hug" }, gap: "{gap.group}" }, rows.slice(half)),
+              ]),
+            ]
+          : rows),
       ],
     )
   },

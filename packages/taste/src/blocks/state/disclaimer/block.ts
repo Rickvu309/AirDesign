@@ -1,8 +1,9 @@
-import { BlockPropertyError, items, keysOf, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, items, keysOf, counts } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { columnFrame, noPadding, originBox } from "../../../tree/index.js"
 
-const limits = counts({ notices: 2, lines: 12 })
+const limits = counts({ notices: 2, words: 110 })
+const wordsIn = (said: string) => said.split(/\s+/).filter((word) => word !== "").length
 const split = "Use another disclaimer block on a dedicated slide if the required placement permits."
 
 export const disclaimer = defineBlock({
@@ -31,18 +32,22 @@ export const disclaimer = defineBlock({
   },
   variants: [],
   advice: split,
-  fit: ({ drawn }) => {
-    const lines = drawn.children.reduce((total, section) => {
-      return total + (section.children[1]?.text?.lines.length ?? 0)
-    }, 0)
-    if (lines > limits.lines)
-      throw new BlockPropertyError("notices", `disclaimer: keep up to 12 notice lines. ${split}`)
-  },
   build: ({ notices }, kit) => {
-    if (notices.length > limits.notices)
-      throw new BlockPropertyError("notices", `disclaimer: use up to two notices. ${split}`)
     if (notices.length === 0 || notices.some(({ heading, text }) => heading.trim() === "" || text.trim() === ""))
       throw new BlockPropertyError("notices", "disclaimer: give each notice a heading and its approved wording.")
+    if (notices.length > limits.notices)
+      advise(
+        "notices",
+        "block-count",
+        `${String(notices.length)} notices are more than the ${String(limits.notices)} a slide reads well with. ${split}`,
+      )
+    const words = notices.reduce((total, { text }) => total + wordsIn(text), 0)
+    if (words > limits.words)
+      advise(
+        "notices",
+        "block-words",
+        `the notices have ${String(words)} words in all, and they read best at ${String(limits.words)} or fewer. ${split}`,
+      )
     const keys = keysOf(notices.map(({ heading }) => heading))
     return columnFrame(
       "Disclaimer",

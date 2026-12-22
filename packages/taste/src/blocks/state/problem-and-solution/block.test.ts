@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, styles } from "../../../index.js"
+import { drawnNotes, noted, saysOf } from "../../../testing/drawn-notes.js"
 
 const estimate = doom.measureWith({})
 
@@ -120,30 +121,44 @@ describe("problem and solution", () => {
   it.each([
     ["no pairs", { pairs: [] }, /at least one problem/],
     [
-      "a sixth pair",
+      "a sixth pair, only for its height",
       { pairs: Array.from({ length: 6 }, (_, at) => ({ problem: `P${String(at)}`, solution: `S${String(at)}` })) },
-      /at most 5/,
+      /needs \d+ px of height/,
     ],
     [
       "a problem without its solution",
       { pairs: [{ problem: "Late orders", solution: " " }] },
       /both its problem and the solution/,
     ],
-    ["two problems in one row", { pairs: [{ problem: "Late\nLost", solution: "Track" }] }, /one line/],
-    [
-      "more than seven actions",
-      {
-        pairs: [
-          { problem: "A", solution: "a\nb\nc" },
-          { problem: "B", solution: "d\ne\nf" },
-          { problem: "C", solution: "g\nh" },
-        ],
-      },
-      /8 actions/,
-    ],
-  ])("refuses %s with advice, naming the pairs", (_, props, advice) => {
+  ])("refuses %s with advice", (_, props, advice) => {
     const error = refusal(props)
     expect(error.message).toMatch(advice)
-    expect(error.field).toBe("pairs")
+    expect(error.field).toBe(props.pairs.length > 5 ? "box" : "pairs")
+  })
+
+  it("adds no note to its own sample", () => {
+    expect(drawnNotes("problem-and-solution", {}).notes).toEqual([])
+  })
+
+  it.each([
+    [
+      "two problems in one row",
+      { pairs: [{ problem: "Late\nLost", solution: "Track" }] },
+      [noted("pairs.0.problem", "block-form", "2 problems")],
+    ],
+    [
+      "a fourth action",
+      { pairs: [{ problem: "Late", solution: "a\nb\nc\nd" }] },
+      [noted("pairs.0.solution", "block-count", "4 actions")],
+    ],
+    [
+      "more than seven actions",
+      { pairs: [{ problem: "A", solution: "a\nb\nc\nd\ne\nf\ng\nh" }] },
+      [noted("pairs.0.solution", "block-count", "8 actions"), noted("pairs", "block-count", "8 actions in all")],
+    ],
+  ])("notes %s and draws it", (_, props, expected) => {
+    const { notes, problems } = drawnNotes("problem-and-solution", props)
+    expect(saysOf(notes, expected)).toEqual(expected)
+    expect(problems).toEqual([])
   })
 })

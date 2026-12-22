@@ -1,4 +1,4 @@
-import { BlockPropertyError, counts, filled } from "../../../tree/index.js"
+import { advise, counts, filled } from "../../../tree/index.js"
 import { originBox } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
@@ -33,14 +33,16 @@ export const headlineNumber = defineBlock({
   variants: [],
   build: ({ value, words }, kit) => {
     if (!digit.test(value))
-      throw new BlockPropertyError(
+      advise(
         "value",
-        "headline-number: value is the figure the title claims, with a digit, such as $654B or 90%. A title that claims no number needs no headline number.",
+        "block-form",
+        "the value has no digit, and this block reads best with the figure the title claims, such as $654B or 90%. A title that claims no number needs no headline number.",
       )
     if (wordsIn(words) > most.words)
-      throw new BlockPropertyError(
+      advise(
         "words",
-        "headline-number: words say what the figure counts in twenty words at most. Move the rest to the exhibit's subtitle or a footnote.",
+        "block-words",
+        `the line under the figure has ${String(wordsIn(words))} words, and it reads best at ${String(most.words)} or fewer. Say what the figure counts, and move the rest to the exhibit's subtitle or a footnote.`,
       )
     return kit.part(
       "tile",
