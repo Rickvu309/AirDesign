@@ -25,7 +25,7 @@ import { commitOf, gitHistory, runReplay, sidesOf } from "./replay.ts"
 import { physical, runners } from "./runner.ts"
 import { removeLeftFolders } from "./scratch.ts"
 import { tally, type Tally } from "./tally.ts"
-import { loadTask, pickArms, SetupError, type Task } from "./task.ts"
+import { loadTask, pickArms, SetupError, type Task, withModel } from "./task.ts"
 import {
   checkFolder,
   lockFolder,
@@ -81,6 +81,7 @@ options:
   --retry-wait <s>     seconds before a rerun, times the try number (default 30)
   --dry-run            print the plan and write nothing
   --briefs a,b         run only these briefs of a task that has briefs
+  --model <id>         run every arm on this model in place of the task's own
   --cap <usd>          judge: the most it may spend on judges, its ledger included; it stops before a call would pass it
   --refs <dir>         judge: a folder of reference pictures named <brief>.png, kept outside the repository
   --dry, --dry-run     judge: write the pairs and print the planned calls and cost, asking no model
@@ -112,6 +113,7 @@ const parse = (args: readonly string[]) =>
       refs: { type: "string" },
       dry: { type: "boolean", default: false },
       briefs: { type: "string" },
+      model: { type: "string" },
       base: { type: "string" },
       head: { type: "string" },
       pr: { type: "string" },
@@ -184,7 +186,7 @@ const start = async (
   now: Clock,
   wiped: readonly string[],
 ): Promise<number> => {
-  const task = loadTask(path.resolve(cwd, target))
+  const task = withModel(loadTask(path.resolve(cwd, target)), values.model)
   const runs = count(values.runs, "--runs", 1)
   const names =
     command === "run"
@@ -207,7 +209,7 @@ const start = async (
           plain.map((group) => ({ ...group, label: `${brief}-${group.label}`, brief })),
         )
   const folder = path.resolve(cwd, values.out ?? path.join(".trial", `${task.name}-${stamp()}`))
-  const flag = `${command === "run" ? `--arms ${names.join(",")}` : `--arm ${names[0]}`}${values.briefs === undefined ? "" : ` --briefs ${values.briefs}`}`
+  const flag = `${command === "run" ? `--arms ${names.join(",")}` : `--arm ${names[0]}`}${values.briefs === undefined ? "" : ` --briefs ${values.briefs}`}${values.model === undefined ? "" : ` --model ${values.model}`}`
   const plan = makePlan(
     command,
     task,
