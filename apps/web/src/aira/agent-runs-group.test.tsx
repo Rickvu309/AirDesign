@@ -25,7 +25,6 @@ for (const [name, value] of Object.entries({
 
 const { createRoot } = await import("react-dom/client")
 const { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } = await import("@/components/ui/dropdown-menu")
-const { editingWindow } = await import("@/editing/editing-now")
 const { useEditingNow } = await import("@/editing/use-editing-now")
 const { AgentRunsGroup } = await import("@/aira/agent-runs-group")
 const { agentRunRead, agentRunsCopy, redoBlocked } = await import("@/copy/agent-runs-copy")
@@ -199,7 +198,7 @@ it("offers Undo on every run an agent left running once it has been quiet, and t
     for (const run of calls) await act(async () => deck.set(ran(deck.view(), run, "Claude Code", other)))
     const shown = (run: string) => page().querySelector(`[data-agent-run="${run}"]`)?.textContent
     for (const run of calls) expect(shown(run)).toContain(agentRunsCopy.editing)
-    await act(async () => vi.advanceTimersByTimeAsync(editingWindow))
+    await act(async () => vi.advanceTimersByTimeAsync(31_000))
     for (const run of calls) {
       expect(deck.view().runs.get(run)?.phase).toBe("running")
       expect(shown(run)).toContain("Changed 1 slide")
