@@ -79,13 +79,15 @@ export function looks(scope: Scope, bounds: Box, placed: Placed) {
   const { style } = scope
   const paintScope = {
     ids: scope.doc.ids,
+    sheet: scope.doc.sheet,
+    viewport: scope.doc.viewport,
     skip: (note: string) => skip(scope, note),
     bounds,
     matrix: scope.matrix,
     placed,
   }
-  const fills = paintsOf(style.fill, style["fill-opacity"], style, paintScope)
-  const strokes = paintsOf(style.stroke, style["stroke-opacity"], style, paintScope)
+  const fills = paintsOf(style, "fill", paintScope)
+  const strokes = paintsOf(style, "stroke", paintScope)
   const width =
     (lengthOf(style["stroke-width"], Math.hypot(scope.doc.viewport.w, scope.doc.viewport.h) / Math.SQRT2) ?? 1) *
     weightScale(scope.matrix)
@@ -240,6 +242,7 @@ const silent = new Set([
   "style",
   "linearGradient",
   "radialGradient",
+  "pattern",
   "clipPath",
   "symbol",
   "script",
