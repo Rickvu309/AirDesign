@@ -11,7 +11,8 @@ import {
   type Matrix,
   type Point,
 } from "./svg-read.js"
-import { childrenOf, frameOf, moved, named, skip, type Layer, type Scope } from "./svg-layers.js"
+import { childrenOf, frameOf, named, skip, type Layer, type Scope } from "./svg-layers.js"
+import { moved } from "./svg-shapes.js"
 import { inlined, offset } from "./svg-use.js"
 import { pieces, type Segment } from "./vector-path.js"
 
