@@ -1,6 +1,8 @@
 import { execFileSync } from "node:child_process"
+import { createHash, randomBytes } from "node:crypto"
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import path from "node:path"
+import { oauthRoutes } from "../../../../packages/catalog/src/oauth-routes.ts"
 
 const verify = ".agents/skills/verify-airdesign/bin/verify-airdesign.mjs"
 
@@ -38,8 +40,57 @@ export const checkoutOf = (trialFolder: string, arm: string): string => path.joi
 
 export const sessionFileOf = (workspace: string): string => path.join(workspace, "..", "session.json")
 
-export const mcpConfig = (origin: string, cookie: string): string =>
-  `${JSON.stringify({ mcpServers: { airdesign: { type: "http", url: `${origin}/mcp`, headers: { cookie } } } }, null, 2)}\n`
+export const mcpConfig = (origin: string, token: string): string =>
+  `${JSON.stringify({ mcpServers: { airdesign: { type: "http", url: `${origin}/mcp`, headers: { authorization: `Bearer ${token}` } } } }, null, 2)}\n`
+
+const answerOf = async (response: Response, step: string): Promise<Record<string, unknown>> => {
+  if (!response.ok) throw new Error(`the stack answered ${response.status} when the agent tried to ${step}`)
+  return (await response.json()) as Record<string, unknown>
+}
+
+export const connectAgent = async (origin: string, cookie: string): Promise<string> => {
+  const post = (at: string, body: unknown, step: string) =>
+    fetch(`${origin}${at}`, {
+      method: "POST",
+      headers: { "content-type": "application/json", cookie },
+      body: JSON.stringify(body),
+    }).then((response) => answerOf(response, step))
+  const redirect_uri = "http://localhost/callback"
+  const verifier = randomBytes(32).toString("base64url")
+  const { resource } = await answerOf(await fetch(`${origin}/.well-known/oauth-protected-resource`), "read its address")
+  const { client_id } = await post(
+    oauthRoutes.register.path,
+    { client_name: "Claude Code", redirect_uris: [redirect_uri] },
+    "register",
+  )
+  const { redirect } = await post(
+    oauthRoutes.approve.path,
+    {
+      client_id,
+      redirect_uri,
+      code_challenge: createHash("sha256").update(verifier).digest("base64url"),
+      code_challenge_method: "S256",
+      resource,
+    },
+    "get approval",
+  )
+  const code = new URL(String(redirect)).searchParams.get("code") ?? ""
+  const pairs = {
+    grant_type: "authorization_code",
+    code,
+    code_verifier: verifier,
+    client_id: String(client_id),
+    redirect_uri,
+    resource: String(resource),
+  }
+  const response = await fetch(`${origin}${oauthRoutes.token.path}`, {
+    method: "POST",
+    body: new URLSearchParams(pairs),
+  })
+  const { access_token: token } = await answerOf(response, "get a token")
+  if (typeof token !== "string" || token === "") throw new Error("the stack gave the agent no token")
+  return token
+}
 
 export const projectSettings = `${JSON.stringify({ enableAllProjectMcpServers: true, enabledMcpjsonServers: ["airdesign"] }, null, 2)}\n`
 
@@ -95,7 +146,9 @@ const up = async (): Promise<void> => {
   writeFileSync(session, `${JSON.stringify({ stack, origin, checkout })}\n`, { mode: 0o600 })
   const { cookie = "" } = lastJson(run(process.execPath, [verify, "sign-in", stack], checkout))
   writeFileSync(session, `${JSON.stringify({ stack, origin, checkout, cookie })}\n`, { mode: 0o600 })
-  writeFileSync(path.join(workspace, ".mcp.json"), mcpConfig(origin, cookie), { mode: 0o600 })
+  writeFileSync(path.join(workspace, ".mcp.json"), mcpConfig(origin, await connectAgent(origin, cookie)), {
+    mode: 0o600,
+  })
   mkdirSync(path.join(workspace, ".claude"), { recursive: true })
   writeFileSync(path.join(workspace, ".claude", "settings.local.json"), projectSettings)
   const head = run("git", ["rev-parse", "HEAD"], checkout).trim()
