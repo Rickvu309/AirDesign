@@ -70,7 +70,16 @@ export {
   plotPart,
   rowFrame,
 } from "./block-tree.js"
-export { type BlockNote, type BlockNoteCode, advise, blockNoteCodes, notesOf } from "./block-notes.js"
+export {
+  type BlockNote,
+  type BlockNoteCode,
+  advise,
+  blockNoteCodes,
+  noteKey,
+  noted,
+  notesKept,
+  notesOf,
+} from "./block-notes.js"
 export { eventOf, processKinds } from "./bpmn-kinds.js"
 export {
   BuildBudgetError,

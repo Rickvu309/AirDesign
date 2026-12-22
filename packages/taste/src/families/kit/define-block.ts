@@ -4,6 +4,8 @@ import {
   type Schema,
   type Values,
   layerMade,
+  noteKey,
+  noted,
   oneDrawing,
   readProps,
   sentRefusal,
@@ -191,7 +193,7 @@ export function defineBlock<const S extends Schema, const F extends string = "de
     layerMade()
     const props = read(raw)
     const draw = (given: Values<S>) => definition.build(given, kit, form as F, width, height)
-    const drawn = named(raw, props, draw)
+    const drawn = noted(noteKey(definition.name, props), () => named(raw, props, draw))
     if (drawn.type !== "frame") throw new Error(`${definition.name}: a block's root is a frame`)
     checkLayout(drawn)
     const { props: placed = {} } = drawn

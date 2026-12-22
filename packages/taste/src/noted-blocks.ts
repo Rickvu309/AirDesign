@@ -1,6 +1,6 @@
 import { type Doom, type NodeId, type Props, deckOf, descendantsOf, propOf } from "@airdesign/doom"
 
-import { BlockPropertyError, type BlockNote, notesOf, withinBudget } from "./tree/index.js"
+import { BlockPropertyError, type BlockNote, noteKey, notesKept, notesOf, withinBudget } from "./tree/index.js"
 import { definitionNamed } from "./catalog/index.js"
 import { savedProps } from "./catalog/block-lookup.js"
 import { kitFor } from "./parts/index.js"
@@ -14,6 +14,8 @@ type Held = { readonly look: Look; readonly notes: readonly BlockNote[] }
 const held = new WeakMap<Props["origin"], Held>()
 
 function notesAt(origin: Props["origin"], look: Look): readonly BlockNote[] {
+  const built = notesKept(noteKey(origin.block, origin.props))
+  if (built !== undefined) return built
   const known = held.get(origin)
   if (known?.look.theme === look.theme && known.look.size === look.size && known.look.values === look.values)
     return known.notes

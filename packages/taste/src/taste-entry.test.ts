@@ -18,6 +18,8 @@ describe("the taste entry", () => {
       "bare",
       "baseStyleOf",
       "block",
+      "blockNoteCodes",
+      "blockNotes",
       "blockOf",
       "blocks",
       "brandColor",
