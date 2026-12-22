@@ -170,6 +170,7 @@ ellipsePath
 embeddedPng
 embeddedPngLimits
 emptyDoom
+estimateAdvance
 expand
 familyOf
 firstPiece
@@ -213,6 +214,7 @@ leaks
 leavingRoots
 limits
 lineArrowheads
+lineBaseline
 lineIcon
 liveClone
 liveRuns
