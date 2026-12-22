@@ -72,7 +72,7 @@ for (const pairing of ["two agents", "Aira and an agent"] as const) {
       expect(fenced.body.refusal).toBe("run-fenced")
     })
 
-    it("neither writes into nor stops the other's run, and each one's next start closes only its own", async () => {
+    it("neither writes into nor stops the other's run, and a start leaves every run open, its own agent's too", async () => {
       const owner = await account()
       const [first, second] = await pair(owner)
       const start = await made(first)
@@ -102,7 +102,7 @@ for (const pairing of ["two agents", "Aira and an agent"] as const) {
         runId: a.body.runId,
         script: scriptOf([text(start.slide, "old run")]),
       })
-      expect(old.body.refusal).toBe("run-fenced")
+      expect(old.ok, old.said).toBe(true)
       const kept = await second.call("execute", {
         deck: start.deck,
         runId: b.body.runId,
