@@ -161,6 +161,7 @@ export const sample: Readonly<Record<string, unknown>> = {
   wrap: true,
   sizing: { w: "fill" },
   cell: { row: 0, col: 1 },
+  detach: true,
 }
 
 export const reach: Readonly<Record<string, Entry>> = {
@@ -180,11 +181,7 @@ export const reach: Readonly<Record<string, Entry>> = {
   "panel:textFill.value": { agent: "update.color", writes: "text", on: "words", props: ["text"] },
   "panel:textFill.value#tint": { agent: "update.color", writes: "text", on: "words", props: ["text"] },
   "panel:appearance.opacity": { agent: "update.opacity", writes: "opacity", on: "card", props: ["opacity"] },
-  "menu:detach-block": {
-    owed: "an agent detaches a block only by editing a layer inside it; no word detaches it whole",
-    probe: { op: "update", target: "a:1", detach: true },
-    props: ["origin"],
-  },
+  "menu:detach-block": { agent: "update.detach", props: ["origin"] },
   "panel:fills.paint": { agent: "update.fill", writes: "fills", on: "card", props: ["fills"] },
   "panel:fills.paint#gradient": { agent: "update.fill", writes: "fills", on: "card", props: ["fills"] },
   "panel:border.border": { agent: "update.dash", writes: "stroke", on: "card", props: ["strokes", "stroke"] },
@@ -306,6 +303,7 @@ export const reach: Readonly<Record<string, Entry>> = {
   "menu:skip-slide": { agent: "update.skipped", writes: "skipped", on: "slide", props: ["skipped"] },
   "panel:text.alignV": { agent: "update.alignV", writes: "text", on: "card", props: ["text"] },
   "panel:remove-auto-layout": { agent: "update.layout", props: ["layout"] },
+  "panel:remove-auto-layout#detach": { agent: "update.detach", props: ["origin"] },
   "panel:show-hidden": { agent: "update.hidden", writes: "hidden", on: "card", props: ["hidden"] },
   "panel:name": { agent: "update.name", writes: "name", on: "card", props: ["name"] },
   "actions:icon": { agent: "insert.icon", props: ["geometry"] },
