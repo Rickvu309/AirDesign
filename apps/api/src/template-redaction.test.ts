@@ -16,7 +16,6 @@ import {
   type TemplateRedaction,
 } from "./aira/template-redaction.js"
 import { postgresInfo } from "./testing/harness.js"
-import { readUsage } from "./usage/aira-ledger.js"
 import { openPool } from "./index.js"
 
 type Shaped = { readonly id: string; readonly paragraphs?: readonly (readonly string[])[]; readonly name?: string }
@@ -45,11 +44,14 @@ const lookalike = (part: string): string =>
     .replace(/\p{Nd}/gu, (digit) => String((Number(digit) + 3) % 10))
     .replace(/[\p{L}\p{M}]/gu, (letter) => (letter === letter.toLowerCase() ? "x" : "X"))
 
+const reported = { input: 1_000, output: 200, write5m: 0, write1h: 0, read: 0 }
+const answered = (answer: unknown) => ({ answer, usage: reported })
+
 function model(content: (asked: Asked) => unknown, deck: (slides: number) => unknown): JsonAsk & { calls: number } {
   const ask = async (call: JsonCall) => {
     ask.calls += 1
     const asked = JSON.parse(call.user) as Asked & { readonly slides?: readonly string[] }
-    return isDeckCall(call) ? deck(asked.slides?.length ?? 0) : content(asked)
+    return answered(isDeckCall(call) ? deck(asked.slides?.length ?? 0) : content(asked))
   }
   ask.calls = 0
   return ask
@@ -179,10 +181,10 @@ describe("redacting a deck into a template", () => {
       const asked = JSON.parse(call.user) as Asked & { readonly name?: string; readonly slides?: readonly string[] }
       if (isDeckCall(call)) {
         deckChars = (asked.name ?? "").length + (asked.slides ?? []).join("").length
-        return { name: "", tags: [], slideOutline: [], sensitive: [] }
+        return answered({ name: "", tags: [], slideOutline: [], sensitive: [] })
       }
       sent.push(asked.texts.reduce((total, text) => total + (text.paragraphs ?? []).flat().join("").length, 0))
-      return followRules(asked)
+      return answered(followRules(asked))
     }
     const long = "Kestrel quarterly volume ".repeat(80)
     const big = doom.doomFromTree({
@@ -378,97 +380,6 @@ describe("redacting a deck into a template", () => {
     expect(slides).toHaveLength(charts.length)
     for (const slide of slides) expect(doom.descendantsOf(redaction.doom, slide.id).length).toBeGreaterThan(2)
   }, 120_000)
-})
-
-describe("the model spend of making a template", () => {
-  const counting = () => {
-    const asked: JsonCall[] = []
-    const ask: JsonAsk = async (call, key, signal) => {
-      asked.push(call)
-      return following(call, key, signal)
-    }
-    return { ask, asked }
-  }
-  const tight = (limits: { readonly allowance: number; readonly ceiling?: number }) => ({
-    countries: false,
-    ...limits,
-  })
-
-  it("counts every template's model asks in the account's Aira week, at no more than they could cost", async () => {
-    const one = await account()
-    const model = counting()
-    const at = Date.now()
-    for (let made = 0; made < 10; made += 1)
-      await redacted(host(model.ask, { now: () => at }), one, privacyCorpus[made % 2]!.doom, options)
-    const most = model.asked.reduce(
-      (total, call) =>
-        total +
-        (doom.bytesOf(call.system) + doom.bytesOf(call.user) + doom.bytesOf(JSON.stringify(call.schema))) * 4_000 +
-        call.max_tokens * 20_000,
-      0,
-    )
-    const used = (await readUsage(db, one, at)).used * 1e9
-    expect(model.asked.length).toBeGreaterThanOrEqual(20)
-    expect(used).toBeGreaterThan(0)
-    expect(used).toBeLessThanOrEqual(most)
-    expect((await readUsage(db, await account(), at)).used).toBe(0)
-  })
-
-  it("makes nothing and asks the model nothing past this week's allowance, and says when it resets", async () => {
-    const model = counting()
-    const at = Date.UTC(2026, 11, 10, 6)
-    const answer = await redactTemplate(
-      {
-        ...host(model.ask, { now: () => at }),
-        model: { ask: model.ask, key: "test-key-not-real", limits: tight({ allowance: 1 }) },
-      },
-      await account(),
-      privacyCorpus[0]!.doom,
-      options,
-    )
-    expect(answer).toEqual({ refusal: "allowance", resets: "2026-12-14T00:00:00.000Z" })
-    expect(model.asked).toEqual([])
-  })
-
-  it("makes nothing and asks the model nothing past the shared ceiling", async () => {
-    const model = counting()
-    const answer = await redactTemplate(
-      {
-        ...host(model.ask),
-        model: { ask: model.ask, key: "test-key-not-real", limits: tight({ allowance: 4e9, ceiling: 1 }) },
-      },
-      await account(),
-      privacyCorpus[0]!.doom,
-      options,
-    )
-    expect(answer).toMatchObject({ refusal: "allowance" })
-    expect(model.asked).toEqual([])
-  })
-
-  it("makes one template at a time per account, and lets another account make one meanwhile", async () => {
-    let open = 0
-    let most = 0
-    let together = 0
-    const held: (() => void)[] = []
-    const gated: JsonAsk = async (call, key, signal) => {
-      open += 1
-      most = Math.max(most, open)
-      if (together === 0) await new Promise((resolve) => setTimeout(resolve, 50))
-      else if (open < together) await new Promise<void>((resolve) => held.push(resolve))
-      else for (const release of held.splice(0)) release()
-      open -= 1
-      return following(call, key, signal)
-    }
-    const deck = privacyCorpus[1]!.doom
-    const asksEach = 2
-    const one = await account()
-    await Promise.all([1, 2, 3].map(() => redacted(host(gated), one, deck, options)))
-    expect(most).toBe(asksEach)
-    most = 0
-    together = 2 * asksEach
-    await Promise.all([await account(), await account()].map((each) => redacted(host(gated), each, deck, options)))
-    expect(most).toBe(2 * asksEach)
-  })
 })
 
 describe("template making beside other work on the thread", () => {

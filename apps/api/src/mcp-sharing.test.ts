@@ -248,7 +248,7 @@ describe("making a template past this week's Aira limit", () => {
         },
         json: async () => {
           asked += 1
-          return undefined
+          return { answer: undefined, usage: { input: 0, output: 0, write5m: 0, write1h: 0, read: 0 } }
         },
       },
     })

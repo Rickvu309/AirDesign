@@ -1,15 +1,51 @@
 export const allowance = 4_000_000_000
 const searchFee = 10_000_000
 
-const listPrice = {
+type Tokens = {
+  readonly input: number
+  readonly output: number
+  readonly write5m: number
+  readonly write1h: number
+  readonly read: number
+}
+
+const listPrice: Tokens = {
   input: 4_000,
   output: 20_000,
   write5m: 5_000,
   write1h: 8_000,
   read: 200,
-} as const
+}
 
-const promptPrice = Math.max(listPrice.input, listPrice.write5m, listPrice.read)
+const haikuPrice: Tokens = { input: 100, output: 500, write5m: 125, write1h: 200, read: 10 }
+const haikuLongPrice: Tokens = { input: 500, output: 2_500, write5m: 625, write1h: 1_000, read: 50 }
+const haikuLongPrompt = 100_000
+
+const promptPriceOf = (price: Tokens) => Math.max(price.input, price.write5m, price.read)
+const promptPrice = promptPriceOf(listPrice)
+
+function priceOf(model: string, prompt: number): Tokens {
+  if (model !== "claude-haiku-5-5") return listPrice
+  return prompt > haikuLongPrompt ? haikuLongPrice : haikuPrice
+}
+
+const costOf = (tokens: Tokens, price: Tokens): number =>
+  tokens.input * price.input +
+  tokens.output * price.output +
+  tokens.write5m * price.write5m +
+  tokens.write1h * price.write1h +
+  tokens.read * price.read
+
+export type Asked = Tokens
+
+export function askCeiling(model: string, prompt: number, maxTokens: number): number {
+  const price = priceOf(model, prompt)
+  return prompt * promptPriceOf(price) + maxTokens * price.output
+}
+
+export function askCost(model: string, asked: Asked): number {
+  return costOf(asked, priceOf(model, asked.input + asked.write5m + asked.write1h + asked.read))
+}
 
 type OpenTurn = {
   readonly turn: string
@@ -23,19 +59,14 @@ export type Ledger = {
   readonly outside: number
 }
 
-type Counted = {
+type Counted = Tokens & {
   readonly id: string
-  readonly input: number
-  readonly output: number
-  readonly write5m: number
-  readonly write1h: number
-  readonly read: number
   readonly search: number
   readonly searchOn: boolean
   readonly usOnly: boolean
 }
 
-export type Charge = Omit<Counted, "id">
+type Charge = Omit<Counted, "id">
 
 export type Command =
   | {
@@ -50,7 +81,7 @@ export type Command =
     }
   | ({ readonly command: "settle" } & Counted)
   | ({ readonly command: "stop" } & Counted)
-  | ({ readonly command: "charge" } & Charge)
+  | { readonly command: "charge"; readonly cost: number }
   | { readonly command: "release"; readonly id: string }
   | { readonly command: "monday" }
   | { readonly command: "outside" }
@@ -81,13 +112,7 @@ function reserveCeiling(command: Extract<Command, { command: "reserve" }>): numb
 }
 
 export function chargeOf(command: Charge): number {
-  const tokens =
-    command.input * listPrice.input +
-    command.output * listPrice.output +
-    command.write5m * listPrice.write5m +
-    command.write1h * listPrice.write1h +
-    command.read * listPrice.read
-  return inference(tokens, command.usOnly) + searchCharge(command.search, command.searchOn)
+  return inference(costOf(command, listPrice), command.usOnly) + searchCharge(command.search, command.searchOn)
 }
 
 function refused(ledger: Ledger): UsageResult {
@@ -112,7 +137,7 @@ export function usage(ledger: Ledger, command: Command, cap: number = allowance)
   }
   if (command.command === "charge") {
     const room = Math.max(0, cap - ledger.spent - (ledger.open?.hold ?? 0))
-    return accepted({ ...ledger, spent: ledger.spent + Math.min(chargeOf(command), room) })
+    return accepted({ ...ledger, spent: ledger.spent + Math.min(command.cost, room) })
   }
   if (command.command === "release") {
     if (ledger.open?.turn !== command.id) return refused(ledger)
