@@ -96,7 +96,7 @@ const madeAt = (email: string, at: Date | "-infinity") =>
 const established = (email: string) => madeAt(email, "-infinity")
 
 const heldCeiling =
-  (bytesOf(airaSystem(deck)) + bytesOf(JSON.stringify(airaTools)) + bytesOf(JSON.stringify(asked)) + 64) * 4_000 +
+  (bytesOf(airaSystem(deck)) + bytesOf(JSON.stringify(airaTools)) + bytesOf(JSON.stringify(asked)) + 64) * 5_000 +
   airaMaxTokens * 20_000
 
 const hashed = (value: string) => createHash("sha256").update(value).digest("hex")

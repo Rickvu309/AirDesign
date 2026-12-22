@@ -18,7 +18,7 @@ export const airaScreenshotCap = 10
 export const airaScreenshotBytes = 730_000
 export const screenshotNotFitted =
   "This slide's screenshot did not fit in one turn. Ask for a screenshot of this slide alone to see it."
-export const screenshotTokenCeiling = 1_600
+export const screenshotTokenCeiling = 4_784
 export const screenshotLeftOut = "A screenshot was here. Ask for a screenshot again to see the slide now."
 
 export type TextBlock = { readonly type: "text"; readonly text: string }

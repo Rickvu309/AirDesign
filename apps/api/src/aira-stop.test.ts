@@ -169,7 +169,7 @@ async function closedAt(email: string, spent: number, outcome: string): Promise<
 
 function reserveOf(): number {
   const input = bytesOf(airaSystem(deck)) + bytesOf(JSON.stringify(airaTools)) + bytesOf(JSON.stringify(asked)) + 64
-  return input * 4_000 + airaMaxTokens * 20_000
+  return input * 5_000 + airaMaxTokens * 20_000
 }
 
 describe("a person who leaves a turn stops its model call and pays for what it could have used", () => {

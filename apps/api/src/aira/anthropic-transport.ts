@@ -1,7 +1,7 @@
 import type { ModelInput, ModelTool } from "@airdesign/catalog"
 import Anthropic from "@anthropic-ai/sdk"
 
-import type { ModelCall, ModelOpen, Transport } from "./aira.js"
+import type { ModelCall, ModelOpen, TokenCount, Transport } from "./aira.js"
 
 type Block = Exclude<ModelInput["content"], string>[number]
 
@@ -144,5 +144,20 @@ export function anthropicJson(baseURL?: string): JsonAsk {
     } catch {
       return undefined
     }
+  }
+}
+
+const countWait = 5_000
+
+export function anthropicCount(baseURL?: string): TokenCount {
+  const clientOf = clientsFor(baseURL)
+  return async (call, key, signal) => {
+    const { max_tokens: _maxTokens, metadata: _metadata, stream: _stream, ...counted } = anthropicRequest(call)
+    return clientOf(key)
+      .messages.countTokens(counted, { signal, timeout: countWait })
+      .then(
+        ({ input_tokens }) => input_tokens,
+        () => undefined,
+      )
   }
 }

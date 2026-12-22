@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs"
 import { isDeepStrictEqual } from "node:util"
 
-import type { ModelCall, ModelOpen, Transport } from "../aira/aira.js"
+import type { ModelCall, ModelOpen, TokenCount, Transport } from "../aira/aira.js"
 
 export type Script = {
   readonly name: string
@@ -54,6 +54,8 @@ function filled(text: string, fill: Readonly<Record<string, string>>): string {
 
 export class Replay {
   readonly calls: Recorded[] = []
+  readonly counted: Recorded[] = []
+  private tokens: number | undefined
   private scripts: readonly Script[] = [{ name: "turn.sse" }]
   private reach: (() => void) | undefined
   private opened: Promise<void> = Promise.resolve()
@@ -79,6 +81,15 @@ export class Replay {
 
   release(): void {
     this.open()
+  }
+
+  countAs(tokens: number | undefined): void {
+    this.tokens = tokens
+  }
+
+  readonly count: TokenCount = async (call, key, signal) => {
+    this.counted.push({ call, key, signal })
+    return this.tokens
   }
 
   readonly transport: Transport = async (call, key, signal) => {

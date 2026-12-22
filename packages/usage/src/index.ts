@@ -9,6 +9,8 @@ const listPrice = {
   read: 200,
 } as const
 
+const promptPrice = Math.max(listPrice.input, listPrice.write5m, listPrice.read)
+
 type OpenTurn = {
   readonly turn: string
   readonly hold: number
@@ -74,7 +76,7 @@ function searchCharge(search: number, searchOn: boolean): number {
 
 function reserveCeiling(command: Extract<Command, { command: "reserve" }>): number {
   const tokens =
-    command.input * listPrice.input + command.maxTokens * listPrice.output + command.coldPrefix * listPrice.write1h
+    command.input * promptPrice + command.maxTokens * listPrice.output + command.coldPrefix * listPrice.write1h
   return inference(tokens, command.usOnly) + searchCharge(command.search, command.searchOn)
 }
 
