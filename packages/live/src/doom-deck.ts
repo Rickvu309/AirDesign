@@ -338,8 +338,10 @@ export function connected(
         continue
       }
       const aside = setAsideBy(answer)
-      if (aside !== undefined) drop(once, aside)
-      else if (refusal === "stale" || refusal === "server") return link.failed(once, refusal, true)
+      if (aside !== undefined) {
+        await catchUp().catch(() => undefined)
+        drop(once, aside)
+      } else if (refusal === "stale" || refusal === "server") return link.failed(once, refusal, true)
       else if (refusal === "owner") {
         const access = await since({ deck, rev: server.rev }).catch(() => undefined)
         if (access?.ok === false && (access.refusal === "owner" || access.refusal === "deck")) {
@@ -353,7 +355,6 @@ export function connected(
       } else return { ok: false, reason: "blocked", refusal }
       await save({ queue })
       tell()
-      await catchUp().catch(() => undefined)
     }
   }
 

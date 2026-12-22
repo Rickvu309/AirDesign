@@ -60,6 +60,7 @@ Run `pnpm check:specs queued-follow`, then `tests/queued-follow-replay.test.ts`,
 
 - `ShowsWhatLands`: once the tab has caught up, it shows the data the server will hold when its waiting edits have landed.
 - `LastLands`: with no other tab in the way, the person's last data change lands and nobody is told of a refusal.
+- The person is told of a refusal only once the tab holds the edit that won (`Send` does both in one step), so saving again lands (`packages/live/src/doom-refused-retry.test.ts`).
 - `Agreed`: once the queue is empty, the tab shows what the server holds.
 
 The tab shows a waiting edit per field (`appliedOn`). A field whose base gives later edits their meaning, such as a block's link, its bindings or a layer's place, shows with the base it is sent with, so the tab shows what the server will hold. A base that names a waiting edit follows it to that edit's place in the view (`followedEdit`); without that, a second waiting data change leaves the screen whenever the tab catches up with an edit elsewhere. A value the person typed or picked, a compare-and-set field such as text or a fill, shows as theirs until the server answers, so their own words never blink out before the refusal notice. An undo or redo the tab works out again before it sends it shows on top (`reworks`).

@@ -97,6 +97,13 @@ async function replay(route: readonly Edge[]) {
     if ("refused" in writes) throw new Error(JSON.stringify(writes))
     expect(deck.push(writes.writes).ok).toBe(true)
   }
+  const known: number[] = []
+  let heard = 0
+  person.subscribe(() => {
+    const told = person.notices().length
+    if (told > heard) known.push(writerOf(person.server(), root))
+    heard = told
+  })
   let made = 0
   let recoloured = false
   let renamed = false
@@ -124,6 +131,7 @@ async function replay(route: readonly Edge[]) {
     } else throw new Error(`no step for ${action}`)
   }
 
+  expect(known.filter((writer) => writer !== 3)).toEqual([])
   const stored = await remote.open({ deck: person.deck })
   if (!stored.ok) throw new Error(JSON.stringify(stored))
   return {
