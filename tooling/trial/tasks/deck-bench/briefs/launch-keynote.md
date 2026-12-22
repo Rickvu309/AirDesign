@@ -1,0 +1,1 @@
+Make a keynote launching Lumen 2, a desk lamp that tunes its colour to the hour. Battery lasts 40 hours, it charges in 90 minutes, it ships on 3 March for $149. Audience: Press and customers in a hall.

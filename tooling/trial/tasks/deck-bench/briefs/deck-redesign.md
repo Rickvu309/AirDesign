@@ -1,0 +1,1 @@
+Redesign this deck so it looks consulting grade. Keep every number and claim: revenue $12M, 3 regions, 85% renewal, hiring 24 engineers. Fix crowded slides and make the story clear. Audience: The deck's owner, presenting it next week.

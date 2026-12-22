@@ -47,7 +47,7 @@ export const askWith =
     const place = { workspace: folder, state, home, tmp, parent: parentEnv(), given: {} }
     const judge: Task = {
       ...task,
-      prompt: picturePrompt,
+      prompt: task.pictureQuestion ?? picturePrompt,
       agent: {
         ...task.agent,
         model: call.model,

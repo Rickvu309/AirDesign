@@ -1,0 +1,1 @@
+Make a seed pitch for Docklight, software that books dock doors for mid-size warehouses. Trucks wait 2.4 hours on average at the dock; pilots cut that to 38 minutes. 14 warehouses pay $1,800 a month. We are raising $3M to reach 120 warehouses. Audience: Seed investors deciding in one meeting.

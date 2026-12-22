@@ -62,4 +62,17 @@ pnpm trial show ~/trials/exhibit-main
 
 `--cap` is required. `judge` stops before the next call would pass it, counting every cost in the ledger it keeps in the trial folder. Each call is charged at least its estimate, before it is made, and one judge at a time holds the folder. `--dry` writes the pairs and prints the planned calls and cost, asking no model. The same command again asks only the calls still unanswered.
 
+## Whole decks
+
+[tasks/deck-bench](tasks/deck-bench/task.json) gives the agent each brief of the deck bench in `packages/agent/src/testing/deck-briefs.ts` and scores the finished deck with `benchDeck`: physics defects apart from advice, layout variety and type scale, survival of an edit, restyle, resize, undo and export, and fit to the brief. Build the scorer once in the repository you run trial from, because every arm is scored by it:
+
+```sh
+pnpm --filter "@airdesign/agent..." build
+pnpm trial run tooling/trial/tasks/deck-bench/task.json --arms main,change --briefs seed-pitch,board-decision --runs 5 --out ~/trials/<name>
+node tooling/trial/tasks/deck-bench/deck.ts report ~/trials/<name>
+pnpm trial judge ~/trials/<name> --cap 25
+```
+
+`report` prints the bench per arm, all briefs together and then each brief; for one arm it sets its odd runs against its even runs. Each run's `slide.jpg` is a contact sheet of the whole deck, and the task's `pictureQuestion` asks the judges about decks, not exhibits.
+
 Keep reference pictures, their sources and any masking outside the repository. The repository is public, so a brief holds no firm, report or typeface name.
