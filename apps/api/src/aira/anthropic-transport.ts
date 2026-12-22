@@ -28,9 +28,19 @@ function cached(block: Anthropic.ContentBlockParam): Anthropic.ContentBlockParam
     : { ...block, cache_control: ephemeral }
 }
 
+function replyCached(messages: Anthropic.MessageParam[]): Anthropic.MessageParam[] {
+  const at = messages.findLastIndex((message) => message.role === "assistant")
+  const reply = messages[at]
+  if (reply?.role !== "assistant" || typeof reply.content === "string") return messages
+  const last = reply.content.findLastIndex((block) => block.type !== "thinking" && block.type !== "redacted_thinking")
+  const block = reply.content[last]
+  if (block === undefined) return messages
+  return messages.with(at, { ...reply, content: reply.content.with(last, cached(block)) })
+}
+
 function runMessages(call: ModelCall, runContext: NonNullable<ModelCall["runContext"]>): Anthropic.MessageParam[] {
   const lastAt = call.messages.length - 1
-  return call.messages.map((message, index) => {
+  const messages = call.messages.map((message, index) => {
     const param = messageParam(message)
     if (param.role !== "user" || (index !== 0 && index !== lastAt)) return param
     const content: Anthropic.ContentBlockParam[] =
@@ -43,6 +53,7 @@ function runMessages(call: ModelCall, runContext: NonNullable<ModelCall["runCont
     }
     return { ...param, content }
   })
+  return replyCached(messages)
 }
 
 export function anthropicRequest(call: ModelCall): Anthropic.MessageCreateParamsStreaming {
@@ -52,7 +63,7 @@ export function anthropicRequest(call: ModelCall): Anthropic.MessageCreateParams
     system: [{ type: "text" as const, text: call.system, cache_control: ephemeral }],
     tools: call.tools.map(toolParam),
     ...(call.runContext === undefined
-      ? { messages: call.messages.map(messageParam), cache_control: ephemeral }
+      ? { messages: replyCached(call.messages.map(messageParam)), cache_control: ephemeral }
       : { messages: runMessages(call, call.runContext) }),
     metadata: { user_id: call.metadata.user_id },
     output_config: { effort: call.output_config.effort },

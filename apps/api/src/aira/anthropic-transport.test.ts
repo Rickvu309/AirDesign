@@ -1,4 +1,4 @@
-import { airaTools, type ModelMessage, type ResultBlock } from "@airdesign/catalog"
+import { airaTools, sentWithoutScreenshots, type ModelMessage, type ResultBlock } from "@airdesign/catalog"
 import { expect, it } from "vitest"
 import { airaSystem, type ModelCall } from "./aira.js"
 import { anthropicRequest } from "./anthropic-transport.js"
@@ -80,4 +80,84 @@ it("caches a Run exchange up to its newest tool result so the next call reads it
     { type: "text", text: "s1 checked again" },
   ])
   expect(later.messages[0]).toEqual(check.messages[0])
+})
+
+type Request = ReturnType<typeof anthropicRequest>
+
+function unmarked(value: unknown): string {
+  return JSON.stringify(value, (key, each: unknown) => (key === "cache_control" ? undefined : each))
+}
+
+function entriesOf(request: Request) {
+  return request.messages.flatMap((message) =>
+    (typeof message.content === "string" ? [{ type: "text" as const, text: message.content }] : message.content).map(
+      (block) => ({ role: message.role, block }),
+    ),
+  )
+}
+
+function markedAt(request: Request): number[] {
+  const entries = entriesOf(request)
+  return entries.flatMap(({ block }, at) =>
+    "cache_control" in block || (request.cache_control !== undefined && at === entries.length - 1) ? [at] : [],
+  )
+}
+
+function prefixAt(request: Request, at: number): string {
+  return unmarked([[request.tools, request.system], entriesOf(request).slice(0, at + 1)])
+}
+
+function written(request: Request): string[] {
+  return [prefixAt(request, -1), ...markedAt(request).map((at) => prefixAt(request, at))]
+}
+
+function readable(request: Request): string[] {
+  const lookback = 20
+  return [
+    prefixAt(request, -1),
+    ...markedAt(request).flatMap((at) =>
+      Array.from({ length: Math.min(lookback, at + 1) }, (_, back) => prefixAt(request, at - back)),
+    ),
+  ]
+}
+
+function through(request: Request, count: number): string {
+  const blocks = request.messages
+    .slice(0, count)
+    .reduce((total, message) => total + (typeof message.content === "string" ? 1 : message.content.length), 0)
+  return unmarked([[request.tools, request.system], entriesOf(request).slice(0, blocks)])
+}
+
+it.each([
+  ["an ordinary chat", undefined],
+  ["a Run", { outline: "Board outline", progress: "s1 done" }],
+])("keeps the history before a screenshot cached for the next call in %s", (_, runContext) => {
+  const image: Extract<ResultBlock, { type: "image" }> = {
+    type: "image",
+    source: { type: "base64", media_type: "image/jpeg", data: "abcd" },
+  }
+  const reply = (id: string): ModelMessage => ({
+    role: "assistant",
+    content: [
+      { type: "thinking", thinking: "", signature: `signed ${id}` },
+      { type: "tool_use", id, name: "airdesign_screenshot", input: { slide: "s:256" } },
+    ],
+  })
+  const answer = (id: string, content: readonly ResultBlock[]): ModelMessage => ({
+    role: "user",
+    content: [{ type: "tool_result", tool_use_id: id, content }],
+  })
+  const text = { type: "text" as const, text: "Slide drawn" }
+  const sent = [first, reply("one"), answer("one", [text]), reply("two"), answer("two", [text, image])]
+  const shot = anthropicRequest({ ...call, messages: sent, ...(runContext === undefined ? {} : { runContext }) })
+  const next = anthropicRequest({
+    ...call,
+    messages: [...sent.map(sentWithoutScreenshots), reply("three"), answer("three", [text])],
+    ...(runContext === undefined ? {} : { runContext: { ...runContext, progress: "s1 checked" } }),
+  })
+  const cachedByShot = new Set(written(shot))
+  const read = readable(next).filter((prefix) => cachedByShot.has(prefix))
+  expect(read).toContain(through(next, 4))
+  expect(through(next, 4)).toBe(through(shot, 4))
+  expect(through(next, 5)).not.toBe(through(shot, 5))
 })
