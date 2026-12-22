@@ -84,10 +84,10 @@ const repeated = () =>
   }).doom
 
 describe("deck briefs", () => {
-  it("covers eight distinct archetypes with audiences, ranges, facts and criteria", () => {
-    expect(deckBriefs).toHaveLength(8)
-    expect(new Set(deckBriefs.map(({ id }) => id)).size).toBe(8)
-    expect(new Set(deckBriefs.map(({ archetype }) => archetype)).size).toBe(8)
+  it("covers nine distinct archetypes with audiences, ranges, facts and criteria", () => {
+    expect(deckBriefs).toHaveLength(9)
+    expect(new Set(deckBriefs.map(({ id }) => id)).size).toBe(9)
+    expect(new Set(deckBriefs.map(({ archetype }) => archetype)).size).toBe(9)
     for (const brief of deckBriefs) {
       expect(brief.audience.length).toBeGreaterThan(0)
       expect(brief.slides.min).toBeGreaterThan(0)
