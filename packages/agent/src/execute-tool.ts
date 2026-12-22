@@ -9,6 +9,7 @@ import { readAnswer } from "./deck-read.js"
 import { wordsAhead } from "./agent-read.js"
 import type { DeckHost, Opened } from "./deck-host.js"
 import { OpRefused, newPlan, opRefusal, runDeckless, runOperation, type Plan } from "./execute-ops.js"
+import { exported } from "./execute-exports.js"
 import type { AccountContext, AccountOperation, Creation } from "./operation.js"
 import { operationOf, verbs, type Verb } from "./verb-fields.js"
 import { landEdit, landedBefore, type Agent, type Landed } from "./land-edit.js"
@@ -415,6 +416,7 @@ async function executeOn(
   const landed = sent
   await marked(crossing, landed)
   const shots = await screenshots(plan, host)
+  const exports = await exported(plan, host)
   const slide = compiled === undefined || shots.shown.length > 0 ? undefined : lastEditedSlide(plan, compiled)
   const rev = landed?.rev ?? opened.rev
   const runId = landed === undefined || landed.unchanged === true ? input.runId : plan.run
@@ -428,6 +430,7 @@ async function executeOn(
     ...(landed === undefined ? [] : problemsNote(landed.problems)),
     ...(runId === undefined ? [] : ["Send runId with your next call, and to airdesign_stop_run when you are done."]),
     ...shots.notes,
+    ...exports.notes,
     ...(kept.cut === undefined ? [] : [kept.cut]),
   ].join(" ")
   const result = withOtherRuns(
@@ -448,6 +451,7 @@ async function executeOn(
       ...(shots.shown.length === 0 ? {} : { screenshots: shots.shown }),
       ...(shots.status === undefined ? {} : { screenshotStatus: shots.status }),
       ...(shots.rev === undefined || shots.rev === rev || shots.shown.length === 0 ? {} : { screenshotRev: shots.rev }),
+      ...(exports.files.length === 0 ? {} : { exports: exports.files }),
       ...(slide === undefined ? {} : { slide }),
     }),
     opened.fold,

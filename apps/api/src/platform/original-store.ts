@@ -10,7 +10,7 @@ export interface OriginalStore {
   write(key: string, bytes: Uint8Array): Promise<boolean>
   copy(from: string, to: string): Promise<boolean>
   upload(key: string, bytes: number): Promise<OriginalUpload>
-  download(key: string): Promise<SignedOriginal>
+  download(key: string, name?: string): Promise<SignedOriginal>
   size(key: string): Promise<number | undefined>
   delete(key: string): Promise<void>
   readonly misnamed?: (fault?: true) => void
@@ -23,3 +23,13 @@ export function originalHeaders(bytes: number): Readonly<Record<string, string>>
 }
 
 export const savedAsFile = { "content-type": "application/octet-stream", "content-disposition": "attachment" } as const
+
+export function savedAs(name: string | undefined): Readonly<Record<keyof typeof savedAsFile, string>> {
+  if (name === undefined) return savedAsFile
+  const plain = name.replace(/[^\x20-\x7e]|["\\%]/gu, "_")
+  const encoded = encodeURIComponent(name).replace(
+    /['()*]/g,
+    (each) => `%${each.charCodeAt(0).toString(16).toUpperCase()}`,
+  )
+  return { ...savedAsFile, "content-disposition": `attachment; filename="${plain}"; filename*=UTF-8''${encoded}` }
+}

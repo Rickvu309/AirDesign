@@ -1,12 +1,11 @@
 import * as doom from "@airdesign/doom"
-import { deckExportRoute } from "@airdesign/catalog"
+import { deckExportRoute, exportBaseName, type ExportFormat } from "@airdesign/catalog"
+import { pptxFile } from "@airdesign/pptx"
 import { fellBackFonts, prepareDoomFonts, shownAsset, SlidePaint, useDoomSlide } from "@airdesign/render"
 import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import { propOf } from "@airdesign/doom"
-import type { ExportFormat } from "@/export/export-choice"
-import { exportBaseName } from "@/export/export-file-name"
-import { downloadPptx, pptxFile } from "@/export/pptx-media"
+import { downloadPptx, sheetPictures } from "@/export/pptx-media"
 import { linkHref, pageAnchor } from "@/export/print-links"
 import { pageRule, printHeight, printWidth } from "@/export/print-page"
 
@@ -246,7 +245,7 @@ export function PrintSheet({
             const page = calls.current.painted.get(id)
             return page === undefined ? [] : [{ id, nodes: page.nodes, background: page.background }]
           })
-          pptxFile(calls.current.view, made, host, calls.current.assetUrl).then(
+          pptxFile(calls.current.view, made, sheetPictures(host, calls.current.assetUrl)).then(
             (bytes) => {
               clearTimeout(failing.current)
               if (!live) return

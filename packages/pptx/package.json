@@ -1,0 +1,30 @@
+{
+  "name": "@airdesign/pptx",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "lint": "oxlint",
+    "typecheck": "tsc -b"
+  },
+  "dependencies": {
+    "@airdesign/doom": "workspace:*",
+    "fflate": "0.8.3"
+  },
+  "devDependencies": {
+    "oxlint": "^1.90.0",
+    "typescript": "catalog:"
+  }
+}

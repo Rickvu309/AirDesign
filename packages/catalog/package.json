@@ -6,6 +6,10 @@
   "type": "module",
   "sideEffects": false,
   "exports": {
+    "./export-file": {
+      "types": "./dist/export-file.d.ts",
+      "import": "./dist/export-file.js"
+    },
     "./icon-names": {
       "types": "./dist/icon-names.d.ts",
       "import": "./dist/icon-names.js"

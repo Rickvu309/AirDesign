@@ -2,6 +2,7 @@ import { airaScreenshotCap } from "@airdesign/catalog"
 
 export const resultChars = 20_000
 export const shotsPerCall = 4
+export const exportsPerCall = 3
 export const foundLines = 400
 export const shownProblems = 10
 export const namedIds = 5

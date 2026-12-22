@@ -1,8 +1,8 @@
 layer: model
 public:
-  runtime: [src/index.ts, src/icon-nodes.ts]
+  runtime: [src/index.ts, src/icon-nodes.ts, src/icon-svg.ts]
 dependencies:
   - packages/doom#runtime
   - packages/doom#testing
-max_public_names: 34
+max_public_names: 38
 max_lines: 2450

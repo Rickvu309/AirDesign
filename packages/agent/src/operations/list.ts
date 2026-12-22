@@ -3,6 +3,7 @@ import { copy } from "./copy.js"
 import { createDeck } from "./create-deck.js"
 import { define } from "./define.js"
 import { draw } from "./draw.js"
+import { exportDeck } from "./export-deck.js"
 import { find } from "./find.js"
 import { findings } from "./findings.js"
 import { floorPlan } from "./floor-plan.js"
@@ -39,6 +40,7 @@ export const operations = {
   createDeck,
   define,
   draw,
+  exportDeck,
   find,
   findings,
   floorPlan,

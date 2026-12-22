@@ -1,10 +1,11 @@
+import { pngName, type ExportFormat } from "@airdesign/catalog"
 import type * as doom from "@airdesign/doom"
 import { fellBackFonts, retryFallenFonts } from "@airdesign/render"
 import { gestureFor } from "@/lib/gestures"
 import { useEffect, useRef, useState } from "react"
-import { chosenSlides, firstChoice, type ExportChoice, type ExportFormat } from "@/export/export-choice"
+import { chosenSlides, firstChoice, type ExportChoice } from "@/export/export-choice"
 import { pagesToPrint } from "@/export/printed-slides"
-import { pngDownload, pngName, saveFile, slidePngs } from "@/export/slide-pngs"
+import { pngDownload, saveFile, slidePngs } from "@/export/slide-pngs"
 import type { LiveView } from "@/lib/doom-slice"
 
 export type ExportTarget = {

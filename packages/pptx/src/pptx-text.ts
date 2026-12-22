@@ -1,5 +1,5 @@
 import type * as doom from "@airdesign/doom"
-import { colorXml, esc, type Emu } from "@/export/pptx-draw"
+import { colorXml, esc, type Emu } from "./pptx-draw.js"
 
 type TextPlace = {
   readonly lines: readonly doom.ResolvedLine[]

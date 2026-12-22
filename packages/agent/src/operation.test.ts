@@ -139,6 +139,7 @@ function stoppingDeck(): OperationContext {
     detached: stop,
     guarded: stop,
     screenshot: stop,
+    exportDeck: stop,
     laid: stop,
     fetches: true,
     images: stop,

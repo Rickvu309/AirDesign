@@ -1,8 +1,6 @@
-import * as doom from "@airdesign/doom"
-import { exportBaseName } from "@/export/export-file-name"
-import { kindXml } from "@/export/pptx-kinds"
-import { writePptx, type PptxSlide } from "@/export/pptx-package"
-import { assetKey, iconKey, type Picture } from "@/export/pptx-slide"
+import { exportBaseName } from "@airdesign/catalog"
+import type * as doom from "@airdesign/doom"
+import type { Picture, PictureSources } from "@airdesign/pptx"
 
 type AssetUrl = (asset: string) => string | undefined
 
@@ -55,11 +53,6 @@ async function assetPicture(url: string): Promise<Picture> {
   return { bytes, type: "png", w, h, ...(svg ? { svg: new Uint8Array(await blob.arrayBuffer()) } : {}) }
 }
 
-function embeddedPicture(bytes: Uint8Array): Picture | null {
-  const size = doom.mediaSize(bytes)
-  return size === null ? null : { bytes, type: "png", w: size.width, h: size.height }
-}
-
 async function iconPicture(svg: string, w: number, h: number): Promise<Picture> {
   const scale = Math.min(iconScale, iconLimit / Math.max(w, h, 1))
   const blob = new Blob([svg], { type: "image/svg+xml" })
@@ -67,52 +60,31 @@ async function iconPicture(svg: string, w: number, h: number): Promise<Picture> 
   return { bytes, type: "png", w: w * scale, h: h * scale, svg: new TextEncoder().encode(svg) }
 }
 
-export async function pptxFile(
-  view: doom.Doom,
-  slides: readonly PptxSlide[],
-  sheet: Element,
-  assetUrl: AssetUrl,
-): Promise<Uint8Array> {
-  const pictures = new Map<string, Picture>()
-  const loads = new Map<string, Promise<Picture | null>>()
+function paintedSvg(sheet: Element, node: doom.Resolved): string | undefined {
+  const art = sheet.querySelector(`[data-print-page] [data-node="${CSS.escape(node.id)}"] svg`)
+  if (art === null) return undefined
+  const copy = art.cloneNode(true) as SVGElement
+  copy.removeAttribute("style")
+  copy.setAttribute("xmlns", "http://www.w3.org/2000/svg")
+  return new XMLSerializer().serializeToString(copy)
+}
+
+export function sheetPictures(sheet: Element, assetUrl: AssetUrl): PictureSources {
   const icons = new Map<string, Promise<Picture | null>>()
-  const jobs: Promise<void>[] = []
-  const want = (paints: readonly doom.ResolvedPaint[]) => {
-    for (const paint of paints) {
-      if (paint.kind !== "image" || loads.has(paint.asset)) continue
-      const embedded = doom.embeddedPng(paint.asset)
-      const url = embedded === null ? assetUrl(paint.asset) : undefined
-      const load =
-        embedded !== null
-          ? Promise.resolve(embeddedPicture(embedded))
-          : url === undefined
-            ? Promise.resolve(null)
-            : assetPicture(url).catch(() => null)
-      loads.set(paint.asset, load)
-      jobs.push(load.then((picture) => void (picture !== null && pictures.set(assetKey(paint.asset), picture))))
-    }
+  return {
+    asset: async (asset) => {
+      const url = assetUrl(asset)
+      return url === undefined ? null : assetPicture(url)
+    },
+    icon: async (node) => {
+      const svg = paintedSvg(sheet, node)
+      if (svg === undefined) return null
+      const key = `${svg}|${node.box.w}|${node.box.h}`
+      let load = icons.get(key)
+      if (load === undefined) icons.set(key, (load = iconPicture(svg, node.box.w, node.box.h).catch(() => null)))
+      return load
+    },
   }
-  for (const slide of slides) {
-    const page = sheet.querySelector(`[data-print-page="${CSS.escape(slide.id)}"]`) ?? sheet
-    want(slide.background)
-    const walk = (node: doom.Resolved): void => {
-      want(node.fills)
-      const own = kindXml(node)
-      if (own !== undefined) {
-        const svg = own.svg(page, node)
-        if (svg !== undefined) {
-          const key = `${svg}|${node.box.w}|${node.box.h}`
-          let load = icons.get(key)
-          if (load === undefined) icons.set(key, (load = iconPicture(svg, node.box.w, node.box.h).catch(() => null)))
-          jobs.push(load.then((picture) => void (picture !== null && pictures.set(iconKey(node.id), picture))))
-        }
-      }
-      node.children.forEach(walk)
-    }
-    slide.nodes.forEach(walk)
-  }
-  await Promise.all(jobs)
-  return writePptx({ view, slides, pictures })
 }
 
 export function downloadPptx(bytes: Uint8Array, name: string): void {

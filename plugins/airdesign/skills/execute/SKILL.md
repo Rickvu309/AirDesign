@@ -91,6 +91,7 @@ get({ target: s }).problems
 - `screenshot({ target, width?, limit? })` shows the slide holding `target` once the edit lands, up to 4 a call, or `limit` up to 10; `width` 320-1920, default 1280.
 - `draw({parent,paths,name?,viewBox?,box?})` returns `{id,paths,space}` (frame, path ids, coordinates). Paint back to front locally or fit `viewBox:[x,y,w,h]` into `box`. Use SVG `d` (optional closed-shape `tone`), smooth `points` ([x,y,width?]), nonoverlapping SVG or pressure `marks` with optional `between`, or image `trace` (see `manga-ink`). Set name, fill, stroke, strokeWidth, dash, opacity. Paths may split. Redraw one with `draw({...art.space,paths:[{target:art.paths[0],d}]})`.
   - `draw({parent:slide,paths:[{d:"M0 0L10 10"},{points:[[0,5,0],[4,1,2],[9,5,0]]}]})`
+- `exportDeck({ format, slides? })` links a `pdf`, `pptx` or `png` download in `exports`.
 
 ## Look fields
 

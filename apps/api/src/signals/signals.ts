@@ -1,6 +1,6 @@
 import { createHmac } from "node:crypto"
 import { inspect } from "node:util"
-import { buildStamp, viewTools } from "@airdesign/catalog"
+import { buildStamp, isExportFormat, viewTools } from "@airdesign/catalog"
 import { blockOf } from "@airdesign/taste"
 import { instrument, PostHog } from "@posthog/mcp"
 import * as Sentry from "@sentry/node"
@@ -28,7 +28,7 @@ const kitBlock = (value: unknown): value is string =>
 const allowed = {
   signed_up: {},
   deck_created: { source: (value: unknown) => value === "web" || value === "mcp" || value === "aira" },
-  deck_exported: { slides: number, format: (value: unknown) => value === "pdf" || value === "pptx" },
+  deck_exported: { slides: number, format: isExportFormat },
   aira_turn_completed: { outcome: text, cost_cents: number, latency_ms: number, model: text },
   aira_limit_reached: {},
   credits_waitlist_joined: {},

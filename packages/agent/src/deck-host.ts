@@ -3,6 +3,7 @@ import type {
   DeckId,
   DoomRefusal,
   DoomUndoneTurn,
+  ExportFormat,
   FeedbackResult,
   person,
   SlideFormat,
@@ -44,6 +45,12 @@ export type RunLog = {
 }
 
 export type SlideShot = string | { readonly failure: "fonts" } | { readonly failure: "refused"; readonly note: string }
+
+type ExportAsk = { readonly format: ExportFormat; readonly slides: readonly doom.NodeId[] }
+
+type Exported =
+  | { readonly ok: true; readonly url: string; readonly expires: string; readonly file: string; readonly bytes: number }
+  | { readonly ok: false; readonly note: string }
 
 export type UndoHost = Pick<DeckHost, "open" | "edit" | "run" | "positionsAt" | "measure"> & {
   readonly undoRevs: (deck: DeckId, agent: string) => Promise<ReadonlySet<doom.Rev>>
@@ -173,5 +180,6 @@ export type DeckHost = {
     slides: readonly doom.NodeId[],
     width?: number,
   ) => Promise<ReadonlyMap<doom.NodeId, SlideShot> | "no painter">
+  readonly exportDeck?: (deck: DeckId, fold: doom.Doom, ask: ExportAsk) => Promise<Exported>
   readonly truth?: Truth
 }

@@ -339,8 +339,8 @@ async function mcpRoute(visit: Visit): Promise<void> {
           cpu: options.cpu,
         }),
         fonts: options.fonts,
-        ...(options.originals === undefined ? {} : { originals: options.originals }),
-        ...(options.imageNet === undefined ? {} : { imageNet: options.imageNet }),
+        originals: options.originals,
+        imageNet: options.imageNet,
         logos: countedFinder(visit, called.email),
         photos: options.photos,
         accountLimits: options.accountLimits,
@@ -349,6 +349,7 @@ async function mcpRoute(visit: Visit): Promise<void> {
         screenshotWait: options.screenshotWait,
         deckCreated: () =>
           options.track(called.email, { event: "deck_created", properties: { source: called.source } }),
+        deckExported: (properties) => options.track(called.email, { event: "deck_exported", properties }),
         reach: { aira: called.source === "aira", connected: called.connected, said: () => session.said },
       }),
       sendFeedback: (text, once) => options.reports.save(called.email, { text }, "agent", once),

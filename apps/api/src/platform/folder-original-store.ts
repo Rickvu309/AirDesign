@@ -16,7 +16,7 @@ const segment = /^[A-Za-z0-9][A-Za-z0-9._,[\]-]*$/
 
 type Method = "GET" | "PUT"
 
-export type FilePermit = { readonly key: string; readonly bytes: number | undefined }
+export type FilePermit = { readonly key: string; readonly bytes: number | undefined; readonly name?: string }
 
 const missing = (error: unknown) =>
   typeof error === "object" && error !== null && "code" in error && error.code === "ENOENT"
@@ -46,11 +46,11 @@ export class FolderOriginalStore implements OriginalStore {
     )
   }
 
-  private signature(method: Method, key: string, bytes: string, until: string): Buffer {
-    return createHmac("sha256", this.secret).update(`${method}\n${key}\n${bytes}\n${until}`).digest()
+  private signature(method: Method, key: string, bytes: string, until: string, name: string): Buffer {
+    return createHmac("sha256", this.secret).update(`${method}\n${key}\n${bytes}\n${until}\n${name}`).digest()
   }
 
-  private signed(method: Method, key: string, bytes: number | undefined): SignedOriginal {
+  private signed(method: Method, key: string, bytes: number | undefined, name = ""): SignedOriginal {
     this.file(key)
     const until = this.now() + originalLifetime
     const size = bytes === undefined ? "" : String(bytes)
@@ -58,8 +58,9 @@ export class FolderOriginalStore implements OriginalStore {
     url.searchParams.set("key", key)
     url.searchParams.set("method", method)
     if (bytes !== undefined) url.searchParams.set("bytes", size)
+    if (name !== "") url.searchParams.set("name", name)
     url.searchParams.set("until", String(until))
-    url.searchParams.set("sign", this.signature(method, key, size, String(until)).toString("hex"))
+    url.searchParams.set("sign", this.signature(method, key, size, String(until), name).toString("hex"))
     return { url: url.href, expires: new Date(until).toISOString() }
   }
 
@@ -67,14 +68,15 @@ export class FolderOriginalStore implements OriginalStore {
     const key = query.get("key") ?? ""
     const bytes = query.get("bytes") ?? ""
     const until = query.get("until") ?? ""
+    const name = query.get("name") ?? ""
     const sign = query.get("sign") ?? ""
     if ((method !== "GET" && method !== "PUT") || query.get("method") !== method) return undefined
     if (!/^[0-9]{1,16}$/.test(until) || this.now() >= Number(until)) return undefined
     if (method === "PUT" ? !/^[0-9]{1,12}$/.test(bytes) : query.has("bytes")) return undefined
     if (!/^[0-9a-f]{64}$/.test(sign)) return undefined
     if (!key.split("/").every((part) => segment.test(part))) return undefined
-    if (!timingSafeEqual(Buffer.from(sign, "hex"), this.signature(method, key, bytes, until))) return undefined
-    return { key, bytes: method === "PUT" ? Number(bytes) : undefined }
+    if (!timingSafeEqual(Buffer.from(sign, "hex"), this.signature(method, key, bytes, until, name))) return undefined
+    return { key, bytes: method === "PUT" ? Number(bytes) : undefined, ...(name === "" ? {} : { name }) }
   }
 
   async read(key: string): Promise<Uint8Array | undefined> {
@@ -117,8 +119,8 @@ export class FolderOriginalStore implements OriginalStore {
     return { ...this.signed("PUT", key, bytes), headers: originalHeaders(bytes) }
   }
 
-  async download(key: string): Promise<SignedOriginal> {
-    return this.signed("GET", key, undefined)
+  async download(key: string, name?: string): Promise<SignedOriginal> {
+    return this.signed("GET", key, undefined, name)
   }
 
   async size(key: string): Promise<number | undefined> {

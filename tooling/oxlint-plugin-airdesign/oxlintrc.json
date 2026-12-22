@@ -101,6 +101,7 @@
         "**/packages/mcp/src/**",
         "**/packages/oauth/src/**",
         "**/packages/pdf/src/**",
+        "**/packages/pptx/src/**",
         "**/packages/render/src/**",
         "**/packages/taste/src/**",
         "**/packages/usage/src/**"

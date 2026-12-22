@@ -49,6 +49,17 @@ it("signs a download url that serves the bytes as a file to save, never as an im
   expect(signed.expires).toBe("2026-01-02T03:19:05.000Z")
 })
 
+it("signs a named download so that it saves under that name", async () => {
+  vi.stubGlobal("fetch", storedAs({ "content-type": "application/octet-stream", "content-disposition": "attachment" }))
+  const signed = await new R2OriginalStore(settings, now).download(key, "Báo cáo + Q3.pdf")
+  const url = new URL(signed.url)
+  expect(url.searchParams.get("response-content-type")).toBe("application/octet-stream")
+  expect(url.searchParams.get("response-content-disposition")).toBe(
+    "attachment; filename=\"B_o c_o + Q3.pdf\"; filename*=UTF-8''B%C3%A1o%20c%C3%A1o%20%2B%20Q3.pdf",
+  )
+  expect(url.search).not.toContain("+")
+})
+
 it("reads an object's size from storage and treats an absent object as missing", async () => {
   const fetched = vi.fn(async (request: Request) =>
     request.url.includes("present")
