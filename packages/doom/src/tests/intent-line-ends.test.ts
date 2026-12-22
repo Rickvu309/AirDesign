@@ -68,6 +68,32 @@ describe("a line's ends and route from an agent", () => {
     expect(refusal(locked, set(more.line, { to: { layer: ids.card } }))).toMatchObject({ field: "to" })
     expect(refusal(locked, set(more.line, { to: { layer: ids.title } }))).toMatchObject({ field: "to" })
   })
+
+  it("moves and resizes a free line through box and keeps the way it runs", () => {
+    const rising = build(richDeck(), set(more.line, { from: { x: 100, y: 300 }, to: { x: 300, y: 100 } }))
+    const ends = (doom: typeof rising) => {
+      const geometry = propOf(doom.nodes.get(more.line)!, "geometry")
+      return geometry?.kind === "line" ? [geometry.start, geometry.end] : []
+    }
+    expect(ends(build(rising, set(more.line, { box: { x: 50, y: 100 } })))).toEqual([
+      { x: 50, y: 300 },
+      { x: 250, y: 100 },
+    ])
+    expect(ends(build(rising, set(more.line, { box: { x: 0, y: 0, w: 400, h: 100 } })))).toEqual([
+      { x: 0, y: 100 },
+      { x: 400, y: 0 },
+    ])
+    const backward = build(richDeck(), set(more.line, { from: { x: 300, y: 100 }, to: { x: 100, y: 300 } }))
+    expect(ends(build(backward, set(more.line, { box: { x: 0, y: 0 } })))).toEqual([
+      { x: 200, y: 0 },
+      { x: 0, y: 200 },
+    ])
+    const upright = build(richDeck(), set(more.line, { from: { x: 100, y: 100 }, to: { x: 100, y: 300 } }))
+    expect(ends(build(upright, set(more.line, { box: { x: 10, y: 20 } })))).toEqual([
+      { x: 10, y: 20 },
+      { x: 10, y: 220 },
+    ])
+  })
 })
 
 describe("a connector's ends", () => {
