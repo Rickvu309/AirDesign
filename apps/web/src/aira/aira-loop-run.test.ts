@@ -65,6 +65,7 @@ describe("Aira's Run", () => {
             { type: "image", source: { data: jpeg } },
           ],
         },
+        { type: "text", text: expect.stringContaining("Run progress") },
       ],
     })
   })
@@ -143,7 +144,10 @@ describe("Aira's Run", () => {
     const { done } = await asking(airaChat(deck), "Build the board update", link)
     expect(done.exchanges[0]?.run?.rows[0]).toMatchObject({ state: "checking", attempts: 1, looked: false })
     expect(link.turnsSent()[2]?.at(-1)).toMatchObject({
-      content: [{ content: expect.stringContaining("did not fit") }],
+      content: [
+        { content: expect.stringContaining("did not fit") },
+        { type: "text", text: expect.stringContaining("Run progress") },
+      ],
     })
   })
 
@@ -183,6 +187,7 @@ describe("Aira's Run", () => {
           tool_use_id: "second",
           content: [expect.objectContaining({ type: "text" }), expect.objectContaining({ type: "image" })],
         },
+        { type: "text", text: expect.stringContaining("Run progress") },
       ],
     })
   })
@@ -220,6 +225,7 @@ describe("Aira's Run", () => {
             { type: "image" },
           ],
         },
+        { type: "text", text: expect.stringContaining("Run progress") },
       ],
     })
     expect(done.exchanges[0]?.run?.rows[0]).toMatchObject({ state: "done", attempts: 3 })

@@ -196,7 +196,7 @@ export function screenshotsIn(messages: readonly ModelInput[]): readonly ImageBl
   )
 }
 
-function fitsScreenshots(messages: readonly ModelInput[]): boolean {
+export function fitsScreenshots(messages: readonly ModelInput[]): boolean {
   const shown = screenshotsIn(messages)
   return (
     shown.length <= airaChatScreenshotCap &&

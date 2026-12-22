@@ -1,4 +1,4 @@
-import { airaAskTool, airaPlanTool, sentWithoutScreenshots } from "@airdesign/catalog"
+import { airaAskTool, airaPlanTool } from "@airdesign/catalog"
 import type { FontIssue } from "@/aira/aira-answers"
 import { calledSteps } from "@/aira/aira-called-steps"
 import type { AiraChat, AiraEvent, AiraExchange, AiraStep, ToolState } from "@/aira/aira-loop"
@@ -126,7 +126,7 @@ export function airaStep(chat: AiraChat, event: AiraEvent): AiraChat {
       const next: AiraChat = {
         ...before,
         requestAt: event.requestAt,
-        history: [...event.messages.map(sentWithoutScreenshots), { role: "assistant", content: event.content }],
+        history: [...event.messages, { role: "assistant", content: event.content }],
         answers: [],
         usage: event.usage,
       }

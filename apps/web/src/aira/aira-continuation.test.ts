@@ -238,19 +238,17 @@ describe("long Aira requests", () => {
     for (const turn of turns) {
       const parsed = readTurn(turn.body)
       expect(parsed.ok).toBe(true)
-      if (parsed.ok) expect(airaWordBytes(parsed.messages, parsed.runContext)).toBeLessThanOrEqual(airaBodyCap)
+      if (parsed.ok) expect(airaWordBytes(parsed.messages)).toBeLessThanOrEqual(airaBodyCap)
     }
     const last = link.turnsSent().at(-1)
     expect(last?.[0]).toMatchObject({ role: "user", content: expect.stringContaining(request) })
     expect(last?.length).toBeLessThanOrEqual(airaMessageCap)
     expect(last?.slice(1, 3)).toMatchObject([
       { role: "assistant", content: [{ id: "plan" }] },
-      { role: "user", content: [{ tool_use_id: "plan" }] },
+      { role: "user", content: [{ tool_use_id: "plan" }, { text: expect.stringContaining("Slide outline") }] },
     ])
-    expect(turns.at(-1)?.body.runContext).toMatchObject({
-      outline: expect.stringContaining("The results use consistent units"),
-      progress: expect.stringContaining("Unlisted rows are planned"),
-    })
+    expect(JSON.stringify(last)).toContain("Slide outline")
+    expect(JSON.stringify(last)).toContain("Unlisted rows are planned")
     expect(link.turnsSent().at(-1)?.at(-1)).toMatchObject({
       content: [{ tool_use_id: `call_${String(count - 1)}`, content: result }],
     })

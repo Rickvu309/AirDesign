@@ -315,6 +315,7 @@ test("Aira checks a slide before marking its plan row done and restores the Run 
         tool_use_id: "toolu_check_first",
         content: [{ type: "text", text: expect.stringContaining("slide's edge") }, { type: "image" }],
       },
+      { type: "text", text: expect.stringContaining("Run progress") },
     ],
   })
   await dock.screenshot({ path: testInfo.outputPath("checking.png") })
@@ -327,6 +328,7 @@ test("Aira checks a slide before marking its plan row done and restores the Run 
         tool_use_id: "toolu_check_second",
         content: [{ type: "text", text: expect.stringContaining('"problems":[]') }, { type: "image" }],
       },
+      { type: "text", text: expect.stringContaining("Run progress") },
     ],
   })
   await expect(first).toHaveAttribute("data-plan-state", "done")

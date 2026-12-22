@@ -1,4 +1,4 @@
-import { airaRoutes, type AiraRunContext, type ModelMessage, type ReplyBlock } from "@airdesign/catalog"
+import { airaRoutes, type ModelMessage, type ReplyBlock } from "@airdesign/catalog"
 import type { AiraEnd, AiraEvent } from "@/aira/aira-loop"
 import { airaLine, bodyLines, weekUsage, type WeekUsage } from "@/aira/aira-wire"
 import { fieldsOf } from "@/lib/fields-of"
@@ -13,8 +13,6 @@ type Turned =
   | { readonly kind: "wait"; readonly ms: number }
   | { readonly kind: "dropped"; readonly end: AiraEnd; readonly usage?: WeekUsage | undefined }
   | { readonly kind: "ended"; readonly end: AiraEnd; readonly usage?: WeekUsage | undefined }
-
-type TurnInput = { readonly messages: readonly ModelMessage[]; readonly runContext?: AiraRunContext }
 
 async function refusedTurn(response: Response): Promise<Turned> {
   const body = fieldsOf(await response.json().catch(() => undefined))
@@ -37,7 +35,7 @@ async function takeTurn(
   send: typeof fetch,
   ask: string,
   deck: string,
-  input: TurnInput,
+  messages: readonly ModelMessage[],
   signal: AbortSignal,
   update?: (event: AiraEvent) => void,
 ): Promise<Turned> {
@@ -46,7 +44,7 @@ async function takeTurn(
     const response = await send(airaRoutes.turn.path, {
       method: airaRoutes.turn.method,
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ deck, ...input, ask }),
+      body: JSON.stringify({ deck, messages, ask }),
       signal,
     })
     if (response.status !== 200 || response.body === null) return await refusedTurn(response)
@@ -86,14 +84,14 @@ export async function nextTurn(
   send: typeof fetch,
   ask: string,
   deck: string,
-  input: TurnInput,
+  messages: readonly ModelMessage[],
   signal: AbortSignal,
   update?: (event: AiraEvent) => void,
   dropped?: () => void,
 ): Promise<Exclude<Turned, { kind: "wait" | "dropped" }>> {
   let retries = 0
   while (!signal.aborted) {
-    const taken = await takeTurn(send, ask, deck, input, signal, update)
+    const taken = await takeTurn(send, ask, deck, messages, signal, update)
     const stillOpen = retries > 0 && taken.kind === "ended" && taken.end === "turn-open"
     const turned: Turned = stillOpen ? { kind: "dropped", end: "connection-lost", usage: taken.usage } : taken
     if (turned.kind === "replied" || turned.kind === "ended") return turned

@@ -6,12 +6,14 @@ import {
   airaMessageCap,
   airaPlanTool,
   airaWordBytes,
-  type AiraRunContext,
   type ModelMessage,
   type SourceBlock,
   type Run,
   type ToolAnswer,
+  airaNotePrefix,
   airaTargetPrefix,
+  fitsScreenshots,
+  sentWithoutScreenshots,
 } from "@airdesign/catalog"
 import type { AiraRequest } from "@/aira/aira-target"
 import { cappedScreenshots } from "@/aira/aira-answers"
@@ -28,6 +30,9 @@ type IndexedMessage = { readonly at: number; readonly message: ModelMessage }
 const resultTooLarge = "This tool result was too large to send. Read the deck in smaller pieces."
 export const continueRequest =
   "Continue the request from where you left off. Keep completed edits and resend any unfinished tool call with its full input."
+
+const carryOn =
+  "Do not repeat or answer this note. Carry on with the request, and end your turn only when it is finished or you need the person."
 
 export function userMessage(
   given: readonly ToolAnswer[],
@@ -51,13 +56,18 @@ export function userMessage(
   return { role: "user", content: [...answers, ...sources, ...context, ...instruction] }
 }
 
+function isNote(block: { readonly type: string; readonly text?: string }): boolean {
+  return block.type === "text" && block.text?.startsWith(airaNotePrefix) === true
+}
+
 function hasInstructions(message: ModelMessage): boolean {
   return (
     message.role === "user" &&
     (typeof message.content === "string"
       ? message.content !== continueRequest
       : message.content.some(
-          (block) => block.type !== "tool_result" && (block.type !== "text" || block.text !== continueRequest),
+          (block) =>
+            block.type !== "tool_result" && !isNote(block) && (block.type !== "text" || block.text !== continueRequest),
         ))
   )
 }
@@ -132,6 +142,7 @@ export function turnContext(
   sent: ModelMessage,
   requestAt: number,
   cap = airaBodyCap,
+  room = cap / 2,
 ): { readonly messages: readonly ModelMessage[]; readonly requestAt: number } | undefined {
   const messages = [...history, sent]
   if (messages.length <= airaMessageCap && airaWordBytes(messages) <= cap) return { messages, requestAt }
@@ -161,9 +172,10 @@ export function turnContext(
   if (bytes > cap) bytes = fitToolResults(kept, bytes, cap)
   if (bytes > cap) return undefined
 
+  const messageRoom = (airaMessageCap * room) / cap
   for (const { at, reply, answer } of older.reverse()) {
     const next = bytes + airaWordBytes([reply, answer]) - 1
-    if (kept.length + 2 > airaMessageCap || next > cap) break
+    if (kept.length + 2 > messageRoom || next > room) break
     kept.push({ at, message: reply }, { at: at + 1, message: answer })
     bytes = next
   }
@@ -174,12 +186,16 @@ export function turnContext(
   }
 }
 
-export function runTurnContext(
-  history: readonly ModelMessage[],
-  sent: ModelMessage,
-  requestAt: number,
-  run: Run,
-): { readonly messages: readonly ModelMessage[]; readonly runContext: AiraRunContext } | undefined {
+function notesIn(messages: readonly ModelMessage[]): readonly string[] {
+  return messages.flatMap((message) =>
+    message.role !== "user" || typeof message.content === "string"
+      ? []
+      : message.content.flatMap((block) => (block.type === "text" && isNote(block) ? [block.text] : [])),
+  )
+}
+
+function withNote(history: readonly ModelMessage[], sent: ModelMessage, run: Run): ModelMessage {
+  if (sent.role !== "user") return sent
   const current = run.rows.find(unfinished)
   const outline = run.rows.map(({ key, title, job, evidence, block }) =>
     block !== undefined
@@ -204,27 +220,19 @@ export function runTurnContext(
     .sort((one, two) => Number(two === current) - Number(one === current))
     .slice(0, 5)
     .map(({ key, attempts }) => [key, attempts])
-  const runContext: AiraRunContext = {
-    outline: `Run brief: ${JSON.stringify(run.brief)}\nSlide outline [key, title, job, evidence, kit block]: ${JSON.stringify(outline)}`,
-    progress: [
-      `Run progress [key, state (+ done, ? checking, - left), slide ID, last problems, reason left]. Unlisted rows are planned. ${JSON.stringify(rows)}`,
-      ...(current === undefined ? [] : [`Current row: ${JSON.stringify(current.key)}`]),
-      ...(failures.length === 0 ? [] : [`Failed attempts [key, count]: ${JSON.stringify(failures)}`]),
-    ].join("\n"),
-  }
-  const exchange = requestOnward(history, requestAt)
-  const contextBytes = airaWordBytes([], runContext) - airaWordBytes([])
-  const context = turnContext(exchange, sent, 0, airaBodyCap - contextBytes)
-  return context === undefined ? undefined : { messages: context.messages, runContext }
-}
-
-function requestOnward(history: readonly ModelMessage[], requestAt: number): readonly ModelMessage[] {
-  const request = history[requestAt]
-  if (request === undefined) return []
-  if (request.role !== "user" || typeof request.content === "string") return history.slice(requestAt)
-  const content = request.content.filter((block) => block.type !== "tool_result")
-  const opening = content.length > 0 ? { role: "user" as const, content } : history[0]
-  return opening === undefined ? [] : [opening, ...history.slice(requestAt + 1)]
+  const plan = `Run brief: ${JSON.stringify(run.brief)}\nSlide outline [key, title, job, evidence, kit block]: ${JSON.stringify(outline)}`
+  const progress = [
+    `Run progress [key, state (+ done, ? checking, - left), slide ID, last problems, reason left]. Unlisted rows are planned. ${JSON.stringify(rows)}`,
+    ...(current === undefined ? [] : [`Current row: ${JSON.stringify(current.key)}`]),
+    ...(failures.length === 0 ? [] : [`Failed attempts [key, count]: ${JSON.stringify(failures)}`]),
+    carryOn,
+  ].join("\n")
+  const notes = notesIn(history)
+  const planned = notes.findLast((note) => note.includes("Slide outline ["))?.includes(plan) === true
+  if (planned && notes.at(-1)?.endsWith(progress) === true) return sent
+  const text = `${airaNotePrefix}${[...(planned ? [] : [plan]), progress].join("\n")}`
+  const content = typeof sent.content === "string" ? [{ type: "text" as const, text: sent.content }] : sent.content
+  return { ...sent, content: [...content, { type: "text", text }] }
 }
 
 export function conversationContext(
@@ -233,8 +241,7 @@ export function conversationContext(
   requestAt: number,
   run: Run | undefined,
 ) {
-  const stored = turnContext(history, sent, requestAt)
-  if (stored === undefined) return undefined
-  const request = run === undefined ? { messages: stored.messages } : runTurnContext(history, sent, requestAt, run)
-  return request === undefined ? undefined : { request, stored }
+  const next = run === undefined ? sent : withNote(history, sent, run)
+  const kept = fitsScreenshots([...history, next]) ? history : history.map(sentWithoutScreenshots)
+  return turnContext(kept, next, requestAt)
 }

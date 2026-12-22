@@ -268,7 +268,7 @@ async function converse(
       pending = ""
       update({ type: "reply-dropped", steps: shownBefore })
     }
-    const turned = await nextTurn(send, ask, chat.deck, context.request, signal, showTurn, dropped)
+    const turned = await nextTurn(send, ask, chat.deck, context.messages, signal, showTurn, dropped)
     if (turned.kind === "ended") {
       if (turned.end === "stopped") stopped = stopAsk(send, ask)
       update({ type: "end", end: turned.end, usage: turned.usage })
@@ -285,7 +285,7 @@ async function converse(
     const calls = content.filter((block) => block.type === "tool_use")
     if (silent && !capped) update({ type: "text", text: notice, fresh: true })
     if (calls.length > 0 || capped) showText()
-    update({ type: "replied", ...context.stored, content, usage: turned.usage })
+    update({ type: "replied", ...context, content, usage: turned.usage })
     if (calls.length === 0 && !capped) {
       const exchange = chat.exchanges.at(-1)
       if (exchange !== undefined && exchange.run === undefined && options.changedSlides !== undefined) {
