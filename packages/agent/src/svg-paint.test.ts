@@ -172,6 +172,24 @@ it("draws at the most opaque stop when stop opacities differ, and says so once",
   ])
 })
 
+it("fades stops into the solid shape behind them, so a glow keeps its falloff", async () => {
+  const { fills, notes } = await drawn(
+    `<svg viewBox="0 0 200 200"><radialGradient id="glow"><stop offset="0" stop-color="${red}"/><stop offset="1" stop-color="${red}" stop-opacity="0"/></radialGradient><rect width="200" height="200" fill="${blue}"/><circle cx="100" cy="100" r="60" fill="url(#glow)"/></svg>`,
+  )
+  expect(fills[1]).toEqual([
+    {
+      kind: "gradient",
+      shape: "radial",
+      angle: 0,
+      stops: [
+        { at: 0, color: red },
+        { at: 1, color: blue },
+      ],
+    },
+  ])
+  expect(notes).toEqual([])
+})
+
 it("maps a centered radial gradient to the box and scales its stops by the radius", async () => {
   const { fills, notes } = await drawn(
     `<svg viewBox="0 0 300 100">

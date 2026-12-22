@@ -28,6 +28,7 @@ export type PaintScope = {
   readonly bounds: Box
   readonly matrix: Matrix
   readonly placed: Placed
+  readonly backdrop?: doom.Hex
 }
 
 export type Tone = { readonly color: doom.Color; readonly alpha: number }
@@ -306,8 +307,13 @@ function gradientPaint(
   const label = quote(`#${server.attrs.id ?? ""}`)
   const stops = stopsOf(chain, scope, label)
   if (stops.length === 0) return []
-  const { ramp, alpha } = oneOpacity(stops, label, scope.skip)
-  const strength = opacity * alpha
+  const uneven = stops.some((stop) => Math.abs(stop.alpha - stops[0]!.alpha) >= 0.005)
+  const behind = uneven ? scope.backdrop : undefined
+  const { ramp, alpha } =
+    behind === undefined
+      ? oneOpacity(stops, label, scope.skip)
+      : { ramp: stops.map((stop) => ({ t: stop.t, color: mixed(behind, stop.color, stop.alpha * opacity) })), alpha: 1 }
+  const strength = behind === undefined ? opacity * alpha : 1
   if (!(strength > 0)) return []
   const { bounds, viewport, placed } = scope
   const byBox = attr("gradientUnits")?.trim() !== "userSpaceOnUse"

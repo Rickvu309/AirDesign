@@ -37,6 +37,7 @@ export type Doc = {
   readonly sheet: (element: Element) => Style
   readonly inlining: readonly Element[]
   readonly inlined: { size: number }
+  readonly painted: Painted[]
 }
 
 export class SvgRefused extends Error {}
@@ -84,8 +85,25 @@ const strokeWidthOf = (scope: Scope) =>
   (lengthOf(scope.style["stroke-width"], Math.hypot(scope.doc.viewport.w, scope.doc.viewport.h) / Math.SQRT2) ?? 1) *
   weightScale(scope.matrix)
 
-export function looks(scope: Scope, bounds: Box, placed: Placed) {
+type Painted = { readonly box: Box; readonly color?: doom.Hex }
+
+const inside = (inner: Box, outer: Box) =>
+  inner.x >= outer.x - 0.5 &&
+  inner.y >= outer.y - 0.5 &&
+  inner.x + inner.w <= outer.x + outer.w + 0.5 &&
+  inner.y + inner.h <= outer.y + outer.h + 0.5
+
+const crosses = (a: Box, b: Box) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
+
+function backdropOf(painted: readonly Painted[], placed: Placed): doom.Hex | undefined {
+  if (placed.rotation !== 0) return undefined
+  const under = painted.findLast((each) => crosses(each.box, placed.box))
+  return under?.color !== undefined && inside(placed.box, under.box) ? under.color : undefined
+}
+
+export function looks(scope: Scope, bounds: Box, placed: Placed, solid = false) {
   const { style } = scope
+  const backdrop = backdropOf(scope.doc.painted, placed)
   const paintScope = {
     ids: scope.doc.ids,
     sheet: scope.doc.sheet,
@@ -94,12 +112,23 @@ export function looks(scope: Scope, bounds: Box, placed: Placed) {
     bounds,
     matrix: scope.matrix,
     placed,
+    ...(backdrop === undefined ? {} : { backdrop }),
   }
   const fills = paintsOf(style, "fill", paintScope)
   const strokes = paintsOf(style, "stroke", paintScope)
   const width = strokeWidthOf(scope)
   const drawn = strokes.length > 0 && width > 0
   const opacity = Number.parseFloat(style.opacity ?? "1")
+  const [only, ...more] = fills
+  const opaque =
+    solid &&
+    placed.rotation === 0 &&
+    more.length === 0 &&
+    only?.kind === "solid" &&
+    typeof only.color === "string" &&
+    only.opacity === undefined &&
+    !(opacity < 1)
+  scope.doc.painted.push({ box: placed.box, ...(opaque ? { color: only.color as doom.Hex } : {}) })
   return {
     fills,
     strokes: drawn ? strokes : [],
@@ -132,7 +161,7 @@ function closedForm(
         box: unrotated(placed.box, placed.rotation),
         geometry,
         ...(radius > 0 ? { radius: radius * scale } : {}),
-        ...looks(scope, local, placed),
+        ...looks(scope, local, placed, geometry.kind === "rect"),
       },
     },
   ]
@@ -477,6 +506,7 @@ export function compileSvg(svg: string, box: Box | undefined, name: string | und
     sheet: sheetOf(root, (note) => skipped.push({ at: "style", note })),
     inlining: [],
     inlined: { size: 0 },
+    painted: [],
   }
   const top: Scope = { matrix: identity, style: initialStyle, at: "", doc }
   const fit = view ?? (own.w > 0 && own.h > 0 ? own : undefined)
