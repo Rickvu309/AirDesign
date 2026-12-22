@@ -87,6 +87,7 @@ Leaves out: style switches, which rebind every bound field in one edit, and redr
 Run `pnpm check:specs run-undo-rework`, then `tests/run-undo-rework-replay.test.ts`, which walks every edge through a tab while an agent's run keeps writing.
 
 - `WholeRun`: a run marked undone holds none of its writes, the edits that landed after the press too.
+- `UndoneRunIsOver`: a run a person undid takes no more writes from its agent.
 - `ToldWhenSetAside`: an undo that did not land was set aside with a notice and changed nothing.
 - `SetAsideAfterThreeReworks`: it is set aside only after 3 reworks, each refused because the run wrote again.
 

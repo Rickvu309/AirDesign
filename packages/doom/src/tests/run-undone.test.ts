@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { applyEdit, isRefusal, readEdit, readRuns, rev, runsToJson, type Author, type Doom } from "../index.js"
-import { ids, land, once, person, sampleDeck } from "../testing/sample-deck.js"
+import { ids, land, once, person, sampleDeck, tryLand } from "../testing/sample-deck.js"
 
 const claude: Author = { kind: "agent", id: "claude", run: "c1", name: "Claude Code" }
 
@@ -94,17 +94,29 @@ describe("a run's undone mark", () => {
     expect(land(undone, [{ node: ids.card, prop: "name", value: "Mine" }]).runs.get("c1")?.undone).toBe(true)
   })
 
-  it("is cleared when the run's agent writes into it again, so its new work can be undone", () => {
-    const started = applyEdit(sampleDeck(), {
+  const running = () =>
+    applyEdit(sampleDeck(), {
       once: once(),
       author: claude,
       writes: [{ node: ids.card, prop: "name", value: "Agent" }],
       phase: "start",
       rev: rev(sampleDeck().rev + 1),
     }) as Doom
-    const undone = turn(started, true) as Doom
+
+  it("is cleared when the run's agent undoes it and writes into it again, so its new work can be undone", () => {
+    const undone = turn(running(), true, claude) as Doom
     expect(undone.runs.get("c1")).toMatchObject({ undone: true, phase: "running" })
     const again = land(undone, [{ node: ids.card, prop: "opacity", value: 0.5 }], claude)
     expect(again.runs.get("c1")?.undone).toBe(false)
+  })
+
+  it("ends a run still running when a person undoes it, and a redo does not open it again", () => {
+    const undone = turn(running(), true) as Doom
+    expect(undone.runs.get("c1")).toMatchObject({ undone: true, phase: "stopped" })
+    const late = [{ node: ids.side, prop: "opacity", value: 0.5 }] as const
+    expect(tryLand(undone, late, claude)).toMatchObject({ refused: "run-fenced" })
+    const redone = turn(undone, false) as Doom
+    expect(redone.runs.get("c1")).toMatchObject({ undone: false, phase: "stopped" })
+    expect(tryLand(redone, late, claude)).toMatchObject({ refused: "run-fenced" })
   })
 })

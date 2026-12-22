@@ -24,6 +24,7 @@ public:
   - stored-meshes.ts
   - trace-spark.ts
   - use-asset-urls.ts
+  - use-editing-now.ts
   - use-slide-screenshots.ts
 max_public_names: 138
 max_lines: 2630

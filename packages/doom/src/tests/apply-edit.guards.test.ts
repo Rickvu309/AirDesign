@@ -175,17 +175,13 @@ describe("agent runs", () => {
     expect(isRefusal(tryLand(running, write, agent("r1")))).toBe(false)
   })
 
-  it("stops an agent's running run when the same agent starts another, in the same edit", () => {
+  it("leaves every running run running when an agent starts one, the agent's own runs and another agent's", () => {
     const first = start(sampleDeck(), "r1") as Doom
     const second = start(first, "r2") as Doom
-    expect(second.runs.get("r1")?.phase).toBe("stopped")
+    expect(second.runs.get("r1")?.phase).toBe("running")
     expect(second.runs.get("r2")?.phase).toBe("running")
-    refusedWith(tryLand(second, [{ node: ids.card, prop: "name", value: "late" }], agent("r1")), "run-fenced")
-  })
-
-  it("leaves another agent's run running when an agent starts its own", () => {
-    const mine = start(sampleDeck(), "r1") as Doom
-    const both = startBy(mine, claude("c1")) as Doom
+    expect(isRefusal(tryLand(second, [{ node: ids.card, prop: "name", value: "late" }], agent("r1")))).toBe(false)
+    const both = startBy(second, claude("c1")) as Doom
     expect(both.runs.get("r1")?.phase).toBe("running")
     expect(both.runs.get("c1")).toMatchObject({ phase: "running", agent: "claude" })
   })

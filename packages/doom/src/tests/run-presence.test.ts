@@ -92,8 +92,15 @@ describe("the runs a person and an agent see", () => {
     const first = start(sampleDeck(), claude("c1", "Claude Code"))
     const second = start(first, { kind: "agent", id: "aira", run: "a1", name: "Aira" })
     const third = start(second, claude("c2", "Claude Code"))
-    expect(runsOf(third).map((run) => run.id)).toEqual(["c2", "a1", "c1"])
-    expect(liveRuns(third).map((run) => run.id)).toEqual(["c2", "a1"])
+    const stopped = applyEdit(third, {
+      once: once(),
+      author: claude("c1"),
+      writes: [],
+      phase: "stop",
+      rev: rev(third.rev + 1),
+    }) as Doom
+    expect(runsOf(stopped).map((run) => run.id)).toEqual(["c2", "a1", "c1"])
+    expect(liveRuns(stopped).map((run) => run.id)).toEqual(["c2", "a1"])
   })
 
   it("leaves out an older run that names no agent, which no one can write into or stop", () => {

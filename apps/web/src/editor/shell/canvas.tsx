@@ -33,7 +33,7 @@ import type { RightPanel } from "./editor-toolbar"
 import type { ShapesShown } from "./shape-tool"
 import type { EditorClient } from "../deck-session/index"
 import { useCanvasView } from "../deck-session/index"
-import type { EditingRuns } from "./use-editing-now"
+import type { EditingRuns } from "@/editing/use-editing-now"
 import { canvasInset, type CanvasEdges, type ZoomKey } from "@/editing/canvas-zoom"
 
 const author: doom.Author = { kind: "person", id: "preview" }

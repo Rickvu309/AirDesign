@@ -25,6 +25,8 @@ for (const [name, value] of Object.entries({
 
 const { createRoot } = await import("react-dom/client")
 const { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } = await import("@/components/ui/dropdown-menu")
+const { editingWindow } = await import("@/editing/editing-now")
+const { useEditingNow } = await import("@/editing/use-editing-now")
 const { AgentRunsGroup } = await import("@/aira/agent-runs-group")
 const { agentRunRead, agentRunsCopy, redoBlocked } = await import("@/copy/agent-runs-copy")
 
@@ -55,6 +57,17 @@ function ran(fold: doom.Doom, run: string, name: string, node: doom.NodeId, extr
     writes: [{ node, prop: "opacity", value: 0.5 }],
     phase: "start",
     ...extra,
+  })
+  if (doom.isRefusal(next)) throw new Error(next.refused)
+  return next
+}
+
+function wroteOn(fold: doom.Doom, run: string, node: doom.NodeId) {
+  const next = doom.applyEdit(fold, {
+    once: `${run}-more`,
+    rev: doom.rev(fold.rev + 1),
+    author: { kind: "agent", id: run, run },
+    writes: [{ node, prop: "opacity", value: 0.5 }],
   })
   if (doom.isRefusal(next)) throw new Error(next.refused)
   return next
@@ -93,6 +106,8 @@ function deckOf(
   const deck = {
     deck: "deck" as never,
     view: () => view,
+    caught: () => start.rev,
+    set,
     subscribe: (listener: () => void) => {
       listeners.add(listener)
       return () => listeners.delete(listener)
@@ -122,16 +137,17 @@ async function mount(deck: ReturnType<typeof deckOf>) {
     act(() => root.unmount())
     host.remove()
   }
-  await act(async () =>
-    root.render(
+  function Menu() {
+    return (
       <DropdownMenu open>
         <DropdownMenuTrigger>History</DropdownMenuTrigger>
         <DropdownMenuContent>
-          <AgentRunsGroup deck={deck} now={Date.now()} />
+          <AgentRunsGroup deck={deck} editing={useEditingNow(deck, Date.now)} now={Date.now()} />
         </DropdownMenuContent>
-      </DropdownMenu>,
-    ),
-  )
+      </DropdownMenu>
+    )
+  }
+  await act(async () => root.render(<Menu />))
   return () => document.body
 }
 
@@ -165,11 +181,37 @@ it("says why redo cannot bring a run back before the person clicks, and offers n
 })
 
 it("shows a run still writing as editing now, with nothing to press, beside Aira's finished run", async () => {
-  const both = ran(stopped(ran(grown.doom, "aira", "Aira", title), "aira"), "claude", "Claude Code", other)
-  const page = await mount(deckOf(both))
+  const aira = stopped(ran(grown.doom, "aira", "Aira", title), "aira")
+  const deck = deckOf(aira)
+  const page = await mount(deck)
+  await act(async () => deck.set(ran(aira, "claude", "Claude Code", other)))
   expect(page().querySelector('[data-agent-run="claude"]')?.textContent).toContain("Editing now")
   expect(action("claude", "undo")).toBeNull()
   expect(action("aira", "undo")).not.toBeNull()
+})
+
+it("offers Undo on every run an agent left running once it has been quiet, and takes it back when the agent writes on", async () => {
+  vi.useFakeTimers({ now: Date.now(), toFake: ["Date", "setTimeout", "clearTimeout"] })
+  try {
+    const deck = deckOf(grown.doom)
+    const page = await mount(deck)
+    const calls = ["one", "two", "three"]
+    for (const run of calls) await act(async () => deck.set(ran(deck.view(), run, "Claude Code", other)))
+    const shown = (run: string) => page().querySelector(`[data-agent-run="${run}"]`)?.textContent
+    for (const run of calls) expect(shown(run)).toContain(agentRunsCopy.editing)
+    await act(async () => vi.advanceTimersByTimeAsync(editingWindow))
+    for (const run of calls) {
+      expect(deck.view().runs.get(run)?.phase).toBe("running")
+      expect(shown(run)).toContain("Changed 1 slide")
+      expect(action(run, "undo")).not.toBeNull()
+    }
+    await act(async () => deck.set(wroteOn(deck.view(), "two", title)))
+    expect(shown("two")).toContain(agentRunsCopy.editing)
+    expect(action("two", "undo")).toBeNull()
+    expect(action("three", "undo")).not.toBeNull()
+  } finally {
+    vi.useRealTimers()
+  }
 })
 
 it("says when a run read another deck and wrote here, beside its undo, and nothing for other runs", async () => {
