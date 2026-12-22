@@ -159,7 +159,7 @@ export const kpiDashboard = defineBlock({
       advise(
         "periods",
         "block-count",
-        `2 periods show a change, not a trend; a small trend reads best with ${String(rules.trendPeriods)} or more. Add earlier periods, or show the change in the kpi block.`,
+        `2 periods are too few for a trend, so the tiles show figures only; a trend takes ${String(rules.trendPeriods)} or more. Add earlier periods, or show the change in the kpi block.`,
       )
     if (periods.length > rules.periods)
       advise(
@@ -191,7 +191,7 @@ export const kpiDashboard = defineBlock({
         ),
         attentionKey(
           histories,
-          `Figures for ${periods.at(-1)!}${asOf.trim() === "" ? "" : `, as of ${asOf.trim()}`}; trends since ${periods[0]!}, each on its own scale, with the target in grey.`,
+          `Figures for ${periods.at(-1)!}${asOf.trim() === "" ? "" : `, as of ${asOf.trim()}`}${histories.some(({ trend }) => trend !== undefined) ? `; trends since ${periods[0]!}, each on its own scale, with the target in grey` : ""}.`,
           kit,
         ),
       ],

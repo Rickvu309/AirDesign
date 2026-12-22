@@ -236,7 +236,7 @@ export const sparklineTable = defineBlock({
       advise(
         "periods",
         "block-count",
-        `2 periods show a change, not a trend; a trend line reads best with ${String(rules.trendPeriods)} or more. Add earlier periods, or show the change in a table.`,
+        `2 periods are too few for a trend line, so none is drawn; one takes ${String(rules.trendPeriods)} or more. Add earlier periods, or show the change in a table.`,
       )
     if (periods.length > rules.periods)
       advise(
@@ -322,7 +322,9 @@ export const sparklineTable = defineBlock({
         ),
         attentionKey(
           histories,
-          `Trend lines run from ${periods[0]!} to ${periods.at(-1)!}, each on its own scale.`,
+          histories.some(({ trend }) => trend !== undefined)
+            ? `Trend lines run from ${periods[0]!} to ${periods.at(-1)!}, each on its own scale.`
+            : `Figures from ${periods[0]!} to ${periods.at(-1)!}, too few for a trend line.`,
           kit,
         ),
         ...sourceLine(kit, source),

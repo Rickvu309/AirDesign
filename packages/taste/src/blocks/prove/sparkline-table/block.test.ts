@@ -131,6 +131,14 @@ describe("the sparkline table", () => {
     expect(table.problems()).toEqual([])
   })
 
+  it("claims no trend in its footer when two periods draw none", () => {
+    const short = {
+      periods: months.slice(0, 2),
+      measures: three.map((each) => ({ ...each, values: each.values.slice(0, 2) })),
+    }
+    expect(drawn(short).words("Note")).toMatch(/too few for a trend line/u)
+  })
+
   it("notes one or two measures, ungrouped measures above a group and a long history, and draws them", () => {
     expect(notesOf(() => drawn({}))).toEqual([])
     const long = Array.from({ length: 100 }, (_, at) => `Week ${String(at + 1)}`)
@@ -147,7 +155,7 @@ describe("the sparkline table", () => {
         { periods: months.slice(0, 2), measures: three.map((each) => ({ ...each, values: each.values.slice(0, 2) })) },
         "periods",
         "block-count",
-        "2 periods show a change, not a trend",
+        "2 periods are too few for a trend",
       ],
       [
         { periods: long, measures: three.map((each, k) => ({ ...each, values: long.map((_, at) => (at * k) % 13) })) },

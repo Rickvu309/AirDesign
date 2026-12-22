@@ -112,6 +112,14 @@ describe("the KPI dashboard", () => {
     )
   })
 
+  it("claims no trend in its footer when two periods draw none", () => {
+    const short = {
+      periods: months.slice(0, 2),
+      measures: three.map((each) => ({ ...each, values: each.values.slice(0, 2) })),
+    }
+    expect(drawn(short).words("Note")).toMatch(/^[^;]*\.$/u)
+  })
+
   it("notes too few or too many tiles or periods, draws them, and refuses by height what cannot fit", () => {
     const long = Array.from({ length: 96 }, (_, at) => `Week ${String(at + 1)}`)
     const weekly = many(4).map((measure) => ({ ...measure, values: long.map((_, at) => 40.13 + ((at * 7.31) % 11)) }))
@@ -124,7 +132,7 @@ describe("the KPI dashboard", () => {
       [
         { periods: months.slice(0, 2), measures: three.map((each) => ({ ...each, values: each.values.slice(0, 2) })) },
         "periods",
-        "2 periods show a change, not a trend",
+        "2 periods are too few for a trend",
       ],
       [{ periods: long, measures: weekly }, "periods", "96 periods are more than the 48"],
     ] as const) {
