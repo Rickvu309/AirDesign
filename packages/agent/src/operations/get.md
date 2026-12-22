@@ -2,3 +2,4 @@
   - `get({ target })` returns `{ id, kind, box, parent, children, nodes, layers, problems }` for a slide or layer. Compute positions from `nodes`, the subtree in tree order with `{ id, kind, role, parent, box, text, textStyle, fill, color, children }`. Boxes use the deck's fonts.
   - `get()` returns `{ name, size, slides, style, theme, pictures, layers, problems }`, with `size` as `{ w, h }`. If given `next`, continue with `get({ cursor: next })`. An applied variant adds `variant`. Custom themes have null `style`. `theme` holds `{ colors, fonts, sizes }`.
   - `get({ find: "words" })` finds layers by line. `layers` lists id, kind, `@x,y`, size and look per line, in the field names `update` takes.
+  - `limit` reads more: slides for `get()`, up to 3,000 lines for `find` or 500 problems for `target`.

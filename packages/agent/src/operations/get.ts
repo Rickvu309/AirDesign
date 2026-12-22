@@ -2,33 +2,34 @@ import * as doom from "@airdesign/doom"
 
 import { readForAgent, wordsAhead } from "../agent-read.js"
 import { refused } from "../answer.js"
-import { chosenSlides, readAnswer } from "../deck-read.js"
-import { layoutChecked } from "../budget.js"
+import { readAnswer } from "../deck-read.js"
+import { layoutChecked, mostAsked } from "../budget.js"
 import { handBack } from "../hand-back.js"
-import { defineOperation, kindWords, type OperationContext } from "../operation.js"
+import { defineOperation, kindWords, limitOf, type OperationContext } from "../operation.js"
 import { listed } from "../problems-answer.js"
 import { readNodes } from "../read-nodes.js"
 
-async function deckRead(at: OperationContext, find: unknown, cursor: unknown) {
+async function deckRead(at: OperationContext, find: unknown, cursor: unknown, limit: unknown) {
   const query = {
     ...(typeof find === "string" ? { find } : {}),
     ...(typeof cursor === "string" ? { cursor } : {}),
+    limit: limitOf(at, limit, typeof find === "string" ? mostAsked.foundLines : undefined),
   }
   const slides = doom.slidesOf(at.view).map((slide) => slide.id)
   const laid = query.find === undefined ? await at.laid(slides) : undefined
   const large = at.view.nodes.size >= layoutChecked.turn
   if (large) await handBack()
   await wordsAhead(at.view, slides)
-  const picked = query.find === undefined ? chosenSlides(at.opened, query) : undefined
   if (large) await handBack()
-  const answered = readAnswer(at.opened, query, laid, picked)
+  const answered = readAnswer(at.opened, query, laid)
   if (!answered.ok) at.refuse(answered)
   const { ok: _ok, problems, ...deck } = answered.fields
   return { kind: "deck", ...deck, problems: problems ?? [] }
 }
 
-async function nodeRead(at: OperationContext, target: unknown) {
+async function nodeRead(at: OperationContext, target: unknown, limit: unknown) {
   const node = at.node(target, "target")
+  const shown = limitOf(at, limit, mostAsked.shownProblems)
   const slide = node.type === "slide" ? node.id : doom.slideOf(at.view, node.id)
   if (slide === undefined) at.refuse(refused("dead", { field: "target", node: node.id }))
   const inside = new Set([node.id, ...doom.descendantsOf(at.view, node.id).map((each) => each.id)])
@@ -54,6 +55,7 @@ async function nodeRead(at: OperationContext, target: unknown) {
     layers,
     problems: listed(
       laid.problems.filter((found) => found.node === undefined || inside.has(found.node as doom.NodeId)),
+      shown,
     ),
     ...(laid.layout === "measured" && laid.heavy === undefined ? {} : { measured: false }),
   }
@@ -61,10 +63,10 @@ async function nodeRead(at: OperationContext, target: unknown) {
 
 export const get = defineOperation({
   name: "get",
-  fields: ["target", "find", "cursor"],
+  fields: ["target", "find", "cursor", "limit"],
   example: "get({ target: slide }).nodes",
-  run: async (at, { target, find, cursor }) => {
-    const value = target === undefined ? await deckRead(at, find, cursor) : await nodeRead(at, target)
+  run: async (at, { target, find, cursor, limit }) => {
+    const value = target === undefined ? await deckRead(at, find, cursor, limit) : await nodeRead(at, target, limit)
     at.read()
     return value
   },

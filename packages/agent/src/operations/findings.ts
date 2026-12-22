@@ -15,13 +15,13 @@ import { refused } from "../answer.js"
 import { blockPictures, roomOf } from "../block-edit.js"
 import { blockFreeBox } from "../block-free-box.js"
 import { belowMinimum, grownToMinimum, leastSizing } from "../box-minimum.js"
-import { layoutChecked, shownProblems } from "../budget.js"
+import { layoutChecked, mostAsked, shownProblems } from "../budget.js"
 import { handBackIfDrawn } from "../call-budget.js"
 import { textWork } from "../agent-read.js"
 import { turns } from "../hand-back.js"
 import { blockIconRefusal } from "../icon-names.js"
 import { pasteBox } from "../kit-paste.js"
-import { defineOperation, targeted, type OperationContext } from "../operation.js"
+import { defineOperation, limitOf, targeted, type OperationContext } from "../operation.js"
 import { layoutWords } from "../problems-answer.js"
 import { type Problem, worded } from "../problem-words.js"
 
@@ -104,7 +104,11 @@ type Scope = {
   readonly deck?: true
 }
 
-async function answer(at: OperationContext, { view, slides, where, inside, sketch, deck }: Scope) {
+async function answer(
+  at: OperationContext,
+  { view, slides, where, inside, sketch, deck }: Scope,
+  shown = shownProblems,
+) {
   const holds = (id: unknown) => inside === undefined || inside.has(id as string)
   const laid = await at.laid(
     slides,
@@ -138,9 +142,9 @@ async function answer(at: OperationContext, { view, slides, where, inside, sketc
   const skipped = laid.heavy ?? []
   const measured = laid.layout === "measured" && skipped.length < slides.length
   const pictured = laid.pictures !== "unchecked"
-  const room = Math.max(0, shownProblems - found.length)
+  const room = Math.max(0, shown - found.length)
   const more: Record<string, number> = {}
-  for (const { code } of [...found.slice(shownProblems), ...advisories.slice(room)]) more[code] = (more[code] ?? 0) + 1
+  for (const { code } of [...found.slice(shown), ...advisories.slice(room)]) more[code] = (more[code] ?? 0) + 1
   for (const [code, count] of Object.entries({ ...laid.omitted, ...laid.advisoriesOmitted }))
     more[code] = (more[code] ?? 0) + count
   const note = [
@@ -173,9 +177,9 @@ async function answer(at: OperationContext, { view, slides, where, inside, sketc
   return {
     checked: `${where}: ${measured ? layoutChecks : ""}${measured && pictured ? pictureChecks : ""}${ownChecks}`,
     clean: measured && pictured && unread.length === 0 && skipped.length === 0 && found.length === 0,
-    findings: found.slice(0, shownProblems).map(told),
+    findings: found.slice(0, shown).map(told),
     ...(room === 0 || advisories.length === 0 ? {} : { advisories: advisories.slice(0, room).map(told) }),
-    ...(found.length > shownProblems || advisories.length > room ? { more } : {}),
+    ...(found.length > shown || advisories.length > room ? { more } : {}),
     ...(note === "" ? {} : { note }),
   }
 }
@@ -189,30 +193,30 @@ const slidesWhere = (view: doom.Doom, slides: readonly doom.NodeId[]) =>
 const strayNote = (field: string) =>
   `findings takes ${field} only with kind: "block", to draw a block before placing it, as in findings({ kind: "block", block: "agenda" }). For layers on the deck, send target or targets.`
 
-function onDeck(at: OperationContext, fields: Readonly<Record<string, unknown>>) {
+function onDeck(at: OperationContext, fields: Readonly<Record<string, unknown>>, shown: number | undefined) {
   const { view } = at
   const stray = ["kind", "block", "box"].find((field) => fields[field] !== undefined)
   if (stray !== undefined) return at.refuse(refused("field", { field: stray, note: strayNote(stray) }))
   const { targets } = targeted(fields) as { readonly targets: readonly unknown[] }
   if (targets.length === 0) {
     const slides = doom.slidesOf(view).map((slide) => slide.id)
-    return answer(at, { view, slides, where: slidesWhere(view, slides), deck: true })
+    return answer(at, { view, slides, where: slidesWhere(view, slides), deck: true }, shown)
   }
   const nodes = targets.map((target) => at.node(target, fields.targets === undefined ? "target" : "targets"))
   const slides = [
     ...new Set(nodes.map((node) => (node.type === "slide" ? node.id : doom.slideOf(view, node.id)))),
   ].filter((slide) => slide !== undefined)
   if (nodes.every((node) => node.type === "slide"))
-    return answer(at, { view, slides, where: slidesWhere(view, slides) })
+    return answer(at, { view, slides, where: slidesWhere(view, slides) }, shown)
   const inside = new Set<string>(
     nodes.flatMap((node) => [node.id, ...doom.descendantsOf(view, node.id).map(({ id }) => id)]),
   )
   const where = `${counted(nodes.length, "selected layer")} and ${counted(inside.size - nodes.length, "layer")} inside`
-  return answer(at, { view, slides, where, inside })
+  return answer(at, { view, slides, where, inside }, shown)
 }
 
-async function apart(at: OperationContext, fields: Readonly<Record<string, unknown>>) {
-  const { kind: _kind, block: name, box: rawBox, ...asked } = fields
+async function apart(at: OperationContext, fields: Readonly<Record<string, unknown>>, shown: number | undefined) {
+  const { kind: _kind, block: name, box: rawBox, limit: _limit, ...asked } = fields
   const deck = doom.deckOf(at.view)
   const blank = doom.doomFromTree({ ...deck, slides: [{ children: [] }] })
   const given = pasteBox(rawBox)
@@ -270,7 +274,7 @@ async function apart(at: OperationContext, fields: Readonly<Record<string, unkno
     })
     const slides = sketch.slides
     const where = `${String(name)}, drawn apart on a blank ${String(deck.size.w)}×${String(deck.size.h)} slide in this deck's style, ${counted(layersIn(sketch.doom, slides), "layer")}`
-    return await answer(at, { view: sketch.doom, slides, where, sketch: true })
+    return await answer(at, { view: sketch.doom, slides, where, sketch: true }, shown)
   } catch (error) {
     const props = error instanceof doom.TreeRefused || (error instanceof BlockPropertyError && error.field === "props")
     if (props && given.box !== undefined && draws())
@@ -284,9 +288,12 @@ async function apart(at: OperationContext, fields: Readonly<Record<string, unkno
 
 export const findings = defineOperation({
   name: "findings",
-  fields: ["target", "targets", "kind", "block", "box"],
+  fields: ["target", "targets", "kind", "block", "box", "limit"],
   open: { kind: "block" },
   guide: "final-check",
   example: "findings({ target: slide })",
-  run: (at, fields) => (fields.kind === "block" ? apart(at, fields) : onDeck(at, fields)),
+  run: (at, fields) => {
+    const shown = limitOf(at, fields.limit, mostAsked.shownProblems)
+    return fields.kind === "block" ? apart(at, fields, shown) : onDeck(at, fields, shown)
+  },
 })

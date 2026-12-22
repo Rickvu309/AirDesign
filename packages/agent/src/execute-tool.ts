@@ -3,7 +3,7 @@ import { summaryCut } from "./summary-cut.js"
 import * as doom from "@airdesign/doom"
 
 import { answered, doomRefused, hostRefused, refused, told, unadmitted, type Answer } from "./answer.js"
-import { shotsPerCall } from "./budget.js"
+import { mostAsked, resultChars, shotsPerCall } from "./budget.js"
 import { resultOf } from "./script-result.js"
 import { readAnswer } from "./deck-read.js"
 import { wordsAhead } from "./agent-read.js"
@@ -61,8 +61,13 @@ const labelled = (operation: AccountOperation, op: number, answer: Answer) =>
     ? { said: String(answer.fields.note), fields: answer.fields }
     : opSaid(op, operation.name, answer)
 
+const givesLimit = (fields: unknown) => typeof fields === "object" && fields !== null && Object.hasOwn(fields, "limit")
+
+const resultRoom = (limited: boolean) => (limited ? mostAsked.resultChars : resultChars)
+
 async function answerOp(plan: Plan, verb: string, fields: unknown): Promise<OpAnswer> {
   const operation = operationOf(verb)!
+  if (givesLimit(fields)) plan.limited = true
   try {
     if (operation.deck === undefined) return { ok: true, value: await runOperation(plan, verb as Verb, fields) }
     plan.ops += 1
@@ -105,14 +110,13 @@ async function screenshots(plan: Plan, host: DeckHost) {
   const now = await host.open(plan.opened.deck)
   if (!now.ok || host.screenshots === undefined)
     return { images, shown, notes: ["No screenshots: the deck could not be painted."] }
-  const asked = plan.shots.slice(0, shotsPerCall)
+  const most = plan.shotLimit ?? shotsPerCall
+  const asked = plan.shots.slice(0, most)
   const wanted = asked.filter((slide) => doom.onDeck(now.fold.nodes, slide))
   for (const slide of asked)
     if (!wanted.includes(slide)) notes.push(`No screenshot of ${slide}: it is no longer on the deck.`)
   if (plan.shots.length > asked.length)
-    notes.push(
-      `Screenshots of the first ${String(shotsPerCall)} slides asked for only. Ask for the rest in another call.`,
-    )
+    notes.push(`Screenshots of the first ${String(most)} slides asked for only. Ask for the rest in another call.`)
   if (wanted.length === 0) return { images, shown, notes }
   const shots = await host.screenshots(now.deck, now.fold, wanted, plan.shotWidth)
   if (shots === "no painter")
@@ -233,8 +237,10 @@ async function createFromScript(
   let deckless = false
   let account = false
   let deckNeeded = false
+  let limited = false
   const operation = async (verb: string, fields: unknown): Promise<OpAnswer> => {
     ops += 1
+    if (givesLimit(fields)) limited = true
     if (deckNeeded) return { ok: false, message: deckFirst }
     const called = operationOf(verb)
     if (called?.deck === undefined && called?.readsNoDeck !== true && made.current !== undefined && !account) {
@@ -288,7 +294,7 @@ async function createFromScript(
     return stopped({ ops, ...failed }, end, script)
   }
   if (failure !== undefined) return failure
-  const kept = resultOf(end)
+  const kept = resultOf(end, resultRoom(limited))
   const logs = end.logs.length === 0 ? {} : { logs: end.logs }
   const creation = made.current
   if (creation === undefined) {
@@ -412,7 +418,7 @@ async function executeOn(
   const slide = compiled === undefined || shots.shown.length > 0 ? undefined : lastEditedSlide(plan, compiled)
   const rev = landed?.rev ?? opened.rev
   const runId = landed === undefined || landed.unchanged === true ? input.runId : plan.run
-  const kept = resultOf(end)
+  const kept = resultOf(end, resultRoom(plan.limited))
   const note = [
     ...(dropped === undefined ? [] : [`This deck has no run "${dropped}", so the call ran without it.`]),
     leadOf(landed, plan.shared === true),

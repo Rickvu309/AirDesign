@@ -57,6 +57,25 @@ describe("screenshots in an execute answer", () => {
     expect(answer.screenshots).toEqual(["QUFB", "QUFB"])
   })
 
+  it("takes up to the limit a screenshot asks for, past the 4 a call takes by default", async () => {
+    const by = agent({ screenshots: async (_deck, _fold, slides) => new Map(slides.map((slide) => [slide, "QUFB"])) })
+    const { deck } = await by.made()
+    const six = (limit: string) =>
+      `Array.from({ length: 6 }, () => insert({ kind: "slide" })).forEach((s) => screenshot({ target: s${limit} }))`
+    const plain = await by.call("execute", { deck, script: six("") })
+    expect(plain.fields.screenshots).toHaveLength(4)
+    expect(String(plain.fields.note)).toContain("Screenshots of the first 4 slides asked for only.")
+    const asked = await by.call("execute", { deck, script: six(", limit: 6") })
+    expect(asked.fields.screenshots).toHaveLength(6)
+    expect(asked.screenshots).toHaveLength(6)
+    expect(String(asked.fields.note)).not.toContain("asked for only")
+    const sized = await by.call("execute", { deck, script: six(", limit: 5, width: 640") })
+    expect(sized.fields.screenshots).toHaveLength(5)
+    const past = await by.call("execute", { deck, script: six(", limit: 11") })
+    expect(past.fields).toMatchObject({ ok: false, field: "limit" })
+    expect(String(past.fields.note)).toContain("Give a whole number from 1 to 10, or leave limit out.")
+  })
+
   it("paints no slide the same script removed, and says it is gone", async () => {
     const asked: string[] = []
     const by = agent({

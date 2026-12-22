@@ -2,13 +2,14 @@ import { screenshotWidths } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import { told } from "../answer.js"
-import { defineOperation } from "../operation.js"
+import { mostAsked } from "../budget.js"
+import { defineOperation, limitOf } from "../operation.js"
 
 export const screenshot = defineOperation({
   name: "screenshot",
-  fields: ["target", "width"],
+  fields: ["target", "width", "limit"],
   example: "screenshot({ target: slide })",
-  run: (at, { target, width }) => {
+  run: (at, { target, width, limit }) => {
     const slide = doom.slideOf(at.view, at.node(target, "target").id)
     const native = doom.deckOf(at.view).size.w
     const usual = Math.min(screenshotWidths.usual, native)
@@ -23,6 +24,7 @@ export const screenshot = defineOperation({
           note: `field width. Give a whole number of pixels from ${String(least)} to ${String(most)}, or leave width out for ${String(usual)}.`,
         }),
       )
-    if (slide !== undefined) at.screenshot(slide, (width as number | undefined) ?? usual)
+    const count = limitOf(at, limit, mostAsked.shotsPerCall)
+    if (slide !== undefined) at.screenshot(slide, (width as number | undefined) ?? usual, count)
   },
 })

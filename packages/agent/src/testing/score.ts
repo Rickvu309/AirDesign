@@ -1,4 +1,4 @@
-import { catalog, projectTools, type AgentOp } from "@airdesign/catalog"
+import { catalog, projectTools, type AgentOp, type DeckId } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import { callTool, type Session } from "../call-tool.js"
@@ -41,7 +41,7 @@ export type ScoreResult = {
   readonly start: doom.Doom
 }
 
-export const evalDeckId = "deck"
+export const evalDeckId = "deck" as DeckId
 
 const names = Object.fromEntries(projectTools(catalog).map((tool) => [tool.op, tool.name])) as Record<Tool, string>
 

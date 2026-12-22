@@ -78,7 +78,7 @@ const statedBytes = {
   airdesign_execute: 27_000,
   airdesign_get_app_state: 1_000,
   airdesign_get_style: 8_000,
-  airdesign_read_skill: 24_000,
+  airdesign_read_skill: 28_000,
   airdesign_stop_run: 1_000,
   airdesign_undo_run: 1_000,
 }
@@ -86,7 +86,11 @@ const statedBytes = {
 const capReasons: Readonly<Record<string, string>> = {
   airdesign_execute:
     "service cards draw a tile, an icon and name, role and technology lines, and a numbered walkthrough draws a step marker with its action and protocol (largest: dynamic-view-banking-sign-in get(), 26,143 bytes); a cleanup unit folds those lines into one text layer in the shared service tile and returns the cap to 24,000",
+  airdesign_read_skill:
+    "execute teaches every operation in one page, so each new operation adds a line to it and one pull request must not cut another's words to fit (22,858 bytes when the cap rose from 24,000); topic and kit pages keep their share of pageBytes",
 }
+
+const pageBytes = 24_000
 
 const warnedShare = 0.9
 
@@ -163,7 +167,7 @@ it("keeps the largest answer of each tool on the eval decks under its stated siz
   }
 })
 
-const carriedCap = 64_000
+const carriedCap = 72_000
 
 it("keeps the guides an outside agent gets at once, in one answer, under their stated size", async () => {
   const decks = memoryDecks(() => suite[0]!.task.deck())
@@ -172,7 +176,10 @@ it("keeps the guides an outside agent gets at once, in one answer, under their s
   for (const name of carried) {
     const answer = await callTool("airdesign_read_skill", { name }, outside, decks)
     for (const each of carried) expect(answer.fields.text, name).toContain(guide(each)!.markdown)
-    expect(sizeOf(answer), name).toBeLessThanOrEqual(carriedCap)
+    expect(
+      sizeOf(answer),
+      `${name}: the four guides together must fit execute and look each at the ${String(statedBytes.airdesign_read_skill)}-byte read_skill cap`,
+    ).toBeLessThanOrEqual(carriedCap)
   }
 })
 
@@ -182,7 +189,7 @@ it("keeps the studio guide, its topic pages and each product and mechanism recip
   expect(pages.length).toBeGreaterThan(1)
   for (const { name } of pages) {
     const answer = await callTool("airdesign_read_skill", { name }, { agent: "eval", mint: () => "studio" }, decks)
-    expect(sizeOf(answer), name).toBeLessThanOrEqual(statedBytes.airdesign_read_skill / 2)
+    expect(sizeOf(answer), name).toBeLessThanOrEqual(pageBytes / 2)
   }
 })
 
@@ -203,7 +210,7 @@ it("builds its answers from the guide and taste folders, so a change there runs 
 it("fits each need and family's planned blocks and a fifth more at the longest entry in 70% of a kit answer", () => {
   const { map, pages, familyCounts } = kit
   const entries = [...pages.values()].flatMap(({ lines }) => lines.filter((line) => entry.test(line)))
-  const limit = statedBytes.airdesign_read_skill * projectedShare
+  const limit = pageBytes * projectedShare
   expect(map.lines.filter((line) => entry.test(line))).toEqual([])
   expect(sizeOf(map.answer)).toBeLessThanOrEqual(limit)
   expect(entries.map((line) => entry.exec(line)?.[1]).sort()).toEqual(

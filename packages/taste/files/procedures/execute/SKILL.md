@@ -21,7 +21,7 @@ A template is a deck someone published for reuse. These calls work with or witho
 - `template({ id })` reads one, adding its slide titles as `outline` and its `fonts`, `colors` and `size`. A template shared with Everyone opens by the id in its `/t/<id>` link.
 - `createDeck({ template, name? })` copies a template and its images into a new deck of your own. The template brings its own style and slide size, so `style` and `format` are refused beside it. A template you cannot open, one not yet published, or one whose images are missing is refused, and no deck is made.
 
-One script can find and use a template: `const [found] = templates({ query: "pitch", scope: "community" }); createDeck({ template: found.id, name: "Acme seed pitch" })`. Then change the copy's words to the person's content.
+One script can do both: `createDeck({ template: templates({ query: "pitch" })[0].id })`. Then change the copy's words to the person's content.
 
 ## Share
 
@@ -29,9 +29,9 @@ Only the person, in the editor, lets more people see a deck or template: `share(
 
 ## The script
 
-- Each operation below is a global function that takes one object of fields and answers at once. `insert` returns the new id, so one script can add a slide and fill it.
+- Each operation is a global function that takes one object of fields and answers at once. `insert` returns the new id, so one script can add a slide and fill it.
 - Compute sizes and positions with arithmetic, never by guess. `variables({})` gives the slide's margins and regions by name; every other size is yours to choose.
-- `print(...)` or `console.log(...)` adds a line to the answer's `logs`, up to 50. The value of the last expression comes back as `result`, cut at 20,000 characters.
+- `print(...)` or `console.log(...)` adds a line to the answer's `logs`, up to 50. The value of the last expression comes back as `result`, cut at 20,000 characters, or 400,000 with a `limit`.
 - A refused operation throws an Error naming the operation's number and what to fix. Uncaught, no edit lands and the answer gives the line. An edit script may catch it and continue. A failed operation in a creation script creates no deck.
 - The sandbox has no network, files, modules, timers or `await`. A script runs at most 20 seconds and 64 MB, is at most 100,000 characters, and makes at most 500 changes. Split bigger work over several calls.
 
@@ -82,22 +82,19 @@ get({ target: s }).problems
 - `reorder({ targets, direction })` moves layers `forward`, `backward`, to the `front` or `back`.
 - `remove({ target or targets })` deletes layers or slides. A deck keeps one slide.
 - `group({ targets, layout?, clip?, ...look })` wraps layers in a new frame and returns its id. `ungroup({ target })` dissolves one.
-- `variables({ style?, variant?, colors?, fonts?, values?, name?, nameFollows?, language?, size? })` applies edits and returns the deck's variables. Read values by name, such as `v["text.body"].fontSize`. `values: { "radius.card": 12 }` keeps a listed name's value across styles, `null` clears it, and `.values` reads the deck's own. The result also holds `colors`, `fonts` and `sizes`. Read a style and its variants with `airdesign_get_style {name: <style>}`. Set theme colours with `colors` (theme name to `#rrggbb`; `accent1` to `accent6` and `link` also take `brand:<name>` for its logo's colour, made readable) and typefaces with `fonts: { heading?, body? }`. Set `size: { w, h }` in pixels: 1440 by 1080 for 4:3, 1920 by 1080 for 16:9.
+- `variables({ style?, variant?, colors?, fonts?, values?, name?, nameFollows?, language?, size? })` applies edits and returns the deck's variables. Read values by name, such as `v["text.body"].fontSize`. `values: { "radius.card": 12 }` keeps a listed name's value across styles, `null` clears it, and `.values` reads the deck's own. The result also holds `colors`, `fonts` and `sizes`. Read a style and its variants with `airdesign_get_style {name: <style>}`. Set theme colours with `colors` (theme name to `#rrggbb`; `accent1` to `accent6` and `link` also take `brand:<name>` for its logo's colour, made readable) and typefaces with `fonts: { heading?, body? }`. Set `size: { w, h }`: 1440 by 1080 for 4:3, 1920 by 1080 for 16:9.
 - `get(...)` reads the script's current deck:
   - `get({ target })` returns `{ id, kind, box, parent, children, nodes, layers, problems }` for a slide or layer. Compute positions from `nodes`, the subtree in tree order with `{ id, kind, role, parent, box, text, textStyle, fill, color, children }`. Boxes use the deck's fonts.
   - `get()` returns `{ name, size, slides, style, theme, pictures, layers, problems }`, with `size` as `{ w, h }`. If given `next`, continue with `get({ cursor: next })`. An applied variant adds `variant`. Custom themes have null `style`. `theme` holds `{ colors, fonts, sizes }`.
   - `get({ find: "words" })` finds layers by line. `layers` lists id, kind, `@x,y`, size and look per line, in the field names `update` takes.
-- `screenshot({ target, width? })` shows the slide holding `target` once the edit lands, up to 4 a call; `width` 320-1920, default 1280.
+  - `limit` reads more: slides for `get()`, up to 3,000 lines for `find` or 500 problems for `target`.
+- `screenshot({ target, width?, limit? })` shows the slide holding `target` once the edit lands, up to 4 a call, or `limit` up to 10; `width` 320-1920, default 1280.
 - `draw({parent,paths,name?,viewBox?,box?})` returns `{id,paths,space}` (frame, path ids, coordinates). Paint back to front locally or fit `viewBox:[x,y,w,h]` into `box`. Use SVG `d` (optional closed-shape `tone`), smooth `points` ([x,y,width?]), nonoverlapping SVG or pressure `marks` with optional `between`, or image `trace` (see `manga-ink`). Set name, fill, stroke, strokeWidth, dash, opacity. Paths may split. Redraw one with `draw({...art.space,paths:[{target:art.paths[0],d}]})`.
   - `draw({parent:slide,paths:[{d:"M0 0L10 10"},{points:[[0,5,0],[4,1,2],[9,5,0]]}]})`
 
 ## Look fields
 
-Sizes are pixels on the deck's slide. The `look` guide lists every field, value and limit: read it before you design.
-
-- Colours: `text`, `background`, `text2`, `background2`, `accent1` to `accent6`, `link`. Add `+1` to `+100` to lighten or `-1` to `-100` to darken (`accent1+40`), or give any `#rrggbb`.
-- `textStyle`: `display`, `bigNumber`, `title`, `heading`, `body`, `body2`, `caption`, `label`. It sets size, font, weight and spacing together, and `size`, `font`, `weight`, `lineHeight`, `letterSpacing` and `case` set them one by one. Text style fields go on the text inside a frame, never on the frame.
-- Bind `radius`, `gap`, `padding`, `strokeWidth`, `opacity` or `box` sides by name, as `gap: "{gap.group}"`, to follow style changes.
+Sizes are pixels on the deck's slide, 1920 by 1080 for 16:9. The `look` guide lists every field, value and limit, with theme colours, text styles and binding by name: read it before you design.
 
 ## The answer
 
@@ -108,6 +105,6 @@ Sizes are pixels on the deck's slide. The `look` guide lists every field, value 
 ## Refusals
 
 - `person-protected`: a person changed that layer during your run. Leave it.
-- `field`, `dead`, `kind`, `limit`: the note names the operation, its number and line, and what to change. Fix that operation and send the script again.
+- `field`, `dead`, `kind`, `limit`: the note names the operation, its number and line, and what to change.
 - `script`: the script threw, or ran past its time or memory. Nothing landed.
 - `busy`: another of your scripts is waiting. Try again when it finishes.
