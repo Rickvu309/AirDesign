@@ -2,7 +2,7 @@ import { budgeted, printsOf, threadMs } from "@airdesign/agent"
 import * as doom from "@airdesign/doom"
 import { resolveFont } from "@airdesign/fonts"
 import { newDeckTheme, placeholderWords, problemRules, variablesOf } from "@airdesign/taste"
-import type { Charge } from "@airdesign/usage"
+import { askCeiling, askCost } from "@airdesign/usage"
 import { randomInt } from "node:crypto"
 
 import { admitCaller } from "../account/caller-log.js"
@@ -11,9 +11,9 @@ import { type Fonts, servedFontMetrics } from "../platform/font-metrics.js"
 import type { Sql } from "../platform/pool.js"
 import type { AiraSettings } from "./aira.js"
 import type { AiraLimits } from "./aira-limits.js"
-import type { JsonAsk, JsonCall } from "./anthropic-transport.js"
+import type { JsonAnswer, JsonAsk, JsonCall } from "./anthropic-transport.js"
 import { rebuildLimits, rebuiltBlockSteps } from "./template-blocks.js"
-import { askedTokens, chargeAsked, roomToAsk } from "./template-spend.js"
+import { chargeAsked, roomToAsk } from "./template-spend.js"
 
 const redactionModel = "claude-haiku-5-5"
 const redactionTimeBox = 4_500
@@ -233,35 +233,33 @@ function asksOf(source: doom.Redactable): Asks {
 
 const callsOf = (asks: Asks): readonly JsonCall[] => [asks.deck, ...asks.chunks.map(({ call }) => call)]
 
-const sentBytes = (asks: Asks): number =>
-  callsOf(asks).reduce(
-    (total, call) =>
-      total + doom.bytesOf(call.system) + doom.bytesOf(call.user) + doom.bytesOf(JSON.stringify(call.schema)),
-    0,
+const ceilingOf = (call: JsonCall): number =>
+  askCeiling(
+    call.model,
+    doom.bytesOf(call.system) + doom.bytesOf(call.user) + doom.bytesOf(JSON.stringify(call.schema)),
+    call.max_tokens,
   )
 
-const answeredBytes = (answer: PromiseSettledResult<unknown>): number => {
-  if (answer.status === "rejected" || answer.value === undefined) return askedMost
-  return Math.min(askedMost, doom.bytesOf(JSON.stringify(answer.value) ?? ""))
-}
+const heldOf = (asks: Asks): number => callsOf(asks).reduce((total, call) => total + ceilingOf(call), 0)
+
+const costOf = (call: JsonCall, answer: PromiseSettledResult<JsonAnswer>): number =>
+  answer.status === "fulfilled" ? askCost(call.model, answer.value.usage) : ceilingOf(call)
 
 async function askModel(
   model: NonNullable<RedactionHost["model"]>,
   asks: Asks,
   timeBox: number,
-): Promise<Asked & { readonly spent: Charge }> {
+): Promise<Asked & { readonly spent: number }> {
   const signal = AbortSignal.timeout(timeBox)
-  const settled = await Promise.allSettled(callsOf(asks).map((call) => model.ask(call, model.key, signal)))
+  const calls = callsOf(asks)
+  const settled = await Promise.allSettled(calls.map((call) => model.ask(call, model.key, signal)))
   const [deck, ...answers] = settled
   const read = answers.flatMap((answer, at) =>
-    answer.status === "fulfilled" ? [readChunk(answer.value, asks.chunks[at]!.chunk)] : [],
+    answer.status === "fulfilled" ? [readChunk(answer.value.answer, asks.chunks[at]!.chunk)] : [],
   )
-  const deckAnswer = deck?.status === "fulfilled" ? readDeck(deck.value) : undefined
+  const deckAnswer = deck?.status === "fulfilled" ? readDeck(deck.value.answer) : undefined
   return {
-    spent: askedTokens(
-      sentBytes(asks),
-      settled.reduce((total, answer) => total + answeredBytes(answer), 0),
-    ),
+    spent: settled.reduce((total, answer, at) => total + costOf(calls[at]!, answer), 0),
     deck: deckAnswer,
     placeholders: {
       ...(deckAnswer?.name === undefined ? {} : { deck: deckAnswer.name }),
@@ -369,8 +367,7 @@ async function askedWithin(
   options: RedactionOptions,
 ): Promise<Asked | Exclude<RedactionRefusal, "limit">> {
   const asks = asksOf(source)
-  const most = askedTokens(sentBytes(asks), callsOf(asks).length * askedMost)
-  const room = await roomToAsk(host.db, model, account, host.now(), most, options.once)
+  const room = await roomToAsk(host.db, model, account, host.now(), heldOf(asks), options.once)
   if (!room.ok) return { refusal: "allowance", resets: room.resets }
   const asked = await askModel(model, asks, host.timeBox ?? redactionTimeBox)
   await chargeAsked(host.db, model, account, host.now(), asked.spent)

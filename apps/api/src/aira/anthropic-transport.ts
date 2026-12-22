@@ -1,4 +1,5 @@
 import type { ModelInput, ModelTool } from "@airdesign/catalog"
+import type { Asked } from "@airdesign/usage"
 import Anthropic from "@anthropic-ai/sdk"
 
 import type { ModelCall, ModelOpen, TokenCount, Transport } from "./aira.js"
@@ -122,7 +123,17 @@ export type JsonCall = {
   readonly schema: Readonly<Record<string, unknown>>
 }
 
-export type JsonAsk = (call: JsonCall, key: string, signal: AbortSignal) => Promise<unknown>
+export type JsonAnswer = { readonly answer: unknown; readonly usage: Asked }
+
+export type JsonAsk = (call: JsonCall, key: string, signal: AbortSignal) => Promise<JsonAnswer>
+
+function parsed(text: string): unknown {
+  try {
+    return JSON.parse(text) as unknown
+  } catch {
+    return undefined
+  }
+}
 
 export function anthropicJson(baseURL?: string): JsonAsk {
   const clientOf = clientsFor(baseURL)
@@ -137,13 +148,17 @@ export function anthropicJson(baseURL?: string): JsonAsk {
       },
       { signal },
     )
-    if (message.stop_reason !== "end_turn") return undefined
-    const text = message.content.flatMap((block) => (block.type === "text" ? [block.text] : [])).join("")
-    try {
-      return JSON.parse(text) as unknown
-    } catch {
-      return undefined
+    const { usage } = message
+    const asked = {
+      input: usage.input_tokens,
+      output: usage.output_tokens,
+      write5m: usage.cache_creation_input_tokens ?? 0,
+      write1h: 0,
+      read: usage.cache_read_input_tokens ?? 0,
     }
+    if (message.stop_reason !== "end_turn") return { answer: undefined, usage: asked }
+    const text = message.content.flatMap((block) => (block.type === "text" ? [block.text] : [])).join("")
+    return { answer: parsed(text), usage: asked }
   }
 }
 
