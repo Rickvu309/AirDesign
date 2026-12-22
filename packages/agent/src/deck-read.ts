@@ -82,7 +82,7 @@ export function readAnswer(opened: Opened, query: Query, laid?: Laid, given?: Ch
   const { chosen, next } = picked
   const slides = doom.slidesOf(opened.fold).map((slide) => slide.id)
   const found = laid === undefined || laid.problems.length === 0 ? {} : { problems: listed(laid.problems) }
-  const { theme, language } = doom.deckOf(opened.fold)
+  const { theme, language, size } = doom.deckOf(opened.fold)
   const definitions = deckDefinitions(opened.fold)
   const named = styleOf(theme)
   const pictures = doom
@@ -93,6 +93,7 @@ export function readAnswer(opened: Opened, query: Query, laid?: Laid, given?: Ch
     deck: opened.deck,
     rev: opened.rev,
     name: doom.deckName(opened.fold),
+    size,
     slides,
     ...(next === undefined ? {} : { next }),
     style: named?.style.id ?? null,

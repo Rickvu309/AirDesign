@@ -217,6 +217,23 @@ describe("readForAgent", () => {
   })
 })
 
+describe("readForAgent reads back what update sets", () => {
+  it("prints a layer's link and a frame's clip as the fields that set them", () => {
+    const linked = build(richDeck(), change({ op: "update", target: ids.title, link: "example.com/q3" }))
+    const jumps = build(linked, change({ op: "update", target: more.titled, link: ids.slide }))
+    const clipped = build(jumps, change({ op: "update", target: more.frame, clip: true }))
+    const read = lines(readForAgent(clipped, "all"))
+    const of = (id: string) => read.find((line) => line.includes(`${id} `))
+    expect(of(ids.title)).toContain('link="https://example.com/q3"')
+    expect(of(more.titled)).toContain(`link="${ids.slide}"`)
+    expect(of(more.frame)).toContain(" clip")
+    const loose = lines(readForAgent(build(clipped, change({ op: "update", target: more.frame, clip: false })), "all"))
+    expect(loose.find((line) => line.includes(`${more.frame} `))).not.toContain("clip")
+    const unlinked = build(clipped, change({ op: "update", target: ids.title, link: "none" }))
+    expect(lines(readForAgent(unlinked, "all")).find((line) => line.includes(`${ids.title} `))).not.toContain("link=")
+  })
+})
+
 describe("readForAgent of a line", () => {
   it("names the layer and side each attached end follows, and a route that is not straight", () => {
     const doom = build(
