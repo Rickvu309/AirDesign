@@ -73,11 +73,15 @@ function readFolder(root: string, folderPath: string): Guide {
   }
 }
 
+const guideFolders = (root: string) =>
+  filesUnder(root)
+    .filter((path) => path.endsWith(`/${manifest}`))
+    .map((path) => path.slice(0, -manifest.length - 1))
+
 export function guides(): readonly Guide[] {
   const root = filesDir()
-  const read = filesUnder(root)
-    .filter((path) => path.endsWith(`/${manifest}`))
-    .map((path) => readFolder(root, path.slice(0, -manifest.length - 1)))
+  const read = guideFolders(root)
+    .map((folder) => readFolder(root, folder))
     .sort((a, b) => (a.name < b.name ? -1 : 1))
   const twice = read.find((each, index) => index > 0 && read[index - 1]!.name === each.name)
   if (twice !== undefined)
@@ -86,7 +90,7 @@ export function guides(): readonly Guide[] {
 }
 
 function pieceGuide(name: string) {
-  const kit = guides().find((each) => each.name === "kit")
+  const kit = guide("kit")
   const line = kit?.markdown.split("\n").find((each) => each.startsWith(`- \`kit/${name}\` (`))
   if (line === undefined) return undefined
   const said = line.slice(2)
@@ -103,7 +107,11 @@ function pieceGuide(name: string) {
 }
 
 export function guide(name: string): Guide | undefined {
-  if (!name.startsWith("kit/")) return guides().find((candidate) => candidate.name === name)
+  if (!name.startsWith("kit/")) {
+    const root = filesDir()
+    const folder = guideFolders(root).find((each) => each.slice(each.lastIndexOf("/") + 1) === name)
+    return folder === undefined ? undefined : readFolder(root, folder)
+  }
   const page = name.slice("kit/".length)
   const detail = page.startsWith("jobs/")
     ? jobGuide(page.slice("jobs/".length))
