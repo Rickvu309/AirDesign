@@ -30,9 +30,47 @@ describe("script pool", () => {
     expect(ended).toMatchObject([
       { ok: false, stop: "time" },
       { ok: false, stop: "time" },
-      { ok: false, stop: "busy" },
-      { ok: false, stop: "busy" },
+      { ok: false, stop: "time" },
+      { ok: false, stop: "time" },
     ])
+  })
+
+  it("runs one account's scripts on every worker but one, queues the rest in order, and refuses only a full queue", async () => {
+    const slots = Math.max(2, Math.min(4, availableParallelism() - 1))
+    const share = slots - 1
+    const queued = 8
+    const order: string[] = []
+    const held = new Map<string, () => void>()
+    const holding: Operation = (verb, fields) =>
+      new Promise((resolve) => {
+        const who = (fields as { who: string }).who
+        order.push(who)
+        held.set(who, () => resolve({ ok: true, value: verb }))
+      })
+    const names = Array.from({ length: share + queued + 1 }, (_, at) => `agent-${String(at)}`)
+    const ends = names.map((who) =>
+      scripts.run({ account: "parallel", script: `insert({ who: "${who}" })`, operation: holding }),
+    )
+    while (order.length < share) await new Promise((resolve) => setImmediate(resolve))
+    const refused = await ends.at(-1)
+    expect(refused).toMatchObject({ ok: false, stop: "busy" })
+    const other = await scripts.run({ account: "other", script: "1 + 1", operation: holding })
+    expect(other).toMatchObject({ ok: true, result: 2 })
+    expect(order).toEqual(names.slice(0, share))
+    let done = false
+    const all = Promise.all(ends.slice(0, -1)).then((each) => {
+      done = true
+      return each
+    })
+    while (!done) {
+      for (const [who, free] of held) {
+        held.delete(who)
+        free()
+      }
+      await new Promise((resolve) => setImmediate(resolve))
+    }
+    expect((await all).every((end) => end.ok)).toBe(true)
+    expect(order).toEqual(names.slice(0, -1))
   })
 
   it("runs a script, answers each operation at once and keeps the last value and the logs", async () => {
