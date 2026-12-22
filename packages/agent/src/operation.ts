@@ -1,7 +1,7 @@
 import type { DeckId, SlideFormat, StoredPicture } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
-import type { Answer } from "./answer.js"
+import { refused, type Answer } from "./answer.js"
 import type { DeckHost, Opened, TraceCrop, TraceResult } from "./deck-host.js"
 import type { NamedImages } from "./named-image.js"
 import type { Holds, Laid } from "./problems-answer.js"
@@ -17,7 +17,7 @@ export type OperationContext = {
   readonly refuse: (answer: Answer) => never
   readonly detached: (node: doom.NodeId) => string
   readonly guarded: (node: doom.NodeId) => boolean
-  readonly screenshot: (slide: doom.NodeId, width: number) => void
+  readonly screenshot: (slide: doom.NodeId, width: number, limit?: number) => void
   readonly laid: (slides: readonly doom.NodeId[], view?: doom.Doom, holds?: Holds) => Promise<Laid>
   readonly fetches: boolean
   readonly images: (names: readonly string[], field: string) => Promise<NamedImages>
@@ -106,6 +106,14 @@ export function targeted(fields: Readonly<Record<string, unknown>>): Readonly<Re
   const one = target === undefined ? [] : [target]
   const many = Array.isArray(targets) ? targets : targets === undefined ? [] : [targets]
   return { ...rest, targets: [...one, ...many] }
+}
+
+export function limitOf(at: Pick<OperationContext, "refuse">, limit: unknown, most?: number): number | undefined {
+  if (limit === undefined) return undefined
+  if (typeof limit === "number" && Number.isInteger(limit) && limit >= 1 && (most === undefined || limit <= most))
+    return limit
+  const range = most === undefined ? "of 1 or more" : `from 1 to ${most.toLocaleString("en")}`
+  return at.refuse(refused("field", { field: "limit", note: `Give a whole number ${range}, or leave limit out.` }))
 }
 
 export const kindWords = (node: doom.Node) => (node.type === "slide" ? "slide" : doom.layerKind(node))

@@ -1,8 +1,8 @@
 import { findKinds, type FindKind, hitsOf, shownOf, weakOf } from "@airdesign/taste"
 
 import { told } from "../answer.js"
-import { foundShown } from "../budget.js"
-import { defineOperation } from "../operation.js"
+import { foundShown, mostAsked } from "../budget.js"
+import { defineOperation, limitOf } from "../operation.js"
 
 const isKind = (kind: unknown): kind is FindKind => (findKinds as readonly unknown[]).includes(kind)
 
@@ -18,10 +18,10 @@ function otherKind(kind: unknown): string {
 export const find = defineOperation({
   name: "find",
   readsNoDeck: true,
-  fields: ["query", "kind"],
+  fields: ["query", "kind", "limit"],
   guide: "kit",
   example: 'find({ query: "funnel with stages" })',
-  run: (at, { query, kind }) => {
+  run: (at, { query, kind, limit }) => {
     if (typeof query !== "string")
       return at.refuse(
         told(false, {
@@ -31,10 +31,11 @@ export const find = defineOperation({
           note: 'field query. Give the words to look for, such as "funnel with stages".',
         }),
       )
+    const shown = limitOf(at, limit, mostAsked.foundShown) ?? foundShown
     if (kind !== undefined && !isKind(kind)) return { found: [], more: 0, next: otherKind(kind) }
     const hits = hitsOf(query, kind)
     if (hits.length === 0) return { found: [], more: 0, next: kitNext }
-    const found = shownOf(hits, foundShown).map(({ unit }) => unit)
+    const found = shownOf(hits, shown).map(({ unit }) => unit)
     const more = hits.length - found.length
     return weakOf(hits) ? { found, more, next: weakNext } : { found, more }
   },

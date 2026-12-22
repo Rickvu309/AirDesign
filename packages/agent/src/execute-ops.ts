@@ -47,6 +47,8 @@ export type Plan = {
   readonly names: Map<string, string>
   readonly shots: doom.NodeId[]
   shotWidth?: number
+  shotLimit?: number
+  limited: boolean
   retired?: string
   readonly swapped: string[]
   refused?: { readonly op: number; readonly said: string; readonly answer: Readonly<Record<string, unknown>> }
@@ -168,6 +170,7 @@ export function newPlan(
     redraws: [],
     names: new Map(),
     shots: [],
+    limited: false,
     ahead,
     prints: printsOf(host.account),
   }
@@ -395,9 +398,10 @@ export function contextOf(plan: Plan, op: number, verb: Verb): OperationContext 
         [node, ...doom.descendantsOf(plan.view, node).map(({ id }) => id)].some((id) => held.has(id))
       )
     },
-    screenshot: (slide, width) => {
+    screenshot: (slide, width, limit) => {
       if (!plan.shots.includes(slide)) plan.shots.push(slide)
       plan.shotWidth = Math.max(width, plan.shotWidth ?? width)
+      if (limit !== undefined) plan.shotLimit = Math.max(limit, plan.shotLimit ?? 0)
     },
     laid: (slides, view, holds) =>
       laidOnce(view ?? plan, plan.host, plan.opened.deck, view ?? plan.view, slides, holds),

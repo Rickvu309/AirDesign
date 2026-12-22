@@ -106,9 +106,10 @@ const figureFirst = (problems: readonly Problem[]) => [
 
 export function listed(
   problems: readonly Problem[],
+  shown = shownProblems,
 ): readonly Problem[] | readonly Pick<Problem, "code" | "node" | "note">[] {
   return figureFirst(problems)
-    .slice(0, shownProblems)
+    .slice(0, shown)
     .map((found) => (layoutCodes.has(found.code) ? { code: found.code, node: found.node, note: found.note } : found))
 }
 

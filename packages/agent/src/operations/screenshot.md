@@ -1,1 +1,1 @@
-- `screenshot({ target, width? })` shows the slide holding `target` once the edit lands, up to 4 a call; `width` 320-1920, default 1280.
+- `screenshot({ target, width?, limit? })` shows the slide holding `target` once the edit lands, up to 4 a call, or `limit` up to 10; `width` 320-1920, default 1280.

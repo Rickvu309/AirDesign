@@ -115,6 +115,25 @@ describe("find", () => {
     expect(answer.more).toBeGreaterThan(0)
   })
 
+  it("lists as many hits as limit asks for, up to 50, and counts the rest", async () => {
+    const query = "compare estimates with uncertainty over time for each group"
+    const shown = await found(`find({ query: "${query}" })`)
+    const asked = await found(`find({ query: "${query}", limit: 20 })`)
+    expect(asked.found).toHaveLength(20)
+    expect(asked.found.slice(0, 4)).toEqual(shown.found.slice(0, 4))
+    expect(asked.found.length + asked.more).toBe(shown.found.length + shown.more)
+  })
+
+  it("refuses a limit that is not a whole number from 1 to 50, and names the range", async () => {
+    const { execute } = agent()
+    for (const limit of ["0", "51", "2.5", '"5"'])
+      expect(await execute(`find({ query: "funnel", limit: ${limit} })`)).toMatchObject({
+        ok: false,
+        field: "limit",
+        note: "Nothing landed. Operation 1 (find) at line 1: field limit. Give a whole number from 1 to 50, or leave limit out.",
+      })
+  })
+
   it("shows five hits whenever five match, within the byte cap, for every block's purpose and every style and guide name", async () => {
     const { execute } = agent()
     const deck = (await execute("createDeck()")).deck as string
@@ -193,7 +212,7 @@ describe("find with no deck", () => {
       op: 1,
       verb: "find",
       field: "words",
-      note: "Nothing landed. Operation 1 (find) at line 1: find takes no words. Its fields: query, kind.",
+      note: "Nothing landed. Operation 1 (find) at line 1: find takes no words. Its fields: query, kind, limit.",
     })
   })
 
