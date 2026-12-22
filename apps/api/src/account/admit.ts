@@ -6,8 +6,8 @@ export type CallerLog = {
 
 type AdmissionText =
   | `Five decks in one minute. The next deck can open in ${string} seconds.`
-  | `Ninety tool calls in five minutes. The next tool call can run in ${string} seconds.`
-  | `Three hundred tool calls in five minutes from this account's agents. The next tool call can run in ${string} seconds.`
+  | `Three hundred tool calls in five minutes. The next tool call can run in ${string} seconds.`
+  | `Six hundred tool calls in five minutes from this account's agents. The next tool call can run in ${string} seconds.`
   | `One hundred twenty turns in five minutes. The next turn can start in ${string} seconds.`
   | `Ten new templates in one hour. The next template can start in ${string} seconds.`
   | `${string} new brand lookups in one hour. The next lookup can run in ${string} seconds.`
@@ -19,14 +19,14 @@ export type Admission =
 
 const limitOf = {
   deck: 5,
-  tool: 90,
+  tool: 300,
   turn: 120,
   template: 10,
   logo: 120,
   client: 20,
 } as const
 
-const accountTools = 300
+const accountTools = 600
 
 const windowOf = {
   deck: 60_000,
@@ -52,9 +52,10 @@ function sentence(kind: LimitKind, now: number, resetsAt: number, account: boole
   if (kind === "logo")
     return `${String(most)} new brand lookups in one hour. The next lookup can run in ${seconds} seconds.`
   if (account)
-    return `Three hundred tool calls in five minutes from this account's agents. The next tool call can run in ${seconds} seconds.`
+    return `Six hundred tool calls in five minutes from this account's agents. The next tool call can run in ${seconds} seconds.`
   if (kind === "deck") return `Five decks in one minute. The next deck can open in ${seconds} seconds.`
-  if (kind === "tool") return `Ninety tool calls in five minutes. The next tool call can run in ${seconds} seconds.`
+  if (kind === "tool")
+    return `Three hundred tool calls in five minutes. The next tool call can run in ${seconds} seconds.`
   if (kind === "template") return `Ten new templates in one hour. The next template can start in ${seconds} seconds.`
   if (kind === "client") return `Twenty new agent connections in one hour. The next can start in ${seconds} seconds.`
   return `One hundred twenty turns in five minutes. The next turn can start in ${seconds} seconds.`

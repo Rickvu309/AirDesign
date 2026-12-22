@@ -155,28 +155,20 @@ for (const pairing of ["two agents", "Aira and an agent"] as const) {
 }
 
 describe("tool call limits", () => {
-  it("give each agent its own ninety calls in five minutes and the account three hundred", async () => {
+  it("give each agent its own three hundred calls in five minutes and the account six hundred", async () => {
     const owner = await account()
-    const tokens = await Promise.all(["one", "two", "three", "four"].map((name) => grant(owner, name)))
-    const callers = await Promise.all(tokens.map((token) => connected({ authorization: `Bearer ${token}` })))
-    const [one, two, three, four] = callers
-    if (one === undefined || two === undefined || three === undefined || four === undefined) throw new Error("agents")
-    for (let count = 0; count < 90; count += 1) expect((await one.call("get_app_state", {})).ok).toBe(true)
-    const ninetyFirst = await one.call("get_app_state", {})
-    expect(ninetyFirst.text).toMatch(/^Ninety tool calls in five minutes\./)
+    const tokens = await Promise.all(["one", "two", "three"].map((name) => grant(owner, name)))
+    const [one, two, three] = await Promise.all(tokens.map((token) => connected({ authorization: `Bearer ${token}` })))
+    if (one === undefined || two === undefined || three === undefined) throw new Error("agents")
     await Promise.all(
-      (
-        [
-          [two, 90],
-          [three, 90],
-          [four, 30],
-        ] as const
-      ).map(async ([agent, calls]) => {
-        for (let count = 0; count < calls; count += 1) expect((await agent.call("get_app_state", {})).ok).toBe(true)
+      [one, two].map(async (agent) => {
+        for (let count = 0; count < 300; count += 1) expect((await agent.call("get_app_state", {})).ok).toBe(true)
       }),
     )
-    const threeHundredFirst = await four.call("get_app_state", {})
-    expect(threeHundredFirst.text).toMatch(/^Three hundred tool calls in five minutes from this account's agents\./)
+    const threeHundredFirst = await one.call("get_app_state", {})
+    expect(threeHundredFirst.text).toMatch(/^Three hundred tool calls in five minutes\./)
+    const sixHundredFirst = await three.call("get_app_state", {})
+    expect(sixHundredFirst.text).toMatch(/^Six hundred tool calls in five minutes from this account's agents\./)
   }, 60_000)
 })
 

@@ -32,20 +32,32 @@ describe("admit", () => {
     expect(opened.events).toHaveLength(5)
   })
 
-  it("allows the ninetieth tool call and refuses the ninety-first", () => {
-    const called = take(emptyLog(), "tool", 90, (index) => index)
-    const refused = admit(called, "tool", 89)
+  it("allows the three hundredth tool call and refuses the three hundred and first", () => {
+    const called = take(emptyLog(), "tool", 300, (index) => index)
+    const refused = admit(called, "tool", 299)
     expect(refused.ok).toBe(false)
     if (refused.ok) return
     expect(refused.log).toBe(called)
-    expect(refused.log.events).toHaveLength(90)
+    expect(refused.log.events).toHaveLength(300)
     expect(refused.resetsAt).toBe(300_000)
-    expect(refused.text).toBe("Ninety tool calls in five minutes. The next tool call can run in 300 seconds.")
+    expect(refused.text).toBe("Three hundred tool calls in five minutes. The next tool call can run in 300 seconds.")
     const next = admit(called, "tool", 300_000)
     expect(next.ok).toBe(true)
     if (!next.ok) return
-    expect(next.log.events).toHaveLength(90)
-    expect(called.events).toHaveLength(90)
+    expect(next.log.events).toHaveLength(300)
+    expect(called.events).toHaveLength(300)
+  })
+
+  it("admits the measured peak of a twelve-slide build by twelve parallel subagents, 157 calls in 150 seconds, from two agents at once", () => {
+    const measured = 157
+    let log = emptyLog()
+    for (let call = 0; call < measured; call += 1)
+      for (const agent of ["claude-code", "aira"]) {
+        const admitted = admit(log, "tool", Math.floor((call * 150_000) / measured), agent)
+        if (!admitted.ok) throw new Error(admitted.text)
+        log = admitted.log
+      }
+    expect(log.events).toHaveLength(2 * measured)
   })
 
   it("allows the hundred-twentieth turn and refuses the hundred-twenty-first", () => {
@@ -97,42 +109,36 @@ describe("admit", () => {
       expect(log.events.length).toBeLessThanOrEqual(30)
       now += 10_000
     }
-    const filled = take(emptyLog(), "tool", 90, () => 5_000_000)
+    const filled = take(emptyLog(), "tool", 300, () => 5_000_000)
     const refused = admit(filled, "tool", 5_000_000)
     expect(refused.ok).toBe(false)
     if (refused.ok) return
-    expect(refused.log.events).toHaveLength(90)
-    expect(refused.text).toBe("Ninety tool calls in five minutes. The next tool call can run in 300 seconds.")
+    expect(refused.log.events).toHaveLength(300)
+    expect(refused.text).toBe("Three hundred tool calls in five minutes. The next tool call can run in 300 seconds.")
   })
 
-  it("gives each agent its own ninety tool calls and refuses the account's three hundred and first", () => {
+  it("gives each agent its own three hundred tool calls and refuses the account's six hundred and first", () => {
     let log = emptyLog()
-    for (const [agent, calls] of [
-      ["one", 90],
-      ["two", 90],
-      ["three", 90],
-      ["four", 30],
-    ] as const) {
-      for (let call = 0; call < calls; call += 1) {
+    for (const agent of ["one", "two"]) {
+      for (let call = 0; call < 300; call += 1) {
         const admitted = admit(log, "tool", call, agent)
         if (!admitted.ok) throw new Error(admitted.text)
         log = admitted.log
       }
-      if (calls < 90) continue
-      const full = admit(log, "tool", 90, agent)
+      const full = admit(log, "tool", 300, agent)
       expect(full.ok).toBe(false)
       if (full.ok) return
-      expect(full.text).toBe("Ninety tool calls in five minutes. The next tool call can run in 300 seconds.")
+      expect(full.text).toBe("Three hundred tool calls in five minutes. The next tool call can run in 300 seconds.")
     }
-    const fifth = admit(log, "tool", 95, "five")
-    expect(fifth.ok).toBe(false)
-    if (fifth.ok) return
-    expect(fifth.log).toBe(log)
-    expect(fifth.resetsAt).toBe(300_000)
-    expect(fifth.text).toBe(
-      "Three hundred tool calls in five minutes from this account's agents. The next tool call can run in 300 seconds.",
+    const third = admit(log, "tool", 305, "three")
+    expect(third.ok).toBe(false)
+    if (third.ok) return
+    expect(third.log).toBe(log)
+    expect(third.resetsAt).toBe(300_000)
+    expect(third.text).toBe(
+      "Six hundred tool calls in five minutes from this account's agents. The next tool call can run in 300 seconds.",
     )
-    expect(admit(log, "tool", 300_000, "five").ok).toBe(true)
+    expect(admit(log, "tool", 300_000, "three").ok).toBe(true)
   })
 
   it("counts a deck apart from a tool call and a turn", () => {
