@@ -34,13 +34,14 @@ async function placed(block: string, { title = true, box = "", above = "" } = {}
     `const v = variables({})
 const s = insert({ kind: "slide" })
 ${title ? titled : ""}${above}const b = insert({ kind: "block", parent: s, ${block}${box === "" ? "" : `, box: ${box}`} })
-;({ s, b, body: { y: v["layout.region.body.y"], h: v["layout.region.body.h"] }, problems: (({ findings: f, advisories: a = [] }) => [...f, ...a])(findings({ target: s })) })`,
+;({ s, b, floor: v["layout.region.source.y"] - v["gap.group"], body: { y: v["layout.region.body.y"], h: v["layout.region.body.h"] }, problems: (({ findings: f, advisories: a = [] }) => [...f, ...a])(findings({ target: s })) })`,
     deck,
   )
   expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
-  const { s, b, body, problems } = answer.fields.result as {
+  const { s, b, body, floor, problems } = answer.fields.result as {
     s: doom.NodeId
     b: doom.NodeId
+    floor: number
     body: { y: number; h: number }
     problems: readonly { code: string; note: string }[]
   }
@@ -49,7 +50,7 @@ ${title ? titled : ""}${above}const b = insert({ kind: "block", parent: s, ${blo
   const boxes: readonly Box[] = root.children.map(({ box }) => box)
   const top = root.box.y + Math.min(...boxes.map(({ y }) => y))
   const end = root.box.y + Math.max(...boxes.map(({ y, h }) => y + h))
-  return { frame: root.box, ink: { top, end }, body, problems }
+  return { frame: root.box, ink: { top, end }, body, floor, problems }
 }
 
 describe("a block that cannot fill the body", () => {
@@ -224,7 +225,7 @@ ${titled}const b = insert({ kind: "block", parent: s, ${strip}, box: { x: v["lay
 
 describe("service blueprint placement", () => {
   const blueprint = 'block: "service-blueprint"'
-  it("uses the slide margins and leaves room for the actual title", async () => {
+  it("uses the slide margins and leaves room for the actual title and a source", async () => {
     const bare = await placed(blueprint, { title: false })
     const titled = await placed(blueprint + ', title: ""')
     const long = await placed(blueprint + ', title: ""', {
@@ -237,7 +238,7 @@ describe("service blueprint placement", () => {
     expect(long.frame.y).toBeLessThan(long.body.y)
     for (const { frame, ink, problems } of [bare, titled, long]) {
       expect(problems).toEqual([])
-      expect(frame.y + frame.h).toBe(1080 - bare.frame.y)
+      expect(frame.y + frame.h).toBe(Math.min(bare.floor, 1080 - bare.frame.y))
       expect(ink.end).toBeCloseTo(frame.y + frame.h)
     }
   })

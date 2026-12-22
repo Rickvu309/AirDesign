@@ -112,7 +112,7 @@ function addWords(
       ? emptyPlaceholderFor(draft, slide, made.style, intent.box !== undefined, starts)
       : undefined
   const pinned = intent.box !== undefined && intent.sizing?.h === "fixed"
-  if (empty !== undefined) {
+  if (empty !== undefined && intent.box === undefined) {
     const held = propOf(empty, "text") as Text
     const { textStyle: _, ...unstyled } = intent
     const next = textOfLook(unstyled, held, held.style, themeOf(draft)) as Text
@@ -146,7 +146,7 @@ function addWords(
   const held = pinned || (intent.box !== undefined && (alignV ?? "top") !== "top" && high <= intent.box.h)
   const grows = hugs && !held
   const filled = labelled && intent.fill === undefined && intent.stroke === undefined
-  create(draft, "shape", parent.id, {
+  const values = {
     ...surfaced(draft, intent, {}, kind === "path" ? "center" : "inside"),
     ...(kind === "shape" && intent.radius === undefined ? { radius: defaultsOf(draft).cardRadius } : {}),
     ...(filled ? { fills: [solid("accent1")] } : {}),
@@ -158,11 +158,13 @@ function addWords(
       : {
           text: {
             ...made,
-            resize: grows ? "height" : "fixed",
+            resize: grows ? ("height" as const) : ("fixed" as const),
             ...(labelled ? { alignV: alignV ?? "center" } : {}),
           },
         }),
-  })
+  }
+  if (empty === undefined) create(draft, "shape", parent.id, values)
+  else put(draft, empty.id, values)
 }
 
 function lineGeometry(draft: Draft, parent: Node, box: Box, intent: Add): Extract<Geometry, { kind: "line" }> {
