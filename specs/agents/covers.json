@@ -5,7 +5,7 @@
       "file": "packages/agent/src/execute-tool.ts",
       "names": ["executeTool"],
       "digest": "a9ce448993bf",
-      "blob": "6bc5e18baeebc362dd646b093534c00b085574fa"
+      "blob": "4dbc3827ba7e86eb7eb93efccc89d88935cec047"
     },
     {
       "file": "packages/agent/src/stop-tool.ts",
@@ -28,8 +28,8 @@
     {
       "file": "packages/agent/src/execute-ops.ts",
       "names": ["runOperation", "newPlan"],
-      "digest": "50ee54db52a7",
-      "blob": "7e33997d31f7beeb6ef537a6bff13b1c5b4d717e"
+      "digest": "4b84d0b87a17",
+      "blob": "24d4f569f1de7a43efd3d92ee1ec83b5598e17db"
     },
     {
       "file": "packages/agent/src/call-tool.ts",
