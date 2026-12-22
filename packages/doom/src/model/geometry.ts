@@ -28,6 +28,9 @@ export const readPathData: Reader<string> = matching(/^[MmLlHhVvCcSsQqTtAaZz0-9e
   max: pathLimit,
 })
 
+export const adjustReach = 1_000_000
+export const adjustMost = 12
+
 export type Channel = { readonly axis: "x" | "y"; readonly at: Px }
 const readChannel: Reader<Channel> = object({ axis: literal(["x", "y"]), at: px() })
 
@@ -71,7 +74,10 @@ const tableReaders = Object.fromEntries(tableKinds.map((kind) => [kind, kinds[ki
 export const readGeometry: Reader<Geometry> = variant("kind", {
   rect: object({}),
   ellipse: object({}),
-  preset: object({ name: matching(/^[A-Za-z0-9]+$/, 40) }, { adjust: list(finite(-1_000_000, 1_000_000), 12) }),
+  preset: object(
+    { name: matching(/^[A-Za-z0-9]+$/, 40) },
+    { adjust: list(finite(-adjustReach, adjustReach), adjustMost) },
+  ),
   path: object(
     { d: readPathData },
     { fillStroke: boolean, fillRule: literal(["evenodd"]), more: list(readPathData, 16, 1) },

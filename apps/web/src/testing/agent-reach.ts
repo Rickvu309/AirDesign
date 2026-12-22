@@ -17,7 +17,7 @@ function deckOf(children: readonly doom.TreeNode[]) {
   return { ...grown, view: grown.doom }
 }
 
-export type Probe = "words" | "card" | "rule" | "star" | "photo" | "panel" | "slide"
+export type Probe = "words" | "card" | "rule" | "star" | "photo" | "panel" | "arrow" | "slide"
 
 type Reach =
   | {
@@ -91,10 +91,19 @@ export const built = deckOf([
     },
   },
   { type: "frame", name: "panel", props: { box: spot(300, 500, 400, 200), fills: solid("background2") }, children: [] },
+  {
+    type: "shape",
+    name: "arrow",
+    props: {
+      box: spot(1000, 500, 300, 120),
+      geometry: { kind: "preset", name: "rightArrow", adjust: [30_000, 60_000] },
+      fills: solid("accent1"),
+    },
+  },
 ])
 export const slide = built.slides[0]!
 export const idOf = (probe: Probe): doom.NodeId => (probe === "slide" ? slide : built.ids[probe]!)
-export const layers = ["words", "card", "rule", "star", "photo", "panel"] as const
+export const layers = ["words", "card", "rule", "star", "photo", "panel", "arrow"] as const
 
 export const sample: Readonly<Record<string, unknown>> = {
   fill: "accent2",
@@ -141,6 +150,7 @@ export const sample: Readonly<Record<string, unknown>> = {
   crop: { left: 10, top: 5 },
   recolor: "text2",
   shape: "ellipse",
+  adjust: { adj2: 80_000 },
   fillStroke: true,
   d: "M0 0L1 1",
   rotation: 15,
@@ -192,6 +202,7 @@ export const reach: Readonly<Record<string, Entry>> = {
   "panel:link.target": { agent: "update.link", writes: "link", on: "words", props: ["link"] },
   "panel:link.target#words": { agent: "update.text", writes: "text", on: "words", props: ["text"] },
   "panel:geometry.preset": { agent: "update.shape", writes: "geometry", on: "card", props: ["geometry"] },
+  "panel:geometry.adjust": { agent: "update.adjust", writes: "geometry", on: "arrow", props: ["geometry"] },
 
   "gesture:edit-text": { agent: "update.text", writes: "text", on: "words", props: ["text"] },
   "gesture:delete": { agent: "op.remove", props: ["parent"] },

@@ -60,9 +60,11 @@ export const shapeNames: readonly string[] = [
   ...Object.keys(presets).filter((name) => !connectorNames.has(name)),
 ]
 
-export function shapeGeometry(name: string): Geometry {
+export function shapeGeometry(name: string, adjust: Readonly<Record<string, number>> = {}): Geometry {
   if (name === "rect" || name === "ellipse") return { kind: name }
-  return { kind: "preset", name }
+  const named = Object.entries(adjustOf(name))
+  if (!named.some(([each]) => adjust[each] !== undefined)) return { kind: "preset", name }
+  return { kind: "preset", name, adjust: named.map(([each, value]) => adjust[each] ?? value) }
 }
 
 function ruleOf(shaped: Shaped | null | undefined): PresetRule | undefined {
@@ -118,12 +120,12 @@ export function presetOutline(
   }
 }
 
-export function adjustDefaults(name: string): Readonly<Record<string, number>> {
+export function adjustOf(name: string, held: readonly number[] = []): Readonly<Record<string, number>> {
   const rule = ruleOf({ kind: "preset", name })
   return Object.fromEntries(
-    (rule?.adjusts ?? []).map((definition) => {
+    (rule?.adjusts ?? []).map((definition, at) => {
       const [adjust = "", , value = "0"] = definition.trim().split(/\s+/)
-      return [adjust, Number(value)]
+      return [adjust, held[at] ?? Number(value)]
     }),
   )
 }

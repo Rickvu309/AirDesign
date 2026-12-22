@@ -1,5 +1,5 @@
 import { resolveControl } from "@/design/panel-arrangement"
-import { adjustDefaults } from "@airdesign/doom"
+import { adjustOf } from "@airdesign/doom"
 import { geometryCopy } from "@/copy/geometry-copy"
 import { NumberField } from "@/design/controls/number"
 import type { ControlProps } from "@/design/panel"
@@ -13,7 +13,7 @@ function presetOf(parent: unknown): string | null {
 
 export function AdjustControl({ control, palette, onChange }: ControlProps) {
   const preset = presetOf(control.parent)
-  const defaults = preset === null ? {} : adjustDefaults(preset)
+  const defaults = preset === null ? {} : adjustOf(preset)
   const names = Object.keys(defaults).filter(
     (name) => preset !== null && geometryCopy.adjust(preset, name) !== undefined,
   )

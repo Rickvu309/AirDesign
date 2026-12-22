@@ -54,7 +54,7 @@ describe("the Shape section", () => {
     const model = modelOf("badge")
     expect(find(model, "geometry", "preset").value).toBe("star5")
     expect(find(model, "geometry", "preset").desc).toEqual({ kind: "choice", options: doom.shapeNames })
-    expect(find(model, "geometry", "adjust").value).toEqual({ ...doom.adjustDefaults("star5"), adj: 30_000 })
+    expect(find(model, "geometry", "adjust").value).toEqual({ ...doom.adjustOf("star5"), adj: 30_000 })
     expect(() => find(modelOf("card"), "geometry", "adjust")).toThrow()
   })
 
@@ -65,7 +65,7 @@ describe("the Shape section", () => {
       kind: "preset",
       name: "triangle",
     })
-    const { hf, vf } = doom.adjustDefaults("star5")
+    const { hf, vf } = doom.adjustOf("star5")
     expect(
       prop(write(["badge"], find(modelOf("badge"), "geometry", "adjust"), { adj: 19_000 }), "badge", "geometry"),
     ).toEqual({ kind: "preset", name: "star5", adjust: [19_000, hf, vf] })

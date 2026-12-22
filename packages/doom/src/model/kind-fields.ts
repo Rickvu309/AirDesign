@@ -66,8 +66,8 @@ const tableFields = perKind<readonly TableField[]>((kind) => [...common, ...kind
 
 const listed = {
   slide: ["fill", "name", "hidden", "notes", "skipped", "transition"] as const,
-  text: [...common, ...painted, ...words, "shape"] as const,
-  shape: [...common, ...painted, ...words, "shape"] as const,
+  text: [...common, ...painted, ...words, "shape", "adjust"] as const,
+  shape: [...common, ...painted, ...words, "shape", "adjust"] as const,
   path: [...common, ...painted, ...words, "d", "fillStroke"] as const,
   line: [
     ...common,
@@ -86,7 +86,7 @@ const listed = {
     "labelAt",
   ] as const,
   frame: [...common, ...painted, "layout", "columns", "rows", "wrap", "gap", "padding", "align", "clip"] as const,
-  picture: [...common, ...painted, "shape", "fit", "crop", "recolor"] as const,
+  picture: [...common, ...painted, "shape", "adjust", "fit", "crop", "recolor"] as const,
   ...tableFields,
 }
 

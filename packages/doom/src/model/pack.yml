@@ -78,7 +78,20 @@ door:
     embedded-png.ts: [embeddedPng, embeddedPngLimits]
     fold-json.ts: [foldToJson, readFold, readLanded, readRuns, readStoredNode, revsToJson, runsToJson]
     geometry.ts:
-      [Arrow, Channel, End, Geometry, Rect, cardinalities, lineArrowheads, pathLimit, readGeometry, readPathData]
+      [
+        Arrow,
+        Channel,
+        End,
+        Geometry,
+        Rect,
+        adjustMost,
+        adjustReach,
+        cardinalities,
+        lineArrowheads,
+        pathLimit,
+        readGeometry,
+        readPathData,
+      ]
     graphemes.ts: [fontSamples, graphemes]
     ids.ts: [NodeId, Rev, nodeId, readNodeId, readRev, rev]
     intent-arrow.ts: [arrowField, startArrowField]
@@ -151,6 +164,7 @@ door:
         matching,
         object,
         quad,
+        record,
         refined,
         union,
         variant,

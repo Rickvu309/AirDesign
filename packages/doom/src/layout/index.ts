@@ -33,7 +33,7 @@ export { splinePath, taperedPath } from "./path-taper.js"
 export { type Bounds, type PlacedBox, boundsOf, cornersOf, placeBox, placeBoxes, placeSlide } from "./place-slide.js"
 export {
   type Site,
-  adjustDefaults,
+  adjustOf,
   boxAroundWords,
   presetHolds,
   presetOutline,

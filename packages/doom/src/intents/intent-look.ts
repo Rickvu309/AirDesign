@@ -2,7 +2,7 @@ import type { IntentColor, IntentFill, IntentLook } from "./intent-read.js"
 import type { IntentPaint, IntentTracks, NodeId, Sizing, Track } from "../model/index.js"
 import { labelStyle } from "../layout/index.js"
 import type { Arrow } from "../model/index.js"
-import { shapeGeometry } from "../layout/index.js"
+import { adjustOf, shapeGeometry } from "../layout/index.js"
 import { sameValue } from "../model/index.js"
 import { type Values, stop } from "./intent-draft.js"
 import { effectsOf } from "./intent-effects.js"
@@ -21,7 +21,7 @@ import {
 } from "../model/index.js"
 import type { Defaults } from "./placement-rules.js"
 import { type Theme, textFont } from "../model/index.js"
-import type { Box } from "../model/index.js"
+import type { Box, Geometry } from "../model/index.js"
 import { zeroBox } from "../model/index.js"
 import { familyOf, storedFace, type WeightName } from "../model/index.js"
 import type { Para, Text, TextStyleName } from "../model/index.js"
@@ -35,6 +35,7 @@ export type Now = {
   readonly text?: Text | undefined
   readonly effects?: readonly Effect[] | EffectStyleName | undefined
   readonly sizing?: Sizing | undefined
+  readonly geometry?: Geometry | undefined
 }
 
 export function askedArrow(asked: boolean | Arrow | undefined, kept: Arrow): Arrow {
@@ -92,6 +93,24 @@ function fitted(paints: readonly Paint[], look: IntentLook): readonly Paint[] {
   )
 }
 
+export function shapeOf(look: IntentLook, held: Geometry | undefined): Geometry | undefined {
+  if (look.shape === undefined && look.adjust === undefined) return undefined
+  const was = held === undefined ? "rect" : held.kind === "preset" ? held.name : held.kind
+  const name = look.shape ?? was
+  const names = Object.keys(adjustOf(name))
+  const unknown = Object.keys(look.adjust ?? {}).find((each) => !names.includes(each))
+  if (unknown !== undefined)
+    stop(
+      "shape",
+      undefined,
+      `adjust.${unknown}`,
+      "unknown",
+      names.length === 0 ? { code: "adjust-handles" } : { code: "one-of", options: names },
+    )
+  const kept = held?.kind === "preset" && held.name === name && held.adjust !== undefined
+  return shapeGeometry(name, { ...(kept ? adjustOf(name, held.adjust) : {}), ...look.adjust })
+}
+
 export const sidesOf = (all: number | Sides): Sides =>
   typeof all === "number" ? { t: all, r: all, b: all, l: all } : all
 
@@ -141,13 +160,14 @@ export function surfaceOf(
   const stroke = strokeOf(look, weight, now.stroke, align, strokeWeight)
   const sizing = sizingOf(look, now.sizing)
   const effects = effectsOf(look, now.effects, shadowOpacity, theme)
+  const geometry = shapeOf(look, now.geometry)
   return {
     ...(look.fill === undefined && !fitting ? {} : { fills: painted ?? [] }),
     ...(look.stroke === undefined ? {} : { strokes: look.stroke === "none" ? [] : [solid(look.stroke)] }),
     ...(stroke === undefined ? {} : { stroke }),
     ...(sizing === undefined ? {} : { sizing }),
     ...(look.cell === undefined || look.cell === "none" ? {} : { cell: look.cell }),
-    ...(look.shape === undefined ? {} : { geometry: shapeGeometry(look.shape) }),
+    ...(geometry === undefined ? {} : { geometry }),
     ...(look.radius === undefined ? {} : { radius: look.radius }),
     ...(effects === undefined ? {} : { effects }),
     ...(look.clip === undefined ? {} : { clip: look.clip }),

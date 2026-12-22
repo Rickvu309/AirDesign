@@ -121,7 +121,7 @@ Variables
 Write
 WriteKey
 acceptedMedia
-adjustDefaults
+adjustOf
 applyEdit
 applyMatrix
 arrowhead
@@ -309,6 +309,7 @@ runsToJson
 sameColor
 sameValue
 segmentsPath
+shapeGeometry
 shapeNames
 shapeProblems
 shownRaster
