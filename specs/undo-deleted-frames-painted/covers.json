@@ -47,7 +47,7 @@
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["takesBackDelete", "write"],
       "digest": "9d597de4896a",
-      "blob": "5a3c7a1a4966bd1371c073becd682fad10a97c58"
+      "blob": "dc5855b1f4d012cd6bb30b016f062ce00e504ebe"
     },
     {
       "file": "packages/live/src/doom-queue.ts",

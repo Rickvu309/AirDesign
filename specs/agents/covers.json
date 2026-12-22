@@ -11,19 +11,19 @@
       "file": "packages/agent/src/stop-tool.ts",
       "names": ["stopRunTool"],
       "digest": "858a4105da58",
-      "blob": "81b545a18807556ba4c0d2265169919eca9296ff"
+      "blob": "497427a8bee2ac192ef2925c0834498bf85fdd8b"
     },
     {
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["landEdit", "protect"],
-      "digest": "14a2df8bb109",
-      "blob": "9138721efd229fe7ac86cea47e73e55c928dbb97"
+      "digest": "1cdfee58a190",
+      "blob": "dc5855b1f4d012cd6bb30b016f062ce00e504ebe"
     },
     {
       "file": "packages/agent/src/land-edit.ts",
       "names": ["landEdit"],
-      "digest": "4720ced66528",
-      "blob": "5e1f996a41efa1475c292403e77c4f9e15e75591"
+      "digest": "94948b69be1a",
+      "blob": "86d253e53181652851e97778ab189992f713edd0"
     },
     {
       "file": "packages/agent/src/execute-ops.ts",

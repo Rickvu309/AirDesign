@@ -3,8 +3,7 @@
 \* notes of a slide (N), each on its own node. A value is the number of the edit that first wrote it (0 is the
 \* file's own) and a rev is the number of the edit that wrote last: the person's write is 1, run a's write 2,
 \* its undo 3 and run b's write 5.
-\* Runs a and b belong to two agents, so neither start stops the other run: a start stops only its own
-\* agent's running run, which specs/agents models.
+\* Runs a and b may be one agent's or two agents': a start stops no run, which specs/agents models.
 \* A run starts with an id no run used before (applyEdit refuses a start that names a known run), writes one
 \* property once with the property's rev as its base, and stops. Run a writes the text here, and a run a that
 \* writes the notes runs in specs/doom-runs-notes, so each model stays under its state limit. Run b starts once

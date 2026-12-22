@@ -4,8 +4,8 @@
     {
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["landEdit"],
-      "digest": "67bb7a664a4c",
-      "blob": "5a3c7a1a4966bd1371c073becd682fad10a97c58"
+      "digest": "dadc982a73a0",
+      "blob": "dc5855b1f4d012cd6bb30b016f062ce00e504ebe"
     },
     {
       "file": "packages/doom/src/model/read-write.ts",

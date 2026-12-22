@@ -11,7 +11,7 @@
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["discardInsertedBlocks", "protect"],
       "digest": "a65d3da532a6",
-      "blob": "df8470990dd91f38831c3ea78b02d20b94331a2b"
+      "blob": "dc5855b1f4d012cd6bb30b016f062ce00e504ebe"
     },
     {
       "file": "packages/live/src/doom-remote.ts",
@@ -23,7 +23,7 @@
       "file": "packages/live/src/open-ask.ts",
       "names": ["openAsk"],
       "digest": "f87965725869",
-      "blob": "d67befe2942a34e373d2029ab1a4860de7fb5bff"
+      "blob": "a59a78b13fe1fe0f30ea662a87dd9be306149a01"
     }
   ]
 }

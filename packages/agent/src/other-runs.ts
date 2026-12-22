@@ -21,14 +21,16 @@ function sentence(each: OtherRun): string {
 
 export function withOtherRuns(read: Answer, fold: doom.Doom, agent: string): Answer {
   if (!read.ok) return read
-  const otherRuns: OtherRun[] = doom
-    .liveRuns(fold)
-    .filter((run) => run.agent !== agent)
-    .map((run) => ({
-      agent: shownName(run.name),
-      wrote: run.wrote,
-      ...(run.slide === undefined ? {} : { slide: run.slide }),
-    }))
+  const latest = new Map<string, doom.ListedRun>()
+  for (const run of doom.liveRuns(fold)) {
+    const place = JSON.stringify([run.agent, run.slide])
+    if (run.agent !== agent && run.wrote > (latest.get(place)?.wrote ?? -1)) latest.set(place, run)
+  }
+  const otherRuns: OtherRun[] = [...latest.values()].map((run) => ({
+    agent: shownName(run.name),
+    wrote: run.wrote,
+    ...(run.slide === undefined ? {} : { slide: run.slide }),
+  }))
   if (otherRuns.length === 0) return read
   const note = [
     read.fields.note,

@@ -11,7 +11,7 @@
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["settleDefinitions"],
       "digest": "f7823b83faef",
-      "blob": "264df18caaf460c638b4be6609be1cd890c5f6c7"
+      "blob": "dc5855b1f4d012cd6bb30b016f062ce00e504ebe"
     },
     {
       "file": "packages/agent/src/deck-define.ts",
