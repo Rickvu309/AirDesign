@@ -7,7 +7,7 @@ import type { Arrow } from "./geometry.js"
 import type { Align9, Cell, Sizing, Track } from "./layout.js"
 import type { EffectStyleName, IntentColor, Px, Sides } from "./paint.js"
 import type { CropSides } from "./picture-crop.js"
-import type { TextStyleName } from "./text.js"
+import type { Para, TextStyleName } from "./text.js"
 
 export type IntentGradient = {
   readonly gradient: readonly IntentColor[]
@@ -24,6 +24,12 @@ export type IntentPaint =
 export type IntentFill = IntentPaint | "none" | readonly IntentPaint[]
 export type IntentTracks = number | readonly Track[]
 export type IntentBox = { readonly x: Px; readonly y: Px; readonly w: Px; readonly h: Px }
+export type IntentRange = {
+  readonly find: string
+  readonly nth?: number
+} & Pick<IntentLook, "color" | "size" | "font" | "weight" | "letterSpacing" | "case" | "underline" | "strike"> & {
+    readonly align?: Para["align"]
+  }
 export type IntentLook = {
   readonly d?: string
   readonly fillStroke?: boolean
@@ -41,6 +47,7 @@ export type IntentLook = {
   readonly opacity?: number
   readonly text?: string
   readonly insert?: IntentInsert
+  readonly ranges?: readonly IntentRange[]
   readonly language?: string
   readonly textStyle?: TextStyleName
   readonly align?: "left" | "center" | "right" | "justify" | Align9

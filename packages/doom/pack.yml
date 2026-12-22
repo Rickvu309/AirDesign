@@ -144,6 +144,8 @@ door:
         paletteColorVars,
         colorVars,
         paraWrite,
+        paragraphsTouching,
+        placesOf,
         replaceRange,
         runSpans,
         paragraphAligns,
@@ -188,6 +190,8 @@ door:
         themeVariables,
         tinted,
         unfittedBox,
+        withParagraphs,
+        withRange,
         wrapDegrees,
         wrapRotation,
       ]

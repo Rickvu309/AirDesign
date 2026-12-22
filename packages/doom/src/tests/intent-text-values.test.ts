@@ -184,3 +184,41 @@ describe("new words keep the look a person gave the old ones", () => {
     expect(textAt(doom).paras[1]).toEqual({ ...rich.paras[1], list: "bullet" })
   })
 })
+
+describe("ranges: an agent sets what a person sets on selected words", () => {
+  const titled = build(agentDeck(), set(ids.title, { text: "Up 42% on last year" }))
+
+  it("changes only the words found, after the looks for the whole layer", () => {
+    const doom = build(
+      titled,
+      set(ids.title, { size: 40, ranges: [{ find: "42%", color: "accent1", size: 120, underline: true }] }),
+    )
+    expect(textAt(doom).spans).toEqual([
+      { end: 3, size: 40 },
+      { end: 6, size: 120, color: { var: "accent1" }, underline: true },
+      { end: 19, size: 40 },
+    ])
+  })
+
+  it("finds words in the text the same change sends", () => {
+    const doom = build(titled, set(ids.title, { text: "Down **7%** now", ranges: [{ find: "7%", color: "accent2" }] }))
+    expect(textAt(doom)).toMatchObject({
+      chars: "Down 7% now",
+      spans: [{ end: 5 }, { end: 7, bold: true, color: { var: "accent2" } }, { end: 11 }],
+    })
+  })
+
+  it("aligns each paragraph the words touch and leaves the others", () => {
+    const doom = build(
+      titled,
+      set(ids.title, { text: "One\nTwo\nThree", ranges: [{ find: "Two\nThree", align: "right" }] }),
+    )
+    expect(textAt(doom).paras).toEqual([{}, { align: "right" }, { align: "right" }])
+  })
+
+  it("refuses a layer with no text", () => {
+    expect(
+      compileIntent(agentDeck(), set(ids.card, { ranges: [{ find: "Up", size: 40 }] }), minter(), placement, starts),
+    ).toMatchObject({ refused: "shape", field: "ranges" })
+  })
+})

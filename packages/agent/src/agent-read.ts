@@ -37,7 +37,9 @@ import {
 import { valuesNote, verbatim } from "@airdesign/taste"
 
 import { layoutChecked } from "./budget.js"
+import { colorWords } from "./color-words.js"
 import { turns } from "./hand-back.js"
+import { rangeWords } from "./range-words.js"
 
 type Line = Extract<Geometry, { kind: "line" }>
 type Preset = Extract<Geometry, { kind: "preset" }>
@@ -50,14 +52,6 @@ function adjustWords(geometry: Preset): readonly string[] {
   if (geometry.adjust === undefined || named.length === 0) return []
   return [`adjust=${named.map(([name, value]) => `${name}:${num(value)}`).join(",")}`]
 }
-
-const tintWords = (tint: number) => `${tint > 0 ? "+" : "-"}${String(Math.round(Math.abs(tint) * 100))}`
-export const colorWords = (color: Color): string =>
-  typeof color === "string"
-    ? color
-    : color.tint === undefined || color.tint === 0
-      ? color.var
-      : `${color.var}${tintWords(color.tint)}`
 
 function fitWords(paint: ImagePaint): string {
   if (paint.fit === "fit") return ""
@@ -236,7 +230,7 @@ function textLooks(text: Text, color: Color | undefined): readonly string[] {
   const align = uniformAlign(text)
   if (align !== undefined && align !== "left") out.push(`align=${align}`)
   if (color !== undefined && colorWords(color) !== "text") out.push(`color=${colorWords(color)}`)
-  out.push(...overrideWords(text))
+  out.push(...overrideWords(text), ...rangeWords(text))
   if (text.alignV !== "top") out.push(`alignV=${text.alignV}`)
   const before = uniformPara(text, "spaceBefore")
   const after = uniformPara(text, "spaceAfter")

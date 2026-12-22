@@ -203,6 +203,7 @@ describe("the advertised schema", () => {
       "recolor",
       "shape",
       "adjust",
+      "ranges",
       "rotation",
       "flip",
       "notes",

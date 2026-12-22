@@ -26,6 +26,7 @@ const painted = ["fill", "stroke", "strokeWidth", "strokeSides", "radius", "dash
 const words = [
   "text",
   "insert",
+  "ranges",
   "textStyle",
   "language",
   "align",
@@ -47,6 +48,7 @@ const words = [
 
 const labelWords = [
   "text",
+  "ranges",
   "textStyle",
   "language",
   "align",

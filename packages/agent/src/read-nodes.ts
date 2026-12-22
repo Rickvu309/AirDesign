@@ -1,7 +1,8 @@
 import type { DeckId } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
-import { colorWords, paintWords, textRead } from "./agent-read.js"
+import { paintWords, textRead } from "./agent-read.js"
+import { colorWords } from "./color-words.js"
 import type { DeckHost } from "./deck-host.js"
 import { type Checked, type Holds, type Laid, checkedOf, scoped } from "./problems-answer.js"
 

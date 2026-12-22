@@ -34,3 +34,11 @@ export const number = (min: number, max: number) =>
 export const flag = () => field<boolean>({ type: "boolean" }, boolean)
 
 export const string = (maxBytes: number) => field<string>({ type: "string" }, words(maxBytes, 1))
+
+export const pickFrom = <T extends { readonly [P in keyof T]: Field<unknown> }, K extends keyof T>(
+  source: T,
+  keys: readonly K[],
+) =>
+  Object.fromEntries(keys.map((key) => [key, source[key].read])) as {
+    [P in K]: T[P] extends Field<infer V> ? Reader<V> : never
+  }

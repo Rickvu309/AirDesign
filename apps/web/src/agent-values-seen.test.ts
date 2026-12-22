@@ -30,6 +30,7 @@ const seen: Readonly<Record<string, Seen>> = {
   opacity: { declined: "Layer styling belongs to the deck design and its agent." },
   text: { person: ["gesture:edit-text", "panel:link.target#words"] },
   insert: { person: ["gesture:edit-text"] },
+  ranges: { person: ["gesture:bold", "gesture:text-center"] },
   language: { declined: "AirDesign infers the language from the deck. Agents can override it." },
   textStyle: { person: ["panel:text.style"] },
   align: {

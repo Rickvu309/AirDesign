@@ -249,6 +249,7 @@ paintedFace
 paletteColorVars
 paraWrite
 paragraphAligns
+paragraphsTouching
 parentOf
 parseTheme
 pasteWrites
@@ -262,6 +263,7 @@ pictureFit
 pictureProblems
 placeArrowheads
 placeBox
+placesOf
 presetHolds
 presetOutline
 propOf
@@ -359,5 +361,7 @@ valueLimits
 viewOf
 walkDown
 withDeckValue
+withParagraphs
+withRange
 wrapDegrees
 wrapRotation
