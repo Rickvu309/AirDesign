@@ -202,6 +202,8 @@ export const airaCopy = {
   requestStopped: "Request stopped",
   reconnecting: "Connection lost. Reconnecting…",
   latest: "Show latest message",
+  declined: "I can't help with that request. Try wording it another way, or ask for something else.",
+  noReply: "I stopped without writing a reply. Check the deck, and ask me again if something is missing.",
   failedTitle: "Unable to finish your request",
   stepsFailedTitle: "Unable to finish every step",
   stepsFailedBody: "Aira's reply may describe changes that didn't happen. Try again, or check the slides.",

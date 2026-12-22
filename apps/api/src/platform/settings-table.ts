@@ -252,7 +252,7 @@ export const settings = [
   {
     name: "ANTHROPIC_BASE_URL",
     group: "Aira",
-    what: "Sends Aira's model calls to this address instead of Anthropic's. The Anthropic SDK reads it.",
+    what: "Sends Aira's model calls to this address instead of Anthropic's. The Anthropic SDK reads it. The server there must pass on the anthropic-beta header.",
     shape: "an https address",
     example: "https://llm-proxy.example.com",
     fallback: "https://api.anthropic.com",

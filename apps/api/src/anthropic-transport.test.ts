@@ -1,13 +1,14 @@
+import { createHash } from "node:crypto"
 import { once } from "node:events"
 import { createServer, type IncomingHttpHeaders } from "node:http"
 import type { AddressInfo } from "node:net"
 
-import { airaTools } from "@airdesign/catalog"
+import { airaTools, sentWithoutScreenshots, type ModelMessage, type ResultBlock } from "@airdesign/catalog"
 import { afterAll, beforeAll, expect, it, vi } from "vitest"
 
 import { airaMaxTokens, airaModel, airaSystem, type ModelCall } from "./aira/aira.js"
 import { failureOf, fixtureText, streamEvents } from "./testing/aira-replay.js"
-import { anthropicCount, anthropicTransport } from "./aira/anthropic-transport.js"
+import { anthropicCount, anthropicRequest, anthropicTransport } from "./aira/anthropic-transport.js"
 
 const fakeKey = "test-key-not-real"
 const call: ModelCall = {
@@ -43,7 +44,40 @@ const call: ModelCall = {
   output_config: { effort: "low" },
 }
 
+type SentBody = { system?: unknown; tools?: unknown; messages: readonly { role: string; content: unknown }[] }
+
+function prefixOf(body: unknown, count: number): string {
+  const { system, tools, messages } = body as SentBody
+  const before = messages.slice(0, count).map(({ role, content }) => ({
+    role,
+    content: typeof content === "string" ? [{ type: "text", text: content }] : content,
+  }))
+  const compared = JSON.stringify([system, tools, before], (key, value: unknown) =>
+    key === "cache_control" || key === "signature" ? undefined : value,
+  )
+  return createHash("sha256").update(compared).digest("hex")
+}
+
+function editedThinking(body: unknown): number {
+  return (body as SentBody).messages.reduce((total, { content }, at) => {
+    const blocks = Array.isArray(content) ? (content as { type: string; signature?: string }[]) : []
+    const edited = blocks.filter((block) => block.type === "thinking" && block.signature !== prefixOf(body, at))
+    return total + edited.length
+  }, 0)
+}
+
 const held = "held"
+const openChat = "open-chat"
+const bindingControls = "thinking-binding-controls-2026-08-01"
+
+function dropsEditedThinking(headers: IncomingHttpHeaders, body: unknown): boolean {
+  const { thinking } = body as { thinking?: { block_binding?: { prefix_mismatch_behavior?: string } } }
+  return (
+    String(headers["anthropic-beta"]).split(",").includes(bindingControls) &&
+    thinking?.block_binding?.prefix_mismatch_behavior === "drop_block"
+  )
+}
+
 let fixture = "turn.sse"
 let upstreamClosed = "open"
 const seen: { headers: IncomingHttpHeaders; body: unknown }[] = []
@@ -51,9 +85,12 @@ const server = createServer((req, res) => {
   const chunks: Buffer[] = []
   req.on("data", (chunk: Buffer) => chunks.push(chunk))
   req.on("end", () => {
-    seen.push({ headers: req.headers, body: JSON.parse(Buffer.concat(chunks).toString("utf8")) as unknown })
-    if (fixture.endsWith(".json")) {
-      const failure = failureOf(fixture)
+    const body = JSON.parse(Buffer.concat(chunks).toString("utf8")) as unknown
+    seen.push({ headers: req.headers, body })
+    const rejected = fixture === openChat && editedThinking(body) > 0 && !dropsEditedThinking(req.headers, body)
+    const refusal = rejected ? "edited-history.json" : fixture
+    if (refusal.endsWith(".json")) {
+      const failure = failureOf(refusal)
       res.writeHead(failure.status, { "content-type": "application/json", "request-id": "req_fixture_sdk" })
       res.end(JSON.stringify(failure.body))
       return
@@ -65,7 +102,7 @@ const server = createServer((req, res) => {
     }
     res.writeHead(200, { "content-type": "text/event-stream", "request-id": "req_fixture_sdk" })
     if (fixture !== held) {
-      res.end(fixtureText(fixture))
+      res.end(fixtureText(fixture === openChat ? "turn.sse" : fixture))
       return
     }
     res.on("close", () => {
@@ -123,6 +160,90 @@ it("streams a recorded turn through the SDK with the request id, the pinned call
     cache_control: { type: "ephemeral" },
     stream: true,
   })
+})
+
+const picture: ResultBlock = {
+  type: "image",
+  source: { type: "base64", media_type: "image/jpeg", data: "abcd" },
+}
+const plan = { outline: "Slide outline: s1 Churn fell", progress: "s1 checking" }
+const opening: ModelMessage = { role: "user", content: "Check slide one." }
+const looked = (content: string | readonly ResultBlock[]): ModelMessage => ({
+  role: "user",
+  content: [{ type: "tool_result", tool_use_id: "toolu_look", content }],
+})
+
+function chatAfter(before: ModelCall): ModelCall {
+  const thinking = (sent: readonly ModelMessage[]) => ({
+    type: "thinking" as const,
+    thinking: "",
+    signature: prefixOf(anthropicRequest({ ...before, messages: sent }), sent.length),
+  })
+  const shown = [
+    opening,
+    {
+      role: "assistant" as const,
+      content: [
+        thinking([opening]),
+        { type: "tool_use" as const, id: "toolu_look", name: "airdesign_execute", input: { script: "screenshot()" } },
+      ],
+    },
+    looked([{ type: "text", text: "Slide 1" }, picture]),
+  ]
+  return {
+    ...before,
+    messages: [
+      ...shown,
+      { role: "assistant", content: [thinking(shown), { type: "text", text: "The title overlaps the chart." }] },
+      { role: "user", content: "Fix it." },
+    ],
+  }
+}
+
+const releasedGuide = (name: string) => airaSystem.replace(`<guide name="${name}">`, "$&\nOne more rule.")
+const swapped = (chat: ModelCall, answer: ModelMessage): ModelCall => ({
+  ...chat,
+  messages: chat.messages.map((message, at) => (at === 2 ? answer : message)),
+})
+
+const changes: readonly [string, number, ModelCall["runContext"], (chat: ModelCall) => ModelCall][] = [
+  ["nothing before it changed", 0, undefined, (chat) => chat],
+  ["a release edited the look guide", 2, undefined, (chat) => ({ ...chat, system: releasedGuide("look") })],
+  ["a release edited the air-mode guide", 2, undefined, (chat) => ({ ...chat, system: releasedGuide("air-mode") })],
+  [
+    "a release reworded a tool",
+    2,
+    undefined,
+    (chat) => ({ ...chat, tools: chat.tools.map((tool) => ({ ...tool, description: `${tool.description} Now.` })) }),
+  ],
+  [
+    "a seen screenshot was swapped for words",
+    1,
+    undefined,
+    (chat) => ({
+      ...chat,
+      messages: chat.messages.slice(0, -1).map(sentWithoutScreenshots).concat(chat.messages.slice(-1)),
+    }),
+  ],
+  ["a large result was trimmed", 1, undefined, (chat) => swapped(chat, looked("This result was too large."))],
+  ["a plan began mid-chat", 2, undefined, (chat) => ({ ...chat, runContext: plan })],
+  ["the plan's progress moved on", 2, plan, (chat) => ({ ...chat, runContext: { ...plan, progress: "s1 done" } })],
+  ["the plan was revised", 2, plan, (chat) => ({ ...chat, runContext: { ...plan, outline: "Slide outline: s1 New" } })],
+]
+
+it.each(changes)("answers and counts an open chat when %s", async (_, edited, runContext, change) => {
+  const { runContext: _none, ...fresh } = call
+  const chat = change(chatAfter({ ...fresh, ...(runContext === undefined ? {} : { runContext }) }))
+  fixture = openChat
+  const before = seen.length
+  const open = await anthropicTransport(base)(chat, fakeKey, new AbortController().signal)
+  const sent = seen.slice(before)
+  expect(open).toMatchObject({ ok: true })
+  expect(editedThinking(sent.at(-1)?.body)).toBe(edited)
+  expect(sent.map(({ headers, body }) => dropsEditedThinking(headers, body))).toEqual(
+    edited > 0 ? [false, true] : [false],
+  )
+  expect(await anthropicCount(base)(chat, fakeKey, new AbortController().signal)).toBe(4_321)
 })
 
 it("answers 429, 529 and a usage-limit 400 as failures with their type, status and request id", async () => {

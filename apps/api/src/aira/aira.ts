@@ -204,7 +204,9 @@ async function closeTurn(
   cap: number = allowance,
 ): Promise<ClosedTurn> {
   const command = outcome === "settled" ? "settle" : "stop"
-  const result = applied(ledger, { command, id, ...counts, ...noUsage }, cap)
+  const opened = await db.query<{ model: string | null }>("select model from session.aira_turn where id = $1", [id])
+  const model = opened.rows[0]?.model ?? "unknown"
+  const result = applied(ledger, { command, id, model, ...counts, ...noUsage }, cap)
   if (!result.accepted) return { ledger }
   const charged = result.ledger.spent - ledger.spent
   await writeLedger(db, account, result.ledger)
@@ -282,6 +284,7 @@ async function reserveTurn(
     const command = {
       command: "reserve" as const,
       id,
+      model,
       input,
       maxTokens: airaMaxTokens,
       coldPrefix: 0,

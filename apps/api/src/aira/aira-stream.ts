@@ -161,7 +161,8 @@ export async function* play(events: AsyncIterable<unknown>): AsyncGenerator<Aira
           },
     }
   }
-  const content = [...blocks.entries()]
+  const kept = stop === "refusal" ? [] : [...blocks.entries()]
+  const content = kept
     .sort(([left], [right]) => left - right)
     .flatMap(([index, block]) => finished(block, closed.has(index), stop === "max_tokens") ?? [])
   return {

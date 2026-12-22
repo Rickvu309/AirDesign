@@ -6,30 +6,42 @@ import type { ModelCall, ModelOpen, TokenCount, Transport } from "./aira.js"
 
 type Block = Exclude<ModelInput["content"], string>[number]
 
-function blockParam(block: Block): Anthropic.ContentBlockParam {
+type BlockParam = Extract<Anthropic.Beta.BetaContentBlockParam, { type: Block["type"] }>
+type MessageParam = { role: ModelInput["role"]; content: string | BlockParam[] }
+type StreamingRequest = Omit<Anthropic.Beta.Messages.MessageCreateParamsStreaming, "messages"> & {
+  messages: MessageParam[]
+}
+
+const bindingControls = "thinking-binding-controls-2026-08-01"
+const dropsEditedThinking: Anthropic.Beta.BetaThinkingConfigAdaptive = {
+  type: "adaptive",
+  block_binding: { prefix_mismatch_behavior: "drop_block" },
+}
+
+function blockParam(block: Block): BlockParam {
   if (block.type !== "tool_result") return block
   const { content } = block
   return { ...block, content: typeof content === "string" ? content : content.map((each) => ({ ...each })) }
 }
 
-function messageParam(message: ModelInput): Anthropic.MessageParam {
+function messageParam(message: ModelInput): MessageParam {
   if (typeof message.content === "string") return { role: message.role, content: message.content }
   return { role: message.role, content: message.content.map(blockParam) }
 }
 
-function toolParam(tool: ModelTool): Anthropic.Tool {
+function toolParam(tool: ModelTool): Anthropic.Beta.BetaTool {
   return { name: tool.name, description: tool.description, input_schema: { ...tool.input_schema, type: "object" } }
 }
 
-const ephemeral: Anthropic.CacheControlEphemeral = { type: "ephemeral" }
+const ephemeral: Anthropic.Beta.BetaCacheControlEphemeral = { type: "ephemeral" }
 
-function cached(block: Anthropic.ContentBlockParam): Anthropic.ContentBlockParam {
+function cached(block: BlockParam): BlockParam {
   return block.type === "thinking" || block.type === "redacted_thinking"
     ? block
     : { ...block, cache_control: ephemeral }
 }
 
-function replyCached(messages: Anthropic.MessageParam[]): Anthropic.MessageParam[] {
+function replyCached(messages: MessageParam[]): MessageParam[] {
   const at = messages.findLastIndex((message) => message.role === "assistant")
   const reply = messages[at]
   if (reply?.role !== "assistant" || typeof reply.content === "string") return messages
@@ -39,12 +51,12 @@ function replyCached(messages: Anthropic.MessageParam[]): Anthropic.MessageParam
   return messages.with(at, { ...reply, content: reply.content.with(last, cached(block)) })
 }
 
-function runMessages(call: ModelCall, runContext: NonNullable<ModelCall["runContext"]>): Anthropic.MessageParam[] {
+function runMessages(call: ModelCall, runContext: NonNullable<ModelCall["runContext"]>): MessageParam[] {
   const lastAt = call.messages.length - 1
   const messages = call.messages.map((message, index) => {
     const param = messageParam(message)
     if (param.role !== "user" || (index !== 0 && index !== lastAt)) return param
-    const content: Anthropic.ContentBlockParam[] =
+    const content: BlockParam[] =
       typeof param.content === "string" ? [{ type: "text", text: param.content }] : [...param.content]
     if (index === 0) content.push({ type: "text", text: runContext.outline, cache_control: ephemeral })
     if (index === lastAt) {
@@ -57,7 +69,7 @@ function runMessages(call: ModelCall, runContext: NonNullable<ModelCall["runCont
   return replyCached(messages)
 }
 
-export function anthropicRequest(call: ModelCall): Anthropic.MessageCreateParamsStreaming {
+export function anthropicRequest(call: ModelCall, dropsEdited = false): StreamingRequest {
   return {
     model: call.model,
     max_tokens: call.max_tokens,
@@ -68,6 +80,7 @@ export function anthropicRequest(call: ModelCall): Anthropic.MessageCreateParams
       : { messages: runMessages(call, call.runContext) }),
     metadata: { user_id: call.metadata.user_id },
     output_config: { effort: call.output_config.effort },
+    ...(dropsEdited ? { thinking: dropsEditedThinking, betas: [bindingControls] } : {}),
     stream: true,
   }
 }
@@ -91,6 +104,17 @@ function failed(error: InstanceType<typeof Anthropic.APIError>): ModelOpen {
   }
 }
 
+const editedHistory = "The block is bound to a different conversation"
+
+async function keepingThinking<Answer>(ask: (dropsEdited: boolean) => Promise<Answer>): Promise<Answer> {
+  try {
+    return await ask(false)
+  } catch (error) {
+    if (error instanceof Anthropic.BadRequestError && error.message.includes(editedHistory)) return ask(true)
+    throw error
+  }
+}
+
 function clientsFor(baseURL: string | undefined): (key: string) => Anthropic {
   const clients = new Map<string, Anthropic>()
   return (key) => {
@@ -106,7 +130,9 @@ export function anthropicTransport(baseURL?: string): Transport {
   return async (call: ModelCall, key: string, signal: AbortSignal): Promise<ModelOpen> => {
     const client = clientOf(key)
     try {
-      const { data, request_id } = await client.messages.create(anthropicRequest(call), { signal }).withResponse()
+      const { data, request_id } = await keepingThinking((dropsEdited) =>
+        client.beta.messages.create(anthropicRequest(call, dropsEdited), { signal }).withResponse(),
+      )
       return { ok: true, request: request_id ?? null, events: relay(data) }
     } catch (error) {
       if (error instanceof Anthropic.APIError) return failed(error)
@@ -166,13 +192,17 @@ const countWait = 5_000
 
 export function anthropicCount(baseURL?: string): TokenCount {
   const clientOf = clientsFor(baseURL)
-  return async (call, key, signal) => {
-    const { max_tokens: _maxTokens, metadata: _metadata, stream: _stream, ...counted } = anthropicRequest(call)
-    return clientOf(key)
-      .messages.countTokens(counted, { signal, timeout: countWait })
-      .then(
-        ({ input_tokens }) => input_tokens,
-        () => undefined,
-      )
-  }
+  return async (call, key, signal) =>
+    keepingThinking((dropsEdited) => {
+      const {
+        max_tokens: _maxTokens,
+        metadata: _metadata,
+        stream: _stream,
+        ...counted
+      } = anthropicRequest(call, dropsEdited)
+      return clientOf(key).beta.messages.countTokens(counted, { signal, timeout: countWait })
+    }).then(
+      ({ input_tokens }) => input_tokens,
+      () => undefined,
+    )
 }

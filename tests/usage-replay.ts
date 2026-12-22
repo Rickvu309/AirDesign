@@ -17,6 +17,7 @@ function text(spec: Spec, key: string): string {
 }
 
 const nanodollarsPerMicrodollar = 1_000
+const model = "claude-opus-5-5"
 const halfTokens = 100_000
 const allTokens = 200_000
 
@@ -44,6 +45,7 @@ function usageCommand(action: string): Command | null {
   const reserve = (maxTokens: number, search: number, searchOn: boolean, usOnly: boolean): Command => ({
     command: "reserve",
     id: "a",
+    model,
     input: 0,
     maxTokens,
     coldPrefix: 0,
@@ -61,6 +63,7 @@ function usageCommand(action: string): Command | null {
   ): Command => ({
     command,
     id,
+    model,
     input: 0,
     output,
     write5m: 0,
