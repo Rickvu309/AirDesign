@@ -67,9 +67,11 @@ describe("an agent reads the field a refusal names", () => {
       refusal: "field",
       field: "script",
       fault: "form",
-      form: "JavaScript, 1 to 100,000 characters.",
+      form: "JavaScript, 1 to 100,000 characters. A picture too big for that goes through uploadLink().",
     })
-    expect(empty.fields.note).toBe("field script. The wrong form. Accepted form: JavaScript, 1 to 100,000 characters.")
+    expect(empty.fields.note).toBe(
+      "field script. The wrong form. Accepted form: JavaScript, 1 to 100,000 characters. A picture too big for that goes through uploadLink().",
+    )
     const extra = await by.call("execute", { deck, extra: 1, script: "get()" })
     expect(extra.fields).toMatchObject({
       refusal: "field",

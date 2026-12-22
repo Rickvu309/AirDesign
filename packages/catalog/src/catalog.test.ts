@@ -135,14 +135,14 @@ it("reads an execute call: a deck, a script up to 100,000 characters and an opti
     refusal: "field",
     field: "script",
     fault: "form",
-    form: "JavaScript, 1 to 100,000 characters.",
+    form: "JavaScript, 1 to 100,000 characters. A picture too big for that goes through uploadLink().",
   })
   expect(read({ deck: "d" })).toEqual({
     ok: false,
     refusal: "field",
     field: "script",
     fault: "missing",
-    form: "JavaScript, 1 to 100,000 characters.",
+    form: "JavaScript, 1 to 100,000 characters. A picture too big for that goes through uploadLink().",
   })
   expect(read({ deck: "d", script: "", base: 3 })).toEqual({
     ok: false,

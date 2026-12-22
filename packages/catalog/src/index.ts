@@ -50,7 +50,7 @@ export { isSlideFormat, readSlideFormat, slideFormats, type SlideFormat } from "
 export { readDeckName } from "./deck-name.js"
 
 export { iconNames } from "./icon-names.js"
-export { imageUploadPath, imageUploadUrl, webImage } from "./image-address.js"
+export { dataImage, imageUploadPath, imageUploadUrl, webImage } from "./image-address.js"
 export {
   brandImage,
   brandQuery,

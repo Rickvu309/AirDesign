@@ -10,6 +10,7 @@ public:
       account-limits.ts,
       answer.ts,
       bake-measure.ts,
+      data-image.ts,
       fair-queue.ts,
       json-route.ts,
       font-metrics.ts,

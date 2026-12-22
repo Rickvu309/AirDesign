@@ -1,4 +1,4 @@
-import { brandImage, readStoredPicture, type StoredPicture, webImage } from "@airdesign/catalog"
+import { brandImage, dataImage, readStoredPicture, type StoredPicture, webImage } from "@airdesign/catalog"
 import type { PersonAsk } from "./deck-host.js"
 import * as doom from "@airdesign/doom"
 
@@ -47,7 +47,8 @@ export const imageReasons = {
   type: "the file is not a PNG, JPEG, GIF, WebP or SVG that AirDesign can read.",
   size: "the file is 10 MB or more, the image or the pictures inside an SVG are over 40 megapixels, or the SVG is over 1 MB or 10,000 elements or would take a browser too long to draw.",
   timeout: "its server did not send the file within 10 seconds.",
-  unknown: "it is not an https address, brand:<name or domain>, or an image hash from this deck or uploadLink().",
+  unknown:
+    "it is not an https address, a data: image, brand:<name or domain>, or an image hash from this deck or uploadLink().",
   absent: "this deck holds no picture with that hash.",
   many: `the call names more than ${String(imagesPerCall)} images. Send the rest in another call.`,
   full: "the deck or this account is at its storage limit. Tell the person.",
@@ -60,7 +61,14 @@ export const imageReasons = {
 } as const satisfies Record<ImageRefusal, string>
 
 const usable = (name: string) =>
-  webImage(name) || readStoredPicture(name) !== undefined || brandImage(name) !== undefined
+  webImage(name) || dataImage(name) || readStoredPicture(name) !== undefined || brandImage(name) !== undefined
+
+const dataHeader = /^data:[^,]{0,200},?/
+
+const shown = (name: string) => {
+  const header = dataHeader.exec(name)?.[0]
+  return header === undefined ? name : `${header}…`
+}
 
 type Fill = NonNullable<Extract<doom.Intent, { op: "update" }>["fill"]>
 type Painted = Exclude<Fill, readonly unknown[]>
@@ -132,7 +140,7 @@ export function pictureProblem(address: string, field: string, images: NamedImag
     ok: false,
     refusal: "field",
     field,
-    note: `${JSON.stringify(address)} was not used because ${reason}`,
+    note: `${JSON.stringify(shown(address))} was not used because ${reason}`,
   })
 }
 
