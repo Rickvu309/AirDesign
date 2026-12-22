@@ -1,0 +1,22 @@
+- name: a pie of seven product lines
+  finds:
+    - block-count
+  script: |
+    const s = slide()
+    title(s, "Cloud leads, six lines share the rest")
+    block(s, "pie", { title: "", subtitle: "Share of revenue by product line, 2026, %", parts: [["Cloud", 40], ["Licences", 16], ["Services", 12], ["Support", 10], ["Training", 9], ["Hardware", 8], ["Other", 5]] })
+- name: a pie of three regions of equal size
+  finds:
+    - block-form
+  script: |
+    const s = slide()
+    title(s, "Sales split evenly across the three regions")
+    block(s, "pie", { title: "", subtitle: "Share of sales by region, 2026, %", parts: [["North", 34], ["South", 33], ["West", 33]], focus: "" })
+- name: a customer quote of 48 words
+  finds:
+    - block-words
+    - empty-band
+  script: |
+    const s = slide()
+    title(s, "Finance closes the month in four days")
+    block(s, "customer-quote", { words: "We cut the month-end close from nine days to four, and nobody works the weekend any more. The team now spends the second week on analysis instead of chasing invoices, and the board pack goes out two days earlier than it did last year, with numbers everyone trusts." })

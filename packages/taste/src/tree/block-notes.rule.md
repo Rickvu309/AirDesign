@@ -8,7 +8,7 @@ Everything else is taste and goes through `advise(field, code, note)` from `pack
 - `block-words`: text longer than reads best (customer-quote past 43 words).
 - `block-form`: content another block shows better, or a mix the block draws but a reader finds uneven (similar pie parts, several voices in one customer quote, photos for some quotes only).
 
-The note leaves out the block name; `blockNotes` (`packages/taste/src/block-notes.ts`) prefixes `<block> <field>: `. It says what the agent gave against what reads best, then the fix, in the words of the `better-writing` skill: "7 parts are more than the 5 a pie reads well with. Combine the smallest parts as Other, placed last, or compare them in a bar block." The guidance and the prop's `type` keep the recommended range, and the prop's schema keeps only the hard cap.
+The note leaves out the block name; `blockNotes` (`packages/taste/src/noted-blocks.ts`) prefixes `<block> <field>: `. It says what the agent gave against what reads best, then the fix, in the words of the `better-writing` skill: "7 parts are more than the 5 a pie reads well with. Combine the smallest parts as Other, placed last, or compare them in a bar block." The guidance and the prop's `type` keep the recommended range, and the prop's schema keeps only the hard cap.
 
 A note is a promise that the block draws past it. Converting a throw means drawing the block past it and either seeing it lay out cleanly or seeing a physical check refuse it honestly. Extend the layout when the old cap was really a fit limit: quote-wall adds a fourth column past nine quotes so it stays three rows tall. Never delete a physics or data guard.
 
