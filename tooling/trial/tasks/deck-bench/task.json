@@ -10,10 +10,10 @@
   "pictureQuestion": "Two contact sheets are in this folder: A.png and B.png. Read both images.\nEach shows every slide of one deck, in order, made from the same brief. A blank patch on a slide is a redaction: ignore it.\nA demanding client will page through one of these decks. Which deck would they rather receive? Judge it as a top strategy firm's graphics team would: the story reads from the slides, the numbers that matter land, layouts suit their content and vary where they should, type and spacing are disciplined, and nothing is broken, crowded, clipped or empty.\nIf neither is clearly better, call a tie.\nAnswer with one line of JSON and nothing else: {\"pick\": \"A\" or \"B\" or \"tie\", \"reason\": \"<one or two sentences>\"}",
   "agent": {
     "runner": "claude",
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "minutes": 30,
     "tools": ["mcp__airdesign"],
-    "args": ["--max-budget-usd", "30", "--max-turns", "150"],
+    "args": ["--effort", "medium", "--max-budget-usd", "30", "--max-turns", "150"],
     "pass": ["ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL"]
   },
   "arms": {
