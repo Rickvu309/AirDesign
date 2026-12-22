@@ -17,7 +17,9 @@ import {
   type Matrix,
   type Style,
 } from "./svg-read.js"
+import { sheetOf } from "./svg-sheet.js"
 import { textLayers } from "./svg-text.js"
+import { useLayers } from "./svg-use.js"
 import { bounds, pieces, type Segment } from "./vector-path.js"
 
 type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
@@ -30,6 +32,12 @@ export type Doc = {
   readonly viewport: { readonly w: number; readonly h: number }
   readonly skipped: Skip[]
   readonly sheet: (element: Element) => Style
+}
+
+export class SvgRefused extends Error {}
+
+export const refuse = (note: string): never => {
+  throw new SvgRefused(note)
 }
 
 export type Scope = {
@@ -252,6 +260,7 @@ const makers: Readonly<Record<string, Maker>> = {
   polyline: poly,
   polygon: poly,
   text: textLayers,
+  use: useLayers,
 }
 
 export function childScope(element: Element, parent: Scope, at: string): Scope | undefined {
@@ -411,7 +420,7 @@ export function compileSvg(svg: string, box: Box | undefined, name: string | und
     ids: indexed(root),
     viewport: view ?? own,
     skipped: [],
-    sheet: () => ({}),
+    sheet: sheetOf(root),
   }
   const top: Scope = { matrix: identity, style: initialStyle, at: "", doc }
   const fit = view ?? (own.w > 0 && own.h > 0 ? own : undefined)
@@ -421,7 +430,13 @@ export function compileSvg(svg: string, box: Box | undefined, name: string | und
   const matrix =
     place === undefined ? identity : fitted(fit, place, root.attrs.preserveAspectRatio, (note) => skip(top, note))
   const scope: Scope = { ...top, matrix, style: styleOf(root, initialStyle) }
-  const layers = childrenOf(root, scope)
+  let layers: readonly Layer[]
+  try {
+    layers = childrenOf(root, scope)
+  } catch (error) {
+    if (error instanceof SvgRefused) return error.message
+    throw error
+  }
   const title = root.children.find((child): child is Element => typeof child !== "string" && child.name === "title")
   const frame = frameOf(
     name ?? (title === undefined ? undefined : textOf(title).trim().slice(0, doom.limits.name)) ?? "Drawing",
