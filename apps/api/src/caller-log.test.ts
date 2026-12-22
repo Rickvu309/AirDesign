@@ -68,7 +68,7 @@ it("reads the log under the lock when another server changed it, and refuses pas
   const email = await account()
   const now = Date.now()
   expect((await admitCaller(db, email, "tool", now, "agent-1")).ok).toBe(true)
-  const elsewhere = Array.from({ length: 90 }, (_, at) => ({ kind: "tool", at: now + at, agent: "agent-1" }))
+  const elsewhere = Array.from({ length: 300 }, (_, at) => ({ kind: "tool", at: now + at, agent: "agent-1" }))
   await admin.query("update session.caller_log set events = $2 where email = $1", [email, JSON.stringify(elsewhere)])
   expect((await admitCaller(db, email, "tool", now + 100, "agent-1")).ok).toBe(false)
 })
