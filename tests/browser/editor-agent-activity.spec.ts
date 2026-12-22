@@ -1,7 +1,7 @@
 import { scriptOf } from "../../packages/agent/src/testing/change-script.ts"
 import { expect, type Page } from "@playwright/test"
 import { airaCopy } from "../../apps/web/src/copy/aira-copy.ts"
-import { agentEditingMark } from "../../apps/web/src/copy/agent-runs-copy.ts"
+import { agentEditingMark, agentRunsCopy } from "../../apps/web/src/copy/agent-runs-copy.ts"
 import { editorCopy } from "../../apps/web/src/copy/editor-copy.ts"
 import { productCopy } from "../../apps/web/src/copy/product-copy.ts"
 import { test } from "./api-stack"
@@ -63,6 +63,47 @@ test("the mark shows while an agent writes, leaves after thirty quiet seconds wi
   await expect(canvas.getByText("Late note", { exact: true })).toBeVisible()
   await expect(mark).toBeVisible()
   expect((await saved(stack, opened)).runs.get(String(first.runId))).toMatchObject({ phase: "running" })
+})
+
+test("a person undoes one of the runs an agent left open once it is quiet, which ends that run alone, and the agent goes on in the other", async ({
+  page,
+  context,
+  stack,
+}) => {
+  await page.clock.install()
+  const opened = await openEditor(page, context, stack)
+  const canvas = page.locator("[data-slide-box]")
+  const call = agentCall(stack, await connectClaudeCode(stack, opened.cookie))
+  const writes = async (text: string, y: number, runId?: unknown) =>
+    await call("execute", {
+      deck: opened.deck,
+      ...(runId === undefined ? {} : { runId }),
+      script: scriptOf([note(opened.slide, text, y)]),
+    })
+  const first = await writes("First note", 820)
+  const second = await writes("Second note", 700)
+  await expect(canvas.getByText("Second note", { exact: true })).toBeVisible()
+  await page.locator("[data-editor-panel] [data-aira-history]").click()
+  const row = (run: unknown) => page.locator(`[data-agent-run="${String(run)}"]`)
+  const undo = (run: unknown) => row(run).locator("[data-agent-run-action='undo']")
+  for (const { runId } of [first, second]) {
+    await expect(row(runId)).toContainText(agentRunsCopy.editing)
+    await expect(undo(runId)).toHaveCount(0)
+  }
+
+  await page.clock.fastForward(31_000)
+  await expect(undo(second.runId)).toBeVisible()
+  await undo(first.runId).click()
+  await expect(canvas.getByText("First note", { exact: true })).toHaveCount(0)
+  await expect(canvas.getByText("Second note", { exact: true })).toBeVisible()
+  await expect
+    .poll(async () => (await saved(stack, opened)).runs.get(String(first.runId)))
+    .toMatchObject({ phase: "stopped", undone: true })
+
+  expect(await writes("Late first", 580, first.runId)).toMatchObject({ ok: false, refusal: "run-fenced" })
+  expect(await writes("Late second", 460, second.runId)).toMatchObject({ ok: true, runId: second.runId })
+  await expect(row(second.runId)).toContainText(agentRunsCopy.editing)
+  await expect(canvas.getByText("Late second", { exact: true })).toBeVisible()
 })
 
 test("Undo in Aira's chat takes back only Aira's run, leaves another agent's work, and a reload keeps it", async ({
