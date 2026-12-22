@@ -14,6 +14,7 @@ const widerMinimums = [
   "{sizing.pareto.minimum.causes9.w}",
 ] as const
 const half = 1 / 2
+const nameInset = 1 / 16
 const leadingCauses = (vital: number) => (vital === 1 ? "the top cause" : `the first ${String(vital)}`)
 
 export const pareto = defineBlock({
@@ -51,6 +52,7 @@ export const pareto = defineBlock({
         "block-count",
         `${String(causes.length)} causes are more than the ${String(limits.most)} a Pareto chart reads well with. Group the smallest causes as Other.`,
       )
+    const nameReach = causes.length > limits.most ? half - nameInset : half
     if (causes.some(([, value]) => value !== null && value < 0))
       throw new BlockPropertyError(
         "causes",
@@ -119,7 +121,7 @@ export const pareto = defineBlock({
             kit.part(
               "label",
               { name: `Cause: ${key}`, text: name, size: "caption", side: "below" },
-              { plot: { x: [i - half, i + half], y: 0 } },
+              { plot: { x: [i - nameReach, i + nameReach], y: 0 } },
             ),
           ]
         }),
