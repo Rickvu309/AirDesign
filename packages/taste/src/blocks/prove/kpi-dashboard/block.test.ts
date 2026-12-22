@@ -120,29 +120,33 @@ describe("the KPI dashboard", () => {
     expect(drawn(short).words("Note")).toMatch(/^[^;]*\.$/u)
   })
 
+  const long = Array.from({ length: 96 }, (_, at) => `Week ${String(at + 1)}`)
+
+  const weekly = many(4).map((measure) => ({ ...measure, values: long.map((_, at) => 40.13 + ((at * 7.31) % 11)) }))
+
   it("notes too few or too many tiles or periods, draws them, and refuses by height what cannot fit", () => {
-    const long = Array.from({ length: 96 }, (_, at) => `Week ${String(at + 1)}`)
-    const weekly = many(4).map((measure) => ({ ...measure, values: long.map((_, at) => 40.13 + ((at * 7.31) % 11)) }))
     expect(notesOf(() => drawn({}))).toEqual([])
-    for (const [props, field, said] of [
-      [{ periods: months, measures: three.slice(0, 1) }, "measures", "1 measure makes a thin dashboard"],
-      [{ periods: months, measures: three.slice(0, 2) }, "measures", "kpi-with-trend"],
-      [{ periods: months, measures: many(9) }, "measures", "9 measures are more than the 8"],
-      [{ periods: months, measures: many(10) }, "measures", "10 measures are more than the 8"],
-      [
-        { periods: months.slice(0, 2), measures: three.map((each) => ({ ...each, values: each.values.slice(0, 2) })) },
-        "periods",
-        "2 periods are too few for a trend",
-      ],
-      [{ periods: long, measures: weekly }, "periods", "96 periods are more than the 48"],
-    ] as const) {
+    expect(refusal({ periods: months, measures: many(24) })).toMatch(/kpi-dashboard: .*slide's body holds/u)
+  })
+
+  for (const [props, field, said] of [
+    [{ periods: months, measures: three.slice(0, 1) }, "measures", "1 measure makes a thin dashboard"],
+    [{ periods: months, measures: three.slice(0, 2) }, "measures", "kpi-with-trend"],
+    [{ periods: months, measures: many(9) }, "measures", "9 measures are more than the 8"],
+    [{ periods: months, measures: many(10) }, "measures", "10 measures are more than the 8"],
+    [
+      { periods: months.slice(0, 2), measures: three.map((each) => ({ ...each, values: each.values.slice(0, 2) })) },
+      "periods",
+      "2 periods are too few for a trend",
+    ],
+    [{ periods: long, measures: weekly }, "periods", "96 periods are more than the 48"],
+  ] as const)
+    it(`notes too few or too many tiles or periods, draws them, and refuses by height what cannot fit: ${String(said)}`, () => {
       let board: ReturnType<typeof drawn> | undefined
       expect(notesOf(() => (board = drawn(props)))).toEqual([
         { field, code: "block-count", note: expect.stringContaining(said) },
       ])
       expect(board!.tiles()).toHaveLength(props.measures.length)
       expect(board!.problems(), said).toEqual([])
-    }
-    expect(refusal({ periods: months, measures: many(24) })).toMatch(/kpi-dashboard: .*slide's body holds/u)
-  })
+    })
 })

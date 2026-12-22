@@ -168,7 +168,10 @@ describe("the stacked column block", () => {
 
   it("notes one part or more than five, draws them, and never shades two neighbours alike", () => {
     expect(notesOf(() => drawn("stacked-column", {}))).toEqual([])
-    for (const variant of ["absolute", "100%"])
+  })
+
+  for (const variant of ["absolute", "100%"])
+    it(`notes one part or more than five, draws them, and never shades two neighbours alike: ${String(variant)}`, () => {
       for (const count of [1, 6, 12]) {
         const parts = Array.from({ length: count }, (_, k) => [
           `Part ${String(k + 1)}`,
@@ -192,10 +195,12 @@ describe("the stacked column block", () => {
         expect(looks.slice(1).every((look, k) => look !== looks[k])).toBe(true)
         for (const [name] of parts) expect(chart!.has(`Part: ${String(name)}`)).toBe(true)
       }
-  })
+    })
 
-  it("notes one column or more than twenty, draws them, and thins the names that would touch", () => {
-    for (const count of [1, 21, 40]) {
+  it("notes one column or more than twenty, draws them, and thins the names that would touch", () => {})
+
+  for (const count of [1, 21, 40])
+    it(`notes one column or more than twenty, draws them, and thins the names that would touch: ${String(count)}`, () => {
       const periods = Array.from({ length: count }, (_, i) => String(2000 + i))
       const parts = ["A", "B"].map((name, k) => [name, periods.map((_, i) => 10 + ((k * 3 + i) % 7))])
       let chart: ReturnType<typeof drawn> | undefined
@@ -210,8 +215,7 @@ describe("the stacked column block", () => {
       expect(chart!.has(`Name: ${periods.at(-1)!}`)).toBe(true)
       expect(periods.every((period) => chart!.has(`Name: ${period}`))).toBe(count === 1)
       expect(periods.every((period) => chart!.has(`Segment: A in ${period}`))).toBe(true)
-    }
-  })
+    })
 
   it("refuses a negative or missing value and a focus that is not a part", () => {
     for (const value of [-1, null])

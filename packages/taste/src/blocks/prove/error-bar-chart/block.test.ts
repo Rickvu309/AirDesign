@@ -20,19 +20,24 @@ const shifts = (count: number) => Array.from({ length: count }, (_, at) => `Shif
 describe("the error bar chart block", () => {
   it("notes one group and more than eight groups, and draws them", () => {
     expect(noted({})).toEqual({ notes: [], problems: [] })
-    for (const [count, words] of [
-      [1, "1 group is fewer than the 2"],
-      [9, "9 groups are more than the 8"],
-      [16, "16 groups are more than the 8"],
-    ] as const)
+  })
+
+  for (const [count, words] of [
+    [1, "1 group is fewer than the 2"],
+    [9, "9 groups are more than the 8"],
+    [16, "16 groups are more than the 8"],
+  ] as const)
+    it(`notes one group and more than eight groups, and draws them: ${String(words)}`, () => {
       expect(noted({ groups: groups(count) })).toEqual({
         notes: [{ field: "groups", code: "block-count", note: expect.stringContaining(words) }],
         problems: [],
       })
-  })
+    })
 
-  it("notes more than two series and sets them side by side in the order the note names", () => {
-    for (const count of [3, 4]) {
+  it("notes more than two series and sets them side by side in the order the note names", () => {})
+
+  for (const count of [3, 4])
+    it(`notes more than two series and sets them side by side in the order the note names: ${String(count)}`, () => {
       const props = { groups: groups(4, count), seriesNames: shifts(count) }
       expect(noted(props)).toEqual({
         notes: [
@@ -50,8 +55,7 @@ describe("the error bar chart block", () => {
       expect(chart.text("Note").chars.replace(/\s+/gu, " ")).toContain(
         `from left to right: ${shifts(count).join(", ")}.`,
       )
-    }
-  })
+    })
 
   it("refuses no group, a repeated name, a missing entry and groups with no estimate", () => {
     const refused = (given: readonly unknown[]) => refusal("error-bar-chart", { groups: given }).message

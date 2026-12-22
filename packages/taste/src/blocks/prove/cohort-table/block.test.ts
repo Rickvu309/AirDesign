@@ -22,15 +22,21 @@ const table = (count: number, months: number, last: number) => ({
 })
 
 describe("the cohort table block", () => {
-  it("notes more than eight cohorts and more than twelve months, and draws them", () => {
+  it("draws one cohort and the default with no note", () => {
     expect(noted({})).toEqual({ notes: [], problems: [] })
     expect(noted(table(1, 8, 8))).toEqual({ notes: [], problems: [] })
+  })
+
+  it("notes more than eight cohorts and draws them", () => {
     expect(noted(table(9, 8, 10))).toEqual({
       notes: [
         { field: "cohorts", code: "block-count", note: expect.stringContaining("9 cohorts are more than the 8") },
       ],
       problems: [],
     })
+  })
+
+  it("notes more than twelve months and draws them", () => {
     expect(noted(table(6, 13, 14))).toEqual({
       notes: [
         { field: "months", code: "block-count", note: expect.stringContaining("13 months are more than the 12") },
@@ -39,8 +45,11 @@ describe("the cohort table block", () => {
     })
   })
 
-  it("refuses by its box what no slide holds", () => {
+  it("refuses sixteen cohorts by its box", () => {
     expect(refusal("cohort-table", table(16, 8, 18)).field).toBe("box")
+  })
+
+  it("refuses twenty-two months by its box", () => {
     expect(refusal("cohort-table", table(6, 22, 24)).field).toBe("box")
   })
 

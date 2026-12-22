@@ -16,16 +16,11 @@ const groups = (count: number, outliers: readonly number[] = []) =>
 describe("the box plot block", () => {
   it("notes one group, more than eight groups and more than seven outliers, and draws them", () => {
     expect(noted({})).toEqual({ notes: [], problems: [] })
-    for (const [count, words] of [
-      [1, "1 group is fewer than the 2"],
-      [9, "9 groups are more than the 8"],
-      [12, "12 groups are more than the 8"],
-    ] as const)
-      expect(noted({ groups: groups(count) })).toEqual({
-        notes: [{ field: "groups", code: "block-count", note: expect.stringContaining(words) }],
-        problems: [],
-      })
-    for (const count of [8, 16])
+    expect(refusal("box-plot", { groups: groups(48) }).field).toBe("box")
+  })
+
+  for (const count of [8, 16])
+    it(`notes one group, more than eight groups and more than seven outliers, and draws them: ${String(count)}`, () => {
       expect(
         noted({
           groups: groups(
@@ -43,8 +38,19 @@ describe("the box plot block", () => {
         ],
         problems: [],
       })
-    expect(refusal("box-plot", { groups: groups(48) }).field).toBe("box")
-  })
+    })
+
+  for (const [count, words] of [
+    [1, "1 group is fewer than the 2"],
+    [9, "9 groups are more than the 8"],
+    [12, "12 groups are more than the 8"],
+  ] as const)
+    it(`notes one group, more than eight groups and more than seven outliers, and draws them: ${String(words)}`, () => {
+      expect(noted({ groups: groups(count) })).toEqual({
+        notes: [{ field: "groups", code: "block-count", note: expect.stringContaining(words) }],
+        problems: [],
+      })
+    })
 
   it("refuses no group and a repeated group name", () => {
     expect(refusal("box-plot", { groups: [] }).message).toMatch(/at least one group/)

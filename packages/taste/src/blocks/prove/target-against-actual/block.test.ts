@@ -143,15 +143,17 @@ describe("the target against actual block", () => {
       { field: "rows", code: "block-count", note: expect.stringMatching(/has 1.*KPI block.*progress bar/) },
     ])
     expect(one!.problems()).toEqual([])
-    for (const count of [26, 50]) {
+  })
+
+  for (const count of [26, 50])
+    it(`notes one item and draws it, and notes more than twenty-five before the names collide: ${String(count)}`, () => {
       const rows = Array.from({ length: count }, (_, i) => [`Store ${String(i + 1)}`, 10 + i, 20])
       expect(
         notesOf(() => expect(() => drawn("target-against-actual", { rows, focus: "" })).toThrow(/px wide .* overlaps/)),
       ).toEqual([
         { field: "rows", code: "block-count", note: expect.stringMatching(/^\d+ items are more than the 25.*groups/) },
       ])
-    }
-  })
+    })
 
   it("refuses a negative value and rows with no target at all", () => {
     expect(() =>

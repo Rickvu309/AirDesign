@@ -19,17 +19,20 @@ const sessions = (count: number) =>
 describe("the candlestick block", () => {
   it("notes one trading period and more than sixty, and draws them", () => {
     expect(noted({})).toEqual({ notes: [], problems: [] })
-    for (const [count, words] of [
-      [1, "1 trading period is fewer than the 2"],
-      [61, "61 trading periods are more than the 60"],
-      [120, "120 trading periods are more than the 60"],
-    ] as const)
+    expect(drawn("candlestick", { sessions: sessions(1) }).text("Session: 2025-01-01").chars).toBe("1 Jan")
+  })
+
+  for (const [count, words] of [
+    [1, "1 trading period is fewer than the 2"],
+    [61, "61 trading periods are more than the 60"],
+    [120, "120 trading periods are more than the 60"],
+  ] as const)
+    it(`notes one trading period and more than sixty, and draws them: ${String(words)}`, () => {
       expect(noted({ sessions: sessions(count) })).toEqual({
         notes: [{ field: "sessions", code: "block-count", note: expect.stringContaining(words) }],
         problems: [],
       })
-    expect(drawn("candlestick", { sessions: sessions(1) }).text("Session: 2025-01-01").chars).toBe("1 Jan")
-  })
+    })
 
   it("notes prices missing without a reason, which leave an empty place", () => {
     const gaps = sessions(8).map(([date, prices], at) => [date, at > 2 && at < 7 ? null : prices])

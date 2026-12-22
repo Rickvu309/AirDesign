@@ -187,22 +187,12 @@ describe("the slope block", () => {
     expect(map!.problems()).toEqual([])
   })
 
+  const lines = (count: number) =>
+    Array.from({ length: count }, (_, i) => [`Line ${String(i + 1)}`, [(i * 37) % 101, (i * 53) % 89]])
+
+  const focus = ["Line 1"]
+
   it("notes one line, more than fifteen lines and more than four in focus, and refuses only labels that collide", () => {
-    const lines = (count: number) =>
-      Array.from({ length: count }, (_, i) => [`Line ${String(i + 1)}`, [(i * 37) % 101, (i * 53) % 89]])
-    const focus = ["Line 1"]
-    for (const count of [1, 16, 20]) {
-      let map: ReturnType<typeof drawn> | undefined
-      expect(notesOf(() => (map = drawn({ rows: lines(count), focus })))).toEqual([
-        {
-          field: "rows",
-          code: "block-count",
-          note: expect.stringContaining(count === 1 ? "this one has 1" : `${String(count)} lines are more than the 15`),
-        },
-      ])
-      expect(map!.down("Line")).toHaveLength(count)
-      expect(map!.problems(), String(count)).toEqual([])
-    }
     expect(() => drawn({ rows: lines(30), focus })).toThrow(/slope: at \d+ px wide .* overlaps/)
     const lit = lines(12)
       .slice(0, 8)
@@ -213,4 +203,18 @@ describe("the slope block", () => {
     ])
     expect(map!.problems()).toEqual([])
   })
+
+  for (const count of [1, 16, 20])
+    it(`notes one line, more than fifteen lines and more than four in focus, and refuses only labels that collide: ${String(count)}`, () => {
+      let map: ReturnType<typeof drawn> | undefined
+      expect(notesOf(() => (map = drawn({ rows: lines(count), focus })))).toEqual([
+        {
+          field: "rows",
+          code: "block-count",
+          note: expect.stringContaining(count === 1 ? "this one has 1" : `${String(count)} lines are more than the 15`),
+        },
+      ])
+      expect(map!.down("Line")).toHaveLength(count)
+      expect(map!.problems(), String(count)).toEqual([])
+    })
 })

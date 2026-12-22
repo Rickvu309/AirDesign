@@ -22,21 +22,26 @@ const grid = (groups: number, components: number, scale = "categories") => ({
 describe("the mekko", () => {
   it("notes one group or more than six, and draws them until their names overlap", () => {
     expect(noted({}).notes).toEqual([])
-    for (const [count, said] of [
-      [1, "no widths to compare"],
-      [7, "7 groups are more than the 6"],
-      [12, "12 groups are more than the 6"],
-    ] as const) {
-      const { notes, chart } = noted(grid(count, 3))
-      expect(notes).toEqual([{ field: "groups", code: "block-count", note: expect.stringContaining(said) }])
-      expect(chart.problems(), said).toEqual([])
-    }
     expect(refusal("mekko", grid(24, 3))).toMatchObject({ field: "box" })
   })
 
+  for (const [count, said] of [
+    [1, "no widths to compare"],
+    [7, "7 groups are more than the 6"],
+    [12, "12 groups are more than the 6"],
+  ] as const)
+    it(`notes one group or more than six, and draws them until their names overlap: ${String(said)}`, () => {
+      const { notes, chart } = noted(grid(count, 3))
+      expect(notes).toEqual([{ field: "groups", code: "block-count", note: expect.stringContaining(said) }])
+      expect(chart.problems(), said).toEqual([])
+    })
+
   it("notes more components than the scale reads well with, and gives neighbours different shades", () => {
     expect(noted(grid(3, 5, "ordered")).notes).toEqual([])
-    for (const count of [5, 6, 8]) {
+  })
+
+  for (const count of [5, 6, 8])
+    it(`notes more components than the scale reads well with, and gives neighbours different shades: ${String(count)}`, () => {
       const { notes, chart } = noted(grid(3, count))
       expect(notes).toEqual([
         { field: "components", code: "block-count", note: expect.stringContaining(`${String(count)} components`) },
@@ -46,8 +51,7 @@ describe("the mekko", () => {
         JSON.stringify(chart.fill(`Segment: Part ${String(at + 1)} in Region 1`)),
       )
       expect(shades.slice(1).every((shade, at) => shade !== shades[at])).toBe(true)
-    }
-  })
+    })
 
   it("refuses components that share a shade when no group has room to name them", () => {
     expect(refusal("mekko", grid(12, 6))).toMatchObject({

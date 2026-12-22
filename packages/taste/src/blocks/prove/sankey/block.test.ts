@@ -23,13 +23,17 @@ function network(...sizes: readonly number[]) {
 describe("the sankey block", () => {
   it("notes more than six nodes in a stage or four stages, and names the outer nodes clear of their flows", () => {
     expect(notesOf(() => drawn("sankey", {}))).toEqual([])
-    for (const [sizes, field, said] of [
-      [[1, 7], "nodes", "7 nodes, more than the 6"],
-      [[1, 12], "nodes", "12 nodes, more than the 6"],
-      [[8, 1, 3], "nodes", "8 nodes, more than the 6"],
-      [[1, 1, 2, 2, 2], "stages", "5 stages are more than the 4"],
-      [[1, 1, 2, 2, 2, 2], "stages", "6 stages are more than the 4"],
-    ] as const) {
+    expect(refusal("sankey", network(12, 12, 12))).toMatchObject({ field: "box" })
+  })
+
+  for (const [sizes, field, said] of [
+    [[1, 7], "nodes", "7 nodes, more than the 6"],
+    [[1, 12], "nodes", "12 nodes, more than the 6"],
+    [[8, 1, 3], "nodes", "8 nodes, more than the 6"],
+    [[1, 1, 2, 2, 2], "stages", "5 stages are more than the 4"],
+    [[1, 1, 2, 2, 2, 2], "stages", "6 stages are more than the 4"],
+  ] as const)
+    it(`notes more than six nodes in a stage or four stages, and names the outer nodes clear of their flows: ${String(said)}`, () => {
       const props = network(...sizes)
       let chart: ReturnType<typeof drawn> | undefined
       expect(notesOf(() => (chart = drawn("sankey", props)))).toEqual([
@@ -42,9 +46,7 @@ describe("the sankey block", () => {
         else if (stage === props.stages.at(-1)) expect(label.x).toBeGreaterThan(right(node))
         else expect(bottom(label)).toBeLessThanOrEqual(node.y + 0.01)
       }
-    }
-    expect(refusal("sankey", network(12, 12, 12))).toMatchObject({ field: "box" })
-  })
+    })
 
   it("notes flows that cross and draws both", () => {
     const crossed = {

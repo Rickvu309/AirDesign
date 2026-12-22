@@ -18,18 +18,10 @@ const limits = (count: number, apart = 4) =>
 describe("the control chart block", () => {
   it("notes more than forty samples and more than four phases, and draws them", () => {
     expect(noted({})).toEqual({ notes: [], problems: [] })
-    for (const count of [41, 80])
-      expect(noted({ samples: samples(count), limits: limits(1) })).toEqual({
-        notes: [
-          {
-            field: "samples",
-            code: "block-count",
-            note: expect.stringContaining(`${String(count)} samples are more than the 40`),
-          },
-        ],
-        problems: [],
-      })
-    for (const count of [5, 10])
+  })
+
+  for (const count of [5, 10])
+    it(`notes more than forty samples and more than four phases, and draws them: ${String(count)}`, () => {
       expect(noted({ samples: samples(40), limits: limits(count), change: "Shift changes" })).toEqual({
         notes: [
           {
@@ -40,7 +32,21 @@ describe("the control chart block", () => {
         ],
         problems: [],
       })
-  })
+    })
+
+  for (const count of [41, 80])
+    it(`notes more than forty samples and more than four phases, and draws them: ${String(count)}`, () => {
+      expect(noted({ samples: samples(count), limits: limits(1) })).toEqual({
+        notes: [
+          {
+            field: "samples",
+            code: "block-count",
+            note: expect.stringContaining(`${String(count)} samples are more than the 40`),
+          },
+        ],
+        problems: [],
+      })
+    })
 
   it("notes a missing observation and recalculated limits that give no reason", () => {
     const gap = samples(12).map(([name, value], at) => [name, at === 5 ? null : value])

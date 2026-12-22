@@ -10,7 +10,14 @@ const inputs = (count: number) =>
 describe("the tornado block", () => {
   it("notes one assumption or more than six and draws every one the slide holds", () => {
     expect(notesOf(() => drawn("tornado", {}))).toEqual([])
-    for (const count of [1, 7]) {
+    expect(refusal("tornado", { assumptions: inputs(12) })).toMatchObject({
+      field: "box",
+      message: expect.stringMatching(/body holds 680 px/),
+    })
+  })
+
+  for (const count of [1, 7])
+    it(`notes one assumption or more than six and draws every one the slide holds: ${String(count)}`, () => {
       let chart: ReturnType<typeof drawn> | undefined
       expect(notesOf(() => (chart = drawn("tornado", { assumptions: inputs(count) })))).toEqual([
         {
@@ -23,12 +30,7 @@ describe("the tornado block", () => {
       ])
       for (const [name] of inputs(count)) expect(chart!.has(`Decrease: ${String(name)}`)).toBe(true)
       expect(chart!.problems(), String(count)).toEqual([])
-    }
-    expect(refusal("tornado", { assumptions: inputs(12) })).toMatchObject({
-      field: "box",
-      message: expect.stringMatching(/body holds 680 px/),
     })
-  })
 
   it("refuses a missing base case, a row without four values and inputs out of order", () => {
     expect(refusal("tornado", { baseline: null })).toMatchObject({ field: "baseline" })

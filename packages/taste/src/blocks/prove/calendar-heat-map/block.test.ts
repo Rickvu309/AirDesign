@@ -17,12 +17,18 @@ const strip = (year: number) => [
 ]
 
 describe("the calendar heat map block", () => {
-  it("notes a third year and draws it, and refuses a fourth by its height", () => {
+  it("draws one year with no note", () => {
     expect(noted({})).toEqual({ notes: [], problems: [] })
+  })
+
+  it("notes a third year and draws it", () => {
     expect(noted({ years: [2023, 2024, 2025].map(strip) })).toEqual({
       notes: [{ field: "years", code: "block-count", note: expect.stringContaining("3 years are more than the 2") }],
       problems: [],
     })
+  })
+
+  it("refuses a fourth year by its height", () => {
     expect(refusal("calendar-heat-map", { years: [2022, 2023, 2024, 2025].map(strip) }).field).toBe("box")
   })
 

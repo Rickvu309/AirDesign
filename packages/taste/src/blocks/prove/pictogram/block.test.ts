@@ -18,20 +18,22 @@ const clinics = (denominator: number, count: number) => ({
 describe("the pictogram", () => {
   it("notes more than a hundred marks, and draws one mark for each unit", () => {
     expect(noted({}).notes).toEqual([])
-    for (const [denominator, count] of [
-      [101, 1],
-      [240, 1],
-      [101, 2],
-    ] as const) {
+    expect(refusal("pictogram", clinics(200, 2))).toMatchObject({ field: "box" })
+  })
+
+  for (const [denominator, count] of [
+    [101, 1],
+    [240, 1],
+    [101, 2],
+  ] as const)
+    it(`notes more than a hundred marks, and draws one mark for each unit: ${String(denominator)}`, () => {
       const { notes, chart } = noted(clinics(denominator, count))
       expect(notes).toEqual([
         { field: "denominator", code: "block-count", note: expect.stringContaining(`${String(denominator)} marks`) },
       ])
       expect(chart.has(`Unit: Remaining ${String(denominator)}`)).toBe(true)
       expect(chart.problems(), String(denominator)).toEqual([])
-    }
-    expect(refusal("pictogram", clinics(200, 2))).toMatchObject({ field: "box" })
-  })
+    })
 
   it("notes a third population, draws it, and refuses by width what the slide cannot hold", () => {
     const { notes, chart } = noted(clinics(100, 3))

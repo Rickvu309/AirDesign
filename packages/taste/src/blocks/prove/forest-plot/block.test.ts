@@ -26,7 +26,14 @@ describe("the forest plot", () => {
       { field: "studies", code: "block-count", note: expect.stringContaining("nothing to compare") },
     ])
     expect(one.chart.problems()).toEqual([])
-    for (const count of [11, 13, 15]) {
+    expect(refusal("forest-plot", trials(20))).toMatchObject({
+      field: "box",
+      message: expect.stringMatching(/needs \d+ px of height/),
+    })
+  })
+
+  for (const count of [11, 13, 15])
+    it(`notes one study or more than ten rows, and keeps every row on its own line: ${String(count)}`, () => {
       const { notes, chart } = noted(trials(count))
       expect(notes).toEqual([
         { field: "studies", code: "block-count", note: expect.stringContaining(`${String(count)} rows`) },
@@ -37,12 +44,7 @@ describe("the forest plot", () => {
         const below = chart.at(`Study: Study ${String(at)}`)
         expect(below.y - above.y, String(count)).toBeGreaterThan(above.h * 0.85)
       }
-    }
-    expect(refusal("forest-plot", trials(20))).toMatchObject({
-      field: "box",
-      message: expect.stringMatching(/needs \d+ px of height/),
     })
-  })
 
   it("draws four long names, and refuses by size when long names need more lines than the slide holds", () => {
     expect(noted(trials(5, 4)).chart.problems()).toEqual([])

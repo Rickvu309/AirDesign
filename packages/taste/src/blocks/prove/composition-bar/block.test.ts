@@ -174,21 +174,28 @@ describe("the composition bar block", () => {
     ).toThrow(/name an unknown share "Not stated"/)
   })
 
+  const split = (count: number) =>
+    Array.from({ length: count }, (_, at) => [
+      `Part ${String(at + 1)}`,
+      Math.floor(100 / count) + (at < 100 % count ? 1 : 0),
+    ])
+
   it("notes more parts than read well, and draws them in shades that alternate", () => {
-    const split = (count: number) =>
-      Array.from({ length: count }, (_, at) => [
-        `Part ${String(at + 1)}`,
-        Math.floor(100 / count) + (at < 100 % count ? 1 : 0),
-      ])
     expect(notesOf(() => drawn("composition-bar", {}))).toEqual([])
     expect(notesOf(() => drawn("composition-bar", { parts: split(6), focus: "Part 3" }))).toEqual([])
-    for (const [count, focus, scale, words] of [
-      [6, "", "parts", "6 parts are more than the 5"],
-      [7, "Part 3", "parts", "7 parts are more than the 6"],
-      [12, "Part 3", "parts", "12 parts are more than the 6"],
-      [6, "", "ordered", "6 parts are more than the 5 shades"],
-      [10, "", "ordered", "10 parts are more than the 5 shades"],
-    ] as const) {
+    const many = drawn("composition-bar", { parts: split(14), focus: "Part 3" }, "consulting", 760)
+    expect(split(14).every(([name]) => many.has(`Name: ${String(name)}`))).toBe(true)
+    expect(many.problems()).toEqual([])
+  })
+
+  for (const [count, focus, scale, words] of [
+    [6, "", "parts", "6 parts are more than the 5"],
+    [7, "Part 3", "parts", "7 parts are more than the 6"],
+    [12, "Part 3", "parts", "12 parts are more than the 6"],
+    [6, "", "ordered", "6 parts are more than the 5 shades"],
+    [10, "", "ordered", "10 parts are more than the 5 shades"],
+  ] as const)
+    it(`notes more parts than read well, and draws them in shades that alternate: ${String(words)}`, () => {
       const parts = split(count)
       let chart: ReturnType<typeof drawn> | undefined
       expect(
@@ -203,9 +210,5 @@ describe("the composition bar block", () => {
         shades.every((shade, k) => k === 0 || shade !== shades[k - 1]),
         words,
       ).toBe(true)
-    }
-    const many = drawn("composition-bar", { parts: split(14), focus: "Part 3" }, "consulting", 760)
-    expect(split(14).every(([name]) => many.has(`Name: ${String(name)}`))).toBe(true)
-    expect(many.problems()).toEqual([])
-  })
+    })
 })

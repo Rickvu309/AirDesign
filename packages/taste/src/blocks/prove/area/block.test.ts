@@ -198,7 +198,11 @@ describe("the area block", () => {
   it("notes a fifth series unless the scale is ordered, and draws up to ten in shades that alternate", () => {
     const five = ["18–24", "25–34", "35–44", "45–54", "55+"].map((name, k) => [name, online.map((v) => v + k)])
     expect(notesOf(() => drawn("area", { series: five, focus: "", scale: "ordered" }))).toEqual([])
-    for (const count of [5, 6, 10]) {
+    expect(drawn("area", { series: five, focus: "", scale: "ordered" }).has("Area: 55+")).toBe(true)
+  })
+
+  for (const count of [5, 6, 10])
+    it(`notes a fifth series unless the scale is ordered, and draws up to ten in shades that alternate: ${String(count)}`, () => {
       const many = Array.from({ length: count }, (_, k) => [`Band ${String(k + 1)}`, online.map((v) => v + k)])
       let chart: ReturnType<typeof drawn> | undefined
       expect(notesOf(() => (chart = drawn("area", { series: many, focus: "" })))).toEqual([
@@ -211,9 +215,7 @@ describe("the area block", () => {
       expect(chart!.problems(), String(count)).toEqual([])
       const shades = many.map(([name]) => JSON.stringify(doom.propOf(chart!.node(`Area: ${String(name)}`)!, "fills")))
       expect(shades.every((shade, k) => k === 0 || shade !== shades[k - 1])).toBe(true)
-    }
-    expect(drawn("area", { series: five, focus: "", scale: "ordered" }).has("Area: 55+")).toBe(true)
-  })
+    })
 
   it("refuses one period, negative values, a series of another length and an unknown focus", () => {
     expect(() => drawn("area", { periods: ["A"] })).toThrow(/area: periods must be a list of 2 to 120/)
