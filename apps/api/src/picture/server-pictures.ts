@@ -3,7 +3,7 @@ import { readFileSync, realpathSync, writeFileSync } from "node:fs"
 import { extname } from "node:path"
 import { fileURLToPath } from "node:url"
 
-import { readStoredPicture, screenshotBytes, type StoredPicture } from "@airdesign/catalog"
+import { readStoredPicture, screenshotBytes, type ExportFormat, type StoredPicture } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import type { FontSource } from "../platform/font-source.js"
@@ -11,6 +11,7 @@ import type { Asked, FromPainter, Made, ToPainter } from "./picture-wire.js"
 
 export const pictureLimits = {
   ms: 5_000,
+  exportMsPerSlide: 2_000,
   heapMb: 512,
   memoryMb: 1_024,
   waiting: 12,
@@ -40,18 +41,32 @@ export type PictureRequest = {
   readonly sources: PictureSources
 }
 
-type Job = {
-  readonly id: number
+type ExportRequest = {
   readonly account: string
-  readonly key: string
   readonly fold: doom.Doom
-  readonly slide: doom.NodeId
-  readonly width: number
-  readonly height: number
+  readonly format: ExportFormat
+  readonly slides: readonly doom.NodeId[]
   readonly sources: PictureSources
-  readonly queued: number
-  readonly resolve: (shot: ServerShot) => void
 }
+
+type ServerExport =
+  | { readonly file: string; readonly bytes: Uint8Array }
+  | { readonly failure: "fonts" | "busy" | "failed" }
+  | { readonly failure: "heavy"; readonly why: string }
+
+type Halt = "busy" | "lost" | { readonly heavy: string }
+
+type Work = {
+  readonly account: string
+  readonly fold: doom.Doom
+  readonly sources: PictureSources
+  readonly ms: number
+  readonly job: (id: number, sent: { readonly fold?: unknown }) => ToPainter
+  readonly done: (made: Made) => void
+  readonly halt: (why: Halt) => void
+}
+
+type Job = Work & { readonly id: number; readonly late: NodeJS.Timeout }
 
 const counted = (value: number) => value.toLocaleString("en")
 const getInstead = "Use get for measured boxes and problems, or ask the person to open the deck."
@@ -67,6 +82,12 @@ const unpainted = (slide: doom.NodeId): ServerShot => ({
   failure: "refused",
   note: `No screenshot of ${slide}: the server could not paint it without an open AirDesign tab. ${getInstead}`,
 })
+const shotHalted = (slide: doom.NodeId, why: Halt): ServerShot =>
+  why === "busy" ? busy(slide) : why === "lost" ? unpainted(slide) : heavy(slide, why.heavy)
+const exportHalted = (why: Halt): ServerExport =>
+  why === "busy" ? { failure: "busy" } : why === "lost" ? { failure: "failed" } : { failure: "heavy", why: why.heavy }
+const exportMade = (made: Made): ServerExport =>
+  "bytes" in made ? made : { failure: "failure" in made && made.failure === "fonts" ? "fonts" : "failed" }
 
 const ownFile = fileURLToPath(import.meta.url)
 const childFile = new URL(`./picture-child${extname(ownFile)}`, import.meta.url)
@@ -101,13 +122,13 @@ export class ServerPictures {
   private idle: NodeJS.Timeout | undefined
   private nextId = 0
   private readonly limits: PictureLimits
-  private readonly now: () => number
   private readonly file: URL
+  private readonly first: ServerPictures | undefined
 
-  constructor(limits: PictureLimits = pictureLimits, now: () => number = Date.now, file: URL = childFile) {
+  constructor(limits: PictureLimits = pictureLimits, file: URL = childFile, first?: ServerPictures) {
     this.limits = limits
-    this.now = now
     this.file = file
+    this.first = first
   }
 
   paint({ account, key, fold, slide, width: asked, sources }: PictureRequest): Promise<ServerShot> {
@@ -117,28 +138,58 @@ export class ServerPictures {
       this.held.set(key, held)
       return Promise.resolve(held)
     }
-    const mine = this.waiting.filter((job) => job.account === account).length
-    if (mine >= this.limits.waitingPerAccount || (mine > 0 && this.waiting.length >= this.limits.waiting))
-      return Promise.resolve(busy(slide))
+    if (this.full(account)) return Promise.resolve(busy(slide))
     const { size } = doom.deckOf(fold)
     const scale = Math.min(1, (asked ?? this.limits.width) / size.w, this.limits.height / size.h)
     const width = Math.max(1, Math.round(size.w * scale))
     const height = Math.max(1, Math.min(this.limits.height, Math.ceil((width * size.h) / size.w)))
-    return new Promise((resolve) => {
-      this.waiting.push({
-        id: this.nextId++,
+    return new Promise((resolve) =>
+      this.queue({
         account,
-        key,
         fold,
-        slide,
-        width,
-        height,
         sources,
-        queued: this.now(),
-        resolve,
-      })
-      this.pump()
-    })
+        ms: this.limits.ms,
+        job: (id, sent) => ({ job: { id, ...sent, slide, width, height, bytes: screenshotBytes } }),
+        done: (made) => {
+          if ("data" in made) {
+            this.keep(key, made.data)
+            resolve(made.data)
+          } else resolve("failure" in made && made.failure === "fonts" ? { failure: "fonts" } : unpainted(slide))
+        },
+        halt: (why) => resolve(shotHalted(slide, why)),
+      }),
+    )
+  }
+
+  exportDeck({ account, fold, format, slides, sources }: ExportRequest): Promise<ServerExport> {
+    if (this.full(account)) return Promise.resolve({ failure: "busy" })
+    return new Promise((resolve) =>
+      this.queue({
+        account,
+        fold,
+        sources,
+        ms: this.limits.ms + this.limits.exportMsPerSlide * slides.length,
+        job: (id, sent) => ({ export: { id, ...sent, format, slides } }),
+        done: (made) => resolve(exportMade(made)),
+        halt: (why) => resolve(exportHalted(why)),
+      }),
+    )
+  }
+
+  private full(account: string): boolean {
+    const mine = this.waiting.filter((job) => job.account === account).length
+    return mine >= this.limits.waitingPerAccount || (mine > 0 && this.waiting.length >= this.limits.waiting)
+  }
+
+  private queue(work: Work): void {
+    const id = this.nextId++
+    const late = setTimeout(() => {
+      const at = this.waiting.findIndex((job) => job.id === id)
+      if (at !== -1) this.waiting.splice(at, 1)
+      work.halt("busy")
+    }, this.limits.waitMs)
+    this.waiting.push({ ...work, id, late })
+    this.pump()
   }
 
   painting(): number {
@@ -147,9 +198,31 @@ export class ServerPictures {
 
   async close(): Promise<void> {
     clearTimeout(this.idle)
-    for (const job of this.waiting.splice(0)) job.resolve(busy(job.slide))
+    for (const job of this.waiting.splice(0)) {
+      clearTimeout(job.late)
+      job.halt("busy")
+    }
     this.running?.stop()
     this.stopChild()
+  }
+
+  private rest(): void {
+    if (this.running === undefined) this.stopChild()
+  }
+
+  private weigh(child: ChildProcess): void {
+    if (this.child !== child) return
+    const own = residentMb(child.pid) ?? 0
+    const total = () => own + (residentMb(this.first?.child?.pid) ?? 0)
+    if (total() <= this.limits.memoryMb) return
+    this.first?.rest()
+    if (total() > this.limits.memoryMb) this.drop(own > this.limits.memoryMb ? { heavy: this.memoryWhy() } : "busy")
+  }
+
+  private drop(why: Halt): void {
+    const running = this.running
+    this.stopChild()
+    if (running !== undefined) this.end(running.job, () => running.job.halt(why))
   }
 
   private stopChild(): void {
@@ -191,7 +264,7 @@ export class ServerPictures {
       const running = this.running
       if (running === undefined || this.child !== child) return
       if ("done" in message) {
-        if (message.done === running.job.id) this.finish(running.job, message.made)
+        if (message.done === running.job.id) this.end(running.job, () => running.job.done(message.made))
         return
       }
       this.answer(child, running.job, message.ask, message.question)
@@ -202,14 +275,17 @@ export class ServerPictures {
       this.sent = undefined
       const running = this.running
       if (running === undefined) return
-      const { slide } = running.job
-      this.end(
-        running.job,
-        signal === "SIGABRT" || signal === "SIGKILL" ? heavy(slide, this.memoryWhy()) : unpainted(slide),
-      )
+      const why = signal === "SIGABRT" || signal === "SIGKILL" ? { heavy: this.memoryWhy() } : "lost"
+      this.end(running.job, () => running.job.halt(why))
     }
-    child.on("error", () => lost())
+    const watch = setInterval(() => this.weigh(child), 25)
+    watch.unref()
+    child.on("error", () => {
+      clearInterval(watch)
+      lost()
+    })
     child.on("exit", lost)
+    child.on("exit", () => clearInterval(watch))
     return child
   }
 
@@ -244,11 +320,7 @@ export class ServerPictures {
   private pump(): void {
     if (this.running !== undefined) return
     clearTimeout(this.idle)
-    let job = this.next()
-    while (job !== undefined && this.now() - job.queued > this.limits.waitMs) {
-      job.resolve(busy(job.slide))
-      job = this.next()
-    }
+    const job = this.next()
     if (job === undefined) {
       this.idle = setTimeout(() => this.stopChild(), this.limits.idleMs)
       this.idle.unref()
@@ -258,43 +330,20 @@ export class ServerPictures {
     try {
       child = this.child ?? this.start()
     } catch {
-      job.resolve(unpainted(job.slide))
+      job.halt("lost")
       this.pump()
       return
     }
     this.child = child
     const current = job
-    const kill = (shot: ServerShot) => {
-      if (this.running?.job !== current) return
-      this.stopChild()
-      this.end(current, shot)
-    }
     const deadline = setTimeout(
-      () => kill(heavy(current.slide, `painting took over ${counted(this.limits.ms / 1000)} s`)),
-      this.limits.ms,
+      () => this.drop({ heavy: `painting took over ${counted(current.ms / 1000)} s` }),
+      current.ms,
     )
-    const watch = setInterval(() => {
-      if ((residentMb(child.pid) ?? 0) > this.limits.memoryMb) kill(heavy(current.slide, this.memoryWhy()))
-    }, 25)
-    this.running = {
-      job: current,
-      stop: () => {
-        clearTimeout(deadline)
-        clearInterval(watch)
-      },
-    }
+    this.running = { job: current, stop: () => clearTimeout(deadline) }
     const fold = this.sent === current.fold ? {} : { fold: doom.foldToJson(current.fold) }
     this.sent = current.fold
-    child.send({
-      job: {
-        id: current.id,
-        ...fold,
-        slide: current.slide,
-        width: current.width,
-        height: current.height,
-        bytes: screenshotBytes,
-      },
-    } satisfies ToPainter)
+    child.send(current.job(current.id, fold))
   }
 
   private next(): Job | undefined {
@@ -305,25 +354,18 @@ export class ServerPictures {
     )
     if (job === undefined) return undefined
     this.waiting.splice(this.waiting.indexOf(job), 1)
+    clearTimeout(job.late)
     for (const account of this.served.keys())
       if (!this.waiting.some((each) => each.account === account)) this.served.delete(account)
     this.served.set(job.account, (this.turns += 1))
     return job
   }
 
-  private finish(job: Job, made: Made): void {
-    if ("data" in made) {
-      this.keep(job.key, made.data)
-      this.end(job, made.data)
-    } else if (made.failure === "fonts") this.end(job, { failure: "fonts" })
-    else this.end(job, unpainted(job.slide))
-  }
-
-  private end(job: Job, shot: ServerShot): void {
+  private end(job: Job, settle: () => void): void {
     if (this.running?.job !== job) return
     this.running.stop()
     this.running = undefined
-    job.resolve(shot)
+    settle()
     this.pump()
   }
 }

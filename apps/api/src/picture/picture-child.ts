@@ -1,13 +1,16 @@
 import { readFileSync } from "node:fs"
 import { createRequire } from "node:module"
 
+import { exportBaseName, pngName, pngSize, type ExportFormat } from "@airdesign/catalog/export-file"
 import * as doom from "@airdesign/doom"
 import { loadSubsetter, writePdf } from "@airdesign/pdf"
-import { createCanvas } from "@napi-rs/canvas"
+import type { PptxSlide } from "@airdesign/pptx"
+import { type Canvas, createCanvas } from "@napi-rs/canvas"
+import { zipSync } from "fflate"
 
 import { loadMeasure } from "../platform/bake-measure.js"
 import { decodePicture } from "./picture-decode.js"
-import type { Asked, FromPainter, Made, PaintJob, ToPainter } from "./picture-wire.js"
+import type { Asked, ExportJob, FromPainter, Made, PaintJob, ToPainter } from "./picture-wire.js"
 
 const require = createRequire(import.meta.url)
 const memoryBytes = Number(process.argv[2]) * 1_048_576
@@ -35,6 +38,8 @@ const fonts = {
     return bytes === undefined ? undefined : Buffer.from(bytes)
   },
 }
+
+const asset = (name: string) => ask<Uint8Array | undefined>({ kind: "asset", name })
 
 const fontFiles = new Map<string, Promise<Uint8Array>>()
 
@@ -83,55 +88,145 @@ function seen(nodes: readonly doom.Resolved[], pixel: number): readonly doom.Res
 }
 let held: doom.Doom | undefined
 
-async function paint(job: PaintJob): Promise<Made> {
-  const { pdfjs, subsetter } = await loaded()
-  if (job.fold !== undefined) held = doom.readFold(job.fold)
-  const fold = held
-  if (fold === undefined) throw new Error("fold")
-  const slide = job.slide as doom.NodeId
-  let nodes: readonly doom.Resolved[] = []
+type PdfInput = Parameters<typeof writePdf>[0]
+type Size = PdfInput["size"]
+
+function foldOf(sent: unknown): doom.Doom {
+  if (sent !== undefined) held = doom.readFold(sent)
+  if (held === undefined) throw new Error("fold")
+  return held
+}
+
+async function resolved(fold: doom.Doom, slides: readonly doom.NodeId[]) {
+  let nodes: readonly (readonly doom.Resolved[])[] = []
   const measured = await loadMeasure(
     fonts,
     fold,
     (measure) => {
-      nodes = doom.resolveSlide(fold, slide, measure) ?? []
+      nodes = slides.map((slide) => doom.resolveSlide(fold, slide, measure) ?? [])
     },
     () => false,
   )
-  if (measured === "fonts") return { failure: "fonts" }
-  const { size } = doom.deckOf(fold)
-  const pdf = await writePdf({
-    title: "",
-    size,
-    slides: [
-      { id: slide, name: "", nodes: seen(nodes, size.w / job.width), background: doom.slideBackground(fold, slide) },
-    ],
-    asset: (name) => ask<Uint8Array | undefined>({ kind: "asset", name }),
+  return measured === "fonts" ? "fonts" : nodes
+}
+
+async function pdfOf(fold: doom.Doom, input: Pick<PdfInput, "title" | "slides" | "link">) {
+  const { subsetter } = await loaded()
+  return writePdf({
+    ...input,
+    size: doom.deckOf(fold).size,
+    asset,
     icon: paintedIcon,
     decode: decodePicture,
     font: fontBytes,
     subsetter,
-    link: () => undefined,
   })
+}
+
+async function drawn<Drawn>(pdf: Uint8Array, size: Size, canvas: Canvas, take: (canvas: Canvas) => Drawn) {
+  const { pdfjs } = await loaded()
   const task = pdfjs.getDocument({ data: pdf, verbosity: 0, useSystemFonts: false })
   try {
-    const page = await (await task.promise).getPage(1)
-    const { width, height } = job
-    const viewport = page.getViewport({ scale: width / (size.w * 0.75) })
-    const canvas = createCanvas(width, height)
+    const document = await task.promise
+    const { width, height } = canvas
     const context = canvas.getContext("2d")
-    context.fillStyle = "white"
-    context.fillRect(0, 0, width, height)
-    await page.render({ canvasContext: context as never, canvas: canvas as never, viewport, background: "white" })
-      .promise
-    for (const quality of qualities) {
-      const data = canvas.toBuffer("image/jpeg", quality).toString("base64")
-      if (data.length <= job.bytes) return { data }
+    const pages: Drawn[] = []
+    for (let number = 1; number <= document.numPages; number += 1) {
+      const page = await document.getPage(number)
+      const viewport = page.getViewport({ scale: width / (size.w * 0.75) })
+      context.setTransform(1, 0, 0, 1, 0, 0)
+      context.fillStyle = "white"
+      context.fillRect(0, 0, width, height)
+      await page.render({ canvasContext: context as never, canvas: canvas as never, viewport, background: "white" })
+        .promise
+      pages.push(take(canvas))
+      page.cleanup()
     }
-    return { failure: "bytes" }
+    return pages
   } finally {
     await task.destroy()
   }
+}
+
+async function paint(job: PaintJob): Promise<Made> {
+  const fold = foldOf(job.fold)
+  const slide = job.slide as doom.NodeId
+  const nodes = await resolved(fold, [slide])
+  if (nodes === "fonts") return { failure: "fonts" }
+  const { size } = doom.deckOf(fold)
+  const pdf = await pdfOf(fold, {
+    title: "",
+    slides: [
+      {
+        id: slide,
+        name: "",
+        nodes: seen(nodes[0] ?? [], size.w / job.width),
+        background: doom.slideBackground(fold, slide),
+      },
+    ],
+    link: () => undefined,
+  })
+  const [canvas] = await drawn(pdf, size, createCanvas(job.width, job.height), (each) => each)
+  for (const quality of qualities) {
+    const data = canvas?.toBuffer("image/jpeg", quality).toString("base64") ?? ""
+    if (data.length <= job.bytes) return { data }
+  }
+  return { failure: "bytes" }
+}
+
+type Built = {
+  readonly fold: doom.Doom
+  readonly deck: string
+  readonly slides: readonly PptxSlide[]
+  readonly pdf: Pick<PdfInput, "title" | "slides" | "link">
+  readonly numbers: readonly number[]
+  readonly count: number
+}
+
+async function pngFile({ fold, deck, pdf, numbers, count }: Built): Promise<Made> {
+  const { size } = doom.deckOf(fold)
+  const { w, h } = pngSize(size)
+  const pngs = await drawn(
+    await pdfOf(fold, pdf),
+    size,
+    createCanvas(w, h),
+    (canvas) => new Uint8Array(canvas.toBuffer("image/png")),
+  )
+  const named = pngs.map((bytes, at) => ({ name: pngName(deck, numbers[at] ?? at + 1, count), bytes }))
+  const [only] = named
+  if (only !== undefined && named.length === 1) return { file: only.name, bytes: only.bytes }
+  const zipped = zipSync(Object.fromEntries(named.map(({ name, bytes }) => [name, [bytes, { level: 0 }]])))
+  return { file: `${exportBaseName(deck)}.zip`, bytes: zipped }
+}
+
+const files: Readonly<Record<ExportFormat, (built: Built) => Promise<Made>>> = {
+  pdf: async ({ fold, deck, pdf }) => ({ file: `${exportBaseName(deck)}.pdf`, bytes: await pdfOf(fold, pdf) }),
+  png: pngFile,
+  pptx: async ({ fold, deck, slides }) => ({
+    file: `${exportBaseName(deck)}.pptx`,
+    bytes: await (await import("./picture-pptx.js")).pptxOf(fold, slides, asset),
+  }),
+}
+
+async function exported(job: ExportJob): Promise<Made> {
+  const fold = foldOf(job.fold)
+  const slides = job.slides as readonly doom.NodeId[]
+  const nodes = await resolved(fold, slides)
+  if (nodes === "fonts") return { failure: "fonts" }
+  const deck = doom.deckName(fold)
+  const all = doom.slidesOf(fold).map(({ id }) => id)
+  const numbers = slides.map((slide) => all.indexOf(slide) + 1)
+  const painted = slides.map((id, at) => ({
+    id,
+    nodes: nodes[at] ?? [],
+    background: doom.slideBackground(fold, id),
+  }))
+  const pdf = {
+    title: exportBaseName(deck),
+    slides: painted.map((slide, at) => ({ ...slide, name: fold.nodes.get(slide.id)?.name || String(numbers[at]) })),
+    link: (node: string) => doom.propOf(fold.nodes.get(node as doom.NodeId), "link"),
+  }
+  return files[job.format]({ fold, deck, slides: painted, pdf, numbers, count: all.length })
 }
 
 process.on("disconnect", () => process.exit(0))
@@ -144,9 +239,10 @@ process.on("message", (message: ToPainter) => {
     else waiting?.resolve(message.value)
     return
   }
-  const { id } = message.job
-  paint(message.job).then(
-    (made) => send({ done: id, made }),
+  const { id } = "job" in message ? message.job : message.export
+  const made = "job" in message ? paint(message.job) : exported(message.export)
+  made.then(
+    (done) => send({ done: id, made: done }),
     () => send({ done: id, made: { failure: "failed" } }),
   )
 })

@@ -1,3 +1,5 @@
+import type { ExportFormat } from "@airdesign/catalog"
+
 export type PaintJob = {
   readonly id: number
   readonly fold?: unknown
@@ -7,12 +9,22 @@ export type PaintJob = {
   readonly bytes: number
 }
 
+export type ExportJob = {
+  readonly id: number
+  readonly fold?: unknown
+  readonly format: ExportFormat
+  readonly slides: readonly string[]
+}
+
 export type Asked =
   | { readonly kind: "family"; readonly name: string }
   | { readonly kind: "file"; readonly name: string; readonly file: string }
   | { readonly kind: "asset"; readonly name: string }
 
-export type Made = { readonly data: string } | { readonly failure: "fonts" | "bytes" | "failed" }
+export type Made =
+  | { readonly data: string }
+  | { readonly file: string; readonly bytes: Uint8Array }
+  | { readonly failure: "fonts" | "bytes" | "failed" }
 
 export type FromPainter =
   | { readonly ask: number; readonly question: Asked }
@@ -22,3 +34,4 @@ export type ToPainter =
   | { readonly answer: number; readonly value: unknown }
   | { readonly answer: number; readonly failed: true }
   | { readonly job: PaintJob }
+  | { readonly export: ExportJob }

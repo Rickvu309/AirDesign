@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { zipSync, type Zippable } from "fflate"
-import { esc, paintXml } from "@/export/pptx-draw"
-import { assetKey, blipXml, nodeXml, type Embedded, type Picture, type SlideKit } from "@/export/pptx-slide"
+import { esc, paintXml } from "./pptx-draw.js"
+import { assetKey, blipXml, nodeXml, type Embedded, type Picture, type SlideKit } from "./pptx-slide.js"
 
 export type PptxSlide = {
   readonly id: doom.NodeId

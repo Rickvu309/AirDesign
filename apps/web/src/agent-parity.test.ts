@@ -1,3 +1,4 @@
+import { exportFormats } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { guide } from "@airdesign/taste"
 import { compileIntent, starts, testTheme } from "@airdesign/doom/testing"
@@ -77,6 +78,7 @@ function wordExists(word: string): boolean {
   if (where === "insert") return agentKinds.has(name)
   if (where === "variables") return name === "theme" && agentFields.has(name)
   if (where === "block") return name === "props"
+  if (where === "execute") return guide("execute")?.markdown.includes(`\`${name}({`) === true
   return false
 }
 
@@ -119,6 +121,15 @@ describe("every capability a person has names its agent word, or says why it is 
       entries.flatMap(([key]) => {
         const control = key.split("#")[0]!
         return key.startsWith("panel:") && !manualPanel.has(control) && !shown.has(control) ? [key] : []
+      }),
+    ).toEqual([])
+  })
+
+  it("names the agent's export for every format a person can export", () => {
+    expect(
+      exportFormats.filter((format) => {
+        const entry = reach[`export:${format}`]
+        return entry === undefined || !("agent" in entry) || entry.agent !== "execute.exportDeck"
       }),
     ).toEqual([])
   })

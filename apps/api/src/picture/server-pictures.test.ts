@@ -63,7 +63,7 @@ const request = (
 
 const painters: ServerPictures[] = []
 function painter(limits: Partial<PictureLimits> = {}, file?: URL) {
-  const made = new ServerPictures({ ...pictureLimits, ...limits }, Date.now, file)
+  const made = new ServerPictures({ ...pictureLimits, ms: 20_000, ...limits }, file)
   painters.push(made)
   return made
 }
@@ -120,7 +120,7 @@ describe("the server paints a slide when no tab can", () => {
   }, 60_000)
 
   it("stops a slide that paints past its deadline, then paints the next slide", async () => {
-    const pictures = painter()
+    const pictures = painter({ ms: pictureLimits.ms })
     const words = "Revenue grew in every region we serve this quarter ".repeat(78)
     const slow = deckOf(
       Array.from({ length: 1_400 }, (_, at) => ({

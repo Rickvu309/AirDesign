@@ -3,7 +3,7 @@ import type { IncomingMessage, ServerResponse } from "node:http"
 import { limits, mediaSize, mediaTypeOf } from "@airdesign/doom"
 
 import { FolderOriginalStore, filesPath } from "./platform/folder-original-store.js"
-import { savedAsFile, type OriginalStore } from "./platform/original-store.js"
+import { savedAs, type OriginalStore } from "./platform/original-store.js"
 
 type FilesVisit = {
   readonly options: { readonly originals?: OriginalStore | undefined }
@@ -33,7 +33,7 @@ async function serveFiles({ options, req, res, query, body }: FilesVisit): Promi
     }
     res
       .writeHead(200, {
-        ...savedAsFile,
+        ...savedAs(permit.name),
         "content-length": String(bytes.byteLength),
         "cache-control": "private, no-store",
         "x-content-type-options": "nosniff",

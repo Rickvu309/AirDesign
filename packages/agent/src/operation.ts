@@ -1,4 +1,4 @@
-import type { DeckId, SlideFormat, StoredPicture } from "@airdesign/catalog"
+import type { DeckId, ExportFormat, SlideFormat, StoredPicture } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import { refused, type Answer } from "./answer.js"
@@ -18,6 +18,7 @@ export type OperationContext = {
   readonly detached: (node: doom.NodeId) => string
   readonly guarded: (node: doom.NodeId) => boolean
   readonly screenshot: (slide: doom.NodeId, width: number, limit?: number) => void
+  readonly exportDeck: (format: ExportFormat, slides: readonly doom.NodeId[] | undefined) => void
   readonly laid: (slides: readonly doom.NodeId[], view?: doom.Doom, holds?: Holds) => Promise<Laid>
   readonly fetches: boolean
   readonly images: (names: readonly string[], field: string) => Promise<NamedImages>

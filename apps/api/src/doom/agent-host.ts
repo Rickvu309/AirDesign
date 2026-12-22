@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto"
 
-import type { DeckHost, NamedImage, SlideShot, UndoHost } from "@airdesign/agent"
+import type { DeckHost, NamedImage, UndoHost } from "@airdesign/agent"
 import {
   brandImage,
   type DeckId,
@@ -8,9 +8,9 @@ import {
   type person,
   readDeckId,
   readStoredPicture,
-  screenshotWidths,
   type StoredPicture,
   type TemplateSummary,
+  type ExportFormat,
 } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
@@ -25,7 +25,9 @@ import type { PinnedNet } from "../platform/pinned-net.js"
 import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
 import type { DeckCache } from "./deck-cache.js"
-import { type DeckScreenshots, shelfOf } from "./deck-screenshots.js"
+import { deckExporter } from "./agent-export.js"
+import { deckPainter } from "./agent-screenshots.js"
+import type { DeckScreenshots } from "./deck-screenshots.js"
 import {
   createDoom,
   editDoom,
@@ -43,7 +45,7 @@ import { accountLimitsOf, type AccountLimits } from "../platform/account-limits.
 import { roomForCopies, roomForDeck } from "./account-room.js"
 import { findLogos, type LogoFinder } from "./brand-logo.js"
 import { imageUploadLink } from "./image-upload.js"
-import { dropMedia, heldBytes, keepMedia, keepModel, mediaView, storedMedia, storedPixelSize } from "./media.js"
+import { dropMedia, heldBytes, keepMedia, keepModel, mediaView, storedPixelSize } from "./media.js"
 import { deckMedia } from "./deck-media.js"
 import { busy, type Crop, drawSvg } from "../platform/svg-draw.js"
 import type { RedactTemplate } from "./redact-template.js"
@@ -57,9 +59,6 @@ import { shownLogoAddress } from "../platform/logo-dev.js"
 import { searchesOnce, type PhotoSearch } from "../platform/pexels.js"
 
 const measureBudget = 2_500
-
-const tabHeadStart = 3_000
-const tabAnswer = 15_000
 
 const traceSides = { least: 16, most: 1_600 } as const
 
@@ -225,9 +224,6 @@ async function storedImages(
   return found
 }
 
-const slideKey = (fold: doom.Doom, slide: doom.NodeId) =>
-  createHash("sha256").update(doom.slideKeyText(fold, slide)).digest("hex")
-
 type AgentHostDeps = {
   readonly deck: Sql
   readonly email: string
@@ -237,14 +233,15 @@ type AgentHostDeps = {
   readonly redact: RedactTemplate
   readonly origin: string
   readonly fonts: FontSource
-  readonly originals?: OriginalStore
-  readonly imageNet?: PinnedNet
+  readonly originals?: OriginalStore | undefined
+  readonly imageNet?: PinnedNet | undefined
   readonly logos?: LogoFinder
   readonly photos?: PhotoSearch | undefined
   readonly screenshots?: DeckScreenshots
   readonly screenshotWait?: number | undefined
   readonly decks?: DeckCache
   readonly deckCreated?: () => void
+  readonly deckExported?: (made: { readonly slides: number; readonly format: ExportFormat }) => void
   readonly accountLimits?: AccountLimits | undefined
   readonly agent: AgentKey
   readonly reach?: {
@@ -260,7 +257,6 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
   const limits = accountLimitsOf(deps)
   const images: ImageStore = { stores: limits.stored, originals: deps.originals, net: deps.imageNet, logos: deps.logos }
   const shots = deps.screenshots
-  const wait = deps.screenshotWait ?? tabHeadStart
   const kept = new Map<DeckId, Set<StoredPicture>>()
   const fetching = new Set<Promise<unknown>>()
   const freshOf = (deck: DeckId) => kept.get(deck) ?? kept.set(deck, new Set()).get(deck)!
@@ -480,36 +476,26 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
     ...(shots === undefined
       ? {}
       : {
+          exportDeck: deckExporter({
+            db,
+            account: email,
+            pictures: shots.exports,
+            originals: deps.originals,
+            mint: deps.mint,
+            exported: deps.deckExported,
+            fonts,
+            stores: limits.stored,
+          }),
           openTab: () => shots.openTab(email),
-          screenshots: async (deck, fold, slides, width) => {
-            const keys = slides.map((slide) => ({ slide, key: slideKey(fold, slide) }))
-            const usual = Math.min(screenshotWidths.usual, doom.deckOf(fold).size.w)
-            const pixels = width ?? usual
-            const taken =
-              pixels === usual ? await shots.take(shelfOf(deck, email), keys, wait, tabAnswer) : "no painter"
-            const tab = taken === "no painter" ? new Map<doom.NodeId, SlideShot>() : taken
-            const unsent = keys.filter(({ slide }) => !tab.has(slide))
-            if (unsent.length === 0) return tab
-            const asset = async (sha256: StoredPicture) => {
-              const view = await storedMedia(db, deck, sha256, deps.originals, limits.stored)
-              return view === "busy" ? undefined : view
-            }
-            const sources = { fonts, asset }
-            const painted = await Promise.all(
-              unsent.map(({ slide, key }) =>
-                shots.pictures.paint({
-                  account: email,
-                  key: `${deck}:${key}:${String(pixels)}`,
-                  fold,
-                  slide,
-                  width: pixels,
-                  sources,
-                }),
-              ),
-            )
-            const server = new Map(unsent.map(({ slide }, at) => [slide, painted[at]!]))
-            return new Map(keys.map(({ slide }) => [slide, tab.get(slide) ?? server.get(slide)!]))
-          },
+          screenshots: deckPainter({
+            db,
+            email,
+            shots,
+            wait: deps.screenshotWait,
+            fonts,
+            originals: deps.originals,
+            stores: limits.stored,
+          }),
         }),
     ...on(db, deps.decks),
     withUndo: (deck, undo) => guarded(() => withDoomWrite(db, deck, email, (client) => undo(on(client))))(),

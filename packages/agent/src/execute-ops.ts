@@ -1,3 +1,4 @@
+import type { ExportFormat } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { CallBudgetError, placementRules, refitBlocks, restyleSteps, startRules, variablesOf } from "@airdesign/taste"
 
@@ -49,6 +50,7 @@ export type Plan = {
   shotWidth?: number
   shotLimit?: number
   limited: boolean
+  readonly exports: { readonly format: ExportFormat; readonly slides: readonly doom.NodeId[] | undefined }[]
   retired?: string
   readonly swapped: string[]
   refused?: { readonly op: number; readonly said: string; readonly answer: Readonly<Record<string, unknown>> }
@@ -171,6 +173,7 @@ export function newPlan(
     names: new Map(),
     shots: [],
     limited: false,
+    exports: [],
     ahead,
     prints: printsOf(host.account),
   }
@@ -402,6 +405,10 @@ export function contextOf(plan: Plan, op: number, verb: Verb): OperationContext 
       if (!plan.shots.includes(slide)) plan.shots.push(slide)
       plan.shotWidth = Math.max(width, plan.shotWidth ?? width)
       if (limit !== undefined) plan.shotLimit = Math.max(limit, plan.shotLimit ?? 0)
+    },
+    exportDeck: (format, slides) => {
+      const ask = { format, slides }
+      if (!plan.exports.some((each) => doom.sameValue(each, ask))) plan.exports.push(ask)
     },
     laid: (slides, view, holds) =>
       laidOnce(view ?? plan, plan.host, plan.opened.deck, view ?? plan.view, slides, holds),

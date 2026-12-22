@@ -1,15 +1,10 @@
+import type { ExportFormat } from "@airdesign/catalog"
 import { FileText, Image, Presentation } from "lucide-react"
 import { useId, type FormEvent, type ReactNode, type RefObject } from "react"
 import { Button } from "@/components/ui/button"
 import { exportCopy } from "@/copy/export-copy"
 import { templateCopy } from "@/copy/template-copy"
-import {
-  choiceProblem,
-  problemOn,
-  type ExportChoice,
-  type ExportFormat,
-  type SlideChoice,
-} from "@/export/export-choice"
+import { choiceProblem, problemOn, type ExportChoice, type SlideChoice } from "@/export/export-choice"
 import { Input } from "@/components/ui/input"
 
 const exportFormats: readonly {

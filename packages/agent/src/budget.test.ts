@@ -6,6 +6,7 @@ it("holds every cap on what one call answers in one place", () => {
   expect({ ...budget }).toEqual({
     callDrawing: { stretchMs: 1_000, callMs: 20_000 },
     deckPage: 50,
+    exportsPerCall: 3,
     foundBytes: 4_000,
     foundLines: 400,
     foundShown: 5,

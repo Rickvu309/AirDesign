@@ -56,6 +56,7 @@ export class DeckScreenshots {
   private readonly cap: number
   private readonly now: () => number
   readonly pictures = new ServerPictures()
+  readonly exports = new ServerPictures(undefined, undefined, this.pictures)
 
   constructor(cap = screenshotsCap, now: () => number = Date.now) {
     this.cap = cap

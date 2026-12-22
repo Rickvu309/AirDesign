@@ -81,6 +81,26 @@ describe("the /files route", () => {
     expect(await download.text()).toBe(picture)
   })
 
+  it("saves a named download under that name, however hostile, and only as it was signed", async () => {
+    const store = new FolderOriginalStore(folder(), origin)
+    const base = await served(store)
+    await store.write("exports/one.pdf", Buffer.from("%PDF-"))
+    const name = `a"; filename=evil.html\\ 100% l'été (Q3).pdf`
+    const address = new URL(moved((await store.download("exports/one.pdf", name)).url, base))
+    const download = await fetch(address)
+    expect(download.status).toBe(200)
+    expect(download.headers.get("content-type")).toBe("application/octet-stream")
+    const disposition = download.headers.get("content-disposition") ?? ""
+    expect(disposition).toBe(
+      "attachment; filename=\"a_; filename=evil.html_ 100_ l'_t_ (Q3).pdf\"; filename*=UTF-8''a%22%3B%20filename%3Devil.html%5C%20100%25%20l%27%C3%A9t%C3%A9%20%28Q3%29.pdf",
+    )
+    expect(decodeURIComponent(disposition.split("UTF-8''")[1] ?? "")).toBe(name)
+    address.searchParams.set("name", "other.pdf")
+    expect((await fetch(address)).status).toBe(403)
+    address.searchParams.delete("name")
+    expect((await fetch(address)).status).toBe(403)
+  })
+
   it("refuses a file that is not a picture, or one whose header declares more than forty megapixels", async () => {
     const store = new FolderOriginalStore(folder(), origin)
     const base = await served(store)

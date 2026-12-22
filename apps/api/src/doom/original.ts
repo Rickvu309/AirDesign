@@ -36,6 +36,19 @@ async function drainSome(db: Sql, store: OriginalStore, keys: readonly string[])
   })
 }
 
+const exportsFolder = "exports/"
+const exportKept = "17 minutes"
+
+export async function queueExport(db: Sql, name: string, owner: string): Promise<string> {
+  const key = `${exportsFolder}${name}`
+  await db.query("insert into deck.original_delete (key, owner, expires) values ($1, $2, now() + $3::interval)", [
+    key,
+    owner,
+    exportKept,
+  ])
+  return key
+}
+
 export async function drainOriginals(
   db: Sql,
   store: OriginalStore | undefined,
@@ -44,8 +57,9 @@ export async function drainOriginals(
   if (store === undefined) return
   const result = await db.query<{ key: string }>(
     `select key from deck.original_delete
-     where $1::text is null or owner = $1 order by attempted, key limit $2`,
-    [options.owner ?? null, options.batch ?? 100],
+     where ($1::text is null or owner = $1) and (expires <= now() or not starts_with(key, $3))
+     order by attempted, key limit $2`,
+    [options.owner ?? null, options.batch ?? 100, exportsFolder],
   )
   const keys = result.rows.map((row) => row.key)
   for (let start = 0; start < keys.length; start += together)

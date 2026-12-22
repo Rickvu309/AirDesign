@@ -1,0 +1,1 @@
+- `exportDeck({ format, slides? })` links a `pdf`, `pptx` or `png` download in `exports`.

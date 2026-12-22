@@ -16,6 +16,7 @@
     "@airdesign/doom": "workspace:*",
     "@airdesign/fonts": "workspace:*",
     "@airdesign/live": "workspace:*",
+    "@airdesign/pptx": "workspace:*",
     "@airdesign/render": "workspace:*",
     "@airdesign/taste": "workspace:*",
     "@airdesign/theme": "workspace:*",

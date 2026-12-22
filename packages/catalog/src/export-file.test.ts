@@ -1,5 +1,23 @@
 import { expect, it } from "vitest"
-import { pngName, pngSize } from "./slide-pngs"
+
+import { exportBaseName, pngName, pngSize } from "./export-file.js"
+
+const smile = "😀"
+
+it("names the file after the deck, without characters a file name cannot hold", () => {
+  for (const [name, base] of [
+    ["Q3 Board", "Q3 Board"],
+    ["Q3 / Board: final. ", "Q3 Board final"],
+    ["", "Blank deck"],
+    ["...", "Blank deck"],
+    ["../../etc/passwd", ".. .. etc passwd"],
+    ["Q3\u202Efdp.exe", "Q3 fdp.exe"],
+    ["Q3\uD800", "Q3"],
+    [smile.repeat(200), smile.repeat(120)],
+  ] as const) {
+    expect(exportBaseName(name)).toBe(base)
+  }
+})
 
 it("saves a 1920 by 1080 slide at twice its size", () => {
   expect(pngSize({ w: 1920, h: 1080 })).toEqual({ w: 3840, h: 2160 })

@@ -1,6 +1,7 @@
 import {
   originalHeaders,
   originalLifetime,
+  savedAs,
   savedAsFile,
   type OriginalStore,
   type OriginalUpload,
@@ -72,9 +73,9 @@ export class LocalOriginalStore implements OriginalStore {
     return this.signed(key, "PUT", originalHeaders(bytes))
   }
 
-  async download(key: string): Promise<SignedOriginal> {
+  async download(key: string, name?: string): Promise<SignedOriginal> {
     if (this.objects.has(key)) this.kept.set(key, savedAsFile)
-    const { url, expires } = this.signed(key, "GET", savedAsFile)
+    const { url, expires } = this.signed(key, "GET", savedAs(name))
     return { url, expires }
   }
 

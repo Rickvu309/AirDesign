@@ -58,6 +58,7 @@ flowchart TD
   subgraph p_layer_model["model"]
     p_packages_catalog["packages/catalog"]
     p_packages_pdf["packages/pdf"]
+    p_packages_pptx["packages/pptx"]
     p_packages_render["packages/render"]
     p_packages_taste["packages/taste"]
   end
@@ -386,6 +387,7 @@ flowchart TD
   p_packages_mcp --> p_packages_doom
   p_packages_mcp --> p_packages_agent
   p_packages_pdf --> p_packages_doom
+  p_packages_pptx --> p_packages_doom
   p_packages_render --> p_packages_doom
   p_packages_taste --> p_packages_doom
   p_packages_taste --> p_packages_fonts
@@ -578,7 +580,7 @@ flowchart TD
 | `apps/web/src/templates` | feature | community-page.tsx, creator-profile-page.tsx, template-preview-page.tsx, template-routes.ts, templates-screens.tsx | packages/doom, apps/web/src/account, apps/web/src/components, apps/web/src/copy, apps/web/src/decks, apps/web/src/lib, apps/web/src/samples | none | every pack |
 | `docs` | none | none | none | none | every pack |
 | `packages/agent` | service | runtime: packages/agent/src/index.ts; testing: packages/agent/src/testing/evals.ts | packages/doom, packages/taste | none | every pack |
-| `packages/catalog` | model | src/index.ts, src/icon-names.ts, src/icon-search.ts, src/testing/icon-corpus.ts, src/undo-copy.ts | none | none | every pack |
+| `packages/catalog` | model | src/index.ts, src/export-file.ts, src/icon-names.ts, src/icon-search.ts, src/testing/icon-corpus.ts, src/undo-copy.ts | none | none | every pack |
 | `packages/doom` | core | runtime: packages/doom/src/index.ts; testing: packages/doom/src/testing/index.ts | packages/doom/src/model, packages/doom/src/layout, packages/doom/src/findings, packages/doom/src/history, packages/doom/src/intents, packages/doom/src/media, packages/doom/src/redact, packages/doom/src/instances, packages/doom/src/paths | none | every pack |
 | `packages/doom/src/findings` | none | index.ts | packages/doom/src/layout, packages/doom/src/model | none | every pack; folder private |
 | `packages/doom/src/history` | none | index.ts | packages/doom/src/layout, packages/doom/src/model | none | every pack; folder private |
@@ -594,7 +596,8 @@ flowchart TD
 | `packages/mcp` | service | runtime: packages/mcp/src/index.ts | packages/doom, packages/agent | none | every pack |
 | `packages/oauth` | core | src/index.ts | none | none | every pack |
 | `packages/pdf` | model | src/index.ts | packages/doom | none | every pack |
-| `packages/render` | model | runtime: packages/render/src/index.ts, packages/render/src/icon-nodes.ts | packages/doom | none | every pack |
+| `packages/pptx` | model | src/index.ts | packages/doom | none | every pack |
+| `packages/render` | model | runtime: packages/render/src/index.ts, packages/render/src/icon-nodes.ts, packages/render/src/icon-svg.ts | packages/doom | none | every pack |
 | `packages/taste` | model | runtime: packages/taste/src/index.ts; browser: packages/taste/src/browser.ts; testing: packages/taste/src/testing/index.ts | packages/doom, packages/fonts, packages/taste/files, packages/taste/src/variables, packages/taste/src/tree, packages/taste/src/parts, packages/taste/src/families/kit, packages/taste/src/families/rows, packages/taste/src/families/models, packages/taste/src/families/charts, packages/taste/src/families/labels, packages/taste/src/families/pictures, packages/taste/src/families/tables, packages/taste/src/families/plots, packages/taste/src/families/maps, packages/taste/src/families/nature, packages/taste/src/families/time, packages/taste/src/families/graphs, packages/taste/src/families/zones, packages/taste/src/families/pipelines, packages/taste/src/families/services, packages/taste/src/families/flows, packages/taste/src/families/figures, packages/taste/src/families/ink, packages/taste/src/families/effects, packages/taste/src/families/face, packages/taste/src/families/elements, packages/taste/src/families/sound, packages/taste/src/families/manga, packages/taste/src/families/hair, packages/taste/src/families/city, packages/taste/src/families/props, packages/taste/src/families/shapes, packages/taste/src/families/cloth, packages/taste/src/families/lettering, packages/taste/src/families/window, packages/taste/src/families/backdrops, packages/taste/src/families/creatures, packages/taste/src/families/machines, packages/taste/src/families/peeps | none | every pack |
 | `packages/taste/files` | none | none | none | none | every pack |
 | `packages/taste/src/families/backdrops` | none | index.ts | packages/doom, packages/taste/src/tree, packages/taste/src/families/nature, packages/taste/src/families/shapes, packages/taste/src/families/manga | none | ; folder private |

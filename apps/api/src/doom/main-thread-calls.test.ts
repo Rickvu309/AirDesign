@@ -188,6 +188,7 @@ const worst: Readonly<Record<string, ((at: Swept) => string) | typeof own>> = {
   importModel: own,
   people: own,
   screenshot: own,
+  exportDeck: own,
   template: own,
   templates: own,
   makeTemplate: own,

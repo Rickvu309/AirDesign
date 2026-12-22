@@ -12,6 +12,10 @@
     "./icon-nodes": {
       "types": "./dist/icon-nodes.d.ts",
       "import": "./dist/icon-nodes.js"
+    },
+    "./icon-svg": {
+      "types": "./dist/icon-svg.d.ts",
+      "import": "./dist/icon-svg.js"
     }
   },
   "files": [

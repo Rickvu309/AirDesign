@@ -1,9 +1,8 @@
+import type { ExportFormat } from "@airdesign/catalog"
 import { exportCopy } from "@/copy/export-copy"
 import { slideIndexOf } from "@/lib/slide-numbering"
 
 export type SlideChoice = "all" | "current" | "range"
-
-export type ExportFormat = "pdf" | "png" | "pptx"
 
 export type ExportChoice = {
   readonly format: ExportFormat

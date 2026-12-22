@@ -3,6 +3,7 @@ import { AwsClient } from "aws4fetch"
 import {
   originalHeaders,
   originalLifetime,
+  savedAs,
   savedAsFile,
   type OriginalStore,
   type OriginalUpload,
@@ -35,18 +36,19 @@ export class R2OriginalStore implements OriginalStore {
     key: string,
     method: string,
     headers: Readonly<Record<string, string>>,
+    name?: string,
   ): Promise<SignedOriginal> {
     const now = this.now()
     const url = new URL(this.address(key))
     if (method === "GET")
-      for (const [name, value] of Object.entries(savedAsFile)) url.searchParams.set(`response-${name}`, value)
+      for (const [header, value] of Object.entries(savedAs(name))) url.searchParams.set(`response-${header}`, value)
     url.searchParams.set("X-Amz-Expires", String(originalLifetime / 1000))
     const request = await this.signer.sign(url, {
       method,
       headers,
       aws: { signQuery: true, allHeaders: true, datetime: new Date(now).toISOString().replace(/[:-]|\.\d{3}/g, "") },
     })
-    return { url: request.url, expires: new Date(now + originalLifetime).toISOString() }
+    return { url: request.url.replaceAll("+", "%20"), expires: new Date(now + originalLifetime).toISOString() }
   }
 
   async read(key: string): Promise<Uint8Array | undefined> {
@@ -102,9 +104,9 @@ export class R2OriginalStore implements OriginalStore {
     await response.body?.cancel()
   }
 
-  async download(key: string): Promise<SignedOriginal> {
+  async download(key: string, name?: string): Promise<SignedOriginal> {
     await this.savedAsFile(key).catch(() => undefined)
-    return this.signed(key, "GET", {})
+    return this.signed(key, "GET", {}, name)
   }
 
   async size(key: string): Promise<number | undefined> {

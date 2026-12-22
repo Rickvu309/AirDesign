@@ -10,9 +10,9 @@ import {
   xfrmXml,
   type Frame,
   type Outline,
-} from "@/export/pptx-draw"
-import { kindXml } from "@/export/pptx-kinds"
-import { textBodyXml, type TextKit } from "@/export/pptx-text"
+} from "./pptx-draw.js"
+import { kindXml } from "./pptx-kinds.js"
+import { textBodyXml, type TextKit } from "./pptx-text.js"
 
 export type Picture = {
   readonly bytes: Uint8Array

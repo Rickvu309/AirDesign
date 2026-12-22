@@ -1,9 +1,9 @@
 import * as doom from "@airdesign/doom"
 import { strFromU8, unzipSync } from "fflate"
 import { describe, expect, it } from "vitest"
-import { writePptx, type PptxDeck } from "@/export/pptx-package"
-import { assetKey, iconKey, type Picture } from "@/export/pptx-slide"
-import { pictureDeck } from "@/samples/sample-slides"
+import { writePptx, type PptxDeck } from "./pptx-package.js"
+import { assetKey, iconKey, type Picture } from "./pptx-slide.js"
+import { pictureDeck } from "./testing/picture-deck.js"
 
 const pixel = Uint8Array.from(
   atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="),

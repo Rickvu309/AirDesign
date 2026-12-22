@@ -2,7 +2,7 @@
 
 After: export-pdf
 
-`tests/browser/export-pptx.spec.ts` drives Export as PowerPoint and opens the downloaded file; `apps/web/src/export/pptx-package.test.ts` checks the package parts.
+`tests/browser/export-pptx.spec.ts` drives Export as PowerPoint and opens the downloaded file; `packages/pptx/src/pptx-package.test.ts` checks the package parts.
 
 ## Gotchas
 

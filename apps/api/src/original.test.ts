@@ -4,7 +4,7 @@ import { afterAll, beforeAll, expect, it, vi } from "vitest"
 import { ask, signInByCode, postgresInfo, serve } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail } from "./index.js"
 import { LocalOriginalStore } from "./platform/local-original-store.js"
-import { drainOriginals } from "./doom/original.js"
+import { drainOriginals, queueExport } from "./doom/original.js"
 
 const bytes = Buffer.from("a picture on the deck")
 const store = new LocalOriginalStore()
@@ -154,4 +154,22 @@ it("deletes queued pictures several at a time", async () => {
   expect(most).toBeGreaterThan(1)
   for (const key of keys) expect(await store.size(key)).toBeUndefined()
   expect((await admin.query("select key from deck.original_delete where key like 'together/%'")).rows).toEqual([])
+})
+
+it("deletes an export only once it has expired, and no other file with it", async () => {
+  const owner = "exporter@example.com"
+  const old = await queueExport(admin, "old.pdf", owner)
+  const fresh = await queueExport(admin, "fresh.pdf", owner)
+  const others = ["exports/unqueued.pdf", "media/exports/old.pdf", "exports-old.pdf"]
+  for (const key of [old, fresh, ...others]) await store.write(key, bytes)
+  await admin.query("update deck.original_delete set expires = now() - interval '1 second' where key = $1", [old])
+  await drainOriginals(admin, store, { batch: 1000 })
+  await drainOriginals(admin, store, { owner })
+  expect(await store.size(old)).toBeUndefined()
+  for (const key of [fresh, ...others]) expect(await store.size(key)).toBe(bytes.length)
+  const left = await admin.query<{ late: boolean }>(
+    "select expires > now() + interval '15 minutes' as late from deck.original_delete where owner = $1",
+    [owner],
+  )
+  expect(left.rows).toEqual([{ late: true }])
 })

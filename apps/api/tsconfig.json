@@ -33,6 +33,7 @@
       "path": "../../packages/fonts"
     },
     { "path": "../../packages/pdf" },
+    { "path": "../../packages/pptx" },
     { "path": "../../packages/render" }
   ]
 }

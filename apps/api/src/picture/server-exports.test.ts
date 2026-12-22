@@ -1,0 +1,184 @@
+import { pngName, pngSize } from "@airdesign/catalog"
+import * as doom from "@airdesign/doom"
+import { testTheme } from "@airdesign/doom/testing"
+import { unzipSync } from "fflate"
+import sharp from "sharp"
+import { afterAll, describe, expect, it } from "vitest"
+
+import { FontSource } from "../platform/font-source.js"
+import { pictureLimits, ServerPictures, type PictureSources } from "./server-pictures.js"
+
+const box = (x: number, y: number, w: number, h: number) => ({ x, y, w, h, rotation: 0, flipH: false, flipV: false })
+const theme = { ...testTheme, fonts: { heading: "Geist", body: "Geist" } }
+const fonts = new FontSource(undefined, async () => {
+  throw new Error("no network in this test")
+})
+const sources: PictureSources = { fonts, asset: async () => undefined }
+
+type Ids = Readonly<Record<string, doom.NodeId>>
+
+const titled = (words: string, y = 30, link: (ids: Ids) => string | undefined = () => undefined) => ({
+  type: "shape" as const,
+  props: (ids: Ids) => {
+    const target = link(ids)
+    return {
+      box: box(30, y, 400, 60),
+      text: doom.textFromMarkdown(words, "heading"),
+      ...(target === undefined ? {} : { link: target }),
+    }
+  },
+})
+
+const made = doom.doomFromTree({
+  theme,
+  name: "Q3: Board",
+  size: { w: 480, h: 270 },
+  slides: [
+    ...["one", "two", "three", "four"].map((name) => ({ name, children: [titled(`Slide ${name}`)] })),
+    {
+      name: "five",
+      children: [titled("Back to two", 30, (ids) => ids.two), titled("Our site", 150, () => "https://example.com")],
+    },
+  ],
+})
+const { slides } = made
+
+type Link = { readonly url?: string; readonly dest?: readonly [{ readonly num: number; readonly gen: number }] }
+
+const pictures = new ServerPictures({ ...pictureLimits, ms: 60_000 })
+afterAll(() => pictures.close())
+
+const exported = async (format: "pdf" | "png" | "pptx", asked: readonly doom.NodeId[] = slides) => {
+  const answer = await pictures.exportDeck({
+    account: "one@example.com",
+    fold: made.doom,
+    format,
+    slides: asked,
+    sources,
+  })
+  if (!("bytes" in answer)) throw new Error(`no file: ${JSON.stringify(answer)}`)
+  return answer
+}
+
+describe("the server exports a deck when an agent asks", () => {
+  it("writes every asked slide as one page of a PDF named after the deck, with its links kept", async () => {
+    const { file, bytes } = await exported("pdf")
+    expect(file).toBe("Q3 Board.pdf")
+    const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs")
+    const task = pdfjs.getDocument({ data: bytes.slice(), verbosity: 0 })
+    try {
+      const document = await task.promise
+      expect(document.numPages).toBe(5)
+      const links = (await (await document.getPage(5)).getAnnotations()) as readonly Link[]
+      expect(links.map(({ url }) => url ?? "page").sort()).toEqual(["https://example.com/", "page"])
+      const inside = links.find(({ dest }) => dest !== undefined)?.dest?.[0]
+      expect(inside === undefined ? -1 : await document.getPageIndex(inside)).toBe(1)
+    } finally {
+      await task.destroy()
+    }
+  }, 60_000)
+
+  it("zips one PNG per slide at the person's size, each named by its slide number", async () => {
+    const { file, bytes } = await exported("png")
+    expect(file).toBe("Q3 Board.zip")
+    const entries = unzipSync(bytes)
+    expect(Object.keys(entries).sort()).toEqual([1, 2, 3, 4, 5].map((number) => pngName("Q3: Board", number, 5)))
+    const { w, h } = pngSize(doom.deckOf(made.doom).size)
+    for (const png of Object.values(entries)) {
+      const { format, width, height } = await sharp(png).metadata()
+      expect([format, width, height]).toEqual(["png", w, h])
+    }
+  }, 60_000)
+
+  it("gives one slide as its own PNG, numbered as the deck numbers it", async () => {
+    const { file, bytes } = await exported("png", [slides[2]!])
+    expect(file).toBe("Q3 Board 3.png")
+    expect((await sharp(bytes).metadata()).format).toBe("png")
+  }, 60_000)
+
+  it("writes every asked slide into a PPTX named after the deck", async () => {
+    const { file, bytes } = await exported("pptx")
+    expect(file).toBe("Q3 Board.pptx")
+    const names = Object.keys(unzipSync(bytes)).filter((name) => /^ppt\/slides\/slide\d+\.xml$/.test(name))
+    expect(names.sort()).toEqual([1, 2, 3, 4, 5].map((number) => `ppt/slides/slide${String(number)}.xml`))
+  }, 60_000)
+
+  it("keeps a PPTX's PNG as it is, and draws its WebP, SVG and icons as PNGs with the SVG beside them", async () => {
+    const plain = sharp({ create: { width: 40, height: 20, channels: 3, background: { r: 0, g: 90, b: 200 } } })
+    const [png, webp] = await Promise.all([plain.clone().png().toBuffer(), plain.clone().webp().toBuffer()])
+    const svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><script>alert(1)</script><rect width="10" height="10"/></svg>'
+    const stored: Readonly<Record<string, Uint8Array>> = {
+      ["a".repeat(64)]: new Uint8Array(png),
+      ["b".repeat(64)]: new Uint8Array(webp),
+      ["c".repeat(64)]: new TextEncoder().encode(svg),
+    }
+    const pictured = doom.doomFromTree({
+      theme,
+      name: "Pictures",
+      slides: [
+        {
+          children: [
+            ...Object.keys(stored).map((asset, at) => ({
+              type: "shape" as const,
+              props: {
+                box: box(at * 300, 0, 200, 200),
+                fills: [{ kind: "image" as const, asset, fit: "fill" as const }],
+              },
+            })),
+            ...["lucide/trending-up", "aws/lambda"].map((name, at) => ({
+              type: "shape" as const,
+              props: {
+                box: box(at * 300, 400, 200, 200),
+                geometry: { kind: "icon" as const, name },
+                strokes: [{ kind: "solid" as const, color: { var: "text" as const } }],
+              },
+            })),
+          ],
+        },
+      ],
+    })
+    const answer = await pictures.exportDeck({
+      account: "one@example.com",
+      fold: pictured.doom,
+      format: "pptx",
+      slides: pictured.slides,
+      sources: { fonts, asset: async (name) => stored[name] },
+    })
+    if (!("bytes" in answer)) throw new Error(JSON.stringify(answer))
+    const media = Object.entries(unzipSync(answer.bytes)).filter(([name]) => name.startsWith("ppt/media/"))
+    const pngs = media.filter(([name]) => name.endsWith(".png"))
+    const drawings = media.filter(([name]) => name.endsWith(".svg")).map(([, bytes]) => new TextDecoder().decode(bytes))
+    expect(pngs).toHaveLength(5)
+    expect(pngs.some(([, bytes]) => Buffer.from(bytes).equals(png))).toBe(true)
+    for (const [, bytes] of pngs) expect((await sharp(bytes).metadata()).format).toBe("png")
+    expect(drawings).toHaveLength(3)
+    expect(drawings.filter((drawing) => drawing.includes('width="10"'))).toHaveLength(1)
+    expect(drawings.join("")).not.toContain("script")
+    for (const drawing of drawings)
+      expect((await sharp(Buffer.from(drawing)).stats()).channels.at(-1)?.max).toBeGreaterThan(128)
+  }, 60_000)
+
+  it.each(["pdf", "pptx"] as const)(
+    "fails a %s whose picture could not be read, never leaving it out",
+    async (format) => {
+      const pictured = doom.doomFromTree({
+        theme,
+        slides: [
+          {
+            children: [
+              {
+                type: "shape",
+                props: { box: box(0, 0, 200, 200), fills: [{ kind: "image", asset: "d".repeat(64), fit: "fill" }] },
+              },
+            ],
+          },
+        ],
+      })
+      const asset = async () => Promise.reject(new Error("storage"))
+      const ask = { account: "one@example.com", fold: pictured.doom, format, slides: pictured.slides }
+      expect(await pictures.exportDeck({ ...ask, sources: { fonts, asset } })).toEqual({ failure: "failed" })
+    },
+    60_000,
+  )
+})

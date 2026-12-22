@@ -22,6 +22,7 @@
     { "path": "../../packages/catalog" },
     { "path": "../../packages/fonts" },
     { "path": "../../packages/live" },
+    { "path": "../../packages/pptx" },
     { "path": "../../packages/render" },
     { "path": "../../packages/theme" }
   ]

@@ -311,6 +311,9 @@ export const reach: Readonly<Record<string, Entry>> = {
   "actions:icon": { agent: "insert.icon", props: ["geometry"] },
   "actions:icon#swap": { agent: "update.icon", writes: "geometry", on: "star", props: ["geometry"] },
   "drop:picture": { agent: "insert.picture", props: ["fills"] },
+  "export:pdf": { agent: "execute.exportDeck", props: [] },
+  "export:png": { agent: "execute.exportDeck", props: [] },
+  "export:pptx": { agent: "execute.exportDeck", props: [] },
 }
 
 export const writesOf = (probe: Probe, look: Readonly<Record<string, unknown>>): readonly doom.Write[] => {

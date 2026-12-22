@@ -290,6 +290,9 @@ importers:
       '@airdesign/pdf':
         specifier: workspace:*
         version: link:../../packages/pdf
+      '@airdesign/pptx':
+        specifier: workspace:*
+        version: link:../../packages/pptx
       '@airdesign/render':
         specifier: workspace:*
         version: link:../../packages/render
@@ -320,6 +323,9 @@ importers:
       aws4fetch:
         specifier: 1.0.20
         version: 1.0.20
+      fflate:
+        specifier: 0.8.3
+        version: 0.8.3
       harfbuzzjs:
         specifier: 1.6.4
         version: 1.6.4(patch_hash=a2c1f7c2b6837155a3e9972ca770ec78c73f95c0558beb8da517820d085b3651)
@@ -415,6 +421,9 @@ importers:
       '@airdesign/live':
         specifier: workspace:*
         version: link:../../packages/live
+      '@airdesign/pptx':
+        specifier: workspace:*
+        version: link:../../packages/pptx
       '@airdesign/render':
         specifier: workspace:*
         version: link:../../packages/render
@@ -662,6 +671,22 @@ importers:
       pdfjs-dist:
         specifier: 6.5.438
         version: 6.5.438
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+
+  packages/pptx:
+    dependencies:
+      '@airdesign/doom':
+        specifier: workspace:*
+        version: link:../doom
+      fflate:
+        specifier: 0.8.3
+        version: 0.8.3
+    devDependencies:
+      oxlint:
+        specifier: ^1.90.0
+        version: 1.92.0(oxlint-tsgolint@7.0.2009)
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
