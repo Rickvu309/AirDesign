@@ -58,13 +58,15 @@ This is the whole surface. Every field below is yours to set on any layer, with 
 
 ## Shapes
 
-`shape` takes any of these names, on a shape, a text layer or a picture (a photo in an `ellipse` is a round portrait):
+`shape` takes any of these names (a photo in an `ellipse` is a round portrait):
 
 - Basic: `rect`, `ellipse`, `triangle`, `rtTriangle`, `diamond`, `parallelogram`, `trapezoid`, `pentagon`, `hexagon`, `octagon`, `plus`, `frame`, `corner`, `star4`, `star5`, `donut`, `arc`, `pieWedge`, `cloud`, `can`, `cube`.
 - Rounded and cut corners: `roundRect`, `round1Rect`, `round2SameRect`, `snip1Rect`, `snip2DiagRect`.
 - Arrows: `rightArrow`, `leftArrow`, `upArrow`, `downArrow`, `leftRightArrow`, `upDownArrow`, `notchedRightArrow`, `leftRightArrowCallout`, `chevron`, `homePlate`.
 - Callouts and brackets: `wedgeRectCallout`, `wedgeRoundRectCallout`, `bracketPair`, `bracePair`, `leftBrace`, `rightBrace`.
 - Flowchart: `flowChartProcess`, `flowChartDecision`, `flowChartTerminator`, `flowChartInputOutput`, `flowChartManualOperation`, `flowChartManualInput`, `flowChartMerge`, `flowChartExtract`, `flowChartPreparation`, `flowChartOffpageConnector`, `flowChartPunchedCard`.
+
+`adjust: { adj: 30000 }` sets handles by name, -1,000,000 to 1,000,000; 1,000 is 1%.
 
 Any other outline is a `path`: `d` holds SVG path commands, up to 4,000 characters, with 0 to 1 across the box. `fillStroke: true` fills along the stroke. For a drawing of several paths, use `draw` in `execute`.
 
@@ -89,7 +91,7 @@ Any other outline is a `path`: `d` holds SVG path commands, up to 4,000 characte
 
 - `fill: { image }` takes an https URL (PNG, JPEG, GIF, WebP, SVG), `brand:<name or domain>` for a logo, or a hash from `get().pictures`. `photos({ query, orientation?, count? })` finds free stock photos; print each photo's `credit` on its slide.
 - `fit`: `fit` (the default, shows all of it), `fill` (covers the box), `crop`, `tile`. `crop: { left?, top?, right?, bottom? }` in percent, 0 to 99. `recolor`: a colour every visible pixel takes, or `"none"`.
-- A picture takes `shape`, `radius`, `stroke`, `opacity`, `effect` and `mask` like any shape. A shape or a slide can take a picture as its `fill`, to put words over a photo.
+- A picture takes `shape`, `radius`, `stroke`, `opacity`, `effect` and `mask`. A shape or a slide can take a picture as its `fill`, to put words over a photo.
 - A picture with no see-through parts on a slide that is not white arrives inside a light card frame; insert returns the card.
 - `icon`: a Lucide name such as `trending-up`, or a pack name such as `aws/lambda`. `icons({ query, pack? })` finds them. An icon takes its colour from `stroke`.
 

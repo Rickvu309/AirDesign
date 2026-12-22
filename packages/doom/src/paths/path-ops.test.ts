@@ -75,6 +75,12 @@ describe("combinePaths", () => {
     const b = "M0 10L6 3L6 0L12 11L5 2L0 0L0 0ZM0 0L0 0L0 0Z"
     for (const { gap, allowed } of areaIdentities(a, b, 1e-3)) expect(Math.abs(gap)).toBeLessThanOrEqual(allowed)
   })
+
+  it.fails("keeps the whole fill where two edges cross on another outline's corner", () => {
+    const a = "M10 3L0 0L12 1L8 1Z"
+    const b = "M11 0L5 2L0 0ZM11 2L0 0L5 0Z"
+    expect(pathArea(combinePaths("union", [a, b]))).toBeGreaterThan(pathArea(a))
+  })
 })
 
 describe("offsetPath", () => {

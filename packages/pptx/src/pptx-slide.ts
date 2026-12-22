@@ -140,7 +140,7 @@ function bodyOf(node: Resolved, kit: SlideKit): Body {
   }
   if (geometry?.kind === "ellipse") return { geometry: presetXml("ellipse"), frame, textShift: shift }
   if (geometry?.kind === "preset") {
-    const names = Object.keys(doom.adjustDefaults(geometry.name))
+    const names = Object.keys(doom.adjustOf(geometry.name))
     const guides = geometry.adjust.flatMap((value, at) =>
       names[at] === undefined ? [] : [[names[at], value] as const],
     )

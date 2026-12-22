@@ -75,7 +75,7 @@ export function unknownNote(
   asked: unknown,
 ) {
   const field = fields.field
-  if (fields.fault !== "unknown" || typeof field !== "string") return undefined
+  if (fields.fault !== "unknown" || typeof field !== "string" || field.includes(".")) return undefined
   const node = typeof fields.node === "string" ? nodes.get(fields.node as doom.NodeId) : undefined
   const kind = isKind(fields.kind) ? fields.kind : isKind(asked) ? asked : undefined
   if (node !== undefined) {

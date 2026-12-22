@@ -96,6 +96,16 @@ describe("an agent reads the field a refusal names", () => {
     expect(String(arrow.fields.note)).toContain(`${id} is a text, which takes no arrow.`)
     expect(String(arrow.fields.note)).not.toContain("Accepted form")
   })
+
+  it("names the handles a shape has when an adjust name is wrong", async () => {
+    const by = agent()
+    const made = await by.call("execute", { script: "createDeck()" })
+    const { deck, slides } = made.fields as { deck: string; slides: string[] }
+    const insert = { op: "insert", kind: "shape", parent: slides[0], shape: "rightArrow", adjust: { adj: 1 } }
+    const wrong = await by.call("execute", { deck, script: scriptOf([insert]) })
+    expect(wrong.fields).toMatchObject({ field: "adjust.adj", fault: "unknown", form: "One of adj1, adj2." })
+    expect(String(wrong.fields.note)).toContain("field adjust.adj. Unknown. Accepted form: One of adj1, adj2.")
+  })
 })
 
 describe("a summary longer than its label holds", () => {

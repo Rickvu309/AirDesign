@@ -8,6 +8,7 @@ import { endSchema, readEnd } from "../model/index.js"
 import { insertField } from "../model/index.js"
 import { linkField } from "../model/index.js"
 import { limits } from "../model/index.js"
+import { adjustMost, adjustReach } from "../model/index.js"
 import { type Field, choice, field, flag, number, string } from "../model/index.js"
 import { shadowFields } from "../model/index.js"
 import { slideLookFields } from "../model/index.js"
@@ -40,6 +41,7 @@ import {
   matching,
   object,
   quad,
+  record,
   refined,
   union,
   variant,
@@ -242,6 +244,8 @@ const tracksField = (most: number) =>
 
 type LookFields = { readonly [K in keyof IntentLook]-?: Field<Exclude<IntentLook[K], undefined>> }
 
+const adjustNumber = number(-adjustReach, adjustReach)
+
 const lookFields: LookFields & { readonly [K in LookField]: Field<unknown> } = {
   language: languageField,
   d: field(
@@ -406,6 +410,10 @@ const lookFields: LookFields & { readonly [K in LookField]: Field<unknown> } = {
   crop: cropField,
   recolor: field({ anyOf: [colorSchema, { const: "none" }] }, union({ code: "color-or-none" }, [readColor, readNone])),
   shape: choice(shapeNames),
+  adjust: field<Readonly<Record<string, number>>>(
+    { type: "object", additionalProperties: adjustNumber.schema, maxProperties: adjustMost },
+    record(adjustNumber.read, adjustMost),
+  ),
   rotation: field<number>({ type: "number" }, readRotation),
   flip: choice(["none", "h", "v", "hv"]),
   notes: field({ type: "string" }, words(limits.valueBytes)),

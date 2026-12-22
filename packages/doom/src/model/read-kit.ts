@@ -374,6 +374,17 @@ export function refined<T>(
   return shaped(checked, read)
 }
 
+export const record = <T>(item: Reader<T>, max: number): Reader<Readonly<Record<string, T>>> =>
+  describe(
+    (raw: unknown): Readonly<Record<string, T>> => {
+      const found = plain(raw)
+      const keys = Object.keys(found)
+      if (keys.length > max) return reject("limit")
+      return Object.fromEntries(keys.map((key) => [key, naming(key, () => item(found[key]))]))
+    },
+    () => ({ record: shapeOf(item), max }),
+  )
+
 export const keyed = <const K extends string, T>(keys: readonly K[], item: Reader<T>): Reader<Readonly<Record<K, T>>> =>
   describe(
     (raw: unknown): Readonly<Record<K, T>> => {

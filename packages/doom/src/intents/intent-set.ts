@@ -154,8 +154,9 @@ export function compileSet(draft: Draft, given: SetIntent): void {
     text: propOf(node, "text"),
     effects: propOf(node, "effects"),
     sizing: propOf(node, "sizing"),
+    geometry: propOf(node, "geometry"),
   }
-  const geometry = propOf(node, "geometry")
+  const { geometry } = now
   const stroked = geometry?.kind === "line" || geometry?.kind === "path" || ownsArt(geometry) ? "center" : "inside"
   const current = now.text
   if (intent.insert !== undefined && intent.text !== undefined)

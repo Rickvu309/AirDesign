@@ -9,6 +9,7 @@ import {
   labelOfLook,
   layoutOf,
   placedText,
+  shapeOf,
   sidesOf,
   solid,
   surfaceOf,
@@ -87,7 +88,7 @@ function addWords(
           d: intent.d ?? stop("shape", undefined, "d", "missing", { code: "path-data" }),
           ...(intent.fillStroke === undefined ? {} : { fillStroke: intent.fillStroke }),
         }
-      : shapeGeometry(intent.shape ?? "rect")
+      : (shapeOf(intent, undefined) ?? shapeGeometry("rect"))
   const ink = intent.color ?? inkOn(intent.fill)
   const look: IntentLook =
     labelled && intent.text !== undefined
@@ -235,7 +236,7 @@ function addPicture(draft: Draft, parent: Node, intent: Add): void {
   const fitted =
     intent.box !== undefined || natural === undefined ? area : { ...area, ...centred(area, pictureFit(natural, area)) }
   const box = givenBox(intent, fitted)
-  const picture = { ...surfaced(draft, intent), geometry: shapeGeometry(intent.shape ?? "rect") }
+  const picture = { ...surfaced(draft, intent), geometry: shapeOf(intent, undefined) ?? shapeGeometry("rect") }
   const { cardInset: inset, cardRadius, cardFill } = defaultsOf(draft)
   if (!needsCard(draft.doom, parent, natural?.alpha, cardFill)) {
     create(draft, "shape", parent.id, { ...picture, box })

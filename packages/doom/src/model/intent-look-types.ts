@@ -77,6 +77,7 @@ export type IntentLook = {
   readonly crop?: CropSides
   readonly recolor?: IntentColor | "none"
   readonly shape?: string
+  readonly adjust?: Readonly<Record<string, number>>
   readonly rotation?: number
   readonly flip?: "none" | "h" | "v" | "hv"
   readonly notes?: string

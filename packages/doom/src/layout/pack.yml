@@ -24,7 +24,7 @@ door:
     path-taper.ts: [splinePath, taperedPath]
     place-slide.ts: [Bounds, PlacedBox, boundsOf, cornersOf, placeBox, placeBoxes, placeSlide]
     preset-geometry.ts:
-      [Site, adjustDefaults, boxAroundWords, presetHolds, presetOutline, shapeGeometry, shapeNames, siteSpot, textArea]
+      [Site, adjustOf, boxAroundWords, presetHolds, presetOutline, shapeGeometry, shapeNames, siteSpot, textArea]
     refit-box.ts: [refitBox]
     resolve-paint.ts: [resolvePaints]
     resolve-slide.ts: [resolveSlide, resolveSlideChecked, resolveSlideSteps, slideBackground]

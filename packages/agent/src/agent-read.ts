@@ -16,6 +16,7 @@ import {
   type Sides,
   type Span,
   type Text,
+  adjustOf,
   embeddedPng,
   layerKind,
   limits,
@@ -39,9 +40,16 @@ import { layoutChecked } from "./budget.js"
 import { turns } from "./hand-back.js"
 
 type Line = Extract<Geometry, { kind: "line" }>
+type Preset = Extract<Geometry, { kind: "preset" }>
 
 const num = (value: number) => String(Number(value.toPrecision(12)))
 const iconWords = (name: string) => (name.startsWith("lucide/") ? name.slice("lucide/".length) : name)
+
+function adjustWords(geometry: Preset): readonly string[] {
+  const named = Object.entries(adjustOf(geometry.name, geometry.adjust))
+  if (geometry.adjust === undefined || named.length === 0) return []
+  return [`adjust=${named.map(([name, value]) => `${name}:${num(value)}`).join(",")}`]
+}
 
 const tintWords = (tint: number) => `${tint > 0 ? "+" : "-"}${String(Math.round(Math.abs(tint) * 100))}`
 export const colorWords = (color: Color): string =>
@@ -209,7 +217,7 @@ function looksOf(node: Node, detail: boolean): readonly string[] {
     )
   if (text !== undefined) out.push(...textRead(text).looks)
   if (geometry?.kind === "ellipse") out.push("shape=ellipse")
-  if (geometry?.kind === "preset") out.push(`shape=${geometry.name}`)
+  if (geometry?.kind === "preset") out.push(`shape=${geometry.name}`, ...adjustWords(geometry))
   if (geometry?.kind === "icon") out.push(`icon=${iconWords(geometry.name)}`)
   if (geometry?.kind === "path") {
     out.push(`fillStroke=${String(geometry.fillStroke === true)}`)

@@ -69,6 +69,7 @@ type ExpectCode =
   | "horizontal-align"
   | "picture-fill"
   | "gradient-stops"
+  | "adjust-handles"
   | "named-icon"
   | "batch"
   | "content-room"

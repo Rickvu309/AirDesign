@@ -148,6 +148,46 @@ describe("set by node id", () => {
     expect(() => build(agentDeck(), set(ids.card, { shape: "ellipse" }))).toThrow(/"field":"shape"/)
   })
 
+  it("sets a preset's handles by name, keeps the rest, and keeps them all when the same shape comes again", () => {
+    const outline = (doom: Doom) => propOf(doom.nodes.get(ids.caption)!, "geometry")
+    const arrow = build(agentDeck(), set(ids.caption, { shape: "rightArrow", adjust: { adj2: 80_000 } }))
+    expect(outline(arrow)).toEqual({ kind: "preset", name: "rightArrow", adjust: [50_000, 80_000] })
+    const thin = build(arrow, set(ids.caption, { adjust: { adj1: 20_000 } }))
+    expect(outline(thin)).toEqual({ kind: "preset", name: "rightArrow", adjust: [20_000, 80_000] })
+    expect(outline(build(thin, set(ids.caption, { shape: "rightArrow", fill: "accent2" })))).toEqual(outline(thin))
+    expect(outline(build(thin, set(ids.caption, { shape: "leftArrow" })))).toEqual({
+      kind: "preset",
+      name: "leftArrow",
+    })
+    const writes = compiled(agentDeck(), {
+      op: "insert",
+      kind: "shape",
+      parent: ids.slide,
+      shape: "roundRect",
+      adjust: { adj: 30_000 },
+    } as Intent)
+    expect(writes.find((write) => write.prop === "geometry")?.value).toEqual({
+      kind: "preset",
+      name: "roundRect",
+      adjust: [30_000],
+    })
+  })
+
+  it("refuses a handle the shape lacks and names the handles it has", () => {
+    expect(refusal(agentDeck(), set(ids.caption, { shape: "roundRect", adjust: { adj1: 1 } }))).toMatchObject({
+      refused: "shape",
+      field: "adjust.adj1",
+      fault: "unknown",
+      expect: { code: "one-of", options: ["adj"] },
+    })
+    expect(refusal(agentDeck(), set(ids.caption, { adjust: { adj: 1 } }))).toMatchObject({
+      refused: "shape",
+      field: "adjust.adj",
+      fault: "unknown",
+      expect: { code: "adjust-handles" },
+    })
+  })
+
   it("adds a shape with any outline Doom draws, as the toolbar does", () => {
     const writes = compiled(agentDeck(), { op: "insert", kind: "shape", parent: ids.slide, shape: "star5" })
     expect(writes.find((write) => write.prop === "geometry")?.value).toEqual({ kind: "preset", name: "star5" })
