@@ -284,7 +284,7 @@ it("falls back from patterns and draws a gradient stroke on a level line as one 
   ])
 })
 
-it("maps dash arrays to Doom's dash or dot and names only a pattern it changes", async () => {
+it("keeps short dash arrays as Doom's dash or dot and cuts long dashes into the path", async () => {
   const { layers, notes } = await drawn(
     `<svg viewBox="0 0 100 100" fill="none" stroke="${ink}" stroke-width="2">
       <path d="M0 10 H100" stroke-dasharray="6 4"/>
@@ -292,6 +292,7 @@ it("maps dash arrays to Doom's dash or dot and names only a pattern it changes",
       <path d="M0 30 H100" stroke-dasharray="40 4"/>
     </svg>`,
   )
-  expect(layers.map((layer) => doom.propOf(layer, "stroke")?.dash)).toEqual(["dash", "dot", "dash"])
-  expect(notes).toEqual(["stroke-dasharray 40 4 draws as Doom's dash, 3 on and 2 off, in stroke widths."])
+  expect(layers.map((layer) => doom.propOf(layer, "stroke")?.dash)).toEqual(["dash", "dot", "solid"])
+  expect(doom.propOf(layers[2]!, "geometry")).toMatchObject({ d: expect.stringMatching(/M.*M.*M/) })
+  expect(notes).toEqual([])
 })

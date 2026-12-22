@@ -192,6 +192,7 @@ const inherited = new Set([
   "stroke-width",
   "stroke-opacity",
   "stroke-dasharray",
+  "stroke-dashoffset",
   "stroke-linecap",
   "stroke-linejoin",
   "font-family",

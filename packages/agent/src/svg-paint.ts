@@ -419,7 +419,7 @@ export function strokeStyleOf(style: Style, weight: number, skip: (note: string)
   const plain = dashes.every((n, at) => n === dashes[at % 2])
   if (!plain || !near(off, 2) || (dash === "dash" && !near(on, 3)))
     skip(
-      `stroke-dasharray ${raw!} draws as Doom's ${dash === "dash" ? "dash, 3 on and 2 off" : "dots, 2 apart"}, in stroke widths.`,
+      `stroke-dasharray ${quote(raw!)} draws as Doom's ${dash === "dash" ? "dash, 3 on and 2 off" : "dots, 2 apart"}, in stroke widths.`,
     )
   return { weight, align: "center", dash }
 }

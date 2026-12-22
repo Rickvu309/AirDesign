@@ -22,7 +22,7 @@ import {
 import { sheetOf } from "./svg-sheet.js"
 import { textLayers } from "./svg-text.js"
 import { useLayers } from "./svg-use.js"
-import { buttEnds, straightOf } from "./svg-caps.js"
+import { buttEnds, dashed, outlined, pathLength, straightOf } from "./svg-strokes.js"
 import { bounds, pieces, type Segment } from "./vector-path.js"
 
 type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
@@ -151,7 +151,8 @@ function closedForm(
   outline: () => readonly Segment[],
 ): readonly Layer[] {
   const placed = placedBox(scope.matrix, local)
-  if (placed === undefined) return pathLayers(element, scope, outline())
+  if (placed === undefined || dashOf(element, scope, moved(scope.matrix, outline())) !== undefined)
+    return pathLayers(element, scope, outline())
   const scale = Math.hypot(scope.matrix[0], scope.matrix[1])
   return [
     {
@@ -184,12 +185,36 @@ function pathLayers(element: Element, scope: Scope, segments: readonly Segment[]
   const cap = scope.style["stroke-linecap"] ?? "butt"
   const width = strokeWidthOf(scope)
   const placed = moved(scope.matrix, segments)
-  const ends = stroked && !filled && cap !== "round" ? straightOf(placed) : undefined
+  const dash = stroked && !filled ? dashOf(element, scope, placed) : undefined
+  const plain = dash === undefined ? scope : { ...scope, style: { ...scope.style, "stroke-dasharray": "none" } }
+  const runs = dash === undefined ? placed : dashed(placed, dash.pattern, dash.offset)
+  if (runs.length === 0) return []
+  const ends = stroked && !filled && cap !== "round" ? straightOf(runs) : undefined
   if (ends !== undefined && width >= barWidth) {
-    const bar = barOf(element, scope, local, ends, cap === "square" ? width / 2 : 0, width)
+    const bar = barOf(element, plain, local, ends, cap === "square" ? width / 2 : 0, width)
     if (bar !== undefined) return [bar]
   }
-  const drawn = stroked && !filled && cap === "butt" ? buttEnds(placed, width / 2) : placed
+  const outline = stroked && !filled && cap === "butt" && width >= outlineWidth ? outlined(runs, width / 2) : undefined
+  if (outline !== undefined) {
+    const { style } = plain
+    const inked = pathLayers(
+      element,
+      {
+        ...plain,
+        matrix: identity,
+        style: {
+          ...style,
+          fill: style.stroke!,
+          "fill-opacity": style["stroke-opacity"] ?? "1",
+          "fill-rule": "nonzero",
+          stroke: "none",
+        },
+      },
+      outline,
+    )
+    if (inked.length > 0) return inked
+  }
+  const drawn = stroked && !filled && cap === "butt" ? buttEnds(runs, width / 2) : runs
   const parts = pieces(drawn, !filled, true)
   if (parts.length === 0) {
     skip(scope, "This path is too long for one Doom path layer. Split it into shorter paths.")
@@ -202,9 +227,30 @@ function pathLayers(element: Element, scope: Scope, segments: readonly Segment[]
     props: {
       box: unrotated(part.box),
       geometry: { kind: "path", d: part.d, ...(evenodd ? { fillRule: "evenodd" as const } : {}) },
-      ...looks(scope, local, { box: part.box, rotation: 0 }),
+      ...looks(plain, local, { box: part.box, rotation: 0 }),
     },
   }))
+}
+
+const outlineWidth = 8
+const coarseDashes = 12
+const longDash = 6
+
+function dashOf(element: Element, scope: Scope, placed: readonly Segment[]) {
+  const { style } = scope
+  if (style.stroke === undefined || style.stroke === "none" || (style.fill !== undefined && style.fill !== "none"))
+    return undefined
+  const raw = style["stroke-dasharray"]
+  const listed = raw === undefined || raw.trim() === "none" ? [] : numbersIn(raw)
+  if (listed.length === 0 || listed.some((n) => !(n >= 0)) || listed.every((n) => n === 0)) return undefined
+  const total = pathLength(placed)
+  const asked = Number(element.attrs.pathLength)
+  const factor = asked > 0 ? total / asked : weightScale(scope.matrix)
+  const pattern = (listed.length % 2 === 1 ? [...listed, ...listed] : listed).map((n) => n * factor)
+  const period = pattern.reduce((sum, n) => sum + n, 0)
+  const long = asked > 0 || Math.max(...pattern) > longDash * strokeWidthOf(scope)
+  if (!(period > 0) || total / period > coarseDashes || !long) return undefined
+  return { pattern, offset: (lengthOf(style["stroke-dashoffset"]) ?? 0) * factor }
 }
 
 const barWidth = 4
@@ -245,7 +291,9 @@ const rectOutline = (x: number, y: number, w: number, h: number, rx: number, ry:
   )
 
 const ellipseOutline = (cx: number, cy: number, rx: number, ry: number): readonly Segment[] =>
-  doom.pathSegments(`M${cx - rx} ${cy}A${rx} ${ry} 0 1 0 ${cx + rx} ${cy}A${rx} ${ry} 0 1 0 ${cx - rx} ${cy}Z`)
+  doom.pathSegments(
+    `M${cx + rx} ${cy}A${rx} ${ry} 0 0 1 ${cx} ${cy + ry}A${rx} ${ry} 0 0 1 ${cx - rx} ${cy}A${rx} ${ry} 0 0 1 ${cx} ${cy - ry}A${rx} ${ry} 0 0 1 ${cx + rx} ${cy}Z`,
+  )
 
 function rect(element: Element, scope: Scope): readonly Layer[] {
   const { w: vw, h: vh } = scope.doc.viewport
