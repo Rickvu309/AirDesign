@@ -1,7 +1,7 @@
 import { expect, type Page } from "@playwright/test"
 import { productCopy } from "../../apps/web/src/copy/product-copy"
 import * as doom from "../../packages/doom/src/index.ts"
-import { appOrigin, test } from "./api-stack"
+import { test } from "./api-stack"
 import { covers } from "./gesture"
 import { clickSlide, openEditor, savedNode, type Opened } from "./editor-deck"
 
@@ -99,18 +99,6 @@ test("an undo inside the text refused after an agent wrote the title still leave
   covers("edit-text", "undo")
   await page.clock.install()
   const opened = await openEditor(page, context, stack)
-  let release = () => {}
-  let held: Promise<void> | null = null
-  await page.route(
-    (url) => url.pathname === "/doom/since",
-    async (route) => {
-      const { pathname, search } = new URL(route.request().url())
-      const headers = { ...(await route.request().allHeaders()), origin: appOrigin }
-      const response = await route.fetch({ url: `${stack.origin}${pathname}${search}`, headers })
-      if (held !== null) await held
-      await route.fulfill({ response })
-    },
-  )
   const original = await charsOf(stack, opened, title)
   const name = await deckName(stack, opened)
   const editor = page.locator("[data-text-editor]")
@@ -120,9 +108,6 @@ test("an undo inside the text refused after an agent wrote the title still leave
   await expect.poll(() => charsOf(stack, opened, title)).toBe("Temporary")
   await expect.poll(() => deckName(stack, opened)).toBe("Temporary")
 
-  held = new Promise((resolve) => {
-    release = resolve
-  })
   const { doomRoutes } = await import("../../packages/catalog/src/index.ts")
   const run = {
     once: "agent-title",
@@ -137,7 +122,14 @@ test("an undo inside the text refused after an agent wrote the title still leave
       },
     ],
   }
-  expect((await stack.agentEdit(opened.deck, run, opened.cookie)).ok).toBe(true)
+  await page.route(
+    (url) => url.pathname === doomRoutes.edit.path,
+    async (route) => {
+      expect((await stack.agentEdit(opened.deck, run, opened.cookie)).ok).toBe(true)
+      await route.fallback()
+    },
+    { times: 1 },
+  )
   const reversal = page.waitForResponse(
     (response) =>
       response.url().endsWith(doomRoutes.edit.path) && response.request().postData()?.includes(original!) === true,
@@ -146,8 +138,6 @@ test("an undo inside the text refused after an agent wrote the title still leave
   await expect(editor).toHaveText(original ?? "")
   await page.clock.runFor(1000)
   expect(await (await reversal).json()).toMatchObject({ ok: false, refused: "stale" })
-  held = null
-  release()
   await expect(page.getByText(productCopy.textRefused, { exact: true })).toBeVisible()
   await expect(editor).toHaveText(original ?? "")
 
@@ -157,5 +147,4 @@ test("an undo inside the text refused after an agent wrote the title still leave
   await page.keyboard.press("ControlOrMeta+z")
   await expect.poll(() => deckName(stack, opened)).toBe(name)
   expect(await charsOf(stack, opened, title)).toBe(original)
-  await page.unrouteAll({ behavior: "ignoreErrors" })
 })
