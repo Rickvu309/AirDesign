@@ -20,6 +20,7 @@ function flag(source: SpecState, field: string): boolean {
 const firstMonday = Date.UTC(2026, 10, 9)
 const weekLength = 604_800_000
 const nanodollarsPerMicrodollar = 1_000
+const model = "claude-opus-5-5"
 const half = 2_000_000_000
 
 async function seed(db: Sql, email: string, source: SpecState) {
@@ -94,6 +95,7 @@ async function drive(db: Sql, email: string, source: SpecState, action: string) 
       const result = applied(ledger, {
         command: "reserve",
         id: "a",
+        model,
         input: 0,
         maxTokens: 100_000,
         coldPrefix: 0,
@@ -108,6 +110,7 @@ async function drive(db: Sql, email: string, source: SpecState, action: string) 
       const result = applied(ledger, {
         command: "settle",
         id: "a",
+        model,
         input: 0,
         output: 100_000,
         write5m: 0,

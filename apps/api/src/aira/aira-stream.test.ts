@@ -127,6 +127,11 @@ describe("play relays one model turn", () => {
     })
   })
 
+  it("keeps nothing of a reply the model declined, so no call in it runs", async () => {
+    const { played: result } = await played(streamEvents("declined.sse"))
+    expect(result).toMatchObject({ kind: "settled", stop: "refusal", content: [], counts: { output: 9 } })
+  })
+
   it("drops a call to a tool outside the catalog and blocks it does not know, so they are never run or sent back", async () => {
     const { seen, played: result } = await played([
       start,

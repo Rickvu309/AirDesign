@@ -20,11 +20,12 @@ const listPrice: Tokens = {
 const haikuPrice: Tokens = { input: 100, output: 500, write5m: 125, write1h: 200, read: 10 }
 const haikuLongPrice: Tokens = { input: 500, output: 2_500, write5m: 625, write1h: 1_000, read: 50 }
 const haikuLongPrompt = 100_000
+const sonnetPrice: Tokens = { input: 2_000, output: 10_000, write5m: 2_500, write1h: 4_000, read: 100 }
 
 const promptPriceOf = (price: Tokens) => Math.max(price.input, price.write5m, price.read)
-const promptPrice = promptPriceOf(listPrice)
 
 function priceOf(model: string, prompt: number): Tokens {
+  if (model === "claude-sonnet-5-6") return sonnetPrice
   if (model !== "claude-haiku-5-5") return listPrice
   return prompt > haikuLongPrompt ? haikuLongPrice : haikuPrice
 }
@@ -61,6 +62,7 @@ export type Ledger = {
 
 type Counted = Tokens & {
   readonly id: string
+  readonly model: string
   readonly search: number
   readonly searchOn: boolean
   readonly usOnly: boolean
@@ -72,6 +74,7 @@ export type Command =
   | {
       readonly command: "reserve"
       readonly id: string
+      readonly model: string
       readonly input: number
       readonly maxTokens: number
       readonly coldPrefix: number
@@ -106,13 +109,14 @@ function searchCharge(search: number, searchOn: boolean): number {
 }
 
 function reserveCeiling(command: Extract<Command, { command: "reserve" }>): number {
+  const price = priceOf(command.model, command.input + command.coldPrefix)
   const tokens =
-    command.input * promptPrice + command.maxTokens * listPrice.output + command.coldPrefix * listPrice.write1h
+    command.input * promptPriceOf(price) + command.maxTokens * price.output + command.coldPrefix * price.write1h
   return inference(tokens, command.usOnly) + searchCharge(command.search, command.searchOn)
 }
 
 export function chargeOf(command: Charge): number {
-  return inference(costOf(command, listPrice), command.usOnly) + searchCharge(command.search, command.searchOn)
+  return inference(askCost(command.model, command), command.usOnly) + searchCharge(command.search, command.searchOn)
 }
 
 function refused(ledger: Ledger): UsageResult {

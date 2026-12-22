@@ -4,8 +4,10 @@ import { allowance, askCeiling, askCost, chargeOf, openLedger, usage, type Comma
 
 const turn = fc.constantFrom("one", "two")
 const count = fc.nat(200_000)
+const model = fc.constantFrom("claude-haiku-5-5", "claude-opus-5-5", "claude-sonnet-5-6")
 const counted = {
   id: turn,
+  model,
   input: count,
   output: count,
   write5m: count,
@@ -20,6 +22,7 @@ const command: fc.Arbitrary<Command> = fc.oneof(
   fc.record({
     command: fc.constant("reserve" as const),
     id: turn,
+    model,
     input: count,
     maxTokens: fc.nat(64_000),
     coldPrefix: count,
@@ -37,6 +40,7 @@ const command: fc.Arbitrary<Command> = fc.oneof(
 
 const reserved = fc.record({
   id: turn,
+  model,
   input: count,
   maxTokens: fc.nat(64_000),
   coldPrefix: count,
@@ -59,6 +63,7 @@ const billed = reserved.chain((hold) =>
     hold: fc.constant(hold),
     bill: fc.record({
       id: fc.constant(hold.id),
+      model: fc.constant(hold.model),
       prompt: prompt(hold.input),
       write1h: fc.nat(hold.coldPrefix),
       output: fc.nat(hold.maxTokens),
@@ -89,7 +94,7 @@ describe("a turn's reserve", () => {
 
 const asked = fc
   .record({
-    model: fc.constantFrom("claude-haiku-5-5", "claude-opus-5-5"),
+    model,
     prompt: fc.nat(300_000),
     maxTokens: fc.nat(64_000),
   })
@@ -116,7 +121,9 @@ describe("a model ask's ceiling", () => {
     const tokens = { input: 2_000, output: 500, write5m: 0, write1h: 0, read: 0 }
     expect(askCost("claude-haiku-5-5", tokens)).toBe(2_000 * 100 + 500 * 500)
     expect(askCost("claude-haiku-5-5", { ...tokens, input: 100_001 })).toBe(100_001 * 500 + 500 * 2_500)
-    expect(askCost("claude-opus-5-5", tokens)).toBe(chargeOf({ ...tokens, search: 0, searchOn: false, usOnly: false }))
+    expect(askCost("claude-opus-5-5", tokens)).toBe(
+      chargeOf({ ...tokens, model: "claude-opus-5-5", search: 0, searchOn: false, usOnly: false }),
+    )
     expect(askCeiling("claude-haiku-5-5", 2_000, 8_000)).toBe(2_000 * 125 + 8_000 * 500)
   })
 })

@@ -20,6 +20,7 @@ import { airaStep, withRun } from "@/aira/aira-step"
 import { callTool, closeRuns, stopTool } from "@/aira/aira-tool-call"
 import { personQuestion, personSaid, type Conversation } from "@/aira/aira-person"
 import type { AiraRequest, AiraTarget } from "@/aira/aira-target"
+import { airaCopy } from "@/copy/aira-copy"
 export { airaStep } from "@/aira/aira-step"
 
 import {
@@ -275,9 +276,14 @@ async function converse(
     }
     const capped = turned.stop === "max_tokens"
     if (capped && turned.content.length > 0) cutOutput += 1
-    const content: readonly ReplyBlock[] =
-      capped && turned.content.length === 0 ? [{ type: "text", text: "My reply was cut off." }] : turned.content
-    const calls = turned.content.filter((block) => block.type === "tool_use")
+    const declined = turned.stop === "refusal"
+    if (declined) dropped()
+    const reply = declined ? [] : turned.content
+    const silent = !reply.some((block) => block.type === "text" || block.type === "tool_use")
+    const notice = declined ? airaCopy.declined : capped ? "My reply was cut off." : airaCopy.noReply
+    const content: readonly ReplyBlock[] = silent ? [...reply, { type: "text", text: notice }] : reply
+    const calls = content.filter((block) => block.type === "tool_use")
+    if (silent && !capped) update({ type: "text", text: notice, fresh: true })
     if (calls.length > 0 || capped) showText()
     update({ type: "replied", ...context.stored, content, usage: turned.usage })
     if (calls.length === 0 && !capped) {

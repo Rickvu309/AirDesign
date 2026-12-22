@@ -1,5 +1,6 @@
-import { airaBodyCap, airaMessageCap, airaRoutes, airaWordBytes, readTurn } from "@airdesign/catalog"
+import { airaBodyCap, airaMessageCap, airaRoutes, airaWordBytes, readTurn, type ReplyBlock } from "@airdesign/catalog"
 import { describe, expect, it, vi } from "vitest"
+import { airaCopy } from "@/copy/aira-copy"
 import { airaChat, askAira, retryAira } from "./aira-loop"
 import {
   asking,
@@ -47,6 +48,39 @@ describe("long Aira requests", () => {
     expect(link.turnsSent()[2]?.at(-1)).toMatchObject({ role: "user", content: expect.stringMatching(/continue/iu) })
     expect(link.toolsSent()).toEqual([])
   })
+
+  it("says Aira declined, takes back the half reply and keeps the chat open for the next request", async () => {
+    const declined = { lines: [said("First I will"), { ...ended([]), stop: "refusal" }] }
+    const link = scripted([declined, { lines: [ended([{ type: "text", text: "Done" }])] }], [])
+    const { done } = await asking(airaChat(deck), "Write about toxins", link)
+    expect(done.exchanges[0]).toMatchObject({ end: "done", steps: [{ kind: "text", text: airaCopy.declined }] })
+    const next = await asking(done, "Then write about bees", link)
+    expect(next.done.exchanges[1]?.end).toBe("done")
+    for (const messages of link.turnsSent()) expect(readTurn({ deck, messages }).ok).toBe(true)
+  })
+
+  it.each([
+    ["nothing", []],
+    ["only thinking", [{ type: "thinking", thinking: "", signature: "signed" }]],
+  ] satisfies [string, ReplyBlock[]][])(
+    "says so and keeps the chat open when Aira answers a tool result with %s",
+    async (_, blocks) => {
+      const link = scripted(
+        [
+          { lines: [ended([editCall])] },
+          { lines: [ended(blocks)] },
+          { lines: [ended([{ type: "text", text: "Done" }])] },
+        ],
+        [edited],
+      )
+      const { done } = await asking(airaChat(deck), "Retitle", link)
+      expect(done.exchanges[0]).toMatchObject({ end: "done", runs: ["run-1"] })
+      expect(done.exchanges[0]?.steps.at(-1)).toEqual({ kind: "text", text: airaCopy.noReply })
+      const next = await asking(done, "Now the next slide", link)
+      expect(next.done.exchanges[1]?.end).toBe("done")
+      for (const messages of link.turnsSent()) expect(readTurn({ deck, messages }).ok).toBe(true)
+    },
+  )
 
   it("keeps continuing a cut reply while each cut adds to the answer", async () => {
     const cut = { lines: [{ ...ended([{ type: "text", text: "Still working" }]), stop: "max_tokens" }] }

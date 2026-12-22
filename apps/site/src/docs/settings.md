@@ -217,7 +217,7 @@ The Claude model Aira uses.
 
 ### ANTHROPIC_BASE_URL
 
-Sends Aira's model calls to this address instead of Anthropic's. The Anthropic SDK reads it.
+Sends Aira's model calls to this address instead of Anthropic's. The Anthropic SDK reads it. The server there must pass on the anthropic-beta header.
 
 - Value: an https address, such as `https://llm-proxy.example.com`.
 - Default: `https://api.anthropic.com`.
