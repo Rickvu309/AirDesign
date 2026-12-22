@@ -1,12 +1,12 @@
 import { randomBytes } from "node:crypto"
 
-import { airaTools, countryHeader } from "@airdesign/catalog"
+import { airaTools, countryHeader, type ModelMessage } from "@airdesign/catalog"
 import { bytesOf } from "@airdesign/doom"
 import { allowance } from "@airdesign/usage"
 import { Client } from "pg"
 import { afterAll, beforeAll, beforeEach, expect, it } from "vitest"
 
-import { airaMaxTokens, airaSystem, staleTurn } from "./aira/aira.js"
+import { airaMaxTokens, airaMessages, airaSystem, staleTurn } from "./aira/aira.js"
 import { Replay } from "./testing/aira-replay.js"
 import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail, type Sql } from "./index.js"
@@ -14,12 +14,13 @@ import { DeckListen, openPool, type Mail, type Sql } from "./index.js"
 const fakeKey = "test-key-not-real"
 const vietnam = { [countryHeader]: "VN" }
 const deck = "airadeck"
-const asked = [{ role: "user", content: "How should slide two open?" }]
+const asked: readonly ModelMessage[] = [{ role: "user", content: "How should slide two open?" }]
 const turnCharge = 3_808_000
 const counted = 2_000
 const countedHold = counted * 5_000 + airaMaxTokens * 20_000
 const bytesHold =
-  (bytesOf(airaSystem(deck)) + bytesOf(JSON.stringify(airaTools)) + bytesOf(JSON.stringify(asked)) + 64) * 5_000 +
+  (bytesOf(airaSystem) + bytesOf(JSON.stringify(airaTools)) + bytesOf(JSON.stringify(airaMessages(deck, asked))) + 64) *
+    5_000 +
   airaMaxTokens * 20_000
 const wednesday = Date.UTC(2026, 10, 11, 12)
 

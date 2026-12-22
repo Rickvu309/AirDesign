@@ -7,5 +7,5 @@ dependencies:
   - packages/doom#testing
   - packages/taste#runtime
   - packages/taste#testing
-max_public_names: 25
+max_public_names: 28
 max_lines: 10740

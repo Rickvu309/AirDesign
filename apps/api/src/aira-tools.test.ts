@@ -65,7 +65,7 @@ it("gives Aira the model's MCP tools and instructions plus private plan and ques
   try {
     const { tools } = await client.listTools()
     const instructions = client.getInstructions()
-    expect(instructions).toContain("read the `air-mode` guide with airdesign_read_skill")
+    expect(instructions).toContain("read `air-mode` with airdesign_read_skill")
     replay.play({ name: "turn.sse" })
     const body = { deck, messages: [{ role: "user", content: "How should slide two open?" }] }
     expect((await ask(main, "POST", "/aira/turn", body, cookie, { [countryHeader]: "VN" })).status).toBe(200)
@@ -79,7 +79,18 @@ it("gives Aira the model's MCP tools and instructions plus private plan and ques
       airaAskTool,
     ])
     expect(tools.some((tool) => tool.name === airaPlanTool.name || tool.name === airaAskTool.name)).toBe(false)
-    expect(call?.system).toContain(`${deck}.\n\n${instructions}`)
+    expect(call?.system).toContain('<guide name="air-mode">\n# Air mode')
+    expect(call?.system).not.toContain(deck)
+    expect(call?.messages[0]).toEqual({
+      role: "user",
+      content: [
+        { type: "text", text: `The deck for this conversation is ${deck}.` },
+        { type: "text", text: "How should slide two open?" },
+      ],
+    })
+    const read = await client.callTool({ name: "airdesign_read_skill", arguments: { name: "air-mode" } })
+    expect(read.structuredContent).toMatchObject({ name: "air-mode", text: expect.stringMatching(/^# Air mode/) })
+    expect(JSON.stringify(read.structuredContent)).not.toContain("<guide name=")
     expect(call?.system).not.toContain("Read the open deck before editing.")
   } finally {
     await client.close()

@@ -25,6 +25,13 @@ function mcpRequest(req: IncomingMessage, body: Buffer) {
   }
 }
 
+export const mcpSession = (agent: string, name: string, source: "aira" | "mcp", mint: () => string): Session => ({
+  agent,
+  name,
+  guided: source === "aira",
+  mint: () => `${agent}-${mint()}`,
+})
+
 export async function serveMcp(
   host: DeckHost,
   session: Session,

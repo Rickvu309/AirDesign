@@ -74,7 +74,7 @@ it("tells an older tab its review is retired, a refusal it reads as failed, with
 })
 
 it("asks Aira to judge a screenshot of every changed slide itself and keeps the plan optional", () => {
-  const system = airaSystem(deck)
+  const system = airaSystem
   expect(system).toContain("screenshot every slide you changed")
   expect(system).toContain("Finish only when every changed slide is one you would hand over.")
   expect(system).toContain("airdesign_plan is optional")

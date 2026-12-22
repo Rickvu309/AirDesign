@@ -7,7 +7,7 @@ const first: ModelMessage = { role: "user", content: "Build the board deck." }
 const call = {
   model: "claude-sonnet-5-5",
   max_tokens: 32_000,
-  system: airaSystem("deckone"),
+  system: airaSystem,
   tools: airaTools,
   messages: [first],
   metadata: { user_id: "test" },

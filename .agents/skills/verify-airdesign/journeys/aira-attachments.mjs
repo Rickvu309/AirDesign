@@ -87,6 +87,7 @@ export default async function drive(kit) {
   const firstMessage = {
     role: "user",
     content: [
+      { type: "text", text: `The deck for this conversation is ${deck}.` },
       source("Board brief.md", brief),
       source("Q3 board review.pdf", pdfText),
       { type: "image", source: { type: "base64", media_type: "image/png", data: png } },

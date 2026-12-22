@@ -13,7 +13,7 @@ function systemText(body) {
 }
 
 function deckOf(body) {
-  return /The deck for this conversation is ([^\s.]+)\./.exec(systemText(body))?.[1]
+  return /The deck for this conversation is ([^\s.]+)\./.exec(JSON.stringify((body.messages ?? [])[0] ?? {}))?.[1]
 }
 
 function reply(body) {

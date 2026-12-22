@@ -1,19 +1,19 @@
 import { createHash, randomBytes } from "node:crypto"
 
-import { airaTools, countryHeader, signInRoutes } from "@airdesign/catalog"
+import { airaTools, countryHeader, signInRoutes, type ModelMessage } from "@airdesign/catalog"
 import { bytesOf } from "@airdesign/doom"
 import { allowance } from "@airdesign/usage"
 import { Client } from "pg"
 import { afterAll, beforeAll, beforeEach, expect, it } from "vitest"
 
-import { airaMaxTokens, airaSystem } from "./aira/aira.js"
+import { airaMaxTokens, airaMessages, airaSystem } from "./aira/aira.js"
 import { Replay } from "./testing/aira-replay.js"
 import { ask, browser, cookieFrom, postgresInfo, serve } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail } from "./index.js"
 import { readSignInMail } from "./account/testing/read-sign-in-mail.js"
 
 const deck = "airadeck"
-const asked = [{ role: "user", content: "How should slide two open?" }]
+const asked: readonly ModelMessage[] = [{ role: "user", content: "How should slide two open?" }]
 const vietnam = { [countryHeader]: "VN" }
 const nano = 1_000_000_000
 const mails: Mail[] = []
@@ -82,7 +82,8 @@ const turn = (account: { cookie: string }, base = bases.main) =>
   ask(base, "POST", "/aira/turn", { deck, messages: asked }, account.cookie, vietnam)
 
 const heldCeiling =
-  (bytesOf(airaSystem(deck)) + bytesOf(JSON.stringify(airaTools)) + bytesOf(JSON.stringify(asked)) + 64) * 5_000 +
+  (bytesOf(airaSystem) + bytesOf(JSON.stringify(airaTools)) + bytesOf(JSON.stringify(airaMessages(deck, asked))) + 64) *
+    5_000 +
   airaMaxTokens * 20_000
 
 const hashed = (value: string) => createHash("sha256").update(value).digest("hex")

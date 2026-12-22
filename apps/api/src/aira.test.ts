@@ -1,12 +1,12 @@
 import { createHmac, randomBytes } from "node:crypto"
 
-import { airaTools, countryHeader, signInRoutes } from "@airdesign/catalog"
+import { airaTools, countryHeader, signInRoutes, type ModelMessage } from "@airdesign/catalog"
 import { bytesOf } from "@airdesign/doom"
 import { allowance } from "@airdesign/usage"
 import { Client } from "pg"
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest"
 
-import { airaMaxTokens, airaSystem, settleTurn, staleTurn, type AiraSettings } from "./aira/aira.js"
+import { airaMaxTokens, airaMessages, airaSystem, settleTurn, staleTurn, type AiraSettings } from "./aira/aira.js"
 import { Replay } from "./testing/aira-replay.js"
 import { ask, browser, cookieFrom, postgresInfo, serve } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail, type Sql } from "./index.js"
@@ -18,7 +18,7 @@ const secret = "test-user-secret-not-real-0123456789abcdef"
 const vietnam = { [countryHeader]: "VN" }
 const words = "How should slide two open?"
 const deck = "airadeck"
-const asked = [{ role: "user", content: words }]
+const asked: readonly ModelMessage[] = [{ role: "user", content: words }]
 const turnCharge = 3_808_000
 const answered = "Lead with the claim. Then show the evidence."
 const nano = 1_000_000_000
@@ -159,8 +159,12 @@ async function turnsOf(email: string): Promise<TurnRow[]> {
   return found.rows
 }
 
-function heldCeiling(messages: unknown): number {
-  const input = bytesOf(airaSystem(deck)) + bytesOf(JSON.stringify(airaTools)) + bytesOf(JSON.stringify(messages)) + 64
+function heldCeiling(messages: readonly ModelMessage[]): number {
+  const input =
+    bytesOf(airaSystem) +
+    bytesOf(JSON.stringify(airaTools)) +
+    bytesOf(JSON.stringify(airaMessages(deck, messages))) +
+    64
   return input * 5_000 + airaMaxTokens * 20_000
 }
 
@@ -401,14 +405,18 @@ describe("POST /aira/turn meters each turn of a run the browser drives", () => {
     replay.play({ name: "turn.sse" })
     const second = await turn(account, { deck, messages: next })
     expect(endOf(second)).toMatchObject({ ok: true, stop: "end_turn" })
-    expect(replay.calls.at(-1)?.call).toMatchObject({ system: airaSystem(deck), tools: airaTools, messages: next })
+    expect(replay.calls.at(-1)?.call).toMatchObject({
+      system: airaSystem,
+      tools: airaTools,
+      messages: airaMessages(deck, next as readonly ModelMessage[]),
+    })
     expect(await turnsOf(account.email)).toMatchObject([{ outcome: "settled" }, { outcome: "settled" }])
   })
 
   it("refuses the next turn with 402 when its reservation no longer fits, after the turns before it settled", async () => {
     const account = await signIn()
     const next = await toolTurn(account)
-    const spent = allowance - heldCeiling(next) + 1
+    const spent = allowance - heldCeiling(next as readonly ModelMessage[]) + 1
     await admin.query("update session.aira_ledger set spent = $2 where email = $1", [account.email, spent])
     const calls = replay.calls.length
     const second = await turn(account, { deck, messages: next })
@@ -435,9 +443,9 @@ describe("POST /aira/turn pins the call and logs no person data", () => {
     expect(sent?.call).toEqual({
       model: "claude-opus-5-5",
       max_tokens: 32_000,
-      system: airaSystem(deck),
+      system: airaSystem,
       tools: airaTools,
-      messages: asked,
+      messages: airaMessages(deck, asked),
       metadata: { user_id: userId(account.email) },
       output_config: { effort: "medium" },
     })
