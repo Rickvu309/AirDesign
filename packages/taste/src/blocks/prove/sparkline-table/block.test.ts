@@ -171,19 +171,22 @@ describe("the sparkline table", () => {
     }
   })
 
+  const many = (count: number) =>
+    Array.from({ length: count }, (_, at) => ({ name: `Measure ${String(at + 1)}`, values: [1, 2, 3, 4] }))
+
   it("refuses no measures, a table too tall for the slide, and values that miss a period, with what to do", () => {
     expect(refusal({ periods: months, measures: [] })).toMatch(/at least one measure/u)
-    const many = (count: number) =>
-      Array.from({ length: count }, (_, at) => ({ name: `Measure ${String(at + 1)}`, values: [1, 2, 3, 4] }))
-    for (const count of [19, 36]) {
+    expect(refusal({ periods: months, measures: [{ ...three[0], values: [1, 2, 3] }, ...three.slice(1)] })).toMatch(
+      /"Orders shipped on time" one value per period, 4 values/u,
+    )
+  })
+
+  for (const count of [19, 36])
+    it(`refuses no measures, a table too tall for the slide, and values that miss a period, with what to do: ${String(count)}`, () => {
       expect(
         notesOf(() => expect(refusal({ periods: months, measures: many(count) })).toMatch(/body holds 680 px/u)),
       ).toEqual([
         { field: "measures", code: "block-count", note: expect.stringContaining(`${String(count)} measures are more`) },
       ])
-    }
-    expect(refusal({ periods: months, measures: [{ ...three[0], values: [1, 2, 3] }, ...three.slice(1)] })).toMatch(
-      /"Orders shipped on time" one value per period, 4 values/u,
-    )
-  })
+    })
 })

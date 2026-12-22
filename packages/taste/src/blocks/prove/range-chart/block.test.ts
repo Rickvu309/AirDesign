@@ -20,20 +20,22 @@ const methods = (count: number) => ({
 describe("the range chart", () => {
   it("notes one method or more than six, draws what fits and refuses the rest by height", () => {
     expect(noted({}).notes).toEqual([])
-    for (const [count, said] of [
-      [1, "nothing to compare"],
-      [7, "7 methods are more than the 6"],
-      [8, "8 methods are more than the 6"],
-    ] as const) {
-      const { notes, chart } = noted(methods(count))
-      expect(notes).toEqual([{ field: "standalone", code: "block-count", note: expect.stringContaining(said) }])
-      expect(chart.problems(), said).toEqual([])
-    }
     expect(refusal("range-chart", methods(12))).toMatchObject({
       field: "box",
       message: expect.stringMatching(/needs \d+ px of height/),
     })
   })
+
+  for (const [count, said] of [
+    [1, "nothing to compare"],
+    [7, "7 methods are more than the 6"],
+    [8, "8 methods are more than the 6"],
+  ] as const)
+    it(`notes one method or more than six, draws what fits and refuses the rest by height: ${String(said)}`, () => {
+      const { notes, chart } = noted(methods(count))
+      expect(notes).toEqual([{ field: "standalone", code: "block-count", note: expect.stringContaining(said) }])
+      expect(chart.problems(), said).toEqual([])
+    })
 
   it("refuses no methods and no reference value", () => {
     expect(refusal("range-chart", methods(0))).toMatchObject({ field: "standalone" })

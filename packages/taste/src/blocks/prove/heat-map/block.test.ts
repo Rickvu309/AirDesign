@@ -239,33 +239,36 @@ describe("the heat map block", () => {
       }
   })
 
+  const grid = (rows: number, columns: number) => ({
+    ...depots,
+    apart: "",
+    columns: Array.from({ length: columns }, (_, at) => `W${String(at + 1)}`),
+    rows: Array.from({ length: rows }, (_, at) => [
+      `Store ${String(at + 1)}`,
+      Array.from({ length: columns }, (_, col) => at + col),
+    ]),
+  })
+
   it("notes a grid too small or too wide to read well, draws it, and refuses by height rows that cannot fit", () => {
-    const grid = (rows: number, columns: number) => ({
-      ...depots,
-      apart: "",
-      columns: Array.from({ length: columns }, (_, at) => `W${String(at + 1)}`),
-      rows: Array.from({ length: rows }, (_, at) => [
-        `Store ${String(at + 1)}`,
-        Array.from({ length: columns }, (_, col) => at + col),
-      ]),
-    })
     expect(notesOf(() => drawn(grid(3, 3)))).toEqual([])
-    for (const [rows, columns, field, said] of [
-      [1, 1, "rows", "1 row and 1 column make a thin heat map"],
-      [2, 5, "rows", "2 rows and 5 columns make a thin heat map"],
-      [3, 2, "columns", "3 rows and 2 columns make a thin heat map"],
-      [5, 21, "columns", "5 rows and 21 columns are more than the 16 rows and 20 columns"],
-      [5, 23, "columns", "5 rows and 23 columns are more than"],
-    ] as const) {
+    expect(() => drawn(grid(17, 5))).toThrow(/needs \d+ px of height/)
+    expect(() => drawn(grid(5, 24))).toThrow(/heat-map: columns must be a list of 1 to 23/)
+  })
+
+  for (const [rows, columns, field, said] of [
+    [1, 1, "rows", "1 row and 1 column make a thin heat map"],
+    [2, 5, "rows", "2 rows and 5 columns make a thin heat map"],
+    [3, 2, "columns", "3 rows and 2 columns make a thin heat map"],
+    [5, 21, "columns", "5 rows and 21 columns are more than the 16 rows and 20 columns"],
+    [5, 23, "columns", "5 rows and 23 columns are more than"],
+  ] as const)
+    it(`notes a grid too small or too wide to read well, draws it, and refuses by height rows that cannot fit: ${String(said)}`, () => {
       let map: ReturnType<typeof drawn> | undefined
       expect(notesOf(() => (map = drawn(grid(rows, columns))))).toEqual([
         { field, code: "block-count", note: expect.stringContaining(said) },
       ])
       expect(map!.problems(), said).toEqual([])
-    }
-    expect(() => drawn(grid(17, 5))).toThrow(/needs \d+ px of height/)
-    expect(() => drawn(grid(5, 24))).toThrow(/heat-map: columns must be a list of 1 to 23/)
-  })
+    })
 
   it("refuses columns in different units, a row whose values do not match the columns, and names outside the grid", () => {
     expect(() =>

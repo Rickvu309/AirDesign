@@ -18,15 +18,17 @@ const spokes = (count: number) => ({
 describe("the radar", () => {
   it("notes more than eight criteria, and draws every spoke", () => {
     expect(noted({}).notes).toEqual([])
-    for (const count of [9, 12]) {
+  })
+
+  for (const count of [9, 12])
+    it(`notes more than eight criteria, and draws every spoke: ${String(count)}`, () => {
       const { notes, chart } = noted(spokes(count))
       expect(notes).toEqual([
         { field: "criteria", code: "block-count", note: expect.stringContaining(`${String(count)} criteria`) },
       ])
       expect(chart.has(`Criterion: C${String(count)}`)).toBe(true)
       expect(chart.problems(), String(count)).toEqual([])
-    }
-  })
+    })
 
   it("refuses by size when long criterion names collide", () => {
     const { profiles } = spokes(12)

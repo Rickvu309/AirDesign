@@ -5,13 +5,17 @@ import { refusal } from "../../../testing/refusal.js"
 import { notesOf } from "../../../tree/index.js"
 
 describe("the value map block", () => {
+  const rates = [
+    ["TLC", 18],
+    ["TLI", 30],
+  ]
+
   it("notes fewer than three measured areas and draws them", () => {
     expect(notesOf(() => drawn("value-map", {}))).toEqual([])
-    const rates = [
-      ["TLC", 18],
-      ["TLI", 30],
-    ]
-    for (const count of [1, 2]) {
+  })
+
+  for (const count of [1, 2])
+    it(`notes fewer than three measured areas and draws them: ${String(count)}`, () => {
       let map: ReturnType<typeof drawn> | undefined
       expect(notesOf(() => (map = drawn("value-map", { rates: rates.slice(0, count) })))).toEqual([
         {
@@ -23,8 +27,7 @@ describe("the value map block", () => {
         },
       ])
       expect(map!.problems(), String(count)).toEqual([])
-    }
-  })
+    })
 
   it("refuses a map with no value, a raw count and a midpoint outside the values", () => {
     expect(refusal("value-map", { rates: [["TLC", null]] })).toMatchObject({ field: "rates" })

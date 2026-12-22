@@ -30,18 +30,20 @@ describe("the financial table", () => {
     ])
     expect(wide.chart.problems()).toEqual([])
     expect(refusal("financial-table", statement(12, 4))).toMatchObject({ field: "box" })
-    for (const count of [13, 14]) {
-      const long = noted(statement(3, count))
-      expect(long.notes).toEqual([
-        { field: "lines", code: "block-count", note: expect.stringContaining(`${String(count)} lines are more`) },
-      ])
-      expect(long.chart.problems(), String(count)).toEqual([])
-    }
     expect(refusal("financial-table", statement(3, 24))).toMatchObject({
       field: "box",
       message: expect.stringMatching(/needs \d+ px of height/),
     })
   })
+
+  for (const count of [13, 14])
+    it(`notes more than six periods or twelve lines, draws what fits and refuses the rest by size: ${String(count)}`, () => {
+      const long = noted(statement(3, count))
+      expect(long.notes).toEqual([
+        { field: "lines", code: "block-count", note: expect.stringContaining(`${String(count)} lines are more`) },
+      ])
+      expect(long.chart.problems(), String(count)).toEqual([])
+    })
 
   it("refuses no lines, a line that misses a period and decimals that would round a figure", () => {
     expect(refusal("financial-table", { lines: [] })).toMatchObject({ field: "lines" })

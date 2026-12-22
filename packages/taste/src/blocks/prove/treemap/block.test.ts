@@ -85,7 +85,10 @@ describe("the treemap", () => {
 
   it("notes fewer than four parts or more than fifteen, and draws a box for each", () => {
     expect(notesOf(() => drawn({}))).toEqual([])
-    for (const count of [1, 3, 16, 30]) {
+  })
+
+  for (const count of [1, 3, 16, 30])
+    it(`notes fewer than four parts or more than fifteen, and draws a box for each: ${String(count)}`, () => {
       const rows = Array.from({ length: count }, (_, at) => [`Part ${String(at + 1)}`, 10])
       let chart: ReturnType<typeof drawn> | undefined
       expect(notesOf(() => (chart = drawn({ rows, focus: "" })))).toEqual([
@@ -97,8 +100,7 @@ describe("the treemap", () => {
       ])
       expect(chart!.tiles).toHaveLength(count)
       expect(chart!.problems(), String(count)).toEqual([])
-    }
-  })
+    })
 
   it("notes a part under 3% and draws it while its label fits, and refuses the box once it does not", () => {
     const small = (value: number) => ({

@@ -248,10 +248,6 @@ describe("the waffle block", () => {
         waffles: [["Supermarkets", [50, 10, 10, 10, 10, 10]]],
       }),
     ).toThrow(/waffle: categories must be a list of 1 to 5/)
-    for (const count of [6, 8])
-      expect(() =>
-        drawn({ waffles: Array.from({ length: count }, (_, at) => [`Area ${String(at + 1)}`, [10]]), focus: "" }),
-      ).toThrow(/waffle: at \d+ px wide/)
     expect(() => drawn({ ...payments, waffles: [["Supermarkets", [58, 27]]] })).toThrow(
       /waffle: give "Supermarkets" one share per category, 3 shares/,
     )
@@ -261,6 +257,13 @@ describe("the waffle block", () => {
     expect(() => drawn({ rest: "No full fibre" })).toThrow(/waffle: the title names the only category/)
     expect(() => drawn({ waffles: [["Cities", [-5]]] })).toThrow(/waffle: give shares from 0 to 100/)
   })
+
+  for (const count of [6, 8])
+    it(`refuses a share above 100, a fraction of a point, a count, more categories than shades and waffles wider than the body, with advice: ${String(count)}`, () => {
+      expect(() =>
+        drawn({ waffles: Array.from({ length: count }, (_, at) => [`Area ${String(at + 1)}`, [10]]), focus: "" }),
+      ).toThrow(/waffle: at \d+ px wide/)
+    })
 
   it("notes a fifth waffle and more than four colours, and draws them", () => {
     expect(notesOf(() => drawn({}))).toEqual([])

@@ -18,10 +18,17 @@ const matrix = (count: number) => ({
 })
 
 describe("the confusion matrix block", () => {
-  it("notes more than five classes and draws them in lower rows", () => {
+  it("draws up to five classes with no note", () => {
     expect(noted({})).toEqual({ notes: [], problems: [] })
     expect(noted(matrix(5))).toEqual({ notes: [], problems: [] })
-    for (const count of [6, 8])
+  })
+
+  it("refuses twelve classes by its box", () => {
+    expect(refusal("confusion-matrix", matrix(12)).field).toBe("box")
+  })
+
+  for (const count of [6, 8])
+    it(`notes more than five classes and draws them in lower rows: ${String(count)}`, () => {
       expect(noted(matrix(count))).toEqual({
         notes: [
           {
@@ -32,6 +39,5 @@ describe("the confusion matrix block", () => {
         ],
         problems: [],
       })
-    expect(refusal("confusion-matrix", matrix(12)).field).toBe("box")
-  })
+    })
 })

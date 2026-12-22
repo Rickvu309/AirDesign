@@ -54,18 +54,22 @@ describe("survival curve", () => {
     expect(curve.text("Source").chars).toBe("Source: Trial register, 2025")
   })
 
+  const track = [
+    [0, 100],
+    [6, 80],
+    [12, 55],
+  ]
+
   it("notes a tail with few still at risk and draws it", () => {
     expect(notesOf(() => drawn("survival-curve", {}))).toEqual([])
-    const track = [
-      [0, 100],
-      [6, 80],
-      [12, 55],
-    ]
-    for (const [counts, last] of [
-      [[100, 30, 9], "9"],
-      [[100, 30, 0], "0"],
-      [[100, 3, null], "3"],
-    ] as const) {
+  })
+
+  for (const [counts, last] of [
+    [[100, 30, 9], "9"],
+    [[100, 30, 0], "0"],
+    [[100, 3, null], "3"],
+  ] as const)
+    it(`notes a tail with few still at risk and draws it: ${String(last)}`, () => {
       let curve: ReturnType<typeof drawn> | undefined
       const arms = [["Treatment", "solid", track, counts, []]]
       expect(notesOf(() => (curve = drawn("survival-curve", { riskTimes: [0, 6, 12], arms })))).toEqual([
@@ -77,11 +81,12 @@ describe("survival curve", () => {
       ])
       expect(curve!.text("Risk count: Treatment, 12").chars).toBe(counts[2] === null ? "NA" : last)
       expect(curve!.problems()).toEqual([])
-    }
-  })
+    })
 
-  it("notes more than eight risk times and prints every one", () => {
-    for (const count of [9, 16]) {
+  it("notes more than eight risk times and prints every one", () => {})
+
+  for (const count of [9, 16])
+    it(`notes more than eight risk times and prints every one: ${String(count)}`, () => {
       const riskTimes = Array.from({ length: count }, (_, at) => at * 3)
       const arms = ["Treatment", "Control"].map((name, k) => [
         name,
@@ -100,8 +105,7 @@ describe("survival curve", () => {
       ])
       expect(riskTimes.every((time) => curve!.has(`Risk count: Control, ${String(time)}`))).toBe(true)
       expect(curve!.problems(), String(count)).toEqual([])
-    }
-  })
+    })
 
   it("refuses an increasing survival estimate, two groups in one line treatment and times that do not increase", () => {
     const track = [

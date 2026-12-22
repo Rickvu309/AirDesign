@@ -97,11 +97,15 @@ describe("the small multiples", () => {
     expect(chart.problems()).toEqual([])
   })
 
+  const areas = (count: number) =>
+    Array.from({ length: count }, (_, at) => [`Area ${String(at + 1)}`, [at, at + 2, at + 3, at + 4]])
+
   it("notes too few or too many categories with what to use instead, and draws them in at most three rows", () => {
     expect(notesOf(() => drawn({}))).toEqual([])
-    const areas = (count: number) =>
-      Array.from({ length: count }, (_, at) => [`Area ${String(at + 1)}`, [at, at + 2, at + 3, at + 4]])
-    for (const count of [1, 3, 13, 24]) {
+  })
+
+  for (const count of [1, 3, 13, 24])
+    it(`notes too few or too many categories with what to use instead, and draws them in at most three rows: ${String(count)}`, () => {
       let chart: ReturnType<typeof drawn> | undefined
       expect(notesOf(() => (chart = drawn({ periods: years, series: areas(count) })))).toEqual([
         {
@@ -114,8 +118,7 @@ describe("the small multiples", () => {
       expect(panels).toHaveLength(count)
       expect(new Set(panels.map(({ y }) => Math.round(y))).size).toBeLessThanOrEqual(3)
       expect(chart!.problems(), String(count)).toEqual([])
-    }
-  })
+    })
 
   it("notes two periods and draws them, and refuses a series that misses a period", () => {
     const two = regions.map(([name, values]) => [name, (values as number[]).slice(0, 2)])

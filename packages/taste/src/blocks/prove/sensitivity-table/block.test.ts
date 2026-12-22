@@ -15,12 +15,15 @@ const table = (rows: number, columns: number) => ({
 describe("the sensitivity table block", () => {
   it("notes an axis of one value or more than seven and draws every result", () => {
     expect(notesOf(() => drawn("sensitivity-table", {}))).toEqual([])
-    for (const [rows, columns, field, said] of [
-      [1, 5, "rowValues", "this one has 1"],
-      [5, 1, "columnValues", "this one has 1"],
-      [8, 5, "rowValues", "8 values are more than the 7"],
-      [5, 8, "columnValues", "8 values are more than the 7"],
-    ] as const) {
+  })
+
+  for (const [rows, columns, field, said] of [
+    [1, 5, "rowValues", "this one has 1"],
+    [5, 1, "columnValues", "this one has 1"],
+    [8, 5, "rowValues", "8 values are more than the 7"],
+    [5, 8, "columnValues", "8 values are more than the 7"],
+  ] as const)
+    it(`notes an axis of one value or more than seven and draws every result: ${String(said)}`, () => {
       let drawing: ReturnType<typeof drawn> | undefined
       expect(notesOf(() => (drawing = drawn("sensitivity-table", table(rows, columns))))).toEqual([
         { field, code: "block-count", note: expect.stringContaining(said) },
@@ -28,8 +31,7 @@ describe("the sensitivity table block", () => {
       const { rowValues, columnValues } = table(rows, columns)
       expect(drawing!.has(`Outcome: ${String(rowValues.at(-1))} / ${String(columnValues.at(-1))}`)).toBe(true)
       expect(drawing!.problems(), said).toEqual([])
-    }
-  })
+    })
 
   it("refuses a table taller than the slide, an axis out of order and a missing row of results", () => {
     for (const [rows, columns] of [
