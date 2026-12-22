@@ -16,7 +16,6 @@ export {
   sketchAt,
   spareOf,
 } from "./catalog/index.js"
-export { spareHeld } from "./catalog/spare-held.js"
 export type { Sketch } from "./families/kit/index.js"
 export { shape, shapes } from "./shapes.js"
 export { floorPlan } from "./floor-plan.js"

@@ -86,15 +86,15 @@
     source(s) }
     { const s = slide()
     title(s, "Margin fell three points in table view 20")
-    block(s, "table", {}, { y: v["layout.region.body.y"] - 60, w: width })
+    block(s, "table", {}, { y: v["layout.region.body.y"] - 60, w: width, h: v["layout.region.body.h"] + 60 })
     source(s) }
     { const s = slide()
     title(s, "Margin fell three points in table view 21")
-    block(s, "table", {}, { y: v["layout.region.body.y"] - 60, w: width })
+    block(s, "table", {}, { y: v["layout.region.body.y"] - 60, w: width, h: v["layout.region.body.h"] + 60 })
     source(s) }
     { const s = slide()
     title(s, "Margin fell three points in table view 22")
-    block(s, "table", {}, { y: v["layout.region.body.y"] - 60, w: width })
+    block(s, "table", {}, { y: v["layout.region.body.y"] - 60, w: width, h: v["layout.region.body.h"] + 60 })
     source(s) }
 - name: twelve slides with body gaps split seven, three and two
   finds:
@@ -148,11 +148,11 @@
     source(s) }
     { const s = slide()
     title(s, "Margin fell three points in table view 20")
-    block(s, "table", {}, { y: v["layout.region.body.y"] - 60, w: width })
+    block(s, "table", {}, { y: v["layout.region.body.y"] - 60, w: width, h: v["layout.region.body.h"] + 60 })
     source(s) }
     { const s = slide()
     title(s, "Margin fell three points in table view 21")
-    block(s, "table", {}, { y: v["layout.region.body.y"] - 60, w: width })
+    block(s, "table", {}, { y: v["layout.region.body.y"] - 60, w: width, h: v["layout.region.body.h"] + 60 })
     source(s) }
 - name: three slides, one with its source moved up
   finds:
@@ -192,7 +192,7 @@
     title(s, "Our stores in 2026") }
     { const s = slide()
     title(s, "Targeted pricing recovers most margin")
-    block(s, "options-table") }
+    block(s, "options-table", {}, { w: width, h: v["layout.region.body.h"] }) }
 - name: four slides, one with three points at the top of its body
   finds:
     - empty-band

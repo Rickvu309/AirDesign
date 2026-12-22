@@ -133,7 +133,7 @@ describe("a block without a box", () => {
   `
 
   it.each(blocks().filter((listed) => listed.fills === undefined))(
-    "places $name at the top of the slide's free body area, as tall as what it fills",
+    "places $name at the top of the slide's free body area, at least as tall as it draws",
     async ({ name: block }) => {
       const { deck, slides } = created
       const answer = await by.execute(
@@ -159,15 +159,12 @@ describe("a block without a box", () => {
       expect(box.x + box.w).toBeLessThanOrEqual(body.x + body.w)
       expect(box.y + box.h).toBeLessThanOrEqual(body.bottom + 1)
       if (keepTheirHeight.includes(block)) expect(box.h).toBe(size.h)
-      else
-        expect(box.y + box.h >= body.bottom - 1 || Math.abs(box.h - size.h) <= 1, JSON.stringify({ box, size })).toBe(
-          true,
-        )
+      else expect(box.h, JSON.stringify({ box, size })).toBeGreaterThanOrEqual(size.h - 1)
     },
   )
 
   it.each(blocks().filter((listed) => listed.fills === "margins"))(
-    "places $name inside the margins in both formats, leaving room for a title",
+    "places $name inside the margins in both formats, leaving room for a title and a source",
     async ({ name: block }) => {
       for (const { name: format, size } of formats) {
         const agentForSize = agent(size)
@@ -178,15 +175,15 @@ describe("a block without a box", () => {
           const empty = get({ target: place(insert({ kind: "slide" })) }).box
           ${titled(slides[0]!, block)}
           const underTitle = get({ target: place("${slides[0]}") }).box
-          ;({ empty, underTitle, body })
+          ;({ empty, underTitle, body, floor: v["layout.region.source.y"] - v["gap.group"] })
         `,
           deck,
         )
         expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
-        const { empty, underTitle, body } = answer.fields.result
+        const { empty, underTitle, body, floor } = answer.fields.result
         expect(empty).toMatchObject({ x: body.x, w: body.w })
         expect(empty.y).toBeGreaterThan(0)
-        expect(empty.y + empty.h).toBe(size.h - empty.y)
+        expect(empty.y + empty.h).toBe(Math.min(floor, size.h - empty.y))
         expect(underTitle.y).toBeGreaterThan(body.y)
         expect(underTitle.y + underTitle.h).toBe(empty.y + empty.h)
       }
@@ -194,7 +191,7 @@ describe("a block without a box", () => {
   )
 
   it.each(blocks().filter((listed) => listed.fills === "margins"))(
-    "makes room under $name for a source added later and restores the map on undo",
+    "leaves room above the source line under $name, so a source added later lands clear of it",
     async ({ name: block }) => {
       const author = agent(formats[0]!.size)
       const { deck, slides } = await author.made()
@@ -211,15 +208,14 @@ describe("a block without a box", () => {
         insert({ kind: "text", parent: "${slides[0]}", textStyle: "caption", text: "Source: Customer interviews",
           box: { x: v["layout.margin.side"], y, w: v["layout.region.body.w"], h: 30 } })
         const frame = get({ target: "${map}" }).box
-        ;({ bottom: frame.y + frame.h, y, gap: v["gap.group"] })`,
+        ;({ frame, bottom: frame.y + frame.h, y, gap: v["gap.group"] })`,
         deck,
       )
       expect(second.ok, JSON.stringify(second.fields)).toBe(true)
-      const { bottom, y, gap } = second.fields.result
-      expect(bottom).toBe(y - gap)
+      const { frame, bottom, y, gap } = second.fields.result
+      expect(frame).toEqual(box)
+      expect(bottom).toBeLessThanOrEqual(y - gap)
       expect(second.fields.problems ?? []).toEqual([])
-      expect((await author.undoRun(deck, String(second.fields.runId))).ok).toBe(true)
-      expect((await author.execute(`get({ target: "${map}" }).box`, deck)).fields.result).toEqual(box)
     },
   )
 
@@ -322,11 +318,11 @@ describe("two blocks without a box on one slide", () => {
     ["cycle", "kpi"],
   ] as const
   const fits = { clear: true, problems: [] }
-  const tooTall = { refused: expect.stringMatching(/the free area holds \d+ px|this slide has \d+ by \d+ px/) }
+  const tooTall = { refused: expect.stringMatching(/the free area holds \d+ px|this slide has (\d+ by \d+ px|none)/) }
 
   for (const { name: format, size } of formats)
     for (const { id: style } of offeredStyles)
-      it(`places the second below or beside the first as it is drawn, in ${style} / ${format}`, async () => {
+      it(`places the second below or beside the first, or refuses it, never shrinking the first, in ${style} / ${format}`, async () => {
         const by = agent(size)
         const created = await by.execute(`createDeck(${JSON.stringify({ format, style })})`)
         expect(created.ok, JSON.stringify(created.fields)).toBe(true)
@@ -352,9 +348,7 @@ describe("two blocks without a box on one slide", () => {
                 return { clear: below || beside, problems: ignoringEmptyPictures([...one.problems, ...two.problems]) }
               })()
             : { refused: answer.fields.note }
-          expect(placed, `${first} then ${second}`).toEqual(
-            "refused" in placed && format === "standard" ? tooTall : fits,
-          )
+          expect(placed, `${first} then ${second}`).toEqual("refused" in placed ? tooTall : fits)
         }
       })
 })

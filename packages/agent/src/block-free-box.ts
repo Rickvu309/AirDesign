@@ -1,13 +1,5 @@
 import * as doom from "@airdesign/doom"
-import {
-  block,
-  blockOf,
-  BlockPropertyError,
-  placementRules,
-  roomOfLayer,
-  spareHeld,
-  variablesOf,
-} from "@airdesign/taste"
+import { block, blockOf, BlockPropertyError, placementRules, roomOfLayer, variablesOf } from "@airdesign/taste"
 
 import { refused, type Answer } from "./answer.js"
 
@@ -22,6 +14,14 @@ function wholeSlide(view: doom.Doom, parent: doom.NodeId, name: string): Placed 
         field: "box",
         note: `${name} fills the whole slide. Place it on an empty slide, or give it a box.`,
       })
+}
+
+function clearOfSource(view: doom.Doom, parent: doom.NodeId, area: ReturnType<typeof doom.contentAreaOf>) {
+  if (area === undefined || view.nodes.get(parent)?.type !== "slide") return area
+  const { theme, size, values } = doom.deckOf(view)
+  const variables = variablesOf(theme, size, values)
+  const floor = doom.numberVariable(variables, "layout.region.source.y") - doom.numberVariable(variables, "gap.group")
+  return area.y + area.h <= floor ? area : { ...area, h: Math.max(0, floor - area.y) }
 }
 
 export function blockFreeBox(
@@ -40,7 +40,7 @@ export function blockFreeBox(
   }
   if (listed?.fills === "slide") return wholeSlide(view, parent, name)
   const least = listed?.forms.length === 1 ? { w: sizing?.minW ?? 0, h: sizing?.minH } : (listed?.minimum ?? { w: 0 })
-  const area = doom.contentAreaOf(view, parent, placementRules, listed?.fills)
+  const area = clearOfSource(view, parent, doom.contentAreaOf(view, parent, placementRules, listed?.fills))
   if (area === undefined || area.w < least.w || area.h < (least.h ?? 0))
     return refused("field", {
       field: "box",
@@ -55,7 +55,7 @@ export function blockFreeBox(
   }
 }
 
-export function freeBelow(view: doom.Doom, parent: doom.NodeId, spot: Required<Omit<Box, "h">>): number | undefined {
+function freeBelow(view: doom.Doom, parent: doom.NodeId, spot: Required<Omit<Box, "h">>): number | undefined {
   if (view.nodes.get(parent)?.type !== "slide") return undefined
   const { theme, size, values } = doom.deckOf(view)
   const variables = variablesOf(theme, size, values)
@@ -71,15 +71,7 @@ export function freeBelow(view: doom.Doom, parent: doom.NodeId, spot: Required<O
   return reach > 0 ? reach : undefined
 }
 
-export function spareBack(view: doom.Doom, parent: doom.NodeId, spot: Required<Omit<Box, "h">>) {
-  const spare = spareHeld(view, parent, spot)
-  if (spare === undefined || doom.propOf(view.nodes.get(spare.target), "hand")?.["box.h"] === true) return undefined
-  const { theme, size, values } = doom.deckOf(view)
-  const gap = doom.numberVariable(variablesOf(theme, size, values), "gap.group")
-  return { target: spare.target, h: Math.max(spare.h, Math.floor(spot.y - gap - spare.y)) }
-}
-
-export function underTitle(view: doom.Doom, parent: doom.NodeId, spot: Required<Omit<Box, "h">>): boolean {
+function underTitle(view: doom.Doom, parent: doom.NodeId, spot: Required<Omit<Box, "h">>): boolean {
   return doom.childrenOf(view, parent).some((node) => {
     const held = doom.propOf(node, "box")
     if (held === undefined || doom.propOf(node, "text")?.style !== "title") return false
