@@ -170,7 +170,7 @@ export { mcpRoutes, oauthAuthorizePath, onceMeta, pendingFontsMeta, readOnce } f
 export { person } from "./person-ask.js"
 export { installLinesOf, installPagePath, mcpAddressOf } from "./mcp-install.js"
 
-export { fallbackFont, fontRoutes, resolveFont, servedFontName } from "@airdesign/fonts"
+export { fallbackFont, fontRoutes, resolveFont, servedFontName, verticalMetrics } from "@airdesign/fonts"
 
 export {
   creditsRoutes,

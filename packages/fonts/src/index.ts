@@ -29,3 +29,4 @@ export { exactFace, exactFamily, pickServedFace, weightRange } from "./served-fa
 export { createLayoutProbe, type LayoutComparison } from "./layout-probe.js"
 export { hanLanguage } from "./script-fonts.js"
 export { layoutRequests, servedLayout, type LayoutRequest } from "./served-layout.js"
+export { verticalMetrics } from "./vertical-metrics.js"
