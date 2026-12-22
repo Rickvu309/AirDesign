@@ -16,11 +16,13 @@ import {
   transformOf,
   type Element,
   type Matrix,
+  type Point,
   type Style,
 } from "./svg-read.js"
 import { sheetOf } from "./svg-sheet.js"
 import { textLayers } from "./svg-text.js"
 import { useLayers } from "./svg-use.js"
+import { buttEnds, straightOf } from "./svg-caps.js"
 import { bounds, pieces, type Segment } from "./vector-path.js"
 
 type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
@@ -78,6 +80,10 @@ export function placedBox(m: Matrix, local: Box): { box: Box; rotation: number }
 
 export const weightScale = (m: Matrix) => Math.sqrt(Math.abs(m[0] * m[3] - m[1] * m[2]))
 
+const strokeWidthOf = (scope: Scope) =>
+  (lengthOf(scope.style["stroke-width"], Math.hypot(scope.doc.viewport.w, scope.doc.viewport.h) / Math.SQRT2) ?? 1) *
+  weightScale(scope.matrix)
+
 export function looks(scope: Scope, bounds: Box, placed: Placed) {
   const { style } = scope
   const paintScope = {
@@ -91,9 +97,7 @@ export function looks(scope: Scope, bounds: Box, placed: Placed) {
   }
   const fills = paintsOf(style, "fill", paintScope)
   const strokes = paintsOf(style, "stroke", paintScope)
-  const width =
-    (lengthOf(style["stroke-width"], Math.hypot(scope.doc.viewport.w, scope.doc.viewport.h) / Math.SQRT2) ?? 1) *
-    weightScale(scope.matrix)
+  const width = strokeWidthOf(scope)
   const drawn = strokes.length > 0 && width > 0
   const opacity = Number.parseFloat(style.opacity ?? "1")
   return {
@@ -147,7 +151,17 @@ function pathLayers(element: Element, scope: Scope, segments: readonly Segment[]
   const local = bounds(segments)
   if (local === undefined) return []
   const filled = scope.style.fill !== undefined && scope.style.fill !== "none"
-  const parts = pieces(moved(scope.matrix, segments), !filled, true)
+  const stroked = scope.style.stroke !== undefined && scope.style.stroke !== "none"
+  const cap = scope.style["stroke-linecap"] ?? "butt"
+  const width = strokeWidthOf(scope)
+  const placed = moved(scope.matrix, segments)
+  const ends = stroked && !filled && cap !== "round" ? straightOf(placed) : undefined
+  if (ends !== undefined && width >= barWidth) {
+    const bar = barOf(element, scope, local, ends, cap === "square" ? width / 2 : 0, width)
+    if (bar !== undefined) return [bar]
+  }
+  const drawn = stroked && !filled && cap === "butt" ? buttEnds(placed, width / 2) : placed
+  const parts = pieces(drawn, !filled, true)
   if (parts.length === 0) {
     skip(scope, "This path is too long for one Doom path layer. Split it into shorter paths.")
     return []
@@ -162,6 +176,36 @@ function pathLayers(element: Element, scope: Scope, segments: readonly Segment[]
       ...looks(scope, local, { box: part.box, rotation: 0 }),
     },
   }))
+}
+
+const barWidth = 4
+
+function barOf(
+  element: Element,
+  scope: Scope,
+  local: Box,
+  [from, to]: readonly [Point, Point],
+  reach: number,
+  width: number,
+): Layer | undefined {
+  const length = Math.hypot(to.x - from.x, to.y - from.y) + 2 * reach
+  const turn = (Math.atan2(to.y - from.y, to.x - from.x) * 180) / Math.PI
+  const rotation = Math.abs(turn) < 1e-9 ? 0 : Math.round(turn * 1e6) / 1e6
+  const center = { x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 }
+  const box = { x: center.x - length / 2, y: center.y - width / 2, w: length, h: width }
+  const look = looks(scope, local, { box, rotation })
+  const [paint, ...more] = look.strokes
+  if (paint?.kind !== "solid" || more.length > 0 || look.stroke?.dash !== "solid") return undefined
+  return {
+    type: "shape",
+    ...named(element),
+    props: {
+      box: unrotated(box, rotation),
+      geometry: { kind: "rect" },
+      fills: [paint],
+      ...(look.opacity === undefined ? {} : { opacity: look.opacity }),
+    },
+  }
 }
 
 const rectOutline = (x: number, y: number, w: number, h: number, rx: number, ry: number): readonly Segment[] =>
