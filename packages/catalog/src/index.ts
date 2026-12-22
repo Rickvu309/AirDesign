@@ -11,6 +11,8 @@ export {
   airaTargetPrefix,
   airaTextCap,
   airaWordBytes,
+  airaChatScreenshotBytes,
+  airaChatScreenshotCap,
   airaScreenshotBytes,
   airaScreenshotCap,
   screenshotNotFitted,

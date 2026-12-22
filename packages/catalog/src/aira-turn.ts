@@ -16,6 +16,9 @@ export const airaTargetPrefix = "Selected edit target (stable IDs): "
 export const airaMessageCap = 199
 export const airaScreenshotCap = 10
 export const airaScreenshotBytes = 730_000
+export const airaChatScreenshotCap = 20
+export const airaChatScreenshotBytes = 3 * airaScreenshotBytes
+export const airaNotePrefix = "Note from the app: "
 export const screenshotNotFitted =
   "This slide's screenshot did not fit in one turn. Ask for a screenshot of this slide alone to see it."
 export const screenshotTokenCeiling = 4_784
@@ -157,24 +160,24 @@ function imageBlock(raw: Record<string, unknown>): ImageBlock | undefined {
   return { type: "image", source: { type: "base64", media_type: screenshotType, data } }
 }
 
-function resultBlock(raw: unknown, screenshots: boolean): ResultBlock | undefined {
+function resultBlock(raw: unknown): ResultBlock | undefined {
   const block = fieldsOf(raw)
   if (block?.type === "text" && named(block, ["type", "text"]))
     return typeof block.text === "string" && block.text.length > 0 ? { type: "text", text: block.text } : undefined
-  return block?.type === "image" && screenshots ? imageBlock(block) : undefined
+  return block?.type === "image" ? imageBlock(block) : undefined
 }
 
-function resultContent(raw: unknown, screenshots: boolean): ToolAnswer["content"] | undefined {
+function resultContent(raw: unknown): ToolAnswer["content"] | undefined {
   if (typeof raw === "string") return raw
   if (!Array.isArray(raw) || raw.length === 0) return undefined
-  const blocks = raw.map((block) => resultBlock(block, screenshots))
+  const blocks = raw.map(resultBlock)
   return blocks.every((block) => block !== undefined) ? blocks : undefined
 }
 
-function toolAnswer(raw: unknown, id: string, screenshots: boolean): ToolAnswer | undefined {
+function toolAnswer(raw: unknown, id: string): ToolAnswer | undefined {
   const block = fieldsOf(raw)
   if (block?.type !== "tool_result" || !named(block, ["type", "tool_use_id", "content"], ["is_error"])) return undefined
-  const content = resultContent(block.content, screenshots)
+  const content = resultContent(block.content)
   if (block.tool_use_id !== id || content === undefined) return undefined
   if (block.is_error === undefined) return { type: "tool_result", tool_use_id: id, content }
   if (typeof block.is_error !== "boolean") return undefined
@@ -190,6 +193,14 @@ export function screenshotsIn(messages: readonly ModelInput[]): readonly ImageBl
     message.role === "user" && typeof message.content !== "string"
       ? message.content.flatMap((block) => (block.type === "tool_result" ? screenshotsOf(block) : []))
       : [],
+  )
+}
+
+function fitsScreenshots(messages: readonly ModelInput[]): boolean {
+  const shown = screenshotsIn(messages)
+  return (
+    shown.length <= airaChatScreenshotCap &&
+    shown.reduce((total, { source }) => total + source.data.length, 0) <= airaChatScreenshotBytes
   )
 }
 
@@ -260,11 +271,20 @@ function sourceBlock(raw: unknown): SourceBlock | undefined {
   return { type: "image", source: { type: "base64", media_type: mediaType, data } }
 }
 
-function asked(raw: unknown, calls: readonly string[], screenshots: boolean): ModelMessage | undefined {
+function appNote(raw: unknown): TextBlock | undefined {
+  const block = fieldsOf(raw)
+  if (block?.type !== "text" || !named(block, ["type", "text"]) || typeof block.text !== "string") return undefined
+  if (!block.text.startsWith(airaNotePrefix) || block.text.length > airaBodyCap) return undefined
+  return { type: "text", text: block.text }
+}
+
+function asked(raw: unknown, calls: readonly string[]): ModelMessage | undefined {
   const message = fieldsOf(raw)
   if (message?.role !== "user" || !named(message, ["role", "content"])) return undefined
-  const content = message.content
-  if (calls.length === 0 && personText(content)) return { role: "user", content }
+  const given = message.content
+  if (calls.length === 0 && personText(given)) return { role: "user", content: given }
+  const note = Array.isArray(given) && given.length > 1 ? appNote(given.at(-1)) : undefined
+  const content: unknown = note === undefined || !Array.isArray(given) ? given : given.slice(0, -1)
   if (
     !Array.isArray(content) ||
     content.length < Math.max(1, calls.length) ||
@@ -272,7 +292,7 @@ function asked(raw: unknown, calls: readonly string[], screenshots: boolean): Mo
   ) {
     return undefined
   }
-  const answers = calls.map((id, index) => toolAnswer(content[index], id, screenshots))
+  const answers = calls.map((id, index) => toolAnswer(content[index], id))
   if (answers.some((answer) => answer === undefined)) return undefined
   const blocks = answers.filter((answer) => answer !== undefined)
   const shown = blocks.flatMap(screenshotsOf)
@@ -289,12 +309,19 @@ function asked(raw: unknown, calls: readonly string[], screenshots: boolean): Mo
   const beforeText = more === undefined ? rest : rest.slice(0, -1)
   const target = added(beforeText.at(-1), true)
   const sources = (target === undefined ? beforeText : beforeText.slice(0, -1)).map(sourceBlock)
-  if (calls.length === 0 && sources.length === 0 && (target === undefined || more === undefined)) return undefined
+  const framed = more !== undefined && (target !== undefined || note !== undefined)
+  if (calls.length === 0 && sources.length === 0 && !framed) return undefined
   if (sources.length > airaFileCap || !sources.every((source) => source !== undefined)) return undefined
   if (sourceBytes(sources) > airaSourceBytes) return undefined
   return {
     role: "user",
-    content: [...blocks, ...sources, ...(target === undefined ? [] : [target]), ...(more === undefined ? [] : [more])],
+    content: [
+      ...blocks,
+      ...sources,
+      ...(target === undefined ? [] : [target]),
+      ...(more === undefined ? [] : [more]),
+      ...(note === undefined ? [] : [note]),
+    ],
   }
 }
 
@@ -321,7 +348,7 @@ export function readTurn(raw: unknown): TurnRead {
   const messages: ModelMessage[] = []
   let calls: readonly string[] = []
   for (const [index, item] of list.entries()) {
-    const message = index % 2 === 0 ? asked(item, calls, index === list.length - 1) : replied(item)
+    const message = index % 2 === 0 ? asked(item, calls) : replied(item)
     if (message === undefined) return { ok: false }
     calls =
       message.role === "assistant"
@@ -329,6 +356,7 @@ export function readTurn(raw: unknown): TurnRead {
         : []
     messages.push(message)
   }
+  if (!fitsScreenshots(messages)) return { ok: false }
   if (body.runContext === undefined) return { ok: true, deck: deck.deck, messages, ask }
   const context = fieldsOf(body.runContext)
   if (context === undefined || !named(context, ["outline", "progress"])) return { ok: false }

@@ -2,8 +2,8 @@ import {
   airaBodyCap,
   airaInputBytes,
   airaWordBytes,
-  airaScreenshotBytes,
-  airaScreenshotCap,
+  airaChatScreenshotBytes,
+  airaChatScreenshotCap,
   airaAskTool,
   airaPlanTool,
   airaTools,
@@ -46,7 +46,7 @@ export const airaEfforts = ["low", "medium", "high", "xhigh", "max"] as const
 type AiraEffort = (typeof airaEfforts)[number]
 export const airaEffort: AiraEffort = "medium"
 export const airaMaxTokens = 32_000
-export const airaTurnCap = airaBodyCap + airaScreenshotBytes + airaScreenshotCap * 128
+export const airaTurnCap = airaBodyCap + airaChatScreenshotBytes + airaChatScreenshotCap * 128
 export const staleTurn = 900_000
 
 const framing = 64
