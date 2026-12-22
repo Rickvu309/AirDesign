@@ -9,6 +9,7 @@ export const wordLooksOf = (color: Field<IntentColor>, font: Field<string>) => (
   weight: choice(weightNames),
   letterSpacing: number(-100, 100),
   case: choice(["none", "upper", "lower", "title"]),
+  italic: flag(),
   underline: flag(),
   strike: flag(),
 })

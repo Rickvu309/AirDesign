@@ -8,4 +8,4 @@ dependencies:
   - packages/taste#runtime
   - packages/taste#testing
 max_public_names: 28
-max_lines: 10740
+max_lines: 11820

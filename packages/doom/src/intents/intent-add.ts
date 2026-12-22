@@ -97,8 +97,10 @@ function addWords(
   const made = textOfLook(look, undefined, "body", themeOf(draft))
   if (intent.link !== undefined && intent.link !== "none" && made === undefined)
     stop("shape", undefined, "link", "needs", { code: "needs-text" })
+  if (intent.resize !== undefined && intent.text === undefined)
+    stop("shape", undefined, "resize", "needs", { code: "needs-text" })
   if (kind === "text" && made !== undefined && intent.box === undefined && isLaidOut(parent)) {
-    const hugging = { w: "fill", h: "hug" } as const
+    const hugging = { w: intent.resize === "widthAndHeight" ? "hug" : "fill", h: "hug" } as const
     const surface = surfaced(draft, intent, { sizing: hugging })
     create(draft, "shape", parent.id, {
       ...surface,
@@ -129,7 +131,7 @@ function addWords(
         spans: next.spans,
         paras: next.paras,
         alignV: next.alignV,
-        ...(pinned ? { resize: "fixed" as const } : {}),
+        ...(intent.resize === undefined ? (pinned ? { resize: "fixed" as const } : {}) : { resize: intent.resize }),
       },
     })
     return
@@ -159,7 +161,7 @@ function addWords(
       : {
           text: {
             ...made,
-            resize: grows ? ("height" as const) : ("fixed" as const),
+            resize: intent.resize ?? (grows ? ("height" as const) : ("fixed" as const)),
             ...(labelled ? { alignV: alignV ?? "center" } : {}),
           },
         }),

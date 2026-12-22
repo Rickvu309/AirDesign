@@ -67,6 +67,8 @@ const seen: Readonly<Record<string, Seen>> = {
   lineHeight: { declined: "Layer styling belongs to the deck design and its agent." },
   letterSpacing: { declined: "Layer styling belongs to the deck design and its agent." },
   case: { declined: "Layer styling belongs to the deck design and its agent." },
+  italic: { person: ["panel:text.italic", "gesture:italic"] },
+  resize: { person: ["gesture:resize", "gesture:tool-text"] },
   underline: { person: ["panel:text.underline"] },
   strike: { person: ["panel:text.strike"] },
   link: { person: ["panel:link.target"] },

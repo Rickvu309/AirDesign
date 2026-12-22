@@ -277,9 +277,11 @@ const textKeys = [
   "lineHeight",
   "letterSpacing",
   "case",
+  "italic",
   "underline",
   "strike",
   "alignV",
+  "resize",
   "spaceBefore",
   "spaceAfter",
 ] as const
@@ -292,6 +294,7 @@ const askedLook = (look: PlacedLook | IntentRange): TextPatch =>
       color: look.color === undefined ? undefined : colorOf(look.color),
       tracking: look.letterSpacing,
       case: look.case,
+      italic: look.italic,
       underline: look.underline,
       strike: look.strike,
     }).filter(([, value]) => value !== undefined),
@@ -335,6 +338,7 @@ export function textOfLook(
   if (look.weight !== undefined) text = weightOn(text, look.weight, look.font, theme)
   if (look.padding !== undefined) text = { ...text, padding: sidesOf(look.padding) }
   if (look.language !== undefined) text = { ...text, language: look.language }
+  if (look.resize !== undefined) text = { ...text, resize: look.resize }
   if (look.ranges !== undefined) text = rangesOn(text, look.ranges, theme)
   return look.alignV === undefined ? text : { ...text, alignV: look.alignV }
 }

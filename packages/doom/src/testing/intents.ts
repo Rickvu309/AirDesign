@@ -211,6 +211,8 @@ const look = {
   lineHeight: numberIn(0.5, 5),
   letterSpacing: numberIn(-100, 100),
   case: fc.constantFrom("none", "upper", "lower", "title"),
+  italic: fc.boolean(),
+  resize: fc.constantFrom("widthAndHeight", "height", "fixed"),
   underline: fc.boolean(),
   strike: fc.boolean(),
   dash: fc.constantFrom("solid", "dash", "dot"),

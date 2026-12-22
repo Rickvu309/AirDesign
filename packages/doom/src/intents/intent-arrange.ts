@@ -1,6 +1,7 @@
 import { orderKeyBetween, type OrderKey } from "../model/index.js"
 import type { Intent } from "./intent-read.js"
 import { type Draft, Stop, add, fitKind, keysAfter, living, onwards, put, stop } from "./intent-draft.js"
+import { sourceBoxes } from "./intent-boxes.js"
 import { compileSet } from "./intent-set.js"
 import { moveSlides, removeSlide } from "./intent-slide.js"
 import { moveToSlide, slidePlace } from "../history/index.js"
@@ -9,10 +10,9 @@ import { sidesOf } from "./intent-look.js"
 import { defaultsOf } from "./intent-place.js"
 import type { NodeId } from "../model/index.js"
 import type { Layout } from "../model/index.js"
-import type { Doom, Node } from "../model/index.js"
+import type { Node } from "../model/index.js"
 import { boxOf, childrenOf, descendantsOf, isLaidOut, parentOf, propOf, slideOf, zeroBox } from "../model/index.js"
 import type { End } from "../model/index.js"
-import { measureWith } from "../layout/index.js"
 import {
   type Matrix,
   apply,
@@ -27,7 +27,6 @@ import {
 import { wrapRotation } from "../model/index.js"
 import { boundsOf, cornersOf, placeBoxes } from "../layout/index.js"
 import type { Box, LayoutBox, Point } from "../model/index.js"
-import { endsReached, solveLayout, unitOn, unitsAround } from "../layout/index.js"
 
 type Op<K extends Intent["op"]> = Extract<Intent, { op: K }>
 type Boxes = ReadonlyMap<NodeId, LayoutBox> | undefined
@@ -83,36 +82,6 @@ function parentIdOf(node: Node): NodeId {
 function arrangeableNode(draft: Draft, id: NodeId, field: string): Node {
   const node = living(draft, id, field)
   return arrangeable(node) ? node : stop("shape", id, field, "form", { code: "layer" })
-}
-
-export function joinedTops(doom: Doom, slide: NodeId, ids: readonly NodeId[]): ReadonlySet<NodeId> {
-  const asked = new Set(ids.flatMap((id) => unitOn(doom, slide, id) ?? []))
-  const reaching: NodeId[] = [...ids]
-  for (const node of descendantsOf(doom, slide)) {
-    const line = propOf(node, "geometry")
-    if (line?.kind !== "line" || unitOn(doom, slide, node.id) === undefined) continue
-    for (const end of [line.start, line.end]) {
-      if (!("node" in end)) continue
-      const ends = unitsAround(doom, slide, end.node)
-      if (ends.length === 0 || ends.some((unit) => asked.has(unit))) reaching.push(node.id)
-    }
-  }
-  return endsReached(doom, slide, reaching)
-}
-
-function sourceBoxes(draft: Draft, ids: readonly NodeId[]): ReadonlyMap<NodeId, Box> | undefined {
-  if (draft.reading.boxes !== undefined) return draft.reading.boxes
-  const measure = draft.reading.measure ?? measureWith({})
-  const slides = new Set<NodeId>()
-  for (const id of ids) {
-    const slide = slideOf(draft.doom, id)
-    if (slide !== undefined) slides.add(slide)
-  }
-  const solved = new Map<NodeId, Box>()
-  for (const slide of slides)
-    for (const [id, box] of solveLayout(draft.doom, slide, measure, undefined, joinedTops(draft.doom, slide, ids)))
-      solved.set(id, box)
-  return solved.size === 0 ? undefined : solved
 }
 
 function placeOnSlide(

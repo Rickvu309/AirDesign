@@ -401,6 +401,7 @@ const lookFields: LookFields & { readonly [K in LookField]: Field<unknown> } = {
   lineHeight: number(0.5, 5),
   ...wordLooks,
   ranges: rangesOf(wordLooks),
+  resize: choice(["widthAndHeight", "height", "fixed"]),
   dash: choice(["solid", "dash", "dot"]),
   fit: choice(["fill", "fit", "crop", "tile"]),
   crop: cropField,

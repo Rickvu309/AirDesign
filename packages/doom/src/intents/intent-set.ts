@@ -5,6 +5,7 @@ import type { NodeKind } from "../model/index.js"
 import { insertLinkedRun } from "../model/index.js"
 import { askedArrow, labelOfLook, layoutOf, surfaceOf, textOfLook } from "./intent-look.js"
 import { type TableGeometry, inKindTable, kindGeometry, kindRecord, ownsArt } from "../model/index.js"
+import { sourceBoxes } from "./intent-boxes.js"
 import { needsTheme } from "./intent-effects.js"
 import { laneOf, lineEnds } from "./intent-line-ends.js"
 import { defaultsOf, themeOf } from "./intent-place.js"
@@ -134,7 +135,8 @@ export function compileSet(draft: Draft, given: SetIntent): void {
     stop("shape", undefined, "insert", "needs", { code: "needs-text" })
   if (given.target.startsWith("*.")) return setEverySlide(draft, given, given.target.slice(2))
   const node = targetNode(draft, given.target)
-  const intent = kindLook(node, given)
+  const asked = kindLook(node, given)
+  const intent = asked.resize === undefined ? asked : { ...asked, box: asked.box ?? {} }
   if (node.type !== "slide" && node.type !== "frame" && node.type !== "shape")
     stop("shape", node.id, "target", "form", { code: "copyable-node" })
   fitKind("update", kindOf(node) as NodeKind, intent, node.id)
@@ -146,10 +148,11 @@ export function compileSet(draft: Draft, given: SetIntent): void {
     stop("shape", node.id, "crop", "form", { code: "crop-fit" })
   if (intent.link !== undefined && propOf(node, "text") === undefined)
     stop("shape", node.id, "link", "needs", { code: "needs-text" })
+  const measured = intent.resize === undefined ? undefined : sourceBoxes(draft, [node.id])?.get(node.id)
   const now = {
     fills: propOf(node, "fills"),
     stroke: propOf(node, "stroke"),
-    box: draft.reading.boxes?.get(node.id) ?? propOf(node, "box"),
+    box: measured ?? draft.reading.boxes?.get(node.id) ?? propOf(node, "box"),
     layout: propOf(node, "layout"),
     text: propOf(node, "text"),
     effects: propOf(node, "effects"),
@@ -167,8 +170,9 @@ export function compileSet(draft: Draft, given: SetIntent): void {
     intent.insert === undefined || current === undefined
       ? current
       : insertLinkedRun(current, intent.insert.at, intent.insert.text, intent.insert.link)
-  if (node.type === "shape" && intent.padding !== undefined && held === undefined && intent.text === undefined)
-    stop("shape", node.id, "padding", "needs", { code: "needs-text" })
+  const wordless = (["padding", "resize"] as const).find((field) => intent[field] !== undefined)
+  if (node.type === "shape" && wordless !== undefined && held === undefined && intent.text === undefined)
+    stop("shape", node.id, wordless, "needs", { code: "needs-text" })
   const worded =
     node.type !== "shape"
       ? undefined
@@ -176,12 +180,13 @@ export function compileSet(draft: Draft, given: SetIntent): void {
         ? labelOfLook(intent, held, themeOf(draft))
         : textOfLook(intent, held, "body", themeOf(draft))
   const written = worded ?? (intent.insert === undefined ? undefined : held)
-  const text = resizedBy(written ?? now.text, intent.box, now.box) ?? written
+  const text =
+    (intent.resize === undefined ? resizedBy(written ?? now.text, intent.box, now.box) : undefined) ?? written
   const layout = node.type === "frame" ? layoutOf(intent, now.layout, defaultsOf(draft).gap, node.id) : undefined
-  const asked = (["layout", "columns", "rows", "wrap", "gap", "padding", "align"] as const).find(
+  const laid = (["layout", "columns", "rows", "wrap", "gap", "padding", "align"] as const).find(
     (field) => node.type === "frame" && intent[field] !== undefined,
   )
-  if (asked !== undefined && layout === undefined) stop("shape", node.id, asked, "needs", { code: "needs-layout" })
+  if (laid !== undefined && layout === undefined) stop("shape", node.id, laid, "needs", { code: "needs-layout" })
   const shaped = geometryOf(draft, node, intent)
   const values: Values = {
     ...surfaceOf(intent, defaultsOf(draft), now, stroked, needsTheme(intent) ? themeOf(draft) : undefined),
