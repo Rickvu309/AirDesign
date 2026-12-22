@@ -93,7 +93,7 @@ get({ target: s }).problems
 
 ## Look fields
 
-Sizes are pixels on the deck's slide, 1920 by 1080 for 16:9. The `look` guide lists every field, value and limit: read it before you design.
+Sizes are pixels on the deck's slide. The `look` guide lists every field, value and limit: read it before you design.
 
 - Colours: `text`, `background`, `text2`, `background2`, `accent1` to `accent6`, `link`. Add `+1` to `+100` to lighten or `-1` to `-100` to darken (`accent1+40`), or give any `#rrggbb`.
 - `textStyle`: `display`, `bigNumber`, `title`, `heading`, `body`, `body2`, `caption`, `label`. It sets size, font, weight and spacing together, and `size`, `font`, `weight`, `lineHeight`, `letterSpacing` and `case` set them one by one. Text style fields go on the text inside a frame, never on the frame.
