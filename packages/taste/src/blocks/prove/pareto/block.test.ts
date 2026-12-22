@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { drawn } from "../../../testing/drawn-chart.js"
+import { drawn, right } from "../../../testing/drawn-chart.js"
 import { notesOf } from "../../../tree/index.js"
 
 const causes = [
@@ -40,6 +40,8 @@ describe("the pareto block", () => {
         { field: "causes", code: "block-count", note: expect.stringContaining(`${String(count)} causes`) },
       ])
       expect(chart!.problems(), String(count)).toEqual([])
+      const names = many(count).map(([name]) => chart!.at(`Cause: ${String(name)}`))
+      expect(names.slice(1).every((box, at) => box.x - right(names[at]!) > 8)).toBe(true)
     }
     expect(() => drawn("pareto", { causes: many(24) })).toThrow(expect.objectContaining({ field: "box" }))
   })
