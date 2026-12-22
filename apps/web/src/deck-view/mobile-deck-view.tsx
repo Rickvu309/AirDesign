@@ -86,11 +86,13 @@ function AiraLayout({
   chosen,
   onChoose,
   focusOnOpen,
+  now = Date.now,
 }: {
   readonly client: DoomDeck
   readonly chosen: string | null
   readonly onChoose: (slide: doom.NodeId) => void
   readonly focusOnOpen: boolean
+  readonly now?: () => number
 }) {
   const view = useSyncExternalStore(client.subscribe, client.view)
   const [working, setWorking] = useState(false)
@@ -102,7 +104,7 @@ function AiraLayout({
   const [stage, room] = useRoom("aira")
   const glow = useRef<HTMLDivElement>(null)
   useSlideArrival(glow, view, client.caught)
-  const editingRuns = useEditingNow(client, Date.now)
+  const editingRuns = useEditingNow(client, now)
   useEffect(() => {
     if (focusOnOpen) stage.current?.focus({ preventScroll: true })
   }, [focusOnOpen, stage])
