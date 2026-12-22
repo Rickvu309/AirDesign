@@ -9,7 +9,7 @@ import { geometryOf } from "@/editing/slide-geometry"
 import { agentFields, agentKinds, built, idOf, layers, reach, sample, slide, writesOf } from "@/testing/agent-reach"
 import { placement } from "@airdesign/doom/testing"
 
-const owedToAgent: readonly string[] = ["menu:detach-block"]
+const owedToAgent: readonly string[] = []
 
 const viewOnly = new Set([
   "select",

@@ -149,6 +149,7 @@ describe("the advertised schema", () => {
       "before",
       "group",
       "direction",
+      "detach",
       "fill",
       "fillStroke",
       "stroke",

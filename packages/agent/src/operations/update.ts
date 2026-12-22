@@ -13,7 +13,7 @@ const givenAsObject = 'Give props as an object of the block\'s props, such as { 
 
 export const update = defineOperation({
   name: "update",
-  fields: ["target", "props", "release", ...looks],
+  fields: ["target", "props", "release", "detach", ...looks],
   writes: true,
   example: 'update({ target: get({ target: slide }).children[0], text: "Revenue grew 12%" })',
   run: async (at, fields) => {

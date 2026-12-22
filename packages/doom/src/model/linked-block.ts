@@ -185,6 +185,9 @@ export function handWrites(fold: Doom, writes: readonly Write[]): readonly Write
     writes.flatMap((write) => (write.prop === "origin" && write.value !== null ? [write.node] : [])),
   )
   const created = new Set(writes.flatMap((write) => (write.prop === "type" ? [write.node] : [])))
+  const unlinked = new Set(
+    writes.flatMap((write) => (write.prop === "origin" && write.value === null ? [write.node] : [])),
+  )
   const told = new Set(
     writes.flatMap((write) => (cellOf(write.prop).kind === "mark" ? [`${write.node}/${write.prop}`] : [])),
   )
@@ -193,7 +196,7 @@ export function handWrites(fold: Doom, writes: readonly Write[]): readonly Write
   for (const write of writes) {
     const node = fold.nodes.get(write.node)
     const cell = cellOf(write.prop)
-    if (node === undefined || created.has(write.node) || cell.kind !== "field") continue
+    if (node === undefined || created.has(write.node) || unlinked.has(write.node) || cell.kind !== "field") continue
     const roots = rootsHolding(fold, write.node, before)
     if (roots.length === 0 || roots.some((root) => redrawn.has(root))) continue
     if (!keptByHand(cell.prop, roots[0] === write.node)) continue

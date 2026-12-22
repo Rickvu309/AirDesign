@@ -138,6 +138,10 @@ export function compileSet(draft: Draft, given: SetIntent): void {
   if (node.type !== "slide" && node.type !== "frame" && node.type !== "shape")
     stop("shape", node.id, "target", "form", { code: "copyable-node" })
   fitKind("update", kindOf(node) as NodeKind, intent, node.id)
+  if (intent.detach === true) {
+    if (propOf(node, "origin") === undefined) stop("shape", node.id, "target", "form", { code: "block-root" })
+    draft.writes.push({ node: node.id, prop: "origin", value: null })
+  }
   if (intent.crop !== undefined && intent.fit !== undefined && intent.fit !== "crop")
     stop("shape", node.id, "crop", "form", { code: "crop-fit" })
   if (intent.link !== undefined && propOf(node, "text") === undefined)

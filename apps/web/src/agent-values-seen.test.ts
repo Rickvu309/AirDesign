@@ -71,6 +71,7 @@ const seen: Readonly<Record<string, Seen>> = {
   link: { person: ["panel:link.target"] },
   clip: { person: ["gesture:frame", "gesture:tool-frame"] },
   mask: { person: ["menu:use-as-mask"] },
+  detach: { person: ["menu:detach-block", "panel:remove-auto-layout#detach"] },
   dash: { person: ["panel:border.border"] },
   fit: { declined: "Tile is an agent styling choice.", partly: ["panel:image.mode"] },
   crop: { person: ["gesture:crop-drag"] },

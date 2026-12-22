@@ -86,7 +86,7 @@ export type Intent =
       readonly after?: NodeId | null
       readonly group?: SlideGroup
     } & IntentLook)
-  | ({ readonly op: "update"; readonly target: string } & IntentLook & Named)
+  | ({ readonly op: "update"; readonly target: string; readonly detach?: boolean } & IntentLook & Named)
   | ({ readonly op: "replace"; readonly target: NodeId; readonly kind: LayerKind } & IntentLook & Named)
   | ({ readonly op: "copy" } & Targets)
   | {
@@ -432,6 +432,7 @@ const placeFields = {
   before: id(),
   group: field(groupSchema, readGroup),
   direction: choice(directions),
+  detach: flag(),
   theme: field(
     {
       type: "object",
@@ -490,7 +491,7 @@ const readInsert = (raw: unknown) =>
 
 const read = variant("op", {
   insert: readInsert,
-  update: object(pickFrom(placeFields, ["target"]), lookReaders),
+  update: object(pickFrom(placeFields, ["target"]), { ...lookReaders, ...pickFrom(placeFields, ["detach"]) }),
   replace: object({ target: readId, kind: readLayerKind }, lookReaders),
   copy: object(pickFrom(placeFields, ["targets"])),
   move: object(pickFrom(placeFields, ["targets"]), {
