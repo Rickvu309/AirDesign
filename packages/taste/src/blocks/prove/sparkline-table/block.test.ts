@@ -144,6 +144,12 @@ describe("the sparkline table", () => {
         "2 of 3 measures sit above the first group",
       ],
       [
+        { periods: months.slice(0, 2), measures: three.map((each) => ({ ...each, values: each.values.slice(0, 2) })) },
+        "periods",
+        "block-count",
+        "2 periods show a change, not a trend",
+      ],
+      [
         { periods: long, measures: three.map((each, k) => ({ ...each, values: long.map((_, at) => (at * k) % 13) })) },
         "periods",
         "block-count",

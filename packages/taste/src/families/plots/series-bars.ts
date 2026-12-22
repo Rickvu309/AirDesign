@@ -6,7 +6,7 @@ import type { LegendAnchor } from "../../parts/index.js"
 import { rampFill, rampSteps, isStrong } from "../../tree/index.js"
 import { digitsOf, shown, plotLabelHeight, valueScale, zeroAxis } from "../charts/index.js"
 
-const rules = counts({ fewest: 2, most: 8, listed: 24 })
+const rules = counts({ leastSeries: 2, fewest: 2, most: 8, listed: 24 })
 export const seriesCategories = names(
   ["North", "Central", "South"],
   { min: 1, max: rules.listed },
@@ -17,8 +17,8 @@ export const barSeries = series(
     ["Actual", [28, 18, 14]],
     ["Plan", [21, 20, 13]],
   ],
-  { min: 2, max: 4 },
-  "2 to 4 [series name, [values]] pairs, one value per category, or null if unavailable",
+  { min: 1, max: 4 },
+  "[series name, [values]] pairs, 2 to 4 reading best, one value per category, or null if unavailable",
 )
 const half = 1 / 2
 const [lightest, light, , dark, darkest] = rampSteps
@@ -116,6 +116,12 @@ export function seriesBars(
       "categories",
       "block-count",
       `${String(categories.length)} categories are more than the ${String(rules.most)} that read well with several series. Keep the ones the title is about, or split the chart.`,
+    )
+  if (series.length < rules.leastSeries)
+    advise(
+      "series",
+      "block-count",
+      "1 series leaves nothing to compare within each category. Add a series, or give the values as rows in the single variant.",
     )
   const digits = digitsOf(series.flatMap(([, values]) => values))
   const rows = categories.map((name, at) => {

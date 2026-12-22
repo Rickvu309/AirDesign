@@ -32,6 +32,21 @@ describe("grouped and stacked bars", () => {
       }
   })
 
+  it("notes a single series and draws it", () => {
+    for (const [name, variant] of [
+      ["bar", "grouped"],
+      ["bar", "stacked"],
+      ["bar", "100%"],
+      ["column", "grouped"],
+    ] as const) {
+      let chart: ReturnType<typeof drawn> | undefined
+      expect(notesOf(() => (chart = drawn(name, { variant, ...many(3, 1) })))).toEqual([
+        { field: "series", code: "block-count", note: expect.stringMatching(/^1 series/) },
+      ])
+      expect(chart!.problems(), `${name} ${variant}`).toEqual([])
+    }
+  })
+
   it("refuses for its size when the bars cannot fit, and keeps the data refusals", () => {
     const refused = (props: object, field: string) =>
       expect(() => drawn("bar", props)).toThrow(expect.objectContaining({ field }))

@@ -153,6 +153,7 @@ describe("the line block", () => {
     })
     for (const [props, field, said] of [
       [apart(2, 2, 10), "periods", "2 periods are fewer than the 6"],
+      [apart(4, 2, 10), "periods", "4 periods are fewer than the 6"],
       [apart(5, 2, 10), "periods", "5 periods are fewer than the 6"],
       [apart(6, 5, 10), "series", "5 series are more than the 4"],
       [apart(6, 8, 10), "series", "8 series are more than the 4"],
