@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Item, items, keysOf, text, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, type Item, items, keysOf, text, counts } from "../../../tree/index.js"
 import { type Child, columnFrame, gridFrame, originBox } from "../../../tree/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -23,27 +23,38 @@ const wordsIn = (said: string) =>
 
 function iconsOf(features: readonly Feature[]): readonly string[] {
   if (features.length < iconGridRules.fewest)
-    refuse("give three items or more. Set two side by side with comparison, or list them with list.")
+    advise(
+      "items",
+      "block-count",
+      `${String(features.length)} ${features.length === 1 ? "item makes" : "items make"} a thin grid; it reads best with three or more. Set two side by side with comparison, or list them with list.`,
+    )
   if (features.length > iconGridRules.most)
-    refuse(
-      `${String(features.length)} items are too many to scan. Group them, or keep the ${String(iconGridRules.most)} the point needs.`,
+    advise(
+      "items",
+      "block-count",
+      `${String(features.length)} items are more than the ${String(iconGridRules.most)} a grid scans well with. Group them, or keep those the point needs.`,
     )
   features.forEach(({ label }, at) => {
     if (label.trim() === "") refuse(`give item ${String(at + 1)} a label.`)
     if (wordsIn(label) > iconGridRules.words)
-      refuse(
-        `item ${String(at + 1)}'s label has ${String(wordsIn(label))} words. Keep a label to ${String(iconGridRules.words)} words and move the rest into its detail.`,
+      advise(
+        `items.${String(at)}.label`,
+        "block-words",
+        `item ${String(at + 1)}'s label has ${String(wordsIn(label))} words, and one reads best at ${String(iconGridRules.words)} or fewer. Move the rest into its detail.`,
       )
   })
   const icons = features.map(({ icon = "" }) => icon.trim())
   const given = icons.filter((icon) => icon !== "")
   if (given.length === 0) return icons
-  if (given.length < icons.length) refuse("give every item an icon, or none.")
+  if (given.length < icons.length)
+    advise("items", "block-form", "some items have an icon and some do not. Give every item an icon, or none.")
   const wrong = given.find((icon) => !iconName.test(icon))
   if (wrong !== undefined) refuse(`the icon ${JSON.stringify(wrong)} must be a Lucide icon name, such as truck.`)
   const families = new Set(given.map((icon) => (icon.includes("/") ? icon.slice(0, icon.indexOf("/")) : "lucide")))
-  if (families.size > 1) refuse("draw every icon from one icon family.")
-  if (new Set(given).size < given.length) refuse("give each item its own icon; one icon stands for one item.")
+  if (families.size > 1)
+    advise("items", "block-form", "the icons come from different icon families. Draw them all from one.")
+  if (new Set(given).size < given.length)
+    advise("items", "block-form", "two items share an icon, so it stands for neither. Give each item its own.")
   return icons
 }
 
@@ -110,6 +121,7 @@ export const iconGrid = defineBlock({
       const name = `Item: ${keys[at]!}`
       return shown.flatMap((piece, part) => {
         if (piece === "detail" && detail.trim() === "") return []
+        if (piece === "icon" && icons[at] === "") return []
         const content =
           piece === "icon"
             ? kit.part("icon-badge", { name: `${name} icon`, icon: icons[at]!, size: "large" })

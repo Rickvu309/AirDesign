@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest"
 import { ukMapLicence, ukRegions } from "../../../tree/index.js"
 import { drawnPart, looks } from "../../../testing/drawn-part.js"
 import { locationMap } from "./block.js"
+import { drawnWith, noted } from "../../../testing/noted.js"
 
 const look = looks[0]!
 const chars = (layer: ReturnType<ReturnType<typeof drawnPart>["layer"]>) => propOf(layer.stored, "text")?.chars
@@ -99,9 +100,15 @@ describe("location map", () => {
     expect(drawn.problems).toEqual([])
   })
 
-  it("names an alternative for more than twelve sites", () => {
-    const items = Array.from({ length: 13 }, (_, index) => [`Site ${index}`, -2.588, 51.454])
-    expect(() => draw({ items })).toThrow(/twelve|12/)
-    expect(() => draw({ items })).toThrow(/comparison/)
+  it("notes more than twelve sites and splits their key into two columns", () => {
+    const items = Array.from({ length: 14 }, (_, at) => [
+      `Site ${String(at + 1)}`,
+      -4 + (at % 5) * 1.1,
+      50.8 + Math.floor(at / 5) * 0.9,
+    ])
+    expect(noted("location-map", { items })).toEqual(drawnWith(["items", "block-count", "comparison block"]))
+    const drawn = draw({ items })
+    expect(chars(drawn.layer("Site key continued: Site 14"))).toBe("14  Site 14")
+    expect(drawn.layers.filter(({ name }) => /^Site key( continued)?$/.test(name))).toHaveLength(2)
   })
 })

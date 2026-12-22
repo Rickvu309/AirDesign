@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 
 import { BlockPropertyError } from "../../../tree/index.js"
 import { block, formats, problemRules, styles } from "../../../index.js"
+import { drawnWith, noted } from "../../../testing/noted.js"
 
 const estimate = doom.measureWith({})
 const consulting = styles.find(({ id }) => id === "consulting")!.theme
@@ -110,15 +111,16 @@ describe("the picture grid block", () => {
         }
   })
 
-  it("refuses one picture, pointing to picture with caption, and more than six, asking for the strongest six", () => {
-    expect(refusal({ tiles: tiles(1) })).toEqual({
-      field: "tiles",
-      note: expect.stringContaining("picture-with-caption"),
-    })
-    expect(refusal({ tiles: tiles(7) })).toEqual({
-      field: "tiles",
-      note: expect.stringContaining("strongest six"),
-    })
+  it("notes one picture and more than six, and draws them", () => {
+    expect(noted("picture-grid", { tiles: tiles(1) })).toEqual(
+      drawnWith(["tiles", "block-count", "picture-with-caption"]),
+    )
+    for (const count of [7, 12])
+      expect(
+        noted("picture-grid", {
+          tiles: Array.from({ length: count }, (_, at) => ({ label: `Pier ${String(at + 1)}` })),
+        }),
+      ).toEqual(drawnWith(["tiles", "block-count", `${String(count)} pictures`]))
   })
 
   it("refuses a tile without a label, naming the tile, and a blank label", () => {

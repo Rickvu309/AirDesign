@@ -1,21 +1,13 @@
-import { BlockPropertyError, filled, items, keysOf, text, counts } from "../../../tree/index.js"
-import { defineBlock, type Laid } from "../../../families/kit/index.js"
+import { advise, BlockPropertyError, filled, items, keysOf, text, counts } from "../../../tree/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 import { sourceLine } from "../../../families/charts/index.js"
 import { none } from "../../../families/tables/index.js"
 import { columnFrame, originBox } from "../../../tree/index.js"
 
-const limit = counts({ speakers: 2, fewest: 2, short: 6, wrapped: 4, lines: 2, listed: 16 })
+const limit = counts({ speakers: 2, fewest: 2, short: 6, characters: 42, listed: 16 })
 const split = "Use a transcript slide or continue the exchange in another conversation block."
 const refuse = (note: string): never => {
   throw new BlockPropertyError("turns", `conversation: ${note} ${split}`)
-}
-
-function fitTurns({ drawn }: Laid) {
-  const turns = drawn.children[1]?.children ?? []
-  const lengths = turns.map(({ children }) => children[0]?.children[1]?.text?.lines.length ?? 0)
-  if (lengths.some((lines) => lines > limit.lines)) refuse("A turn can take up to two lines.")
-  if (turns.length > limit.wrapped && lengths.some((lines) => lines > 1))
-    refuse("Keep to four turns when a message needs two lines.")
 }
 
 export const conversation = defineBlock({
@@ -49,17 +41,39 @@ export const conversation = defineBlock({
     focus: text("change", "a turn key, its exact words if it has no key, or empty"),
   },
   variants: [],
-  fit: fitTurns,
   build: ({ title, source, turns, focus }, kit) => {
-    if (turns.length < limit.fewest || turns.length > limit.short) refuse("Show two to six turns.")
+    if (turns.length === 0) refuse("Give the turns people spoke.")
+    if (turns.length < limit.fewest)
+      advise("turns", "block-count", "one turn is not an exchange. Give two or more, or use a customer quote.")
+    if (turns.length > limit.short)
+      advise(
+        "turns",
+        "block-count",
+        `${String(turns.length)} turns are more than the ${String(limit.short)} an exchange reads well with. Keep those the point needs, or continue in another conversation block.`,
+      )
     const unnamed = turns.findIndex(({ speaker }) => speaker.trim() === "")
     if (unnamed >= 0)
       refuse(
         `Name the speaker of turn ${String(unnamed + 1)}, or write a redaction marker such as [Caller] when the source withholds it.`,
       )
     const speakers = turns.map(({ speaker }) => speaker.trim())
-    if (new Set(speakers).size > limit.speakers) refuse("Show up to two speakers.")
+    const voices = new Set(speakers).size
+    if (voices > limit.speakers)
+      advise(
+        "turns",
+        "block-form",
+        `${String(voices)} speakers share two sides, so the exchange is harder to follow. Keep it to ${String(limit.speakers)}, or use a transcript slide.`,
+      )
     if (turns.some(({ words }) => words.trim() === "")) refuse("Give each turn its spoken words or a redaction marker.")
+    for (const [at, { words }] of turns.entries()) {
+      const said = [...words.trim()].length
+      if (said > limit.characters)
+        advise(
+          `turns.${String(at)}.words`,
+          "block-words",
+          `turn ${String(at + 1)} has ${String(said)} characters, and one reads best at ${String(limit.characters)} or fewer, about two lines. Cut it to what the point needs, or use a transcript slide.`,
+        )
+    }
     const identifiers = turns.map(({ words, key }) => key?.trim() || words.trim())
     const keys = keysOf(identifiers)
     const focused = identifiers.indexOf(focus.trim())

@@ -1,4 +1,14 @@
-import { BlockPropertyError, type Entry, filled, keysOf, picture, records, text, counts } from "../../../tree/index.js"
+import {
+  advise,
+  BlockPropertyError,
+  type Entry,
+  filled,
+  keysOf,
+  picture,
+  records,
+  text,
+  counts,
+} from "../../../tree/index.js"
 import { type Child, columnFrame, gridFrame, noPadding, originBox } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
@@ -14,14 +24,26 @@ const refuse = (note: string): never => {
 }
 
 function examplesOf(cards: readonly Entry[]): readonly Example[] {
-  if (cards.length < cardGridRules.fewest) refuse("give two cards or more; one example goes in picture-and-text.")
+  if (cards.length < cardGridRules.fewest)
+    advise(
+      "cards",
+      "block-count",
+      "one card has nothing beside it to compare. Give two or more, or use picture-and-text for one example.",
+    )
   if (cards.length > cardGridRules.most)
-    refuse(
-      `${String(cards.length)} cards are too many to compare. Keep the strongest six, or use picture-grid when titles alone say enough.`,
+    advise(
+      "cards",
+      "block-count",
+      `${String(cards.length)} cards are more than the ${String(cardGridRules.most)} a reader compares well. Keep the strongest, or use picture-grid when titles alone say enough.`,
     )
   return cards.map(({ picture = "", title = "", line = "" }, at) => {
     if (line.trim() === "")
-      refuse(`give card ${String(at + 1)} a line that says one thing about it; for titles alone use picture-grid.`)
+      advise(
+        `cards.${String(at)}.line`,
+        "block-form",
+        `card ${String(at + 1)} has no line. Say one thing about it, or use picture-grid for titles alone.`,
+      )
+    if (title.trim() === "") refuse(`give card ${String(at + 1)} a title.`)
     return { picture, title: title.trim(), line: line.trim() }
   })
 }
@@ -46,7 +68,9 @@ function cardOf(kit: Kit, example: Example, key: string, at: number, columns: nu
         ),
         columnFrame(`${name} words`, { sizing: { w: "fill", h: "hug" }, gap: "{space.100}", padding: inset }, [
           kit.part("header", { name: `${name} title`, text: example.title, size: "small" }),
-          kit.part("caption", { name: `${name} line`, text: example.line, size: "compact", ink: "inherit" }),
+          ...(example.line === ""
+            ? []
+            : [kit.part("caption", { name: `${name} line`, text: example.line, size: "compact", ink: "inherit" })]),
         ]),
       ],
     },
@@ -77,7 +101,10 @@ export const cardGrid = defineBlock({
   variants: [],
   build: ({ title, cards }, kit) => {
     const examples = examplesOf(cards)
-    const columns = examples.length <= cardGridRules.oneRow ? examples.length : cardGridRules.columnsInTwoRows
+    const columns =
+      examples.length <= cardGridRules.oneRow
+        ? examples.length
+        : Math.max(cardGridRules.columnsInTwoRows, Math.ceil(examples.length / 2))
     const rows = Math.ceil(examples.length / columns)
     const keys = keysOf(examples.map((example) => example.title))
     return columnFrame(

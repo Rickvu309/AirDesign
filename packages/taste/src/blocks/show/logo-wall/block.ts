@@ -1,5 +1,6 @@
 import {
   aspect,
+  advise,
   BlockPropertyError,
   type Entry,
   filled,
@@ -14,7 +15,7 @@ import type { Kit } from "../../../parts/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
-const logoWallRules = counts({ fewest: 4, most: 30, inRow: 5, listed: 40 })
+const logoWallRules = counts({ fewest: 4, most: 30, inRow: 5, roomy: 20, inCrowdedRow: 8, listed: 40 })
 const pictureRatio = aspect(1)
 type Mark = { readonly company: string; readonly picture: string; readonly ratio: number }
 
@@ -24,11 +25,16 @@ const refuse = (field: string, note: string): never => {
 
 function marksOf(logos: readonly Entry[]): readonly Mark[] {
   if (logos.length < logoWallRules.fewest)
-    refuse("logos", "give four logos or more. Name two or three in the text, or show one client in a case card.")
-  if (logos.length > logoWallRules.most)
-    refuse(
+    advise(
       "logos",
-      `${String(logos.length)} logos are too many to read. Keep the ${String(logoWallRules.most)} that matter, or split them into labelled walls.`,
+      "block-count",
+      `${String(logos.length)} ${logos.length === 1 ? "logo makes" : "logos make"} a thin wall; it reads best with four or more. Name two or three in the text, or show one client in a case card.`,
+    )
+  if (logos.length > logoWallRules.most)
+    advise(
+      "logos",
+      "block-count",
+      `${String(logos.length)} logos are more than the ${String(logoWallRules.most)} a wall reads well with. Keep those that matter, or split them into labelled walls.`,
     )
   return logos.map(({ company = "", picture = "", ratio = "" }, at) => {
     const given = ratio.trim() === "" ? pictureRatio.default : Number(ratio)
@@ -43,21 +49,26 @@ function marksOf(logos: readonly Entry[]): readonly Mark[] {
   })
 }
 
-function rowsOf(kit: Kit, marks: readonly Mark[], keys: readonly string[], most: number): readonly LayoutFrame[] {
+function rowsOf(kit: Kit, marks: readonly Mark[], keys: readonly string[], crowded: boolean): readonly LayoutFrame[] {
+  const most = crowded ? logoWallRules.inCrowdedRow : logoWallRules.inRow
   const rows = Math.ceil(marks.length / most)
   const perRow = Math.ceil(marks.length / rows)
   return Array.from({ length: rows }, (_, row) =>
     rowFrame(
       `Row ${String(row + 1)}`,
-      { sizing: { w: "hug", h: "hug" }, gap: "{gap.related}", align: "center-center" },
+      { sizing: { w: "hug", h: "hug" }, gap: crowded ? "{gap.group}" : "{gap.related}", align: "center-center" },
       marks.slice(row * perRow, (row + 1) * perRow).map(({ company, picture, ratio }, at): Child =>
-        kit.part("logo", {
-          name: `Logo: ${keys[row * perRow + at]!}`,
-          company,
-          picture,
-          ratio,
-          padding: "regular",
-        }),
+        kit.part(
+          "logo",
+          {
+            name: `Logo: ${keys[row * perRow + at]!}`,
+            company,
+            picture,
+            ratio,
+            padding: crowded ? "none" : "regular",
+          },
+          crowded ? { box: originBox(kit.number("{space.2000}"), "{sizing.logo}") } : {},
+        ),
       ),
     ),
   )
@@ -67,7 +78,7 @@ export const logoWall = defineBlock({
   name: "logo-wall",
   evidence: ["Customer, partner or investor logos"],
   purpose: "Show customers, partners or investors as logos of equal weight on an even grid.",
-  guidance: `Give four to ${String(logoWallRules.most)} logos, each with the company name and a whole, unaltered mark on a transparent background. Each logo is sized by its shape: a wide wordmark gets a little more area than a square badge, so both carry the same visual weight, at most five to a row. A logo without a picture shows the company's name. Give the version of each logo made for a light background. On a dark style every logo sits on its own light tile. Name the relationship in the title, such as customers, partners or investors. If the wall needs more than ten new pictures, insert the first ten and add up to ten per execute call. On each update keep the existing logos with their stored picture hashes from \`origin.props.logos\`. For more than thirty, keep the ones that matter or split them into labelled walls.`,
+  guidance: `Give four to ${String(logoWallRules.most)} logos, each with the company name and a whole, unaltered mark on a transparent background. Each logo is sized by its shape: a wide wordmark gets a little more area than a square badge, so both carry the same visual weight, five to a row, or eight smaller ones past twenty. A logo without a picture shows the company's name. Give the version of each logo made for a light background. On a dark style every logo sits on its own light tile. Name the relationship in the title, such as customers, partners or investors. If the wall needs more than ten new pictures, insert the first ten and add up to ten per execute call. On each update keep the existing logos with their stored picture hashes from \`origin.props.logos\`. For more than thirty, keep the ones that matter or split them into labelled walls.`,
   layout: "grid",
   minimum: { w: "{sizing.logoWall.minimum.w}" },
   partBindings: {
@@ -96,7 +107,7 @@ export const logoWall = defineBlock({
         ].map((company) => ({ company })),
         { min: 1, max: logoWallRules.listed },
       ),
-      type: `${String(logoWallRules.fewest)} to ${String(logoWallRules.most)} logo records with company, picture and ratio. Split the wall if it exceeds the slide body. Use an HTTPS address or a deck asset hash for picture, or give only company for a text mark. With a picture, give ratio as its width over height from 0.1 to 20 in text, such as "3.4"`,
+      type: `up to ${String(logoWallRules.listed)} logo records, ${String(logoWallRules.fewest)} to ${String(logoWallRules.most)} reading best, with company, picture and ratio. Split the wall if it exceeds the slide body. Use an HTTPS address or a deck asset hash for picture, or give only company for a text mark. With a picture, give ratio as its width over height from 0.1 to 20 in text, such as "3.4"`,
     },
   },
   variants: [],
@@ -110,8 +121,12 @@ export const logoWall = defineBlock({
         ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),
         columnFrame(
           "Logos",
-          { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}", align: "top-center" },
-          rowsOf(kit, marks, keys, logoWallRules.inRow),
+          {
+            sizing: { w: "fill", h: "hug" },
+            gap: marks.length > logoWallRules.roomy ? "{gap.group}" : "{gap.related}",
+            align: "top-center",
+          },
+          rowsOf(kit, marks, keys, marks.length > logoWallRules.roomy),
         ),
       ],
     )

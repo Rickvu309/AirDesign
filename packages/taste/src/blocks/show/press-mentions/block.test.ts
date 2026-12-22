@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, blocks, formats, problemRules, styles } from "../../../index.js"
+import { drawnWith, noted } from "../../../testing/noted.js"
 
 const estimate = doom.measureWith({})
 const neutral = styles.find(({ id }) => id === "neutral")!.theme
@@ -72,11 +73,20 @@ describe("the press mentions", () => {
     expect(two.get("Mention: Paper 2")!.box.x).toBeGreaterThan(two.get("Mention: Paper 1")!.box.x)
   })
 
-  it("refuses fewer than three or more than eight mentions, and a line past 23 words", () => {
-    expect(refusal({ mentions: mentions(2) })).toMatch(/three mentions or more/)
-    expect(refusal({ mentions: mentions(9) })).toMatch(/too many to read/)
-    expect(refusal({ mentions: [...mentions(2), { publication: "Long", line: "word ".repeat(24) }] })).toMatch(
-      /24 words/,
+  it("notes few or many mentions and a long line, and draws them", () => {
+    for (const count of [1, 2, 9, 10])
+      expect(noted("press-mentions", { mentions: mentions(count) })).toEqual(
+        drawnWith(["mentions", "block-count", `${String(count)} mention`]),
+      )
+    expect(
+      noted("press-mentions", { mentions: [...mentions(2), { publication: "Long", line: "word ".repeat(24) }] }),
+    ).toEqual(drawnWith(["mentions.2.line", "block-words", "24 words"]))
+    expect(refusal({ mentions: mentions(17) })).toMatch(/needs \d+ px of height/)
+  })
+
+  it("refuses a masthead ratio that is not a width over a height", () => {
+    expect(refusal({ mentions: [...mentions(3), { publication: "Odd", line: "A line.", ratio: "wide" }] })).toMatch(
+      /ratio as its width/,
     )
   })
 })

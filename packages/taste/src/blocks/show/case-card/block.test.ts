@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, blocks, formats, problemRules, styles } from "../../../index.js"
+import { drawnWith, noted } from "../../../testing/noted.js"
 
 const estimate = doom.measureWith({})
 const neutral = styles.find(({ id }) => id === "neutral")!.theme
@@ -91,12 +92,24 @@ describe("the case card", () => {
     expect(layers.get(`Case: ${one!} figure`)!.box.y).toBe(layers.get(`Case: ${two!} figure`)!.box.y)
   })
 
-  it("refuses a third case, a result with no figure or no measure, a long account of the work and a nameless client", () => {
-    expect(refusal({ cases: [story, story, story] })).toMatch(/one or two cases/)
-    expect(refusal({ cases: [{ ...story, figure: "Much faster" }] })).toMatch(/as a figure/)
+  it("refuses a case with no figure, a figure with no measure and a nameless client", () => {
     expect(refusal({ cases: [{ ...story, result: "" }] })).toMatch(/what case 1's figure measures/)
-    expect(refusal({ cases: [{ ...story, did: "word ".repeat(24) }] })).toMatch(/24 words/)
-    const { client: _client, ...nameless } = story
+    const { figure: _, ...unfigured } = story
+    expect(refusal({ cases: [unfigured] })).toMatch(/give case 1 its result as a figure/)
+    const { client: __, ...nameless } = story
     expect(refusal({ cases: [nameless] })).toMatch(/name case 1's client/)
+  })
+
+  it("notes more than two cases, a result in words and a long account of the work, and draws them", () => {
+    for (const count of [3, 4])
+      expect(noted("case-card", { cases: Array.from({ length: count }, () => story) })).toEqual(
+        drawnWith(["cases", "block-count", `${String(count)} cases`]),
+      )
+    expect(noted("case-card", { cases: [{ ...story, figure: "Much faster" }] })).toEqual(
+      drawnWith(["cases.0.figure", "block-form", "no number"]),
+    )
+    expect(noted("case-card", { cases: [{ ...story, did: "word ".repeat(24) }] })).toEqual(
+      drawnWith(["cases.0.did", "block-words", "24 words"]),
+    )
   })
 })

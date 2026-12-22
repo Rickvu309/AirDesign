@@ -1,4 +1,5 @@
 import {
+  advise,
   BlockPropertyError,
   type Entry,
   choice,
@@ -24,14 +25,17 @@ const refuse = (note: string): never => {
 
 function membersOf(people: readonly Entry[]): readonly Member[] {
   if (people.length < teamRules.fewest)
-    refuse("give two people or more. One person, with room for facts, goes in a profile.")
+    advise("people", "block-count", "one person makes a thin grid. Use a profile, which has room for facts.")
   if (people.length > teamRules.most)
-    refuse(
-      `${String(people.length)} people are too many to recognise. Show the ${String(teamRules.most)} who lead, and list the rest by name in a table or the presenter notes.`,
+    advise(
+      "people",
+      "block-count",
+      `${String(people.length)} people are more than the ${String(teamRules.most)} an audience recognises. Show those who lead, and list the rest by name in a table or the presenter notes.`,
     )
   return people.map(({ name = "", role = "", detail = "", picture = "" }, at) => {
+    if (name.trim() === "") refuse(`give person ${String(at + 1)} a name.`)
     if (role.trim() === "")
-      refuse(`give ${name.trim() || `person ${String(at + 1)}`} a role: what they do on this work.`)
+      advise(`people.${String(at)}.role`, "block-form", `${name.trim()} has no role. Say what they do on this work.`)
     return { name: name.trim(), role: role.trim(), detail: detail.trim(), picture }
   })
 }
@@ -57,12 +61,16 @@ function personOf(
         personMark(kit, `${name} photo`, member.name, size, member.picture, face),
         columnFrame(`${name} words`, { sizing: { w: "fill", h: "hug" }, gap: "{space.050}", align: "top-center" }, [
           kit.part("header", { name: `${name} name`, text: member.name, size: "smaller", align: "center" }),
-          kit.part("label", {
-            name: `${name} role`,
-            text: member.role,
-            size: "caption",
-            align: "center",
-          }),
+          ...(member.role === ""
+            ? []
+            : [
+                kit.part("label", {
+                  name: `${name} role`,
+                  text: member.role,
+                  size: "caption",
+                  align: "center",
+                }),
+              ]),
           ...(member.detail === ""
             ? []
             : [

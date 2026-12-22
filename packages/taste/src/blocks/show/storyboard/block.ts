@@ -1,7 +1,7 @@
-import { BlockPropertyError, filled, keysOf, picture, records, text, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, filled, keysOf, picture, records, text, counts } from "../../../tree/index.js"
 import { type LayoutFrame, columnFrame, gridFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-const rules = counts({ fewest: 2, most: 6, columns: 3, points: 2 })
+const rules = counts({ fewest: 2, most: 6, listed: 12, twoRows: 8, mostRows: 3, columns: 3, points: 2 })
 const sample = [
   { caption: "Concrete armour breaks the storm tide" },
   { caption: "Next, the salt marsh soaks it up" },
@@ -10,8 +10,8 @@ const sample = [
 ]
 
 const scenesProperty = records({ picture: picture(), caption: text("") }, sample, {
-  min: rules.fewest,
-  max: rules.most,
+  min: 1,
+  max: rules.listed,
 })
 
 export const storyboard = defineBlock({
@@ -24,11 +24,25 @@ export const storyboard = defineBlock({
   minimum: { w: "{sizing.storyboard.minimum.w}", h: "{sizing.storyboard.minimum.h}" },
   props: {
     title: filled("A storm tide meets the coast's four defences"),
-    scenes: { ...scenesProperty, type: `${scenesProperty.type}. Split longer sequences across storyboard blocks` },
+    scenes: {
+      ...scenesProperty,
+      type: `${scenesProperty.type}. ${String(rules.fewest)} to ${String(rules.most)} scenes read best. Split longer sequences across storyboard blocks`,
+    },
   },
   variants: [],
   build: ({ title, scenes }, kit) => {
-    const columns = scenes.length <= rules.columns ? scenes.length : Math.ceil(scenes.length / 2)
+    if (scenes.length < rules.fewest)
+      advise("scenes", "block-count", "one scene shows no path. Give two or more, or use picture-with-caption.")
+    if (scenes.length > rules.most)
+      advise(
+        "scenes",
+        "block-count",
+        `${String(scenes.length)} scenes are more than the ${String(rules.most)} one storyboard reads well with. Split the sequence across storyboard blocks.`,
+      )
+    const columns =
+      scenes.length <= rules.columns
+        ? scenes.length
+        : Math.ceil(scenes.length / (scenes.length > rules.twoRows ? rules.mostRows : 2))
     const gutter =
       columns === rules.columns ? "{layout.region.storyboard.trioGap}" : "{layout.region.storyboard.pairGap}"
     const tracks = Array.from({ length: columns * 2 - 1 }, (_, at) => (at % 2 === 0 ? { fr: 1 } : ("hug" as const)))
@@ -49,8 +63,14 @@ export const storyboard = defineBlock({
         .split("\n")
         .map((line) => line.trim())
         .filter(Boolean)
-      if (points.length === 0 || points.length > rules.points)
+      if (points.length === 0)
         throw new BlockPropertyError("scenes", `Give scene ${String(at + 1)} a short caption or two short points.`)
+      if (points.length > rules.points)
+        advise(
+          `scenes.${String(at)}.caption`,
+          "block-words",
+          `scene ${String(at + 1)} has ${String(points.length)} points, and a caption reads best with ${String(rules.points)} or fewer. Keep one event to a scene.`,
+        )
       return { picture, caption: points.join("\n"), name, number: at + 1 }
     })
     const rows = Array.from({ length: Math.ceil(numbered.length / columns) }, (_, row): LayoutFrame => {

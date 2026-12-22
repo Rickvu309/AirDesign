@@ -5,6 +5,7 @@ import { block, formats, styles } from "../../../index.js"
 import type { Layer } from "../../../testing/layers.js"
 import { figurePanels } from "./testing/measure.js"
 import { refusal } from "../../../testing/refusal.js"
+import { drawnWith, noted } from "../../../testing/noted.js"
 
 const { theme } = styles[0]!
 const [wide, standard] = formats
@@ -56,11 +57,8 @@ describe("figure panels", () => {
     },
   )
 
-  it("refuses too few or too many panels and names another layout", () => {
-    expect(refusal("figure-panels", { panels: panels.slice(0, 1) })).toMatchObject({
-      field: "panels",
-      message: expect.stringContaining("annotated-picture"),
-    })
+  it("refuses no panels, more than its letters and more than the slide holds", () => {
+    expect(refusal("figure-panels", { panels: [] })).toMatchObject({ field: "panels" })
     expect(refusal("figure-panels", { panels })).toMatchObject({
       field: "panels",
       message: expect.stringContaining("Split"),
@@ -68,11 +66,16 @@ describe("figure panels", () => {
     expect(() => draw(5, standard!.size)).toThrow(/four panels.*Split/)
   })
 
-  it("requires both the caption and a picture or a reason for its absence", () => {
-    expect(refusal("figure-panels", { panels: [{}, panels[1]] })).toMatchObject({
-      field: "panels",
-      message: expect.stringContaining("caption for panel A"),
-    })
+  it("notes one panel and a panel with no caption, and draws them", () => {
+    expect(noted("figure-panels", { panels: panels.slice(0, 1) })).toEqual(
+      drawnWith(["panels", "block-count", "annotated-picture"]),
+    )
+    expect(noted("figure-panels", { panels: [{ picture: "a".repeat(64) }, panels[1]] })).toEqual(
+      drawnWith(["panels.0.caption", "block-form", "panel A has no caption"]),
+    )
+  })
+
+  it("requires a picture or a reason for its absence", () => {
     expect(refusal("figure-panels", { panels: [{ caption: "View of the study area." }, panels[1]] })).toMatchObject({
       field: "panels",
       message: expect.stringContaining("picture for panel A"),

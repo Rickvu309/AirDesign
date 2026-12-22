@@ -18,12 +18,6 @@ describe("code-block", () => {
     expect(note.box.y).toBeGreaterThanOrEqual(focus.box.y)
     expect(note.box.y + note.box.h).toBeLessThanOrEqual(focus.box.y + focus.box.h)
   })
-
-  it("refuses more than twelve lines and lines beyond eighty characters", () => {
-    const insert = (code: string) => block("code-block", { code, notes: [] }, deck)
-    expect(() => insert(Array(13).fill("step();").join("\n"))).toThrow(/appendix/u)
-    expect(() => insert("x".repeat(81))).toThrow(/80 characters/u)
-  })
 })
 
 describe("disclaimer", () => {

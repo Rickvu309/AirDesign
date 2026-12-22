@@ -1,4 +1,5 @@
 import {
+  advise,
   BlockPropertyError,
   type Property,
   choice,
@@ -6,6 +7,7 @@ import {
   originBox,
   plotFrame,
   text,
+  counts,
 } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -193,6 +195,8 @@ const layer = (
   })
 }
 
+const rules = counts({ held: 480 })
+
 export const balloon = defineBlock({
   name: "balloon",
   evidence: ["A clip or a sequence of scenes"],
@@ -233,12 +237,20 @@ export const balloon = defineBlock({
     for (const [field, value] of [
       ["text", words],
       ["then", then],
-    ] as const)
-      if ([...value].length > letteringFacts.mostCharacters)
+    ] as const) {
+      const held = [...value].length
+      if (held > rules.held)
         throw new BlockPropertyError(
           field,
-          `balloon: a balloon holds up to ${String(letteringFacts.mostCharacters)} characters and this has ${String([...value].length)}. Split the words into two balloons.`,
+          `balloon: a balloon holds up to ${String(rules.held)} characters and this has ${String(held)}. Split the words into two balloons.`,
         )
+      if (held > letteringFacts.mostCharacters)
+        advise(
+          field,
+          "block-words",
+          `the words take ${String(held)} characters, and a balloon reads best at ${String(letteringFacts.mostCharacters)} or fewer. Split them into two balloons.`,
+        )
+    }
     const look = lookOf(kit)
     const stress = [stressOf(words), stressOf(then)]
     const ask = {

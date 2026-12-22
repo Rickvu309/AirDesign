@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Entry, filled, keysOf, records, text, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, type Entry, filled, keysOf, records, text, counts } from "../../../tree/index.js"
 import { type Child, columnFrame, gridFrame, originBox } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
@@ -24,19 +24,28 @@ const counted = (words: string) => words.split(/\s+/).filter((word) => /\p{L}|\p
 
 function casesOf(given: readonly Entry[]): readonly Case[] {
   if (given.length > caseCardRules.most)
-    refuse("show one or two cases. Put more in a table of cases, or give each its own slide.")
+    advise(
+      "cases",
+      "block-count",
+      `${String(given.length)} cases are more than the ${String(caseCardRules.most)} that read well side by side. Put them in a table, or give each its own slide.`,
+    )
   return given.map(({ client = "", did = "", figure = "", result = "", note = "" }, at) => {
     const n = String(at + 1)
     if (client.trim() === "")
       refuse(`name case ${n}'s client, or describe it by sector, region and size when it is confidential.`)
+    if (figure.trim() === "") refuse(`give case ${n} its result as a figure, such as −38%.`)
     if (!figured.test(figure))
-      refuse(
-        `case ${n} needs its result as a figure, such as −38%. A result without a figure belongs in a customer quote.`,
+      advise(
+        `cases.${String(at)}.figure`,
+        "block-form",
+        `case ${n}'s result has no number in it. Give a figure, such as −38%, or put the case in a customer quote.`,
       )
     if (result.trim() === "") refuse(`say what case ${n}'s figure measures, against what and over what period.`)
     if (counted(did) > caseCardRules.mostWords)
-      refuse(
-        `case ${n} says what was done in ${String(counted(did))} words. Cut it to ${String(caseCardRules.mostWords)} words or fewer and keep the rest for the presenter notes.`,
+      advise(
+        `cases.${String(at)}.did`,
+        "block-words",
+        `case ${n} says what was done in ${String(counted(did))} words, and it reads best at ${String(caseCardRules.mostWords)} or fewer. Cut it, and keep the rest for the presenter notes.`,
       )
     return { client: client.trim(), did: did.trim(), figure: figure.trim(), result: result.trim(), note: note.trim() }
   })

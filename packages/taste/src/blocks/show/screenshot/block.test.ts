@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 
 import { block, blocks, formats, problemRules, styles } from "../../../index.js"
 import { sampleOf } from "../../../testing/samples.js"
+import { drawnWith, noted } from "../../../testing/noted.js"
 
 type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 
@@ -97,12 +98,14 @@ describe("the screenshot block", () => {
     expect(blocks().find(({ name }) => name === "screenshot")!.minimum).toEqual({ w: 820, h: 520 })
   })
 
-  it("refuses a third callout and a callout longer than a few words, saying what to do instead", () => {
-    const three = [0.2, 0.5, 0.8].map((x) => ({ text: "Saved", x, y: 0.5 }))
-    expect(() => placed({ callouts: three })).toThrow(/up to 2 .*zoom a crop of the detail instead/)
-    expect(() => placed({ callouts: [{ text: "Every edit is saved to the server", x: 0.5, y: 0.5 }] })).toThrow(
-      /callout 1 runs to 33 characters.*move a longer note into the text beside the screen/,
+  it("notes more than two callouts and a long one, and draws them until they collide or leave the screen", () => {
+    const spread = [0.2, 0.4, 0.6, 0.8].map((y) => ({ text: "Saved", x: 0.2, y }))
+    expect(noted("screenshot", { callouts: spread })).toEqual(drawnWith(["callouts", "block-count", "4 callouts"]))
+    expect(noted("screenshot", { callouts: [{ text: "Every edit is saved to the server", x: 0.2, y: 0.5 }] })).toEqual(
+      drawnWith(["callouts.0.text", "block-words", "33 characters"]),
     )
+    expect(() => placed({ callouts: spread.map((each) => ({ ...each, y: 0.5 })) })).toThrow(/overlaps/)
+    expect(() => placed({ callouts: [{ text: "word ".repeat(12).trim(), x: 0.2, y: 0.5 }] })).toThrow(/no room beside/)
   })
 
   it("keeps the outline with a neutral screen when no picture is given", () => {

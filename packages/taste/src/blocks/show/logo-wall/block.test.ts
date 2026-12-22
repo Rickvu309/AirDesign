@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 
 import { block, blocks, formats, problemRules, styles } from "../../../index.js"
 import { sampleOf } from "../../../testing/samples.js"
+import { drawnWith, noted } from "../../../testing/noted.js"
 
 const estimate = doom.measureWith({})
 const neutral = styles.find(({ id }) => id === "neutral")!.theme
@@ -83,11 +84,21 @@ describe("the logo wall", () => {
     )
   })
 
-  it("refuses fewer than four logos, more than thirty, and a ratio that is not a width over a height", () => {
-    expect(refusal({ logos: logos(3) })).toMatch(/four logos or more/)
-    expect(refusal({ logos: logos(31) })).toMatch(/too many to read/)
+  it("refuses a ratio that is not a width over a height, and a ratio without its picture", () => {
     expect(refusal({ logos: [...logos(3), { company: "Odd", picture: mark, ratio: "wide" }] })).toMatch(
       /ratio as its width/,
     )
+    expect(refusal({ logos: [...logos(3), { company: "Odd", ratio: "2" }] })).toMatch(/a ratio but no picture/)
+  })
+
+  it("notes fewer than four logos and more than thirty, and draws them in smaller slots past twenty", () => {
+    expect(noted("logo-wall", { logos: logos(30) })).toEqual(drawnWith())
+    for (const count of [1, 3, 31, 40])
+      expect(noted("logo-wall", { logos: logos(count) })).toEqual(
+        drawnWith(["logos", "block-count", `${String(count)} logo`]),
+      )
+    const slot = (count: number) => drawn({ logos: logos(count) }).layers.get("Logo: Firm 1")!.box
+    expect(slot(21).w).toBeLessThan(slot(20).w)
+    expect(slot(21).h).toBeLessThan(slot(20).h)
   })
 })

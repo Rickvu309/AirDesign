@@ -1,4 +1,5 @@
 import {
+  advise,
   BlockPropertyError,
   choice,
   type Entry,
@@ -26,11 +27,16 @@ type Shape = "rectangle" | "rounded"
 
 function counted(tiles: readonly Entry[]) {
   if (tiles.length < tileRules.fewest)
-    throw new BlockPropertyError("tiles", "picture-grid: give two pictures or more; use picture-with-caption for one.")
-  if (tiles.length > tileRules.most)
-    throw new BlockPropertyError(
+    advise(
       "tiles",
-      `picture-grid: ${String(tiles.length)} pictures are too many to compare at a glance. Keep the strongest six, or split the set across slides.`,
+      "block-count",
+      "one picture has nothing beside it to compare. Give two or more, or use picture-with-caption.",
+    )
+  if (tiles.length > tileRules.most)
+    advise(
+      "tiles",
+      "block-count",
+      `${String(tiles.length)} pictures are more than the ${String(tileRules.most)} a reader compares at a glance. Keep the strongest, or split the set across slides.`,
     )
   const unlabelled = tiles.findIndex(({ label }) => label === undefined)
   if (unlabelled !== -1)
@@ -100,12 +106,15 @@ export const pictureGrid = defineBlock({
   variants: [],
   build: ({ title, tiles: given, shape }, kit) => {
     const shown = counted(given)
-    const columns = shown.length <= tileRules.oneRow ? shown.length : tileRules.columnsInTwoRows
+    const columns =
+      shown.length <= tileRules.oneRow
+        ? shown.length
+        : Math.max(tileRules.columnsInTwoRows, Math.ceil(shown.length / 2))
     const keys = keysOf(shown.map(({ label = "" }) => label))
     const rows = Array.from({ length: Math.ceil(shown.length / columns) }, (_, at) =>
       row(shown.slice(at * columns, (at + 1) * columns), keys, at * columns, columns, shape, kit),
     )
-    const tall = shown.length === tileRules.fewest || rows.length > 1
+    const tall = shown.length <= tileRules.fewest || rows.length > 1
     return columnFrame(
       "Picture grid",
       {
