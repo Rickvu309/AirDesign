@@ -1,4 +1,4 @@
-import type * as doom from "@airdesign/doom"
+import * as doom from "@airdesign/doom"
 
 type Box = Pick<doom.Box, "x" | "y" | "w" | "h">
 
@@ -71,13 +71,6 @@ export function normalizeDegrees(degrees: number): number {
   return wrapped === 0 || wrapped === 360 ? 0 : wrapped
 }
 
-export function turned(point: Point, degrees: number): Point {
-  const radians = (degrees * Math.PI) / 180
-  const cos = Math.cos(radians)
-  const sin = Math.sin(radians)
-  return { x: point.x * cos - point.y * sin, y: point.x * sin + point.y * cos }
-}
-
 function gripSigns(grip: ResizeGrip): { readonly sx: -1 | 0 | 1; readonly sy: -1 | 0 | 1 } {
   const sx = grip.includes("left") ? -1 : grip.includes("right") ? 1 : 0
   const sy = grip.includes("top") ? -1 : grip.includes("bottom") ? 1 : 0
@@ -86,41 +79,20 @@ function gripSigns(grip: ResizeGrip): { readonly sx: -1 | 0 | 1; readonly sy: -1
 
 type Size = { readonly w: number; readonly h: number }
 
-export type Limits = {
-  readonly minW?: number
-  readonly maxW?: number
-  readonly minH?: number
-  readonly maxH?: number
-}
-
-const heldSide = (size: number, least = 0, most = Infinity) => Math.max(Math.min(size, most), least, 0)
-
-function heldScale(scale: Point, size: Size, limits: Limits, keepRatio: boolean): Point {
-  const bound = (limit: number | undefined, side: number, otherwise: number) =>
-    limit === undefined || side <= 0 ? otherwise : limit / side
-  const leastX = bound(limits.minW, size.w, 0)
-  const leastY = bound(limits.minH, size.h, 0)
-  const mostX = bound(limits.maxW, size.w, Infinity)
-  const mostY = bound(limits.maxH, size.h, Infinity)
-  if (!keepRatio) return { x: heldSide(scale.x, leastX, mostX), y: heldSide(scale.y, leastY, mostY) }
-  const uniform = heldSide(scale.x, Math.max(leastX, leastY), Math.min(mostX, mostY))
-  return { x: uniform, y: uniform }
-}
-
 function constrainedSize(
   start: Box,
   freeW: number,
   freeH: number,
   sx: -1 | 0 | 1,
   sy: -1 | 0 | 1,
-  limits: Limits,
+  limits: doom.Limits,
 ): Size {
   if (start.w <= 0 || start.h <= 0) return { w: freeW, h: freeH }
   const across = freeW / start.w
   const down = freeH / start.h
   const chosen =
     sx !== 0 && sy !== 0 ? (Math.abs(across - 1) >= Math.abs(down - 1) ? across : down) : sx !== 0 ? across : down
-  const { x: scale } = heldScale({ x: chosen, y: chosen }, start, limits, true)
+  const { x: scale } = doom.heldScale({ x: chosen, y: chosen }, start, limits, true)
   return { w: Math.round(start.w * scale), h: Math.round(start.h * scale) }
 }
 
@@ -131,22 +103,22 @@ export function resizeBox(
   dy: number,
   modifiers: ResizeModifiers,
   rotation = 0,
-  limits: Limits = {},
+  limits: doom.Limits = {},
 ): Box {
-  const own = rotation === 0 ? { x: dx, y: dy } : turned({ x: dx, y: dy }, -rotation)
+  const own = rotation === 0 ? { x: dx, y: dy } : doom.turned({ x: dx, y: dy }, -rotation)
   const ldx = Math.round(own.x)
   const ldy = Math.round(own.y)
   const { sx, sy } = gripSigns(grip)
   const factor = modifiers.fromCenter ? 2 : 1
-  const freeW = sx === 0 ? start.w : heldSide(start.w + sx * ldx * factor, limits.minW, limits.maxW)
-  const freeH = sy === 0 ? start.h : heldSide(start.h + sy * ldy * factor, limits.minH, limits.maxH)
+  const freeW = sx === 0 ? start.w : doom.heldSide(start.w + sx * ldx * factor, limits.minW, limits.maxW)
+  const freeH = sy === 0 ? start.h : doom.heldSide(start.h + sy * ldy * factor, limits.minH, limits.maxH)
   const { w, h } = modifiers.keepRatio ? constrainedSize(start, freeW, freeH, sx, sy, limits) : { w: freeW, h: freeH }
   const ax = modifiers.fromCenter ? 0 : -sx
   const ay = modifiers.fromCenter ? 0 : -sy
   const oldAnchor = { x: (ax * start.w) / 2, y: (ay * start.h) / 2 }
   const newAnchor = { x: (ax * w) / 2, y: (ay * h) / 2 }
-  const kept = rotation === 0 ? oldAnchor : turned(oldAnchor, rotation)
-  const next = rotation === 0 ? newAnchor : turned(newAnchor, rotation)
+  const kept = rotation === 0 ? oldAnchor : doom.turned(oldAnchor, rotation)
+  const next = rotation === 0 ? newAnchor : doom.turned(newAnchor, rotation)
   return {
     x: Math.round(start.x + start.w / 2 + kept.x - next.x - w / 2),
     y: Math.round(start.y + start.h / 2 + kept.y - next.y - h / 2),
@@ -177,17 +149,6 @@ export function selectionFrame<K>(layers: ReadonlyMap<K, RotatedLayer>): Box | n
   return { x: left, y: top, w: right - left, h: bottom - top }
 }
 
-export type Hold = { readonly limits: Limits; readonly keepRatio: boolean; readonly anchor: Point }
-
-export function heldBox(box: Box, rotation: number, center: Point, scale: Point, hold: Hold): Box {
-  const kept = heldScale(scale, box, hold.limits, hold.keepRatio)
-  const w = Math.max(Math.round(box.w * kept.x), 0)
-  const h = Math.max(Math.round(box.h * kept.y), 0)
-  const own = turned(hold.anchor, -rotation)
-  const shift = turned({ x: (own.x * (box.w * scale.x - w)) / 2, y: (own.y * (box.h * scale.y - h)) / 2 }, rotation)
-  return { x: Math.round(center.x + shift.x - w / 2), y: Math.round(center.y + shift.y - h / 2), w, h }
-}
-
 export function anchorOf(grip: ResizeGrip, fromCenter: boolean): Point {
   if (fromCenter) return { x: 0, y: 0 }
   const { sx, sy } = gripSigns(grip)
@@ -195,7 +156,7 @@ export function anchorOf(grip: ResizeGrip, fromCenter: boolean): Point {
 }
 
 export function resizeSelection<K>(
-  starts: ReadonlyMap<K, RotatedLayer & { readonly limits?: Limits }>,
+  starts: ReadonlyMap<K, RotatedLayer & { readonly limits?: doom.Limits }>,
   grip: ResizeGrip,
   dx: number,
   dy: number,
@@ -217,7 +178,7 @@ export function resizeSelection<K>(
       x: nextFrame.x + (box.x + box.w / 2 - startFrame.x) * scaleX,
       y: nextFrame.y + (box.y + box.h / 2 - startFrame.y) * scaleY,
     }
-    boxes.set(id, heldBox(box, rotation, center, scale, { limits, keepRatio: modifiers.keepRatio, anchor }))
+    boxes.set(id, doom.heldBox(box, rotation, center, scale, { limits, keepRatio: modifiers.keepRatio, anchor }))
   }
   return { frame: nextFrame, boxes }
 }

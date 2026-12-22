@@ -1,13 +1,15 @@
 dependencies: [packages/doom/src/model]
 enforce_folder_privacy: true
 public: [index.ts]
-max_public_names: 84
+max_public_names: 101
 max_lines: 7490
 door:
   index.ts:
     arrowhead.ts: [Arrowhead, arrowhead, isCardinality]
     bake-layout.ts: [bakeLayout, bakeTextLayers]
     graph-routes.ts: [laneRoom]
+    group-scale.ts: [Limits, Scaling, groupWrites, heldBox, heldScale, heldSide, limitsOf, turned]
+    layout-node.ts: [isGroup]
     layout-arrowheads.ts: [PlacedArrowhead, arrowLabelClearance, placeArrowheads]
     layout-line-crossing.ts: [StrokeRoute, barCrosses, routeAxisAt, routeCrosses, strokeCrosses, strokeRoute]
     layout-tally.ts: [spend, Tally, wasStopped]

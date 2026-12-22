@@ -1,1 +1,1 @@
-- `group({ targets, layout?, clip?, ...look })` wraps layers in a new frame and returns its id. `ungroup({ target })` dissolves one.
+- `group({ targets, layout?, clip?, ...look })` wraps layers in a new frame and returns its id. A new `box` scales a group with its layers. `ungroup({ target })` dissolves one.

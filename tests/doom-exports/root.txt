@@ -45,6 +45,7 @@ Layer
 LayerPositions
 Layout
 LayoutProblem
+Limits
 ListedRun
 Matrix
 Measure
@@ -94,6 +95,7 @@ RevisionKey
 Rgb
 RunEdit
 RunTurn
+Scaling
 Secrets
 Sides
 Site
@@ -183,10 +185,14 @@ fontSamples
 freedEnds
 freedTops
 graphemes
+groupWrites
 grownTree
 handOf
 hasDeck
 healWrites
+heldBox
+heldScale
+heldSide
 holdsLineEnd
 holdsText
 identityMatrix
@@ -199,6 +205,7 @@ intentWrites
 intentsSchema
 invertMatrix
 isCardinality
+isGroup
 isInstanceFault
 isLaidOut
 isLive
@@ -213,6 +220,7 @@ layoutProblems
 leaks
 leavingRoots
 limits
+limitsOf
 lineArrowheads
 lineIcon
 liveClone
@@ -350,6 +358,7 @@ textToMarkdown
 themeVariables
 tinted
 touchedSlides
+turned
 undo
 unfittedBox
 uniformAlign
