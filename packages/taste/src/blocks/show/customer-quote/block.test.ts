@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, blocks, formats, problemRules, style, styles } from "../../../index.js"
+import { notesOf } from "../../../tree/index.js"
 
 const estimate = doom.measureWith({})
 const least = blocks().find(({ name }) => name === "customer-quote")!.minimum.w
@@ -81,17 +82,25 @@ describe("the customer quote", () => {
     expect(layers.has("Company")).toBe(false)
   })
 
-  it("refuses several quotes, a quote past 43 words, and a photo or logo without the person and company, naming the field", () => {
-    expect(refusal({ words: "“We ship faster.” “And we spend less.”" })).toMatchObject({
-      field: "words",
-      message: expect.stringContaining("quote wall"),
-    })
-    expect(refusal({ words: Array.from({ length: 44 }, () => "word").join(" ") })).toMatchObject({
-      field: "words",
-      message: expect.stringContaining("ellipsis"),
-    })
+  it("refuses words on two lines and a photo or logo without the person and company, naming the field", () => {
     expect(refusal({ words: "One line.\nAnother line." })).toMatchObject({ field: "words" })
     expect(refusal({ person: "", picture: photo })).toMatchObject({ field: "picture" })
     expect(refusal({ company: "", logo: mark })).toMatchObject({ field: "logo" })
+  })
+
+  it("notes several quotes and a quote past 43 words, and draws them", () => {
+    expect(notesOf(() => drawn({}))).toEqual([])
+    let quote: ReturnType<typeof drawn> | undefined
+    expect(notesOf(() => (quote = drawn({ words: "“We ship faster.” “And we spend less.”" })))).toEqual([
+      { field: "words", code: "block-form", note: expect.stringContaining("quote wall") },
+    ])
+    expect(quote!.problems).toEqual([])
+    for (const count of [44, 60, 80]) {
+      const words = Array.from({ length: count }, (_, at) => (at % 3 === 0 ? "closing" : "faster")).join(" ")
+      expect(notesOf(() => (quote = drawn({ words })))).toEqual([
+        { field: "words", code: "block-words", note: expect.stringContaining(`${String(count)} words`) },
+      ])
+      expect(quote!.problems, String(count)).toEqual([])
+    }
   })
 })

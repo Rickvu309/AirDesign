@@ -17,12 +17,12 @@ type Whole = { readonly parts: readonly Part[]; readonly note: string }
 export function wholeOf(
   block: string,
   rows: readonly Row[],
-  { most, order, other }: { readonly most: number; readonly order: "ranked" | "given"; readonly other: string },
+  { most, order, other = "" }: { readonly most?: number; readonly order: "ranked" | "given"; readonly other?: string },
 ): Whole {
-  if (rows.length < 2 || rows.length > most)
+  if (rows.length < 2 || (most !== undefined && rows.length > most))
     throw new BlockPropertyError(
       "parts",
-      `${block}: give 2 to ${String(most)} parts; ${rows.length < 2 ? "one part against the rest is a share-box" : other}`,
+      `${block}: give ${most === undefined ? "2 or more" : `2 to ${String(most)}`} parts; ${rows.length < 2 ? "one part against the rest is a share-box" : other}`,
     )
   if (rows.some(([, value]) => value === null || value <= 0 || value > fixedFacts.percentPerWhole))
     throw new BlockPropertyError(
@@ -40,7 +40,7 @@ export function wholeOf(
   let start = 0
   const parts = ordered(rows, order).map(([name, value]) => {
     const share = value! / total
-    const part = { name, share, printed: shown(value!, digits, "%"), from: start, to: start + share }
+    const part = { name, share, printed: shown(value!, digits, "%"), from: start, to: Math.min(1, start + share) }
     start += share
     return part
   })

@@ -1,6 +1,8 @@
+import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { accent, bottom, centre, drawn, middle, right } from "../../../testing/drawn-chart.js"
+import { notesOf } from "../../../tree/index.js"
 
 const turn = Math.PI * 2
 const parts = [
@@ -126,10 +128,8 @@ describe("the pie block", () => {
     expect(chart.text("Name: Retail").spans.at(-1)!.bold).toBeUndefined()
   })
 
-  it("refuses one part, six parts, shares that are not one whole, a missing share and similar parts", () => {
-    expect(() => drawn("pie", { parts: [["All", 100]], focus: "" })).toThrow(/pie: give 2 to 5 parts; one part/)
-    const six = ["A", "B", "C", "D", "E", "F"].map((name, k) => [name, k === 0 ? 50 : 10])
-    expect(() => drawn("pie", { parts: six, focus: "" })).toThrow(/pie: give 2 to 5 parts; combine the smallest/)
+  it("refuses one part, shares that are not one whole, a missing share and an unknown focus", () => {
+    expect(() => drawn("pie", { parts: [["All", 100]], focus: "" })).toThrow(/pie: give 2 or more parts; one part/)
     expect(() =>
       drawn("pie", {
         parts: [
@@ -146,16 +146,37 @@ describe("the pie block", () => {
         ],
       }),
     ).toThrow(/name an unknown share "Not stated"/)
-    expect(() =>
-      drawn("pie", {
-        parts: [
-          ["North", 34],
-          ["South", 33],
-          ["West", 33],
-        ],
-        focus: "",
-      }),
-    ).toThrow(/pie: the parts are of similar size; compare them in a bar block/)
     expect(() => drawn("pie", { focus: "Hardware" })).toThrow(/pie: focus must be "" or one of/)
+  })
+
+  it("notes more than five parts and parts of similar size, and draws them", () => {
+    expect(notesOf(() => drawn("pie", {}))).toEqual([])
+    for (const count of [6, 9, 12]) {
+      const small = Math.floor(60 / (count - 1))
+      const many = Array.from({ length: count }, (_, k) => [
+        `Region ${String(k + 1)}`,
+        k === 0 ? 100 - small * (count - 1) : small,
+      ])
+      let chart: ReturnType<typeof drawn> | undefined
+      expect(notesOf(() => (chart = drawn("pie", { parts: many, focus: "" })))).toEqual([
+        { field: "parts", code: "block-count", note: expect.stringMatching(/^\d+ parts are more than the 5/) },
+      ])
+      expect(chart!.problems(), String(count)).toEqual([])
+      const shades = many.map(([name]) => chart!.fill(`Slice: ${String(name)}`))
+      expect(
+        shades.slice(1).every((shade, k) => !doom.sameValue(shade, shades[k])),
+        String(count),
+      ).toBe(true)
+    }
+    const even = [
+      ["North", 34],
+      ["South", 33],
+      ["West", 33],
+    ]
+    let chart: ReturnType<typeof drawn> | undefined
+    expect(notesOf(() => (chart = drawn("pie", { parts: even, focus: "" })))).toEqual([
+      { field: "parts", code: "block-form", note: expect.stringContaining("bar block") },
+    ])
+    expect(chart!.problems()).toEqual([])
   })
 })

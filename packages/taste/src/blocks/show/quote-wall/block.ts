@@ -1,11 +1,21 @@
-import { BlockPropertyError, type Entry, filled, keysOf, picture, records, text, counts } from "../../../tree/index.js"
+import {
+  advise,
+  BlockPropertyError,
+  type Entry,
+  filled,
+  keysOf,
+  picture,
+  records,
+  text,
+  counts,
+} from "../../../tree/index.js"
 import { type Child, columnFrame, gridFrame, originBox } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { sourceLine } from "../../../families/charts/index.js"
 
-export const quoteWallRules = counts({ fewest: 3, most: 9, mostWords: 33, square: 4, columns: 3, listed: 12 })
+export const quoteWallRules = counts({ fewest: 3, most: 9, mostWords: 33, square: 4, columns: 3, rows: 3, listed: 12 })
 type Voice = { readonly words: string; readonly person: string; readonly role: string; readonly picture: string }
 
 const refuse = (note: string): never => {
@@ -16,17 +26,27 @@ const counted = (words: string) => words.split(/\s+/).filter((word) => /\p{L}|\p
 
 function voicesOf(quotes: readonly Entry[]): readonly Voice[] {
   if (quotes.length < quoteWallRules.fewest)
-    refuse("give three quotes or more. One or two voices go in a customer quote each.")
+    advise(
+      "quotes",
+      "block-count",
+      `${String(quotes.length)} quotes make a thin wall; it reads best with three or more. One or two voices go in a customer quote each.`,
+    )
   if (quotes.length > quoteWallRules.most)
-    refuse(`${String(quotes.length)} quotes are too many to read. Keep the strongest ${String(quoteWallRules.most)}.`)
+    advise(
+      "quotes",
+      "block-count",
+      `${String(quotes.length)} quotes are more than the ${String(quoteWallRules.most)} a wall reads well with. Keep the strongest.`,
+    )
   const voices = quotes.map(({ words = "", person = "", role = "", picture = "" }, at) => {
     const said = words.trim()
     const n = String(at + 1)
     if (person.trim() === "" && role.trim() === "")
       refuse(`name who said quote ${n}, as a person, a role or a group. An unattributed quote is not a voice.`)
     if (counted(said) > quoteWallRules.mostWords)
-      refuse(
-        `quote ${n} has ${String(counted(said))} words. Cut it to the sentence that makes the point, at most ${String(quoteWallRules.mostWords)} words, with an ellipsis (…) for any gap.`,
+      advise(
+        `quotes.${String(at)}.words`,
+        "block-words",
+        `quote ${n} has ${String(counted(said))} words, and a wall reads best at ${String(quoteWallRules.mostWords)} or fewer each. Cut it to the sentence that makes the point, with an ellipsis (…) for any gap.`,
       )
     if (picture !== "" && person.trim() === "")
       refuse(`a photo needs the name of the person quoted; quote ${n} has none.`)
@@ -34,7 +54,11 @@ function voicesOf(quotes: readonly Entry[]): readonly Voice[] {
   })
   const pictured = voices.filter(({ picture }) => picture !== "").length
   if (pictured > 0 && pictured < voices.length)
-    refuse("give every quote a photo of its speaker, or none, so no card has a gap.")
+    advise(
+      "quotes",
+      "block-form",
+      "some quotes have a photo and some do not. Give every quote a photo of its speaker, or none.",
+    )
   return voices
 }
 
@@ -118,14 +142,17 @@ export const quoteWall = defineBlock({
         ],
         { min: 1, max: quoteWallRules.listed },
       ),
-      type: `${String(quoteWallRules.fewest)} to ${String(quoteWallRules.most)} quote records. Put up to ${String(quoteWallRules.mostWords)} words in the words field and attribute each quote with person or role. Give a picture and a named person for every quote, or omit all pictures`,
+      type: `up to ${String(quoteWallRules.listed)} quote records, ${String(quoteWallRules.fewest)} to ${String(quoteWallRules.most)} reading best. Put up to ${String(quoteWallRules.mostWords)} words in the words field and attribute each quote with person or role. Give a picture and a named person for every quote, or omit all pictures`,
     },
     source: text("", 'the interviews behind the quotes, or "" when the material names none'),
   },
   variants: [],
   build: ({ title, quotes, source }, kit) => {
     const voices = voicesOf(quotes)
-    const columns = voices.length === quoteWallRules.square ? 2 : quoteWallRules.columns
+    const columns =
+      voices.length === quoteWallRules.square
+        ? 2
+        : Math.max(quoteWallRules.columns, Math.ceil(voices.length / quoteWallRules.rows))
     const rows = Math.ceil(voices.length / columns)
     const keys = keysOf(voices.map(({ person, role }) => person || role))
     return columnFrame(

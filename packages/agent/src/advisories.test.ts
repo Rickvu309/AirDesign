@@ -179,3 +179,43 @@ describe("the last check reads past the first ten faults", () => {
     )
   })
 })
+
+describe("a block's taste note is advice, and the block draws", () => {
+  const seven = [
+    ["Cloud", 40],
+    ["Licences", 16],
+    ["Services", 12],
+    ["Support", 10],
+    ["Training", 9],
+    ["Hardware", 8],
+    ["Other", 5],
+  ]
+
+  it("lands a seven-part pie and a six-figure strip, and names each block and field in findings", async () => {
+    const figures = Array.from({ length: 6 }, (_, at) => ({
+      figure: `${String(at + 2)}%`,
+      label: `Region ${String(at + 1)}`,
+    }))
+    const { made, found } =
+      await built(`insert({ parent: s, kind: "block", block: "pie", parts: ${JSON.stringify(seven)} })
+insert({ parent: s, kind: "block", block: "stat-strip", figures: ${JSON.stringify(figures)}, box: { x: 120, y: 900, w: 1680, h: 120 } })`)
+    expect(made.ok, JSON.stringify(made)).toBe(true)
+    expect(made.problems ?? [], JSON.stringify(made.problems)).toEqual([])
+    const notes = (found.advisories ?? []).filter(({ code }) => code === "block-count").map(({ note }) => note)
+    expect(notes, JSON.stringify(found)).toEqual([
+      expect.stringContaining("pie parts: 7 parts are more than the 5 a pie reads well with"),
+      expect.stringContaining("stat-strip figures: 6 figures are more than the 5 a strip reads well with"),
+    ])
+  })
+
+  it("answers the same note when a block is drawn apart", async () => {
+    const run = agent()
+    const { deck } = await run("createDeck()")
+    const apart = (await run(`findings({ kind: "block", block: "pie", parts: ${JSON.stringify(seven)} })`, deck))
+      .result as Found
+    expect(
+      apart.advisories?.map(({ code }) => code),
+      JSON.stringify(apart),
+    ).toContain("block-count")
+  })
+})

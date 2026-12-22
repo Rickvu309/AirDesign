@@ -1,4 +1,12 @@
-import { BlockPropertyError, type Item, items, keysOf, text, counts as itemCounts } from "../../../tree/index.js"
+import {
+  advise,
+  BlockPropertyError,
+  type Item,
+  items,
+  keysOf,
+  text,
+  counts as itemCounts,
+} from "../../../tree/index.js"
 import { type Child, gridFrame, noPadding, originBox } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { sourceLine } from "../../../families/charts/index.js"
@@ -50,14 +58,16 @@ export const statStrip = defineBlock({
   forms,
   build: ({ figures, focus }, kit, form) => {
     if (figures.length < counts.fewest)
-      throw new BlockPropertyError(
+      advise(
         "figures",
-        "stat-strip: give three to five figures of equal weight. For one headline figure use the kpi block, and for two put them side by side with comparison.",
+        "block-count",
+        `${String(figures.length)} figures make a thin strip; it reads best with ${String(counts.fewest)} to ${String(counts.most)}. For one headline figure use the kpi block, and for two put them side by side with comparison.`,
       )
     if (figures.length > counts.most)
-      throw new BlockPropertyError(
+      advise(
         "figures",
-        "stat-strip: show at most five figures. Keep the five that carry the message, or split them into two named strips; a longer list belongs in a table.",
+        "block-count",
+        `${String(figures.length)} figures are more than the ${String(counts.most)} a strip reads well with. Keep the ${String(counts.most)} that carry the message, or split them into two named strips; a longer list belongs in a table.`,
       )
     if (focus !== "" && !figures.some(({ label }) => label === focus))
       throw new BlockPropertyError(

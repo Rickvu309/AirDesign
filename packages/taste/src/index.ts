@@ -1,4 +1,5 @@
-export { BlockPropertyError, callBudgetsFrom, CallBudgetError } from "./tree/index.js"
+export { BlockPropertyError, blockNoteCodes, callBudgetsFrom, CallBudgetError } from "./tree/index.js"
+export { blockNotes, type BlockAdvisory } from "./block-notes.js"
 export {
   block,
   blockOf,
