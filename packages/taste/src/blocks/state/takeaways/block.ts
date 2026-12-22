@@ -130,6 +130,7 @@ export const takeaways = defineBlock({
         `${String(points.length)} points with support crowd the slide; past ${String(counts.withSupport)}, takeaways read best as leads only. Empty every support, or keep ${String(counts.withSupport)} points.`,
       )
     const keys = keysOf(points.map(({ lead }) => lead))
+    const heading = title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title.trim() })]
     const rows = points.map(({ lead, support }, at) =>
       kit.part(
         "rule",
@@ -154,7 +155,7 @@ export const takeaways = defineBlock({
       "Takeaways",
       { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.group}" },
       [
-        ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title.trim() })]),
+        ...heading,
         ...(split
           ? [
               rowFrame("Columns", { sizing: { w: "fill", h: "hug" }, gap: "{gap.section}" }, [

@@ -58,6 +58,7 @@ export const references = defineBlock({
         )
     })
     const keys = keysOf(entries)
+    const heading = kit.part("label", { name: "Bibliography heading", text: "References", size: "small" })
     const citations = entries.map((entry, index) => {
       const number = startAt + index
       const key = keys[index]!
@@ -95,7 +96,7 @@ export const references = defineBlock({
             gap: "{space.350}",
           },
           [
-            kit.part("label", { name: "Bibliography heading", text: "References", size: "small" }),
+            heading,
             ...(split
               ? [
                   rowFrame("Columns", { sizing: { w: "fill", h: "hug" }, gap: "{gap.section}" }, [
