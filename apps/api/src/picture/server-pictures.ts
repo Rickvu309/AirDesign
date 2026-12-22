@@ -7,10 +7,11 @@ import { readStoredPicture, screenshotBytes, type ExportFormat, type StoredPictu
 import * as doom from "@airdesign/doom"
 
 import type { FontSource } from "../platform/font-source.js"
-import type { Asked, FromPainter, Made, ToPainter } from "./picture-wire.js"
+import type { Asked, FromPainter, Made, SheetJob, ToPainter } from "./picture-wire.js"
 
 export const pictureLimits = {
   ms: 5_000,
+  startMs: 15_000,
   exportMsPerSlide: 2_000,
   heapMb: 512,
   memoryMb: 1_024,
@@ -58,8 +59,8 @@ type Halt = "busy" | "lost" | { readonly heavy: string }
 
 type Work = {
   readonly account: string
-  readonly fold: doom.Doom
-  readonly sources: PictureSources
+  readonly fold?: doom.Doom
+  readonly sources?: PictureSources
   readonly ms: number
   readonly job: (id: number, sent: { readonly fold?: unknown }) => ToPainter
   readonly done: (made: Made) => void
@@ -111,6 +112,7 @@ function residentMb(pid: number | undefined): number | undefined {
 
 export class ServerPictures {
   private child: ChildProcess | undefined
+  private ready = false
   private replies: Promise<void> = Promise.resolve()
   private sent: doom.Doom | undefined
   private running: { readonly job: Job; readonly stop: () => void } | undefined
@@ -172,6 +174,24 @@ export class ServerPictures {
         job: (id, sent) => ({ export: { id, ...sent, format, slides } }),
         done: (made) => resolve(exportMade(made)),
         halt: (why) => resolve(exportHalted(why)),
+      }),
+    )
+  }
+
+  sheet({
+    account,
+    tiles,
+    size,
+    bytes,
+  }: Omit<SheetJob, "id"> & { readonly account: string }): Promise<string | undefined> {
+    if (this.full(account)) return Promise.resolve(undefined)
+    return new Promise((resolve) =>
+      this.queue({
+        account,
+        ms: this.limits.ms,
+        job: (id) => ({ sheet: { id, tiles, size, bytes } }),
+        done: (made) => resolve("data" in made ? made.data : undefined),
+        halt: () => resolve(undefined),
       }),
     )
   }
@@ -242,6 +262,7 @@ export class ServerPictures {
   }
 
   private start(): ChildProcess {
+    this.ready = false
     const child = fork(fileURLToPath(this.file), [String(this.limits.memoryMb)], {
       execArgv: [
         ...(fromSource ? ["--import", sourceHooks] : []),
@@ -261,8 +282,14 @@ export class ServerPictures {
       writeFileSync(`/proc/${String(child.pid)}/oom_score_adj`, "1000")
     } catch {}
     child.on("message", (message: FromPainter) => {
+      if (this.child !== child) return
+      if ("ready" in message) {
+        this.ready = true
+        if (this.running !== undefined) this.begin(child, this.running.job)
+        return
+      }
       const running = this.running
-      if (running === undefined || this.child !== child) return
+      if (running === undefined) return
       if ("done" in message) {
         if (message.done === running.job.id) this.end(running.job, () => running.job.done(message.made))
         return
@@ -308,7 +335,8 @@ export class ServerPictures {
       })
   }
 
-  private async asked(sources: PictureSources, question: Asked): Promise<unknown> {
+  private async asked(sources: PictureSources | undefined, question: Asked): Promise<unknown> {
+    if (sources === undefined) throw new Error("asked")
     if (question.kind === "family") return sources.fonts.family(question.name)
     if (question.kind === "file") {
       const bytes = await sources.fonts.file(question.name, question.file)
@@ -335,15 +363,18 @@ export class ServerPictures {
       return
     }
     this.child = child
-    const current = job
-    const deadline = setTimeout(
-      () => this.drop({ heavy: `painting took over ${counted(current.ms / 1000)} s` }),
-      current.ms,
-    )
-    this.running = { job: current, stop: () => clearTimeout(deadline) }
-    const fold = this.sent === current.fold ? {} : { fold: doom.foldToJson(current.fold) }
-    this.sent = current.fold
-    child.send(current.job(current.id, fold))
+    if (this.ready) return this.begin(child, job)
+    const loading = setTimeout(() => this.drop("lost"), this.limits.startMs)
+    this.running = { job, stop: () => clearTimeout(loading) }
+  }
+
+  private begin(child: ChildProcess, job: Job): void {
+    this.running?.stop()
+    const deadline = setTimeout(() => this.drop({ heavy: `painting took over ${counted(job.ms / 1000)} s` }), job.ms)
+    this.running = { job, stop: () => clearTimeout(deadline) }
+    const fold = job.fold === undefined || this.sent === job.fold ? {} : { fold: doom.foldToJson(job.fold) }
+    if (job.fold !== undefined) this.sent = job.fold
+    child.send(job.job(job.id, fold))
   }
 
   private next(): Job | undefined {

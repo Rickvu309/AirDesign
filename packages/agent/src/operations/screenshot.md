@@ -1,1 +1,2 @@
 - `screenshot({ target, width?, limit? })` shows the slide holding `target` once the edit lands, up to 4 a call, or `limit` up to 10; `width` 320-1920, default 1280.
+- `screenshot()` adds the whole deck on numbered contact sheets, up to 25 slides a sheet; `width` and `limit` apply only with a `target`.

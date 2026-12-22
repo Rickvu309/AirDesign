@@ -1,16 +1,17 @@
 import { readFileSync } from "node:fs"
 import { createRequire } from "node:module"
+import { fileURLToPath } from "node:url"
 
 import { exportBaseName, pngName, pngSize, type ExportFormat } from "@airdesign/catalog/export-file"
 import * as doom from "@airdesign/doom"
 import { loadSubsetter, writePdf } from "@airdesign/pdf"
 import type { PptxSlide } from "@airdesign/pptx"
-import { type Canvas, createCanvas } from "@napi-rs/canvas"
+import { type Canvas, createCanvas, GlobalFonts, loadImage } from "@napi-rs/canvas"
 import { zipSync } from "fflate"
 
 import { loadMeasure } from "../platform/bake-measure.js"
 import { decodePicture } from "./picture-decode.js"
-import type { Asked, ExportJob, FromPainter, Made, PaintJob, ToPainter } from "./picture-wire.js"
+import type { Asked, ExportJob, FromPainter, Made, PaintJob, SheetJob, ToPainter } from "./picture-wire.js"
 
 const require = createRequire(import.meta.url)
 const memoryBytes = Number(process.argv[2]) * 1_048_576
@@ -229,6 +230,44 @@ async function exported(job: ExportJob): Promise<Made> {
   return files[job.format]({ fold, deck, slides: painted, pdf, numbers, count: all.length })
 }
 
+const sheetLook = { area: 90_000, columns: 5, gap: 24, band: 36, numbers: 22, qualities: [80, 65, 50] } as const
+const geist = new URL("../../fonts/Geist[wght].ttf", import.meta.url)
+let numbersFont: ReturnType<typeof GlobalFonts.registerFromPath> | undefined
+
+async function sheet(job: SheetJob): Promise<Made> {
+  numbersFont ??= GlobalFonts.registerFromPath(fileURLToPath(geist))
+  const { gap, band } = sheetLook
+  const scale = Math.sqrt(sheetLook.area / (job.size.w * job.size.h))
+  const width = Math.max(1, Math.round(job.size.w * scale))
+  const height = Math.max(1, Math.round(job.size.h * scale))
+  const columns = Math.min(sheetLook.columns, job.tiles.length)
+  const rows = Math.ceil(job.tiles.length / columns)
+  const canvas = createCanvas(gap + columns * (width + gap), gap + rows * (band + height + gap))
+  const context = canvas.getContext("2d")
+  context.fillStyle = "gainsboro"
+  context.fillRect(0, 0, canvas.width, canvas.height)
+  context.font = `${String(sheetLook.numbers)}px Geist`
+  context.textBaseline = "middle"
+  context.imageSmoothingQuality = "high"
+  for (const [at, tile] of job.tiles.entries()) {
+    const x = gap + (at % columns) * (width + gap)
+    const y = gap + Math.floor(at / columns) * (band + height + gap)
+    context.fillStyle = "dimgray"
+    context.fillText(String(tile.number), x, y + band / 2)
+    const image =
+      tile.data === undefined ? undefined : await loadImage(Buffer.from(tile.data, "base64")).catch(() => undefined)
+    if (image === undefined) {
+      context.fillStyle = "silver"
+      context.fillRect(x, y + band, width, height)
+    } else context.drawImage(image, x, y + band, width, height)
+  }
+  for (const quality of sheetLook.qualities) {
+    const data = canvas.toBuffer("image/jpeg", quality).toString("base64")
+    if (data.length <= job.bytes) return { data }
+  }
+  return { failure: "bytes" }
+}
+
 process.on("disconnect", () => process.exit(0))
 
 process.on("message", (message: ToPainter) => {
@@ -239,10 +278,13 @@ process.on("message", (message: ToPainter) => {
     else waiting?.resolve(message.value)
     return
   }
-  const { id } = "job" in message ? message.job : message.export
-  const made = "job" in message ? paint(message.job) : exported(message.export)
+  const { id } = "job" in message ? message.job : "sheet" in message ? message.sheet : message.export
+  const made =
+    "job" in message ? paint(message.job) : "sheet" in message ? sheet(message.sheet) : exported(message.export)
   made.then(
     (done) => send({ done: id, made: done }),
     () => send({ done: id, made: { failure: "failed" } }),
   )
 })
+
+send({ ready: true })

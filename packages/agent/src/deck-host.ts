@@ -52,6 +52,8 @@ type Exported =
   | { readonly ok: true; readonly url: string; readonly expires: string; readonly file: string; readonly bytes: number }
   | { readonly ok: false; readonly note: string }
 
+export type SheetTile = { readonly number: number; readonly shot: string | undefined }
+
 export type UndoHost = Pick<DeckHost, "open" | "edit" | "run" | "positionsAt" | "measure"> & {
   readonly undoRevs: (deck: DeckId, agent: string) => Promise<ReadonlySet<doom.Rev>>
 }
@@ -181,5 +183,9 @@ export type DeckHost = {
     width?: number,
   ) => Promise<ReadonlyMap<doom.NodeId, SlideShot> | "no painter">
   readonly exportDeck?: (deck: DeckId, fold: doom.Doom, ask: ExportAsk) => Promise<Exported>
+  readonly sheet?: (
+    size: { readonly w: number; readonly h: number },
+    tiles: readonly SheetTile[],
+  ) => Promise<string | undefined>
   readonly truth?: Truth
 }

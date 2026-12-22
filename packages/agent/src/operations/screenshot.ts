@@ -10,6 +10,10 @@ export const screenshot = defineOperation({
   fields: ["target", "width", "limit"],
   example: "screenshot({ target: slide })",
   run: (at, { target, width, limit }) => {
+    if (target === undefined) {
+      at.sheet()
+      return
+    }
     const slide = doom.slideOf(at.view, at.node(target, "target").id)
     const native = doom.deckOf(at.view).size.w
     const usual = Math.min(screenshotWidths.usual, native)

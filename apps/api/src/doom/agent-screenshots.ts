@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto"
 
 import type { DeckHost, SlideShot } from "@airdesign/agent"
-import { screenshotWidths, type StoredPicture } from "@airdesign/catalog"
+import { screenshotWidths, sheetBytes, type StoredPicture } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import type { PictureSources } from "../picture/server-pictures.js"
@@ -48,9 +48,11 @@ export function deckPainter({
       return view === "busy" ? undefined : view
     }
     const sources = { fonts, asset }
-    const painted = await Promise.all(
-      unsent.map(({ slide, key }) =>
-        shots.pictures.paint({
+    const server = new Map<doom.NodeId, SlideShot>()
+    for (const { slide, key } of unsent)
+      server.set(
+        slide,
+        await shots.pictures.paint({
           account: email,
           key: `${deck}:${key}:${String(pixels)}`,
           fold,
@@ -58,9 +60,17 @@ export function deckPainter({
           width: pixels,
           sources,
         }),
-      ),
-    )
-    const server = new Map(unsent.map(({ slide }, at) => [slide, painted[at]!]))
+      )
     return new Map(keys.map(({ slide }) => [slide, tab.get(slide) ?? server.get(slide)!]))
   }
+}
+
+export function deckSheet(shots: DeckScreenshots, email: string): NonNullable<DeckHost["sheet"]> {
+  return (size, tiles) =>
+    shots.pictures.sheet({
+      account: email,
+      size,
+      tiles: tiles.map(({ number, shot }) => (shot === undefined ? { number } : { number, data: shot })),
+      bytes: sheetBytes,
+    })
 }
