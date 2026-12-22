@@ -27,7 +27,10 @@ export type IntentBox = { readonly x: Px; readonly y: Px; readonly w: Px; readon
 export type IntentRange = {
   readonly find: string
   readonly nth?: number
-} & Pick<IntentLook, "color" | "size" | "font" | "weight" | "letterSpacing" | "case" | "underline" | "strike"> & {
+} & Pick<
+  IntentLook,
+  "color" | "size" | "font" | "weight" | "letterSpacing" | "case" | "italic" | "underline" | "strike"
+> & {
     readonly align?: Para["align"]
   }
 export type IntentLook = {
@@ -50,6 +53,7 @@ export type IntentLook = {
   readonly ranges?: readonly IntentRange[]
   readonly language?: string
   readonly textStyle?: TextStyleName
+  readonly resize?: "widthAndHeight" | "height" | "fixed"
   readonly align?: "left" | "center" | "right" | "justify" | Align9
   readonly layout?: "row" | "column" | "grid" | "none"
   readonly columns?: IntentTracks
@@ -77,6 +81,7 @@ export type IntentLook = {
   readonly lineHeight?: number
   readonly letterSpacing?: Px
   readonly case?: "none" | "upper" | "lower" | "title"
+  readonly italic?: boolean
   readonly underline?: boolean
   readonly strike?: boolean
   readonly dash?: "solid" | "dash" | "dot"

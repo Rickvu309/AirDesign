@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 import type { Intent } from "../intents/index.js"
 import { readIntent } from "../intents/index.js"
 import { compileIntent } from "../intents/index.js"
-import { agentDeck, build, minter, started } from "../testing/agent-fixtures.js"
+import { agentDeck, build, compiled, minter, started } from "../testing/agent-fixtures.js"
 import { propOf, textToMarkdown } from "../model/index.js"
 import type { Doom, Text } from "../model/index.js"
 import { ids, land, revOf, sampleDeck, textOf } from "../testing/sample-deck.js"
@@ -220,5 +220,66 @@ describe("ranges: an agent sets what a person sets on selected words", () => {
     expect(
       compileIntent(agentDeck(), set(ids.card, { ranges: [{ find: "Up", size: 40 }] }), minter(), placement, starts),
     ).toMatchObject({ refused: "shape", field: "ranges" })
+  })
+})
+
+describe("italic: an agent turns it on and off for the whole layer, as the panel does", () => {
+  it("sets italic on every word, clears it with false, and keeps every other look", () => {
+    const styled = build(agentDeck(), set(ids.title, { size: 40, ranges: [{ find: "Rev", color: "accent1" }] }))
+    const on = build(styled, set(ids.title, { italic: true }))
+    expect(textToMarkdown(textAt(on))).toBe("*Revenue*")
+    const off = build(on, set(ids.title, { italic: false }))
+    expect(textToMarkdown(textAt(off))).toBe("Revenue")
+    expect(textAt(off).spans).toMatchObject([
+      { end: 3, size: 40, color: { var: "accent1" } },
+      { end: 7, size: 40 },
+    ])
+  })
+
+  it("sets italic on one word", () => {
+    const doom = build(agentDeck(), set(ids.title, { text: "Up a lot", ranges: [{ find: "lot", italic: true }] }))
+    expect(textToMarkdown(textAt(doom))).toBe("Up a *lot*")
+  })
+})
+
+describe("resize: an agent sets how a text's box follows its words", () => {
+  it("sets auto width, auto height and fixed, in any order", () => {
+    let doom = agentDeck()
+    for (const resize of ["widthAndHeight", "height", "fixed", "height"]) {
+      doom = build(doom, set(ids.title, { resize }))
+      expect(textAt(doom).resize).toBe(resize)
+    }
+  })
+
+  it("wins over the resize a box alone implies", () => {
+    const boxed = set(ids.title, { resize: "height", box: { w: 300, h: 400 } })
+    expect(textAt(build(agentDeck(), boxed)).resize).toBe("height")
+  })
+
+  it("fixes the box at the size the words have on the slide, not at an older stored one", () => {
+    const shown = { ...propOf(agentDeck().nodes.get(ids.title)!, "box")!, h: 432 }
+    const writes = compileIntent(agentDeck(), set(ids.title, { resize: "fixed" }), minter(), placement, starts, {
+      boxes: new Map([[ids.title, shown]]),
+    })
+    expect(writes).toContainEqual(expect.objectContaining({ prop: "box", value: shown }))
+  })
+
+  it("makes a new text auto width", () => {
+    const writes = compiled(agentDeck(), {
+      op: "insert",
+      kind: "text",
+      parent: ids.slide,
+      text: "Q3",
+      resize: "widthAndHeight",
+      box: { x: 0, y: 0, w: 400, h: 60 },
+    })
+    expect(writes.find((write) => write.prop === "text")?.value).toMatchObject({ resize: "widthAndHeight" })
+  })
+
+  it("refuses a layer with no text", () => {
+    expect(compileIntent(agentDeck(), set(ids.card, { resize: "height" }), minter(), placement, starts)).toMatchObject({
+      refused: "shape",
+      field: "resize",
+    })
   })
 })

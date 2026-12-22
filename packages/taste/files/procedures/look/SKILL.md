@@ -14,7 +14,7 @@ This is the whole surface. Every field below is yours to set on any layer, with 
 - `path`: the paint fields, the text fields, `d`, `fillStroke`.
 - `frame`: the paint fields, `layout`, `columns`, `rows`, `wrap`, `gap`, `padding`, `align`, `clip`.
 - `picture`: the paint fields, `shape`, `fit`, `crop`, `recolor`.
-- `line`: `stroke`, `strokeWidth`, `radius`, `dash`, `arrow`, `startArrow`, `from`, `to`, `route`, `lane`, `gap`, `labelAt`, and for its label `text`, `ranges`, `textStyle`, `align`, `color`, `size`, `font`, `weight`, `lineHeight`, `letterSpacing`, `case`, `underline`, `strike`.
+- `line`: `stroke`, `strokeWidth`, `radius`, `dash`, `arrow`, `startArrow`, `from`, `to`, `route`, `lane`, `gap`, `labelAt`, and for its label `text`, `ranges`, `textStyle`, `align`, `color`, `size`, `font`, `weight`, `lineHeight`, `letterSpacing`, `case`, `italic`, `underline`, `strike`.
 - `icon`: `icon`, `stroke` for its colour, `strokeWidth`.
 - `slide`: `fill`, `name`, `hidden`, `notes`, `skipped`, `transition`.
 
@@ -47,12 +47,12 @@ This is the whole surface. Every field below is yours to set on any layer, with 
   - `font`: any Google Fonts family by its name, 1,950 of them, such as `Inter`, `Fraunces`, `Space Grotesk`, `Instrument Serif`, `Bricolage Grotesque`, `Playfair Display`, `IBM Plex Sans`, `JetBrains Mono`, `Anton`, `Bebas Neue`. `variables({ fonts: { heading, body } })` sets the deck's two families.
   - `weight`: `Thin`, `ExtraLight`, `Light`, `Regular`, `Medium`, `SemiBold`, `Bold`, `ExtraBold`, `Black`.
   - `lineHeight`: 0.5 to 5, a multiple of the size. `letterSpacing`: -100 to 100 pixels.
-  - `case`: `none`, `upper`, `lower`, `title`. `underline`, `strike`: true or false.
+  - `case`: `none`, `upper`, `lower`, `title`. `italic`, `underline`, `strike`: true or false.
   - `color`: the colour of the words.
 - `text` is markdown, up to 8,000 bytes: `**bold**`, `*italic*`, `++underline++`, `~~strike~~`, `[label](url)`, `- ` bullets and `1. ` lists, indented for nested levels, a blank line between paragraphs. `insert: { at, text, link }` on `update` adds linked words without replacing the rest.
-- `ranges` styles part of a text, over the layer's own look: `ranges: [{ find: "42%", size: 160, color: "accent1" }]` sets a large number beside small words. Each of up to 400 takes `color`, `size`, `font`, `weight`, `letterSpacing`, `case`, `underline`, `strike`, and `align` for the whole paragraph. `find` is the words as shown, without markdown marks. If the text holds them more than once, add `nth`, counted from 1. `get` prints `ranges` in the same form.
+- `ranges` styles part of a text, over the layer's own look: `ranges: [{ find: "42%", size: 160, color: "accent1" }]` sets a large number beside small words. Each of up to 400 takes `color`, `size`, `font`, `weight`, `letterSpacing`, `case`, `italic`, `underline`, `strike`, and `align` for the whole paragraph. `find` is the words as shown, without markdown marks. If the text holds them more than once, add `nth`, counted from 1. `get` prints `ranges` in the same form.
 - Placement: `align` (`left`, `center`, `right`, `justify`, or a place such as `top-left` that sets `alignV` too), `alignV` (`top`, `center`, `bottom`), `padding` (0 to 1,000, or `{ t, r, b, l }` with all four), `spaceBefore`, `spaceAfter` (0 to 1,000).
-- A text layer's height follows its words from the box top. With `alignV: "center"` or `"bottom"` it keeps the box height while the words fit.
+- A text layer's height follows its words from the box top. With `alignV: "center"` or `"bottom"` it keeps the box height while the words fit. `resize` chooses: `height` follows the words down, `widthAndHeight` also ends the box at the last word with no wrapping, `fixed` keeps the box. In a frame's layout, `sizing` comes first.
 - `link`: a URL, a slide id to jump to, or `"none"`, on a text, shape or path layer.
 - `language`: a tag such as `vi` or `pt-BR`, up to 63 characters, for a layer in another language than the deck's.
 
