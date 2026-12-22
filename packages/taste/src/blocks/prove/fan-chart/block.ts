@@ -1,4 +1,5 @@
 import {
+  advise,
   type AreaPoint,
   BlockPropertyError,
   choice,
@@ -23,7 +24,16 @@ import {
 import { defineBlock } from "../../../families/kit/index.js"
 import { sourceProperty } from "../../../families/charts/index.js"
 
-const rules = counts({ history: 40, horizons: 24, levels: 4, bandFields: 3 })
+const rules = counts({
+  history: 40,
+  historyListed: 96,
+  horizons: 24,
+  horizonsListed: 48,
+  leastHorizons: 2,
+  leastLevels: 2,
+  levels: 4,
+  bandFields: 3,
+})
 const coverage = whole(90, 90)
 const bandRamp = (count: number, index: number) => rampFill("sequential", rampSteps[count - index - 1]!)
 const padding = { t: 0, r: 0, b: 0, l: 0 } as const
@@ -64,13 +74,13 @@ export const fanChart = defineBlock({
     ),
     periods: names(
       ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct"],
-      { min: 2, max: rules.history },
-      "observed periods in time order",
+      { min: 2, max: rules.historyListed },
+      `observed periods in time order, up to ${String(rules.history)} reading best`,
     ),
     horizons: names(
       ["Nov", "Dec", "Jan", "Feb", "Mar", "Apr"],
-      { min: 2, max: rules.horizons },
-      "forecast horizons in time order; use an error bar for one horizon or additional panels above 24",
+      { min: 1, max: rules.horizonsListed },
+      `forecast horizons in time order, ${String(rules.leastHorizons)} to ${String(rules.horizons)} reading best; use an error bar for one horizon or additional panels above ${String(rules.horizons)}`,
     ),
     history: series([["Metered demand", [40, 39, 41, 40, 42, 43, 42, 44, 43, 45]]], { min: 1, max: 1 }),
     projection: series(
@@ -85,7 +95,7 @@ export const fanChart = defineBlock({
         ["60", [42, 41, 40, 39, 38, 37], [51, 54, 57, 60, 63, 66]],
         ["90", [39, 37, 35, 33, 31, 29], [54, 58, 62, 66, 70, 74]],
       ],
-      rules.levels,
+      rampSteps.length,
     ),
     central: choice(["show", "hide"], "show"),
     note: text("", "forecast assumptions or the reason for any missing observation or bound"),
@@ -109,14 +119,44 @@ export const fanChart = defineBlock({
       )
     const nested = bands.toSorted(([a], [b]) => Number(a) - Number(b))
     if (
-      nested.length < 2 ||
-      Number(nested.at(-1)?.[0]) !== coverage.default ||
+      nested.length === 0 ||
       new Set(nested.map(([coverage]) => coverage)).size !== nested.length ||
       nested.some(([, lower, upper]) => lower.length !== horizons.length || upper.length !== horizons.length)
     )
       throw new BlockPropertyError(
         "bands",
-        "fan-chart: give 2 to 4 different prediction levels up to 90% and one pair of bounds per horizon. Use scenario comparison for discrete scenarios.",
+        "fan-chart: give at least one prediction level, each level once, and one pair of bounds per horizon. Use scenario comparison for discrete scenarios.",
+      )
+    if (periods.length > rules.history)
+      advise(
+        "periods",
+        "block-count",
+        `${String(periods.length)} observed periods are more than the ${String(rules.history)} a fan chart reads well with. Keep the recent history the forecast builds on, or group it into longer periods.`,
+      )
+    if (horizons.length < rules.leastHorizons)
+      advise(
+        "horizons",
+        "block-count",
+        "1 forecast horizon shows no fan; it reads best with 2 or more. Use an error bar for one horizon.",
+      )
+    if (horizons.length > rules.horizons)
+      advise(
+        "horizons",
+        "block-count",
+        `${String(horizons.length)} forecast horizons are more than the ${String(rules.horizons)} a fan chart reads well with. Split the forecast into panels.`,
+      )
+    if (nested.length < rules.leastLevels || nested.length > rules.levels)
+      advise(
+        "bands",
+        "block-count",
+        `${String(nested.length)} prediction ${nested.length === 1 ? "level is" : "levels are"} outside the ${String(rules.leastLevels)} to ${String(rules.levels)} a fan reads best with. Give a narrow, a middle and a wide level, such as 30, 60 and 90.`,
+      )
+    const widest = nested.at(-1)![0]
+    if (Number(widest) !== coverage.default)
+      advise(
+        "bands",
+        "block-form",
+        `the widest level covers ${widest}%, and a fan reads best when it reaches ${String(coverage.default)}%. Add the ${String(coverage.default)}% level so the reader sees the likely extremes.`,
       )
 
     const pairs = nested.map(([, lower, upper]) =>
@@ -143,7 +183,11 @@ export const fanChart = defineBlock({
       note.trim() === "" &&
       (observed.includes(null) || forecast.includes(null) || pairs.some((pair) => pair.includes(null)))
     )
-      throw new BlockPropertyError("note", "fan-chart: say where the history or forecast is incomplete in note.")
+      advise(
+        "note",
+        "block-form",
+        "the history or forecast has gaps, and nothing says why. Give the reason for the missing values in note.",
+      )
 
     const allValues = [
       ...observed,
@@ -268,7 +312,7 @@ export const fanChart = defineBlock({
           : [
               kit.part("line", {
                 name: "Central projection",
-                on: nested.length === rules.levels ? "emphasis" : "columns",
+                on: nested.length >= rules.levels ? "emphasis" : "columns",
                 points: [
                   [apex[0], apex[1]],
                   ...forecast.map((value, i) => (value === null ? null : [(boundary + i + 1) / last, down(value)])),
@@ -288,7 +332,7 @@ export const fanChart = defineBlock({
       { title, subtitle, source },
       plot,
       kit,
-      [centreNote, "Outcomes can fall outside the 90% prediction band", note]
+      [centreNote, `Outcomes can fall outside the ${widest}% prediction band`, note]
         .filter((line) => line !== "")
         .map((line) => line.replace(/\.$/u, ""))
         .join(". "),

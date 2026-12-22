@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, style } from "../../../index.js"
+import { notesOf } from "../../../tree/index.js"
 
 const estimate = doom.measureWith({})
 
@@ -96,9 +97,33 @@ describe("the small multiples", () => {
     expect(chart.problems()).toEqual([])
   })
 
-  it("refuses too few or too many categories with what to use instead", () => {
-    expect(refusal({ periods: years, series: regions.slice(0, 3) })).toMatch(/line block/u)
-    const many = Array.from({ length: 13 }, (_, at) => [`Area ${String(at + 1)}`, [1, 2, 3, 4]])
-    expect(refusal({ periods: years, series: many })).toMatch(/at most twelve panels/u)
+  it("notes too few or too many categories with what to use instead, and draws them in at most three rows", () => {
+    expect(notesOf(() => drawn({}))).toEqual([])
+    const areas = (count: number) =>
+      Array.from({ length: count }, (_, at) => [`Area ${String(at + 1)}`, [at, at + 2, at + 3, at + 4]])
+    for (const count of [1, 3, 13, 24]) {
+      let chart: ReturnType<typeof drawn> | undefined
+      expect(notesOf(() => (chart = drawn({ periods: years, series: areas(count) })))).toEqual([
+        {
+          field: "series",
+          code: "block-count",
+          note: expect.stringMatching(count < 4 ? /line block/u : /panels are more than the 12/u),
+        },
+      ])
+      const panels = chart!.all(/\/Panel: [^/]+$/u).map(({ box }) => box)
+      expect(panels).toHaveLength(count)
+      expect(new Set(panels.map(({ y }) => Math.round(y))).size).toBeLessThanOrEqual(3)
+      expect(chart!.problems(), String(count)).toEqual([])
+    }
+  })
+
+  it("notes two periods and draws them, and refuses a series that misses a period", () => {
+    const two = regions.map(([name, values]) => [name, (values as number[]).slice(0, 2)])
+    let chart: ReturnType<typeof drawn> | undefined
+    expect(notesOf(() => (chart = drawn({ periods: years.slice(0, 2), series: two })))).toEqual([
+      { field: "periods", code: "block-count", note: expect.stringContaining("slope block") },
+    ])
+    expect(chart!.problems()).toEqual([])
+    expect(refusal({ periods: years, series: two })).toMatch(/one value per period, 4 values/u)
   })
 })

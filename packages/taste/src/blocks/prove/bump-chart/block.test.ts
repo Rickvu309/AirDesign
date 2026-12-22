@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, style } from "../../../index.js"
+import { notesOf } from "../../../tree/index.js"
 
 const estimate = doom.measureWith({})
 
@@ -112,15 +113,43 @@ describe("the bump chart", () => {
 
   it("refuses what a bump chart cannot show, with the block to use", () => {
     expect(
-      refusal({
-        periods: ["2024", "2025"],
-        rows: regions.map(([name, ranks]) => [name, (ranks as number[]).slice(0, 2)]),
-      }),
-    ).toMatch(/slope block/u)
-    expect(refusal({ periods: quarters, rows: regions.slice(0, 2), focus: [] })).toMatch(/two only swap places/u)
+      refusal({ periods: ["2024"], rows: regions.map(([name, ranks]) => [name, (ranks as number[]).slice(0, 1)]) }),
+    ).toMatch(/at least two periods/u)
+    expect(refusal({ periods: quarters, rows: regions.slice(0, 1), focus: [] })).toMatch(/at least two items/u)
     expect(refusal({ periods: quarters, rows: [...regions.slice(0, 2), ["East", [3, 2.5, 3, 2]]], focus: [] })).toMatch(
       /line block/u,
     )
     expect(refusal({ periods: quarters, rows: regions, focus: ["West"] })).toMatch(/not an item/u)
+  })
+
+  it("notes few items or periods and too many of either or of the coloured items, and draws what fits", () => {
+    const noted = (props: object) => {
+      let chart: ReturnType<typeof drawn> | undefined
+      const notes = notesOf(() => (chart = drawn(props)))
+      expect(chart!.problems()).toEqual([])
+      return notes
+    }
+    const count = (field: string, words: string) => [
+      { field, code: "block-count", note: expect.stringContaining(words) },
+    ]
+    const turning = (items: number, periods: number) => ({
+      periods: Array.from({ length: periods }, (_, at) => String(1990 + at)),
+      rows: Array.from({ length: items }, (_, k) => [
+        `Item ${String(k + 1)}`,
+        Array.from({ length: periods }, (_, at) => ((k + Math.floor(at / 4)) % items) + 1),
+      ]),
+      focus: ["Item 1"],
+    })
+    expect(noted({})).toEqual([])
+    expect(noted(turning(2, 5))).toEqual(count("rows", "2 items are fewer than the 3"))
+    expect(noted(turning(5, 2))).toEqual(count("periods", "2 periods are fewer than the 3"))
+    expect(noted(turning(5, 13))).toEqual(count("periods", "13 periods are more than the 12"))
+    expect(noted(turning(5, 24))).toEqual(count("periods", "24 periods are more than the 12"))
+    const long = drawn(turning(5, 24))
+    expect([long.has("Period: 1990"), long.has("Period: 1991"), long.has("Period: 2013")]).toEqual([true, false, true])
+    expect(noted({ ...turning(6, 5), focus: ["Item 1", "Item 2", "Item 3", "Item 4", "Item 5"] })).toEqual(
+      count("focus", "5 coloured items are more than the 4"),
+    )
+    expect(refusal(turning(21, 5))).toMatch(/px of height/u)
   })
 })

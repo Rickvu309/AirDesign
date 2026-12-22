@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import { accent, bottom, centre, drawn, middle, right } from "../../../testing/drawn-chart.js"
+import { notesOf } from "../../../tree/index.js"
 
 const regions = ["North", "West", "East", "Central", "Coast", "South"]
 const actuals = [48, 44, 39, 35, 28, 31]
@@ -135,14 +136,24 @@ describe("the target against actual block", () => {
     for (const region of regions) expect(all.fill(`Bar: ${region}`)).toEqual(accent)
   })
 
-  it("refuses one item, more than twenty-five, a negative value and rows with no target at all", () => {
-    expect(() => drawn("target-against-actual", { rows: [["North", 48, 45]], focus: "" })).toThrow(
-      /target against actual: one value against one target.*KPI block.*progress bar/,
-    )
-    const many = Array.from({ length: 26 }, (_, i) => [`Store ${String(i + 1)}`, 10 + i, 20])
-    expect(() => drawn("target-against-actual", { rows: many, focus: "" })).toThrow(
-      /target against actual: you gave 26 items.*at most 25.*groups/,
-    )
+  it("notes one item and draws it, and notes more than twenty-five before the names collide", () => {
+    expect(notesOf(() => drawn("target-against-actual", {}))).toEqual([])
+    let one: ReturnType<typeof drawn> | undefined
+    expect(notesOf(() => (one = drawn("target-against-actual", { rows: [["North", 48, 45]], focus: "" })))).toEqual([
+      { field: "rows", code: "block-count", note: expect.stringMatching(/has 1.*KPI block.*progress bar/) },
+    ])
+    expect(one!.problems()).toEqual([])
+    for (const count of [26, 50]) {
+      const rows = Array.from({ length: count }, (_, i) => [`Store ${String(i + 1)}`, 10 + i, 20])
+      expect(
+        notesOf(() => expect(() => drawn("target-against-actual", { rows, focus: "" })).toThrow(/px wide .* overlaps/)),
+      ).toEqual([
+        { field: "rows", code: "block-count", note: expect.stringMatching(/^\d+ items are more than the 25.*groups/) },
+      ])
+    }
+  })
+
+  it("refuses a negative value and rows with no target at all", () => {
     expect(() =>
       drawn("target-against-actual", {
         rows: [

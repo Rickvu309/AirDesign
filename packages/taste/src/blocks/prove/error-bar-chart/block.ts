@@ -1,4 +1,5 @@
 import {
+  advise,
   BlockPropertyError,
   choice,
   filled,
@@ -16,7 +17,7 @@ import { defineBlock } from "../../../families/kit/index.js"
 import { groupChart, groupPlot, groupTicks } from "../../../families/plots/index.js"
 import { sourceProperty } from "../../../families/charts/index.js"
 
-const rules = counts({ usual: 6, most: 8, listed: 64, estimateFields: 3 })
+const rules = counts({ usual: 6, most: 8, listed: 64, estimateFields: 3, series: 2, listedSeries: 4 })
 const advice = "Shorten the group names or split the estimates into aligned charts with the same value scale."
 const nameOf = filled("")
 type Interval = readonly [lower: number, upper: number]
@@ -47,15 +48,24 @@ const group: Property<Group> = {
 }
 
 function checkGroups(groups: readonly Group[], seriesCount: number) {
+  if (groups.length === 0) throw new BlockPropertyError("groups", "Give at least one group.")
   if (groups.length < 2)
-    throw new BlockPropertyError(
+    advise(
       "groups",
-      "Give at least two groups, or report the single estimate and interval in text.",
+      "block-count",
+      "1 group is fewer than the 2 an error bar chart needs for a comparison. Add a group to compare with, or report the estimate and interval in text.",
     )
   if (groups.length > rules.most)
-    throw new BlockPropertyError(
+    advise(
       "groups",
-      "Show at most eight groups. Split the estimates into charts with the same value scale.",
+      "block-count",
+      `${String(groups.length)} groups are more than the ${String(rules.most)} an error bar chart reads well with. Split the estimates into charts with the same value scale.`,
+    )
+  if (seriesCount > rules.series)
+    advise(
+      "seriesNames",
+      "block-count",
+      `${String(seriesCount)} series are more than the ${String(rules.series)} a group reads well with. Show each series in its own chart with the same value scale.`,
     )
   if (new Set(groups.map(([name]) => name)).size !== groups.length)
     throw new BlockPropertyError("groups", "Give each group a different name.")
@@ -113,11 +123,10 @@ export const errorBarChart = defineBlock({
       ],
       rules.listed,
     ),
-    seriesNames: names(
-      [],
-      { min: 0, max: 2 },
-      "series names in left-to-right order; leave empty for one estimate per group",
-    ),
+    seriesNames: {
+      ...names([], { min: 0, max: rules.listedSeries }),
+      type: `a list of 0 to ${String(rules.listedSeries)} series names in left-to-right order, up to ${String(rules.series)} reading best; leave empty for one estimate per group`,
+    },
     intervalMethod: filled(
       "95% confidence intervals",
       'the common kind and level, such as "95% confidence intervals" or "one standard error"',
@@ -138,7 +147,7 @@ export const errorBarChart = defineBlock({
     const commonN = estimates[0]?.[1]
     const sameN = estimates.every(([, n]) => n === commonN)
     const pairShift = kit.number("{layout.region.errorBarChart.pairShift}")
-    const paired = seriesNames.length === 2
+    const between = Math.max(1, seriesNames.length - 1)
     const groupLabels = groups.map(([name, points], at) => ({
       name,
       key: keys[at]!,
@@ -151,7 +160,7 @@ export const errorBarChart = defineBlock({
         if (point === null) return []
         const seriesKey = seriesKeys[series]
         const key = seriesKey === undefined ? keys[at]! : `${keys[at]!} / ${seriesKey}`
-        const x = paired ? at + (series === 0 ? -pairShift : pairShift) : at
+        const x = seriesNames.length > 1 ? at + ((2 * series) / between - 1) * pairShift : at
         return estimateMarks(point, key, x, kit)
       }),
     )
@@ -163,7 +172,9 @@ export const errorBarChart = defineBlock({
         ? ""
         : second === undefined
           ? `Series: ${first}.`
-          : `${first} on the left. ${second} on the right.`
+          : seriesNames.length > rules.series
+            ? `In each group from left to right: ${seriesNames.join(", ")}.`
+            : `${first} on the left. ${second} on the right.`
     const note = [
       key,
       `Whiskers show ${intervalMethod}.`,

@@ -2,6 +2,8 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, style, styles } from "../../../index.js"
+import { drawn } from "../../../testing/drawn-chart.js"
+import { notesOf } from "../../../tree/index.js"
 
 const { theme } = styles.find(({ id }) => id === "consulting")!
 const { size } = formats[0]!
@@ -27,6 +29,31 @@ describe("the kpi block", () => {
     expect(() => block("kpi", { focus: "Gross margin" }, { theme, size })).toThrow(
       /kpi: focus picks a figure in the row variant/,
     )
+  })
+
+  it("notes a row of one or of more than four figures, draws it, and refuses by width what cannot fit", () => {
+    const row = (count: number) => ({
+      variant: "row",
+      figures: Array.from({ length: count }, (_, at) => ({
+        value: "41%",
+        label: `Margin ${String(at + 1)}`,
+        reference: "+6 pts",
+      })),
+    })
+    expect(notesOf(() => drawn("kpi", {}))).toEqual([])
+    expect(notesOf(() => drawn("kpi", row(4)))).toEqual([])
+    for (const [count, said] of [
+      [1, "single variant"],
+      [5, "5 figures are more than the 4"],
+      [7, "7 figures are more than the 4"],
+    ] as const) {
+      let chart: ReturnType<typeof drawn> | undefined
+      expect(notesOf(() => (chart = drawn("kpi", row(count))))).toEqual([
+        { field: "figures", code: "block-count", note: expect.stringContaining(said) },
+      ])
+      expect(chart!.problems(), said).toEqual([])
+    }
+    expect(() => drawn("kpi", row(12))).toThrow(/needs \d+ px of width/)
   })
 
   it("asks a House row for its figures' painted widths and gaps, no more", () => {

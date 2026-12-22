@@ -1,4 +1,4 @@
-import { BlockPropertyError, choice, filled, names, text, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, choice, filled, names, text, counts } from "../../../tree/index.js"
 import { columnFrame, rowFrame } from "../../../tree/index.js"
 import { fixedFacts } from "../../../tree/index.js"
 import { sized, type Sized } from "../../../plotted-property.js"
@@ -7,7 +7,7 @@ import { defineBlock } from "../../../families/kit/index.js"
 import { sourceProperty } from "../../../families/charts/index.js"
 import { geography, mapExtent, mapFrame, mapPlot, mapRules, regionsOf } from "../../../families/maps/index.js"
 
-const rules = counts({ least: 2, most: 30, named: 6 })
+const rules = counts({ least: 2, most: 30, listed: 100, named: 6 })
 const printed = new Intl.NumberFormat("en-GB", {
   maximumSignificantDigits: fixedFacts.bubbleMapSampleSignificantDigits,
 })
@@ -60,25 +60,38 @@ export const bubbleMap = defineBlock({
           ["London", -0.1276, 51.5072, 26],
           ["Belfast", -5.93, 54.6, 14],
         ],
-        { min: 0, max: 2 * rules.most },
+        { min: 0, max: rules.listed },
       ),
-      type: "a list of [place, longitude, latitude, value] rows with distinct place names, decimal degrees and non-negative values, or null when the value is unknown",
+      type: "a list of [place, longitude, latitude, value] rows with distinct place names, 2 to 30 reading best, decimal degrees and non-negative values, or null when the value is unknown",
     },
-    named: names(
-      ["Hull", "Glasgow", "Bristol", "London", "Belfast"],
-      { min: 0, max: rules.named },
-      "places to label beside their bubbles, with names matching sites",
-    ),
+    named: {
+      ...names(["Hull", "Glasgow", "Bristol", "London", "Belfast"], { min: 0, max: rules.listed }),
+      type: `a list of places to label beside their bubbles, up to ${String(rules.named)} reading best, with names matching sites`,
+    },
     measure: filled("Parcels, millions", "the measure and unit shown in the size key"),
     suffix: text("", "text after each key value, or empty when the heading gives the unit"),
     source: sourceProperty,
   },
   variants: [],
   build: ({ title, subtitle, geography, areas, sites, named, measure, suffix, source }, kit, form) => {
-    if (sites.length < rules.least || sites.length > rules.most)
-      throw new BlockPropertyError(
+    if (sites.length === 0) throw new BlockPropertyError("sites", "Give at least one place to map.")
+    if (sites.length < rules.least)
+      advise(
         "sites",
-        "Map two to 30 places. Use a bar chart for a simple comparison or split more places across maps.",
+        "block-count",
+        "1 place is fewer than the 2 a bubble map needs for a comparison. Add places to compare with, or state the total in text.",
+      )
+    if (sites.length > rules.most)
+      advise(
+        "sites",
+        "block-count",
+        `${String(sites.length)} places are more than the ${String(rules.most)} a bubble map reads well with. Combine nearby places or split them across maps.`,
+      )
+    if (named.length > rules.named)
+      advise(
+        "named",
+        "block-count",
+        `${String(named.length)} labelled places are more than the ${String(rules.named)} a bubble map reads well with. Name only the places the finding needs.`,
       )
     if (geography === "countries" && areas.length === 0)
       throw new BlockPropertyError("areas", "Give the Natural Earth country codes for the area you want to show.")

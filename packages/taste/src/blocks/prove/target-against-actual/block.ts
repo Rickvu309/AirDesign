@@ -1,4 +1,4 @@
-import { BlockPropertyError, choice, keysOf, text, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, choice, keysOf, text, counts } from "../../../tree/index.js"
 import type { Child } from "../../../tree/index.js"
 import { type TargetRow, targetRows } from "../../../target-rows-property.js"
 import {
@@ -32,16 +32,18 @@ function ordered(rows: readonly TargetRow[], order: (typeof orders)[number]): re
   return [...rows.filter(complete).toSorted((a, b) => gapOf(b) - gapOf(a)), ...rows.filter((row) => !complete(row))]
 }
 
-function refused(rows: readonly TargetRow[]) {
+function check(rows: readonly TargetRow[]) {
   if (rows.length < rules.fewest)
-    throw new BlockPropertyError(
+    advise(
       "rows",
-      `${block}: one value against one target is a single figure. Show it with the KPI block and a delta, or a progress bar.`,
+      "block-count",
+      "The chart compares 2 items or more, and this one has 1. Show it with the KPI block and a delta, or a progress bar.",
     )
   if (rows.length > rules.most)
-    throw new BlockPropertyError(
+    advise(
       "rows",
-      `${block}: you gave ${String(rows.length)} items and the chart reads with at most ${String(rules.most)}. Split them into groups, one chart each.`,
+      "block-count",
+      `${String(rows.length)} items are more than the ${String(rules.most)} the chart reads well with. Split them into groups, one chart each.`,
     )
   const below = rows.find(([, actual, target]) => (actual ?? 0) < 0 || (target ?? 0) < 0)
   if (below !== undefined)
@@ -89,7 +91,7 @@ export const targetAgainstActual = defineBlock({
   forms: ["default", "legend"],
   build: ({ source, title, subtitle, rows: given, actual, target, focus, order, suffix }, kit, form) => {
     const reach = kit.number("{layout.region.targetAgainstActual.markReach}")
-    refused(given)
+    check(given)
     const rows = ordered(given, order)
     const light = lit(
       block,

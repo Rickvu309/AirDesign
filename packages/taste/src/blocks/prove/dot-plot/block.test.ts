@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, styles } from "../../../index.js"
+import { notesOf } from "../../../tree/index.js"
 
 const estimate = doom.measureWith({})
 const { theme } = styles.find(({ id }) => id === "consulting")!
@@ -234,20 +235,33 @@ describe("the dot plot block", () => {
         note: "x",
       }),
     ).toThrow(/at least one value/)
-    expect(() =>
-      drawn({
-        rows: [
-          ["Poland", [null, 27]],
-          ["Spain", [8, 14]],
-        ],
-        focus: "",
-      }),
-    ).toThrow(/note/)
     expect(() => drawn({ dots: ["2019", "2022", "2025"] })).toThrow(/dots must be/)
   })
 
   it("refuses more rows than fit a slide, naming what to do", () => {
     const many = Array.from({ length: 20 }, (_, i) => [`Store ${String(i + 1)}`, [10 + i, 14 + i]])
     expect(() => drawn({ rows: many, focus: "" })).toThrow(/Split the rows/)
+  })
+
+  it("notes one row and a value missing without a note, and draws them", () => {
+    const noted = (props: object) => {
+      let map: ReturnType<typeof drawn> | undefined
+      const notes = notesOf(() => (map = drawn(props)))
+      expect(map!.problems()).toEqual([])
+      return notes
+    }
+    expect(noted({})).toEqual([])
+    expect(noted({ rows: [["Poland", [9, 27]]] })).toEqual([
+      { field: "rows", code: "block-count", note: expect.stringContaining("1 row is fewer than the 2") },
+    ])
+    expect(
+      noted({
+        rows: [
+          ["Poland", [null, 27]],
+          ["Spain", [8, 14]],
+        ],
+        focus: "",
+      }),
+    ).toEqual([{ field: "note", code: "block-form", note: expect.stringContaining("Say in note why it is missing") }])
   })
 })

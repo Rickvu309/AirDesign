@@ -1,4 +1,5 @@
 import {
+  advise,
   BlockPropertyError,
   choice,
   type Emphasis,
@@ -16,7 +17,15 @@ import type { Kit } from "../../../parts/index.js"
 import { chartHeader, digitsOf, shown, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
-const rules = counts({ figures: 4, points: 3, run: 3 })
+const rules = counts({
+  figures: 4,
+  figuresListed: 12,
+  leastPoints: 2,
+  points: 3,
+  periods: 48,
+  periodsListed: 96,
+  run: 3,
+})
 const way = (from: number, to: number) => Math.sign(to - from)
 const halfTheSpread = (net: number, spread: number) => Math.abs(net) * 2 >= spread
 
@@ -35,7 +44,7 @@ function runOf(known: readonly Known[], periods: readonly string[]): string {
   const spread = Math.max(...known.map(({ value }) => value)) - Math.min(...known.map(({ value }) => value))
   const net = known[top]!.value - known[0]!.value
   if (direction !== 0 && top - from + 1 >= rules.run) return `Steady ${direction > 0 ? "rise" : "fall"} ${since(from)}`
-  if (halfTheSpread(net, spread)) return `Net ${net > 0 ? "rise" : "fall"} ${since(0)}`
+  if (net !== 0 && halfTheSpread(net, spread)) return `Net ${net > 0 ? "rise" : "fall"} ${since(0)}`
   return `No significant change ${since(0)}`
 }
 
@@ -65,8 +74,8 @@ export const kpiWithTrend = defineBlock({
     subtitle: text("Orders delivered on the promised day, by region, Q1 2023 to Q2 2025, %", subtitleMeaning),
     periods: names(
       ["Q1 2023", "Q2 2023", "Q3 2023", "Q4 2023", "Q1 2024", "Q2 2024", "Q3 2024", "Q4 2024", "Q1 2025", "Q2 2025"],
-      { min: 3, max: 48 },
-      "different periods, oldest first; with fewer the trend is a two-point comparison: use the kpi block, or the share box for a share of a whole",
+      { min: rules.leastPoints, max: rules.periodsListed },
+      "different periods, oldest first; two make a two-point comparison: use the kpi block, or the share box for a share of a whole",
     ),
     series: series(
       [
@@ -74,7 +83,7 @@ export const kpiWithTrend = defineBlock({
         ["Europe", [90.2, 90.0, 90.6, 90.1, 90.4, 89.8, 90.3, 90.1, 90.5, 90.2]],
         ["Asia-Pacific", [84.1, 85.0, 86.3, 85.8, 87.2, 88.0, 88.9, 89.4, 90.2, 91.0]],
       ],
-      { min: 1, max: 8 },
+      { min: 1, max: rules.figuresListed },
     ),
     target: reference(95, "a number every figure is measured against, or null for none"),
     targetName: text("target", "what the target line marks, such as target or industry benchmark"),
@@ -94,14 +103,28 @@ export const kpiWithTrend = defineBlock({
         `kpi-with-trend: give each series one value per period, ${String(periods.length)} values`,
       )
     if (given.length > rules.figures)
-      throw new BlockPropertyError(
+      advise(
         "series",
-        "kpi-with-trend: show at most four figures on one scale; give the four that matter and put the rest on another slide",
+        "block-count",
+        `${String(given.length)} figures are more than the ${String(rules.figures)} that read well on one scale. Give the ${String(rules.figures)} that matter and put the rest on another slide.`,
       )
-    if (given.some(([, values]) => knownIn(values).length < rules.points))
+    if (periods.length > rules.periods)
+      advise(
+        "periods",
+        "block-count",
+        `${String(periods.length)} periods are more than the ${String(rules.periods)} a small trend reads well with. Keep the recent ones, or group them into longer periods.`,
+      )
+    if (given.some(([, values]) => knownIn(values).length < rules.leastPoints))
       throw new BlockPropertyError(
         "series",
-        "kpi-with-trend: give each series at least three values; two are a two-point comparison for the kpi block, and a share of a whole with no history goes to the share box",
+        "kpi-with-trend: give each series at least two values, since one point draws no trend. One figure with no history goes to the kpi block, and a share of a whole to the share box",
+      )
+    const short = given.find(([, values]) => knownIn(values).length < rules.points)
+    if (short !== undefined)
+      advise(
+        "series",
+        "block-count",
+        `${JSON.stringify(short[0])} has 2 values, and a trend reads best with ${String(rules.points)} or more. Add earlier periods, or give a two-point comparison to the kpi block.`,
       )
     focusIn(
       "kpi-with-trend",

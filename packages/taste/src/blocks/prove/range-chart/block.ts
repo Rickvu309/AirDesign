@@ -1,4 +1,5 @@
 import {
+  advise,
   BlockPropertyError,
   filled,
   keysOf,
@@ -26,13 +27,20 @@ const advice = "Keep the methods the decision rests on and move extra methods to
 
 function methodsOf(standalone: readonly Series[], takeover: readonly Series[]) {
   const given = [...standalone, ...takeover]
+  if (given.length === 0)
+    throw new BlockPropertyError("standalone", "range-chart: give at least one method in standalone or takeover.")
   if (given.length < rules.fewest)
-    throw new BlockPropertyError(
+    advise(
       "standalone",
-      "range-chart: give at least two methods across both bases, or state the single range in text.",
+      "block-count",
+      `1 method leaves nothing to compare; a range chart reads best with ${String(rules.fewest)} to ${String(rules.most)} across both bases. State the single range in text.`,
     )
   if (given.length > rules.most)
-    throw new BlockPropertyError("standalone", `range-chart: show at most six methods across both bases. ${advice}`)
+    advise(
+      "standalone",
+      "block-count",
+      `${String(given.length)} methods are more than the ${String(rules.most)} a range chart reads well with across both bases. ${advice}`,
+    )
   const keys = keysOf(given.map(([name]) => name))
   return given.map(([name, endpoints], at) => {
     const [low, high] = endpoints

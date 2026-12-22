@@ -110,6 +110,16 @@ describe("the waterfall block", () => {
     )
   })
 
+  it("stands twelve subtotals on the zero line", () => {
+    const steps = Array.from({ length: 24 }, (_, i) =>
+      i % 2 === 0 ? [`Step ${String(i)}`, 1] : [`T${String(i)}`, 10 + (i + 1) / 2],
+    )
+    const subtotals = steps.filter((_, i) => i % 2 === 1).map(([name]) => name)
+    const chart = drawn("waterfall", { title: "", start: ["S", 10], steps, subtotals, end: "E" })
+    for (const name of subtotals) expect(bottom(chart.at(`Bar: ${String(name)}`))).toBeCloseTo(chart.at("Zero line").y)
+    expect(chart.problems()).toEqual([])
+  })
+
   const margin = {
     title: "",
     start: ["FY25", 14.3],

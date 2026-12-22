@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import { bottom, drawn, middle, right } from "../../../testing/drawn-chart.js"
+import { notesOf } from "../../../tree/index.js"
 
 const markets = ["Germany", "Nordics", "France", "Benelux", "Spain", "Italy", "United Kingdom"]
 const gaps = [8.2, 5.1, 2.6, 0.9, -1.8, -4.3, -9.6]
@@ -110,9 +111,18 @@ describe("the variance chart block", () => {
     expect(bottom(chart.at("Value: Spain"))).toBeGreaterThan(chart.at("Zero line").y)
   })
 
-  it("refuses a single item and more than thirty", () => {
-    expect(() => drawn("variance-chart", { rows: [["Germany", 8.2]] })).toThrow(/variance chart: one gap.*KPI block/)
-    const many = Array.from({ length: 31 }, (_, i) => [`Store ${String(i + 1)}`, i - 15])
-    expect(() => drawn("variance-chart", { rows: many })).toThrow(/variance chart: you gave 31 items.*at most 30/)
+  it("notes a single item and draws it, and notes more than thirty before the names collide", () => {
+    expect(notesOf(() => drawn("variance-chart", {}))).toEqual([])
+    let one: ReturnType<typeof drawn> | undefined
+    expect(notesOf(() => (one = drawn("variance-chart", { rows: [["Germany", 8.2]] })))).toEqual([
+      { field: "rows", code: "block-count", note: expect.stringMatching(/has 1.*KPI block/) },
+    ])
+    expect(one!.problems()).toEqual([])
+    for (const count of [31, 60]) {
+      const rows = Array.from({ length: count }, (_, i) => [`Store ${String(i + 1)}`, i - 15])
+      expect(notesOf(() => expect(() => drawn("variance-chart", { rows })).toThrow(/px wide .* overlaps/))).toEqual([
+        { field: "rows", code: "block-count", note: expect.stringMatching(/^\d+ items are more than the 30.*table/) },
+      ])
+    }
   })
 })

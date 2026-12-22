@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, fitMeasure, formats, style } from "../../../index.js"
-import { fixedFacts } from "../../../tree/index.js"
+import { fixedFacts, notesOf } from "../../../tree/index.js"
 
 import { accent, bottom, centre, drawn, middle, right } from "../../../testing/drawn-chart.js"
 
@@ -166,14 +166,54 @@ describe("the stacked column block", () => {
     }
   })
 
-  it("refuses one part, six parts, a negative or missing value and a focus that is not a part", () => {
-    expect(() => drawn("stacked-column", { parts: [["Cloud", [1, 2, 3, 4, 5]]] })).toThrow(
-      /stacked-column: parts must be a list of 2 to 5/,
-    )
-    const six = ["A", "B", "C", "D", "E", "F"].map((name) => [name, [1, 1, 1, 1, 1]])
-    expect(() => drawn("stacked-column", { parts: six, focus: "A" })).toThrow(
-      /stacked-column: parts must be a list of 2 to 5/,
-    )
+  it("notes one part or more than five, draws them, and never shades two neighbours alike", () => {
+    expect(notesOf(() => drawn("stacked-column", {}))).toEqual([])
+    for (const variant of ["absolute", "100%"])
+      for (const count of [1, 6, 12]) {
+        const parts = Array.from({ length: count }, (_, k) => [
+          `Part ${String(k + 1)}`,
+          years.map((_, i) => 10 + ((k * 3 + i) % 7)),
+        ])
+        let chart: ReturnType<typeof drawn> | undefined
+        expect(notesOf(() => (chart = drawn("stacked-column", { parts, variant })))).toEqual([
+          {
+            field: "parts",
+            code: "block-count",
+            note: expect.stringMatching(
+              count === 1 ? /this one has 1.*column block/ : /^\d+ parts are more than the 5.*Other/,
+            ),
+          },
+        ])
+        expect(chart!.problems(), `${variant} ${String(count)}`).toEqual([])
+        const looks = parts.map(([name]) => {
+          const segment = `Segment: ${String(name)} in 2022`
+          return JSON.stringify([chart!.fill(segment), chart!.opacity(segment)])
+        })
+        expect(looks.slice(1).every((look, k) => look !== looks[k])).toBe(true)
+        for (const [name] of parts) expect(chart!.has(`Part: ${String(name)}`)).toBe(true)
+      }
+  })
+
+  it("notes one column or more than twenty, draws them, and thins the names that would touch", () => {
+    for (const count of [1, 21, 40]) {
+      const periods = Array.from({ length: count }, (_, i) => String(2000 + i))
+      const parts = ["A", "B"].map((name, k) => [name, periods.map((_, i) => 10 + ((k * 3 + i) % 7))])
+      let chart: ReturnType<typeof drawn> | undefined
+      expect(notesOf(() => (chart = drawn("stacked-column", { periods, parts })))).toEqual([
+        {
+          field: "periods",
+          code: "block-count",
+          note: expect.stringMatching(count === 1 ? /composition-bar/ : /^\d+ columns are more than the 20/),
+        },
+      ])
+      expect(chart!.problems(), String(count)).toEqual([])
+      expect(chart!.has(`Name: ${periods.at(-1)!}`)).toBe(true)
+      expect(periods.every((period) => chart!.has(`Name: ${period}`))).toBe(count === 1)
+      expect(periods.every((period) => chart!.has(`Segment: A in ${period}`))).toBe(true)
+    }
+  })
+
+  it("refuses a negative or missing value and a focus that is not a part", () => {
     for (const value of [-1, null])
       expect(() =>
         drawn("stacked-column", {
@@ -267,7 +307,7 @@ describe("a stack's thin segments", () => {
     )
   })
 
-  it("prints the claimed sum for the first period by default, for the last when focus names it, and refuses a middle one", () => {
+  it("prints the claimed sum for the first period by default, for the last when focus names it, and leaves out a middle one with a note", () => {
     const survey = {
       variant: "100%",
       periods: ["All", "Europe", "Asia"],
@@ -291,8 +331,19 @@ describe("a stack's thin segments", () => {
     expect(bracket.y).toBeCloseTo(chart.at("Segment: Strategic in Asia").y)
     expect(chart.at("Claim").x).toBeGreaterThan(right(bracket))
     expect(chart.problems()).toEqual([])
-    expect(() => drawn("stacked-column", { ...survey, focus: ["Existential", "Strategic", "Europe"] })).toThrow(
-      /stacked-column: the claimed sum prints beside the first or the last column/,
+    let middleOne: ReturnType<typeof drawn> | undefined
+    expect(
+      notesOf(
+        () => (middleOne = drawn("stacked-column", { ...survey, focus: ["Existential", "Strategic", "Europe"] })),
+      ),
+    ).toEqual([
+      { field: "focus", code: "block-form", note: expect.stringMatching(/"Europe" is left out.*first or the last/) },
+    ])
+    expect(middleOne!.has("Claim")).toBe(false)
+    expect(middleOne!.has("Claim bracket")).toBe(false)
+    expect(middleOne!.problems()).toEqual([])
+    expect(() => drawn("stacked-column", { ...survey, focus: ["Existential", "Strategic", "All", "Asia"] })).toThrow(
+      /focus names one period/,
     )
   })
 

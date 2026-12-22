@@ -1,4 +1,14 @@
-import { BlockPropertyError, filled, list, reference, text, whole, type Property, counts } from "../../../tree/index.js"
+import {
+  advise,
+  BlockPropertyError,
+  filled,
+  list,
+  reference,
+  text,
+  whole,
+  type Property,
+  counts,
+} from "../../../tree/index.js"
 import { fixedFacts } from "../../../tree/index.js"
 import { type Child, columnFrame, type LayoutFrame, originBox, rowFrame } from "../../../tree/index.js"
 import { rampFill } from "../../../tree/index.js"
@@ -10,7 +20,7 @@ import { monthOf } from "../../../families/time/index.js"
 import { fitTableWidth, ruledGrid, stacked, type RuledRow } from "../../../families/tables/index.js"
 
 const rules = {
-  ...counts({ rows: 8, months: 12, standardMonths: 9, mostSize: 999_999 }),
+  ...counts({ rows: 8, months: 12, standardMonths: 9, listed: 22, mostSize: 999_999 }),
   percent: fixedFacts.percentPerWhole,
   digits: fixedFacts.cohortRateFractionDigits,
 }
@@ -19,7 +29,7 @@ const advice = "Group cohorts by quarter or split the table across slides with t
 const blockName = "cohort-table"
 const missing = "n/a"
 const firstPaid = "First paid"
-const values = list(reference(null), [], rules.months)
+const values = list(reference(null), [], rules.listed)
 const date = filled("")
 const count = whole(1, rules.mostSize)
 
@@ -80,15 +90,25 @@ export const cohortTable = defineBlock({
   guidance:
     "Use one entry event and one retention definition for the whole table. Each cohort gives its start month, original size and a rate for each elapsed month, beginning the month after entry. Use null for a missing reading within an elapsed month. Leave future months out of the rate list. Use up to nine months on 4:3 or twelve on 16:9.",
   layout: "grid",
-  minimum: ({ months }) =>
-    months > rules.standardMonths ? { ...minimum, w: "{sizing.cohortTable.minimum.moreMonths.w}" } : minimum,
+  minimum: ({ months }, _form, kit) =>
+    months > rules.months
+      ? {
+          ...minimum,
+          w: kit.number("{sizing.cohortTable.minimum.moreMonths.w}") + (months - rules.months) * kit.number(monthWidth),
+        }
+      : months > rules.standardMonths
+        ? { ...minimum, w: "{sizing.cohortTable.minimum.moreMonths.w}" }
+        : minimum,
   props: {
     title: text("Subscribers still active at month 3 rose from 62% to 77%", titleMeaning),
     subtitle: text("", subtitleMeaning),
     entry: filled(firstPaid, "header naming the shared event that starts a cohort"),
     metric: filled("Subscribers still active", "what remains active, expressed as a share of the starting cohort"),
     through: filled("2025-09", "last completed measurement month as YYYY-MM"),
-    months: whole(8, rules.months),
+    months: {
+      ...whole(8, rules.listed),
+      type: `a whole number from 1 to ${String(rules.listed)}, up to ${String(rules.months)} reading best`,
+    },
     cohorts: list(
       cohort,
       [
@@ -99,8 +119,8 @@ export const cohortTable = defineBlock({
         { start: "2025-05", size: 536, rates: [88, 80, 74, 70] },
         { start: "2025-06", size: 584, rates: [89, 82, 77] },
       ],
-      rules.rows,
-      `a list of up to eight cohorts, each ${cohort.type}. ${advice}`,
+      rules.listed,
+      `a list of up to ${String(rules.listed)} cohorts, eight or fewer reading best, each ${cohort.type}. ${advice}`,
     ),
   },
   variants: [],
@@ -108,6 +128,18 @@ export const cohortTable = defineBlock({
   fit: (laid) => fitTableWidth(laid, advice),
   build: ({ title, subtitle, entry, metric, through, months, cohorts }, kit) => {
     if (cohorts.length === 0) throw new BlockPropertyError("cohorts", "Cohort table: give at least one cohort.")
+    if (cohorts.length > rules.rows)
+      advise(
+        "cohorts",
+        "block-count",
+        `${String(cohorts.length)} cohorts are more than the ${String(rules.rows)} a cohort table reads well with. Group them by quarter or split the table across slides.`,
+      )
+    if (months > rules.months)
+      advise(
+        "months",
+        "block-count",
+        `${String(months)} months are more than the ${String(rules.months)} a cohort table reads well with. Show fewer elapsed months, or group them by quarter.`,
+      )
     const last = monthOf(blockName, "through", through)
     const dated = cohorts
       .map((cohort) => ({ ...cohort, at: monthOf(blockName, "cohorts", cohort.start) }))

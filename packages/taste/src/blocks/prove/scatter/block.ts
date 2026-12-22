@@ -1,4 +1,4 @@
-import { BlockPropertyError, choice, filled, names, text, keysOf, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, choice, filled, names, text, keysOf, counts } from "../../../tree/index.js"
 import type { Child, Property } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { niceTicks } from "../../../tree/index.js"
@@ -8,13 +8,13 @@ import { defineBlock } from "../../../families/kit/index.js"
 import { measuresChart, measuresPlot, type Placed, quieterSide } from "../../../families/plots/index.js"
 import { sourceProperty } from "../../../families/charts/index.js"
 
-const rules = counts({ least: 8, most: 500, named: 12 })
+const rules = counts({ fewest: 2, least: 8, most: 500, named: 12 })
 
 type Known = Placed
 
 const fewer = (items: Property<readonly Plotted[]>): Property<readonly Plotted[]> => ({
   ...items,
-  type: `${items.type}. For fewer than ${String(rules.least)} items, use bubble when a third measure sizes each item, or positioning-map when one item is your offering among competitors`,
+  type: `${items.type}. ${String(rules.least)} or more read best. For fewer than ${String(rules.least)} items, use bubble when a third measure sizes each item, or positioning-map when one item is your offering among competitors`,
 })
 
 const mean = (values: readonly number[]) => values.reduce((sum, value) => sum + value, 0) / values.length
@@ -73,13 +73,13 @@ export const scatter = defineBlock({
           ["Birmingham", 5.8, 6.2],
           ["Glasgow", 6.3, 6.0],
         ],
-        { min: rules.least, max: rules.most },
+        { min: rules.fewest, max: rules.most },
       ),
     ),
     named: names(
       ["Bath"],
-      { min: 0, max: rules.named },
-      "names of the items the message is about, drawn in colour and named beside their points",
+      { min: 0, max: rules.most },
+      `names of the items the message is about, drawn in colour and named beside their points; up to ${String(rules.named)} read best`,
     ),
     averages: choice(["both", "none"], "both"),
     note: text(
@@ -100,10 +100,19 @@ export const scatter = defineBlock({
     const known: readonly Known[] = items.flatMap(([name, x, y]: Plotted, at) =>
       x === null || y === null ? [] : [{ name, x, y, key: keys[at]! }],
     )
+    if (known.length < rules.fewest)
+      throw new BlockPropertyError("items", "scatter: give two items or more that have both measures")
     if (known.length < rules.least)
-      throw new BlockPropertyError(
+      advise(
         "items",
-        `scatter: ${String(known.length)} items have both measures and a pattern needs ${String(rules.least)}; compare fewer items with the dot plot or bar block`,
+        "block-count",
+        `${String(known.length)} items have both measures, and a pattern reads best with ${String(rules.least)} or more. Compare fewer items with the dot plot or bar block.`,
+      )
+    if (named.length > rules.named)
+      advise(
+        "named",
+        "block-count",
+        `${String(named.length)} named items are more than the ${String(rules.named)} that read well. Name only the items the message is about.`,
       )
     const xs = niceTicks(known.map(({ x }) => x))
     const ys = niceTicks(known.map(({ y }) => y))

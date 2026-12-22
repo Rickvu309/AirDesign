@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { accent, bold, bottom, drawn, middle, right } from "../../../testing/drawn-chart.js"
+import { notesOf } from "../../../tree/index.js"
 
 type Run = readonly { readonly x: number; readonly y: number }[]
 
@@ -194,27 +195,56 @@ describe("the area block", () => {
     expect(chart.problems()).toEqual([])
   })
 
-  it("allows a fifth series only for an ordered scale", () => {
+  it("notes a fifth series unless the scale is ordered, and draws up to ten in shades that alternate", () => {
     const five = ["18–24", "25–34", "35–44", "45–54", "55+"].map((name, k) => [name, online.map((v) => v + k)])
-    expect(() => drawn("area", { series: five, focus: "" })).toThrow(
-      /area: stack at most four series, five for an ordered scale such as age bands; combine the smallest as Other/,
-    )
+    expect(notesOf(() => drawn("area", { series: five, focus: "", scale: "ordered" }))).toEqual([])
+    for (const count of [5, 6, 10]) {
+      const many = Array.from({ length: count }, (_, k) => [`Band ${String(k + 1)}`, online.map((v) => v + k)])
+      let chart: ReturnType<typeof drawn> | undefined
+      expect(notesOf(() => (chart = drawn("area", { series: many, focus: "" })))).toEqual([
+        {
+          field: "series",
+          code: "block-count",
+          note: expect.stringContaining(`${String(count)} series are more than the 4`),
+        },
+      ])
+      expect(chart!.problems(), String(count)).toEqual([])
+      const shades = many.map(([name]) => JSON.stringify(doom.propOf(chart!.node(`Area: ${String(name)}`)!, "fills")))
+      expect(shades.every((shade, k) => k === 0 || shade !== shades[k - 1])).toBe(true)
+    }
     expect(drawn("area", { series: five, focus: "", scale: "ordered" }).has("Area: 55+")).toBe(true)
   })
 
-  it("refuses five periods, negative values, a gap without a note, a series of another length and an unknown focus", () => {
-    expect(() => drawn("area", { periods: ["A", "B", "C", "D", "E"] })).toThrow(
-      /area: periods must be a list of 6 to 120 different periods; five or fewer go to the column or stacked-column block/,
-    )
+  it("refuses one period, negative values, a series of another length and an unknown focus", () => {
+    expect(() => drawn("area", { periods: ["A"] })).toThrow(/area: periods must be a list of 2 to 120/)
     expect(() => drawn("area", { series: [["Online", online.map((v, i) => (i === 2 ? -1 : v))]] })).toThrow(
       /area: give values of zero or more; negative values or series that cross go to the line block/,
-    )
-    expect(() => drawn("area", { series: [["Online", online.map((v, i) => (i === 2 ? null : v))]] })).toThrow(
-      /area: say in note why a period has no value/,
     )
     expect(() => drawn("area", { series: [["Online", [1, 2, 3]]] })).toThrow(
       /area: give each series one value per period, 10 values/,
     )
     expect(() => drawn("area", { focus: "Mail" })).toThrow(/area: focus must be "" or one of "Online"/)
+  })
+
+  it("notes five periods or fewer and a gap without a note, and draws them", () => {
+    expect(notesOf(() => drawn("area", {}))).toEqual([])
+    for (const count of [2, 5]) {
+      const props = { periods: ["A", "B", "C", "D", "E"].slice(0, count), series: [["Online", online.slice(0, count)]] }
+      let chart: ReturnType<typeof drawn> | undefined
+      expect(notesOf(() => (chart = drawn("area", props)))).toEqual([
+        {
+          field: "periods",
+          code: "block-count",
+          note: expect.stringContaining(`${String(count)} periods are fewer than the 6`),
+        },
+      ])
+      expect(chart!.problems(), String(count)).toEqual([])
+    }
+    const gap = [["Online", online.map((v, i) => (i === 2 ? null : v))]]
+    let chart: ReturnType<typeof drawn> | undefined
+    expect(notesOf(() => (chart = drawn("area", { series: gap })))).toEqual([
+      { field: "note", code: "block-form", note: expect.stringContaining("Say in note why the value is missing") },
+    ])
+    expect(chart!.problems()).toEqual([])
   })
 })

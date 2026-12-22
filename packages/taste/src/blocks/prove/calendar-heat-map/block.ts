@@ -1,4 +1,4 @@
-import { BlockPropertyError, filled, series, text, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, filled, series, text, counts } from "../../../tree/index.js"
 import { number } from "../../../tree/index.js"
 import { fixedFacts } from "../../../tree/index.js"
 import { type LayoutFrame, rowFrame, gridFrame } from "../../../tree/index.js"
@@ -12,7 +12,7 @@ import { sourceLine, sourceProperty } from "../../../families/charts/index.js"
 
 const rules = {
   days: fixedFacts.daysPerWeek,
-  ...counts({ weeks: 53, strips: 2 }),
+  ...counts({ weeks: 53, strips: 2, listed: 4 }),
   dayMillis: fixedFacts.millisecondsPerDay,
   precision: fixedFacts.calendarSampleFractionDigits,
   dateLength: fixedFacts.isoDateLength,
@@ -111,7 +111,8 @@ function strip(
   const starts = days.flatMap((day, at) =>
     day.getUTCDate() === 1 ? [{ month: monthName.format(day), week: weekOf(at) }] : [],
   )
-  const weeks = Array.from({ length: rules.weeks }, (_, week): LayoutFrame =>
+  const span = Math.max(rules.weeks, weekOf(days.length - 1) + 1)
+  const weeks = Array.from({ length: span }, (_, week): LayoutFrame =>
     gridFrame(
       `Week: ${year}, ${String(week + 1)}`,
       {
@@ -153,7 +154,7 @@ function strip(
           type: "frame",
           name: `Weeks: ${year} ${month}`,
           props: { sizing: { w: "hug", h: "hug" }, layout: across },
-          children: weeks.slice(week, starts[at + 1]?.week ?? rules.weeks),
+          children: weeks.slice(week, starts[at + 1]?.week ?? span),
         },
       ],
     })),
@@ -187,6 +188,15 @@ function strip(
   ])
 }
 
+const single = "{sizing.calendarHeatMap.single.h}"
+const paired = "{sizing.calendarHeatMap.paired.h}"
+const stripsHeight = (strips: number, kit: Kit) =>
+  strips === 1
+    ? single
+    : strips === rules.strips
+      ? paired
+      : kit.number(paired) + (strips - rules.strips) * (kit.number(paired) - kit.number(single))
+
 export const calendarHeatMap = defineBlock({
   name: "calendar-heat-map",
   evidence: ["Daily observations with weekday or seasonal patterns", "Events or observations by day"],
@@ -194,9 +204,9 @@ export const calendarHeatMap = defineBlock({
   guidance:
     "Give one or two calendar years, each with one number per day starting January 1. Use null for a day with no record. Both years use one scale. For a two-date comparison, use table.",
   layout: "grid",
-  minimum: ({ years }, form) => ({
+  minimum: ({ years }, form, kit) => ({
     w: form === "regular" ? "{sizing.calendarHeatMap.minimum.regular.w}" : "{sizing.calendarHeatMap.minimum.compact.w}",
-    h: years.length === 1 ? "{sizing.calendarHeatMap.single.h}" : "{sizing.calendarHeatMap.paired.h}",
+    h: stripsHeight(years.length, kit),
   }),
   props: {
     title: text("Bike rentals peak on summer weekends", titleMeaning),
@@ -204,8 +214,8 @@ export const calendarHeatMap = defineBlock({
     unit: filled("rentals a day", "unit of the daily readings in the key"),
     years: series(
       [firstYear],
-      { min: 1, max: rules.strips },
-      `a list of one or two [year, daily values] strips. ${advice}`,
+      { min: 1, max: rules.listed },
+      `a list of up to ${String(rules.listed)} [year, daily values] strips, one or two reading best. ${advice}`,
     ),
     source: sourceProperty,
   },
@@ -213,6 +223,12 @@ export const calendarHeatMap = defineBlock({
   forms: ["regular", "compact"],
   advice,
   build: ({ source, title, subtitle, unit, years }, kit, form) => {
+    if (years.length > rules.strips)
+      advise(
+        "years",
+        "block-count",
+        `${String(years.length)} years are more than the ${String(rules.strips)} a calendar heat map reads well with. ${advice}`,
+      )
     const strips = years
       .toSorted(([a], [b]) => a.localeCompare(b))
       .map(([year, values]) => {
@@ -221,11 +237,6 @@ export const calendarHeatMap = defineBlock({
           throw new BlockPropertyError(
             "years",
             `Calendar heat map: give ${year} one value per day from January 1, ${String(days.length)} values. Use null for a day with no record.`,
-          )
-        if (Math.ceil((days[0]!.getUTCDay() + days.length) / rules.days) > rules.weeks)
-          throw new BlockPropertyError(
-            "years",
-            `Calendar heat map: ${year} takes more than 53 Sunday-start weeks. Use a regular heat map for that year.`,
           )
         return { year, days, values }
       })
@@ -296,7 +307,7 @@ export const calendarHeatMap = defineBlock({
         box: {
           ...box,
           w: "{layout.region.body.w}",
-          h: years.length === 1 ? "{sizing.calendarHeatMap.single.h}" : "{sizing.calendarHeatMap.paired.h}",
+          h: stripsHeight(years.length, kit),
         },
         sizing: { w: "fixed", h: "hug", ...(form === "regular" ? { minW: "{layout.region.body.w}" } : {}) },
         layout: { ...stacked, gap: "{space.150}" },

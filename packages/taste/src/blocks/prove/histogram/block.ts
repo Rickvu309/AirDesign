@@ -1,4 +1,4 @@
-import { BlockPropertyError, choice, list, reference, text, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, choice, list, reference, text, counts } from "../../../tree/index.js"
 import { fixedFacts } from "../../../tree/index.js"
 import { number } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, plotFrame } from "../../../tree/index.js"
@@ -149,7 +149,7 @@ export const histogram = defineBlock({
       number(0, "a count of zero or more", (value) => value >= 0),
       [9, 24, 21, 14, 10, 8, 6, 4, 4],
       rules.listed,
-      "a list of counts of zero or more, one per bin from the lowest, open bins included",
+      `a list of up to ${String(rules.listed)} counts of zero or more, one per bin from the lowest, open bins included, ${String(rules.fewest)} to ${String(rules.most)} reading best`,
     ),
     open: choice(opens, "last"),
     focus: list(reference(null), [12, null], 2, focusMeaning),
@@ -162,15 +162,23 @@ export const histogram = defineBlock({
   },
   variants: [],
   build: ({ source, title, subtitle, from, width, counts, open, focus, measure, suffix }, kit) => {
-    if (counts.length < rules.fewest)
+    const least = open === "both" ? 2 : 1
+    if (counts.length < least)
       throw new BlockPropertyError(
         "counts",
-        `histogram: you gave ${String(counts.length)} bins and a distribution needs at least ${String(rules.fewest)} to show its shape. Cut narrower bins, or compare the classes with the bar block.`,
+        `histogram: you gave ${String(counts.length)} counts, and open ${JSON.stringify(open)} needs at least ${String(least)}. Give one count per bin, open bins included.`,
+      )
+    if (counts.length < rules.fewest)
+      advise(
+        "counts",
+        "block-count",
+        `${String(counts.length)} ${counts.length === 1 ? "bin is" : "bins are"} fewer than the ${String(rules.fewest)} a distribution needs to show its shape. Cut narrower bins, or compare the classes with the bar block.`,
       )
     if (counts.length > rules.most)
-      throw new BlockPropertyError(
+      advise(
         "counts",
-        `histogram: you gave ${String(counts.length)} bins and a histogram reads with at most ${String(rules.most)}. Cut wider bins.`,
+        "block-count",
+        `${String(counts.length)} bins are more than the ${String(rules.most)} a histogram reads well with. Cut wider bins.`,
       )
     const { bins, edges, edgeOf, listed } = binsOf(from, width, counts, open)
     const light = lit(focus, edgeOf, listed)

@@ -1,4 +1,5 @@
 import {
+  advise,
   BlockPropertyError,
   choice,
   counts,
@@ -30,7 +31,7 @@ import { sourceProperty } from "../../../families/charts/index.js"
 import { plotFrame } from "../../../tree/index.js"
 
 const half = 1 / 2
-const { mostClaimed } = counts({ mostClaimed: 4 })
+const rules = counts({ keyed: 6, parts: 5, mostParts: 12, periods: 20, mostPeriods: 40 })
 
 const focusParts: Property<string | readonly string[] | null> = {
   type: "the part the title is about, drawn on the zero line in the accent, or a list of the parts whose sum the title claims, which share the accent and print their sum beside the first column, or the last when you add its period name; leave it out for the first part",
@@ -40,7 +41,7 @@ const focusParts: Property<string | readonly string[] | null> = {
     text("").accepts(value) ||
     (Array.isArray(value) &&
       value.length > 0 &&
-      value.length <= mostClaimed &&
+      value.length <= rules.mostParts + 1 &&
       value.every((each) => text("").accepts(each) && each.trim() !== "") &&
       new Set(value).size === value.length),
 }
@@ -60,7 +61,11 @@ export const stackedColumn = defineBlock({
   props: {
     title: text("Cloud grows to half of revenue as licences shrink", titleMeaning),
     subtitle: text("Group revenue by product line, 2022–2026E, $M (E: estimate)", subtitleMeaning),
-    periods: names(["2022", "2023", "2024", "2025", "2026E"], { min: 2, max: 20 }),
+    periods: names(
+      ["2022", "2023", "2024", "2025", "2026E"],
+      { min: 1, max: rules.mostPeriods },
+      `different names, 2 to ${String(rules.periods)} reading best`,
+    ),
     parts: series(
       [
         ["Cloud", [12, 21, 33, 46, 60]],
@@ -68,7 +73,8 @@ export const stackedColumn = defineBlock({
         ["Services", [18, 19, 20, 21, 22]],
         ["Support", [9, 10, 10, 11, 11]],
       ],
-      { min: 2, max: 5 },
+      { min: 1, max: rules.mostParts },
+      `a list of up to ${String(rules.mostParts)} [name, values] series with different names, 2 to ${String(rules.parts)} reading best, one value per period`,
     ),
     focus: focusParts,
     suffix: text("", suffixMeaning),
@@ -100,10 +106,36 @@ export const stackedColumn = defineBlock({
     if (claimedPeriods.length > 1)
       throw new BlockPropertyError("focus", "stacked-column: focus names one period for the claimed sum")
     const claimAt = claimedPeriods.length === 0 ? 0 : periods.indexOf(claimedPeriods[0]!)
-    if (claimAt !== 0 && claimAt !== periods.length - 1)
-      throw new BlockPropertyError(
+    const claimBeside = claimed.length > 1 && (claimAt === 0 || claimAt === periods.length - 1)
+    if (claimed.length > 1 && !claimBeside)
+      advise(
         "focus",
-        "stacked-column: the claimed sum prints beside the first or the last column; name one of those periods, or put the period the title names first or last",
+        "block-form",
+        `The sum for ${JSON.stringify(periods[claimAt])} is left out, because it prints only beside the first or the last column. Put the period the title names first or last.`,
+      )
+    if (given.length > rules.parts)
+      advise(
+        "parts",
+        "block-count",
+        `${String(given.length)} parts are more than the ${String(rules.parts)} a stack reads well with. Combine the smallest parts as Other.`,
+      )
+    if (given.length < 2)
+      advise(
+        "parts",
+        "block-count",
+        "A stack splits a total into 2 parts or more, and this one has 1. Add the other parts, or use the column block.",
+      )
+    if (periods.length > rules.periods)
+      advise(
+        "periods",
+        "block-count",
+        `${String(periods.length)} columns are more than the ${String(rules.periods)} that read well. Use longer periods, such as years, or show the trend with the area block.`,
+      )
+    if (periods.length < 2)
+      advise(
+        "periods",
+        "block-count",
+        "The chart compares 2 columns or more, and this one has 1. Add periods, or show one whole with the composition-bar block.",
       )
     const labelledShare = kit.number("{layout.region.stackedColumn.labelledShare}")
     const rank = (name: string) => (lit(name) ? claimed.indexOf(name) : claimed.length + Number(name === "Other"))
@@ -150,6 +182,8 @@ export const stackedColumn = defineBlock({
     const totalsCrowded = totals.some(
       (total) => kit.labelSize(totalValue(total)).w + kit.number("{gap.related}") > slot,
     )
+    const nameRoom = Math.max(...periods.map((period) => kit.labelSize(period).w)) + kit.number("{gap.related}")
+    const nameEvery = periods.length > rules.periods ? Math.max(1, Math.ceil(nameRoom / slot)) : 1
     const ended = (i: number) => !totalsCrowded || i === 0 || i === last || i === claimAt
     const claimTop = height(below(claimed.length, claimAt), claimAt)
     const claimText = normalised
@@ -157,13 +191,16 @@ export const stackedColumn = defineBlock({
       : totalValue(below(claimed.length, claimAt))
     const gap = kit.number("{gap.related}")
     const bracketW = kit.number("{part.bracket.width}")
-    const onRight = claimed.length > 1 && claimAt > 0
+    const onRight = claimBeside && claimAt > 0
     const room = onRight ? gap + bracketW + gap + kit.labelSize(claimText, "heading").w + gap : 0
     const joined = rampFill("sequential", rampSteps[1]!)
     const color = (name: string, k: number) =>
       name !== focus && lit(name)
         ? { ramp: joined }
-        : { emphasis: name === focus ? "emphasised" : "default", shade: shades[k - claimed.length] ?? "darkest" }
+        : {
+            emphasis: name === focus ? "emphasised" : "default",
+            shade: shades[Math.max(0, k - claimed.length) % shades.length]!,
+          }
     const entries = stack
       .map(([words], k) => ({
         part: "segment" as const,
@@ -175,7 +212,8 @@ export const stackedColumn = defineBlock({
     const plotH = plotLabelHeight(kit)
     const nameW = kit.number("{layout.region.barNames.w}")
     const labelCentre = (k: number) => height(below(k, last) + amounts[k]![last]! * half, last)
-    const { key, labels } = normalised
+    const keyBeside = normalised && stack.length <= rules.keyed
+    const { key, labels } = keyBeside
       ? kit.legendNames(
           entries,
           [last].map((i) =>
@@ -198,32 +236,31 @@ export const stackedColumn = defineBlock({
           ),
         )
       : { key: undefined, labels: [] }
-    const claimMarks =
-      claimed.length < 2
-        ? []
-        : [
-            kit.part(
-              "bracket",
-              { name: "Claim bracket", emphasis: "emphasised", opens: onRight ? "left" : "right" },
-              {
-                plot: { x: onRight ? "end" : "start", y: [0, claimTop], offset: { x: onRight ? gap : 0 } },
-                sizing: { w: "fixed", h: "fill" },
+    const claimMarks = !claimBeside
+      ? []
+      : [
+          kit.part(
+            "bracket",
+            { name: "Claim bracket", emphasis: "emphasised", opens: onRight ? "left" : "right" },
+            {
+              plot: { x: onRight ? "end" : "start", y: [0, claimTop], offset: { x: onRight ? gap : 0 } },
+              sizing: { w: "fixed", h: "fill" },
+            },
+          ),
+          kit.part(
+            "value-label",
+            { name: "Claim", text: claimText, size: "headline", ink: "accent", emphasis: "emphasised", side: "none" },
+            {
+              plot: {
+                x: onRight ? "end" : "start",
+                y: claimTop * half,
+                align: onRight ? "center-left" : "center-right",
+                offset: { x: onRight ? gap * 2 + bracketW : -gap - bracketW },
               },
-            ),
-            kit.part(
-              "value-label",
-              { name: "Claim", text: claimText, size: "headline", ink: "accent", emphasis: "emphasised", side: "none" },
-              {
-                plot: {
-                  x: onRight ? "end" : "start",
-                  y: claimTop * half,
-                  align: onRight ? "center-left" : "center-right",
-                  offset: { x: onRight ? gap * 2 + bracketW : -gap - bracketW },
-                },
-                sizing: { w: "hug", h: "hug" },
-              },
-            ),
-          ]
+              sizing: { w: "hug", h: "hug" },
+            },
+          ),
+        ]
     return chartFrame(
       "Stacked column chart",
       "{layout.region.stack.w}",
@@ -282,14 +319,20 @@ export const stackedColumn = defineBlock({
                       { plot: { x: i, y: totals[i]! } },
                     ),
                   ]),
-              kit.part(
-                "label",
-                { name: `Name: ${key}`, text: period, emphasis: "muted", size: "caption", side: "below" },
-                { plot: { x: [i - half, i + half], y: 0 } },
-              ),
+              ...((last - i) % nameEvery === 0
+                ? [
+                    kit.part(
+                      "label",
+                      { name: `Name: ${key}`, text: period, emphasis: "muted", size: "caption", side: "below" },
+                      nameEvery === 1
+                        ? { plot: { x: [i - half, i + half], y: 0 } }
+                        : { plot: { x: i, y: 0 }, sizing: { w: "hug", h: "hug" } },
+                    ),
+                  ]
+                : []),
             ]
           }),
-          ...(normalised
+          ...(keyBeside
             ? []
             : stack.map(([name], k) =>
                 kit.part(
@@ -301,7 +344,7 @@ export const stackedColumn = defineBlock({
                     side: "right",
                   },
                   {
-                    plot: { x: "end", y: below(k, last) + amounts[k]![last]! * half, offset: { x: room } },
+                    plot: { x: "end", y: labelCentre(k), offset: { x: room } },
                     sizing: { w: "hug", h: "hug" },
                   },
                 ),

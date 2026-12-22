@@ -1,4 +1,4 @@
-import { BlockPropertyError, choice, pick, rows, text, keysOf } from "../../../tree/index.js"
+import { advise, choice, pick, rows, text, keysOf } from "../../../tree/index.js"
 import {
   changeBracket,
   changeMeaning,
@@ -58,7 +58,11 @@ export const column = defineBlock({
   build: ({ source, title, subtitle, rows: given, focus, change, order, suffix, variant, categories, series }, kit) => {
     if (variant !== "single") {
       if (change.trim() !== "")
-        throw new BlockPropertyError("change", 'column: the change bracket draws on the single variant; give "" here')
+        advise(
+          "change",
+          "block-form",
+          "the change bracket draws only on the single variant, so it is left out here. Say the change in the title, or use the single variant.",
+        )
       const { plot, key } = seriesBars(
         {
           categories,
@@ -81,6 +85,13 @@ export const column = defineBlock({
     const shown = ordered(given, order)
     const values = printed(shown, suffix)
     const known = shown.flatMap(([, value], at) => (value === null ? [] : [{ at, value }]))
+    const spans = known.length > 1
+    if (change.trim() !== "" && !spans)
+      advise(
+        "change",
+        "block-form",
+        "the change bracket needs two columns with values, so it is left out. Add the column to compare with, or leave change empty.",
+      )
     const keys = keysOf(given.map(([name]) => name))
     const { scale } = valueScale(shown)
     return chartFrame(
@@ -141,7 +152,7 @@ export const column = defineBlock({
             kit,
             {
               block: "column",
-              words: change,
+              words: spans ? change : "",
               from: known[0]?.value ?? 0,
               to: known.at(-1)?.value ?? 0,
               intervals: (known.at(-1)?.at ?? 0) - (known[0]?.at ?? 0),

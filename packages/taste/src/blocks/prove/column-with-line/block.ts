@@ -1,4 +1,4 @@
-import { BlockPropertyError, names, series, text, keysOf } from "../../../tree/index.js"
+import { advise, BlockPropertyError, counts, names, series, text, keysOf } from "../../../tree/index.js"
 import {
   chartFrame,
   zeroAxis,
@@ -15,6 +15,7 @@ import { sourceProperty } from "../../../families/charts/index.js"
 import { plotFrame } from "../../../tree/index.js"
 
 const half = 1 / 2
+const rules = counts({ fewest: 3, most: 20, listed: 60 })
 
 type Values = readonly (number | null)[]
 
@@ -46,11 +47,10 @@ export const columnWithLine = defineBlock({
   props: {
     title: text("Revenue grew 86% since 2018 as operating margin recovered to 18.9%", titleMeaning),
     subtitle: text("Group revenue and operating margin by year, 2018–2025", subtitleMeaning),
-    periods: names(
-      ["2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"],
-      { min: 3, max: 20 },
-      "different periods; two go to the kpi or comparison block",
-    ),
+    periods: {
+      ...names(["2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], { min: 2, max: rules.listed }),
+      type: `a list of 2 to ${String(rules.listed)} different periods, ${String(rules.fewest)} to ${String(rules.most)} reading best; two read better in the kpi or comparison block`,
+    },
     columns: series([["Revenue, $M", [412, 455, 398, 486, 571, 634, 702, 768]]], { min: 1, max: 1 }),
     line: series([["Operating margin, %", [14.2, 15.1, 9.8, 13.6, 16.0, 17.4, 18.1, 18.9]]], { min: 1, max: 1 }),
     columnSuffix: text("", suffixMeaning),
@@ -74,10 +74,23 @@ export const columnWithLine = defineBlock({
       if (present(values).length === 0)
         throw new BlockPropertyError(field, "column-with-line: give each series at least one value")
     }
+    if (periods.length < rules.fewest)
+      advise(
+        "periods",
+        "block-count",
+        `${String(periods.length)} periods are fewer than the ${String(rules.fewest)} a column with line chart reads well with. Compare them in the kpi or comparison block.`,
+      )
+    if (periods.length > rules.most)
+      advise(
+        "periods",
+        "block-count",
+        `${String(periods.length)} periods are more than the ${String(rules.most)} a column with line chart reads well with. Combine them into longer periods, or use a line for each measure.`,
+      )
     if (note === "" && [...heights, ...rates].includes(null))
-      throw new BlockPropertyError(
+      advise(
         "note",
-        "column-with-line: say in note why a period has no value; its column stays empty and the line breaks there",
+        "block-form",
+        "a period has no value, so its column stays empty or the line breaks there without a reason. Say in note why the value is missing.",
       )
     const low = Math.min(0, ...present(heights))
     const high = Math.max(0, ...present(heights))

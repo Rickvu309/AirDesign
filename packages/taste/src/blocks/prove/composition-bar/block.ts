@@ -1,4 +1,4 @@
-import { choice, focusIn, rows, text, keysOf, counts } from "../../../tree/index.js"
+import { advise, choice, focusIn, rows, text, keysOf, counts } from "../../../tree/index.js"
 import { fixedFacts } from "../../../tree/index.js"
 import { type LayoutFrame, columnFrame, gridFrame, originBox, plotFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
@@ -9,7 +9,7 @@ import { defineBlock } from "../../../families/kit/index.js"
 import { sourceProperty } from "../../../families/charts/index.js"
 import { type Part, partOrder, wholeOf } from "../../../families/plots/index.js"
 
-const rules = counts({ parts: 5, focused: 6, ordered: 5 })
+const rules = counts({ parts: 5, focused: 6, ordered: 5, keyRow: 6 })
 const half = 1 / 2
 const strongest = rampSteps.at(-1)!
 
@@ -36,7 +36,14 @@ function fillOf(part: Part, { focus, unlit, steps }: Look, k: number) {
     return { fill: { ramp }, strong: isStrong(ramp) }
   }
   const lit = part.name === focus
-  const shade = shades[unlit.findIndex((each) => each.name === part.name)]
+  const shade =
+    shades[
+      Math.max(
+        0,
+        unlit.findIndex((each) => each.name === part.name),
+      ) %
+        (shades.length + 1)
+    ]
   return {
     fill: {
       emphasis: lit ? ("emphasised" as const) : ("default" as const),
@@ -72,20 +79,23 @@ function namesUnder(parts: readonly Part[], look: Look, kit: Kit): LayoutFrame {
 }
 
 function keyUnder(parts: readonly Part[], look: Look, kit: Kit) {
-  return kit.part(
-    "legend",
-    {
-      spacing: "series",
-      entries: parts.map((part, k) => ({
-        part: "segment",
-        words: wordsOf(part, look),
-        key: look.keys[k]!,
-        label: `Name: ${look.keys[k]!}`,
-        props: fillOf(part, look, k).fill,
-      })),
-    },
-    { sizing: { w: "fill", h: "hug" } },
+  const entries = parts.map((part, k) => ({
+    part: "segment" as const,
+    words: wordsOf(part, look),
+    key: look.keys[k]!,
+    label: `Name: ${look.keys[k]!}`,
+    props: fillOf(part, look, k).fill,
+  }))
+  const rows = Array.from({ length: Math.ceil(entries.length / rules.keyRow) }, (_, at) =>
+    kit.part(
+      "legend",
+      { spacing: "series", entries: entries.slice(at * rules.keyRow, (at + 1) * rules.keyRow) },
+      { sizing: { w: "fill", h: "hug" } },
+    ),
   )
+  return rows.length === 1
+    ? rows[0]!
+    : columnFrame("Names", { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}" }, rows)
 }
 
 export const compositionBar = defineBlock({
@@ -121,20 +131,22 @@ export const compositionBar = defineBlock({
       focus,
       given.map(([name]) => name),
     )
-    const { parts, note } = wholeOf("composition-bar", given, {
-      most: scale === "ordered" ? rules.ordered : focus === "" ? rules.parts : rules.focused,
-      order,
-      other:
-        scale !== "ordered" && focus === ""
-          ? "name the part the title is about as focus to show six, or combine the smallest as Other"
-          : "combine the smallest as Other",
-    })
+    const { parts, note } = wholeOf("composition-bar", given, { order })
+    const most = scale === "ordered" ? rules.ordered : focus === "" ? rules.parts : rules.focused
+    if (parts.length > most)
+      advise(
+        "parts",
+        "block-count",
+        scale === "ordered"
+          ? `${String(parts.length)} parts are more than the ${String(most)} shades an ordered scale has, so they are coloured as separate parts. Combine neighbouring bands.`
+          : `${String(parts.length)} parts are more than the ${String(most)} a composition bar reads well with${focus === "" ? " when none is in focus" : ""}. Combine the smallest as Other.`,
+      )
     const look = {
       insideShare: kit.number("{layout.region.compositionBar.insideShare}"),
       focus,
       unlit: parts.filter(({ name }) => name !== focus),
       keys: keysOf(parts.map(({ name }) => name)),
-      steps: scale === "ordered" ? rampStepsFor(parts.length) : undefined,
+      steps: scale === "ordered" && parts.length <= rules.ordered ? rampStepsFor(parts.length) : undefined,
     }
     const frame = chartFrame(
       "Composition bar",

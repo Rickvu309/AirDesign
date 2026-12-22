@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, styles } from "../../../index.js"
+import { notesOf } from "../../../tree/index.js"
 
 const estimate = doom.measureWith({})
 const { theme } = styles.find(({ id }) => id === "consulting")!
@@ -105,15 +106,48 @@ describe("the scatter block", () => {
     expect(map.problems()).toEqual([])
   })
 
-  it("refuses fewer than eight items and a named item that is not there", () => {
-    const few = Array.from({ length: 5 }, (_, i) => [`Store ${String(i + 1)}`, i, i * 2])
-    expect(() => drawn({ items: few, named: [] })).toThrow(/eight|8/)
+  it("notes fewer than eight items and draws them, and refuses fewer than two measured items and a named item that is not there", () => {
+    expect(notesOf(() => drawn({}))).toEqual([])
+    for (const count of [2, 4, 7]) {
+      const items = Array.from({ length: count }, (_, i) => [`Store ${String(i + 1)}`, 3 + i, 4 + i * 2])
+      let map: ReturnType<typeof drawn> | undefined
+      expect(notesOf(() => (map = drawn({ items, named: [] })))).toEqual([
+        {
+          field: "items",
+          code: "block-count",
+          note: expect.stringMatching(/^\d items have both.*8 or more.*dot plot/),
+        },
+      ])
+      expect(map!.down("Point")).toHaveLength(count)
+      expect(map!.problems(), String(count)).toEqual([])
+    }
+    const half = [
+      ["A", 1, 2],
+      ["B", null, 3],
+    ]
+    expect(() => drawn({ items: half, named: [], note: "B has no data" })).toThrow(/two items or more that have both/)
     expect(() => drawn({ named: ["Paris"] })).toThrow(/not an item/)
   })
 
-  it("sends six named items to the block that plots a few", () => {
-    const six = Array.from({ length: 6 }, (_, i) => [`Market ${String(i + 1)}`, i * 20, i * 700])
-    expect(() => drawn({ items: six, named: [] })).toThrow(
+  it("notes more than twelve named items and names every one", () => {
+    const items = Array.from({ length: 26 }, (_, i) => [
+      `S${String(i + 1)}`,
+      10 + (i % 6) * 15,
+      10 + Math.floor(i / 6) * 20,
+    ])
+    for (const count of [13, 26]) {
+      let map: ReturnType<typeof drawn> | undefined
+      const named = items.slice(0, count).map(([name]) => name)
+      expect(notesOf(() => (map = drawn({ items, named, averages: "none" })))).toEqual([
+        { field: "named", code: "block-count", note: expect.stringContaining(`${String(count)} named items are more`) },
+      ])
+      expect(map!.down("Name")).toHaveLength(count)
+      expect(map!.problems(), String(count)).toEqual([])
+    }
+  })
+
+  it("sends a single item to the block that plots a few", () => {
+    expect(() => drawn({ items: [["Market", 20, 700]], named: [] })).toThrow(
       "For fewer than 8 items, use bubble when a third measure sizes each item, or positioning-map when one item is your offering among competitors",
     )
   })

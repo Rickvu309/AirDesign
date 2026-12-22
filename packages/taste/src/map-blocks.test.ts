@@ -9,20 +9,8 @@ const { theme } = styles[0]!
 const deck = { theme, size: format.size }
 
 describe("value map", () => {
-  it("refuses counts and small comparisons", () => {
+  it("refuses counts", () => {
     expect(() => block("value-map", { quantity: "count" }, deck)).toThrow(/bubble map/)
-    expect(() =>
-      block(
-        "value-map",
-        {
-          rates: [
-            ["TLC", 12],
-            ["TLD", 14],
-          ],
-        },
-        deck,
-      ),
-    ).toThrow(/bar chart/)
   })
 
   it("draws all 12 UK outlines, five bands and a separate no-data key", () => {

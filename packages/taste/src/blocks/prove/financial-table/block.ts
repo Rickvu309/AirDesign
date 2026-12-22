@@ -1,4 +1,5 @@
 import {
+  advise,
   BlockPropertyError,
   choice,
   filled,
@@ -18,12 +19,12 @@ import { defineBlock } from "../../../families/kit/index.js"
 import { fitTableWidth, gridOf, none, ruledRows, shared, stacked } from "../../../families/tables/index.js"
 import { sourceLine, sourceProperty } from "../../../families/charts/index.js"
 
-const rules = counts({ lines: 12, periods: 6, standardPeriods: 4, precision: 8 })
+const rules = counts({ lines: 12, linesListed: 40, periods: 6, periodsListed: 12, standardPeriods: 4, precision: 8 })
 const minimum = { w: "{sizing.financialTable.minimum.w}", h: "{sizing.financialTable.minimum.h}" } as const
 const advice = "Split a longer statement after a subtotal and repeat the period headers."
 const roles = choice(["line", "detail", "subtotal"], "line")
 const words = filled("")
-const values = list(reference(null), [], rules.periods)
+const values = list(reference(null), [], rules.periodsListed)
 const band = "{space.050}"
 const box = {
   x: 0,
@@ -82,8 +83,13 @@ export const financialTable = defineBlock({
   guidance:
     "Give comparable periods and one currency and scale. List statement lines in order, with subtotals below their components. Mark details for indentation and give any row with an exceptional unit its own label. Deductions entered as negative numbers print in brackets. Use null when unavailable. Use up to four periods on 4:3 or six on 16:9.",
   layout: "grid",
-  minimum: ({ periods }) => {
+  minimum: ({ periods }, _form, kit) => {
     if (periods.length === rules.periods) return { ...minimum, w: "{sizing.financialTable.minimum.sixPeriods.w}" }
+    if (periods.length > rules.periods) {
+      const most = kit.number("{sizing.financialTable.minimum.sixPeriods.w}")
+      const each = most - kit.number("{sizing.financialTable.minimum.fivePeriods.w}")
+      return { ...minimum, w: most + (periods.length - rules.periods) * each }
+    }
     return periods.length > rules.standardPeriods
       ? { ...minimum, w: "{sizing.financialTable.minimum.fivePeriods.w}" }
       : minimum
@@ -94,8 +100,8 @@ export const financialTable = defineBlock({
     units: filled("USD millions", "currency and scale shared by the figures, such as USD millions"),
     periods: names(
       ["FY23", "FY24", "FY25"],
-      { min: 1, max: rules.periods },
-      `comparable period headers in statement order. ${advice}`,
+      { min: 1, max: rules.periodsListed },
+      `comparable period headers in statement order, up to ${String(rules.periods)} reading best. ${advice}`,
     ),
     decimals: level(1, rules.precision),
     lines: list(
@@ -110,8 +116,8 @@ export const financialTable = defineBlock({
         { label: "Income tax", role: "detail", values: [-1, -1.3, -1.8] },
         { label: "Net income", role: "subtotal", values: [2.9, 4.1, 5.8] },
       ],
-      rules.lines,
-      `a list of up to twelve statement lines, each ${line.type}. ${advice}`,
+      rules.linesListed,
+      `a list of statement lines, up to ${String(rules.lines)} reading best, each ${line.type}. ${advice}`,
     ),
     source: sourceProperty,
   },
@@ -120,6 +126,18 @@ export const financialTable = defineBlock({
   fit: (laid) => fitTableWidth(laid, advice),
   build: ({ source, title, subtitle, units, periods, decimals, lines }, kit) => {
     if (lines.length === 0) throw new BlockPropertyError("lines", "Financial table: give at least one statement line.")
+    if (periods.length > rules.periods)
+      advise(
+        "periods",
+        "block-count",
+        `${String(periods.length)} periods are more than the ${String(rules.periods)} a statement reads well with. Keep the periods the title compares, or split them across two tables with the same lines.`,
+      )
+    if (lines.length > rules.lines)
+      advise(
+        "lines",
+        "block-count",
+        `${String(lines.length)} lines are more than the ${String(rules.lines)} a statement reads well with. Split it after a subtotal and repeat the period headers.`,
+      )
     const keys = keysOf(
       lines.map(({ label }) => label),
       undefined,

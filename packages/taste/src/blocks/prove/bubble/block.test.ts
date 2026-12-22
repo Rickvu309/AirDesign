@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, styles } from "../../../index.js"
+import { notesOf } from "../../../tree/index.js"
 
 const estimate = doom.measureWith({})
 const { theme } = styles.find(({ id }) => id === "consulting")!
@@ -94,13 +95,18 @@ describe("the bubble block", () => {
       ["C", 3, 5, 30],
       ["D", 4, 4, null],
     ]
-    expect(() => drawn({ items, named: [] })).toThrow(/note/)
+    let unsaid: ReturnType<typeof drawn> | undefined
+    expect(notesOf(() => (unsaid = drawn({ items, named: [] })))).toEqual([
+      { field: "note", code: "block-form", note: expect.stringContaining("drawn hollow") },
+    ])
+    expect(unsaid!.problems()).toEqual([])
+    expect(() => drawn({ items: [...items, ["E", null, 3, 10]], named: [] })).toThrow(/left off/)
     const map = drawn({ items, named: ["D"], note: "D: revenue not yet reported" })
     expect(doom.propOf(map.node("Bubble: D circle"), "fills") ?? []).toEqual([])
     expect(map.problems()).toEqual([])
   })
 
-  it("refuses a negative size, two items, and a named item that is not there", () => {
+  it("refuses a negative size, no item with a position, and a named item that is not there", () => {
     expect(() =>
       drawn({
         items: [
@@ -113,13 +119,37 @@ describe("the bubble block", () => {
     ).toThrow(/signed/)
     expect(() =>
       drawn({
-        items: [
-          ["A", 1, 2, 10],
-          ["B", 2, 3, 20],
-        ],
+        items: [["A", null, 2, 10]],
         named: [],
+        note: "A: growth not reported",
       }),
-    ).toThrow(/items must be|pattern/)
+    ).toThrow(/both positions/)
     expect(() => drawn({ named: ["Hardware"] })).toThrow(/not an item/)
+  })
+
+  it("notes one or two items and draws them, and notes labels past twelve", () => {
+    expect(notesOf(() => drawn({}))).toEqual([])
+    const few = [
+      ["A", 5, 6, 20],
+      ["B", 9, 11, 29],
+    ]
+    for (const count of [1, 2]) {
+      let map: ReturnType<typeof drawn> | undefined
+      expect(notesOf(() => (map = drawn({ items: few.slice(0, count), named: ["A"] })))).toEqual([
+        { field: "items", code: "block-count", note: expect.stringContaining("fewer than the 3 a pattern needs") },
+      ])
+      expect(map!.problems()).toEqual([])
+    }
+    const row = Array.from({ length: 13 }, (_, at) => [
+      `N${String(at + 1)}`,
+      5 + (at % 5) * 10,
+      8 + at * 3,
+      at === 2 ? 60 : 1,
+    ])
+    let map: ReturnType<typeof drawn> | undefined
+    expect(notesOf(() => (map = drawn({ items: row, named: [], peerLabels: row.map(([name]) => name) })))).toEqual([
+      { field: "peerLabels", code: "block-count", note: expect.stringContaining("13 labelled items") },
+    ])
+    expect(map!.problems()).toEqual([])
   })
 })

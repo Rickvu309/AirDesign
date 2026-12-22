@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, styles } from "../../../index.js"
 import { samplePictures } from "../../../testing/sample-pictures.js"
+import { notesOf } from "../../../tree/index.js"
 
 const estimate = doom.measureWith({})
 const photo = samplePictures["salt-marsh.jpg"]
@@ -110,10 +111,17 @@ describe("the number with picture block", () => {
     expect(map.problems()).toEqual([])
   })
 
-  it("refuses three figures, naming the field and the stat strip", () => {
-    const figure = { figure: "62%", label: "of boxes" }
-    expect(() => drawn({ figures: [figure, figure, figure] })).toThrow(
-      expect.objectContaining({ field: "figures", message: expect.stringContaining("stat-strip") }),
-    )
+  it("notes three figures or more, draws what fits beside the picture, and refuses the rest by height", () => {
+    const figures = (count: number) =>
+      Array.from({ length: count }, (_, at) => ({ figure: "62%", label: `of boxes ${String(at + 1)}` }))
+    expect(notesOf(() => drawn({ figures: figures(2) }))).toEqual([])
+    for (const count of [3, 4]) {
+      let map: ReturnType<typeof drawn> | undefined
+      expect(notesOf(() => (map = drawn({ figures: figures(count) })))).toEqual([
+        { field: "figures", code: "block-count", note: expect.stringContaining("stat-strip") },
+      ])
+      expect(map!.problems(), String(count)).toEqual([])
+    }
+    expect(() => drawn({ figures: figures(6) })).toThrow(/needs \d+ px of height/)
   })
 })

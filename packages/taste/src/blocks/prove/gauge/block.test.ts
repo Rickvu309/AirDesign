@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest"
 
 import { accent, bottom, centre, drawn, right } from "../../../testing/drawn-chart.js"
 import { sampleOf } from "../../../testing/samples.js"
+import { notesOf } from "../../../tree/index.js"
 
 const numbersIn = (d: string) => [...d.matchAll(/-?[0-9.]+/g)].map(([each]) => Number(each))
 const arcRadii = (d: string) => [...d.matchAll(/A([0-9.]+) ([0-9.]+) /g)].map(([, rx, ry]) => [Number(rx), Number(ry)])
@@ -97,13 +98,24 @@ describe("the gauge block", () => {
     expect(fillEnd(chart)).toBeCloseTo(0.74)
   })
 
-  it("refuses several measures, a scale with no room, a target off the scale and a missing target", () => {
+  it("refuses several measures, a scale with no room and a target off the scale", () => {
     expect(() => drawn("gauge", { value: [48, 52] })).toThrow(/gauge: value must be .*bar.*target against actual/)
     expect(() => drawn("gauge", { maximum: null })).toThrow(/gauge: maximum must be .*KPI block/)
     expect(() => drawn("gauge", { minimum: 100, maximum: 100 })).toThrow(
       /gauge: the maximum, 100, must be above the minimum, 100/,
     )
     expect(() => drawn("gauge", { target: 120 })).toThrow(/gauge: the target, 120, is outside the scale from 0 to 100/)
-    expect(() => drawn("gauge", { target: null })).toThrow(/gauge: target must be .*KPI block/)
+  })
+
+  it("notes a missing target and draws the dial without one", () => {
+    expect(notesOf(() => drawn("gauge", {}))).toEqual([])
+    let chart: ReturnType<typeof drawn> | undefined
+    expect(notesOf(() => (chart = drawn("gauge", { target: null })))).toEqual([
+      { field: "target", code: "block-form", note: expect.stringContaining("KPI block") },
+    ])
+    expect(chart!.has("Target")).toBe(false)
+    expect(chart!.has("Comparison")).toBe(false)
+    expect(chart!.text("Value").chars).toBe("48%")
+    expect(chart!.problems()).toEqual([])
   })
 })

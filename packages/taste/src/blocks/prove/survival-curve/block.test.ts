@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 
 import { centre, drawn } from "../../../testing/drawn-chart.js"
 import { refusal } from "../../../testing/refusal.js"
+import { notesOf } from "../../../tree/index.js"
 
 describe("survival curve", () => {
   it("draws event steps and places each number at risk under its time tick", () => {
@@ -53,7 +54,56 @@ describe("survival curve", () => {
     expect(curve.text("Source").chars).toBe("Source: Trial register, 2025")
   })
 
-  it("refuses an increasing survival estimate and an unsupported tail", () => {
+  it("notes a tail with few still at risk and draws it", () => {
+    expect(notesOf(() => drawn("survival-curve", {}))).toEqual([])
+    const track = [
+      [0, 100],
+      [6, 80],
+      [12, 55],
+    ]
+    for (const [counts, last] of [
+      [[100, 30, 9], "9"],
+      [[100, 30, 0], "0"],
+      [[100, 3, null], "3"],
+    ] as const) {
+      let curve: ReturnType<typeof drawn> | undefined
+      const arms = [["Treatment", "solid", track, counts, []]]
+      expect(notesOf(() => (curve = drawn("survival-curve", { riskTimes: [0, 6, 12], arms })))).toEqual([
+        {
+          field: "arms",
+          code: "block-form",
+          note: expect.stringMatching(new RegExp(`^Treatment ends with ${last} still at risk.*End follow-up earlier`)),
+        },
+      ])
+      expect(curve!.text("Risk count: Treatment, 12").chars).toBe(counts[2] === null ? "NA" : last)
+      expect(curve!.problems()).toEqual([])
+    }
+  })
+
+  it("notes more than eight risk times and prints every one", () => {
+    for (const count of [9, 16]) {
+      const riskTimes = Array.from({ length: count }, (_, at) => at * 3)
+      const arms = ["Treatment", "Control"].map((name, k) => [
+        name,
+        k === 0 ? "solid" : "dashed",
+        riskTimes.map((time, at) => [time, 100 - at * (3 + k)]),
+        riskTimes.map((_, at) => 200 - at * 10),
+        [],
+      ])
+      let curve: ReturnType<typeof drawn> | undefined
+      expect(notesOf(() => (curve = drawn("survival-curve", { riskTimes, arms })))).toEqual([
+        {
+          field: "riskTimes",
+          code: "block-count",
+          note: expect.stringContaining(`${String(count)} risk times are more than the 8`),
+        },
+      ])
+      expect(riskTimes.every((time) => curve!.has(`Risk count: Control, ${String(time)}`))).toBe(true)
+      expect(curve!.problems(), String(count)).toEqual([])
+    }
+  })
+
+  it("refuses an increasing survival estimate, two groups in one line treatment and times that do not increase", () => {
     const track = [
       [0, 100],
       [6, 80],
@@ -61,41 +111,12 @@ describe("survival curve", () => {
     ]
     const arms = [["Treatment", "solid", track, [100, 80, 60], []]]
     expect(refusal("survival-curve", { riskTimes: [0, 6, 12], arms }).message).toMatch(/cannot rise/i)
-    expect(
-      refusal("survival-curve", {
-        riskTimes: [0, 6, 12],
-        arms: [
-          [
-            "Treatment",
-            "solid",
-            [
-              [0, 100],
-              [6, 80],
-              [12, 55],
-            ],
-            [100, 30, 2],
-            [],
-          ],
-        ],
-      }).message,
-    ).toMatch(/end follow-up earlier/i)
-    expect(
-      refusal("survival-curve", {
-        riskTimes: [0, 6, 12],
-        arms: [
-          [
-            "Treatment",
-            "solid",
-            [
-              [0, 100],
-              [6, 80],
-              [12, 55],
-            ],
-            [100, 3, null],
-            [],
-          ],
-        ],
-      }).message,
-    ).toMatch(/end follow-up earlier/i)
+    const flat = [
+      [0, 100],
+      [12, 90],
+    ]
+    const alike = ["A", "B"].map((name) => [name, "solid", flat, [100, 80], []])
+    expect(refusal("survival-curve", { riskTimes: [0, 12], arms: alike }).message).toMatch(/different line treatment/i)
+    expect(refusal("survival-curve", { riskTimes: [0, 12, 6] }).message).toMatch(/increasing times/i)
   })
 })

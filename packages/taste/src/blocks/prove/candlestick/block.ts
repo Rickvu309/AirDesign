@@ -1,4 +1,4 @@
-import { BlockPropertyError, filled, list, type Property, text, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, filled, list, type Property, text, counts } from "../../../tree/index.js"
 import type { Child, LayoutFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
@@ -6,7 +6,7 @@ import { defineBlock } from "../../../families/kit/index.js"
 import { sourceProperty } from "../../../families/charts/index.js"
 import { groupChart, groupTicks } from "../../../families/plots/index.js"
 
-const rules = counts({ fewest: 2, most: 60, labelled: 4, fields: 4 })
+const rules = counts({ fewest: 2, most: 60, listed: 160, labelled: 4, fields: 4 })
 const advice = "Use fewer periods, aggregate to a larger valid trading period, or use a closing-price line."
 const flat = { t: 0, r: 0, b: 0, l: 0 }
 const shadowBox = {
@@ -38,7 +38,7 @@ const slideDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "sho
 
 function periodTicks(count: number) {
   const labels = Math.min(rules.labelled, count)
-  return new Set(Array.from({ length: labels }, (_, at) => Math.round((at * (count - 1)) / (labels - 1))))
+  return new Set(Array.from({ length: labels }, (_, at) => Math.round((at * (count - 1)) / Math.max(1, labels - 1))))
 }
 
 function candle([date, prices]: Session, x: number, kit: Kit): Child[] {
@@ -104,8 +104,8 @@ export const candlestick = defineBlock({
         ["2025-06-26", [55.1, 55.6, 53.5, 54.0]],
         ["2025-06-27", [54.1, 56.1, 53.8, 55.8]],
       ],
-      rules.most,
-      `2 to 60 trading sessions, each ${session.type}. ${advice}`,
+      rules.listed,
+      `up to ${String(rules.listed)} trading sessions, 2 to 60 reading best, each ${session.type}. ${advice}`,
     ),
   },
   renamed: { sourceLine: "source" },
@@ -113,7 +113,19 @@ export const candlestick = defineBlock({
   forms: ["regular", "compact"],
   advice,
   build: ({ title, subtitle, cadence, currency, source, gapNote, sessions }, kit, form) => {
-    if (sessions.length < rules.fewest) throw new BlockPropertyError("sessions", "Give at least two trading periods.")
+    if (sessions.length === 0) throw new BlockPropertyError("sessions", "Give at least one trading period.")
+    if (sessions.length < rules.fewest)
+      advise(
+        "sessions",
+        "block-count",
+        "1 trading period is fewer than the 2 a candlestick chart needs to show movement. Add the periods around it, or state the four prices in text.",
+      )
+    if (sessions.length > rules.most)
+      advise(
+        "sessions",
+        "block-count",
+        `${String(sessions.length)} trading periods are more than the ${String(rules.most)} a candlestick chart reads well with. Aggregate to a larger valid trading period, or use a closing-price line.`,
+      )
     const opens = sessions.flatMap(([date, prices], at) => {
       const time = Date.parse(date)
       if (
@@ -134,7 +146,11 @@ export const candlestick = defineBlock({
     if (opens.length === 0)
       throw new BlockPropertyError("sessions", "Give at least one complete price tuple to set the axis.")
     if (opens.length < sessions.length * rules.fewest && gapNote.trim() === "")
-      throw new BlockPropertyError("gapNote", "Explain which trading prices are unavailable.")
+      advise(
+        "gapNote",
+        "block-form",
+        "a trading period has no prices, so its place stays empty without a reason. Say in gapNote which prices are unavailable and why.",
+      )
     const ticks = groupTicks(opens)
     const tickChoices = form === "regular" ? ticks.at.map((_, at) => at) : [0, ticks.at.length - 1]
     const prices = {

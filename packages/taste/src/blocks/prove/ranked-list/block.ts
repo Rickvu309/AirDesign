@@ -1,4 +1,14 @@
-import { BlockPropertyError, choice, type Emphasis, type Row, rows, text, keysOf, counts } from "../../../tree/index.js"
+import {
+  advise,
+  BlockPropertyError,
+  choice,
+  type Emphasis,
+  type Row,
+  rows,
+  text,
+  keysOf,
+  counts,
+} from "../../../tree/index.js"
 import {
   type Child,
   type LayoutFrame,
@@ -166,9 +176,10 @@ export const rankedList = defineBlock({
         `ranked list: ${JSON.stringify(negative[0])} is ${String(negative[1])}, and a ranked list draws every bar from one zero. Show gains and losses with the bar block, which puts the zero line between them.`,
       )
     if (given.length > rules.most)
-      throw new BlockPropertyError(
+      advise(
         "rows",
-        `ranked list: you gave ${String(given.length)} rows and a ranking holds at most ${String(rules.most)}. Keep a stated top ten and sum the rest in one row named Rest, or split the items into named groups.`,
+        "block-count",
+        `${String(given.length)} rows are more than the ${String(rules.most)} a ranking reads well with. Keep a stated top ten and sum the rest in one row named Rest, or split the items into named groups.`,
       )
     const shown = listed(given, order)
     const light = lit(

@@ -1,4 +1,14 @@
-import { BlockPropertyError, choice, filled, keysOf, list, type Property, text, counts } from "../../../tree/index.js"
+import {
+  advise,
+  BlockPropertyError,
+  choice,
+  filled,
+  keysOf,
+  list,
+  type Property,
+  text,
+  counts,
+} from "../../../tree/index.js"
 import { fixedFacts } from "../../../tree/index.js"
 import type { Child } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
@@ -37,18 +47,29 @@ const group: Property<Group> = {
 }
 
 function checkGroups(groups: readonly Group[], whiskers: (typeof methods)[number]) {
+  if (groups.length === 0) throw new BlockPropertyError("groups", "Give at least one group.")
   if (groups.length < 2)
-    throw new BlockPropertyError("groups", "Give at least two groups, or report one distribution in text.")
+    advise(
+      "groups",
+      "block-count",
+      "1 group is fewer than the 2 a box plot needs for a comparison. Add a group to compare with, or report the one distribution in text.",
+    )
   if (groups.length > rules.most)
-    throw new BlockPropertyError("groups", "Show at most eight groups. Use aligned small multiples for more groups.")
+    advise(
+      "groups",
+      "block-count",
+      `${String(groups.length)} groups are more than the ${String(rules.most)} a box plot reads well with. Split them into aligned small multiples with the same value scale.`,
+    )
+  const [crowded, , scattered] = groups.reduce((most, each) => (each[2].length > most[2].length ? each : most))
+  if (scattered.length > rules.outliers)
+    advise(
+      "groups",
+      "block-count",
+      `${crowded} has ${String(scattered.length)} outliers, more than the ${String(rules.outliers)} a group reads well with. Show its tails in a histogram.`,
+    )
   if (new Set(groups.map(([name]) => name)).size !== groups.length)
     throw new BlockPropertyError("groups", "Give each distribution a different group name.")
   for (const [name, summary, outliers] of groups) {
-    if (outliers.length > rules.outliers)
-      throw new BlockPropertyError(
-        "groups",
-        `Show at most ${String(rules.outliers)} outliers per group. Use a histogram to show the tails of ${name}.`,
-      )
     if (summary === null && outliers.length === 0) continue
     if (summary !== null) {
       const [low, q1, median, q3, high] = summary
@@ -128,7 +149,7 @@ export const boxPlot = defineBlock({
     "Use the same units and quartile calculation for every group. With fences, give the outermost observations within 1.5 box heights of the quartiles as whisker endpoints and list observations beyond those fences as outlier points. With extrema, give the minimum and maximum and leave outliers empty. For missing quartiles give null for the summary and no outliers. Use up to eight groups and allow 165 pixels per group plus 160 for the scale and edges.",
   layout: "plot",
   minimum: ({ groups }) => ({
-    w: minimumWidths[Math.max(0, groups.length - rules.baseGroups)] ?? minimumWidths[0],
+    w: minimumWidths[Math.min(minimumWidths.length - 1, Math.max(0, groups.length - rules.baseGroups))]!,
     h: "{sizing.boxPlot.minimum.h}",
   }),
   props: {

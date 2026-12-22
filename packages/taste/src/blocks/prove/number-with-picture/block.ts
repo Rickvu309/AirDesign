@@ -1,7 +1,9 @@
-import { items, picture, text, keysOf } from "../../../tree/index.js"
+import { advise, counts, items, picture, text, keysOf } from "../../../tree/index.js"
 import { type LayoutFrame, columnFrame, gridFrame, originBox } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
+
+const rules = counts({ most: 2, listed: 6 })
 
 function fact(
   kit: Kit,
@@ -27,15 +29,21 @@ export const numberWithPicture = defineBlock({
     figures: items(
       ["figure", "label"],
       [{ figure: "38%", label: "of our shoreline is now held by restored salt marsh, up from 21% in 2019" }],
-      { min: 1, max: 2 },
+      { min: 1, max: rules.listed },
       [],
-      ". For three or more figures, use stat-strip",
+      `One or ${String(rules.most)} read best; for three or more figures, use stat-strip`,
     ),
     credit: text("", 'text crediting the photo, or "" for your own'),
   },
   variants: [],
-  build: ({ picture, figures, credit }, kit) =>
-    gridFrame(
+  build: ({ picture, figures, credit }, kit) => {
+    if (figures.length > rules.most)
+      advise(
+        "figures",
+        "block-count",
+        `${String(figures.length)} figures are more than the ${String(rules.most)} that read well beside a picture. Keep the one or two the picture shows, or put them all in a stat-strip.`,
+      )
+    return gridFrame(
       "Number with picture",
       {
         box: originBox("{layout.region.body.w}", 0),
@@ -55,5 +63,6 @@ export const numberWithPicture = defineBlock({
           ...(credit === "" ? [] : [kit.part("caption", { name: "Credit", text: credit })]),
         ]),
       ],
-    ),
+    )
+  },
 })

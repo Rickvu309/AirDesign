@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, styles } from "../../../index.js"
+import { notesOf } from "../../../tree/index.js"
 
 const estimate = doom.measureWith({})
 
@@ -217,7 +218,13 @@ describe("the heat map block", () => {
     expect(map.fill("Cell: Week 2 / York")).toMatchObject({ color: { var: "background" } })
     expect(map.text("Note").chars.replace(/\u00a0/gu, " ")).toBe("York, week 2: scanners down, no count")
     expect(map.problems()).toEqual([])
-    expect(() => drawn({ ...missing, note: "" })).toThrow(/heat map: say in note why a cell has no value/)
+    expect(notesOf(() => drawn(missing))).toEqual([])
+    let silent: ReturnType<typeof drawn> | undefined
+    expect(notesOf(() => (silent = drawn({ ...missing, note: "" })))).toEqual([
+      { field: "note", code: "block-form", note: expect.stringContaining("Give the reason in note") },
+    ])
+    expect(silent!.text("Cell: Week 2 / York").chars).toBe("n/a")
+    expect(silent!.problems()).toEqual([])
   })
 
   it("draws in every style and format with no problems and the printed values inside the expert size range", () => {
@@ -232,25 +239,32 @@ describe("the heat map block", () => {
       }
   })
 
-  it("refuses a grid too small or too large for a heat map, with advice", () => {
-    expect(() => drawn({ ...depots, rows: depots.rows.slice(0, 2) })).toThrow(
-      /heat map: give at least 3 rows and 3 columns besides the apart column.*table/,
-    )
-    expect(() =>
-      drawn({
-        ...depots,
-        columns: ["Leeds", "York", "Total"],
-        rows: depots.rows.map(([n, v]) => [n, (v as number[]).slice(1)]),
-      }),
-    ).toThrow(/at least 3 rows and 3 columns/)
-    const many = Array.from({ length: 17 }, (_, at) => [`Store ${String(at + 1)}`, [1, 2, 3, 4]])
-    expect(() => drawn({ ...depots, rows: many })).toThrow(
-      /heat map: give at most 16 rows and 20 columns.*named groups/,
-    )
-    const wide = Array.from({ length: 21 }, (_, at) => `W${String(at + 1)}`)
-    expect(() =>
-      drawn({ ...depots, columns: wide, apart: "", rows: depots.rows.map(([n]) => [n, wide.map(() => 1)]) }),
-    ).toThrow(/at most 16 rows and 20 columns/)
+  it("notes a grid too small or too wide to read well, draws it, and refuses by height rows that cannot fit", () => {
+    const grid = (rows: number, columns: number) => ({
+      ...depots,
+      apart: "",
+      columns: Array.from({ length: columns }, (_, at) => `W${String(at + 1)}`),
+      rows: Array.from({ length: rows }, (_, at) => [
+        `Store ${String(at + 1)}`,
+        Array.from({ length: columns }, (_, col) => at + col),
+      ]),
+    })
+    expect(notesOf(() => drawn(grid(3, 3)))).toEqual([])
+    for (const [rows, columns, field, said] of [
+      [1, 1, "rows", "1 row and 1 column make a thin heat map"],
+      [2, 5, "rows", "2 rows and 5 columns make a thin heat map"],
+      [3, 2, "columns", "3 rows and 2 columns make a thin heat map"],
+      [5, 21, "columns", "5 rows and 21 columns are more than the 16 rows and 20 columns"],
+      [5, 23, "columns", "5 rows and 23 columns are more than"],
+    ] as const) {
+      let map: ReturnType<typeof drawn> | undefined
+      expect(notesOf(() => (map = drawn(grid(rows, columns))))).toEqual([
+        { field, code: "block-count", note: expect.stringContaining(said) },
+      ])
+      expect(map!.problems(), said).toEqual([])
+    }
+    expect(() => drawn(grid(17, 5))).toThrow(/needs \d+ px of height/)
+    expect(() => drawn(grid(5, 24))).toThrow(/heat-map: columns must be a list of 1 to 23/)
   })
 
   it("refuses columns in different units, a row whose values do not match the columns, and names outside the grid", () => {
