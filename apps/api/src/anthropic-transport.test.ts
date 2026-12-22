@@ -102,8 +102,18 @@ it("streams a recorded turn through the SDK with the request id, the pinned call
   expect(events).toEqual(streamEvents("turn.sse").filter((event) => (event as { type?: string }).type !== "ping"))
   const last = seen.at(-1)
   expect(last?.headers.authorization).toBe(`Bearer ${fakeKey}`)
+  const [question, reply, answer] = call.messages
+  const replyBlocks = reply?.role === "assistant" ? reply.content : []
   expect(last?.body).toEqual({
     ...call,
+    messages: [
+      question,
+      {
+        role: "assistant",
+        content: [...replyBlocks.slice(0, -1), { ...replyBlocks.at(-1), cache_control: { type: "ephemeral" } }],
+      },
+      answer,
+    ],
     system: [{ type: "text", text: call.system, cache_control: { type: "ephemeral" } }],
     cache_control: { type: "ephemeral" },
     stream: true,
