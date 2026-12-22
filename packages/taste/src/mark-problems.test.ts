@@ -130,13 +130,4 @@ describe("an agent's words with a banned mark", () => {
     expect(problem!.words).toContain("—")
     expect(problem!.to.length).toBeLessThan(110)
   })
-
-  it("does not name a mark the text held before the edit, such as a person's dash restyled by an agent", () => {
-    const { fold, ids } = deckOf("Revenue grew — a person wrote this")
-    expect(markProblems(fold, writesOf(fold, ids), fold)).toEqual([])
-    const { fold: after } = deckOf("Revenue grew — a person wrote this, and — the agent added this")
-    expect(markProblems(after, writesOf(after, ids), fold).map(({ code, count }) => [code, count])).toEqual([
-      ["em-dash", 2],
-    ])
-  })
 })

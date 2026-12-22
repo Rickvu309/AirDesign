@@ -385,7 +385,8 @@ findings({ targets: [odd] })`,
       )
     ).result as Found
     expect(found.checked).toMatch(/^1 selected layer and 0 layers inside: /)
-    expect(found.findings.map(({ code }) => code)).toEqual(["em-dash"])
+    expect(found.findings).toEqual([])
+    expect((found.advisories ?? []).map(({ code }) => code)).toEqual(["em-dash"])
   })
 
   it("says the layout went unchecked when the fonts cannot be read, so no one takes it for clean", async () => {

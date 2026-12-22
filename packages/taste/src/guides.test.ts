@@ -223,10 +223,10 @@ describe("guides", () => {
     }
   })
 
-  it("says in each rule whether get() checks it or findings() advises on it, naming the code", () => {
+  it("says in each rule whether get() checks it, findings() advises on it or the screenshot judges it", () => {
     for (const each of all.filter((guide) => guide.folder === "rules"))
       expect(each.markdown, each.name).toMatch(
-        /\n\n(`get\(\)` (checks it: problem `[a-z-]+`(, `[a-z-]+`)*( or `[a-z-]+`)?|does not check it yet, so check it yourself)|`findings\(\)` advises on it: advisory `[a-z-]+`)\.$/,
+        /\n\n(`get\(\)` (checks it: problem `[a-z-]+`(, `[a-z-]+`)*( or `[a-z-]+`)?|does not check it yet, so check it yourself|leaves it to you: judge it on the screenshot)|`findings\(\)` advises on it: advisory `[a-z-]+`)\.$/,
       )
   })
 

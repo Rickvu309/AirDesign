@@ -63,6 +63,26 @@ describe("figure findings at the end of a run", () => {
     expect(stopped.fields.note).toBe("The run has stopped.")
   })
 
+  it("stops quietly on a drawing shown small, which is advice", async () => {
+    const call = agent()
+    const made = (await call("execute", { script: "createDeck()" })).fields as { deck: string }
+    const strip = `const s=insert({kind:"slide"});
+insert({parent:s,kind:"text",textStyle:"title",text:"Ground floor",box:{x:120,y:80,w:1680,h:72}});
+const paths=[];
+for(let i=0;i<16;i++)paths.push({d:"M0 "+(i*125)+"L500 "+(i*125),stroke:"text",strokeWidth:2,fill:"none"});
+draw({parent:s,paths,viewBox:[0,0,500,2000],box:{x:120,y:180,w:1176,h:860}});`
+    const drawn = await call("execute", { deck: made.deck, script: strip })
+    expect(drawn.ok, JSON.stringify(drawn.fields).slice(0, 400)).toBe(true)
+    const runId = (drawn.fields as { runId: string }).runId
+    const found = (await call("execute", { deck: made.deck, runId, script: "findings()" })).fields.result as {
+      readonly advisories?: readonly { readonly code: string }[]
+    }
+    expect((found.advisories ?? []).map(({ code }) => code)).toContain("drawing-small")
+    const stopped = await call("stop_run", { deck: made.deck, runId })
+    expect(stopped.fields.problems).toBeUndefined()
+    expect(stopped.fields.note).toBe("The run has stopped.")
+  })
+
   it("lists figure findings before every other finding", () => {
     const found = (code: string) => ({ code, node: "n:1", note: code }) as unknown as Problem
     const many = [...Array.from({ length: 12 }, () => found("overflow")), found("figure-poking")]

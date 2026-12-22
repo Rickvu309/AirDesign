@@ -43,12 +43,19 @@ function agent(start: () => doom.Doom) {
   return run
 }
 
+type Found = {
+  readonly clean: boolean
+  readonly findings: readonly Finding[]
+  readonly advisories?: readonly Finding[]
+}
+
 const codes = (problems: readonly Finding[] | undefined) => (problems ?? []).map(({ code }) => code)
 const marked = (problems: readonly Finding[] | undefined) =>
   (problems ?? []).filter(({ code }) => code === "em-dash" || code === "middle-dot")
+const checked = async (run: ReturnType<typeof agent>, deck: string) => (await run("findings()", deck)).result as Found
 
-describe("an agent that writes an em dash or a middle dot is told what to write instead, and nothing is refused", () => {
-  it("names the cover line in the edit answer and in findings, and following the fix line clears both", async () => {
+describe("an em dash or a middle dot is advice the agent weighs, never a blocking problem", () => {
+  it("names the cover line as advice with the words to write instead, and following it clears the advice", async () => {
     const run = agent(persons)
     const { deck, slides } = await run("createDeck()")
     const edit = await run(
@@ -56,35 +63,29 @@ describe("an agent that writes an em dash or a middle dot is told what to write 
       deck,
     )
     expect(edit.ok).not.toBe(false)
-    const [named] = marked(edit.problems)
-    expect(named).toMatchObject({ code: "middle-dot" })
-    expect(named!.note).toContain('write "Northwind Retail, Board of directors"')
-    const found = (await run("findings()", deck)).result as { findings: readonly Finding[] }
-    expect(codes(marked(found.findings))).toContain("middle-dot")
+    expect(marked(edit.problems)).toEqual([])
+    const found = await checked(run, deck)
+    expect(marked(found.findings)).toEqual([])
+    const named = marked(found.advisories).find(({ code }) => code === "middle-dot")
+    expect(named?.note).toContain('write "Northwind Retail, Board of directors"')
     expect(codes(marked((await run("get()", deck)).problems))).toEqual([])
-    const fixed = await run(`update({ target: "${named!.node!}", text: "Northwind Retail, Board of directors" })`, deck)
-    expect(marked(fixed.problems)).toEqual([])
-    const after = (await run("findings()", deck)).result as { findings: readonly Finding[] }
-    expect(marked(after.findings).filter(({ node }) => node === named!.node)).toEqual([])
+    await run(`update({ target: "${named!.node!}", text: "Northwind Retail, Board of directors" })`, deck)
+    const after = await checked(run, deck)
+    expect(marked(after.advisories).filter(({ node }) => node === named!.node)).toEqual([])
   })
 
-  it("leaves a person's dash out of an agent's edit answer when the agent only restyles that text", async () => {
+  it("leaves a deck whose only dash is a person's own clean, and names it as advice", async () => {
     const run = agent(persons)
     const { deck } = await run("createDeck()")
-    const found = (await run("findings()", deck)).result as { findings: readonly Finding[] }
-    const [line] = marked(found.findings)
+    const found = await checked(run, deck)
+    expect(found.clean, JSON.stringify(found)).toBe(true)
+    const [line] = marked(found.advisories)
     expect(line).toMatchObject({ code: "em-dash", note: expect.stringContaining("Person's line") })
-    const own = await run(`update({ target: "${line!.node!}", box: { x: 160, y: 640, w: 1200, h: 60 } })`, deck)
-    expect(own.ok).not.toBe(false)
-    expect(marked(own.problems)).toEqual([])
-    const kept = await run(`update({ target: "${line!.node!}", text: "**Revenue grew \u2014 as I wrote it**" })`, deck)
-    expect(kept.ok).not.toBe(false)
-    expect(marked(kept.problems)).toEqual([])
     const added = await run(
       `update({ target: "${line!.node!}", text: "Revenue grew \u2014 as I wrote it \u2014 and more" })`,
       deck,
     )
-    expect(codes(marked(added.problems))).toEqual(["em-dash"])
+    expect(marked(added.problems)).toEqual([])
   })
 
   it("keeps an agent's own em dash in a block's label when the block's data changes, and names it once", async () => {
@@ -103,8 +104,9 @@ describe("an agent that writes an em dash or a middle dot is told what to write 
     const layers = (await run(`get({ target: "${strip}" }).layers`, deck)).result as string
     const [, west, words] = /(\S+) text[^\n]*text="(West hub[^"]*)"/u.exec(layers)!
     const dashed = words!.replace(/: /u, " \u2014 ")
-    const typed = await run(`update({ target: "${west!}", text: "${dashed}" })`, deck)
-    expect(codes(marked(typed.problems))).toEqual(["em-dash"])
+    await run(`update({ target: "${west!}", text: "${dashed}" })`, deck)
+    const named = marked((await checked(run, deck)).advisories).filter(({ node }) => node === west)
+    expect(codes(named)).toEqual(["em-dash"])
     const redrawn = await run(`update({ target: "${strip}", props: { peers: ${JSON.stringify(peers(95))} } })`, deck)
     expect(redrawn.ok).not.toBe(false)
     const after = (await run(`get({ target: "${strip}" }).layers`, deck)).result as string
@@ -113,8 +115,8 @@ describe("an agent that writes an em dash or a middle dot is told what to write 
   })
 })
 
-describe("an agent that draws an accent bar is told it is decoration, and nothing is refused", () => {
-  it("names a coloured bar on a card's top edge in the edit answer and in findings, and removing it clears both", async () => {
+describe("an accent bar is advice that calls it decoration, never a blocking problem", () => {
+  it("names a coloured bar on a card's top edge as advice, and removing it clears the advice", async () => {
     const run = agent(persons)
     const { deck, slides } = await run("createDeck()")
     const slide = String(slides[0])
@@ -127,13 +129,12 @@ describe("an agent that draws an accent bar is told it is decoration, and nothin
       deck,
     )
     expect(edit.ok).not.toBe(false)
-    const named = (edit.problems as readonly Finding[]).find(({ code }) => code === "accent-bar")
+    expect(codes(edit.problems)).not.toContain("accent-bar")
+    const found = await checked(run, deck)
+    expect(codes(found.findings)).not.toContain("accent-bar")
+    const named = (found.advisories ?? []).find(({ code }) => code === "accent-bar")
     expect(named?.note).toContain("is decoration, not content")
-    const found = (await run("findings()", deck)).result as { findings: readonly Finding[] }
-    expect(codes(found.findings)).toContain("accent-bar")
-    const removed = await run(`remove({ target: "${named!.node!}" })`, deck)
-    expect(codes(removed.problems)).not.toContain("accent-bar")
-    const after = (await run("findings()", deck)).result as { findings: readonly Finding[] }
-    expect(codes(after.findings)).not.toContain("accent-bar")
+    await run(`remove({ target: "${named!.node!}" })`, deck)
+    expect(codes((await checked(run, deck)).advisories)).not.toContain("accent-bar")
   })
 })

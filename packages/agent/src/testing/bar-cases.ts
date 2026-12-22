@@ -74,6 +74,6 @@ export async function barsOn(lines: readonly string[]) {
   const { deck, slides } = (await run("createDeck()")) as { deck: string; slides: readonly string[] }
   const edit = await run([`const s = "${String(slides[0])}"`, ...lines].join("\n"), deck)
   expect(edit.ok, JSON.stringify(edit)).not.toBe(false)
-  const found = (await run("findings()", deck)).result as { findings: readonly Finding[] }
-  return found.findings.filter(({ code }) => code === "accent-bar")
+  const found = (await run("findings()", deck)).result as { advisories?: readonly Finding[] }
+  return (found.advisories ?? []).filter(({ code }) => code === "accent-bar")
 }

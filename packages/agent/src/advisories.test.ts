@@ -66,6 +66,23 @@ insert({ parent: s, kind: "text", textStyle: "caption", size: 18, text: "Twelve 
     script: `insert({ parent: s, kind: "shape", name: "Card", fill: "background2", text: "Revenue grew twelve percent across every region this year while costs fell sharply", box: { x: 120, y: 300, w: 300, h: 400 } })`,
     advised: "lone-word",
   },
+  {
+    name: "an em dash in the agent's own words",
+    script: `insert({ parent: s, kind: "text", textStyle: "body", text: "Up — then down", box: { x: 160, y: 300, w: 900, h: 100 } })`,
+    advised: "em-dash",
+  },
+  {
+    name: "a middle dot between two labels",
+    script: `insert({ parent: s, kind: "text", textStyle: "body", text: "Cost · Speed", box: { x: 160, y: 300, w: 900, h: 100 } })`,
+    advised: "middle-dot",
+  },
+  {
+    name: "a coloured bar along a card's top edge",
+    script: `const card = insert({ parent: s, kind: "frame", name: "Card", box: { x: 160, y: 300, w: 600, h: 240 }, fill: "background2" })
+insert({ parent: card, kind: "shape", name: "Top bar", box: { x: 0, y: 0, w: 600, h: 4 }, fill: "accent1" })
+insert({ parent: card, kind: "text", name: "Figure", text: "Revenue grew 12%", box: { x: 24, y: 32, w: 500, h: 60 } })`,
+    advised: "accent-bar",
+  },
 ]
 
 describe("an editorial choice is advice, never a blocking problem", () => {
@@ -88,10 +105,6 @@ describe("a physical fault still blocks", () => {
     [
       "overflow",
       `insert({ parent: s, kind: "shape", text: "Revenue grew twelve percent across every region this year while costs fell", box: { x: 160, y: 300, w: 300, h: 60 } })`,
-    ],
-    [
-      "em-dash",
-      `insert({ parent: s, kind: "text", textStyle: "body", text: "Up — then down", box: { x: 160, y: 300, w: 900, h: 100 } })`,
     ],
   ])("%s", async (code, script) => {
     const { made, found } = await built(script)

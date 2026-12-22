@@ -73,7 +73,7 @@ const worstFirst = [
 
 const rank = (code: string) => (worstFirst.includes(code) ? worstFirst.indexOf(code) : worstFirst.length)
 
-const layoutChecks = "overflow, overlap, off-slide, small text, broken words, contrast, lines, squeezed charts, "
+const layoutChecks = "overflow, overlap, off-slide, small text, broken words, contrast, lines, "
 const pictureChecks = "pictures, "
 const blind = {
   layout: "The layout went unchecked: this server cannot measure text. Overflow and overlap are unknown.",
