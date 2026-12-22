@@ -1,3 +1,4 @@
+import { quote } from "@airdesign/taste"
 import { declarations, textOf, type Element, type Style } from "./svg-read.js"
 
 type Compound = { readonly tag?: string; readonly id?: string; readonly classes: readonly string[] }
@@ -88,7 +89,7 @@ function rulesIn(css: string, rules: Rule[], skip: (note: string) => void) {
       if (selector === "") continue
       const steps = stepsOf(selector)
       if (steps === undefined) {
-        skip(`The style rule "${selector}" uses a selector this import does not read, so it is left out.`)
+        skip(`The style rule ${quote(selector)} uses a selector this import does not read, so it is left out.`)
         continue
       }
       rules.push({ steps, weight: weightOf(steps), order: rules.length, style })

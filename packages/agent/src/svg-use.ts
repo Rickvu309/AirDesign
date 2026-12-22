@@ -1,3 +1,4 @@
+import { quote } from "@airdesign/taste"
 import { multiply, svgLimits, type Element } from "./svg-read.js"
 import { group, numberAttr, refuse, skip, type Layer, type Scope } from "./svg-layers.js"
 
@@ -16,7 +17,7 @@ function sizeOf(element: Element, inside: Element): { readonly size: number; rea
 export function inlined(target: Element, by: Element, scope: Scope): Scope | undefined {
   const { size, holds } = sizeOf(target, by)
   if (holds || scope.doc.inlining.includes(target)) {
-    skip(scope, `#${target.attrs.id ?? ""} refers back to itself, so this copy is left out.`)
+    skip(scope, `${quote(`#${target.attrs.id ?? ""}`)} refers back to itself, so this copy is left out.`)
     return undefined
   }
   scope.doc.inlined.size += size
@@ -40,7 +41,7 @@ export function useLayers(element: Element, scope: Scope): readonly Layer[] {
   const href = element.attrs.href ?? element.attrs["xlink:href"] ?? ""
   const target = href.startsWith("#") ? scope.doc.ids.get(href.slice(1)) : undefined
   if (target === undefined) {
-    skip(scope, `<use> href "${href}" names no element in this SVG, so it is left out.`)
+    skip(scope, `<use> href ${quote(href)} names no element in this SVG, so it is left out.`)
     return []
   }
   const inner = inlined(target, element, scope)

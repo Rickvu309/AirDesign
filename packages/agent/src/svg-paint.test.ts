@@ -167,7 +167,9 @@ it("draws at the most opaque stop when stop opacities differ, and says so once",
     `<svg viewBox="0 0 100 100"><linearGradient id="vanish"><stop offset="0" stop-color="${red}" stop-opacity="0.8"/><stop offset="1" stop-opacity="0"/></linearGradient><rect width="100" height="100" fill="url(#vanish)"/></svg>`,
   )
   expect(fills).toEqual([[{ kind: "solid", color: red, opacity: 0.8 }]])
-  expect(notes).toEqual(["#vanish fades its stops' opacity, which a Doom gradient cannot, so it draws at 0.8 opacity."])
+  expect(notes).toEqual([
+    '"#vanish" fades its stops\' opacity, which a Doom gradient cannot, so it draws at 0.8 opacity.',
+  ])
 })
 
 it("maps a centered radial gradient to the box and scales its stops by the radius", async () => {
@@ -207,7 +209,7 @@ it("maps a centered radial gradient to the box and scales its stops by the radiu
       ]),
     ],
   ])
-  expect(notes).toEqual(["#aside is centered off the middle of the box, so it draws centered."])
+  expect(notes).toEqual(['"#aside" is centered off the middle of the box, so it draws centered.'])
 })
 
 it("reads named, hsl, rgb, alpha hex, current and template colors", async () => {
@@ -259,8 +261,8 @@ it("falls back from patterns and draws a gradient stroke on a level line as one 
   expect(fills[0]).toEqual([{ kind: "solid", color: red }])
   expect(strokes[1]).toEqual([{ kind: "solid", color: hex(0x808080) }])
   expect(notes).toEqual([
-    `url(#dots) ${red} is not a gradient this import reads, so it paints ${red}.`,
-    "A Doom gradient stroke cannot paint a straight horizontal or vertical line, so #g draws as one color.",
+    `"url(#dots) ${red}" is not a gradient this import reads, so it paints "${red}".`,
+    'A Doom gradient stroke cannot paint a straight horizontal or vertical line, so "#g" draws as one color.',
   ])
 })
 

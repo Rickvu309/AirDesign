@@ -1,3 +1,4 @@
+import { quote } from "@airdesign/taste"
 import * as doom from "@airdesign/doom"
 
 import {
@@ -174,7 +175,7 @@ export function clipped(layers: readonly Layer[], clip: string, element: Element
   const id = /^url\(\s*['"]?#([^'")\s]+)['"]?\s*\)$/.exec(clip.trim())?.[1]
   const source = id === undefined ? undefined : scope.doc.ids.get(id)
   if (source?.name !== "clipPath") {
-    skip(scope, `clip-path ${clip} names no <clipPath> in this SVG, so the content shows unclipped.`)
+    skip(scope, `clip-path ${quote(clip)} names no <clipPath> in this SVG, so the content shows unclipped.`)
     return layers
   }
   if (layers.length === 0) return layers
@@ -189,7 +190,7 @@ export function clipped(layers: readonly Layer[], clip: string, element: Element
     return layers
   }
   if (shapes.length === 0) {
-    skip(scope, `clip-path ${clip} holds no shapes, so it hides this content.`)
+    skip(scope, `clip-path ${quote(clip)} holds no shapes, so it hides this content.`)
     return []
   }
   const name = named(source).name
@@ -205,7 +206,7 @@ export function clipped(layers: readonly Layer[], clip: string, element: Element
   }
   const mask = maskOf(shapes, name ?? "Mask")
   if (mask === undefined) {
-    skip(scope, `clip-path ${clip} is too detailed for one mask shape, so the content shows unclipped.`)
+    skip(scope, `clip-path ${quote(clip)} is too detailed for one mask shape, so the content shows unclipped.`)
     return layers
   }
   if (held === undefined) return [frameOf("Mask group", [mask, ...layers])!]

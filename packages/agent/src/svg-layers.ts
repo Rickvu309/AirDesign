@@ -1,4 +1,5 @@
 import * as doom from "@airdesign/doom"
+import { quote } from "@airdesign/taste"
 
 import { clipped } from "./svg-clip.js"
 import { paintsOf, strokeStyleOf, type Placed } from "./svg-paint.js"
@@ -273,7 +274,10 @@ export function childScope(element: Element, parent: Scope, at: string): Scope |
   const own = transformOf(element.attrs.transform)
   const scope = { matrix: multiply(parent.matrix, own ?? identity), style, at, doc: parent.doc }
   if (own === undefined) {
-    skip(scope, `transform "${element.attrs.transform!}" is not one this import reads, so this element is left out.`)
+    skip(
+      scope,
+      `transform ${quote(element.attrs.transform!)} is not one this import reads, so this element is left out.`,
+    )
     return undefined
   }
   return scope
@@ -285,7 +289,7 @@ export function childrenOf(element: Element, scope: Scope): readonly Layer[] {
     if (typeof child === "string") return []
     const n = (counts.get(child.name) ?? 0) + 1
     counts.set(child.name, n)
-    const label = child.attrs.id ? `${child.name}#${child.attrs.id}` : `${child.name}[${String(n)}]`
+    const label = child.attrs.id ? `#${quote(child.attrs.id)}` : `${quote(child.name)}[${String(n)}]`
     return drawn(child, scope, scope.at === "" ? label : `${scope.at} > ${label}`)
   })
 }
@@ -298,13 +302,13 @@ export function drawn(element: Element, parent: Scope, at: string): readonly Lay
   if (style.display === "none") return []
   const make = makers[element.name]
   if (make === undefined) {
-    skip(scope, `<${element.name}> has no Doom layer, so it is left out.`)
+    skip(scope, `The ${quote(element.name)} element has no Doom layer, so it is left out.`)
     return []
   }
   if ((style.visibility === "hidden" || style.visibility === "collapse") && !(element.name in groupish)) return []
   for (const effect of ["mask", "filter"] as const)
     if (style[effect] !== undefined && style[effect] !== "none")
-      skip(scope, `${effect} ${style[effect]} is not drawn. Use clip-path to clip, and draw shadows as shapes.`)
+      skip(scope, `${effect} ${quote(style[effect])} is not drawn. Use clip-path to clip, and draw shadows as shapes.`)
   const layers = make(element, scope)
   const clip = style["clip-path"]
   return clip === undefined || clip === "none" ? layers : clipped(layers, clip, element, scope)

@@ -1,3 +1,4 @@
+import { quote } from "@airdesign/taste"
 import { limits } from "@airdesign/doom"
 
 export type Element = {
@@ -22,8 +23,58 @@ const decoded = (text: string) =>
 
 const local = (name: string) => name.slice(name.indexOf(":") + 1)
 
-const tag = /<\s*(\/?)\s*([A-Za-z_][\w:.-]*)((?:\s+[A-Za-z_][\w:.-]*\s*=\s*(?:"[^"]*"|'[^']*'))*)\s*(\/?)\s*>/y
-const attr = /([A-Za-z_][\w:.-]*)\s*=\s*(?:"([^"]*)"|'([^']*)')/g
+const spaces = new Set([" ", "\t", "\n", "\r"])
+const startsName = (char: string | undefined) => char !== undefined && /[A-Za-z_]/.test(char)
+const inName = (char: string | undefined) => char !== undefined && /[\w:.-]/.test(char)
+
+type Tag = {
+  readonly closing: boolean
+  readonly name: string
+  readonly attrs: Record<string, string>
+  readonly selfClosing: boolean
+  readonly end: number
+}
+
+function tagAt(text: string, from: number): Tag | undefined {
+  let at = from + 1
+  const skipSpaces = () => {
+    while (spaces.has(text[at] ?? "")) at += 1
+  }
+  const nameHere = () => {
+    const start = at
+    if (!startsName(text[at])) return undefined
+    while (inName(text[at])) at += 1
+    return text.slice(start, at)
+  }
+  skipSpaces()
+  const closing = text[at] === "/"
+  if (closing) {
+    at += 1
+    skipSpaces()
+  }
+  const name = nameHere()
+  if (name === undefined) return undefined
+  const attrs: Record<string, string> = {}
+  for (;;) {
+    const before = at
+    skipSpaces()
+    if (text[at] === ">") return { closing, name, attrs, selfClosing: false, end: at + 1 }
+    if (text.startsWith("/>", at)) return { closing, name, attrs, selfClosing: true, end: at + 2 }
+    if (at === before || closing) return undefined
+    const key = nameHere()
+    if (key === undefined) return undefined
+    skipSpaces()
+    if (text[at] !== "=") return undefined
+    at += 1
+    skipSpaces()
+    const quote = text[at]
+    if (quote !== '"' && quote !== "'") return undefined
+    const close = text.indexOf(quote, at + 1)
+    if (close === -1) return undefined
+    attrs[key] = decoded(text.slice(at + 1, close))
+    at = close + 1
+  }
+}
 
 export function parseSvg(text: string): Element | string {
   if (text.length > svgLimits.chars) return `Keep the SVG under ${String(svgLimits.chars)} characters.`
@@ -58,26 +109,22 @@ export function parseSvg(text: string): Element | string {
       at = end + 3
       continue
     }
-    tag.lastIndex = at
-    const match = tag.exec(text)
-    if (match === null) return `The SVG has a malformed tag near character ${String(at)}.`
-    at = tag.lastIndex
-    const [, closing, rawName, rawAttrs, selfClosing] = match
-    const name = local(rawName!)
-    if (closing === "/") {
+    const tag = tagAt(text, at)
+    if (tag === undefined) return `The SVG has a malformed tag near character ${String(at)}.`
+    at = tag.end
+    const name = local(tag.name)
+    if (tag.closing) {
       const open = stack.pop()
       if (open === undefined || open === top || open.name !== name)
-        return `The SVG closes </${name}> where ${open?.name ? `<${open.name}>` : "no element"} is open.`
+        return `The SVG closes ${quote(`</${name}>`)} where ${open?.name ? quote(`<${open.name}>`) : "no element"} is open.`
       continue
     }
     if ((count += 1) > svgLimits.elements) return `Keep the SVG to ${String(svgLimits.elements)} elements.`
-    const attrs: Record<string, string> = {}
-    for (const [, key, double, single] of rawAttrs!.matchAll(attr)) attrs[key!] = decoded(double ?? single ?? "")
-    const element: Open = { name, attrs, children: [] }
+    const element: Open = { name, attrs: tag.attrs, children: [] }
     stack.at(-1)!.children.push(element)
-    if (selfClosing !== "/") stack.push(element)
+    if (!tag.selfClosing) stack.push(element)
   }
-  if (stack.length > 1) return `Close <${stack.at(-1)!.name}> in the SVG.`
+  if (stack.length > 1) return `Close ${quote(`<${stack.at(-1)!.name}>`)} in the SVG.`
   const root = top.children.find((child): child is Element => typeof child !== "string")
   if (root?.name !== "svg") return "Give one <svg> element as the document root."
   return root
@@ -100,15 +147,19 @@ export const applied = (m: Matrix, p: Point): Point => ({
 })
 
 export const numbersIn = (text: string) =>
-  [...text.matchAll(/[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?/g)].map((m) => Number(m[0]))
+  [...text.matchAll(/[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?/g)].map((m) => Number(m[0]))
 
 export function transformOf(text: string | undefined): Matrix | undefined {
   if (text === undefined || text.trim() === "") return identity
   let matrix = identity
-  const rest = text.replace(/\s*([a-zA-Z]+)\s*\(([^)]*)\)\s*,?/g, (_, kind: string, args: string) => {
-    const v = numbersIn(args)
+  const step = /[\s,]*([a-zA-Z]+)\s*\(([^)]*)\)/y
+  let at = 0
+  for (let match = step.exec(text); match !== null; match = step.exec(text)) {
+    at = step.lastIndex
+    const kind = match[1]!
+    const v = numbersIn(match[2]!)
     const rad = ((v[0] ?? 0) * Math.PI) / 180
-    const step: Matrix | undefined =
+    const next: Matrix | undefined =
       kind === "matrix" && v.length === 6
         ? (v as unknown as Matrix)
         : kind === "translate" && (v.length === 1 || v.length === 2)
@@ -128,11 +179,9 @@ export function transformOf(text: string | undefined): Matrix | undefined {
                 : kind === "skewY" && v.length === 1
                   ? [1, Math.tan(rad), 0, 1, 0, 0]
                   : undefined
-    if (step === undefined) matrix = [Number.NaN, 0, 0, 0, 0, 0]
-    else matrix = multiply(matrix, step)
-    return ""
-  })
-  return rest.trim() === "" && matrix.every(Number.isFinite) ? matrix : undefined
+    matrix = next === undefined ? [Number.NaN, 0, 0, 0, 0, 0] : multiply(matrix, next)
+  }
+  return text.slice(at).replaceAll(",", " ").trim() === "" && matrix.every(Number.isFinite) ? matrix : undefined
 }
 
 const inherited = new Set([
@@ -200,7 +249,7 @@ export function styleOf(element: Element, parent: Style, sheet: Style = {}): Sty
 
 export function lengthOf(raw: string | undefined, whole = 0, fontSize = 16): number | undefined {
   if (raw === undefined) return undefined
-  const match = /^\s*([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)\s*(px|pt|%|em|rem|)?\s*$/.exec(raw)
+  const match = /^([-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?)\s*(px|pt|%|em|rem)?$/.exec(raw.trim())
   if (match === null) return undefined
   const value = Number(match[1])
   const unit = match[2]

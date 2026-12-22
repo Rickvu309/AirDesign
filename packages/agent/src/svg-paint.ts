@@ -1,3 +1,4 @@
+import { quote } from "@airdesign/taste"
 import * as doom from "@airdesign/doom"
 
 import { cssColorNames } from "./svg-color-names.js"
@@ -186,7 +187,7 @@ function stopsOf(chain: readonly Element[], scope: PaintScope, label: string) {
     const raw = style["stop-color"] ?? "black"
     const tone = toneOf(raw, style)
     if (tone === undefined)
-      scope.skip(`stop-color ${raw} in ${label} is not a color this import reads, so it is black.`)
+      scope.skip(`stop-color ${quote(raw)} in ${label} is not a color this import reads, so it is black.`)
     const read = typeof tone === "object" ? tone : { color: black, alpha: tone === "none" ? 0 : 1 }
     return { t: last, color: read.color, alpha: read.alpha * fraction(style["stop-opacity"]) }
   })
@@ -302,7 +303,7 @@ function gradientPaint(
 ): readonly doom.Paint[] | string {
   const chain = chainOf(server, scope.ids)
   const attr = (name: string) => chain.find((element) => element.attrs[name] !== undefined)?.attrs[name]
-  const label = `#${server.attrs.id ?? ""}`
+  const label = quote(`#${server.attrs.id ?? ""}`)
   const stops = stopsOf(chain, scope, label)
   if (stops.length === 0) return []
   const { ramp, alpha } = oneOpacity(stops, label, scope.skip)
@@ -380,14 +381,14 @@ function painted(raw: string, opacity: number, style: Style, role: Role, scope: 
     const drawn =
       server !== undefined && gradientNames.has(server.name)
         ? gradientPaint(server, opacity, role, scope)
-        : `${raw.trim()} is not a gradient this import reads`
+        : `${quote(raw.trim())} is not a gradient this import reads`
     if (typeof drawn !== "string") return drawn
-    scope.skip(`${drawn}, so it paints ${fallback || "nothing"}.`)
+    scope.skip(`${drawn}, so it paints ${fallback === "" ? "nothing" : quote(fallback)}.`)
     return fallback === "" ? [] : painted(fallback, opacity, style, role, scope)
   }
   const tone = toneOf(raw, style)
   if (tone === undefined) {
-    scope.skip(`${raw} is not a color this import reads, so it paints nothing.`)
+    scope.skip(`${quote(raw)} is not a color this import reads, so it paints nothing.`)
     return []
   }
   if (tone === "none" || tone.alpha === 0) return []
