@@ -105,7 +105,7 @@ export const confusionMatrix = defineBlock({
       )
     const crowded = classes.length > rules.most
     const size: `{${string}}` = classes.length > rules.regular ? compact : "{sizing.confusionMatrix.cell}"
-    const height = crowded ? (kit.number(compact) * rules.most) / classes.length : size
+    const height = crowded ? kit.number("{sizing.confusionMatrix.crowdedRows.h}") / classes.length : size
     const maxCount = Math.max(0, ...observed)
     const topError = Math.max(
       0,

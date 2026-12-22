@@ -17,7 +17,6 @@ import { defineBlock } from "../../../families/kit/index.js"
 import { sourceProperty } from "../../../families/charts/index.js"
 
 const middle = 1 / 2
-const widestMargin = 1 / 4
 
 function ribbon(
   {
@@ -195,7 +194,10 @@ export const sankey = defineBlock({
     const margin = Math.max(
       kit.number("{layout.region.sankey.marginShare}"),
       outside
-        ? Math.min(widestMargin, Math.max(...ends) / kit.number("{sizing.sankey.minimum.w}") + 2 * labelInset)
+        ? Math.min(
+            kit.number("{layout.region.sankey.widestMarginShare}"),
+            Math.max(...ends) / kit.number("{sizing.sankey.minimum.w}") + 2 * labelInset,
+          )
         : 0,
     )
     const bar = kit.number("{layout.region.sankey.barShare}")
