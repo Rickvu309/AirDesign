@@ -18,7 +18,7 @@ import { useDoomSlice } from "@/lib/doom-slice"
 import { undoAgentRun } from "./agent-undo"
 import { layerLabel } from "./layer-label"
 
-export type RunsDeck = Pick<DoomDeck, "deck" | "view" | "subscribe" | "undoRun" | "redoRun" | "redoable" | "runTimes">
+type RunsDeck = Pick<DoomDeck, "deck" | "view" | "subscribe" | "undoRun" | "redoRun" | "redoable" | "runTimes">
 
 export type ShownRuns = { readonly deck: RunsDeck; readonly editing: EditingRuns }
 
