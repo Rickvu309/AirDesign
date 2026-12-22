@@ -83,7 +83,7 @@ Any other outline is a `path`: `d` holds SVG path commands, up to 4,000 characte
 
 ## Connectors
 
-`from` and `to` take `{ layer, side?, along? }` or `{ x, y }`. `side` is `top`, `right`, `bottom`, `left` or `center`; `along` is where on that side, 0 at the left or top to 1, the middle when left out. `gap` (0 to 1,000) stops each end that far short of its layer. `route`: `straight`, `elbow`, `curve`. `lane` (-10,000 to 10,000) is where an elbow's middle leg runs: a y when it leaves a top or bottom side, else an x. `radius` rounds an elbow's corners. `arrow` and `startArrow`: `none`, `arrow`, `triangle`, `circle`, `zero-or-one`, `exactly-one`, `zero-or-many`, `one-or-many`; `arrow` also takes `true` and `false`. `text` on a line is its label, placed by `labelAt`, 0 at the start to 1 at the end.
+`from` and `to` take `{ layer, side?, along? }` or `{ x, y }`. `side` is `top`, `right`, `bottom`, `left` or `center`; `along` is where on that side, 0 at the left or top to 1, the middle when left out. `gap` (0 to 1,000) stops each end that far short of its layer. `route`: `straight`, `elbow`, `curve`. `lane` (-10,000 to 10,000) is where an elbow's middle leg runs: a y when it leaves a top or bottom side, else an x. `radius` rounds an elbow's corners. `arrow` and `startArrow`: `none`, `arrow`, `triangle`, `circle`, `zero-or-one`, `exactly-one`, `zero-or-many`, `one-or-many`; `arrow` also takes `true` and `false`. `text` on a line is its label, placed by `labelAt`, 0 at the start to 1 at the end. `get` reads a free end as `from=x,y`.
 
 ## Pictures and icons
 

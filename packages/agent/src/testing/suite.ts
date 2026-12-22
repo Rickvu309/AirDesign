@@ -331,7 +331,7 @@ export const suite: readonly SuiteRow[] = [
     "step-arrow",
     "Draw an arrow pointing right on the roadmap slide.",
     { kind: "line", box: { x: 400, y: 310, w: 200, h: 0 }, arrow: true },
-    ["line @400,310 200x0 stroke=text2 strokeWidth=3 arrow"],
+    ["line @400,310 200x0 stroke=text2 strokeWidth=3 from=400,310 to=600,310 arrow"],
   ),
 
   row(

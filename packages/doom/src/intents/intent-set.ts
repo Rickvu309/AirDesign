@@ -13,12 +13,13 @@ import { resizedBy } from "./intent-resize.js"
 import { bakeLayout } from "../layout/index.js"
 import { measureWith } from "../layout/index.js"
 import { type NodeId, readNodeId } from "../model/index.js"
-import type { Geometry } from "../model/index.js"
+import type { Geometry, Point } from "../model/index.js"
 import type { Doom, Node } from "../model/index.js"
-import { boxOf, descendantsOf, isLive, propOf, slideOf, slidesOf } from "../model/index.js"
+import { descendantsOf, isLive, propOf, slideOf, slidesOf } from "../model/index.js"
 import type { Refusal } from "../model/index.js"
 
 type SetIntent = Extract<Intent, { op: "update" }>
+type Line = Extract<Geometry, { kind: "line" }>
 
 const estimate = measureWith({})
 
@@ -66,6 +67,24 @@ function kindUpdate({ kind, ...stored }: TableGeometry, intent: SetIntent) {
   return kindRecord(kind).update(stored, intent)
 }
 
+type Ends = { readonly start: Point; readonly end: Point }
+
+function freeEnds({ start, end }: Line): Ends | undefined {
+  return "x" in start && "x" in end ? { start, end } : undefined
+}
+
+function boxedEnds({ start, end }: Ends, asked: NonNullable<SetIntent["box"]>): Ends {
+  const left = Math.min(start.x, end.x)
+  const top = Math.min(start.y, end.y)
+  const box = { x: left, y: top, w: Math.abs(end.x - start.x), h: Math.abs(end.y - start.y), ...asked }
+  const backX = end.x < start.x
+  const backY = end.y < start.y
+  return {
+    start: { x: backX ? box.x + box.w : box.x, y: backY ? box.y + box.h : box.y },
+    end: { x: backX ? box.x : box.x + box.w, y: backY ? box.y : box.y + box.h },
+  }
+}
+
 function geometryOf(draft: Draft, node: Node, intent: SetIntent): Geometry | undefined {
   const geometry = propOf(node, "geometry")
   if (inKindTable(geometry)) {
@@ -87,13 +106,10 @@ function geometryOf(draft: Draft, node: Node, intent: SetIntent): Geometry | und
   const lined = (["startArrow", "arrow", "from", "to", "route", "lane", "labelAt", "gap"] as const).some(
     (field) => intent[field] !== undefined,
   )
-  const box = intent.box === undefined ? undefined : { ...boxOf(node, draft.reading.boxes), ...intent.box }
-  const pointed = "x" in geometry.start && "x" in geometry.end
-  if (!lined && !(box !== undefined && pointed)) return undefined
-  const placed =
-    box !== undefined && pointed
-      ? { ...geometry, start: { x: box.x, y: box.y }, end: { x: box.x + box.w, y: box.y + box.h } }
-      : geometry
+  const free = freeEnds(geometry)
+  const moved = intent.box === undefined || free === undefined ? undefined : boxedEnds(free, intent.box)
+  if (!lined && moved === undefined) return undefined
+  const placed = moved === undefined ? geometry : { ...geometry, ...moved }
   const ends = lineEnds(draft, { self: node.id, slide: slideOf(draft.doom, node.id) }, placed, intent)
   return {
     ...placed,

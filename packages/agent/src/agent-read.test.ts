@@ -197,7 +197,9 @@ describe("readForAgent", () => {
   it("names a frame, a line, an icon and a role", () => {
     const frame = read.find((line) => line.includes(more.frame))!
     expect(frame).toContain(`${more.frame} frame`)
-    expect(read.find((line) => line.includes(more.line))).toBe(`  ${more.line} line @100,200 300x0`)
+    expect(read.find((line) => line.includes(more.line))).toBe(
+      `  ${more.line} line @100,200 300x0 from=100,200 to=400,200`,
+    )
     expect(read.find((line) => line.includes(more.icon))).toBe(`  ${more.icon} icon @900,200 96x96 icon=star`)
     expect(read.find((line) => line.includes(more.titled))).toContain(`${more.titled} text:title @50,50 600x90`)
   })
@@ -247,7 +249,20 @@ describe("readForAgent of a line", () => {
       }),
     )
     const line = lines(readForAgent(doom, "all")).find((each) => each.includes(more.line))
-    expect(line).toContain(`from=${ids.card}:bottom route=curve arrow`)
+    expect(line).toContain(`from=${ids.card}:bottom to=400,200 route=curve arrow`)
+  })
+
+  it("reads free ends back as the points that set them, so opposite lines read apart", () => {
+    const rising = build(
+      richDeck(),
+      change({ op: "update", target: more.line, from: { x: 100, y: 300 }, to: { x: 300.5, y: 100 } }),
+    )
+    const line = lines(readForAgent(rising, "all")).find((each) => each.includes(more.line))
+    expect(line).toContain("from=100,300 to=300.5,100")
+    const half = build(richDeck(), change({ op: "update", target: more.line, from: { layer: ids.card, side: "top" } }))
+    expect(lines(readForAgent(half, "all")).find((each) => each.includes(more.line))).toContain(
+      `from=${ids.card}:top to=400,200`,
+    )
   })
 
   it("reads an elbow's lane back as the field that set it", () => {
@@ -256,7 +271,7 @@ describe("readForAgent of a line", () => {
       change({ op: "update", target: more.line, from: { layer: ids.card, side: "bottom" }, route: "elbow", lane: 300 }),
     )
     const line = lines(readForAgent(doom, "all")).find((each) => each.includes(more.line))
-    expect(line).toContain(`from=${ids.card}:bottom route=elbow lane=300`)
+    expect(line).toContain(`from=${ids.card}:bottom to=400,200 route=elbow lane=300`)
   })
 
   it("reads a line's label and where it sits back as the fields that set them", () => {

@@ -312,7 +312,7 @@ function shownArrow(name: string, arrow: Line["arrows"][number]): readonly strin
 
 function lineWords(line: Line): readonly string[] {
   const end = (name: string, at: End) => {
-    if (!("node" in at)) return []
+    if (!("node" in at)) return [`${name}=${num(at.x)},${num(at.y)}`]
     const along = Number((at.along ?? 0.5).toFixed(2))
     return [`${name}=${at.node}:${sideWords[at.site]}${along === 0.5 ? "" : `@${along}`}`]
   }
