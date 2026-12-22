@@ -18,6 +18,7 @@ import { photos } from "./photos.js"
 import { presentLink } from "./present-link.js"
 import { publishTemplate } from "./publish-template.js"
 import { remove } from "./remove.js"
+import { reorder } from "./reorder.js"
 import { replace } from "./replace.js"
 import { screenshot } from "./screenshot.js"
 import { shapes } from "./shapes.js"
@@ -53,6 +54,7 @@ export const operations = {
   presentLink,
   publishTemplate,
   remove,
+  reorder,
   replace,
   screenshot,
   shapes,

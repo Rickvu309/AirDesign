@@ -1,21 +1,11 @@
 import * as doom from "@airdesign/doom"
+import { guide } from "@airdesign/taste"
 import { compileIntent, starts, testTheme } from "@airdesign/doom/testing"
 import { gestures } from "@/lib/gestures"
 import { describe, expect, it } from "vitest"
 import { changeWrites, nodeModel } from "./editor/design-panel/index"
 import { geometryOf } from "@/editing/slide-geometry"
-import {
-  agentFields,
-  agentKinds,
-  agentOps,
-  built,
-  idOf,
-  layers,
-  reach,
-  sample,
-  slide,
-  writesOf,
-} from "@/testing/agent-reach"
+import { agentFields, agentKinds, built, idOf, layers, reach, sample, slide, writesOf } from "@/testing/agent-reach"
 import { placement } from "@airdesign/doom/testing"
 
 const owedToAgent: readonly string[] = ["menu:detach-block"]
@@ -76,10 +66,14 @@ function panelKeys(): ReadonlySet<string> {
   return new Set(keys)
 }
 
+const execute = guide("execute")?.markdown ?? ""
+const listed = execute.slice(execute.indexOf("\n## Operations\n"), execute.indexOf("\n## Look fields\n"))
+const agentOperations = new Set([...listed.matchAll(/`(\w+)\(/g)].map(([, name]) => name))
+
 function wordExists(word: string): boolean {
   const [where, name = ""] = word.split(".")
   if (where === "update") return agentFields.has(name)
-  if (where === "op") return agentOps.has(name)
+  if (where === "op") return agentOperations.has(name)
   if (where === "insert") return agentKinds.has(name)
   if (where === "variables") return name === "theme" && agentFields.has(name)
   if (where === "block") return name === "props"

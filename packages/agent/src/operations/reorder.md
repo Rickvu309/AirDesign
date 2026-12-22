@@ -1,0 +1,1 @@
+- `reorder({ targets, direction })` moves layers `forward`, `backward`, to the `front` or `back`.

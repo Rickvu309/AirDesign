@@ -162,6 +162,7 @@ const worst: Readonly<Record<string, ((at: Swept) => string) | typeof own>> = {
   ungroup: () => `ungroup({ target: "p:0" })`,
   update: () => `update({ target: "p:0", box: { w: 700, h: 400 } })`,
   move: (at) => `move({ targets: ${targets(at)}, box: { x: 10, y: 200, w: 22100, h: 600 } })`,
+  reorder: (at) => `reorder({ targets: ${targets(at)}, direction: "front" })`,
   remove: (at) => `remove({ targets: ${targets(at)} })`,
   group: (at) => `group({ targets: ${targets(at)} })`,
   copy: (at) => `copy({ targets: ${targets(at)} })`,

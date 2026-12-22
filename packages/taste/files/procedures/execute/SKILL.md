@@ -79,6 +79,7 @@ get({ target: s }).problems
 - `copy({ targets })` copies layers or slides, each right after its source, and returns the new ids.
 - `insert({ kind: "block", block, parent, box?, ...props })` links a block, by default at natural size in free body space. `copy({ from: "kit/<piece>", parent, box? })` adds plain layers and returns an id list. See `kit` for both.
 - `move({ target or targets, parent?, after?, box? })` moves layers. `parent` is a frame or a slide, `after` a sibling id or `null` for first, and `box` places them: `x` and `y` move the group; `w` and `h` do not resize. A slide moves with `after` and `group`; a slide group moves `before` or `after` another.
+- `reorder({ targets, direction })` moves layers `forward`, `backward`, to the `front` or `back`.
 - `remove({ target or targets })` deletes layers or slides. A deck keeps one slide.
 - `group({ targets, layout?, clip?, ...look })` wraps layers in a new frame and returns its id. `ungroup({ target })` dissolves one.
 - `variables({ style?, variant?, colors?, fonts?, values?, name?, nameFollows?, language?, size? })` applies edits and returns the deck's variables. Read values by name, such as `v["text.body"].fontSize`. `values: { "radius.card": 12 }` keeps a listed name's value across styles, `null` clears it, and `.values` reads the deck's own. The result also holds `colors`, `fonts` and `sizes`. Read a style and its variants with `airdesign_get_style {name: <style>}`. Set theme colours with `colors` (theme name to `#rrggbb`; `accent1` to `accent6` and `link` also take `brand:<name>` for its logo's colour, made readable) and typefaces with `fonts: { heading?, body? }`. Set `size: { w, h }` in pixels: 1440 by 1080 for 4:3, 1920 by 1080 for 16:9.
@@ -102,7 +103,6 @@ Sizes are pixels on the deck's slide, 1920 by 1080 for 16:9. The `look` guide li
 
 - `names` gives the id of each layer named with `name`; other new ids are what their operations returned.
 - `problems` lists what is off on the slides the call touched, such as overflow, overlap, small text or low contrast, and how to fix each. Fix each one unless you or the person meant it.
-- `result`, `logs` and `screenshots` hold what the script returned, printed and asked to see.
 - Send `runId` with every later call in your turn, and to `airdesign_stop_run` when you are done.
 
 ## Refusals
