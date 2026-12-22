@@ -1,6 +1,8 @@
 import { expect, it } from "vitest"
 
 import {
+  airaChatScreenshotBytes,
+  airaNotePrefix,
   airaScreenshotCap,
   screenshotLeftOut,
   screenshotsIn,
@@ -29,27 +31,52 @@ const screenshotted = (id: string, images = [image()]) => ({
 const asked = { role: "user", content: "Look at slide one." }
 const reading = (id: string) => ({ role: "assistant", content: [read(id)] })
 
-it("reads a screenshot in the newest answer and refuses one sent again in an older answer", () => {
-  const newest = [asked, reading("toolu_a"), { role: "user", content: [screenshotted("toolu_a")] }]
-  const read = readTurn({ deck, messages: newest })
-  expect(read.ok).toBe(true)
-  if (read.ok) expect(screenshotsIn(read.messages)).toEqual([image()])
-  const older = [
-    ...newest,
-    reading("toolu_b"),
-    { role: "user", content: [{ type: "tool_result", tool_use_id: "toolu_b", content: "{}" }] },
-  ]
-  expect(readTurn({ deck, messages: older })).toEqual({ ok: false })
-  const kept = [
-    asked,
-    reading("toolu_a"),
-    sentWithoutScreenshots({ role: "user", content: [screenshotted("toolu_a")] } as unknown as ModelMessage),
-    reading("toolu_b"),
-    { role: "user", content: [{ type: "tool_result", tool_use_id: "toolu_b", content: "{}" }] },
-  ]
-  const healed = readTurn({ deck, messages: kept })
-  expect(healed.ok).toBe(true)
-  expect(JSON.stringify(kept)).toContain(screenshotLeftOut)
+const chat = (shots: readonly (readonly ReturnType<typeof image>[])[]) => [
+  asked,
+  ...shots.flatMap((images, at) => [
+    reading(`toolu_${String(at)}`),
+    { role: "user", content: [screenshotted(`toolu_${String(at)}`, [...images])] },
+  ]),
+]
+const pictures = (count: number, data?: string) => Array.from({ length: count }, () => image(data))
+
+it("reads every screenshot a chat kept, and the words an older tab left in place of one", () => {
+  const read = readTurn({ deck, messages: chat([[image()], [image()]]) })
+  expect(read.ok && screenshotsIn(read.messages)).toEqual([image(), image()])
+  const [first, call, answer, ...rest] = chat([[image()], [image()]])
+  const older = [first, call, sentWithoutScreenshots(answer as unknown as ModelMessage), ...rest]
+  const mixed = readTurn({ deck, messages: older })
+  expect(mixed.ok && screenshotsIn(mixed.messages)).toEqual([image()])
+  expect(JSON.stringify(older)).toContain(screenshotLeftOut)
+})
+
+it("refuses a chat past the screenshots or the screenshot bytes it may hold", () => {
+  expect(readTurn({ deck, messages: chat([pictures(10), pictures(10)]) }).ok).toBe(true)
+  expect(readTurn({ deck, messages: chat([pictures(10), pictures(10), pictures(1)]) })).toEqual({ ok: false })
+  const large = "A".repeat(360_000)
+  const most = Math.floor(airaChatScreenshotBytes / large.length)
+  const shots = (count: number) => Array.from({ length: count }, () => pictures(1, large))
+  expect(readTurn({ deck, messages: chat(shots(most)) }).ok).toBe(true)
+  expect(readTurn({ deck, messages: chat(shots(most + 1)) })).toEqual({ ok: false })
+})
+
+it("reads a note from the app at the end of a person's message, and never as the whole message", () => {
+  const note = { type: "text", text: `${airaNotePrefix}s1 is checked.` }
+  const [first, call, answer] = chat([[image()]]) as [unknown, unknown, { content: unknown[] }]
+  const more = { type: "text", text: "Make it shorter." }
+  for (const added of [[note], [more, note]]) {
+    const messages = [first, call, { role: "user", content: [...answer.content, ...added] }]
+    expect(readTurn({ deck, messages })).toMatchObject({ ok: true, messages })
+  }
+  expect(
+    readTurn({ deck, messages: [first, call, { role: "user", content: [...answer.content, note, more] }] }),
+  ).toEqual({
+    ok: false,
+  })
+  expect(readTurn({ deck, messages: [{ role: "user", content: [more, note] }] }).ok).toBe(true)
+  for (const content of [[note], [more]]) {
+    expect(readTurn({ deck, messages: [{ role: "user", content }] })).toEqual({ ok: false })
+  }
 })
 
 it("refuses a screenshot that is not a JPEG, too large, not base64, or one past the cap", () => {
