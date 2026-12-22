@@ -11,6 +11,7 @@ import type { TextStyleName } from "./text.js"
 
 export type IntentGradient = {
   readonly gradient: readonly IntentColor[]
+  readonly stops?: readonly number[]
   readonly angle?: number
   readonly radial?: boolean
   readonly opacity?: number

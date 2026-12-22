@@ -53,7 +53,7 @@ function paintOf(paint: IntentPaint): Paint {
   if ("image" in paint) return { kind: "image", asset: paint.image, fit: "fit", ...faded(paint.opacity) }
   const last = paint.gradient.length - 1
   const shape = paint.radial === true ? ("radial" as const) : ("linear" as const)
-  const stops = paint.gradient.map((color, at) => ({ at: at / last, color: colorOf(color) }))
+  const stops = paint.gradient.map((color, at) => ({ at: paint.stops?.[at] ?? at / last, color: colorOf(color) }))
   return { kind: "gradient", shape, angle: paint.angle ?? 0, stops, ...faded(paint.opacity) }
 }
 

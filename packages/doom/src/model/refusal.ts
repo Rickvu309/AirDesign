@@ -68,6 +68,7 @@ type ExpectCode =
   | "path-data"
   | "horizontal-align"
   | "picture-fill"
+  | "gradient-stops"
   | "named-icon"
   | "batch"
   | "content-room"

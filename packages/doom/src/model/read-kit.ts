@@ -359,6 +359,21 @@ export function object<R extends Shape, O extends Shape = Record<never, never>>(
   }))
 }
 
+export function refined<T>(
+  read: Reader<T>,
+  holds: (value: T) => boolean,
+  field: string,
+  expect: Expectation,
+): Reader<T> {
+  const checked: Reader<T> = (raw) => {
+    const value = read(raw)
+    return holds(value) ? value : mismatch(field, expect)
+  }
+  const keys = requiredOf.get(read)
+  if (keys !== undefined) requiredOf.set(checked, keys)
+  return shaped(checked, read)
+}
+
 export const keyed = <const K extends string, T>(keys: readonly K[], item: Reader<T>): Reader<Readonly<Record<K, T>>> =>
   describe(
     (raw: unknown): Readonly<Record<K, T>> => {

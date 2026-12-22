@@ -1,4 +1,4 @@
-import type { IntentBox, IntentFill, IntentLook, IntentPaint, IntentTracks } from "../model/index.js"
+import type { IntentBox, IntentFill, IntentGradient, IntentLook, IntentPaint, IntentTracks } from "../model/index.js"
 import { type Align9, type Track, readAlign, readTrack, sizeMode } from "../model/index.js"
 import { languageField } from "../model/index.js"
 import { readAngle, readRotation } from "../model/index.js"
@@ -40,6 +40,7 @@ import {
   matching,
   object,
   quad,
+  refined,
   union,
   variant,
   words,
@@ -139,6 +140,7 @@ const readIconName = matching(/^([a-z0-9-]+\/)?[a-z0-9-]+$/, 80, { code: "icon-n
 const boxSides = { x: px(), y: px(), w: size, h: size }
 
 const fraction = { type: "number", minimum: 0, maximum: 1 } as const
+const gradientMost = 16
 const paintSchemas = [
   colorSchema,
   {
@@ -158,7 +160,8 @@ const paintSchemas = [
     additionalProperties: false,
     required: ["gradient"],
     properties: {
-      gradient: { type: "array", items: colorSchema, minItems: 2, maxItems: 8 },
+      gradient: { type: "array", items: colorSchema, minItems: 2, maxItems: gradientMost },
+      stops: { type: "array", items: fraction, minItems: 2, maxItems: gradientMost },
       angle: { type: "number" },
       radial: { type: "boolean" },
       opacity: fraction,
@@ -166,11 +169,22 @@ const paintSchemas = [
   },
 ]
 const readOpacity = { opacity: finite(0, 1) }
+const readGradient: Reader<IntentGradient> = refined(
+  object(
+    { gradient: list(readColor, gradientMost, 2) },
+    { stops: list(finite(0, 1), gradientMost, 2), angle: readAngle, radial: boolean, ...readOpacity },
+  ),
+  ({ gradient, stops }) =>
+    stops === undefined ||
+    (stops.length === gradient.length && stops.every((at, index) => index === 0 || at >= stops[index - 1]!)),
+  "stops",
+  { code: "gradient-stops" },
+)
 const paintReaders: readonly Reader<IntentPaint>[] = [
   readColor,
   object({ color: readColor }, readOpacity),
   object({ image: words(limits.address, 1) }, readOpacity),
-  object({ gradient: list(readColor, 8, 2) }, { angle: readAngle, radial: boolean, ...readOpacity }),
+  readGradient,
 ]
 const readIntentPaint = union<IntentPaint>({ code: "fill" }, paintReaders)
 

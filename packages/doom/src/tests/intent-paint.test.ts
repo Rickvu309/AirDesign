@@ -43,6 +43,39 @@ describe("paint an agent sets the way the panel's colour, fill, picture and bord
     expect(propOf(at(doom, ids.card), "fills")).toMatchObject([{ kind: "gradient", shape: "radial", angle: 0 }])
   })
 
+  it("places each gradient colour at its stop, as a person drags a stop in the panel", () => {
+    const doom = build(
+      agentDeck(),
+      set(ids.card, { fill: { gradient: ["text", "text", "accent1"], stops: [0, 0.6, 1] } }),
+    )
+    expect(propOf(at(doom, ids.card), "fills")).toMatchObject([
+      {
+        kind: "gradient",
+        stops: [
+          { at: 0, color: { var: "text" } },
+          { at: 0.6, color: { var: "text" } },
+          { at: 1, color: { var: "accent1" } },
+        ],
+      },
+    ])
+    const sixteen = Array.from({ length: 16 }, (_, at) => (at % 2 === 0 ? "accent1" : "accent2"))
+    const banded = build(agentDeck(), set(ids.card, { fill: { gradient: sixteen } }))
+    expect(propOf(at(banded, ids.card), "fills")).toMatchObject([{ kind: "gradient", stops: { length: 16 } }])
+  })
+
+  it("refuses stops that miss a colour or run backwards, and names the fix", () => {
+    for (const stops of [
+      [0, 1],
+      [0, 0.7, 0.4],
+    ])
+      expect(readIntent(set(ids.card, { fill: { gradient: ["accent1", "accent2", "text"], stops } }))).toMatchObject({
+        refused: "shape",
+        field: "fill.stops",
+        fault: "form",
+        expect: { code: "gradient-stops" },
+      })
+  })
+
   it("sets how a picture sits in its layer, and refuses fit on a layer with no picture", () => {
     const pictured = started(land(sampleDeck(), [{ node: ids.title, prop: "fills", value: photo() }]))
     const doom = build(pictured, set(ids.title, { fit: "tile" }))

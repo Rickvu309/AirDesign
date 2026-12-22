@@ -27,7 +27,7 @@ This is the whole surface. Every field below is yours to set on any layer, with 
 
 ## Paint
 
-- `fill`: a colour, `"none"`, `{ color, opacity? }`, `{ image, opacity? }`, or `{ gradient: [colours], angle?, radial?, opacity? }`. A gradient takes 2 to 8 colours, spread evenly; `angle` is in degrees; `radial: true` runs from the centre out and ignores `angle`. `opacity` is 0 to 1. A slide takes `fill` too, a gradient or a picture included.
+- `fill`: a colour, `"none"`, `{ color, opacity? }`, `{ image, opacity? }`, or `{ gradient: [colours], stops?, angle?, radial?, opacity? }`. A gradient takes 2 to 16 colours, spread evenly unless `stops` gives each a place from 0 to 1, in order; `angle` is in degrees; `radial: true` runs from the centre out and ignores `angle`. `opacity` is 0 to 1.
 - Stack fills as a list of 1 to 8 of those, the last on top: `fill: [{ image }, { gradient: ["text", "text"], angle: 90, opacity: 0.6 }]` lays a scrim over a photo in one layer.
 - `stroke`: a colour or `"none"`. `strokeWidth`: 0 to 200. `dash`: `solid`, `dash`, `dot`.
 - `strokeSides: { t?, r?, b?, l? }`, each 0 to 200, draws only the sides named, at those widths: `{ b: 2 }` is a rule under a header. `"none"` goes back to the full outline.
