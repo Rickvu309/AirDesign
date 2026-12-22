@@ -2,7 +2,8 @@ import * as doom from "@airdesign/doom"
 import { compileIntent, starts, testTheme } from "@airdesign/doom/testing"
 import { gestures } from "@/lib/gestures"
 import { describe, expect, it } from "vitest"
-import { nodeModel } from "./editor/design-panel/design-model"
+import { changeWrites, nodeModel } from "./editor/design-panel/index"
+import { geometryOf } from "@/editing/slide-geometry"
 import {
   agentFields,
   agentKinds,
@@ -158,6 +159,22 @@ describe("every capability a person has names its agent word, or says why it is 
       "share:present-link",
       "share:template-visibility",
     ])
+  })
+
+  it("lets an agent write the gradient a person places stop by stop", () => {
+    const card = idOf("card")
+    const paint = nodeModel({ view: built.view, id: card, theme: testTheme, slides: [slide] })
+      .sections.flatMap((section) => section.strips.flat())
+      .find((control) => control.trait === "fills" && control.field === "paint")!
+    const geometry = geometryOf(doom.resolveSlide(built.view, slide, doom.measureWith({})))
+    const context = { view: built.view, ids: [card], geometry, size: doom.deckOf(built.view).size, slides: [slide] }
+    const placed = [0, 60_000, 100_000].map((pos, at) => ({ pos, color: { var: at < 2 ? "text" : "accent1" } }))
+    const shade = { linear: { angle: 90 * 60_000, scaled: false } }
+    const person = changeWrites(context, paint, { gradient: { stops: placed, shade, rotateWithShape: true } })
+    const agent = writesOf("card", { fill: { gradient: ["text", "text", "accent1"], stops: [0, 0.6, 1], angle: 90 } })
+    const fillsOf = (writes: readonly doom.Write[]) => writes.find((write) => write.prop === "fills")?.value
+    expect(fillsOf(person)).toMatchObject([{ kind: "gradient", stops: [{ at: 0 }, { at: 0.6 }, { at: 1 }] }])
+    expect(fillsOf(agent)).toEqual(fillsOf(person))
   })
 
   it("lists the capabilities owed to agents, and no others", () => {

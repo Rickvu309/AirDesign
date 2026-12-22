@@ -72,6 +72,7 @@ const fieldForms = {
   "picture-fill":
     "An object with image: an https address, brand:<name or domain> for a logo, or an asset read from the deck.",
   "named-icon": "An icon name such as star, arrow-right or trending-up.",
+  "gradient-stops": "One stop from 0 to 1 for each gradient colour, each at or after the one before.",
   batch: "One to five hundred changes.",
 } satisfies Record<
   Exclude<

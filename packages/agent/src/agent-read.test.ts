@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { type Intent, bytesOf, descendantsOf } from "@airdesign/doom"
+import { type Intent, bytesOf, descendantsOf, propOf } from "@airdesign/doom"
 import { agentReadFixture, board } from "@airdesign/doom/testing"
 import { readForAgent } from "./agent-read.js"
 
@@ -364,6 +364,26 @@ describe("readForAgent reports the saved look", () => {
       change({ op: "update", target: ids.caption, fill: { gradient: ["accent1", "background"], radial: true } }),
     )
     expect(readForAgent(radial, [ids.slide])).toContain("fill=radial(accent1>background)")
+  })
+
+  it("words a person's gradient stops so the agent can write the same gradient back", () => {
+    const stops = [
+      { at: 0, color: { var: "text" } },
+      { at: 0.6, color: { var: "text" } },
+      { at: 1, color: { var: "accent1" } },
+    ]
+    const fills = [{ kind: "gradient", shape: "linear", angle: 90, stops, opacity: 0.8 }]
+    const person = apply(richDeck(), [{ node: ids.caption, prop: "fills", value: fills }])
+    expect(readForAgent(person, [ids.slide])).toContain("fill=gradient(text>text>accent1@90)/stops(0,0.6,1)@0.8")
+    const agent = build(
+      richDeck(),
+      change({
+        op: "update",
+        target: ids.caption,
+        fill: { gradient: ["text", "text", "accent1"], stops: [0, 0.6, 1], angle: 90, opacity: 0.8 },
+      }),
+    )
+    expect(propOf(agent.nodes.get(ids.caption), "fills")).toEqual(fills)
   })
 
   it("words a skipped slide, its transition and its notes", () => {

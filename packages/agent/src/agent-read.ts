@@ -62,8 +62,11 @@ function oneWords(paint: Paint): string {
   if (paint.kind === "solid") return colorWords(paint.color)
   if (paint.kind === "image")
     return `image:${embeddedPng(paint.asset) ? "embedded" : paint.asset}${fitWords(paint)}${paint.recolor === undefined ? "" : `/recolor(${colorWords(paint.recolor)})`}`
-  const stops = paint.stops.map((stop) => colorWords(stop.color)).join(">")
-  return paint.shape === "radial" ? `radial(${stops})` : `gradient(${stops}@${num(paint.angle)})`
+  const colors = paint.stops.map((stop) => colorWords(stop.color)).join(">")
+  const last = paint.stops.length - 1
+  const even = paint.stops.every((stop, at) => stop.at === at / last)
+  const placed = even ? "" : `/stops(${paint.stops.map((stop) => num(stop.at)).join(",")})`
+  return `${paint.shape === "radial" ? `radial(${colors})` : `gradient(${colors}@${num(paint.angle)})`}${placed}`
 }
 
 const fadeWords = (paint: Paint) => (paint.opacity === undefined || paint.opacity === 1 ? "" : `@${num(paint.opacity)}`)

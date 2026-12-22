@@ -88,7 +88,7 @@ const readRows: {
     raw: { op: "update", target: "t:3", fill: { gradient: [hex(0x112233), hex(0x445566)], bogus: true } },
     field: "fill.bogus",
     fault: "unknown",
-    expect: { code: "one-of", options: ["gradient", "angle", "radial", "opacity"] },
+    expect: { code: "one-of", options: ["gradient", "stops", "angle", "radial", "opacity"] },
   },
   {
     raw: { op: "update", target: "t:3", fill: { image: "" } },

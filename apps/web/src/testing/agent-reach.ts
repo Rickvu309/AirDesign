@@ -316,7 +316,8 @@ export const reach: Readonly<Record<string, Entry>> = {
 export const writesOf = (probe: Probe, look: Readonly<Record<string, unknown>>): readonly doom.Write[] => {
   let next = 0
   const mint = () => doom.nodeId(`m:${String((next += 1))}`)
-  const change = { op: "update", target: idOf(probe), ...look } as doom.Intent
+  const change = doom.readIntent({ op: "update", target: idOf(probe), ...look })
+  if (doom.isRefusal(change)) return []
   const writes = compileIntent(built.view, change, mint, placement, starts)
   return doom.isRefusal(writes) ? [] : writes.filter((write) => write.node === idOf(probe))
 }
