@@ -23,7 +23,7 @@ export const subtitleMeaning = "text naming the measure, scope, period and unit"
 export const focusMeaning = 'text matching the row the title is about, or "" to paint every row in the accent'
 export const suffixMeaning = "text after every value, such as %"
 export const noteMeaning =
-  'text under the chart saying why a period has no value, such as "2020: no survey"; needed when a value is null'
+  'text under the chart saying why a period has no value, such as "2020: no survey"; give it when a value is null'
 
 const rules = counts({ periodNames: 12, printedDigits: 3, fullCountLimit: 10_000, thousand: 1000, thousandDigits: 3 })
 

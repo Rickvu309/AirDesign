@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, style } from "../../../index.js"
+import { notesOf } from "../../../tree/index.js"
 
 const estimate = doom.measureWith({})
 
@@ -85,10 +86,20 @@ describe("the butterfly", () => {
 
   it("refuses what a butterfly cannot show, with what to use instead", () => {
     expect(refusal({ groups: ["A", "B", "C"], rows: bands })).toMatch(/small multiples/u)
-    expect(refusal({ rows: bands.slice(0, 2) })).toMatch(/bar block with two series/u)
     expect(refusal({ rows: [...bands.slice(0, 2), ["40–49", [10, -2]]] })).toMatch(/diverging bar/u)
     expect(refusal({ rows: [...bands.slice(0, 2), ["40–49", [10]]] })).toMatch(/"40–49" two values/u)
     const many = Array.from({ length: 21 }, (_, at) => [`Band ${String(at + 1)}`, [1, 2]])
-    expect(refusal({ rows: many })).toMatch(/at most twenty/u)
+    expect(refusal({ rows: many })).toMatch(/px of height/u)
+  })
+
+  it("notes one or two categories and draws them", () => {
+    expect(notesOf(() => drawn({}))).toEqual([])
+    for (const count of [1, 2]) {
+      let chart: ReturnType<typeof drawn> | undefined
+      expect(notesOf(() => (chart = drawn({ rows: bands.slice(0, count) })))).toEqual([
+        { field: "rows", code: "block-count", note: expect.stringContaining("bar block with two series") },
+      ])
+      expect(chart!.problems()).toEqual([])
+    }
   })
 })

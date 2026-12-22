@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { accent, bottom, centre, drawn, middle, right } from "../../../testing/drawn-chart.js"
+import { notesOf } from "../../../tree/index.js"
 
 const pointsOf = (d: string) =>
   [...d.matchAll(/([ML])(-?[\d.e-]+) (-?[\d.e-]+)/g)].map(([, move, x, y]) => ({ move, x: Number(x), y: Number(y) }))
@@ -129,10 +130,8 @@ describe("the line block", () => {
     expect(chart.problems()).toEqual([])
   })
 
-  it("refuses five periods, a series of another length and a marker that is not a period", () => {
-    expect(() => drawn("line", { periods: ["A", "B", "C", "D", "E"] })).toThrow(
-      /line: periods must be a list of 6 to 120/,
-    )
+  it("refuses one period, a series of another length and a marker that is not a period", () => {
+    expect(() => drawn("line", { periods: ["A"] })).toThrow(/line: periods must be a list of 2 to 120/)
     expect(() => drawn("line", { series: [["Pilot stores", [1, 2, 3]]] })).toThrow(
       /line: give each series one value per period, 8 values/,
     )
@@ -141,6 +140,30 @@ describe("the line block", () => {
       /line: markerLabel names what began at the marker/,
     )
     expect(() => drawn("line", { focus: "Test" })).toThrow(/line: focus must be "" or one of "Pilot stores"/)
+  })
+
+  it("notes fewer than six periods or more than four series, draws them, and refuses end labels that collide", () => {
+    expect(notesOf(() => drawn("line", {}))).toEqual([])
+    const apart = (periods: number, series: number, step: number) => ({
+      periods: Array.from({ length: periods }, (_, at) => `W${String(at + 1)}`),
+      series: Array.from({ length: series }, (_, at) => [
+        `Store ${String(at + 1)}`,
+        Array.from({ length: periods }, (_, week) => at * step + (week % 3)),
+      ]),
+    })
+    for (const [props, field, said] of [
+      [apart(2, 2, 10), "periods", "2 periods are fewer than the 6"],
+      [apart(5, 2, 10), "periods", "5 periods are fewer than the 6"],
+      [apart(6, 5, 10), "series", "5 series are more than the 4"],
+      [apart(6, 8, 10), "series", "8 series are more than the 4"],
+    ] as const) {
+      let chart: ReturnType<typeof drawn> | undefined
+      expect(notesOf(() => (chart = drawn("line", props)))).toEqual([
+        { field, code: "block-count", note: expect.stringContaining(said) },
+      ])
+      expect(chart!.problems(), said).toEqual([])
+    }
+    expect(() => drawn("line", apart(6, 8, 0))).toThrow(expect.objectContaining({ field: "box" }))
   })
 
   it("marks a zoomed axis with a break at its floor, and keeps zero when the agent asks", () => {

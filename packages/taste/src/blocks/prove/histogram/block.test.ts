@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import { accent, bold, bottom, centre, drawn, right } from "../../../testing/drawn-chart.js"
+import { notesOf } from "../../../tree/index.js"
 
 const shares = [9, 24, 21, 14, 10, 8, 6, 4, 4]
 const bins = ["0–2", "2–4", "4–6", "6–8", "8–10", "10–12", "12–14", "14–16", "16+"]
@@ -107,15 +108,35 @@ describe("the histogram block", () => {
     expect(open.has("Edge: 80")).toBe(true)
   })
 
-  it("refuses too few or too many bins, a negative count and a focus off the bin edges", () => {
-    expect(() => drawn("histogram", { counts: [3, 5, 2], open: "none", focus: [] })).toThrow(
-      /histogram: you gave 3 bins.*at least 5.*narrower bins.*bar block/,
-    )
-    expect(() => drawn("histogram", { counts: Array.from({ length: 31 }, () => 4), open: "none", focus: [] })).toThrow(
-      /histogram: you gave 31 bins.*at most 30.*wider bins/,
-    )
+  it("refuses no bins, open bins with no count, a negative count and a focus off the bin edges", () => {
+    expect(() => drawn("histogram", { counts: [], focus: [] })).toThrow(/histogram: you gave 0 counts/)
+    expect(() => drawn("histogram", { counts: [3], open: "both", focus: [] })).toThrow(/open "both" needs at least 2/)
     expect(() => drawn("histogram", { counts: [9, 24, -21, 14, 10, 8, 6, 4, 4] })).toThrow(/histogram: counts must be/)
     expect(() => drawn("histogram", { focus: [13, null] })).toThrow(/histogram: focus.*13.*not a bin edge/)
     expect(() => drawn("histogram", { focus: [12] })).toThrow(/histogram: focus/)
+  })
+
+  it("notes too few or too many bins, draws them, and refuses bins too narrow for their values", () => {
+    expect(notesOf(() => drawn("histogram", {}))).toEqual([])
+    const cut = (count: number, open = "none") => ({
+      counts: Array.from({ length: count }, (_, at) => 4 + (at % 7)),
+      open,
+      focus: [],
+    })
+    for (const [props, said] of [
+      [cut(1), "1 bin is fewer than the 5"],
+      [cut(2, "both"), "2 bins are fewer than the 5"],
+      [cut(4), "4 bins are fewer than the 5"],
+      [cut(31), "31 bins are more than the 30"],
+    ] as const) {
+      let chart: ReturnType<typeof drawn> | undefined
+      expect(notesOf(() => (chart = drawn("histogram", props)))).toEqual([
+        { field: "counts", code: "block-count", note: expect.stringContaining(said) },
+      ])
+      expect(chart!.problems(), said).toEqual([])
+    }
+    expect(() => drawn("histogram", { ...cut(60), suffix: " claims" })).toThrow(
+      expect.objectContaining({ field: "box" }),
+    )
   })
 })

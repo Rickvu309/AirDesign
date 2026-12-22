@@ -1,5 +1,15 @@
 import { sameValue } from "@airdesign/doom"
-import { BlockPropertyError, filled, keysOf, list, type Property, text, counts, whole } from "../../../tree/index.js"
+import {
+  advise,
+  BlockPropertyError,
+  filled,
+  keysOf,
+  list,
+  type Property,
+  text,
+  counts,
+  whole,
+} from "../../../tree/index.js"
 import { number } from "../../../tree/index.js"
 import { fixedFacts } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, noPadding, originBox, plotFrame } from "../../../tree/index.js"
@@ -12,6 +22,8 @@ const rules = counts({
   minimumRows: 2,
   standardRows: 5,
   most: 10,
+  listed: 30,
+  crowdedLines: 18,
   oneLineChars: 31,
   axisRows: 3,
   intervalFields: 3,
@@ -144,8 +156,8 @@ const studiesProperty = list(
     ["Birch 2024", [1.05, 0.78, 1.41, 18.282]],
     ["Spruce 2025", [0.83, 0.56, 1.23, 10.351]],
   ],
-  rules.most,
-  `${String(rules.minimumRows)} or more study rows, each ${study.type}. Allow up to ${String(rules.most)} displayed rows including a pooled result. Count names over ${String(rules.oneLineChars)} characters as two rows and use at most four such names. Four long names fit in at most five total rows, counting a pooled result if present. Include at least one estimable study. Give positive ratios and weights and distinct positive bounds that contain the estimate. Set pooled to null for studies alone. ${advice}`,
+  rules.listed,
+  `study rows, each ${study.type}. ${String(rules.minimumRows)} to ${String(rules.most)} displayed rows read best, including a pooled result. A name over ${String(rules.oneLineChars)} characters takes two rows. Include at least one estimable study. Give positive ratios and weights and distinct positive bounds that contain the estimate. Set pooled to null for studies alone. ${advice}`,
 )
 const samplePooled: Interval = [
   number(0.842132009, "the sample pooled estimate").default,
@@ -229,13 +241,18 @@ const wraps = (name: string) => name.length > rules.oneLineChars
 const reported = ([value, lower, upper]: Interval) =>
   `${shown(value, fixedFacts.forestIntervalFractionDigits, "")} (${shown(lower, fixedFacts.forestIntervalFractionDigits, "")}–${shown(upper, fixedFacts.forestIntervalFractionDigits, "")})`
 
-function heightsFor(studies: readonly Study[], pooled: Interval | null) {
+const [shortest, nextShortest] = minimumHeights[0]
+const [tallest] = minimumHeights.at(-1)!
+
+function heightFor(studies: readonly Study[], pooled: Interval | null, form: "regular" | "compact", kit: Kit) {
   const rows = studies.length + Number(pooled !== null)
   const wrapped = studies.filter(([name]) => wraps(name)).length
-  const heights = minimumHeights[Math.max(0, rows - rules.standardRows)]?.[wrapped]
-  if (studies.length < rules.minimumRows || heights === undefined)
-    throw new BlockPropertyError("studies", `Show two to ten rows including any pooled result. ${advice}`)
-  return heights
+  const extra = Math.max(0, rows - rules.standardRows)
+  const known = minimumHeights[extra]?.[wrapped]
+  if (known !== undefined) return known[form]
+  const crowded = Math.max(0, rows + rules.axisRows - rules.crowdedLines) * kit.labelSize("0").h
+  const wrap = kit.number(nextShortest[form]) - kit.number(shortest[form])
+  return kit.number((minimumHeights[extra]?.[0] ?? tallest)[form]) + crowded + wrapped * wrap
 }
 
 export const forestPlot = defineBlock({
@@ -245,9 +262,9 @@ export const forestPlot = defineBlock({
   guidance:
     "Supply study or subgroup rows in meaningful order and state the order. Use the same outcome and hazard ratio definition throughout, with 95% confidence bounds. Give weights on one common basis. Use null for a result that is not estimable. Add a pooled result only when appropriate, with the analysis method stated.",
   layout: "plot",
-  minimum: ({ studies, pooled }, form) => ({
+  minimum: ({ studies, pooled }, form, kit) => ({
     w: "{sizing.forestPlot.minimum.w}",
-    h: heightsFor(studies, pooledOf(studies, pooled))[form],
+    h: heightFor(studies, pooledOf(studies, pooled), form, kit),
   }),
   props: {
     title: text("Pooled hazard ratio of 0.84 favours treatment", titleMeaning),
@@ -266,7 +283,18 @@ export const forestPlot = defineBlock({
     const pooled = pooledOf(studies, requestedPool)
     const method = pooledMethod.trim() === "" && requestedPool === "sample" ? sampleMethod : pooledMethod
     const count = studies.length + Number(pooled !== null)
-    heightsFor(studies, pooled)
+    if (studies.length > 0 && studies.length < rules.minimumRows)
+      advise(
+        "studies",
+        "block-count",
+        `1 study leaves nothing to compare; a forest plot reads best with ${String(rules.minimumRows)} or more. Report one estimate in text.`,
+      )
+    if (count > rules.most)
+      advise(
+        "studies",
+        "block-count",
+        `${String(count)} rows, including any pooled result, are more than the ${String(rules.most)} a forest plot reads well with. Split the results across slides and repeat the scale and direction labels.`,
+      )
     if (pooled !== null && method.trim() === "")
       throw new BlockPropertyError("pooledMethod", "Name the method used to pool the estimates.")
     if (pooled === null && pooledMethod.trim() !== "")

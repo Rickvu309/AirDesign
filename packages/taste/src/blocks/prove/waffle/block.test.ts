@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, styles, variablesOf } from "../../../index.js"
+import { notesOf } from "../../../tree/index.js"
 
 const estimate = doom.measureWith({})
 
@@ -220,17 +221,19 @@ describe("the waffle block", () => {
     ).toBe(true)
     expect(doom.propOf(missing.cellsOf("Towns")[0]!.node, "text")).toBeUndefined()
     expect(missing.problems()).toEqual([])
-    expect(() =>
-      drawn({
-        waffles: [
-          ["Cities", [72]],
-          ["Towns", [null]],
-        ],
-      }),
-    ).toThrow(/waffle: say in note why a waffle has no data/)
+    let unsaid: ReturnType<typeof drawn> | undefined
+    const waffles = [
+      ["Cities", [72]],
+      ["Towns", [null]],
+    ]
+    expect(notesOf(() => (unsaid = drawn({ waffles, focus: "" })))).toEqual([
+      { field: "note", code: "block-form", note: expect.stringContaining("Say in note why") },
+    ])
+    expect(unsaid!.text("Share: Towns")).toBe("No data")
+    expect(unsaid!.problems()).toEqual([])
   })
 
-  it("refuses a share above 100, a fraction of a point, a count, too many categories and too many waffles, with advice", () => {
+  it("refuses a share above 100, a fraction of a point, a count, more categories than shades and waffles wider than the body, with advice", () => {
     expect(() => drawn({ waffles: [["Cities", [120]]] })).toThrow(
       /waffle: "Cities" adds up to 120%.*KPI or a bar.*pictogram/,
     )
@@ -241,18 +244,61 @@ describe("the waffle block", () => {
     expect(() =>
       drawn({
         ...payments,
-        categories: ["Card", "Phone", "Cash", "Voucher"],
-        rest: "Other",
-        waffles: [["Supermarkets", [50, 20, 10, 10]]],
+        categories: ["A", "B", "C", "D", "E", "F"],
+        waffles: [["Supermarkets", [50, 10, 10, 10, 10, 10]]],
       }),
-    ).toThrow(/waffle: draw at most 4 colours counting the empty cells.*Other/)
-    expect(() => drawn({ waffles: Array.from({ length: 5 }, (_, at) => [`Area ${String(at + 1)}`, [10]]) })).toThrow(
-      /waffle: set at most 4 waffles side by side.*bar/,
-    )
+    ).toThrow(/waffle: categories must be a list of 1 to 5/)
+    for (const count of [6, 8])
+      expect(() =>
+        drawn({ waffles: Array.from({ length: count }, (_, at) => [`Area ${String(at + 1)}`, [10]]), focus: "" }),
+      ).toThrow(/waffle: at \d+ px wide/)
     expect(() => drawn({ ...payments, waffles: [["Supermarkets", [58, 27]]] })).toThrow(
       /waffle: give "Supermarkets" one share per category, 3 shares/,
     )
+    expect(() => drawn({ ...payments, rest: "Other" })).toThrow(
+      /waffle: rest names the empty cells, but no waffle has any/,
+    )
+    expect(() => drawn({ rest: "No full fibre" })).toThrow(/waffle: the title names the only category/)
     expect(() => drawn({ waffles: [["Cities", [-5]]] })).toThrow(/waffle: give shares from 0 to 100/)
+  })
+
+  it("notes a fifth waffle and more than four colours, and draws them", () => {
+    expect(notesOf(() => drawn({}))).toEqual([])
+    const five = Array.from({ length: 5 }, (_, at) => [`Area ${String(at + 1)}`, [10 + at]])
+    const cases = [
+      [{ waffles: five, focus: "" }, "waffles", "block-count", "5 waffles are more than the 4"],
+      [
+        {
+          ...payments,
+          categories: ["Card", "Phone", "Cash", "Voucher"],
+          rest: "Other",
+          waffles: [["Supermarkets", [50, 20, 10, 10]]],
+        },
+        "categories",
+        "block-count",
+        "5 colours, counting the empty cells, are more than the 4",
+      ],
+      [
+        {
+          ...payments,
+          categories: ["Card", "Phone", "Cash", "Voucher", "Gift card"],
+          rest: "Other",
+          waffles: [["Supermarkets", [40, 20, 10, 10, 10]]],
+        },
+        "categories",
+        "block-count",
+        "6 colours, counting the empty cells, are more than the 4",
+      ],
+    ] as const
+    for (const [props, field, code, said] of cases) {
+      let chart: ReturnType<typeof drawn> | undefined
+      expect(notesOf(() => (chart = drawn(props)))).toEqual([{ field, code, note: expect.stringContaining(said) }])
+      expect(chart!.problems(), said).toEqual([])
+      if (field === "categories") {
+        const kinds = new Set(chart!.steps("Supermarkets"))
+        expect(kinds.size).toBe(props.categories.length + 1)
+      }
+    }
   })
 
   it("draws the largest cells that fit the room, spreads the waffles edge to edge, and declares each form's narrowest box", () => {

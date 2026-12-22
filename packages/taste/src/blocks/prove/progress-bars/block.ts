@@ -1,4 +1,4 @@
-import { BlockPropertyError, focusIn, type Goal, goals, text, keysOf, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, focusIn, type Goal, goals, text, keysOf, counts } from "../../../tree/index.js"
 import { columnFrame, gridFrame, noPadding, type Child, type LayoutFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import {
@@ -83,9 +83,10 @@ export const progressBars = defineBlock({
   variants: [],
   build: ({ title, subtitle, goals: given, focus, suffix }, kit) => {
     if (given.length > rules.most)
-      throw new BlockPropertyError(
+      advise(
         "goals",
-        `progress-bars: show at most ${String(rules.most)} goals at once. Group them under named headings on a slide each, or move them to a table with a status column.`,
+        "block-count",
+        `${String(given.length)} goals are more than the ${String(rules.most)} that read well at once. Group them under named headings on a slide each, or move them to a table with a status column.`,
       )
     const unmeasured = given.find(({ target }) => !(target > 0))
     if (unmeasured !== undefined)

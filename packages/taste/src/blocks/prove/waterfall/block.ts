@@ -1,5 +1,6 @@
 import {
   BlockPropertyError,
+  counts,
   fixedFacts,
   names,
   niceTickStep,
@@ -26,6 +27,7 @@ import { plotFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 
 const half = 1 / 2
+const rules = counts({ subtotals: 24 })
 
 type Step = {
   readonly name: string
@@ -86,7 +88,7 @@ export const waterfall = defineBlock({
     ]),
     subtotals: names(
       [],
-      { min: 0, max: 8 },
+      { min: 0, max: rules.subtotals },
       "step names drawn as subtotals, each step's value the running total there",
     ),
     end: text("Sep 26", "the ending total's name; its value is the start plus every step"),

@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Row, rows, text, keysOf, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, type Row, rows, text, keysOf, counts } from "../../../tree/index.js"
 import {
   chartFrame,
   conciseTotal,
@@ -26,14 +26,16 @@ function readParts(given: readonly Row[], note: string, smallestShare: number): 
       "treemap: areas cannot be negative. A bridge of gains and losses goes to the waterfall block, values that do not add to one whole to the bar block.",
     )
   if (drawn.length < rules.fewest)
-    throw new BlockPropertyError(
+    advise(
       "rows",
-      "treemap: give at least four parts; three or fewer read faster as a share box, a pie or a single 100% bar.",
+      "block-count",
+      `A treemap reads best with ${String(rules.fewest)} parts or more, and this one has ${String(drawn.length)}. Three or fewer read faster as a share box, a pie or a single 100% bar.`,
     )
   if (drawn.length > rules.most)
-    throw new BlockPropertyError(
+    advise(
       "rows",
-      "treemap: label at most fifteen boxes; keep the largest parts and merge the rest into one part named Other, or use a sorted bar chart.",
+      "block-count",
+      `${String(drawn.length)} boxes are more than the ${String(rules.most)} a treemap reads well with. Keep the largest parts and merge the rest into one part named Other, or use a sorted bar chart.`,
     )
   if (drawn.length < given.length && note.trim() === "")
     throw new BlockPropertyError(
@@ -46,12 +48,19 @@ function readParts(given: readonly Row[], note: string, smallestShare: number): 
       "rows",
       "treemap: the parts add to zero, so there is no whole to divide. Give each part its value.",
     )
+  const empty = drawn.find(([, value]) => value === 0)
+  if (empty !== undefined)
+    throw new BlockPropertyError(
+      "rows",
+      `treemap: ${JSON.stringify(empty[0])} is zero and has no area. Leave it out, or merge it into one part named Other.`,
+    )
   const small = drawn.find(([, value]) => value / total < smallestShare)
   if (small !== undefined) {
     const threshold = new Intl.NumberFormat("en", { style: "percent", maximumFractionDigits: 1 }).format(smallestShare)
-    throw new BlockPropertyError(
+    advise(
       "rows",
-      `treemap: ${JSON.stringify(small[0])} is under ${threshold} of the whole, too small to label inside its box. Merge the smallest parts into one part named Other.`,
+      "block-form",
+      `${JSON.stringify(small[0])} is under ${threshold} of the whole, and its box is small for a label. Merge the smallest parts into one part named Other.`,
     )
   }
   return drawn.toSorted((a, b) => b[1] - a[1])

@@ -1,4 +1,5 @@
 import {
+  advise,
   BlockPropertyError,
   type Emphasis,
   names,
@@ -14,7 +15,10 @@ import { chartFrame, subtitleMeaning, titleMeaning } from "../../../families/cha
 import { defineBlock } from "../../../families/kit/index.js"
 import { sourceProperty } from "../../../families/charts/index.js"
 
-const rules = { ...counts({ fewest: 3, most: 20, lit: 4 }), half: fixedFacts.half }
+const rules = {
+  ...counts({ fewest: 3, most: 20, lit: 4, listed: 64, periods: 12, listedPeriods: 36 }),
+  half: fixedFacts.half,
+}
 const column = counts({ startName: 0, startRank: 1, plot: 2, endRank: 3, endName: 4 })
 type Column = (typeof column)[keyof typeof column]
 const tied = "="
@@ -36,20 +40,39 @@ function placesIn(given: readonly Series[], period: number): ReadonlyMap<number,
 const rankText = ({ rank, tie }: Placed) => `${tie ? tied : ""}${String(rank)}`
 
 function readRows(periods: readonly string[], given: readonly Series[], focus: readonly string[]) {
+  if (periods.length < 2)
+    throw new BlockPropertyError("periods", "bump-chart: give at least two periods; one is a ranking (ranked list).")
+  if (given.length < 2)
+    throw new BlockPropertyError("rows", "bump-chart: give at least two items; one has no order to change.")
   if (periods.length < rules.fewest)
-    throw new BlockPropertyError(
+    advise(
       "periods",
-      "bump-chart: give at least three periods; two are a slope (slope block), one is a ranking (ranked list).",
+      "block-count",
+      `2 periods are fewer than the ${String(rules.fewest)} a bump chart reads well with. Show them in a slope block.`,
+    )
+  if (periods.length > rules.periods)
+    advise(
+      "periods",
+      "block-count",
+      `${String(periods.length)} periods are more than the ${String(rules.periods)} a bump chart reads well with. Keep the periods where the order changes.`,
     )
   if (given.length < rules.fewest)
-    throw new BlockPropertyError(
+    advise(
       "rows",
-      "bump-chart: give at least three items; two only swap places, so say the change in the title or use the slope block.",
+      "block-count",
+      `2 items are fewer than the ${String(rules.fewest)} a bump chart reads well with, because they only swap places. Say the change in the title or use the slope block.`,
     )
   if (given.length > rules.most)
-    throw new BlockPropertyError(
+    advise(
       "rows",
-      "bump-chart: rank at most twenty items; cut to the top ranks the message needs.",
+      "block-count",
+      `${String(given.length)} items are more than the ${String(rules.most)} a bump chart reads well with. Cut to the top ranks the message needs.`,
+    )
+  if (focus.length > rules.lit)
+    advise(
+      "focus",
+      "block-count",
+      `${String(focus.length)} coloured items are more than the ${String(rules.lit)} that stand out. Name only the items the title is about.`,
     )
   const wrong = given.find(([, ranks]) => ranks.length !== periods.length)
   if (wrong !== undefined)
@@ -105,7 +128,10 @@ export const bumpChart = defineBlock({
   props: {
     title: text("The app is now customers' first choice, up from fourth in 2021", titleMeaning),
     subtitle: text("Rank of each channel by number of first contacts, 2021 to 2025", subtitleMeaning),
-    periods: names(["2021", "2022", "2023", "2024", "2025"], { min: 1, max: 12 }, "periods, oldest first"),
+    periods: {
+      ...names(["2021", "2022", "2023", "2024", "2025"], { min: 1, max: rules.listedPeriods }),
+      type: `a list of 2 to ${String(rules.listedPeriods)} periods, ${String(rules.fewest)} to ${String(rules.periods)} reading best, oldest first`,
+    },
     rows: series(
       [
         ["App", [4, 3, 2, 1, 1]],
@@ -116,10 +142,13 @@ export const bumpChart = defineBlock({
         ["Email", [5, 5, 6, 6, 5]],
         ["Post", [7, 7, 7, 7, 7]],
       ],
-      { min: 1, max: 64 },
+      { min: 1, max: rules.listed },
       "a list of [item, ranks] with one rank per period, 1 the highest, null where the item was not ranked",
     ),
-    focus: names(["App"], { min: 0, max: rules.lit }, "names of the items the title is about, drawn in colour"),
+    focus: {
+      ...names(["App"], { min: 0, max: rules.listed }),
+      type: `a list of names of the items the title is about, drawn in colour, up to ${String(rules.lit)} reading best`,
+    },
     note: text("", 'text under the chart, such as "Chat: not offered before 2022"'),
     source: sourceProperty,
   },
@@ -131,6 +160,7 @@ export const bumpChart = defineBlock({
     const places = periods.map((_, period) => placesIn(items, period))
     const rows = Math.max(...places.map((placed) => placed.size))
     const last = periods.length - 1
+    const every = Math.ceil(periods.length / rules.periods)
     const lightOf = (name: string): Emphasis =>
       focus.length === 0 ? "default" : focus.includes(name) ? "emphasised" : "muted"
     const byLight = (a: Series, b: Series) => Number(lightOf(a[0]) !== "muted") - Number(lightOf(b[0]) !== "muted")
@@ -218,12 +248,22 @@ export const bumpChart = defineBlock({
                 "time-axis",
                 { name: "Time axis", mode: "plot" },
                 {
-                  children: keysOf(periods).map((key, at) =>
-                    kit.part(
-                      "label",
-                      { name: `Period: ${key}`, text: periods[at]!, emphasis: "muted", size: "caption", fit: "hug" },
-                      { plot: { x: at, y: rows + 1, align: "center-center" } },
-                    ),
+                  children: keysOf(periods).flatMap((key, at) =>
+                    at === 0 || (at >= every && (last - at) % every === 0)
+                      ? [
+                          kit.part(
+                            "label",
+                            {
+                              name: `Period: ${key}`,
+                              text: periods[at]!,
+                              emphasis: "muted",
+                              size: "caption",
+                              fit: "hug",
+                            },
+                            { plot: { x: at, y: rows + 1, align: "center-center" } },
+                          ),
+                        ]
+                      : [],
                   ),
                 },
               ),

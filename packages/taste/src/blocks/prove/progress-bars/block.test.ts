@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, blocks, formats, problemRules, styles } from "../../../index.js"
+import { notesOf } from "../../../tree/index.js"
 
 const estimate = doom.measureWith({})
 const { theme } = styles.find(({ id }) => id === "consulting")!
@@ -218,8 +219,23 @@ describe("the progress bars block", () => {
       }
   })
 
+  it("notes more than seven goals, and draws eight when the slide title carries the heading", () => {
+    const eight = Array.from({ length: 8 }, (_, at) => ({
+      goal: `Goal ${String(at + 1)}`,
+      period: "by 2030",
+      value: 10 + at,
+      target: 60,
+    }))
+    expect(notesOf(() => drawn({}))).toEqual([])
+    let bars: ReturnType<typeof drawn> | undefined
+    expect(notesOf(() => (bars = drawn({ title: "", subtitle: "", goals: eight })))).toEqual([
+      { field: "goals", code: "block-count", note: expect.stringContaining("8 goals are more than the 7") },
+    ])
+    expect(bars!.problems()).toEqual([])
+  })
+
   it.each([
-    [{ goals: many }, "goals", "at most 7 goals"],
+    [{ goals: many }, "box", "px of height"],
     [{ goals: [{ goal: "Customer trust", period: "by 2030", value: 2, target: 0 }] }, "goals", "no target above zero"],
     [{ goals: [{ goal: "Customer trust", period: "by 2030", value: 2, target: "high" }] }, "goals", "must be a list"],
     [{ focus: "Water" }, "focus", "Sustainable materials"],

@@ -1,4 +1,4 @@
-import { BlockPropertyError, reference, text } from "../../../tree/index.js"
+import { advise, BlockPropertyError, reference, text } from "../../../tree/index.js"
 import type { Child, LayoutFrame } from "../../../tree/index.js"
 import { number } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
@@ -39,11 +39,12 @@ function refused({ minimum, maximum, target }: Reading) {
       `${block}: the maximum, ${String(maximum)}, must be above the minimum, ${String(minimum)}.`,
     )
   if (target === null)
-    throw new BlockPropertyError(
+    advise(
       "target",
-      `${block}: target must be a number on the scale, so a reader can tell whether the value is good; with no target, use the KPI block`,
+      "block-form",
+      "with no target a reader cannot tell whether the value is good. Give the target on the scale, or use the KPI block.",
     )
-  if (target < minimum || target > maximum)
+  else if (target < minimum || target > maximum)
     throw new BlockPropertyError(
       "target",
       `${block}: the target, ${String(target)}, is outside the scale from ${String(minimum)} to ${String(maximum)}. Widen the scale to hold it.`,
@@ -101,7 +102,7 @@ export const gauge = defineBlock({
     ),
     target: reference(
       55,
-      "the target on the scale, marked on the arc and named under the value; a value with no target goes to the KPI block",
+      "the target on the scale, marked on the arc and named under the value; null draws the dial with no target, and a value with no target reads better in the KPI block",
     ),
     targetName: text("Target", "the word before the target, such as Target, Plan, Standard or Safe level"),
     suffix: text("%", suffixMeaning),
@@ -120,12 +121,16 @@ export const gauge = defineBlock({
       ...(filled === 0
         ? []
         : [kit.part("slice", { name: "Fill", turn: "half", to: filled, hole, emphasis: "emphasised" })]),
-      kit.part("target-mark", {
-        name: "Target",
-        orientation: "radial",
-        at: shareOf(target!, reading),
-        hole,
-      }),
+      ...(target === null
+        ? []
+        : [
+            kit.part("target-mark", {
+              name: "Target",
+              orientation: "radial",
+              at: shareOf(target, reading),
+              hole,
+            }),
+          ]),
     ]
     const readout: LayoutFrame = {
       type: "frame",
@@ -141,12 +146,16 @@ export const gauge = defineBlock({
           { name: "Value", text: value === null ? unknown : said(value), treatment: dial.value },
           { sizing: { w: "hug", h: "hug" } },
         ),
-        kit.part("threshold-label", {
-          name: "Comparison",
-          side: "none",
-          treatment: "key",
-          text: `${targetName} ${said(target!)}`,
-        }),
+        ...(target === null
+          ? []
+          : [
+              kit.part("threshold-label", {
+                name: "Comparison",
+                side: "none",
+                treatment: "key",
+                text: `${targetName} ${said(target)}`,
+              }),
+            ]),
       ],
     }
     return chartFrame(

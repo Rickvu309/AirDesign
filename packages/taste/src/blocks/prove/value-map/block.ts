@@ -1,4 +1,4 @@
-import { BlockPropertyError, choice, filled, reference, rows, text, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, choice, filled, reference, rows, text, counts } from "../../../tree/index.js"
 import { fixedFacts } from "../../../tree/index.js"
 import { type LayoutFrame, columnFrame, originBox } from "../../../tree/index.js"
 import { rampFill } from "../../../tree/index.js"
@@ -89,8 +89,13 @@ export const valueMap = defineBlock({
     if (quantity === "count")
       throw new BlockPropertyError("quantity", "Map a rate, share or density. Use a bubble map for raw counts.")
     const values = rates.flatMap(([, value]) => (value === null ? [] : [value]))
+    if (values.length === 0) throw new BlockPropertyError("rates", "Give at least one area a value.")
     if (values.length < rules.least)
-      throw new BlockPropertyError("rates", "Use a bar chart to compare fewer than three areas with data.")
+      advise(
+        "rates",
+        "block-count",
+        `A map shows a pattern with ${String(rules.least)} measured areas or more, and this one has ${String(values.length)}. Compare fewer in a bar chart.`,
+      )
     const pivot = midpoint ?? (quantity === "change" && Math.min(...values) < 0 && Math.max(...values) > 0 ? 0 : null)
     if ([...values, pivot ?? 0].some((value) => Math.abs(value) > fixedFacts.valueMapMagnitudeLimit))
       throw new BlockPropertyError("rates", "Use a larger reporting unit, such as millions.")

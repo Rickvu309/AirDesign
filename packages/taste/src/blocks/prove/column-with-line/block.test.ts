@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { accent, type Box, bottom, centre, drawn, middle, right } from "../../../testing/drawn-chart.js"
+import { notesOf } from "../../../tree/index.js"
 
 const revenue = [412, 455, 398, 486, 571, 634, 702, 768]
 const margin = [14.2, 15.1, 9.8, 13.6, 16.0, 17.4, 18.1, 18.9]
@@ -117,9 +118,9 @@ describe("the column with line block", () => {
     expect(chart.problems()).toEqual([])
   })
 
-  it("refuses two periods, a second line, a series of another length and a gap without a note", () => {
-    expect(() => drawn("column-with-line", { periods: ["2025", "2026"] })).toThrow(
-      /column-with-line: periods must be a list of 3 to 20 different periods; two go to the kpi or comparison block/,
+  it("refuses one period, a second line and a series of another length", () => {
+    expect(() => drawn("column-with-line", { periods: ["2025"] })).toThrow(
+      /column-with-line: periods must be a list of 2 to 60 different periods/,
     )
     expect(() =>
       drawn("column-with-line", {
@@ -132,8 +133,30 @@ describe("the column with line block", () => {
     expect(() => drawn("column-with-line", { columns: [["Revenue, $M", [1, 2, 3]]] })).toThrow(
       /column-with-line: give each series one value per period, 8 values/,
     )
-    expect(() =>
-      drawn("column-with-line", { line: [["Margin, %", margin.map((value, i) => (i === 3 ? null : value))]] }),
-    ).toThrow(/column-with-line: say in note why a period has no value/)
+  })
+
+  it("notes two periods, more than twenty and a gap without a note, and draws what fits", () => {
+    const run = (count: number) => ({
+      periods: Array.from({ length: count }, (_, at) => String(1990 + at)),
+      columns: [["Revenue, $M", Array.from({ length: count }, (_, at) => 400 + at * 9)]],
+      line: [["Margin, %", Array.from({ length: count }, (_, at) => 10 + (at % 7))]],
+    })
+    const noted = (props: object) => {
+      let chart: ReturnType<typeof drawn> | undefined
+      const notes = notesOf(() => (chart = drawn("column-with-line", props)))
+      expect(chart!.problems()).toEqual([])
+      return notes
+    }
+    expect(noted({})).toEqual([])
+    expect(noted(run(2))).toEqual([
+      { field: "periods", code: "block-count", note: expect.stringContaining("2 periods are fewer than the 3") },
+    ])
+    expect(noted(run(21))).toEqual([
+      { field: "periods", code: "block-count", note: expect.stringContaining("21 periods are more than the 20") },
+    ])
+    expect(() => drawn("column-with-line", run(40))).toThrow(/overlaps/)
+    expect(noted({ line: [["Margin, %", margin.map((value, i) => (i === 3 ? null : value))]] })).toEqual([
+      { field: "note", code: "block-form", note: expect.stringContaining("Say in note why the value is missing") },
+    ])
   })
 })

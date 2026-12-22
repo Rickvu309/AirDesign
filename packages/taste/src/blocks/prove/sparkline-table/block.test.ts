@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, style } from "../../../index.js"
+import { notesOf } from "../../../tree/index.js"
 
 const estimate = doom.measureWith({})
 const months = ["Jul", "Aug", "Sep", "Oct"]
@@ -130,10 +131,43 @@ describe("the sparkline table", () => {
     expect(table.problems()).toEqual([])
   })
 
-  it("refuses too few or too many measures, and values that miss a period, with what to do", () => {
-    expect(refusal({ periods: months, measures: three.slice(0, 2) })).toMatch(/kpi-with-trend/u)
-    const many = Array.from({ length: 19 }, (_, at) => ({ name: `Measure ${String(at + 1)}`, values: [1, 2, 3, 4] }))
-    expect(refusal({ periods: months, measures: many })).toMatch(/at most eighteen measures/u)
+  it("notes one or two measures, ungrouped measures above a group and a long history, and draws them", () => {
+    expect(notesOf(() => drawn({}))).toEqual([])
+    const long = Array.from({ length: 100 }, (_, at) => `Week ${String(at + 1)}`)
+    const cases = [
+      [{ periods: months, measures: three.slice(0, 1) }, "measures", "block-count", "kpi-with-trend"],
+      [{ periods: months, measures: three.slice(0, 2) }, "measures", "block-count", "kpi-with-trend"],
+      [
+        { periods: months, measures: [three[0], three[1], { ...three[2], group: "A" }] },
+        "measures",
+        "block-form",
+        "2 of 3 measures sit above the first group",
+      ],
+      [
+        { periods: long, measures: three.map((each, k) => ({ ...each, values: long.map((_, at) => (at * k) % 13) })) },
+        "periods",
+        "block-count",
+        "100 periods are more than the 48",
+      ],
+    ] as const
+    for (const [props, field, code, said] of cases) {
+      let table: ReturnType<typeof drawn> | undefined
+      expect(notesOf(() => (table = drawn(props)))).toEqual([{ field, code, note: expect.stringContaining(said) }])
+      expect(table!.problems(), said).toEqual([])
+    }
+  })
+
+  it("refuses no measures, a table too tall for the slide, and values that miss a period, with what to do", () => {
+    expect(refusal({ periods: months, measures: [] })).toMatch(/at least one measure/u)
+    const many = (count: number) =>
+      Array.from({ length: count }, (_, at) => ({ name: `Measure ${String(at + 1)}`, values: [1, 2, 3, 4] }))
+    for (const count of [19, 36]) {
+      expect(
+        notesOf(() => expect(refusal({ periods: months, measures: many(count) })).toMatch(/body holds 680 px/u)),
+      ).toEqual([
+        { field: "measures", code: "block-count", note: expect.stringContaining(`${String(count)} measures are more`) },
+      ])
+    }
     expect(refusal({ periods: months, measures: [{ ...three[0], values: [1, 2, 3] }, ...three.slice(1)] })).toMatch(
       /"Orders shipped on time" one value per period, 4 values/u,
     )

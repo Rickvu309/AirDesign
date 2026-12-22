@@ -1,5 +1,5 @@
 import type { LegendAnchor } from "../../../parts/index.js"
-import { BlockPropertyError, choice, keysOf, names, series, text, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, choice, keysOf, names, series, text, counts } from "../../../tree/index.js"
 import { fixedFacts } from "../../../tree/index.js"
 import { type LayoutFrame, columnFrame, plotFrame } from "../../../tree/index.js"
 import { isStrong, rampFill, rampSteps } from "../../../tree/index.js"
@@ -15,7 +15,7 @@ import {
 import { defineBlock } from "../../../families/kit/index.js"
 import { sourceProperty } from "../../../families/charts/index.js"
 
-const rules = counts({ fewest: 2, groups: 6, ordered: 5, parts: 4, tickCount: 4 })
+const rules = counts({ fewest: 2, groups: 6, ordered: 5, parts: 4, listed: 64, tickCount: 4 })
 const half = 1 / 2
 const fractions = Array.from({ length: rules.tickCount + 1 }, (_, at) => at / rules.tickCount)
 const ticks = {
@@ -57,10 +57,10 @@ export const mekko = defineBlock({
         ["West", [128, 112, 80]],
         ["Central", [60, 90, 50]],
       ],
-      { min: rules.fewest, max: 64 },
-      "2 to 6 [group, amounts] rows; one amount per component, all in the same unit",
+      { min: 1, max: rules.listed },
+      "[group, amounts] rows, 2 to 6 reading best; one amount per component, all in the same unit",
     ),
-    components: names(["Home goods", "Apparel", "Electronics"], { min: rules.fewest, max: 64 }),
+    components: names(["Home goods", "Apparel", "Electronics"], { min: rules.fewest, max: rules.listed }),
     scale: choice(["categories", "ordered"], "categories"),
     suffix: text("", suffixMeaning),
     source: sourceProperty,
@@ -68,14 +68,26 @@ export const mekko = defineBlock({
   variants: [],
   advice,
   build: ({ source, title, subtitle, groups, components, scale, suffix }, kit) => {
-    if (groups.length > rules.groups) throw new BlockPropertyError("groups", `mekko: use at most six groups. ${advice}`)
+    if (groups.length < rules.fewest)
+      advise(
+        "groups",
+        "block-count",
+        `1 group leaves no widths to compare; a mekko reads best with ${String(rules.fewest)} to ${String(rules.groups)}. Show one total and its parts in a composition bar.`,
+      )
+    if (groups.length > rules.groups)
+      advise(
+        "groups",
+        "block-count",
+        `${String(groups.length)} groups are more than the ${String(rules.groups)} a mekko reads well with. ${advice}`,
+      )
     const labelHeight = kit.number("{layout.region.mekko.labelHeightShare}")
     const labelWidth = kit.number("{layout.region.mekko.labelWidthShare}")
     const most = scale === "ordered" ? rules.ordered : rules.parts
     if (components.length > most)
-      throw new BlockPropertyError(
+      advise(
         "components",
-        `mekko: use at most ${String(most)} components for this scale. ${advice}`,
+        "block-count",
+        `${String(components.length)} components are more than the ${String(most)} a mekko reads well with on this scale. ${advice}`,
       )
     const ordered = groups.map(([name, values]) => {
       if (values.length !== components.length || values.some((value) => value === null))
@@ -105,7 +117,14 @@ export const mekko = defineBlock({
     const partKeys = keysOf(components)
     const lastStep = rampSteps.length - 1
     const colors = components.map((_, at) =>
-      rampFill("sequential", rampSteps[lastStep - Math.round((at * lastStep) / (components.length - 1))]!),
+      rampFill(
+        "sequential",
+        rampSteps[
+          components.length > rampSteps.length
+            ? lastStep - (at % rampSteps.length)
+            : lastStep - Math.round((at * lastStep) / (components.length - 1))
+        ]!,
+      ),
     )
     const entries = components.map((words, at) => ({
       part: "segment" as const,
@@ -138,7 +157,17 @@ export const mekko = defineBlock({
         }
       })
     })
-    const { key, labels, group: namedGroup } = kit.legendNames(entries, anchors)
+    const unkeyed = () => {
+      throw new BlockPropertyError(
+        "components",
+        `mekko: ${String(components.length)} components share ${String(rampSteps.length)} shades, so each needs its name printed inside a group, and no group has room for them all. ${advice}`,
+      )
+    }
+    const {
+      key,
+      labels,
+      group: namedGroup,
+    } = kit.legendNames(entries, anchors, "square", components.length > rampSteps.length ? unkeyed : undefined)
     const plot = plotFrame(
       "Plot",
       {

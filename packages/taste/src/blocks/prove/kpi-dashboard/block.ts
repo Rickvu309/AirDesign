@@ -1,11 +1,20 @@
-import { BlockPropertyError, names, text, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, names, text, counts } from "../../../tree/index.js"
 import { measures } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, gridFrame, originBox, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { attentionKey, type History, readHistories } from "../../../families/plots/index.js"
 
-const rules = counts({ fewest: 3, most: 8, nameLines: 2, widest: 4, rows: 2 })
+const rules = counts({
+  fewest: 3,
+  most: 8,
+  nameLines: 2,
+  widest: 4,
+  rows: 2,
+  trendPeriods: 3,
+  periods: 48,
+  periodsListed: 96,
+})
 const inset = { t: "{space.300}", r: "{space.300}", b: "{space.300}", l: "{space.300}" } as const
 
 type Cell = { readonly row: number; readonly col: number }
@@ -79,7 +88,7 @@ export const kpiDashboard = defineBlock({
         "Sep 2025",
         "Oct 2025",
       ],
-      { min: 3, max: 48 },
+      { min: rules.trendPeriods, max: rules.periodsListed },
       "different periods, oldest first, the same for every measure",
     ),
     measures: measures(
@@ -133,15 +142,24 @@ export const kpiDashboard = defineBlock({
   advice:
     "Keep the tiles that need attention and put every measure as a row in a sparkline table, or split the measures by objective across two slides.",
   build: ({ periods, measures: given, asOf }, kit) => {
+    if (given.length === 0) throw new BlockPropertyError("measures", "kpi-dashboard: give at least one measure.")
     if (given.length < rules.fewest)
-      throw new BlockPropertyError(
+      advise(
         "measures",
-        "kpi-dashboard: give at least three measures; one or two figures with history go to kpi-with-trend, and without history to kpi",
+        "block-count",
+        `${String(given.length)} ${given.length === 1 ? "measure makes" : "measures make"} a thin dashboard; it reads best with ${String(rules.fewest)} to ${String(rules.most)}. One or two figures with history go to kpi-with-trend, and without history to kpi.`,
       )
     if (given.length > rules.most)
-      throw new BlockPropertyError(
+      advise(
         "measures",
-        "kpi-dashboard: show at most eight tiles, two rows a slide's body holds; keep those that need attention and list every measure as a row in a sparkline table, or split the measures by objective across two slides",
+        "block-count",
+        `${String(given.length)} measures are more than the ${String(rules.most)} a dashboard reads well with. Keep those that need attention and list every measure as a row in a sparkline table, or split them by objective across two slides.`,
+      )
+    if (periods.length > rules.periods)
+      advise(
+        "periods",
+        "block-count",
+        `${String(periods.length)} periods are more than the ${String(rules.periods)} a small trend reads well with. Keep the recent ones, or group them into longer periods.`,
       )
     const histories = readHistories("kpi-dashboard", periods, given, {
       drawTarget: true,

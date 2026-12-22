@@ -1,4 +1,5 @@
 import {
+  advise,
   BlockPropertyError,
   choice,
   type Emphasis,
@@ -34,7 +35,7 @@ import {
 import { defineBlock } from "../../../families/kit/index.js"
 import { sourceLine, sourceProperty } from "../../../families/charts/index.js"
 
-const rules = counts({ most: 35 })
+const rules = counts({ fewest: 2, most: 35 })
 const orders = ["value", "gap", "given"] as const
 const joins = ["change", "gap"] as const
 type Order = (typeof orders)[number]
@@ -91,7 +92,7 @@ export const dotPlot = defineBlock({
         ["Spain", [8, 14]],
         ["Italy", [7, 11]],
       ],
-      { min: 2, max: rules.most },
+      { min: 1, max: rules.most },
       `a list of 2 to ${String(rules.most)} [name, values] rows with different names, one value per dot in the order of dots, null when there is no value`,
     ),
     join: choice(joins, "change"),
@@ -112,7 +113,13 @@ export const dotPlot = defineBlock({
     if (given.some(([, values]) => values.every((value) => value === null)))
       throw new BlockPropertyError("rows", "dot plot: give each row at least one value, or leave the row out")
     if (note === "" && given.some(([, values]) => values.includes(null)))
-      throw new BlockPropertyError("note", "dot plot: say in note why a value is missing")
+      advise("note", "block-form", "a value is missing and prints n/a without a reason. Say in note why it is missing.")
+    if (given.length < rules.fewest)
+      advise(
+        "rows",
+        "block-count",
+        "1 row is fewer than the 2 a dot plot needs for a comparison. Add a row to compare with, or state the values in text.",
+      )
     if (focus !== "" && !given.some(([name]) => name === focus))
       throw new BlockPropertyError(
         "focus",

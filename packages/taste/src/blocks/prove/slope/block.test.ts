@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 
 import { spread } from "./block.js"
 import { block, formats, problemRules, styles } from "../../../index.js"
+import { notesOf } from "../../../tree/index.js"
 
 const estimate = doom.measureWith({})
 const { theme } = styles.find(({ id }) => id === "consulting")!
@@ -143,7 +144,7 @@ describe("the slope block", () => {
     expect(map.problems()).toEqual([])
   })
 
-  it("refuses three values, five lines with nothing in focus, a focus naming no line, and a gap with no note", () => {
+  it("refuses three values, a line with no value and a focus naming no line", () => {
     expect(() =>
       drawn({
         rows: [
@@ -153,16 +154,63 @@ describe("the slope block", () => {
         focus: [],
       }),
     ).toThrow(/line block/)
-    expect(() => drawn({ focus: [] })).toThrow(/name in focus/)
     expect(() => drawn({ focus: ["Fax"] })).toThrow(/not a line/)
     expect(() =>
       drawn({
         rows: [
-          ["App", [null, 2]],
+          ["App", [null, null]],
           ["Web", [2, 3]],
         ],
         focus: [],
       }),
-    ).toThrow(/note/)
+    ).toThrow(/at least one value/)
+  })
+
+  it("notes a gap with no reason and five lines with nothing in focus, and draws them", () => {
+    expect(notesOf(() => drawn({}))).toEqual([])
+    const gap = {
+      rows: [
+        ["App", [null, 2]],
+        ["Web", [2, 3]],
+      ],
+      focus: [],
+    }
+    let map: ReturnType<typeof drawn> | undefined
+    expect(notesOf(() => (map = drawn(gap)))).toEqual([
+      { field: "note", code: "block-form", note: expect.stringContaining("Say in note why") },
+    ])
+    expect(map!.text("Start label: App")).toBe("n/a")
+    expect(map!.problems()).toEqual([])
+    expect(notesOf(() => (map = drawn({ focus: [] })))).toEqual([
+      { field: "focus", code: "block-form", note: expect.stringMatching(/^5 lines in one colour.*Name in focus/) },
+    ])
+    expect(map!.problems()).toEqual([])
+  })
+
+  it("notes one line, more than fifteen lines and more than four in focus, and refuses only labels that collide", () => {
+    const lines = (count: number) =>
+      Array.from({ length: count }, (_, i) => [`Line ${String(i + 1)}`, [(i * 37) % 101, (i * 53) % 89]])
+    const focus = ["Line 1"]
+    for (const count of [1, 16, 20]) {
+      let map: ReturnType<typeof drawn> | undefined
+      expect(notesOf(() => (map = drawn({ rows: lines(count), focus })))).toEqual([
+        {
+          field: "rows",
+          code: "block-count",
+          note: expect.stringContaining(count === 1 ? "this one has 1" : `${String(count)} lines are more than the 15`),
+        },
+      ])
+      expect(map!.down("Line")).toHaveLength(count)
+      expect(map!.problems(), String(count)).toEqual([])
+    }
+    expect(() => drawn({ rows: lines(30), focus })).toThrow(/slope: at \d+ px wide .* overlaps/)
+    const lit = lines(12)
+      .slice(0, 8)
+      .map(([name]) => name)
+    let map: ReturnType<typeof drawn> | undefined
+    expect(notesOf(() => (map = drawn({ rows: lines(12), focus: lit })))).toEqual([
+      { field: "focus", code: "block-count", note: expect.stringContaining("8 lines in focus are more than the 4") },
+    ])
+    expect(map!.problems()).toEqual([])
   })
 })

@@ -1,4 +1,4 @@
-import { BlockPropertyError, choice, keysOf, rows, text, counts } from "../../../tree/index.js"
+import { advise, choice, keysOf, rows, text, counts } from "../../../tree/index.js"
 import { type Child, gridFrame, originBox, plotFrame } from "../../../tree/index.js"
 import {
   chartFrame,
@@ -47,14 +47,16 @@ export const varianceChart = defineBlock({
   variants: [],
   build: ({ source, title, subtitle, rows: given, better, order, suffix }, kit) => {
     if (given.length < rules.fewest)
-      throw new BlockPropertyError(
+      advise(
         "rows",
-        "variance chart: one gap is a single figure. Show it with the KPI block and a delta, or give two items or more.",
+        "block-count",
+        "A variance chart compares 2 items or more, and this one has 1. Show it with the KPI block and a delta.",
       )
     if (given.length > rules.most)
-      throw new BlockPropertyError(
+      advise(
         "rows",
-        `variance chart: you gave ${String(given.length)} items and a variance chart reads with at most ${String(rules.most)}. Group them, or show them in a table.`,
+        "block-count",
+        `${String(given.length)} items are more than the ${String(rules.most)} a variance chart reads well with. Group them, or show them in a table.`,
       )
     const magnitude = (value: number | null) => (value === null ? -Infinity : Math.abs(value))
     const shown = order === "given" ? given : given.toSorted(([, a], [, b]) => magnitude(b) - magnitude(a))

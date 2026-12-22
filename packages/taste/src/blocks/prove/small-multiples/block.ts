@@ -1,4 +1,4 @@
-import { BlockPropertyError, names, type Series, series, text, keysOf, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, names, type Series, series, text, keysOf, counts } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, gridFrame, noPadding, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { niceTicks, type Ticks } from "../../../tree/index.js"
@@ -13,19 +13,37 @@ import {
 import { defineBlock } from "../../../families/kit/index.js"
 import { sourceProperty } from "../../../families/charts/index.js"
 
-const rules = counts({ fewest: 4, most: 12, widest: 4, tiers: 3, crowded: 3 })
+const rules = counts({
+  fewest: 4,
+  most: 12,
+  listed: 24,
+  widest: 4,
+  rows: 3,
+  tiers: 3,
+  crowded: 3,
+  periods: 3,
+  mostPeriods: 60,
+})
 type Panel = { readonly key: string; readonly row: number; readonly col: number; readonly at: number }
 
 function readSeries(periods: readonly string[], given: readonly Series[]) {
   if (given.length < rules.fewest)
-    throw new BlockPropertyError(
+    advise(
       "series",
-      "small-multiples: give at least four categories; up to four series read in one chart, so use the line block.",
+      "block-count",
+      `Separate panels read best with ${String(rules.fewest)} categories or more, and this chart has ${String(given.length)}. Show up to four series in one chart with the line block.`,
     )
   if (given.length > rules.most)
-    throw new BlockPropertyError(
+    advise(
       "series",
-      "small-multiples: show at most twelve panels; keep the twelve the message needs and fold the rest into one Others panel, or split the categories over two slides with the same scale.",
+      "block-count",
+      `${String(given.length)} panels are more than the ${String(rules.most)} that read well. Keep the panels the message needs and fold the rest into one Others panel, or split the categories over two slides with the same scale.`,
+    )
+  if (periods.length < rules.periods)
+    advise(
+      "periods",
+      "block-count",
+      `${String(periods.length)} periods show a change, not a trend. Give ${String(rules.periods)} or more, or use the slope block.`,
     )
   const wrong = given.find(([, values]) => values.length !== periods.length)
   if (wrong !== undefined)
@@ -146,8 +164,8 @@ export const smallMultiples = defineBlock({
     subtitle: text("Orders placed online, % of all orders, by UK region, 2016 to 2025", subtitleMeaning),
     periods: names(
       ["2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"],
-      { min: 3, max: 60 },
-      "different periods, oldest first, the same for every category",
+      { min: 2, max: rules.mostPeriods },
+      "different periods, oldest first, the same for every category; three or more read best",
     ),
     series: series(
       [
@@ -158,7 +176,7 @@ export const smallMultiples = defineBlock({
         ["Scotland", [12, 14, 16, 18, 30, 31, 31, 33, 34, 36]],
         ["North", [9, 10, 12, 14, 24, 25, 25, 26, 28, 30]],
       ],
-      { min: 1, max: 24 },
+      { min: 1, max: rules.listed },
     ),
     suffix: text("%", suffixMeaning),
     note: text("", noteMeaning),
@@ -174,7 +192,7 @@ export const smallMultiples = defineBlock({
     const margin = (ticks.high - ticks.low) * kit.number("{layout.region.smallMultiples.axisRoom}")
     const axis = { min: ticks.low - margin, max: ticks.high + margin }
     const last = periods.length - 1
-    const tiers = Math.ceil(categories.length / rules.widest)
+    const tiers = Math.min(rules.rows, Math.ceil(categories.length / rules.widest))
     const across = Math.ceil(categories.length / tiers)
     const panels: readonly Panel[] = categories.map((_, at) => ({
       key: keys[at]!,

@@ -1,5 +1,5 @@
 import { propOf, readNodeId } from "@airdesign/doom"
-import { BlockPropertyError, filled, keysOf, rows, text, level, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, filled, keysOf, rows, text, level, counts } from "../../../tree/index.js"
 import { fixedFacts } from "../../../tree/index.js"
 import { niceTickStep } from "../../../tree/index.js"
 import { type LayoutFrame, noPadding, plotFrame, rowFrame } from "../../../tree/index.js"
@@ -7,7 +7,7 @@ import { chartFrame, conciseValue, ordered, subtitleMeaning, titleMeaning } from
 import { defineBlock } from "../../../families/kit/index.js"
 import { sourceProperty } from "../../../families/charts/index.js"
 
-const limits = counts({ most: 9, baseWidthCauses: 6, defaultVital: 3, ticks: 4 })
+const limits = counts({ most: 9, vitalMost: 24, baseWidthCauses: 6, defaultVital: 3, ticks: 4 })
 const widerMinimums = [
   "{sizing.pareto.minimum.causes7.w}",
   "{sizing.pareto.minimum.causes8.w}",
@@ -24,7 +24,7 @@ export const pareto = defineBlock({
     'Give 2 to 9 mutually exclusive causes, up to 6 on a 4:3 slide. Set vital to the number of leading causes to mark, or use 0 for up to three. Combine small causes as "Other" and use a ranked bar for unrelated quantities. If a cause is unknown, say what the known cases cover in note.',
   layout: "plot",
   minimum: ({ causes }) => ({
-    w: widerMinimums[causes.length - limits.baseWidthCauses - 1] ?? "{sizing.pareto.minimum.w}",
+    w: widerMinimums[Math.min(causes.length, limits.most) - limits.baseWidthCauses - 1] ?? "{sizing.pareto.minimum.w}",
     h: "{sizing.pareto.minimum.h}",
   }),
   props: {
@@ -39,16 +39,17 @@ export const pareto = defineBlock({
       ["Other", 12],
     ]),
     unit: filled("Late dispatches", "the unit on the left scale"),
-    vital: level(0, limits.most),
+    vital: level(0, limits.vitalMost),
     note: text("", "coverage of the known cases when a count is null, or a note on the cause names"),
     source: sourceProperty,
   },
   variants: [],
   build: ({ source, title, subtitle, causes, unit, vital: givenVital, note }, kit) => {
-    if (causes.length < 2 || causes.length > limits.most)
-      throw new BlockPropertyError(
+    if (causes.length > limits.most)
+      advise(
         "causes",
-        "pareto: give 2 to 9 causes, up to 6 on 4:3. Group the smallest causes as Other.",
+        "block-count",
+        `${String(causes.length)} causes are more than the ${String(limits.most)} a Pareto chart reads well with. Group the smallest causes as Other.`,
       )
     if (causes.some(([, value]) => value !== null && value < 0))
       throw new BlockPropertyError(

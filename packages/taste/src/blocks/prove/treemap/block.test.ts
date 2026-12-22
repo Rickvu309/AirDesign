@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, style } from "../../../index.js"
+import { notesOf } from "../../../tree/index.js"
 
 const estimate = doom.measureWith({})
 
@@ -78,10 +79,43 @@ describe("the treemap", () => {
   })
 
   it("refuses what a treemap cannot show, with what to use instead", () => {
-    expect(refusal({ rows: parts.slice(0, 3), focus: "" })).toMatch(/share box, a pie/u)
     expect(refusal({ rows: [...parts.slice(0, 3), ["Travel", -10]], focus: "" })).toMatch(/waterfall/u)
-    expect(refusal({ rows: [...parts, ["Post", 2]], focus: "" })).toMatch(/"Post" is under 3%/u)
-    const many = Array.from({ length: 16 }, (_, at) => [`Part ${String(at + 1)}`, 10])
-    expect(refusal({ rows: many, focus: "" })).toMatch(/at most fifteen/u)
+    expect(refusal({ rows: [...parts, ["Post", 0]], focus: "" })).toMatch(/"Post" is zero and has no area/u)
+  })
+
+  it("notes fewer than four parts or more than fifteen, and draws a box for each", () => {
+    expect(notesOf(() => drawn({}))).toEqual([])
+    for (const count of [1, 3, 16, 30]) {
+      const rows = Array.from({ length: count }, (_, at) => [`Part ${String(at + 1)}`, 10])
+      let chart: ReturnType<typeof drawn> | undefined
+      expect(notesOf(() => (chart = drawn({ rows, focus: "" })))).toEqual([
+        {
+          field: "rows",
+          code: "block-count",
+          note: expect.stringMatching(count < 4 ? /share box, a pie/u : /^\d+ boxes are more than the 15.*Other/u),
+        },
+      ])
+      expect(chart!.tiles).toHaveLength(count)
+      expect(chart!.problems(), String(count)).toEqual([])
+    }
+  })
+
+  it("notes a part under 3% and draws it while its label fits, and refuses the box once it does not", () => {
+    const small = (value: number) => ({
+      rows: [
+        ["Rent", 50],
+        ["Staff", 30],
+        ["Energy", 20 - value],
+        ["Post", value],
+      ],
+      focus: "",
+    })
+    let chart: ReturnType<typeof drawn> | undefined
+    expect(notesOf(() => (chart = drawn(small(2))))).toEqual([
+      { field: "rows", code: "block-form", note: expect.stringContaining('"Post" is under 3%') },
+    ])
+    expect(chart!.tiles).toHaveLength(4)
+    expect(chart!.problems()).toEqual([])
+    expect(refusal(small(0.2))).toMatch(/^treemap: at \d+ px wide/u)
   })
 })

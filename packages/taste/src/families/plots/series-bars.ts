@@ -1,4 +1,4 @@
-import { BlockPropertyError, keysOf, names, series, type Series } from "../../tree/index.js"
+import { advise, BlockPropertyError, counts, keysOf, names, series, type Series } from "../../tree/index.js"
 import { type LayoutFrame, type PartNode, plotFrame } from "../../tree/index.js"
 import { fixedFacts } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
@@ -6,10 +6,11 @@ import type { LegendAnchor } from "../../parts/index.js"
 import { rampFill, rampSteps, isStrong } from "../../tree/index.js"
 import { digitsOf, shown, plotLabelHeight, valueScale, zeroAxis } from "../charts/index.js"
 
+const rules = counts({ fewest: 2, most: 8, listed: 24 })
 export const seriesCategories = names(
   ["North", "Central", "South"],
-  { min: 2, max: 8 },
-  "category names in display order",
+  { min: 1, max: rules.listed },
+  `category names in display order, ${String(rules.fewest)} to ${String(rules.most)} reading best`,
 )
 export const barSeries = series(
   [
@@ -104,6 +105,18 @@ export function seriesBars(
     throw new BlockPropertyError("series", "Give each series one value per category. Use null for a missing value.")
   if (stacked && series.some(([, values]) => values.some((value) => value !== null && value < 0)))
     throw new BlockPropertyError("series", "Use grouped bars for negative values.")
+  if (categories.length < rules.fewest)
+    advise(
+      "categories",
+      "block-count",
+      "1 category leaves nothing to compare the series across. Add a category, or show one value per series with the single variant.",
+    )
+  if (categories.length > rules.most)
+    advise(
+      "categories",
+      "block-count",
+      `${String(categories.length)} categories are more than the ${String(rules.most)} that read well with several series. Keep the ones the title is about, or split the chart.`,
+    )
   const digits = digitsOf(series.flatMap(([, values]) => values))
   const rows = categories.map((name, at) => {
     const values = series.map(([, values]) => values[at] ?? null)

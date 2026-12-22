@@ -1,5 +1,15 @@
 import type { LegendAnchor } from "../../../parts/index.js"
-import { BlockPropertyError, choice, filled, keysOf, reference, series, text, counts } from "../../../tree/index.js"
+import {
+  advise,
+  BlockPropertyError,
+  choice,
+  filled,
+  keysOf,
+  reference,
+  series,
+  text,
+  counts,
+} from "../../../tree/index.js"
 import {
   drawBlock,
   type LayoutFrame,
@@ -13,7 +23,7 @@ import {
 import { chartFrame, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
-const rules = counts({ denominator: 100, columns: 10 })
+const rules = counts({ denominator: 100, denominatorListed: 240, columns: 10, groups: 2, groupsListed: 6 })
 const advice = "Use a whole count on a stated denominator, or use a bar or value label."
 
 type Shape = "circle" | "square"
@@ -40,7 +50,7 @@ function pictogramUnit(name: string, shape: Shape, filled: boolean, cell?: Place
 }
 
 function arrayOf(key: string, count: number, total: number, shape: Shape): LayoutFrame {
-  const columns = Math.min(total, rules.columns)
+  const columns = Math.min(total, Math.max(rules.columns, Math.ceil(total / rules.columns)))
   return gridFrame(
     `Array: ${key}`,
     {
@@ -65,21 +75,29 @@ export const pictogram = defineBlock({
   guidance:
     "Use one count per population. Give both groups the same denominator when comparing two populations. Use null for an unavailable count. Each mark represents one unit and the unfilled marks show the remainder.",
   layout: "grid",
-  minimum: ({ groups }) => ({
-    w: groups.length === 2 ? "{sizing.pictogram.minimum.paired.w}" : "{sizing.pictogram.minimum.w}",
-    h: groups.length === 2 ? "{sizing.pictogram.minimum.paired.h}" : "{sizing.pictogram.minimum.h}",
+  minimum: ({ groups }, _form, kit) => ({
+    w:
+      groups.length > rules.groups
+        ? groups.length * kit.number("{sizing.pictogram.caption}") + (groups.length - 1) * kit.number("{gap.group}")
+        : groups.length === rules.groups
+          ? "{sizing.pictogram.minimum.paired.w}"
+          : "{sizing.pictogram.minimum.w}",
+    h: groups.length >= rules.groups ? "{sizing.pictogram.minimum.paired.h}" : "{sizing.pictogram.minimum.h}",
   }),
   props: {
     title: text("Riverside patients missed follow-up nearly twice as often", titleMeaning),
     subtitle: text("Follow-up attendance, East Wharf clinics, spring 2025", subtitleMeaning),
-    denominator: reference(rules.denominator, "a whole population count up to 100"),
+    denominator: reference(
+      rules.denominator,
+      `a whole population count, up to ${String(rules.denominator)} reading best`,
+    ),
     groups: series(
       [
         ["Riverside Clinic", [23]],
         ["Hilltop Clinic", [12]],
       ],
-      { min: 1, max: 2 },
-      "one or two [population, [affected count]] pairs, with a shared denominator. Use a bar for more groups",
+      { min: 1, max: rules.groupsListed },
+      "[population, [affected count]] pairs with a shared denominator, one or two reading best. Use a bar for more groups",
     ),
     unit: filled("patients", "the population unit in plural, such as patients or households"),
     affected: filled("Missed follow-up", "what happened to the affected group"),
@@ -89,9 +107,29 @@ export const pictogram = defineBlock({
   variants: [],
   advice,
   build: ({ title, subtitle, denominator, groups, unit, affected, remaining, shape }, kit) => {
-    if (denominator === null || !Number.isInteger(denominator) || denominator < 2 || denominator > rules.denominator)
-      throw new BlockPropertyError("denominator", `pictogram: give a whole denominator from 2 to 100. ${advice}`)
-    const paired = groups.length === 2
+    if (
+      denominator === null ||
+      !Number.isInteger(denominator) ||
+      denominator < 2 ||
+      denominator > rules.denominatorListed
+    )
+      throw new BlockPropertyError(
+        "denominator",
+        `pictogram: give a whole denominator from 2 to ${String(rules.denominatorListed)}. ${advice}`,
+      )
+    if (denominator > rules.denominator)
+      advise(
+        "denominator",
+        "block-count",
+        `${String(denominator)} marks are more than the ${String(rules.denominator)} a reader can count at a glance. Restate the count per ${String(rules.denominator)}, or use a bar or value label.`,
+      )
+    if (groups.length > rules.groups)
+      advise(
+        "groups",
+        "block-count",
+        `${String(groups.length)} populations are more than the ${String(rules.groups)} that read well as marks. Compare them in a bar block.`,
+      )
+    const paired = groups.length >= rules.groups
     const keys = keysOf(groups.map(([name]) => name))
     const entries = [
       { part: "swatch" as const, words: affected, label: "Affected" },

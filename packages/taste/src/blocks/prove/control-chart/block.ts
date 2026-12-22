@@ -1,4 +1,4 @@
-import { BlockPropertyError, filled, keysOf, rows, series, text, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, filled, keysOf, rows, series, text, counts } from "../../../tree/index.js"
 import { fixedFacts } from "../../../tree/index.js"
 import { type Child, originBox, plotFrame } from "../../../tree/index.js"
 import { niceTicks } from "../../../tree/index.js"
@@ -15,7 +15,7 @@ import {
 import { defineBlock } from "../../../families/kit/index.js"
 import { sourceProperty } from "../../../families/charts/index.js"
 
-const rules = counts({ most: 40, phases: 4, limits: 3, withWarnings: 5 })
+const rules = counts({ most: 40, phases: 4, listedPhases: 12, limits: 3, withWarnings: 5 })
 const gutter = "{sizing.controlGutter}"
 const words = [
   "Lower control limit",
@@ -56,8 +56,8 @@ export const controlChart = defineBlock({
         ["W1", [19, 29, 39]],
         ["W8", [15, 24, 33]],
       ],
-      { min: 1, max: rules.phases },
-      "a list of [first sample in the phase, [lower, centre, upper]] from an established baseline, in time order. To add warning limits, append lower warning and upper warning to the values",
+      { min: 1, max: rules.listedPhases },
+      "a list of up to 12, four or fewer reading best, of [first sample in the phase, [lower, centre, upper]] from an established baseline, in time order. To add warning limits, append lower warning and upper warning to the values",
     ),
     suffix: text(" min", suffixMeaning),
     method: filled("Individuals chart with 3 sigma limits", "the method used to establish the limits"),
@@ -70,19 +70,36 @@ export const controlChart = defineBlock({
   },
   variants: [],
   build: ({ source, title, subtitle, samples, limits, suffix, method, change, note }, kit) => {
-    if (samples.length < 2 || samples.length > rules.most)
-      throw new BlockPropertyError(
+    if (samples.length < 2)
+      throw new BlockPropertyError("samples", "control-chart: give 2 or more samples in time order.")
+    if (samples.length > rules.most)
+      advise(
         "samples",
-        "control-chart: give 2 to 40 samples in time order. Use additional panels for a longer series.",
+        "block-count",
+        `${String(samples.length)} samples are more than the ${String(rules.most)} a control chart reads well with. Split the series across panels with the same scale.`,
+      )
+    if (limits.length > rules.phases)
+      advise(
+        "limits",
+        "block-count",
+        `${String(limits.length)} phases are more than the ${String(rules.phases)} a control chart reads well with. Split the phases across panels, or keep the limits the message needs.`,
       )
     const periods = samples.map(([period]) => period)
     const values = samples.map(([, value]) => value)
     if (values.every((value) => value === null))
       throw new BlockPropertyError("samples", "control-chart: give at least one measured observation.")
     if (values.includes(null) && note.trim() === "")
-      throw new BlockPropertyError("note", "control-chart: say why an observation is missing in note.")
+      advise(
+        "note",
+        "block-form",
+        "an observation is missing, so the line breaks there without a reason. Say in note why it is missing.",
+      )
     if (limits.length > 1 && change.trim() === "")
-      throw new BlockPropertyError("change", "control-chart: state the process change for every recalculated phase.")
+      advise(
+        "change",
+        "block-form",
+        `the limits are recalculated for ${String(limits.length)} phases without a reason. State the process change behind each new phase.`,
+      )
     const phases = limits.map(([start, levels], i) => {
       const from = periods.indexOf(start)
       const next = limits[i + 1]

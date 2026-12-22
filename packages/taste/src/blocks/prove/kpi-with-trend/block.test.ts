@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest"
 import { formats, styles } from "../../../index.js"
 import { drawn, right } from "../../../testing/drawn-chart.js"
 import { isText, type Layer, layersOf } from "../../../testing/layers.js"
+import { notesOf } from "../../../tree/index.js"
 
 const delivered = {
   north: [88.4, 89.1, 90.2, 91.0, 92.3, 93.1, 94.0, 94.6, 95.2, 96.1],
@@ -152,20 +153,47 @@ describe("the KPI with trend block", () => {
       }
   })
 
-  it("refuses two periods, a series with two points, five figures, a short series and an unknown focus", () => {
-    expect(() => drawn("kpi-with-trend", { ...one, periods: ["Q1 2025", "Q2 2025"] })).toThrow(
-      /periods must be a list of 3 to 48 different periods, oldest first; with fewer the trend is a two-point comparison: use the kpi block, or the share box for a share of a whole/,
+  it("notes a two-point trend, long histories and more than four figures, and draws them", () => {
+    expect(notesOf(() => drawn("kpi-with-trend", {}))).toEqual([])
+    const weeks = Array.from({ length: 96 }, (_, at) => `Week ${String(at + 1)}`)
+    const figures = (count: number) => ({
+      ...one,
+      series: Array.from({ length: count }, (_, at) => [`Region ${String(at + 1)}`, delivered.north]),
+    })
+    for (const [props, field, said] of [
+      [{ ...one, periods: ["Q1 2025", "Q2 2025"], series: [["Europe", [90, 91]]] }, "series", '"Europe" has 2 values'],
+      [
+        { ...one, periods: weeks, series: [["Europe", weeks.map((_, at) => 40.13 + ((at * 7.31) % 11))]] },
+        "periods",
+        "96 periods are more than the 48",
+      ],
+      [figures(5), "series", "5 figures are more than the 4"],
+      [figures(6), "series", "6 figures are more than the 4"],
+    ] as const) {
+      let chart: ReturnType<typeof drawn> | undefined
+      expect(notesOf(() => (chart = drawn("kpi-with-trend", props)))).toEqual([
+        { field, code: "block-count", note: expect.stringContaining(said) },
+      ])
+      expect(chart!.problems(), said).toEqual([])
+    }
+    expect(() => drawn("kpi-with-trend", figures(12))).toThrow(expect.objectContaining({ field: "box" }))
+  })
+
+  it("calls a flat history no change, not a fall", () => {
+    const flat = drawn("kpi-with-trend", { ...one, periods: ["Q1", "Q2"], series: [["Europe", [90, 90]]] })
+    expect(flat.text("Run: Europe").chars).toBe("No significant change since Q1")
+  })
+
+  it("refuses one period, a series with one point, a short series and an unknown focus", () => {
+    expect(() => drawn("kpi-with-trend", { ...one, periods: ["Q2 2025"] })).toThrow(
+      /periods must be a list of 2 to 96 different periods, oldest first; two make a two-point comparison: use the kpi block, or the share box for a share of a whole/,
     )
     expect(() =>
       drawn("kpi-with-trend", {
         ...one,
-        series: [["Europe", delivered.europe.map((value, at) => (at > 1 ? null : value))]],
+        series: [["Europe", delivered.europe.map((value, at) => (at > 0 ? null : value))]],
       }),
-    ).toThrow(/kpi-with-trend: give each series at least three values/)
-    const five = ["A", "B", "C", "D", "E"].map((name) => [name, delivered.north])
-    expect(() => drawn("kpi-with-trend", { ...one, series: five })).toThrow(
-      /kpi-with-trend: show at most four figures on one scale/,
-    )
+    ).toThrow(/kpi-with-trend: give each series at least two values/)
     expect(() => drawn("kpi-with-trend", { ...one, series: [["Europe", [90, 91, 92]]] })).toThrow(
       /kpi-with-trend: give each series one value per period, 10 values/,
     )

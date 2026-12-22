@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, styles } from "../../../index.js"
+import { notesOf } from "../../../tree/index.js"
 
 const estimate = doom.measureWith({})
 const { theme } = styles.find(({ id }) => id === "consulting")!
@@ -201,6 +202,18 @@ describe("the ranked list block", () => {
     expect(right(map.at("Value: London"))).toBeLessThanOrEqual(right(map.at("Bars")) + 0.01)
   })
 
+  it("notes more than eleven rows, and draws them while they fit", () => {
+    expect(notesOf(() => drawn({}))).toEqual([])
+    for (const count of [12, 13]) {
+      const rows = Array.from({ length: count }, (_, at) => [`City ${String(at + 1)}`, 100 - at])
+      let list: ReturnType<typeof drawn> | undefined
+      expect(notesOf(() => (list = drawn({ title: "", subtitle: "", rows, focus: "" })))).toEqual([
+        { field: "rows", code: "block-count", note: expect.stringContaining(`${String(count)} rows are more`) },
+      ])
+      expect(list!.problems(), String(count)).toEqual([])
+    }
+  })
+
   it.each([
     [
       {
@@ -212,7 +225,7 @@ describe("the ranked list block", () => {
       "rows",
       "bar",
     ],
-    [{ rows: Array.from({ length: 12 }, (_, at) => [`City ${String(at + 1)}`, 100 - at]), focus: "" }, "rows", "Rest"],
+    [{ rows: Array.from({ length: 22 }, (_, at) => [`City ${String(at + 1)}`, 100 - at]), focus: "" }, "box", "height"],
     [{ focus: "Lisbon" }, "focus", "London"],
     [
       {

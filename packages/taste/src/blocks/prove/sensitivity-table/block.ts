@@ -1,4 +1,4 @@
-import { BlockPropertyError, filled, list, reference, text, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, filled, list, reference, text, counts } from "../../../tree/index.js"
 import { fixedFacts } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, gridFrame, originBox, rowFrame } from "../../../tree/index.js"
 import { number } from "../../../tree/index.js"
@@ -6,7 +6,7 @@ import { digitsOf, subtitleMeaning, titleMeaning } from "../../../families/chart
 import { defineBlock } from "../../../families/kit/index.js"
 import { gridOf, none, ruledHeading, ruledRows, shared, stacked } from "../../../families/tables/index.js"
 
-const rules = counts({ smallRows: 3, wideFrom: 7, fewest: 2, most: 7 })
+const rules = counts({ smallRows: 3, wideFrom: 7, fewest: 2, most: 7, listed: 20 })
 const minimumHeights = [
   "{sizing.sensitivityTable.minimum.rows3.h}",
   "{sizing.sensitivityTable.minimum.rows4.h}",
@@ -19,7 +19,7 @@ const advice =
 const assumption = number(0, "a numeric assumption")
 const axisMeaning = `a list of two to seven numeric assumptions in strictly increasing order. ${advice}`
 const ordered = (values: readonly number[]) =>
-  values.length >= rules.fewest && values.every((value, at) => at === 0 || value > values[at - 1]!)
+  values.length > 0 && values.every((value, at) => at === 0 || value > values[at - 1]!)
 function assumptionNumbers(values: readonly number[]) {
   const digits = digitsOf(values)
   if (digits > fixedFacts.numberFormatMaxFractionDigits)
@@ -36,7 +36,7 @@ export const sensitivityTable = defineBlock({
   layout: "grid",
   minimum: ({ columnValues, rowValues }) => ({
     w: columnValues.length >= rules.wideFrom ? "{sizing.sensitivityTable.w}" : "{sizing.sensitivityTable.minimum.w}",
-    h: minimumHeights[Math.max(0, rowValues.length - rules.smallRows)]!,
+    h: minimumHeights[Math.min(minimumHeights.length - 1, Math.max(0, rowValues.length - rules.smallRows))]!,
   }),
   props: {
     title: text("Northwind’s base case is $39.20 a share, falling to $36.18 at an 8.5% discount rate", titleMeaning),
@@ -46,10 +46,10 @@ export const sensitivityTable = defineBlock({
     ),
     rowAssumption: filled("Discount rate, %", "the assumption down the rows, including its unit"),
     columnAssumption: filled("Perpetuity growth rate, %", "the assumption across the columns, including its unit"),
-    rowValues: list(assumption, [7, 7.5, 8, 8.5, 9], rules.most, axisMeaning),
-    columnValues: list(assumption, [1, 1.5, 2, 2.5, 3], rules.most, axisMeaning),
+    rowValues: list(assumption, [7, 7.5, 8, 8.5, 9], rules.listed, axisMeaning),
+    columnValues: list(assumption, [1, 1.5, 2, 2.5, 3], rules.listed, axisMeaning),
     outcomes: list(
-      list(reference(null), [], rules.most),
+      list(reference(null), [], rules.listed),
       [
         [40.12, 43.29, 47.09, 51.73, 57.54],
         [37.02, 39.66, 42.77, 46.5, 51.06],
@@ -57,7 +57,7 @@ export const sensitivityTable = defineBlock({
         [32.06, 33.97, 36.18, 38.76, 41.81],
         [30.04, 31.7, 33.59, 35.78, 38.33],
       ],
-      rules.most,
+      rules.listed,
       `one row of numeric results in the same unit for each row assumption, with null for unavailable results. ${advice}`,
     ),
     baseRow: reference(8, "the row assumption that identifies the base case, or null"),
@@ -72,8 +72,25 @@ export const sensitivityTable = defineBlock({
     if (!ordered(rowValues) || !ordered(columnValues))
       throw new BlockPropertyError(
         "outcomes",
-        `Give two to seven distinct values in strictly increasing order on each axis. ${advice}`,
+        `Give distinct values in strictly increasing order on each axis. ${advice}`,
       )
+    for (const [field, values] of [
+      ["rowValues", rowValues],
+      ["columnValues", columnValues],
+    ] as const) {
+      if (values.length < rules.fewest)
+        advise(
+          field,
+          "block-count",
+          `An axis reads best with ${String(rules.fewest)} to ${String(rules.most)} values, and this one has 1. Use a one-variable table for one changing assumption.`,
+        )
+      if (values.length > rules.most)
+        advise(
+          field,
+          "block-count",
+          `${String(values.length)} values are more than the ${String(rules.most)} an axis reads well with. Keep the values nearest the base case, or use wider steps.`,
+        )
+    }
     if (rowAssumption.trim() === columnAssumption.trim())
       throw new BlockPropertyError("rowAssumption", `Name two distinct assumptions. ${advice}`)
     if (outcomes.length !== rowValues.length || outcomes.some((row) => row.length !== columnValues.length))

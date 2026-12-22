@@ -1,6 +1,8 @@
 import {
+  advise,
   BlockPropertyError,
   choice,
+  counts,
   emphases,
   emphasis,
   items,
@@ -12,6 +14,8 @@ import {
 import { type PartNode, type Place, gridFrame, noPadding, originBox } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
+
+const rules = counts({ fewest: 2, most: 4, listed: 12 })
 
 type Figure = Item<"value" | "label" | "reference">
 
@@ -64,9 +68,9 @@ export const kpi = defineBlock({
         { value: "41%", label: "Gross margin", reference: "+6 pts vs target" },
         { value: "$18M", label: "Quarterly revenue", reference: "+$2M vs plan" },
       ],
-      { min: 2, max: 4 },
+      { min: 1, max: rules.listed },
       [],
-      "used in the row variant, with a signed comparison or benchmark for each figure",
+      `${String(rules.fewest)} to ${String(rules.most)} read best; used in the row variant, with a signed comparison or benchmark for each figure`,
     ),
     focus: text(
       "",
@@ -96,6 +100,18 @@ export const kpi = defineBlock({
       throw new BlockPropertyError(
         "focus",
         `kpi: focus must be "" or one of ${figures.map((figure) => JSON.stringify(figure.label)).join(", ")}`,
+      )
+    if (figures.length < rules.fewest)
+      advise(
+        "figures",
+        "block-count",
+        `1 figure makes no row; it reads best with ${String(rules.fewest)} to ${String(rules.most)}. Use the single variant for one figure.`,
+      )
+    if (figures.length > rules.most)
+      advise(
+        "figures",
+        "block-count",
+        `${String(figures.length)} figures are more than the ${String(rules.most)} a KPI row reads well with. Keep the ${String(rules.most)} that carry the message, or list them all in a table.`,
       )
     const keys = keysOf(figures.map((figure) => figure.label))
     return gridFrame(

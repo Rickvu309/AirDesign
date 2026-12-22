@@ -1,4 +1,14 @@
-import { BlockPropertyError, choice, filled, keysOf, list, type Property, text, counts } from "../../../tree/index.js"
+import {
+  advise,
+  BlockPropertyError,
+  choice,
+  filled,
+  keysOf,
+  list,
+  type Property,
+  text,
+  counts,
+} from "../../../tree/index.js"
 import { fixedFacts } from "../../../tree/index.js"
 import type { Child, LayoutFrame, Place } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
@@ -13,11 +23,12 @@ const rules = counts({
   usualGroups: 2,
   maxGroups: 4,
   maxTimes: 8,
+  listedTimes: 16,
   compactTimes: 4,
   countField: 3,
   censorField: 4,
   maxPoints: 40,
-  maxCensors: 24,
+  maxCensors: 150,
   fields: 5,
   probabilityIntervals: 4,
 })
@@ -68,7 +79,7 @@ const arm: Property<Arm> = {
     value[2].length <= rules.maxPoints &&
     value[2].every(estimate) &&
     Array.isArray(value[rules.countField]) &&
-    value[rules.countField].length <= rules.maxTimes &&
+    value[rules.countField].length <= rules.listedTimes &&
     value[rules.countField].every(count) &&
     Array.isArray(value[rules.censorField]) &&
     value[rules.censorField].length <= rules.maxCensors &&
@@ -139,9 +150,10 @@ function checkArm(
     )
   if (last != null && (last === 0 || (first != null && last < first * tailShare))) {
     const threshold = new Intl.NumberFormat("en", { style: "percent", maximumFractionDigits: 1 }).format(tailShare)
-    throw new BlockPropertyError(
+    advise(
       "arms",
-      `End follow-up earlier while at least ${threshold} of ${name} is still at risk.`,
+      "block-form",
+      `${name} ends with ${String(last)} still at risk, and a curve reads as reliable while at least ${threshold} of the group remains. End follow-up earlier.`,
     )
   }
   if (!increasing(censors) || censors.some((at) => estimateAt(estimates, at) === null))
@@ -287,7 +299,12 @@ export const survivalCurve = defineBlock({
     subtitle: text("Relapse-free survival at Northlake trial sites, Canada, 2022–2025", subtitleMeaning),
     timeUnit: filled("Months since randomisation", "the time unit and origin shown on the horizontal axis"),
     estimateKind: choice(["survival", "cumulative incidence"], "survival"),
-    riskTimes: list(timeValue, [0, 6, 12, 18, 24, 30, 36], rules.maxTimes),
+    riskTimes: list(
+      timeValue,
+      [0, 6, 12, 18, 24, 30, 36],
+      rules.listedTimes,
+      `a list of 2 to ${String(rules.listedTimes)} increasing times from zero, up to ${String(rules.maxTimes)} reading best, each ${timeValue.type}`,
+    ),
     arms: list(
       arm,
       [
@@ -354,7 +371,13 @@ export const survivalCurve = defineBlock({
     if (end === undefined || riskTimes[0] !== 0 || !increasing(riskTimes) || riskTimes.length < 2)
       throw new BlockPropertyError(
         "riskTimes",
-        `Give two to eight distinct increasing times starting at zero. ${advice}`,
+        `Give two or more distinct increasing times starting at zero. ${advice}`,
+      )
+    if (riskTimes.length > rules.maxTimes)
+      advise(
+        "riskTimes",
+        "block-count",
+        `${String(riskTimes.length)} risk times are more than the ${String(rules.maxTimes)} that read well under the curve. Use wider, even steps.`,
       )
     if (
       arms.length === 0 ||

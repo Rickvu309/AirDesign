@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { centre, drawn, middle, right } from "../../../testing/drawn-chart.js"
+import { notesOf } from "../../../tree/index.js"
 
 const answers = ["Strongly disagree", "Disagree", "Neither", "Agree", "Strongly agree"]
 const ramp = (step: number) => ({ color: { var: `part.segment.diverging.${String(step)}` } })
@@ -132,6 +133,15 @@ describe("the diverging bar block", () => {
     expect(() => drawn("diverging-bar", { neutral: "Unsure" })).toThrow(/diverging-bar: neutral must be "" or one of/)
     expect(() => drawn("diverging-bar", { total: "Everyone" })).toThrow(/diverging-bar: total must be "" or one of/)
     const many = Array.from({ length: 21 }, (_, i) => [`Team ${String(i + 1)}`, [10, 10, 20, 40, 20]])
-    expect(() => drawn("diverging-bar", { rows: many, total: "" })).toThrow(/diverging-bar: rows must be .*split/)
+    expect(() => drawn("diverging-bar", { rows: many, total: "" })).toThrow(/diverging-bar: at .*overlaps/)
+  })
+
+  it("notes one row and draws it", () => {
+    expect(notesOf(() => drawn("diverging-bar", {}))).toEqual([])
+    let chart: ReturnType<typeof drawn> | undefined
+    expect(
+      notesOf(() => (chart = drawn("diverging-bar", { rows: [["North", [10, 10, 20, 40, 20]]], total: "" }))),
+    ).toEqual([{ field: "rows", code: "block-count", note: expect.stringContaining("1 row is fewer than the 2") }])
+    expect(chart!.problems()).toEqual([])
   })
 })

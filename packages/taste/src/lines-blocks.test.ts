@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, styles } from "./index.js"
+import { notesOf } from "./tree/index.js"
 
 const deck = { theme: styles[0]!.theme, size: formats[0]!.size }
 
@@ -134,8 +135,10 @@ describe("charts for ranked causes, process limits and uncertainty", () => {
     ).toContain("W4: 17")
   })
 
-  it("requires a stated process change before drawing a new control phase", () => {
-    expect(() => drawn("control-chart", { change: "" })).toThrow(/process change/)
+  it("notes a new control phase with no stated process change", () => {
+    expect(notesOf(() => drawn("control-chart", { change: "" }))).toEqual([
+      { field: "change", code: "block-form", note: expect.stringMatching(/process change/) },
+    ])
   })
 
   it("keeps the control limit names on one line beside their limits", () => {

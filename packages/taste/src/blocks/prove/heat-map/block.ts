@@ -1,4 +1,5 @@
 import {
+  advise,
   BlockPropertyError,
   type Emphasis,
   gridMost,
@@ -46,15 +47,19 @@ function checked(columns: readonly string[], rows: readonly Series[], apart: str
       `heat map: apart must be "" or one of ${columns.map((each) => JSON.stringify(each)).join(", ")}`,
     )
   const coloured = columns.filter((column) => column !== apart)
+  const counted = (count: number, one: string) => `${String(count)} ${one}${count === 1 ? "" : "s"}`
+  const sized = `${counted(rows.length, "row")} and ${counted(coloured.length, "column")}`
   if (rows.length < rules.fewest || coloured.length < rules.fewest)
-    throw new BlockPropertyError(
+    advise(
       rows.length < rules.fewest ? "rows" : "columns",
-      `heat map: give at least ${String(rules.fewest)} rows and ${String(rules.fewest)} columns besides the apart column. A handful of values reads better as a table, or as a grouped bar chart when they must be compared exactly`,
+      "block-count",
+      `${sized} make a thin heat map; it reads best with at least ${String(rules.fewest)} of each besides the apart column. A handful of values reads better as a table, or as a grouped bar chart when they must be compared exactly.`,
     )
   if (rows.length > rules.rows || coloured.length > rules.columns)
-    throw new BlockPropertyError(
+    advise(
       rows.length > rules.rows ? "rows" : "columns",
-      `heat map: give at most ${String(rules.rows)} rows and ${String(rules.columns)} columns. Group the rest under named groups, split them across slides, or use small multiples`,
+      "block-count",
+      `${sized} are more than the ${String(rules.rows)} rows and ${String(rules.columns)} columns a heat map reads well with. Group the rest under named groups, split them across slides, or use small multiples.`,
     )
   const wrong = rows.find(([, values]) => values.length !== columns.length)
   if (wrong !== undefined)
@@ -69,9 +74,10 @@ function checked(columns: readonly string[], rows: readonly Series[], apart: str
       `heat map: the names give the units ${units.join(", ")}, and one colour cannot mean the same value in different units. Show them in a table with the values printed, or draw one heat map per measure`,
     )
   if (note === "" && rows.some(([, values]) => values.includes(null)))
-    throw new BlockPropertyError(
+    advise(
       "note",
-      "heat map: say in note why a cell has no value; it is drawn off the scale with a dash",
+      "block-form",
+      "a cell has no value and is drawn off the scale, and nothing says why. Give the reason in note.",
     )
   const at = coloured.map((column) => columns.indexOf(column))
   const values = rows.flatMap(([, given]) => at.flatMap((k) => (given[k] === null ? [] : [given[k]!])))
@@ -102,7 +108,7 @@ export const heatMap = defineBlock({
   evidence: ["A distribution, crossed categories or cohort retention"],
   purpose: "Show a pattern across two sets of categories by colour.",
   guidance:
-    "Give 3 to 16 rows and 3 to 20 columns of one measure in one unit, values printed in the cells. Keep a natural order such as time or age bands; otherwise sort rows and columns by value. Name a total or latest-value column in apart to set it apart, uncoloured. Give a midpoint, such as 0, 50 or a target, only when the colours should run two ways from it, and say what it means in the subtitle. Name the rows or columns the title is about in focus to fade the rest. A null value needs a note. Exact comparisons of a few values go to a table or bar block.",
+    "Give 3 to 16 rows and 3 to 20 columns of one measure in one unit, values printed in the cells. Keep a natural order such as time or age bands; otherwise sort rows and columns by value. Name a total or latest-value column in apart to set it apart, uncoloured. Give a midpoint, such as 0, 50 or a target, only when the colours should run two ways from it, and say what it means in the subtitle. Name the rows or columns the title is about in focus to fade the rest. Explain a null value in note. Exact comparisons of a few values go to a table or bar block.",
   layout: "grid",
   minimum: { w: "{sizing.heatMap.minimum.w}" },
   props: {
@@ -110,7 +116,7 @@ export const heatMap = defineBlock({
     subtitle: text("Adults in England vaccinated against flu, by age and region, winter 2025-26, %", subtitleMeaning),
     columns: names(
       ["South West", "South East", "East", "Midlands", "North", "London", "Overall"],
-      { min: 1, max: gridMost.columns },
+      { min: 1, max: gridMost.columns - 1 },
       "column names in a natural order, such as months, or sorted by value",
     ),
     rows: {

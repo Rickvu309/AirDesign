@@ -1,4 +1,4 @@
-import { BlockPropertyError, keysOf, names, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, keysOf, names, counts } from "../../../tree/index.js"
 import { measures } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
@@ -8,7 +8,7 @@ import { attentionKey, type History, readHistories } from "../../../families/plo
 import { type RuledRow, ruledGrid, stacked } from "../../../families/tables/index.js"
 import { sourceLine, sourceProperty } from "../../../families/charts/index.js"
 
-const rules = counts({ fewest: 3, most: 18 })
+const rules = counts({ fewest: 3, most: 18, periods: 48, listedPeriods: 120 })
 const atLeast = "≥ "
 const atMost = "≤ "
 const band = "{space.150}"
@@ -113,8 +113,17 @@ const headingOf = ({ heading }: Column, kit: Kit): readonly Child[] => [
 
 function readGroups(histories: readonly History[]): readonly string[] {
   const grouped = histories.filter(({ group }) => group !== "").length
+  if (histories.some(({ group }, at) => group === "" && at > 0 && histories[at - 1]!.group !== ""))
+    throw new BlockPropertyError(
+      "measures",
+      "sparkline-table: a measure with no group reads as part of the group above it; give every measure a group, or none",
+    )
   if (grouped > 0 && grouped < histories.length)
-    throw new BlockPropertyError("measures", "sparkline-table: give every measure a group, or none")
+    advise(
+      "measures",
+      "block-form",
+      `${String(histories.length - grouped)} of ${String(histories.length)} measures sit above the first group with no heading. Give every measure a group, or none.`,
+    )
   const seen = new Set<string>()
   return histories.flatMap(({ group }, at) => {
     if (group === "" || group === histories[at - 1]?.group) return []
@@ -153,8 +162,8 @@ export const sparklineTable = defineBlock({
         "Sep 2025",
         "Oct 2025",
       ],
-      { min: 3, max: 48 },
-      "different periods, oldest first, the same for every measure",
+      { min: 3, max: rules.listedPeriods },
+      `different periods, oldest first, the same for every measure; up to ${String(rules.periods)} read best`,
     ),
     measures: measures(
       [
@@ -210,15 +219,24 @@ export const sparklineTable = defineBlock({
   advice:
     "Keep the measures that need attention and move the rest to a backup slide with the same columns, or split the measures into two tables side by side.",
   build: ({ source, periods, measures: given }, kit, form) => {
+    if (given.length === 0) throw new BlockPropertyError("measures", "sparkline-table: give at least one measure")
     if (given.length < rules.fewest)
-      throw new BlockPropertyError(
+      advise(
         "measures",
-        "sparkline-table: give at least three measures; one or two with history go to kpi-with-trend, and without history to kpi",
+        "block-count",
+        `The table reads best with ${String(rules.fewest)} measures or more, and this one has ${String(given.length)}. Show one or two with history in kpi-with-trend, and without history in kpi.`,
       )
     if (given.length > rules.most)
-      throw new BlockPropertyError(
+      advise(
         "measures",
-        "sparkline-table: show at most eighteen measures; keep those that need attention and move the rest to a backup slide with the same columns",
+        "block-count",
+        `${String(given.length)} measures are more than the ${String(rules.most)} a table reads well with. Keep those that need attention and move the rest to a backup slide with the same columns.`,
+      )
+    if (periods.length > rules.periods)
+      advise(
+        "periods",
+        "block-count",
+        `${String(periods.length)} periods are more than the ${String(rules.periods)} a word-sized trend line shows well. Use longer periods, such as quarters, or start later.`,
       )
     const histories = readHistories("sparkline-table", periods, given, {
       drawTarget: false,

@@ -1,4 +1,4 @@
-import { BlockPropertyError, names, type Series, series, text, keysOf, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, names, type Series, series, text, keysOf, counts } from "../../../tree/index.js"
 import { type Child, noPadding, originBox, plotFrame, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import {
@@ -62,14 +62,16 @@ function readRows(groups: readonly string[], given: readonly Series[]) {
       "butterfly: a butterfly holds two groups, one per half. For more groups use small multiples, one panel per group, or the bar block with grouped bars.",
     )
   if (given.length < rules.fewest)
-    throw new BlockPropertyError(
+    advise(
       "rows",
-      "butterfly: give at least three categories; four numbers do not need a butterfly. Use the bar block with two series, or state the values.",
+      "block-count",
+      `${String(given.length)} ${given.length === 1 ? "category is" : "categories are"} fewer than the ${String(rules.fewest)} a butterfly needs to show a shape. Use the bar block with two series, or state the values.`,
     )
   if (given.length > rules.most)
-    throw new BlockPropertyError(
+    advise(
       "rows",
-      "butterfly: show at most twenty categories; merge them into wider equal bands, such as five-year ages, or keep the categories the message needs.",
+      "block-count",
+      `${String(given.length)} categories are more than the ${String(rules.most)} a butterfly reads well with. Merge them into wider equal bands, such as five-year ages, or keep the categories the message needs.`,
     )
   const wrong = given.find(([, values]) => values.length !== 2)
   if (wrong !== undefined)

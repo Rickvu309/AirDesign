@@ -1,5 +1,15 @@
 import type { LegendAnchor } from "../../../parts/index.js"
-import { BlockPropertyError, choice, keysOf, names, type Series, series, text } from "../../../tree/index.js"
+import {
+  advise,
+  BlockPropertyError,
+  choice,
+  counts,
+  keysOf,
+  names,
+  type Series,
+  series,
+  text,
+} from "../../../tree/index.js"
 import { fixedFacts } from "../../../tree/index.js"
 import { type Child, plotFrame } from "../../../tree/index.js"
 import { isStrong, rampFill, type RampStep, rampSteps } from "../../../tree/index.js"
@@ -16,6 +26,7 @@ import { sourceProperty } from "../../../families/charts/index.js"
 
 const block = "diverging-bar"
 const half = 1 / 2
+const rules = counts({ fewest: 2, most: 20, listed: 40 })
 const forms = ["regular", "compact"] as const
 const minimumWidth = {
   regular: "{sizing.divergingBar.minimum.regular.w}",
@@ -115,8 +126,8 @@ export const divergingBar = defineBlock({
         ["Finance", [4, 11, 20, 45, 20]],
         ["Planning", [6, 12, 22, 42, 18]],
       ],
-      { min: 2, max: 20 },
-      "a list of 2 to 20 [name, shares] rows with different names, one share in percent per answer; split more rows by topic",
+      { min: 1, max: rules.listed },
+      "a list of 1 to 40 [name, shares] rows, 2 to 20 reading best, with different names, one share in percent per answer; split more rows by topic",
     ),
     total: text("All staff", 'the row that totals the others, drawn first and set apart, or ""'),
     order: choice(orders, "positive"),
@@ -131,6 +142,18 @@ export const divergingBar = defineBlock({
       total,
       given.map(([name]) => name),
     )
+    if (given.length < rules.fewest)
+      advise(
+        "rows",
+        "block-count",
+        "1 row is fewer than the 2 a diverging bar needs for a comparison. Add a row to compare with, or show the one question as a composition bar.",
+      )
+    if (given.length > rules.most)
+      advise(
+        "rows",
+        "block-count",
+        `${String(given.length)} rows are more than the ${String(rules.most)} a diverging bar reads well with. Split them into charts by topic.`,
+      )
     const rows = ordered(rowsOf(given, answers.length), total, order, scale)
     const answerKeys = keysOf(answers)
     const rowKeys = keysOf(rows.map(([name]) => name))

@@ -166,7 +166,7 @@ const intervalCases = formats.flatMap(({ name: format, size }) =>
   styles.map(({ id: style, theme }) => ({ format, style, size, theme })),
 )
 
-it.each(intervalCases)("fits six methods and refuses a seventh in $style / $format", ({ theme, size }) => {
+it.each(intervalCases)("fits six methods and refuses twelve by height in $style / $format", ({ theme, size }) => {
   const deck = { theme, size }
   const methods = [
     "Peer earnings",
@@ -176,11 +176,16 @@ it.each(intervalCases)("fits six methods and refuses a seventh in $style / $form
     "Sales multiple",
     "Book value",
     "Dividends",
+    "Asset value",
+    "Rent multiple",
+    "User multiple",
+    "Listed peers",
+    "Cost to rebuild",
   ].map((name) => [name, [38, 65]])
   const standalone = methods.slice(0, 3)
   expect(() => block("range-chart", { standalone, takeover: methods.slice(3, 6) }, deck)).not.toThrow()
   expect(() => block("range-chart", { standalone, takeover: methods.slice(3) }, deck)).toThrow(
-    /at most six methods.*move extra methods to a table/i,
+    /px of height.*move extra methods to a table/i,
   )
 })
 
@@ -218,9 +223,6 @@ it.each(intervalCases)(
     const namedSeries = [...fold.nodes.values()].map((node) => doom.propOf(node, "name"))
     expect(namedSeries).toEqual(expect.arrayContaining(["Series: Lower input", "Series: Higher input"]))
     expect(drawn!.children.find(named("Header"))?.children.find(named("Subtitle"))?.text?.lines).toHaveLength(2)
-    expect(() => block("tornado", { assumptions: assumptions.slice(0, 7) }, deck)).toThrow(
-      /at most six assumptions.*move extra assumptions to a table/i,
-    )
   },
 )
 

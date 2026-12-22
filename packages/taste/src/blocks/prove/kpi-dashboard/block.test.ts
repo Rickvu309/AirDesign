@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, style } from "../../../index.js"
+import { notesOf } from "../../../tree/index.js"
 
 const estimate = doom.measureWith({})
 const months = ["Jul", "Aug", "Sep", "Oct"]
@@ -104,11 +105,31 @@ describe("the KPI dashboard", () => {
     expect(board.problems()).toEqual([])
   })
 
-  it("refuses too few or too many tiles, and grouped measures, with what to do", () => {
-    expect(refusal({ periods: months, measures: three.slice(0, 2) })).toMatch(/kpi-with-trend/u)
-    expect(refusal({ periods: months, measures: many(9) })).toMatch(/at most eight tiles/u)
+  it("refuses no measures and grouped measures, with what to do", () => {
+    expect(refusal({ periods: months, measures: [] })).toMatch(/at least one measure/u)
     expect(refusal({ periods: months, measures: three.map((measure) => ({ ...measure, group: "Delivery" })) })).toMatch(
       /measures/u,
     )
+  })
+
+  it("notes too few or too many tiles or periods, draws them, and refuses by height what cannot fit", () => {
+    const long = Array.from({ length: 96 }, (_, at) => `Week ${String(at + 1)}`)
+    const weekly = many(4).map((measure) => ({ ...measure, values: long.map((_, at) => 40.13 + ((at * 7.31) % 11)) }))
+    expect(notesOf(() => drawn({}))).toEqual([])
+    for (const [props, field, said] of [
+      [{ periods: months, measures: three.slice(0, 1) }, "measures", "1 measure makes a thin dashboard"],
+      [{ periods: months, measures: three.slice(0, 2) }, "measures", "kpi-with-trend"],
+      [{ periods: months, measures: many(9) }, "measures", "9 measures are more than the 8"],
+      [{ periods: months, measures: many(10) }, "measures", "10 measures are more than the 8"],
+      [{ periods: long, measures: weekly }, "periods", "96 periods are more than the 48"],
+    ] as const) {
+      let board: ReturnType<typeof drawn> | undefined
+      expect(notesOf(() => (board = drawn(props)))).toEqual([
+        { field, code: "block-count", note: expect.stringContaining(said) },
+      ])
+      expect(board!.tiles()).toHaveLength(props.measures.length)
+      expect(board!.problems(), said).toEqual([])
+    }
+    expect(refusal({ periods: months, measures: many(24) })).toMatch(/kpi-dashboard: .*slide's body holds/u)
   })
 })

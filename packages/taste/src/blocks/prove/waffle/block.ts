@@ -1,4 +1,14 @@
-import { BlockPropertyError, focusIn, keysOf, names, type Series, series, text, counts } from "../../../tree/index.js"
+import {
+  advise,
+  BlockPropertyError,
+  focusIn,
+  keysOf,
+  names,
+  type Series,
+  series,
+  text,
+  counts,
+} from "../../../tree/index.js"
 import { fixedFacts } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, gridFrame, noPadding } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
@@ -13,7 +23,7 @@ import {
 } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
-const rules = counts({ waffles: 4, roomy: 3, colours: 4, side: 10 })
+const rules = counts({ waffles: 4, roomy: 3, colours: 4, shades: 5, side: 10 })
 const cells = {
   large: "{sizing.waffle.large}",
   medium: "{sizing.waffle.medium}",
@@ -52,9 +62,10 @@ type Waffle = { readonly name: string; readonly shares: readonly number[] | null
 
 function checked(categories: readonly string[], given: readonly Series[], rest: string, note: string) {
   if (given.length > rules.waffles)
-    throw new BlockPropertyError(
+    advise(
       "waffles",
-      `waffle: set at most ${String(rules.waffles)} waffles side by side; more shares, or shares to compare closely, read better as a bar chart`,
+      "block-count",
+      `${String(given.length)} waffles are more than the ${String(rules.waffles)} that read well side by side. Keep the ones the title is about, or show the shares in a bar chart.`,
     )
   const waffles: Waffle[] = given.map(([name, values]) => {
     if (values.length !== categories.length)
@@ -84,10 +95,12 @@ function checked(categories: readonly string[], given: readonly Series[], rest: 
     return { name, shares: wholePoints(shares) }
   })
   const remainder = waffles.some(({ shares }) => shares !== null && sum(shares) < fixedFacts.percentPerWhole)
-  if (categories.length + (remainder ? 1 : 0) > rules.colours)
-    throw new BlockPropertyError(
+  const colours = categories.length + (remainder ? 1 : 0)
+  if (colours > rules.colours)
+    advise(
       "categories",
-      `waffle: draw at most ${String(rules.colours)} colours counting the empty cells; group the smallest categories as Other`,
+      "block-count",
+      `${String(colours)} colours, counting the empty cells, are more than the ${String(rules.colours)} that read well. Group the smallest categories as Other.`,
     )
   if (rest !== "" && !remainder)
     throw new BlockPropertyError(
@@ -95,9 +108,10 @@ function checked(categories: readonly string[], given: readonly Series[], rest: 
       'waffle: rest names the empty cells, but no waffle has any. Set rest to "", or give shares that leave cells empty',
     )
   if (note === "" && waffles.some(({ shares }) => shares === null))
-    throw new BlockPropertyError(
+    advise(
       "note",
-      "waffle: say in note why a waffle has no data; its grid is drawn blank under No data",
+      "block-form",
+      "A waffle has no data, and its grid is blank under No data. Say in note why it is missing.",
     )
   const rounded = given.some(([, values]) => values.some((value) => value !== null && !Number.isInteger(value)))
   return {
@@ -165,6 +179,7 @@ export const waffle = defineBlock({
   layout: "grid",
   minimum: ({ waffles }, form) => {
     const count = waffles.length
+    if (count > rules.waffles) return { w: "{layout.region.body.w}" }
     return { w: minimumWidths[formFor(count, form)][count - 2] ?? "{sizing.waffle.minimum.w}" }
   },
 
@@ -173,8 +188,8 @@ export const waffle = defineBlock({
     subtitle: text("UK homes that can get full-fibre broadband, by type of area, 2026, % of homes", subtitleMeaning),
     categories: names(
       ["Full fibre"],
-      { min: 1, max: rules.colours },
-      "category names in fill order, the one the title is about first",
+      { min: 1, max: rules.shades },
+      "category names in fill order, up to three reading best, the one the title is about first",
     ),
     rest: text("", 'text naming the empty cells in the key, such as "Not vaccinated", or "" to leave them out'),
     waffles: {
@@ -186,7 +201,7 @@ export const waffle = defineBlock({
         ],
         { min: 1, max: rules.side },
       ),
-      type: "a list of 1 to 4 [name, shares] waffles with different names: name is written under the grid, shares one percentage from 0 to 100 per category in the categories' order, or null for every share when there is no data",
+      type: `a list of up to ${String(rules.side)} [name, shares] waffles with different names, 1 to 4 reading best: name is written under the grid, shares one percentage from 0 to 100 per category in the categories' order, or null for every share when there is no data`,
     },
     focus: text(
       "Rural areas",

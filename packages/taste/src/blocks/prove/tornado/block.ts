@@ -1,4 +1,4 @@
-import { BlockPropertyError, filled, keysOf, reference, series, text, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, filled, keysOf, reference, series, text, counts } from "../../../tree/index.js"
 import type { Child } from "../../../tree/index.js"
 import { digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -13,7 +13,7 @@ import {
 } from "../../../families/plots/index.js"
 import { sourceProperty } from "../../../families/charts/index.js"
 
-const rules = counts({ fewest: 2, most: 6, fields: 4 })
+const rules = counts({ fewest: 2, most: 6, listed: 64, fields: 4 })
 const half = 1 / 2
 const advice =
   "Keep the assumptions that drive the outcome and move extra assumptions to a table. Use scenario comparison when several inputs change together."
@@ -49,8 +49,8 @@ export const tornado = defineBlock({
         ["Ticket price", [90, 110, 32, 68]],
         ["Maintenance cost", [85, 115, 60, 40]],
       ],
-      { min: rules.fewest, max: 64 },
-      "2 to 6 [input name, [lower input, higher input, lower-input outcome, higher-input outcome]] rows; null for a missing value",
+      { min: 1, max: rules.listed },
+      "2 to 6 reading best, [input name, [lower input, higher input, lower-input outcome, higher-input outcome]] rows; null for a missing value",
     ),
     inputSuffix: text("%", "text after each tested input value; use a space first if needed"),
     suffix: text("", suffixMeaning),
@@ -62,7 +62,17 @@ export const tornado = defineBlock({
     if (baseline === null)
       throw new BlockPropertyError("baseline", "tornado: supply the base-case outcome before drawing the chart.")
     if (assumptions.length > rules.most)
-      throw new BlockPropertyError("assumptions", `tornado: show at most six assumptions. ${advice}`)
+      advise(
+        "assumptions",
+        "block-count",
+        `${String(assumptions.length)} assumptions are more than the ${String(rules.most)} a tornado reads well with. ${advice}`,
+      )
+    if (assumptions.length < rules.fewest)
+      advise(
+        "assumptions",
+        "block-count",
+        "A tornado ranks 2 assumptions or more, and this one has 1. Add the other inputs, or state its effect in a sentence.",
+      )
     const keys = keysOf(assumptions.map(([name]) => name))
     const rows = assumptions
       .map(([name, values], at) => {

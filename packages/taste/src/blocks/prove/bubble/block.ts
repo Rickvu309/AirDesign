@@ -1,4 +1,4 @@
-import { BlockPropertyError, filled, names, text, keysOf, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, filled, names, plotLimit, text, keysOf, counts } from "../../../tree/index.js"
 import { sized, type Sized } from "../../../plotted-property.js"
 import type { Child } from "../../../tree/index.js"
 import { niceTicks } from "../../../tree/index.js"
@@ -7,7 +7,7 @@ import { defineBlock } from "../../../families/kit/index.js"
 import { measuresChart, measuresPlot, type Placed } from "../../../families/plots/index.js"
 import { sourceProperty } from "../../../families/charts/index.js"
 
-const rules = counts({ least: 3, most: 500, named: 12 })
+const rules = counts({ least: 3, most: 500, named: 12, listed: 60 })
 
 type Bubble = Placed & { readonly size: number | null }
 
@@ -25,27 +25,32 @@ export const bubble = defineBlock({
     across: filled("Revenue growth, % a year", "the measure across, with its unit"),
     up: filled("Operating margin, %", "the measure up, with its unit"),
     size: filled("revenue, $M", "the measure shown by bubble area, with its unit"),
-    items: sized(
-      [
-        ["Cloud", 14, 22, 420],
-        ["Devices", 2, 9, 380],
-        ["Licences", 3.5, 34, 300],
-        ["Analytics", 9, 18, 260],
-        ["Consulting", 5, 12, 210],
-        ["Security", 11, 31, 180],
-        ["Payments", 6, 27, 140],
-        ["Support", 7, 15, 120],
-        ["Marketplace", 12, 5, 60],
-        ["Training", 4, 8, 40],
-      ],
-      { min: rules.least, max: rules.most },
-    ),
-    named: names(
-      ["Cloud", "Devices"],
-      { min: 0, max: rules.named },
-      "names of the items the message is about, drawn in colour and named beside their bubbles",
-    ),
-    peerLabels: names([], { min: 0, max: rules.named }, "names to label without highlighting their bubbles"),
+    items: {
+      ...sized(
+        [
+          ["Cloud", 14, 22, 420],
+          ["Devices", 2, 9, 380],
+          ["Licences", 3.5, 34, 300],
+          ["Analytics", 9, 18, 260],
+          ["Consulting", 5, 12, 210],
+          ["Security", 11, 31, 180],
+          ["Payments", 6, 27, 140],
+          ["Support", 7, 15, 120],
+          ["Marketplace", 12, 5, 60],
+          ["Training", 4, 8, 40],
+        ],
+        { min: 1, max: rules.most },
+      ),
+      type: `a list of up to ${String(rules.most)} [name, x, y, size] items with different names, ${String(rules.least)} or more reading best, numbers or null when unknown${plotLimit}`,
+    },
+    named: {
+      ...names(["Cloud", "Devices"], { min: 0, max: rules.listed }),
+      type: `a list of names of the items the message is about, drawn in colour and named beside their bubbles, up to ${String(rules.named)} reading best`,
+    },
+    peerLabels: {
+      ...names([], { min: 0, max: rules.listed }),
+      type: `a list of names to label without highlighting their bubbles, up to ${String(rules.named)} reading best`,
+    },
     note: text(
       "",
       'text under the chart naming items left off or drawn hollow for a missing measure, such as "Training: revenue not yet reported"; needed when a value is null',
@@ -58,6 +63,12 @@ export const bubble = defineBlock({
       const unknown = selected.find((name) => !items.some(([each]) => each === name))
       if (unknown !== undefined)
         throw new BlockPropertyError(field, `bubble: ${field} lists ${JSON.stringify(unknown)}, which is not an item`)
+      if (selected.length > rules.named)
+        advise(
+          field,
+          "block-count",
+          `${String(selected.length)} labelled items are more than the ${String(rules.named)} a bubble chart reads well with. Name only the items the message is about.`,
+        )
     }
     const [signed, , , below] = items.find(([, , , value]) => value !== null && value < 0) ?? []
     if (signed !== undefined)
@@ -65,26 +76,30 @@ export const bubble = defineBlock({
         "items",
         `bubble: ${JSON.stringify(signed)} has a size of ${String(below)}, and area cannot show a signed measure. Put the signed measure on an axis, or use colour.`,
       )
-    if (note === "" && items.some((item) => item.slice(1).includes(null)))
-      throw new BlockPropertyError(
+    if (note === "" && items.some(([, x, y]) => x === null || y === null))
+      throw new BlockPropertyError("note", "bubble: say in note which items are left off for a missing position")
+    if (note === "" && items.some(([, , , value]) => value === null))
+      advise(
         "note",
-        "bubble: say in note which items are left off or drawn hollow for a missing measure",
+        "block-form",
+        "an item with no size is drawn hollow without a reason. Say in note which measure is missing and why.",
       )
     const keys = keysOf(items.map(([name]) => name))
     const known: readonly Bubble[] = items.flatMap(([name, x, y, value]: Sized, at) =>
       x === null || y === null ? [] : [{ name, x, y, size: value, key: keys[at]! }],
     )
-    if (known.length < rules.least)
-      throw new BlockPropertyError(
+    if (known.length > 0 && known.length < rules.least)
+      advise(
         "items",
-        `bubble: ${String(known.length)} items have both positions and a pattern needs ${String(rules.least)}; compare them in the comparison block with the three measures as rows`,
+        "block-count",
+        `${String(known.length)} placed ${known.length === 1 ? "item is" : "items are"} fewer than the ${String(rules.least)} a pattern needs. Compare the items in the comparison block with the three measures as rows.`,
       )
     const sizes = known.flatMap(({ size: value }) => (value === null ? [] : [value]))
     const largest = Math.max(0, ...sizes)
     if (largest === 0)
       throw new BlockPropertyError(
         "items",
-        "bubble: give at least one item a size above zero, or use the scatter block",
+        "bubble: give at least one item both positions and a size above zero, or use the scatter block",
       )
     const ceiling = largest / kit.number("{layout.region.bubble.largestShare}")
     const leastShare = kit.number("{layout.region.bubble.leastShare}")

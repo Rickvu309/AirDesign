@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import { accent, bottom, centre, drawn, right } from "../../../testing/drawn-chart.js"
+import { notesOf } from "../../../tree/index.js"
 
 const muted = { kind: "solid", color: { var: "text" } }
 const revenue = [
@@ -38,9 +39,6 @@ describe("the column block", () => {
     expect(chart.text("Change").chars).toBe("CAGR 19%")
     expect(bottom(chart.at("Change"))).toBeLessThanOrEqual(bracket.y)
     expect(chart.problems()).toEqual([])
-    expect(() => drawn("column", { variant: "grouped", change: "+5%" })).toThrow(
-      /column: the change bracket draws on the single variant/,
-    )
   })
 
   it("draws a column that dwarfs the rest at its true height, never breaking the axis by itself", () => {
@@ -74,9 +72,6 @@ describe("the column block", () => {
       /column: change says "\+50%" but the data run from 31 to 52: \+68%, CAGR 19%/,
     )
     expect(() => drawn("column", { rows: revenue, change: "−68%" })).toThrow(/column: change says "−68%"/)
-    expect(() => drawn("column", { rows: [["2024", 52]], change: "Growth" })).toThrow(
-      /column: the change bracket needs two columns or more/,
-    )
   })
 
   it("binds a CAGR figure to the CAGR, counts only the periods with values, and reads years in words as words", () => {
@@ -130,5 +125,20 @@ describe("the column block", () => {
     expect(() => drawn("column", { rows: shares, suffix: "%", change: "+3.2%" })).toThrow(
       /column: change says "\+3.2%"/,
     )
+  })
+
+  it("notes a change bracket it cannot place and draws the columns without it", () => {
+    expect(notesOf(() => drawn("column", {}))).toEqual([])
+    for (const [props, words] of [
+      [{ variant: "grouped", change: "+5%" }, "only on the single variant"],
+      [{ rows: [["2024", 52]], change: "Growth" }, "needs two columns with values"],
+    ] as const) {
+      let chart: ReturnType<typeof drawn> | undefined
+      expect(notesOf(() => (chart = drawn("column", props)))).toEqual([
+        { field: "change", code: "block-form", note: expect.stringContaining(words) },
+      ])
+      expect(chart!.has("Change bracket")).toBe(false)
+      expect(chart!.problems()).toEqual([])
+    }
   })
 })

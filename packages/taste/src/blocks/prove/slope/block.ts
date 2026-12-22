@@ -1,4 +1,5 @@
 import {
+  advise,
   BlockPropertyError,
   type Emphasis,
   names,
@@ -21,7 +22,7 @@ import {
 import { defineBlock } from "../../../families/kit/index.js"
 import { sourceProperty } from "../../../families/charts/index.js"
 
-const rules = counts({ most: 15, lit: 4 })
+const rules = counts({ fewest: 2, most: 15, listed: 40, lit: 4 })
 const rooms = {
   regular: "{layout.region.slope.regular.labelRoomShare}",
   spread: "{layout.region.slope.spread.labelRoomShare}",
@@ -112,18 +113,18 @@ export const slope = defineBlock({
         ["Chat", [48, 69]],
         ["Phone", [70, 66]],
       ],
-      { min: 2, max: rules.most },
-      `a list of 2 to ${String(rules.most)} [name, [start, end]] lines with different names, null for a missing value`,
+      { min: 1, max: rules.listed },
+      `a list of up to ${String(rules.listed)} [name, [start, end]] lines with different names, ${String(rules.fewest)} to ${String(rules.most)} reading best, null for a missing value`,
     ),
     focus: names(
       ["App", "Branch"],
-      { min: 0, max: rules.lit },
-      "names of the lines the title is about, drawn in colour; with more than four lines the others are grey",
+      { min: 0, max: rules.listed },
+      "names of the lines the title is about, at most four reading best, drawn in colour; with more than four lines the others are grey",
     ),
     suffix: text("%", suffixMeaning),
     note: text(
       "",
-      'text under the chart saying why a value is missing, such as "Chat: launched 2024"; needed when a value is null',
+      'text under the chart saying why a value is missing, such as "Chat: launched 2024"; give it when a value is null',
     ),
     source: sourceProperty,
   },
@@ -138,7 +139,11 @@ export const slope = defineBlock({
     if (given.some(([, values]) => values.every((value) => value === null)))
       throw new BlockPropertyError("rows", "slope: give each line at least one value, or leave the line out")
     if (note === "" && given.some(([, values]) => values.includes(null)))
-      throw new BlockPropertyError("note", "slope: say in note why a value is missing")
+      advise(
+        "note",
+        "block-form",
+        "A line has no value at one end, and the chart prints n/a. Say in note why it is missing.",
+      )
     const unknown = focus.find((name) => !given.some(([each]) => each === name))
     if (unknown !== undefined)
       throw new BlockPropertyError(
@@ -146,9 +151,28 @@ export const slope = defineBlock({
         `slope: focus names ${JSON.stringify(unknown)}, which is not a line; use one of ${given.map(([name]) => JSON.stringify(name)).join(", ")}`,
       )
     if (given.length > rules.lit && focus.length === 0)
-      throw new BlockPropertyError(
+      advise(
         "focus",
-        `slope: with more than ${String(rules.lit)} lines, name in focus the lines the title is about so the rest can be grey`,
+        "block-form",
+        `${String(given.length)} lines in one colour are hard to tell apart. Name in focus the lines the title is about, so the rest turn grey.`,
+      )
+    if (focus.length > rules.lit)
+      advise(
+        "focus",
+        "block-count",
+        `${String(focus.length)} lines in focus are more than the ${String(rules.lit)} that stand out. Name only the lines the title is about.`,
+      )
+    if (given.length < rules.fewest)
+      advise(
+        "rows",
+        "block-count",
+        "A slope chart reads best with 2 lines or more, and this one has 1. Add lines to compare, or show the change with the kpi block.",
+      )
+    if (given.length > rules.most)
+      advise(
+        "rows",
+        "block-count",
+        `${String(given.length)} lines are more than the ${String(rules.most)} a slope chart reads well with. Keep the lines the title is about, or show the change as a dot plot.`,
       )
     const keys = keysOf(given.map(([name]) => name))
     const values = given.flatMap(([, each]) => each.flatMap((value) => (value === null ? [] : [value])))
@@ -169,7 +193,8 @@ export const slope = defineBlock({
     const right = spread([...finishes, ...lonely(1)], room, low, high)
     const placed = [...left.values(), ...right.values()]
     const bottom = Math.min(low, ...placed)
-    const top = Math.max(high, ...placed)
+    const highest = Math.max(high, ...placed)
+    const top = highest > bottom ? highest : bottom + 1
     const down = (value: number) => (top - value) / (top - bottom)
     const light = ({ at }: End) => lightOf(given[at]![0])
     const printed = (value: number) => shown(value, digits, suffix)
@@ -230,7 +255,7 @@ export const slope = defineBlock({
         {
           sizing: { w: "fill", h: "fill" },
           x: { kind: "linear", min: 0, max: 1 },
-          y: { kind: "linear", min: bottom, max: top > bottom ? top : bottom + 1 },
+          y: { kind: "linear", min: bottom, max: top },
         },
         [
           ...keysOf(ends).map((key, at) =>

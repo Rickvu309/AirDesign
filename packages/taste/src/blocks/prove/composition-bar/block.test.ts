@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest"
 import { formats, style, variablesOf } from "../../../index.js"
 
 import { accent, centre, drawn, middle, right } from "../../../testing/drawn-chart.js"
+import { notesOf } from "../../../tree/index.js"
 
 const least = Number(variablesOf(style("consulting")!.theme, formats[0]!.size)["sizing.compositionBar.minimum.w"])
 const tasks = ["Checkout", "Stocking shelves", "Helping customers", "Other"]
@@ -149,16 +150,10 @@ describe("the composition bar block", () => {
       }
   })
 
-  it("refuses six parts with no focus and seven parts, shares that are not one whole and a missing share", () => {
-    const six = ["A", "B", "C", "D", "E", "F"].map((name) => [name, 100 / 6])
-    expect(() => drawn("composition-bar", { parts: six, focus: "" })).toThrow(
-      /composition-bar: give 2 to 5 parts; name the part the title is about as focus to show six/,
+  it("refuses one part, shares that are not one whole and a missing share", () => {
+    expect(() => drawn("composition-bar", { parts: [["All", 100]], focus: "" })).toThrow(
+      /composition-bar: give 2 or more parts; one part/,
     )
-    expect(() =>
-      drawn("composition-bar", { parts: six.slice(0, 5).map(([name]) => [name, 20]), focus: "" }),
-    ).not.toThrow()
-    const seven = ["A", "B", "C", "D", "E", "F", "G"].map((name, at) => [name, at === 0 ? 40 : 10])
-    expect(() => drawn("composition-bar", { parts: seven, focus: "A" })).toThrow(/composition-bar: give 2 to 6 parts/)
     expect(() =>
       drawn("composition-bar", {
         parts: [
@@ -177,5 +172,40 @@ describe("the composition bar block", () => {
         focus: "",
       }),
     ).toThrow(/name an unknown share "Not stated"/)
+  })
+
+  it("notes more parts than read well, and draws them in shades that alternate", () => {
+    const split = (count: number) =>
+      Array.from({ length: count }, (_, at) => [
+        `Part ${String(at + 1)}`,
+        Math.floor(100 / count) + (at < 100 % count ? 1 : 0),
+      ])
+    expect(notesOf(() => drawn("composition-bar", {}))).toEqual([])
+    expect(notesOf(() => drawn("composition-bar", { parts: split(6), focus: "Part 3" }))).toEqual([])
+    for (const [count, focus, scale, words] of [
+      [6, "", "parts", "6 parts are more than the 5"],
+      [7, "Part 3", "parts", "7 parts are more than the 6"],
+      [12, "Part 3", "parts", "12 parts are more than the 6"],
+      [6, "", "ordered", "6 parts are more than the 5 shades"],
+      [10, "", "ordered", "10 parts are more than the 5 shades"],
+    ] as const) {
+      const parts = split(count)
+      let chart: ReturnType<typeof drawn> | undefined
+      expect(
+        notesOf(() => (chart = drawn("composition-bar", { parts, focus, scale, order: "given" }))),
+        words,
+      ).toEqual([{ field: "parts", code: "block-count", note: expect.stringContaining(words) }])
+      expect(chart!.problems(), words).toEqual([])
+      const shades = parts.map(([name]) =>
+        JSON.stringify([chart!.fill(`Segment: ${String(name)}`), chart!.opacity(`Segment: ${String(name)}`)]),
+      )
+      expect(
+        shades.every((shade, k) => k === 0 || shade !== shades[k - 1]),
+        words,
+      ).toBe(true)
+    }
+    const many = drawn("composition-bar", { parts: split(14), focus: "Part 3" }, "consulting", 760)
+    expect(split(14).every(([name]) => many.has(`Name: ${String(name)}`))).toBe(true)
+    expect(many.problems()).toEqual([])
   })
 })

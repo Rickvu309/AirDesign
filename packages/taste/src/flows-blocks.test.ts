@@ -39,24 +39,6 @@ describe("sankey", () => {
     ).toMatch(/next stage/)
   })
 
-  it("refuses ribbons whose start and end orders would cross", () => {
-    const nodes = [
-      { stage: "Source", name: "A" },
-      { stage: "Source", name: "B" },
-      { stage: "Use", name: "C" },
-      { stage: "Use", name: "D" },
-    ]
-    expect(
-      refusal("sankey", {
-        stages: ["Source", "Use"],
-        nodes,
-        flows: [
-          { from: "A", to: "D", amount: "1" },
-          { from: "B", to: "C", amount: "1" },
-        ],
-      }).message,
-    ).toMatch(/cross/)
-  })
   it("fits four stages in a wide slide and asks to split them in 4:3", () => {
     const stages = ["Supply", "Transfer", "Delivery", "Use"]
     const nodes = stages.map((stage) => ({ stage, name: `${stage} node` }))
@@ -195,7 +177,7 @@ describe("radar", () => {
     expect(refusal("radar", { criteria: ["A", "B", "C"], profiles: [["Plant", [0, 50, 101]]] }).message).toMatch(
       /scale/,
     )
-    expect(refusal("radar", { criteria: Array.from({ length: 9 }, (_, at) => `Criterion ${at}`) }).message).toMatch(
+    expect(refusal("radar", { criteria: Array.from({ length: 13 }, (_, at) => `Criterion ${at}`) }).message).toMatch(
       /aligned bars or a dot plot/,
     )
     expect(
@@ -235,7 +217,7 @@ describe("pictogram", () => {
 
   it("refuses parts of an icon and denominators above the cap", () => {
     expect(refusal("pictogram", { groups: [["Clinic", [23.5]]] }).message).toMatch(/whole count/)
-    expect(refusal("pictogram", { denominator: 101 }).message).toMatch(/bar or value label/)
+    expect(refusal("pictogram", { denominator: 241 }).message).toMatch(/bar or value label/)
   })
 
   it("uses the same unit marks in the key when the outcome names need more room", () => {

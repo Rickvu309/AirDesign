@@ -1,4 +1,15 @@
-import { BlockPropertyError, choice, names, pick, type Row, series, text, keysOf } from "../../../tree/index.js"
+import {
+  advise,
+  BlockPropertyError,
+  choice,
+  counts,
+  names,
+  pick,
+  type Row,
+  series,
+  text,
+  keysOf,
+} from "../../../tree/index.js"
 import { niceTicks } from "../../../tree/index.js"
 import {
   chartFrame,
@@ -22,6 +33,8 @@ import { defineBlock } from "../../../families/kit/index.js"
 import { sourceProperty } from "../../../families/charts/index.js"
 import { plotFrame } from "../../../tree/index.js"
 
+const rules = counts({ leastPeriods: 2, fewest: 6, most: 120, series: 4, seriesListed: 12 })
+
 export const line = defineBlock({
   name: "line",
   evidence: ["One or more measures across many periods"],
@@ -34,13 +47,17 @@ export const line = defineBlock({
   props: {
     title: text("Pilot stores convert 1.2 points more than control since the pilot", titleMeaning),
     subtitle: text("Store conversion rate by week, pilot and control stores, W1–W8, %", subtitleMeaning),
-    periods: names(["W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8"], { min: 6, max: 120 }),
+    periods: names(
+      ["W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8"],
+      { min: rules.leastPeriods, max: rules.most },
+      `different names in time order, ${String(rules.fewest)} or more reading best`,
+    ),
     series: series(
       [
         ["Pilot stores", [3.1, 3.0, 3.2, 3.9, 4.2, 4.3, 4.4, 4.5]],
         ["Control stores", [3.0, 3.1, 3.1, 3.2, 3.3, 3.2, 3.3, 3.3]],
       ],
-      { min: 1, max: 4 },
+      { min: 1, max: rules.seriesListed },
     ),
     focus: pick(
       'the series the title is about, lit in the accent; leave it out to light the first series, or give "" to paint every line in the accent',
@@ -89,6 +106,18 @@ export const line = defineBlock({
       throw new BlockPropertyError(
         "markerLabel",
         "line: markerLabel names what began at the marker; give the marker period too",
+      )
+    if (periods.length < rules.fewest)
+      advise(
+        "periods",
+        "block-count",
+        `${String(periods.length)} periods are fewer than the ${String(rules.fewest)} a line reads well with. Add earlier periods, or compare them in a column block.`,
+      )
+    if (given.length > rules.series)
+      advise(
+        "series",
+        "block-count",
+        `${String(given.length)} series are more than the ${String(rules.series)} a line chart reads well with. Keep the ones the title compares, or give each its own panel in small multiples.`,
       )
     const ends: readonly Row[] = given.map(([name, values]) => [name, values[lastOf(values)]!])
     const emphasis = lit("line", ends, focus, "first")

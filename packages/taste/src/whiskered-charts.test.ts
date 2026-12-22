@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, rebuildOf, styles } from "./index.js"
+import { notesOf } from "./tree/index.js"
 
 const deck = { theme: styles[0]!.theme, size: formats[0]!.size }
 
@@ -57,9 +58,11 @@ describe("box plots", () => {
     }
   })
 
-  it("rejects more than eight groups with an alternative", () => {
+  it("notes more than eight groups with an alternative", () => {
     const groups = Array.from({ length: 9 }, (_, at) => [`Process ${String(at)}`, [9, 12, 14, 16, 21], []])
-    expect(() => block("box-plot", { groups }, deck)).toThrow(/at most eight.*small multiples/i)
+    expect(notesOf(() => block("box-plot", { groups }, deck))).toEqual([
+      { field: "groups", code: "block-count", note: expect.stringMatching(/more than the 8.*small multiples/i) },
+    ])
   })
 })
 

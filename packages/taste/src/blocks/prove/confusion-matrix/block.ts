@@ -1,4 +1,4 @@
-import { BlockPropertyError, filled, list, names, reference, text, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, filled, list, names, reference, text, counts } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { rampFill, rampSteps } from "../../../tree/index.js"
@@ -7,14 +7,23 @@ import { defineBlock } from "../../../families/kit/index.js"
 import { heatReading } from "../../../families/tables/index.js"
 import { none, ruledGrid, stacked, type RuledRow } from "../../../families/tables/index.js"
 
-const rules = counts({ fewest: 2, regular: 3, most: 5, maxCount: 9_999_999 })
+const rules = counts({ fewest: 2, regular: 3, most: 5, listed: 14, maxCount: 9_999_999 })
 const advice = "Use a table of the most common errors or show a smaller matrix and name the subset."
 const integer = new Intl.NumberFormat("en-US")
 const stub = "{sizing.confusionMatrix.stub.w}"
 const headPadding = { ...none, t: "{space.075}", b: "{space.075}" } as const
 const origin = { x: 0, y: 0, rotation: 0, flipH: false, flipV: false } as const
 
-function slot(name: string, row: number, col: number, w: `{${string}}`, child: Child, h?: `{${string}}`): LayoutFrame {
+const compact = "{sizing.confusionMatrix.compact}"
+
+function slot(
+  name: string,
+  row: number,
+  col: number,
+  w: `{${string}}`,
+  child: Child,
+  h?: number | `{${string}}`,
+): LayoutFrame {
   return {
     type: "frame",
     name,
@@ -42,12 +51,18 @@ export const confusionMatrix = defineBlock({
   guidance:
     "Name the dataset and evaluation split in the subtitle. Each class appears in the same order down the rows (actual) and across the columns (predicted). Give a whole count for every intersection, including zero. Use null for an unreported count. Keep class names short and distinct.",
   layout: "grid",
-  minimum: ({ classes }) =>
+  minimum: ({ classes }, _form, kit) =>
     classes.length > rules.regular
       ? {
-          w: "{sizing.confusionMatrix.w}",
+          w:
+            classes.length > rules.most
+              ? Math.max(
+                  kit.number("{sizing.confusionMatrix.w}"),
+                  kit.number(stub) + classes.length * kit.number(compact),
+                )
+              : "{sizing.confusionMatrix.w}",
           h:
-            classes.length === rules.most
+            classes.length >= rules.most
               ? "{sizing.confusionMatrix.minimum.fiveClasses.h}"
               : "{sizing.confusionMatrix.minimum.fourClasses.h}",
         }
@@ -57,17 +72,17 @@ export const confusionMatrix = defineBlock({
     subtitle: filled("US support test set, 2,400 held-out tickets, 2025", "the dataset, evaluation split and period"),
     classes: names(
       ["Billing", "Returns", "Shipping"],
-      { min: rules.fewest, max: rules.most },
-      `short, distinct class names. ${advice}`,
+      { min: rules.fewest, max: rules.listed },
+      `short, distinct class names, up to ${String(rules.most)} reading best. ${advice}`,
     ),
     counts: list(
-      list(reference(null, "a nonnegative whole count, or null for unreported"), [], rules.most),
+      list(reference(null, "a nonnegative whole count, or null for unreported"), [], rules.listed),
       [
         [780, 20, 0],
         [12, 720, 68],
         [9, 141, 650],
       ],
-      rules.most,
+      rules.listed,
       `one row of counts per actual class, in class order. ${advice}`,
     ),
   },
@@ -82,8 +97,15 @@ export const confusionMatrix = defineBlock({
         "counts",
         `Use nonnegative whole counts up to ${integer.format(rules.maxCount)}, or null for unreported. ${advice}`,
       )
-    const size: `{${string}}` =
-      classes.length > rules.regular ? "{sizing.confusionMatrix.compact}" : "{sizing.confusionMatrix.cell}"
+    if (classes.length > rules.most)
+      advise(
+        "classes",
+        "block-count",
+        `${String(classes.length)} classes are more than the ${String(rules.most)} a confusion matrix reads well with. ${advice}`,
+      )
+    const crowded = classes.length > rules.most
+    const size: `{${string}}` = classes.length > rules.regular ? compact : "{sizing.confusionMatrix.cell}"
+    const height = crowded ? (kit.number(compact) * rules.most) / classes.length : size
     const maxCount = Math.max(0, ...observed)
     const topError = Math.max(
       0,
@@ -125,12 +147,12 @@ export const confusionMatrix = defineBlock({
         key: label,
         kind: "body",
         cells: (row) => [
-          slot(`Actual slot: ${label}`, row, 0, stub, axis(kit, `Actual: ${label}`, label), size),
+          slot(`Actual slot: ${label}`, row, 0, stub, axis(kit, `Actual: ${label}`, label), height),
           ...counts[at]!.map((count, col): LayoutFrame => ({
             type: "frame",
             name: `Tile: ${JSON.stringify([label, classes[col]])}`,
             props: {
-              box: { ...origin, w: size, h: size },
+              box: { ...origin, w: size, h: height },
               sizing: { w: "fixed", h: "fixed" },
               cell: { row, col: col + 1 },
               layout: {
@@ -161,7 +183,11 @@ export const confusionMatrix = defineBlock({
       type: "frame",
       name: "Confusion matrix",
       props: {
-        box: { ...origin, w: "{layout.region.confusionMatrix.w}", h: "{sizing.confusionMatrix.minimum.h}" },
+        box: {
+          ...origin,
+          w: crowded ? "{layout.region.body.w}" : "{layout.region.confusionMatrix.w}",
+          h: "{sizing.confusionMatrix.minimum.h}",
+        },
         sizing: { w: "fixed", h: "hug" },
         layout: { ...stacked, gap: "{space.100}" },
       },

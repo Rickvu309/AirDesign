@@ -2,6 +2,7 @@ import { beside, type Side } from "../../../parts/index.js"
 import { textBeside } from "../../../parts/index.js"
 
 import {
+  advise,
   BlockPropertyError,
   filled,
   keysOf,
@@ -28,7 +29,7 @@ import {
   type Segment,
 } from "./radar-labels.js"
 
-const rules = counts({ fewest: 3, most: 8, rings: 4 })
+const rules = counts({ fewest: 3, most: 8, listed: 12, rings: 4 })
 const unit = { kind: "linear", min: 0, max: 1 } as const
 const middle = 1 / 2
 const keyLine = [
@@ -129,8 +130,8 @@ export const radar = defineBlock({
     subtitle: text("Care pathway audit scores, East Wharf clinics, 2025", subtitleMeaning),
     criteria: names(
       ["Appointment access", "Intake", "Assessment", "Follow-up", "Referral closure", "Discharge"],
-      { min: rules.fewest, max: rules.most },
-      `different criteria in clockwise order. ${advice}`,
+      { min: rules.fewest, max: rules.listed },
+      `different criteria in clockwise order, up to ${String(rules.most)} reading best. ${advice}`,
     ),
     profiles: series(
       [
@@ -164,6 +165,13 @@ export const radar = defineBlock({
       throw new BlockPropertyError(
         "profiles",
         `radar: give ${JSON.stringify(unscored[0])} a score for at least one criterion, or leave it out`,
+      )
+
+    if (criteria.length > rules.most)
+      advise(
+        "criteria",
+        "block-count",
+        `${String(criteria.length)} criteria are more than the ${String(rules.most)} a radar reads well with. ${advice}`,
       )
 
     const missing = profiles.flatMap(([name, scores]) =>
