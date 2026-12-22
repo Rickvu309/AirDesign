@@ -3,6 +3,7 @@ import {
   accentBars,
   balloonProblems,
   BlockPropertyError,
+  blockNotes,
   figureProblems,
   headlineProblems,
   iconProblems,
@@ -408,6 +409,7 @@ async function checkedHere(
       ...stale.found,
       ...iconProblems(fold, slides),
       ...figureProblems(fold, slides),
+      ...blockNotes(fold, slides),
       ...soundProblems(fold, slides),
       ...balloonProblems(fold, slides),
     ])

@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, blocks, formats, problemRules, styles } from "../../../index.js"
+import { notesOf } from "../../../tree/index.js"
 
 const estimate = doom.measureWith({})
 const neutral = styles.find(({ id }) => id === "neutral")!.theme
@@ -98,16 +99,44 @@ describe("the quote wall", () => {
     expect(photo.box.x).toBeLessThan(layers.get("Quote: Person 1 quote")!.box.x)
   })
 
-  it("refuses too few or too many quotes, an unattributed or long quote, and photos for some speakers only", () => {
-    expect(refusal({ quotes: voices(2) })).toMatch(/three quotes or more/)
-    expect(refusal({ quotes: voices(10) })).toMatch(/too many to read/)
+  it("refuses an unattributed quote and a photo without a name", () => {
     expect(refusal({ quotes: [...voices(2), { words: "Said by nobody at all." }] })).toMatch(/name who said quote 3/)
-    expect(refusal({ quotes: [...voices(2), { words: "word ".repeat(34), role: "Driver" }] })).toMatch(/34 words/)
-    expect(
-      refusal({
-        quotes: [...voices(2), { words: "With a face.", person: "Sam Okafor", role: "Driver", picture: face }],
-      }),
-    ).toMatch(/every quote a photo/)
     expect(refusal({ quotes: [...voices(2, { picture: face })].concat(voices(1)) })).toMatch(/needs the name/)
+  })
+
+  it("notes too few or too many quotes, a long quote and photos for some speakers only, and draws them", () => {
+    expect(notesOf(() => drawn({}))).toEqual([])
+    const wall = (props: object) => {
+      let made: ReturnType<typeof drawn> | undefined
+      const notes = notesOf(() => (made = drawn(props)))
+      return { notes, problems: made!.problems, layers: made!.layers }
+    }
+    for (const count of [1, 2]) {
+      const thin = wall({ quotes: voices(count) })
+      expect(thin.notes).toEqual([
+        { field: "quotes", code: "block-count", note: expect.stringContaining("three or more") },
+      ])
+      expect(thin.problems).toEqual([])
+    }
+    const short = (count: number) => voices(count, { words: "Too slow at the gate." })
+    for (const count of [10, 12]) {
+      const full = wall({ quotes: short(count) })
+      expect(full.notes).toEqual([
+        { field: "quotes", code: "block-count", note: expect.stringContaining(`${String(count)} quotes`) },
+      ])
+      expect(full.problems, String(count)).toEqual([])
+      expect([...full.layers.keys()].filter((name) => name.endsWith(" quote"))).toHaveLength(count)
+    }
+    expect(refusal({ quotes: voices(12) })).toMatch(/needs \d+ px of height/)
+    const long = wall({ quotes: [...voices(2), { words: "word ".repeat(34), role: "Driver" }] })
+    expect(long.notes).toEqual([
+      { field: "quotes.2.words", code: "block-words", note: expect.stringContaining("34 words") },
+    ])
+    expect(long.problems).toEqual([])
+    const mixed = wall({
+      quotes: [...voices(2), { words: "With a face.", person: "Sam Okafor", role: "Driver", picture: face }],
+    })
+    expect(mixed.notes).toEqual([{ field: "quotes", code: "block-form", note: expect.stringContaining("photo") }])
+    expect(mixed.problems).toEqual([])
   })
 })

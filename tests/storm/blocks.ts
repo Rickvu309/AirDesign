@@ -40,6 +40,7 @@ const catalogue: Readonly<Record<string, (choice: number) => Readonly<Record<str
     figures: figures
       .slice(0, 1 + (choice % figures.length))
       .map((figure, at) => ({ figure, label: `Figure ${String(at + 1)} of set ${String(choice % 5)}` })),
+    focus: choice % figures.length < 2 ? "No such figure" : "",
   }),
 }
 

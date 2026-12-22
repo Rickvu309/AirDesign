@@ -3,9 +3,9 @@ enforce_folder_privacy: true
 public:
   runtime: [index.ts]
   testing: [testing.ts]
-max_public_names: 145
+max_public_names: 150
 max_lines: 1830
-layout: ["*.ts"]
+layout: ["*.ts", "block-notes.rule.md"]
 door:
   index.ts:
     block-props.ts:
@@ -82,6 +82,7 @@ door:
         plotPart,
         rowFrame,
       ]
+    block-notes.ts: [BlockNote, BlockNoteCode, advise, blockNoteCodes, notesOf]
     bpmn-kinds.ts: [eventOf, processKinds]
     build-budget.ts:
       [

@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 
 import { block, blocks, formats, problemRules, style, styles, variablesOf } from "../../../index.js"
 import { problemsWithoutIcons } from "../../../testing/icons.js"
+import { notesOf } from "../../../tree/index.js"
 
 const estimate = doom.measureWith({})
 const { minimum, forms } = blocks().find(({ name }) => name === "stat-strip")!
@@ -199,20 +200,27 @@ describe("the stat strip", () => {
     expect(problemsWithoutIcons("stat-strip", withIcons)).toEqual([])
   })
 
-  it("refuses two figures toward the kpi and comparison blocks, and six or more toward five or a table", () => {
-    const two = refusal({ figures: withIcons.figures.slice(0, 2) })
-    expect(two).toMatchObject({ field: "figures" })
-    expect(two.message).toContain("kpi")
-    expect(two.message).toContain("comparison")
-    const six = refusal({
-      figures: [...withIcons.figures, ...withIcons.figures].map((each, at) => ({
-        ...each,
-        label: `${each.label} ${String(at)}`,
-      })),
-    })
-    expect(six).toMatchObject({ field: "figures" })
-    expect(six.message).toContain("at most five")
-    expect(six.message).toContain("table")
+  it("notes fewer than three or more than five figures toward kpi, comparison or a table, draws them, and refuses only what cannot fit", () => {
+    const figures = (count: number) =>
+      Array.from({ length: count }, (_, at) => ({
+        ...five.figures[at % five.figures.length]!,
+        label: `${five.figures[at % five.figures.length]!.label} ${String(at)}`,
+      }))
+    const [two] = notesOf(() => drawn({ figures: figures(2) }))
+    expect(two).toMatchObject({ field: "figures", code: "block-count" })
+    expect(two!.note).toContain("kpi")
+    expect(two!.note).toContain("comparison")
+    const [six] = notesOf(() => drawn({ figures: figures(6) }))
+    expect(six).toMatchObject({ field: "figures", code: "block-count" })
+    expect(six!.note).toContain("table")
+    expect(notesOf(() => drawn(five))).toEqual([])
+    for (const count of [1, 2, 6, 8, 9]) {
+      const strip = drawn({ figures: figures(count) })
+      expect(strip.facts.length, String(count)).toBe(count)
+      expect(strip.problems, String(count)).toEqual([])
+      expect(strip.spilling, String(count)).toEqual([])
+    }
+    expect(refusal({ figures: figures(12) })).toMatchObject({ field: "box", message: expect.stringMatching(/breaks/) })
   })
 
   it("draws the figures smaller in a box too narrow for the strip, keeping every layer's name", () => {

@@ -1,4 +1,4 @@
-import { BlockPropertyError, choice, pick, rows, text, keysOf, counts } from "../../../tree/index.js"
+import { advise, choice, pick, rows, text, keysOf, counts } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, plotFrame, rowFrame } from "../../../tree/index.js"
 import { shades } from "../../../parts/index.js"
 import { chartFrame, lit, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
@@ -71,13 +71,15 @@ export const pie = defineBlock({
   variants: ["donut", "pie"],
   build: ({ source, title, subtitle, parts: given, focus: chosen, order, variant, whole: centre }, kit) => {
     const { focus } = lit("pie", given, chosen, "largest")
-    const { parts, note } = wholeOf("pie", given, {
-      most: rules.most,
-      order,
-      other: "combine the smallest parts as Other, placed last",
-    })
+    const { parts, note } = wholeOf("pie", given, { order })
+    if (parts.length > rules.most)
+      advise(
+        "parts",
+        "block-count",
+        `${String(parts.length)} parts are more than the ${String(rules.most)} a pie reads well with. Combine the smallest parts as Other, placed last, or compare them in a bar block.`,
+      )
     if (similar(parts, kit.number("{layout.region.pie.dominantRatio}"), kit.number("{layout.region.pie.spreadRatio}")))
-      throw new BlockPropertyError("parts", "pie: the parts are of similar size; compare them in a bar block")
+      advise("parts", "block-form", "the parts are of similar size, which a pie hides. Compare them in a bar block.")
     const hole = variant === "donut" ? kit.number("{layout.region.pie.holeShare}") : 0
     const keys = keysOf(parts.map(({ name }) => name))
     const placed = parts.map((part, at) => ({ ...part, at, middle: (part.from + part.to) * half }))
@@ -119,7 +121,13 @@ export const pie = defineBlock({
           to,
           hole,
           emphasis: name === focus ? "emphasised" : "default",
-          shade: shades[unlit.findIndex((each) => each.at === at)] ?? "darkest",
+          shade:
+            shades[
+              Math.max(
+                0,
+                unlit.findIndex((each) => each.at === at),
+              ) % shades.length
+            ]!,
         }),
       ),
       ...placed.map(({ middle, at }): Child => ({

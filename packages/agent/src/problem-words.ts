@@ -1,6 +1,7 @@
 import * as doom from "@airdesign/doom"
 import {
   type AccentBar,
+  type BlockAdvisory,
   type BrandProblem,
   type FigureProblem,
   type PanelProblem,
@@ -36,6 +37,7 @@ export type Finding =
   | doom.PictureProblem
   | BrandProblem
   | FigureProblem
+  | BlockAdvisory
   | PanelProblem
   | IconProblem
   | LineProblem

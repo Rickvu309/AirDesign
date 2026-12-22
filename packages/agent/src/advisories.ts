@@ -1,4 +1,7 @@
+import { blockNoteCodes } from "@airdesign/taste"
+
 export const advisoryCodes: ReadonlySet<string> = new Set([
+  ...blockNoteCodes,
   "lone-word",
   "icon-off-style",
   "empty-band",

@@ -1,4 +1,4 @@
-import { aspect, BlockPropertyError, filled, picture, text, counts } from "../../../tree/index.js"
+import { advise, aspect, BlockPropertyError, filled, picture, text, counts } from "../../../tree/index.js"
 import { type Child, columnFrame, originBox, rowFrame } from "../../../tree/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -34,15 +34,17 @@ export const customerQuote = defineBlock({
   variants: [],
   build: ({ title, words, person, role, company, picture, logo, logoRatio }, kit) => {
     if (severalQuotes.test(words.trim()))
-      refuse(
+      advise(
         "words",
-        "one block holds one voice. Put several quotes in a quote wall, or one customer quote on each slide.",
+        "block-form",
+        "these words read as several quotes, and one customer quote holds one voice. Put several quotes in a quote wall, or one customer quote on each slide.",
       )
     const counted = words.split(/\s+/).filter((word) => /\p{L}|\p{N}/u.test(word)).length
     if (counted > quoteRules.mostWords)
-      refuse(
+      advise(
         "words",
-        `the quote has ${String(counted)} words. Cut it to the sentence that makes the point, at most ${String(quoteRules.mostWords)} words, with an ellipsis (…) for any gap.`,
+        "block-words",
+        `the quote has ${String(counted)} words, and one reads best at ${String(quoteRules.mostWords)} or fewer. Cut it to the sentence that makes the point, with an ellipsis (…) for any gap.`,
       )
     const named = person.trim() !== ""
     if (!named && picture !== "")
