@@ -121,6 +121,11 @@ describe("the KPI dashboard", () => {
       [{ periods: months, measures: three.slice(0, 2) }, "measures", "kpi-with-trend"],
       [{ periods: months, measures: many(9) }, "measures", "9 measures are more than the 8"],
       [{ periods: months, measures: many(10) }, "measures", "10 measures are more than the 8"],
+      [
+        { periods: months.slice(0, 2), measures: three.map((each) => ({ ...each, values: each.values.slice(0, 2) })) },
+        "periods",
+        "2 periods show a change, not a trend",
+      ],
       [{ periods: long, measures: weekly }, "periods", "96 periods are more than the 48"],
     ] as const) {
       let board: ReturnType<typeof drawn> | undefined

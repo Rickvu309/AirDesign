@@ -88,8 +88,8 @@ export const kpiDashboard = defineBlock({
         "Sep 2025",
         "Oct 2025",
       ],
-      { min: rules.trendPeriods, max: rules.periodsListed },
-      "different periods, oldest first, the same for every measure",
+      { min: 2, max: rules.periodsListed },
+      `different periods, oldest first, the same for every measure; ${String(rules.trendPeriods)} or more read best`,
     ),
     measures: measures(
       [
@@ -154,6 +154,12 @@ export const kpiDashboard = defineBlock({
         "measures",
         "block-count",
         `${String(given.length)} measures are more than the ${String(rules.most)} a dashboard reads well with. Keep those that need attention and list every measure as a row in a sparkline table, or split them by objective across two slides.`,
+      )
+    if (periods.length < rules.trendPeriods)
+      advise(
+        "periods",
+        "block-count",
+        `2 periods show a change, not a trend; a small trend reads best with ${String(rules.trendPeriods)} or more. Add earlier periods, or show the change in the kpi block.`,
       )
     if (periods.length > rules.periods)
       advise(

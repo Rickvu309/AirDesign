@@ -8,7 +8,7 @@ import { attentionKey, type History, readHistories } from "../../../families/plo
 import { type RuledRow, ruledGrid, stacked } from "../../../families/tables/index.js"
 import { sourceLine, sourceProperty } from "../../../families/charts/index.js"
 
-const rules = counts({ fewest: 3, most: 18, periods: 48, listedPeriods: 120 })
+const rules = counts({ fewest: 3, most: 18, trendPeriods: 3, periods: 48, listedPeriods: 120 })
 const atLeast = "≥ "
 const atMost = "≤ "
 const band = "{space.150}"
@@ -162,8 +162,8 @@ export const sparklineTable = defineBlock({
         "Sep 2025",
         "Oct 2025",
       ],
-      { min: 3, max: rules.listedPeriods },
-      `different periods, oldest first, the same for every measure; up to ${String(rules.periods)} read best`,
+      { min: 2, max: rules.listedPeriods },
+      `different periods, oldest first, the same for every measure; ${String(rules.trendPeriods)} to ${String(rules.periods)} read best`,
     ),
     measures: measures(
       [
@@ -231,6 +231,12 @@ export const sparklineTable = defineBlock({
         "measures",
         "block-count",
         `${String(given.length)} measures are more than the ${String(rules.most)} a table reads well with. Keep those that need attention and move the rest to a backup slide with the same columns.`,
+      )
+    if (periods.length < rules.trendPeriods)
+      advise(
+        "periods",
+        "block-count",
+        `2 periods show a change, not a trend; a trend line reads best with ${String(rules.trendPeriods)} or more. Add earlier periods, or show the change in a table.`,
       )
     if (periods.length > rules.periods)
       advise(
