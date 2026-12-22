@@ -15,6 +15,7 @@ export type Plan = {
   readonly kind: "run" | "noise"
   readonly task: string
   readonly taskHash: string
+  readonly model?: string
   readonly groups: readonly Group[]
   readonly runs: number
   readonly slots: readonly Slot[]
@@ -64,6 +65,7 @@ export const makePlan = (
   kind,
   task: task.file,
   taskHash: createHash("sha256").update(readFileSync(task.file)).digest("hex").slice(0, 16),
+  ...(task.agent.model === undefined ? {} : { model: task.agent.model }),
   groups,
   runs,
   slots: order(groups, runs),
@@ -101,10 +103,12 @@ export const startFolder = (plan: Plan, folder: string): void => {
     const earlier = readPlan(folder)
     const same =
       earlier.taskHash === plan.taskHash &&
+      (earlier.model === undefined || earlier.model === plan.model) &&
       earlier.primary === plan.primary &&
       earlier.runs === plan.runs &&
       JSON.stringify(earlier.groups) === JSON.stringify(plan.groups)
-    if (!same) throw new SetupError(`${folder} holds a different trial (task, arms or runs changed); pass a new --out`)
+    if (!same)
+      throw new SetupError(`${folder} holds a different trial (task, model, arms or runs changed); pass a new --out`)
     return
   }
   mkdirSync(folder, { recursive: true })

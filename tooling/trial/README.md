@@ -73,6 +73,8 @@ node tooling/trial/tasks/deck-bench/deck.ts report ~/trials/<name>
 pnpm trial judge ~/trials/<name> --cap 25
 ```
 
+The agent runs on `claude-opus-5-5` at medium effort. `--model claude-haiku-5-5` runs every arm on that model instead, at the same effort; give each model its own `--out`.
+
 `report` prints the model requests and tokens in up to the first script that landed an edit, then the bench per arm, all briefs together and then each brief; for one arm it sets its odd runs against its even runs. Each run's `slide.jpg` is a contact sheet of the whole deck, and the task's `pictureQuestion` asks the judges about decks, not exhibits.
 
 Keep reference pictures, their sources and any masking outside the repository. The repository is public, so a brief holds no firm, report or typeface name.

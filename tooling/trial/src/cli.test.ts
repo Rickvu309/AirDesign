@@ -1,5 +1,5 @@
 import "./test-home.ts"
-import { existsSync, mkdirSync, readdirSync, symlinkSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, readdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { describe, expect, it, vi } from "vitest"
 import { runCli } from "./cli.ts"
@@ -98,5 +98,21 @@ describe("setup errors", () => {
     const mixed = await trial(dir, "run", "task.json", "--arms", "a,b", "--runs", "2")
     expect(mixed.code).toBe(2)
     expect(mixed.err).toContain("holds a different trial")
+  })
+
+  it("runs every arm on --model and refuses to finish the folder on another model", async () => {
+    const dir = project({ arms: { a: {}, b: {} } })
+    const args = ["run", "task.json", "--arms", "a,b", "--runs", "1"]
+    await trial(dir, ...args, "--model", "claude-haiku-5-5")
+    const models = readdirSync(path.join(dir, "out", "runs")).map((slot) => {
+      const seen = path.join(dir, "out", "runs", slot, "1", "workspace", "seen.json")
+      const { args: given } = JSON.parse(readFileSync(seen, "utf8")) as { args: string[] }
+      return given[given.indexOf("--model") + 1]
+    })
+    expect(models).toEqual(["claude-haiku-5-5", "claude-haiku-5-5"])
+    const other = await trial(dir, ...args, "--model", "claude-opus-5-5")
+    expect(other.code).toBe(2)
+    expect(other.err).toContain("holds a different trial")
+    expect((await trial(dir, ...args, "--model", "claude-haiku-5-5")).code).toBe(0)
   })
 })

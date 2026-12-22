@@ -227,6 +227,9 @@ export const loadTask = (file: string): Task => {
   return parseTask(source, full)
 }
 
+export const withModel = (task: Task, model: string | undefined): Task =>
+  model === undefined ? task : { ...task, agent: { ...task.agent, model } }
+
 export const pickArms = (task: Task, names: readonly string[]): Arm[] =>
   names.map((name) => {
     const arm = task.arms[name]
