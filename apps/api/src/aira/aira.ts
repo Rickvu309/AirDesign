@@ -41,7 +41,7 @@ import { overloaded, play, type AiraEvent, type Counts, type Played, type Report
 import { type Sql, withLock } from "../platform/pool.js"
 import { accountId, type Signal, type Track } from "../signals/signals.js"
 
-export const airaModel = "claude-opus-5-5"
+export const airaModel = "claude-sonnet-5-6"
 export const airaEfforts = ["low", "medium", "high", "xhigh", "max"] as const
 type AiraEffort = (typeof airaEfforts)[number]
 export const airaEffort: AiraEffort = "medium"

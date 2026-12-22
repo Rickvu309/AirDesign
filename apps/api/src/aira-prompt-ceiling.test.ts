@@ -15,13 +15,13 @@ const fakeKey = "test-key-not-real"
 const vietnam = { [countryHeader]: "VN" }
 const deck = "airadeck"
 const asked: readonly ModelMessage[] = [{ role: "user", content: "How should slide two open?" }]
-const turnCharge = 3_808_000
+const turnCharge = 1_904_000
 const counted = 2_000
-const countedHold = counted * 5_000 + airaMaxTokens * 20_000
+const countedHold = counted * 2_500 + airaMaxTokens * 10_000
 const bytesHold =
   (bytesOf(airaSystem) + bytesOf(JSON.stringify(airaTools)) + bytesOf(JSON.stringify(airaMessages(deck, asked))) + 64) *
-    5_000 +
-  airaMaxTokens * 20_000
+    2_500 +
+  airaMaxTokens * 10_000
 const wednesday = Date.UTC(2026, 10, 11, 12)
 
 type Account = { readonly email: string; readonly cookie: string }
