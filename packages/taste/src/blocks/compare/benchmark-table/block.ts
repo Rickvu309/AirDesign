@@ -1,10 +1,10 @@
-import { BlockPropertyError, gridMost, items, list, text, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, gridMost, items, list, text, counts } from "../../../tree/index.js"
 import { type Child, columnFrame, originBox, plotFrame, rowFrame } from "../../../tree/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { type Column, gridOf, readTable, ruledRows, stacked, underRule } from "../../../families/tables/index.js"
 
-const rules = counts({ fewest: 2, most: 11, mostMeasures: 3 })
+const rules = counts({ fewest: 2, mostMeasures: 3, listed: 11 })
 const band = "{space.150}"
 const gutter = "{space.200}"
 const figure = /-?\d[\d,]*(?:\.\d+)?/u
@@ -47,7 +47,7 @@ export const benchmarkTable = defineBlock({
         { name: "England average", value: "4.6" },
         { name: "England average", value: "34" },
       ],
-      { min: 1, max: rules.mostMeasures },
+      { min: 1, max: rules.listed, best: "1 to 3" },
     ),
     focus: text("North East", 'the item the title is about, from the first column, or "" for none'),
   },
@@ -58,16 +58,16 @@ export const benchmarkTable = defineBlock({
     const reserved = heading === "" ? ["Header"] : ["Header", "Title"]
     const { header, body, names, rowNames } = readTable(block, rows, [], [], reserved)
     const measures = header.length - 1
-    if (measures < 1 || measures > rules.mostMeasures)
-      throw new BlockPropertyError(
+    if (measures < 1)
+      throw new BlockPropertyError("rows", `${block}: give at least one measure as a column after the item names.`)
+    if (measures > rules.mostMeasures)
+      advise(
         "rows",
-        `${block}: set the items against one to three measures. Give each further measure its own slide on the same rows.`,
+        "block-count",
+        `${String(measures)} measures are more than the ${String(rules.mostMeasures)} a benchmark table reads well with. Give each further measure its own slide on the same rows.`,
       )
-    if (body.length < rules.fewest || body.length > rules.most)
-      throw new BlockPropertyError(
-        "rows",
-        `${block}: show two to eleven items. Keep the items the message needs and sum the rest in one Other row placed last.`,
-      )
+    if (body.length < rules.fewest)
+      advise("rows", "block-count", "1 item makes a thin benchmark. Add the items it is compared with.")
     if (standards.length !== measures)
       throw new BlockPropertyError(
         "standards",

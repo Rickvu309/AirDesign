@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 
 import { block, blocks, formats, style, variablesOf } from "../../../index.js"
 import { sampleOf } from "../../../testing/samples.js"
+import { pastLimit } from "../../../testing/past-limit.js"
 
 const estimate = doom.measureWith({})
 const least = blocks().find(({ name }) => name === "do-and-dont")!.minimum.w
@@ -71,12 +72,16 @@ describe("do and don't", () => {
     expect(second!.box.y).toBeGreaterThanOrEqual(first!.box.y + first!.box.h)
   })
 
-  it("refuses a pair with one half missing and more than five pairs, naming pairs", () => {
+  it("refuses a pair with one half missing, and notes a sixth pair and draws it", () => {
     const half = refusal({ pairs: [pair("Round to what the decision needs", " ")] })
     expect(half.field).toBe("pairs")
     expect(half.message).toContain("pair 1 has only one half")
     const six = Array.from({ length: 6 }, (_, at) => pair(`Do ${String(at)}`, `Don’t ${String(at)}`))
-    expect(refusal({ pairs: six }).field).toBe("pairs")
+    expect(pastLimit("do-and-dont", { pairs: six.slice(1) })).toEqual({ notes: [], problems: [] })
+    expect(pastLimit("do-and-dont", { pairs: six })).toEqual({
+      notes: [expect.stringMatching(/^pairs block-count: 6 pairs are more than the 5/)],
+      problems: [],
+    })
   })
 
   it("refuses pairs that run past the slide's body in the box it is placed in, though they fit the full width", () => {

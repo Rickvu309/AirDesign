@@ -1,4 +1,4 @@
-import { BlockPropertyError, choice, filled, keysOf, text, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, choice, filled, gridMost, keysOf, text, counts } from "../../../tree/index.js"
 import { fixedFacts } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../tree/index.js"
 import { plotted } from "../../../plotted-property.js"
@@ -40,7 +40,7 @@ export const riskMatrix = defineBlock({
   layout: "grid",
   minimum: ({ risks }) => ({
     w: "{sizing.riskMatrix.minimum.w}",
-    h: minimumHeights[Math.max(0, risks.length - rules.baseRows)],
+    h: minimumHeights[Math.max(0, Math.min(risks.length, rules.most) - rules.baseRows)],
   }),
   props: {
     title: text("Three grocery supply risks need action", titleMeaning),
@@ -57,9 +57,9 @@ export const riskMatrix = defineBlock({
           ["Stock record error", 3, 3],
           ["Weather closure", 2, 1],
         ],
-        { min: 1, max: rules.most },
+        { min: 1, max: gridMost.rows },
       ),
-      type: "a list of 1 to 12 [name, likelihood, impact] risks with different names, scores from 1 to 5 or null. Use a risk register for more than 12",
+      type: "a list of [name, likelihood, impact] risks with different names, 1 to 12 reading best, scores from 1 to 5 or null. Use a risk register for more",
     },
   },
   variants: [],
@@ -89,13 +89,21 @@ export const riskMatrix = defineBlock({
       const at = `${String(likelihood)} / ${String(impact)}`
       const there = cells.get(at) ?? []
       there.push(id)
-      if (there.length > rules.perCell)
-        throw new BlockPropertyError(
-          "risks",
-          `Cell ${at} holds more than three risks. Use a risk register to list them together.`,
-        )
       cells.set(at, there)
     }
+    if (risks.length > rules.most)
+      advise(
+        "risks",
+        "block-count",
+        `${String(risks.length)} risks are more than the ${String(rules.most)} a matrix reads well with. Keep the risks to act on first, or use a risk register.`,
+      )
+    const [crowded, held] = [...cells].find(([, ids]) => ids.length > rules.perCell) ?? []
+    if (held !== undefined)
+      advise(
+        "risks",
+        "block-count",
+        `${String(held.length)} risks share cell ${String(crowded)}, and a cell reads best with ${String(rules.perCell)} or fewer. Score them apart, or list them together in a risk register.`,
+      )
     const named = new Map(
       zones.map((zone) => {
         const empty = rampSteps
@@ -174,9 +182,9 @@ export const riskMatrix = defineBlock({
                 ? inGrid && named.get(zone) === at
                   ? zone
                   : ""
-                : ids.length === rules.perCell
-                  ? `${ids.slice(0, -1).join(" ")}\n${ids.at(-1)}`
-                  : ids.join(", ")
+                : ids.length < rules.perCell
+                  ? ids.join(", ")
+                  : ids.map((id, at) => (at === 0 ? id : `${at % 2 === 0 ? "\n" : " "}${id}`)).join("")
             return kit.part(
               "cell",
               { name: `Risk slot: ${at}`, role: "grid-slot" },

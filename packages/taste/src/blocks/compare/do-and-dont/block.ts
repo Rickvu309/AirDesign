@@ -1,7 +1,9 @@
-import { BlockPropertyError, items, names, text } from "../../../tree/index.js"
+import { advise, BlockPropertyError, counts, gridMost, items, names, text } from "../../../tree/index.js"
 import { titleMeaning, withTitle } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { pairedFrame } from "../../../families/tables/index.js"
+
+const rules = counts({ most: 5 })
 
 export const doAndDont = defineBlock({
   name: "do-and-dont",
@@ -34,7 +36,7 @@ export const doAndDont = defineBlock({
           dont: "Leave numbers unsourced: the board cannot check them",
         },
       ],
-      { min: 1, max: 5 },
+      { min: 1, max: gridMost.rows, best: "1 to 5" },
     ),
   },
   variants: [],
@@ -44,6 +46,12 @@ export const doAndDont = defineBlock({
       throw new BlockPropertyError(
         "pairs",
         `do-and-dont: pair ${String(half + 1)} has only one half. Write both the do and the don't about the same thing; a point with no fix belongs in a warning.`,
+      )
+    if (pairs.length > rules.most)
+      advise(
+        "pairs",
+        "block-count",
+        `${String(pairs.length)} pairs are more than the ${String(rules.most)} this block reads well with. Keep the pairs that matter, or split them across slides by theme.`,
       )
     const [doHeading = "", dontHeading = ""] = headings
     const table = pairedFrame(kit, {

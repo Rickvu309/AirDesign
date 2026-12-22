@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, blocks, formats, problemRules, style, styles, variablesOf } from "../../../index.js"
+import { pastLimit } from "../../../testing/past-limit.js"
 
 const estimate = doom.measureWith({})
 const least = blocks().find(({ name }) => name === "scorecard")!.minimum.w
@@ -35,6 +36,14 @@ const refusal = (props: object) => {
 
 const rowsOf = (root: doom.Resolved, nameOf: (node: doom.Resolved) => string | undefined) =>
   root.children.filter((child) => nameOf(child) !== "Key" && nameOf(child) !== "Header")
+
+const column = (count: number, items = 3) => [
+  ["Initiative", ...Array.from({ length: count }, (_, at) => `Criterion ${String(at + 1)}`)],
+  ...Array.from({ length: items }, (_, at) => [
+    `Initiative ${String(at + 1)}`,
+    ...Array.from({ length: count }, () => "3"),
+  ]),
+]
 
 describe("the scorecard", () => {
   for (const format of formats)
@@ -154,26 +163,9 @@ describe("the scorecard", () => {
     expect(weights[0]!).toBeGreaterThan(weights[1]!)
   })
 
-  it("refuses two items, four rating columns, a stretch of more than ten ungrouped items, and a rating the scale has no mark for", () => {
-    const column = (count: number) => [
-      ["Initiative", ...Array.from({ length: count }, (_, at) => `Criterion ${String(at + 1)}`)],
-      ["Dynamic pricing", ...Array.from({ length: count }, () => "3")],
-      ["Route planning", ...Array.from({ length: count }, () => "2")],
-      ["Packaging", ...Array.from({ length: count }, () => "1")],
-    ]
+  it("refuses a card with no rating column or no item, and a rating the scale has no mark for", () => {
     expect(refusal({ rows: column(0) })).toMatchObject({ field: "rows" })
-    expect(refusal({ rows: column(4) }).message).toMatch(/at most three/)
-    const two = refusal({
-      rows: [
-        ["Initiative", "Value"],
-        ["Dynamic pricing", "3"],
-        ["Route planning", "2"],
-      ],
-    })
-    expect(two.message).toMatch(/comparison/)
-    const many = Array.from({ length: 11 }, (_, at) => [`Measure ${String(at + 1)}`, "2"])
-    const ungrouped = refusal({ rows: [["Measure", "Score"], ...many] })
-    expect(ungrouped.message).toMatch(/named groups/)
+    expect(refusal({ rows: [["Initiative", "Value"], ["Growth"]] }).message).toMatch(/every row is a group heading/)
     expect(
       refusal({
         rows: [
@@ -211,5 +203,21 @@ describe("the scorecard", () => {
     })
     expect(tall).toMatchObject({ field: "box" })
     expect(tall.message).toMatch(/a slide's body holds \d+ px\. .*backup slide/)
+  })
+
+  it("notes two items and a fourth criterion, and draws them", () => {
+    expect(pastLimit("scorecard", { rows: column(3) })).toEqual({ notes: [], problems: [] })
+    expect(pastLimit("scorecard", { rows: column(1, 2) })).toEqual({
+      notes: [expect.stringMatching(/^rows block-count: 2 rated items make a thin/)],
+      problems: [],
+    })
+    expect(pastLimit("scorecard", { rows: column(4) })).toEqual({
+      notes: [expect.stringMatching(/^rows block-count: 4 criteria are more than the 3/)],
+      problems: [],
+    })
+    expect(pastLimit("scorecard", { rows: column(8) })).toEqual({
+      notes: [expect.stringMatching(/^rows block-count: 8 criteria/)],
+      problems: [],
+    })
   })
 })

@@ -1,4 +1,14 @@
-import { BlockPropertyError, filled, focusIn, items, keysOf, text, counts } from "../../../tree/index.js"
+import {
+  advise,
+  BlockPropertyError,
+  filled,
+  focusIn,
+  gridMost,
+  items,
+  keysOf,
+  text,
+  counts,
+} from "../../../tree/index.js"
 import { type Child, columnFrame, gridFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
@@ -23,7 +33,7 @@ export const spectrum = defineBlock({
         { name: "Assisted decisions", caption: "Model suggests, staff decide" },
         { name: "Full automation", caption: "Claims settle unaided" },
       ],
-      { min: rules.fewest, max: rules.most },
+      { min: 2, max: gridMost.columns, best: "3 to 7" },
     ),
     focus: text("Rule-based triage", 'the one position to single out, or "" for none'),
   },
@@ -42,6 +52,14 @@ export const spectrum = defineBlock({
         `spectrum: position ${String(blank + 1)} has no name. Name every position on the line.`,
       )
     const count = positions.length
+    if (count < rules.fewest || count > rules.most)
+      advise(
+        "items",
+        "block-count",
+        count < rules.fewest
+          ? "2 positions make a thin spectrum; it reads best with three to seven. Add the position between them, or use the comparison block."
+          : `${String(count)} positions are more than the ${String(rules.most)} a spectrum reads well with. Group neighbouring positions into at most three named tiers, or cut to the positions the message needs.`,
+      )
     const half = Math.ceil(count / 2)
     const pole = (words: string, at: number, span: number, align: "left" | "right"): Child =>
       rowFrame(

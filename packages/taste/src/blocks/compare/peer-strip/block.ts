@@ -1,4 +1,5 @@
 import {
+  advise,
   BlockPropertyError,
   filled,
   keysOf,
@@ -12,6 +13,7 @@ import {
 import { type Child, originBox } from "../../../tree/index.js"
 import { fixedFacts } from "../../../tree/index.js"
 import { niceTicks } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { scaleColumn, scaleTrack, trackCentre } from "../../../families/plots/index.js"
 
@@ -33,6 +35,9 @@ const spreadWidths = [
   "{layout.region.peerLabel.quarter.w}",
   "{layout.region.peerLabel.fifth.w}",
 ] as const
+
+const spreadWidthOf = (kit: Kit, labels: number) =>
+  spreadWidths[labels - 1] ?? (kit.number(spreadWidths.at(-1)!) * spreadWidths.length) / labels
 
 type Annotation = {
   readonly key: string
@@ -62,8 +67,14 @@ export const peerStrip = defineBlock({
   variants: [],
   forms: ["direct", "spread"],
   build: ({ title, metric, peers, focus, benchmark, benchmarkName, note }, kit, form) => {
-    if (peers.length < rules.least || peers.length > rules.most)
-      throw new BlockPropertyError("peers", `peer-strip: give 2 to 8 peers. ${advice}`)
+    if (peers.length < rules.least)
+      advise("peers", "block-count", "1 peer has nothing to stand against. Add the peers it is compared with.")
+    if (peers.length > rules.most)
+      advise(
+        "peers",
+        "block-count",
+        `${String(peers.length)} peers are more than the ${String(rules.most)} a strip labels cleanly. Keep the peers the title is about, or use a dot plot.`,
+      )
     const known = peers.filter(measured)
     if (!known.some(([name]) => name === focus))
       throw new BlockPropertyError("focus", "peer-strip: name a focal peer with a measured value")
@@ -140,7 +151,7 @@ export const peerStrip = defineBlock({
     const labels = rails.flatMap((rail, side): readonly Child[] => {
       const above = side === 0
       const vertical = above ? "bottom" : "top"
-      const width = spread ? spreadWidths[rail.length - 1]! : "{layout.region.peerLabel.w}"
+      const width = spread ? spreadWidthOf(kit, rail.length) : "{layout.region.peerLabel.w}"
       return rail.flatMap(({ key, value, text, emphasis, mark }, index) => [
         kit.part(
           "label",

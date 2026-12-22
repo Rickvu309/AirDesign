@@ -1,4 +1,15 @@
-import { BlockPropertyError, choice, counts, type Item, items, names, text, quote } from "../../../tree/index.js"
+import {
+  advise,
+  BlockPropertyError,
+  choice,
+  counts,
+  gridMost,
+  type Item,
+  items,
+  names,
+  text,
+  quote,
+} from "../../../tree/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { migrationPoster, poster } from "./poster.js"
@@ -71,6 +82,9 @@ export const markText = (marks: readonly Status[]) =>
 
 const same = (one: string, two: string) => one.trim().toLowerCase() === two.trim().toLowerCase()
 
+const heldIn = (parts: readonly Appearance[], zone: string) =>
+  parts.filter((part) => part.zone.trim() === zone.trim()).length
+
 export type Pairing = {
   readonly parts: readonly ZonePart[]
   readonly used: readonly Status[]
@@ -80,7 +94,7 @@ export type Pairing = {
 export function pairingOf(
   zones: readonly string[],
   byPanel: Readonly<Record<Panel, readonly Appearance[]>>,
-  most = 1,
+  rows: "aligned" | "free" = "aligned",
 ): Pairing {
   const named = zones.map((zone) => zone.trim())
   const words = panels.flatMap((panel) =>
@@ -88,9 +102,10 @@ export function pairingOf(
   )
   const moving = words.find((word) => route.test(word))
   if (moving !== undefined)
-    refuse(
+    advise(
       "current",
-      `${moving} is part of the move itself: for the route of the move and its cutover, use migration-flow`,
+      "block-form",
+      `${moving} reads as part of the move itself, and this block compares before with after. For the route of the move and its cutover, use migration-flow.`,
     )
   const marked = new Map<string, { readonly part: Appearance; readonly marks: readonly Status[] }>()
   const parts: ZonePart[] = []
@@ -174,15 +189,19 @@ export function pairingOf(
       "target",
       "no part appears in both panels under one ID: give the parts that stay their stable IDs, or for two views without a part mapping use before-and-after",
     )
-  for (const panel of panels)
-    for (const zone of named) {
-      const held = byPanel[panel].filter((part) => part.zone.trim() === zone).length
-      if (held < 1 || held > most)
-        refuse(
-          panel.toLowerCase(),
-          `${panel} holds ${String(held)} parts in ${zone}: give each zone ${most === 1 ? "one part" : `one to ${String(most)} parts`} in each panel, or split it by zone`,
-        )
-    }
+  if (rows === "aligned")
+    for (const panel of panels)
+      for (const zone of named) {
+        const held = heldIn(byPanel[panel], zone)
+        if (held !== 1)
+          refuse(
+            panel.toLowerCase(),
+            `${panel} holds ${String(held)} parts in ${zone}: give each zone one part in each panel, or set size to poster, which gives every part its own row`,
+          )
+      }
+  const empty = named.find((zone) => panels.every((panel) => heldIn(byPanel[panel], zone) === 0))
+  if (empty !== undefined)
+    refuse("zones", `${quote(empty)} holds no part in either panel: place a part in it, or drop the zone`)
   const used = statuses.filter((status) => [...marked.values()].some(({ marks }) => marks.includes(status)))
   const shown = new Map(
     [...marked].map(([name, { part, marks }]) => [name, { status: markText(marks), id: part.id.trim() }] as const),
@@ -216,7 +235,7 @@ export const migrationCurrentTarget = defineBlock({
   purpose: "Compare current and target architecture by stable part IDs and change marks.",
   guidance: [
     "Use `before-and-after` for two views with no part mapping and `migration-flow` for the route of the move and its cutover.",
-    `Name the functional zones in \`zones\`; they become columns shared by the Current and Target bands. Give each zone one part in \`current\` and one in \`target\`. Give every part a short stable \`id\`, such as 1, that stays the same across both panels even when its name changes, and a \`status\`: Kept, Moved, Replaced, Added or Removed, or "Moved, replaced" when it changes both zone and service. Added parts go only in target and Removed parts only in current. Up to ${String(limits.zones)} zones on a wide slide and ${String(limits.standardZones)} on a 4:3 slide. Size auto moves a larger comparison to a wide-slide poster of up to ${String(poster.zones)} zones with one part in each zone of each panel.`,
+    `Name the functional zones in \`zones\`; they become columns shared by the Current and Target bands. Give each zone one part in \`current\` and one in \`target\`. Give every part a short stable \`id\`, such as 1, that stays the same across both panels even when its name changes, and a \`status\`: Kept, Moved, Replaced, Added or Removed, or "Moved, replaced" when it changes both zone and service. Added parts go only in target and Removed parts only in current. Up to ${String(limits.zones)} zones on a wide slide and ${String(limits.standardZones)} on a 4:3 slide. Size auto moves a larger comparison to a wide-slide poster of ${String(poster.zones)} zones. Set size to poster when a zone holds no part, or several, in one panel.`,
   ].join("\n\n"),
   layout: "graph",
   fill: (props, kit) => (formOf(props) === "poster" ? [] : zoneFills(kit, props)),
@@ -230,18 +249,18 @@ export const migrationCurrentTarget = defineBlock({
   props: {
     size: choice(sizes, "auto"),
     title: text("Azure keeps the order database and removes the nightly export", titleMeaning),
-    zones: names(["Web", "Services", "Data"], { min: 1, max: poster.zones, deferMax: true }),
+    zones: names(["Web", "Services", "Data"], { min: 1, max: gridMost.rows, best: `1 to ${String(poster.zones)}` }),
     current: items(
       ["id", "zone", "name", "type", "technology", "status"],
       current,
-      { min: 1, max: poster.panel, deferMax: true },
+      { min: 1, max: gridMost.rows, best: `1 to ${String(poster.panel)}` },
       ["icon"],
       "Split it by zone if there are more parts.",
     ),
     target: items(
       ["id", "zone", "name", "type", "technology", "status"],
       target,
-      { min: 1, max: poster.panel, deferMax: true },
+      { min: 1, max: gridMost.rows, best: `1 to ${String(poster.panel)}` },
       ["icon"],
       "Split it by zone if there are more parts.",
     ),
@@ -249,19 +268,30 @@ export const migrationCurrentTarget = defineBlock({
   variants: [],
   advice: "Use shorter names, fewer zones, or split it by zone.",
   build: (input, kit) => {
-    const { title, zones, current, target } = input
+    const { size, title, zones, current, target } = input
     const onPoster = formOf(input) === "poster"
-    if (!onPoster && !fitsSlide(input)) refuse("size", "use auto or poster for a larger comparison")
-    const { parts, used, shown } = pairingOf(zones, { Current: current, Target: target }, onPoster ? poster.perZone : 1)
+    if (!onPoster && !fitsSlide(input))
+      refuse(
+        "size",
+        `a slide holds up to ${String(limits.zones)} zones with one part in each zone of each panel: use auto or poster for a larger comparison`,
+      )
+    const { parts, used, shown } = pairingOf(
+      zones,
+      { Current: current, Target: target },
+      size === "poster" ? "free" : "aligned",
+    )
     if (onPoster) {
-      const cut = (field: string, note: string) =>
-        refuse(
-          field,
-          `${note}. To fit it, split it by functional zone and repeat the aligned Current and Target layout`,
-        )
-      if (zones.length > poster.zones) cut("zones", `the poster takes up to ${String(poster.zones)} zones`)
-      if (current.length > poster.panel) cut("current", `the poster takes up to ${String(poster.panel)} parts a panel`)
-      if (target.length > poster.panel) cut("target", `the poster takes up to ${String(poster.panel)} parts a panel`)
+      const past = (field: string, given: number, most: number, kind: string) => {
+        if (given > most)
+          advise(
+            field,
+            "block-count",
+            `${String(given)} ${kind} are more than the ${String(most)} a poster reads well with. Split it by functional zone, and repeat the aligned Current and Target layout.`,
+          )
+      }
+      past("zones", zones.length, poster.zones, "zones")
+      past("current", current.length, poster.panel, "current parts")
+      past("target", target.length, poster.panel, "target parts")
       return migrationPoster(
         { title, zones, current, target, meanings: used.map((status) => `${status}: ${meaning[status]}`) },
         refuse,

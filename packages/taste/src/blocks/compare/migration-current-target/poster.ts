@@ -4,7 +4,7 @@ import type { Kit } from "../../../parts/index.js"
 import { zonePosterPage } from "../../../families/zones/index.js"
 import type { Appearance } from "./block.js"
 
-export const poster = counts({ zones: 5, perZone: 1, panel: 5 })
+export const poster = counts({ zones: 5, panel: 5 })
 
 type Refuse = (field: string, note: string) => never
 type Row = { readonly id: string; readonly zone: string; readonly current?: Appearance; readonly target?: Appearance }

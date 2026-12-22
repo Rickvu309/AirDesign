@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, blocks, fitMeasure, formats, problemRules, style, styles, variablesOf } from "../../../index.js"
+import { pastLimit } from "../../../testing/past-limit.js"
 
 const estimate = doom.measureWith({})
 const least = blocks().find(({ name }) => name === "options-table")!.minimum.w
@@ -34,6 +35,11 @@ const refusal = (props: object) => {
 }
 
 const textOf = (node: doom.Node) => doom.propOf(node, "text")
+
+const options = (count: number) => [
+  ["Criterion", ...Array.from({ length: count }, (_, at) => `Option ${String(at + 1)}`)],
+  ["Cost", ...Array.from({ length: count }, () => "$1M")],
+]
 
 describe("the options table", () => {
   for (const format of formats)
@@ -157,18 +163,33 @@ describe("the options table", () => {
     expect(open.named(open.rows.children[0]!, "Buy a platform")!.children.map(open.nameOf)).toEqual(["Name"])
   })
 
-  it("refuses one option, six options, a focus that names no option, and more criteria than the body holds", () => {
-    const options = (count: number) => [
-      ["Criterion", ...Array.from({ length: count }, (_, at) => `Option ${String(at + 1)}`)],
-      ["Cost", ...Array.from({ length: count }, () => "$1M")],
-    ]
-    expect(refusal({ rows: options(1), focus: "" })).toMatchObject({ field: "rows" })
-    expect(refusal({ rows: options(6), focus: "" }).message).toMatch(/at most five options/)
+  it("refuses no option, a focus that names no option, and more criteria than the body holds", () => {
+    expect(refusal({ rows: options(0), focus: "" })).toMatchObject({ field: "rows" })
     expect(refusal({ focus: "Cost over five years" })).toMatchObject({ field: "focus" })
     const criteria = Array.from({ length: 20 }, (_, at) => [`Criterion ${String(at + 1)}`, "+ Yes", "- No"])
     const tall = refusal({ rows: [["Criterion", "Build", "Buy"], ...criteria], focus: "" })
     expect(tall).toMatchObject({ field: "box" })
     expect(tall.message).toMatch(/Keep the criteria that decide on this slide/)
+  })
+})
+
+it("notes one option and a sixth, and draws them", () => {
+  expect(pastLimit("options-table", { rows: options(5), focus: "" })).toEqual({ notes: [], problems: [] })
+  for (const [count, said] of [
+    [1, /^rows block-count: 1 option leaves nothing/],
+    [6, /^rows block-count: 6 options are more than the 5/],
+    [9, /^rows block-count: 9 options/],
+  ] as const)
+    expect(pastLimit("options-table", { rows: options(count), focus: "" })).toEqual({
+      notes: [expect.stringMatching(said)],
+      problems: [],
+    })
+})
+
+it("keeps room for the Recommended tag on a sixth option", () => {
+  expect(pastLimit("options-table", { rows: options(6), focus: "Option 2" })).toEqual({
+    notes: [expect.stringMatching(/^rows block-count: 6 options/)],
+    problems: [],
   })
 })
 

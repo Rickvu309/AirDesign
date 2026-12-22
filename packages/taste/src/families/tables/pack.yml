@@ -25,7 +25,7 @@ layout: ["*.ts"]
 door:
   index.ts:
     answer-marks.ts: [Answer, answerKey, answerMark, answerOf, readAnswer]
-    card-columns.ts: [CardRow, cardColumns]
+    card-columns.ts: [CardRow, cardColumns, mostCards]
     heat-reading.ts: [heatReading]
     rated-rows.ts: [ratedRows]
     ruled-rows.ts: [ruledHeading, ruledRows, tableRow, underRule]

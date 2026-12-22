@@ -1,16 +1,16 @@
-import { BlockPropertyError, filled, items, keysOf, list, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, filled, gridMost, items, keysOf, list, counts } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { flat, scaleColumn } from "../../../families/plots/index.js"
 import { type Column, gridOf, ruledRows } from "../../../families/tables/index.js"
 import { columnFrame } from "../../../tree/index.js"
 
-const rules = counts({ least: 2, most: 7, levels: 5 })
+const rules = counts({ least: 2, levels: 5 })
 const advice = "Split by capability domain, or use maturity ladder to explain the model."
 const levels = list(
   filled("Level"),
   ["Ad hoc", "Repeatable", "Standardized", "Monitored", "Adaptive"],
-  rules.levels,
-  `two to five named levels in ascending order. ${advice}`,
+  gridMost.columns - 1,
+  `named levels in ascending order, two to five reading best. ${advice}`,
 )
 
 export const maturityAssessment = defineBlock({
@@ -37,15 +37,29 @@ export const maturityAssessment = defineBlock({
         { name: "Capacity planning", current: "2", target: "3" },
         { name: "Recovery drills", current: "2", target: "4" },
       ],
-      { min: rules.least, max: rules.most },
+      { min: 1, max: gridMost.rows, best: "2 to 7" },
       [],
       advice,
     ),
   },
   variants: [],
   build: ({ title, model, period, levels, areas }, kit) => {
-    if (levels.length < rules.least)
-      throw new BlockPropertyError("levels", "maturity-assessment: name at least two levels")
+    if (levels.length === 0)
+      throw new BlockPropertyError("levels", "maturity-assessment: name the levels of the ladder")
+    if (levels.length < rules.least || levels.length > rules.levels)
+      advise(
+        "levels",
+        "block-count",
+        levels.length < rules.least
+          ? "1 level leaves no ladder to climb; it reads best with two to five. Name the level above or below it."
+          : `${String(levels.length)} levels are more than the ${String(rules.levels)} a maturity ladder reads well with. Merge neighbouring levels.`,
+      )
+    if (areas.length < rules.least)
+      advise(
+        "areas",
+        "block-count",
+        "1 capability makes a thin assessment; it reads best with two to seven. Add the capabilities it is weighed against.",
+      )
     const indexOf = (value: string, status: string) => {
       if (value.trim() === "") return null
       const index = Number(value) - 1

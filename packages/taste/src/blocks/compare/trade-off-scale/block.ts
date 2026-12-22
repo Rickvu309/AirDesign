@@ -1,4 +1,5 @@
 import {
+  advise,
   BlockPropertyError,
   choice,
   filled,
@@ -13,17 +14,22 @@ import { type LayoutFrame, columnFrame, gridFrame, originBox } from "../../../tr
 import { defineBlock } from "../../../families/kit/index.js"
 import { flat, scaleColumn, scaleTrack, trackCentre } from "../../../families/plots/index.js"
 
-const rules = counts({ named: 5, points: 7 })
+const rules = counts({ named: 5, points: 7, listed: 12 })
 const advice = "Use an options table for more choices or a two-by-two for two dimensions."
-const words = list(filled("Level"), [], rules.named, `up to five named levels in order, including the poles. ${advice}`)
-const pointCount = whole(5, rules.points)
+const words = list(
+  filled("Level"),
+  [],
+  rules.listed,
+  `named levels in order, including the poles, up to five reading best. ${advice}`,
+)
+const pointCount = whole(5, rules.listed)
 
 const props = {
   left: filled("Centralized"),
   right: filled("Decentralized"),
   points: {
     ...pointCount,
-    type: `a whole number from 2 to 7. ${advice}`,
+    type: `a whole number from 2 to ${String(rules.listed)}, up to 7 reading best. ${advice}`,
     accepts: (value: unknown): value is number => pointCount.accepts(value) && value >= 2,
   },
   labels: choice(["plain", "numbered"], "plain"),
@@ -53,6 +59,13 @@ export const tradeOffScale = defineBlock<typeof props>({
     if (position !== null && (!Number.isInteger(position) || position < 1 || position > count))
       throw new BlockPropertyError("position", "trade-off-scale: choose a whole number within the scale, or use null")
     const named = levels.length > 0
+    const most = named ? rules.named : rules.points
+    if (count > most)
+      advise(
+        named ? "levels" : "points",
+        "block-count",
+        `${String(count)} ${named ? "levels" : "points"} are more than the ${String(most)} a scale reads well with. Merge neighbouring ones, or weigh the choices in an options table.`,
+      )
     const at = (index: number) => (named ? (index + trackCentre) / count : index / (count - 1))
     const selectedAt = position === null ? null : at(position - 1)
     const track = scaleTrack(kit, { min: 0, max: 1 }, "{layout.region.tradeTrack.h}", [

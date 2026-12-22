@@ -1,4 +1,4 @@
-import { itemOrder, type ListMarker, BlockPropertyError, names, text, counts } from "../../../tree/index.js"
+import { advise, itemOrder, type ListMarker, BlockPropertyError, names, text, counts } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { columnFrame, gridFrame, originBox } from "../../../tree/index.js"
@@ -62,9 +62,10 @@ export const prosAndCons = defineBlock({
       throw new BlockPropertyError("pros", "pros-and-cons: give at least one point, for or against.")
     for (const [key, points] of Object.entries(sides))
       if (points.length > sideRules.most)
-        throw new BlockPropertyError(
+        advise(
           key,
-          `pros-and-cons: ${key} holds ${String(points.length)} points. Keep the ${String(sideRules.most)} that decide it and move the rest to a backup slide.`,
+          "block-count",
+          `${String(points.length)} points are more than the ${String(sideRules.most)} a side reads well with. Keep the points that decide it, and move the rest to a backup slide.`,
         )
     const [forHeading = "", againstHeading = ""] = headings
     const named = subject.trim()

@@ -1,4 +1,14 @@
-import { BlockPropertyError, choice, filled, gridMost, list, text, type Values, counts } from "../../../tree/index.js"
+import {
+  advise,
+  BlockPropertyError,
+  choice,
+  filled,
+  gridMost,
+  list,
+  text,
+  type Values,
+  counts,
+} from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { ratingLevels, type states } from "../../../parts/index.js"
@@ -7,7 +17,7 @@ import { defineBlock, type Minimum } from "../../../families/kit/index.js"
 import type { JobEvidence } from "../../../families/kit/index.js"
 import { gridOf, readTable, ruledRows, underRule, type Column } from "../../../families/tables/index.js"
 
-const scorecardRules = counts({ fewest: 3, criteria: 3, ungrouped: 10 })
+const scorecardRules = counts({ fewest: 3, criteria: 3 })
 const scales = ["balls", "lights"] as const
 const notApplicable = "Not applicable"
 const spared = /^n\/a$/iu
@@ -98,24 +108,19 @@ function scorecardFrame(
       `${block}: give a rating column after the item names, with its criterion as the heading.`,
     )
   if (criteria > scorecardRules.criteria)
-    throw new BlockPropertyError(
+    advise(
       "rows",
-      `${block}: rate the items on at most three criteria. Keep the criteria the decision turns on and move the rest to a second scorecard with the items in the same order.`,
+      "block-count",
+      `${String(criteria)} criteria are more than the ${String(scorecardRules.criteria)} a scorecard reads well with. Keep the criteria the decision turns on, and move the rest to a second scorecard with the items in the same order.`,
     )
-  if (body.length - grouped.filter(Boolean).length < scorecardRules.fewest)
-    throw new BlockPropertyError(
+  const items = body.length - grouped.filter(Boolean).length
+  if (items === 0) throw new BlockPropertyError("rows", `${block}: every row is a group heading. Give an item to rate.`)
+  if (items < scorecardRules.fewest)
+    advise(
       "rows",
-      `${block}: rate at least three items. Two items on one criterion do not need a scorecard: set them side by side with the comparison block, or give the two values directly.`,
+      "block-count",
+      `${String(items)} rated items make a thin scorecard; it reads best with three or more. Set them side by side in a comparison block.`,
     )
-  let run = 0
-  for (const group of grouped) {
-    run = group ? 0 : run + 1
-    if (run > scorecardRules.ungrouped)
-      throw new BlockPropertyError(
-        "rows",
-        `${block}: more than ten items in a row need named groups. Split them into groups of about five, each under a row that carries only the group's name.`,
-      )
-  }
   const words = key.length > 0 ? key : scale === "lights" ? lightWords : ballWords
   const steps = scale === "lights" ? lightScale.length : ratingLevels + 1
   if (words.length !== steps)

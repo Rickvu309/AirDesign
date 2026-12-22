@@ -55,9 +55,6 @@ it("preserves panel order and distinguishes zero from an unknown assessment", ()
   expect(words.indexOf("Firth")).toBeLessThan(words.indexOf("Bracken"))
   expect(words.filter((said) => / \/ 4$/u.test(said))).toEqual(["0 / 4"])
   expect(words.some((said) => /not assessed|unknown/iu.test(said))).toBe(false)
-  expect(() => place("vendor-shortlist", { vendors: [...vendors, { name: "Ash" }, { name: "Elm" }] })).toThrow(
-    /comparison table/i,
-  )
 })
 
 it("draws the reported interval and suppresses a winner when assignment is suspect", () => {

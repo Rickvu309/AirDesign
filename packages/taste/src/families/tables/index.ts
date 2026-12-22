@@ -1,5 +1,5 @@
 export { type Answer, answerKey, answerMark, answerOf, readAnswer } from "./answer-marks.js"
-export { type CardRow, cardColumns } from "./card-columns.js"
+export { type CardRow, cardColumns, mostCards } from "./card-columns.js"
 export { heatReading } from "./heat-reading.js"
 export { ratedRows } from "./rated-rows.js"
 export { ruledHeading, ruledRows, tableRow, underRule } from "./ruled-rows.js"

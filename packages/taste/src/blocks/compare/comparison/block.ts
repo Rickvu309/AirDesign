@@ -1,8 +1,20 @@
-import { BlockPropertyError, choice, focusIn, itemOrder, items, text, keysOf } from "../../../tree/index.js"
+import {
+  advise,
+  BlockPropertyError,
+  choice,
+  counts,
+  focusIn,
+  itemOrder,
+  items,
+  text,
+  keysOf,
+} from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, gridFrame, noPadding, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { titleMeaning, withTitle } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
+
+const rules = counts({ fewest: 2, most: 3, listed: 12 })
 const box = { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false } as const
 const sizing = { w: "fixed", h: "hug" } as const
 const column = { mode: "column", gap: 0, padding: noPadding, align: "top-left" } as const
@@ -57,7 +69,7 @@ export const comparison = defineBlock({
           points: "Takes 5 months\nCosts $8.9M over three years\nShares the roadmap with the vendor",
         },
       ],
-      { min: 2, max: 3 },
+      { min: 1, max: rules.listed, best: "2 to 3" },
     ),
     focus: text("Build"),
     marker: itemOrder(),
@@ -69,6 +81,14 @@ export const comparison = defineBlock({
       throw new BlockPropertyError(
         "options",
         "comparison: versus needs two options, current first and proposed second.",
+      )
+    if (options.length < rules.fewest || options.length > rules.most)
+      advise(
+        "options",
+        "block-count",
+        options.length < rules.fewest
+          ? "1 option leaves nothing to compare. Add the option it is weighed against, or use pros and cons."
+          : `${String(options.length)} options are more than the ${String(rules.most)} a comparison reads well with. Put them in an options table.`,
       )
     const lit = focusIn(
       "comparison",

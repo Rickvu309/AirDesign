@@ -5,6 +5,7 @@ import { block, blockOf, formats, styles } from "../../../index.js"
 import { type Appearance, pairingOf } from "./block.js"
 import { drawnBlock as drawn } from "../../../testing/drawn-block.js"
 import { variablesOf } from "../../../variables/index.js"
+import { pastLimit } from "../../../testing/past-limit.js"
 
 const name = "migration-current-target"
 const deck = { theme: styles[0]!.theme, size: formats[0]!.size }
@@ -101,14 +102,19 @@ it("takes Moved and Replaced together when a part changes zone and service", () 
   expect(() => pairingOf(["Services", "Data"], { Current: before, Target: fixed })).toThrow(/1 stays in Data/)
 })
 
-it("sends views without a part mapping to before-and-after and the move itself to migration-flow", () => {
+it("refuses views without a part mapping and a long ID, and notes the move itself and draws it", () => {
   const strangers = {
     current: current.map((each) => ({ ...each, id: `C${each.id}`, status: "Removed" })),
     target: target.map((each) => ({ ...each, status: "Added" })),
   }
   expect(() => block(name, strangers, deck)).toThrow(/use before-and-after/)
   const cutover = target.map((each) => (each.id === "4" ? { ...each, type: "Cutover job" } : each))
-  expect(() => block(name, { target: cutover }, deck)).toThrow(/use migration-flow/)
+  expect(pastLimit(name, { target: cutover })).toEqual({
+    notes: [expect.stringMatching(/^current block-form: Cutover job reads as part of the move.*use migration-flow/)],
+    problems: [],
+  })
+  const long = current.map((each) => (each.id === "3" ? { ...each, id: "orders-db" } : each))
+  expect(() => block(name, { current: long }, deck)).toThrow(/short stable ID of up to 4 characters/)
 })
 
 it.each(looks)("draws no brackets in any card or key text on %s", (_, theme, size) => {

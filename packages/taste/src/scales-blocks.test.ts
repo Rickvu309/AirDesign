@@ -41,7 +41,7 @@ describe("peer strip", () => {
         ).not.toThrow()
   })
 
-  it("refuses a missing focal value and names the alternative for excess peers", () => {
+  it("refuses a missing focal value", () => {
     expect(
       refusal("peer-strip", {
         peers: [
@@ -50,9 +50,6 @@ describe("peer strip", () => {
         ],
       }).field,
     ).toBe("focus")
-    expect(refusal("peer-strip", { peers: Array.from({ length: 9 }, (_, at) => [String(at), at]) }).message).toContain(
-      "dot plot",
-    )
   })
 })
 
@@ -84,10 +81,6 @@ describe("trade-off scale", () => {
         { theme, size: formats[0]!.size, room: { w: 984, h: 330 } },
       ),
     ).not.toThrow()
-  })
-
-  it("names the alternative for excess named levels", () => {
-    expect(refusal("trade-off-scale", { levels: ["A", "B", "C", "D", "E", "F"] }).message).toContain("options table")
   })
 })
 

@@ -1,4 +1,5 @@
 import {
+  advise,
   BlockPropertyError,
   filled,
   gridMost,
@@ -15,7 +16,7 @@ import { defineBlock } from "../../../families/kit/index.js"
 import { gridOf, readTable, ruledRows, shared, underRule } from "../../../families/tables/index.js"
 import { numberColumn } from "../../../families/tables/index.js"
 
-const rules = counts({ fewest: 3, most: 15, fewestAttributes: 2, mostAttributes: 6 })
+const rules = counts({ fewest: 3, fewestAttributes: 2, mostAttributes: 6 })
 const band = "{space.150}"
 const gutter = "{space.200}"
 const words = { has: "Yes", partly: "Partly", lacks: "No", unknown: "Not known" } as const
@@ -54,7 +55,7 @@ export const competitorGrid = defineBlock({
       "rows of text cells: the header first with the attributes, then one row per competitor with its name first",
     ),
     focus: text("Ours", 'our company\'s name from the first column, or "" for none'),
-    logos: records({ company: filled(""), picture: picture() }, [], { min: 0, max: rules.most }),
+    logos: records({ company: filled(""), picture: picture() }, [], { min: 0, max: gridMost.rows }),
   },
   variants: [],
   build: ({ title, rows, focus, logos }, kit) => {
@@ -62,24 +63,24 @@ export const competitorGrid = defineBlock({
     const { header, body, names, rowNames } = readTable(block, rows, [], ["Highlight"], ["Header", "Key"])
     const attributes = header.length - 1
     if (body.length < rules.fewest)
-      throw new BlockPropertyError(
+      advise(
         "rows",
-        `${block}: map at least three competitors. Two players go head to head in the comparison block.`,
+        "block-count",
+        `${String(body.length)} competitors make a thin grid; it reads best with three or more. Two players go head to head in the comparison block.`,
       )
-    if (body.length > rules.most)
-      throw new BlockPropertyError(
-        "rows",
-        `${block}: keep at most fifteen competitors. Keep the players the title is about and sum the rest in one last row, such as Other players (12).`,
-      )
+    if (attributes === 0)
+      throw new BlockPropertyError("rows", `${block}: give at least one attribute as a column after the names.`)
     if (attributes < rules.fewestAttributes)
-      throw new BlockPropertyError(
+      advise(
         "rows",
-        `${block}: compare the field on at least two attributes. One figure per player goes to the ranking table or a bar.`,
+        "block-count",
+        "1 attribute makes a thin grid; it reads best with two to six. Add an attribute, or give one figure per player in a ranking table or a bar block.",
       )
     if (attributes > rules.mostAttributes)
-      throw new BlockPropertyError(
+      advise(
         "rows",
-        `${block}: compare the field on at most six attributes. Keep the ones the title argues about, or split them across two slides with the players in the same order.`,
+        "block-count",
+        `${String(attributes)} attributes are more than the ${String(rules.mostAttributes)} a grid reads well with. Keep the ones the title argues about, or split them across two slides with the players in the same order.`,
       )
     const wanted = focus.trim()
     const ours = wanted === "" ? -1 : body.findIndex((row) => row[0]?.trim() === wanted)

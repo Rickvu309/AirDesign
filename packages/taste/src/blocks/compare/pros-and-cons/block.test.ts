@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, style, variablesOf } from "../../../index.js"
+import { pastLimit } from "../../../testing/past-limit.js"
 
 const estimate = doom.measureWith({})
 
@@ -55,11 +56,15 @@ describe("pros and cons", () => {
     expect(textOf("Against points").chars).toBe("None identified")
   })
 
-  it("refuses a block with no points and a side with more than six, naming the property", () => {
+  it("refuses a block with no points, and notes a side with more than six and draws it", () => {
     expect(refusal({ pros: "", cons: " \n" }).field).toBe("pros")
-    const seven = Array.from({ length: 7 }, (_, at) => `Point ${String(at + 1)}`).join("\n")
-    const crowded = refusal({ cons: seven })
-    expect(crowded.field).toBe("cons")
-    expect(crowded.message).toContain("backup slide")
+    const points = (count: number) => Array.from({ length: count }, (_, at) => `Point ${String(at + 1)}`).join("\n")
+    expect(pastLimit("pros-and-cons", { cons: points(6) })).toEqual({ notes: [], problems: [] })
+    for (const count of [7, 10])
+      expect(pastLimit("pros-and-cons", { cons: points(count) })).toEqual({
+        notes: [expect.stringMatching(/^cons block-count: \d+ points are more than the 6/)],
+        problems: [],
+      })
+    expect(refusal({ cons: points(16) }).field).toBe("box")
   })
 })

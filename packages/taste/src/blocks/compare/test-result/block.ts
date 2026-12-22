@@ -1,4 +1,5 @@
 import {
+  advise,
   BlockPropertyError,
   choice,
   filled,
@@ -124,10 +125,16 @@ function intervalOf(kit: Kit, [lower, upper]: Point, effect: number, width: numb
 }
 
 function readGuardrails(rows: readonly Series[]) {
-  if (rows.length > rules.guardrails || rows.some(([, values]) => values.length !== arms.length))
+  if (rows.some(([, values]) => values.length !== arms.length))
     throw new BlockPropertyError(
       "guardrails",
-      "Give at most two guardrails with a value per arm. Use a comparison table for more outcomes.",
+      "Give every guardrail a control and a treatment result, null where there is no data.",
+    )
+  if (rows.length > rules.guardrails)
+    advise(
+      "guardrails",
+      "block-count",
+      `${String(rows.length)} guardrails are more than the ${String(rules.guardrails)} a test result reads well with. Keep the two that could overturn the decision, and put the rest in a table block.`,
     )
   return rows
 }

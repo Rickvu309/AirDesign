@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 
 import { block, formats, styles } from "../../../index.js"
 import { refusal } from "../../../testing/refusal.js"
+import { pastLimit } from "../../../testing/past-limit.js"
 
 const tree = (props: object) => block("benchmark-table", props, { theme: styles[0]!.theme, size: formats[0]!.size })
 const named = (node: doom.TreeNode | undefined, name: string) => node?.children?.find((child) => child.name === name)
@@ -47,5 +48,34 @@ describe("the benchmark table", () => {
       }).message,
     ).toMatch(/not a value at or above zero/)
     expect(refusal("benchmark-table", { focus: "Wales" }).field).toBe("focus")
+  })
+
+  it("notes one item and a fourth measure, and draws them", () => {
+    const rows = (items: number, measures: number) => [
+      ["Region", ...Array.from({ length: measures }, (_, at) => `Measure ${String(at + 1)}`)],
+      ...Array.from({ length: items }, (_, at) => [
+        `Region ${String(at + 1)}`,
+        ...Array.from({ length: measures }, () => "4"),
+      ]),
+    ]
+    const props = (items: number, measures: number) => ({
+      rows: rows(items, measures),
+      standards: Array.from({ length: measures }, () => ({ name: "Target", value: "5" })),
+      focus: "",
+    })
+    expect(pastLimit("benchmark-table", props(2, 3))).toEqual({ notes: [], problems: [] })
+    expect(pastLimit("benchmark-table", props(1, 1))).toEqual({
+      notes: [expect.stringMatching(/^rows block-count: 1 item makes a thin/)],
+      problems: [],
+    })
+    for (const measures of [4, 11])
+      expect(pastLimit("benchmark-table", props(4, measures))).toEqual({
+        notes: [expect.stringMatching(/^rows block-count: \d+ measures are more than the 3/)],
+        problems: [],
+      })
+    expect(refusal("benchmark-table", props(14, 1)).field).toBe("box")
+    expect(refusal("benchmark-table", { rows: [["Region"], ["North"]], focus: "" }).message).toMatch(
+      /at least one measure/,
+    )
   })
 })

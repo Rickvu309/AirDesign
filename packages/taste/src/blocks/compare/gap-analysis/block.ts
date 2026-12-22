@@ -1,5 +1,5 @@
 import { columnFrame, drawBlock, noPadding, plotFrame } from "../../../tree/index.js"
-import { BlockPropertyError, choice, keysOf, text, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, choice, keysOf, text, counts } from "../../../tree/index.js"
 import type { Child } from "../../../tree/index.js"
 import { niceTicks } from "../../../tree/index.js"
 import { targetRows } from "../../../target-rows-property.js"
@@ -32,7 +32,7 @@ export const gapAnalysis = defineBlock({
   layout: "plot",
   minimum: ({ rows }) => ({
     w: "{sizing.gapAnalysis.minimum.w}",
-    h: minimumHeights[Math.max(0, rows.length - rules.baseRows)],
+    h: minimumHeights[Math.max(0, Math.min(rows.length, rules.most) - rules.baseRows)],
   }),
   props: {
     title: text("Harbor needs to cut wait time by 14 minutes", titleMeaning),
@@ -52,9 +52,10 @@ export const gapAnalysis = defineBlock({
   variants: [],
   build: ({ title, subtitle, rows, suffix, better }, kit) => {
     if (rows.length > rules.most)
-      throw new BlockPropertyError(
+      advise(
         "rows",
-        "Use the table block for more than six rows, or split the gap analysis across slides.",
+        "block-count",
+        `${String(rows.length)} rows are more than the ${String(rules.most)} a gap analysis reads well with. Keep the outcomes the title is about, or use the table block.`,
       )
     const values = rows.flatMap(([, current, target]) => [current, target])
     const available = values.filter((value) => value !== null)

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest"
 
 import { BlockPropertyError, block, formats, styles } from "../../../index.js"
 import { drawn } from "../../../testing/drawn-chart.js"
+import { pastLimit } from "../../../testing/past-limit.js"
 
 const refusal = (props: object) => {
   const { theme } = styles[0]!
@@ -31,9 +32,20 @@ describe("the priority buckets", () => {
     expect(sample.at("Undecided").y).toBeGreaterThan(sample.at("Bucket: must").y + sample.at("Bucket: must").h)
   })
 
-  it("refuses an item in two buckets, a scope that is all Must, and an undecided item that is also in a bucket", () => {
+  it("refuses an item in two buckets, no item at all, and an undecided item that is also in a bucket", () => {
     expect(refusal({ wont: ["Card payments"] }).message).toMatch(/"Card payments" is in Must have and in Won’t have/)
-    expect(refusal({ should: [], could: [] }).message).toMatch(/every item in scope is a Must have/)
+    expect(refusal({ must: [], should: [], could: [], wont: [] }).message).toMatch(/at least one item/)
     expect(refusal({ undecided: ["Mobile app"] }).field).toBe("undecided")
+  })
+
+  it("notes a scope that is all Must and a ninth item in a bucket, and draws them", () => {
+    const nine = Array.from({ length: 9 }, (_, at) => `Item ${String(at + 1)}`)
+    expect(pastLimit("priority-buckets", { must: nine.slice(1) })).toEqual({ notes: [], problems: [] })
+    for (const [props, said] of [
+      [{ should: [], could: [] }, /^must block-form: every item in scope is a Must have/],
+      [{ must: nine }, /^must block-count: 9 items are more than the 8/],
+      [{ undecided: nine }, /^undecided block-count: 9 items/],
+    ] as const)
+      expect(pastLimit("priority-buckets", props)).toEqual({ notes: [expect.stringMatching(said)], problems: [] })
   })
 })

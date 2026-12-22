@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 
 import { block, formats, styles } from "../../../index.js"
 import { refusal } from "../../../testing/refusal.js"
+import { pastLimit } from "../../../testing/past-limit.js"
 
 const tree = (props: object) => block("cost-benefit", props, { theme: styles[0]!.theme, size: formats[0]!.size })
 const named = (node: doom.TreeNode | undefined, name: string) => node?.children?.find((child) => child.name === name)
@@ -30,5 +31,25 @@ describe("the cost benefit", () => {
     expect(refusal("cost-benefit", { costs: [{ name: "Costs", amount: "$8.3m", range: "" }] }).message).toMatch(
       /one unit/,
     )
+  })
+
+  it("notes a sixth money line and a sixth unvalued item, and draws them", () => {
+    const lines = (count: number) =>
+      Array.from({ length: count }, (_, at) => ({ name: `Line ${String(at + 1)}`, amount: "£1.4m", range: "" }))
+    expect(pastLimit("cost-benefit", { costs: lines(4) })).toEqual({ notes: [], problems: [] })
+    expect(pastLimit("cost-benefit", { costs: lines(5) })).toEqual({
+      notes: [expect.stringMatching(/^costs block-count: 6 money lines are more than the 5/)],
+      problems: [],
+    })
+    expect(pastLimit("cost-benefit", { benefits: lines(5), costs: lines(4) })).toEqual({
+      notes: [expect.stringMatching(/^benefits block-count: 9 money lines/)],
+      problems: [],
+    })
+    const unvalued = Array.from({ length: 6 }, (_, at) => `Item ${String(at + 1)}`)
+    expect(pastLimit("cost-benefit", { unvalued })).toEqual({
+      notes: [expect.stringMatching(/^unvalued block-count: 6 unvalued items/)],
+      problems: [],
+    })
+    expect(refusal("cost-benefit", { benefits: lines(6), costs: lines(6) }).message).toMatch(/has columns for/)
   })
 })

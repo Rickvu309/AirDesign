@@ -1,7 +1,17 @@
-import { BlockPropertyError, type Item, items, keysOf, list, text, counts } from "../../../tree/index.js"
+import {
+  advise,
+  BlockPropertyError,
+  gridMost,
+  type Item,
+  items,
+  keysOf,
+  list,
+  text,
+  counts,
+} from "../../../tree/index.js"
 import { type Child, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
-import { type CardRow, cardColumns } from "../../../families/tables/index.js"
+import { type CardRow, cardColumns, mostCards } from "../../../families/tables/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
 const rules = counts({ fewest: 2, most: 3, aspects: 5 })
@@ -35,18 +45,18 @@ export const thenAndNow = defineBlock({
         { name: "Sensor 2", date: "Launched 2019", change: "Finger pricks ended" },
         { name: "Sensor 3", date: "Launched 2024", change: "Days of wear rose by half" },
       ],
-      { min: rules.fewest, max: rules.most },
+      { min: 1, max: mostCards, best: "2 to 3" },
     ),
     aspects: list(
-      list(text(""), [], rules.most),
+      list(text(""), [], mostCards),
       [
         ["7 days of wear", "10 days of wear", "15 days of wear"],
         ["Finger-prick calibration", "Factory calibration", "Factory calibration"],
         ["Handheld reader", "Phone app", "Phone app or watch"],
         ["12-hour warm-up", "1-hour warm-up", "30-minute warm-up"],
       ],
-      rules.aspects,
-      "a list of up to five aspects, each a list with one text per generation in order",
+      gridMost.rows,
+      "a list of aspects, up to five reading best, each a list with one text per generation in order",
     ),
   },
   variants: [],
@@ -62,6 +72,20 @@ export const thenAndNow = defineBlock({
       throw new BlockPropertyError(
         "generations",
         `then-and-now: ${quoted(undated.name)} has no date. Date every generation, such as "Launched 2019".`,
+      )
+    if (generations.length < rules.fewest || generations.length > rules.most)
+      advise(
+        "generations",
+        "block-count",
+        generations.length < rules.fewest
+          ? "1 generation shows no change; this block reads best with two or three. Add the generation before it."
+          : `${String(generations.length)} generations are more than the ${String(rules.most)} this block reads well with. Keep the earliest, a middle one and today's, or use a timeline.`,
+      )
+    if (aspects.length > rules.aspects)
+      advise(
+        "aspects",
+        "block-count",
+        `${String(aspects.length)} aspects are more than the ${String(rules.aspects)} each generation reads well with. Keep the aspects that changed.`,
       )
     const keys = keysOf(
       generations.map(({ name }) => name),

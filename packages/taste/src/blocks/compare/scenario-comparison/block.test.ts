@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 
 import { BlockPropertyError, block, formats, styles } from "../../../index.js"
 import { drawn } from "../../../testing/drawn-chart.js"
+import { pastLimit } from "../../../testing/past-limit.js"
 
 const refusal = (props: object) => {
   const { theme } = styles[0]!
@@ -38,17 +39,27 @@ describe("the scenario comparison", () => {
     expect(sample.at("Measure").y).toBeGreaterThan(sample.at("Figure").y)
   })
 
-  it("refuses a likelihood on some cases only, and an assumption without one text per case", () => {
-    expect(
-      refusal({
-        cases: [
-          { name: "Downside", figure: "$31m", likelihood: "" },
-          { name: "Base case", figure: "$48m", likelihood: "50% likely" },
-        ],
-        assumptions: [["Flat", "Up"]],
-      }).message,
-    ).toMatch(/every case, in the same format, or to none/)
+  it("refuses an assumption without one text per case", () => {
     expect(refusal({ assumptions: [["Flat", "Up"]] }).message).toMatch(/one text per case/)
-    expect(refusal({ assumptions: [] }).field).toBe("assumptions")
+  })
+
+  it("notes one case, a fifth, missing or many assumptions and a likelihood on some cases, and draws them", () => {
+    const plan = (count: number, rows: number, likelihood = "") => ({
+      cases: Array.from({ length: count }, (_, at) => ({
+        name: `Case ${String(at + 1)}`,
+        figure: `$${String(30 + at)}m`,
+        likelihood: at === 0 ? likelihood : "",
+      })),
+      assumptions: Array.from({ length: rows }, () => Array.from({ length: count }, () => "Prices stay flat")),
+    })
+    expect(pastLimit("scenario-comparison", plan(4, 4))).toEqual({ notes: [], problems: [] })
+    for (const [props, said] of [
+      [plan(1, 1), /^cases block-count: 1 case leaves nothing/],
+      [plan(5, 1), /^cases block-count: 5 cases are more than the 4/],
+      [plan(3, 0), /^assumptions block-form: no assumptions are given/],
+      [plan(3, 5), /^assumptions block-count: 5 assumptions are more than the 4/],
+      [plan(3, 1, "50% likely"), /^cases block-form: some cases have a likelihood/],
+    ] as const)
+      expect(pastLimit("scenario-comparison", props)).toEqual({ notes: [expect.stringMatching(said)], problems: [] })
   })
 })

@@ -2,6 +2,18 @@ import { describe, expect, it } from "vitest"
 
 import { drawn } from "../../../testing/drawn-chart.js"
 import { refusal } from "../../../testing/refusal.js"
+import { pastLimit } from "../../../testing/past-limit.js"
+
+const field = (players: number, attributes: number) => ({
+  rows: [
+    ["Company", ...Array.from({ length: attributes }, (_, at) => `A${String(at + 1)}`)],
+    ...Array.from({ length: players }, (_, at) => [
+      `Player ${String(at + 1)}`,
+      ...Array.from({ length: attributes }, () => "1"),
+    ]),
+  ],
+  focus: "",
+})
 
 describe("the competitor grid", () => {
   it("sets our row apart with one band and answers yes or no with marks a key explains", () => {
@@ -24,32 +36,29 @@ describe("the competitor grid", () => {
     expect(sample.has("Key")).toBe(false)
   })
 
-  it("refuses two players, one attribute, seven attributes, and a focus that names no player", () => {
-    expect(
-      refusal("competitor-grid", {
-        rows: [
-          ["Company", "A", "B"],
-          ["Ours", "1", "2"],
-          ["Them", "3", "4"],
-        ],
-      }).message,
-    ).toMatch(/at least three competitors/)
-    expect(
-      refusal("competitor-grid", {
-        rows: [
-          ["Company", "Customers"],
-          ["Ours", "1"],
-          ["B", "2"],
-          ["C", "3"],
-        ],
-      }).message,
-    ).toMatch(/at least two attributes/)
-    const wide = ["Company", ...Array.from({ length: 7 }, (_, at) => `A${String(at + 1)}`)]
-    expect(
-      refusal("competitor-grid", {
-        rows: [wide, ...["Ours", "B", "C"].map((name) => [name, ...wide.slice(1).map(() => "1")])],
-      }).message,
-    ).toMatch(/at most six attributes/)
+  it("refuses a field with no attribute, a focus that names no player, and more players than the body holds", () => {
+    expect(refusal("competitor-grid", { rows: [["Company"], ["Ours"]] }).message).toMatch(/at least one attribute/)
     expect(refusal("competitor-grid", { focus: "Zephyr" }).field).toBe("focus")
+    expect(refusal("competitor-grid", field(16, 3)).field).toBe("box")
+  })
+
+  it("notes two players, one attribute and seven, and draws them", () => {
+    expect(pastLimit("competitor-grid", field(3, 2))).toEqual({ notes: [], problems: [] })
+    expect(pastLimit("competitor-grid", field(2, 2))).toEqual({
+      notes: [expect.stringMatching(/^rows block-count: 2 competitors make a thin grid/)],
+      problems: [],
+    })
+    expect(pastLimit("competitor-grid", field(3, 1))).toEqual({
+      notes: [expect.stringMatching(/^rows block-count: 1 attribute makes a thin grid/)],
+      problems: [],
+    })
+    expect(pastLimit("competitor-grid", field(3, 7))).toEqual({
+      notes: [expect.stringMatching(/^rows block-count: 7 attributes are more than the 6/)],
+      problems: [],
+    })
+    expect(pastLimit("competitor-grid", field(3, 12))).toEqual({
+      notes: [expect.stringMatching(/^rows block-count: 12 attributes/)],
+      problems: [],
+    })
   })
 })

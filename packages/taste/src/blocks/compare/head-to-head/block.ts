@@ -1,4 +1,5 @@
 import {
+  advise,
   BlockPropertyError,
   aspect,
   gridMost,
@@ -15,7 +16,7 @@ import type { Kit } from "../../../parts/index.js"
 import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
-const rules = counts({ most: 7 })
+const rules = counts({ fewest: 2 })
 const sides = ["left", "right"] as const
 const figures = new Intl.NumberFormat("en", {
   notation: "compact",
@@ -119,10 +120,11 @@ export const headToHead = defineBlock({
     const bandEdge = kit.number("{layout.region.headToHead.labelBandShare}")
     if (rivals.length !== sides.length)
       throw new BlockPropertyError("rivals", "Head to head compares two rivals. Use competitor grid for a wider field.")
-    if (rows.length < 2 || rows.length > rules.most)
-      throw new BlockPropertyError(
+    if (rows.length < rules.fewest)
+      advise(
         "rows",
-        "Give two to seven measures. Use bar for one measure or scorecard for a longer comparison.",
+        "block-count",
+        "1 measure makes a thin head to head; it reads best with two to seven. Add a measure, or use a bar block.",
       )
     if (
       rows.some(([, values]) => values.length !== sides.length || values.some((value) => value !== null && value < 0))

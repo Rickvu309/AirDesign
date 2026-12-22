@@ -1,4 +1,4 @@
-import { BlockPropertyError, filled, gridMost, keysOf, list, share, text, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, filled, gridMost, keysOf, list, share, text, counts } from "../../../tree/index.js"
 import { fixedFacts } from "../../../tree/index.js"
 import { type Child, columnFrame, originBox, rowFrame } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -30,7 +30,7 @@ export const weightedScoring = defineBlock({
   props: {
     title: text("Weighted scores by option", 'the table heading, or "" to omit it'),
     rows: list(
-      list(text(""), [], gridMost.columns),
+      list(text(""), [], gridMost.columns - 1),
       [
         ["Option", "Service quality", "Room to grow", "Ease of delivery", "Staff support"],
         ["Keep in-house", "50", "30", "90", "85"],
@@ -57,21 +57,30 @@ export const weightedScoring = defineBlock({
     const block = "weighted-scoring"
     const { header, body, names } = readTable(block, rows, [], ["Highlight"], ["Header", "Scale", "Reason"])
     const criteria = header.slice(1)
+    if (criteria.length === 0)
+      throw new BlockPropertyError("rows", `${block}: give at least one criterion as a column after the option names.`)
     if (criteria.length < rules.fewestCriteria || criteria.length > rules.mostCriteria)
-      throw new BlockPropertyError(
+      advise(
         "rows",
-        `${block}: weigh two to seven criteria. Group more under a few named objectives and score the groups.`,
+        "block-count",
+        criteria.length < rules.fewestCriteria
+          ? "1 criterion needs no weights; this block reads best with two to seven. Add a criterion, or rank the options in a bar block."
+          : `${String(criteria.length)} criteria are more than the ${String(rules.mostCriteria)} a weighted score reads well with. Group them under a few named objectives, and score the groups.`,
       )
     if (body.length < rules.fewest || body.length > rules.most)
-      throw new BlockPropertyError(
+      advise(
         "rows",
-        `${block}: score two to five options. Screen a longer list first and keep it in a backup table with the same criteria and weights.`,
+        "block-count",
+        body.length < rules.fewest
+          ? "1 option has nothing to score against; this block reads best with two to five. Score the options it was chosen over."
+          : `${String(body.length)} options are more than the ${String(rules.most)} a weighted score reads well with. Screen the list first, and keep the full list in a backup table.`,
       )
     const priced = criteria.find((criterion) => money.test(criterion))
     if (priced !== undefined)
-      throw new BlockPropertyError(
+      advise(
         "rows",
-        `${block}: ${quoted(priced)} scores cost as a criterion. Keep cost out of the weighted criteria and show it beside the totals.`,
+        "block-form",
+        `${quoted(priced)} scores cost as a criterion, which hides the money inside the total. Show cost beside the totals instead.`,
       )
     if (weights.length !== criteria.length)
       throw new BlockPropertyError(
@@ -109,9 +118,10 @@ export const weightedScoring = defineBlock({
     const ranked = options.toSorted((left, right) => (right.total ?? -1) - (left.total ?? -1))
     const best = ranked[0]!
     if (wanted !== "" && best.row[0]?.trim() !== wanted && reason.trim() === "")
-      throw new BlockPropertyError(
+      advise(
         "reason",
-        `${block}: ${quoted(wanted)} is chosen but ${quoted(best.row[0] ?? "")} has the highest total. Say why in reason.`,
+        "block-form",
+        `${quoted(wanted)} is chosen but ${quoted(best.row[0] ?? "")} has the highest total, so a reader will ask why. Say why in reason.`,
       )
     const keys = keysOf(
       ranked.map(({ row }) => row[0] ?? ""),

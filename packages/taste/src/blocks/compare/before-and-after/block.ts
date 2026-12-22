@@ -1,8 +1,20 @@
-import { BlockPropertyError, filled, type Item, items, keysOf, quote } from "../../../tree/index.js"
+import {
+  advise,
+  BlockPropertyError,
+  counts,
+  filled,
+  gridMost,
+  type Item,
+  items,
+  keysOf,
+  quote,
+} from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, noPadding, originBox } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { gridOf, ruledRows, shared } from "../../../families/tables/index.js"
+
+const rules = counts({ fewest: 2, most: 5 })
 const inside = { t: "{inset.text}", r: "{inset.text}", b: "{inset.text}", l: "{inset.text}" } as const
 const bare = /^[0-9$€£¥.]/u
 
@@ -66,9 +78,10 @@ function changeOf(kit: Kit, aspect: string, change: string): readonly Child[] {
   const words = change.trim()
   if (words === "") return []
   if (bare.test(words))
-    throw new BlockPropertyError(
+    advise(
       "aspects",
-      `before-and-after: the change ${quote(words)} needs a sign. Write how much changed as "+24 pts" or "−18% of stock", say it in words, or leave it empty and let the arrow carry the change.`,
+      "block-words",
+      `the change ${quote(words)} has no sign, so a reader cannot tell a rise from a fall. Write it as "+24 pts" or "−18% of stock", or say it in words.`,
     )
   return [
     besideOf(`${aspect} change`, "change", [
@@ -103,7 +116,7 @@ export const beforeAndAfter = defineBlock({
   evidence: ["Photos or accounts of one subject at two times"],
   purpose: "Show one subject before and after.",
   guidance:
-    'One subject in two states, never two competing options: those go to the comparison block. Name each state in earlier and later, with its date where that matters; the earlier state sits on the left. Give each aspect of the change its own row, with its before and its after on one line, and write the two states in one grammatical form down each column. Leave a state empty while it is not known: its panel stays empty. Write each change as a signed amount with its unit, such as "+24 pts" or "−18% of stock", or in words where there is no number; the block writes it in its own column under the heading you set in change. Leave a change empty and its cell stays empty, with the arrow carrying the change; when no aspect has a change, the block draws no change column. More than five aspects, or more rows than a slide\'s body holds, are refused: cut to the aspects the change turns on, or split them across slides under the same headings in the same order.',
+    'One subject in two states, never two competing options: those go to the comparison block. Name each state in earlier and later, with its date where that matters; the earlier state sits on the left. Give each aspect of the change its own row, with its before and its after on one line, and write the two states in one grammatical form down each column. Leave a state empty while it is not known: its panel stays empty. Write each change as a signed amount with its unit, such as "+24 pts" or "−18% of stock", or in words where there is no number; the block writes it in its own column under the heading you set in change. Leave a change empty and its cell stays empty, with the arrow carrying the change; when no aspect has a change, the block draws no change column. Two to five aspects read best, and more rows than a slide\'s body holds are refused: cut to the aspects the change turns on, or split them across slides under the same headings in the same order.',
   layout: "grid",
   minimum: { w: "{sizing.beforeAndAfter.minimum.w}" },
   props: {
@@ -138,7 +151,7 @@ export const beforeAndAfter = defineBlock({
           change: "+1.5 jobs",
         },
       ],
-      { min: 2, max: 5 },
+      { min: 1, max: gridMost.rows, best: "2 to 5" },
     ),
   },
   renamed: { before: "earlier", after: "later" },
@@ -147,9 +160,18 @@ export const beforeAndAfter = defineBlock({
     const names = aspects.map(({ name }) => name.trim())
     const twice = names.find((name, at) => names.indexOf(name) !== at)
     if (twice !== undefined)
-      throw new BlockPropertyError(
+      advise(
         "aspects",
-        `before-and-after: two aspects are named ${quote(twice)}. Name each aspect of the change once.`,
+        "block-form",
+        `two aspects are named ${quote(twice)}, so a reader cannot tell them apart. Name each aspect once.`,
+      )
+    if (aspects.length < rules.fewest || aspects.length > rules.most)
+      advise(
+        "aspects",
+        "block-count",
+        aspects.length < rules.fewest
+          ? "1 aspect makes a thin before and after; it reads best with two to five. Add another, or state the change in a sentence."
+          : `${String(aspects.length)} aspects are more than the ${String(rules.most)} a before and after reads well with. Keep the aspects the change turns on, or split them across slides under the same headings.`,
       )
     const blank = names.findIndex((name) => name === "")
     if (blank >= 0)
