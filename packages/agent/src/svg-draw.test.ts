@@ -40,9 +40,9 @@ it("draws a thick butt-capped line as a rect of the same extent and trims butt-c
   expect(doom.propOf(bar!, "box")).toMatchObject({ x: 50, y: 0, w: 200, h: 20, rotation: 0 })
   expect(doom.propOf(node((answer.fields.result as { id: string }).id), "box")).toMatchObject({ y: 30 })
   expect(arc).toMatchObject({ name: "Arc", geometry: { kind: "path" }, stroke: { weight: 20 } })
-  const curve = doom.propOf(arc!, "box")
+  const curve = doom.propOf(arc!, "box")!
   expect(curve.w).toBeCloseTo(199, 0)
   expect(curve.h).toBeCloseTo(90, 0)
   expect(round).toMatchObject({ name: "Round", geometry: { kind: "path" } })
-  expect(doom.propOf(round!, "box").w).toBeCloseTo(100, 5)
+  expect(doom.propOf(round!, "box")!.w).toBeCloseTo(100, 5)
 })

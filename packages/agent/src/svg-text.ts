@@ -1,3 +1,4 @@
+import { quote } from "@airdesign/taste"
 import { resolveFont, verticalMetrics } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
@@ -102,7 +103,7 @@ function faceOf(list: string | undefined, scope: Scope): { family: string; weigh
   const unknown = names.find((name) => !generic.has(name.toLowerCase()))
   if (unknown === undefined) return undefined
   return refuse(
-    `${unknown} in ${scope.at} is not in AirDesign's font catalog, so nothing landed. Name a family the catalog holds, such as Inter, Montserrat, Lora or Playfair Display.`,
+    `${quote(unknown)} in ${scope.at} is not in AirDesign's font catalog, so nothing landed. Name a family the catalog holds, such as Inter, Montserrat, Lora or Playfair Display.`,
   )
 }
 
@@ -126,10 +127,10 @@ function computedOf(
 ): Computed {
   const rawSize = style["font-size"]
   const size = rawSize === parentStyle["font-size"] ? parent.size : lengthOf(rawSize, parent.size, parent.size)
-  if (size === undefined || size <= 0) skip(scope, `font-size ${rawSize ?? ""} is not a size this import reads.`)
+  if (size === undefined || size <= 0) skip(scope, `font-size ${quote(rawSize ?? "")} is not a size this import reads.`)
   const rawWeight = style["font-weight"]
   const weight = rawWeight === parentStyle["font-weight"] ? parent.weight : weightOf(rawWeight, parent.weight)
-  if (weight === undefined) skip(scope, `font-weight ${rawWeight ?? ""} is not a weight this import reads.`)
+  if (weight === undefined) skip(scope, `font-weight ${quote(rawWeight ?? "")} is not a weight this import reads.`)
   const space = element.attrs["xml:space"]
   return {
     size: size === undefined || size <= 0 ? parent.size : size,
@@ -143,8 +144,10 @@ function inkOf(style: Style, scope: Scope, fade: number): { color: doom.Color | 
   const fill = style.fill ?? "black"
   if (/^\s*(none|transparent)\s*$/i.test(fill)) return "none"
   const box = { x: 0, y: 0, w: 0, h: 0 }
-  const [paint] = paintsOf(fill, style["fill-opacity"], style, {
+  const [paint] = paintsOf({ ...style, fill }, "fill", {
     ids: scope.doc.ids,
+    sheet: scope.doc.sheet,
+    viewport: scope.doc.viewport,
     skip: (note) => skip(scope, note),
     bounds: box,
     matrix: scope.matrix,
@@ -178,7 +181,7 @@ function lookOf(style: Style, computed: Computed, scope: Scope, k: number): Look
   if (decoration.includes("overline")) skip(scope, "text-decoration overline is not drawn.")
   const spacing = style["letter-spacing"]
   const tracking = spacing === undefined || spacing === "normal" ? 0 : lengthOf(spacing, computed.size, computed.size)
-  if (tracking === undefined) skip(scope, `letter-spacing ${spacing ?? ""} is not a length this import reads.`)
+  if (tracking === undefined) skip(scope, `letter-spacing ${quote(spacing ?? "")} is not a length this import reads.`)
   return {
     font: "font" in stored ? stored.font : undefined,
     vertical: verticalOf(face?.family),
@@ -205,7 +208,7 @@ const spanOf = (look: Look, end: number): doom.Span => ({
   ...(look.color === undefined ? {} : { color: look.color }),
 })
 
-const lookKey = (look: Look) => JSON.stringify([spanOf(look, 0), look.alpha])
+const lookValue = (look: Look) => [spanOf(look, 0), look.alpha]
 
 function linesOf(element: Element, scope: Scope, k: number): readonly Line[] {
   const { w: vw, h: vh } = scope.doc.viewport
@@ -221,7 +224,7 @@ function linesOf(element: Element, scope: Scope, k: number): readonly Line[] {
   const start = (x: number, y: number, style: Style) => {
     const anchor = style["text-anchor"]
     const baseline = style["dominant-baseline"] ?? "auto"
-    if (!(baseline in baselines)) skip(scope, `dominant-baseline ${baseline} draws on the alphabetic baseline.`)
+    if (!(baseline in baselines)) skip(scope, `dominant-baseline ${quote(baseline)} draws on the alphabetic baseline.`)
     line = {
       x,
       y,
@@ -239,7 +242,7 @@ function linesOf(element: Element, scope: Scope, k: number): readonly Line[] {
     if (text === "" || look === undefined || line === undefined) return
     space = text.endsWith(" ")
     const last = line.runs.at(-1)
-    if (last !== undefined && lookKey(last.look) === lookKey(look)) last.text += text
+    if (last !== undefined && doom.sameValue(lookValue(last.look), lookValue(look))) last.text += text
     else line.runs.push({ text, look })
   }
   const visit = (target: Element, style: Style, computed: Computed) => {
@@ -253,7 +256,7 @@ function linesOf(element: Element, scope: Scope, k: number): readonly Line[] {
       }
       if (child.name !== "tspan" && child.name !== "a") {
         if (child.name !== "title" && child.name !== "desc")
-          skip(scope, `<${child.name}> inside text is not drawn, so its letters are left out.`)
+          skip(scope, `The ${quote(child.name)} element inside text is not drawn, so its letters are left out.`)
         continue
       }
       const own = styleOf(child, style, scope.doc.sheet(child))
@@ -288,8 +291,13 @@ const tallest = (line: Line) => Math.max(...line.runs.map((run) => run.look.size
 const boxesOf = (line: Line) =>
   line.runs.map(({ look }) => ({ size: look.size, ascent: look.vertical.ascent, descent: look.vertical.descent }))
 
-const lineKey = (line: Line) =>
-  JSON.stringify([line.anchor, line.baseline, line.runs[0]!.look.size, line.runs[0]!.look.vertical, boxesOf(line)])
+const lineOf = (line: Line) => [
+  line.anchor,
+  line.baseline,
+  line.runs[0]!.look.size,
+  line.runs[0]!.look.vertical,
+  boxesOf(line),
+]
 
 function grouped(lines: readonly Line[], k: number): readonly (readonly Line[])[] {
   const groups: Line[][] = []
@@ -302,7 +310,7 @@ function grouped(lines: readonly Line[], k: number): readonly (readonly Line[])[
     const joins =
       last !== undefined &&
       near(line.x, last.x, k) &&
-      lineKey(line) === lineKey(last) &&
+      doom.sameValue(lineOf(line), lineOf(last)) &&
       gap > 0 &&
       near(gap, step, k) &&
       scale >= doom.textLimits.lineHeight.min &&
@@ -347,12 +355,13 @@ function layerOf(element: Element, scope: Scope, lines: readonly Line[], k: numb
   )
   const spans: doom.Span[] = []
   let end = 0
-  let key: string | undefined
+  let before: unknown
   for (const run of runs) {
     end += run.text.length
-    if (lookKey(run.look) === key) spans.pop()
+    const value = lookValue(run.look)
+    if (doom.sameValue(value, before)) spans.pop()
     spans.push(spanOf(run.look, end))
-    key = lookKey(run.look)
+    before = value
   }
   if (new Set(runs.map((run) => run.look.alpha)).size > 1)
     skip(scope, "Letters with different opacities draw at the first one's opacity.")

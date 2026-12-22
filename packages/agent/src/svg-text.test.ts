@@ -27,7 +27,7 @@ const svg = (body: string, view = "0 0 800 400") => `<svg viewBox="${view}">${bo
 
 it("draws SVG text as an editable text layer whose first baseline sits on the SVG's y", async () => {
   const { answer, layers } = await svgText(
-    svg(`<text id="Title" x="40" y="100" font-family="Inter" font-size="48" fill="#1a73e8">Hello world</text>`),
+    svg(`<text id="Title" x="40" y="100" font-family="Inter" font-size="48" fill="accent1">Hello world</text>`),
   )
   expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
   const [{ layer, text, box }] = layers as [(typeof layers)[number]]
@@ -35,7 +35,7 @@ it("draws SVG text as an editable text layer whose first baseline sits on the SV
   expect(text).toMatchObject({
     chars: "Hello world",
     style: "body",
-    spans: [{ end: 11, font: "Inter", size: 48, bold: false, color: "#1a73e8" }],
+    spans: [{ end: 11, font: "Inter", size: 48, bold: false, color: { var: "accent1" } }],
   })
   expect(box.x).toBeCloseTo(40)
   expect(box.y).toBeCloseTo(100 - 46)
@@ -54,7 +54,7 @@ it("places Playfair Display by its own taller ascent", async () => {
 it("keeps tspans that change weight, color, style and decoration as spans of one layer", async () => {
   const { layers } = await svgText(
     svg(
-      `<text x="0" y="40" font-family="Lora" font-size="32">Grow <tspan font-weight="bold" fill="#e53935">fast</tspan>   and
+      `<text x="0" y="40" font-family="Lora" font-size="32">Grow <tspan font-weight="bold" fill="accent2">fast</tspan>   and
       <tspan font-style="italic" text-decoration="underline">well</tspan></text>`,
     ),
   )
@@ -62,7 +62,7 @@ it("keeps tspans that change weight, color, style and decoration as spans of one
   expect(layers[0]!.text.chars).toBe("Grow fast and well")
   expect(layers[0]!.text.spans).toEqual([
     expect.objectContaining({ end: 5, font: "Lora", bold: false }),
-    expect.objectContaining({ end: 9, font: "Lora", bold: true, color: "#e53935" }),
+    expect.objectContaining({ end: 9, font: "Lora", bold: true, color: { var: "accent2" } }),
     expect.objectContaining({ end: 14, font: "Lora", bold: false }),
     expect.objectContaining({ end: 18, font: "Lora", italic: true, underline: true }),
   ])
@@ -91,8 +91,8 @@ it("stores catalog families, named weights and the theme font the way Doom does"
 it("refuses a font list with no family the catalog holds", async () => {
   const { answer } = await svgText(svg(`<text x="0" y="40" font-family="'Segoe UI', sans-serif">Hi</text>`))
   expect(answer.ok).toBe(false)
-  expect(JSON.stringify(answer.fields)).toContain(
-    "Segoe UI in text[1] is not in AirDesign's font catalog, so nothing landed. Name a family the catalog holds, such as Inter, Montserrat, Lora or Playfair Display.",
+  expect((answer.fields as { note: string }).note).toContain(
+    `"Segoe UI" in "text"[1] is not in AirDesign's font catalog, so nothing landed. Name a family the catalog holds, such as Inter, Montserrat, Lora or Playfair Display.`,
   )
 })
 
@@ -170,7 +170,7 @@ it("collapses whitespace, sets tracking and fades by opacity", async () => {
 it("notes what text cannot keep", async () => {
   const { layers, notes } = await svgText(
     svg(
-      `<text x="0" y="40" transform="skewX(20)" font-family="Inter" stroke="#000">Leaning</text>
+      `<text x="0" y="40" transform="skewX(20)" font-family="Inter" stroke="text">Leaning</text>
       <text x="0" y="80" font-family="Inter" fill="none">Hidden</text>`,
     ),
   )
