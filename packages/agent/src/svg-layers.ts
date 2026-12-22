@@ -32,6 +32,8 @@ export type Doc = {
   readonly viewport: { readonly w: number; readonly h: number }
   readonly skipped: Skip[]
   readonly sheet: (element: Element) => Style
+  readonly inlining: readonly Element[]
+  readonly inlined: { size: number }
 }
 
 export class SvgRefused extends Error {}
@@ -101,7 +103,7 @@ export function looks(scope: Scope, bounds: Box, placed: Placed) {
   }
 }
 
-const named = (element: Element) => {
+export const named = (element: Element) => {
   const name = element.attrs.id ?? element.attrs["data-name"] ?? element.attrs["aria-label"]
   return name === undefined || name.trim() === "" ? {} : { name: name.slice(0, doom.limits.name) }
 }
@@ -131,7 +133,7 @@ function closedForm(
   ]
 }
 
-const moved = (m: Matrix, segments: readonly Segment[]): Segment[] =>
+export const moved = (m: Matrix, segments: readonly Segment[]): Segment[] =>
   segments.map((s) =>
     s.kind === "close"
       ? s
@@ -338,7 +340,7 @@ export function frameOf(
   }
 }
 
-function group(element: Element, scope: Scope): readonly Layer[] {
+export function group(element: Element, scope: Scope): readonly Layer[] {
   const layers = childrenOf(element, scope)
   const opacity = Number.parseFloat(scope.style.opacity ?? "1")
   const faded = Number.isFinite(opacity) && opacity < 1 ? { opacity: Math.max(0, opacity) } : {}
@@ -419,11 +421,14 @@ export function compileSvg(svg: string, box: Box | undefined, name: string | und
   const width = lengthOf(root.attrs.width, view?.w ?? 0)
   const height = lengthOf(root.attrs.height, view?.h ?? 0)
   const own = { x: 0, y: 0, w: width ?? view?.w ?? 0, h: height ?? view?.h ?? 0 }
+  const skipped: Skip[] = []
   const doc: Doc = {
     ids: indexed(root),
     viewport: view ?? own,
-    skipped: [],
-    sheet: sheetOf(root),
+    skipped,
+    sheet: sheetOf(root, (note) => skipped.push({ at: "style", note })),
+    inlining: [],
+    inlined: { size: 0 },
   }
   const top: Scope = { matrix: identity, style: initialStyle, at: "", doc }
   const fit = view ?? (own.w > 0 && own.h > 0 ? own : undefined)
@@ -432,7 +437,7 @@ export function compileSvg(svg: string, box: Box | undefined, name: string | und
   const place = box ?? (fit === undefined ? undefined : own)
   const matrix =
     place === undefined ? identity : fitted(fit, place, root.attrs.preserveAspectRatio, (note) => skip(top, note))
-  const scope: Scope = { ...top, matrix, style: styleOf(root, initialStyle) }
+  const scope: Scope = { ...top, matrix, style: styleOf(root, initialStyle, doc.sheet(root)) }
   let layers: readonly Layer[]
   try {
     layers = childrenOf(root, scope)
