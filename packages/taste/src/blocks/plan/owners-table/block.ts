@@ -1,4 +1,4 @@
-import { BlockPropertyError, gridMost, list, text, type Values, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, gridMost, list, text, type Values, counts } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -55,32 +55,43 @@ function lettersOf(block: string, said: string): readonly Letter[] {
 function ownersFrame(block: string, root: string, { rows }: OwnersProps, kit: Kit): LayoutFrame {
   const { header, body, names, rowNames } = readTable(block, rows, [], [], ["Header", "Key"])
   const count = header.length - 1
+  if (count < 1)
+    throw new BlockPropertyError("rows", `${block}: name at least one role in the header, after the tasks.`)
   if (count < ownersRules.fewestRoles)
-    throw new BlockPropertyError(
+    advise(
       "rows",
-      `${block}: give at least two roles as columns after the tasks. One owner and a date per action is a plan table.`,
+      "block-form",
+      "One role leaves nothing to compare. Add the other roles, or give each action one owner and a date in a plan table.",
     )
-  if (count > ownersRules.mostRoles) throw new BlockPropertyError("rows", `${block}: show at most six roles. ${advice}`)
+  if (count > ownersRules.mostRoles)
+    advise(
+      "rows",
+      "block-count",
+      `${String(count)} roles are more than the ${String(ownersRules.mostRoles)} the matrix reads well with. Merge the roles that take the same part, or split the matrix across slides.`,
+    )
   if (body.length < ownersRules.fewestTasks)
-    throw new BlockPropertyError(
-      "rows",
-      `${block}: give at least two tasks. Who takes part in one task reads better as a sentence.`,
-    )
+    advise("rows", "block-form", "Who takes part in one task reads better as a sentence. Add the other tasks.")
   if (body.length > ownersRules.mostTasks)
-    throw new BlockPropertyError("rows", `${block}: show at most ten tasks. ${advice}`)
+    advise(
+      "rows",
+      "block-count",
+      `${String(body.length)} tasks are more than the ${String(ownersRules.mostTasks)} the matrix reads well with. ${advice}`,
+    )
   const marked = body.map((row) => row.slice(1).map((said) => lettersOf(block, said)))
   marked.forEach((cells, at) => {
     const task = JSON.stringify(body[at]![0] ?? "")
     const accountable = cells.filter((letters) => letters.includes("A")).length
     if (accountable > 1)
-      throw new BlockPropertyError(
+      advise(
         "rows",
-        `${block}: ${task} has ${String(accountable)} accountable roles. Give each task one A, and split a shared task into the parts each role answers for.`,
+        "block-form",
+        `${task} has ${String(accountable)} accountable roles, so no single role answers for it. Give each task one A, or split it into the parts each role answers for.`,
       )
     if (!cells.some((letters) => letters.includes("R")))
-      throw new BlockPropertyError(
+      advise(
         "rows",
-        `${block}: mark the role that does ${task} with R, or write R/A where the accountable role does it.`,
+        "block-form",
+        `${task} has no R, so the matrix shows no role doing it. Mark the role that does it with R, or write R/A where the accountable role does it.`,
       )
   })
   const used = order.filter((letter) => marked.some((cells) => cells.some((letters) => letters.includes(letter))))

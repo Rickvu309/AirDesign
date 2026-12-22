@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, style } from "../../../index.js"
+import { drawnNotes } from "../../../testing/drawn-notes.js"
 
 const estimate = doom.measureWith({})
 
@@ -45,15 +46,29 @@ describe("the kanban", () => {
     ])
   })
 
-  it("refuses two states, six states, six cards in one state, a card in no state and a limit that is not a count", () => {
-    expect(refusal({ states: states.slice(0, 2), cards: [] }).message).toMatch(/checklist/)
-    const six = Array.from({ length: 6 }, (_, at) => ({ name: `State ${String(at + 1)}` }))
-    expect(refusal({ states: six, cards: [] }).message).toMatch(/at most five states/)
-    const crowded = Array.from({ length: 6 }, (_, at) => ({ state: "To do", name: `Task ${String(at + 1)}` }))
-    expect(refusal({ states, cards: crowded }).message).toMatch(/at most five a state/)
+  it("refuses a card in no state and a limit that is not a count", () => {
     expect(refusal({ states, cards: [{ state: "Later", name: "Hire" }] }).message).toMatch(/"Later"/)
     expect(refusal({ states: [{ name: "To do", limit: "few" }, ...states.slice(1)], cards: [] })).toMatchObject({
       field: "states",
     })
+  })
+
+  it("notes two states, six or seven states and six cards in one state, and draws them", () => {
+    const board = (count: number) => ({
+      states: Array.from({ length: count }, (_, at) => ({ name: `State ${String(at + 1)}` })),
+      cards: [],
+    })
+    const crowded = Array.from({ length: 6 }, (_, at) => ({ state: "To do", name: `Task ${String(at + 1)}` }))
+    expect(drawnNotes("kanban", {})).toMatchObject({ notes: [], problems: [] })
+    for (const [props, field, code, said] of [
+      [board(2), "states", "block-form", "checklist"],
+      [board(6), "states", "block-count", "6 states"],
+      [board(7), "states", "block-count", "7 states"],
+      [{ states, cards: crowded }, "cards", "block-count", "6 cards"],
+    ] as const)
+      expect(drawnNotes("kanban", props), said).toMatchObject({
+        notes: [{ field, code, note: expect.stringContaining(said) }],
+        problems: [],
+      })
   })
 })

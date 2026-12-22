@@ -1,4 +1,4 @@
-import { BlockPropertyError, counts } from "../../tree/index.js"
+import { advise, BlockPropertyError, counts } from "../../tree/index.js"
 import { fixedFacts } from "../../tree/index.js"
 import { type Child, type LayoutFrame, gridFrame, noPadding } from "../../tree/index.js"
 import { type Places, type Span, timeColumns } from "./time-columns.js"
@@ -8,11 +8,12 @@ const rules = {
   quarter: fixedFacts.monthsPerQuarter,
   half: fixedFacts.monthsPerHalfYear,
   year: fixedFacts.monthsPerYear,
-  ...counts({ mostPeriods: 12 }),
+  ...counts({ mostPeriods: 12, drawnPeriods: 24 }),
 }
 export const periods = ["month", "quarter", "half", "year"] as const
 type Period = (typeof periods)[number]
 
+const spoken = { month: "months", quarter: "quarters", half: "half-years", year: "years" } as const
 const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 const monthPattern = /^(\d{4})-(0[1-9]|1[0-2])$/
 
@@ -42,10 +43,20 @@ export function periodsOf(block: string, period: Period, earliest: number, lates
   const months = rules[period]
   const first = Math.floor(earliest / months) * months
   const count = Math.ceil(latest / months) - first / months
-  if (count > rules.mostPeriods)
+  const longer =
+    period === "year"
+      ? "Split the plan across slides"
+      : `Choose a longer period than ${period}, such as ${period === "month" ? "quarter" : "year"}`
+  if (count > rules.drawnPeriods)
     throw new BlockPropertyError(
       "period",
-      `${block}: the plan spans ${String(count)} ${period}s, more than the ${String(rules.mostPeriods)} this block shows; choose a longer period than ${period}, such as ${period === "month" ? "quarter" : "year"}`,
+      `${block}: the plan spans ${String(count)} ${spoken[period]}, and their names stop fitting past ${String(rules.drawnPeriods)}. ${longer}, and check the dates.`,
+    )
+  if (count > rules.mostPeriods)
+    advise(
+      "period",
+      "block-count",
+      `the plan spans ${String(count)} ${spoken[period]}, more than the ${String(rules.mostPeriods)} periods that read well. ${longer}.`,
     )
   return { months, first, count, total: count * months }
 }

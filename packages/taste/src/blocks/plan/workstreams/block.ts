@@ -1,4 +1,14 @@
-import { BlockPropertyError, choice, type Emphasis, focusIn, items, keysOf, text, counts } from "../../../tree/index.js"
+import {
+  advise,
+  BlockPropertyError,
+  choice,
+  type Emphasis,
+  focusIn,
+  items,
+  keysOf,
+  text,
+  counts,
+} from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import {
@@ -77,7 +87,7 @@ export const workstreams = defineBlock({
         { team: "Finance team", work: "Set budget", start: "2027-01", end: "2027-03" },
         { team: "Finance team", work: "Track pilot costs", start: "2027-04", end: "2027-12" },
       ],
-      { min: 2, max: 30 },
+      { min: 1, max: 30 },
     ),
     handoffs: items(
       ["team", "handoff", "date"],
@@ -98,14 +108,16 @@ export const workstreams = defineBlock({
       )
     const teams = [...new Set(work.map(({ team }) => team.trim()))]
     if (teams.length < rules.fewestTeams)
-      throw new BlockPropertyError(
+      advise(
         "work",
-        `workstreams: all the work is done by ${named(teams[0]!)}, and workstreams show two to six teams working at the same time. For one team's tasks with their own dates use a Gantt; for what it delivers each period use a roadmap`,
+        "block-form",
+        `all the work is done by ${named(teams[0]!)}, and workstreams read best with ${String(rules.fewestTeams)} to ${String(rules.mostTeams)} teams working at the same time. For one team's tasks with their own dates use a Gantt; for what it delivers each period use a roadmap.`,
       )
     if (teams.length > rules.mostTeams)
-      throw new BlockPropertyError(
+      advise(
         "work",
-        `workstreams: the work names ${String(teams.length)} teams and the block holds at most ${String(rules.mostTeams)} lanes; group the teams into families, or split them across slides with the same period`,
+        "block-count",
+        `${String(teams.length)} teams are more than the ${String(rules.mostTeams)} lanes that read well. Group the teams into families, or split them across slides with the same period.`,
       )
     const stray = handoffs.find(({ team }) => !teams.includes(team.trim()))
     if (stray !== undefined)

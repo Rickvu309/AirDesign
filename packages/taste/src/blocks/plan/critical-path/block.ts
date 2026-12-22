@@ -1,9 +1,19 @@
-import { BlockPropertyError, filled, type Item, items, reference, text, counts, quote } from "../../../tree/index.js"
+import {
+  advise,
+  BlockPropertyError,
+  filled,
+  type Item,
+  items,
+  reference,
+  text,
+  counts,
+  quote,
+} from "../../../tree/index.js"
 import { fixedFacts } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { columnFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
 
-const rules = counts({ most: 12, lanes: 3, standardRanks: 5, ranks: 6, idLength: 6 })
+const rules = counts({ most: 20, lanes: 3, standardRanks: 5, ranks: 6, idLength: 6 })
 const advice =
   "Show the driving path to one finish and put the detailed schedule on another slide. Use a Gantt to compare planned dates."
 
@@ -16,13 +26,21 @@ function refuse(field: string, note: string): never {
   throw new BlockPropertyError(field, `critical-path: ${note}`)
 }
 
+const counted = (count: number, noun: string) => `${String(count)} ${noun}${count === 1 ? "" : "s"}`
+
 function schedule(given: readonly Task[]) {
   const tasks = new Map<string, Activity>()
   for (const task of given) {
     const id = task.id.trim()
     const name = task.name.trim()
-    if (id === "" || id.length > rules.idLength || /[\s,]/u.test(id) || tasks.has(id))
+    if (id === "" || /[\s,]/u.test(id) || tasks.has(id))
       refuse("tasks", `Give every task a unique short identifier, such as A or B2. Check ${quote(id)}.`)
+    if (id.length > rules.idLength)
+      advise(
+        "tasks",
+        "block-words",
+        `the task identifier ${quote(id)} is longer than the ${String(rules.idLength)} characters that read well in a node. Shorten it, such as A or B2.`,
+      )
     if (name === "") refuse("tasks", `Give task ${id} a short action name.`)
     const duration = task.days?.trim() ?? ""
     const days = Number(duration)
@@ -81,7 +99,11 @@ function schedule(given: readonly Task[]) {
   const ordered = scheduled.map((task) => ({ ...task, rank: ranks - 1 - (tail.get(task.id)?.hops ?? 0) }))
   const lanes = Math.max(...ordered.map(({ rank }) => ordered.filter((task) => task.rank === rank).length))
   if (ranks > rules.ranks || lanes > rules.lanes)
-    refuse("tasks", `Keep the network to six ranks and three tasks per rank. ${advice}`)
+    advise(
+      "tasks",
+      "block-count",
+      `the network has ${counted(ranks, "rank")} with up to ${counted(lanes, "task")} in one, and it reads best within ${String(rules.ranks)} ranks and ${String(rules.lanes)} tasks per rank. ${advice}`,
+    )
   const total = Math.max(...ordered.map(({ finish }) => finish))
   if (!Number.isFinite(total)) refuse("tasks", `Use realistic working-day durations. ${advice}`)
   return { ordered, ranks, lanes, tail, total }
@@ -100,7 +122,7 @@ export const criticalPath = defineBlock({
   minimum: ({ tasks }) => {
     const { ranks } = schedule(tasks)
     const w =
-      ranks === rules.ranks
+      ranks >= rules.ranks
         ? "{sizing.criticalPath.minimum.sixRanks}"
         : ranks === rules.standardRanks
           ? "{sizing.criticalPath.minimum.fiveRanks}"
@@ -121,7 +143,7 @@ export const criticalPath = defineBlock({
         { id: "E1", name: "Run safety drills", days: "4", after: "C1" },
         { id: "F1", name: "Commission plant", days: "5", after: "D1, E1" },
       ],
-      { min: 2, max: rules.most },
+      { min: 1, max: rules.most },
       ["days", "after"],
       advice,
     ),
@@ -149,6 +171,7 @@ export const criticalPath = defineBlock({
     const terminalTasks = ordered.filter(({ id }) => !tail.has(id))
     const alignedTask = terminalTasks.length === 1 ? terminalTasks[0]?.id : undefined
     const finishNode = "Finish"
+    const tall = lanes > rules.lanes
     const nodeSizing = { w: "fill", h: "hug", minH: "{sizing.criticalPath.node}" } as const
     const finishSizing = { ...nodeSizing, minH: "{sizing.criticalPath.finishRow}" } as const
     const line = (from: string, to: string, path: ReturnType<typeof state>) =>
@@ -162,7 +185,7 @@ export const criticalPath = defineBlock({
       "Critical path",
       {
         box: originBox("{layout.region.body.w}", "{sizing.criticalPath.h}"),
-        sizing: { w: "fixed", h: "fixed" },
+        sizing: { w: "fixed", h: tall ? "hug" : "fixed" },
         gap: "{gap.related}",
       },
       [
@@ -171,7 +194,7 @@ export const criticalPath = defineBlock({
           type: "frame",
           name: "Task network",
           props: {
-            sizing: { w: "fill", h: "fill" },
+            sizing: { w: "fill", h: tall ? "hug" : "fill" },
             layout: {
               mode: "graph",
               direction: "right",

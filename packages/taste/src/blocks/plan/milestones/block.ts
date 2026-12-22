@@ -1,9 +1,20 @@
-import { BlockPropertyError, type Emphasis, focusIn, type Item, items, text, keysOf } from "../../../tree/index.js"
+import {
+  advise,
+  BlockPropertyError,
+  counts,
+  type Emphasis,
+  focusIn,
+  type Item,
+  items,
+  text,
+  keysOf,
+} from "../../../tree/index.js"
 import { type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../tree/index.js"
 import { reached } from "../../../parts/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { insetOf, monthOrQuarter, roomGrid, roomsOf } from "../../../families/time/index.js"
+const milestoneRules = counts({ most: 12, listed: 20 })
 const unknownDate = "Date to be confirmed"
 
 type Milestone = Item<"date" | "label" | "state">
@@ -106,7 +117,7 @@ export const milestones = defineBlock({
         { date: "2027-12", label: "Board decides on Germany", state: "planned" },
         { date: "2028-06", label: "First German store opens", state: "planned" },
       ],
-      { min: 2, max: 12 },
+      { min: 2, max: milestoneRules.listed },
     ),
     focus: text("", 'text matching the milestone the title is about, or "" to light every milestone'),
   },
@@ -117,6 +128,12 @@ export const milestones = defineBlock({
       focus,
       given.map(({ label }) => label),
     )
+    if (given.length > milestoneRules.most)
+      advise(
+        "milestones",
+        "block-count",
+        `${String(given.length)} milestones are more than the ${String(milestoneRules.most)} one track reads well with. Keep the dates the audience must know and move the rest to a roadmap or a backup slide.`,
+      )
     const marks = marksOf(given)
     const span = marks.at(-1)!.point
     const narrowest = Math.min(...marks.slice(1).map((mark, at) => mark.point - marks[at]!.point))

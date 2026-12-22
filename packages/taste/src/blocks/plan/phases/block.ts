@@ -2,6 +2,7 @@ import { numberVariable, type Resolved } from "@airdesign/doom"
 import {
   itemOrder,
   type ListMarker,
+  advise,
   BlockPropertyError,
   focusIn,
   items,
@@ -17,7 +18,7 @@ import { stateOf } from "../../../families/time/index.js"
 const band = { mode: "row", gap: "{gap.related}", padding: noPadding, align: "top-left" } as const
 const under = { mode: "column", gap: "{gap.related}", padding: noPadding, align: "top-left" } as const
 
-const rules = counts({ nameLines: 2 })
+const rules = counts({ nameLines: 2, fewest: 3 })
 
 const grouping =
   "Group the phases into three to five stages with the detail as activities, or show the plan as a timeline or roadmap."
@@ -103,13 +104,19 @@ export const phases = defineBlock({
           activities: "Take the Germany decision to the board\nHire 120 roles in two hubs\nOpen the first 30 stores",
         },
       ],
-      { min: 3, max: 10 },
+      { min: 1, max: 10 },
     ),
     focus: text("Open in Benelux"),
     marker: itemOrder("number"),
   },
   variants: [],
   build: ({ phases, focus, marker }, kit) => {
+    if (phases.length < rules.fewest)
+      advise(
+        "phases",
+        "block-count",
+        `${phases.length === 1 ? "One phase makes" : `${String(phases.length)} phases make`} a thin programme; it reads best with three to five. Split it into the stages the audience will see, or show two states as before and after.`,
+      )
     const names = phases.map(({ name }) => name)
     const twice = names.find((name, at) => names.indexOf(name) !== at)
     if (twice !== undefined)

@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, style, formats } from "../../../index.js"
+import { drawnNotes } from "../../../testing/drawn-notes.js"
 
 const estimate = doom.measureWith({})
 
@@ -48,32 +49,44 @@ describe("the owners table", () => {
     expect(texts(row("Choose the stores"))).toEqual(["Choose the stores", "R", "C"])
   })
 
-  it("refuses two accountable roles on one task, a task nobody does, and a letter outside the key", () => {
-    expect(refusal(matrix(["Choose the stores", "A", "A", "R"], ["Hire the crews", "A", "", "R"])).message).toMatch(
-      /"Choose the stores" has 2 accountable roles/,
-    )
-    expect(refusal(matrix(["Choose the stores", "A", "C", ""], ["Hire the crews", "A", "", "R"])).message).toMatch(
-      /mark the role that does "Choose the stores" with R/,
-    )
+  it("refuses a letter outside the key and a matrix with no role", () => {
     expect(refusal(matrix(["Choose the stores", "X", "A", "R"], ["Hire the crews", "A", "", "R"]))).toMatchObject({
       field: "rows",
     })
+    expect(refusal({ rows: [["Task"], ["Choose the stores"]] }).message).toMatch(/at least one role/)
   })
 
-  it("refuses one role, seven roles, one task and eleven tasks, pointing to the plan table or a split", () => {
-    expect(
-      refusal({
+  it("notes two accountable roles, a task nobody does, one role, seven roles and one task, and draws them", () => {
+    const hire = ["Hire the crews", "A", "", "R"]
+    const noted = (props: object, code: string, said: string) =>
+      expect(drawnNotes("owners-table", props)).toMatchObject({
+        notes: [{ field: "rows", code, note: expect.stringContaining(said) }],
+        problems: [],
+      })
+    expect(drawnNotes("owners-table", {})).toMatchObject({ notes: [], problems: [] })
+    noted(matrix(["Choose the stores", "A", "A", "R"], hire), "block-form", "2 accountable roles")
+    noted(matrix(["Choose the stores", "A", "C", ""], hire), "block-form", "no R")
+    noted(matrix(["Choose the stores", "R/A", "", ""]), "block-form", "sentence")
+    noted(
+      {
         rows: [
-          ["Task", "Operations"],
-          ["Choose the stores", "R/A"],
-          ["Hire the crews", "R/A"],
+          ["Task", "Stores"],
+          ["Choose sites", "R/A"],
+          ["Hire crews", "R/A"],
         ],
-      }).message,
-    ).toMatch(/plan table/)
+      },
+      "block-form",
+      "plan table",
+    )
     const seven = ["Task", "A", "B", "C", "D", "E", "F", "G"]
-    expect(refusal({ rows: [seven, ["One", "R/A"], ["Two", "R/A"]] }).message).toMatch(/at most six roles/)
-    expect(refusal(matrix(["Choose the stores", "R/A", "", ""])).message).toMatch(/at least two tasks/)
+    noted({ rows: [seven, ["One", "R/A"], ["Two", "R/A"]] }, "block-count", "7 roles")
+  })
+
+  it("refuses more tasks than a slide's body holds for their height, with the split", () => {
     const eleven = Array.from({ length: 11 }, (_, at) => [`Run step ${String(at + 1)}`, "R/A", "", ""])
-    expect(refusal(matrix(...eleven)).message).toMatch(/at most ten tasks/)
+    expect(refusal(matrix(...eleven))).toMatchObject({
+      field: "box",
+      message: expect.stringContaining("Split the matrix"),
+    })
   })
 })

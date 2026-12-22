@@ -1,4 +1,14 @@
-import { BlockPropertyError, type Emphasis, focusIn, type Item, items, keysOf, text } from "../../../tree/index.js"
+import {
+  advise,
+  BlockPropertyError,
+  counts,
+  type Emphasis,
+  focusIn,
+  type Item,
+  items,
+  keysOf,
+  text,
+} from "../../../tree/index.js"
 import {
   type Child,
   type LayoutFrame,
@@ -21,10 +31,13 @@ import {
 import type { Column } from "../../../families/tables/index.js"
 import { type Places, type Span, timeColumns } from "../../../families/time/index.js"
 
+const ganttRules = counts({ most: 15, listed: 30 })
 const estimate = "~"
 const openEnd = "Estimated end"
 const forms = ["regular", "dense"] as const
 type Form = (typeof forms)[number]
+
+const advice = "Split the plan by group across slides on the same calendar, or roll the tasks up into a roadmap."
 
 const pitches = {
   regular: { row: "{sizing.row}", slot: "{space.100}", name: "{space.050}", heading: "{space.300}" },
@@ -99,7 +112,7 @@ export const gantt = defineBlock({
   evidence: ["Dated tasks, parallel work and dependencies"],
   purpose: "Show each task's dates on a shared calendar.",
   guidance:
-    'One task per row, named as an action, verb first, worded the same way across rows, with its start and end day as YYYY-MM-DD, the end day included. Split more than seven tasks into groups, such as phases, and name each group; give every task a group, or none. Prefix an end with ~ while it is only an estimate, such as ~2027-05-14. Milestones are single days named for an event, such as "Pilot plan approved", each in the group it closes. Set today to the status date to draw a line at it when the plan reports progress, or "" for none. Give owner on tasks to add a Responsible column; leave an owner empty while it is not known and its cell stays empty. Fifteen tasks is the most: split a longer plan by group across slides, or roll it up into a roadmap. Set focus to the task or milestone the title is about.',
+    'One task per row, named as an action, verb first, worded the same way across rows, with its start and end day as YYYY-MM-DD, the end day included. Split more than seven tasks into groups, such as phases, and name each group; give every task a group, or none. Prefix an end with ~ while it is only an estimate, such as ~2027-05-14. Milestones are single days named for an event, such as "Pilot plan approved", each in the group it closes. Set today to the status date to draw a line at it when the plan reports progress, or "" for none. Give owner on tasks to add a Responsible column; leave an owner empty while it is not known and its cell stays empty. It reads best with fifteen tasks or fewer: split a longer plan by group across slides, or roll it up into a roadmap. Set focus to the task or milestone the title is about.',
   layout: "plot",
   minimum: { w: "{sizing.gantt.minimum.w}" },
   forms,
@@ -115,9 +128,9 @@ export const gantt = defineBlock({
         { group: "Run the pilot", task: "Launch two-day delivery", start: "2027-05-03", end: "2027-05-14" },
         { group: "Run the pilot", task: "Measure delivery times", start: "2027-05-03", end: "2027-06-25" },
       ],
-      { min: 1, max: 15 },
+      { min: 1, max: ganttRules.listed },
       ["owner"],
-      "Fifteen tasks is the most: split the plan by group across slides on the same calendar, or roll the tasks up into a roadmap",
+      "It reads best with fifteen or fewer: split the plan by group across slides on the same calendar, or roll the tasks up into a roadmap",
     ),
     milestones: items(
       ["group", "milestone", "date"],
@@ -134,6 +147,12 @@ export const gantt = defineBlock({
   build: ({ tasks, milestones, today, focus }, kit, form) => {
     const noteReach = kit.number("{layout.region.gantt.noteReachPeriods}")
     const pitch = pitches[form]
+    if (tasks.length > ganttRules.most)
+      advise(
+        "tasks",
+        "block-count",
+        `${String(tasks.length)} tasks are more than the ${String(ganttRules.most)} a Gantt reads well with. ${advice}`,
+      )
     focusIn("gantt", focus, [...tasks.map(({ task }) => task), ...milestones.map(({ milestone }) => milestone)])
     const groups = [...new Set(tasks.map(({ group }) => group.trim()))]
     const grouped = groups.some((group) => group !== "")
@@ -450,5 +469,5 @@ export const gantt = defineBlock({
       [...rows, ...line],
     )
   },
-  advice: "Split the plan by group across slides on the same calendar, or roll the tasks up into a roadmap.",
+  advice,
 })

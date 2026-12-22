@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, style, formats } from "../../../index.js"
+import { drawnNotes } from "../../../testing/drawn-notes.js"
 
 const estimate = doom.measureWith({})
 
@@ -69,12 +70,19 @@ describe("the risk register", () => {
     expect(nameOf(rows[0]!)).toBe("Risk: Late shelving")
   })
 
-  it("refuses a rating other than High, Medium or Low, one risk and nine risks", () => {
+  it("refuses a rating other than High, Medium or Low, and notes one risk and nine risks", () => {
     expect(refusal({ risks: [risk("Late shelving", "Severe"), risk("Lost orders", "Low")] }).message).toMatch(
       /High, Medium or Low/,
     )
-    expect(refusal({ risks: [risk("Late shelving", "High")] }).message).toMatch(/at least two risks/)
-    const nine = Array.from({ length: 9 }, (_, at) => risk(`Risk ${String(at + 1)}`, "Low"))
-    expect(refusal({ risks: nine }).message).toMatch(/at most eight risks/)
+    const risks = (count: number) => Array.from({ length: count }, (_, at) => risk(`Risk ${String(at + 1)}`, "Low"))
+    expect(drawnNotes("risk-register", { risks: risks(8) })).toMatchObject({ notes: [], problems: [] })
+    for (const [count, code, said] of [
+      [1, "block-form", "statement"],
+      [9, "block-count", "9 risks"],
+    ] as const)
+      expect(drawnNotes("risk-register", { risks: risks(count) }), said).toMatchObject({
+        notes: [{ field: "risks", code, note: expect.stringContaining(said) }],
+        problems: [],
+      })
   })
 })

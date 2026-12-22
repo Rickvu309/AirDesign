@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest"
 import { block, blocks, formats, problemRules, style, styles, variablesOf } from "../../../index.js"
 import { layersOf } from "../../../testing/layers.js"
 import { measures } from "../../../testing/measures/index.js"
+import { drawnNotes } from "../../../testing/drawn-notes.js"
 
 const estimate = doom.measureWith({})
 const least = blocks().find(({ name }) => name === "next-steps")!.minimum.w
@@ -169,36 +170,39 @@ describe("next steps", () => {
     ])
   })
 
-  it("refuses a party listed in two places, a step with no party beside parties, and an empty step", () => {
-    const split = refusal({ steps: [step({ party: "Us" }), step({ party: "Them" }), step({ party: "Us" })] })
-    expect(split.field).toBe("steps")
-    expect(split.message).toContain('"Us"')
-    expect(split.message).toContain("one party after another")
+  it("refuses a step with no party beside parties, and an empty step", () => {
     expect(refusal({ steps: [step({ party: "Us" }), step({ party: "" })] }).message).toContain(
       "name the party of every step",
     )
     expect(refusal({ steps: [step({ step: "  " })] }).message).toContain("verb first")
   })
 
-  it("refuses an eighth step and sends it to a plan table", () => {
-    const over = refusal({ steps: many(8) })
-    expect(over.field).toBe("steps")
-    expect(over.message).toContain("at most 7 steps")
-    expect(over.message).toContain("plan table")
-    expect(() => drawn({ steps: many(7) })).not.toThrow()
+  it("notes a party listed in two places and an eighth step, draws them, and refuses more than a slide's body holds", () => {
+    const split = [step({ party: "Us" }), step({ party: "Them" }), step({ party: "Us" })]
+    expect(drawnNotes("next-steps", { steps: split })).toMatchObject({
+      notes: [{ field: "steps", code: "block-form", note: expect.stringContaining('"Us"') }],
+      problems: [],
+    })
+    expect(drawnNotes("next-steps", { steps: many(7) })).toMatchObject({ notes: [], problems: [] })
+    expect(drawnNotes("next-steps", { steps: many(8) })).toMatchObject({
+      notes: [{ field: "steps", code: "block-count", note: expect.stringContaining("plan table") }],
+      problems: [],
+    })
+    expect(refusal({ steps: many(12) })).toMatchObject({ field: "box" })
   })
 
-  it("refuses a step that wraps past three lines", () => {
-    const long = refusal({
+  it("notes a step past thirty words and draws it", () => {
+    const long = drawnNotes("next-steps", {
       steps: [
         step({
           step: "Sign the two Benelux staffing agencies and the Antwerp hub lease, then brief the store teams in Rotterdam, Ghent, Utrecht and Eindhoven on the opening plan, the hiring timetable for the first forty stores, the pay bands agreed with the works council and the handover to the country manager once the first ten stores are trading",
         }),
       ],
     })
-    expect(long.field).toBe("steps")
-    expect(long.message).toContain("at most 3")
-    expect(long.message).toContain("split it into two steps")
+    expect(long).toMatchObject({
+      notes: [{ field: "steps", code: "block-words", note: expect.stringContaining("split it into two steps") }],
+      problems: [],
+    })
   })
 
   it("measures three to six steps and step text from 25 to 45 px in every style and format", () => {

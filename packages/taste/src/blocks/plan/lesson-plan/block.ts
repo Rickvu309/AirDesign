@@ -1,4 +1,5 @@
 import {
+  advise,
   BlockPropertyError,
   filled,
   keysOf,
@@ -13,7 +14,7 @@ import { defineBlock } from "../../../families/kit/index.js"
 import { gridOf, none, ruledRows } from "../../../families/tables/index.js"
 import { columnFrame, originBox } from "../../../tree/index.js"
 
-const rules = counts({ fewest: 2, most: 8 })
+const rules = counts({ fewest: 2, most: 8, listed: 16 })
 const advice =
   "Split a longer lesson at a natural transition. For meeting topics without activity times, use the agenda block."
 const positiveMinutes = (value: number) => Number.isSafeInteger(value) && value > 0
@@ -58,7 +59,7 @@ export const lessonPlan = defineBlock({
         { activity: "Submit an exit ticket with feedback for a new case", minutes: 5 },
         { activity: "Recap the model and name a next step", minutes: 5 },
       ],
-      rules.most,
+      rules.listed,
       `two to eight activities in delivery order, each ${activity.type}. ${advice}`,
     ),
     sessionMinutes: reference(null, "the session budget in whole minutes, or null"),
@@ -66,8 +67,20 @@ export const lessonPlan = defineBlock({
   variants: [],
   advice,
   build: ({ title, subtitle, activities, sessionMinutes }, kit) => {
+    if (activities.length === 0)
+      throw new BlockPropertyError("activities", `Give the lesson's teaching activities with minutes. ${advice}`)
     if (activities.length < rules.fewest)
-      throw new BlockPropertyError("activities", `Give at least two teaching activities with minutes. ${advice}`)
+      advise(
+        "activities",
+        "block-count",
+        `One activity makes a thin lesson; a plan reads best with ${String(rules.fewest)} to ${String(rules.most)}. Split it into the introduction, the practice and the close.`,
+      )
+    if (activities.length > rules.most)
+      advise(
+        "activities",
+        "block-count",
+        `${String(activities.length)} activities are more than the ${String(rules.most)} a lesson plan reads well with. ${advice}`,
+      )
     const total = activities.reduce((sum, { minutes }) => sum + (minutes ?? 0), 0)
     const complete = activities.every(({ minutes }) => minutes !== null)
     if (sessionMinutes !== null && (!positiveMinutes(sessionMinutes) || total > sessionMinutes))

@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 
 import { block, formats, style } from "../../../index.js"
 import { sampleOf } from "../../../testing/samples.js"
+import { drawnNotes } from "../../../testing/drawn-notes.js"
 
 const estimate = doom.measureWith({})
 
@@ -74,16 +75,31 @@ describe("the 30-60-90 plan", () => {
     expect(windows.map(markersOf)).toEqual([bullets, bullets, [1, 2, 3, 4]])
   })
 
-  it("refuses other than three windows, a repeated focus, one action and six actions", () => {
+  it("refuses other than three windows, a window with no action and an unknown marker", () => {
     expect(refusal({ windows: [window("Learn"), window("Decide")] }).message).toMatch(/exactly three windows/)
-    expect(refusal({ windows: [window("Learn"), window("learn"), window("Deliver")] }).message).toMatch(/its own focus/)
-    const one = { ...window("Learn"), actions: "Meet the team" }
-    expect(refusal({ windows: [one, window("Decide"), window("Deliver")] }).message).toMatch(/two to five actions/)
-    const six = { ...window("Learn"), actions: "a\nb\nc\nd\ne\nf" }
-    expect(refusal({ windows: [six, window("Decide"), window("Deliver")] }).message).toMatch(/plan table/)
+    const none = { ...window("Learn"), actions: " " }
+    expect(refusal({ windows: [none, window("Decide"), window("Deliver")] }).message).toMatch(/Days 1–30 its actions/)
     const unmarked = { ...window("Learn"), marker: "none" }
     expect(refusal({ windows: [unmarked, window("Decide"), window("Deliver")] }).message).toMatch(
       /marker for Days 1–30/,
     )
+  })
+
+  it("notes a repeated focus, one action and six or more actions, and draws them", () => {
+    const first = (over: object) => ({
+      windows: [{ ...window("Learn"), ...over }, window("Decide"), window("Deliver")],
+    })
+    const actions = (count: number) => first({ actions: Array.from({ length: count }, () => "Meet a team").join("\n") })
+    expect(drawnNotes("30-60-90", {})).toMatchObject({ notes: [], problems: [] })
+    for (const [props, code, said] of [
+      [first({ focus: "Decide" }), "block-form", "share a focus"],
+      [actions(1), "block-count", "milestone"],
+      [actions(6), "block-count", "6 actions"],
+      [actions(9), "block-count", "9 actions"],
+    ] as const)
+      expect(drawnNotes("30-60-90", props), said).toMatchObject({
+        notes: [{ field: "windows", code, note: expect.stringContaining(said) }],
+        problems: [],
+      })
   })
 })

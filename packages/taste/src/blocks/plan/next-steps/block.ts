@@ -1,8 +1,7 @@
-import type { Resolved } from "@airdesign/doom"
-
 import {
   itemOrder,
   type ListMarker,
+  advise,
   BlockPropertyError,
   type Item,
   items,
@@ -12,11 +11,11 @@ import {
 } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
-import { defineBlock, type Laid } from "../../../families/kit/index.js"
+import { defineBlock } from "../../../families/kit/index.js"
 
 type Step = Item<"step" | "owner" | "date" | "party">
 
-const stepRules = counts({ most: 7, lines: 3 })
+const stepRules = counts({ most: 7, words: 30 })
 
 const linesOf = (words: string) =>
   words
@@ -35,9 +34,10 @@ function partiesOf(steps: readonly Step[]) {
   const names = parties.map(({ name }) => name)
   const repeated = names.find((name, at) => names.indexOf(name) !== at)
   if (repeated !== undefined)
-    throw new BlockPropertyError(
+    advise(
       "steps",
-      `next-steps: list the steps of ${JSON.stringify(repeated)} together, one party after another, in the same order on every slide.`,
+      "block-form",
+      `the party ${JSON.stringify(repeated)} appears in more than one place, so its heading prints again each time. List its steps together.`,
     )
   if (names.length > 1 && names.includes(""))
     throw new BlockPropertyError("steps", "next-steps: name the party of every step, or leave every party empty.")
@@ -51,6 +51,15 @@ function stepFrame(step: Step, key: string, at: number, kit: Kit, marker: ListMa
       "steps",
       `next-steps: write step ${String(at)} as an action, verb first, with its sub-points on the lines below it.`,
     )
+  for (const line of [action, ...points]) {
+    const count = line.split(/\s+/u).length
+    if (count > stepRules.words)
+      advise(
+        "steps",
+        "block-words",
+        `a line of step ${String(at)} has ${String(count)} words, and one reads best at ${String(stepRules.words)} or fewer. Shorten it, or split it into two steps.`,
+      )
+  }
   return rowFrame(`Step: ${key}`, { sizing: { w: "fill", h: "hug" }, gap: "{gap.group}" }, [
     kit.part("marker-number", { name: "Marker", number: at }),
     columnFrame("Words", { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}" }, [
@@ -80,26 +89,12 @@ function stepFrame(step: Step, key: string, at: number, kit: Kit, marker: ListMa
   ])
 }
 
-const wrappedLines = (node: Resolved): readonly number[] => [
-  ...(node.text === null ? [] : [node.text.lines.length]),
-  ...node.children.flatMap(wrappedLines),
-]
-
-function fitSteps({ drawn }: Laid) {
-  const longest = Math.max(0, ...wrappedLines(drawn))
-  if (longest > stepRules.lines)
-    throw new BlockPropertyError(
-      "steps",
-      `next-steps: a step wraps to ${String(longest)} lines at ${String(Math.floor(drawn.box.w))} px and a step reads in at most ${String(stepRules.lines)}. Shorten it, or split it into two steps.`,
-    )
-}
-
 export const nextSteps = defineBlock({
   name: "next-steps",
   evidence: ["Actions, owners or scope priorities", "Near-term actions or relative horizons"],
   purpose: "End with the actions that start the work.",
   guidance:
-    "Lead with a heading that says what the steps add up to. Write each step as an action, verb first, worded the same way across steps, and give it the owner and the date. Leave an owner or a date empty while it is not known: the block prints nothing in its place. Extra lines in a step are its sub-points, one level deep. To group the steps by organisation, such as the client and the project team, name the party on every step and keep each party's steps together. Seven steps is the most: a full schedule belongs in a plan table or a roadmap.",
+    "Lead with a heading that says what the steps add up to. Write each step as an action, verb first, worded the same way across steps, and give it the owner and the date. Leave an owner or a date empty while it is not known: the block prints nothing in its place. Extra lines in a step are its sub-points, one level deep. To group the steps by organisation, such as the client and the project team, name the party on every step and keep each party's steps together. The block reads best with seven steps or fewer: a full schedule belongs in a plan table or a roadmap.",
   layout: "sequence",
   minimum: { w: "{sizing.nextSteps.minimum.w}" },
   props: {
@@ -125,9 +120,10 @@ export const nextSteps = defineBlock({
   variants: [],
   build: ({ heading, steps, marker }, kit) => {
     if (steps.length > stepRules.most)
-      throw new BlockPropertyError(
+      advise(
         "steps",
-        `next-steps: show at most ${String(stepRules.most)} steps. Keep the ones that start the work and give the rest a plan table with owners and dates, or a roadmap.`,
+        "block-count",
+        `${String(steps.length)} steps are more than the ${String(stepRules.most)} that read well. Keep the ones that start the work and give the rest a plan table with owners and dates, or a roadmap.`,
       )
     const parties = partiesOf(steps)
     const stepKeys = new Map(
@@ -159,5 +155,4 @@ export const nextSteps = defineBlock({
     )
   },
   advice: "Keep the steps that start the work and give the rest a plan table with owners and dates.",
-  fit: fitSteps,
 })

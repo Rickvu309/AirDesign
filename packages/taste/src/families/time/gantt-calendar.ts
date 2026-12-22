@@ -1,10 +1,11 @@
-import { BlockPropertyError, counts } from "../../tree/index.js"
+import { advise, BlockPropertyError, counts } from "../../tree/index.js"
 import { fixedFacts } from "../../tree/index.js"
 
 const rules = {
   year: fixedFacts.monthsPerYear,
   quarter: fixedFacts.monthsPerQuarter,
-  ...counts({ mostPeriods: 12 }),
+  half: fixedFacts.monthsPerHalfYear,
+  ...counts({ mostPeriods: 12, drawnPeriods: 20 }),
 }
 const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 const datePattern = /^(\d{4})-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/
@@ -52,15 +53,24 @@ export function calendarOf(earliest: number, latest: number): Calendar {
   if (monthly.count <= rules.mostPeriods) return monthly
   const quarterly = fits(rules.quarter)
   if (quarterly.count <= rules.mostPeriods) return quarterly
+  advise(
+    "tasks",
+    "block-count",
+    `the plan spans ${String(quarterly.count)} quarters, more than the ${String(rules.mostPeriods)} a Gantt reads well with. Split the plan by phase across slides, or roll the tasks up into a roadmap.`,
+  )
+  if (quarterly.count <= rules.drawnPeriods) return quarterly
+  const halves = fits(rules.half)
+  if (halves.count <= rules.drawnPeriods) return halves
   throw new BlockPropertyError(
     "tasks",
-    `gantt: the plan spans ${String(quarterly.count)} quarters and a Gantt shows at most ${String(rules.mostPeriods)}; split the plan by phase across slides, or roll the tasks up into a roadmap`,
+    `gantt: the plan spans ${String(halves.count)} half-years, and their names stop fitting past ${String(rules.drawnPeriods)}. Check the dates, or split the plan by phase across slides.`,
   )
 }
 
 export function periodName({ first, months }: Calendar, at: number): string {
   const within = (first + at * months) % rules.year
-  return months === 1 ? monthNames[within]! : `Q${String(within / rules.quarter + 1)}`
+  if (months === 1) return monthNames[within]!
+  return `${months === rules.half ? "H" : "Q"}${String(within / months + 1)}`
 }
 
 export function yearsOf({ first, total }: Calendar) {

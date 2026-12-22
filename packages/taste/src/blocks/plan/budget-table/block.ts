@@ -1,4 +1,14 @@
-import { BlockPropertyError, gridMost, keysOf, list, text, type Values, counts, quote } from "../../../tree/index.js"
+import {
+  advise,
+  BlockPropertyError,
+  gridMost,
+  keysOf,
+  list,
+  text,
+  type Values,
+  counts,
+  quote,
+} from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -108,25 +118,34 @@ function budgetFrame({ rows }: BudgetProps, kit: Kit): LayoutFrame {
       "rows",
       "budget-table: write the currency and unit every figure is in, such as $ thousand, in the header's first cell.",
     )
+  if (periods.length === 0)
+    throw new BlockPropertyError("rows", "budget-table: name at least one period in the header, after the unit.")
   if (periods.length < budgetRules.fewestPeriods)
-    throw new BlockPropertyError(
+    advise(
       "rows",
-      "budget-table: give at least two periods as columns. A plan's cost in one period is a total, better shown with the kpi block.",
+      "block-form",
+      "One period makes the Total column repeat the period. Add the other periods, or show the total with the kpi block.",
     )
   if (periods.length > budgetRules.mostPeriods)
-    throw new BlockPropertyError(
+    advise(
       "rows",
-      "budget-table: show at most six periods. Add the later ones into one column, or put them on a second slide.",
+      "block-count",
+      `${String(periods.length)} periods are more than the ${String(budgetRules.mostPeriods)} a budget table reads well with. Add the later ones into one column, or put them on a second slide.`,
     )
   const groups = groupsOf(rows, body)
   const lines = groups.flatMap((group) => group.lines)
   if (lines.length < budgetRules.fewestLines)
-    throw new BlockPropertyError(
+    advise(
       "rows",
-      "budget-table: give at least two cost lines. One line's cost over time reads better as a column chart.",
+      "block-form",
+      "One cost line makes the Total row repeat the line. Add the other lines, or show its cost over time in a column chart.",
     )
   if (lines.length > budgetRules.mostLines)
-    throw new BlockPropertyError("rows", `budget-table: show at most eight cost lines. ${advice}`)
+    advise(
+      "rows",
+      "block-count",
+      `${String(lines.length)} cost lines are more than the ${String(budgetRules.mostLines)} a budget table reads well with. ${advice}`,
+    )
   const columns = [...periods, totalName]
   const withTotal = (costs: readonly Cost[]) => [...costs, sumOf(costs)]
   const byPeriod = (from: readonly Line[]) =>
@@ -224,7 +243,7 @@ export const budgetTable = defineBlock({
   evidence: ["Exact figures, budgets or capacity by period"],
   purpose: "Show what a plan costs in each period.",
   guidance:
-    "The header gives the currency and unit, such as $ million, chosen so figures keep three digits or fewer, and then two to six periods, earliest first. Each row below is a cost line named by what the money buys, with its figure for each period: e after an estimate, 0 where nothing is spent, and an empty cell where the cost is not known yet; a total over an empty cell stays empty. The block adds a total for each line and a total row, so the figures always add up, and marks a total as an estimate when one of its figures is. A row that carries only a name starts a group, and each group ends with its subtotal. Eight cost lines is the most. For a statement with revenue and profit use the financial table, and for other exact figures use the table.",
+    "The header gives the currency and unit, such as $ million, chosen so figures keep three digits or fewer, and then two to six periods, earliest first. Each row below is a cost line named by what the money buys, with its figure for each period: e after an estimate, 0 where nothing is spent, and an empty cell where the cost is not known yet; a total over an empty cell stays empty. The block adds a total for each line and a total row, so the figures always add up, and marks a total as an estimate when one of its figures is. A row that carries only a name starts a group, and each group ends with its subtotal. It reads best with eight cost lines or fewer. For a statement with revenue and profit use the financial table, and for other exact figures use the table.",
   layout: "grid",
   minimum: { w: "{sizing.budgetTable.minimum.w}" },
   props: budgetProps([

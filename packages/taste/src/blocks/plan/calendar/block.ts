@@ -1,4 +1,4 @@
-import { BlockPropertyError, choice, items, keysOf, text, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, choice, items, keysOf, text, counts } from "../../../tree/index.js"
 import { fixedFacts } from "../../../tree/index.js"
 import { type Child, columnFrame, originBox } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -135,31 +135,45 @@ export const calendar = defineBlock({
       const day = daysFrom(start, at)
       const here = dated.filter(({ from, to }) => day >= from && day <= to)
       const lines = here.reduce((total, { when }) => total + (when === "" ? 1 : 2), 0)
-      if (week === "" && lines > rules.entries) refuse(`${keyOf(day)} has too many entries for the month.`)
+      if (week === "" && lines > rules.entries)
+        advise(
+          "events",
+          "block-count",
+          `${keyOf(day)} takes ${String(lines)} lines, more than the ${String(rules.entries)} a day in the month reads well with. ${advice}`,
+        )
       return { day, here, lines }
     })
     const denseWeeks = new Set(
       slots.flatMap(({ lines }, at) => (lines >= rules.entries ? [Math.floor(at / fixedFacts.daysPerWeek)] : [])),
     )
+    const weekOfSlots = (row: number) => slots.slice(row * fixedFacts.daysPerWeek, (row + 1) * fixedFacts.daysPerWeek)
+    const linesPast = (row: number) =>
+      week === "" ? Math.max(0, ...weekOfSlots(row).map(({ lines }) => lines - rules.entries)) : 0
+    const tight =
+      count === rules.mostWeeks || slots.some((_, at) => linesPast(Math.floor(at / fixedFacts.daysPerWeek)) > 0)
     const datesIn = (row: number) =>
-      slots.slice(row * fixedFacts.daysPerWeek, (row + 1) * fixedFacts.daysPerWeek).map(({ day, here }, col): Child => {
+      weekOfSlots(row).map(({ day, here }, col): Child => {
         const key = keyOf(day)
         const open = day >= scopeStart && day <= scopeEnd
         const cell = { row, col }
         const pitch =
           week !== ""
             ? "{sizing.calendar.weekDay}"
-            : count === rules.mostWeeks
+            : tight
               ? denseWeeks.has(row)
-                ? "{sizing.calendar.day}"
+                ? count < rules.mostWeeks && roomy
+                  ? "{sizing.calendar.monthDay}"
+                  : "{sizing.calendar.day}"
                 : "{sizing.calendar.compactDay}"
               : roomy
                 ? "{sizing.calendar.monthDay}"
                 : "{sizing.calendar.day}"
+        const past = linesPast(row)
+        const height = past === 0 ? pitch : kit.number(pitch) + past * kit.labelSize("Ag").h
         const name = `Day slot: ${key}`
         const place = {
           cell,
-          box: { x: 0, y: 0, w: 0, h: pitch, rotation: 0, flipH: false, flipV: false },
+          box: { x: 0, y: 0, w: 0, h: height, rotation: 0, flipH: false, flipV: false },
           sizing: { w: "fill", h: "fixed" },
           layout: {
             mode: "column",

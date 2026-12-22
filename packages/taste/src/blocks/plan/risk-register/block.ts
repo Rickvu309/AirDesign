@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Emphasis, type Item, items, keysOf, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, type Emphasis, type Item, items, keysOf, counts } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -102,7 +102,7 @@ export const riskRegister = defineBlock({
   evidence: ["Risks, impact and mitigation owners"],
   purpose: "Show who acts on each risk and how.",
   guidance:
-    'One risk per row, stated as an event with its cause and its consequence, such as "Supplier delays shelving, so two stores open late". Rate each High, Medium or Low, name one owner, a role or a team, and give the response as an action that avoids, reduces, shares or accepts the risk. The block orders the risks highest rating first and writes Not yet rated where the rating is empty. Leave an owner or a response empty while it is not known: the cell stays empty, and a column no risk fills is left out. Eight risks is the most. To place risks by likelihood and impact use the two-by-two, and for the risks behind one decision use pros and cons.',
+    'One risk per row, stated as an event with its cause and its consequence, such as "Supplier delays shelving, so two stores open late". Rate each High, Medium or Low, name one owner, a role or a team, and give the response as an action that avoids, reduces, shares or accepts the risk. The block orders the risks highest rating first and writes Not yet rated where the rating is empty. Leave an owner or a response empty while it is not known: the cell stays empty, and a column no risk fills is left out. The register reads best with eight risks or fewer. To place risks by likelihood and impact use the two-by-two, and for the risks behind one decision use pros and cons.',
   layout: "grid",
   minimum: { w: "{sizing.riskRegister.minimum.w}" },
   props: {
@@ -146,12 +146,13 @@ export const riskRegister = defineBlock({
         `risk-register: state risk ${String(unstated + 1)} as an event with its cause and its consequence.`,
       )
     if (risks.length < riskRules.fewest)
-      throw new BlockPropertyError(
-        "risks",
-        "risk-register: give at least two risks. One risk with its response reads better as a statement.",
-      )
+      advise("risks", "block-form", "One risk with its response reads better as a statement. Add the other risks.")
     if (risks.length > riskRules.most)
-      throw new BlockPropertyError("risks", `risk-register: show at most eight risks. ${advice}`)
+      advise(
+        "risks",
+        "block-count",
+        `${String(risks.length)} risks are more than the ${String(riskRules.most)} a register reads well with. ${advice}`,
+      )
     const rated = risks.map((risk) => ({ ...risk, level: levelOf(risk) }))
     const rank = (level: string) => (level === "" ? levels.length : levels.indexOf(level))
     return registerFrame(

@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, styles } from "../../../index.js"
+import { drawnNotes } from "../../../testing/drawn-notes.js"
 
 const estimate = doom.measureWith({})
 const { theme } = styles.find(({ id }) => id === "consulting")!
@@ -169,12 +170,29 @@ describe("the roadmap block", () => {
     [{ items: [{ ...plan.items[0]!, start: "Q1 2027" }, plan.items[2]!] }, "items", "2027-03"],
     [{ items: [{ ...plan.items[0]!, start: "2027-08" }, plan.items[2]!] }, "items", "before"],
     [{ themes: ["Open stores", "Grow online", "People"] }, "themes", "People"],
-    [{ period: "month", items: [{ ...plan.items[0]!, end: "2028-06" }, plan.items[2]!] }, "period", "quarter"],
+    [{ period: "month", items: [{ ...plan.items[0]!, end: "2029-06" }, plan.items[2]!] }, "period", "quarter"],
     [{ focus: "Launch" }, "focus", "Pilot"],
     [crowded, "box", "delivery themes"],
   ])("refuses %j, naming %s", (change, field, said) => {
     expect(() => block("roadmap", { ...plan, ...change }, { theme, size })).toThrow(
       expect.objectContaining({ field, message: expect.stringContaining(said) }),
     )
+  })
+
+  it("notes a plan past twelve periods and draws it", () => {
+    const monthly = (end: string) => ({
+      ...plan,
+      period: "month",
+      items: [{ ...plan.items[0]!, end }, plan.items[2]!],
+    })
+    expect(drawnNotes("roadmap", monthly("2027-12"))).toMatchObject({ notes: [], problems: [] })
+    for (const [end, said] of [
+      ["2028-06", "18 months"],
+      ["2028-12", "24 months"],
+    ] as const)
+      expect(drawnNotes("roadmap", monthly(end)), said).toMatchObject({
+        notes: [{ field: "period", code: "block-count", note: expect.stringContaining(said) }],
+        problems: [],
+      })
   })
 })

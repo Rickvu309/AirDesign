@@ -1,4 +1,4 @@
-import { BlockPropertyError, filled, keysOf, list, row, text, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, filled, keysOf, list, row, text, counts } from "../../../tree/index.js"
 import { fixedFacts } from "../../../tree/index.js"
 import { type LayoutFrame, columnFrame, plotFrame, rowFrame } from "../../../tree/index.js"
 import { number } from "../../../tree/index.js"
@@ -22,11 +22,6 @@ function refuse(field: string, message: string): never {
 
 function allocationOf(given: readonly (readonly [string, number])[], raiseAmount: number, currency: string) {
   if (given.length === 0) refuse("allocations", "Use the ask for an amount with no allocation.")
-  if (given.length > rules.most)
-    refuse(
-      "allocations",
-      "Keep up to six uses per raise. Combine related uses or give each raise scenario its own slide.",
-    )
   if (!currencies.has(currency))
     refuse("currency", "Give a supported three-letter currency code such as USD, EUR or GBP.")
   const money = new Intl.NumberFormat("en-US", {
@@ -66,14 +61,15 @@ function allocationOf(given: readonly (readonly [string, number])[], raiseAmount
         "allocations",
         "Make the Unallocated row equal the full remainder, or leave it out to calculate it automatically.",
       )
-    if (parts.length === rules.most)
-      refuse(
-        "allocations",
-        "Combine related uses to make room for an Unallocated row, or reconcile the uses to the raise.",
-      )
     parts.push({ name: remainder, amount: remaining / scale, share: remaining / total })
   }
   if (parts.length < 2) refuse("allocations", "Use the ask when the full amount funds a single use.")
+  if (parts.length > rules.most)
+    advise(
+      "allocations",
+      "block-count",
+      `${String(parts.length)} uses are more than the ${String(rules.most)} a raise reads well with. Combine related uses, or give each raise scenario its own slide.`,
+    )
   return { money, parts }
 }
 
@@ -89,6 +85,12 @@ function arcsOf(parts: readonly Allocation[]): readonly Arc[] {
     from = to
     return arc
   })
+}
+
+function seriesAt(index: number, count: number) {
+  const colors = numberedSliceSeries.length
+  const closesOnFirst = index > 0 && index === count - 1 && index % colors === 0
+  return numberedSliceSeries[closesOnFirst ? 1 : index % colors]!
 }
 
 function settled(wanted: readonly number[], edge: number, spacing: number): readonly number[] {
@@ -148,7 +150,7 @@ function donut(arcs: readonly Arc[], keys: readonly string[], centre: string, ki
           from,
           to,
           hole,
-          series: numberedSliceSeries[index]!,
+          series: seriesAt(index, arcs.length),
         }),
       ),
       ...arcs.map(({ middle, index }): LayoutFrame => ({
@@ -218,7 +220,11 @@ export const useOfFunds = defineBlock({
   variants: [],
   build: ({ heading, raiseLabel, raiseAmount, currency, allocations }, kit) => {
     if (terms.test([heading, raiseLabel, ...allocations.map(([name]) => name)].join(" ")))
-      refuse("allocations", "Keep valuation and deal terms on their own slide.")
+      advise(
+        "allocations",
+        "block-form",
+        "the words name a valuation or deal term, and this block shows how the money is spent. Keep valuation and deal terms on their own slide.",
+      )
     const { money, parts } = allocationOf(allocations, raiseAmount, currency.trim().toUpperCase())
     const smallestSlice = kit.number("{layout.region.useOfFunds.smallestSliceShare}")
     const chart = parts.every(({ share }) => share >= smallestSlice)

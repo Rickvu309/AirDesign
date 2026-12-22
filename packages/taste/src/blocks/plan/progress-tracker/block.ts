@@ -1,10 +1,10 @@
 import { type LayoutFrame, columnFrame, gridFrame, originBox, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import type { stepStates } from "../../../parts/index.js"
-import { BlockPropertyError, filled, keysOf, names, text, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, filled, keysOf, names, text, counts } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
-const trackerRules = counts({ fewest: 3, most: 7 })
+const trackerRules = counts({ fewest: 3, most: 7, numbered: 9 })
 const stepName = filled("")
 
 type Stage = (typeof stepStates)[number]
@@ -78,20 +78,26 @@ export const progressTracker = defineBlock({
   layout: "sequence",
   minimum: { w: "{sizing.progressTracker.minimum.w}" },
   props: {
-    steps: names(["Diagnose", "Design", "Build", "Roll out"], { min: 1, max: 12 }, "different step names, in order"),
+    steps: names(
+      ["Diagnose", "Design", "Build", "Roll out"],
+      { min: 1, max: trackerRules.numbered },
+      "different step names, in order",
+    ),
     current: text("Build", "the name of the step the plan is in now"),
   },
   variants: [],
   build: ({ steps, current }, kit) => {
     if (steps.length < trackerRules.fewest)
-      throw new BlockPropertyError(
+      advise(
         "steps",
-        "progress-tracker: give at least three steps. Where a two-step plan stands reads better as a sentence, or as before and after.",
+        "block-form",
+        `${steps.length === 1 ? "One step makes" : `${String(steps.length)} steps make`} a thin tracker. Say where the plan stands in a sentence, or show it as before and after.`,
       )
     if (steps.length > trackerRules.most)
-      throw new BlockPropertyError(
+      advise(
         "steps",
-        "progress-tracker: show at most seven steps. Group them into stages and show the stages, as phases do.",
+        "block-count",
+        `${String(steps.length)} steps are more than the ${String(trackerRules.most)} a tracker reads well with. Group them into stages and show the stages, as phases do.`,
       )
     const at = steps.indexOf(current)
     if (at < 0)

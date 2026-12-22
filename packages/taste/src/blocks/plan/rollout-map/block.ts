@@ -1,4 +1,4 @@
-import { BlockPropertyError, filled, items, rows, text, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, filled, items, rows, text, counts } from "../../../tree/index.js"
 import type { LayoutFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { plotted, type Plotted } from "../../../plotted-property.js"
@@ -196,7 +196,11 @@ export const rolloutMap = defineBlock({
   variants: [],
   build: ({ heading, subtitle, phases, regions, sites, source }, kit) => {
     if (regions.length < rules.least)
-      throw new BlockPropertyError("regions", "Use a launch table for fewer than three regions.")
+      advise(
+        "regions",
+        "block-count",
+        `${regions.length === 1 ? "One region makes" : `${String(regions.length)} regions make`} a thin map; it reads best with ${String(rules.least)} or more. Map the regions around the launch too, or use a launch table.`,
+      )
     if (regions.length > rules.areas) throw new BlockPropertyError("regions", `Map up to twelve regions. ${advice}`)
     const phaseIds = phases.map(({ id }) => id.trim())
     if (phaseIds.some((id) => !/^[a-z0-9-]{1,40}$/u.test(id)) || new Set(phaseIds).size !== phases.length)

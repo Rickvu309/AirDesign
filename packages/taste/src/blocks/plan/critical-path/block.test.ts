@@ -3,6 +3,7 @@ import { assert, expect, it } from "vitest"
 import { block, formats, styles } from "../../../index.js"
 import { layersOf } from "../../../testing/layers.js"
 import { criticalPath } from "./testing/measure.js"
+import { drawnNotes } from "../../../testing/drawn-notes.js"
 
 const theme = styles[0]!.theme
 const format = formats[1]!
@@ -108,4 +109,26 @@ it("keeps three routes of unequal length clear at the 4:3 finish", () => {
   )
   expect(tasks).toHaveLength(12)
   expect(() => block("critical-path", { tasks }, { ...deck, room: { w: 1248, h: 600 } })).not.toThrow()
+})
+
+it("notes a seventh rank, a fourth task in a rank and a long identifier, and draws them", () => {
+  const chain = (count: number) =>
+    Array.from({ length: count }, (_, at) => ({
+      id: `A${String(at)}`,
+      name: `Lay track ${String(at)}`,
+      days: "2",
+      after: at === 0 ? "" : `A${String(at - 1)}`,
+    }))
+  const rank = (count: number) => chain(count).map((task) => ({ ...task, after: "" }))
+  const note = (code: string, said: string) => ({ field: "tasks", code, note: expect.stringContaining(said) })
+  const drawnTasks = (given: readonly object[]) => drawnNotes("critical-path", { tasks: given })
+  expect(drawnTasks(chain(6))).toMatchObject({ notes: [], problems: [] })
+  expect(drawnTasks(rank(3))).toMatchObject({ notes: [], problems: [] })
+  expect(drawnTasks(chain(7))).toMatchObject({ notes: [note("block-count", "7 ranks")], problems: [] })
+  expect(drawnTasks(rank(4))).toMatchObject({ notes: [note("block-count", "up to 4 tasks")], problems: [] })
+  expect(drawnTasks([{ ...tasks[0]!, id: "SURVEY-1" }, tasks[1]!])).toMatchObject({
+    notes: [note("block-words", "SURVEY-1")],
+    problems: [],
+  })
+  expect(() => drawnTasks(rank(6))).toThrow(expect.objectContaining({ field: "box" }))
 })
