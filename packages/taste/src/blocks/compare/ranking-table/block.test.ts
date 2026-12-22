@@ -5,6 +5,7 @@ import type * as doom from "@airdesign/doom"
 import { block, formats, styles } from "../../../index.js"
 import { drawn } from "../../../testing/drawn-chart.js"
 import { refusal } from "../../../testing/refusal.js"
+import { pastLimit } from "../../../testing/past-limit.js"
 
 const item = (name: string, value: string, change: string) => ({ name, value, change })
 
@@ -46,5 +47,17 @@ describe("the ranking table", () => {
       refusal("ranking-table", { items: [item("Leeds", "3", "up"), item("York", "2", "0"), item("Hull", "1", "0")] })
         .message,
     ).toMatch(/"Leeds" gives the change "up"/)
+  })
+
+  it("notes fewer than three items and draws them, and refuses more than the body holds", () => {
+    const items = (count: number) =>
+      Array.from({ length: count }, (_, at) => item(`Store ${String(at + 1)}`, String(90 - at), "0"))
+    expect(pastLimit("ranking-table", { items: items(3) })).toEqual({ notes: [], problems: [] })
+    for (const count of [1, 2])
+      expect(pastLimit("ranking-table", { items: items(count) })).toEqual({
+        notes: [expect.stringMatching(/^items block-count: \d ranked items? makes? a thin/)],
+        problems: [],
+      })
+    expect(refusal("ranking-table", { items: items(13) }).field).toBe("box")
   })
 })

@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, blocks, formats, problemRules, rebuildOf, style, styles, variablesOf } from "../../../index.js"
+import { pastLimit } from "../../../testing/past-limit.js"
 
 const estimate = doom.measureWith({})
 const least = blocks().find(({ name }) => name === "before-and-after")!.minimum.w
@@ -193,23 +194,7 @@ describe("the before and after block", () => {
     ])
   })
 
-  it("refuses two aspects of one name, a change with no sign, six aspects, and more aspects than the body holds", () => {
-    const twice = refusal({
-      aspects: [
-        { name: "Cost", before: "$6M", after: "$4M", change: "" },
-        { name: "Cost", before: "Nine teams", after: "One team", change: "" },
-      ],
-    })
-    expect(twice).toMatchObject({ field: "aspects" })
-    expect(twice.message).toMatch(/two aspects are named "Cost"/)
-    const unsigned = refusal({
-      aspects: [
-        { name: "Cost", before: "$6M", after: "$4M", change: "2M less" },
-        { name: "Teams", before: "Nine", after: "One", change: "" },
-      ],
-    })
-    expect(unsigned).toMatchObject({ field: "aspects" })
-    expect(unsigned.message).toMatch(/needs a sign/)
+  it("refuses an aspect with no name and more aspects than the body holds", () => {
     const many = (count: number) =>
       Array.from({ length: count }, (_, at) => ({
         name: `Aspect ${String(at + 1)}`,
@@ -217,7 +202,9 @@ describe("the before and after block", () => {
         after: "One national team does it in one system",
         change: "",
       }))
-    expect(refusal({ aspects: many(6) })).toMatchObject({ field: "aspects" })
+    expect(refusal({ aspects: [{ name: " ", before: "$6M", after: "$4M", change: "" }] }).message).toMatch(
+      /has no name/,
+    )
     const tall = refusal({
       aspects: many(5).map((aspect) => ({
         ...aspect,
@@ -227,5 +214,18 @@ describe("the before and after block", () => {
     })
     expect(tall).toMatchObject({ field: "box" })
     expect(tall.message).toMatch(/a slide's body holds 680 px\. .*split them across slides/)
+  })
+
+  it("notes one aspect, six, a name used twice and a change with no sign, and draws them", () => {
+    const row = (name: string, change = "") => ({ name, before: "$6M", after: "$4M", change })
+    const short = (count: number) => Array.from({ length: count }, (_, at) => row(`Cost ${String(at + 1)}`))
+    expect(pastLimit("before-and-after", { aspects: short(2) })).toEqual({ notes: [], problems: [] })
+    for (const [aspects, said] of [
+      [short(1), /^aspects block-count: 1 aspect makes a thin/],
+      [short(6), /^aspects block-count: 6 aspects are more than the 5/],
+      [[row("Cost"), row("Cost")], /^aspects block-form: two aspects are named "Cost"/],
+      [[row("Cost", "2M less"), row("Teams")], /^aspects block-words: the change "2M less" has no sign/],
+    ] as const)
+      expect(pastLimit("before-and-after", { aspects })).toEqual({ notes: [expect.stringMatching(said)], problems: [] })
   })
 })

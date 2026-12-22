@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 
 import { block, formats, styles } from "../../../index.js"
 import { refusal } from "../../../testing/refusal.js"
+import { pastLimit } from "../../../testing/past-limit.js"
 
 const drawn = (props: object) => block("weighted-scoring", props, { theme: styles[0]!.theme, size: formats[0]!.size })
 const named = (node: doom.TreeNode | undefined, name: string) => node?.children?.find((child) => child.name === name)
@@ -48,20 +49,33 @@ describe("the weighted scoring", () => {
     expect(words(named(named(last, "Total"), "Score"))).toBe("Incomplete")
   })
 
-  it("refuses weights that do not add to 100, a cost criterion, a missing baseline and an unexplained choice", () => {
+  it("refuses weights that do not add to 100 and a missing baseline", () => {
     expect(refusal("weighted-scoring", { weights: [35, 25, 20, 10] }).message).toMatch(/add to 90%/)
-    expect(
-      refusal("weighted-scoring", {
-        rows: [
-          ["Option", "Quality", "Running cost"],
-          ["A", "1", "2"],
-          ["B", "2", "1"],
-        ],
-        weights: [50, 50],
-        baseline: "A",
-      }).message,
-    ).toMatch(/Keep cost out/)
     expect(refusal("weighted-scoring", { baseline: "Do nothing" }).field).toBe("baseline")
-    expect(refusal("weighted-scoring", { focus: "Outsource" }).message).toMatch(/Say why in reason/)
+  })
+
+  it("notes one option, a sixth, one criterion, an eighth, a cost criterion and an unexplained choice, and draws them", () => {
+    const field = (options: number, criteria: number, first = "Quality") => ({
+      rows: [
+        ["Option", ...Array.from({ length: criteria }, (_, at) => (at === 0 ? first : `Fit ${String(at + 1)}`))],
+        ...Array.from({ length: options }, (_, at) => [
+          `Option ${String(at + 1)}`,
+          ...Array.from({ length: criteria }, () => String(50 + at)),
+        ]),
+      ],
+      weights: Array.from({ length: criteria }, () => 100 / criteria),
+      baseline: "Option 1",
+      focus: "",
+    })
+    expect(pastLimit("weighted-scoring", field(5, 4))).toEqual({ notes: [], problems: [] })
+    for (const [props, said] of [
+      [field(1, 4), /^rows block-count: 1 option has nothing/],
+      [field(6, 4), /^rows block-count: 6 options are more than the 5/],
+      [field(3, 1), /^rows block-count: 1 criterion needs no weights/],
+      [field(3, 8), /^rows block-count: 8 criteria are more than the 7/],
+      [field(3, 2, "Running cost"), /^rows block-form: "Running cost" scores cost/],
+      [{ focus: "Outsource" }, /^reason block-form: "Outsource" is chosen but "Shared service"/],
+    ] as const)
+      expect(pastLimit("weighted-scoring", props)).toEqual({ notes: [expect.stringMatching(said)], problems: [] })
   })
 })

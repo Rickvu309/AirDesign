@@ -1,4 +1,4 @@
-import { BlockPropertyError, items, keysOf, counts, text } from "../../../tree/index.js"
+import { advise, BlockPropertyError, gridMost, items, keysOf, counts, text } from "../../../tree/index.js"
 import { type Child, columnFrame, noPadding, originBox } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { gridOf, ruledRows, shared } from "../../../families/tables/index.js"
@@ -41,7 +41,7 @@ export const mythAndFact = defineBlock({
           reason: "Flu is a virus, and antibiotics only kill bacteria",
         },
       ],
-      { min: 1, max: rules.most },
+      { min: 1, max: gridMost.rows, best: "1 to 5" },
     ),
   },
   variants: [],
@@ -54,9 +54,16 @@ export const mythAndFact = defineBlock({
       )
     const unexplained = pairs.findIndex(({ reason }) => reason.trim() === "")
     if (unexplained >= 0)
-      throw new BlockPropertyError(
+      advise(
         "pairs",
-        `myth-and-fact: pair ${String(unexplained + 1)} gives no reason. Give the cause, figure or source that shows why the myth is wrong.`,
+        "block-form",
+        `pair ${String(unexplained + 1)} gives no reason, and a correction convinces best with one. Give the cause, figure or source that shows why the myth is wrong.`,
+      )
+    if (pairs.length > rules.most)
+      advise(
+        "pairs",
+        "block-count",
+        `${String(pairs.length)} pairs are more than the ${String(rules.most)} this block reads well with. Keep the myths that matter, or split them across slides by theme.`,
       )
     const keys = keysOf(pairs.map(({ myth }) => myth))
     const grid = gridOf(shared([1, 1]), "{space.300}", (kind) => ({
@@ -68,7 +75,7 @@ export const mythAndFact = defineBlock({
     const factOf = (fact: string, reason: string): Child =>
       columnFrame(sides[1], { sizing: { w: "fill", h: "hug" }, gap: "{space.050}" }, [
         kit.part("cell", { name: "Words", text: fact.trim(), weight: "bold" }, hugged),
-        kit.part("cell", { name: "Reason", text: reason.trim() }, hugged),
+        ...(reason.trim() === "" ? [] : [kit.part("cell", { name: "Reason", text: reason.trim() }, hugged)]),
       ])
     const finding = title.trim()
     return columnFrame(

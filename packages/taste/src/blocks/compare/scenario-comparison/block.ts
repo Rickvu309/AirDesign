@@ -1,5 +1,16 @@
-import { itemOrder, BlockPropertyError, filled, items, keysOf, list, text, counts } from "../../../tree/index.js"
-import { type CardRow, cardColumns } from "../../../families/tables/index.js"
+import {
+  advise,
+  gridMost,
+  itemOrder,
+  BlockPropertyError,
+  filled,
+  items,
+  keysOf,
+  list,
+  text,
+  counts,
+} from "../../../tree/index.js"
+import { type CardRow, cardColumns, mostCards } from "../../../families/tables/index.js"
 import { titleMeaning, withTitle } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
@@ -24,26 +35,41 @@ export const scenarioComparison = defineBlock({
         { name: "Base case", figure: "$48m", likelihood: "50% likely" },
         { name: "Upside", figure: "$62m", likelihood: "25% likely" },
       ],
-      { min: rules.fewest, max: rules.most },
+      { min: 1, max: mostCards, best: "2 to 4" },
     ),
     assumptions: list(
-      list(text(""), [], rules.most),
+      list(text(""), [], mostCards),
       [
         ["Volume falls 3% a year", "Volume grows 2% a year", "Volume grows 5% a year"],
         ["Prices stay flat", "Prices rise 2% a year", "Prices rise 3% a year"],
         ["Steel costs rise 5% a year", "Steel costs rise 2% a year", "Steel costs stay flat"],
       ],
-      rules.assumptions,
-      "a list of one to four assumptions, each a list with one text per case in order",
+      gridMost.rows,
+      "a list of assumptions, one to four reading best, each a list with one text per case in order",
     ),
     marker: itemOrder(),
   },
   variants: [],
   build: ({ title, measure, cases, assumptions, marker }, kit) => {
+    if (cases.length < rules.fewest || cases.length > rules.most)
+      advise(
+        "cases",
+        "block-count",
+        cases.length < rules.fewest
+          ? "1 case leaves nothing to compare; this block reads best with two to four. Add the case it differs from, or show the figure in a kpi block."
+          : `${String(cases.length)} cases are more than the ${String(rules.most)} this block reads well with. Keep the cases the decision turns on, or put the figures in a table block.`,
+      )
     if (assumptions.length === 0)
-      throw new BlockPropertyError(
+      advise(
         "assumptions",
-        "scenario-comparison: state the assumptions that produce each case's figure, one row per assumption.",
+        "block-form",
+        "no assumptions are given, so a reader cannot see what produces each figure. Give one row per assumption, with one text per case.",
+      )
+    if (assumptions.length > rules.assumptions)
+      advise(
+        "assumptions",
+        "block-count",
+        `${String(assumptions.length)} assumptions are more than the ${String(rules.assumptions)} each case reads well with. Keep the ones that move the figure, and put the rest in a note.`,
       )
     const short = assumptions.findIndex((row) => row.length !== cases.length)
     if (short >= 0)
@@ -53,9 +79,10 @@ export const scenarioComparison = defineBlock({
       )
     const tagged = cases.filter(({ likelihood }) => likelihood.trim() !== "").length
     if (tagged > 0 && tagged < cases.length)
-      throw new BlockPropertyError(
+      advise(
         "cases",
-        "scenario-comparison: give a likelihood to every case, in the same format, or to none. A likelihood on some cases only reads as the likely one.",
+        "block-form",
+        "some cases have a likelihood and some do not, so a reader takes the marked ones for the likely ones. Give every case a likelihood, or none.",
       )
     const keys = keysOf(
       cases.map(({ name }) => name),
@@ -70,7 +97,7 @@ export const scenarioComparison = defineBlock({
         name: "Head",
         cells: cases.map(({ name, likelihood }) => [
           kit.part("header", { name: "Name", text: name, size: "small" }),
-          ...(tagged === 0
+          ...(likelihood.trim() === ""
             ? []
             : [kit.part("tag", { name: "Likelihood", text: likelihood, appearance: "label", emphasis: "muted" })]),
         ]),

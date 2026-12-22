@@ -1,8 +1,8 @@
 import {
+  advise,
   itemOrder,
   BlockPropertyError,
   filled,
-  gridMost,
   keysOf,
   picture,
   records,
@@ -11,21 +11,22 @@ import {
 } from "../../../tree/index.js"
 import { type Child, columnFrame, originBox, rowFrame } from "../../../tree/index.js"
 import { ratingLevels } from "../../../parts/index.js"
-import { type CardRow, cardColumns } from "../../../families/tables/index.js"
+import { type CardRow, cardColumns, mostCards } from "../../../families/tables/index.js"
 import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
 const rules = counts({ most: 3, findings: 2 })
 
-function findingsOf(words: string) {
+function findingsOf(words: string, field: string, kind: string) {
   const items = words
     .split("\n")
     .map((line) => line.trim())
     .filter(Boolean)
   if (items.length > rules.findings)
-    throw new BlockPropertyError(
-      "vendors",
-      "Give up to two strengths and two concerns per finalist. Use weighted scoring for the full assessment.",
+    advise(
+      field,
+      "block-count",
+      `${String(items.length)} ${kind} on one card are more than the two a finalist card reads well with. Keep the two that decide it, or use weighted scoring for the full assessment.`,
     )
   return items
 }
@@ -66,24 +67,36 @@ export const vendorShortlist = defineBlock({
           status: "Reserve finalist",
         },
       ],
-      { min: 1, max: gridMost.rows },
+      { min: 1, max: mostCards, best: "2 to 3" },
     ),
     marker: itemOrder(),
   },
   variants: [],
   build: ({ title, subtitle, vendors, marker }, kit) => {
     if (vendors.length < 2 || vendors.length > rules.most)
-      throw new BlockPropertyError(
+      advise(
         "vendors",
-        "Give two or three finalists. Use a comparison table (options-table) for four or five, or shortlist further.",
+        "block-count",
+        vendors.length < 2
+          ? "1 finalist is no shortlist; it reads best with two or three. Add the finalist it was chosen over."
+          : `${String(vendors.length)} finalists are more than the ${String(rules.most)} a shortlist reads well with. Shortlist further, or compare them in an options table.`,
       )
-    const entries = vendors.map(({ name = "", logo = "", score = "", strengths = "", concerns = "", status = "" }) => {
-      if (name.trim() === "") throw new BlockPropertyError("vendors", "Name every finalist.")
-      const numeric = score.trim() === "" ? null : Number(score)
-      if (numeric !== null && (!/^\d+$/u.test(score.trim()) || !Number.isInteger(numeric) || numeric > ratingLevels))
-        throw new BlockPropertyError("vendors", "Use a whole score from 0 to 4, or leave it empty if not assessed.")
-      return { name, logo, score: numeric, strengths: findingsOf(strengths), concerns: findingsOf(concerns), status }
-    })
+    const entries = vendors.map(
+      ({ name = "", logo = "", score = "", strengths = "", concerns = "", status = "" }, at) => {
+        if (name.trim() === "") throw new BlockPropertyError("vendors", "Name every finalist.")
+        const numeric = score.trim() === "" ? null : Number(score)
+        if (numeric !== null && (!/^\d+$/u.test(score.trim()) || !Number.isInteger(numeric) || numeric > ratingLevels))
+          throw new BlockPropertyError("vendors", "Use a whole score from 0 to 4, or leave it empty if not assessed.")
+        return {
+          name,
+          logo,
+          score: numeric,
+          strengths: findingsOf(strengths, `vendors.${String(at)}.strengths`, "strengths"),
+          concerns: findingsOf(concerns, `vendors.${String(at)}.concerns`, "concerns"),
+          status,
+        }
+      },
+    )
     const row = (name: string, content: (entry: (typeof entries)[number]) => readonly Child[]): CardRow => ({
       name,
       cells: entries.map(content),

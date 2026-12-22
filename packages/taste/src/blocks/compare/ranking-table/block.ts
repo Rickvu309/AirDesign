@@ -1,10 +1,10 @@
-import { BlockPropertyError, filled, items, keysOf, counts, text } from "../../../tree/index.js"
+import { advise, BlockPropertyError, filled, gridMost, items, keysOf, counts, text } from "../../../tree/index.js"
 import { type Child, columnFrame, originBox, rowFrame } from "../../../tree/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { gridOf, ruledRows, underRule } from "../../../families/tables/index.js"
 
-const rules = counts({ fewest: 3, most: 12 })
+const rules = counts({ fewest: 3 })
 const band = "{space.150}"
 const gutter = "{space.200}"
 const columns = ["Rank", "Name", "Value", "Change"] as const
@@ -62,7 +62,7 @@ export const rankingTable = defineBlock({
         { name: "Cardiff Queen Street", value: "29.8", change: "0" },
         { name: "Edinburgh Princes", value: "27.1", change: "+1" },
       ],
-      { min: rules.fewest, max: rules.most },
+      { min: 1, max: gridMost.rows, best: "3 to 10" },
     ),
   },
   variants: [],
@@ -85,6 +85,12 @@ export const rankingTable = defineBlock({
       throw new BlockPropertyError(
         "items",
         `${block}: ${JSON.stringify(odd.name)} gives the change ${JSON.stringify(odd.change)}. Write places moved as +3, −2 or 0, or new for an item not ranked before.`,
+      )
+    if (ranked.length < rules.fewest)
+      advise(
+        "items",
+        "block-count",
+        `${String(ranked.length)} ranked ${ranked.length === 1 ? "item makes" : "items make"} a thin league table; it reads best with three or more. Add the items they are ranked among.`,
       )
     const ranks = ranksOf(values)
     const keys = keysOf(

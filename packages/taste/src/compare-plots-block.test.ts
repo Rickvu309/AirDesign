@@ -46,19 +46,6 @@ it("separates the two-by-two title from its axis with the chart gap", () => {
 })
 
 describe("positioning map", () => {
-  it("sends two players to head to head and larger sets to a comparison", () => {
-    expect(() =>
-      placed("positioning-map", {
-        items: [
-          ["A", 1, 1],
-          ["B", 2, 2],
-        ],
-      }),
-    ).toThrow(/head to head/u)
-    const items = Array.from({ length: 12 }, (_, i) => [String(i), i, i])
-    expect(() => placed("positioning-map", { focal: "0", items })).toThrow(/comparison/u)
-  })
-
   it("uses the linked marker's ink for the exact location when its number needs a leader", () => {
     const deck = deckWith("positioning-map", nearbyOfferings)
     const fillsOf = (name: string) =>
@@ -128,10 +115,8 @@ describe("risk matrix", () => {
     expect(() => placed("risk-matrix", { risks }, { w: 1176, h: 672 })).not.toThrow()
   })
 
-  it("refuses out-of-range scores and overfull cells", () => {
+  it("refuses out-of-range scores", () => {
     expect(() => placed("risk-matrix", { risks: [["A", 6, 1]] })).toThrow(/1 to 5/u)
-    const risks = ["A", "B", "C", "D"].map((name) => [name, 2, 4])
-    expect(() => placed("risk-matrix", { risks })).toThrow(/risk register/u)
   })
 })
 
@@ -199,7 +184,7 @@ describe("gap analysis", () => {
     expect(() => placed("gap-analysis", { rows }, { w: 960, h: 680 })).not.toThrow()
   })
 
-  it("directs seven rows to the table block", () => {
+  it("directs seven rows that run into each other to the table block", () => {
     const rows = Array.from({ length: 7 }, (_, i) => [String(i), 1, 2])
     expect(() => placed("gap-analysis", { rows })).toThrow(/table/u)
   })

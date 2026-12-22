@@ -7,6 +7,7 @@ import { problemRules } from "../../../problem-rules.js"
 import { styles } from "../../../variables/index.js"
 import { migrationCurrentTargetPoster } from "./testing/poster-sample.js"
 import { formats } from "../../../variables/index.js"
+import { pastLimit } from "../../../testing/past-limit.js"
 
 const [wide, standard] = formats
 const measure = doom.measureWith({})
@@ -85,20 +86,57 @@ describe("migration-current-target at poster size", () => {
     expect(() => laid(sample, styles[0]!.theme, standard!.size)).toThrow(/needs a wide slide/)
   })
 
-  it("offers a cut past the poster's zones", () => {
-    const row = (list: readonly Row[], status: string) => ({ ...list[0]!, id: "9", zone: "Extra", status })
-    expect(() =>
-      laid({
+  it("notes a sixth zone and draws it, and refuses more rows than the poster holds", () => {
+    const zone = (at: number) => `Extra ${String(at)}`
+    const extra = (count: number) => {
+      const added = (technology: string) =>
+        Array.from({ length: count }, (_, at) => ({
+          ...current[0]!,
+          id: String(at + 20),
+          zone: zone(at),
+          technology,
+          status: "Kept",
+        }))
+      return {
         ...sample,
-        zones: [...zones, "Extra"],
-        current: [...current, { ...row(current, "Replaced"), technology: "Old" }],
-        target: [...target, { ...row(target, "Replaced"), technology: "New" }],
-      }),
-    ).toThrow(/up to 5 zones.*split it by functional zone and repeat the aligned Current and Target layout/)
+        zones: [...zones, ...Array.from({ length: count }, (_, at) => zone(at))],
+        current: [...current, ...added("Go")],
+        target: [...target, ...added("Go")],
+      }
+    }
+    expect(pastLimit(name, sample)).toEqual({ notes: [], problems: [] })
+    expect(pastLimit(name, extra(1))).toEqual({
+      notes: [
+        expect.stringMatching(/^zones block-count: 6 zones are more than the 5/),
+        expect.stringMatching(/^current block-count: 6 current parts/),
+        expect.stringMatching(/^target block-count: 6 target parts/),
+      ],
+      problems: [],
+    })
+    expect(() => laid(extra(8))).toThrow(/px of height and the poster has/)
   })
 
-  it("keeps one part in each zone of each panel", () => {
-    const two = [...current, { ...current[0]!, id: "9", name: "Second", status: "Removed" }]
-    expect(() => laid({ ...sample, current: two })).toThrow(/holds 2 parts in Web/)
+  it("draws a zone with two parts in a panel, or none, when asked for the poster, and says so on auto", () => {
+    const kept = (id: string, zone: string, called: string) => ({
+      id,
+      zone,
+      name: called,
+      type: "Service",
+      technology: "Go",
+      status: "Kept",
+    })
+    const both = [kept("1", "Web", "Site"), kept("2", "Web", "Shop")]
+    const props = {
+      size: "poster",
+      zones: ["Web", "Data"],
+      current: both,
+      target: [...both, { ...kept("3", "Data", "Store"), status: "Added" }],
+    }
+    const drawn = laid(props)
+    expect(formOf(drawn)).toBe("poster")
+    expect(textsNamed(drawn, /^ID \d+ target name$/)).toEqual(["Site", "Shop", "Store"])
+    expect(pastLimit(name, props)).toEqual({ notes: [], problems: [] })
+    expect(() => laid({ ...props, size: "auto" })).toThrow(/Current holds 2 parts in Web.*set size to poster/)
+    expect(() => laid({ ...props, zones: ["Web", "Data", "Queue"] })).toThrow(/"Queue" holds no part/)
   })
 })

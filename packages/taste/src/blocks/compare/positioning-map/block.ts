@@ -1,4 +1,4 @@
-import { BlockPropertyError, filled, keysOf, text, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, filled, gridMost, keysOf, text, counts } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../tree/index.js"
 import { niceTicks, type Ticks } from "../../../tree/index.js"
 import { type Plotted, plotted } from "../../../plotted-property.js"
@@ -101,17 +101,24 @@ export const positioningMap = defineBlock({
           ["Tesla Model Y", 12, 311],
           ["Nissan Ariya", 14, 257],
         ],
-        { min: 0, max: rules.most },
+        { min: 1, max: gridMost.rows },
       ),
-      type: "a list of up to 11 [name, x, y] players with different names. Use null for an unknown score. Use head to head for two players, a comparison for three, and a table or separate maps for more than eleven",
+      type: "a list of [name, x, y] players with different names, 4 to 11 reading best. Use null for an unknown score. Use head to head for two players, a comparison for three, and a table or separate maps for more than eleven",
     },
   },
   variants: [],
   build: ({ title, subtitle, across, up, source, focal, items }, kit) => {
     if (items.length < rules.least)
-      throw new BlockPropertyError(
+      advise(
         "items",
-        "Use head to head for two players or a comparison for three. A positioning map needs four players.",
+        "block-count",
+        `${String(items.length)} ${items.length === 1 ? "player makes" : "players make"} a thin map; it reads best with 4 to 11. Use head to head for two players or a comparison for three.`,
+      )
+    if (items.length > rules.most)
+      advise(
+        "items",
+        "block-count",
+        `${String(items.length)} players are more than the ${String(rules.most)} a map reads well with. Keep the players customers weigh, or split the map by market segment.`,
       )
     const plotted = items.filter(known)
     if (!items.some(([name]) => name === focal))

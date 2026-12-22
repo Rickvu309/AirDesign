@@ -1,10 +1,10 @@
-import { BlockPropertyError, gridMost, list, text, counts } from "../../../tree/index.js"
+import { advise, BlockPropertyError, gridMost, list, text, counts } from "../../../tree/index.js"
 import { type Child, originBox, rowFrame } from "../../../tree/index.js"
 import { type Answer, answerKey, answerMark, readAnswer } from "../../../families/tables/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { gridOf, readTable, ruledRows, shared, stacked, underRule } from "../../../families/tables/index.js"
 
-const rules = counts({ fewest: 2, most: 8, fewestFeaturesForTwo: 6, ungrouped: 10 })
+const rules = counts({ fewest: 2, most: 8, fewestFeaturesForTwo: 6 })
 const band = "{space.100}"
 const gutter = "{space.200}"
 const words = { has: "Has", partly: "Partly", lacks: "Lacks", unknown: "Not known" } as const
@@ -43,25 +43,28 @@ export const featureMatrix = defineBlock({
     const { header, body, names, rowNames } = readTable(block, rows, [], ["Highlight"], ["Header", "Key"])
     const products = header.length - 1
     const features = grouped.filter((group) => !group).length
-    if (products < rules.fewest)
+    if (products === 0)
       throw new BlockPropertyError(
         "rows",
-        `${block}: give at least two products, each a column after the feature names.`,
+        `${block}: give at least one product as a column after the feature names; there is nothing to mark without one.`,
+      )
+    if (products < rules.fewest)
+      advise(
+        "rows",
+        "block-count",
+        "1 product leaves nothing to compare; a matrix reads best with three to eight. Add a second product, or list its features in a table block.",
       )
     if (products === rules.fewest && features < rules.fewestFeaturesForTwo)
-      throw new BlockPropertyError(
+      advise(
         "rows",
-        `${block}: two products on fewer than six features do not need a matrix. Set them side by side with the comparison block.`,
+        "block-form",
+        `2 products on ${String(features)} features read faster side by side. Use the comparison block.`,
       )
     if (products > rules.most)
-      throw new BlockPropertyError(
+      advise(
         "rows",
-        `${block}: keep at most eight products as columns. Cut to the products the title is about, or split the field across two slides with the same feature rows in the same order.`,
-      )
-    if (features > rules.ungrouped && !grouped.some(Boolean))
-      throw new BlockPropertyError(
-        "rows",
-        `${block}: more than ten features need named groups. Open each group with a row that carries only its name, and move the features that do not tell the products apart to a backup slide.`,
+        "block-count",
+        `${String(products)} products are more than the ${String(rules.most)} a matrix reads well with. Keep the products the title is about, or split them across two slides with the same feature rows.`,
       )
     const wanted = focus.trim()
     const pick = wanted === "" ? -1 : header.findIndex((cell, at) => at > 0 && cell.trim() === wanted)

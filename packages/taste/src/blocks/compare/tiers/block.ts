@@ -1,4 +1,5 @@
 import {
+  advise,
   itemOrder,
   type ListMarker,
   BlockPropertyError,
@@ -11,7 +12,7 @@ import {
 } from "../../../tree/index.js"
 import { drawBlock, type Child } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
-import { type CardRow, cardColumns } from "../../../families/tables/index.js"
+import { type CardRow, cardColumns, mostCards } from "../../../families/tables/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
 const rules = counts({ fewest: 2, most: 5 })
@@ -84,13 +85,21 @@ export const tiers = defineBlock({
           features: "Single sign-on\nAudit log\nPhone support around the clock",
         },
       ],
-      { min: rules.fewest, max: rules.most },
+      { min: 1, max: mostCards, best: "2 to 5" },
     ),
     pick: text("Team", 'the recommended level\'s name, or "" for none'),
     marker: itemOrder(),
   },
   variants: [],
   build: ({ unit, tiers: levels, pick, marker }, kit) => {
+    if (levels.length < rules.fewest || levels.length > rules.most)
+      advise(
+        "tiers",
+        "block-count",
+        levels.length < rules.fewest
+          ? "1 level leaves a buyer nothing to pick from; this block reads best with two to five. Add a level, or show the one offer in a card."
+          : `${String(levels.length)} levels are more than the ${String(rules.most)} a buyer compares well. Drop the levels few buyers choose, or move the full list to a feature matrix.`,
+      )
     const wanted = pick.trim()
     if (wanted !== "" && !levels.some(({ name }) => name.trim() === wanted))
       throw new BlockPropertyError(

@@ -1,5 +1,15 @@
 import { nodeId, propOf } from "@airdesign/doom"
-import { BlockPropertyError, gridMost, list, share, text, type Values, keysOf, counts } from "../../tree/index.js"
+import {
+  advise,
+  BlockPropertyError,
+  gridMost,
+  list,
+  share,
+  text,
+  type Values,
+  keysOf,
+  counts,
+} from "../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, rowFrame } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
 import type { states } from "../../parts/index.js"
@@ -267,15 +277,19 @@ function optionsFrame(
 ): LayoutFrame {
   const { header, body, names, rowNames } = readTable(block, rows, widths, ["Highlight"])
   const options = header.length - 1
+  if (options === 0)
+    throw new BlockPropertyError("rows", `${block}: give at least one option as a column after the criteria column.`)
   if (options < optionRules.fewest)
-    throw new BlockPropertyError(
+    advise(
       "rows",
-      `${block}: give at least two options, each a column after the criteria column. To weigh one choice, use pros and cons.`,
+      "block-count",
+      "1 option leaves nothing to compare; this table reads best with two to five. Add an option, or weigh the one choice in pros and cons.",
     )
   if (options > optionRules.most)
-    throw new BlockPropertyError(
+    advise(
       "rows",
-      `${block}: put at most five options side by side. Screen the rest out on the stated criteria and show the screening on its own slide.`,
+      "block-count",
+      `${String(options)} options are more than the ${String(optionRules.most)} this table reads well with. Screen the rest out on the stated criteria, and show the screening on its own slide.`,
     )
   const wanted = focus.trim()
   const pick = wanted === "" ? -1 : header.findIndex((cell, at) => at > 0 && cell.trim() === wanted)
@@ -284,7 +298,7 @@ function optionsFrame(
       "focus",
       `${block}: focus names no option. Give the recommended option's name from the header row, or "" while no option is recommended.`,
     )
-  const counted = Math.max(options, optionRules.criteriaShareFrom)
+  const counted = Math.min(Math.max(options, optionRules.criteriaShareFrom), optionRules.most)
   const criteria = (counted * criteriaShare) / (1 - criteriaShare)
   const shares = widths.length > 0 ? widths : [criteria, ...header.slice(1).map(() => 1)]
   const holder = (column: number, kind: "head" | "body", children: readonly Child[]): Child =>

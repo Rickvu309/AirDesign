@@ -2,6 +2,12 @@ import { describe, expect, it } from "vitest"
 
 import { drawn } from "../../../testing/drawn-chart.js"
 import { refusal } from "../../../testing/refusal.js"
+import { pastLimit } from "../../../testing/past-limit.js"
+
+const positions = (count: number) => ({
+  items: Array.from({ length: count }, (_, at) => ({ name: `Step ${String(at + 1)}`, caption: "Short note" })),
+  focus: "",
+})
 
 describe("the spectrum", () => {
   it("names both ends and pins the positions evenly along one thick band", () => {
@@ -18,15 +24,24 @@ describe("the spectrum", () => {
     expect(drawn("spectrum", { focus: "" }).has("Current")).toBe(false)
   })
 
-  it("refuses a focus that names no position and too few positions", () => {
+  it("refuses a focus that names no position and a line with one position", () => {
     expect(refusal("spectrum", { focus: "Robots" }).field).toBe("focus")
-    expect(
-      refusal("spectrum", {
-        items: [
-          { name: "A", caption: "" },
-          { name: "B", caption: "" },
-        ],
-      }).field,
-    ).toBe("items")
+    expect(refusal("spectrum", positions(1)).field).toBe("items")
+  })
+
+  it("notes two positions and an eighth, and draws them", () => {
+    expect(pastLimit("spectrum", positions(7))).toEqual({ notes: [], problems: [] })
+    expect(pastLimit("spectrum", positions(2))).toEqual({
+      notes: [expect.stringMatching(/^items block-count: 2 positions make a thin/)],
+      problems: [],
+    })
+    expect(pastLimit("spectrum", positions(8))).toEqual({
+      notes: [expect.stringMatching(/^items block-count: 8 positions are more than the 7/)],
+      problems: [],
+    })
+    expect(pastLimit("spectrum", positions(12))).toEqual({
+      notes: [expect.stringMatching(/^items block-count: 12 positions/)],
+      problems: [],
+    })
   })
 })

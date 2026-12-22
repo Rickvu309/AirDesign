@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 
 import { BlockPropertyError, block, formats, styles } from "../../../index.js"
 import { drawn } from "../../../testing/drawn-chart.js"
+import { pastLimit } from "../../../testing/past-limit.js"
 
 const refusal = (props: object) => {
   const { theme } = styles[0]!
@@ -59,5 +60,23 @@ describe("the tiers", () => {
         pick: "",
       }).message,
     ).toMatch(/"Team" lists nothing/)
+  })
+
+  it("notes one level and a sixth, and draws them", () => {
+    const offer = (count: number) => ({
+      tiers: Array.from({ length: count }, (_, at) => ({
+        name: `L${String(at + 1)}`,
+        for: "Teams",
+        price: `$${String(at * 4)}`,
+        features: "Boards",
+      })),
+      pick: "",
+    })
+    expect(pastLimit("tiers", offer(5))).toEqual({ notes: [], problems: [] })
+    for (const [count, said] of [
+      [1, /^tiers block-count: 1 level leaves a buyer nothing/],
+      [6, /^tiers block-count: 6 levels are more than the 5/],
+    ] as const)
+      expect(pastLimit("tiers", offer(count))).toEqual({ notes: [expect.stringMatching(said)], problems: [] })
   })
 })

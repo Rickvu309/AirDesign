@@ -1,9 +1,20 @@
-import { BlockPropertyError, filled, type Item, items, keysOf, list, text, counts } from "../../../tree/index.js"
+import {
+  advise,
+  BlockPropertyError,
+  filled,
+  gridMost,
+  type Item,
+  items,
+  keysOf,
+  list,
+  text,
+  counts,
+} from "../../../tree/index.js"
 import { type Child, columnFrame, gridFrame, noPadding, originBox, plotFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
-const rules = counts({ mostLines: 5 })
+const rules = counts({ mostLines: 5, listed: 10, drawn: 11 })
 const operatorTrack = { fr: "{layout.region.costBenefit.operatorShare}" } as const
 const money = /^([^\d−-]*)(\d[\d,]*(?![\d,])(?:\.(\d+))?)(\D*)$/u
 const between = /(?<!\s)\s+(?:to|–)\s+/u
@@ -107,7 +118,8 @@ export const costBenefit = defineBlock({
     title: text("", "the takeaway from the estimate, or empty when the slide already has a title"),
     benefits: items(["name", "amount", "range"], [{ name: "Benefits", amount: "£12.4m", range: "£10.1m to £14.6m" }], {
       min: 1,
-      max: rules.mostLines - 1,
+      max: rules.listed,
+      best: "1 to 4",
     }),
     costs: items(
       ["name", "amount", "range"],
@@ -115,7 +127,7 @@ export const costBenefit = defineBlock({
         { name: "Build and rollout", amount: "£5.9m", range: "£5.4m to £6.8m" },
         { name: "Running costs", amount: "£2.4m", range: "£2.2m to £2.6m" },
       ],
-      { min: 1, max: rules.mostLines - 1 },
+      { min: 1, max: rules.listed, best: "1 to 4" },
     ),
     basis: filled(
       "Present value over ten years, in 2025 prices, discounted at 3.5% a year. Central estimates, with low and high cases beneath.",
@@ -124,17 +136,29 @@ export const costBenefit = defineBlock({
     unvalued: list(
       filled(""),
       ["Staff wellbeing"],
-      rules.mostLines,
+      gridMost.rows,
       "benefits or costs that matter but were not put in money",
     ),
   },
   variants: [],
   build: ({ title, benefits, costs, basis, unvalued }, kit) => {
     const lines = [...benefits, ...costs]
-    if (lines.length > rules.mostLines)
+    if (lines.length > rules.drawn)
       throw new BlockPropertyError(
         "costs",
-        "cost-benefit: show at most five money lines. Sum the small ones into Other costs or Other benefits.",
+        `cost-benefit: ${String(lines.length)} money lines are more than the ${String(rules.drawn)} the equation has columns for. Sum the small ones into Other costs or Other benefits.`,
+      )
+    if (lines.length > rules.mostLines)
+      advise(
+        benefits.length > costs.length ? "benefits" : "costs",
+        "block-count",
+        `${String(lines.length)} money lines are more than the ${String(rules.mostLines)} the equation reads well with. Sum the small ones into Other costs or Other benefits.`,
+      )
+    if (unvalued.length > rules.mostLines)
+      advise(
+        "unvalued",
+        "block-count",
+        `${String(unvalued.length)} unvalued items are more than the ${String(rules.mostLines)} the note reads well with. Name the ones that matter to the decision.`,
       )
     const read = lines.map((line) => {
       const amount = amountOf(line.amount)

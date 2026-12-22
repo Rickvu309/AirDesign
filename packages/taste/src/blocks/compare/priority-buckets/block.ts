@@ -1,4 +1,14 @@
-import { itemOrder, type ListMarker, BlockPropertyError, filled, keysOf, list, counts } from "../../../tree/index.js"
+import {
+  advise,
+  itemOrder,
+  type ListMarker,
+  BlockPropertyError,
+  filled,
+  gridMost,
+  keysOf,
+  list,
+  counts,
+} from "../../../tree/index.js"
 import { type Child, noPadding, originBox, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -15,7 +25,7 @@ const buckets = [
 ] as const
 
 const itemsList = (fallback: readonly string[], meaning: string) =>
-  list(filled(""), fallback, rules.mostPerBucket, `a list of up to ${String(rules.mostPerBucket)} ${meaning}`)
+  list(filled(""), fallback, gridMost.rows, `a list of ${meaning}, up to ${String(rules.mostPerBucket)} reading best`)
 
 function bucketOf(kit: Kit, title: string, said: readonly string[], prop: string, marker: ListMarker): Child {
   const keys = keysOf(said)
@@ -47,7 +57,7 @@ export const priorityBuckets = defineBlock({
   evidence: ["Actions, owners or scope priorities"],
   purpose: "Sort one scope into Must, Should, Could and Won't have.",
   guidance:
-    "Every item of one release or period goes in exactly one bucket: must for what the release is not worth shipping without, should for what hurts to leave out, could for what goes first when time runs short, and wont for what is out of scope this time. Name the release or period the priorities hold for in scope, which the block writes above the buckets. An empty bucket reads None. Keep everything out of Must that the release can ship without; if every item is a Must, the block refuses. List an item whose priority is not agreed yet in undecided, never in a bucket. Up to eight items a bucket; for work sorted by time horizon use now next later, for work by state use kanban.",
+    "Every item of one release or period goes in exactly one bucket: must for what the release is not worth shipping without, should for what hurts to leave out, could for what goes first when time runs short, and wont for what is out of scope this time. Name the release or period the priorities hold for in scope, which the block writes above the buckets. An empty bucket reads None. Keep everything out of Must that the release can ship without; a scope that is all Must ranks nothing. List an item whose priority is not agreed yet in undecided, never in a bucket. Up to eight items a bucket; for work sorted by time horizon use now next later, for work by state use kanban.",
   layout: "grid",
   minimum: { w: "{sizing.priorityBuckets.minimum.w}" },
   props: {
@@ -77,10 +87,21 @@ export const priorityBuckets = defineBlock({
     if (placed.length === 0)
       throw new BlockPropertyError("must", "priority-buckets: give at least one item in a bucket.")
     if (given.must.length > 0 && given.should.length === 0 && given.could.length === 0)
-      throw new BlockPropertyError(
+      advise(
         "must",
-        "priority-buckets: every item in scope is a Must have. Break the items down, or move the ones the release can ship without to should and could.",
+        "block-form",
+        "every item in scope is a Must have, so the buckets rank nothing. Break the items down, or move the ones the release can ship without to should and could.",
       )
+    for (const [prop, said] of [
+      ...buckets.map(({ prop }) => [prop, given[prop]] as const),
+      ["undecided", undecided] as const,
+    ])
+      if (said.length > rules.mostPerBucket)
+        advise(
+          prop,
+          "block-count",
+          `${String(said.length)} items are more than the ${String(rules.mostPerBucket)} a bucket reads well with. Group them into named themes, or move the detail to a backup slide.`,
+        )
     const pending = undecided.map((item) => item.trim())
     const stray = pending.find((item) => placed.some((each) => each.item === item))
     if (stray !== undefined)

@@ -1,10 +1,10 @@
-import { BlockPropertyError, counts, type Item, items, names, text } from "../../../tree/index.js"
+import { advise, BlockPropertyError, counts, type Item, items, names, text } from "../../../tree/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { chosenRoute, ownedRoute, zoneLayout, type ZonePart, zoneFills } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 
-const limits = counts({ layers: 3, parts: 9, across: 3, links: 8 })
+const limits = counts({ layers: 3, parts: 9, across: 3, deep: 4, listed: 12, linked: 12 })
 const flat = { t: 0, r: 0, b: 0, l: 0 }
 const cellular = /\bcells?\b/i
 const duties = /\b(?:shared responsibility|provider duties|customer duties|responsibilit(?:y|ies))\b/i
@@ -64,10 +64,18 @@ export function tenancyOf(elements: readonly Resource[]): Tenancy {
   const words = elements.flatMap(({ name, layer, type, technology }) => [name, layer, type, technology])
   const cell = words.find((word) => cellular.test(word))
   if (cell !== undefined)
-    refuse("elements", `${cell} names a cell: for failures routed into cells, use cell-architecture`)
+    advise(
+      "elements",
+      "block-form",
+      `${cell} names a cell, and this block shows who shares what. For failures routed into cells, use cell-architecture.`,
+    )
   const duty = words.find((word) => duties.test(word))
   if (duty !== undefined)
-    refuse("elements", `${duty} names duties: for provider versus customer duties, use shared-responsibility`)
+    advise(
+      "elements",
+      "block-form",
+      `${duty} names duties, and this block shows who shares what. For provider versus customer duties, use shared-responsibility.`,
+    )
   const layers = [...new Set(elements.map(({ layer }) => layer.trim()))]
   const [first = "", ...tiers] = layers
   const tenants = elements.filter(({ layer }) => layer.trim() === first).map(({ name }) => name.trim())
@@ -137,7 +145,7 @@ export const tenancyModel = defineBlock({
   purpose: "Compare which tenants share or own each tier's resources: pooled, siloed or bridged.",
   guidance: [
     "Use `cell-architecture` for failures routed into cells and `shared-responsibility` for provider versus customer duties.",
-    `Put the tenants in the first layer, then one layer per tier, such as App tier and Storage tier. Give each resource its \`tenants\`, separated by commas: one tenant for a siloed resource, two or more for a pooled one. Each tenant uses one resource per tier. The block marks each tier pooled, siloed or bridged, frames pooled resources with the tenants that share them, and marks siloed ones with their owner. Link the tenants to their first tier and each tier to the next, with the protocol in \`over\`. Give the tenant whose parts prove the title in \`path\`, in calling order, such as the tenant, its app and its own store. Without it the block lights the tenant that owns a store alone; set \`path: []\` to light none. Up to ${String(limits.parts)} parts; split it beyond that.`,
+    `Put the tenants in the first layer, then one layer per tier, such as App tier and Storage tier. Give each resource its \`tenants\`, separated by commas: one tenant for a siloed resource, two or more for a pooled one. Each tenant uses one resource per tier. The block marks each tier pooled, siloed or bridged, frames pooled resources with the tenants that share them, and marks siloed ones with their owner. Link the tenants to their first tier and each tier to the next, with the protocol in \`over\`. Give the tenant whose parts prove the title in \`path\`, in calling order, such as the tenant, its app and its own store. Without it the block lights the tenant that owns a store alone; set \`path: []\` to light none. Up to ${String(limits.parts)} parts in ${String(limits.layers)} layers read best; split it beyond that.`,
   ].join("\n\n"),
   layout: "graph",
   fill: (props, kit) => zoneFills(kit, props),
@@ -147,17 +155,30 @@ export const tenancyModel = defineBlock({
     elements: items(
       ["name", "layer", "type", "technology"],
       elements,
-      { min: 4, max: limits.parts },
+      { min: 3, max: limits.listed, best: `4 to ${String(limits.parts)}` },
       ["tenants", "icon", "does"],
       "Split it across slides if there are more parts.",
     ),
-    links: items(["from", "to", "over"], links, { min: 2, max: limits.links }, ["says"]),
-    path: names(sampleRoute, { min: 0, max: limits.layers }),
+    links: items(["from", "to", "over"], links, { min: 2, max: limits.linked }, ["says"]),
+    path: names(sampleRoute, { min: 0, max: limits.listed }),
   },
   variants: [],
   advice: "Use shorter names, fewer tenants, or split it across slides.",
   build: ({ title, elements, links, path: given }, kit) => {
     const { parts, pools } = tenancyOf(elements)
+    const layers = new Set(elements.map(({ layer }) => layer.trim())).size
+    if (layers > limits.layers)
+      advise(
+        "elements",
+        "block-count",
+        `${String(layers)} layers are more than the ${String(limits.layers)} this block reads well with. Keep the tiers where tenants share or own something, or split it across slides.`,
+      )
+    if (elements.length > limits.parts)
+      advise(
+        "elements",
+        "block-count",
+        `${String(elements.length)} parts are more than the ${String(limits.parts)} this block reads well with. Show the tenants that differ, or split it across slides.`,
+      )
     const tiers = [...new Set(elements.map(({ layer }) => layer.trim()))].map((layer) =>
       elements
         .filter((each) => each.layer.trim() === layer)
@@ -187,7 +208,7 @@ export const tenancyModel = defineBlock({
         links,
         path,
         emphasisePath: true,
-        limits: { most: limits.layers, across: limits.across },
+        limits: { most: limits.deep, across: limits.across },
         growth: kit.number("{sizing.tenancyModel.growth}"),
         neighboursOnly: true,
         routing: "lanes",

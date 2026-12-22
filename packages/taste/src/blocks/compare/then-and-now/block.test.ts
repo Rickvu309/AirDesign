@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest"
 
 import { BlockPropertyError, block, formats, styles } from "../../../index.js"
 import { drawn, right } from "../../../testing/drawn-chart.js"
+import { pastLimit } from "../../../testing/past-limit.js"
 
 const refusal = (props: object) => {
   const { theme } = styles[0]!
@@ -57,5 +58,23 @@ describe("then and now", () => {
         aspects: [["Slow", "Fast"]],
       }).message,
     ).toMatch(/"Old" has no date/)
+  })
+
+  it("notes one generation, a fourth and a sixth aspect, and draws them", () => {
+    const story = (count: number, rows: number) => ({
+      generations: Array.from({ length: count }, (_, at) => ({
+        name: `Gen ${String(at + 1)}`,
+        date: String(2010 + at),
+        change: "",
+      })),
+      aspects: Array.from({ length: rows }, () => Array.from({ length: count }, () => "7 days")),
+    })
+    expect(pastLimit("then-and-now", story(3, 5))).toEqual({ notes: [], problems: [] })
+    for (const [props, said] of [
+      [story(1, 1), /^generations block-count: 1 generation shows no change/],
+      [story(4, 2), /^generations block-count: 4 generations are more than the 3/],
+      [story(2, 6), /^aspects block-count: 6 aspects are more than the 5/],
+    ] as const)
+      expect(pastLimit("then-and-now", props)).toEqual({ notes: [expect.stringMatching(said)], problems: [] })
   })
 })

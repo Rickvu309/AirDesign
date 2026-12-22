@@ -1,3 +1,4 @@
+import { gridMost } from "../../tree/index.js"
 import { type Child, type LayoutFrame, type LayoutProps, columnFrame, originBox } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
 import { tableGrid } from "./table-layout.js"
@@ -8,6 +9,7 @@ export type CardRow = {
   readonly close?: boolean
 }
 
+export const mostCards = Math.ceil(gridMost.columns / 2)
 const edge = "{inset.card}"
 
 export function cardColumns(
