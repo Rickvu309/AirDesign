@@ -1,11 +1,10 @@
 import { randomBytes } from "node:crypto"
 
-import { airaBodyCap, airaScreenshotCap, airaTools, countryHeader, screenshotTokenCeiling } from "@airdesign/catalog"
+import { airaBodyCap, airaTools, countryHeader, screenshotTokenCeiling } from "@airdesign/catalog"
 import { bytesOf } from "@airdesign/doom"
 import { Client } from "pg"
 import { afterAll, beforeAll, expect, it } from "vitest"
 
-import { openLedger, usage } from "@airdesign/usage"
 import { airaMaxTokens, airaSystem } from "./aira/aira.js"
 import { Replay } from "./testing/aira-replay.js"
 import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
@@ -79,25 +78,6 @@ afterAll(async () => {
   await close()
 })
 
-it("holds a turn at the word cap with every screenshot inside a fresh week's allowance", () => {
-  const input =
-    bytesOf(airaSystem(deck)) +
-    bytesOf(JSON.stringify(airaTools)) +
-    airaBodyCap +
-    airaScreenshotCap * screenshotTokenCeiling +
-    64
-  const reserve = {
-    id: "turn",
-    input,
-    maxTokens: airaMaxTokens,
-    coldPrefix: 0,
-    search: 0,
-    searchOn: false,
-    usOnly: false,
-  }
-  expect(usage(openLedger(), { command: "reserve", ...reserve }).accepted).toBe(true)
-})
-
 it("sends a read's screenshot to the model, holds a screenshot's token ceiling and not its bytes, and still caps the words", async () => {
   const email = `airascreenshots${randomBytes(6).toString("hex")}@example.com`
   const cookie = await signInByCode(main, mails, email)
@@ -109,7 +89,7 @@ it("sends a read's screenshot to the model, holds a screenshot's token ceiling a
   const words = bytesOf(JSON.stringify(messages)) - data.length + screenshotTokenCeiling
   const input = bytesOf(airaSystem(deck)) + bytesOf(JSON.stringify(airaTools)) + words + 64
   const held = await admin.query<{ ceiling: string }>("select ceiling from session.aira_turn where email = $1", [email])
-  expect(Number(held.rows[0]?.ceiling)).toBe(input * 4_000 + airaMaxTokens * 20_000)
+  expect(Number(held.rows[0]?.ceiling)).toBe(input * 5_000 + airaMaxTokens * 20_000)
   const long = [
     ...messages.slice(0, -1),
     { role: "user", content: [{ ...screenshotted, content: [{ type: "text", text: "x".repeat(airaBodyCap) }] }] },

@@ -106,7 +106,11 @@ async function startStack(
   await shelveFonts(fonts)
   const { Replay } = await packageBuild(repo, "@airdesign/api", "testing/aira-replay.js")
   const { airaModel, airaEffort } = await packageBuild(repo, "@airdesign/api", "aira/aira.js")
-  const { anthropicTransport } = await packageBuild(repo, "@airdesign/api", "aira/anthropic-transport.js")
+  const { anthropicTransport, anthropicCount } = await packageBuild(
+    repo,
+    "@airdesign/api",
+    "aira/anthropic-transport.js",
+  )
   const imageNet = existsSync(path.join(apiDist, "platform/image-fetch.js"))
     ? verifyImages(repo, (await packageBuild(repo, "@airdesign/api", "platform/image-fetch.js")).nodeNet)
     : undefined
@@ -169,6 +173,7 @@ async function startStack(
           key: process.env[choice.keyEnv],
           secret: randomBytes(32).toString("hex"),
           transport: anthropicTransport(),
+          ...(anthropicCount === undefined ? {} : { count: anthropicCount() }),
           log,
         }
   const originals = new LocalOriginalStore(Date.now, originalBase)

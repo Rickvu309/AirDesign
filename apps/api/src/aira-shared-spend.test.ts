@@ -82,7 +82,7 @@ const turn = (account: { cookie: string }, base = bases.main) =>
   ask(base, "POST", "/aira/turn", { deck, messages: asked }, account.cookie, vietnam)
 
 const heldCeiling =
-  (bytesOf(airaSystem(deck)) + bytesOf(JSON.stringify(airaTools)) + bytesOf(JSON.stringify(asked)) + 64) * 4_000 +
+  (bytesOf(airaSystem(deck)) + bytesOf(JSON.stringify(airaTools)) + bytesOf(JSON.stringify(asked)) + 64) * 5_000 +
   airaMaxTokens * 20_000
 
 const hashed = (value: string) => createHash("sha256").update(value).digest("hex")

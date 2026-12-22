@@ -6,7 +6,7 @@ import type { Server } from "node:http"
 import type { Socket } from "node:net"
 
 import { linearFeedback } from "./account/linear-feedback.js"
-import { anthropicJson, anthropicTransport } from "./aira/anthropic-transport.js"
+import { anthropicCount, anthropicJson, anthropicTransport } from "./aira/anthropic-transport.js"
 import { DeckListen } from "./platform/listen.js"
 import { logSender, sendWithResend, smtpSender, type Sender } from "./platform/mail.js"
 import { openPool } from "./platform/pool.js"
@@ -135,6 +135,7 @@ export function startApi(
       limits: aira.limits,
       ...(aira.model === undefined ? {} : { model: aira.model }),
       transport: anthropicTransport(),
+      count: anthropicCount(),
       json: anthropicJson(),
     },
     track,

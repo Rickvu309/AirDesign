@@ -86,12 +86,15 @@ export type ModelOpen =
 
 export type Transport = (call: ModelCall, key: string, signal: AbortSignal) => Promise<ModelOpen>
 
+export type TokenCount = (call: ModelCall, key: string, signal: AbortSignal) => Promise<number | undefined>
+
 export type AiraSettings = {
   readonly on: boolean
   readonly limits?: AiraLimits
   readonly key: string | undefined
   readonly secret: string | undefined
   readonly transport: Transport
+  readonly count?: TokenCount
   readonly json?: JsonAsk
   readonly log?: (line: string) => void
   readonly model?: string
@@ -154,6 +157,15 @@ function inputCeiling({ system, tools, messages, runContext }: ModelCall): numbe
     screenshotsIn(messages).length * screenshotTokenCeiling +
     framing
   )
+}
+
+async function promptCeiling(
+  { count, key }: { readonly count?: TokenCount; readonly key: string },
+  call: ModelCall,
+  signal: AbortSignal,
+): Promise<number> {
+  const counted = await count?.(call, key, signal)
+  return counted !== undefined && Number.isSafeInteger(counted) && counted > 0 ? counted : inputCeiling(call)
 }
 
 function refuse(status: number, refusal: string, extra: Record<string, unknown> = {}): AiraAnswer {
@@ -229,13 +241,8 @@ export async function sweepStaleTurns(db: Sql, now: number, track: Track): Promi
 }
 
 function unseenCounts(input: number, started: Reported | null): Counts {
-  return {
-    input: started?.input ?? input,
-    output: airaMaxTokens,
-    write5m: started?.write5m ?? 0,
-    write1h: 0,
-    read: started?.read ?? 0,
-  }
+  if (started === null) return { input: 0, output: airaMaxTokens, write5m: input, write1h: 0, read: 0 }
+  return { input: started.input, output: airaMaxTokens, write5m: started.write5m, write1h: 0, read: started.read }
 }
 
 async function reserveTurn(
@@ -450,7 +457,7 @@ async function admitted(
     metadata: { user_id: user },
     output_config: { effort: turn.effort },
   }
-  const input = inputCeiling(call)
+  const input = await promptCeiling(settings, call, followed.signal)
   let reserved = await reserveTurn(host, account, id, input, started, call.model)
   if (!reserved.ok && reserved.refusal === "open") {
     await host.closing.closed(account, followed)

@@ -134,7 +134,7 @@ async function turnsOf(email: string) {
 
 function reserveOf(): number {
   const input = bytesOf(airaSystem(deck)) + bytesOf(JSON.stringify(airaTools)) + bytesOf(JSON.stringify(asked)) + 64
-  return input * 4_000 + airaMaxTokens * 20_000
+  return input * 5_000 + airaMaxTokens * 20_000
 }
 
 const followed = "insert into session.aira_ask"

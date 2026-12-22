@@ -7,7 +7,7 @@ import { afterAll, beforeAll, expect, it, vi } from "vitest"
 
 import { airaMaxTokens, airaModel, airaSystem, type ModelCall } from "./aira/aira.js"
 import { failureOf, fixtureText, streamEvents } from "./testing/aira-replay.js"
-import { anthropicTransport } from "./aira/anthropic-transport.js"
+import { anthropicCount, anthropicTransport } from "./aira/anthropic-transport.js"
 
 const fakeKey = "test-key-not-real"
 const call: ModelCall = {
@@ -56,6 +56,11 @@ const server = createServer((req, res) => {
       const failure = failureOf(fixture)
       res.writeHead(failure.status, { "content-type": "application/json", "request-id": "req_fixture_sdk" })
       res.end(JSON.stringify(failure.body))
+      return
+    }
+    if (req.url?.includes("/count_tokens") === true) {
+      res.writeHead(200, { "content-type": "application/json", "request-id": "req_fixture_sdk" })
+      res.end(JSON.stringify({ input_tokens: 4_321 }))
       return
     }
     res.writeHead(200, { "content-type": "text/event-stream", "request-id": "req_fixture_sdk" })
@@ -150,4 +155,15 @@ it("closes the model's HTTP request when the signal aborts mid-stream and ends t
   await vi.waitFor(() => {
     expect(upstreamClosed).toBe("closed")
   })
+})
+
+it("counts the body a model call sends, less the fields only a model call takes, and counts nothing when the count fails", async () => {
+  await opened("turn.sse")
+  const sent = seen.at(-1)?.body as Record<string, unknown>
+  const count = anthropicCount(base)
+  expect(await count(call, fakeKey, new AbortController().signal)).toBe(4_321)
+  const callOnly = new Set(["max_tokens", "metadata", "stream"])
+  expect(seen.at(-1)?.body).toEqual(Object.fromEntries(Object.entries(sent).filter(([name]) => !callOnly.has(name))))
+  fixture = "overloaded.json"
+  expect(await count(call, fakeKey, new AbortController().signal)).toBeUndefined()
 })
