@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 
 export type Mark = "bold" | "italic" | "underline" | "strike"
 export type Look = Omit<doom.Span, "end">
-type Run = { readonly start: number; readonly end: number; readonly look: Look }
+type Run = doom.TextRun
 type Base = { readonly font: string; readonly weight: number }
 
 export function baseOf(text: doom.Text, theme: doom.Theme): Base {
@@ -19,82 +19,7 @@ export function withMark(look: Look, mark: Mark, on: boolean, base: Base): Look 
   return lit(rest, mark, base) ? { ...rest, [mark]: false } : rest
 }
 
-const sameLook = (one: Look, two: Look): boolean => {
-  const keys = new Set([...Object.keys(one), ...Object.keys(two)])
-  return [...keys].every((key) =>
-    doom.sameValue((one as Record<string, unknown>)[key], (two as Record<string, unknown>)[key]),
-  )
-}
-
-function runsOf(text: Pick<doom.Text, "chars" | "spans">): readonly Run[] {
-  if (text.chars.length === 0) return []
-  if (text.spans.length === 0) return [{ start: 0, end: text.chars.length, look: {} }]
-  let start = 0
-  return text.spans.map((span) => {
-    const { end, ...look } = span
-    const run = { start, end, look }
-    start = end
-    return run
-  })
-}
-
-function spansFrom(runs: readonly Run[]): doom.Span[] {
-  const merged: Run[] = []
-  for (const run of runs) {
-    if (run.end <= run.start) continue
-    const last = merged[merged.length - 1]
-    if (last !== undefined && sameLook(last.look, run.look)) merged[merged.length - 1] = { ...last, end: run.end }
-    else merged.push(run)
-  }
-  if (merged.every((run) => Object.keys(run.look).length === 0)) return []
-  return merged.map((run) => ({ ...run.look, end: run.end }))
-}
-
-function lookBefore(runs: readonly Run[], offset: number): Look {
-  const found =
-    runs.find((run) => run.start < offset && offset <= run.end) ??
-    runs.find((run) => run.start <= offset && offset < run.end)
-  return found?.look ?? {}
-}
-
-function lookAfter(runs: readonly Run[], offset: number): Look {
-  return runs.find((run) => run.start <= offset && offset < run.end)?.look ?? {}
-}
-
 const breaksIn = (chars: string): number => chars.split("\n").length - 1
-
-export function replaceRange(text: doom.Text, from: number, to: number, insert: string, look?: Look): doom.Text {
-  const low = Math.max(0, Math.min(from, to))
-  const high = Math.min(text.chars.length, Math.max(from, to))
-  const runs = runsOf(text)
-  const carried = look ?? (low < high ? lookAfter(runs, low) : lookBefore(runs, low))
-  const next: Run[] = [
-    ...runs.flatMap((run) => (run.start < low ? [{ ...run, end: Math.min(run.end, low) }] : [])),
-    { start: low, end: low + insert.length, look: carried },
-    ...runs.flatMap((run) =>
-      run.end > high
-        ? [
-            {
-              ...run,
-              start: Math.max(run.start, high) - high + low + insert.length,
-              end: run.end - high + low + insert.length,
-            },
-          ]
-        : [],
-    ),
-  ]
-  const chars = text.chars.slice(0, low) + insert + text.chars.slice(high)
-  const first = breaksIn(text.chars.slice(0, low))
-  const removed = breaksIn(text.chars.slice(low, high))
-  const added = breaksIn(insert)
-  const source = text.paras[first] ?? {}
-  const paras = [
-    ...text.paras.slice(0, first + 1),
-    ...Array.from({ length: added }, () => ({ ...source })),
-    ...text.paras.slice(first + removed + 1),
-  ]
-  return { ...text, chars, spans: spansFrom(next), paras: paras.slice(0, breaksIn(chars) + 1) }
-}
 
 export function typeInto(
   text: doom.Text,
@@ -103,18 +28,18 @@ export function typeInto(
   insert: string,
   pending: Look | null,
 ): { readonly text: doom.Text; readonly pending: Look | null } {
-  const next = replaceRange(text, from, to, insert, from === to ? (pending ?? undefined) : undefined)
+  const next = doom.replaceRange(text, from, to, insert, from === to ? (pending ?? undefined) : undefined)
   if (next.chars !== "") return { text: next, pending: null }
-  return { text: next, pending: text.chars === "" ? pending : lookAt(text, Math.min(from, to)) }
+  return { text: next, pending: text.chars === "" ? pending : doom.lookAt(text, Math.min(from, to)) }
 }
 
 export function toggleMark(text: doom.Text, from: number, to: number, mark: Mark, base: Base): doom.Text {
   const low = Math.min(from, to)
   const high = Math.max(from, to)
   if (low === high) return text
-  const inside = runsOf(text).filter((run) => run.end > low && run.start < high)
+  const inside = doom.textRuns(text).filter((run) => run.end > low && run.start < high)
   const on = inside.every((run) => lit(run.look, mark, base))
-  const runs = runsOf(text).flatMap((run): Run[] => {
+  const runs = doom.textRuns(text).flatMap((run): Run[] => {
     if (run.end <= low || run.start >= high) return [run]
     const parts: Run[] = []
     if (run.start < low) parts.push({ start: run.start, end: low, look: run.look })
@@ -126,12 +51,12 @@ export function toggleMark(text: doom.Text, from: number, to: number, mark: Mark
     if (run.end > high) parts.push({ start: high, end: run.end, look: run.look })
     return parts
   })
-  return { ...text, spans: spansFrom(runs) }
+  return { ...text, spans: doom.runSpans(runs) }
 }
 
 export function markOn(text: doom.Text, from: number, to: number, mark: Mark, base: Base, pending?: Look): boolean {
-  if (from === to) return lit(pending ?? lookBefore(runsOf(text), from), mark, base)
-  const inside = runsOf(text).filter((run) => run.end > Math.min(from, to) && run.start < Math.max(from, to))
+  if (from === to) return lit(pending ?? doom.lookAt(text, from), mark, base)
+  const inside = doom.textRuns(text).filter((run) => run.end > Math.min(from, to) && run.start < Math.max(from, to))
   return inside.length > 0 && inside.every((run) => lit(run.look, mark, base))
 }
 
@@ -143,7 +68,7 @@ export type LinkedWords =
 
 export function linkedWords(text: doom.Text, anchor: number, focus: number): LinkedWords | null {
   const [from, to] = [Math.min(anchor, focus), Math.max(anchor, focus)]
-  const runs = runsOf(text)
+  const runs = doom.textRuns(text)
   if (from < to) {
     const links = new Set(runs.filter((run) => run.end > from && run.start < to).map((run) => run.look.link))
     const [only] = links
@@ -160,7 +85,7 @@ export function linkedWords(text: doom.Text, anchor: number, focus: number): Lin
 }
 
 export function linkWords(text: doom.Text, from: number, to: number, link: string | null): doom.Text {
-  const runs = runsOf(text).flatMap((run): Run[] => {
+  const runs = doom.textRuns(text).flatMap((run): Run[] => {
     if (run.end <= from || run.start >= to) return [run]
     const { link: _was, ...rest } = run.look
     return [
@@ -169,7 +94,7 @@ export function linkWords(text: doom.Text, from: number, to: number, link: strin
       { start: to, end: run.end, look: run.look },
     ]
   })
-  return { ...text, spans: spansFrom(runs) }
+  return { ...text, spans: doom.runSpans(runs) }
 }
 
 export type TextSlice = {
@@ -182,21 +107,23 @@ export function sliceText(text: doom.Text, from: number, to: number): TextSlice 
   const low = Math.max(0, Math.min(from, to))
   const high = Math.min(text.chars.length, Math.max(from, to))
   const chars = text.chars.slice(low, high)
-  const runs = runsOf(text).flatMap((run): Run[] =>
-    run.end > low && run.start < high
-      ? [{ start: Math.max(run.start, low) - low, end: Math.min(run.end, high) - low, look: run.look }]
-      : [],
-  )
+  const runs = doom
+    .textRuns(text)
+    .flatMap((run): Run[] =>
+      run.end > low && run.start < high
+        ? [{ start: Math.max(run.start, low) - low, end: Math.min(run.end, high) - low, look: run.look }]
+        : [],
+    )
   const first = breaksIn(text.chars.slice(0, low))
   const last = breaksIn(text.chars.slice(0, high))
-  return { chars, spans: spansFrom(runs), paras: text.paras.slice(first, last + 1) }
+  return { chars, spans: doom.runSpans(runs), paras: text.paras.slice(first, last + 1) }
 }
 
 export function insertSlice(text: doom.Text, from: number, to: number, slice: TextSlice): doom.Text {
   const low = Math.max(0, Math.min(from, to))
   const high = Math.min(text.chars.length, Math.max(from, to))
-  const runs = runsOf(text)
-  const inserted = runsOf(slice).map((run) => ({
+  const runs = doom.textRuns(text)
+  const inserted = doom.textRuns(slice).map((run) => ({
     start: run.start + low,
     end: run.end + low,
     look: run.look,
@@ -225,20 +152,16 @@ export function insertSlice(text: doom.Text, from: number, to: number, slice: Te
     ...Array.from({ length: added }, (_, at) => ({ ...(slice.paras[at + 1] ?? {}) })),
     ...text.paras.slice(first + removed + 1),
   ]
-  return { ...text, chars, spans: spansFrom(next), paras: paras.slice(0, breaksIn(chars) + 1) }
+  return { ...text, chars, spans: doom.runSpans(next), paras: paras.slice(0, breaksIn(chars) + 1) }
 }
 
 export function filterSliceLinks(slice: TextSlice, keep: (link: string) => boolean): TextSlice {
-  const runs = runsOf(slice).map((run) => {
+  const runs = doom.textRuns(slice).map((run) => {
     if (run.look.link === undefined || keep(run.look.link)) return run
     const { link: _was, ...rest } = run.look
     return { ...run, look: rest }
   })
-  return { ...slice, spans: spansFrom(runs) }
-}
-
-export function lookAt(text: doom.Text, offset: number): Look {
-  return lookBefore(runsOf(text), offset)
+  return { ...slice, spans: doom.runSpans(runs) }
 }
 
 function paragraphsTouching(text: doom.Text, from: number, to: number): readonly number[] {

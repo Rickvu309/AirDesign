@@ -8,7 +8,6 @@ import {
   linkedWords,
   linkWords,
   baseOf,
-  lookAt,
   markOn,
   typeInto,
   toggleMark,
@@ -319,7 +318,7 @@ export function useTextSession(
       if (now === null) return
       const [low, high] = [Math.min(now.anchor, now.focus), Math.max(now.anchor, now.focus)]
       if (low === high) {
-        const base = now.pending ?? lookAt(now.draft, low)
+        const base = now.pending ?? doom.lookAt(now.draft, low)
         const face = baseOf(now.draft, doom.deckOf(viewRef.current).theme)
         const on = markOn(now.draft, low, high, mark, face, now.pending ?? undefined)
         change({ draft: now.draft, pending: withMark(base, mark, !on, face) })

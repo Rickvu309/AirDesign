@@ -3,8 +3,8 @@ enforce_public_types: true
 public:
   runtime: [src/index.ts]
   testing: [src/testing/index.ts]
-max_public_names: 362
-max_lines: 380
+max_public_names: 399
+max_lines: 420
 door:
   src/index.ts:
     src/model/index.ts:
@@ -62,6 +62,7 @@ door:
         TableKind,
         Text,
         TextPatch,
+        TextRun,
         TextStyleName,
         Theme,
         VariableLayer,
@@ -128,6 +129,7 @@ door:
         runsOf,
         lockedIn,
         lookFieldsOf,
+        lookAt,
         lookWrite,
         misbinding,
         namedColor,
@@ -142,6 +144,8 @@ door:
         paletteColorVars,
         colorVars,
         paraWrite,
+        replaceRange,
+        runSpans,
         paragraphAligns,
         parentOf,
         parseTheme,
@@ -177,6 +181,7 @@ door:
         strokeDash,
         styleWrite,
         textFont,
+        textRuns,
         textFromMarkdown,
         textLimits,
         textToMarkdown,

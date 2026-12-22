@@ -8,7 +8,6 @@ import {
   linkWords,
   baseOf,
   markOn,
-  replaceRange,
   sliceText,
   toggleMark,
   typeInto,
@@ -33,51 +32,6 @@ function valid(text: doom.Text): doom.Text {
   expect(doom.isRefusal(doom.props.text.read(text))).toBe(false)
   return text
 }
-
-describe("replaceRange", () => {
-  it("types into plain text and into the middle of it", () => {
-    expect(valid(replaceRange(plain("Hello"), 5, 5, "!")).chars).toBe("Hello!")
-    expect(valid(replaceRange(plain("Helo"), 2, 2, "l")).chars).toBe("Hello")
-  })
-
-  it("deletes and replaces a range", () => {
-    expect(valid(replaceRange(plain("Hello world"), 5, 11, "")).chars).toBe("Hello")
-    expect(valid(replaceRange(plain("Hello world"), 6, 11, "there")).chars).toBe("Hello there")
-  })
-
-  it("gives typed characters the style of the character before them", () => {
-    const bold = toggleMark(plain("Hello"), 0, 5, "bold", regular)
-    const typed = valid(replaceRange(bold, 5, 5, "!"))
-    expect(typed.spans).toEqual([{ end: 6, bold: true }])
-  })
-
-  it("gives words typed over a selection the style of its first character", () => {
-    const styled = toggleMark(plain("Hello world"), 6, 11, "bold", regular)
-    const typed = valid(replaceRange(styled, 6, 11, "all"))
-    expect(typed.chars).toBe("Hello all")
-    expect(typed.spans).toEqual([{ end: 6 }, { end: 9, bold: true }])
-  })
-
-  it("uses the style it is given for new characters", () => {
-    const typed = valid(replaceRange(plain("ab"), 2, 2, "c", { italic: true }))
-    expect(typed.spans).toEqual([{ end: 2 }, { end: 3, italic: true }])
-  })
-
-  it("splits a paragraph on a new line and copies its settings, and joins two when the break goes", () => {
-    const list = { ...plain("one"), paras: [{ list: "bullet" as const }] }
-    const split = valid(replaceRange(list, 3, 3, "\ntwo"))
-    expect(split.paras).toEqual([{ list: "bullet" }, { list: "bullet" }])
-    const joined = valid(replaceRange(split, 3, 4, ""))
-    expect(joined.chars).toBe("onetwo")
-    expect(joined.paras).toEqual([{ list: "bullet" }])
-  })
-
-  it("works at the ends and on empty text", () => {
-    expect(valid(replaceRange(plain(""), 0, 0, "x")).chars).toBe("x")
-    expect(valid(replaceRange(plain("x"), 0, 1, "")).chars).toBe("")
-    expect(valid(replaceRange(plain("ab"), 0, 0, "z")).chars).toBe("zab")
-  })
-})
 
 describe("typeInto", () => {
   const total = { ...plain("2111"), spans: [{ end: 4, bold: true, figures: "tabular" as const }] }
@@ -199,16 +153,16 @@ describe("linked words", () => {
   })
 
   it("extends a link when typing just after its last letter, and stays plain before its first", () => {
-    const extended = valid(replaceRange(linked(), 20, 20, "s"))
+    const extended = valid(doom.replaceRange(linked(), 20, 20, "s"))
     expect(extended.chars).toBe("Read the full reports now")
     expect(extended.spans).toEqual([{ end: 9 }, { end: 21, bold: true, link: "https://a.example" }, { end: 25 }])
 
     const atEnd = doom.textFromMarkdown("Read [site](https://a.example)", "body")
-    const extendedEnd = valid(replaceRange(atEnd, 9, 9, "s"))
+    const extendedEnd = valid(doom.replaceRange(atEnd, 9, 9, "s"))
     expect(extendedEnd.chars).toBe("Read sites")
     expect(extendedEnd.spans).toEqual([{ end: 5 }, { end: 10, link: "https://a.example" }])
 
-    const before = valid(replaceRange(linked(), 9, 9, "new "))
+    const before = valid(doom.replaceRange(linked(), 9, 9, "new "))
     expect(before.chars).toBe("Read the new full report now")
     expect(before.spans).toEqual([{ end: 13 }, { end: 24, bold: true, link: "https://a.example" }, { end: 28 }])
   })
@@ -216,13 +170,13 @@ describe("linked words", () => {
 
 describe("paragraphs", () => {
   it("changes only the paragraphs the range touches", () => {
-    const text = valid(replaceRange(plain("a"), 1, 1, "\nb\nc"))
+    const text = valid(doom.replaceRange(plain("a"), 1, 1, "\nb\nc"))
     const centred = withParagraphs(text, 2, 3, (para) => ({ ...para, align: "center" }))
     expect(centred.paras).toEqual([{}, { align: "center" }, {}])
   })
 
   it("turns a list on for every touched paragraph and off when all have it", () => {
-    const text = replaceRange(plain("a"), 1, 1, "\nb")
+    const text = doom.replaceRange(plain("a"), 1, 1, "\nb")
     const on = toggledList(text, 0, 3, "bullet")
     expect(on.paras).toEqual([{ list: "bullet" }, { list: "bullet" }])
     expect(toggledList(on, 0, 3, "bullet").paras).toEqual([{}, {}])
@@ -230,7 +184,7 @@ describe("paragraphs", () => {
   })
 
   it("keeps counting from a list's start number when Return adds an item", () => {
-    const text = valid(replaceRange(plain("2. Second risk"), 13, 13, "\nNext"))
+    const text = valid(doom.replaceRange(plain("2. Second risk"), 13, 13, "\nNext"))
     expect(doom.textToMarkdown(text)).toBe("2. Second risk\n3. Next")
   })
 

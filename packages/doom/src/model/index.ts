@@ -281,7 +281,18 @@ export { type Keyed, shiftWrite, siblingKeys } from "./sibling-keys.js"
 export { slideKeyText } from "./slide-key.js"
 export { strokeDash } from "./stroke-dash.js"
 export { type Face, type FaceNeeds, doomFaces } from "./text-faces.js"
-export { type TextPatch, lookWrite, paraWrite, styleWrite } from "./text-writes.js"
+export {
+  type TextPatch,
+  type TextRun,
+  lookAt,
+  lookWrite,
+  paraWrite,
+  replaceRange,
+  runSpans,
+  styleWrite,
+  textRuns,
+  wordsWrite,
+} from "./text-writes.js"
 export {
   type Para,
   type Span,
