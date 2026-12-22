@@ -1,4 +1,4 @@
-import { counts, type Property } from "../../../tree/index.js"
+import { pastMost, counts, type Property, quote } from "../../../tree/index.js"
 import { type RouteTable, type Subnet, vpcRouteTables } from "./sample.js"
 import { distinct, isRecord, isWords, refuser } from "../../../families/services/index.js"
 
@@ -74,8 +74,10 @@ export function planOf(
   tables: readonly RouteTable[],
 ): Plan {
   const vpc = rangeOf(range, "range", "the VPC")
-  if (zones.length > most.zones || tiers.length > most.tiers)
-    refuse("zones", `a slide holds ${String(most.zones)} zones and ${String(most.tiers)} tiers: split the plan by tier`)
+  const told = { reads: "a slide", fix: "Split the plan by tier or by VPC." }
+  pastMost("zones", zones.length, most.zones, { things: "zones", ...told })
+  pastMost("tiers", tiers.length, most.tiers, { things: "tiers", ...told })
+  pastMost("routeTables", tables.length, most.tables, { things: "route tables", ...told })
   distinct(zones, "availability zone", (note) => refuse("zones", note))
   distinct(tiers, "tier", (note) => refuse("tiers", note))
   distinct(
@@ -89,7 +91,6 @@ export function planOf(
     (note) => refuse("routeTables", note),
   )
   if (subnets.length === 0) refuse("subnets", "give at least one subnet")
-  if (tables.length > most.tables) refuse("routeTables", `a slide holds ${String(most.tables)} route tables`)
   if (tables.filter(({ main }) => main === true).length > 1) refuse("routeTables", "mark one table as main")
   const mainAt = tables.findIndex(({ main }) => main === true)
   const placed: Range[] = []
@@ -116,8 +117,12 @@ export function planOf(
     cells.set(cellKey(zone, tier), { subnet, table })
   }
   tables.forEach((table, at) => {
-    if (table.routes.length === 0 || table.routes.length > most.routes)
-      refuse("routeTables", `give ${table.name} one or ${String(most.routes)} routes`)
+    if (table.routes.length === 0) refuse("routeTables", `give ${table.name} its routes`)
+    pastMost("routeTables", table.routes.length, most.routes, {
+      things: `routes in ${quote(table.name.trim())}`,
+      reads: "a table card",
+      fix: "Keep the routes the point needs.",
+    })
     if (![...cells.values()].some((cell) => cell.table === at))
       refuse("routeTables", `no subnet uses ${table.name}: drop it or associate a subnet`)
   })

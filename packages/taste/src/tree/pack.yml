@@ -82,7 +82,7 @@ door:
         plotPart,
         rowFrame,
       ]
-    block-notes.ts: [BlockNote, BlockNoteCode, advise, blockNoteCodes, noteKey, noted, notesKept, notesOf]
+    block-notes.ts: [BlockNote, BlockNoteCode, advise, blockNoteCodes, noteKey, noted, notesKept, notesOf, pastMost]
     bpmn-kinds.ts: [eventOf, processKinds]
     build-budget.ts:
       [

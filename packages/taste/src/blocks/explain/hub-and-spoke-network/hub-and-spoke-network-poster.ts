@@ -1,4 +1,4 @@
-import { counts, quote } from "../../../tree/index.js"
+import { counts, quote, advise } from "../../../tree/index.js"
 import type { LayoutFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { zoneLayout, type ZonePart } from "../../../families/zones/index.js"
@@ -26,11 +26,13 @@ export function hubPoster(
 ): LayoutFrame {
   const split = (field: string, note: string): never =>
     refuse(field, `${note}. To fit it, split it into two diagrams, one per group of spokes, and repeat the hub in both`)
-  if (elements.length > poster.parts) split("elements", `the poster takes up to ${String(poster.parts)} parts`)
-  if (links.length > poster.links) split("links", `the poster takes up to ${String(poster.links)} links`)
   const empty = elements.find(({ does }) => does.trim() === "")
   if (empty !== undefined)
-    refuse("elements", `give ${quote(empty.name)} a does line, such as "Inspects spoke traffic": poster cards show it`)
+    advise(
+      "elements",
+      "block-form",
+      `${quote(empty.name)} has no does line, and poster cards show one. Give it one, such as "Inspects spoke traffic".`,
+    )
   const unsaid = links.find(
     ({ from, to, says }) => path.slice(1).some((next, at) => path[at] === from && next === to) && !says?.trim(),
   )
@@ -54,7 +56,7 @@ export function hubPoster(
           zones: [hub, ...spokes].map((name) => ({ name, icon: "" })),
           links,
           path,
-          limits: { most: poster.layers, across: poster.across },
+          limits: { most: poster.layers, across: poster.across, advised: true },
           growth: 1,
           form: "poster",
           poster: { sheet: true },

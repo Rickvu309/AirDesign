@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest"
 import { layersOf } from "../../../testing/layers.js"
 import { block, formats, style, styles } from "../../../index.js"
 import { drawn } from "../../../testing/drawn-chart.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const tree = (props: object) =>
   JSON.stringify(block("architecture", props, { theme: style("house")!.theme, size: formats[0]!.size }))
@@ -284,4 +285,45 @@ it("fits the icon sample in classic notation on a Technical slide", () => {
   const chart = drawn("architecture", { notation: "classic" }, "technical")
   expect(chart.has("Key: Highlighted path entry")).toBe(true)
   expect(chart.problems()).toEqual([])
+})
+
+const drawnDown = (layers: readonly number[], size: string, says = "Sends work") => {
+  const name = (layer: number, at: number) => `Part ${String(layer + 1)}${String(at + 1)}`
+  return {
+    size,
+    path: [],
+    elements: layers.flatMap((count, layer) =>
+      Array.from({ length: count }, (_, at) => ({
+        name: name(layer, at),
+        layer: `Layer ${String(layer + 1)}`,
+        type: "Service",
+        technology: "Go",
+        does: "Does work",
+      })),
+    ),
+    links: layers.slice(1).flatMap((count, layer) =>
+      Array.from({ length: count }, (_, at) => ({
+        from: name(layer, Math.min(at, layers[layer]! - 1)),
+        to: name(layer + 1, at),
+        says,
+        over: "HTTPS",
+      })),
+    ),
+  }
+}
+
+it("notes more layers, parts and shorter words than read well, and draws what fits", () => {
+  expect(notedDraw("architecture", {}).notes).toEqual([])
+  for (const [props, said] of [
+    [drawnDown([1, 1, 1, 1, 1], "slide"), "5 layers are more than the 3"],
+    [{ ...drawnDown([1, 4], "slide"), notation: "classic" }, "more than the 3 parts a layer"],
+    [drawnDown([1, 1, 1], "slide", "Sends"), "two words or more"],
+  ] as const) {
+    const drawn = notedDraw("architecture", props)
+    expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+    expect(drawn.notes[0]!.note).toContain(said)
+  }
+  const poster = notedDraw("architecture", drawnDown([5, 5, 5, 5, 5], "poster"))
+  expect(poster.notes[0]!.note).toContain("25 parts are more than the 20 a poster")
+  expect(poster.refused).toMatch(/no two-bend gutter route/)
 })

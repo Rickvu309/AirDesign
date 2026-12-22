@@ -45,5 +45,5 @@ export const useCase: Scenario = {
       ...badgeAccess,
       relations: [badgeAccess.relations[0]!, { from: "Notify security", to: "Enter a building", kind: "include" }],
     }),
-  reason: "tool",
+  reason: "landed",
 }

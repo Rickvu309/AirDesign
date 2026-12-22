@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, styles } from "../../../index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const estimate = doom.measureWith({})
 const consulting = styles.find(({ id }) => id === "consulting")!.theme
@@ -203,11 +204,6 @@ describe("service-blueprint", () => {
       /keep the steps of "Ask" together/,
     ],
     [
-      "a seventh step",
-      { steps: Array.from({ length: 7 }, (_, at) => ({ phase: "Ask", customer: `Step ${String(at)}` })) },
-      /zoomed-in blueprint per phase/,
-    ],
-    [
       "a mark on no step",
       { steps, marks: [{ step: "Waves", lane: "customer", mark: "truth" }] },
       /not a customer action/,
@@ -238,4 +234,49 @@ describe("service-blueprint", () => {
   ])("refuses %s, naming the fix", (_, props, note) => {
     expect(refused({ marks: [], ...props })).toThrow(note)
   })
+})
+
+it.each([
+  [
+    "two steps",
+    {
+      marks: [],
+      steps: Array.from({ length: 2 }, (_, at) => ({
+        phase: "Ask",
+        customer: `Step ${String(at + 1)}`,
+        backstage: "Checks it",
+      })),
+    },
+    { field: "steps", code: "block-count", note: /this gives 2/ },
+  ],
+  [
+    "a seventh step",
+    {
+      marks: [],
+      steps: Array.from({ length: 7 }, (_, at) => ({
+        phase: "Ask",
+        customer: `Step ${String(at + 1)}`,
+        backstage: "Checks it",
+      })),
+    },
+    { field: "steps", code: "block-count", note: /7 steps are more than the 6 .* zoomed-in blueprint per phase/ },
+  ],
+])("notes %s and still draws it", (_, props, note) => {
+  const drawn = notedDraw("service-blueprint", props)
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+  expect(drawn.notes).toContainEqual({ ...note, note: expect.stringMatching(note.note) })
+})
+
+it("keeps its sample free of notes and refuses by measure what does not fit", () => {
+  expect(notedDraw("service-blueprint", {}).notes).toEqual([])
+  expect(
+    notedDraw("service-blueprint", {
+      marks: [],
+      steps: Array.from({ length: 30 }, (_, at) => ({
+        phase: "Ask",
+        customer: `Step ${String(at + 1)}`,
+        backstage: "Checks it",
+      })),
+    }).refused,
+  ).toMatch(/^(box|steps): /)
 })

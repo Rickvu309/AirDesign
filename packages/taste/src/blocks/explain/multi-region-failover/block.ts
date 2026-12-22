@@ -1,4 +1,4 @@
-import { BlockPropertyError, choice, counts, items, names, text, quote } from "../../../tree/index.js"
+import { pastMost, BlockPropertyError, choice, counts, items, names, text, quote, advise } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -62,7 +62,11 @@ function failover(
     refuse("primary", "name two different regions in primary and standby")
   const zonal = regions.find((name) => availabilityZone.test(name))
   if (zonal !== undefined)
-    refuse("primary", `${zonal} names an availability zone: for zones in one region, use high-availability`)
+    advise(
+      "primary",
+      "block-form",
+      `${quote(zonal)} names an availability zone. A high-availability block shows zones in one region better.`,
+    )
   const stray = elements.find((part) => zoneOf(part) !== "" && !regions.includes(zoneOf(part)))
   if (stray !== undefined)
     refuse(
@@ -184,23 +188,24 @@ export const multiRegionFailover = defineBlock({
     const { title, primary, standby, elements, links, path, trigger, rto, rpo } = input
     const regions = [primary.trim(), standby.trim()] as const
     const onPoster = formOf(input) === "poster"
-    if (!onPoster && !fitsSlide(input)) refuse("size", "use auto or poster for a larger system")
+    const most = onPoster ? poster : limits
+    const told = onPoster
+      ? { reads: "a poster", fix: "Split the tiers over two diagrams and repeat the traffic switch in both." }
+      : { reads: "a slide", fix: "Use size auto or poster for a larger system." }
+    pastMost("elements", elements.length, most.parts, { things: "parts", ...told })
+    pastMost("links", links.length, most.links, { things: "links", ...told })
+    pastMost("path", path.length, most.path, { things: "parts on the path", ...told })
     failover(elements, regions, links, path, { trigger, rto, rpo })
     if (onPoster) {
       if (kit.number("{layout.slide.w}") < kit.number("{sizing.zonePoster.w}"))
         refuse("size", "the poster needs a wide slide (16:9). Switch the deck to wide, or use size slide and split it")
-      const layers = new Set(elements.map(({ layer }) => layer.trim())).size
-      const cut = (field: string, note: string) =>
-        refuse(
-          field,
-          `${note}. To fit it, split it into two diagrams, one per group of tiers, and repeat the traffic switch in both`,
-        )
-      if (layers > poster.layers) cut("elements", `the poster takes up to ${String(poster.layers)} layers`)
-      if (elements.length > poster.parts) cut("elements", `the poster takes up to ${String(poster.parts)} parts`)
-      if (links.length > poster.links) cut("links", `the poster takes up to ${String(poster.links)} links`)
       const empty = elements.find(({ does }) => does.trim() === "")
       if (empty !== undefined)
-        refuse("elements", `give ${quote(empty.name)} a does line, such as "Serves shop traffic": poster cards show it`)
+        advise(
+          "elements",
+          "block-form",
+          `${quote(empty.name)} has no does line, and poster cards show one. Give it one, such as "Serves shop traffic".`,
+        )
       const unsaid = links.find(
         ({ from, to, says = "" }) =>
           path.some((name, at) => name === to && path[at - 1] === from) && says.trim() === "",
@@ -213,7 +218,11 @@ export const multiRegionFailover = defineBlock({
     }
     const layers = layersOf(
       elements,
-      { most: onPoster ? poster.layers : limits.layers, across: onPoster ? poster.across : limits.across },
+      {
+        most: onPoster ? poster.layers : limits.layers,
+        across: onPoster ? poster.across : limits.across,
+        advised: true,
+      },
       refuse,
     )
     const across = (region: string, layer: string) =>
@@ -226,7 +235,7 @@ export const multiRegionFailover = defineBlock({
         }),
       ),
     )
-    checkLinks(links, ranksOf(elements, layers), { zoned: true, neighboursOnly: true, next, refuse })
+    checkLinks(links, ranksOf(elements, layers), { zoned: true, neighboursOnly: true, next, refuse, advised: true })
     checkPath(path, links, refuse)
     const objectives = `Recovery time objective (RTO) ${rto.trim()}, recovery point objective (RPO) ${rpo.trim()}`
     const w = onPoster

@@ -1,6 +1,7 @@
-import { BlockPropertyError, counts, filled, items, names } from "../../../tree/index.js"
+import { BlockPropertyError, counts, filled, items, names, advise, quote } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import {
+  pathRead,
   buildStageBlock,
   stageFormOf,
   stageSize,
@@ -138,6 +139,7 @@ const links = [
 const refuse = (field: string, note: string): never => {
   throw new BlockPropertyError(field, `observability-pipeline: ${note}`)
 }
+const wish = (field: string, note: string) => advise(field, "block-form", note)
 
 const signals = ["Logs", "Metrics", "Traces"] as const
 const elsewhere = "For one undifferentiated collection-and-storage chain, use data-pipeline"
@@ -151,9 +153,9 @@ function signalFlow(elements: readonly ZonePart[], flows: readonly ZoneLink[]) {
   const laneOf = (part: ZonePart) => part.lane?.trim().toLowerCase() ?? ""
   const missing = signals.filter((signal) => !elements.some((part) => laneOf(part) === signal.toLowerCase()))
   if (missing.length > 0)
-    refuse(
+    wish(
       "elements",
-      `put the parts in three signal lanes named Logs, Metrics and Traces; ${missing.join(", ")} has no part. ${elsewhere}`,
+      `no part is in a lane named ${missing.join(" or ")}. Put the parts in signal lanes named Logs, Metrics and Traces. ${elsewhere}.`,
     )
   const named = new Map(elements.map((part) => [part.name.trim(), part]))
   const into = (part: ZonePart) => flows.filter(({ to }) => to.trim() === part.name.trim())
@@ -167,26 +169,29 @@ function signalFlow(elements: readonly ZonePart[], flows: readonly ZoneLink[]) {
       return reaches(next, seen)
     })
   const first = elements[0]?.layer.trim()
-  for (const signal of signals) {
+  for (const signal of signals.filter((each) => !missing.includes(each))) {
     const sources = elements.filter((part) => laneOf(part) === signal.toLowerCase() && part.layer.trim() === first)
     if (sources.length === 0 || !sources.every((part) => reaches(part)))
-      refuse(
+      wish(
         "links",
-        `start the ${signal} lane with a source in ${String(first)} and link it through a collector to the backend (type Backend) that stores it`,
+        `the ${signal} lane does not run from a source in ${quote(String(first))} to a backend. Start it there and link it through a collector to the part of type Backend that stores it.`,
       )
   }
   const boards = elements.filter(dashboard)
   if (!boards.some((board) => into(board).some(({ from }) => store(named.get(from.trim()) ?? board))))
-    refuse("elements", "add a dashboard (type Dashboard) and link it from the backend it reads")
+    wish(
+      "elements",
+      "no dashboard reads a backend. Add a dashboard (type Dashboard) and link it from the backend it reads.",
+    )
   const rule = elements
     .filter(alertRule)
     .find(
       (each) => into(each).some(({ from }) => from.trim() !== "") && (each.does.trim() !== "" || out(each).length > 0),
     )
   if (rule === undefined)
-    refuse(
+    wish(
       "elements",
-      "add an alert rule (type Alert rule) linked from the signal or backend it evaluates, and name the destination it notifies in its does, or link it to a destination card",
+      "no alert rule says what it watches and whom it tells. Add an alert rule (type Alert rule) linked from the backend it evaluates, and name the destination it notifies in its does.",
     )
 }
 
@@ -238,18 +243,19 @@ export const observabilityPipeline = defineBlock({
   props: {
     size: stageSize,
     title: filled("Checkout latency pages on-call; traces show why"),
-    path: names(["Prometheus", "Slow checkout", "oncall-pages"], { min: 0, max: 6 }),
+    path: names(["Prometheus", "Slow checkout", "oncall-pages"], { min: 0, max: 6, deferMax: true }),
     elements: items(
       ["name", "layer", "type", "technology", "does"],
       parts,
-      { min: 6, max: poster.elements, deferMax: true },
+      { min: 6, max: poster.elements, deferMax: true, least: 2 },
       ["icon", "lane"],
     ),
-    links: items(["from", "to", "says", "over"], links, { min: 5, max: poster.links, deferMax: true }),
+    links: items(["from", "to", "says", "over"], links, { min: 5, max: poster.links, deferMax: true, least: 1 }),
   },
   variants: [],
   advice: "Shorten a link label or split the system by workload or alert group.",
   build: (input, kit, _form, width) => {
+    pathRead(input.path)
     signalFlow(input.elements, input.links)
     const names = kit.number("{sizing.observabilityPipeline.compact}") > 0 && formOf(input as StageInput) !== "poster"
     if (!names) return buildStageBlock(spec, input as StageInput, kit, width)

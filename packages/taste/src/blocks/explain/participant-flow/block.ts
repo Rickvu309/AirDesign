@@ -1,4 +1,4 @@
-import { filled, items, text, counts, quote } from "../../../tree/index.js"
+import { pastMost, filled, items, text, counts, quote, advise } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, gridFrame, originBox, rowFrame } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { flat, gridTrack, networkRules } from "../../../families/graphs/index.js"
@@ -17,11 +17,20 @@ function count(value: string, field: string, label: string) {
 
 function reasonsOf(given: string, n: number, label: string) {
   const lines = given.trim() ? given.trim().split("\n") : []
-  if (lines.length > limits.reasons) refuse("arms", `give up to two counted reasons for ${label}`)
+  pastMost("arms", lines.length, limits.reasons, {
+    things: `reasons for participants ${label}`,
+    reads: "a box",
+    fix: "Combine the smallest as Other reasons, with their total.",
+  })
   const values = lines.map((line) => {
     const [, amount, reason] = /^(\d+) (\S.*)$/u.exec(line) ?? []
-    if (!amount || !reason || /^protocol deviations?\b/iu.test(reason))
-      return refuse("arms", `give a specific reason for ${label}, preceded by its count`)
+    if (!amount || !reason) return refuse("arms", `give a reason for ${label}, preceded by its count`)
+    if (/^protocol deviations?\b/iu.test(reason))
+      advise(
+        "arms",
+        "block-words",
+        `${quote(reason)} does not say what happened to the participants ${label}. Give the specific reason, such as No visit record.`,
+      )
     return { n: count(amount, "arms", label), reason }
   })
   if (sum(values.map(({ n }) => n)) !== n)
@@ -61,7 +70,7 @@ export const participantFlow = defineBlock({
         { reason: "Declined", count: "6" },
         { reason: "Schedule conflict", count: "2" },
       ],
-      { min: 0, max: limits.exclusions },
+      { min: 0, max: limits.exclusions, deferMax: true },
       [],
       advice,
     ),
@@ -107,12 +116,18 @@ export const participantFlow = defineBlock({
           analysisReasons: "1 No visit record",
         },
       ],
-      { min: 2, max: limits.arms },
+      { min: 2, max: limits.arms, deferMax: true },
       [],
       advice,
     ),
   },
   build: ({ heading, caption, assessed, exclusions, arms }, kit) => {
+    pastMost("arms", arms.length, limits.arms, { things: "arms", reads: "one flow", fix: advice })
+    pastMost("exclusions", exclusions.length, limits.exclusions, {
+      things: "exclusion reasons",
+      reads: "one box",
+      fix: "Combine the smallest as Other reasons, with their total.",
+    })
     const excluded = [
       ...named(
         "exclusions",

@@ -52,6 +52,18 @@ describe("a block build runs inside one budget of counted steps", () => {
     })
     expect(advice.refused).toBeUndefined()
   })
+
+  it("gives advice half the budget, and the build what is left", () => {
+    const { work, refused } = stepsOf("bar", () => {
+      const search = () => {
+        for (;;) spendBuild(1_000)
+      }
+      expect(unlessSpent(search, "spent")).toBe("spent")
+      spendBuild(buildSteps * 0.4)
+    })
+    expect(refused).toBeUndefined()
+    expect(work).toBeLessThan(buildSteps)
+  })
 })
 
 describe("one drawing of a block holds at most drawnLayers layers", () => {

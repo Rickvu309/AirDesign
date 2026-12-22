@@ -59,5 +59,5 @@ export const migrationFlowScenario: Scenario = {
     texts(end).some((text) => text.includes("Full load, then sync")) &&
     lineLabels(end).length === 3 &&
     lineLabels(end).some((label) => label.startsWith("Cutover")),
-  reason: "tool",
+  reason: "landed",
 }

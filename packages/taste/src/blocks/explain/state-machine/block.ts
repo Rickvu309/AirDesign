@@ -1,4 +1,14 @@
-import { BlockPropertyError, counts, filled, items, type Item, type Property, quote } from "../../../tree/index.js"
+import {
+  pastMost,
+  BlockPropertyError,
+  counts,
+  filled,
+  items,
+  type Item,
+  type Property,
+  quote,
+  advise,
+} from "../../../tree/index.js"
 import { drawBlock, type Child, type LayoutFrame, type Place, type TemplateNode } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { grownKits } from "./grown-kits.js"
@@ -10,7 +20,7 @@ const final = "$final"
 const bounds = counts({ states: 6, transitions: 8 })
 const advice = "Split a larger lifecycle into named state details."
 const signature =
-  "show an event, its guard and a slash-prefixed effect, and initial and final markers. Use flowchart for branching steps without states or cycle for repeating stages."
+  "draw an entry from $initial and a completion to $final. Use flowchart for branching steps without states or cycle for repeating stages."
 const flat = { t: 0, r: 0, b: 0, l: 0 }
 const origin = { x: 0, y: 0, w: 0, h: 0, rotation: 0, flipH: false, flipV: false }
 const fixed = { w: "fixed", h: "fixed" } as const
@@ -76,8 +86,14 @@ function checkedEdges(transitions: readonly Transition[], states: readonly State
     }
   })
 
-  if (!hasSyntax || !edges.some(({ from }) => from === initial) || !edges.some(({ to }) => to === final))
+  if (!edges.some(({ from }) => from === initial) || !edges.some(({ to }) => to === final))
     refuse("transitions", signature)
+  if (!hasSyntax)
+    advise(
+      "transitions",
+      "block-form",
+      "no transition names an event, a guard and an effect. Give at least one all three. Use flowchart for branching steps without states or cycle for repeating stages.",
+    )
   if (edges.filter(({ from }) => from === initial).length > 1)
     refuse("transitions", "the initial marker has exactly one outgoing transition.")
 
@@ -244,7 +260,7 @@ export const stateMachine = defineBlock({
         { id: "refund_pending", name: "Refund pending" },
         { id: "refunded", name: "Refunded" },
       ],
-      { min: 2, max: bounds.states },
+      { min: 2, max: bounds.states, deferMax: true, least: 1 },
       [],
       advice,
     ),
@@ -265,13 +281,19 @@ export const stateMachine = defineBlock({
         { from: "refund_pending", to: "refunded", event: "Confirm refund" },
         { from: "refunded", to: final },
       ],
-      { min: 0, max: bounds.transitions },
+      { min: 0, max: bounds.transitions, deferMax: true },
       ["event", "guard", "effect"],
       advice,
     ),
   },
   variants: [],
   build: (props, kit) => {
+    pastMost("states", props.states.length, bounds.states, { things: "states", reads: "one lifecycle", fix: advice })
+    pastMost("transitions", props.transitions.length, bounds.transitions, {
+      things: "transitions",
+      reads: "one lifecycle",
+      fix: advice,
+    })
     const states = checkedStates(props.states)
     const edges = checkedEdges(props.transitions, states)
     const geometry = dimension(kit, states.length)

@@ -1,4 +1,4 @@
-import { BlockPropertyError, counts, filled, items, names, quote } from "../../../tree/index.js"
+import { pastMost, BlockPropertyError, counts, filled, items, names, quote, advise } from "../../../tree/index.js"
 import type { Item } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -106,7 +106,11 @@ function scope({ zones, elements, links }: Input, form: RowsForm, kit: Kit) {
       refuse("links", `Leave ${quote(store)} unlinked. Its lane pairs it with the service that owns it.`)
   }
   if (!links.some(({ kind }) => kind.trim() === "call") || !links.some(({ kind }) => kind.trim() === "event"))
-    refuse("links", `Show at least one synchronous call and one asynchronous event. ${neighbours}`)
+    advise(
+      "links",
+      "block-form",
+      "the map shows only calls or only events. It reads best with at least one synchronous call and one asynchronous event.",
+    )
   const spines = [...gateways, ...buses].map(({ name }) => name.trim())
   const reached = new Set(
     links.flatMap(({ from, to }) => {
@@ -116,13 +120,20 @@ function scope({ zones, elements, links }: Input, form: RowsForm, kit: Kit) {
       return lane === undefined ? [] : [lane]
     }),
   )
-  if (reached.size < 2) refuse("links", `Link the shared gateway or bus to services in two or more lanes.`)
+  if (reached.size < 2)
+    advise(
+      "links",
+      "block-form",
+      "the shared gateway or bus reaches fewer than two lanes. Link it to services in two or more.",
+    )
   const limits = form === "poster" ? poster : slide
   const lanes = form === "poster" ? limits.lanes : kit.number("{sizing.microservicesMap.lanes}")
-  if (zones.length > lanes || links.length > limits.links) {
-    const larger = form === "poster" ? split : `Use size poster for a larger map. ${split}`
-    refuse("zones", `Use up to ${String(lanes)} lanes and ${String(limits.links)} links. ${larger}`)
-  }
+  const told =
+    form === "poster"
+      ? { reads: "a poster", fix: split }
+      : { reads: "a slide", fix: `Use size poster for a larger map. ${split}` }
+  pastMost("zones", zones.length, lanes, { things: "lanes", ...told })
+  pastMost("links", links.length, limits.links, { things: "links", ...told })
   const top = gateways[0]?.name
   const bottom = buses[0]?.name
   const middle = top === undefined && bottom !== undefined && zones.length === 2
@@ -302,11 +313,11 @@ export const microservicesMap = defineBlock({
         },
         { from: "Event bus", to: "Order service", says: "Delivers PaymentMade", over: "Kafka", kind: "event" },
       ],
-      { min: 2, max: poster.links, deferMax: true },
+      { min: 2, max: poster.links, deferMax: true, least: 1 },
       ["protocolMeaning"],
       "Set kind to call or event. Name the operation or event in says and the protocol in over. Leave stores unlinked.",
     ),
-    path: names(["Charges", "Event bus", "Order service"], { min: 0, max: poster.links + 1 }),
+    path: names(["Charges", "Event bus", "Order service"], { min: 0, max: poster.links + 1, deferMax: true }),
   },
   fitWidth: true,
   fitHeight: true,

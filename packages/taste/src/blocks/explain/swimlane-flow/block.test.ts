@@ -2,6 +2,8 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, styles } from "../../../index.js"
+import { drawnBlock } from "../../../testing/drawn-block.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const estimate = doom.measureWith({})
 const { theme } = styles.find(({ id }) => id === "consulting")!
@@ -93,25 +95,77 @@ describe("swimlane-flow", () => {
   const refused = (props: object) => () => block("swimlane-flow", props, { theme, size })
 
   it.each([
-    ["one lane", { lanes: ["Patient"] }, /process flow/],
     ["a lane named twice", { lanes: ["Patient", "Patient"] }, /named "Patient"/],
     [
       "a step in no lane",
       { steps: [...claim.steps, { lane: "Billing", step: "Sends a bill" }] },
       /add the lane of the owner who does it/,
     ],
-    ["every step with one owner", { steps: claim.steps.filter(({ lane }) => lane === "Patient") }, /same owner/],
-    [
-      "seven steps along a lane",
-      {
-        steps: Array.from({ length: 8 }, (_, at) => ({
-          lane: at === 7 ? "Clinic" : "Patient",
-          step: `Step ${String(at)}`,
-        })),
-      },
-      /split the process at a hand-off/,
-    ],
   ])("refuses %s, naming the fix", (_, props, note) => {
     expect(refused({ ...claim, ...props })).toThrow(note)
   })
+})
+
+it.each([
+  [
+    "one lane",
+    {
+      lanes: Array.from({ length: 1 }, (_, at) => `Team ${String(at)}`),
+      steps: Array.from({ length: 3 }, (_, at) => ({ lane: `Team ${String(at % 1)}`, step: `Do ${String(at)}` })),
+    },
+    { field: "lanes", code: "block-form", note: /process flow/ },
+  ],
+  [
+    "one owner for every step",
+    {
+      lanes: Array.from({ length: 2 }, (_, at) => `Team ${String(at)}`),
+      steps: Array.from({ length: 3 }, (_, at) => ({ lane: `Team ${String(0)}`, step: `Do ${String(at)}` })),
+    },
+    { field: "steps", code: "block-form", note: /same owner/ },
+  ],
+  [
+    "a ninth step",
+    {
+      lanes: Array.from({ length: 2 }, (_, at) => `Team ${String(at)}`),
+      steps: Array.from({ length: 9 }, (_, at) => ({ lane: `Team ${String(at % 2)}`, step: `Do ${String(at)}` })),
+    },
+    { field: "steps", code: "block-count", note: /9 steps are more than the 8 .* two slides/ },
+  ],
+  [
+    "seven steps along a lane",
+    {
+      lanes: Array.from({ length: 2 }, (_, at) => `Team ${String(at)}`),
+      steps: Array.from({ length: 8 }, (_, at) => ({
+        lane: `Team ${String(at === 7 ? 1 : 0)}`,
+        step: `Do ${String(at)}`,
+      })),
+    },
+    { field: "steps", code: "block-count", note: /7 steps in "Team 0" are more than the 6/ },
+  ],
+])("notes %s and still draws it", (_, props, note) => {
+  const drawn = notedDraw("swimlane-flow", props)
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+  expect(drawn.notes).toContainEqual({ ...note, note: expect.stringMatching(note.note) })
+})
+
+it("keeps its sample free of notes and refuses by measure what does not fit", () => {
+  expect(notedDraw("swimlane-flow", {}).notes).toEqual([])
+  expect(
+    notedDraw("swimlane-flow", {
+      lanes: Array.from({ length: 8 }, (_, at) => `Team ${String(at)}`),
+      steps: Array.from({ length: 8 }, (_, at) => ({ lane: `Team ${String(at % 8)}`, step: `Do ${String(at)}` })),
+    }).refused,
+  ).toMatch(/^box: .*px/)
+  expect(
+    notedDraw("swimlane-flow", {
+      lanes: Array.from({ length: 7 }, (_, at) => `Team ${String(at)}`),
+      steps: Array.from({ length: 7 }, (_, at) => ({ lane: `Team ${String(at % 7)}`, step: `Do ${String(at)}` })),
+    }).notes[0],
+  ).toMatchObject({ field: "lanes", code: "block-count" })
+})
+
+it("keeps the height of its least width when it is offered a narrower room", () => {
+  const heightIn = (w: number) => drawnBlock("swimlane-flow", {}, theme, size, { w }).named("Swimlane flow").h
+  expect(heightIn(840)).toBe(heightIn(1248))
+  expect(heightIn(840)).toBeLessThan(size.h / 2)
 })

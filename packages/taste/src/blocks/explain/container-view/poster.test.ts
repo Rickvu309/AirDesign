@@ -8,6 +8,7 @@ import { containerPoster } from "../../../testing/container-poster.js"
 import type { Layer } from "../../../testing/layers.js"
 import { containerView } from "./testing/measure.js"
 import { formats } from "../../../variables/index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const measure = doom.measureWith({})
 const wide = formats.find(({ name }) => name === "wide")!.size
@@ -98,29 +99,39 @@ describe("container-view poster", () => {
 
   it("moves past six containers to the poster under size auto", () => {
     expect(drawn({ ...containerPoster, size: "auto" }, deck.theme).form).toBe("poster")
-    expect(() => block("container-view", { ...containerPoster, size: "slide" }, deck)).toThrow("Use size poster")
+    const slide = notedDraw("container-view", { ...containerPoster, size: "slide" })
+    expect(slide.notes[0]).toMatchObject({ code: "block-count", note: expect.stringContaining("Use size poster") })
+    expect(slide.refused).toMatch(/^box: .*px of height/)
   })
 
   it("keeps the default on the slide", () => {
     expect(drawn({}, deck.theme).form).toBeUndefined()
   })
 
-  it("refuses a tenth element on a slide", () => {
-    const elements = [
-      ...(containerPoster.elements.slice(0, 6) as readonly unknown[]),
-      ...containerPoster.elements.slice(-3),
-      { name: "Port authority", layer: "", type: "Software System", technology: "", does: "Lists berths" },
-    ]
-    expect(() => block("container-view", { ...containerPoster, size: "slide", elements }, deck)).toThrow(
-      "elements on a slide",
-    )
-  })
-
-  it("refuses a tenth container and offers a split", () => {
+  it("notes a tenth container and refuses it by its height", () => {
     const elements = [
       ...containerPoster.elements,
       { name: "Audit log", layer: "Harbourline", type: "Database", technology: "S3", does: "Holds events" },
     ]
-    expect(() => block("container-view", { ...containerPoster, elements }, deck)).toThrow("subsystem views")
+    const drawn = notedDraw("container-view", { ...containerPoster, elements })
+    expect(drawn.notes.at(-1)).toMatchObject({
+      field: "elements",
+      note: expect.stringContaining("10 containers are more than the 9 a poster"),
+    })
+    expect(drawn.refused).toMatch(/px and the poster holds/)
+  })
+
+  it("notes a system with no person or external system and draws it", () => {
+    const part = (name: string) => ({ name, layer: "Shop", type: "Container", technology: "Go", does: "Does work" })
+    const drawn = notedDraw("container-view", {
+      zones: [{ name: "Shop", icon: "" }],
+      elements: [part("Web app"), part("Order store")],
+      links: [{ from: "Web app", to: "Order store", says: "Saves orders", over: "SQL" }],
+      path: [],
+    })
+    expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+    expect(drawn.notes).toEqual([
+      { field: "elements", code: "block-form", note: expect.stringContaining("no person or external system") },
+    ])
   })
 })

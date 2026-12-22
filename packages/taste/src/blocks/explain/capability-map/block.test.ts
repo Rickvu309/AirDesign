@@ -7,6 +7,7 @@ import { lineProblems } from "../../../line-problems.js"
 import { problemRules } from "../../../problem-rules.js"
 import { styles } from "../../../variables/index.js"
 import { formats } from "../../../variables/index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const measure = doom.measureWith({})
 const wide = formats.find(({ name }) => name === "wide")!
@@ -96,10 +97,6 @@ describe("capability-map", () => {
     [{ capabilities: ["Onboard customers", "Assess borrowers"] }, "a flat list has no domain level"],
     [{ domains: [{ name: "Customer", capabilities: [] }] }, "Customer has no capability level"],
     [{ domains: [{ name: "Customer", capabilities: ["Win customers"] }] }, "Win customers has no subcapability level"],
-    [
-      { domains: [{ name: "Customer", capabilities: [{ name: "Win customers", subcapabilities: [] }] }] },
-      "Win customers has no subcapability level",
-    ],
     [{ rows: ["Customer"], columns: ["2025"] }, "a rectangular two-axis score grid: use heat-map"],
     [{ levels: ["Initial", "Managed"] }, "maturity steps: use maturity-assessment"],
     [{ systems: ["Core banking"] }, "systems rather than abilities: use system-landscape"],
@@ -157,8 +154,11 @@ describe("capability-map", () => {
     expect(problems).toEqual([])
   })
 
-  it("refuses the slide size for a poster map and splits a map beyond the poster", () => {
-    expect(() => block("capability-map", { ...bankPoster, size: "slide" }, deck)).toThrow("use auto or poster")
+  it("notes the slide size for a poster map and a map beyond the poster, and refuses each in px", () => {
+    expect(notedDraw("capability-map", {}).notes).toEqual([])
+    const small = notedDraw("capability-map", { ...bankPoster, size: "slide" })
+    expect(small.notes).toContainEqual(expect.objectContaining({ note: expect.stringContaining("auto or poster") }))
+    expect(small.refused).toMatch(/^box: .*px of height/)
     const domains = bankPoster.domains.map((domain) => ({
       ...domain,
       capabilities: [
@@ -166,8 +166,38 @@ describe("capability-map", () => {
         { name: `Plan ${domain.name}`, subcapabilities: [`Budget ${domain.name}`], status: "Maintain" },
       ],
     }))
-    expect(() => block("capability-map", { ...bankPoster, domains }, deck)).toThrow(
-      "split it into two diagrams by domain",
+    const big = notedDraw("capability-map", { ...bankPoster, domains })
+    expect(big.notes).toContainEqual(
+      expect.objectContaining({ code: "block-count", note: expect.stringContaining("Split the map by domain") }),
     )
+    expect(big.refused).toMatch(/^box: .*px of height/)
+  })
+
+  it("draws a bare capability, a long name, one category and a maturity status with a note each", () => {
+    const [first] = bankDomains
+    const drawn = notedDraw("capability-map", {
+      domains: [
+        {
+          ...first!,
+          capabilities: [
+            { name: "Win customers", subcapabilities: [], status: "Now" },
+            {
+              name: "Assess risk",
+              subcapabilities: [Array.from({ length: 30 }, () => "credit risk").join(" ")],
+              status: "Now",
+            },
+          ],
+        },
+      ],
+      status: { dimension: "Maturity", categories: [{ name: "Now", tone: "positive" }] },
+    })
+    expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+    for (const [field, code, note] of [
+      ["domains", "block-form", '"Win customers" has no subcapabilities'],
+      ["domains", "block-words", "lines"],
+      ["status", "block-form", "one status category"],
+      ["status", "block-form", "maturity-assessment"],
+    ])
+      expect(drawn.notes).toContainEqual({ field, code, note: expect.stringContaining(note!) })
   })
 })

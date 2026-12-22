@@ -47,5 +47,5 @@ export const classDiagram: Scenario = {
       slide,
       paymentClasses.map((item) => ({ ...item, operations: "" })),
     ),
-  reason: "tool",
+  reason: "landed",
 }

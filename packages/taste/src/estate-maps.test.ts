@@ -6,6 +6,7 @@ import { problemRules } from "./problem-rules.js"
 import { styles } from "./variables/index.js"
 import { landscapePoster, servicesPoster } from "./testing/estate-posters.js"
 import { formats } from "./variables/index.js"
+import { notedDraw } from "./testing/noted-draw.js"
 
 const measure = doom.measureWith({})
 const wide = formats.find(({ name }) => name === "wide")!.size
@@ -95,7 +96,11 @@ describe("system-landscape", () => {
   it("moves an estate past the slide limits to the poster under size auto", () => {
     const poster = landscapePoster
     expect(drawn("system-landscape", { ...poster, size: "auto" }, wide, deck.theme).form).toBe("poster")
-    expect(() => block("system-landscape", { ...poster, size: "slide" }, deck)).toThrow("Use size poster")
+    const small = notedDraw("system-landscape", { ...poster, size: "slide" }, deck)
+    expect(small.notes).toContainEqual(
+      expect.objectContaining({ code: "block-count", note: expect.stringContaining("Use size poster") }),
+    )
+    expect(small.refused).toMatch(/px/)
   })
 
   it.each([
@@ -109,6 +114,11 @@ describe("system-landscape", () => {
       },
       "container-view",
     ],
+  ])("refuses %s and names the close block", (_, change, words) => {
+    expect(() => block("system-landscape", { ...landscape, ...change }, deck)).toThrow(words)
+  })
+
+  it.each([
     [
       "no flow between domains",
       { links: [{ from: "Billing system", to: "General ledger", says: "Posts invoices", over: "SFTP" }] },
@@ -125,8 +135,12 @@ describe("system-landscape", () => {
       },
       "focal system",
     ],
-  ])("refuses %s and names the close block", (_, change, words) => {
-    expect(() => block("system-landscape", { ...landscape, ...change }, deck)).toThrow(words)
+  ])("notes %s and draws it", (_, change, words) => {
+    expect(notedDraw("system-landscape", { ...landscape, ...change }, deck)).toMatchObject({
+      notes: [{ field: "links", code: "block-form", note: expect.stringContaining(words) }],
+      refused: undefined,
+      problems: [],
+    })
   })
 
   it("refuses a poster with a fifth domain and offers a split", () => {
@@ -191,7 +205,6 @@ describe("microservices-map", () => {
       },
       "gateway",
     ],
-    ["only calls", { links: links.map((link) => ({ ...link, kind: "call" })) }, "dependency-map"],
     [
       "a store link",
       {
@@ -202,14 +215,28 @@ describe("microservices-map", () => {
       },
       "unlinked",
     ],
-    ["a bus that reaches one lane", { links: links.slice(0, 2) }, "two or more lanes"],
   ])("refuses %s", (_, change, words) => {
     expect(() => block("microservices-map", { ...services, ...change }, deck)).toThrow(words)
+  })
+
+  it.each([
+    ["only calls", { links: links.map((link) => ({ ...link, kind: "call" })) }, "only calls or only events"],
+    ["a bus that reaches one lane", { links: links.slice(0, 2) }, "fewer than two lanes"],
+  ])("notes %s and draws it", (_, change, words) => {
+    expect(notedDraw("microservices-map", { ...services, ...change }, deck)).toMatchObject({
+      notes: [{ field: "links", code: "block-form", note: expect.stringContaining(words) }],
+      refused: undefined,
+      problems: [],
+    })
   })
 
   it("moves a third lane to the poster under size auto", () => {
     const poster = servicesPoster
     expect(drawn("microservices-map", { ...poster, size: "auto" }, wide, deck.theme).form).toBe("poster")
-    expect(() => block("microservices-map", { ...poster, size: "slide" }, deck)).toThrow("Use size poster")
+    const small = notedDraw("microservices-map", { ...poster, size: "slide" }, deck)
+    expect(small.notes).toContainEqual(
+      expect.objectContaining({ code: "block-count", note: expect.stringContaining("Use size poster") }),
+    )
+    expect(small.refused).toMatch(/px/)
   })
 })

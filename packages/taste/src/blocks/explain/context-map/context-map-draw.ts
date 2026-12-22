@@ -2,7 +2,7 @@ import type { Child } from "../../../tree/index.js"
 import type { Context } from "./sample.js"
 import type { Kit } from "../../../parts/index.js"
 import { type Box, cellsFrame, gridCell, placed } from "../../../families/services/index.js"
-import { type ContextMap, type Link, type Role, relations, roles } from "./context-map-model.js"
+import { type ContextMap, type Link, type Role, most, relations, roles } from "./context-map-model.js"
 
 type Sizes = ReturnType<typeof sizesOf>
 
@@ -23,7 +23,7 @@ function sizesOf(kit: Kit, given: Given, room: number, map: ContextMap) {
       return Math.max(wide(relations[link.relation].words) + 2 * tag + kit.number("{space.050}"), ends)
     }),
   )
-  const least = given.gap
+  const least = columns > most.columns ? 0 : given.gap
   const gapMost = given.gapMost
   const cardMost = given.card
   const cardLeast = given.cardLeast

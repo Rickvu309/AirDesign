@@ -23,5 +23,5 @@ export const iotEdgeScenario: Scenario = {
     ["Devices", "Plant edge", "AWS Cloud"].every((stage) => texts(end).includes(stage)) &&
     lineLabels(end).length === 3 &&
     lineLabels(end).some((label) => label.replaceAll("\n", " ") === "Reading batches MQTT"),
-  reason: "tool",
+  reason: "landed",
 }

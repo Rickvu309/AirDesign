@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { expect, it } from "vitest"
 import { block, formats, styles } from "../../../index.js"
 import { layersOf } from "../../../testing/layers.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const theme = styles[0]!.theme
 const wide = formats[0]!
@@ -80,4 +81,36 @@ it("runs each relationship through the entity headers, clear of every field row,
     expect(titles.length).toBeGreaterThanOrEqual(2)
   }
   expect(layers.some(({ name }) => name === "Note")).toBe(false)
+})
+
+const model = (count: number, fields: number) => ({
+  path: [],
+  entities: Array.from({ length: count }, (_, at) => ({
+    name: `E${String(at + 1)}`,
+    fields: Array.from({ length: fields }, (_, field) => `field_${String(field)}`).join("\n"),
+  })),
+  links: Array.from({ length: count - 1 }, (_, at) => ({
+    from: `E${String(at + 1)}`,
+    to: `E${String(at + 2)}`,
+    verb: "owns",
+    fromCount: "1..1",
+    toCount: "0..*",
+    identity: "identifying",
+  })),
+})
+
+it("draws long entities and a third row with a note, and refuses what is too tall in px", () => {
+  expect(notedDraw("entity-relationship", {}).notes).toEqual([])
+  const long = notedDraw("entity-relationship", model(4, 7))
+  expect(long).toMatchObject({ refused: undefined, problems: [] })
+  expect(long.notes).toContainEqual({
+    field: "entities",
+    code: "block-count",
+    note: expect.stringContaining('"E1" has 7 fields'),
+  })
+  const rows = notedDraw("entity-relationship", model(9, 1))
+  expect(rows).toMatchObject({ refused: undefined, problems: [] })
+  expect(rows.notes).toContainEqual(expect.objectContaining({ note: expect.stringContaining("9 entities") }))
+  expect(rows.named("Entity: E7").y).toBeGreaterThan(rows.named("Entity: E6").y)
+  expect(notedDraw("entity-relationship", model(9, 3)).refused).toMatch(/^box: .*px of height/)
 })

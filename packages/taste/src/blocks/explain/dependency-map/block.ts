@@ -1,9 +1,9 @@
-import { items, text, counts, quote } from "../../../tree/index.js"
+import { pastMost, items, text, counts, quote } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { flat, networkRules } from "../../../families/graphs/index.js"
 import { columnFrame, originBox } from "../../../tree/index.js"
 
-const rules = counts({ across: 3, most: 12, links: 16 })
+const rules = counts({ across: 3, most: 12, links: 16, widest: 7 })
 const advice = "Split the map by subsystem or use critical path for a schedule."
 const { refuse, named, joined, ranked } = networkRules("dependency-map", advice)
 
@@ -27,7 +27,7 @@ export const dependencyMap = defineBlock({
         { name: "Availability index", rank: "3" },
         { name: "Key store", rank: "4" },
       ],
-      { min: 2, max: rules.most },
+      { min: 2, max: rules.most, deferMax: true },
       ["layer", "status"],
       advice,
     ),
@@ -41,16 +41,20 @@ export const dependencyMap = defineBlock({
         { from: "Identity service", to: "Key store" },
         { from: "Key store", to: "Identity service" },
       ],
-      { min: 1, max: rules.links },
+      { min: 1, max: rules.links, deferMax: true },
       [],
       advice,
     ),
   },
   variants: [],
   build: ({ focus, items, links }, kit) => {
+    pastMost("items", items.length, rules.most, { things: "items", reads: "one map", fix: advice })
+    pastMost("links", links.length, rules.links, { things: "links", reads: "one map", fix: advice })
     const byName = named("items", items)
     const root = byName.get(focus.trim()) ?? refuse("focus", "name an item from the map")
     const rows = ranked("items", byName, rules.across)
+    if (rows.some((row) => row.length > rules.widest))
+      refuse("items", `arrows cross past ${String(rules.widest)} items in a rank. Move some to another rank`)
     const edgeList = joined(links, byName)
     const layout = {
       mode: "graph",

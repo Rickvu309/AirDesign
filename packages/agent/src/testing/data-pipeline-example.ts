@@ -57,5 +57,5 @@ export const dataPipelineScenario: Scenario = {
     lineLabels(end).every((label) => /S3$/.test(label)) &&
     texts(end).some((text) => text.includes("Checks order fields")) &&
     texts(end).some((text) => text.includes("Drops repeated tax events")),
-  reason: "tool",
+  reason: "landed",
 }

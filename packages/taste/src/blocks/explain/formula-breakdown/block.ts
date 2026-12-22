@@ -1,4 +1,4 @@
-import { filled, items, text, counts } from "../../../tree/index.js"
+import { pastMost, filled, items, text, counts } from "../../../tree/index.js"
 import { type LayoutFrame, gridFrame, originBox, rowFrame } from "../../../tree/index.js"
 import { equationTerms } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -49,7 +49,7 @@ export const formulaBreakdown = defineBlock({
         { symbol: "p", meaning: "Fee per permit", unit: "USD per permit" },
         { symbol: "c", meaning: "Refunds issued", unit: "USD" },
       ],
-      { min: 0, max: limits.quantities },
+      { min: 0, max: limits.quantities, deferMax: true },
       ["meaning", "unit"],
       advice,
     ),
@@ -73,7 +73,7 @@ export const formulaBreakdown = defineBlock({
     const symbols = [...new Set(terms.filter(({ kind }) => kind === "variable").map(({ text }) => text))]
     if (symbols.some((symbol) => !symbolName.test(symbol)))
       refuse("terms", "give each variable one symbol, including any subscript")
-    if (symbols.length > limits.quantities) refuse("terms", "show five inputs or fewer")
+    pastMost("terms", symbols.length, limits.quantities, { things: "symbols", reads: "an equation", fix: advice })
     const bySymbol = new Map(definitions.map((definition) => [definition.symbol, definition]))
     if (bySymbol.size !== definitions.length || definitions.some(({ symbol }) => !symbols.includes(symbol)))
       refuse("definitions", "give each defined symbol one entry and use only symbols from the equation")

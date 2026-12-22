@@ -17,5 +17,5 @@ export const mlopsLifecycleScenario: Scenario = {
     ["Development", "Production"].every((lane) => texts(end).includes(lane)) &&
     lineLabels(end).length === 5 &&
     lineLabels(end).some((label) => label.replaceAll("\n", " ") === "Drift > 0.2 alert Event Grid"),
-  reason: "tool",
+  reason: "landed",
 }

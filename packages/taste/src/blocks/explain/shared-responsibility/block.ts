@@ -1,4 +1,15 @@
-import { counts, filled, keysOf, names, text, type Point, type Property, quote } from "../../../tree/index.js"
+import {
+  pastMost,
+  counts,
+  filled,
+  keysOf,
+  names,
+  text,
+  type Point,
+  type Property,
+  quote,
+  advise,
+} from "../../../tree/index.js"
 import type { Child, LayoutFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { azureLayers, azureModels, azureProvider, azureSubtitle, azureTitle, type Layer, type Owner } from "./sample.js"
@@ -74,9 +85,19 @@ function boundaryAt(list: readonly Layer[], model: number) {
 
 function checked(list: readonly Layer[], models: readonly string[], provider: string) {
   if (provider.trim() === "") refuse("provider", "name the provider whose duties these are")
-  if (list.length < 2) refuse("layers", "give at least two layers")
-  if (list.length > most.layers)
-    refuse("layers", `a slide holds ${String(most.layers)} layers: split the stack at a layer boundary`)
+  if (list.length < 2) refuse("layers", "give at least two layers, since the boundary runs between them")
+  if (models.length < 2)
+    advise("models", "block-count", "one service model shows no shift in duties. Compare it with another.")
+  pastMost("layers", list.length, most.layers, {
+    things: "layers",
+    reads: "a slide",
+    fix: "Split the stack at a layer boundary.",
+  })
+  pastMost("models", models.length, most.models, {
+    things: "service models",
+    reads: "a slide",
+    fix: "Keep the models the point compares.",
+  })
   distinct(
     list.map(({ name }) => name),
     "layer",
@@ -124,7 +145,13 @@ function planOf(list: readonly Layer[], models: readonly string[], room: number,
   const line = kit.labelSize("Ag", "body2").h
   const heights = list.map(({ name }) => {
     const { h } = kit.labelSize(`**${name.trim()}**`, "body2", nameW - 2 * inset)
-    if (Math.round(h / line) > most.lines) refuse("layers", `shorten ${name.trim()} to fit two lines`)
+    const lines = Math.round(h / line)
+    if (lines > most.lines)
+      advise(
+        "layers",
+        "block-words",
+        `${quote(name.trim())} takes ${String(lines)} lines, and a layer reads best in ${String(most.lines)}. Shorten it.`,
+      )
     return Math.max(kit.number("{sizing.sharedResponsibility.row}"), Math.ceil(h + 2 * inset))
   })
   const head = Math.ceil(kit.labelSize("**Ag**", "body").h + 2 * kit.number("{space.050}"))
@@ -294,7 +321,11 @@ export const sharedResponsibility = defineBlock({
     title: text(azureTitle, titleMeaning),
     subtitle: text(azureSubtitle, subtitleMeaning),
     provider: filled(azureProvider, "the provider's short name, written in its cells and the key"),
-    models: names(azureModels, { min: 2, max: most.models }, "service models from left to right"),
+    models: names(
+      azureModels,
+      { min: 2, max: most.models, deferMax: true, least: 1 },
+      "service models from left to right",
+    ),
     layers,
     focus: text(
       "",

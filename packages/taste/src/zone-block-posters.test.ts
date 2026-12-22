@@ -11,6 +11,7 @@ import { highAvailabilityPoster } from "./blocks/explain/high-availability/testi
 import { hybridConnectivityPoster } from "./blocks/explain/hybrid-connectivity/testing/poster-sample.js"
 import { multiRegionFailoverPoster } from "./blocks/explain/multi-region-failover/testing/poster-sample.js"
 import { formats, variablesOf } from "./variables/index.js"
+import { notedDraw } from "./testing/noted-draw.js"
 
 const [wide, standard] = formats
 const measure = doom.measureWith({})
@@ -58,6 +59,12 @@ const contrast = (one: string, other: string) => {
   return (high! + 0.05) / (low! + 0.05)
 }
 
+const crowding = (name: string, props: Sample) => {
+  const { notes, refused } = notedDraw(name, props)
+  expect(refused).toMatch(/px/)
+  return notes.map(({ note }) => note).join("\n")
+}
+
 describe.each(names)("%s at poster size", (name) => {
   it.each(styles.map(({ id, theme }) => [id, theme] as const))(
     "draws its sample with no layout or line problem and no text under 24 px in %s",
@@ -88,7 +95,9 @@ describe.each(names)("%s at poster size", (name) => {
     const elements = (sample(name).elements as readonly Record<string, string>[]).map((part, at) =>
       at === 0 ? { ...part, does: "" } : part,
     )
-    expect(() => laid(name, { ...sample(name), elements })).toThrow(/does line/)
+    const { notes, refused } = notedDraw(name, { ...sample(name), elements })
+    expect(refused).toBeUndefined()
+    expect(notes).toEqual([{ field: "elements", code: "block-form", note: expect.stringContaining("no does line") }])
   })
 })
 
@@ -118,8 +127,12 @@ describe.each(stepped)("%s poster steps", (name) => {
     expect(formOf(laid(name, {}))).toBeUndefined()
   })
 
-  it("refuses a slide for an input past the slide limits", () => {
-    expect(() => laid(name, { ...sample(name), size: "slide" })).toThrow(/use auto or poster/)
+  it("notes the poster for a slide past the slide limits", () => {
+    const { notes, refused } = notedDraw(name, { ...sample(name), size: "slide" })
+    expect(notes).toContainEqual(
+      expect.objectContaining({ code: "block-count", note: expect.stringContaining("Use size auto or poster") }),
+    )
+    expect(refused).toBeDefined()
   })
 })
 
@@ -127,19 +140,21 @@ describe("hybrid-connectivity poster limits", () => {
   const props = sample("hybrid-connectivity")
   const elements = props.elements as readonly Record<string, string>[]
 
-  it("offers a cut when the poster's parts, links or frames are exceeded", () => {
+  it("notes a cut when the poster's parts, links or frames are exceeded", () => {
     const more = [
       ...elements,
       ...elements.slice(0, 3).map((part, at) => ({ ...part, name: `Extra ${String(at + 1)}` })),
     ]
-    expect(() => laid("hybrid-connectivity", { ...props, elements: more })).toThrow(
-      /up to 10 parts.*split it into two diagrams at the provider location/,
+    expect(crowding("hybrid-connectivity", { ...props, elements: more })).toMatch(
+      /more than the 10 a poster reads well with.*Split it at the provider location/,
     )
     const zones = [
       ...(props.zones as readonly object[]),
       ...Array.from({ length: 6 }, (_, at) => ({ name: `Frame ${String(at)}`, icon: "", within: "AWS Cloud" })),
     ]
-    expect(() => laid("hybrid-connectivity", { ...props, zones })).toThrow(/two to 10 named frames/)
+    expect(notedDraw("hybrid-connectivity", { ...props, zones }).notes).toContainEqual(
+      expect.objectContaining({ field: "zones", note: expect.stringMatching(/frames are more than the 10/) }),
+    )
   })
 
   it("allows one provider location between the estates and no more", () => {
@@ -152,7 +167,12 @@ describe("hybrid-connectivity poster limits", () => {
     const noBandwidth = links.map((link) =>
       link.from === "Core router" ? { ...link, over: "Direct Connect circuit" } : link,
     )
-    expect(() => laid("hybrid-connectivity", { ...props, links: noBandwidth })).toThrow(/bandwidth in Mbps or Gbps/)
+    const quiet = notedDraw("hybrid-connectivity", { ...props, links: noBandwidth })
+    expect(quiet).toMatchObject({
+      notes: [{ field: "links", code: "block-form", note: expect.stringContaining("names no bandwidth") }],
+      refused: undefined,
+      problems: [],
+    })
     const noSays = links.map((link) => (link.from === "VPN device" ? { ...link, says: "" } : link))
     expect(() => laid("hybrid-connectivity", { ...props, links: noSays })).toThrow(/say when traffic uses "VPN device"/)
   })
@@ -168,7 +188,7 @@ describe("hub-and-spoke-network poster limits", () => {
   const props = sample("hub-and-spoke-network")
   const elements = props.elements as readonly Record<string, string>[]
 
-  it("offers a cut past the poster's parts and spokes", () => {
+  it("notes a cut past the poster's parts and spokes", () => {
     const extra = (names: readonly string[]) =>
       names.map((name, at) => ({ ...elements[0]!, name: `${name} app`, zone: `${name} 10.${String(20 + at)}.0.0/16` }))
     const linked = (more: readonly { readonly name: string }[]) =>
@@ -176,13 +196,13 @@ describe("hub-and-spoke-network poster limits", () => {
         more.map(({ name }) => ({ from: name, to: "Azure Firewall", over: "VNet peering" })),
       )
     const spokes = extra(["Alpha", "Beta"])
-    expect(() =>
-      laid("hub-and-spoke-network", { ...props, elements: [...elements, ...spokes], links: linked(spokes) }),
-    ).toThrow(/up to 6 spokes/)
+    expect(
+      crowding("hub-and-spoke-network", { ...props, elements: [...elements, ...spokes], links: linked(spokes) }),
+    ).toMatch(/spokes are more than the 6/)
     const crowd = elements.slice(0, 3).map((part, at) => ({ ...part, name: `Extra ${String(at + 1)}` }))
-    expect(() =>
-      laid("hub-and-spoke-network", { ...props, elements: [...elements, ...crowd], links: linked(crowd) }),
-    ).toThrow(/up to 10 parts.*split it into two diagrams, one per group of spokes/)
+    expect(
+      crowding("hub-and-spoke-network", { ...props, elements: [...elements, ...crowd], links: linked(crowd) }),
+    ).toMatch(/parts are more than the 10.*Split the spokes over two diagrams/)
   })
 
   it("labels every peering leg on its own line and keys nothing", () => {
@@ -205,7 +225,7 @@ describe("high-availability poster limits", () => {
   const props = sample("high-availability")
   const elements = props.elements as readonly Record<string, string>[]
 
-  it("offers a cut past the poster's zones", () => {
+  it("notes a cut past the poster's zones", () => {
     const fourth = elements
       .filter(({ zone }) => zone === "eu-west-1c")
       .map((part) => ({
@@ -213,8 +233,8 @@ describe("high-availability poster limits", () => {
         name: part.name!.replace("1c", "1d"),
         zone: "eu-west-1d",
       }))
-    expect(() =>
-      laid("high-availability", {
+    expect(
+      crowding("high-availability", {
         ...props,
         zones: [...(props.zones as readonly string[]), "eu-west-1d"],
         elements: [...elements, ...fourth],
@@ -223,7 +243,7 @@ describe("high-availability poster limits", () => {
           { from: "Checkout balancer", to: "Web 1d", says: "If alive", over: "HTTP" },
         ],
       }),
-    ).toThrow(/up to 3 zones.*one per group of tiers, and repeat the load balancer in both/)
+    ).toMatch(/4 zones are more than the 3.*repeat the load balancer in both/)
   })
 
   it("asks for a verb phrase on each hop of the surviving route", () => {
@@ -244,16 +264,18 @@ describe("multi-region-failover poster limits", () => {
   const props = sample("multi-region-failover")
   const elements = props.elements as readonly Record<string, string>[]
 
-  it("offers a cut past the poster's layers", () => {
+  it("notes a cut past the poster's layers", () => {
     const extra = ["East US 2", "West US 2"].map((zone, at) => ({
       ...elements[1]!,
       name: `Extra ${String(at)}`,
       layer: "Extra tier",
       zone,
     }))
-    expect(() => laid("multi-region-failover", { ...props, elements: [...elements, ...extra] })).toThrow(
-      /up to 4 layers.*one per group of tiers, and repeat the traffic switch in both/,
+    const { notes, refused } = notedDraw("multi-region-failover", { ...props, elements: [...elements, ...extra] })
+    expect(notes).toContainEqual(
+      expect.objectContaining({ note: expect.stringMatching(/5 layers are more than the 4/) }),
     )
+    expect(refused).toBeUndefined()
   })
 
   it("asks for a verb phrase on each hop of the failover route", () => {

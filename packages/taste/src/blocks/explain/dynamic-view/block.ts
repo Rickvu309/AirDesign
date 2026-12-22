@@ -1,4 +1,4 @@
-import { choice, counts, filled, items } from "../../../tree/index.js"
+import { pastMost, choice, counts, filled, items, advise } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { zoneFills } from "../../../families/zones/index.js"
 import { checkStepInput, checkSteps, refusal, stepRoute } from "../../../families/flows/index.js"
@@ -10,20 +10,21 @@ const refuse = refusal("dynamic-view")
 const alternatives =
   "For message order between lifelines with no topology, use sequence-diagram. For per-hop latency, use request-path."
 const limits = counts({ most: 5, across: 3, parts: 9, links: 10, steps: 8, zones: 4 })
+const layerLimits = { most: limits.most, across: limits.across, advised: true } as const
 const c4Types = ["Person", "Software system", "Container", "Component"]
 const sizes = ["slide", "poster"] as const
 const hop = (from: string, to: string) => JSON.stringify([from, to])
 
-function latencyField(value: unknown): string | undefined {
+const timedField = (field: string) =>
+  /(?:^ms$|[ _-]ms$|milliseconds?|latency|duration|timing)/i.test(field) || field.endsWith("Ms")
+const timedWords = (_: string, entry: unknown) =>
+  typeof entry === "string" && /\d\s*(?:ms\b|milliseconds?\b)/i.test(entry)
+
+function fieldWhere(value: unknown, timed: (field: string, entry: unknown) => boolean): string | undefined {
   if (value === null || typeof value !== "object") return undefined
   for (const [field, entry] of Object.entries(value)) {
-    if (
-      /(?:^ms$|[ _-]ms$|milliseconds?|latency|duration|timing)/i.test(field) ||
-      field.endsWith("Ms") ||
-      (typeof entry === "string" && /\d\s*(?:ms\b|milliseconds?\b)/i.test(entry))
-    )
-      return field
-    const nested = latencyField(entry)
+    if (timed(field, entry)) return field
+    const nested = fieldWhere(entry, timed)
     if (nested !== undefined) return nested
   }
   return undefined
@@ -46,7 +47,7 @@ export const dynamicView = defineBlock({
       ? { w: "{sizing.zonePoster.w}", h: "{sizing.zonePoster.h}" }
       : { w: "{sizing.dynamicView.minimum.w}", h: "{sizing.dynamicView.minimum.h}" },
   checkInput(raw) {
-    const timed = latencyField(raw)
+    const timed = fieldWhere(raw, timedField)
     if (timed !== undefined) refuse(timed, "use request-path for measurements in milliseconds")
     checkStepInput(raw, refuse, `give at least one numbered step. ${alternatives}`)
   },
@@ -108,7 +109,7 @@ export const dynamicView = defineBlock({
           icon: "tech/nodejs",
         },
       ],
-      { min: 2, max: limits.parts },
+      { min: 2, max: limits.parts, deferMax: true },
       ["icon"],
     ),
     zones: items(
@@ -117,7 +118,7 @@ export const dynamicView = defineBlock({
         { name: "Internet banking", icon: "" },
         { name: "Account services", within: "Internet banking", icon: "" },
       ],
-      { min: 0, max: limits.zones },
+      { min: 0, max: limits.zones, deferMax: true },
       ["within"],
     ),
     links: items(
@@ -129,7 +130,7 @@ export const dynamicView = defineBlock({
         { from: "Banking web", to: "Accounts API", over: "HTTPS" },
         { from: "Accounts API", to: "Ledger", over: "SQL" },
       ],
-      { min: 0, max: limits.links },
+      { min: 0, max: limits.links, deferMax: true },
       ["says"],
     ),
     steps: items(
@@ -140,7 +141,7 @@ export const dynamicView = defineBlock({
         { from: "Banking web", to: "Accounts API", does: "Request account summary" },
         { from: "Accounts API", to: "Ledger", does: "Read balances" },
       ],
-      { min: 0, max: limits.steps },
+      { min: 0, max: limits.steps, deferMax: true },
     ),
   },
   variants: [],
@@ -155,6 +156,20 @@ export const dynamicView = defineBlock({
   },
   advice: "Shorten step labels or split the view by scenario.",
   build: ({ size, parts, zones, links, steps, scenario, view, scope, title }, kit, form) => {
+    for (const [field, given] of Object.entries({ scenario, parts, links, steps }))
+      if (fieldWhere({ [field]: given }, timedWords) !== undefined)
+        advise(
+          field,
+          "block-form",
+          "a scenario shows order, not time. A request-path block shows measurements in milliseconds better.",
+        )
+    for (const [field, given, things] of [
+      ["parts", parts.length, "parts"],
+      ["zones", zones.length, "zones"],
+      ["links", links.length, "links"],
+      ["steps", steps.length, "steps"],
+    ] as const)
+      pastMost(field, given, limits[field], { things, reads: "one scenario", fix: "Split the view by scenario." })
     checkSteps(steps, links, refuse, alternatives)
     const outer = new Map(zones.map(({ name, within }) => [name.trim(), within?.trim()]))
     for (const { name, type, layer } of parts) {
@@ -200,7 +215,7 @@ export const dynamicView = defineBlock({
               parts: parts.map((part) => (part.type.trim().toLowerCase() === scope ? { ...part, type: "" } : part)),
               zones,
               links: drawn,
-              limits,
+              limits: layerLimits,
               growth: 1,
               form: "poster",
               spread: true,
@@ -212,14 +227,14 @@ export const dynamicView = defineBlock({
       )
     }
     if (form === "fields" && kit.number("{sizing.zoneService.fields}") > 0)
-      return dynamicSlide({ parts, zones, links, steps, scope, title, caption, limits }, kit)
+      return dynamicSlide({ parts, zones, links, steps, scope, title, caption, limits: layerLimits }, kit)
     return stepRoute(
       {
         parts,
         zones,
         links,
         steps,
-        limits,
+        limits: layerLimits,
         refuse,
         title,
         caption,

@@ -15,7 +15,7 @@ layout: ["*.ts"]
 door:
   index.ts:
     stage-block.ts:
-      [StageBlock, StageInput, buildStageBlock, lanesInOrder, pathLights, stageFormOf, stageSize, stageSlide]
+      [StageBlock, StageInput, buildStageBlock, lanesInOrder, pathLights, pathRead, stageFormOf, stageSize, stageSlide]
     stage-layout.ts: [StageLayout, StageLayoutInput, labelIn, laneLimit]
     stage-room.ts: [stageLayout]
     stage-poster.ts: [stagePosterFills, stagePosterPage]

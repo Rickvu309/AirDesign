@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, styles } from "../../../index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const estimate = doom.measureWith({})
 const { theme } = styles.find(({ id }) => id === "consulting")!
@@ -83,20 +84,6 @@ describe("cause and effect", () => {
 
   it.each([
     ["no effect", { ...sample, effect: " " }, /state the one effect/],
-    ["one cause", { ...sample, causes: sample.causes.slice(0, 1) }, /causes must be/],
-    [
-      "six causes",
-      {
-        ...sample,
-        causes: ["A", "B", "C", "D", "E", "F"].map((name) => cause(`Cause ${name}`, "Seen in the data")),
-      },
-      /group them/,
-    ],
-    [
-      "only contributing causes",
-      { ...sample, causes: sample.causes.map((each) => ({ ...each, role: "contributing" })) },
-      /main cause/,
-    ],
     [
       "an unknown role",
       { ...sample, causes: [...sample.causes.slice(1), cause("X", "Y", "root")] },
@@ -110,4 +97,57 @@ describe("cause and effect", () => {
   ])("refuses %s", (_, props, message) => {
     expect(refused(props)).toThrow(message)
   })
+})
+
+it.each([
+  [
+    "one cause",
+    {
+      causes: Array.from({ length: 1 }, (_, at) => ({
+        name: `Item ${String(at + 1)}`,
+        evidence: "Seen in the data",
+        role: "main",
+      })),
+    },
+    { field: "causes", code: "block-count", note: /thin argument/ },
+  ],
+  [
+    "six causes",
+    {
+      causes: Array.from({ length: 6 }, (_, at) => ({
+        name: `Item ${String(at + 1)}`,
+        evidence: "Seen in the data",
+        role: "main",
+      })),
+    },
+    { field: "causes", code: "block-count", note: /6 causes are more than the 5 .* Group them/ },
+  ],
+  [
+    "only contributing causes",
+    {
+      causes: Array.from({ length: 3 }, (_, at) => ({
+        name: `Item ${String(at + 1)}`,
+        evidence: "Seen in the data",
+        role: "contributing",
+      })),
+    },
+    { field: "causes", code: "block-form", note: /Mark the cause that did most as main/ },
+  ],
+])("notes %s and still draws it", (_, props, note) => {
+  const drawn = notedDraw("cause-and-effect", props)
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+  expect(drawn.notes).toContainEqual({ ...note, note: expect.stringMatching(note.note) })
+})
+
+it("keeps its sample free of notes and refuses by measure what does not fit", () => {
+  expect(notedDraw("cause-and-effect", {}).notes).toEqual([])
+  expect(
+    notedDraw("cause-and-effect", {
+      causes: Array.from({ length: 12 }, (_, at) => ({
+        name: `Item ${String(at + 1)}`,
+        evidence: "Seen in the data",
+        role: "main",
+      })),
+    }).refused,
+  ).toMatch(/^box: .*px/)
 })

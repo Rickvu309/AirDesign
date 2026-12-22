@@ -1,4 +1,4 @@
-import { BlockPropertyError, choice, counts, items, text, names } from "../../../tree/index.js"
+import { pastMost, BlockPropertyError, choice, counts, items, text, names } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { type Cell, cellParts, type Role, type Router } from "./cell-parts.js"
@@ -82,7 +82,7 @@ export const cellArchitecture = defineBlock({
   formOf,
   minimum: { w: "{sizing.cellArchitecture.minimum.w}", h: "{sizing.cellArchitecture.minimum.h}" },
   props: {
-    path: names(sampleRoute, { min: 0, max: 8 }),
+    path: names(sampleRoute, { min: 0, max: 8, deferMax: true }),
     size: choice(sizes, "auto"),
     title: text("Cell 2's database failure stops half the orders", titleMeaning),
     router: items(["name", "type", "technology", "does"], router, { min: 1, max: poster.router, deferMax: true }, [
@@ -101,12 +101,14 @@ export const cellArchitecture = defineBlock({
   build: (input, kit) => {
     const { title, router, roles, cells, failed, failure } = input
     const onPoster = formOf(input) === "poster"
-    if (!onPoster && !fits(input, slide)) refuse("size", "use auto or poster for more cells or roles")
-    if (onPoster && !fits(input, poster))
-      split(
-        "size",
-        `the poster fits up to ${String(poster.cells)} cells of ${String(poster.roles)} roles and ${String(poster.router)} routing parts`,
-      )
+    const most = onPoster ? poster : slide
+    const told = onPoster
+      ? { reads: "a poster", fix: "Split the key space over two diagrams." }
+      : { reads: "a slide", fix: "Use size auto or poster for a larger system." }
+    pastMost("router", router.length, most.router, { things: "routing parts", ...told })
+    pastMost("roles", roles.length, most.roles, { things: "roles", ...told })
+    pastMost("cells", cells.length, most.cells, { things: "cells", ...told })
+    pastMost("cells", router.length + roles.length * cells.length, most.parts, { things: "parts", ...told })
     const drawn = cellParts({ router, roles, cells, failed, failure }, onPoster ? split : refuse, onPoster)
     const lay = (page: Kit, form: "slide" | "poster") =>
       zoneLayout(
@@ -115,7 +117,7 @@ export const cellArchitecture = defineBlock({
           parts: drawn.parts,
           zones: drawn.zones,
           links: drawn.links,
-          limits: { most: (form === "poster" ? poster.roles : slide.roles) + 1, across: poster.cells },
+          limits: { most: roles.length + 1, across: Math.max(router.length, cells.length), advised: true },
           growth: form === "poster" ? 1 : kit.number("{sizing.cellArchitecture.growth}"),
           neighboursOnly: form === "slide",
           ...(form === "poster"

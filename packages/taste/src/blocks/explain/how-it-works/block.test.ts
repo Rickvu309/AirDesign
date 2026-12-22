@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, styles } from "../../../index.js"
 import { problemsWithoutIcons } from "../../../testing/icons.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const estimate = doom.measureWith({})
 const { theme } = styles.find(({ id }) => id === "neutral")!
@@ -155,26 +156,62 @@ describe("how it works", () => {
   const refused = (props: object) => () => block("how-it-works", props, { theme, size })
 
   it.each([
-    ["two steps", { steps: steps(2) }, /before-and-after/],
-    ["six steps", { steps: steps(6) }, /process-flow/],
     [
       "a step with no label",
       { steps: steps(3).map((step, at) => (at === 0 ? { ...step, label: " " } : step)) },
       /label/,
-    ],
-    [
-      "icons on some steps only",
-      { steps: steps(3).map((step, at) => (at === 0 ? { ...step, icon: "check" } : step)) },
-      /every step an icon or none/,
-    ],
-    [
-      "icons from two families",
-      { steps: steps(3).map((step, at) => ({ ...step, icon: at === 0 ? "phosphor/check" : "check" })) },
-      /one icon family/,
     ],
     ["an icon that is not an icon name", { steps: steps(3).map((step) => ({ ...step, icon: "Credit Card" })) }, /icon/],
   ])("refuses %s, naming steps and what to do instead", (_, props, said) => {
     expect(refused(props)).toThrow(said)
     expect(refused(props)).toThrow(expect.objectContaining({ field: "steps" }))
   })
+})
+
+it.each([
+  [
+    "two steps",
+    { steps: Array.from({ length: 2 }, (_, at) => ({ label: `Step ${String(at + 1)}`, caption: "What happens" })) },
+    { field: "steps", code: "block-count", note: /before-and-after/ },
+  ],
+  [
+    "six steps",
+    { steps: Array.from({ length: 6 }, (_, at) => ({ label: `Step ${String(at + 1)}`, caption: "What happens" })) },
+    { field: "steps", code: "block-count", note: /6 steps are more than the 5 .* process-flow/ },
+  ],
+  [
+    "icons on some steps",
+    {
+      steps: Array.from({ length: 3 }, (_, at) => ({
+        label: `Step ${String(at + 1)}`,
+        caption: "What happens",
+        icon: at === 0 ? "check" : "",
+      })),
+    },
+    { field: "steps", code: "block-form", note: /every step an icon, or none/ },
+  ],
+  [
+    "icons from two families",
+    {
+      steps: Array.from({ length: 3 }, (_, at) => ({
+        label: `Step ${String(at + 1)}`,
+        caption: "What happens",
+        icon: at === 0 ? "phosphor/check" : "check",
+      })),
+    },
+    { field: "steps", code: "block-form", note: /more than one icon family/ },
+  ],
+])("notes %s and still draws it", (_, props, note) => {
+  const drawn = notedDraw("how-it-works", props)
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+  expect(drawn.notes).toContainEqual({ ...note, note: expect.stringMatching(note.note) })
+})
+
+it("keeps its sample free of notes and refuses by measure what does not fit", () => {
+  expect(notedDraw("how-it-works", {}).notes).toEqual([])
+  expect(
+    notedDraw("how-it-works", {
+      steps: Array.from({ length: 20 }, (_, at) => ({ label: `Step ${String(at + 1)}`, caption: "What happens" })),
+    }).refused,
+  ).toMatch(/^box: .*px/)
 })

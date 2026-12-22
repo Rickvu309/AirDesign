@@ -43,5 +43,5 @@ export const eventDrivenScenario: Scenario = {
     ) &&
     lineLabels(end).length === 6 &&
     lineLabels(end).every((label) => !label.includes("[")),
-  reason: "tool",
+  reason: "landed",
 }

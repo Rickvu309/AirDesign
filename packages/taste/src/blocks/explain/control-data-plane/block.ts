@@ -1,4 +1,4 @@
-import { BlockPropertyError, counts, items, names, text, quote } from "../../../tree/index.js"
+import { pastMost, BlockPropertyError, counts, items, names, text, quote, advise } from "../../../tree/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { zoneLayout, type ZonePart, zoneFills } from "../../../families/zones/index.js"
@@ -53,7 +53,11 @@ function twoPlanes(elements: readonly ZonePart[], planes: readonly string[], lin
   const words = [...elements.flatMap(({ name, type, technology }) => [name, type, technology]), ...planes]
   const close = words.find((word) => mesh.test(word))
   if (close !== undefined)
-    refuse("elements", `${close} names a sidecar or mesh policy: for sidecar proxies and mesh policy, use service-mesh`)
+    advise(
+      "elements",
+      "block-form",
+      `${quote(close)} names a sidecar or mesh policy. A service-mesh block shows those better.`,
+    )
   const [control, data] = planes as [string, string]
   const first = elements[0]!.layer.trim()
   const stray = elements.find((each) => !planes.includes(zoneOf(each)))
@@ -111,27 +115,33 @@ export const controlDataPlane = defineBlock({
     elements: items(
       ["name", "layer", "type", "technology", "does"],
       elements,
-      { min: 4, max: limits.parts },
+      { min: 4, max: limits.parts, deferMax: true },
       ["zone", "icon"],
       "Split it across slides if there are more parts.",
     ),
     planes: names(["Control plane", "Data plane"], { min: 2, max: 2 }),
-    configuration: items(["from", "to", "over"], configuration, { min: 2, max: limits.links }, ["says"]),
-    telemetry: items(["from", "to", "over"], telemetry, { min: 1, max: limits.links }, ["says"]),
-    traffic: items(["from", "to", "over"], traffic, { min: 2, max: limits.links }, ["says"]),
+    configuration: items(["from", "to", "over"], configuration, { min: 2, max: limits.links, deferMax: true }, [
+      "says",
+    ]),
+    telemetry: items(["from", "to", "over"], telemetry, { min: 1, max: limits.links, deferMax: true }, ["says"]),
+    traffic: items(["from", "to", "over"], traffic, { min: 2, max: limits.links, deferMax: true }, ["says"]),
   },
   variants: [],
   advice: "Use shorter link labels, fewer parts, or split it across slides.",
   build: ({ title, elements, planes: raw, configuration, telemetry, traffic }, kit) => {
     const planes = raw.map((plane) => plane.trim())
     const links = { configuration, telemetry, traffic }
+    const told = { reads: "a slide", fix: "Split it across slides." }
+    pastMost("elements", elements.length, limits.parts, { things: "parts", ...told })
+    for (const field of ["configuration", "telemetry", "traffic"] as const)
+      pastMost(field, links[field].length, limits.links, { things: "links", ...told })
     const route = twoPlanes(elements, planes, links)
     const { child } = zoneLayout(
       {
         parts: elements,
         zones: planes.map((name) => ({ name, icon: "" })),
         links: [...configuration, ...telemetry, ...traffic],
-        limits: { most: limits.layers, across: limits.across },
+        limits: { most: limits.layers, across: limits.across, advised: true },
         growth: kit.number("{sizing.controlDataPlane.growth}"),
         neighboursOnly: true,
         routing: "lanes",

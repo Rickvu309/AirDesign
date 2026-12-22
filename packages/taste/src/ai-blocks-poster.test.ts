@@ -7,6 +7,7 @@ import { styles } from "./variables/index.js"
 import { multiAgentSystemPoster } from "./blocks/explain/multi-agent-system/testing/poster-sample.js"
 import { ragPipelinePoster } from "./blocks/explain/rag-pipeline/testing/poster-sample.js"
 import { formats } from "./variables/index.js"
+import { notedDraw } from "./testing/noted-draw.js"
 
 const [wide, standard] = formats
 const measure = doom.measureWith({})
@@ -50,7 +51,7 @@ const cases = [
         { name: "Audit app", layer: "Archive", lane: "Index", type: "App", technology: "Amplify", does: "Shows logs" },
       ],
     }),
-    split: /Split it into indexing and query views/,
+    split: /6 layers are more than the 5.*split the system over two slides/,
   },
   {
     name: "multi-agent-system",
@@ -106,16 +107,18 @@ for (const { name, poster, bigger, split } of cases)
       }
     })
 
-    it("keeps the slide for the default sample and refuses a poster-sized system at size slide", () => {
+    it("keeps the slide for the default sample and notes a poster-sized system at size slide", () => {
       expect(formOf(laid(name, {}))).toBeUndefined()
       expect(formOf(laid(name, { size: "poster" }))).toBe("poster")
-      expect(() => block(name, { ...poster, size: "slide" }, { theme: styles[0]!.theme, size: wide!.size })).toThrow(
-        /use auto or poster/,
-      )
+      const small = notedDraw(name, { ...poster, size: "slide" })
+      expect(small.notes).toContainEqual(expect.objectContaining({ code: "block-count" }))
+      expect(small.refused).toBeDefined()
     })
 
-    it("refuses a system larger than the poster and says how to split it", () => {
-      expect(() => block(name, bigger(poster), { theme: styles[0]!.theme, size: wide!.size })).toThrow(split)
+    it("notes a system larger than the poster and says how to split it", () => {
+      expect(notedDraw(name, bigger(poster)).notes).toContainEqual(
+        expect.objectContaining({ code: "block-count", note: expect.stringMatching(split) }),
+      )
     })
 
     it("rebuilds in another style exactly as a fresh placement draws it", () => {

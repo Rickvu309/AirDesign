@@ -8,6 +8,7 @@ import { lineProblems } from "../../../line-problems.js"
 import { problemRules } from "../../../problem-rules.js"
 import { styles } from "../../../variables/index.js"
 import { formats } from "../../../variables/index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const measure = doom.measureWith({})
 const wide = formats.find(({ name }) => name === "wide")!
@@ -115,4 +116,32 @@ describe("data-mesh", () => {
     }
     expect(() => block("data-mesh", fifth, deck)).toThrow("split it into two diagrams")
   })
+})
+
+it("notes more platform parts and consumers than read well, and refuses only what cannot fit", () => {
+  const grown = (type: string, count: number) => {
+    const like = sample.elements.find((part) => part.type === type)!
+    const names = Array.from({ length: count }, (_, at) => `Extra ${String(at + 1)}`)
+    const read = retailLinks.find(({ to }) => to === like.name)
+    return {
+      ...sample,
+      size: "slide",
+      elements: [...sample.elements, ...names.map((name) => ({ ...like, name }))],
+      ...(read === undefined
+        ? {}
+        : {
+            consumers: [...sample.consumers, ...names.map((name) => ({ name, owner: "Sales team" }))],
+            links: [...retailLinks, ...names.map((name) => ({ ...read, to: name }))],
+          }),
+    }
+  }
+  expect(notedDraw("data-mesh", {}).notes).toEqual([])
+  const platform = notedDraw("data-mesh", grown("platform", 2))
+  expect(platform).toMatchObject({ refused: undefined, problems: [] })
+  expect(platform.notes).toEqual([
+    { field: "elements", code: "block-count", note: expect.stringContaining("platform parts are more than the 3") },
+  ])
+  const read = notedDraw("data-mesh", grown("consumer", 4))
+  expect(read.notes[0]!.note).toContain("more than the 2 a slide")
+  expect(read.refused).toMatch(/^box: .*px of height/)
 })

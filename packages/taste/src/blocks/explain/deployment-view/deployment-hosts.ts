@@ -1,7 +1,7 @@
 import type { Item } from "../../../tree/index.js"
 import type { Refuse, Zone, ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
-import { quote } from "../../../tree/index.js"
+import { quote, advise } from "../../../tree/index.js"
 
 export type Host = Item<"name" | "icon" | "count", "within">
 export type Instance = Item<"name" | "host" | "type" | "technology" | "each", "icon" | "does">
@@ -52,9 +52,10 @@ export function deploymentParts(
     clusterInternals.test(each),
   )
   if (internal !== undefined)
-    refuse(
+    advise(
       "instances",
-      `${internal} is a cluster internal: for control planes, Pods and selection, use kubernetes-cluster`,
+      "block-form",
+      `${quote(internal)} is a cluster internal. A kubernetes-cluster block shows control planes, Pods and selection better.`,
     )
   const byName = new Map(hosts.map((host) => [host.name.trim(), host]))
   for (const { name, within = "" } of hosts)
@@ -64,7 +65,11 @@ export function deploymentParts(
         `${name} sits within ${within}, which is no deployment node: add it to hosts, or fix its spelling`,
       )
   if (!hosts.some(({ within = "" }) => within.trim() !== ""))
-    refuse("hosts", "nest the deployment nodes, such as a server within a network within a region, using within")
+    advise(
+      "hosts",
+      "block-form",
+      "no deployment node sits inside another. Nest them with within, such as a server within a network within a region.",
+    )
   const running = new Set(instances.map(({ host }) => host.trim()))
   for (const host of running) {
     const found = byName.get(host)

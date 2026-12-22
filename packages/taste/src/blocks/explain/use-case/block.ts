@@ -1,18 +1,26 @@
-import { counts, filled, items, names, type Item, quote } from "../../../tree/index.js"
+import { pastMost, counts, filled, items, names, type Item, quote } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, originBox } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { flat, graphFills, networkRules, routeOf, typeStep } from "../../../families/graphs/index.js"
+import { flat, graphFills, routeOf, typeStep } from "../../../families/graphs/index.js"
 
 const growth = { level: "{sizing.graphs.fill.level}", step: "{sizing.graphs.typeStep}" } as const
-import { type Association, type Relation, placeUseCases, sample } from "./use-case-layout.js"
+import { type Association, placeUseCases, sample } from "./use-case-layout.js"
+import { alternatives, associationsOf, named, refuse, relationAdvice, relationsOf, wish } from "./use-case-layout.js"
 
-const slide = counts({ columns: 2, shortRows: 2, tallRows: 3, goalsMin: 3, goalsMax: 6, actorsMax: 3 })
+const slide = counts({
+  columns: 2,
+  shortRows: 2,
+  tallRows: 3,
+  goalsMin: 3,
+  goalsMax: 6,
+  actorsMax: 3,
+  associations: 9,
+  relations: 7,
+})
+const hard = counts({ goals: 8 })
 
-const alternatives = "Use system-context for systems and neighbours, or sequence-diagram for messages in one scenario."
 const split = "Split larger diagrams by actor goal group and keep the subject name"
-const { refuse, named } = networkRules("use-case", alternatives)
-const relationAdvice = "Give a base, an included behaviour and an extension using both «include» and «extend»."
 const fixed = { w: "fixed", h: "fixed" } as const
 
 const box = (x: number, y: number, w: number, h: number) => ({ x, y, w, h, rotation: 0, flipH: false, flipV: false })
@@ -46,58 +54,6 @@ function splitLabel(
   return best?.text ?? refuse(field, `shorten ${quote(value)} to fit on two lines`)
 }
 
-function relationsOf(
-  raw: readonly Item<"from" | "to" | "kind", "condition">[],
-  names: ReadonlyMap<string, { readonly key: string }>,
-): Relation[] {
-  const pairs = new Set<string>()
-  const relations = raw.map<Relation>(({ from: source, to: target, kind, condition: clause = "" }) => {
-    const from = source.trim()
-    const to = target.trim()
-    const condition = clause.trim()
-    if (!names.has(from) || !names.has(to)) refuse("relations", "use two listed use-case names for every relationship")
-    if (from === to) refuse("relations", "each relationship must connect distinct use cases")
-    if (kind !== "include" && kind !== "extend") return refuse("relations", relationAdvice)
-    if (kind === "include" && condition !== "") refuse("relations", "only «extend» accepts a condition")
-    const pair = JSON.stringify([from, to].sort())
-    if (pairs.has(pair)) refuse("relations", "use one relationship per pair of use cases")
-    pairs.add(pair)
-    return { from, to, kind, condition }
-  })
-  const reach = (start: string, aim: string, visited = new Set<string>()): boolean => {
-    if (start === aim) return true
-    if (visited.has(start)) return false
-    visited.add(start)
-    return relations.some(({ from, to }) => from === start && reach(to, aim, visited))
-  }
-  if (relations.some(({ from, to }) => reach(to, from)))
-    refuse("relations", "use independent behaviour without a circular dependency")
-  if (!relations.some(({ kind }) => kind === "include") || !relations.some(({ kind }) => kind === "extend"))
-    refuse("relations", relationAdvice)
-  return relations
-}
-
-function associationsOf(
-  raw: readonly Association[],
-  actors: ReadonlyMap<string, { readonly key: string }>,
-  goals: ReadonlyMap<string, { readonly key: string }>,
-): Association[] {
-  const pairs = new Set<string>()
-  const associations = raw.map(({ actor: role, goal: useCase }) => {
-    const actor = role.trim()
-    const goal = useCase.trim()
-    if (!actors.has(actor) || !goals.has(goal))
-      refuse("associations", "connect each listed actor to a listed use-case goal")
-    const pair = JSON.stringify([actor, goal])
-    if (pairs.has(pair)) refuse("associations", "list each actor and goal pair once")
-    pairs.add(pair)
-    return { actor, goal }
-  })
-  if ([...actors.keys()].some((name) => !associations.some(({ actor }) => actor === name)))
-    refuse("associations", "connect each actor to at least one use-case goal")
-  return associations
-}
-
 function rowsFor(
   cases: readonly unknown[],
   actors: readonly Item<"name", "side">[],
@@ -116,7 +72,7 @@ function rowsFor(
     left.size > slide.shortRows ||
     actors.length - left.size > slide.shortRows ||
     hasSharedGoal
-    ? slide.tallRows
+    ? Math.max(slide.tallRows, Math.ceil(cases.length / slide.columns))
     : slide.shortRows
 }
 
@@ -198,25 +154,31 @@ export const useCase = defineBlock({
   props: {
     heading: filled("Returns check eligibility, with pickup and text receipts optional"),
     subject: filled(sample.subject),
-    actors: items(["name"], sample.actors, { min: 1, max: slide.actorsMax }, ["side"], split),
+    actors: items(["name"], sample.actors, { min: 1, max: slide.actorsMax, deferMax: true }, ["side"], split),
     cases: items(
       ["name"],
       sample.cases,
-      { min: slide.goalsMin, max: slide.goalsMax },
+      { min: slide.goalsMin, max: slide.goalsMax, deferMax: true, least: 1 },
       [],
       `${relationAdvice} ${alternatives} ${split}`,
     ),
-    associations: items(["actor", "goal"], sample.associations, { min: 1, max: 9 }, [], alternatives),
+    associations: items(
+      ["actor", "goal"],
+      sample.associations,
+      { min: 1, max: slide.associations, deferMax: true, least: 0 },
+      [],
+      alternatives,
+    ),
     relations: items(
       ["from", "to", "kind"],
       sample.relations,
-      { min: 2, max: 7 },
+      { min: 2, max: slide.relations, deferMax: true, least: 0 },
       ["condition"],
       `${relationAdvice} ${alternatives}`,
     ),
     path: names(
       ["Shopper", "Start a return", "Check eligibility"],
-      { min: 0, max: slide.goalsMax + 1 },
+      { min: 0, max: slide.goalsMax + 1, deferMax: true },
       "an actor and use cases along the relationship to light, or none",
     ),
   },
@@ -241,6 +203,16 @@ export const useCase = defineBlock({
     )
       refuse("actors", "give the actors, their goals and both UML relationships for the subject")
 
+    if (cases.length > hard.goals)
+      refuse(
+        "cases",
+        `the diagram places up to ${String(hard.goals)} use cases with clear paths, not ${String(cases.length)}. ${split}`,
+      )
+    const told = { reads: "one subject", fix: `${split}.` }
+    pastMost("actors", rawActors.length, slide.actorsMax, { things: "actors", ...told })
+    pastMost("cases", cases.length, slide.goalsMax, { things: "use cases", ...told })
+    pastMost("associations", rawAssociations.length, slide.associations, { things: "associations", ...told })
+    pastMost("relations", rawRelations.length, slide.relations, { things: "relationships", ...told })
     const actorNames = named("actors", rawActors)
     const goalNames = named("cases", cases)
     const route = routeOf(
@@ -263,8 +235,9 @@ export const useCase = defineBlock({
         }
       }
     }
-    if (related.size !== cases.length)
-      refuse("cases", "connect every use case to an actor's goal or to its related behaviour")
+    const loose = [...goalNames.keys()].find((name) => !related.has(name))
+    if (loose !== undefined)
+      wish("cases", `${quote(loose)} belongs to no actor. Connect it to an actor's goal or to a related use case.`)
 
     const wide = wideActors(kit)
     const placementActors = [...actorNames.values()].map(({ name, side }) => {

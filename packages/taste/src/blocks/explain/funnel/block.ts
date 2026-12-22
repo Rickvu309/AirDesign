@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Stage, stages, keysOf, counts, quote } from "../../../tree/index.js"
+import { pastMost, advise, BlockPropertyError, type Stage, stages, keysOf, counts, quote } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, gridFrame, noPadding, originBox } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -16,14 +16,18 @@ const refuse = (note: string): never => {
 }
 
 function checked(given: readonly Stage[]): readonly Stage[] {
+  if (given.length < 2) refuse("give at least two stages; a funnel shows what is lost from one to the next")
   if (given.length < rules.fewest)
-    refuse(
-      `give at least ${String(rules.fewest)} stages; ${String(given.length)} is one comparison, so show the two values side by side or use a waterfall`,
+    advise(
+      "stages",
+      "block-count",
+      `two stages are one comparison; a funnel reads best with ${String(rules.fewest)} to ${String(rules.most)}. Add the stages between, show the two values side by side, or use a waterfall.`,
     )
-  if (given.length > rules.most)
-    refuse(
-      `keep ${String(rules.fewest)} to ${String(rules.most)} stages; group neighbouring stages under one name or move the rest to a table beside the funnel`,
-    )
+  pastMost("stages", given.length, rules.most, {
+    things: "stages",
+    reads: "a funnel",
+    fix: "Group neighbouring stages under one name, or move the rest to a table beside the funnel.",
+  })
   const named = given.map(({ name }) => name)
   const twice = named.find((name, at) => named.indexOf(name) !== at)
   if (twice !== undefined) refuse(`two stages are named ${quote(twice)}; give each stage its own name`)

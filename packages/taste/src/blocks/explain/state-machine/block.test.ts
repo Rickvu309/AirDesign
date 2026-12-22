@@ -4,6 +4,7 @@ import { BlockPropertyError } from "../../../tree/index.js"
 import { block, formats, styles, variablesOf } from "../../../index.js"
 import { lineProblems } from "../../../line-problems.js"
 import { isText, layersOf } from "../../../testing/layers.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const measure = doom.measureWith({})
 
@@ -113,4 +114,30 @@ it("lights the transition named in focus and clears it with an empty list", () =
   expect(litTransitions({ focus: ["authorized -> captured"] })).toEqual(["Transition: authorized → captured"])
   expect(litTransitions({ focus: [] })).toEqual([])
   expect(() => litTransitions({ focus: ["captured -> nowhere"] })).toThrow(/no transition runs/)
+})
+
+const lifecycle = (count: number, full = true) => ({
+  states: Array.from({ length: count }, (_, at) => ({ id: `s${String(at)}`, name: `State ${String(at)}` })),
+  transitions: [
+    { from: "$initial", to: "s0" },
+    ...Array.from({ length: count - 1 }, (_, at) => ({
+      from: `s${String(at)}`,
+      to: `s${String(at + 1)}`,
+      event: "Go",
+      ...(full && at === 0 ? { guard: "ready", effect: "Log" } : {}),
+    })),
+    { from: `s${String(count - 1)}`, to: "$final" },
+  ],
+})
+
+it("notes a lifecycle with no full signature and one past six states, which it refuses in px", () => {
+  expect(notedDraw("state-machine", {}).notes).toEqual([])
+  const plain = notedDraw("state-machine", lifecycle(3, false))
+  expect(plain).toMatchObject({ refused: undefined, problems: [] })
+  expect(plain.notes).toEqual([
+    { field: "transitions", code: "block-form", note: expect.stringMatching(/guard.*flowchart.*cycle/) },
+  ])
+  const many = notedDraw("state-machine", lifecycle(7))
+  expect(many.notes).toEqual([{ field: "states", code: "block-count", note: expect.stringContaining("7 states") }])
+  expect(many.refused).toMatch(/^box: .*px of height/)
 })

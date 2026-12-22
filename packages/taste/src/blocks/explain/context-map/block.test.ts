@@ -5,6 +5,7 @@ import { insurerContexts, insurerRelationships } from "./sample.js"
 import { deck, laidBlock } from "../../../testing/laid-block.js"
 import { styles } from "../../../variables/index.js"
 import { formats } from "../../../variables/index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const contexts = insurerContexts.slice(0, 2)
 const pair = (relationship: object) => ({ contexts, relationships: [relationship] })
@@ -78,4 +79,23 @@ describe("context-map", () => {
   ])("refuses %j", (props, note) => {
     expect(() => block("context-map", props, deck)).toThrow(note)
   })
+})
+
+it("notes more than six contexts and draws up to eight in two rows", () => {
+  const chain = (count: number) => {
+    const all = Array.from({ length: count }, (_, at) => ({ name: `Context ${String(at + 1)}`, does: "Does work" }))
+    return {
+      contexts: all,
+      relationships: all.slice(1).map(({ name }, at) => ({
+        upstream: all[at]!.name,
+        downstream: name,
+        pattern: "customer-supplier",
+      })),
+    }
+  }
+  expect(notedDraw("context-map", {}).notes).toEqual([])
+  const eight = notedDraw("context-map", chain(8))
+  expect(eight).toMatchObject({ refused: undefined, problems: [] })
+  expect(eight.notes).toEqual([{ field: "contexts", code: "block-count", note: expect.stringContaining("8 contexts") }])
+  expect(notedDraw("context-map", chain(9)).refused).toContain("places up to 8 contexts")
 })

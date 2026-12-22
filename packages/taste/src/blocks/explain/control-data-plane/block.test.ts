@@ -4,6 +4,7 @@ import { expect, it } from "vitest"
 import { block, blockOf, formats, styles } from "../../../index.js"
 import { drawnBlock as drawn } from "../../../testing/drawn-block.js"
 import { variablesOf } from "../../../variables/index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const name = "control-data-plane"
 const deck = { theme: styles[0]!.theme, size: formats[0]!.size }
@@ -90,13 +91,31 @@ it("asks for telemetry up and keeps requests out of the control plane", () => {
   ).toThrow(/keep requests in Data plane/)
 })
 
-it("sends sidecars and mesh policy to service-mesh", () => {
+it("notes that sidecars and mesh policy read better in service-mesh", () => {
   const mesh = elements.map((part) => (part.name === "Envoy proxy" ? { ...part, type: "Sidecar proxy" } : part))
-  expect(() => block(name, { elements: mesh }, deck)).toThrow(/use service-mesh/)
+  const drawn = notedDraw(name, { elements: mesh })
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+  expect(drawn.notes).toEqual([
+    { field: "elements", code: "block-form", note: expect.stringContaining("service-mesh") },
+  ])
 })
 
 it.each(looks)("draws no brackets in any card, link or key text on %s", (_, theme, size) => {
   const grown = doom.doomFromTree({ theme, size, slides: [{ children: [block(name, {}, { theme, size })] }] })
   const words = [...grown.doom.nodes.values()].map((node) => doom.propOf(node, "text")?.chars ?? "")
   expect(words.filter((each) => /[[\]]/u.test(each))).toEqual([])
+})
+
+it("notes a crowded data plane and a link with no protocol, and refuses only what cannot fit", () => {
+  expect(notedDraw(name, {}).notes).toEqual([])
+  const extra = { ...elements.at(-1)!, name: "Cart service" }
+  const crowded = notedDraw(name, {
+    elements: [...elements, extra],
+    traffic: [...traffic, { ...traffic[1]!, to: extra.name }],
+  })
+  expect(crowded.notes[0]).toMatchObject({ field: "elements", note: expect.stringContaining("7 parts") })
+  expect(crowded.refused).toMatch(/^box: .*px of height/)
+  const silent = notedDraw(name, { configuration: configuration.map((link) => ({ ...link, over: "" })) })
+  expect(silent).toMatchObject({ refused: undefined, problems: [] })
+  expect(silent.notes[0]).toMatchObject({ field: "links", code: "block-form" })
 })

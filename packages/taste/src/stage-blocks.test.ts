@@ -7,6 +7,7 @@ import { styles } from "./variables/index.js"
 import { eventDrivenPoster } from "./blocks/explain/event-driven/testing/poster-sample.js"
 import { observabilityPoster } from "./testing/observability-poster-sample.js"
 import { formats } from "./variables/index.js"
+import { notedDraw } from "./testing/noted-draw.js"
 
 const [wide, standard] = formats
 const measure = doom.measureWith({})
@@ -47,9 +48,13 @@ describe.each(posters)("%s poster", (name, sample) => {
   it("keeps the slide for the default sample and picks the poster in auto beyond the slide caps", () => {
     expect(formOf(laid(name, {}))).toBeUndefined()
     expect(formOf(laid(name, { ...sample, size: "auto" }))).toBe("poster")
-    expect(() => block(name, { ...sample, size: "slide" }, { theme: styles[0]!.theme, size: wide!.size })).toThrow(
-      "use auto or poster",
-    )
+    const small = notedDraw(name, { ...sample, size: "slide" })
+    expect(small.notes).toContainEqual({
+      field: "elements",
+      code: "block-count",
+      note: expect.stringContaining("Use size auto or poster"),
+    })
+    expect(small.refused).toMatch(/^elements: .*need \d+ px more height/)
   })
 
   it("rebuilds in another style exactly as a fresh placement draws it", () => {
@@ -94,17 +99,28 @@ describe.each(posters)("%s poster", (name, sample) => {
 })
 
 describe("event-driven", () => {
-  const deck = { theme: styles[0]!.theme, size: wide!.size }
   const sample = eventDrivenPoster as Sample & Readonly<Record<string, unknown>>
 
-  it("refuses a flow without named subscriptions and names queue-workers and hub-and-spoke", () => {
+  it("notes a flow without named subscriptions and names queue-workers and hub-and-spoke", () => {
     const elements = sample.elements.map((part) => (part.type === "Subscription" ? { ...part, type: "Queue" } : part))
-    expect(() => block("event-driven", { ...sample, elements }, deck)).toThrow(/use queue-workers.*hub-and-spoke/)
+    const drawn = notedDraw("event-driven", { ...sample, elements })
+    expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+    expect(drawn.notes).toContainEqual({
+      field: "elements",
+      code: "block-form",
+      note: expect.stringMatching(/type Subscription.*use queue-workers.*hub-and-spoke/),
+    })
   })
 
   it("asks for the event types a topic carries apart from its name", () => {
     const elements = sample.elements.map((part) => (part.type === "Topic" ? { ...part, does: part.name } : part))
-    expect(() => block("event-driven", { ...sample, elements }, deck)).toThrow(/list the event types orders carries/)
+    const drawn = notedDraw("event-driven", { ...sample, elements })
+    expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+    expect(drawn.notes).toContainEqual({
+      field: "elements",
+      code: "block-form",
+      note: expect.stringMatching(/"orders" does not list the event types/),
+    })
   })
 
   it("asks for a fan-out to two independent consumers", () => {
@@ -118,57 +134,55 @@ describe("event-driven", () => {
       technology: "",
       does: "Keeps 7 days",
     }
-    expect(() =>
-      block(
-        "event-driven",
-        {
-          ...sample,
-          elements: [...elements, extra],
-          links: [...links, { from: "orders", to: "audit-sub", says: "Order events", over: "copy" }],
-        },
-        deck,
-      ),
-    ).toThrow(/link audit-sub to the consumer/)
-    expect(() =>
-      block(
-        "event-driven",
-        {
-          ...sample,
-          elements: [...elements, extra, { ...elements.at(-1)!, name: "Audit" }],
-          links: [
-            ...links,
-            { from: "orders", to: "audit-sub", says: "Order events", over: "copy" },
-            { from: "audit-sub", to: "Shipping", says: "Order events", over: "pull" },
-          ],
-        },
-        deck,
-      ),
-    ).toThrow(/fan one topic out through two subscriptions to two independent consumers/)
+    const copy = { from: "orders", to: "audit-sub", says: "Order events", over: "copy" }
+    const loose = notedDraw("event-driven", {
+      ...sample,
+      elements: [...elements, extra],
+      links: [...links, copy],
+    })
+    expect(loose).toMatchObject({ refused: undefined, problems: [] })
+    expect(loose.notes).toContainEqual(
+      expect.objectContaining({ field: "links", note: expect.stringContaining('"audit-sub" delivers to nothing') }),
+    )
+    const shared = notedDraw("event-driven", {
+      ...sample,
+      elements: [...elements, extra, { ...elements.at(-1)!, name: "Audit" }],
+      links: [...links, copy, { from: "audit-sub", to: "Shipping", says: "Order events", over: "pull" }],
+    })
+    expect(shared).toMatchObject({ refused: undefined, problems: [] })
+    expect(shared.notes).toContainEqual({
+      field: "links",
+      code: "block-form",
+      note: expect.stringContaining("two subscriptions to two independent consumers"),
+    })
   })
 })
 
 describe("observability-pipeline", () => {
-  const deck = { theme: styles[0]!.theme, size: wide!.size }
   const sample = observabilityPoster as Sample & Readonly<Record<string, unknown>>
+  const noteOf = (changed: object) => {
+    const drawn = notedDraw("observability-pipeline", { ...sample, ...changed })
+    expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+    expect(drawn.notes).toHaveLength(1)
+    return drawn.notes[0]!.note
+  }
 
-  it("refuses a chain without the three signal lanes and names data-pipeline", () => {
+  it("notes a chain without the three signal lanes and names data-pipeline", () => {
     const elements = sample.elements.map((part) => (part.lane === "Traces" ? { ...part, lane: "Metrics" } : part))
-    expect(() => block("observability-pipeline", { ...sample, elements }, deck)).toThrow(
-      /Traces has no part\. For one undifferentiated collection-and-storage chain, use data-pipeline/,
+    expect(noteOf({ elements })).toMatch(
+      /lane named Traces.*For one undifferentiated collection-and-storage chain, use data-pipeline/,
     )
   })
 
   it("asks for a dashboard linked from the backend it reads", () => {
     const elements = sample.elements.map((part) => (part.type === "Dashboard" ? { ...part, type: "Report" } : part))
-    expect(() => block("observability-pipeline", { ...sample, elements }, deck)).toThrow(/add a dashboard/)
+    expect(noteOf({ elements })).toMatch(/Add a dashboard/)
   })
 
   it("asks for an alert rule that names its destination", () => {
     const elements = sample.elements.map((part) => (part.type === "Alert rule" ? { ...part, does: "" } : part))
     const links = sample.links.filter(({ from }) => from !== "Grafana")
-    expect(() => block("observability-pipeline", { ...sample, elements, links }, deck)).toThrow(
-      /name the destination it notifies/,
-    )
+    expect(noteOf({ elements, links })).toMatch(/name the destination it notifies/)
   })
 
   it("draws names only on a 4:3 slide, with no brackets and no detail lines", () => {

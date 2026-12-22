@@ -47,5 +47,5 @@ export const gitGraph: Scenario = {
         commit.id === "4b1e9d0" ? { ...commit, parents: "77c2a05" } : commit,
       ),
     }),
-  reason: "tool",
+  reason: "landed",
 }

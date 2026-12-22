@@ -1,7 +1,24 @@
-import { BlockPropertyError, choice, counts, filled, items, quote, names } from "../../../tree/index.js"
+import {
+  pastMost,
+  BlockPropertyError,
+  choice,
+  counts,
+  filled,
+  items,
+  quote,
+  names,
+  advise,
+} from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { stageLayout, stageSlide, pathLights, stageFills, stagePosterFills } from "../../../families/pipelines/index.js"
+import {
+  pathRead,
+  stageLayout,
+  stageSlide,
+  pathLights,
+  stageFills,
+  stagePosterFills,
+} from "../../../families/pipelines/index.js"
 import { stagePosterPage } from "../../../families/pipelines/index.js"
 import type { ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
@@ -68,6 +85,7 @@ const links = [
 const refuse = (field: string, note: string): never => {
   throw new BlockPropertyError(field, `data-pipeline: ${note}`)
 }
+const wish = (field: string, note: string) => advise(field, "block-form", note)
 
 const slide = counts({ stages: 4, across: 3, elements: 12, links: 16 })
 const poster = counts({ stages: 5, across: 4, elements: 20, links: 24, zones: 8 })
@@ -113,15 +131,17 @@ function lineage(elements: readonly ZonePart[], flows: readonly ZoneLink[]) {
   const jobs = elements.filter(transform)
   const datasets = new Set(stores.map(({ name }) => name.trim()))
   if (datasets.size < 2 || jobs.length === 0 || [...stages.values()].filter((count) => count > 1).length < 2)
-    refuse(
+    wish(
       "elements",
-      "show several parts per stage, with named datasets apart from transform jobs. For a single source-to-destination route or no named datasets, use pipeline",
+      "lineage reads best with several parts per stage and named datasets (type Dataset) apart from transform jobs (type Job). Add them, or use pipeline for a single source-to-destination route.",
     )
   for (const { name, does } of jobs) {
-    if (does.trim() === "") refuse("elements", `name the schema or quality operation performed by ${name}`)
+    if (does.trim() === "")
+      wish("elements", `${quote(name)} does not say what it does. Name its schema or quality operation in does.`)
     const reads = flows.some(({ from, to }) => to.trim() === name.trim() && datasets.has(from.trim()))
     const writes = flows.some(({ from, to }) => from.trim() === name.trim() && datasets.has(to.trim()))
-    if (!reads || !writes) refuse("links", `connect ${name} to a named input and output dataset to show lineage`)
+    if (!reads || !writes)
+      wish("links", `${quote(name)} does not join an input dataset to an output dataset. Link both to show lineage.`)
   }
 }
 
@@ -142,8 +162,6 @@ function system(
   title = "",
 ) {
   const most = kit.number("{sizing.dataPipeline.stages}")
-  if (new Set(elements.map(({ layer }) => layer.trim())).size > most)
-    refuse("elements", `this format holds up to ${String(most)} stages. Split it across slides`)
   lineage(elements, flows)
   return stageLayout(
     {
@@ -178,15 +196,13 @@ function posterOf(
   kit: Kit,
 ) {
   const cut = split(elements)
-  if (!fits({ size: "poster", elements, links }, poster))
-    cut(
-      "size",
-      `the poster fits up to ${String(poster.stages)} stages, ${String(poster.across)} parts in a stage and ${String(poster.elements)} parts`,
-    )
+  const told = { reads: "a poster", fix: "Split it by stage or by dataset family, one drawing each." }
+  pastMost("elements", elements.length, poster.elements, { things: "parts", ...told })
+  pastMost("links", links.length, poster.links, { things: "links", ...told })
   const zones =
     new Set(elements.map(({ layer }) => layer.trim())).size +
     new Set(elements.flatMap(({ lane }) => (lane?.trim() ? [lane.trim()] : []))).size
-  if (zones > poster.zones) cut("elements", `the poster fits up to ${String(poster.zones)} stages and lanes together`)
+  pastMost("elements", zones, poster.zones, { things: "stages and lanes together", ...told })
   return stagePosterPage(
     {
       name: "Data pipeline",
@@ -223,7 +239,7 @@ export const dataPipeline = defineBlock({
   props: {
     size: choice(sizes, "auto"),
     title: filled("Tax events enrich point-of-sale orders"),
-    path: names(["orders_raw", "tax_raw", "Order schema", "orders_clean"], { min: 0, max: 6 }),
+    path: names(["orders_raw", "tax_raw", "Order schema", "orders_clean"], { min: 0, max: 6, deferMax: true }),
     elements: items(
       ["name", "layer", "type", "technology", "does"],
       parts,
@@ -235,12 +251,15 @@ export const dataPipeline = defineBlock({
   variants: [],
   advice: "Shorten a link label or split the flow by stage or dataset family.",
   build: (input, kit, _form, width) => {
+    pathRead(input.path)
     const { title, elements, links } = input
     if (formOf(input) === "poster") {
       lineage(elements, links)
       return posterOf({ title, elements, links, path: input.path }, kit)
     }
-    if (!fits(input, slide)) refuse("size", "use auto or poster for a larger flow")
+    const told = { reads: "a slide", fix: "Use size auto or poster for a larger flow." }
+    pastMost("elements", elements.length, slide.elements, { things: "parts", ...told })
+    pastMost("links", links.length, slide.links, { things: "links", ...told })
     const body = kit.number("{layout.region.body.w}")
     const w = Math.min(body, Math.max(kit.number("{sizing.dataPipeline.minimum.w}"), width ?? body))
     const child = system(elements, links, w, kit, input.path, title)

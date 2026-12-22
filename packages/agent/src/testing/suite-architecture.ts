@@ -377,7 +377,7 @@ export const architectureScenarios: readonly Scenario[] = [
       Math.max(...iconsIn(end, "aws").map(({ node }) => depthOf(end, node.id, serverless.zones))) >= 3 &&
       ["Sends orders via HTTPS", "HTTP", "SQL"].every((label) => labels(end).includes(label)),
     wrong: (slide) => blockScript(slide, "Orders run on Lambda behind one load balancer", { ...serverless, zones: [] }),
-    reason: "tool",
+    reason: "landed",
   },
   {
     id: "architecture-incident-path",

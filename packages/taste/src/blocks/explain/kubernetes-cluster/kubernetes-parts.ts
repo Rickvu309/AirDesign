@@ -1,5 +1,14 @@
 import type { Item } from "../../../tree/index.js"
-import { type Child, drawBlock, noPadding, originBox, quote, type TemplateNode } from "../../../tree/index.js"
+import {
+  pastMost,
+  type Child,
+  drawBlock,
+  noPadding,
+  originBox,
+  quote,
+  type TemplateNode,
+  advise,
+} from "../../../tree/index.js"
 import { type Kit, textLayer } from "../../../parts/index.js"
 import { iconBeside } from "../../../families/labels/index.js"
 import { beside } from "../../../families/services/index.js"
@@ -76,7 +85,11 @@ export function clusterParts(
     )
   const missing = needed.filter(({ pattern }) => !named.some((role) => pattern.test(role)))
   if (missing.length > 0)
-    refuse("roles", `name ${missing.map(({ role }) => role).join(", ")} among the control-plane roles`)
+    advise(
+      "roles",
+      "block-form",
+      `the control plane leaves out ${missing.map(({ role }) => role).join(", ")}. Name every role it runs.`,
+    )
   const repeated = twice([
     ...named,
     ...given.map(({ name }) => name.trim()),
@@ -85,15 +98,11 @@ export function clusterParts(
   if (repeated !== undefined) refuse("workloads", `two parts are named ${quote(repeated)}; give each its own name`)
   const pools = [...new Set(workloads.map(({ pool }) => pool.trim()))]
   if (pools.includes("")) refuse("workloads", "give every workload the node group it runs on in pool")
-  if (pools.length > limits.pools)
-    refuse("workloads", `this form takes up to ${String(limits.pools)} node groups, not ${String(pools.length)}`)
+  const told = { reads: "this form", fix: "Split the cluster by namespace." }
+  pastMost("workloads", pools.length, limits.pools, { things: "node groups", ...told })
   const namespaces = [...new Set([...given, ...workloads].map(({ namespace }) => namespace.trim()))]
   if (namespaces.includes("")) refuse("workloads", "give every workload and Service its namespace")
-  if (namespaces.length > limits.namespaces)
-    refuse(
-      "workloads",
-      `this form takes up to ${String(limits.namespaces)} namespaces, not ${String(namespaces.length)}`,
-    )
+  pastMost("workloads", namespaces.length, limits.namespaces, { things: "namespaces", ...told })
   if (slide && pools.length * namespaces.length > 2)
     refuse(
       "size",

@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Item, items, keysOf, counts, quote } from "../../../tree/index.js"
+import { advise, BlockPropertyError, type Item, items, keysOf, counts, quote } from "../../../tree/index.js"
 import { type Child, originBox, plotFrame, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -67,6 +67,19 @@ const trio = (kit: Kit): Layout => {
   }
 }
 
+function roomAt({ centres }: Layout, [x, y]: Spot, inside: readonly number[], tall: number): number {
+  const edges = [y - tall / 2, y + tall / 2].flatMap((line) =>
+    centres.flatMap(([across, down], place) => {
+      const reach = 1 - (2 * (line - down)) ** 2
+      if (reach <= 0) return inside.includes(place) ? [0] : []
+      const half = Math.sqrt(reach) / 2
+      if (inside.includes(place)) return [half - Math.abs(x - across)]
+      return [Math.abs(x - across) - half]
+    }),
+  )
+  return 2 * Math.max(0, Math.min(...edges))
+}
+
 type Set = Item<"name">
 type Zone = Item<"in" | "says">
 
@@ -114,13 +127,33 @@ export const venn = defineBlock({
     named.forEach((name, place) => {
       if (name === "") refuse("sets", "name every set")
       if (named.indexOf(name) !== place) refuse("sets", `two sets are named ${quote(name)}; name each set once`)
-      if (name.length > rules.nameChars)
-        refuse(
-          "sets",
-          `${quote(name)} is longer than ${String(rules.nameChars)} characters; name the set in fewer words`,
-        )
     })
     const layout = named.length === rules.most ? trio(kit) : pair(kit, form === "compact")
+    const roomy = (
+      field: string,
+      words: string,
+      most: number,
+      spot: Spot,
+      inside: readonly number[],
+      bold: boolean,
+    ) => {
+      if (words.length <= most) return
+      const size = kit.labelSize(bold ? `**${words}**` : words, "caption")
+      const room = Math.floor(
+        roomAt(layout, spot, inside, size.h / layout.diameter) * layout.diameter - 2 * kit.number("{space.100}"),
+      )
+      if (size.w > room)
+        refuse(
+          field,
+          `${quote(words)} needs ${String(Math.ceil(size.w))} px of width and its zone holds ${String(room)} px; say it in fewer words`,
+        )
+      advise(
+        field,
+        "block-words",
+        `${quote(words)} has ${String(words.length)} characters, and its zone reads best at ${String(most)} or fewer. Say it in fewer words.`,
+      )
+    }
+    named.forEach((name, place) => roomy("sets", name, rules.nameChars, layout.own[place]!, [place], true))
     const said = new Map<string, string>()
     const seen = new Set<string>()
     for (const { in: inside, says } of zones as readonly Zone[]) {
@@ -131,8 +164,7 @@ export const venn = defineBlock({
       const key = places.join("+")
       if (seen.has(key)) refuse("zones", `the zone ${quote(inside)} is described twice`)
       const most = places.length === rules.fewest && named.length === rules.most ? rules.sideChars : rules.zoneChars
-      if (says.trim().length > most)
-        refuse("zones", `${quote(says)} is longer than ${String(most)} characters; say it in fewer words`)
+      roomy("zones", says.trim(), most, layout.shared[key]!, places, named.length === rules.fewest)
       seen.add(key)
       if (says.trim() !== "") said.set(key, says.trim())
     }

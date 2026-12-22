@@ -4,6 +4,7 @@ export {
   buildStageBlock,
   lanesInOrder,
   pathLights,
+  pathRead,
   stageFormOf,
   stageSize,
   stageSlide,

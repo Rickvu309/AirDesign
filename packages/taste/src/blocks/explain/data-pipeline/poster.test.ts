@@ -6,6 +6,7 @@ import { problemRules } from "../../../problem-rules.js"
 import { styles } from "../../../variables/index.js"
 import { dataPipelinePoster } from "./testing/poster-sample.js"
 import { formats } from "../../../variables/index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const [wide, standard] = formats
 const measure = doom.measureWith({})
@@ -161,15 +162,18 @@ describe("data-pipeline poster", () => {
   it("keeps the slide for the default sample and picks the poster in auto beyond the slide caps", () => {
     const slide = laid({})
     expect(doom.propOf(doom.childrenOf(slide.grown.doom, slide.slide)[0]!, "origin")?.form).toBeUndefined()
-    expect(() =>
-      block("data-pipeline", { ...poster, size: "slide" }, { theme: styles[0]!.theme, size: wide!.size }),
-    ).toThrow("use auto or poster")
+    const small = notedDraw("data-pipeline", { ...poster, size: "slide" })
+    expect(small.notes).toContainEqual(expect.objectContaining({ note: expect.stringContaining("auto or poster") }))
+    expect(small.refused).toMatch(/^elements: .*need \d+ px/)
     const forced = laid({ size: "poster" })
     expect(doom.propOf(doom.childrenOf(forced.grown.doom, forced.slide)[0]!, "origin")?.form).toBe("poster")
   })
 
-  it("refuses a system larger than the poster and says to split it by stage or dataset family", () => {
-    const deck = { theme: styles[0]!.theme, size: wide!.size }
+  it("notes a system larger than the poster and refuses it by the px it lacks", () => {
+    const past = expect.objectContaining({
+      code: "block-count",
+      note: expect.stringContaining("Split it by stage or by dataset family"),
+    })
     const sixth = {
       ...poster,
       elements: [
@@ -177,7 +181,9 @@ describe("data-pipeline poster", () => {
         { name: "sales_report", layer: "Reports", type: "Dataset", technology: "Amazon S3", does: "Sales report" },
       ],
     }
-    expect(() => block("data-pipeline", sixth, deck)).toThrow(/split it by stage .* or by dataset family/)
+    const wideFlow = notedDraw("data-pipeline", sixth)
+    expect(wideFlow.notes).toContainEqual(past)
+    expect(wideFlow.refused).toMatch(/^links: .*0 px lane, too narrow for a label/)
     const many = {
       ...poster,
       elements: [
@@ -191,7 +197,9 @@ describe("data-pipeline poster", () => {
         })),
       ],
     }
-    expect(() => block("data-pipeline", many, deck)).toThrow(/split it by stage .* or by dataset family/)
+    expect(notedDraw("data-pipeline", many).refused).toMatch(
+      /^elements: .*need \d+ px of height.*split it by stage .* or by dataset family/,
+    )
   })
 
   it("rebuilds in another style exactly as a fresh placement draws it", () => {

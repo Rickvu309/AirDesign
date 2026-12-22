@@ -1,4 +1,4 @@
-import { counts, filled, items, names as nameList, type Item, quote } from "../../../tree/index.js"
+import { pastMost, counts, filled, items, names as nameList, type Item, quote, advise } from "../../../tree/index.js"
 import type { LayoutFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -11,6 +11,8 @@ const slide = counts({ branches: 6, tracks: 4, commits: 12, parents: 3, tags: 3,
 const alternative = "Use timeline for dated events on one axis."
 const split = "Split a longer history into excerpts that share a named commit"
 const { refuse, named } = networkRules("git-graph", `${alternative} ${split}`)
+const told = { reads: "one history", fix: `${split}.` }
+const wish = (field: string, note: string) => advise(field, "block-form", note)
 const hex = /^[0-9a-f]{4,40}$/u
 const refName = /^[^\s~^:?*[\\]+$/u
 const fixed = { w: "fixed", h: "fixed" } as const
@@ -75,7 +77,11 @@ function historyOf({ branches, commits: rawCommits, tags }: Props) {
         return known ?? refuse("commits", `list parent ${quote(parent)} before ${quote(label(id))}`)
       })
     if (new Set(parents).size !== parents.length) refuse("commits", `name each parent of ${quote(label(id))} once`)
-    if (parents.length > slide.parents) refuse("commits", `give ${quote(label(id))} at most three parents`)
+    pastMost("commits", parents.length, slide.parents, {
+      things: `parents of ${quote(label(id))}`,
+      reads: "one merge",
+      fix: "Merge the branches one after another.",
+    })
     if (!tracks.has(branch)) tracks.set(branch, tracks.size)
     const track = [...names.keys()].indexOf(branch)
     const previous = commits.findLast((commit) => commit.track === track)
@@ -93,12 +99,15 @@ function historyOf({ branches, commits: rawCommits, tags }: Props) {
     ids.set(id, id)
     ids.set(label(id), id)
   }
-  if (tracks.size > slide.tracks) refuse("branches", `draw at most ${String(slide.tracks)} branch tracks. ${split}`)
+  pastMost("branches", branches.length, slide.branches, { things: "branches", ...told })
+  pastMost("branches", tracks.size, slide.tracks, { things: "branch tracks", ...told })
+  pastMost("commits", commits.length, slide.commits, { things: "commits", ...told })
+  pastMost("tags", tags.length, slide.tags, { things: "tags", ...told })
   const forks = commits.some(
     ({ track, parents }) => parents[0] !== undefined && byLabel(commits, parents[0]).track !== track,
   )
   if (!forks || !commits.some(({ parents }) => parents.length > 1))
-    refuse("commits", "show ordered parents with a branch fork and a merge commit with two or more parents")
+    wish("commits", `the history shows no fork, or no merge commit with two or more parents. Add both. ${alternative}`)
   const commitOf = (field: string, ref: string, what: string) => {
     const found = ids.get(ref.trim().toLowerCase())
     return found === undefined ? refuse(field, `point ${what} at a listed commit, not ${quote(ref)}`) : label(found)
@@ -121,7 +130,11 @@ function historyOf({ branches, commits: rawCommits, tags }: Props) {
     }),
     ...tips.map(({ name, commit }): Pointer => ({ name, commit, kind: own(name, commit) ? "flag" : "tip" })),
   ]
-  if (tips.length === 0) refuse("branches", "point at least one branch tip at its commit")
+  if (tips.length === 0)
+    wish(
+      "branches",
+      "no branch points at a commit. Set the tip of at least one branch so the reader sees where it stands.",
+    )
   if (new Set(tags.map(({ name }) => name.trim())).size !== tags.length) refuse("tags", "give each tag once")
   return { names: [...names.keys()], commits, pointers }
 }
@@ -199,8 +212,7 @@ function layoutOf(props: Props, kit: Kit): Placed & { readonly branchNames: read
           ),
         )
   if (typeof placed === "string") return refuse("commits", placed)
-  if (placed.columns > kit.number("{sizing.gitGraph.columns}"))
-    refuse("commits", `use at most ${String(kit.number("{sizing.gitGraph.columns}"))} ancestry columns. ${split}`)
+  pastMost("commits", placed.columns, kit.number("{sizing.gitGraph.columns}"), { things: "ancestry columns", ...told })
   return { ...placed, branchNames: history.names }
 }
 
@@ -216,12 +228,24 @@ export const gitGraph = defineBlock({
   minimum: { w: "{sizing.gitGraph.room}", h: "{sizing.gitGraph.minimum.h}" },
   props: {
     heading: filled("hotfix/refunds reached main via v26.12.1; feature/carts has not merged"),
-    branches: items(["name"], sample.branches, { min: 2, max: slide.branches }, ["tip"], split),
-    commits: items(["id", "branch"], sample.commits, { min: 3, max: slide.commits }, ["parents"], alternative),
-    tags: items(["name", "commit"], sample.tags, { min: 0, max: slide.tags }),
+    branches: items(
+      ["name"],
+      sample.branches,
+      { min: 2, max: slide.branches, deferMax: true, least: 1 },
+      ["tip"],
+      split,
+    ),
+    commits: items(
+      ["id", "branch"],
+      sample.commits,
+      { min: 3, max: slide.commits, deferMax: true, least: 2 },
+      ["parents"],
+      alternative,
+    ),
+    tags: items(["name", "commit"], sample.tags, { min: 0, max: slide.tags, deferMax: true }),
     path: nameList(
       ["c41e9b0", "e2b7a19", "9b3d6f2"],
-      { min: 0, max: slide.commits },
+      { min: 0, max: slide.commits, deferMax: true },
       "commit IDs along the parent route to light, or none",
     ),
   },

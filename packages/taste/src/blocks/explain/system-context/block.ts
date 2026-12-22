@@ -1,4 +1,4 @@
-import { choice, filled, items, names, text, counts, quote } from "../../../tree/index.js"
+import { choice, filled, items, names, text, counts, quote, advise } from "../../../tree/index.js"
 import { type Child, columnFrame, gridFrame, originBox } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -84,7 +84,7 @@ export const systemContext = defineBlock({
           interaction: "Records\nreturns",
         },
       ],
-      { min: 2, max: limits.wide },
+      { min: 2, max: limits.wide, least: 1 },
       ["icon"],
       advice,
     ),
@@ -107,9 +107,20 @@ export const systemContext = defineBlock({
         refuse("neighbours", `set the direction for ${quote(name)} to in or out`)
       if (!filled("").accepts(does)) refuse("neighbours", `give ${quote(name)} a short description`)
       const label = interaction.trim()
-      if (label.split(/\s+/).length < limits.words || /^uses[.!]?$/iu.test(label))
-        refuse("neighbours", `state the intent of the relationship with ${quote(name)} in a specific action`)
+      if (label === "") refuse("neighbours", `say what passes between the system and ${quote(name)} in interaction`)
+      if (label.split(/\s+/).length < limits.words)
+        advise(
+          "neighbours",
+          "block-form",
+          `one word leaves the relationship with ${quote(name)} unclear. State its intent in a specific action, such as "Sends receipts".`,
+        )
     }
+    if (neighbours.length < 2)
+      advise(
+        "neighbours",
+        "block-count",
+        "one neighbour shows little context. A system context reads best with two to six.",
+      )
     const lit = new Set(
       routeOf(
         path,

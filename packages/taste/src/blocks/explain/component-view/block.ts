@@ -1,4 +1,4 @@
-import { BlockPropertyError, counts, filled, type Item, items, names, quote } from "../../../tree/index.js"
+import { pastMost, BlockPropertyError, counts, filled, type Item, items, names, quote } from "../../../tree/index.js"
 import type { LayoutFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -24,6 +24,7 @@ type ComponentInput = {
 
 const limits = counts({ elements: 10, people: 2, side: 3, links: 12, denseComponents: 4 })
 const split = "Split a busy container into component views by responsibility."
+const reads = "a component view"
 const neighbours =
   "Use container-view for the containers of a whole system. Open one container in each view and make a separate component view for every other container."
 const refuse = (field: string, note: string): never => {
@@ -45,9 +46,9 @@ function scope({ parts, zones, links }: ComponentInput, kit: Kit) {
     refuse("zones", `Name the technology of ${quote(container)} or write "Technology undecided".`)
   const inside = parts.filter(({ layer }) => layer.trim() === container)
   const many = kit.number("{sizing.componentView.across.many}")
-  const most = many * 2
-  if (inside.length < 2 || inside.length > most)
-    refuse("elements", `Put 2 to ${String(most)} components in ${quote(container)}. ${split}`)
+  if (inside.length < 2) refuse("elements", `Put two or more components in ${quote(container)}. ${neighbours}`)
+  pastMost("elements", inside.length, many * 2, { things: "components", reads, fix: split })
+  pastMost("links", links.length, limits.links, { things: "links", reads, fix: split })
   for (const part of inside) {
     const { name, technology } = part
     if (!isComponent(part)) refuse("elements", `${quote(name)} must be a component, such as "Component". ${neighbours}`)
@@ -57,9 +58,12 @@ function scope({ parts, zones, links }: ComponentInput, kit: Kit) {
   const kept = new Set(inside.map(({ name }) => name.trim()))
   const outside = parts.filter(({ layer }) => layer.trim() !== container)
   const people = outside.filter(isPerson)
-  if (people.length > limits.people) refuse("elements", `Use up to two people above the container. ${split}`)
-  if (outside.length - people.length > limits.side)
-    refuse("elements", `Use up to three neighbouring containers and software systems. ${split}`)
+  pastMost("elements", people.length, limits.people, { things: "people", reads, fix: split })
+  pastMost("elements", outside.length - people.length, limits.side, {
+    things: "neighbouring containers and software systems",
+    reads,
+    fix: split,
+  })
   const outsiders = new Set(outside.map(({ name }) => name.trim()))
   const inner = (name: string) => kept.has(name.trim())
   const crossing = links.filter(({ from, to }) => inner(from) !== inner(to))
@@ -309,7 +313,7 @@ export const componentView = defineBlock({
           icon: "tech/postgresql",
         },
       ],
-      { min: 2, max: limits.elements },
+      { min: 2, max: limits.elements, deferMax: true },
       ["icon", "provides", "requires"],
       `Use the container name as each component's layer. Leave layer empty for outsiders. ${neighbours}`,
     ),
@@ -327,11 +331,11 @@ export const componentView = defineBlock({
           over: "SQL",
         },
       ],
-      { min: 1, max: limits.links },
+      { min: 1, max: limits.links, deferMax: true },
       ["protocolMeaning"],
       "Name the action in says and the protocol in over. Use protocolMeaning to explain a protocol under the diagram.",
     ),
-    path: names(["Stock check", "Price rules", "Order store"], { min: 0, max: limits.links + 1 }),
+    path: names(["Stock check", "Price rules", "Order store"], { min: 0, max: limits.links + 1, deferMax: true }),
   },
   fitWidth: true,
   fitHeight: true,

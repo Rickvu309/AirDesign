@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { expect, it } from "vitest"
 
 import { block, formats, lineProblems, problemRules, styles } from "../../../index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const estimate = doom.measureWith({})
 const example = {
@@ -63,10 +64,27 @@ it("draws the subject and goals and points dashed open arrows in UML direction",
   expect(named("Notation key")).toBeUndefined()
 })
 
-it("requires actor goals and both UML relationships with at least three use cases", () => {
-  expect(() => draw({ ...example, relations: example.relations.slice(0, 1) })).toThrow(/«include» and «extend»/)
-  expect(() => draw({ ...example, cases: example.cases.slice(0, 2) })).toThrow(/system-context.*sequence-diagram/)
-  expect(() => draw({ ...example, associations: [] })).toThrow(/system-context.*sequence-diagram/)
+it("notes a missing UML relationship, a loose goal and an idle actor, and keeps the sample to its own subject", () => {
+  expect(notedDraw("use-case", {}).notes).toEqual([])
+  const one = notedDraw("use-case", {
+    ...example,
+    cases: example.cases.slice(0, 2),
+    relations: example.relations.slice(0, 1),
+  })
+  expect(one).toMatchObject({ refused: undefined, problems: [] })
+  expect(one.notes).toEqual([
+    {
+      field: "relations",
+      code: "block-form",
+      note: expect.stringMatching(/«include» and «extend».*system-context.*sequence-diagram/),
+    },
+  ])
+  const loose = notedDraw("use-case", { ...example, associations: [] })
+  expect(loose).toMatchObject({ refused: undefined, problems: [] })
+  expect(loose.notes.map(({ field, code }) => [field, code])).toEqual([
+    ["associations", "block-form"],
+    ["cases", "block-form"],
+  ])
   expect(() => draw({ subject: "Systems and neighbours" })).toThrow(/system-context.*sequence-diagram/)
   expect(() =>
     draw({
@@ -167,3 +185,24 @@ it.each(styles.map(({ id, theme }) => ({ id, theme })))(
     expect(whole.h).toBeGreaterThanOrEqual(room.h - 16)
   },
 )
+
+it("notes a seventh goal, refuses it in px and refuses a ninth it cannot search", () => {
+  const goals = (count: number) => {
+    const cases = Array.from({ length: count }, (_, at) => ({ name: `Goal ${String(at + 1)}` }))
+    const half = Math.ceil(count / 2)
+    return {
+      ...example,
+      cases,
+      associations: cases.slice(0, half).map(({ name }) => ({ actor: "Account holder", goal: name })),
+      relations: cases.slice(half).map(({ name }, at) => ({ from: name, to: cases[at]!.name, kind: "extend" })),
+    }
+  }
+  const seven = notedDraw("use-case", goals(7))
+  expect(seven.notes).toContainEqual({
+    field: "cases",
+    code: "block-count",
+    note: expect.stringContaining("7 use cases are more than the 6"),
+  })
+  expect(seven.refused).toMatch(/^box: .*px of height/)
+  expect(notedDraw("use-case", goals(9)).refused).toMatch(/^cases: .*up to 8 use cases/)
+})

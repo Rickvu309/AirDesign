@@ -1,4 +1,6 @@
 import {
+  pastMost,
+  advise,
   itemOrder,
   type ListMarker,
   BlockPropertyError,
@@ -36,11 +38,23 @@ function checked(categories: readonly Category[]) {
     if (name === "") refuse("name every category")
     if (named.indexOf(name) !== at) refuse(`two categories are named ${quote(name)}; give each bone its own category`)
   })
+  if (categories.length < rules.fewest)
+    advise(
+      "categories",
+      "block-count",
+      `${String(categories.length)} categories make a thin fishbone; it reads best with ${String(rules.fewest)} to ${String(rules.most)}. Add a category, or argue from the causes to the result with a cause and effect block.`,
+    )
+  pastMost("categories", categories.length, rules.most, {
+    things: "categories",
+    reads: "a fishbone",
+    fix: "Merge neighbouring categories, or split the effect into two diagrams.",
+  })
   for (const category of categories)
-    if (causesOf(category).length > rules.causes)
-      refuse(
-        `${quote(category.name)} holds ${String(causesOf(category).length)} causes; keep the ${String(rules.causes)} that matter most and move the rest to a note or a table under the diagram`,
-      )
+    pastMost("categories", causesOf(category).length, rules.causes, {
+      things: `causes in ${quote(category.name)}`,
+      reads: "a category",
+      fix: "Keep the ones that matter most and move the rest to a note or a table.",
+    })
   return categories
 }
 
@@ -62,7 +76,7 @@ function bone(
     `Causes: ${key}`,
     {
       sizing: { w: "fill", h: "hug" },
-      gap: said.length === rules.causes ? "{space.050}" : "{space.100}",
+      gap: said.length >= rules.causes ? "{space.050}" : "{space.100}",
     },
     causes.map((cause, at) =>
       said.length === 0
@@ -132,7 +146,7 @@ export const fishbone = defineBlock({
         { name: "Systems", causes: "Four-hour lag in stock counts\nLabel printer outages" },
         { name: "Carriers", causes: "Missed collection slots\nFull rural routes" },
       ],
-      { min: rules.fewest, max: rules.most },
+      { min: rules.fewest, max: rules.most, deferMax: true, least: 2 },
       [],
       "With two categories, argue from the causes to the result with a cause and effect block; past six, merge neighbouring categories or split the effect into two diagrams",
     ),
@@ -150,7 +164,7 @@ export const fishbone = defineBlock({
     const room = width ?? kit.number("{layout.region.body.w}")
     const compact =
       room < kit.number("{layout.region.fishbone.compactBelow}") ||
-      given.some((category) => causesOf(category).length === rules.causes)
+      given.some((category) => causesOf(category).length >= rules.causes)
     const ribRoom = compact ? 0 : kit.number("{layout.region.fishbone.ribRoom}")
     const joints = Array.from({ length: across }, (_, column) =>
       rowFrame(

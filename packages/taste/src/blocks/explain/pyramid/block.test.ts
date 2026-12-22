@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, blocks, formats, problemRules, style, styles, variablesOf } from "../../../index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const estimate = doom.measureWith({})
 const { minimum } = blocks().find(({ name }) => name === "pyramid")!
@@ -151,20 +152,7 @@ describe("the pyramid", () => {
     expect(tight.message).toContain("every tier deepens by the same amount")
   })
 
-  it("refuses two tiers, eight tiers, a missing order and a repeated name with the card's advice", () => {
-    const two = refusal({
-      tiers: [
-        { name: "Leaders", caption: "" },
-        { name: "Staff", caption: "" },
-      ],
-    })
-    expect(two.field).toBe("tiers")
-    expect(two.message).toContain("use comparison")
-    const eight = refusal({
-      tiers: Array.from({ length: 8 }, (_, at) => ({ name: `Level ${String(at + 1)}`, caption: "" })),
-    })
-    expect(eight.field).toBe("tiers")
-    expect(eight.message).toContain("ranked list")
+  it("refuses a missing order and a repeated name with the card's advice", () => {
     const silent = refusal({ order: " " })
     expect(silent.field).toBe("order")
     const twice = refusal({
@@ -176,4 +164,30 @@ describe("the pyramid", () => {
     })
     expect(twice.message).toContain(`"Gold"`)
   })
+})
+
+it.each([
+  [
+    "two tiers",
+    { tiers: Array.from({ length: 2 }, (_, at) => ({ name: `Item ${String(at + 1)}`, caption: "About 200" })) },
+    { field: "tiers", code: "block-count", note: /a pair.* use a comparison/ },
+  ],
+  [
+    "an eighth tier",
+    { tiers: Array.from({ length: 8 }, (_, at) => ({ name: `Item ${String(at + 1)}`, caption: "About 200" })) },
+    { field: "tiers", code: "block-count", note: /8 tiers are more than the 7 .* ranked list/ },
+  ],
+])("notes %s and still draws it", (_, props, note) => {
+  const drawn = notedDraw("pyramid", props)
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+  expect(drawn.notes).toContainEqual({ ...note, note: expect.stringMatching(note.note) })
+})
+
+it("keeps its sample free of notes and refuses by measure what does not fit", () => {
+  expect(notedDraw("pyramid", {}).notes).toEqual([])
+  expect(
+    notedDraw("pyramid", {
+      tiers: Array.from({ length: 30 }, (_, at) => ({ name: `Item ${String(at + 1)}`, caption: "About 200" })),
+    }).refused,
+  ).toMatch(/^(box|tiers): /)
 })

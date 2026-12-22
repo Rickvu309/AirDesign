@@ -2,6 +2,7 @@ import { expect, it } from "vitest"
 import { block, formats, styles } from "../../../index.js"
 import { layersOf } from "../../../testing/layers.js"
 import { logicModel } from "./testing/measure.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const theme = styles[0]!.theme
 const format = formats[1]!
@@ -17,7 +18,7 @@ it("draws four or five linked roles and labels both groups", () => {
   expect(layers.find(({ name }) => name === "Intended results")?.chars).toBe("Intended results")
 })
 
-it("leaves missing results visible and refuses more than four entries per stage", () => {
+it("leaves missing results visible", () => {
   const props = {
     inputs: ["Funds"],
     activities: ["Visit homes"],
@@ -29,9 +30,6 @@ it("leaves missing results visible and refuses more than four entries per stage"
   expect(() => block("logic-model", props, deck)).not.toThrow()
   const model = block("logic-model", props, deck)
   expect(JSON.stringify(model)).toContain("Outcome to define")
-  expect(() => block("logic-model", { ...props, outcomes: ["One", "Two", "Three", "Four", "Five"] }, deck)).toThrow(
-    /one model per programme/i,
-  )
 })
 
 it.each(styles)("draws four entries per stage, a long entry and an assumption in $id", ({ theme }) => {
@@ -49,4 +47,23 @@ it.each(styles)("draws four entries per stage, a long entry and an assumption in
       { ...deck, theme, room: { w: 1210, h: 560 } },
     ),
   ).not.toThrow()
+})
+
+it.each([
+  [
+    "a fifth entry",
+    { outputs: Array.from({ length: 5 }, (_, at) => `Output ${String(at + 1)}`) },
+    { field: "outputs", code: "block-count", note: /5 entries are more than the 4 Outputs reads/ },
+  ],
+])("notes %s and still draws it", (_, props, note) => {
+  const drawn = notedDraw("logic-model", props)
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+  expect(drawn.notes).toContainEqual({ ...note, note: expect.stringMatching(note.note) })
+})
+
+it("keeps its sample free of notes and refuses by measure what does not fit", () => {
+  expect(notedDraw("logic-model", {}).notes).toEqual([])
+  expect(
+    notedDraw("logic-model", { outputs: Array.from({ length: 20 }, (_, at) => `Output ${String(at + 1)}`) }).refused,
+  ).toMatch(/^box: .*px/)
 })

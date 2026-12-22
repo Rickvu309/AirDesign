@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, styles } from "../../../index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const estimate = doom.measureWith({})
 const { theme } = styles.find(({ id }) => id === "consulting")!
@@ -120,11 +121,6 @@ describe("flowchart", () => {
   const refused = (props: object) => () => block("flowchart", props, { theme, size })
 
   it.each([
-    [
-      "a flow without a decision",
-      { steps: line(["A", "start"], ["B", "step"], ["C", "end"]), branches: [] },
-      /process flow/,
-    ],
     ["a line that does not begin with its start", { ...claims, steps: claims.steps.slice(1) }, /begin the main line/],
     ["a line that does not finish with an end", { ...claims, steps: claims.steps.slice(0, -1) }, /end the main line/],
     ["a decision without its branch", { ...claims, branches: claims.branches.slice(1) }, /exactly one branch/],
@@ -151,4 +147,42 @@ describe("flowchart", () => {
   ])("refuses %s", (_, props, message) => {
     expect(refused(props)).toThrow(message)
   })
+})
+
+const chart = (length: number, decisions: number) => {
+  const kindOf = (at: number) =>
+    at === 0 ? "start" : at === length - 1 ? "end" : at <= decisions ? "decision" : "step"
+  return {
+    steps: Array.from({ length }, (_, at) => ({
+      name: `Do ${String(at)}`,
+      kind: kindOf(at),
+      says: kindOf(at) === "decision" ? "Yes" : "",
+    })),
+    branches: Array.from({ length: decisions }, (_, at) => ({
+      from: `Do ${String(at + 1)}`,
+      says: "No",
+      name: `Stop ${String(at + 1)}`,
+      to: "",
+    })),
+  }
+}
+
+it.each([
+  ["a flow without a decision", chart(4, 0), { field: "steps", code: "block-form", note: /process flow block/ }],
+  [
+    "a seventh step",
+    chart(7, 1),
+    { field: "steps", code: "block-count", note: /7 steps on the main line are more than the 6/ },
+  ],
+  ["a fifth decision", chart(7, 5), { field: "steps", code: "block-count", note: /5 decisions are more than the 4/ }],
+])("notes %s and still draws it", (_, props, note) => {
+  const drawn = notedDraw("flowchart", props)
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+  expect(drawn.notes).toContainEqual({ ...note, note: expect.stringMatching(note.note) })
+})
+
+it("keeps its sample free of notes and refuses by measure what does not fit", () => {
+  expect(notedDraw("flowchart", {}).notes).toEqual([])
+  expect(notedDraw("flowchart", chart(13, 1)).refused).toMatch(/12 is the most/)
+  expect(notedDraw("flowchart", chart(12, 9)).refused).toMatch(/^box: /)
 })

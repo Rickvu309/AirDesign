@@ -3,6 +3,7 @@ import { expect, it } from "vitest"
 
 import { block, formats, styles } from "../../../index.js"
 import { layersOf } from "../../../testing/layers.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const name = "business-model-canvas"
 const format = formats[0]!
@@ -61,9 +62,6 @@ it("keeps all nine areas with explicit gaps and accepts up to three short entrie
   expect(() =>
     draw(Object.fromEntries(properties.map((key) => [key, "First item\nSecond item\nLast entry"]))),
   ).not.toThrow()
-  expect(() => draw({ revenue: "First item\nSecond item\nThird item\nLast entry" })).toThrow(
-    expect.objectContaining({ field: "revenue", message: expect.stringMatching(/paired canvases/) }),
-  )
 })
 
 it("bullets each independent financial entry", () => {
@@ -87,4 +85,21 @@ it.each(styles)("fits three entries with a wrap in a stacked half-bay in $id", (
     const props = { ...entries, activities: "Tune hubs\nOil chains\nInspect fleet bikes" }
     expect(() => block(name, props, { theme, size: format.size, room: { w: 1232, h: 640 } })).not.toThrow()
   }
+})
+
+it.each([
+  [
+    "a fourth entry in an area",
+    { value: "One\nTwo\nThree\nFour" },
+    { field: "value", code: "block-count", note: /4 entries in Value Propositions .* paired canvases/ },
+  ],
+])("notes %s and still draws it", (_, props, note) => {
+  const drawn = notedDraw("business-model-canvas", props)
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+  expect(drawn.notes).toContainEqual({ ...note, note: expect.stringMatching(note.note) })
+})
+
+it("keeps its sample free of notes and refuses by measure what does not fit", () => {
+  expect(notedDraw("business-model-canvas", {}).notes).toEqual([])
+  expect(notedDraw("business-model-canvas", { costs: "One\nTwo\nThree\nFour\nFive" }).refused).toMatch(/^box: .*px/)
 })

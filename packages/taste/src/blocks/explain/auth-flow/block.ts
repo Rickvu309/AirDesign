@@ -1,4 +1,4 @@
-import { counts, filled, items, names, type Item } from "../../../tree/index.js"
+import { pastMost, counts, filled, items, names, type Item } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { checkStepInput, checkSteps, refusal, resolvedPath } from "../../../families/flows/index.js"
 import { tokenRoute } from "./token-route.js"
@@ -182,7 +182,7 @@ export const authFlow = defineBlock({
           icon: "aws/api-gateway",
         },
       ],
-      { min: 2, max: limits.parts },
+      { min: 2, max: limits.parts, deferMax: true },
       ["icon"],
     ),
     zones: items(
@@ -192,7 +192,7 @@ export const authFlow = defineBlock({
         { name: "Storefront", icon: "" },
         { name: "Orders", icon: "" },
       ],
-      { min: 2, max: limits.zones },
+      { min: 2, max: limits.zones, deferMax: true },
       ["within"],
     ),
     links: items(
@@ -202,7 +202,7 @@ export const authFlow = defineBlock({
         { from: "Web shop", to: "Cognito", over: "HTTPS" },
         { from: "Web shop", to: "Orders API", over: "HTTPS" },
       ],
-      { min: 1, max: limits.links },
+      { min: 1, max: limits.links, deferMax: true },
       ["says"],
     ),
     tokens: items(
@@ -242,16 +242,27 @@ export const authFlow = defineBlock({
         { from: "Web shop", to: "Cognito", action: "refresh", token: "refresh-token", does: "Send it to Cognito" },
         { from: "Cognito", to: "Web shop", action: "issue", token: "access-token", does: "Return a replacement" },
       ],
-      { min: 0, max: limits.steps },
+      { min: 0, max: limits.steps, deferMax: true },
       ["action", "token"],
     ),
-    path: names(["Web shop", "Cognito"], { min: 0, max: limits.parts }),
+    path: names(["Web shop", "Cognito"], { min: 0, max: limits.parts, deferMax: true }),
   },
   variants: [],
   advice: "Shorten the step labels or give issuance and refresh their own slides.",
   fitWidth: true,
   fitHeight: true,
   build: ({ title, scenario, parts, steps, links, zones, tokens, path }, kit, _form, roomW, roomH) => {
+    for (const [field, given, most, things] of [
+      ["parts", parts.length, limits.parts, "participants"],
+      ["links", links.length, limits.links, "links"],
+      ["steps", steps.length, limits.steps, "steps"],
+      ["zones", zones.length, limits.zones, "trust domains"],
+    ] as const)
+      pastMost(field, given, most, {
+        things,
+        reads: "a token flow",
+        fix: "Give issuance and refresh their own slides.",
+      })
     const route = lifecycle(steps, tokens, parts)
     const named = new Set(zones.map(({ name }) => name.trim()))
     if (parts.some(({ layer }) => !named.has(layer.trim())))

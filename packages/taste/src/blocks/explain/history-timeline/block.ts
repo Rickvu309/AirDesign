@@ -1,4 +1,14 @@
-import { BlockPropertyError, type Item, items, keysOf, text, counts, quote } from "../../../tree/index.js"
+import {
+  pastMost,
+  advise,
+  BlockPropertyError,
+  type Item,
+  items,
+  keysOf,
+  text,
+  counts,
+  quote,
+} from "../../../tree/index.js"
 import { fixedFacts } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
@@ -52,12 +62,16 @@ function dateOf(field: string, date: string, what: string): Dated {
 
 function marksOf(events: readonly Event[], today: string): readonly Mark[] {
   if (events.length < rules.fewest)
-    refuse("events", "two events make a before and after, or a statement that names the change, not a history")
-  if (events.length > rules.most)
-    refuse(
+    advise(
       "events",
-      "twelve events is the cap; keep the twelve that explain the present and drop the rest, or group them into eras such as 1990s",
+      "block-count",
+      `${events.length === 1 ? "one event is" : "two events are"} thin for a history, which reads best with ${String(rules.fewest)} to ${String(rules.most)}. Add the events between, or use a before and after or a statement that names the change.`,
     )
+  pastMost("events", events.length, rules.most, {
+    things: "events",
+    reads: "a history",
+    fix: "Keep the ones that explain the present, or group them into eras such as 1990s.",
+  })
   const present = dateOf("today", today, "today")
   const dated = events.map(({ date, event, change }, at) => {
     if (event.trim() === "") refuse("events", `name event ${String(at + 1)}`)
@@ -123,7 +137,7 @@ export const historyTimeline = defineBlock({
         { date: "2020", event: "Home delivery starts in 20 cities", change: "Online share reaches 31%" },
         { date: "2023", event: "Loyalty app launches", change: "Members reach 1.2 million" },
       ],
-      { min: 2, max: 13 },
+      { min: rules.fewest, max: rules.most, deferMax: true, least: 1 },
     ),
     today: text("2026", "the present year, quarter or month, where the line ends"),
   },

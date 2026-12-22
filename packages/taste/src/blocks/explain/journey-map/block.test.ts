@@ -1,6 +1,7 @@
 import { doomFromTree, propOf } from "@airdesign/doom"
 import { expect, it } from "vitest"
 import { block, formats, styles } from "../../../index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const context = { theme: styles[0]!.theme, size: formats[0]!.size }
 
@@ -33,13 +34,6 @@ it("breaks the feeling line at a phase with no researched feeling", () => {
   expect(result).not.toContain("Not yet researched")
   expect(result).not.toContain("Point: Apply online")
   expect(feelingLine({ phases }).match(/M/g)).toHaveLength(2)
-})
-
-it("refuses a sixth phase with advice to split the map", () => {
-  const phases = Array.from({ length: 6 }, (_, at) => ({ phase: `Phase ${String(at + 1)}` }))
-  expect(() => block("journey-map", { phases }, context)).toThrow(
-    expect.objectContaining({ field: "phases", message: expect.stringContaining("overview") }),
-  )
 })
 
 it("draws two phases with an unknown action and an isolated feeling marker", () => {
@@ -162,4 +156,51 @@ it("shows only the rows a researcher can fill when feelings are unknown througho
   expect(result).not.toContain("Feeling scale")
   expect(result).not.toContain('"chars":"Thoughts"')
   expect(result).toContain('"chars":"Shows the receipt"')
+})
+
+it.each([
+  [
+    "one phase",
+    { phases: Array.from({ length: 1 }, (_, at) => ({ phase: `Phase ${String(at + 1)}` })) },
+    { field: "phases", code: "block-count", note: /shows no journey/ },
+  ],
+  [
+    "a sixth phase",
+    {
+      phases: Array.from({ length: 6 }, (_, at) => ({
+        phase: `Phase ${String(at + 1)}`,
+        actions: "Opens it",
+        feeling: "low",
+        reason: "It is slow",
+      })),
+    },
+    { field: "phases", code: "block-count", note: /6 phases are more than the 5 .* overview/ },
+  ],
+  [
+    "a fourth action",
+    {
+      phases: Array.from({ length: 2 }, (_, at) => ({
+        phase: `Phase ${String(at + 1)}`,
+        actions: "Opens\nReads\nSigns\nSends",
+      })),
+    },
+    { field: "phases", code: "block-count", note: /4 actions in "Phase 1" are more than the 3/ },
+  ],
+])("notes %s and still draws it", (_, props, note) => {
+  const drawn = notedDraw("journey-map", props)
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+  expect(drawn.notes).toContainEqual({ ...note, note: expect.stringMatching(note.note) })
+})
+
+it("keeps its sample free of notes and refuses by measure what does not fit", () => {
+  expect(notedDraw("journey-map", {}).notes).toEqual([])
+  expect(
+    notedDraw("journey-map", {
+      phases: Array.from({ length: 3 }, (_, at) => ({
+        phase: `Phase ${String(at + 1)}`,
+        actions:
+          "Opens the page\nOpens the page\nOpens the page\nOpens the page\nOpens the page\nOpens the page\nOpens the page\nOpens the page\nOpens the page\nOpens the page\nOpens the page\nOpens the page\nOpens the page\nOpens the page",
+      })),
+    }).refused,
+  ).toMatch(/^box: .*px/)
 })

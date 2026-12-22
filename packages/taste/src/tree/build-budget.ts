@@ -6,7 +6,7 @@ import { fixedFacts } from "./fixed-facts.js"
 export const buildSteps = fixedFacts.blockBuildSteps
 export const drawnLayers = fixedFacts.blockDrawnLayers
 
-type Running = { readonly block: string; work: number; readonly limit: number; drawn: number; most: number }
+type Running = { readonly block: string; work: number; limit: number; drawn: number; most: number }
 
 let running: Running | undefined
 
@@ -109,11 +109,16 @@ export const withinBudget = <T>(block: string, build: () => T): T =>
   running === undefined ? counted({ block, work: 0, limit: buildSteps, drawn: 0, most: drawnLayers }, build) : build()
 
 export function unlessSpent<T>(work: () => T, spent: T): T {
+  const own = running
+  const limit = own?.limit ?? 0
+  if (own !== undefined) own.limit = limit * fixedFacts.half
   try {
     return work()
   } catch (error) {
     if (error instanceof BuildBudgetError) return spent
     throw error
+  } finally {
+    if (own !== undefined) own.limit = limit
   }
 }
 

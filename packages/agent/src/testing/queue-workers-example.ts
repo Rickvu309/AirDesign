@@ -62,5 +62,5 @@ export const queueWorkersScenario: Scenario = {
     lineLabels(end).some((label) => label.includes("visible again after 60 s")) &&
     lineLabels(end).some((label) => label.includes("3rd receive")) &&
     lineLabels(end).filter((label) => label.startsWith("One job")).length === 2,
-  reason: "tool",
+  reason: "landed",
 }

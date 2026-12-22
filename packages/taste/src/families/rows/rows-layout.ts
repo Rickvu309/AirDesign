@@ -64,7 +64,7 @@ export function rowsOnce(
   const zoneGap = kit.number("{space.200}")
   const ranks = new Map(parts.map(({ name }, index) => [name.trim(), index]))
   const keyedLinks = links.map((link) => ({ ...link, from: link.from.trim(), to: link.to.trim() }))
-  checkLinks(keyedLinks, ranks, { zoned: false, neighboursOnly: false, refuse })
+  checkLinks(keyedLinks, ranks, { zoned: false, neighboursOnly: false, refuse, advised: true })
   const key = keysFor(parts, [], zones)
   const cardBoxes = new Map<string, Rect>()
   const cardRects = new Map<string, Rect>()

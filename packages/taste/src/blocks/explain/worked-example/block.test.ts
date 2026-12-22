@@ -3,6 +3,7 @@ import * as doom from "@airdesign/doom"
 import { block, fitMeasure, formats, problemRules, style, styles, variablesOf } from "../../../index.js"
 import { layersOf } from "../../../testing/layers.js"
 import { workedExample } from "./testing/measure.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const { theme } = styles[0]!
 const format = formats[0]!
@@ -27,7 +28,6 @@ it("numbers the transformations and ends with a checked result", () => {
 it("supports two to six operations, explicit continuation and a discussion step", () => {
   expect(() => draw({ steps, errorStep: "x + 4 = 24" })).not.toThrow()
   expect(() => draw({ steps: [...steps, ...steps, ...steps] })).not.toThrow()
-  expect(() => draw({ steps: [...steps, ...steps, ...steps, ...steps] })).toThrow(/steps.*continuation/i)
   expect(() => draw({ steps: [{ ...steps[0], equation: "x + 4 = 27 ÷ 3\n= 9" }, steps[1]] })).not.toThrow()
   expect(() => draw({ steps: [{ ...steps[0], equation: " " }, steps[1]] })).toThrow(/steps.*continuation/i)
 })
@@ -62,4 +62,30 @@ it("draws a four-step binary search an agent was refused for, now that its words
   const [root] = doom.resolveSlide(grown.doom, grown.slides[0]!, fitMeasure)
   expect(root!.box.h).toBeLessThanOrEqual(Number(variables["layout.region.body.h"]))
   expect(doom.layoutProblems(grown.doom, grown.slides, fitMeasure, problemRules)).toEqual([])
+})
+
+it.each([
+  [
+    "one step",
+    { steps: Array.from({ length: 1 }, (_, at) => ({ equation: `y = ${String(at)}`, operation: "Add one" })) },
+    { field: "steps", code: "block-count", note: /shows no method/ },
+  ],
+  [
+    "a seventh step",
+    { steps: Array.from({ length: 7 }, (_, at) => ({ equation: `y = ${String(at)}`, operation: "Add one" })) },
+    { field: "steps", code: "block-count", note: /7 steps are more than the 6 .* continuation/ },
+  ],
+])("notes %s and still draws it", (_, props, note) => {
+  const drawn = notedDraw("worked-example", props)
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+  expect(drawn.notes).toContainEqual({ ...note, note: expect.stringMatching(note.note) })
+})
+
+it("keeps its sample free of notes and refuses by measure what does not fit", () => {
+  expect(notedDraw("worked-example", {}).notes).toEqual([])
+  expect(
+    notedDraw("worked-example", {
+      steps: Array.from({ length: 20 }, (_, at) => ({ equation: `y = ${String(at)}`, operation: "Add one" })),
+    }).refused,
+  ).toMatch(/^box: .*px/)
 })

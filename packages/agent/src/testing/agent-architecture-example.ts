@@ -26,5 +26,5 @@ export const agentArchitectureScenario: Scenario = {
     texts(end).some((text) => text.includes("AWS Lambda")) &&
     lineLabels(end).length === 7 &&
     lineLabels(end).some((label) => label.replaceAll("\n", " ") === "Return status tool result"),
-  reason: "tool",
+  reason: "landed",
 }

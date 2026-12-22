@@ -1,4 +1,4 @@
-import { BlockPropertyError, choice, counts, items, text, names } from "../../../tree/index.js"
+import { pastMost, BlockPropertyError, choice, counts, items, text, names } from "../../../tree/index.js"
 import { type Child, columnFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
@@ -94,7 +94,7 @@ export const hpcCluster = defineBlock({
   formOf,
   minimum: { w: "{sizing.hpcCluster.minimum.w}", h: "{sizing.hpcCluster.minimum.h}" },
   props: {
-    path: names(sampleRoute, { min: 0, max: 8 }),
+    path: names(sampleRoute, { min: 0, max: 8, deferMax: true }),
     size: choice(sizes, "auto"),
     title: text("Only the 16 gpu nodes carry graphics cards", titleMeaning),
     access: items(["name", "type", "technology", "does"], access, { min: 2, max: poster.access, deferMax: true }, [
@@ -121,12 +121,13 @@ export const hpcCluster = defineBlock({
   build: (input, kit) => {
     const { title, access, partitions, fabric, storage } = input
     const onPoster = formOf(input) === "poster"
-    if (!onPoster && !fits(input, slide)) refuse("size", "use auto or poster for a larger cluster")
-    if (onPoster && !fits(input, poster))
-      split(
-        "size",
-        `the poster fits up to ${String(poster.access)} access parts, ${String(poster.partitions)} partitions and ${String(poster.storage)} storage parts`,
-      )
+    const most = onPoster ? poster : slide
+    const told = onPoster
+      ? { reads: "a poster", fix: "Split the cluster by partition family." }
+      : { reads: "a slide", fix: "Use size auto or poster for a larger cluster." }
+    pastMost("access", access.length, most.access, { things: "access parts", ...told })
+    pastMost("partitions", partitions.length, most.partitions, { things: "partitions", ...told })
+    pastMost("storage", storage.length, most.storage, { things: "storage parts", ...told })
     const drawn = clusterParts({ access, partitions, fabric, storage }, onPoster ? split : refuse, onPoster)
     const roleWidth = kit.number("{sizing.hpcCluster.role}")
     const sample = input.path.length === sampleRoute.length && input.path.every((name, at) => name === sampleRoute[at])
@@ -144,7 +145,9 @@ export const hpcCluster = defineBlock({
           zones: drawn.zones,
           links: drawn.links,
           limits:
-            form === "poster" ? { most: 2, across: poster.partitions } : { most: slide.partitions + 1, across: 1 },
+            form === "poster"
+              ? { most: 2, across: partitions.length, advised: true }
+              : { most: partitions.length + 1, across: storage.length, advised: true },
           growth: form === "poster" ? 1 : kit.number("{sizing.hpcCluster.growth}"),
           neighboursOnly: true,
           ...(form === "poster" ? { form } : { routing: "lanes" as const }),
@@ -189,7 +192,17 @@ export const hpcCluster = defineBlock({
       ])
     if (onPoster)
       return zonePosterPage(kit, "Cluster poster", [{ text: title, size: "heading" }], [], split, (page) =>
-        hpcSheet({ access, partitions, storage, fabric, most: poster.partitions }, page, split),
+        hpcSheet(
+          {
+            access,
+            partitions,
+            storage,
+            fabric,
+            most: Math.max(poster.partitions, partitions.length, 2 * (access.length - 1)),
+          },
+          page,
+          split,
+        ),
       )
     return bodyFrame("Compute cluster", [
       ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),

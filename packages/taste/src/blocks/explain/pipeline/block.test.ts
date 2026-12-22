@@ -2,6 +2,7 @@ import { expect, it } from "vitest"
 import { block, formats, styles } from "../../../index.js"
 import { layersOf } from "../../../testing/layers.js"
 import { pipeline } from "./testing/measure.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const theme = styles[0]!.theme
 const wide = { theme, size: formats[0]!.size }
@@ -59,7 +60,42 @@ it("fits two six-stage routes with shared endpoints and a long stage name", () =
   expect(() => block("pipeline", props, standard)).toThrow(/split the route/i)
 })
 
-it("refuses an unknown rejoin and an emphasized stage without a note", () => {
+it("refuses an unknown rejoin", () => {
   expect(() => block("pipeline", { to: "Unknown" }, wide)).toThrow(/rejoin/)
-  expect(() => block("pipeline", { focus: "Sort claims" }, wide)).toThrow(/brief note/)
+})
+
+const routeOf = (main: number, side: number) => ({
+  stages: Array.from({ length: main }, (_, at) => ({ name: `Step ${String(at + 1)}` })),
+  split: Array.from({ length: side }, (_, at) => ({ name: `Side ${String(at + 1)}` })),
+  from: "Step 1",
+  to: `Step ${String(main)}`,
+  focus: "",
+})
+
+it.each([
+  [
+    "an emphasized stage without a note",
+    { focus: "Sort claims" },
+    { field: "focus", code: "block-form", note: /"Sort claims" is emphasized but has no note/ },
+  ],
+  [
+    "a route of three stages",
+    routeOf(3, 0),
+    { field: "stages", code: "block-count", note: /shorter than the four to six/ },
+  ],
+  [
+    "a seventh stage",
+    routeOf(7, 0),
+    { field: "stages", code: "block-count", note: /7 stages on one route are more than the 6/ },
+  ],
+  ["a long route beside a short one", routeOf(7, 2), { field: "stages", code: "block-count", note: /7 stages/ }],
+])("notes %s and still draws it", (_, props, note) => {
+  const drawn = notedDraw("pipeline", props)
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+  expect(drawn.notes).toContainEqual({ ...note, note: expect.stringMatching(note.note) })
+})
+
+it("keeps its sample free of notes and refuses by measure what does not fit", () => {
+  expect(notedDraw("pipeline", {}).notes).toEqual([])
+  expect(notedDraw("pipeline", routeOf(10, 0)).refused).toMatch(/^box: /)
 })

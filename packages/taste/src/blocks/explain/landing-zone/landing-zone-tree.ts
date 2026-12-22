@@ -1,4 +1,4 @@
-import { BlockPropertyError, counts, keysOf, quote } from "../../../tree/index.js"
+import { BlockPropertyError, counts, keysOf, quote, advise } from "../../../tree/index.js"
 import type { Account, Group, Guardrail } from "./sample.js"
 
 export const slide = counts({ groups: 3, ranks: 1, accounts: 6, controls: 9 })
@@ -65,9 +65,10 @@ export function treeOf(
       if (up !== parent) continue
       const depth = depthOf(group)
       if (depth > poster.ranks)
-        refuse(
+        advise(
           "groups",
-          `${group.name.trim()} sits ${String(depth)} ranks under the root; draw up to ${String(poster.ranks)}. Split a larger landing zone by management branch`,
+          "block-count",
+          `${quote(group.name.trim())} sits ${String(depth)} ranks under the root, and a landing zone reads well with ${String(poster.ranks)}. Split it by management branch.`,
         )
       const scope: Scope = { key, name: group.name.trim(), kind: "group", up: up === undefined ? root : byName.get(up) }
       byName.set(said(group.name), scope)
@@ -92,7 +93,11 @@ export function treeOf(
         `${group.name.trim()} holds both groups and accounts: move ${held[0]!.name.trim()} into a child group`,
       )
     if (children.length === 0 && held.length === 0)
-      refuse("groups", `${group.name.trim()} holds nothing: give it an account or a child group, or leave it out`)
+      advise(
+        "groups",
+        "block-form",
+        `${quote(group.name.trim())} holds nothing. Give it an account or a child group, or leave it out.`,
+      )
     for (const account of held) {
       const at = accountList.indexOf(account)
       const accountScope: Scope = {

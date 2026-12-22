@@ -1,7 +1,25 @@
-import { BlockPropertyError, choice, counts, filled, items, text, quote, names } from "../../../tree/index.js"
+import {
+  pastMost,
+  BlockPropertyError,
+  choice,
+  counts,
+  filled,
+  items,
+  text,
+  quote,
+  names,
+  advise,
+} from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { stageLayout, stageSlide, pathLights, stageFills, stagePosterFills } from "../../../families/pipelines/index.js"
+import {
+  pathRead,
+  stageLayout,
+  stageSlide,
+  pathLights,
+  stageFills,
+  stagePosterFills,
+} from "../../../families/pipelines/index.js"
 import { stagePosterPage } from "../../../families/pipelines/index.js"
 import type { ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
@@ -52,6 +70,7 @@ const uplink = "Uplink: MQTT (a lightweight publish-and-subscribe protocol)"
 const refuse = (field: string, note: string): never => {
   throw new BlockPropertyError(field, `iot-edge: ${note}`)
 }
+const wish = (field: string, note: string) => advise(field, "block-form", note)
 
 const slide = counts({ stages: 4, across: 3, elements: 10, links: 12 })
 const poster = counts({ stages: 4, across: 3, elements: 12, links: 24, zones: 4 })
@@ -91,9 +110,9 @@ const ingestion = role(/^ingestion$/i)
 function fleet(elements: readonly ZonePart[], flows: readonly ZoneLink[]) {
   const gateways = elements.filter(gateway)
   if (gateways.length === 0)
-    refuse(
+    wish(
       "elements",
-      "add the edge gateway with type Gateway. For a device-to-cloud chain with no gateway, use streaming-pipeline; for on-premises to cloud circuits, use hybrid-connectivity",
+      "no part has type Gateway. Add the edge gateway. For a device-to-cloud chain with no gateway, use streaming-pipeline. For on-premises to cloud circuits, use hybrid-connectivity.",
     )
   const kind = new Map(elements.map((part) => [part.name.trim(), part]))
   const is = (name: string, check: (part: ZonePart) => boolean) => {
@@ -102,12 +121,18 @@ function fleet(elements: readonly ZonePart[], flows: readonly ZoneLink[]) {
   }
   const feeding = new Set(flows.filter(({ from, to }) => is(from, device) && is(to, gateway)).map(({ from }) => from))
   if (feeding.size < 2)
-    refuse("links", "link at least two parts with type Device group to the gateway, with the device protocol in over")
+    wish(
+      "links",
+      `${String(feeding.size)} parts of type Device group feed a gateway, and a fleet reads best with two or more. Link them, with the device protocol in over.`,
+    )
   for (const part of gateways)
     if (part.does.trim() === "")
-      refuse("elements", `name what ${quote(part.name)} buffers in does, such as Buffers 24 hours of readings`)
+      wish(
+        "elements",
+        `${quote(part.name)} does not say what it buffers. Name it in does, such as "Buffers 24 hours of readings".`,
+      )
   if (!flows.some(({ from, to }) => is(from, gateway) && is(to, ingestion)))
-    refuse("links", "link the gateway to the cloud part with type Ingestion, with the uplink in over")
+    wish("links", "no link runs from the gateway to a cloud part of type Ingestion. Add it, with the uplink in over.")
 }
 
 const named = (elements: readonly ZonePart[], name: string) => elements.find((part) => part.name.trim() === name.trim())
@@ -178,15 +203,16 @@ function posterOf(
   note = "",
 ) {
   fleet(elements, links)
-  if (!fits({ size: "poster", elements, links }, poster))
-    split(
-      "size",
-      `the poster fits up to ${String(poster.stages)} stages, ${String(poster.across)} parts in a stage and ${String(poster.elements)} parts`,
-    )
+  const told = {
+    reads: "a poster",
+    fix: "Split it by site, gateway or device group, and repeat the cloud ingestion endpoint in each view.",
+  }
+  pastMost("elements", elements.length, poster.elements, { things: "parts", ...told })
+  pastMost("links", links.length, poster.links, { things: "links", ...told })
   const zones =
     new Set(elements.map(({ layer }) => layer.trim())).size +
     new Set(elements.flatMap(({ lane }) => (lane?.trim() ? [lane.trim()] : []))).size
-  if (zones > poster.zones) split("elements", `the poster fits up to ${String(poster.zones)} stages and lanes together`)
+  pastMost("elements", zones, poster.zones, { things: "stages and lanes together", ...told })
   return stagePosterPage(
     {
       name: "IoT edge",
@@ -232,22 +258,25 @@ export const iotEdge = defineBlock({
   props: {
     size: choice(sizes, "auto"),
     title: filled("Line 3 gateway buffers 24 hours before AWS IoT Core"),
-    path: names(["Line 3 gateway", "AWS IoT Core"], { min: 0, max: 6 }),
+    path: names(["Line 3 gateway", "AWS IoT Core"], { min: 0, max: 6, deferMax: true }),
     subtitle: text(uplink),
     elements: items(
       ["name", "layer", "type", "technology", "does"],
       parts,
-      { min: 4, max: poster.elements, deferMax: true },
+      { min: 4, max: poster.elements, deferMax: true, least: 2 },
       ["icon", "lane"],
     ),
-    links: items(["from", "to", "says", "over"], links, { min: 3, max: poster.links, deferMax: true }),
+    links: items(["from", "to", "says", "over"], links, { min: 3, max: poster.links, deferMax: true, least: 1 }),
   },
   variants: [],
   advice: "Shorten a link label, or split it by site, gateway or device group.",
   build: (input, kit, _form, width) => {
+    pathRead(input.path)
     const { title, subtitle, elements, links } = input
     if (formOf(input) === "poster") return posterOf(title, elements, links, kit, input.path, subtitle)
-    if (!fits(input, slide)) refuse("size", "use auto or poster for a larger fleet")
+    const told = { reads: "a slide", fix: "Use size auto or poster for a larger fleet." }
+    pastMost("elements", elements.length, slide.elements, { things: "parts", ...told })
+    pastMost("links", links.length, slide.links, { things: "links", ...told })
     const body = kit.number("{layout.region.body.w}")
     const w = Math.min(body, Math.max(kit.number("{sizing.iotEdge.minimum.w}"), width ?? body))
     const child = system(elements, links, w, kit, subtitle, input.path, title)

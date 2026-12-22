@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, blocks, formats, problemRules, style, styles, variablesOf } from "../../../index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const estimate = doom.measureWith({})
 const { minimum } = blocks().find(({ name }) => name === "maturity-ladder")!
@@ -123,20 +124,66 @@ describe("the maturity ladder", () => {
     expect(ladder.words("Next: Repeatable")).toBeUndefined()
   })
 
-  it("refuses two levels, seven levels, a next above the top level and a target that is not above the current level", () => {
-    const two = refusal({ levels: [level("Today"), level("Target")], current: "", target: "" })
-    expect(two.field).toBe("levels")
-    expect(two.message).toContain("before-and-after")
-    const seven = refusal({
-      levels: Array.from({ length: 7 }, (_, at) => level(`Level ${String(at + 1)}`)),
-      current: "",
-      target: "",
-    })
-    expect(seven.message).toContain("table with one row per level")
+  it("refuses a next above the top level and a target that is not above the current level", () => {
     const top = refusal({ levels: [level("A", "x"), level("B", "y"), level("C", "z")], current: "", target: "" })
     expect(top.message).toContain(`"C" is the top level`)
     expect(refusal({ current: "Expert" }).field).toBe("current")
     const below = refusal({ current: "Defined", target: "Repeatable" })
     expect(below.field).toBe("target")
   })
+})
+
+it.each([
+  [
+    "two levels",
+    {
+      current: "",
+      target: "",
+      levels: Array.from({ length: 2 }, (_, at) => ({
+        name: `Item ${String(at + 1)}`,
+        description: "True here",
+        next: "",
+      })),
+    },
+    { field: "levels", code: "block-count", note: /before-and-after/ },
+  ],
+  [
+    "a seventh level",
+    {
+      current: "",
+      target: "",
+      levels: Array.from({ length: 7 }, (_, at) => ({
+        name: `Item ${String(at + 1)}`,
+        description: "True here",
+        next: "",
+      })),
+    },
+    { field: "levels", code: "block-count", note: /7 levels are more than the 6 .* table with one row per level/ },
+  ],
+])("notes %s and still draws it", (_, props, note) => {
+  const drawn = notedDraw("maturity-ladder", props)
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+  expect(drawn.notes).toContainEqual({ ...note, note: expect.stringMatching(note.note) })
+})
+
+it("keeps its sample free of notes and refuses by measure what does not fit", () => {
+  expect(notedDraw("maturity-ladder", {}).notes).toEqual([])
+  expect(
+    notedDraw("maturity-ladder", {
+      current: "",
+      target: "",
+      levels: Array.from({ length: 13 }, (_, at) => ({ name: `Item ${String(at + 1)}`, description: "", next: "" })),
+    }).refused,
+  ).toMatch(/12 is the most/)
+  expect(
+    notedDraw("maturity-ladder", {
+      current: "",
+      target: "",
+      levels: Array.from({ length: 10 }, (_, at) => ({
+        name: `Item ${String(at + 1)}`,
+        description: "True here",
+        next: "",
+      })),
+    }).refused,
+  ).toMatch(/^box: .*px/)
 })

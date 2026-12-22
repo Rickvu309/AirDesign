@@ -1,4 +1,4 @@
-import { choice, filled, text, type Property } from "../../../tree/index.js"
+import { pastMost, choice, filled, text, type Property, advise } from "../../../tree/index.js"
 import type { LayoutFrame } from "../../../tree/index.js"
 import {
   type Account,
@@ -88,11 +88,8 @@ function checkInput(raw: unknown) {
     refuse("groups", "give the management groups, folders or organizational units between the root and the accounts")
   if (empty("accounts")) refuse("accounts", "give the accounts, subscriptions or projects under the groups")
   const tree = Object.hasOwn(raw, "groups") && Object.hasOwn(raw, "accounts")
-  if (empty("guardrails") || (tree && !Object.hasOwn(raw, "guardrails")))
-    refuse(
-      "guardrails",
-      "give at least one guardrail with the scope it is assigned at. A tree without guardrails shows no governance",
-    )
+  if (tree && !Object.hasOwn(raw, "guardrails"))
+    refuse("guardrails", "give the guardrails, each with the scope it is assigned at, or an empty list for none")
 }
 
 type Input = {
@@ -116,14 +113,6 @@ function fitsSlide(input: Input) {
     input.groups.length <= slide.groups &&
     input.groups.every(({ parent }) => parent === undefined || parent.trim() === "") &&
     input.accounts.length <= slide.accounts
-  )
-}
-
-function fitsPoster(input: Input) {
-  return (
-    input.groups.length <= poster.groups &&
-    input.accounts.length <= poster.accounts &&
-    columnsOf(input, poster.rows).reduce((sum, columns) => sum + columns, 0) <= poster.across
   )
 }
 
@@ -206,13 +195,23 @@ export const landingZone = defineBlock({
   advice: "Split the landing zone by management branch over two slides.",
   build: (input, kit, _form, roomW, roomH): LayoutFrame => {
     const { title, subtitle, root, groups: groupList, accounts: accountList, guardrails: rails, focus } = input
-    if (rails.length === 0) refuse("guardrails", "give at least one guardrail with the scope it is assigned at")
     const tree = treeOf(root, groupList, accountList, rails)
-    if (tree.controls.length > slide.controls)
-      refuse(
+    if (tree.controls.length === 0)
+      advise(
         "guardrails",
-        `draw up to ${String(slide.controls)} guardrails and controls in all: split it into two diagrams`,
+        "block-form",
+        "a tree without guardrails shows no governance. Give at least one, with the scope it is assigned at.",
       )
+    const branch = "Split it into two diagrams by management branch."
+    const past = (most: typeof slide | typeof poster, reads: string, fix: string) => {
+      pastMost("groups", groupList.length, most.groups, { things: "groups", reads, fix })
+      pastMost("accounts", accountList.length, most.accounts, { things: "accounts", reads, fix })
+      pastMost("guardrails", tree.controls.length, most.controls, {
+        things: "guardrails and controls",
+        reads,
+        fix: branch,
+      })
+    }
     const header = chartHeader({ title: title.trim(), subtitle: subtitle.trim() }, kit)
     const lit = focusedControl(tree, focus)
     const drawing = (w: number, h: number, rows: number) => {
@@ -223,11 +222,7 @@ export const landingZone = defineBlock({
       return landingLayout(tree, { width: w, height: Math.floor(h - headed), rows, lit }, sizesOf(kit), kit)
     }
     if (formOf(input) === "poster") {
-      if (!fitsPoster(input))
-        refuse(
-          "accounts",
-          `the poster fits up to ${String(poster.groups)} groups and ${String(poster.accounts)} accounts in two rows of ${String(poster.across)}. To fit it, split it into two diagrams by management branch`,
-        )
+      past(poster, "a poster", branch)
       const w = kit.number("{sizing.zonePoster.w}")
       return {
         type: "frame",
@@ -243,7 +238,7 @@ export const landingZone = defineBlock({
         ],
       }
     }
-    if (!fitsSlide(input)) refuse("size", "use auto or poster for a larger landing zone")
+    past(slide, "a slide", "Use size auto or poster for a larger landing zone.")
     return {
       type: "frame",
       name: "Landing zone",

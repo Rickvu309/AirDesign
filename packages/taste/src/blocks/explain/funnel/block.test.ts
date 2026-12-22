@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, blocks, formats, problemRules, style, styles, variablesOf } from "../../../index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const estimate = doom.measureWith({})
 const { minimum, forms } = blocks().find(({ name }) => name === "funnel")!
@@ -134,13 +135,11 @@ describe("the funnel", () => {
     expect(narrow.box("Drop: Qualified leads")!.x).toBeGreaterThan(tier.x + tier.w)
   })
 
-  it("refuses two stages, more than six, a stage that grows, and a name used twice, saying what to use instead", () => {
-    expect(refusal({ stages: pipeline.slice(0, 2) })).toMatchObject({
+  it("refuses one stage, a stage that grows and a name used twice, saying what to use instead", () => {
+    expect(refusal({ stages: pipeline.slice(0, 1) })).toMatchObject({
       field: "stages",
-      message: expect.stringContaining("waterfall"),
+      message: expect.stringContaining("at least two stages"),
     })
-    const many = Array.from({ length: 7 }, (_, at) => ({ name: `Stage ${String(at)}`, count: 700 - at * 50 }))
-    expect(refusal({ stages: many })).toMatchObject({ field: "stages", message: expect.stringContaining("table") })
     const rising = pipeline.map((stage, at) => (at === 2 ? { ...stage, count: 4000 } : stage))
     expect(refusal({ stages: rising })).toMatchObject({
       field: "stages",
@@ -156,4 +155,30 @@ describe("the funnel", () => {
       message: expect.stringContaining("add the stage it narrows from"),
     })
   })
+})
+
+it.each([
+  [
+    "two stages",
+    { stages: Array.from({ length: 2 }, (_, at) => ({ name: `Item ${String(at + 1)}`, count: 1200 - at * 50 })) },
+    { field: "stages", code: "block-count", note: /one comparison.* waterfall/ },
+  ],
+  [
+    "seven stages",
+    { stages: Array.from({ length: 7 }, (_, at) => ({ name: `Item ${String(at + 1)}`, count: 1200 - at * 50 })) },
+    { field: "stages", code: "block-count", note: /7 stages are more than the 6 .* table/ },
+  ],
+])("notes %s and still draws it", (_, props, note) => {
+  const drawn = notedDraw("funnel", props)
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+  expect(drawn.notes).toContainEqual({ ...note, note: expect.stringMatching(note.note) })
+})
+
+it("keeps its sample free of notes and refuses by measure what does not fit", () => {
+  expect(notedDraw("funnel", {}).notes).toEqual([])
+  expect(
+    notedDraw("funnel", {
+      stages: Array.from({ length: 30 }, (_, at) => ({ name: `Item ${String(at + 1)}`, count: 1200 - at * 50 })),
+    }).refused,
+  ).toMatch(/^(box|stages): /)
 })

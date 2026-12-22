@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, problemRules, styles } from "../../../index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const estimate = doom.measureWith({})
 const { theme } = styles.find(({ id }) => id === "consulting")!
@@ -69,10 +70,39 @@ describe("concentric-circles", () => {
 
   it.each([
     ["one ring", { rings: [{ name: "Alone" }], focus: "" }, /KPI or a statement/],
-    ["five rings", { rings: ["A", "B", "C", "D", "E"].map((name) => ({ name })), focus: "" }, /pyramid or layers/],
     ["a ring named twice", { rings: [{ name: "A" }, { name: "A" }], focus: "" }, /named "A"/],
     ["a focus that is no ring", { focus: "Elsewhere" }, /focus must be/],
   ])("refuses %s, naming the fix", (_, props, note) => {
     expect(refused(props)).toThrow(note)
   })
+})
+
+it.each([
+  [
+    "a fifth ring",
+    { focus: "", rings: Array.from({ length: 5 }, (_, at) => ({ name: `Item ${String(at + 1)}` })) },
+    { field: "rings", code: "block-count", note: /5 rings are more than the 4 .* pyramid or layers/ },
+  ],
+  [
+    "a sixth ring with values",
+    {
+      focus: "Item 6",
+      rings: Array.from({ length: 6 }, (_, at) => ({ name: `Item ${String(at + 1)}`, value: "£9bn" })),
+    },
+    { field: "rings", code: "block-count", note: /6 rings/ },
+  ],
+])("notes %s and still draws it", (_, props, note) => {
+  const drawn = notedDraw("concentric-circles", props)
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+  expect(drawn.notes).toContainEqual({ ...note, note: expect.stringMatching(note.note) })
+})
+
+it("keeps its sample free of notes and refuses by measure what does not fit", () => {
+  expect(notedDraw("concentric-circles", {}).notes).toEqual([])
+  expect(
+    notedDraw("concentric-circles", {
+      focus: "",
+      rings: Array.from({ length: 9 }, (_, at) => ({ name: `Item ${String(at + 1)}`, value: "£9bn" })),
+    }).refused,
+  ).toMatch(/^box: .*px/)
 })

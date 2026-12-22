@@ -1,8 +1,8 @@
-import { BlockPropertyError, type Item, items, keysOf, counts, quote } from "../../../tree/index.js"
+import { pastMost, advise, BlockPropertyError, type Item, items, keysOf, counts, quote } from "../../../tree/index.js"
 import { type Child, gridFrame, originBox } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
-const rules = counts({ main: 6, decisions: 4 })
+const rules = counts({ main: 6, decisions: 4, widest: 12 })
 
 type Step = Item<"name" | "kind" | "says">
 type Branch = Item<"from" | "says" | "name" | "to">
@@ -31,14 +31,21 @@ function checkLine(steps: readonly Step[]): readonly Kind[] {
   if (kinds.at(-1) !== "end") refuse("steps", "end the main line with its end")
   if (kinds.slice(1, -1).some((kind) => kind === "start" || kind === "end"))
     refuse("steps", "a flowchart has one start and its main line one end; put other ends on branches")
-  const decisions = kinds.filter((kind) => kind === "decision").length
-  if (decisions === 0)
-    refuse("steps", "a flowchart needs a decision; for steps in order without one, use the process flow block")
-  if (decisions > rules.decisions)
+  if (steps.length > rules.widest)
     refuse(
       "steps",
-      `keep ${String(rules.decisions)} decisions at most on one slide; split the procedure across slides at a decision`,
+      `${String(steps.length)} steps do not fit on one line; ${String(rules.widest)} is the most it holds`,
     )
+  const decisions = kinds.filter((kind) => kind === "decision").length
+  if (decisions === 0)
+    advise(
+      "steps",
+      "block-form",
+      "no step is a decision, so nothing branches. For steps in order without one, use the process flow block.",
+    )
+  const fix = "Split the procedure across slides at a decision."
+  pastMost("steps", steps.length, rules.main, { things: "steps on the main line", reads: "a flowchart", fix })
+  pastMost("steps", decisions, rules.decisions, { things: "decisions", reads: "a flowchart", fix })
   steps.forEach(({ name, says }, at) => {
     if (kinds[at] === "decision" && says.trim() === "")
       refuse("steps", `${name}: say the answer that leads on along the main line, such as "Yes"`)
@@ -89,12 +96,12 @@ export const flowchart = defineBlock({
         { name: "Pay the claim", kind: "step", says: "" },
         { name: "Claim paid", kind: "end", says: "" },
       ],
-      { min: 3, max: rules.main },
+      { min: 3, max: rules.main, deferMax: true },
     ),
     branches: items(
       ["from", "says", "name", "to"],
       [{ from: "Receipts in order?", says: "No", name: "Ask the employee to fix them", to: "Check the receipts" }],
-      { min: 0, max: rules.decisions },
+      { min: 0, max: rules.decisions, deferMax: true },
     ),
   },
   variants: [],

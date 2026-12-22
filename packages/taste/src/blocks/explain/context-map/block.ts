@@ -50,7 +50,7 @@ export const contextMap = defineBlock({
   props: {
     title: text(insurerTitle, titleMeaning),
     subtitle: text(insurerSubtitle, subtitleMeaning),
-    contexts: items(["name", "does"], insurerContexts, { min: 0, max: most.contexts }),
+    contexts: items(["name", "does"], insurerContexts, { min: 0, max: most.contexts, deferMax: true }),
     relationships,
     focus: text(
       "",

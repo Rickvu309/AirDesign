@@ -1,8 +1,19 @@
-import { BlockPropertyError, type Item, items, keysOf, list, filled, counts, quote } from "../../../tree/index.js"
+import {
+  pastMost,
+  advise,
+  BlockPropertyError,
+  type Item,
+  items,
+  keysOf,
+  list,
+  filled,
+  counts,
+  quote,
+} from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, gridFrame, noPadding, originBox } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
-const rules = counts({ fewest: 2, most: 6, steps: 8, alongLane: 6 })
+const rules = counts({ fewest: 2, most: 6, steps: 8, alongLane: 6, hardMost: 12 })
 
 type Step = Item<"lane" | "step">
 
@@ -19,7 +30,12 @@ export const swimlaneFlow = defineBlock({
   minimum: { w: "{sizing.swimlaneFlow.minimum.w}" },
   fitWidth: true,
   props: {
-    lanes: list(filled("Lane", "an owner: a role, team or system"), ["Customer", "Store team", "Finance"], rules.most),
+    lanes: list(
+      filled("Lane", "an owner: a role, team or system"),
+      ["Customer", "Store team", "Finance"],
+      rules.hardMost,
+      `a list of up to ${String(rules.most)} items, each an owner: a role, team or system`,
+    ),
     steps: items(
       ["lane", "step"],
       [
@@ -29,7 +45,7 @@ export const swimlaneFlow = defineBlock({
         { lane: "Finance", step: "Refunds the card" },
         { lane: "Customer", step: "Sees the refund" },
       ],
-      { min: rules.fewest, max: rules.steps },
+      { min: rules.fewest, max: rules.steps, deferMax: true },
       [],
       "Split a longer process at a hand-off into two slides, or move detail into a flowchart per lane",
     ),
@@ -37,8 +53,19 @@ export const swimlaneFlow = defineBlock({
   variants: [],
   build: ({ lanes, steps }, kit, _form, width) => {
     const owners = lanes.map((lane) => lane.trim())
+    if (owners.length === 0) refuse("lanes", "name the owner of each lane")
     if (owners.length < rules.fewest)
-      refuse("lanes", "a single owner needs no lanes: use a process flow, or a flowchart if it branches")
+      advise("lanes", "block-form", "a single owner needs no lanes. Use a process flow, or a flowchart if it branches.")
+    pastMost("lanes", owners.length, rules.most, {
+      things: "lanes",
+      reads: "a swimlane flow",
+      fix: "Merge owners who work as one team, or split the process at a hand-off.",
+    })
+    pastMost("steps", steps.length, rules.steps, {
+      things: "steps",
+      reads: "a swimlane flow",
+      fix: "Split the process at a hand-off into two slides.",
+    })
     const twice = owners.find((owner, at) => owners.indexOf(owner) !== at)
     if (twice !== undefined) refuse("lanes", `two lanes are named ${quote(twice)}; give each owner one lane`)
     const given = steps as readonly Step[]
@@ -51,11 +78,15 @@ export const swimlaneFlow = defineBlock({
       if (step.trim() === "") refuse("steps", "name every step with a verb and its object")
     }
     const used = new Set(given.map(({ lane }) => lane.trim()))
-    if (used.size < rules.fewest) refuse("steps", "every step has the same owner: use a process flow")
+    if (owners.length > 1 && used.size < rules.fewest)
+      advise("steps", "block-form", "every step has the same owner. Use a process flow, or place the hand-offs.")
     for (const owner of owners) {
       const along = given.filter(({ lane }) => lane.trim() === owner).length
-      if (along > rules.alongLane)
-        refuse("steps", `${quote(owner)} holds ${String(along)} steps; split the process at a hand-off into two slides`)
+      pastMost("steps", along, rules.alongLane, {
+        things: `steps in ${quote(owner)}`,
+        reads: "a lane",
+        fix: "Split the process at a hand-off into two slides.",
+      })
     }
     const laneKeys = keysOf(owners)
     const keys = keysOf(
@@ -67,7 +98,10 @@ export const swimlaneFlow = defineBlock({
     const last = given.at(-1)!.lane.trim()
     const columns = given.length + 2
     const endWidth = kit.number("{layout.region.swimlaneFlow.endWidth}")
-    const available = width ?? kit.number("{layout.region.body.w}")
+    const available = Math.max(
+      kit.number("{sizing.swimlaneFlow.minimum.w}"),
+      width ?? kit.number("{layout.region.body.w}"),
+    )
     const spaced =
       given.length <= kit.number("{layout.region.swimlaneFlow.wideGapStepLimit}") &&
       available >= kit.number("{layout.region.swimlaneFlow.compactBelow}")

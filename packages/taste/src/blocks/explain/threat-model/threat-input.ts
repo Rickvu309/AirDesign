@@ -1,4 +1,4 @@
-import { BlockPropertyError, counts, quote } from "../../../tree/index.js"
+import { pastMost, BlockPropertyError, counts, quote, advise } from "../../../tree/index.js"
 import { dfdRoles, type DfdLink, type DfdPart } from "../../../families/flows/index.js"
 import type { ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
@@ -19,6 +19,13 @@ export function refuse(field: string, message: string): never {
   throw new BlockPropertyError(field, `threat-model: ${message}. ${advice}`)
 }
 export const limits = counts({ zones: 3, parts: 6, links: 8, threats: 4 })
+export function countsRead(given: Record<keyof typeof limits, number>) {
+  const told = { reads: "one threat model", fix: "Split it by trust boundary, one diagram each." }
+  pastMost("zones", given.zones, limits.zones, { things: "trust zones", ...told })
+  pastMost("elements", given.parts, limits.parts, { things: "elements", ...told })
+  pastMost("links", given.links, limits.links, { things: "flows", ...told })
+  pastMost("threats", given.threats, limits.threats, { things: "threats", ...told })
+}
 
 type Element = Pick<ZonePart, "name" | "type" | "number"> & { readonly zone: string }
 type Link = Pick<ZoneLink, "from" | "to"> & { readonly says: string }
@@ -98,7 +105,13 @@ export function checkInput(raw: unknown) {
 
 export function zonesOf(zones: readonly { readonly name: string }[]) {
   const names = zones.map(({ name }) => name.trim())
-  if (names.length < 2) refuse("zones", "name at least two trust zones, such as Public internet and Payments network")
+  if (names.length === 0) refuse("zones", "name the trust zones, such as Public internet and Payments network")
+  if (names.length === 1)
+    advise(
+      "zones",
+      "block-count",
+      "1 trust zone shows no boundary to cross. Name at least two, such as Public internet and Payments network.",
+    )
   if (names.includes("") || new Set(names).size !== names.length) refuse("zones", "give every zone a unique name")
   return names
 }
@@ -165,9 +178,10 @@ export function threatsOf(raw: readonly Threat[], parts: ReadonlyMap<string, Par
     if (says === "") refuse("threats", `say what goes wrong in threat ${String(index + 1)}`)
     const response = rawResponse?.trim() ?? ""
     if (response !== "" && !threatResponses.some((word) => response.startsWith(`${word}: `)))
-      refuse(
+      advise(
         "threats",
-        `start the response to threat ${String(index + 1)} with ${threatResponses.map((word) => `"${word}: "`).join(", ")}, or leave it empty while none is known`,
+        "block-words",
+        `the response to threat ${String(index + 1)} does not say how the threat is handled. Start it with ${threatResponses.map((word) => `"${word}: "`).join(", ")}, or leave it empty while none is known.`,
       )
     return { target: targetOf(on, parts, links), pin: { number: index + 1, kind, says, response } }
   })

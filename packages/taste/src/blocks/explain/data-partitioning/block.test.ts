@@ -1,6 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import { block, blockOf, formats, lineProblems, styles } from "../../../index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const name = "data-partitioning"
 const { theme } = styles[0]!
@@ -63,4 +64,47 @@ describe("data partitioning", () => {
     expect(lit.map((node) => doom.propOf(node, "name"))).toEqual(["Assign Bucket 020–039"])
     expect(nodes.some((node) => doom.propOf(node, "name") === "Mapping and replica key")).toBe(false)
   })
+})
+
+it("notes more ranges and role rows than read well, and refuses shards wider than the slide", () => {
+  const roles = ["Leader", "Follower", "Learner", "Witness"]
+  const some = (count: number) => Array.from({ length: count }, (_, at) => String(at + 1))
+  const split = (shards: number, ranges: number, copies: number) => {
+    const words = { technology: "", does: "" }
+    const copy = (shard: string, at: string) => `Copy ${shard}${at}`
+    return {
+      key: "customerId",
+      strategy: "hash",
+      zones: [{ name: "Zone A", icon: "" }],
+      ranges: some(ranges).map((at) => ({
+        label: `Bucket ${at}`,
+        shard: `Shard ${String(Math.ceil((Number(at) * shards) / ranges))}`,
+      })),
+      parts: some(shards).flatMap((shard) => [
+        { name: `Shard ${shard}`, layer: "", type: "shard", ...words },
+        ...some(copies).map((at) => ({
+          name: copy(shard, at),
+          layer: "Zone A",
+          type: "replica",
+          role: roles[Number(at) - 1]!,
+          ...words,
+        })),
+      ]),
+      links: some(shards).flatMap((shard) =>
+        some(copies).map((at) => ({ from: `Shard ${shard}`, to: copy(shard, at), over: "Replica group" })),
+      ),
+    }
+  }
+  expect(notedDraw(name, {}).notes).toEqual([])
+  for (const [props, field, said] of [
+    [split(3, 8, 2), "ranges", "8 ranges are more than the 5"],
+    [split(3, 3, 4), "parts", "4 role rows"],
+  ] as const) {
+    const drawn = notedDraw(name, props)
+    expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+    expect(drawn.notes).toEqual([{ field, code: "block-count", note: expect.stringContaining(said) }])
+  }
+  const wide = notedDraw(name, split(6, 6, 2))
+  expect(wide.notes.map(({ field }) => field)).toEqual(["ranges", "parts"])
+  expect(wide.refused).toMatch(/6 shards need \d+ px/)
 })

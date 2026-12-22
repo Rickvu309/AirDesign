@@ -1,8 +1,9 @@
-import { counts, type Property, quote } from "../../../tree/index.js"
+import { pastMost, counts, type Property, quote } from "../../../tree/index.js"
 import { type Device, type Mount, edgeDevices } from "./sample.js"
 import { isRecord, isWords, refuser } from "../../../families/services/index.js"
 
 export const most = counts({ units: 42, callouts: 9, devices: 24 })
+export const tallest = 60
 export const refuse = refuser("rack")
 const mounts: readonly Mount[] = ["device", "filler", "reserved"]
 
@@ -59,11 +60,16 @@ export function emptyRuns(height: number, list: readonly Device[]): readonly Run
 
 export function checked(height: number, face: string, list: readonly Device[]) {
   if (face.trim() === "") refuse("face", "name the rack face, such as Front or Rear")
-  if (height > most.units)
-    refuse(
-      "height",
-      `a slide holds a ${String(most.units)}U face: split taller racks into two elevations by unit range`,
-    )
+  pastMost("height", height, most.units, {
+    things: "units",
+    reads: "a slide",
+    fix: "Split the rack into two elevations by unit range.",
+  })
+  pastMost("devices", list.length, most.devices, {
+    things: "mounted items",
+    reads: "one elevation",
+    fix: "Split the rack into two elevations by unit range.",
+  })
   if (list.length === 0) refuse("devices", "give at least one device")
   const owner = new Map<number, Device>()
   for (const item of list) {

@@ -14,6 +14,7 @@ import { lineProblems } from "../../../line-problems.js"
 import { problemRules } from "../../../problem-rules.js"
 import { styles } from "../../../variables/index.js"
 import { formats } from "../../../variables/index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const measure = doom.measureWith({})
 const wide = formats.find(({ name }) => name === "wide")!
@@ -102,7 +103,7 @@ describe("landing-zone", () => {
   it.each([
     [{ posts: [{ role: "Chief executive" }] }, "people reporting lines: use org-chart"],
     [{ tenants: ["Acme", "Globex"] }, "tenants sharing resources: use tenancy-model"],
-    [{ groups: haldenGroups, accounts: haldenAccounts }, "give at least one guardrail"],
+    [{ groups: haldenGroups, accounts: haldenAccounts }, "give the guardrails"],
     [{ ...sample, guardrails: [{ name: "Deny everything", scope: "Marketing" }] }, "which names nothing"],
     [{ ...sample, guardrails: [{ name: "Deny everything", scope: "" }] }, "which names nothing"],
     [{ ...sample, groups: [] }, "give the management groups"],
@@ -128,17 +129,43 @@ describe("landing-zone", () => {
     expect(Math.min(...texts.flat().map(({ size }) => size))).toBe(24)
   })
 
-  it("refuses the slide size for a poster zone and splits a zone beyond the poster", () => {
-    expect(() => block("landing-zone", { ...haldenPoster, size: "slide" }, deck)).toThrow("use auto or poster")
+  it("notes the slide size for a poster zone and a zone beyond the poster, and refuses each when it cannot fit", () => {
+    expect(notedDraw("landing-zone", {}).notes).toEqual([])
+    const small = notedDraw("landing-zone", { ...haldenPoster, size: "slide" })
+    expect(small.notes).toContainEqual(expect.objectContaining({ note: expect.stringContaining("auto or poster") }))
+    expect(small.refused).toMatch(/^box: .*px of width/)
     const extra = [1, 2, 3].map((at) => ({
       name: `Analytics ${String(at)}`,
       group: "Non-production",
       kind: "workload",
       controls: [],
     }))
-    expect(() =>
-      block("landing-zone", { ...haldenPoster, accounts: [...haldenPoster.accounts, ...extra] }, deck),
-    ).toThrow("split it into two diagrams")
+    const big = notedDraw("landing-zone", { ...haldenPoster, accounts: [...haldenPoster.accounts, ...extra] })
+    expect(big.notes).toContainEqual(
+      expect.objectContaining({ code: "block-count", note: expect.stringContaining("Split it into two diagrams") }),
+    )
+    expect(big.refused).toMatch(/^box: /)
+  })
+
+  it("draws no guardrail, an empty group and a third rank with a note each", () => {
+    const account = { name: "Shop", group: "Deep", kind: "workload", controls: [] }
+    const drawn = notedDraw("landing-zone", {
+      groups: [
+        { name: "Top" },
+        { name: "Middle", parent: "Top" },
+        { name: "Deep", parent: "Middle" },
+        { name: "Spare", parent: "Top" },
+      ],
+      accounts: [account],
+      guardrails: [],
+    })
+    expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+    for (const [field, code, note] of [
+      ["groups", "block-count", '"Deep" sits 3 ranks'],
+      ["groups", "block-form", '"Spare" holds nothing'],
+      ["guardrails", "block-form", "without guardrails"],
+    ])
+      expect(drawn.notes).toContainEqual({ field, code, note: expect.stringContaining(note!) })
   })
 })
 

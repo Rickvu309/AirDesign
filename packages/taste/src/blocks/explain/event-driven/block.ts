@@ -1,6 +1,7 @@
-import { BlockPropertyError, counts, filled, items, names } from "../../../tree/index.js"
+import { BlockPropertyError, counts, filled, items, names, advise, quote } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import {
+  pathRead,
   buildStageBlock,
   stageFormOf,
   stageSize,
@@ -83,6 +84,7 @@ const links = [
 const refuse = (field: string, note: string): never => {
   throw new BlockPropertyError(field, `event-driven: ${note}`)
 }
+const wish = (field: string, note: string) => advise(field, "block-form", note)
 
 const elsewhere =
   "For one queue with a competing worker pool, use queue-workers. For a generic hub with spokes, use hub-and-spoke"
@@ -96,30 +98,34 @@ function eventFlow(elements: readonly ZonePart[], flows: readonly ZoneLink[]) {
   const topics = elements.filter(topic)
   const subscriptions = elements.filter(subscription)
   if (topics.length === 0 || subscriptions.length < 2)
-    refuse(
+    wish(
       "elements",
-      `name each broker topic with type Topic and each subscription with type Subscription, two subscriptions or more. ${elsewhere}`,
+      `an event flow reads best with a part of type Topic and two or more of type Subscription. Name them. ${elsewhere}.`,
     )
   for (const each of topics) {
     const events = each.does.trim()
     if (events === "" || events.toLowerCase() === each.name.trim().toLowerCase())
-      refuse(
+      wish(
         "elements",
-        `list the event types ${each.name} carries in its does, apart from the topic name, such as "OrderPlaced, OrderCancelled"`,
+        `the does of ${quote(each.name)} does not list the event types it carries. List them, such as "OrderPlaced, OrderCancelled".`,
       )
-    if (into(each).length === 0) refuse("links", `link a publisher to ${each.name}`)
+    if (into(each).length === 0) wish("links", `nothing publishes to ${quote(each.name)}. Link a publisher to it.`)
   }
   for (const each of subscriptions) {
     const sources = into(each).filter(({ from }) => topic(named.get(from.trim()) ?? each))
     if (sources.length !== 1 || into(each).length !== 1)
-      refuse("links", `link ${each.name} from the one topic it subscribes to`)
-    if (out(each).length === 0) refuse("links", `link ${each.name} to the consumer it delivers to`)
+      wish("links", `${quote(each.name)} is not fed by exactly one topic. Link it from the one topic it subscribes to.`)
+    if (out(each).length === 0)
+      wish("links", `${quote(each.name)} delivers to nothing. Link it to the consumer it delivers to.`)
   }
   for (const { from, to } of flows) {
     const source = named.get(from.trim())
     const target = named.get(to.trim())
     if (source !== undefined && target !== undefined && topic(source) && !subscription(target))
-      refuse("links", `give ${to} its own named subscription to ${from}`)
+      wish(
+        "links",
+        `${quote(from)} reaches ${quote(to)} with no subscription. Give ${quote(to)} its own named subscription.`,
+      )
   }
   const fans = topics.some((each) => {
     const consumers = new Set(
@@ -130,7 +136,11 @@ function eventFlow(elements: readonly ZonePart[], flows: readonly ZoneLink[]) {
     )
     return consumers.size >= 2
   })
-  if (!fans) refuse("links", `fan one topic out through two subscriptions to two independent consumers. ${elsewhere}`)
+  if (topics.length > 0 && !fans)
+    wish(
+      "links",
+      `no topic fans out through two subscriptions to two independent consumers. Add the second consumer. ${elsewhere}.`,
+    )
 }
 
 const slide = counts({ stages: 4, across: 2, elements: 8, links: 12 })
@@ -189,18 +199,19 @@ export const eventDriven = defineBlock({
   props: {
     size: stageSize,
     title: filled("Each subscription gets a copy of every order event"),
-    path: names(["orders", "shipping-sub", "email-sub"], { min: 0, max: 6 }),
+    path: names(["orders", "shipping-sub", "email-sub"], { min: 0, max: 6, deferMax: true }),
     elements: items(
       ["name", "layer", "type", "technology", "does"],
       parts,
-      { min: 4, max: poster.elements, deferMax: true },
+      { min: 4, max: poster.elements, deferMax: true, least: 2 },
       ["icon", "lane"],
     ),
-    links: items(["from", "to", "says", "over"], links, { min: 3, max: poster.links, deferMax: true }),
+    links: items(["from", "to", "says", "over"], links, { min: 3, max: poster.links, deferMax: true, least: 1 }),
   },
   variants: [],
   advice: "Shorten a link label or split the system by event family.",
   build: (input, kit, _form, width) => {
+    pathRead(input.path)
     eventFlow(input.elements, input.links)
     return buildStageBlock(spec, input as StageInput, kit, width)
   },

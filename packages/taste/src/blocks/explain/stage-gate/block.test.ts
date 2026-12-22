@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, blocks, formats, problemRules, style, styles } from "../../../index.js"
+import { notedDraw } from "../../../testing/noted-draw.js"
 
 const estimate = doom.measureWith({})
 const { minimum } = blocks().find(({ name }) => name === "stage-gate")!
@@ -129,15 +130,7 @@ describe("the stage gate", () => {
     expect(map.words("Criteria: Budget approval")).toBeUndefined()
   })
 
-  it("refuses two stages, nine stages, a missing gate and an unnamed gate, with the card's advice", () => {
-    const two = refusal({
-      stages: [
-        { name: "A", activities: "" },
-        { name: "B", activities: "" },
-      ],
-      gates: [gate("Go")],
-    })
-    expect(two.message).toContain("decisions needed")
+  it("refuses nine stages, a missing gate and an unnamed gate, with the card's advice", () => {
     const nine = refusal({
       stages: Array.from({ length: 9 }, (_, at) => ({ name: `Stage ${String(at + 1)}`, activities: "" })),
       gates: Array.from({ length: 8 }, (_, at) => gate(`Gate ${String(at + 1)}`)),
@@ -147,4 +140,24 @@ describe("the stage gate", () => {
     expect(refusal({ gates: drawnGates.slice(1) }).field).toBe("gates")
     expect(refusal({ gates: [gate(""), ...drawnGates.slice(1)] }).message).toContain("Budget approval")
   })
+})
+
+it.each([
+  [
+    "two stages",
+    {
+      current: "",
+      stages: Array.from({ length: 2 }, (_, at) => ({ name: `Part ${String(at + 1)}`, activities: "" })),
+      gates: Array.from({ length: 1 }, (_, at) => ({ name: `Go ${String(at + 1)}`, criteria: "" })),
+    },
+    { field: "stages", code: "block-count", note: /one decision.* decisions needed/ },
+  ],
+])("notes %s and still draws it", (_, props, note) => {
+  const drawn = notedDraw("stage-gate", props)
+  expect(drawn).toMatchObject({ refused: undefined, problems: [] })
+  expect(drawn.notes).toContainEqual({ ...note, note: expect.stringMatching(note.note) })
+})
+
+it("keeps its sample free of notes", () => {
+  expect(notedDraw("stage-gate", {}).notes).toEqual([])
 })

@@ -79,6 +79,7 @@ export {
   noted,
   notesKept,
   notesOf,
+  pastMost,
 } from "./block-notes.js"
 export { eventOf, processKinds } from "./bpmn-kinds.js"
 export {

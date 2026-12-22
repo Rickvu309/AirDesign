@@ -36,5 +36,5 @@ export const referenceStackScenario: Scenario = {
     )
   },
   wrong: (slide) => place(slide, { ...stack, rails: [{ name: "Security" }] }),
-  reason: "tool",
+  reason: "landed",
 }

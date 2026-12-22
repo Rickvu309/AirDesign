@@ -1,7 +1,19 @@
-import { BlockPropertyError, choice, counts, filled, items, text, quote, names } from "../../../tree/index.js"
+import {
+  pastMost,
+  BlockPropertyError,
+  choice,
+  counts,
+  filled,
+  items,
+  text,
+  quote,
+  names,
+  advise,
+} from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import {
+  pathRead,
   pairedPosterPage,
   pathLights,
   stageLayout,
@@ -61,12 +73,12 @@ const links = [
 const refuse = (field: string, note: string): never => {
   throw new BlockPropertyError(field, `multi-agent-system: ${note}`)
 }
+const wish = (field: string, note: string) => advise(field, "block-form", note)
 
 const role = (pattern: RegExp) => (part: ZonePart) => pattern.test(part.type.trim())
 const orchestrator = role(/^orchestrator$/i)
 const memory = role(/^(shared memory|task state)$/i)
 const specialist = role(/^(agent|specialist agent)$/i)
-const oneAgent = "one agent's internals: use agent-architecture"
 
 const slide = counts({ lanes: 3, elements: 5, links: 12 })
 const poster = counts({ lanes: 4, elements: 9, links: 16 })
@@ -90,17 +102,20 @@ function formOf(input: Counts) {
   return input.size === "auto" && !fits(input, slide) ? "poster" : undefined
 }
 
-const split = (field: string, note: string): never =>
-  refuse(
-    field,
-    `${note}. Split it by orchestration scenario or specialist group, and repeat the orchestrator, shared memory and handoff names`,
-  )
+const splitBy =
+  "Split it by orchestration scenario or specialist group, and repeat the orchestrator, shared memory and handoff names."
+const split = (field: string, note: string): never => refuse(field, `${note}. ${splitBy.slice(0, -1)}`)
 
 const cardStyle = () => ({ tone: "quiet" }) as const
 
 function roles(elements: readonly ZonePart[], flows: readonly ZoneLink[]) {
   const agents = elements.filter(specialist)
-  if (agents.length < 2) refuse("elements", oneAgent)
+  if (agents.length === 0) refuse("elements", "name at least one part with type Specialist agent")
+  if (agents.length < 2)
+    wish(
+      "elements",
+      "one specialist is fewer than the 2 this block reads well with. For one agent's internals, use agent-architecture.",
+    )
   const leads = elements.filter(orchestrator)
   if (leads.length !== 1) refuse("elements", "name exactly one part with type Orchestrator")
   const stores = elements.filter(memory)
@@ -115,15 +130,21 @@ function roles(elements: readonly ZonePart[], flows: readonly ZoneLink[]) {
   for (const agent of agents) {
     const name = agent.name.trim()
     if (lanes.has(agent.layer.trim()))
-      refuse("elements", `${agent.layer} holds two specialists: give each specialist its own layer`)
+      wish("elements", `${quote(agent.layer)} holds two specialists. Give each specialist its own layer.`)
     lanes.add(agent.layer.trim())
-    if (!joins(lead.name.trim(), name)) refuse("links", `delegate work from ${lead.name} to ${name}`)
-    if (!joins(name, lead.name.trim())) refuse("links", `return the result of ${name} to ${lead.name}`)
+    if (!joins(lead.name.trim(), name))
+      wish("links", `${quote(lead.name)} asks nothing of ${quote(name)}. Link them with the work it delegates.`)
+    if (!joins(name, lead.name.trim()))
+      wish("links", `${quote(name)} returns nothing to ${quote(lead.name)}. Link its result back.`)
   }
   const users = [lead, ...agents].filter(
     ({ name }) => joins(name.trim(), store.name.trim()) || joins(store.name.trim(), name.trim()),
   )
-  if (users.length < 2) refuse("links", `link at least two agents to ${store.name}`)
+  if (users.length < 2)
+    wish(
+      "links",
+      `${String(users.length)} agents use ${quote(store.name)}, and shared memory reads best with two or more. Link each agent that reads or writes it.`,
+    )
   const reply = ({ from, to }: { readonly from: string; readonly to: string }) =>
     from.trim() !== lead.name.trim() && to.trim() === lead.name.trim()
   return { agents, lead, store, reply }
@@ -185,8 +206,9 @@ function posterOf(
   },
   kit: Kit,
 ) {
-  if (!fits({ size: "poster", elements, links }, poster))
-    split("size", `the poster fits up to ${String(poster.lanes)} specialist lanes and ${String(poster.links)} links`)
+  const told = { reads: "a poster", fix: splitBy }
+  pastMost("elements", elements.filter(specialist).length, poster.lanes, { things: "specialists", ...told })
+  pastMost("links", links.length, poster.links, { things: "links", ...told })
   const { agents, lead, store } = roles(elements, links)
   return pairedPosterPage(
     {
@@ -223,7 +245,7 @@ export const multiAgentSystem = defineBlock({
   props: {
     size: choice(sizes, "auto"),
     title: filled("Planning lead splits restocking between two agents"),
-    path: names(["Planning lead", "Demand analyst", "Stock planner"], { min: 0, max: 6 }),
+    path: names(["Planning lead", "Demand analyst", "Stock planner"], { min: 0, max: 6, deferMax: true }),
     runtime: text(runtime),
     elements: items(
       ["name", "layer", "type", "technology", "does"],
@@ -237,9 +259,12 @@ export const multiAgentSystem = defineBlock({
   fitNotes: ["Four layers fill the slide: leave `runtime` empty and drop the icons."],
   advice: "Shorten a handoff label, or split it by orchestration scenario or specialist group.",
   build: (input, kit, _form, width) => {
+    pathRead(input.path)
     const { title, runtime: note, elements, links } = input
     if (formOf(input) === "poster") return posterOf({ title, note, elements, links, path: input.path }, kit)
-    if (!fits(input, slide)) refuse("size", "use auto or poster for more specialists")
+    const told = { reads: "a slide", fix: "Use size auto or poster for more specialists." }
+    pastMost("elements", elements.filter(specialist).length, slide.lanes, { things: "specialists", ...told })
+    pastMost("links", links.length, slide.links, { things: "links", ...told })
     const body = kit.number("{layout.region.body.w}")
     const w = Math.min(body, Math.max(kit.number("{sizing.multiAgentSystem.minimum.w}"), width ?? body))
     const child = system(elements, links, w, kit, input.path, title)

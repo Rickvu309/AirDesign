@@ -215,17 +215,8 @@ describe("the architecture block", () => {
     expect(await said({ links: [...sample.links, link("Orders API", "Mobile app", "Sends receipts")] })).toContain(
       "Mobile app and Orders API link both ways",
     )
-    expect(await said({ links: [link("Web shop", "Orders API", "Uses")] })).toContain(
-      "say what the link does in two words or more",
-    )
-    expect(await said({ links: [{ from: "Web shop", to: "Orders API", over: "HTTPS" } as Link] })).toContain(
-      "say what the link does in two words or more",
-    )
     expect(await said({ path: ["Web shop", "Ledger"] })).toContain(
       "the path takes Web shop to Ledger, which no link joins",
-    )
-    expect(await said({ elements: [...sample.elements, part("Cache", "Edge")] })).toContain(
-      "a system takes 2 to 3 layers, not 4",
     )
     const crowded: System = {
       elements: [
@@ -246,6 +237,17 @@ describe("the architecture block", () => {
       path: [],
     }
     expect(await said(crowded)).toContain("would touch and read as one line")
+  })
+
+  it("draws a one-word link, a link with no words and a fourth layer", async () => {
+    await clean(
+      "neutral",
+      blockScript("architecture", { ...sample, path: [], links: [link("Web shop", "Orders API", "Uses")] }),
+    )
+    const silent = [{ from: "Web shop", to: "Orders API", over: "HTTPS" }]
+    await clean("neutral", blockScript("architecture", { ...sample, path: [], links: silent }))
+    const four = { ...sample, elements: [...sample.elements, part("Cache", "Edge")], size: "slide" }
+    await clean("neutral", blockScript("architecture", four))
   })
 })
 
@@ -389,9 +391,6 @@ describe("the architecture block with zones", () => {
     expect(await said([outer!, vpc!, subnets[0]!, { ...subnets[1]!, within: "" }, subnets[2]!])).toContain(
       "AWS Cloud holds Public subnet and Data subnet but not Private subnet, which runs between them: place Private subnet in AWS Cloud too",
     )
-    expect(await said(cloud.zones, [...cloud.elements, served("Queue", "Queue subnet", "aws/sqs")])).toContain(
-      "a system takes 2 to 4 layers, not 5",
-    )
     expect(
       await said([...cloud.zones.slice(0, 2), { ...cloud.zones[2]!, icon: "aws/nope" }, ...cloud.zones.slice(3)]),
     ).toContain("aws/nope is not an icon AirDesign holds")
@@ -405,9 +404,10 @@ describe("the architecture block with zones", () => {
         `need \\d+ px of height and it holds ${String(bodyH)} px\\. Over by \\d+ px\\..* Use shorter text or fewer items\\. Let fewer links leave or reach one part, or split the system over two slides`,
       ),
     )
+  })
+
+  it("draws a link that says one word", async () => {
     const oneWord = { ...cloud, links: [{ ...cloud.links[0]!, says: "Sends" }, ...cloud.links.slice(1)] }
-    expect(await refused(blockScript("architecture", oneWord))).toContain(
-      "Shoppers to Load balancer: say what the link does in two words or more",
-    )
+    await clean("neutral", blockScript("architecture", oneWord))
   })
 })

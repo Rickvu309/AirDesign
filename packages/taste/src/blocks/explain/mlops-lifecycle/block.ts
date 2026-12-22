@@ -1,7 +1,7 @@
-import { BlockPropertyError, counts, filled, items, text, quote, names } from "../../../tree/index.js"
+import { pastMost, BlockPropertyError, counts, filled, items, text, quote, names, advise } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { stageLayout, stageSlide, pathLights, stageFills } from "../../../families/pipelines/index.js"
+import { pathRead, stageLayout, stageSlide, pathLights, stageFills } from "../../../families/pipelines/index.js"
 import type { ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 
@@ -66,6 +66,7 @@ const runtime = "Runs in one Azure Machine Learning workspace"
 const refuse = (field: string, note: string): never => {
   throw new BlockPropertyError(field, `mlops-lifecycle: ${note}`)
 }
+const wish = (field: string, note: string) => advise(field, "block-form", note)
 
 const limits = counts({ stages: 4, across: 2, elements: 8, links: 12 })
 const role = (pattern: RegExp) => (part: ZonePart) => pattern.test(part.type.trim())
@@ -75,38 +76,55 @@ const registry = role(/^registry$/i)
 const endpoint = role(/^endpoint$/i)
 const monitor = role(/^monitor$/i)
 const version = /\bv\d+/i
+const split = "Split the views by model family or retraining trigger."
 
 function lifecycle(elements: readonly ZonePart[], flows: readonly ZoneLink[]) {
-  if (![dataset, registry, endpoint].every((is) => elements.some(is)))
-    refuse(
+  const roles = [
+    ["Dataset", dataset],
+    ["Training", training],
+    ["Registry", registry],
+    ["Endpoint", endpoint],
+    ["Monitor", monitor],
+  ] as const
+  const missing = roles.filter(([, is]) => !elements.some(is)).map(([name]) => name)
+  if (missing.length > 0)
+    wish(
       "elements",
-      "give the parts types Dataset, Training, Registry, Endpoint and Monitor. For a loop of stages without system parts, use cycle",
+      `no part has type ${missing.join(" or ")}. Add it to close the lifecycle. For a loop of stages without system parts, use cycle.`,
     )
-  if (!elements.some(training)) refuse("elements", "add the Training part that retraining returns to")
   for (const part of elements.filter(dataset))
     if (!version.test(`${part.name} ${part.does}`))
-      refuse("elements", `name the version of ${quote(part.name)}, such as Churn data v12`)
+      wish("elements", `${quote(part.name)} has no version. Name it, such as "Churn data v12".`)
   for (const part of elements.filter(registry))
     if (part.does.trim() === "")
-      refuse("elements", `name where ${quote(part.name)} keeps the model in does, such as churn-prod workspace`)
+      wish(
+        "elements",
+        `${quote(part.name)} does not say where it keeps the model. Name it in does, such as "churn-prod workspace".`,
+      )
   const lanes = [...new Set(elements.map(({ lane = "" }) => lane.trim()))]
   if (lanes.length !== 2 || lanes.includes(""))
-    refuse("elements", "put every part in one of two lanes: development first, then production")
+    wish("elements", "the loop reads best in two lanes. Put every part in development first, then production.")
   const kind = new Map(elements.map((part) => [part.name.trim(), part]))
   const is = (name: string, check: (part: ZonePart) => boolean) => {
     const part = kind.get(name.trim())
     return part !== undefined && check(part)
   }
   if (!flows.some(({ from, to, says = "" }) => is(to, registry) && is(from, training) && version.test(says)))
-    refuse("links", "link the Training part to the Registry with the model version in says, such as Model v8 files")
+    wish(
+      "links",
+      "no link carries a versioned model from Training to the Registry. Add it, with the version in says, such as Model v8 files.",
+    )
   const retrain = flows.filter(({ from, to }) => is(from, monitor) && is(to, training))
   if (retrain.length === 0)
-    refuse(
+    wish(
       "links",
-      "link the Monitor back to the Training part with the signal that triggers retraining. For a one-way build and release, use ci-cd-pipeline",
+      "no link runs from the Monitor back to Training. Add it with the signal that triggers retraining. For a one-way build and release, use ci-cd-pipeline.",
     )
   for (const { from, says = "" } of retrain)
-    if (!/\d/.test(says)) refuse("links", `name the condition ${from} watches in says, such as Drift > 0.2 alert`)
+    if (!/\d/.test(says))
+      wish("links", `${quote(from)} does not name the condition it watches. Put it in says, such as Drift > 0.2 alert.`)
+  pastMost("elements", elements.length, limits.elements, { things: "parts", reads: "the loop", fix: split })
+  pastMost("links", flows.length, limits.links, { things: "links", reads: "the loop", fix: split })
 }
 
 function system(
@@ -163,16 +181,20 @@ export const mlopsLifecycle = defineBlock({
   minimum: { w: "{sizing.mlopsLifecycle.minimum.w}", h: "{sizing.mlopsLifecycle.minimum.h}" },
   props: {
     title: filled("Served model v8 retrains when drift passes 0.2"),
-    path: names(["Churn endpoint", "Drift monitor", "Training job"], { min: 0, max: 6 }),
+    path: names(["Churn endpoint", "Drift monitor", "Training job"], { min: 0, max: 6, deferMax: true }),
     runtime: text(runtime),
-    elements: items(["name", "layer", "lane", "type", "technology", "does"], parts, { min: 5, max: limits.elements }, [
-      "icon",
-    ]),
-    links: items(["from", "to", "says", "over"], links, { min: 5, max: limits.links }),
+    elements: items(
+      ["name", "layer", "lane", "type", "technology", "does"],
+      parts,
+      { min: 5, max: limits.elements, deferMax: true, least: 2 },
+      ["icon"],
+    ),
+    links: items(["from", "to", "says", "over"], links, { min: 5, max: limits.links, deferMax: true, least: 1 }),
   },
   variants: [],
   advice: "Shorten a link label, or split the views by model family or retraining trigger.",
   build: ({ title, path, runtime: note, elements, links }, kit, _form, width) => {
+    pathRead(path)
     const body = kit.number("{layout.region.body.w}")
     const w = Math.min(body, Math.max(kit.number("{sizing.mlopsLifecycle.minimum.w}"), width ?? body))
     const child = system(elements, links, w, kit, note, path, title)

@@ -6,6 +6,8 @@ import type { ZoneLink } from "./families/zones/index.js"
 import { lineProblems } from "./line-problems.js"
 import { kitFor } from "./parts/index.js"
 import { problemRules } from "./problem-rules.js"
+import { notedDraw } from "./testing/noted-draw.js"
+import { notesOf } from "./tree/index.js"
 import { styles } from "./variables/index.js"
 import { formats, variablesOf } from "./variables/index.js"
 
@@ -205,7 +207,9 @@ describe("stage columns", () => {
   })
 
   it("asks what a link moves when says is only a verb", () => {
-    expect(() => drawing([link("Returns", "Check schema", "Reads")])).toThrow(/Returns to Check schema.*two words/)
+    expect(notesOf(() => drawing([link("Returns", "Check schema", "Reads")]))).toEqual([
+      { field: "links", code: "block-form", note: expect.stringMatching(/Returns to Check schema.*two words/) },
+    ])
   })
 
   it("spreads the stages across the whole width under a left-aligned finding, with no key", () => {
@@ -223,7 +227,7 @@ describe("stage columns", () => {
     expect(inRoom(1680)).toBeGreaterThan(inRoom(1248))
   })
 
-  it("places four stages on a wide slide and asks the author to split them on a standard slide", () => {
+  it("places four stages on a wide slide and notes the fourth on a standard slide", () => {
     const elements = [
       ...parts.map(({ lane: _lane, ...part }) => ({
         ...part,
@@ -241,7 +245,11 @@ describe("stage columns", () => {
     ]
     const input = { elements, links: flows }
     expect(() => block("data-pipeline", input, { theme, size })).not.toThrow()
-    expect(() => block("data-pipeline", input, { theme, size: formats[1]!.size })).toThrow(/3 stages.*split it/i)
+    const narrow = notedDraw("data-pipeline", input, { size: formats[1]!.size })
+    expect(narrow).toMatchObject({ refused: undefined, problems: [] })
+    expect(narrow.notes).toEqual([
+      { field: "elements", code: "block-count", note: expect.stringMatching(/4 layers are more than the 3.*split/) },
+    ])
   })
 
   it("keeps every link's whole route visible around its own label", () => {

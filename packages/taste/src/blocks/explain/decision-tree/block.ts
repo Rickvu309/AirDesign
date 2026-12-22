@@ -1,9 +1,9 @@
-import { BlockPropertyError, keysOf, text, counts, quote } from "../../../tree/index.js"
+import { pastMost, advise, BlockPropertyError, keysOf, text, counts, quote } from "../../../tree/index.js"
 import { type Answer, answers } from "../../../tree-props.js"
 import { type Child, type LayoutFrame, noPadding, originBox } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
-const rules = counts({ split: 4, ranks: 5, outcomes: 16 })
+const rules = counts({ split: 4, ranks: 5, outcomes: 16, deepest: 7 })
 
 type Asked = { readonly kind: "question"; readonly said: string; readonly depth: number; readonly parent?: number }
 type Ended = { readonly kind: "outcome"; readonly said: string; readonly depth: number; readonly parent: number }
@@ -16,8 +16,15 @@ const refuse = (note: string): never => {
 function placed(question: string, first: readonly Answer[]): readonly Placed[] {
   const all: Placed[] = []
   const split = (asked: string, given: readonly Answer[], at: number) => {
-    if (given.length < 2 || given.length > rules.split)
-      refuse(`${quote(asked)} has ${String(given.length)} answers; a question takes 2 to ${String(rules.split)}`)
+    if (given.length < 2)
+      refuse(
+        `${quote(asked)} has ${given.length === 0 ? "no answers" : "one answer"}; a question takes two or more to be a choice`,
+      )
+    pastMost("answers", given.length, rules.split, {
+      things: `answers to ${quote(asked)}`,
+      reads: "a question",
+      fix: "Group the answers that lead the same way, or ask a second question.",
+    })
     const said = given.map(({ answer }) => answer.trim())
     if (said.some((each) => each === "")) refuse(`label every answer to ${quote(asked)}, such as Yes or No`)
     const twice = said.find((each, k) => said.indexOf(each) !== k)
@@ -56,62 +63,65 @@ export const decisionTree = defineBlock({
   minimum: { w: "{sizing.decisionTree.minimum.w}" },
   props: {
     question: text("Will it hold customer data?"),
-    answers: answers(
-      [
-        {
-          answer: "Yes",
-          question: "Vendor has ISO 27001?",
-          answers: [
-            {
-              answer: "Yes",
-              question: "Data kept in the EU?",
-              answers: [
-                {
-                  answer: "Yes",
-                  question: "Over €50k a year?",
-                  answers: [
-                    { answer: "Yes", outcome: "Board approval" },
-                    { answer: "No", outcome: "Security review" },
-                  ],
-                },
-                { answer: "No", outcome: "Legal review" },
-              ],
-            },
-            {
-              answer: "No",
-              question: "ISO 27001 within 90 days?",
-              answers: [
-                { answer: "Yes", outcome: "Trial licence" },
-                { answer: "No", outcome: "Refusal" },
-              ],
-            },
-          ],
-        },
-        {
-          answer: "No",
-          question: "On the approved list?",
-          answers: [
-            { answer: "Yes", outcome: "Self-install" },
-            {
-              answer: "No",
-              question: "Over €10k a year?",
-              answers: [
-                {
-                  answer: "Yes",
-                  question: "Approved tool fits?",
-                  answers: [
-                    { answer: "Yes", outcome: "Approved tool" },
-                    { answer: "No", outcome: "Purchase order" },
-                  ],
-                },
-                { answer: "No", outcome: "Manager approval" },
-              ],
-            },
-          ],
-        },
-      ],
-      rules.ranks,
-    ),
+    answers: {
+      ...answers(
+        [
+          {
+            answer: "Yes",
+            question: "Vendor has ISO 27001?",
+            answers: [
+              {
+                answer: "Yes",
+                question: "Data kept in the EU?",
+                answers: [
+                  {
+                    answer: "Yes",
+                    question: "Over €50k a year?",
+                    answers: [
+                      { answer: "Yes", outcome: "Board approval" },
+                      { answer: "No", outcome: "Security review" },
+                    ],
+                  },
+                  { answer: "No", outcome: "Legal review" },
+                ],
+              },
+              {
+                answer: "No",
+                question: "ISO 27001 within 90 days?",
+                answers: [
+                  { answer: "Yes", outcome: "Trial licence" },
+                  { answer: "No", outcome: "Refusal" },
+                ],
+              },
+            ],
+          },
+          {
+            answer: "No",
+            question: "On the approved list?",
+            answers: [
+              { answer: "Yes", outcome: "Self-install" },
+              {
+                answer: "No",
+                question: "Over €10k a year?",
+                answers: [
+                  {
+                    answer: "Yes",
+                    question: "Approved tool fits?",
+                    answers: [
+                      { answer: "Yes", outcome: "Approved tool" },
+                      { answer: "No", outcome: "Purchase order" },
+                    ],
+                  },
+                  { answer: "No", outcome: "Manager approval" },
+                ],
+              },
+            ],
+          },
+        ],
+        rules.deepest,
+      ),
+      type: answers([], rules.ranks).type,
+    },
   },
   variants: [],
   forms: ["default", "compact"],
@@ -122,12 +132,15 @@ export const decisionTree = defineBlock({
     const asked = all.filter(({ kind }) => kind === "question")
     const ended = all.filter(({ kind }) => kind === "outcome")
     if (asked.length === 1)
-      refuse("one question with its answers is one decision: show it as a comparison, or a flowchart step")
-    const ranks = Math.max(...asked.map(({ depth }) => depth)) + 1
-    if (ranks > rules.ranks || ended.length > rules.outcomes)
-      refuse(
-        `keep ${String(rules.ranks)} questions deep and ${String(rules.outcomes)} outcomes at most; split the tree at a question onto a second slide, or show the conditions and outcomes as a table`,
+      advise(
+        "answers",
+        "block-form",
+        "one question with its answers is one decision. Add the next question, or show it as a comparison or a flowchart step.",
       )
+    const ranks = Math.max(...asked.map(({ depth }) => depth)) + 1
+    const fix = "Split the tree at a question onto a second slide, or show the conditions and outcomes as a table."
+    pastMost("answers", ranks, rules.ranks, { things: "questions in a row", reads: "a tree", fix })
+    pastMost("answers", ended.length, rules.outcomes, { things: "outcomes", reads: "a tree", fix })
     const keys = keysOf(all.map(({ said }) => said))
     const nodes = all.flatMap((each, at): Child[] => [
       ...(each.kind === "question"

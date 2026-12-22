@@ -1,4 +1,4 @@
-import { BlockPropertyError, choice, counts, items, text, names } from "../../../tree/index.js"
+import { pastMost, BlockPropertyError, choice, counts, items, text, names } from "../../../tree/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { deploymentParts, type Host, type Instance } from "./deployment-hosts.js"
@@ -94,7 +94,7 @@ export const deploymentView = defineBlock({
   formOf,
   minimum: { w: "{sizing.deploymentView.minimum.w}", h: "{sizing.deploymentView.minimum.h}" },
   props: {
-    path: names(sampleRoute, { min: 0, max: slide.instances }),
+    path: names(sampleRoute, { min: 0, max: slide.instances, deferMax: true }),
     size: choice(sizes, "auto"),
     title: text(
       "Two Linux servers call three AWS Fargate tasks, which share two Amazon Aurora instances",
@@ -120,9 +120,13 @@ export const deploymentView = defineBlock({
   build: (input, kit) => {
     const { title, system, environment, hosts, instances, links } = input
     const onPoster = formOf(input) === "poster"
-    if (!onPoster && !fits(input, slide)) refuse("size", "use auto or poster for a larger deployment")
-    if (onPoster && !fits(input, poster))
-      split("size", `the poster fits up to ${String(poster.instances)} instances and ${String(poster.hosts)} nodes`)
+    const most = onPoster ? poster : slide
+    const told = onPoster
+      ? { reads: "a poster", fix: "Split the deployment by host group." }
+      : { reads: "a slide", fix: "Use size auto or poster for a larger deployment." }
+    pastMost("instances", instances.length, most.instances, { things: "instances", ...told })
+    pastMost("hosts", hosts.length, most.hosts + 1, { things: "nodes", ...told })
+    pastMost("links", links.length, most.links, { things: "links", ...told })
     const drawn = deploymentParts(
       { environment, hosts, instances, links },
       onPoster ? split : refuse,
@@ -145,7 +149,7 @@ export const deploymentView = defineBlock({
               parts: drawn.parts,
               zones: drawn.zones,
               links: drawn.links,
-              limits: { most: poster.columns, across: poster.across },
+              limits: { most: poster.columns, across: poster.across, advised: true },
               growth: 1,
               form: "poster",
               poster: { sheet: true },
@@ -163,7 +167,7 @@ export const deploymentView = defineBlock({
         parts: drawn.parts,
         zones: drawn.zones,
         links: drawn.links,
-        limits: { most: slide.columns, across: slide.across },
+        limits: { most: slide.columns, across: slide.across, advised: true },
         growth: kit.number("{sizing.deploymentView.growth}"),
         neighboursOnly: true,
         routing: "lanes",
