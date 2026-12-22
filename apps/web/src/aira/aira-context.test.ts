@@ -3,12 +3,13 @@ import {
   airaMessageCap,
   airaWordBytes,
   readTurn,
+  screenshotsIn,
   type ModelMessage,
   type ResultBlock,
   type Run,
 } from "@airdesign/catalog"
 import { expect, it } from "vitest"
-import { conversationContext, runTurnContext } from "./aira-context"
+import { conversationContext } from "./aira-context"
 import freightPitchLoop from "./testing/freight-pitch-loop.json"
 
 const first: ModelMessage = { role: "user", content: "Create the board deck. Source: FY26 renewal data." }
@@ -67,10 +68,10 @@ it("shows a recorded Run loop every plan, guide and style read made earlier in t
     const sent = recorded[at - 1]
     if (sent === undefined) throw new Error("recorded history ended early")
     const context = conversationContext(history, sent, 0, recordedRun)
-    const messages = context?.request.messages ?? []
+    const messages = context?.messages ?? []
     expect(callsOf(messages)).toEqual(callsOf(history))
     expect(answersOf(messages)).toEqual(answersOf([...history, sent]))
-    expect(readTurn({ deck: "deckone", ...context?.request }).ok).toBe(true)
+    expect(readTurn({ deck: "deckone", messages }).ok).toBe(true)
   }
 })
 
@@ -86,7 +87,7 @@ it("keeps the style read after a reply that only saves the plan", () => {
   const styleReply: ModelMessage = { role: "assistant", content: styleCall }
   const styleResult: ModelMessage = { role: "user", content: [styleAnswer] }
   const planReply: ModelMessage = { role: "assistant", content: planCall }
-  const context = runTurnContext(
+  const context = conversationContext(
     [opening, styleReply, styleResult, planReply],
     {
       role: "user",
@@ -95,13 +96,8 @@ it("keeps the style read after a reply that only saves the plan", () => {
     0,
     recordedRun,
   )
-  expect(context?.messages).toEqual([
-    opening,
-    styleReply,
-    styleResult,
-    planReply,
-    { role: "user", content: [planAnswer] },
-  ])
+  expect(context?.messages.slice(0, -1)).toEqual([opening, styleReply, styleResult, planReply])
+  expect(context?.messages.at(-1)).toMatchObject({ role: "user", content: [planAnswer, { type: "text" }] })
 })
 
 it("keeps the latest read of each guide and style when a plan and read loop outgrows the message cap", () => {
@@ -118,10 +114,10 @@ it("keeps the latest read of each guide and style when a plan and read loop outg
     history.push(reply(`guide_${String(index)}`, "airdesign_read_skill", { name: "execute" }))
     if (index < 119) history.push(result(`guide_${String(index)}`, guide))
   }
-  const context = runTurnContext(history, result("guide_119", guide), 0, run)
+  const context = conversationContext(history, result("guide_119", guide), 0, run)
   const messages = context?.messages ?? []
   expect(messages.length).toBeLessThanOrEqual(airaMessageCap)
-  expect(airaWordBytes(messages, context?.runContext)).toBeLessThanOrEqual(airaBodyCap)
+  expect(airaWordBytes(messages)).toBeLessThanOrEqual(airaBodyCap)
   expect(messages[0]).toEqual(first)
   expect(messages.slice(1, 3)).toEqual([
     reply("style", "airdesign_get_style", { name: "editorial" }),
@@ -129,54 +125,77 @@ it("keeps the latest read of each guide and style when a plan and read loop outg
   ])
   expect(callsOf(messages)).toContain("plan_119")
   expect(answersOf(messages)).toContain(guide)
-  expect(readTurn({ deck: "deckone", ...context }).ok).toBe(true)
+  expect(readTurn({ deck: "deckone", messages: context?.messages }).ok).toBe(true)
 })
 
-it("builds a Run call from the request onward, with its screenshots in place", () => {
-  const earlier: ModelMessage = { role: "user", content: "Make a title slide." }
-  const earlierReply: ModelMessage = { role: "assistant", content: [{ type: "text", text: "Done." }] }
-  const sent: ModelMessage = {
-    role: "user",
-    content: [
-      {
-        type: "tool_result",
-        tool_use_id: "recent",
-        content: [{ type: "text", text: "Checked" }, image("abcd"), image("efgh")],
-      },
-    ],
-  }
-  const history = [earlier, earlierReply, first, reply("old"), result("old", "Old result"), reply("recent")]
-  const context = runTurnContext(history, sent, 2, run)
-  expect(context?.messages).toEqual([first, reply("old"), result("old", "Old result"), reply("recent"), sent])
-  expect(context?.runContext.outline).toContain("s1")
-  expect(context?.runContext.outline).toContain("Fund onboarding")
-  expect(context?.runContext.outline).toContain("Renewal cohort")
-  expect(context?.runContext.progress).toContain("s:257")
-  expect(context?.runContext.progress).toContain("Title overlaps chart")
-  expect(context?.runContext.progress).toContain("Failed attempts")
-  expect(readTurn({ deck: "deckone", ...context }).ok).toBe(true)
+const shown = (id: string, count: number): ModelMessage => ({
+  role: "user",
+  content: [
+    {
+      type: "tool_result",
+      tool_use_id: id,
+      content: [{ type: "text", text: "Drawn" }, ...Array.from({ length: count }, () => image("abcd"))],
+    },
+  ],
+})
+const noteOf = (message: ModelMessage | undefined) => {
+  const last = typeof message?.content === "string" ? undefined : message?.content.at(-1)
+  return last?.type === "text" ? last.text : ""
+}
+
+it("adds a Run's outline and progress after the newest answers and leaves everything before them as it was", () => {
+  const history = [first, reply("old"), result("old", "Old result"), reply("recent")]
+  const sent = shown("recent", 2)
+  const context = conversationContext(history, sent, 0, run)
+  expect(context?.messages.slice(0, -1)).toEqual(history)
+  const note = noteOf(context?.messages.at(-1))
+  for (const words of ["Fund onboarding", "Renewal cohort", "s:257", "Title overlaps chart", "Failed attempts"])
+    expect(note).toContain(words)
+  expect(note).toMatch(/Do not repeat or answer this note\. Carry on with the request/u)
+  expect(readTurn({ deck: "deckone", messages: context?.messages }).ok).toBe(true)
 })
 
-it("keeps a later instruction in its place and the outline stable when a row advances", () => {
-  const instruction: ModelMessage = {
-    role: "user",
-    content: [
-      { type: "tool_result", tool_use_id: "old", content: "Read" },
-      { type: "text", text: "Focus on US renewals." },
-    ],
-  }
-  const history = [first, reply("old"), instruction, reply("recent")]
-  const sent = result("recent", "Repositioned the chart")
-  const context = runTurnContext(history, sent, 0, run)
-  const changed: Run = { ...run, rows: run.rows.map((row) => ({ ...row, state: "done" })) }
-  const next = runTurnContext(history, sent, 0, changed)
-  expect(context?.messages).toEqual([...history, sent])
-  expect(context?.runContext.outline).toBe(next?.runContext.outline)
-  expect(context?.runContext.progress).not.toBe(next?.runContext.progress)
-  expect(readTurn({ deck: "deckone", ...context }).ok).toBe(true)
+it("says only what changed since the last note: nothing, the progress, or a revised outline", () => {
+  const opened = conversationContext([first, reply("a")], result("a", "Read"), 0, run)
+  const after = [...(opened?.messages ?? []), reply("b")]
+  const same = conversationContext(after, result("b", "Read"), 0, run)
+  expect(same?.messages).toEqual([...after, result("b", "Read")])
+  const done: Run = { ...run, rows: run.rows.map((row) => ({ ...row, state: "done" })) }
+  const moved = noteOf(conversationContext(after, result("b", "Read"), 0, done)?.messages.at(-1))
+  expect(moved).toContain("Run progress")
+  expect(moved).not.toContain("Slide outline")
+  const revised: Run = { ...run, rows: run.rows.map((row) => ({ ...row, title: `${row.title} again` })) }
+  expect(noteOf(conversationContext(after, result("b", "Read"), 0, revised)?.messages.at(-1))).toContain(
+    "Retention rose again",
+  )
 })
 
-it("opens a later Run request with its attachments and selection but not the answers to the last exchange", () => {
+it("swaps every earlier screenshot for words in one cut once a chat would hold too many, then grows again", () => {
+  const full = [first, reply("a"), shown("a", 10), reply("b"), shown("b", 10), reply("c")]
+  const cut = conversationContext(full, shown("c", 1), 0, undefined)
+  expect(screenshotsIn(cut?.messages ?? [])).toHaveLength(1)
+  expect(cut?.messages.at(-1)).toEqual(shown("c", 1))
+  const next = conversationContext([...(cut?.messages ?? []), reply("d")], shown("d", 10), 0, undefined)
+  expect(screenshotsIn(next?.messages ?? [])).toHaveLength(11)
+  expect(next?.messages.slice(0, -2)).toEqual(cut?.messages)
+})
+
+it("trims a chat past its size once to half, so the next replies only add to it", () => {
+  const long = (at: number) => [reply(`r${String(at)}`), result(`r${String(at)}`, "x".repeat(9_000))]
+  const history = [first, ...Array.from({ length: 90 }, (_, at) => long(at)).flat(), reply("end")]
+  const cut = conversationContext(history, result("end", "Read"), 0, undefined)
+  const messages = cut?.messages ?? []
+  expect(airaWordBytes(messages)).toBeLessThanOrEqual(airaBodyCap / 2)
+  const next = conversationContext(
+    [...messages, reply("next")],
+    result("next", "x".repeat(9_000)),
+    cut?.requestAt ?? 0,
+    undefined,
+  )
+  expect(next?.messages.slice(0, -2)).toEqual(messages)
+})
+
+it("keeps a request's attachments and selection where the person sent them while a Run goes on", () => {
   const source = {
     type: "document",
     title: "Revenue.csv",
@@ -192,9 +211,9 @@ it("opens a later Run request with its attachments and selection but not the ans
     content: [{ type: "tool_result", tool_use_id: "earlier", content: "Read" }, source, target, instruction],
   }
   const history = [first, reply("earlier"), opening, reply("current")]
-  const context = runTurnContext(history, result("current", "Checked"), 2, run)
-  expect(context?.messages[0]).toEqual({ role: "user", content: [source, target, instruction] })
-  expect(readTurn({ deck: "deckone", ...context }).ok).toBe(true)
+  const context = conversationContext(history, result("current", "Checked"), 2, run)
+  expect(context?.messages.slice(0, -1)).toEqual(history)
+  expect(readTurn({ deck: "deckone", messages: context?.messages }).ok).toBe(true)
 })
 
 it("carries a person's answer to Aira's question through later Run turns", () => {
@@ -203,7 +222,7 @@ it("carries a person's answer to Aira's question through later Run turns", () =>
     options: ["Board", "Product"],
   })
   const history = [first, question, result("audience", "Board and finance"), reply("current")]
-  const context = runTurnContext(history, result("current", "Checked"), 0, run)
+  const context = conversationContext(history, result("current", "Checked"), 0, run)
   expect(context?.messages.slice(1, 3)).toEqual([question, result("audience", "Board and finance")])
-  expect(readTurn({ deck: "deckone", ...context }).ok).toBe(true)
+  expect(readTurn({ deck: "deckone", messages: context?.messages }).ok).toBe(true)
 })

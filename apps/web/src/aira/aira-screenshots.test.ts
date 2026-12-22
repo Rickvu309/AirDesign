@@ -1,5 +1,6 @@
 import { readTurn } from "@airdesign/catalog"
 import { expect, it } from "vitest"
+import { savedChat } from "./aira-history"
 import { airaChat } from "./aira-loop"
 import { asking, call, deck, edit, ended, read, scripted } from "./testing/aira-loop-script"
 
@@ -15,7 +16,7 @@ const seen = {
   ],
 }
 
-it("hands Aira the screenshot the read answered, in the next turn only, and keeps it out of the history after", async () => {
+it("keeps the screenshot Aira saw in the chat, sending every later turn the exact messages of the one before", async () => {
   const look = call("call_1", edit, { deck, script: 'screenshot({ target: "s:256" })' })
   const again = call("call_2", read, {})
   const link = scripted(
@@ -32,8 +33,9 @@ it("hands Aira the screenshot the read answered, in the next turn only, and keep
     { type: "image", source: { type: "base64", media_type: "image/jpeg", data } },
   ])
   expect(readTurn({ deck, messages: second }).ok).toBe(true)
-  expect(JSON.stringify(third)).not.toContain(data)
-  expect(JSON.stringify(third)).toContain(label)
+  expect(third?.slice(0, second?.length)).toEqual(second)
   expect(readTurn({ deck, messages: third }).ok).toBe(true)
-  expect(JSON.stringify(done.history)).not.toContain(data)
+  const saved = savedChat(done, { id: "chat", started: 1, updated: 2 })
+  expect(JSON.stringify(saved)).not.toContain(data)
+  expect(JSON.stringify(saved)).toContain(label)
 })

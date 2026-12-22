@@ -76,11 +76,17 @@ it("continues the same exchange with the first unfinished row and preserves comp
   expect(link.turnsSent()[0]?.[0]).toEqual({ role: "user", content: asked })
   expect(link.turnsSent()[0]?.at(-1)).toEqual({
     role: "user",
-    content: expect.stringMatching(/Inspect the saved deck before making changes[\s\S]*Start with.*"s2"/),
+    content: [
+      {
+        type: "text",
+        text: expect.stringMatching(/Inspect the saved deck before making changes[\s\S]*Start with.*"s2"/),
+      },
+      {
+        type: "text",
+        text: expect.stringMatching(/Slide outline[\s\S]*\["s1","\+","s:256"\][\s\S]*Current row: "s2"/),
+      },
+    ],
   })
-  const turn = link.sent[0]?.body.runContext
-  expect(turn).toMatchObject({ progress: expect.stringContaining('Current row: "s2"') })
-  expect(turn).toMatchObject({ progress: expect.stringContaining('["s1","+","s:256"]') })
 })
 
 it("preserves a full-length request when the chat has only its visible history and its Run", async () => {

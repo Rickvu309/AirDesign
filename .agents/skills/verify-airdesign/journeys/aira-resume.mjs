@@ -143,8 +143,9 @@ async function driveCheckpoint(kit, point) {
   await resume.click()
   const continuation = (await resumeTurn.request).postDataJSON()
   expect(JSON.stringify(continuation.messages)).toContain("Inspect the saved deck before making changes")
-  expect(continuation.runContext.progress).toContain(`Current row: "${point === "mid-slide" ? "s2" : "s1"}"`)
-  if (point === "mid-slide") expect(continuation.runContext.progress).toContain(JSON.stringify(["s1", "+", first]))
+  const progress = continuation.messages.at(-1).content.at(-1).text
+  expect(progress).toContain(`Current row: "${point === "mid-slide" ? "s2" : "s1"}"`)
+  if (point === "mid-slide") expect(progress).toContain(JSON.stringify(["s1", "+", first]))
   if (point === "planning") await expect(notify).toHaveCount(0)
   const nextCheck = await pauseRequest(page, airaRoutes.turn.path, 2)
   await resumeTurn.release()

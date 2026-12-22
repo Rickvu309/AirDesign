@@ -97,7 +97,7 @@ function withoutResults(message: ModelMessage): ModelMessage {
 
 function fitModel(chat: SavedChat, cap: number): SavedChat | undefined {
   const probe: ModelMessage = { role: "user", content: chat.answers.length === 0 ? "probe" : chat.answers }
-  const context = turnContext(chat.history, probe, chat.requestAt ?? 0, cap)
+  const context = turnContext(chat.history, probe, chat.requestAt ?? 0, cap, cap)
   if (context === undefined) return undefined
   return {
     ...chat,
