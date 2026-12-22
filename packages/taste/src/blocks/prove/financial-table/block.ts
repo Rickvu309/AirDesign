@@ -86,9 +86,12 @@ export const financialTable = defineBlock({
   minimum: ({ periods }, _form, kit) => {
     if (periods.length === rules.periods) return { ...minimum, w: "{sizing.financialTable.minimum.sixPeriods.w}" }
     if (periods.length > rules.periods) {
-      const most = kit.number("{sizing.financialTable.minimum.sixPeriods.w}")
-      const each = most - kit.number("{sizing.financialTable.minimum.fivePeriods.w}")
-      return { ...minimum, w: most + (periods.length - rules.periods) * each }
+      return {
+        ...minimum,
+        w:
+          kit.number("{sizing.financialTable.labels.w}") +
+          periods.length * kit.number("{sizing.financialTable.period.w}"),
+      }
     }
     return periods.length > rules.standardPeriods
       ? { ...minimum, w: "{sizing.financialTable.minimum.fivePeriods.w}" }

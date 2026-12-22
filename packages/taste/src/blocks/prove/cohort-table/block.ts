@@ -13,6 +13,7 @@ import { fixedFacts } from "../../../tree/index.js"
 import { type Child, columnFrame, type LayoutFrame, originBox, rowFrame } from "../../../tree/index.js"
 import { rampFill } from "../../../tree/index.js"
 import { digitsOf, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
+import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { heatReading } from "../../../families/tables/index.js"
 import { heatScale } from "../../../families/plots/index.js"
@@ -83,6 +84,9 @@ function holder(
 const columns = ["{sizing.cohortTable.start.w}", "{sizing.cohortTable.size.w}"] as const
 const monthWidth = "{sizing.cohortTable.month.w}"
 
+const tableWidthFor = (months: number, kit: Kit) =>
+  kit.number(columns[0]!) + kit.number(columns[1]!) + months * kit.number(monthWidth)
+
 export const cohortTable = defineBlock({
   name: "cohort-table",
   evidence: ["Cohort retention or time until an event", "A distribution, crossed categories or cohort retention"],
@@ -94,7 +98,7 @@ export const cohortTable = defineBlock({
     months > rules.months
       ? {
           ...minimum,
-          w: kit.number("{sizing.cohortTable.minimum.moreMonths.w}") + (months - rules.months) * kit.number(monthWidth),
+          w: Math.max(kit.number("{sizing.cohortTable.minimum.moreMonths.w}"), tableWidthFor(months, kit)),
         }
       : months > rules.standardMonths
         ? { ...minimum, w: "{sizing.cohortTable.minimum.moreMonths.w}" }
@@ -270,7 +274,7 @@ export const cohortTable = defineBlock({
         ],
       )
     const table = { ...grid, props: { ...grid.props, sizing: { w: "hug" as const, h: "hug" as const } } }
-    const tableWidth = kit.number(columns[0]!) + kit.number(columns[1]!) + months * kit.number(monthWidth)
+    const tableWidth = tableWidthFor(months, kit)
     const beside =
       kit.number("{layout.region.body.w}") - tableWidth >=
       kit.number("{sizing.scale.w}") +
