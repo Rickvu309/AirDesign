@@ -28,6 +28,8 @@ In a deck, the slides that show how a thing works are the ones people came for. 
 - Draw the thing itself, not the names of its steps: the real message, screen, row, money or time, each at the size it has in the story.
 - Follow one real case to the place where it breaks. The break gets the most room and the only accent.
 - A row of equal cards, numbered circles, or boxes joined by arrows lists the steps without explaining them. When you see one, find the shape that shows the idea and draw it again.
+- A diagram people know by name keeps its standard form: a cloud, C4, sequence, entity, pipeline or state diagram, a user flow, a story map or user stories. Read `diagram` first.
+- When the idea is time, such as who waits, what overlaps or who acts when, give each person or part its own lane and draw bars to scale against one clock. Make the wait its own bar, and put its length in the title.
 - With no facts given, say what can go wrong, never how often. Write "Example" beside values you made up.
 
 ## Draw a subject

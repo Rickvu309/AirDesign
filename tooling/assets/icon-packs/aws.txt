@@ -72,6 +72,19 @@ x-ray | aws:Architecture-Service-Icons_07312026/Arch_Developer-Tools/64/Arch_AWS
 amplify | aws:Architecture-Service-Icons_07312026/Arch_Front-End-Web-Mobile/64/Arch_AWS-Amplify_64.svg | AWS Amplify | frontend, web hosting, mobile
 ses | aws:Architecture-Service-Icons_07312026/Arch_Business-Applications/64/Arch_Amazon-Simple-Email-Service_64.svg | Amazon Simple Email Service (SES) | email, mail
 iot-core | aws:Architecture-Service-Icons_07312026/Arch_Internet-of-Things/64/Arch_AWS-IoT-Core_64.svg | AWS IoT Core | iot, devices, mqtt
+nat-gateway | aws:Resource-Icons_07312026/Res_Networking-Content-Delivery/Res_Amazon-VPC_NAT-Gateway_48.svg | NAT gateway | nat, outbound, egress, network address translation
+internet-gateway | aws:Resource-Icons_07312026/Res_Networking-Content-Delivery/Res_Amazon-VPC_Internet-Gateway_48.svg | Internet gateway | igw, inbound, vpc gateway
+vpc-endpoint | aws:Resource-Icons_07312026/Res_Networking-Content-Delivery/Res_Amazon-VPC_Endpoints_48.svg | VPC endpoint | private endpoint, gateway endpoint, interface endpoint
+application-load-balancer | aws:Resource-Icons_07312026/Res_Networking-Content-Delivery/Res_Elastic-Load-Balancing_Application-Load-Balancer_48.svg | Application Load Balancer (ALB) | alb, load balancer, http
+network-load-balancer | aws:Resource-Icons_07312026/Res_Networking-Content-Delivery/Res_Elastic-Load-Balancing_Network-Load-Balancer_48.svg | Network Load Balancer (NLB) | nlb, load balancer, tcp
+cloudwatch-alarm | aws:Resource-Icons_07312026/Res_Management-Governance/Res_Amazon-CloudWatch_Alarm_48.svg | Amazon CloudWatch alarm | alarm, alert, monitoring
+user | aws:Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_User_48_Light.svg | User | person, customer, actor
+users | aws:Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Users_48_Light.svg | Users | people, customers, clients, actors
+client | aws:Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Client_48_Light.svg | Client | browser, desktop, laptop, computer
+mobile-client | aws:Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Mobile-client_48_Light.svg | Mobile client | phone, mobile app, smartphone
+internet | aws:Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Internet_48_Light.svg | Internet | web, public internet, globe
+server | aws:Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Server_48_Light.svg | Traditional server | on premises server, host, machine
+generic-application | aws:Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Generic-Application_48_Light.svg | Generic application | app, external system, third party
 cloud | aws:Architecture-Group-Icons_07312026/AWS-Cloud_32.svg | AWS Cloud | cloud zone, group
 cloud-logo | aws:Architecture-Group-Icons_07312026/AWS-Cloud-logo_32.svg | AWS Cloud logo | aws logo, cloud zone, group
 region | aws:Architecture-Group-Icons_07312026/Region_32.svg | Region | aws region, zone, group

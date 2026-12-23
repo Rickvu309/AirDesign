@@ -93,7 +93,7 @@ Any other outline is a `path`: `d` holds SVG path commands, up to 4,000 characte
 - `fit`: `fit` (the default, shows all of it), `fill` (covers the box), `crop`, `tile`. `crop: { left?, top?, right?, bottom? }` in percent, 0 to 99. `recolor`: a colour every visible pixel takes, or `"none"`.
 - A picture takes `shape`, `radius`, `stroke`, `opacity`, `effect` and `mask`. A shape or a slide can take a picture as its `fill`, to put words over a photo.
 - A picture with no see-through parts on a slide that is not white arrives inside a light card frame; insert returns the card.
-- `icon`: a Lucide name such as `trending-up`, or a pack name such as `aws/lambda`. `icons({ query, pack? })` finds them. An icon takes its colour from `stroke`.
+- `icon`: a Lucide name such as `trending-up`, or a pack name such as `aws/lambda`. `icons({ query, pack? })` finds them. A Lucide icon takes its colour from `stroke`. Leave `stroke` out on a pack icon: it keeps the vendor's own colours.
 
 ## Slides
 
