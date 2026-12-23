@@ -117,10 +117,7 @@ describe("the route table is the only way in", () => {
   it("nothing compares a path outside the table", async () => {
     const file = await parsedFile("server.ts")
     const isPath = (node: unknown): boolean => literalText(node)?.startsWith("/") === true
-    const reader = file.all.find((node) => node.type === "FunctionDeclaration" && nameOf(node.id) === "readTarget")
-    if (reader === undefined) throw new Error("readTarget")
     const compared = file.all.filter((node) => {
-      if (node.start >= reader.start && node.end <= reader.end) return false
       if (node.type === "BinaryExpression") return isPath(node.left) || isPath(node.right)
       if (node.type === "SwitchCase") return isPath(node.test)
       if (node.type !== "CallExpression" || !isTree(node.callee) || node.callee.type !== "MemberExpression")
