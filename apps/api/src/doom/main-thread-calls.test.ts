@@ -182,6 +182,12 @@ const worst: Readonly<Record<string, ((at: Swept) => string) | typeof own>> = {
         }))
       }
     }) }).areas`,
+  graphGeometry: () =>
+    `graphGeometry({
+      box: { x: 0, y: 0, w: 1920, h: 1080 },
+      boxes: Array.from({ length: 16 }, (_, at) => ({ id: "b" + at, w: 90, h: 40 })),
+      lines: Array.from({ length: 24 }, (_, at) => ({ from: "b" + at % 16, to: "b" + (at * 7 + 3 + Math.floor(at / 16)) % 16 })).filter(({ from, to }) => from !== to),
+    }).lines.length`,
   find: own,
   icons: own,
   shapes: own,

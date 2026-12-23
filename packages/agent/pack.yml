@@ -3,6 +3,7 @@ public:
   runtime: [src/index.ts]
   testing: [src/testing/evals.ts]
 dependencies:
+  - packages/agent/src/graph-geometry
   - packages/doom#runtime
   - packages/doom#testing
   - packages/taste#runtime

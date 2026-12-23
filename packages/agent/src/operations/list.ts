@@ -10,6 +10,7 @@ import { find } from "./find.js"
 import { findings } from "./findings.js"
 import { floorPlan } from "./floor-plan.js"
 import { get } from "./get.js"
+import { graphGeometry } from "./graph-geometry.js"
 import { group } from "./group.js"
 import { icons } from "./icons.js"
 import { importModel } from "./import-model.js"
@@ -49,6 +50,7 @@ export const operations = {
   findings,
   floorPlan,
   get,
+  graphGeometry,
   group,
   icons,
   importModel,

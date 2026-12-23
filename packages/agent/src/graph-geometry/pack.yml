@@ -1,0 +1,8 @@
+enforce_folder_privacy: true
+public: [index.ts]
+max_public_names: 3
+max_lines: 1630
+door:
+  index.ts:
+    arrange-graph.ts: [arrangeGraph]
+    read-graph.ts: [readGraph]

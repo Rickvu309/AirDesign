@@ -93,6 +93,7 @@ get({ target: s }).problems
 - `draw({parent,paths,name?,viewBox?,box?})` returns `{id,paths,space}` (frame, path ids, coordinates). Paint back to front locally or fit `viewBox:[x,y,w,h]` into `box`. Use SVG `d` (optional closed-shape `tone`), smooth `points` ([x,y,width?]), nonoverlapping SVG or pressure `marks` with optional `between`, or image `trace` (see `manga-ink`). Set name, fill, stroke, strokeWidth, dash, opacity. Paths may split. Redraw one with `draw({...art.space,paths:[{target:art.paths[0],d}]})`.
   - `draw({parent:slide,paths:[{d:"M0 0L10 10"},{points:[[0,5,0],[4,1,2],[9,5,0]]}]})`
 - `exportDeck({ format, slides? })` links a `pdf`, `pptx` or `png` download in `exports`.
+- `graphGeometry({ box, boxes, groups?, lines?, path?, direction? })` places boxes of any size inside `box` and routes lines that cross no box and no label. It draws nothing. `boxes: [{ id, w, h }]`, plus `x, y` to keep one where it is. `groups: [{ id, holds, title?: { w, h } }]`. `lines: [{ from, to, label?: { w, h } }]`. `path`: ids to join in one straight run. `id` is a layer id or any word. Returns `{ boxes, groups, titles, lines }`, the first three keyed by id. With layer ids, `update({ target: id, box })` places each and `insert({ parent: slide, kind: "line", ...line, text })` draws each line. A refusal names what to change.
 
 ## Look fields
 
