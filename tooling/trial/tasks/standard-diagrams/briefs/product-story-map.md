@@ -1,0 +1,1 @@
+Make a user story map for a gym booking app, from finding a class to coming back next week. Members book classes, coaches run them and the front desk checks people in. Split it into a first release we could open one gym with, a second release and later.

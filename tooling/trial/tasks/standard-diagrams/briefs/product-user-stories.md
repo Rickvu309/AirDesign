@@ -1,0 +1,1 @@
+Turn this into a slide our product team can plan from: the epic is that a shopper can return an item without calling us. Show the user stories under it, each written as who, what and why, with its acceptance criteria, and how the stories depend on each other.

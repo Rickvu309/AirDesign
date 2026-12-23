@@ -1,0 +1,1 @@
+Draw a sequence diagram of sign-in with OAuth 2.0 authorization code flow and PKCE, between the user, our single-page app, the identity provider and our API. Include what happens when the access token expires.

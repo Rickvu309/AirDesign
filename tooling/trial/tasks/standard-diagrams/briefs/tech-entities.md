@@ -1,0 +1,1 @@
+Draw an entity relationship diagram for a hotel booking product. A guest makes many bookings. A booking has one or more booked rooms, each for one room type and a nightly rate. A hotel has many room types and many rooms, and a room belongs to one room type. A booking has zero or more payments. A guest can leave one review for each booking. Show keys and the main fields.
