@@ -41,6 +41,7 @@ export const signInOf = (status, path) => {
 
 const callers = {
   "own-page": { words: "our page", signIn: ["yes", "no"] },
+  admin: { words: "admin", signIn: ["link or token"] },
   agent: { words: "agent", signIn: ["yes"] },
   "oauth-client": { words: "OAuth client", signIn: ["no"] },
   "link-or-token": { words: "link or token", signIn: ["link or token"] },

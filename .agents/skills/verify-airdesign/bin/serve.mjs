@@ -191,6 +191,7 @@ async function startStack(
     send: async (mail) => {
       appendFileSync(mailFile, `${JSON.stringify(mail)}\n`)
     },
+    ...(adminEmails(process.env) === undefined ? {} : { admin: adminEmails(process.env) }),
     aira: {
       ...aira,
       transport: countedTransport(aira.transport, (counts) =>
@@ -262,4 +263,14 @@ async function packageFromRepoOrTool(repo, toolRepo, file, name) {
   const rebuilt = await import(url.href)
   if (rebuilt[name] === undefined) throw new Error(`rebuild the API to load ${file}`)
   return rebuilt
+}
+
+export function adminEmails(env) {
+  const emails = (env.ADMIN_EMAILS ?? "")
+    .split(",")
+    .map((email) => email.trim().toLowerCase())
+    .filter((email) => email.length > 0)
+  if (emails.length === 0) return undefined
+  const off = { sentry: undefined, posthog: undefined, github: undefined, intercom: undefined, linear: undefined }
+  return { settings: { emails, ...off }, team: (env.INTERNAL_EMAILS ?? "").split(",") }
 }

@@ -25,6 +25,7 @@ function agent() {
     sharing: async (ask) => ({ ok: true, value: { done: ask.verb } }),
     uploadLink: async () => ({ ok: true, url: "https://upload.example/u/1", expires: "2026-12-08T10:00:00Z" }),
     photos: async () => ({ ok: true, photos: [] }),
+    admin: async () => ({ people: [], hidden: 0 }),
     edit: async (deck, edit) => {
       sent.push(JSON.parse(JSON.stringify(edit.writes)))
       return decks.edit(deck, edit)

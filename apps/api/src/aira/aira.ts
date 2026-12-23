@@ -18,7 +18,7 @@ import {
   type ReplyBlock,
 } from "@airdesign/catalog"
 import { bytesOf } from "@airdesign/doom"
-import { carriedInstructions } from "@airdesign/agent"
+import { carriedInstructions, forAdmin } from "@airdesign/agent"
 import { allowance, usage } from "@airdesign/usage"
 import { airaOffered, capOf, hostedLimits, type AiraLimits } from "./aira-limits.js"
 import { ceilingRefusal, sharedSpend } from "./shared-spend.js"
@@ -118,6 +118,7 @@ type AiraHost = {
   readonly mint: () => string
   readonly closing: Closing
   readonly track?: Track
+  readonly admin?: boolean
 }
 
 export type AiraAnswer = { readonly status: number; readonly body: unknown; readonly retryAfter?: number }
@@ -438,7 +439,7 @@ export async function airaTurn(
       {
         messages: airaMessages(parsed.deck, parsed.messages),
         ...(runContext === undefined ? {} : { runContext }),
-        system: airaSystem,
+        system: forAdmin(airaSystem, host.admin === true),
         tools: airaTools,
         effort: settings.effort ?? airaEffort,
       },

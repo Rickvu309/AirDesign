@@ -88,3 +88,11 @@ it("answers a skill URI it does not serve as invalid params", async () => {
     await expect(new SkillsClient(client).get("skill://missing/SKILL.md")).rejects.toThrow(/No skill is served/)
   })
 })
+
+it("serves the admin skill to no one over skill URIs, since only an admin's agent reads it", async () => {
+  await withClient(async (client) => {
+    const skillsClient = new SkillsClient(client)
+    await expect(skillsClient.get("skill://admin/SKILL.md")).rejects.toThrow(/No skill is served/)
+    expect((await skillsClient.list()).skills.map((skill) => skill.uri)).not.toContain("skill://admin/SKILL.md")
+  })
+})

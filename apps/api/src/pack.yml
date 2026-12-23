@@ -5,6 +5,7 @@ dependencies:
   - packages/doom#runtime
   - packages/doom#testing
   - apps/api/src/account
+  - apps/api/src/admin
   - apps/api/src/account#testing
   - apps/api/src/aira
   - apps/api/src/doom

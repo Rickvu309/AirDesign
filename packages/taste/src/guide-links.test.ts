@@ -44,8 +44,10 @@ describe("guide links", () => {
     expect([...named].filter((name) => /^(study|product|mechanism|archetype|studio)-/.test(name))).toEqual([])
   })
 
-  it("reaches every guide from air-mode by following the names in it", () => {
-    expect([...names].filter((name) => !reachedFrom("air-mode").has(name))).toEqual([])
+  it("reaches every guide from air-mode by following the names in it, but the admin guide only admins are told of", () => {
+    const reached = reachedFrom("air-mode")
+    expect([...names].filter((name) => !reached.has(name))).toEqual(inFolder("admin"))
+    expect(inFolder("admin").filter((name) => reached.has(name))).toEqual([])
   })
 
   it("sends each request in air-mode to one of the eight playbooks", () => {

@@ -2,7 +2,7 @@ import { guide, guides, offeredStyles, style, styleText } from "@airdesign/taste
 import { describe, expect, it } from "vitest"
 
 import { callTool, type DeckHost, type Session } from "./index.js"
-import { carriedGuides, carriedNote, carriedPages } from "./instructions.js"
+import { adminGuide, carriedGuides, carriedNote, carriedPages } from "./instructions.js"
 import { getStyleTool, readSkillTool } from "./skill-tools.js"
 import { memoryDecks, started } from "./testing/memory-decks.js"
 
@@ -33,7 +33,7 @@ describe("airdesign_read_skill and airdesign_get_style", () => {
     )
     expect(index.skills.map((skill) => skill.name)).not.toContain("execute")
     expect(index.text).toContain("Start with `air-mode`")
-    for (const each of guides()) {
+    for (const each of guides().filter(({ name }) => name !== adminGuide)) {
       const read = await callTool("airdesign_read_skill", { name: each.name }, session, host)
       expect(read.ok, each.name).toBe(true)
     }
@@ -79,7 +79,9 @@ describe("airdesign_read_skill and airdesign_get_style", () => {
       ok: false,
       refusal: "field",
       field: "name",
-      available: guides().map((entry) => entry.name),
+      available: guides()
+        .map((entry) => entry.name)
+        .filter((name) => name !== adminGuide),
     })
 
     const traversal = await callTool("airdesign_read_skill", { name: "../package.json" }, session, host)

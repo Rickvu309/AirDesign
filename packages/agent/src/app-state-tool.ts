@@ -4,6 +4,7 @@ import * as doom from "@airdesign/doom"
 import { answered, hostRefused, refused, type Answer } from "./answer.js"
 import { deckPage } from "./budget.js"
 import type { DeckHost } from "./deck-host.js"
+import { forAdmin } from "./instructions.js"
 
 export async function appStateTool(raw: unknown, host: DeckHost): Promise<Answer> {
   const parsed = readAppState(raw)
@@ -30,7 +31,8 @@ export async function appStateTool(raw: unknown, host: DeckHost): Promise<Answer
           ...(tab.selection === undefined ? {} : { selection: tab.selection }),
         }
       : null
-  return answered(openDeck === null ? "No deck is open in an AirDesign tab." : "A deck is open in an AirDesign tab.", {
+  const note = openDeck === null ? "No deck is open in an AirDesign tab." : "A deck is open in an AirDesign tab."
+  return answered(forAdmin(note, host.admin !== undefined), {
     ok: true,
     decks,
     openDeck,

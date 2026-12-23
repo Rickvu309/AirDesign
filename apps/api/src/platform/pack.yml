@@ -44,5 +44,5 @@ public:
       start-settings.ts,
     ]
   testing: [testing/migrations.ts, testing/painted-sweep.ts]
-max_public_names: 161
+max_public_names: 178
 max_lines: 6400

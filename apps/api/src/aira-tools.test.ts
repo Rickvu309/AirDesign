@@ -4,11 +4,13 @@ import { airaAskTool, airaPlanTool, countryHeader, mcpRoutes } from "@airdesign/
 import { Client as McpClient, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
 import { afterAll, beforeAll, expect, it } from "vitest"
 
+import { airaSystem } from "./aira/aira.js"
 import { Replay } from "./testing/aira-replay.js"
 import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail } from "./index.js"
 
 const deck = "airadeck"
+const adminEmail = `ada${randomBytes(6).toString("hex")}@example.com`
 const mails: Mail[] = []
 const replay = new Replay()
 let main = ""
@@ -34,6 +36,17 @@ beforeAll(async () => {
       secret: "test-user-secret-not-real-0123456789abcdef",
       transport: replay.transport,
       log: () => {},
+    },
+    admin: {
+      settings: {
+        emails: [adminEmail],
+        sentry: undefined,
+        posthog: undefined,
+        github: undefined,
+        intercom: undefined,
+        linear: undefined,
+      },
+      team: [],
     },
   })
   main = served.base
@@ -95,4 +108,18 @@ it("gives Aira the model's MCP tools and instructions plus private plan and ques
   } finally {
     await client.close()
   }
+})
+
+it("gives Aira the system every agent had, with one line more for an admin", async () => {
+  const systemFor = async (email: string) => {
+    const cookie = await signInByCode(main, mails, email)
+    replay.play({ name: "turn.sse" })
+    const body = { deck, messages: [{ role: "user", content: "How is AirDesign doing?" }] }
+    expect((await ask(main, "POST", "/aira/turn", body, cookie, { [countryHeader]: "VN" })).status).toBe(200)
+    return replay.calls.at(-1)?.call.system
+  }
+  expect(await systemFor(`aira${randomBytes(6).toString("hex")}@example.com`)).toBe(airaSystem)
+  const admin = await systemFor(adminEmail)
+  expect(admin?.startsWith(`${airaSystem}\n`)).toBe(true)
+  expect(admin).toContain("`admin` skill")
 })

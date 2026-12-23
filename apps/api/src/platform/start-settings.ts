@@ -116,6 +116,16 @@ type StartSettings = {
     readonly internalEmails: string | undefined
   }
   readonly intercom: { readonly messengerSecret: string; readonly userSecret: string } | undefined
+  readonly admin: AdminSettings | undefined
+}
+
+export type AdminSettings = {
+  readonly emails: readonly string[]
+  readonly sentry: { readonly token: string; readonly org: string; readonly projects: readonly string[] } | undefined
+  readonly posthog: { readonly key: string; readonly project: string; readonly host: string } | undefined
+  readonly github: { readonly repo: string; readonly token: string | undefined } | undefined
+  readonly intercom: { readonly token: string } | undefined
+  readonly linear: string | undefined
 }
 
 function together<const Names extends readonly SettingName[]>(
@@ -242,6 +252,56 @@ function readLinear(env: Environment): LinearSettings | undefined {
   return key && teamId && stateId && feedback && agent ? { key, teamId, stateId, feedback, agent } : undefined
 }
 
+function listed(text: string | undefined): readonly string[] {
+  return (text ?? "")
+    .split(",")
+    .map((each) => each.trim().toLowerCase())
+    .filter((each) => each.length > 0)
+}
+
+export function posthogQueryHost(host: string | undefined): string {
+  const url = urlOf(host ?? "https://us.i.posthog.com") ?? new URL("https://us.i.posthog.com")
+  const labels = url.hostname.split(".")
+  if (labels.length > 2 && labels[1] === "i") url.hostname = [labels[0], ...labels.slice(2)].join(".")
+  return url.origin
+}
+
+function readAdmin(env: Environment): AdminSettings | StartRefusal | undefined {
+  const sentry = together(env, ["SENTRY_READ_TOKEN", "SENTRY_ORG", "SENTRY_PROJECTS"] as const)
+  if (sentry !== undefined && "refusal" in sentry) return sentry
+  const posthog = together(env, ["POSTHOG_READ_KEY", "POSTHOG_PROJECT_ID"] as const)
+  if (posthog !== undefined && "refusal" in posthog) return posthog
+  if (posthog !== undefined && !/^\d+$/.test(posthog.values[1]))
+    return refusal("POSTHOG_PROJECT_ID", "is not a project id")
+  const repo = value(env, "GITHUB_REPO")
+  if (repo !== undefined && !/^[\w.-]+\/[\w.-]+$/.test(repo)) return refusal("GITHUB_REPO", "is not owner/name")
+  const githubToken = value(env, "GITHUB_READ_TOKEN")
+  if (githubToken !== undefined && repo === undefined)
+    return refusal("GITHUB_REPO", "is missing while GITHUB_READ_TOKEN is set")
+  const emails = listed(value(env, "ADMIN_EMAILS"))
+  if (emails.length === 0) return undefined
+  const intercom = value(env, "INTERCOM_ACCESS_TOKEN")
+  return {
+    emails,
+    sentry: sentry && {
+      token: sentry.values[0],
+      org: sentry.values[1],
+      projects: sentry.values[2]
+        .split(",")
+        .map((each) => each.trim())
+        .filter((each) => each.length > 0),
+    },
+    posthog: posthog && {
+      key: posthog.values[0],
+      project: posthog.values[1],
+      host: posthogQueryHost(value(env, "POSTHOG_HOST")),
+    },
+    github: repo === undefined ? undefined : { repo, token: githubToken },
+    intercom: intercom === undefined ? undefined : { token: intercom },
+    linear: readLinear(env)?.key,
+  }
+}
+
 function hostOf(text: string): string {
   return urlOf(text)?.hostname.toLowerCase() ?? ""
 }
@@ -298,6 +358,8 @@ export function readStartSettings(env: Environment): StartSettings | StartRefusa
   if (value(env, "POSTHOG_KEY") !== undefined && (airaSecret === undefined || airaSecret.length < 32))
     return refusal("AIRA_USER_SECRET", "is missing or shorter than 32 characters while POSTHOG_KEY is set")
   const messengerSecret = value(env, "INTERCOM_MESSENGER_SECRET")
+  const admin = readAdmin(env)
+  if (admin !== undefined && "refusal" in admin) return admin
   const hosts = hostList(value(env, "API_HOSTS")) ?? [
     ...new Set([hostOf(publicOrigin), hostOf(resource), ...localHosts]),
   ]
@@ -345,6 +407,7 @@ export function readStartSettings(env: Environment): StartSettings | StartRefusa
       internalEmails: value(env, "INTERNAL_EMAILS"),
     },
     intercom: messengerSecret && airaSecret ? { messengerSecret, userSecret: airaSecret } : undefined,
+    admin,
   }
 }
 

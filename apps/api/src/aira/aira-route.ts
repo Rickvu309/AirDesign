@@ -17,6 +17,7 @@ type AiraVisit = {
     readonly closing: Closing
     readonly forwardSecret?: string
     readonly track: Track
+    readonly adminReads?: ((email: string) => unknown) | undefined
   }
   readonly now: () => number
   readonly mint: () => string
@@ -65,7 +66,15 @@ export function airaRouteList<Visit extends AiraVisit>(http: JsonHttp<Visit>): r
         const signed = await http.signedJson(visit)
         if (signed === undefined) return
         const answer = await airaTurn(
-          { settings: options.aira, db: options.session, now, mint, closing: options.closing, track: options.track },
+          {
+            settings: options.aira,
+            db: options.session,
+            now,
+            mint,
+            closing: options.closing,
+            track: options.track,
+            admin: options.adminReads?.(signed.email) !== undefined,
+          },
           signed.email,
           req.headers[countryHeader],
           signed.raw,

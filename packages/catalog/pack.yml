@@ -6,5 +6,5 @@ public:
   - src/icon-search.ts
   - src/testing/icon-corpus.ts
   - src/undo-copy.ts
-max_public_names: 240
-max_lines: 4060
+max_public_names: 275
+max_lines: 4650

@@ -1,5 +1,6 @@
 import { bytesOf } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
+import { instructions as plainInstructions } from "@airdesign/agent"
 import { memoryDecks } from "@airdesign/agent/testing/evals"
 import { Client, InMemoryTransport } from "@modelcontextprotocol/client"
 import { expect, it } from "vitest"
@@ -45,11 +46,17 @@ const deckView: ViewHost = {
   media: unanswered,
 }
 
-async function firstCall(view: ViewHost | null = deckView): Promise<{ listing: Listing; instructions: string }> {
+async function firstCall(
+  view: ViewHost | null = deckView,
+  admin = false,
+): Promise<{ listing: Listing; instructions: string }> {
   let minted = 0
+  const decks = memoryDecks(
+    () => doom.doomFromTree({ theme: testTheme, slides: [{ name: "Title", children: [] }] }).doom,
+  )
   const server = createServer(
     { agent: "aira", mint: () => `minted${String((minted += 1))}` },
-    memoryDecks(() => doom.doomFromTree({ theme: testTheme, slides: [{ name: "Title", children: [] }] }).doom),
+    admin ? { ...decks, admin: async () => "not-found" as const } : decks,
     { app: "https://studio.example", site: "https://site.example" },
     view ?? undefined,
   )
@@ -76,6 +83,13 @@ it("costs a host at most 1,000 tokens for the listing and the instructions toget
   const { listing, instructions } = await firstCall()
   expect(instructions).not.toBe("")
   expect(firstCallFault(listing, instructions)).toBeUndefined()
+})
+
+it("gives an admin's agent the same listing and instructions as every other agent", async () => {
+  const plain = await firstCall()
+  const own = await firstCall(deckView, true)
+  expect(plain.instructions).toBe(plainInstructions)
+  expect(own).toEqual(plain)
 })
 
 it("counts a tool only the app can call as nothing", async () => {

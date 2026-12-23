@@ -14,4 +14,7 @@ export const plainGoods: Readonly<Record<string, readonly Good[]>> = {
   "any /files": [{ method: "GET", shape: "none", answers: 403, says: "wrong or has expired" }],
   "POST /waitlist/join": [{ shape: "json", answers: 200, fields: { email: "good@example.com" } }],
   "POST /waitlist/leave": [{ shape: "json", answers: 200, fields: { token: "t".repeat(43) } }],
+  "POST /admin/data/overview": [{ shape: "none", answers: 404 }],
+  "POST /admin/data/people": [{ shape: "none", answers: 404 }],
+  "POST /admin/data/person": [{ shape: "none", answers: 404 }],
 }

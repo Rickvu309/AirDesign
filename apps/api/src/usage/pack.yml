@@ -4,6 +4,7 @@ dependencies:
   - apps/api/src/account
   - apps/api/src/platform
 public:
+  - usage-counts.ts
   - aira-ledger.ts
   - credits-route.ts
   - credits.ts

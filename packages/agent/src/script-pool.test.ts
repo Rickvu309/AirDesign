@@ -18,6 +18,19 @@ describe("script pool", () => {
     if (ready.some((end) => !end.ok)) throw new Error(JSON.stringify(ready))
   })
 
+  it("leaves a hidden function out of the script exactly as if it were never defined", async () => {
+    const script =
+      "[typeof refuse, Object.keys(globalThis).includes('refuse'), (() => { try { refuse({}) } catch (e) { return `${e.name}: ${e.message}` } })()]"
+    const hidden = await scripts.run({ account: "account-a", script, hidden: ["refuse"], operation: echo })
+    const never = await scriptPool(["insert"]).run({ account: "account-a", script, operation: echo })
+    expect(hidden).toEqual(never)
+    expect(hidden).toMatchObject({ ok: true, result: ["undefined", false, expect.stringMatching(/^ReferenceError/)] })
+    const thrown = "insert({})\nrefuse({})"
+    expect(await scripts.run({ account: "account-a", script: thrown, hidden: ["refuse"], operation: echo })).toEqual(
+      await scriptPool(["insert"]).run({ account: "account-a", script: thrown, operation: echo }),
+    )
+  })
+
   it("answers another account in under a second while one account submits four looping scripts", async () => {
     const loops = [1_500, 250, 250, 250].map((ms) => runScript("while (true) {}", "account-a", ms))
     const started = performance.now()

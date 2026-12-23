@@ -144,6 +144,14 @@ export function startApi(
     watch,
     truth,
     ...(intercom && { intercom }),
+    ...(settings.admin && {
+      admin: {
+        settings: settings.admin,
+        team: (signals.internalEmails ?? "").split(","),
+        userSecret: aira.secret,
+        allowance: aira.limits.allowance,
+      },
+    }),
     trimHistory,
     ...(compareFontLayout
       ? {

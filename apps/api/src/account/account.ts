@@ -260,6 +260,8 @@ with account as (
 insert into session.access (token, email, issued) values ($2, $1, now())
 `
 
+export const smokeEmail = "smoke@airdesign.app"
+
 export async function openSmokeSession(db: Sql, email: string): Promise<string> {
   const token = newToken()
   await db.query(smokeSessionSql, [email, digest(token)])

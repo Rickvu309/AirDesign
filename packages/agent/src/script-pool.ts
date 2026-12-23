@@ -26,7 +26,13 @@ export type OpAnswer =
   | { readonly ok: false; readonly message: string }
 export type Operation = (verb: string, fields: unknown) => Promise<OpAnswer>
 
-type Run = { readonly account: string; readonly script: string; readonly operation: Operation; readonly ms?: number }
+type Run = {
+  readonly account: string
+  readonly script: string
+  readonly hidden?: readonly string[]
+  readonly operation: Operation
+  readonly ms?: number
+}
 type Borrowed = Worker | "busy" | "crash"
 
 const workerFile = new URL(`./script-worker${extname(fileURLToPath(import.meta.url))}`, import.meta.url)
@@ -139,7 +145,7 @@ export function scriptPool(verbs: readonly string[]) {
     })
   }
 
-  async function run({ account, script, operation, ms = scriptLimits.ms }: Run): Promise<ScriptEnd> {
+  async function run({ account, script, hidden = [], operation, ms = scriptLimits.ms }: Run): Promise<ScriptEnd> {
     const worker = await borrow(account)
     if (typeof worker === "string") return { ok: false, stop: worker, logs: [] }
     const { port1, port2 } = new MessageChannel()
@@ -201,7 +207,7 @@ export function scriptPool(verbs: readonly string[]) {
             Atomics.notify(flag, 0)
           })
       })
-      const job: ScriptJob = { script, port: port2, flag }
+      const job: ScriptJob = { script, hidden, port: port2, flag }
       try {
         worker.postMessage(job, [port2])
       } catch {

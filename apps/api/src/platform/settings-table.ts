@@ -1,4 +1,6 @@
-type Group = "Database" | "Address" | "Mail" | "Files" | "Aira" | "Services" | "Development"
+import { adminSettings } from "./admin-settings-table.js"
+
+export type Group = "Database" | "Address" | "Mail" | "Files" | "Aira" | "Services" | "Development"
 
 type Reader = "start" | "bootstrap" | "setup" | "instrument"
 
@@ -450,6 +452,7 @@ export const settings = [
     fallback: "off",
     readBy: ["start"],
   },
+  ...adminSettings,
   {
     name: "SMOKE_TOKEN",
     group: "Services",

@@ -9,6 +9,7 @@ import {
   waitlistPaths,
 } from "./deck-routes.js"
 import { doomPaths } from "./doom-wire.js"
+import { adminDataPaths } from "./admin-paths.js"
 import { crashRoute } from "./crash.js"
 import { feedbackRoute } from "./feedback.js"
 import { imageUploadPath } from "./image-address.js"
@@ -34,4 +35,5 @@ export const browserApiPaths: readonly string[] = [
   intercomTokenRoute.path,
   logoRoutes.find.path,
   imageUploadPath,
+  ...Object.values(adminDataPaths),
 ]
