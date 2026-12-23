@@ -39,28 +39,28 @@
   },
   {
     "ask": "our system architecture for the engineering review",
-    "want": ["architecture", "container-view", "system-context"]
+    "want": ["diagram"]
   },
   { "ask": "which teams handle each step of onboarding a new client", "want": ["swimlane-flow", "owners-table"] },
   { "ask": "the main reasons customers cancel", "want": ["fishbone", "cause-and-effect", "issue-tree", "pareto"] },
   { "ask": "break down why profit fell into its drivers", "want": ["driver-equation", "issue-tree", "waterfall"] },
   {
     "ask": "how a user request travels through our backend and the latency at each hop",
-    "want": ["request-path", "sequence-diagram"]
+    "want": ["diagram"]
   },
-  { "ask": "the deployment pipeline from commit to production", "want": ["ci-cd-pipeline", "pipeline"] },
+  { "ask": "the deployment pipeline from commit to production", "want": ["diagram", "pipeline"] },
   {
     "ask": "how our data warehouse gets its data from source systems",
-    "want": ["data-pipeline", "pipeline", "data-flow"]
+    "want": ["diagram", "pipeline"]
   },
   { "ask": "the decision process for approving a refund", "want": ["flowchart", "decision-tree"] },
-  { "ask": "the virtuous cycle of more users bringing more sellers", "want": ["causal-loop", "cycle"] },
+  { "ask": "the virtuous cycle of more users bringing more sellers", "want": ["diagram", "cycle"] },
   { "ask": "the leadership team structure", "want": ["org-chart", "team-grid"] },
   {
     "ask": "how our platform connects partners, suppliers and customers",
-    "want": ["hub-and-spoke", "system-context", "system-landscape"]
+    "want": ["hub-and-spoke", "diagram"]
   },
-  { "ask": "how the AI assistant uses tools to answer questions", "want": ["agent-architecture", "rag-pipeline"] },
+  { "ask": "how the AI assistant uses tools to answer questions", "want": ["diagram"] },
   { "ask": "the competitive pressure in the airline industry", "want": ["five-forces"] },
   { "ask": "the states an invoice goes through from draft to paid", "want": ["state-machine", "process-flow"] },
   { "ask": "what our company does as a set of business capabilities", "want": ["capability-map"] },

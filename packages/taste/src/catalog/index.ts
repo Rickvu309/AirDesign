@@ -31,6 +31,7 @@ import { firstFilled, fitsRoom } from "./fill-levels.js"
 import { widthSteps, widthThatFits } from "./width-that-fits.js"
 import type { definitions } from "./block-list.js"
 import { blockDefinitions, definitionNamed } from "./block-names.js"
+import { isOffered } from "./block-renames.js"
 import { guideOf } from "./block-guide.js"
 import { resolvedMinimum } from "./block-minimums.js"
 import { narrowAware } from "./in-room.js"
@@ -67,6 +68,7 @@ function computeListed(definition: Definition, variables: Variables, theme: Them
   const minimum = (form: string, raw?: unknown) => resolvedMinimum(definition.minimumOf(form, kit, raw), variables)
   return {
     name,
+    offered: isOffered(name),
     need,
     jobs: jobsOf(definition.evidence),
     purpose,

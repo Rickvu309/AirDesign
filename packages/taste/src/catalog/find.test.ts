@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 import { needs } from "../variables/index.js"
 import { jobEvidence, slideJobDescriptions } from "../families/kit/index.js"
 import { blockDefinitions } from "./block-names.js"
+import { offeredBlocks } from "./offered-blocks.js"
 import findExamples from "./find-examples.json" with { type: "json" }
 import findPurposes from "./find-purposes.json" with { type: "json" }
 import findWords from "./find-words.json" with { type: "json" }
@@ -80,9 +81,9 @@ describe("find's index", () => {
     expect(shown[4]).toEqual(other ?? ranked[4])
   })
 
-  it("gives every block three asks in a person's words, none naming the block and none given to two blocks", () => {
+  it("gives every offered block three asks in a person's words, none naming the block and none given to two blocks", () => {
     const given = new Map<string, string[]>()
-    const problems = [...blockDefinitions.keys()].flatMap((block) => {
+    const problems = offeredBlocks().flatMap(({ name: block }) => {
       const asks = examplesOf(block)
       for (const ask of asks) given.set(ask.toLowerCase(), [...(given.get(ask.toLowerCase()) ?? []), block])
       const named = new RegExp(`\\b${block.replaceAll("-", "[- ]")}\\b`, "i")
@@ -98,8 +99,9 @@ describe("find's index", () => {
     const shared = [...given].flatMap(([ask, blocks]) =>
       blocks.length > 1 ? [`"${ask}" is given to ${blocks.join(" and ")}`] : [],
     )
-    const stray = Object.keys(findExamples).flatMap((block) =>
-      blockDefinitions.has(block) ? [] : [`${block} in find-examples.json names no block`],
+    const indexed = new Set(findIndex().units.map(({ unit }) => unit.name))
+    const stray = Object.keys(findExamples).flatMap((name) =>
+      indexed.has(name) ? [] : [`${name} in find-examples.json names no offered block or guide`],
     )
     expect([...problems, ...shared, ...stray]).toEqual([])
   })

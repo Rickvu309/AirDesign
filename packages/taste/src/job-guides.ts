@@ -1,4 +1,5 @@
-import { blockDefinitions } from "./catalog/index.js"
+import { drawIt } from "./catalog/block-renames.js"
+import { offeredBlocks } from "./catalog/offered-blocks.js"
 import { type Evidence, isSlideJob, jobEvidence, type SlideJob, slideJobDescriptions } from "./families/kit/index.js"
 
 type Example = {
@@ -359,7 +360,7 @@ const jobExamples = {
 } satisfies Record<SlideJob, readonly [Example, Example]>
 
 export function blocksFor(evidence: Evidence) {
-  return [...blockDefinitions.values()]
+  return offeredBlocks()
     .filter((definition) => definition.evidence.includes(evidence))
     .map(({ name, purpose }) => ({ name, purpose }))
     .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
@@ -368,6 +369,7 @@ export function blocksFor(evidence: Evidence) {
 export function jobGuide(name: string) {
   if (!isSlideJob(name)) return undefined
   const description = slideJobDescriptions[name]
+  const groups = jobEvidence[name].map((evidence) => ({ evidence, held: blocksFor(evidence) }))
   return {
     description,
     markdown: [
@@ -376,12 +378,14 @@ export function jobGuide(name: string) {
       description,
       "",
       "## Choose by your evidence",
-      ...jobEvidence[name].flatMap((evidence) => [
-        "",
-        `**${evidence}**`,
-        "",
-        ...blocksFor(evidence).map(({ name: block, purpose }) => `- \`${block}\`: ${purpose}`),
-      ]),
+      ...groups.flatMap(({ evidence, held }) =>
+        held.length === 0
+          ? []
+          : ["", `**${evidence}**`, "", ...held.map(({ name: block, purpose }) => `- \`${block}\`: ${purpose}`)],
+      ),
+      ...(groups.every(({ held }) => held.length > 0)
+        ? []
+        : ["", "**How the parts of a system connect, exchange messages, share data or fail**", "", `- ${drawIt}`]),
       "",
       'Open `kit/<block>` for its properties and fit, then place it with `insert({ kind: "block", parent: slide, block, ...props })`.',
       "",

@@ -6,8 +6,11 @@ import { bakeMeasure } from "./bake-measure.js"
 import { FontSource } from "./font-source.js"
 
 const served = new FontSource(undefined)
-const family = guide("kit/architecture-diagrams")!.markdown.matchAll(/^- `([^`]+)` \(/gm)
-const architecture = new Set([...family].map(([, name]) => name!))
+const architecture = new Set(
+  blocks()
+    .map(({ name }) => name)
+    .filter((name) => guide(`kit/${name}`)!.markdown.includes("\n## Fit\n")),
+)
 
 const geist = { heading: "Geist", body: "Geist" }
 const growths = [
@@ -52,7 +55,7 @@ beforeAll(async () => {
 
 describe("architecture blocks painted with the served fonts", () => {
   it("lists the architecture family", () => {
-    expect(architecture.size).toBeGreaterThan(20)
+    expect(architecture.size).toBeGreaterThan(50)
   })
 
   for (const { name: format, size } of formats)

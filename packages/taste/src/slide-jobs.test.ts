@@ -20,23 +20,27 @@ it("tags every kit block with at least one known slide job", () => {
   }
 })
 
-it("gives every evidence group at least one block", () => {
-  const empty = jobs.flatMap((job) => jobEvidence[job].filter((evidence) => blocksFor(evidence).length === 0))
-  expect(empty).toEqual([])
+it("sends an agent to draw where a job has evidence no offered block shows", () => {
+  const empty = jobs.filter((job) => jobEvidence[job].some((evidence) => blocksFor(evidence).length === 0))
+  expect(empty).toEqual(["process"])
+  for (const job of jobs)
+    expect(guide(`kit/jobs/${job}`)!.markdown.includes('{ name: "diagram" }'), job).toBe(empty.includes(job))
 })
 
-it.each(jobs)("renders %s with every evidence group and the registered purposes", (job) => {
+it.each(jobs)("renders %s with every evidence group an offered block shows and the registered purposes", (job) => {
   const path = `kit/jobs/${job}`
   expect(guide("kit")?.markdown).toContain(`\`${path}\``)
   const page = guide(path)
   const choices = page?.markdown.split("## Choose by your evidence\n")[1]?.split("## Examples")[0]
   expect(choices).toBeDefined()
-  expect(choices?.split("\n").filter((line) => line.startsWith("**") || line.startsWith("- "))).toEqual(
-    jobEvidence[job].flatMap((evidence) => [
-      `**${evidence}**`,
-      ...blocksFor(evidence).map(({ name }) => `- \`${name}\`: ${purposes.get(name) ?? ""}`),
-    ]),
-  )
+  const listed = jobEvidence[job].flatMap((evidence) => {
+    const held = blocksFor(evidence)
+    return held.length === 0
+      ? []
+      : [`**${evidence}**`, ...held.map(({ name }) => `- \`${name}\`: ${purposes.get(name) ?? ""}`)]
+  })
+  const lines = choices?.split("\n").filter((line) => line.startsWith("**") || line.startsWith("- "))
+  expect(lines?.slice(0, listed.length)).toEqual(listed)
 })
 
 it.each(jobs)("builds both filled %s examples in every style and format", (job) => {

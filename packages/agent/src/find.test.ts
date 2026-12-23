@@ -183,10 +183,10 @@ describe("find", () => {
     })
   })
 
-  it("finds every block in the catalog by its own purpose, but two that neighbours' examples crowd to the hits' end", async () => {
+  it("finds every offered block by its own purpose, but two that neighbours' examples crowd to the hits' end", async () => {
     const { execute } = agent()
     const deck = (await execute("createDeck()")).deck as string
-    const library = blocks()
+    const library = blocks().filter(({ offered }) => offered)
     const asked = JSON.stringify(library.map(({ name, purpose }) => [name, purpose]))
     const script = `${asked}.filter(([name, query]) => !find({ query, kind: "block" }).found.slice(0, 3).some((hit) => hit.name === name)).map(([name]) => name)`
     const answer = await execute(script, deck)

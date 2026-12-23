@@ -1,4 +1,5 @@
-import { definitions } from "./block-list.js"
+import type { definitions } from "./block-list.js"
+import { offeredBlocks } from "./offered-blocks.js"
 import { type Family, families } from "../families/kit/index.js"
 import { type Need, needs } from "../variables/index.js"
 
@@ -27,7 +28,7 @@ function listing(title: string, description: string, entries: readonly string[])
 
 export function needGuide(name: string) {
   if (!isNeed(name)) return undefined
-  const held = definitions.filter((definition) => definition.need === name)
+  const held = offeredBlocks().filter((definition) => definition.need === name)
   const counts = new Map<Family, number>()
   for (const { family } of held) {
     if (family !== undefined) counts.set(family, (counts.get(family) ?? 0) + 1)
@@ -42,14 +43,16 @@ export function needGuide(name: string) {
 export function familyGuide(name: string) {
   if (!isFamily(name)) return undefined
   const { title, description } = families[name]
-  const entries = definitions.filter(({ family }) => family === name).map(blockEntry)
+  const entries = offeredBlocks()
+    .filter(({ family }) => family === name)
+    .map(blockEntry)
   return listing(title, description, entries)
 }
 
 export function needMap(): string {
   return Object.entries(needs)
     .map(([need, when]) => {
-      const count = definitions.filter((definition) => definition.need === need).length
+      const count = offeredBlocks().filter((definition) => definition.need === need).length
       return `- \`kit/${need}\` (${countOf(count)}). ${when}`
     })
     .join("\n")

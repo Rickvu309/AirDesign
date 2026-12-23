@@ -105,7 +105,7 @@ export function pairingOf(
     advise(
       "current",
       "block-form",
-      `${moving} reads as part of the move itself, and this block compares before with after. For the route of the move and its cutover, use migration-flow.`,
+      `${moving} reads as part of the move itself, and this block compares before with after. Draw the route of the move and its cutover as a diagram.`,
     )
   const marked = new Map<string, { readonly part: Appearance; readonly marks: readonly Status[] }>()
   const parts: ZonePart[] = []
@@ -234,7 +234,7 @@ export const migrationCurrentTarget = defineBlock({
   checkLines: true,
   purpose: "Compare current and target architecture by stable part IDs and change marks.",
   guidance: [
-    "Use `before-and-after` for two views with no part mapping and `migration-flow` for the route of the move and its cutover.",
+    "Use `before-and-after` for two views with no part mapping. Draw the route of the move and its cutover from layers.",
     `Name the functional zones in \`zones\`; they become columns shared by the Current and Target bands. Give each zone one part in \`current\` and one in \`target\`. Give every part a short stable \`id\`, such as 1, that stays the same across both panels even when its name changes, and a \`status\`: Kept, Moved, Replaced, Added or Removed, or "Moved, replaced" when it changes both zone and service. Added parts go only in target and Removed parts only in current. Up to ${String(limits.zones)} zones on a wide slide and ${String(limits.standardZones)} on a 4:3 slide. Size auto moves a larger comparison to a wide-slide poster of ${String(poster.zones)} zones. Set size to poster when a zone holds no part, or several, in one panel.`,
   ].join("\n\n"),
   layout: "graph",

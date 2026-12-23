@@ -1,5 +1,6 @@
 import type { Theme, Variables } from "@airdesign/doom"
 import type { Kit } from "../parts/index.js"
+import { drawIt, isOffered } from "./block-renames.js"
 import { guideVariantMinimums, resolvedMinimum } from "./block-minimums.js"
 import type { definitions } from "./block-list.js"
 import { fixedFacts } from "../tree/index.js"
@@ -59,6 +60,12 @@ export function guideOf(
     markdown: [
       `# ${name}`,
       "",
+      ...(isOffered(name)
+        ? []
+        : [
+            `For a block already in a deck. Change its data with \`update({ target, props })\`. New diagram? ${drawIt}`,
+            "",
+          ]),
       `${definition.purpose} Layout: ${definition.layout}.`,
       ...guidance,
       "",

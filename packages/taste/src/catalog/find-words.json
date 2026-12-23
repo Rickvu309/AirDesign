@@ -4,7 +4,6 @@
     "common": ["share"],
     "database": ["data", "entity", "record"],
     "frustrated": ["friction"],
-    "login": ["auth"],
     "long": ["length"],
     "mobile": ["device"],
     "month": ["period"],

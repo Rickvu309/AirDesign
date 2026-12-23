@@ -126,11 +126,11 @@ describe("airdesign_read_skill and airdesign_get_style", () => {
 
     expect(need.ok).toBe(true)
     expect(need.fields.text).toMatch(
-      /^- Architecture and system diagrams \(\d+ blocks\)\. Read `kit\/architecture-diagrams`\.$/m,
+      /^- Architecture tables and maps \(\d+ blocks\)\. Read `kit\/architecture-diagrams`\.$/m,
     )
     expect(need.fields.text).toContain("- `decision-tree` (graph).")
     expect(family.ok).toBe(true)
-    for (const block of ["architecture", "entity-relationship", "sequence-diagram", "system-context"]) {
+    for (const block of ["capability-map", "rack", "state-machine", "subnet-plan"]) {
       expect(need.fields.text).not.toContain(`- \`${block}\` (`)
       expect(family.fields.text).toContain(`- \`${block}\` (`)
       expect((await read(`kit/${block}`)).fields.text).toContain(`# ${block}\n`)

@@ -23,7 +23,7 @@ export const devices: Property<readonly Device[]> = {
 }
 
 const layers = "stacked conceptual bands: use layers"
-const cluster = "cluster roles: use hpc-cluster"
+const cluster = "cluster roles: draw them as a diagram"
 
 export function checkInput(raw: unknown) {
   if (!isRecord(raw)) return
