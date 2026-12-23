@@ -145,7 +145,7 @@ it("hides the session cookie from every route that declares neither our own page
   const alone = { cookie: `${sessionCookieName}=held` }
   keepSessionFor("anyone", alone)
   expect(alone).toEqual({ cookie: "" })
-  for (const caller of ["own-page", "agent"] as const) {
+  for (const caller of ["own-page", "admin", "agent"] as const) {
     const seen = { ...headers }
     keepSessionFor(caller, seen)
     expect(seen).toEqual(headers)
@@ -153,7 +153,7 @@ it("hides the session cookie from every route that declares neither our own page
 })
 
 it("never asks for a session on a route that declares a caller without one, so such a route cannot hold a cookie session", async () => {
-  const sessionless = routes.filter((route) => route.caller !== "own-page" && route.caller !== "agent")
+  const sessionless = routes.filter((route) => !["own-page", "admin", "agent"].includes(route.caller))
   expect(sessionless.length).toBeGreaterThan(15)
   const asked: Record<string, unknown> = {}
   for (const route of sessionless) {

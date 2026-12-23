@@ -31,6 +31,7 @@ const Editor = lazyPage(() => {
   void loadFontLayout().catch(() => undefined)
   return editorModule().then((module) => module.Editor)
 })
+const AdminPage = lazyPage(() => import("./admin/admin-page").then((module) => module.AdminPage))
 const PresentPage = lazyPage(() => import("./editor/present-page").then((module) => module.PresentPage))
 
 function afterPaint(run: () => void): () => void {
@@ -123,6 +124,12 @@ function AppRoutes() {
   if (template !== undefined) return <TemplatePreviewPage key={template} id={template} navigate={navigate} />
   const creator = creatorAt(path)
   if (creator !== undefined) return <CreatorProfilePage key={creator} handle={creator} navigate={navigate} />
+  if (path === "/admin" || path.startsWith("/admin/"))
+    return (
+      <Suspense>
+        <AdminPage path={path} navigate={navigate} notFound={<NotFoundPage kind="address" />} />
+      </Suspense>
+    )
   if (path === settingsPaths.account) return <AccountPage navigate={navigate} />
   if (path === settingsPaths.agents) return <AgentsPage navigate={navigate} />
   if (path === settingsPaths.usage) return <UsagePage navigate={navigate} />

@@ -1,0 +1,14 @@
+layer: feature
+dependencies:
+  - apps/api/src/aira
+  - apps/api/src/doom
+  - apps/api/src/oauth
+  - apps/api/src/usage
+  - apps/api/src/account
+  - apps/api/src/platform
+  - apps/api/src/signals
+public:
+  - admin-data.ts
+  - admin-route.ts
+max_public_names: 10
+max_lines: 790

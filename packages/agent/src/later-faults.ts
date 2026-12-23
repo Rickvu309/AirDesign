@@ -3,7 +3,7 @@ import type { DeckHost } from "./deck-host.js"
 import type { Plan } from "./execute-ops.js"
 import type { OpAnswer, ScriptPool } from "./script-pool.js"
 import { standInMark } from "./stand-in.js"
-import { operationOf } from "./verb-fields.js"
+import { hiddenFrom, operationOf } from "./verb-fields.js"
 
 export type Later = {
   readonly faults: readonly { readonly op: number; readonly verb: string; readonly said: string }[]
@@ -78,6 +78,7 @@ export async function laterFaults(
   const end = await run({
     account: plan.host.account,
     script,
+    hidden: hiddenFrom(plan.host),
     ms: scriptLimits.ms / 2,
     operation: async (verb, fields) => {
       const account = operationOf(verb)?.deck

@@ -4,6 +4,7 @@ dependencies:
   - packages/doom#runtime
   - packages/doom#testing
   - apps/web/src/account
+  - apps/web/src/admin
   - apps/web/src/aira
   - apps/web/src/components
   - apps/web/src/connect
@@ -21,4 +22,4 @@ dependencies:
   - apps/web/src/settings
   - apps/web/src/templates
 max_public_names: 0
-max_lines: 480
+max_lines: 540

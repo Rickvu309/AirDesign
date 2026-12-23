@@ -1,6 +1,7 @@
 import type { Draw } from "@airdesign/doom"
 import type { LayoutComparison } from "@airdesign/fonts"
 
+import type { AdminOptions } from "./admin/admin-data.js"
 import type { FeedbackSender } from "./account/linear-feedback.js"
 import type { IntercomSecrets } from "./account/intercom-token.js"
 import type { AiraSettings } from "./aira/aira.js"
@@ -58,4 +59,5 @@ export type ApiOptions = {
   readonly truth?: Tally
   readonly intercom?: IntercomSecrets
   readonly trimHistory?: boolean
+  readonly admin?: AdminOptions
 }

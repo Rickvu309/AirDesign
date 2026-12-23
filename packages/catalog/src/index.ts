@@ -191,6 +191,29 @@ export {
   readAutoReset,
   type Credits,
 } from "./credits-routes.js"
+export {
+  adminRoutes,
+  adminSources,
+  readAdminAsk,
+  readAdminOverview,
+  readAdminPeople,
+  readAdminPerson,
+  readAdminPersonAsk,
+  type AdminActivity,
+  type AdminAgentAnswer,
+  type AdminConversations,
+  type AdminOverview,
+  type AdminPeople,
+  type AdminPerson,
+  type AdminPersonProduct,
+  type AdminPersonView,
+  type AdminProduct,
+  type AdminSentryIssues,
+  type AdminShipping,
+  type AdminSource,
+} from "./admin-routes.js"
+export { adminPaths } from "./admin-paths.js"
+export { adminAskFields, readAdminAgentAsk, type AdminAgentAsk } from "./admin-agent-ask.js"
 export { redoChangedNote, redoTooOldNote, undoStaysNote, type UndoStays } from "./undo-copy.js"
 export { runUndoStays } from "./run-undo-stays.js"
 export { productVersion } from "./product-version.js"

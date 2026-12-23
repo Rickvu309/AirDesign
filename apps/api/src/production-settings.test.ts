@@ -61,6 +61,15 @@ const unsetOnProduction = [
   "POSTHOG_HOST",
   "NODE_ENV",
   "AIRDESIGN_COMPARE_FONT_LAYOUT",
+  "ADMIN_EMAILS",
+  "SENTRY_READ_TOKEN",
+  "SENTRY_ORG",
+  "SENTRY_PROJECTS",
+  "POSTHOG_READ_KEY",
+  "POSTHOG_PROJECT_ID",
+  "GITHUB_REPO",
+  "GITHUB_READ_TOKEN",
+  "INTERCOM_ACCESS_TOKEN",
 ]
 
 describe("production's variables as they are today", () => {

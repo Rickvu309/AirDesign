@@ -1,4 +1,4 @@
-import { guides } from "@airdesign/agent"
+import { adminGuide, guides } from "@airdesign/agent"
 import { type Skill, SkillsExtension, type SkillSource } from "@modelcontextprotocol/server/ext/skills"
 
 type Catalog = {
@@ -17,7 +17,7 @@ function built(): Catalog {
     listed: [] as Skill[],
     files: new Map<string, { text: string; mimeType: string }>(),
   }
-  for (const guide of guides()) {
+  for (const guide of guides().filter((each) => each.name !== adminGuide)) {
     const uriOf = (path: string) => new URL(`skill://${guide.name}/${path}`).href
     const uri = uriOf("SKILL.md")
     const skill = {

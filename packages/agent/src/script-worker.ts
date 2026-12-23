@@ -11,6 +11,7 @@ export type ScriptLimits = {
 
 export type ScriptJob = {
   readonly script: string
+  readonly hidden: readonly string[]
   readonly port: MessagePort
   readonly flag: Int32Array
 }
@@ -161,6 +162,7 @@ function run(box: Sandbox, job: ScriptJob): void {
   const { vm } = box
   const send = (message: FromScript) => job.port.postMessage(message)
   try {
+    for (const name of job.hidden) vm.unwrapResult(vm.evalCode(`delete globalThis[${JSON.stringify(name)}]`)).dispose()
     const ran = vm.evalCode(job.script, "script.js")
     if (ran.error) {
       const error = vm.dump(ran.error) as unknown

@@ -1,0 +1,103 @@
+import { adminPaths, adminSources, type AdminOverview } from "@airdesign/catalog"
+import { LayoutGrid, Users } from "lucide-react"
+import type { ReactNode } from "react"
+import { AirdesignMark } from "@/components/ui/airdesign-mark"
+import { adminCopy } from "@/copy/admin-copy"
+import { cn } from "@/lib/class-names"
+import { followLink, type AdminNavigate } from "./admin-nav"
+import { AdminAvatar } from "./admin-parts"
+
+type SourceState = "live" | "off" | "unreachable"
+
+const stateWords: Record<SourceState, string> = {
+  live: adminCopy.live,
+  off: adminCopy.off,
+  unreachable: adminCopy.unreachable,
+}
+
+const stateDot: Record<SourceState, string> = {
+  live: "bg-positive",
+  off: "border border-faint",
+  unreachable: "bg-negative",
+}
+
+export function AdminFrame({
+  overview,
+  viewer,
+  active,
+  navigate,
+  children,
+}: {
+  overview: AdminOverview
+  viewer: string | null
+  active: "overview" | "people"
+  navigate: AdminNavigate
+  children: ReactNode
+}) {
+  const follow = followLink(navigate)
+  const sources: { name: string; state: SourceState }[] = [
+    { name: adminCopy.database, state: "live" },
+    ...adminSources.map((source) => ({ name: adminCopy.sourceNames[source], state: overview[source].state })),
+  ]
+  const nav = [
+    { id: "overview", href: adminPaths.overview, label: adminCopy.overview, icon: LayoutGrid, count: undefined },
+    { id: "people", href: adminPaths.people, label: adminCopy.people, icon: Users, count: overview.people },
+  ] as const
+  return (
+    <div className="flex min-h-dvh bg-canvas max-md:flex-col">
+      <aside className="sticky top-0 flex h-dvh w-[var(--decks-sidebar-width)] shrink-0 flex-col border-e border-line px-3 pt-4 pb-3 max-md:static max-md:h-auto max-md:w-full max-md:border-e-0 max-md:border-b">
+        <div className="flex items-center gap-2 px-2">
+          <AirdesignMark size={20} />
+          <span className="text-[length:var(--type-body)] font-semibold text-foreground">{adminCopy.brand}</span>
+          <span className={cn("text-[length:var(--type-dense)] text-muted-foreground")}>{adminCopy.admin}</span>
+        </div>
+        <nav className="mt-5 flex flex-col gap-0.5" aria-label={adminCopy.admin}>
+          {nav.map((item) => (
+            <a
+              key={item.id}
+              href={item.href}
+              onClick={follow}
+              aria-current={active === item.id ? "page" : undefined}
+              className={cn(
+                "flex h-7 items-center gap-2 rounded-md px-2 text-[length:var(--type-dense)] leading-[var(--leading-body)]",
+                active === item.id ? "bg-line font-medium text-foreground" : "text-quiet hover:bg-black/4",
+              )}
+            >
+              <item.icon aria-hidden="true" className="size-4" />
+              <span className="flex-1">{item.label}</span>
+              {item.count === undefined ? null : <span className="text-faint tabular-nums">{item.count}</span>}
+            </a>
+          ))}
+        </nav>
+        <h2 className="mt-6 px-2 text-[length:var(--type-caption)] leading-[var(--leading-body)] font-medium text-muted-foreground">
+          {adminCopy.sources}
+        </h2>
+        <ul className="mt-1 flex flex-col">
+          {sources.map((source) => (
+            <li
+              key={source.name}
+              data-source-state={source.state}
+              className="flex h-7 items-center gap-2 px-2 text-[length:var(--type-dense)] leading-ui-tight"
+            >
+              <span aria-hidden="true" className={cn("size-1.5 shrink-0 rounded-full", stateDot[source.state])} />
+              <span className={cn("flex-1", source.state === "live" ? "text-foreground" : "text-quiet")}>
+                {source.name}
+              </span>
+              <span className="text-[length:var(--type-caption)] text-faint">{stateWords[source.state]}</span>
+            </li>
+          ))}
+        </ul>
+        {viewer === null ? null : (
+          <div className="mt-auto flex items-center gap-2 px-2 pt-4 max-md:hidden">
+            <AdminAvatar name={viewer} />
+            <span className="min-w-0 truncate text-[length:var(--type-dense)] text-foreground">{viewer}</span>
+            <span className="text-[length:var(--type-dense)] text-muted-foreground">{adminCopy.admin}</span>
+          </div>
+        )}
+      </aside>
+      <main className="min-w-0 flex-1 px-10 py-8 max-md:px-4 max-md:py-5">
+        <div className="mx-auto w-full max-w-300">{children}</div>
+      </main>
+    </div>
+  )
+}

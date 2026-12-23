@@ -10,9 +10,9 @@ type Asked = {
   readonly body: () => Promise<unknown>
 }
 
-export type RouteCaller = "own-page" | "agent" | "oauth-client" | "link-or-token" | "anyone"
+export type RouteCaller = "own-page" | "admin" | "agent" | "oauth-client" | "link-or-token" | "anyone"
 
-const sessionCallers: readonly RouteCaller[] = ["own-page", "agent"]
+const sessionCallers: readonly RouteCaller[] = ["own-page", "admin", "agent"]
 const readOnly = ["GET", "HEAD"]
 const ownFetches = ["same-origin", "none"]
 

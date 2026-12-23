@@ -7,6 +7,7 @@ dependencies:
 public:
   runtime:
     [
+      account-counts.ts,
       feedback.ts,
       linear-feedback.ts,
       account-route.ts,
@@ -25,5 +26,5 @@ owns_tables:
   - session.code
   - session.sent
   - session.caller_log
-max_public_names: 42
+max_public_names: 50
 max_lines: 1290

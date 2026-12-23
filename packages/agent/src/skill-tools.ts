@@ -1,7 +1,7 @@
 import { guide, guides, offeredStyles, quote, styleText } from "@airdesign/taste"
 
 import { answered, refused, type Answer } from "./answer.js"
-import { carriedGuides, carriedNote, carriedPages } from "./instructions.js"
+import { adminGuide, carriedGuides, carriedNote, carriedPages } from "./instructions.js"
 import { offeredStyle, retiredNote } from "./style-choice.js"
 
 function readOptionalName(
@@ -46,7 +46,7 @@ function skillIndex() {
 
 const carried: ReadonlySet<string> = new Set(carriedGuides)
 
-export function readSkillTool(raw: unknown, carry: boolean): Answer {
+export function readSkillTool(raw: unknown, carry: boolean, admin = false): Answer {
   const parsed = readOptionalName(raw, "A skill name from the index.")
   if (!parsed.ok) return parsed.result
   if (parsed.name === undefined) {
@@ -57,9 +57,12 @@ export function readSkillTool(raw: unknown, carry: boolean): Answer {
       text: index.markdown,
     })
   }
-  const found = guide(nameIn(parsed.name))
+  const name = nameIn(parsed.name)
+  const found = name === adminGuide && !admin ? undefined : guide(name)
   if (found === undefined) {
-    const available = guides().map((entry) => entry.name)
+    const available = guides()
+      .map((entry) => entry.name)
+      .filter((each) => each !== adminGuide)
     const note = `No skill named ${quote(parsed.name)}. Available skills: ${available.join(", ")}.`
     return refused("field", { field: "name", available, note })
   }

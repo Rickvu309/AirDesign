@@ -382,6 +382,43 @@ describe("API forwarding", () => {
     expect(assets).toEqual([])
   })
 
+  it("sends the admin host to the studio admin page, keeping the path under it and the query", async () => {
+    for (const [from, to] of [
+      ["https://admin.example.com/", "https://studio.example.com/admin"],
+      ["https://admin.example.com/people", "https://studio.example.com/admin/people"],
+      ["https://admin.example.com/people?q=ana", "https://studio.example.com/admin/people?q=ana"],
+    ] as const) {
+      const response = await worker.fetch(new Request(from), env())
+      expect([response.status, response.headers.get("location"), response.headers.get("cache-control")]).toEqual([
+        302,
+        to,
+        "no-store",
+      ])
+    }
+    expect(assets).toEqual([])
+    expect(seen).toEqual([])
+  })
+
+  it("serves the studio root from assets as before, with the root routed to the Worker", async () => {
+    const text = readFileSync(new URL("../wrangler.jsonc", import.meta.url), "utf8")
+    const config = JSON.parse(text.replace(/,(\s*[}\]])/g, "$1")) as {
+      routes: { pattern: string }[]
+      assets: { run_worker_first: string[] }
+    }
+    expect(config.assets.run_worker_first).toContain("/")
+    expect(config.routes.map((route) => route.pattern.split(".")[0])).toEqual(["studio", "admin"])
+    const request = new Request("https://studio.example.com/")
+    const response = await worker.fetch(request, env())
+    expect(await response.text()).toBe("asset")
+    expect(assets).toEqual([request])
+  })
+
+  it("forwards API paths on the studio host", async () => {
+    await worker.fetch(new Request("https://studio.example.com/decks/list", { method: "POST" }), env())
+    expect(seen[0]?.url).toBe("/decks/list")
+    expect(assets).toEqual([])
+  })
+
   it.each(browserApiPaths)("forwards %s", async (path) => {
     await worker.fetch(new Request(`https://example.com${path}`, { method: "POST" }), env())
     expect(seen[0]?.url).toBe(path)

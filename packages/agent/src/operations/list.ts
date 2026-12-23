@@ -1,3 +1,4 @@
+import { admin } from "./admin.js"
 import { balance } from "./balance.js"
 import { copy } from "./copy.js"
 import { createDeck } from "./create-deck.js"
@@ -35,6 +36,7 @@ import { uploadLink } from "./upload-link.js"
 import { variables } from "./variables.js"
 
 export const operations = {
+  admin,
   balance,
   copy,
   createDeck,

@@ -26,6 +26,15 @@ function sameText(given: string, expected: string): boolean {
 
 type Visit = Request & { cf?: { country?: unknown } }
 
+const adminHost = "admin."
+
+function adminAddress(url: URL): string {
+  const address = new URL(url)
+  address.hostname = `studio.${url.hostname.slice(adminHost.length)}`
+  address.pathname = url.pathname === "/" ? "/admin" : `/admin${url.pathname}`
+  return address.href
+}
+
 export default {
   async fetch(request: Visit, env: Env): Promise<Response> {
     const url = new URL(request.url)
@@ -35,6 +44,11 @@ export default {
     }
     if (!browserApiPaths.includes(url.pathname)) {
       if (url.pathname.startsWith(wellKnown)) return new Response(null, { status: 404 })
+      if (url.hostname.startsWith(adminHost))
+        return new Response(null, {
+          status: 302,
+          headers: { location: adminAddress(url), "cache-control": "no-store" },
+        })
       const asset = await env.ASSETS.fetch(request)
       const fallback = url.pathname.startsWith(hashed) && asset.headers.get("content-type")?.startsWith("text/html")
       return fallback ? new Response(null, { status: 404, headers: { "cache-control": "no-store" } }) : asset

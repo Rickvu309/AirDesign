@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 
-import { kindWords, type Operation } from "./operation.js"
+import { kindWords, type AccountHost, type Operation } from "./operation.js"
 import { operations } from "./operations/list.js"
 
 type Registered = keyof typeof operations
@@ -44,6 +44,13 @@ const placeOf = (verb: string) => (scriptOrder.includes(verb) ? scriptOrder.inde
 export const verbs: readonly Verb[] = registered
   .map((operation) => operation.name)
   .sort((a, b) => placeOf(a) - placeOf(b))
+
+export const hiddenFrom = (host: AccountHost): readonly string[] =>
+  registered.flatMap((operation) =>
+    operation.deck !== undefined && operation.needs !== undefined && host[operation.needs] === undefined
+      ? [operation.name]
+      : [],
+  )
 
 const looks = doom.lookNames
 const lookSet: ReadonlySet<string> = new Set(looks)

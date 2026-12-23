@@ -12,7 +12,7 @@ import type { DeckHost, Opened } from "./deck-host.js"
 import { OpRefused, newPlan, opRefusal, runDeckless, runOperation, type Plan } from "./execute-ops.js"
 import { exported } from "./execute-exports.js"
 import type { AccountContext, AccountOperation, Creation } from "./operation.js"
-import { operationOf, verbs, type Verb } from "./verb-fields.js"
+import { hiddenFrom, operationOf, verbs, type Verb } from "./verb-fields.js"
 import { landEdit, landedBefore, type Agent, type Landed } from "./land-edit.js"
 import { tellRedraws } from "./redraw-truth.js"
 import { leavingMeasure } from "./leaving-measure.js"
@@ -292,7 +292,7 @@ async function createFromScript(
       return { ok: false, message: String(failure!.fields.note) }
     }
   }
-  const end = await scripts.run({ account: host.account, script, operation })
+  const end = await scripts.run({ account: host.account, script, hidden: hiddenFrom(host), operation })
   if (deckNeeded && made.current !== undefined)
     return createThenRun(made.current, input, agent, once, host, pendingFonts)
   if (!end.ok) {
@@ -389,6 +389,7 @@ async function executeOn(
   const end = await scripts.run({
     account: host.account,
     script: input.script,
+    hidden: hiddenFrom(host),
     operation: async (verb, fields) => {
       if (verb !== "createDeck" || made?.() !== true) return answerOp(plan, verb, fields)
       plan.ops += 1

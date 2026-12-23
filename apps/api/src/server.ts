@@ -17,7 +17,7 @@ import {
   readTokenRequest,
   type FormPairs,
 } from "@airdesign/catalog"
-import { accountMade, accountPeople, findAccess, openSmokeSession } from "./account/account.js"
+import { accountMade, accountPeople, findAccess, openSmokeSession, smokeEmail } from "./account/account.js"
 import { filterForwardedHeaders } from "./platform/forward-secret.js"
 import { type AgentKey, agentKey, airaName } from "./oauth/agent-key.js"
 import { FeedbackReports, feedbackHttp } from "./account/feedback.js"
@@ -28,6 +28,8 @@ import { accountCookie, clearSessionCookie, keptSeconds, signedInCookies } from 
 import { Closing } from "./aira/aira-closing.js"
 import { airaRouteList } from "./aira/aira-route.js"
 import { creditsRouteList } from "./usage/credits-route.js"
+import { adminRouteList } from "./admin/admin-route.js"
+import { adminReads, openAdminDesk, type AdminDesk } from "./admin/admin-data.js"
 import { airaUsageRoute } from "./aira/aira-usage-route.js"
 import { readRegistration, registerClient } from "./oauth/clients.js"
 import { sourceOf } from "./account/sign-in-source.js"
@@ -41,7 +43,9 @@ import { DeckFollowers } from "./doom/deck-followers.js"
 import type { Accepted, PostRoute, SignedJson } from "./platform/json-route.js"
 import { mcpSession, serveMcp, serveServerCard } from "./mcp/mcp.js"
 import { sameSecret } from "./platform/secrets.js"
-import { checkedResource, readUrl } from "./platform/resource.js"
+import { checkedResource } from "./platform/resource.js"
+import { readTarget } from "./request-target.js"
+import { gone } from "./client-gone.js"
 import { requireDomain, requireOrigin } from "./platform/start-origins.js"
 import { authorizationMetadata, resourceChallenge, resourceMetadata } from "./oauth/discovery.js"
 import { doomRouteList, doomViewHost } from "./doom/doom-route.js"
@@ -83,6 +87,8 @@ type ServedOptions = ApiOptions & {
   readonly countClient: CountClient
   readonly crash: ReportCrash
   readonly trimHistory: boolean
+  readonly adminDesk: AdminDesk | undefined
+  readonly adminReads: ReturnType<typeof adminReads>
 }
 
 type Context = {
@@ -110,8 +116,6 @@ export type Route = {
   readonly cap?: number
 }
 
-export const smokeEmail = "smoke@airdesign.app"
-const localBase = "http://127.0.0.1"
 const localHosts = ["localhost", "127.0.0.1", "[::1]"]
 
 function parsedJson(body: Buffer): unknown {
@@ -155,20 +159,6 @@ async function readForm<Parsed>(
     return undefined
   }
   return read(visit.req.headers["content-type"], new URLSearchParams(body.toString("utf8")))
-}
-
-function readTarget(raw: string | undefined): URL | undefined {
-  if (raw === undefined || !raw.startsWith("/")) return undefined
-  const target = readUrl(raw, localBase)
-  return target?.origin === localBase ? target : undefined
-}
-
-function gone(res: ServerResponse): AbortSignal {
-  const controller = new AbortController()
-  res.on("close", () => {
-    if (!res.writableEnded) controller.abort()
-  })
-  return controller.signal
 }
 
 async function signedIn({ options, req, res, body }: Visit): Promise<string | undefined> {
@@ -325,6 +315,7 @@ async function mcpRoute(visit: Visit): Promise<void> {
         deck: options.deck,
         email: called.email,
         agent: called.agentKey,
+        admin: options.adminReads,
         people: (emails) => accountPeople(options.session, emails),
         tell: mailTeller(options.send, options.publicOrigin, options.inviteMails),
         mint,
@@ -410,6 +401,7 @@ export const routes: readonly Route[] = [
   airaUsageRoute(http),
   feedbackHttp(http),
   ...creditsRouteList(http),
+  ...adminRouteList(http),
   { method: "POST", caller: "oauth-client", path: oauthRoutes.register.path, serve: registerRoute },
   ...oauthConsentRoutes(http),
   { method: "POST", caller: "oauth-client", path: oauthRoutes.token.path, serve: tokenRoute, cap: limits.form },
@@ -475,6 +467,7 @@ function handle(context: Context): void {
 
 export function createApi(given: ApiOptions): Server {
   const track = given.track ?? (() => undefined)
+  const adminDesk = openAdminDesk(given.admin, given.now ?? Date.now)
   const options: ServedOptions = {
     ...given,
     reports: new FeedbackReports({
@@ -494,6 +487,8 @@ export function createApi(given: ApiOptions): Server {
     countClient: clientCounter(track, given.now ?? Date.now),
     crash: given.crash ?? (() => undefined),
     trimHistory: given.trimHistory ?? false,
+    adminDesk,
+    adminReads: adminReads({ session: given.session, deck: given.deck }, adminDesk),
   }
   if (given.recordFontComparison !== undefined) servedFontMetrics(options.fonts, given.recordFontComparison)
   requireOrigin("publicOrigin", options.publicOrigin)

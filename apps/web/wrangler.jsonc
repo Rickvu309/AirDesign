@@ -7,12 +7,16 @@
   "secrets": {
     "required": ["FORWARD_SECRET"],
   },
-  "routes": [{ "pattern": "studio.airdesign.app", "custom_domain": true }],
+  "routes": [
+    { "pattern": "studio.airdesign.app", "custom_domain": true },
+    { "pattern": "admin.airdesign.app", "custom_domain": true },
+  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
     "run_worker_first": [
+      "/",
       "/version",
       "/assets/*",
       "/sign-in/*",
@@ -41,6 +45,7 @@
       "/aira/*",
       "/fonts/*",
       "/waitlist/*",
+      "/admin/data/*",
       "/.well-known/*",
     ],
   },

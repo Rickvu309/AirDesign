@@ -108,6 +108,7 @@ export function selfHostEnvironment(env: Environment, options: SelfHostOptions =
 
 const names = settings.map((each) => each.name)
 const families = [
+  "ADMIN",
   "AIRA",
   "PUBLIC",
   "SITE",

@@ -6,7 +6,7 @@ order: 6
 
 # Self-host settings
 
-AirDesign reads these 52 settings. With `docker compose`, put them in a file named `.env` beside `compose.yaml`. Compose sets `ADMIN_DATABASE_URL` and `FILES_FOLDER` itself, so `.env` cannot change them.
+AirDesign reads these 61 settings. With `docker compose`, put them in a file named `.env` beside `compose.yaml`. Compose sets `ADMIN_DATABASE_URL` and `FILES_FOLDER` itself, so `.env` cannot change them.
 
 On your own server no allowance or plan limit of the hosted service applies until you set it: `AIRA_WEEKLY_ALLOWANCE` is `off`, `AIRA_WEEKLY_CEILING` is `off`, `AIRA_COUNTRY_CHECK` is `off`, `ACCOUNT_DECKS` is `off` and `ACCOUNT_STORAGE_GB` is `off`. The hosted service uses `AIRA_WEEKLY_ALLOWANCE=4`, `AIRA_WEEKLY_CEILING=200`, `AIRA_COUNTRY_CHECK=on`, `ACCOUNT_DECKS=5000` and `ACCOUNT_STORAGE_GB=20`. The limits that keep one account from overloading your machine or your mail stay on.
 
@@ -353,6 +353,66 @@ Lets agents search Pexels for free stock photos, each with its photographer's cr
 Signs people into the Intercom support chat. It also needs AIRA_USER_SECRET and a web build with an Intercom app id.
 
 - Value: an Intercom Messenger secret, such as `your-messenger-secret`.
+- Default: `off`.
+
+### ADMIN_EMAILS
+
+Accounts that may open the admin pages at /admin, separated by commas. Anyone else, signed in or not, finds no page there.
+
+- Value: mail addresses separated by commas, such as `you@example.com`.
+- Default: no admin pages.
+
+### SENTRY_READ_TOKEN
+
+Shows unresolved Sentry issues on the admin pages. Set it with SENTRY_ORG and SENTRY_PROJECTS, or none of the three.
+
+- Value: a Sentry auth token that can read issues, such as `sntrys_your_token`.
+- Default: `off`.
+
+### SENTRY_ORG
+
+The Sentry organization the admin pages read issues from.
+
+- Value: a Sentry organization slug, such as `your-org`.
+
+### SENTRY_PROJECTS
+
+The Sentry projects the admin pages read issues from, separated by commas.
+
+- Value: Sentry project slugs separated by commas, such as `api,web`.
+
+### POSTHOG_READ_KEY
+
+Shows exports, agent tool calls and session replays from PostHog on the admin pages. Set it with POSTHOG_PROJECT_ID, or neither. It asks the PostHog address in POSTHOG_HOST.
+
+- Value: a PostHog personal API key that can read queries and recordings, such as `phx_your_key`.
+- Default: `off`.
+
+### POSTHOG_PROJECT_ID
+
+The PostHog project the admin pages read.
+
+- Value: a PostHog project id, such as `12345`.
+
+### GITHUB_REPO
+
+Shows the last deploy and the last checks on main on the admin pages.
+
+- Value: a GitHub repository as owner/name, such as `your-org/airdesign`.
+- Default: `off`.
+
+### GITHUB_READ_TOKEN
+
+Reads GITHUB_REPO when it is private, or past GitHub's limit for unsigned requests.
+
+- Value: a GitHub token that can read actions and deployments, such as `github_pat_your_token`.
+- Default: unsigned requests.
+
+### INTERCOM_ACCESS_TOKEN
+
+Shows open Intercom conversations on the admin pages.
+
+- Value: an Intercom access token that can read conversations, such as `your-intercom-token`.
 - Default: `off`.
 
 ### SMOKE_TOKEN
