@@ -21,6 +21,15 @@ A new deck from a brief, notes or data → `new-deck`. A multi-slide interior co
 - `problems` and `findings` hold physical faults only: words that overflow or overlap, layers off the slide, unreadable text, low contrast, broken or missing pictures, placeholders such as "[to be confirmed]" (with no source given, leave the source line out). Fix every one. `advisories` are taste notes, such as a lone word, an empty band, an em dash, an accent bar, a squeezed chart or a drawing shown small. They never block: judge each on the screenshot, follow it when it improves the slide, and keep your choice when it is on purpose.
 - `compose` has the canvas in detail, `look` every value a layer can take, `execute` every operation, and `kit` blocks for charts, tables and diagrams drawn from data.
 
+## Explain how something works
+
+In a deck, the slides that show how a thing works are the ones people came for. Give each of them the thought you would give if it were the only slide asked for, before you lay out the rest.
+
+- Draw the thing itself, not the names of its steps: the real message, screen, row, money or time, each at the size it has in the story.
+- Follow one real case to the place where it breaks. The break gets the most room and the only accent.
+- A row of equal cards, numbered circles, or boxes joined by arrows lists the steps without explaining them. When you see one, find the shape that shows the idea and draw it again.
+- With no facts given, say what can go wrong, never how often. Write "Example" beside values you made up.
+
 ## Draw a subject
 
 A technical drawing → `figure`. A realistic product, room, building, cutaway or mechanism → `studio`, the index of every archetype and its topics. When the deck launches or pitches a physical product, read `products` and the recipe it names before the first slide, and draw the product with `figure`, not from flat shapes. Recipes by subject: `products`, `mechanisms`, `construction`, `study` for science, and `manga` for comics. A whole home → `home`. A floor plan → `plan`. A logo, photo or screen the material names → `show-the-real-thing`.
