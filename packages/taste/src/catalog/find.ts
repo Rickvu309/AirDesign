@@ -211,7 +211,7 @@ function guideUnits(): readonly Source[] {
       names: guide.name === drawGuide ? [guide.name, ...drawnNames] : [guide.name],
       words: [
         [guide.description, weight.evidence],
-        ...examplesOf(guide.name).map((ask) => [ask, weight.example] as const),
+        ...(guide.name === drawGuide ? examplesOf(drawGuide) : []).map((ask) => [ask, weight.example] as const),
         [guide.markdown, weight.body],
       ] as Words,
     }))
