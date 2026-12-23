@@ -5,6 +5,7 @@ import { jobsOf, type SlideJob, slideJobDescriptions } from "../families/kit/ind
 import { guides } from "../guides.js"
 import { pieces } from "../pieces.js"
 import { offeredStyles, styleText } from "../variables/index.js"
+import { drawGuide, drawnNames } from "./block-renames.js"
 import { offeredBlocks } from "./offered-blocks.js"
 import { quote } from "../tree/index.js"
 import findExamples from "./find-examples.json" with { type: "json" }
@@ -207,7 +208,7 @@ function guideUnits(): readonly Source[] {
         for: guide.description,
         use: `airdesign_read_skill({ name: ${quote(guide.name)} })`,
       },
-      names: [guide.name],
+      names: guide.name === drawGuide ? [guide.name, ...drawnNames] : [guide.name],
       words: [
         [guide.description, weight.evidence],
         ...examplesOf(guide.name).map((ask) => [ask, weight.example] as const),
@@ -325,16 +326,25 @@ export function findScored(query: string, kind?: FindKind): readonly Scored[] {
         for (const at of from) covered.add(at)
       }
       const coverage = reach === 0 ? 1 : [...covered].reduce((sum, at) => sum + worth[at]!, 0) / reach
-      return { unit, score, coverage, tier: tierOf(unit, kind, lifted) }
+      const called = terms.length > 0 && terms.every(([word]) => named.has(word!))
+      return { unit, score, coverage, called, tier: tierOf(unit, kind, lifted) }
     })
     .filter(({ score }) => score > 0)
-    .sort((a, b) => a.tier - b.tier || b.score - a.score || (a.unit.name < b.unit.name ? -1 : 1))
+    .sort(
+      (a, b) =>
+        a.tier - b.tier ||
+        Number(b.called) - Number(a.called) ||
+        b.score - a.score ||
+        (a.unit.name < b.unit.name ? -1 : 1),
+    )
     .map(({ unit, score, coverage }) => ({ unit, score, coverage }))
 }
 
-const drawsLikeABlock = ({ kind, name }: Unit) => kind === "guide" && examplesOf(name).length > 0
-
 const tierOf = (unit: Unit, kind: FindKind | undefined, lifted: ReadonlySet<FindKind>) =>
-  kind !== undefined || unit.kind === "block" || unit.kind === "piece" || drawsLikeABlock(unit) || lifted.has(unit.kind)
+  kind !== undefined ||
+  unit.kind === "block" ||
+  unit.kind === "piece" ||
+  unit.name === drawGuide ||
+  lifted.has(unit.kind)
     ? 0
     : 1

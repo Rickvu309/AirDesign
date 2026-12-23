@@ -7,8 +7,11 @@ export const nameNow = (name: string) => (Object.hasOwn(shippedNames, name) ? sh
 
 export const isRetired = (name: string) => nameNow(name) === null
 
-const unlistedNames = new Set<string>(unlisted)
+export const drawnNames: readonly string[] = unlisted
+export const drawGuide = "diagram"
+
+const unlistedNames = new Set(drawnNames)
 
 export const isOffered = (name: string) => !unlistedNames.has(name)
 
-export const drawIt = 'Draw it from layers: read airdesign_read_skill({ name: "diagram" }).'
+export const drawIt = `Draw it from layers: read airdesign_read_skill({ name: "${drawGuide}" }).`

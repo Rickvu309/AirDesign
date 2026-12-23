@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest"
 
 import unlisted from "../files/blocks/unlisted.json" with { type: "json" }
 import { blockDefinitions } from "./catalog/index.js"
-import { findIndex, findScored } from "./catalog/find.js"
+import { examplesOf, findIndex, findScored } from "./catalog/find.js"
 import { needs } from "./variables/index.js"
 import { jobEvidence } from "./families/kit/index.js"
 import { block, blocks, formats, guide, guides, styles } from "./index.js"
@@ -72,10 +72,8 @@ describe("the blocks no longer offered", () => {
     expect(hiddenIn(guide(page)!.markdown)).toEqual([])
   })
 
-  it("are not recommended by the page of any block still offered", () => {
-    expect(
-      offered.flatMap((name) => hiddenIn(guide(`kit/${name}`)!.markdown).map((each) => `${name}: ${each}`)),
-    ).toEqual([])
+  it.each(offered)("are not recommended by the page of %s", (name) => {
+    expect(hiddenIn(guide(`kit/${name}`)!.markdown)).toEqual([])
   })
 
   it("are not found by find, even by name", () => {
@@ -85,6 +83,24 @@ describe("the blocks no longer offered", () => {
         .filter((name) => hidden.has(name)),
     ).toEqual([])
     expect(findScored("sequence-diagram", "block").map(({ unit }) => unit.name)).not.toContain("sequence-diagram")
+  })
+
+  it.each(unlisted)("%s, typed as a person would, finds the diagram guide first", (name) => {
+    const typed = name.replaceAll("-", " ")
+    for (const query of [typed, `${typed} diagram`]) expect(findScored(query)[0]?.unit.name, query).toBe("diagram")
+  })
+
+  it.each([
+    ["SWOT", "swot"],
+    ["pipeline stages", "pipeline"],
+    ["hub and spoke", "hub-and-spoke"],
+  ])("leave %s to %s", (query, name) => {
+    expect(findScored(query)[0]?.unit.name).toBe(name)
+  })
+
+  it.each(offered)("never put the diagram guide before %s for its own asks", (name) => {
+    const asks = [name.replaceAll("-", " "), blockDefinitions.get(name)!.purpose, ...examplesOf(name)]
+    expect(asks.filter((query) => findScored(query)[0]?.unit.name === "diagram")).toEqual([])
   })
 
   it("are not the closest spelling: a near miss sends the agent to draw", () => {
