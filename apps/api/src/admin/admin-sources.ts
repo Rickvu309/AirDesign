@@ -38,7 +38,7 @@ function list(value: unknown): readonly unknown[] {
 }
 
 function text(value: unknown, fallback = ""): string {
-  return typeof value === "string" ? value.replace(/<[^>]*>/g, "").slice(0, 500) : fallback
+  return typeof value === "string" ? value.replace(/<[^<>]*>/g, "").slice(0, 500) : fallback
 }
 
 function whole(value: unknown): number {
