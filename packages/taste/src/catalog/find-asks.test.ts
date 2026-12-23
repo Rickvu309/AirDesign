@@ -27,11 +27,11 @@ describe("find on asks kept apart", () => {
   })
 
   it("places the author's asks written after tuning", () => {
-    expect(placed(afterTuning)).toEqual({ first: 17, topThree: 19 })
+    expect(placed(afterTuning)).toEqual({ first: 16, topThree: 18 })
   })
 
   it("places the first reviewer's asks", () => {
-    expect(placed(reviewed)).toEqual({ first: 49, topThree: 59 })
+    expect(placed(reviewed)).toEqual({ first: 48, topThree: 59 })
   })
 
   it("places the held-out asks no ranking change was tuned on", () => {

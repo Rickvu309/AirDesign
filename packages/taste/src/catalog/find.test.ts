@@ -77,7 +77,10 @@ describe("find's index", () => {
     const ranked = findScored("funnel with stages")
     const shown = shownOf(ranked, 5)
     expect(shown.slice(0, 4)).toEqual(ranked.slice(0, 4))
-    const [other] = ranked.slice(4).filter(({ unit, coverage }) => unit.kind !== "block" && coverage >= 0.5)
+    const [other] = ranked
+      .slice(4)
+      .filter(({ unit, coverage }) => unit.kind !== "block" && coverage >= 0.5)
+      .toSorted((a, b) => b.score - a.score)
     expect(shown[4]).toEqual(other ?? ranked[4])
   })
 
