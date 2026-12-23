@@ -28,7 +28,7 @@ const least = 10
 const tries = { ports: 10, lanes: 14 }
 
 export type Drawn = readonly (Route | undefined)[]
-export type Loose = { readonly labels?: boolean; readonly lines?: boolean }
+type Loose = { readonly labels?: boolean; readonly lines?: boolean }
 export type Tally = { work: number; readonly most: number }
 export const spent = (tally: Tally) => tally.work > tally.most
 

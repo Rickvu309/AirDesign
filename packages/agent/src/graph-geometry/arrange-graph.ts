@@ -18,7 +18,7 @@ import { type Route, type Scene, sceneOf } from "./line-scene.js"
 import { type Drawn, type Tally, routeLine } from "./route-line.js"
 import { costOf, routeAll, settle } from "./route-lines.js"
 
-export type Arranged = {
+type Arranged = {
   readonly boxes: Readonly<Record<string, Rect>>
   readonly groups: Readonly<Record<string, Rect>>
   readonly titles: Readonly<Record<string, Rect>>

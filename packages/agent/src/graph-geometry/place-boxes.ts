@@ -9,7 +9,7 @@ export type Knobs = {
   readonly y: number
 }
 
-export type Work = { work: number }
+type Work = { work: number }
 export type Laid = Size & { readonly within: Places }
 type Link = {
   readonly a: number

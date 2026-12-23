@@ -1,7 +1,7 @@
 import type { DeckId } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
-import { expect, it, vi } from "vitest"
+import { beforeEach, expect, it, vi } from "vitest"
 
 import { callTool } from "./index.js"
 import { memoryDecks } from "./testing/memory-decks.js"
@@ -10,6 +10,21 @@ vi.mock("./budget.js", async (original) => ({
   ...(await original<typeof import("./budget.js")>()),
   callHelping: { stretchMs: 1_000, callMs: 5 },
 }))
+
+const worked = vi.hoisted(() => vi.fn<() => void>())
+
+vi.mock("./graph-geometry/index.js", async (original) => {
+  const real = await original<typeof import("./graph-geometry/index.js")>()
+  return {
+    ...real,
+    arrangeGraph: (graph: Parameters<typeof real.arrangeGraph>[0]) => {
+      worked()
+      return real.arrangeGraph(graph)
+    },
+  }
+})
+
+beforeEach(() => worked.mockClear())
 
 const looping = `
   const boxes = Array.from({ length: 12 }, (_, at) => ({ id: "b" + at, w: 90, h: 40 }))
@@ -26,5 +41,6 @@ it.each([
   const { fields } = await callTool("airdesign_execute", { script: looping, ...deck }, session, decks)
   expect(fields).toMatchObject({ ok: false, refusal: "limit" })
   expect(fields["note"]).toMatch(/graphGeometry .* worked as long as one script may.* Call them fewer times/)
+  expect(worked).toHaveBeenCalledTimes(Number(fields["op"]) - 1)
   expect(decks.decks.get("held" as DeckId)).toBe(start)
 })
