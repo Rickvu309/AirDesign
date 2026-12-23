@@ -49,7 +49,15 @@ const fault = (field: string, note: string): never => {
 
 const positive = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value) && value > 0
 
-export const shown = (value: number) => String(Number(value.toPrecision(6)))
+export const finite = (value: number): number =>
+  Number.isFinite(value)
+    ? value
+    : fault(
+        "flows",
+        "These numbers are too large or too small to draw. Give the amounts in another unit, such as millions, and the box and scale in slide pixels.",
+      )
+
+export const shown = (value: number) => String(Number(finite(value).toPrecision(6)))
 
 function fieldsOf(value: unknown, field: string, known: readonly string[]): Fields {
   if (typeof value !== "object" || value === null || Array.isArray(value))

@@ -240,3 +240,38 @@ it.each([
   )
   expect(seen.drawn).toBeGreaterThan(seen.refused)
 })
+
+it("answers extreme numbers with finite ones, or refuses in plain words", () => {
+  const any = fc.oneof(
+    fc.double({ min: 0, minExcluded: true, noNaN: true, noDefaultInfinity: true }),
+    fc.integer({ min: 1, max: 1000 }),
+  )
+  const numbers = (value: unknown): number[] =>
+    typeof value === "number"
+      ? [value]
+      : typeof value === "object" && value !== null
+        ? Object.values(value).flatMap(numbers)
+        : []
+  fc.assert(
+    fc.property(any, any, any, any, fc.option(any, { nil: undefined }), (w, h, on, gone, scale) => {
+      const ask = {
+        box: { x: 0, y: 0, w, h },
+        scale,
+        stages: [{ name: "A" }, { name: "B" }],
+        flows: [
+          { from: "A", to: "B", amount: on },
+          { from: "A", amount: gone },
+        ],
+      }
+      try {
+        const drawing = drawFlow(readFlow(ask))
+        expect(numbers(drawing).filter((each) => !Number.isFinite(each))).toEqual([])
+        expect(drawing.flows.map(({ d }) => d).join("")).not.toMatch(/NaN|Infinity/)
+      } catch (caught) {
+        if (!(caught instanceof FlowFault)) throw caught
+        expect(caught.message).not.toMatch(/NaN|Infinity/)
+      }
+    }),
+    { numRuns: 500 },
+  )
+})

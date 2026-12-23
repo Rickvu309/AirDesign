@@ -1,4 +1,4 @@
-import { FlowFault, shown, type Box, type Network, type Size } from "./flow-input.js"
+import { finite, FlowFault, shown, type Box, type Network, type Size } from "./flow-input.js"
 
 const bar = 12
 const gap = 12
@@ -26,7 +26,7 @@ export type FlowDrawing = {
 
 const lowered = ({ y, end }: Span, by: number): Span => ({ y: by + y, end: by + end })
 const isFault = (value: object): value is Fault => "note" in value
-const near = (value: number) => Math.round(value * 100) / 100
+const near = (value: number) => finite(Math.round(value * 100) / 100)
 const boxOf = (x: number, y: number, w: number, h: number): Box => ({ x: near(x), y: near(y), w: near(w), h: near(h) })
 const wordsAt = (x: number, y: number, { w, h }: Size): Box => ({ x: near(x), y: near(y), w, h })
 const most = (values: readonly number[]) => Math.max(0, ...values)

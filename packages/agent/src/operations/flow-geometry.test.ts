@@ -210,6 +210,38 @@ describe("flowGeometry", () => {
       { ...signup, stages: [{ name: "Email", x: 96 }, ...signup.stages.slice(1)] },
       "Give every stage an x",
     ],
+    [
+      "an amount too small to work with",
+      {
+        box,
+        stages: [{ name: "Sent" }, { name: "Opened" }],
+        flows: [{ from: "Sent", to: "Opened", amount: 1e-320 }],
+      },
+      "too large or too small to draw",
+    ],
+    [
+      "a box too large to work with",
+      { ...signup, box: { x: 0, y: 0, w: 1e308, h: 1e308 } },
+      "too large or too small to draw",
+    ],
+    [
+      "a box too large to work with and no labels",
+      { ...signup, stages: names.map((name) => ({ name })), box: { x: 0, y: 0, w: 1e308, h: 1e308 } },
+      "too large or too small to draw",
+    ],
+    ["a scale too large to work with", { ...signup, scale: 1e308 }, "too large or too small to draw"],
+    [
+      "amounts whose sum is too large to work with",
+      {
+        box,
+        stages: [{ name: "Sent" }, { name: "Opened" }, { name: "Read" }],
+        flows: [
+          { from: "Sent", to: "Opened", amount: 1.7e308 },
+          { from: "Sent", to: "Read", amount: 1.7e308 },
+        ],
+      },
+      "too large or too small to draw",
+    ],
     ["a look", { ...signup, stages: [{ name: "Email", fill: "red" }] }, "stages[0] takes name, x, label"],
   ])("refuses %s and says what to change", async (_, ask, words) => {
     expect(await refusal(ask)).toContain(words)
