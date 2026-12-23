@@ -194,9 +194,10 @@ test("the shipped Node and Chromium engines agree on styled glyphs and line offs
   expect([...home.matchAll(/(?:src|href)="\/assets\/([^"]+)-[\w-]{8}\.js"/g)].map(([, name]) => name)).toEqual([
     "index",
     "rolldown-runtime",
-    "changing-writes",
+    "skeleton",
     "dist",
     "shortcut-copy",
+    "useControlled",
     "createLucideIcon",
     "check",
     "circle-exclamation-point",
@@ -207,8 +208,9 @@ test("the shipped Node and Chromium engines agree on styled glyphs and line offs
     "variables",
     "newer-build",
     "usage-load",
-    "copy",
     "loader-circle",
+    "switch",
+    "copy",
     "copy-icon-swap",
   ])
   const chunk = assets.find((name) => /^layout-[\w-]{8}\.js$/.test(name))
