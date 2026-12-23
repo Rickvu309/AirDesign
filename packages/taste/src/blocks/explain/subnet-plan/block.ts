@@ -249,14 +249,14 @@ function drawing(
 }
 
 const guidance = [
-  "Use `treemap` for sized areas with no CIDR and `hub-and-spoke-network` for paths between networks.",
+  "Use `treemap` for sized areas with no CIDR. Draw paths between networks from layers.",
   `Name the VPC and its IPv4 range, then list up to ${String(most.zones)} availability zones and ${String(most.tiers)} tiers. Give each subnet its name, zone, tier, CIDR and routeTable; every cell is drawn the same size, so the prefix shows only in its CIDR. List up to ${String(most.tables)} route tables, each with its routes as "destination to target", such as "0.0.0.0/0 to internet gateway igw-1"; a public tier's table needs that default route. Mark one table main: true for subnets that leave routeTable empty.`,
   "Write out NAT gateway and similar terms in the subtitle before the routes use them. Split a larger plan by tier or by VPC.",
 ].join("\n\n")
 
 export const subnetPlan = defineBlock({
   name: "subnet-plan",
-  evidence: ["Components and the calls between them"],
+  evidence: ["Nested, stacked or ranked levels"],
   family: "architecture-diagrams",
   layout: "grid",
   purpose: "Place subnets by zone and tier, with their CIDRs and route tables.",

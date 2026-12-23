@@ -199,7 +199,7 @@ describe("the issue tree block", () => {
 })
 
 describe("the diagram guides", () => {
-  it("send agents to the issue tree, process flow and architecture blocks, and keep no diagram recipe", () => {
+  it("send agents to the issue tree and process flow blocks, and to draw an architecture", () => {
     const names = guides().map((skill) => skill.name)
     const kit = guide("kit/explain")?.markdown ?? ""
     expect(names.filter((name) => name.startsWith("diagrams/"))).toEqual([])
@@ -209,6 +209,7 @@ describe("the diagram guides", () => {
     expect(kit).toContain("`process-flow`")
     expect(kit).toContain("`issue-tree`")
     expect(kit).toContain("`kit/architecture-diagrams`")
-    expect(guide("kit/architecture-diagrams")?.markdown).toContain("`architecture`")
+    expect(guide("kit/architecture-diagrams")?.markdown).not.toContain("`architecture`")
+    expect(guide("kit/architecture-diagrams")?.markdown).toContain('airdesign_read_skill({ name: "diagram" })')
   })
 })

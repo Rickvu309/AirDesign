@@ -100,7 +100,7 @@ const plannedNeeds = { prove: 55, explain: 40, compare: 38, plan: 35, show: 28, 
   Need,
   number
 >
-const plannedBlocks = new Map(Object.entries({ ...plannedNeeds, "architecture-diagrams": 54 }))
+const plannedBlocks = new Map(Object.entries({ ...plannedNeeds, "architecture-diagrams": 15 }))
 const withExtras = (planned: number) => Math.ceil(planned * 1.2)
 const projectedShare = 0.7
 const entry = /^- `([^/`]+)` \((plot|grid|graph|sequence)\)/
@@ -215,6 +215,7 @@ it("fits each need and family's planned blocks and a fifth more at the longest e
   expect(sizeOf(map.answer)).toBeLessThanOrEqual(limit)
   expect(entries.map((line) => entry.exec(line)?.[1]).sort()).toEqual(
     blocks()
+      .filter(({ offered }) => offered)
       .map(({ name }) => name)
       .sort(),
   )

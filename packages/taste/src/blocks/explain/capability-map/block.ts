@@ -86,7 +86,7 @@ const status: Property<Status | null> = {
 
 const scoreGrid = "a rectangular two-axis score grid: use heat-map"
 const maturity = "maturity steps: use maturity-assessment"
-const systems = "systems rather than abilities: use system-landscape"
+const systems = "systems rather than abilities: draw them as a diagram"
 
 function checkInput(raw: unknown) {
   if (!isRecord(raw)) return
@@ -425,7 +425,7 @@ const focusProp: Property<readonly string[] | null> = {
 }
 
 const guidance = [
-  "Use `heat-map` for scores on two axes, `maturity-assessment` for maturity steps and `system-landscape` for software systems.",
+  "Use `heat-map` for scores on two axes and `maturity-assessment` for maturity steps. Draw software systems from layers.",
   `List up to ${String(slide.domains)} domains in reading order. Give each domain its capabilities and each capability its subcapabilities, as business abilities such as "Assess credit risk", never product names. A slide holds ${String(slide.capabilities)} capabilities and ${String(slide.subcapabilities)} subcapabilities; size auto moves a larger map to the poster, which holds ${String(poster.capabilities)} and ${String(poster.subcapabilities)} on a 16:9 slide. On a 4:3 slide keep names short or split the map by domain.`,
   'For a status overlay, set `status` to one dimension with two to four categories, each with its own tone, and give every capability a status. Name a category "Unassessed" for capabilities not yet assessed. Set `status: null` and leave statuses out for the hierarchy alone. Name the status dimension and the scope in the subtitle, such as "Investment priorities across four retail banking domains".',
 ].join("\n\n")

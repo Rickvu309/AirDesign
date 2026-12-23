@@ -28,16 +28,16 @@
   { "ask": "best case base case worst case", "want": ["scenario-comparison"] },
   {
     "ask": "explain how the request flows through the system",
-    "want": ["request-path", "sequence-diagram", "data-flow", "dynamic-view"]
+    "want": ["diagram"]
   },
   { "ask": "the team", "want": ["team-grid", "org-chart", "profile"] },
   { "ask": "who reports to whom", "want": ["org-chart"] },
   { "ask": "the steps of our hiring process", "want": ["process-flow", "flowchart", "phases", "swimlane-flow"] },
   { "ask": "root causes of late deliveries", "want": ["fishbone", "issue-tree", "cause-and-effect"] },
   { "ask": "customer journey from awareness to renewal", "want": ["journey-map"] },
-  { "ask": "how our microservices talk to each other", "want": ["microservices-map", "service-mesh", "architecture"] },
-  { "ask": "the login flow with OAuth", "want": ["auth-flow", "sequence-diagram"] },
-  { "ask": "build test and deploy stages", "want": ["ci-cd-pipeline", "pipeline"] },
+  { "ask": "how our microservices talk to each other", "want": ["diagram"] },
+  { "ask": "the login flow with OAuth", "want": ["diagram"] },
+  { "ask": "build test and deploy stages", "want": ["diagram", "pipeline"] },
   { "ask": "strengths weaknesses opportunities threats", "want": ["swot"] },
   { "ask": "who has a stake in the decision and how much they care", "want": ["stakeholder-map"] },
   { "ask": "what happens in Q3", "want": ["roadmap", "timeline", "milestones", "now-next-later", "gantt"] },
@@ -89,5 +89,5 @@
   },
   { "ask": "how things changed from then to now", "want": ["then-and-now", "before-and-after"], "hard": "two-right" },
   { "ask": "a crossword puzzle", "want": [], "hard": "absent" },
-  { "ask": "hub & spoke", "want": ["hub-and-spoke", "hub-and-spoke-network"], "hard": "symbol" }
+  { "ask": "hub & spoke", "want": ["hub-and-spoke", "diagram"], "hard": "symbol" }
 ]

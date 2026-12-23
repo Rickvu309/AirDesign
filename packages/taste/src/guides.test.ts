@@ -5,14 +5,17 @@ import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
 
 import { blocks, guide, guides, needs } from "./index.js"
-import { definitions } from "./catalog/block-list.js"
+import { offeredBlocks } from "./catalog/offered-blocks.js"
 import { families } from "./families/kit/index.js"
 import { jobMap } from "./families/kit/index.js"
 import { fixedFacts } from "./tree/index.js"
 
 const filesDir = fileURLToPath(new URL("../files", import.meta.url))
 const blockCases = blocks()
-const casesByNeed = new Map(Object.keys(needs).map((need) => [need, blockCases.filter((block) => block.need === need)]))
+const definitions = offeredBlocks()
+const casesByNeed = new Map(
+  Object.keys(needs).map((need) => [need, definitions.filter((block) => block.need === need)]),
+)
 const blockLine = ({ name, layout, purpose }: (typeof definitions)[number]) => `- \`${name}\` (${layout}). ${purpose}`
 
 function guideFoldersIn(dir: string, prefix = ""): string[] {

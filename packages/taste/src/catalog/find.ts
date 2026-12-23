@@ -5,7 +5,7 @@ import { jobsOf, type SlideJob, slideJobDescriptions } from "../families/kit/ind
 import { guides } from "../guides.js"
 import { pieces } from "../pieces.js"
 import { offeredStyles, styleText } from "../variables/index.js"
-import { blockDefinitions } from "./block-names.js"
+import { offeredBlocks } from "./offered-blocks.js"
 import { quote } from "../tree/index.js"
 import findExamples from "./find-examples.json" with { type: "json" }
 import findPurposes from "./find-purposes.json" with { type: "json" }
@@ -127,10 +127,10 @@ const oldNames = (name: string) =>
 
 const examples: Readonly<Record<string, readonly string[]>> = findExamples
 
-export const examplesOf = (block: string): readonly string[] => (Object.hasOwn(examples, block) ? examples[block]! : [])
+export const examplesOf = (name: string): readonly string[] => (Object.hasOwn(examples, name) ? examples[name]! : [])
 
 function blockUnits(): readonly Source[] {
-  return [...blockDefinitions.values()].map((definition) => {
+  return offeredBlocks().map((definition) => {
     const jobs = jobsOf(definition.evidence)
     return {
       unit: {
@@ -210,6 +210,7 @@ function guideUnits(): readonly Source[] {
       names: [guide.name],
       words: [
         [guide.description, weight.evidence],
+        ...examplesOf(guide.name).map((ask) => [ask, weight.example] as const),
         [guide.markdown, weight.body],
       ] as Words,
     }))
@@ -324,12 +325,16 @@ export function findScored(query: string, kind?: FindKind): readonly Scored[] {
         for (const at of from) covered.add(at)
       }
       const coverage = reach === 0 ? 1 : [...covered].reduce((sum, at) => sum + worth[at]!, 0) / reach
-      return { unit, score, coverage, tier: tierOf(unit.kind, kind, lifted) }
+      return { unit, score, coverage, tier: tierOf(unit, kind, lifted) }
     })
     .filter(({ score }) => score > 0)
     .sort((a, b) => a.tier - b.tier || b.score - a.score || (a.unit.name < b.unit.name ? -1 : 1))
     .map(({ unit, score, coverage }) => ({ unit, score, coverage }))
 }
 
-const tierOf = (each: FindKind, kind: FindKind | undefined, lifted: ReadonlySet<FindKind>) =>
-  kind !== undefined || each === "block" || each === "piece" || lifted.has(each) ? 0 : 1
+const drawsLikeABlock = ({ kind, name }: Unit) => kind === "guide" && examplesOf(name).length > 0
+
+const tierOf = (unit: Unit, kind: FindKind | undefined, lifted: ReadonlySet<FindKind>) =>
+  kind !== undefined || unit.kind === "block" || unit.kind === "piece" || drawsLikeABlock(unit) || lifted.has(unit.kind)
+    ? 0
+    : 1

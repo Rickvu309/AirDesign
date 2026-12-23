@@ -67,7 +67,7 @@ export function tenancyOf(elements: readonly Resource[]): Tenancy {
     advise(
       "elements",
       "block-form",
-      `${cell} names a cell, and this block shows who shares what. For failures routed into cells, use cell-architecture.`,
+      `${cell} names a cell, and this block shows who shares what. Draw failures routed into cells as a diagram.`,
     )
   const duty = words.find((word) => duties.test(word))
   if (duty !== undefined)
@@ -144,7 +144,7 @@ export const tenancyModel = defineBlock({
   checkLines: true,
   purpose: "Compare which tenants share or own each tier's resources: pooled, siloed or bridged.",
   guidance: [
-    "Use `cell-architecture` for failures routed into cells and `shared-responsibility` for provider versus customer duties.",
+    "Use `shared-responsibility` for provider versus customer duties. Draw failures routed into cells from layers.",
     `Put the tenants in the first layer, then one layer per tier, such as App tier and Storage tier. Give each resource its \`tenants\`, separated by commas: one tenant for a siloed resource, two or more for a pooled one. Each tenant uses one resource per tier. The block marks each tier pooled, siloed or bridged, frames pooled resources with the tenants that share them, and marks siloed ones with their owner. Link the tenants to their first tier and each tier to the next, with the protocol in \`over\`. Give the tenant whose parts prove the title in \`path\`, in calling order, such as the tenant, its app and its own store. Without it the block lights the tenant that owns a store alone; set \`path: []\` to light none. Up to ${String(limits.parts)} parts in ${String(limits.layers)} layers read best; split it beyond that.`,
   ].join("\n\n"),
   layout: "graph",

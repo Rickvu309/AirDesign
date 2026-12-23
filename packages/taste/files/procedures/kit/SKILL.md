@@ -15,6 +15,8 @@ Read `airdesign_read_skill({ name: "kit/jobs/<job>" })` for every block that doe
 
 {{jobs}}
 
+An architecture, sequence, data flow, network or other diagram of parts joined by arrows has no block. Draw it from layers, as `diagram` says.
+
 ## Browse all blocks
 
 Read `airdesign_read_skill({ name: "kit/<need>" })` to browse a need. Follow family links for related blocks. Read `airdesign_read_skill({ name: "kit/<block>" })` for a block's properties. In `airdesign_execute`, place it with `insert({ kind: "block", block, parent, box?, ...props })`. Use the returned layer id in `update({ target, props })` to change its data, or in `get({ target }).origin` to read its saved properties. A `box` you give a block or a piece holds numbers for `x` and `y`, and `w` and `h` when you set its size. Text props accept Markdown. Structural edits inside the block detach it, and `update({ target, detach: true })` detaches the whole block, keeping its layers.

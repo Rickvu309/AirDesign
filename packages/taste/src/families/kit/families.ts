@@ -1,7 +1,8 @@
 export const families = {
   "architecture-diagrams": {
-    title: "Architecture and system diagrams",
-    description: "Show how software systems fit together, communicate and store data.",
+    title: "Architecture tables and maps",
+    description:
+      'Lay out duties, subnets, racks, tenants, capabilities and states. For parts and the calls between them, read airdesign_read_skill({ name: "diagram" }).',
   },
 } as const
 

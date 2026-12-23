@@ -7,7 +7,7 @@ import type { Kit } from "../../../parts/index.js"
 
 const limits = counts({ regularLines: 8 })
 const advice =
-  "Use one pair per operation. Label any excerpt. Use terminal-output for a shell call or sequence-diagram for several calls."
+  "Use one pair per operation. Label any excerpt. Use terminal-output for a shell call. Draw several calls from layers."
 const refuse = (field: string, reason: string): never => {
   throw new BlockPropertyError(field, `api-example: ${field}: ${reason}. ${advice}`)
 }

@@ -293,7 +293,7 @@ function drawing(height: number, list: readonly Device[], room: number, kit: Kit
 }
 
 const guidance = [
-  "Use `layers` for stacked conceptual bands and `hpc-cluster` for compute roles.",
+  "Use `layers` for stacked conceptual bands.",
   `Name the face and its height in units (up to ${String(most.units)}U on a slide). Give every mounted item its name, role, start (its lowest unit) and units (its height), with kind device, filler or reserved; unlisted units are drawn empty. Devices too short to label are named in up to ${String(most.callouts)} callouts beside the rack. Write the model as the name, such as "Dell PowerEdge R760", and tell copies apart by role, such as "Server 01".`,
   "Write out UPS and similar terms in the subtitle. Draw each face of a rack as its own elevation.",
 ].join("\n\n")

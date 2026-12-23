@@ -21,7 +21,7 @@ export const routeTables: Property<readonly RouteTable[]> = {
 }
 
 const treemap = "sized areas with no CIDR: use treemap"
-const topology = "network topology: use hub-and-spoke-network"
+const topology = "network topology: draw it as a diagram"
 
 export function checkInput(raw: unknown) {
   if (!isRecord(raw)) return
