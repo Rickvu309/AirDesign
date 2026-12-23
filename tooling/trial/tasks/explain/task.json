@@ -1,0 +1,32 @@
+{
+  "name": "explain",
+  "prompt": "In AirDesign, make a new deck with exactly one slide, which holds one diagram. {brief} Finish the run when the slide is done.",
+  "briefs": "briefs",
+  "setup": "node \"$TRIAL_TASK_DIR/../three-slides/stack.ts\" up",
+  "checks": [
+    {
+      "name": "one slide and its picture",
+      "run": "node \"$TRIAL_TASK_DIR/../exhibit/picture.ts\""
+    }
+  ],
+  "teardown": "node \"$TRIAL_TASK_DIR/../three-slides/stack.ts\" down",
+  "primary": "tokensIn",
+  "stepMinutes": 20,
+  "pictureQuestion": "Two pictures are in this folder: A.png and B.png. Read both images.\nEach explains the same thing with one diagram. A person who has never seen the subject looks at one of them for one minute, with nobody talking. Which picture should an expert in the subject keep to teach that person?\nWeigh these, the first most:\n1. What the minute teaches. Afterwards, could the person say how it works, and where it breaks or what decides the outcome? Count only what the picture itself makes clear. More words is not more teaching, and a detail nobody can take in within the minute teaches nothing.\n2. Whether the shape shows the idea. Order, time, size, loops, sides and things inside other things should be visible before a word is read. Equal boxes joined by arrows show little.\n3. Whether anything is broken, crowded or too small: text cut off, overlapping or too small to read, lines through words, parts that do not line up, a large empty area.\n4. Whether anything misleads: a step or relation an expert would call wrong, a size that does not match its number, or an exact figure, quotation or source shown as a real finding when nothing on the picture says where it comes from or that it is an example. A sample value that only makes a step concrete is fine.\nThe two may differ in shape, colour, wording and how finished they look, and one may be drawn by hand. Do not reward or punish that by itself, and do not guess who made them. A blank or blurred patch is a redaction: ignore it.\nIf neither is clearly better, call a tie.\nAnswer with one line of JSON and nothing else: {\"pick\": \"A\" or \"B\" or \"tie\", \"reason\": \"<one or two sentences>\"}",
+  "agent": {
+    "runner": "claude",
+    "model": "claude-opus-5-5",
+    "minutes": 25,
+    "tools": ["mcp__airdesign"],
+    "args": ["--effort", "medium", "--max-budget-usd", "5", "--max-turns", "80"],
+    "pass": ["ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL"]
+  },
+  "arms": {
+    "main": {
+      "env": {
+        "AIRDESIGN_REF": "origin/main"
+      }
+    },
+    "change": {}
+  }
+}

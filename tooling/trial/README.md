@@ -62,6 +62,19 @@ pnpm trial show ~/trials/exhibit-main
 
 `--cap` is required. `judge` stops before the next call would pass it, counting every cost in the ledger it keeps in the trial folder. Each call is charged at least its estimate, before it is made, and one judge at a time holds the folder. `--dry` writes the pairs and prints the planned calls and cost, asking no model. The same command again asks only the calls still unanswered.
 
+## Diagrams that explain
+
+[tasks/explain](tasks/explain/task.json) asks for one slide with one diagram, from 24 briefs: eight each named `tech-`, `product-` and `user-`. Half of each kind are short asks and half paste in the facts. Each brief matches a published diagram, kept outside the repository, which the slide must tie or beat.
+
+```sh
+pnpm trial run tooling/trial/tasks/explain/task.json --arms main,change --runs 1 --out ~/trials/<name>
+pnpm trial judge ~/trials/<name> --cap 10
+node tooling/trial/tasks/explain/bench.ts facts ~/trials/<name> --cap 5
+node tooling/trial/tasks/explain/bench.ts report ~/trials/<name>
+```
+
+`AIRDESIGN_REF` names the commit the `change` arm builds. To score one arm against the published diagrams, run it alone and judge it with `--refs <folder>`. `facts` asks Opus which exact figures, quotations and sources on each slide are neither in the brief nor marked as an example. `report` prints the score and those counts by kind, and for short and detailed briefs.
+
 ## Whole decks
 
 [tasks/deck-bench](tasks/deck-bench/task.json) gives the agent each brief of the deck bench in `packages/agent/src/testing/deck-briefs.ts` and scores the finished deck with `benchDeck`: physics defects apart from advice, layout variety and type scale, survival of an edit, restyle, resize, undo and export, and fit to the brief. Build the scorer once in the repository you run trial from, because every arm is scored by it:
