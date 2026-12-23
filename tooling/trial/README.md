@@ -64,10 +64,11 @@ pnpm trial show ~/trials/exhibit-main
 
 ## Diagrams that explain
 
-Two tasks test how well AirDesign explains. **Decks show a gain. Single slides guard against a fall:** `main` already ties or beats the published diagram on all 24, so they cannot show a gain.
+Three tasks test diagrams. **Whole decks and standard diagrams can show a gain. The 24 single slides that explain only guard against a fall:** `main` already ties or beats the published diagram on all of them. Run the standard diagrams too when you change how decks explain: a rule that wins there can lose here.
 
 - [tasks/explain-decks](tasks/explain-decks/task.json) asks for a whole deck, from 12 briefs, on the model and effort Aira runs. It judges two arms against each other.
 - [tasks/explain](tasks/explain/task.json) asks for one slide with one diagram, from 24 briefs. Half are short asks and half paste in the facts. Each matches a published diagram, kept outside the repository.
+- [tasks/standard-diagrams](tasks/standard-diagrams/task.json) asks for one diagram engineers and product people know by name, such as an AWS architecture, a sequence or a story map, from 13 briefs. It judges two arms on whether the diagram is complete, easy to follow and in its standard form.
 
 ```sh
 AIRDESIGN_REF=my-branch pnpm trial run tooling/trial/tasks/explain-decks/task.json --arms main,change --runs 1 --out ~/trials/<name>
@@ -76,7 +77,7 @@ node tooling/trial/tasks/explain/bench.ts facts ~/trials/<name> --cap 10
 node tooling/trial/tasks/explain/bench.ts report ~/trials/<name>
 ```
 
-The same four commands work on `tasks/explain`. To score one arm there against the published diagrams, run it alone and judge it with `--refs <folder>`. `facts` asks Opus which exact figures, quotations and sources are neither in the brief nor marked as an example. "Invented" means unsupported, not false. `report` prints the score and those counts by kind (`tech-`, `product-`, `user-`), and for short and detailed briefs.
+The same four commands work on the other two tasks. To score one arm of `tasks/explain` against the published diagrams, run it alone and judge it with `--refs <folder>`. `facts` asks Opus which exact figures, quotations and sources are neither in the brief nor marked as an example. "Invented" means unsupported, not false. `report` prints the score and those counts by kind (`tech-`, `product-`, `user-`), and for short and detailed briefs.
 
 ## Whole decks
 

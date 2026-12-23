@@ -1,0 +1,32 @@
+{
+  "name": "standard-diagrams",
+  "prompt": "In AirDesign, make a new deck with exactly one slide, which holds one diagram. {brief} Finish the run when the slide is done.",
+  "briefs": "briefs",
+  "setup": "node \"$TRIAL_TASK_DIR/../three-slides/stack.ts\" up",
+  "checks": [
+    {
+      "name": "one slide and its picture",
+      "run": "node \"$TRIAL_TASK_DIR/../exhibit/picture.ts\""
+    }
+  ],
+  "teardown": "node \"$TRIAL_TASK_DIR/../three-slides/stack.ts\" down",
+  "primary": "tokensIn",
+  "stepMinutes": 20,
+  "pictureQuestion": "Two pictures are in this folder: A.png and B.png. Read both images.\nEach is one slide with a diagram, drawn from the same request. A senior engineer or product manager will put one of them in a design document and present from it. Which would they pick?\nWeigh these, the first most:\n1. Whether it is right and complete. Every part, link, direction and condition in the request is there, in the right place, with nothing wrong or made up.\n2. Whether it reads at a glance. The main path is clear first. Every line can be followed from end to end, meets the part it belongs to, and does not cross other parts or run through words. Each label clearly belongs to one line. What belongs together sits together.\n3. Whether it uses the standard form for its kind, as people in the field expect it: official service icons and nested account, network and zone boundaries for a cloud diagram, lifelines for a sequence, keys and crow's feet for an entity diagram, a backbone and release lines for a story map, and so on.\n4. Whether it looks finished: even spacing, aligned parts, words large enough to read on a slide, no clutter, nothing cut off, overlapping or left mostly empty.\nThe two may differ in colour and wording. Do not reward or punish that by itself, and do not guess who made them. A blank or blurred patch is a redaction: ignore it.\nIf neither is clearly better, call a tie.\nAnswer with one line of JSON and nothing else: {\"pick\": \"A\" or \"B\" or \"tie\", \"reason\": \"<one or two sentences>\"}",
+  "agent": {
+    "runner": "claude",
+    "model": "claude-sonnet-5-6",
+    "minutes": 30,
+    "tools": ["mcp__airdesign"],
+    "args": ["--effort", "medium", "--max-budget-usd", "6", "--max-turns", "120"],
+    "pass": ["ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL"]
+  },
+  "arms": {
+    "main": {
+      "env": {
+        "AIRDESIGN_REF": "origin/main"
+      }
+    },
+    "change": {}
+  }
+}
