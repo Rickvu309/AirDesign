@@ -62,7 +62,7 @@ describe("rack", () => {
 
   it.each([
     [{ layers: ["Edge", "Core"] }, "use layers"],
-    [{ nodes: ["Login", "Compute"] }, "use hpc-cluster"],
+    [{ nodes: ["Login", "Compute"] }, "cluster roles: draw them as a diagram"],
     [{ devices: edgeDevices.map(({ name, role, kind }) => ({ name, role, kind })) }, "its start unit"],
     [
       {
