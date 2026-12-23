@@ -9,6 +9,7 @@ import { resultOf } from "./script-result.js"
 import { readAnswer } from "./deck-read.js"
 import { wordsAhead } from "./agent-read.js"
 import type { DeckHost, Opened } from "./deck-host.js"
+import { budgetOf } from "./call-budget.js"
 import { OpRefused, newPlan, opRefusal, runDeckless, runOperation, type Plan } from "./execute-ops.js"
 import { exported } from "./execute-exports.js"
 import { accountContext } from "./account-context.js"
@@ -235,6 +236,7 @@ async function createFromScript(
   let account = false
   let deckNeeded = false
   let limited = false
+  const helping = budgetOf()
   const operation = async (verb: string, fields: unknown): Promise<OpAnswer> => {
     ops += 1
     if (givesLimit(fields)) limited = true
@@ -247,7 +249,7 @@ async function createFromScript(
     if (called?.deck === undefined && called?.readsNoDeck === true) {
       deckless = true
       try {
-        return { ok: true, value: await runDeckless(ops, verb as Verb, fields) }
+        return { ok: true, value: await runDeckless(ops, verb as Verb, fields, helping) }
       } catch (thrown) {
         if (!(thrown instanceof OpRefused)) throw thrown
         declined = { op: ops, said: thrown.said, answer: thrown.answer }

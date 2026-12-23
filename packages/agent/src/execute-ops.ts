@@ -8,7 +8,17 @@ import { knowPictures } from "./balance-logos.js"
 import { planImages } from "./plan-images.js"
 import { grownResize, resizedBelowMinimum, resizedPastFit } from "./box-minimum.js"
 import { imagesPerCall, laidAheadChars } from "./budget.js"
-import { budgeted, CallRefused, charged, handBackIfDrawn, owedRest, unlessRefused } from "./call-budget.js"
+import {
+  budgeted,
+  budgetOf,
+  type CallBudget,
+  CallRefused,
+  charged,
+  handBackIfDrawn,
+  helped,
+  owedRest,
+  unlessRefused,
+} from "./call-budget.js"
 import type { DeckHost, Opened, Traced } from "./deck-host.js"
 import { withCatalogFonts } from "./font-names.js"
 import { withKnownIcons } from "./icon-names.js"
@@ -57,6 +67,7 @@ export type Plan = {
   refused?: { readonly op: number; readonly said: string; readonly answer: Readonly<Record<string, unknown>> }
   readonly ahead: Ahead
   readonly prints: ReturnType<typeof printsOf>
+  readonly helping: CallBudget
 }
 
 type Look = Parameters<NonNullable<doom.PlacementRules["restyle"]>>[1]
@@ -178,6 +189,7 @@ export function newPlan(
     wholeDeck: false,
     ahead,
     prints: printsOf(host.account),
+    helping: budgetOf(),
   }
 }
 
@@ -337,12 +349,26 @@ function known(plan: Nodes, op: number, verb: Verb, fields: Readonly<Record<stri
 
 const noDeck: Nodes = { view: { nodes: new Map() } }
 
-export async function runDeckless(op: number, verb: Verb, raw: unknown): Promise<unknown> {
+const helpedLong = (verb: Verb) =>
+  `${verb} and the script's other calls that read no deck have worked as long as one script may on the shared server. Call them fewer times or with less, and send the rest in another call.`
+
+export async function runDeckless(
+  op: number,
+  verb: Verb,
+  raw: unknown,
+  helping: CallBudget,
+  nodes: Nodes = noDeck,
+): Promise<unknown> {
   const operation = deckOperationOf(verb)
   if (operation?.readsNoDeck !== true) throw new Error(`${verb} reads a deck, so it cannot run without one`)
   const fields = fieldsOf(raw)
-  known(noDeck, op, verb, fields)
-  return operation.run({ refuse: (answer) => stop(noDeck, op, verb, answer) }, fields)
+  known(nodes, op, verb, fields)
+  try {
+    return await helped(helping, () => operation.run({ refuse: (answer) => stop(nodes, op, verb, answer) }, fields))
+  } catch (error) {
+    if (error instanceof CallBudgetError) stop(nodes, op, verb, refused("limit", { note: helpedLong(verb) }))
+    throw error
+  }
 }
 
 function nodeOf(plan: Plan, op: number, verb: Verb, id: unknown, field: string): doom.Node {
@@ -451,8 +477,9 @@ export function contextOf(plan: Plan, op: number, verb: Verb): OperationContext 
 export async function runOperation(plan: Plan, verb: Verb, raw: unknown): Promise<unknown> {
   plan.ops += 1
   const op = plan.ops
-  const fields = fieldsOf(raw)
   const operation = deckOperationOf(verb)!
+  if (operation.readsNoDeck === true) return runDeckless(op, verb, raw, plan.helping, plan)
+  const fields = fieldsOf(raw)
   const open =
     operation.open !== undefined && Object.entries(operation.open).every(([key, value]) => fields[key] === value)
   if (!open) known(plan, op, verb, fields)

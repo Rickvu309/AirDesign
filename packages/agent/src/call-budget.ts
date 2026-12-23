@@ -1,7 +1,7 @@
 import { AsyncLocalStorage } from "node:async_hooks"
 import { callBudgetsFrom, CallBudgetError } from "@airdesign/taste"
 
-import { callDrawing } from "./budget.js"
+import { callDrawing, callHelping } from "./budget.js"
 
 type Limits = { readonly stretchMs: number; readonly callMs: number }
 type Call = {
@@ -14,6 +14,8 @@ type Call = {
   since: number
   refused: boolean
 }
+
+export type CallBudget = Call
 
 const calls = new AsyncLocalStorage<Call>()
 
@@ -56,8 +58,19 @@ callBudgetsFrom(() => {
   return call === undefined ? undefined : { building: () => building(call), built: () => built(call) }
 })
 
+export const budgetOf = (limits: Limits = callHelping, cpu: () => number = threadMs): CallBudget => ({
+  limits,
+  cpu,
+  used: 0,
+  stretch: 0,
+  open: false,
+  depth: 0,
+  since: 0,
+  refused: false,
+})
+
 export const budgeted = <T>(work: () => T, limits: Limits = callDrawing, cpu: () => number = threadMs): T =>
-  calls.run({ limits, cpu, used: 0, stretch: 0, open: false, depth: 0, since: 0, refused: false }, work)
+  calls.run(budgetOf(limits, cpu), work)
 
 export function charged<T>(work: () => T): T {
   const call = calls.getStore()
@@ -94,12 +107,23 @@ export async function owedRest(): Promise<void> {
   }
 }
 
-export async function handBackIfDrawn(): Promise<void> {
+export async function handBackIfDrawn(least = longStretch): Promise<void> {
   const call = calls.getStore()
   if (call?.open !== true || call.stretch <= 0) return
   const drew = call.stretch
-  const rest = new Promise<void>((resolve) => (drew < longStretch ? setImmediate(resolve) : setTimeout(resolve, drew)))
-  if (drew >= longStretch) owed = Promise.all([owed, rest])
+  const rest = new Promise<void>((resolve) => (drew < least ? setImmediate(resolve) : setTimeout(resolve, drew)))
+  if (drew >= least) owed = Promise.all([owed, rest])
   await rest
   await owedRest()
+}
+
+export async function helped<T>(budget: CallBudget, work: () => T): Promise<T> {
+  await owedRest()
+  return calls.run(budget, async () => {
+    try {
+      return charged(work)
+    } finally {
+      await handBackIfDrawn(0)
+    }
+  })
 }
