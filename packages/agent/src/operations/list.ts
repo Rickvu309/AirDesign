@@ -9,6 +9,7 @@ import { exportDeck } from "./export-deck.js"
 import { find } from "./find.js"
 import { findings } from "./findings.js"
 import { floorPlan } from "./floor-plan.js"
+import { flowGeometry } from "./flow-geometry.js"
 import { get } from "./get.js"
 import { group } from "./group.js"
 import { icons } from "./icons.js"
@@ -48,6 +49,7 @@ export const operations = {
   find,
   findings,
   floorPlan,
+  flowGeometry,
   get,
   group,
   icons,

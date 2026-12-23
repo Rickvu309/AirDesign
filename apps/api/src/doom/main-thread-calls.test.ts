@@ -182,6 +182,17 @@ const worst: Readonly<Record<string, ((at: Swept) => string) | typeof own>> = {
         }))
       }
     }) }).areas`,
+  flowGeometry: () =>
+    `const names = Array.from({ length: 17 }, (_, i) => "Stage " + i)
+    flowGeometry({
+      box: { x: 0, y: 0, w: 1920, h: 1080 },
+      stages: names.map((name) => ({ name, label: { w: 24, h: 24 } })),
+      flows: names.slice(1).flatMap((to, i) => [
+        { from: names[i], to, amount: 100 - 2 * i },
+        { from: names[i], amount: 1, label: { w: 24, h: 24 } },
+        { from: names[i], amount: 1, label: { w: 24, h: 24 } }
+      ])
+    }).scale`,
   find: own,
   icons: own,
   shapes: own,
