@@ -390,7 +390,7 @@ async function executeOn(
   if (!end.ok) {
     const first = plan.refused
     const later =
-      first === undefined || end.message !== String(first.answer.note)
+      first === undefined || plan.helping.refused || end.message !== String(first.answer.note)
         ? undefined
         : await laterFaults(plan, (checked) => newPlan(opened, checked, once, agent, input.runId, pendingFonts), {
             script: input.script,
