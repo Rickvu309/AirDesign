@@ -81,10 +81,10 @@ it("asks for the tenants of every resource", () => {
   expect(() => block(name, { elements: unknown }, deck)).toThrow(/Delta, which is no tenant/)
 })
 
-it("notes cells for cell-architecture and duties for shared-responsibility, and draws them", () => {
+it("notes cells for a diagram and duties for shared-responsibility, and draws them", () => {
   const cells = elements.map((part) => (part.name === "Shop app" ? { ...part, layer: "Cell tier" } : part))
   expect(pastLimit(name, { elements: cells })).toEqual({
-    notes: [expect.stringMatching(/^elements block-form: Cell tier names a cell.*use cell-architecture/)],
+    notes: [expect.stringMatching(/^elements block-form: Cell tier names a cell.*as a diagram/)],
     problems: [],
   })
   const duty = elements.map((part) => (part.name === "Shop app" ? { ...part, type: "Customer duties" } : part))

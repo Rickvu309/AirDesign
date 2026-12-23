@@ -99,7 +99,7 @@ describe("capability-map", () => {
     [{ domains: [{ name: "Customer", capabilities: ["Win customers"] }] }, "Win customers has no subcapability level"],
     [{ rows: ["Customer"], columns: ["2025"] }, "a rectangular two-axis score grid: use heat-map"],
     [{ levels: ["Initial", "Managed"] }, "maturity steps: use maturity-assessment"],
-    [{ systems: ["Core banking"] }, "systems rather than abilities: use system-landscape"],
+    [{ systems: ["Core banking"] }, "systems rather than abilities: draw them as a diagram"],
   ])("refuses %j", (props, note) => {
     expect(() => block("capability-map", props, deck)).toThrow(note)
   })

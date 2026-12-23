@@ -27,7 +27,7 @@ describe("subnet-plan", () => {
   it.each([
     [{ areas: [{ name: "Public", value: 256 }] }, "use treemap"],
     [{ subnets: without("cidr") }, "use treemap"],
-    [{ hub: "Transit gateway", spokes: ["prod-vpc"] }, "use hub-and-spoke-network"],
+    [{ hub: "Transit gateway", spokes: ["prod-vpc"] }, "network topology: draw it as a diagram"],
     [{ subnets: without("zone") }, "place public-1a in one availability zone and one tier"],
     [{ subnets: without("routeTable") }, "give public-1a its route table"],
     [{ subnets: [{ ...vpcSubnets[0]!, cidr: "10.1.0.0/24" }] }, "outside the VPC range"],

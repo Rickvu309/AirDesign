@@ -110,7 +110,7 @@ it("refuses views without a part mapping and a long ID, and notes the move itsel
   expect(() => block(name, strangers, deck)).toThrow(/use before-and-after/)
   const cutover = target.map((each) => (each.id === "4" ? { ...each, type: "Cutover job" } : each))
   expect(pastLimit(name, { target: cutover })).toEqual({
-    notes: [expect.stringMatching(/^current block-form: Cutover job reads as part of the move.*use migration-flow/)],
+    notes: [expect.stringMatching(/^current block-form: Cutover job reads as part of the move.*as a diagram/)],
     problems: [],
   })
   const long = current.map((each) => (each.id === "3" ? { ...each, id: "orders-db" } : each))
