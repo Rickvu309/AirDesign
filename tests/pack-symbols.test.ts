@@ -69,7 +69,7 @@ const icons = packs.flatMap((pack) =>
 
 describe("a pack icon in one colour", () => {
   it("walks every pack icon", () => {
-    expect(icons.length).toBe(244)
+    expect(icons.length).toBe(250)
   })
 
   it("draws every pack icon as a symbol with ink, never as its plate alone", () => {
