@@ -51,6 +51,7 @@ describe("the taste entry", () => {
       "nearestOf",
       "needs",
       "newDeckTheme",
+      "niceTicks",
       "numbersApart",
       "offeredStyles",
       "pens",

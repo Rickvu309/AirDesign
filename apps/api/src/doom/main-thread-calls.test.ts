@@ -182,6 +182,15 @@ const worst: Readonly<Record<string, ((at: Swept) => string) | typeof own>> = {
         }))
       }
     }) }).areas`,
+  timelineGeometry: () =>
+    `timelineGeometry({
+      box: { x: 0, y: 0, w: 6000, h: 9000 },
+      lanes: ["A", "B"],
+      spans: [{ id: "s", lane: "A", from: 15, to: 16, label: { w: 25, h: 57 } }],
+      moments: [[13,11],[10,19],[22,58],[9,34],[25,21],[8,23],[11,30],[22,23],[10,52],[26,9],[25,33],[8,19],[13,54],[20,21],[8,25],[8,57],[12,46],[11,59],[21,20],[23,58],[28,49],[27,9],[28,15],[28,35],[28,20],[15,27],[17,20],[24,16],[20,19]]
+        .map(([w, h], i) => ({ id: "m" + i, lane: "A", at: (i * 16) / 29, label: { w, h } })),
+      zoom: [{ from: 0, to: 0.4 }]
+    }).zoom`,
   find: own,
   icons: own,
   shapes: own,
