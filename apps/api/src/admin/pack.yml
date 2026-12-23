@@ -10,5 +10,6 @@ dependencies:
 public:
   - admin-data.ts
   - admin-route.ts
-max_public_names: 10
-max_lines: 790
+  - admin-credits.ts
+max_public_names: 13
+max_lines: 950

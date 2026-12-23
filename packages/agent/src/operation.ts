@@ -38,7 +38,10 @@ export type OperationContext = {
 export const stepped = ["paste", "rebuild", "define"] as const
 type Stepped = Extract<doom.Intent, { readonly op: (typeof stepped)[number] }>
 
-export type AccountHost = Pick<DeckHost, "templates" | "template" | "sharing" | "uploadLink" | "photos" | "admin">
+export type AccountHost = Pick<
+  DeckHost,
+  "templates" | "template" | "sharing" | "uploadLink" | "photos" | "admin" | "adminCredits"
+>
 
 export type Creation = {
   readonly name: string | undefined
@@ -51,6 +54,7 @@ export type Creation = {
 export type AccountContext = {
   readonly host: AccountHost
   readonly deck: DeckId | undefined
+  readonly once: string
   readonly refuse: (answer: Answer) => never
   readonly shared: () => void
   readonly created: boolean

@@ -1,5 +1,8 @@
 import type { AdminOverview } from "@airdesign/catalog"
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import { toast } from "@/components/ui/toast"
+import { AddCreditsDialog } from "./admin-add-credits"
+import { showAdded } from "./admin-credits"
 import {
   sampleOverview,
   sampleOverviewEmpty,
@@ -7,13 +10,15 @@ import {
   sampleOverviewUnreachable,
   samplePeople,
   samplePerson,
+  samplePersonCredited,
   samplePersonQuiet,
+  sampleDesk,
 } from "./admin-sample"
 import { AdminView, type AdminPageData } from "./admin-page"
 
 const viewer = "Ana Ruiz"
 
-function sample(overview: AdminOverview, page: AdminPageData) {
+function sample(overview: AdminOverview, page: AdminPageData, desk = sampleDesk) {
   return function AdminScreen() {
     const [hideTeam, setHideTeam] = useState(true)
     return (
@@ -24,9 +29,41 @@ function sample(overview: AdminOverview, page: AdminPageData) {
         hideTeam={hideTeam}
         onHideTeam={setHideTeam}
         navigate={() => undefined}
+        desk={desk}
       />
     )
   }
+}
+
+const PersonCredited = sample(sampleOverview, { view: "person", person: samplePersonCredited })
+const PersonBare = sample(sampleOverview, { view: "person", person: samplePerson })
+
+function AddCredits() {
+  return (
+    <>
+      <PersonBare />
+      <AddCreditsDialog
+        name="Ana Ruiz"
+        email="ana@example.com"
+        balance={0}
+        start={{ amount: "10.00", note: "Thanks for testing the chart tools" }}
+        problem=""
+        busy={false}
+        onAdd={() => undefined}
+        onClose={() => undefined}
+      />
+    </>
+  )
+}
+
+function CreditsAdded() {
+  useEffect(() => {
+    const shown = showAdded(1000, "Ana Ruiz", () => undefined)
+    return () => {
+      toast.dismiss(shown)
+    }
+  }, [])
+  return <PersonCredited />
 }
 
 export const screens = {
@@ -42,4 +79,6 @@ export const screens = {
   "/screens/s95-07-admin-person": sample(sampleOverview, { view: "person", person: samplePerson }),
   "/screens/s95-08-admin-person-quiet": sample(sampleOverviewOff, { view: "person", person: samplePersonQuiet }),
   "/screens/s95-09-admin-person-loading": sample(sampleOverview, { view: "person", person: "loading" }),
+  "/screens/s95-10-admin-add-credits": AddCredits,
+  "/screens/s95-11-admin-credits-added": CreditsAdded,
 }

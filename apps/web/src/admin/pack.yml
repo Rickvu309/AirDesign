@@ -9,4 +9,4 @@ public:
   - admin-page.tsx
   - admin-screens.tsx
 max_public_names: 5
-max_lines: 1600
+max_lines: 2120

@@ -244,7 +244,7 @@ type AgentHostDeps = {
   readonly deckExported?: (made: { readonly slides: number; readonly format: ExportFormat }) => void
   readonly accountLimits?: AccountLimits | undefined
   readonly agent: AgentKey
-  readonly admin?: (email: string) => DeckHost["admin"]
+  readonly admin?: (email: string) => Pick<DeckHost, "admin" | "adminCredits"> | undefined
   readonly reach?: {
     readonly aira: boolean
     readonly connected?: number | undefined
@@ -330,7 +330,7 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
   const admin = deps.admin?.(email)
   return {
     account: email,
-    ...(admin === undefined ? {} : { admin }),
+    ...admin,
     noteRead: async (decks, whole) => {
       const reach = reachNow()
       if (reach !== undefined) await noteRead(db, reach, decks, whole)

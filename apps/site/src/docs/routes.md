@@ -6,11 +6,11 @@ order: 5
 
 # API routes
 
-The AirDesign server answers these 84 routes. The editor calls them, and they change with it, so an agent works through the [MCP tools](/docs/tools/) instead.
+The AirDesign server answers these 86 routes. The editor calls them, and they change with it, so an agent works through the [MCP tools](/docs/tools/) instead.
 
 Caller: who the route says may call it. Our page is the editor or the site in a browser, agent is an agent over MCP or Aira, and OAuth client is an agent's sign-in software.
 
-Sign-in yes: the route answers 401 without the editor's session cookie or an agent's MCP sign-in. Link or token: it answers 403 or 404 without the share link, file address, upload link or operator token it was handed.
+Sign-in yes: the route answers 401 without the editor's session cookie or an agent's MCP sign-in. Link or token: it answers 403 or 404 without the share link, file address, upload link or operator token it was handed. Admin session: it answers 404, like an unknown address, unless the editor's session cookie belongs to an admin.
 
 | Method | Caller | Sign-in | Path |
 | --- | --- | --- | --- |
@@ -34,9 +34,11 @@ Sign-in yes: the route answers 401 without the editor's session cookie or an age
 | POST | our page | yes | `/aira/credits/reset` |
 | POST | our page | yes | `/aira/credits/waitlist` |
 | POST | our page | yes | `/aira/credits/auto-reset` |
-| POST | admin | link or token | `/admin/data/overview` |
-| POST | admin | link or token | `/admin/data/people` |
-| POST | admin | link or token | `/admin/data/person` |
+| POST | admin | admin session | `/admin/data/overview` |
+| POST | admin | admin session | `/admin/data/people` |
+| POST | admin | admin session | `/admin/data/person` |
+| POST | admin | admin session | `/admin/data/add-credits` |
+| POST | admin | admin session | `/admin/data/take-back` |
 | POST | OAuth client | no | `/oauth/register` |
 | POST | our page | yes | `/oauth/client` |
 | POST | our page | yes | `/oauth/approve` |

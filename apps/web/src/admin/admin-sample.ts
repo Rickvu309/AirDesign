@@ -1,4 +1,5 @@
-import type { AdminOverview, AdminPeople, AdminPerson, AdminPersonView } from "@airdesign/catalog"
+import type { AdminCreditEntry, AdminOverview, AdminPeople, AdminPerson, AdminPersonView } from "@airdesign/catalog"
+import type { AdminCreditDesk } from "./admin-load"
 
 const sentryLink = "https://sentry.example.com/issues/"
 
@@ -188,6 +189,7 @@ export const sampleOverviewEmpty: AdminOverview = {
 export const samplePerson: AdminPersonView = {
   person: samplePeople.people[1]!,
   credits: 0,
+  creditHistory: [],
   week: { spent: 2_350_000_000, allowed: 4_000_000_000 },
   agents: [
     { name: "Claude Code", connected: null },
@@ -221,6 +223,7 @@ export const samplePerson: AdminPersonView = {
 export const samplePersonQuiet: AdminPersonView = {
   person: samplePeople.people[5]!,
   credits: 1500,
+  creditHistory: [],
   week: { spent: 0, allowed: 4_000_000_000 },
   agents: [],
   activity: [],
@@ -228,4 +231,31 @@ export const samplePersonQuiet: AdminPersonView = {
   sentry: { state: "unreachable" },
   posthog: { state: "off", settings: ["POSTHOG_READ_KEY", "POSTHOG_PROJECT_ID"] },
   intercom: { state: "unreachable" },
+}
+
+export const sampleCreditHistory: AdminCreditEntry[] = [
+  {
+    id: "41",
+    at: "2026-12-23T03:41:00Z",
+    kind: "added",
+    cents: 1000,
+    note: "Thanks for testing the chart tools",
+    by: "kai@example.com",
+    left: 1000,
+  },
+  { id: "40", at: "2026-12-20T02:00:00Z", kind: "taken back", cents: -500, by: "kai@example.com", entry: "38" },
+  { id: "39", at: "2026-12-19T09:00:00Z", kind: "reset", cents: -500 },
+  { id: "38", at: "2026-12-18T02:00:00Z", kind: "added", cents: 1000, by: "kai@example.com", left: 0 },
+]
+
+export const samplePersonCredited: AdminPersonView = {
+  ...samplePerson,
+  credits: 1000,
+  creditHistory: sampleCreditHistory,
+}
+
+export const sampleDesk: AdminCreditDesk = {
+  once: () => "sample",
+  addCredits: async () => ({ kind: "done", credits: 1000, creditHistory: sampleCreditHistory.slice(0, 1) }),
+  takeBack: async () => ({ kind: "refused", refusal: "spent" }),
 }

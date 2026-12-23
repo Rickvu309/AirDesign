@@ -29,7 +29,9 @@ import { Closing } from "./aira/aira-closing.js"
 import { airaRouteList } from "./aira/aira-route.js"
 import { creditsRouteList } from "./usage/credits-route.js"
 import { adminRouteList } from "./admin/admin-route.js"
-import { adminReads, openAdminDesk, type AdminDesk } from "./admin/admin-data.js"
+import { adminAgent } from "./admin/admin-credits.js"
+import { openAdminDesk, type AdminDesk } from "./admin/admin-data.js"
+import { parsedJson } from "./parsed-json.js"
 import { airaUsageRoute } from "./aira/aira-usage-route.js"
 import { readRegistration, registerClient } from "./oauth/clients.js"
 import { sourceOf } from "./account/sign-in-source.js"
@@ -88,7 +90,7 @@ type ServedOptions = ApiOptions & {
   readonly crash: ReportCrash
   readonly trimHistory: boolean
   readonly adminDesk: AdminDesk | undefined
-  readonly adminReads: ReturnType<typeof adminReads>
+  readonly adminReads: ReturnType<typeof adminAgent>
 }
 
 type Context = {
@@ -117,15 +119,6 @@ export type Route = {
 }
 
 const localHosts = ["localhost", "127.0.0.1", "[::1]"]
-
-function parsedJson(body: Buffer): unknown {
-  if (body.length === 0) return undefined
-  try {
-    return JSON.parse(body.toString("utf8")) as unknown
-  } catch {
-    return undefined
-  }
-}
 
 type Reader = (raw: unknown) => { readonly ok: boolean }
 
@@ -488,7 +481,7 @@ export function createApi(given: ApiOptions): Server {
     crash: given.crash ?? (() => undefined),
     trimHistory: given.trimHistory ?? false,
     adminDesk,
-    adminReads: adminReads({ session: given.session, deck: given.deck }, adminDesk),
+    adminReads: adminAgent({ session: given.session, deck: given.deck }, adminDesk),
   }
   if (given.recordFontComparison !== undefined) servedFontMetrics(options.fonts, given.recordFontComparison)
   requireOrigin("publicOrigin", options.publicOrigin)

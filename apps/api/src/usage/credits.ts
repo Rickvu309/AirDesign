@@ -1,5 +1,6 @@
 import { resetCents, type Credits } from "@airdesign/catalog"
 import { readLedger, writeLedger, turnOver } from "./aira-ledger.js"
+import { creditRows, ownEntry } from "./credit-rows.js"
 import { type Sql, withLock } from "../platform/pool.js"
 
 export async function readCredits(db: Sql, email: string): Promise<{ credits: Credits; waitlisted: boolean }> {
@@ -7,15 +8,12 @@ export async function readCredits(db: Sql, email: string): Promise<{ credits: Cr
     "select cents, auto_reset, waitlisted from session.credits where email=$1",
     [email],
   )
-  const history = await db.query<{ id: string; at: Date; cents: -500 }>(
-    "select id, at, cents from session.credit_history where email=$1 order by id desc limit 100",
-    [email],
-  )
+  const history = await creditRows(db, email)
   return {
     credits: {
       cents: account.rows[0]?.cents ?? 0,
       autoReset: account.rows[0]?.auto_reset ?? false,
-      history: history.rows.map((row) => ({ id: row.id, at: row.at.toISOString(), cents: row.cents, kind: "reset" })),
+      history: history.map(ownEntry),
     },
     waitlisted: account.rows[0]?.waitlisted ?? false,
   }

@@ -26,6 +26,7 @@ function agent() {
     uploadLink: async () => ({ ok: true, url: "https://upload.example/u/1", expires: "2026-12-08T10:00:00Z" }),
     photos: async () => ({ ok: true, photos: [] }),
     admin: async () => ({ people: [], hidden: 0 }),
+    adminCredits: async () => ({ ok: true, credits: 500, creditHistory: [] }),
     edit: async (deck, edit) => {
       sent.push(JSON.parse(JSON.stringify(edit.writes)))
       return decks.edit(deck, edit)
@@ -157,6 +158,7 @@ function stoppingDeck(): OperationContext {
 function stoppingAccount(): AccountContext {
   return {
     host: { templates: stop, template: stop, sharing: stop, uploadLink: stop, photos: stop },
+    once: "once",
     deck: "deck" as DeckId,
     refuse: stop,
     shared: stop,

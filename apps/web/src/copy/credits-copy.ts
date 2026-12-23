@@ -13,9 +13,11 @@ export const creditsCopy = {
   autoReset: "Auto reset",
   autoResetBody: "When usage runs out, reset for $5 from your credits.",
   history: "History",
-  emptyHistory: "No usage resets yet.",
-  historyLimit: "Your most recent usage resets.",
+  emptyHistory: "No credits added or spent yet.",
+  historyLimit: "Your most recent entries.",
   resetEntry: "Usage reset",
+  addedEntry: "Credits added by AirDesign",
+  takenBackEntry: "Credits taken back",
   loading: "Loading credits…",
   failed: "Unable to load your credits. Check your connection and try again.",
   changeFailed: "Unable to save this change. Check your connection and try again.",
@@ -30,6 +32,10 @@ export const creditsCopy = {
 
 export function creditAmount(cents: number): string {
   return new Intl.NumberFormat("en", { style: "currency", currency: "USD" }).format(cents / 100)
+}
+
+export function creditChange(cents: number): string {
+  return cents > 0 ? `+${creditAmount(cents)}` : creditAmount(cents)
 }
 
 export function creditDate(at: string): string {

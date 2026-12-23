@@ -68,6 +68,7 @@ export function AdminPage({
       hideTeam={hideTeam}
       onHideTeam={setHideTeam}
       navigate={navigate}
+      desk={load}
     />
   )
 }
