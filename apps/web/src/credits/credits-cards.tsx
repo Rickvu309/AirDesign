@@ -2,11 +2,12 @@ import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Switch } from "@/components/ui/switch"
 import { ConfirmationDialog } from "@/components/ui/dialog"
-import { creditsCopy, creditAmount, creditDate } from "@/copy/credits-copy"
+import { creditsCopy, creditAmount } from "@/copy/credits-copy"
 import { productCopy } from "@/copy/product-copy"
 import { cn } from "@/lib/class-names"
 import type { useCredits } from "@/credits/use-credits"
 
+import { CreditsHistory } from "./credits-history"
 import { CreditsWaitlist } from "./credits-waitlist"
 
 type CreditsState = ReturnType<typeof useCredits>
@@ -82,28 +83,8 @@ export function CreditsCards({ state }: { state: CreditsState }) {
           <p className="text-[length:var(--type-dense)] text-muted-foreground">
             {state.loaded === null ? creditsCopy.loading : creditsCopy.failed}
           </p>
-        ) : credits.history.length === 0 ? (
-          <p className="text-[length:var(--type-dense)] text-muted-foreground">{creditsCopy.emptyHistory}</p>
         ) : (
-          <>
-            <ul>
-              {credits.history.map((row) => (
-                <li
-                  key={row.id}
-                  className="flex items-center gap-4 border-b border-line py-2.5 text-[length:var(--type-dense)] max-sm:flex-wrap"
-                >
-                  <time dateTime={row.at} className="shrink-0 text-muted-foreground">
-                    {creditDate(row.at)}
-                  </time>
-                  <span className="min-w-0 flex-1">{creditsCopy.resetEntry}</span>
-                  <span className="shrink-0 text-right font-medium">{creditAmount(row.cents)}</span>
-                </li>
-              ))}
-            </ul>
-            {credits.history.length >= 100 ? (
-              <p className="mt-3 text-[length:var(--type-caption)] text-muted-foreground">{creditsCopy.historyLimit}</p>
-            ) : null}
-          </>
+          <CreditsHistory history={credits.history} />
         )}
       </Card>
       {state.reset !== null && (

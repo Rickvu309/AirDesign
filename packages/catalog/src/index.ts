@@ -185,6 +185,8 @@ export { fallbackFont, fontRoutes, resolveFont, servedFontName } from "@airdesig
 
 export {
   creditsRoutes,
+  mostAddedCents,
+  noteLength,
   resetCents,
   readCredits,
   readCreditReset,
@@ -213,7 +215,15 @@ export {
   type AdminSource,
 } from "./admin-routes.js"
 export { adminPaths } from "./admin-paths.js"
+export {
+  adminCreditRoutes,
+  readAdminCredits,
+  type AdminCreditAnswer,
+  type AdminCreditEntry,
+  type AdminCredits,
+} from "./admin-credits.js"
 export { adminAskFields, readAdminAgentAsk, type AdminAgentAsk } from "./admin-agent-ask.js"
+export { adminCreditFields, readAdminCreditAsk, type AdminCreditAsk } from "./admin-credits-ask.js"
 export { redoChangedNote, redoTooOldNote, undoStaysNote, type UndoStays } from "./undo-copy.js"
 export { runUndoStays } from "./run-undo-stays.js"
 export { productVersion } from "./product-version.js"

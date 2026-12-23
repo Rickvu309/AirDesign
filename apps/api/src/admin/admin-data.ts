@@ -14,7 +14,8 @@ import { accountRows, feedbackRows, type AccountRow } from "../account/account-c
 import { airaDays, airaTotals, type AiraRow } from "../aira/aira-counts.js"
 import { deckDays, deckTotals, editDays, ownerWeeks, type DeckTotals } from "../doom/deck-counts.js"
 import { connectedDays, liveAgents, type AgentRow } from "../oauth/grant-counts.js"
-import { creditCents, spentSince } from "../usage/usage-counts.js"
+import { adminCredits } from "../usage/credit-grants.js"
+import { spentSince } from "../usage/usage-counts.js"
 import type { Sql } from "../platform/pool.js"
 import type { AdminSettings } from "../platform/start-settings.js"
 import { accountId } from "../signals/signals.js"
@@ -308,7 +309,7 @@ export async function adminPerson(
     airaBy(deps.session, monthStart(now), email),
     liveAgents(deps.session, email),
     feedbackLinks(deps.session, desk, email),
-    creditCents(deps.session, email),
+    adminCredits(deps.session, email),
     spentSince(deps.session, email, new Date(monday)),
     activity(deps, email, since),
     sentryPerson(desk, email),
@@ -323,7 +324,8 @@ export async function adminPerson(
       aira.get(email),
       agents.map((row) => row.name.slice(0, 120)),
     ),
-    credits: count(credits),
+    credits: credits.credits,
+    creditHistory: credits.creditHistory,
     week: {
       spent: count(ledger),
       allowed: desk.allowance,

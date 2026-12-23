@@ -1,3 +1,5 @@
+import { creditAmount } from "./credits-copy"
+
 const dollars = new Intl.NumberFormat("en", { style: "currency", currency: "USD" })
 const dayMonth = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" })
 const dayMonthUtc = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })
@@ -17,6 +19,7 @@ const stamp = new Intl.DateTimeFormat("en-GB", {
   hourCycle: "h23",
   timeZoneName: "short",
 })
+const wholeDollars = new Intl.NumberFormat("en", { style: "currency", currency: "USD", maximumFractionDigits: 0 })
 const monthName = new Intl.DateTimeFormat("en", { month: "long", timeZone: "UTC" })
 
 export const adminCopy = {
@@ -89,7 +92,73 @@ export const adminCopy = {
   pageFailed: "Unable to load this page. Check your connection and try again.",
   noPerson: "No one has this email.",
   none: "n/a",
+  addCredits: "Add credits",
+  amount: "Amount",
+  customAmount: "Custom amount in dollars",
+  optional: "(optional)",
+  balanceAfter: "Balance after",
+  adding: "Adding…",
+  undo: "Undo",
+  takeBack: "Take back",
+  takingBack: "Taking back…",
+  usageReset: "Usage reset",
+  noCreditHistory: "No credits added yet.",
+  spent: "They already spent these credits, so there’s nothing left to take back.",
+  entryGone: "This addition is no longer on file. Reload the page to see the current history.",
+  creditFailed: "Unable to change credits. Check your connection and try again.",
 } as const
+
+export function adminPreset(cents: number): string {
+  return wholeDollars.format(cents / 100)
+}
+
+export function adminAmountLimit(most: number): string {
+  return `Up to ${adminPreset(most)} at a time.`
+}
+
+export function adminAmountWrong(most: number): string {
+  return `Enter an amount from $0.01 to ${adminPreset(most)}.`
+}
+
+export function adminAddFor(name: string): string {
+  return `Add credits for ${name}`
+}
+
+export function adminAddDetail(email: string, cents: number): string {
+  return `${email}, balance ${creditAmount(cents)}`
+}
+
+export function adminNoteFor(name: string): string {
+  return `Note for ${name}`
+}
+
+export function adminNoteHint(name: string): string {
+  return `${name} sees this note.`
+}
+
+export function adminAddButton(cents: number | undefined): string {
+  return cents === undefined ? adminCopy.addCredits : `Add ${creditAmount(cents)}`
+}
+
+export function adminTheySee(name: string): string {
+  return `${name} sees each addition in Credits, with your note. You can take back what they haven’t spent.`
+}
+
+export function adminAdded(cents: number, name: string): string {
+  return `Added ${creditAmount(cents)} to ${name}’s credits`
+}
+
+export function adminAddedBy(by: string): string {
+  return `Added by ${by}`
+}
+
+export function adminTakenBackBy(by: string): string {
+  return `Taken back by ${by}`
+}
+
+export function adminCreditLeft(cents: number): string {
+  return `${creditAmount(cents)} left to take back`
+}
 
 export function adminMoney(nanodollars: number): string {
   return dollars.format(nanodollars / 1_000_000_000)

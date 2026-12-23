@@ -33,6 +33,7 @@ export function AdminPanel({
   count,
   tag,
   link,
+  action,
   className,
   children,
 }: {
@@ -40,6 +41,7 @@ export function AdminPanel({
   count?: string | undefined
   tag: string
   link?: string | undefined
+  action?: ReactNode
   className?: string
   children: ReactNode
 }) {
@@ -51,6 +53,7 @@ export function AdminPanel({
         <div className="ms-auto flex items-center gap-2">
           <AdminTag>{tag}</AdminTag>
           {link === undefined ? null : <AdminLink href={link}>{adminCopy.open}</AdminLink>}
+          {action}
         </div>
       </header>
       {children}

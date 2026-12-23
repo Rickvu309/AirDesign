@@ -1,4 +1,4 @@
-import { readExecute, readNamedDeck, type DeckId } from "@airdesign/catalog"
+import { readExecute, readNamedDeck } from "@airdesign/catalog"
 import { summaryCut } from "./summary-cut.js"
 import * as doom from "@airdesign/doom"
 
@@ -11,7 +11,8 @@ import { wordsAhead } from "./agent-read.js"
 import type { DeckHost, Opened } from "./deck-host.js"
 import { OpRefused, newPlan, opRefusal, runDeckless, runOperation, type Plan } from "./execute-ops.js"
 import { exported } from "./execute-exports.js"
-import type { AccountContext, AccountOperation, Creation } from "./operation.js"
+import { accountContext } from "./account-context.js"
+import type { AccountOperation, Creation } from "./operation.js"
 import { hiddenFrom, operationOf, verbs, type Verb } from "./verb-fields.js"
 import { landEdit, landedBefore, type Agent, type Landed } from "./land-edit.js"
 import { tellRedraws } from "./redraw-truth.js"
@@ -36,27 +37,6 @@ function opSaid(op: number, verb: string, answer: Answer): { said: string; field
 }
 
 class Declined extends Error {}
-
-function accountContext(
-  host: DeckHost,
-  deck: DeckId | undefined,
-  refuse: (answer: Answer) => never,
-  shared: () => void,
-  creation: { current?: Creation } = {},
-): AccountContext {
-  return {
-    host,
-    deck,
-    refuse,
-    shared,
-    get created() {
-      return creation.current !== undefined
-    },
-    create: (made) => {
-      creation.current = made
-    },
-  }
-}
 
 const labelled = (operation: AccountOperation, op: number, answer: Answer) =>
   operation.labels === false
@@ -83,7 +63,13 @@ async function answerOp(plan: Plan, verb: string, fields: unknown): Promise<OpAn
     const shared = () => {
       plan.shared = true
     }
-    return { ok: true, value: await operation.run(accountContext(plan.host, plan.opened.deck, refuse, shared), fields) }
+    return {
+      ok: true,
+      value: await operation.run(
+        accountContext(plan.host, `${plan.once}-${String(plan.ops)}`, plan.opened.deck, refuse, shared),
+        fields,
+      ),
+    }
   } catch (thrown) {
     if (!(thrown instanceof OpRefused)) throw thrown
     plan.refused = { op: plan.ops, said: thrown.said, answer: thrown.answer }
@@ -286,7 +272,10 @@ async function createFromScript(
       shared = true
     }
     try {
-      return { ok: true, value: await called.run(accountContext(host, undefined, refuse, share, made), fields) }
+      return {
+        ok: true,
+        value: await called.run(accountContext(host, `${once}-${String(ops)}`, undefined, refuse, share, made), fields),
+      }
     } catch (thrown) {
       if (!(thrown instanceof Declined)) throw thrown
       return { ok: false, message: String(failure!.fields.note) }

@@ -1,7 +1,9 @@
 import { type AdminOverview, type AdminPeople, type AdminPersonView } from "@airdesign/catalog"
+import { PageToaster } from "@/components/ui/page-notice"
 import { Skeleton } from "@/components/ui/skeleton"
 import { adminCopy } from "@/copy/admin-copy"
 import { AdminFrame } from "./admin-frame"
+import type { AdminCreditDesk } from "./admin-load"
 import { adminText, type AdminNavigate } from "./admin-nav"
 import { AdminOverviewView } from "./admin-overview"
 import { AdminPeopleView } from "./admin-people"
@@ -36,6 +38,7 @@ export function AdminView({
   hideTeam,
   onHideTeam,
   navigate,
+  desk,
 }: {
   overview: AdminOverview
   page: AdminPageData
@@ -43,6 +46,7 @@ export function AdminView({
   hideTeam: boolean
   onHideTeam: (next: boolean) => void
   navigate: AdminNavigate
+  desk?: AdminCreditDesk | undefined
 }) {
   return (
     <AdminFrame
@@ -66,8 +70,9 @@ export function AdminView({
       ) : page.person === "failed" ? (
         <Failed words={adminCopy.noPerson} />
       ) : (
-        <AdminPersonPage data={page.person} navigate={navigate} />
+        <AdminPersonPage data={page.person} navigate={navigate} desk={desk} />
       )}
+      <PageToaster />
     </AdminFrame>
   )
 }

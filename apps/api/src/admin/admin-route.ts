@@ -1,22 +1,11 @@
-import type { ServerResponse } from "node:http"
-import { adminRoutes, readAdminAsk, readAdminPersonAsk, readSessionCookie } from "@airdesign/catalog"
+import { adminRoutes, readAdminAsk, readAdminPersonAsk } from "@airdesign/catalog"
 
-import type { AccountHttp, AccountVisit } from "../account/account-route.js"
-import { findAccess } from "../account/account.js"
-import { adminOverview, adminPeople, adminPerson, isAdmin, type AdminDesk } from "./admin-data.js"
-
-type AdminVisit = AccountVisit & { readonly options: { readonly adminDesk: AdminDesk | undefined } }
-
-async function viewerOf(visit: AdminVisit): Promise<string | undefined> {
-  if (visit.options.adminDesk === undefined || visit.req.headers.authorization !== undefined) return undefined
-  const token = readSessionCookie(visit.req.headers.cookie)
-  return token === undefined ? undefined : (await findAccess(visit.options.session, token))?.email
-}
-
-type AdminHttp<Visit extends AdminVisit> = AccountHttp<Visit> & { readonly notFound: (res: ServerResponse) => void }
+import { adminCreditRouteList } from "./admin-credit-route.js"
+import { adminOverview, adminPeople, adminPerson, isAdmin } from "./admin-data.js"
+import { viewerOf, type AdminHttp, type AdminVisit } from "./admin-viewer.js"
 
 export function adminRouteList<Visit extends AdminVisit>(http: AdminHttp<Visit>) {
-  return Object.entries(adminRoutes).map(([name, route]) => ({
+  const views = Object.entries(adminRoutes).map(([name, route]) => ({
     method: route.method,
     caller: "admin" as const,
     path: route.path,
@@ -51,4 +40,5 @@ export function adminRouteList<Visit extends AdminVisit>(http: AdminHttp<Visit>)
       http.sendJson(visit.res, 200, answer)
     },
   }))
+  return [...views, ...adminCreditRouteList(http)]
 }

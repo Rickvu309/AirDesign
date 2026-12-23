@@ -11,11 +11,11 @@ import {
   adminMoney,
   adminOpenCount,
   adminSignedUp,
-  adminSpentOf,
   adminWhen,
 } from "@/copy/admin-copy"
-import { creditAmount } from "@/copy/credits-copy"
 import { cn } from "@/lib/class-names"
+import { AdminCreditsPanel } from "./admin-credits"
+import type { AdminCreditDesk } from "./admin-load"
 import { adminRow, adminText, displayName, followLink, sourceLink, type AdminNavigate } from "./admin-nav"
 import { ConversationList, FeedbackList, IssueList } from "./admin-overview"
 import { AdminAvatar, AdminPanel, AdminQuiet, AdminSourceBody, AdminTile } from "./admin-parts"
@@ -42,10 +42,17 @@ function CopyEmail({ email }: { email: string }) {
   )
 }
 
-export function AdminPersonPage({ data, navigate }: { data: AdminPersonView; navigate: AdminNavigate }) {
+export function AdminPersonPage({
+  data,
+  navigate,
+  desk,
+}: {
+  data: AdminPersonView
+  navigate: AdminNavigate
+  desk: AdminCreditDesk | undefined
+}) {
   const person = data.person
   const name = displayName(person)
-  const percent = data.week.allowed === 0 ? 0 : Math.min(100, (data.week.spent / data.week.allowed) * 100)
   return (
     <>
       <nav aria-label={adminCopy.people} className={cn(adminText.dense, "mb-3 flex items-center gap-1.5")}>
@@ -131,29 +138,7 @@ export function AdminPersonPage({ data, navigate }: { data: AdminPersonView; nav
           </AdminPanel>
         </div>
         <div className="flex min-w-0 flex-col gap-3">
-          <AdminPanel title={adminCopy.credits} tag={adminCopy.database}>
-            <div className={adminText.figure}>{creditAmount(data.credits)}</div>
-            <div className={adminText.dense}>{adminCopy.balance}</div>
-            <div className="mt-4 mb-1.5 flex justify-between gap-3">
-              <span className={adminText.body}>{adminCopy.airaWeek}</span>
-              <span className={cn(adminText.dense, "tabular-nums")}>
-                {adminSpentOf(data.week.spent, data.week.allowed)}
-              </span>
-            </div>
-            <div
-              role="meter"
-              aria-label={adminCopy.airaWeek}
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={Math.round(percent)}
-              className="h-2 rounded-sm bg-line"
-            >
-              <div
-                className={cn("h-2 rounded-sm", percent >= 100 ? "bg-destructive" : "bg-primary")}
-                style={{ width: `${percent}%` }}
-              />
-            </div>
-          </AdminPanel>
+          <AdminCreditsPanel key={person.email} data={data} desk={desk} />
           <AdminPanel title={adminCopy.theirAgents} tag={adminCopy.database}>
             {data.agents.length === 0 ? (
               <AdminQuiet>{adminCopy.noAgents}</AdminQuiet>

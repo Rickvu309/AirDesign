@@ -1,4 +1,5 @@
 import * as z from "zod/v4"
+import { adminCreditHistory } from "./admin-credits.js"
 import { adminDataPaths } from "./admin-paths.js"
 import { fieldRefusal } from "./wire.js"
 
@@ -107,6 +108,7 @@ function build() {
   const personView = z.strictObject({
     person,
     credits: count,
+    creditHistory: adminCreditHistory(),
     week: z.strictObject({ spent: nanodollars, allowed: nanodollars }),
     agents: z.array(z.strictObject({ name: z.string().max(120), connected: when.nullable() })).max(20),
     activity: z.array(activity).max(200),

@@ -1,4 +1,4 @@
-import type { AdminOverview, AdminPeople, AdminPersonView } from "@airdesign/catalog"
+import type { AdminCredits, AdminOverview, AdminPeople, AdminPersonView } from "@airdesign/catalog"
 import { act } from "react"
 import { afterAll, afterEach, expect, it, vi } from "vitest"
 
@@ -17,6 +17,8 @@ for (const [name, value] of Object.entries({
   Node: window.Node,
   MouseEvent: window.MouseEvent,
   IS_REACT_ACT_ENVIRONMENT: true,
+  requestAnimationFrame: (run: FrameRequestCallback) => setTimeout(() => run(0), 0),
+  cancelAnimationFrame: (id: number) => clearTimeout(id),
 }))
   vi.stubGlobal(name, value)
 vi.stubGlobal(
@@ -29,8 +31,14 @@ vi.stubGlobal(
 const { createRoot } = await import("react-dom/client")
 const { AdminPage } = await import("./admin-page")
 const { NotFoundPage } = await import("@/decks/not-found-page")
-const { sampleOverview, sampleOverviewOff, sampleOverviewUnreachable, samplePeople, samplePerson } =
-  await import("./admin-sample")
+const {
+  sampleCreditHistory,
+  sampleOverview,
+  sampleOverviewOff,
+  sampleOverviewUnreachable,
+  samplePeople,
+  samplePerson,
+} = await import("./admin-sample")
 
 const host = window.document.querySelector("div")!
 let root = createRoot(host)
@@ -47,9 +55,20 @@ afterAll(() => {
 
 function loader(overview: AdminOverview | undefined, people?: AdminPeople, person?: AdminPersonView) {
   const asked: string[] = []
+  let onces = 0
+  const added: AdminCredits = { credits: 1000, creditHistory: sampleCreditHistory.slice(0, 1) }
   return {
     asked,
     load: {
+      once: () => `once-${++onces}`,
+      addCredits: async (ask: object) => {
+        asked.push(`add ${JSON.stringify(ask)}`)
+        return { kind: "done" as const, ...added }
+      },
+      takeBack: async (ask: object) => {
+        asked.push(`take ${JSON.stringify(ask)}`)
+        return { kind: "refused" as const, refusal: "spent" as const }
+      },
       overview: async (hideTeam: boolean) => {
         asked.push(`overview ${String(hideTeam)}`)
         return overview
@@ -215,7 +234,78 @@ it("shows a person's counts, credits and agents, never what their decks hold", a
     expect(text()).toContain(line)
   expect(text()).toContain("$2.35 of $4.00")
   expect(text()).toContain("Copy email")
-  expect(text()).not.toContain("Add credits")
+  expect(text()).toContain("No credits added yet.")
+})
+
+function button(words: string, within: ParentNode = window.document): HTMLButtonElement | undefined {
+  return [...within.querySelectorAll("button")].find((each) => each.textContent?.trim() === words)
+}
+
+it("adds credits once from the dialog, shows the history and explains a refused take back", async () => {
+  const { asked, load } = loader(sampleOverview, samplePeople, samplePerson)
+  await act(async () =>
+    root.render(
+      <AdminPage
+        notFound={<NotFoundPage kind="address" />}
+        path="/admin/people/ana%40example.com"
+        navigate={() => undefined}
+        load={load}
+      />,
+    ),
+  )
+  await act(async () => click(button("Add credits")))
+  const page = () => window.document.body.textContent ?? ""
+  expect(page()).toContain("Add credits for Ana Ruiz")
+  expect(page()).toContain("ana@example.com, balance $0.00")
+  await act(async () => click(button("$25")))
+  expect(button("$25")?.getAttribute("aria-pressed")).toBe("true")
+  expect(page()).toContain("$25.00")
+  const fields = window.document.body.querySelectorAll("input")
+  const setValue = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")!.set!
+  await act(async () => {
+    setValue.call(fields[1], "  Thanks for testing  ")
+    fields[1]!.dispatchEvent(new window.Event("input", { bubbles: true }))
+  })
+  await act(async () => {
+    click(button("Add $25.00"))
+    click(button("Add $25.00"))
+  })
+  expect(asked.filter((line) => line.startsWith("add "))).toEqual([
+    `add ${JSON.stringify({ email: "ana@example.com", cents: 2500, once: "once-1", note: "Thanks for testing" })}`,
+  ])
+  expect(page()).not.toContain("Add credits for Ana Ruiz")
+  expect(text()).toContain("+$10.00")
+  expect(text()).toContain("Added by kai@example.com")
+  expect(page()).toContain("Added $25.00 to Ana Ruiz’s credits")
+  await act(async () => click(button("Undo")))
+  expect(asked.at(-1)).toBe(`take ${JSON.stringify({ email: "ana@example.com", entry: "41", once: "once-2" })}`)
+  await act(async () => click(button("Take back")))
+  expect(asked.at(-1)).toBe(`take ${JSON.stringify({ email: "ana@example.com", entry: "41", once: "once-3" })}`)
+  expect(text()).toContain("They already spent these credits, so there’s nothing left to take back.")
+})
+
+it("keeps Add off for an amount over $100 and says what fits", async () => {
+  const { asked, load } = loader(sampleOverview, samplePeople, samplePerson)
+  await act(async () =>
+    root.render(
+      <AdminPage
+        notFound={<NotFoundPage kind="address" />}
+        path="/admin/people/ana%40example.com"
+        navigate={() => undefined}
+        load={load}
+      />,
+    ),
+  )
+  await act(async () => click(button("Add credits")))
+  const amount = window.document.body.querySelector("input")!
+  const setValue = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")!.set!
+  await act(async () => {
+    setValue.call(amount, "250")
+    amount.dispatchEvent(new window.Event("input", { bubbles: true }))
+  })
+  expect(window.document.body.textContent).toContain("Enter an amount from $0.01 to $100.")
+  expect(button("Add credits", window.document.querySelector('[role="dialog"]')!)?.disabled).toBe(true)
+  expect(asked.some((line) => line.startsWith("add "))).toBe(false)
 })
 
 it("says so when no one has the email", async () => {
