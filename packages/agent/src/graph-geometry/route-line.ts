@@ -97,7 +97,7 @@ function search(ask: Ask): Found | undefined {
   let best: Found | undefined
   let most = ask.most
 
-  const run = (level: boolean, at: number, start: number, own: string, other = ""): readonly [number, number] => {
+  const run = (level: boolean, at: number, start: number, own?: string, other?: string): readonly [number, number] => {
     tally.work += blocks.length + plates.length + legs.length + groups.length
     const [low, size] = level ? [bounds.x, bounds.w] : [bounds.y, bounds.h]
     const edge = level ? bounds.y : bounds.x
@@ -250,7 +250,7 @@ function search(ask: Ask): Found | undefined {
     for (const port of fromPorts) {
       const start = reach + costAt(0, port, way)
       if (start >= most || !reaches(0, port, way, lane)) continue
-      const [low, high] = run(false, lane, port.y, "-")
+      const [low, high] = run(false, lane, port.y)
       for (const end of ends) {
         const cost = start + costAt(1, end, back) + Math.abs(port.y - end.y) * price.length
         if (cost >= most || end.y < low || end.y > high || Math.abs(port.y - end.y) < least) continue

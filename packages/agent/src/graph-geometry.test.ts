@@ -106,6 +106,20 @@ describe("graphGeometry", () => {
     expect(plan.lines[0]!.labelAt).toBeTypeOf("number")
   })
 
+  it("routes a line around the title of a group beside the box it reaches", () => {
+    const { titles, lines } = ask({
+      boxes: [at("app", 100, 260, 90, 50), sized("job", 90, 50), at("log", 520, 440, 90, 50), sized("api", 90, 99)],
+      groups: [
+        { id: "inner", holds: ["job", "log"], title: { w: 120, h: 30 } },
+        { id: "outer", holds: ["inner", "api"] },
+      ],
+      lines: [{ from: "app", to: "api", label }],
+    })
+    const { x, w } = titles["inner"]!
+    const lane = lines[0]!.lane
+    expect(lane === undefined || lines[0]!.to.side !== "right" || lane <= x || lane >= x + w).toBe(true)
+  })
+
   it("answers the same input the same way", () => {
     const fields = {
       boxes: ["a", "b", "c", "d", "e"].map((id) => sized(id)),
