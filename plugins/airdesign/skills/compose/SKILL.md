@@ -24,6 +24,7 @@ The slide is 1920 by 1080 for 16:9 and 1440 by 1080 for 4:3. The margins and reg
 - Form: 53 shapes, free paths and drawings, lines and connectors, frames that lay out rows and columns, pictures in any shape, masks, blur, shadows, rotation, overlap and bleed off the edge.
 - Pictures: stock photos with `photos`, a company mark with `brand:<domain>`, icons with `icons`.
 - Data: draw a chart from shapes and arithmetic, or use a block from `kit` when its geometry comes from numbers. Restyle either freely.
+- Diagrams: read `diagram` before you explain how something works.
 
 ## Decide the deck's look once
 
