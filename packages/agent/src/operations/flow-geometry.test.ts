@@ -147,12 +147,12 @@ describe("flowGeometry", () => {
     [
       "people nobody accounts for",
       { ...signup, flows: signup.flows.toSpliced(3, 1) },
-      "910 reach Code but 640 go on. Add the other 270 as a flow with no to",
+      '910 reach "Code" but 640 go on. Add the other 270 as a flow with no to',
     ],
     [
       "more going on than arrive",
       { ...signup, flows: signup.flows.with(2, { from: "Code", to: "Workspace", amount: 700 }) },
-      "910 reach Code but 970 go on",
+      '910 reach "Code" but 970 go on',
     ],
     [
       "a stage passed over",
@@ -160,7 +160,7 @@ describe("flowGeometry", () => {
         ...camera,
         flows: [...camera.flows, { from: "Paid", to: "Kept", amount: 5 }],
       },
-      "Paid to Kept passes a stage",
+      '"Paid" to "Kept" passes a stage',
     ],
     [
       "bands that cross",
@@ -172,7 +172,7 @@ describe("flowGeometry", () => {
           { from: "B", to: "C", amount: 5 },
         ],
       },
-      "A to D would cross B to C. List D before C.",
+      '"A" to "D" would cross "B" to "C". List "D" before "C".',
     ],
     [
       "a way back that is not the whole loop",
@@ -185,7 +185,7 @@ describe("flowGeometry", () => {
           { from: "Review", to: "Done", amount: 6 },
         ],
       },
-      "Draw Review to Draft as a line",
+      'Draw "Review" to "Draft" as a line',
     ],
     [
       "a band too thin to see",

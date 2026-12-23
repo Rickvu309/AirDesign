@@ -1,8 +1,11 @@
+import { quote } from "@airdesign/taste"
+
 export type Size = { readonly w: number; readonly h: number }
 export type Box = Size & { readonly x: number; readonly y: number }
 
 type Stage = {
   readonly name: string
+  readonly said: string
   readonly x: number | undefined
   readonly label: Size | undefined
   readonly column: number
@@ -84,9 +87,9 @@ function flowOf(value: unknown, field: string, names: readonly string[]): Flow {
   const { from, to, amount, becomes, label } = fieldsOf(value, field, ["from", "to", "amount", "becomes", "label"])
   const start = names.indexOf(String(from))
   const end = to === undefined ? -1 : names.indexOf(String(to))
-  if (start === -1) fault(`${field}.from`, `Name a stage: ${names.join(", ")}.`)
+  if (start === -1) fault(`${field}.from`, `Name a stage: ${names.map(quote).join(", ")}.`)
   if (to !== undefined && end === -1)
-    fault(`${field}.to`, `Name a stage (${names.join(", ")}), or leave to out for those who leave.`)
+    fault(`${field}.to`, `Name a stage (${names.map(quote).join(", ")}), or leave to out for those who leave.`)
   if (start === end) fault(`${field}.to`, "A flow joins two different stages.")
   if (!positive(amount)) return fault(`${field}.amount`, "Give an amount above 0, or leave the flow out.")
   const kind = to === undefined ? "exit" : end > start ? "on" : "loop"
@@ -183,9 +186,9 @@ function placed(columns: Network["columns"], stages: readonly Stage[]) {
   for (const column of columns) {
     const x = stages[column[0]!]!.x!
     const off = column.find((at) => stages[at]!.x !== x)
-    if (off !== undefined) fault("stages", `Give ${stages[off]!.name} and ${stages[column[0]!]!.name} the same x.`)
+    if (off !== undefined) fault("stages", `Give ${stages[off]!.said} and ${stages[column[0]!]!.said} the same x.`)
     if (before !== undefined && x <= before)
-      fault("stages", `Give ${stages[column[0]!]!.name} an x to the right of the stage before it.`)
+      fault("stages", `Give ${stages[column[0]!]!.said} an x to the right of the stage before it.`)
     before = x
   }
 }
@@ -205,13 +208,14 @@ export function readFlow(given: Fields): Network {
   const names = read.map(({ name }) => name)
   if (new Set(names).size !== names.length) fault("stages", "Give each stage a different name.")
   const flows = listOf(given.flows, "flows", mostFlows).map((value, at) => flowOf(value, `flows[${String(at)}]`, names))
-  const amounts = names.map((name, at) => amountOf(name, at, flows))
-  const column = columnsOf(names, flows)
+  const said = names.map(quote)
+  const amounts = said.map((name, at) => amountOf(name, at, flows))
+  const column = columnsOf(said, flows)
   const columns = Array.from({ length: Math.max(...column) + 1 }, (_, at) =>
     names.flatMap((_name, stage) => (column[stage] === at ? [stage] : [])),
   )
-  const stages = read.map((stage, at) => ({ ...stage, column: column[at]!, amount: amounts[at]! }))
-  ordered(names, columns, flows)
+  const stages = read.map((stage, at) => ({ ...stage, said: said[at]!, column: column[at]!, amount: amounts[at]! }))
+  ordered(said, columns, flows)
   placed(columns, stages)
   return { box, scale, stages, flows, columns }
 }

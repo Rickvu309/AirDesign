@@ -191,13 +191,13 @@ function layout(network: Network, scale: number): FlowDrawing | Fault {
   })
   const legEnd = (stage: number) => most(legs[stage]!.map(({ left, h }) => left + h))
   const loopTurn = loop === undefined ? 0 : Math.max(bar, (stages[loop.from]!.label?.w ?? 0) + gap - bend)
-  const wordsOf = (at: number) => {
+  const labelReach = (at: number) => {
     const { label } = stages[at]!
     return label === undefined ? 0 : beside[at] ? bar + gap + label.w : label.w
   }
   const turns = columns.map((column, at) => {
     const plain = column.length === 1 && (columns[at + 1]?.length ?? 1) === 1
-    return Math.max(bar, ...column.map((stage) => Math.max(legEnd(stage) + gap, plain ? 0 : wordsOf(stage) + gap)))
+    return Math.max(bar, ...column.map((stage) => Math.max(legEnd(stage) + gap, plain ? 0 : labelReach(stage) + gap)))
   })
   const swing = columns.map((_, column) =>
     most(
@@ -212,7 +212,7 @@ function layout(network: Network, scale: number): FlowDrawing | Fault {
   const reach = (stage: number) =>
     Math.max(
       bar,
-      wordsOf(stage),
+      labelReach(stage),
       loop?.from === stage ? loopTurn + bend + loopH : 0,
       ...legs[stage]!.map(({ flow, left, h }) => left + Math.max(h, flows[flow]!.label?.w ?? 0)),
     )
@@ -222,7 +222,7 @@ function layout(network: Network, scale: number): FlowDrawing | Fault {
     const labels = most(
       column.flatMap((stage) => legs[stage]!.map(({ flow, left }) => left + (flows[flow]!.label?.w ?? 0) + gap)),
     )
-    return Math.max(turns[at]! + swing[at]!, labels - nextLegs, ...column.map((stage) => wordsOf(stage) + gap))
+    return Math.max(turns[at]! + swing[at]!, labels - nextLegs, ...column.map((stage) => labelReach(stage) + gap))
   })
   const lastReach = Math.max(...columns.at(-1)!.map(reach))
 
@@ -233,8 +233,8 @@ function layout(network: Network, scale: number): FlowDrawing | Fault {
         field: "stages",
         note:
           loop === undefined
-            ? `${stages[columns[0]![0]!]!.name} starts left of the box. Give it an x of ${shown(startLeft)} or more.`
-            : `The loop needs ${shown(Math.ceil(startLeft - box.x))} px left of ${stages[loop.to]!.name}. Move the box or the stage.`,
+            ? `${stages[columns[0]![0]!]!.said} starts left of the box. Give it an x of ${shown(startLeft)} or more.`
+            : `The loop needs ${shown(Math.ceil(startLeft - box.x))} px left of ${stages[loop.to]!.said}. Move the box or the stage.`,
       }
     const roomFor = (at: number) => {
       const next = columns[stages[at]!.column + 1]
@@ -245,13 +245,13 @@ function layout(network: Network, scale: number): FlowDrawing | Fault {
     if (long !== -1)
       return {
         field: `stages[${String(long)}].label`,
-        note: `The label of ${stages[long]!.name} has ${shown(Math.max(0, roomFor(long)))} px across and needs ${shown(stages[long]!.label!.w)}. Wrap it narrower, or move the stages apart.`,
+        note: `The label of ${stages[long]!.said} has ${shown(Math.max(0, roomFor(long)))} px across and needs ${shown(stages[long]!.label!.w)}. Wrap it narrower, or move the stages apart.`,
       }
     const tight = needs.findIndex((_, at) => xs[at]! + turns[at]! + swing[at]! > xs[at + 1]!)
     if (tight !== -1)
       return {
         field: "stages",
-        note: `The bands from ${stages[columns[tight]![0]!]!.name} need ${shown(Math.ceil(turns[tight]! + swing[tight]!))} px before the next stage and have ${shown(xs[tight + 1]! - xs[tight]!)}. Move the stages apart, or give a smaller box height.`,
+        note: `The bands from ${stages[columns[tight]![0]!]!.said} need ${shown(Math.ceil(turns[tight]! + swing[tight]!))} px before the next stage and have ${shown(xs[tight + 1]! - xs[tight]!)}. Move the stages apart, or give a smaller box height.`,
       }
   } else {
     const spare = right - startLeft - lastReach - needs.reduce((sum, need) => sum + need, 0)
@@ -279,7 +279,7 @@ function layout(network: Network, scale: number): FlowDrawing | Fault {
   if (over !== undefined)
     return {
       field: "stages",
-      note: `What follows ${stages[over]!.name} runs past the right of the box. Move the stages left or widen the box.`,
+      note: `What follows ${stages[over]!.said} runs past the right of the box. Move the stages left or widen the box.`,
     }
 
   const under = [
@@ -325,7 +325,7 @@ function layout(network: Network, scale: number): FlowDrawing | Fault {
       if (a < b && one !== undefined && other !== undefined && !apart(one, other))
         return {
           field: `stages[${String(a)}].label`,
-          note: `The labels of ${stages[a]!.name} and ${stages[b]!.name} overlap. Wrap ${stages[a]!.name} to ${shown(Math.floor(Math.max(1, Math.abs(stageX[b]! - stageX[a]!) - gap)))} px or less.`,
+          note: `The labels of ${stages[a]!.said} and ${stages[b]!.said} overlap. Wrap ${stages[a]!.said} to ${shown(Math.floor(Math.max(1, Math.abs(stageX[b]! - stageX[a]!) - gap)))} px or less.`,
         }
 
   const drawn = flows.map((flow, at) => {
