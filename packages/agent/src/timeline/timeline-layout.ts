@@ -16,10 +16,11 @@ import {
 type Places = ReadonlyMap<string, Place>
 type Band = { readonly top: number; readonly h: number }
 type End = { readonly layer: string; readonly side: "top" | "bottom"; readonly along: number }
-type Drawn = { readonly slots: Slots; readonly places: Places; readonly scale: Scale; readonly cost: number }
+type Drawn = { readonly slots: Slots; readonly places: Places; readonly scale: Scale }
 
 const air = 16
 const arrowRoom = 40
+const tooLarge = "These times or this box are too large to work out. Give smaller numbers."
 
 const rounded = (value: number) => Math.round(value * 100) / 100
 const boxed = ({ x, y, w, h }: Box): Box => ({ x: rounded(x), y: rounded(y), w: rounded(w), h: rounded(h) })
@@ -189,27 +190,45 @@ function answerOf(asked: Asked, drawn: Drawn) {
   }
 }
 
+const finite = (value: unknown): boolean =>
+  typeof value === "number"
+    ? Number.isFinite(value)
+    : typeof value !== "object" || value === null || Object.values(value).every(finite)
+
 export type Timeline = ReturnType<typeof answerOf>
 
-export function layTimeline(asked: Asked): Timeline {
+type Found = { readonly cost: number; readonly answer?: Timeline; readonly fault?: TimelineFault }
+
+function drawnAt(asked: Asked, scale: Scale, limit: number): Found | undefined {
   const bounds = { left: asked.box.x + gap, right: asked.box.x + asked.box.w - gap }
-  const drawings: Drawn[] = []
-  let fault: TimelineFault | undefined
-  for (const scale of scalesOf(asked))
-    try {
-      const slots = slotsOf(asked, scale)
-      for (const state of placeLabels(slots, bounds)) drawings.push({ slots, scale, ...state })
-    } catch (thrown) {
-      if (!(thrown instanceof TimelineFault)) throw thrown
-      fault = thrown
-    }
-  let tall: TimelineFault | undefined
-  for (const drawn of drawings.toSorted((a, b) => a.cost - b.cost))
-    try {
-      return answerOf(asked, drawn)
-    } catch (thrown) {
-      if (!(thrown instanceof TimelineFault)) throw thrown
-      tall ??= thrown
-    }
-  throw tall ?? fault!
+  let tall: Found | undefined
+  try {
+    const slots = slotsOf(asked, scale)
+    for (const { places, cost } of placeLabels(slots, bounds, limit))
+      try {
+        return { cost, answer: answerOf(asked, { slots, scale, places }) }
+      } catch (thrown) {
+        if (!(thrown instanceof TimelineFault)) throw thrown
+        tall ??= { cost, fault: thrown }
+      }
+  } catch (thrown) {
+    if (!(thrown instanceof TimelineFault)) throw thrown
+    return { cost: Number.POSITIVE_INFINITY, fault: thrown }
+  }
+  return tall
+}
+
+export function layTimeline(asked: Asked): Timeline {
+  let answer: Timeline | undefined
+  let limit = Number.POSITIVE_INFINITY
+  let fault: Found | undefined
+  for (const scale of scalesOf(asked)) {
+    const found = drawnAt(asked, scale, limit)
+    if (found?.answer !== undefined) {
+      if (found.cost < limit) answer = found.answer
+      limit = Math.min(limit, found.cost)
+    } else if (found !== undefined && (fault === undefined || found.cost <= fault.cost)) fault = found
+  }
+  if (answer !== undefined && finite(answer)) return answer
+  throw fault?.fault ?? new TimelineFault("box", tooLarge)
 }

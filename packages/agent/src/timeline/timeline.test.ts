@@ -3,7 +3,7 @@ import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
 import { describe, expect, it } from "vitest"
 
-import { callTool } from "../index.js"
+import { callTool, threadMs } from "../index.js"
 import { memoryDecks } from "../testing/memory-decks.js"
 import { readTimeline, TimelineFault } from "./timeline-input.js"
 import { layTimeline } from "./timeline-layout.js"
@@ -20,6 +20,18 @@ const refused = (asked: Record<string, unknown>) => {
   }
   return undefined
 }
+
+const heaviest = (count: number) => ({
+  box: { x: 0, y: 0, w: 6000, h: 9000 },
+  lanes: ["A", "B"],
+  moments: Array.from({ length: count }, (_, at) => ({
+    id: `m${String(at)}`,
+    lane: "A",
+    at: at * 0.55,
+    label: { w: 8 + ((at * 7) % 21), h: 9 + ((at * 23) % 51) },
+  })),
+  zoom: [{ from: 0, to: 0.4 }],
+})
 
 const order = {
   lanes: ["App", "Courier", "Kitchen"],
@@ -174,7 +186,7 @@ describe("a timeline", () => {
       "labels with no room",
       {
         ...order,
-        moments: Array.from({ length: 30 }, (_, at) => ({
+        moments: Array.from({ length: 24 }, (_, at) => ({
           id: `n${String(at)}`,
           lane: "App",
           at,
@@ -186,12 +198,34 @@ describe("a timeline", () => {
     ],
     ["lanes taller than the box", { ...order, box: { ...box, h: 180 } }, "box", "180"],
     ["a zoom over most of the time", { ...order, zoom: [{ from: 0, to: 20 }] }, "zoom", "shorter"],
+    [
+      "more items than a slide holds",
+      { ...heaviest(20), messages: Array.from({ length: 11 }, () => ({ from: "m0", to: "m1", at: 0 })) },
+      "spans",
+      "30",
+    ],
+    [
+      "times too far apart to work out",
+      { lanes: ["A"], spans: [{ id: "a", lane: "A", from: -1.7e308, to: 1.7e308 }] },
+      "box",
+      "smaller numbers",
+    ],
+    ["a box too large to work out", { ...order, box: { ...box, x: 1.7e308, w: 1.7e308 } }, "box", "smaller numbers"],
     ["ticks that would touch", { ...order, ticks: [0, 1] }, "ticks", "close"],
   ])("refuses %s, and says what to change", (_, asked, field, words) => {
     const fault = refused(asked)
     expect(fault?.field).toBe(field)
     expect(fault?.note).toContain(words)
   })
+})
+
+it("works out the heaviest timeline it takes in under 100 ms of processor time", () => {
+  const spent = Array.from({ length: 3 }, () => {
+    const from = threadMs()
+    expect(refused(heaviest(30))).toBeUndefined()
+    return threadMs() - from
+  })
+  expect(Math.min(...spent)).toBeLessThan(100)
 })
 
 it("hands a script boxes and lines that insert takes as they are, and the line follows its bar", async () => {

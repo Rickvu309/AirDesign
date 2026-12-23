@@ -34,7 +34,7 @@ export const quoted = (names: readonly string[]) => names.map((name) => `"${name
 
 type Fields = Readonly<Record<string, unknown>>
 
-const most = 100
+const most = { items: 30, lanes: 12, zoom: 4, ticks: 40 }
 const usualTick = { w: 80, h: 32 }
 const usualBar = 48
 const paintSlack = 1
@@ -48,10 +48,9 @@ function fieldsOf(raw: unknown, field: string, known: readonly string[]): Fields
   return extra === undefined ? raw : stop(`${field}.${extra}`, `${field} takes ${known.join(", ")}.`)
 }
 
-function listOf<T>(raw: unknown, field: string, read: (item: unknown, field: string) => T): readonly T[] {
+function listOf<T>(raw: unknown, field: string, cap: number, read: (item: unknown, field: string) => T): readonly T[] {
   if (raw === undefined) return []
-  if (!Array.isArray(raw) || raw.length > most)
-    return stop(field, `Give ${field} as a list of at most ${String(most)}.`)
+  if (!Array.isArray(raw) || raw.length > cap) return stop(field, `Give ${field} as a list of at most ${String(cap)}.`)
   return raw.map((item, at) => read(item, `${field}[${String(at)}]`))
 }
 
@@ -127,6 +126,8 @@ function tickOf(raw: unknown): Size {
 function held(asked: Asked): Asked {
   const items = [...asked.spans, ...asked.moments]
   if (items.length === 0) stop("spans", "Give at least one span or moment.")
+  if (items.length + asked.messages.length > most.items)
+    stop("spans", `One slide holds at most ${String(most.items)} spans, moments and messages in all. Show fewer.`)
   const twin = asked.lanes.find((lane, at) => asked.lanes.indexOf(lane) !== at)
   if (twin !== undefined) stop("lanes", `Two lanes are named "${twin}". Give each its own name.`)
   const ids = items.map(({ id }) => id)
@@ -140,12 +141,12 @@ function held(asked: Asked): Asked {
 export function readTimeline(raw: Fields): Asked {
   return held({
     box: boxOf(raw["box"]),
-    lanes: listOf(raw["lanes"], "lanes", wordOf),
-    spans: listOf(raw["spans"], "spans", spanOf),
-    moments: listOf(raw["moments"], "moments", momentOf),
-    messages: listOf(raw["messages"], "messages", messageOf),
-    zoom: listOf(raw["zoom"], "zoom", zoomOf).toSorted((a, b) => a.from - b.from),
-    ...(raw["ticks"] === undefined ? {} : { ticks: listOf(raw["ticks"], "ticks", numberOf) }),
+    lanes: listOf(raw["lanes"], "lanes", most.lanes, wordOf),
+    spans: listOf(raw["spans"], "spans", most.items, spanOf),
+    moments: listOf(raw["moments"], "moments", most.items, momentOf),
+    messages: listOf(raw["messages"], "messages", most.items, messageOf),
+    zoom: listOf(raw["zoom"], "zoom", most.zoom, zoomOf).toSorted((a, b) => a.from - b.from),
+    ...(raw["ticks"] === undefined ? {} : { ticks: listOf(raw["ticks"], "ticks", most.ticks, numberOf) }),
     tick: tickOf(raw["tick"]),
     bar: raw["bar"] === undefined ? usualBar : sizeOf(raw["bar"], "bar"),
   })

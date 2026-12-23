@@ -10,7 +10,7 @@ export type Scale = {
   readonly x: (at: number) => number
 }
 
-const shares = [0.5, 0.6, 0.7, 0.8]
+const shares = [0.5, 0.6, 0.8]
 const tickRoom = 1.5
 const digits = 12
 
