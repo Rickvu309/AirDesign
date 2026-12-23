@@ -16,14 +16,14 @@ A new deck from a brief, notes or data → `new-deck`. A multi-slide interior co
 - You are the designer. AirDesign gives you a canvas and materials, not layouts. Before the first slide, choose a look for this sender and reader: two font families, a palette (background, ink, one or two accents), a type scale, the character of the shapes and one recurring motif. Set it with `variables({ colors, fonts })` so every slide shares it.
 - Give each slide one point, seen first, and vary the composition from slide to slide while the look stays one: full-bleed statements, big numbers, a chart beside its takeaway, a picture edge to edge. Empty space is fine when it is on purpose.
 - Nothing is under `size.16`. Words people read from across the room take `size.28` or more by default; captions, eyebrows, axis labels and sources sit smaller.
-- Take `screenshot({ target: slide })` of each slide and look at it as a designer. Keep changing it until it looks like work an expert would sign.
+- Take `screenshot({ target: slide })` of every slide and look at it as a designer. The whole-deck `screenshot()` is too small to judge one slide by. Keep changing the slide until one thing is seen first, the page is used (nothing small floats in empty space, and a chart or table has its takeaway beside it, large), every word reads from the back of a room, edges line up, it does not look like its neighbours, and an expert would sign it.
 - Before you finish, take `screenshot()` and look at the whole deck at once: variety from slide to slide, one look throughout, and the story in order.
 - `problems` and `findings` hold physical faults only: words that overflow or overlap, layers off the slide, unreadable text, low contrast, broken or missing pictures, placeholders such as "[to be confirmed]" (with no source given, leave the source line out). Fix every one. `advisories` are taste notes, such as a lone word, an empty band, an em dash, an accent bar, a squeezed chart or a drawing shown small. They never block: judge each on the screenshot, follow it when it improves the slide, and keep your choice when it is on purpose.
 - `compose` has the canvas in detail, `look` every value a layer can take, `execute` every operation, and `kit` blocks for charts, tables and diagrams drawn from data.
 
 ## Draw a subject
 
-A technical drawing → `figure`. A realistic product, room, building, cutaway or mechanism → `studio`, the index of every archetype and its topics. Recipes by subject: `products`, `mechanisms`, `construction`, `study` for science, and `manga` for comics. A whole home → `home`. A floor plan → `plan`. A logo, photo or screen the material names → `show-the-real-thing`.
+A technical drawing → `figure`. A realistic product, room, building, cutaway or mechanism → `studio`, the index of every archetype and its topics. When the deck launches or pitches a physical product, read `products` and the recipe it names before the first slide, and draw the product with `figure`, not from flat shapes. Recipes by subject: `products`, `mechanisms`, `construction`, `study` for science, and `manga` for comics. A whole home → `home`. A floor plan → `plan`. A logo, photo or screen the material names → `show-the-real-thing`.
 
 ## House voice
 
