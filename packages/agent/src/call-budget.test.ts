@@ -2,7 +2,7 @@ import { CallBudgetError } from "@airdesign/taste"
 import { withinBudget } from "@airdesign/taste/testing"
 import { expect, it } from "vitest"
 
-import { budgeted, CallRefused, handBackIfDrawn, owedRest, unlessRefused } from "./call-budget.js"
+import { budgeted, budgetOf, CallRefused, handBackIfDrawn, helped, owedRest, unlessRefused } from "./call-budget.js"
 
 const threadMs = () => {
   const { user, system } = process.threadCpuUsage()
@@ -96,4 +96,29 @@ it("never lets two calls' long stretches run back to back: each waits out the re
   await other
   expect(started).toHaveLength(9)
   for (let at = 1; at < started.length; at += 1) expect(started[at]!.turns).toBeGreaterThan(started[at - 1]!.turns)
+})
+
+it("adds up a script's helper calls on one clock, rests after each, and refuses the next once they pass the total", async () => {
+  let clock = 0
+  const budget = budgetOf({ stretchMs: 1_000, callMs: 50 }, () => clock)
+  const work = (ms: number) => () => {
+    clock += ms
+    return clock
+  }
+  let turns = 0
+  let done = false
+  const other = (async () => {
+    for (; !done; turns += 1) await turn()
+  })()
+  await helped(budget, work(20))
+  expect(turns).toBeGreaterThan(1)
+  await helped(budget, work(30))
+  await expect(helped(budget, work(1))).rejects.toThrow(CallBudgetError)
+  expect(clock).toBe(50)
+  await helped(
+    budgetOf({ stretchMs: 1_000, callMs: 50 }, () => clock),
+    work(1),
+  )
+  done = true
+  await other
 })

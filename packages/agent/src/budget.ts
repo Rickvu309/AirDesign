@@ -10,6 +10,7 @@ export const namedIds = 5
 export const imagesPerCall = 10
 export const laidAheadChars = 2_000_000
 export const callDrawing = { stretchMs: 1_000, callMs: 20_000 } as const
+export const callHelping = { stretchMs: 1_000, callMs: 5_000 } as const
 export const deckPage = 50
 export const foundShown = 5
 export const foundBytes = 4_000
