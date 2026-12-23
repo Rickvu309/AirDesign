@@ -19,6 +19,7 @@ export {
 export type { Sketch } from "./families/kit/index.js"
 export { shape, shapes } from "./shapes.js"
 export { floorPlan } from "./floor-plan.js"
+export { niceTicks } from "./tree/index.js"
 export { pens } from "./families/ink/index.js"
 export { assignPeep } from "./families/peeps/index.js"
 export { slideLineProblems as lineProblems } from "./catalog/slide-line-problems.js"

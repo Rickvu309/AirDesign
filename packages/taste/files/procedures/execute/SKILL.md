@@ -93,6 +93,7 @@ get({ target: s }).problems
 - `draw({parent,paths,name?,viewBox?,box?})` returns `{id,paths,space}` (frame, path ids, coordinates). Paint back to front locally or fit `viewBox:[x,y,w,h]` into `box`. Use SVG `d` (optional closed-shape `tone`), smooth `points` ([x,y,width?]), nonoverlapping SVG or pressure `marks` with optional `between`, or image `trace` (see `manga-ink`). Set name, fill, stroke, strokeWidth, dash, opacity. Paths may split. Redraw one with `draw({...art.space,paths:[{target:art.paths[0],d}]})`.
   - `draw({parent:slide,paths:[{d:"M0 0L10 10"},{points:[[0,5,0],[4,1,2],[9,5,0]]}]})`
 - `exportDeck({ format, slides? })` links a `pdf`, `pptx` or `png` download in `exports`.
+- `timelineGeometry({ box, lanes, spans, moments, messages, zoom?, ticks?, tick?, bar? })` places time to scale in `box` and inserts nothing. `lanes`: names, top to bottom. `spans`: `{ id, lane, from, to, label? }`. `moments`: `{ id, lane, at, label? }`. `messages`: `{ from, to, at, label? }`, from one id to another. Times are numbers; `label` is the `{ w, h }` of the measured words. `zoom: [{ from, to }]` enlarges short, busy stretches: write the `times` it returns on the slide. Returns the same lists in the same order, each item with `box`, `label` (`inside: true` when it fits its bar) and a `leader` line if the label sits further off; each message with `line` and `label`; and `lanes`, `ticks`, `zoom`, `notes`. Use layer ids as `id`, so `insert({ parent, kind: "line", ...line })` stays attached.
 
 ## Look fields
 

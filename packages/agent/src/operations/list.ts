@@ -30,6 +30,7 @@ import { shareLink } from "./share-link.js"
 import { template } from "./template.js"
 import { templateAccess } from "./template-access.js"
 import { templates } from "./templates.js"
+import { timelineGeometry } from "./timeline-geometry.js"
 import { ungroup } from "./ungroup.js"
 import { unshare } from "./unshare.js"
 import { update } from "./update.js"
@@ -69,6 +70,7 @@ export const operations = {
   template,
   templateAccess,
   templates,
+  timelineGeometry,
   ungroup,
   unshare,
   update,
