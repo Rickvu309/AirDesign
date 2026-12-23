@@ -80,11 +80,8 @@ network-load-balancer | aws:Resource-Icons_07312026/Res_Networking-Content-Deliv
 cloudwatch-alarm | aws:Resource-Icons_07312026/Res_Management-Governance/Res_Amazon-CloudWatch_Alarm_48.svg | Amazon CloudWatch alarm | alarm, alert, monitoring
 user | aws:Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_User_48_Light.svg | User | person, customer, actor
 users | aws:Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Users_48_Light.svg | Users | people, customers, clients, actors
-client | aws:Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Client_48_Light.svg | Client | browser, desktop, laptop, computer
 mobile-client | aws:Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Mobile-client_48_Light.svg | Mobile client | phone, mobile app, smartphone
-internet | aws:Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Internet_48_Light.svg | Internet | web, public internet, globe
 server | aws:Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Server_48_Light.svg | Traditional server | on premises server, host, machine
-generic-application | aws:Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Generic-Application_48_Light.svg | Generic application | app, external system, third party
 cloud | aws:Architecture-Group-Icons_07312026/AWS-Cloud_32.svg | AWS Cloud | cloud zone, group
 cloud-logo | aws:Architecture-Group-Icons_07312026/AWS-Cloud-logo_32.svg | AWS Cloud logo | aws logo, cloud zone, group
 region | aws:Architecture-Group-Icons_07312026/Region_32.svg | Region | aws region, zone, group
