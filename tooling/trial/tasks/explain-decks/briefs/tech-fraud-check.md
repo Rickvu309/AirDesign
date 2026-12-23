@@ -1,0 +1,1 @@
+Make a deck that shows our bank partners how we decide whether a card payment is fraud. We compare it with the card's usual places, amounts and devices, and give it a score from 0 to 100 in under a second. Above 90 we block it. From 60 to 90 we ask the buyer for a code. Below 60 it goes through.

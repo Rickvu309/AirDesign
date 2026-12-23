@@ -64,16 +64,19 @@ pnpm trial show ~/trials/exhibit-main
 
 ## Diagrams that explain
 
-[tasks/explain](tasks/explain/task.json) asks for one slide with one diagram, from 24 briefs: eight each named `tech-`, `product-` and `user-`. Half of each kind are short asks and half paste in the facts. Each brief matches a published diagram, kept outside the repository, which the slide must tie or beat.
+Two tasks test how well AirDesign explains. **Decks show a gain. Single slides guard against a fall:** `main` already ties or beats the published diagram on all 24, so they cannot show a gain.
+
+- [tasks/explain-decks](tasks/explain-decks/task.json) asks for a whole deck, from 12 briefs, on the model and effort Aira runs. It judges two arms against each other.
+- [tasks/explain](tasks/explain/task.json) asks for one slide with one diagram, from 24 briefs. Half are short asks and half paste in the facts. Each matches a published diagram, kept outside the repository.
 
 ```sh
-pnpm trial run tooling/trial/tasks/explain/task.json --arms main,change --runs 1 --out ~/trials/<name>
+AIRDESIGN_REF=my-branch pnpm trial run tooling/trial/tasks/explain-decks/task.json --arms main,change --runs 1 --out ~/trials/<name>
 pnpm trial judge ~/trials/<name> --cap 10
-node tooling/trial/tasks/explain/bench.ts facts ~/trials/<name> --cap 5
+node tooling/trial/tasks/explain/bench.ts facts ~/trials/<name> --cap 10
 node tooling/trial/tasks/explain/bench.ts report ~/trials/<name>
 ```
 
-`AIRDESIGN_REF` names the commit the `change` arm builds. To score one arm against the published diagrams, run it alone and judge it with `--refs <folder>`. `facts` asks Opus which exact figures, quotations and sources on each slide are neither in the brief nor marked as an example. `report` prints the score and those counts by kind, and for short and detailed briefs.
+The same four commands work on `tasks/explain`. To score one arm there against the published diagrams, run it alone and judge it with `--refs <folder>`. `facts` asks Opus which exact figures, quotations and sources are neither in the brief nor marked as an example. "Invented" means unsupported, not false. `report` prints the score and those counts by kind (`tech-`, `product-`, `user-`), and for short and detailed briefs.
 
 ## Whole decks
 

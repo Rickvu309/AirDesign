@@ -1,0 +1,1 @@
+Make a deck for creators on how we work out their monthly payout. They get 55% of the ads shown on their videos and 70% of memberships. We hold the money for 30 days in case of refunds, take back what was refunded, and pay when the balance reaches 50 dollars.

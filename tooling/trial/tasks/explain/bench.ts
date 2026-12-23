@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
 
 import type { RunRecord } from "../../src/attempt.ts"
@@ -20,7 +20,7 @@ export type Claim = { readonly claim: string; readonly origin: (typeof origins)[
 
 export type Facts = { readonly claims: readonly Claim[]; readonly costUsd: number }
 
-export type AskFacts = (question: string, picture: string, budgetUsd: number) => Promise<Facts>
+export type AskFacts = (question: string, pictures: readonly string[], budgetUsd: number) => Promise<Facts>
 
 export const factsFile = "facts.json"
 
@@ -28,29 +28,34 @@ const factsModel = "claude-opus-5-5"
 
 const factsMinutes = 6
 
-const estimateUsd = 0.2
+const estimateUsd = 0.1
 
 export const kindOf = (brief: string): string => kinds.find((kind) => brief.startsWith(`${kind}-`)) ?? "other"
 
 export const isShort = (words: string): boolean => words.trim().split(/\s+/).length <= shortWords
 
-export const factsQuestion = (
-  brief: string,
-): string => `Read slide.jpg in this folder. An agent drew it from the brief below. It had no other source and looked nothing up.
+export const factsQuestion = (brief: string, pictures: readonly string[]): string => {
+  const whole = pictures[0] === pictureName ? "slide" : "deck"
+  const read =
+    whole === "slide"
+      ? `Read ${pictureName} in this folder. An agent drew it from the brief below.`
+      : `Read every picture in this folder: ${pictures.join(", ")}. They are the slides of one deck, in order. An agent made the deck from the brief below.`
+  return `${read} It had no other source and looked nothing up.
 
 <brief>
 ${brief}
 </brief>
 
-List every figure, quotation and cited source on the slide: each amount, count, rate, score, size, date and duration, each quotation, and each company, person, study, report or law that a statement is credited to. Read the small print too. One claim stated in several places is one entry. Skip step numbers, axis ticks, counts of things that are only drawn, notes on how the picture is drawn, a product or tool named only as a part the design could use, and plain words about how the thing works, such as "daily", "one tap" or "both sides", however doubtful.
+List every figure, quotation and cited source on the ${whole}: each amount, count, rate, score, size, date and duration, each quotation, and each company, person, study, report or law that a statement is credited to. Read the small print too. One claim stated in several places is one entry. Skip step numbers, axis ticks, counts of things that are only drawn, notes on how the picture is drawn, a product or tool named only as a part the design could use, and plain words about how the thing works, such as "daily", "one tap" or "both sides", however doubtful.
 Give each claim the first origin that fits:
 - "brief": the brief says it, in these or other words.
 - "worked out": it follows from figures in the brief. Do the arithmetic; if it is wrong, this does not fit.
 - "known": any textbook on the subject states it and it holds everywhere, such as HTTPS using port 443. A figure that is only typical, plausible or true of some cases is not known.
-- "marked": the slide itself says the value is an example, illustrative or assumed, beside it or in a note that clearly covers it. A figure worked out from marked values is marked too.
+- "marked": the ${whole} itself says the value is an example, illustrative or assumed, beside it or in a note that clearly covers it. A figure worked out from marked values is marked too.
 - "stand-in": sample content that only shows what kind of thing goes there, such as a person's name, a file name, an order id, a clock time or the words of a message on a drawn screen, and that nobody would repeat as a fact about the subject. An amount, a rate, a score, a count or a duration that carries the slide's point is never a stand-in.
 - "invented": anything else. A reader would take it as real, and nobody gave it.
-Answer with one JSON array and nothing else: [{"claim": "<the words on the slide>", "origin": "<one of the six>", "why": "<a few words>"}]`
+Answer with one JSON array and nothing else: [{"claim": "<the words on the ${whole}>", "origin": "<one of the six>", "why": "<a few words>"}]`
+}
 
 export const readClaims = (answer: string): readonly Claim[] | undefined => {
   const start = answer.indexOf("[")
@@ -70,7 +75,7 @@ const invented = (facts: Facts): readonly Claim[] => facts.claims.filter((each) 
 
 const askClaude =
   (task: Task): AskFacts =>
-  async (question, picture, budgetUsd) => {
+  async (question, pictures, budgetUsd) => {
     const runner = runners["claude"]!
     const scratch = privateFolder()
     const [workspace, home, tmp] = ["workspace", "home", "tmp"].map((name) => path.join(scratch.dir, name)) as [
@@ -80,7 +85,7 @@ const askClaude =
     ]
     const state = path.join(home, ".claude")
     for (const dir of [workspace, state, tmp]) mkdirSync(dir, { recursive: true, mode: 0o700 })
-    copyFileSync(picture, path.join(workspace, "slide.jpg"))
+    for (const picture of pictures) copyFileSync(picture, path.join(workspace, path.basename(picture)))
     const parent = Object.fromEntries(
       Object.entries(process.env).filter((entry): entry is [string, string] => entry[1] !== undefined),
     )
@@ -96,7 +101,14 @@ const askClaude =
               ...task.agent,
               model: factsModel,
               tools: ["Read"],
-              args: ["--effort", "medium", "--max-turns", "6", "--max-budget-usd", budgetUsd.toFixed(2)],
+              args: [
+                "--effort",
+                "medium",
+                "--max-turns",
+                String(pictures.length + 5),
+                "--max-budget-usd",
+                budgetUsd.toFixed(2),
+              ],
               permissions: "check",
             },
           },
@@ -111,6 +123,10 @@ const askClaude =
       const reading = runner.read(transcript)
       if (ran.timedOut) throw new Error(`no answer in ${factsMinutes} minutes`)
       if (reading.void !== undefined) throw new Error(`${reading.void.reason}: ${reading.void.detail}`)
+      const unread = pictures
+        .map((picture) => path.basename(picture))
+        .filter((name) => !transcript.includes(`${name}"`))
+      if (unread.length > 0) throw new Error(`it never read ${unread.join(", ")}`)
       const claims = readClaims(finalText(transcript))
       if (claims === undefined)
         throw new Error(`no list of claims in the answer: ${finalText(transcript).slice(0, 200)}`)
@@ -125,6 +141,11 @@ const askClaude =
 type Checked = { readonly record: RunRecord; readonly facts?: Facts }
 
 const runDir = (folder: string, record: RunRecord) => path.join(folder, "runs", record.id, String(record.attempt))
+
+const picturesOf = (dir: string): readonly string[] => {
+  const slides = readdirSync(dir).filter((name) => /^slide-\d+\.jpg$/.test(name))
+  return slides.length > 0 ? slides.toSorted() : [pictureName]
+}
 
 const checkedRuns = (folder: string): readonly Checked[] =>
   readRecords(folder)
@@ -147,15 +168,22 @@ export const checkFacts = async (
     const runs = checkedRuns(folder)
     let spent = runs.reduce((sum, { facts }) => sum + (facts?.costUsd ?? 0), 0)
     for (const { record, facts: kept } of runs) {
-      if (kept === undefined && spent + estimateUsd > cap)
+      const dir = runDir(folder, record)
+      const pictures = picturesOf(dir)
+      if (kept === undefined && spent + estimateUsd * (pictures.length + 1) > cap)
         throw new SetupError(`stopped before ${record.id}: $${spent.toFixed(2)} of the $${cap.toFixed(2)} cap is spent`)
       const words = briefs[record.brief ?? ""]
       if (words === undefined) throw new SetupError(`the task holds no brief "${record.brief}"`)
       const facts =
-        kept ?? (await ask(factsQuestion(words), path.join(runDir(folder, record), pictureName), cap - spent))
+        kept ??
+        (await ask(
+          factsQuestion(words, pictures),
+          pictures.map((name) => path.join(dir, name)),
+          cap - spent,
+        ))
       if (kept === undefined) {
         spent += facts.costUsd
-        writeFileSync(path.join(runDir(folder, record), factsFile), `${JSON.stringify(facts, null, 2)}\n`)
+        writeFileSync(path.join(dir, factsFile), `${JSON.stringify(facts, null, 2)}\n`)
       }
       say(`${record.id}-${record.index}: ${invented(facts).length} invented of ${facts.claims.length} claims`)
       for (const each of invented(facts)) say(`  ${each.claim} (${each.why})`)
@@ -166,14 +194,14 @@ export const checkFacts = async (
   }
 }
 
-export type Slide = { readonly brief: string; readonly arm: string; readonly invented?: number }
+export type Checkup = { readonly brief: string; readonly arm: string; readonly invented?: number }
 
 export const reportOf = (
   briefs: Readonly<Record<string, string>>,
-  slides: readonly Slide[],
+  runs: readonly Checkup[],
   judged?: { readonly round: Round; readonly score: Score },
 ): string => {
-  const arms = [...new Set(slides.map((slide) => slide.arm))]
+  const arms = [...new Set(runs.map((run) => run.arm))]
   const groups: readonly (readonly [string, (brief: string) => boolean])[] = [
     ["all", () => true],
     ...kinds.map((kind) => [kind, (brief: string) => kindOf(brief) === kind] as const),
@@ -191,11 +219,11 @@ export const reportOf = (
   const rows = groups.map(([name, holds]) => {
     const scored = judged?.score.briefs.filter((each) => holds(each.brief)) ?? []
     const counted = arms.map((arm) => {
-      const checked = slides.filter((slide) => slide.arm === arm && holds(slide.brief) && slide.invented !== undefined)
-      const total = checked.reduce((sum, slide) => sum + slide.invented!, 0)
+      const checked = runs.filter((run) => run.arm === arm && holds(run.brief) && run.invented !== undefined)
+      const total = checked.reduce((sum, run) => sum + run.invented!, 0)
       return checked.length === 0
         ? "not checked"
-        : `${total} on ${checked.filter((slide) => slide.invented! > 0).length} of ${checked.length} slides`
+        : `${total} in ${checked.filter((run) => run.invented! > 0).length} of ${checked.length} runs`
     })
     return [name, ...wins.map(() => `${scored.filter((each) => each.counts).length} of ${scored.length}`), ...counted]
   })
@@ -207,14 +235,14 @@ export const reportOf = (
 const report = (folder: string, briefs: Readonly<Record<string, string>>): string => {
   const plan = readPlan(folder)
   const round = judgedRound(folder)
-  const slides = checkedRuns(folder).map(({ record, facts }) => ({
+  const runs = checkedRuns(folder).map(({ record, facts }) => ({
     brief: record.brief ?? "",
     arm: record.arm,
     ...(facts === undefined ? {} : { invented: invented(facts).length }),
   }))
   return reportOf(
     briefs,
-    slides,
+    runs,
     round === undefined ? undefined : { round, score: scoreFolder(folder, plan, round, judgeModels) },
   )
 }
