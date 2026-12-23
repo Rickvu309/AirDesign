@@ -62,17 +62,17 @@ export type Paint = (deck: string, rev: number) => Promise<Thumbnail | null>
 
 export function paintedOnce(paint: Paint): Paint {
   const held = new Map<string, Promise<Thumbnail | null>>()
-  let queue: Promise<unknown> = Promise.resolve()
   return (deck, rev) => {
     const key = `${deck}:${String(rev)}`
     const kept = held.get(key)
     if (kept !== undefined) return kept
-    const next = queue.then(() => paint(deck, rev)).catch(() => null)
-    queue = next
-    const answer = next.then((painted) => {
-      if (painted === null) held.delete(key)
-      return painted
-    })
+    const answer = Promise.resolve()
+      .then(() => paint(deck, rev))
+      .catch(() => null)
+      .then((painted) => {
+        if (painted === null) held.delete(key)
+        return painted
+      })
     held.set(key, answer)
     return answer
   }

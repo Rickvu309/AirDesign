@@ -37,11 +37,11 @@ describe("paintedOnce", () => {
     expect(painted).toEqual(["a:1"])
   })
 
-  it("paints one deck at a time, in the order asked", async () => {
+  it("paints every deck asked at once, so one slow deck does not hold back the rest", async () => {
     const { painted, gate, once } = painter()
     await Promise.all(["a", "b", "c"].map((deck) => once(deck, 1)))
-    expect(painted).toEqual(["a:1", "b:1", "c:1"])
-    expect(gate.most).toBe(1)
+    expect(new Set(painted)).toEqual(new Set(["a:1", "b:1", "c:1"]))
+    expect(gate.most).toBe(3)
   })
 
   it("does not keep a deck that could not be painted", async () => {
