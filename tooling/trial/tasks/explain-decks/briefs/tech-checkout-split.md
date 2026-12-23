@@ -1,0 +1,1 @@
+Make a deck for an architecture review of moving our checkout from one monolith to 6 services behind an API gateway with an event bus. p99 latency must stay under 250 ms, and we handle 12,000 orders a minute at peak. Audience: senior engineers reviewing the design.

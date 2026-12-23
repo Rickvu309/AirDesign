@@ -1,0 +1,1 @@
+Make a deck for our leadership on what happens to a customer after they write to support. The first reply takes 9 hours at the median, 38% of tickets are reopened, and a ticket passes through 3 teams: front desk, billing and engineering.

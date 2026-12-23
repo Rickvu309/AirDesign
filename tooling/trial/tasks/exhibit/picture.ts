@@ -18,7 +18,7 @@ export const slidesScript = "({ slides: get().slides })"
 
 export const screenshotScript = (slide: string): string => `screenshot({ target: ${JSON.stringify(slide)} })\nnull`
 
-const idOf = (slide: unknown): string | undefined =>
+export const idOf = (slide: unknown): string | undefined =>
   typeof slide === "string"
     ? slide
     : typeof slide === "object" && slide !== null && typeof (slide as { id?: unknown }).id === "string"

@@ -12,13 +12,14 @@ const briefs = Object.entries(task.briefs ?? {})
 
 const claim = (origin: string) => ({ claim: "48,000 passages", origin, why: "not in the brief" })
 
-const trialFolder = (names: readonly string[]): string => {
+const trialFolder = (names: readonly string[], slides = 0): string => {
   const folder = mkdtempSync(path.join(homedir(), "explain-"))
   names.forEach((brief, at) => {
     const id = `0${at + 1}-${brief}-main`
     const run = path.join(folder, "runs", id, "1")
     mkdirSync(run, { recursive: true })
     writeFileSync(path.join(run, "slide.jpg"), "jpeg")
+    for (let slide = 1; slide <= slides; slide += 1) writeFileSync(path.join(run, `slide-0${slide}.jpg`), "jpeg")
     writeFileSync(
       path.join(run, "record.json"),
       JSON.stringify({ id, order: at, arm: "main", brief, index: 1, attempt: 1, outcome: { kind: "done" } }),
@@ -28,9 +29,10 @@ const trialFolder = (names: readonly string[]): string => {
 }
 
 const answering =
-  (asked: string[], costUsd = 0.1): AskFacts =>
-  async (question) => {
+  (asked: string[], costUsd = 0.1, seen: string[] = []): AskFacts =>
+  async (question, pictures) => {
     asked.push(question)
+    seen.push(...pictures.map((picture) => path.basename(picture)))
     return { claims: readClaims(JSON.stringify([claim("invented"), claim("brief")]))!, costUsd }
   }
 
@@ -64,6 +66,16 @@ describe("the invented-facts check", () => {
     expect(readFileSync(path.join(folder, "runs", "01-tech-a-main", "1", factsFile), "utf8")).toContain("48,000")
     await checkFacts(folder, words, 1, answering(asked), () => {})
     expect(asked).toHaveLength(2)
+  })
+
+  it("asks once about a whole deck, with every slide and never the contact sheet", async () => {
+    const folder = trialFolder(["tech-a"], 3)
+    const asked: string[] = []
+    const seen: string[] = []
+    await checkFacts(folder, { "tech-a": "Make a deck on locks." }, 1, answering(asked, 0.1, seen), () => {})
+    expect(asked).toHaveLength(1)
+    expect(asked[0]).toContain("slide-01.jpg, slide-02.jpg, slide-03.jpg")
+    expect(seen).toEqual(["slide-01.jpg", "slide-02.jpg", "slide-03.jpg"])
   })
 
   it("stops before a call could pass its cap, and needs a cap", async () => {
@@ -112,9 +124,33 @@ describe("the explain report", () => {
       },
     )
     expect(table).toContain("| briefs | main ties or beats | invented, main |")
-    expect(table).toContain("| all | 1 of 2 | 3 on 1 of 2 slides |")
-    expect(table).toContain("| tech | 0 of 1 | 3 on 1 of 1 slides |")
-    expect(table).toContain("| short | 0 of 1 | 3 on 1 of 1 slides |")
-    expect(table).toContain("| detailed | 1 of 1 | 0 on 0 of 1 slides |")
+    expect(table).toContain("| all | 1 of 2 | 3 in 1 of 2 runs |")
+    expect(table).toContain("| tech | 0 of 1 | 3 in 1 of 1 runs |")
+    expect(table).toContain("| short | 0 of 1 | 3 in 1 of 1 runs |")
+    expect(table).toContain("| detailed | 1 of 1 | 0 in 0 of 1 runs |")
+  })
+
+  it("sets two arms side by side, with the second arm's wins", () => {
+    const table = reportOf(
+      { "tech-a": "Make a deck on locks." },
+      [
+        { brief: "tech-a", arm: "main", invented: 2 },
+        { brief: "tech-a", arm: "change", invented: 0 },
+      ],
+      {
+        round: { kind: "arms", base: "main", other: "change" },
+        score: {
+          round: "arms",
+          briefs: [{ brief: "tech-a", builds: ["second"], counts: true }],
+          n: 1,
+          m: 1,
+          unjudged: [],
+          splits: [],
+          judged: 1,
+        },
+      },
+    )
+    expect(table).toContain("| briefs | change beats main | invented, main | invented, change |")
+    expect(table).toContain("| all | 1 of 1 | 2 in 1 of 1 runs | 0 in 0 of 1 runs |")
   })
 })

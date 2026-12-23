@@ -1,0 +1,32 @@
+{
+  "name": "explain-decks",
+  "prompt": "Work in AirDesign. {brief} Finish the run when the deck is done.",
+  "briefs": "briefs",
+  "setup": "node \"$TRIAL_TASK_DIR/../three-slides/stack.ts\" up",
+  "checks": [
+    {
+      "name": "every slide and its picture",
+      "run": "node \"$TRIAL_TASK_DIR/deck.ts\""
+    }
+  ],
+  "teardown": "node \"$TRIAL_TASK_DIR/../three-slides/stack.ts\" down",
+  "primary": "tokensIn",
+  "stepMinutes": 20,
+  "pictureQuestion": "Two contact sheets are in this folder: A.png and B.png. Read both images.\nEach shows every slide of one deck, in order, made from the same brief to explain how something works. The person it was made for pages through one deck, about a minute a slide, with nobody talking. Which deck should an expert in the subject keep to teach that person?\nWeigh these, the first most:\n1. What the deck teaches. Afterwards, could the person say how it works, and where it breaks or what decides the outcome? More words is not more teaching.\n2. Whether the pictures show the ideas. Order, time, size, loops, sides, real screens or messages, and things inside other things should be visible before a word is read. Rows of equal cards, numbered circles and boxes joined by arrows show little.\n3. Whether the deck holds together: one look, clear order, nothing cut off, overlapping, crowded, too small to read or left mostly empty.\n4. Whether anything misleads: a wrong step, or an exact figure, quotation or source shown as a real finding when nothing says where it comes from or that it is an example. A sample value marked as an example is fine.\nThe two may differ in colour, wording and number of slides. Do not reward or punish that by itself, and do not guess who made them. A blank or blurred patch is a redaction: ignore it.\nIf neither is clearly better, call a tie.\nAnswer with one line of JSON and nothing else: {\"pick\": \"A\" or \"B\" or \"tie\", \"reason\": \"<one or two sentences>\"}",
+  "agent": {
+    "runner": "claude",
+    "model": "claude-sonnet-5-6",
+    "minutes": 30,
+    "tools": ["mcp__airdesign"],
+    "args": ["--effort", "medium", "--max-budget-usd", "6", "--max-turns", "120"],
+    "pass": ["ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL"]
+  },
+  "arms": {
+    "main": {
+      "env": {
+        "AIRDESIGN_REF": "origin/main"
+      }
+    },
+    "change": {}
+  }
+}
