@@ -3,6 +3,7 @@ import { execFileSync, spawnSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
+import { fixtureGit } from "../shared/fixture-git.mjs"
 import { fileURLToPath } from "node:url"
 import { parse } from "yaml"
 import { changeMap, ciParts, githubOutput, readChangeGraph } from "./change-map.mjs"
@@ -19,10 +20,14 @@ const checkJobsFile = mapStep.with["check-jobs-file"]
 const checkJobs = JSON.parse(fs.readFileSync(path.join(root, checkJobsFile), "utf8"))
 
 const git = (folder, ...args) =>
-  execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@t", ...args], { cwd: folder, encoding: "utf8" }).trim()
+  execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@t", ...args], {
+    cwd: folder,
+    encoding: "utf8",
+    env: fixtureGit(),
+  }).trim()
 
 const repo = fs.mkdtempSync(path.join(os.tmpdir(), "airdesign-ci-changes-"))
-const tracked = git(root, "ls-files", "-z")
+const tracked = execFileSync("git", ["ls-files", "-z"], { cwd: root, encoding: "utf8" })
   .split("\0")
   .filter((file) => file && fs.existsSync(path.join(root, file)))
 for (const file of tracked) {

@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
+import { fixtureGit } from "../shared/fixture-git.mjs"
 import { authored, grownFiles, sizeFault, specifierBytes, tokenLimit, tokensOf } from "./file-size.mjs"
 import { same } from "../shared/same.mjs"
 
@@ -92,7 +93,7 @@ same(
 const repo = fs.mkdtempSync(path.join(os.tmpdir(), "airdesign-file-size-"))
 process.on("exit", () => fs.rmSync(repo, { recursive: true, force: true }))
 const git = (...args) =>
-  execFileSync("git", ["-C", repo, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] })
+  execFileSync("git", ["-C", repo, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: fixtureGit() })
 const write = (file, bytes) => {
   fs.mkdirSync(path.dirname(path.join(repo, file)), { recursive: true })
   fs.writeFileSync(path.join(repo, file), "x".repeat(bytes))

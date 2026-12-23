@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
+import { fixtureGit } from "../shared/fixture-git.mjs"
 import { fileURLToPath } from "node:url"
 import { changedTables, ruleFileFor, ruleRowFaults, ruleRows } from "./rule-rows.mjs"
 import { readRule, rules } from "./rules.mjs"
@@ -123,7 +124,8 @@ same("a rule file without a heading reads as nothing", readRule("a rule\n\nits c
 
 const repo = fs.mkdtempSync(path.join(os.tmpdir(), "airdesign-rule-rows-"))
 try {
-  const git = (...args) => execFileSync("git", ["-C", repo, ...args], { encoding: "utf8", stdio: "pipe" })
+  const git = (...args) =>
+    execFileSync("git", ["-C", repo, ...args], { encoding: "utf8", stdio: "pipe", env: fixtureGit() })
   const table = `# Notes\n\n${"Some words about the notes.\n".repeat(20)}\n| Rule | Enforcement |\n| --- | --- |\n`
   git("init", "--quiet")
   git("config", "user.email", "a@b.c")

@@ -3,13 +3,15 @@ import { execFileSync, spawnSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
+import { fixtureGit } from "../shared/fixture-git.mjs"
 import { installHooks, preCommitHook } from "./install-hooks.mjs"
 import { commentLines, formatWhole, unparsed } from "./pre-commit.mjs"
 
 const source = path.resolve(import.meta.dirname, "..", "..")
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "pre-commit-"))
-const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8" })
-const commit = () => spawnSync("git", ["commit", "-qm", "Format staged files"], { cwd: root, encoding: "utf8" })
+const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8", env: fixtureGit() })
+const commit = () =>
+  spawnSync("git", ["commit", "-qm", "Format staged files"], { cwd: root, encoding: "utf8", env: fixtureGit() })
 const historical = `await page
     .locator("input[type=file]")
     .setInputFiles({

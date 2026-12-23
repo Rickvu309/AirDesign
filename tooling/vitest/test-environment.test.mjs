@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
+import { fixtureGit } from "../shared/fixture-git.mjs"
 import { fileURLToPath, pathToFileURL } from "node:url"
 import { runToolingTests } from "./tooling-tests.mjs"
 import { cleanEnvironment, isInherited, stripInherited } from "./test-environment.mjs"
@@ -47,7 +48,12 @@ const folder = fs.mkdtempSync(path.join(os.tmpdir(), "test-environment-"))
 process.on("exit", () => fs.rmSync(folder, { recursive: true, force: true }))
 const identity = ["-c", "user.name=fixture", "-c", "user.email=fixture@example.com", "-c", "commit.gpgsign=false"]
 const git = (cwd, env, ...args) =>
-  execFileSync("git", [...identity, ...args], { cwd, env, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim()
+  execFileSync("git", [...identity, ...args], {
+    cwd,
+    env: fixtureGit(env),
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "pipe"],
+  }).trim()
 const commits = (repository) => Number(git(repository, cleanEnvironment(process.env), "rev-list", "--count", "HEAD"))
 
 const outer = path.join(folder, "outer")
@@ -61,7 +67,8 @@ fs.writeFileSync(
   path.join(scratch, "scripts-test.mjs"),
   [
     'import { execFileSync } from "node:child_process"',
-    'execFileSync("git", ["-c", "user.name=fixture", "-c", "user.email=fixture@example.com", "commit", "-q", "--allow-empty", "-m", "fixture"], { stdio: "ignore" })',
+    `import { fixtureGit } from "${pathToFileURL(path.join(root, "tooling/shared/fixture-git.mjs")).href}"`,
+    'execFileSync("git", ["-c", "user.name=fixture", "-c", "user.email=fixture@example.com", "commit", "-q", "--allow-empty", "-m", "fixture"], { stdio: "ignore", env: fixtureGit() })',
     "console.log(Object.keys(process.env).filter((name) => /^(GIT_DIR|ANTHROPIC_|CLAUDE)/.test(name)).join())",
   ].join("\n"),
 )

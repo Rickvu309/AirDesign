@@ -3,6 +3,7 @@ import { execFileSync, spawnSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
+import { fixtureGit } from "../shared/fixture-git.mjs"
 import { fileURLToPath } from "node:url"
 import { checkSteps } from "../check/check-steps.mjs"
 import { ceilingFaults, countsByFile, doomOffences, offences, readCeiling } from "./doom-never-knows.mjs"
@@ -102,7 +103,8 @@ assert.equal(checkSteps.showsOutput("doom-never-knows"), true)
 const scriptPath = fileURLToPath(new URL("./doom-never-knows.mjs", import.meta.url))
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), "doom-never-knows-"))
 try {
-  const git = (cwd, ...args) => execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] })
+  const git = (cwd, ...args) =>
+    execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: fixtureGit() })
   const origin = path.join(temp, "origin")
   const clone = path.join(temp, "clone")
   fs.mkdirSync(path.join(origin, "packages/doom/src/testing"), { recursive: true })

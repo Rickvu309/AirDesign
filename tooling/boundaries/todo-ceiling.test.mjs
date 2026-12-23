@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
+import { fixtureGit } from "../shared/fixture-git.mjs"
 import { fileURLToPath } from "node:url"
 import { ceilingFault, homelessEntries, mainCeiling, readCeiling, todoCount, todoEntries } from "./todo-ceiling.mjs"
 
@@ -32,7 +33,8 @@ assert.match(ceilingFault({ count: 0, ceiling: undefined, mainCeiling: undefined
 
 const repos = fs.mkdtempSync(path.join(os.tmpdir(), "todo-ceiling-"))
 try {
-  const git = (cwd, ...args) => execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] })
+  const git = (cwd, ...args) =>
+    execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: fixtureGit() })
   const origin = path.join(repos, "origin")
   const clone = path.join(repos, "clone")
   fs.mkdirSync(origin, { recursive: true })

@@ -3,6 +3,7 @@ import { execFileSync, spawnSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
+import { gitIn } from "./where-repo.mjs"
 import { fileURLToPath } from "node:url"
 import { runner } from "../land-pull/land-git.mjs"
 import {
@@ -28,7 +29,7 @@ globalThis.fetch = () => {
 }
 
 const repo = fs.mkdtempSync(path.join(os.tmpdir(), "where-errors-"))
-const sh = (...args) => execFileSync("git", args, { cwd: repo, encoding: "utf8" }).trim()
+const sh = gitIn(repo)
 sh("init", "-q", "-b", "main")
 sh("config", "user.email", "test@localhost")
 sh("config", "user.name", "test")

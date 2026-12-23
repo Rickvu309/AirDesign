@@ -5,6 +5,7 @@ import path from "node:path"
 import { afterEach, describe, expect, it } from "vitest"
 import { judgesBox, judgingCode, selfEdit } from "./prove-judges.mjs"
 import { rowsOf, verdictOf } from "./prove-sets.mjs"
+import { fixtureGit } from "../../../../tooling/shared/fixture-git.mjs"
 
 const pkg = (change = (read) => read) =>
   `${JSON.stringify(
@@ -60,7 +61,7 @@ describe("a change to what judges it", () => {
   let repo
   afterEach(() => rmSync(repo, { recursive: true, force: true }))
 
-  const git = (...args) => execFileSync("git", args, { cwd: repo, encoding: "utf8" }).trim()
+  const git = (...args) => execFileSync("git", args, { cwd: repo, encoding: "utf8", env: fixtureGit() }).trim()
   const write = (file, text) => {
     mkdirSync(path.dirname(path.join(repo, file)), { recursive: true })
     writeFileSync(path.join(repo, file), text)

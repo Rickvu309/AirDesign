@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
+import { fixtureGit } from "../shared/fixture-git.mjs"
 import { measuredName } from "./spec-seconds.mjs"
 import { knowsMain } from "../gate/checked.mjs"
 import { changedPaths, firstUnitTimings, foldTimings, timingRefusals, timingsCommand } from "./timings.mjs"
@@ -93,7 +94,8 @@ try {
 
 const repos = fs.mkdtempSync(path.join(os.tmpdir(), "timings-base-"))
 try {
-  const git = (cwd, ...args) => execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] })
+  const git = (cwd, ...args) =>
+    execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: fixtureGit() })
   const origin = path.join(repos, "origin")
   const clone = path.join(repos, "clone")
   fs.mkdirSync(path.join(origin, "tests"), { recursive: true })
@@ -145,7 +147,8 @@ console.log(
 
 const moving = fs.mkdtempSync(path.join(os.tmpdir(), "timings-move-"))
 try {
-  const git = (cwd, ...args) => execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] })
+  const git = (cwd, ...args) =>
+    execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: fixtureGit() })
   const origin = path.join(moving, "origin")
   const clone = path.join(moving, "clone")
   const record = "tests/unit-seconds.json"
@@ -209,7 +212,8 @@ try {
 
 const tiny = fs.mkdtempSync(path.join(os.tmpdir(), "timings-tiny-"))
 try {
-  const git = (cwd, ...args) => execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] })
+  const git = (cwd, ...args) =>
+    execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: fixtureGit() })
   const origin = path.join(tiny, "origin")
   const clone = path.join(tiny, "clone")
   const record = "tests/unit-seconds.json"

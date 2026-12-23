@@ -17,6 +17,7 @@ import { alive, commandLine, newRun, ownsServe, runPostgres, stateIn, writeOwner
 import { fakeStack } from "./fake-stack.mjs"
 import { baseTree } from "./proof.mjs"
 import { siteCache, siteKey } from "./site.mjs"
+import { fixtureGit } from "../../../../tooling/shared/fixture-git.mjs"
 
 const cli = new URL("verify-airdesign.mjs", import.meta.url).pathname
 const homes = []
@@ -159,6 +160,7 @@ function comparison(home, repo, command) {
   const git = (...args) =>
     execFileSync("git", ["-C", repo, "-c", "user.name=t", "-c", "user.email=t@example.com", ...args], {
       encoding: "utf8",
+      env: fixtureGit(),
     }).trim()
   mkdirSync(path.join(repo, "tooling/check"), { recursive: true })
   writeFileSync(

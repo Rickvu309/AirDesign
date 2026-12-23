@@ -6,6 +6,7 @@ import { expect, it } from "vitest"
 import { driverFor } from "../look/before-after.mjs"
 import { alive } from "./leftover-runs.mjs"
 import { baseTree, carried, cleaning, newCleanup, stackFor } from "./proof.mjs"
+import { fixtureGit } from "../../../../tooling/shared/fixture-git.mjs"
 
 const skill = ".agents/skills/verify-airdesign"
 const streams = "apps/api/src/testing/aira-streams"
@@ -36,7 +37,7 @@ function put(root, file, text) {
 
 function repoWithBase() {
   const repo = mkdtempSync(path.join(tmpdir(), "carry-repo-"))
-  const git = (...args) => execFileSync("git", ["-C", repo, ...args], { encoding: "utf8" }).trim()
+  const git = (...args) => execFileSync("git", ["-C", repo, ...args], { encoding: "utf8", env: fixtureGit() }).trim()
   git("init", "-q")
   put(repo, `${skill}/look/states.mjs`, registry)
   put(repo, `${skill}/look/states/kept.mjs`, 'export default { name: "kept", drive: async () => {} }\n')

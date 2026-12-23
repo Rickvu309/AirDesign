@@ -5,6 +5,7 @@ import { once } from "node:events"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
+import { fixtureGit } from "../shared/fixture-git.mjs"
 import { setTimeout as pause } from "node:timers/promises"
 
 if (process.platform !== "linux" || !fs.existsSync("/proc")) process.exit(0)
@@ -13,7 +14,7 @@ const source = path.resolve(import.meta.dirname, "..", "..")
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "gate-stop-"))
 const probe = randomUUID()
 const env = { ...process.env, GATE_STOP_PROBE: probe }
-const git = (...args) => execFileSync("git", args, { cwd: root, env, stdio: "pipe" })
+const git = (...args) => execFileSync("git", args, { cwd: root, env: fixtureGit(env), stdio: "pipe" })
 const put = (file, text) => {
   fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true })
   fs.writeFileSync(path.join(root, file), text)

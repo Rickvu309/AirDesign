@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
+import { fixtureGit } from "../shared/fixture-git.mjs"
 import { behindMain, changedOnBranch, conflictsWithMain, dirtyFiles, runner } from "./land-git.mjs"
 import { same } from "../shared/same.mjs"
 
@@ -9,7 +10,12 @@ const folder = fs.mkdtempSync(path.join(os.tmpdir(), "land-git-"))
 process.on("exit", () => fs.rmSync(folder, { recursive: true, force: true }))
 const identity = ["-c", "user.name=fixture", "-c", "user.email=fixture@example.com", "-c", "commit.gpgsign=false"]
 const raw = (cwd, ...args) =>
-  execFileSync("git", [...identity, ...args], { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim()
+  execFileSync("git", [...identity, ...args], {
+    cwd,
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "pipe"],
+    env: fixtureGit(),
+  }).trim()
 const write = (cwd, name, text) => fs.writeFileSync(path.join(cwd, name), text)
 
 const remote = path.join(folder, "remote.git")

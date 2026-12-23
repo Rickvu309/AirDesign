@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
+import { fixtureGit } from "../shared/fixture-git.mjs"
 import { runner } from "./land-git.mjs"
 import { absent, putBack, revertsNamed, staleFiles, staleFault } from "./stale-tree.mjs"
 import { same } from "../shared/same.mjs"
@@ -85,6 +86,7 @@ const raw = (...args) =>
     cwd: folder,
     encoding: "utf8",
     stdio: ["ignore", "pipe", "pipe"],
+    env: fixtureGit(),
   }).trim()
 const write = (name, text) => fs.writeFileSync(path.join(folder, name), text)
 const commitAll = (subject) => {

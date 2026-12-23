@@ -2,6 +2,7 @@ import assert from "node:assert/strict"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
+import { fixtureGit } from "../shared/fixture-git.mjs"
 import { test } from "node:test"
 import { execFileSync } from "node:child_process"
 import {
@@ -113,7 +114,11 @@ test("this repository's index is what its pages and journeys derive", () => {
 const committed = () => {
   const root = folder()
   const git = (...args) =>
-    execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@t", ...args], { cwd: root, stdio: "pipe" })
+    execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@t", ...args], {
+      cwd: root,
+      stdio: "pipe",
+      env: fixtureGit(),
+    })
   git("init", "-q")
   git("add", ".")
   git("commit", "-q", "-m", "x")

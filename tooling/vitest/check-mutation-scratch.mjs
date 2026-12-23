@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
+import { fixtureGit } from "../shared/fixture-git.mjs"
 
 const root = path.resolve(import.meta.dirname, "..", "..")
 
@@ -11,7 +12,7 @@ export const scratchProject = (name) => {
     fs.mkdirSync(path.dirname(path.join(folder, file)), { recursive: true })
     fs.writeFileSync(path.join(folder, file), text)
   }
-  const git = (...args) => execFileSync("git", args, { cwd: folder, encoding: "utf8" })
+  const git = (...args) => execFileSync("git", args, { cwd: folder, encoding: "utf8", env: fixtureGit() })
   const commit = (message) => {
     git("add", "-A")
     git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", message)

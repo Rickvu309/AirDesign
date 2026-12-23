@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
+import { fixtureGit } from "../shared/fixture-git.mjs"
 import { filesWithMarkers, hasMarkers } from "./conflict-markers.mjs"
 import { same } from "../shared/same.mjs"
 
@@ -24,6 +25,7 @@ const git = (...args) =>
     cwd: folder,
     encoding: "utf8",
     stdio: ["ignore", "pipe", "pipe"],
+    env: fixtureGit(),
   })
 const runner = (args) => ({ status: 0, stdout: git(...args), stderr: "" })
 const grepRunner = (args) => {
