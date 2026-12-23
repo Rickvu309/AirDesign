@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
+import { fixtureGit } from "../shared/fixture-git.mjs"
 import { runner } from "../land-pull/land-git.mjs"
 import {
   bodyFaults,
@@ -193,7 +194,7 @@ const run = (...args) =>
     cwd: home,
     encoding: "utf8",
     env: {
-      ...process.env,
+      ...fixtureGit(),
       GIT_AUTHOR_NAME: "a",
       GIT_AUTHOR_EMAIL: "a@a",
       GIT_COMMITTER_NAME: "a",

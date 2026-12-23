@@ -1,5 +1,6 @@
 import { throws } from "node:assert/strict"
 import { execFileSync } from "node:child_process"
+import { fixtureGit } from "../shared/fixture-git.mjs"
 import { once } from "node:events"
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
@@ -273,7 +274,7 @@ try {
   mkdirSync(root)
   mkdirSync(bin)
   writeFileSync(trace, "")
-  const git = (...args) => execFileSync("git", args, { cwd: root, stdio: "pipe" })
+  const git = (...args) => execFileSync("git", args, { cwd: root, stdio: "pipe", env: fixtureGit() })
   git("init", "-qb", "main")
   git(
     "-c",

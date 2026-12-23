@@ -2,11 +2,13 @@ import { execFileSync, spawnSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
+import { fixtureGit } from "../shared/fixture-git.mjs"
 import { fileURLToPath } from "node:url"
 import { startDetached, waitDetached } from "../worktrees/detach.mjs"
 import { same } from "../shared/same.mjs"
 import { runner } from "../land-pull/land-git.mjs"
 import { parseArgs, where } from "./where.mjs"
+import { whereRepo } from "./where-repo.mjs"
 
 const repository = "Owner/AirDesign"
 const fixture = (name) => fs.readFileSync(new URL(`./fixtures/${name}`, import.meta.url), "utf8")
@@ -254,12 +256,8 @@ same("a wait that reaches its timeout exits 2", stuck.code, 2)
 const folder = fs.mkdtempSync(path.join(os.tmpdir(), "where-"))
 try {
   const root = path.join(folder, "work")
-  const git = (...args) => execFileSync("git", ["-C", root, ...args], { encoding: "utf8" })
   fs.mkdirSync(path.join(root, "packages/doom/src"), { recursive: true })
-  execFileSync("git", ["init", "-q", "-b", "main", root])
-  git("config", "user.email", "where@example.com")
-  git("config", "user.name", "where")
-  git("remote", "add", "origin", `https://github.com/${repository}.git`)
+  const git = whereRepo(root, repository)
   fs.writeFileSync(path.join(root, "packages/doom/pack.yml"), "name: doom\n")
   fs.writeFileSync(path.join(root, "README.md"), "one\n")
   git("add", ".")
@@ -473,11 +471,8 @@ same(
 const repo = fs.mkdtempSync(path.join(os.tmpdir(), "where-repo-"))
 try {
   const root = path.join(repo, "work")
-  const git = (...args) => execFileSync("git", ["-C", root, ...args], { encoding: "utf8" })
-  execFileSync("git", ["init", "-q", "-b", "main", root])
-  git("config", "user.email", "where@example.com")
-  git("config", "user.name", "where")
-  git("remote", "add", "origin", `https://github.com/${repository}.git`)
+  fs.mkdirSync(root, { recursive: true })
+  const git = whereRepo(root, repository)
   fs.writeFileSync(path.join(root, "README.md"), "one\n")
   git("add", ".")
   git("commit", "-qm", "base", "--date", "2026-12-05T01:00:00Z")
@@ -526,7 +521,7 @@ try {
   )
   git("commit", "-q", "--allow-empty", "-m", "fix", "--date", "2099-01-01T00:00:00Z")
   execFileSync("git", ["-C", root, "commit", "-q", "--amend", "--no-edit", "--allow-empty"], {
-    env: { ...process.env, GIT_COMMITTER_DATE: "2099-01-01T00:00:00Z" },
+    env: { ...fixtureGit(), GIT_COMMITTER_DATE: "2099-01-01T00:00:00Z" },
   })
   same("a failed job older than the newest commit no longer blocks", (await local(["--local"])).code, 0)
 

@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
+import { fixtureGit } from "../shared/fixture-git.mjs"
 import { fileURLToPath } from "node:url"
 import {
   measuredHere,
@@ -55,7 +56,7 @@ record(1)
 execFileSync("git", ["init", "-q"], { cwd: root })
 execFileSync("git", ["commit", "-q", "--allow-empty", "-m", "Start", "--author", "A <a@b.c>"], {
   cwd: root,
-  env: { ...process.env, GIT_COMMITTER_NAME: "A", GIT_COMMITTER_EMAIL: "a@b.c" },
+  env: { ...fixtureGit(), GIT_COMMITTER_NAME: "A", GIT_COMMITTER_EMAIL: "a@b.c" },
 })
 execFileSync("git", ["update-ref", "refs/remotes/origin/main", "HEAD"], { cwd: root })
 execFileSync("git", ["add", "-A"], { cwd: root })

@@ -8,6 +8,7 @@ import { testsFor, unitSecondsBudget } from "../../../../tooling/gate/gate.mjs"
 import { unrecordedSeconds } from "../../../../tooling/timings/spec-seconds.mjs"
 import { proofPlan } from "./prove-plan.mjs"
 import { budgetedUnitStep, lookResult, readFacts } from "./prove.mjs"
+import { fixtureGit } from "../../../../tooling/shared/fixture-git.mjs"
 
 const rules = [
   { name: "check", script: ["check"], paths: [""] },
@@ -214,7 +215,7 @@ describe("readFacts", () => {
     writeFileSync(path.join(repo, "scripts/source.test.mjs"), 'import { changed } from "./changed.mjs"')
     mkdirSync(path.join(repo, "tooling/gate"), { recursive: true })
     writeFileSync(path.join(repo, "tooling/gate/test-reads.mjs"), "export const testReads = () => ({})")
-    const git = (...args) => execFileSync("git", args, { cwd: repo, stdio: "pipe" })
+    const git = (...args) => execFileSync("git", args, { cwd: repo, stdio: "pipe", env: fixtureGit() })
     git("init", "-q")
     git("-c", "user.name=proof", "-c", "user.email=proof@example.com", "commit", "-qm", "base", "--allow-empty")
     const facts = await readFacts(repo, "HEAD")
@@ -248,12 +249,13 @@ describe("readFacts", () => {
     write("editor/target.ts", 'import { airaCopy } from "../copy/aira-copy"')
     write("copy/text-copy.ts", "export const textCopy = {}")
     write("copy/label-copy.ts", 'import { textCopy } from "./text-copy"')
-    execFileSync("git", ["init", "-q"], { cwd: repo })
+    execFileSync("git", ["init", "-q"], { cwd: repo, env: fixtureGit() })
     execFileSync(
       "git",
       ["-c", "user.name=p", "-c", "user.email=p@example.com", "commit", "-qm", "b", "--allow-empty"],
       {
         cwd: repo,
+        env: fixtureGit(),
       },
     )
     expect((await readFacts(repo, "HEAD")).copy).toEqual({

@@ -3,11 +3,12 @@ import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
+import { fixtureGit } from "./fixture-git.mjs"
 import { changedFiles, worktreeFiles } from "./git-files.mjs"
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "git-files-"))
 try {
-  const git = (...args) => execFileSync("git", args, { cwd: root })
+  const git = (...args) => execFileSync("git", args, { cwd: root, env: fixtureGit() })
   const put = (file, contents = "source") => fs.writeFileSync(path.join(root, file), contents)
   git("init", "-q")
   git("config", "core.excludesFile", path.join(root, "global-ignore"))
@@ -39,7 +40,7 @@ try {
 
 const moves = fs.mkdtempSync(path.join(os.tmpdir(), "git-files-moves-"))
 try {
-  const git = (...args) => execFileSync("git", args, { cwd: moves, encoding: "utf8" }).trim()
+  const git = (...args) => execFileSync("git", args, { cwd: moves, encoding: "utf8", env: fixtureGit() }).trim()
   const put = (file, contents) => fs.writeFileSync(path.join(moves, file), contents)
   git("init", "-q")
   git("config", "user.email", "a@b.c")

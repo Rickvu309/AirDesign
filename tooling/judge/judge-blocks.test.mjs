@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process"
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
+import { fixtureGit } from "../shared/fixture-git.mjs"
 
 import { commitFolder, judgingCommit, planBatches, restamped, sheetsFor } from "./judge-blocks.mjs"
 import { answerIssues, conditionOf } from "../../packages/taste/src/testing/verdict-evidence.ts"
@@ -312,7 +313,7 @@ record({ "list-standard.png": { [unordered.id]: { answer: "yes", evidence: "Each
 
 const history = mkdtempSync(path.join(os.tmpdir(), "judge-blocks-history-"))
 roots.push(history)
-const inHistory = (...args) => execFileSync("git", args, { cwd: history, encoding: "utf8" }).trim()
+const inHistory = (...args) => execFileSync("git", args, { cwd: history, encoding: "utf8", env: fixtureGit() }).trim()
 inHistory("init", "-q")
 const verdictFile = "verdicts/kpi/gpt-6.2-sol.json"
 const commitVerdict = (verdict, message) => {

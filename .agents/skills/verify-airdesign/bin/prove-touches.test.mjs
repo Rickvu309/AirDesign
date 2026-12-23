@@ -15,6 +15,7 @@ import {
   touches,
   unexplained,
 } from "./prove-touches.mjs"
+import { fixtureGit } from "../../../../tooling/shared/fixture-git.mjs"
 
 const globs = ["apps/web/.oxlintrc.json", "specs/*/covers.json", "scripts/*.mjs"]
 const moves = [["apps/web/src/editor/editor-chrome.tsx", "apps/web/src/editor/slide-list/editor-chrome.tsx"]]
@@ -102,7 +103,7 @@ describe("judging a real diff", { timeout: gitRepoTimeout }, () => {
   let repo
   afterEach(() => rmSync(repo, { recursive: true, force: true }))
 
-  const git = (...args) => execFileSync("git", args, { cwd: repo, encoding: "utf8" }).trim()
+  const git = (...args) => execFileSync("git", args, { cwd: repo, encoding: "utf8", env: fixtureGit() }).trim()
   const write = (file, text) => {
     mkdirSync(path.dirname(path.join(repo, file)), { recursive: true })
     writeFileSync(path.join(repo, file), text)
@@ -202,7 +203,7 @@ describe("a generated file outside the named packs", { timeout: gitRepoTimeout }
   let repo
   afterEach(() => rmSync(repo, { recursive: true, force: true }))
 
-  const git = (...args) => execFileSync("git", args, { cwd: repo, encoding: "utf8" }).trim()
+  const git = (...args) => execFileSync("git", args, { cwd: repo, encoding: "utf8", env: fixtureGit() }).trim()
   const write = (file, text) => {
     mkdirSync(path.dirname(path.join(repo, file)), { recursive: true })
     writeFileSync(path.join(repo, file), text)
@@ -266,7 +267,7 @@ describe("a generated file whose generator or shape this change also touched", {
   let repo
   afterEach(() => rmSync(repo, { recursive: true, force: true }))
 
-  const git = (...args) => execFileSync("git", args, { cwd: repo, encoding: "utf8" }).trim()
+  const git = (...args) => execFileSync("git", args, { cwd: repo, encoding: "utf8", env: fixtureGit() }).trim()
   const write = (file, text) => {
     mkdirSync(path.dirname(path.join(repo, file)), { recursive: true })
     writeFileSync(path.join(repo, file), text)
@@ -385,7 +386,7 @@ describe("--base at a branch tip", { timeout: gitRepoTimeout }, () => {
   let repo
   afterEach(() => rmSync(repo, { recursive: true, force: true }))
 
-  const git = (...args) => execFileSync("git", args, { cwd: repo, encoding: "utf8" }).trim()
+  const git = (...args) => execFileSync("git", args, { cwd: repo, encoding: "utf8", env: fixtureGit() }).trim()
   const write = (file, text) => {
     mkdirSync(path.dirname(path.join(repo, file)), { recursive: true })
     writeFileSync(path.join(repo, file), text)

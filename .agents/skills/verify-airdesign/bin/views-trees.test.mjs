@@ -4,12 +4,14 @@ import os from "node:os"
 import path from "node:path"
 import { describe, expect, it } from "vitest"
 import { cachedTree, holdLock, pruneTrees, unusedFor } from "./views-trees.mjs"
+import { fixtureGit } from "../../../../tooling/shared/fixture-git.mjs"
 
 const gitRepo = () => {
   const repo = mkdtempSync(path.join(os.tmpdir(), "views-trees-"))
   const git = (...args) =>
     execFileSync("git", ["-C", repo, "-c", "user.name=t", "-c", "user.email=t@example.com", ...args], {
       encoding: "utf8",
+      env: fixtureGit(),
     }).trim()
   git("init", "-q")
   git("commit", "-q", "--allow-empty", "-m", "one")

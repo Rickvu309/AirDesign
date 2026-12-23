@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
+import { fixtureGit } from "../shared/fixture-git.mjs"
 import { specKey } from "./check-specs.mjs"
 import { coverOf, driftLines, drifted, movedSince, syncSpec } from "./spec-sync.mjs"
 
@@ -13,7 +14,7 @@ process.on("exit", () => {
   fs.rmSync(cache, { recursive: true, force: true })
 })
 
-const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8" }).trim()
+const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8", env: fixtureGit() }).trim()
 const write = (file, text) => {
   fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true })
   fs.writeFileSync(path.join(root, file), text)

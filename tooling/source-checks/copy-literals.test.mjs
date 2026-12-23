@@ -3,6 +3,7 @@ import fs from "node:fs"
 import os from "node:os"
 import { stripTypeScriptTypes } from "node:module"
 import path from "node:path"
+import { fixtureGit } from "../shared/fixture-git.mjs"
 import { execFileSync } from "node:child_process"
 import { copyWords, literalFaults, literals, scanCopyLiterals } from "./copy-literals.mjs"
 
@@ -64,7 +65,8 @@ assert.deepEqual(
 assert.equal(literals("a.ts", "const a = `Fit (${percent}%)`")[0].value, "Fit (")
 
 const repo = fs.mkdtempSync(path.join(os.tmpdir(), "airdesign-copy-literals-"))
-const git = (...args) => execFileSync("git", args, { cwd: repo, encoding: "utf8", stdio: ["pipe", "pipe", "pipe"] })
+const git = (...args) =>
+  execFileSync("git", args, { cwd: repo, encoding: "utf8", stdio: ["pipe", "pipe", "pipe"], env: fixtureGit() })
 const write = (file, source) => {
   fs.mkdirSync(path.dirname(path.join(repo, file)), { recursive: true })
   fs.writeFileSync(path.join(repo, file), source)

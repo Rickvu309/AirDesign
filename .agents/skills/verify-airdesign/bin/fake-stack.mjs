@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process"
 import { mkdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
+import { fixtureGit } from "../../../../tooling/shared/fixture-git.mjs"
 
 const pg = `import { execFileSync, spawn } from "node:child_process"
 import { appendFileSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs"
@@ -89,7 +90,9 @@ export function fakeStack(repo) {
   )
   put(path.join(repo, "apps/web/dist/index.html"), "<title>AirDesign</title>")
   const git = (...args) =>
-    execFileSync("git", ["-C", repo, "-c", "user.name=t", "-c", "user.email=t@example.com", ...args])
+    execFileSync("git", ["-C", repo, "-c", "user.name=t", "-c", "user.email=t@example.com", ...args], {
+      env: fixtureGit(),
+    })
   git("init", "-q")
   git("commit", "-q", "--allow-empty", "-m", "fake")
   return repo

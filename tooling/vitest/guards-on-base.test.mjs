@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
+import { fixtureGit } from "../shared/fixture-git.mjs"
 import { runner } from "../land-pull/land-git.mjs"
 import { same } from "../shared/same.mjs"
 import {
@@ -262,8 +263,11 @@ const write = (file, text) => {
   fs.writeFileSync(path.join(scratch, file), text)
 }
 const commit = (message) => {
-  execFileSync("git", ["add", "-A"], { cwd: scratch })
-  execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", message], { cwd: scratch })
+  execFileSync("git", ["add", "-A"], { cwd: scratch, env: fixtureGit() })
+  execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", message], {
+    cwd: scratch,
+    env: fixtureGit(),
+  })
 }
 const check = async (limits) => {
   const lines = []
@@ -274,13 +278,13 @@ const assertion = (call, value) =>
   `import { sum } from "./sum.mjs"\nif (${call} !== ${value}) { console.error("${call} is", ${call}); process.exit(1) }\n`
 
 try {
-  execFileSync("git", ["init", "-q", "-b", "main"], { cwd: scratch })
+  execFileSync("git", ["init", "-q", "-b", "main"], { cwd: scratch, env: fixtureGit() })
   write("tooling/demo/sum.mjs", "export const sum = (a, b) => a - b\n")
   write("tooling/demo/old.test.mjs", assertion("sum(3, 0)", 3))
   commit("base")
-  execFileSync("git", ["tag", "base"], { cwd: scratch })
+  execFileSync("git", ["tag", "base"], { cwd: scratch, env: fixtureGit() })
 
-  execFileSync("git", ["switch", "-qc", "only-tests"], { cwd: scratch })
+  execFileSync("git", ["switch", "-qc", "only-tests"], { cwd: scratch, env: fixtureGit() })
   write("tooling/demo/more.test.mjs", assertion("sum(5, 0)", 5))
   commit("Add a test")
   const onlyTests = await check()
@@ -291,8 +295,11 @@ try {
     "guards-on-base: this change edits tests and no product code, so each of its 1 test files checks behaviour that already held. Nothing is compared with the base.",
   )
 
-  execFileSync("git", ["switch", "-qc", "moved", "base"], { cwd: scratch })
-  execFileSync("git", ["mv", "tooling/demo/old.test.mjs", "tooling/demo/kept.test.mjs"], { cwd: scratch })
+  execFileSync("git", ["switch", "-qc", "moved", "base"], { cwd: scratch, env: fixtureGit() })
+  execFileSync("git", ["mv", "tooling/demo/old.test.mjs", "tooling/demo/kept.test.mjs"], {
+    cwd: scratch,
+    env: fixtureGit(),
+  })
   write("tooling/demo/sum.mjs", "export const sum = (a, b) => a + b\n")
   write("tooling/demo/sum.test.mjs", assertion("sum(2, 2)", 4))
   commit("Add, and move a test")
@@ -300,7 +307,7 @@ try {
   same("a moved test is never reported", moved.text.includes("kept.test.mjs"), false)
   same("an honest test with a fix passes", moved.code, 0)
 
-  execFileSync("git", ["switch", "-qc", "fix", "base"], { cwd: scratch })
+  execFileSync("git", ["switch", "-qc", "fix", "base"], { cwd: scratch, env: fixtureGit() })
   write("tooling/demo/sum.mjs", "export const sum = (a, b) => a + b\n")
   write("tooling/demo/sum.test.mjs", assertion("sum(2, 2)", 4))
   write("tooling/demo/zero.test.mjs", assertion("sum(2, 0)", 2))
@@ -343,7 +350,7 @@ try {
     true,
   )
 
-  execFileSync("git", ["switch", "-qc", "slow", "base"], { cwd: scratch })
+  execFileSync("git", ["switch", "-qc", "slow", "base"], { cwd: scratch, env: fixtureGit() })
   write("tooling/demo/sum.mjs", "export const sum = (a, b) => a + b\n")
   write(
     "tooling/demo/slow.test.mjs",
@@ -362,7 +369,7 @@ try {
     true,
   )
 
-  execFileSync("git", ["switch", "-qc", "helper", "base"], { cwd: scratch })
+  execFileSync("git", ["switch", "-qc", "helper", "base"], { cwd: scratch, env: fixtureGit() })
   write("tooling/demo/sum.mjs", "export const sum = (a, b) => a + b\n")
   write("tooling/demo/fixtures/two.mjs", "export const two = 2\n")
   write("tooling/demo/two.test.mjs", 'import { two } from "./fixtures/two.mjs"\nif (two !== 2) process.exit(1)\n')
