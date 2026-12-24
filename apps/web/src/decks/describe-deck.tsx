@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent } from "react"
+import { useRef, useState, type KeyboardEvent, type Ref } from "react"
 import { PromptInput, PromptInputTextarea } from "@/components/ai-elements/prompt-input"
 import { Button } from "@/components/ui/button"
 import { EditorIcon } from "@/components/ui/editor-icons"
@@ -12,16 +12,24 @@ const idea =
   "flex h-7 shrink-0 items-center gap-1.5 rounded-full bg-background pr-3 pl-2.5 text-[length:var(--type-dense)] text-quiet hover:text-foreground"
 
 export function DescribeDeck({
+  ref,
   initial = "",
+  onText,
   onDescribe,
 }: {
+  readonly ref?: Ref<HTMLFormElement>
   readonly initial?: string | undefined
+  readonly onText?: (text: string) => void
   readonly onDescribe: (text: string) => void
 }) {
   const [text, setText] = useState(initial)
   const [round, setRound] = useState(0)
   const field = useRef<HTMLTextAreaElement>(null)
   const ready = text.trim() !== ""
+  function write(next: string) {
+    setText(next)
+    onText?.(next)
+  }
   function send() {
     if (ready) onDescribe(text.trim())
   }
@@ -32,6 +40,7 @@ export function DescribeDeck({
   }
   return (
     <form
+      ref={ref}
       data-describe-deck
       className="w-full max-w-180 rounded-[calc(var(--shape-dialog)+4px)] bg-canvas p-1 shadow-[inset_0_0_0_1px_var(--line)]"
       onSubmit={(event) => {
@@ -47,7 +56,7 @@ export function DescribeDeck({
           value={text}
           data-focus-edge
           className="min-h-12 text-[length:var(--type-field)] outline-hidden placeholder:text-[color:var(--placeholder-prompt)]"
-          onChange={(event) => setText(event.target.value)}
+          onChange={(event) => write(event.target.value)}
           onKeyDown={onKey}
         />
         <span className="flex shrink-0 justify-end">
@@ -71,7 +80,7 @@ export function DescribeDeck({
             data-story-idea
             className={cn(idea, surfaceShadow)}
             onClick={() => {
-              setText(each.words)
+              write(each.words)
               field.current?.focus()
             }}
           >

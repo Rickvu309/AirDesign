@@ -28,16 +28,20 @@ function inksOf(pen: CanvasRenderingContext2D, style: CSSStyleDeclaration): Inks
   }
 }
 
-export type Parts = { readonly root: HTMLElement; readonly canvas: HTMLCanvasElement }
+export type Parts = {
+  readonly root: HTMLElement
+  readonly canvas: HTMLCanvasElement
+  readonly picture: HTMLElement
+}
 
-function partsOf({ root, canvas }: Parts) {
+function partsOf({ root, canvas, picture }: Parts) {
   const heading = root.querySelector("h1")
   const icon = root.querySelector("svg")
   const pen = canvas.getContext("2d")
-  return heading && icon && pen ? { root, canvas, heading, icon, pen } : null
+  return heading && icon && pen ? { root, canvas, picture, heading, icon, pen } : null
 }
 
-function frameOf({ root, canvas, heading, icon, pen }: NonNullable<ReturnType<typeof partsOf>>) {
+function frameOf({ root, canvas, picture, heading, icon, pen }: NonNullable<ReturnType<typeof partsOf>>) {
   const style = getComputedStyle(heading)
   const box = root.getBoundingClientRect()
   const line = heading.getBoundingClientRect()
@@ -62,6 +66,8 @@ function frameOf({ root, canvas, heading, icon, pen }: NonNullable<ReturnType<ty
     home: { x: middle, y: baseline + (mark.top + mark.height / 2 - foot) / scale - 0.95 * size, size },
   })
   const fit = clamp(Math.min((box.bottom - room.top) / needed, (room.width + margins) / 1080) / scale)
+  picture.style.width = `${String(stage.block.width * scale * fit)}px`
+  picture.style.height = `${String(needed * scale * fit)}px`
   return { stage, scale: scale * density, fit }
 }
 

@@ -1,0 +1,144 @@
+[data-look="navy"] {
+  --look-paper: #0f2433;
+  --look-ink: #ffffff;
+  --look-quiet: #93abbc;
+  --look-accent: #f2509b;
+  --look-on-accent: #ffffff;
+  --look-second: #6fb0ff;
+  --look-faint: #21415a;
+  --look-panel: #f2509b;
+  --look-on-panel: #1c0513;
+}
+
+[data-look="pink"] {
+  --look-paper: #ffd0e1;
+  --look-ink: #4a0a26;
+  --look-quiet: #96436a;
+  --look-accent: #e8307f;
+  --look-on-accent: #ffffff;
+  --look-second: #4a0a26;
+  --look-faint: #f7b0ca;
+  --look-panel: #e8307f;
+  --look-on-panel: #ffffff;
+}
+
+[data-look="swiss"] {
+  --look-paper: #ffffff;
+  --look-ink: #0d1114;
+  --look-quiet: #667079;
+  --look-accent: #ee2f24;
+  --look-on-accent: #ffffff;
+  --look-second: #0d1114;
+  --look-faint: #e6e8ea;
+  --look-panel: #ee2f24;
+  --look-on-panel: #ffffff;
+}
+
+[data-look="sun"] {
+  --look-paper: #ffce38;
+  --look-ink: #12202b;
+  --look-quiet: #7a5c05;
+  --look-accent: #12202b;
+  --look-on-accent: #ffce38;
+  --look-second: #ffffff;
+  --look-faint: #eeb81a;
+  --look-panel: #12202b;
+  --look-on-panel: #ffce38;
+}
+
+[data-look="blue"] {
+  --look-paper: #1c4cc0;
+  --look-ink: #ffffff;
+  --look-quiet: #b9ceff;
+  --look-accent: #ffffff;
+  --look-on-accent: #1c4cc0;
+  --look-second: #ffd84d;
+  --look-faint: #3d69d4;
+  --look-panel: #ffffff;
+  --look-on-panel: #1c4cc0;
+}
+
+[data-look="paper"] {
+  --look-paper: #f4ebd9;
+  --look-ink: #2a1f17;
+  --look-quiet: #85725c;
+  --look-accent: #d8552a;
+  --look-on-accent: #ffffff;
+  --look-second: #1f5b4d;
+  --look-faint: #e2d4ba;
+  --look-panel: #1f5b4d;
+  --look-on-panel: #f4ebd9;
+}
+
+[data-look="sky"] {
+  --look-paper: #4d94fb;
+  --look-ink: #0b1c29;
+  --look-quiet: #123a63;
+  --look-accent: #ffffff;
+  --look-on-accent: #0f2433;
+  --look-second: #0f2433;
+  --look-faint: #79b0ff;
+  --look-panel: #0f2433;
+  --look-on-panel: #ffffff;
+}
+
+[data-look="mint"] {
+  --look-paper: #c9efd9;
+  --look-ink: #0d2f25;
+  --look-quiet: #417563;
+  --look-accent: #0c7a55;
+  --look-on-accent: #ffffff;
+  --look-second: #ff6a3d;
+  --look-faint: #a6dcbf;
+  --look-panel: #0c7a55;
+  --look-on-panel: #e9fff4;
+}
+
+[data-daydream] {
+  --dream-skin-0: #f0c4a0;
+  --dream-skin-1: #8d5a3b;
+  --dream-skin-2: #f6d5b8;
+  --dream-skin-3: #c68a5e;
+  --dream-skin-4: #5f3b28;
+  --dream-skin-5: #e8b08a;
+  --dream-hair-0: #2a1a14;
+  --dream-hair-1: #141414;
+  --dream-hair-2: #a4502a;
+  --dream-hair-3: #e6b656;
+  --dream-hair-4: #3a2a22;
+  --dream-hair-5: #70747a;
+  --dream-fur-0: #e8944a;
+  --dream-fur-1: #3a3f45;
+  --dream-fur-2: #f5efe6;
+  --dream-fur-3: #9aa3ab;
+  --dream-fur-4: #1d1f22;
+  --dream-cream-stripe: #d9cdbd;
+  --dream-cat-eye: #141414;
+  --dream-night-eye: #ffd84d;
+  --dream-ear: #f2a0b8;
+  --dream-nose: #e66a8d;
+  --dream-closed-eye: #3a1d0a;
+  --dream-shade: #00000033;
+  --dream-soft-shade: #00000022;
+  --dream-white: #ffffff;
+  --dream-card-ink: #0f2433;
+  --dream-flame: #ff9d2e;
+  --dream-tomato: #c0311f;
+  --dream-basil: #3c7a35;
+  --dream-crust: #c98336;
+  --dream-cheese: #ffd05e;
+  --dream-coffee: #9a5a2c;
+  --dream-moon: #f3efe4;
+  --dream-moon-shade: #cfc8b6;
+  --dream-crater: #ddd6c5;
+  --dream-guide: #f2509b;
+  --dream-selection: #2d8cff;
+  --dream-hand-0: #f2509b;
+  --dream-hand-1: #2d6fcd;
+  --dream-hand-2: #0f2433;
+  --dream-hand-3: #e2531f;
+  --dream-grid-line: #ffffff1c;
+  --dream-edge: #0f24331a;
+  --dream-near-shadow: #0f243314;
+  --dream-far-shadow: #0f24334d;
+}

@@ -20,7 +20,11 @@ const { JSDOM } = (await import(name)) as {
 }
 const { window } = new JSDOM("<!doctype html><html><body></body></html>", { url: "http://localhost/aira" })
 Object.defineProperty(window.document, "fonts", { value: { ready: Promise.resolve() } })
-window.matchMedia = ((query: string) => ({ matches: query.includes("no-preference") !== calm })) as never
+window.matchMedia = ((query: string) => ({
+  matches: query.includes("no-preference") && !calm,
+  addEventListener: () => undefined,
+  removeEventListener: () => undefined,
+})) as never
 for (const [key, value] of Object.entries({
   window,
   document: window.document,
@@ -31,11 +35,14 @@ for (const [key, value] of Object.entries({
   Event: window.Event,
   getComputedStyle: window.getComputedStyle.bind(window),
   Path2D: class {},
+  requestAnimationFrame: (): number => 0,
+  cancelAnimationFrame: (): void => undefined,
   IS_REACT_ACT_ENVIRONMENT: true,
 }))
   vi.stubGlobal(key, value)
 const { createRoot } = await import("react-dom/client")
 const { AiraStart } = await import("@/decks/aira-page")
+const { AiraHeadline } = await import("@/decks/aira-headline")
 
 beforeEach(() => {
   calm = false
@@ -125,4 +132,39 @@ it("stays still under reduced motion", async () => {
   await show()
   await settled()
   expect(showing()).toBe(false)
+})
+
+async function listen(still: boolean) {
+  const onRest = vi.fn<(headline: HTMLElement) => void>()
+  host = document.createElement("div")
+  document.body.append(host)
+  root = createRoot(host)
+  const draw = (quiet: boolean) => act(async () => root.render(<AiraHeadline still={quiet} onRest={onRest} />))
+  await draw(still)
+  return { onRest, hush: () => draw(true) }
+}
+
+it("hands over its last picture once drawn, and keeps it when a person starts to type", async () => {
+  const { onRest, hush } = await listen(false)
+  await began()
+  play(12)
+  expect(onRest).not.toHaveBeenCalled()
+  play(9)
+  expect(onRest.mock.calls).toEqual([[host.querySelector("[data-headline-picture]")]])
+  await hush()
+  expect(onRest).toHaveBeenLastCalledWith(host.querySelector("[data-headline-picture]"))
+})
+
+it("says it rests as soon as it is stopped", async () => {
+  const { onRest, hush } = await listen(false)
+  await began()
+  await hush()
+  expect(onRest.mock.calls).toEqual([[host.querySelector("h1")]])
+})
+
+it("says it rests at once when there is no show to play", async () => {
+  expect((await listen(true)).onRest).toHaveBeenCalledTimes(1)
+  await act(async () => root.unmount())
+  calm = true
+  expect((await listen(false)).onRest).toHaveBeenCalledTimes(1)
 })

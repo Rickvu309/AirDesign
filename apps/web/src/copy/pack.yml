@@ -18,6 +18,9 @@ public:
   - connect-agent-lines.ts
   - connect-copy.ts
   - credits-copy.ts
+  - daydream-copy.ts
+  - daydream-dreams-copy.ts
+  - daydream-figure-copy.ts
   - deck-time-copy.ts
   - deck-view-copy.ts
   - design-copy.ts
@@ -50,4 +53,4 @@ public:
   - undo-copy.ts
   - usage-copy.ts
 max_public_names: 248
-max_lines: 3060
+max_lines: 3400
