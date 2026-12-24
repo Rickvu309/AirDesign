@@ -460,7 +460,7 @@ function handle(context: Context): void {
 
 export function createApi(given: ApiOptions): Server {
   const track = given.track ?? (() => undefined)
-  const adminDesk = openAdminDesk(given.admin, given.now ?? Date.now)
+  const adminDesk = openAdminDesk(given.admin, given.now ?? Date.now, given.commit)
   const options: ServedOptions = {
     ...given,
     reports: new FeedbackReports({

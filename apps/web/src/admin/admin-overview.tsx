@@ -1,5 +1,5 @@
 import type { AdminConversations, AdminOverview, AdminSentryIssues } from "@airdesign/catalog"
-import { Check, X } from "lucide-react"
+import { Check, LoaderCircle, X } from "lucide-react"
 import {
   adminChecks,
   adminCopy,
@@ -118,14 +118,28 @@ export function ConversationList({ data, rows }: { data: AdminConversations; row
   )
 }
 
-function ShipRow({ ok, title, note, link }: { ok: boolean; title: string; note: string; link?: string }) {
-  const Icon = ok ? Check : X
+export function ShipRow({
+  ok,
+  title,
+  note,
+  link,
+}: {
+  ok: boolean | undefined
+  title: string
+  note: string
+  link?: string
+}) {
+  const Icon = ok === undefined ? LoaderCircle : ok ? Check : X
   return (
     <li className={cn(adminRow, "justify-start gap-3")}>
       <span
         className={cn(
           "mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full",
-          ok ? "bg-positive/15 text-positive-text" : "bg-negative/15 text-danger-text",
+          ok === undefined
+            ? "bg-muted text-quiet"
+            : ok
+              ? "bg-positive/15 text-positive-text"
+              : "bg-negative/15 text-danger-text",
         )}
       >
         <Icon aria-hidden="true" className="size-2.5" strokeWidth={3} />

@@ -34,10 +34,6 @@ export const adminCopy = {
   sources: "Sources",
   database: "Database",
   sourceNames: { sentry: "Sentry", posthog: "PostHog", github: "GitHub", intercom: "Intercom" },
-  live: "live",
-  off: "not connected",
-  unreachable: "couldn't reach",
-  checking: "checking",
   tryAgain: "Try again",
   hideTeam: "Hide team and test accounts",
   open: "Open",
@@ -267,10 +263,6 @@ export function adminFeedbackFrom(email: string, from: "person" | "agent", at: s
 
 export function adminOff(source: string): { before: string; after: string } {
   return { before: `${source} isn't connected. Set`, after: "on the server to show it here." }
-}
-
-export function adminUnreachable(source: string): string {
-  return `Couldn't reach ${source}. The rest of the page is current.`
 }
 
 export function adminAsking(source: string): string {

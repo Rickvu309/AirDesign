@@ -1,26 +1,17 @@
 import * as z from "zod/v4"
 import { adminCreditHistory } from "./admin-credits.js"
+import { readAdminHealthAsk } from "./admin-health.js"
 import { adminDataPaths } from "./admin-paths.js"
+import { adminLink, adminSource as source } from "./admin-source.js"
 import { fieldRefusal } from "./wire.js"
 
 export const adminSources = ["sentry", "posthog", "github", "intercom"] as const
 
 function build() {
-  function source<Shape extends z.ZodType>(data: Shape) {
-    return z.union([
-      z.strictObject({ state: z.literal("off"), settings: z.array(z.string().max(80)).max(8) }),
-      z.strictObject({ state: z.literal("unreachable") }),
-      z.strictObject({ state: z.literal("live"), data, link: link.optional() }),
-    ])
-  }
-
   const when = z.iso.datetime()
   const count = z.number().int().nonnegative()
   const nanodollars = z.number().int().nonnegative()
-  const link = z
-    .string()
-    .max(2_000)
-    .regex(/^https:\/\//)
+  const link = adminLink()
   const words = z.string().max(500)
 
   const viewAsk = z.strictObject({ hideTeam: z.boolean() })
@@ -169,10 +160,6 @@ let built: ReturnType<typeof build> | undefined
 const shapes = () => (built ??= build())
 type Shapes = ReturnType<typeof build>
 
-export type AdminSource<Data> =
-  | { readonly state: "off"; readonly settings: readonly string[] }
-  | { readonly state: "unreachable" }
-  | { readonly state: "live"; readonly data: Data; readonly link?: string | undefined }
 export type AdminPerson = z.infer<Shapes["person"]>
 export type AdminNeed = z.infer<Shapes["need"]>
 export type AdminPersonNeeds = z.infer<Shapes["personNeeds"]>
@@ -213,4 +200,5 @@ export const adminRoutes = {
   overview: { path: adminDataPaths.overview, method: "POST", read: readAdminAsk },
   people: { path: adminDataPaths.people, method: "POST", read: readAdminAsk },
   person: { path: adminDataPaths.person, method: "POST", read: readAdminPersonAsk },
+  health: { path: adminDataPaths.health, method: "POST", read: readAdminHealthAsk },
 } as const

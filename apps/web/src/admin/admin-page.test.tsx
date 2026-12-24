@@ -107,7 +107,7 @@ it("names the settings of a source that is not connected", async () => {
 
 it("keeps the page when a source cannot be reached", async () => {
   await show(loader(sampleOverview, undefined, undefined, sampleServicesUnreachable).load)
-  expect(text()).toContain("Couldn't reach Sentry.")
+  expect(text()).toContain("Sentry refused the key in SENTRY_READ_TOKEN.")
   expect(text()).toContain("Can I export to PowerPoint?")
   expect(text()).toContain("From sign-up to their own agent")
 })

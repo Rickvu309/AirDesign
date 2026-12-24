@@ -2,6 +2,7 @@ import type {
   AdminAgentAnswer,
   AdminAgentAsk,
   AdminOverviewAnswer,
+  AdminHealthAnswer,
   AdminOverviewServices,
   AdminPersonAnswer,
   AdminPersonServices,
@@ -20,6 +21,7 @@ import {
   type AdminDeps,
   type AdminDesk,
 } from "./admin-data.js"
+import { adminHealth, healthAsks } from "./admin-health.js"
 import {
   githubOverview,
   intercomOverview,
@@ -66,6 +68,7 @@ async function linked<Row extends { issue: string | null }>(desk: AdminDesk, fee
 export async function adminService(deps: AdminDeps, viewer: string | undefined, ask: AdminServiceAsk) {
   const desk = deps.desk
   if (!isAdmin(desk, viewer)) return "not-found"
+  if (ask.view === "health") return healthAsks(desk)[ask.service]()
   if (ask.email !== undefined && (await accountRows(deps.session, ask.email)).length === 0) return "not-found"
   if (ask.service === "linear") {
     const kept = shownTo(desk, ask)
@@ -115,6 +118,24 @@ async function wholePerson(
   return { ...page, feedback, sentry, posthog, intercom }
 }
 
+async function wholeHealth(
+  deps: AdminDeps,
+  desk: AdminDesk,
+  viewer: string | undefined,
+): Promise<AdminHealthAnswer | "not-found"> {
+  const page = await adminHealth(deps, viewer)
+  if (page === "not-found") return page
+  const asks = healthAsks(desk)
+  const [sentry, posthog, github, intercom, linear] = await Promise.all([
+    asks.sentry(),
+    asks.posthog(),
+    asks.github(),
+    asks.intercom(),
+    asks.linear(),
+  ])
+  return { ...page, sentry, posthog, github, intercom, linear }
+}
+
 export function adminReads(given: Omit<AdminDeps, "desk">, desk: AdminDesk | undefined) {
   return (email: string) => {
     if (!isAdmin(desk, email)) return undefined
@@ -124,6 +145,8 @@ export function adminReads(given: Omit<AdminDeps, "desk">, desk: AdminDesk | und
         ? wholePerson(deps, desk, email, ask)
         : ask.view === "people"
           ? adminPeople(deps, email, ask)
-          : wholeOverview(deps, desk, email, ask.hideTeam)
+          : ask.view === "health"
+            ? wholeHealth(deps, desk, email)
+            : wholeOverview(deps, desk, email, ask.hideTeam)
   }
 }

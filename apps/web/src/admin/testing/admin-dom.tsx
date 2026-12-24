@@ -1,6 +1,7 @@
 import type { AdminCredits, AdminOverview, AdminPeople, AdminPersonView } from "@airdesign/catalog"
 import { act } from "react"
 import { afterAll, afterEach, vi } from "vitest"
+import type { HealthServices } from "../admin-health"
 import type { AdminLoader } from "../admin-load"
 import type { OverviewServices, PersonServices } from "../admin-services"
 
@@ -34,6 +35,7 @@ const { createRoot } = await import("react-dom/client")
 const { AdminPage } = await import("../admin-page")
 const { NotFoundPage } = await import("@/decks/not-found-page")
 const { sampleCreditHistory, samplePersonServices, sampleServices } = await import("../admin-sample")
+const { sampleHealth, sampleHealthServices } = await import("../admin-health-sample")
 
 const host = window.document.querySelector("div")!
 let root = createRoot(host)
@@ -63,6 +65,7 @@ export function loader(
   people?: AdminPeople,
   person?: AdminPersonView,
   services: OverviewServices = sampleServices,
+  healthServices: HealthServices = sampleHealthServices,
 ) {
   const asked: string[] = []
   let onces = 0
@@ -88,6 +91,14 @@ export function loader(
     person: async (hideTeam, email) => {
       asked.push(`person ${String(hideTeam)} ${email}`)
       return person
+    },
+    health: async () => {
+      asked.push("health")
+      return overview && sampleHealth
+    },
+    healthService: async (service) => {
+      asked.push(`health ${service}`)
+      return overview && (healthServices[service].source as never)
     },
     service: async (service, hideTeam) => {
       asked.push(`${service} ${String(hideTeam)}`)

@@ -1,15 +1,16 @@
 import { describe, expect, it } from "vitest"
 
 import type { AdminSettings } from "../platform/start-settings.js"
+import type { AdminFetch, SourceDesk } from "./admin-ask.js"
 import {
   githubOverview,
   intercomOverview,
+  linearAnswers,
   linearLinks,
   posthogOverview,
   posthogPerson,
   sentryOverview,
-  type AdminFetch,
-  type SourceDesk,
+  sentryPerson,
 } from "./admin-sources.js"
 
 const wednesday = Date.UTC(2026, 10, 11, 12)
@@ -24,7 +25,7 @@ const every: AdminSettings = {
 }
 
 function desk(fetch: AdminFetch, settings: AdminSettings = every, clock = { at: wednesday }): SourceDesk {
-  return { settings, fetch, now: () => clock.at, wait: 30, kept: new Map() }
+  return { settings, fetch, now: () => clock.at, wait: 30, kept: new Map(), worked: new Map() }
 }
 
 function json(body: unknown): Response {
@@ -125,15 +126,143 @@ describe("admin sources", () => {
     expect(answer).toMatchObject({ state: "live", data: { issues: [{ fresh: false }, { fresh: false }] } })
   })
 
-  it("answers unreachable when a source fails or is slower than its wait", async () => {
-    expect(await sentryOverview(desk(async () => new Response("no", { status: 500 })))).toEqual({
+  it.each([
+    ["refused", () => new Response("sentry-not-real is not valid", { status: 401 })],
+    ["refused", () => new Response("no", { status: 403 })],
+    ["limited", () => new Response("no", { status: 429 })],
+    ["limited", () => new Response("no", { status: 403, headers: { "x-ratelimit-remaining": "0" } })],
+    ["limited", () => new Response("no", { status: 400, headers: { "x-ratelimit-requests-remaining": "0" } })],
+    ["down", () => new Response("no", { status: 503 })],
+    ["unexpected", () => new Response("no", { status: 404 })],
+    ["unexpected", () => new Response(null, { status: 302, headers: { location: "https://evil.example/" } })],
+    ["unexpected", () => new Response("<html>")],
+    ["unexpected", () => Response.json({ issues: [] })],
+    ["unexpected", () => Response.json([{ title: "An issue without its dates" }])],
+  ])("says %s and nothing the service wrote", async (reason, response) => {
+    expect(await sentryOverview(desk(async () => response()))).toEqual({
       state: "unreachable",
+      reason,
+      worked: null,
     })
+  })
+
+  it("says down when no connection opens, and slow when the wait runs out", async () => {
+    const lost = desk(async () => {
+      throw new TypeError("connect ECONNREFUSED 10.0.0.5:443")
+    })
+    expect(await sentryOverview(lost)).toEqual({ state: "unreachable", reason: "down", worked: null })
     const slow: AdminFetch = (_url, init) =>
       new Promise((_resolve, reject) => {
         init.signal?.addEventListener("abort", () => reject(new Error("aborted")))
       })
-    expect(await githubOverview(desk(slow))).toEqual({ state: "unreachable" })
+    expect(await githubOverview(desk(slow))).toEqual({ state: "unreachable", reason: "slow", worked: null })
+  })
+
+  it("calls a changed answer unexpected instead of showing nothing wrong", async () => {
+    const changed = desk(async () => Response.json({ message: "moved" }))
+    for (const read of [
+      () => sentryOverview(changed),
+      () => posthogOverview(changed, true),
+      () => githubOverview(changed),
+      () => intercomOverview(changed),
+      () => linearAnswers(changed),
+    ])
+      expect(await read()).toMatchObject({ state: "unreachable", reason: "unexpected" })
+  })
+
+  it("says when a service last worked, whichever of its questions was answered", async () => {
+    const clock = { at: wednesday }
+    let status = 200
+    const sentry = desk(async () => Response.json([], { status }), every, clock)
+    await sentryPerson(sentry, "ana@example.com")
+    clock.at += 120_000
+    status = 401
+    expect(await sentryOverview(sentry)).toEqual({
+      state: "unreachable",
+      reason: "refused",
+      worked: "2026-11-11T12:00:00.000Z",
+    })
+  })
+
+  it("keeps inner addresses, passwords and stack lines out of an error's words", async () => {
+    const title = [
+      "Error: connect postgres://api:hunter2@db.railway.internal:5432/deck",
+      "    at Socket.connect (/app/server.js:12:3)",
+    ].join("\n")
+    const where = "redis.railway.internal:6379 10.0.0.5:5432 fd12:3456:789a::1 localhost:3000 token=abc123"
+    const answer = await sentryOverview(
+      desk(async () => json([{ ...issue("api", "3", "2026-11-01T00:00:00Z"), title, culprit: where }])),
+    )
+    expect(answer).toMatchObject({ state: "live", data: { issues: [{ title: "Error: connect [Filtered]" }, {}] } })
+    expect(JSON.stringify(answer)).not.toMatch(/hunter2|internal|10\.0|fd12|localhost|abc123|server\.js/)
+  })
+
+  it.each([
+    ['Refused {"token":"sekret1","password":"hunter2"}', /sekret1|hunter2/],
+    ["Incorrect API key provided: sk-ant-api03-notreal99", /notreal/],
+    ["bad key phx_notreal1234567", /notreal/],
+    ["jwt eyJhbGciOiJub25l.eyJzdWIiOiJ4.c2ln", /eyJ/],
+    ["client_secret: notreal, retry", /notreal/],
+    ["Authorization: Bearer notreal123", /notreal/],
+    ["postgres://api:hunter2/x", /hunter2/],
+    ["connect 100.64.0.12:5432 and 0.0.0.0:3000", /100\.64|0\.0\.0/],
+    ["fetch http://api:8080/decks failed", /8080|\/\/api/],
+    ["TypeError: x at open (/app/server.js:12:3)", /server\.js|12:3/],
+    ["\n\n  Error: late words", /^\s/],
+    ["Bad API key: notreal", /notreal/],
+    ['Refused {"api.key":"notreal"}', /notreal/],
+    ["bad env ENCRYPTION_KEY=notreal", /notreal/],
+    ['Refused {"sessionId":"notreal"}', /notreal/],
+    ["bad env AWS_SECRET_ACCESS_KEY=notreal", /notreal/],
+    ['Refused {"secretKey":"notreal","passwordHash":"alsonot"}', /notreal|alsonot/],
+    ['Upstream said {\\"password\\":\\"notreal\\"}', /notreal/],
+    ["Could not reach api.railway.internal. Retrying", /railway/],
+    ["Could not reach 10.0.0.5. Retrying", /10\.0/],
+    ["connect ECONNREFUSED db:5432", /db/],
+    ["getaddrinfo ENOTFOUND postgres", /postgres/],
+    ["connect ECONNREFUSED ::1:5432", /5432/],
+    ["cache redis:6379 is gone", /redis/],
+    ["Authorization: Token notreal123", /notreal/],
+    ["sent Cookie: a=b; sid=notreal", /notreal|sid/],
+    ['password="hunter2 two" end', /hunter2|two/],
+    ["postgres://bo:p'w@h.example.com/x", /p'w|example/],
+    ["login bo:notreal@db.example.com:5432", /notreal/],
+    ["Error in server.js:12:3", /server/],
+    ['File "/app/main.py", line 12', /main/],
+  ])("shows %j without its secret, address or stack", async (title, hidden) => {
+    const raw = { ...issue("api", "3", "2026-11-01T00:00:00Z"), title, culprit: "openDeck(editor)" }
+    const answer = await sentryOverview(desk(async () => json([raw])))
+    if (answer.state !== "live") throw new Error("Sentry did not answer")
+    expect(answer.data.issues[0]?.title).not.toMatch(hidden)
+    expect(answer.data.issues[0]?.title).not.toBe("")
+    expect(answer.data.issues[0]?.where).toBe("openDeck(editor)")
+  })
+
+  it.each([
+    "TypeError: Cannot read properties of undefined (reading 'slides') at line 3",
+    "Export failed at 12:30:45 because the font was missing",
+    "TokenExpiredError: the link is too old",
+    "Unable to read https://fonts.example.com/family/Inter today",
+    "max_tokens: 5000 is over the limit",
+    "Unexpected token < in the answer",
+  ])("leaves the ordinary words of %j alone", async (title) => {
+    const answer = await sentryOverview(
+      desk(async () => json([{ ...issue("api", "3", "2026-11-01T00:00:00Z"), title, culprit: "GET /fonts/family" }])),
+    )
+    expect(answer).toMatchObject({ data: { issues: [{ title, where: "GET /fonts/family" }, {}] } })
+  })
+
+  it("calls a row without its counts an unexpected answer, not zero", async () => {
+    const bare = { ...issue("api", "3", "2026-11-01T00:00:00Z"), count: undefined }
+    expect(await sentryOverview(desk(async () => json([bare])))).toMatchObject({ reason: "unexpected" })
+  })
+
+  it.each([
+    ["RATELIMITED", "limited"],
+    ["AUTHENTICATION_ERROR", "refused"],
+  ])("reads Linear's %s as %s", async (code, reason) => {
+    const said = () => Response.json({ errors: [{ extensions: { code } }] }, { status: 400 })
+    expect(await linearAnswers(desk(async () => said()))).toMatchObject({ state: "unreachable", reason })
   })
 
   it("keeps an answer for a minute and asks again after it", async () => {

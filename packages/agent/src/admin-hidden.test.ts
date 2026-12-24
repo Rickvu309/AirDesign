@@ -57,6 +57,7 @@ describe("the admin operation", () => {
 
   it.each([
     `admin({ view: "overview" })`,
+    `admin({ view: "health" })`,
     `typeof admin`,
     `Object.keys(globalThis).includes("admin")`,
     `insert({ kind: "slide" })\nadmin({ view: "people" })`,

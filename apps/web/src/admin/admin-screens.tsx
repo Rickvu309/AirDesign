@@ -18,6 +18,14 @@ import {
   sampleServicesWaiting,
   sampleDesk,
 } from "./admin-sample"
+import {
+  sampleHealth,
+  sampleHealthServices,
+  sampleHealthServicesOff,
+  sampleHealthServicesTrouble,
+  sampleHealthServicesWaiting,
+} from "./admin-health-sample"
+import type { HealthServices } from "./admin-health"
 import { AdminView, type AdminPageData } from "./admin-page"
 
 const viewer = "Ana Ruiz"
@@ -28,6 +36,7 @@ function sample(page: AdminPageData, services = sampleServices, people = sampleO
     return (
       <AdminView
         people={people}
+        database={{ state: "live", again: () => undefined }}
         services={services}
         again={() => undefined}
         page={page}
@@ -78,6 +87,8 @@ function CreditsAdded() {
 
 const overview: AdminPageData = { view: "overview", overview: sampleOverview }
 
+const health = (services: HealthServices): AdminPageData => ({ view: "health", health: sampleHealth, services })
+
 export const screens = {
   "/screens/s95-01-admin-overview": sample(overview),
   "/screens/s95-02-admin-overview-sources-off": sample(overview, sampleServicesOff),
@@ -106,4 +117,8 @@ export const screens = {
   "/screens/s95-10-admin-add-credits": AddCredits,
   "/screens/s95-11-admin-credits-added": CreditsAdded,
   "/screens/s95-12-admin-overview-waiting": sample(overview, sampleServicesWaiting),
+  "/screens/s95-30-admin-health": sample(health(sampleHealthServices)),
+  "/screens/s95-31-admin-health-trouble": sample(health(sampleHealthServicesTrouble)),
+  "/screens/s95-32-admin-health-waiting": sample(health(sampleHealthServicesWaiting), sampleServicesWaiting),
+  "/screens/s95-33-admin-health-off": sample(health(sampleHealthServicesOff), sampleServicesOff),
 }

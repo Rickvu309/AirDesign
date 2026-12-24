@@ -1,7 +1,7 @@
 import * as z from "zod/v4"
 import { emailInput, fieldRefusal, fieldRefusalOf, readInput } from "./wire.js"
 
-const adminViews = ["overview", "people", "person"] as const
+const adminViews = ["overview", "people", "person", "health"] as const
 
 const agentForms = {
   view: adminViews.join(", "),
@@ -28,7 +28,7 @@ function readAgentInput(raw: unknown) {
 export const adminAskFields = ["view", "email", "hideTeam"]
 
 export type AdminAgentAsk =
-  | { readonly view: "overview" | "people"; readonly hideTeam: boolean }
+  | { readonly view: "overview" | "people" | "health"; readonly hideTeam: boolean }
   | { readonly view: "person"; readonly email: string; readonly hideTeam: boolean }
 
 export function readAdminAgentAsk(raw: unknown) {

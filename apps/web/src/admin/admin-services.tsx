@@ -2,14 +2,29 @@ import type { adminSources, AdminOverviewServices, AdminPersonServices, AdminSou
 import type { ReactNode } from "react"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
-import { adminAsking, adminCopy, adminOff, adminUnreachable } from "@/copy/admin-copy"
+import { adminAsking, adminCopy, adminOff } from "@/copy/admin-copy"
+import { adminFault, adminHealthCopy, adminLastWorked, adminTryAgain, adminUnanswered } from "@/copy/admin-health-copy"
 import { cn } from "@/lib/class-names"
 import { adminText } from "./admin-nav"
 import { AdminPanel } from "./admin-parts"
 
 export type AdminService<Source> = {
-  readonly source: Source | { readonly state: "waiting" }
+  readonly source: Source | { readonly state: "waiting" | "unanswered" }
   readonly again: () => void
+}
+
+type SourceState = AdminSource<unknown> | { readonly state: "waiting" | "unanswered" }
+
+export const sourceDot: Record<SourceState["state"], string> = {
+  live: "bg-positive",
+  off: "border border-faint",
+  unreachable: "bg-negative",
+  unanswered: "bg-negative",
+  waiting: "bg-faint/50",
+}
+
+export function sourceWords(source: SourceState): string {
+  return adminHealthCopy.states[source.state === "unreachable" ? source.reason : source.state]
 }
 
 export type IssueLinks = ReadonlyMap<string, string>
@@ -74,7 +89,7 @@ export function AdminServicePanel<Data>({
       tag={spoken}
       link={live?.link}
     >
-      <div className={height} data-service={name}>
+      <div tabIndex={-1} className={cn(height, "outline-none")} data-service={name}>
         {source.state === "live" ? (
           children(source.data)
         ) : source.state === "off" ? (
@@ -84,9 +99,21 @@ export function AdminServicePanel<Data>({
         ) : (
           <>
             <p role="status" className={adminText.dense}>
-              {adminUnreachable(spoken)}
+              {source.state === "unreachable"
+                ? `${adminFault(name, source.reason)} ${adminLastWorked(source.worked)}`
+                : adminUnanswered(name)}
             </p>
-            <Button type="button" variant="outline" size="sm" className="mt-3" onClick={again}>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="mt-3"
+              aria-label={adminTryAgain(name)}
+              onClick={(event) => {
+                event.currentTarget.closest<HTMLElement>("[data-service]")?.focus()
+                again()
+              }}
+            >
               {adminCopy.tryAgain}
             </Button>
           </>
