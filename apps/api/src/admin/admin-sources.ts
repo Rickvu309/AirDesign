@@ -6,6 +6,7 @@ import type {
   AdminSentryIssues,
   AdminShipping,
   AdminSource,
+  AdminStorageData,
 } from "@airdesign/catalog"
 
 import {
@@ -145,6 +146,57 @@ export function posthogOverview(
         ? null
         : { name: text(top[0], "unknown").slice(0, 120), share: Math.min(1, whole(top[1]) / toolCalls) }
     return { data: { exports, toolCalls, topTool }, link: `${posthog?.host ?? ""}/project/${posthog?.project ?? ""}` }
+  })
+}
+
+const eventDays = 30
+const freeEvents = 2_000_000
+const shownEvents = 12
+
+export function posthogStorage(desk: SourceDesk): Promise<AdminSource<AdminStorageData>> {
+  const posthog = desk.settings.posthog
+  return kept(desk, "posthog:storage", posthog ? undefined : posthogNames, async () => {
+    const now = desk.now()
+    const values = { since: new Date(now - eventDays * 86_400_000).toISOString() }
+    const [readings, names] = await Promise.all([
+      hogql(
+        desk,
+        `select max(timestamp), argMax(toFloat(properties.database), timestamp), argMax(toFloat(properties.edits), timestamp),
+           argMax(toFloat(properties.layers), timestamp), argMax(toFloat(properties.originals), timestamp)
+         from events where event = 'space_used' and timestamp >= toDateTime({since})
+         group by toDate(toTimeZone(timestamp, 'UTC')) order by 1 limit 40`,
+        values,
+      ),
+      hogql(
+        desk,
+        `select event, count() from events
+         where timestamp >= toDateTime({since}) and event not in ('$exception', '$feature_flag_called')
+         group by event order by 2 desc limit 1000`,
+        values,
+      ),
+    ])
+    return {
+      data: {
+        at: new Date(now).toISOString(),
+        readings: readings.map(([at, database, edits, layers, originals]) => ({
+          at: iso(at),
+          database: whole(database),
+          edits: whole(edits),
+          layers: whole(layers),
+          originals: whole(originals),
+        })),
+        events: {
+          days: eventDays,
+          total: names.reduce((sum, [, sent]) => sum + whole(sent), 0),
+          free: freeEvents,
+          names: names.slice(0, shownEvents).map(([name, sent]) => ({
+            name: text(name, "unknown").slice(0, 200),
+            count: whole(sent),
+          })),
+        },
+      },
+      link: `${posthog?.host ?? ""}/project/${posthog?.project ?? ""}`,
+    }
   })
 }
 

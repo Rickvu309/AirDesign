@@ -4,6 +4,7 @@ import {
   type AdminPeople,
   type AdminPeriod,
   type AdminPersonView,
+  type AdminStorage,
 } from "@airdesign/catalog"
 import { Button } from "@/components/ui/button"
 import { PageToaster } from "@/components/ui/page-notice"
@@ -19,6 +20,7 @@ import { AdminPeopleView } from "./admin-people"
 import { AdminPeriodControl } from "./admin-period"
 import { AdminPersonPage } from "./admin-person"
 import type { OverviewServices, PersonServices } from "./admin-services"
+import { AdminStorageView, type StorageSignals } from "./admin-storage"
 
 type Asked<Data> = Data | "loading" | "failed"
 
@@ -31,6 +33,7 @@ export type AdminPageData =
     }
   | { readonly view: "people"; readonly people: Asked<AdminPeople> }
   | { readonly view: "health"; readonly health: Asked<AdminHealth>; readonly services: HealthServices }
+  | { readonly view: "storage"; readonly storage: Asked<AdminStorage>; readonly signals: StorageSignals }
   | { readonly view: "person"; readonly person: Asked<AdminPersonView>; readonly services: PersonServices }
 
 function Waiting() {
@@ -42,11 +45,11 @@ function Waiting() {
   )
 }
 
-function Failed({ again }: { again: () => void }) {
+function Failed({ words = adminCopy.pageFailed, again }: { words?: string; again: () => void }) {
   return (
     <div>
       <p role="alert" className={adminText.dense}>
-        {adminCopy.pageFailed}
+        {words}
       </p>
       <Button type="button" variant="outline" size="sm" className="mt-3" onClick={again}>
         {adminCopy.tryAgain}
@@ -123,6 +126,14 @@ export function AdminView({
           <Failed again={again} />
         ) : (
           <AdminHealthView data={page.health} services={page.services} database={database} />
+        )
+      ) : page.view === "storage" ? (
+        page.storage === "loading" ? (
+          <Waiting />
+        ) : page.storage === "failed" ? (
+          <Failed words={adminCopy.storageFailed} again={again} />
+        ) : (
+          <AdminStorageView data={page.storage} signals={page.signals} navigate={navigate} />
         )
       ) : page.person === "loading" ? (
         <Waiting />

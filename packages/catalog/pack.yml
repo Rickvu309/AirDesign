@@ -7,5 +7,5 @@ public:
   - src/product-nouns.ts
   - src/testing/icon-corpus.ts
   - src/undo-copy.ts
-max_public_names: 310
-max_lines: 5180
+max_public_names: 325
+max_lines: 5300

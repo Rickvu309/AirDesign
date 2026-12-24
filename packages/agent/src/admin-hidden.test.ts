@@ -36,12 +36,13 @@ describe("the admin operation", () => {
   it("answers an admin's agent from the host, with the team hidden unless asked", async () => {
     const { call, asked } = agent(true)
     const answer = await call("execute", {
-      script: `[admin({ view: "overview" }), admin({ view: "person", email: "Ana@Example.com", hideTeam: false })]`,
+      script: `[admin({ view: "overview" }), admin({ view: "person", email: "Ana@Example.com", hideTeam: false }), admin({ view: "storage" })]`,
     })
-    expect(answer.fields.result).toEqual([overview, overview])
+    expect(answer.fields.result).toEqual([overview, overview, overview])
     expect(asked).toEqual([
       { view: "overview", days: 7, hideTeam: true },
       { view: "person", email: "ana@example.com", hideTeam: false },
+      { view: "storage", hideTeam: true },
     ])
   })
 

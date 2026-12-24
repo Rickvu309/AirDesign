@@ -239,6 +239,15 @@ export {
   type AdminHealthAnswer,
   type AdminHealthServices,
 } from "./admin-health.js"
+export {
+  adminStorageRoute,
+  readAdminStorage,
+  readStorageSignals,
+  type AdminStorage,
+  type AdminStorageAnswer,
+  type AdminStorageData,
+  type AdminStorageSignals,
+} from "./admin-storage.js"
 export { adminPaths } from "./admin-paths.js"
 export { adminDefaultPeriod, adminPeriods, type AdminPeriod } from "./admin-period.js"
 export {

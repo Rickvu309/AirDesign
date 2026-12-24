@@ -1,6 +1,6 @@
 ---
 name: admin
-description: "Run when an AirDesign admin asks how AirDesign is doing, whether it works right now or about one person."
+description: "Run when an AirDesign admin asks how AirDesign is doing, whether it works right now, what fills its storage or about one person."
 ---
 
 # Admin
@@ -13,13 +13,14 @@ const month = admin({ view: "overview", days: 30 })
 const people = admin({ view: "people" })
 const ana = admin({ view: "person", email: "ana@example.com" })
 const health = admin({ view: "health" })
-;[overview.people, month.figures.active, people.people.length, ana.person.decks, health.commit]
+const storage = admin({ view: "storage" })
+;[overview.people, month.figures.active, people.people.length, ana.person.decks, health.commit, storage.database]
 ```
 
-- `view`: `"overview"` for who needs a hand, totals, the period's `figures`, `bars` and `funnel`, feedback and the linked services; `"people"` for every person; `"person"` for one person's account, credits with their `creditHistory`, usage, activity and services; `"health"` for whether AirDesign works right now.
+- `view`: `"overview"` for who needs a hand, totals, the period's `figures`, `bars` and `funnel`, feedback and the linked services; `"people"` for every person; `"person"` for one person's account, credits with their `creditHistory`, usage, activity and services; `"health"` for whether AirDesign works right now; `"storage"` for the space AirDesign uses.
 - `email`: the person to read, with `view: "person"` only.
 - `days`: `7`, the default, `30` or `90`, with `view: "overview"` only.
-- `hideTeam`: `true`, the default, leaves the team out and counts them in `hidden`. Send `false` to count the team too. It changes nothing in `"health"`.
+- `hideTeam`: `true`, the default, leaves the team out and counts them in `hidden`. Send `false` to count the team too. It changes nothing in `"health"` or `"storage"`.
 
 It answers counts and dates, never a deck's words or pictures. Money, such as `airaCost` and the `week` allowance, is in nanodollars: divide by 1,000,000,000 for dollars. A linked service answers `state` `"live"` with `data`, `"off"` with the `settings` it needs, or `"unreachable"`. An unreachable one says why in `reason`: its key was `"refused"`, it was too `"slow"`, it `"limited"` how often we ask, its answer was `"unexpected"`, or it was `"down"`. `worked` is when it last answered, or `null` when it has not since the server started.
 
@@ -56,6 +57,16 @@ Each of `people` holds one `stage`, and so does `person` in one person's view:
 - `posthog`: `days` holds each UTC day's `longest` server pause in milliseconds, or `null` when nothing was reported, and how many were `held` past 2 seconds. `pauses` names the longest of those and the `route` and `tool` running then. Everyone waits while the server pauses.
 - `github`: `live` is the deploy of this version, or `null` when GitHub has none, and `newest` the last one started. A `newest` whose `state` is `"failed"` never replaced `live`.
 - `intercom` and `linear`: only whether they answer.
+
+## Storage
+
+`admin({ view: "storage" })` answers sizes in bytes. It counts everyone, the team too, and keeps one count for 15 minutes: `at` says when it was counted and `took` how many milliseconds that needed.
+
+- `database`: the whole database. `tables`: each table with its `rows`, about, and `bytes`, largest first.
+- `history`: the edits, with `past` for those older than undo reaches. `pictures`: rows that hold a picture as text, in `layers` and in `history`.
+- `originals`: uploaded files, kept outside the database, with `unused` for those no layer shows. Undo may still need them, so never call them safe to delete.
+- `people`: the 20 accounts that store most.
+- `posthog`: with `state` `"live"`, `data.at` says when it was read, and `data.readings` holds one stored reading a day, for up to 30 days, to compare `database` with. It has no day before today when none is stored yet. `data.events` covers the last 30 days: `names` holds only the 12 most sent, `total` counts every event, and `free` is the allowance for a month.
 
 ## Credits
 

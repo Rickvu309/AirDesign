@@ -5,8 +5,10 @@ import type {
   AdminPeople,
   AdminPerson,
   AdminPersonView,
+  AdminStorage,
 } from "@airdesign/catalog"
 import type { AdminCreditDesk } from "./admin-load"
+import type { StorageSignals } from "./admin-storage"
 import type { AdminService, OverviewServices, PersonServices } from "./admin-services"
 
 const sentryLink = "https://sentry.example.com/issues/"
@@ -437,6 +439,79 @@ export const samplePersonCredited: AdminPersonView = {
   credits: 1000,
   creditHistory: sampleCreditHistory,
 }
+
+const table = (schema: string, name: string, rows: number, bytes: number) => ({
+  name: `${schema}.${name}`,
+  rows,
+  bytes,
+})
+
+export const sampleStorage: AdminStorage = {
+  at: "2026-12-23T03:34:00Z",
+  took: 840,
+  database: 349_000_000,
+  tables: [
+    table("deck", "doom_edit", 13_940, 243_000_000),
+    table("deck", "doom_node", 48_210, 61_400_000),
+    table("deck", "template", 64, 14_200_000),
+    table("session", "aira_turn", 1_004, 6_100_000),
+    table("deck", "doom", 212, 3_300_000),
+    table("session", "caller_log", 9_120, 2_800_000),
+    table("deck", "media", 381, 420_000),
+    table("session", "oauth_token", 940, 390_000),
+    table("session", "account", 15, 98_000),
+    table("session", "oauth_client", 122, 90_000),
+    table("session", "feedback", 20, 81_000),
+    table("deck", "deck_share", 44, 64_000),
+    table("session", "credits", 15, 32_000),
+  ],
+  history: { rows: 13_940, bytes: 236_000_000, past: { rows: 9_870, bytes: 182_000_000 } },
+  pictures: { layers: { rows: 31, bytes: 18_200_000 }, history: { rows: 402, bytes: 151_000_000 } },
+  originals: { files: 381, bytes: 149_000_000, unused: { files: 46, bytes: 12_600_000 } },
+  people: [
+    { email: "kai@example.com", name: "Kai Lind", team: true, bytes: 188_000_000 },
+    { email: "ana@example.com", name: "Ana Ruiz", team: false, bytes: 96_400_000 },
+    { email: "sam@example.com", name: "Sam Okafor", team: false, bytes: 41_700_000 },
+    { email: "ben@example.com", name: "Ben Ito", team: false, bytes: 22_900_000 },
+    { email: "mia@example.com", name: "Mia Chen", team: false, bytes: 4_100_000 },
+    { email: "noname@example.com", name: "", team: false, bytes: 37_000 },
+  ],
+}
+
+const sampleReadings = [98, 104, 111, 119, 131, 146, 168, 205, 241, 268, 297, 318, 336].map((database, at) => ({
+  at: new Date(Date.UTC(2026, 11, 10 + at, 9)).toISOString(),
+  database: database * 1_000_000,
+  edits: Math.round((database - 82) * 920_000),
+  layers: 52_000_000,
+  originals: 120_000_000 + at * 2_000_000,
+}))
+
+export const sampleStorageSignals: StorageSignals = served({
+  state: "live",
+  link: "https://posthog.example.com/project/1",
+  data: {
+    at: "2026-12-23T03:34:00Z",
+    readings: sampleReadings,
+    events: {
+      days: 30,
+      total: 54_210,
+      free: 2_000_000,
+      names: [
+        { name: "thread_delay", count: 19_335 },
+        { name: "$mcp_tools_list", count: 13_871 },
+        { name: "mcp_tool_called", count: 9_123 },
+        { name: "$mcp_tool_call", count: 4_481 },
+        { name: "$mcp_resources_list", count: 3_233 },
+        { name: "$mcp_initialize", count: 1_429 },
+      ],
+    },
+  },
+})
+
+export const sampleStorageSignalsFirst: StorageSignals = served({
+  state: "live",
+  data: { at: "2026-12-23T03:34:00Z", readings: [], events: { days: 30, total: 0, free: 2_000_000, names: [] } },
+})
 
 export const sampleDesk: AdminCreditDesk = {
   once: () => "sample",

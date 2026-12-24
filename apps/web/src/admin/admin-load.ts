@@ -7,9 +7,12 @@ import {
   readAdminPeople,
   readAdminPerson,
   readHealthService,
+  readAdminStorage,
   readOverviewService,
   readPersonService,
+  readStorageSignals,
   adminServiceRoute,
+  adminStorageRoute,
   type AdminCredits,
   type AdminHealth,
   type AdminHealthServices,
@@ -19,6 +22,8 @@ import {
   type AdminPeriod,
   type AdminPersonServices,
   type AdminPersonView,
+  type AdminStorage,
+  type AdminStorageSignals,
 } from "@airdesign/catalog"
 
 export type AdminCreditResult =
@@ -45,6 +50,8 @@ export type AdminLoader = AdminCreditDesk & {
   readonly healthService: <Name extends keyof AdminHealthServices>(
     service: Name,
   ) => Promise<AdminHealthServices[Name] | undefined>
+  readonly storage: () => Promise<AdminStorage | undefined>
+  readonly storageSignals: () => Promise<AdminStorageSignals | undefined>
   readonly service: <Name extends keyof AdminOverviewServices>(
     service: Name,
     hideTeam: boolean,
@@ -112,6 +119,9 @@ export function adminLoader(send: typeof fetch = fetch, random: () => number = M
     health: () => post(adminRoutes.health.path, {}, readAdminHealth, send),
     healthService: (service) =>
       post(adminServiceRoute.path, { service, view: "health" }, (raw) => readHealthService(service, raw), send),
+    storage: () => post(adminStorageRoute.path, { hideTeam: false }, readAdminStorage, send),
+    storageSignals: () =>
+      post(adminServiceRoute.path, { service: "storage", hideTeam: false }, readStorageSignals, send),
     service: (service, hideTeam, days) =>
       post(adminServiceRoute.path, { service, hideTeam, days }, (raw) => readOverviewService(service, raw), send),
     personService: (service, hideTeam, email) =>

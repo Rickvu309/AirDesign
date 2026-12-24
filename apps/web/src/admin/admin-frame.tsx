@@ -1,5 +1,5 @@
 import { adminPaths, adminSources } from "@airdesign/catalog"
-import { Activity, LayoutGrid, Users } from "lucide-react"
+import { Activity, HardDrive, LayoutGrid, Users } from "lucide-react"
 import type { ReactNode } from "react"
 import { AirdesignMark } from "@/components/ui/airdesign-mark"
 import { adminCopy } from "@/copy/admin-copy"
@@ -23,7 +23,7 @@ export function AdminFrame({
   database: Database["state"]
   services: OverviewServices
   viewer: string | null
-  active: "overview" | "people" | "health"
+  active: "overview" | "people" | "health" | "storage"
   navigate: AdminNavigate
   children: ReactNode
 }) {
@@ -39,6 +39,7 @@ export function AdminFrame({
     { id: "overview", href: adminPaths.overview, label: adminCopy.overview, icon: LayoutGrid, count: undefined },
     { id: "people", href: adminPaths.people, label: adminCopy.people, icon: Users, count: people },
     { id: "health", href: adminPaths.health, label: adminHealthCopy.health, icon: Activity, count: undefined },
+    { id: "storage", href: adminPaths.storage, label: adminCopy.storage, icon: HardDrive, count: undefined },
   ] as const
   return (
     <div className="flex min-h-dvh bg-canvas max-md:flex-col">
