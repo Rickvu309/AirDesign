@@ -48,9 +48,9 @@ Sign-in yes: the route answers 401 without the editor's session cookie or an age
 | POST | admin | admin session | `/admin/data/add-credits` |
 | POST | admin | admin session | `/admin/data/take-back` |
 | POST | admin | admin session | `/admin/data/handle-feedback` |
-| POST | OAuth client | no | `/oauth/register` |
 | POST | our page | yes | `/oauth/client` |
 | POST | our page | yes | `/oauth/approve` |
+| POST | OAuth client | no | `/oauth/register` |
 | POST | OAuth client | no | `/oauth/token` |
 | POST | OAuth client | no | `/oauth/revoke` |
 | POST | our page | no | `/sign-in/email` |
