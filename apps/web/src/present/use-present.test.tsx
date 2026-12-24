@@ -102,3 +102,25 @@ it("still advances on click while a delay is waiting", async () => {
   })
   expect(held.current?.show?.at).toBe(1)
 })
+
+it("leaves fullscreen when Escape ends the show before the browser has entered it", async () => {
+  const root = openPage()
+  let full: Element | null = null
+  let entered = (): void => undefined
+  Object.defineProperty(document, "fullscreenElement", { get: () => full })
+  document.documentElement.requestFullscreen = () =>
+    new Promise<void>((resolve) => {
+      entered = () => {
+        full = document.documentElement
+        resolve()
+      }
+    })
+  document.exitFullscreen = async () => {
+    full = null
+  }
+  await start(root, deckOf([still(null), still(null)]))
+  await act(async () => held.current?.step("stop"))
+  expect(held.current?.show).toBeNull()
+  await act(async () => entered())
+  expect(document.fullscreenElement).toBeNull()
+})
