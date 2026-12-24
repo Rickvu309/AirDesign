@@ -107,6 +107,8 @@ export function faultsOf(scenario, result, S, pairing) {
       faults.push(`the undo left the card where it was nudged (box ${JSON.stringify(S.doom.propOf(lifted, "box"))})`)
     if (each.linked === true && S.blocks.blockRoots(result.end.fold).length === 0)
       faults.push("the block lost its link")
+    const off = each.drawn === true ? S.numbers.numbersOff(result.end.fold).off : undefined
+    if (off !== undefined) faults.push(`a label disagrees with its data: ${off}`)
     const refused = (result.log ?? []).filter((line) => line.includes("(refused:"))
     if (each.landed === true && refused.length > 0) faults.push(`a step was refused: ${refused[0]}`)
   }

@@ -2,7 +2,8 @@ import * as doom from "@airdesign/doom"
 import { variablesOf } from "@airdesign/taste"
 import { nextAt } from "./blocks.js"
 import type { Ledger } from "./ledger.js"
-import { cell, handLost, isShown, unbound, changedFields, type Landing, type Miss, type Finding } from "./rules.js"
+import { cell, handLost, isShown, changedFields, type Landing, type Miss, type Finding } from "./rules.js"
+import { unbound } from "./bindings-kept.js"
 
 function landingKind(ledger: Ledger, edit: doom.Edit): Landing["kind"] {
   if (ledger.undos.has(edit.once) || edit.runUndo !== undefined) return "undo"

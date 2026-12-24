@@ -76,6 +76,8 @@ async function replay(route: readonly Edge[]) {
   let undone = false
   let out = false
   let real = false
+  let gone = false
+  let spent = false
   for (const { action } of route) {
     if (action === "Change") {
       await person.catchUp()
@@ -103,6 +105,20 @@ async function replay(route: readonly Edge[]) {
       expect(other.push([{ node: label, prop: "box", value: box(0, 140) }]).ok).toBe(true)
       expect(await other.sync()).toEqual({ ok: true })
       real = true
+    } else if (action === "OtherDeletes") {
+      await other.catchUp()
+      expect(other.push([{ node: root, prop: "parent", value: null }]).ok).toBe(true)
+      expect(await other.sync()).toEqual({ ok: true })
+      gone = true
+    } else if (action === "OtherRestores") {
+      await other.catchUp()
+      expect(other.undo().ok).toBe(true)
+      expect(await other.sync()).toEqual({ ok: true })
+      gone = false
+    } else if (action === "UndoWhileDeleted") {
+      await person.catchUp()
+      expect(person.undo()).toEqual({ ok: false, reason: "changed" })
+      spent = true
     } else if (action === "Undo") {
       await person.catchUp()
       expect(person.undo().ok).toBe(true)
@@ -120,6 +136,8 @@ async function replay(route: readonly Edge[]) {
     undone,
     out,
     real,
+    gone,
+    spent,
   }
 }
 

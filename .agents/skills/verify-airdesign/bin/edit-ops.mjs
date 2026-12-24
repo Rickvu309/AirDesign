@@ -50,6 +50,12 @@ const person = {
   },
   delete: (tab, world) =>
     pushed(tab.deck.push(each(world, named(tab.code, "card")).map((node) => ({ node, prop: "parent", value: null })))),
+  deleteBlock: (tab) => {
+    const root = blockRoot(tab.code, tab.deck.view())
+    return root === undefined
+      ? { ok: false, why: "no block" }
+      : pushed(tab.deck.push([{ node: root, prop: "parent", value: null }]))
+  },
   deleteFrame: (tab, world) =>
     pushed(
       tab.deck.push([

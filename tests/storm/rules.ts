@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { fieldOf, followingLook } from "./look-followed.js"
+import { followingLook } from "./look-followed.js"
 import { cellsOf } from "./value-cells.js"
 import { changedAfter, detachedSince, heldByBlock, keptLink, parentId, type Theirs } from "./block-undo.js"
 import { placedOf, plain } from "./placed-of.js"
@@ -284,7 +284,25 @@ export function* runUnrestoredAll(
     }
   }
   const theirs: Theirs = (node, prop) => others.has(`${node}/${prop}`)
-  const whole = new Set([...stays.kept, ...stays.waiting])
+  const deletedChart = (node: doom.NodeId) =>
+    doom.propOf(pressed.nodes.get(node), "origin") !== undefined && doom.parentOf(pressed.nodes.get(node)) === null
+  const deletedData = [...first.values()].flatMap(({ cell: { node, key } }) =>
+    key === "origin" && deletedChart(node) ? [node] : [],
+  )
+  const wroteChart = new Set(
+    edits.flatMap(({ writes }) =>
+      writes.flatMap(({ node, prop }) => (prop === "origin" && deletedChart(node) ? [node] : [])),
+    ),
+  )
+  const kept = new Set(stays.kept)
+  const changedInside = [...others].some((name) =>
+    within(pressed, name.slice(0, name.lastIndexOf("/")) as doom.NodeId, kept),
+  )
+  if (!changedInside)
+    for (const node of stays.kept)
+      if (within(pressed, node, wroteChart))
+        yield { node, field: "parent", detail: `${node} named as staying is in a deleted chart nobody else changed` }
+  const whole = new Set([...stays.kept, ...stays.waiting, ...deletedData])
   const left = new Set(stays.left)
   const made = new Set(
     [...first.values()].flatMap(({ cell }) =>
@@ -393,7 +411,7 @@ const lostField = (fold: doom.Doom, write: Hand) =>
     ? "parent"
     : keyed(write.prop, picked(write, write.value), picked(write, valueOf(fold, write.node, write.prop)))
 
-const shown = (value: unknown) => JSON.stringify(value) ?? "nothing"
+export const shown = (value: unknown) => JSON.stringify(value) ?? "nothing"
 
 export function handLost(hand: readonly Hand[], after: doom.Doom): Lost | undefined {
   const write = hand.find((each) => missed(after, each))
@@ -437,31 +455,4 @@ export function handOverwritten(
       )
       .join("; "),
   }
-}
-
-type Bindings = Readonly<Record<string, string>>
-
-export function unbound(
-  before: doom.Doom,
-  after: doom.Doom,
-  nodes: Iterable<doom.NodeId>,
-  hand: ReadonlySet<string>,
-  drawn: (node: doom.NodeId) => Bindings | undefined,
-): Miss | undefined {
-  for (const node of nodes) {
-    if (!isShown(after, node)) continue
-    const was: Bindings = doom.propOf(before.nodes.get(node), "bound") ?? {}
-    const now: Bindings = doom.propOf(after.nodes.get(node), "bound") ?? {}
-    const wanted = drawn(node)
-    for (const [field, name] of Object.entries(was)) {
-      if (now[field] !== undefined || hand.has(cell(node, field.split(".")[0]!))) continue
-      if (wanted !== undefined && wanted[field] === undefined) continue
-      return {
-        node,
-        field,
-        detail: `${node} (${String(doom.propOf(after.nodes.get(node), "name"))}) ${field} was bound to ${name}, now ${shown(fieldOf(after.nodes.get(node), field))} and unbound`,
-      }
-    }
-  }
-  return undefined
 }

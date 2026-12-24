@@ -10,14 +10,20 @@
     {
       "file": "packages/doom/src/history/undo-keeps-link.ts",
       "names": ["keepsLink"],
-      "digest": "584f659789c3",
-      "blob": "f4cce15852427410b22aa78b1cb996a97f7cef92"
+      "digest": "e5168417efb7",
+      "blob": "817f561f2e9087a7503223af6dc80f1b25143066"
+    },
+    {
+      "file": "packages/doom/src/history/standing-layers.ts",
+      "names": ["onStandingLayers"],
+      "digest": "dc53c9582729",
+      "blob": "2ae67e1e791676ff9da96ff4e384f0006dc1eb1e"
     },
     {
       "file": "packages/doom/src/model/linked-block.ts",
       "names": ["completedEdit", "detachingWrites"],
       "digest": "037c7bbaf2ff",
-      "blob": "103e6768dfb0079587021c69cdf4bc9b91772375"
+      "blob": "39662114a48f07531370a36968f7c982e8c235b6"
     }
   ]
 }
