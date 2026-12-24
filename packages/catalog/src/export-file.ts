@@ -1,4 +1,4 @@
-import type { Product } from "@airdesign/doom"
+import type { Product, ProductSize } from "@airdesign/doom"
 
 import { productNouns } from "./product-nouns.js"
 
@@ -16,14 +16,18 @@ const trailing = /(?<![. ])[. ]+$/
 const canvasArea = 16_777_216
 const canvasSide = 16_384
 
+const printSharpness = 2
+const screenSharpness = { deck: 2, page: 1 } as const satisfies Readonly<Record<Product, number>>
+
 export function exportBaseName(name: string, product: Product): string {
   const spaced = name.replace(unsafe, " ").replace(/\s+/g, " ").trim()
   const kept = [...spaced].slice(0, nameLimit).join("").replace(trailing, "")
   return kept === "" ? `Blank ${productNouns[product].file.one}` : kept
 }
 
-export function pngSize(size: SlideSize): SlideSize {
-  const scale = Math.min(2, Math.sqrt(canvasArea / (size.w * size.h)), canvasSide / size.w, canvasSide / size.h)
+export function pngSize(size: ProductSize, paper: SlideSize | undefined): SlideSize {
+  const sharpest = paper === undefined ? screenSharpness[size.product] : printSharpness
+  const scale = Math.min(sharpest, Math.sqrt(canvasArea / (size.w * size.h)), canvasSide / size.w, canvasSide / size.h)
   const w = Math.floor(size.w * scale)
   return { w, h: Math.ceil((w * size.h) / size.w) }
 }

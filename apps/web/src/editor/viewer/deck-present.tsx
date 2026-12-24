@@ -51,8 +51,8 @@ export function DeckPresentLayer({
         const shown = slides[index]
         return shown === undefined ? null : <Thumb view={view} slide={shown} width={width} assetUrl={assetUrl} />
       }}
-      onFollow={(point) => {
-        const link = linkAt(view, point)
+      onFollow={({ x, y, show }) => {
+        const link = linkAt(view, { x, y, slide: show.querySelector("[data-present-slide]") })
         return link !== undefined && followLink(link, slides, present.go)
       }}
       shownOf={(index) => {

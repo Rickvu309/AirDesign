@@ -44,7 +44,7 @@ export function fitWidth(room: SlideSize, slide: SlideSize): number {
 }
 
 export function notesWidth(room: SlideSize, painted: SlideSize): number {
-  return Math.min(room.width, Math.max(painted.width, fitWidth(room, painted), room.height))
+  return Math.min(room.width, Math.max(painted.width, fitWidth(room, painted)))
 }
 
 export type ZoomKey = "in" | "out" | "fit" | "selection" | "actual"

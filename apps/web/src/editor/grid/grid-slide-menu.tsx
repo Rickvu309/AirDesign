@@ -20,6 +20,7 @@ export function GridSlideMenu({
   readonly onOpen: (index: number) => void
 }) {
   const product = useOpenProduct()
+  const { onSkip } = strip
   return (
     <SlideMenu
       open
@@ -32,7 +33,7 @@ export function GridSlideMenu({
       }}
       onChoose={(change) => actions.act(change, menu.index)}
       skipped={strip.skipped[menu.index] === true}
-      onSkip={(skipped) => strip.onSkip(actions.menuHeld, skipped)}
+      onSkip={onSkip === undefined ? undefined : (skipped) => onSkip(actions.menuHeld, skipped)}
       set={actions.menuSet}
       onOpen={() => onOpen(menu.index)}
     >

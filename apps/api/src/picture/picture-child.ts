@@ -111,7 +111,7 @@ async function resolved(fold: doom.Doom, slides: readonly doom.NodeId[]) {
   return measured === "fonts" ? "fonts" : nodes
 }
 
-async function pdfOf(fold: doom.Doom, input: Pick<PdfInput, "title" | "slides" | "link">) {
+async function pdfOf(fold: doom.Doom, input: Pick<PdfInput, "title" | "slides" | "link" | "paper">) {
   const { subsetter } = await loaded()
   return writePdf({
     ...input,
@@ -181,13 +181,14 @@ type Built = {
   readonly product: doom.Product
   readonly slides: readonly PptxSlide[]
   readonly pdf: Pick<PdfInput, "title" | "slides" | "link">
+  readonly paper: PdfInput["paper"]
   readonly numbers: readonly number[]
   readonly count: number
 }
 
-async function pngFile({ fold, deck, product, pdf, numbers, count }: Built): Promise<Made> {
+async function pngFile({ fold, deck, product, pdf, paper, numbers, count }: Built): Promise<Made> {
   const { size } = doom.deckOf(fold)
-  const { w, h } = pngSize(size)
+  const { w, h } = pngSize(size, paper)
   const pngs = await drawn(
     await pdfOf(fold, pdf),
     size,
@@ -202,9 +203,9 @@ async function pngFile({ fold, deck, product, pdf, numbers, count }: Built): Pro
 }
 
 const files: Readonly<Record<ExportFormat, (built: Built) => Promise<Made>>> = {
-  pdf: async ({ fold, deck, product, pdf }) => ({
+  pdf: async ({ fold, deck, product, pdf, paper }) => ({
     file: `${exportBaseName(deck, product)}.pdf`,
-    bytes: await pdfOf(fold, pdf),
+    bytes: await pdfOf(fold, { ...pdf, paper }),
   }),
   png: pngFile,
   pptx: async ({ fold, deck, product, slides }) => ({
@@ -232,7 +233,16 @@ async function exported(job: ExportJob): Promise<Made> {
     slides: painted.map((slide, at) => ({ ...slide, name: fold.nodes.get(slide.id)?.name || String(numbers[at]) })),
     link: (node: string) => doom.propOf(fold.nodes.get(node as doom.NodeId), "link"),
   }
-  return files[job.format]({ fold, deck, product, slides: painted, pdf, numbers, count: all.length })
+  return files[job.format]({
+    fold,
+    deck,
+    product,
+    slides: painted,
+    pdf,
+    paper: job.paper,
+    numbers,
+    count: all.length,
+  })
 }
 
 const sheetLook = { area: 90_000, columns: 5, gap: 24, band: 36, numbers: 22, qualities: [80, 65, 50] } as const

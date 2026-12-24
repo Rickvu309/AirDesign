@@ -1,3 +1,4 @@
+import { productDefaults } from "@airdesign/catalog"
 import { IconPreview } from "@airdesign/render"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -73,8 +74,9 @@ const deckGroup: Group = {
     exports
       .filter(
         (each) =>
-          words === "" ||
-          `${editorFileCopy[product].fileGroup} ${each.label} ${each.words}`.toLowerCase().includes(words),
+          productDefaults[product].outputs.includes(each.format) &&
+          (words === "" ||
+            `${editorFileCopy[product].fileGroup} ${each.label} ${each.words}`.toLowerCase().includes(words)),
       )
       .map(({ key, format, label, glyph }) => ({
         key,

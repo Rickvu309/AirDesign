@@ -14,16 +14,8 @@ import {
   type NotesSample,
 } from "./notes-height"
 
-export function NotesBar({
-  text,
-  onEdit,
-  startsOpen,
-}: {
-  readonly text: string
-  readonly onEdit?: (text: string) => void
-  readonly startsOpen: boolean
-}) {
-  const [open, setOpen] = useState(startsOpen)
+export function NotesBar({ text, onEdit }: { readonly text: string; readonly onEdit?: (text: string) => void }) {
+  const [open, setOpen] = useState(true)
   const [height, setHeight] = useState(notesMinimum)
   const [maximum, setMaximum] = useState(Number.MAX_SAFE_INTEGER)
   const settle = useRef<ReturnType<typeof setTimeout> | null>(null)

@@ -1,11 +1,19 @@
-import { createHash } from "node:crypto"
-import { deckRoutes, presentFoldPath, presentMediaPath, presentRoutes, shareRoutes } from "@airdesign/catalog"
+import { createHash, randomBytes } from "node:crypto"
+import {
+  deckRoutes,
+  doomRoutes,
+  presentFoldPath,
+  presentMediaPath,
+  presentRoutes,
+  shareRoutes,
+} from "@airdesign/catalog"
 import { orderKeyBetween } from "@airdesign/doom"
+import { Client } from "pg"
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest"
 
 import { openSql } from "./doom/doom-deck.js"
 import { startIds } from "./doom/doom-start.js"
-import { ask } from "./testing/harness.js"
+import { ask, postgresInfo } from "./testing/harness.js"
 import { type Answer, type Person, type SharingStack, sharingStack, words } from "./testing/sharing-stack.js"
 
 let stack: SharingStack
@@ -67,6 +75,31 @@ describe("a present link", () => {
     expect(second).not.toBe(first)
     expect((await watch(first)).status).toBe(404)
     expect((await watch(second)).status).toBe(200)
+  })
+
+  it("never turns on for a page, and turning it off there is harmless", async () => {
+    const deck = `page${randomBytes(6).toString("hex")}`
+    expect(await stack.post(doomRoutes.create.path, { deck, product: "page" }, owner)).toMatchObject({ ok: true })
+    const refused = await link(deck, true)
+    expect(refused).toEqual({ ok: false, refusal: "field" })
+    expect(presentRoutes.link.result(refused)).toEqual({ ok: false, refusal: "field" })
+    expect(await link(deck, true, editor)).toEqual({ ok: false, refusal: "owner" })
+    expect((await people(deck, owner)).present).toBeNull()
+    expect(await link(deck, false)).toEqual({ ok: true, deck, token: null })
+  })
+
+  it("shows nothing for a token that is already on a page", async () => {
+    const deck = await fourSlides()
+    const token = await tokenOf(deck)
+    expect((await watch(token)).status).toBe(200)
+    const db = new Client({ connectionString: (await postgresInfo()).admin })
+    await db.connect()
+    try {
+      await db.query("update deck.doom set product = 'page' where id = $1", [deck])
+    } finally {
+      await db.end()
+    }
+    expect((await watch(token)).status).toBe(404)
   })
 
   it("mints one token when two copies race", async () => {

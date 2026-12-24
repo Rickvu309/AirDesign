@@ -13,6 +13,7 @@ export type ExportJob = {
   readonly id: number
   readonly fold?: unknown
   readonly format: ExportFormat
+  readonly paper?: { readonly w: number; readonly h: number } | undefined
   readonly slides: readonly string[]
 }
 

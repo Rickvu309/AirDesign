@@ -1,10 +1,21 @@
 import { describe, expect, it } from "vitest"
-import { chosenSlides, choiceProblem, firstChoice, problemOn } from "./export-choice"
+import { chosenSlides, choiceProblem, firstChoice, offeredChoice, problemOn } from "./export-choice"
 
 describe("export choice", () => {
   it("starts on PDF with every slide and the whole deck as the range", () => {
     expect(firstChoice(12)).toEqual({ format: "pdf", slides: "all", from: "1", to: "12" })
     expect(firstChoice(12, "png").format).toBe("png")
+  })
+
+  it("keeps a format the file offers, and falls back to PDF for one it does not", () => {
+    const choice = (format: "pdf" | "png" | "pptx") => ({ ...firstChoice(12, format), slides: "current" }) as const
+    const formats = ["pdf", "png", "pptx"] as const
+    expect(formats.map((format) => offeredChoice(choice(format), "deck"))).toEqual(formats.map(choice))
+    expect(formats.map((format) => offeredChoice(choice(format), "page"))).toEqual([
+      choice("pdf"),
+      choice("png"),
+      choice("pdf"),
+    ])
   })
 
   it("chooses every slide in deck order", () => {

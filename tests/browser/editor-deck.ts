@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto"
 import { expect, type BrowserContext, type Page } from "@playwright/test"
 import { orderKeyBetween, type OrderKey } from "../../packages/doom/src/index.ts"
 import * as doom from "../../packages/doom/src/index.ts"
@@ -39,6 +40,21 @@ export async function openEditor(
   const slide = [...(fold?.nodes.values() ?? [])].find((node) => node.type === "slide")
   if (slide === undefined) throw new Error("no slide")
   return { deck, cookie, slide: slide.id, page }
+}
+
+export async function openPageFile(page: Page, context: BrowserContext, stack: Stack, format: string) {
+  const { doomRoutes } = await catalog()
+  const cookie = await stack.signIn()
+  await signInBrowser(context, cookie)
+  await forward(page, stack)
+  const deck = `page${randomBytes(6).toString("hex")}`
+  expect((await stack.post(doomRoutes.create.path, { deck, product: "page", format }, cookie)).json.ok).toBe(true)
+  await page.goto(`/s/${deck}`)
+  await page.locator("[data-editor-ready]").waitFor()
+  const fold = doom.readFold((await stack.post(doomRoutes.open.path, { deck }, cookie)).json.fold)
+  const slide = fold === undefined ? undefined : doom.slidesOf(fold)[0]
+  if (fold === undefined || slide === undefined) throw new Error("no page")
+  return { deck, cookie, slide: slide.id, page, theme: doom.deckOf(fold).theme }
 }
 
 type Made = {

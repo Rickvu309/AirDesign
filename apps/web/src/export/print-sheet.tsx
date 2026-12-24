@@ -7,7 +7,7 @@ import { createPortal } from "react-dom"
 import { propOf } from "@airdesign/doom"
 import { downloadPptx, sheetPictures } from "@/export/pptx-media"
 import { linkHref, pageAnchor } from "@/export/print-links"
-import { pageRule, printHeight, printWidth } from "@/export/print-page"
+import { printPage } from "@/export/print-page"
 
 type AssetUrl = (asset: string) => string | undefined
 type Painted = { readonly nodes: readonly doom.Resolved[]; readonly background: readonly doom.ResolvedPaint[] }
@@ -83,20 +83,17 @@ function PrintSlide({
 }) {
   const { nodes, background, ready, fontsReady } = useDoomSlide(view, slide, 2)
   const { size } = doom.deckOf(view)
+  const { w, h, paintWidth } = printPage(size)
   useEffect(() => {
     if (ready && fontsReady && nodes !== null) onPainted(slide, { nodes, background })
   }, [ready, fontsReady, nodes, background, slide, onPainted])
   return (
-    <div
-      id={pageAnchor(slide)}
-      data-print-page={slide}
-      style={{ position: "relative", width: printWidth, height: printHeight(size) }}
-    >
+    <div id={pageAnchor(slide)} data-print-page={slide} style={{ position: "relative", width: w, height: h }}>
       <SlidePaint
         nodes={nodes ?? []}
         background={background}
         size={size}
-        width={printWidth}
+        width={paintWidth}
         assetUrl={assetUrl}
         iconsReady={ready}
       />
@@ -277,7 +274,7 @@ export function PrintSheet({
 
   return createPortal(
     <div ref={sheet} data-print-sheet="" aria-hidden="true" inert>
-      <style>{pageRule(doom.deckOf(view).size)}</style>
+      <style>{printPage(doom.deckOf(view).size).rule}</style>
       {fontsReady &&
         slides.map((slide) => (
           <PrintSlide

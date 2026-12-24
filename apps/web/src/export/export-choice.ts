@@ -1,4 +1,4 @@
-import type { ExportFormat } from "@airdesign/catalog"
+import { productDefaults, type ExportFormat } from "@airdesign/catalog"
 import { exportCopy, exportFileCopy } from "@/copy/export-copy"
 import { slideIndexOf } from "@/lib/slide-numbering"
 import type { Product } from "@airdesign/doom"
@@ -14,6 +14,10 @@ export type ExportChoice = {
 
 export function firstChoice(count: number, format: ExportFormat = "pdf"): ExportChoice {
   return { format, slides: "all", from: "1", to: String(count) }
+}
+
+export function offeredChoice(choice: ExportChoice, product: Product): ExportChoice {
+  return productDefaults[product].outputs.includes(choice.format) ? choice : { ...choice, format: "pdf" }
 }
 
 function slideAt(text: string, count: number): number | null {

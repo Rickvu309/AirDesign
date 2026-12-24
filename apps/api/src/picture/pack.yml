@@ -2,6 +2,7 @@ layer: feature
 dependencies:
   - packages/doom#runtime
   - packages/doom#testing
+  - packages/taste#runtime
   - apps/api/src/platform
 public:
   - server-pictures.ts

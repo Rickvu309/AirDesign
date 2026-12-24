@@ -28,6 +28,26 @@ describe("writePdf", () => {
     expect(pages).toEqual([0, 1, 2])
   })
 
+  it("fills a sheet of paper exactly, and its links follow the drawing", async () => {
+    const size = { w: 1414, h: 2000 }
+    const whole = node("site", { box: box(0, 0, size.w, size.h), fills: [solid(redHex)] })
+    const corner = node("corner", { box: box(707, 1000, 707, 1000) })
+    const extra = { size, paper: { w: 210, h: 297 }, link: (id: string) => `https://example.com/${id}` }
+    const bytes = await writePdf(input([{ nodes: [whole, corner] }], extra))
+    const page = await (await openPdf(bytes)).getPage(1)
+    expect(page.view).toEqual([0, 0, 595.276, 841.89])
+    const links = (await page.getAnnotations()) as { rect: number[] }[]
+    expect(links.map(({ rect }) => rect)).toEqual([
+      [0, 0, 595.276, 841.89],
+      [297.638, 0, 595.276, 420.945],
+    ])
+    const { OPS } = await import("pdfjs-dist/legacy/build/pdf.mjs")
+    const { fnArray, argsArray } = await page.getOperatorList()
+    const [across, , , down] = argsArray[fnArray.indexOf(OPS.transform)] as number[]
+    expect(across! * size.w).toBeCloseTo(595.276, 2)
+    expect(-down! * size.h).toBeCloseTo(841.89, 2)
+  })
+
   it("links a whole layer to its web address or to another slide's page", async () => {
     const targets: Record<string, string> = {
       site: "https://example.com/a b",

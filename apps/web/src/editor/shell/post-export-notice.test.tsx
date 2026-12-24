@@ -14,8 +14,13 @@ const html = (count: number, making = false, size: Size = { w: 1920, h: 1080 }) 
     <PostExportNotice
       view={file.doom}
       slides={file.slides}
-      making={making}
-      onMakeTemplate={() => undefined}
+      nudge={{
+        headline: templateCopy.exportedNudgeHeadline,
+        action: templateCopy.makeTemplate,
+        busyAction: templateCopy.makingTemplate,
+        busy: making,
+        onAct: () => undefined,
+      }}
       onDismiss={() => undefined}
     />,
   )
@@ -40,6 +45,7 @@ it("says the PDF saved and offers Make template and Dismiss, without a body para
   expect(markup).toContain(`aria-label="${templateCopy.dismiss}"`)
   expect(markup).toContain(`<span>${templateCopy.makeTemplate}</span>`)
   expect(markup.match(/<p[ >]/g)).toHaveLength(1)
+  expect(markup.match(/<button/g)).toHaveLength(2)
   expect(markup).not.toContain("·")
 })
 

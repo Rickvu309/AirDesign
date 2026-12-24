@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url"
 
 import { readStoredPicture, screenshotBytes, type ExportFormat, type StoredPicture } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
+import { paperOf } from "@airdesign/taste"
 
 import type { FontSource } from "../platform/font-source.js"
 import type { Asked, FromPainter, Made, SheetJob, ToPainter } from "./picture-wire.js"
@@ -165,13 +166,14 @@ export class ServerPictures {
 
   exportDeck({ account, fold, format, slides, sources }: ExportRequest): Promise<ServerExport> {
     if (this.full(account)) return Promise.resolve({ failure: "busy" })
+    const paper = paperOf(doom.deckOf(fold).size)
     return new Promise((resolve) =>
       this.queue({
         account,
         fold,
         sources,
         ms: this.limits.ms + this.limits.exportMsPerSlide * slides.length,
-        job: (id, sent) => ({ export: { id, ...sent, format, slides } }),
+        job: (id, sent) => ({ export: { id, ...sent, format, slides, paper } }),
         done: (made) => resolve(exportMade(made)),
         halt: (why) => resolve(exportHalted(why)),
       }),

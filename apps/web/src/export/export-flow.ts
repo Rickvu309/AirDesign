@@ -3,10 +3,11 @@ import * as doom from "@airdesign/doom"
 import { fellBackFonts, retryFallenFonts } from "@airdesign/render"
 import { gestureFor } from "@/lib/gestures"
 import { useEffect, useRef, useState } from "react"
-import { chosenSlides, firstChoice, type ExportChoice } from "@/export/export-choice"
+import { chosenSlides, firstChoice, offeredChoice, type ExportChoice } from "@/export/export-choice"
 import { pagesToPrint } from "@/export/printed-slides"
 import { pngDownload, saveFile, slidePngs } from "@/export/slide-pngs"
 import type { LiveView } from "@/lib/doom-slice"
+import { useOpenProduct } from "@/lib/open-product"
 
 export type ExportTarget = {
   readonly name: string
@@ -31,36 +32,62 @@ export type ExportFlow = {
   readonly exported: boolean
   readonly dismissExported: () => void
   readonly tryAgain: () => void
+  readonly exportAgain: () => void
   readonly control: ReturnType<typeof useFlowState>
 }
 
 function useFlowState(target: ExportTarget, start: ExportStart | undefined) {
   const [open, setOpen] = useState(start === "choosing" || start === "share")
   const [tab, setTab] = useState<"share" | "export">(start === "choosing" ? "export" : "share")
-  const [choice, setChoice] = useState<ExportChoice>(() => firstChoice(target.slides.length))
+  const [kept, setChoice] = useState<ExportChoice>(() => firstChoice(target.slides.length))
+  const choice = offeredChoice(kept, useOpenProduct())
   const [printing, setPrinting] = useState<Printing | null>(null)
   const [failed, setFailed] = useState<ExportFlow["failed"]>(start === "failed" ? "paint" : false)
   const [exported, setExported] = useState(false)
   const runs = useRef(0)
+  const started = useRef<Printing | null>(null)
+  const finished = useRef<Printing | null>(null)
+  const repeating = useRef(false)
   const saving = useRef<AbortController | null>(null)
   useEffect(() => () => saving.current?.abort(), [])
 
-  function print(next: ExportChoice) {
-    const chosen = chosenSlides(next, target.slides.length, target.current)
+  function print() {
+    const chosen = chosenSlides(choice, target.slides.length, target.current)
     if (chosen === null) return
     const pages = pagesToPrint(
       target.slides,
       chosen,
       target.skipped,
-      next.slides === "current" || next.format === "pptx",
+      choice.slides === "current" || choice.format === "pptx",
     )
     if (pages === null) return
+    begin(pages, choice.format)
+  }
+
+  function printAgain() {
+    const last = finished.current
+    const left = last?.slides.filter((id) => target.slides.includes(id)) ?? []
+    if (last === null || left.length === 0) openDialog("export")
+    else {
+      begin(left, last.format)
+      repeating.current = true
+    }
+  }
+
+  function tryAgain() {
+    if (repeating.current) printAgain()
+    else print()
+  }
+
+  function begin(slides: readonly doom.NodeId[], format: ExportFormat) {
     runs.current += 1
+    repeating.current = false
     setFailed(false)
     retryFallenFonts(document)
-    const started = { view: target.live.view(), slides: pages, run: runs.current, format: next.format }
-    setPrinting(started)
-    if (next.format === "png") void savePng(started)
+    const next = { view: target.live.view(), slides, run: runs.current, format }
+    started.current = next
+    setPrinting(next)
+    if (format === "png") void savePng(next)
   }
 
   async function savePng({ view, slides, run }: Printing) {
@@ -96,6 +123,7 @@ function useFlowState(target: ExportTarget, start: ExportStart | undefined) {
 
   function printed(run: number, fellBack: boolean) {
     if (runs.current !== run) return
+    finished.current = started.current
     setPrinting(null)
     setExported(true)
     if (fellBack) setFailed("fonts")
@@ -106,6 +134,15 @@ function useFlowState(target: ExportTarget, start: ExportStart | undefined) {
     setPrinting(null)
     setOpen(false)
     setFailed(reason)
+  }
+
+  function openDialog(nextTab: "share" | "export" = "share", format?: ExportFormat) {
+    setTab(nextTab)
+    if (format !== undefined) setChoice((was) => ({ ...was, format }))
+    if (open) return
+    setFailed(false)
+    setChoice(firstChoice(target.slides.length, format ?? choice.format))
+    setOpen(true)
   }
 
   return {
@@ -119,15 +156,10 @@ function useFlowState(target: ExportTarget, start: ExportStart | undefined) {
     setTab,
     setChoice,
     print,
+    printAgain,
+    tryAgain,
     dismissExported: () => setExported(false),
-    openDialog: (nextTab: "share" | "export" = "share", format?: ExportFormat) => {
-      setTab(nextTab)
-      if (format !== undefined) setChoice((was) => ({ ...was, format }))
-      if (open) return
-      setFailed(false)
-      setChoice(firstChoice(target.slides.length, format ?? choice.format))
-      setOpen(true)
-    },
+    openDialog,
     close: () => {
       saving.current?.abort()
       setPrinting(null)
@@ -145,7 +177,8 @@ export function useExport(target: ExportTarget, start?: ExportStart): ExportFlow
     failed: control.failed,
     exported: control.exported,
     dismissExported: control.dismissExported,
-    tryAgain: () => control.print(control.choice),
+    tryAgain: control.tryAgain,
+    exportAgain: control.printAgain,
     control,
   }
 }

@@ -58,7 +58,7 @@ export type Finding =
 export type Problem = Finding & { readonly note: Said }
 type Band = NonNullable<ReturnType<typeof doom.slideShape>["band"]>
 
-const nounsOf = (fold: doom.Doom) => productNouns[doom.deckProduct(fold)]
+export const nounsOf = (fold: doom.Doom) => productNouns[doom.deckProduct(fold)]
 const unitOf = (fold: doom.Doom) => nounsOf(fold).unit.one
 
 function slideNamed(fold: doom.Doom, slide: doom.NodeId): Said {

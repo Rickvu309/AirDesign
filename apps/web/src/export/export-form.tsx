@@ -1,4 +1,4 @@
-import type { ExportFormat } from "@airdesign/catalog"
+import { productDefaults, type ExportFormat } from "@airdesign/catalog"
 import { FileText, Image, Presentation } from "lucide-react"
 import { useId, type FormEvent, type ReactNode, type RefObject } from "react"
 import { Button } from "@/components/ui/button"
@@ -91,6 +91,7 @@ export function ExportForm({
   const rangeId = useId()
   const formatId = useId()
   const problemId = useId()
+  const offered = exportFormats.filter(({ id }) => productDefaults[product].outputs.includes(id))
   const problem = choiceProblem(product, choice, count, skipped)
   const blamed = problemOn(choice, count, skipped)
   const submitExport = (event: FormEvent) => {
@@ -172,9 +173,9 @@ export function ExportForm({
           <div
             role="radiogroup"
             aria-labelledby={formatId}
-            className="grid w-full grid-cols-3 gap-1 rounded-[var(--shape-card)] bg-canvas p-1"
+            className="grid w-full auto-cols-fr grid-flow-col gap-1 rounded-[var(--shape-card)] bg-canvas p-1"
           >
-            {exportFormats.map(({ id, label, icon: Icon }) => (
+            {offered.map(({ id, label, icon: Icon }) => (
               <Button
                 key={id}
                 variant="choice"

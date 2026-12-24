@@ -1,13 +1,16 @@
+import { productDefaults } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
-import { type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
+import { type MouseEvent, type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
 import { AirdesignMark } from "@/components/ui/airdesign-mark"
 import { Button } from "@/components/ui/button"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { presentCopy } from "@/copy/present-copy"
 import { sharedDeckCopy, sharedFileCopy } from "@/copy/shared-deck-copy"
 import { composing } from "@/lib/composing"
+import { cn } from "@/lib/class-names"
 import type { LiveView } from "@/lib/doom-slice"
 import { DeckPresentLayer, useDeckPresent } from "./deck-present"
+import { followLink, linkAt } from "./present-links"
 import { Thumb } from "../deck-session/index"
 import { slideViewCopy } from "@/copy/slide-view-copy"
 
@@ -62,17 +65,20 @@ export function SharedDeckPage({
   const size = doom.deckOf(view).size
   const slideRoom = size.h >= size.w ? "max(15rem, 100svh - 17rem)" : "100svh - 17rem"
   const idle = present.show === null
+  const presentable = productDefaults[product].present
   const last = slides.length - 1
   const go = (to: number) => setAt(Math.max(0, Math.min(last, to)))
   const pressed = useRef<number | null>(null)
   const swiped = useRef(false)
+  const [linked, setLinked] = useState(false)
+  const linkUnder = ({ clientX: x, clientY: y, currentTarget: slide }: MouseEvent) => linkAt(view, { x, y, slide })
   useLayoutEffect(() => {
     if (!idle) return
     function listen(event: KeyboardEvent) {
       if (composing(event) || event.altKey || event.ctrlKey || event.metaKey) return
       if (event.key === "ArrowLeft") go(at - 1)
       else if (event.key === "ArrowRight") go(at + 1)
-      else if (event.key === "Enter" || event.key === " ") {
+      else if (presentable && (event.key === "Enter" || event.key === " ")) {
         if (event.target instanceof HTMLElement && event.target.closest("button,a") !== null) return
         present.start(at)
       } else return
@@ -110,12 +116,18 @@ export function SharedDeckPage({
               <div
                 aria-label={slideViewCopy[product].slideName(at + 1, slides.length)}
                 role="img"
-                className="w-full cursor-pointer touch-pan-y overflow-hidden rounded-xl bg-background shadow-[0_0_0_1px_var(--black-7),0_1px_2px_var(--black-3),0_12px_32px_var(--black-4)]"
+                className={cn(
+                  "w-full touch-pan-y overflow-hidden rounded-xl bg-background shadow-[0_0_0_1px_var(--black-7),0_1px_2px_var(--black-3),0_12px_32px_var(--black-4)]",
+                  (presentable || linked) && "cursor-pointer",
+                )}
                 style={{ aspectRatio: `${String(size.w)} / ${String(size.h)}` }}
-                onClick={() => {
+                onClick={(event) => {
+                  const link = presentable ? undefined : linkUnder(event)
                   if (swiped.current) swiped.current = false
-                  else present.start(at)
+                  else if (presentable) present.start(at)
+                  else if (link !== undefined) followLink(link, slides, setAt)
                 }}
+                onPointerMove={presentable ? undefined : (event) => setLinked(linkUnder(event) !== undefined)}
                 onPointerDown={(event) => {
                   pressed.current = event.clientX
                   swiped.current = false
@@ -158,17 +170,19 @@ export function SharedDeckPage({
               >
                 <EditorIcon name="chevr" size={16} />
               </Button>
-              <Button
-                type="button"
-                variant="outline"
-                size="dialog"
-                className="ms-2 gap-2"
-                onClick={() => present.start(at)}
-                data-present-play
-              >
-                <EditorIcon name="play" size={14} />
-                {presentCopy.present}
-              </Button>
+              {presentable ? (
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="dialog"
+                  className="ms-2 gap-2"
+                  onClick={() => present.start(at)}
+                  data-present-play
+                >
+                  <EditorIcon name="play" size={14} />
+                  {presentCopy.present}
+                </Button>
+              ) : null}
             </div>
           </>
         )}

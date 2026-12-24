@@ -1,3 +1,4 @@
+import { fileWords } from "@airdesign/catalog/product-nouns"
 import * as doom from "@airdesign/doom"
 import {
   block,
@@ -23,7 +24,7 @@ import { blockIconRefusal } from "../icon-names.js"
 import { pasteBox } from "../kit-paste.js"
 import { defineOperation, limitOf, targeted, type OperationContext } from "../operation.js"
 import { layoutWords } from "../problems-answer.js"
-import { type Problem, worded } from "../problem-words.js"
+import { nounsOf, type Problem, worded } from "../problem-words.js"
 
 const worstFirst = [
   "placeholder",
@@ -187,15 +188,15 @@ const layersIn = (view: doom.Doom, ids: readonly doom.NodeId[]) =>
   ids.reduce((sum, id) => sum + doom.descendantsOf(view, id).length, 0)
 
 const slidesWhere = (view: doom.Doom, slides: readonly doom.NodeId[]) =>
-  `${counted(slides.length, "slide")}, ${counted(layersIn(view, slides), "layer")}`
+  `${counted(slides.length, nounsOf(view).unit.one)}, ${counted(layersIn(view, slides), "layer")}`
 
-const strayNote = (field: string) =>
-  `findings takes ${field} only with kind: "block", to draw a block before placing it, as in findings({ kind: "block", block: "agenda" }). For layers on the deck, send target or targets.`
+const strayNote = (view: doom.Doom, field: string) =>
+  `findings takes ${field} only with kind: "block", to draw a block before placing it, as in findings({ kind: "block", block: "agenda" }). For layers on the ${fileWords[doom.deckProduct(view)].file}, send target or targets.`
 
 function onDeck(at: OperationContext, fields: Readonly<Record<string, unknown>>, shown: number | undefined) {
   const { view } = at
   const stray = ["kind", "block", "box"].find((field) => fields[field] !== undefined)
-  if (stray !== undefined) return at.refuse(refused("field", { field: stray, note: strayNote(stray) }))
+  if (stray !== undefined) return at.refuse(refused("field", { field: stray, note: strayNote(view, stray) }))
   const { targets } = targeted(fields) as { readonly targets: readonly unknown[] }
   if (targets.length === 0) {
     const slides = doom.slidesOf(view).map((slide) => slide.id)
@@ -217,6 +218,7 @@ function onDeck(at: OperationContext, fields: Readonly<Record<string, unknown>>,
 async function apart(at: OperationContext, fields: Readonly<Record<string, unknown>>, shown: number | undefined) {
   const { kind: _kind, block: name, box: rawBox, limit: _limit, ...asked } = fields
   const deck = doom.deckOf(at.view)
+  const { file, unit } = nounsOf(at.view)
   const blank = doom.doomFromTree({ ...deck, slides: [{ children: [] }] })
   const given = pasteBox(rawBox)
   if ("fields" in given) return at.refuse(given)
@@ -272,12 +274,12 @@ async function apart(at: OperationContext, fields: Readonly<Record<string, unkno
       slides: [{ children: [{ ...piece, props: { ...shaped, box: { ...shaped.box, ...box } } }] }],
     })
     const slides = sketch.slides
-    const where = `${String(name)}, drawn apart on a blank ${String(deck.size.w)}×${String(deck.size.h)} slide in this deck's style, ${counted(layersIn(sketch.doom, slides), "layer")}`
+    const where = `${String(name)}, drawn apart on a blank ${String(deck.size.w)}×${String(deck.size.h)} ${unit.one} in this ${file.one}'s style, ${counted(layersIn(sketch.doom, slides), "layer")}`
     return await answer(at, { view: sketch.doom, slides, where, sketch: true }, shown)
   } catch (error) {
     const props = error instanceof doom.TreeRefused || (error instanceof BlockPropertyError && error.field === "props")
     if (props && given.box !== undefined && draws())
-      return refuses("box", `${String(name)} cannot be drawn in this box; keep it within the slide.`)
+      return refuses("box", `${String(name)} cannot be drawn in this box; keep it within the ${unit.one}.`)
     if (error instanceof doom.TreeRefused) return refuses("props", `${String(name)}: these values cannot be drawn.`)
     if (!(error instanceof BlockPropertyError)) throw error
     if (error.field === "block") return at.refuse(refused("field", { field: "block", note: error.message }))

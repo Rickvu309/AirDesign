@@ -1,9 +1,9 @@
-import { exportFormats, isExportFormat } from "@airdesign/catalog"
+import { isExportFormat, productDefaults } from "@airdesign/catalog"
+import * as doom from "@airdesign/doom"
 
 import { refused } from "../answer.js"
 import { defineOperation } from "../operation.js"
 
-const formatForm = `One of ${exportFormats.join(", ")}.`
 const slidesForm = "A list of one or more slide ids, as get().slides lists them."
 
 export const exportDeck = defineOperation({
@@ -11,9 +11,22 @@ export const exportDeck = defineOperation({
   fields: ["format", "slides"],
   example: 'exportDeck({ format: "pdf" })',
   run: (at, { format, slides }) => {
+    const product = doom.deckProduct(at.view)
+    const outputs = productDefaults[product].outputs
     if (!isExportFormat(format))
       return at.refuse(
-        refused("field", { field: "format", fault: format === undefined ? "missing" : "form", form: formatForm }),
+        refused("field", {
+          field: "format",
+          fault: format === undefined ? "missing" : "form",
+          form: `One of ${outputs.join(", ")}.`,
+        }),
+      )
+    if (!outputs.includes(format))
+      return at.refuse(
+        refused("field", {
+          field: "format",
+          note: `A ${product} does not export as ${format.toUpperCase()}. It exports as ${outputs.map((each) => each.toUpperCase()).join(" or ")}.`,
+        }),
       )
     if (slides !== undefined && (!Array.isArray(slides) || slides.length === 0))
       return at.refuse(refused("field", { field: "slides", fault: "form", form: slidesForm }))

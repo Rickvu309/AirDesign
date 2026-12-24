@@ -7,8 +7,6 @@ import type { EditorClient } from "./use-deck"
 
 const idle = 600
 
-const notesStartOpen = { deck: true, page: false } satisfies Record<doom.Product, boolean>
-
 let sessions = 0
 
 export function notesOf(view: doom.Doom, slide: doom.NodeId): string {
@@ -67,7 +65,6 @@ function DoomNotes(props: {
     <div onBlur={leave}>
       <NotesBar
         text={draft !== null && draft.slide === slide ? draft.text : notes}
-        startsOpen={notesStartOpen[doom.deckProduct(client.view())]}
         {...(props.readOnly === true ? {} : { onEdit: edit })}
       />
     </div>

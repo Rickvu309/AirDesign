@@ -1,7 +1,6 @@
 import type { Product } from "@airdesign/doom"
 import { act } from "react"
 import { afterAll, expect, it, vi } from "vitest"
-import { slideSkipCopy } from "@/copy/slide-list-copy"
 
 type Fs = {
   readdirSync(path: string, options: { recursive: true; encoding: "utf8" }): readonly string[]
@@ -23,8 +22,6 @@ const otherNoun = {
   deck: /(?<!off-|reload the )\bpages?\b/i,
   page: /\b(?:deck|slide)s?\b/i,
 } as const satisfies Record<Product, RegExp>
-
-const saidLater = new Set<string>([slideSkipCopy.skip])
 
 async function sampleSources(): Promise<readonly string[]> {
   const fsName = "node:fs"
@@ -115,7 +112,7 @@ export async function checkScreens(product: Product, opened: Opened) {
     host.remove()
     if (!opened.read) return
     checked += 1
-    expect(words.filter((each) => !saidLater.has(each) && otherNoun[product].test(withoutSample(each)))).toEqual([])
+    expect(words.filter((each) => otherNoun[product].test(withoutSample(each)))).toEqual([])
   })
 
   it("opened a file on most of the editor's screens", () => {

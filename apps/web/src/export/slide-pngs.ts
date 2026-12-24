@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { slideCanvas } from "@/editing/slide-capture"
 import { unresolvedAssets } from "@/editing/slide-screenshot-report"
 import { exportBaseName, pngSize } from "@airdesign/catalog"
+import { paperOf } from "@airdesign/taste"
 
 export type PngFile = { readonly name: string; readonly bytes: Uint8Array<ArrayBuffer> }
 
@@ -11,7 +12,8 @@ export async function slidePngs(
   assetUrl: (asset: string) => string | undefined,
   signal: AbortSignal,
 ): Promise<readonly PngFile[] | "paint" | "fonts"> {
-  const { w: width } = pngSize(doom.deckOf(view).size)
+  const { size } = doom.deckOf(view)
+  const { w: width } = pngSize(size, paperOf(size))
   const files: PngFile[] = []
   for (const slide of slides) {
     if (unresolvedAssets(view, slide.id, assetUrl).length > 0) return "paint"

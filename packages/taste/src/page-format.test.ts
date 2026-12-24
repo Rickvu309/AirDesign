@@ -6,6 +6,7 @@ import {
   BlockPropertyError,
   blocks,
   formats,
+  paperOf,
   placementRules,
   productFormats,
   style,
@@ -118,6 +119,13 @@ describe("a size that two products share", () => {
   it("scales a page outside the table from the page nearest its shape", () => {
     expect(regions({ w: 540, h: 960, product: "page" }).body).toEqual({ x: 40, y: 135, w: 460, h: 635 })
     expect(regions({ w: 1080, h: 1080, product: "page" })).not.toEqual(regions({ w: 1080, h: 1080, product: "deck" }))
+  })
+
+  it("finds paper by product and size together, and none for a size outside the table", () => {
+    expect(paperOf({ w: 1414, h: 2000, product: "page" })).toEqual({ w: 210, h: 297 })
+    expect(paperOf({ w: 1414, h: 2000, product: "deck" })).toBeUndefined()
+    expect(paperOf({ w: 1080, h: 1080, product: "page" })).toBeUndefined()
+    expect(paperOf({ w: 1400, h: 2000, product: "page" })).toBeUndefined()
   })
 
   it("keeps the deck's own formats out of a page's list", () => {

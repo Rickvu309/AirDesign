@@ -1,6 +1,8 @@
 import { forEachProduct } from "./product-words.ts"
 
 export const exportCopy = {
+  again: "Export again",
+  againHeadline: "Need the file again?",
   close: "Close",
   range: "Range",
   allSkipped: "Every slide is skipped. Unskip a slide to export.",

@@ -24,6 +24,7 @@ type Decode = (
 export type PdfInput = {
   readonly title: string
   readonly size: { readonly w: number; readonly h: number }
+  readonly paper?: { readonly w: number; readonly h: number } | undefined
   readonly slides: readonly PdfSlide[]
   readonly asset: (asset: string) => Promise<Uint8Array | undefined>
   readonly icon: (name: string, tint: doom.Hex | undefined) => Promise<PdfIcon | null>

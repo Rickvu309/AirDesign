@@ -1,3 +1,4 @@
+import { productDefaults } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { productStarts, type SlideStart, slideStarts } from "@airdesign/taste"
 import { gestureFor } from "@/lib/gestures"
@@ -22,7 +23,7 @@ import { sameIds, useDoomSlice } from "@/lib/doom-slice"
 import { useLayoutPictures } from "./use-layout-pictures"
 import { useOpenProduct } from "@/lib/open-product"
 
-export type EditorStrip = Required<Omit<SlideStrip, "onSelection">>
+export type EditorStrip = Required<Omit<SlideStrip, "onSelection" | "onSkip">> & Pick<SlideStrip, "onSkip">
 
 const layoutsOf = (view: doom.Doom) => productStarts[doom.deckProduct(view)].layouts
 const isStart = (part: string): part is SlideStart => (slideStarts as readonly string[]).includes(part)
@@ -42,6 +43,7 @@ export function useSlideStrip(props: {
   const say = useRef<(text: string) => void>(() => undefined)
   const size = useDeckSize(client)
   const starts = useDoomSlice(client, layoutsOf)
+  const presentable = productDefaults[product].present
   const layouts = useMemo(() => starts.map((part) => ({ part, name: editorCopy.slideStarts[part] })), [starts])
   const thumb = useCallback(
     (slide: doom.NodeId, shown: doom.Doom, width: number) => (
@@ -69,6 +71,13 @@ export function useSlideStrip(props: {
     if (!pushed.ok) return pushed.refused.refused === "last-slide" ? "last-slide" : "refused"
     if (next !== null) onCurrent(next)
     return "removed"
+  }
+  const onSkip = (indices: readonly number[], skipping: boolean) => {
+    const writes = skipWrites(client.view(), slides, indices, skipping)
+    if (writes.length === 0) return
+    const pushed = client.push(writes)
+    if (!pushed.ok || "unchanged" in pushed) return
+    say.current(skipSaid(skipping, indices.length, slideNumber(indices[0] ?? 0)))
   }
   return {
     count: slides.length,
@@ -134,13 +143,7 @@ export function useSlideStrip(props: {
       return true
     },
     skipped,
-    onSkip: (indices, skipping) => {
-      const writes = skipWrites(client.view(), slides, indices, skipping)
-      if (writes.length === 0) return
-      const pushed = client.push(writes)
-      if (!pushed.ok || "unchanged" in pushed) return
-      say.current(skipSaid(skipping, indices.length, slideNumber(indices[0] ?? 0)))
-    },
+    ...(presentable ? { onSkip } : {}),
     onChangeSet: (change, held) => {
       if (change === "remove") {
         const removed = remove(pick(held))

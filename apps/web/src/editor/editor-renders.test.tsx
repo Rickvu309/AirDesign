@@ -1,10 +1,13 @@
 import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
 import { memoryDoomRemote, memoryStorage } from "@airdesign/live"
-import { Profiler, act } from "react"
+import { Profiler, act, type ComponentProps } from "react"
 import { createRoot, type Root } from "react-dom/client"
 import { afterAll, beforeAll, expect, it, vi } from "vitest"
+import { productFormats } from "@airdesign/taste"
 import { airaChat } from "@/aira/aira-loop"
+import { airaStarters } from "@/copy/aira-copy"
+import { slideListCopy, slideMenuCopy, slideSkipCopy } from "@/copy/slide-list-copy"
 
 const hooks = vi.hoisted(() => {
   const calls = new Map<string, number>()
@@ -390,3 +393,79 @@ it("re-renders only the Grid card of the slide an agent write changed", async ()
   )
   expect(agentWrite).toEqual({ GridCard: 1 })
 }, 60_000)
+
+it.each([
+  { product: "deck", presents: true },
+  { product: "page", presents: false },
+] as const)(
+  "offers Present, notes and skip in a $product file: $presents",
+  async ({ product, presents }) => {
+    await act(async () => root?.unmount())
+    browser.document.body.replaceChildren()
+    const file = `${product}-presents`
+    const { size } = productFormats[product][0]!
+    const made = doom.doomFromTree({
+      theme: testTheme,
+      size,
+      slides: [{ children: [shape(40)] }, { children: [shape(40)] }],
+    })
+    const { Editor } = await import("./editor")
+    const show = async (start: ComponentProps<typeof Editor>["start"]) => {
+      const remote = memoryDoomRemote(made.edit)
+      expect((await remote.create({ deck: file })).ok).toBe(true)
+      host = browser.document.createElement("div")
+      browser.document.body.append(host)
+      const shown = createRoot(host)
+      root = shown
+      await act(async () =>
+        shown.render(
+          <Editor id={file} open={{ remote, storage: memoryStorage() }} start={{ panel: "agent", ...start }} />,
+        ),
+      )
+      await settle()
+    }
+    const menuWords = () =>
+      [...browser.document.querySelectorAll('[role="menuitem"]')].map((item) => item.textContent ?? "")
+    const asks = async (key: string, options: KeyboardEventInit = {}) => {
+      const event = new browser.KeyboardEvent("keydown", { key, bubbles: true, cancelable: true, ...options })
+      await act(async () => browser.dispatchEvent(event))
+      await settle()
+      return event.defaultPrevented
+    }
+    const showing = () => browser.document.querySelector("[data-present-show]") !== null
+
+    await show({})
+    expect(host.querySelectorAll("[data-slide-item]")).toHaveLength(2)
+    expect(host.querySelector("[data-viewed-slide], [data-slide-wrapper]")).not.toBeNull()
+    expect(host.querySelector("[data-present-split]") !== null).toBe(presents)
+    expect(host.querySelector("[data-notes-bar]") !== null).toBe(presents)
+    expect(host.textContent?.includes(airaStarters.deck.deck[2])).toBe(presents)
+    for (const [key, options] of [
+      ["F5", {}],
+      ["F5", { shiftKey: true }],
+      ["Enter", { ctrlKey: true }],
+      ["Enter", { metaKey: true }],
+    ] as const) {
+      expect([key, options, await asks(key, options)]).toEqual([key, options, presents])
+      expect(showing()).toBe(presents)
+      await asks("Escape")
+      expect(showing()).toBe(false)
+    }
+    await act(async () => {
+      host
+        .querySelector("[data-slide-item]")!
+        .dispatchEvent(new browser.MouseEvent("contextmenu", { bubbles: true, cancelable: true }))
+    })
+    expect(menuWords().some((words) => words.includes(slideMenuCopy.duplicate))).toBe(true)
+    expect(menuWords().includes(slideSkipCopy.skip)).toBe(presents)
+
+    await act(async () => root?.unmount())
+    browser.document.body.replaceChildren()
+    await show({ grid: { menu: 0 } })
+    expect(host.querySelectorAll("[data-grid-card]")).toHaveLength(2)
+    expect(host.querySelector("[data-present-split]") !== null).toBe(presents)
+    expect(menuWords()).toContain(slideListCopy[product].addAfterMenu)
+    expect(menuWords().includes(slideSkipCopy.skip)).toBe(presents)
+  },
+  60_000,
+)
