@@ -190,6 +190,17 @@ function modelsOf({ host: { models }, opened: { deck } }: Plan): Pick<OperationC
   return { models: { keep: (bytes) => models.keep(deck, bytes), read: (sha256s) => models.read(deck, sha256s) } }
 }
 
+function photoOf({ host: { photo }, opened: { deck } }: Plan): Pick<OperationContext, "photo"> {
+  if (photo === undefined) return {}
+  return {
+    photo: {
+      recipes: (assets) => photo.recipes(deck, assets),
+      bake: (asset, recipe) => photo.bake(deck, asset, recipe),
+      shadow: (asset, shade) => photo.shadow(deck, asset, shade),
+    },
+  }
+}
+
 type Nodes = { readonly view: { readonly nodes: ReadonlyMap<doom.NodeId, doom.Node> } }
 
 export function opRefusal(
@@ -427,6 +438,7 @@ export function contextOf(plan: Plan, op: number, verb: Verb): OperationContext 
     fetches: plan.host.images !== undefined,
     images: (names, field) => fetched(plan, op, verb, names, field),
     ...modelsOf(plan),
+    ...photoOf(plan),
     traceImage: async (asset, size, crop) => {
       if (plan.traced >= tracesPerCall) return "many"
       plan.traced += 1

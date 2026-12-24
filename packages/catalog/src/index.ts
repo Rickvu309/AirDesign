@@ -150,6 +150,7 @@ export {
   type FormPairs,
   type TokenRequest,
 } from "./wire.js"
+export { photoForms, photoSliders, readPhotoRecipe, type PhotoMark, type PhotoRecipe } from "./photo-recipe.js"
 export { readStoredPicture, storedPicture, type StoredPicture } from "./stored-picture.js"
 
 export {

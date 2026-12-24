@@ -74,7 +74,16 @@ it("decodes deleted on every deck route", () => {
   for (const route of Object.values(deckRoutes)) {
     expect(route.result({ ok: false, refusal: "deleted" })).toEqual({ ok: false, refusal: "deleted" })
   }
-  expect(Object.keys(deckRoutes)).toEqual(["list", "star", "trash", "restore", "delete", "mediaUpload", "media"])
+  expect(Object.keys(deckRoutes)).toEqual([
+    "list",
+    "star",
+    "trash",
+    "restore",
+    "delete",
+    "mediaUpload",
+    "media",
+    "photo",
+  ])
 })
 
 it("refuses missing and malformed success fields for every deck route", () => {
@@ -92,6 +101,7 @@ it("refuses missing and malformed success fields for every deck route", () => {
     delete: [{ ok: true }, { ok: true, deleted: ["bad deck"] }],
     mediaUpload: [{ ok: true }, { ok: true, url: "url", expires: "date", headers: { length: 1 } }],
     media: [{ ok: true }, { ok: true, url: "url", expires: "date", bytes: 1, sha256: "a" }],
+    photo: [{ ok: true }, { ok: true, asset: "a", width: 1, height: 1, alpha: false }],
   } satisfies Record<keyof typeof deckRoutes, unknown[]>
   for (const [name, route] of Object.entries(deckRoutes)) {
     const cases = Object.entries(wrong).find(([key]) => key === name)?.[1] ?? []

@@ -1,0 +1,205 @@
+import { createServer, type Server } from "node:http"
+import type { AddressInfo } from "node:net"
+import { readFileSync } from "node:fs"
+
+import { type DeckId, deckRoutes, shareRoutes, type StoredPicture } from "@airdesign/catalog"
+import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
+import { unzipSync } from "fflate"
+import sharp from "sharp"
+import { afterAll, beforeAll, describe, expect, it } from "vitest"
+
+import { dropMedia } from "./doom/media.js"
+import { photoService } from "./photo/photo-service.js"
+import { type Answer, type Person, type SharingStack, sharingStack } from "./testing/sharing-stack.js"
+
+const haze = readFileSync(new URL("./photo/testing/haze.png", import.meta.url))
+
+let stack: SharingStack
+let bare: SharingStack
+let service: Server
+let photo: Buffer
+const closers: (() => Promise<unknown>)[] = []
+
+async function cutInTheMiddle(bytes: Buffer): Promise<Buffer> {
+  const { width, height } = await sharp(bytes).metadata()
+  const oval = `<svg width="${String(width)}" height="${String(height)}"><ellipse cx="50%" cy="50%" rx="25%" ry="30%"/></svg>`
+  return sharp(bytes)
+    .ensureAlpha()
+    .composite([{ input: Buffer.from(oval), blend: "dest-in" }])
+    .png()
+    .toBuffer()
+}
+
+beforeAll(async () => {
+  photo = await sharp(haze).resize(600, 400, { fit: "fill" }).jpeg({ quality: 92 }).toBuffer()
+  service = createServer((req, res) => {
+    const pieces: Buffer[] = []
+    req.on("data", (piece: Buffer) => pieces.push(piece))
+    req.on("end", () => {
+      void cutInTheMiddle(Buffer.concat(pieces)).then((cut) =>
+        res.writeHead(200, { "content-type": "image/png" }).end(cut),
+      )
+    })
+  })
+  await new Promise<void>((resolve) => service.listen(0, "127.0.0.1", resolve))
+  const url = `http://127.0.0.1:${String((service.address() as AddressInfo).port)}`
+  stack = await sharingStack({ photoService: photoService({ url, secret: "stand-in" }) })
+  bare = await sharingStack()
+})
+
+afterAll(async () => {
+  await Promise.all(closers.map((close) => close()))
+  await stack.close()
+  await bare.close()
+  service.close()
+})
+
+async function agentOf(at: SharingStack, who: Person) {
+  const client = new Client({ name: "airdesign-test", version: "0.0.0" })
+  await client.connect(
+    new StreamableHTTPClientTransport(new URL(`${at.base}/mcp`), { requestInit: { headers: { cookie: who.cookie } } }),
+  )
+  closers.push(() => client.close())
+  return async (name: string, args: Record<string, unknown>) =>
+    (await client.callTool({ name: `airdesign_${name}`, arguments: args })).structuredContent as Answer
+}
+
+async function opened(at = stack) {
+  const owner = await at.person("photo")
+  const deck = await at.deckOf(owner)
+  const original = await at.upload(owner, deck, photo)
+  const call = await agentOf(at, owner)
+  const run = async (script: string) => {
+    const answer = await call("execute", { deck, script: `const slide = get().slides[0]\n${script}` })
+    return answer
+  }
+  const { result: id } = await run(
+    `insert({ parent: slide, kind: "picture", name: "House", fill: { image: "${original}" }, box: { x: 200, y: 200, w: 900, h: 600 } })`,
+  )
+  const bytesOf = async (asset: string) => {
+    const { rows } = await at.admin.query<{ key: string }>(
+      "select key from deck.media where deck = $1 and sha256 = $2",
+      [deck, asset],
+    )
+    return rows[0] === undefined ? undefined : at.store.objects.get(rows[0].key)
+  }
+  const shown = async () => (await run(`get({ target: "${id}" })`)).result.nodes[0] as Answer
+  return { owner, deck, original, call, run, id: id as string, bytesOf, shown }
+}
+
+const imageOf = (node: Answer): string => JSON.stringify(node).match(/[0-9a-f]{64}/)![0]
+
+async function averages(bytes: Uint8Array) {
+  const { channels } = await sharp(bytes).stats()
+  return channels.map(({ mean, stdev }) => ({ mean, stdev }))
+}
+
+describe("a photo edited through the agent's photo operation", () => {
+  it("changes the picture, changes it again from the original, reads back, and undo brings each step back", async () => {
+    const { call, deck, original, run, id, shown, bytesOf } = await opened()
+    const lit = await run(`photo({ target: "${id}", light: "auto" })`)
+    expect(lit, JSON.stringify(lit)).toMatchObject({ ok: true, result: { id, photo: { light: "auto" } } })
+    const first = imageOf(await shown())
+    expect(first).not.toBe(original)
+    const [[before], [after]] = [await averages(photo), await averages((await bytesOf(first))!)]
+    expect(after!.stdev).toBeGreaterThan(before!.stdev * 1.1)
+
+    const turned = await run(`photo({ target: "${id}", straighten: 3 })`)
+    expect(turned.result.photo).toEqual({ light: "auto", straighten: 3 })
+    const second = await shown()
+    expect(second.photo).toEqual({ light: "auto", straighten: 3 })
+    expect(imageOf(second)).not.toBe(first)
+    const { rows } = await stack.admin.query("select original from deck.media_edit where deck = $1", [deck])
+    expect(rows).toEqual([{ original }, { original }])
+
+    expect((await call("undo_run", { deck, runId: turned.runId })).ok).toBe(true)
+    expect(imageOf(await shown())).toBe(first)
+    expect((await shown()).photo).toEqual({ light: "auto" })
+    expect((await call("undo_run", { deck, runId: lit.runId })).ok).toBe(true)
+    expect(imageOf(await shown())).toBe(original)
+    expect(Buffer.from((await bytesOf(original))!).equals(photo)).toBe(true)
+  }, 60_000)
+
+  it("cuts the subject out, stands it on a shadow of its own, and goes back to the original", async () => {
+    const { run, id, shown, bytesOf, original } = await opened()
+    const cut = await run(`photo({ target: "${id}", cutOut: true, shadow: "left" })`)
+    expect(cut, JSON.stringify(cut)).toMatchObject({ ok: true, result: { photo: { cutOut: {} } } })
+    const picture = sharp((await bytesOf(imageOf(await shown())))!)
+    expect(await picture.metadata()).toMatchObject({ format: "png", hasAlpha: true, width: 600, height: 400 })
+    const slide = (await run("get({ target: slide })")).result
+    expect(slide.children.slice(-2)).toEqual([cut.result.shadow, id])
+    expect(slide.layers).toContain('name="House shadow"')
+    await run(`photo({ target: "${id}", original: true })`)
+    expect(imageOf(await shown())).toBe(original)
+    expect((await run("get({ target: slide }).layers")).result).not.toContain("House shadow")
+  }, 60_000)
+
+  it("puts the edited picture into the PDF and the PPTX", async () => {
+    const { run, id, shown, bytesOf } = await opened()
+    await run(`photo({ target: "${id}", light: "auto", straighten: -2 })`)
+    const baked = Buffer.from((await bytesOf(imageOf(await shown())))!)
+    const fileOf = async (format: string) => {
+      const answer = await run(`exportDeck({ format: "${format}" })`)
+      expect(answer.ok, JSON.stringify(answer)).toBe(true)
+      return Buffer.from(stack.store.get(answer.exports[0].url))
+    }
+    const pdf = await fileOf("pdf")
+    expect(pdf.includes(baked)).toBe(true)
+    expect(pdf.includes(photo)).toBe(false)
+    const media = Object.entries(unzipSync(await fileOf("pptx"))).filter(([name]) => name.startsWith("ppt/media/"))
+    expect(media.some(([, bytes]) => baked.equals(bytes))).toBe(true)
+    expect(media.some(([, bytes]) => photo.equals(bytes))).toBe(false)
+  }, 60_000)
+
+  it("keeps no picture of a script that failed, and keeps the original", async () => {
+    const { run, id, deck, original, bytesOf } = await opened()
+    const failed = await run(`photo({ target: "${id}", light: "auto" })\nthrow new Error("stop")`)
+    expect(failed.ok).toBe(false)
+    const { rows } = await stack.admin.query("select sha256 from deck.media where deck = $1", [deck])
+    expect(rows).toEqual([{ sha256: original }])
+    expect(await bytesOf(original)).toBeDefined()
+  }, 60_000)
+
+  it("says cutting out is not available when no photo service is set, and still sets the light", async () => {
+    const { run, id } = await opened(bare)
+    const cut = await run(`photo({ target: "${id}", cutOut: true })`)
+    expect(cut).toMatchObject({ ok: false, refusal: "service", note: expect.stringContaining("not available") })
+    expect((await run(`photo({ target: "${id}", light: "auto" })`)).ok).toBe(true)
+  }, 60_000)
+})
+
+describe("the route a tab edits a photo with", () => {
+  const recipe = { light: "auto", straighten: 1 }
+
+  it("makes the same picture as the operation, always from the original", async () => {
+    const { owner, deck, original, run, id, shown } = await opened()
+    const first = await stack.post(deckRoutes.photo.path, { deck, sha256: original, recipe: { light: "auto" } }, owner)
+    expect(first).toMatchObject({ ok: true, alpha: false, width: 600, height: 400 })
+    const again = await stack.post(deckRoutes.photo.path, { deck, sha256: first.asset, recipe }, owner)
+    await run(`photo({ target: "${id}", light: "auto", straighten: 1 })`)
+    expect(imageOf(await shown())).toBe(again.asset)
+    const back = await stack.post(deckRoutes.photo.path, { deck, sha256: again.asset, recipe: {} }, owner)
+    expect(back.asset).toBe(original)
+  }, 60_000)
+
+  it("answers an editor, and refuses a viewer and a stranger", async () => {
+    const { owner, deck, original } = await opened()
+    const [editor, viewer, stranger] = [
+      await stack.person("editor"),
+      await stack.person("viewer"),
+      await stack.person("stranger"),
+    ]
+    await stack.post(shareRoutes.share.path, { deck, email: editor.email, role: "can-edit" }, owner)
+    await stack.post(shareRoutes.share.path, { deck, email: viewer.email, role: "can-view" }, owner)
+    const asked = (who: Person) => stack.post(deckRoutes.photo.path, { deck, sha256: original, recipe }, who)
+    expect((await asked(editor)).ok).toBe(true)
+    for (const who of [viewer, stranger]) expect(await asked(who)).toMatchObject({ ok: false, refusal: "owner" })
+  }, 60_000)
+
+  it("keeps an original in storage while an edit of it is in the deck", async () => {
+    const { owner, deck, original, bytesOf } = await opened()
+    await stack.post(deckRoutes.photo.path, { deck, sha256: original, recipe }, owner)
+    await dropMedia(stack.deck, deck as DeckId, [original as StoredPicture], owner.email)
+    expect(await bytesOf(original)).toBeDefined()
+  }, 60_000)
+})

@@ -18,6 +18,7 @@ import { insert } from "./insert.js"
 import { makeTemplate } from "./make-template.js"
 import { move } from "./move.js"
 import { people } from "./people.js"
+import { photo } from "./photo.js"
 import { photos } from "./photos.js"
 import { presentLink } from "./present-link.js"
 import { publishTemplate } from "./publish-template.js"
@@ -58,6 +59,7 @@ export const operations = {
   makeTemplate,
   move,
   people,
+  photo,
   photos,
   presentLink,
   publishTemplate,

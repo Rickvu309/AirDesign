@@ -179,6 +179,7 @@ describe("database migrations", () => {
       ["logo_file", full],
       ["logo_find", full],
       ["media", noUpdate],
+      ["media_edit", noDelete],
       ["original_delete", full],
       ["template", full],
       ["template_media", noUpdate],

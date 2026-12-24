@@ -71,6 +71,8 @@ const unsetOnProduction = [
   "GITHUB_REPO",
   "GITHUB_READ_TOKEN",
   "INTERCOM_ACCESS_TOKEN",
+  "PHOTO_URL",
+  "PHOTO_SECRET",
 ]
 
 describe("production's variables as they are today", () => {

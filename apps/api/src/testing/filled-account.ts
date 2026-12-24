@@ -135,6 +135,18 @@ export async function fillAccount(served: Served, sql: Sql, email: string): Prom
   const asker = browser()
   await asker.ask(served.base, "POST", signInRoutes.email.path, { email })
   await asker.ask(served.base, "POST", waitlistRoutes.join.path, { email })
+  const edited = "ed".repeat(32)
+  await sql.query(`insert into deck.media (key, deck, sha256, bytes, account) values ($1, $2, $3, 1, $4)`, [
+    `media/edited/${decks[0]}`,
+    decks[0],
+    edited,
+    email,
+  ])
+  await sql.query("insert into deck.media_edit (deck, sha256, original, recipe) values ($1, $2, $3, '{}')", [
+    decks[0],
+    edited,
+    sha256,
+  ])
   await sql.query("insert into session.credits (email, cents) values ($1, 500)", [email])
   await sql.query("insert into session.credit_history (email, once, at, cents) values ($1, 'reset', now(), -500)", [
     email,
@@ -176,6 +188,7 @@ export const accountTables = [
   ["deck.doom_edit", "deck in (select id from deck.doom where owner = $1)", "email"],
   ["deck.doom_node", "deck in (select id from deck.doom where owner = $1)", "email"],
   ["deck.media", "deck = any($1::text[])", "decks"],
+  ["deck.media_edit", "deck = any($1::text[])", "decks"],
   ["deck.original_delete", "owner = $1", "email"],
   ["deck.image_upload", "email = $1", "email"],
   ["deck.edit_bytes", "account = $1", "email"],

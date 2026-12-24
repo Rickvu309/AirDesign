@@ -50,3 +50,5 @@ Swap each slot, a text layer, with `replace({ target, kind: "picture", fill: { i
 ## Photos
 
 `photos({ query, orientation?, count? })` finds free stock photos on Pexels, such as `photos({ query: "warm oak living room" }).photos`. Each has `image`, `width`, `height`, `alt`, `credit` and `page`. Set `image` as a picture fill or a picture block's tile, and print every photo's `credit` on that slide's source line at `layout.region.source.y`. If it answers that photo search is not set up, ask the person for their photos and use `uploadLink()`.
+
+To straighten, light, cut out or clean up a photo, or to make several match, read `photo`.

@@ -79,6 +79,7 @@ describe("the scripts the guides show", () => {
       "mechanism-universal-joint",
       "mood-board",
       "mood-board",
+      "photo",
       "plan",
       "product-camera",
       "product-chair",

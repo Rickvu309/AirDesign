@@ -183,4 +183,31 @@ describe("paint an agent sets the way the panel's colour, fill, picture and bord
     ])
       expect(readIntent(set(ids.title, look))).toMatchObject({ refused: "shape" })
   })
+
+  it("swaps only the picture a fill shows, so its crop, filters, scrim and opacity stay", () => {
+    const [from, to] = ["a".repeat(64), "b".repeat(64)]
+    const fills = [
+      { kind: "solid", color: ink },
+      {
+        kind: "image",
+        asset: from,
+        fit: "crop",
+        crop: { x: 0.2, y: 0.1, w: 0.5, h: 0.5 },
+        filters: { exposure: 0.2 },
+        opacity: 0.8,
+      },
+      { kind: "solid", color: ink, opacity: 0.3, visible: false },
+    ] as const
+    const doom = land(agentDeck(), [{ node: ids.card, prop: "fills", value: fills }])
+    expect(
+      compileIntent(doom, { op: "repaint", target: ids.card, from, to }, minter(), placement, starts),
+    ).toMatchObject([{ node: ids.card, prop: "fills", value: [fills[0], { ...fills[1], asset: to }, fills[2]] }])
+    expect(
+      compileIntent(doom, { op: "repaint", target: ids.card, from: to, to: from }, minter(), placement, starts),
+    ).toMatchObject({
+      refused: "shape",
+      node: ids.card,
+      field: "fill",
+    })
+  })
 })

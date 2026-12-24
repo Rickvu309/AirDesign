@@ -115,7 +115,7 @@ const jobs = { draw: drawn, cut, accept, size, view } as const
 
 const read: ReadonlySet<PictureAsked["op"]> = new Set(["accept", "size", "view"])
 
-process.on("message", (asked: PictureAsked) => {
+process.on("message", (asked: Exclude<PictureAsked, { readonly op: "photo" }>) => {
   const run = jobs[asked.op] as (asked: PictureAsked) => Promise<PictureDone>
   const failed: PictureDone = read.has(asked.op) ? { id: asked.id, refusal: "type" } : { id: asked.id, failed: true }
   run(asked).then(answer, () => answer(failed))

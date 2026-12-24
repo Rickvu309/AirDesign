@@ -54,6 +54,9 @@ import { requireDomain, requireOrigin } from "./platform/start-origins.js"
 import { resourceChallenge } from "./oauth/discovery.js"
 import { doomRouteList, doomViewHost } from "./doom/doom-route.js"
 import { shareRouteList } from "./doom/share-route.js"
+import { PhotoBench, photoBudget } from "./photo/photo-bench.js"
+import { agentPhoto, photoRoute } from "./photo/photo-host.js"
+import { accountLimitsOf } from "./platform/account-limits.js"
 import { presentRouteList } from "./doom/present-route.js"
 import { clientCounter, type CountClient } from "./doom/older-clients.js"
 import { imageUploadRoute } from "./doom/image-upload.js"
@@ -90,6 +93,7 @@ type ServedOptions = ApiOptions & {
   readonly followers: DeckFollowers
   readonly screenshots: DeckScreenshots
   readonly decks: DeckCache
+  readonly photoBench: PhotoBench
   readonly track: Track
   readonly countClient: CountClient
   readonly crash: ReportCrash
@@ -295,6 +299,13 @@ async function revokeRoute(visit: Visit): Promise<void> {
 
 const originsOf = (options: ApiOptions) => ({ app: options.publicOrigin, site: options.siteOrigin })
 
+const photoVisit = (options: ServedOptions, email: string) => ({
+  db: options.deck,
+  email,
+  store: options.originals,
+  stores: accountLimitsOf(options).stored,
+})
+
 async function mcpRoute(visit: Visit): Promise<void> {
   const { options, now, mint, req, res, name } = visit
   if (await answeredAtMcpDoor(visit)) return
@@ -332,6 +343,7 @@ async function mcpRoute(visit: Visit): Promise<void> {
         imageNet: options.imageNet,
         logos: countedFinder(visit, called.email),
         photos: options.photos,
+        photo: agentPhoto(options.photoBench, photoVisit(options, called.email), now),
         accountLimits: options.accountLimits,
         screenshots: options.screenshots,
         decks: options.decks,
@@ -403,6 +415,7 @@ export const routes: readonly Route[] = [
   crashReportRoute(http),
   intercomTokenHttp(http),
   ...doomRouteList(http),
+  photoRoute(http, ({ options }: Visit, email) => ({ bench: options.photoBench, photo: photoVisit(options, email) })),
   logoRoute(http, countedFinder),
   ...shareRouteList({
     ...http,
@@ -477,6 +490,7 @@ export function createApi(given: ApiOptions): Server {
     followers: new DeckFollowers(given.now ?? Date.now),
     screenshots: new DeckScreenshots(),
     decks: new DeckCache(),
+    photoBench: new PhotoBench(given.photoService),
     track,
     countClient: clientCounter(track, given.now ?? Date.now),
     crash: given.crash ?? (() => undefined),
@@ -492,7 +506,8 @@ export function createApi(given: ApiOptions): Server {
   checkedResource(options.resource)
   const now = options.now ?? Date.now
   const mint = options.mint ?? randomUUID
-  drawingBudget.judge(async (lane) => newcomer(await accountMade(options.session, lane), now()), now)
+  for (const budget of [drawingBudget, photoBudget])
+    budget.judge(async (lane) => newcomer(await accountMade(options.session, lane), now()), now)
   void options.listen.open().catch(() => undefined)
   const server = createServer((req, res) => {
     handle({ options, now, mint, req, res })

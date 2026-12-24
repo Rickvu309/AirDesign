@@ -102,6 +102,7 @@ type StartSettings = {
   readonly believeNoFront: boolean
   readonly logoDevKey: string | undefined
   readonly pexelsKey: string | undefined
+  readonly photo: PhotoSettings | undefined
   readonly accountLimits: AccountLimits
   readonly compareFontLayout: boolean
   readonly aira: {
@@ -119,6 +120,8 @@ type StartSettings = {
   readonly intercom: { readonly messengerSecret: string; readonly userSecret: string } | undefined
   readonly admin: AdminSettings | undefined
 }
+
+type PhotoSettings = { readonly url: string; readonly secret: string }
 
 export type AdminSettings = {
   readonly emails: readonly string[]
@@ -237,6 +240,15 @@ function readMail(env: Environment): MailSettings | StartRefusal {
   return { kind: "smtp", url: smtp.values[0], from: smtp.values[1] }
 }
 
+function readPhoto(env: Environment): PhotoSettings | StartRefusal | undefined {
+  const photo = together(env, ["PHOTO_URL", "PHOTO_SECRET"] as const)
+  if (photo === undefined || "refusal" in photo) return photo
+  const [url, secret] = photo.values
+  const protocol = urlOf(url)?.protocol
+  if (protocol !== "http:" && protocol !== "https:") return refusal("PHOTO_URL", "is not an http or https address")
+  return { url, secret }
+}
+
 function readR2(env: Environment): R2Settings | StartRefusal | undefined {
   const r2 = together(env, ["R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_BUCKET"] as const)
   if (r2 === undefined || "refusal" in r2) return r2
@@ -332,6 +344,8 @@ export function readStartSettings(env: Environment): StartSettings | StartRefusa
   if ("refusal" in mail) return mail
   const r2 = readR2(env)
   if (r2 !== undefined && "refusal" in r2) return r2
+  const photo = readPhoto(env)
+  if (photo !== undefined && "refusal" in photo) return photo
   const airaState = value(env, "AIRA") ?? ""
   if (!["", "on", "off"].includes(airaState)) return refusal("AIRA", "is neither on nor off")
   const fontLibrary = onOff(env, "FONT_LIBRARY", true)
@@ -402,6 +416,7 @@ export function readStartSettings(env: Environment): StartSettings | StartRefusa
     believeNoFront: airaOn && countries && value(env, "FORWARD_SECRET") === undefined,
     logoDevKey: value(env, "LOGO_DEV_SECRET_KEY"),
     pexelsKey: value(env, "PEXELS_API_KEY"),
+    photo,
     accountLimits: limits,
     compareFontLayout: value(env, "NODE_ENV") === "development" && value(env, "AIRDESIGN_COMPARE_FONT_LAYOUT") === "1",
     aira: { on: airaOn, key: airaKey, secret: airaSecret, model, limits: { allowance, countries, ceiling } },

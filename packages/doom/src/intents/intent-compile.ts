@@ -6,6 +6,7 @@ import { compileCopy, compileDefine, compilePaste, compileVariables } from "./in
 import { compileReorder } from "./intent-reorder.js"
 import { compileReplace } from "./intent-replace.js"
 import { compileRebuild } from "./intent-rebuild.js"
+import { compileRepaint } from "./intent-repaint.js"
 import type { Intent, IntentRefusal } from "./intent-read.js"
 import { type Draft, type Reading, Stop, draftOf } from "./intent-draft.js"
 import type { NodeId } from "../model/index.js"
@@ -29,6 +30,7 @@ export function nameOf(intent: Intent): string {
     case "replace":
     case "ungroup":
     case "rebuild":
+    case "repaint":
       return `${intent.op} ${intent.target}`
     case "define":
       return `define ${Object.keys(intent.entries).join(" ")}`
@@ -61,6 +63,8 @@ function compileOne(draft: Draft, intent: Intent, starts: StartRules): void {
       return compilePaste(draft, intent)
     case "rebuild":
       return compileRebuild(draft, intent)
+    case "repaint":
+      return compileRepaint(draft, intent)
     case "define":
       return compileDefine(draft, intent)
     case "move":

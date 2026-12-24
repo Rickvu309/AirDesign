@@ -51,6 +51,7 @@ function checking(host: DeckHost): DeckHost {
   return {
     ...host,
     ...(host.images === undefined ? {} : { images: unchecked }),
+    ...(host.photo === undefined ? {} : { photo: { ...host.photo, bake: unchecked, shadow: unchecked } }),
     ...(host.traceImage === undefined ? {} : { traceImage: unchecked }),
   }
 }

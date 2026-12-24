@@ -1,8 +1,8 @@
-import type { DeckId, ExportFormat, SlideFormat, StoredPicture } from "@airdesign/catalog"
+import type { DeckId, ExportFormat, PhotoRecipe, SlideFormat, StoredPicture } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import { refused, type Answer } from "./answer.js"
-import type { DeckHost, Opened, TraceCrop, TraceResult } from "./deck-host.js"
+import type { DeckHost, Opened, PhotoEdited, PhotoShade, PhotoShadow, TraceCrop, TraceResult } from "./deck-host.js"
 import type { NamedImages } from "./named-image.js"
 import type { Holds, Laid } from "./problems-answer.js"
 
@@ -29,6 +29,11 @@ export type OperationContext = {
     readonly read: (sha256s: readonly string[]) => Promise<ReadonlyMap<string, Uint8Array>>
   }
   readonly traceImage: (asset: StoredPicture, size: number, crop?: TraceCrop) => Promise<TraceResult | "many">
+  readonly photo?: {
+    readonly recipes: (assets: readonly string[]) => Promise<ReadonlyMap<string, PhotoRecipe>>
+    readonly bake: (asset: StoredPicture, recipe: PhotoRecipe) => Promise<PhotoEdited>
+    readonly shadow: (asset: StoredPicture, shade: PhotoShade) => Promise<PhotoShadow>
+  }
   readonly pictures: (nodes: readonly doom.Node[]) => Promise<ReadonlyMap<string, doom.Natural>>
   readonly named: (name: unknown, ids: readonly string[]) => void
   readonly read: () => void
@@ -36,7 +41,7 @@ export type OperationContext = {
   readonly swapped: (notes: readonly string[]) => void
 }
 
-export const stepped = ["paste", "rebuild", "define"] as const
+export const stepped = ["paste", "rebuild", "define", "repaint"] as const
 type Stepped = Extract<doom.Intent, { readonly op: (typeof stepped)[number] }>
 
 export type AccountHost = Pick<

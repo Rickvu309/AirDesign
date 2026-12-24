@@ -1,0 +1,14 @@
+{"node":"m20nb81st4y2:1","prop":"type","value":"shape"}
+{"node":"m20nb81st4y2:1","prop":"parent","value":{"id":"n:3","at":"a1"}}
+{"node":"m20nb81st4y2:1","prop":"fills","value":[{"kind":"image","asset":"1010101010101010101010101010101010101010101010101010101010101010","fit":"fit"}]}
+{"node":"m20nb81st4y2:1","prop":"name","value":"Mug"}
+{"node":"m20nb81st4y2:1","prop":"box","value":{"x":600,"y":300,"w":600,"h":400,"rotation":0,"flipH":false,"flipV":false}}
+{"node":"m20nb81st4y2:1","prop":"geometry","value":{"kind":"rect"}}
+{"node":"m20nb81st4y2:1","prop":"fills","value":[{"kind":"image","asset":"a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0","fit":"fit"}]}
+{"node":"m20nb81st4y2:2","prop":"type","value":"shape"}
+{"node":"m20nb81st4y2:2","prop":"parent","value":{"id":"n:3","at":"a2"}}
+{"node":"m20nb81st4y2:2","prop":"fills","value":[{"kind":"image","asset":"d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1","fit":"fill"}]}
+{"node":"m20nb81st4y2:2","prop":"name","value":"Mug shadow"}
+{"node":"m20nb81st4y2:2","prop":"box","value":{"x":660,"y":500,"w":720,"h":240,"rotation":0,"flipH":false,"flipV":false}}
+{"node":"m20nb81st4y2:2","prop":"geometry","value":{"kind":"rect"}}
+{"node":"m20nb81st4y2:2","prop":"parent","value":{"id":"n:3","at":"a0V"}}

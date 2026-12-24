@@ -1,0 +1,12 @@
+layer: feature
+dependencies:
+  - packages/doom#runtime
+  - packages/agent#runtime
+  - apps/api/src/platform
+  - apps/api/src/doom
+public:
+  - photo-bench.ts
+  - photo-host.ts
+  - photo-service.ts
+max_public_names: 12
+max_lines: 2100
