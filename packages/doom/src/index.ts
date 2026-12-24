@@ -178,6 +178,7 @@ export {
   cleanSvg,
   inkBox,
   inkDrawSize,
+  jpegOrientation,
   mediaAlpha,
   mediaSize,
   mediaTypeOf,

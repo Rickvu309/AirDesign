@@ -23,18 +23,63 @@ export function rasterType(bytes: Uint8Array): RasterType | null {
   return bytes.length >= 16 && fourcc(bytes, 0) === "RIFF" && fourcc(bytes, 8) === "WEBP" ? "image/webp" : null
 }
 
-function jpegSize(bytes: Uint8Array, view: DataView): PixelSize | null {
+const cameraTag = "Exif\0\0"
+const orientationTag = 0x0112
+
+function exifOrientation(view: DataView, start: number, end: number): number {
+  if (start + 8 > end) return 1
+  const little = view.getUint8(start) === 0x49
+  const ifd = start + view.getUint32(start + 4, little)
+  if (ifd + 2 > end) return 1
+  const entries = view.getUint16(ifd, little)
+  for (let at = ifd + 2; at < ifd + 2 + entries * 12 && at + 12 <= end; at += 12) {
+    if (view.getUint16(at, little) !== orientationTag) continue
+    const orientation = view.getUint16(at + 8, little)
+    return orientation >= 1 && orientation <= 8 ? orientation : 1
+  }
+  return 1
+}
+
+type JpegHead = { readonly size: PixelSize; readonly orientation: number }
+
+function jpegHead(bytes: Uint8Array): JpegHead | null {
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
+  let orientation: number | undefined
   let at = 2
   while (at + 4 <= bytes.length) {
     if (bytes[at] !== 0xff) return null
     const marker = bytes[at + 1] ?? 0
+    if (marker === 0xff) {
+      at += 1
+      continue
+    }
     const length = view.getUint16(at + 2)
-    if (length < 2 || at + 2 + length > bytes.length) return null
+    const end = at + 2 + length
+    if (length < 2 || end > bytes.length) return null
+    if (
+      marker === 0xe1 &&
+      orientation === undefined &&
+      length >= 8 &&
+      String.fromCharCode(...bytes.subarray(at + 4, at + 10)) === cameraTag
+    )
+      orientation = exifOrientation(view, at + 10, end)
     if (frameMarkers.has(marker) && length >= 7)
-      return { width: view.getUint16(at + 7), height: view.getUint16(at + 5) }
-    at += 2 + length
+      return {
+        size: { width: view.getUint16(at + 7), height: view.getUint16(at + 5) },
+        orientation: orientation ?? 1,
+      }
+    at = end
   }
   return null
+}
+
+export const jpegOrientation = (bytes: Uint8Array): number =>
+  rasterType(bytes) === "image/jpeg" ? (jpegHead(bytes)?.orientation ?? 1) : 1
+
+function jpegSize(bytes: Uint8Array): PixelSize | null {
+  const head = jpegHead(bytes)
+  if (head === null || head.orientation < 5) return head?.size ?? null
+  return { width: head.size.height, height: head.size.width }
 }
 
 const uint24 = (bytes: Uint8Array, at: number) =>
@@ -87,7 +132,7 @@ export function rasterSize(bytes: Uint8Array): PixelSize | null {
       : type === "image/gif"
         ? gifSize(bytes, view)
         : type === "image/jpeg"
-          ? jpegSize(bytes, view)
+          ? jpegSize(bytes)
           : type === "image/webp"
             ? webpSize(bytes, view)
             : null

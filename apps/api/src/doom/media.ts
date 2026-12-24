@@ -9,7 +9,8 @@ import { anonymousLane } from "../platform/fair-queue.js"
 import { busy, sizeSvg, spent } from "../platform/svg-draw.js"
 import { accountStoredSql } from "./account-room.js"
 import { type ViewSize, drawingBytes, drawingRoom, drawingsOf, keepDrawings, viewOf } from "./picture-view.js"
-import { canEditDeck, deckRole, editorSql } from "./deck-access.js"
+import { canEditDeck, editorSql } from "./deck-access.js"
+import { pictureReader } from "./picture-reader.js"
 
 export { accountStoredSql } from "./account-room.js"
 export { type ViewSize, drawingRoom, viewKeys, viewSides } from "./picture-view.js"
@@ -51,8 +52,12 @@ async function unowned(db: Sql, deck: DeckId, email: string) {
   return (await canEditDeck(db, email, deck)) ? undefined : refused("owner")
 }
 
-async function unreadable(db: Sql, deck: DeckId, email: string) {
-  return (await deckRole(db, deck, email)) === undefined ? refused("owner") : undefined
+type Asked = { readonly deck: DeckId; readonly sha256: StoredPicture }
+
+async function unreadable(db: Sql, { deck, sha256 }: Asked, email: string) {
+  const reads = await pictureReader(db, deck, email)
+  if (reads === undefined) return refused("owner")
+  return reads(sha256) ? undefined : refused("missing")
 }
 
 export const digestOf = (bytes: Uint8Array): StoredPicture =>
@@ -256,11 +261,11 @@ export async function heldBytes(
 
 export async function downloadMedia(
   db: Sql,
-  parsed: { readonly deck: DeckId; readonly sha256: StoredPicture },
+  parsed: Asked,
   email: string,
   store: OriginalStore | undefined,
 ): Promise<unknown> {
-  const missing = await unreadable(db, parsed.deck, email)
+  const missing = await unreadable(db, parsed, email)
   if (missing !== undefined) return missing
   if (store === undefined) return refused("storage")
   const row = await held(db, parsed.deck, parsed.sha256)
@@ -270,23 +275,23 @@ export async function downloadMedia(
 
 export async function mediaView(
   db: Sql,
-  parsed: { readonly deck: DeckId; readonly sha256: StoredPicture },
+  parsed: Asked,
   email: string,
   store: OriginalStore | undefined,
   stores: number,
 ): Promise<Uint8Array | undefined | typeof busy> {
-  if ((await unreadable(db, parsed.deck, email)) !== undefined) return undefined
+  if ((await unreadable(db, parsed, email)) !== undefined) return undefined
   return storedMedia(db, parsed.deck, parsed.sha256, store, stores)
 }
 
 export async function mediaBytes(
   db: Sql,
-  parsed: { readonly deck: DeckId; readonly sha256: StoredPicture },
+  parsed: Asked,
   email: string,
   store: OriginalStore | undefined,
   stores: number,
 ): Promise<unknown> {
-  const missing = await unreadable(db, parsed.deck, email)
+  const missing = await unreadable(db, parsed, email)
   if (missing !== undefined) return missing
   if (store === undefined) return refused("storage")
   const bytes = await storedMedia(db, parsed.deck, parsed.sha256, store, stores)

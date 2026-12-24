@@ -1,5 +1,5 @@
 import { exportBaseName } from "@airdesign/catalog"
-import type * as doom from "@airdesign/doom"
+import * as doom from "@airdesign/doom"
 import type { Picture, PictureSources } from "@airdesign/pptx"
 
 type AssetUrl = (asset: string) => string | undefined
@@ -7,9 +7,10 @@ type AssetUrl = (asset: string) => string | undefined
 const kept = new Set(["image/png", "image/jpeg", "image/gif"])
 const iconScale = 4
 const iconLimit = 1024
+const jpegQuality = 0.9
 const pptxType = "application/vnd.openxmlformats-officedocument.presentationml.presentation"
 
-async function drawn(source: Blob, w: number, h: number): Promise<Uint8Array> {
+async function drawn(source: Blob, w: number, h: number, type = "image/png"): Promise<Uint8Array> {
   const url = URL.createObjectURL(source)
   try {
     const picture = new Image()
@@ -19,9 +20,9 @@ async function drawn(source: Blob, w: number, h: number): Promise<Uint8Array> {
     canvas.width = Math.max(1, Math.round(w))
     canvas.height = Math.max(1, Math.round(h))
     canvas.getContext("2d")?.drawImage(picture, 0, 0, canvas.width, canvas.height)
-    const png = await new Promise<Blob | null>((done) => canvas.toBlob(done, "image/png"))
-    if (png === null) throw new Error("no picture")
-    return new Uint8Array(await png.arrayBuffer())
+    const made = await new Promise<Blob | null>((done) => canvas.toBlob(done, type, jpegQuality))
+    if (made === null) throw new Error("no picture")
+    return new Uint8Array(await made.arrayBuffer())
   } finally {
     URL.revokeObjectURL(url)
   }
@@ -33,14 +34,11 @@ async function assetPicture(url: string): Promise<Picture> {
   const svg = blob.type === "image/svg+xml"
   if (bitmap !== null && kept.has(blob.type)) {
     const type = blob.type === "image/png" ? "png" : blob.type === "image/gif" ? "gif" : "jpeg"
-    const picture = {
-      bytes: new Uint8Array(await blob.arrayBuffer()),
-      type,
-      w: bitmap.width,
-      h: bitmap.height,
-    } as const
+    const { width: w, height: h } = bitmap
     bitmap.close()
-    return picture
+    const stored = new Uint8Array(await blob.arrayBuffer())
+    const turned = doom.jpegOrientation(stored) !== 1
+    return { bytes: turned ? await drawn(blob, w, h, blob.type) : stored, type, w, h }
   }
   const probe = new Image()
   probe.src = url

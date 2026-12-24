@@ -108,6 +108,29 @@ it("asks again for a missing picture when the device comes back online or after 
   expect(asked).toEqual([[first], [first], [first]])
 })
 
+it("asks at once for a refused picture that an undo brings back or that a hidden layer shows again", async () => {
+  const asked: (readonly string[])[] = []
+  const source: AssetSource = {
+    read: async (_deck, hashes) => {
+      asked.push(hashes)
+      return new Map()
+    },
+    url: () => "blob:never",
+  }
+  const opened = await show(pictured(first), source)
+  await opened.edit(pictured(second))
+  expect(asked).toEqual([[first], [second]])
+  await opened.edit(pictured(first))
+  expect(asked).toEqual([[first], [second], [first]])
+  const hidden = pictured(first)
+  for (const node of hidden.nodes.values())
+    if (node.type === "shape") (hidden.nodes as Map<doom.NodeId, doom.Node>).set(node.id, { ...node, hidden: true })
+  await opened.edit(hidden)
+  expect(asked).toHaveLength(3)
+  await opened.edit(pictured(first))
+  expect(asked).toEqual([[first], [second], [first], [first]])
+})
+
 it("shows each picture as it arrives, before the rest have loaded", async () => {
   const png = (await logoCorpus()).find((file) => file.name === "png-mark-1x1.png")!.bytes
   const source: AssetSource = {

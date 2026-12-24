@@ -8,5 +8,5 @@ door:
     accepted-media.ts: [AcceptedMedia, acceptedMedia, mediaSize]
     ink-box.ts: [InkBox, inkBox, inkDrawSize]
     media-bytes.ts: [MediaType, mediaAlpha, mediaTypeOf, mediaTypes, shownRaster]
-    raster-size.ts: [PixelSize]
+    raster-size.ts: [PixelSize, jpegOrientation]
     svg-clean.ts: [cleanSvg, svgSignature, svgToInk]

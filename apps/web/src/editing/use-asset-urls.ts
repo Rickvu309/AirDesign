@@ -14,6 +14,18 @@ export function assetsIn(view: doom.Doom): readonly string[] {
   return [...found]
 }
 
+export function assetsShown(view: doom.Doom): ReadonlySet<string> {
+  const found = new Set<string>()
+  const waiting: (doom.Node | undefined)[] = [doom.deckNode(view)]
+  for (let node = waiting.pop(); node !== undefined; node = waiting.pop()) {
+    if (doom.propOf(node, "hidden") === true) continue
+    for (const paint of doom.propOf(node, "fills") ?? [])
+      if (paint.kind === "image" && paint.visible !== false && sha.test(paint.asset)) found.add(paint.asset)
+    waiting.push(...doom.childrenOf(view, node.id))
+  }
+  return found
+}
+
 export type AssetSource = {
   readonly read: typeof readMedia
   readonly url: (bytes: Uint8Array, type: string) => string
@@ -83,6 +95,7 @@ export function useAssetUrls(deck: string, view: doom.Doom, source = deviceAsset
   const urls = useRef(new Map<string, string>())
   const asked = useRef(new Set<string>())
   const missing = useRef(new Set<string>())
+  const shown = useRef<ReadonlySet<string>>(new Set())
   const [version, setVersion] = useState(0)
   const [retries, setRetries] = useState(0)
 
@@ -121,6 +134,13 @@ export function useAssetUrls(deck: string, view: doom.Doom, source = deviceAsset
   }, [])
 
   useEffect(() => {
+    const was = shown.current
+    shown.current = assetsShown(view)
+    for (const asset of missing.current)
+      if (shown.current.has(asset) && !was.has(asset)) {
+        missing.current.delete(asset)
+        asked.current.delete(asset)
+      }
     const wanted = assetsIn(view).filter((asset) => !asked.current.has(asset) && !urls.current.has(asset))
     if (wanted.length === 0) return
     for (const asset of wanted) asked.current.add(asset)

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 import { limits } from "../model/index.js"
 import { acceptedMedia, mediaSize } from "./accepted-media.js"
 import { shownRaster, mediaAlpha, mediaTypeOf, mediaTypes } from "./media-bytes.js"
-import { overPixelLimit } from "./raster-size.js"
+import { jpegOrientation, overPixelLimit } from "./raster-size.js"
 import { utf8Bytes, utf8Text } from "../model/index.js"
 
 function png(width: number, height: number, colorType = 2): Uint8Array {
@@ -49,6 +49,25 @@ const extended = (alpha: boolean) => webp("VP8X", [alpha ? 0x10 : 0, 0, 0, 0, 0x
 const svg = (root: string) =>
   ascii(`<svg xmlns="http://www.w3.org/2000/svg" ${root}><rect width="1" height="1"/></svg>`)
 
+const short = (value: number, little: boolean) => (little ? [value & 0xff, value >> 8] : [value >> 8, value & 0xff])
+
+function exif(orientation: number, little = false): readonly number[] {
+  const order = little ? [0x49, 0x49, 0x2a, 0, 8, 0, 0, 0] : [0x4d, 0x4d, 0, 0x2a, 0, 0, 0, 8]
+  const entry = (tag: number, value: number) => [
+    ...short(tag, little),
+    ...short(3, little),
+    ...(little ? [1, 0, 0, 0] : [0, 0, 0, 1]),
+    ...short(value, little),
+    0,
+    0,
+  ]
+  return [...ascii("Exif\0\0"), ...order, ...short(2, little), ...entry(0x0100, 7), ...entry(0x0112, orientation)]
+}
+
+const app1 = (body: readonly number[]) => [0xff, 0xe1, ...short(body.length + 2, false), ...body]
+const photo = (...segments: readonly (readonly number[])[]) =>
+  Uint8Array.from([0xff, 0xd8, ...segments.flat(), ...jpeg.subarray(2)])
+
 describe("an image's type and size read from its bytes", () => {
   it("names PNG, JPEG, GIF, WebP and SVG from their first bytes and nothing else", () => {
     expect(mediaTypeOf(png(1, 1))).toBe("image/png")
@@ -86,6 +105,33 @@ describe("an image's type and size read from its bytes", () => {
     expect(mediaSize(svg('width="400" viewBox="0 0 200 50"'))).toEqual({ width: 400, height: 100 })
     expect(mediaSize(svg(""))).toBeNull()
     expect(mediaSize(svg('viewBox="0 0 0 50"'))).toBeNull()
+  })
+
+  it("sizes a camera photo as a person sees it, by the first camera tag that says how it is turned", () => {
+    const [lying, standing] = [
+      { width: 640, height: 480 },
+      { width: 480, height: 640 },
+    ]
+    for (const little of [true, false])
+      for (const orientation of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]) {
+        const turned = photo(app1(exif(orientation, little)))
+        const quarter = orientation >= 5 && orientation <= 8
+        expect([orientation, mediaSize(turned)]).toEqual([orientation, quarter ? standing : lying])
+        expect(acceptedMedia(turned)).toMatchObject({ bytes: turned, ...(quarter ? standing : lying) })
+        expect(jpegOrientation(turned)).toBe(orientation >= 1 && orientation <= 8 ? orientation : 1)
+      }
+    const words = app1([...ascii("http://ns.adobe.com/xap/1.0/\0<x/>")])
+    expect(mediaSize(photo(words, app1(exif(6)), words))).toEqual(standing)
+    expect(mediaSize(photo(app1(exif(6)), app1(exif(1))))).toEqual(standing)
+  })
+
+  it("reads a photo with a broken or cut camera tag as not turned, and never fails on it", () => {
+    const whole = exif(6)
+    for (let kept = 0; kept < whole.length - 4; kept += 1)
+      expect([kept, mediaSize(photo(app1(whole.slice(0, kept))))]).toEqual([kept, { width: 640, height: 480 }])
+    const far = whole.map((byte, at) => (at >= 10 && at < 14 ? 0xff : byte))
+    expect(mediaSize(photo(app1(far)))).toEqual({ width: 640, height: 480 })
+    expect(jpegOrientation(png(4, 2))).toBe(1)
   })
 
   it("says whether an image can hold see-through pixels", () => {

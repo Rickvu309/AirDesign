@@ -218,6 +218,7 @@ isLaidOut
 isLive
 isRefusal
 joinedTops
+jpegOrientation
 keptByHand
 labelStyle
 land

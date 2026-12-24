@@ -116,10 +116,16 @@ export async function deckNode(stack: Stack, opened: Deck): Promise<string> {
   return deck.id
 }
 
-export async function landProps(stack: Stack, opened: Deck, node: string, props: Readonly<Record<string, unknown>>) {
+export async function landProps(
+  stack: Stack,
+  opened: Deck,
+  node: string,
+  props: Readonly<Record<string, unknown>>,
+  seen: { readonly base?: number } = {},
+) {
   counter += 1
   const { doomRoutes } = await catalog()
-  const writes = Object.entries(props).map(([prop, value]) => ({ node, prop, value }))
+  const writes = Object.entries(props).map(([prop, value]) => ({ node, prop, value, ...seen }))
   const edit = { once: `test-${String(counter)}`, author: { kind: "person", id: "other-tab" }, writes }
   const landed = await stack.post(doomRoutes.edit.path, { deck: opened.deck, edit }, opened.cookie)
   if (landed.json.ok !== true) throw new Error(JSON.stringify(landed.json))
