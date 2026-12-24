@@ -63,6 +63,7 @@ from (
   union select account from deck.media
   union select owner from deck.template
 ) holder
+where holder.email is not null
 order by bytes desc, holder.email limit $1`
 
 export async function spaceUsed(deck: Sql): Promise<SpaceUsed> {

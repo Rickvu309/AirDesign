@@ -126,10 +126,12 @@ it("gives each account the size its own storage limit counts, with or without a 
     deck,
     guest.email,
   ])
+  await stack.admin.query("insert into deck.edit_bytes (deck, account, bytes) values ($1, null, 1000)", [deck])
 
   const { people } = await spaceUsed(stack.deck)
 
   expect(people.map(({ email }) => email)).toContain(guest.email)
+  expect(people.map(({ email }) => email)).not.toContain(null)
   expect(new Set(people.map(({ bytes }) => bytes)).size).toBeGreaterThan(1)
   for (const { email, bytes } of people) {
     const { rows } = await stack.admin.query<{ bytes: number }>(`select ${accountStoredSql("$1")}::float8 as bytes`, [
