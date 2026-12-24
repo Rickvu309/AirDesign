@@ -209,7 +209,7 @@ it("gives an admin's agent every service in the one overview call", async () => 
     openAdminDesk(options, () => now, ["https://site.example", "https://app.example"]),
   )(admin)?.admin
   const overview = await agent?.({ view: "overview", days: 7, hideTeam: true })
-  expect(Object.keys(overview ?? {}).at(-1)).toBe("bars")
+  expect(Object.keys(overview ?? {}).slice(-2)).toEqual(["returning", "bars"])
   expect(overview).toMatchObject({
     people: 2,
     feedback: [{ email: person, link: linearLink }],
