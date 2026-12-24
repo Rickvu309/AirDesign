@@ -1,7 +1,8 @@
 import * as doom from "@airdesign/doom"
-import type { Content, Matrix } from "./content.js"
+import { type Area, type Content, type Matrix, strokedArea } from "./content.js"
 import { paintBody } from "./fills.js"
 import type { EmbeddedFont } from "./fonts.js"
+import { opsBounds } from "./gradients.js"
 import { paintKind } from "./kind-paint.js"
 import { paintBodyWithShadows } from "./shadows.js"
 import { paintStrokes } from "./strokes.js"
@@ -33,18 +34,30 @@ export const unflipped = (box: Resolved["box"]): Resolved["box"] => ({ ...box, f
 const silhouette = (node: Resolved) =>
   pathOps(doom.outlineOf(node).fill ?? doom.roundedRectPath(node.box.w, node.box.h, node.radius))
 
+function paintedArea(node: Resolved, outline: doom.Outline, matrix: Matrix): Area | undefined {
+  const { box, geometry, stroke } = node
+  const reaches = node.children.length > 0 || node.text !== null || node.effects.length > 0
+  if (reaches || geometry?.kind === "line" || doom.ownsArt(geometry)) return undefined
+  const paths = [doom.roundedRectPath(box.w, box.h, [0, 0, 0, 0]), outline.fill ?? "", ...outline.stroke]
+  const { x, y, w, h } = opsBounds(paths.map(pathOps).join(" "))!
+  const left = box.flipH ? box.w - x - w : x
+  const top = box.flipV ? box.h - y - h : y
+  return strokedArea({ x: left, y: top, w, h }, stroke?.weight ?? 0, matrix)
+}
+
 function paintNode(walk: Walk, node: Resolved): void {
   const { content, matrix } = walk
   const box = node.box
   const turn = doom.artMatrix(doom.identityMatrix, unflipped(box))
   const flip = doom.artMatrix(doom.identityMatrix, { ...box, x: 0, y: 0, rotation: 0 })
-  walk.placed.push({ node, matrix: multiply(matrix, turn) })
+  const turned = multiply(matrix, turn)
+  walk.placed.push({ node, matrix: turned })
+  const outline = doom.outlineOf(node)
   const paint = (into: Content) => {
     into.saved(() => {
       into.transform(flip)
-      const outline = doom.outlineOf(node)
       paintBodyWithShadows(into, node, () => paintBody(into, node, outline))
-      paintStrokes(into, node, outline)
+      paintStrokes(into, node, outline, multiply(turned, flip))
       paintKind(into, node)
     })
     paintText(into, node, walk.fonts)
@@ -60,13 +73,13 @@ function paintNode(walk: Walk, node: Resolved): void {
         into.op(`${pathOps(round)} W n`)
       }
       into.transform(shift)
-      paintNodes({ ...walk, content: into, matrix: multiply(multiply(matrix, turn), shift) }, node.children)
+      paintNodes({ ...walk, content: into, matrix: multiply(turned, shift) }, node.children)
     })
   }
   content.saved(() => {
     content.transform(turn)
     if (node.opacity === 1) paint(content)
-    else content.group(node.opacity, paint)
+    else content.group(node.opacity, paint, paintedArea(node, outline, turned))
   })
 }
 

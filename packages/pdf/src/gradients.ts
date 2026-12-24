@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { type Area, Content, type Matrix, num, rgb } from "./content.js"
+import { type Area, Content, type Matrix, num, rgb, strokedArea } from "./content.js"
 import { pathOps } from "./svg-path.js"
 
 type Gradient = Extract<doom.ResolvedPaint, { kind: "gradient" }>
@@ -66,7 +66,7 @@ function paintShading(content: Content, shading: string): Content {
   return content.op(`${content.resources.shading(ref)} sh`)
 }
 
-const masked = (content: Content, mask: Content, area?: Area) =>
+const masked = (content: Content, mask: Content, area: Area) =>
   content.op(`${content.resources.softMask("Luminosity", mask, area)} gs`)
 
 function radialSpace({ center, radius }: Gradient, { x, y, w, h }: Area): Matrix {
@@ -154,7 +154,14 @@ export function opsBounds(ops: string): Area | null {
   return { x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y }
 }
 
-export function paintGradientStroke(content: Content, gradient: Gradient, d: string, style: string): void {
+export function paintGradientStroke(
+  content: Content,
+  gradient: Gradient,
+  d: string,
+  style: string,
+  weight: number,
+  matrix: Matrix,
+): void {
   const ops = pathOps(d)
   const bounds = opsBounds(ops)
   if (bounds === null || bounds.w <= 0 || bounds.h <= 0) return
@@ -171,10 +178,12 @@ export function paintGradientStroke(content: Content, gradient: Gradient, d: str
     gradient.shape === "radial"
       ? radialSpace(gradient, bounds)
       : ([bounds.w, 0, 0, bounds.h, bounds.x, bounds.y] as const)
+  const area = strokedArea(bounds, weight, matrix)
   const faded = () =>
-    paintShading(masked(new Content(content.resources), mask).transform(space), shadingOf(gradient, line, "Gray"))
+    paintShading(masked(new Content(content.resources), mask, area).transform(space), shadingOf(gradient, line, "Gray"))
   content.saved(() => {
-    masked(content, fades(gradient) ? faded() : mask)
+    content.op(`${num(area.x)} ${num(area.y)} ${num(area.w)} ${num(area.h)} re W n`)
+    masked(content, fades(gradient) ? faded() : mask, area)
     content.alpha(gradient.opacity).transform(space)
     paintShading(content, shadingOf(gradient, line, "RGB"))
   })
