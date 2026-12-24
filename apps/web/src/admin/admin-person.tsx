@@ -10,9 +10,9 @@ import { adminRow, adminText, displayName, followLink, personPath, type AdminNav
 import { AdminAvatar, AdminCopy, AdminPanel, AdminQuiet } from "./admin-parts"
 import type { PersonServices } from "./admin-services"
 import { TimelinePanel } from "./admin-timeline"
-import { placeInTrail } from "./admin-trail"
+import { placeInTrail, type AdminPlace } from "./admin-trail"
 
-const step = "flex size-7 items-center justify-center rounded-md"
+const step = "flex size-7 max-md:size-11 items-center justify-center rounded-md"
 
 function Step({
   email,
@@ -41,12 +41,10 @@ function Step({
   )
 }
 
-function Neighbours({ email, navigate }: { email: string; navigate: AdminNavigate }) {
-  const place = placeInTrail(email)
-  if (place === undefined || place.total < 2) return null
+function Neighbours({ place, navigate }: { place: AdminPlace; navigate: AdminNavigate }) {
   return (
-    <span className="ms-auto flex shrink-0 items-center gap-1">
-      <span className="me-1 tabular-nums">{timelinePlace(place.place, place.total)}</span>
+    <span className="ms-auto flex shrink-0 items-center gap-1 max-md:ms-0 max-md:flex-1">
+      <span className="me-1 tabular-nums max-md:me-auto">{timelinePlace(place.place, place.total)}</span>
       <Step email={place.previous} label={timelineCopy.previous} icon={ChevronLeft} navigate={navigate} />
       <Step email={place.next} label={timelineCopy.next} icon={ChevronRight} navigate={navigate} />
     </span>
@@ -66,17 +64,24 @@ export function AdminPersonPage({
 }) {
   const person = data.person
   const name = displayName(person)
+  const place = placeInTrail(person.email)
+  const steps = place !== undefined && place.total > 1 ? place : undefined
   return (
     <>
-      <nav aria-label={adminCopy.people} className={cn(adminText.dense, "mb-3 flex items-center gap-1.5")}>
-        <a href={adminPaths.people} onClick={followLink(navigate)} className="hover:text-foreground">
+      <nav
+        aria-label={adminCopy.people}
+        className={cn(adminText.dense, "mb-3 flex items-center gap-1.5", steps === undefined && "max-md:hidden")}
+      >
+        <a href={adminPaths.people} onClick={followLink(navigate)} className="hover:text-foreground max-md:hidden">
           {adminCopy.people}
         </a>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page" className="font-medium text-foreground">
+        <span aria-hidden="true" className="max-md:hidden">
+          /
+        </span>
+        <span aria-current="page" className="font-medium text-foreground max-md:hidden">
           {name}
         </span>
-        <Neighbours email={person.email} navigate={navigate} />
+        {steps === undefined ? null : <Neighbours place={steps} navigate={navigate} />}
       </nav>
       <header className="mb-5 flex items-start gap-3 max-md:flex-wrap">
         <AdminAvatar name={name} size="large" />

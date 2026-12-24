@@ -6,6 +6,7 @@ import { adminBarName, adminBarPeople, adminCopy, adminDate, adminShare, adminUn
 import { cn } from "@/lib/class-names"
 import { adminText, type AdminNavigate } from "./admin-nav"
 import { AdminQuiet, PeopleNamed } from "./admin-parts"
+import { useScrub } from "./admin-scrub"
 
 const partialFill =
   "border border-primary bg-[repeating-linear-gradient(135deg,var(--primary)_0_1.5px,transparent_1.5px_6px)]"
@@ -25,6 +26,7 @@ function BarPeople({ bar, navigate }: { bar: AdminBar; navigate: AdminNavigate }
 export function PeriodChart({ bars, navigate }: { bars: AdminOverview["bars"]; navigate: AdminNavigate }) {
   const [chosen, setChosen] = useState<number | null>(null)
   const list = useRef<HTMLUListElement>(null)
+  const scrub = useScrub(setChosen)
   const most = Math.max(0, ...bars.map((bar) => bar.people))
   const step = Math.max(1, Math.ceil(most / 3))
   const ticks = [3, 2, 1, 0].map((at) => at * step)
@@ -59,7 +61,7 @@ export function PeriodChart({ bars, navigate }: { bars: AdminOverview["bars"]; n
                 <div key={tick} className={cn("h-px", tick === 0 ? "bg-line" : "border-t border-dashed border-line")} />
               ))}
             </div>
-            <ul ref={list} className={cn("relative flex h-full px-[2%]", gap)}>
+            <ul ref={list} {...scrub} className={cn("relative flex touch-pan-y h-full px-[2%]", gap)}>
               {bars.map((each, at) => (
                 <li key={each.from} className="h-full min-w-0 flex-1">
                   <Button
@@ -132,6 +134,7 @@ export function PeriodChart({ bars, navigate }: { bars: AdminOverview["bars"]; n
             <Button
               variant="ghost"
               size="icon"
+              className="max-md:size-11"
               aria-label={adminCopy.barBefore}
               disabled={chosen === 0}
               onClick={() => setChosen(chosen - 1)}
@@ -141,6 +144,7 @@ export function PeriodChart({ bars, navigate }: { bars: AdminOverview["bars"]; n
             <Button
               variant="ghost"
               size="icon"
+              className="max-md:size-11"
               aria-label={adminCopy.barAfter}
               disabled={chosen === last}
               onClick={() => setChosen(chosen + 1)}

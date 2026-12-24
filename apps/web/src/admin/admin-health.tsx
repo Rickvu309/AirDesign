@@ -26,7 +26,7 @@ import {
 } from "@/copy/admin-health-copy"
 import { cn } from "@/lib/class-names"
 import { longestPause, PauseChart } from "./admin-health-chart"
-import { adminRow, adminText } from "./admin-nav"
+import { adminReach, adminRow, adminText } from "./admin-nav"
 import { ShipRow } from "./admin-overview"
 import { AdminHeader, AdminLink, AdminPanel, AdminQuiet, AdminTag, AdminTile } from "./admin-parts"
 import { AdminServicePanel, sourceDot, sourceWords, type AdminService } from "./admin-services"
@@ -175,6 +175,7 @@ function Verdict({
           type="button"
           variant="outline"
           size="sm"
+          className="relative max-md:after:absolute max-md:after:-inset-2"
           onClick={(event) => {
             event.currentTarget.parentElement?.focus()
             database.again()
@@ -210,13 +211,13 @@ function ErrorList({ data }: { data: Live<"sentry"> }) {
     <ul>
       {data.issues.map((issue) => (
         <li key={issue.link} className={adminRow}>
-          <div className="min-w-0">
+          <div className="relative min-w-0">
             <a
               href={issue.link}
               target="_blank"
               rel="noreferrer"
               title={issue.title}
-              className={cn(adminText.body, "block truncate hover:underline")}
+              className={cn(adminText.body, adminReach, "block truncate hover:underline")}
             >
               {issue.title}
             </a>
@@ -265,6 +266,7 @@ function ServiceRow({ name, service: { source, again } }: { name: Name; service:
             type="button"
             variant="outline"
             size="sm"
+            className="relative max-md:after:absolute max-md:after:-inset-2"
             aria-label={adminTryAgain(name)}
             onClick={(event) => {
               event.currentTarget.closest("li")?.focus()

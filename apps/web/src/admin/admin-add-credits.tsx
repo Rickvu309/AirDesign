@@ -1,7 +1,8 @@
 import { mostAddedCents, noteLength } from "@airdesign/catalog"
-import { useId, useState } from "react"
+import { useEffect, useEffectEvent, useId, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { ConfirmationDialog } from "@/components/ui/dialog"
+import { ConfirmationDrawer } from "@/components/ui/drawer"
 import { Input } from "@/components/ui/input"
 import {
   adminAddButton,
@@ -19,6 +20,7 @@ import { creditAmount } from "@/copy/credits-copy"
 import { cn } from "@/lib/class-names"
 import { centsField, creditNote, creditPresets, readCents } from "./admin-credit-amount"
 import { adminText } from "./admin-nav"
+import { usePhone } from "./admin-phone-size"
 
 export type AddCreditsAsk = { readonly cents: number; readonly note: string | undefined }
 
@@ -29,6 +31,7 @@ export function AddCreditsDialog({
   start = { amount: centsField(creditPresets[1]), note: "" },
   problem,
   busy,
+  leaving = false,
   onAdd,
   onClose,
 }: {
@@ -38,6 +41,7 @@ export function AddCreditsDialog({
   start?: { amount: string; note: string }
   problem: string
   busy: boolean
+  leaving?: boolean
   onAdd: (ask: AddCreditsAsk) => void
   onClose: () => void
 }) {
@@ -46,19 +50,24 @@ export function AddCreditsDialog({
   const ids = useId()
   const cents = readCents(amount)
   const wrong = amount.trim() !== "" && cents === undefined
-  return (
-    <ConfirmationDialog
-      className="w-110"
-      title={adminAddFor(name)}
-      body={adminAddDetail(email, balance)}
-      action={busy ? adminCopy.adding : adminAddButton(cents)}
-      busy={busy}
-      ready={cents !== undefined}
-      onCancel={onClose}
-      onConfirm={() => {
-        if (cents !== undefined && !busy) onAdd({ cents, note: creditNote(note) })
-      }}
-    >
+  const phone = usePhone()
+  const close = useEffectEvent(onClose)
+  useEffect(() => {
+    if (leaving && !phone) close()
+  }, [leaving, phone])
+  const ask = {
+    title: adminAddFor(name),
+    body: adminAddDetail(email, balance),
+    action: busy ? adminCopy.adding : adminAddButton(cents),
+    busy,
+    ready: cents !== undefined,
+    onCancel: onClose,
+    onConfirm: () => {
+      if (cents !== undefined && !busy) onAdd({ cents, note: creditNote(note) })
+    },
+  }
+  const form = (
+    <>
       <fieldset className="mt-5">
         <legend className={cn(adminText.body, "font-medium")}>{adminCopy.amount}</legend>
         <div className="mt-2 flex flex-wrap gap-2">
@@ -69,6 +78,7 @@ export function AddCreditsDialog({
               variant="chip"
               size="choice-wide"
               aria-pressed={cents === preset}
+              className="max-md:h-11 max-md:flex-1"
               onClick={() => setAmount(centsField(preset))}
             >
               {adminPreset(preset)}
@@ -78,10 +88,11 @@ export function AddCreditsDialog({
             variant="field"
             type="text"
             inputMode="decimal"
+            enterKeyHint="done"
             aria-label={adminCopy.customAmount}
             aria-invalid={wrong || undefined}
             aria-describedby={`${ids}-limit`}
-            className="min-w-24 flex-1"
+            className="min-w-24 flex-1 max-md:h-11 max-md:basis-full"
             value={amount}
             onChange={(event) => setAmount(event.currentTarget.value)}
           />
@@ -99,7 +110,8 @@ export function AddCreditsDialog({
         type="text"
         maxLength={noteLength}
         aria-describedby={`${ids}-note-hint`}
-        className="mt-2 w-full"
+        className="mt-2 w-full max-md:h-11"
+        enterKeyHint="done"
         value={note}
         onChange={(event) => setNote(event.currentTarget.value)}
       />
@@ -122,6 +134,15 @@ export function AddCreditsDialog({
           {problem}
         </p>
       )}
+    </>
+  )
+  return phone ? (
+    <ConfirmationDrawer {...ask} leaving={leaving}>
+      {form}
+    </ConfirmationDrawer>
+  ) : (
+    <ConfirmationDialog {...ask} className="w-110">
+      {form}
     </ConfirmationDialog>
   )
 }

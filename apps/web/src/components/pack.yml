@@ -18,6 +18,7 @@ public:
   - ui/collapsible.tsx
   - ui/context-menu.tsx
   - ui/dialog.tsx
+  - ui/drawer.tsx
   - ui/dropdown-menu.tsx
   - ui/editor-icons.tsx
   - ui/gemini-art.svg

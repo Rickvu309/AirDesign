@@ -2,7 +2,7 @@ import { adminStages } from "@airdesign/catalog"
 import { adminCopy, adminCopyEmails } from "@/copy/admin-copy"
 import { peopleColumns } from "./admin-people-columns"
 import { sortedBy, type PeopleAsk, type PeopleList } from "./admin-people-list"
-import { AdminChoice, AdminChoices, AdminCopy } from "./admin-parts"
+import { AdminChoice, AdminChoices, AdminCopy, AdminFilterRow } from "./admin-parts"
 
 export function PeopleFilters({
   ask,
@@ -16,41 +16,43 @@ export function PeopleFilters({
   const { counts, shown } = list
   return (
     <div className="mb-3 flex flex-wrap items-center gap-2">
-      <AdminChoices label={adminCopy.stage}>
-        <AdminChoice
-          pressed={ask.stage === undefined}
-          count={counts.all}
-          onPress={() => onAsk({ ...ask, stage: undefined })}
-        >
-          {adminCopy.everyone}
-        </AdminChoice>
-        {adminStages.map((stage) => (
+      <AdminFilterRow>
+        <AdminChoices label={adminCopy.stage}>
           <AdminChoice
-            key={stage}
-            pressed={ask.stage === stage}
-            count={counts[stage]}
-            onPress={() => onAsk({ ...ask, stage })}
+            pressed={ask.stage === undefined}
+            count={counts.all}
+            onPress={() => onAsk({ ...ask, stage: undefined })}
           >
-            {adminCopy.stages[stage]}
+            {adminCopy.everyone}
           </AdminChoice>
-        ))}
-      </AdminChoices>
-      <AdminChoice
-        look="chip"
-        pressed={ask.aira}
-        count={counts.aira}
-        onPress={() => onAsk({ ...ask, aira: !ask.aira })}
-      >
-        {adminCopy.usesAira}
-      </AdminChoice>
-      <AdminChoice
-        look="chip"
-        pressed={ask.agent}
-        count={counts.agent}
-        onPress={() => onAsk({ ...ask, agent: !ask.agent })}
-      >
-        {adminCopy.hasAgent}
-      </AdminChoice>
+          {adminStages.map((stage) => (
+            <AdminChoice
+              key={stage}
+              pressed={ask.stage === stage}
+              count={counts[stage]}
+              onPress={() => onAsk({ ...ask, stage })}
+            >
+              {adminCopy.stages[stage]}
+            </AdminChoice>
+          ))}
+        </AdminChoices>
+        <AdminChoice
+          look="chip"
+          pressed={ask.aira}
+          count={counts.aira}
+          onPress={() => onAsk({ ...ask, aira: !ask.aira })}
+        >
+          {adminCopy.usesAira}
+        </AdminChoice>
+        <AdminChoice
+          look="chip"
+          pressed={ask.agent}
+          count={counts.agent}
+          onPress={() => onAsk({ ...ask, agent: !ask.agent })}
+        >
+          {adminCopy.hasAgent}
+        </AdminChoice>
+      </AdminFilterRow>
       <div className="ms-auto flex items-center gap-2 max-md:ms-0 max-md:w-full max-md:justify-between">
         <div className="md:hidden">
           <select
@@ -60,7 +62,7 @@ export function PeopleFilters({
               const column = peopleColumns.find((each) => each.sort === event.target.value)
               if (column !== undefined) onAsk(sortedBy(ask, column.sort))
             }}
-            className="h-9 rounded-lg border border-line bg-background px-2 text-[length:var(--type-dense)] text-foreground"
+            className="h-11 rounded-lg border border-line bg-background px-2 text-[length:var(--type-dense)] text-foreground"
           >
             {peopleColumns.map((column) => (
               <option key={column.sort} value={column.sort}>

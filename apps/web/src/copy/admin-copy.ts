@@ -29,6 +29,7 @@ export const adminCopy = {
   admin: "Admin",
   brand: "AirDesign",
   overview: "Overview",
+  more: "More",
   needsYou: "Needs you",
   nobodyNeedsYou:
     "Nobody needs you right now. People show here when they send feedback, get stuck or stop coming back.",

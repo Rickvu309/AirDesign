@@ -57,7 +57,7 @@ function DialogPopup({
         variant === "sheet" &&
           "fixed top-1/2 left-1/2 z-50 w-124 max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-transparent bg-white shadow-[var(--shadow-sheet)] outline-none",
         variant === "jump" &&
-          "fixed top-[12dvh] left-1/2 z-50 flex max-h-[min(42rem,76dvh)] w-140 max-w-[calc(100%-2rem)] -translate-x-1/2 flex-col overflow-hidden rounded-2xl bg-background text-foreground shadow-[var(--shadow-confirmation)] outline-none transition-none data-starting-style:scale-100 data-starting-style:opacity-100 data-ending-style:opacity-100 max-md:top-4 max-md:max-h-[55dvh]",
+          "fixed top-[12dvh] left-1/2 z-50 flex max-h-[min(42rem,76dvh)] w-140 max-w-[calc(100%-2rem)] -translate-x-1/2 flex-col overflow-hidden rounded-2xl bg-background text-foreground shadow-[var(--shadow-confirmation)] outline-none transition-none data-starting-style:scale-100 data-starting-style:opacity-100 data-ending-style:opacity-100 max-md:inset-0 max-md:max-h-none max-md:w-full max-md:max-w-none max-md:translate-x-0 max-md:rounded-none max-md:pt-[env(safe-area-inset-top)] max-md:shadow-none",
         className,
       )}
       {...props}

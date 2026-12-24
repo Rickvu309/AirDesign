@@ -39,7 +39,7 @@ function Head({ column, ask, onAsk }: { column: PeopleColumn; ask: PeopleAsk; on
       scope="col"
       aria-sort={sorted ? (ask.direction === "up" ? "ascending" : "descending") : undefined}
       className={cn(
-        "sticky top-0 z-10 bg-background px-0.5 py-0 md:first:ps-2.5 font-medium shadow-[inset_0_-1px_0_0_var(--line)]",
+        "sticky top-0 z-10 max-md:top-[calc(3rem+env(safe-area-inset-top))] bg-background px-0.5 py-0 md:first:ps-2.5 font-medium shadow-[inset_0_-1px_0_0_var(--line)]",
         column.width,
         phoneLook(column, ask.sort),
       )}
@@ -50,7 +50,7 @@ function Head({ column, ask, onAsk }: { column: PeopleColumn; ask: PeopleAsk; on
         size="compact"
         title={column.means}
         onClick={() => onAsk(sortedBy(ask, column.sort))}
-        className={cn("my-1 w-full", column.number ? "justify-end" : "justify-start")}
+        className={cn("my-1 w-full max-md:h-9", column.number ? "justify-end" : "justify-start")}
       >
         {column.label}
         {sorted ? <Arrow aria-hidden="true" className={column.number ? "order-first" : undefined} /> : null}
@@ -78,7 +78,7 @@ function Row({
       onClick={(event) => {
         if (!(event.target instanceof Element) || event.target.closest("a") === null) navigate(href)
       }}
-      className="cursor-pointer shadow-[inset_0_-1px_0_0_var(--line)] last:shadow-none hover:bg-muted/60"
+      className="cursor-pointer shadow-[inset_0_-1px_0_0_var(--line)] last:shadow-none hover:bg-muted/60 active:bg-muted"
     >
       <td className={cell}>
         <div className="flex items-center gap-3">
@@ -87,7 +87,7 @@ function Row({
             <a
               href={href}
               onClick={followLink(navigate)}
-              className="block scroll-mt-16 truncate font-medium hover:underline"
+              className="block scroll-mt-16 max-md:scroll-mt-28 truncate font-medium hover:underline"
             >
               {displayName(person)}
             </a>
@@ -189,7 +189,7 @@ export function AdminPeopleView({
         title={adminCopy.people}
         note={ask.stage === undefined ? count : `${count}. ${adminCopy.stageMeans[ask.stage]}.`}
       >
-        <label className="flex h-9 w-72 items-center gap-2 rounded-[var(--shape-card)] border border-line bg-background px-3 text-[length:var(--type-dense)] max-md:w-full">
+        <label className="flex h-9 max-md:h-11 w-72 items-center gap-2 rounded-[var(--shape-card)] border border-line bg-background px-3 text-[length:var(--type-dense)] max-md:w-full">
           <Search aria-hidden="true" className="size-4 shrink-0 text-faint" />
           <Input
             type="search"

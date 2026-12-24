@@ -6,6 +6,8 @@ import { adminDate, adminMoney } from "@/copy/admin-copy"
 import { cn } from "@/lib/class-names"
 import { costScale, labelledDays, modelColors, type ModelFill } from "./admin-aira-scale"
 import { adminText } from "./admin-nav"
+import { useScrub } from "./admin-scrub"
+import { usePhone } from "./admin-phone-size"
 
 type Day = AdminAira["daily"][number]
 
@@ -19,6 +21,7 @@ export function ModelSwatch({ fill }: { fill: ModelFill | undefined }) {
 
 export function AiraCostChart({ data }: { data: AdminAira }) {
   const [picked, setPicked] = useState<string | null>(null)
+  const scrub = useScrub((at) => setPicked(data.daily[at]?.day ?? null))
   const days = useRef<HTMLUListElement>(null)
   useEffect(() => {
     const list = days.current
@@ -28,7 +31,7 @@ export function AiraCostChart({ data }: { data: AdminAira }) {
   }, [])
   const colors = modelColors(data.models.map((each) => each.model))
   const scale = costScale(Math.max(0, ...data.daily.map(totalOf)))
-  const labelled = labelledDays(data.daily.length)
+  const labelled = labelledDays(data.daily.length, usePhone())
   const day = data.daily.find((each) => each.day === picked)
   const amounts = data.models.map((each) => ({
     model: each.model,
@@ -73,7 +76,12 @@ export function AiraCostChart({ data }: { data: AdminAira }) {
                 <div key={tick} className="h-px bg-line" />
               ))}
             </div>
-            <ul aria-label={adminAiraCopy.perDay} ref={days} className="relative flex h-full items-end">
+            <ul
+              aria-label={adminAiraCopy.perDay}
+              ref={days}
+              {...scrub}
+              className="relative flex touch-pan-y h-full items-end"
+            >
               {data.daily.map((each, at) => (
                 <li
                   key={each.day}

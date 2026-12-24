@@ -59,3 +59,5 @@ export const adminText = {
 
 export const adminRow =
   "flex items-start justify-between gap-4 py-2.5 shadow-[inset_0_-1px_0_0_var(--line)] first:pt-0 last:pb-0 last:shadow-none"
+
+export const adminReach = "max-md:after:absolute max-md:after:-inset-x-1 max-md:after:-inset-y-3"

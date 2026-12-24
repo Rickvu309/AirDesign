@@ -22,7 +22,7 @@ export function AdminCopy({ text, label, disabled = false }: { text: string; lab
       type="button"
       variant="outline"
       size="sm"
-      className="h-8 max-md:h-9"
+      className="h-8 max-md:h-11"
       disabled={disabled}
       onClick={() =>
         void navigator.clipboard.writeText(text).then(
@@ -55,7 +55,7 @@ export function AdminLink({
       aria-label={label}
       target="_blank"
       rel="noreferrer"
-      className="inline-flex shrink-0 items-center gap-0.5 whitespace-nowrap text-[length:var(--type-dense)] leading-ui-tight text-tint-text hover:underline"
+      className="relative inline-flex shrink-0 items-center gap-0.5 max-md:after:absolute max-md:after:-inset-x-2 max-md:after:-inset-y-3.5 whitespace-nowrap text-[length:var(--type-dense)] leading-ui-tight text-tint-text hover:underline"
     >
       {children}
       <ArrowUpRight aria-hidden="true" className="size-3.5" />
@@ -154,7 +154,7 @@ export function AdminChoice({
       type="button"
       variant={look}
       size={look === "chip" ? "chip" : "sm"}
-      className={cn("gap-1.5 max-md:h-9", look === "chip" && "h-8")}
+      className={cn("shrink-0 gap-1.5 max-md:h-10", look === "chip" && "h-8")}
       aria-pressed={pressed}
       onClick={onPress}
     >
@@ -166,7 +166,19 @@ export function AdminChoice({
 
 export function AdminChoices({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div role="group" aria-label={label} className="flex flex-wrap items-center gap-0.5 rounded-lg bg-line/60 p-0.5">
+    <div
+      role="group"
+      aria-label={label}
+      className="flex flex-wrap items-center gap-0.5 rounded-lg bg-line/60 p-0.5 max-md:shrink-0 max-md:flex-nowrap"
+    >
+      {children}
+    </div>
+  )
+}
+
+export function AdminFilterRow({ children }: { children: ReactNode }) {
+  return (
+    <div className="contents max-md:-mx-4 max-md:flex max-md:w-screen max-md:items-center max-md:gap-2 max-md:overflow-x-auto max-md:overscroll-x-contain max-md:px-4 max-md:[scrollbar-width:none]">
       {children}
     </div>
   )
@@ -182,7 +194,7 @@ export function AdminHideTeam({
   onHideTeam: (next: boolean) => void
 }) {
   return (
-    <label className="flex h-9 shrink-0 cursor-pointer items-center gap-2 text-[length:var(--type-dense)] leading-ui-tight text-quiet">
+    <label className="flex h-9 max-md:-my-2 max-md:h-11 shrink-0 cursor-pointer items-center gap-2 text-[length:var(--type-dense)] leading-ui-tight text-quiet">
       <Switch checked={hideTeam} onCheckedChange={(next) => onHideTeam(next)} />
       {adminHidden(hidden)}
     </label>
@@ -231,14 +243,14 @@ export function PeopleNamed({
   const follow = followLink(navigate)
   return (
     <>
-      <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
+      <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2 max-md:gap-y-0">
         {who.map((person) => (
           <li key={person.email} className="min-w-0">
             <a
               href={personPath(person.email)}
               title={person.email}
               onClick={follow}
-              className={cn(adminText.body, "flex min-w-0 items-center gap-2 hover:underline")}
+              className={cn(adminText.body, "flex min-w-0 items-center gap-2 hover:underline max-md:min-h-11")}
             >
               <AdminAvatar name={displayName(person)} />
               <span className="truncate">{displayName(person)}</span>

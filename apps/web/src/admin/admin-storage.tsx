@@ -14,7 +14,7 @@ import {
   adminTable,
 } from "@/copy/admin-copy"
 import { cn } from "@/lib/class-names"
-import { adminRow, adminText, displayName, followLink, personPath, type AdminNavigate } from "./admin-nav"
+import { adminRow, adminReach, adminText, displayName, followLink, personPath, type AdminNavigate } from "./admin-nav"
 import { AdminHeader, AdminPanel, AdminQuiet, AdminTag, AdminTile } from "./admin-parts"
 import { AdminServicePanel, type AdminService } from "./admin-services"
 import { storageGrowth, type StorageGrowth } from "./admin-storage-growth"
@@ -36,7 +36,7 @@ function Bars({ bars }: { bars: readonly Bar[] }) {
   return (
     <ul className="flex flex-col gap-3.5">
       {bars.map((bar) => (
-        <li key={bar.key}>
+        <li key={bar.key} className="relative">
           <div className="mb-1.5 flex items-baseline justify-between gap-3">
             <span className={cn(adminText.body, "min-w-0 truncate")}>{bar.name}</span>
             <span className={cn(adminText.dense, "shrink-0 tabular-nums")}>
@@ -238,7 +238,7 @@ export function AdminStorageView({
                       href={personPath(person.email)}
                       title={person.email}
                       onClick={follow}
-                      className="min-w-0 truncate hover:underline"
+                      className={cn(adminReach, "min-w-0 truncate hover:underline")}
                     >
                       {displayName(person)}
                     </a>
