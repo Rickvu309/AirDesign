@@ -62,12 +62,26 @@ same(
   [house.decision.action, house.decision.target],
   ["revert", culprit],
 )
-const houseRerun = []
-redIn(51000000008, "house / wide > draws takeaways (number) without problems inside its room", (asked) => {
-  houseRerun.push(asked.at)
-  return { result: "passes", at: asked.at }
-})
-same("a House failure is rerun only at the last green commit, never at its own", houseRerun, [green])
+const houseName = "house / wide > draws takeaways (number) without problems inside its room"
+const houseRuns = (id, rerun) => {
+  const asked = []
+  const { decision } = redIn(id, houseName, (each) => {
+    asked.push(each.at)
+    return rerun(each)
+  })
+  return [decision.action, asked]
+}
+same(
+  "a unit failure that passes at the last green commit is a flake once it also passes three times at its own commit",
+  houseRuns(51000000008, flakeAtCulprit),
+  ["hold", [green, culprit, culprit, culprit]],
+)
+let tries = 0
+same(
+  "a fault that shows on the second of the three reruns at its own commit is still reverted",
+  houseRuns(51000000010, ({ at }) => ({ result: at === culprit && ++tries === 2 ? "fails" : "passes", at })),
+  ["revert", [green, culprit, culprit]],
+)
 
 for (const [name, expected] of [
   ["consulting/dense / standard > draws code-block (defaults) without problems", true],

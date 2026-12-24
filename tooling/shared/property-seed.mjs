@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url"
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 
 export const commitVariable = "AIRDESIGN_PROPERTY_COMMIT"
+export const seedCommitVariable = "AIRDESIGN_PROPERTY_SEED_COMMIT"
 export const replayVariable = "AIRDESIGN_PROPERTY_REPLAY"
 
 export const propertySeed = ({ commit, file, test, index }) =>
@@ -18,9 +19,10 @@ export const propertyParameters = ({ env, parameters, file = "", test = "", inde
     const replay = JSON.parse(env[replayVariable])
     return { ...parameters, seed: replay.seed, path: replay.path, endOnFailure: true }
   }
-  if (parameters.seed !== undefined || !env[commitVariable]) return parameters
+  const commit = env[seedCommitVariable] || env[commitVariable]
+  if (parameters.seed !== undefined || !commit) return parameters
   const relative = path.relative(root, file).split(path.sep).join("/")
-  return { ...parameters, seed: propertySeed({ commit: env[commitVariable], file: relative, test, index }) }
+  return { ...parameters, seed: propertySeed({ commit, file: relative, test, index }) }
 }
 
 export const propertyReplay = (excerpt) => {

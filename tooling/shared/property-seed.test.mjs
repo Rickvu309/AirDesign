@@ -1,7 +1,14 @@
 import assert from "node:assert/strict"
 import path from "node:path"
 import fc from "fast-check"
-import { commitVariable, propertyParameters, propertyReplay, propertySeed, replayVariable } from "./property-seed.mjs"
+import {
+  commitVariable,
+  propertyParameters,
+  propertyReplay,
+  propertySeed,
+  replayVariable,
+  seedCommitVariable,
+} from "./property-seed.mjs"
 import { root } from "../red-main/red-main-replay.mjs"
 
 const file = path.join(root, "packages/document/src/connector.property.test.ts")
@@ -20,6 +27,18 @@ assert.equal(at(first).seed, at(first).seed, "one commit gives every rerun the s
 assert.notEqual(at(first).seed, at(second).seed, "the next commit explores a new seed")
 assert.notEqual(at(first, 0).seed, at(first, 1).seed, "two asserts in one test explore apart")
 assert.equal(Number.isInteger(at(first).seed) && Math.abs(at(first).seed) < 2 ** 31, true)
+
+assert.equal(
+  propertyParameters({
+    env: { [commitVariable]: second, [seedCommitVariable]: first },
+    parameters: {},
+    file,
+    test,
+    index: 0,
+  }).seed,
+  at(first).seed,
+  "a run at one commit can take the seed of another, so a failure at the red commit is tried with the same values at the green one",
+)
 
 const drawn = (parameters) => {
   const seen = []

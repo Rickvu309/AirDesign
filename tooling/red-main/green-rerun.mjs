@@ -3,7 +3,7 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { failedScripts, failedTests } from "../shared/failed-tests.mjs"
-import { replayVariable } from "../shared/property-seed.mjs"
+import { replayVariable, seedCommitVariable } from "../shared/property-seed.mjs"
 import { cleanEnvironment } from "../vitest/test-environment.mjs"
 import { allStylesVariable } from "../test-selection/style-sweep.mjs"
 
@@ -116,8 +116,8 @@ export const greenRerun = ({ root, run, now = Date.now, say = () => {}, home = o
     )
     return ready
   }
-  return ({ at, test }) => {
-    const key = JSON.stringify([at, test.file, test.name, test.state, test.replay])
+  return ({ at, test, attempt = 1, red }) => {
+    const key = JSON.stringify([at, test.file, test.name, test.state, test.replay, attempt, red])
     if (results.has(key)) return results.get(key)
     const command = rerunCommand(test)
     const tree = prepare(at, command.browser)
@@ -125,7 +125,7 @@ export const greenRerun = ({ root, run, now = Date.now, say = () => {}, home = o
     const started = now()
     const done = run(command.command, command.args, {
       cwd: tree.dir,
-      env: command.env,
+      env: { ...command.env, ...(red === undefined ? {} : { [seedCommitVariable]: red }) },
       seconds: command.browser ? browserSeconds : unitSeconds,
     })
     const outcome = { ...rerunResult({ test, status: done.status, output: done.output }), at, command }

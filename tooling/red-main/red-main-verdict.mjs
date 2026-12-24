@@ -1,7 +1,6 @@
 import { failedScripts, failedSteps, failedTests, plainLog } from "../shared/failed-tests.mjs"
 import { propertyReplay } from "../shared/property-seed.mjs"
 import { failureExcerpt, raceKey, raceTitle } from "../fresh-run/race-issue.mjs"
-import { sweepOnlyStyles } from "../test-selection/style-sweep.mjs"
 
 const redConclusions = new Set(["failure", "timed_out", "startup_failure"])
 const testSteps = new Set(["unit-tests", "script-tests", "browser-tests", "test", "tooling", "browser"])
@@ -64,25 +63,27 @@ const testVerdict = ({ test, files, races, earlier, reachable }) => {
 }
 
 const short = (sha) => sha.slice(0, 9)
-const rerunsAtGreen = (each) =>
-  each.added !== true && each.verdict === "real" && (each.repeated === true || !browserTest.test(each.test.file))
+const redTries = 3
+const canRerun = (each) => each.verdict === "real" && (each.repeated === true || !browserTest.test(each.test.file))
 const sameSeed = (test) => (test.replay === undefined ? "" : ", with the same seed and path")
 
-const flakeAtRed = (each, outcome, rerunRed) => {
-  if (rerunRed === undefined || each.repeated === true || sweepOnlyStyles(each.test).length === 0) return undefined
-  const again = rerunRed(each.test)
-  return again.result !== "passes"
-    ? undefined
-    : {
-        ...each,
-        verdict: "race",
-        flake: true,
-        rerun: again,
-        why: `it fails only in a style a pull request does not sweep, and passes at the last green commit ${short(outcome.at)} and again at the red commit ${short(again.at)} itself${sameSeed(each.test)}, so it is a flake`,
-      }
+const flakeAtRed = (each, rerunRed) => {
+  if (rerunRed === undefined || each.repeated === true) return undefined
+  let again
+  for (let attempt = 1; attempt <= redTries; attempt++) {
+    again = rerunRed(each.test, attempt)
+    if (again.result !== "passes") return undefined
+  }
+  return {
+    ...each,
+    verdict: "race",
+    flake: true,
+    rerun: again,
+    why: `it failed once and then passed ${redTries} times in a row at the same commit ${short(again.at)}${sameSeed(each.test)}, so it is a flake`,
+  }
 }
 
-const afterRerun = (each, rerun, rerunRed) => {
+const atGreen = (each, rerun) => {
   const outcome = rerun(each.test)
   if (outcome.result === "fails")
     return {
@@ -92,13 +93,11 @@ const afterRerun = (each, rerun, rerunRed) => {
       why: `it fails the same way at the last green commit ${short(outcome.at)} too${sameSeed(each.test)}, so no commit after it caused this`,
     }
   if (outcome.result === "passes")
-    return (
-      flakeAtRed(each, outcome, rerunRed) ?? {
-        ...each,
-        rerun: outcome,
-        why: `${each.why}, and it passes at the last green commit ${short(outcome.at)}${sameSeed(each.test)}`,
-      }
-    )
+    return {
+      ...each,
+      rerun: outcome,
+      why: `${each.why}, and it passes at the last green commit ${short(outcome.at)}${sameSeed(each.test)}`,
+    }
   return {
     ...each,
     verdict: "unknown",
@@ -108,10 +107,16 @@ const afterRerun = (each, rerun, rerunRed) => {
 }
 
 const rerunEach = ({ judged, checks, rerun, rerunRed }) => {
-  const certain = checks.length > 0 || judged.some((each) => each.verdict === "real" && !rerunsAtGreen(each))
-  return rerun === undefined || certain
-    ? judged
-    : judged.map((each) => (rerunsAtGreen(each) ? afterRerun(each, rerun, rerunRed) : each))
+  let certain = checks.length > 0 || judged.some((each) => each.verdict === "real" && !canRerun(each))
+  if (rerun === undefined || certain) return judged
+  return judged.map((each) => {
+    if (!canRerun(each)) return each
+    const compared = each.added === true ? each : atGreen(each, rerun)
+    if (compared.verdict !== "real" || certain) return compared
+    const flake = flakeAtRed(compared, rerunRed)
+    certain = flake === undefined
+    return flake ?? compared
+  })
 }
 
 const addedOwn = ({ test, title, added }) =>
@@ -170,7 +175,8 @@ export const judgeRun = ({
   return { verdict: tests.some((each) => each.verdict === "old") ? "old" : "race", tests, checks }
 }
 
-const rerunAt = (rerun, at) => (rerun === undefined ? undefined : (test) => rerun({ at, test }))
+const rerunAt = (rerun, at, red) =>
+  rerun === undefined ? undefined : (test, attempt = 1) => rerun({ at, test, attempt, red })
 
 const judgeStreak = ({ streak, green, jobsOf, filesBetween, races, rerun, jobsReached, addedBetween }) => {
   const firstSeen = new Map()
@@ -185,8 +191,8 @@ const judgeStreak = ({ streak, green, jobsOf, filesBetween, races, rerun, jobsRe
       reaches: jobsReached?.(files),
       races,
       earlier: new Set(firstSeen.keys()),
-      rerun: rerunAt(rerun, green.sha),
-      rerunRed: rerunAt(rerun, run.sha),
+      rerun: rerunAt(rerun, green.sha, run.sha),
+      rerunRed: rerunAt(rerun, run.sha, run.sha),
       addedBetween,
       from: before.sha,
       to: run.sha,

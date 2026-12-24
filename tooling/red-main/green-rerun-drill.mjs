@@ -23,7 +23,7 @@ export const drillGreenRerun = ({ repository, id, gh, git, rerun, now = Date.now
   const started = now()
   const outcomes = new Map()
   const rerunTest = (test) => {
-    const outcome = rerun({ at: green, test })
+    const outcome = rerun({ at: green, test, red })
     outcomes.set(test, { test, ...outcome })
     return outcome
   }
@@ -33,6 +33,7 @@ export const drillGreenRerun = ({ repository, id, gh, git, rerun, now = Date.now
     races: new Set(),
     reaches: jobsReachedBy(files),
     rerun: rerunTest,
+    rerunRed: (test, attempt) => rerun({ at: red, test, attempt, red }),
   })
   for (const { test, unreachable } of judgment.tests) if (!unreachable && !outcomes.has(test)) rerunTest(test)
   for (const { title, verdict, why } of judgment.tests) say(`${verdict}: ${title.replace(/^Race: /, "")} (${why})`)

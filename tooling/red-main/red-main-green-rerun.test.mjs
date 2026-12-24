@@ -62,10 +62,10 @@ same(
   ["revert", "ee5ab77"],
 )
 
-const caused = rerunAs({ [connectorTest]: "passes" })
-const passes = decideIn(connector, "ee5ab77", new Set(), upTo(connector, "ee5ab77"), caused.rerun)
+const failsAtRed = ({ at }) => ({ result: at === red ? "fails" : "passes", at })
+const passes = decideIn(connector, "ee5ab77", new Set(), upTo(connector, "ee5ab77"), failsAtRed)
 same(
-  "a unit failure that passes at the last green commit is the commit's: the bot reverts ee5ab77",
+  "a unit failure that passes at the last green commit and fails again at its own is the commit's: the bot reverts ee5ab77",
   [passes.action, short(passes.target), passes.judged.at(-1).tests[0].why],
   [
     "revert",
@@ -236,26 +236,26 @@ const leftOutWindow = {
   commits: [greenBeforeLeftOut, ec82581, afterLeftOut],
   runs: [leftOutGreenRun, leftOutRun, leftOutAfterRun],
 }
-const unusedRerun = rerunAs({ [leftOutTest]: "unclear" })
+const failsAgain = rerunAs({ [leftOutTest]: "fails" })
 const addedLeftOut = decideIn(
   leftOutWindow,
   "ec82581",
   new Set(),
   [leftOutGreenRun, leftOutRun],
-  unusedRerun.rerun,
+  failsAgain.rerun,
   (from, to, file) => (from === greenBeforeLeftOut && to === ec82581 && file === leftOutTest ? ec82581 : undefined),
 )
 same(
-  "a failing test file absent at the last green commit is treated as the adding commit's own, skips rerun, and names the commit in plain words",
+  "a failing test file absent at the last green commit is rerun only at the commit that added it, reverted when it fails again, and names the commit in plain words",
   [
     addedLeftOut.action,
     short(addedLeftOut.target),
     addedLeftOut.judged.at(-1).verdict,
-    unusedRerun.calls.length,
+    failsAgain.calls.map((each) => each.at),
     addedLeftOut.judged.at(-1).tests[0].why.includes("does not exist at the last green commit"),
     addedLeftOut.judged.at(-1).tests[0].why.includes(ec82581.slice(0, 9)),
   ],
-  ["revert", "ec82581", "real", 0, true, true],
+  ["revert", "ec82581", "real", [ec82581], true, true],
 )
 
 const addedBot = recorder([
@@ -330,4 +330,72 @@ same(
       .map((call) => call.args[2]),
   ],
   [false, ["1130"]],
+)
+
+const newFlake = decideIn(
+  leftOutWindow,
+  "ec82581",
+  new Set(),
+  [leftOutGreenRun, leftOutRun],
+  rerunAs({}).rerun,
+  () => ec82581,
+)
+same(
+  "a new test that failed once and passes three times at the commit that added it reverts nothing",
+  [newFlake.action, newFlake.judged[0].tests[0].flake],
+  ["hold", true],
+)
+
+said.length = 0
+const flaky = replayBot(rerunAs({}).rerun, [
+  [
+    openIssuesPattern,
+    () =>
+      ok(
+        openIssuesAnswer([
+          { number: 1130, title: noticeRace, url: "https://github.com/Rickvu309/AirDesign/issues/1130" },
+        ]),
+      ),
+  ],
+])
+await flaky.run
+const raceFiled = flaky.fake.calls.find((call) => call.args[0] === "issue" && call.args[1] === "create")
+same(
+  "a unit test that failed once by chance opens no revert, files a Race issue and says so on the main-is-red notice",
+  [
+    flaky.fake.calls.some((call) => call.who === "owner"),
+    raceFiled?.args[raceFiled.args.indexOf("--title") + 1],
+    raceFiled?.input.includes("passed 3 times in a row at the same commit ee5ab77"),
+    said.some((body) => body.includes("The bot reverts nothing")),
+  ],
+  [false, `Race: ${connectorTest} › ${connectorName}`, true, true],
+)
+
+const breakTest = "packages/mcp/src/answer-bytes.test.ts"
+const mixedLogs = logs[leftOutRun.id]
+logs[leftOutRun.id] = [
+  ...mixedLogs,
+  {
+    name: "check (source 1/2)",
+    log: [` FAIL   unit  ${breakTest} > stays small`, "AssertionError: too big", "failed: unit-tests"].join("\n"),
+  },
+]
+said.length = 0
+const mixed = recorder([
+  ...mainWith(leftOutWindow, [leftOutGreenRun, leftOutRun]),
+  [/^gh issue create/, () => ok(`${oldFaultIssue}\n`)],
+])
+await redMainBot({
+  repository,
+  event: { id: leftOutRun.id, event: "push", branch: "main", sha: ec82581, conclusion: "failure" },
+  io: io({ ...mixed, rerun: rerunAs({ [breakTest]: "unrun" }).rerun }),
+})
+logs[leftOutRun.id] = mixedLogs
+same(
+  "a flake beside a failure the bot could not judge names that failure on the main-is-red notice",
+  [
+    mixed.calls.some((call) => call.who === "owner"),
+    said.some((body) => body.includes("could not judge") && body.includes(breakTest)),
+  ],
+  [false, true],
 )
