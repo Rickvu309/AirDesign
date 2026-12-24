@@ -1,5 +1,6 @@
 layer: feature
-dependencies: [apps/web/src/design, apps/web/src/editing, apps/web/src/editor/deck-session, apps/web/src/lib]
+dependencies:
+  [apps/web/src/copy, apps/web/src/design, apps/web/src/editing, apps/web/src/editor/deck-session, apps/web/src/lib]
 enforce_folder_privacy: true
 public: [index.ts]
 door:

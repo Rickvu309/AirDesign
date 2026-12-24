@@ -5,7 +5,7 @@ import { slideNumber } from "@/lib/slide-numbering"
 import { useCallback, useMemo, useRef, type KeyboardEvent } from "react"
 import { editorCopy } from "@/copy/editor-copy"
 import { slideListCopy } from "@/copy/slide-list-copy"
-import { slideThumbWidth, type SlideStrip } from "@/editor/slide-list/slide-sidebar"
+import type { SlideStrip } from "@/editor/slide-list/slide-sidebar"
 import { TypedThumb, type TypingPreview } from "../deck-session/index"
 import {
   addSlide,
@@ -77,7 +77,7 @@ export function useSlideStrip(props: {
     layouts,
     layoutPictures,
     say,
-    thumbHeight: Math.round((slideThumbWidth * size.h) / size.w),
+    size,
     live: client,
     thumb,
     onSelect: (at) => {

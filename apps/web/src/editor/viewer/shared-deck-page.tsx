@@ -60,6 +60,7 @@ export function SharedDeckPage({
   const client = useMemo<LiveView>(() => ({ view: () => view, subscribe: () => () => undefined }), [view])
   const present = useDeckPresent(client, slides, at, setAt)
   const size = doom.deckOf(view).size
+  const slideRoom = size.h >= size.w ? "max(15rem, 100svh - 17rem)" : "100svh - 17rem"
   const idle = present.show === null
   const last = slides.length - 1
   const go = (to: number) => setAt(Math.max(0, Math.min(last, to)))
@@ -104,7 +105,7 @@ export function SharedDeckPage({
           <>
             <div
               className="mt-6 w-full"
-              style={{ maxWidth: `min(1120px, calc((100svh - 17rem) * ${String(size.w / size.h)}))` }}
+              style={{ maxWidth: `min(1120px, calc((${slideRoom}) * ${String(size.w / size.h)}))` }}
             >
               <div
                 aria-label={slideViewCopy[product].slideName(at + 1, slides.length)}

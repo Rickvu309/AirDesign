@@ -23,6 +23,7 @@ import { EditorIcon } from "@/components/ui/editor-icons"
 import { hairlineShadow, surfaceShadow } from "@/components/ui/shadows"
 import { SidebarHead } from "./editor-chrome"
 import { slideKey, type SlideKey } from "./slide-keys"
+import { pictureWidth } from "@/editing/picture-width"
 import type { SaveSource } from "@/editing/save-shown"
 import { slideChangeAllowed } from "./slide-menu"
 import { NewSlideMenu } from "./new-slide-menu"
@@ -41,12 +42,13 @@ import type { LiveView } from "@/lib/doom-slice"
 import { useOpenProduct } from "@/lib/open-product"
 import type { Product } from "@airdesign/doom"
 
-export const slideThumbWidth = 197
-const compactThumbWidth = 86
+const thumbSlot = 197
+const compactThumbSlot = 86
 
-export function thumbSize(compact: boolean, wideHeight: number): { width: number; height: number } {
-  const width = compact ? compactThumbWidth : slideThumbWidth
-  return { width, height: Math.round((wideHeight * width) / slideThumbWidth) }
+export function thumbSize(compact: boolean, size: SlideStrip["size"]): { slot: number; width: number; height: number } {
+  const slot = compact ? compactThumbSlot : thumbSlot
+  const width = pictureWidth(slot, size)
+  return { slot, width, height: Math.round((width * size.h) / size.w) }
 }
 
 function keepInView(list: HTMLElement, entry: HTMLElement) {
@@ -78,7 +80,7 @@ export type SlideStrip = {
   readonly onMoveGroups?: (held: readonly number[], at: number, side: GridMoveSide) => boolean
   readonly onMove?: (from: number, to: number) => void
   readonly say?: { current: (text: string) => void }
-  readonly thumbHeight: number
+  readonly size: { readonly w: number; readonly h: number }
   readonly live: LiveView
   readonly thumb: (slide: NodeId, view: Doom, width: number) => ReactNode
 }
@@ -170,7 +172,7 @@ function DeckStrip({
 }) {
   const product = useOpenProduct()
   const list = useRef<HTMLDivElement>(null)
-  const thumb = thumbSize(useCompactEditor(), strip.thumbHeight)
+  const thumb = thumbSize(useCompactEditor(), strip.size)
   const view = useDoomView(strip.live)
   const slideViews = useSlideViews(view, strip.slideIds)
   useThumbArrival(list, view, arrival)
@@ -249,6 +251,7 @@ function DeckStrip({
         reachable={reachable === `slide:${String(index)}`}
         view={shown}
         thumb={strip.thumb}
+        slot={thumb.slot}
         width={thumb.width}
         height={thumb.height}
         onSelect={onRowSelect}
@@ -337,6 +340,7 @@ const SlideRow = memo(function SlideRow({
   reachable,
   view,
   thumb,
+  slot,
   width,
   height,
   onSelect,
@@ -355,6 +359,7 @@ const SlideRow = memo(function SlideRow({
   readonly reachable: boolean
   readonly view: Doom
   readonly thumb: SlideStrip["thumb"]
+  readonly slot: number
   readonly width: number
   readonly height: number
   readonly onSelect: (index: number, how: SlidePress) => void
@@ -371,7 +376,7 @@ const SlideRow = memo(function SlideRow({
       picked={picked}
       menuSet={menuSet}
       skipped={skipped}
-      markWidth={width}
+      markWidth={slot}
       onSkip={onSkip === undefined ? undefined : (next) => onSkip(index, next)}
       reachable={reachable}
       onSelect={(how) => onSelect(index, how)}
@@ -379,7 +384,7 @@ const SlideRow = memo(function SlideRow({
       onChoose={onChoose === undefined ? undefined : (change) => onChoose(index, change)}
       onPointerDown={onPointerDown === undefined ? undefined : (event) => onPointerDown(index, event)}
     >
-      <span className="relative block shrink-0">
+      <span className="relative block shrink-0" style={{ marginInline: (slot - width) / 2 }}>
         <Filmstrip className={thumbCard} height={height} paint={() => thumb(id, view, width)} width={width} />
         <span aria-hidden="true" data-thumb-arrival={id} className="pointer-events-none absolute inset-0" />
       </span>

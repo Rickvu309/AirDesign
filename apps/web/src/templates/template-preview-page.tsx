@@ -57,7 +57,8 @@ export function TemplatePreview({
 
   const slides = doom.slidesOf(template.doom).map((slide) => slide.id)
   const currentSlide = slides[selected] ?? slides[0]
-  const theme = doom.deckOf(template.doom).theme
+  const { theme, size } = doom.deckOf(template.doom)
+  const filmShare = Math.min(1, (0.75 * size.w) / size.h)
   const paletteSwatches = [
     theme.colors.text,
     theme.colors.accent1,
@@ -107,14 +108,14 @@ export function TemplatePreview({
 
       <div className="flex min-h-0 flex-1 max-md:flex-col">
         <main className="flex min-w-0 flex-1 flex-col items-center justify-between bg-canvas px-12 py-8 max-md:flex-none max-md:px-4 max-md:py-5">
-          <div className="flex w-full max-w-224 flex-1 items-center justify-center max-md:flex-none">
+          <div className="flex w-full max-w-224 flex-1 items-center justify-center md:[container-type:size] max-md:flex-none">
             {currentSlide === undefined ? null : (
               <TemplateSlideFrame
                 view={template.doom}
                 slide={currentSlide}
                 rounded="rounded-[var(--shape-card)]"
                 assetUrl={template.assetUrl}
-                className="shadow-[0_0_0_1px_var(--black-7),0_14px_34px_-8px_var(--black-12),0_2px_6px_-1px_var(--black-5)]"
+                className="w-[min(100%,calc(100cqh*var(--page-ratio)))] max-md:w-[min(100%,calc(100%*var(--page-ratio)))] shadow-[0_0_0_1px_var(--black-7),0_14px_34px_-8px_var(--black-12),0_2px_6px_-1px_var(--black-5)]"
               />
             )}
           </div>
@@ -122,7 +123,11 @@ export function TemplatePreview({
           <div
             role="listbox"
             aria-label={templateCopy.slidesLabel}
-            className="mt-6 grid w-full max-w-224 auto-cols-[calc((100%-var(--spacing)*15)/7)] grid-flow-col gap-2.5 overflow-x-auto overscroll-x-contain p-0.5 pb-1 max-md:mt-4 max-md:auto-cols-[calc((100%-var(--spacing)*7.5)/4)]"
+            className={cn(
+              "mt-6 grid w-full max-w-224 auto-cols-[calc((100%-var(--spacing)*15)/7*var(--film-share))] grid-flow-col gap-2.5 overflow-x-auto overscroll-x-contain p-0.5 pb-1 max-md:mt-4 max-md:auto-cols-[calc((100%-var(--spacing)*7.5)/4*var(--film-share))]",
+              size.h >= size.w && "[justify-content:safe_center]",
+            )}
+            style={{ "--film-share": filmShare } as CSSProperties}
           >
             {slides.map((slideId, index) => {
               const active = index === selected

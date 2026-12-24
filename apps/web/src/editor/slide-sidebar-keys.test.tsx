@@ -32,7 +32,7 @@ const strip: SlideStrip = {
   slideIds: [nodeId("n:1"), nodeId("n:2"), nodeId("n:3")],
   current: 1,
   onSelect: () => undefined,
-  thumbHeight: 101,
+  size: { w: 1920, h: 1080 },
   live: stillDeck,
   thumb: () => null,
 }

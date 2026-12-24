@@ -13,7 +13,7 @@ import { DeckSaveLine } from "./deck-save-line"
 import "./mobile-deck-view"
 
 const id = "quarterly"
-const grown = doomFromTree({
+const deck: Parameters<typeof doomFromTree>[0] = {
   theme: testTheme,
   name: "Quarterly review",
   slides: [
@@ -33,7 +33,8 @@ const grown = doomFromTree({
     { children: [] },
     { children: [] },
   ],
-})
+}
+const grown = doomFromTree(deck)
 
 const MobileDeckView = lazy(() => import("./mobile-deck-view"))
 
@@ -214,6 +215,33 @@ it("opens every slide in a grid and returns to the slide the person taps", async
   expect(host.querySelector("[data-phone-slide-grid]")).toBeNull()
   expect(shownSlide()).toBe(grown.slides[2])
   expect(chip()).toBe(airaFileCopy.deck.targetSlide(3))
+})
+
+it.each([
+  { name: "a Story", size: { w: 1080, h: 1920, product: "page" }, stage: ["114px", "203px"], cell: ["94px", "167px"] },
+  {
+    name: "an A4 page",
+    size: { w: 1414, h: 2000, product: "page" },
+    stage: ["144px", "204px"],
+    cell: ["118px", "167px"],
+  },
+  {
+    name: "a Square",
+    size: { w: 1080, h: 1080, product: "page" },
+    stage: ["204px", "204px"],
+    cell: ["158px", "158px"],
+  },
+  { name: "a wide deck", size: { w: 1920, h: 1080 }, stage: ["360px", "203px"], cell: ["158px", "89px"] },
+  { name: "a 4:3 deck", size: { w: 1440, h: 1080 }, stage: ["272px", "204px"], cell: ["158px", "119px"] },
+] as const)("shows $name whole above Aira, and a full row of them in the grid", async ({ size, stage, cell }) => {
+  await open(memoryDoomRemote(doomFromTree({ ...deck, size }).edit))
+  const drawn = (at: string) => {
+    const style = host.querySelector<HTMLElement>(`${at} [data-view-slide]`)?.style
+    return [style?.width, style?.height]
+  }
+  expect(drawn("[data-phone-slide]")).toEqual(stage)
+  await click(button(slideViewCopy.deck.gridView))
+  expect(drawn("[data-phone-slide-grid]")).toEqual(cell)
 })
 
 it("says how to edit by hand only where turning the screen sideways gives the editor", async () => {

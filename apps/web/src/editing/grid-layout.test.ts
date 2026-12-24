@@ -1,5 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
+import { fittedGrid } from "@/editing/grid-camera"
 import { gridBaseColumns, gridLayout, gridMove, gridSpacing, gridWrapColumns } from "@/editing/grid-layout"
 
 const wide = { width: 1920, height: 1080 }
@@ -73,6 +74,17 @@ describe("grid layout", () => {
     expect(spacing.line).toBeCloseTo(249.6)
     expect(spacing.inset).toBe(36)
     expect(gridSpacing({ width: 100, height: 10 }).line).toBeCloseTo(2.85)
+  })
+
+  it.each([
+    ["A4", { width: 1414, height: 2000 }],
+    ["Story", { width: 1080, height: 1920 }],
+    ["Square", { width: 1080, height: 1080 }],
+  ])("leaves room for the add button between the pages of a 12 page %s file, fitted to a window", (_, page) => {
+    const layout = gridLayout(deckOf([12]), page)
+    const { scale } = fittedGrid(layout, { width: 1200, height: 800 }, page.height)
+    expect(page.width * scale).toBeGreaterThan(88)
+    expect(gridSpacing(page).column * scale).toBeGreaterThanOrEqual(24)
   })
 
   it("measures the block from the widest line and every line's number room and gap", () => {

@@ -25,10 +25,11 @@ export function useRoom(layout: string): [RefObject<HTMLElement | null>, Room | 
 export function fitWidth(
   room: Room,
   size: { readonly w: number; readonly h: number },
-  margin: { readonly x: number; readonly top: number; readonly bottom: number },
+  across = 0,
+  down = across,
 ): number {
-  const width = Math.max(0, room.width - margin.x * 2)
-  const height = Math.max(0, room.height - margin.top - margin.bottom)
+  const width = Math.max(0, room.width - across)
+  const height = Math.max(0, room.height - down)
   return Math.floor(Math.min(width, (height * size.w) / size.h))
 }
 
@@ -77,7 +78,7 @@ export function ViewSlide({
   readonly assetUrl: (name: string) => string | undefined
   readonly picked: readonly doom.NodeId[]
   readonly onPick: ((layers: readonly doom.NodeId[]) => void) | undefined
-  readonly className?: string
+  readonly className?: string | false
 }) {
   const painted = useDoomSlide(view, slide)
   const { size } = doom.deckOf(view)

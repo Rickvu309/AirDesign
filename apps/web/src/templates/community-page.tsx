@@ -84,7 +84,12 @@ export function TemplateCard({ template, tab }: { readonly template: ListedTempl
       </div>
       <div className="pointer-events-none flex h-37.5 items-center justify-center overflow-hidden rounded-[var(--shape-card)] bg-line/75 px-4 py-3 max-md:h-auto transition-colors duration-150 ease-out group-hover:bg-canvas">
         {preview === undefined ? null : (
-          <TemplateSlideFrame view={preview.doom} slide={preview.slide} assetUrl={preview.assetUrl} />
+          <TemplateSlideFrame
+            view={preview.doom}
+            slide={preview.slide}
+            assetUrl={preview.assetUrl}
+            className="w-[min(100%,calc(var(--spacing)*33.5*var(--page-ratio)))] max-md:w-[min(100%,calc(75%*var(--page-ratio)))]"
+          />
         )}
       </div>
     </article>

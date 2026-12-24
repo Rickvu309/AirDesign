@@ -1,9 +1,12 @@
+import type { Product } from "@airdesign/doom"
 import { productCopy } from "@/copy/product-copy"
-import type { ListedDeck } from "@/decks/deck-listing"
+import { type ListedDeck, productOf } from "@/decks/deck-listing"
 import { DeckThumbnail } from "@/decks/deck-thumbnail"
 import "./deck-notice.css"
 
-export type NoticeDeck = Pick<ListedDeck, "deck" | "name" | "doom">
+export type NoticeDeck = Pick<ListedDeck, "deck" | "name" | "doom" | "product">
+
+const slideInsets = { deck: 0, page: 3 } satisfies Record<Product, number>
 
 type State = "moving" | "moved" | "moveFailed" | "restoring" | "restored" | "restoreFailed"
 
@@ -13,8 +16,10 @@ export function deckNotice(deck: NoticeDeck, state: State) {
     detail: deck.name,
     preview: (
       <div aria-hidden="true" inert className="deck-reader" data-state={state}>
-        <div className="deck-reader-slide">
-          {deck.doom && <DeckThumbnail deck={deck.deck} rev={deck.doom.rev} name={deck.name} inset={0} />}
+        <div className="deck-reader-slide" data-product={productOf(deck)}>
+          {deck.doom && (
+            <DeckThumbnail deck={deck.deck} rev={deck.doom.rev} name={deck.name} inset={slideInsets[productOf(deck)]} />
+          )}
         </div>
       </div>
     ),

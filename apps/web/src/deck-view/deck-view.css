@@ -82,6 +82,7 @@
 }
 
 .deck-view-bar {
+  position: relative;
   background-color: var(--deck-view-surface);
   border-color: var(--deck-view-edge);
 }
@@ -90,12 +91,8 @@
   opacity: 0.5;
 }
 
-.deck-view [data-slot="skeleton"] {
+.deck-view-opening {
   background-color: var(--deck-view-hover);
-}
-
-.deck-view-stage-placeholder > [data-slot="skeleton"] {
-  width: min(100%, calc((100dvh - 5rem) * 16 / 9));
 }
 
 .deck-view-room {
@@ -285,7 +282,8 @@
   position: absolute;
   top: 4px;
   left: 8px;
-  width: 60px;
+  box-sizing: content-box;
+  padding: 2px;
   border-radius: 5px;
   box-shadow: 0 0 0 2px var(--deck-view-accent);
   pointer-events: none;

@@ -33,7 +33,7 @@ export function gridWrapColumns(lengths: readonly number[]): number {
 }
 
 export function gridSpacing(slide: GridSize) {
-  const column = slide.width * 0.13
+  const column = Math.max(slide.width, slide.height) * 0.13
   const group = slide.height * 0.57
   const inset = slide.height / 30
   const needed = (haloBand * group) / numberAboveGap - inset

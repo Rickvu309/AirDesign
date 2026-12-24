@@ -3,6 +3,7 @@ import * as doom from "@airdesign/doom"
 import type { Guide } from "./snapping"
 import type { Rect } from "../deck-session/index"
 import type { Flight } from "./canvas-carry"
+import { CoverGuide } from "./cover-guide"
 import { CanvasHandles } from "./canvas-handles"
 import { TurnGrip, turnSpot } from "./turn-grip"
 import { CropHandles, type CropTarget } from "./crop-handles"
@@ -120,6 +121,8 @@ export function CanvasOverlay(props: {
   readonly selected: readonly doom.NodeId[]
   readonly hovered: doom.NodeId | null
   readonly marquee: Rect | null
+  readonly drawingText: boolean
+  readonly covers: boolean
   readonly editing: boolean
   readonly crop: CropTarget | null
   readonly cropUrl: string | undefined
@@ -143,6 +146,8 @@ export function CanvasOverlay(props: {
   const cropped = props.crop === null ? undefined : geometry.byId.get(props.crop.node)
   const turn = frame === null ? null : turnSpot(view, geometry, selected)
   const all = aroundPlaced(chosen)
+  const drawn = preview?.kind === "draw" ? preview.writes.flatMap(({ node }) => geometry.byId.get(node) ?? []) : []
+  const textBox = props.drawingText ? marquee : null
   const hover = hovered === null || selected.includes(hovered) ? undefined : geometry.byId.get(hovered)
   return (
     <svg
@@ -158,6 +163,14 @@ export function CanvasOverlay(props: {
         ["--chrome-scale" as string]: chromeScale(scale),
       }}
     >
+      {props.covers ? (
+        <CoverGuide
+          view={view}
+          layers={[...[...chosen, ...drawn].map(({ bounds }) => bounds), ...(textBox === null ? [] : [textBox])]}
+          changing={preview !== null || textBox !== null}
+          scale={scale}
+        />
+      ) : null}
       {hover === undefined ? null : <Outline placed={hover} scale={scale} data-hover-outline="" />}
       <g transform={carried}>
         {chosen.map((placed) => (

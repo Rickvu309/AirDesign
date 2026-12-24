@@ -1,6 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
 import { act } from "react"
+import { renderToStaticMarkup } from "react-dom/server"
 import { afterAll, expect, it, vi } from "vitest"
 import { presentCopy } from "@/copy/present-copy"
 import { sharedDeckCopy, sharedFileCopy } from "@/copy/shared-deck-copy"
@@ -114,4 +115,21 @@ it("steps on an arrow pressed the moment the counter first shows", async () => {
     await act(async () => root.unmount())
     host.remove()
   }
+})
+
+it.each([
+  { file: "Story", size: { w: 1080, h: 1920, product: "page" }, room: "max(15rem, 100svh - 17rem)", share: "0.5625" },
+  { file: "Square", size: { w: 1080, h: 1080, product: "page" }, room: "max(15rem, 100svh - 17rem)", share: "1" },
+  { file: "A4", size: { w: 1414, h: 2000, product: "page" }, room: "max(15rem, 100svh - 17rem)", share: "0.707" },
+  {
+    file: "16:9 deck",
+    size: { w: 1920, h: 1080, product: "deck" },
+    room: "100svh - 17rem",
+    share: "1.7777777777777777",
+  },
+] as const)("keeps a $file its own shape, whole in the window, a tall page never tiny", ({ size, room, share }) => {
+  const file = doom.doomFromTree({ theme: testTheme, size, slides: [{ name: "One", children: [] }] }).doom
+  const html = renderToStaticMarkup(<SharedDeckPage name="Launch" view={file} assetUrl={() => undefined} />)
+  expect(html).toContain(`max-width:min(1120px, calc((${room}) * ${share}))`)
+  expect(html).toContain(`aspect-ratio:${String(size.w)} / ${String(size.h)}`)
 })

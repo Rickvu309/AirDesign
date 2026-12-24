@@ -1,4 +1,4 @@
-import type * as doom from "@airdesign/doom"
+import * as doom from "@airdesign/doom"
 import { DoomSlide } from "@airdesign/render"
 import { LayoutTemplate, X } from "lucide-react"
 import { useState, type FormEvent, type RefObject } from "react"
@@ -19,6 +19,7 @@ import {
 import { CopyIconSwap } from "@/components/ui/copy-icon-swap"
 import { emailShape } from "@/export/share-limits"
 import type { ShareActions, ShareState } from "@/export/share-state"
+import { pictureWidth } from "@/editing/picture-width"
 import { cn } from "@/lib/class-names"
 import { useOpenProduct } from "@/lib/open-product"
 
@@ -50,6 +51,8 @@ export function ShareBody({
   const [tags, setTags] = useState<readonly string[]>(share.tags)
   const [copied, setCopied] = useState(false)
   const [publishing, setPublishing] = useState(false)
+  const size = view === undefined ? undefined : doom.deckOf(view).size
+  const listingWidth = size === undefined ? 0 : pictureWidth(112, size)
   const isTemplate = share.mode === "template"
   const access = staged ?? share.access
   const deckAccess: "restricted" | "everyone" = access === "restricted" ? "restricted" : "everyone"
@@ -282,8 +285,11 @@ export function ShareBody({
             >
               <div className="flex items-start gap-3">
                 {view !== undefined && firstSlide !== undefined ? (
-                  <div className="relative aspect-video w-28 shrink-0 overflow-hidden rounded-[var(--shape-control)] bg-white outline-1 -outline-offset-1 outline-black/10">
-                    <DoomSlide doom={view} slide={firstSlide} width={112} />
+                  <div
+                    className="shrink-0 overflow-hidden rounded-[var(--shape-control)] bg-white outline-1 -outline-offset-1 outline-black/10"
+                    style={{ width: listingWidth }}
+                  >
+                    <DoomSlide doom={view} slide={firstSlide} width={listingWidth} />
                   </div>
                 ) : null}
                 <div className="min-w-0 flex-1 pr-0.5">

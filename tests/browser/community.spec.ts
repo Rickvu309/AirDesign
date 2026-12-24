@@ -107,7 +107,7 @@ test("paints each Community card from its template's slide 1 without touching th
   const cards = page.locator("[data-template-card]")
   for (const template of templates) {
     const card = page.locator(`[data-template-card="${template}"]`)
-    await expect(card.locator(".aspect-video > div")).toHaveCount(1)
+    await expect(card.locator("[data-template-slide] > div")).toHaveCount(1)
     await expect(card.locator("[data-fonts-pending]")).toHaveCount(0)
   }
   await expect(cards).toHaveCount(templates.length)
@@ -174,6 +174,6 @@ test("keeps a long template's filmstrip and the whole preview page reachable on 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
   const card = page.locator(`[data-template-card="${long}"]`)
   const tray = await card.locator(".pointer-events-none").boundingBox()
-  const slide = await card.locator(".aspect-video").boundingBox()
+  const slide = await card.locator("[data-template-slide]").boundingBox()
   expect((slide?.y ?? 0) + (slide?.height ?? 0)).toBeLessThanOrEqual((tray?.y ?? 0) + (tray?.height ?? 0))
 })

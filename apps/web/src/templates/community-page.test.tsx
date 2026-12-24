@@ -1,13 +1,15 @@
 import { creatorRoutes, deckRoutes, templateRoutes as templateApi } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { act } from "react"
+import { renderToStaticMarkup } from "react-dom/server"
 import { createRoot, type Root } from "react-dom/client"
 import { afterAll, afterEach, beforeAll, expect, it, vi } from "vitest"
 import { templateCopy } from "@/copy/template-copy"
 import { sampleDeck } from "@/samples/sample-slides"
-import { CommunityPage } from "@/templates/community-page"
+import { CommunityPage, TemplateCard } from "@/templates/community-page"
 import type { TemplateSummary } from "@/templates/listed-template"
-import { TemplatePreviewPage } from "@/templates/template-preview-page"
+import { TemplatePreview, TemplatePreviewPage } from "@/templates/template-preview-page"
+import { samplePools, samplePreviewed } from "@/templates/template-sample"
 
 const summary = (template: string, fields: Partial<TemplateSummary> = {}): TemplateSummary => ({
   template,
@@ -133,7 +135,7 @@ it("lists Community templates, counts the other tabs, and paints each card from 
   expect(tab("shared")?.textContent).toBe(`${templateCopy.sharedWithYou}1`)
   expect(tab("mine")?.textContent).toBe(`${templateCopy.yourTemplates}1`)
   expect(asked.some((each) => each.path === templateApi.preview.path)).toBe(false)
-  expect(host.querySelectorAll("[data-template-card] .aspect-video")).toHaveLength(2)
+  expect(host.querySelectorAll("[data-template-card] [data-template-slide]")).toHaveLength(2)
   expect(asked.some((each) => each.path === templateApi.published.path)).toBe(false)
   const chips = [...host.querySelectorAll('[aria-label="Categories"] button')].map((chip) => chip.textContent)
   expect(chips).toEqual([templateCopy.allCategories, "Sales", "Strategy"])
@@ -192,4 +194,36 @@ it("pages through Community with the list's cursor, so templates past the first 
   expect(load()).toBeUndefined()
   const listed = asked.filter((each) => each.path === templateApi.list.path && each.body.scope === "community")
   expect(listed.map((each) => each.body.after)).toEqual([undefined, "p23"])
+})
+
+const shapes = [
+  { name: "a deck", size: { w: 1920, h: 1080 }, strip: 1 },
+  { name: "a 4:3 deck", size: { w: 1440, h: 1080 }, strip: 1 },
+  { name: "a Story", size: { w: 1080, h: 1920, product: "page" }, strip: 0.421875 },
+  { name: "an A4 page", size: { w: 1414, h: 2000, product: "page" }, strip: 0.53025 },
+  { name: "a Square", size: { w: 1080, h: 1080, product: "page" }, strip: 0.75 },
+] as const
+
+it.each(shapes)("frames $name at its own shape in the card, the preview and the film strip", ({ size, strip }) => {
+  const { theme } = doom.deckOf(sampleDeck.doom)
+  const file = doom.doomFromTree({ theme, size, slides: [{ children: [] }, { children: [] }] })
+  const [listed] = samplePools.explore.templates
+  const ratios = (markup: string) => [...markup.matchAll(/aspect-ratio:([\d.]+)/g)].map((found) => Number(found[1]))
+  const card = renderToStaticMarkup(
+    <TemplateCard template={{ ...listed!, preview: { doom: file.doom, slide: file.slides[0]! } }} tab="explore" />,
+  )
+  const preview = renderToStaticMarkup(
+    <TemplatePreview
+      template={{ ...samplePreviewed, doom: file.doom }}
+      backHref="/community"
+      creatorHref="/u/linh"
+      link="/t/c1"
+      using={false}
+      onUse={() => undefined}
+    />,
+  )
+  expect(ratios(card)).toEqual([size.w / size.h])
+  expect(ratios(preview)).toEqual(Array.from({ length: 3 }, () => size.w / size.h))
+  expect(Number(/--film-share:([\d.]+)/.exec(preview)?.[1])).toBeCloseTo(strip)
+  expect(preview.includes("[justify-content:safe_center]")).toBe(size.h >= size.w)
 })

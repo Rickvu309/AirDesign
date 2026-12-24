@@ -22,7 +22,7 @@ door:
     slide-list-pick.ts: [PickAt, SetStep, setStepOf, turnedPick]
     slide-menu.tsx: [SlideMenu, SlideMenuAnchor, SlideMenuSet, slideChangeAllowed]
     slide-set-actions.ts: [setMoveAt, slideSetAction]
-    slide-sidebar.tsx: [SlideSidebar, SlideStrip, slideThumbWidth, thumbSize, useSlideSay]
+    slide-sidebar.tsx: [SlideSidebar, SlideStrip, thumbSize, useSlideSay]
     template-pill.tsx: [PillLine, TemplateModePill, pillClear, pillFit]
     use-latest-callback.ts: [useLatestCallback]
     use-slide-strip.tsx: [EditorStrip, addAfterKey, useSlideStrip]

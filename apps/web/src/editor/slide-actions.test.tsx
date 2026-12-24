@@ -41,7 +41,7 @@ const strip: SlideStrip = {
   onClone: () => undefined,
   onRemove: () => undefined,
   onMove: () => undefined,
-  thumbHeight: 101,
+  size: { w: 1920, h: 1080 },
   live: stillDeck,
   thumb: () => null,
 }

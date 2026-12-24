@@ -125,7 +125,7 @@ function AiraLayout({
   )
   const shown = slides[at]
   const { size } = doom.deckOf(view)
-  const width = room === null ? 0 : fitWidth(room, size, { x: 0, top: 12, bottom: 4 })
+  const width = room === null ? 0 : fitWidth(room, size, 0, 16)
   const name = doom.deckName(view)
   const sideways = canEditSideways()
   const target = useMemo<AiraTarget | undefined>(
@@ -316,9 +316,9 @@ function OpenDeck({
     return (
       <>
         <Header back={deckViewCopy.back} />
-        <main role="status" aria-busy="true" className="flex min-h-0 flex-1 items-center justify-center p-4">
+        <main role="status" aria-busy="true" className="flex min-h-0 flex-1 flex-col">
           <span className="sr-only">{deckViewCopy.opening}</span>
-          <Skeleton className="aspect-video w-[min(100%,calc((100dvh-6rem)*16/9))]" />
+          <Skeleton className="flex-1" />
         </main>
       </>
     )

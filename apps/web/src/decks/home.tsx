@@ -90,8 +90,13 @@ function gridLayout(section: HomeSection, mobile: boolean) {
   return section === "trash" ? "mt-6 max-w-none grid-cols-3" : undefined
 }
 
-function previewHeight(section: HomeSection, mobile: boolean) {
-  if (mobile) return "order-first aspect-video h-auto"
+const phoneCards = {
+  deck: { shape: "aspect-video", inset: 0 },
+  page: { shape: "aspect-square", inset: undefined },
+} satisfies Record<Product, { readonly shape: string; readonly inset: number | undefined }>
+
+function previewHeight(section: HomeSection, mobile: boolean, product: Product = "deck") {
+  if (mobile) return cn("order-first h-auto", phoneCards[product].shape)
   return section === "trash" ? "h-34" : undefined
 }
 
@@ -349,13 +354,13 @@ export function Home({
                       : undefined
                   }
                   titleClassName={mobile ? "h-6 text-base leading-6 font-semibold" : undefined}
-                  previewClassName={previewHeight(section, mobile)}
+                  previewClassName={previewHeight(section, mobile, productOf(deck))}
                   preview={
                     <DeckThumbnail
                       deck={deck.deck}
                       rev={deck.doom.rev}
                       name={deck.name}
-                      inset={mobile ? 0 : undefined}
+                      inset={mobile ? phoneCards[productOf(deck)].inset : undefined}
                     />
                   }
                   action={

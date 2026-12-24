@@ -16,6 +16,7 @@ public:
   - painted-picture.ts
   - save-shown.ts
   - picture-file.ts
+  - picture-width.ts
   - slide-capture.ts
   - slide-geometry.ts
   - slide-layout.ts

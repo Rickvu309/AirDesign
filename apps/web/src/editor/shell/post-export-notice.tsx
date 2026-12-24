@@ -1,8 +1,9 @@
-import type * as doom from "@airdesign/doom"
+import * as doom from "@airdesign/doom"
 import { DoomSlide } from "@airdesign/render"
 import { ArrowRight, Check, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { templateCopy } from "@/copy/template-copy"
+import { fitWidth } from "@/editing/canvas-zoom"
 
 export function PostExportNotice({
   view,
@@ -20,6 +21,11 @@ export function PostExportNotice({
   const frontSlide = slides[0]
   const secondSlide = slides[1]
   const thirdSlide = slides[2]
+  const { size } = doom.deckOf(view)
+  const cardWidth = (width: number) =>
+    size.h < size.w ? width : fitWidth({ width, height: (width * 9) / 16 }, { width: size.w, height: size.h })
+  const backWidth = cardWidth(128)
+  const frontWidth = cardWidth(140)
 
   return (
     <aside
@@ -47,23 +53,26 @@ export function PostExportNotice({
         {frontSlide === undefined ? null : (
           <div aria-hidden="true" className="relative mt-4 flex items-center justify-center">
             {thirdSlide === undefined ? null : (
-              <div className="absolute w-32 -translate-x-10 -translate-y-1.5 -rotate-9 scale-[0.82] overflow-hidden rounded-[var(--shape-control)] bg-white shadow-[var(--shadow-notice-slide)] outline-1 -outline-offset-1 outline-black/10 transition-transform duration-300 ease-[cubic-bezier(0.2,0,0,1)] group-hover/nudge:-translate-x-13 group-hover/nudge:-translate-y-2.5 group-hover/nudge:-rotate-12 motion-reduce:transition-none">
-                <div className="relative aspect-video w-full">
-                  <DoomSlide doom={view} slide={thirdSlide} width={128} />
-                </div>
+              <div
+                className="absolute -translate-x-[31.25%] -translate-y-1.5 -rotate-9 scale-[0.82] overflow-hidden rounded-[var(--shape-control)] bg-white shadow-[var(--shadow-notice-slide)] outline-1 -outline-offset-1 outline-black/10 transition-transform duration-300 ease-[cubic-bezier(0.2,0,0,1)] group-hover/nudge:-translate-x-[40.625%] group-hover/nudge:-translate-y-2.5 group-hover/nudge:-rotate-12 motion-reduce:transition-none"
+                style={{ width: backWidth }}
+              >
+                <DoomSlide doom={view} slide={thirdSlide} width={backWidth} />
               </div>
             )}
             {secondSlide === undefined ? null : (
-              <div className="absolute w-32 translate-x-10 -translate-y-1.5 rotate-9 scale-[0.82] overflow-hidden rounded-[var(--shape-control)] bg-white shadow-[var(--shadow-notice-slide)] outline-1 -outline-offset-1 outline-black/10 transition-transform duration-300 ease-[cubic-bezier(0.2,0,0,1)] group-hover/nudge:translate-x-13 group-hover/nudge:-translate-y-2.5 group-hover/nudge:rotate-12 motion-reduce:transition-none">
-                <div className="relative aspect-video w-full">
-                  <DoomSlide doom={view} slide={secondSlide} width={128} />
-                </div>
+              <div
+                className="absolute translate-x-[31.25%] -translate-y-1.5 rotate-9 scale-[0.82] overflow-hidden rounded-[var(--shape-control)] bg-white shadow-[var(--shadow-notice-slide)] outline-1 -outline-offset-1 outline-black/10 transition-transform duration-300 ease-[cubic-bezier(0.2,0,0,1)] group-hover/nudge:translate-x-[40.625%] group-hover/nudge:-translate-y-2.5 group-hover/nudge:rotate-12 motion-reduce:transition-none"
+                style={{ width: backWidth }}
+              >
+                <DoomSlide doom={view} slide={secondSlide} width={backWidth} />
               </div>
             )}
-            <div className="relative z-10 w-35 translate-y-2 overflow-hidden rounded-[var(--shape-control)] bg-white shadow-[var(--shadow-notice-front)] outline-1 -outline-offset-1 outline-black/12 transition-transform duration-300 ease-[cubic-bezier(0.2,0,0,1)] group-hover/nudge:translate-y-1 group-hover/nudge:scale-[1.03] motion-reduce:transition-none">
-              <div className="relative aspect-video w-full">
-                <DoomSlide doom={view} slide={frontSlide} width={140} />
-              </div>
+            <div
+              className="relative z-10 translate-y-2 overflow-hidden rounded-[var(--shape-control)] bg-white shadow-[var(--shadow-notice-front)] outline-1 -outline-offset-1 outline-black/12 transition-transform duration-300 ease-[cubic-bezier(0.2,0,0,1)] group-hover/nudge:translate-y-1 group-hover/nudge:scale-[1.03] motion-reduce:transition-none"
+              style={{ width: frontWidth }}
+            >
+              <DoomSlide doom={view} slide={frontSlide} width={frontWidth} />
             </div>
           </div>
         )}

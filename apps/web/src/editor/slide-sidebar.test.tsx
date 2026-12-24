@@ -11,7 +11,7 @@ const strip: SlideStrip = {
   slideIds: [nodeId("n:1"), nodeId("n:2"), nodeId("n:3"), nodeId("n:4")],
   current: 2,
   onSelect: () => undefined,
-  thumbHeight: 101,
+  size: { w: 1920, h: 1080 },
   live: stillDeck,
   thumb: () => null,
 }
@@ -109,9 +109,36 @@ describe("slide menu", () => {
   })
 })
 
-describe("compact screens", () => {
-  it("shrinks each thumbnail to fit the narrow sidebar and keeps the slide's shape", () => {
-    expect(thumbSize(false, 111)).toEqual({ width: 197, height: 111 })
-    expect(thumbSize(true, 111)).toEqual({ width: 86, height: 48 })
+describe("thumbnail size", () => {
+  const row = (size: SlideStrip["size"]) => {
+    const html = markup({ size, skipped: [true, false, false, false] })
+    const style = (pattern: RegExp) => pattern.exec(html)?.[1]
+    return {
+      inset: style(/style="margin-inline:([^";]*)"/),
+      mark: style(/data-slide-skip-cover="[^"]*" style="width:([^";]*)"/),
+    }
+  }
+
+  it("keeps a deck's thumbnail as wide as the row and as tall as its shape", () => {
+    expect(thumbSize(false, { w: 1920, h: 1080 })).toEqual({ slot: 197, width: 197, height: 111 })
+    expect(thumbSize(true, { w: 1920, h: 1080 })).toEqual({ slot: 86, width: 86, height: 48 })
+    expect(thumbSize(false, { w: 1440, h: 1080 })).toEqual({ slot: 197, width: 197, height: 148 })
+    expect(thumbSize(true, { w: 1440, h: 1080 })).toEqual({ slot: 86, width: 86, height: 65 })
+  })
+
+  it("keeps a page's shape and draws it no taller than a 4:3 slide", () => {
+    expect(thumbSize(false, { w: 1414, h: 2000 })).toEqual({ slot: 197, width: 104, height: 147 })
+    expect(thumbSize(false, { w: 1080, h: 1080 })).toEqual({ slot: 197, width: 147, height: 147 })
+    expect(thumbSize(false, { w: 1080, h: 1920 })).toEqual({ slot: 197, width: 83, height: 148 })
+    expect(thumbSize(true, { w: 1414, h: 2000 })).toEqual({ slot: 86, width: 45, height: 64 })
+    expect(thumbSize(true, { w: 1080, h: 1080 })).toEqual({ slot: 86, width: 64, height: 64 })
+    expect(thumbSize(true, { w: 1080, h: 1920 })).toEqual({ slot: 86, width: 36, height: 64 })
+  })
+
+  it("centers a narrow page and its skipped mark in a row as wide as a deck's", () => {
+    expect(row({ w: 1920, h: 1080 })).toEqual({ inset: "0", mark: "197px" })
+    expect(row({ w: 1080, h: 1920 })).toEqual({ inset: "57px", mark: "197px" })
+    expect(row({ w: 1080, h: 1080 })).toEqual({ inset: "25px", mark: "197px" })
+    expect(row({ w: 1414, h: 2000 })).toEqual({ inset: "46.5px", mark: "197px" })
   })
 })

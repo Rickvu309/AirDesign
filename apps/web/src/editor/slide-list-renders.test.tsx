@@ -54,7 +54,7 @@ const stripOf = (current: number): SlideStrip => ({
   onRemove: () => undefined,
   onMove: () => undefined,
   onSkip: () => undefined,
-  thumbHeight: 101,
+  size: { w: 1920, h: 1080 },
   live: stillDeck,
   thumb: () => null,
 })
