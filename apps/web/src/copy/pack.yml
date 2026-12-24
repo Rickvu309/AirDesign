@@ -25,6 +25,7 @@ public:
   - fill-copy.ts
   - format-copy.ts
   - geometry-copy.ts
+  - home-copy.ts
   - link-copy.ts
   - messenger-copy.ts
   - notes-copy.ts

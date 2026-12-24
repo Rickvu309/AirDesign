@@ -1,6 +1,9 @@
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
+import { homeCopy } from "@/copy/home-copy"
+import { productCopy } from "@/copy/product-copy"
 import { DecksShell } from "./decks-shell"
+import type { StarredFile } from "./deck-listing"
 
 const shell = (email: string, firstVisit = false) =>
   renderToStaticMarkup(
@@ -50,22 +53,22 @@ describe("bring your own agent card", () => {
 })
 
 describe("Starred", () => {
-  const withStars = (starred: { deck: string; name: string }[]) =>
+  const withStars = (starred: StarredFile[]) =>
     renderToStaticMarkup(
       <DecksShell active="recents" account={{ email: "person@example.com" }} onSignOut={() => {}} starred={starred}>
         <p>content</p>
       </DecksShell>,
     )
 
-  it("lists a real account's starred decks as links that open them", () => {
-    const html = withStars([{ deck: "d1", name: "Board pack" }])
+  it("lists a real account's starred files as links that open them", () => {
+    const html = withStars([{ deck: "d1", name: "Board pack", mark: undefined }])
     expect(html).toMatch(/<nav aria-labelledby="[^"]+"[^>]*>[^]*Starred/)
     expect(html).toMatch(/<a href="\/s\/d1"[^>]*>[^]*Board pack/)
-    expect(html).not.toContain("Star a deck to keep it here.")
+    expect(html).not.toContain(productCopy.starredEmpty)
   })
 
-  it("asks a real account with no starred deck to star one", () => {
-    expect(withStars([])).toContain("Star a deck to keep it here.")
+  it("asks a real account with no starred file to star one", () => {
+    expect(withStars([])).toContain(productCopy.starredEmpty)
   })
 })
 
@@ -97,9 +100,9 @@ describe("Aira", () => {
       found[1],
     ])
 
-  it("sits right under All decks and opens the Aira page for a real account", () => {
+  it("sits right under All files and opens the Aira page for a real account", () => {
     const named = links(shell("person@example.com"))
-    const at = named.findIndex(([name]) => name === "All decks")
+    const at = named.findIndex(([name]) => name === homeCopy.allFiles)
     expect(named[at + 1]).toEqual(["Aira", "/aira"])
   })
 
@@ -117,7 +120,7 @@ describe("Aira", () => {
 describe("Community", () => {
   it("sits directly under Recents, above the divider, and opens the Community page", () => {
     const html = shell("person@example.com")
-    const nav = html.slice(html.indexOf('aria-label="Decks"'))
+    const nav = html.slice(html.indexOf(`aria-label="${homeCopy.files}"`))
     const recents = nav.indexOf(">Recents</span>")
     const community = nav.indexOf(">Community</span>")
     const divider = nav.indexOf("h-px bg-line")

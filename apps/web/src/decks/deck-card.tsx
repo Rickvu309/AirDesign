@@ -1,4 +1,6 @@
+import type { Product } from "@airdesign/doom"
 import { useId, type ComponentProps, type ReactNode } from "react"
+import { ProductMark } from "@/decks/product-mark"
 import { cn } from "@/lib/class-names"
 
 export function DeckInitial({ name }: { name: string }) {
@@ -16,6 +18,7 @@ export function DeckInitial({ name }: { name: string }) {
 export function DeckCard({
   name,
   deck,
+  mark,
   edited,
   preview,
   action,
@@ -27,6 +30,7 @@ export function DeckCard({
 }: {
   name: string
   deck?: string
+  mark?: Product | undefined
   edited: string
   preview?: ReactNode
   action?: ReactNode
@@ -37,10 +41,16 @@ export function DeckCard({
   className?: string | undefined
 }) {
   const title = useId()
+  const marked = useId()
   return (
     <article data-deck={deck} className={cn("relative rounded-[var(--shape-dialog)] bg-canvas p-1.5", className)}>
       {href ? (
-        <a href={href} aria-labelledby={title} className="absolute inset-0 rounded-[var(--shape-dialog)]"></a>
+        <a
+          href={href}
+          aria-labelledby={title}
+          aria-describedby={mark && marked}
+          className="absolute inset-0 rounded-[var(--shape-dialog)]"
+        ></a>
       ) : null}
       <div className="flex items-start gap-2 px-2.5 pt-2 pb-2.5">
         <div className="min-w-0 flex-1">
@@ -53,14 +63,17 @@ export function DeckCard({
           >
             {name}
           </h2>
-          <p
-            className={cn(
-              "h-4.5 truncate text-[length:var(--type-caption)] leading-4.5 text-muted-foreground",
-              editedClassName,
-            )}
-          >
-            {edited}
-          </p>
+          <div className="flex items-center gap-1.5">
+            {mark && <ProductMark id={marked} product={mark} />}
+            <p
+              className={cn(
+                "h-4.5 min-w-0 truncate text-[length:var(--type-caption)] leading-4.5 text-muted-foreground",
+                editedClassName,
+              )}
+            >
+              {edited}
+            </p>
+          </div>
         </div>
         {action ? <div className="relative -mr-0.5 shrink-0 pt-1.5">{action}</div> : null}
       </div>

@@ -1,5 +1,7 @@
-import type { ReactNode } from "react"
+import type { Product } from "@airdesign/doom"
+import { useId, type ReactNode } from "react"
 import type { DeckRowData } from "@/decks/sample-decks"
+import { ProductMark } from "@/decks/product-mark"
 import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/class-names"
 
@@ -36,17 +38,20 @@ function SortLabel({ children, mark }: { children: string; mark: boolean }) {
 
 export function DeckRow({
   name,
+  mark,
   edited,
   created,
   preview,
   href,
 }: {
   name: string
+  mark?: Product | undefined
   edited: string
   created?: string
   preview?: ReactNode
   href?: string
 }) {
+  const marked = useId()
   return (
     <article data-deck-row>
       <div className={row}>
@@ -58,12 +63,19 @@ export function DeckRow({
         >
           {preview}
         </div>
-        <div className={cn(nameInset, "flex min-w-0 items-center gap-1 pr-4")}>
+        <div className={cn(nameInset, "flex min-w-0 items-center gap-2 pr-4")}>
+          {mark && <ProductMark id={marked} product={mark} />}
           <h2
             className="min-w-0 truncate py-1 text-[length:var(--type-dense)] leading-ui font-medium text-foreground"
             style={trimmed}
           >
-            {href ? <a href={href}>{name}</a> : name}
+            {href ? (
+              <a href={href} aria-describedby={mark && marked}>
+                {name}
+              </a>
+            ) : (
+              name
+            )}
           </h2>
         </div>
         <p className="text-[length:var(--type-dense)] leading-ui text-muted-foreground" style={trimmed}>

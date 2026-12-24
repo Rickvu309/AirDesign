@@ -1,6 +1,6 @@
 export const connectAgentCopy = {
   title: "Connect an agent",
-  body: "Your agent can make and edit your decks.",
+  body: "Your agent can make and edit your AirDesign files.",
   agents: "Agent",
   ways: "App",
   copy: "Copy",
@@ -10,7 +10,7 @@ export const connectAgentCopy = {
   addressStep: "Copy the address",
   commandStep: "Run this in your terminal",
   loadFailed: "Unable to load your address. Check your connection and try again.",
-  connectedBody: "It can read and edit all your decks.",
+  connectedBody: "It can read and edit all your AirDesign files.",
 } as const
 
 export function promptStepOf(agent: string): string {

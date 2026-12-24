@@ -18,6 +18,7 @@ export const { productCopy, starOf, unstarOf } = createRequire(import.meta.url)(
   "../../../../apps/web/src/copy/product-copy.ts",
 )
 
+export const { fileWords, homeCopy } = createRequire(import.meta.url)("../../../../apps/web/src/copy/home-copy.ts")
 export const { airaCopy, airaStepWords } = createRequire(import.meta.url)("../../../../apps/web/src/copy/aira-copy.ts")
 export const { templateCopy } = createRequire(import.meta.url)("../../../../apps/web/src/copy/template-copy.ts")
 export const { undoCopy } = createRequire(import.meta.url)("../../../../apps/web/src/copy/undo-copy.ts")

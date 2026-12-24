@@ -2,6 +2,7 @@ import type { ReactNode } from "react"
 import { useAccountProfile } from "@/account/account-profile"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
+import { homeCopy } from "@/copy/home-copy"
 import { settingsCopy } from "@/copy/settings-copy"
 import { accountName } from "@/decks/account-name"
 import { DeckGlyph } from "@/decks/deck-glyph"
@@ -35,7 +36,9 @@ export function MobileHome({
     >
       <header className="pt-[max(0.75rem,env(safe-area-inset-top))]">
         <div className="flex min-h-12 items-center justify-between gap-3">
-          <h1 className="text-[length:var(--type-title)] font-semibold tracking-page-title text-foreground">Decks</h1>
+          <h1 className="text-[length:var(--type-title)] font-semibold tracking-page-title text-foreground">
+            {homeCopy.files}
+          </h1>
           {email !== "" && (
             <DropdownMenu>
               <DropdownMenuTrigger type="button" aria-label={settingsCopy.account} variant="account-avatar">
@@ -75,10 +78,10 @@ export function MobileHome({
             variant="deck-search"
           />
         </form>
-        <nav aria-label="Decks" className="mt-3 flex items-center gap-1">
+        <nav aria-label={homeCopy.files} className="mt-3 flex items-center gap-1">
           {[
             { id: "recents", label: "Recents", href: "/" },
-            { id: "all-decks", label: "All decks", href: "/all" },
+            { id: "all-decks", label: homeCopy.allFiles, href: "/all" },
           ].map(({ id, label, href }) => (
             <a
               key={id}

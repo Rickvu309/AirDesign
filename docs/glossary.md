@@ -6,6 +6,7 @@ Shared vocabulary across AirDesign. Where Figma Slides has a word, it is ours.
 
 | Term        | Meaning                                                                                                          |
 | ----------- | ---------------------------------------------------------------------------------------------------------------- |
+| File        | One thing a person makes and opens from Home: a deck or a page. The word for either, or for both together.       |
 | Deck        | A person's slides, with the variables and style they share.                                                      |
 | Slide group | Figma's row of slides. Grid view shows each one as a row.                                                        |
 | Variable    | A named value, such as a colour, a text style or a gap, that layers bind to by name.                             |

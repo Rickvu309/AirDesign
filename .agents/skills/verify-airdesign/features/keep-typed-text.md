@@ -7,4 +7,4 @@ After: deck-names
 ## Gotchas
 
 - `[data-editor-ready]` says the editor opened, not that every edit was saved. Poll `doomRoutes.open`.
-- A deck the server refuses paints from the device copy until the server answers, then shows Deck not found and drops the copy (`tests/browser/editor-gone-deck.spec.ts`). Wait for Deck not found, not for the first paint.
+- A deck the server refuses paints from the device copy until the server answers, then shows File not found and drops the copy (`tests/browser/editor-gone-deck.spec.ts`). Wait for File not found, not for the first paint.

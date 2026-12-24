@@ -27,7 +27,7 @@ const keptRows = (page: Page, deck: string) =>
     deck,
   )
 
-test("a deck moved to the Trash while it is open shows Deck not found, and opens again once restored", async ({
+test("a deck moved to the Trash while it is open shows File not found, and opens again once restored", async ({
   page,
   context,
   stack,
@@ -46,7 +46,7 @@ test("a deck moved to the Trash while it is open shows Deck not found, and opens
   await expect(page.locator("[data-editor-ready]")).toBeVisible()
 })
 
-test("a deck deleted for good elsewhere opens as Deck not found, not from the copy on this device", async ({
+test("a deck deleted for good elsewhere opens as File not found, not from the copy on this device", async ({
   page,
   context,
   stack,

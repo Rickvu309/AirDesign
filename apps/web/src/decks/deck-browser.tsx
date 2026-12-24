@@ -1,6 +1,7 @@
 import type { ReactNode } from "react"
 import { BrowseHeader } from "@/decks/browse-header"
 import type { NewDeckActions } from "@/decks/new-deck-button"
+import type { StarredFile } from "@/decks/deck-listing"
 import { DecksShell } from "@/decks/decks-shell"
 import type { DeckSection } from "@/decks/deck-routes"
 
@@ -33,7 +34,7 @@ export function DeckBrowser({
   onSignOut?: (() => void) | undefined
   onNavigate?: ((path: string) => void) | undefined
   search?: { value: string; onChange: (value: string) => void } | undefined
-  starred?: readonly { readonly deck: string; readonly name: string; readonly doom?: object }[] | undefined
+  starred?: readonly StarredFile[] | undefined
 }) {
   return (
     <div className="screen-frame reflow-frame">
