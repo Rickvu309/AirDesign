@@ -4,7 +4,7 @@ import { gunzipSync } from "node:zlib"
 import Anthropic from "@anthropic-ai/sdk"
 import { imageUploadUrl, presentPagePath, productVersion } from "@airdesign/catalog"
 import { Client, InMemoryTransport } from "@modelcontextprotocol/client"
-import { McpServer } from "@modelcontextprotocol/server"
+import { McpServer, WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/server"
 import * as Sentry from "@sentry/node"
 import { afterAll, beforeAll, expect, it } from "vitest"
 import { startSentry } from "./sentry.js"
@@ -101,4 +101,21 @@ it("sends errors and traces with their release, and no token, sign-in link or de
   expect(sent).toContain("claude-haiku-5-5")
   expect(sent).toContain("/p/[Filtered]")
   for (const secret of [presentToken, uploadToken, deckText]) expect(sent).not.toContain(secret)
+})
+
+it("refuses an MCP request that cannot take the answer, and reports no error of ours", async () => {
+  const server = Sentry.wrapMcpServerWithSentry(new McpServer({ name: "airdesign", version: "0.0.0" }))
+  const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined })
+  transport.onerror = () => undefined
+  await server.connect(transport)
+  const answer = await transport.handleRequest(
+    new Request(`${origin}/mcp`, { method: "POST", headers: { "content-type": "application/json" }, body: "{}" }),
+  )
+  expect(answer.status).toBe(406)
+  Sentry.captureException(new Error("Our own MCP failure"))
+  await Sentry.flush(5_000)
+  await server.close()
+  const sent = received.join("\n")
+  expect(sent).toContain('"value":"Our own MCP failure"')
+  expect(sent).not.toContain('"value":"Not Acceptable')
 })
