@@ -1,6 +1,8 @@
 import { expect, type Page } from "@playwright/test"
 import { homeCopy } from "../../apps/web/src/copy/home-copy"
 import { productCopy } from "../../apps/web/src/copy/product-copy"
+import { settingsCopy } from "../../apps/web/src/copy/settings-copy"
+import { products } from "../../packages/doom/src/index.ts"
 import { test, forward, signInBrowser } from "./api-stack"
 import { newDoomDeck } from "./new-deck"
 import { clickSlide, savedNode } from "./editor-deck"
@@ -126,6 +128,58 @@ test("Escape while an IME composes in the deck search, as it cancels a conversio
   await page.keyboard.press("Escape")
   await expect(search).toHaveValue("")
 })
+
+for (const [screen, width, height] of [
+  ["a wide window", 1470, 923],
+  ["the narrowest window with a sidebar", 840, 700],
+  ["a phone", 390, 844],
+  ["a small phone", 320, 640],
+] as const)
+  test(`the cards stay where they are when the files of a person with decks and pages load in ${screen}`, async ({
+    page,
+    context,
+    stack,
+  }) => {
+    const { deckRoutes, doomRoutes } = await import("../../packages/catalog/src/index.ts")
+    const cookie = await stack.signIn()
+    await signInBrowser(context, cookie)
+    await forward(page, stack)
+    const made = `${String(width)}-${Date.now().toString(36)}`
+    for (const product of products)
+      expect((await stack.post(doomRoutes.create.path, { deck: `${product}-${made}`, product }, cookie)).status).toBe(
+        200,
+      )
+    let load: () => void = () => undefined
+    const held = new Promise<void>((resolve) => (load = resolve))
+    await page.route(`**${deckRoutes.list.path}`, async (route) => {
+      await held
+      await route.fallback()
+    })
+    await page.setViewportSize({ width, height })
+    await page.goto("/all")
+    const top = () =>
+      page
+        .locator("article")
+        .first()
+        .evaluate((card) => card.getBoundingClientRect().top)
+    await expect(page.locator("[data-loading]")).toBeVisible()
+    const waiting = await top()
+    const filter = page.getByRole("group", { name: homeCopy.filter })
+    await expect(filter).toHaveCount(0)
+    load()
+    await expect(page.locator(`[data-deck="page-${made}"]`)).toBeVisible()
+    await expect(filter).toBeVisible()
+    expect(await top()).toBe(waiting)
+    const title = await page.getByRole("heading", { level: 1 }).boundingBox()
+    const choices = await filter.boundingBox()
+    const next = await page
+      .getByRole("button", { name: width < 840 ? settingsCopy.account : productCopy.newDeck, exact: true })
+      .boundingBox()
+    if (title === null || choices === null || next === null) throw new Error("the title row is not drawn")
+    expect(choices.x).toBeGreaterThanOrEqual(title.x + title.width)
+    expect(next.x).toBeGreaterThanOrEqual(choices.x + choices.width)
+    expect(next.x + next.width).toBeLessThanOrEqual(width)
+  })
 
 test("Recents and All files align their cards and keep wide previews close to a slide's shape", async ({
   page,

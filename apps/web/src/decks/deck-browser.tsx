@@ -7,6 +7,7 @@ import type { DeckSection } from "@/decks/deck-routes"
 
 export function DeckBrowser({
   title,
+  filter,
   active,
   view,
   scope,
@@ -22,6 +23,7 @@ export function DeckBrowser({
   starred,
 }: {
   title: string
+  filter?: ReactNode
   active: DeckSection
   view?: "grid" | "list" | undefined
   scope?: "recents" | "all" | undefined
@@ -47,7 +49,15 @@ export function DeckBrowser({
         search={search}
         starred={starred}
       >
-        <BrowseHeader title={title} view={view} scope={scope} newDeck={newDeck} trailing={trailing} links={links} />
+        <BrowseHeader
+          title={title}
+          filter={filter}
+          view={view}
+          scope={scope}
+          newDeck={newDeck}
+          trailing={trailing}
+          links={links}
+        />
         {children}
       </DecksShell>
     </div>

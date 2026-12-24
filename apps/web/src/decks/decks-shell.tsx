@@ -13,7 +13,7 @@ import { accountName } from "@/decks/account-name"
 import { AgentButton, AgentPromo } from "@/decks/agent-promo"
 import { ConnectAgent } from "@/decks/connect-agent"
 import { deckPath, type StarredFile } from "@/decks/deck-listing"
-import { ProductMark } from "@/decks/product-mark"
+import { ProductGlyph, ProductMark } from "@/decks/product-mark"
 import { account, starredFolders } from "@/decks/sample-decks"
 import { deckRoutes, type DeckSection } from "@/decks/deck-routes"
 import { settingsPaths, type SettingsPath } from "@/account/settings-paths"
@@ -66,11 +66,11 @@ const iconColumn = "flex size-5 shrink-0 items-center justify-center"
 const starredRow =
   "flex h-7 items-center gap-2 rounded-md px-2 text-left text-[length:var(--type-dense)] leading-[var(--leading-body)] text-quiet hover:bg-black/4"
 
-function StarredRow({ name, mark }: { name: string; mark?: Product | undefined }) {
+function StarredRow({ name, product, marked }: { name: string; product: Product; marked: boolean }) {
   return (
     <>
       <span data-sidebar-icon className={cn(iconColumn, "text-muted-foreground")}>
-        {mark ? <ProductMark product={mark} /> : <DeckGlyph name="deck" size={14} />}
+        {marked ? <ProductMark product={product} /> : <ProductGlyph product={product} size={14} />}
       </span>
       <span data-sidebar-label className="truncate">
         {name}
@@ -323,13 +323,13 @@ export function DecksShell({
             ) : starred && realAccount ? (
               starred.map((deck) => (
                 <a key={deck.deck} href={deckPath(deck)} className={starredRow}>
-                  <StarredRow name={deck.name} mark={deck.mark} />
+                  <StarredRow name={deck.name} product={deck.product} marked={deck.marked} />
                 </a>
               ))
             ) : (
               starredFolders.map((folder) => (
                 <button key={folder} type="button" className={starredRow}>
-                  <StarredRow name={folder} />
+                  <StarredRow name={folder} product="deck" marked={false} />
                 </button>
               ))
             )}

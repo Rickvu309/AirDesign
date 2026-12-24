@@ -12,6 +12,7 @@ import { usePageMark } from "@/lib/page-mark"
 
 export function MobileHome({
   section,
+  filter,
   email,
   query,
   onSearch,
@@ -19,6 +20,7 @@ export function MobileHome({
   children,
 }: {
   section: "recents" | "all-decks" | "trash"
+  filter?: ReactNode
   email: string
   query: string
   onSearch: (query: string) => void
@@ -36,9 +38,12 @@ export function MobileHome({
     >
       <header className="pt-[max(0.75rem,env(safe-area-inset-top))]">
         <div className="flex min-h-12 items-center justify-between gap-3">
-          <h1 className="text-[length:var(--type-title)] font-semibold tracking-page-title text-foreground">
-            {homeCopy.files}
-          </h1>
+          <div className="flex items-center gap-3">
+            <h1 className="text-[length:var(--type-title)] font-semibold tracking-page-title text-foreground">
+              {homeCopy.files}
+            </h1>
+            {filter}
+          </div>
           {email !== "" && (
             <DropdownMenu>
               <DropdownMenuTrigger type="button" aria-label={settingsCopy.account} variant="account-avatar">
