@@ -5,11 +5,11 @@ import { describe, expect, it } from "vitest"
 import { judgePptx, pdfPicture, pngValid, pptxPictures } from "./views-files.mjs"
 
 describe("export files", () => {
-  it("fails every PowerPoint when the validator is missing, and says where it looked", () => {
+  it("fails every PowerPoint when the validator is missing, and says where it looked and what builds it", () => {
     const judged = judgePptx(["/a.pptx"], { dll: "/nowhere/PptxJudge.dll", present: () => false })
     expect(judged.get("/a.pptx")).toMatchObject({
       valid: false,
-      why: expect.stringContaining("/nowhere/PptxJudge.dll"),
+      why: expect.stringMatching(/\/nowhere\/PptxJudge\.dll.*bash tooling\/cloud\/pptx-judge\.sh/),
     })
   })
 
@@ -59,6 +59,11 @@ describe("export files", () => {
       why: "1 page",
     })
     expect(calls).toEqual(["pdfinfo", "pdftoppm"])
+  })
+
+  it("reads the size of a PDF's page in points", () => {
+    const poppler = () => "Pages:          1\nPage size:      595.28 x 841.89 pts (A4)\n"
+    expect(pdfPicture("/out/a4-pdf.pdf", poppler).points).toEqual({ w: 595.28, h: 841.89 })
   })
 
   it("fails a PDF with no page", () => {

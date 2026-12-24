@@ -1,17 +1,21 @@
 import { execFileSync, spawn, spawnSync } from "node:child_process"
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { createRequire } from "node:module"
+import { availableParallelism } from "node:os"
 import path from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
 import { worktreeFiles } from "../../../../tooling/shared/git-files.mjs"
 import { browserEnv } from "./browser.mjs"
 import { load } from "./load.mjs"
 import { importGraph } from "../../../../tooling/gate/reached-script-tests.mjs"
+import { driveGraph, journeysRerun } from "./prove-drives.mjs"
 import { proofPlan } from "./prove-plan.mjs"
-import { changedFiles, failedTests, rerunCommand, suiteRules } from "./suites.mjs"
+import { changedFiles, failedTests, rerunCommand, suiteRules, testsRun } from "./suites.mjs"
 
+const { onCi, workerLimit, workerOverrideName } = createRequire(import.meta.url)("../../../../tests/browser-workers.ts")
 const cli = fileURLToPath(new URL("./verify-airdesign.mjs", import.meta.url))
 const vitest = "node_modules/vitest/vitest.mjs"
-const kinds = ["unit-tests", "script-tests", "model-check", "browser-tests", "look", "bench"]
+const kinds = ["unit-tests", "script-tests", "model-check", "browser-tests", "journeys", "look", "bench"]
 const optIn = { bench: "bench suggested: pnpm prove --bench" }
 
 const git = (repo, args) => execFileSync("git", args, { cwd: repo, encoding: "utf8" }).trim()
@@ -67,6 +71,17 @@ export const readFacts = async (repo, against) => {
     scripts: importGraph(repo, files, "scripts", /\.mjs$/),
     reads: testReads(repo, [...files]),
     browser: importGraph(repo, files, "tests/browser", /\.(ts|mts)$/),
+    browserWorkers:
+      workerLimit({
+        cores: availableParallelism(),
+        ci: onCi(process.env),
+        override: process.env[workerOverrideName],
+      }) ?? 1,
+    drives: driveGraph({
+      files: [...files],
+      states,
+      read: (file) => readFileSync(path.join(repo, file), "utf8"),
+    }),
     copy: copyReaders(repo, files),
     rules: suiteRules(repo),
   }
@@ -93,6 +108,31 @@ const lastJson = (output) => JSON.parse(output.split("\n").findLast((line) => li
 
 const readJson = (file) => (existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : undefined)
 
+export const onlyKinds = (value) => {
+  const asked = value.split(",")
+  const unknown = asked.filter((each) => !kinds.includes(each))
+  if (unknown.length > 0)
+    throw new Error(`--only does not know "${unknown.join(", ")}"; the steps are ${kinds.join(", ")}`)
+  return asked
+}
+
+export const playwrightResult = ({ status }, report, log, rerun, asked = []) => {
+  const stats = report?.stats ?? {}
+  const total = (stats.expected ?? 0) + (stats.unexpected ?? 0) + (stats.flaky ?? 0)
+  const ran = testsRun(report ?? {})
+  const missed = asked.filter((name) => !ran.includes(name))
+  const passed = status === 0 && total > 0 && missed.length === 0
+  const never = missed.length === 0 ? "" : `, never ran: ${missed.join(", ")}`
+  return {
+    passed,
+    result:
+      total === 0
+        ? `FAILED before any test ran: ${log}`
+        : `${passed ? "PASSED" : "FAILED"} ${String(stats.expected ?? 0)}/${String(total)}${never}`,
+    rerun: status === 0 ? undefined : rerun(failedTests(report ?? {})),
+  }
+}
+
 export const lookResult = ({ status, output }, sheet, log) => {
   const answer = lastJson(output)
   if (status !== 0 || answer.states === undefined)
@@ -100,7 +140,7 @@ export const lookResult = ({ status, output }, sheet, log) => {
   const passed = !answer.failed
   const states = passed
     ? `PASSED ${String(answer.states)} states`
-    : `FAILED ${String(answer.failed)} of ${String(answer.states)} states`
+    : `FAILED ${String(answer.failed)} of ${String(answer.states)} states (${answer.unreached.join(", ")})`
   return { passed, result: `${states}, findings ${String(answer.count)}, sheet ${answer.summary ?? sheet}` }
 }
 
@@ -129,9 +169,9 @@ export const budgetedUnitStep = ({ picked, budgetSeconds, json, runSelected }) =
 
 export const proveCommand = async (args, { repo, evidenceRoot }) => {
   const flag = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined)
+  const only = args.includes("--only") ? onlyKinds(flag("--only") ?? "") : kinds
   const plan = proofPlan(await readFacts(repo, flag("--base") ?? "origin/main"))
   if (args.includes("--plan")) return plan
-  const only = flag("--only")?.split(",") ?? kinds
   const out = path.join(evidenceRoot, `prove-${new Date().toISOString().replace(/[:.]/g, "-")}`)
   mkdirSync(out, { recursive: true })
   const { takeMachineLock, smallLaneCommand } = await fromRepo(repo, "tooling/check/machine-lock.mjs")
@@ -239,16 +279,28 @@ export const proveCommand = async (args, { repo, evidenceRoot }) => {
             { ...browserEnv(process.env), PLAYWRIGHT_JSON_OUTPUT_FILE: report },
             log,
           )
-          const stats = readJson(report)?.stats ?? {}
-          const total = (stats.expected ?? 0) + (stats.unexpected ?? 0) + (stats.flaky ?? 0)
-          return {
-            passed: ran.status === 0,
-            result:
-              total === 0
-                ? `FAILED before any test ran: ${log}`
-                : `${ran.status === 0 ? "PASSED" : "FAILED"} ${String(stats.expected ?? 0)}/${String(total)}`,
-            rerun: ran.status === 0 ? undefined : rerunCommand("browser-tests", failedTests(readJson(report) ?? {})),
-          }
+          return playwrightResult(ran, readJson(report), log, (failed) => rerunCommand("browser-tests", failed))
+        },
+      }
+    },
+    journeys: async (step, log) => {
+      const report = path.join(out, "journeys.json")
+      return {
+        lane: "full",
+        what: step.journeys.join(", "),
+        go: async () => {
+          const ran = await exec(
+            repo,
+            ["pnpm", ["test:journeys"]],
+            {
+              ...browserEnv(process.env),
+              JOURNEYS_CHANGED: JSON.stringify(step.journeys),
+              JOURNEYS_SHARD: "",
+              JOURNEYS_REPORT: report,
+            },
+            log,
+          )
+          return playwrightResult(ran, readJson(report), log, journeysRerun, step.journeys)
         },
       }
     },
@@ -339,6 +391,7 @@ export const proveCommand = async (args, { repo, evidenceRoot }) => {
       rows.push(row)
       const waited = row.waited > 1 ? `, waited ${String(row.waited)} s` : ""
       say(`${step.kind.padEnd(9)} ${what}   ${lane} lane${waited}   ${row.result} in ${String(row.seconds)} s`)
+      if (row.rerun) say(`rerun     ${row.rerun}`)
     }
   } finally {
     await letGo()

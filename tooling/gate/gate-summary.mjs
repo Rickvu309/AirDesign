@@ -1,4 +1,6 @@
+import { journeyFolder, journeyNameOf } from "../../tests/journeys/journey-shards.mjs"
 import { plainLog } from "../shared/failed-tests.mjs"
+import { browserSpec } from "../test-selection/browser-change-map.mjs"
 
 const bareWord = /^[A-Za-z0-9_./:@%+=,-]+$/
 const failHeader = /^ FAIL\s/
@@ -84,7 +86,34 @@ export const ciAlsoLine = ({ everything = false, because, parts = [], moreUnit =
   return bits.length === 0 ? "CI will also run: nothing more" : `CI will also run: ${bits.join(", ")}`
 }
 
-export const gateEnd = ({ stamped = false, failed = [], seen = [], metricLine, loadLine, over, ciLine, tree = "" }) => {
+const stateFolder = ".agents/skills/verify-airdesign/look/states/"
+
+export const notRunLine = (changed) => {
+  const edited = [
+    [changed.filter(browserSpec).length, "browser spec", "browser specs"],
+    [
+      changed.filter((file) => file.startsWith(journeyFolder) && journeyNameOf(file.slice(journeyFolder.length)))
+        .length,
+      "journey",
+      "journeys",
+    ],
+    [changed.filter((file) => file.startsWith(stateFolder)).length, "design state", "design states"],
+  ].filter(([amount]) => amount > 0)
+  if (edited.length === 0) return undefined
+  return `The gate did not run the ${edited.map((each) => count(...each)).join(", ")} this diff edits. Run them here: pnpm prove --only browser-tests,journeys,look`
+}
+
+export const gateEnd = ({
+  stamped = false,
+  failed = [],
+  seen = [],
+  metricLine,
+  loadLine,
+  over,
+  ciLine,
+  notRun,
+  tree = "",
+}) => {
   const writes = []
   const write = (stream, text) => writes.push({ stream, text })
   const held = seen.filter((step) => step.held)
@@ -105,6 +134,7 @@ export const gateEnd = ({ stamped = false, failed = [], seen = [], metricLine, l
   if (loadLine !== undefined) write("out", `${loadLine}\n`)
   if (over !== undefined) write("error", `${over}\n`)
   if (ciLine !== undefined) write("out", `${ciLine}\n`)
+  if (notRun !== undefined) write("out", `${notRun}\n`)
   if (stamped) {
     write("out", "Run pnpm sweep to list cleanup candidates.\n")
     write("out", `gate passed ${tree.slice(0, 8)}: a commit with exactly these files may be pushed\n`)

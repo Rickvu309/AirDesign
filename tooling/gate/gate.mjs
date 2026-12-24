@@ -8,7 +8,7 @@ import { requirePinnedNode } from "./node-version.cjs"
 import { changeMap, readChangeGraph } from "../test-selection/change-map.mjs"
 import { blockProofLine } from "../test-selection/block-proof.mjs"
 import { runCheck, stepRunner, stopEveryGroup } from "../check/check.mjs"
-import { ciAlsoLine, gateEnd } from "./gate-summary.mjs"
+import { ciAlsoLine, gateEnd, notRunLine } from "./gate-summary.mjs"
 import { checkSteps } from "../check/check-steps.mjs"
 import { changedFiles, worktreeFiles } from "../shared/git-files.mjs"
 import { fetchMainOnce, stampChecked, workingTree } from "./checked.mjs"
@@ -269,6 +269,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const previousTemp = process.env.TMPDIR
   process.env.TMPDIR = ownTemp
   let left
+  let notRun
   let result
   let stamped = false
   const seen = []
@@ -299,6 +300,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
           blockProof: blockProofLine(root, changed),
         })
         const tracked = new Set(worktreeFiles(root))
+        notRun = notRunLine(changed.filter((file) => tracked.has(file)))
         const scripts = Object.assign(
           {},
           ...scriptFolders(tracked).map((folder) => importGraph(root, tracked, folder, /\.mjs$/)),
@@ -334,6 +336,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         : `gate load: 1-minute average ${loadAtStart.toFixed(1)} → ${os.loadavg()[0].toFixed(1)} on ${String(os.availableParallelism())} cores`,
     over: seconds.over,
     ciLine: left,
+    notRun,
     tree,
   })
   for (const write of ending) {

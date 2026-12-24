@@ -7,11 +7,11 @@ export const nextCommand = (flags, verdict, held) => unlessHeld(unheldNext(flags
 
 const asked = (flags) =>
   flags.named
-    ? flags.named.map((check) => (check === "views" ? `--views ${flags.views}` : "--agents")).join(" ")
+    ? flags.named.map((check) => (check === "views" ? `--views ${flags.views}` : `--${check}`)).join(" ")
     : `--set ${flags.set}${flags.views ? ` --views ${flags.views}` : ""}`
 
 const unheldNext = (flags, verdict) => {
-  const again = `pnpm prove ${asked(flags)}${flags.style ? ` --style ${flags.style}` : ""}${flags.packs ? ` --packs ${flags.packs.join(",")}` : ""}${flags.redTest ? ` --red-test '${flags.redTest}'` : ""}${againFlags(flags)}${flags.local ? " --local" : ""}`
+  const again = `pnpm prove ${asked(flags)}${flags.style ? ` --style ${flags.style}` : ""}${flags.format ? ` --format ${flags.format}` : ""}${flags.packs ? ` --packs ${flags.packs.join(",")}` : ""}${flags.redTest ? ` --red-test '${flags.redTest}'` : ""}${againFlags(flags)}${flags.local ? " --local" : ""}`
   const live = flags.live ? `${again} --live` : again
   if (verdict.verdict === "PASS")
     return flags.live || !rowsFor(flags).some((row) => row.live) ? "pnpm land" : `${again} --live`

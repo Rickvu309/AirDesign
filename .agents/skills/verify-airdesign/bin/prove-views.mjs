@@ -7,11 +7,12 @@ import { cleaning, launchAt, newCleanup } from "./proof.mjs"
 import { cachedTree } from "./views-trees.mjs"
 import { readExports } from "./views-files.mjs"
 import { comparePictures, drawSheet } from "./views-sheet.mjs"
+import { judgePages, shapesTable } from "./views-pages.mjs"
 import { openBrowser } from "./browser.mjs"
 import { lastJson, tail } from "./prove-readers.mjs"
 
 const cli = fileURLToPath(new URL("./verify-airdesign.mjs", import.meta.url))
-const journey = fileURLToPath(new URL("../views/views-journey.mjs", import.meta.url))
+const viewsJourney = fileURLToPath(new URL("../views/views-journey.mjs", import.meta.url))
 const scratchRoot = path.join(os.homedir(), "tmp", "verify-airdesign-scratch")
 const stylesDir = "packages/taste/files/procedures/choose-style/styles"
 
@@ -74,15 +75,23 @@ export function cellOf(side, style, view) {
   if (drawn.error !== undefined) return { error: drawn.error }
   if (drawn.refused !== undefined)
     return side.key === "before" ? { fresh: `new: ${drawn.refused}` } : { error: `refused: ${drawn.refused}` }
+  if (side.absent?.includes(view))
+    return side.key === "before" ? { fresh: "new: a page there does not have it" } : { absent: true }
   const got = drawn.views?.[view]
   if (got === undefined) return { error: `${view} was not reached` }
   if (got.error !== undefined) return { error: got.error }
   if (!exportViews.includes(view)) return { picture: got.file }
   const read = side.readExport(view, got.file)
-  return { picture: read.picture, valid: read.valid, why: read.why, file: got.file }
+  return {
+    picture: read.picture,
+    valid: read.valid,
+    why: read.why,
+    file: got.file,
+    ...(read.points && { points: read.points }),
+  }
 }
 
-export function rowOf(view, styles, before, after, compared) {
+export function rowOf(view, styles, before, after, compared, noun = "styles") {
   const faults = []
   const differs = []
   const freshNames = []
@@ -92,10 +101,12 @@ export function rowOf(view, styles, before, after, compared) {
       [left, "main"],
       [right, "head"],
     ]) {
+      if (cell.absent) continue
       if (cell.side) faults.push(cell.error)
       else if (cell.error) faults.push(`${who} ${style}: ${oneLine(cell.error)}`)
       else if (cell.valid === false && who === "head") faults.push(`head ${style}: ${cell.why}`)
       else if (!cell.fresh && cell.picture === undefined) faults.push(`${who} ${style}: no picture (${cell.why})`)
+      if (who === "head") faults.push(...(cell.faults ?? []).map((fault) => `head ${style}: ${fault}`))
     }
     if (left.fresh) freshNames.push(style)
     const result = compared[at]
@@ -105,26 +116,31 @@ export function rowOf(view, styles, before, after, compared) {
   const mainInvalid = before
     .map((cell, at) => (cell.valid === false ? `${styles[at]}: ${cell.why}` : undefined))
     .filter(Boolean)
+  const absent = after.length > 0 && after.every((cell) => cell.absent)
   const valid = exportViews.includes(view)
-    ? after.some((cell) => cell.error)
-      ? "not drawn"
-      : after.every((cell) => cell.valid)
-        ? `valid on head (${after.find((cell) => cell.why)?.why ?? "checked"})`
-        : "INVALID on head"
+    ? absent
+      ? "not offered"
+      : after.some((cell) => cell.error)
+        ? "not drawn"
+        : after.every((cell) => cell.valid)
+          ? `valid on head (${after.find((cell) => cell.why)?.why ?? "checked"})`
+          : "INVALID on head"
     : undefined
   const fresh = freshNames.length
-  const cells = [...before, ...after].filter((cell) => !cell.fresh)
+  const cells = [...before, ...after].filter((cell) => !cell.fresh && !cell.absent)
   const painted = cells.filter((cell) => !cell.error && cell.picture !== undefined).length
   const newOnes = fresh > 0 && fresh < styles.length ? `; new on head: ${freshNames.join(", ")}` : ""
   const unique = [...new Set(faults)]
   const verdict =
     unique.length > 0
       ? `FAILED: ${unique[0]}${unique.length > 1 ? ` and ${String(unique.length - 1)} more` : ""}`
-      : fresh === styles.length
-        ? `new on head in ${String(styles.length)} styles`
-        : differs.length === 0
-          ? `same in ${String(styles.length - fresh)} of ${String(styles.length - fresh)}${newOnes}`
-          : `differs in ${String(differs.length)} of ${String(styles.length - fresh)}: ${differs.join(", ")}${newOnes}`
+      : absent
+        ? "not offered"
+        : fresh === styles.length
+          ? `new on head in ${String(styles.length)} ${noun}`
+          : differs.length === 0
+            ? `same in ${String(styles.length - fresh)} of ${String(styles.length - fresh)}${newOnes}`
+            : `differs in ${String(differs.length)} of ${String(styles.length - fresh)}: ${differs.join(", ")}${newOnes}`
   return {
     view,
     title: viewTitles[view],
@@ -140,9 +156,9 @@ export function rowOf(view, styles, before, after, compared) {
   }
 }
 
-export function viewsTable(rows, styles) {
+export function viewsTable(rows, styles, noun = "styles") {
   return [
-    `| view | ${String(styles.length)} styles, main against head | export file |`,
+    `| view | ${String(styles.length)} ${noun}, main against head | export file |`,
     "| --- | --- | --- |",
     ...rows.map(
       (row) =>
@@ -187,20 +203,34 @@ const exec = (command, args, env) =>
 
 const stateOf = (run) => JSON.parse(readFileSync(path.join(scratchRoot, run, "state.json"), "utf8"))
 
-async function draw(side, spec, out) {
+async function draw(side, spec, out, journey) {
   const folder = path.join(out, side.key)
   const file = path.join(out, `${side.key}-spec.json`)
-  writeFileSync(file, JSON.stringify({ ...spec, out: folder }))
+  writeFileSync(
+    file,
+    JSON.stringify({ ...spec, out: folder, pageFile: spec.pages && { absent: spec.pages[side.key] } }),
+  )
   const ran = await exec(process.execPath, [cli, "journey", side.run, journey], {
     VERIFY_AIRDESIGN_REPO: side.repo,
     VIEWS_SPEC: file,
   })
   const manifest = path.join(folder, "manifest.json")
-  if (!existsSync(manifest)) return { error: `${side.name}: the views journey wrote nothing: ${tail(ran.output)}` }
+  if (!existsSync(manifest))
+    return { error: `${side.name}: ${path.basename(journey)} wrote nothing: ${tail(ran.output)}` }
   return { manifest: JSON.parse(readFileSync(manifest, "utf8")), journey: lastJson(ran.output)?.evidence }
 }
 
-export async function captureSides({ repo, sides, spec, out, launch = launchAt, tree = cachedTree, say }) {
+export async function captureSides({
+  repo,
+  sides,
+  spec,
+  out,
+  journey = viewsJourney,
+  label = "views",
+  launch = launchAt,
+  tree = cachedTree,
+  say,
+}) {
   const cleanup = newCleanup()
   const runtime = { repo }
   return cleaning({
@@ -227,7 +257,7 @@ export async function captureSides({ repo, sides, spec, out, launch = launchAt, 
         const state = stateOf(done.value)
         return { ...side, run: done.value, repo: state.repo ?? repo, commit: state.commit }
       })
-      say(`views: both stacks up in ${String(Math.round((Date.now() - clock) / 1000))} s`)
+      say(`${label}: both stacks up in ${String(Math.round((Date.now() - clock) / 1000))} s`)
       const drawn = []
       for (const side of ready) {
         if (side.error !== undefined) {
@@ -235,17 +265,28 @@ export async function captureSides({ repo, sides, spec, out, launch = launchAt, 
           continue
         }
         const at = Date.now()
-        drawn.push({ ...side, ...(await draw(side, spec, out)) })
-        say(
-          `views: drew ${spec.styles.length} styles on ${side.name} in ${String(Math.round((Date.now() - at) / 1000))} s`,
-        )
+        drawn.push({ ...side, ...(await draw(side, spec, out, journey)) })
+        const kind = spec.pages ? "page sizes" : "styles"
+        const what = spec.styles === undefined ? "walked" : `drew ${spec.styles.length} ${kind} on`
+        say(`${label}: ${what} ${side.name} in ${String(Math.round((Date.now() - at) / 1000))} s`)
       }
       return drawn
     },
   })
 }
 
-export async function proveViews({ repo, what, styles, base, head, limitSeconds = 90, say = () => {}, launch, tree }) {
+export async function proveViews({
+  repo,
+  what,
+  styles,
+  pages,
+  base,
+  head,
+  limitSeconds = 90,
+  say = () => {},
+  launch,
+  tree,
+}) {
   const out = path.join(
     os.homedir(),
     "tmp",
@@ -254,7 +295,8 @@ export async function proveViews({ repo, what, styles, base, head, limitSeconds 
   )
   mkdirSync(out, { recursive: true })
   const { label, script } = viewsScript(what)
-  const chosen = styles ?? judgedStyles(repo, head ?? "HEAD")
+  const chosen = pages?.sizes.map(({ name }) => name) ?? styles ?? judgedStyles(repo, head ?? "HEAD")
+  const noun = pages ? "sizes" : "styles"
   const short = (ref) => execFileSync("git", ["-C", repo, "rev-parse", "--short=8", ref], { encoding: "utf8" }).trim()
   const sides = [
     { key: "before", name: `main ${short(base)}`, ref: base },
@@ -263,7 +305,7 @@ export async function proveViews({ repo, what, styles, base, head, limitSeconds 
   const drawn = await captureSides({
     repo,
     sides,
-    spec: { script, styles: chosen, limitSeconds },
+    spec: { script, styles: chosen, limitSeconds, ...(pages && { pages: pages.absent }) },
     out,
     launch,
     tree,
@@ -277,14 +319,20 @@ export async function proveViews({ repo, what, styles, base, head, limitSeconds 
   const clock = Date.now()
   const files = readExports(exported, { profile: path.join(out, "lo-profile") })
   say(`views: read ${String(exported.length)} export files in ${String(Math.round((Date.now() - clock) / 1000))} s`)
-  const [before, after] = drawn.map((side) => ({ ...side, readExport: (_, file) => files.get(file) }))
+  const [before, after] = drawn.map((side) => ({
+    ...side,
+    absent: pages?.absent[side.key],
+    readExport: (_, file) => files.get(file),
+  }))
   const views = Object.keys(viewTitles)
   const cells = (side) => views.map((view) => chosen.map((style) => cellOf(side, style, view)))
-  const [left, right] = [cells(before), cells(after)]
+  const left = cells(before)
+  let right = cells(after)
   const compareClock = Date.now()
   const browser = await openBrowser()
   let rows
   try {
+    if (pages) right = await judgePages(right, pages.sizes, views, browser)
     rows = []
     for (const [index, view] of views.entries()) {
       const pairs = chosen.map((_, at) => [left[index][at].picture, right[index][at].picture])
@@ -295,7 +343,7 @@ export async function proveViews({ repo, what, styles, base, head, limitSeconds 
       )
       const compared = both.map((has) => (has ? results.shift() : undefined))
       rows.push({
-        ...rowOf(view, chosen, left[index], right[index], compared),
+        ...rowOf(view, chosen, left[index], right[index], compared, noun),
         before: left[index],
         after: right[index],
       })
@@ -308,7 +356,7 @@ export async function proveViews({ repo, what, styles, base, head, limitSeconds 
   )
   const retired = chosen.filter((style) => drawn.some((side) => side.manifest?.styles?.[style]?.retired))
   const caption = (style, cell) =>
-    `${style}${retired.includes(style) ? " colours" : ""}${cell.fresh ? ", new" : cell.valid === false ? ", INVALID" : ""}`
+    `${style}${retired.includes(style) ? " colours" : ""}${cell.fresh ? ", new" : cell.valid === false ? ", INVALID" : ""}${cell.shape ? `, ${cell.shape}${cell.faults.length > 0 ? " WRONG" : ""}` : ""}`
   const sheetRows = rows.map((row) => ({
     title: row.title,
     verdict: row.verdict,
@@ -320,7 +368,7 @@ export async function proveViews({ repo, what, styles, base, head, limitSeconds 
     after: row.after.map((cell, at) => ({
       ...cell,
       caption: caption(chosen[at], cell),
-      text: cell.error ?? cell.why ?? "",
+      text: cell.absent ? "not offered" : (cell.error ?? cell.why ?? ""),
     })),
   }))
   const sheet = await drawSheet({
@@ -332,9 +380,11 @@ export async function proveViews({ repo, what, styles, base, head, limitSeconds 
       after: after.name,
     },
     out,
+    pages: pages?.sizes,
   })
   const table = [
-    ...viewsTable(rows, chosen),
+    ...viewsTable(rows, chosen, noun),
+    ...(pages ? ["", ...shapesTable(rows, pages.sizes)] : []),
     ...(retired.length > 0
       ? ["", `Retired styles, drawn as the offered style with their colours and fonts: ${retired.join(", ")}`]
       : []),

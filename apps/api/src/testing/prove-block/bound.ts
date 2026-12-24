@@ -1,7 +1,7 @@
 import { block } from "@airdesign/taste"
 
 import { blockProving } from "@airdesign/taste/testing"
-import { type Box, type Deck, type Fault, heldMs, type Schema, stalled, threadMs, verdict } from "./shared.js"
+import { type Box, type Deck, type Fault, heldMs, type Schema, answered, stalled, threadMs, verdict } from "./shared.js"
 
 const { capsOf } = blockProving.caps
 const { BlockPropertyError, BuildBudgetError, buildSteps, stepsOf } = blockProving.budget
@@ -43,8 +43,14 @@ export function boundBox(name: string, schema: Schema, deck: Deck): Box {
       ? `${String(value.length)} items`
       : `${String(JSON.stringify(value).length)} bytes`
     const { counted, broke } = timed(`${field} at ${amount}`, { [field]: value })
-    if (broke !== undefined) return broke
     const refused = counted?.refused
+    answered(name, field, value, () => {
+      if (broke !== undefined) return { kind: "broke", note: broke }
+      return refused === undefined
+        ? { kind: "drawn" }
+        : { kind: "refused", field: refused.field, note: refused.message }
+    })
+    if (broke !== undefined) return broke
     return refused instanceof BlockPropertyError && (refused.field.startsWith(field) || refused.field === "props")
       ? refused.message
       : undefined

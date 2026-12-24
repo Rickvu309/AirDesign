@@ -25,7 +25,13 @@ export function pdfPicture(file, run = runPoppler) {
   if (pages < 1) return { valid: false, why: "pdfinfo reads no page" }
   const stem = file.replace(/\.pdf$/, "-page")
   run("pdftoppm", ["-png", "-r", "96", "-singlefile", "-f", "1", "-l", "1", file, stem])
-  return { valid: true, picture: `${stem}.png`, why: `${String(pages)} page${pages === 1 ? "" : "s"}` }
+  const size = /^Page size:\s+([\d.]+) x ([\d.]+) pts/m.exec(info)
+  return {
+    valid: true,
+    picture: `${stem}.png`,
+    why: `${String(pages)} page${pages === 1 ? "" : "s"}`,
+    ...(size && { points: { w: Number(size[1]), h: Number(size[2]) } }),
+  }
 }
 
 export function pngValid(file, read = readFileSync) {
@@ -39,7 +45,7 @@ export function judgePptx(files, { exec = execFileSync, dll = judgeDll, present 
   if (!present(dll))
     return all({
       valid: false,
-      why: `the Open XML validator is missing at ${dll}; build ~/.cache/pptx-tools/judge or set AIRDESIGN_PPTX_JUDGE`,
+      why: `the Open XML validator is missing at ${dll}; build it with bash tooling/cloud/pptx-judge.sh`,
     })
   let lines
   try {

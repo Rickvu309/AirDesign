@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto"
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { designContext, settle } from "../bin/browser.mjs"
@@ -7,7 +8,7 @@ const spec = () => JSON.parse(readFileSync(process.env.VIEWS_SPEC, "utf8"))
 
 export const viewNames = ["editor", "thumbnail", "grid", "present", "guest", "chat", "server", "pdf", "png", "pptx"]
 
-const within = (ms, what, work) => {
+export const within = (ms, what, work) => {
   let timer
   const late = new Promise((_, reject) => {
     timer = setTimeout(() => reject(new Error(`${what} timed out after ${String(Math.round(ms / 1000))} s`)), ms)
@@ -42,14 +43,20 @@ async function shot(locator, file) {
   return file
 }
 
-export async function exported(page, format, file) {
-  const dialog = page.getByRole("dialog")
-  await page.getByRole("button", { name: "Share", exact: true }).click()
-  await dialog.getByRole("tab", { name: "Export" }).click()
-  await dialog.getByRole("radio", { name: "Current", exact: true }).click()
-  await dialog.getByRole("radio", { name: format.toUpperCase(), exact: true }).click()
+export async function openShare(page, tab) {
+  await page.locator("[data-present-split] + button").click()
+  await page.locator(`[data-share-tab="${tab}"]`).click()
+  await page.locator(`[data-share-dialog="${tab}"]`).waitFor()
+}
+
+export async function exported(page, format, file, slides = "current") {
+  const dialog = page.locator('[data-share-dialog="export"]')
+  const send = dialog.locator('button[type="submit"]')
+  await openShare(page, "export")
+  await dialog.locator(`[data-export-slides="${slides}"]`).click()
+  await dialog.locator(`[data-export-format="${format}"]`).click()
   if (format === "pdf") {
-    await dialog.getByRole("button", { name: "Export", exact: true }).click()
+    await send.click()
     await page.locator("[data-print-sheet] [data-print-page]").first().waitFor({ timeout: 60_000 })
     await settle(page)
     await page.pdf({ path: file, preferCSSPageSize: true, printBackground: true })
@@ -58,7 +65,7 @@ export async function exported(page, format, file) {
   }
   const saved = page.waitForEvent("download", { timeout: 120_000 })
   saved.catch(() => undefined)
-  await dialog.getByRole("button", { name: "Export", exact: true }).click()
+  await send.click()
   const download = await saved
   const named = `${file}${path.extname(download.suggestedFilename())}`
   await download.saveAs(named)
@@ -66,7 +73,7 @@ export async function exported(page, format, file) {
   return named
 }
 
-const personTurnsPresentLinkOn = (page, deck) =>
+export const personTurnsPresentLinkOn = (page, deck) =>
   page.evaluate(
     async (body) => {
       const response = await fetch("/decks/share/present", {
@@ -87,12 +94,20 @@ export function guestAddress(origin, { status, answer }) {
   return new URL(`/p/${encodeURIComponent(answer.token)}`, origin).href
 }
 
-async function drawOne({ kit, context, call, raw, style, script, out, limit }) {
+export async function newPageFile({ post, doomRoutes }, cookie, format) {
+  const deck = `views${randomBytes(6).toString("hex")}`
+  const { json } = await post(doomRoutes.create, { deck, product: "page", format }, cookie)
+  return json?.ok === true ? { ok: true, deck } : json
+}
+
+async function drawOne({ kit, context, cookie, call, raw, style, script, out, limit, pageFile }) {
   const { origin } = kit
-  const made = await call("execute", {
-    script: `createDeck({ name: ${JSON.stringify(`Views ${style}`)}${style === "default" ? "" : `, style: ${JSON.stringify(style)}`} })`,
-  })
-  if (made?.ok !== true) return { refused: `createDeck ${style}: ${answered(made)}` }
+  const made = pageFile
+    ? await newPageFile(kit, cookie, style)
+    : await call("execute", {
+        script: `createDeck({ name: ${JSON.stringify(`Views ${style}`)}${style === "default" ? "" : `, style: ${JSON.stringify(style)}`} })`,
+      })
+  if (made?.ok !== true) return { refused: `${pageFile ? "a page in" : "createDeck"} ${style}: ${answered(made)}` }
   const deck = made.deck ?? made.result?.deck
   const look = retiredLook(made, style)
   if (look !== undefined) {
@@ -112,6 +127,7 @@ async function drawOne({ kit, context, call, raw, style, script, out, limit }) {
   const views = {}
   const page = await context.newPage()
   const run = async (view, work) => {
+    if (pageFile?.absent.includes(view)) return
     const file = path.join(out, `${style}-${view}.png`)
     try {
       views[view] = { file: await within(limit, view, work(file)) }
@@ -139,7 +155,8 @@ async function drawOne({ kit, context, call, raw, style, script, out, limit }) {
   })
   await run("thumbnail", async (file) => {
     await openDeck()
-    return shot(page.locator(`[data-slide-entry="${String(index)}"]`), file)
+    const entry = page.locator(`[data-slide-entry="${String(index)}"]`)
+    return shot(pageFile ? entry.locator("[data-slide-thumb]") : entry, file)
   })
   await run("grid", async (file) => {
     await openDeck()
@@ -220,11 +237,11 @@ async function account(kit) {
   })
   const raw = await connectOutsideAgent(kit, cookie, "Views agent", (result) => result)
   const call = async (tool, args) => (await raw(tool, args))?.structuredContent
-  return { context, raw, call }
+  return { context, cookie, raw, call }
 }
 
 export default async function drive(kit) {
-  const { script, styles, out, limitSeconds } = spec()
+  const { script, styles, out, limitSeconds, pageFile } = spec()
   mkdirSync(out, { recursive: true })
   const drawn = {}
   const save = () => writeFileSync(path.join(out, "manifest.json"), `${JSON.stringify({ styles: drawn }, null, 2)}\n`)
@@ -234,7 +251,15 @@ export default async function drive(kit) {
     await Promise.all(
       styles.map(async (style, at) => {
         try {
-          drawn[style] = await drawOne({ kit, ...accounts[at], style, script, out, limit: limitSeconds * 1000 })
+          drawn[style] = await drawOne({
+            kit,
+            ...accounts[at],
+            style,
+            script,
+            out,
+            limit: limitSeconds * 1000,
+            pageFile,
+          })
         } catch (error) {
           drawn[style] = {
             error: String(error?.message ?? error)

@@ -127,6 +127,7 @@ export async function writeSheet(browser, out, rows, stale = []) {
     count: findings.length,
     states: rows.length,
     failed: rows.filter((row) => row.error).length,
+    unreached: rows.filter((row) => row.error).map((row) => row.name),
     html,
     summary: images[0],
     pages: `${images.length} pages: sheet-00.png is the summary, then one page per state`,

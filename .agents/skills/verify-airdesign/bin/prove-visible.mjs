@@ -9,6 +9,7 @@ const viewsBox = async (ctx) => {
     repo: ctx.repo,
     what: ctx.views,
     styles: ctx.style?.split(",").filter(Boolean),
+    pages: ctx.pages,
     base: ctx.base,
     head: ctx.headRef,
     limitSeconds: Number(ctx.viewTimeout ?? 90),
@@ -27,6 +28,13 @@ const agentsBox = async (ctx) => {
   return { status: done.status, evidence: done.evidence }
 }
 
+const sameBox = async (ctx) => {
+  const { proveSame } = await import("./prove-same.mjs")
+  const done = await proveSame({ repo: ctx.repo, base: ctx.base, head: ctx.headRef, say: ctx.say })
+  for (const line of done.lines) ctx.say(line)
+  return { status: done.status, evidence: done.evidence }
+}
+
 export const readStates = (ran) => {
   const said = plain(ran.output)
   const look = /^look\s+.*$/m.exec(said)?.[0]
@@ -41,7 +49,7 @@ export const readStates = (ran) => {
 export const visibleChecks = {
   views: {
     shows: (ctx) =>
-      `pnpm prove --views ${ctx.views ?? "<block, kit piece or script file>"}${ctx.style ? ` --style ${ctx.style}` : ""} --against ${short(ctx)}${ctx.headRef ? ` --head ${ctx.headRef}` : ""}`,
+      `pnpm prove --views ${ctx.views ?? "<block, kit piece or script file>"}${ctx.style ? ` --style ${ctx.style}` : ""}${ctx.format ? ` --format ${ctx.format}` : ""} --against ${short(ctx)}${ctx.headRef ? ` --head ${ctx.headRef}` : ""}`,
     limit: 1800,
     lane: "full",
     needs: "views",
@@ -51,6 +59,12 @@ export const visibleChecks = {
     shows: (ctx) => `pnpm prove --agents --against ${short(ctx)}${ctx.headRef ? ` --head ${ctx.headRef}` : ""}`,
     limit: 900,
     run: agentsBox,
+  },
+  same: {
+    shows: (ctx) => `pnpm prove --same --against ${short(ctx)}${ctx.headRef ? ` --head ${ctx.headRef}` : ""}`,
+    limit: 1800,
+    lane: "full",
+    run: sameBox,
   },
   states: {
     shows: (ctx) => `node ${here}/verify-airdesign.mjs prove --only look --base ${short(ctx)}`,
@@ -70,3 +84,5 @@ export const visibleBoxes = [
   ["VISIBLE", "Views", "every view and export, main against head", "views"],
   ["VISIBLE", "Agents", "what an outside agent gets, main against head", "agents"],
 ]
+
+export const askedBoxes = [["Same", "one deck on the base and on head: words, pictures, file and exports", "same"]]
