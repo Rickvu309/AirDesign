@@ -40,12 +40,22 @@ same(
 )
 const walk = job.steps.find((step) => step.uses === "./.github/actions/self-host-walk")
 same(
-  "the self-host walk runs after the journeys, only when the change reaches the image, and blocks nothing in ci",
+  "the self-host walk runs after the journeys, only when the change reaches the image, and blocks only a merge queue run",
   [walk?.if, walk?.["continue-on-error"], job.steps.indexOf(walk) > job.steps.indexOf(run)],
-  ["!cancelled() && inputs.self-host == 'true'", true, true],
+  ["!cancelled() && inputs.self-host == 'true'", "${{ github.event_name != 'merge_group' }}", true],
 )
 const told = job.steps.find((step) => (step.if ?? "").includes("steps.walk.outcome == 'failure'"))
 same("a failed walk is reported by its own name", told?.run.includes("::error title=self-host walk::"), true)
+same(
+  "a merge queue run starts ci, and bar passes it without reading a pull request",
+  [ci, read(".github/workflows/bar.yml")].map((workflow) => "merge_group" in workflow.on),
+  [true, true],
+)
+same(
+  "bar judges every pull request and nothing in the queue",
+  read(".github/workflows/bar.yml").jobs.bar.steps.map((step) => step.if),
+  ["github.event_name == 'merge_group'", "github.event_name != 'merge_group'", "github.event_name != 'merge_group'"],
+)
 const selfHost = read(".github/workflows/self-host.yml")
 same("main still walks the self-host image on every push", Object.keys(selfHost.on), ["push"])
 same(

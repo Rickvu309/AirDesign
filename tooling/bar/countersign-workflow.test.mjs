@@ -11,7 +11,7 @@ const countersign = read("countersign.yml")
 
 same(
   "a new head cancels the older bar run of its pull request",
-  bar.includes("group: bar-${{ github.event.pull_request.number }}"),
+  bar.includes("group: bar-${{ github.event.pull_request.number || github.sha }}"),
   true,
 )
 same(

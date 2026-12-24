@@ -252,11 +252,12 @@ try {
 
   git(repo, "checkout", "-q", "--detach", start)
   touch(["COMMANDS.md"])
-  same(
-    "a push run passes --full and runs every part and job, with source shards counted like a selection's",
-    everyPartAndJob(step("push"), "push"),
-    [ciParts, everyJob],
-  )
+  for (const event of ["merge_group", "push"])
+    same(
+      `a ${event} run passes --full and runs every part and job, with source shards counted like a selection's`,
+      everyPartAndJob(step(event), event),
+      [ciParts, everyJob],
+    )
   same("a push run on main sweeps every style", step("push").styles, "all")
 
   git(repo, "checkout", "-q", "--orphan", "lonely")
@@ -340,6 +341,7 @@ const runs = (condition, said, event = "pull_request") =>
       .replaceAll(/needs\.changes\.outputs\.([\w-]+)/g, (_, part) => JSON.stringify(said[part] ?? ""))}`,
   )()
 same("journeys do not run on a push to main", runs(gated.journeys, { journeys: "true" }, "push"), false)
+same("journeys run in the merge queue", runs(gated.journeys, { journeys: "true" }, "merge_group"), true)
 same("a missing check list does not skip check", runs(check.if, {}), true)
 
 const verdict = workflow.jobs.ci.steps.find((step) => step.env?.RESULTS !== undefined)

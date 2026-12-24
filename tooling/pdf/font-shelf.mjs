@@ -6,6 +6,7 @@ export const shelvedFamilies = [
   "Barlow Condensed",
   "Inter",
   "IBM Plex Sans",
+  "Instrument Serif",
   "Lato",
   "Lora",
   "Montserrat",

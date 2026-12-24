@@ -13,7 +13,7 @@ const attributionBot = /factory-droid/i
 const agentLine = /^[^\w\n]*(?:\u{1F916}|\*\*)[^\w\n]*(?:[\w.-]+ ){1,4}responding on behalf of\b/iu
 const reviewLine = /^[^\w\n]*reviewed with sol-loop\b/i
 const largeOutput = 64 * 1024 * 1024
-const eventsThatAddCommits = new Set(["pull_request"])
+const eventsThatAddCommits = new Set(["pull_request", "merge_group"])
 
 export const attributionLine = (text) =>
   text
@@ -73,12 +73,20 @@ export const pushRefusals = (root, pushed) =>
     ),
   )
 
+const withoutTrailers = (commit) => ({
+  ...commit,
+  message: commit.message
+    .split("\n")
+    .filter((line) => !coAuthorTrailer.test(line))
+    .join("\n"),
+})
+
 export const branchRefusals = (root, event) => {
   if (!knowsMain(root)) return ["origin/main is missing, so no commit can be judged. Run git fetch origin main."]
   const commits = commitsIn(root, ["origin/main..HEAD"])
   if (commits.length === 0 && eventsThatAddCommits.has(event))
     return [`a ${event} run found no commits in origin/main..HEAD, so it judged nothing.`]
-  return refusals(commits)
+  return refusals(event === "merge_group" ? commits.map(withoutTrailers) : commits)
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
