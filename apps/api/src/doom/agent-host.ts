@@ -8,6 +8,7 @@ import {
   type person,
   readDeckId,
   readStoredPicture,
+  storedPicture,
   type StoredPicture,
   type TemplateSummary,
   type ExportFormat,
@@ -49,6 +50,7 @@ import { dropMedia, heldBytes, digestOf, keepMedia, mediaView, storedPixelSize }
 import { copyDeck } from "./deck-copy.js"
 import { decoded, opened, refusal } from "./opened-deck.js"
 import { deckMedia } from "./deck-media.js"
+import { type PictureReader, pictureReader } from "./picture-reader.js"
 import { busy, type Crop, drawSvg } from "../platform/svg-draw.js"
 import type { RedactTemplate } from "./redact-template.js"
 import { findTemplates, getTemplate, useTemplate } from "./templates.js"
@@ -155,10 +157,12 @@ async function namedImage(
   images: ImageStore,
   kept: Kept,
   rule: PictureRule | undefined,
+  reader: () => Promise<PictureReader | undefined>,
 ): Promise<NamedImage> {
   const held = readStoredPicture(name)
   if (held !== undefined) {
     if (images.originals === undefined) return { ok: false, refusal: "store" }
+    if ((await reader())?.(held) !== true) return { ok: false, refusal: "absent" }
     const size = await storedPixelSize(db, deck, held, images.originals)
     return size === undefined ? { ok: false, refusal: "absent" } : { ok: true, asset: held, ...size }
   }
@@ -196,9 +200,11 @@ async function storedImages(
   rule: PictureRule | undefined,
 ): Promise<ReadonlyMap<string, NamedImage>> {
   const found = new Map<string, NamedImage>()
+  let reading: Promise<PictureReader | undefined> | undefined
+  const reader = () => (reading ??= pictureReader(db, deck, email))
   for (const name of names) {
     try {
-      found.set(name, await namedImage(db, deck, email, name, images, kept, rule))
+      found.set(name, await namedImage(db, deck, email, name, images, kept, rule, reader))
     } catch {
       found.set(name, { ok: false, refusal: "store" })
     }
@@ -447,7 +453,15 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
           return undefined
         }
       },
-      read: (deck, sha256s) => heldBytes(db, deck, sha256s, deps.originals).catch(() => new Map()),
+      read: async (deck, sha256s) => {
+        try {
+          const reads = await pictureReader(db, deck, email)
+          const shown = sha256s.filter((sha256) => reads?.(storedPicture(sha256)) === true)
+          return await heldBytes(db, deck, shown, deps.originals)
+        } catch {
+          return new Map()
+        }
+      },
     },
     traceImage: async (deck, asset, size, crop) => {
       if (!Number.isInteger(size) || size < traceSides.least || size > traceSides.most) return undefined
