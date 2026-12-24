@@ -127,6 +127,7 @@ export function AdminView({
       viewer={viewer}
       active={page.view === "person" ? "people" : page.view}
       navigate={navigate}
+      findPeople={() => desk.people(false)}
     >
       {page.view === "overview" ? (
         page.overview === "loading" ? (

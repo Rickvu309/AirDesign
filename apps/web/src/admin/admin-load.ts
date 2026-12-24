@@ -67,7 +67,8 @@ export type AdminFeedbackDesk = {
   }) => Promise<AdminFeedbackAnswer | undefined>
 }
 
-export type AdminDesk = AdminCreditDesk & AdminFeedbackDesk
+export type AdminDesk = AdminCreditDesk &
+  AdminFeedbackDesk & { readonly people: (hideTeam: boolean) => Promise<AdminPeople | undefined> }
 
 export type AdminLoader = AdminDesk & {
   readonly feedback: (hideTeam: boolean) => Promise<AdminFeedback | undefined>
@@ -76,7 +77,6 @@ export type AdminLoader = AdminDesk & {
   readonly agents: (hideTeam: boolean, days: AdminPeriod) => Promise<AdminAgents | undefined>
   readonly agentUse: (hideTeam: boolean, days: AdminPeriod) => Promise<AdminSource<AdminAgentUse> | undefined>
   readonly changes: () => Promise<AdminChanges | undefined>
-  readonly people: (hideTeam: boolean) => Promise<AdminPeople | undefined>
   readonly waitlist: (hideTeam: boolean) => Promise<AdminWaitlist | undefined>
   readonly person: (hideTeam: boolean, email: string) => Promise<AdminPersonView | undefined>
   readonly aira: (hideTeam: boolean, days: AdminPeriod) => Promise<AdminAira | undefined>

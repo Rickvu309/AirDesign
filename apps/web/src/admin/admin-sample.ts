@@ -599,6 +599,7 @@ export const sampleDesk: AdminDesk = {
     handled: handled ? { at: "2026-12-23T03:40:00Z", by: "kai@example.com" } : null,
   }),
   once: () => "sample",
+  people: async () => samplePeople,
   addCredits: async () => ({ kind: "done", credits: 1000, creditHistory: sampleCreditHistory.slice(0, 1) }),
   takeBack: async () => ({ kind: "refused", refusal: "spent" }),
 }

@@ -1,6 +1,6 @@
-import { adminPaths, adminSources } from "@airdesign/catalog"
+import { adminPaths, adminSources, type AdminPeople } from "@airdesign/catalog"
 import { Activity, Bot, HardDrive, History, Hourglass, LayoutGrid, MessageSquare, Sparkles, Users } from "lucide-react"
-import type { ReactNode } from "react"
+import { useRef, type ReactNode } from "react"
 import { AirdesignMark } from "@/components/ui/airdesign-mark"
 import { adminAiraCopy } from "@/copy/admin-aira-copy"
 import { adminCopy } from "@/copy/admin-copy"
@@ -10,6 +10,7 @@ import { adminHealthCopy } from "@/copy/admin-health-copy"
 import { adminWaitlistCopy } from "@/copy/admin-waitlist-copy"
 import { cn } from "@/lib/class-names"
 import type { Database } from "./admin-health"
+import { AdminJump } from "./admin-jump"
 import { followLink, type AdminNavigate } from "./admin-nav"
 import { AdminAvatar } from "./admin-parts"
 import { sourceDot, sourceWords, type OverviewServices } from "./admin-services"
@@ -22,6 +23,7 @@ export function AdminFrame({
   active,
   openFeedback,
   navigate,
+  findPeople,
   children,
 }: {
   people: number | undefined
@@ -31,9 +33,11 @@ export function AdminFrame({
   active: "overview" | "people" | "waitlist" | "agents" | "feedback" | "aira" | "health" | "storage" | "changes"
   openFeedback: number | undefined
   navigate: AdminNavigate
+  findPeople: () => Promise<AdminPeople | undefined>
   children: ReactNode
 }) {
   const follow = followLink(navigate)
+  const main = useRef<HTMLElement>(null)
   const sources = [
     { name: adminCopy.database, state: database, words: adminHealthCopy.states[database] },
     ...adminSources.map((name) => {
@@ -66,7 +70,8 @@ export function AdminFrame({
           <span className="text-[length:var(--type-body)] font-semibold text-foreground">{adminCopy.brand}</span>
           <span className={cn("text-[length:var(--type-dense)] text-muted-foreground")}>{adminCopy.admin}</span>
         </div>
-        <nav className="mt-5 flex flex-col gap-0.5" aria-label={adminCopy.admin}>
+        <AdminJump pages={nav} find={findPeople} navigate={navigate} landing={main} />
+        <nav className="mt-3 flex flex-col gap-0.5" aria-label={adminCopy.admin}>
           {nav.map((item) => (
             <a
               key={item.id}
@@ -110,7 +115,7 @@ export function AdminFrame({
           </div>
         )}
       </aside>
-      <main className="min-w-0 flex-1 px-10 py-8 max-md:px-4 max-md:py-5">
+      <main ref={main} tabIndex={-1} className="min-w-0 outline-none flex-1 px-10 py-8 max-md:px-4 max-md:py-5">
         <div className="mx-auto w-full max-w-300">{children}</div>
       </main>
     </div>
