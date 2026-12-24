@@ -1,5 +1,6 @@
 import type * as doom from "@airdesign/doom"
 import { slideNotesCopy } from "@/copy/slide-notes-copy"
+import type { Bounds } from "@/editing/slide-geometry"
 import { slideNumber } from "@/lib/slide-numbering"
 
 export type SlideNote = {
@@ -8,7 +9,9 @@ export type SlideNote = {
   readonly layers: readonly doom.NodeId[]
   readonly name: string
   readonly words: string
-  readonly sent: boolean
+  readonly at: Bounds
+  readonly sent: doom.Doom | null
+  readonly seen: boolean
 }
 
 export const wordsLimit = 500
@@ -35,9 +38,14 @@ export type Reviewed = {
   readonly notes: readonly SlideNote[]
   readonly made: number
   readonly last: "none" | "sending" | "refused" | "sent"
+  readonly open: { readonly id: number; readonly from: "pin" | "layers" } | null
+  readonly follows: doom.NodeId | null
+  readonly turn: number
 }
 
-export const unsent = (note: SlideNote) => !note.sent && plain(note.words) !== ""
+export const turned = (was: Reviewed, to: Partial<Reviewed>): Reviewed => ({ ...was, ...to, turn: was.turn + 1 })
+
+export const unsent = (note: SlideNote) => note.sent === null && plain(note.words) !== ""
 
 export function waitingNotes(slides: readonly doom.NodeId[], notes: readonly SlideNote[]): readonly SlideNote[] {
   return slides.flatMap((slide) => notes.filter((note) => note.slide === slide && unsent(note)))

@@ -25,7 +25,7 @@ import { slideNumber } from "@/lib/slide-numbering"
 import { appUrl } from "./app-url"
 import { DeckCanvas, type DeckCanvasHandle } from "./deck-canvas"
 import { OpenLink } from "./open-link"
-import { SendNotes, SlideNotes, type Review } from "./slide-notes"
+import { noted, SendNotes, SlideNotes, type Review } from "./slide-notes"
 import { fitWidth, stepOf, useRoom, ViewSlide } from "./view-slide"
 import { useOpenProduct } from "@/lib/open-product"
 
@@ -436,7 +436,7 @@ export function DeckStage({
                     className="deck-view-paper"
                   />
                   {room !== null && review !== undefined && pick !== undefined && (
-                    <SlideNotes {...{ view, slide, room, width, layers, pick, review }} key={slide} />
+                    <SlideNotes {...{ id, view, slide, room, width, layers, pick, review, assetUrl, caught, choose }} />
                   )}
                 </div>
               </div>
@@ -449,12 +449,7 @@ export function DeckStage({
           {(each) => (
             <div
               className="deck-view-island-row"
-              data-noted={
-                review?.reviewed.last === "sent" ||
-                review?.reviewed.notes.some((note) => !note.sent && note.words && slides.includes(note.slide))
-                  ? ""
-                  : undefined
-              }
+              data-noted={review !== undefined && noted(view, review.reviewed) ? "" : undefined}
             >
               <h1 className="deck-view-island-name" title={name}>
                 {name}
@@ -465,7 +460,7 @@ export function DeckStage({
               {each === "grid" ? zoomTool : previews}
               <Rule />
               <OpenLink href={appUrl(`/s/${id}`)} openLink={openLink} className="size-7.5" />
-              {review !== undefined && <SendNotes {...{ deck: { id, name }, view, review }} />}
+              {review !== undefined && <SendNotes {...{ deck: { id, name }, view, slide, review, openSlide }} />}
             </div>
           )}
         </Island>

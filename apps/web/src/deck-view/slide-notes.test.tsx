@@ -1,129 +1,24 @@
-import * as doom from "@airdesign/doom"
-import { testTheme } from "@airdesign/doom/testing"
-import { memoryDoomRemote } from "@airdesign/live"
+import {
+  browser,
+  id,
+  grown,
+  host,
+  has,
+  button,
+  words,
+  current,
+  click,
+  pickLayer,
+  write,
+  press,
+  panel,
+  open,
+  openSlide,
+  deleteLayer,
+} from "./testing/slide-notes-room"
 import { act } from "react"
-import { createRoot, type Root } from "react-dom/client"
-import { afterAll, afterEach, beforeEach, expect, it, vi } from "vitest"
-import { DeckView, type Shell } from "./deck-view"
-
-const browser = await vi.hoisted(async () => {
-  const name = "jsdom"
-  const { JSDOM } = (await import(name)) as {
-    JSDOM: new (html: string, options: { url: string }) => { window: Window & typeof globalThis }
-  }
-  const { window } = new JSDOM("<!doctype html><html><body></body></html>", { url: "http://localhost/" })
-  Object.defineProperties(window.HTMLElement.prototype, {
-    clientWidth: { value: 300 },
-    clientHeight: { value: 250 },
-    scrollIntoView: { value: () => undefined },
-    animate: { value: () => undefined },
-  })
-  window.matchMedia = () =>
-    ({ matches: false, addEventListener() {}, removeEventListener() {} }) as unknown as MediaQueryList
-  for (const [key, value] of Object.entries({
-    window,
-    location: window.location,
-    document: window.document,
-    HTMLElement: window.HTMLElement,
-    HTMLInputElement: window.HTMLInputElement,
-    Element: window.Element,
-    Node: window.Node,
-    ResizeObserver: class {
-      observe() {}
-      disconnect() {}
-    },
-    IS_REACT_ACT_ENVIRONMENT: true,
-    requestAnimationFrame: (): number => 0,
-    cancelAnimationFrame: (): void => undefined,
-  }))
-    vi.stubGlobal(key, value)
-  return window
-})
-
-const id = "trips"
-const grown = doom.doomFromTree({
-  theme: testTheme,
-  slides: [
-    {
-      children: [
-        {
-          type: "shape",
-          name: "Growth",
-          props: {
-            box: { x: 0, y: 0, w: 500, h: 300, rotation: 0, flipH: false, flipV: false },
-            geometry: { kind: "preset", name: "rect" },
-            fills: [{ kind: "solid", color: { var: "accent1" } }],
-          },
-        },
-      ],
-    },
-    { children: [] },
-  ],
-})
-
-let host: HTMLDivElement
-let root: Root
-
-beforeEach(() => {
-  host = document.createElement("div")
-  document.body.append(host)
-  root = createRoot(host)
-})
-
-afterEach(async () => {
-  await act(async () => root.unmount())
-  host.remove()
-})
-
-afterAll(() => {
-  browser.close()
-  vi.unstubAllGlobals()
-})
-
-const buttons = () =>
-  [...host.querySelectorAll<HTMLButtonElement>("button")].filter((each) => each.closest("[inert]") === null)
-const labelOf = (each: HTMLElement) => each.getAttribute("aria-label") ?? each.textContent
-const has = (name: string) => buttons().some((each) => labelOf(each) === name)
-function button(name: string): HTMLButtonElement {
-  const found = buttons().find((each) => labelOf(each) === name)
-  if (found === undefined) throw new Error(`Missing button ${name} in ${buttons().map(labelOf).join(" | ")}`)
-  return found
-}
-function words(): HTMLInputElement {
-  const input = host.querySelector<HTMLInputElement>("[data-slide-notes] input")
-  if (input === null) throw new Error("Missing the note's words")
-  return input
-}
-const current = () => host.querySelector("[data-view-slide]")?.getAttribute("data-view-slide")
-const click = async (at: HTMLElement) => act(async () => at.click())
-const pickLayer = async () => click(host.querySelector<HTMLElement>("[data-view-slide]")!)
-const write = async (text: string) =>
-  act(async () => {
-    Object.getOwnPropertyDescriptor(browser.HTMLInputElement.prototype, "value")?.set?.call(words(), text)
-    words().dispatchEvent(new browser.Event("input", { bubbles: true }))
-  })
-const press = async (key: string) =>
-  act(async () => words().dispatchEvent(new browser.KeyboardEvent("keydown", { key, bubbles: true, cancelable: true })))
-
-const panel: Shell = { fitHeight: () => undefined, displayMode: "fullscreen" }
-
-async function open(shell: Shell) {
-  const remote = memoryDoomRemote(grown.edit)
-  expect((await remote.create({ deck: id })).ok).toBe(true)
-  const first = { deck: id, slide: grown.slides[0]! }
-  const show = async (next: Shell, shown = first) =>
-    act(async () => root.render(<DeckView shown={shown} remote={remote} shell={next} />))
-  await show(shell)
-  return Object.assign(show, { remote })
-}
-
-async function openSlide(say: NonNullable<Shell["say"]>) {
-  const show = await open({ ...panel, say })
-  await click(button("Slides view"))
-  await act(async () => void (await import("./slide-notes")))
-  await pickLayer()
-  return show
-}
+import { expect, it, vi } from "vitest"
+import type { Shell } from "./deck-view"
 
 it("sends the notes on a layer as one message and marks them sent", async () => {
   const say = vi.fn<NonNullable<Shell["say"]>>(async () => true)
@@ -209,20 +104,6 @@ it("keeps half-written words when the agent moves to another slide or the view l
   await show({ ...panel, say })
   expect(has("Send 1 note")).toBe(true)
 })
-
-const deleteLayer = async (remote: ReturnType<typeof memoryDoomRemote>) => {
-  const [layer] = doom.childrenOf(grown.doom, grown.slides[0]!)
-  await act(async () => {
-    await remote.edit({
-      deck: id,
-      edit: {
-        once: "gone",
-        author: { kind: "person", id: "other" },
-        writes: [{ node: layer!.id, prop: "parent", value: null }],
-      },
-    })
-  })
-}
 
 it("leaves a closed note closed when its layer is deleted", async () => {
   const { remote } = await openSlide(async () => true)

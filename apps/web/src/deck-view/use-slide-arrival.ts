@@ -29,7 +29,7 @@ export function useSlideArrival(layer: RefObject<HTMLElement | null>, view: doom
     const arrivals = agentArrivals(before, view, caught())
     if (arrivals.size === 0) return
     let order = 0
-    for (const element of host.parentElement?.querySelectorAll<HTMLElement>("[data-node]") ?? []) {
+    for (const element of host.parentElement?.querySelectorAll<HTMLElement>("[data-node]:not([inert] *)") ?? []) {
       const id = element.dataset.node as doom.NodeId
       const arrival = arrivals.get(id)
       if (arrival === undefined) continue

@@ -14,8 +14,10 @@ import { EditorIcon } from "@/components/ui/editor-icons"
 import { Input } from "@/components/ui/input"
 import { slideNotesCopy } from "@/copy/slide-notes-copy"
 import { aroundPlaced, geometryOf, type Bounds } from "@/editing/slide-geometry"
+import type { AssetSource } from "@/editing/use-asset-urls"
 import { composing } from "@/lib/composing"
-import { noteMessage, unsent, waitingNotes, wordsLimit, type Reviewed, type SlideNote } from "./note-message"
+import { AgentMarks, Before, changed, HoldBefore } from "./agent-changes"
+import { noteMessage, turned, unsent, waitingNotes, wordsLimit, type Reviewed, type SlideNote } from "./note-message"
 import type { Room } from "./view-slide"
 import "./slide-notes.css"
 
@@ -23,6 +25,7 @@ export type Review = {
   readonly reviewed: Reviewed
   readonly setReviewed: Dispatch<SetStateAction<Reviewed>>
   readonly say: (text: string) => Promise<boolean>
+  readonly source: AssetSource | undefined
   readonly held: boolean | undefined
 }
 
@@ -48,6 +51,18 @@ function freeSpot(wanted: Spot, taken: readonly Spot[], paper: Room): Spot {
   }
   return start
 }
+
+const pinOpened =
+  (id: number, view: doom.Doom) =>
+  (was: Reviewed): Reviewed =>
+    turned(was, {
+      open: { id, from: "pin" },
+      notes: was.notes.map((note) =>
+        note.id === id && note.sent !== null && note.seen !== changed(note, view)
+          ? { ...note, seen: !note.seen }
+          : note,
+      ),
+    })
 
 const sameLayers = (some: readonly doom.NodeId[], others: readonly doom.NodeId[]) => some.join() === others.join()
 
@@ -123,15 +138,8 @@ function NoteWords({
   )
 }
 
-export function SlideNotes({
-  view,
-  slide,
-  room,
-  width,
-  layers,
-  pick,
-  review: { reviewed, setReviewed },
-}: {
+type NotesOnSlide = {
+  readonly id: string
   readonly view: doom.Doom
   readonly slide: doom.NodeId
   readonly room: Room
@@ -139,9 +147,37 @@ export function SlideNotes({
   readonly layers: readonly doom.NodeId[]
   readonly pick: (layers: readonly doom.NodeId[]) => void
   readonly review: Review
-}) {
-  const { notes } = reviewed
-  const [open, setOpen] = useState<{ readonly id: number; readonly from: "pin" | "layers" } | null>(null)
+  readonly assetUrl: (name: string) => string | undefined
+}
+
+export function SlideNotes({
+  caught,
+  choose,
+  ...on
+}: NotesOnSlide & { readonly caught: () => doom.Rev; readonly choose: (index: number) => void }) {
+  const { view, slide, layers, review } = on
+  return (
+    <>
+      <AgentMarks {...{ view, slide, layers, review, caught, choose }} />
+      <NotesOnSlide key={slide} {...on} />
+    </>
+  )
+}
+
+function NotesOnSlide({
+  id: deck,
+  view,
+  slide,
+  room,
+  width,
+  layers,
+  pick,
+  review: { reviewed, setReviewed, source },
+  assetUrl,
+}: NotesOnSlide) {
+  const { notes, open } = reviewed
+  const setOpen = (next: Reviewed["open"]) => setReviewed((was) => ({ ...was, open: next }))
+  const [held, setHeld] = useState(false)
   const painted = useDoomSlide(view, slide)
   const geometry = useMemo(() => geometryOf(painted.nodes ?? []), [painted.nodes])
   const { size } = doom.deckOf(view)
@@ -162,32 +198,34 @@ export function SlideNotes({
       note.slide === slide &&
       (layers.length > 0
         ? open.from === "layers" && sameLayers(note.layers, layers)
-        : open.from === "pin" || (!note.sent && gone(note))),
+        : open.from === "pin" || (note.sent === null && gone(note))),
   )
   const noted = opened?.layers ?? layers
   const [first] = noted
   const name =
     opened?.name ??
     (first === undefined ? "" : noted.length === 1 ? labelOf(first) : slideNotesCopy.layers(noted.length))
-  const box = around(noted) ?? (opened === undefined ? null : nowhere)
+  const box = around(noted) ?? (opened === undefined ? null : opened.sent === null ? nowhere : opened.at)
+  const before = opened !== undefined && changed(opened, view) ? opened.sent : null
   const close = () => {
     setOpen(null)
     if (layers.length > 0) pick([])
   }
   const change = (next: (all: readonly SlideNote[]) => readonly SlideNote[]) =>
-    setReviewed((was) => ({ ...was, last: was.last === "sending" ? "sending" : "none", notes: next(was.notes) }))
+    setReviewed((was) => turned(was, { last: was.last === "sending" ? "sending" : "none", notes: next(was.notes) }))
   const revise = (id: number, to: Partial<SlideNote>) =>
     change((all) => all.map((note) => (note.id === id ? { ...note, ...to } : note)))
   const write = (words: string) => {
     if (opened !== undefined) return revise(opened.id, { words })
     const id = reviewed.made
     setOpen({ id, from: "layers" })
-    setReviewed((was) => ({
-      ...was,
-      made: id + 1,
-      last: was.last === "sending" ? "sending" : "none",
-      notes: [...was.notes, { id, slide, layers, name, words, sent: false }],
-    }))
+    setReviewed((was) =>
+      turned(was, {
+        made: id + 1,
+        last: was.last === "sending" ? "sending" : "none",
+        notes: [...was.notes, { id, slide, layers, name, words, at: box ?? nowhere, sent: null, seen: false }],
+      }),
+    )
   }
   const shown = box !== null
   const onEscape = useEffectEvent((event: globalThis.KeyboardEvent) => {
@@ -221,33 +259,42 @@ export function SlideNotes({
   }, [shown, setReviewed])
   const pinned: ({ readonly note: SlideNote } & Spot)[] = []
   for (const note of notes) {
-    if (note.slide !== slide || (!note.sent && !waiting.includes(note))) continue
-    const at = around(note.layers) ?? (note.sent ? null : nowhere)
-    if (at !== null) pinned.push({ note, ...freeSpot({ x: at.right * scale, y: at.top * scale }, pinned, paper) })
+    if (note.slide !== slide || (note.sent === null && !waiting.includes(note))) continue
+    const at = around(note.layers) ?? (note.sent === null ? nowhere : note.at)
+    pinned.push({ note, ...freeSpot({ x: at.right * scale, y: at.top * scale }, pinned, paper) })
   }
 
   return (
-    <div className="deck-view-notes" data-slide-notes>
+    <div className="deck-view-notes" data-slide-notes data-before={before !== null && held ? "" : undefined}>
+      {before !== null && <Before {...{ deck, before, slide, width, assetUrl, source }} />}
       {pinned.map(({ note, x, y }) => {
         const number = waiting.indexOf(note) + 1
+        const done = changed(note, view)
         return (
           <span
             key={note.id}
             className="deck-view-pin"
             style={{ left: x, top: y }}
-            data-sent={note.sent ? "" : undefined}
+            data-sent={note.sent === null ? undefined : done ? "changed" : ""}
           >
             <Button
               variant="ghost"
               size="bare"
-              aria-label={note.sent ? slideNotesCopy.sentNote(note.name) : slideNotesCopy.note(number, note.name)}
+              aria-label={
+                note.sent === null
+                  ? slideNotesCopy.note(number, note.name)
+                  : done
+                    ? slideNotesCopy.changedNote(note.name)
+                    : slideNotesCopy.sentNote(note.name)
+              }
               aria-expanded={opened === note}
               onClick={() => {
                 if (layers.length > 0) pick([])
-                setOpen(opened === note ? null : { id: note.id, from: "pin" })
+                if (opened === note) setOpen(null)
+                else setReviewed(pinOpened(note.id, view))
               }}
             >
-              {note.sent ? null : number}
+              {note.sent === null ? number : done ? <EditorIcon name="check" size={12} strokeWidth={3} /> : null}
             </Button>
           </span>
         )
@@ -283,11 +330,12 @@ export function SlideNotes({
               <EditorIcon name="x" size={14} strokeWidth={2} />
             </Button>
           </div>
-          {opened?.sent === true ? (
+          {opened !== undefined && opened.sent !== null ? (
             <>
               <p>{opened.words}</p>
               <div className="deck-view-note-quick">
-                <Button variant="ghost" size="sm" onClick={() => revise(opened.id, { sent: false })}>
+                {before !== null && <HoldBefore onHold={setHeld} />}
+                <Button variant="ghost" size="sm" onClick={() => revise(opened.id, { sent: null })}>
                   {slideNotesCopy.sendAgain}
                 </Button>
               </div>
@@ -307,37 +355,75 @@ export function SlideNotes({
   )
 }
 
+const unseenNotes = (slides: readonly doom.NodeId[], notes: readonly SlideNote[], view: doom.Doom) =>
+  slides.flatMap((id) => notes.filter((note) => note.slide === id && !note.seen && changed(note, view)))
+
+export function noted(view: doom.Doom, { last, notes }: Reviewed): boolean {
+  const slides = doom.slidesOf(view).map(({ id }) => id)
+  return last === "sent" || waitingNotes(slides, notes).length > 0 || unseenNotes(slides, notes, view).length > 0
+}
+
 export function SendNotes({
   deck,
   view,
+  slide,
   review: { reviewed, setReviewed, say, held },
+  openSlide,
 }: {
   readonly deck: { readonly id: string; readonly name: string }
   readonly view: doom.Doom
+  readonly slide: doom.NodeId | undefined
   readonly review: Review
+  readonly openSlide: (index: number, from: Element | null) => void
 }) {
   const { notes, last } = reviewed
   const slides = doom.slidesOf(view).map(({ id }) => id)
   const waiting = waitingNotes(slides, notes)
   const count = waiting.length
+  const unseen = unseenNotes(slides, notes, view)
   const send = async (from: HTMLElement) => {
     const { text, told } = noteMessage({ ...deck, product: doom.deckProduct(view) }, slides, waiting)
     setReviewed((was) => ({ ...was, last: "sending" }))
     const taken = await say(text)
     if (taken && document.activeElement === from)
       from.closest(".deck-view-room")?.querySelector<HTMLElement>("main")?.focus()
-    setReviewed((was) => ({
-      ...was,
-      notes: taken ? was.notes.map((note) => (told.includes(note) ? { ...note, sent: true } : note)) : was.notes,
-      last: taken ? "sent" : "refused",
-    }))
+    setReviewed((was) =>
+      turned(was, {
+        notes: taken
+          ? was.notes.map((note) => (told.includes(note) ? { ...note, sent: view, seen: false } : note))
+          : was.notes,
+        last: taken ? "sent" : "refused",
+        follows: taken ? (slide ?? null) : was.follows,
+      }),
+    )
   }
-  const sent = last === "sent" && !notes.some(unsent)
+  const see = (from: HTMLElement) => {
+    const [next] = unseen
+    if (next === undefined) return
+    const tile = from.closest(".deck-view-room")?.querySelector(`[data-view-tile="${next.slide}"] + [data-slide-card]`)
+    openSlide(slides.indexOf(next.slide), tile ?? null)
+    setReviewed(pinOpened(next.id, view))
+    if (unseen.length === 1) from.closest(".deck-view-room")?.querySelector<HTMLElement>("main")?.focus()
+  }
+  const sent = last === "sent" && unseen.length === 0 && !notes.some(unsent)
   return (
     <>
       <span role="status" className={sent ? "deck-view-notes-sent" : "sr-only"}>
-        {sent ? slideNotesCopy.sent : last === "refused" && count > 0 ? slideNotesCopy.refused : null}
+        {sent
+          ? slideNotesCopy.sent
+          : last === "refused" && count > 0
+            ? slideNotesCopy.refused
+            : unseen.length > 0
+              ? slideNotesCopy.changed(unseen.length)
+              : null}
       </span>
+      {count === 0 && unseen.length > 0 && (
+        <span className="deck-view-send">
+          <Button variant="ghost" size="sm" onClick={(event) => see(event.currentTarget)}>
+            {slideNotesCopy.seeChanges(unseen.length)}
+          </Button>
+        </span>
+      )}
       {count > 0 && (
         <span className="deck-view-send">
           <Button
