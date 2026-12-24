@@ -10,6 +10,7 @@ import { askedBoxes, visibleBoxes, visibleChecks } from "./prove-visible.mjs"
 import { heldPull } from "../../../../tooling/where/held.mjs"
 import { readStorm, trackedFaults } from "./prove-storm.mjs"
 import { judgesBox } from "./prove-judges.mjs"
+import { readAskedFlags } from "./prove-asked.mjs"
 import { againFlags, editChecks, readEditFlags } from "./prove-edits-checks.mjs"
 import { nextCommand, openPull, verdictOf } from "./prove-next.mjs"
 import { touches } from "./prove-touches.mjs"
@@ -269,16 +270,12 @@ export function readSetArgs(args) {
     } else throw new UsageError(`unknown flag ${word}`)
   }
   if (flags.list) return flags
-  if (flags.format !== undefined && flags.views === undefined) throw new UsageError("--format needs --views")
-  if (flags.format !== undefined && flags.style !== undefined)
-    throw new UsageError("--format draws each page in its own look; leave out --style")
-  if (flags.set === undefined && (flags.views || flags.agents || flags.same)) {
-    flags.named = [flags.views && "views", flags.agents && "agents", flags.same && "same"].filter(Boolean)
-    return flags
-  }
-  readEditFlags(flags, (message) => {
+  const refuse = (message) => {
     throw new UsageError(message)
-  })
+  }
+  readAskedFlags(flags, refuse)
+  if (flags.named) return flags
+  readEditFlags(flags, refuse)
   if (flags.set === undefined)
     throw new UsageError(`name a set: --set ${setNames.join("|")}; pnpm prove --list says which set a change needs`)
   flags.set = flags.set.toUpperCase()
