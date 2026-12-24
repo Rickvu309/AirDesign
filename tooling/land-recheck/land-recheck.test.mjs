@@ -33,6 +33,17 @@ same(
   false,
 )
 
+const pictured = harness({
+  reads: [...ci, ...ci, pullAnswer({ merged: true })],
+  pictureCommits: "cccc3333\n",
+})
+same("a branch that carried a picture lands too", await pictured.run(), 0)
+same(
+  "as one squashed commit, so the picture never enters main's history",
+  pictured.log.filter((line) => line.startsWith("gh pr merge")),
+  ["gh pr merge 394 --squash --match-head-commit aaaa1111"],
+)
+
 const directClash = harness({ reads: ci, recheck: failing })
 same("with no merge queue, a failed recheck merges nothing", await directClash.run(), 1)
 same("no merge is asked for", index(directClash.log, "gh pr merge"), -1)

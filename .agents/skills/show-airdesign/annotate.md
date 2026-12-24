@@ -23,4 +23,14 @@ Run `$V before-after callouts.json` for a PR, or `$V annotate <run> callouts.jso
 
 `$V publish <out-dir> --pr <number>` writes `before-after.published.md`; paste it into the PR body as is.
 
+Where nothing can be uploaded, as in a cloud session, let the branch carry the picture. The repository is public, so use sample people only. Open the PR first, as a draft, because the name holds its number:
+
+```sh
+mkdir -p before-after && cp <picture.png> before-after/pr-<number>-<what-it-shows>.png
+git add before-after && git commit -m "Show the change before and after"
+git rm -rq before-after && git commit -m "Take the picture out of the branch"
+```
+
+Push both commits, name the file under `## Before / after`, and say there what each side shows. `bar` reads the picture from the first commit and prints a link to it. Merge it with a squash only, so the picture never enters main. `pnpm land` does that by itself. Where it cannot run, use `gh api -X PUT repos/<owner>/<repo>/pulls/<number>/merge -f merge_method=squash -f sha=<head>`.
+
 Post every PR comment with `$V comment <pr> <markdown-file>`; it refuses one that carries an agent line.

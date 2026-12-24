@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url"
 import { areasOf } from "./areas.mjs"
 import { judges, lowerings, netLines, patchLines } from "./bar-files.mjs"
 import { goldLowerings } from "./bar-gold.mjs"
+import { githubPictures } from "./branch-picture.mjs"
 import { beforeAfterLabel, beforeAfterLine, beforeAfterNeed, seen } from "./before-after.mjs"
 import { workingTree } from "../gate/checked.mjs"
 import { barSigned, commentsArgs, commentsFrom, countersignFor } from "./countersign.mjs"
@@ -276,7 +277,7 @@ export const readPullMeta = (repository, number, api = github) =>
     api([
       `repos/${repository}/pulls/${number}`,
       "--jq",
-      "{head: .head.sha, base: .base.sha, baseRef: .base.ref, files: .changed_files, body: .body, title: .title, author: {login: .user.login, type: .user.type, association: .author_association}} | @json",
+      "{head: .head.sha, headRef: .head.ref, sameRepository: (.head.repo.full_name == .base.repo.full_name), base: .base.sha, baseRef: .base.ref, files: .changed_files, body: .body, title: .title, author: {login: .user.login, type: .user.type, association: .author_association}} | @json",
     ]),
   )
 
@@ -290,11 +291,12 @@ export const readPullHead = (repository, number, api = github) => {
   return { pull, listed }
 }
 
-export const pullBodyFaults = ({ api = github, repository, pull, changedFiles, body }) =>
+export const pullBodyFaults = ({ api = github, repository, pull, changedFiles, body, pictures }) =>
   bodyFaults(body, {
     offBranch: githubOffBranch(githubCompare(api, repository, { head: pull.head, base: pull.base })),
     changedFiles,
     repository,
+    pictures,
   })
 
 const barRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
@@ -308,12 +310,22 @@ const readPull = (repository, number) => {
   ]).trim()
   const reasons = readReasons({ text: githubText(repository), fork, head: pull.head, listed })
   const changedFiles = listed.map((file) => file.name)
+  const pictures = githubPictures({
+    api: github,
+    repository,
+    number,
+    branch: pull.headRef,
+    sameRepository: pull.sameRepository,
+    listed,
+    body: pull.body,
+  })
   return {
     reasons,
+    pictures: pictures.links,
     changedFiles,
     title: pull.title,
-    shown: beforeAfterNeed({ changedFiles, body: pull.body, repository }),
-    body: pullBodyFaults({ repository, pull, changedFiles, body: pull.body }),
+    shown: beforeAfterNeed({ changedFiles, body: pull.body, repository, pictures }),
+    body: pullBodyFaults({ repository, pull, changedFiles, body: pull.body, pictures }),
     wrongBase: baseFault(number, pull.baseRef),
     head: pull.head,
     terms: pullTermsFaults({ ...mainTerms(barRoot), author: pull.author, listed }),
@@ -398,6 +410,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === self) {
     const result = verdict(read)
     for (const line of result.lines) say(line)
     if (beforeAfterLine(read.shown) && !read.shown.needed) say(beforeAfterLine(read.shown))
+    for (const link of read.pictures) say(`Before / after picture, read from the branch: ${link}`)
+    if (read.pictures.length > 0)
+      say(
+        "Merge this pull request with a squash only. A rebase or a merge commit would put the picture in main's history.",
+      )
     for (const fault of read.body) say(`Body: ${fault}`)
     if (read.body.length > 0) {
       say(`Set the fixed body with pnpm pr-body ${number} <file>. It runs these checks before it writes.`)
