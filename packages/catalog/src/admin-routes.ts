@@ -58,7 +58,27 @@ function build() {
     events: z.array(z.strictObject({ at: when, event: z.string().max(120) })).max(50),
   })
 
-  const feedback = z.strictObject({ at: when, email: z.string().max(254), link: link.nullable() })
+  const sender = z.enum(["person", "agent"])
+  const feedback = z.strictObject({
+    at: when,
+    email: z.string().max(254),
+    words: z.string().max(4_000),
+    from: sender,
+    link: link.nullable(),
+  })
+
+  const need = z.union([
+    z.strictObject({ kind: z.literal("feedback"), at: when, words, from: sender, count }),
+    z.strictObject({ kind: z.literal("aira-failed"), at: when, count }),
+    z.strictObject({ kind: z.literal("allowance"), spent: nanodollars, allowed: nanodollars, credits: count }),
+    z.strictObject({ kind: z.literal("never-started"), at: when }),
+    z.strictObject({ kind: z.literal("quiet"), at: when, days: count }),
+  ])
+  const personNeeds = z.strictObject({
+    email: z.string().max(254),
+    name: z.string().max(200),
+    needs: z.array(need).min(1).max(5),
+  })
 
   const person = z.strictObject({
     email: z.string().max(254),
@@ -88,6 +108,7 @@ function build() {
       .max(6),
     funnel: z.strictObject({ signedUp: count, madeDeck: count, usedAira: count, connected: count }),
     hidden: count,
+    needsYou: z.strictObject({ total: count, people: z.array(personNeeds).max(20) }),
     feedback: z.array(feedback).max(20),
     sentry: source(sentryIssues),
     posthog: source(product),
@@ -120,6 +141,8 @@ function build() {
   return {
     viewAsk,
     personAsk,
+    need,
+    personNeeds,
     person,
     overview,
     people,
@@ -142,6 +165,8 @@ export type AdminSource<Data> =
   | { readonly state: "unreachable" }
   | { readonly state: "live"; readonly data: Data; readonly link?: string | undefined }
 export type AdminPerson = z.infer<Shapes["person"]>
+export type AdminNeed = z.infer<Shapes["need"]>
+export type AdminPersonNeeds = z.infer<Shapes["personNeeds"]>
 export type AdminOverview = z.infer<Shapes["overview"]>
 export type AdminPeople = z.infer<Shapes["people"]>
 export type AdminPersonView = z.infer<Shapes["personView"]>

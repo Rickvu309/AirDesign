@@ -112,6 +112,60 @@ it("shows nothing until the server answers, then the overview", async () => {
   expect(text()).toContain("2 so far")
 })
 
+async function showOverview(overview: AdminOverview, navigate: (path: string) => void = () => undefined) {
+  const { load } = loader(overview)
+  await act(async () =>
+    root.render(<AdminPage notFound={<NotFoundPage kind="address" />} path="/admin" navigate={navigate} load={load} />),
+  )
+}
+
+const needRows = () => [...window.document.querySelectorAll('a[href^="/admin/people/"]')]
+
+it("says why each person needs a hand and opens them", async () => {
+  const navigate = vi.fn()
+  await showOverview(sampleOverview, navigate)
+  for (const line of [
+    "“The bar chart keeps its old colors",
+    "Aira couldn’t answer 3 times in the last week",
+    "Used $3.98 of $4.00 for Aira this week, with $0.00 in credits",
+    "has no deck",
+    "Was active on 6 days, then stopped on",
+  ])
+    expect(text()).toContain(line)
+  await act(async () => click(needRows()[1]))
+  expect(navigate).toHaveBeenCalledWith("/admin/people/mia%40example.com")
+})
+
+it("shows five people first and the rest when asked", async () => {
+  const [first] = sampleOverview.needsYou.people
+  const people = Array.from({ length: 7 }, (_, at) => ({ ...first!, email: `p${at}@example.com` }))
+  await showOverview({ ...sampleOverview, needsYou: { total: 7, people } })
+  expect(needRows()).toHaveLength(5)
+  await act(async () => click(button("Show all 7")))
+  expect(needRows()).toHaveLength(7)
+  expect(button("Show all 7")).toBeUndefined()
+  expect(window.document.activeElement).toBe(needRows()[5])
+  const toggle = window.document.querySelector<HTMLElement>("[role=switch]")!
+  toggle.focus()
+  await showOverview({ ...sampleOverview, needsYou: { total: 6, people: people.slice(1) } })
+  await act(async () => click(toggle))
+  expect(needRows()).toHaveLength(6)
+  expect(window.document.activeElement).toBe(toggle)
+})
+
+it("says how many it shows when more people need you than the server sends", async () => {
+  const [first] = sampleOverview.needsYou.people
+  const people = Array.from({ length: 20 }, (_, at) => ({ ...first!, email: `p${at}@example.com` }))
+  await showOverview({ ...sampleOverview, needsYou: { total: 23, people } })
+  expect(button("Show the first 20")).toBeDefined()
+})
+
+it("says nobody needs you when the list is empty", async () => {
+  await showOverview({ ...sampleOverviewOff, needsYou: { total: 0, people: [] } })
+  expect(text()).toContain("Nobody needs you right now.")
+  expect(needRows()).toHaveLength(0)
+})
+
 it.each(["/admin", "/admin/people", "/admin/people/ana%40example.com"])(
   "shows the app's not-found page at %s when the server refuses",
   async (path) => {

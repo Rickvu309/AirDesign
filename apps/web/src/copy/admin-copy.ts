@@ -26,6 +26,10 @@ export const adminCopy = {
   admin: "Admin",
   brand: "AirDesign",
   overview: "Overview",
+  needsYou: "Needs you",
+  nobodyNeedsYou:
+    "Nobody needs you right now. People show here when they send feedback, get stuck or stop coming back.",
+  thisWeek: "this week",
   people: "People",
   sources: "Sources",
   database: "Database",
@@ -107,6 +111,38 @@ export const adminCopy = {
   entryGone: "This addition is no longer on file. Reload the page to see the current history.",
   creditFailed: "Unable to change credits. Check your connection and try again.",
 } as const
+
+type AdminNeedLine =
+  | { readonly kind: "feedback"; readonly from: "person" | "agent"; readonly count: number }
+  | { readonly kind: "aira-failed"; readonly count: number }
+  | { readonly kind: "allowance"; readonly spent: number; readonly allowed: number; readonly credits: number }
+  | { readonly kind: "never-started"; readonly at: string }
+  | { readonly kind: "quiet"; readonly at: string; readonly days: number }
+
+export function adminNeed(need: AdminNeedLine): string {
+  switch (need.kind) {
+    case "feedback": {
+      const sender = need.from === "agent" ? "Their agent sent feedback" : "Sent feedback"
+      return need.count === 1 ? sender : `${sender} ${need.count} times in the last week`
+    }
+    case "aira-failed":
+      return `Aira couldn’t answer ${need.count === 1 ? "once" : `${need.count} times`} in the last week`
+    case "allowance":
+      return `Used ${adminMoney(need.spent)} of ${adminMoney(need.allowed)} for Aira this week, with ${creditAmount(need.credits)} in credits`
+    case "never-started":
+      return `Signed up ${adminDay(need.at)} and has no deck`
+    case "quiet":
+      return `Was active on ${need.days} days, then stopped on ${adminDay(need.at)}`
+  }
+}
+
+export function adminQuote(words: string): string {
+  return `“${words}”`
+}
+
+export function adminShowMore(shown: number, total: number): string {
+  return shown < total ? `Show the first ${shown}` : `Show all ${total}`
+}
 
 export function adminPreset(cents: number): string {
   return wholeDollars.format(cents / 100)
@@ -226,6 +262,10 @@ export function adminChecks(passed: number, total: number): string {
 
 export function adminToolShare(name: string, share: number): string {
   return `${name}, ${Math.round(share * 100)}% of calls`
+}
+
+export function adminFeedbackFrom(email: string, from: "person" | "agent", at: string): string {
+  return `${from === "agent" ? `An agent of ${email}` : email}, ${adminWhen(at)}`
 }
 
 export function adminOff(source: string): { before: string; after: string } {

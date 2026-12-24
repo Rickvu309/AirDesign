@@ -273,7 +273,7 @@ describe("the admin views", () => {
       airaCost: { people: 250_000_000, all: 300_000_000 },
       funnel: { signedUp: 3, madeDeck: 2, usedAira: 1, connected: 2 },
       hidden: 2,
-      feedback: [{ email: "bo@example.com", link: null }],
+      feedback: [{ email: "bo@example.com", words: "The chart is wrong on slide two", from: "person", link: null }],
     })
   })
 
@@ -306,7 +306,7 @@ describe("the admin views", () => {
     ).toEqual(["smoke@airdesign.app", "team@example.com"])
   })
 
-  it("shows one person's week, credits, agents and daily activity, never their words", async () => {
+  it("shows one person's week, credits, agents and daily activity, with their feedback and never their decks", async () => {
     const reply = await post(
       bases.open,
       adminRoutes.person.path,
@@ -319,7 +319,7 @@ describe("the admin views", () => {
       credits: 300,
       week: { spent: 250_000_000, allowed: allowance },
       agents: [{ name: "Claude", connected: new Date(monday + day).toISOString() }],
-      feedback: [{ email: "bo@example.com" }],
+      feedback: [{ email: "bo@example.com", words: "The chart is wrong on slide two", from: "person" }],
       posthog: { state: "off" },
     })
     expect(read?.activity).toEqual(
@@ -331,8 +331,7 @@ describe("the admin views", () => {
         { day: "2026-11-10", kind: "decks", count: 1 },
       ]),
     )
-    for (const words of ["Secret launch plan", "Old idea", "The chart is wrong"])
-      expect(reply.text).not.toContain(words)
+    for (const name of ["Secret launch plan", "Old idea"]) expect(reply.text).not.toContain(name)
   })
 
   it("answers a past week's spend as nothing spent", async () => {

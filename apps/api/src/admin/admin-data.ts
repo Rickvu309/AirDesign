@@ -10,12 +10,12 @@ import type {
 import { allowance } from "@airdesign/usage"
 
 import { smokeEmail } from "../account/account.js"
-import { accountRows, feedbackRows, type AccountRow } from "../account/account-counts.js"
-import { airaDays, airaTotals, type AiraRow } from "../aira/aira-counts.js"
-import { deckDays, deckTotals, editDays, ownerWeeks, type DeckTotals } from "../doom/deck-counts.js"
+import { accountRows, feedbackRows, type AccountRow, type FeedbackRow } from "../account/account-counts.js"
+import { airaActiveDays, airaDays, airaFailures, airaTotals, type AiraRow } from "../aira/aira-counts.js"
+import { deckDays, deckTotals, editDays, ownerDays, type DeckTotals } from "../doom/deck-counts.js"
 import { connectedDays, liveAgents, type AgentRow } from "../oauth/grant-counts.js"
 import { adminCredits } from "../usage/credit-grants.js"
-import { spentSince } from "../usage/usage-counts.js"
+import { spentSince, weekSpends } from "../usage/usage-counts.js"
 import type { Sql } from "../platform/pool.js"
 import type { AdminSettings } from "../platform/start-settings.js"
 import { accountId } from "../signals/signals.js"
@@ -31,6 +31,7 @@ import {
   linearLinks,
   type SourceDesk,
 } from "./admin-sources.js"
+import { clipped, needsYou, needWindows } from "./admin-needs.js"
 
 export type AdminOptions = {
   readonly settings: AdminSettings
@@ -120,12 +121,12 @@ function mostUsed(rows: readonly AgentRow[]): string[] {
     .map(([name]) => name.slice(0, 120))
 }
 
-async function feedbackLinks(
-  db: Sql,
+async function feedbackShown(
   desk: SourceDesk,
-  email?: string,
-): Promise<{ at: string; email: string; link: string | null }[]> {
-  const rows = (await feedbackRows(db, email)).slice(0, 20)
+  sent: readonly FeedbackRow[],
+  most: number,
+): Promise<AdminOverview["feedback"]> {
+  const rows = sent.slice(0, 20)
   const links = await linearLinks(
     desk,
     rows.flatMap((row) => (row.linear_issue === null ? [] : [row.linear_issue])),
@@ -133,6 +134,8 @@ async function feedbackLinks(
   return rows.map((row) => ({
     at: row.at.toISOString(),
     email: row.email,
+    words: clipped(row.text, most),
+    from: row.sender,
     link: row.linear_issue === null ? null : (links.get(row.linear_issue) ?? null),
   }))
 }
@@ -143,6 +146,16 @@ async function decksBy(db: Sql, monday: number, owner?: string): Promise<Map<str
 
 async function airaBy(db: Sql, month: number, email?: string): Promise<Map<string, AiraRow>> {
   return new Map((await airaTotals(db, new Date(month), email)).map((row) => [row.email, row]))
+}
+
+function lastSeen(account: AccountRow, decks: DeckTotals | undefined, aira: AiraRow | undefined): Date | null {
+  return latest(decks?.edited, aira?.last, account.created)
+}
+
+function daysBy(rows: readonly { readonly who: string; readonly day: string }[]): Map<string, Set<string>> {
+  const by = new Map<string, Set<string>>()
+  for (const { who, day: on } of rows) by.set(who, (by.get(who) ?? new Set()).add(on))
+  return by
 }
 
 function personRow(
@@ -156,7 +169,7 @@ function personRow(
     email: account.email,
     name: account.name.slice(0, 200),
     signedUp: when(account.created),
-    lastActive: when(latest(decks?.edited, aira?.last, account.created)),
+    lastActive: when(lastSeen(account, decks, aira)),
     decks: decks?.decks ?? 0,
     slides: decks?.slides ?? 0,
     airaTurns: aira?.turns ?? 0,
@@ -177,34 +190,54 @@ export async function adminOverview(
   const monday = weekStart(now)
   const month = monthStart(now)
   const first = monday - (shownWeeks - 1) * week
-  const [all, decks, aira, agents, feedback, weeks, sentry, posthog, github, intercom] = await Promise.all([
+  const team = (email: string) => desk.team.has(email.toLowerCase())
+  const kept = (email: string) => !ask.hideTeam || !team(email)
+  const sent = feedbackRows(deps.session).then((rows) => rows.filter((row) => kept(row.email)))
+  const history = new Date(now - needWindows.history)
+  const [
+    all,
+    decks,
+    aira,
+    agents,
+    said,
+    feedback,
+    edited,
+    turnDays,
+    failures,
+    spends,
+    sentry,
+    posthog,
+    github,
+    intercom,
+  ] = await Promise.all([
     accountRows(deps.session),
     decksBy(deps.deck, monday),
     airaBy(deps.session, month),
     liveAgents(deps.session),
-    feedbackLinks(deps.session, desk),
-    ownerWeeks(deps.deck, new Date(first)),
+    sent,
+    sent.then((rows) => feedbackShown(desk, rows, 300)),
+    ownerDays(deps.deck, history),
+    airaActiveDays(deps.session, history),
+    airaFailures(deps.session, new Date(now - needWindows.recent)),
+    weekSpends(deps.session, new Date(monday)),
     sentryOverview(desk),
     posthogOverview(desk, ask.hideTeam),
     githubOverview(desk),
     intercomOverview(desk),
   ])
-  const team = (email: string) => desk.team.has(email.toLowerCase())
-  const kept = (email: string) => !ask.hideTeam || !team(email)
   const people = all.filter((account) => kept(account.email))
   const counted = new Set(people.map((account) => account.email))
   const ownDecks = [...decks.values()].filter((row) => kept(row.owner))
   const grants = agents.filter((row) => kept(row.principal))
   const connected = new Set(grants.map((row) => row.principal))
   const turns = [...aira.values()]
-  const thisWeek = new Set(
-    weeks.filter((row) => row.week === shownWeeks - 1 && kept(row.owner)).map((row) => row.owner),
-  )
+  const weeks = Array.from({ length: shownWeeks }, () => new Set<string>())
+  for (const row of edited) if (kept(row.owner)) weeks[Math.floor((Date.parse(row.day) - first) / week)]?.add(row.owner)
   return {
     at: new Date(now).toISOString(),
     people: people.length,
     newPeople: people.filter((account) => account.created !== null && account.created.getTime() >= monday).length,
-    active: thisWeek.size,
+    active: weeks.at(-1)?.size ?? 0,
     decks: ownDecks.reduce((sum, row) => sum + row.decks, 0),
     newDecks: ownDecks.reduce((sum, row) => sum + row.fresh, 0),
     connected: connected.size,
@@ -214,9 +247,9 @@ export async function adminOverview(
       people: turns.filter((row) => !team(row.email)).reduce((sum, row) => sum + count(row.month), 0),
       all: turns.reduce((sum, row) => sum + count(row.month), 0),
     },
-    weeks: Array.from({ length: shownWeeks }, (_, at) => ({
+    weeks: weeks.map((owners, at) => ({
       monday: new Date(first + at * week).toISOString().slice(0, 10),
-      people: new Set(weeks.filter((row) => row.week === at && kept(row.owner)).map((row) => row.owner)).size,
+      people: owners.size,
       partial: at === shownWeeks - 1,
     })),
     funnel: {
@@ -226,7 +259,25 @@ export async function adminOverview(
       connected: [...connected].filter((email) => counted.has(email)).length,
     },
     hidden: all.filter((account) => team(account.email)).length,
-    feedback: feedback.filter((row) => kept(row.email)).slice(0, 20),
+    needsYou: needsYou({
+      now,
+      allowance: desk.allowance,
+      people: people.map((account) => ({
+        email: account.email,
+        name: account.name,
+        signedUp: account.created,
+        lastActive: lastSeen(account, decks.get(account.email), aira.get(account.email)),
+        madeDeck: (decks.get(account.email)?.made ?? 0) > 0,
+      })),
+      feedback: said,
+      failures,
+      spends: spends.map((row) => ({ ...row, spent: count(row.spent) })),
+      activeDays: daysBy([
+        ...edited.map((row) => ({ who: row.owner, day: row.day })),
+        ...turnDays.map((row) => ({ who: row.email, day: row.day })),
+      ]),
+    }),
+    feedback,
     sentry,
     posthog,
     github,
@@ -308,7 +359,7 @@ export async function adminPerson(
     decksBy(deps.deck, monday, email),
     airaBy(deps.session, monthStart(now), email),
     liveAgents(deps.session, email),
-    feedbackLinks(deps.session, desk, email),
+    feedbackRows(deps.session, email).then((rows) => feedbackShown(desk, rows, 4_000)),
     adminCredits(deps.session, email),
     spentSince(deps.session, email, new Date(monday)),
     activity(deps, email, since),
@@ -332,7 +383,7 @@ export async function adminPerson(
     },
     agents: agents.slice(0, 20).map((row) => ({ name: row.name.slice(0, 120), connected: when(row.connected) })),
     activity: days,
-    feedback: feedback.slice(0, 20),
+    feedback,
     sentry,
     posthog,
     intercom,

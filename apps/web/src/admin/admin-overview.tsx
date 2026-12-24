@@ -5,6 +5,7 @@ import {
   adminCopy,
   adminCostTitle,
   adminDay,
+  adminFeedbackFrom,
   adminMoney,
   adminOpenCount,
   adminPlural,
@@ -27,7 +28,8 @@ import {
   AdminTag,
   AdminTile,
 } from "./admin-parts"
-import { adminRow, adminText, sourceLink } from "./admin-nav"
+import { adminRow, adminText, sourceLink, type AdminNavigate } from "./admin-nav"
+import { NeedsYou } from "./admin-needs"
 
 type Feedback = AdminOverview["feedback"]
 type Issues = Extract<AdminOverview["sentry"], { state: "live" }>["data"]
@@ -62,15 +64,21 @@ export function IssueList({ data }: { data: Issues }) {
   )
 }
 
-export function FeedbackList({ feedback }: { feedback: Feedback }) {
+export function FeedbackList({ feedback, clamped = false }: { feedback: Feedback; clamped?: boolean }) {
   if (feedback.length === 0) return <AdminQuiet>{adminCopy.noFeedback}</AdminQuiet>
   return (
     <ul>
       {feedback.map((item) => (
         <li key={`${item.at}${item.email}`} className={adminRow}>
           <div className="min-w-0">
-            <div className={cn(adminText.body, "truncate")}>{item.email}</div>
-            <div className={cn(adminText.dense, "mt-0.5")}>{adminWhen(item.at)}</div>
+            <p
+              className={cn(adminText.body, "whitespace-pre-line [overflow-wrap:anywhere]", clamped && "line-clamp-3")}
+            >
+              {item.words}
+            </p>
+            <p className={cn(adminText.dense, "mt-0.5 [overflow-wrap:anywhere]")}>
+              {adminFeedbackFrom(item.email, item.from, item.at)}
+            </p>
           </div>
           {item.link === null ? null : <AdminLink href={item.link}>{adminCopy.linearIssue}</AdminLink>}
         </li>
@@ -130,16 +138,19 @@ export function AdminOverviewView({
   data,
   hideTeam,
   onHideTeam,
+  navigate,
 }: {
   data: AdminOverview
   hideTeam: boolean
   onHideTeam: (next: boolean) => void
+  navigate: AdminNavigate
 }) {
   return (
     <>
       <AdminHeader title={adminCopy.overview} note={adminStamp(data.at)}>
         <AdminHideTeam hideTeam={hideTeam} hidden={data.hidden} onHideTeam={onHideTeam} />
       </AdminHeader>
+      <NeedsYou needsYou={data.needsYou} navigate={navigate} />
       <div className="grid grid-cols-5 gap-3 max-lg:grid-cols-2">
         <AdminTile label={adminCopy.people} value={data.people} note={growth(data.newPeople)} />
         <AdminTile label={adminCopy.activePeople} value={data.active} note={adminCopy.editedDeck} />
@@ -235,7 +246,7 @@ export function AdminOverviewView({
       </div>
       <div className="mt-3 grid grid-cols-2 gap-3 max-lg:grid-cols-1">
         <AdminPanel title={adminCopy.feedback} tag={adminCopy.database}>
-          <FeedbackList feedback={data.feedback} />
+          <FeedbackList feedback={data.feedback} clamped />
         </AdminPanel>
         <AdminPanel
           title={adminCopy.support}

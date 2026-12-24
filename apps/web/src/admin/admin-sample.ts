@@ -80,9 +80,62 @@ export const sampleOverview: AdminOverview = {
   ],
   funnel: { signedUp: 11, madeDeck: 8, usedAira: 6, connected: 5 },
   hidden: 4,
+  needsYou: {
+    total: 5,
+    people: [
+      {
+        email: "ana@example.com",
+        name: "Ana Ruiz",
+        needs: [
+          {
+            kind: "feedback",
+            at: "2026-12-22T07:12:00Z",
+            words:
+              "The bar chart keeps its old colors after I change the style. I expected it to follow, like the text does.",
+            from: "person",
+            count: 1,
+          },
+          { kind: "allowance", spent: 3_980_000_000, allowed: 4_000_000_000, credits: 0 },
+        ],
+      },
+      {
+        email: "mia@example.com",
+        name: "Mia Chen",
+        needs: [{ kind: "aira-failed", at: "2026-12-22T08:50:00Z", count: 3 }],
+      },
+      {
+        email: "leo@example.com",
+        name: "Leo Park",
+        needs: [{ kind: "never-started", at: "2026-12-21T04:00:00Z" }],
+      },
+      {
+        email: "noname@example.com",
+        name: "",
+        needs: [{ kind: "never-started", at: "2026-12-19T04:00:00Z" }],
+      },
+      {
+        email: "kai@example.com",
+        name: "Kai Lind",
+        needs: [{ kind: "quiet", at: "2026-12-04T09:13:00Z", days: 6 }],
+      },
+    ],
+  },
   feedback: [
-    { at: "2026-12-22T07:12:00Z", email: "ana@example.com", link: "https://linear.example.com/issue/AD-12" },
-    { at: "2026-12-20T02:30:00Z", email: "ben@example.com", link: null },
+    {
+      at: "2026-12-22T07:12:00Z",
+      email: "ana@example.com",
+      words:
+        "The bar chart keeps its old colors after I change the style. I expected it to follow, like the text does.",
+      from: "person",
+      link: "https://linear.example.com/issue/AD-12",
+    },
+    {
+      at: "2026-12-12T02:30:00Z",
+      email: "ben@example.com",
+      words: "insert() refused a table with 14 rows, and the note did not say what the limit is.",
+      from: "agent",
+      link: null,
+    },
   ],
   sentry: {
     state: "live",
@@ -179,6 +232,7 @@ export const sampleOverviewEmpty: AdminOverview = {
   weeks: sampleOverview.weeks.map((week) => ({ ...week, people: 0 })),
   funnel: { signedUp: 0, madeDeck: 0, usedAira: 0, connected: 0 },
   hidden: 0,
+  needsYou: { total: 0, people: [] },
   feedback: [],
   sentry: { state: "live", data: { unresolved: 0, issues: [] } },
   posthog: { state: "live", data: { exports: 0, toolCalls: 0, topTool: null } },
@@ -202,7 +256,7 @@ export const samplePerson: AdminPersonView = {
     { day: "2026-12-19", kind: "connected", count: 1, agent: "Codex" },
     { day: "2026-12-19", kind: "decks", count: 2 },
   ],
-  feedback: [{ at: "2026-12-22T07:12:00Z", email: "ana@example.com", link: "https://linear.example.com/issue/AD-12" }],
+  feedback: sampleOverview.feedback.slice(0, 1),
   sentry: { state: "live", link: sentryLink, data: { unresolved: 0, issues: [] } },
   posthog: {
     state: "live",

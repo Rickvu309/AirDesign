@@ -12,4 +12,4 @@ public:
   - admin-route.ts
   - admin-credits.ts
 max_public_names: 13
-max_lines: 950
+max_lines: 1120

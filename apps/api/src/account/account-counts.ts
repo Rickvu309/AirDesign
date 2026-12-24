@@ -1,7 +1,13 @@
 import type { Sql } from "../platform/pool.js"
 
 export type AccountRow = { readonly email: string; readonly name: string; readonly created: Date | null }
-export type FeedbackRow = { readonly email: string; readonly at: Date; readonly linear_issue: string | null }
+export type FeedbackRow = {
+  readonly email: string
+  readonly at: Date
+  readonly text: string
+  readonly sender: "person" | "agent"
+  readonly linear_issue: string | null
+}
 
 export async function accountRows(db: Sql, email?: string): Promise<AccountRow[]> {
   const found = await db.query<AccountRow>(
@@ -14,7 +20,7 @@ export async function accountRows(db: Sql, email?: string): Promise<AccountRow[]
 
 export async function feedbackRows(db: Sql, email?: string): Promise<FeedbackRow[]> {
   const found = await db.query<FeedbackRow>(
-    `select email, at, linear_issue from session.feedback
+    `select email, at, text, sender, linear_issue from session.feedback
      where $1::text is null or email = $1 order by at desc limit 200`,
     [email ?? null],
   )

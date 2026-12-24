@@ -7,6 +7,7 @@ export type AiraRow = {
   readonly turns: number
   readonly last: Date | null
 }
+type AiraFailures = { readonly email: string; readonly count: number; readonly last: Date }
 export type AiraDay = { readonly day: string; readonly count: number; readonly cost: string }
 
 export async function airaTotals(db: Sql, month: Date, email?: string): Promise<AiraRow[]> {
@@ -15,6 +16,27 @@ export async function airaTotals(db: Sql, month: Date, email?: string): Promise<
        coalesce(sum(charged), 0)::text as total, count(*)::int as turns, max(started) as last
      from session.aira_turn where $2::text is null or email = $2 group by email`,
     [month, email ?? null],
+  )
+  return found.rows
+}
+
+export async function airaFailures(db: Sql, since: Date): Promise<AiraFailures[]> {
+  const found = await db.query<AiraFailures>(
+    `select email, count(*)::int as count, max(started) as last
+     from session.aira_turn where outcome = 'released' and request is not null and started >= $1 group by email`,
+    [since],
+  )
+  return found.rows
+}
+
+export async function airaActiveDays(
+  db: Sql,
+  since: Date,
+): Promise<{ readonly email: string; readonly day: string }[]> {
+  const found = await db.query<{ email: string; day: string }>(
+    `select distinct email, to_char(started at time zone 'UTC', 'YYYY-MM-DD') as day
+     from session.aira_turn where started >= $1`,
+    [since],
   )
   return found.rows
 }
