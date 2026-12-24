@@ -6,6 +6,7 @@ export const exampleFile = ".env.example"
 export const settingsFile = "apps/api/src/platform/settings-table.ts"
 
 const rendered = async (root) => {
+  await import("../../apps/api/src/source-hooks.ts")
   const { envExample } = await import(pathToFileURL(path.join(root, settingsFile)).href)
   return envExample()
 }
