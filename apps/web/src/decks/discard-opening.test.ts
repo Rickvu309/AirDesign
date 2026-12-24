@@ -1,67 +1,85 @@
-import { deckRoutes } from "@airdesign/catalog"
+import { deckRoutes, doomRoutes } from "@airdesign/catalog"
+import * as doom from "@airdesign/doom"
 import { afterEach, expect, it, vi } from "vitest"
-import { discardOpening } from "./discard-opening"
-import { clearOpeningDeck, noteOpeningDeck, openingDeck } from "@/lib/first-request"
+import { discardOpening, discardOpenings } from "./discard-opening"
+import { forgetOpeningDeck, noteOpeningDeck, openingDecks } from "@/lib/first-request"
 
 afterEach(() => {
-  clearOpeningDeck()
+  for (const deck of openingDecks()) forgetOpeningDeck(deck)
   vi.unstubAllGlobals()
 })
 
-it("trashes and deletes the opening deck, then forgets it", async () => {
-  const request = vi.fn(async (path: string) =>
-    Response.json(path === deckRoutes.delete.path ? { ok: true, deleted: ["deck"] } : { ok: true }),
-  )
-  vi.stubGlobal("fetch", request)
+function files(revs: Readonly<Record<string, number>>, deletes = true) {
+  const left = new Map(Object.entries(revs))
+  const trashed: string[] = []
+  vi.stubGlobal("fetch", async (path: string, init: RequestInit) => {
+    const body = JSON.parse(String(init.body)) as { deck?: string; decks?: string[] }
+    const deck = String(body.deck)
+    const rev = left.get(deck)
+    if (path === deckRoutes.delete.path)
+      return Response.json({ ok: true, deleted: deletes ? body.decks?.filter((each) => left.delete(each)) : [] })
+    if (rev === undefined) return Response.json({ ok: false, refusal: "deck" })
+    if (path === doomRoutes.open.path) {
+      const fold = doom.foldToJson({ ...doom.emptyDoom, rev: doom.rev(rev) })
+      return Response.json({ ok: true, deck, rev, fold, role: "owner" })
+    }
+    trashed.push(deck)
+    return Response.json({ ok: true })
+  })
+  return { left, trashed }
+}
+
+it("trashes and deletes a blank opening deck, then forgets it", async () => {
+  const { left, trashed } = files({ deck: 1 })
   noteOpeningDeck("deck")
-  expect(await discardOpening("deck")).toBe(true)
-  expect(openingDeck()).toBeUndefined()
-  expect(request).toHaveBeenCalledWith(
-    deckRoutes.trash.path,
-    expect.objectContaining({ body: JSON.stringify({ deck: "deck" }) }),
-  )
-  expect(request).toHaveBeenCalledWith(
-    deckRoutes.delete.path,
-    expect.objectContaining({ body: JSON.stringify({ decks: ["deck"] }) }),
-  )
+  expect(await discardOpening("deck")).toBe("gone")
+  expect(trashed).toEqual(["deck"])
+  expect(left.size).toBe(0)
+  expect(openingDecks()).toEqual([])
 })
 
 it("keeps the note when the deck is not there yet", async () => {
-  const request = vi.fn(async () => Response.json({ ok: false }))
-  vi.stubGlobal("fetch", request)
+  files({})
   noteOpeningDeck("deck")
-  expect(await discardOpening("deck")).toBe(false)
-  expect(openingDeck()).toBe("deck")
-  expect(request).toHaveBeenCalledOnce()
+  expect(await discardOpening("deck")).toBe("unsure")
+  expect(openingDecks()).toEqual(["deck"])
 })
 
 it("keeps the note when the delete does not include the deck", async () => {
-  vi.stubGlobal(
-    "fetch",
-    vi.fn(async (path: string) =>
-      Response.json(path === deckRoutes.delete.path ? { ok: true, deleted: [] } : { ok: true }),
-    ),
-  )
+  const { trashed } = files({ deck: 1 }, false)
   noteOpeningDeck("deck")
-  expect(await discardOpening("deck")).toBe(false)
-  expect(openingDeck()).toBe("deck")
+  expect(await discardOpening("deck")).toBe("unsure")
+  expect(trashed).toEqual(["deck"])
+  expect(openingDecks()).toEqual(["deck"])
 })
 
 it("keeps the note when the network fails", async () => {
   vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")))
   noteOpeningDeck("deck")
-  expect(await discardOpening("deck")).toBe(false)
-  expect(openingDeck()).toBe("deck")
+  expect(await discardOpening("deck")).toBe("unsure")
+  expect(openingDecks()).toEqual(["deck"])
 })
 
 it("does not forget a different deck that is still opening", async () => {
-  vi.stubGlobal(
-    "fetch",
-    vi.fn(async (path: string) =>
-      Response.json(path === deckRoutes.delete.path ? { ok: true, deleted: ["deck"] } : { ok: true }),
-    ),
-  )
+  files({ deck: 1 })
   noteOpeningDeck("other")
-  expect(await discardOpening("deck")).toBe(true)
-  expect(openingDeck()).toBe("other")
+  expect(await discardOpening("deck")).toBe("gone")
+  expect(openingDecks()).toEqual(["other"])
+})
+
+it("keeps a file that was edited after it opened, and forgets it", async () => {
+  const { left, trashed } = files({ deck: 2 })
+  noteOpeningDeck("deck")
+  expect(await discardOpening("deck")).toBe("edited")
+  expect(trashed).toEqual([])
+  expect([...left.keys()]).toEqual(["deck"])
+  expect(openingDecks()).toEqual([])
+})
+
+it("drops every blank file left behind, and hides all but an edited one", async () => {
+  const { left } = files({ blank: 1, edited: 3 })
+  for (const deck of ["blank", "edited", "unmade"]) noteOpeningDeck(deck)
+  expect([...(await discardOpenings())]).toEqual(["blank", "unmade"])
+  expect([...left.keys()]).toEqual(["edited"])
+  expect(openingDecks()).toEqual(["unmade"])
 })

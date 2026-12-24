@@ -1,5 +1,5 @@
 import { expect, type Page } from "@playwright/test"
-import { editorCopy } from "../../apps/web/src/copy/editor-copy.ts"
+import { homeCopy } from "../../apps/web/src/copy/home-copy.ts"
 import { productCopy } from "../../apps/web/src/copy/product-copy.ts"
 import { forward, signInBrowser, test } from "./api-stack"
 
@@ -77,7 +77,7 @@ test("pressing Back while the deck opens puts the words back and leaves no blank
     const asked = page.waitForRequest("**/doom/create")
     await page.keyboard.press("Enter")
     await asked
-    await expect(page.getByLabel(editorCopy.loading)).toBeVisible()
+    await expect(page.getByText(homeCopy.making)).toBeVisible()
     await page.goBack()
     await expect(box).toHaveValue(words)
     await expect(page.locator("[data-loading]")).toHaveCount(0)

@@ -6,9 +6,10 @@ import { storyIdeas } from "@/copy/story-ideas-copy"
 import { AiraPage } from "@/decks/aira-page"
 import {
   clearFirstRequest,
-  clearOpeningDeck,
+  forgetOpeningDeck,
   handFirstRequest,
   noteOpeningDeck,
+  openingDecks,
   peekFirstRequest,
 } from "@/lib/first-request"
 
@@ -51,6 +52,7 @@ beforeAll(async () => {
     "fetch",
     vi.fn<typeof fetch>(async (path) => {
       asked.push(String(path))
+      if (String(path).endsWith("/open")) return Response.json({ ok: false, refusal: "deck" })
       return Response.json(String(path).endsWith("/delete") ? { ok: true, deleted: ["half-open"] } : listing)
     }),
   )
@@ -58,7 +60,7 @@ beforeAll(async () => {
 
 afterEach(async () => {
   clearFirstRequest()
-  clearOpeningDeck()
+  for (const deck of openingDecks()) forgetOpeningDeck(deck)
   if (root) await act(async () => root.unmount())
   host?.remove()
   opened.length = 0

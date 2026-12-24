@@ -12,7 +12,7 @@ import { redrawBlocks, refitBlocks } from "@airdesign/taste"
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react"
 import { useDoomSlice, type LiveView } from "@/lib/doom-slice"
 import { discardOpening } from "@/decks/discard-opening"
-import { clearOpeningDeck, noteOpeningDeck } from "@/lib/first-request"
+import { forgetOpeningDeck, noteOpeningDeck } from "@/lib/first-request"
 import { reloadOnce } from "@/lib/newer-build"
 import { loadDeckBlocks } from "./deck-blocks"
 import { finishFigures } from "./figure-writes"
@@ -48,7 +48,14 @@ export type EditorClient = Pick<
   | "saved"
 >
 
+export type FailedOpening = {
+  readonly status: "failed"
+  readonly why: "connection" | "server"
+  readonly onTryAgain: () => void
+}
+
 export type Opening =
+  | FailedOpening
   | { readonly status: "loading" }
   | { readonly status: "missing" }
   | { readonly status: "full" }
@@ -68,10 +75,17 @@ export type OpenOptions = {
 
 const sharedRemote = httpDoomRemote()
 const openingFontWait = 1_000
+type Refusal = Exclude<Awaited<ReturnType<typeof openDoomDeck>>, { readonly ok: true }>["refusal"]
+const refusedAs: Partial<Record<Refusal, "signed-out" | "newer" | "full">> = {
+  session: "signed-out",
+  newer: "newer",
+  limit: "full",
+}
 
 export function useDoomDeck(id: string | null, options: OpenOptions = {}): Opening {
   const [opening, setOpening] = useState<Opening>({ status: "loading" })
   const remote = options.remote ?? sharedRemote
+  const [retry, setRetry] = useState<{ readonly deck?: string }>({})
   const latest = useRef(options)
   useEffect(() => {
     latest.current = options
@@ -82,8 +96,21 @@ export function useDoomDeck(id: string | null, options: OpenOptions = {}): Openi
     const fresh = id === null
     const mint = latest.current.mint ?? crypto.randomUUID.bind(crypto)
     const { storage, source } = latest.current
-    const deck = id ?? mint()
+    const deck = id ?? retry.deck ?? mint()
     if (fresh) noteOpeningDeck(deck)
+    const fail = (why: FailedOpening["why"], again: { readonly deck?: string } = { deck }) =>
+      setOpening({
+        status: "failed",
+        why,
+        onTryAgain: () => {
+          setOpening({ status: "loading" })
+          setRetry(again)
+        },
+      })
+    const failed = (error: unknown) => {
+      if (current) fail(error instanceof TypeError && !("status" in error) ? "connection" : "server")
+      if (!(error instanceof TypeError)) throw error
+    }
     const kept = {
       ...(storage === undefined ? {} : { storage }),
       ...(source === undefined ? {} : { source }),
@@ -97,23 +124,19 @@ export function useDoomDeck(id: string | null, options: OpenOptions = {}): Openi
         return
       }
       if (!opened.ok) {
-        const newer = opened.refusal === "newer"
-        if (newer && (latest.current.reload ?? reloadOnce)()) return
-        setOpening({
-          status:
-            opened.refusal === "session"
-              ? "signed-out"
-              : newer
-                ? "newer"
-                : opened.refusal === "limit"
-                  ? "full"
-                  : "missing",
-        })
+        if (opened.refusal === "newer" && (latest.current.reload ?? reloadOnce)()) return
+        const status = refusedAs[opened.refusal]
+        if (status !== undefined || !fresh) {
+          setOpening({ status: status ?? "missing" })
+          return
+        }
+        if (opened.refusal === "deck") forgetOpeningDeck(deck)
+        fail("server", opened.refusal === "deck" ? {} : { deck })
         return
       }
       if (fresh) {
         latest.current.arrived?.(deck)
-        clearOpeningDeck()
+        forgetOpeningDeck(deck)
       }
       void opened.deck.sync()
       let gone = false
@@ -132,12 +155,12 @@ export function useDoomDeck(id: string | null, options: OpenOptions = {}): Openi
       const told = toldDeck(opened.deck, tellRefusal, tellDetach, finishFigures)
       finishFigures(told)
       setOpening({ status: "ready", deck: told, id: deck })
-    })
+    }, failed)
     return () => {
       current = false
       stop.abort()
     }
-  }, [id, remote])
+  }, [id, remote, retry])
   return opening
 }
 

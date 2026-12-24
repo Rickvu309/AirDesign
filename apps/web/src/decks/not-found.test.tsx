@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server"
 import { expect, it } from "vitest"
+import { homeCopy } from "@/copy/home-copy"
 import { productCopy } from "@/copy/product-copy"
 import { NotFound } from "@/decks/not-found"
 
@@ -24,8 +25,8 @@ it("names a missing deck and links to the decks", () => {
 
 it("says an account cannot start a new file, why, and what to do", () => {
   const html = page("full")
-  expect(html).toContain(productCopy.deckFullTitle)
-  expect(html).toContain(escaped(productCopy.deckFullBody))
+  expect(html).toContain(homeCopy.deckFullTitle)
+  expect(html).toContain(escaped(homeCopy.deckFullBody))
   expect(html).toMatch(new RegExp(`<a href="/"[^>]*>${productCopy.goToDecks}</a>`))
 })
 

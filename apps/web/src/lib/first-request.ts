@@ -2,7 +2,7 @@ const requestKey = "airdesign.first-request"
 const openingKey = "airdesign.opening-deck"
 
 let waiting: string | undefined
-let opening: string | undefined
+let opening: readonly string[] | undefined
 
 function stored(key: string): string | undefined {
   try {
@@ -36,16 +36,21 @@ export function clearFirstRequest(): void {
   store(requestKey, undefined)
 }
 
+const rememberedOpenings = 4
+
+function keepOpening(decks: readonly string[]): void {
+  opening = decks
+  store(openingKey, decks.length === 0 ? undefined : decks.join(" "))
+}
+
+export function openingDecks(): readonly string[] {
+  return opening ?? stored(openingKey)?.split(" ") ?? []
+}
+
 export function noteOpeningDeck(deck: string): void {
-  opening = deck
-  store(openingKey, deck)
+  keepOpening([...openingDecks().filter((noted) => noted !== deck), deck].slice(-rememberedOpenings))
 }
 
-export function openingDeck(): string | undefined {
-  return opening ?? stored(openingKey)
-}
-
-export function clearOpeningDeck(): void {
-  opening = undefined
-  store(openingKey, undefined)
+export function forgetOpeningDeck(deck: string): void {
+  keepOpening(openingDecks().filter((noted) => noted !== deck))
 }
