@@ -3,7 +3,7 @@ export const settingsCopy = {
   usage: "Usage",
   agents: "Agents",
   account: "Account",
-  agentsBody: "Agents that can work on your decks.",
+  agentsBody: "Agents that can work on your files.",
   claude: "Claude",
   claudeCode: "Claude Code",
   codex: "Codex",

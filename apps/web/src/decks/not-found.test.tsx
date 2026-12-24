@@ -22,7 +22,7 @@ it("names a missing deck and links to the decks", () => {
   expect(html).toMatch(new RegExp(`<a href="/"[^>]*>${productCopy.goToDecks}</a>`))
 })
 
-it("says an account cannot start a new deck, why, and what to do", () => {
+it("says an account cannot start a new file, why, and what to do", () => {
   const html = page("full")
   expect(html).toContain(productCopy.deckFullTitle)
   expect(html).toContain(escaped(productCopy.deckFullBody))

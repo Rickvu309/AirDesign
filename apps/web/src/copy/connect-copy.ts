@@ -4,14 +4,14 @@ export const signedInAccount = {
   email: "ada@halden.com",
 } as const
 
-export const connectPermissions = ["Read and edit all your decks"] as const
+export const connectPermissions = ["Read and edit all your AirDesign files"] as const
 export const connectAbility = "This agent will be able to"
 export const connectLoading = "Loading connection request…"
 export const allowNeedsMove = "For safety, move the pointer, then click Allow."
 
 export const claudeConnect = {
   title: "Claude wants to use AirDesign",
-  subtitle: "It can work on your decks for you.",
+  subtitle: "It can work on your files for you.",
   ability: "Claude will be able to",
   footer: "Returns you to Claude. Disconnect anytime in Settings.",
   connectedTitle: "Connected",
@@ -22,7 +22,7 @@ export const claudeConnect = {
 
 export const codexConnect = {
   title: "Codex wants to use AirDesign",
-  subtitle: "It can work on your decks for you.",
+  subtitle: "It can work on your files for you.",
   ability: "Codex will be able to",
   footer: "Returns you to Codex on this computer. Disconnect anytime in Settings.",
   approveTitle: "S71.03 Agents / Connect / Approve Codex",

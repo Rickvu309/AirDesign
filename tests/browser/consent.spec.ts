@@ -4,6 +4,7 @@ import {
   claudeCodeConnect,
   claudeConnect,
   codexConnect,
+  connectPermissions,
   otherConnect,
   refusedConnect,
   unavailableConnect,
@@ -120,7 +121,7 @@ for (const screen of [
     await expect(page.getByText(screen.subtitle, { exact: true })).toBeVisible()
     await expect(page.getByText(screen.ability, { exact: true })).toBeVisible()
     await expect(page.getByText(screen.footer, { exact: true })).toBeVisible()
-    await expect(page.getByRole("listitem")).toHaveText(["Read and edit all your decks"])
+    await expect(page.getByRole("listitem")).toHaveText([...connectPermissions])
     await expect(page.getByText(/Uses your weekly usage/)).toHaveCount(0)
     await expect(page.locator("main > section > div").first().locator("svg")).toHaveCount(2)
     if (screen.screen === "other") await expect(page.getByText("Claude", { exact: true })).toHaveCount(0)

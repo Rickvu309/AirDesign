@@ -39,7 +39,7 @@ export function disconnectTitleOf(agent: string): string {
 }
 
 export function disconnectBodyOf(agent: string): string {
-  return `${agent} can no longer read or edit your decks. You can connect it again at any time.`
+  return `${agent} can no longer read or edit your files. You can connect it again at any time.`
 }
 
 export function emptyTrashTitleOf(count: number): string {
@@ -92,7 +92,7 @@ export const productCopy = {
   goToDecks: "Go to your files",
   deckNotFoundTitle: "File not found",
   deckNotFoundBody: "It may have been deleted, or it may belong to another account.",
-  deckFullTitle: "Unable to start a new deck",
+  deckFullTitle: "Unable to start a new file",
   deckFullBody:
     "This account keeps as many files as this server allows. Move files you no longer need to Trash, delete them for good, then try again.",
   addressNotFoundTitle: "Page not found",

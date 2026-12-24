@@ -11,9 +11,9 @@ export const accountCopy = {
   nameInvalid: "Enter a name.",
   nameFailed: "Unable to save your name. Try again.",
 
-  deleteRowBody: "Deletes your decks, Trash and connected agents for good.",
+  deleteRowBody: "Deletes your files, Trash and connected agents for good.",
   deleteTitle: "Delete your account?",
-  deleteBody: "Your decks, Trash and connected agents are deleted for good. This can't be undone.",
+  deleteBody: "Your files, Trash and connected agents are deleted for good. This can't be undone.",
   deleteConfirmLabel: "Type your email to confirm",
   deleteFailed: "Unable to delete your account. Check your connection and try again.",
   failed: "Unable to load your account. Check your connection and try again.",
