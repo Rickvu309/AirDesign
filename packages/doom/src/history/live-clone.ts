@@ -61,7 +61,7 @@ export function imageAssets(source: Doom): ReadonlySet<string> {
 
 type DeckPicture = { readonly asset: string; readonly name: string; readonly node: NodeId }
 
-export function deckPictures(source: Doom): readonly DeckPicture[] {
+export function deckPictures(source: Doom, drawn: (node: NodeId) => boolean = () => false): readonly DeckPicture[] {
   const deck = deckNode(source)
   if (deck === undefined) return []
   const found = new Map<string, DeckPicture>()
@@ -69,7 +69,7 @@ export function deckPictures(source: Doom): readonly DeckPicture[] {
     if (node.type === "slide") continue
     const painted = node as { readonly fills?: readonly Paint[]; readonly name?: string }
     for (const asset of imagesIn(painted.fills)) {
-      if (embeddedPng(asset)) continue
+      if (embeddedPng(asset) || drawn(node.id)) continue
       const name = painted.name ?? ""
       const held = found.get(asset)
       if (held === undefined || (held.name === "" && name !== "")) found.set(asset, { asset, name, node: node.id })

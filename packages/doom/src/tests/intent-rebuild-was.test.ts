@@ -5,10 +5,11 @@ import { solid } from "../testing/kpi-block.js"
 import { measure, spot, words } from "../testing/doom-fixtures-art.js"
 import { placement } from "../testing/placement-rules.js"
 import { starts } from "../testing/start-rules.js"
-import { childrenOf, isRefusal, parentOf, propOf } from "../model/index.js"
+import { childrenOf, embeddedPng, isRefusal, parentOf, propOf, sha256 } from "../model/index.js"
 import type { TreeNode } from "../history/index.js"
 import type { Doom, NodeId, Write } from "../model/index.js"
 import { land } from "../history/index.js"
+import { embeddedPngArt } from "../testing/embedded-png-art.js"
 import { ids, person } from "../testing/sample-deck.js"
 
 type Rows = readonly (readonly [string, string])[]
@@ -235,4 +236,24 @@ it("stores no place: a redrawn layer holds no older names", () => {
     next: drawn("bars", rows, rowsWas),
   })
   expect(JSON.stringify(writes)).not.toContain('"was"')
+})
+
+it("redraws a picture saved under its file's name, and keeps one a person chose instead", () => {
+  const image = (asset: string) => [{ kind: "image" as const, asset, fit: "fill" as const }]
+  const showing = (asset: string): TreeNode => ({
+    ...frame("Figure block", [
+      { type: "shape", name: "Model", props: { box: spot(0, 0, 90, 60), fills: image(asset) } },
+    ]),
+    props: { box: spot(0, 0, 400, 200), origin: { block: "rows", props: { shown: asset } } },
+  })
+  const [turned, chosen] = ["b".repeat(64), "c".repeat(64)]
+  const after = (held: string) => {
+    const piece = showing(held)
+    const doom = build(agentDeck(), { op: "paste", piece, parent: ids.slide, box: { x: 0, y: 0 } })
+    const root = lastChild(doom, ids.slide).id
+    const next = redrawn(doom, root, showing(embeddedPngArt), showing(turned)).doom
+    return propOf(next.nodes.get(at(next, root, "Model")), "fills")
+  }
+  expect(after(sha256(embeddedPng(embeddedPngArt)!))).toMatchObject(image(turned))
+  expect(after(chosen)).toMatchObject(image(chosen))
 })

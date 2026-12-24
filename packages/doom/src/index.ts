@@ -40,6 +40,7 @@ export {
   deckPictures,
   doomFromTree,
   duplicateWrites,
+  embeddedPictures,
   freedEnds,
   freedTops,
   hasDeck,
@@ -63,6 +64,7 @@ export {
   textGrownPast,
   undo,
   viewOf,
+  withStoredPictures,
 } from "./history/index.js"
 export {
   type Definition,
@@ -274,6 +276,7 @@ export {
   doomFaces,
   embeddedPng,
   embeddedPngLimits,
+  sha256,
   emptyDoom,
   familyOf,
   firstPiece,

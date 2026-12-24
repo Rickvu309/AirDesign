@@ -1,12 +1,14 @@
 import { orderKeyBetween } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
 import { deckLocale, useDoomSlide } from "@airdesign/render"
+import { placedPictures } from "@airdesign/taste"
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
 import type { Flight } from "../canvas-gestures/index"
 import type { Preview } from "../canvas-gestures/index"
 import type { ThinNotice } from "../deck-session/index"
 import { CanvasStage } from "./canvas-stage"
 import type { AssetUrls } from "@/editing/use-asset-urls"
+import { useHeldFigures } from "@/editing/use-held-figures"
 import { useDoomPictures } from "../deck-session/index"
 import { cropModeWrites, croppedPaint } from "../canvas-gestures/index"
 import { usePictureNatural } from "./use-picture-natural"
@@ -262,6 +264,7 @@ export function DoomCanvas(props: CanvasProps) {
     scale,
     onPlaced: (id) => onSelection({ ids: [id], inside: null }),
   })
+  const paintUrl = useHeldFigures(view, pictures.assetUrl)
 
   const inserts = {
     icon(name: string) {
@@ -280,8 +283,7 @@ export function DoomCanvas(props: CanvasProps) {
       pictures.add(file, name)
     },
     stored(): readonly StoredLogo[] {
-      return doom
-        .deckPictures(client.view())
+      return placedPictures(client.view())
         .filter((picture) => picture.name !== "")
         .map(({ asset, name }) => ({ asset, name, url: pictures.assetUrl(asset) }))
     },
@@ -473,7 +475,7 @@ export function DoomCanvas(props: CanvasProps) {
       client={client}
       nodes={painted.nodes ?? []}
       background={painted.background}
-      assetUrl={pictures.assetUrl}
+      assetUrl={paintUrl}
       session={text.session}
       text={text}
       slides={slides}

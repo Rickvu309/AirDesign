@@ -40,14 +40,16 @@ function setup() {
   const figures = (deck: string) =>
     [...host.decks.get(deck as never)!.nodes.values()].filter((node) => doom.propOf(node, "origin")?.block === "figure")
   const partsOf = (node: doom.Node) => doom.propOf(node, "origin")!.props.parts as readonly Part[]
-  return { host, call, figures, partsOf }
+  const models = (deck: string) =>
+    [...(host.media.get(deck as never) ?? [])].filter(([, bytes]) => doom.mediaTypeOf(bytes) === null)
+  return { host, call, figures, partsOf, models }
 }
 
 it(
   "stores an imported model once in the deck's media, so three slides reuse it by its digest",
   { timeout: scriptLimits.ms * 6 },
   async () => {
-    const { host, call, figures, partsOf } = setup()
+    const { call, figures, partsOf, models } = setup()
     const data = ringObj(5)
     const made = await call({
       script: `createDeck(); const model = importModel({ data: ${JSON.stringify(data)} })
@@ -55,7 +57,7 @@ insert({ kind: "block", block: "figure", parent: get().slides[0], studio: model.
     })
     expect(made.ok, JSON.stringify(made.fields).slice(0, 400)).toBe(true)
     const { deck, result: first } = made.fields as { deck: string; result: doom.NodeId }
-    const held = [...(host.media.get(deck as never) ?? new Map<string, Uint8Array>())]
+    const held = models(deck)
     expect(held).toHaveLength(1)
     const [sha256, bytes] = held[0]!
     expect(createHash("sha256").update(bytes).digest("hex")).toBe(sha256)
@@ -73,7 +75,7 @@ for (const slide of [two, three]) insert({ kind: "block", block: "figure", paren
     expect(new Set(figures(deck).flatMap((node) => partsOf(node).map((part) => part.shape.stored)))).toEqual(
       new Set([sha256]),
     )
-    expect(host.media.get(deck as never)?.size).toBe(1)
+    expect(models(deck)).toHaveLength(1)
   },
 )
 
@@ -137,7 +139,7 @@ it("refuses a stored model the deck does not hold, and names the fix", { timeout
 })
 
 it("keeps a small mesh inline, as before", { timeout: scriptLimits.ms * 4 }, async () => {
-  const { host, call, figures, partsOf } = setup()
+  const { call, figures, partsOf, models } = setup()
   const data = blockObj(4)
   const made = await call({
     script: `createDeck(); const model = importModel({ data: ${JSON.stringify(data)} })
@@ -146,14 +148,14 @@ insert({ kind: "block", block: "figure", parent: get().slides[0], studio: model.
   expect(made.ok, JSON.stringify(made.fields).slice(0, 400)).toBe(true)
   const { deck } = made.fields as { deck: string }
   expect(partsOf(figures(deck)[0]!)[0]!.shape.data).toEqual(expect.any(String))
-  expect(host.media.size).toBe(0)
+  expect(models(deck)).toEqual([])
 })
 
 it(
   "undoes and redoes an agent's run that placed a stored model, and the deck keeps the model for the redo",
   { timeout: scriptLimits.ms * 6 },
   async () => {
-    const { host, call, figures, partsOf } = setup()
+    const { host, call, figures, partsOf, models } = setup()
     const made = await call({ script: "createDeck()" })
     const { deck } = made.fields as { deck: string }
     const tool = (name: string, args: Record<string, unknown>, once: string) =>
@@ -165,7 +167,7 @@ it(
 insert({ kind: "block", block: "figure", parent: get().slides[0], studio: model.studio, parts: model.parts })`,
     })
     expect(placed.ok, JSON.stringify(placed.fields).slice(0, 400)).toBe(true)
-    const [sha256] = [...host.media.get(deck as never)!.keys()]
+    const [sha256] = models(deck)[0]!
     const runId = placed.fields.runId
     const undone = await tool("airdesign_undo_run", { deck, runId }, "undo")
     expect(undone.ok, JSON.stringify(undone.fields).slice(0, 400)).toBe(true)
@@ -173,6 +175,6 @@ insert({ kind: "block", block: "figure", parent: get().slides[0], studio: model.
     const redone = await tool("airdesign_undo_run", { deck, runId, redo: true }, "redo")
     expect(redone.ok, JSON.stringify(redone.fields).slice(0, 400)).toBe(true)
     expect(partsOf(figures(deck)[0]!).map((part) => part.shape)).toEqual([{ kind: "mesh", stored: sha256 }])
-    expect([...host.media.get(deck as never)!.keys()]).toEqual([sha256])
+    expect(models(deck).map(([name]) => name)).toEqual([sha256])
   },
 )

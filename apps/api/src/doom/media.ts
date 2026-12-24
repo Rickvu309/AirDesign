@@ -55,7 +55,8 @@ async function unreadable(db: Sql, deck: DeckId, email: string) {
   return (await deckRole(db, deck, email)) === undefined ? refused("owner") : undefined
 }
 
-const digestOf = (bytes: Uint8Array): StoredPicture => storedPicture(createHash("sha256").update(bytes).digest("hex"))
+export const digestOf = (bytes: Uint8Array): StoredPicture =>
+  storedPicture(createHash("sha256").update(bytes).digest("hex"))
 
 export function namedBytes(
   bytes: Uint8Array | undefined,
@@ -88,7 +89,14 @@ async function held(db: Sql, deck: DeckId, sha256: StoredPicture): Promise<HeldR
   return (await db.query<HeldRow>(heldSql, [deck, sha256])).rows[0]
 }
 
-type Placed = { readonly deck: DeckId; readonly bytes: number; readonly sha256: StoredPicture }
+type Placed = {
+  readonly deck: DeckId
+  readonly bytes: number
+  readonly sha256: StoredPicture
+  readonly drawn?: boolean
+}
+
+export const drawnRoom = 0.5
 
 type Priced = { readonly views: number; readonly room: number }
 
@@ -103,6 +111,7 @@ async function placedMedia(
   if (missing !== undefined) return missing
   if (parsed.bytes < 1 || parsed.bytes >= limits.media) return refused("limit")
   const key = mediaKey(email, parsed.deck, parsed.sha256)
+  const share = parsed.drawn === true ? drawnRoom : 1
   const inserted = await withLock(db, `media:${parsed.deck}`, (client) =>
     client.query<MediaRow>(insertSql, [
       parsed.deck,
@@ -110,7 +119,7 @@ async function placedMedia(
       key,
       parsed.sha256,
       parsed.bytes,
-      limits.bytes,
+      limits.bytes * share,
       stores,
       priced.views,
       priced.room,
@@ -143,6 +152,7 @@ export async function keepMedia(
   email: string,
   store: OriginalStore | undefined,
   stores = Number.POSITIVE_INFINITY,
+  drawn = false,
 ): Promise<
   { readonly ok: true; readonly sha256: StoredPicture; readonly fresh: boolean } | ReturnType<typeof refused>
 > {
@@ -154,7 +164,7 @@ export async function keepMedia(
   if (views === busy || views === spent) return refused("busy")
   if (views === "type") return refused("size")
   const priced = { views: drawingBytes(views), room: 0 }
-  const placed = await placedMedia(db, { deck, bytes: bytes.byteLength, sha256 }, email, stores, priced)
+  const placed = await placedMedia(db, { deck, bytes: bytes.byteLength, sha256, drawn }, email, stores, priced)
   if (!placed.ok) return placed
   if (await freed(store, placed.row.key, sha256)) await store.write(placed.row.key, bytes)
   if (placed.fresh) await keepDrawings(store, placed.row.key, views)
@@ -226,19 +236,6 @@ export async function storedPixelSize(
   pixelSizes.set(row.key, size)
   if (pixelSizes.size > pixelSizesKept) pixelSizes.delete(pixelSizes.keys().next().value!)
   return size
-}
-
-export async function keepModel(
-  db: Sql,
-  deck: DeckId,
-  bytes: Uint8Array,
-  email: string,
-  store: OriginalStore | undefined,
-  stores: number,
-): ReturnType<typeof keepMedia> {
-  const sha256 = digestOf(bytes)
-  if ((await held(db, deck, sha256)) === undefined) return keepMedia(db, deck, bytes, email, store, stores)
-  return (await unowned(db, deck, email)) ?? { ok: true, sha256, fresh: false }
 }
 
 export async function heldBytes(

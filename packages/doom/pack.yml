@@ -125,6 +125,7 @@ door:
         kindOf as layerKind,
         embeddedPng,
         embeddedPngLimits,
+        sha256,
         limits,
         lineArrowheads,
         lineIcon,
@@ -305,6 +306,7 @@ door:
         deckPictures,
         doomFromTree,
         duplicateWrites,
+        embeddedPictures,
         freedEnds,
         freedTops,
         hasDeck,
@@ -328,6 +330,7 @@ door:
         textGrownPast,
         undo,
         viewOf,
+        withStoredPictures,
       ]
     src/intents/index.ts:
       [

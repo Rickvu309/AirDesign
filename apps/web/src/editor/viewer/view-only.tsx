@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { useEffect, useSyncExternalStore } from "react"
 import { toast } from "@/components/ui/toast"
 import { fitWidth, slideTop, type CanvasEdges, type SlideSize } from "@/editing/canvas-zoom"
+import { useHeldFigures } from "@/editing/use-held-figures"
 import { editorFileCopy } from "@/copy/editor-copy"
 import { templateCopy, templateFileCopy } from "@/copy/template-copy"
 import { cn } from "@/lib/class-names"
@@ -84,6 +85,7 @@ export function ViewedSlide({
 }) {
   const product = useOpenProduct()
   const view = useSlideLive(client, slide)
+  const paintUrl = useHeldFigures(view, assetUrl)
   const { size } = doom.deckOf(view)
   const width = fitWidth(room, { width: size.w, height: size.h })
   const height = (width * size.h) / size.w
@@ -103,7 +105,7 @@ export function ViewedSlide({
           {slideNumber}
         </span>
         <div className={cn("absolute inset-0 overflow-hidden bg-white", slideFrame)} data-slide-box="">
-          <Thumb view={view} slide={slide} width={width} assetUrl={assetUrl} />
+          <Thumb view={view} slide={slide} width={width} assetUrl={paintUrl} />
         </div>
       </div>
     </div>

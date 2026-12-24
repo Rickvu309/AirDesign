@@ -10,6 +10,7 @@ import { flushPictures } from "./use-media-flush"
 import { pastedPicture } from "./pasted-picture"
 import { isModelFile, keptIn, modelBytes, modelWrites } from "./model-drop"
 import { logoNatural, pictureBox } from "./picture-box"
+import { storePictures, storedWrites } from "./stored-pictures"
 import type { Point } from "@/editing/slide-geometry"
 import type { EditorClient } from "./use-deck"
 
@@ -119,7 +120,8 @@ export function useDoomPictures(args: {
       setNotice(made.notice)
       return
     }
-    if (!now.client.push(made.writes).ok) return
+    await storePictures(now.deck, made.writes)
+    if (!now.client.push(storedWrites(now.deck, now.client.view(), made.writes)).ok) return
     void flushPictures(now.deck)
     now.onPlaced(made.placed)
     setNotice(made.simplified ? "model-simplified" : null)

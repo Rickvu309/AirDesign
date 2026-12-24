@@ -1,5 +1,12 @@
 layer: feature
-dependencies: [apps/web/src/components, apps/web/src/copy, apps/web/src/decks, apps/web/src/editing, apps/web/src/lib]
+dependencies:
+  - apps/web/src/components
+  - apps/web/src/copy
+  - apps/web/src/decks
+  - apps/web/src/editing
+  - apps/web/src/lib
+  - packages/doom#runtime
+  - packages/doom#testing
 enforce_folder_privacy: true
 public: [index.ts]
 door:

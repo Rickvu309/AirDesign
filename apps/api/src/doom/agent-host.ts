@@ -45,7 +45,7 @@ import { accountLimitsOf, type AccountLimits } from "../platform/account-limits.
 import { roomForCopies, roomForDeck } from "./account-room.js"
 import { findLogos, type LogoFinder } from "./brand-logo.js"
 import { imageUploadLink } from "./image-upload.js"
-import { dropMedia, heldBytes, keepMedia, keepModel, mediaView, storedPixelSize } from "./media.js"
+import { dropMedia, heldBytes, digestOf, keepMedia, mediaView, storedPixelSize } from "./media.js"
 import { deckMedia } from "./deck-media.js"
 import { busy, type Crop, drawSvg } from "../platform/svg-draw.js"
 import type { RedactTemplate } from "./redact-template.js"
@@ -261,6 +261,12 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
   const kept = new Map<DeckId, Set<StoredPicture>>()
   const fetching = new Set<Promise<unknown>>()
   const freshOf = (deck: DeckId) => kept.get(deck) ?? kept.set(deck, new Set()).get(deck)!
+  const landedMedia = (deck: DeckId, edit: unknown) => {
+    const fresh = kept.get(deck)
+    if (fresh === undefined || fresh.size === 0) return
+    const written = JSON.stringify(edit)
+    for (const sha256 of fresh) if (written.includes(sha256)) fresh.delete(sha256)
+  }
   const guarded =
     <Args extends unknown[], Result>(run: (...args: Args) => Promise<Result>) =>
     async (...args: Args): Promise<Result | DoomRefusal> => {
@@ -286,6 +292,7 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
         undefined,
         limits.stored,
       )
+      if (landed.ok) landedMedia(deck, edit)
       return decoded(landed) ?? (landed.ok ? ({ ok: true, deck, rev: landed.rev } as const) : refusal("server"))
     }),
     run: guarded(async (deck, run) => {
@@ -430,7 +437,10 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
     models: {
       keep: async (deck, bytes) => {
         try {
-          const stored = await keepModel(db, deck, bytes, email, deps.originals, limits.stored)
+          const sha256 = digestOf(bytes)
+          if (freshOf(deck).has(sha256)) return sha256
+          const drawn = doom.mediaTypeOf(bytes) === "image/png"
+          const stored = await keepMedia(db, deck, bytes, email, deps.originals, limits.stored, drawn)
           if (!stored.ok) return undefined
           if (stored.fresh) freshOf(deck).add(stored.sha256)
           return stored.sha256

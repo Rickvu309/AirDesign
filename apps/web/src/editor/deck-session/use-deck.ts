@@ -16,6 +16,7 @@ import { forgetOpeningDeck, noteOpeningDeck } from "@/lib/first-request"
 import { reloadOnce } from "@/lib/newer-build"
 import { loadDeckBlocks } from "./deck-blocks"
 import { finishFigures } from "./figure-writes"
+import { storedWrites } from "./stored-pictures"
 import { tellDetach } from "./detach-told"
 import { tellRefusal, toldDeck } from "./refusal-told"
 
@@ -82,6 +83,20 @@ const refusedAs: Partial<Record<Refusal, "signed-out" | "newer" | "full">> = {
   limit: "full",
 }
 
+const storedRefit =
+  (deck: string): doom.Refit =>
+  (before, writes, after) => {
+    const refit = refitBlocks(before, writes, after)
+    return doom.isRefusal(refit) ? refit : storedWrites(deck, after, refit)
+  }
+
+const storedRedraw =
+  (deck: string): typeof redrawBlocks =>
+  (fold, roots) => {
+    const redrawn = redrawBlocks(fold, roots)
+    return doom.isRefusal(redrawn) ? redrawn : storedWrites(deck, fold, redrawn)
+  }
+
 export function useDoomDeck(id: string | null, options: OpenOptions = {}): Opening {
   const [opening, setOpening] = useState<Opening>({ status: "loading" })
   const remote = options.remote ?? sharedRemote
@@ -115,8 +130,8 @@ export function useDoomDeck(id: string | null, options: OpenOptions = {}): Openi
       ...(storage === undefined ? {} : { storage }),
       ...(source === undefined ? {} : { source }),
       measure: () => latest.current.measure?.() ?? null,
-      refit: refitBlocks,
-      redraw: redrawBlocks,
+      refit: storedRefit(deck),
+      redraw: storedRedraw(deck),
     }
     void (fresh ? createDoomDeck(remote, deck, kept) : openDoomDeck(remote, deck, kept)).then(async (opened) => {
       if (!current) {
