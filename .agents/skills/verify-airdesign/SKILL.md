@@ -15,7 +15,7 @@ V=.agents/skills/verify-airdesign/bin/verify-airdesign.mjs
 
 ## Run the app
 
-`$V launch` starts web, api and a PostgreSQL 18 cluster, and prints the run id. If `postgres` and `initdb` are not found, set `AIRDESIGN_POSTGRES_BIN` to their folder. Gate each drive on doctor: `$V doctor <run> >/dev/null && $V journey <run> <name>`. Launch again after you change code.
+`$V launch` starts web, api and a PostgreSQL 18 cluster, and prints the run id. If `postgres` and `initdb` are not found, set `AIRDESIGN_POSTGRES_BIN` to their folder. On a cloud machine, run `bash tooling/cloud/cloud-setup.sh` once, then start every shell with `. ~/.airdesign-env`. Gate each drive on doctor: `$V doctor <run> >/dev/null && $V journey <run> <name>`. Launch again after you change code.
 
 Other agents share the machine. Run one journey at a time, never beside your own `pnpm check`. Quote the load each result prints: "passed at load 42 on 48 cores".
 

@@ -5,11 +5,11 @@ import { describe, expect, it } from "vitest"
 import { judgePptx, pdfPicture, pngValid, pptxPictures } from "./views-files.mjs"
 
 describe("export files", () => {
-  it("fails every PowerPoint when the validator is missing, and says where it looked", () => {
+  it("fails every PowerPoint when the validator is missing, and says where it looked and what builds it", () => {
     const judged = judgePptx(["/a.pptx"], { dll: "/nowhere/PptxJudge.dll", present: () => false })
     expect(judged.get("/a.pptx")).toMatchObject({
       valid: false,
-      why: expect.stringContaining("/nowhere/PptxJudge.dll"),
+      why: expect.stringMatching(/\/nowhere\/PptxJudge\.dll.*bash tooling\/cloud\/pptx-judge\.sh/),
     })
   })
 

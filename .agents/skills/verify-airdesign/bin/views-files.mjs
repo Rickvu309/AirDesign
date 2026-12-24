@@ -39,7 +39,7 @@ export function judgePptx(files, { exec = execFileSync, dll = judgeDll, present 
   if (!present(dll))
     return all({
       valid: false,
-      why: `the Open XML validator is missing at ${dll}; build ~/.cache/pptx-tools/judge or set AIRDESIGN_PPTX_JUDGE`,
+      why: `the Open XML validator is missing at ${dll}; build it with bash tooling/cloud/pptx-judge.sh`,
     })
   let lines
   try {
