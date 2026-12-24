@@ -70,7 +70,7 @@ Each of `people` holds one `stage`, and so does `person` in one person's view:
 - `quiet`: they made a file and have not been here for 14 days or more.
 - `never-started`: they signed up over a day ago and have no file on record. A trashed file counts until it is deleted for good, and so does any Aira turn.
 
-`activeDays` counts the days of the last 30 on which their files were edited or they asked Aira. `decks`, `slides`, `airaTurns` and `airaCost` count all time. `decks` counts every file, pages too.
+`activeDays` counts the days of the last 30 on which their files were edited or they asked Aira. `airaTurns` and `airaCost` count all time. `decks` counts the files not in the trash, pages too, and `slides` counts the slides and pages in them.
 
 `visits` counts how often someone opened the site from outside AirDesign in the period, with no number for the time before, bots left out. `sites` are the sites that sent them, where `site: null` means no site was named, and `pages` are the first pages they opened. The site keeps no visitor id, so say "visits", never "people": one person can count twice, and the team counts too, even with `hideTeam`.
 
