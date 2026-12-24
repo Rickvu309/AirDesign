@@ -73,8 +73,8 @@ export const sampleAgentUse: AgentUse = served({
         before: 5,
         agents: ["Claude Code", "Aira"],
       },
-      { code: "dead", words: "Named a layer or slide that is not in the deck", count: 0, before: 2, agents: [] },
-      { code: "stale", words: "The deck changed while the call ran", count: 0, before: 1, agents: [] },
+      { code: "dead", words: "Named a layer, slide or page that is not in the file", count: 0, before: 2, agents: [] },
+      { code: "stale", words: "The file changed while the call ran", count: 0, before: 1, agents: [] },
     ],
   },
 })
