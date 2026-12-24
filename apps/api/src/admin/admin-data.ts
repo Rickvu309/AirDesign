@@ -331,12 +331,6 @@ export async function adminOverview(
       connected: joiners.filter((email) => everConnected.has(email)).length,
       undated: datesBegan ? 0 : people.filter((account) => account.created === null).length,
     },
-    returning: returningOf({
-      now,
-      people: people.map((account) => ({ email: account.email, name: account.name, signedUp: account.created })),
-      edits: edited,
-      connected: everConnected,
-    }),
     hideTeam: ask.hideTeam,
     hidden: all.filter((account) => team(account.email)).length,
     needsYou: needsYou({
@@ -359,6 +353,12 @@ export async function adminOverview(
     }),
     openFeedback: totals.open,
     feedback: feedbackShown(desk, said.slice(0, 20), 300),
+    returning: returningOf({
+      now,
+      people: people.map((account) => ({ email: account.email, name: account.name, signedUp: account.created })),
+      edits: edited,
+      connected: everConnected,
+    }),
   }
 }
 

@@ -132,12 +132,12 @@ function build() {
     airaCostWithTeam: nanodollars,
     bars: z.array(bar).max(mostBars),
     funnel: z.strictObject({ signedUp: count, madeDeck: count, usedAira: count, connected: count, undated: count }),
-    returning: adminReturning(),
     hideTeam: z.boolean(),
     hidden: count,
     needsYou: z.strictObject({ total: count, people: z.array(personNeeds).max(20) }),
     openFeedback: count,
     feedback: z.array(feedback).max(20),
+    returning: adminReturning(),
   })
 
   const people = z.strictObject({ people: z.array(person).max(5_000), hidden: count })
