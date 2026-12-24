@@ -52,3 +52,13 @@ it("sends an error from a deck or template page open to everyone on the link wit
   expect(all).not.toContain(deck)
   expect(all).not.toContain(template)
 })
+
+it("sends no error for the script the Zalo app adds to every page, and still sends one that is ours", async () => {
+  sent.length = 0
+  Sentry.captureException(new ReferenceError("Can't find variable: zaloJSV2"))
+  Sentry.captureException(new ReferenceError("Can't find variable: openDeck"))
+  await Sentry.flush(2_000)
+  const all = sent.join("\n")
+  expect(all).toContain("openDeck")
+  expect(all).not.toContain("zaloJSV2")
+})

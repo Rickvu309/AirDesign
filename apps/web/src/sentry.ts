@@ -11,6 +11,7 @@ type Reports = Record<"onUncaughtError" | "onCaughtError" | "onRecoverableError"
 type ErrorOptions = Required<Pick<RootOptions, "onUncaughtError" | "onCaughtError" | "onRecoverableError">>
 
 const productionHost = "studio.airdesign.app"
+const zaloAppScript = /\bzaloJSV2\b/
 
 const scrubbedTrace = {
   name: "ScrubbedTrace",
@@ -23,6 +24,7 @@ const scrubbedTrace = {
 
 export const sentryScrubbing = {
   integrations: [scrubbedTrace],
+  ignoreErrors: [zaloAppScript],
   dataCollection: { userInfo: false, cookies: false, httpHeaders: false, httpBodies: [], stackFrameVariables: false },
   beforeSend: (event) => scrubbed(event),
   beforeSendSpan: (span) => scrubbed(span),
