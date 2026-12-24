@@ -118,6 +118,7 @@ export const adminCopy = {
   nobodyFits: "No one fits these filters.",
   clearFilters: "Clear filters",
   copied: "Copied",
+  copyFailed: "Unable to copy",
   errorsMonth: "Errors, 30 days",
   activity: "Activity",
   noActivity: "No activity yet.",

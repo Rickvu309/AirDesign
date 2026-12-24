@@ -8,6 +8,7 @@ import type {
   AdminPeriod,
   AdminPerson,
   AdminPersonView,
+  AdminWaitlist,
 } from "@airdesign/catalog"
 import { buildStamp } from "@airdesign/catalog"
 import { allowance } from "@airdesign/usage"
@@ -47,6 +48,7 @@ import { feedbackPage, feedbackShown } from "./admin-feedback.js"
 import { needsYou, needWindows } from "./admin-needs.js"
 import { returningOf, returningSince } from "./admin-returning.js"
 import { stageOf } from "./admin-stage.js"
+import { waitingBy, waitlistOf } from "./admin-waitlist.js"
 
 export type AdminOptions = {
   readonly settings: AdminSettings
@@ -401,6 +403,17 @@ export async function adminPeople(
   }
 }
 
+export async function adminWaitlist(
+  deps: AdminDeps,
+  viewer: string | undefined,
+  ask: AdminAsk,
+): Promise<AdminWaitlist | "not-found"> {
+  const desk = deps.desk
+  if (!isAdmin(desk, viewer)) return "not-found"
+  const [waiting, accounts] = await Promise.all([waitingBy(deps.session), accountRows(deps.session)])
+  return waitlistOf(waiting, accounts, desk.team, ask.hideTeam)
+}
+
 async function activity(deps: AdminDeps, email: string, from: Date): Promise<AdminActivity[]> {
   const [aira, edits, connected, made] = await Promise.all([
     airaDays(deps.session, email, from),
@@ -439,12 +452,13 @@ export async function adminPerson(
   const now = desk.now()
   const monday = weekStart(now)
   const since = activitySince(now)
-  const [decks, aira, agents, feedback, credits, ledger, days, edited, turns] = await Promise.all([
+  const [decks, aira, agents, feedback, credits, waiting, ledger, days, edited, turns] = await Promise.all([
     decksBy(deps.deck, email),
     airaBy(deps.session, email),
     liveAgents(deps.session, email),
     feedbackRows(deps.session, { email, most: 20 }),
     adminCredits(deps.session, email),
+    waitingBy(deps.session, email),
     spentSince(deps.session, email, new Date(monday)),
     activity(deps, email, since),
     ownerDays(deps.deck, since, email),
@@ -461,6 +475,7 @@ export async function adminPerson(
     ),
     credits: credits.credits,
     creditHistory: credits.creditHistory,
+    waiting: waiting.get(email) ?? [],
     week: {
       spent: count(ledger),
       allowed: desk.allowance,

@@ -16,4 +16,4 @@ owns_tables:
   - session.credits
   - session.credit_history
 max_public_names: 27
-max_lines: 500
+max_lines: 560

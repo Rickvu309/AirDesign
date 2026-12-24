@@ -12,6 +12,7 @@ import {
   type AdminPersonView,
   type AdminSource,
   type AdminStorage,
+  type AdminWaitlist,
 } from "@airdesign/catalog"
 import { Button } from "@/components/ui/button"
 import { PageToaster } from "@/components/ui/page-notice"
@@ -33,6 +34,7 @@ import { AdminPeriodControl } from "./admin-period"
 import { AdminPersonPage } from "./admin-person"
 import type { AdminService, IssueLinks, OverviewServices, PersonServices } from "./admin-services"
 import { AdminStorageView, type StorageSignals } from "./admin-storage"
+import { AdminWaitlistView } from "./admin-waitlist"
 
 type Asked<Data> = Data | "loading" | "failed"
 
@@ -51,6 +53,7 @@ export type AdminPageData =
       readonly onDays: (days: AdminPeriod) => void
     }
   | { readonly view: "people"; readonly people: Asked<AdminPeople> }
+  | { readonly view: "waitlist"; readonly waitlist: Asked<AdminWaitlist> }
   | { readonly view: "feedback"; readonly feedback: Asked<AdminFeedback>; readonly links: IssueLinks }
   | {
       readonly view: "aira"
@@ -165,6 +168,14 @@ export function AdminView({
           <Failed again={again} />
         ) : (
           <AdminPeopleView data={page.people} {...team} navigate={navigate} />
+        )
+      ) : page.view === "waitlist" ? (
+        page.waitlist === "loading" ? (
+          <Waiting />
+        ) : page.waitlist === "failed" ? (
+          <Failed again={again} />
+        ) : (
+          <AdminWaitlistView data={page.waitlist} {...team} navigate={navigate} />
         )
       ) : page.view === "feedback" ? (
         page.feedback === "loading" ? (

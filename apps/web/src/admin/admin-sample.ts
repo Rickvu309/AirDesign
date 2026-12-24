@@ -444,6 +444,10 @@ export const samplePerson: AdminPersonView = {
   person: samplePeople.people[1]!,
   credits: 0,
   creditHistory: [],
+  waiting: [
+    { list: "pro", joined: "2026-12-12T08:00:00Z" },
+    { list: "credits", joined: "2026-12-19T03:20:00Z" },
+  ],
   week: { spent: 2_350_000_000, allowed: 4_000_000_000 },
   agents: [
     { name: "Claude Code", connected: null },
@@ -482,6 +486,7 @@ export const samplePersonQuiet: AdminPersonView = {
   person: samplePeople.people[5]!,
   credits: 1500,
   creditHistory: [],
+  waiting: [],
   week: { spent: 0, allowed: 4_000_000_000 },
   agents: [],
   activity: [],

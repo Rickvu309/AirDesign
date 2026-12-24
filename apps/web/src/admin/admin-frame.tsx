@@ -1,5 +1,5 @@
 import { adminPaths, adminSources } from "@airdesign/catalog"
-import { Activity, Bot, HardDrive, History, LayoutGrid, MessageSquare, Sparkles, Users } from "lucide-react"
+import { Activity, Bot, HardDrive, History, Hourglass, LayoutGrid, MessageSquare, Sparkles, Users } from "lucide-react"
 import type { ReactNode } from "react"
 import { AirdesignMark } from "@/components/ui/airdesign-mark"
 import { adminAiraCopy } from "@/copy/admin-aira-copy"
@@ -7,6 +7,7 @@ import { adminCopy } from "@/copy/admin-copy"
 import { adminChangesCopy } from "@/copy/admin-changes-copy"
 import { adminFeedbackCopy } from "@/copy/admin-feedback-copy"
 import { adminHealthCopy } from "@/copy/admin-health-copy"
+import { adminWaitlistCopy } from "@/copy/admin-waitlist-copy"
 import { cn } from "@/lib/class-names"
 import type { Database } from "./admin-health"
 import { followLink, type AdminNavigate } from "./admin-nav"
@@ -27,7 +28,7 @@ export function AdminFrame({
   database: Database["state"]
   services: OverviewServices
   viewer: string | null
-  active: "overview" | "people" | "agents" | "feedback" | "aira" | "health" | "storage" | "changes"
+  active: "overview" | "people" | "waitlist" | "agents" | "feedback" | "aira" | "health" | "storage" | "changes"
   openFeedback: number | undefined
   navigate: AdminNavigate
   children: ReactNode
@@ -43,6 +44,7 @@ export function AdminFrame({
   const nav = [
     { id: "overview", href: adminPaths.overview, label: adminCopy.overview, icon: LayoutGrid, count: undefined },
     { id: "people", href: adminPaths.people, label: adminCopy.people, icon: Users, count: people },
+    { id: "waitlist", href: adminPaths.waitlist, label: adminWaitlistCopy.title, icon: Hourglass, count: undefined },
     {
       id: "feedback",
       href: adminPaths.feedback,

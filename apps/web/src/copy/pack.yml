@@ -10,6 +10,7 @@ public:
   - admin-feedback-copy.ts
   - admin-aira-copy.ts
   - admin-health-copy.ts
+  - admin-waitlist-copy.ts
   - account-copy.ts
   - agent-runs-copy.ts
   - aira-copy.ts

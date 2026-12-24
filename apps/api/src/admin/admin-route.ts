@@ -10,6 +10,7 @@ import {
   adminOverview,
   adminPeople,
   adminPerson,
+  adminWaitlist,
   isAdmin,
   type AdminDeps,
 } from "./admin-data.js"
@@ -62,6 +63,7 @@ export function adminRouteList<Visit extends AdminVisit>(http: AdminHttp<Visit>)
   return [
     view(adminRoutes.overview, adminOverview),
     view(adminRoutes.people, adminPeople),
+    view(adminRoutes.waitlist, adminWaitlist),
     view(adminRoutes.feedback, adminFeedback),
     view(adminRoutes.agents, adminAgents),
     view(adminRoutes.person, adminPerson),

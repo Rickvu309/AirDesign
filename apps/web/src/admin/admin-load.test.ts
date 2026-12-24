@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 import { adminLoader } from "./admin-load"
 import { sampleAira } from "./admin-aira-sample"
 import { sampleCreditHistory, sampleOverview, samplePeople, samplePerson, sampleServices } from "./admin-sample"
+import { sampleWaitlist } from "./admin-waitlist-sample"
 
 function answering(body: unknown, status = 200) {
   const sent: { path: string; body: unknown; method: string | undefined }[] = []
@@ -23,11 +24,14 @@ describe("admin requests", () => {
     expect(await person.load.person(true, "ana@example.com")).toEqual(samplePerson)
     const aira = answering(sampleAira)
     expect(await aira.load.aira(true, 90)).toEqual(sampleAira)
-    expect([...overview.sent, ...people.sent, ...person.sent, ...aira.sent]).toEqual([
+    const waitlist = answering(sampleWaitlist)
+    expect(await waitlist.load.waitlist(true)).toEqual(sampleWaitlist)
+    expect([...overview.sent, ...people.sent, ...person.sent, ...aira.sent, ...waitlist.sent]).toEqual([
       { path: adminRoutes.overview.path, body: { hideTeam: true, days: 30 }, method: "POST" },
       { path: adminRoutes.people.path, body: { hideTeam: false }, method: "POST" },
       { path: adminRoutes.person.path, body: { hideTeam: true, email: "ana@example.com" }, method: "POST" },
       { path: adminRoutes.aira.path, body: { hideTeam: true, days: 90 }, method: "POST" },
+      { path: adminRoutes.waitlist.path, body: { hideTeam: true }, method: "POST" },
     ])
   })
   it("asks one service at a time and refuses another service's answer", async () => {

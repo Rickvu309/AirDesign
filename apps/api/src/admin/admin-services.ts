@@ -23,6 +23,7 @@ import {
   adminOverview,
   adminPeople,
   adminPerson,
+  adminWaitlist,
   hiddenTeam,
   isAdmin,
   type AdminDeps,
@@ -205,6 +206,8 @@ export function adminReads(given: Omit<AdminDeps, "desk">, desk: AdminDesk | und
                     ? wholeAgents(deps, desk, email, ask)
                     : ask.view === "changes"
                       ? adminChanges(deps, email)
-                      : wholeOverview(deps, desk, email, ask)
+                      : ask.view === "waitlist"
+                        ? adminWaitlist(deps, email, ask)
+                        : wholeOverview(deps, desk, email, ask)
   }
 }

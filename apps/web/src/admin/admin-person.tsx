@@ -12,6 +12,7 @@ import {
   adminSignedUp,
   adminWhen,
 } from "@/copy/admin-copy"
+import { adminWaitingSince } from "@/copy/admin-waitlist-copy"
 import { cn } from "@/lib/class-names"
 import { AdminCreditsPanel } from "./admin-credits"
 import type { AdminCreditDesk } from "./admin-load"
@@ -63,6 +64,9 @@ export function AdminPersonPage({
           <p className={cn(adminText.dense, "[overflow-wrap:anywhere]")}>
             {[person.email, adminSignedUp(person.signedUp), adminLastActive(person.lastActive)].join(", ")}
           </p>
+          {data.waiting.length === 0 ? null : (
+            <p className={cn(adminText.dense, "mt-1 font-medium text-foreground")}>{adminWaitingSince(data.waiting)}</p>
+          )}
         </div>
         <AdminCopy text={person.email} label={adminCopy.copyEmail} />
       </header>

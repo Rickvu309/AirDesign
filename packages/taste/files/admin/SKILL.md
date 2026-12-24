@@ -1,6 +1,6 @@
 ---
 name: admin
-description: "Run when an AirDesign admin asks how AirDesign is doing, whether it works right now, what Aira costs, what fills its storage or about one person."
+description: "Run when an AirDesign admin asks how AirDesign is doing, whether it works right now, what Aira costs, what fills its storage, about one person or about the waitlists."
 ---
 
 # Admin
@@ -14,6 +14,7 @@ const people = admin({ view: "people" })
 const feedback = admin({ view: "feedback" })
 const changes = admin({ view: "changes" })
 const ana = admin({ view: "person", email: "ana@example.com" })
+const waitlist = admin({ view: "waitlist" })
 const aira = admin({ view: "aira", days: 90 })
 const agents = admin({ view: "agents", days: 30 })
 const health = admin({ view: "health" })
@@ -23,6 +24,7 @@ const storage = admin({ view: "storage" })
   month.figures.active,
   people.people.length,
   ana.person.decks,
+  waitlist.waiting.length,
   aira.cost.shown,
   agents.connected.total,
   health.commit,
@@ -30,12 +32,14 @@ const storage = admin({ view: "storage" })
 ]
 ```
 
-- `view`: `"overview"` for who needs a hand, totals, the period's `figures`, `bars` and `funnel`, open feedback and the linked services; `"people"` for every person; `"feedback"` for every message sent from the app; `"person"` for one person's account, credits with their `creditHistory`, usage, activity and services; `"aira"` for what Aira costs, how often it fails and how long it takes; `"agents"` for what agents call and what refuses them; `"health"` for whether AirDesign works right now; `"storage"` for the space AirDesign uses; `"changes"` for what admins did.
+- `view`: `"overview"` for who needs a hand, totals, the period's `figures`, `bars` and `funnel`, open feedback and the linked services; `"people"` for every person; `"feedback"` for every message sent from the app; `"person"` for one person's account, credits with their `creditHistory`, the waitlists they are `waiting` on, usage, activity and services; `"waitlist"` for everyone on the Pro and credits waitlists; `"aira"` for what Aira costs, how often it fails and how long it takes; `"agents"` for what agents call and what refuses them; `"health"` for whether AirDesign works right now; `"storage"` for the space AirDesign uses; `"changes"` for what admins did.
 - `email`: the person to read, with `view: "person"` only.
 - `days`: `7`, the default, `30` or `90`, with `view: "overview"`, `"aira"` or `"agents"` only.
 - `hideTeam`: `true`, the default, leaves the team out and counts them in `hidden`. Send `false` to count the team too. It changes nothing in `"health"`, `"storage"` or `"changes"`.
 
-It answers counts and dates, never a deck's words or pictures. Money, such as `airaCost` and the `week` allowance, is in nanodollars: divide by 1,000,000,000 for dollars. A linked service answers `state` `"live"` with `data`, `"off"` with the `settings` it needs, or `"unreachable"`. An unreachable one says why in `reason`: its key was `"refused"`, it was too `"slow"`, it `"limited"` how often we ask, its answer was `"unexpected"`, or it was `"down"`. `worked` is when it last answered, or `null` when it has not since the server started.
+It answers counts and dates, never a deck's words or pictures. Money, such as `airaCost` and the `week` allowance, is in nanodollars: divide by 1,000,000,000 for dollars. In `waitlist`, each address in `waiting` appears once, newest first. `account` is `null` when no account has that address. `lists` says `"pro"`, `"credits"` or both, each with the day they first `joined`, or `null` when they joined before dates were kept.
+
+A linked service answers `state` `"live"` with `data`, `"off"` with the `settings` it needs, or `"unreachable"`. An unreachable one says why in `reason`: its key was `"refused"`, it was too `"slow"`, it `"limited"` how often we ask, its answer was `"unexpected"`, or it was `"down"`. `worked` is when it last answered, or `null` when it has not since the server started.
 
 The overview covers `period.days` whole UTC days that end now, and compares them with the same length of time directly before, `period.before`. Today is not over, so both stop at the same time of day.
 

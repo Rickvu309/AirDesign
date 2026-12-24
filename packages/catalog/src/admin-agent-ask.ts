@@ -6,6 +6,7 @@ const adminViews = [
   "overview",
   "people",
   "person",
+  "waitlist",
   "feedback",
   "aira",
   "agents",
@@ -43,6 +44,7 @@ export const adminAskFields = ["view", "email", "days", "hideTeam"]
 export type AdminAgentAsk =
   | { readonly view: "overview" | "aira" | "agents"; readonly days: AdminPeriod; readonly hideTeam: boolean }
   | { readonly view: "people"; readonly hideTeam: boolean }
+  | { readonly view: "waitlist"; readonly hideTeam: boolean }
   | { readonly view: "feedback"; readonly hideTeam: boolean }
   | { readonly view: "health"; readonly hideTeam: boolean }
   | { readonly view: "storage"; readonly hideTeam: boolean }

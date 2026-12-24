@@ -8,6 +8,7 @@ import {
   sampleServicesOff,
   sampleServicesUnreachable,
 } from "./admin-sample"
+import { sampleWaitlist } from "./admin-waitlist-sample"
 import { button, click, held, loader, show, text, window } from "./testing/admin-dom"
 
 it("shows nothing until the server answers, then the overview", async () => {
@@ -71,7 +72,7 @@ it("says nobody needs you when the list is empty", async () => {
   expect(needRows()).toHaveLength(0)
 })
 
-it.each(["/admin", "/admin/people", "/admin/people/ana%40example.com"])(
+it.each(["/admin", "/admin/people", "/admin/people/ana%40example.com", "/admin/waitlist"])(
   "shows the app's not-found page at %s when the server refuses",
   async (path) => {
     const { load } = loader(undefined)
@@ -142,6 +143,7 @@ it("shows a person's counts, credits and agents, never what their decks hold", a
   expect(text()).toContain("$2.35 of $4.00")
   expect(text()).toContain("Copy email")
   expect(text()).toContain("No credits added yet.")
+  expect(text()).toContain("Waiting for Pro since 12 Dec and credits since 19 Dec")
 })
 
 it("adds credits once from the dialog, shows the history and explains a refused take back", async () => {
@@ -197,4 +199,48 @@ it("says so when no one has the email", async () => {
   const { load } = loader(sampleOverview, samplePeople, undefined)
   await show(load, "/admin/people/nobody%40example.com")
   expect(text()).toContain("No one has this email.")
+})
+
+it("lists each waiting address once, links only the ones with an account and copies the shown list", async () => {
+  const { asked, load } = loader(sampleOverview)
+  const navigate = vi.fn()
+  const copied: string[] = []
+  Object.defineProperty(window.navigator, "clipboard", {
+    configurable: true,
+    value: { writeText: async (words: string) => void copied.push(words) },
+  })
+  await show(load, "/admin/waitlist", navigate)
+  expect(asked).toContain("waitlist true")
+  const rows = () => [...window.document.querySelectorAll("tbody tr")]
+  expect(rows()).toHaveLength(6)
+  const links = () => [...window.document.querySelectorAll("tbody a")].map((link) => link.textContent)
+  expect(links()).toEqual(["Mia Chen", "Leo Park", "Ana Ruiz", "noname", "Sam Okafor"])
+  const stranger = rows()[2]!
+  expect(stranger.textContent).toContain("kai.longer.address@studio.example.com")
+  expect(stranger.textContent).toContain("No account")
+  expect(stranger.querySelector("a")).toBeNull()
+  await act(async () => click(button("Copy 6 emails")))
+  expect(copied.at(-1)?.split(", ")).toEqual(sampleWaitlist.waiting.map((row) => row.email))
+  expect(button("Copied")).toBeDefined()
+  await act(async () => click(button("Credits3")))
+  expect(links()).toEqual(["Ana Ruiz", "Leo Park", "Sam Okafor"])
+  await act(async () => click(button("Copy 3 emails")))
+  expect(copied.at(-1)).toBe("ana@example.com, leo@example.com, sam@example.com")
+  await act(async () => click(window.document.querySelector("tbody a")))
+  expect(navigate).toHaveBeenCalledWith("/admin/people/ana%40example.com")
+})
+
+it("says when the browser refuses to copy, and when no one is waiting", async () => {
+  Object.defineProperty(window.navigator, "clipboard", {
+    configurable: true,
+    value: { writeText: async () => Promise.reject(new Error("denied")) },
+  })
+  const load = loader(sampleOverview).load
+  await show({ ...load, waitlist: async () => sampleWaitlist }, "/admin/waitlist")
+  await act(async () => click(button("Copy 6 emails")))
+  expect(button("Unable to copy")).toBeDefined()
+  await show({ ...load, waitlist: async () => ({ waiting: [], hidden: 0 }) }, "/admin")
+  await show({ ...load, waitlist: async () => ({ waiting: [], hidden: 0 }) }, "/admin/waitlist")
+  expect(text()).toContain("No one is waiting yet.")
+  expect(text()).not.toContain("Copy")
 })

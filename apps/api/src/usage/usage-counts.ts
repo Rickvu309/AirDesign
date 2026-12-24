@@ -8,6 +8,17 @@ export async function spentSince(db: Sql, email: string, monday: Date): Promise<
   return Number(found.rows[0]?.spent ?? 0)
 }
 
+type CreditsWaiting = { readonly email: string; readonly joined: Date | null }
+
+export async function creditsWaiting(db: Sql, email?: string): Promise<CreditsWaiting[]> {
+  const found = await db.query<CreditsWaiting>(
+    `select email, waitlisted_at as joined from session.credits
+     where waitlisted and ($1::text is null or email = $1)`,
+    [email ?? null],
+  )
+  return found.rows
+}
+
 export type WeekSpend = { readonly email: string; readonly spent: string; readonly credits: number }
 
 export async function weekSpends(db: Sql, monday: Date): Promise<WeekSpend[]> {

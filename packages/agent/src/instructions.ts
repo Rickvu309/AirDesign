@@ -45,7 +45,7 @@ export const instructions = [
 
 export const adminGuide = "admin"
 
-const adminNote = `You work for an AirDesign admin. When they ask how AirDesign is doing or about one person, read the \`${adminGuide}\` skill with airdesign_read_skill.`
+const adminNote = `You work for an AirDesign admin. When they ask how AirDesign is doing, about one person or about the waitlists, read the \`${adminGuide}\` skill with airdesign_read_skill.`
 
 export const forAdmin = (said: string, admin: boolean) => (admin ? `${said}\n${adminNote}` : said)
 
