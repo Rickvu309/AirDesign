@@ -116,8 +116,7 @@ const sampleReturning: AdminReturning = {
   undated: 7,
 }
 
-const wholeShares = (people: number, back: readonly number[]) =>
-  back.map((count, at) => ({ people: people - at * 3, back: count }))
+const shares = (pairs: readonly (readonly [number, number])[]) => pairs.map(([back, people]) => ({ people, back }))
 
 const sampleReturningMany: AdminReturning = {
   weeks: [
@@ -139,8 +138,24 @@ const sampleReturningMany: AdminReturning = {
     })),
   })),
   agentSplit: {
-    connected: wholeShares(26, [25, 15, 11, 7, 2, 1, 0]),
-    none: wholeShares(37, [26, 10, 4, 1, 0, 0, 0]),
+    connected: shares([
+      [25, 26],
+      [12, 20],
+      [9, 17],
+      [3, 8],
+      [1, 6],
+      [1, 6],
+      [0, 1],
+    ]),
+    none: shares([
+      [26, 37],
+      [7, 29],
+      [3, 23],
+      [1, 11],
+      [0, 9],
+      [0, 9],
+      [0, 2],
+    ]),
   },
   earlier: 18,
   undated: 7,
