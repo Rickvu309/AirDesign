@@ -140,6 +140,34 @@ describe("an agent's read of a deck on Postgres", () => {
     refusedStale(await writes(agent, deck, lead, "Agent's words"), lead)
   })
 
+  it("refuses a run's write over words another run saved after it started, and leaves the deck and its runs as they were", async () => {
+    const owner = await account()
+    const first = await agentOf(owner, "claude")
+    const second = await agentOf(owner, "codex")
+    const { deck, lead } = await started(first)
+    const { runId } = (await writes(first, deck, lead, "First")).body
+    expect((await writes(second, deck, lead, "Second")).ok).toBe(true)
+    const before = await foldOf(deck, owner)
+
+    const late = await first.call("execute", {
+      deck,
+      runId,
+      script: `update({ target: "${lead}", text: "Late" })`,
+    })
+
+    expect(late.body).toMatchObject({ ok: false, refusal: "stale", node: lead, prop: "text" })
+    expect(late.text).toContain("Another run changed this property after your run started")
+    expect(await words(deck, owner, lead)).toBe("Second")
+    const after = await foldOf(deck, owner)
+    expect(after.rev).toBe(before.rev)
+    expect(doom.runsToJson(after.runs)).toEqual(doom.runsToJson(before.runs))
+
+    expect((await reads(first, deck, lead)).ok).toBe(true)
+    const landed = await writes(first, deck, lead, "First again")
+    expect(landed.ok, landed.said).toBe(true)
+    expect(await words(deck, owner, lead)).toBe("First again")
+  })
+
   it("never counts one agent's read for another agent of the same person", async () => {
     const owner = await account()
     const first = await agentOf(owner, "claude")

@@ -268,6 +268,16 @@ export async function measuredSteps<Done>(
   return step.value
 }
 
+function changedSince(fold: doom.Doom, { node, prop }: doom.Write, since: doom.Rev): doom.Rev | undefined {
+  const at = prop === "bound" ? undefined : fold.revs.get(node)?.get(prop)
+  return at !== undefined && at > since ? at : undefined
+}
+
+const pinnedTo = (fold: doom.Doom, write: doom.Write): doom.Write =>
+  write.base !== undefined || write.prop === "bound" || !fold.nodes.has(write.node)
+    ? write
+    : { ...write, base: fold.rev }
+
 export async function landEdit(
   opened: Opened,
   compiled: doom.IntentEdit,
@@ -282,21 +292,41 @@ export async function landEdit(
       bakedLayouts: [],
       unchanged: true,
     }
-  const afterRead = compiled.edit.writes.flatMap(({ base }) => (base !== undefined && base > lastRead ? [base] : []))
-  if (afterRead.length > 0) {
-    const personRevs = await host.agentReads.byPerson(opened.deck, [...new Set(afterRead)]).catch(() => undefined)
-    if (personRevs === undefined) return refused("store")
-    const unseen = compiled.edit.writes.find(({ base }) => base !== undefined && personRevs.has(base))
-    if (unseen !== undefined)
+  const { author } = compiled.edit
+  const keyOf = ({ node, prop }: doom.Write) => `${node} ${prop}`
+  const asked = new Set(compiled.asked.map(keyOf))
+  const started = opened.fold.runs.get(author.run ?? "")?.started ?? opened.fold.rev
+  const seen = compiled.edit.writes.map((write) => ({
+    write,
+    read: write.base !== undefined && write.base > lastRead ? write.base : undefined,
+    changed: asked.has(keyOf(write)) ? changedSince(opened.fold, write, started) : undefined,
+  }))
+  const later = seen.flatMap(({ read, changed }) => [read, changed].filter((at) => at !== undefined))
+  if (later.length > 0) {
+    const writers = await host.agentReads.writers(opened.deck, [...new Set(later)]).catch(() => undefined)
+    if (writers === undefined) return refused("store")
+    const unread = seen.find(({ read }) => read !== undefined && writers.get(read)?.kind === "person")
+    if (unread !== undefined)
       return refused("stale", {
-        node: unseen.node,
-        prop: unseen.prop,
+        node: unread.write.node,
+        prop: unread.write.prop,
         note: "A person changed this property since you read the deck. Read it with get in a separate call, then revise your edit.",
       })
+    const taken = seen.find(({ changed }) => {
+      const writer = changed === undefined ? undefined : writers.get(changed)
+      return writer?.kind === "agent" && writer.run !== author.run
+    })
+    if (taken !== undefined)
+      return refused("stale", {
+        node: taken.write.node,
+        prop: taken.write.prop,
+        note: "Another run changed this property after your run started, so nothing landed. Read it with get in a separate call, then send the edit without runId to start a new run.",
+      })
   }
-  const edit = compiled.edit.writes.some((write) => write.rebuildDrop !== undefined)
-    ? { ...compiled.edit, readBase: opened.fold.rev }
-    : compiled.edit
+  const pinned = { ...compiled.edit, writes: compiled.edit.writes.map((write) => pinnedTo(opened.fold, write)) }
+  const edit = pinned.writes.some((write) => write.rebuildDrop !== undefined)
+    ? { ...pinned, readBase: opened.fold.rev }
+    : pinned
   const landed = await host.edit(opened.deck, edit)
   if (!landed.ok) return hostRefused(landed)
   const laid = await layoutOf(host, opened.deck, compiled.after, () =>

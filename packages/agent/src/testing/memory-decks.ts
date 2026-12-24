@@ -104,11 +104,11 @@ export function memoryDecks(
         const key = `${deck}:${agent}`
         if (rev > (reads.get(key) ?? -1)) reads.set(key, rev)
       },
-      byPerson: async (deck, revs) => {
+      writers: async (deck, revs) => {
         const wanted = new Set(revs)
-        return new Set(
+        return new Map(
           (logs.get(deck) ?? []).flatMap(({ edit }) =>
-            wanted.has(edit.rev) && edit.author.kind === "person" ? [edit.rev] : [],
+            wanted.has(edit.rev) ? [[edit.rev, edit.author] as const] : [],
           ),
         )
       },
