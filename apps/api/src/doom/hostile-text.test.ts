@@ -69,7 +69,12 @@ it.for(
     const slide = slides.find(({ finds }) => finds?.includes(kind))
     expect(slide, `finding ${kind} has no faulty slide in the corpus`).toBeDefined()
     const heavy = await timed(() =>
-      slideFindings(`${slide!.script}\n${planted(texts, size, placeFor(kind))}`, "consulting", slide!.then),
+      slideFindings(
+        `${slide!.script}\n${planted(texts, size, placeFor(kind))}`,
+        "consulting",
+        slide!.then,
+        slide!.page,
+      ),
     )
     expect(heavy.result).not.toHaveProperty("refused")
     expect(heavy.result, `the reader for ${kind} never ran`).toHaveProperty("kinds", expect.arrayContaining([kind]))
@@ -86,7 +91,7 @@ it.for(shapes)(
     expect(slide.script).toMatch(claimed)
     const words = `"Spend rose 38% " + ${made(shape, most - 16)}`
     const heavy = await timed(() =>
-      slideFindings(slide.script.replace(claimed, `title(s, ${words})`), "consulting", slide.then),
+      slideFindings(slide.script.replace(claimed, `title(s, ${words})`), "consulting", slide.then, slide.page),
     )
     expect(heavy.ms).toBeLessThan(bound)
   },

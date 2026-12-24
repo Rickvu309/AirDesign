@@ -1,0 +1,11 @@
+- name: "a story with a full page background and its words clear of the phone's controls"
+  page: story
+  script: |
+    const s = slide()
+    insert({ parent: s, kind: "shape", name: "Background", fill: "background2", box: { x: 0, y: 0, w: 1080, h: 1920 } })
+    insert({ parent: s, kind: "text", name: "Hours", text: "Doors open at nine", size: 60, box: { x: 100, y: 800, w: 880, h: 90 } })
+- name: "a poster with no title band and no source line"
+  page: poster
+  script: |
+    const s = slide()
+    insert({ parent: s, kind: "text", name: "Hours", text: "Doors open at nine", size: 60, box: { x: 100, y: 800, w: 880, h: 90 } })

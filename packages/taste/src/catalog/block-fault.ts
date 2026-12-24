@@ -1,8 +1,8 @@
-import { type NodeId, propOf, type Resolved, slideLayoutChecked, type Theme } from "@airdesign/doom"
+import { deckOf, type NodeId, propOf, type Resolved, slideLayoutChecked, type Theme } from "@airdesign/doom"
 
 import type { Laid } from "../families/kit/index.js"
 import { lineProblems } from "../line-problems.js"
-import { problemRules } from "../problem-rules.js"
+import { blockRulesOf } from "../problem-rules.js"
 import { fixedFacts, quote, spendBuild, stepsLeft } from "../tree/index.js"
 import { limitOf } from "./block-room.js"
 import { fitMeasure, fitServes } from "../variables/index.js"
@@ -55,7 +55,8 @@ export function faultIn(
   const limit =
     asked !== undefined ? { h: asked, name: "its box" } : free < whole.h ? { h: free, name: "the free area" } : whole
   if (drawn.box.h > limit.h) return `this needs ${px(drawn.box.h)} of height and ${limit.name} holds ${px(limit.h)}`
-  const checked = slideLayoutChecked(fold, slide, [drawn], fit, problemRules, undefined, { limit: stepsLeft() })
+  const rules = blockRulesOf(deckOf(fold).size)
+  const checked = slideLayoutChecked(fold, slide, [drawn], fit, rules, undefined, { limit: stepsLeft() })
   spendBuild(checked.work)
   const problems = checked.problems === "stopped" ? [] : checked.problems
   const tally = { work: 0, limit: stepsLeft() }

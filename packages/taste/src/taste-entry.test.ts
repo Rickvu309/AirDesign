@@ -61,6 +61,7 @@ describe("the taste entry", () => {
       "placeholderWords",
       "placementRules",
       "problemRules",
+      "problemRulesOf",
       "productFormats",
       "productStarts",
       "propsAt",

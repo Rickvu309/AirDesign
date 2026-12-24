@@ -4,7 +4,7 @@ import path from "node:path"
 import { callTool, type DeckHost, type Session } from "@airdesign/agent"
 import { memoryDecks } from "@airdesign/agent/testing/evals"
 import * as doom from "@airdesign/doom"
-import { styles } from "@airdesign/taste"
+import { productFormats, styles } from "@airdesign/taste"
 import ts from "typescript-api"
 import { parse } from "yaml"
 
@@ -48,6 +48,7 @@ export function findingKinds(): readonly string[] {
 
 export type Slide = {
   readonly name: string
+  readonly page?: string
   readonly script: string
   readonly then?: string
   readonly finds?: readonly string[]
@@ -110,6 +111,12 @@ export const themeOf = (id: string) => {
   return style.theme
 }
 
+const pageSize = (page: string) => {
+  const format = productFormats.page.find(({ name }) => name === page)
+  if (format === undefined) throw new Error(`no page format ${page}`)
+  return format.size
+}
+
 type Answer = {
   readonly ok: boolean
   readonly note?: string
@@ -138,9 +145,10 @@ export type Reader = ((script: string) => Promise<Heard>) & { readonly copy: () 
 
 let copies = 0
 
-export function corpusHost(style: string, decks: ReadonlyMap<string, doom.Doom> = new Map()) {
+export function corpusHost(style: string, decks: ReadonlyMap<string, doom.Doom> = new Map(), page?: string) {
+  const sized = page === undefined ? {} : { size: pageSize(page) }
   const memory = memoryDecks(
-    () => doom.doomFromTree({ theme: themeOf(style), slides: [{ children: [] }] }).doom,
+    () => doom.doomFromTree({ theme: themeOf(style), ...sized, slides: [{ children: [] }] }).doom,
     new Map(decks),
   )
   const host: DeckHost = {
@@ -151,8 +159,8 @@ export function corpusHost(style: string, decks: ReadonlyMap<string, doom.Doom> 
   return { memory, host }
 }
 
-function opener(style: string, decks: ReadonlyMap<string, doom.Doom>, once: () => string) {
-  const { memory, host } = corpusHost(style, decks)
+function opener(style: string, decks: ReadonlyMap<string, doom.Doom>, once: () => string, page?: string) {
+  const { memory, host } = corpusHost(style, decks, page)
   let calls = 0
   const session: Session = { agent: "corpus", mint: () => `c${String(calls)}` }
   const run = async (said: string, deck?: string) => {
@@ -198,15 +206,20 @@ function readerOn(style: string, open: ReturnType<typeof opener>, deck: string):
   return Object.assign(read, { copy })
 }
 
-export async function corpusDeck(style = "consulting"): Promise<Reader> {
+export async function corpusDeck(style = "consulting", page?: string): Promise<Reader> {
   let calls = 0
-  const open = opener(style, new Map(), () => `corpus${String((calls += 1))}`)
+  const open = opener(style, new Map(), () => `corpus${String((calls += 1))}`, page)
   const { deck } = await open.run(`createDeck({ style: "${style}" })`)
   return readerOn(style, open, deck!)
 }
 
-export async function slideFindings(script: string, style = "consulting", then?: string): Promise<Heard> {
-  const read = await corpusDeck(style)
+export async function slideFindings(
+  script: string,
+  style = "consulting",
+  then?: string,
+  page?: string,
+): Promise<Heard> {
+  const read = await corpusDeck(style, page)
   const placed = await read(`${prelude}\n${script}`)
   if (then === undefined || "refused" in placed) return placed
   return read(`${prelude}\n${then}`)

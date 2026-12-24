@@ -1,6 +1,8 @@
 {
   "safe.top": 270,
   "safe.bottom": 380,
+  "text.smallest": 28,
+  "text.body": 40,
   "variables": {
     "layout.slide.w": 1080,
     "layout.slide.h": 1920,

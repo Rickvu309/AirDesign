@@ -21,6 +21,9 @@ import {
   starterWords,
 } from "@airdesign/taste"
 
+import { holder, moved, named } from "./layer-words.js"
+import { safeNote } from "./safe-area-words.js"
+
 type DroppedEdits = {
   readonly code: "block-edits-dropped"
   readonly node: doom.NodeId
@@ -58,11 +61,6 @@ type Band = NonNullable<ReturnType<typeof doom.slideShape>["band"]>
 const nounsOf = (fold: doom.Doom) => productNouns[doom.deckProduct(fold)]
 const unitOf = (fold: doom.Doom) => nounsOf(fold).unit.one
 
-function named(fold: doom.Doom, id: doom.NodeId): Said {
-  const label = doom.propOf(fold.nodes.get(id), "name")
-  return label ? say`${quote(label)} (${id})` : say`${id}`
-}
-
 function slideNamed(fold: doom.Doom, slide: doom.NodeId): Said {
   const at = doom.slidesOf(fold).findIndex(({ id }) => id === slide)
   return at < 0 ? say`${slide}` : say`${unitOf(fold)} ${at + 1} (${slide})`
@@ -74,15 +72,12 @@ function onSlide(fold: doom.Doom, id: doom.NodeId): Said {
 }
 
 const counted = (count: number, one: "layer" | "line" | "character") => say`${count} ${one}${count === 1 ? "" : "s"}`
-const moved = (by: number) => say`${by > 0 ? "down" : "up"} ${Math.abs(by)} px`
 
 const colourWords = (colour: string) => bare(colour) ?? quote(colour)
 
 const starterFix = (fold: doom.Doom) => say`write its real words, or remove it if the ${unitOf(fold)} needs none.`
 
 const ruleGap = 16
-
-const holder = (fold: doom.Doom, id: doom.NodeId) => doom.parentOf(fold.nodes.get(id))?.id
 
 function ruleNote(fold: doom.Doom, text: doom.NodeId, rule: doom.NodeId): Said {
   const said = say`${named(fold, text)}: the thin rule ${named(fold, rule)} runs through its words;`
@@ -225,9 +220,15 @@ function overlapNote(fold: doom.Doom, { node, with: other, area }: Extract<Findi
   return say`${starter}: ${quote(starterWords(fold, starter)!)} is a new ${unitOf(fold)}'s starter text, and ${starter === node ? other : node} overlaps it ${over}; ${starterFix(fold)}`
 }
 
-function smallNote(problem: Extract<Finding, { code: "small-text" }>): Said {
+const readers = {
+  deck: "a room can read",
+  page: "a reader can make out at this page's real size",
+} as const satisfies Record<doom.Product, string>
+const readerOf = (fold: doom.Doom) => readers[doom.deckOf(fold).size.product]
+
+function smallNote(fold: doom.Doom, problem: Extract<Finding, { code: "small-text" }>): Said {
   const { node, size, min, wraps } = problem
-  const said = say`${node}: its words are ${size} px, under the ${min} px a room can read; set size: ${min}`
+  const said = say`${node}: its words are ${size} px, under the ${min} px ${readerOf(fold)}; set size: ${min}`
   if (wraps === undefined) return say`${said}.`
   const cut = say`cut them to about ${counted(wraps.keep, "character")}`
   const either = wraps.wide === undefined ? cut : say`widen its box to ${wraps.wide} px or ${cut}`
@@ -267,13 +268,15 @@ export function problemNote(fold: doom.Doom, problem: Finding): Said {
     case "line-corner":
       return say`${named(fold, node)} joins ${named(fold, problem.with)} at a corner. Move the end along the side of the box.`
     case "low-contrast":
-      return say`${node}: its words reach ${problem.ratio}:1 contrast with what lies behind them, under the ${problem.min}:1 a room can read; set them in the theme colour farthest from that fill, or change the fill.`
+      return say`${node}: its words reach ${problem.ratio}:1 contrast with what lies behind them, under the ${problem.min}:1 ${readerOf(fold)}; set them in the theme colour farthest from that fill, or change the fill.`
     case "off-slide":
       return problem.whole
         ? say`${node}: it lies wholly off the ${unitOf(fold)}, where no one sees it.`
         : say`${node}: it runs ${problem.past} px past the ${unitOf(fold)}'s edge, where the ${unitOf(fold)} cuts it off.`
     case "small-text":
-      return smallNote(problem)
+      return smallNote(fold, problem)
+    case "safe-area":
+      return safeNote(fold, problem)
     case "lone-word":
       return problem.extra > 0
         ? say`${node}: Shorten the text or widen its box by ${problem.extra} px to keep the last word with the rest.`

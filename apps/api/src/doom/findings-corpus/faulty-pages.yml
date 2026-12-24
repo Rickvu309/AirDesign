@@ -1,0 +1,21 @@
+- name: "a story layer under the phone's controls: words at the top"
+  finds:
+    - safe-area
+  page: story
+  script: |
+    const s = slide()
+    insert({ parent: s, kind: "text", name: "Hours", text: "Doors open at nine", size: 60, box: { x: 100, y: 120, w: 880, h: 90 } })
+- name: "a story layer under the phone's controls: a panel at the bottom"
+  finds:
+    - safe-area
+  page: story
+  script: |
+    const s = slide()
+    insert({ parent: s, kind: "shape", name: "Panel", fill: "accent1", box: { x: 200, y: 1640, w: 680, h: 160 } })
+- name: "a story layer under the phone's controls: the words of a header that fills the top edge"
+  finds:
+    - safe-area
+  page: story
+  script: |
+    const s = slide()
+    insert({ parent: s, kind: "shape", name: "Header", fill: "background2", text: "Doors open at nine", size: 60, box: { x: 0, y: 0, w: 1080, h: 400 } })

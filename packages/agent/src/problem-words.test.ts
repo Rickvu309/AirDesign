@@ -214,3 +214,48 @@ describe("the noun a problem says", () => {
     expect(problemNote(opened("page").fold, problem)).toBe(words.replace(/slide|deck/g, "page"))
   })
 })
+
+const page = doom.doomFromTree({
+  theme: testTheme,
+  size: { w: 1080, h: 1920, product: "page" },
+  slides: [{ children: [{ type: "shape", name: "Handle", props: {} }] }],
+})
+const handle = page.ids.Handle!
+const room = { top: 270, bottom: 1540 }
+
+describe("the agent words a problem on a page for the page", () => {
+  it.each<[string, doom.LayoutProblem, string]>([
+    [
+      "a layer under the controls at the top",
+      { code: "safe-area", node: handle, top: 120, bottom: 200, backdrop: false, room },
+      `"Handle" (${handle}): it reaches where the phone app draws its own controls, at the top; move it down 150 px, to start at y 270 of the page.`,
+    ],
+    [
+      "a layer under the controls at the bottom",
+      { code: "safe-area", node: handle, top: 1500, bottom: 1700, backdrop: false, room },
+      `"Handle" (${handle}): it reaches where the phone app draws its own controls, at the bottom; move it up 160 px, to end at y 1540 of the page.`,
+    ],
+    [
+      "a layer too tall for the room between the controls",
+      { code: "safe-area", node: handle, top: 100, bottom: 1700, backdrop: false, room },
+      `"Handle" (${handle}): it reaches where the phone app draws its own controls; fit it between y 270 and y 1540 of the page.`,
+    ],
+    [
+      "the words of a shape that fills the page's edge",
+      { code: "safe-area", node: handle, top: 120, bottom: 200, backdrop: true, room },
+      `"Handle" (${handle}): its words reach where the phone app draws its own controls; keep its box, replace it with the same shape without text, and set those words in a text layer of their own between y 270 and y 1540 of the page.`,
+    ],
+    [
+      "small text",
+      { code: "small-text", node: id, size: 20, min: 28 },
+      "t:6: its words are 20 px, under the 28 px a reader can make out at this page's real size; set size: 28.",
+    ],
+    [
+      "faint words",
+      { code: "low-contrast", node: id, ratio: 1.16, min: 4.5 },
+      "t:6: its words reach 1.16:1 contrast with what lies behind them, under the 4.5:1 a reader can make out at this page's real size; set them in the theme colour farthest from that fill, or change the fill.",
+    ],
+  ])("says what to fix for %s", (_, problem, words) => {
+    expect(problemNote(page.doom, problem)).toBe(words)
+  })
+})
