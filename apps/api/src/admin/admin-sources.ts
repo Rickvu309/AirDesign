@@ -4,105 +4,46 @@ import type {
   AdminProduct,
   AdminSentryIssues,
   AdminShipping,
+  AdminSource,
 } from "@airdesign/catalog"
 
-import type { AdminSettings } from "../platform/start-settings.js"
+import {
+  asked,
+  iso,
+  kept,
+  link,
+  record,
+  rows,
+  shownWords,
+  text,
+  whole,
+  type Json,
+  type SourceDesk,
+} from "./admin-ask.js"
 
-type AdminSource<Data> =
-  | { state: "off"; settings: string[] }
-  | { state: "unreachable" }
-  | { state: "live"; data: Data; link?: string }
-
-export type AdminFetch = (url: string, init: RequestInit) => Promise<Response>
-
-export type SourceDesk = {
-  readonly settings: AdminSettings
-  readonly fetch: AdminFetch
-  readonly now: () => number
-  readonly wait: number
-  readonly kept: Map<string, { readonly at: number; readonly answer: Promise<AdminSource<unknown>> }>
-}
-
-const keptFor = 60_000
 const fresh = 7 * 86_400_000
 const shown = 5
-
-type Json = Record<string, unknown>
-
-function record(value: unknown): Json {
-  return typeof value === "object" && value !== null && !Array.isArray(value) ? (value as Json) : {}
-}
-
-function list(value: unknown): readonly unknown[] {
-  return Array.isArray(value) ? value : []
-}
-
-function text(value: unknown, fallback = ""): string {
-  return typeof value === "string" ? value.replace(/<[^<>]*>/g, "").slice(0, 500) : fallback
-}
-
-function whole(value: unknown): number {
-  const number = typeof value === "string" ? Number(value) : value
-  return typeof number === "number" && Number.isFinite(number) && number >= 0 ? Math.floor(number) : 0
-}
-
-function iso(value: unknown): string {
-  const at = typeof value === "number" ? new Date(value * 1000) : new Date(String(value))
-  if (Number.isNaN(at.getTime())) throw new Error("time")
-  return at.toISOString()
-}
-
-function link(value: unknown): string {
-  const url = new URL(String(value))
-  if (url.protocol !== "https:") throw new Error("link")
-  return url.href
-}
 
 function weekStart(now: number): number {
   const day = new Date(now)
   return Date.UTC(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate() - ((day.getUTCDay() + 6) % 7))
 }
 
-async function asked(
-  desk: SourceDesk,
-  url: string,
-  init: RequestInit = {},
-): Promise<{ json: unknown; headers: Headers }> {
-  const response = await desk.fetch(url, { ...init, redirect: "error", signal: AbortSignal.timeout(desk.wait) })
-  if (!response.ok) {
-    await response.body?.cancel()
-    throw new Error(String(response.status))
-  }
-  return { json: await response.json(), headers: response.headers }
-}
-
-function kept<Data>(
-  desk: SourceDesk,
-  key: string,
-  settings: readonly string[] | undefined,
-  read: () => Promise<{ readonly data: Data; readonly link?: string }>,
-): Promise<AdminSource<Data>> {
-  if (settings !== undefined) return Promise.resolve({ state: "off", settings: [...settings] })
-  const now = desk.now()
-  const found = desk.kept.get(key)
-  if (found !== undefined && now - found.at < keptFor) return found.answer as Promise<AdminSource<Data>>
-  const answer: Promise<AdminSource<Data>> = read().then(
-    (live) => ({ state: "live", ...live }),
-    () => {
-      if (desk.kept.get(key)?.answer === answer) desk.kept.delete(key)
-      return { state: "unreachable" }
-    },
-  )
-  desk.kept.set(key, { at: now, answer })
-  return answer
-}
-
 const sentryNames = ["SENTRY_READ_TOKEN", "SENTRY_ORG", "SENTRY_PROJECTS"]
-const posthogNames = ["POSTHOG_READ_KEY", "POSTHOG_PROJECT_ID"]
-const githubNames = ["GITHUB_REPO"]
+export const posthogNames = ["POSTHOG_READ_KEY", "POSTHOG_PROJECT_ID"]
+export const githubNames = ["GITHUB_REPO"]
 const intercomNames = ["INTERCOM_ACCESS_TOKEN"]
+const linearNames = [
+  "LINEAR_API_KEY",
+  "LINEAR_TEAM_ID",
+  "LINEAR_TRIAGE_STATE_ID",
+  "LINEAR_FEEDBACK_LABEL_ID",
+  "LINEAR_AGENT_LABEL_ID",
+]
 
-async function sentryIssues(desk: SourceDesk, query: string): Promise<{ data: AdminSentryIssues; link: string }> {
+type SentryIssue = Omit<AdminSentryIssues["issues"][number], "fresh"> & { readonly first: string }
+
+async function readSentry(desk: SourceDesk, query: string): Promise<{ data: SentryIssue[]; link: string }> {
   const sentry = desk.settings.sentry
   if (sentry === undefined) throw new Error("off")
   const found = await Promise.all(
@@ -113,39 +54,56 @@ async function sentryIssues(desk: SourceDesk, query: string): Promise<{ data: Ad
       url.searchParams.set("query", query)
       url.searchParams.set("limit", "100")
       const { json } = await asked(desk, url.href, { headers: { authorization: `Bearer ${sentry.token}` } })
-      return list(json).map((raw) => ({ raw: record(raw), project }))
+      return rows(json).map((raw) => ({ raw: record(raw), project }))
     }),
   )
-  const now = desk.now()
   const issues = found
     .flat()
     .map(({ raw, project }) => ({
-      title: text(raw.title, "Untitled issue"),
-      where: text(raw.culprit),
+      title: shownWords(raw.title, "Untitled issue"),
+      where: shownWords(raw.culprit),
       project: text(record(raw.project).slug, project).slice(0, 120),
       events: whole(raw.count),
       people: whole(raw.userCount),
+      first: iso(raw.firstSeen),
       seen: iso(raw.lastSeen),
-      fresh: now - new Date(iso(raw.firstSeen)).getTime() <= fresh,
       link: link(raw.permalink),
     }))
     .sort((a, b) => b.events - a.events)
   const page = new URL(`https://${encodeURIComponent(sentry.org)}.sentry.io/issues/`)
   page.searchParams.set("query", query)
-  return { data: { unresolved: issues.length, issues: issues.slice(0, shown) }, link: page.href }
+  return { data: issues, link: page.href }
+}
+
+export function sentryIssues(desk: SourceDesk, email?: string): Promise<AdminSource<SentryIssue[]>> {
+  const settings = desk.settings.sentry ? undefined : sentryNames
+  return email === undefined
+    ? kept(desk, "sentry", settings, () => readSentry(desk, "is:unresolved"))
+    : kept(desk, `sentry:${email}`, settings, () => readSentry(desk, `is:unresolved user.email:${email}`))
+}
+
+async function busiest(
+  desk: SourceDesk,
+  asking: Promise<AdminSource<SentryIssue[]>>,
+): Promise<AdminSource<AdminSentryIssues>> {
+  const answer = await asking
+  if (answer.state !== "live") return answer
+  const now = desk.now()
+  const issues = answer.data
+    .slice(0, shown)
+    .map(({ first, ...issue }) => ({ ...issue, fresh: now - Date.parse(first) <= fresh }))
+  return { ...answer, data: { unresolved: answer.data.length, issues } }
 }
 
 export function sentryOverview(desk: SourceDesk): Promise<AdminSource<AdminSentryIssues>> {
-  return kept(desk, "sentry", desk.settings.sentry ? undefined : sentryNames, () => sentryIssues(desk, "is:unresolved"))
+  return busiest(desk, sentryIssues(desk))
 }
 
 export function sentryPerson(desk: SourceDesk, email: string): Promise<AdminSource<AdminSentryIssues>> {
-  return kept(desk, `sentry:${email}`, desk.settings.sentry ? undefined : sentryNames, () =>
-    sentryIssues(desk, `is:unresolved user.email:${email}`),
-  )
+  return busiest(desk, sentryIssues(desk, email))
 }
 
-async function hogql(desk: SourceDesk, query: string, values: Json): Promise<readonly (readonly unknown[])[]> {
+export async function hogql(desk: SourceDesk, query: string, values: Json): Promise<readonly (readonly unknown[])[]> {
   const posthog = desk.settings.posthog
   if (posthog === undefined) throw new Error("off")
   const { json } = await asked(desk, `${posthog.host}/api/projects/${posthog.project}/query/`, {
@@ -153,7 +111,7 @@ async function hogql(desk: SourceDesk, query: string, values: Json): Promise<rea
     headers: { authorization: `Bearer ${posthog.key}`, "content-type": "application/json" },
     body: JSON.stringify({ query: { kind: "HogQLQuery", query, values } }),
   })
-  return list(record(json).results).map((row) => list(row))
+  return rows(record(json).results).map((row) => rows(row))
 }
 
 const teamOut = "and toString(properties.internal) != 'true'"
@@ -227,27 +185,32 @@ export function posthogPerson(
   })
 }
 
+export async function askGithub(desk: SourceDesk, route: string): Promise<unknown> {
+  const github = desk.settings.github
+  if (github === undefined) throw new Error("off")
+  const { json } = await asked(desk, `https://api.github.com/repos/${github.repo}/${route}`, {
+    headers: {
+      accept: "application/vnd.github+json",
+      "user-agent": "airdesign-admin",
+      ...(github.token === undefined ? {} : { authorization: `Bearer ${github.token}` }),
+    },
+  })
+  return json
+}
+
 export function githubOverview(desk: SourceDesk): Promise<AdminSource<AdminShipping>> {
   const github = desk.settings.github
   return kept(desk, "github", github ? undefined : githubNames, async () => {
     const repo = github?.repo ?? ""
-    const headers = {
-      accept: "application/vnd.github+json",
-      "user-agent": "airdesign-admin",
-      ...(github?.token === undefined ? {} : { authorization: `Bearer ${github.token}` }),
-    }
-    const api = `https://api.github.com/repos/${repo}`
     const [deployments, runs] = await Promise.all([
-      asked(desk, `${api}/deployments?per_page=1`, { headers }),
-      asked(desk, `${api}/actions/workflows/ci.yml/runs?branch=main&status=completed&per_page=10`, { headers }),
+      askGithub(desk, "deployments?per_page=1"),
+      askGithub(desk, "actions/workflows/ci.yml/runs?branch=main&status=completed&per_page=10"),
     ])
-    const last = record(list(deployments.json)[0])
+    const last = record(rows(deployments)[0])
     const statuses =
-      last.id === undefined
-        ? []
-        : list((await asked(desk, `${api}/deployments/${String(last.id)}/statuses?per_page=1`, { headers })).json)
+      last.id === undefined ? [] : rows(await askGithub(desk, `deployments/${String(last.id)}/statuses?per_page=1`))
     const state = record(statuses[0]).state
-    const finished = list(record(runs.json).workflow_runs).map(record)
+    const finished = rows(record(runs).workflow_runs).map(record)
     return {
       data: {
         deploy:
@@ -302,16 +265,17 @@ async function conversations(desk: SourceDesk, query: Json): Promise<{ data: Adm
     }),
   ])
   const body = record(found.json)
-  const rows = list(body.conversations).map(record)
   const opened = inbox.endsWith("/inbox")
   return {
     data: {
       open: whole(body.total_count),
-      conversations: rows.map((row) => ({
-        at: iso(row.updated_at),
-        title: text(row.title) || text(record(row.source).subject) || "Conversation",
-        link: link(opened ? `${inbox}/conversation/${encodeURIComponent(text(row.id))}` : inbox),
-      })),
+      conversations: rows(body.conversations)
+        .map(record)
+        .map((row) => ({
+          at: iso(row.updated_at),
+          title: text(row.title) || text(record(row.source).subject) || "Conversation",
+          link: link(opened ? `${inbox}/conversation/${encodeURIComponent(text(row.id))}` : inbox),
+        })),
     },
     link: inbox,
   }
@@ -330,7 +294,7 @@ export function intercomPerson(desk: SourceDesk, email: string): Promise<AdminSo
       headers: intercomHeaders(desk),
       body: JSON.stringify({ query: { field: "email", operator: "=", value: email } }),
     })
-    const contact = text(record(list(record(contacts.json).data)[0]).id)
+    const contact = text(record(rows(record(contacts.json).data)[0]).id)
     if (contact.length === 0) return { data: { open: 0, conversations: [] }, link: await intercomInbox(desk) }
     return conversations(desk, {
       operator: "AND",
@@ -345,17 +309,29 @@ export function intercomPerson(desk: SourceDesk, email: string): Promise<AdminSo
 const linearIssues =
   "query FeedbackLinks($ids: [ID!]) { issues(filter: { id: { in: $ids } }, first: 50) { nodes { id url } } }"
 
+async function askLinear(desk: SourceDesk, query: string, variables: Json = {}): Promise<Json> {
+  const { json } = await asked(desk, "https://api.linear.app/graphql", {
+    method: "POST",
+    headers: { authorization: desk.settings.linear ?? "", "content-type": "application/json" },
+    body: JSON.stringify({ query, variables }),
+  })
+  return record(record(json).data)
+}
+
+export function linearAnswers(desk: SourceDesk): Promise<AdminSource<object>> {
+  return kept(desk, "linear", desk.settings.linear === undefined ? linearNames : undefined, async () => {
+    const { viewer } = await askLinear(desk, "query Answers { viewer { id } }")
+    if (typeof record(viewer).id !== "string") throw new Error("viewer")
+    return { data: {} }
+  })
+}
+
 export async function linearLinks(desk: SourceDesk, ids: readonly string[]): Promise<ReadonlyMap<string, string>> {
-  const key = desk.settings.linear
-  if (key === undefined || ids.length === 0) return new Map()
+  if (desk.settings.linear === undefined || ids.length === 0) return new Map()
   const sorted = [...new Set(ids)].sort()
   const answer = await kept(desk, `linear:${sorted.join(",")}`, undefined, async () => {
-    const { json } = await asked(desk, "https://api.linear.app/graphql", {
-      method: "POST",
-      headers: { authorization: key, "content-type": "application/json" },
-      body: JSON.stringify({ query: linearIssues, variables: { ids: sorted } }),
-    })
-    const nodes = list(record(record(record(json).data).issues).nodes)
+    const { issues } = await askLinear(desk, linearIssues, { ids: sorted })
+    const nodes = rows(record(issues).nodes)
     return {
       data: nodes.flatMap((node): [string, string][] => {
         const issue = record(node)

@@ -1,6 +1,7 @@
-import type { AdminOverviewServices, AdminPersonServices } from "@airdesign/catalog"
+import type { AdminHealthServices, AdminOverviewServices, AdminPersonServices } from "@airdesign/catalog"
 import { useEffect, useEffectEvent, useState } from "react"
 import type { AdminLoader } from "./admin-load"
+import type { HealthServices } from "./admin-health"
 import type { AdminService, IssueLinks, OverviewServices, PersonServices } from "./admin-services"
 
 type Settled<Data> = { readonly key: string; readonly data: Data | undefined }
@@ -40,15 +41,13 @@ export function useAnswer<Data extends object>(
   }
 }
 
-type Source = { readonly state: "live" | "off" | "unreachable" }
-
-function served<Data extends Source>(answer: Answer<Data>): AdminService<Data | { readonly state: "unreachable" }> {
+function served<Data extends object>(answer: Answer<Data>): AdminService<Data> {
   const { state, again } = answer
   const source =
     state === "loading"
       ? ({ state: "waiting" } as const)
       : state === "failed"
-        ? ({ state: "unreachable" } as const)
+        ? ({ state: "unanswered" } as const)
         : state
   return { source, again }
 }
@@ -75,6 +74,20 @@ export function useOverviewServices(load: AdminLoader, hideTeam: boolean, feedba
     github: served(useAnswer("github", () => load.service("github", hideTeam), true)),
     intercom: served(useAnswer("intercom", () => load.service("intercom", hideTeam), true)),
     links: linked(useAnswer(issuesIn(feedback), () => load.service("linear", hideTeam), true)),
+  }
+}
+
+export function useHealthServices(load: AdminLoader, shown: boolean): HealthServices {
+  const key = shown ? "health" : null
+  function ask<Name extends keyof AdminHealthServices>(name: Name) {
+    return () => load.healthService(name)
+  }
+  return {
+    sentry: served(useAnswer(key, ask("sentry"), false)),
+    posthog: served(useAnswer(key, ask("posthog"), false)),
+    github: served(useAnswer(key, ask("github"), false)),
+    intercom: served(useAnswer(key, ask("intercom"), false)),
+    linear: served(useAnswer(key, ask("linear"), false)),
   }
 }
 

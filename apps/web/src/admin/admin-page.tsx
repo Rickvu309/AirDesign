@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react"
 import { useAccountProfile } from "@/account/account-profile"
-import { useAnswer, useOverviewServices, usePersonServices } from "./admin-answers"
+import { useAnswer, useHealthServices, useOverviewServices, usePersonServices } from "./admin-answers"
 import { adminLoader, type AdminLoader } from "./admin-load"
 import { adminRoute } from "./admin-nav"
 import { AdminView, type AdminPageData } from "./admin-view"
@@ -26,22 +26,30 @@ export function AdminPage({
   const email = route?.view === "person" ? route.email : null
   const people = useAnswer(route?.view === "people" ? String(hideTeam) : null, () => load.people(hideTeam), true)
   const person = useAnswer(email, () => load.person(hideTeam, email ?? ""), false)
+  const health = useAnswer(route?.view === "health" ? "health" : null, () => load.health(), false)
+  const healthServices = useHealthServices(load, route?.view === "health")
   const overview = useAnswer(String(hideTeam), () => load.overview(hideTeam), true)
   const personServices = usePersonServices(load, hideTeam, email, person.last?.feedback)
   const services = useOverviewServices(load, hideTeam, overview.last?.feedback)
   if (route === undefined) return notFound
-  const asked = route.view === "overview" ? overview : route.view === "people" ? people : person
-  if ([overview, people, person].every((answer) => answer.last === undefined))
+  const asked = { overview, people, person, health }[route.view]
+  if ([overview, people, person, health].every((answer) => answer.last === undefined))
     return overview.state === "loading" || asked.state === "loading" ? null : notFound
   const page: AdminPageData =
     route.view === "overview"
       ? { view: "overview", overview: overview.state }
       : route.view === "people"
         ? { view: "people", people: people.state }
-        : { view: "person", person: person.state, services: personServices }
+        : route.view === "health"
+          ? { view: "health", health: health.state, services: healthServices }
+          : { view: "person", person: person.state, services: personServices }
   return (
     <AdminView
       people={overview.last?.people}
+      database={{
+        state: overview.state === "loading" ? "waiting" : overview.state === "failed" ? "unanswered" : "live",
+        again: overview.again,
+      }}
       services={services}
       page={page}
       again={asked.again}

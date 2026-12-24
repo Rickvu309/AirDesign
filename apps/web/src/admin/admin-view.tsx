@@ -1,4 +1,4 @@
-import { type AdminOverview, type AdminPeople, type AdminPersonView } from "@airdesign/catalog"
+import { type AdminHealth, type AdminOverview, type AdminPeople, type AdminPersonView } from "@airdesign/catalog"
 import { Button } from "@/components/ui/button"
 import { PageToaster } from "@/components/ui/page-notice"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -6,6 +6,7 @@ import { adminCopy } from "@/copy/admin-copy"
 import { AdminFrame } from "./admin-frame"
 import type { AdminCreditDesk } from "./admin-load"
 import { adminText, type AdminNavigate } from "./admin-nav"
+import { AdminHealthView, type Database, type HealthServices } from "./admin-health"
 import { AdminOverviewView } from "./admin-overview"
 import { AdminPeopleView } from "./admin-people"
 import { AdminPersonPage } from "./admin-person"
@@ -16,6 +17,7 @@ type Asked<Data> = Data | "loading" | "failed"
 export type AdminPageData =
   | { readonly view: "overview"; readonly overview: Asked<AdminOverview> }
   | { readonly view: "people"; readonly people: Asked<AdminPeople> }
+  | { readonly view: "health"; readonly health: Asked<AdminHealth>; readonly services: HealthServices }
   | { readonly view: "person"; readonly person: Asked<AdminPersonView>; readonly services: PersonServices }
 
 function Waiting() {
@@ -42,6 +44,7 @@ function Failed({ again }: { again: () => void }) {
 
 export function AdminView({
   people,
+  database,
   services,
   page,
   again,
@@ -52,6 +55,7 @@ export function AdminView({
   desk,
 }: {
   people: number | undefined
+  database: Database
   services: OverviewServices
   page: AdminPageData
   again: () => void
@@ -65,9 +69,10 @@ export function AdminView({
   return (
     <AdminFrame
       people={people}
+      database={database.state}
       services={services}
       viewer={viewer}
-      active={page.view === "overview" ? "overview" : "people"}
+      active={page.view === "person" ? "people" : page.view}
       navigate={navigate}
     >
       {page.view === "overview" ? (
@@ -85,6 +90,14 @@ export function AdminView({
           <Failed again={again} />
         ) : (
           <AdminPeopleView data={page.people} {...team} navigate={navigate} />
+        )
+      ) : page.view === "health" ? (
+        page.health === "loading" ? (
+          <Waiting />
+        ) : page.health === "failed" ? (
+          <Failed again={again} />
+        ) : (
+          <AdminHealthView data={page.health} services={page.services} database={database} />
         )
       ) : page.person === "loading" ? (
         <Waiting />

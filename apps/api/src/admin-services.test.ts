@@ -1,7 +1,10 @@
 import {
+  adminHealthServices,
   adminRoutes,
   adminServiceRoute,
   readAdminOverview,
+  readAdminHealth,
+  readHealthService,
   readOverviewService,
   readPersonService,
 } from "@airdesign/catalog"
@@ -16,6 +19,7 @@ import { DeckListen, openPool, type Mail } from "./index.js"
 const now = Date.UTC(2026, 10, 11, 12)
 const issue = "8f1c2a8e-5b8c-4b51-a4e1-2f1d0e9b7c11"
 const linearLink = "https://linear.app/team/issue/FB-12/chart"
+const commit = "3e75676211e05486d6d4ff627b78749d2a2d0bdc"
 const admin = "ana@example.com"
 const person = "bo@example.com"
 
@@ -35,8 +39,8 @@ const options: AdminOptions = {
     asked.push(hostname)
     if (down.has(hostname)) return new Response(null, { status: 500 })
     if (hostname === "api.linear.app")
-      return Response.json({ data: { issues: { nodes: [{ id: issue, url: linearLink }] } } })
-    if (hostname === "us.posthog.com") return Response.json({ results: [] })
+      return Response.json({ data: { viewer: { id: "ana" }, issues: { nodes: [{ id: issue, url: linearLink }] } } })
+    if (hostname === "us.posthog.com") return Response.json({ results: [[0, 0, 0]] })
     return Response.json(pathname.endsWith("/runs") ? { workflow_runs: [] } : [])
   },
 }
@@ -66,6 +70,7 @@ beforeAll(async () => {
       mails.push(mail)
     },
     admin: options,
+    commit,
   })
   base = served.base
   close = async () => {
@@ -106,7 +111,11 @@ it("answers the overview, the people and a person without asking any service", a
 it("asks only the service it was asked for, and says when that one cannot be reached", async () => {
   down.add("api.github.com")
   const github = await service({ service: "github" })
-  expect(readOverviewService("github", github.json)).toEqual({ state: "unreachable" })
+  expect(readOverviewService("github", github.json)).toEqual({
+    state: "unreachable",
+    reason: "down",
+    worked: null,
+  })
   expect(new Set(asked)).toEqual(new Set(["api.github.com"]))
   down.clear()
   expect(readOverviewService("github", (await service({ service: "github" })).json)).toMatchObject({ state: "live" })
@@ -125,12 +134,34 @@ it("answers one person's services and the Linear links of their feedback", async
   })
 })
 
+it("answers the running version at once and each service's health on its own", async () => {
+  const health = await post(adminRoutes.health.path, {})
+  expect(readAdminHealth(health.json)).toMatchObject({ commit, started: new Date(now).toISOString() })
+  expect(asked).toEqual([])
+  const linear = await post(adminServiceRoute.path, { service: "linear", view: "health" })
+  expect(readHealthService("linear", linear.json)).toMatchObject({ state: "live" })
+  expect(asked).toEqual(["api.linear.app"])
+})
+
+it("gives an admin's agent the page's version and every service's health", async () => {
+  const desk = openAdminDesk(options, () => now, commit)
+  const answer = await adminAgent(pools, desk)(admin)?.admin({ view: "health", hideTeam: true })
+  const page = readAdminHealth((await post(adminRoutes.health.path, {})).json)
+  const services: Record<string, unknown> = {}
+  for (const name of adminHealthServices)
+    services[name] = (await post(adminServiceRoute.path, { service: name, view: "health" })).json
+  expect(answer).toEqual({ ...page, ...services })
+})
+
 it("answers everyone who is not an admin, and an unknown person, what an unknown address answers", async () => {
   const shape = ({ status, text }: { status: number; text: string }) => ({ status, text })
   const missing = shape(await post("/admin/data/nothing-here", { hideTeam: true }))
   expect(missing.status).toBe(404)
   for (const name of ["sentry", "posthog", "github", "intercom", "linear"])
     expect(shape(await service({ service: name }, person))).toEqual(missing)
+  for (const name of adminHealthServices)
+    expect(shape(await post(adminServiceRoute.path, { service: name, view: "health" }, person))).toEqual(missing)
+  expect(shape(await post(adminRoutes.health.path, {}, person))).toEqual(missing)
   expect(shape(await service({ service: "sentry", email: "nobody@example.com" }))).toEqual(missing)
   expect(asked).toEqual([])
 })

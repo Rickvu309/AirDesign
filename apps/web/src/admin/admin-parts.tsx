@@ -39,7 +39,7 @@ export function AdminPanel({
 }: {
   title: string
   count?: string | undefined
-  tag: string
+  tag?: string
   link?: string | undefined
   action?: ReactNode
   steady?: boolean
@@ -60,7 +60,7 @@ export function AdminPanel({
         {count === undefined ? null : <AdminTag>{count}</AdminTag>}
         <div className="ms-auto flex items-center gap-2">
           {link === undefined ? null : <AdminLink href={link}>{adminCopy.open}</AdminLink>}
-          <AdminTag>{tag}</AdminTag>
+          {tag === undefined ? null : <AdminTag>{tag}</AdminTag>}
           {action}
         </div>
       </header>
@@ -73,7 +73,7 @@ export function AdminQuiet({ children }: { children: ReactNode }) {
   return <p className={adminText.dense}>{children}</p>
 }
 
-export function AdminTile({ label, value, note }: { label: string; value: ReactNode; note?: ReactNode }) {
+export function AdminTile({ label, value, note }: { label: ReactNode; value: ReactNode; note?: ReactNode }) {
   return (
     <div className="min-w-0 rounded-[var(--shape-card)] border border-line bg-background px-5 py-4">
       <div className={adminText.dense}>{label}</div>

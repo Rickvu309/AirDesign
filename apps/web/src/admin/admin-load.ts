@@ -2,13 +2,17 @@ import {
   adminCreditRoutes,
   adminRoutes,
   readAdminCredits,
+  readAdminHealth,
   readAdminOverview,
   readAdminPeople,
   readAdminPerson,
+  readHealthService,
   readOverviewService,
   readPersonService,
   adminServiceRoute,
   type AdminCredits,
+  type AdminHealth,
+  type AdminHealthServices,
   type AdminOverview,
   type AdminOverviewServices,
   type AdminPeople,
@@ -36,6 +40,10 @@ export type AdminLoader = AdminCreditDesk & {
   readonly overview: (hideTeam: boolean) => Promise<AdminOverview | undefined>
   readonly people: (hideTeam: boolean) => Promise<AdminPeople | undefined>
   readonly person: (hideTeam: boolean, email: string) => Promise<AdminPersonView | undefined>
+  readonly health: () => Promise<AdminHealth | undefined>
+  readonly healthService: <Name extends keyof AdminHealthServices>(
+    service: Name,
+  ) => Promise<AdminHealthServices[Name] | undefined>
   readonly service: <Name extends keyof AdminOverviewServices>(
     service: Name,
     hideTeam: boolean,
@@ -99,6 +107,9 @@ export function adminLoader(send: typeof fetch = fetch, random: () => number = M
     overview: (hideTeam) => post(adminRoutes.overview.path, { hideTeam }, readAdminOverview, send),
     people: (hideTeam) => post(adminRoutes.people.path, { hideTeam }, readAdminPeople, send),
     person: (hideTeam, email) => post(adminRoutes.person.path, { hideTeam, email }, readAdminPerson, send),
+    health: () => post(adminRoutes.health.path, {}, readAdminHealth, send),
+    healthService: (service) =>
+      post(adminServiceRoute.path, { service, view: "health" }, (raw) => readHealthService(service, raw), send),
     service: (service, hideTeam) =>
       post(adminServiceRoute.path, { service, hideTeam }, (raw) => readOverviewService(service, raw), send),
     personService: (service, hideTeam, email) =>

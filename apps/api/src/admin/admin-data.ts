@@ -1,4 +1,5 @@
 import type { AdminActivity, AdminOverview, AdminPeople, AdminPerson, AdminPersonView } from "@airdesign/catalog"
+import { buildStamp } from "@airdesign/catalog"
 import { allowance } from "@airdesign/usage"
 
 import { smokeEmail } from "../account/account.js"
@@ -10,7 +11,7 @@ import { adminCredits } from "../usage/credit-grants.js"
 import { spentSince, weekSpends } from "../usage/usage-counts.js"
 import type { Sql } from "../platform/pool.js"
 import type { AdminSettings } from "../platform/start-settings.js"
-import { type AdminFetch, type SourceDesk } from "./admin-sources.js"
+import type { AdminFetch, SourceDesk } from "./admin-ask.js"
 import { clipped, needsYou, needWindows } from "./admin-needs.js"
 
 export type AdminOptions = {
@@ -27,6 +28,8 @@ export type AdminDesk = SourceDesk & {
   readonly team: ReadonlySet<string>
   readonly userSecret: string | undefined
   readonly allowance: number
+  readonly commit: string | undefined
+  readonly started: number
 }
 
 export type AdminDeps = {
@@ -42,7 +45,16 @@ const week = 7 * day
 const shownWeeks = 6
 const activityDays = 30
 
-export function openAdminDesk(options: AdminOptions | undefined, now: () => number): AdminDesk | undefined {
+function knownCommit(commit: string | undefined): string | undefined {
+  const built = buildStamp(commit).commit
+  return built === "unknown" ? undefined : built
+}
+
+export function openAdminDesk(
+  options: AdminOptions | undefined,
+  now: () => number,
+  commit?: string,
+): AdminDesk | undefined {
   if (options === undefined || options.settings.emails.length === 0) return undefined
   const cap = options.allowance
   return {
@@ -51,10 +63,13 @@ export function openAdminDesk(options: AdminOptions | undefined, now: () => numb
     now,
     wait: options.wait ?? 3_000,
     kept: new Map(),
+    worked: new Map(),
     admins: new Set(options.settings.emails.map((email) => email.toLowerCase())),
     team: new Set([...options.team, smokeEmail].map((email) => email.trim().toLowerCase())),
     userSecret: options.userSecret,
     allowance: cap !== undefined && Number.isFinite(cap) && cap >= 0 ? Math.floor(cap) : allowance,
+    commit: knownCommit(commit),
+    started: now(),
   }
 }
 

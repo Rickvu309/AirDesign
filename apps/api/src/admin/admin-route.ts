@@ -2,6 +2,7 @@ import { adminRoutes, adminServiceRoute } from "@airdesign/catalog"
 
 import { adminCreditRouteList } from "./admin-credit-route.js"
 import { adminOverview, adminPeople, adminPerson, isAdmin, type AdminDeps } from "./admin-data.js"
+import { adminHealth } from "./admin-health.js"
 import { adminService } from "./admin-services.js"
 import { viewerOf, type AdminHttp, type AdminVisit } from "./admin-viewer.js"
 
@@ -50,6 +51,7 @@ export function adminRouteList<Visit extends AdminVisit>(http: AdminHttp<Visit>)
     view(adminRoutes.overview, adminOverview),
     view(adminRoutes.people, adminPeople),
     view(adminRoutes.person, adminPerson),
+    view(adminRoutes.health, adminHealth),
     view(adminServiceRoute, adminService),
     ...adminCreditRouteList(http),
   ]

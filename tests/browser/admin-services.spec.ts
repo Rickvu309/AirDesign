@@ -8,8 +8,16 @@ import {
   sampleServicesOff,
   sampleServicesUnreachable,
 } from "../../apps/web/src/admin/admin-sample.ts"
+import {
+  sampleHealth,
+  sampleHealthServices,
+  sampleHealthServicesOff,
+  sampleHealthServicesTrouble,
+} from "../../apps/web/src/admin/admin-health-sample.ts"
+import type { HealthServices } from "../../apps/web/src/admin/admin-health.tsx"
 import type { OverviewServices, PersonServices } from "../../apps/web/src/admin/admin-services.tsx"
 import { adminCopy } from "../../apps/web/src/copy/admin-copy.ts"
+import { adminHealthCopy } from "../../apps/web/src/copy/admin-health-copy.ts"
 import { productCopy } from "../../apps/web/src/copy/product-copy.ts"
 import { test } from "./deck-test"
 import { heldReply } from "./held-reply"
@@ -93,6 +101,36 @@ const sizes = {
   phone: { width: 390, height: 844 },
 }
 
+const health: { readonly [name: string]: HealthServices } = {
+  "a healthy answer": sampleHealthServices,
+  "a troubled answer": sampleHealthServicesTrouble,
+  "nothing connected": sampleHealthServicesOff,
+}
+
+for (const [size, viewport] of Object.entries(sizes))
+  for (const [name, services] of Object.entries(health))
+    test(`the Health page holds still while ${name} arrives on a ${size} screen`, async ({ page }) => {
+      await page.setViewportSize(viewport)
+      const held = heldReply()
+      await page.route("**/admin/data/**", async (route) => {
+        const path = new URL(route.request().url()).pathname
+        const { service, view } = route.request().postDataJSON() as { service: keyof HealthServices; view?: string }
+        if (path.endsWith("/overview")) return route.fulfill({ json: sampleOverview })
+        if (path.endsWith("/health")) return route.fulfill({ json: sampleHealth })
+        if (view !== "health") return route.fulfill({ json: answersOf(sampleServices)[service] as object })
+        await held.promise
+        return route.fulfill({ json: services[service].source })
+      })
+      await page.goto("/admin/health")
+      await expect(page.getByText(adminHealthCopy.checking).first()).toBeVisible()
+      const above = async () =>
+        (await places(page)).filter((each) => !each.includes(adminHealthCopy.services) && !each.includes("SECTION"))
+      const before = await above()
+      held.release()
+      await expect(page.getByText(adminHealthCopy.checking)).toHaveCount(0)
+      expect(await above()).toEqual(before)
+    })
+
 for (const [size, viewport] of Object.entries(sizes)) {
   for (const [name, services] of Object.entries(states))
     test(`the overview's numbers show first and ${name} moves nothing on a ${size} screen`, async ({ page }) => {
@@ -135,7 +173,7 @@ test("people open while the overview is still asked", async ({ page }) => {
   await expect(page.getByRole("link", { name: "People 11" })).toBeVisible()
 })
 
-for (const path of ["/admin", "/admin/people", "/admin/people/ana%40example.com"])
+for (const path of ["/admin", "/admin/people", "/admin/people/ana%40example.com", "/admin/health"])
   test(`someone who is not an admin sees only the not-found page at ${path}`, async ({ page }) => {
     const held = heldReply()
     const frames: string[] = []

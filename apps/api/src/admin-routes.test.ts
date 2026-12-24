@@ -165,12 +165,17 @@ afterAll(async () => {
   await admin.end()
 })
 
+function bodyFor(path: string) {
+  if (path === adminRoutes.health.path) return {}
+  return path === adminRoutes.person.path ? { hideTeam: false, email: "bo@example.com" } : { hideTeam: false }
+}
+
 describe("the admin gate", () => {
   const unknown = "/admin/data/nothing-here"
 
   it("answers everyone who is not an admin exactly what an unknown address answers", async () => {
     for (const route of Object.values(adminRoutes)) {
-      const body = route.path.endsWith("person") ? { hideTeam: false, email: "bo@example.com" } : { hideTeam: false }
+      const body = bodyFor(route.path)
       const cases = [
         [bases.unset, cookies["ana@example.com"]],
         [bases.empty, cookies["ana@example.com"]],
@@ -206,7 +211,7 @@ describe("the admin gate", () => {
 
   it("opens each view to an admin, unstored", async () => {
     for (const route of Object.values(adminRoutes)) {
-      const body = route.path.endsWith("person") ? { hideTeam: false, email: "bo@example.com" } : { hideTeam: false }
+      const body = bodyFor(route.path)
       const reply = await post(bases.open, route.path, body, cookies["ana@example.com"])
       expect(reply.status).toBe(200)
       expect(reply.headers["cache-control"]).toBe("no-store")

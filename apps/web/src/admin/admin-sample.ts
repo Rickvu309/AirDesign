@@ -214,9 +214,9 @@ export const sampleServicesOff: OverviewServices = {
 
 export const sampleServicesUnreachable: OverviewServices = {
   ...sampleServices,
-  sentry: served({ state: "unreachable" }),
-  posthog: served({ state: "unreachable" }),
-  github: served({ state: "unreachable" }),
+  sentry: served({ state: "unreachable", reason: "refused", worked: "2026-12-23T01:10:00Z" }),
+  posthog: served({ state: "unreachable", reason: "slow", worked: "2026-12-23T01:10:00Z" }),
+  github: served({ state: "unreachable", reason: "unexpected", worked: "2026-12-23T01:10:00Z" }),
   intercom: served({
     state: "live",
     data: {
@@ -312,9 +312,9 @@ export const samplePersonQuiet: AdminPersonView = {
 }
 
 export const samplePersonServicesQuiet: PersonServices = {
-  sentry: served({ state: "unreachable" }),
+  sentry: served({ state: "unreachable", reason: "down", worked: "2026-12-23T01:10:00Z" }),
   posthog: served({ state: "off", settings: ["POSTHOG_READ_KEY", "POSTHOG_PROJECT_ID"] }),
-  intercom: served({ state: "unreachable" }),
+  intercom: served({ state: "unreachable", reason: "limited", worked: "2026-12-23T01:10:00Z" }),
   links: new Map(),
 }
 

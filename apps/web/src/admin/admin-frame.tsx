@@ -1,31 +1,18 @@
 import { adminPaths, adminSources } from "@airdesign/catalog"
-import { LayoutGrid, Users } from "lucide-react"
+import { Activity, LayoutGrid, Users } from "lucide-react"
 import type { ReactNode } from "react"
 import { AirdesignMark } from "@/components/ui/airdesign-mark"
 import { adminCopy } from "@/copy/admin-copy"
+import { adminHealthCopy } from "@/copy/admin-health-copy"
 import { cn } from "@/lib/class-names"
+import type { Database } from "./admin-health"
 import { followLink, type AdminNavigate } from "./admin-nav"
 import { AdminAvatar } from "./admin-parts"
-import type { OverviewServices } from "./admin-services"
-
-type SourceState = "live" | "off" | "unreachable" | "waiting"
-
-const stateWords: Record<SourceState, string> = {
-  live: adminCopy.live,
-  off: adminCopy.off,
-  unreachable: adminCopy.unreachable,
-  waiting: adminCopy.checking,
-}
-
-const stateDot: Record<SourceState, string> = {
-  live: "bg-positive",
-  off: "border border-faint",
-  unreachable: "bg-negative",
-  waiting: "bg-faint/50",
-}
+import { sourceDot, sourceWords, type OverviewServices } from "./admin-services"
 
 export function AdminFrame({
   people,
+  database,
   services,
   viewer,
   active,
@@ -33,20 +20,25 @@ export function AdminFrame({
   children,
 }: {
   people: number | undefined
+  database: Database["state"]
   services: OverviewServices
   viewer: string | null
-  active: "overview" | "people"
+  active: "overview" | "people" | "health"
   navigate: AdminNavigate
   children: ReactNode
 }) {
   const follow = followLink(navigate)
-  const sources: { name: string; state: SourceState }[] = [
-    { name: adminCopy.database, state: "live" },
-    ...adminSources.map((source) => ({ name: adminCopy.sourceNames[source], state: services[source].source.state })),
+  const sources = [
+    { name: adminCopy.database, state: database, words: adminHealthCopy.states[database] },
+    ...adminSources.map((name) => {
+      const { source } = services[name]
+      return { name: adminCopy.sourceNames[name], state: source.state, words: sourceWords(source) }
+    }),
   ]
   const nav = [
     { id: "overview", href: adminPaths.overview, label: adminCopy.overview, icon: LayoutGrid, count: undefined },
     { id: "people", href: adminPaths.people, label: adminCopy.people, icon: Users, count: people },
+    { id: "health", href: adminPaths.health, label: adminHealthCopy.health, icon: Activity, count: undefined },
   ] as const
   return (
     <div className="flex min-h-dvh bg-canvas max-md:flex-col">
@@ -84,11 +76,11 @@ export function AdminFrame({
               data-source-state={source.state}
               className="flex h-7 items-center gap-2 px-2 text-[length:var(--type-dense)] leading-ui-tight"
             >
-              <span aria-hidden="true" className={cn("size-1.5 shrink-0 rounded-full", stateDot[source.state])} />
+              <span aria-hidden="true" className={cn("size-1.5 shrink-0 rounded-full", sourceDot[source.state])} />
               <span className={cn("flex-1", source.state === "live" ? "text-foreground" : "text-quiet")}>
                 {source.name}
               </span>
-              <span className="text-[length:var(--type-caption)] text-faint">{stateWords[source.state]}</span>
+              <span className="text-[length:var(--type-caption)] text-faint">{source.words}</span>
             </li>
           ))}
         </ul>
