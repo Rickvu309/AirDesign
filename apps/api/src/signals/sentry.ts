@@ -7,6 +7,7 @@ type SentrySettings = {
   readonly commit: string | undefined
 }
 
+const refusedMcpAccept = /^Not Acceptable: Client must accept /
 const processCrashes = new Set(["OnUncaughtException", "OnUnhandledRejection"])
 
 const scrubbedTrace = {
@@ -42,6 +43,7 @@ export function startSentry({ dsn, environment, commit }: SentrySettings): void 
     tracesSampleRate: environment === "production" ? 0.1 : 1,
     integrations: (defaults) => [...defaults.filter(({ name }) => !processCrashes.has(name)), scrubbedTrace],
     dataCollection: sentryCollects,
+    ignoreErrors: [refusedMcpAccept],
     beforeSend: (event) => scrubbed(event),
     beforeSendSpan: (span) => scrubbed(span),
     beforeBreadcrumb: (crumb) => (crumb.category === "console" ? null : scrubbed(crumb)),
