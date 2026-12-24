@@ -7,6 +7,7 @@ dependencies:
   - apps/web/src/components
   - apps/web/src/copy
   - apps/web/src/decks/aira-show
+  - apps/web/src/decks/files-wall
   - apps/web/src/daydream
   - apps/web/src/lib
 public:

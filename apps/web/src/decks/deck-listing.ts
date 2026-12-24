@@ -8,6 +8,7 @@ export type ListedDeck = {
   readonly trashed?: string
   readonly starred?: boolean
   readonly product?: Product
+  readonly size?: { readonly w: number; readonly h: number }
   readonly doom?: { readonly rev: number }
 }
 
@@ -37,6 +38,13 @@ export function decksMatching<Deck extends ListedDeck>(decks: readonly Deck[], q
   return wanted === "" ? [...decks] : decks.filter((deck) => plain(deck.name).includes(wanted))
 }
 
+export function matchIn(name: string, query: string): readonly [number, number] | undefined {
+  const wanted = plain(query.trim())
+  const written = plain(name)
+  const from = wanted === "" || written.length !== name.length ? -1 : written.indexOf(wanted)
+  return from < 0 ? undefined : [from, from + wanted.length]
+}
+
 export function allDecks<Deck extends ListedDeck>(decks: readonly Deck[]): Deck[] {
   return [...decks].sort(newestFirst)
 }
@@ -49,6 +57,12 @@ type Made = { readonly product?: Product }
 
 export function productOf(file: Made): Product {
   return file.product ?? "deck"
+}
+
+const startShapes = { deck: 16 / 9, page: 4 / 5 } satisfies Record<Product, number>
+
+export function shapeOf(file: Pick<ListedDeck, "product" | "size">): number {
+  return file.size === undefined ? startShapes[productOf(file)] : file.size.w / file.size.h
 }
 
 export function productsIn(files: readonly Made[]): Product[] {

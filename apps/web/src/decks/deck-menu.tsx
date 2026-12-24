@@ -11,15 +11,35 @@ type DeckMenuProps = {
   name: string
   onTrash: (pointer: boolean) => void
   onMakeTemplate?: (() => void) | undefined
+  onRename?: (() => void) | undefined
 }
 
-export function DeckMenu({ name, onTrash, onMakeTemplate }: DeckMenuProps) {
+export function DeckMenu({ name, onTrash, onMakeTemplate, onRename }: DeckMenuProps) {
+  const renames = useRef(false)
   return (
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger render={<Button variant="ghost-line" size="icon-sm" aria-label={deckActionsOf(name)} />}>
         <DeckGlyph name="more" size={16} />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-auto">
+      <DropdownMenuContent
+        align="end"
+        className="w-auto"
+        finalFocus={() => {
+          const returns = !renames.current
+          renames.current = false
+          return returns
+        }}
+      >
+        {onRename === undefined ? null : (
+          <DropdownMenuItem
+            onClick={() => {
+              renames.current = true
+              onRename()
+            }}
+          >
+            {productCopy.rename}
+          </DropdownMenuItem>
+        )}
         {onMakeTemplate === undefined ? null : (
           <DropdownMenuItem onClick={onMakeTemplate}>{templateCopy.makeTemplate}</DropdownMenuItem>
         )}
@@ -63,11 +83,11 @@ export function DeckRowMenu({
   )
 }
 
-export function DeckActions({ name, starred, onStar, onTrash, onMakeTemplate }: DeckActionProps) {
+export function DeckActions({ name, starred, onStar, onTrash, onMakeTemplate, onRename }: DeckActionProps) {
   return (
     <div className="flex items-center gap-0.5">
       <StarButton name={name} starred={starred} onClick={onStar} />
-      <DeckMenu name={name} onTrash={onTrash} onMakeTemplate={onMakeTemplate} />
+      <DeckMenu name={name} onTrash={onTrash} onMakeTemplate={onMakeTemplate} onRename={onRename} />
     </div>
   )
 }

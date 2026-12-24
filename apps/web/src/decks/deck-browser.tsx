@@ -35,7 +35,7 @@ export function DeckBrowser({
   links?: { grid: string; list: string } | undefined
   onSignOut?: (() => void) | undefined
   onNavigate?: ((path: string) => void) | undefined
-  search?: { value: string; onChange: (value: string) => void } | undefined
+  search?: { value: string; onChange: (value: string) => void; onOpen?: (() => void) | undefined } | undefined
   starred?: readonly StarredFile[] | undefined
 }) {
   return (

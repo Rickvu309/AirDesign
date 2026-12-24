@@ -50,5 +50,7 @@ export const homeCopy = {
   filter: "Show",
   filterAll: "All",
   showAllFiles: "Show all files",
+  makeFirstFile: "Make your first file",
+  renameFailed: "Couldn’t rename file",
   headlineShow: { opening: "What do you", styled: "want", closing: "to", answer: "launch?", hand: "You" },
 } as const

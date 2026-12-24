@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { allDecks, deckPath, decksMatching, recentCount, recentDecks, type ListedDeck } from "./deck-listing"
+import { allDecks, deckPath, decksMatching, matchIn, recentCount, recentDecks, type ListedDeck } from "./deck-listing"
 
 function deck(id: string, name: string, edited: string, created = "2026-01-01T00:00:00Z"): ListedDeck {
   return { deck: id, name, edited, created, product: "deck" }
@@ -74,5 +74,18 @@ describe("recentDecks", () => {
 describe("deckPath", () => {
   it("opens every deck in the Doom editor at /s", () => {
     expect(deckPath({ deck: "new" })).toBe("/s/new")
+  })
+})
+
+describe("matchIn", () => {
+  it("points at the found letters, whatever their accents and case", () => {
+    const name = "Bếp Nhà Mây menu"
+    const [from, to] = matchIn(name, " nha may ") ?? [0, 0]
+    expect(name.slice(from, to)).toBe("Nhà Mây")
+  })
+
+  it("points nowhere for a blank query or a name without the words", () => {
+    expect(matchIn("Atlas", " ")).toBeUndefined()
+    expect(matchIn("Atlas", "budget")).toBeUndefined()
   })
 })

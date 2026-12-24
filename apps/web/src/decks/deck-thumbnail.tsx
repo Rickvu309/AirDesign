@@ -1,5 +1,5 @@
 import { Filmstrip } from "@airdesign/render"
-import { useEffect, useState } from "react"
+import { memo, useEffect, useState } from "react"
 import { DeckInitial } from "@/decks/deck-card"
 import { fittedSlide, usePreviewBox, type Size } from "@/decks/deck-preview"
 import { deckThumbnail, thumbnailWidth, type Thumbnail } from "@/decks/thumbnail-paint"
@@ -46,17 +46,27 @@ function ThumbnailPaint({
   )
 }
 
+type ThumbnailProps = { readonly deck: string; readonly rev: number; readonly name: string }
+
+export const BoxedThumbnail = memo(function BoxedThumbnail({ deck, rev, name, width, height }: ThumbnailProps & Size) {
+  return (
+    <div data-deck-preview className="size-full">
+      <Filmstrip
+        width={width}
+        height={height}
+        className="flex items-center justify-center"
+        paint={() => <ThumbnailPaint deck={deck} rev={rev} name={name} box={{ width, height }} inset={0} />}
+      />
+    </div>
+  )
+})
+
 export function DeckThumbnail({
   deck,
   rev,
   name,
   inset = 16,
-}: {
-  deck: string
-  rev: number
-  name: string
-  inset?: number | undefined
-}) {
+}: ThumbnailProps & { readonly inset?: number | undefined }) {
   const { frame, box } = usePreviewBox()
   return (
     <div ref={frame} data-deck-preview className="size-full">

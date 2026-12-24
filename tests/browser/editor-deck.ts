@@ -116,7 +116,7 @@ export async function deckNode(stack: Stack, opened: Deck): Promise<string> {
   return deck.id
 }
 
-export async function landProps(stack: Stack, opened: Opened, node: string, props: Readonly<Record<string, unknown>>) {
+export async function landProps(stack: Stack, opened: Deck, node: string, props: Readonly<Record<string, unknown>>) {
   counter += 1
   const { doomRoutes } = await catalog()
   const writes = Object.entries(props).map(([prop, value]) => ({ node, prop, value }))

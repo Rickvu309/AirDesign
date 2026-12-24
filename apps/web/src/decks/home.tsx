@@ -3,7 +3,7 @@ import { settle, showFailed, showStatus, type ToastId } from "@/components/ui/pa
 import { MobileHome } from "@/decks/mobile-home"
 import { deckRoutes } from "@airdesign/catalog"
 import type { Product } from "@airdesign/doom"
-import { dropDeck, sendQueued, starDeck } from "@airdesign/live"
+import { dropDeck, starDeck } from "@airdesign/live"
 import { useEffect, useRef, useState } from "react"
 import { toast } from "@/components/ui/toast"
 import { Button } from "@/components/ui/button"
@@ -11,6 +11,8 @@ import { Card } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
 import { fileWords, homeCopy, productWords } from "@/copy/home-copy"
 import { productCopy, starredOf, unstarredOf } from "@/copy/product-copy"
+import { AllFiles, AllFilesSkeleton, NoFiles } from "@/decks/all-files"
+import { namedIn, starredIn, withDevice, type Deck, type Listing } from "@/decks/home-listing"
 import { DeckBrowser } from "@/decks/deck-browser"
 import { discardOpenings } from "@/decks/discard-opening"
 import { openingDecks } from "@/lib/first-request"
@@ -19,6 +21,7 @@ import { clearGridShift, gridShift } from "@/decks/grid-shift"
 import { DeckActions, DeckRowMenu } from "@/decks/deck-menu"
 import { DeckRow, DeckTableHeader, DeckTableSkeleton } from "@/decks/deck-row"
 import { DeckThumbnail } from "@/decks/deck-thumbnail"
+import { renameFile } from "@/decks/rename-file"
 import { deckNotice } from "@/decks/deck-notice"
 import { moveDeck } from "@/decks/move-deck"
 import { MovedToast } from "@/decks/screens/deck-moved-toast"
@@ -34,28 +37,11 @@ import {
   productsIn,
   recentDecks,
   starredFiles,
-  type ListedDeck,
 } from "@/decks/deck-listing"
 import { ProductFilter } from "@/decks/product-filter"
 import { useMakeTemplate } from "@/decks/deck-template"
 import { signOut } from "@/account/sign-out"
 import { cn } from "@/lib/class-names"
-
-type Deck = ListedDeck & { readonly doom: { readonly rev: number } }
-type Listing = { ok: true; account: { email: string }; decks: Deck[]; trash: Deck[] }
-
-async function withDevice(listing: Listing): Promise<Listing> {
-  const listed = [...listing.decks, ...listing.trash].map((deck) => deck.deck)
-  const stars = await sendQueued(listed).catch(() => new Map<string, boolean>())
-  const shown = (decks: Deck[]) =>
-    decks.map((deck) => ({ ...deck, starred: stars.get(deck.deck) ?? deck.starred === true }))
-  return { ...listing, decks: shown(listing.decks), trash: shown(listing.trash) }
-}
-
-function starredIn(listing: Listing, deck: string, starred: boolean): Listing {
-  const shown = (decks: Deck[]) => decks.map((each) => (each.deck === deck ? { ...each, starred } : each))
-  return { ...listing, decks: shown(listing.decks), trash: shown(listing.trash) }
-}
 
 function DeckGridSkeleton({ section, mobile }: { section: HomeSection; mobile: boolean }) {
   const trash = section === "trash"
@@ -151,6 +137,7 @@ export function Home({
   const [asked, setAsked] = useState(() => addressRead(window.location.search).product)
   const listView = !mobile && addressRead(window.location.search).list
   const address: DeckAddress = { list: listView, query, product: asked }
+  const wall = section === "all-decks" && !listView
   const grid = useRef<HTMLDivElement>(null)
   const listed = listing !== null || unavailable
   useEffect(() => {
@@ -274,6 +261,20 @@ export function Home({
     void starDeck(deck.deck, starred).catch(() => undefined)
   }
 
+  async function rename(deck: Deck, name: string) {
+    const key = `rename-${deck.deck}`
+    settle(key)
+    setListing((shown) => shown && namedIn(shown, deck.deck, name))
+    const answer = await renameFile(deck.deck, name, deck.name)
+    if (answer === undefined) return
+    if (answer.ok) {
+      await refresh()
+      return
+    }
+    setListing((shown) => shown && namedIn(shown, deck.deck, answer.saved, name))
+    showFailed(key, deckNotice(deck, "renameFailed"), () => void rename({ ...deck, name: answer.saved }, name))
+  }
+
   const loading = listing === null && !unavailable
   const held = (trash ? listing?.trash : listing?.decks) ?? []
   const searching = query.trim() !== ""
@@ -307,6 +308,21 @@ export function Home({
   const filter = filters && !noDecks && (
     <ProductFilter products={choices} chosen={product} mobile={mobile} onChoose={choose} />
   )
+  const best = decks[0]
+  const noMatchCard = noMatch && (
+    <div className={wall ? undefined : "mt-8"}>
+      <Card
+        className="w-full"
+        title={wordsFor(product).noMatchTitleOf(query.trim())}
+        description={productCopy.noMatchBody}
+        actions={
+          <Button variant="outline-field" size="sm" onClick={() => search("")}>
+            {productCopy.clearSearch}
+          </Button>
+        }
+      />
+    </div>
+  )
   const content = (
     <>
       {trash && <TrashNote />}
@@ -324,18 +340,13 @@ export function Home({
           />
         </div>
       )}
-      {loading && (!listView || trash) && <DeckGridSkeleton section={section} mobile={mobile} />}
+      {loading && wall && <AllFilesSkeleton mobile={mobile} />}
+      {loading && !wall && (!listView || trash) && <DeckGridSkeleton section={section} mobile={mobile} />}
       {loading && listView && !trash && <DeckTableSkeleton />}
       {noDecks && (
-        <div className="mt-8" data-snow="box">
-          <Card
-            className="w-full"
-            title={productCopy.noDecksTitle}
-            description={mobile ? undefined : productCopy.noDecksBody}
-          />
-        </div>
+        <NoFiles mobile={mobile} onMake={section === "all-decks" && !mobile ? () => navigate("/s") : undefined} />
       )}
-      {listing !== null && showGrid && !noDecks && !noMatch && !allInTrash && (
+      {listing !== null && showGrid && !wall && !noDecks && !noMatch && !allInTrash && (
         <DeckGrid ref={grid} className={gridLayout(section, mobile)}>
           {!listView || trash
             ? decks.map((deck) => (
@@ -381,20 +392,21 @@ export function Home({
             : null}
         </DeckGrid>
       )}
-      {noMatch && (
-        <div className="mt-8">
-          <Card
-            className="w-full"
-            title={wordsFor(product).noMatchTitleOf(query.trim())}
-            description={productCopy.noMatchBody}
-            actions={
-              <Button variant="outline-field" size="sm" onClick={() => search("")}>
-                {productCopy.clearSearch}
-              </Button>
-            }
-          />
-        </div>
+      {listing !== null && wall && !noDecks && !allInTrash && (
+        <AllFiles
+          files={decks}
+          query={query}
+          mobile={mobile}
+          now={now}
+          mark={mark}
+          empty={noMatchCard}
+          onStar={star}
+          onTrash={move}
+          onMakeTemplate={(deck) => void template.make(deck.deck, productOf(deck))}
+          onRename={(deck, name) => void rename(deck, name)}
+        />
       )}
+      {!wall && noMatchCard}
       {allInTrash && (
         <div className="mt-8">
           <Card
@@ -499,7 +511,11 @@ export function Home({
         grid: addressOf(sectionPaths[section], { ...address, list: false }),
         list: addressOf(sectionPaths[section], { ...address, list: true }),
       }}
-      search={{ value: query, onChange: search }}
+      search={{
+        value: query,
+        onChange: search,
+        onOpen: wall && searching && best !== undefined ? () => navigate(deckPath(best)) : undefined,
+      }}
       starred={listing === null ? undefined : starredFiles(listing.decks, listing.trash)}
       newDeck={{ onBlank: () => navigate("/s") }}
       onSignOut={() => void signOut()}

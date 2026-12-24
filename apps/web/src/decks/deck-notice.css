@@ -92,7 +92,7 @@
   height: 34px;
 }
 
-.deck-reader:is([data-state="moveFailed"], [data-state="restoreFailed"]) {
+.deck-reader:is([data-state="moveFailed"], [data-state="restoreFailed"], [data-state="renameFailed"]) {
   --lamp: var(--danger-solid);
 }
 

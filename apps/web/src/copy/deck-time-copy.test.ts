@@ -56,6 +56,7 @@ it("keeps future timestamps at just now", () => {
   expect(deckTime("2027-01-01T12:00:00Z", now)).toEqual({
     row: "Just now",
     card: "Edited just now",
+    short: "Just now",
     created: "Jan 1, 2027",
     trash: "Deleted just now, 30 days left",
   })
@@ -70,4 +71,16 @@ it.each([
   ["2024-11-11T12:00:00Z", "Nov 11, 2024"],
 ])("distinguishes created dates in other years for %s", (iso, created) => {
   expect(deckTime(iso, now).created).toBe(created)
+})
+
+it.each([
+  [0, "Just now"],
+  [1 / 24, "1h ago"],
+  [1, "1d ago"],
+  [6, "6d ago"],
+  [8, "1w ago"],
+  [29, "4w ago"],
+  [40, "Oct 2"],
+])("says %s days ago in a few letters", (days, short) => {
+  expect(deckTime(ago(days), now).short).toBe(short)
 })

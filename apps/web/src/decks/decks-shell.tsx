@@ -141,7 +141,7 @@ export function DecksShell({
   account?: { email: string } | undefined
   onSignOut?: (() => void) | undefined
   onNavigate?: ((path: string) => void) | undefined
-  search?: { value: string; onChange: (value: string) => void } | undefined
+  search?: { value: string; onChange: (value: string) => void; onOpen?: (() => void) | undefined } | undefined
   starred?: readonly StarredFile[] | undefined
 }) {
   const profile = useAccountProfile()
@@ -242,6 +242,7 @@ export function DecksShell({
           className="relative mt-2 block"
           onSubmit={(event) => {
             if (search || !realAccount) event.preventDefault()
+            search?.onOpen?.()
           }}
         >
           <span
@@ -294,6 +295,7 @@ export function DecksShell({
               <a
                 key={section.id}
                 href={section.href}
+                data-file-drop={section.id === "trash" ? "trash" : undefined}
                 className={cn(
                   "flex h-7 items-center gap-2 rounded-md px-2 text-[length:var(--type-dense)] leading-[var(--leading-body)]",
                   active === section.id ? "bg-line font-medium text-foreground" : "text-quiet hover:bg-black/4",
@@ -313,7 +315,7 @@ export function DecksShell({
           </div>
         </nav>
         {(!realAccount || starred) && (
-          <nav aria-labelledby={starredLabel} className="mt-5 flex flex-col gap-0.5">
+          <nav aria-labelledby={starredLabel} data-file-drop="starred" className="mt-5 flex flex-col gap-0.5">
             <div
               id={starredLabel}
               className="flex h-7 items-center gap-1 px-2 text-[length:var(--type-caption)] leading-[var(--leading-body)] font-medium text-muted-foreground"
