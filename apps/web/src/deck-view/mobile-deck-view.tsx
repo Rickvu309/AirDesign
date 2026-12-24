@@ -289,12 +289,13 @@ function OpenDeck({
   readonly retried: boolean
 }) {
   const opening = useViewDeck(id, remote, openEditable, undefined, reloadNewer)
+  const unavailable = opening.status === "unavailable" || opening.status === "newer"
   const retry = useRef<HTMLButtonElement>(null)
   const missing = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
-    if (opening.status === "unavailable" && retried) retry.current?.focus({ preventScroll: true })
+    if (unavailable && retried) retry.current?.focus({ preventScroll: true })
     if (opening.status === "missing" && retried) missing.current?.focus({ preventScroll: true })
-  }, [opening.status, retried])
+  }, [opening.status, unavailable, retried])
   if (opening.status === "ready")
     return <AiraLayout client={opening.deck} focusOnOpen={retried} chosen={chosen} onChoose={onChoose} />
   if (opening.status === "signed-out") return <GuestPage id={id} onFailed={onSignIn} />
@@ -308,7 +309,6 @@ function OpenDeck({
         </main>
       </>
     )
-  const unavailable = opening.status === "unavailable"
   return (
     <>
       <Header />

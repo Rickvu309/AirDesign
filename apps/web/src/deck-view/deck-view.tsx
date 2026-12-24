@@ -309,19 +309,42 @@ function Closed({
   )
 }
 
-function Missing({ shell }: { readonly shell: Shell }) {
+function Away({
+  title,
+  body,
+  action,
+  path,
+  shell,
+}: {
+  readonly title: string
+  readonly body: string
+  readonly action: string
+  readonly path: string
+  readonly shell: Shell
+}) {
   return (
-    <Closed title={productCopy.deckNotFoundTitle} body={productCopy.deckNotFoundBody}>
+    <Closed title={title} body={body}>
       <a
-        href={appUrl("/")}
+        href={appUrl(path)}
         target="_blank"
         rel="noreferrer"
         onClick={opener(shell.openLink)}
         className={buttonVariants({ size: "lg", className: "mt-6 h-9 px-3.5" })}
       >
-        {productCopy.goToDecks}
+        {action}
       </a>
     </Closed>
+  )
+}
+
+function OutdatedPill({ id, shell }: { readonly id: string; readonly shell: Shell }) {
+  return (
+    <div role="status" className="deck-view deck-view-outdated" data-view-outdated>
+      {deckViewCopy.outdated}
+      <a href={appUrl(`/s/${id}`)} target="_blank" rel="noreferrer" onClick={opener(shell.openLink)}>
+        {deckViewCopy.openInAirDesign}
+      </a>
+    </div>
   )
 }
 
@@ -366,11 +389,32 @@ function OpenDeck({
 }) {
   const opening = useViewDeck(shown.deck, remote, openDoomView, shell.closed)
   if (opening.status === "ready")
-    return <ShownDeck id={shown.deck} client={opening.deck} shown={shown} shell={shell} source={source} />
+    return (
+      <>
+        <ShownDeck id={shown.deck} client={opening.deck} shown={shown} shell={shell} source={source} />
+        {opening.outdated && <OutdatedPill id={shown.deck} shell={shell} />}
+      </>
+    )
   if (opening.status === "loading")
     return <OpeningDeck insets={shell.displayMode === "fullscreen" ? shell.safeAreaInsets : undefined} />
   if (opening.status === "unavailable") return <Unavailable retried={retried} onRetry={onRetry} />
-  return <Missing shell={shell} />
+  return opening.status === "newer" ? (
+    <Away
+      title={deckViewCopy.outdated}
+      body={productCopy.newerVersionPage}
+      action={deckViewCopy.openInAirDesign}
+      path={`/s/${shown.deck}`}
+      shell={shell}
+    />
+  ) : (
+    <Away
+      title={productCopy.deckNotFoundTitle}
+      body={productCopy.deckNotFoundBody}
+      action={productCopy.goToDecks}
+      path="/"
+      shell={shell}
+    />
+  )
 }
 
 export function DeckView({

@@ -3,8 +3,8 @@ import { useEffect, useState } from "react"
 
 export type ViewOpening<Deck extends DoomView = DoomView> =
   | { readonly status: "loading" }
-  | { readonly status: "missing" | "unavailable" | "signed-out" }
-  | { readonly status: "ready"; readonly deck: Deck }
+  | { readonly status: "missing" | "unavailable" | "signed-out" | "newer" }
+  | { readonly status: "ready"; readonly deck: Deck; readonly outdated: boolean }
 
 type Refused = Exclude<Awaited<ReturnType<typeof openDoomView>>, { readonly ok: true }>
 
@@ -30,13 +30,16 @@ export function useViewDeck<Deck extends DoomView>(
         if (!opened.ok) {
           if (opened.refusal === "newer") newer?.()
           if (opened.refusal === "deck" || opened.refusal === "owner") setOpening({ status: "missing" })
+          else if (opened.refusal === "newer") setOpening({ status: "newer" })
           else setOpening({ status: opened.refusal === "session" ? "signed-out" : "unavailable" })
           return
         }
         void opened.deck.follow(following).then((followed) => {
-          if (!stop.signal.aborted && followed === "gone") setOpening({ status: "missing" })
+          if (stop.signal.aborted) return
+          if (followed === "gone") setOpening({ status: "missing" })
+          if (followed === "newer") setOpening({ status: "ready", deck: opened.deck, outdated: true })
         })
-        setOpening({ status: "ready", deck: opened.deck })
+        setOpening({ status: "ready", deck: opened.deck, outdated: false })
       },
       () => {
         if (!following.aborted) setOpening({ status: "unavailable" })
