@@ -64,7 +64,6 @@ function WeekPeople({ row, week, navigate }: { row: AdminReturnRow; week: number
   const away = row.people - line.back
   return (
     <>
-      <p className={cn(adminText.body, "font-medium")}>{adminWeekEdited(line)}</p>
       <PeopleNamed who={came} more={line.back - came.length} navigate={navigate} />
       {away === 0 ? null : (
         <div className="mt-3">
@@ -86,7 +85,7 @@ export function ReturningGrid({ returning, navigate }: { returning: AdminReturni
   const shown = chosen === null ? undefined : weeks[chosen.row]
   function move(event: KeyboardEvent, from: Place) {
     const by = steps[event.key]
-    if (by === undefined) return
+    if (by === undefined || event.altKey || event.ctrlKey || event.metaKey) return
     event.preventDefault()
     const row = Math.min(weeks.length - 1, Math.max(0, from.row + by[0]))
     const week = Math.min((weeks[row]?.back.length ?? 1) - 1, Math.max(0, from.week + by[1]))
@@ -96,10 +95,13 @@ export function ReturningGrid({ returning, navigate }: { returning: AdminReturni
   return (
     <div>
       {weeks.length === 0 ? (
-        <AdminQuiet>{adminCopy.noReturning}</AdminQuiet>
+        <>
+          <AdminQuiet>{adminCopy.noReturning}</AdminQuiet>
+          {left === "" ? null : <p className={cn(adminText.dense, "mt-1")}>{left}</p>}
+        </>
       ) : (
         <>
-          <div className="-mx-1 overflow-x-auto">
+          <div className="-mx-1 scroll-ps-24 overflow-x-auto">
             <table ref={table} className="border-separate border-spacing-1">
               <thead>
                 <tr className={adminText.dense}>
@@ -172,16 +174,18 @@ export function ReturningGrid({ returning, navigate }: { returning: AdminReturni
               </tbody>
             </table>
           </div>
-          <div aria-live="polite" className="mt-3 min-h-10 border-t border-line pt-3">
-            {chosen === null || shown === undefined ? (
-              <AdminQuiet>{adminCopy.chooseWeek}</AdminQuiet>
-            ) : (
+          <p className={cn(adminText.dense, "mt-2")}>{adminCopy.chooseWeek}</p>
+          {left === "" ? null : <p className={cn(adminText.dense, "mt-1")}>{left}</p>}
+          <div className={cn(shown !== undefined && "mt-3 border-t border-line pt-3")}>
+            <p aria-live="polite" className={cn(adminText.body, "font-medium")}>
+              {chosen === null || shown === undefined ? null : adminWeekEdited(weekOf(shown, chosen.week))}
+            </p>
+            {chosen === null || shown === undefined ? null : (
               <WeekPeople row={shown} week={chosen.week} navigate={navigate} />
             )}
           </div>
         </>
       )}
-      {left === "" ? null : <p className={cn(adminText.dense, "mt-2")}>{left}</p>}
     </div>
   )
 }
