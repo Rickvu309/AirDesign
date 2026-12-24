@@ -151,3 +151,16 @@ it("hides the id of a deck or template open to everyone on the link in every add
     properties: { $current_url: "https://studio.airdesign.app/s/[Filtered]" },
   })
 })
+
+it("goes on without a recording, and reports nothing, when the recorder cannot be fetched", async () => {
+  const gone = new TypeError("Failed to fetch dynamically imported module: https://studio.example/assets/module-a1.js")
+  const settings = { MODE: "production", VITE_POSTHOG_KEY: key }
+  await expect(startReplay(settings, person, production, () => Promise.reject(gone))).resolves.toBeUndefined()
+  expect(posthog.init).not.toHaveBeenCalled()
+})
+
+it("still reports a recorder that loads and crashes", async () => {
+  const crash = new RangeError("Maximum call stack size exceeded")
+  const settings = { MODE: "production", VITE_POSTHOG_KEY: key }
+  await expect(startReplay(settings, person, production, () => Promise.reject(crash))).rejects.toBe(crash)
+})
