@@ -51,11 +51,15 @@ export const workflowImageFaults = (file, text) =>
 
 export const cacheKeyFaults = (file, text) =>
   [...text.matchAll(/^(\s*)(?:-\s+)?uses:\s*actions\/cache\S*\n((?:\1(?:[^\s-]|\s+).*\n?)*)/gm)].flatMap((match) =>
-    [...match[2].matchAll(/^\s*(key|restore-keys):\s*(.+)$/gm)]
-      .filter((key) => !machine.every((part) => part.test(key[2])))
+    [...match[2].matchAll(/^([^\S\n]*)(key|restore-keys):[^\S\n]*(.+(?:\n\1[^\S\n]+\S.*)*)$/gm)]
+      .flatMap(([, , name, value]) => {
+        const [first, ...listed] = value.split("\n").map((line) => line.trim())
+        return (/^[|>][+-]?$/.test(first) ? listed : [first]).map((key) => ({ name, key }))
+      })
+      .filter(({ key }) => !machine.every((part) => part.test(key)))
       .map(
-        (key) =>
-          `${file}: cache ${key[1]} ${key[2].trim()} does not name the machine, so a runner of another system or architecture restores files built for this one. Put \${{ runner.os }}-\${{ runner.arch }} after its name.`,
+        ({ name, key }) =>
+          `${file}: cache ${name} ${key} does not name the machine, so a runner of another system or architecture restores files built for this one. Put \${{ runner.os }}-\${{ runner.arch }} after its name.`,
       ),
   )
 

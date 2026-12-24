@@ -4,6 +4,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { parse } from "yaml"
 import { outsideTheDiff } from "../fresh-run/fresh-run.mjs"
+import { shelveFonts } from "../pdf/font-shelf.mjs"
 import { notFetchedLine, unfetchedTools } from "../shared/failed-tests.mjs"
 import { same } from "../shared/same.mjs"
 import { failuresOf } from "../where/remote.mjs"
@@ -30,6 +31,44 @@ same(
   "every job that runs browser specs, journeys or API tests shelves its fonts in setup, after the shelf cache and with no condition, so no test waits on a font host",
   [shelfCache !== -1, shelving > shelfCache, playwright[shelving]?.if],
   [true, true, undefined],
+)
+same(
+  "a shelf cache with a new key starts from the nearest earlier shelf, so a changed font list does not send every job to the font host at once",
+  playwright[shelfCache]?.with["restore-keys"].trim().split("\n"),
+  [
+    "font-shelf-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('packages/fonts/src/catalog.json', 'tooling/pdf/font-shelf.mjs') }}",
+    "font-shelf-${{ runner.os }}-${{ runner.arch }}-",
+  ],
+)
+
+const shelveInter = async (answers) => {
+  const waits = []
+  const fonts = {
+    family: async () => {
+      const answer = answers.shift()
+      if (answer instanceof Error) throw answer
+      return answer
+    },
+  }
+  const error = await shelveFonts(fonts, ["Inter"], async (wait) => waits.push(wait)).then(
+    () => undefined,
+    (thrown) => thrown.message,
+  )
+  return { error, waits }
+}
+const refused = () => new Error("font download")
+same(
+  "a font download that fails is tried again after a wait, the fourth failure stops the job, and a family nobody knows stops it at once",
+  await Promise.all([
+    shelveInter([refused(), refused(), { ok: true }]),
+    shelveInter([refused(), refused(), refused(), refused(), { ok: true }]),
+    shelveInter([{ ok: false, refusal: "unknown" }, { ok: true }]),
+  ]),
+  [
+    { error: undefined, waits: [2_000, 8_000] },
+    { error: "could not shelve the font Inter: Error: font download", waits: [2_000, 8_000, 20_000] },
+    { error: "could not shelve the font Inter: unknown", waits: [] },
+  ],
 )
 
 const line = notFetchedLine({

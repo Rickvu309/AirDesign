@@ -4,7 +4,7 @@ The `hosting-files` step of `pnpm check` and of the cheap part of `pnpm gate` ru
 
 - a `uses:` of an action outside the repository that is not a 40-character commit;
 - a `FROM` in any Dockerfile, an `image:` in `compose.yaml` for a service it does not build, or an `image:` or `container:` in a workflow, without `@sha256:` and the index digest (the digest of every architecture at once);
-- an `actions/cache` `key:` or `restore-keys:` that does not name `runner.os` and `runner.arch`: the Postgres cache held an amd64 build under a key an arm runner would restore, and before PR 3185 the Playwright key did the same;
+- an `actions/cache` `key:` or any line of its `restore-keys:` that does not name `runner.os` and `runner.arch`: the Postgres cache held an amd64 build under a key an arm runner would restore, and before PR 3185 the Playwright key did the same;
 - a `node-version:` in a workflow in place of `node-version-file: .node-version`;
 - a `packageManager` that is not an exact pnpm release, or a `pnpm@` in `self-host.Dockerfile` apart from it;
 - a `server=` line in `tooling/ci/postgres.sh` for another PostgreSQL release than the `postgres:` image in `compose.yaml`, so CI and the self-host image test one database: before, the install took the newest `postgresql-18` the archive listed whenever its cache was empty, and CI ran 18.7 while `compose.yaml` pinned 18.6;
