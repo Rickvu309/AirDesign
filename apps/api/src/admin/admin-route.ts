@@ -1,5 +1,6 @@
 import { adminRoutes, adminServiceRoute, adminStorageRoute } from "@airdesign/catalog"
 
+import { adminAgents } from "./admin-agents.js"
 import { adminCreditRouteList } from "./admin-credit-route.js"
 import { adminFeedbackRoute } from "./admin-feedback-route.js"
 import {
@@ -61,6 +62,7 @@ export function adminRouteList<Visit extends AdminVisit>(http: AdminHttp<Visit>)
     view(adminRoutes.overview, adminOverview),
     view(adminRoutes.people, adminPeople),
     view(adminRoutes.feedback, adminFeedback),
+    view(adminRoutes.agents, adminAgents),
     view(adminRoutes.person, adminPerson),
     view(adminRoutes.aira, adminAiraView),
     view(adminRoutes.health, adminHealth),

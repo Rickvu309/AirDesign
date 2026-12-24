@@ -2,6 +2,8 @@ import {
   adminHealthServices,
   adminRoutes,
   adminServiceRoute,
+  readAdminAgents,
+  readAgentsService,
   readAdminOverview,
   readAdminHealth,
   readHealthService,
@@ -40,7 +42,7 @@ const options: AdminOptions = {
     if (down.has(hostname)) return new Response(null, { status: 500 })
     if (hostname === "api.linear.app")
       return Response.json({ data: { viewer: { id: "ana" }, issues: { nodes: [{ id: issue, url: linearLink }] } } })
-    if (hostname === "us.posthog.com") return Response.json({ results: [[0, 0, 0]] })
+    if (hostname === "us.posthog.com") return Response.json({ results: [[0, 0, 0, 0, 0, 0]] })
     return Response.json(pathname.endsWith("/runs") ? { workflow_runs: [] } : [])
   },
 }
@@ -87,6 +89,13 @@ beforeAll(async () => {
      values ($1, 'The chart is wrong', 'person', 'test', $2, $3)`,
     [person, new Date(now), issue],
   )
+  await db.query("insert into session.oauth_client (id, name, redirect_uris) values ('claude-1', 'Claude', '{}')")
+  await db.query(
+    `insert into session.oauth_grant
+       (id, principal, code, generation, revoked, client_id, redirect_uri, challenge, code_hash, code_expires, connected)
+     values (gen_random_uuid(), $1, 'used', 1, false, 'claude-1', 'https://agent.example/back', 'c', 'h', 0, $2)`,
+    [person, new Date(now)],
+  )
   await db.end()
 }, 120_000)
 
@@ -104,6 +113,7 @@ it("answers the overview, the people and a person without asking any service", a
   const overview = await post(adminRoutes.overview.path, { hideTeam: true })
   expect(readAdminOverview(overview.json)?.feedback).toMatchObject([{ email: person, issue }])
   expect((await post(adminRoutes.people.path, { hideTeam: true })).status).toBe(200)
+  expect((await post(adminRoutes.agents.path, { hideTeam: true })).status).toBe(200)
   expect((await post(adminRoutes.person.path, { hideTeam: true, email: person })).status).toBe(200)
   expect(asked).toEqual([])
 })
@@ -157,13 +167,35 @@ it("answers everyone who is not an admin, and an unknown person, what an unknown
   const shape = ({ status, text }: { status: number; text: string }) => ({ status, text })
   const missing = shape(await post("/admin/data/nothing-here", { hideTeam: true }))
   expect(missing.status).toBe(404)
-  for (const name of ["sentry", "posthog", "github", "intercom", "linear"])
+  for (const name of ["sentry", "posthog", "github", "intercom", "linear", "agents"])
     expect(shape(await service({ service: name }, person))).toEqual(missing)
   for (const name of adminHealthServices)
     expect(shape(await post(adminServiceRoute.path, { service: name, view: "health" }, person))).toEqual(missing)
   expect(shape(await post(adminRoutes.health.path, {}, person))).toEqual(missing)
   expect(shape(await service({ service: "sentry", email: "nobody@example.com" }))).toEqual(missing)
   expect(asked).toEqual([])
+})
+
+it("answers what agents use as its own service, and the same to an admin's agent", async () => {
+  const ask = { hideTeam: true, days: 30 } as const
+  const page = readAdminAgents((await post(adminRoutes.agents.path, ask)).json)
+  const use = readAgentsService((await service({ service: "agents", days: 30 })).json)
+  expect(page).toMatchObject({
+    period: { days: 30 },
+    connected: { total: 1, agents: [{ agent: "Claude", people: 1 }] },
+  })
+  expect(use).toMatchObject({
+    state: "live",
+    data: { calls: 0, share: null, used: { total: 0, agents: [{ agent: "Claude", used: 0 }] } },
+  })
+  const agent = adminAgent(
+    pools,
+    openAdminDesk(options, () => now),
+  )(admin)?.admin
+  expect(await agent?.({ view: "agents", ...ask })).toEqual({ ...page, posthog: use })
+  down.add("us.posthog.com")
+  expect((await service({ service: "agents", days: 90 })).json).toMatchObject({ state: "unreachable", reason: "down" })
+  expect((await service({ service: "agents", days: 14 })).status).toBe(400)
 })
 
 it("refuses a service it does not have", async () => {

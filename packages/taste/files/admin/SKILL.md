@@ -14,6 +14,7 @@ const people = admin({ view: "people" })
 const feedback = admin({ view: "feedback" })
 const ana = admin({ view: "person", email: "ana@example.com" })
 const aira = admin({ view: "aira", days: 90 })
+const agents = admin({ view: "agents", days: 30 })
 const health = admin({ view: "health" })
 const storage = admin({ view: "storage" })
 ;[
@@ -22,14 +23,15 @@ const storage = admin({ view: "storage" })
   people.people.length,
   ana.person.decks,
   aira.cost.shown,
+  agents.connected.total,
   health.commit,
   storage.database,
 ]
 ```
 
-- `view`: `"overview"` for who needs a hand, totals, the period's `figures`, `bars` and `funnel`, open feedback and the linked services; `"people"` for every person; `"feedback"` for every message sent from the app; `"person"` for one person's account, credits with their `creditHistory`, usage, activity and services; `"aira"` for what Aira costs, how often it fails and how long it takes; `"health"` for whether AirDesign works right now; `"storage"` for the space AirDesign uses.
+- `view`: `"overview"` for who needs a hand, totals, the period's `figures`, `bars` and `funnel`, open feedback and the linked services; `"people"` for every person; `"feedback"` for every message sent from the app; `"person"` for one person's account, credits with their `creditHistory`, usage, activity and services; `"aira"` for what Aira costs, how often it fails and how long it takes; `"agents"` for what agents call and what refuses them; `"health"` for whether AirDesign works right now; `"storage"` for the space AirDesign uses.
 - `email`: the person to read, with `view: "person"` only.
-- `days`: `7`, the default, `30` or `90`, with `view: "overview"` or `"aira"` only.
+- `days`: `7`, the default, `30` or `90`, with `view: "overview"`, `"aira"` or `"agents"` only.
 - `hideTeam`: `true`, the default, leaves the team out and counts them in `hidden`. Send `false` to count the team too. It changes nothing in `"health"` or `"storage"`.
 
 It answers counts and dates, never a deck's words or pictures. Money, such as `airaCost` and the `week` allowance, is in nanodollars: divide by 1,000,000,000 for dollars. A linked service answers `state` `"live"` with `data`, `"off"` with the `settings` it needs, or `"unreachable"`. An unreachable one says why in `reason`: its key was `"refused"`, it was too `"slow"`, it `"limited"` how often we ask, its answer was `"unexpected"`, or it was `"down"`. `worked` is when it last answered, or `null` when it has not since the server started.
@@ -81,6 +83,17 @@ The whole list can be long, so return only the fields and items you need, such a
 - `people`: `used` had a finished turn. `reachedAllowance` spent so much in one week, Monday to Sunday UTC, that `allowance` left no room for another turn like their last. It counts turns only, not template work.
 - `month`: this calendar month so far, whatever `days` is. `estimate` carries its pace to the month's end, and is `null` for the first three days.
 - `costliest`: up to ten people, most cost first.
+
+## Agents
+
+`view: "agents"` answers `connected` from the database and `posthog.data` from the calls. Its `period` works as it does in the overview.
+
+- `posthog.data` has `calls`, `refused`, `share` and `before` for all calls. Each entry in `agents` and `tools`, busiest first, has the same four.
+- `share` is `refused` over `calls`. It is `null` under 20 calls, so say "1 of 2 calls", never "50%".
+- `before` holds the earlier `calls`, `refused` and `share`. It is `null` when calls were not recorded that early: say there is no earlier data.
+- Each entry in `refusals` has its `code`, plain `words`, a `count`, the count `before` as a number or `null`, and the `agents` it stopped most.
+- `connected` has a `total` and, in `agents`, the `people` who connected each one. A person with two agents counts twice in `total`.
+- `posthog.data.used` has the same shape, with how many of those were `used` in the period. It is `null` when that is not known, which does not mean unused.
 
 ## Health
 

@@ -1,9 +1,11 @@
 import type {
+  AdminAgentUse,
   AdminFeedback,
   AdminHealthServices,
   AdminOverviewServices,
   AdminPeriod,
   AdminPersonServices,
+  AdminSource,
 } from "@airdesign/catalog"
 import { useEffect, useEffectEvent, useState } from "react"
 import type { AdminLoader } from "./admin-load"
@@ -142,4 +144,14 @@ export function usePersonServices(
     intercom: served(useAnswer(email, ask("intercom"), false)),
     links: linked(useAnswer(email === null ? null : issuesIn(feedback), ask("linear"), true)),
   }
+}
+
+export function useAgentUse(
+  load: AdminLoader,
+  hideTeam: boolean,
+  days: AdminPeriod,
+  open: boolean,
+): AdminService<AdminSource<AdminAgentUse>> {
+  const key = open ? `${String(hideTeam)} ${String(days)}` : null
+  return served(useAnswer(key, () => load.agentUse(hideTeam, days), false))
 }

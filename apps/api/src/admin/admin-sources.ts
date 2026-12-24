@@ -1,3 +1,4 @@
+import { exportFormats, type ExportFormat } from "@airdesign/catalog"
 import type {
   AdminConversations,
   AdminPeriod,
@@ -112,7 +113,8 @@ export async function hogql(desk: SourceDesk, query: string, values: Json): Prom
   return rows(record(json).results).map((row) => rows(row))
 }
 
-const teamOut = "and toString(properties.internal) != 'true'"
+const firstFormat: ExportFormat = "pdf"
+export const teamOut = "and toString(properties.internal) != 'true'"
 
 export function posthogOverview(
   desk: SourceDesk,
@@ -123,29 +125,28 @@ export function posthogOverview(
   return kept(desk, `posthog:${String(hideTeam)}:${String(days)}`, posthog ? undefined : posthogNames, async () => {
     const values = { from: new Date(periodOf(desk.now(), days).from).toISOString() }
     const team = hideTeam ? teamOut : ""
-    const [counts, tools] = await Promise.all([
-      hogql(
-        desk,
-        `select countIf(event = 'deck_exported'), countIf(event = 'mcp_tool_called') from events
-         where event in ('deck_exported', 'mcp_tool_called') and timestamp >= toDateTime({from}) ${team}`,
-        values,
-      ),
-      hogql(
-        desk,
-        `select toString(properties.tool), count() from events
-         where event = 'mcp_tool_called' and timestamp >= toDateTime({from}) ${team}
-         group by 1 order by 2 desc limit 1`,
-        values,
-      ),
-    ])
-    const exports = whole(counts[0]?.[0])
-    const toolCalls = whole(counts[0]?.[1])
-    const top = tools[0]
+    const rows = await hogql(
+      desk,
+      `select event, if(event = 'deck_exported', toString(properties.format), toString(properties.tool)), count()
+       from events where event in ('deck_exported', 'mcp_tool_called') and timestamp >= toDateTime({from}) ${team}
+       group by 1, 2 order by 3 desc limit 1000`,
+      values,
+    )
+    const named = (event: string) => rows.filter((row) => row[0] === event)
+    const sum = (found: typeof rows) => found.reduce((total, row) => total + whole(row[2]), 0)
+    const exported = named("deck_exported")
+    const called = named("mcp_tool_called")
+    const formats = exportFormats
+      .map((format) => ({ format, count: sum(exported.filter((row) => text(row[1], firstFormat) === format)) }))
+      .filter((each) => each.count > 0)
+    const toolCalls = sum(called)
+    const top = called[0]
     const topTool =
-      top === undefined || toolCalls === 0
-        ? null
-        : { name: text(top[0], "unknown").slice(0, 120), share: Math.min(1, whole(top[1]) / toolCalls) }
-    return { data: { exports, toolCalls, topTool }, link: `${posthog?.host ?? ""}/project/${posthog?.project ?? ""}` }
+      top === undefined ? null : { name: text(top[1], "unknown").slice(0, 120), share: whole(top[2]) / toolCalls }
+    return {
+      data: { exports: sum(exported), formats, toolCalls, topTool },
+      link: `${posthog?.host ?? ""}/project/${posthog?.project ?? ""}`,
+    }
   })
 }
 

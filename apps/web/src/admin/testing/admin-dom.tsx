@@ -34,6 +34,7 @@ vi.stubGlobal(
 const { createRoot } = await import("react-dom/client")
 const { AdminPage } = await import("../admin-page")
 const { NotFoundPage } = await import("@/decks/not-found-page")
+const { sampleAgents, sampleAgentUse } = await import("../admin-agents-sample")
 const { sampleCreditHistory, samplePersonServices, sampleServices, sampleStorage, sampleStorageSignals } =
   await import("../admin-sample")
 const { sampleHealth, sampleHealthServices } = await import("../admin-health-sample")
@@ -84,6 +85,14 @@ export function loader(
     overview: async (hideTeam, days) => {
       asked.push(`overview ${String(hideTeam)} ${String(days)}`)
       return overview
+    },
+    agents: async (hideTeam, days) => {
+      asked.push(`agents ${String(hideTeam)} ${String(days)}`)
+      return overview && { ...sampleAgents, hideTeam, period: { ...sampleAgents.period, days } }
+    },
+    agentUse: async (hideTeam, days) => {
+      asked.push(`agent use ${String(hideTeam)} ${String(days)}`)
+      return overview && (sampleAgentUse.source as never)
     },
     people: async (hideTeam) => {
       asked.push(`people ${String(hideTeam)}`)
