@@ -91,7 +91,8 @@
   opacity: 0.5;
 }
 
-.deck-view-opening {
+.deck-view [data-slot="skeleton"] {
+  border-radius: 0;
   background-color: var(--deck-view-hover);
 }
 

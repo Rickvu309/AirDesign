@@ -11,6 +11,7 @@ import {
 } from "react"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { EditorIcon } from "@/components/ui/editor-icons"
+import { Skeleton } from "@/components/ui/skeleton"
 import { deckViewCopy } from "@/copy/deck-view-copy"
 import { slideViewCopy } from "@/copy/slide-view-copy"
 import { productCopy } from "@/copy/product-copy"
@@ -382,8 +383,9 @@ function Unavailable({ retried, onRetry }: { readonly retried: boolean; readonly
 
 export function OpeningDeck() {
   return (
-    <div className="deck-view deck-view-opening h-dvh motion-safe:animate-pulse" role="status" aria-busy="true">
+    <div className="deck-view" role="status" aria-busy="true">
       <span className="sr-only">{deckViewCopy.opening}</span>
+      <Skeleton className="h-dvh" />
     </div>
   )
 }
