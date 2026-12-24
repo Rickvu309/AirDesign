@@ -77,3 +77,25 @@ it("puts a picture inserted with a crop or a fit of its own straight on a dark s
   expect(placed({ fit: "fit" }).type).toBe("frame")
   expect(placed({ fill: [{ image: photo }, scrim] }).type).toBe("frame")
 })
+
+it("takes the card away under a picture that turns see-through, puts it back after, and leaves a colored tile alone", () => {
+  const [photo, cut] = ["b".repeat(64), "c".repeat(64)]
+  const dark = started(
+    land(sampleDeck(), [{ node: slide, prop: "fills", value: [{ kind: "solid", color: slideColors.dark }] }]),
+  )
+  const reading = { pictures: new Map([[photo, { width: 600, height: 200, alpha: false }]]) }
+  const box = { x: 400, y: 300, w: 600, h: 200 }
+  const add = { op: "insert", kind: "picture", parent: slide, fill: { image: photo }, box } as const
+  const placed = apply(dark, compiled(dark, add, minter(), reading))
+  const card = lastChild(placed, slide)
+  const picture = childrenOf(placed, card.id)[0]!.id
+  const turned = (doom: Doom, from: string, to: string, shown: boolean) =>
+    apply(doom, compiled(doom, { op: "repaint", target: picture, from, to, card: shown }, minter()))
+  const cardFills = (doom: Doom) => propOf(doom.nodes.get(card.id)!, "fills")
+  const clear = turned(placed, photo, cut, false)
+  expect(cardFills(clear)).toEqual([])
+  expect(cardFills(turned(clear, cut, photo, true))).toEqual([{ kind: "solid", color: defaults.cardFill }])
+  const tile = [{ kind: "solid", color: slideColors.dark }] as const
+  const colored = apply(placed, compiled(placed, { op: "update", target: card.id, fill: slideColors.dark }, minter()))
+  expect(cardFills(turned(colored, photo, cut, false))).toEqual(tile)
+})

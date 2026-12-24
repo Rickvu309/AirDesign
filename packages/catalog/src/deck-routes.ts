@@ -2,6 +2,8 @@ import { type Product, limits, products } from "@airdesign/doom"
 import * as z from "zod/v4"
 import { creditsRoutes } from "./credits-routes.js"
 import { oauthRoutes } from "./oauth-routes.js"
+import { readPhotoEdit } from "./photo-recipe.js"
+import { readStoredPicture, type StoredPicture } from "./stored-picture.js"
 import {
   fieldRefusal,
   readCapture,
@@ -51,6 +53,10 @@ const wireRefusals = [
   "nested",
   "large",
   "busy",
+  "picture",
+  "service",
+  "waiting",
+  "subject",
 ] as const
 
 export type EditRefusal = (typeof editRefusals)[number]
@@ -178,6 +184,21 @@ function mediaAnswer(raw: unknown): raw is Signed & { readonly bytes: number; re
   )
 }
 
+function photoAnswer(raw: unknown): raw is {
+  readonly asset: StoredPicture
+  readonly width: number
+  readonly height: number
+  readonly alpha: boolean
+} {
+  return (
+    recordAnswer(raw) &&
+    readStoredPicture(raw.asset) !== undefined &&
+    wholeAnswer(raw.width) &&
+    wholeAnswer(raw.height) &&
+    typeof raw.alpha === "boolean"
+  )
+}
+
 export const deckRoutes = {
   list: { path: "/decks/list", read: readNoFields, result: decode(listAnswer) },
   star: { path: "/decks/star", read: readStar, result: decode(starAnswer) },
@@ -186,6 +207,7 @@ export const deckRoutes = {
   delete: { path: "/decks/delete", read: readDecks, result: decode(deleteAnswer) },
   mediaUpload: { path: "/decks/media/upload", read: readMediaUpload, result: decode(uploadAnswer) },
   media: { path: "/decks/media", read: readMediaRequest, result: decode(mediaAnswer) },
+  photo: { path: "/decks/photo", read: readPhotoEdit, result: decode(photoAnswer) },
 } as const
 
 export const mediaViewRoute = { path: "/decks/media/view", method: "GET" } as const

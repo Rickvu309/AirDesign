@@ -25,6 +25,7 @@ import { FontSource } from "./platform/font-source.js"
 import { createSignals, type Signals } from "./signals/signals.js"
 import { watchThread } from "./signals/thread-watch.js"
 import { truthTally } from "./signals/truth-tally.js"
+import { photoService } from "./photo/photo-service.js"
 import { pexelsSearch } from "./platform/pexels.js"
 
 const connectAttemptWait = 2_000
@@ -71,6 +72,7 @@ export function startApi(
     forwardSecret,
     logoDevKey,
     pexelsKey,
+    photo,
     accountLimits,
     aira,
     signals,
@@ -139,6 +141,7 @@ export function startApi(
     inviteMails: settings.inviteMails,
     ...(logoDevKey === undefined ? {} : { logoDevKey }),
     ...(pexelsKey === undefined ? {} : { photos: pexelsSearch(pexelsKey) }),
+    ...(photo === undefined ? {} : { photoService: photoService(photo) }),
     accountLimits,
     aira: {
       on: aira.on,

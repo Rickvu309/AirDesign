@@ -11,6 +11,7 @@ import type {
   DoomUndoneTurn,
   ExportFormat,
   FeedbackResult,
+  PhotoRecipe,
   person,
   SlideFormat,
   StoredPicture,
@@ -131,6 +132,33 @@ export type Crossing =
   | { readonly hold: Extract<PersonAsk, { readonly kind: "copy" }> }
   | { readonly mark?: () => Promise<void> }
 
+export type PhotoRefusal = { readonly ok: false; readonly refusal: string; readonly note: string }
+
+export type PhotoEdited =
+  | {
+      readonly ok: true
+      readonly asset: StoredPicture
+      readonly width: number
+      readonly height: number
+      readonly alpha: boolean
+      readonly same: boolean
+    }
+  | PhotoRefusal
+
+export type PhotoShade = {
+  readonly side: "left" | "right" | "above"
+  readonly strength: number
+  readonly ground: readonly [number, number, number]
+}
+
+export type PhotoShadow = { readonly ok: true; readonly asset: StoredPicture; readonly place: TraceCrop } | PhotoRefusal
+
+export type PhotoEditor = {
+  readonly recipes: (deck: DeckId, assets: readonly string[]) => Promise<ReadonlyMap<string, PhotoRecipe>>
+  readonly bake: (deck: DeckId, asset: StoredPicture, recipe: PhotoRecipe) => Promise<PhotoEdited>
+  readonly shadow: (deck: DeckId, asset: StoredPicture, shade: PhotoShade) => Promise<PhotoShadow>
+}
+
 export type Models = {
   readonly keep: (deck: DeckId, bytes: Uint8Array) => Promise<string | undefined>
   readonly read: (deck: DeckId, sha256s: readonly string[]) => Promise<ReadonlyMap<string, Uint8Array>>
@@ -190,6 +218,7 @@ export type DeckHost = {
   readonly releaseImages?: (deck: DeckId) => Promise<void>
   readonly uploadLink?: (deck: DeckId) => Promise<UploadLink>
   readonly photos?: (ask: PhotoAsk) => Promise<PhotosFound>
+  readonly photo?: PhotoEditor
   readonly traceImage?: (deck: DeckId, asset: StoredPicture, size: number, crop?: TraceCrop) => Promise<TraceResult>
   readonly measure?: (
     folds: readonly doom.Doom[],

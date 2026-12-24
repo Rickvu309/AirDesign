@@ -18,6 +18,7 @@ import type { Sql } from "./platform/pool.js"
 import type { InstrumentMcp, ReportCrash, Track } from "./signals/signals.js"
 import type { ThreadWatch } from "./signals/thread-watch.js"
 import type { Tally } from "./signals/truth-tally.js"
+import type { PhotoService } from "./photo/photo-service.js"
 import type { PhotoSearch } from "./platform/pexels.js"
 
 export type ApiOptions = {
@@ -46,6 +47,7 @@ export type ApiOptions = {
   readonly logoNet?: PinnedNet
   readonly logoDevKey?: string
   readonly photos?: PhotoSearch
+  readonly photoService?: PhotoService
   readonly accountLimits?: AccountLimits
   readonly screenshotWait?: number
   readonly viewHold?: number

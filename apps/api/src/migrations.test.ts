@@ -21,6 +21,7 @@ const secrets = {
 
 const latest = migrations.length
 const ids = migrations.map(({ id }) => id)
+const before = (id: number) => migrations.filter((migration) => migration.id < id)
 
 const first: Migration = migrations[0] ?? { id: 0, sql: "" }
 
@@ -179,6 +180,7 @@ describe("database migrations", () => {
       ["logo_file", full],
       ["logo_find", full],
       ["media", noUpdate],
+      ["media_edit", noDelete],
       ["original_delete", full],
       ["template", full],
       ["template_media", noUpdate],
@@ -252,10 +254,7 @@ describe("database migrations", () => {
   it("names the stored replaced values of an agent's edit at migration 26, keeping each row's value", async () => {
     const database = await bootstrappedDatabase()
     const migrator = await open(roleUrl("migrator", database))
-    await applySchema(
-      migrator,
-      migrations.filter((migration) => migration.id < 26),
-    )
+    await applySchema(migrator, before(26))
     await migrator.query("insert into session.account (email) values ('kept@example.com')")
     await migrator.query("insert into deck.doom (id, owner, rev) values ('fresh', 'kept@example.com', 1)")
     await migrator.query(
@@ -269,10 +268,7 @@ describe("database migrations", () => {
   it("drops the old deck tables at migration 25 and queues their stored files, keeping a Doom deck's media", async () => {
     const database = await bootstrappedDatabase()
     const migrator = await open(roleUrl("migrator", database))
-    await applySchema(
-      migrator,
-      migrations.filter((migration) => migration.id < 25),
-    )
+    await applySchema(migrator, before(25))
     await migrator.query("insert into session.account (email) values ('kept@example.com')")
     await migrator.query(
       `insert into deck.saved (id, revision, register, owner, original_key, original_bytes, original_sha256, original_stored)
@@ -286,12 +282,7 @@ describe("database migrations", () => {
       `insert into deck.media (key, deck, sha256, bytes)
        values ('media/old', 'old', 'aa', 5), ('media/fresh', 'fresh', 'bb', 6)`,
     )
-    expect(
-      await applySchema(
-        migrator,
-        migrations.filter((migration) => migration.id <= 25),
-      ),
-    ).toEqual({ applied: 1, at: 25 })
+    expect(await applySchema(migrator, before(26))).toEqual({ applied: 1, at: 25 })
     const gone = await migrator.query<{ saved: string | null; once: string | null }>(
       "select to_regclass('deck.saved')::text as saved, to_regclass('deck.once')::text as once",
     )

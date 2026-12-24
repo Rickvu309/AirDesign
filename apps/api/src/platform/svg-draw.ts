@@ -6,7 +6,7 @@ import { type inkBox, limits } from "@airdesign/doom"
 
 import { DrawingBudget, type Budget, type Hold } from "./drawing-budget.js"
 
-export { newcomer } from "./drawing-budget.js"
+export { DrawingBudget, newcomer } from "./drawing-budget.js"
 import { FairQueue, type Shares } from "./fair-queue.js"
 
 export type SvgAsk = {
@@ -44,8 +44,9 @@ export type PictureAsk =
   | { readonly op: "accept"; readonly bytes: Uint8Array }
   | { readonly op: "size"; readonly bytes: Uint8Array }
   | { readonly op: "view"; readonly bytes: Uint8Array; readonly side: number }
+  | { readonly op: "photo"; readonly photo: unknown }
 
-type Done = Drawn | Cut | Accepted | Viewed
+type Done = Drawn | Cut | Accepted | Viewed | { readonly photo: unknown }
 
 export type PictureDone = { readonly id: number } & (Done | { readonly failed: true })
 
@@ -133,6 +134,11 @@ export class PictureWorker {
 
   view(lane: string, bytes: Uint8Array, side: number, fresh = false): Promise<Viewed | undefined | Turned> {
     return this.asked(lane, { op: "view", bytes, side }, fresh) as Promise<Viewed | undefined | Turned>
+  }
+
+  async photo<Answer>(lane: string, photo: unknown): Promise<Answer | undefined | Turned> {
+    const done = await this.asked(lane, { op: "photo", photo }, true)
+    return typeof done === "object" && "photo" in done ? (done.photo as Answer) : (done as undefined | Turned)
   }
 
   private killMs(ask: PictureAsk): number {

@@ -1,0 +1,188 @@
+import { extname } from "node:path"
+import type { DeckId, PhotoRecipe, StoredPicture } from "@airdesign/catalog"
+
+import { keepPhotoEdit, openPhoto } from "../doom/media-edit.js"
+import { heldBytes, keepMedia, storedPixelSize } from "../doom/media.js"
+import type { OriginalStore } from "../platform/original-store.js"
+import type { Sql } from "../platform/pool.js"
+import { busy, DrawingBudget, PictureWorker, pictureLimits, spent } from "../platform/svg-draw.js"
+import type { Finished, FinishAsk, PhotoAsk, Place, Shaded, ShadowAsk, Upright } from "./photo-asks.js"
+import { KeptAnswers } from "./photo-kept.js"
+import type { PhotoService, Served } from "./photo-service.js"
+
+export const photoRefusals = {
+  owner: "This deck belongs to another account, or you can only view it.",
+  storage: "This server keeps no picture files.",
+  missing: "This deck no longer holds that picture, or the picture its look follows.",
+  picture: "Only a still JPEG, PNG, WebP or GIF photo can be edited. This one is a drawing or it moves.",
+  size: "The edited picture is too large to keep.",
+  limit: "The deck or this account is at its storage limit.",
+  spent: "This account used its photo editing time for now. Try again in some minutes.",
+  busy: "AirDesign is busy with other photos. Try again in a minute.",
+  service: "Cutting out and erasing are not available on this server right now. The other photo edits work.",
+  subject: "No clear subject was found to cut out. Give cutOut a box around it.",
+  waiting: "The photo is still being made. Send the same edit again in about 20 seconds.",
+  solid: "The picture has no see-through background, so a shadow has nothing to follow. Cut it out first.",
+  cut: "The subject is cut off by the edge of the photo, so a ground shadow would look wrong.",
+  server: "The photo could not be edited. Try again.",
+} as const
+
+export type PhotoRefused = { readonly ok: false; readonly refusal: keyof typeof photoRefusals }
+type Baked = {
+  readonly ok: true
+  readonly asset: StoredPicture
+  readonly width: number
+  readonly height: number
+  readonly alpha: boolean
+  readonly fresh: boolean
+  readonly same: boolean
+}
+type Shadowed = { readonly ok: true; readonly asset: StoredPicture; readonly place: Place; readonly fresh: boolean }
+
+export type PhotoVisit = {
+  readonly db: Sql
+  readonly email: string
+  readonly store: OriginalStore | undefined
+  readonly stores: number
+}
+
+const childFile = new URL(`./photo-child${extname(new URL(import.meta.url).pathname)}`, import.meta.url)
+const limits = { ...pictureLimits, readMs: 30_000, memoryMb: 1_200, total: 8, ceiling: 16 }
+
+export const photoBudget = new DrawingBudget({})
+
+const refused = (refusal: PhotoRefused["refusal"]): PhotoRefused => ({ ok: false, refusal })
+
+function late(ms: number): {
+  readonly over: Promise<"waiting">
+  readonly left: () => boolean
+  readonly stop: () => void
+} {
+  let timer: NodeJS.Timeout | undefined
+  let left = false
+  const over = new Promise<"waiting">((resolve) => {
+    timer = setTimeout(
+      () => {
+        left = true
+        resolve("waiting")
+      },
+      Math.max(0, ms),
+    )
+    timer.unref()
+  })
+  return { over, left: () => left, stop: () => clearTimeout(timer) }
+}
+
+export class PhotoBench {
+  private readonly service: PhotoService | undefined
+  private readonly worker: PictureWorker
+  private readonly answers = new KeptAnswers()
+
+  constructor(service?: PhotoService, worker = new PictureWorker({ file: childFile, limits, budget: photoBudget })) {
+    this.service = service
+    this.worker = worker
+  }
+
+  private async asked<Answer>(
+    lane: string,
+    ask: PhotoAsk,
+  ): Promise<Exclude<Answer, { refusal: string }> | PhotoRefused> {
+    const answer = await this.worker.photo<Answer>(lane, ask)
+    if (answer === undefined) return refused("server")
+    if (answer === busy) return refused("busy")
+    if (answer === spent) return refused("spent")
+    if (typeof answer === "object" && answer !== null && "refusal" in answer)
+      return refused(answer.refusal as PhotoRefused["refusal"])
+    return answer as Exclude<Answer, { refusal: string }>
+  }
+
+  private async cleaned(
+    lane: string,
+    original: StoredPicture,
+    bytes: Uint8Array,
+    { erase, cutOut }: PhotoRecipe,
+    left: () => boolean,
+  ): Promise<Pick<FinishAsk, "source" | "cut" | "shape"> | PhotoRefused> {
+    const { service } = this
+    if (erase === undefined && cutOut === undefined) return { source: bytes }
+    if (service === undefined) return refused("service")
+    const upright = await this.asked<Upright>(lane, { kind: "upright", bytes, marks: erase })
+    if ("ok" in upright) return upright
+    const { mask } = upright
+    const served = async (key: string, ask: () => Promise<Served>): Promise<Served> => {
+      const answer = await this.answers.get(key, ask)
+      if (!answer.ok && left()) this.answers.miss(key, answer)
+      return answer
+    }
+    const erased =
+      mask === undefined
+        ? undefined
+        : await served(JSON.stringify([original, erase]), () => service.erase(upright.bytes, mask))
+    if (erased?.ok === false) return erased
+    const source = erased?.bytes ?? upright.bytes
+    if (cutOut === undefined) return { source, shape: bytes }
+    const cut = await served(JSON.stringify([original, erase ?? [], cutOut]), () => service.cutOut(source, cutOut))
+    return cut.ok ? { source, cut: cut.bytes } : cut
+  }
+
+  async bake(
+    { db, email, store, stores }: PhotoVisit,
+    asked: { readonly deck: DeckId; readonly sha256: StoredPicture; readonly recipe: PhotoRecipe },
+    ms: number,
+  ): Promise<Baked | PhotoRefused> {
+    const { deck, recipe } = asked
+    const opened = await openPhoto(db, { ...asked, email }, store, recipe.look?.like)
+    if (!opened.ok) return opened
+    const { original, bytes, like } = opened
+    const untouched = async (): Promise<Baked | PhotoRefused> => {
+      const size = await storedPixelSize(db, deck, original, store)
+      if (size === undefined || size === null) return refused("missing")
+      const { width, height, alpha } = size
+      return { ok: true, asset: original, width, height, alpha, fresh: false, same: true }
+    }
+    if (Object.keys(recipe).length === 0) return untouched()
+    const wait = late(ms)
+    const cleaned = await Promise.race([this.cleaned(email, original, bytes, recipe, wait.left), wait.over])
+    wait.stop()
+    if (cleaned === "waiting") return refused("waiting")
+    if ("ok" in cleaned) return cleaned
+    const { straighten, light, look } = recipe
+    const made = await this.asked<Finished>(email, {
+      kind: "finish",
+      ...cleaned,
+      like,
+      recipe: {
+        ...(straighten === undefined ? {} : { straighten }),
+        ...(light === undefined ? {} : { light }),
+        ...(look === undefined ? {} : { look }),
+      },
+    })
+    if (made === "same") return untouched()
+    if ("ok" in made) return made
+    const kept = await keepMedia(db, deck, made.bytes, email, store, stores)
+    if (!kept.ok) return keptRefusal(kept.refusal)
+    if (kept.sha256 === original) return untouched()
+    await keepPhotoEdit(db, deck, kept.sha256, { original, recipe })
+    const { width, height, alpha } = made
+    return { ok: true, asset: kept.sha256, width, height, alpha, fresh: kept.fresh, same: false }
+  }
+
+  async shadow(
+    { db, email, store, stores }: PhotoVisit,
+    asked: { readonly deck: DeckId; readonly asset: StoredPicture } & Omit<ShadowAsk, "kind" | "bytes">,
+  ): Promise<Shadowed | PhotoRefused> {
+    const { deck, asset, side, strength, ground } = asked
+    const bytes = (await heldBytes(db, deck, [asset], store)).get(asset)
+    if (bytes === undefined) return refused("missing")
+    const made = await this.asked<Shaded>(email, { kind: "shadow", bytes, side, strength, ground })
+    if ("ok" in made) return made
+    const kept = await keepMedia(db, deck, made.bytes, email, store, stores)
+    if (!kept.ok) return keptRefusal(kept.refusal)
+    return { ok: true, asset: kept.sha256, place: made.place, fresh: kept.fresh }
+  }
+}
+
+const keptRefusal = (refusal: string): PhotoRefused =>
+  refused(
+    refusal === "limit" || refusal === "busy" || refusal === "owner" || refusal === "storage" ? refusal : "server",
+  )

@@ -1,4 +1,4 @@
-import type { DeckId } from "@airdesign/catalog"
+import type { DeckId, PhotoRecipe } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import { paintWords, textRead } from "./agent-read.js"
@@ -22,11 +22,20 @@ type ReadNode = {
   readonly textStyle?: string
   readonly fill?: string
   readonly color?: string
+  readonly photo?: PhotoRecipe
   readonly bound?: Readonly<Record<string, string>>
   readonly children: readonly doom.NodeId[]
 }
 
-function readNode(view: doom.Doom, node: doom.Node, boxes: Laid["boxes"]): ReadNode {
+type Photos = ReadonlyMap<string, PhotoRecipe>
+
+const imagesOf = (node: doom.Node) =>
+  (doom.propOf(node, "fills") ?? []).flatMap((paint) => (paint.kind === "image" ? [paint.asset] : []))
+
+function readNode(view: doom.Doom, node: doom.Node, boxes: Laid["boxes"], photos: Photos): ReadNode {
+  const photo = imagesOf(node)
+    .map((asset) => photos.get(asset))
+    .findLast((recipe) => recipe !== undefined)
   const role = doom.propOf(node, "role")
   const box = boxes?.get(node.id) ?? doom.propOf(node, "box")
   const text = doom.propOf(node, "text")
@@ -44,13 +53,27 @@ function readNode(view: doom.Doom, node: doom.Node, boxes: Laid["boxes"]): ReadN
     ...(fill === "" ? {} : { fill }),
     ...(color === undefined ? {} : { color: colorWords(color) }),
     ...(bound === undefined ? {} : { bound }),
+    ...(photo === undefined ? {} : { photo }),
     children: doom.childrenOf(view, node.id).map((child) => child.id),
   }
 }
 
-export function readNodes(view: doom.Doom, node: doom.Node, boxes: Laid["boxes"]): readonly ReadNode[] {
+const nodesIn = (view: doom.Doom, node: doom.Node) => {
   const below = doom.descendantsOf(view, node.id)
-  return (node.type === "slide" ? below : [node, ...below]).map((each) => readNode(view, each, boxes))
+  return node.type === "slide" ? below : [node, ...below]
+}
+
+export const imagesIn = (view: doom.Doom, node: doom.Node): readonly string[] => [
+  ...new Set([node, ...nodesIn(view, node)].flatMap(imagesOf)),
+]
+
+export function readNodes(
+  view: doom.Doom,
+  node: doom.Node,
+  boxes: Laid["boxes"],
+  photos: Photos = new Map(),
+): readonly ReadNode[] {
+  return nodesIn(view, node).map((each) => readNode(view, each, boxes, photos))
 }
 
 const laidViews = new WeakMap<object, { readonly view: doom.Doom; readonly laid: Map<string, Promise<Checked>> }>()

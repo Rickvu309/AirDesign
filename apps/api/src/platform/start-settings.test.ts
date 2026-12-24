@@ -45,6 +45,17 @@ describe("readStartSettings", () => {
     ).toMatchObject({ r2: undefined })
   })
 
+  it("reads the photo service only with both its address and its secret", () => {
+    const photo = { PHOTO_URL: "http://photo.internal:3100", PHOTO_SECRET: "example" }
+    expect(readStartSettings(good)).toMatchObject({ photo: undefined })
+    expect(readStartSettings({ ...good, ...photo })).toMatchObject({
+      photo: { url: "http://photo.internal:3100", secret: "example" },
+    })
+    expect(refused({ ...photo, PHOTO_SECRET: undefined })).toBe("PHOTO_SECRET")
+    expect(refused({ ...photo, PHOTO_URL: undefined })).toBe("PHOTO_URL")
+    expect(sentence({ ...photo, PHOTO_URL: "photo.internal" })).toContain("PHOTO_URL is not an http or https address")
+  })
+
   it("reads all four R2 settings together", () => {
     expect(
       readStartSettings({

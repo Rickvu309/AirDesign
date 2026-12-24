@@ -127,7 +127,7 @@ it("deletes the stored files on a later drain when the store fails during the de
   broken = false
   expect(deleted.status).toBe(200)
   const left = await personalRows(admin, person)
-  expect(left["deck.original_delete"]).toBe(2)
+  expect(left["deck.original_delete"]).toBe(3)
   expect(emptied(left)).toEqual(Object.keys(left).filter((table) => table !== "deck.original_delete"))
   expect(storedKeys(store, person.email)).toHaveLength(2)
 

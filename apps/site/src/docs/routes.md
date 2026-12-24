@@ -6,7 +6,7 @@ order: 5
 
 # API routes
 
-The AirDesign server answers these 95 routes. The editor calls them, and they change with it, so an agent works through the [MCP tools](/docs/tools/) instead.
+The AirDesign server answers these 96 routes. The editor calls them, and they change with it, so an agent works through the [MCP tools](/docs/tools/) instead.
 
 Caller: who the route says may call it. Our page is the editor or the site in a browser, agent is an agent over MCP or Aira, and OAuth client is an agent's sign-in software.
 
@@ -48,9 +48,9 @@ Sign-in yes: the route answers 401 without the editor's session cookie or an age
 | POST | admin | admin session | `/admin/data/add-credits` |
 | POST | admin | admin session | `/admin/data/take-back` |
 | POST | admin | admin session | `/admin/data/handle-feedback` |
-| POST | OAuth client | no | `/oauth/register` |
 | POST | our page | yes | `/oauth/client` |
 | POST | our page | yes | `/oauth/approve` |
+| POST | OAuth client | no | `/oauth/register` |
 | POST | OAuth client | no | `/oauth/token` |
 | POST | OAuth client | no | `/oauth/revoke` |
 | POST | our page | no | `/sign-in/email` |
@@ -76,6 +76,7 @@ Sign-in yes: the route answers 401 without the editor's session cookie or an age
 | POST | our page | yes | `/doom/run` |
 | POST | our page | yes | `/doom/runs` |
 | POST | our page | yes | `/doom/since` |
+| POST | our page | yes | `/decks/photo` |
 | POST | our page | yes | `/logos/find` |
 | POST | our page | yes | `/decks/share/people` |
 | POST | our page | yes | `/decks/share/set` |

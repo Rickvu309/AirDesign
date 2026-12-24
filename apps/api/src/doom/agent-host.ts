@@ -75,6 +75,7 @@ type AgentHostDeps = {
   readonly imageNet?: PinnedNet | undefined
   readonly logos?: LogoFinder
   readonly photos?: PhotoSearch | undefined
+  readonly photo?: ((made: (deck: DeckId, asset: StoredPicture) => void) => NonNullable<DeckHost["photo"]>) | undefined
   readonly screenshots?: DeckScreenshots
   readonly screenshotWait?: number | undefined
   readonly decks?: DeckCache
@@ -105,6 +106,15 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
     const written = JSON.stringify(edit)
     for (const sha256 of fresh) if (written.includes(sha256)) fresh.delete(sha256)
   }
+  const holding = async <Result>(work: Promise<Result>): Promise<Result> => {
+    fetching.add(work)
+    try {
+      return await work
+    } finally {
+      fetching.delete(work)
+    }
+  }
+  const photo = deps.photo?.((deck, asset) => freshOf(deck).add(asset))
   const guarded =
     <Args extends unknown[], Result>(run: (...args: Args) => Promise<Result>) =>
     async (...args: Args): Promise<Result | DoomRefusal> => {
@@ -281,13 +291,7 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
     }),
     images: async (deck, names) => {
       const rule = deps.reach?.aira === true ? personPictures(deps.reach.said()) : undefined
-      const found = storedImages(db, deck, email, names, images, (sha256) => freshOf(deck).add(sha256), rule)
-      fetching.add(found)
-      try {
-        return await found
-      } finally {
-        fetching.delete(found)
-      }
+      return holding(storedImages(db, deck, email, names, images, (sha256) => freshOf(deck).add(sha256), rule))
     },
     models: {
       keep: async (deck, bytes) => {
@@ -325,6 +329,15 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
         return undefined
       }
     },
+    ...(photo === undefined
+      ? {}
+      : {
+          photo: {
+            recipes: photo.recipes,
+            bake: (deck, asset, recipe) => holding(photo.bake(deck, asset, recipe)),
+            shadow: (deck, asset, shade) => holding(photo.shadow(deck, asset, shade)),
+          },
+        }),
     ...(deps.photos === undefined ? {} : { photos: searchesOnce(deps.photos) }),
     uploadLink: async (deck) => {
       try {

@@ -7,6 +7,7 @@ import type * as doom from "@airdesign/doom"
 import { ask, postgresInfo, serve, signInByCode } from "./harness.js"
 import { DeckListen, openPool, type Mail, type OriginalUpload } from "../index.js"
 import type { AiraSettings } from "../aira/aira.js"
+import type { PhotoService } from "../photo/photo-service.js"
 import type { AccountLimits } from "../platform/account-limits.js"
 import { LocalOriginalStore } from "../platform/local-original-store.js"
 import { startIds } from "../doom/doom-start.js"
@@ -38,6 +39,7 @@ export async function sharingStack(
     readonly truth?: Tally
     readonly imageNet?: PinnedNet
     readonly logoNet?: PinnedNet
+    readonly photoService?: PhotoService
   } = {},
 ) {
   const info = await postgresInfo()

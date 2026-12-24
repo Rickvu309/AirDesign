@@ -7,7 +7,7 @@ import { layoutChecked, mostAsked } from "../budget.js"
 import { handBack } from "../hand-back.js"
 import { defineOperation, kindWords, limitOf, type OperationContext } from "../operation.js"
 import { listed } from "../problems-answer.js"
-import { readNodes } from "../read-nodes.js"
+import { imagesIn, readNodes } from "../read-nodes.js"
 
 async function deckRead(at: OperationContext, find: unknown, cursor: unknown, limit: unknown) {
   const query = {
@@ -40,7 +40,9 @@ async function nodeRead(at: OperationContext, target: unknown, limit: unknown) {
   const layers = (
     node.type === "slide" ? lines : lines.filter((line) => inside.has(line.trim().split(" ")[0] as doom.NodeId))
   ).join("\n")
-  const nodes = readNodes(at.view, node, laid.boxes)
+  const images = imagesIn(at.view, node)
+  const photos = images.length === 0 ? undefined : await at.photo?.recipes(images)
+  const nodes = readNodes(at.view, node, laid.boxes, photos)
   if (at.view.nodes.size >= layoutChecked.turn) await handBack()
   const box = laid.boxes?.get(node.id) ?? doom.propOf(node, "box")
   const origin = doom.propOf(node, "origin")

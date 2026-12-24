@@ -178,7 +178,11 @@ export async function keepMedia(
 
 const dropSql = `
 with dropped as (
-  delete from deck.media where deck = $1 and sha256 = any($2::text[]) and claims = 1 returning key
+  delete from deck.media picture where deck = $1 and sha256 = any($2::text[]) and claims = 1 and not exists (
+    select 1 from deck.media_edit edit join deck.media baked on baked.deck = edit.deck and baked.sha256 = edit.sha256
+    where edit.deck = $1 and edit.original = picture.sha256
+      and not (edit.sha256 = any($2::text[]) and baked.claims = 1)
+  ) returning key
 )
 insert into deck.original_delete (key, owner, expires)
 select key, $3, now() from dropped

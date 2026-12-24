@@ -1,37 +1,13 @@
 import { hostedAccountLimits, type AccountLimits } from "./account-limits.js"
 import type { R2Settings } from "./r2-original-store.js"
 import { hostedInviteMails, type InviteMails } from "./mail-limit.js"
-import { settings, type Setting, type SettingName } from "./settings-table.js"
+import { type PhotoSettings, readPhoto } from "./photo-settings.js"
+import { type Environment, refusal, type StartRefusal, together, urlOf, value } from "./setting-read.js"
+import type { SettingName } from "./settings-table.js"
 
-type Environment = Readonly<Record<string, string | undefined>>
-
-export type StartRefusal = { readonly refusal: string }
-
-function described(name: SettingName): Setting {
-  const found: Setting | undefined = settings.find((each) => each.name === name)
-  if (found === undefined) throw new Error(name)
-  return found
-}
-
-function refusal(name: SettingName, problem: string, fix?: string): StartRefusal {
-  const { shape, example } = described(name)
-  return { refusal: `${name} ${problem}: ${fix ?? `set it to ${shape}, such as ${example}`}.` }
-}
-
-function value(env: Environment, name: SettingName): string | undefined {
-  const text = env[name]
-  return text === undefined || text.length === 0 ? undefined : text
-}
+export type { StartRefusal }
 
 const localHosts = ["localhost", "127.0.0.1", "[::1]"]
-
-function urlOf(text: string): URL | undefined {
-  try {
-    return new URL(text)
-  } catch {
-    return undefined
-  }
-}
 
 export function isLocalHost(host: string): boolean {
   return localHosts.includes(host.toLowerCase())
@@ -102,6 +78,7 @@ type StartSettings = {
   readonly believeNoFront: boolean
   readonly logoDevKey: string | undefined
   readonly pexelsKey: string | undefined
+  readonly photo: PhotoSettings | undefined
   readonly accountLimits: AccountLimits
   readonly compareFontLayout: boolean
   readonly aira: {
@@ -127,20 +104,6 @@ export type AdminSettings = {
   readonly github: { readonly repo: string; readonly token: string | undefined } | undefined
   readonly intercom: { readonly token: string } | undefined
   readonly linear: string | undefined
-}
-
-function together<const Names extends readonly SettingName[]>(
-  env: Environment,
-  names: Names,
-): { readonly values: { readonly [K in keyof Names]: string } } | StartRefusal | undefined {
-  const values = names.map((name) => value(env, name))
-  if (values.every((each) => each === undefined)) return undefined
-  const missing = names.find((name) => value(env, name) === undefined)
-  if (missing !== undefined) {
-    const given = names.filter((name) => value(env, name) !== undefined)
-    return refusal(missing, `is missing while ${given.join(" and ")} is set`)
-  }
-  return { values: values as { readonly [K in keyof Names]: string } }
 }
 
 function onOff(env: Environment, name: SettingName, fallback: boolean): boolean | StartRefusal {
@@ -332,6 +295,8 @@ export function readStartSettings(env: Environment): StartSettings | StartRefusa
   if ("refusal" in mail) return mail
   const r2 = readR2(env)
   if (r2 !== undefined && "refusal" in r2) return r2
+  const photo = readPhoto(env)
+  if (photo !== undefined && "refusal" in photo) return photo
   const airaState = value(env, "AIRA") ?? ""
   if (!["", "on", "off"].includes(airaState)) return refusal("AIRA", "is neither on nor off")
   const fontLibrary = onOff(env, "FONT_LIBRARY", true)
@@ -402,6 +367,7 @@ export function readStartSettings(env: Environment): StartSettings | StartRefusa
     believeNoFront: airaOn && countries && value(env, "FORWARD_SECRET") === undefined,
     logoDevKey: value(env, "LOGO_DEV_SECRET_KEY"),
     pexelsKey: value(env, "PEXELS_API_KEY"),
+    photo,
     accountLimits: limits,
     compareFontLayout: value(env, "NODE_ENV") === "development" && value(env, "AIRDESIGN_COMPARE_FONT_LAYOUT") === "1",
     aira: { on: airaOn, key: airaKey, secret: airaSecret, model, limits: { allowance, countries, ceiling } },

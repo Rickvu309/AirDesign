@@ -54,3 +54,5 @@ Swap each slot, a text layer, with `replace({ target, kind: "picture", fill: { i
 {{page}}
 `photos({ query, orientation?, count? })` finds free stock photos on Pexels, such as `photos({ query: "warm oak living room" }).photos`. Each has `image`, `width`, `height`, `alt`, `credit` and `page`. Set `image` as a picture fill or a picture block's tile, and print every photo's `credit` small along its edge or in the page's small print. If it answers that photo search is not set up, draw the subject or let type carry the page, and say so in your reply.
 {{end}}
+
+To straighten, light, cut out or clean up a photo, or to make several match, read `photo`.

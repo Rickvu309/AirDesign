@@ -109,6 +109,13 @@ export type Intent =
       readonly entries: Readonly<Record<string, DeckDefinitions[string] | null>>
       readonly follow?: readonly { readonly target: NodeId; readonly base: TreeNode; readonly next: TreeNode }[]
     }
+  | {
+      readonly op: "repaint"
+      readonly target: NodeId
+      readonly from: string
+      readonly to: string
+      readonly card?: boolean
+    }
   | ({
       readonly op: "move"
       readonly parent?: NodeId
