@@ -113,7 +113,7 @@ async function wholeOverview(
 ): Promise<AdminOverviewAnswer | "not-found"> {
   const page = await adminOverview(deps, viewer, ask)
   if (page === "not-found") return page
-  const { bars, ...totals } = page
+  const { returning, bars, ...totals } = page
   const asks = overviewAsks(desk, ask)
   const [feedback, sentry, posthog, visits, github, intercom] = await Promise.all([
     linked(desk, page.feedback),
@@ -123,7 +123,7 @@ async function wholeOverview(
     asks.github(),
     asks.intercom(),
   ])
-  return { ...totals, feedback, sentry, posthog, visits, github, intercom, bars }
+  return { ...totals, feedback, sentry, posthog, visits, github, intercom, returning, bars }
 }
 
 async function wholePerson(
