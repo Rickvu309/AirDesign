@@ -60,6 +60,9 @@ function fitWords(paint: ImagePaint): string {
   return `/crop(${[left, top, right, bottom].map(num).join(",")})`
 }
 
+const spotWords = (name: string, spot: { readonly x: number; readonly y: number } | undefined) =>
+  spot === undefined ? "" : `/${name}(${num(spot.x)},${num(spot.y)})`
+
 function oneWords(paint: Paint): string {
   if (paint.kind === "solid") return colorWords(paint.color)
   if (paint.kind === "image")
@@ -68,7 +71,11 @@ function oneWords(paint: Paint): string {
   const last = paint.stops.length - 1
   const even = paint.stops.every((stop, at) => stop.at === at / last)
   const placed = even ? "" : `/stops(${paint.stops.map((stop) => num(stop.at)).join(",")})`
-  return `${paint.shape === "radial" ? `radial(${colors})` : `gradient(${colors}@${num(paint.angle)})`}${placed}`
+  const fades = paint.stops.some(({ opacity = 1 }) => opacity < 1)
+    ? `/opacities(${paint.stops.map(({ opacity = 1 }) => num(opacity)).join(",")})`
+    : ""
+  if (paint.shape === "linear") return `gradient(${colors}@${num(paint.angle)})${placed}${fades}`
+  return `radial(${colors})${placed}${fades}${spotWords("center", paint.center)}${spotWords("radius", paint.radius)}`
 }
 
 const fadeWords = (paint: Paint) => (paint.opacity === undefined || paint.opacity === 1 ? "" : `@${num(paint.opacity)}`)

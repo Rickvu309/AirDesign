@@ -40,19 +40,36 @@ export function colorXml(hex: string, alpha: number): string {
     : `<a:srgbClr val="${value}"><a:alpha val="${fraction(alpha)}"/></a:srgbClr>`
 }
 
+type Stop = doom.GradientStop<doom.Hex>
+
 const solidXml = (hex: string, alpha: number): string => `<a:solidFill>${colorXml(hex, alpha)}</a:solidFill>`
+
+function withinBox(stops: readonly Stop[]): readonly Stop[] {
+  const past = stops.findIndex(({ at }) => at > 1)
+  if (past === -1) return stops.flatMap((stop, at) => (at === stops.length - 1 ? [stop, { ...stop, at: 1 }] : [stop]))
+  const [from, to] = [stops[Math.max(0, past - 1)]!, stops[past]!]
+  const share = to.at > from.at ? (1 - from.at) / (to.at - from.at) : 0
+  const inside = past === 0 ? [{ ...to, at: 0 }] : stops.slice(0, past)
+  return [...inside, { ...doom.mixedStop(from, to, share), at: 1 }]
+}
 
 function gradientXml(paint: Extract<doom.ResolvedPaint, { kind: "gradient" }>, alpha: number): string {
   const radial = paint.shape === "radial"
-  const reach = radial ? Math.SQRT1_2 : 1
-  const stops = paint.stops.map((stop) => ({ at: stop.at * reach, color: stop.color }))
-  const last = stops.at(-1)
-  const all = radial && last !== undefined ? [...stops, { at: 1, color: last.color }] : stops
-  const list = all
-    .map((stop) => `<a:gs pos="${fraction(stop.at)}">${colorXml(stop.color, alpha * paint.opacity)}</a:gs>`)
+  const { center = doom.gradientMiddle, radius = doom.gradientMiddle } = paint
+  const far = Math.hypot(Math.max(center.x, 1 - center.x), Math.max(center.y, 1 - center.y))
+  const reach = radial ? Math.sqrt(radius.x * radius.y) / far : 1
+  const placed = doom.straightStops(paint.stops).map((stop) => ({ ...stop, at: stop.at * reach }))
+  const list = (radial ? withinBox(placed) : placed)
+    .map(
+      ({ at, color, opacity = 1 }) =>
+        `<a:gs pos="${fraction(at)}">${colorXml(color, alpha * paint.opacity * opacity)}</a:gs>`,
+    )
     .join("")
+  const [left, top, right, bottom] = [center.x, center.y, 1 - center.x, 1 - center.y].map((share) =>
+    Math.round(share * unit),
+  )
   const direction = radial
-    ? `<a:path path="circle"><a:fillToRect l="50000" t="50000" r="50000" b="50000"/></a:path>`
+    ? `<a:path path="circle"><a:fillToRect l="${left}" t="${top}" r="${right}" b="${bottom}"/></a:path>`
     : `<a:lin ang="${turn(paint.angle)}" scaled="0"/>`
   return `<a:gradFill rotWithShape="1"><a:gsLst>${list}</a:gsLst>${direction}</a:gradFill>`
 }

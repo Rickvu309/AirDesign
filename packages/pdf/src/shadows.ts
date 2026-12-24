@@ -1,5 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { type Content, num } from "./content.js"
+import { fades, opacityAt } from "./gradients.js"
 import { type Grid, blur, emptyGrid, erode, fillPath, gray, like, shift } from "./raster.js"
 import { pathOps } from "./svg-path.js"
 
@@ -110,6 +111,19 @@ function paintBoxShadows(content: Content, node: doom.Resolved, shadows: readonl
   body()
 }
 
+function coverOf(node: doom.Resolved, source: Grid): Float32Array {
+  const { w, h } = node.box
+  const paints = node.fills.map((paint) => {
+    const stop = fades(paint) ? opacityAt(paint, w, h) : () => 1
+    return (x: number, y: number) => 1 - paint.opacity * stop(x, y)
+  })
+  return source.data.map((_, at) => {
+    const x = source.x + ((at % source.width) + 0.5) / source.scale
+    const y = source.y + (Math.floor(at / source.width) + 0.5) / source.scale
+    return 1 - paints.reduce((clear, paint) => clear * paint(x, y), 1)
+  })
+}
+
 function paintOutlineShadows(content: Content, node: doom.Resolved, shadows: readonly Shadow[], body: () => void) {
   const { w, h } = node.box
   const ops = pathOps(doom.outlineOf(node).fill ?? doom.roundedRectPath(w, h, node.radius))
@@ -122,7 +136,8 @@ function paintOutlineShadows(content: Content, node: doom.Resolved, shadows: rea
   )
   const clipToBox = `0 0 ${num(w)} ${num(h)} re W n`
   const only = drops.length === 1 && inners.length === 0 ? drops[0] : undefined
-  if (only !== undefined && only.blur === 0) {
+  const fading = node.fills.some(fades)
+  if (only !== undefined && only.blur === 0 && !fading) {
     content.saved(() =>
       content
         .transform([1, 0, 0, 1, only.x, only.y])
@@ -137,15 +152,16 @@ function paintOutlineShadows(content: Content, node: doom.Resolved, shadows: rea
   const source = gridOver({ x: 0, y: 0, w, h }, reach, Math.min(...shadows.map((shadow) => shadow.blur / 2)))
   const inBox = like(source)
   fillPath(inBox, `0 0 m ${num(w)} 0 l ${num(w)} ${num(h)} l 0 ${num(h)} l h`)
-  fillPath(source, ops, alpha)
-  source.data.forEach((value, at) => (source.data[at] = value * inBox.data[at]!))
+  const cover = fading ? coverOf(node, source) : undefined
+  fillPath(source, ops, cover === undefined ? alpha : 1)
+  source.data.forEach((value, at) => (source.data[at] = value * inBox.data[at]! * (cover?.[at] ?? 1)))
   const shades = inners.map((shadow) => {
     const soft = blur(erode(shift(source, shadow.x, shadow.y), shadow.spread), shadow.blur / 2)
     return {
       shadow,
       edge: like(
         source,
-        soft.data.map((value) => Math.max(0, alpha - value)),
+        soft.data.map((value, at) => Math.max(0, (cover?.[at] ?? alpha) - value)),
       ),
     }
   })

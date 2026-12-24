@@ -56,7 +56,7 @@ const colours = (paint: ResolvedPaint): readonly Hex[] =>
     : paint.kind === "solid"
       ? [paint.color]
       : paint.kind === "gradient"
-        ? paint.stops.map(({ color }) => color)
+        ? paint.stops.flatMap(({ color, opacity = 1 }) => (opacity <= 0 ? [] : [color]))
         : []
 
 const paintsOf = (layer: Resolved) => [...layer.fills, ...layer.strokes]

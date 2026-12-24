@@ -46,14 +46,19 @@ export type ImagePaint = {
   readonly filters?: { readonly exposure?: number; readonly contrast?: number; readonly saturation?: number }
   readonly recolor?: Color
 }
+export type GradientStop<C = Color> = { readonly at: number; readonly color: C; readonly opacity?: number }
+export type GradientPlace = {
+  readonly center?: { readonly x: number; readonly y: number }
+  readonly radius?: { readonly x: number; readonly y: number }
+}
 export type Paint = (
   | { readonly kind: "solid"; readonly color: Color }
-  | {
+  | ({
       readonly kind: "gradient"
       readonly shape: "linear" | "radial"
       readonly angle: number
-      readonly stops: readonly { readonly at: number; readonly color: Color }[]
-    }
+      readonly stops: readonly GradientStop[]
+    } & GradientPlace)
   | ImagePaint
 ) & { readonly opacity?: number; readonly visible?: boolean }
 
@@ -97,6 +102,8 @@ export const readSides: Reader<Sides> = object({ t: size, r: size, b: size, l: s
 
 const fraction = finite(0, 1)
 const filter = finite(-1, 1)
+const reach = finite(-10, 10)
+const spread = finite(0.001, 100)
 const onPaint = { opacity: fraction, visible: boolean }
 
 const shortAsset = words(128, 1)
@@ -112,9 +119,9 @@ export const readPaint: Reader<Paint> = variant("kind", {
     {
       shape: literal(["linear", "radial"]),
       angle: finite(-3600, 3600),
-      stops: list(object({ at: fraction, color: readColor }), 16, 2),
+      stops: list(object({ at: fraction, color: readColor }, { opacity: fraction }), 16, 2),
     },
-    onPaint,
+    { ...onPaint, center: object({ x: reach, y: reach }), radius: object({ x: spread, y: spread }) },
   ),
   image: object(
     { asset: readAsset, fit: literal(["fill", "fit", "crop", "tile"]) },

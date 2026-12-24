@@ -15,7 +15,8 @@ type Scene = {
   readonly nodes: readonly doom.Resolved[]
   readonly background: readonly doom.ResolvedPaint[]
 }
-type Stop = { readonly at: number; readonly color: doom.Hex }
+type Stop = doom.GradientStop<doom.Hex>
+type Place = Pick<Extract<doom.ResolvedPaint, { kind: "gradient" }>, "center" | "radius">
 
 const size = { w: 1920, h: 1080 }
 
@@ -61,6 +62,15 @@ const many: readonly Stop[] = [
 function gradient(angle: number, stops = two, shape: "linear" | "radial" = "linear", opacity = 1): doom.ResolvedPaint {
   return { kind: "gradient", shape, angle, stops, opacity }
 }
+
+const placed = (stops: readonly Stop[], place: Place): doom.ResolvedPaint => ({
+  kind: "gradient",
+  shape: "radial",
+  angle: 0,
+  stops,
+  opacity: 1,
+  ...place,
+})
 
 const stroke = (weight: number, look: Partial<doom.StrokeStyle> = {}): doom.StrokeStyle => ({
   weight,
@@ -365,6 +375,65 @@ const outlineShadows = [
   }),
 ]
 
+const vanishing = (from: doom.Hex, to: doom.Hex): readonly Stop[] => [
+  { at: 0, color: from },
+  { at: 1, color: to, opacity: 0 },
+]
+
+const half: readonly Stop[] = [
+  { at: 0, color: sun, opacity: 0.9 },
+  { at: 0.5, color: ink, opacity: 0.2 },
+  { at: 1, color: rose, opacity: 0.8 },
+]
+
+const blob = { kind: "path", d: "M0 120C0 27 90 0 150 0S300 40 300 120 225 240 150 240 0 213 0 120Z" } as const
+
+const fadesOver = (side: string, left: number, art: doom.Hex): readonly doom.Resolved[] => [
+  node(`${side}-linear`, { box: box(left, 60, 260, 200), fills: [solid(art), gradient(30, vanishing(white, black))] }),
+  node(`${side}-half`, { box: box(left + 300, 60, 260, 200), fills: [gradient(0, half)] }),
+  node(`${side}-faded`, { box: box(left + 600, 60, 260, 200), fills: [gradient(90, half, "radial", 0.6)] }),
+  node(`${side}-ball`, {
+    box: box(left, 320, 300, 300),
+    geometry: { kind: "ellipse" },
+    fills: [
+      solid(art),
+      placed(
+        vanishing(black, white)
+          .toReversed()
+          .map((stop, at) => ({ ...stop, at })),
+        {
+          center: { x: 0.35, y: 0.3 },
+          radius: { x: 0.8, y: 0.8 },
+        },
+      ),
+      placed(vanishing(white, white), { center: { x: 0.35, y: 0.3 }, radius: { x: 0.3, y: 0.25 } }),
+    ],
+  }),
+  node(`${side}-cast`, {
+    box: box(left + 440, 340, 300, 240),
+    geometry: blob,
+    fills: [gradient(90, vanishing(rose, sun))],
+    effects: [shadow({ opacity: 0.6, x: 40, y: 30, blur: 16 })],
+  }),
+  node(`${side}-ring`, {
+    box: box(left + 20, 700, 240, 240),
+    strokes: [gradient(45, vanishing(leaf, black))],
+    stroke: stroke(28),
+    geometry: { kind: "ellipse" },
+  }),
+  node(`${side}-spot-ring`, {
+    box: box(left + 340, 700, 480, 240),
+    strokes: [placed(half, { center: { x: 0.2, y: 0.2 }, radius: { x: 0.9, y: 0.6 } })],
+    stroke: stroke(28),
+  }),
+]
+
+const gradientFades = [
+  node("night", { box: box(960, 0, 960, 1080), fills: [solid(black)] }),
+  ...fadesOver("day", 50, ink),
+  ...fadesOver("night", 1010, leaf),
+]
+
 export function effectScenes(): Scene[] {
   const scene = (name: string, nodes: readonly doom.Resolved[], background: readonly doom.ResolvedPaint[] = []) => ({
     name,
@@ -381,6 +450,7 @@ export function effectScenes(): Scene[] {
       ]),
     ]),
     scene("effect-stroke-gradients", strokeGradients),
+    scene("effect-gradient-fades", gradientFades, [solid(paper)]),
     scene("effect-masks", masks),
     scene("effect-path-fades", pathFades),
     scene("effect-box-shadows", boxShadows, [solid(paper)]),

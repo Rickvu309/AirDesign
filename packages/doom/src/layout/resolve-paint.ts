@@ -15,7 +15,9 @@ export function resolvePaints(paints: readonly Paint[] | undefined, theme: Theme
           kind: "gradient",
           shape: paint.shape,
           angle: paint.angle,
-          stops: paint.stops.map((stop) => ({ at: stop.at, color: resolveColor(stop.color, theme) })),
+          stops: paint.stops.map((stop) => ({ ...stop, color: resolveColor(stop.color, theme) })),
+          ...(paint.center === undefined ? {} : { center: paint.center }),
+          ...(paint.radius === undefined ? {} : { radius: paint.radius }),
           opacity,
         },
       ]

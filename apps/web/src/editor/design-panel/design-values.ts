@@ -11,7 +11,7 @@ const middle = 50_000
 function panelPaintOf(paint: doom.Paint): PanelPaint {
   if (paint.kind === "solid") return { solid: paint.color }
   if (paint.kind === "image") return { image: paint.asset }
-  const stops = paint.stops.map((stop) => ({ pos: Math.round(stop.at * wholeFraction), color: stop.color }))
+  const stops = paint.stops.map(({ at, ...stop }) => ({ ...stop, pos: Math.round(at * wholeFraction) }))
   const shade =
     paint.shape === "radial"
       ? { path: { kind: "circle" as const, focus: { l: middle, t: middle, r: middle, b: middle } } }
@@ -23,6 +23,11 @@ function panelPaintOf(paint: doom.Paint): PanelPaint {
         }
   return { gradient: { stops, shade, rotateWithShape: true } }
 }
+
+const placeOf = ({ center, radius }: Extract<doom.Paint, { kind: "gradient" }>) => ({
+  ...(center === undefined ? {} : { center }),
+  ...(radius === undefined ? {} : { radius }),
+})
 
 export function doomPaintOf(value: unknown, kept: doom.Paint | undefined): doom.Paint | null {
   if (typeof value !== "object" || value === null) return null
@@ -37,12 +42,15 @@ export function doomPaintOf(value: unknown, kept: doom.Paint | undefined): doom.
     const gradient = value.gradient as PanelGradient
     const stops = gradient.stops.flatMap((stop) => {
       const color = doom.readColor(stop.color)
-      return color === undefined ? [] : [{ at: Math.min(1, Math.max(0, stop.pos / wholeFraction)), color }]
+      if (color === undefined) return []
+      const faded = stop.opacity === undefined ? {} : { opacity: stop.opacity }
+      return [{ at: Math.min(1, Math.max(0, stop.pos / wholeFraction)), color, ...faded }]
     })
     if (stops.length < 2) return null
     const radial = "path" in gradient.shade
     const angle = "linear" in gradient.shade ? Math.round(gradient.shade.linear.angle / degreeAngle) : 0
-    return { kind: "gradient", shape: radial ? "radial" : "linear", angle, stops, ...extra }
+    const place = radial && kept?.kind === "gradient" ? placeOf(kept) : {}
+    return { kind: "gradient", shape: radial ? "radial" : "linear", angle, stops, ...place, ...extra }
   }
   if ("image" in value && typeof value.image === "string")
     return kept?.kind === "image" && kept.asset === value.image

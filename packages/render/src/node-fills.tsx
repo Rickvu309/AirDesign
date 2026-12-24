@@ -1,15 +1,28 @@
 import * as doom from "@airdesign/doom"
 import type { CSSProperties } from "react"
+import { withOpacity } from "./node-effects.js"
 
 type Paint = doom.ResolvedPaint
+type Gradient = Extract<Paint, { kind: "gradient" }>
 
 export type AssetUrl = (asset: string) => string | undefined
 
 export const shownAsset = (assetUrl: AssetUrl, asset: string): string | undefined =>
   doom.embeddedPng(asset) === null ? assetUrl(asset) : asset
 
-const stopText = (stops: readonly { readonly at: number; readonly color: string }[]) =>
-  stops.map((stop) => `${stop.color} ${String(Math.round(stop.at * 10_000) / 100)}%`).join(", ")
+const percent = (share: number) => `${String(Math.round(share * 10_000) / 100)}%`
+
+const stopText = (stops: Gradient["stops"]) =>
+  stops
+    .map(({ at, color, opacity = 1 }) => `${opacity === 1 ? color : withOpacity(color, opacity)} ${percent(at)}`)
+    .join(", ")
+
+function radialText({ center, radius }: Gradient): string {
+  if (center === undefined && radius === undefined) return "closest-side"
+  const { x: cx, y: cy } = center ?? doom.gradientMiddle
+  const { x: rx, y: ry } = radius ?? doom.gradientMiddle
+  return `${percent(rx)} ${percent(ry)} at ${percent(cx)} ${percent(cy)}`
+}
 
 function imageLook(paint: Extract<Paint, { kind: "image" }>, url: string): CSSProperties {
   const filters = paint.filters
@@ -60,7 +73,7 @@ export function paintLook(paint: Paint, assetUrl: AssetUrl): CSSProperties | nul
     return {
       background:
         paint.shape === "radial"
-          ? `radial-gradient(closest-side, ${stopText(paint.stops)})`
+          ? `radial-gradient(${radialText(paint)}, ${stopText(paint.stops)})`
           : `linear-gradient(${String(paint.angle + 90)}deg, ${stopText(paint.stops)})`,
     }
   const url = shownAsset(assetUrl, paint.asset)

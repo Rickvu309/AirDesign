@@ -4,7 +4,7 @@ import type { CSSProperties } from "react"
 type Effect = doom.ResolvedEffect
 type Shadow = Extract<Effect, { color: string }>
 
-const withOpacity = (hex: string, opacity: number): string => {
+export const withOpacity = (hex: string, opacity: number): string => {
   const [r, g, b] = [1, 3, 5].map((at) => Number.parseInt(hex.slice(at, at + 2), 16))
   return `rgb(${String(r)} ${String(g)} ${String(b)} / ${String(opacity)})`
 }
