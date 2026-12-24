@@ -5,10 +5,10 @@ import { type Pixels, shrunk, throughTable } from "./photo-pixels.js"
 import { castOf, type PhotoStats, statsOf, type Tint } from "./photo-stats.js"
 import { type Grade, type Knots, labOfBytes, tableOf, tablePoints, toned, untouched } from "./photo-tone.js"
 
-export const judgedSide = 256
+const judgedSide = 256
 const unseen = 0.015
 
-export type Auto = { readonly grade: Grade; readonly product: number }
+type Auto = { readonly grade: Grade; readonly product: number }
 
 function balanceOf(stats: PhotoStats, product: number, colored: number): Tint {
   const [a, b] = castOf(stats)

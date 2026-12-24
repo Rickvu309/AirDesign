@@ -51,7 +51,7 @@ export function toned(
   return y + contrast * 4 * y * (1 - y) * (y - pivot)
 }
 
-export function throughKnots({ from, to }: Knots): (x: number) => number {
+function throughKnots({ from, to }: Knots): (x: number) => number {
   const spans = from.length - 1
   const wide = Array.from({ length: spans }, (_, at) => from[at + 1]! - from[at]!)
   const rise = wide.map((w, at) => (to[at + 1]! - to[at]!) / w)
@@ -77,7 +77,7 @@ export function throughKnots({ from, to }: Knots): (x: number) => number {
   }
 }
 
-export function grading(grade: Grade): (rgb: Triple) => Triple {
+function grading(grade: Grade): (rgb: Triple) => Triple {
   const [castA, castB] = grade.cast
   const balanced = Math.max(Math.abs(castA), Math.abs(castB)) > 1e-5
   const white = linearOf(0.8, castA, castB)

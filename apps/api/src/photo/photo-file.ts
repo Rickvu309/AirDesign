@@ -4,7 +4,7 @@ import sharp from "sharp"
 
 import type { Pixels } from "./photo-pixels.js"
 
-export const longestSide = 4_096
+const longestSide = 4_096
 const seeThroughSide = 2_560
 const leastSide = 640
 

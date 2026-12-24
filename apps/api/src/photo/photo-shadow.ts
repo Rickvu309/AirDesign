@@ -14,7 +14,7 @@ import {
 import { type Ground, groundOf } from "./photo-shadow-ground.js"
 import type { Pixels } from "./photo-pixels.js"
 
-export const lightSides = ["left", "right", "above"] as const
+const lightSides = ["left", "right", "above"] as const
 export type LightSide = (typeof lightSides)[number]
 
 export const workSide = 640

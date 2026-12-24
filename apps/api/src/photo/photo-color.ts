@@ -55,7 +55,7 @@ export function smooth(from: number, to: number, x: number): number {
 
 export const linear = (s: number) => (s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4)
 
-export function encoded(value: number): number {
+function encoded(value: number): number {
   const l = clamp(value, 0, 1)
   return l <= 0.0031308 ? l * 12.92 : 1.055 * l ** (1 / 2.4) - 0.055
 }

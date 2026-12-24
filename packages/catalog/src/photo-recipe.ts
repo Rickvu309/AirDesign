@@ -4,7 +4,7 @@ import { type StoredPicture, storedPictureInput } from "./stored-picture.js"
 import { deckInput, fieldRefusalOf, inputRefusal, readInput } from "./wire.js"
 
 const photoSliders = ["exposure", "contrast", "warmth", "saturation"] as const
-export type PhotoSlider = (typeof photoSliders)[number]
+type PhotoSlider = (typeof photoSliders)[number]
 
 export type PhotoBox = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 export type PhotoMark =
@@ -19,7 +19,7 @@ export type PhotoRecipe = {
   readonly erase?: readonly PhotoMark[]
 }
 
-export const photoLimits = { straighten: 15, marks: 40, points: 400 } as const
+const photoLimits = { straighten: 15, marks: 40, points: 400 } as const
 
 const fraction = z.number().min(0).max(1)
 const side = z.number().gt(0).max(1)
@@ -41,7 +41,7 @@ const markInput = z.union([
   }),
 ])
 
-export const photoRecipeInput = z.strictObject({
+const photoRecipeInput = z.strictObject({
   straighten: z.number().min(-photoLimits.straighten).max(photoLimits.straighten).exactOptional(),
   light: z
     .union([

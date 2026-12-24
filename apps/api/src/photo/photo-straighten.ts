@@ -4,7 +4,7 @@ import type { Pixels } from "./photo-pixels.js"
 
 const softEdge = 2
 
-export function innerSize(width: number, height: number, degrees: number) {
+function innerSize(width: number, height: number, degrees: number) {
   const angle = (Math.abs(degrees) * Math.PI) / 180
   const [sin, cos] = [Math.sin(angle), Math.cos(angle)]
   const scale = Math.min(width / (width * cos + height * sin), height / (width * sin + height * cos))

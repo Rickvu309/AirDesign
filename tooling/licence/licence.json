@@ -181,6 +181,30 @@
   ],
   "pictures": [
     {
+      "file": "apps/api/src/photo/testing/haze.png",
+      "shows": "a pale hazy test scene of plain shapes, drawn by us"
+    },
+    {
+      "file": "apps/api/src/photo/testing/mug.png",
+      "shows": "the white outline mask of a mug, drawn by us"
+    },
+    {
+      "file": "apps/api/src/photo/testing/product.png",
+      "shows": "a purple test disc on a light ground, drawn by us"
+    },
+    {
+      "file": "apps/api/src/photo/testing/stool.png",
+      "shows": "the white outline mask of a stool, drawn by us"
+    },
+    {
+      "file": "apps/api/src/photo/testing/warm.png",
+      "shows": "a warm brown test scene of plain shapes, drawn by us"
+    },
+    {
+      "file": "apps/api/src/photo/testing/wheels.png",
+      "shows": "the white outline mask of a bicycle, drawn by us"
+    },
+    {
       "file": "apps/site/public/apple-touch-icon.png",
       "shows": "the AirDesign A mark on a plain ground, drawn by us"
     },

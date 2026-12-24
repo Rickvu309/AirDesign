@@ -23,7 +23,7 @@ export type PhotoStats = {
   readonly plain: number
 }
 
-export function quantiles(values: ArrayLike<number>, weights: ArrayLike<number>, at: readonly number[]): number[] {
+function quantiles(values: ArrayLike<number>, weights: ArrayLike<number>, at: readonly number[]): number[] {
   const order = Uint32Array.from({ length: values.length }, (_, index) => index).sort((a, b) => values[a]! - values[b]!)
   const sums = new Float64Array(order.length)
   let sum = 0
