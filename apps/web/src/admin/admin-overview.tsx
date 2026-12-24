@@ -29,6 +29,7 @@ import { adminRow, adminText, followLink, type AdminNavigate } from "./admin-nav
 import { NeedsYou } from "./admin-needs"
 import { AdminPeriodControl } from "./admin-period"
 import { SiteVisits } from "./admin-visits"
+import { ReturnedByAgent, ReturningGrid } from "./admin-returning"
 import { AdminServicePanel, type IssueLinks, type OverviewServices } from "./admin-services"
 
 type Feedback = AdminOverview["feedback"]
@@ -203,6 +204,14 @@ export function AdminOverviewView({
           </AdminPanel>
           <AdminPanel title={adminCopy.funnelTitle} tag={adminCopy.database}>
             <Funnel funnel={data.funnel} />
+          </AdminPanel>
+        </div>
+        <div className="mt-3 grid grid-cols-[3fr_2fr] gap-3 max-xl:grid-cols-1">
+          <AdminPanel title={adminCopy.whoComesBack} tag={adminCopy.database}>
+            <ReturningGrid key={String(data.hideTeam)} returning={data.returning} navigate={navigate} />
+          </AdminPanel>
+          <AdminPanel title={adminCopy.agentSplit} tag={adminCopy.database}>
+            <ReturnedByAgent agentSplit={data.returning.agentSplit} />
           </AdminPanel>
         </div>
       </div>
