@@ -46,8 +46,17 @@ async function noteChanges({ page, view, deck, slide, layer, bar, button, ask, a
   expect(await width(earlier)).toBeCloseTo(was, 0)
   expect(await width(now)).toBeGreaterThan(was * 1.5)
   await capture("chat-view-note-before")
+  await page.waitForTimeout(600)
   await page.mouse.up()
   await expect(earlier).toBeHidden()
+  for (const press of [(each) => each.click(), (each) => each.dispatchEvent("click")]) {
+    await press(button(slideNotesCopy.seeBefore))
+    await expect(earlier).toBeVisible()
+    await page.waitForTimeout(200)
+    await press(button(slideNotesCopy.seeBefore))
+    await expect(earlier).toBeHidden()
+    await page.waitForTimeout(200)
+  }
 
   await page.evaluate(() => window.frameView("handed", { takesMessages: true }))
   const handed = page.frameLocator("#handed")
@@ -59,6 +68,8 @@ async function noteChanges({ page, view, deck, slide, layer, bar, button, ask, a
   await page.keyboard.down(shortcutCopy.keyNames.Enter)
   await expect(handed.locator(`.deck-view-before [data-node="${layer}"]`)).toBeVisible()
   await page.keyboard.up(shortcutCopy.keyNames.Enter)
+  await page.keyboard.press(shortcutCopy.keyNames.Enter)
+  await expect(handed.locator(`.deck-view-before [data-node="${layer}"]`)).toBeHidden()
   await ask("handed", "ui/resource-teardown", {})
   await page.locator("#handed").evaluate((frame) => frame.remove())
 
@@ -94,7 +105,7 @@ async function noteChanges({ page, view, deck, slide, layer, bar, button, ask, a
   await call("airdesign_undo_run", { deck, runId: added.runId })
   await thumb(slide).click()
   note(
-    "An agent's change ticked its note and left the other one waiting. Holding the button showed the earlier slide, a newer copy of the view took the notes over, undoing the run took the tick back, and the view went to the next slide the agent changed and traced the layer.",
+    "An agent's change ticked its note and left the other one waiting. Holding the button showed the earlier slide, one press or a bare click kept it up until the next, a newer copy of the view took the notes over, undoing the run took the tick back, and the view went to the next slide the agent changed and traced the layer.",
   )
 }
 
