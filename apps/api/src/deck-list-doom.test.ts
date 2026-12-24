@@ -7,7 +7,15 @@ import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail } from "./index.js"
 import { starts } from "@airdesign/doom/testing"
 
-type Row = { deck: string; name: string; edited: string; created: string; trashed?: string; starred?: boolean }
+type Row = {
+  deck: string
+  name: string
+  edited: string
+  created: string
+  trashed?: string
+  starred?: boolean
+  size?: { w: number; h: number }
+}
 type Listed = {
   ok: boolean
   decks: (Row & { doom?: { rev: number } })[]
@@ -81,6 +89,15 @@ describe("a doom deck in the deck list", () => {
     expect(live).toMatchObject({ deck, name: starts.deckName.deck, doom: { rev: 1 }, starred: false })
     expect(new Date(live?.created ?? "").toISOString()).toBe(live?.created)
     expect(new Date(live?.edited ?? "").toISOString()).toBe(live?.edited)
+  })
+
+  it("is listed with the size of its slides, and with the new size once that changes", async () => {
+    const deck = await made()
+    const before = (await found(deck)).live?.size
+    expect(before).toEqual({ w: 1920, h: 1080 })
+    const writes = [{ node: "s:1", prop: "size", value: { w: 1080, h: 1920 } }]
+    await post(doomRoutes.edit.path, { deck, edit: { once: "tall", author: { kind: "person", id: "t" }, writes } })
+    expect((await found(deck)).live?.size).toEqual({ w: 1080, h: 1920 })
   })
 
   it("is not listed for another account", async () => {

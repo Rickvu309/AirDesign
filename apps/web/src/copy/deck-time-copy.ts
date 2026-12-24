@@ -22,6 +22,14 @@ export function age(then: number, now: number) {
   return "just now"
 }
 
+function shortAge(then: number, now: number) {
+  const hours = Math.max(0, Math.floor((now - then) / hourLength))
+  const days = Math.floor(hours / 24)
+  if (days >= 7) return `${Math.floor(days / 7)}w ago`
+  if (days >= 1) return `${days}d ago`
+  return hours >= 1 ? `${hours}h ago` : "Just now"
+}
+
 export function deckTime(iso: string, now: number) {
   const time = Date.parse(iso)
   const words = age(time, now)
@@ -32,6 +40,7 @@ export function deckTime(iso: string, now: number) {
   return {
     row: older ? date : `${words.charAt(0).toUpperCase()}${words.slice(1)}`,
     card: older ? `Edited on ${date}` : `Edited ${words}`,
+    short: older ? date : shortAge(time, now),
     created: date,
     trash: `Deleted ${words}, ${left} ${left === 1 ? "day" : "days"} left`,
   }

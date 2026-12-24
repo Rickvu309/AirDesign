@@ -10,6 +10,7 @@ type Listed = {
   readonly created: string
   readonly starred: boolean
   readonly product: Product
+  readonly size?: { readonly w: number; readonly h: number }
   readonly doom: { readonly rev: number }
 }
 
@@ -23,6 +24,8 @@ type ListRow = {
   readonly trashed: Date | null
   readonly starred: boolean
   readonly product: Product
+  readonly width: number | null
+  readonly height: number | null
   readonly rev: number
 }
 
@@ -59,10 +62,11 @@ const expireSql = deletedDoomSql("owner = $1 and trashed < now() - interval '30 
 const deleteSql = deletedDoomSql("owner = $1 and id = any($2::text[]) and trashed is not null")
 
 const listSql = `
-select id, name, edited, created, trashed, starred, product, rev
-from deck.doom
+select doom.id, name, edited, created, trashed, starred, product, rev,
+  (root.node #>> '{size,w}')::float8 as width, (root.node #>> '{size,h}')::float8 as height
+from deck.doom left join deck.doom_node root on root.deck = doom.id and root.type = 'deck'
 where owner = $1
-order by edited desc, created desc, id
+order by edited desc, created desc, doom.id
 `
 
 const starSql = "update deck.doom set starred = $3 where id = $1 and owner = $2 returning starred"
@@ -88,6 +92,7 @@ function listed(row: ListRow): Listed {
     created: row.created.toISOString(),
     starred: row.starred,
     product: row.product,
+    ...(row.width === null || row.height === null ? {} : { size: { w: row.width, h: row.height } }),
     doom: { rev: row.rev },
   }
 }

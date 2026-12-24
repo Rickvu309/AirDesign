@@ -1,0 +1,14 @@
+layer: feature
+dependencies:
+  - apps/web/src/aira
+  - apps/web/src/aira-body
+  - apps/web/src/christmas
+  - apps/web/src/components
+  - apps/web/src/copy
+  - apps/web/src/lib
+  - apps/web/src/motion
+enforce_folder_privacy: true
+public:
+  - files-wall.tsx
+max_public_names: 3
+max_lines: 1600
