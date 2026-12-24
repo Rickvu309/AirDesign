@@ -7,13 +7,16 @@ import { describe, expect, it } from "vitest"
 import { scriptLimits } from "./budget.js"
 import {
   armReport,
-  benchDeck,
+  benchDeck as benchWith,
   compareArms,
   deckBriefs,
   physicsCodes,
   splitDefects,
   type DeckScore,
 } from "./testing/evals.js"
+
+const benchDeck = (deck: doom.Doom, options: Partial<Parameters<typeof benchWith>[1]> = {}) =>
+  benchWith(deck, { measure: async () => ({ measure: doom.measureWith({}), missing: new Map() }), ...options })
 
 const box = (x: number, y: number, w: number, h: number) => ({ x, y, w, h, rotation: 0, flipH: false, flipV: false })
 const words = (markdown: string, style: doom.TextStyleName = "body") => doom.textFromMarkdown(markdown, style)
