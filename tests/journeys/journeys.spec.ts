@@ -42,6 +42,7 @@ async function drive(name: string, page: Page, context: BrowserContext): Promise
 const slowJourneys = new Map([
   ["calendar-undo", "Two calendar undo and redo cycles and a PDF export"],
   ["aira-resume", "Three interrupted builds, each resumed and checked row by row"],
+  ["present-cubes", "Waits for the cubes to move in full five times, drawn without a graphics card"],
   ["chat-deck-view", "Waits out the view's real 2, 4 and 8 second retry backoff"],
 ])
 
