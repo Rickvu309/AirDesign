@@ -82,6 +82,7 @@ describe("the taste entry", () => {
       "staleNumbers",
       "startContent",
       "startRules",
+      "starterWords",
       "storeModels",
       "storedMeshesIn",
       "storedModelsIn",

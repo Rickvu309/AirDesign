@@ -1,8 +1,22 @@
 import { type Doom, type NodeId, type Text, descendantsOf, propOf } from "@airdesign/doom"
 
 import { around, excerpt } from "./excerpt.js"
+import { startRules } from "./start-rules.js"
 
-export type PlaceholderProblem = { readonly node: NodeId; readonly code: "placeholder"; readonly words: string }
+export type PlaceholderProblem = {
+  readonly node: NodeId
+  readonly code: "placeholder"
+  readonly words: string
+  readonly starter?: true
+}
+
+export function starterWords(doom: Doom, id: NodeId): string | undefined {
+  const node = doom.nodes.get(id)
+  const role = propOf(node, "role")
+  if (role !== "title" && role !== "subtitle") return undefined
+  const { chars } = startRules[role]
+  return propOf(node, "text")?.chars === chars ? chars : undefined
+}
 
 type Key = { readonly at: number; readonly length: number }
 type Found = { readonly at: number; readonly words: string; readonly key?: Key }
@@ -206,8 +220,10 @@ export function* placeholderProblems(
     for (const node of descendantsOf(doom, slide)) {
       const text = propOf(node, "text")
       if (text === undefined || propOf(node, "hidden") === true) continue
-      const words = placeholderIn(text.chars)
-      if (words !== undefined) found.push({ node: node.id, code: "placeholder", words })
+      const starter = starterWords(doom, node.id)
+      const words = starter ?? placeholderIn(text.chars)
+      if (words !== undefined)
+        found.push({ node: node.id, code: "placeholder", words, ...(starter === undefined ? {} : { starter: true }) })
       yield text
     }
   return found

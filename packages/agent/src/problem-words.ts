@@ -17,6 +17,7 @@ import {
   joined,
   type Said,
   say,
+  starterWords,
 } from "@airdesign/taste"
 
 type DroppedEdits = {
@@ -72,6 +73,8 @@ const counted = (count: number, one: "layer" | "line" | "character") => say`${co
 const moved = (by: number) => say`${by > 0 ? "down" : "up"} ${Math.abs(by)} px`
 
 const colourWords = (colour: string) => bare(colour) ?? quote(colour)
+
+const starterFix = say`write its real words, or remove it if the slide needs none.`
 
 const ruleGap = 16
 
@@ -211,6 +214,13 @@ function panelNumberNote({ node, value, near }: Extract<Finding, { code: "panel-
     : say`${node}: the headline number says ${quote(value)} and the exhibit beside it says ${quote(near)}; the title, the headline number and the exhibit must give one figure, so correct the one that is wrong.`
 }
 
+function overlapNote(fold: doom.Doom, { node, with: other, area }: Extract<Finding, { code: "overlap" }>): Said {
+  const over = say`over ${area.w}x${area.h} px at ${area.x},${area.y}`
+  const starter = [node, other].find((id) => starterWords(fold, id) !== undefined)
+  if (starter === undefined) return say`${node}: its words and ${other} overlap ${over}; move one clear of the other.`
+  return say`${starter}: ${quote(starterWords(fold, starter)!)} is a new slide's starter text, and ${starter === node ? other : node} overlaps it ${over}; ${starterFix}`
+}
+
 function smallNote(problem: Extract<Finding, { code: "small-text" }>): Said {
   const { node, size, min, wraps } = problem
   const said = say`${node}: its words are ${size} px, under the ${min} px a room can read; set size: ${min}`
@@ -232,10 +242,8 @@ export function problemNote(fold: doom.Doom, problem: Finding): Said {
       return staleNote(fold, problem)
     case "overflow":
       return overflowNote(fold, problem)
-    case "overlap": {
-      const { x, y, w, h } = problem.area
-      return say`${node}: its words and ${problem.with} overlap over ${w}x${h} px at ${x},${y}; move one clear of the other.`
-    }
+    case "overlap":
+      return overlapNote(fold, problem)
     case "line-crosses-text":
       if (problem.part === "bar")
         return problem.with === node
@@ -275,6 +283,8 @@ export function problemNote(fold: doom.Doom, problem: Finding): Said {
     case "low-resolution":
       return say`${named(fold, node)}: its picture is drawn at ${problem.scale} times its own pixels, past the ${problem.max} that stays sharp; give it a larger picture or make the layer smaller.`
     case "placeholder":
+      if (problem.starter === true)
+        return say`${onSlide(fold, node)}: ${quote(problem.words)} is a new slide's starter text, and it shows in the deck; ${starterFix}`
       return say`${onSlide(fold, node)}: ${quote(problem.words)} is placeholder text that no one can send; write the real words in its place.`
     case "empty-band":
       return bandNote(fold, problem)
