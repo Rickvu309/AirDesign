@@ -10,7 +10,7 @@ import * as doom from "@airdesign/doom"
 import { refused, told } from "../answer.js"
 import type { PhotoEdited, PhotoRefusal, PhotoShade } from "../deck-host.js"
 import { defineOperation, type OperationContext } from "../operation.js"
-import { groundUnder, photoLayer, shadowBox, shownImage } from "../photo-layer.js"
+import { groundUnder, isShadow, photoLayer, shadowBox, shadowName, shownImage } from "../photo-layer.js"
 
 const parts = ["straighten", "light", "look", "cutOut", "erase"] as const
 
@@ -73,12 +73,10 @@ const mirrored = { left: "right", right: "left", above: "above" } as const
 const stop = (at: OperationContext, field: string, { refusal, note }: PhotoRefusal): never =>
   at.refuse(told(false, { ok: false, refusal, field, note }))
 
-const shadowName = (picture: doom.Node) => [doom.propOf(picture, "name") ?? "Photo", "shadow"].join(" ")
-
 function shadowOf(view: doom.Doom, picture: doom.Node): doom.Node | undefined {
   const siblings = doom.childrenOf(view, doom.parentOf(picture)!.id)
   const under = siblings[siblings.findIndex(({ id }) => id === picture.id) - 1]
-  return under !== undefined && doom.propOf(under, "name") === shadowName(picture) ? under : undefined
+  return under !== undefined && isShadow(under, picture) ? under : undefined
 }
 
 async function cast(
@@ -174,7 +172,7 @@ export const photo = defineOperation({
     const reshaped = (["straighten", "cutOut", "erase"] as const).some(
       (part) => !doom.sameValue(before[part] ?? null, recipe[part] ?? null),
     )
-    const drop = old !== undefined && ((wasCut && !cut) || off(shadow) || shade !== undefined)
+    const drop = old !== undefined && (back || (wasCut && !cut) || off(shadow) || shade !== undefined)
     if (drop) await at.edit({ op: "remove", targets: [old.id] })
     const under = shade === undefined ? undefined : await cast(at, layer, baked, shade)
     const notes = [

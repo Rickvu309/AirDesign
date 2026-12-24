@@ -107,6 +107,31 @@ describe("the photo operation", () => {
     expect(photo.shades[0]!.ground.map((value) => Math.round(value * 255))).toEqual([...accent()])
   })
 
+  it("still finds the picture by the frame around it once a shadow lies beside it", async () => {
+    const { run, asset, named } = await opened()
+    const { result: card } = await run(
+      `const card = insert({ parent: slide, kind: "frame", name: "Card", box: { x: 600, y: 300, w: 700, h: 500 } })
+insert({ parent: card, kind: "picture", name: "Mug", fill: { image: "brand:stripe.com" }, box: { x: 40, y: 40, w: 600, h: 400 } })
+card`,
+    )
+    await run(`photo({ target: "${card}", cutOut: true, shadow: "left" })`)
+    expect(named("Mug shadow")).toBeDefined()
+    const lit = await run(`photo({ target: "${card}", light: "auto" })`)
+    expect(lit.result?.photo).toEqual({ cutOut: {}, light: "auto" })
+    await run(`photo({ target: "${card}", original: true })`)
+    expect(asset("Mug")).toBe(original)
+    expect(named("Mug shadow")).toBeUndefined()
+  })
+
+  it("takes the shadow away with the original even when the photo was see-through from the start", async () => {
+    const { run, named } = await opened()
+    const { result: id } = await run(insertion())
+    await run(`photo({ target: "${id}", shadow: "left" })`)
+    expect(named("Mug shadow")).toBeDefined()
+    await run(`photo({ target: "${id}", original: true })`)
+    expect(named("Mug shadow")).toBeUndefined()
+  })
+
   it("takes the picture back with the run", async () => {
     const { run, call, deck, asset, named } = await opened()
     const { result: id } = await run(insertion())

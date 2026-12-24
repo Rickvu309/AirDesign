@@ -12,9 +12,14 @@ export function shownImage(node: doom.Node): Image | undefined {
   return shown.findLast((paint): paint is Image & doom.Paint => paint.kind === "image")
 }
 
+export const shadowName = (picture: doom.Node) => [doom.propOf(picture, "name") ?? "Photo", "shadow"].join(" ")
+
+export const isShadow = (layer: doom.Node, picture: doom.Node) => doom.propOf(layer, "name") === shadowName(picture)
+
 export function photoLayer(view: doom.Doom, node: doom.Node): doom.Node | undefined {
   if (shownImage(node) !== undefined) return node
-  const inside = node.type === "frame" ? doom.childrenOf(view, node.id) : []
+  const layers = node.type === "frame" ? doom.childrenOf(view, node.id) : []
+  const inside = layers.filter((layer, at) => layers[at + 1] === undefined || !isShadow(layer, layers[at + 1]!))
   const [only] = inside
   return inside.length === 1 && only !== undefined && shownImage(only) !== undefined ? only : undefined
 }

@@ -30,7 +30,7 @@ Leave it alone when nothing is wrong. A photo that is dark, warm or pale on purp
 
 Boxes and points are fractions of the original photo, from 0 to 1.
 
-Each call adds to the parts already there. `false` drops one part. `original: true` alone goes back to the original photo and takes its shadow away. `get({ target })` shows the parts a photo has in `photo`.
+Each call adds to the parts already there. `false` drops one part. `original: true` alone goes back to the original photo and takes its shadow away. A copy of the deck or a template holds only the edited photo, so there it cannot go back. `get({ target })` shows the parts a photo has in `photo`.
 
 ```js
 const [mug, jug] = get({ target: slide }).children;
