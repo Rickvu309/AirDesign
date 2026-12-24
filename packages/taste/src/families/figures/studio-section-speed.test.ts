@@ -1,6 +1,22 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 import { readStudio } from "./studio-scene.js"
 import { rasterize } from "./studio-raster.js"
+
+const lit = vi.hoisted(() => ({ pixels: 0 }))
+
+vi.mock(import("./studio-light.js"), async (original) => {
+  const real = await original()
+  return {
+    ...real,
+    lighting: (environment) => {
+      const illuminate = real.lighting(environment)
+      return (out, x, y, z, roughness, visible) => {
+        if (roughness < 1) lit.pixels++
+        illuminate(out, x, y, z, roughness, visible)
+      }
+    },
+  }
+})
 
 const solid = (section?: object) =>
   readStudio({
@@ -9,22 +25,20 @@ const solid = (section?: object) =>
     studio: { materials: [{ name: "Steel", finish: "steel" }], ...(section ? { section } : {}) },
   })
 
-const timed = (scene: ReturnType<typeof readStudio>) => {
-  const started = performance.now()
-  rasterize(scene, "print")
-  return performance.now() - started
+const litShare = (scene: ReturnType<typeof readStudio>) => {
+  lit.pixels = 0
+  const { pixels } = rasterize(scene, "print").bitmap
+  let drawn = 0
+  for (let alpha = 3; alpha < pixels.length; alpha += 4) if (pixels[alpha]) drawn++
+  return lit.pixels / drawn
 }
 
 describe("studio section speed", () => {
-  it("prints a figure cut through its widest face in at most 1.5 times its uncut time", () => {
-    const whole = solid()
-    const cut = solid({ toward: [1, 0, 0] })
-    let plain = Infinity,
-      sectioned = Infinity
-    for (let round = 0; round < 2; round++) {
-      plain = Math.min(plain, timed(whole))
-      sectioned = Math.min(sectioned, timed(cut))
+  it("lights about one pixel in four, whether a figure is whole or cut through its widest face", () => {
+    for (const figure of [solid(), solid({ toward: [1, 0, 0] })]) {
+      const share = litShare(figure)
+      expect(share).toBeGreaterThan(0.2)
+      expect(share).toBeLessThan(0.3)
     }
-    expect(sectioned / plain).toBeLessThan(1.5)
   }, 60_000)
 })
