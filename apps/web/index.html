@@ -49,6 +49,68 @@
       name="twitter:image:alt"
       content="AirDesign: Make slides. Aira snaps the headline straight onto the baseline. Slides made with your agent. Free forever."
     />
+    <script>
+      {
+        const waits = [500, 2_000, 5_000]
+        const kept = "airdesign.first-load-tries"
+        const firstFiles = 'script[type="module"][src], link[rel="stylesheet"]'
+        let served
+        let failed = false
+
+        const loadAgain = () => {
+          if (!navigator.onLine) return false
+          try {
+            const tries = Number(sessionStorage.getItem(kept))
+            const wait = waits[tries]
+            if (wait === undefined) {
+              sessionStorage.removeItem(kept)
+              return false
+            }
+            sessionStorage.setItem(kept, String(tries + 1))
+            setTimeout(() => location.reload(), wait)
+            return true
+          } catch {
+            return false
+          }
+        }
+
+        const oncePageIsRead = (act) => {
+          if (document.readyState === "loading") addEventListener("DOMContentLoaded", act)
+          else act()
+        }
+
+        const hideApp = () => {
+          document.getElementById("root").hidden = true
+        }
+
+        const sayFailed = () => {
+          const shown = document.getElementById("page-load-failed").content.firstElementChild.cloneNode(true)
+          document.body.append(shown)
+          shown.querySelector("button").focus()
+        }
+
+        addEventListener(
+          "error",
+          ({ target }) => {
+            if (failed || !(target instanceof Element && target.matches(firstFiles))) return
+            if (served !== undefined && !served.includes(target)) return
+            failed = true
+            oncePageIsRead(hideApp)
+            if (!loadAgain()) oncePageIsRead(sayFailed)
+          },
+          true,
+        )
+        document.addEventListener("readystatechange", () => {
+          served ??= [...document.querySelectorAll(firstFiles)]
+        })
+        addEventListener("load", () => {
+          if (failed) return
+          try {
+            sessionStorage.removeItem(kept)
+          } catch {}
+        })
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
@@ -69,18 +131,6 @@
         </button>
       </main>
     </template>
-    <script>
-      addEventListener(
-        "error",
-        (event) => {
-          if (!(event.target instanceof HTMLScriptElement) || event.target.type !== "module") return
-          const shown = document.getElementById("page-load-failed").content.firstElementChild.cloneNode(true)
-          document.body.append(shown)
-          shown.querySelector("button").focus()
-        },
-        true,
-      )
-    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
