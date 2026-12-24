@@ -190,6 +190,65 @@ describe("the server exports a deck when an agent asks", () => {
       expect((await sharp(Buffer.from(drawing)).stats()).channels.at(-1)?.max).toBeGreaterThan(128)
   }, 60_000)
 
+  it("shows a blurred layer soft in a PNG, and as one soft picture in a PPTX", async () => {
+    const soft = doom.doomFromTree({
+      theme,
+      size: { w: 480, h: 270 },
+      slides: [
+        {
+          children: [
+            {
+              type: "shape",
+              name: "Glow",
+              props: {
+                box: box(140, 85, 200, 100),
+                fills: [{ kind: "solid", color: { var: "text" } }],
+                geometry: { kind: "ellipse" },
+                effects: [{ kind: "layerBlur", radius: 40 }],
+              },
+            },
+          ],
+        },
+      ],
+    })
+    const file = async (format: "png" | "pptx") => {
+      const answer = await pictures.exportDeck({
+        account: "one@example.com",
+        fold: soft.doom,
+        format,
+        slides: soft.slides,
+        sources,
+      })
+      if (!("bytes" in answer)) throw new Error(JSON.stringify(answer))
+      return answer.bytes
+    }
+    const png = sharp(await file("png"))
+      .resize(480, 270)
+      .greyscale()
+    const { data } = await png.raw().toBuffer({ resolveWithObject: true })
+    const [middle, inside, outside, far] = [240, 330, 350, 440].map((x) => data[135 * 480 + x]!)
+    expect(middle).toBeLessThan(inside!)
+    expect(inside).toBeLessThan(outside! - 10)
+    expect(outside).toBeLessThan(far! - 10)
+    const parts = unzipSync(await file("pptx"))
+    const slide = new TextDecoder().decode(parts["ppt/slides/slide1.xml"])
+    expect(slide).toContain('name="Glow"')
+    expect(slide.match(/<p:pic>/g)).toHaveLength(1)
+    expect(slide).not.toContain('prst="ellipse"')
+    const media = Object.keys(parts).filter((name) => name.startsWith("ppt/media/"))
+    expect(media).toHaveLength(1)
+    const { data: alpha, info } = await sharp(parts[media[0]!])
+      .extractChannel("alpha")
+      .raw()
+      .toBuffer({ resolveWithObject: true })
+    const across = [0, 0.25, 0.5].map(
+      (x) => alpha[Math.floor(info.height / 2) * info.width + Math.floor(info.width * x)]!,
+    )
+    expect(across[0]).toBeLessThan(8)
+    expect(across[1]).toBeGreaterThan(across[0]!)
+    expect(across[2]).toBeGreaterThan(across[1]!)
+  }, 60_000)
+
   it.each(["pdf", "pptx"] as const)(
     "fails a %s whose picture could not be read, never leaving it out",
     async (format) => {

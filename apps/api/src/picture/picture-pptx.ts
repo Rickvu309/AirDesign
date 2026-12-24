@@ -3,6 +3,8 @@ import { pptxFile, type Picture, type PptxSlide } from "@airdesign/pptx"
 import { iconSvg } from "@airdesign/render/icon-svg"
 import sharp from "sharp"
 
+import type { Decoded } from "./picture-decode.js"
+
 const iconScale = 4
 const drawnSide = 1024
 const kept = { "image/png": "png", "image/jpeg": "jpeg", "image/gif": "gif" } as const
@@ -11,6 +13,14 @@ async function drawn(bytes: Uint8Array, w: number, h: number): Promise<Uint8Arra
   const size = [w, h].map((side) => Math.max(1, Math.round(side)))
   const image = sharp(bytes, { limitInputPixels: limits.pixels }).resize(size[0], size[1], { fit: "fill" })
   return new Uint8Array(await image.png().toBuffer())
+}
+
+export async function pngBytes({ width, height, rgba }: Decoded): Promise<Uint8Array> {
+  return new Uint8Array(
+    await sharp(rgba, { raw: { width, height, channels: 4 } })
+      .png()
+      .toBuffer(),
+  )
 }
 
 async function assetPicture(bytes: Uint8Array | undefined): Promise<Picture | null> {

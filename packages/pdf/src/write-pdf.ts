@@ -1,3 +1,4 @@
+import { type Softened, softened } from "./blur.js"
 import { Content, type Matrix, Resources, num } from "./content.js"
 import { paintFills } from "./fills.js"
 import { FontBook } from "./fonts.js"
@@ -12,7 +13,15 @@ const pointsPerPixel = 0.75
 const pointsPerMillimetre = 72 / 25.4
 const scale = (value: number) => String(Number(value.toFixed(6)))
 
-export async function writePdf(input: PdfInput): Promise<Uint8Array> {
+const reachOf = ({ w, h }: PdfInput["size"]) => 4 * (w + h)
+
+export function softLayers(input: PdfInput, extent = reachOf(input.size)): Promise<Softened> {
+  return softened(input, (layer) => writePdf(layer, extent))
+}
+
+export async function writePdf(asked: PdfInput, extent = reachOf(asked.size)): Promise<Uint8Array> {
+  const soft = await softLayers(asked, extent)
+  const input = { ...asked, slides: soft.slides }
   const objects = new PdfObjects()
   const catalog = objects.ref()
   const info = objects.ref()
@@ -27,13 +36,13 @@ export async function writePdf(input: PdfInput): Promise<Uint8Array> {
   const toPage: Matrix = [across, 0, 0, -down, 0, height]
   const pages = new Map<string, Ref>(input.slides.map((slide) => [slide.id, objects.ref()]))
   const marks = input.slides.map(() => objects.ref())
-  const library = await loadLibrary(objects, input)
+  const library = await loadLibrary(objects, input, soft.pictures)
   const book = new FontBook()
   for (const slide of input.slides) collectText(book, slide.nodes)
   const fonts = await book.embed(objects, input.font, input.subsetter)
   input.slides.forEach((slide, at) => {
     const page = pages.get(slide.id)!
-    const resources = new Resources(library, 4 * (w + h))
+    const resources = new Resources(library, extent)
     const content = new Content(resources).op(`${scale(across)} 0 0 ${scale(-down)} 0 ${num(height)} cm`)
     paintFills(content, slide.background, `0 0 ${num(w)} ${num(h)} re`, w, h)
     const placed: Placed[] = []

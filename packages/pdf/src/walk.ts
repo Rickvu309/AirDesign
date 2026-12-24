@@ -19,7 +19,7 @@ type Walk = {
   readonly fonts: ReadonlyMap<string, EmbeddedFont>
 }
 
-const multiply = ([a, b, c, d, e, f]: Matrix, [g, h, i, j, k, l]: Matrix): Matrix => [
+export const multiply = ([a, b, c, d, e, f]: Matrix, [g, h, i, j, k, l]: Matrix): Matrix => [
   a * g + c * h,
   b * g + d * h,
   a * i + c * j,
@@ -28,7 +28,7 @@ const multiply = ([a, b, c, d, e, f]: Matrix, [g, h, i, j, k, l]: Matrix): Matri
   b * k + d * l + f,
 ]
 
-const unflipped = (box: Resolved["box"]) => ({ ...box, flipH: false, flipV: false })
+export const unflipped = (box: Resolved["box"]): Resolved["box"] => ({ ...box, flipH: false, flipV: false })
 
 const silhouette = (node: Resolved) =>
   pathOps(doom.outlineOf(node).fill ?? doom.roundedRectPath(node.box.w, node.box.h, node.radius))

@@ -12,7 +12,7 @@ type Filters = ImagePaint["filters"]
 
 export type Picture = { readonly width: number; readonly height: number } & (
   | { readonly kind: "jpeg"; readonly bytes: Uint8Array; readonly jpeg: Jpeg; readonly pixels?: Pixels }
-  | { readonly kind: "pixels"; readonly pixels: Pixels }
+  | { readonly kind: "pixels"; readonly pixels: Pixels; readonly smooth?: true }
   | { readonly kind: "svg"; readonly art: SvgArt }
 )
 
@@ -116,12 +116,12 @@ export class Library {
         "/DCTDecode",
         picture.bytes,
       )
-    } else this.writePixels(ref, filtered(pixels!, filters))
+    } else this.writePixels(ref, filtered(pixels!, filters), picture.kind === "pixels" && picture.smooth === true)
     this.images.set(key, ref)
     return ref
   }
 
-  private writePixels(ref: Ref, { width, height, rgba }: Pixels): void {
+  private writePixels(ref: Ref, { width, height, rgba }: Pixels, smooth: boolean): void {
     const rgb = new Uint8Array(width * height * 3)
     const alpha = new Uint8Array(width * height)
     let opaque = true
@@ -132,7 +132,7 @@ export class Library {
       alpha[at] = rgba[at * 4 + 3]!
       if (alpha[at] !== 255) opaque = false
     }
-    const size = `/Width ${String(width)} /Height ${String(height)} /BitsPerComponent 8`
+    const size = `/Width ${String(width)} /Height ${String(height)} /BitsPerComponent 8${smooth ? " /Interpolate true" : ""}`
     let mask = ""
     if (!opaque) {
       const soft = this.objects.ref()
@@ -143,7 +143,11 @@ export class Library {
   }
 }
 
-export async function loadLibrary(objects: PdfObjects, input: PdfInput): Promise<Library> {
+export async function loadLibrary(
+  objects: PdfObjects,
+  input: PdfInput,
+  soft: ReadonlyMap<string, Pixels>,
+): Promise<Library> {
   const needs = new Map<string, Need>()
   const wanted = new Map<string, [string, doom.Hex | undefined]>()
   for (const slide of input.slides) {
@@ -154,6 +158,11 @@ export async function loadLibrary(objects: PdfObjects, input: PdfInput): Promise
   const icons = new Map<string, PdfIcon | null>()
   await Promise.all([
     ...[...needs].map(async ([asset, need]) => {
+      const pixels = soft.get(asset)
+      if (pixels !== undefined) {
+        pictures.set(asset, { kind: "pixels", pixels, smooth: true, width: pixels.width, height: pixels.height })
+        return
+      }
       const bytes = doom.embeddedPng(asset) ?? (await input.asset(asset))
       const picture = bytes === undefined ? undefined : await loadPicture(bytes, need, input)
       if (picture !== undefined) pictures.set(asset, picture)

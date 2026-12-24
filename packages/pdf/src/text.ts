@@ -31,7 +31,7 @@ type RunBox = {
 
 const blank = (text: string) => /^\s*$/u.test(text)
 
-function inkLeft(line: Line): number {
+export function inkLeft(line: Line): number {
   if (line.align === "center") return line.x + (line.w - line.ink) / 2
   if (line.align === "right") return line.x + line.w - line.ink
   return line.x

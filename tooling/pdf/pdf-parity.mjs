@@ -298,6 +298,22 @@ export async function pdfPictures(list, fonts, assets) {
     return files.get(key)
   }
   await Promise.all([...new Map(list.flatMap(({ nodes }) => [...facesOf(nodes)])).values()].map(font))
+  const require = createRequire(path.join(repo, "apps/web/package.json"))
+  const pdfjs = await import(require.resolve("pdfjs-dist/legacy/build/pdf.mjs"))
+  const drawn = async (doc, number, scale, background) => {
+    const page = await doc.getPage(number)
+    const viewport = page.getViewport({ scale: scale / 0.75 })
+    const { canvas, context } = doc.canvasFactory.create(Math.round(viewport.width), Math.round(viewport.height))
+    await page.render({ canvasContext: context, viewport, canvas, background }).promise
+    return canvas
+  }
+  const opened = (pdf) => pdfjs.getDocument({ data: pdf.slice(), verbosity: 0 }).promise
+  const raster = async (pdf, _size, scale) => {
+    const canvas = await drawn(await opened(pdf), 1, scale, "transparent")
+    const { width, height } = canvas
+    const { data } = canvas.getContext("2d").getImageData(0, 0, width, height)
+    return { width, height, rgba: new Uint8Array(data) }
+  }
   const started = performance.now()
   const bytes = await writePdf({
     title: "Taste kit parity",
@@ -305,25 +321,17 @@ export async function pdfPictures(list, fonts, assets) {
     slides: list.map(({ name, nodes, background }) => ({ id: name, name, nodes, background })),
     asset: async (asset) => (assets.has(asset) ? new Uint8Array(fs.readFileSync(assets.get(asset))) : undefined),
     decode: decodePicture,
+    raster,
     icon: paintedIcon,
     font,
     subsetter,
     link: () => undefined,
   })
   const wrote = performance.now() - started
-  const require = createRequire(path.join(repo, "apps/web/package.json"))
-  const pdfjs = await import(require.resolve("pdfjs-dist/legacy/build/pdf.mjs"))
-  const doc = await pdfjs.getDocument({ data: bytes.slice(), verbosity: 0 }).promise
+  const doc = await opened(bytes)
   const pictures = []
-  for (let number = 1; number <= doc.numPages; number += 1) {
-    const page = await doc.getPage(number)
-    const viewport = page.getViewport({ scale: width / (size.w * 0.75) })
-    const { canvas, context } = doc.canvasFactory.create(viewport.width, viewport.height)
-    context.fillStyle = "white"
-    context.fillRect(0, 0, viewport.width, viewport.height)
-    await page.render({ canvasContext: context, viewport, canvas, background: "white" }).promise
-    pictures.push(PNG.sync.read(canvas.toBuffer("image/png")))
-  }
+  for (let number = 1; number <= doc.numPages; number += 1)
+    pictures.push(PNG.sync.read((await drawn(doc, number, width / size.w, "white")).toBuffer("image/png")))
   return { pictures, bytes, wrote }
 }
 
