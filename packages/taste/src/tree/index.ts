@@ -118,7 +118,7 @@ export {
   worldCountries,
 } from "./map-geography.js"
 export { type Measure, measures } from "./measure-property.js"
-export { type Ticks, niceTickStep, niceTicks } from "./nice-ticks.js"
+export { type Ticks, niceTickStep, niceTicks, tickKey } from "./nice-ticks.js"
 export { number } from "./number-property.js"
 export { joinNumberUnits } from "./number-units.js"
 export { type PartNode, asPart, keepNumberUnits, partNamesOf } from "./part-node.js"

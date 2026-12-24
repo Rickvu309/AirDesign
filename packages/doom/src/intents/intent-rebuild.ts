@@ -7,6 +7,7 @@ import type { Doom, Node } from "../model/index.js"
 import type { NodeId } from "../model/index.js"
 import { grownPiece } from "./intent-copy.js"
 import { type Place, olderPlaces, placesIn, sameKind } from "./rebuild-places.js"
+import { standsForAnother } from "./rebuild-keys.js"
 import { type Draft, living, put, stop } from "./intent-draft.js"
 import type { Intent } from "./intent-read.js"
 import { labelRenamed, renamedBy } from "../history/index.js"
@@ -281,6 +282,7 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
   const sameBlock = oldOrigin?.block === newOrigin?.block
   const renames = sameBlock ? labelRenamed(oldOrigin?.props, newOrigin?.props) : []
   const rename = renamedBy(renames)
+  const otherThing = standsForAnother(base.keys, next.keys, rename)
   const renamedOnce = new Map<string, Node | null>()
   for (const [old, was] of renames.length === 0 ? [] : onceBase) {
     if (onceNext.has(old)) continue
@@ -313,7 +315,13 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
       const once = name !== undefined && onceNext.has(name) && onceNow.has(name) && onceBase.has(name)
       const now = once ? matchingLayer([onceNow.get(name)!], child) : matchingLayer(nows, child)
       const before = once ? onceBase.get(name) : bases.find((each) => nameOf(each) === name)
-      if (now !== undefined && before?.type === child.type && !reserved.has(now.id) && !kept.has(now.id)) {
+      if (
+        now !== undefined &&
+        before?.type === child.type &&
+        !otherThing(before, child) &&
+        !reserved.has(now.id) &&
+        !kept.has(now.id)
+      ) {
         pair(now, before, child)
         continue
       }

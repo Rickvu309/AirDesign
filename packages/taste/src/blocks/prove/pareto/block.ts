@@ -103,6 +103,7 @@ export const pareto = defineBlock({
             at: (i / limits.ticks) * total,
             text: `${String((i / limits.ticks) * fixedFacts.percentPerWhole)}%`,
             name: `Share tick ${String(i)}`,
+            key: `Share ${String(i)}`,
           })),
         }),
         ...ranked.flatMap(({ name, value }, i) => {

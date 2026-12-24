@@ -391,7 +391,7 @@ export const forestPlot = defineBlock({
           side: "bottom",
           at: axis,
           spacing: "close",
-          ticks: scale.ticks.map(([at, ratio]) => ({ at, text: String(ratio) })),
+          ticks: scale.ticks.map(([at, ratio]) => ({ at, text: String(ratio), key: String(ratio) })),
         }),
         ...["treatment", "control"].map((word, at) =>
           kit.part(

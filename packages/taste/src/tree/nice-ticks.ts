@@ -26,6 +26,8 @@ export function niceTickStep(span: number): number {
   return (niceSteps.find((each) => each * power >= rough) ?? decimal) * power
 }
 
+export const tickKey = (at: number) => String(Number(at.toPrecision(fixedFacts.decimalSignificantDigits)))
+
 export function niceTicks(values: readonly number[], includeZero = true): Ticks {
   const extent = includeZero || values.length === 0 ? [0, ...values] : values
   const least = Math.min(...extent)

@@ -120,7 +120,7 @@ function plotOf(bins: readonly Bin[], edges: readonly Edge[], light: (bin: Bin) 
       kit.part("value-axis", {
         side: "bottom",
         at: 0,
-        ticks: edges.map(({ text, at }) => ({ text, at, name: `Edge: ${text}` })),
+        ticks: edges.map(({ text, at }) => ({ text, at, name: `Edge: ${text}`, key: text })),
         mark: "long",
         spacing: "close",
         emphasis: "muted",
