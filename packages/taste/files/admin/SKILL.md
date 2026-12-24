@@ -21,6 +21,15 @@ const health = admin({ view: "health" })
 
 It answers counts and dates, never a deck's words or pictures. Money, such as `airaCost` and the `week` allowance, is in nanodollars: divide by 1,000,000,000 for dollars. A linked service answers `state` `"live"` with `data`, `"off"` with the `settings` it needs, or `"unreachable"`. An unreachable one says why in `reason`: its key was `"refused"`, it was too `"slow"`, it `"limited"` how often we ask, its answer was `"unexpected"`, or it was `"down"`. `worked` is when it last answered, or `null` when it has not since the server started.
 
+Each of `people` holds one `stage`, and so does `person` in one person's view:
+
+- `new`: they signed up in the last 7 days, and made a file or have had less than a day to.
+- `active`: they made a file and were here in the last 14 days.
+- `quiet`: they made a file and have not been here for 14 days or more.
+- `never-started`: they signed up over a day ago and have no file on record. A trashed file counts until it is deleted for good, and so does any Aira turn.
+
+`activeDays` counts the days of the last 30 on which their files were edited or they asked Aira. `decks`, `slides`, `airaTurns` and `airaCost` count all time.
+
 `needsYou` lists up to 20 people to help, most urgent first, and `total` counts them all. Each person's `needs` say why:
 
 - `feedback`: they or their agent (`from`) wrote in the last 7 days. `words` holds the start of the newest; the person view has all of it.

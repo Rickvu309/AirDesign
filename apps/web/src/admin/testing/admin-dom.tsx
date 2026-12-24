@@ -46,7 +46,6 @@ afterEach(async () => {
 })
 
 afterAll(() => {
-  vi.unstubAllGlobals()
   window.close()
 })
 

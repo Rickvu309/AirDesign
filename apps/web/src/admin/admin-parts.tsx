@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react"
-import type { ReactNode } from "react"
+import { useState, type ReactNode } from "react"
+import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
 import { adminCopy, adminHidden } from "@/copy/admin-copy"
 import { cn } from "@/lib/class-names"
@@ -10,6 +11,23 @@ export function AdminTag({ children }: { children: ReactNode }) {
     <span className="rounded-[var(--shape-segment)] bg-muted px-1.5 py-0.5 text-[length:var(--type-caption)] leading-4 whitespace-nowrap text-quiet">
       {children}
     </span>
+  )
+}
+
+export function AdminCopy({ text, label, disabled = false }: { text: string; label: string; disabled?: boolean }) {
+  const [copied, setCopied] = useState("")
+  return (
+    <Button
+      type="button"
+      variant="outline"
+      size="sm"
+      disabled={disabled}
+      onClick={() => void navigator.clipboard.writeText(text).then(() => setCopied(text))}
+      onBlur={() => setCopied("")}
+      onMouseLeave={() => setCopied("")}
+    >
+      <span aria-live="polite">{copied !== "" && copied === text ? adminCopy.copied : label}</span>
+    </Button>
   )
 }
 
@@ -102,14 +120,16 @@ export function AdminHideTeam({
 
 export function AdminHeader({ title, note, children }: { title: string; note?: string; children?: ReactNode }) {
   return (
-    <header className="mb-5 flex items-end justify-between gap-4 max-md:flex-col max-md:items-start">
+    <header className="mb-5 flex items-end justify-between gap-4 max-lg:flex-col max-lg:items-start">
       <div className="min-w-0">
         <h1 className="text-[length:var(--type-title)] leading-8 font-medium tracking-page-title text-foreground">
           {title}
         </h1>
         {note === undefined ? null : <p className={cn(adminText.dense, "mt-1")}>{note}</p>}
       </div>
-      {children === undefined ? null : <div className="flex items-center gap-2 max-md:w-full">{children}</div>}
+      {children === undefined ? null : (
+        <div className="flex items-center gap-2 max-md:w-full max-lg:flex-wrap">{children}</div>
+      )}
     </header>
   )
 }

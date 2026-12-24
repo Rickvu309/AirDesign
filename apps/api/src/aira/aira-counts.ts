@@ -32,11 +32,12 @@ export async function airaFailures(db: Sql, since: Date): Promise<AiraFailures[]
 export async function airaActiveDays(
   db: Sql,
   since: Date,
+  email?: string,
 ): Promise<{ readonly email: string; readonly day: string }[]> {
   const found = await db.query<{ email: string; day: string }>(
     `select distinct email, to_char(started at time zone 'UTC', 'YYYY-MM-DD') as day
-     from session.aira_turn where started >= $1`,
-    [since],
+     from session.aira_turn where started >= $1 and ($2::text is null or email = $2)`,
+    [since, email ?? null],
   )
   return found.rows
 }

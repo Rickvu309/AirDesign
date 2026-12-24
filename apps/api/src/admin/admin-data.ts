@@ -5,7 +5,7 @@ import { allowance } from "@airdesign/usage"
 import { smokeEmail } from "../account/account.js"
 import { accountRows, feedbackRows, type AccountRow, type FeedbackRow } from "../account/account-counts.js"
 import { airaActiveDays, airaDays, airaFailures, airaTotals, type AiraRow } from "../aira/aira-counts.js"
-import { deckDays, deckTotals, editDays, ownerDays, type DeckTotals } from "../doom/deck-counts.js"
+import { deckDays, deckTotals, editDays, ownerDays, type DeckTotals, type OwnerDay } from "../doom/deck-counts.js"
 import { connectedDays, liveAgents, type AgentRow } from "../oauth/grant-counts.js"
 import { adminCredits } from "../usage/credit-grants.js"
 import { spentSince, weekSpends } from "../usage/usage-counts.js"
@@ -13,6 +13,7 @@ import type { Sql } from "../platform/pool.js"
 import type { AdminSettings } from "../platform/start-settings.js"
 import type { AdminFetch, SourceDesk } from "./admin-ask.js"
 import { clipped, needsYou, needWindows } from "./admin-needs.js"
+import { stageOf } from "./admin-stage.js"
 
 export type AdminOptions = {
   readonly settings: AdminSettings
@@ -142,10 +143,23 @@ function lastSeen(account: AccountRow, decks: DeckTotals | undefined, aira: Aira
   return latest(decks?.edited, aira?.last, account.created)
 }
 
-function daysBy(rows: readonly { readonly who: string; readonly day: string }[]): Map<string, Set<string>> {
+function madeDeck(decks: DeckTotals | undefined, aira: AiraRow | undefined): boolean {
+  return (decks?.made ?? 0) > 0 || (aira?.turns ?? 0) > 0
+}
+
+function daysBy(
+  edited: readonly OwnerDay[],
+  turns: readonly { readonly email: string; readonly day: string }[],
+): Map<string, Set<string>> {
   const by = new Map<string, Set<string>>()
-  for (const { who, day: on } of rows) by.set(who, (by.get(who) ?? new Set()).add(on))
+  const add = (who: string, on: string) => by.set(who, (by.get(who) ?? new Set()).add(on))
+  for (const row of edited) add(row.owner, row.day)
+  for (const row of turns) add(row.email, row.day)
   return by
+}
+
+function activitySince(now: number): Date {
+  return new Date(Math.floor(now / day) * day - (activityDays - 1) * day)
 }
 
 function personRow(
@@ -154,12 +168,21 @@ function personRow(
   decks: DeckTotals | undefined,
   aira: AiraRow | undefined,
   agents: readonly string[],
+  days: ReadonlySet<string> | undefined,
 ): AdminPerson {
+  const last = lastSeen(account, decks, aira)
   return {
     email: account.email,
     name: account.name.slice(0, 200),
+    stage: stageOf({
+      now: desk.now(),
+      signedUp: account.created,
+      lastActive: last,
+      madeDeck: madeDeck(decks, aira),
+    }),
     signedUp: when(account.created),
-    lastActive: when(lastSeen(account, decks, aira)),
+    lastActive: when(last),
+    activeDays: days?.size ?? 0,
     decks: decks?.decks ?? 0,
     slides: decks?.slides ?? 0,
     airaTurns: aira?.turns ?? 0,
@@ -237,15 +260,12 @@ export async function adminOverview(
         name: account.name,
         signedUp: account.created,
         lastActive: lastSeen(account, decks.get(account.email), aira.get(account.email)),
-        madeDeck: (decks.get(account.email)?.made ?? 0) > 0,
+        madeDeck: madeDeck(decks.get(account.email), aira.get(account.email)),
       })),
       feedback,
       failures,
       spends: spends.map((row) => ({ ...row, spent: count(row.spent) })),
-      activeDays: daysBy([
-        ...edited.map((row) => ({ who: row.owner, day: row.day })),
-        ...turnDays.map((row) => ({ who: row.email, day: row.day })),
-      ]),
+      activeDays: daysBy(edited, turnDays),
     }),
     feedback: feedbackShown(desk, feedback, 300),
   }
@@ -259,15 +279,26 @@ export async function adminPeople(
   const desk = deps.desk
   if (!isAdmin(desk, viewer)) return "not-found"
   const now = desk.now()
-  const [all, decks, aira, agents] = await Promise.all([
+  const since = activitySince(now)
+  const [all, decks, aira, agents, edited, turns] = await Promise.all([
     accountRows(deps.session),
     decksBy(deps.deck, weekStart(now)),
     airaBy(deps.session, monthStart(now)),
     liveAgents(deps.session),
+    ownerDays(deps.deck, since),
+    airaActiveDays(deps.session, since),
   ])
+  const active = daysBy(edited, turns)
   const named = agentsBy(agents)
   const rows = all.map((account) =>
-    personRow(desk, account, decks.get(account.email), aira.get(account.email), named.get(account.email) ?? []),
+    personRow(
+      desk,
+      account,
+      decks.get(account.email),
+      aira.get(account.email),
+      named.get(account.email) ?? [],
+      active.get(account.email),
+    ),
   )
   return {
     people: rows
@@ -278,8 +309,7 @@ export async function adminPeople(
   }
 }
 
-async function activity(deps: AdminDeps, email: string, since: number): Promise<AdminActivity[]> {
-  const from = new Date(since)
+async function activity(deps: AdminDeps, email: string, from: Date): Promise<AdminActivity[]> {
   const [aira, edits, connected, made] = await Promise.all([
     airaDays(deps.session, email, from),
     editDays(deps.deck, email, from),
@@ -316,12 +346,8 @@ export async function adminPerson(
   if (account === undefined) return "not-found"
   const now = desk.now()
   const monday = weekStart(now)
-  const since = Date.UTC(
-    new Date(now).getUTCFullYear(),
-    new Date(now).getUTCMonth(),
-    new Date(now).getUTCDate() - (activityDays - 1),
-  )
-  const [decks, aira, agents, feedback, credits, ledger, days] = await Promise.all([
+  const since = activitySince(now)
+  const [decks, aira, agents, feedback, credits, ledger, days, edited, turns] = await Promise.all([
     decksBy(deps.deck, monday, email),
     airaBy(deps.session, monthStart(now), email),
     liveAgents(deps.session, email),
@@ -329,6 +355,8 @@ export async function adminPerson(
     adminCredits(deps.session, email),
     spentSince(deps.session, email, new Date(monday)),
     activity(deps, email, since),
+    ownerDays(deps.deck, since, email),
+    airaActiveDays(deps.session, since, email),
   ])
   return {
     person: personRow(
@@ -337,6 +365,7 @@ export async function adminPerson(
       decks.get(email),
       aira.get(email),
       agents.map((row) => row.name.slice(0, 120)),
+      daysBy(edited, turns).get(email),
     ),
     credits: credits.credits,
     creditHistory: credits.creditHistory,

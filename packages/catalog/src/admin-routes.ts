@@ -5,6 +5,7 @@ import { adminDataPaths } from "./admin-paths.js"
 import { adminLink, adminSource as source } from "./admin-source.js"
 import { fieldRefusal } from "./wire.js"
 
+export const adminStages = ["new", "active", "quiet", "never-started"] as const
 export const adminSources = ["sentry", "posthog", "github", "intercom"] as const
 
 function build() {
@@ -74,8 +75,10 @@ function build() {
   const person = z.strictObject({
     email: z.string().max(254),
     name: z.string().max(200),
+    stage: z.enum(adminStages),
     signedUp: when.nullable(),
     lastActive: when.nullable(),
+    activeDays: count,
     decks: count,
     slides: count,
     airaTurns: count,
@@ -160,6 +163,7 @@ let built: ReturnType<typeof build> | undefined
 const shapes = () => (built ??= build())
 type Shapes = ReturnType<typeof build>
 
+export type AdminStage = (typeof adminStages)[number]
 export type AdminPerson = z.infer<Shapes["person"]>
 export type AdminNeed = z.infer<Shapes["need"]>
 export type AdminPersonNeeds = z.infer<Shapes["personNeeds"]>
