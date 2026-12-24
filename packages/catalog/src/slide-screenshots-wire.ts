@@ -1,9 +1,13 @@
-import { limits, readNodeId, type NodeId } from "@airdesign/doom"
+import { limits, readNodeId, type Box, type NodeId } from "@airdesign/doom"
 import { knownKeys, recordOf } from "./wire.js"
 
 export const screenshotBytes = 600_000
 
 export const screenshotWidths = { least: 320, usual: 1_280, most: 1_920 } as const
+
+export type ScreenshotArea = Pick<Box, "x" | "y" | "w" | "h">
+
+export type ScreenshotView = { readonly zoom?: NodeId | ScreenshotArea; readonly grid?: true }
 
 export const sheetBytes = 360_000
 

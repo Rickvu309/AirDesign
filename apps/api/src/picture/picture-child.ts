@@ -1,16 +1,17 @@
 import { readFileSync } from "node:fs"
 import { createRequire } from "node:module"
-import { fileURLToPath } from "node:url"
 
+import type { ScreenshotArea } from "@airdesign/catalog"
 import { exportBaseName, pngName, pngSize, type ExportFormat } from "@airdesign/catalog/export-file"
 import * as doom from "@airdesign/doom"
 import { loadSubsetter, softLayers, writePdf } from "@airdesign/pdf"
 import type { PptxSlide } from "@airdesign/pptx"
-import { type Canvas, createCanvas, GlobalFonts, loadImage } from "@napi-rs/canvas"
+import { type Canvas, createCanvas, loadImage } from "@napi-rs/canvas"
 import { zipSync } from "fflate"
 
 import { loadMeasure } from "../platform/bake-measure.js"
 import { decodePicture } from "./picture-decode.js"
+import { areaOf, layGrid, numbersFont } from "./picture-view.js"
 import type { Asked, ExportJob, FromPainter, Made, PaintJob, SheetJob, ToPainter } from "./picture-wire.js"
 
 const require = createRequire(import.meta.url)
@@ -72,7 +73,7 @@ function loaded() {
   return tools
 }
 
-const qualities = [85, 60] as const
+const qualities = [85, 60, 40] as const
 
 function seen(nodes: readonly doom.Resolved[], pixel: number): readonly doom.Resolved[] {
   return nodes.map((node) => {
@@ -90,7 +91,6 @@ function seen(nodes: readonly doom.Resolved[], pixel: number): readonly doom.Res
 let held: doom.Doom | undefined
 
 type PdfInput = Parameters<typeof writePdf>[0]
-type Size = PdfInput["size"]
 
 function foldOf(sent: unknown): doom.Doom {
   if (sent !== undefined) held = doom.readFold(sent)
@@ -129,7 +129,7 @@ const pdfOf = async (...asked: Parameters<typeof inputOf>) => writePdf(await inp
 
 async function drawn<Drawn>(
   pdf: Uint8Array,
-  size: Size,
+  { x, y, w }: Pick<ScreenshotArea, "x" | "y" | "w">,
   canvas: Canvas,
   take: (canvas: Canvas) => Drawn,
   background = "white",
@@ -143,7 +143,8 @@ async function drawn<Drawn>(
     const pages: Drawn[] = []
     for (let number = 1; number <= document.numPages; number += 1) {
       const page = await document.getPage(number)
-      const viewport = page.getViewport({ scale: width / (size.w * 0.75) })
+      const scale = width / w
+      const viewport = page.getViewport({ scale: width / (w * 0.75), offsetX: -x * scale, offsetY: -y * scale })
       context.setTransform(1, 0, 0, 1, 0, 0)
       context.fillStyle = background
       context.fillRect(0, 0, width, height)
@@ -160,9 +161,14 @@ async function drawn<Drawn>(
 const raster: PdfInput["raster"] = async (pdf, size, scale) => {
   const canvas = createCanvas(Math.round(size.w * scale), Math.round(size.h * scale))
   const { width, height } = canvas
-  await drawn(pdf, size, canvas, () => undefined, "transparent")
+  await drawn(pdf, { x: 0, y: 0, w: size.w }, canvas, () => undefined, "transparent")
   const { data } = canvas.getContext("2d").getImageData(0, 0, width, height)
   return { width, height, rgba: new Uint8Array(data.buffer, data.byteOffset, data.length) }
+}
+
+function fitted({ w, h }: ScreenshotArea, long: number) {
+  const scale = long / Math.max(w, h)
+  return { width: Math.max(1, Math.round(w * scale)), height: Math.max(1, Math.round(h * scale)) }
 }
 
 async function paint(job: PaintJob): Promise<Made> {
@@ -170,20 +176,23 @@ async function paint(job: PaintJob): Promise<Made> {
   const slide = job.slide as doom.NodeId
   const nodes = await resolved(fold, [slide])
   if (nodes === "fonts") return { failure: "fonts" }
-  const { size } = doom.deckOf(fold)
+  const area = areaOf(job.view?.zoom, nodes[0] ?? [], doom.deckOf(fold).size)
+  if (area === undefined) return { failure: "outside" }
+  const { width, height } = job.view?.zoom === undefined ? job : fitted(area, job.width)
   const pdf = await pdfOf(fold, {
     title: "",
     slides: [
       {
         id: slide,
         name: "",
-        nodes: seen(nodes[0] ?? [], size.w / job.width),
+        nodes: seen(nodes[0] ?? [], area.w / width),
         background: doom.slideBackground(fold, slide),
       },
     ],
     link: () => undefined,
   })
-  const [canvas] = await drawn(pdf, size, createCanvas(job.width, job.height), (each) => each)
+  const [canvas] = await drawn(pdf, area, createCanvas(width, height), (each) => each)
+  if (canvas !== undefined && job.view?.grid === true) layGrid(canvas, area)
   for (const quality of qualities) {
     const data = canvas?.toBuffer("image/jpeg", quality).toString("base64") ?? ""
     if (data.length <= job.bytes) return { data }
@@ -207,7 +216,7 @@ async function pngFile({ fold, deck, product, pdf, paper, numbers, count }: Buil
   const { w, h } = pngSize(size, paper)
   const pngs = await drawn(
     await pdfOf(fold, pdf),
-    size,
+    { x: 0, y: 0, w: size.w },
     createCanvas(w, h),
     (canvas) => new Uint8Array(canvas.toBuffer("image/png")),
   )
@@ -265,11 +274,8 @@ async function exported(job: ExportJob): Promise<Made> {
 }
 
 const sheetLook = { area: 90_000, columns: 5, gap: 24, band: 36, numbers: 22, qualities: [80, 65, 50] } as const
-const geist = new URL("../../fonts/Geist[wght].ttf", import.meta.url)
-let numbersFont: ReturnType<typeof GlobalFonts.registerFromPath> | undefined
 
 async function sheet(job: SheetJob): Promise<Made> {
-  numbersFont ??= GlobalFonts.registerFromPath(fileURLToPath(geist))
   const { gap, band } = sheetLook
   const scale = Math.sqrt(sheetLook.area / (job.size.w * job.size.h))
   const width = Math.max(1, Math.round(job.size.w * scale))
@@ -280,7 +286,7 @@ async function sheet(job: SheetJob): Promise<Made> {
   const context = canvas.getContext("2d")
   context.fillStyle = "gainsboro"
   context.fillRect(0, 0, canvas.width, canvas.height)
-  context.font = `${String(sheetLook.numbers)}px Geist`
+  context.font = numbersFont(sheetLook.numbers)
   context.textBaseline = "middle"
   context.imageSmoothingQuality = "high"
   for (const [at, tile] of job.tiles.entries()) {

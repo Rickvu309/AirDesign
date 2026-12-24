@@ -2,7 +2,7 @@ import { screenshotWidths, type DeckId } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import { slidesPerSheet } from "./budget.js"
-import type { DeckHost, SlideShot } from "./deck-host.js"
+import type { DeckHost, Shot, SlideShot } from "./deck-host.js"
 
 const joined = (numbers: readonly number[]) =>
   numbers.length < 2 ? numbers.join("") : `${numbers.slice(0, -1).join(", ")} and ${String(numbers.at(-1)!)}`
@@ -14,13 +14,17 @@ const blank = (numbers: readonly number[], why: string) =>
         `${numbers.length === 1 ? "Slide" : "Slides"} ${joined(numbers)} ${numbers.length === 1 ? "is" : "are"} blank on the sheet: ${why}.`,
       ]
 
-export async function shotsWithDeck(
-  paint: NonNullable<DeckHost["screenshots"]>,
-  now: { readonly deck: DeckId; readonly fold: doom.Doom },
+type Paint = NonNullable<DeckHost["screenshots"]>
+type Now = { readonly deck: DeckId; readonly fold: doom.Doom }
+
+async function wholeSlides(
+  paint: Paint,
+  now: Now,
   wanted: readonly doom.NodeId[],
   deck: readonly doom.NodeId[],
   width: number | undefined,
 ) {
+  if (wanted.length === 0 && deck.length === 0) return { shots: new Map(), sheeted: new Map() }
   const usual = Math.min(screenshotWidths.usual, doom.deckOf(now.fold).size.w)
   if (deck.length === 0 || wanted.length === 0 || (width ?? usual) === usual) {
     const all = await paint(
@@ -36,6 +40,31 @@ export async function shotsWithDeck(
     paint(now.deck, now.fold, deck),
   ])
   return { shots, sheeted }
+}
+
+export async function shotsWithDeck(
+  paint: Paint,
+  now: Now,
+  wanted: readonly Shot[],
+  deck: readonly doom.NodeId[],
+  width: number | undefined,
+) {
+  const whole = wanted.flatMap(({ slide, view }) => (view === undefined ? [slide] : []))
+  const { shots, sheeted } = await wholeSlides(paint, now, whole, deck, width)
+  if (shots === "no painter" || sheeted === "no painter") return "no painter"
+  const taken = new Map<Shot, SlideShot | undefined>()
+  for (const shot of wanted) {
+    const { slide, view: asked } = shot
+    if (asked === undefined) {
+      taken.set(shot, shots.get(slide))
+      continue
+    }
+    const { width: pixels, ...view } = asked
+    const painted = await paint(now.deck, now.fold, [slide], pixels, view)
+    if (painted === "no painter") return "no painter"
+    taken.set(shot, painted.get(slide))
+  }
+  return { shots: taken, sheeted }
 }
 
 export async function contactSheets(

@@ -1,4 +1,4 @@
-import type { ExportFormat } from "@airdesign/catalog"
+import type { ExportFormat, ScreenshotView } from "@airdesign/catalog"
 
 export type PaintJob = {
   readonly id: number
@@ -6,6 +6,7 @@ export type PaintJob = {
   readonly slide: string
   readonly width: number
   readonly height: number
+  readonly view?: ScreenshotView
   readonly bytes: number
 }
 
@@ -32,7 +33,7 @@ export type Asked =
 export type Made =
   | { readonly data: string }
   | { readonly file: string; readonly bytes: Uint8Array }
-  | { readonly failure: "fonts" | "bytes" | "failed" }
+  | { readonly failure: "fonts" | "bytes" | "failed" | "outside" }
 
 export type FromPainter =
   | { readonly ask: number; readonly question: Asked }

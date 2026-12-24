@@ -1,0 +1,130 @@
+import { fileURLToPath } from "node:url"
+
+import type { ScreenshotArea, ScreenshotView } from "@airdesign/catalog"
+import * as doom from "@airdesign/doom"
+import { type Canvas, GlobalFonts } from "@napi-rs/canvas"
+
+type Size = { readonly w: number; readonly h: number }
+
+const zoomLook = { margin: 0.08, least: 4, thinnest: 1 / 8 } as const
+const gridLook = { divisions: 8.5, room: 5, steps: [1, 2, 2.5, 5, 10], text: 0.0125, leastText: 11 } as const
+
+const geist = new URL("../../fonts/Geist[wght].ttf", import.meta.url)
+let registered: ReturnType<typeof GlobalFonts.registerFromPath> | undefined
+
+export function numbersFont(size: number): string {
+  registered ??= GlobalFonts.registerFromPath(fileURLToPath(geist))
+  return `${String(size)}px Geist`
+}
+
+function clamped({ x, y, w, h }: ScreenshotArea, size: Size): ScreenshotArea | undefined {
+  const left = Math.max(0, x)
+  const top = Math.max(0, y)
+  const right = Math.min(size.w, x + w)
+  const bottom = Math.min(size.h, y + h)
+  return right > left && bottom > top ? { x: left, y: top, w: right - left, h: bottom - top } : undefined
+}
+
+function thickened({ x, y, w, h }: ScreenshotArea, size: Size): ScreenshotArea {
+  const thinnest = Math.max(w, h) * zoomLook.thinnest
+  const along = (start: number, length: number, whole: number) => {
+    const long = Math.min(whole, Math.max(length, thinnest))
+    return { start: Math.max(0, Math.min(whole - long, start + (length - long) / 2)), long }
+  }
+  const [across, down] = [along(x, w, size.w), along(y, h, size.h)]
+  return { x: across.start, y: down.start, w: across.long, h: down.long }
+}
+
+function placed(
+  nodes: readonly doom.Resolved[],
+  layer: string,
+  parent: Parameters<typeof doom.placeBox>[2],
+): { readonly node: doom.Resolved; readonly at: ReturnType<typeof doom.placeBox> } | undefined {
+  for (const node of nodes) {
+    const at = doom.placeBox(node.id as doom.NodeId, node.box, parent)
+    const found = node.id === layer ? { node, at } : placed(node.children, layer, at)
+    if (found !== undefined) return found
+  }
+  return undefined
+}
+
+function zoomedOn(
+  zoom: NonNullable<ScreenshotView["zoom"]>,
+  nodes: readonly doom.Resolved[],
+  size: Size,
+): ScreenshotArea | undefined {
+  if (typeof zoom !== "string") return clamped(zoom, size)
+  const found = placed(nodes, zoom, null)
+  if (found === undefined) return undefined
+  const { left, top, right, bottom } = found.at.bounds
+  const box = { x: left, y: top, w: right - left, h: bottom - top }
+  const reach = (found.node.stroke?.weight ?? 0) / 2
+  if (clamped({ x: left - reach, y: top - reach, w: box.w + 2 * reach, h: box.h + 2 * reach }, size) === undefined)
+    return undefined
+  const margin = reach + Math.max(zoomLook.least, Math.max(box.w, box.h) * zoomLook.margin)
+  return clamped({ x: left - margin, y: top - margin, w: box.w + 2 * margin, h: box.h + 2 * margin }, size)
+}
+
+export function areaOf(
+  zoom: ScreenshotView["zoom"],
+  nodes: readonly doom.Resolved[],
+  size: Size,
+): ScreenshotArea | undefined {
+  if (zoom === undefined) return { x: 0, y: 0, ...size }
+  const area = zoomedOn(zoom, nodes, size)
+  return area === undefined ? undefined : thickened(area, size)
+}
+
+function stepOf(long: number, divisions: number): number {
+  const power = 10 ** Math.floor(Math.log10(long / divisions))
+  const off = (step: number) => Math.abs(Math.log(long / (step * power) / divisions))
+  return power * gridLook.steps.reduce<number>((best, step) => (off(step) < off(best) ? step : best), 1)
+}
+
+function linesOf(start: number, length: number, step: number) {
+  const first = Math.floor(start / step) + 1
+  const count = Math.max(0, Math.ceil((start + length) / step) - first)
+  return Array.from({ length: count }, (_, at) => Number(((first + at) * step).toFixed(6)))
+}
+
+export function layGrid(canvas: Canvas, area: ScreenshotArea): void {
+  const context = canvas.getContext("2d")
+  const { width, height } = canvas
+  const long = Math.max(width, height)
+  const text = Math.max(gridLook.leastText, Math.round(long * gridLook.text))
+  const step = stepOf(Math.max(area.w, area.h), Math.min(gridLook.divisions, long / (text * gridLook.room)))
+  const pad = Math.round(text / 4)
+  const tall = text + 2 * pad
+  const across = linesOf(area.x, area.w, step).map((value) => ({ value, at: ((value - area.x) * width) / area.w }))
+  const down = linesOf(area.y, area.h, step).map((value) => ({ value, at: ((value - area.y) * height) / area.h }))
+  context.setTransform(1, 0, 0, 1, 0, 0)
+  const rule = (color: string, alpha: number, off: number) => {
+    context.globalAlpha = alpha
+    context.fillStyle = color
+    for (const { at } of across) context.fillRect(Math.round(at) + off, 0, 1, height)
+    for (const { at } of down) context.fillRect(0, Math.round(at) + off, width, 1)
+  }
+  rule("white", 0.5, 0)
+  rule("black", 0.35, -1)
+  context.font = numbersFont(text)
+  context.textBaseline = "middle"
+  const label = (value: number, x: number, y: number, wide: number) => {
+    context.globalAlpha = 0.7
+    context.fillStyle = "black"
+    context.fillRect(x, y, wide, tall)
+    context.globalAlpha = 1
+    context.fillStyle = "white"
+    context.fillText(String(value), x + pad, y + tall / 2)
+  }
+  const wideOf = (value: number) => Math.ceil(context.measureText(String(value)).width) + 2 * pad
+  let free = 0
+  for (const { value, at } of across) {
+    const wide = wideOf(value)
+    const start = at + wide > width ? at - wide : at
+    if (start < free) continue
+    label(value, start, 0, wide)
+    free = start + wide
+  }
+  for (const { value, at } of down) if (at >= tall) label(value, 0, at + tall > height ? at - tall : at, wideOf(value))
+  context.globalAlpha = 1
+}
