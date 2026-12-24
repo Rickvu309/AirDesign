@@ -7,7 +7,7 @@ export type AiraRow = {
   readonly turns: number
   readonly last: Date | null
 }
-export type AiraFailures = { readonly email: string; readonly count: number; readonly last: Date }
+type AiraFailures = { readonly email: string; readonly count: number; readonly last: Date }
 export type AiraDay = { readonly day: string; readonly count: number; readonly cost: string }
 
 export async function airaTotals(db: Sql, month: Date, email?: string): Promise<AiraRow[]> {
