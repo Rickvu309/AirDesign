@@ -23,7 +23,7 @@ test("a viewer whose tab is behind an edit gets the new photo, and the old one a
   browser,
   baseURL,
 }) => {
-  const { deckRoutes, shareRoutes } = await import("../../packages/catalog/src/index.ts")
+  const { deckRoutes, doomRoutes, shareRoutes } = await import("../../packages/catalog/src/index.ts")
   await serveOriginals(page, stack.originals)
   const owner = await openEditor(page, context, stack)
   const stored = async (name: string) => {
@@ -39,7 +39,10 @@ test("a viewer whose tab is behind an edit gets the new photo, and the old one a
   }
   const [original, edited] = [await stored("jpeg-white-box.jpg"), await stored("png-margin-40.png")]
   const fills = (asset: string) => ({ fills: [{ kind: "image", asset, fit: "fill" }] })
-  const repaint = async (asset: string) => landProps(stack, owner, "p:1", fills(asset))
+  const repaint = async (asset: string) => {
+    const opened = await stack.post(doomRoutes.open.path, { deck: owner.deck }, owner.cookie)
+    await landProps(stack, owner, "p:1", fills(asset), { base: (opened.json as { rev: number }).rev })
+  }
   await landNodes(stack, owner, [
     { id: "p:1", type: "shape", parent: owner.slide, props: { box: spot(160, 400, 500, 500), ...fills(original) } },
   ])
