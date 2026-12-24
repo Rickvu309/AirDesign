@@ -82,7 +82,8 @@ export function ReturningGrid({ returning, navigate }: { returning: AdminReturni
   const most = Math.max(0, ...weeks.map((row) => row.back.length))
   const left = adminLeftOut(returning.undated, returning.earlier)
   const stop = chosen ?? { row: 0, week: 0 }
-  const shown = chosen === null ? undefined : weeks[chosen.row]
+  const row = chosen === null ? undefined : weeks[chosen.row]
+  const picked = chosen === null || row === undefined ? undefined : { row, week: chosen.week }
   function move(event: KeyboardEvent, from: Place) {
     const by = steps[event.key]
     if (by === undefined || event.altKey || event.ctrlKey || event.metaKey) return
@@ -130,7 +131,7 @@ export function ReturningGrid({ returning, navigate }: { returning: AdminReturni
                     </th>
                     {row.back.map((back, week) => {
                       const line = weekOf(row, week)
-                      const picked = chosen?.row === at && chosen.week === week
+                      const pressed = chosen?.row === at && chosen.week === week
                       const share = row.people < enoughForPercent ? null : back / row.people
                       return (
                         <td key={line.from} className="p-0">
@@ -139,17 +140,17 @@ export function ReturningGrid({ returning, navigate }: { returning: AdminReturni
                             size="bare"
                             data-week={`${String(at)}-${String(week)}`}
                             aria-label={adminWeekName(line)}
-                            aria-pressed={picked}
+                            aria-pressed={pressed}
                             tabIndex={stop.row === at && stop.week === week ? 0 : -1}
-                            onClick={() => setChosen(picked ? null : { row: at, week })}
+                            onClick={() => setChosen(pressed ? null : { row: at, week })}
                             onKeyDown={(event) => move(event, { row: at, week })}
-                            className="h-13 w-full min-w-16"
+                            className="h-14 w-full min-w-16"
                           >
                             <span
                               className={cn(
                                 "relative flex size-full flex-col items-center justify-center gap-1 overflow-hidden rounded-[var(--shape-control)] border border-line group-hover/button:border-muted-foreground",
                                 line.partial && "border-dashed border-field-edge",
-                                picked &&
+                                pressed &&
                                   "border-solid border-primary ring-1 ring-primary group-hover/button:border-primary",
                               )}
                             >
@@ -176,13 +177,11 @@ export function ReturningGrid({ returning, navigate }: { returning: AdminReturni
           </div>
           <p className={cn(adminText.dense, "mt-2")}>{adminCopy.chooseWeek}</p>
           {left === "" ? null : <p className={cn(adminText.dense, "mt-1")}>{left}</p>}
-          <div className={cn(shown !== undefined && "mt-3 border-t border-line pt-3")}>
+          <div className={cn(picked !== undefined && "mt-3 border-t border-line pt-3")}>
             <p aria-live="polite" className={cn(adminText.body, "font-medium")}>
-              {chosen === null || shown === undefined ? null : adminWeekEdited(weekOf(shown, chosen.week))}
+              {picked === undefined ? null : adminWeekEdited(weekOf(picked.row, picked.week))}
             </p>
-            {chosen === null || shown === undefined ? null : (
-              <WeekPeople row={shown} week={chosen.week} navigate={navigate} />
-            )}
+            {picked === undefined ? null : <WeekPeople {...picked} navigate={navigate} />}
           </div>
         </>
       )}
@@ -199,7 +198,7 @@ function Share({ people, back, percents }: Split & { percents: boolean }) {
         {people === 0 ? adminCopy.none : adminOutOf(back, people)}
       </span>
       {percents ? (
-        <span className={cn(adminText.dense, "inline-block min-w-11")}>
+        <span className={cn(adminText.dense, "inline-block min-w-10")}>
           {people < enoughForPercent ? null : adminPercent(back, people)}
         </span>
       ) : null}
