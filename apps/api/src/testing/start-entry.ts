@@ -29,6 +29,7 @@ export const childEnvFrom =
       MCP_RESOURCE: "https://mcp.example/mcp",
       RESEND_API_KEY: "test-key",
       RESEND_FROM: "sign-in@localhost",
+      FONT_LIBRARY: "off",
       PORT: requestedPort,
       NODE_COMPILE_CACHE: compileCache,
     }
