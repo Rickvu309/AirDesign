@@ -270,7 +270,7 @@ export const generators = [
     check: "unit-tests",
     writes: [exampleFile],
     whole: [exampleFile],
-    inputs: [settingsFile],
+    inputs: [settingsFile, "apps/api/src/platform/admin-settings-table.ts"],
     command: ["pnpm", "regen", "--only", "env-example"],
     safe: true,
     stale: (ctx) => exampleStale(ctx.root),
