@@ -7,7 +7,7 @@ import { exampleAccent } from "../example-art.js"
 import { brandImages } from "./brand-logos.js"
 import type { DeckBrief } from "./deck-briefs.js"
 import { memoryDecks } from "./memory-decks.js"
-import { estimate, evalDeckId } from "./score.js"
+import { evalDeckId } from "./score.js"
 
 export const physicsCodes: ReadonlySet<string> = new Set([
   "overflow",
@@ -84,7 +84,10 @@ export type ExportSlide = {
   readonly background: readonly doom.ResolvedPaint[]
 }
 
+type FontMeasure = NonNullable<DeckHost["measure"]>
+
 export type BenchOptions = {
+  readonly measure: FontMeasure
   readonly brief?: DeckBrief
   readonly telemetry?: Telemetry
   readonly style?: string
@@ -119,11 +122,13 @@ const sized =
 
 type Call = ReturnType<typeof opened>["call"]
 
-function opened(fold: doom.Doom, images: Images = brandImages) {
+type Reads = { readonly images: Images; readonly measure: FontMeasure }
+
+function opened(fold: doom.Doom, { images, measure }: Reads) {
   const host = {
     ...memoryDecks(() => fold, new Map([[evalDeckId, fold]])),
     images: sized(images),
-    measure: async () => ({ measure: estimate, missing: new Map() }),
+    measure,
   }
   let calls = 0
   const session: Session = { agent: "bench", mint: () => `bench${String((calls += 1))}` }
@@ -149,8 +154,6 @@ export function splitDefects(codes: Counts, checked = true): Defects {
   const advisory = tally(entries.filter(([code]) => !physicsCodes.has(code)))
   return { checked, physics, advisory, hard: sum(physics), soft: sum(advisory) }
 }
-
-const defectsOf = (fold: doom.Doom, images?: Images) => defectsIn(opened(fold, images).call)
 
 async function defectsIn(call: Call): Promise<Defects> {
   const answer = await call("airdesign_execute", { script: "findings()" })
@@ -227,7 +230,7 @@ function sizesIn(nodes: readonly doom.Resolved[]): readonly number[] {
   ])
 }
 
-export function varietyOf(fold: doom.Doom): Variety {
+function varietyOf(fold: doom.Doom, measure: doom.Measure): Variety {
   const { size } = doom.deckOf(fold)
   const slides = doom.slidesOf(fold)
   const prints: string[] = []
@@ -237,7 +240,7 @@ export function varietyOf(fold: doom.Doom): Variety {
   let native = 0
   let linked = 0
   for (const { id } of slides) {
-    const nodes = doom.resolveSlide(fold, id, estimate)
+    const nodes = doom.resolveSlide(fold, id, measure)
     const painted = paintedIn(nodes, null)
     prints.push(fingerprintOf(painted, size))
     for (const each of sizesIn(nodes)) sizes.add(Math.round(each))
@@ -315,12 +318,12 @@ async function held(name: string, call: Call, base: Defects): Promise<Check> {
   return added.length === 0 ? kept : failed(`${name}: new physics defects ${added.join(", ")}`)
 }
 
-type Bench = { readonly images: Images; readonly base: Defects }
+type Bench = { readonly reads: Reads; readonly base: Defects }
 
-async function textSurvives(fold: doom.Doom, { images, base }: Bench): Promise<Check> {
+async function textSurvives(fold: doom.Doom, { reads, base }: Bench): Promise<Check> {
   const target = firstText(fold)
   if (target === undefined) return failed("text: no text layer to edit")
-  const { call, now } = opened(fold, images)
+  const { call, now } = opened(fold, reads)
   const answer = await call("airdesign_execute", {
     script: `update({ target: ${JSON.stringify(target)}, text: ${JSON.stringify(edited)} })`,
   })
@@ -338,12 +341,12 @@ const looks = () => [
   { colors: { accent1: exampleAccent } },
 ]
 
-async function restyleSurvives(fold: doom.Doom, asked: string | undefined, { images, base }: Bench): Promise<Check> {
+async function restyleSurvives(fold: doom.Doom, asked: string | undefined, { reads, base }: Bench): Promise<Check> {
   const { theme } = doom.deckOf(fold)
   const tried: readonly object[] = asked === undefined ? looks() : [{ style: asked }]
   let note = "restyle: no style changed the theme"
   for (const look of tried) {
-    const { call, now } = opened(fold, images)
+    const { call, now } = opened(fold, reads)
     const answer = await call("airdesign_execute", { script: `variables(${JSON.stringify(look)})` })
     if (!answer.ok) note = `restyle: refused ${String(answer.fields.refusal)}`
     else if (layersOf(now()) !== layersOf(fold)) return failed("restyle: layers changed")
@@ -354,8 +357,8 @@ async function restyleSurvives(fold: doom.Doom, asked: string | undefined, { ima
 
 type Size = { readonly w: number; readonly h: number }
 
-async function resizeSurvives(fold: doom.Doom, there: Size, back: Size, { images, base }: Bench): Promise<Check> {
-  const { call, now } = opened(fold, images)
+async function resizeSurvives(fold: doom.Doom, there: Size, back: Size, { reads, base }: Bench): Promise<Check> {
+  const { call, now } = opened(fold, reads)
   for (const size of [there, back]) {
     const answer = await call("airdesign_execute", { script: `variables({ size: ${JSON.stringify(size)} })` })
     if (!answer.ok) return failed(`resize: refused ${String(answer.fields.refusal)}`)
@@ -367,10 +370,10 @@ async function resizeSurvives(fold: doom.Doom, there: Size, back: Size, { images
   return deckWords(now()) === deckWords(fold) ? kept : failed("resize: words changed on the way back")
 }
 
-async function undoSurvives(fold: doom.Doom, { images }: Bench): Promise<Check> {
+async function undoSurvives(fold: doom.Doom, { reads }: Bench): Promise<Check> {
   const target = firstText(fold)
   if (target === undefined) return failed("undo: no text layer to edit")
-  const { call, now } = opened(fold, images)
+  const { call, now } = opened(fold, reads)
   const before = contentOf(fold)
   const answer = await call("airdesign_execute", {
     script: `update({ target: ${JSON.stringify(target)}, text: ${JSON.stringify(edited)} })`,
@@ -398,10 +401,10 @@ function resolvedHolds(nodes: readonly doom.Resolved[]): boolean {
 
 const pdfMagic = [0x25, 0x50, 0x44, 0x46]
 
-async function exportSurvives(fold: doom.Doom, pdf: BenchOptions["pdf"]): Promise<Check> {
+async function exportSurvives(fold: doom.Doom, measure: doom.Measure, pdf: BenchOptions["pdf"]): Promise<Check> {
   const slides: ExportSlide[] = []
   for (const { id } of doom.slidesOf(fold)) {
-    const { layers } = doom.resolveSlideChecked(fold, id, estimate, doom.solveLayout(fold, id, estimate))
+    const { layers } = doom.resolveSlideChecked(fold, id, measure, doom.solveLayout(fold, id, measure))
     if (layers === "stopped") return failed(`export: slide ${id} stopped resolving`)
     if (!resolvedHolds(layers)) return failed(`export: slide ${id} resolves to a broken box or text`)
     slides.push({ id, nodes: layers, background: doom.slideBackground(fold, id) })
@@ -422,20 +425,20 @@ async function guarded(name: string, check: () => Promise<Check>): Promise<Check
 const wide = { w: 1920, h: 1080 }
 const standard = { w: 1440, h: 1080 }
 
-export async function survivalOf(
+async function survivalOf(
   fold: doom.Doom,
-  { style, pdf, images = brandImages }: BenchOptions = {},
-  base?: Defects,
+  bench: Bench,
+  measure: doom.Measure,
+  { style, pdf }: Pick<BenchOptions, "style" | "pdf">,
 ): Promise<Survival> {
   const { size } = doom.deckOf(fold)
   const other = size.w === wide.w && size.h === wide.h ? standard : wide
-  const bench = { images, base: base ?? (await defectsOf(fold, images)) }
   const checks = [
     await guarded("text", () => textSurvives(fold, bench)),
     await guarded("restyle", () => restyleSurvives(fold, style, bench)),
     await guarded("resize", () => resizeSurvives(fold, other, size, bench)),
     await guarded("undo", () => undoSurvives(fold, bench)),
-    await guarded("export", () => exportSurvives(fold, pdf)),
+    await guarded("export", () => exportSurvives(fold, measure, pdf)),
   ]
   const [text, restyle, resize, undo, exported] = checks.map(({ pass }) => pass)
   return {
@@ -465,12 +468,15 @@ export function briefFitOf(fold: doom.Doom, brief: DeckBrief): BriefFit {
   }
 }
 
-export async function benchDeck(fold: doom.Doom, options: BenchOptions = {}): Promise<DeckScore> {
-  const defects = await defectsOf(fold, options.images)
+export async function benchDeck(fold: doom.Doom, options: BenchOptions): Promise<DeckScore> {
+  const measured = await options.measure([fold])
+  if (typeof measured === "string") throw new Error(`The deck's text could not be measured: ${measured}`)
+  const reads = { images: options.images ?? brandImages, measure: options.measure }
+  const defects = await defectsIn(opened(fold, reads).call)
   return {
     defects,
-    variety: varietyOf(fold),
-    survival: await survivalOf(fold, options, defects),
+    variety: varietyOf(fold, measured.measure),
+    survival: await survivalOf(fold, { reads, base: defects }, measured.measure, options),
     ...(options.brief === undefined ? {} : { brief: briefFitOf(fold, options.brief) }),
     telemetry: options.telemetry ?? {},
   }

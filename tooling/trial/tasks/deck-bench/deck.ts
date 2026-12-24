@@ -4,6 +4,7 @@ import path from "node:path"
 import { pathToFileURL } from "node:url"
 
 import { formatHeaders } from "../../../../packages/catalog/src/deck-format.ts"
+import { fontShelf, shelfFolder } from "../../../pdf/font-shelf.mjs"
 import type { RunRecord } from "../../src/attempt.ts"
 import { frame, pictureName } from "../../src/judge.ts"
 import { medianOf, rankSum } from "../../src/stats.ts"
@@ -26,9 +27,12 @@ export type Score = { readonly telemetry: Readonly<Record<string, number>> } & R
 
 export type Arm = { readonly name: string; readonly scores: readonly Score[] }
 
+type Measure = (folds: unknown, layers?: unknown, texts?: unknown, scope?: unknown) => Promise<unknown>
+
 export type Scorer = {
   readonly deckBriefs: readonly Brief[]
-  readonly benchDeck: (fold: unknown, options: { readonly brief?: Brief }) => Promise<Score>
+  readonly benchDeck: (fold: unknown, options: { readonly brief?: Brief; readonly measure: Measure }) => Promise<Score>
+  readonly measure: Measure
   readonly armReport: (baseline: Arm, candidate: Arm) => string
   readonly readFold: (raw: unknown) => unknown
   readonly slidesOf: (fold: unknown) => readonly { readonly id: string }[]
@@ -53,16 +57,29 @@ export const briefText = (brief: Brief): string => `${brief.prompt} Audience: ${
 export const loadScorer = async (root = repo): Promise<Scorer> => {
   const agent = path.join(root, "packages", "agent", "dist", "testing", "evals.js")
   const doom = path.join(root, "packages", "doom", "dist", "index.js")
-  if (!existsSync(agent) || !existsSync(doom))
-    throw new Error(`the deck bench is not built in ${root}; run pnpm --filter "@airdesign/agent..." build there first`)
-  const [evals, model] = (await Promise.all([import(pathToFileURL(agent).href), import(pathToFileURL(doom).href)])) as [
+  const source = path.join(root, "apps", "api", "dist", "platform", "font-source.js")
+  const metrics = path.join(root, "apps", "api", "dist", "platform", "font-metrics.js")
+  const built = [agent, doom, source, metrics]
+  if (!built.every((file) => existsSync(file)))
+    throw new Error(`the deck bench is not built in ${root}; run pnpm --filter "@airdesign/api..." build there first`)
+  const [evals, model, { FontSource }, { servedFontMetrics }] = (await Promise.all(
+    built.map((file) => import(pathToFileURL(file).href)),
+  )) as [
     Pick<Scorer, "deckBriefs" | "benchDeck" | "armReport">,
     Pick<Scorer, "readFold" | "slidesOf" | "propOf" | "textToMarkdown">,
+    { readonly FontSource: new (shelf: ReturnType<typeof fontShelf>) => object },
+    {
+      readonly servedFontMetrics: (fonts: object) => {
+        readonly measure: (folds: unknown, budget: number, ...rest: readonly unknown[]) => Promise<unknown>
+      }
+    },
   ]
+  const fonts = servedFontMetrics(new FontSource(fontShelf(shelfFolder)))
   return {
     deckBriefs: evals.deckBriefs,
     benchDeck: evals.benchDeck,
     armReport: evals.armReport,
+    measure: (folds, layers, texts, scope) => fonts.measure(folds, Number.POSITIVE_INFINITY, layers, texts, scope),
     readFold: model.readFold,
     slidesOf: model.slidesOf,
     propOf: model.propOf,
@@ -222,7 +239,7 @@ const score = async (): Promise<void> => {
   writeFileSync(path.join(run, foldFile), `${JSON.stringify(raw)}\n`)
   const fold = scorer.readFold(raw)
   const slides = scorer.slidesOf(fold).map(({ id }) => id)
-  const scored = await scorer.benchDeck(fold, { brief })
+  const scored = await scorer.benchDeck(fold, { brief, measure: scorer.measure })
   writeFileSync(path.join(run, scoreFile), `${JSON.stringify({ deck, decks: decks.length, ...scored }, null, 2)}\n`)
   const shots = await takeShots(ask, deck, slides)
   shots.forEach((shot, at) => writeFileSync(path.join(run, slideFile(at)), shot))

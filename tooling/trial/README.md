@@ -81,10 +81,10 @@ The same four commands work on the other two tasks. To score one arm of `tasks/e
 
 ## Whole decks
 
-[tasks/deck-bench](tasks/deck-bench/task.json) gives the agent each brief of the deck bench in `packages/agent/src/testing/deck-briefs.ts` and scores the finished deck with `benchDeck`: physics defects apart from advice, layout variety and type scale, survival of an edit, restyle, resize, undo and export, and fit to the brief. Build the scorer once in the repository you run trial from, because every arm is scored by it:
+[tasks/deck-bench](tasks/deck-bench/task.json) gives the agent each brief of the deck bench in `packages/agent/src/testing/deck-briefs.ts` and scores the finished deck with `benchDeck`, which measures text with the fonts the app serves: physics defects apart from advice, layout variety and type scale, survival of an edit, restyle, resize, undo and export, and fit to the brief. Build the scorer once in the repository you run trial from, because every arm is scored by it:
 
 ```sh
-pnpm --filter "@airdesign/agent..." build
+pnpm --filter "@airdesign/api..." build
 pnpm trial run tooling/trial/tasks/deck-bench/task.json --arms main,change --briefs seed-pitch,board-decision --runs 5 --out ~/trials/<name>
 node tooling/trial/tasks/deck-bench/deck.ts report ~/trials/<name>
 pnpm trial judge ~/trials/<name> --cap 25
