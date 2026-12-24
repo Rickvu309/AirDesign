@@ -140,7 +140,7 @@ export function timelinePlace(place: number, total: number): string {
 export function personTotals(person: AdminPersonView["person"]): string {
   return [
     adminPlural(person.decks, "file"),
-    adminPlural(person.slides, "slide"),
+    adminPlural(person.slides, "slide or page", "slides and pages"),
     adminPlural(person.airaTurns, "Aira turn"),
     `${adminMoney(person.airaCost)} of Aira`,
   ].join(", ")

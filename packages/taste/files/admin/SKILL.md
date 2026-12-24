@@ -51,17 +51,17 @@ const { timeline } = admin({ view: "person", email: "ana@example.com" })
 timeline.entries.filter((entry) => entry.kind === "error" || entry.outcome === "failed").slice(0, 20)
 ```
 
-It answers counts, dates and what a person wrote to us as feedback, never a deck's words or pictures. Money, such as `airaCost` and the `week` allowance, is in nanodollars: divide by 1,000,000,000 for dollars. In `waitlist`, each address in `waiting` appears once, newest first. `account` is `null` when no account has that address. `lists` says `"pro"`, `"credits"` or both, each with the day they first `joined`, or `null` when they joined before dates were kept.
+It answers counts, dates and what a person wrote to us as feedback, never a file's words or pictures. Money, such as `airaCost` and the `week` allowance, is in nanodollars: divide by 1,000,000,000 for dollars. In `waitlist`, each address in `waiting` appears once, newest first. `account` is `null` when no account has that address. `lists` says `"pro"`, `"credits"` or both, each with the day they first `joined`, or `null` when they joined before dates were kept.
 
 A linked service answers `state` `"live"` with `data`, `"off"` with the `settings` it needs, or `"unreachable"`. An unreachable one says why in `reason`: its key was `"refused"`, it was too `"slow"`, it `"limited"` how often we ask, its answer was `"unexpected"`, or it was `"down"`. `worked` is when it last answered, or `null` when it has not since the server started.
 
 The overview covers `period.days` whole UTC days that end now, and compares them with the same length of time directly before, `period.before`. Today is not over, so both stop at the same time of day.
 
-- `figures`: `signedUp`, `active` (people who edited a deck), `madeDecks`, `connected` (people who connected their first agent) and `airaCost`. Each has `value`, `before`, a `line` with one number for each bar, and `people`, how many people stand behind the smaller of the two. `before` is `null` when nothing was recorded that early: say there is no earlier data. When `people` is under 10, give the plain difference, not a percentage.
-- `bars`: people who edited a deck, per day, or per week for 90 days. `who` names up to 50 of them. `bars` and `returning` can be long and an answer is cut at 20,000 characters, so return the fields you need, such as `month.bars.map((bar) => bar.people)`, not the whole overview.
+- `figures`: `signedUp`, `active` (people who edited a file), `madeDecks`, `connected` (people who connected their first agent) and `airaCost`. Each has `value`, `before`, a `line` with one number for each bar, and `people`, how many people stand behind the smaller of the two. `before` is `null` when nothing was recorded that early: say there is no earlier data. When `people` is under 10, give the plain difference, not a percentage.
+- `bars`: people who edited a file, per day, or per week for 90 days. `who` names up to 50 of them. `bars` and `returning` can be long and an answer is cut at 20,000 characters, so return the fields you need, such as `month.bars.map((bar) => bar.people)`, not the whole overview.
 - `funnel`: only people who signed up in the period, and what they have done since. `undated` counts people who signed up before dates were kept, when the period reaches that far.
-- `returning`: who comes back, the same for every period. `weeks` has a row for each week, Monday to Sunday UTC, in which someone signed up, newest first: this week and the seven before it. `people` signed up that week, and `back[n]` of them edited a deck `n` weeks later, themselves or through an agent. The last number in `back` is for the week still running, so call it "so far". `who` names up to 50 of them with the `weeks` each edited in. `agentSplit` adds up the weeks that are over, for people who `connected` their own agent and for those with `none`: staying longer also gives more time to connect one, so it does not show that an agent makes people stay. Under 10 people, give counts, not a percentage. `undated` people signed up before dates were kept and `earlier` ones before those eight weeks; neither is in the rows.
-- `people`, `decks` and `connected` at the top level are what there is now: a deck in the trash and an agent that was disconnected are not in them, so a figure can be higher. A deck deleted for good, or in the trash for 30 days, leaves every count, so older periods can read a little low.
+- `returning`: who comes back, the same for every period. `weeks` has a row for each week, Monday to Sunday UTC, in which someone signed up, newest first: this week and the seven before it. `people` signed up that week, and `back[n]` of them edited a file `n` weeks later, themselves or through an agent. The last number in `back` is for the week still running, so call it "so far". `who` names up to 50 of them with the `weeks` each edited in. `agentSplit` adds up the weeks that are over, for people who `connected` their own agent and for those with `none`: staying longer also gives more time to connect one, so it does not show that an agent makes people stay. Under 10 people, give counts, not a percentage. `undated` people signed up before dates were kept and `earlier` ones before those eight weeks; neither is in the rows.
+- `people`, `decks` and `connected` at the top level are what there is now: a file in the trash and an agent that was disconnected are not in them, so a figure can be higher. A file deleted for good, or in the trash for 30 days, leaves every count, so older periods can read a little low.
 
 Each of `people` holds one `stage`, and so does `person` in one person's view:
 
@@ -70,7 +70,7 @@ Each of `people` holds one `stage`, and so does `person` in one person's view:
 - `quiet`: they made a file and have not been here for 14 days or more.
 - `never-started`: they signed up over a day ago and have no file on record. A trashed file counts until it is deleted for good, and so does any Aira turn.
 
-`activeDays` counts the days of the last 30 on which their files were edited or they asked Aira. `decks`, `slides`, `airaTurns` and `airaCost` count all time.
+`activeDays` counts the days of the last 30 on which their files were edited or they asked Aira. `decks`, `slides`, `airaTurns` and `airaCost` count all time. `decks` counts every file, pages too.
 
 `visits` counts how often someone opened the site from outside AirDesign in the period, with no number for the time before, bots left out. `sites` are the sites that sent them, where `site: null` means no site was named, and `pages` are the first pages they opened. The site keeps no visitor id, so say "visits", never "people": one person can count twice, and the team counts too, even with `hideTeam`.
 
@@ -79,7 +79,7 @@ Each of `people` holds one `stage`, and so does `person` in one person's view:
 - `feedback`: they or their agent (`from`) wrote in the last 7 days and no admin has marked it handled. `words` holds the start of the newest; view `"feedback"` has all of it.
 - `aira-failed`: Aira could not answer `count` times in the last 7 days.
 - `allowance`: they used 90% or more of the week's Aira and have under $5 in credits. `spent` and `allowed` are nanodollars, `credits` is cents.
-- `never-started`: they signed up 1 to 14 days ago and have no deck.
+- `never-started`: they signed up 1 to 14 days ago and have no file.
 - `quiet`: they were active on `days` days, and last came back 14 to 45 days ago.
 
 ## Feedback

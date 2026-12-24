@@ -43,8 +43,8 @@ export const adminCopy = {
   open: "Open",
   period: "Period",
   activePeople: "Active people",
-  editedDeck: "edited a deck",
-  decksMade: "Decks made",
+  editedDeck: "edited a file",
+  decksMade: "Files made",
   connectedAgent: "Connected an agent",
   teamCounted: "team counted",
   barBefore: "Show the bar before",
@@ -59,20 +59,20 @@ export const adminCopy = {
   noSite: "No referring site",
   funnelTitle: "From sign-up to their own agent",
   signedUp: "Signed up",
-  madeDeck: "Made a deck",
+  madeDeck: "Made a file",
   usedAira: "Used Aira",
   connectedOwn: "Connected their own agent",
   whoComesBack: "Who comes back, by the week they signed up",
   signedUpIn: "Signed up",
   chooseWeek:
-    "A dot is a person, filled if they edited a deck that week. Dashed weeks are still running. Choose a week to see who.",
+    "A dot is a person, filled if they edited a file that week. Dashed weeks are still running. Choose a week to see who.",
   noReturning: "No one has signed up this week or in the seven before.",
   agentSplit: "With and without their own agent",
   withAgent: "With",
   withoutAgent: "Without",
   noWholeWeek: "This fills in once the first sign-up week is over.",
   byAgentNote:
-    "People who edited a deck, themselves or through an agent, out of those whose week is over. Someone who stays longer also has more time to connect an agent.",
+    "People who edited a file, themselves or through an agent, out of those whose week is over. Someone who stays longer also has more time to connect an agent.",
   errors: "Errors",
   noErrors: "No unresolved errors.",
   isNew: "new",
@@ -93,7 +93,7 @@ export const adminCopy = {
   search: "Search name or email",
   person: "Person",
   lastActive: "Last active",
-  decks: "Decks",
+  decks: "Files",
   airaTurns: "Aira turns",
   airaCost: "Aira cost",
   theirAgents: "Their agents",
@@ -251,7 +251,7 @@ export function adminNeed(need: AdminNeedLine): string {
     case "allowance":
       return `Used ${adminMoney(need.spent)} of ${adminMoney(need.allowed)} for Aira this week, with ${creditAmount(need.credits)} in credits`
     case "never-started":
-      return `Signed up ${adminDay(need.at)} and has no deck`
+      return `Signed up ${adminDay(need.at)} and has no file`
     case "quiet":
       return `Was active on ${need.days} days, then stopped on ${adminDay(need.at)}`
   }
@@ -411,7 +411,7 @@ export function adminShare(count: number, total: number): string {
 }
 
 export function adminFunnelNote(signedUp: number, madeDeck: number, connected: number): string {
-  return `${madeDeck} of ${signedUp} made a deck. ${connected} connected their own agent.`
+  return `${madeDeck} of ${signedUp} made a file. ${connected} connected their own agent.`
 }
 
 export function adminUndated(count: number): string {
@@ -434,7 +434,7 @@ export function adminBarName(bar: AdminBarLine): string {
 }
 
 export function adminBarPeople(bar: AdminBarLine): string {
-  return bar.people === 0 ? `No one edited a deck, ${barSpan(bar)}` : adminBarName(bar)
+  return bar.people === 0 ? `No one edited a file, ${barSpan(bar)}` : adminBarName(bar)
 }
 
 export function adminWeekSince(weeks: number): string {
@@ -452,7 +452,7 @@ type AdminWeekLine = {
 
 export function adminWeekEdited(week: AdminWeekLine): string {
   const span = barSpan({ ...week, people: week.back })
-  return `${week.back} of ${week.people} edited a deck, ${span}${week.partial ? " so far" : ""}`
+  return `${week.back} of ${week.people} edited a file, ${span}${week.partial ? " so far" : ""}`
 }
 
 export function adminWeekName(week: AdminWeekLine): string {
@@ -486,7 +486,7 @@ export function adminMorePeople(count: number): string {
 }
 
 export function adminBarsTitle(everyDay: boolean): string {
-  return `People who edited a deck, per ${everyDay ? "day" : "week"}`
+  return `People who edited a file, per ${everyDay ? "day" : "week"}`
 }
 
 export function adminChecks(passed: number, total: number): string {
