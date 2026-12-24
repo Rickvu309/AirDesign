@@ -152,6 +152,59 @@ describe("a logo an agent places on a dark slide", () => {
   })
 })
 
+describe("a photo an agent fills an area with", () => {
+  const drawn = async (script: string) => {
+    const by = agent(() => ({
+      images: async () =>
+        new Map([[logo, { ok: true, asset: stored, width: 2400, height: 1600, alpha: false } as const]]),
+    }))
+    const { deck, slides } = await deckOf(by)
+    const sent = await by.call("execute", {
+      deck,
+      script: `const slide = "${slides[0]!}"\nconst image = "${logo}"\nconst box = { x: 0, y: 0, w: 900, h: 900 }\nvariables({ colors: ${JSON.stringify(darkGround)} })\n${script}`,
+    })
+    return { ok: sent.ok, note: sent.fields.note, result: sent.fields.result as Record<string, unknown> }
+  }
+
+  it("covers the box in one insert on a dark slide, and insert returns the picture", async () => {
+    const { result } = await drawn(
+      `const at = get({ target: insert({ parent: slide, kind: "picture", fill: { image }, fit: "fill", box }) })
+      ;({ kind: at.kind, box: at.box, fill: at.nodes[0].fill })`,
+    )
+    expect(result).toEqual({ kind: "picture", box: { x: 0, y: 0, w: 900, h: 900 }, fill: `image:${stored}/fill` })
+  })
+
+  it.each(["fill", "tile"])(
+    "takes fit %s inside an image fill on a shape, a frame, a slide and a stack",
+    async (fit) => {
+      const { result } = await drawn(
+        `const fill = { image, fit: "${fit}" }
+      const shape = insert({ parent: slide, kind: "shape", fill, box })
+      const frame = insert({ parent: slide, kind: "frame", fill, box })
+      const stack = insert({ parent: slide, kind: "shape", fill: [fill, { color: "text", opacity: 0.5 }], box })
+      update({ target: slide, fill })
+      const read = (target) => get({ target }).nodes[0].fill
+      ;({ shape: read(shape), frame: read(frame), stack: read(stack), slide: get({ target: slide }).layers.split("\\n")[0] })`,
+      )
+      const image = `image:${stored}/${fit}`
+      expect(result).toMatchObject({ shape: image, frame: image, stack: `${image},text@0.5` })
+      expect(result.slide).toContain(`fill=${image}`)
+    },
+  )
+
+  it("shows the whole picture when an image fill names no fit, and refuses a fit it does not know", async () => {
+    const plain = await drawn(
+      `const frame = insert({ parent: slide, kind: "frame", fill: { image }, box })
+      const shown = insert({ parent: slide, kind: "frame", fill: { image, fit: "fit" }, box })
+      ;({ plain: get({ target: frame }).nodes[0].fill, shown: get({ target: shown }).nodes[0].fill })`,
+    )
+    expect(plain.result).toEqual({ plain: `image:${stored}`, shown: `image:${stored}` })
+    const refused = await drawn(`insert({ parent: slide, kind: "frame", fill: { image, fit: "cover" }, box })`)
+    expect(refused.ok).toBe(false)
+    expect(refused.note).toContain("fill, fit, tile")
+  })
+})
+
 describe("screenshot in execute", () => {
   const shot = "/9j/AAAA"
   const shots = (slides: readonly string[]) => slides.map((slide) => `screenshot({ target: "${slide}" })`).join("\n")

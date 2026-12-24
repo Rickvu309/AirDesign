@@ -3,6 +3,6 @@
   - `shape`: preset `shape` such as `rect` or `ellipse`, with optional text.
   - `line`: connector with `from`, `to`, `route`, `arrow`. `path`: SVG commands in `d`, 0 to 1 across the box.
   - `frame`: holds layers with `layout`, `gap`, `padding`, `clip`.
-  - `picture`: `fill: { image }` takes a user-provided https URL (PNG, JPEG, GIF, WebP, SVG), `brand:<name or domain>` for a logo, a `get().pictures` hash or `data:` base64 or SVG text. For local files use `uploadLink()`. Shows all visible ink. Use `fit: "fill"` to cover the box. `icon`: set `icon` to a Lucide or pack name like `trending-up` or `aws/lambda` from `icons({ query, pack? })`.
+  - `picture`: `fill: { image }` takes a user-provided https URL (PNG, JPEG, GIF, WebP, SVG), `brand:<name or domain>` for a logo, a `get().pictures` hash or `data:` base64 or SVG text. For local files use `uploadLink()`. Shows all visible ink. Use `fit: "fill"` to cover the box; on a shape, frame or slide, put it in the fill: `{ image, fit }`. `icon`: set `icon` to a Lucide or pack name like `trending-up` or `aws/lambda` from `icons({ query, pack? })`.
 - `insert({ kind: "slide", after?, group?, ...look })` returns the new slide id. Appends unless `after` names a slide. Use a slide group id for `group`, or `"new"` with `after` a group or `null`.
 - `insert({ kind: "block", block, parent, box?, ...props })` links a block, by default at natural size in free body space. `copy({ from: "kit/<piece>", parent, box? })` adds plain layers and returns an id list. See `kit` for both.

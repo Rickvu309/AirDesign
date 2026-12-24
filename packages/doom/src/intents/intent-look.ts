@@ -63,7 +63,7 @@ const faded = (opacity: number | undefined) => (opacity === undefined ? {} : { o
 function paintOf(paint: IntentPaint): Paint {
   if (typeof paint !== "object") return solid(paint)
   if ("color" in paint) return { ...solid(paint.color), ...faded(paint.opacity) }
-  if ("image" in paint) return { kind: "image", asset: paint.image, fit: "fit", ...faded(paint.opacity) }
+  if ("image" in paint) return { kind: "image", asset: paint.image, fit: paint.fit ?? "fit", ...faded(paint.opacity) }
   const last = paint.gradient.length - 1
   const shape = paint.radial === true ? ("radial" as const) : ("linear" as const)
   const stops = paint.gradient.map((color, at) => ({ at: paint.stops?.[at] ?? at / last, color: colorOf(color) }))
