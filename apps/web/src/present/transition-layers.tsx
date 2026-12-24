@@ -3,7 +3,7 @@ import type { Props } from "@airdesign/doom"
 import type { SlideSize } from "@/editing/canvas-zoom"
 import type { SlidePaint } from "@/present/present-stage"
 import { morphLayers } from "@/present/morph-layers"
-import type { LayerPairs } from "@/present/morph-pairs"
+import type { LayerPairs } from "@airdesign/render/morph-pairs"
 import { playedFrames, type TransitionFrames } from "@/present/slide-transition"
 
 type Moving = { readonly frames: TransitionFrames; readonly pairs: LayerPairs }

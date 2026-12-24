@@ -7,7 +7,7 @@ import { slideNumber } from "@/lib/slide-numbering"
 import { focusOnOpen } from "@/present/present-focus"
 import { FittedSlide, StageButton, type SlidePaint } from "@/present/present-stage"
 import { TransitionLayers } from "@/present/transition-layers"
-import type { LayerPairs } from "@/present/morph-pairs"
+import type { LayerPairs } from "@airdesign/render/morph-pairs"
 import { type ShownSlide, usePresentTurns } from "@/present/present-turn"
 
 type PresentShowProps = {

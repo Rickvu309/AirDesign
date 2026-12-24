@@ -16,6 +16,10 @@
     "./icon-svg": {
       "types": "./dist/icon-svg.d.ts",
       "import": "./dist/icon-svg.js"
+    },
+    "./morph-pairs": {
+      "types": "./dist/morph-pairs.d.ts",
+      "import": "./dist/morph-pairs.js"
     }
   },
   "files": [
