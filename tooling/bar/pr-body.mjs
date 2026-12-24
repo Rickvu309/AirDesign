@@ -1,5 +1,6 @@
 import fs from "node:fs"
-import { beforeAfterNeed, noVisibleChange, proofImage, seen } from "./before-after.mjs"
+import { beforeAfterNeed, noVisibleChange, picturesNamed, proofImage, seen } from "./before-after.mjs"
+import { localPictures } from "./branch-picture.mjs"
 import { changedOnBranch } from "../land-pull/land-git.mjs"
 
 const templateFile = new URL("../../.github/pull_request_template.md", import.meta.url)
@@ -54,20 +55,23 @@ const commitFaults = ({ number, text }, offBranch) =>
         `line ${number} names commit ${sha}, which is on neither this branch nor main, so it is an old head or another branch. Measure again at the head, or drop the claim. To compare with an old head on purpose, call it that without its hash.`,
     )
 
-export const bodyFaults = (body, { offBranch = () => false, changedFiles = [], repository }) => {
+export const bodyFaults = (body, { offBranch = () => false, changedFiles = [], repository, pictures }) => {
   const sentences = templateSentences()
   const lines = linesOf(body)
-  const faults = lines.flatMap((line) =>
-    [pathFault(line), placeholderFault(line, sentences), ...commitFaults(line, offBranch)].filter(
-      (fault) => fault !== undefined,
+  const faults = [
+    ...lines.flatMap((line) =>
+      [pathFault(line), placeholderFault(line, sentences), ...commitFaults(line, offBranch)].filter(
+        (fault) => fault !== undefined,
+      ),
     ),
-  )
-  const shown = beforeAfterNeed({ changedFiles, body: String(body ?? ""), repository })
+    ...(pictures?.faults ?? []),
+  ]
+  const shown = beforeAfterNeed({ changedFiles, body: String(body ?? ""), repository, pictures })
   if (!shown.needed) return faults
   const named = `${shown.shown.slice(0, 3).join(", ")}${shown.shown.length > 3 ? ` and ${String(shown.shown.length - 3)} more` : ""}`
   return [
     ...faults,
-    `this changes what a person sees (${named}), and the body has no ## Before / after with a proof release image. Add the image from verify-airdesign before-after and publish, or the one line "No visible change: <why>" under ## Before / after.`,
+    `this changes what a person sees (${named}), and the body has no ## Before / after with a picture this check can read. Add the image from verify-airdesign before-after and publish, or, where nothing can be uploaded, commit it as show-airdesign's annotate.md says, or the one line "No visible change: <why>" under ## Before / after.`,
   ]
 }
 
@@ -100,7 +104,7 @@ export const leadFaults = (body, { changedFiles = [], repository }) => {
       : [
           "the body opens with neither lead. Open it with the tree picture from show-airdesign, published with verify-airdesign publish, and the tree's Markdown in a details block. For a change no person sees, open it with a **Now:** line and a **Proof:** line.",
         ]),
-    ...(plain && shown.length > 0
+    ...(plain && shown.length > 0 && picturesNamed(body).length === 0
       ? [
           `this changes what a person sees (${named}), so the body opens with the tree picture from show-airdesign and the tree's Markdown in a details block, not with the **Now:** line.`,
         ]
@@ -128,4 +132,9 @@ export const githubOffBranch = (compare) => (sha) => {
 }
 
 export const branchBodyFaults = ({ body, git, repository }) =>
-  bodyFaults(body, { offBranch: localOffBranch(git), changedFiles: changedOnBranch(git), repository })
+  bodyFaults(body, {
+    offBranch: localOffBranch(git),
+    changedFiles: changedOnBranch(git),
+    repository,
+    pictures: localPictures({ git, body }),
+  })

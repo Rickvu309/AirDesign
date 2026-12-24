@@ -5,6 +5,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { failedCauses, failedSteps, failedTests } from "../shared/failed-tests.mjs"
 import { changedNames } from "../shared/git-files.mjs"
+import { pullHoldsPicture } from "../bar/branch-picture.mjs"
 import { runner, succeeds } from "../land-pull/land-git.mjs"
 import { mainWhenRunStarted } from "../land-follow/land-report.mjs"
 import { readPull } from "../land-pull/land-pull.mjs"
@@ -216,7 +217,14 @@ export const scratchGate =
     }
   }
 
-export const mergeArgs = (number, head) => ["pr", "merge", String(number), "--rebase", "--match-head-commit", head]
+export const mergeArgs = (number, head, { squash = false } = {}) => [
+  "pr",
+  "merge",
+  String(number),
+  squash ? "--squash" : "--rebase",
+  "--match-head-commit",
+  head,
+]
 
 export const mergeAttempts = 3
 
@@ -226,8 +234,9 @@ const mainHeadOn = (gh, repository) => {
 }
 
 export const mergeAfterRecheck =
-  ({ recheck, gh, read, repository, number, say, attempts = mergeAttempts }) =>
+  ({ recheck, git, gh, read, repository, number, say, attempts = mergeAttempts }) =>
   async (pull) => {
+    const squash = pullHoldsPicture({ git, number, head: pull.head })
     say(`recheck: ci passed on ${short(pull.head)}; checking it against the newest main before the merge`)
     for (let attempt = 1; attempt <= attempts; attempt += 1) {
       const checked = await recheck({ number, head: pull.head })
@@ -243,7 +252,7 @@ export const mergeAfterRecheck =
           continue
         }
       }
-      const asked = gh(mergeArgs(number, pull.head))
+      const asked = gh(mergeArgs(number, pull.head, { squash }))
       const after = readPull({ read, repository, number })
       if (after.merged) {
         say(`follow: merged ${short(pull.head)}, the head the recheck tested. pull request ${number} is on main.`)

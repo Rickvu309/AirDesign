@@ -217,6 +217,22 @@ same(
   true,
 )
 
+same(
+  "a culprit whose picture is in its branch names that picture again",
+  revertPull({
+    repository,
+    target: first.target,
+    title: "Set type",
+    number: 7,
+    culprit: culpritBody("The panel: `before-after/pr-7-panel.png`"),
+    decision: first,
+    failure: [],
+    changedFiles: ["apps/web/src/design/controls/text.tsx"],
+    jobs: logs[43661138626],
+  }).body.includes("This puts back the before side of #7's picture:\n\n- `before-after/pr-7-panel.png`"),
+  true,
+)
+
 const opened = recorder([...mainUpTo(real, "dc8e42a"), [/^owner api repos\/\S+\/pulls\?head=/, () => ok("[]")]])
 await redMainBot({
   repository,

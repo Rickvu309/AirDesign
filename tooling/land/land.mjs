@@ -198,7 +198,12 @@ export const land = async (ctx) => {
       say,
       interval: ctx.interval,
       limitMs: ctx.limitMs,
-      merge: atHead({ pinned, number, say, merge: mergeAfterRecheck({ recheck, gh, read, repository, number, say }) }),
+      merge: atHead({
+        pinned,
+        number,
+        say,
+        merge: mergeAfterRecheck({ recheck, git, gh, read, repository, number, say }),
+      }),
       onMerged: (sha) => {
         mergedHead = sha
       },

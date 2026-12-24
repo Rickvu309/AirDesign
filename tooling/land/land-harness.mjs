@@ -68,6 +68,7 @@ export const harness = (options = {}) => {
     mainMigrations = migrationsOf("a", "b"),
     headMigrations = migrationsOf("a", "b", "c"),
     markerFiles = [],
+    pictureCommits = "",
     merges: mergeSubjects = [],
     staleDiff = "",
     staleLog = "",
@@ -119,6 +120,7 @@ export const harness = (options = {}) => {
     if (name === "log" && command.includes("--merges"))
       return ok(mergeSubjects.map((subject, at) => `${String(at + 1).repeat(40)}\0${subject}\n`).join(""))
     if (name === "log" && command.includes("--no-merges")) return ok("Finish the work\n")
+    if (name === "log" && command.at(-1) === "before-after/") return ok(pictureCommits)
     if (name === "log") return ok(command.includes("--raw") ? staleLog : "")
     throw new Error(`unexpected ${command.join(" ")}`)
   }

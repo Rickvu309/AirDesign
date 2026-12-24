@@ -3,6 +3,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { execFileSync } from "node:child_process"
 import { beforeAfterNeed } from "./before-after.mjs"
+import { githubPictures } from "./branch-picture.mjs"
 import { pullBodyFaults, readPullHead, readPullMeta } from "./bar.mjs"
 import { attributionLine } from "../gate/commit-authors.mjs"
 import { ghApi, readWithRetry } from "../shared/github-read.mjs"
@@ -15,9 +16,18 @@ export const updateBody = ({ api, repository, number, body }) => {
   const { pull, listed } = readPullHead(repository, number, read)
   const changedFiles = listed.map((file) => file.name)
   const attribution = attributionLine(body)
+  const pictures = githubPictures({
+    api: read,
+    repository,
+    number,
+    branch: pull.headRef,
+    sameRepository: pull.sameRepository,
+    listed,
+    body,
+  })
   const faults = [
     ...(attribution === undefined ? [] : [`the body has the attribution line "${attribution}". Delete that line.`]),
-    ...pullBodyFaults({ api: read, repository, pull, changedFiles, body }),
+    ...pullBodyFaults({ api: read, repository, pull, changedFiles, body, pictures }),
     ...leadFaults(body, { changedFiles, repository }),
   ]
   if (faults.length > 0) return { ok: false, lines: faults.map((fault) => `Body: ${fault}`) }

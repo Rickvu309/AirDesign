@@ -1,4 +1,4 @@
-import { beforeAfterSection, hasBeforeAfter, noVisibleChange, seen } from "../bar/before-after.mjs"
+import { beforeAfterSection, hasBeforeAfter, noVisibleChange, picturesNamed, seen } from "../bar/before-after.mjs"
 import { plainLog } from "../shared/failed-tests.mjs"
 import { failureExcerpt } from "../fresh-run/race-issue.mjs"
 import { titleFaults } from "../shared/title.mjs"
@@ -48,6 +48,16 @@ const beforeAfter = ({ repository, named, culprit, changedFiles }) => {
     return ["## Before / after", "", `This puts back the before side of ${named}'s image:`, "", ...images, ""]
   }
   const unseen = noVisibleChange(culprit)
+  const pictures = unseen === undefined ? picturesNamed(culprit) : []
+  if (pictures.length > 0)
+    return [
+      "## Before / after",
+      "",
+      `This puts back the before side of ${named}'s picture:`,
+      "",
+      ...pictures.map((name) => `- \`${name}\``),
+      "",
+    ]
   if (unseen !== undefined)
     return ["## Before / after", "", `No visible change: this reverts ${named}, whose body says: ${unseen}`, ""]
   if (!changedFiles.some(seen)) return []

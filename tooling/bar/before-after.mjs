@@ -46,9 +46,20 @@ export const hasBeforeAfter = (body, repository) => {
   return proofImage(repository).test(text) || droppedImage.test(text)
 }
 
-export const beforeAfterNeed = ({ changedFiles, body, repository }) => {
+export const pictureFolder = "before-after/"
+
+export const picturesNamed = (body) => [
+  ...new Set((beforeAfterSection(body) ?? "").match(/(?<![\w-])before-after\/pr-\d+-[\w.-]+\.png(?![\w.-]*\w)/g)),
+]
+
+export const beforeAfterNeed = ({ changedFiles, body, repository, pictures }) => {
   const shown = [...new Set(changedFiles.filter(seen))]
-  return { shown, needed: shown.length > 0 && !hasBeforeAfter(body, repository), unseen: noVisibleChange(body) }
+  const committed = pictures !== undefined && pictures.faults.length === 0 && picturesNamed(body).length > 0
+  return {
+    shown,
+    needed: shown.length > 0 && !hasBeforeAfter(body, repository) && !committed,
+    unseen: noVisibleChange(body),
+  }
 }
 
 export const beforeAfterLine = ({ shown, needed, unseen }) => {
@@ -56,6 +67,6 @@ export const beforeAfterLine = ({ shown, needed, unseen }) => {
   if (!needed && unseen !== undefined) return `Before / after: no visible change, says the body: ${unseen}`
   const named = `${shown.slice(0, 3).join(", ")}${shown.length > 3 ? ` and ${String(shown.length - 3)} more` : ""}`
   return needed
-    ? `Needs a Before / after section: this changes what a person sees (${named}). Run verify-airdesign before-after, open the image, publish it, and paste the fragment into the body, or write the one line "No visible change: <why>" under ## Before / after.`
+    ? `Needs a Before / after section: this changes what a person sees (${named}). Run verify-airdesign before-after, open the image, publish it, and paste the fragment into the body. Where nothing can be uploaded, commit the picture as show-airdesign's annotate.md says. Or write the one line "No visible change: <why>" under ## Before / after.`
     : `Has a Before / after section for what a person sees (${named}).`
 }
