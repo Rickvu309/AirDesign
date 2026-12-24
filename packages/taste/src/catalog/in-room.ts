@@ -1,15 +1,16 @@
-import type { DeckValues, ProductSize, Theme, TreeNode } from "@airdesign/doom"
+import type { TreeNode } from "@airdesign/doom"
 import { BlockPropertyError } from "../tree/index.js"
 import type { Room } from "../families/kit/index.js"
 import { kitFor } from "../parts/index.js"
-import { variablesOf } from "../variables/index.js"
 import { resolvedMinimum } from "./block-minimums.js"
 import type { definitions } from "./block-list.js"
+import type { Placed } from "./block-room.js"
+import { type Drawing, variablesIn } from "./page-scale.js"
 
-type Deck = { readonly theme: Theme; readonly size: ProductSize; readonly values?: DeckValues | undefined }
+type Deck = Placed & Drawing
 
 function leastWidth(definition: (typeof definitions)[number], deck: Deck) {
-  const variables = variablesOf(deck.theme, deck.size, deck.values)
+  const variables = variablesIn(deck)
   const kit = kitFor(definition, { theme: deck.theme, variables })
   return resolvedMinimum(definition.minimumOf(definition.forms.at(-1)!, kit), variables).w
 }

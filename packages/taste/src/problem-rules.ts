@@ -3,7 +3,7 @@ import type { ProblemRules, Product, ProductSize } from "@airdesign/doom"
 import fills from "../files/blocks/fill.json" with { type: "json" }
 import core from "../files/variables/core.json" with { type: "json" }
 import wide from "../files/variables/formats/wide.json" with { type: "json" }
-import { productFormats } from "./variables/index.js"
+import { nearestPage } from "./variables/index.js"
 
 export const problemRules: ProblemRules = {
   onHeight: wide["layout.slide.h"],
@@ -31,21 +31,11 @@ export const problemRules: ProblemRules = {
 
 type Size = { readonly w: number; readonly h: number }
 
-const short = ({ w, h }: Size) => Math.min(w, h)
-const shapeOf = (size: Size) => Number((short(size) / Math.max(size.w, size.h)).toFixed(2))
-const shapeGap = (one: Size, two: Size) => Math.abs(shapeOf(one) - shapeOf(two))
-const sizeGap = (one: Size, two: Size) => Math.abs(Math.log(short(one) / short(two)))
-
-const nearestPage = (asked: Size) =>
-  productFormats.page.toSorted(
-    (a, b) => shapeGap(asked, a.size) - shapeGap(asked, b.size) || sizeGap(asked, a.size) - sizeGap(asked, b.size),
-  )[0]!
-
 function pageRules(asked: Size): ProblemRules {
-  const { size, safe, text } = nearestPage(asked)
-  const grown = short(asked) / short(size)
+  const { format, grown, sameShape } = nearestPage(asked)
+  const { safe, text } = format
   const scale = (text.smallest * grown) / core["size.16"]
-  const covered = safe !== undefined && asked.h > asked.w && shapeGap(asked, size) === 0
+  const covered = safe !== undefined && asked.h > asked.w && sameShape
   return {
     onHeight: asked.h,
     readable: core["size.16"] * scale,
@@ -56,6 +46,7 @@ function pageRules(asked: Size): ProblemRules {
     thinRule: core["layout.quality.thinRule"] * scale,
     imageScale: core["layout.quality.imageScale"],
     loneWordScale: scale,
+    crossingScale: scale,
     ...(covered ? { safe: { top: Math.round(safe.top * grown), bottom: Math.round(safe.bottom * grown) } } : {}),
   }
 }
@@ -70,4 +61,19 @@ export const problemRulesOf = (size: ProductSize): ProblemRules => rulesOf[size.
 export function blockRulesOf(size: ProductSize): ProblemRules {
   const { safe: _safe, ...rules } = problemRulesOf(size)
   return rules
+}
+
+export function rulesDrawnAt(rules: ProblemRules, scale: number): ProblemRules {
+  const { onHeight, readable, contrast, thinRule, loneWordScale, crossingScale } = rules
+  return {
+    ...rules,
+    onHeight: onHeight / scale,
+    readable: readable / scale,
+    ...(contrast === undefined
+      ? {}
+      : { contrast: { ...contrast, large: { ...contrast.large, size: contrast.large.size / scale } } }),
+    ...(thinRule === undefined ? {} : { thinRule: thinRule / scale }),
+    ...(loneWordScale === undefined ? {} : { loneWordScale: loneWordScale / scale }),
+    ...(crossingScale === undefined ? {} : { crossingScale: crossingScale / scale }),
+  }
 }

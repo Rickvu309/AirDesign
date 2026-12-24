@@ -3,6 +3,7 @@
   "paper.h": 420,
   "text.smallest": 32,
   "text.body": 56,
+  "block.scales": [2, 1.5, 1.3333333333333333, 1],
   "variables": {
     "layout.slide.w": 2000,
     "layout.slide.h": 2828,

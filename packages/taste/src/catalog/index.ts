@@ -1,16 +1,13 @@
 import {
-  type DeckValues,
   type ProductSize,
   type Props,
   type Resolved,
-  type Theme,
   type TreeNode,
   type Variables,
   boundValue,
   limits,
   numberVariable,
   resolveSlide,
-  resolveVariables,
 } from "@airdesign/doom"
 import {
   BlockPropertyError,
@@ -26,14 +23,11 @@ import type { TemplateNode } from "../tree/index.js"
 import { kitFor } from "../parts/index.js"
 import { bindingProblem } from "../pieces.js"
 import { limitOf, pastBody } from "./block-room.js"
-import { fitMeasure, newDeckTheme } from "../variables/index.js"
-import { baseVariables, variablesOf } from "../variables/index.js"
+import { fitMeasure, variablesOf } from "../variables/index.js"
 import { firstFilled, fitsRoom } from "./fill-levels.js"
 import { widthSteps, widthThatFits } from "./width-that-fits.js"
 import type { definitions } from "./block-list.js"
-import { blockDefinitions, definitionNamed } from "./block-names.js"
-import { isOffered } from "./block-renames.js"
-import { guideOf } from "./block-guide.js"
+import { definitionNamed } from "./block-names.js"
 import { resolvedMinimum } from "./block-minimums.js"
 import { narrowAware } from "./in-room.js"
 import { laidOut, laidSteps } from "./laid-out.js"
@@ -42,7 +36,6 @@ import { heightNote, routeNote, type Verdict } from "./block-advice.js"
 import { nearFit, squeezed } from "../families/kit/index.js"
 import { px } from "./problem-words.js"
 import { faultIn, labelGapOf } from "./block-fault.js"
-import { jobsOf } from "../families/kit/index.js"
 import { keepTableSlots } from "./table-rebuild.js"
 import { fresh } from "./drawn-fresh.js"
 import { filled, fillSortOf, keepsType, leftOf } from "./block-fill.js"
@@ -52,90 +45,17 @@ import { sentWords } from "./sent-words.js"
 import { drawnOnce } from "./drawn-once.js"
 export { drawingAt, keptDrawing, propsAt, sketchAt } from "./block-sketch.js"
 import { checkJoins, resolved } from "./template-joins.js"
+import { drawnLarger } from "./drawn-larger.js"
+import { heldOnPage } from "./fit-on-page.js"
+import { atScale, type Deck, roomAt, scalesFor, variablesIn } from "./page-scale.js"
 
 export { blockDefinitions, definitionNamed, isRetired, loadBlocks, unloadedBlocks } from "./block-names.js"
 export { picturesOf } from "./pictures-of.js"
 export { castOf, growthOf, nearestOf } from "./nearest-of.js"
 export { roomOfLayer } from "./block-room.js"
-
-let defaultVariables: Variables | undefined
-const defaults = () => (defaultVariables ??= resolveVariables([baseVariables]).variables)
-
-type Listed = ReturnType<typeof computeListed>
-
-function computeListed(definition: Definition, variables: Variables, theme: Theme) {
-  const { name, need, purpose, layout, fills, forms, props, variants, variantProps } = definition
-  const kit = kitFor(definition, { theme, variables })
-  const minimum = (form: string, raw?: unknown) => resolvedMinimum(definition.minimumOf(form, kit, raw), variables)
-  return {
-    name,
-    offered: isOffered(name),
-    need,
-    jobs: jobsOf(definition.evidence),
-    purpose,
-    layout,
-    ...(fills === undefined ? {} : { fills }),
-    ...(definition.advice === undefined ? {} : { advice: definition.advice }),
-    minimum: minimum(forms.at(-1)!),
-    forms: forms.map((form) => ({ form, minimum: minimum(form) })),
-    props: Object.fromEntries(
-      Object.entries(props).map(([key, { type, default: value }]) => [key, { type, default: value }]),
-    ),
-    variants,
-    variantMinimums: variantProps.map(({ variant, props }) => ({
-      variant,
-      props,
-      minimum: minimum(forms.at(-1)!, props),
-    })),
-  }
-}
-
-type ListedCache = { readonly byName: Map<string, Listed>; all?: readonly Listed[] }
-const listedByVariables = new WeakMap<Variables, WeakMap<Theme, ListedCache>>()
-
-function listedCacheFor(variables: Variables, theme: Theme): ListedCache {
-  let byTheme = listedByVariables.get(variables)
-  if (byTheme === undefined) listedByVariables.set(variables, (byTheme = new WeakMap()))
-  let cache = byTheme.get(theme)
-  if (cache === undefined) byTheme.set(theme, (cache = { byName: new Map() }))
-  return cache
-}
-
-function listed(definition: Definition, variables: Variables, theme: Theme): Listed {
-  const cache = listedCacheFor(variables, theme)
-  let found = cache.byName.get(definition.name)
-  if (found === undefined) {
-    found = computeListed(definition, variables, theme)
-    cache.byName.set(definition.name, found)
-  }
-  return found
-}
-
-export function blocks(variables: Variables = defaults(), theme = newDeckTheme) {
-  const cache = listedCacheFor(variables, theme)
-  cache.all ??= [...blockDefinitions.values()].map((definition) => listed(definition, variables, theme))
-  return [...cache.all]
-}
-
-export function blockOf(name: string, variables: Variables = defaults(), theme = newDeckTheme) {
-  const definition = definitionNamed(name)
-  return definition === undefined ? undefined : listed(definition, variables, theme)
-}
-
-export function blockGuide(name: string) {
-  const definition = definitionNamed(name)
-  return definition === undefined ? undefined : guideOf(definition, defaults(), kitFor)
-}
+export { blockGuide, blockOf, blocks } from "./listed-blocks.js"
 
 type Settable = Exclude<NonNullable<TreeNode["props"]>, (...args: never[]) => unknown>
-type Deck = {
-  readonly theme: Theme
-  readonly size: ProductSize
-  readonly values?: DeckValues | undefined
-  readonly free?: number
-  readonly top?: boolean
-  readonly past?: number
-}
 type Definition = (typeof definitions)[number]
 
 function resolvedWith(owner: string, frame: TemplateNode, variables: Variables): TreeNode {
@@ -188,7 +108,7 @@ type Draw = ((form: string, width?: number, level?: number, height?: number) => 
 }
 
 function drawing(definition: Definition, raw: unknown, deck: Deck, by = 1): Draw {
-  const variables = variablesOf(deck.theme, deck.size, deck.values)
+  const variables = variablesIn(deck)
   const squeeze = by === 1 || definition.spacing === undefined ? {} : squeezed(variables, definition.spacing, by)
   const kit = kitFor(definition, { theme: deck.theme, variables, squeeze })
   const kits = [...definition.fillsOf(raw, kit), kit]
@@ -204,24 +124,19 @@ function fillsOf(tree: TreeNode, definition: Definition) {
   return (tree.props as Settable).origin?.form === "poster" ? "slide" : definition.fills
 }
 
-function measured(
-  tree: TreeNode,
-  room: Room,
-  { theme, size, values, free, past }: Deck,
-  definition: Definition,
-  asked = past,
-): Measured {
+function measured(tree: TreeNode, room: Room, deck: Deck, definition: Definition, asked = deck.past): Measured {
+  const { theme, size, free, rules } = deck
   const props = tree.props as Settable
   const placed = { ...tree, props: { ...props, box: { ...props.box!, x: 0, y: 0, ...room } } }
   const { doom: fold, slides } = laidOut(definition.name, placed, { theme, size })
   spendBuild(laidSteps(fold))
   const [drawn] = resolveSlide(fold, slides[0]!, fitMeasure)
-  const laid = { doom: fold, drawn: drawn!, variables: variablesOf(theme, size, values) }
+  const laid = { doom: fold, drawn: drawn!, variables: variablesIn(deck) }
   return {
     ...laid,
     fault:
       faultIn(
-        laid,
+        { ...laid, rules },
         slides[0]!,
         fillsOf(tree, definition),
         definition.checkLines,
@@ -244,10 +159,15 @@ function plainAt(origin: Props["origin"], deck: Deck, room: Room) {
   return { definition, plain: draw(form, width, level, heightOf(definition, room)) }
 }
 
+export const scalesWithPage = (definition: Definition, size: ProductSize) => scalesFor(definition, size).length > 0
+
 export const drawnAt = (origin: Props["origin"], deck: Deck, room: Room) =>
   drawnOnce(origin, deck, room, () =>
     withinBudget(origin.block, () => {
-      const { definition, plain } = plainAt(origin, deck, room)
+      const definition = definitionOf(origin.block)
+      if (scalesWithPage(definition, deck.size))
+        return { tree: drawnOnPage(definition, origin, deck, room), fills: true }
+      const { plain } = plainAt(origin, deck, room)
       const tree = filledTree(definition, plain, room, deck)
       return { tree, fills: tree !== plain }
     }),
@@ -307,12 +227,31 @@ function tightened(definition: Definition, raw: unknown, room: Room, deck: Deck,
   })
 }
 
-function fitted(definition: Definition, raw: unknown, room: Room, given: Deck, advise: boolean): TreeNode {
+const onPage = (definition: Definition, raw: unknown, room: Room, deck: Deck, advise: boolean): TreeNode =>
+  heldOnPage(definition, room, deck, (within, on, last) => fittedAt(definition, raw, within, on, last && advise))
+
+function drawnOnPage(definition: Definition, origin: Props["origin"], deck: Deck, room: Room): TreeNode {
+  try {
+    return onPage(definition, savedProps(definition, origin), room, deck, true)
+  } catch (error) {
+    if (!(error instanceof BlockPropertyError) || error instanceof BuildBudgetError) throw error
+    const scale = scalesFor(definition, deck.size).at(-1)!
+    const [on, within] = [atScale(deck, scale), roomAt(room, scale)]
+    return drawnLarger(filledTree(definition, plainAt(origin, on, within).plain, within, on), on.look)
+  }
+}
+
+const fitted = (definition: Definition, raw: unknown, room: Room, deck: Deck, advise: boolean): TreeNode =>
+  scalesWithPage(definition, deck.size)
+    ? onPage(definition, raw, room, deck, advise)
+    : fittedAt(definition, raw, room, deck, advise)
+
+function fittedAt(definition: Definition, raw: unknown, room: Room, given: Deck, advise: boolean): TreeNode {
   const deck = pastBody(definition.fills, room, given)
   const choose = chooser(definition, drawing(definition, raw, deck), deck)
   const { tree, laid } = choose(room)
   const width = (tree.props as Settable).sizing?.minW ?? 0
-  const variables = variablesOf(deck.theme, deck.size, deck.values)
+  const variables = variablesIn(deck)
   if ((room.w ?? Infinity) < width) {
     const kit = kitFor(definition, { theme: deck.theme, variables })
     const minimum = resolvedMinimum(definition.minimumOf(definition.forms.at(-1)!, kit), variables)
@@ -384,7 +323,7 @@ export function filledKit(
   raw: unknown,
   { room = {}, ...deck }: Deck & { readonly room?: Room },
 ) {
-  const kit = kitFor(definition, { theme: deck.theme, variables: variablesOf(deck.theme, deck.size, deck.values) })
+  const kit = kitFor(definition, { theme: deck.theme, variables: variablesIn(deck) })
   const kits = [...definition.fillsOf(raw, kit), kit]
   if (kits.length === 1) return kit
   try {
@@ -439,7 +378,7 @@ export function widthToHold(
   widest: number,
 ): number | undefined {
   const definition = definitionOf(origin.block)
-  const variables = variablesOf(deck.theme, deck.size, deck.values)
+  const variables = variablesIn(deck)
   const props = savedProps(definition, origin)
   const holds = (at: number) => fitsAs(definition, props, { w: at, h }, deck) === "fits"
   return unlessSpent(
@@ -461,7 +400,7 @@ export function widthToHold(
 
 export function leastBox(name: string, raw: unknown, deck: Deck): { readonly w: number; readonly h?: number } {
   const definition = definitionOf(name)
-  const variables = variablesOf(deck.theme, deck.size, deck.values)
+  const variables = variablesIn(deck)
   const kit = kitFor(definition, { theme: deck.theme, variables })
   return resolvedMinimum(definition.minimumOf(definition.forms.at(-1)!, kit, raw), variables)
 }

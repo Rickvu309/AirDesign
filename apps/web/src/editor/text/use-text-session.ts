@@ -43,6 +43,7 @@ export type Session = {
   readonly anchor: number
   readonly focus: number
   readonly pending: Look | null
+  readonly begun: Look | null
   readonly sync: number
   readonly entry: Entry
 }
@@ -52,7 +53,7 @@ export type TextSession = {
   readonly refused: boolean
   readonly preview: readonly doom.Write[]
   begin(node: doom.NodeId, entry: Entry): void
-  beginNew(created: Created, resize: doom.Text["resize"]): void
+  beginNew(created: Created, resize: doom.Text["resize"], size?: number): void
   replace(from: number, to: number, insert: string, run?: Run): void
   paste(from: number, to: number, slice: TextSlice): void
   mark(mark: Mark): void
@@ -240,13 +241,15 @@ export function useTextSession(
       anchor: from,
       focus: text.chars.length,
       pending: null,
+      begun: null,
       sync: 1,
       entry,
     })
   }
 
-  function beginNew(created: Created, resize: doom.Text["resize"]) {
+  function beginNew(created: Created, resize: doom.Text["resize"], size?: number) {
     const text = empty(resize)
+    const begun = size === undefined ? null : { size }
     pushed.current = JSON.stringify(text)
     step.current = `text:${String((sessions += 1))}`
     history.current = noHistory
@@ -259,7 +262,8 @@ export function useTextSession(
       saved: text,
       anchor: 0,
       focus: 0,
-      pending: null,
+      pending: begun,
+      begun,
       sync: 1,
       entry: { kind: "end" },
     })
@@ -285,7 +289,7 @@ export function useTextSession(
     const done = now === null ? null : turned(history.current, kind, keptOf(now))
     if (now === null || done === null) return false
     history.current = done.history
-    set({ ...now, ...done.back, pending: null, sync: now.sync + 1 })
+    set({ ...now, ...done.back, pending: done.back.draft.chars === "" ? now.begun : null, sync: now.sync + 1 })
     return true
   }
 
@@ -309,7 +313,7 @@ export function useTextSession(
     paste(from, to, slice) {
       const now = ref.current
       if (now === null) return
-      const draft = insertSlice(now.draft, from, to, slice)
+      const draft = insertSlice(now.draft, from, to, slice, now.begun)
       const caret = Math.min(from, to) + slice.chars.length
       change({ draft, anchor: caret, focus: caret, pending: null }, { from, to })
     },

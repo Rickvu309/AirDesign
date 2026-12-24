@@ -94,6 +94,7 @@ export {
   layerMade,
   layersHeld,
   oneDrawing,
+  searchApart,
   spendBuild,
   stepsLeft,
   stepsOf,

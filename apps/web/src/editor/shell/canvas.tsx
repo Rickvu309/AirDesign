@@ -1,7 +1,7 @@
 import { orderKeyBetween } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
 import { deckLocale, useDoomSlide } from "@airdesign/render"
-import { placedPictures } from "@airdesign/taste"
+import { newTextSize, placedPictures } from "@airdesign/taste"
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
 import type { Flight } from "../canvas-gestures/index"
 import type { Preview } from "../canvas-gestures/index"
@@ -226,9 +226,15 @@ export function DoomCanvas(props: CanvasProps) {
       if (!request.commit) return null
       onTool("move")
       const style = theme.textStyles.body
+      const typed = newTextSize(theme, size)
       const box =
         to === null
-          ? { x: Math.round(from.x), y: Math.round(from.y), w: 24, h: Math.round(style.size * style.lineHeight) }
+          ? {
+              x: Math.round(from.x),
+              y: Math.round(from.y),
+              w: 24,
+              h: Math.round((typed ?? style.size) * style.lineHeight),
+            }
           : {
               x: Math.round(Math.min(from.x, to.x)),
               y: Math.round(Math.min(from.y, to.y)),
@@ -240,7 +246,7 @@ export function DoomCanvas(props: CanvasProps) {
         parent: slotIn(parent),
         box: { ...box, rotation: 0, flipH: false, flipV: false },
       }
-      text.beginNew(created, to === null ? "widthAndHeight" : "fixed")
+      text.beginNew(created, to === null ? "widthAndHeight" : "fixed", typed)
       onSelection({ ids: [created.id], inside: null })
       return null
     }

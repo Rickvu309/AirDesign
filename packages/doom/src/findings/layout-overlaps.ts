@@ -11,14 +11,14 @@ export type Placed = {
   readonly bounds: Rect
 }
 
-function crossed(back: Placed, front: Placed, tally: Tally): Rect | null {
+function crossed(back: Placed, front: Placed, tally: Tally, least: number): Rect | null {
   spend(tally, 30)
   const meets: Rect[] = []
   const add = (a: readonly Rect[], b: readonly Rect[]) => {
     spend(tally, 4 * a.length * b.length)
     for (const one of a)
       for (const two of b) {
-        const shared = meet(one, two)
+        const shared = meet(one, two, least)
         if (shared !== null) meets.push(shared)
       }
   }
@@ -39,7 +39,13 @@ const rounded = (rect: Rect): Rect => ({
 
 const reach = ({ bounds, content }: Placed) => (content === null ? bounds : union([bounds, content])!)
 
-export function judgeKids(found: LayoutProblem[], kids: readonly Placed[], tally: Tally, everyPair: boolean): void {
+export function judgeKids(
+  found: LayoutProblem[],
+  kids: readonly Placed[],
+  tally: Tally,
+  everyPair: boolean,
+  least: number,
+): void {
   if (kids.every(({ inks }) => inks.length === 0)) return
   const reaches = kids.map(reach)
   for (let at = 0; at < kids.length; at += 1) {
@@ -47,9 +53,9 @@ export function judgeKids(found: LayoutProblem[], kids: readonly Placed[], tally
     spend(tally, kids.length - at)
     for (let next = at + 1; next < kids.length; next += 1) {
       const front = kids[next]!
-      const near = (back.inks.length > 0 || front.inks.length > 0) && !apart(reaches[at]!, reaches[next]!)
+      const near = (back.inks.length > 0 || front.inks.length > 0) && !apart(reaches[at]!, reaches[next]!, least)
       if (!everyPair && !near) continue
-      const area = crossed(back, front, tally)
+      const area = crossed(back, front, tally, least)
       if (area === null) continue
       spend(tally, 60)
       const [node, other] = back.inks.length > 0 ? [back.node.id, front.node.id] : [front.node.id, back.node.id]

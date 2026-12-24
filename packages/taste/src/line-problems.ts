@@ -171,7 +171,7 @@ function centredOn(segments: readonly Segment[], disc: Box["disc"]): boolean {
     if (near(length, 0)) return false
     const offset = vector(from, centre)
     const along = (offset.x * span.x + offset.y * span.y) / (length * length)
-    return along >= 0 && along <= 1 && Math.abs(cross(span, offset)) / length <= slack
+    return along >= -tolerance && along <= 1 + tolerance && Math.abs(cross(span, offset)) / length <= slack
   })
 }
 

@@ -44,18 +44,22 @@ function nearest(asked: Box, target: Box, fits: (box: Box) => boolean): Box {
 
 function nearestFit(asked: Box, was: Box, fits: (box: Box) => boolean): Box | undefined {
   if (fits(asked) || !fits(was)) return asked
+  let stopped: CallBudgetError | undefined
   const tried = (box: Box) => {
     try {
       return fits(box)
     } catch (error) {
-      if (error instanceof CallBudgetError) return false
-      throw error
+      if (!(error instanceof CallBudgetError)) throw error
+      stopped = error
+      return false
     }
   }
   const h = Math.max(was.h, asked.h)
   const taller = { ...asked, y: asked.y === was.y ? asked.y : asked.y + asked.h - h, h }
   const found = taller.h > asked.h && tried(taller) ? nearest(asked, taller, tried) : nearest(asked, was, tried)
-  return found.w === was.w && found.h === was.h ? undefined : found
+  if (found.w !== was.w || found.h !== was.h) return found
+  if (stopped !== undefined) throw stopped
+  return undefined
 }
 
 function fitTest(fold: doom.Doom, id: doom.NodeId, sizing: doom.Props["sizing"] | undefined) {

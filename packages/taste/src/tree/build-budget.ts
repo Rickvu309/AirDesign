@@ -6,7 +6,7 @@ import { fixedFacts } from "./fixed-facts.js"
 export const buildSteps = fixedFacts.blockBuildSteps
 export const drawnLayers = fixedFacts.blockDrawnLayers
 
-type Running = { readonly block: string; work: number; limit: number; drawn: number; most: number }
+type Running = { readonly block: string; work: number; limit: number; drawn: number; most: number; searched: number }
 
 let running: Running | undefined
 
@@ -106,7 +106,9 @@ function counted<T>(own: Running, build: () => T): T {
 }
 
 export const withinBudget = <T>(block: string, build: () => T): T =>
-  running === undefined ? counted({ block, work: 0, limit: buildSteps, drawn: 0, most: drawnLayers }, build) : build()
+  running === undefined
+    ? counted({ block, work: 0, limit: buildSteps, drawn: 0, most: drawnLayers, searched: 0 }, build)
+    : build()
 
 export function unlessSpent<T>(work: () => T, spent: T): T {
   const own = running
@@ -122,8 +124,26 @@ export function unlessSpent<T>(work: () => T, spent: T): T {
   }
 }
 
+export function searchApart<T>(search: () => T, spent: T): T {
+  const own = running
+  if (own === undefined) return search()
+  const { work, limit } = own
+  own.work = 0
+  own.limit = Math.min(buildSteps, fixedFacts.searchStepsPerBuild - own.searched)
+  try {
+    return search()
+  } catch (error) {
+    if (error instanceof BuildBudgetError && !(error instanceof CallBudgetError)) return spent
+    throw error
+  } finally {
+    own.searched += own.work
+    own.work = work
+    own.limit = limit
+  }
+}
+
 export function stepsOf(block: string, build: () => unknown, limit: number = buildSteps) {
-  const own: Running = { block, work: 0, limit, drawn: 0, most: drawnLayers }
+  const own: Running = { block, work: 0, limit, drawn: 0, most: drawnLayers, searched: 0 }
   try {
     counted(own, build)
     return { work: own.work, refused: undefined }

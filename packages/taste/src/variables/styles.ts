@@ -123,7 +123,24 @@ export function baseStyleOf(theme: Theme): { readonly style: Style; readonly var
   return undefined
 }
 
-export const deckStyle = (theme: Theme): Style => (styleOf(theme) ?? baseStyleOf(theme))?.style ?? neutralStyle
+const raisedFrom = new WeakMap<Theme, Theme>()
+
+export function raisedTheme(theme: Theme, least: number): Theme {
+  const textStyles = Object.fromEntries(
+    Object.entries(theme.textStyles).map(([name, each]) => {
+      const size = Math.max(each.size, least)
+      return [name, { ...each, size, tracking: (each.tracking * size) / each.size }]
+    }),
+  ) as Theme["textStyles"]
+  const raised = { ...theme, textStyles }
+  raisedFrom.set(raised, theme)
+  return raised
+}
+
+export function deckStyle(theme: Theme): Style {
+  const own = raisedFrom.get(theme) ?? theme
+  return (styleOf(own) ?? baseStyleOf(own))?.style ?? neutralStyle
+}
 
 export type StyleText = {
   readonly summary: string
