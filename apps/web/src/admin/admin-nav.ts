@@ -6,6 +6,7 @@ export type AdminNavigate = (path: string) => void
 export type AdminRoute =
   | { readonly view: "overview" }
   | { readonly view: "people" }
+  | { readonly view: "feedback" }
   | { readonly view: "health" }
   | { readonly view: "storage" }
   | { readonly view: "person"; readonly email: string }
@@ -13,6 +14,7 @@ export type AdminRoute =
 export function adminRoute(path: string): AdminRoute | undefined {
   if (path === adminPaths.overview) return { view: "overview" }
   if (path === adminPaths.people) return { view: "people" }
+  if (path === adminPaths.feedback) return { view: "feedback" }
   if (path === adminPaths.health) return { view: "health" }
   if (path === adminPaths.storage) return { view: "storage" }
   if (!path.startsWith(adminPaths.person)) return undefined

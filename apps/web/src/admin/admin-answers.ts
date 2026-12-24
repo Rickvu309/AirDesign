@@ -1,4 +1,10 @@
-import type { AdminHealthServices, AdminOverviewServices, AdminPeriod, AdminPersonServices } from "@airdesign/catalog"
+import type {
+  AdminFeedback,
+  AdminHealthServices,
+  AdminOverviewServices,
+  AdminPeriod,
+  AdminPersonServices,
+} from "@airdesign/catalog"
 import { useEffect, useEffectEvent, useState } from "react"
 import type { AdminLoader } from "./admin-load"
 import type { HealthServices } from "./admin-health"
@@ -10,7 +16,9 @@ type Settled<Data> = { readonly key: string; readonly data: Data | undefined }
 export type Answer<Data> = {
   readonly state: Data | "loading" | "failed"
   readonly last: Data | undefined
+  readonly failed: boolean
   readonly again: () => void
+  readonly revise: (change: (data: Data) => Data) => void
 }
 
 export function useAnswer<Data extends object>(
@@ -20,7 +28,7 @@ export function useAnswer<Data extends object>(
 ): Answer<Data> {
   const [turn, setTurn] = useState(0)
   const [settled, setSettled] = useState<Settled<Data> | null>(null)
-  const [last, setLast] = useState<Data | undefined>(undefined)
+  const [last, setLast] = useState<(Settled<Data> & { readonly data: Data; readonly revised: boolean }) | null>(null)
   const ask = useEffectEvent(run)
   useEffect(() => {
     if (key === null) return
@@ -28,17 +36,27 @@ export function useAnswer<Data extends object>(
     void ask().then((data) => {
       if (!live) return
       setSettled({ key, data })
-      if (data !== undefined) setLast(data)
+      if (data !== undefined) setLast({ key, data, revised: false })
     })
     return () => {
       live = false
       setSettled(null)
     }
   }, [key, turn])
+  const revised = last?.revised === true && last.key === key ? last.data : undefined
   return {
-    state: settled?.key === key ? (settled.data ?? "failed") : ((keepStale ? last : undefined) ?? "loading"),
-    last,
+    state:
+      settled?.key === key
+        ? (settled.data ?? revised ?? "failed")
+        : ((keepStale ? last?.data : undefined) ?? "loading"),
+    last: last?.data,
+    failed: settled?.key === key && settled.data === undefined,
     again: () => setTurn((past) => past + 1),
+    revise: (change) => {
+      setLast((held) => (held === null ? held : { ...held, data: change(held.data), revised: true }))
+      setSettled(null)
+      setTurn((past) => past + 1)
+    },
   }
 }
 
@@ -64,7 +82,7 @@ function linked(answer: Answer<AdminOverviewServices["linear"]>): IssueLinks {
 type Feedback = readonly { readonly issue: string | null }[] | undefined
 
 function issuesIn(feedback: Feedback): string | null {
-  const issues = (feedback ?? []).flatMap(({ issue }) => (issue === null ? [] : [issue]))
+  const issues = (feedback ?? []).flatMap(({ issue }) => (issue === null ? [] : [issue])).sort()
   return issues.length === 0 ? null : issues.join(" ")
 }
 
@@ -102,6 +120,11 @@ export function useHealthServices(load: AdminLoader, shown: boolean): HealthServ
 
 export function useStorageSignals(load: AdminLoader, ready: boolean): StorageSignals {
   return served(useAnswer(ready ? "storage" : null, () => load.storageSignals(), true))
+}
+
+export function useFeedbackLinks(load: AdminLoader, hideTeam: boolean, page: AdminFeedback | undefined): IssueLinks {
+  const issues = issuesIn(page && [...page.open.items, ...page.handled.items])
+  return linked(useAnswer(issues, () => load.feedbackLinks(hideTeam), true))
 }
 
 export function usePersonServices(

@@ -3,6 +3,8 @@ import type {
   AdminAgentAsk,
   AdminCreditAnswer,
   AdminCreditAsk,
+  AdminFeedbackAnswer,
+  AdminFeedbackAsk,
   AgentTemplateScope,
   DeckId,
   DoomRefusal,
@@ -167,6 +169,7 @@ export type DeckHost = {
   readonly sharing?: (ask: ShareAsk) => Promise<Shared>
   readonly admin?: (ask: AdminAgentAsk) => Promise<AdminAgentAnswer | "not-found">
   readonly adminCredits?: (ask: AdminCreditAsk) => Promise<AdminCreditAnswer | "not-found">
+  readonly adminFeedback?: (ask: AdminFeedbackAsk) => Promise<AdminFeedbackAnswer>
   readonly crossing?: (deck: DeckId, edit: doom.Edit) => Promise<Crossing>
   readonly noteRead?: (decks: readonly DeckId[], whole: boolean) => Promise<void>
   readonly open: (deck: DeckId) => Promise<Opened | DoomRefusal>

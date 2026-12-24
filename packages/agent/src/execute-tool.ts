@@ -63,6 +63,7 @@ async function answerOp(plan: Plan, verb: string, fields: unknown): Promise<OpAn
     const shared = () => {
       plan.shared = true
     }
+    plan.account = true
     return {
       ok: true,
       value: await operation.run(
@@ -143,8 +144,9 @@ async function screenshots(plan: Plan, host: DeckHost) {
   return { images, shown, notes, sheets, rev: now.rev }
 }
 
-function leadOf(landed: Landed | undefined, shared: boolean): string {
-  if (landed === undefined && shared) return `${sharingChanged} The deck did not.`
+function leadOf(landed: Landed | undefined, { shared, account }: Pick<Plan, "shared" | "account">): string {
+  if (landed === undefined && shared === true) return `${sharingChanged} The deck did not.`
+  if (landed === undefined && account === true) return "The script did not change the deck."
   if (landed === undefined) return "Nothing changed: the script only read the deck."
   if (landed.unchanged === true) return "Nothing changed: the deck already holds every value the script set."
   return "Landed as one undo step."
@@ -306,7 +308,7 @@ async function createFromScript(
     const lead = shared
       ? sharingChanged
       : account
-        ? "Nothing changed: the script only read templates."
+        ? "The script changed no deck."
         : "Nothing changed: the script read no deck."
     return answered(`${lead}${cut}`, {
       ok: true,
@@ -423,7 +425,7 @@ async function executeOn(
   const kept = resultOf(end, resultRoom(plan.limited))
   const note = [
     ...(dropped === undefined ? [] : [`This deck has no run "${dropped}", so the call ran without it.`]),
-    leadOf(landed, plan.shared === true),
+    leadOf(landed, plan),
     ...(plan.swapped.length === 0
       ? []
       : [`${plan.swapped.join(" ")} Change one with update({ target, props }) or update({ target, box }).`]),

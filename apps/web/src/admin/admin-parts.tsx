@@ -37,7 +37,7 @@ export function AdminLink({ href, children }: { href: string | undefined; childr
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="inline-flex items-center gap-0.5 text-[length:var(--type-dense)] leading-ui-tight text-tint-text hover:underline"
+      className="inline-flex shrink-0 items-center gap-0.5 whitespace-nowrap text-[length:var(--type-dense)] leading-ui-tight text-tint-text hover:underline"
     >
       {children}
       <ArrowUpRight aria-hidden="true" className="size-3.5" />

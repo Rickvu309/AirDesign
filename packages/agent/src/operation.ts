@@ -40,7 +40,7 @@ type Stepped = Extract<doom.Intent, { readonly op: (typeof stepped)[number] }>
 
 export type AccountHost = Pick<
   DeckHost,
-  "templates" | "template" | "sharing" | "uploadLink" | "photos" | "admin" | "adminCredits"
+  "templates" | "template" | "sharing" | "uploadLink" | "photos" | "admin" | "adminCredits" | "adminFeedback"
 >
 
 export type Creation = {

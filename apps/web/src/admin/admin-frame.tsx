@@ -1,8 +1,9 @@
 import { adminPaths, adminSources } from "@airdesign/catalog"
-import { Activity, HardDrive, LayoutGrid, Users } from "lucide-react"
+import { Activity, HardDrive, LayoutGrid, MessageSquare, Users } from "lucide-react"
 import type { ReactNode } from "react"
 import { AirdesignMark } from "@/components/ui/airdesign-mark"
 import { adminCopy } from "@/copy/admin-copy"
+import { adminFeedbackCopy } from "@/copy/admin-feedback-copy"
 import { adminHealthCopy } from "@/copy/admin-health-copy"
 import { cn } from "@/lib/class-names"
 import type { Database } from "./admin-health"
@@ -16,6 +17,7 @@ export function AdminFrame({
   services,
   viewer,
   active,
+  openFeedback,
   navigate,
   children,
 }: {
@@ -23,7 +25,8 @@ export function AdminFrame({
   database: Database["state"]
   services: OverviewServices
   viewer: string | null
-  active: "overview" | "people" | "health" | "storage"
+  active: "overview" | "people" | "feedback" | "health" | "storage"
+  openFeedback: number | undefined
   navigate: AdminNavigate
   children: ReactNode
 }) {
@@ -38,6 +41,13 @@ export function AdminFrame({
   const nav = [
     { id: "overview", href: adminPaths.overview, label: adminCopy.overview, icon: LayoutGrid, count: undefined },
     { id: "people", href: adminPaths.people, label: adminCopy.people, icon: Users, count: people },
+    {
+      id: "feedback",
+      href: adminPaths.feedback,
+      label: adminFeedbackCopy.title,
+      icon: MessageSquare,
+      count: openFeedback === 0 ? undefined : openFeedback,
+    },
     { id: "health", href: adminPaths.health, label: adminHealthCopy.health, icon: Activity, count: undefined },
     { id: "storage", href: adminPaths.storage, label: adminCopy.storage, icon: HardDrive, count: undefined },
   ] as const

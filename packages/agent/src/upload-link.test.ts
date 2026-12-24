@@ -39,7 +39,7 @@ describe("uploadLink() hands the agent a link for files on its machine", () => {
     expect(asked).toEqual(["deck"])
     expect(answer.fields.result).toMatchObject({ url: link.url, expires: link.expires })
     expect(answer.fields.result.how).toContain("curl --data-binary @photo.png")
-    expect(answer.fields.note).toBe("Nothing changed: the script only read the deck.")
+    expect(answer.fields.note).toBe("The script did not change the deck.")
   })
 
   it("refuses fields, a deck the agent can only view, and a host with no storage", async () => {

@@ -52,7 +52,7 @@ describe("photos() finds stock photos that carry their photographer's credit", (
     expect(asked).toEqual([{ query: "warm oak living room", orientation: "landscape", count: 2 }])
     expect(answer.fields.result.photos).toEqual([oak, oak])
     expect(answer.fields.result.note).toContain("print its credit as the slide's source line")
-    expect(answer.fields.note).toBe("Nothing changed: the script only read the deck.")
+    expect(answer.fields.note).toBe("The script did not change the deck.")
   })
 
   it("works with no deck open, and asks for six photos by default", async () => {

@@ -1,7 +1,10 @@
 import {
   adminCreditRoutes,
+  adminFeedbackChange,
   adminRoutes,
   readAdminCredits,
+  readAdminFeedback,
+  readAdminFeedbackAnswer,
   readAdminHealth,
   readAdminOverview,
   readAdminPeople,
@@ -14,6 +17,8 @@ import {
   adminServiceRoute,
   adminStorageRoute,
   type AdminCredits,
+  type AdminFeedback,
+  type AdminFeedbackAnswer,
   type AdminHealth,
   type AdminHealthServices,
   type AdminOverview,
@@ -42,7 +47,20 @@ export type AdminCreditDesk = {
   readonly takeBack: (ask: { email: string; entry: string; once: string }) => Promise<AdminCreditResult>
 }
 
-export type AdminLoader = AdminCreditDesk & {
+export type AdminFeedbackDesk = {
+  readonly once: () => string
+  readonly handleFeedback: (ask: {
+    id: string
+    handled: boolean
+    once: string
+  }) => Promise<AdminFeedbackAnswer | undefined>
+}
+
+export type AdminDesk = AdminCreditDesk & AdminFeedbackDesk
+
+export type AdminLoader = AdminDesk & {
+  readonly feedback: (hideTeam: boolean) => Promise<AdminFeedback | undefined>
+  readonly feedbackLinks: (hideTeam: boolean) => Promise<AdminOverviewServices["linear"] | undefined>
   readonly overview: (hideTeam: boolean, days: AdminPeriod) => Promise<AdminOverview | undefined>
   readonly people: (hideTeam: boolean) => Promise<AdminPeople | undefined>
   readonly person: (hideTeam: boolean, email: string) => Promise<AdminPersonView | undefined>
@@ -69,6 +87,7 @@ async function post<Data>(
   body: unknown,
   read: (raw: unknown) => Data | undefined,
   send: typeof fetch,
+  answers: readonly number[] = [200],
 ): Promise<Data | undefined> {
   try {
     const response = await send(path, {
@@ -77,7 +96,7 @@ async function post<Data>(
       headers: { "content-type": "application/json" },
       body: JSON.stringify(body),
     })
-    if (response.status !== 200) return undefined
+    if (!answers.includes(response.status)) return undefined
     return read(await response.json())
   } catch {
     return undefined
@@ -113,6 +132,8 @@ export function adminLoader(send: typeof fetch = fetch, random: () => number = M
     once: () => `${part()}${part()}`,
     addCredits: (ask) => change(adminCreditRoutes.add.path, ask, send),
     takeBack: (ask) => change(adminCreditRoutes.takeBack.path, ask, send),
+    handleFeedback: (ask) => post(adminFeedbackChange.path, ask, readAdminFeedbackAnswer, send, [200, 409]),
+    feedback: (hideTeam) => post(adminRoutes.feedback.path, { hideTeam }, readAdminFeedback, send),
     overview: (hideTeam, days) => post(adminRoutes.overview.path, { hideTeam, days }, readAdminOverview, send),
     people: (hideTeam) => post(adminRoutes.people.path, { hideTeam }, readAdminPeople, send),
     person: (hideTeam, email) => post(adminRoutes.person.path, { hideTeam, email }, readAdminPerson, send),
@@ -122,6 +143,13 @@ export function adminLoader(send: typeof fetch = fetch, random: () => number = M
     storage: () => post(adminStorageRoute.path, { hideTeam: false }, readAdminStorage, send),
     storageSignals: () =>
       post(adminServiceRoute.path, { service: "storage", hideTeam: false }, readStorageSignals, send),
+    feedbackLinks: (hideTeam) =>
+      post(
+        adminServiceRoute.path,
+        { service: "feedback-links", hideTeam },
+        (raw) => readOverviewService("linear", raw),
+        send,
+      ),
     service: (service, hideTeam, days) =>
       post(adminServiceRoute.path, { service, hideTeam, days }, (raw) => readOverviewService(service, raw), send),
     personService: (service, hideTeam, email) =>

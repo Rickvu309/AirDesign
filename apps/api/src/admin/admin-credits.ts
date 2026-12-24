@@ -1,7 +1,8 @@
-import type { AdminCreditAnswer, AdminCreditAsk } from "@airdesign/catalog"
+import type { AdminCreditAnswer, AdminCreditAsk, AdminFeedbackAsk } from "@airdesign/catalog"
 
 import type { Sql } from "../platform/pool.js"
 import { addCredits, adminCredits, takeBackCredits } from "../usage/credit-grants.js"
+import { handleFeedback } from "./admin-feedback.js"
 import { isAdmin, type AdminDesk } from "./admin-data.js"
 import { adminReads } from "./admin-services.js"
 
@@ -26,7 +27,11 @@ export function adminAgent(deps: { readonly session: Sql; readonly deck: Sql }, 
   const reads = adminReads(deps, desk)
   return (email: string) => {
     const admin = reads(email)
-    if (admin === undefined) return undefined
-    return { admin, adminCredits: (ask: AdminCreditAsk) => changeCredits(deps.session, desk, email, ask) }
+    if (admin === undefined || desk === undefined) return undefined
+    return {
+      admin,
+      adminCredits: (ask: AdminCreditAsk) => changeCredits(deps.session, desk, email, ask),
+      adminFeedback: (ask: AdminFeedbackAsk) => handleFeedback(deps.session, desk.now(), email, ask),
+    }
   }
 }

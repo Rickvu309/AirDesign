@@ -139,6 +139,11 @@ export async function fillAccount(served: Served, sql: Sql, email: string): Prom
   await sql.query("insert into session.credit_history (email, once, at, cents) values ($1, 'reset', now(), -500)", [
     email,
   ])
+  await sql.query(
+    `insert into session.feedback_change (feedback, once, at, handled, admin)
+     select id, 'fill', now(), true, 'owner@example.com' from session.feedback where email = $1`,
+    [email],
+  )
   const grants = await sql.query<{ id: string }>("select id from session.oauth_grant where principal = $1", [email])
   return { email, cookie, decks, grants: grants.rows.map((row) => row.id), ...oauth }
 }
@@ -146,6 +151,7 @@ export async function fillAccount(served: Served, sql: Sql, email: string): Prom
 export const accountTables = [
   ["session.account", "email = $1", "email"],
   ["session.feedback", "email = $1", "email"],
+  ["session.feedback_change", "feedback in (select id from session.feedback where email = $1)", "email"],
   ["session.code", "email = $1", "email"],
   ["session.access", "email = $1", "email"],
   ["session.sent", "email = $1", "email"],

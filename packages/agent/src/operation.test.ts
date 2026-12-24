@@ -26,6 +26,7 @@ function agent() {
     uploadLink: async () => ({ ok: true, url: "https://upload.example/u/1", expires: "2026-12-08T10:00:00Z" }),
     photos: async () => ({ ok: true, photos: [] }),
     admin: async () => ({ people: [], hidden: 0 }),
+    adminFeedback: async () => ({ ok: true, handled: null }),
     adminCredits: async () => ({ ok: true, credits: 500, creditHistory: [] }),
     edit: async (deck, edit) => {
       sent.push(JSON.parse(JSON.stringify(edit.writes)))

@@ -153,6 +153,7 @@ describe("database migrations", () => {
       ["credit_history", "INSERT SELECT"],
       ["credits", noDelete],
       ["feedback", noDelete],
+      ["feedback_change", "INSERT SELECT"],
       ["oauth_client", noDelete],
       ["oauth_grant", noDelete],
       ["oauth_token", noDelete],

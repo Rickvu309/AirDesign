@@ -36,7 +36,7 @@ describe("templates() lists without a deck", () => {
     expect(ids(all).sort()).toEqual(
       [templateIds.community, templateIds.invited, templateIds.mine, templateIds.draft].sort(),
     )
-    expect(all.fields.note).toBe("Nothing changed: the script only read templates.")
+    expect(all.fields.note).toBe("The script changed no deck.")
     expect(ids(await execute('templates({ scope: "community" })'))).toEqual([templateIds.community])
     expect(ids(await execute('templates({ scope: "shared" })'))).toEqual([templateIds.invited])
     expect(ids(await execute('templates({ scope: "mine" })'))).toEqual([templateIds.mine, templateIds.draft])

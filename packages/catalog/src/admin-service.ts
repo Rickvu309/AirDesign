@@ -1,6 +1,7 @@
 import * as z from "zod/v4"
 import { adminHealthServices, type AdminHealthAnswer, type AdminHealthServices } from "./admin-health.js"
 import { adminDataPaths } from "./admin-paths.js"
+import type { AdminFeedback, AdminFeedbackItem } from "./admin-feedback.js"
 import { adminDefaultPeriod, adminPeriods, type AdminPeriod } from "./admin-period.js"
 import { adminServiceShapes, type AdminOverview, type AdminPeople, type AdminPersonView } from "./admin-routes.js"
 import type { AdminStorageAnswer } from "./admin-storage.js"
@@ -10,16 +11,18 @@ type Shapes = ReturnType<typeof adminServiceShapes>
 export type AdminOverviewServices = { [Name in keyof Shapes["overview"]]: z.infer<Shapes["overview"][Name]> }
 export type AdminPersonServices = { [Name in keyof Shapes["person"]]: z.infer<Shapes["person"][Name]> }
 
-type Linked<Page extends { feedback: { issue: string | null }[] }, Services> = Omit<Page, "feedback"> &
-  Omit<Services, "linear"> & {
-    feedback: (Omit<Page["feedback"][number], "issue"> & { link: string | null })[]
-  }
+type LinkedItem = Omit<AdminFeedbackItem, "issue"> & { link: string | null }
+type Linked<Page extends { feedback: AdminFeedbackItem[] }, Services> = Omit<Page, "feedback"> &
+  Omit<Services, "linear"> & { feedback: LinkedItem[] }
+type LinkedList = { total: number; items: LinkedItem[] }
 export type AdminOverviewAnswer = Linked<AdminOverview, AdminOverviewServices>
 export type AdminPersonAnswer = Linked<AdminPersonView, AdminPersonServices>
+export type AdminLinkedFeedback = Omit<AdminFeedback, "open" | "handled"> & { open: LinkedList; handled: LinkedList }
 export type AdminAgentAnswer =
   | AdminOverviewAnswer
   | AdminPeople
   | AdminPersonAnswer
+  | AdminLinkedFeedback
   | AdminHealthAnswer
   | AdminStorageAnswer
 
@@ -29,6 +32,7 @@ export type AdminServiceAsk =
       | { readonly service: keyof AdminOverviewServices; readonly email?: undefined; readonly days: AdminPeriod }
       | { readonly service: keyof AdminPersonServices; readonly email: string }
       | { readonly service: "storage"; readonly email?: undefined }
+      | { readonly service: "feedback-links"; readonly email?: undefined }
     ))
 
 function build() {
@@ -41,7 +45,7 @@ function build() {
     }),
     z.strictObject({ service: z.enum(["sentry", "posthog", "intercom", "linear"]), hideTeam, email: emailInput }),
     z.strictObject({ service: z.enum(adminHealthServices), view: z.literal("health") }),
-    z.strictObject({ service: z.literal("storage"), hideTeam }),
+    z.strictObject({ service: z.enum(["storage", "feedback-links"]), hideTeam }),
   ])
 }
 

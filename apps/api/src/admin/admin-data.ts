@@ -1,5 +1,6 @@
 import type {
   AdminActivity,
+  AdminFeedback,
   AdminOverview,
   AdminPeople,
   AdminPeriod,
@@ -10,7 +11,8 @@ import { buildStamp } from "@airdesign/catalog"
 import { allowance } from "@airdesign/usage"
 
 import { smokeEmail } from "../account/account.js"
-import { accountRows, feedbackRows, type AccountRow, type FeedbackRow } from "../account/account-counts.js"
+import { accountRows, type AccountRow } from "../account/account-counts.js"
+import { feedbackRows, feedbackTotals } from "../account/feedback-desk.js"
 import {
   airaActiveDays,
   airaDays,
@@ -37,7 +39,8 @@ import type { Sql } from "../platform/pool.js"
 import type { AdminSettings } from "../platform/start-settings.js"
 import type { AdminFetch, SourceDesk } from "./admin-ask.js"
 import { barsOf, dayOf, figureOf, periodOf } from "./admin-figures.js"
-import { clipped, needsYou, needWindows } from "./admin-needs.js"
+import { feedbackPage, feedbackShown } from "./admin-feedback.js"
+import { needsYou, needWindows } from "./admin-needs.js"
 import { stageOf } from "./admin-stage.js"
 
 export type AdminOptions = {
@@ -139,17 +142,11 @@ function mostUsed(rows: readonly AgentRow[]): string[] {
     .map(([name]) => name.slice(0, 120))
 }
 
-export function feedbackShown(desk: SourceDesk, sent: readonly FeedbackRow[], most: number): AdminOverview["feedback"] {
-  return sent.slice(0, 20).map((row) => ({
-    at: row.at.toISOString(),
-    email: row.email,
-    words: clipped(row.text, most),
-    from: row.sender,
-    issue: desk.settings.linear === undefined ? null : row.linear_issue,
-  }))
+export function hiddenTeam(desk: AdminDesk, ask: AdminAsk): readonly string[] {
+  return ask.hideTeam ? [...desk.team] : []
 }
 
-export function shownTo(desk: AdminDesk, ask: AdminAsk) {
+function shownTo(desk: AdminDesk, ask: AdminAsk) {
   return (email: string) => !ask.hideTeam || !desk.team.has(email.toLowerCase())
 }
 
@@ -226,6 +223,7 @@ export async function adminOverview(
   const start = new Date(period.before.from)
   const team = (email: string) => desk.team.has(email.toLowerCase())
   const kept = shownTo(desk, ask)
+  const without = hiddenTeam(desk, ask)
   const history = new Date(now - needWindows.history)
   const [
     all,
@@ -234,6 +232,7 @@ export async function adminOverview(
     agents,
     connections,
     said,
+    totals,
     edits,
     turnDays,
     failures,
@@ -248,7 +247,8 @@ export async function adminOverview(
     airaBy(deps.session),
     liveAgents(deps.session),
     firstConnections(deps.session),
-    feedbackRows(deps.session),
+    feedbackRows(deps.session, { without, handled: false, most: 200 }),
+    feedbackTotals(deps.session, { without }),
     ownerDays(deps.deck, new Date(Math.min(history.getTime(), period.before.from))),
     airaActiveDays(deps.session, history),
     airaFailures(deps.session, new Date(now - needWindows.recent)),
@@ -262,7 +262,6 @@ export async function adminOverview(
     airaRecorded(deps.session, start),
   ])
   const people = all.filter((account) => kept(account.email))
-  const feedback = said.filter((row) => kept(row.email))
   const grants = agents.filter((row) => kept(row.principal))
   const known = (at: Date | null) => at !== null && at.getTime() <= period.before.from
   const once = (who: string, at: Date) => ({ who, at: at.getTime(), amount: 1 })
@@ -344,7 +343,7 @@ export async function adminOverview(
         lastActive: lastSeen(account, decks.get(account.email), aira.get(account.email)),
         madeDeck: madeDeck(decks.get(account.email), aira.get(account.email)),
       })),
-      feedback,
+      feedback: said,
       failures,
       spends: spends.map((row) => ({ ...row, spent: count(row.spent) })),
       activeDays: daysBy(
@@ -352,7 +351,8 @@ export async function adminOverview(
         turnDays,
       ),
     }),
-    feedback: feedbackShown(desk, feedback, 300),
+    openFeedback: totals.open,
+    feedback: feedbackShown(desk, said.slice(0, 20), 300),
   }
 }
 
@@ -435,7 +435,7 @@ export async function adminPerson(
     decksBy(deps.deck, email),
     airaBy(deps.session, email),
     liveAgents(deps.session, email),
-    feedbackRows(deps.session, email),
+    feedbackRows(deps.session, { email, most: 20 }),
     adminCredits(deps.session, email),
     spentSince(deps.session, email, new Date(monday)),
     activity(deps, email, since),
@@ -461,4 +461,18 @@ export async function adminPerson(
     activity: days,
     feedback: feedbackShown(desk, feedback, 4_000),
   }
+}
+
+export async function adminFeedback(
+  deps: AdminDeps,
+  viewer: string | undefined,
+  ask: AdminAsk,
+): Promise<AdminFeedback | "not-found"> {
+  const desk = deps.desk
+  if (!isAdmin(desk, viewer)) return "not-found"
+  const [all, page] = await Promise.all([
+    accountRows(deps.session),
+    feedbackPage(deps.session, desk, hiddenTeam(desk, ask)),
+  ])
+  return { hidden: all.filter((account) => desk.team.has(account.email.toLowerCase())).length, ...page }
 }

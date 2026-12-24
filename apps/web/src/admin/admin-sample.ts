@@ -7,7 +7,8 @@ import type {
   AdminPersonView,
   AdminStorage,
 } from "@airdesign/catalog"
-import type { AdminCreditDesk } from "./admin-load"
+import { sampleFeedback } from "./admin-feedback-sample"
+import type { AdminDesk } from "./admin-load"
 import type { StorageSignals } from "./admin-storage"
 import type { AdminService, OverviewServices, PersonServices } from "./admin-services"
 
@@ -163,23 +164,8 @@ export const sampleOverview: AdminOverview = {
       },
     ],
   },
-  feedback: [
-    {
-      at: "2026-12-22T07:12:00Z",
-      email: "ana@example.com",
-      words:
-        "The bar chart keeps its old colors after I change the style. I expected it to follow, like the text does.",
-      from: "person",
-      issue: "ad-12",
-    },
-    {
-      at: "2026-12-12T02:30:00Z",
-      email: "ben@example.com",
-      words: "insert() refused a table with 14 rows, and the note did not say what the limit is.",
-      from: "agent",
-      issue: null,
-    },
-  ],
+  openFeedback: 3,
+  feedback: sampleFeedback.open.items,
 }
 
 function served<Source>(source: Source): AdminService<Source> {
@@ -243,7 +229,7 @@ export const sampleServices: OverviewServices = {
     },
   }),
   intercom: served({ state: "off", settings: ["INTERCOM_ACCESS_TOKEN"] }),
-  links: new Map([["ad-12", "https://linear.example.com/issue/AD-12"]]),
+  links: new Map(["9", "12", "14"].map((id) => [`ad-${id}`, `https://linear.example.com/issue/AD-${id}`])),
 }
 
 export const sampleServicesOff: OverviewServices = {
@@ -309,6 +295,7 @@ export const sampleOverviewEmpty: AdminOverview = {
   hideTeam: true,
   hidden: 0,
   needsYou: { total: 0, people: [] },
+  openFeedback: 0,
   feedback: [],
 }
 
@@ -513,7 +500,11 @@ export const sampleStorageSignalsFirst: StorageSignals = served({
   data: { at: "2026-12-23T03:34:00Z", readings: [], events: { days: 30, total: 0, free: 2_000_000, names: [] } },
 })
 
-export const sampleDesk: AdminCreditDesk = {
+export const sampleDesk: AdminDesk = {
+  handleFeedback: async ({ handled }) => ({
+    ok: true,
+    handled: handled ? { at: "2026-12-23T03:40:00Z", by: "kai@example.com" } : null,
+  }),
   once: () => "sample",
   addCredits: async () => ({ kind: "done", credits: 1000, creditHistory: sampleCreditHistory.slice(0, 1) }),
   takeBack: async () => ({ kind: "refused", refusal: "spent" }),
