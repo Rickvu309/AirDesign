@@ -34,6 +34,8 @@ export const usage = [
   "                                            draw it in every view and export on <ref> and HEAD; one contact sheet and a table",
   "verify-airdesign prove --agents [--against ref] [--head ref]",
   "                                            what an outside agent gets for the probes in agents/probes.json, main against HEAD",
+  "verify-airdesign prove --same [--against ref] [--head ref]",
+  "                                            one deck made and walked on <ref> and HEAD: words, pictures, saved file, exports; 1 when any differs",
   "verify-airdesign stop [run]                 stop this worktree's run, or all of its runs; refuses another worktree's run; keeps evidence",
   "",
 ].join("\n")

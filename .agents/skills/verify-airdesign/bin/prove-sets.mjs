@@ -6,7 +6,7 @@ import { pathToFileURL } from "node:url"
 import { listenForInterrupt } from "./interruptions.mjs"
 import { load } from "./load.mjs"
 import { redTest } from "./prove-red.mjs"
-import { visibleBoxes, visibleChecks } from "./prove-visible.mjs"
+import { askedBoxes, visibleBoxes, visibleChecks } from "./prove-visible.mjs"
 import { heldPull } from "../../../../tooling/where/held.mjs"
 import { readStorm, trackedFaults } from "./prove-storm.mjs"
 import { judgesBox } from "./prove-judges.mjs"
@@ -259,6 +259,7 @@ export function readSetArgs(args) {
     else if (word === "--local") flags.local = true
     else if (word === "--seeds") flags.seeds = true
     else if (word === "--agents") flags.agents = true
+    else if (word === "--same") flags.same = true
     else if (word in valued) {
       const value = args[at + 1]
       if (value === undefined || value.startsWith("--")) throw new UsageError(`${word} needs a value`)
@@ -267,8 +268,8 @@ export function readSetArgs(args) {
     } else throw new UsageError(`unknown flag ${word}`)
   }
   if (flags.list) return flags
-  if (flags.set === undefined && (flags.views || flags.agents)) {
-    flags.named = [flags.views && "views", flags.agents && "agents"].filter(Boolean)
+  if (flags.set === undefined && (flags.views || flags.agents || flags.same)) {
+    flags.named = [flags.views && "views", flags.agents && "agents", flags.same && "same"].filter(Boolean)
     return flags
   }
   readEditFlags(flags, (message) => {
@@ -301,21 +302,26 @@ export const rowsOf = (set, only) =>
     .filter((row) => row.set === set && (only === undefined || row.check === only))
     .map((row) => ({ ...row, ...checks[row.check] }))
 
+const askedRows = askedBoxes.map(([box, what, check]) => ({ box, what, check, ...checks[check] }))
+
 export const rowsFor = (flags) =>
-  flags.named ? rowsOf("VISIBLE").filter((row) => flags.named.includes(row.check)) : rowsOf(flags.set, flags.only)
+  flags.named
+    ? [...rowsOf("VISIBLE"), ...askedRows].filter((row) => flags.named.includes(row.check))
+    : rowsOf(flags.set, flags.only)
 
 export const limitOf = (row, ctx) => (typeof row.limit === "function" ? row.limit(ctx) : row.limit)
 
+const listed = (row) => {
+  const how = row.waitsFor ? `waits for ${row.waitsFor}` : `${row.shows({})} (timeout ${String(limitOf(row, {}))} s)`
+  return `  ${row.box.padEnd(9)} ${row.what}: ${how}${row.misses ? ` [misses ${row.misses}]` : ""}`
+}
+
 export function listSets() {
-  return setNames.flatMap((set) => [
+  const sets = setNames.flatMap((set) => [
     `${set}, for ${setFor[set]}${commandSets.includes(set) ? "" : " (reviews and trials, not commands yet)"}`,
-    ...rowsOf(set).map((row) => {
-      const how = row.waitsFor
-        ? `waits for ${row.waitsFor}`
-        : `${row.shows({})} (timeout ${String(limitOf(row, {}))} s)`
-      return `  ${row.box.padEnd(9)} ${row.what}: ${how}${row.misses ? ` [misses ${row.misses}]` : ""}`
-    }),
+    ...rowsOf(set).map(listed),
   ])
+  return [...sets, "On its own, in no set:", ...askedRows.map(listed)]
 }
 
 export async function runRow(row, ctx, group = processGroup(ctx.repo)) {

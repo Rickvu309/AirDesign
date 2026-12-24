@@ -435,13 +435,14 @@ try {
     command === "prove" &&
     !rest.includes("--views") &&
     !rest.includes("--agents") &&
+    !rest.includes("--same") &&
     (rest.includes("--block") || rest.some((word, at) => word === "--set" && /^block$/i.test(rest[at + 1] ?? "")))
   ) {
     const { proveBlockCommand } = await import("./prove-block.mjs")
     process.exitCode = await proveBlockCommand(rest, { repo })
   } else if (
     command === "prove" &&
-    ["--set", "--list", "--seeds", "--views", "--agents"].some((word) => rest.includes(word))
+    ["--set", "--list", "--seeds", "--views", "--agents", "--same"].some((word) => rest.includes(word))
   ) {
     const { proveSetCommand } = await import("./prove-sets.mjs")
     process.exitCode = await proveSetCommand(rest, { repo })

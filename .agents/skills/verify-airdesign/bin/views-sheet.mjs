@@ -26,7 +26,20 @@ function pixelDifference([a, b]) {
     const one = pixels(left)
     const two = pixels(right)
     let changed = 0
+    let [x0, y0, x1, y1] = [left.naturalWidth, left.naturalHeight, -1, -1]
     for (let at = 0; at < one.length; at += 4) {
+      if (
+        one[at] === two[at] &&
+        one[at + 1] === two[at + 1] &&
+        one[at + 2] === two[at + 2] &&
+        one[at + 3] === two[at + 3]
+      )
+        continue
+      const [x, y] = [(at / 4) % left.naturalWidth, Math.floor(at / 4 / left.naturalWidth)]
+      x0 = Math.min(x0, x)
+      x1 = Math.max(x1, x)
+      y0 = Math.min(y0, y)
+      y1 = Math.max(y1, y)
       if (
         Math.abs(one[at] - two[at]) > 8 ||
         Math.abs(one[at + 1] - two[at + 1]) > 8 ||
@@ -35,7 +48,8 @@ function pixelDifference([a, b]) {
       )
         changed += 1
     }
-    return { same: changed === 0, share: changed / (one.length / 4) }
+    const where = x1 < 0 ? undefined : { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 }
+    return { same: changed === 0, share: changed / (one.length / 4), where }
   })
 }
 

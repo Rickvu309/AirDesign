@@ -7,7 +7,7 @@ export const nextCommand = (flags, verdict, held) => unlessHeld(unheldNext(flags
 
 const asked = (flags) =>
   flags.named
-    ? flags.named.map((check) => (check === "views" ? `--views ${flags.views}` : "--agents")).join(" ")
+    ? flags.named.map((check) => (check === "views" ? `--views ${flags.views}` : `--${check}`)).join(" ")
     : `--set ${flags.set}${flags.views ? ` --views ${flags.views}` : ""}`
 
 const unheldNext = (flags, verdict) => {

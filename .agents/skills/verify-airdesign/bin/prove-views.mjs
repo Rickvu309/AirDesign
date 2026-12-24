@@ -11,7 +11,7 @@ import { openBrowser } from "./browser.mjs"
 import { lastJson, tail } from "./prove-readers.mjs"
 
 const cli = fileURLToPath(new URL("./verify-airdesign.mjs", import.meta.url))
-const journey = fileURLToPath(new URL("../views/views-journey.mjs", import.meta.url))
+const viewsJourney = fileURLToPath(new URL("../views/views-journey.mjs", import.meta.url))
 const scratchRoot = path.join(os.homedir(), "tmp", "verify-airdesign-scratch")
 const stylesDir = "packages/taste/files/procedures/choose-style/styles"
 
@@ -187,7 +187,7 @@ const exec = (command, args, env) =>
 
 const stateOf = (run) => JSON.parse(readFileSync(path.join(scratchRoot, run, "state.json"), "utf8"))
 
-async function draw(side, spec, out) {
+async function draw(side, spec, out, journey) {
   const folder = path.join(out, side.key)
   const file = path.join(out, `${side.key}-spec.json`)
   writeFileSync(file, JSON.stringify({ ...spec, out: folder }))
@@ -196,11 +196,22 @@ async function draw(side, spec, out) {
     VIEWS_SPEC: file,
   })
   const manifest = path.join(folder, "manifest.json")
-  if (!existsSync(manifest)) return { error: `${side.name}: the views journey wrote nothing: ${tail(ran.output)}` }
+  if (!existsSync(manifest))
+    return { error: `${side.name}: ${path.basename(journey)} wrote nothing: ${tail(ran.output)}` }
   return { manifest: JSON.parse(readFileSync(manifest, "utf8")), journey: lastJson(ran.output)?.evidence }
 }
 
-export async function captureSides({ repo, sides, spec, out, launch = launchAt, tree = cachedTree, say }) {
+export async function captureSides({
+  repo,
+  sides,
+  spec,
+  out,
+  journey = viewsJourney,
+  label = "views",
+  launch = launchAt,
+  tree = cachedTree,
+  say,
+}) {
   const cleanup = newCleanup()
   const runtime = { repo }
   return cleaning({
@@ -227,7 +238,7 @@ export async function captureSides({ repo, sides, spec, out, launch = launchAt, 
         const state = stateOf(done.value)
         return { ...side, run: done.value, repo: state.repo ?? repo, commit: state.commit }
       })
-      say(`views: both stacks up in ${String(Math.round((Date.now() - clock) / 1000))} s`)
+      say(`${label}: both stacks up in ${String(Math.round((Date.now() - clock) / 1000))} s`)
       const drawn = []
       for (const side of ready) {
         if (side.error !== undefined) {
@@ -235,10 +246,9 @@ export async function captureSides({ repo, sides, spec, out, launch = launchAt, 
           continue
         }
         const at = Date.now()
-        drawn.push({ ...side, ...(await draw(side, spec, out)) })
-        say(
-          `views: drew ${spec.styles.length} styles on ${side.name} in ${String(Math.round((Date.now() - at) / 1000))} s`,
-        )
+        drawn.push({ ...side, ...(await draw(side, spec, out, journey)) })
+        const what = spec.styles === undefined ? "walked" : `drew ${spec.styles.length} styles on`
+        say(`${label}: ${what} ${side.name} in ${String(Math.round((Date.now() - at) / 1000))} s`)
       }
       return drawn
     },

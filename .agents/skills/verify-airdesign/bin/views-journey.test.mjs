@@ -5,13 +5,15 @@ const journey = new URL("../views/views-journey.mjs", import.meta.url).href
 
 const failedExport = `
 const { exported } = await import(${JSON.stringify(journey)})
-const button = (role, name) => ({
+const found = (selector) => ({
   click: async () => {
-    if (role === "button" && name === "Export") throw new Error("the page closed before Export")
+    if (selector.includes("submit")) throw new Error("the page closed before Export")
   },
+  waitFor: async () => {},
+  locator: found,
 })
 const page = {
-  getByRole: (role, options = {}) => ({ ...button(role, options.name), getByRole: (inner, { name }) => button(inner, name) }),
+  locator: found,
   waitForEvent: () => new Promise((_, reject) => setTimeout(() => reject(new Error("download never came")), 20)),
   keyboard: { press: async () => {} },
 }

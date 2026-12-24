@@ -7,7 +7,7 @@ const spec = () => JSON.parse(readFileSync(process.env.VIEWS_SPEC, "utf8"))
 
 export const viewNames = ["editor", "thumbnail", "grid", "present", "guest", "chat", "server", "pdf", "png", "pptx"]
 
-const within = (ms, what, work) => {
+export const within = (ms, what, work) => {
   let timer
   const late = new Promise((_, reject) => {
     timer = setTimeout(() => reject(new Error(`${what} timed out after ${String(Math.round(ms / 1000))} s`)), ms)
@@ -42,14 +42,20 @@ async function shot(locator, file) {
   return file
 }
 
-export async function exported(page, format, file) {
-  const dialog = page.getByRole("dialog")
-  await page.getByRole("button", { name: "Share", exact: true }).click()
-  await dialog.getByRole("tab", { name: "Export" }).click()
-  await dialog.getByRole("radio", { name: "Current", exact: true }).click()
-  await dialog.getByRole("radio", { name: format.toUpperCase(), exact: true }).click()
+export async function openShare(page, tab) {
+  await page.locator("[data-present-split] + button").click()
+  await page.locator(`[data-share-tab="${tab}"]`).click()
+  await page.locator(`[data-share-dialog="${tab}"]`).waitFor()
+}
+
+export async function exported(page, format, file, slides = "current") {
+  const dialog = page.locator('[data-share-dialog="export"]')
+  const send = dialog.locator('button[type="submit"]')
+  await openShare(page, "export")
+  await dialog.locator(`[data-export-slides="${slides}"]`).click()
+  await dialog.locator(`[data-export-format="${format}"]`).click()
   if (format === "pdf") {
-    await dialog.getByRole("button", { name: "Export", exact: true }).click()
+    await send.click()
     await page.locator("[data-print-sheet] [data-print-page]").first().waitFor({ timeout: 60_000 })
     await settle(page)
     await page.pdf({ path: file, preferCSSPageSize: true, printBackground: true })
@@ -58,7 +64,7 @@ export async function exported(page, format, file) {
   }
   const saved = page.waitForEvent("download", { timeout: 120_000 })
   saved.catch(() => undefined)
-  await dialog.getByRole("button", { name: "Export", exact: true }).click()
+  await send.click()
   const download = await saved
   const named = `${file}${path.extname(download.suggestedFilename())}`
   await download.saveAs(named)
@@ -66,7 +72,7 @@ export async function exported(page, format, file) {
   return named
 }
 
-const personTurnsPresentLinkOn = (page, deck) =>
+export const personTurnsPresentLinkOn = (page, deck) =>
   page.evaluate(
     async (body) => {
       const response = await fetch("/decks/share/present", {
