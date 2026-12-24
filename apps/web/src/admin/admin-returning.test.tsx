@@ -26,10 +26,10 @@ it("shows a dot for each person under ten and a percentage from ten", async () =
 it("says which weeks are still running and who is left out", async () => {
   await showOverview(sampleOverview)
   expect(cell("1-0")?.getAttribute("aria-label")).toBe(
-    "Signed up in the week of 14 Dec: 2 of 2 edited a deck, 14 Dec to 20 Dec",
+    "Signed up in the week of 14 Dec: 2 of 2 edited a file, 14 Dec to 20 Dec",
   )
   expect(cell("1-1")?.getAttribute("aria-label")).toBe(
-    "Signed up in the week of 14 Dec: 1 of 2 edited a deck, 21 Dec to 27 Dec so far",
+    "Signed up in the week of 14 Dec: 1 of 2 edited a file, 21 Dec to 27 Dec so far",
   )
   expect(text()).toContain("7 people signed up before dates were kept and are left out.")
 })
@@ -38,7 +38,7 @@ it("lists who came back in the chosen week and who did not, and opens a person",
   const navigate = vi.fn()
   await showOverview(sampleOverview, navigate)
   await act(async () => click(cell("1-1")))
-  expect(list()?.querySelector("[aria-live=polite]")?.textContent).toBe("1 of 2 edited a deck, 21 Dec to 27 Dec so far")
+  expect(list()?.querySelector("[aria-live=polite]")?.textContent).toBe("1 of 2 edited a file, 21 Dec to 27 Dec so far")
   expect(list()?.textContent).toContain("BBen ItoNot yetKKai Lind")
   await act(async () => click(list()?.querySelector("a")))
   expect(navigate).toHaveBeenCalledWith("/admin/people/ben%40example.com")
@@ -57,7 +57,7 @@ it("counts the people of a big week it does not name", async () => {
     returning: { ...sampleOverview.returning, weeks: [{ from: "2026-12-21", people: 70, back: [45], who }] },
   })
   await act(async () => click(cell("0-0")))
-  expect(list()?.textContent).toContain("45 of 70 edited a deck")
+  expect(list()?.textContent).toContain("45 of 70 edited a file")
   expect(list()?.querySelectorAll("a")).toHaveLength(50)
   expect(list()?.textContent).toContain("and 20 more")
 })

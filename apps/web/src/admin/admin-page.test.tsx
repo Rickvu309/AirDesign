@@ -22,7 +22,7 @@ it("shows nothing until the server answers, then the overview", async () => {
   expect(text()).toBe("")
   await act(async () => answer(sampleOverview))
   expect(window.document.querySelector("h1")?.textContent).toBe("Overview")
-  expect(text()).toContain("People who edited a deck, per day")
+  expect(text()).toContain("People who edited a file, per day")
 })
 
 async function showOverview(overview: AdminOverview, navigate: (path: string) => void = () => undefined) {
@@ -39,7 +39,7 @@ it("says why each person needs a hand and opens them", async () => {
     "“The bar chart keeps its old colors",
     "Aira couldn’t answer 3 times in the last week",
     "Used $3.98 of $4.00 for Aira this week, with $0.00 in credits",
-    "has no deck",
+    "has no file",
     "Was active on 6 days, then stopped on",
   ])
     expect(text()).toContain(line)
@@ -143,7 +143,7 @@ it("shows a person's counts, credits and agents, never what their decks hold", a
   expect(asked).toContain("person true ana@example.com")
   expect(window.document.querySelector("h1")?.textContent).toBe("Ana Ruiz")
   expect(text()).toContain("ana@example.com, signed up before dates were kept")
-  expect(text()).toContain("5 files, 42 slides, 45 Aira turns, $2.70 of Aira")
+  expect(text()).toContain("5 files, 42 slides and pages, 45 Aira turns, $2.70 of Aira")
   expect(text()).toContain("$2.35 of $4.00")
   expect(text()).toContain("Copy email")
   expect(text()).toContain("No credits added yet.")
