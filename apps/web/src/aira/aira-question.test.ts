@@ -16,6 +16,7 @@ it("waits for a person, resumes with their answer and refuses a second question"
     shown = resolve
   })
   const pending = askAira(airaChat(deck), "Make a review deck", {
+    product: "deck",
     signal: new AbortController().signal,
     fetch: link.send,
     show: () => undefined,
@@ -45,6 +46,7 @@ it("stops while waiting for a person and sends no further model turn", async () 
   const link = scripted([{ lines: [ended([asking])] }], [])
   const controller = new AbortController()
   const pending = askAira(airaChat(deck), "Make a review deck", {
+    product: "deck",
     signal: controller.signal,
     fetch: link.send,
     show: () => undefined,

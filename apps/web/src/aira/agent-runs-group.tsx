@@ -10,13 +10,14 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { cn } from "@/lib/class-names"
-import { agentRunMeta, agentRunRead, agentRunsCopy, agentShownName, redoBlocked } from "@/copy/agent-runs-copy"
+import { agentRunRead, agentRunWords, agentRunsCopy, agentShownName, redoBlocked } from "@/copy/agent-runs-copy"
 import { age } from "@/copy/deck-time-copy"
 import { undoCopy } from "@/copy/undo-copy"
 import type { EditingRuns } from "@/editing/use-editing-now"
 import { useDoomSlice } from "@/lib/doom-slice"
 import { undoAgentRun } from "./agent-undo"
 import { layerLabel } from "./layer-label"
+import { useOpenProduct } from "@/lib/open-product"
 
 type RunsDeck = Pick<DoomDeck, "deck" | "view" | "subscribe" | "undoRun" | "redoRun" | "redoable" | "runTimes">
 
@@ -65,6 +66,7 @@ function redoNote(view: doom.Doom, found: RedoAnswer | undefined): string | unde
 }
 
 export function AgentRunsGroup({ deck, editing, now }: ShownRuns & { readonly now: number }) {
+  const product = useOpenProduct()
   const rows = useDoomSlice(deck, rowsOf, sameRows)
   const editingRuns = useSyncExternalStore(editing.subscribe, editing.runs)
   const [times, setTimes] = useState<ReadonlyMap<string, number>>(new Map())
@@ -167,7 +169,7 @@ export function AgentRunsGroup({ deck, editing, now }: ShownRuns & { readonly no
           const read = reads.get(row.id)
           const meta = isEditing
             ? agentRunsCopy.editing
-            : agentRunMeta({
+            : agentRunWords[product].meta({
                 slides: row.slides,
                 undone: row.undone,
                 ago: at === undefined ? undefined : age(at, now),

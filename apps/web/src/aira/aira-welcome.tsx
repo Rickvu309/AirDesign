@@ -1,9 +1,11 @@
 import { Button } from "@/components/ui/button"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { ConversationEmptyState } from "@/components/ai-elements/conversation"
-import { airaCopy } from "@/copy/aira-copy"
+import { airaCopy, airaFileCopy, airaStarters } from "@/copy/aira-copy"
 import { productCopy } from "@/copy/product-copy"
 import { AiraTile } from "@/components/ui/aira-tile"
+import { useOpenProduct } from "@/lib/open-product"
+import type { Product } from "@airdesign/doom"
 
 export type WelcomePlace = "centered" | "docked"
 
@@ -16,19 +18,20 @@ export function AiraWelcome({
 }: {
   off?: boolean
   notOffered?: boolean
-  context?: keyof typeof airaCopy.starters
+  context?: keyof (typeof airaStarters)[Product]
   place?: WelcomePlace
   onStarter: (text: string) => void
 }) {
+  const product = useOpenProduct()
   const description = off
-    ? `${airaCopy.offHere} ${airaCopy.offHereBody}`
+    ? `${airaCopy.offHere} ${airaFileCopy[product].offHereBody}`
     : notOffered
-      ? `${airaCopy.notOffered} ${airaCopy.notOfferedBody}`
+      ? `${airaCopy.notOffered} ${airaFileCopy[product].notOfferedBody}`
       : airaCopy.welcome
   const starters =
     off || notOffered
       ? null
-      : airaCopy.starters[context].map((text) => (
+      : airaStarters[product][context].map((text) => (
           <Button
             key={text}
             type="button"

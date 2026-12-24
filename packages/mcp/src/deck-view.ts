@@ -27,7 +27,7 @@ const anyBody = {
   },
 }
 
-export const shellFailed = "AirDesign couldn't load this deck. Try again in a moment."
+const shellFailed = "AirDesign couldn't load this file. Try again in a moment."
 
 const loader = `const origin = document.documentElement.dataset.origin
 try {

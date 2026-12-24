@@ -12,6 +12,7 @@ describe("Aira's loop when Stop comes while a tool call is still waiting for the
       holdTools: true,
     })
     const done = await askAira(airaChat(deck), "Retitle", {
+      product: "deck",
       signal: controller.signal,
       fetch: link.send,
       show: () => undefined,
@@ -27,6 +28,7 @@ describe("Aira's loop when Stop comes while a tool call is still waiting for the
     })
     const shown: AiraChat[] = []
     const first = askAira(airaChat(deck), "Retitle", {
+      product: "deck",
       signal: stopping.signal,
       fetch: link.send,
       mint: () => "ask-1",
@@ -74,6 +76,7 @@ describe("Aira's loop when Stop comes while a tool call is still waiting for the
   it("sends a new ask's turn only once the stopped run is closed, and keeps that run's Undo in the new chat", async () => {
     const { first, link, stopped } = await stoppedBeforeAnswer(true)
     const second = askAira(stopped, "Again", {
+      product: "deck",
       signal: new AbortController().signal,
       fetch: link.send,
       show: () => undefined,
@@ -129,6 +132,7 @@ describe("Aira's loop when an edit's answer is lost on the network", () => {
   it("sends the edit again with its once and keeps the run the first send landed", async () => {
     const { inner, send } = losing("landed", [edited, edited])
     const done = await askAira(airaChat(deck), "Retitle", {
+      product: "deck",
       signal: new AbortController().signal,
       fetch: send,
       mint: () => "ask-1",
@@ -145,6 +149,7 @@ describe("Aira's loop when an edit's answer is lost on the network", () => {
   it("tells the model the edit may have landed when the second send is lost too", async () => {
     const { inner, send } = losing("unsent", [])
     const done = await askAira(airaChat(deck), "Retitle", {
+      product: "deck",
       signal: new AbortController().signal,
       fetch: send,
       show: () => undefined,

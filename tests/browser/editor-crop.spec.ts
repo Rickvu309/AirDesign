@@ -1,10 +1,10 @@
 import { readFile } from "node:fs/promises"
 import { join } from "node:path"
 import { expect, type BrowserContext, type Page } from "@playwright/test"
-import { designCopy } from "../../apps/web/src/copy/design-copy"
+import { designFileCopy } from "../../apps/web/src/copy/design-copy"
 import { editorCopy } from "../../apps/web/src/copy/editor-copy"
 import { fillCopy } from "../../apps/web/src/copy/fill-copy"
-import { slideListCopy } from "../../apps/web/src/copy/slide-list-copy"
+import { slideMenuCopy } from "../../apps/web/src/copy/slide-list-copy"
 import { test, type Stack } from "./api-stack"
 import { covers } from "./gesture"
 import { clickSlide, openEditor, savedNode, serveOriginals, slidePoint, type Opened } from "./editor-deck"
@@ -104,7 +104,9 @@ test("a picture is cropped on the canvas by its handles and by moving it in its 
   await expect(page.locator("[data-crop-handles]")).toBeVisible()
   await clickSlide(page, 100, 100)
   await expect(page.locator("[data-crop-handles]")).toHaveCount(0)
-  await expect(page.locator(`[data-design-panel] [data-design-section="${designCopy.slide(1)}"]`)).toHaveCount(0)
+  await expect(page.locator(`[data-design-panel] [data-design-section="${designFileCopy.deck.slide(1)}"]`)).toHaveCount(
+    0,
+  )
 })
 
 async function cropRead(stack: Stack, opened: Opened) {
@@ -239,7 +241,7 @@ test("undo, redo or delete during a crop drag does not write the crop from befor
     page,
     await centre(page, '[data-crop-handles] rect[data-grip="crop-move"]'),
     { x: 20, y: 0 },
-    slideListCopy.deleteKey,
+    slideMenuCopy.deleteKey,
   )
   await expect.poll(async () => (await saved())?.fills?.[0]?.crop?.x).not.toBe(cut.fills[0]?.crop?.x)
   expect((await saved())?.box).toEqual(cut.box)

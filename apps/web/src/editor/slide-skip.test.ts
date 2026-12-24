@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
-import { slideListCopy } from "@/copy/slide-list-copy"
+import { slideSkipCopy } from "@/copy/slide-list-copy"
 import { landed } from "./testing/doom-fixtures"
 import { skipSaid, skipWrites } from "./deck-session/index"
 import { invert, testTheme } from "@airdesign/doom/testing"
@@ -57,10 +57,10 @@ describe("skip slide", () => {
   })
 
   it("says what Present will do, for one slide and for a set", () => {
-    expect(skipSaid(true, 1, 2)).toBe(slideListCopy.skippedInPresent(1, 2))
-    expect(slideListCopy.skippedInPresent(1, 2)).toBe("Skipped slide 2 in Present")
-    expect(slideListCopy.skippedInPresent(3, 1)).toBe("Skipped 3 slides in Present")
-    expect(slideListCopy.shownInPresent(1, 2)).toBe("Slide 2 shows in Present")
-    expect(slideListCopy.shownInPresent(3, 1)).toBe("3 slides show in Present")
+    expect(skipSaid(true, 1, 2)).toBe(slideSkipCopy.skippedInPresent(1, 2))
+    expect(slideSkipCopy.skippedInPresent(1, 2)).toBe("Skipped slide 2 in Present")
+    expect(slideSkipCopy.skippedInPresent(3, 1)).toBe("Skipped 3 slides in Present")
+    expect(slideSkipCopy.shownInPresent(1, 2)).toBe("Slide 2 shows in Present")
+    expect(slideSkipCopy.shownInPresent(3, 1)).toBe("3 slides show in Present")
   })
 })

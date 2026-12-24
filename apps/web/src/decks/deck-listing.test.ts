@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 import { allDecks, deckPath, decksMatching, recentCount, recentDecks, type ListedDeck } from "./deck-listing"
 
 function deck(id: string, name: string, edited: string, created = "2026-01-01T00:00:00Z"): ListedDeck {
-  return { deck: id, name, edited, created }
+  return { deck: id, name, edited, created, product: "deck" }
 }
 
 const atlas = deck("a", "Project Atlas", "2026-11-10T10:00:00Z")

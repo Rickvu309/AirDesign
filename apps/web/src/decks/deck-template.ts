@@ -1,19 +1,23 @@
 import { shareRoutes, templateRoutes } from "@airdesign/catalog"
-import { limits } from "@airdesign/doom"
+import { limits, type Product } from "@airdesign/doom"
 import { useEffect, useState } from "react"
 import { toast } from "@/components/ui/toast"
 import { resetsWhen } from "@/aira/aira-usage"
 import { productCopy, usageLimitBodyOn } from "@/copy/product-copy"
-import { templateCopy, type GeneralAccess } from "@/copy/template-copy"
+import { type GeneralAccess, templateCopy, templateFileCopy } from "@/copy/template-copy"
 import { post, postSignedOutQuiet } from "@/decks/deck-request"
 
-async function madeTemplateDeck(deck: string, keepImages: boolean): Promise<string | { readonly words: string }> {
+async function madeTemplateDeck(
+  deck: string,
+  product: Product,
+  keepImages: boolean,
+): Promise<string | { readonly words: string }> {
   try {
     const made = templateRoutes.make.result(await post(templateRoutes.make.path, { deck, keepImages }))
     if (made.ok && made.template.deck !== undefined) return made.template.deck
-    if (!made.ok && made.refusal === "nested") return { words: templateCopy.nestedTooDeep(limits.depth) }
+    if (!made.ok && made.refusal === "nested") return { words: templateFileCopy[product].nestedTooDeep(limits.depth) }
     if (!made.ok && made.refusal === "large")
-      return { words: templateCopy.tooLarge(Math.round(limits.deckBytes / 1_000_000)) }
+      return { words: templateFileCopy[product].tooLarge(Math.round(limits.deckBytes / 1_000_000)) }
     if (!made.ok && "resets" in made && typeof made.resets === "string")
       return { words: `${productCopy.usageLimitTitle}. ${usageLimitBodyOn(resetsWhen(made.resets))}` }
   } catch {
@@ -24,10 +28,10 @@ async function madeTemplateDeck(deck: string, keepImages: boolean): Promise<stri
 
 export function useMakeTemplate(open: (deck: string) => void = (deck) => window.location.assign(`/s/${deck}`)) {
   const [making, setMaking] = useState(false)
-  async function make(deck: string, keepImages = false) {
+  async function make(deck: string, product: Product, keepImages = false) {
     if (making) return
     setMaking(true)
-    const made = await madeTemplateDeck(deck, keepImages)
+    const made = await madeTemplateDeck(deck, product, keepImages)
     if (typeof made !== "string") {
       setMaking(false)
       toast.refusal(made.words)

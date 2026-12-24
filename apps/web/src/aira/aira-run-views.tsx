@@ -1,11 +1,12 @@
 import type { Run, RunRow, RunRowState } from "@airdesign/catalog"
 import { useCallback, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react"
-import { airaCopy } from "@/copy/aira-copy"
+import { airaCopy, airaFileCopy } from "@/copy/aira-copy"
 import { checkedCount } from "@/aira/aira-run"
 import { Button } from "@/components/ui/button"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { cn } from "@/lib/class-names"
 import { MessageResponse } from "@/components/ai-elements/message"
+import { useOpenProduct } from "@/lib/open-product"
 import "./aira-run-views.css"
 
 export type RunSlides = {
@@ -74,6 +75,7 @@ function PlanRow({
   readonly fresh: boolean
   readonly enter: number | undefined
 }) {
+  const product = useOpenProduct()
   const { slide, state, looked, title } = row
   const stamped = state === "done" && looked
   const flashes = useLandsLive(looked, fresh)
@@ -97,7 +99,7 @@ function PlanRow({
             type="button"
             variant="slide-preview"
             size="bare"
-            aria-label={airaCopy.openRunSlide(shown)}
+            aria-label={airaFileCopy[product].openRunSlide(shown)}
             data-aira-slide={slide}
             onClick={() => slides.select(slide)}
           >
@@ -176,6 +178,7 @@ export function AiraPlan({
   readonly live?: boolean
   readonly onExpand: (() => void) | undefined
 }) {
+  const product = useOpenProduct()
   const [expanded, setExpanded] = useState(false)
   const [entering] = useState(live)
   const [lookedAtOpen] = useState(() => new Set(run.rows.flatMap(({ key, looked }) => (looked ? [key] : []))))
@@ -184,7 +187,7 @@ export function AiraPlan({
     <section aria-label={airaCopy.plan} className={cn(runCard, "flex flex-col gap-1.5 p-2.5")} data-aira-plan-rows>
       <header className="mb-0.5 flex min-w-0 items-baseline gap-2">
         <h3 className="shrink-0 text-[length:var(--type-dense)] font-semibold text-foreground">
-          {airaCopy.planTitle(run.rows.length)}
+          {airaFileCopy[product].planTitle(run.rows.length)}
         </h3>
         <p className="truncate text-muted-foreground">{airaCopy.planBrief(run.brief.audience, run.brief.style)}</p>
       </header>
@@ -252,6 +255,7 @@ function ReceiptSlides({
   readonly slides: RunSlides | undefined
   readonly changed: readonly string[]
 }) {
+  const product = useOpenProduct()
   const { grid, cardWidth } = useCardWidth()
   useWatched(slides?.subscribe, () => slides?.changed(changed).join(" ") ?? "")
   if (slides === undefined) return null
@@ -273,7 +277,7 @@ function ReceiptSlides({
               type="button"
               variant="slide-preview"
               size="bare"
-              aria-label={airaCopy.openRunSlide(number)}
+              aria-label={airaFileCopy[product].openRunSlide(number)}
               data-aira-slide={slide}
               onClick={() => slides.select(slide)}
             >
@@ -294,7 +298,7 @@ function ReceiptSlides({
             className="aira-deal-line min-w-0 [overflow-wrap:anywhere]"
             style={{ "--deal-line": `${String(420 + at * 50)}ms` } as CSSProperties}
           >
-            {`${String(number)}. ${titles.get(slide) ?? airaCopy.changedSlide(number)}`}
+            {`${String(number)}. ${titles.get(slide) ?? airaFileCopy[product].targetSlide(number)}`}
           </li>
         ))}
       </ul>
@@ -339,11 +343,16 @@ export function AiraRunSummary({
   readonly dealt?: boolean
   readonly children: ReactNode
 }) {
+  const product = useOpenProduct()
   const unfinished = run.rows.filter(({ state }) => state !== "done")
   const verdict =
     checkedCount(run) === 0 && run.rows.some(({ attempts }) => attempts > 0)
-      ? airaCopy.noChecksPassed(run.rows.length)
-      : airaCopy.runVerdict(checkedCount(run), run.rows.length, run.rows.filter(({ looked }) => looked).length)
+      ? airaFileCopy[product].noChecksPassed(run.rows.length)
+      : airaFileCopy[product].runVerdict(
+          checkedCount(run),
+          run.rows.length,
+          run.rows.filter(({ looked }) => looked).length,
+        )
   return (
     <section
       className={cn(runCard, "flex flex-col gap-2.5")}
@@ -365,12 +374,12 @@ export function AiraRunSummary({
                   {reason !== undefined
                     ? airaCopy.rowLeftReason(reason)
                     : problems !== undefined && problems.length > 0
-                      ? airaCopy.slideProblems(problems.length)
+                      ? airaFileCopy[product].slideProblems(problems.length)
                       : attempts > 0
-                        ? airaCopy.checkFailed
+                        ? airaFileCopy[product].checkFailed
                         : stopped
-                          ? airaCopy.stoppedBeforeCheck
-                          : airaCopy.uncheckedSlide}
+                          ? airaFileCopy[product].stoppedBeforeCheck
+                          : airaFileCopy[product].uncheckedSlide}
                 </p>
               </div>
             </li>

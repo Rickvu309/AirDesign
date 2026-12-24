@@ -26,7 +26,7 @@ function zoomLabel(zoom: Zoom): string {
 async function twoSlides(page: Page, context: Parameters<typeof openEditor>[1], stack: Stack) {
   const opened = await openEditor(page, context, stack)
   await landNodes(stack, opened, [{ id: "t:1", type: "shape", parent: opened.slide, props: layer("Hello grid") }])
-  await page.getByRole("button", { name: slideListCopy.addSlide }).click()
+  await page.getByRole("button", { name: slideListCopy.deck.addSlide }).click()
   await expect(page.locator("[data-slide-entry]")).toHaveCount(2)
   await openGrid(page)
   await expect(entry(page, 2)).toHaveAttribute("aria-current", "true")

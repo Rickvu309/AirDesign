@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test"
-import { airaCopy, slideListCopy, undoCopy } from "../bin/product-copy.mjs"
+import { airaCopy, airaStarters, slideListCopy, undoCopy } from "../bin/product-copy.mjs"
 import { openDoomDeck, readDoom } from "../look/doom-deck.mjs"
 
 const requested = "Add a results grid to this slide"
@@ -15,16 +15,16 @@ export default async function drive(kit) {
   const entry = (number) => page.locator(`[data-slide-entry="${number}"]`)
   const nextTurn = () => page.waitForRequest((request) => new URL(request.url()).pathname === airaRoutes.turn.path)
 
-  await expect(panel.getByRole("button", { name: airaCopy.starters.empty[0] })).toBeVisible()
+  await expect(panel.getByRole("button", { name: airaStarters.deck.empty[0] })).toBeVisible()
   await capture("empty-starters")
-  await panel.getByRole("button", { name: airaCopy.starters.empty[0] }).click()
-  await expect(composer).toHaveValue(airaCopy.starters.empty[0])
+  await panel.getByRole("button", { name: airaStarters.deck.empty[0] }).click()
+  await expect(composer).toHaveValue(airaStarters.deck.empty[0])
   await expect(composer).toBeFocused()
   await expect(panel.getByRole("log")).toHaveCount(0)
 
-  await page.getByRole("button", { name: slideListCopy.addSlide, exact: true }).click()
+  await page.getByRole("button", { name: slideListCopy.deck.addSlide, exact: true }).click()
   await expect(entry(2)).toHaveAttribute("aria-current", "true")
-  await expect(panel.getByRole("button", { name: airaCopy.starters.deck[0] })).toBeVisible()
+  await expect(panel.getByRole("button", { name: airaStarters.deck.deck[0] })).toBeVisible()
   await composer.fill("")
   await capture("deck-starters")
   const slides = async () =>
@@ -49,8 +49,8 @@ export default async function drive(kit) {
   await entry(1).click()
   await entry(2).click()
   await expect(chip).toHaveText("Slide 2")
-  await panel.getByRole("button", { name: airaCopy.starters.selection[0] }).click()
-  await expect(composer).toHaveValue(airaCopy.starters.selection[0])
+  await panel.getByRole("button", { name: airaStarters.deck.selection[0] }).click()
+  await expect(composer).toHaveValue(airaStarters.deck.selection[0])
   await composer.fill(requested)
   await capture("selection")
 

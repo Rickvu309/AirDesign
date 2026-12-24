@@ -163,7 +163,7 @@ function heldCeiling(messages: readonly ModelMessage[]): number {
   const input =
     bytesOf(airaSystem) +
     bytesOf(JSON.stringify(airaTools)) +
-    bytesOf(JSON.stringify(airaMessages(deck, messages))) +
+    bytesOf(JSON.stringify(airaMessages(deck, "deck", messages))) +
     64
   return input * 2_500 + airaMaxTokens * 10_000
 }
@@ -408,7 +408,7 @@ describe("POST /aira/turn meters each turn of a run the browser drives", () => {
     expect(replay.calls.at(-1)?.call).toMatchObject({
       system: airaSystem,
       tools: airaTools,
-      messages: airaMessages(deck, next as readonly ModelMessage[]),
+      messages: airaMessages(deck, "deck", next as readonly ModelMessage[]),
     })
     expect(await turnsOf(account.email)).toMatchObject([{ outcome: "settled" }, { outcome: "settled" }])
   })
@@ -445,7 +445,7 @@ describe("POST /aira/turn pins the call and logs no person data", () => {
       max_tokens: 32_000,
       system: airaSystem,
       tools: airaTools,
-      messages: airaMessages(deck, asked),
+      messages: airaMessages(deck, "deck", asked),
       metadata: { user_id: userId(account.email) },
       output_config: { effort: "medium" },
     })

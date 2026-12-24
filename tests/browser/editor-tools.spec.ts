@@ -1,5 +1,5 @@
 import { expect, type Page } from "@playwright/test"
-import { editorCopy } from "../../apps/web/src/copy/editor-copy"
+import { editorCopy, editorFileCopy } from "../../apps/web/src/copy/editor-copy"
 import { shapeCopy } from "../../apps/web/src/copy/shape-copy"
 import { shortcutCopy } from "../../apps/web/src/copy/shortcut-copy"
 import { test } from "./api-stack"
@@ -137,7 +137,7 @@ test("in Actions, Enter runs the top match, the arrow keys move the highlight, a
   await page.keyboard.press("ArrowUp")
   await expect(page.getByRole("option", { selected: true })).toHaveText(editorCopy.placeImage)
 
-  await search.fill(editorCopy.deckGroup.toLowerCase())
+  await search.fill(editorFileCopy.deck.fileGroup.toLowerCase())
   await expect(page.getByRole("option", { name: editorCopy.exportPdf })).toBeVisible()
 })
 

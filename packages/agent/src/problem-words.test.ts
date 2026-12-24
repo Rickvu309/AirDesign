@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { problemNote } from "./problem-words.js"
+import { type Finding, problemNote } from "./problem-words.js"
 import { testTheme } from "@airdesign/doom/testing"
 
 const grown = doom.doomFromTree({
@@ -137,5 +137,80 @@ describe("the agent words each problem Doom measures", () => {
     ],
   ])("says what to fix for %s", (_, problem, words) => {
     expect(problemNote(fold, problem)).toBe(words)
+  })
+})
+
+function opened(product: doom.Product) {
+  const tree = doom.doomFromTree({
+    theme: testTheme,
+    slides: [{ children: [{ type: "shape", name: "Region", props: {} }] }, { children: [] }],
+  })
+  const deck = tree.edit.writes[0]!.node
+  const landed = doom.applyEdit(doom.emptyDoom, {
+    ...tree.edit,
+    rev: doom.rev(1),
+    writes: [...tree.edit.writes, { node: deck, prop: "product", value: product }],
+  })
+  if (doom.isRefusal(landed)) throw new Error(JSON.stringify(landed))
+  const [first, second] = doom.slidesOf(landed)
+  return { fold: landed, layer: tree.ids.Region!, first: first!.id, second: second!.id }
+}
+
+const rect = { x: 0, y: 0, w: 10, h: 10 }
+
+describe("the noun a problem says", () => {
+  const { layer, first, second } = opened("deck")
+  const bar = { code: "accent-bar", node: layer, on: "slide", thickness: 4, coloured: true, certain: true } as const
+  const cases: [string, Finding, string][] = [
+    [
+      "a layer partly off",
+      { code: "off-slide", node: layer, past: 40, whole: false },
+      `${layer}: it runs 40 px past the slide's edge, where the slide cuts it off.`,
+    ],
+    [
+      "a layer wholly off",
+      { code: "off-slide", node: layer, past: 40, whole: true },
+      `${layer}: it lies wholly off the slide, where no one sees it.`,
+    ],
+    [
+      "starter text left in place",
+      { code: "placeholder", node: layer, words: "Title", starter: true },
+      `"Region" (${layer}) on slide 1 (${first}): "Title" is a new slide's starter text, and it shows in the deck; write its real words, or remove it if the slide needs none.`,
+    ],
+    [
+      "an empty band",
+      { code: "empty-band", node: first, empty: rect, fix: { kind: "put", box: rect } },
+      `slide 1 (${first}): nothing sits in { x: 0, y: 0, w: 10, h: 10 }, a band over a quarter of the slide; keep what is above it where it is and insert a second exhibit with that box, which it fills. Give it something the slide does not show yet, not the same figures again.`,
+    ],
+    [
+      "a number only the title says",
+      { code: "title-number", node: first, figure: "40%", value: "40%", panel: rect, fix: { kind: "put" } },
+      `slide 1 (${first}): the title claims "40%" and nothing on the slide shows it large; keep it in the title and add insert({ kind: "block", block: "headline-number", parent: "${first}", box: { x: 0, y: 0, w: 10, h: 10 }, value: "40%", words: "what 40% counts, in one line" }).`,
+    ],
+    [
+      "a body that starts elsewhere",
+      { code: "body-gap", node: first, gap: 20, usual: 60, lines: 1, shared: 3, of: 4 },
+      `slide 1 (${first}): the body starts 20 px under the title here, and 60 px under it on 3 of the 4 slides whose title runs 1 line; move the body down 40 px so it starts where theirs does.`,
+    ],
+    [
+      "a source that moves",
+      { code: "source-moves", node: layer, y: 900, usual: 940, on: second },
+      `"Region" (${layer}) on slide 1 (${first}): its last line sits at y 900 here and at y 940 on slide 2 (${second}); move it down 40 px so the source stays put from slide to slide.`,
+    ],
+    [
+      "a bar along the top edge",
+      { ...bar, mark: "bar", side: "top" },
+      `"Region" (${layer}): this thin coloured bar along the slide's top edge is decoration, not content. Delete it; the slide needs no frame, so let the title open it.`,
+    ],
+    [
+      "a stroke along the left edge",
+      { ...bar, mark: "stroke", side: "left" },
+      `"Region" (${layer}): its coloured stroke on the left edge is decoration, not content. Take that stroke off; the slide needs no frame, so let the title open it.`,
+    ],
+  ]
+
+  it.each(cases)("is slide in a deck and page in a page file, for %s", (_, problem, words) => {
+    expect(problemNote(opened("deck").fold, problem)).toBe(words)
+    expect(problemNote(opened("page").fold, problem)).toBe(words.replace(/slide|deck/g, "page"))
   })
 })

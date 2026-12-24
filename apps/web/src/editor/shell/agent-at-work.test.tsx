@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import { AgentAtWork } from "./agent-at-work"
 import { testTheme } from "@airdesign/doom/testing"
+import { openedAs } from "@/lib/testing/opened-as"
 
 const grown = doom.doomFromTree({
   theme: testTheme,
@@ -47,10 +48,14 @@ describe("the mark on the canvas while an agent edits", () => {
     const fold = deckWithRuns()
     const open = () => undefined
     expect(
-      renderToStaticMarkup(<AgentAtWork view={fold} editing={new Set(["c1"])} slide={second} onOpen={open} />),
+      renderToStaticMarkup(
+        openedAs("deck", <AgentAtWork view={fold} editing={new Set(["c1"])} slide={second} onOpen={open} />),
+      ),
     ).toContain("Claude Code is editing this slide")
     expect(
-      renderToStaticMarkup(<AgentAtWork view={fold} editing={new Set(["c1"])} slide={first} onOpen={open} />),
+      renderToStaticMarkup(
+        openedAs("deck", <AgentAtWork view={fold} editing={new Set(["c1"])} slide={first} onOpen={open} />),
+      ),
     ).toContain("Claude Code is editing slide 2")
   })
 
@@ -58,7 +63,9 @@ describe("the mark on the canvas while an agent edits", () => {
     const fold = deckWithRuns()
     expect(fold.runs.get("c1")?.phase).toBe("running")
     expect(
-      renderToStaticMarkup(<AgentAtWork view={fold} editing={new Set()} slide={first} onOpen={() => undefined} />),
+      renderToStaticMarkup(
+        openedAs("deck", <AgentAtWork view={fold} editing={new Set()} slide={first} onOpen={() => undefined} />),
+      ),
     ).toBe("")
   })
 
@@ -66,7 +73,7 @@ describe("the mark on the canvas while an agent edits", () => {
     const fold = landed(deckWithRuns(), { once: "c1-stop", author: by("claude", "c1"), writes: [], phase: "stop" })
     expect(
       renderToStaticMarkup(
-        <AgentAtWork view={fold} editing={new Set(["c1"])} slide={first} onOpen={() => undefined} />,
+        openedAs("deck", <AgentAtWork view={fold} editing={new Set(["c1"])} slide={first} onOpen={() => undefined} />),
       ),
     ).toBe("")
   })

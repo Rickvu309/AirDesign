@@ -20,7 +20,7 @@ import { airaStep, withRun } from "@/aira/aira-step"
 import { callTool, closeRuns, stopTool } from "@/aira/aira-tool-call"
 import { personQuestion, personSaid, type Conversation } from "@/aira/aira-person"
 import type { AiraRequest, AiraTarget } from "@/aira/aira-target"
-import { airaCopy } from "@/copy/aira-copy"
+import { airaCopy, airaFileCopy } from "@/copy/aira-copy"
 export { airaStep } from "@/aira/aira-step"
 
 import {
@@ -37,6 +37,7 @@ import {
 } from "@/aira/aira-run"
 import type { Attachment } from "@/aira/aira-attachments"
 import type { AiraChat, AiraEnd, AiraExchange, AiraStep, ToolState } from "@/aira/aira-chat"
+import type { Product } from "@airdesign/doom"
 
 export type { AiraChat, AiraEnd, AiraExchange, AiraStep, ToolState } from "@/aira/aira-chat"
 
@@ -91,6 +92,7 @@ export type AiraEvent =
 const personAsks = 4
 
 export type AskOptions = {
+  readonly product: Product
   readonly signal: AbortSignal
   readonly show: (chat: AiraChat, event?: AiraEvent) => void
   readonly onToolStart?: (tool: Pick<ToolCall, "id" | "name">) => void
@@ -216,7 +218,7 @@ async function converse(
   const send = options.fetch ?? fetch
   const mint = options.mint ?? crypto.randomUUID.bind(crypto)
   const ask = mint()
-  const { signal } = options
+  const { signal, product } = options
   const opened = Promise.resolve(options.opened).catch(() => undefined)
   let chat = start
   function update(event: AiraEvent) {
@@ -280,7 +282,7 @@ async function converse(
     if (declined) dropped()
     const reply = declined ? [] : turned.content
     const silent = !reply.some((block) => block.type === "text" || block.type === "tool_use")
-    const notice = declined ? airaCopy.declined : capped ? "My reply was cut off." : airaCopy.noReply
+    const notice = declined ? airaCopy.declined : capped ? "My reply was cut off." : airaFileCopy[product].noReply
     const content: readonly ReplyBlock[] = silent ? [...reply, { type: "text", text: notice }] : reply
     const calls = content.filter((block) => block.type === "tool_use")
     if (silent && !capped) update({ type: "text", text: notice, fresh: true })
@@ -291,6 +293,7 @@ async function converse(
       if (exchange !== undefined && exchange.run === undefined && options.changedSlides !== undefined) {
         const slides = [...(await options.changedSlides(exchange.runs, landedRev, signal)).keys()]
         const run = await changedSlidesRun({
+          product,
           asked: exchange.asked,
           slides,
           deck: chat.deck,
@@ -338,6 +341,7 @@ async function converse(
       }
       if (call.name === airaPlanTool.name) {
         await callPlan({
+          product,
           call,
           deck: chat.deck,
           previous: chat.exchanges.at(-1)?.run,
@@ -359,7 +363,7 @@ async function converse(
       let called = await callTool(send, rpc, call, signal, once, options.pendingFonts, said())
       rpc += 1
       for (let asked = 0; called.ask !== undefined && asked < personAsks; asked += 1) {
-        const held = personQuestion(called.ask)
+        const held = personQuestion(product, called.ask)
         const receive = options.question
         const text =
           receive === undefined

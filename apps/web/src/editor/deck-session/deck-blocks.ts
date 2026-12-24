@@ -1,13 +1,13 @@
-import type * as doom from "@airdesign/doom"
+import { deckProduct, type Doom } from "@airdesign/doom"
 import { blocksOnDeck, loadBlocks, unloadedBlocks } from "@airdesign/taste/browser"
 import { useEffect, useState } from "react"
-import { designCopy } from "@/copy/design-copy"
+import { designFileCopy } from "@/copy/design-copy"
 import { useDoomSlice, type LiveView } from "@/lib/doom-slice"
 import { tellRefusal } from "./refusal-told"
 
-const named = new WeakMap<doom.Doom, readonly string[]>()
+const named = new WeakMap<Doom, readonly string[]>()
 
-function blocksOf(view: doom.Doom): readonly string[] {
+function blocksOf(view: Doom): readonly string[] {
   const held = named.get(view)
   if (held !== undefined) return held
   const names = blocksOnDeck(view)
@@ -15,9 +15,9 @@ function blocksOf(view: doom.Doom): readonly string[] {
   return names
 }
 
-const namesOf = (view: doom.Doom): string => blocksOf(view).join(" ")
+const namesOf = (view: Doom): string => blocksOf(view).join(" ")
 
-export const loadDeckBlocks = (view: doom.Doom): Promise<void> => loadBlocks(blocksOf(view))
+export const loadDeckBlocks = (view: Doom): Promise<void> => loadBlocks(blocksOf(view))
 
 export function useDeckBlocks(client: LiveView): { readonly loading: boolean; readonly held: () => boolean } {
   const names = useDoomSlice(client, namesOf)
@@ -57,7 +57,7 @@ export function useDeckBlocks(client: LiveView): { readonly loading: boolean; re
   const stuck = failed !== null && failed === missing
   const held = () => {
     if (unloadedBlocks(blocksOf(client.view())).length === 0) return false
-    tellRefusal(designCopy.themeBlocksFailed)
+    tellRefusal(designFileCopy[deckProduct(client.view())].blocksFailed)
     retry()
     return true
   }

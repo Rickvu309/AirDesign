@@ -1,6 +1,7 @@
 import { toast } from "@/components/ui/toast"
 import { ActionPill } from "@/components/ui/action-pill"
-import { blockCopy } from "@/copy/editor-copy"
+import { blockCopy, refusalFileCopy } from "@/copy/editor-copy"
+import type { Product } from "@airdesign/doom"
 
 const detachNotice = "block-detached"
 const shownFor = 6000
@@ -8,7 +9,7 @@ const shownFor = 6000
 export type DetachTell = {
   readonly show: (name: string, onUndo: () => void) => void
   readonly hide: () => void
-  readonly unlinked?: (name: string) => void
+  readonly unlinked?: (name: string, product: Product) => void
 }
 
 export const tellDetach: DetachTell = {
@@ -32,12 +33,12 @@ export const tellDetach: DetachTell = {
   hide() {
     toast.dismiss(detachNotice)
   },
-  unlinked(name) {
+  unlinked(name, product) {
     toast.custom(
       () => (
         <div className="flex justify-center">
           <div className="pointer-events-auto w-max max-w-full shrink-0">
-            <ActionPill text={blockCopy.unlinked(name)} />
+            <ActionPill text={refusalFileCopy[product].unlinked(name)} />
           </div>
         </div>
       ),

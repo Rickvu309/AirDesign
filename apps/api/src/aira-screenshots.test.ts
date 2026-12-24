@@ -85,9 +85,11 @@ it("sends a read's screenshot to the model, holds a screenshot's token ceiling a
   replay.play({ name: "turn.sse" })
   const turn = await ask(main, "POST", "/aira/turn", { deck, messages }, cookie, vietnam)
   expect(turn.status).toBe(200)
-  expect(replay.calls.at(-1)?.call).toMatchObject({ messages: airaMessages(deck, messages as readonly ModelMessage[]) })
+  expect(replay.calls.at(-1)?.call).toMatchObject({
+    messages: airaMessages(deck, "deck", messages as readonly ModelMessage[]),
+  })
   const words =
-    bytesOf(JSON.stringify(airaMessages(deck, messages as readonly ModelMessage[]))) -
+    bytesOf(JSON.stringify(airaMessages(deck, "deck", messages as readonly ModelMessage[]))) -
     data.length +
     screenshotTokenCeiling
   const input = bytesOf(airaSystem) + bytesOf(JSON.stringify(airaTools)) + words + 64

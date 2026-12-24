@@ -7,6 +7,8 @@ import { EditorIcon } from "@/components/ui/editor-icons"
 import type { LayoutChoice, ListedStart } from "@/editing/slide-layout"
 import type { LayoutPicture, LayoutPictureSource } from "./layout-pictures"
 import { composing } from "@/lib/composing"
+import { slideListCopy } from "@/copy/slide-list-copy"
+import { useOpenProduct } from "@/lib/open-product"
 
 const thumbWidth = 84
 
@@ -66,9 +68,10 @@ function LayoutThumb({ picture, iconsReady }: { readonly picture: LayoutPicture;
 }
 
 function Label(): ReactNode {
+  const product = useOpenProduct()
   return (
     <>
-      New slide
+      {slideListCopy[product].newSlide}
       <EditorIcon name="chev" size={13} tone="quiet" />
     </>
   )
@@ -102,6 +105,7 @@ export function NewSlideMenu({
   source?: LayoutPictureSource | undefined
   onChoose: (part: ListedStart) => void
 }) {
+  const product = useOpenProduct()
   const pictures = source?.pictures ?? null
   const warm = source?.warm
   const iconsReady = useIcons(pictures === null ? [] : slideStarts.flatMap((part) => iconNames(pictures[part].nodes)))
@@ -180,7 +184,7 @@ export function NewSlideMenu({
       <button
         type="button"
         className={triggerClass}
-        aria-label="Choose a layout for the new slide"
+        aria-label={slideListCopy[product].chooseLayout}
         aria-haspopup="menu"
         aria-expanded="false"
         data-new-slide-layouts
@@ -213,7 +217,7 @@ export function NewSlideMenu({
             <div
               ref={panel}
               role="menu"
-              aria-label="New slide"
+              aria-label={slideListCopy[product].newSlide}
               hidden
               tabIndex={-1}
               data-layout-menu=""

@@ -6,6 +6,7 @@ import { ExchangeView } from "@/aira/aira-reply"
 import { agentRunsCopy } from "@/copy/agent-runs-copy"
 import { airaCopy } from "@/copy/aira-copy"
 import { productCopy } from "@/copy/product-copy"
+import { openedAs } from "@/lib/testing/opened-as"
 
 function offered(end: AiraEnd, undoFailed: AiraExchange["undoFailed"]) {
   const exchange: AiraExchange = {
@@ -16,7 +17,10 @@ function offered(end: AiraEnd, undoFailed: AiraExchange["undoFailed"]) {
     ...(undoFailed === undefined ? {} : { undoFailed }),
   }
   return renderToStaticMarkup(
-    <ExchangeView exchange={exchange} resets={undefined} onUndo={() => undefined} onRetry={undefined} />,
+    openedAs(
+      "deck",
+      <ExchangeView exchange={exchange} resets={undefined} onUndo={() => undefined} onRetry={undefined} />,
+    ),
   )
 }
 

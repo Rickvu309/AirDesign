@@ -301,7 +301,7 @@ test("leaving a slide while typing keeps the typed words in its thumbnail every 
   stack,
 }) => {
   const opened = await openEditor(page, context, stack)
-  await page.getByRole("button", { name: slideListCopy.addSlide }).click()
+  await page.getByRole("button", { name: slideListCopy.deck.addSlide }).click()
   await page.locator("[data-slide-entry='1']").click()
   await page.keyboard.press("t")
   await clickSlide(page, 300, 700)
@@ -333,7 +333,7 @@ test("choosing another slide in the filmstrip ends the text session and removes 
   stack,
 }) => {
   const opened = await openEditor(page, context, stack)
-  await page.getByRole("button", { name: slideListCopy.addSlide }).click()
+  await page.getByRole("button", { name: slideListCopy.deck.addSlide }).click()
   await page.locator("[data-slide-entry='1']").click()
   await page.keyboard.press("t")
   await clickSlide(page, 300, 700)

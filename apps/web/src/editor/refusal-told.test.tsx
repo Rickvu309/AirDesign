@@ -28,7 +28,7 @@ for (const [name, value] of Object.entries({
 const { createRoot } = await import("react-dom/client")
 const { useDoomDeck } = await import("./deck-session/index")
 const { arranged } = await import("./canvas-gestures/index")
-const { refusalCopy } = await import("@/copy/editor-copy")
+const { refusalFileCopy } = await import("@/copy/editor-copy")
 
 afterAll(() => {
   vi.unstubAllGlobals()
@@ -100,8 +100,8 @@ it("tells the person when a paste would take the deck past its layer limit", asy
   arranged("copy", context)
   arranged("paste", context)
   expect(doom.countsOf(client.view()).elements).toBe(doom.countsOf(view).elements)
-  expect(told).toEqual([refusalCopy.layerLimit(doom.limits.elements)])
+  expect(told).toEqual([refusalFileCopy.deck.layerLimit(doom.limits.elements)])
   expect(client.push([{ node: holder, prop: "box", value: place(30) }]).ok).toBe(true)
-  expect(told).toEqual([refusalCopy.layerLimit(doom.limits.elements)])
+  expect(told).toEqual([refusalFileCopy.deck.layerLimit(doom.limits.elements)])
   await act(async () => close())
 })

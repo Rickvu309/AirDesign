@@ -3,7 +3,7 @@ import { writeFile } from "node:fs/promises"
 import { expect, type Page } from "@playwright/test"
 import { designCopy } from "../../apps/web/src/copy/design-copy"
 import { editorCopy } from "../../apps/web/src/copy/editor-copy"
-import { exportCopy } from "../../apps/web/src/copy/export-copy"
+import { exportCopy, exportFileCopy } from "../../apps/web/src/copy/export-copy"
 import { editorRoutes } from "../../apps/web/src/editor/shell/editor-routes"
 import { productCopy } from "../../apps/web/src/copy/product-copy"
 import { templateCopy } from "../../apps/web/src/copy/template-copy"
@@ -36,7 +36,7 @@ async function choose(page: Page, option: string): Promise<void> {
 
 async function deckOfSlides(page: Page, stack: Stack, opened: Opened, count: number): Promise<readonly string[]> {
   for (let made = 1; made < count; made += 1) {
-    await page.getByRole("button", { name: slideListCopy.addSlide }).click()
+    await page.getByRole("button", { name: slideListCopy.deck.addSlide }).click()
     await expect(page.locator("[data-slide-entry]")).toHaveCount(made + 1)
   }
   await expect.poll(async () => (await savedSlides(stack, opened)).length).toBe(count)
@@ -213,8 +213,8 @@ test("the current slide or a range prints only those slides, and a wrong range s
     .evaluate(async (popup) => {
       await Promise.all(popup.getAnimations().map((animation) => animation.finished))
     })
-  const first = dialog(page).getByRole("spinbutton", { name: exportCopy.from })
-  const last = dialog(page).getByRole("spinbutton", { name: exportCopy.to })
+  const first = dialog(page).getByRole("spinbutton", { name: exportFileCopy.deck.from })
+  const last = dialog(page).getByRole("spinbutton", { name: exportFileCopy.deck.to })
   const action = dialog(page).getByRole("button", { name: exportCopy.action })
   const actionBox = await action.boundingBox()
   for (const value of ["4", "", "0"]) {
@@ -222,7 +222,7 @@ test("the current slide or a range prints only those slides, and a wrong range s
     await expect(first).toHaveAttribute("aria-invalid", "true")
     await expect(first).toHaveCSS("box-shadow", "none")
     await expect(first).toHaveCSS("outline-style", "solid")
-    await expect(first).toHaveAccessibleDescription(exportCopy.rangeOf(3))
+    await expect(first).toHaveAccessibleDescription(exportFileCopy.deck.rangeOf(3))
     await expect(action).toBeDisabled()
     expect(await action.boundingBox()).toEqual(actionBox)
   }

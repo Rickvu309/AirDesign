@@ -19,7 +19,10 @@ const turnCharge = 1_904_000
 const counted = 2_000
 const countedHold = counted * 2_500 + airaMaxTokens * 10_000
 const bytesHold =
-  (bytesOf(airaSystem) + bytesOf(JSON.stringify(airaTools)) + bytesOf(JSON.stringify(airaMessages(deck, asked))) + 64) *
+  (bytesOf(airaSystem) +
+    bytesOf(JSON.stringify(airaTools)) +
+    bytesOf(JSON.stringify(airaMessages(deck, "deck", asked))) +
+    64) *
     2_500 +
   airaMaxTokens * 10_000
 const wednesday = Date.UTC(2026, 10, 11, 12)

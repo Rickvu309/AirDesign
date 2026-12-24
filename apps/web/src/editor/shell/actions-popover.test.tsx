@@ -1,5 +1,6 @@
 import { act, createElement } from "react"
 import { afterAll, expect, it, vi } from "vitest"
+import { openedAs } from "@/lib/testing/opened-as"
 
 const picked = vi.hoisted(() => ({ current: null as ((file: File) => void) | null }))
 
@@ -45,7 +46,9 @@ async function openPanel() {
   const root = createRoot(host)
   const run = { ...idleRun, icon: vi.fn(), picture: vi.fn(), exportAs: vi.fn() }
   const finish = vi.fn()
-  await act(async () => root.render(createElement(ActionsPanel, { run, finish, onFeedback: vi.fn() })))
+  await act(async () =>
+    root.render(openedAs("deck", createElement(ActionsPanel, { run, finish, onFeedback: vi.fn() }))),
+  )
   await act(async () => {
     await import("@airdesign/catalog/icon-search")
   })
@@ -331,16 +334,19 @@ it("opens Send feedback from the editor's Actions panel", async () => {
   try {
     await act(async () =>
       root.render(
-        createElement(EditorToolbar, {
-          deck: "deck-1",
-          tool: "move",
-          onTool: vi.fn(),
-          actionsOpen: true,
-          onActionsOpen,
-          run: { ...idleRun, icon: vi.fn(), picture: vi.fn(), exportAs: vi.fn() },
-          panel: "design",
-          onPanel: vi.fn(),
-        }),
+        openedAs(
+          "deck",
+          createElement(EditorToolbar, {
+            deck: "deck-1",
+            tool: "move",
+            onTool: vi.fn(),
+            actionsOpen: true,
+            onActionsOpen,
+            run: { ...idleRun, icon: vi.fn(), picture: vi.fn(), exportAs: vi.fn() },
+            panel: "design",
+            onPanel: vi.fn(),
+          }),
+        ),
       ),
     )
     const row = [...window.document.querySelectorAll<HTMLElement>("[role='option']")].find(

@@ -3,6 +3,7 @@ import { testTheme } from "@airdesign/doom/testing"
 import type { DoomDeck, Redoable } from "@airdesign/live"
 import { act } from "react"
 import { afterAll, afterEach, expect, it, vi } from "vitest"
+import { openedAs } from "@/lib/testing/opened-as"
 
 const module = "jsdom"
 const { JSDOM } = await import(module)
@@ -146,7 +147,7 @@ async function mount(deck: ReturnType<typeof deckOf>) {
       </DropdownMenu>
     )
   }
-  await act(async () => root.render(<Menu />))
+  await act(async () => root.render(openedAs("deck", <Menu />)))
   return () => document.body
 }
 
@@ -220,6 +221,9 @@ it("says when a run read another deck and wrote here, beside its undo, and nothi
   const marked = page().querySelector('[data-agent-run="claude"] [data-agent-run-read]')
   expect(marked?.textContent).toBe(agentRunRead(read))
   expect(marked?.textContent).toBe('Read "Board plan", then wrote here, where 3 other people can see it.')
+  expect(agentRunRead({ ...read, from: null })).toBe(
+    "Read other files earlier, then wrote here, where 3 other people can see it.",
+  )
   expect(action("claude", "undo")).not.toBeNull()
   expect(page().querySelector('[data-agent-run="aira"] [data-agent-run-read]')).toBeNull()
 })

@@ -4,6 +4,7 @@ import { slideListCopy } from "@/copy/slide-list-copy"
 import { SlideMenu } from "../slide-list/index"
 import type { EditorStrip } from "../slide-list/index"
 import type { GridMenu, useGridSlideActions } from "./use-grid-slide-actions"
+import { useOpenProduct } from "@/lib/open-product"
 
 export function GridSlideMenu({
   menu,
@@ -18,6 +19,7 @@ export function GridSlideMenu({
   readonly count: number
   readonly onOpen: (index: number) => void
 }) {
+  const product = useOpenProduct()
   return (
     <SlideMenu
       open
@@ -38,12 +40,12 @@ export function GridSlideMenu({
         <DropdownMenuItem
           key={side}
           disabled={actions.full}
-          aria-description={actions.full ? slideListCopy.slideLimit(limits.slides) : undefined}
+          aria-description={actions.full ? slideListCopy[product].slideLimit(limits.slides) : undefined}
           variant="editor"
           className="gap-5.5"
           onClick={() => actions.add(menu.index, side)}
         >
-          {side === "same" ? slideListCopy.addAfterMenu : slideListCopy.addBelowMenu}
+          {side === "same" ? slideListCopy[product].addAfterMenu : slideListCopy[product].addBelowMenu}
         </DropdownMenuItem>
       ))}
       <DropdownMenuItem
@@ -52,7 +54,7 @@ export function GridSlideMenu({
         className="gap-5.5"
         onClick={actions.moveBelow}
       >
-        {slideListCopy.moveBelowMenu}
+        {slideListCopy[product].moveBelowMenu}
       </DropdownMenuItem>
     </SlideMenu>
   )

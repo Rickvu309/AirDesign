@@ -139,7 +139,7 @@ it("offers a retry when the deck cannot be reached, and opens the deck on retry"
     },
   }
   await act(async () => root.render(<DeckView shown={{ deck: id }} remote={flaky} shell={card} />))
-  expect(find("h1").textContent).toBe("Unable to open this deck")
+  expect(find("h1").textContent).toBe("Unable to open this file")
   expect(host.querySelector('[aria-busy="true"]')).toBeNull()
   reachable = true
   const retry = [...host.querySelectorAll("button")].find((each) => each.textContent === "Try again")

@@ -1,5 +1,5 @@
 import { pngName, type ExportFormat } from "@airdesign/catalog"
-import type * as doom from "@airdesign/doom"
+import * as doom from "@airdesign/doom"
 import { fellBackFonts, retryFallenFonts } from "@airdesign/render"
 import { gestureFor } from "@/lib/gestures"
 import { useEffect, useRef, useState } from "react"
@@ -67,7 +67,11 @@ function useFlowState(target: ExportTarget, start: ExportStart | undefined) {
     const stop = new AbortController()
     saving.current = stop
     const count = target.slides.length
-    const named = slides.map((id) => ({ id, name: pngName(target.name, target.slides.indexOf(id) + 1, count) }))
+    const product = doom.deckProduct(view)
+    const named = slides.map((id) => ({
+      id,
+      name: pngName(target.name, product, target.slides.indexOf(id) + 1, count),
+    }))
     try {
       const made = await slidePngs(view, named, target.assetUrl, stop.signal)
       if (stop.signal.aborted) return
@@ -75,7 +79,7 @@ function useFlowState(target: ExportTarget, start: ExportStart | undefined) {
         fail(run, made)
         return
       }
-      const saved = await pngDownload(target.name, made)
+      const saved = await pngDownload(target.name, product, made)
       if (stop.signal.aborted || !ready(run)) return
       saveFile(saved)
       printed(run, fellBackFonts(document, view, slides).length > 0)

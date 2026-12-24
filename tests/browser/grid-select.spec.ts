@@ -1,6 +1,7 @@
 import { expect, type Page } from "@playwright/test"
 import { shortcutCopy } from "../../apps/web/src/copy/shortcut-copy.ts"
 import { slideListCopy } from "../../apps/web/src/copy/slide-list-copy.ts"
+import { slideViewCopy } from "../../apps/web/src/copy/slide-view-copy.ts"
 import { test } from "./api-stack"
 import { covers } from "./gesture"
 import {
@@ -39,31 +40,31 @@ test("a click picks one slide, Shift-click a range and Ctrl or Cmd-click toggles
   await expect(chip(page)).toHaveCount(0)
   expect(await selectedNumbers(page)).toEqual([2])
   await entry(page, 4).click({ modifiers: ["ControlOrMeta"] })
-  await expect(chip(page)).toHaveText(slideListCopy.selected(2))
-  await expect(entry(page, 2)).toHaveAccessibleName(slideListCopy.selectedName(2, 6))
-  await expect(entry(page, 4)).toHaveAccessibleName(slideListCopy.selectedName(4, 6))
-  await expect(entry(page, 3)).toHaveAccessibleName(slideListCopy.slideName(3, 6))
+  await expect(chip(page)).toHaveText(slideListCopy.deck.selected(2))
+  await expect(entry(page, 2)).toHaveAccessibleName(slideListCopy.deck.selectedName(2, 6))
+  await expect(entry(page, 4)).toHaveAccessibleName(slideListCopy.deck.selectedName(4, 6))
+  await expect(entry(page, 3)).toHaveAccessibleName(slideViewCopy.deck.slideName(3, 6))
   await entry(page, 4).click({ modifiers: ["ControlOrMeta"] })
-  await expect(chip(page)).toHaveText(slideListCopy.selected(1))
-  await expect(entry(page, 4)).toHaveAccessibleName(slideListCopy.slideName(4, 6))
+  await expect(chip(page)).toHaveText(slideListCopy.deck.selected(1))
+  await expect(entry(page, 4)).toHaveAccessibleName(slideViewCopy.deck.slideName(4, 6))
   await expect(entry(page, 2)).toHaveAttribute("aria-current", "true")
   await entry(page, 4).click({ modifiers: ["ControlOrMeta"] })
   await entry(page, 6).click({ modifiers: [shift] })
-  await expect(chip(page)).toHaveText(slideListCopy.selected(3))
-  await expect(said(page)).toHaveText(slideListCopy.selected(3))
+  await expect(chip(page)).toHaveText(slideListCopy.deck.selected(3))
+  await expect(said(page)).toHaveText(slideListCopy.deck.selected(3))
   expect(await selectedNumbers(page)).toEqual([4, 5, 6])
-  await expect(entry(page, 5)).toHaveAccessibleName(slideListCopy.selectedName(5, 6))
-  await expect(entry(page, 2)).toHaveAccessibleName(slideListCopy.slideName(2, 6))
+  await expect(entry(page, 5)).toHaveAccessibleName(slideListCopy.deck.selectedName(5, 6))
+  await expect(entry(page, 2)).toHaveAccessibleName(slideViewCopy.deck.slideName(2, 6))
   await page.keyboard.press("Escape")
   await expect(chip(page)).toHaveCount(0)
-  await expect(said(page)).toHaveText(slideListCopy.nothingSelected)
+  await expect(said(page)).toHaveText(slideListCopy.deck.nothingSelected)
   expect(await selectedNumbers(page)).toEqual([])
   await page.keyboard.press("ControlOrMeta+a")
-  await expect(chip(page)).toHaveText(slideListCopy.selected(6))
-  await expect(said(page)).toHaveText(slideListCopy.selected(6))
+  await expect(chip(page)).toHaveText(slideListCopy.deck.selected(6))
+  await expect(said(page)).toHaveText(slideListCopy.deck.selected(6))
   await viewport(page).click({ position: { x: 10, y: 10 } })
   await expect(chip(page)).toHaveCount(0)
-  await expect(said(page)).toHaveText(slideListCopy.nothingSelected)
+  await expect(said(page)).toHaveText(slideListCopy.deck.nothingSelected)
   expect(await selectedNumbers(page)).toEqual([])
 })
 
@@ -94,7 +95,7 @@ test("arrow keys move focus and the current slide, Up and Down by where slides s
   await page.keyboard.press("Shift+ArrowLeft")
   await page.keyboard.press("Shift+ArrowLeft")
   await current(page, 3)
-  await expect(chip(page)).toHaveText(slideListCopy.selected(3))
+  await expect(chip(page)).toHaveText(slideListCopy.deck.selected(3))
   expect(await selectedNumbers(page)).toEqual([3, 4, 5])
   await expect(entries(page).and(page.locator('[tabindex="0"]'))).toHaveCount(1)
   await expect(entry(page, 3)).toHaveAttribute("tabindex", "0")
@@ -149,7 +150,7 @@ for (const list of [false, true]) {
     stack,
   }) => {
     await openGroups(page, context, stack, [4, 3])
-    if (list) await page.getByRole("button", { name: slideListCopy.slidesView }).click()
+    if (list) await page.getByRole("button", { name: slideViewCopy.deck.slidesView }).click()
     const slide = (number: number) => page.locator(`[data-slide-entry="${String(number)}"]`)
     const picked = () =>
       page

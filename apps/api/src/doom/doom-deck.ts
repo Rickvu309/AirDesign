@@ -133,6 +133,14 @@ function editRefusal(refused: doom.Refusal) {
   return { ok: false, refusal: "edit", ...refused } as const
 }
 
+export async function productFor(db: Sql, deck: DeckId, email: string): Promise<doom.Product> {
+  const { rows } = await db.query<{ product: doom.Product }>(
+    "select product from deck.doom where id = $1 and deck.deck_role(id, $2) is not null",
+    [deck, email],
+  )
+  return rows[0]?.product ?? "deck"
+}
+
 async function readStored(db: Sql, deck: DeckId, email: string): Promise<Stored | undefined> {
   return (await db.query<Stored>(headSql, [deck, email])).rows[0]
 }

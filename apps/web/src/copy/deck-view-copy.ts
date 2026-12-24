@@ -1,3 +1,4 @@
+import type { Product } from "@airdesign/doom"
 import { shortcutCopy } from "./shortcut-copy.ts"
 
 const { ArrowLeft, ArrowRight, Home, End, Escape, Enter } = shortcutCopy.keyNames
@@ -5,12 +6,9 @@ const { ArrowLeft, ArrowRight, Home, End, Escape, Enter } = shortcutCopy.keyName
 export const deckViewCopy = {
   openInAirDesign: "Open in AirDesign",
   outdated: "This view is out of date",
-  opening: "Opening deck",
-  back: "Back to decks",
-  noDeck: "No deck to show yet",
-  slide: "Slide preview",
-  previousSlide: "Previous slide",
-  nextSlide: "Next slide",
+  opening: "Opening file",
+  back: "Back to files",
+  noDeck: "No file to show yet",
   counter: (at: number, count: number) => `${String(at)} / ${String(count)}`,
   fullscreen: "Fullscreen",
   look: "View",
@@ -29,3 +27,8 @@ export const deckViewCopy = {
     open: Enter,
   },
 } as const
+
+export const emptyDeckViewCopy = {
+  deck: "No deck to show yet",
+  page: "This file has no pages to show.",
+} as const satisfies Readonly<Record<Product, string>>

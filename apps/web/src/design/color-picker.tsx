@@ -2,7 +2,7 @@ import type * as doom from "@airdesign/doom"
 import { useState, type KeyboardEvent, type ReactElement, type ReactNode } from "react"
 import { Button } from "@/components/ui/button"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { colorCopy } from "@/copy/color-copy"
+import { colorCopy, colorFileCopy } from "@/copy/color-copy"
 import { productCopy } from "@/copy/product-copy"
 import {
   deckChoices,
@@ -17,6 +17,7 @@ import {
 import { CustomColor } from "@/design/custom-color"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { cn } from "@/lib/class-names"
+import { useOpenProduct } from "@/lib/open-product"
 
 const lightest = 0xe0
 const columns = 6
@@ -180,6 +181,7 @@ export function PickerBody({
   onBack?: () => void
   onClose?: () => void
 }) {
+  const product = useOpenProduct()
   const [moreOthers, setMoreOthers] = useState(false)
   const [moreTints, setMoreTints] = useState(false)
   const swatch = (color: doom.Color) => {
@@ -242,8 +244,13 @@ export function PickerBody({
             </div>
           ) : null}
           <div className={cn("flex flex-col gap-2", templateShown ? "border-t border-foreground/10 pt-3" : null)}>
-            <span className="text-[length:var(--type-caption)] text-quiet">{colorCopy.others}</span>
-            <div role="group" aria-label={colorCopy.others} className="grid grid-cols-6 gap-2" onKeyDown={moveFocus}>
+            <span className="text-[length:var(--type-caption)] text-quiet">{colorFileCopy[product].others}</span>
+            <div
+              role="group"
+              aria-label={colorFileCopy[product].others}
+              className="grid grid-cols-6 gap-2"
+              onKeyDown={moveFocus}
+            >
               <Button
                 type="button"
                 variant="picker-swatch"

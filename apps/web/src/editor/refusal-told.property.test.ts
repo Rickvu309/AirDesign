@@ -2,7 +2,7 @@ import fc from "fast-check"
 import * as doom from "@airdesign/doom"
 import { createDoomDeck, memoryDoomRemote, memoryStorage } from "@airdesign/live"
 import { expect, it, vi } from "vitest"
-import { refusalCopy } from "@/copy/editor-copy"
+import { refusalCopy, refusalFileCopy } from "@/copy/editor-copy"
 import { slideListCopy } from "@/copy/slide-list-copy"
 import { deleteSlides } from "./deck-session/index"
 
@@ -73,10 +73,10 @@ const step: fc.Arbitrary<Step> = fc.oneof(
 )
 
 const expected: Partial<Record<Step["kind"], string>> = {
-  overflow: refusalCopy.layerLimit(doom.limits.elements),
+  overflow: refusalFileCopy.deck.layerLimit(doom.limits.elements),
   cycle: refusalCopy.cycle,
-  "last-slide": slideListCopy.lastSlide,
-  stale: refusalCopy.stale,
+  "last-slide": slideListCopy.deck.lastSlide,
+  stale: refusalFileCopy.deck.stale,
 }
 
 let minted = 0

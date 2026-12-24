@@ -368,7 +368,11 @@ function opened(edit: doom.Edit, runEdited: boolean) {
   }
 }
 
-const blank = doom.doomFromTree({ theme: doom.deckOf(sampleDeck.doom).theme, slides: [{ children: [] }] }).edit
+const blank = doom.doomFromTree({
+  name: "Quarterly plan",
+  theme: doom.deckOf(sampleDeck.doom).theme,
+  slides: [{ children: [] }],
+}).edit
 
 export function EditorSample({
   start,

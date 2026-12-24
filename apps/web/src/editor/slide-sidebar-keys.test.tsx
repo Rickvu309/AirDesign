@@ -3,6 +3,7 @@ import { afterAll, expect, it, vi } from "vitest"
 import { nodeId } from "@airdesign/doom"
 import type { SlideStrip } from "./slide-list/index"
 import { stillDeck } from "./testing/doom-fixtures"
+import { openedAs } from "@/lib/testing/opened-as"
 
 const module = "jsdom"
 const { JSDOM } = await import(module)
@@ -38,7 +39,7 @@ const strip: SlideStrip = {
 
 it("says nothing about a move when the slide list cannot move slides", async () => {
   const root = createRoot(window.document.querySelector("div")!)
-  await act(async () => root.render(<SlideSidebar title="Deck" strip={strip} />))
+  await act(async () => root.render(openedAs("deck", <SlideSidebar title="Deck" strip={strip} />)))
   const slide = window.document.querySelector<HTMLElement>('[data-slide-entry="2"]')!
   slide.focus()
   for (const code of ["BracketLeft", "BracketRight"])

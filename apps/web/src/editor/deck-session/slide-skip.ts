@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { slideListCopy } from "@/copy/slide-list-copy"
+import { slideSkipCopy } from "@/copy/slide-list-copy"
 
 export function skipWrites(
   view: doom.Doom,
@@ -16,5 +16,5 @@ export function skipWrites(
 }
 
 export function skipSaid(skipping: boolean, count: number, number: number): string {
-  return skipping ? slideListCopy.skippedInPresent(count, number) : slideListCopy.shownInPresent(count, number)
+  return skipping ? slideSkipCopy.skippedInPresent(count, number) : slideSkipCopy.shownInPresent(count, number)
 }

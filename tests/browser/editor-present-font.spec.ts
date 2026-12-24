@@ -13,7 +13,7 @@ test("a painted slide stays painted while a font another slide asks for is held,
 }) => {
   covers("present", "show-next", "show-stop")
   const opened = await openEditor(page, context, stack)
-  await page.getByRole("button", { name: slideListCopy.addSlide }).click()
+  await page.getByRole("button", { name: slideListCopy.deck.addSlide }).click()
   await expect(page.locator("[data-slide-entry]")).toHaveCount(2)
   await expect.poll(async () => (await savedSlides(stack, opened)).length).toBe(2)
   const [first, second] = await savedSlides(stack, opened)
@@ -82,7 +82,7 @@ type Stack = Parameters<typeof openEditor>[2]
 async function openHeldThreeSlideShow(page: Page, context: BrowserContext, stack: Stack) {
   const opened = await openEditor(page, context, stack)
   for (const count of [2, 3]) {
-    await page.getByRole("button", { name: slideListCopy.addSlide }).click()
+    await page.getByRole("button", { name: slideListCopy.deck.addSlide }).click()
     await expect(page.locator("[data-slide-entry]")).toHaveCount(count)
   }
   await expect.poll(async () => (await savedSlides(stack, opened)).length).toBe(3)

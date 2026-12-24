@@ -3,7 +3,8 @@ import { Fragment } from "react"
 import { Button } from "@/components/ui/button"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { EditorIcon } from "@/components/ui/editor-icons"
-import { designCopy } from "@/copy/design-copy"
+import { designCopy, designFileCopy } from "@/copy/design-copy"
+import { useOpenProduct } from "@/lib/open-product"
 
 const { ownValues } = designCopy
 
@@ -20,6 +21,7 @@ export function OwnValues(props: {
   readonly disabled: boolean
   readonly onClear: () => void
 }) {
+  const product = useOpenProduct()
   const { values } = props
   if (values === undefined) return null
   return (
@@ -35,7 +37,7 @@ export function OwnValues(props: {
                 type="button"
                 variant="ghost"
                 size="icon-xs"
-                aria-label={ownValues.show}
+                aria-label={designFileCopy[product].showOwnValues}
                 className="group/own shrink-0"
               />
             }
@@ -50,7 +52,7 @@ export function OwnValues(props: {
           variant="ghost"
           size="panel-caption"
           disabled={props.disabled}
-          aria-label={ownValues.clearLabel}
+          aria-label={designFileCopy[product].clearOwnValues}
           className="-mr-1.5 shrink-0"
           onClick={props.onClear}
         >

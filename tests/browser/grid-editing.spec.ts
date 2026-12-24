@@ -1,7 +1,8 @@
 import { expect, type Locator, type Page } from "@playwright/test"
-import { designCopy } from "../../apps/web/src/copy/design-copy"
+import { designFileCopy } from "../../apps/web/src/copy/design-copy"
 import { editorCopy } from "../../apps/web/src/copy/editor-copy"
 import { slideListCopy } from "../../apps/web/src/copy/slide-list-copy"
+import { slideViewCopy } from "../../apps/web/src/copy/slide-view-copy"
 import { test } from "./api-stack"
 import { clickSlide, landNodes, landProps, openEditor, savedNode, savedSlides, type Opened } from "./editor-deck"
 import { covers } from "./gesture"
@@ -18,7 +19,7 @@ const editor = (page: Page) => page.locator("[data-text-editor]")
 async function twoSlides(page: Page, context: Parameters<typeof openEditor>[1], stack: Stack) {
   const opened = await openEditor(page, context, stack)
   await landNodes(stack, opened, [{ id: "t:1", type: "shape", parent: opened.slide, props: layer("Hello grid") }])
-  await page.getByRole("button", { name: slideListCopy.addSlide }).click()
+  await page.getByRole("button", { name: slideListCopy.deck.addSlide }).click()
   await expect(page.locator("[data-slide-entry]")).toHaveCount(2)
   await openGrid(page)
   await expect(entry(page, 2)).toHaveAttribute("aria-current", "true")
@@ -97,10 +98,10 @@ test("a double click places a caret, formatting saves, and Escape steps back to 
   await expect(live(page)).toHaveCount(0)
   await expect(entry(page, 1)).toBeFocused()
   await expect(entry(page, 1)).toHaveAttribute("data-selected", "true")
-  await expect(said(page)).toHaveText(slideListCopy.selected(1))
+  await expect(said(page)).toHaveText(slideListCopy.deck.selected(1))
   await page.keyboard.press("Escape")
-  await expect(page.getByRole("group", { name: slideListCopy.listName, exact: true })).toBeFocused()
-  await expect(said(page)).toHaveText(slideListCopy.nothingSelected)
+  await expect(page.getByRole("group", { name: slideViewCopy.deck.listName, exact: true })).toBeFocused()
+  await expect(said(page)).toHaveText(slideListCopy.deck.nothingSelected)
   await expect(page.locator("[data-editor-grid] [data-selected]")).toHaveCount(0)
   await page.keyboard.press("ControlOrMeta+Shift+z")
   await expect.poll(async () => (await textOf(stack, opened))?.chars).toBe("Typed in Grid")
@@ -124,10 +125,10 @@ test("a blank press picks the slide, the Design panel follows, and leaving Grid 
   await expect(entry(page, 1)).toHaveAttribute("data-selected", "true")
   await expect(entry(page, 1)).toBeFocused()
   await expect(page.locator("[data-design-element]")).toHaveCount(0)
-  await expect(page.locator("[data-design-head]")).toHaveText(designCopy.slide(1))
+  await expect(page.locator("[data-design-head]")).toHaveText(designFileCopy.deck.slide(1))
   await node(page).click()
   await expect(page.locator("[data-design-element]")).toBeVisible()
-  await page.getByRole("button", { name: slideListCopy.slidesView }).click()
+  await page.getByRole("button", { name: slideViewCopy.deck.slidesView }).click()
   await expect(page.locator("[data-editor-canvas] [data-selection-outline]")).toHaveCount(1)
   await openGrid(page)
   await expect(live(page).locator("[data-selection-outline]")).toHaveCount(1)

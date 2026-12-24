@@ -82,12 +82,43 @@ describe("the server exports a deck when an agent asks", () => {
     const { file, bytes } = await exported("png")
     expect(file).toBe("Q3 Board.zip")
     const entries = unzipSync(bytes)
-    expect(Object.keys(entries).sort()).toEqual([1, 2, 3, 4, 5].map((number) => pngName("Q3: Board", number, 5)))
+    expect(Object.keys(entries).sort()).toEqual(
+      [1, 2, 3, 4, 5].map((number) => pngName("Q3: Board", "deck", number, 5)),
+    )
     const { w, h } = pngSize(doom.deckOf(made.doom).size)
     for (const png of Object.values(entries)) {
       const { format, width, height } = await sharp(png).metadata()
       expect([format, width, height]).toEqual(["png", w, h])
     }
+  }, 60_000)
+
+  it("names a page file's zip and PNGs with its own word when its name holds nothing a file name can", async () => {
+    const [file, slide] = [doom.nodeId("n:1"), slides[0]!]
+    const paged = doom.applyEdit(doom.emptyDoom, {
+      ...made.edit,
+      rev: doom.rev(1),
+      writes: [
+        ...made.edit.writes.filter(({ prop, node }) => !(prop === "name" && node === file)),
+        { node: file, prop: "name", value: "???" },
+        { node: file, prop: "product", value: "page" },
+      ],
+    } as doom.Edit & { readonly rev: doom.Rev })
+    if (doom.isRefusal(paged)) throw new Error(JSON.stringify(paged))
+    const names = async (format: "pdf" | "png" | "pptx") => {
+      const answer = await pictures.exportDeck({
+        account: "one@example.com",
+        fold: paged,
+        format,
+        slides: [slide],
+        sources,
+      })
+      return "file" in answer ? answer.file : answer
+    }
+    expect([await names("pdf"), await names("png"), await names("pptx")]).toEqual([
+      "Blank page.pdf",
+      "Blank page 1.png",
+      "Blank page.pptx",
+    ])
   }, 60_000)
 
   it("gives one slide as its own PNG, numbered as the deck numbers it", async () => {

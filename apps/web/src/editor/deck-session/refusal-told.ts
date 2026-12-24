@@ -3,31 +3,32 @@ import type { DoomDeck } from "@airdesign/live"
 import { blocksOnDeck, loadBlocks, unloadedBlocks } from "@airdesign/taste/browser"
 import { toast } from "@/components/ui/toast"
 import { designCopy } from "@/copy/design-copy"
-import { refusalCopy } from "@/copy/editor-copy"
+import { refusalCopy, refusalFileCopy } from "@/copy/editor-copy"
 import { slideListCopy } from "@/copy/slide-list-copy"
 import { blockName, detachedBlocks, unlinkedBlocks } from "./block-link"
 import { tellDetach, type DetachTell } from "./detach-told"
 
 export function refusalText(view: doom.Doom, refusal: doom.Refusal): string {
+  const product = doom.deckProduct(view)
   if (refusal.expect?.code === "content-room" && refusal.node !== undefined)
     return refusalCopy.contentRoom(blockName(view, refusal.node))
   switch (refusal.refused) {
     case "limit":
       if (refusal.field === "account") return refusalCopy.accountFull
-      if (refusal.field === "size") return refusalCopy.sizeFull
+      if (refusal.field === "size") return refusalFileCopy[product].sizeFull
       if (refusal.expect?.code === "text-paragraphs") return refusalCopy.textTooLong(refusal.expect.max, "paragraphs")
       if (refusal.expect?.code === "text-spans") return refusalCopy.textTooLong(refusal.expect.max, "changes of style")
       if (refusal.expect?.code === "layer-depth") return refusalCopy.nestedTooDeep(refusal.expect.max)
       if (refusal.node !== undefined) return refusalCopy.tooLarge
       return doom.slidesOf(view).length >= doom.limits.slides
-        ? slideListCopy.slideLimit(doom.limits.slides)
-        : refusalCopy.layerLimit(doom.limits.elements)
+        ? slideListCopy[product].slideLimit(doom.limits.slides)
+        : refusalFileCopy[product].layerLimit(doom.limits.elements)
     case "last-slide":
-      return slideListCopy.lastSlide
+      return slideListCopy[product].lastSlide
     case "cycle":
       return refusalCopy.cycle
     case "stale":
-      return refusalCopy.stale
+      return refusalFileCopy[product].stale
     default:
       return refusalCopy.refused
   }
@@ -65,7 +66,7 @@ export function toldDeck(
     if (!turned.ok && turned.reason === "refused") told(turned.refused)
     if (!turned.ok && turned.reason === "changed") tell(changed)
     const [name] = turned.ok ? unlinkedBlocks(before, deck.view()) : []
-    if (name !== undefined) detach.unlinked?.(name)
+    if (name !== undefined) detach.unlinked?.(name, doom.deckProduct(before))
     if (turned.ok) turnedFrom(wrapped, { before, once: turned.once })
     return turned
   }

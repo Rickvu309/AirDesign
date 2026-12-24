@@ -62,6 +62,7 @@ it("continues the same exchange with the first unfinished row and preserves comp
   )
   const restored = restoredChat(savedChat(chat, { id: "chat-1", started: 1, updated: 2 }))
   const done = await resumeAira(restored, {
+    product: "deck",
     signal: new AbortController().signal,
     fetch: link.send,
     show: () => undefined,
@@ -94,11 +95,7 @@ it("preserves a full-length request when the chat has only its visible history a
   const link = scripted([{ lines: [ended([{ type: "text", text: "Done" }])] }, { status: 502, body: {} }], [])
   await resumeAira(
     { ...chat, exchanges: [{ ...working, asked, end: "overloaded" }] },
-    {
-      signal: new AbortController().signal,
-      fetch: link.send,
-      show: () => undefined,
-    },
+    { product: "deck", signal: new AbortController().signal, fetch: link.send, show: () => undefined },
   )
   expect(readTurn(link.sent[0]?.body).ok).toBe(true)
   expect(link.turnsSent()[0]?.[0]).toEqual({ role: "user", content: asked })
@@ -115,7 +112,7 @@ it("resumes a file-only request without model history and retains its selection"
   }
   await resumeAira(
     { ...chat, exchanges: [exchange] },
-    { signal: new AbortController().signal, fetch: link.send, show: () => undefined },
+    { product: "deck", signal: new AbortController().signal, fetch: link.send, show: () => undefined },
   )
   expect(readTurn(link.sent[0]?.body).ok).toBe(true)
   expect(link.turnsSent()[0]?.[0]).toMatchObject({

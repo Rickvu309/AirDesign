@@ -178,13 +178,14 @@ async function paint(job: PaintJob): Promise<Made> {
 type Built = {
   readonly fold: doom.Doom
   readonly deck: string
+  readonly product: doom.Product
   readonly slides: readonly PptxSlide[]
   readonly pdf: Pick<PdfInput, "title" | "slides" | "link">
   readonly numbers: readonly number[]
   readonly count: number
 }
 
-async function pngFile({ fold, deck, pdf, numbers, count }: Built): Promise<Made> {
+async function pngFile({ fold, deck, product, pdf, numbers, count }: Built): Promise<Made> {
   const { size } = doom.deckOf(fold)
   const { w, h } = pngSize(size)
   const pngs = await drawn(
@@ -193,18 +194,21 @@ async function pngFile({ fold, deck, pdf, numbers, count }: Built): Promise<Made
     createCanvas(w, h),
     (canvas) => new Uint8Array(canvas.toBuffer("image/png")),
   )
-  const named = pngs.map((bytes, at) => ({ name: pngName(deck, numbers[at] ?? at + 1, count), bytes }))
+  const named = pngs.map((bytes, at) => ({ name: pngName(deck, product, numbers[at] ?? at + 1, count), bytes }))
   const [only] = named
   if (only !== undefined && named.length === 1) return { file: only.name, bytes: only.bytes }
   const zipped = zipSync(Object.fromEntries(named.map(({ name, bytes }) => [name, [bytes, { level: 0 }]])))
-  return { file: `${exportBaseName(deck)}.zip`, bytes: zipped }
+  return { file: `${exportBaseName(deck, product)}.zip`, bytes: zipped }
 }
 
 const files: Readonly<Record<ExportFormat, (built: Built) => Promise<Made>>> = {
-  pdf: async ({ fold, deck, pdf }) => ({ file: `${exportBaseName(deck)}.pdf`, bytes: await pdfOf(fold, pdf) }),
+  pdf: async ({ fold, deck, product, pdf }) => ({
+    file: `${exportBaseName(deck, product)}.pdf`,
+    bytes: await pdfOf(fold, pdf),
+  }),
   png: pngFile,
-  pptx: async ({ fold, deck, slides }) => ({
-    file: `${exportBaseName(deck)}.pptx`,
+  pptx: async ({ fold, deck, product, slides }) => ({
+    file: `${exportBaseName(deck, product)}.pptx`,
     bytes: await (await import("./picture-pptx.js")).pptxOf(fold, slides, asset),
   }),
 }
@@ -215,6 +219,7 @@ async function exported(job: ExportJob): Promise<Made> {
   const nodes = await resolved(fold, slides)
   if (nodes === "fonts") return { failure: "fonts" }
   const deck = doom.deckName(fold)
+  const product = doom.deckProduct(fold)
   const all = doom.slidesOf(fold).map(({ id }) => id)
   const numbers = slides.map((slide) => all.indexOf(slide) + 1)
   const painted = slides.map((id, at) => ({
@@ -223,11 +228,11 @@ async function exported(job: ExportJob): Promise<Made> {
     background: doom.slideBackground(fold, id),
   }))
   const pdf = {
-    title: exportBaseName(deck),
+    title: exportBaseName(deck, product),
     slides: painted.map((slide, at) => ({ ...slide, name: fold.nodes.get(slide.id)?.name || String(numbers[at]) })),
     link: (node: string) => doom.propOf(fold.nodes.get(node as doom.NodeId), "link"),
   }
-  return files[job.format]({ fold, deck, slides: painted, pdf, numbers, count: all.length })
+  return files[job.format]({ fold, deck, product, slides: painted, pdf, numbers, count: all.length })
 }
 
 const sheetLook = { area: 90_000, columns: 5, gap: 24, band: 36, numbers: 22, qualities: [80, 65, 50] } as const

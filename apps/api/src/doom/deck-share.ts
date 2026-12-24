@@ -13,7 +13,11 @@ import { type DeckRole, deckRole } from "./deck-access.js"
 
 export type Person = { readonly name: string; readonly handle: string }
 export type PeopleOf = (emails: readonly string[]) => Promise<ReadonlyMap<string, Person>>
-type Invite = { readonly kind: "deck" | "template"; readonly id: string; readonly by: string; readonly name: string }
+type Invite = ({ readonly kind: "deck"; readonly product: Product } | { readonly kind: "template" }) & {
+  readonly id: string
+  readonly by: string
+  readonly name: string
+}
 
 export type Tell = {
   readonly caps: InviteMails
@@ -71,7 +75,7 @@ type Refused = { readonly ok: false; readonly refusal: "deck" | "owner" | "field
 
 const refused = (refusal: Refused["refusal"]): Refused => ({ ok: false, refusal })
 
-const headSql = "select owner, name, link_access, link_role, present_token from deck.doom where id = $1"
+const headSql = "select owner, name, product, link_access, link_role, present_token from deck.doom where id = $1"
 const sharesSql = "select email, role, invited_at from deck.deck_share where deck_id = $1 order by invited_at, email"
 const shareSql = `
 insert into deck.deck_share (deck_id, email, role)
@@ -91,6 +95,7 @@ limit 200`
 type Head = {
   readonly owner: string
   readonly name: string
+  readonly product: Product
   readonly link_access: "restricted" | "everyone"
   readonly link_role: Invitee
   readonly present_token: string | null
@@ -151,7 +156,8 @@ export async function shareDeck(
   const answer = await deckPeople(db, parsed, email, people)
   if (!row.fresh || !answer.ok) return answer
   const by = (await people([email])).get(email)?.name ?? ""
-  const sent = await inviteOnce(db, email, parsed.email, { kind: "deck", id: parsed.deck, by, name: head.name }, tell)
+  const invite = { kind: "deck", product: head.product, id: parsed.deck, by, name: head.name } as const
+  const sent = await inviteOnce(db, email, parsed.email, invite, tell)
   return { ...answer, ...sent }
 }
 

@@ -1,6 +1,6 @@
 import { expect, type Page } from "@playwright/test"
 import { zoomCopy } from "../../apps/web/src/copy/product-copy.ts"
-import { slideListCopy } from "../../apps/web/src/copy/slide-list-copy.ts"
+import { slideViewCopy } from "../../apps/web/src/copy/slide-view-copy.ts"
 import { test } from "./api-stack"
 import { boxOf, entry, openGrid, openGroups, readout, viewport, wheelAt, zoomTo } from "./grid-deck"
 
@@ -33,7 +33,7 @@ test("pan and zoom are kept for the deck through Slides view and a reload, and a
   await expect.poll(() => kept(page, opened.deck)).not.toBeNull()
   const before = await boxOf(entry(page, 1))
   const percent = await readout(page).textContent()
-  await page.getByRole("button", { name: slideListCopy.slidesView }).click()
+  await page.getByRole("button", { name: slideViewCopy.deck.slidesView }).click()
   await expect(viewport(page)).toHaveCount(0)
   await openGrid(page)
   expect(await boxOf(entry(page, 1))).toEqual(before)
@@ -72,7 +72,7 @@ test("a kept camera on a slide deleted in Slides view reopens on a slide that is
   await openGroups(page, context, stack, [4, 3])
   await entry(page, 7).click()
   await zoomTo(page, 200)
-  await page.getByRole("button", { name: slideListCopy.slidesView }).click()
+  await page.getByRole("button", { name: slideViewCopy.deck.slidesView }).click()
   const seven = page.locator('[data-slide-entry="7"]')
   await expect(seven).toBeFocused()
   await page.keyboard.press("Delete")

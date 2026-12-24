@@ -140,6 +140,7 @@ function loop() {
   }
   let mint = 0
   const first = askAira(airaChat(deck), "Retitle", {
+    product: "deck",
     signal: stopping.signal,
     fetch: send,
     mint: () => `ask-${String((mint += 1))}`,
@@ -170,6 +171,7 @@ function loop() {
       seen.retried = action === "Retry"
       seen.held = hasRun(seen.first)
       const options = {
+        product: "deck" as const,
         signal: new AbortController().signal,
         fetch: send,
         mint: () => "ask-2",

@@ -3,10 +3,14 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import { designCopy } from "@/copy/design-copy"
 import { ThemePicker } from "./design-theme-picker"
+import { openedAs } from "@/lib/testing/opened-as"
 
 const rowOf = (theme: (typeof styles)[number]["theme"]) =>
   renderToStaticMarkup(
-    <ThemePicker theme={theme} loading={false} onChoose={() => {}} values={undefined} onClearValues={() => {}} />,
+    openedAs(
+      "deck",
+      <ThemePicker theme={theme} loading={false} onChoose={() => {}} values={undefined} onClearValues={() => {}} />,
+    ),
   )
 
 describe("the theme row", () => {

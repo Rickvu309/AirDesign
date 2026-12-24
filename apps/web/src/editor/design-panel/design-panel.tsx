@@ -4,7 +4,7 @@ import * as doom from "@airdesign/doom"
 import { readableAccent, style } from "@airdesign/taste"
 import { sameSlideView, useDoomSlide } from "@airdesign/render"
 import { memo, useCallback, useMemo } from "react"
-import { designCopy } from "@/copy/design-copy"
+import { designCopy, designFileCopy } from "@/copy/design-copy"
 import { editorCopy } from "@/copy/editor-copy"
 import { panelOfMany, type PanelModel, type PanelPaint } from "@/design/panel"
 import { panelSections } from "@/design/panel-order"
@@ -39,6 +39,7 @@ import { FigureRow } from "./figure-row"
 import type { EditorClient } from "../deck-session/index"
 import { sameIds, useDoomSlice } from "@/lib/doom-slice"
 import type { CaretWords } from "../text/index"
+import { useOpenProduct } from "@/lib/open-product"
 
 type Props = {
   readonly deck: string
@@ -85,6 +86,7 @@ function usePanelView(client: EditorClient, slide: doom.NodeId): PanelView {
 }
 
 export const DesignPanel = memo(function DesignPanel(props: Props) {
+  const product = useOpenProduct()
   useServedFaces()
   const { deck, client, slide, selection, onSelection } = props
   const { view, colors, slides } = usePanelView(client, slide)
@@ -128,7 +130,7 @@ export const DesignPanel = memo(function DesignPanel(props: Props) {
         role="region"
         className="flex min-h-0 flex-1 flex-col overflow-y-auto"
       >
-        <DesignHead>{designCopy.slide(props.slideNumber)}</DesignHead>
+        <DesignHead>{designFileCopy[product].slide(props.slideNumber)}</DesignHead>
         <HiddenLockedLayers view={view} slide={slide} push={client.push} />
         {panelSections("slide").map((section) => {
           if (section === "theme")

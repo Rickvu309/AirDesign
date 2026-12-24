@@ -2,8 +2,9 @@ import type { KeyboardEvent } from "react"
 import { Button } from "@/components/ui/button"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { deckViewCopy } from "@/copy/deck-view-copy"
-import { slideListCopy } from "@/copy/slide-list-copy"
+import { slideViewCopy } from "@/copy/slide-view-copy"
 import { slideNumber } from "@/lib/slide-numbering"
+import { useOpenProduct } from "@/lib/open-product"
 
 export const roundButton =
   "size-12 touch-manipulation rounded-full [-webkit-tap-highlight-color:transparent] active:bg-line aria-disabled:opacity-40"
@@ -41,6 +42,7 @@ export function SlidePager({
   readonly onChoose: (index: number) => void
   readonly onKeyDown?: (event: KeyboardEvent) => void
 }) {
+  const product = useOpenProduct()
   const { group, button, icon, titled, counter } = looks[look]
   const step = (to: number, name: string, keys: string, chevron: "chevl" | "chevr") => (
     <Button
@@ -58,13 +60,13 @@ export function SlidePager({
     </Button>
   )
   return (
-    <div role="group" aria-label={slideListCopy.listName} onKeyDown={onKeyDown} className={group}>
-      {step(at - 1, deckViewCopy.previousSlide, deckViewCopy.keys.previous, "chevl")}
+    <div role="group" aria-label={slideViewCopy[product].listName} onKeyDown={onKeyDown} className={group}>
+      {step(at - 1, slideViewCopy[product].previousSlide, deckViewCopy.keys.previous, "chevl")}
       <span {...counter}>
         <span aria-hidden="true">{deckViewCopy.counter(slideNumber(at), count)}</span>
-        <span className="sr-only">{slideListCopy.slideName(slideNumber(at), count)}</span>
+        <span className="sr-only">{slideViewCopy[product].slideName(slideNumber(at), count)}</span>
       </span>
-      {step(at + 1, deckViewCopy.nextSlide, deckViewCopy.keys.next, "chevr")}
+      {step(at + 1, slideViewCopy[product].nextSlide, deckViewCopy.keys.next, "chevr")}
     </div>
   )
 }

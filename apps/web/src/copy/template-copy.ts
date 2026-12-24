@@ -1,3 +1,5 @@
+import { forEachProduct } from "./product-words.ts"
+
 export type GeneralAccess = "restricted" | "everyone" | "community"
 
 const counted = (count: number) => new Intl.NumberFormat("en").format(count)
@@ -12,10 +14,6 @@ export const templateCopy = {
   makeTemplate: "Make template",
   makingTemplate: "Making template…",
   makeTemplateFailed: "Unable to make a template. Try again.",
-  tooLarge: (megabytes: number) =>
-    `Unable to make a template, because this deck holds more than ${counted(megabytes)} MB of layers. Continue in a new deck.`,
-  nestedTooDeep: (most: number) =>
-    `Unable to make a template, because this deck holds layers more than ${counted(most)} frames deep. Ungroup some frames, then try again.`,
   exportedShort: "Exported",
   exportedNudgeHeadline: "Reuse this look next time",
   dismiss: "Dismiss",
@@ -99,14 +97,6 @@ export const templateCopy = {
     restricted: "Restricted",
     everyone: "Everyone",
   } as const,
-  deckAccessDescriptions: {
-    restricted: "Only people you invite can open this deck.",
-    everyone: "Anyone with the link",
-  } as const,
-  deckAccessSeen: {
-    restricted: "Only invited people can open this deck.",
-    everyone: "Anyone with the link",
-  } as const,
   exportFormat: "Format",
   exportAllSlides: (count: number) => (count > 0 ? `All (${String(count)})` : "All"),
   exportCurrentSlide: "Current",
@@ -126,21 +116,34 @@ export const templateCopy = {
   publishing: "Publishing…",
   unpublishedChanges: "You have unpublished changes.",
   updatePublished: "Update",
-  shareDeckHeading: "Turn this deck into a template",
-  shareDeckBody:
-    "AirDesign creates a separate copy and replaces confidential text, presenter notes, and external links with realistic placeholders. Your original deck stays untouched.",
   keepImagesLabel: "Keep original images",
   keepImagesHint: "When off, uploaded photos and screenshots become clean placeholder frames.",
   viewOnly: "View only",
-  demoted: "You can now only view this deck. Your recent changes weren't saved.",
   inviteHeld: "Shared, but no email was sent. Send them the link yourself.",
   copyFailed: "Unable to copy the link. Copy it from the address bar.",
   shareUnread: "Unable to load who has access.",
   shareRefused: "Unable to change sharing. Try again.",
   shareFull: "This has reached the most people it can be shared with.",
   publishRefused: "Unable to publish the template. Try again.",
-  publishTooLarge: (megabytes: number) =>
-    `Unable to publish the template, because its deck holds more than ${counted(megabytes)} MB of layers. Continue in a new deck.`,
-  publishPictures:
-    "The first slide's pictures are too large for the template gallery. Use fewer or smaller pictures there, then publish again.",
 } as const
+
+export const templateFileCopy = forEachProduct(({ file, unit }) => ({
+  tooLarge: (megabytes: number) =>
+    `Unable to make a template, because this ${file} holds more than ${counted(megabytes)} MB of layers. Continue in a new ${file}.`,
+  nestedTooDeep: (most: number) =>
+    `Unable to make a template, because this ${file} holds layers more than ${counted(most)} frames deep. Ungroup some frames, then try again.`,
+  accessDescriptions: {
+    restricted: `Only people you invite can open this ${file}.`,
+    everyone: "Anyone with the link",
+  },
+  accessSeen: {
+    restricted: `Only invited people can open this ${file}.`,
+    everyone: "Anyone with the link",
+  },
+  shareHeading: `Turn this ${file} into a template`,
+  shareBody: `AirDesign creates a separate copy and replaces confidential text, presenter notes, and external links with realistic placeholders. Your original ${file} stays untouched.`,
+  demoted: `You can now only view this ${file}. Your recent changes weren't saved.`,
+  publishTooLarge: (megabytes: number) =>
+    `Unable to publish the template, because its ${file} holds more than ${counted(megabytes)} MB of layers. Continue in a new ${file}.`,
+  publishPictures: `The first ${unit}'s pictures are too large for the template gallery. Use fewer or smaller pictures there, then publish again.`,
+}))

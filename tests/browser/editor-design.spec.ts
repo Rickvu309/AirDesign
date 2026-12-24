@@ -1,7 +1,7 @@
 import { join } from "node:path"
 import { expect, type Locator, type Page } from "@playwright/test"
 import { borderWords } from "../../apps/web/src/copy/border-copy"
-import { designCopy } from "../../apps/web/src/copy/design-copy"
+import { designCopy, designFileCopy } from "../../apps/web/src/copy/design-copy"
 import { fillCopy, fillWords } from "../../apps/web/src/copy/fill-copy"
 import { editorCopy } from "../../apps/web/src/copy/editor-copy"
 import { textWords } from "../../apps/web/src/copy/text-copy"
@@ -106,7 +106,7 @@ test("with nothing selected the slide panel shows the theme, background and sele
   stack,
 }) => {
   const opened = await layers(page, context, stack)
-  await expect(panel(page).getByText(designCopy.slide(1), { exact: true })).toBeVisible()
+  await expect(panel(page).getByText(designFileCopy.deck.slide(1), { exact: true })).toBeVisible()
   for (const title of [designCopy.theme, designCopy.background, selectionColorsCopy.section])
     await expect(section(page, title)).toBeVisible()
   await expect(page.getByRole("tab", { name: "Animate" })).toHaveCount(0)

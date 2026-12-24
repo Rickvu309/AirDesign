@@ -9,7 +9,7 @@ async function drive(kit) {
   await openDoomDeck(kit, twoShapes)
   await selectNode(page, "w:1")
   await page.keyboard.press("ControlOrMeta+KeyC")
-  await page.getByRole("button", { name: slideListCopy.addSlide, exact: true }).click()
+  await page.getByRole("button", { name: slideListCopy.deck.addSlide, exact: true }).click()
   const entry = page.locator('[data-slide-entry="2"]')
   await expect(entry).toHaveAttribute("aria-current", "true")
   await page.locator("[data-canvas-stage]").focus()

@@ -16,8 +16,8 @@ async function withThreeSlides(
   stack: Parameters<typeof openEditor>[2],
 ) {
   const opened = await openEditor(page, context, stack)
-  await page.getByRole("button", { name: slideListCopy.addSlide }).click()
-  await page.getByRole("button", { name: slideListCopy.addSlide }).click()
+  await page.getByRole("button", { name: slideListCopy.deck.addSlide }).click()
+  await page.getByRole("button", { name: slideListCopy.deck.addSlide }).click()
   await expect(entries(page)).toHaveCount(3)
   await expect.poll(async () => (await savedSlides(stack, opened)).length).toBe(3)
   return { opened, order: await savedSlides(stack, opened) }

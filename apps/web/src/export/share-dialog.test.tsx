@@ -3,6 +3,7 @@ import { afterAll, afterEach, expect, it, vi } from "vitest"
 import { templateCopy } from "@/copy/template-copy"
 import type { ShareActions, ShareState } from "./share-state"
 import type { ExportChoice } from "./export-choice"
+import { openedAs } from "@/lib/testing/opened-as"
 
 const refusals = vi.hoisted(() => [] as string[])
 vi.mock("@/components/ui/toast", () => ({ toast: { refusal: (text: string) => refusals.push(text) } }))
@@ -59,18 +60,21 @@ async function shown(
   const root = createRoot(host)
   await act(async () =>
     root.render(
-      <ShareDialog
-        deckName="Plan"
-        tab={tab}
-        onTab={() => undefined}
-        share={share}
-        actions={actions}
-        choice={firstChoice(4)}
-        count={4}
-        onMakeTemplate={() => undefined}
-        {...(unread === undefined ? {} : { failed: true, onRetry: unread.onRetry })}
-        {...(onChoice === undefined ? {} : { onChoice })}
-      />,
+      openedAs(
+        "deck",
+        <ShareDialog
+          deckName="Plan"
+          tab={tab}
+          onTab={() => undefined}
+          share={share}
+          actions={actions}
+          choice={firstChoice(4)}
+          count={4}
+          onMakeTemplate={() => undefined}
+          {...(unread === undefined ? {} : { failed: true, onRetry: unread.onRetry })}
+          {...(onChoice === undefined ? {} : { onChoice })}
+        />,
+      ),
     ),
   )
   unmount = async () => {

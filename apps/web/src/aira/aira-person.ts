@@ -1,6 +1,7 @@
 import type { AiraQuestion, person } from "@airdesign/catalog"
 import type { AiraChat } from "@/aira/aira-chat"
-import { personAskCopy } from "@/copy/aira-copy"
+import { personAskCopy, personAskFileCopy } from "@/copy/aira-copy"
+import type { Product } from "@airdesign/doom"
 
 const addresses = /https?:\/\/[^\s<>"'`()[\]{}]+/giu
 const hostCap = 32
@@ -33,7 +34,10 @@ export function personSaid(chat: AiraChat, conversation: Conversation | undefine
   }
 }
 
-export function personQuestion(ask: NonNullable<ReturnType<typeof person.ask>>): {
+export function personQuestion(
+  product: Product,
+  ask: NonNullable<ReturnType<typeof person.ask>>,
+): {
   readonly question: AiraQuestion
   readonly yes: string
   readonly refused: string
@@ -47,14 +51,17 @@ export function personQuestion(ask: NonNullable<ReturnType<typeof person.ask>>):
         options: [personAskCopy.fetchYes, personAskCopy.fetchNo],
       },
       yes: personAskCopy.fetchYes,
-      refused: personAskCopy.fetchRefused(ask.address),
+      refused: personAskFileCopy[product].fetchRefused(ask.address),
       allow: ask.allow,
       detail: undefined,
     }
   return {
-    question: { question: personAskCopy.copy(ask), options: [personAskCopy.copyYes, personAskCopy.copyNo] },
+    question: {
+      question: personAskCopy.copy(ask),
+      options: [personAskCopy.copyYes, personAskCopy.copyNo],
+    },
     yes: personAskCopy.copyYes,
-    refused: personAskCopy.copyRefused,
+    refused: personAskFileCopy[product].copyRefused,
     allow: ask.allowAll,
     detail: personAskCopy.copyFrom(ask),
   }

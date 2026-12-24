@@ -49,10 +49,7 @@ export function emptyTrashTitleOf(count: number): string {
 
 export const productCopy = {
   noDecksTitle: "No files yet",
-  nameEmpty: "Enter a name for this deck.",
   rename: "Rename",
-  renameDeck: "Rename deck",
-  deckName: "Deck name",
   noMatchBody: "Check the spelling or search for another name.",
   clearSearch: "Clear search",
   noDecksBody: "Files you make appear here, ready to edit and share.",
@@ -88,7 +85,7 @@ export const productCopy = {
   moveToTrash: "Move to Trash",
   starred: "Starred",
   starredEmpty: "Star a file to keep it here.",
-  deckOpenFailed: "Unable to open this deck",
+  deckOpenFailed: "Unable to open this file",
   goToDecks: "Go to your files",
   deckNotFoundTitle: "File not found",
   deckNotFoundBody: "It may have been deleted, or it may belong to another account.",

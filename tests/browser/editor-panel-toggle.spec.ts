@@ -3,7 +3,7 @@ import * as doom from "../../packages/doom/src/index.ts"
 import { designCopy } from "../../apps/web/src/copy/design-copy"
 import { editorCopy } from "../../apps/web/src/copy/editor-copy"
 import { presentCopy } from "../../apps/web/src/copy/present-copy"
-import { slideListCopy } from "../../apps/web/src/copy/slide-list-copy"
+import { slideViewCopy } from "../../apps/web/src/copy/slide-view-copy"
 import { airaCopy } from "../../apps/web/src/copy/aira-copy"
 import { templateCopy } from "../../apps/web/src/copy/template-copy"
 import { zoomCopy, zoomToOf } from "../../apps/web/src/copy/product-copy"
@@ -67,14 +67,14 @@ test("the side panel button closes and opens the panel under one pointer spot, a
   await expect(toggle(page)).toHaveAttribute("aria-expanded", "false")
   await expect(panel(page)).toBeHidden()
 
-  await page.getByRole("button", { name: slideListCopy.gridView }).click()
+  await page.getByRole("button", { name: slideViewCopy.deck.gridView }).click()
   await expect(toggle(page)).toHaveAttribute("aria-expanded", "false")
   await toggle(page).click()
   await expect(panel(page)).toBeVisible()
   await expect(page.locator("[data-editor-grid]")).toBeVisible()
-  await page.getByRole("button", { name: slideListCopy.slidesView }).click()
+  await page.getByRole("button", { name: slideViewCopy.deck.slidesView }).click()
   await expect(toggle(page)).toHaveAttribute("aria-expanded", "false")
-  await page.getByRole("button", { name: slideListCopy.gridView }).click()
+  await page.getByRole("button", { name: slideViewCopy.deck.gridView }).click()
   await expect(toggle(page)).toHaveAttribute("aria-expanded", "true")
   expect(faults).toEqual([])
 })
@@ -155,8 +155,8 @@ test("at the smallest window the app lays out for, the closed panel's bar stays 
     expect(bar?.x ?? 0).toBeGreaterThan((side?.x ?? 0) + (side?.width ?? 0))
     expect((exported?.x ?? 0) + (exported?.width ?? 0)).toBeLessThanOrEqual(width)
   }
-  await page.getByRole("button", { name: slideListCopy.gridView }).click()
-  const head = await page.getByRole("button", { name: slideListCopy.slidesView }).boundingBox()
+  await page.getByRole("button", { name: slideViewCopy.deck.gridView }).click()
+  const head = await page.getByRole("button", { name: slideViewCopy.deck.slidesView }).boundingBox()
   const zoom = await page.locator("[data-zoom-readout]").boundingBox()
   expect((head?.x ?? 0) + (head?.width ?? 0)).toBeLessThan(zoom?.x ?? 0)
 })

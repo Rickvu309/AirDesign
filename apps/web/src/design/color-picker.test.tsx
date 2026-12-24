@@ -1,10 +1,11 @@
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
-import { colorCopy } from "@/copy/color-copy"
+import { colorCopy, colorFileCopy } from "@/copy/color-copy"
 import { colorNameCopy } from "@/copy/color-name-copy"
 import type { Palette } from "@/design/color-choices"
 import { namedByColor } from "@/design/color-names"
 import { PickerBody } from "@/design/color-picker"
+import { openedAs } from "@/lib/testing/opened-as"
 
 const palette: Palette = {
   templateColors: namedByColor([
@@ -30,11 +31,11 @@ function buttons(markup: string): readonly { readonly name: string; readonly pre
 describe("the colour list", () => {
   it("shows the template colors as plain swatches, then Add color and the deck, with no thirteenth colour and no tint rows", () => {
     const markup = renderToStaticMarkup(
-      <PickerBody title="Fill" value={tint} palette={palette} onPick={() => undefined} />,
+      openedAs("deck", <PickerBody title="Fill" value={tint} palette={palette} onPick={() => undefined} />),
     )
     expect(markup).toContain("Fill")
     expect(markup).toContain(colorCopy.template)
-    expect(markup).toContain(colorCopy.others)
+    expect(markup).toContain(colorFileCopy.deck.others)
     expect(markup).not.toContain(colorCopy.tints)
     expect(markup).not.toContain("lighter")
     expect(buttons(markup).map((button) => button.name)).toEqual([
@@ -51,7 +52,7 @@ describe("the colour list", () => {
 
   it("opens Add color onto the picker, where the tint in use is pressed and the template colors stay out of a hex field", () => {
     const open = renderToStaticMarkup(
-      <PickerBody title="Fill" picking value={tint} palette={palette} onPick={() => undefined} />,
+      openedAs("deck", <PickerBody title="Fill" picking value={tint} palette={palette} onPick={() => undefined} />),
     )
     const pressed = buttons(open)
       .filter((button) => button.pressed === "true")
@@ -67,12 +68,24 @@ describe("the colour list", () => {
 
     const bare: Palette = { templateColors: [], deck: palette.deck }
     const hexOnly = renderToStaticMarkup(
-      <PickerBody title={colorNameCopy.blue} value={`${hash}1f4e79`} palette={bare} onPick={() => undefined} />,
+      openedAs(
+        "deck",
+        <PickerBody title={colorNameCopy.blue} value={`${hash}1f4e79`} palette={bare} onPick={() => undefined} />,
+      ),
     )
     expect(hexOnly).not.toContain(colorCopy.template)
     expect(hexOnly).toContain(colorCopy.add)
     const pickingHex = renderToStaticMarkup(
-      <PickerBody title={colorNameCopy.blue} picking value={`${hash}1f4e79`} palette={bare} onPick={() => undefined} />,
+      openedAs(
+        "deck",
+        <PickerBody
+          title={colorNameCopy.blue}
+          picking
+          value={`${hash}1f4e79`}
+          palette={bare}
+          onPick={() => undefined}
+        />,
+      ),
     )
     expect(pickingHex).not.toContain(colorCopy.tints)
     expect(pickingHex).toContain(`value="1F4E79"`)
@@ -85,11 +98,11 @@ describe("the colour list", () => {
     } satisfies Palette
     const value = { var: "positive", tint: 0.2 } as const
     const list = renderToStaticMarkup(
-      <PickerBody title="Fill" value={value} palette={signed} onPick={() => undefined} />,
+      openedAs("deck", <PickerBody title="Fill" value={value} palette={signed} onPick={() => undefined} />),
     )
     expect(buttons(list)).not.toContainEqual(expect.objectContaining({ name: "Dark teal" }))
     const picking = renderToStaticMarkup(
-      <PickerBody title="Fill" picking value={value} palette={signed} onPick={() => undefined} />,
+      openedAs("deck", <PickerBody title="Fill" picking value={value} palette={signed} onPick={() => undefined} />),
     )
     expect(picking).toContain('value="33988B"')
   })
@@ -100,10 +113,10 @@ describe("the colour list", () => {
       deck: Array.from({ length: 20 }, (_, index) => (index + 1).toString(16).padStart(6, "0").toUpperCase()),
     }
     const markup = renderToStaticMarkup(
-      <PickerBody title="Fill" value={undefined} palette={many} onPick={() => undefined} />,
+      openedAs("deck", <PickerBody title="Fill" value={undefined} palette={many} onPick={() => undefined} />),
     )
     expect(markup).toContain(colorCopy.moreOthers)
-    const others = markup.split(`aria-label="${colorCopy.others}"`)[1] ?? ""
+    const others = markup.split(`aria-label="${colorFileCopy.deck.others}"`)[1] ?? ""
     const shown = buttons(others).filter((button) => /^[0-9A-F]{6}$/.test(button.name))
     expect(shown).toHaveLength(17)
   })
@@ -111,7 +124,7 @@ describe("the colour list", () => {
 
 it("leaves the hex field empty when Add color opens on no known colour", () => {
   const markup = renderToStaticMarkup(
-    <PickerBody title="Fill" picking value={undefined} palette={palette} onPick={() => undefined} />,
+    openedAs("deck", <PickerBody title="Fill" picking value={undefined} palette={palette} onPick={() => undefined} />),
   )
   expect(markup).toMatch(/aria-label="Hex"[^>]*value=""/)
 })

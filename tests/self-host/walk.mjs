@@ -10,6 +10,7 @@ import {
   editorCopy,
   exportCopy,
   designCopy,
+  exportFileCopy,
   productCopy,
   templateCopy,
 } from "../../.agents/skills/verify-airdesign/bin/product-copy.mjs"
@@ -268,7 +269,7 @@ async function firstVisit(page) {
       const second = (await (await opened.getPage(2)).getTextContent()).items.map((item) => item.str).join("")
       expect(second.normalize("NFC"), "the PDF lacks the agent's Vietnamese line").toContain(vietnamese)
       await page.evaluate(() => window.dispatchEvent(new Event("afterprint")))
-      const notice = page.getByText(designCopy.slidesFontFailed)
+      const notice = page.getByText(exportFileCopy.deck.fontsFailed)
       await expect(notice, "the editor did not say a font of the deck was missing").toBeInViewport()
       await expect
         .poll(() => notice.evaluate(shownOpacity), { message: "the font notice never finished appearing" })

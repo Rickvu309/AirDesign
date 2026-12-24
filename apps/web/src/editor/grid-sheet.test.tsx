@@ -8,6 +8,7 @@ import { gridLayout, gridSpacing } from "@/editing/grid-layout"
 import { gridBands, gridRanges } from "./grid/index"
 import { GridSheet } from "./grid/index"
 import { landed, paint, spot } from "./testing/doom-fixtures"
+import { openedAs } from "@/lib/testing/opened-as"
 
 const solves = vi.hoisted(() => ({ count: 0 }))
 
@@ -113,7 +114,7 @@ async function show(view: doom.Doom, extra: Parameters<typeof sheet>[1] = {}) {
       const host = document.body.appendChild(document.createElement("div"))
       root = createRoot(host)
     }
-    root.render(sheet(view, extra))
+    root.render(openedAs("deck", sheet(view, extra)))
   })
 }
 

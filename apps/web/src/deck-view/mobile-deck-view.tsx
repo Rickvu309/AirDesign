@@ -17,10 +17,10 @@ import { ActionPill } from "@/components/ui/action-pill"
 import { Button } from "@/components/ui/button"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { Skeleton } from "@/components/ui/skeleton"
-import { airaCopy } from "@/copy/aira-copy"
-import { deckViewCopy } from "@/copy/deck-view-copy"
+import { airaFileCopy } from "@/copy/aira-copy"
+import { deckViewCopy, emptyDeckViewCopy } from "@/copy/deck-view-copy"
 import { productCopy } from "@/copy/product-copy"
-import { slideListCopy } from "@/copy/slide-list-copy"
+import { slideViewCopy } from "@/copy/slide-view-copy"
 import { useAssetUrls } from "@/editing/use-asset-urls"
 import { useEditingNow } from "@/editing/use-editing-now"
 import { useSlideScreenshots } from "@/editing/use-slide-screenshots"
@@ -38,6 +38,7 @@ import { roundButton, SlidePager } from "./slide-pager"
 import { useSlideArrival } from "./use-slide-arrival"
 import { useViewDeck, type OpenDeck } from "./use-view-deck"
 import { fitWidth, stepOf, useRoom, ViewSlide } from "./view-slide"
+import { OpenProduct } from "@/lib/open-product"
 
 const sharedRemote = httpDoomRemote()
 const space = "pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))]"
@@ -60,7 +61,15 @@ function deckListAddress() {
     : "/"
 }
 
-function Header({ children, end }: { readonly children?: ReactNode; readonly end?: ReactNode }) {
+function Header({
+  back,
+  children,
+  end,
+}: {
+  readonly back: string
+  readonly children?: ReactNode
+  readonly end?: ReactNode
+}) {
   return (
     <header
       className={cn(
@@ -70,7 +79,7 @@ function Header({ children, end }: { readonly children?: ReactNode; readonly end
     >
       <a
         href={deckListAddress()}
-        aria-label={deckViewCopy.back}
+        aria-label={back}
         className="relative z-10 -ml-2 flex size-12 shrink-0 touch-manipulation items-center justify-center rounded-full text-foreground select-none [-webkit-tap-highlight-color:transparent] active:bg-line"
       >
         <EditorIcon name="chevl" size={22} />
@@ -95,6 +104,7 @@ function AiraLayout({
   readonly now?: () => number
 }) {
   const view = useSyncExternalStore(client.subscribe, client.view)
+  const product = doom.deckProduct(view)
   const [working, setWorking] = useState(false)
   const stuck = useNewerReload(client, working)
   const { assetUrl } = useAssetUrls(client.deck, view)
@@ -120,8 +130,10 @@ function AiraLayout({
   const sideways = canEditSideways()
   const target = useMemo<AiraTarget | undefined>(
     () =>
-      shown === undefined ? undefined : { label: airaCopy.targetSlide(slideNumber(at)), slides: [shown], layers: [] },
-    [shown, at],
+      shown === undefined
+        ? undefined
+        : { label: airaFileCopy[product].targetSlide(slideNumber(at)), slides: [shown], layers: [] },
+    [shown, at, product],
   )
 
   function choose(index: number) {
@@ -153,15 +165,16 @@ function AiraLayout({
   }
 
   return (
-    <>
+    <OpenProduct value={product}>
       <Header
+        back={deckViewCopy.back}
         end={
           slides.length > 1 ? (
             <Button
               variant="ghost"
               size="icon"
               className={roundButton}
-              aria-label={slideListCopy.gridView}
+              aria-label={slideViewCopy[product].gridView}
               aria-pressed={grid}
               data-phone-grid-button
               onClick={() => setGrid((open) => !open)}
@@ -185,7 +198,7 @@ function AiraLayout({
               height: `max(6rem, min(calc((100vw - 2rem) * ${String(size.h / size.w)} + 1rem), ${sideways ? "calc(45dvh - 2rem)" : "45dvh"}, calc(100dvh - 24rem)))`,
             }}
             tabIndex={0}
-            aria-label={deckViewCopy.slide}
+            aria-label={slideViewCopy[product].slide}
             aria-keyshortcuts={slides.length > 1 ? deckViewCopy.keys.slide : undefined}
             onKeyDown={step}
             onPointerDown={startSwipe}
@@ -195,7 +208,7 @@ function AiraLayout({
             }}
           >
             {shown === undefined ? (
-              <p className="self-center text-sm text-muted-foreground">{deckViewCopy.noDeck}</p>
+              <p className="self-center text-sm text-muted-foreground">{emptyDeckViewCopy[product]}</p>
             ) : width > 0 ? (
               <div className="relative">
                 <ViewSlide
@@ -267,7 +280,7 @@ function AiraLayout({
           />
         ) : null}
       </div>
-    </>
+    </OpenProduct>
   )
 }
 
@@ -302,7 +315,7 @@ function OpenDeck({
   if (opening.status === "loading")
     return (
       <>
-        <Header />
+        <Header back={deckViewCopy.back} />
         <main role="status" aria-busy="true" className="flex min-h-0 flex-1 items-center justify-center p-4">
           <span className="sr-only">{deckViewCopy.opening}</span>
           <Skeleton className="aspect-video w-[min(100%,calc((100dvh-6rem)*16/9))]" />
@@ -311,7 +324,7 @@ function OpenDeck({
     )
   return (
     <>
-      <Header />
+      <Header back={deckViewCopy.back} />
       <main className="flex flex-1 flex-col items-center justify-center gap-2 px-6 text-center">
         <h1 ref={missing} tabIndex={-1} className="text-[length:var(--type-title)] font-semibold">
           {unavailable ? productCopy.deckOpenFailed : productCopy.deckNotFoundTitle}

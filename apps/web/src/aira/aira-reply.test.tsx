@@ -1,15 +1,15 @@
 import { airaFontRequest } from "@/copy/aira-copy"
 import { limits } from "@airdesign/doom"
 import { catalog, projectTools } from "@airdesign/catalog"
-import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import { readSavedChat, restoredChat, savedChat } from "@/aira/aira-history"
 import { airaChat, airaStep, type AiraEnd, type AiraExchange, type AiraStep, type ToolState } from "@/aira/aira-loop"
 import { ExchangeView } from "@/aira/aira-reply"
 import { stepLine } from "@/aira/aira-steps"
-import { airaCopy } from "@/copy/aira-copy"
+import { airaCopy, airaFileCopy } from "@/copy/aira-copy"
 import { agentRunsCopy } from "@/copy/agent-runs-copy"
 import { productCopy } from "@/copy/product-copy"
+import { inDeck } from "@/lib/testing/opened-as"
 
 const states: readonly ToolState[] = ["working", "done", "refused", "stopped"]
 const markOf: Readonly<Record<ToolState, string>> = {
@@ -25,7 +25,7 @@ function exchange(steps: readonly AiraStep[], end: AiraEnd = "done", runs: reado
 
 function view(of: AiraExchange, onRetry?: () => void) {
   const running = of.steps.find((step) => step.kind === "tool" && step.state === "working")
-  return renderToStaticMarkup(
+  return inDeck(
     <ExchangeView
       exchange={of}
       resets={undefined}
@@ -48,7 +48,7 @@ describe("a step Aira takes", () => {
   it("shows a progress mark while it runs, a check when it is done, and a cross when it was refused or stopped, for every step word", () => {
     for (const { name } of projectTools(catalog)) {
       for (const state of states) {
-        const words = stepLine(name, state)
+        const words = stepLine("deck", name, state)
         if (words === null) continue
         const markup = view(
           exchange([{ kind: "tool", id: "t1", name, state }], state === "working" ? "working" : "done"),
@@ -106,7 +106,7 @@ describe("a request that could not finish", () => {
     (end, title, action) => {
       const markup = view(exchange([], end, ["r1"]), () => undefined)
       expect(plain(markup)).toContain(title)
-      expect(plain(markup)).toContain(airaCopy.editsKept)
+      expect(plain(markup)).toContain(airaFileCopy.deck.editsKept)
       expect(plain(markup)).toContain(action)
     },
   )
@@ -114,7 +114,7 @@ describe("a request that could not finish", () => {
   it("tells a new account that Aira is busy for new accounts and when it can ask again", () => {
     const markup = plain(view(exchange([], "newcomers", ["r1"]), () => undefined))
     expect(markup).toContain(airaCopy.newcomersTitle)
-    expect(markup).toContain(airaCopy.editsKept)
+    expect(markup).toContain(airaFileCopy.deck.editsKept)
     expect(markup).not.toContain(productCopy.usageLimitTitle)
     expect(markup).not.toContain(airaCopy.retry)
   })
@@ -136,14 +136,14 @@ describe("a request that could not finish", () => {
   it("says what is true when Aira is switched off or the chat cannot be sent, and offers Undo only when runs landed", () => {
     const off = plain(view(exchange([], "off"), () => undefined))
     expect(off).toContain(airaCopy.offTitle)
-    expect(off).toContain(airaCopy.offBody)
+    expect(off).toContain(airaFileCopy.deck.offBody)
     expect(off).not.toContain(airaCopy.failedTitle)
     const malformed = plain(view(exchange([], "malformed"), () => undefined))
     expect(malformed).toContain(airaCopy.malformedTitle)
     expect(malformed).toContain(airaCopy.malformedBody)
     expect(malformed).not.toContain(productCopy.undo)
     const landed = plain(
-      renderToStaticMarkup(
+      inDeck(
         <ExchangeView
           exchange={exchange([], "off", ["r1"])}
           resets={undefined}
@@ -163,18 +163,14 @@ describe("a request that could not finish", () => {
   })
 
   it("names what failed and the next step", () => {
-    expect(airaCopy.failedNothing).toMatch(/try again/iu)
+    expect(airaFileCopy.deck.failedNothing).toMatch(/try again/iu)
     expect(airaCopy.failedKept).toMatch(/try again/iu)
   })
 })
 
 describe("a request Aira's changes were undone from", () => {
   function offered(of: AiraExchange) {
-    return plain(
-      renderToStaticMarkup(
-        <ExchangeView exchange={of} resets={undefined} onUndo={() => undefined} onRetry={undefined} />,
-      ),
-    )
+    return plain(inDeck(<ExchangeView exchange={of} resets={undefined} onUndo={() => undefined} onRetry={undefined} />))
   }
 
   const edited: AiraStep[] = [{ kind: "tool", id: "t1", name: "airdesign_execute", state: "done" }]

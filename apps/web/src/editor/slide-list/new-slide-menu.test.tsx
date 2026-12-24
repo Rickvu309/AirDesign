@@ -5,6 +5,7 @@ import { slideStarts } from "@airdesign/taste"
 import { editorCopy } from "@/copy/editor-copy"
 import { layoutPictures } from "./layout-pictures"
 import { testTheme } from "@airdesign/doom/testing"
+import { openedAs } from "@/lib/testing/opened-as"
 
 let act: typeof import("react").act
 let NewSlideMenu: typeof import("./new-slide-menu").NewSlideMenu
@@ -93,7 +94,9 @@ async function mount(
   const host = window.document.createElement("div")
   window.document.body.append(host)
   root = createRoot(host)
-  await act(async () => root?.render(<NewSlideMenu layouts={layouts} source={source(held)} onChoose={onChoose} />))
+  await act(async () =>
+    root?.render(openedAs("deck", <NewSlideMenu layouts={layouts} source={source(held)} onChoose={onChoose} />)),
+  )
   const trigger = host.querySelector<HTMLButtonElement>("[data-new-slide-layouts]")
   if (trigger === null) throw new Error("missing new slide menu")
   return trigger

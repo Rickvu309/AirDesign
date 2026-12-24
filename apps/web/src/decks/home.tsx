@@ -371,7 +371,7 @@ export function Home({
                         starred={deck.starred === true}
                         onStar={() => star(deck)}
                         onTrash={(pointer) => void move(deck, true, pointer)}
-                        onMakeTemplate={() => void template.make(deck.deck)}
+                        onMakeTemplate={() => void template.make(deck.deck, productOf(deck))}
                       />
                     )
                   }
@@ -418,7 +418,7 @@ export function Home({
               starred={deck.starred === true}
               onStar={() => star(deck)}
               onTrash={(pointer) => void move(deck, true, pointer)}
-              onMakeTemplate={() => void template.make(deck.deck)}
+              onMakeTemplate={() => void template.make(deck.deck, productOf(deck))}
             >
               <DeckRow
                 name={deck.name}

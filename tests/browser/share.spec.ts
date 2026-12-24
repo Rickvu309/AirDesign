@@ -1,7 +1,8 @@
 import { expect, type Browser, type Page } from "@playwright/test"
 import { exportCopy } from "../../apps/web/src/copy/export-copy"
-import { slideListCopy } from "../../apps/web/src/copy/slide-list-copy"
-import { templateCopy } from "../../apps/web/src/copy/template-copy"
+import { slideListCopy, slideMenuCopy } from "../../apps/web/src/copy/slide-list-copy"
+import { slideViewCopy } from "../../apps/web/src/copy/slide-view-copy"
+import { templateCopy, templateFileCopy } from "../../apps/web/src/copy/template-copy"
 import { forward, signInBrowser, test, type Stack } from "./api-stack"
 import { openEditor } from "./editor-deck"
 import { dialog, shareButton } from "./export-pdf-controls"
@@ -47,7 +48,7 @@ async function viewOnly(page: Page): Promise<void> {
   await expect(page.locator("[data-view-only]")).toHaveText(templateCopy.viewOnly)
   await expect(page.getByRole("application")).toHaveCount(0)
   await expect(page.locator("[data-aira-panel]")).toHaveCount(0)
-  await expect(page.getByRole("button", { name: slideListCopy.addSlide })).toHaveCount(0)
+  await expect(page.getByRole("button", { name: slideListCopy.deck.addSlide })).toHaveCount(0)
   await expect(page.locator("[data-notes-bar]")).toHaveCount(0)
   await expect(page.locator("[data-zoom-readout]")).toHaveCount(0)
 }
@@ -101,7 +102,7 @@ test("a deck shared by email opens read-only for Can view and editable for Can e
 
   await editor.page.goto(`/s/${owner.deck}`)
   await editable(editor.page)
-  await editor.page.getByRole("button", { name: slideListCopy.addSlide }).click()
+  await editor.page.getByRole("button", { name: slideListCopy.deck.addSlide }).click()
   await expect(page.locator("[data-slide-entry]")).toHaveCount(2)
   await expect(viewer.page.locator("[data-slide-entry]")).toHaveCount(2)
 
@@ -187,7 +188,7 @@ test("a template moves from Restricted to Everyone to Community, and keeps edits
   })
   const publishedRev = (listed.template as { publishedRev: number }).publishedRev
 
-  await page.getByRole("button", { name: slideListCopy.addSlide }).click()
+  await page.getByRole("button", { name: slideListCopy.deck.addSlide }).click()
   await expect(page.locator("[data-slide-entry]")).toHaveCount(2)
   await openShare(page)
   await expect(dialog(page)).toContainText(templateCopy.unpublishedChanges)
@@ -234,7 +235,7 @@ test("a Can view person changes nothing through any key, paste, drop or menu", a
   baseURL,
 }) => {
   const owner = await openEditor(page, context, stack)
-  await page.getByRole("button", { name: slideListCopy.addSlide }).click()
+  await page.getByRole("button", { name: slideListCopy.deck.addSlide }).click()
   await expect(page.locator("[data-slide-entry]")).toHaveCount(2)
   const viewer = await visitor(browser, stack, baseURL)
   await sharedWith(stack, owner.deck, owner.cookie, viewer.email, "can-view")
@@ -244,8 +245,8 @@ test("a Can view person changes nothing through any key, paste, drop or menu", a
   const thumb = viewer.page.locator('[data-slide-entry="1"]')
   await thumb.click()
   for (const key of [
-    slideListCopy.openKey,
-    slideListCopy.deleteKey,
+    slideMenuCopy.openKey,
+    slideMenuCopy.deleteKey,
     "Backspace",
     "ControlOrMeta+d",
     "ControlOrMeta+z",
@@ -285,14 +286,14 @@ test("a mid-session downgrade drops the change, turns view-only and says so, and
   await editor.page.goto(`/s/${owner.deck}`)
   await editable(editor.page)
   await sharedWith(stack, owner.deck, owner.cookie, editor.email, "can-view")
-  await editor.page.getByRole("button", { name: slideListCopy.addSlide }).click()
-  await expect(editor.page.getByText(templateCopy.demoted)).toBeVisible()
+  await editor.page.getByRole("button", { name: slideListCopy.deck.addSlide }).click()
+  await expect(editor.page.getByText(templateFileCopy.deck.demoted)).toBeVisible()
   await expect(editor.page.locator("[data-view-only]")).toHaveText(templateCopy.viewOnly)
   await expect(editor.page.locator("[data-slide-entry]")).toHaveCount(1)
   release()
   await sharedWith(stack, owner.deck, owner.cookie, editor.email, "can-edit")
   await editable(editor.page)
-  await editor.page.getByRole("button", { name: slideListCopy.gridView }).click()
+  await editor.page.getByRole("button", { name: slideViewCopy.deck.gridView }).click()
   await expect(editor.page.locator("[data-grid-card]").first()).toBeVisible()
   await sharedWith(stack, owner.deck, owner.cookie, editor.email, "can-view")
   await expect(editor.page.locator("[data-viewed-slide]")).toBeVisible()

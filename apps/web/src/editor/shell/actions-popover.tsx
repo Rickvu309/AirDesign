@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { FileDown, Image, MessageSquare, Presentation, Search } from "lucide-react"
 import { useEffect, useId, useRef, useState, type ComponentType, type KeyboardEvent } from "react"
-import { editorCopy } from "@/copy/editor-copy"
+import { editorCopy, editorFileCopy } from "@/copy/editor-copy"
 import { feedbackCopy } from "@/copy/feedback-copy"
 import { cn } from "@/lib/class-names"
 import { composing } from "@/lib/composing"
@@ -12,6 +12,8 @@ import { iconResults, packTabs, useIconSearch, type PackTab } from "./icon-resul
 import { useLogoSearch, type FoundLogo, type LogoSearch } from "./logo-search"
 import { pickPicture } from "../design-panel/index"
 import type { ActionRun, StoredLogo } from "../canvas-gestures/index"
+import { useOpenProduct } from "@/lib/open-product"
+import type { Product } from "@airdesign/doom"
 
 export const idleRun: ActionRun = {
   icon: () => undefined,
@@ -30,13 +32,13 @@ type Action = {
 
 type Group = {
   readonly id: string
-  readonly title: string
-  readonly find: (words: string) => readonly Action[]
+  readonly title: (product: Product) => string
+  readonly find: (words: string, product: Product) => readonly Action[]
 }
 
 const imageGroup: Group = {
   id: "image",
-  title: editorCopy.imageGroup,
+  title: () => editorCopy.imageGroup,
   find: (words) =>
     words === "" || `${editorCopy.imageGroup} ${editorCopy.placeImage} picture`.toLowerCase().includes(words)
       ? [
@@ -66,11 +68,13 @@ const exports = [
 
 const deckGroup: Group = {
   id: "deck",
-  title: editorCopy.deckGroup,
-  find: (words) =>
+  title: (product) => editorFileCopy[product].fileGroup,
+  find: (words, product) =>
     exports
       .filter(
-        (each) => words === "" || `${editorCopy.deckGroup} ${each.label} ${each.words}`.toLowerCase().includes(words),
+        (each) =>
+          words === "" ||
+          `${editorFileCopy[product].fileGroup} ${each.label} ${each.words}`.toLowerCase().includes(words),
       )
       .map(({ key, format, label, glyph }) => ({
         key,
@@ -128,6 +132,7 @@ export function ActionsPanel(props: {
   readonly finish: () => void
   readonly onFeedback: () => void
 }) {
+  const product = useOpenProduct()
   const id = useId()
   const field = useRef<HTMLInputElement>(null)
   const [query, setQuery] = useState("")
@@ -140,7 +145,7 @@ export function ActionsPanel(props: {
   const sections = all
     ? []
     : actionGroups
-        .map((group) => ({ group, actions: group.find(words.toLowerCase()) }))
+        .map((group) => ({ group, actions: group.find(words.toLowerCase(), product) }))
         .filter((each) => each.actions.length > 0)
   const feedback = !all && feedbackCopy.title.toLowerCase().includes(words.toLowerCase())
   const logoSearch = useLogoSearch(all ? "" : words)
@@ -152,7 +157,7 @@ export function ActionsPanel(props: {
       from: "stored",
       name: logo.name,
       url: logo.url,
-      kind: editorCopy.inDeck,
+      kind: editorFileCopy[product].inFile,
     })),
     ...found.map((logo) => ({
       key: `logo-${logo.id}`,
@@ -292,7 +297,7 @@ export function ActionsPanel(props: {
         {sections.map(({ group, actions }) => (
           <div key={group.id} role="group" aria-labelledby={`${id}-${group.id}`} data-actions-group={group.id}>
             <p id={`${id}-${group.id}`} className="px-2 pt-2 pb-1 text-[length:var(--type-dense)] text-quiet">
-              {group.title}
+              {group.title(product)}
             </p>
             {actions.map((action) => (
               <div key={action.key} className={rowClass} {...option(rows.indexOf(action))}>

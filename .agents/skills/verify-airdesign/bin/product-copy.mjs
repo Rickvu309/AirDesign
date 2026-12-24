@@ -19,17 +19,25 @@ export const { productCopy, starOf, unstarOf } = createRequire(import.meta.url)(
 )
 
 export const { fileWords, homeCopy } = createRequire(import.meta.url)("../../../../apps/web/src/copy/home-copy.ts")
-export const { airaCopy, airaStepWords } = createRequire(import.meta.url)("../../../../apps/web/src/copy/aira-copy.ts")
-export const { templateCopy } = createRequire(import.meta.url)("../../../../apps/web/src/copy/template-copy.ts")
+export const { airaCopy, airaFileCopy, airaStarters, airaStepWords } = createRequire(import.meta.url)(
+  "../../../../apps/web/src/copy/aira-copy.ts",
+)
+export const { templateCopy, templateFileCopy } = createRequire(import.meta.url)(
+  "../../../../apps/web/src/copy/template-copy.ts",
+)
 export const { undoCopy } = createRequire(import.meta.url)("../../../../apps/web/src/copy/undo-copy.ts")
 
 export const { fillCopy, fillWords } = createRequire(import.meta.url)("../../../../apps/web/src/copy/fill-copy.ts")
-export const { colorCopy } = createRequire(import.meta.url)("../../../../apps/web/src/copy/color-copy.ts")
+export const { colorCopy, colorFileCopy } = createRequire(import.meta.url)(
+  "../../../../apps/web/src/copy/color-copy.ts",
+)
 export const { formatCopy } = createRequire(import.meta.url)("../../../../apps/web/src/copy/format-copy.ts")
 
 export const { accountCopy } = createRequire(import.meta.url)("../../../../apps/web/src/copy/account-copy.ts")
 export const { boxCopy } = createRequire(import.meta.url)("../../../../apps/web/src/copy/box-copy.ts")
-export const { designCopy } = createRequire(import.meta.url)("../../../../apps/web/src/copy/design-copy.ts")
+export const { designCopy, designFileCopy } = createRequire(import.meta.url)(
+  "../../../../apps/web/src/copy/design-copy.ts",
+)
 
 export const { picturePanelCopy: pictureCopy, pictureWords } = createRequire(import.meta.url)(
   "../../../../apps/web/src/copy/picture-panel-copy.ts",
@@ -45,7 +53,10 @@ export function readReplaceImageCopy() {
   return createRequire(import.meta.url)("../../../../apps/web/src/copy/picture-copy.ts").pictureCopy.replace
 }
 
-export const { slideListCopy } = createRequire(import.meta.url)("../../../../apps/web/src/copy/slide-list-copy.ts")
+export const { slideListCopy, slideMenuCopy, slideSkipCopy } = createRequire(import.meta.url)(
+  "../../../../apps/web/src/copy/slide-list-copy.ts",
+)
+export const { slideViewCopy } = createRequire(import.meta.url)("../../../../apps/web/src/copy/slide-view-copy.ts")
 
 export const { notesCopy } = createRequire(import.meta.url)("../../../../apps/web/src/copy/notes-copy.ts")
 export const { frameCopy, layoutWords } = createRequire(import.meta.url)("../../../../apps/web/src/copy/frame-copy.ts")
@@ -54,11 +65,13 @@ export const { shortcutCopy } = createRequire(import.meta.url)("../../../../apps
 
 export const { guideWords } = createRequire(import.meta.url)("../../../../apps/web/src/copy/guide-copy.ts")
 export const { textCopy, textWords } = createRequire(import.meta.url)("../../../../apps/web/src/copy/text-copy.ts")
-export const { editorCopy, blockCopy, refusalCopy } = createRequire(import.meta.url)(
+export const { editorCopy, editorFileCopy, blockCopy, refusalCopy, refusalFileCopy } = createRequire(import.meta.url)(
   "../../../../apps/web/src/copy/editor-copy.ts",
 )
 
-export const { exportCopy } = createRequire(import.meta.url)("../../../../apps/web/src/copy/export-copy.ts")
+export const { exportCopy, exportFileCopy } = createRequire(import.meta.url)(
+  "../../../../apps/web/src/copy/export-copy.ts",
+)
 export const { settingsCopy } = createRequire(import.meta.url)("../../../../apps/web/src/copy/settings-copy.ts")
 
 export const { deckViewCopy } = createRequire(import.meta.url)("../../../../apps/web/src/copy/deck-view-copy.ts")

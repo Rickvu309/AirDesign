@@ -3,6 +3,7 @@ import { memoryDoomRemote, memoryStorage, createDoomDeck } from "@airdesign/live
 import { productFormats, style } from "@airdesign/taste"
 import { renderToStaticMarkup } from "react-dom/server"
 import { expect, it } from "vitest"
+import { openedAs } from "@/lib/testing/opened-as"
 import { type EditorClient, typingPreview } from "./deck-session/index"
 import { SlideSidebar, type SlideStrip, useSlideStrip } from "./slide-list/index"
 
@@ -30,7 +31,7 @@ function stripOf(client: EditorClient): SlideStrip {
     })
     return null
   }
-  renderToStaticMarkup(<Probe />)
+  renderToStaticMarkup(openedAs(doom.deckProduct(client.view()), <Probe />))
   return strip!
 }
 
@@ -53,12 +54,12 @@ it.each(productFormats.page)("adds a blank page to a $name file, and undo takes 
 it("offers slide layouts in a deck, and one plain button in a page file", async () => {
   const shown = async (size: doom.ProductSize) => {
     const client = (await opened(size)) as unknown as EditorClient
-    return renderToStaticMarkup(<SlideSidebar title="Fair" strip={stripOf(client)} />)
+    return renderToStaticMarkup(openedAs(size.product, <SlideSidebar title="Fair" strip={stripOf(client)} />))
   }
   const [deck, page] = [await shown(productFormats.deck[0]!.size), await shown(productFormats.page[0]!.size)]
   expect(deck).toContain("data-new-slide-layouts")
   expect(page).not.toContain("data-new-slide-layouts")
-  expect(page.match(/New slide/g)).toHaveLength(1)
+  expect(page.match(/New page/g)).toHaveLength(1)
 })
 
 it("still adds a titled slide to a deck", async () => {

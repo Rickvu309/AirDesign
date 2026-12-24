@@ -12,15 +12,16 @@ import {
   readDeckId,
   readTurn,
   type AiraRunContext,
+  type DeckId,
   type ModelInput,
-  type ModelMessage,
   type ModelTool,
   type ReplyBlock,
 } from "@airdesign/catalog"
-import { bytesOf } from "@airdesign/doom"
+import { bytesOf, type Product } from "@airdesign/doom"
 import { carriedInstructions, forAdmin } from "@airdesign/agent"
 import { allowance, usage } from "@airdesign/usage"
 import { airaOffered, capOf, hostedLimits, type AiraLimits } from "./aira-limits.js"
+import { airaMessages } from "./aira-messages.js"
 import { ceilingRefusal, sharedSpend } from "./shared-spend.js"
 import {
   readLedger,
@@ -40,6 +41,8 @@ import { lockedLog, writeLog } from "../account/caller-log.js"
 import { overloaded, play, type AiraEvent, type Counts, type Played, type Reported } from "./aira-stream.js"
 import { type Sql, withLock } from "../platform/pool.js"
 import { accountId, type Signal, type Track } from "../signals/signals.js"
+
+export { airaMessages }
 
 export const airaModel = "claude-sonnet-5-6"
 export const airaEfforts = ["low", "medium", "high", "xhigh", "max"] as const
@@ -61,17 +64,6 @@ const airaConversation = `A message may include a "Selected edit target (stable 
 Use ${airaAskTool.name} by itself, at most once per request, only when the answer would materially change the work and you cannot infer it from the brief or deck. Ask one question with two to four short options. If the person delegates the decision or no question is needed, use your judgment.`
 
 export const airaSystem = `${airaRole}\n\n${airaPlanning}\n\n${airaConversation}\n\n${carriedInstructions()}`
-
-export function airaMessages(deck: string, messages: readonly ModelMessage[]): readonly ModelMessage[] {
-  const [first, ...rest] = messages
-  if (first?.role !== "user") return messages
-  const named = { type: "text" as const, text: `The deck for this conversation is ${deck}.` }
-  const content =
-    typeof first.content === "string"
-      ? [named, { type: "text" as const, text: first.content }]
-      : [named, ...first.content]
-  return [{ role: "user", content }, ...rest]
-}
 
 export type ModelCall = {
   readonly model: string
@@ -114,6 +106,7 @@ export type AiraSettings = {
 type AiraHost = {
   readonly settings: AiraSettings | undefined
   readonly db: Sql
+  readonly productOf: (deck: DeckId) => Promise<Product>
   readonly now: () => number
   readonly mint: () => string
   readonly closing: Closing
@@ -437,7 +430,7 @@ export async function airaTurn(
       { ...settings, key: settings.key, secret: settings.secret },
       account,
       {
-        messages: airaMessages(parsed.deck, parsed.messages),
+        messages: airaMessages(parsed.deck, await host.productOf(parsed.deck), parsed.messages),
         ...(runContext === undefined ? {} : { runContext }),
         system: forAdmin(airaSystem, host.admin === true),
         tools: airaTools,

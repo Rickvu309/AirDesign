@@ -6,6 +6,7 @@ import { TemplateModePill, type PillLine } from "../slide-list/index"
 import { PostExportNotice } from "./post-export-notice"
 import type { ExportFlow } from "@/export/export-flow"
 import { useViewWhile } from "@/lib/doom-slice"
+import { useOpenProduct } from "@/lib/open-product"
 
 export type TemplateMode = {
   readonly access: GeneralAccess | undefined
@@ -21,9 +22,10 @@ export function useTemplateMode(
   deck: string,
   start: Pick<EditorStart, "templateAccess" | "canMakeTemplate" | "postExport">,
 ): TemplateMode {
+  const product = useOpenProduct()
   const template = useMakeTemplate()
   const canMake = start.templateAccess === undefined && start.canMakeTemplate !== false
-  const make = (keepImages = false) => void template.make(deck, keepImages)
+  const make = (keepImages = false) => void template.make(deck, product, keepImages)
   return {
     access: start.templateAccess,
     canMake,

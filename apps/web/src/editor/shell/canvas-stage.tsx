@@ -3,7 +3,7 @@ import { SlidePaint } from "@airdesign/render"
 import { useMemo, type DragEvent, type MouseEvent, type PointerEvent, type ReactNode, type RefObject } from "react"
 import { createPortal } from "react-dom"
 import { slideTop, type CanvasEdges, type Zoom } from "@/editing/canvas-zoom"
-import { editorCopy } from "@/copy/editor-copy"
+import { editorFileCopy } from "@/copy/editor-copy"
 import { pictureCopy } from "@/copy/picture-copy"
 import { AgentArrival } from "../slide-list/index"
 import { LiveAgentAtWork } from "./agent-at-work"
@@ -25,6 +25,7 @@ import type { EditingRuns } from "@/editing/use-editing-now"
 import type { Tool } from "../canvas-gestures/index"
 import type { useTextSession } from "../text/index"
 import { useWatchedValue, type Watched } from "./watched"
+import { useOpenProduct } from "@/lib/open-product"
 
 type TextApi = ReturnType<typeof useTextSession>
 
@@ -148,6 +149,7 @@ export function CanvasStage({
   readonly panel: RightPanel
   readonly shapes: ShapesShown | undefined
 }) {
+  const product = useOpenProduct()
   const finger = useFingerPointer()
   const carried = flight?.carried
   const flying = useMemo(
@@ -172,7 +174,7 @@ export function CanvasStage({
         data-canvas-fit={zoom === "fit" ? "true" : "false"}
         data-editor-stage=""
         data-editor-ready={ready ? deck : undefined}
-        aria-label={editorCopy.canvas}
+        aria-label={editorFileCopy[product].canvas}
         role="application"
         tabIndex={0}
         className={

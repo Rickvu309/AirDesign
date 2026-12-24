@@ -2,13 +2,16 @@ import type * as doom from "@airdesign/doom"
 import { useId } from "react"
 import { Button } from "@/components/ui/button"
 import { designCopy } from "@/copy/design-copy"
+import { colorFileCopy } from "@/copy/color-copy"
 import { pictureCopy } from "@/copy/picture-copy"
+import { useOpenProduct } from "@/lib/open-product"
 
 export function BrandColor(props: {
   readonly color: doom.Hex
   readonly loading: boolean
   readonly onApply: () => void
 }) {
+  const product = useOpenProduct()
   const pendingId = useId()
   return (
     <div data-brand-color={props.color}>
@@ -23,13 +26,13 @@ export function BrandColor(props: {
           type="button"
           variant="ghost"
           size="panel-caption"
-          title={pictureCopy.applyBrandColor(props.color)}
+          title={colorFileCopy[product].applyLabel(props.color)}
           aria-describedby={props.loading ? pendingId : undefined}
           focusableWhenDisabled
           disabled={props.loading}
           onClick={props.onApply}
         >
-          {pictureCopy.applyToDeck}
+          {colorFileCopy[product].apply}
         </Button>
       </div>
       <p id={pendingId} role="status" className="mt-1 text-xs text-muted-foreground empty:sr-only">

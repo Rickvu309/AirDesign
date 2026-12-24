@@ -111,7 +111,7 @@ export default async function drive(kit) {
   expect(await call("undo_run", { deck, runId: inserted.runId })).toMatchObject({ ok: true })
   await expect(canvases.locator(inCalendar)).toHaveCount(0, slowPaint)
 
-  await page.getByRole("button", { name: slideListCopy.addSlide, exact: true }).click()
+  await page.getByRole("button", { name: slideListCopy.deck.addSlide, exact: true }).click()
   await expect
     .poll(async () => Object.values(await saved()).filter((node) => node.type === "slide"), slowPaint)
     .toHaveLength(3)

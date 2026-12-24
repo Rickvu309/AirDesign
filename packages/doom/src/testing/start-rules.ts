@@ -6,6 +6,7 @@ export const starts: StartLayout = {
   deckName: { deck: "Blank deck", page: "Blank page" },
   title: { name: "Title", chars: "Untitled" },
   subtitle: { name: "Subtitle", chars: "Subtitle" },
+  slideName: { deck: "Slide", page: "Page" },
   middleShare: 1 / 2,
   titleHighShare: 11 / 125,
   subtitleHighShare: 1 / 8,

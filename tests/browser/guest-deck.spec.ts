@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto"
 import { expect, type Browser, type Page } from "@playwright/test"
 import { presentCopy } from "../../apps/web/src/copy/present-copy"
-import { sharedDeckCopy } from "../../apps/web/src/copy/shared-deck-copy"
+import { sharedDeckCopy, sharedFileCopy } from "../../apps/web/src/copy/shared-deck-copy"
 import { slideListCopy } from "../../apps/web/src/copy/slide-list-copy"
 import { forward, signInBrowser, test, type Stack } from "./api-stack"
 import { orderKeyBetween } from "../../packages/doom/src/index.ts"
@@ -41,7 +41,7 @@ test("a signed-out guest views an edit link's slides, then edits after signing i
   baseURL,
 }) => {
   const owner = await openEditor(page, context, stack)
-  await page.getByRole("button", { name: slideListCopy.addSlide }).click()
+  await page.getByRole("button", { name: slideListCopy.deck.addSlide }).click()
   await expect.poll(async () => (await savedSlides(stack, owner)).length).toBe(2)
   await linked(stack, owner.deck, owner.cookie, "everyone", "can-edit")
   const visitor = await signedOut(browser, stack, baseURL)
@@ -50,7 +50,7 @@ test("a signed-out guest views an edit link's slides, then edits after signing i
   const shown = visitor.locator('[data-present-page="stage"]')
   await expect(shown).toBeVisible()
   await expect(shown.getByRole("heading", { level: 1 })).not.toBeEmpty()
-  await expect(shown).toContainText(sharedDeckCopy.sharedToEdit(await ownerOf(visitor, owner.deck)))
+  await expect(shown).toContainText(sharedFileCopy.deck.sharedToEdit(await ownerOf(visitor, owner.deck)))
   await expect(visitor.locator("[data-slide-box], [data-editor-ready]")).toHaveCount(0)
   const position = visitor.locator("[data-shared-position]")
   await expect(position).toHaveText(sharedDeckCopy.counter(1, 2))
@@ -88,8 +88,8 @@ test("a signed-out guest gets only a sign-in ask for a private deck, and a view 
   await expect(phone.locator("[data-shared-position]")).toHaveText(sharedDeckCopy.counter(1, 1))
   const named = await ownerOf(phone, owner.deck)
   const stage = phone.locator('[data-present-page="stage"]')
-  await expect(stage).not.toContainText(sharedDeckCopy.sharedToEdit(named))
-  if (named !== null) await expect(stage).toContainText(sharedDeckCopy.sharedBy(named))
+  await expect(stage).not.toContainText(sharedFileCopy.deck.sharedToEdit(named))
+  if (named !== null) await expect(stage).toContainText(sharedFileCopy.deck.sharedBy(named))
   await expect(phone.getByRole("link", { name: sharedDeckCopy.signIn, exact: true })).toBeVisible()
 })
 

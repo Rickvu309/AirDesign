@@ -1,4 +1,5 @@
 import { airaRoutes, catalog, mcpRoutes, projectTools, type ReplyBlock, type ToolCall } from "@airdesign/catalog"
+import type { Product } from "@airdesign/doom"
 import { askAira, type AiraChat, type AskOptions } from "../aira-loop"
 
 export const deck = "deck"
@@ -105,6 +106,7 @@ export async function asking(
   text: string,
   link: ReturnType<typeof scripted>,
   more: Pick<AskOptions, "added" | "changedSlides"> & {
+    readonly product?: Product
     readonly stopOn?: (chat: AiraChat) => boolean
   } = {},
 ) {
@@ -113,6 +115,7 @@ export async function asking(
   const done = await askAira(chat, text, {
     signal: stopping.signal,
     fetch: link.send,
+    product: more.product ?? "deck",
     ...(more.added === undefined ? {} : { added: more.added }),
     ...(more.changedSlides === undefined ? {} : { changedSlides: more.changedSlides }),
     show: (next) => {

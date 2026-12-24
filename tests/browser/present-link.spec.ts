@@ -17,7 +17,7 @@ test("the owner copies a present link from the Present menu and a signed-out vis
 }) => {
   const { sessionCookieName, shareRoutes } = await catalog()
   const opened = await openEditor(page, context, stack)
-  await page.getByRole("button", { name: slideListCopy.addSlide }).click()
+  await page.getByRole("button", { name: slideListCopy.deck.addSlide }).click()
   await expect.poll(async () => (await savedSlides(stack, opened)).length).toBe(2)
 
   await page.locator("[data-present-options]").click()

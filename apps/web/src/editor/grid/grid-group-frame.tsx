@@ -1,10 +1,11 @@
 import { useEffect, useState, type PointerEvent, type RefObject } from "react"
 import { Button } from "@/components/ui/button"
-import { slideListCopy } from "@/copy/slide-list-copy"
+import { slideListCopy, slideMenuCopy } from "@/copy/slide-list-copy"
 import { gridGroupCommand } from "./editor-grid-keys"
 import type { GridBand } from "./grid-drop"
 import type { GridRect } from "@/editing/grid-layout"
 import { gridGrip } from "@/editing/grid-camera"
+import { useOpenProduct } from "@/lib/open-product"
 
 export type GridGroupHover = "band" | "slide" | "handle" | "add"
 
@@ -94,6 +95,7 @@ export function GridGroupFrame({
   readonly onMove: (direction: "up" | "down") => void
   readonly onFocusGrip: (focused: boolean) => void
 }) {
+  const product = useOpenProduct()
   return (
     <div
       data-grid-group-frame
@@ -112,8 +114,8 @@ export function GridGroupFrame({
           variant="ghost"
           size="icon"
           data-group-handle
-          aria-label={slideListCopy.moveGroup(number + 1)}
-          aria-keyshortcuts={slideListCopy.groupKeys}
+          aria-label={slideListCopy[product].moveGroup(number + 1)}
+          aria-keyshortcuts={slideMenuCopy.groupKeys}
           disabled={blocked}
           className="absolute"
           style={{

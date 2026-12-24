@@ -58,7 +58,7 @@ test("a slide dropped at another slide group's start joins it there, saves, surv
   await page.mouse.up()
   await expect(ghost(page)).toHaveCount(0)
   await expect.poll(saved).toEqual([picked(opened.ids, [2, 3, 4]), picked(opened.ids, [1, 5, 6, 7, 8])])
-  await expect(said(page)).toHaveText(slideListCopy.moved(1, 4))
+  await expect(said(page)).toHaveText(slideListCopy.deck.moved(1, 4))
   await expect(entry(page, 4)).toHaveAttribute("aria-current", "true")
   await page.keyboard.press("ControlOrMeta+z")
   await expect.poll(saved).toEqual(start)
@@ -92,7 +92,7 @@ test("a slide dropped at another slide group's start joins it there, saves, surv
   await expect(bar(page)).toHaveAttribute("data-drop-place", "1")
   await page.mouse.up()
   await expect.poll(saved).toEqual([picked(opened.ids, [5, 7, 1, 2, 3, 4]), picked(opened.ids, [6, 8])])
-  await expect(said(page)).toHaveText(slideListCopy.movedSeveral(2, 1))
+  await expect(said(page)).toHaveText(slideListCopy.deck.movedSeveral(2, 1))
   expect(await selectedNumbers(page)).toEqual([1, 2])
   await page.keyboard.press("ControlOrMeta+z")
   await expect.poll(saved).toEqual(start)
@@ -132,7 +132,7 @@ test("slides in the dragged slide's own group move aside, go back, and stay put 
   await hoverOver(page, 3, 0.8)
   await expect.poll(() => shiftOf(page, 2)).toBeCloseTo(-step, 0)
   await page.mouse.up()
-  await expect(said(page)).toHaveText(slideListCopy.moved(1, 3))
+  await expect(said(page)).toHaveText(slideListCopy.deck.moved(1, 3))
   for (const number of [1, 2, 3, 4]) {
     await expect(card(page, number)).toHaveCSS("transform", "none")
     await expect(card(page, number)).toHaveCSS("transition-duration", "0s")
@@ -182,7 +182,7 @@ test("a whole slide group drags by its grip: Escape, leaving the canvas and empt
   }
   const moved = [start[0], start[2], start[1]]
   await expect.poll(saved).toEqual(moved)
-  await expect(said(page)).toHaveText(slideListCopy.groupMoved(3, 2))
+  await expect(said(page)).toHaveText(slideListCopy.deck.groupMoved(3, 2))
   await expect(grip(page, 2)).toBeFocused()
   await page.keyboard.press("ControlOrMeta+z")
   await expect.poll(saved).toEqual(start)
@@ -211,7 +211,7 @@ test("Alt+Up and Alt+Down move the slide group whose grip has focus, the grip ke
   await grip(page, 3).focus()
   await page.keyboard.press("Alt+ArrowUp")
   await expect.poll(saved).toEqual([one, three, two])
-  await expect(said(page)).toHaveText(slideListCopy.groupMoved(3, 2))
+  await expect(said(page)).toHaveText(slideListCopy.deck.groupMoved(3, 2))
   await expect(grip(page, 2)).toBeFocused()
   await page.keyboard.press("Alt+ArrowDown")
   await expect.poll(saved).toEqual([one, two, three])
@@ -293,7 +293,7 @@ test("a slide group moved and a slide added in a new group offline land once the
       [7, 8, 9, 10],
     ])
   await entry(page, 5).click({ button: "right" })
-  await page.getByRole("menuitem", { name: slideListCopy.addBelowMenu }).click()
+  await page.getByRole("menuitem", { name: slideListCopy.deck.addBelowMenu }).click()
   await expect.poll(() => shownGroups(page)).toEqual([[1, 2, 3, 4], [5, 6], [7], [8, 9, 10, 11]])
   expect(await saved()).toEqual(start)
   offline = false

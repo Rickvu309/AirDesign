@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test"
-import { slideListCopy } from "../../bin/product-copy.mjs"
+import { slideViewCopy } from "../../bin/product-copy.mjs"
 import { accent, openDoomDeck, spot } from "../doom-deck.mjs"
 import { addSlides, entries } from "../doom-slides.mjs"
 
@@ -18,7 +18,7 @@ async function drive(kit) {
   const { page } = kit
   await openDoomDeck(kit, layers)
   await addSlides(page, 1)
-  await page.getByRole("button", { name: slideListCopy.gridView }).click()
+  await page.getByRole("button", { name: slideViewCopy.deck.gridView }).click()
   await expect(entries(page)).toHaveCount(2)
   await page.locator('[data-editor-grid] [data-node="g:1"]').click()
   await expect(page.locator("[data-editor-grid] [data-grid-edit]")).toHaveCount(1)

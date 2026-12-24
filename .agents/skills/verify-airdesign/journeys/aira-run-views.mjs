@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test"
-import { airaCopy, undoCopy } from "../bin/product-copy.mjs"
+import { airaCopy, airaFileCopy, undoCopy } from "../bin/product-copy.mjs"
 import { readDoom, openDoomDeck } from "../look/doom-deck.mjs"
 import { entry } from "../look/doom-slides.mjs"
 import { connectOutsideAgent } from "./aira-panel.mjs"
@@ -185,24 +185,24 @@ export default async function drive(kit) {
   await expect(planRows).not.toContainText(longTitle)
   await expect(planRows.locator('[data-plan-state="done"]')).toHaveCount(1)
   await expect(planRows.locator('[data-plan-state="checking"]')).toHaveCount(1)
-  await expect(dock).toContainText(airaCopy.checkingSlide(2))
+  await expect(dock).toContainText(airaFileCopy.deck.checkingSlide(2))
   await expect(progress).toHaveAttribute("value", "1")
   await expect(progress).toHaveAttribute("max", "3")
   await expect(planRows.locator('[data-plan-state="checking"]')).toHaveAttribute("aria-current", "step")
   await expect(planRows.locator("[data-doom-slide]")).toHaveCount(2)
   await capture("progress")
   await entry(page, 1).click()
-  await planRows.getByRole("button", { name: airaCopy.openRunSlide(2) }).click()
+  await planRows.getByRole("button", { name: airaFileCopy.deck.openRunSlide(2) }).click()
   await expect(entry(page, 2)).toHaveAttribute("aria-current", "true")
   await expect(page.locator("[data-slide-box]").getByText("72%", { exact: true })).toBeVisible()
 
   await finishView(panel, repair)
   await expect(dock).toHaveCount(0)
-  await expect(summary.locator("[data-aira-verdict]")).toHaveText(airaCopy.runVerdict(2, 3, 2))
+  await expect(summary.locator("[data-aira-verdict]")).toHaveText(airaFileCopy.deck.runVerdict(2, 3, 2))
   await expect(summary).toContainText(reason)
   await expect(panel.locator("[data-aira-failed]")).toHaveCount(0)
   await expect(summary.locator("[data-aira-slide]")).toHaveCount(2)
-  await expect(summary.getByRole("button", { name: airaCopy.openRunSlide(3) })).toHaveCount(0)
+  await expect(summary.getByRole("button", { name: airaFileCopy.deck.openRunSlide(3) })).toHaveCount(0)
   await expect(summary.getByRole("button", { name: undoCopy.undo })).toBeEnabled()
   await capture("summary")
   const saved = (await readDoom(kit, opened)).fold
@@ -215,7 +215,7 @@ export default async function drive(kit) {
   ).toBe(true)
 
   await page.reload()
-  await summary.getByRole("button", { name: airaCopy.openRunSlide(1) }).click()
+  await summary.getByRole("button", { name: airaFileCopy.deck.openRunSlide(1) }).click()
   await expect(entry(page, 1)).toHaveAttribute("aria-current", "true")
   await summary.getByRole("button", { name: undoCopy.undo }).click()
   await expect(summary).toHaveCount(0)

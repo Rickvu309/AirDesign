@@ -5,6 +5,7 @@ import type { AiraEnd, AiraExchange, AiraStep } from "@/aira/aira-loop"
 import { ExchangeView } from "@/aira/aira-reply"
 import { airaCopy } from "@/copy/aira-copy"
 import { productCopy } from "@/copy/product-copy"
+import { openedAs } from "@/lib/testing/opened-as"
 
 function exchange(steps: readonly AiraStep[], end: AiraEnd = "done"): AiraExchange {
   return { asked: "Make the title shorter", steps, end, runs: [] }
@@ -12,7 +13,10 @@ function exchange(steps: readonly AiraStep[], end: AiraEnd = "done"): AiraExchan
 
 function view(of: AiraExchange, phase?: Activity) {
   return renderToStaticMarkup(
-    <ExchangeView exchange={of} resets={undefined} onUndo={undefined} onRetry={undefined} phase={phase} />,
+    openedAs(
+      "deck",
+      <ExchangeView exchange={of} resets={undefined} onUndo={undefined} onRetry={undefined} phase={phase} />,
+    ),
   )
 }
 
@@ -61,13 +65,16 @@ describe("step motion", () => {
     const first = { kind: "tool", id: "first", name: "airdesign_execute", state: "working" } satisfies AiraStep
     const second = { ...first, id: "second" }
     const markup = renderToStaticMarkup(
-      <ExchangeView
-        exchange={exchange([first, second], "working")}
-        resets={undefined}
-        onUndo={undefined}
-        onRetry={undefined}
-        activeTool={first.id}
-      />,
+      openedAs(
+        "deck",
+        <ExchangeView
+          exchange={exchange([first, second], "working")}
+          resets={undefined}
+          onUndo={undefined}
+          onRetry={undefined}
+          activeTool={first.id}
+        />,
+      ),
     )
     expect(marks(markup)).toEqual(["progress"])
   })
@@ -116,14 +123,17 @@ describe("the status mark", () => {
     const tool = view(exchange([running], "working"), "tool")
     expect(tool).not.toContain("data-aira-mark")
     const markup = renderToStaticMarkup(
-      <ExchangeView
-        exchange={exchange([running], "working")}
-        resets={undefined}
-        onUndo={undefined}
-        onRetry={undefined}
-        phase="next"
-        activeTool={undefined}
-      />,
+      openedAs(
+        "deck",
+        <ExchangeView
+          exchange={exchange([running], "working")}
+          resets={undefined}
+          onUndo={undefined}
+          onRetry={undefined}
+          phase="next"
+          activeTool={undefined}
+        />,
+      ),
     )
     expect(markup).toMatch(/data-aira-mark="aira"[^>]*data-moving/u)
     expect(marks(markup)).not.toContain("progress")

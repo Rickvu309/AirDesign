@@ -16,4 +16,5 @@ export type StartRules = {
   readonly deckName: Readonly<Record<Product, string>>
   readonly title: Placeholder
   readonly subtitle: Placeholder
+  readonly slideName: Readonly<Record<Product, string>>
 }

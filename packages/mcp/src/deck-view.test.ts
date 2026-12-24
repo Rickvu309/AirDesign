@@ -5,7 +5,7 @@ import { memoryDecks } from "@airdesign/agent/testing/evals"
 import { Client, InMemoryTransport, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
 import { describe, expect, it } from "vitest"
 
-import { deckViewShell, shellFailed } from "./deck-view.js"
+import { deckViewShell } from "./deck-view.js"
 import { createServer, createServerHandler, type ViewHost } from "./index.js"
 
 const origin = "https://studio.example"
@@ -298,7 +298,9 @@ describe("the deck view as an MCP App", () => {
     { failure: "a server error", answer: async () => new Response("down", { status: 502 }) },
   ])("says the deck could not load after $failure instead of a blank box", async ({ answer }) => {
     const { document } = await runShell(answer)
-    expect(document.getElementById("root")?.textContent).toBe(shellFailed)
+    expect(document.getElementById("root")?.textContent).toBe(
+      "AirDesign couldn't load this file. Try again in a moment.",
+    )
     expect(document.head.querySelectorAll("script[src], link")).toHaveLength(0)
   })
 

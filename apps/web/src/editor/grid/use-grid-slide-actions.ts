@@ -10,6 +10,8 @@ import { pickedSlides, type GridPick } from "../slide-list/index"
 import type { SlideMenuAnchor, SlideMenuSet } from "../slide-list/index"
 import { setMoveAt, slideSetAction } from "../slide-list/index"
 import type { EditorStrip } from "../slide-list/index"
+import type { Product } from "@airdesign/doom"
+import { useOpenProduct } from "@/lib/open-product"
 
 export type GridMenu = { readonly index: number; readonly anchor: SlideMenuAnchor; readonly pointer: boolean }
 
@@ -17,15 +19,21 @@ type OpenMenu = Omit<GridMenu, "index"> & { readonly slide: string }
 
 type Follow = { readonly grip: NodeId } | "current" | null
 
-function gridMoveMessage(groups: readonly GridRange[], held: readonly number[], at: number, group: boolean): string {
+function gridMoveMessage(
+  product: Product,
+  groups: readonly GridRange[],
+  held: readonly number[],
+  at: number,
+  group: boolean,
+): string {
   const first = at - held.filter((index) => index < at).length
   if (!group)
     return held.length === 1
-      ? slideListCopy.moved((held[0] ?? first) + 1, first + 1)
-      : slideListCopy.movedSeveral(held.length, first + 1)
+      ? slideListCopy[product].moved((held[0] ?? first) + 1, first + 1)
+      : slideListCopy[product].movedSeveral(held.length, first + 1)
   const from = groups.findIndex((range) => range.start === held[0])
   const to = groups.filter((range) => range.start < at && range.start !== held[0]).length
-  return slideListCopy.groupMoved(from + 1, to + 1)
+  return slideListCopy[product].groupMoved(from + 1, to + 1)
 }
 
 export function pointAt(x: number, y: number): SlideMenuAnchor {
@@ -55,6 +63,7 @@ export function useGridSlideActions({
   readonly onOpen: (index: number) => void
   readonly onAdding: () => void
 }) {
+  const product = useOpenProduct()
   const ids: readonly string[] = layout.cards.map((card) => card.id)
   const shape = layout.cards.map((card) => `${String(card.group)}:${card.id}`).join(",")
   const { current, count } = strip
@@ -108,7 +117,7 @@ export function useGridSlideActions({
       return
     }
     pickIds(keep ? [] : movedIds)
-    announce(gridMoveMessage(groups, moved, at, keep))
+    announce(gridMoveMessage(product, groups, moved, at, keep))
   }
 
   function add(index: number, side: "same" | "new") {
@@ -119,7 +128,7 @@ export function useGridSlideActions({
     strip.onAdd(undefined, index, side)
   }
 
-  const onSet = slideSetAction(strip, held, {
+  const onSet = slideSetAction(product, strip, held, {
     follow: () => {
       follow.current = "current"
     },

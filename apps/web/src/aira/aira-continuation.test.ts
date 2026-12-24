@@ -1,6 +1,6 @@
 import { airaBodyCap, airaMessageCap, airaRoutes, airaWordBytes, readTurn, type ReplyBlock } from "@airdesign/catalog"
 import { describe, expect, it, vi } from "vitest"
-import { airaCopy } from "@/copy/aira-copy"
+import { airaCopy, airaFileCopy } from "@/copy/aira-copy"
 import { airaChat, askAira, retryAira } from "./aira-loop"
 import {
   asking,
@@ -43,7 +43,12 @@ describe("long Aira requests", () => {
     expect(shown.map((chat) => chat.exchanges[0]?.end)).not.toContain("done")
     expect(link.turnsSent()).toHaveLength(2)
     for (const messages of link.turnsSent()) expect(readTurn({ deck, messages }).ok).toBe(true)
-    const retried = await retryAira(done, { fetch: link.send, signal: new AbortController().signal, show: () => {} })
+    const retried = await retryAira(done, {
+      product: "deck",
+      fetch: link.send,
+      signal: new AbortController().signal,
+      show: () => {},
+    })
     expect(retried.exchanges[0]?.end).toBe("done")
     expect(link.turnsSent()[2]?.at(-1)).toMatchObject({ role: "user", content: expect.stringMatching(/continue/iu) })
     expect(link.toolsSent()).toEqual([])
@@ -75,7 +80,7 @@ describe("long Aira requests", () => {
       )
       const { done } = await asking(airaChat(deck), "Retitle", link)
       expect(done.exchanges[0]).toMatchObject({ end: "done", runs: ["run-1"] })
-      expect(done.exchanges[0]?.steps.at(-1)).toEqual({ kind: "text", text: airaCopy.noReply })
+      expect(done.exchanges[0]?.steps.at(-1)).toEqual({ kind: "text", text: airaFileCopy.deck.noReply })
       const next = await asking(done, "Now the next slide", link)
       expect(next.done.exchanges[1]?.end).toBe("done")
       for (const messages of link.turnsSent()) expect(readTurn({ deck, messages }).ok).toBe(true)
@@ -187,6 +192,7 @@ describe("long Aira requests", () => {
       const link = scripted([{ lines: [said("Half")], then: "drop" }], [])
       const controller = new AbortController()
       const pending = askAira(airaChat(deck), "Retitle", {
+        product: "deck",
         signal: controller.signal,
         fetch: link.send,
         show: () => {},
@@ -351,6 +357,7 @@ describe("long Aira requests", () => {
     try {
       const controller = new AbortController()
       const pending = askAira(airaChat(deck), "Retitle", {
+        product: "deck",
         signal: controller.signal,
         fetch: link.send,
         show: () => undefined,

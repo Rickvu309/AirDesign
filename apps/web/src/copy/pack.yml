@@ -40,10 +40,11 @@ public:
   - shared-deck-copy.ts
   - shortcut-copy.ts
   - slide-list-copy.ts
+  - slide-view-copy.ts
   - story-ideas-copy.ts
   - template-copy.ts
   - text-copy.ts
   - undo-copy.ts
   - usage-copy.ts
-max_public_names: 178
+max_public_names: 174
 max_lines: 2410

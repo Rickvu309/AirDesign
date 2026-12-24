@@ -1,7 +1,6 @@
 import { fontRoutes } from "../../packages/fonts/src/index.ts"
 import { expect, type Page } from "@playwright/test"
-import { designCopy } from "../../apps/web/src/copy/design-copy"
-import { exportCopy } from "../../apps/web/src/copy/export-copy"
+import { exportCopy, exportFileCopy } from "../../apps/web/src/copy/export-copy"
 import { test } from "./api-stack"
 import { landNodes, openEditor, spot } from "./editor-deck"
 import { dialog, openExport, printTitles, recordPrints } from "./export-pdf-controls"
@@ -68,7 +67,7 @@ for (const font of ["slow", "failed", "corrupt", "hung"] as const) {
         await expect(printedRun).not.toHaveAttribute("data-font-pending")
         await expect(printedRun).toHaveCSS("font-family", /airdesign-face-.*family%3DGeist%26/)
         await page.evaluate(() => window.dispatchEvent(new Event("afterprint")))
-        await expect(page.getByText(designCopy.slidesFontFailed)).toBeVisible()
+        await expect(page.getByText(exportFileCopy.deck.fontsFailed)).toBeVisible()
         await expect(page.locator('[data-slide-box] [data-node="t:7"] [data-font-pending]')).toHaveCount(0)
       } else {
         await expect(dialog(page)).toBeVisible()
@@ -136,13 +135,13 @@ test("Try again after an export drew a failed font in the fallback loads that fo
   const printedRun = printPages(page).locator('[data-node="t:7"] [data-run]')
   await expect(printedRun).toHaveCSS("font-family", /airdesign-face-.*family%3DGeist%26/)
   await page.evaluate(() => window.dispatchEvent(new Event("afterprint")))
-  await expect(page.getByText(designCopy.slidesFontFailed)).toBeVisible()
+  await expect(page.getByText(exportFileCopy.deck.fontsFailed)).toBeVisible()
   failing = false
   await page.getByRole("button", { name: exportCopy.tryAgain }).click()
   await expect.poll(() => printTitles(page), { timeout: 20_000 }).toHaveLength(2)
   await expect(printedRun).toHaveCSS("font-family", /airdesign-face-.*family%3DMontserrat%26/)
   await page.evaluate(() => window.dispatchEvent(new Event("afterprint")))
-  await expect(page.getByText(designCopy.slidesFontFailed)).toHaveCount(0)
+  await expect(page.getByText(exportFileCopy.deck.fontsFailed)).toHaveCount(0)
   await expect(page.locator('[data-slide-box] [data-node="t:7"] [data-run]')).toHaveCSS(
     "font-family",
     /airdesign-face-.*family%3DMontserrat%26/,

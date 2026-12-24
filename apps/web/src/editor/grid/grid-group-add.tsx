@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { slideListCopy } from "@/copy/slide-list-copy"
 import { gestureFor } from "@/lib/gestures"
+import { useOpenProduct } from "@/lib/open-product"
 
 export function share(part: number, whole: number): string {
   return `${String((part / whole) * 100)}%`
@@ -40,6 +41,7 @@ export function GridGroupAdd({
   readonly last: boolean
   readonly onAdd: () => void
 }) {
+  const product = useOpenProduct()
   const [used, setUsed] = useState(false)
   const lit = useAddSpot()
   const leaves = useCallback((node: HTMLDivElement | null) => {
@@ -48,7 +50,7 @@ export function GridGroupAdd({
     node.addEventListener("pointerleave", leave)
     return () => node.removeEventListener("pointerleave", leave)
   }, [])
-  const label = slideListCopy.addBelow(group)
+  const label = slideListCopy[product].addBelow(group)
   return (
     <div
       data-group-insert={last ? "last" : "between"}

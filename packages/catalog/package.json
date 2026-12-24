@@ -18,6 +18,10 @@
       "types": "./dist/icon-search.d.ts",
       "import": "./dist/icon-search.js"
     },
+    "./product-nouns": {
+      "types": "./dist/product-nouns.d.ts",
+      "default": "./src/product-nouns.ts"
+    },
     "./testing": {
       "types": "./dist/testing/icon-corpus.d.ts",
       "import": "./dist/testing/icon-corpus.js"

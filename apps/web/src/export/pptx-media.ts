@@ -87,11 +87,11 @@ export function sheetPictures(sheet: Element, assetUrl: AssetUrl): PictureSource
   }
 }
 
-export function downloadPptx(bytes: Uint8Array, name: string): void {
+export function downloadPptx(bytes: Uint8Array, name: string, product: doom.Product): void {
   const url = URL.createObjectURL(new Blob([bytes as BlobPart], { type: pptxType }))
   const link = document.createElement("a")
   link.href = url
-  link.download = `${exportBaseName(name)}.pptx`
+  link.download = `${exportBaseName(name, product)}.pptx`
   document.body.append(link)
   link.click()
   link.remove()

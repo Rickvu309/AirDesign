@@ -1,12 +1,14 @@
 import type * as doom from "@airdesign/doom"
 import { memo, useState, type CSSProperties, type ReactNode } from "react"
-import { slideListCopy } from "@/copy/slide-list-copy"
+import { slideListCopy, slideSkipCopy } from "@/copy/slide-list-copy"
+import { slideViewCopy } from "@/copy/slide-view-copy"
 import { slideNumberLabel } from "@/lib/slide-numbering"
 import { GridGapAdd } from "./grid-gap-add"
 import type { GridNumberPlacement } from "./grid-number"
 import type { GridCard as Placed } from "@/editing/grid-layout"
 import { SkippedSlide } from "../slide-list/index"
 import { Thumb } from "../deck-session/index"
+import { useOpenProduct } from "@/lib/open-product"
 
 export const GridCard = memo(function GridCard({
   card,
@@ -55,6 +57,7 @@ export const GridCard = memo(function GridCard({
   readonly onAdd: (index: number) => void
   readonly live?: ReactNode
 }) {
+  const product = useOpenProduct()
   const number = card.index + 1
   const [hovered, setHovered] = useState(false)
   const hover = { onPointerEnter: () => setHovered(true), onPointerLeave: () => setHovered(false) }
@@ -86,9 +89,11 @@ export const GridCard = memo(function GridCard({
         type="button"
         aria-current={current ? "true" : undefined}
         aria-label={
-          multiple && selected ? slideListCopy.selectedName(number, count) : slideListCopy.slideName(number, count)
+          multiple && selected
+            ? slideListCopy[product].selectedName(number, count)
+            : slideViewCopy[product].slideName(number, count)
         }
-        aria-description={skipped ? slideListCopy.skipped : undefined}
+        aria-description={skipped ? slideSkipCopy.skipped : undefined}
         tabIndex={reachable ? 0 : -1}
         className={
           live === undefined

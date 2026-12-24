@@ -1,16 +1,22 @@
+import { forEachProduct } from "./product-words.ts"
+
 export const exportCopy = {
   close: "Close",
-  slides: "Slides",
   range: "Range",
-  from: "First slide",
-  to: "Last slide",
-  rangeOf: (count: number) => `Choose slides from 1 to ${count}, first slide before last.`,
   allSkipped: "Every slide is skipped. Unskip a slide to export.",
   rangeSkipped: "Every slide in this range is skipped. Choose another range or unskip a slide.",
   action: "Export",
   exporting: "Exporting…",
   cancel: "Cancel",
-  fontCapacity: "Too many fonts to export at once. Export fewer slides.",
-  chooseSlides: "Choose slides",
   tryAgain: "Try again",
 } as const
+
+export const exportFileCopy = forEachProduct(({ unit, units, Units }) => ({
+  slides: Units,
+  from: `First ${unit}`,
+  to: `Last ${unit}`,
+  rangeOf: (count: number) => `Choose ${units} from 1 to ${String(count)}, first ${unit} before last.`,
+  fontCapacity: `Too many fonts to export at once. Export fewer ${units}.`,
+  fontsFailed: `Unable to load a font in these ${units}.`,
+  chooseSlides: `Choose ${units}`,
+}))

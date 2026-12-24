@@ -92,8 +92,8 @@ test("a drag on empty canvas selects every slide it crosses across slide groups,
   await expect(said(page)).toHaveText(before ?? "")
   await page.mouse.up()
   await expect(marquee(page)).toHaveCount(0)
-  await expect(said(page)).toHaveText(slideListCopy.selected(expected.length))
-  await expect(chip(page)).toHaveText(slideListCopy.selected(expected.length))
+  await expect(said(page)).toHaveText(slideListCopy.deck.selected(expected.length))
+  await expect(chip(page)).toHaveText(slideListCopy.deck.selected(expected.length))
   await expect(page.locator("[data-slide-entry][data-selected]:focus")).toHaveCount(1)
 })
 
@@ -116,7 +116,7 @@ test("Shift-drag adds to the selection, and a slide the drag leaves again goes b
   await expect.poll(() => selectedNumbers(page)).toEqual([1, 2, 7])
   await page.mouse.up()
   await page.keyboard.up(shortcutCopy.chord.other.shift)
-  await expect(said(page)).toHaveText(slideListCopy.selected(3))
+  await expect(said(page)).toHaveText(slideListCopy.deck.selected(3))
   expect(await selectedNumbers(page)).toEqual([1, 2, 7])
 })
 
@@ -132,7 +132,7 @@ test("a press on empty canvas under the drag threshold clears the selection as a
   await expect(marquee(page)).toHaveCount(0)
   await page.mouse.up()
   await expect.poll(() => selectedNumbers(page)).toEqual([])
-  await expect(said(page)).toHaveText(slideListCopy.nothingSelected)
+  await expect(said(page)).toHaveText(slideListCopy.deck.nothingSelected)
 })
 
 test("Escape mid-drag puts the selection back, and the release that follows changes nothing", async ({
@@ -152,7 +152,7 @@ test("Escape mid-drag puts the selection back, and the release that follows chan
   await page.mouse.move(from.x, from.y, { steps: 3 })
   await page.mouse.up()
   expect(await selectedNumbers(page)).toEqual([1, 2])
-  await expect(chip(page)).toHaveText(slideListCopy.selected(2))
+  await expect(chip(page)).toHaveText(slideListCopy.deck.selected(2))
 })
 
 test("a lost window ends the drag like Escape and puts the selection back", async ({ page, context, stack }) => {
@@ -205,7 +205,7 @@ test("a drag that crosses no slide takes the ring away, says so, and Select all 
   await press(page, from, to)
   await expect(marquee(page)).toHaveCount(1)
   await page.mouse.up()
-  await expect(said(page)).toHaveText(slideListCopy.nothingSelected)
+  await expect(said(page)).toHaveText(slideListCopy.deck.nothingSelected)
   expect(await selectedNumbers(page)).toEqual([])
   await page.keyboard.press("ControlOrMeta+a")
   await expect.poll(() => selectedNumbers(page)).toEqual([1, 2, 3, 4, 5, 6, 7])

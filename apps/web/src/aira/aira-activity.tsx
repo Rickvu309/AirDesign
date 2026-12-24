@@ -3,7 +3,7 @@ import { EditorIcon } from "@/components/ui/editor-icons"
 import { airaCopy } from "@/copy/aira-copy"
 import { cn } from "@/lib/class-names"
 import type { AiraEvent } from "@/aira/aira-loop"
-import { stepLine } from "@/aira/aira-steps"
+import { tellsStep } from "@/aira/aira-steps"
 import "./aira-activity.css"
 
 export const airaActivityCopy = {
@@ -37,7 +37,7 @@ export function airaActivityAfter(before: ReplyActivity | undefined, event: Acti
     case "text":
       return previous?.phase === "tool" || previous?.phase === "writing" ? previous : { phase: "writing" }
     case "running":
-      return stepLine(event.name, "working") === null ? previous : { phase: "tool", tool: event.id }
+      return tellsStep(event.name) ? { phase: "tool", tool: event.id } : previous
     case "answered":
     case "replied":
       return { phase: "next" }

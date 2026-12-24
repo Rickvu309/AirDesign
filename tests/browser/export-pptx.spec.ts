@@ -71,7 +71,7 @@ test("Export as PPTX downloads every slide as editable PowerPoint, skipped slide
     },
   ])
   await expect(page.locator('[data-slide-box] [data-node="p:1"] [data-paint="image"]')).toHaveCount(1)
-  await page.getByRole("button", { name: slideListCopy.addSlide }).click()
+  await page.getByRole("button", { name: slideListCopy.deck.addSlide }).click()
   await expect(page.locator("[data-slide-entry]")).toHaveCount(2)
   const saved = async () =>
     doom.readFold((await stack.post(doomRoutes.open.path, { deck: opened.deck }, opened.cookie)).json.fold)!

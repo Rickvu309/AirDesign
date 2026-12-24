@@ -9,7 +9,9 @@ import { cn } from "@/lib/class-names"
 import { surfaceShadow } from "@/components/ui/shadows"
 import { Button } from "@/components/ui/button"
 import { slideListCopy } from "@/copy/slide-list-copy"
+import { slideViewCopy } from "@/copy/slide-view-copy"
 import { pillClear } from "@/editor/slide-list/template-pill"
+import { useOpenProduct } from "@/lib/open-product"
 
 export function DeckTitle({
   title,
@@ -90,6 +92,7 @@ export type GridHeadProps = {
 }
 
 export function GridHead({ title, save, canAdd, onAdd, onSlides, onRename, onTrash, selected = null }: GridHeadProps) {
+  const product = useOpenProduct()
   return (
     <Island>
       <a
@@ -117,14 +120,14 @@ export function GridHead({ title, save, canAdd, onAdd, onSlides, onRename, onTra
         onClick={onAdd}
       >
         <EditorIcon name="plus" size={13} />
-        {slideListCopy.newSlide}
+        {slideListCopy[product].newSlide}
       </Button>
       <span aria-hidden="true" className="mx-1 block h-5 w-px bg-[var(--field-edge)]" />
       <Button
         type="button"
         variant="view-switch"
         size="icon"
-        aria-label={slideListCopy.slidesView}
+        aria-label={slideViewCopy[product].slidesView}
         aria-pressed={false}
         onClick={onSlides}
       >
@@ -134,7 +137,7 @@ export function GridHead({ title, save, canAdd, onAdd, onSlides, onRename, onTra
         type="button"
         variant="view-switch"
         size="icon"
-        aria-label={slideListCopy.gridView}
+        aria-label={slideViewCopy[product].gridView}
         aria-pressed
         onClick={onSlides}
       >
@@ -142,7 +145,7 @@ export function GridHead({ title, save, canAdd, onAdd, onSlides, onRename, onTra
       </Button>
       {selected === null ? null : (
         <span className="px-2 text-xs font-medium text-foreground tabular-nums" data-grid-selected>
-          {slideListCopy.selected(selected)}
+          {slideListCopy[product].selected(selected)}
         </span>
       )}
     </Island>
@@ -166,6 +169,7 @@ export function SidebarHead({
   save?: SaveSource | null
   onGrid?: () => void
 }) {
+  const product = useOpenProduct()
   return (
     <div className="flex shrink-0 flex-col pt-2 pr-2 pb-1 pl-3 max-xl:pr-1.5 max-xl:pl-2">
       <div className="relative flex h-8 items-center gap-1 max-xl:gap-0">
@@ -193,7 +197,7 @@ export function SidebarHead({
             type="button"
             variant="view-switch"
             size="icon"
-            aria-label={slideListCopy.gridView}
+            aria-label={slideViewCopy[product].gridView}
             aria-pressed={false}
             data-view-toggle
             className="max-xl:w-6"

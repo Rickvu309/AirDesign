@@ -1,5 +1,6 @@
 import { slideListCopy } from "@/copy/slide-list-copy"
 import { GridAddButton, GridPlaceholder, share, useAddSpot } from "./grid-group-add"
+import { useOpenProduct } from "@/lib/open-product"
 
 export function GridGapAdd({
   number,
@@ -18,7 +19,8 @@ export function GridGapAdd({
   readonly reachable: boolean
   readonly onAdd: () => void
 }) {
-  const label = slideListCopy.addAfter(number)
+  const product = useOpenProduct()
+  const label = slideListCopy[product].addAfter(number)
   const lit = useAddSpot()
   return (
     <div

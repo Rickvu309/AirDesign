@@ -8,7 +8,7 @@ After: export-png
 
 Share. Add an email and Invite, then set that person's permission to Can view or Can edit. General access is Restricted or Everyone. Everyone shows Anyone with the link, set to Can view or Can edit. Copy link copies the deck URL.
 
-A signed-out visitor on a Restricted deck gets "Sign in to open this deck". Everyone and Can view shows the slides, "1 / 1", and Sign in, with no editor. Everyone and Can edit adds "Sign in to edit". A signed-in Can view person, once the link is Restricted again, gets "View only" and no editor. A signed-in Can edit person gets the editor; Add slide shows up on the owner's slide list.
+A signed-out visitor on a Restricted deck gets "Sign in to open this file". Everyone and Can view shows the slides, "1 / 1", and Sign in, with no editor. Everyone and Can edit adds "Sign in to edit". A signed-in Can view person, once the link is Restricted again, gets "View only" and no editor. A signed-in Can edit person gets the editor; Add slide shows up on the owner's slide list.
 
 ## Driving it with verify-airdesign
 

@@ -1,5 +1,6 @@
 import { act, createElement } from "react"
 import { afterAll, expect, it, vi } from "vitest"
+import { openedAs } from "@/lib/testing/opened-as"
 
 const search = vi.hoisted(() => ({ current: { state: "idle" } as unknown }))
 
@@ -27,7 +28,7 @@ for (const [name, value] of Object.entries({
   vi.stubGlobal(name, value)
 const { createRoot } = await import("react-dom/client")
 const { ActionsPanel } = await import("./shell/index")
-const { editorCopy } = await import("@/copy/editor-copy")
+const { editorCopy, editorFileCopy } = await import("@/copy/editor-copy")
 
 afterAll(() => {
   vi.unstubAllGlobals()
@@ -49,7 +50,7 @@ async function panelFor(words: string) {
     reuse: vi.fn(),
   }
   const finish = vi.fn()
-  const again = () => root.render(createElement(ActionsPanel, { run, finish, onFeedback: vi.fn() }))
+  const again = () => root.render(openedAs("deck", createElement(ActionsPanel, { run, finish, onFeedback: vi.fn() })))
   await act(async () => again())
   const input = host.querySelector("input")!
   await act(async () => {
@@ -72,7 +73,7 @@ it("lists found logos and places the clicked one through the picture path", asyn
   try {
     const rows = [...panel.host.querySelectorAll<HTMLElement>("[data-logo-option]")]
     expect(rows.map((row) => row.textContent)).toEqual([
-      `Stripe${editorCopy.inDeck}`,
+      `Stripe${editorFileCopy.deck.inFile}`,
       `Stripe${editorCopy.logoKinds.logo}`,
       `Stripe${editorCopy.logoKinds.mark}`,
     ])
@@ -131,7 +132,7 @@ it("keeps Enter on the icon it highlighted when a logo arrives late", async () =
   const root = createRoot(host)
   const run = { icon: vi.fn(), picture: vi.fn(), exportAs: vi.fn(), stored: () => [], reuse: vi.fn() }
   const panel = () => createElement(ActionsPanel, { run, finish: vi.fn(), onFeedback: vi.fn() })
-  await act(async () => root.render(panel()))
+  await act(async () => root.render(openedAs("deck", panel())))
   await act(async () => {
     await import("@airdesign/catalog/icon-search")
   })
@@ -148,7 +149,7 @@ it("keeps Enter on the icon it highlighted when a logo arrives late", async () =
       state: "found",
       logos: [{ id: "e".repeat(64), name: "Rocket", from: "logos", kind: "logo", file, url: "blob:rocket" }],
     }
-    await act(async () => root.render(panel()))
+    await act(async () => root.render(openedAs("deck", panel())))
     expect(host.querySelector("[data-logo-option]")).not.toBeNull()
     expect(highlighted()?.getAttribute("data-icon")).toBe("lucide/rocket")
     await act(async () => {

@@ -1,5 +1,5 @@
 import { expect, type BrowserContext, type Page } from "@playwright/test"
-import { airaCopy } from "../../apps/web/src/copy/aira-copy"
+import { airaStarters } from "../../apps/web/src/copy/aira-copy"
 import { slideListCopy } from "../../apps/web/src/copy/slide-list-copy"
 import { forward, test, type Stack } from "./api-stack"
 import { openEditor } from "./editor-deck"
@@ -63,8 +63,8 @@ const sidewaysScroll = (page: Page) => page.evaluate(() => document.documentElem
 
 async function deckOnThirdSlide(page: Page, context: BrowserContext, stack: Stack): Promise<string> {
   await openEditor(page, context, stack)
-  await page.getByRole("button", { name: slideListCopy.addSlide }).click()
-  await page.getByRole("button", { name: slideListCopy.addSlide }).click()
+  await page.getByRole("button", { name: slideListCopy.deck.addSlide }).click()
+  await page.getByRole("button", { name: slideListCopy.deck.addSlide }).click()
   await entry(page, 3).click()
   await expect(entry(page, 3)).toHaveAttribute("aria-current", "true")
   await expect.poll(() => new URL(page.url()).searchParams.get("node-id")).not.toBeNull()
@@ -103,7 +103,7 @@ for (const device of uprightTouch)
     try {
       const tab = await openOn(sized, stack, address)
       const aira = tab.locator("[data-phone-aira]")
-      const starters = airaCopy.starters.selection.map((words) => aira.getByRole("button", { name: words }))
+      const starters = airaStarters.deck.selection.map((words) => aira.getByRole("button", { name: words }))
       for (const starter of starters) await expect(starter).toBeVisible()
       const field = aira.locator("form").filter({ has: tab.locator("textarea") })
       const boxes = await Promise.all([...starters, field].map((box) => box.boundingBox()))

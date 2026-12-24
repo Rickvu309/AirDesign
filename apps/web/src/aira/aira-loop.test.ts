@@ -145,6 +145,7 @@ describe("Aira's loop in the browser", () => {
     const stopping = new AbortController()
     let stoppedChat: AiraChat | undefined
     const first = askAira(airaChat(deck), "First", {
+      product: "deck",
       signal: stopping.signal,
       fetch: link.send,
       mint: () => "ask-1",
@@ -157,6 +158,7 @@ describe("Aira's loop in the browser", () => {
       expect(stoppedChat).toBeDefined()
     })
     const second = askAira(stoppedChat ?? airaChat(deck), "Second", {
+      product: "deck",
       signal: new AbortController().signal,
       fetch: link.send,
       mint: () => "ask-2",
@@ -254,6 +256,7 @@ describe("Aira's loop in the browser", () => {
     expect(done.exchanges[0]?.end).toBe("failed")
     const shown: AiraChat[] = []
     const again = await retryAira(done, {
+      product: "deck",
       signal: new AbortController().signal,
       fetch: link.send,
       show: (chat) => shown.push(chat),
@@ -281,6 +284,7 @@ describe("Aira's loop in the browser", () => {
     const link = scripted([{ status: 500, body: {} }, { lines: [ended([{ type: "text", text: "Ok" }])] }], [])
     const { done } = await asking(airaChat(deck), "Retitle", link)
     const again = await retryAira(done, {
+      product: "deck",
       signal: new AbortController().signal,
       fetch: link.send,
       show: () => undefined,
@@ -302,6 +306,7 @@ describe("Aira's loop in the browser", () => {
     )
     const { done } = await asking(airaChat(deck), "Retitle", link)
     const again = await retryAira(done, {
+      product: "deck",
       signal: new AbortController().signal,
       fetch: link.send,
       show: () => undefined,

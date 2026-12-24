@@ -23,7 +23,7 @@ async function deckOfSlides(
 ) {
   const opened = await openEditor(page, context, stack)
   for (let made = 1; made < count; made += 1) {
-    await page.getByRole("button", { name: slideListCopy.addSlide }).click()
+    await page.getByRole("button", { name: slideListCopy.deck.addSlide }).click()
     await expect(page.locator("[data-slide-entry]")).toHaveCount(made + 1)
   }
   await expect.poll(async () => (await savedSlides(stack, opened)).length).toBe(count)

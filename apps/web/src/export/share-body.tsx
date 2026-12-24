@@ -5,7 +5,7 @@ import { useState, type FormEvent, type RefObject } from "react"
 import { Button } from "@/components/ui/button"
 import { toast } from "@/components/ui/toast"
 import { Input } from "@/components/ui/input"
-import { templateCopy, type GeneralAccess } from "@/copy/template-copy"
+import { type GeneralAccess, templateCopy, templateFileCopy } from "@/copy/template-copy"
 import {
   AccessChoices,
   DeckRoleSelect,
@@ -20,6 +20,7 @@ import { CopyIconSwap } from "@/components/ui/copy-icon-swap"
 import { emailShape } from "@/export/share-limits"
 import type { ShareActions, ShareState } from "@/export/share-state"
 import { cn } from "@/lib/class-names"
+import { useOpenProduct } from "@/lib/open-product"
 
 export function ShareBody({
   share,
@@ -40,6 +41,7 @@ export function ShareBody({
   readonly onMakingStep: () => void
   readonly onClose: () => void
 }) {
+  const product = useOpenProduct()
   const [staged, setStaged] = useState<GeneralAccess | null>(null)
   const [inviteEmail, setInviteEmail] = useState("")
   const [inviteError, setInviteError] = useState<string | null>(null)
@@ -252,7 +254,11 @@ export function ShareBody({
               />
               <div className="mt-2 flex min-h-7 items-center justify-between gap-2">
                 <p className="text-pretty text-[length:var(--type-caption)] leading-[1.45] text-muted-foreground">
-                  {(manage ? templateCopy.deckAccessDescriptions : templateCopy.deckAccessSeen)[deckAccess]}
+                  {
+                    (manage ? templateFileCopy[product].accessDescriptions : templateFileCopy[product].accessSeen)[
+                      deckAccess
+                    ]
+                  }
                 </p>
                 {deckAccess === "everyone" && manage ? (
                   <DeckRoleSelect

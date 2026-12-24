@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test"
-import { airaCopy } from "../bin/product-copy.mjs"
+import { airaCopy, airaFileCopy } from "../bin/product-copy.mjs"
 import { readDoom } from "../look/doom-deck.mjs"
 import { slideIds } from "../look/doom-slides.mjs"
 
@@ -75,7 +75,7 @@ insert({ parent: ${target}, kind: "text", textStyle: "title", text: ${JSON.strin
     looked: true,
     image: true,
   })
-  await expect(summary.locator("[data-aira-verdict]")).toHaveText(airaCopy.runVerdict(1, 1, 1))
+  await expect(summary.locator("[data-aira-verdict]")).toHaveText(airaFileCopy.deck.runVerdict(1, 1, 1))
   expect(requests).toHaveLength(6)
   expect(requests.filter((body) => body.review !== undefined)).toHaveLength(0)
 

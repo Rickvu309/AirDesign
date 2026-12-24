@@ -48,7 +48,9 @@ export function nameOf(intent: Intent): string {
 function compileOne(draft: Draft, intent: Intent, starts: StartRules): void {
   switch (intent.op) {
     case "insert":
-      return intent.kind === "slide" ? compileInsertSlide(draft, intent) : compileInsertLayer(draft, intent, starts)
+      return intent.kind === "slide"
+        ? compileInsertSlide(draft, intent, starts)
+        : compileInsertLayer(draft, intent, starts)
     case "update":
       return compileSet(draft, intent)
     case "replace":
