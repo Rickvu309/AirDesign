@@ -90,6 +90,7 @@ for (const name of [
   "outside-hosts",
   "chart-by-hand",
   "tabs-offline",
+  "present-cubes",
   "present-guest",
   "hostile-content",
 ]) {

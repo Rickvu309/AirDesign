@@ -1,17 +1,6 @@
-import { layerFrames, type LayerBox } from "@/present/slide-transition"
+import { boxIn } from "@/lib/layer-box"
+import { layerFrames } from "@/present/slide-transition"
 import type { LayerPairs } from "@airdesign/render/morph-pairs"
-
-function boxIn(node: HTMLElement, root: HTMLElement): LayerBox {
-  let x = 0
-  let y = 0
-  let at: HTMLElement | null = node
-  while (at !== null && at !== root) {
-    x += at.offsetLeft
-    y += at.offsetTop
-    at = at.offsetParent instanceof HTMLElement ? at.offsetParent : null
-  }
-  return { x, y, width: node.offsetWidth, height: node.offsetHeight, turn: node.style.transform }
-}
 
 function layerIn(root: HTMLElement, node: string): HTMLElement | null {
   return root.querySelector<HTMLElement>(`[data-node="${CSS.escape(node)}"]`)

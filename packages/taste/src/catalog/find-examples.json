@@ -209,6 +209,11 @@
     "Longest chain of dependent tasks that determines go-live",
     "Task network with durations showing the route with no slack"
   ],
+  "cubes": [
+    "Chunky 3D voxels that assemble into little towers live on stage",
+    "Spell hello out of toy bricks",
+    "A pixel art rocket the presenter can spin and knock over"
+  ],
   "customer-quote": [
     "Testimonial from a finance director with name and company",
     "One client's words about our product, with their photo",

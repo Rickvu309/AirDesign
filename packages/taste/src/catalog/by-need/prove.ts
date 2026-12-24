@@ -14,6 +14,7 @@ import { columnWithLine } from "../../blocks/prove/column-with-line/block.js"
 import { compositionBar } from "../../blocks/prove/composition-bar/block.js"
 import { confusionMatrix } from "../../blocks/prove/confusion-matrix/block.js"
 import { controlChart } from "../../blocks/prove/control-chart/block.js"
+import { cubes } from "../../blocks/prove/cubes/block.js"
 import { divergingBar } from "../../blocks/prove/diverging-bar/block.js"
 import { dotPlot } from "../../blocks/prove/dot-plot/block.js"
 import { errorBarChart } from "../../blocks/prove/error-bar-chart/block.js"
@@ -71,6 +72,7 @@ export const prove = inNeed("prove", [
   compositionBar,
   confusionMatrix,
   controlChart,
+  cubes,
   divergingBar,
   dotPlot,
   errorBarChart,

@@ -1,0 +1,35 @@
+import { counts } from "../../tree/index.js"
+
+export const cubeCaps = counts({ items: 8, ring: 6, word: 10, wide: 24, tall: 16, total: 100 })
+
+export const cubeFacts = counts({
+  barWide: 4,
+  barDeep: 3,
+  barApart: 2,
+  mostApart: 8,
+  barTall: 16,
+  barFill: 1.5,
+  ringOuter: 11,
+  ringInner: 6,
+  ringTall: 3,
+  pictureDeep: 2,
+  wordDeep: 2,
+  letterApart: 1,
+  spaceWide: 3,
+  fewUnits: 20,
+  bigUnit: 3,
+  smallUnit: 2,
+  countBy: 5,
+  ringTilt: 40,
+  tilt: 17,
+  turnLimit: 60,
+  turn: -20,
+  halfTurn: 180,
+  lens: 3.4,
+  shadowShear: 0.5,
+  lattice: 2,
+  overlapSlack: 0.02,
+  rounding: 10_000,
+  pathLimit: 3900,
+  pointChars: 14,
+})

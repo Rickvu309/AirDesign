@@ -8,6 +8,7 @@ import { focusOnOpen } from "@/present/present-focus"
 import { FittedSlide, StageButton, type SlidePaint } from "@/present/present-stage"
 import { TransitionLayers } from "@/present/transition-layers"
 import type { LayerPairs } from "@airdesign/render/morph-pairs"
+import { usePresentCubes } from "@/present/cubes/present-cubes"
 import { type ShownSlide, usePresentTurns } from "@/present/present-turn"
 
 type PresentShowProps = {
@@ -142,6 +143,7 @@ export function PresentShow(props: PresentShowProps) {
     focusOnOpen(node)
   }, [])
   const notice = usePresentTurns(stage, props.ended ? -1 : props.at, props.shownOf)
+  usePresentCubes(stage, props.ended ? -1 : props.at, props.shownOf)
   const step = props.ended ? props.onStop : props.onNext
   const onStage =
     step === undefined
@@ -179,6 +181,7 @@ export function PresentShow(props: PresentShowProps) {
           />
         )}
       >
+        <div data-present-cubes className="pointer-events-none absolute inset-0 z-10" />
         {props.ended || props.typed === "" ? null : <GoTo typed={props.typed} />}
         {props.ended || notice === null ? null : <TurnNotice message={notice} />}
         {props.ended ? null : <ShowControls {...props} />}

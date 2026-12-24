@@ -175,6 +175,7 @@ export const blockLoaders = {
     "composition-bar": () => import("../blocks/prove/composition-bar/block.js"),
     "confusion-matrix": () => import("../blocks/prove/confusion-matrix/block.js"),
     "control-chart": () => import("../blocks/prove/control-chart/block.js"),
+    cubes: () => import("../blocks/prove/cubes/block.js"),
     "diverging-bar": () => import("../blocks/prove/diverging-bar/block.js"),
     "dot-plot": () => import("../blocks/prove/dot-plot/block.js"),
     "error-bar-chart": () => import("../blocks/prove/error-bar-chart/block.js"),

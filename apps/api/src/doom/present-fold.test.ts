@@ -135,6 +135,75 @@ it("keeps no words a figure was made with, so an overtyped title or a hidden pin
   )
 })
 
+it.each([
+  {
+    shape: "bars",
+    items: [
+      ["Northern region", 3],
+      ["Secret name", 8],
+    ],
+    focus: "Secret name",
+    word: "Secret word",
+  },
+  {
+    shape: "ring",
+    items: [
+      ["Northern region", 3],
+      ["Secret name", 8],
+    ],
+    picture: ["Secret"],
+  },
+  { shape: "part", count: 3, total: 10, word: "Secret word", items: [["Secret name", 1]] },
+  {
+    shape: "bars",
+    items: [
+      ["Asia", 10],
+      ["Europe", 12],
+      ["Other", 40],
+    ],
+  },
+  {
+    shape: "ring",
+    items: [
+      ["Asia", 1240000],
+      ["Europe", 2310500],
+      ["Other", 4000000],
+    ],
+  },
+])("keeps what cubes draw and none of the words they were made with: $shape", (drawn) => {
+  const cubes = { block: "cubes", props: { title: "Secret title", subtitle: "Secret subtitle", turn: 10, ...drawn } }
+  const source = landed(deck(), [{ node: doom.nodeId("b:1"), prop: "origin", value: cubes }])
+  const shown = presentFold(source)!
+  expect(JSON.stringify(doom.foldToJson(shown))).not.toMatch(/Secret|1240000|2310500/)
+  const origin = doom.propOf(shown.nodes.get(doom.nodeId("b:1")), "origin")!
+  const room = { w: 1200, h: 600 }
+  const saved = doom.propOf(source.nodes.get(doom.nodeId("b:1")), "origin")!
+  expect(sketchAt(origin, doom.deckOf(shown), room)).toEqual(sketchAt(saved, doom.deckOf(source), room))
+})
+
+const cubeLayer = (more: Readonly<Record<string, unknown>>): doom.Write[] => {
+  const [plot, path] = [doom.nodeId("c:1"), doom.nodeId("c:2")]
+  return [
+    { node: plot, prop: "type", value: "frame" },
+    { node: plot, prop: "parent", value: { id: doom.nodeId("b:1"), at: later(later(first)) } },
+    { node: path, prop: "type", value: "shape" },
+    { node: path, prop: "parent", value: { id: plot, at: first } },
+    { node: path, prop: "geometry", value: { kind: "path", d: "M0 0L1 0L1 1Z" } },
+    ...Object.entries(more).map(([prop, value]) => ({ node: path, prop, value }) as doom.Write),
+  ]
+}
+
+it.each([
+  { prop: "hidden", value: true },
+  { prop: "hand.fills", value: true },
+] as const)("sends no cubes to move once a person changed how they are drawn: $prop", ({ prop, value }) => {
+  const source = landed(deck(), [
+    { node: doom.nodeId("b:1"), prop: "origin", value: { block: "cubes", props: {} } },
+    ...cubeLayer({ [prop]: value }),
+  ])
+  expect(doom.propOf(presentFold(source)!.nodes.get(doom.nodeId("b:1")), "origin")).toBeUndefined()
+})
+
 it("keeps no marks of editing, and no paint that is switched off", () => {
   const hidden = "a".repeat(64)
   const shownAsset = "b".repeat(64)

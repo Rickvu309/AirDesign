@@ -1,4 +1,5 @@
 import * as doom from "@airdesign/doom"
+import { cubesDrawn } from "@airdesign/taste"
 
 const shown = (node: doom.Node): boolean =>
   doom.propOf(node, "hidden") !== true && (node.type !== "slide" || doom.propOf(node, "skipped") !== true)
@@ -20,6 +21,14 @@ type Unpainted = {
 
 const pinLabel = "Part"
 
+function untouched(source: doom.Doom, block: doom.NodeId): boolean {
+  return doom
+    .childrenOf(source, block)
+    .flatMap(({ id }) => doom.childrenOf(source, id))
+    .filter((node) => doom.propOf(node, "geometry")?.kind === "path")
+    .every((node) => shown(node) && Object.keys(doom.propOf(node, "hand") ?? {}).length === 0)
+}
+
 function turnedScene(origin: doom.Props["origin"]): doom.Props["origin"] | undefined {
   if (origin.block !== "figure") return undefined
   const { title: _title, subtitle: _subtitle, pins, ...scene } = origin.props
@@ -31,9 +40,14 @@ function turnedScene(origin: doom.Props["origin"]): doom.Props["origin"] | undef
   return { ...origin, props: placed === undefined ? scene : { ...scene, pins: placed } }
 }
 
+function liveScene(source: doom.Doom, block: doom.NodeId, origin: doom.Props["origin"]) {
+  if (origin.block === "cubes") return untouched(source, block) ? cubesDrawn(origin) : undefined
+  return turnedScene(origin)
+}
+
 const seen = (paints: readonly doom.Paint[] | undefined) => paints?.filter((paint) => paint.visible !== false)
 
-function painted(node: doom.Node, named: (name: unknown) => unknown): doom.Node {
+function painted(source: doom.Doom, node: doom.Node, named: (name: unknown) => unknown): doom.Node {
   const {
     name,
     bound: _bound,
@@ -49,7 +63,7 @@ function painted(node: doom.Node, named: (name: unknown) => unknown): doom.Node 
     strokes,
     ...kept
   } = node as doom.Node & Unpainted
-  const scene = origin === undefined ? undefined : turnedScene(origin as doom.Props["origin"])
+  const scene = origin === undefined ? undefined : liveScene(source, node.id, origin as doom.Props["origin"])
   const [shownFills, shownStrokes] = [seen(fills), seen(strokes)]
   return {
     ...kept,
@@ -75,7 +89,7 @@ export function presentFold(source: doom.Doom): doom.Doom | undefined {
   const deck = [...source.nodes.values()].find((node) => node.type === "deck")
   if (deck === undefined) return undefined
   const placeholder = placeholders()
-  const nodes = new Map<doom.NodeId, doom.Node>([[deck.id, painted(deck, (name) => name)]])
+  const nodes = new Map<doom.NodeId, doom.Node>([[deck.id, painted(source, deck, (name) => name)]])
   const children = new Map<doom.NodeId, doom.NodeId[]>()
   const enter = (parent: doom.NodeId, inFigure: boolean) => {
     const kept = doom.childrenOf(source, parent).filter(shown)
@@ -94,7 +108,7 @@ export function presentFold(source: doom.Doom): doom.Doom | undefined {
       continue
     }
     top.at += 1
-    nodes.set(child.id, painted(child, top.inFigure ? (name) => name : placeholder))
+    nodes.set(child.id, painted(source, child, top.inFigure ? (name) => name : placeholder))
     waiting.push(enter(child.id, top.inFigure || doom.propOf(child, "origin")?.block === "figure"))
   }
   return { rev: source.rev, nodes, children, revs: new Map(), onces: new Map(), runs: new Map() }

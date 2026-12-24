@@ -13,6 +13,7 @@ import { columnWithLine } from "../../../blocks/prove/column-with-line/testing/f
 import { compositionBar } from "../../../blocks/prove/composition-bar/testing/fixture.js"
 import { confusionMatrix } from "../../../blocks/prove/confusion-matrix/testing/fixture.js"
 import { controlChart } from "../../../blocks/prove/control-chart/testing/fixture.js"
+import { cubes } from "../../../blocks/prove/cubes/testing/fixture.js"
 import { divergingBar } from "../../../blocks/prove/diverging-bar/testing/fixture.js"
 import { dotPlot } from "../../../blocks/prove/dot-plot/testing/fixture.js"
 import { errorBarChart } from "../../../blocks/prove/error-bar-chart/testing/fixture.js"
@@ -70,6 +71,7 @@ export const prove = {
   "composition-bar": compositionBar,
   "confusion-matrix": confusionMatrix,
   "control-chart": controlChart,
+  cubes,
   "diverging-bar": divergingBar,
   "dot-plot": dotPlot,
   "error-bar-chart": errorBarChart,
