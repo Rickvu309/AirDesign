@@ -1,6 +1,7 @@
 import { arrowOf } from "@/lib/gestures"
 import { zoomRanges } from "@/editing/canvas-zoom"
-import type { GridLayout, GridRect, GridSize } from "@/editing/grid-layout"
+import type { NodeId } from "@airdesign/doom"
+import { gridLayout, gridWrapColumns, type GridLayout, type GridRect, type GridSize } from "@/editing/grid-layout"
 
 export type GridView = { readonly x: number; readonly y: number; readonly scale: number }
 export type GridCamera = "fit" | GridView
@@ -107,6 +108,23 @@ export function fittedGrid(block: GridSize, room: GridSize, grips?: number): Gri
     } else scale = boundedGridScale(Math.min(scale, (gridGrip.minimumHeight - 0.01) / grips))
   }
   return { x: (room.width - block.width * scale + left) / 2, y: (room.height - block.height * scale) / 2, scale }
+}
+
+export function narrowRoomColumns(
+  groups: readonly (readonly NodeId[])[],
+  slide: GridSize,
+  room: GridSize | null,
+): number | undefined {
+  if (room === null || room.width * 3 >= room.height * 4) return undefined
+  let columns = gridWrapColumns(groups.map((group) => group.length))
+  let largest = 0
+  for (let across = columns; across > 0; across -= 1) {
+    const { scale } = fittedGrid(gridLayout(groups, slide, across), room)
+    if (scale <= largest) continue
+    columns = across
+    largest = scale
+  }
+  return columns
 }
 
 export function fittedGridElements(card: GridRect, bounds: GridRect, room: GridSize): GridView | null {

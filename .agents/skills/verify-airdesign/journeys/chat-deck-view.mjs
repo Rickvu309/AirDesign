@@ -11,7 +11,9 @@ import { verifyImageHost } from "../bin/verify-images.mjs"
 import { outsideAgentToken } from "./aira-panel.mjs"
 import { followEditedSlide } from "./parts/follow-edited-slide.mjs"
 import { mcpCaller } from "./parts/mcp-caller.mjs"
+import { newerCopy } from "./parts/newer-copy.mjs"
 import { outdatedView } from "./parts/outdated-view.mjs"
+import { plainChat } from "./parts/plain-chat.mjs"
 import { selectionRead } from "./parts/selection-read.mjs"
 import { slideNotes } from "./parts/slide-notes.mjs"
 import { streamedInput } from "./parts/streamed-input.mjs"
@@ -350,19 +352,8 @@ export default async function drive(kit) {
     await page.locator("#listed").evaluate((frame) => frame.remove())
     note("List decks returned the open deck and its advertised view rendered it.")
 
-    await page.evaluate(() => window.frameView("plain", { takesContext: false, modes: ["inline"] }))
-    const plain = page.frameLocator("#plain")
-    const plainSlide = plain.locator(`[data-view-slide="${slide}"]`)
-    await unfaulted(expect(plainSlide).toBeVisible({ timeout: 30_000 }))
-    await pickBar(plainSlide, bar)
-    await expect(plain.getByRole("button", { name: deckViewCopy.fullscreen })).toHaveCount(0)
-    await plain.getByRole("link", { name: deckViewCopy.openInAirDesign }).click()
-    await expect.poll(async () => (await seenBy("plain")).opened).toEqual([`${origin}/s/${deck}`])
-    await expect(plain.locator("[data-view-selected]")).toHaveCount(0)
-    expect((await seenBy("plain")).heard).not.toContain("ui/update-model-context")
-    note("In a chat without updateModelContext the same click selected nothing and sent no ui/update-model-context.")
+    await plainChat({ page, deck, slide, bar, origin, seenBy, unfaulted, note })
 
-    await expect(plain.locator("[data-slide-notes]")).toHaveCount(0)
     await slideNotes({
       page,
       deck,
@@ -380,10 +371,36 @@ export default async function drive(kit) {
 
     await streamedInput({ page, deck, seenBy, tell, ask, unfaulted, capture, note })
 
+    await newerCopy({
+      page,
+      deck,
+      slide,
+      finishRun: async () => {
+        const again = await execute(chat, {
+          deck,
+          script: `update({ target: ${JSON.stringify(slide)}, name: "Again" })`,
+        })
+        const finishAgain = { deck, runId: again.structuredContent.runId }
+        const { result } = await chat("tools/call", { name: "airdesign_stop_run", arguments: finishAgain })
+        expect(result?.structuredContent).toMatchObject({ ok: true, deck })
+        return { arguments: finishAgain, result }
+      },
+      edit: (script) => execute(agent, { deck, script }),
+      openTab: async () =>
+        (await agent("tools/call", { name: "airdesign_get_app_state", arguments: {} })).result.structuredContent
+          .openDeck,
+      seenBy,
+      tell,
+      unfaulted,
+      capture,
+      note,
+    })
+
     await untilViewHolds(agent)
     const tornDown = Date.now()
     const holding = []
     for (const name of ["view", "plain", "streamed", "cancelled"]) {
+      if (name === "plain") await expect.poll(async () => (await seenBy(name)).pending.length).toBe(1)
       const closed = await page.evaluate((name) => window.tearDown(name), name)
       expect(closed.result).toEqual({})
       expect(closed.heard).toEqual([...closed.pending.map(() => "notifications/cancelled"), `answer ${closed.id}`])

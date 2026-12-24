@@ -41,9 +41,9 @@ export function gridSpacing(slide: GridSize) {
   return { column, group, line: line < group ? line : group / 2, inset }
 }
 
-export function gridLayout(groups: readonly (readonly NodeId[])[], slide: GridSize): GridLayout {
+export function gridLayout(groups: readonly (readonly NodeId[])[], slide: GridSize, across?: number): GridLayout {
   const filled = groups.filter((group) => group.length > 0)
-  const columns = gridWrapColumns(filled.map((group) => group.length))
+  const columns = across ?? gridWrapColumns(filled.map((group) => group.length))
   const spacing = gridSpacing(slide)
   const cards: GridCard[] = []
   let top = 0

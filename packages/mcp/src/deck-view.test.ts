@@ -247,9 +247,22 @@ describe("the deck view as an MCP App", () => {
       expect(html).not.toContain("<base")
       expect(html).toContain(`<html lang="en" data-mcp-app data-origin="${origin}">`)
       expect(shell?._meta).toEqual({
-        ui: { csp: { connectDomains: [origin], resourceDomains: [origin] }, prefersBorder: true },
+        ui: {
+          csp: { connectDomains: [origin], resourceDomains: [origin] },
+          prefersBorder: true,
+          preferredDisplayMode: "fullscreen",
+        },
+        "openai/ui": { availableDisplayModes: ["inline", "fullscreen"], preferredDisplayMode: "inline" },
         "openai/widgetDomain": origin,
       })
+    })
+  })
+
+  it("asks Claude to open beside the chat, and ChatGPT, which uses one preference on phones too, to stay in it", async () => {
+    await withClient(viewHost([]), async (client) => {
+      const [shell] = (await client.readResource({ uri })).contents
+      expect(shell?._meta?.ui).toMatchObject({ preferredDisplayMode: "fullscreen" })
+      expect(shell?._meta?.["openai/ui"]).toMatchObject({ preferredDisplayMode: "inline" })
     })
   })
 

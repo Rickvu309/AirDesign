@@ -36,6 +36,7 @@ export type Shell = {
   readonly tellModel?: (viewed: Viewed) => void
   readonly say?: (text: string) => Promise<boolean>
   readonly closed?: AbortSignal
+  readonly resting?: boolean
   readonly displayMode?: HostContext["displayMode"]
   readonly canFullscreen?: boolean
   readonly requestDisplayMode?: ChatHost["requestDisplayMode"]
@@ -122,8 +123,11 @@ function ShownDeck({
   const { tellModel, say, fitHeight, requestDisplayMode } = shell
   const fullscreen = shell.displayMode === "fullscreen"
   const card = fitHeight !== undefined && !fullscreen
+  const locked = shell.resting === true && (card || say === undefined)
   const layers =
-    picked !== null && picked.slide === slide ? picked.layers.filter((id) => doom.slideOf(view, id) === slide) : []
+    !locked && picked !== null && picked.slide === slide
+      ? picked.layers.filter((id) => doom.slideOf(view, id) === slide)
+      : []
   useEffect(() => client.reportSelection(slide && { slide, ids: layers }))
   const name = doom.deckName(view)
   const choose = (index: number) => {
@@ -134,7 +138,7 @@ function ShownDeck({
     tellModel?.({ deck: id, slide: next, slideNumber: slideNumber(index), selected: [] })
   }
   const pick =
-    (tellModel ?? (card ? undefined : say)) === undefined || slide === undefined
+    (tellModel ?? (card ? undefined : say)) === undefined || slide === undefined || locked
       ? undefined
       : (layers: readonly doom.NodeId[]) => {
           setPicked(layers.length === 0 ? null : { slide, layers })
@@ -168,7 +172,7 @@ function ShownDeck({
           choose={choose}
           layers={layers}
           pick={pick}
-          review={say === undefined ? undefined : { reviewed, setReviewed, say }}
+          review={say === undefined ? undefined : { reviewed, setReviewed, say, held: shell.resting }}
           assetUrl={assets.assetUrl}
           openLink={shell.openLink}
           insets={fullscreen ? padding(shell.safeAreaInsets) : undefined}

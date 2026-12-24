@@ -1,4 +1,4 @@
-import type { PixelSize } from "./media-bytes.js"
+import type { PixelSize } from "./raster-size.js"
 
 export type InkBox = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 

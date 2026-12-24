@@ -6,6 +6,8 @@ const { ArrowLeft, ArrowRight, Home, End, Escape, Enter } = shortcutCopy.keyName
 export const deckViewCopy = {
   openInAirDesign: "Open in AirDesign",
   outdated: "This view is out of date",
+  resting: "Paused while a newer view is open",
+  useThisView: "Use this one",
   opening: "Opening file",
   back: "Back to files",
   noDeck: "No file to show yet",

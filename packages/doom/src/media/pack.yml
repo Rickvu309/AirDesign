@@ -5,7 +5,8 @@ max_public_names: 17
 max_lines: 970
 door:
   index.ts:
+    accepted-media.ts: [AcceptedMedia, acceptedMedia, mediaSize]
     ink-box.ts: [InkBox, inkBox, inkDrawSize]
-    media-bytes.ts:
-      [AcceptedMedia, MediaType, PixelSize, acceptedMedia, mediaAlpha, mediaSize, mediaTypeOf, mediaTypes, shownRaster]
+    media-bytes.ts: [MediaType, mediaAlpha, mediaTypeOf, mediaTypes, shownRaster]
+    raster-size.ts: [PixelSize]
     svg-clean.ts: [cleanSvg, svgSignature, svgToInk]

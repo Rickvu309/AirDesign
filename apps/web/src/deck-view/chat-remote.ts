@@ -2,16 +2,22 @@ import { deckFormat, doomRoutes, viewMedia, viewTools } from "@airdesign/catalog
 import type { DoomRemote } from "@airdesign/live"
 import type { AssetSource } from "@/editing/use-asset-urls"
 import type { ChatHost } from "./chat-host"
+import type { NewestCopy } from "./newest-copy"
 
 const viewOnly = { ok: false, refusal: "session" } as const
 
-export function chatDoomRemote(chat: Pick<ChatHost, "callTool">): DoomRemote {
+export function chatDoomRemote(
+  chat: Pick<ChatHost, "callTool">,
+  { whileNewest }: Pick<NewestCopy, "whileNewest">,
+): DoomRemote {
   return {
     create: async () => viewOnly,
     edit: async () => viewOnly,
     open: async (body) => doomRoutes.open.result(await chat.callTool(viewTools.open, { ...body, format: deckFormat })),
     since: async (body, signal) =>
-      doomRoutes.since.result(await chat.callTool(viewTools.since, { ...body, format: deckFormat }, signal)),
+      doomRoutes.since.result(
+        await whileNewest((held) => chat.callTool(viewTools.since, { ...body, format: deckFormat }, held), signal),
+      ),
     screenshots: async (body) =>
       doomRoutes.screenshots.result(await chat.callTool(viewTools.screenshots, { ...body, format: deckFormat })),
   }

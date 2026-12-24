@@ -157,6 +157,22 @@ it("keeps the notes when the chat refuses, and sends them again", async () => {
   expect(has("Sent note, Growth")).toBe(true)
 })
 
+it("lets a person go on writing a note while a newer view is open, and holds the notes until this one is used", async () => {
+  const say = vi.fn<NonNullable<Shell["say"]>>(async () => true)
+  const show = await openSlide(say)
+  await write("Half a tho")
+  const writing = words()
+  await show({ ...panel, say, resting: true })
+  expect(words()).toBe(writing)
+  await write("Half a thought")
+  await click(button("Send 1 note"))
+  expect(say).not.toHaveBeenCalled()
+  await show({ ...panel, say, resting: false })
+  expect(words().value).toBe("Half a thought")
+  await click(button("Send 1 note"))
+  expect(say.mock.calls[0]![0]).toContain(": Half a thought")
+})
+
 it("shows no notes in a chat that takes no messages from views", async () => {
   await open({ ...panel, tellModel: () => undefined })
   await click(button("Slides view"))

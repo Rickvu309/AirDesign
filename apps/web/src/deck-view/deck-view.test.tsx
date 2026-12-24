@@ -50,7 +50,7 @@ beforeEach(async () => {
   browser = new JSDOM("<!doctype html><html><body></body></html>", { url: "http://localhost/" }).window
   Object.defineProperties(browser.HTMLElement.prototype, {
     clientWidth: { value: 300 },
-    clientHeight: { value: 250 },
+    clientHeight: { value: 220 },
     scrollIntoView: { value: () => undefined },
     animate: { value: animate },
     setPointerCapture: { value: () => undefined },
