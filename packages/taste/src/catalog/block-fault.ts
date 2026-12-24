@@ -16,8 +16,11 @@ function linesOf(node: Resolved, x: number, y: number, found: Line[]): Line[] {
   for (const kid of node.children) {
     const left = x + kid.box.x
     const top = y + kid.box.y
-    for (const line of kid.text?.lines ?? [])
-      found.push({ id: kid.id, x: left + line.x, y: top + line.y, w: line.ink, h: line.h })
+    for (const line of kid.text?.lines ?? []) {
+      const free = Math.max(0, line.w - line.ink)
+      const shift = line.align === "center" ? free / 2 : line.align === "right" ? free : 0
+      found.push({ id: kid.id, x: left + line.x + shift, y: top + line.y, w: line.ink, h: line.h })
+    }
     linesOf(kid, left, top, found)
   }
   return found

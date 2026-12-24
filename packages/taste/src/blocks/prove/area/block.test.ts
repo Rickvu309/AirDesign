@@ -249,4 +249,16 @@ describe("the area block", () => {
     ])
     expect(chart!.problems()).toEqual([])
   })
+
+  it("draws 120 periods of long decimals in two stacked series", () => {
+    const wave = (level: number) => Array.from({ length: 120 }, (_, i) => level + Math.sin(i) / 3)
+    const chart = drawn("area", {
+      periods: Array.from({ length: 120 }, (_, i) => `W${String(i + 1)}`),
+      series: [
+        ["Online", wave(5)],
+        ["Stores", wave(8)],
+      ],
+    })
+    for (const name of ["Online", "Stores"]) expect(chart.path(`Area: ${name}`).match(/[ML]/gu)).toHaveLength(240)
+  })
 })
