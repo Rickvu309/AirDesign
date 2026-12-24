@@ -10,7 +10,7 @@ const isKind = (kind: unknown): kind is FindKind => (findKinds as readonly unkno
 const kitNext = (product: Product) => `Read ${guideCall("kit", product)} to choose a block by the slide's job.`
 
 function otherKind(kind: unknown): string {
-  if (kind === "template") return "Templates are decks people published: templates({ query }) finds them."
+  if (kind === "template") return "Templates are decks and pages people published: templates({ query }) finds them."
   return `kind is ${findKinds.join(", ")}, or leave it out to search them all.`
 }
 

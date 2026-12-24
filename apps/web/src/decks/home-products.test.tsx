@@ -1,4 +1,4 @@
-import { deckRoutes } from "@airdesign/catalog"
+import { deckRoutes, templateRoutes } from "@airdesign/catalog"
 import type { Product } from "@airdesign/doom"
 import { act } from "react"
 import { createRoot, type Root } from "react-dom/client"
@@ -19,6 +19,7 @@ const page = await vi.hoisted(async () => {
     HTMLElement: window.HTMLElement,
     Element: window.Element,
     Node: window.Node,
+    getComputedStyle: window.getComputedStyle.bind(window),
     requestAnimationFrame: (run: FrameRequestCallback) => setTimeout(() => run(0), 0),
     cancelAnimationFrame: (id: number) => clearTimeout(id),
     IS_REACT_ACT_ENVIRONMENT: true,
@@ -56,6 +57,7 @@ let root: Root | undefined
 let decks: File[] = []
 let trash: File[] = []
 let listReady: Promise<void> | undefined
+const opened: string[] = []
 
 beforeAll(() => {
   vi.stubGlobal("fetch", async (url: string, init: { body: string }) => {
@@ -81,6 +83,11 @@ beforeAll(() => {
       decks = decks.filter((each) => each.deck !== deck)
       return Response.json({ ok: true })
     }
+    if (path.endsWith(templateRoutes.make.path)) {
+      const { deck } = JSON.parse(init.body) as { deck: string }
+      if (deck !== poster.deck) return Response.json({ ok: false, refusal: "large" })
+      return Response.json({ ok: true, template: posterTemplate })
+    }
     return Response.json({ ok: false, refusal: "gone" })
   })
 })
@@ -93,6 +100,7 @@ async function leave() {
 
 afterEach(async () => {
   listReady = undefined
+  opened.length = 0
   await leave()
 })
 
@@ -107,7 +115,7 @@ async function show(section: Section, search = "", mobile = false) {
   host = document.createElement("div")
   document.body.append(host)
   root = createRoot(host)
-  await act(async () => root?.render(<Home section={section} mobile={mobile} navigate={() => undefined} />))
+  await act(async () => root?.render(<Home section={section} mobile={mobile} navigate={(path) => opened.push(path)} />))
 }
 
 const files = () => [...host.querySelectorAll("article h2")].map((each) => each.textContent)
@@ -131,6 +139,24 @@ function words(): string {
 const board: File = { deck: "board", name: "Board update" }
 const poster: File = { deck: "poster", name: "Launch poster", product: "page" }
 const pitch: File = { deck: "pitch", name: "Seed pitch", product: "deck" }
+
+const posterTemplate = {
+  template: "t1",
+  name: "Launch poster",
+  description: "",
+  tags: [],
+  visibility: "restricted",
+  author: { name: "Ada", handle: "ada" },
+  slideCount: 1,
+  slideOutline: [],
+  themeSummary: {},
+  product: "page",
+  useCount: 0,
+  publishedAt: null,
+  publishedRev: null,
+  mine: true,
+  deck: "poster-template",
+}
 
 const layouts = [
   ["the grid", "", false],
@@ -403,4 +429,18 @@ it("puts the newest size on top when the first ad is in Trash", async () => {
   trash = [square]
   await show("all-decks")
   expect(files()).toEqual(["Hush One, story", "Board update"])
+})
+
+it("makes a template from a page file's menu and opens the template file", async () => {
+  decks = [board, poster]
+  trash = []
+  await show("recents")
+  const menu = card("Launch poster")?.querySelector<HTMLElement>('[aria-haspopup="menu"]')
+  await act(async () => menu?.click())
+  const make = [...document.querySelectorAll<HTMLElement>('[role="menuitem"]')].find(
+    (each) => each.textContent === "Make template",
+  )
+  await act(async () => make?.click())
+  await act(async () => new Promise((done) => setTimeout(done, 20)))
+  expect(opened).toEqual(["/s/poster-template"])
 })

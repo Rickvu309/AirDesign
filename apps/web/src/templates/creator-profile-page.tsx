@@ -4,12 +4,20 @@ import { Button } from "@/components/ui/button"
 import { BackArrowIcon } from "@/components/ui/line-icons"
 import { CopyIconSwap } from "@/components/ui/copy-icon-swap"
 import { templateCopy } from "@/copy/template-copy"
+import { productsIn } from "@/decks/deck-listing"
 import { DecksShell } from "@/decks/decks-shell"
 import { NotFoundPage } from "@/decks/not-found-page"
 import { useShellAccount, type ShellAccount } from "@/decks/shell-account"
 import { cn } from "@/lib/class-names"
 import { TemplateCard, templateGrid } from "@/templates/community-page"
-import { authorName, avatarTone, initialOf, listedOf, type ListedTemplate } from "@/templates/listed-template"
+import {
+  authorName,
+  avatarTone,
+  initialOf,
+  listedOf,
+  templateMarker,
+  type ListedTemplate,
+} from "@/templates/listed-template"
 import { readCreator, usePaintStart } from "@/templates/template-request"
 import { templatePaths } from "@/templates/template-routes"
 import { useCopiedLink } from "@/templates/use-copied-link"
@@ -37,6 +45,7 @@ export function CreatorProfile({
 }) {
   const { copied, copy } = useCopiedLink()
   const name = authorName(creator)
+  const mark = templateMarker(productsIn(published))
   const shellProps =
     shell === undefined
       ? {}
@@ -118,7 +127,7 @@ export function CreatorProfile({
             ) : (
               <div className={cn("mt-4", templateGrid)}>
                 {published.map((template) => (
-                  <TemplateCard key={template.id} template={template} tab="explore" />
+                  <TemplateCard key={template.id} template={template} tab="explore" mark={mark(template.product)} />
                 ))}
               </div>
             )}

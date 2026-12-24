@@ -1,10 +1,13 @@
 import * as doom from "@airdesign/doom"
 import { style } from "@airdesign/taste"
 import { sampleDeck, sampleSlides } from "@/samples/sample-slides"
+import { samplePages } from "@/templates/page-sample"
 import type { PreviewedTemplate } from "@/templates/template-preview-page"
 import type { TemplateCreator } from "@/templates/creator-profile-page"
 import type { ListedTemplate, SlidePreview, TemplateAuthor } from "@/templates/listed-template"
 import { templateRoutes } from "@/templates/template-routes"
+
+import { poolKey, type CommunityPools } from "@/templates/template-pages"
 
 type SampleTemplate = ListedTemplate & { readonly doom: doom.Doom }
 
@@ -87,10 +90,11 @@ function firstSlideOf(fold: doom.Doom): SlidePreview | undefined {
 }
 
 const sample = (
-  fields: Omit<SampleTemplate, "href" | "preview" | "access" | "slideCount" | "fonts"> &
-    Partial<Pick<SampleTemplate, "access" | "slideCount">>,
+  fields: Omit<SampleTemplate, "href" | "preview" | "product" | "access" | "slideCount" | "fonts"> &
+    Partial<Pick<SampleTemplate, "access" | "slideCount" | "href">>,
 ): SampleTemplate => ({
   access: "community",
+  product: doom.deckProduct(fields.doom),
   slideCount: doom.slidesOf(fields.doom).length,
   preview: firstSlideOf(fields.doom),
   fonts: [],
@@ -225,5 +229,51 @@ export const samplePreviewed: PreviewedTemplate = {
   ...growth,
   author: linh,
   authorTemplates: sampleCreator.templates,
+  styleName: "Editorial",
+}
+
+const [poster, report] = [
+  sample({
+    id: "launch-poster",
+    name: "Launch Event Poster",
+    description: "One bold poster and a matching one-page update for product launches and open days.",
+    tags: ["Product", "Launch"],
+    author: hana,
+    uses: 97,
+    doom: samplePages.poster,
+    href: templateRoutes.pagePreview,
+  }),
+  sample({
+    id: "one-page-update",
+    name: "One-Page Quarterly Update",
+    description: "Headline numbers, wins and risks on a single sheet.",
+    tags: ["Board review", "Strategy"],
+    author: marcus,
+    uses: 53,
+    doom: samplePages.report,
+    href: templateRoutes.pagePreview,
+  }),
+] as const
+
+const pageSamples: readonly SampleTemplate[] = [poster, report]
+const minePages: readonly SampleTemplate[] = [
+  { ...report, id: "mine-update", name: "Team Update", author: ada, access: "restricted", uses: 0 },
+]
+
+const listOf = (templates: readonly SampleTemplate[]) => ({ templates, next: undefined })
+
+export const sampleMixedPools: CommunityPools = {
+  explore: { ...listOf([growth, poster, board, launch, report, architecture, sales]), products: doom.products },
+  [poolKey("explore", "deck")]: listOf([growth, board, launch, architecture, sales]),
+  [poolKey("explore", "page")]: listOf(pageSamples),
+  shared: samplePools.shared,
+  mine: { ...listOf([...minePages, ...mineSamples]), products: doom.products },
+  [poolKey("mine", "deck")]: samplePools.mine,
+  [poolKey("mine", "page")]: listOf(minePages),
+}
+
+export const samplePagePreviewed: PreviewedTemplate = {
+  ...poster,
+  authorTemplates: 3,
   styleName: "Editorial",
 }

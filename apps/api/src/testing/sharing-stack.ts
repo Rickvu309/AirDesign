@@ -147,8 +147,9 @@ export async function sharingStack(
     seedTemplate: async (deckId: string, owner: Person, name = "Quarterly review"): Promise<string> => {
       const id = `t${randomBytes(8).toString("hex")}`
       await admin.query(
-        `insert into deck.template (id, deck, owner, author_name, author_handle, name)
-        select $1, $2, email, coalesce(name, ''), handle, $4 from session.account where email = $3`,
+        `insert into deck.template (id, deck, owner, author_name, author_handle, name, product)
+        select $1, $2, email, coalesce(name, ''), handle, $4, (select product from deck.doom where id = $2)
+        from session.account where email = $3`,
         [id, deckId, owner.email, name],
       )
       return id

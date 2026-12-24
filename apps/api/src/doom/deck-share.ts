@@ -13,7 +13,9 @@ import { type DeckRole, deckRole } from "./deck-access.js"
 
 export type Person = { readonly name: string; readonly handle: string }
 export type PeopleOf = (emails: readonly string[]) => Promise<ReadonlyMap<string, Person>>
-type Invite = ({ readonly kind: "deck"; readonly product: Product } | { readonly kind: "template" }) & {
+type Invite = {
+  readonly kind: "deck" | "template"
+  readonly product: Product
   readonly id: string
   readonly by: string
   readonly name: string

@@ -3,6 +3,8 @@ export const templateRoutes = {
   communityShared: "/screens/s53-02-templates-community-shared",
   communityMine: "/screens/s53-03-templates-community-mine",
   templatePreview: "/screens/s54-01-templates-preview",
+  communityMixed: "/screens/s53-04-templates-community-mixed",
+  pagePreview: "/screens/s54-03-templates-page-preview",
   creatorProfile: "/screens/s54-02-templates-creator-profile",
 } as const
 

@@ -5,6 +5,7 @@ import {
   avatarTone,
   categoriesIn,
   listedOf,
+  templateMarker,
   templatesMatching,
   type TemplateSummary,
 } from "@/templates/listed-template"
@@ -51,6 +52,7 @@ describe("finding templates", () => {
   it("offers only the categories some template carries, after All", () => {
     expect(categoriesIn([board, sales])).toEqual([templateCopy.allCategories, "Board review", "Sales"])
     expect(categoriesIn([])).toEqual([templateCopy.allCategories])
+    expect(categoriesIn([board], "Sales")).toEqual([templateCopy.allCategories, "Board review", "Sales"])
   })
 
   it("filters by category and by words in the name, description, author or tags", () => {
@@ -60,5 +62,17 @@ describe("finding templates", () => {
     ])
     expect(templatesMatching([board, sales], templateCopy.allCategories, "lovelace")).toHaveLength(2)
     expect(templatesMatching([board, sales], "Sales", "board")).toEqual([])
+  })
+})
+
+describe("saying what a template makes", () => {
+  it("marks every template once a list holds something other than decks", () => {
+    expect((["deck", "page"] as const).map(templateMarker(["deck", "page"]))).toEqual(["deck", "page"])
+    expect(templateMarker(["page"])("page")).toBe("page")
+  })
+
+  it("marks nothing in a list of only decks", () => {
+    expect(templateMarker(["deck"])("deck")).toBeUndefined()
+    expect(templateMarker([])("deck")).toBeUndefined()
   })
 })

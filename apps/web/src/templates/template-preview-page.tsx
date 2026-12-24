@@ -5,14 +5,16 @@ import { BackArrowIcon } from "@/components/ui/line-icons"
 import { CopyIconSwap } from "@/components/ui/copy-icon-swap"
 import { pageToastWidth, settle, showFailed } from "@/components/ui/page-notice"
 import { Toaster } from "@/components/ui/sonner"
-import { templateCopy } from "@/copy/template-copy"
+import { templateCopy, templateFileCopy } from "@/copy/template-copy"
 import { NotFoundPage } from "@/decks/not-found-page"
+import { ProductLabel } from "@/decks/product-mark"
 import { cn } from "@/lib/class-names"
 import {
   authorName,
   avatarTone,
   initialOf,
   templateAssets,
+  templateMarker,
   type AssetUrl,
   type TemplateAuthor,
 } from "@/templates/listed-template"
@@ -55,6 +57,8 @@ export function TemplatePreview({
   const [selected, setSelected] = useState(0)
   const { copied, copy } = useCopiedLink()
 
+  const product = doom.deckProduct(template.doom)
+  const marked = templateMarker([product])(product)
   const slides = doom.slidesOf(template.doom).map((slide) => slide.id)
   const currentSlide = slides[selected] ?? slides[0]
   const { theme, size } = doom.deckOf(template.doom)
@@ -101,7 +105,7 @@ export function TemplatePreview({
             disabled={using}
             onClick={onUse}
           >
-            {using ? templateCopy.usingTemplate : templateCopy.useTemplate}
+            {using ? templateFileCopy[product].using : templateCopy.useTemplate}
           </Button>
         </div>
       </header>
@@ -122,7 +126,7 @@ export function TemplatePreview({
 
           <div
             role="listbox"
-            aria-label={templateCopy.slidesLabel}
+            aria-label={templateFileCopy[product].unitsLabel}
             className={cn(
               "mt-6 grid w-full max-w-224 auto-cols-[calc((100%-var(--spacing)*15)/7*var(--film-share))] grid-flow-col gap-2.5 overflow-x-auto overscroll-x-contain p-0.5 pb-1 max-md:mt-4 max-md:auto-cols-[calc((100%-var(--spacing)*7.5)/4*var(--film-share))]",
               size.h >= size.w && "[justify-content:safe_center]",
@@ -158,6 +162,11 @@ export function TemplatePreview({
             <h1 className="text-balance text-[length:var(--type-title)] leading-7 font-medium tracking-page-title text-foreground">
               {template.name}
             </h1>
+            {marked && (
+              <div className="mt-1.5">
+                <ProductLabel product={marked} />
+              </div>
+            )}
             {template.description === "" ? null : (
               <p className="mt-2.5 text-pretty text-[length:var(--type-dense)] leading-[var(--leading-body)] text-muted-foreground">
                 {template.description}
@@ -197,7 +206,7 @@ export function TemplatePreview({
 
           <dl className="flex flex-col gap-2.5 border-y border-line py-4 text-[length:var(--type-dense)]">
             <div className="flex items-center justify-between">
-              <dt className="text-muted-foreground">{templateCopy.slidesLabel}</dt>
+              <dt className="text-muted-foreground">{templateFileCopy[product].unitsLabel}</dt>
               <dd className="font-medium text-foreground tabular-nums">{slides.length}</dd>
             </div>
             <div className="flex items-center justify-between">
@@ -299,7 +308,7 @@ export function TemplatePreviewPage({
         return
       }
       setUsing(false)
-      showFailed(useFailedKey, templateCopy.useFailed, use)
+      showFailed(useFailedKey, templateFileCopy[doom.deckProduct(template.doom)].useFailed, use)
     })
   }
   return (

@@ -13,17 +13,17 @@ const copy = {
   someone: "Someone",
   subject: (by: string, name: string) => `${by} shared “${name}” with you`,
   fileBody: (file: string) => `Open the ${file} in AirDesign. Sign in with this email address to get access.`,
-  templateBody:
-    "Open the template in AirDesign to use it for a new file. Sign in with this email address to get access.",
+  templateBody: (file: string) =>
+    `Open the template in AirDesign to use it for a new ${file}. Sign in with this email address to get access.`,
   fileButton: (file: string) => `Open ${file}`,
   templateButton: "Open template",
   fallback: "If the button doesn't work, open this link:",
   wordmark: "AirDesign",
 } as const
 
-function askOf(invite: ShareInvite) {
-  if (invite.kind === "template") return { body: copy.templateBody, action: copy.templateButton }
-  const { one } = productNouns[invite.product].file
+function askOf({ kind, product }: ShareInvite) {
+  const { one } = productNouns[product].file
+  if (kind === "template") return { body: copy.templateBody(one), action: copy.templateButton }
   return { body: copy.fileBody(one), action: copy.fileButton(one) }
 }
 

@@ -21,6 +21,7 @@ public:
   - connected-agent.ts
   - danger-dialog.tsx
   - deck-glyph.tsx
+  - deck-listing.ts
   - deck-request.ts
   - deck-template.ts
   - deck-thumbnail.tsx
@@ -31,7 +32,9 @@ public:
   - file-sets.ts
   - home.tsx
   - not-found-page.tsx
+  - product-filter.tsx
+  - product-mark.tsx
   - shell-account.ts
   - thumbnail-paint.ts
-max_public_names: 43
+max_public_names: 58
 max_lines: 4500

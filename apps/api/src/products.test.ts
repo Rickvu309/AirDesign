@@ -143,6 +143,39 @@ describe("a file's product on the server", () => {
     expect(await answers(used.deck as unknown as string)).toEqual(everywhere("page"))
   })
 
+  it("finds one product's templates for an agent and opens the file its template makes", async () => {
+    const publishedFrom = async (product: doom.Product, name: string) => {
+      const made = await stack.post(templateRoutes.make.path, { deck: await fileOf(product), keepImages: false }, owner)
+      const { template } = made.template as unknown as { template: string }
+      expect(await stack.post(templateRoutes.publish.path, { template, name }, owner)).toMatchObject({ ok: true })
+      return template
+    }
+    const page = await publishedFrom("page", "Harbour poster")
+    const deck = await publishedFrom("deck", "Harbour review")
+    const later = await publishedFrom("page", "Harbour notice")
+    const asked = async (ask: string) => {
+      const { result } = await call("airdesign_execute", { script: `templates(${ask})` })
+      return (result as unknown as { id: string; product: string }[]).map(({ id, product }) => ({ id, product }))
+    }
+    const pages = [
+      { id: later, product: "page" },
+      { id: page, product: "page" },
+    ]
+    expect(await asked('{ query: "harbour", product: "page" }')).toEqual(pages)
+    expect(await asked('{ query: "harbour", product: "page", scope: "mine", limit: 1 }')).toEqual(pages.slice(0, 1))
+    expect(await asked('{ query: "harbour", product: "page", scope: "community" }')).toEqual([])
+    expect(await asked('{ query: "harbour", product: "deck" }')).toEqual([{ id: deck, product: "deck" }])
+    expect(await asked('{ query: "harbour" }')).toHaveLength(3)
+    expect(await call("airdesign_execute", { script: 'templates({ product: "site" })' })).toMatchObject({
+      ok: false,
+      field: "product",
+      note: expect.stringContaining("deck, page"),
+    })
+    const opened = await call("airdesign_execute", { script: `createDeck({ template: "${page}" })` })
+    expect(opened).toMatchObject({ ok: true, template: page })
+    expect(await answers(opened.deck as unknown as string)).toEqual(everywhere("page"))
+  })
+
   it("answers deck for a deck's template", async () => {
     const made = await stack.post(templateRoutes.make.path, { deck: await fileOf(), keepImages: false }, owner)
     expect(made.template).toMatchObject({ product: "deck" })

@@ -1,4 +1,4 @@
-import { productNouns, readExecute, readNamedDeck } from "@airdesign/catalog"
+import { fileWords, productNouns, readExecute, readNamedDeck } from "@airdesign/catalog"
 import { summaryCut } from "./summary-cut.js"
 import * as doom from "@airdesign/doom"
 
@@ -93,11 +93,15 @@ function landRefused(plan: Plan, refusal: doom.IntentRefusal, rev: number): Answ
   )
 }
 
-function leadOf(landed: Landed | undefined, { shared, account }: Pick<Plan, "shared" | "account">): string {
-  if (landed === undefined && shared === true) return `${sharingChanged} The deck did not.`
-  if (landed === undefined && account === true) return "The script did not change the deck."
-  if (landed === undefined) return "Nothing changed: the script only read the deck."
-  if (landed.unchanged === true) return "Nothing changed: the deck already holds every value the script set."
+function leadOf(
+  landed: Landed | undefined,
+  { shared, account }: Pick<Plan, "shared" | "account">,
+  file: string,
+): string {
+  if (landed === undefined && shared === true) return `${sharingChanged} The ${file} did not.`
+  if (landed === undefined && account === true) return `The script did not change the ${file}.`
+  if (landed === undefined) return `Nothing changed: the script only read the ${file}.`
+  if (landed.unchanged === true) return `Nothing changed: the ${file} already holds every value the script set.`
   return "Landed as one undo step."
 }
 
@@ -368,7 +372,7 @@ async function executeOn(
   const kept = resultOf(end, resultRoom(plan.limited))
   const note = [
     ...(dropped === undefined ? [] : [`This deck has no run "${dropped}", so the call ran without it.`]),
-    leadOf(landed, plan),
+    leadOf(landed, plan, fileWords[doom.deckProduct(plan.opened.fold)].file),
     ...(plan.swapped.length === 0
       ? []
       : [`${plan.swapped.join(" ")} Change one with update({ target, props }) or update({ target, box }).`]),

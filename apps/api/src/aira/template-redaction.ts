@@ -1,4 +1,5 @@
 import { budgeted, printsOf, threadMs } from "@airdesign/agent"
+import { fileWords } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { resolveFont } from "@airdesign/fonts"
 import { newDeckTheme, placeholderWords, problemRules, variablesOf } from "@airdesign/taste"
@@ -55,20 +56,24 @@ export type TemplateRedaction = {
   readonly placeholders: "model" | "fallback"
 }
 
-const contentRules = [
-  "You turn a person's slide deck into a reusable template. Replace every piece of content with a realistic placeholder of the same kind, so the template looks finished but keeps nothing from the original.",
-  "Each text arrives as paragraphs of parts, where a part is one style run. Return the same paragraphs and parts in the same order. A part must be no longer than the part it replaces, and close to its length. Keep a part's leading and trailing spaces.",
-  "Replace every name of a person, company, product, place, project or client, every email and web address, and every number. A number keeps its digit count and format but changes its digits: $18.4M can become $26.1M, and 214% can become 137%.",
-  "A part with no letters or digits stays exactly as it is. Keep each text's language. Generic headings such as Agenda or Team may stay.",
-  "Give each layer or slide a short generic name for its role, such as Revenue chart or Client logo.",
-  "List in sensitive every name, term and number from the original that must never appear in the template.",
-].join("\n")
+type FileWords = (typeof fileWords)[doom.Product]
 
-const deckRules = [
-  "You name a slide template made from a person's deck, without any name, term or number from the original.",
-  "Give a short generic template name, up to five lowercase tags someone would search for, and each slide's job in two to five words, one entry per slide in order.",
-  "List in sensitive every name, term and number from the original that must never appear.",
-].join("\n")
+const contentRules = ({ unit, file }: FileWords) =>
+  [
+    `You turn a person's ${unit} ${file} into a reusable template. Replace every piece of content with a realistic placeholder of the same kind, so the template looks finished but keeps nothing from the original.`,
+    "Each text arrives as paragraphs of parts, where a part is one style run. Return the same paragraphs and parts in the same order. A part must be no longer than the part it replaces, and close to its length. Keep a part's leading and trailing spaces.",
+    "Replace every name of a person, company, product, place, project or client, every email and web address, and every number. A number keeps its digit count and format but changes its digits: $18.4M can become $26.1M, and 214% can become 137%.",
+    "A part with no letters or digits stays exactly as it is. Keep each text's language. Generic headings such as Agenda or Team may stay.",
+    `Give each layer or ${unit} a short generic name for its role, such as Revenue chart or Client logo.`,
+    "List in sensitive every name, term and number from the original that must never appear in the template.",
+  ].join("\n")
+
+const deckRules = ({ unit, file }: FileWords) =>
+  [
+    `You name a ${unit} template made from a person's ${file}, without any name, term or number from the original.`,
+    `Give a short generic template name, up to five lowercase tags someone would search for, and each ${unit}'s job in two to five words, one entry per ${unit} in order.`,
+    "List in sensitive every name, term and number from the original that must never appear.",
+  ].join("\n")
 
 const strings = { type: "array", items: { type: "string" } } as const
 
@@ -206,7 +211,7 @@ const askedMost = 8_000
 
 type Asks = { readonly deck: JsonCall; readonly chunks: readonly { readonly call: JsonCall; readonly chunk: Chunk }[] }
 
-function asksOf(source: doom.Redactable): Asks {
+function asksOf(source: doom.Redactable, words: FileWords): Asks {
   const deckAsk = deckRequest(source)
   const call = (system: string, user: unknown, schema: Readonly<Record<string, unknown>>): JsonCall => ({
     model: redactionModel,
@@ -216,14 +221,18 @@ function asksOf(source: doom.Redactable): Asks {
     schema,
   })
   return {
-    deck: call(deckRules, deckAsk.request, deckSchema),
+    deck: call(deckRules(words), deckAsk.request, deckSchema),
     chunks: capped(chunksOf(source), deckAsk.chars).map((chunk) => ({
       chunk,
       call: call(
-        contentRules,
+        contentRules(words),
         {
           texts: chunk.texts.map(({ node, paragraphs }) => ({ id: node, paragraphs })),
-          names: chunk.names.map(({ node, kind, name }) => ({ id: node, kind, name })),
+          names: chunk.names.map(({ node, kind, name }) => ({
+            id: node,
+            kind: kind === "slide" ? words.unit : kind,
+            name,
+          })),
         },
         chunkSchema,
       ),
@@ -281,12 +290,12 @@ function tagsFrom(answer: DeckAnswer | undefined, secrets: doom.Secrets): readon
 
 const plural = (count: number, word: string): string => `${String(count)} ${word}${count === 1 ? "" : "s"}`
 
-function listed(parts: readonly string[]): string {
-  if (parts.length <= 1) return parts[0] ?? "Blank slide"
+function listed(parts: readonly string[], none: string): string {
+  if (parts.length <= 1) return parts[0] ?? none
   return `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)!}`
 }
 
-function slideMakeup(source: doom.Doom, slide: doom.Node): string {
+function slideMakeup(source: doom.Doom, slide: doom.Node, { unit }: FileWords): string {
   const layers = [slide, ...doom.descendantsOf(source, slide.id)]
   const pictured = (node: doom.Node) =>
     doom.propOf(node, "role") === "picture" ||
@@ -296,14 +305,22 @@ function slideMakeup(source: doom.Doom, slide: doom.Node): string {
     (node) => doom.propOf(node, "text") !== undefined && doom.propOf(node, "role") !== "title",
   ).length
   const pictures = layers.filter(pictured).length
-  return listed([
-    ...(titled ? ["Title"] : []),
-    ...(texts > 0 ? [plural(texts, "text")] : []),
-    ...(pictures > 0 ? [plural(pictures, "picture")] : []),
-  ])
+  return listed(
+    [
+      ...(titled ? ["Title"] : []),
+      ...(texts > 0 ? [plural(texts, "text")] : []),
+      ...(pictures > 0 ? [plural(pictures, "picture")] : []),
+    ],
+    `Blank ${unit}`,
+  )
 }
 
-function outlineFrom(source: doom.Doom, answer: DeckAnswer | undefined, secrets: doom.Secrets): readonly string[] {
+function outlineFrom(
+  source: doom.Doom,
+  words: FileWords,
+  answer: DeckAnswer | undefined,
+  secrets: doom.Secrets,
+): readonly string[] {
   const slides = doom.slidesOf(source)
   const offered = (answer?.slideOutline ?? []).map((line) => line.trim())
   const fits =
@@ -311,7 +328,7 @@ function outlineFrom(source: doom.Doom, answer: DeckAnswer | undefined, secrets:
     offered.every(
       (line) => line !== "" && !line.includes("\n") && [...line].length <= outlineLength && !doom.leaks(line, secrets),
     )
-  return fits ? offered : slides.map((slide) => slideMakeup(source, slide))
+  return fits ? offered : slides.map((slide) => slideMakeup(source, slide, words))
 }
 
 const making = new Map<string, Promise<void>>()
@@ -364,9 +381,10 @@ async function askedWithin(
   model: NonNullable<RedactionHost["model"]>,
   account: string,
   source: doom.Redactable,
+  words: FileWords,
   options: RedactionOptions,
 ): Promise<Asked | Exclude<RedactionRefusal, "limit">> {
-  const asks = asksOf(source)
+  const asks = asksOf(source, words)
   const room = await roomToAsk(host.db, model, account, host.now(), heldOf(asks), options.once)
   if (!room.ok) return { refusal: "allowance", resets: room.resets }
   const asked = await askModel(model, asks, host.timeBox ?? redactionTimeBox)
@@ -400,7 +418,9 @@ async function redacted(
     cpu,
   )
   const redactable = doom.redactable(rebuilt)
-  const asked = host.model === undefined ? undefined : await askedWithin(host, host.model, account, redactable, options)
+  const words = fileWords[doom.deckProduct(source)]
+  const asked =
+    host.model === undefined ? undefined : await askedWithin(host, host.model, account, redactable, words, options)
   if (asked !== undefined && "refusal" in asked) return asked
   const { theme, size, values } = doom.deckOf(rebuilt)
   const redacted = await stepped(
@@ -423,7 +443,7 @@ async function redacted(
     name: doom.deckName(redacted.doom),
     description: "",
     tags: tagsFrom(asked?.deck, redacted.secrets),
-    slideOutline: outlineFrom(source, asked?.deck, redacted.secrets),
+    slideOutline: outlineFrom(source, words, asked?.deck, redacted.secrets),
     placeholders: redacted.texts.offered > 0 ? "model" : "fallback",
   }
 }

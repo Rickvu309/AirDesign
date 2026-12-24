@@ -1,16 +1,34 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { callTool, type Session } from "./index.js"
+import type { Shared } from "./deck-host.js"
+import { callTool, type DeckHost, type Session } from "./index.js"
 import { evalDeck, evalTemplates, templateIds } from "./testing/eval-deck.js"
-import { memoryDecks } from "./testing/memory-decks.js"
+import { memoryDecks, type MemoryTemplate } from "./testing/memory-decks.js"
 import { templateImagesMissing, templatePublishFirst } from "./template-ops.js"
 import { swatch } from "./testing/suite-art.js"
 
 type Answer = Record<string, any>
 
-function agent() {
-  const decks = memoryDecks(evalDeck, new Map([["deck", evalDeck()]]), evalTemplates())
+const pageId = "tposterpage"
+
+function pageTemplate(): MemoryTemplate {
+  const [community] = evalTemplates()
+  const { fold } = community!
+  const deck = [...fold.nodes.values()].find((node) => node.type === "deck")!
+  const page = doom.readFold({
+    ...(doom.foldToJson(fold) as object),
+    nodes: { ...(doom.foldToJson(fold) as { nodes: object }).nodes, [deck.id]: { ...deck, product: "page" } },
+  })
+  if (page === undefined) throw new Error("the page fold did not read")
+  return { summary: { ...community!.summary, template: pageId, name: "Seed poster", product: "page" }, fold: page }
+}
+
+function agent(extra: readonly MemoryTemplate[] = [], open = evalDeck, host: Partial<DeckHost> = {}) {
+  const decks = {
+    ...memoryDecks(evalDeck, new Map([["deck", open()]]), [...evalTemplates(), ...extra]),
+    ...host,
+  }
   let calls = 0
   const session: Session = { agent: "aira", mint: () => `minted${String(calls)}` }
   const execute = async (script: string, deck?: string) => {
@@ -72,6 +90,26 @@ describe("templates() lists without a deck", () => {
     expect(refused.fields).toMatchObject({ refusal: "field", field: "scope", op: 1, verb: "templates" })
     expect(String(refused.fields.note)).toContain("mine, shared, community, all")
   })
+
+  it("answers one product's templates when asked, beside a query, a scope and a limit, and both when not", async () => {
+    const { execute } = agent([pageTemplate()])
+    expect(ids(await execute('templates({ product: "page" })'))).toEqual([pageId])
+    expect(ids(await execute('templates({ product: "deck" })'))).not.toContain(pageId)
+    expect(ids(await execute('templates({ scope: "community" })'))).toEqual([templateIds.community, pageId])
+    expect(ids(await execute('templates({ query: "seed", scope: "community", product: "page", limit: 1 })'))).toEqual([
+      pageId,
+    ])
+    expect(ids(await execute('templates({ product: "page", query: "partner" })'))).toEqual([])
+    expect(ids(await execute('templates({ product: "page", scope: "mine" })'))).toEqual([])
+  })
+
+  it("refuses a product it does not know and names the forms", async () => {
+    const { execute } = agent()
+    const refused = await execute('templates({ product: "site" })')
+    expect(refused.ok).toBe(false)
+    expect(refused.fields).toMatchObject({ refusal: "field", field: "product", op: 1, verb: "templates" })
+    expect(String(refused.fields.note)).toContain("deck, page")
+  })
 })
 
 describe("template() reads one by id", () => {
@@ -123,8 +161,25 @@ describe("an unpublished or broken template", () => {
     })
     const refused = await execute(`createDeck({ template: "${templateIds.draft}" })`)
     expect(refused.fields).toMatchObject({ ok: false, refusal: "field", field: "template" })
-    expect(refused.fields.note).toContain(templatePublishFirst)
+    expect(refused.fields.note).toContain(templatePublishFirst("deck"))
     expect(decks.decks.size).toBe(1)
+  })
+
+  it("calls a page file neither a deck nor a slide in what it says about its template", async () => {
+    const page = pageTemplate()
+    const draft = { ...page, summary: { ...page.summary, publishedRev: null } }
+    const unpublished = await agent([draft]).execute(`createDeck({ template: "${pageId}" })`)
+    expect(unpublished.fields.note).toContain("not published yet, so no file can start from it")
+    const making = (answer: Shared) =>
+      agent([], () => page.fold, { sharing: async () => answer }).execute("makeTemplate({})", "deck")
+    expect((await making({ ok: true, value: {} })).fields.note).toContain(
+      "Sharing changed as each call ran. The file did not.",
+    )
+    for (const refusal of ["nested", "large"] as const) {
+      const { note } = (await making({ ok: false, refusal })).fields
+      expect(note).toContain("This file holds ")
+      expect(note).not.toMatch(/\bdeck\b/)
+    }
   })
 
   it("names missing images instead of saying the template is not open", async () => {
