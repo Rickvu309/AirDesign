@@ -15,7 +15,10 @@ import {
 const listing = {
   ok: true,
   account: { email: "person@example.com" },
-  decks: [{ deck: "kept", name: "Board update", starred: true }],
+  decks: [
+    { deck: "kept", name: "Board update", starred: true },
+    { deck: "poster", name: "Launch poster", starred: true, product: "page" },
+  ],
   trash: [],
 }
 
@@ -77,12 +80,22 @@ async function show() {
   return field
 }
 
-it("asks what story to tell, on the Aira page of the person's own account", async () => {
+it("asks what to make, on the Aira page of the person's own account", async () => {
   await show()
   expect(host.querySelector("h1")?.textContent).toBe(productCopy.storyHeadline)
   expect(host.querySelector('a[aria-current="page"]')?.textContent).toBe(productCopy.agentName)
   expect(host.querySelector("[data-account-name]")?.getAttribute("title")).toBe("person@example.com")
   expect(host.textContent).toContain("Board update")
+})
+
+it("speaks of what a person makes, and marks a starred page, for a person with decks and pages", async () => {
+  await show()
+  const poster = host.querySelector('a[href="/s/poster"]')
+  expect(poster?.querySelector("[data-product-mark]")?.getAttribute("aria-label")).toBe("Page")
+  const labels = [...host.querySelectorAll("[aria-label]")]
+    .filter((each) => !each.hasAttribute("data-product-mark"))
+    .map((each) => each.getAttribute("aria-label"))
+  expect([host.textContent, ...labels].join("\n")).not.toMatch(/\bdecks?\b/i)
 })
 
 it("hands an idea's words to the editor and opens a new deck on Enter", async () => {

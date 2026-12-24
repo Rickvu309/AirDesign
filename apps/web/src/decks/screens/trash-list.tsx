@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
 import { Button } from "@/components/ui/button"
+import { homeCopy } from "@/copy/home-copy"
 import { emptyTrashTitleOf, productCopy } from "@/copy/product-copy"
 import { emptyTrashBodyOf } from "@/copy/template-copy"
 import { DangerDialog } from "@/decks/danger-dialog"
@@ -53,11 +54,7 @@ export function EmptyTrashButton({ disabled, onClick }: { disabled?: boolean; on
 }
 
 export function TrashNote() {
-  return (
-    <p className="mt-6 text-[length:var(--type-dense)] leading-ui text-quiet">
-      Decks here are removed for good after 30 days.
-    </p>
-  )
+  return <p className="mt-6 text-[length:var(--type-dense)] leading-ui text-quiet">{homeCopy.trashNote}</p>
 }
 
 export function TrashList({ confirm = false }: { confirm?: boolean }) {

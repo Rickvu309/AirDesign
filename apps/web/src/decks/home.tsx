@@ -2,13 +2,15 @@ import { post, answered } from "@/decks/deck-request"
 import { settle, showFailed, showStatus, type ToastId } from "@/components/ui/page-notice"
 import { MobileHome } from "@/decks/mobile-home"
 import { deckRoutes } from "@airdesign/catalog"
+import type { Product } from "@airdesign/doom"
 import { dropDeck, sendQueued, starDeck } from "@airdesign/live"
 import { useEffect, useRef, useState } from "react"
 import { toast } from "@/components/ui/toast"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
-import { decksFoundOf, noMatchTitleOf, productCopy, starredOf, unstarredOf } from "@/copy/product-copy"
+import { fileWords, homeCopy, productWords } from "@/copy/home-copy"
+import { productCopy, starredOf, unstarredOf } from "@/copy/product-copy"
 import { DeckBrowser } from "@/decks/deck-browser"
 import { discardOpening } from "@/decks/discard-opening"
 import { openingDeck } from "@/lib/first-request"
@@ -22,8 +24,19 @@ import { moveDeck } from "@/decks/move-deck"
 import { MovedToast } from "@/decks/screens/deck-moved-toast"
 import { EmptyTrashButton, EmptyTrashDialog, RestoreButton, TrashNote } from "@/decks/screens/trash-list"
 import { deckTime } from "@/copy/deck-time-copy"
-import { addressOf, addressRead } from "@/decks/deck-address"
-import { allDecks, deckPath, decksMatching, recentDecks, type ListedDeck } from "@/decks/deck-listing"
+import { addressOf, addressRead, type DeckAddress } from "@/decks/deck-address"
+import {
+  allDecks,
+  deckPath,
+  decksMatching,
+  marker,
+  productOf,
+  productsIn,
+  recentDecks,
+  starredFiles,
+  type ListedDeck,
+} from "@/decks/deck-listing"
+import { ProductFilter } from "@/decks/product-filter"
 import { useMakeTemplate } from "@/decks/deck-template"
 import { signOut } from "@/account/sign-out"
 import { cn } from "@/lib/class-names"
@@ -82,11 +95,23 @@ function previewHeight(section: HomeSection, mobile: boolean) {
   return section === "trash" ? "h-34" : undefined
 }
 
+function wordsFor(product: Product | undefined) {
+  return product === undefined ? fileWords : productWords[product]
+}
+
+function keepAddress(address: DeckAddress) {
+  window.history.replaceState(null, "", addressOf(window.location.pathname, address))
+}
+
 type HomeSection = "recents" | "all-decks" | "trash"
 
 const sectionPaths: Record<HomeSection, string> = { recents: "/", "all-decks": "/all", trash: "/trash" }
 
-const sectionTitles: Record<HomeSection, string> = { recents: "Recents", "all-decks": "All decks", trash: "Trash" }
+const sectionTitles: Record<HomeSection, string> = {
+  recents: "Recents",
+  "all-decks": homeCopy.allFiles,
+  trash: "Trash",
+}
 
 export function homeSection(path: string): HomeSection {
   return path === "/trash" ? "trash" : path === "/all" ? "all-decks" : "recents"
@@ -115,9 +140,10 @@ export function Home({
   const [said, setSaid] = useState("")
   const result = useRef("")
   const listFailed = useRef(false)
-  const asked = useRef(0)
+  const asks = useRef(0)
   const [query, setQuery] = useState(() => addressRead(window.location.search).query)
   const [typed, setTyped] = useState<string | null>(() => (query.trim() === "" ? null : query))
+  const [asked, setAsked] = useState(() => addressRead(window.location.search).product)
   const listView = !mobile && addressRead(window.location.search).list
   const grid = useRef<HTMLDivElement>(null)
   const listed = listing !== null || unavailable
@@ -135,10 +161,10 @@ export function Home({
   }, [query, listView, section])
 
   async function refresh(shiftAt?: string) {
-    const ask = ++asked.current
+    const ask = ++asks.current
     try {
       const result = await post(deckRoutes.list.path, {})
-      if (ask !== asked.current) return
+      if (ask !== asks.current) return
       if (result.ok) {
         const noted = openingDeck()
         if (!mobile && noted !== undefined) await discardOpening(noted)
@@ -151,7 +177,7 @@ export function Home({
                 trash: result.trash.filter((deck: Deck) => deck.deck !== noted),
               }
         const next = mobile ? visible : await withDevice(visible)
-        if (ask !== asked.current) return
+        if (ask !== asks.current) return
         const change = () => setListing(next)
         if (shiftAt === window.location.href && (!listView || trash)) gridShift(() => grid.current, change)
         else {
@@ -161,7 +187,7 @@ export function Home({
         setUnavailable(false)
       } else if (result.refusal !== "session") setUnavailable(true)
     } catch {
-      if (ask === asked.current) setUnavailable(true)
+      if (ask === asks.current) setUnavailable(true)
     }
   }
   useEffect(() => {
@@ -189,7 +215,13 @@ export function Home({
     setSaid("")
     setQuery(next)
     setTyped(next)
-    window.history.replaceState(null, "", addressOf(window.location.pathname, { list: listView, query: next }))
+    keepAddress({ list: listView, query: next, product: asked })
+  }
+
+  function choose(next: Product | undefined) {
+    setAsked(next)
+    setSaid(wordsFor(next).foundOf(shown(next).length))
+    keepAddress({ list: listView, query, product: next })
   }
 
   function onDeck(): boolean {
@@ -243,17 +275,27 @@ export function Home({
   const loading = listing === null && !unavailable
   const held = (trash ? listing?.trash : listing?.decks) ?? []
   const searching = query.trim() !== ""
-  const ordered = trash ? held : section === "recents" && !searching ? recentDecks(held) : allDecks(held)
-  const decks = decksMatching(ordered, query)
+  const everyFile = [...(listing?.decks ?? []), ...(listing?.trash ?? [])]
+  const mark = marker(everyFile)
+  const choices = productsIn(everyFile)
+  const filters = !trash && choices.length > 1
+  const product = filters ? asked : undefined
+  function shown(of: Product | undefined): Deck[] {
+    const made = of === undefined ? held : held.filter((deck) => productOf(deck) === of)
+    const ordered = trash ? made : section === "recents" && !searching ? recentDecks(made) : allDecks(made)
+    return decksMatching(ordered, query)
+  }
+  const decks = shown(product)
   const noMatch = listing !== null && searching && held.length > 0 && decks.length === 0
+  const allInTrash = product !== undefined && !searching && held.length > 0 && decks.length === 0
   const firstVisit = listing !== null && section === "recents" && held.length === 0 && listing.trash.length === 0
   const noDecks = listing !== null && !trash && held.length === 0
   const showGrid = !listView || trash
   result.current = noDecks
     ? productCopy.noDecksTitle
     : noMatch
-      ? noMatchTitleOf(query.trim())
-      : decksFoundOf(decks.length)
+      ? wordsFor(product).noMatchTitleOf(query.trim())
+      : wordsFor(product).foundOf(decks.length)
   const loaded = listing !== null
   useEffect(() => {
     if (typed === null || typed.trim() === "" || !loaded || unavailable) return
@@ -263,6 +305,7 @@ export function Home({
   const content = (
     <>
       {trash && <TrashNote />}
+      {filters && !noDecks && <ProductFilter products={choices} chosen={product} mobile={mobile} onChoose={choose} />}
       {unavailable && (
         <div className="mt-8" role="alert">
           <Card
@@ -288,7 +331,7 @@ export function Home({
           />
         </div>
       )}
-      {listing !== null && showGrid && !noDecks && !noMatch && (
+      {listing !== null && showGrid && !noDecks && !noMatch && !allInTrash && (
         <DeckGrid ref={grid} className={gridLayout(section, mobile)}>
           {!listView || trash
             ? decks.map((deck) => (
@@ -296,6 +339,7 @@ export function Home({
                   key={deck.deck}
                   deck={deck.deck}
                   name={deck.name}
+                  mark={mark(deck)}
                   edited={
                     trash ? deckTime(deck.trashed ?? deck.edited, now()).trash : deckTime(deck.edited, now()).card
                   }
@@ -337,7 +381,7 @@ export function Home({
         <div className="mt-8">
           <Card
             className="w-full"
-            title={noMatchTitleOf(query.trim())}
+            title={wordsFor(product).noMatchTitleOf(query.trim())}
             description={productCopy.noMatchBody}
             actions={
               <Button variant="outline-field" size="sm" onClick={() => search("")}>
@@ -347,7 +391,21 @@ export function Home({
           />
         </div>
       )}
-      {listView && !trash && listing !== null && !noDecks && !noMatch && (
+      {allInTrash && (
+        <div className="mt-8">
+          <Card
+            className="w-full"
+            title={productWords[product].allInTrashTitle}
+            description={productWords[product].allInTrashBody}
+            actions={
+              <Button variant="outline-field" size="sm" onClick={() => choose(undefined)}>
+                {homeCopy.showAllFiles}
+              </Button>
+            }
+          />
+        </div>
+      )}
+      {listView && !trash && listing !== null && !noDecks && !noMatch && !allInTrash && (
         <div className="mt-12">
           <DeckTableHeader sortMarks={false} />
           {decks.map((deck) => (
@@ -361,6 +419,7 @@ export function Home({
             >
               <DeckRow
                 name={deck.name}
+                mark={mark(deck)}
                 edited={deckTime(deck.edited, now()).row}
                 created={deckTime(deck.created, now()).created}
                 preview={<DeckThumbnail deck={deck.deck} rev={deck.doom.rev} name={deck.name} inset={0} />}
@@ -431,11 +490,11 @@ export function Home({
       firstVisit={firstVisit}
       view={listView ? "list" : "grid"}
       links={{
-        grid: addressOf(sectionPaths[section], { list: false, query }),
-        list: addressOf(sectionPaths[section], { list: true, query }),
+        grid: addressOf(sectionPaths[section], { list: false, query, product }),
+        list: addressOf(sectionPaths[section], { list: true, query, product }),
       }}
       search={{ value: query, onChange: search }}
-      starred={listing?.decks.filter((deck) => deck.starred === true)}
+      starred={listing === null ? undefined : starredFiles(listing.decks, listing.trash)}
       newDeck={{ onBlank: () => navigate("/s") }}
       onSignOut={() => void signOut()}
       onNavigate={navigate}

@@ -6,14 +6,6 @@ export function usageLimitBodyOn(when: string): string {
   return `Your weekly usage resets ${when}. Ask again then.`
 }
 
-export function noMatchTitleOf(query: string): string {
-  return `No decks match “${query}”`
-}
-
-export function decksFoundOf(count: number): string {
-  return count === 1 ? "1 deck found" : `${new Intl.NumberFormat("en").format(count)} decks found`
-}
-
 export function nameTooLongOf(limit: number): string {
   return `Use ${new Intl.NumberFormat("en").format(limit)} characters or fewer.`
 }
@@ -51,19 +43,19 @@ export function disconnectBodyOf(agent: string): string {
 }
 
 export function emptyTrashTitleOf(count: number): string {
-  const decks = new Intl.PluralRules("en").select(count) === "one" ? "deck" : "decks"
-  return `Delete ${new Intl.NumberFormat("en").format(count)} ${decks} for good?`
+  const files = new Intl.PluralRules("en").select(count) === "one" ? "file" : "files"
+  return `Delete ${new Intl.NumberFormat("en").format(count)} ${files} for good?`
 }
 
 export const productCopy = {
-  noDecksTitle: "No decks yet",
+  noDecksTitle: "No files yet",
   nameEmpty: "Enter a name for this deck.",
   rename: "Rename",
   renameDeck: "Rename deck",
   deckName: "Deck name",
   noMatchBody: "Check the spelling or search for another name.",
   clearSearch: "Clear search",
-  noDecksBody: "Decks hold your slides, ready to edit and present.",
+  noDecksBody: "Files you make appear here, ready to edit and share.",
   usageTitle: "Weekly usage",
   usageLimitTitle: "You've hit this week's limit",
   agentName: "Aira",
@@ -90,36 +82,36 @@ export const productCopy = {
   moving: "Moving to Trash",
   moved: "Moved to Trash",
   moveFailed: "Couldn’t move to Trash",
-  restoring: "Restoring deck",
-  restored: "Deck restored",
-  restoreFailed: "Couldn’t restore deck",
+  restoring: "Restoring file",
+  restored: "File restored",
+  restoreFailed: "Couldn’t restore file",
   moveToTrash: "Move to Trash",
   starred: "Starred",
-  starredEmpty: "Star a deck to keep it here.",
+  starredEmpty: "Star a file to keep it here.",
   deckOpenFailed: "Unable to open this deck",
-  goToDecks: "Go to your decks",
-  deckNotFoundTitle: "Deck not found",
+  goToDecks: "Go to your files",
+  deckNotFoundTitle: "File not found",
   deckNotFoundBody: "It may have been deleted, or it may belong to another account.",
   deckFullTitle: "Unable to start a new deck",
   deckFullBody:
-    "This account keeps as many decks or files as this server allows. Move decks you no longer need to Trash, delete them for good, then try again.",
+    "This account keeps as many files as this server allows. Move files you no longer need to Trash, delete them for good, then try again.",
   addressNotFoundTitle: "Page not found",
   addressNotFoundBody: "Check the address and try again.",
   newerVersion: "AirDesign has a new version. Reload so your edits save.",
   newerVersionPage: "AirDesign has a new version. Reload this page in a minute.",
   reload: "Reload",
-  decksFailedTitle: "Unable to load your decks",
+  decksFailedTitle: "Unable to load your files",
   decksFailedBody: "Check your connection and try again.",
-  deleteFailed: "Unable to delete these decks. Check your connection and try again.",
+  deleteFailed: "Unable to delete these files. Check your connection and try again.",
   agentsFailed: "Unable to load your agents. Check your connection and try again.",
   disconnect: "Disconnect",
   disconnectFailed: "Unable to disconnect. Check your connection and try again.",
   newDeck: "New deck",
-  describeDeck: "Describe your deck",
+  describeDeck: "Describe what you want to make",
   describeDeckExample: "The quarter in five numbers, for the board",
-  storyHeadline: "What story do you want to tell?",
+  storyHeadline: "What do you want to make?",
   moreIdeas: "More ideas",
-  makeDeck: "Make deck",
+  makeDeck: "Make it",
   blankDeck: "Blank deck",
 } as const
 

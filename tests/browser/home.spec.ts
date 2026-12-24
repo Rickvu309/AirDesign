@@ -1,4 +1,5 @@
 import { expect, type Page } from "@playwright/test"
+import { homeCopy } from "../../apps/web/src/copy/home-copy"
 import { productCopy } from "../../apps/web/src/copy/product-copy"
 import { test, forward, signInBrowser } from "./api-stack"
 import { newDoomDeck } from "./new-deck"
@@ -126,7 +127,7 @@ test("Escape while an IME composes in the deck search, as it cancels a conversio
   await expect(search).toHaveValue("")
 })
 
-test("Recents and All decks align their cards and keep wide previews close to a slide's shape", async ({
+test("Recents and All files align their cards and keep wide previews close to a slide's shape", async ({
   page,
   context,
   stack,
@@ -154,13 +155,13 @@ test("Recents and All decks align their cards and keep wide previews close to a 
 
   await page.getByRole("link", { name: productCopy.goToDecks }).click()
   const recents = await geometry()
-  await page.getByRole("link", { name: "All decks", exact: true }).click()
+  await page.getByRole("link", { name: homeCopy.allFiles, exact: true }).click()
   const all = await geometry()
   expect(all.gap).toBe(recents.gap)
   expect(all.height).toBe(recents.height)
 
   await page.setViewportSize({ width: 1920, height: 1080 })
-  for (const name of ["Recents", "All decks"]) {
+  for (const name of ["Recents", homeCopy.allFiles]) {
     await page.getByRole("link", { name, exact: true }).click()
     expect(Math.abs((await geometry()).aspect - 16 / 9)).toBeLessThan(0.05)
   }

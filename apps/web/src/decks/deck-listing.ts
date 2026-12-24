@@ -1,3 +1,5 @@
+import { type Product, products } from "@airdesign/doom"
+
 export type ListedDeck = {
   readonly deck: string
   readonly name: string
@@ -5,6 +7,7 @@ export type ListedDeck = {
   readonly created: string
   readonly trashed?: string
   readonly starred?: boolean
+  readonly product?: Product
   readonly doom?: { readonly rev: number }
 }
 
@@ -40,4 +43,29 @@ export function allDecks<Deck extends ListedDeck>(decks: readonly Deck[]): Deck[
 
 export function recentDecks<Deck extends ListedDeck>(decks: readonly Deck[]): Deck[] {
   return allDecks(decks).slice(0, recentCount)
+}
+
+type Made = { readonly product?: Product }
+
+export function productOf(file: Made): Product {
+  return file.product ?? "deck"
+}
+
+export function productsIn(files: readonly Made[]): Product[] {
+  return products.filter((product) => files.some((file) => productOf(file) === product))
+}
+
+export function marker(files: readonly Made[]): (file: Made) => Product | undefined {
+  const mixed = productsIn(files).length > 1
+  return (file) => (mixed ? productOf(file) : undefined)
+}
+
+type Starrable = Made & { readonly deck: string; readonly name: string; readonly starred?: boolean }
+export type StarredFile = { readonly deck: string; readonly name: string; readonly mark: Product | undefined }
+
+export function starredFiles(decks: readonly Starrable[], trash: readonly Made[]): StarredFile[] {
+  const mark = marker([...decks, ...trash])
+  return decks
+    .filter((file) => file.starred === true)
+    .map((file) => ({ deck: file.deck, name: file.name, mark: mark(file) }))
 }

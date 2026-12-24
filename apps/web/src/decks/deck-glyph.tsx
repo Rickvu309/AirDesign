@@ -4,9 +4,10 @@ type Glyph =
   | "search"
   | "clock"
   | "decks"
+  | "deck"
+  | "page"
   | "trash"
   | "gear"
-  | "folder"
   | "chevron"
   | "grid"
   | "list"
@@ -20,9 +21,10 @@ const native: Record<Glyph, number> = {
   search: 15,
   clock: 16,
   decks: 16,
+  deck: 15,
+  page: 16,
   trash: 15,
   gear: 16,
-  folder: 15,
   chevron: 14,
   grid: 15,
   list: 15,
@@ -38,6 +40,19 @@ const starPath =
 
 export function DeckGlyph({ name, size }: { name: Glyph; size?: number }) {
   const box = size ?? native[name]
+  if (name === "page") {
+    return (
+      <svg width={box} height={box} viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path
+          d="M5.1 1.9 H10.9 A1.5 1.5 0 0 1 12.4 3.4 V12.6 A1.5 1.5 0 0 1 10.9 14.1 H5.1 A1.5 1.5 0 0 1 3.6 12.6 V3.4 A1.5 1.5 0 0 1 5.1 1.9 Z M6.2 5 H9.8 M6.2 7.6 H8.4"
+          stroke="currentColor"
+          strokeWidth="1.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    )
+  }
   if (name === "globe") {
     return (
       <svg width={box} height={box} viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -113,7 +128,7 @@ export function DeckGlyph({ name, size }: { name: Glyph; size?: number }) {
       </svg>
     )
   }
-  if (name === "folder") {
+  if (name === "deck") {
     const scale = box / 15
     return (
       <span

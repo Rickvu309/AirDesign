@@ -91,12 +91,14 @@ it("describes nothing for empty words or a Shift+Enter line break", async () => 
   expect(described).toEqual([])
 })
 
-it("keeps Make deck off until there are words", async () => {
+it("keeps Make it off until there are words", async () => {
   const field = await show()
   const send = () => host.querySelector(`button[aria-label="${productCopy.makeDeck}"]`)
   expect(send()?.hasAttribute("disabled")).toBe(true)
   await type(field, "A deck")
   expect(send()?.hasAttribute("disabled")).toBe(false)
+  const names = [field, send()].map((each) => each?.getAttribute("aria-label"))
+  expect(names.join("\n")).not.toMatch(/\bdeck\b/i)
 })
 
 const shown = () =>

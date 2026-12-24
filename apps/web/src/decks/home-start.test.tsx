@@ -77,8 +77,9 @@ it("starts an empty home from one New deck button", async () => {
   expect(opened).toEqual(["/s"])
 })
 
-it("starts All decks the same way when none are listed", async () => {
+it("starts All files the same way when none are listed", async () => {
   await show("all-decks")
+  expect(host.querySelector("h1")?.textContent).toBe("All files")
   expect(named(productCopy.newDeck)).toHaveLength(1)
   expect(named(productCopy.blankDeck)).toHaveLength(0)
 })
@@ -91,10 +92,11 @@ it("offers no deck start on Trash", async () => {
 
 const box = () => host.querySelector(`textarea[aria-label="${productCopy.describeDeck}"]`)
 
-it("keeps the Describe your deck box off Recents, All decks and Trash, since it lives on the Aira page", async () => {
+it("keeps the Describe what you want to make box off Recents, All files and Trash, since it lives on the Aira page", async () => {
   handFirstRequest("A board update on Q3 revenue, numbers first")
   for (const section of ["recents", "all-decks", "trash"] as const) {
     await show(section)
+    expect(host.querySelector('nav[aria-label="Files"]')).not.toBeNull()
     expect(box()).toBeNull()
     await act(async () => root.unmount())
     host.remove()

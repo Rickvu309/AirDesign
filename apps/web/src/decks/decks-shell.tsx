@@ -1,4 +1,5 @@
 import { productVersion } from "@airdesign/catalog"
+import type { Product } from "@airdesign/doom"
 import { useAccountProfile } from "@/account/account-profile"
 import { FeedbackDialog } from "@/account/feedback-dialog"
 import { showMessenger } from "@/account/messenger"
@@ -11,13 +12,15 @@ import { DeckGlyph } from "@/decks/deck-glyph"
 import { accountName } from "@/decks/account-name"
 import { AgentButton, AgentPromo } from "@/decks/agent-promo"
 import { ConnectAgent } from "@/decks/connect-agent"
-import { deckPath } from "@/decks/deck-listing"
+import { deckPath, type StarredFile } from "@/decks/deck-listing"
+import { ProductMark } from "@/decks/product-mark"
 import { account, starredFolders } from "@/decks/sample-decks"
 import { deckRoutes, type DeckSection } from "@/decks/deck-routes"
 import { settingsPaths, type SettingsPath } from "@/account/settings-paths"
 import { feedbackCopy } from "@/copy/feedback-copy"
 import { messengerCopy } from "@/copy/messenger-copy"
 import { settingsCopy } from "@/copy/settings-copy"
+import { homeCopy } from "@/copy/home-copy"
 import { productCopy } from "@/copy/product-copy"
 import { templateCopy } from "@/copy/template-copy"
 import { cn } from "@/lib/class-names"
@@ -40,7 +43,7 @@ const sections: {
     glyph: "globe",
     size: 15,
   },
-  { id: "all-decks", label: "All decks", href: deckRoutes.allDecksGrid, page: "/all", glyph: "decks", size: 15 },
+  { id: "all-decks", label: homeCopy.allFiles, href: deckRoutes.allDecksGrid, page: "/all", glyph: "decks", size: 15 },
   { id: "aira", label: productCopy.agentName, href: deckRoutes.aira, page: "/aira", glyph: "spark", size: 15 },
   { id: "trash", label: "Trash", href: deckRoutes.trash, page: "/trash", glyph: "trash", size: 14 },
   { id: "settings", label: "Settings", href: deckRoutes.settings, page: settingsPaths.usage, glyph: "gear", size: 15 },
@@ -63,11 +66,11 @@ const iconColumn = "flex size-5 shrink-0 items-center justify-center"
 const starredRow =
   "flex h-7 items-center gap-2 rounded-md px-2 text-left text-[length:var(--type-dense)] leading-[var(--leading-body)] text-quiet hover:bg-black/4"
 
-function StarredRow({ name }: { name: string }) {
+function StarredRow({ name, mark }: { name: string; mark?: Product | undefined }) {
   return (
     <>
       <span data-sidebar-icon className={cn(iconColumn, "text-muted-foreground")}>
-        <DeckGlyph name="folder" size={14} />
+        {mark ? <ProductMark product={mark} /> : <DeckGlyph name="deck" size={14} />}
       </span>
       <span data-sidebar-label className="truncate">
         {name}
@@ -137,7 +140,7 @@ export function DecksShell({
   onSignOut?: (() => void) | undefined
   onNavigate?: ((path: string) => void) | undefined
   search?: { value: string; onChange: (value: string) => void } | undefined
-  starred?: readonly { readonly deck: string; readonly name: string; readonly doom?: object }[] | undefined
+  starred?: readonly StarredFile[] | undefined
 }) {
   const profile = useAccountProfile()
   const messenger = useMessengerState()
@@ -263,7 +266,7 @@ export function DecksShell({
             className="h-7 rounded-md bg-background pl-9 text-[length:var(--type-dense)] placeholder:text-quiet md:text-[length:var(--type-dense)]"
           />
         </form>
-        <nav className="mt-3" aria-label="Decks">
+        <nav className="mt-3" aria-label={homeCopy.files}>
           <div className="flex flex-col gap-0.5">
             {primary.map((section) => (
               <a
@@ -320,7 +323,7 @@ export function DecksShell({
             ) : starred && realAccount ? (
               starred.map((deck) => (
                 <a key={deck.deck} href={deckPath(deck)} className={starredRow}>
-                  <StarredRow name={deck.name} />
+                  <StarredRow name={deck.name} mark={deck.mark} />
                 </a>
               ))
             ) : (

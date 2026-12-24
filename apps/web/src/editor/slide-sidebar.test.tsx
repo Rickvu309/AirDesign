@@ -88,7 +88,7 @@ describe("slide list", () => {
 describe("way home", () => {
   it("links the mark to the deck home, named by where it goes", () => {
     const html = markup()
-    expect(html).toMatch(/<a [^>]*href="\/"[^>]*aria-label="Go to your decks"[^>]*>\s*<svg/)
+    expect(html).toMatch(/<a [^>]*href="\/"[^>]*aria-label="Go to your files"[^>]*>\s*<svg/)
   })
 })
 

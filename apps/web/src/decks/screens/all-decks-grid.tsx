@@ -1,3 +1,4 @@
+import { homeCopy } from "@/copy/home-copy"
 import { DeckBrowser } from "@/decks/deck-browser"
 import { DeckCard, DeckGrid } from "@/decks/deck-card"
 import { DeckActions } from "@/decks/deck-menu"
@@ -6,7 +7,7 @@ import { SampleSlide } from "@/decks/screens/sample-slide"
 
 export function AllDecksGrid() {
   return (
-    <DeckBrowser title="All decks" active="all-decks" view="grid" scope="all">
+    <DeckBrowser title={homeCopy.allFiles} active="all-decks" view="grid" scope="all">
       <DeckGrid>
         {recentDeckCards.map((deck) => (
           <DeckCard

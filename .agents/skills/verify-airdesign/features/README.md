@@ -15,7 +15,7 @@ Driving commands are in `../SKILL.md`; `V` is `.agents/skills/verify-airdesign/b
 - [Deck list and Trash](./deck-list-trash.md): `deck-list-trash`
 - [Deck view](./deck-view.md): `chat-deck-view`, `deck-view`, `mobile-deck-view`
 - [Grid view](./grid-view.md)
-- [Deck names, search and All decks](./deck-names.md): `deck-list-trash`
+- [Deck names, search and All files](./deck-names.md): `deck-list-trash`
 - [Keep edits on the device and paint from it](./keep-typed-text.md): `tabs-offline`
 - [Zoom and pan the slide](./navigate-zoom-pan.md)
 - [Move and resize an element](./move-resize.md)
