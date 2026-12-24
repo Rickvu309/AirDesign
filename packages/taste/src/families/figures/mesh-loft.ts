@@ -13,7 +13,7 @@ const loftFacts = counts({
   twistFields: 6,
   roundPower: 2,
   mostPower: 8,
-  smoothTriangles: 40_000,
+  smoothTriangles: 18_000,
   thirds: 3,
 })
 
@@ -102,36 +102,43 @@ function stations(sections: readonly Section[]): readonly Section[] {
 const between = (from: number, to: number, t: number) => from + (to - from) * t
 const measures = ["z", "rx", "ry", "cx", "cy", "twist"] as const
 
+function bendOf(leaving: readonly number[], along: readonly number[], arriving: readonly number[]) {
+  const angle = (a: readonly number[], b: readonly number[]) => {
+    const dot = a.reduce((sum, value, at) => sum + value * b[at]!, 0)
+    const sizes = Math.hypot(...a) * Math.hypot(...b)
+    return sizes === 0 ? 0 : Math.acos(Math.min(1, Math.max(-1, dot / sizes)))
+  }
+  return angle(leaving, along) + angle(along, arriving)
+}
+
 function smoothed(sections: readonly Section[], segments: number): readonly Section[] {
-  const spans = sections.length - 1
-  const steps = Math.max(1, Math.floor(loftFacts.smoothTriangles / (2 * segments * spans)))
-  const reached = sections.reduce<number[]>((sums, section, at) => {
-    const before = sections[at - 1]
-    if (before === undefined) return [0]
-    const { z, rx, ry, cx, cy } = section
-    const gap = Math.hypot(z - before.z, rx - before.rx, ry - before.ry, cx - before.cx, cy - before.cy)
-    return [...sums, sums.at(-1)! + gap]
-  }, [])
-  const tracks = measures.map((key) => {
-    const slopes = steadySlopes(sections.map((section, at) => ({ x: reached[at]!, y: section[key] })))
-    return (at: number, t: number) => {
-      const reach = reached[at + 1]! - reached[at]!
-      const [from, to] = [sections[at]![key], sections[at + 1]![key]]
-      const leaving = from + (reach * slopes[at]!) / loftFacts.thirds
-      const arriving = to - (reach * slopes[at + 1]!) / loftFacts.thirds
-      const middle = between(leaving, arriving, t)
-      const [early, late] = [
-        between(between(from, leaving, t), middle, t),
-        between(middle, between(arriving, to, t), t),
-      ]
-      return between(early, late, t)
-    }
+  const rows = sections.map((section) => measures.map((key) => section[key]))
+  const gaps = rows.slice(1).map((row, at) => Math.hypot(...row.map((value, key) => value - rows[at]![key]!)))
+  const reached = gaps.reduce<number[]>((sums, gap) => [...sums, sums.at(-1)! + gap], [0])
+  const tracks = measures.map((_, key) => steadySlopes(rows.map((row, at) => ({ x: reached[at]!, y: row[key]! }))))
+  const slopesAt = (at: number) => tracks.map((slopes) => slopes[at]!)
+  const bends = gaps.map((gap, at) => {
+    const along = rows[at + 1]!.map((value, key) => (value - rows[at]![key]!) / gap)
+    return Math.sqrt(gap * bendOf(slopesAt(at), along, slopesAt(at + 1)))
   })
+  const bent = bends.reduce((sum, bend) => sum + bend, 0)
+  const rings = loftFacts.smoothTriangles / (2 * segments)
   return sections.flatMap((section, at) => {
-    if (at === spans) return [section]
-    return Array.from({ length: steps }, (_, step): Section => {
-      if (step === 0) return section
-      const [z, rx, ry, cx, cy, twist] = tracks.map((track) => track(at, step / steps)) as [
+    const gap = gaps[at]
+    if (gap === undefined) return [section]
+    const steps = bent === 0 ? 1 : Math.max(1, Math.round((rings * bends[at]!) / bent))
+    const curves = tracks.map((slopes, key) => {
+      const [from, to] = [rows[at]![key]!, rows[at + 1]![key]!]
+      const leaving = from + (gap * slopes[at]!) / loftFacts.thirds
+      const arriving = to - (gap * slopes[at + 1]!) / loftFacts.thirds
+      return (t: number) => {
+        const middle = between(leaving, arriving, t)
+        const early = between(between(from, leaving, t), middle, t)
+        return between(early, between(middle, between(arriving, to, t), t), t)
+      }
+    })
+    const inside = Array.from({ length: steps - 1 }, (_, step): Section => {
+      const [z, rx, ry, cx, cy, twist] = curves.map((curve) => curve((step + 1) / steps)) as [
         number,
         number,
         number,
@@ -141,6 +148,7 @@ function smoothed(sections: readonly Section[], segments: number): readonly Sect
       ]
       return { z, rx, ry, cx, cy, twist }
     })
+    return [section, ...inside]
   })
 }
 

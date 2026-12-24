@@ -46,13 +46,16 @@ const drawn = (d: string) =>
 
 const points = heads.map((head, at) => [200 + at * 240, 1300 - head * 18])
 
+const figure = (parts: readonly object[]) =>
+  `insert({ parent, kind: "block", block: "figure", box: { x: 200, y: 200, w: 480, h: 480 }, ...${JSON.stringify({ parts, studio: { materials: [{ name: "Ice", finish: "brass" }] } })} })`
+
 const bottle = (extra: object, count = 5) => {
   const sections = Array.from({ length: count }, (_, at) => {
     const z = (100 * at) / (count - 1)
     return [z, 20 + 14 * Math.sin((Math.PI * z) / 100), 16 + 10 * Math.sin((Math.PI * z) / 100)]
   })
   const parts = [{ name: "Body", material: "Ice", shape: { kind: "loft", segments: 128, sections, ...extra } }]
-  return `insert({ parent, kind: "block", block: "figure", box: { x: 200, y: 200, w: 480, h: 480 }, ...${JSON.stringify({ parts, studio: { materials: [{ name: "Ice", finish: "brass" }] } })} })`
+  return figure(parts)
 }
 
 describe("a curve through data on a page", () => {
@@ -143,6 +146,35 @@ describe("a 3D body on a page", { timeout: scriptLimits.ms }, () => {
     ["built from many sections", bottle({}, 48)],
   ])("passes when %s", async (_, script) => {
     expect((await on(poster, script)).codes).toEqual([])
+  })
+
+  it("passes for a small knob on a large box", async () => {
+    const profile = Array.from({ length: 8 }, (_, at) => [at, Math.max(0.1, 6.4 * Math.cos((at * Math.PI) / 16))])
+    const parts = [
+      { name: "Case", material: "Ice", shape: { kind: "box", size: [500, 300, 300] } },
+      { name: "Knob", material: "Ice", at: [0, 0, 149], shape: { kind: "lathe", segments: 128, profile } },
+    ]
+    expect((await on(poster, figure(parts))).codes).toEqual([])
+  })
+
+  it("holds six smooth bodies at 128 segments", async () => {
+    const shape = {
+      kind: "loft",
+      segments: 128,
+      smooth: true,
+      sections: [
+        [0, 10, 10],
+        [10, 14, 14],
+        [20, 9, 9],
+      ],
+    }
+    const parts = Array.from({ length: 6 }, (_, at) => ({
+      name: `Body ${String(at)}`,
+      material: "Ice",
+      at: [at * 30, 0, 0],
+      shape,
+    }))
+    expect((await on(poster, figure(parts))).codes).toEqual([])
   })
 })
 

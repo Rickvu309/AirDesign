@@ -349,7 +349,7 @@ describe("loft", () => {
       return [...rows].toSorted(([a], [b]) => a - b)
     }
     const rows = widest(smooth)
-    expect(rows.length).toBeGreaterThan(300)
+    expect(rows.length).toBeGreaterThan(250)
     for (const [z, rx] of sections) {
       const near = rows.reduce((best, row) => (Math.abs(row[0] - z!) < Math.abs(best[0] - z!) ? row : best))
       expect(near[1]).toBeCloseTo(rx!, 6)

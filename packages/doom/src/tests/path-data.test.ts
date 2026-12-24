@@ -53,3 +53,18 @@ it("joins two points with a straight line", () => {
   ]
   expect(dataPath([from, to])[1]).toEqual({ kind: "cubic", c1: { x: 10, y: 20 }, c2: { x: 20, y: 40 }, to })
 })
+
+it("keeps points on one line on that line, whatever rounding does", () => {
+  const years = [100, 103.1, 106.2, 109.3, 112.4, 115.5, 118.6].map((y, at) => ({ x: 2018 + at, y }))
+  const pixels = [1200, 1109.3, 1018.6, 927.9, 837.2, 746.5].map((y, at) => ({ x: 200 + at * 240, y }))
+  for (const points of [years, pixels])
+    dataPath(points).forEach((segment, at) => {
+      if (segment.kind !== "cubic") return
+      const [from, to] = [points[at - 1]!, points[at]!]
+      for (const { x, y } of [segment.c1, segment.c2]) {
+        expect(x).toBeGreaterThan(from.x)
+        expect(x).toBeLessThan(to.x)
+        expect(y).toBeCloseTo(from.y + ((to.y - from.y) * (x - from.x)) / (to.x - from.x), 6)
+      }
+    })
+})

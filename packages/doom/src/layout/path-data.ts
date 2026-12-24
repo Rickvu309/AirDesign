@@ -31,8 +31,8 @@ export function dataPath(points: readonly Point[]): readonly PathSegment[] {
     if (at === 0) return { kind: "move", to }
     const from = points[at - 1]!
     const [leaving, arriving] = [slopes[at - 1]!, slopes[at]!]
-    const step = (to.y - from.y) / (to.x - from.x)
-    if ((step - leaving) * (arriving - step) <= 0) {
+    const x = (to.y - from.y + leaving * from.x - arriving * to.x) / (leaving - arriving)
+    if (!(x > from.x && x < to.x)) {
       const reach = (to.x - from.x) * third
       return {
         kind: "cubic",
@@ -41,7 +41,6 @@ export function dataPath(points: readonly Point[]): readonly PathSegment[] {
         to,
       }
     }
-    const x = (to.y - from.y + leaving * from.x - arriving * to.x) / (leaving - arriving)
     const corner = { x, y: from.y + leaving * (x - from.x) }
     const toward = (end: Point) => ({
       x: end.x + 2 * third * (corner.x - end.x),

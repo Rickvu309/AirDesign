@@ -191,6 +191,8 @@ async function inkLayers(at: OperationContext, field: string, item: unknown, sca
     target === undefined && (look.fill === undefined || look.fill === "none") && look.stroke !== undefined,
     target === undefined && !object(look.fill) && !object(look.stroke),
   )
+  if (!layers.length && data !== undefined)
+    return invalid(at, field + ".data", "Give data fewer points, or split it into two paths that share a point.")
   if (!layers.length)
     return invalid(
       at,

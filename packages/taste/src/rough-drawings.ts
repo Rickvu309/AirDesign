@@ -76,23 +76,64 @@ type Row = readonly number[]
 const isRow = (row: unknown): row is Row => Array.isArray(row) && row.every(Number.isFinite)
 const rowsOf = (value: unknown): readonly Row[] => (Array.isArray(value) && value.every(isRow) ? value : [])
 
-type Outlines = { readonly name: string; readonly loft: boolean; readonly outlines: readonly (readonly Point[])[] }
+type Shape = Readonly<Record<string, unknown>>
+type Span = readonly [number, number]
+type Part = { readonly name: string; readonly shape: Shape; readonly at: Row; readonly turned: boolean }
 
-function outlinesOf(part: unknown): readonly Outlines[] {
-  if (typeof part !== "object" || part === null) return []
-  const { name, shape } = part as { name?: unknown; shape?: Readonly<Record<string, unknown>> }
-  if (typeof name !== "string" || typeof shape !== "object" || shape === null) return []
+const isPart = (part: unknown): part is { name: string; shape: Shape; at?: unknown; rotate?: unknown } => {
+  if (typeof part !== "object" || part === null) return false
+  const { name, shape } = part as { name?: unknown; shape?: unknown }
+  return typeof name === "string" && typeof shape === "object" && shape !== null
+}
+
+const partOf = (part: unknown): readonly Part[] =>
+  isPart(part)
+    ? [{ name: part.name, shape: part.shape, at: isRow(part.at) ? part.at : [], turned: part.rotate !== undefined }]
+    : []
+
+const spanOf = (values: readonly number[]): Span => [Math.min(0, ...values), Math.max(0, ...values)]
+const around = (reach: number): Span => [-reach, reach]
+
+function spansOf({ shape, turned: rotated }: Part): readonly Span[] {
+  const number = (key: string) => (Number.isFinite(shape[key]) ? Number(shape[key]) : 0)
+  const rows = rowsOf(shape.sections ?? shape.profile)
+  const [radius, tall] = [number("radius") + number("tube"), number("height") / 2]
+  const listed = [...rowsOf(shape.points), ...rowsOf(shape.vertices), ...rowsOf(shape.outline)]
+  const size = isRow(shape.size) ? shape.size : []
+  const wide = Math.max(0, ...rows.flatMap((row) => row.slice(1, 3)))
+  const spans = [0, 1, 2].map((axis): Span => {
+    const each = [
+      spanOf(listed.map((row) => row[axis] ?? 0)),
+      around((size[axis] ?? 0) / 2),
+      axis === 2 ? around(tall) : around(Math.max(radius, wide)),
+      axis === 2 ? spanOf(rows.map((row) => row[0]!)) : around(0),
+      shape.kind === "sphere" ? around(radius) : around(0),
+    ]
+    return [Math.min(...each.map(([from]) => from)), Math.max(...each.map(([, to]) => to))]
+  })
+  const furthest = Math.max(...spans.flat().map(Math.abs))
+  return rotated ? spans.map(() => around(furthest)) : spans
+}
+
+function reachOf(parts: readonly Part[]): number {
+  const placed = parts.map((part) =>
+    spansOf(part).map(([from, to], axis) => [from, to].map((end) => end + (part.at[axis] ?? 0))),
+  )
+  return Math.max(
+    ...[0, 1, 2].map((axis) => {
+      const ends = placed.flatMap((spans) => spans[axis]!)
+      return Math.max(...ends) - Math.min(...ends)
+    }),
+  )
+}
+
+function outlinesOf({ shape }: Part): readonly (readonly Point[])[] {
   const along = (rows: readonly Row[], pick: number) => rows.map((row) => ({ x: row[0]!, y: row[pick] ?? 0 }))
   if (shape.kind === "loft" && shape.smooth !== true) {
     const rows = rowsOf(shape.sections)
-    return [{ name, loft: true, outlines: [along(rows, 1), along(rows, 2)] }]
+    return [along(rows, 1), along(rows, 2)]
   }
-  return shape.kind === "lathe" ? [{ name, loft: false, outlines: [along(rowsOf(shape.profile), 1)] }] : []
-}
-
-const reachOf = (rows: readonly Point[]) => {
-  const xs = rows.map(({ x }) => x)
-  return Math.max(Math.max(...xs) - Math.min(...xs), 2 * Math.max(...rows.map(({ y }) => y)))
+  return shape.kind === "lathe" ? [along(rowsOf(shape.profile), 1)] : []
 }
 
 function faceted(rows: readonly Point[], scale: number): boolean {
@@ -117,21 +158,20 @@ function faceted(rows: readonly Point[], scale: number): boolean {
 function facets(node: Node): readonly RoughDrawing[] {
   const origin = propOf(node, "origin")
   const box = propOf(node, "box")
-  const parts = origin?.block === "figure" ? (origin.props as { parts?: unknown }).parts : undefined
-  if (!Array.isArray(parts) || box === undefined) return []
-  const drawn = parts.flatMap(outlinesOf).filter(({ outlines }) => outlines.every((rows) => rows.length > 2))
-  const reaches = drawn.map(({ outlines }) => Math.max(...outlines.map(reachOf)))
-  const most = Math.max(...reaches)
-  const scale = Math.max(box.w, box.h) / most
-  return drawn.flatMap(({ name, loft, outlines }, at): readonly RoughDrawing[] =>
-    reaches[at]! < most * limits.body || !outlines.some((rows) => faceted(rows, scale))
+  const given = origin?.block === "figure" ? (origin.props as { parts?: unknown }).parts : undefined
+  if (!Array.isArray(given) || box === undefined) return []
+  const parts = given.flatMap(partOf)
+  const whole = reachOf(parts)
+  const scale = Math.max(box.w, box.h) / whole
+  return parts.flatMap((part): readonly RoughDrawing[] =>
+    reachOf([part]) < whole * limits.body || !outlinesOf(part).some((rows) => faceted(rows, scale))
       ? []
       : [
           {
             node: node.id,
             code: "figure-facets",
-            says: `${quote(name)} shows straight facets along its curved outline at this size. ${
-              loft
+            says: `${quote(part.name)} shows straight facets along its curved outline at this size. ${
+              part.shape.kind === "loft"
                 ? "Set smooth: true on its loft and give one section where each curve starts, peaks and ends."
                 : "Compute its lathe profile in a loop, with 30 or more points along each curve."
             } If the corners are meant, leave them.`,
