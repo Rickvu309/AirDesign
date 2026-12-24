@@ -83,6 +83,7 @@ async function show(
       return overviewFails ? undefined : sampleOverview
     },
     people: async () => undefined,
+    waitlist: async () => undefined,
     person: async () => undefined,
     aira: async () => undefined,
     agents: async () => undefined,

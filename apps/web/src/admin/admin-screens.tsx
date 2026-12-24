@@ -36,6 +36,7 @@ import {
   sampleStorageSignals,
   sampleStorageSignalsFirst,
 } from "./admin-sample"
+import { sampleWaitlist } from "./admin-waitlist-sample"
 import {
   sampleHealth,
   sampleHealthServices,
@@ -174,6 +175,13 @@ export const screens = {
   "/screens/s95-18-admin-aira": sample({ view: "aira", aira: sampleAira, days: 30, onDays: () => undefined }),
   "/screens/s95-19-admin-aira-empty": sample(
     { view: "aira", aira: sampleAiraEmpty, days: 30, onDays: () => undefined },
+    sampleServicesEmpty,
+    0,
+    0,
+  ),
+  "/screens/s95-40-admin-waitlist": sample({ view: "waitlist", waitlist: sampleWaitlist }),
+  "/screens/s95-41-admin-waitlist-empty": sample(
+    { view: "waitlist", waitlist: { waiting: [], hidden: 0 } },
     sampleServicesEmpty,
     0,
     0,

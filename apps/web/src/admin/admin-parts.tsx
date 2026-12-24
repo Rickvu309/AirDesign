@@ -15,18 +15,26 @@ export function AdminTag({ children }: { children: ReactNode }) {
 }
 
 export function AdminCopy({ text, label, disabled = false }: { text: string; label: string; disabled?: boolean }) {
-  const [copied, setCopied] = useState("")
+  const [tried, setTried] = useState<{ readonly text: string; readonly done: boolean } | null>(null)
+  const forget = () => setTried(null)
   return (
     <Button
       type="button"
       variant="outline"
       size="sm"
       disabled={disabled}
-      onClick={() => void navigator.clipboard.writeText(text).then(() => setCopied(text))}
-      onBlur={() => setCopied("")}
-      onMouseLeave={() => setCopied("")}
+      onClick={() =>
+        void navigator.clipboard.writeText(text).then(
+          () => setTried({ text, done: true }),
+          () => setTried({ text, done: false }),
+        )
+      }
+      onBlur={forget}
+      onMouseLeave={forget}
     >
-      <span aria-live="polite">{copied !== "" && copied === text ? adminCopy.copied : label}</span>
+      <span aria-live="polite">
+        {tried?.text !== text ? label : tried.done ? adminCopy.copied : adminCopy.copyFailed}
+      </span>
     </Button>
   )
 }

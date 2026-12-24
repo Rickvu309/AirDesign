@@ -8,6 +8,7 @@ import type { AdminFeedback, AdminFeedbackItem } from "./admin-feedback.js"
 import { adminDefaultPeriod, adminPeriods, type AdminPeriod } from "./admin-period.js"
 import { adminServiceShapes, type AdminOverview, type AdminPeople, type AdminPersonView } from "./admin-routes.js"
 import type { AdminStorageAnswer } from "./admin-storage.js"
+import type { AdminWaitlist } from "./admin-waitlist.js"
 import { emailInput, fieldRefusal } from "./wire.js"
 
 type Shapes = ReturnType<typeof adminServiceShapes>
@@ -25,6 +26,7 @@ export type AdminAgentAnswer =
   | AdminOverviewAnswer
   | AdminPeople
   | AdminPersonAnswer
+  | AdminWaitlist
   | AdminLinkedFeedback
   | AdminAira
   | AdminAgentsAnswer

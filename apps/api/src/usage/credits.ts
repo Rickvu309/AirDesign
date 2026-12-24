@@ -75,13 +75,14 @@ export async function setAutoReset(
   })
 }
 
-export function joinCreditsWaitlist(db: Sql, email: string) {
+export function joinCreditsWaitlist(db: Sql, email: string, now: number) {
   return withLock(db, email, async (client) => {
     const joined = await client.query(
-      `insert into session.credits(email,waitlisted) values ($1,true)
-      on conflict(email) do update set waitlisted=true where not credits.waitlisted
+      `insert into session.credits(email,waitlisted,waitlisted_at) values ($1,true,$2)
+      on conflict(email) do update set waitlisted=true, waitlisted_at=excluded.waitlisted_at
+      where not credits.waitlisted
       returning waitlisted`,
-      [email],
+      [email, new Date(now)],
     )
     return { result: await readCredits(client, email), joined: joined.rows.length > 0 }
   })

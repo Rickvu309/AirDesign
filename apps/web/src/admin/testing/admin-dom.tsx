@@ -37,6 +37,7 @@ const { NotFoundPage } = await import("@/decks/not-found-page")
 const { sampleAgents, sampleAgentUse } = await import("../admin-agents-sample")
 const { sampleCreditHistory, samplePersonServices, sampleServices, sampleStorage, sampleStorageSignals } =
   await import("../admin-sample")
+const { sampleWaitlist } = await import("../admin-waitlist-sample")
 const { sampleHealth, sampleHealthServices } = await import("../admin-health-sample")
 
 const host = window.document.querySelector("div")!
@@ -97,6 +98,10 @@ export function loader(
     people: async (hideTeam) => {
       asked.push(`people ${String(hideTeam)}`)
       return people
+    },
+    waitlist: async (hideTeam) => {
+      asked.push(`waitlist ${String(hideTeam)}`)
+      return overview && sampleWaitlist
     },
     person: async (hideTeam, email) => {
       asked.push(`person ${String(hideTeam)} ${email}`)
