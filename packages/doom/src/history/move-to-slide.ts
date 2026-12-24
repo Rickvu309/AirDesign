@@ -5,6 +5,7 @@ import {
   childrenOf,
   deckNode,
   descendantsOf,
+  isLaidOut,
   isLive,
   lockedIn,
   parentOf,
@@ -13,13 +14,13 @@ import {
 } from "../model/index.js"
 import type { End, Geometry } from "../model/index.js"
 import type { NodeId } from "../model/index.js"
-import { apply, contentMatrix, fitShift, identity } from "../model/index.js"
+import { type Matrix, apply, contentMatrix, fitShift, identity, invert, multiply } from "../model/index.js"
 import { type OrderKey, orderKeyBetween } from "../model/index.js"
 import { type Landings, worldMatrix } from "./replant.js"
 import { isRefusal, type Refusal } from "../model/index.js"
 import type { Box, Point } from "../model/index.js"
 
-type MoveToSlideOptions = {
+type MoveOptions = {
   readonly boxes?: ReadonlyMap<NodeId, Box>
   readonly after?: NodeId | null
 }
@@ -82,12 +83,13 @@ function paintedAnchor(
   roots: readonly Node[],
   boxes: ReadonlyMap<NodeId, Box> | undefined,
   landings: Landings,
+  home: Matrix,
 ): Point {
   let x = Number.POSITIVE_INFINITY
   let y = Number.POSITIVE_INFINITY
   for (const node of roots) {
     const box = boxOf(node, boxes)
-    const matrix = worldMatrix(view, node.id, landings)
+    const matrix = multiply(home, worldMatrix(view, node.id, landings))
     for (const corner of [
       { x: 0, y: 0 },
       { x: box.w, y: 0 },
@@ -100,16 +102,6 @@ function paintedAnchor(
     }
   }
   return { x, y }
-}
-
-function anchorOf(view: Doom, roots: readonly Node[], boxes: ReadonlyMap<NodeId, Box> | undefined): Point {
-  return paintedAnchor(view, roots, boxes, resolvedLandings(view, boxes))
-}
-
-export function slidePlace(view: Doom, ids: readonly NodeId[], boxes?: ReadonlyMap<NodeId, Box>): Point | Refusal {
-  const roots = rootsOf(view, ids)
-  if (isRefusal(roots)) return roots
-  return anchorOf(view, roots, boxes)
 }
 
 function namedEnd(end: End): NodeId | undefined {
@@ -151,15 +143,13 @@ function sameEnd(left: End, right: End): boolean {
   return false
 }
 
-function shiftEnd(end: End, matrix: ReturnType<typeof worldMatrix>, delta: Point): End {
+function shiftEnd(end: End, matrix: Matrix, delta: Point): End {
   if ("node" in end) return end
   const spot = apply(matrix, end)
   return { x: Math.round(spot.x + delta.x), y: Math.round(spot.y + delta.y) }
 }
 
-function holderMatrix(view: Doom, node: Node, landings: Landings) {
-  const parent = parentOf(node)
-  const holder = parent == null ? undefined : view.nodes.get(parent.id)
+function insideMatrix(view: Doom, holder: Node | undefined, landings: Landings): Matrix {
   if (holder === undefined || holder.type === "slide" || holder.type === "deck" || holder.type === "slideRow")
     return identity
   const matrix = worldMatrix(view, holder.id, landings)
@@ -167,10 +157,12 @@ function holderMatrix(view: Doom, node: Node, landings: Landings) {
   return box === undefined ? matrix : contentMatrix(matrix, box)
 }
 
-function movedLine(view: Doom, node: Node, landings: Landings, delta: Point): Geometry | undefined {
+function movedLine(view: Doom, node: Node, landings: Landings, home: Matrix, delta: Point): Geometry | undefined {
   const geometry = propOf(node, "geometry")
   if (geometry?.kind !== "line") return undefined
-  const matrix = holderMatrix(view, node, landings)
+  const parent = parentOf(node)
+  const holder = parent == null ? undefined : view.nodes.get(parent.id)
+  const matrix = multiply(home, insideMatrix(view, holder, landings))
   const start = shiftEnd(geometry.start, matrix, delta)
   const end = shiftEnd(geometry.end, matrix, delta)
   if (sameEnd(start, geometry.start) && sameEnd(end, geometry.end)) return undefined
@@ -182,12 +174,14 @@ function placedBox(
   node: Node,
   boxes: ReadonlyMap<NodeId, Box> | undefined,
   landings: Landings,
+  home: Matrix,
+  turn: number,
   delta: Point,
 ): Box {
   const local = boxOf(node, boxes)
-  const center = apply(worldMatrix(view, node.id, landings), { x: local.w / 2, y: local.h / 2 })
+  const center = apply(multiply(home, worldMatrix(view, node.id, landings)), { x: local.w / 2, y: local.h / 2 })
   const { fit, ...box } = local
-  const rotation = slideTurn(view, node.id, boxes)
+  const rotation = wrapRotation(slideTurn(view, node.id, boxes) - turn)
   const shift = fitShift({ ...box, rotation }, fit)
   return {
     ...box,
@@ -216,7 +210,7 @@ function keysAt(
   ordered: readonly NodeId[],
   after: NodeId | null,
 ): readonly OrderKey[] | Refusal {
-  if (after !== null && ordered.includes(after)) return fieldRefusal("after", { code: "slide-sibling" }, after)
+  if (after !== null && ordered.includes(after)) return fieldRefusal("after", { code: "after-sibling" }, after)
   const leaving = new Set(ordered)
   const siblings = childrenOf(view, slide).filter((node) => !leaving.has(node.id))
   const index = after === null ? -1 : siblings.findIndex((node) => node.id === after)
@@ -249,41 +243,64 @@ function placedAfter(
   )
 }
 
-export function moveToSlide(
+type Moved = { readonly writes: readonly Write[]; readonly moved: readonly NodeId[] }
+
+export function moveInto(
   view: Doom,
   ids: readonly NodeId[],
-  slide: NodeId,
-  at: Point,
-  options: MoveToSlideOptions = {},
-): { readonly writes: readonly Write[]; readonly moved: readonly NodeId[] } | Refusal {
-  if (!Number.isFinite(at.x) || !Number.isFinite(at.y)) return fieldRefusal("box", { code: "slide-place" })
-  const target = view.nodes.get(slide)
-  if (!isLive(target)) return missing(slide, "into")
-  if (target.type !== "slide") return fieldRefusal("into", { code: "slide" }, slide)
+  into: NodeId,
+  at: Partial<Point>,
+  options: MoveOptions = {},
+): Moved | Refusal {
+  const target = view.nodes.get(into)
+  if (!isLive(target)) return missing(into, "parent")
+  if (target.type !== "slide" && target.type !== "frame")
+    return fieldRefusal("parent", { code: "slide-or-frame" }, into)
   const roots = rootsOf(view, ids)
   if (isRefusal(roots)) return roots
+  const above = new Set([...upFrom(view.nodes, into)].map((node) => node.id))
+  const around = roots.find((node) => above.has(node.id))
+  if (around !== undefined) return { refused: "cycle", node: around.id, field: "parent" }
+  const flowing = target.type === "frame" && isLaidOut(target)
+  if (flowing && (at.x !== undefined || at.y !== undefined)) return fieldRefusal("box", { code: "layout-places" }, into)
   const boxes = options.boxes
   const landings = resolvedLandings(view, boxes)
-  const corner = paintedAnchor(view, roots, boxes, landings)
-  const delta = { x: at.x - corner.x, y: at.y - corner.y }
+  const home = invert(insideMatrix(view, target, landings))
+  const turn = target.type === "slide" ? 0 : slideTurn(view, into, boxes)
+  const corner = paintedAnchor(view, roots, boxes, landings, home)
+  const delta = { x: (at.x ?? corner.x) - corner.x, y: (at.y ?? corner.y) - corner.y }
   const moving = new Set<NodeId>(roots.map((node) => node.id))
   for (const node of roots) for (const child of descendantsOf(view, node.id)) moving.add(child.id)
   const ordered = inOrder(view, [...roots.map((node) => node.id), ...joinedLines(view, moving)])
-  const after = placedAfter(view, slide, ordered, options.after)
-  const keys = keysAt(view, slide, ordered, after)
+  const after = placedAfter(view, into, ordered, options.after)
+  const keys = keysAt(view, into, ordered, after)
   if (isRefusal(keys)) return keys
   const writes: Write[] = []
   for (const [index, id] of ordered.entries()) {
     const key = keys[index]
     const node = view.nodes.get(id)
     if (key === undefined || !isLive(node)) continue
-    const box = placedBox(view, node, boxes, landings, delta)
     const parent = parentOf(node)
-    if (parent?.id !== slide || parent.at !== key)
-      writes.push({ node: id, prop: "parent", value: { id: slide, at: key } })
+    if (parent?.id !== into || parent.at !== key)
+      writes.push({ node: id, prop: "parent", value: { id: into, at: key } })
+    if (flowing && parent?.id === into) continue
+    const box = placedBox(view, node, boxes, landings, home, turn, delta)
     if (!sameBox(propOf(node, "box"), box)) writes.push({ node: id, prop: "box", value: box })
-    const line = movedLine(view, node, landings, delta)
+    const line = movedLine(view, node, landings, home, delta)
     if (line !== undefined) writes.push({ node: id, prop: "geometry", value: line })
   }
   return { writes, moved: ordered }
+}
+
+export function moveToSlide(
+  view: Doom,
+  ids: readonly NodeId[],
+  slide: NodeId,
+  at: Point,
+  options: MoveOptions = {},
+): Moved | Refusal {
+  if (!Number.isFinite(at.x) || !Number.isFinite(at.y)) return fieldRefusal("box", { code: "slide-place" })
+  const target = view.nodes.get(slide)
+  if (isLive(target) && target.type !== "slide") return fieldRefusal("parent", { code: "slide" }, slide)
+  return moveInto(view, ids, slide, at, options)
 }

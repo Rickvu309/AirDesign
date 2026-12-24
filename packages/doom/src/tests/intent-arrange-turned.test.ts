@@ -1,13 +1,14 @@
 import { describe, expect, it } from "vitest"
 import type { Doom } from "../model/index.js"
-import { doomFromTree } from "../history/index.js"
+import { doomFromTree, invert } from "../history/index.js"
 import { childrenOf, parentOf, propOf } from "../model/index.js"
 import type { NodeId } from "../model/index.js"
 import type { Intent } from "../intents/index.js"
 import { apply, identity } from "../model/index.js"
 import { placeSlide } from "../layout/index.js"
 import type { Point } from "../model/index.js"
-import { build as built, started } from "../testing/agent-fixtures.js"
+import { build as built, compiled, started } from "../testing/agent-fixtures.js"
+import { step } from "../testing/invert-edit.js"
 import { measure, plainTheme, row, spot } from "../testing/doom-fixtures-art.js"
 
 const turned = (x: number, y: number, w: number, h: number, rotation: number) => ({ ...spot(x, y, w, h), rotation })
@@ -156,6 +157,71 @@ describe("move keeps a layer where it painted across turned frames", () => {
     const moved = build(grown.doom, change({ op: "move", targets: [tie], parent: slide }))
     expect(parentOf(moved.nodes.get(tie!))?.id).toBe(slide)
     expectStill(painted(grown.doom, slide, tie!), painted(moved, slide, tie!))
+  })
+
+  it("moves several layers and a free line into a nested turned frame and leaves each where it painted", () => {
+    const grown = turnedDeck()
+    const slide = grown.slides[0]!
+    const { a, b, wire, c, k, tie, inner } = grown.ids as Record<string, NodeId>
+    const moved = build(grown.doom, change({ op: "move", targets: [c, wire, a, b], parent: inner, after: k }))
+    expect(kids(moved, inner!)).toEqual([k, a, b, wire, c, tie])
+    for (const id of [a, b, wire, c]) expectStill(painted(grown.doom, slide, id!), painted(moved, slide, id!))
+  })
+
+  it("puts the corner of a group at the box, counted along a turned frame's own sides", () => {
+    const grown = turnedDeck()
+    const slide = grown.slides[0]!
+    const { b, c, k, inner } = grown.ids as Record<string, NodeId>
+    const square = build(grown.doom, change({ op: "update", target: b, rotation: 340 }))
+    const flat = built(square, change({ op: "update", target: c, rotation: 340 }))
+    const moved = built(flat, change({ op: "move", targets: [b, c], parent: inner, box: { x: 12, y: 8 } }))
+    const [first, second] = [b, c].map((id) => propOf(moved.nodes.get(id!), "box")!)
+    expect([first!.rotation, second!.rotation]).toEqual([0, 0])
+    expect(Math.min(first!.x, second!.x)).toBe(12)
+    expect(Math.min(first!.y, second!.y)).toBe(8)
+    expectStill(painted(flat, slide, k!), painted(moved, slide, k!))
+  })
+
+  it("carries a line that joins two layers into their new frame, still joined, and one undo puts all of it back", () => {
+    const grown = doomFromTree({
+      theme: plainTheme,
+      slides: [
+        {
+          children: [
+            { type: "shape", name: "one", props: { box: spot(50, 50, 40, 40) } },
+            { type: "shape", name: "two", props: { box: spot(250, 50, 40, 40) } },
+            {
+              type: "shape",
+              name: "join",
+              props: (ids) => ({
+                box: spot(90, 70, 160, 0),
+                geometry: {
+                  ...freeLine({ x: 0, y: 0 }, { x: 0, y: 0 }).geometry,
+                  start: { node: ids.one!, site: "r" as const },
+                  end: { node: ids.two!, site: "l" as const },
+                },
+              }),
+            },
+            { type: "frame", name: "room", props: { box: spot(300, 200, 400, 300), clip: true } },
+          ],
+        },
+      ],
+    })
+    const slide = grown.slides[0]!
+    const { one, two, join, room } = grown.ids as Record<string, NodeId>
+    const writes = compiled(
+      grown.doom,
+      change({ op: "move", targets: [one, two], parent: room, box: { x: 10, y: 20 } }),
+    )
+    const { before, after, edit } = step(grown.doom, writes)
+    expect(kids(after, room!)).toEqual([one, two, join])
+    expect(propOf(after.nodes.get(one!), "box")).toMatchObject({ x: 10, y: 20 })
+    expect(propOf(after.nodes.get(two!), "box")).toMatchObject({ x: 210, y: 20 })
+    expect(propOf(after.nodes.get(join!), "geometry")).toMatchObject({ start: { node: one }, end: { node: two } })
+    const back = step(after, invert(before, after, edit)).after
+    expect(kids(back, slide)).toEqual([one, two, join, room])
+    for (const id of [one, two, join])
+      expect(propOf(back.nodes.get(id!), "box")).toEqual(propOf(grown.doom.nodes.get(id!), "box"))
   })
 
   it("keeps a line's attached end on its shape when the line moves", () => {

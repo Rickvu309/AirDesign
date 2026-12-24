@@ -78,7 +78,7 @@ get({ target: s }).problems
 - `replace({ target, kind, ...look })` puts a new layer in the place of `target`, in the same parent and order and with its box unless you give one. Returns the new id.
 - `copy({ targets })` copies layers or slides, each right after its source, and returns the new ids.
 - `insert({ kind: "block", block, parent, box?, ...props })` links a block, by default at natural size in free body space. `copy({ from: "kit/<piece>", parent, box? })` adds plain layers and returns an id list. See `kit` for both.
-- `move({ target or targets, parent?, after?, box? })` moves layers. `parent` is a frame or a slide, `after` a sibling id or `null` for first, and `box` places them: `x` and `y` move the group; `w` and `h` do not resize. A slide moves with `after` and `group`; a slide group moves `before` or `after` another.
+- `move({ target or targets, parent?, after?, box? })` moves layers. `parent` is a frame or a slide, `after` a sibling id or `null` for first, and `box` places them: `x` and `y` move the group, counted from `parent` when it is a frame; `w` and `h` do not resize. A slide moves with `after` and `group`; a slide group moves `before` or `after` another.
 - `reorder({ targets, direction })` moves layers `forward`, `backward`, to the `front` or `back`.
 - `remove({ target or targets })` deletes layers or slides. A deck keeps one slide.
 - `group({ targets, layout?, clip?, ...look })` wraps layers in a new frame and returns its id. A new `box` scales a group with its layers. `ungroup({ target })` dissolves one.

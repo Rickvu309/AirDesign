@@ -4,7 +4,7 @@ import { type Draft, Stop, add, fitKind, keysAfter, living, onwards, put, stop }
 import { sourceBoxes } from "./intent-boxes.js"
 import { compileSet } from "./intent-set.js"
 import { moveSlides, removeSlide } from "./intent-slide.js"
-import { moveToSlide, slidePlace } from "../history/index.js"
+import { moveInto } from "../history/index.js"
 import { isRefusal } from "../model/index.js"
 import { sidesOf } from "./intent-look.js"
 import { defaultsOf } from "./intent-place.js"
@@ -84,7 +84,7 @@ function arrangeableNode(draft: Draft, id: NodeId, field: string): Node {
   return arrangeable(node) ? node : stop("shape", id, field, "form", { code: "layer" })
 }
 
-function placeOnSlide(
+function placeIn(
   draft: Draft,
   ids: readonly NodeId[],
   into: NodeId | undefined,
@@ -92,11 +92,12 @@ function placeOnSlide(
   box: Op<"move">["box"],
 ): void {
   if (into === undefined) stop("shape", undefined, "parent", "needs", { code: "destination-slide" })
-  const boxes = sourceBoxes(draft, ids)
-  const kept = slidePlace(draft.doom, ids, boxes)
-  if (isRefusal(kept)) throw new Stop(kept)
-  const place = { x: box?.x ?? kept.x, y: box?.y ?? kept.y }
-  const moved = moveToSlide(draft.doom, ids, into, place, {
+  const boxes = sourceBoxes(draft, draft.doom.nodes.get(into)?.type === "frame" ? [...ids, into] : ids)
+  const at = {
+    ...(box?.x === undefined ? {} : { x: box.x }),
+    ...(box?.y === undefined ? {} : { y: box.y }),
+  }
+  const moved = moveInto(draft.doom, ids, into, at, {
     ...(boxes === undefined ? {} : { boxes }),
     ...(after === undefined ? {} : { after }),
   })
@@ -150,7 +151,7 @@ export function compileMove(draft: Draft, intent: Op<"move">): void {
   const into = intent.parent ?? (placed ? slideOf(draft.doom, first.id) : undefined)
   const after =
     intent.before === undefined ? intent.after : afterOf(draft, into ?? parentIdOf(first), ids, intent.before)
-  if (placed) placeOnSlide(draft, ids, into, after, intent.box)
+  if (placed) placeIn(draft, ids, into, after, intent.box)
   else reparent(draft, first, into, after)
 }
 
