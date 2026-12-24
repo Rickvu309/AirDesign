@@ -11,7 +11,7 @@ export const slideNotesCopy = {
   note: (number: number, name: string) => `Note ${String(number)}, ${name}`,
   sentNote: (name: string) => `Sent note, ${name}`,
   changedNote: (name: string) => `Changed, ${name}`,
-  seeBefore: "Hold to see before",
+  seeBefore: "See before",
   before: "Before",
   seeChanges: (count: number) => `See ${count === 1 ? "1 change" : `${String(count)} changes`}`,
   changed: (count: number) => `${notesOf(count)} changed`,

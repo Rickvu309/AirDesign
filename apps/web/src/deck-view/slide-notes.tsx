@@ -16,7 +16,7 @@ import { slideNotesCopy } from "@/copy/slide-notes-copy"
 import { aroundPlaced, geometryOf, type Bounds } from "@/editing/slide-geometry"
 import type { AssetSource } from "@/editing/use-asset-urls"
 import { composing } from "@/lib/composing"
-import { AgentMarks, Before, changed, HoldBefore } from "./agent-changes"
+import { AgentMarks, Before, changed, SeeBefore } from "./agent-changes"
 import { noteMessage, turned, unsent, waitingNotes, wordsLimit, type Reviewed, type SlideNote } from "./note-message"
 import type { Room } from "./view-slide"
 import "./slide-notes.css"
@@ -177,7 +177,7 @@ function NotesOnSlide({
 }: NotesOnSlide) {
   const { notes, open } = reviewed
   const setOpen = (next: Reviewed["open"]) => setReviewed((was) => ({ ...was, open: next }))
-  const [held, setHeld] = useState(false)
+  const [seen, setSeen] = useState(false)
   const painted = useDoomSlide(view, slide)
   const geometry = useMemo(() => geometryOf(painted.nodes ?? []), [painted.nodes])
   const { size } = doom.deckOf(view)
@@ -265,7 +265,7 @@ function NotesOnSlide({
   }
 
   return (
-    <div className="deck-view-notes" data-slide-notes data-before={before !== null && held ? "" : undefined}>
+    <div className="deck-view-notes" data-slide-notes data-before={before !== null && seen ? "" : undefined}>
       {before !== null && <Before {...{ deck, before, slide, width, assetUrl, source }} />}
       {pinned.map(({ note, x, y }) => {
         const number = waiting.indexOf(note) + 1
@@ -334,7 +334,7 @@ function NotesOnSlide({
             <>
               <p>{opened.words}</p>
               <div className="deck-view-note-quick">
-                {before !== null && <HoldBefore onHold={setHeld} />}
+                {before !== null && <SeeBefore shown={seen} onShow={setSeen} />}
                 <Button variant="ghost" size="sm" onClick={() => revise(opened.id, { sent: null })}>
                   {slideNotesCopy.sendAgain}
                 </Button>
