@@ -24,6 +24,7 @@ import type { ChatHost, HostContext, Shown, Viewed } from "./chat-host"
 import { DeckStage } from "./deck-stage"
 import { OpenLink, opener } from "./open-link"
 import type { Reviewed } from "./note-message"
+import { NotesLine } from "./notes-line"
 import { SlidePager } from "./slide-pager"
 import { useViewDeck } from "./use-view-deck"
 import { fitWidth, stepOf, useRoom, ViewSlide } from "./view-slide"
@@ -114,7 +115,14 @@ function ShownDeck({
   const slides = doom.slidesOf(view).map((slide) => slide.id)
   const [chosen, setChosen] = useState<doom.NodeId | undefined>(undefined)
   const [picked, setPicked] = useState<Picked | null>(null)
-  const [reviewed, setReviewed] = useState<Reviewed>({ notes: [], made: 0, last: "none" })
+  const [reviewed, setReviewed] = useState<Reviewed>({
+    notes: [],
+    made: 0,
+    last: "none",
+    open: null,
+    follows: null,
+    turn: 0,
+  })
   useEffect(() => {
     if (shown.slide !== undefined) setChosen(shown.slide as doom.NodeId)
   }, [shown])
@@ -147,6 +155,7 @@ function ShownDeck({
 
   return (
     <OpenProduct value={doom.deckProduct(view)}>
+      {(say !== undefined || reviewed.turn > 0) && <NotesLine {...{ deck: id, reviewed, setReviewed }} />}
       {card ? (
         <DeckCard
           view={view}
@@ -172,7 +181,7 @@ function ShownDeck({
           choose={choose}
           layers={layers}
           pick={pick}
-          review={say === undefined ? undefined : { reviewed, setReviewed, say, held: shell.resting }}
+          review={say === undefined ? undefined : { reviewed, setReviewed, say, source, held: shell.resting }}
           assetUrl={assets.assetUrl}
           openLink={shell.openLink}
           insets={fullscreen ? padding(shell.safeAreaInsets) : undefined}

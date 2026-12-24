@@ -364,6 +364,7 @@ export default async function drive(kit) {
       seenBy,
       tell,
       ask,
+      agent,
       unfaulted,
       capture,
       note,

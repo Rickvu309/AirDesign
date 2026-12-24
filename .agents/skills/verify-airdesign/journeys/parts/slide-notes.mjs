@@ -5,6 +5,8 @@ import { pickBar, settledIsland } from "../../bin/verify-chat-deck-navigation.mj
 const load = createRequire(import.meta.url)
 const { deckViewCopy } = load("../../../../../apps/web/src/copy/deck-view-copy.ts")
 const { slideViewCopy } = load("../../../../../apps/web/src/copy/slide-view-copy.ts")
+const { editorCopy } = load("../../../../../apps/web/src/copy/editor-copy.ts")
+const { shortcutCopy } = load("../../../../../apps/web/src/copy/shortcut-copy.ts")
 const { slideNotesCopy } = load("../../../../../apps/web/src/copy/slide-notes-copy.ts")
 
 const inside = async (inner, outer) => {
@@ -13,6 +15,87 @@ const inside = async (inner, outer) => {
   expect(box.y, JSON.stringify({ box, room })).toBeGreaterThanOrEqual(room.y)
   expect(box.x + box.width, JSON.stringify({ box, room })).toBeLessThanOrEqual(room.x + room.width)
   expect(box.y + box.height, JSON.stringify({ box, room })).toBeLessThanOrEqual(room.y + room.height)
+}
+
+async function noteChanges({ page, view, deck, slide, layer, bar, button, ask, agent, capture, note }) {
+  const call = async (name, args) => {
+    const answer = await agent("tools/call", { name, arguments: args })
+    expect(answer.result?.structuredContent, JSON.stringify(answer)).toMatchObject({ ok: true })
+    return answer.result.structuredContent
+  }
+  const now = view.locator(`[data-view-slide] [data-node="${layer}"]`)
+  const earlier = view.locator(`.deck-view-before [data-node="${layer}"]`)
+  const width = async (each) => (await each.boundingBox()).width
+  const was = await width(now)
+  const { runId } = await call("airdesign_execute", {
+    deck,
+    script: `update({ target: ${JSON.stringify(layer)}, box: { x: 120, y: 600, w: 1000, h: 200 } })`,
+  })
+  await expect(button(slideNotesCopy.changedNote("Growth"))).toBeVisible()
+  await expect(button(slideNotesCopy.sentNote(editorCopy.textStyles.title))).toBeVisible()
+  await settledIsland(view)
+  await capture("chat-view-note-changed")
+  await button(slideNotesCopy.seeChanges(1)).click()
+  await expect(button(slideNotesCopy.seeChanges(1))).toHaveCount(0)
+  await settledIsland(view)
+  await capture("chat-view-note-changed-open")
+  await expect(earlier).toBeHidden()
+  await button(slideNotesCopy.seeBefore).hover()
+  await page.mouse.down()
+  await expect(earlier).toBeVisible()
+  expect(await width(earlier)).toBeCloseTo(was, 0)
+  expect(await width(now)).toBeGreaterThan(was * 1.5)
+  await capture("chat-view-note-before")
+  await page.mouse.up()
+  await expect(earlier).toBeHidden()
+
+  await page.evaluate(() => window.frameView("handed", { takesMessages: true }))
+  const handed = page.frameLocator("#handed")
+  const there = (name) => handed.getByRole("button", { name, exact: true })
+  await there(deckViewCopy.fullscreen).click()
+  await there(slideViewCopy.deck.slidesView).click()
+  await there(slideNotesCopy.changedNote("Growth")).click()
+  await there(slideNotesCopy.seeBefore).focus()
+  await page.keyboard.down(shortcutCopy.keyNames.Enter)
+  await expect(handed.locator(`.deck-view-before [data-node="${layer}"]`)).toBeVisible()
+  await page.keyboard.up(shortcutCopy.keyNames.Enter)
+  await ask("handed", "ui/resource-teardown", {})
+  await page.locator("#handed").evaluate((frame) => frame.remove())
+
+  await call("airdesign_stop_run", { deck, runId })
+  await call("airdesign_undo_run", { deck, runId })
+  await expect(button(slideNotesCopy.sentNote("Growth"))).toBeVisible()
+  await expect(button(slideNotesCopy.seeBefore)).toHaveCount(0)
+  await page.keyboard.press("Escape")
+
+  const other = await view.locator("[data-view-thumb]").nth(1).getAttribute("data-view-thumb")
+  const thumb = (id) => view.locator(`[data-view-thumb="${id}"]`)
+  const added = await call("airdesign_execute", {
+    deck,
+    script: `insert({ parent: ${JSON.stringify(other)}, kind: "shape", shape: "rect", name: "Costs", fill: "accent2", box: ${JSON.stringify(bar)} })`,
+  })
+  await thumb(other).click()
+  await expect(view.locator(`[data-view-slide="${other}"] [data-node="${added.result}"]`)).toBeVisible()
+  await pickBar(view.locator(`[data-view-slide="${other}"]`), bar)
+  await button(slideNotesCopy.quick.other[0]).click()
+  await thumb(slide).click()
+  await button(slideNotesCopy.send(1)).click()
+  await expect(view.getByText(slideNotesCopy.sent).first()).toBeVisible()
+  await page.emulateMedia({ reducedMotion: "no-preference" })
+  await call("airdesign_execute", {
+    deck,
+    runId: added.runId,
+    script: `update({ target: ${JSON.stringify(added.result)}, box: { x: 120, y: 600, w: 1000, h: 200 } })`,
+  })
+  await expect(view.locator("[data-slide-glow] svg")).toBeAttached()
+  await expect(view.locator(`[data-view-slide="${other}"]`)).toBeVisible()
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await expect(button(slideNotesCopy.changedNote("Costs"))).toBeVisible()
+  await call("airdesign_undo_run", { deck, runId: added.runId })
+  await thumb(slide).click()
+  note(
+    "An agent's change ticked its note and left the other one waiting. Holding the button showed the earlier slide, a newer copy of the view took the notes over, undoing the run took the tick back, and the view went to the next slide the agent changed and traced the layer.",
+  )
 }
 
 export async function slideNotes({
@@ -25,6 +108,7 @@ export async function slideNotes({
   seenBy,
   tell,
   ask,
+  agent,
   unfaulted,
   capture,
   note,
@@ -87,6 +171,7 @@ export async function slideNotes({
   expect(text).toMatch(/\n2\. Slide 1 \(.+\), Title \(.+\): Say what drove it$/)
   await settledIsland(view)
   await capture("chat-view-notes-sent")
+  await noteChanges({ page, view, deck, slide, layer, bar, button, ask, agent, capture, note })
 
   for (const [name, width, height] of [
     ["panel", 480, 760],

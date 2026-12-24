@@ -82,8 +82,8 @@ it("rests an older copy when a newer one opens, and takes the deck back when the
     "BroadcastChannel",
     class {
       onmessage: ((event: { data: unknown }) => void) | null = null
-      constructor() {
-        sibling.postMessage = (data) => this.onmessage?.({ data })
+      constructor(name: string) {
+        if (name === `airdesign-view:${id}`) sibling.postMessage = (data) => this.onmessage?.({ data })
       }
       postMessage() {}
       close() {}

@@ -45,6 +45,54 @@
   border-radius: 7px 7px 7px 2px;
 }
 
+.deck-view-pin[data-sent="changed"] {
+  width: 22px;
+  height: 22px;
+  margin: -11px;
+  border-radius: 11px 11px 11px 3px;
+}
+
+.deck-view-notes > .deck-view-before {
+  inset: 0;
+  visibility: hidden;
+  overflow: hidden;
+  border-radius: 3px;
+  pointer-events: none;
+  background-color: var(--background);
+}
+
+.deck-view-before > span {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 2px 9px;
+  border-radius: 11px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--deck-view-surface);
+  background-color: var(--deck-view-text);
+}
+
+.deck-view-notes[data-before] > .deck-view-before {
+  visibility: visible;
+}
+
+.deck-view-notes[data-before] > :is(.deck-view-pin, .deck-view-note) {
+  visibility: hidden;
+}
+
+.deck-view-notes[data-before] .deck-view-hold > [data-slot="button"] {
+  visibility: visible;
+  background-color: var(--deck-view-surface);
+}
+
+.deck-view-hold > [data-slot="button"] {
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
 .deck-view-note {
   z-index: 3;
   display: grid;

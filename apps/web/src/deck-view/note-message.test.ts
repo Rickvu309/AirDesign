@@ -1,4 +1,4 @@
-import type * as doom from "@airdesign/doom"
+import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import { noteMessage, waitingNotes, type SlideNote } from "./note-message"
 
@@ -11,7 +11,9 @@ const note = (id: number, slide: string, rest: Partial<SlideNote> = {}): SlideNo
   layers: [node(`l${String(id)}`)],
   name: "Title",
   words: "Shorter",
-  sent: false,
+  at: { left: 0, top: 0, right: 0, bottom: 0 },
+  sent: null,
+  seen: false,
   ...rest,
 })
 
@@ -38,7 +40,7 @@ describe("the message that carries a person's notes to the chat", () => {
 
   it("waits to send notes in slide order, without sent or empty ones or ones whose slide is gone", () => {
     const kept = [note(1, "s2"), note(2, "s1")]
-    const others = [note(3, "s1", { sent: true }), note(4, "s1", { words: " " }), note(5, "gone")]
+    const others = [note(3, "s1", { sent: doom.emptyDoom }), note(4, "s1", { words: " " }), note(5, "gone")]
     expect(waitingNotes(slides, [...kept, ...others])).toEqual([kept[1], kept[0]])
   })
 
