@@ -61,7 +61,7 @@ describe("Starred", () => {
     )
 
   it("lists a real account's starred files as links that open them", () => {
-    const html = withStars([{ deck: "d1", name: "Board pack", mark: undefined }])
+    const html = withStars([{ deck: "d1", name: "Board pack", product: "deck", marked: false }])
     expect(html).toMatch(/<nav aria-labelledby="[^"]+"[^>]*>[^]*Starred/)
     expect(html).toMatch(/<a href="\/s\/d1"[^>]*>[^]*Board pack/)
     expect(html).not.toContain(productCopy.starredEmpty)

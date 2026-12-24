@@ -61,11 +61,16 @@ export function marker(files: readonly Made[]): (file: Made) => Product | undefi
 }
 
 type Starrable = Made & { readonly deck: string; readonly name: string; readonly starred?: boolean }
-export type StarredFile = { readonly deck: string; readonly name: string; readonly mark: Product | undefined }
+export type StarredFile = {
+  readonly deck: string
+  readonly name: string
+  readonly product: Product
+  readonly marked: boolean
+}
 
 export function starredFiles(decks: readonly Starrable[], trash: readonly Made[]): StarredFile[] {
-  const mark = marker([...decks, ...trash])
+  const marked = productsIn([...decks, ...trash]).length > 1
   return decks
     .filter((file) => file.starred === true)
-    .map((file) => ({ deck: file.deck, name: file.name, mark: mark(file) }))
+    .map((file) => ({ deck: file.deck, name: file.name, product: productOf(file), marked }))
 }

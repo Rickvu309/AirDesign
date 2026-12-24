@@ -4,6 +4,7 @@ import { ViewSwitch } from "@/decks/view-switch"
 
 export function BrowseHeader({
   title,
+  filter,
   view,
   scope,
   newDeck,
@@ -11,6 +12,7 @@ export function BrowseHeader({
   links,
 }: {
   title: string
+  filter?: ReactNode
   view?: "grid" | "list" | undefined
   scope?: "recents" | "all" | undefined
   newDeck?: NewDeckActions | undefined
@@ -22,9 +24,12 @@ export function BrowseHeader({
       data-decks-header
       className="flex h-8 items-center justify-between max-md:h-auto max-md:flex-wrap max-md:gap-2"
     >
-      <h1 className="h-8 text-[length:var(--type-title)] leading-8 font-medium tracking-page-title text-foreground">
-        {title}
-      </h1>
+      <div className="flex items-center gap-4 max-lg:gap-3">
+        <h1 className="h-8 text-[length:var(--type-title)] leading-8 font-medium tracking-page-title text-foreground">
+          {title}
+        </h1>
+        {filter}
+      </div>
       {trailing ?? (
         <div className="flex items-center gap-2">
           <NewDeckButton {...newDeck} />

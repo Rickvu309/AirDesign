@@ -245,6 +245,40 @@ it("tells a starred page from a starred deck in the sidebar", async () => {
   ])
 })
 
+const starredDrawing = () => host.querySelector('aside a[href^="/s/"] [data-sidebar-icon] svg')?.innerHTML
+
+it("draws a starred page as a page for a person who has only pages, as it does beside decks", async () => {
+  trash = []
+  decks = [{ ...poster, starred: true }, board]
+  await show("recents")
+  const pageDrawing = starredDrawing()
+  decks = [{ ...board, starred: true }]
+  await show("recents")
+  const deckDrawing = starredDrawing()
+  expect(pageDrawing).toBeTruthy()
+  expect(pageDrawing).not.toBe(deckDrawing)
+  decks = [{ ...poster, starred: true }]
+  for (const section of ["recents", "all-decks", "trash"] as const) {
+    await show(section)
+    expect(starredDrawing()).toBe(pageDrawing)
+    expect(host.querySelector("[data-product-mark]")).toBeNull()
+  }
+})
+
+it("keeps the chosen product in the layout links while the files load", async () => {
+  decks = [board, poster]
+  trash = []
+  let load: () => void = () => undefined
+  listReady = new Promise((resolve) => (load = resolve))
+  const link = (name: string) => host.querySelector(`a[aria-label="${name}"]`)?.getAttribute("href")
+  await show("all-decks", "?product=page")
+  expect(link("List view")).toBe("/all?view=list&product=page")
+  expect(link("Grid view")).toBe("/all?product=page")
+  await act(async () => load())
+  expect(files()).toEqual(["Launch poster"])
+  expect(link("List view")).toBe("/all?view=list&product=page")
+})
+
 const pageOnly = [
   ["Recents", "recents", "", false],
   ["All files", "all-decks", "", false],

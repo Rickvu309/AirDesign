@@ -145,6 +145,7 @@ export function Home({
   const [typed, setTyped] = useState<string | null>(() => (query.trim() === "" ? null : query))
   const [asked, setAsked] = useState(() => addressRead(window.location.search).product)
   const listView = !mobile && addressRead(window.location.search).list
+  const address: DeckAddress = { list: listView, query, product: asked }
   const grid = useRef<HTMLDivElement>(null)
   const listed = listing !== null || unavailable
   useEffect(() => {
@@ -215,13 +216,13 @@ export function Home({
     setSaid("")
     setQuery(next)
     setTyped(next)
-    keepAddress({ list: listView, query: next, product: asked })
+    keepAddress({ ...address, query: next })
   }
 
   function choose(next: Product | undefined) {
     setAsked(next)
     setSaid(wordsFor(next).foundOf(shown(next).length))
-    keepAddress({ list: listView, query, product: next })
+    keepAddress({ ...address, product: next })
   }
 
   function onDeck(): boolean {
@@ -302,10 +303,12 @@ export function Home({
     const timer = window.setTimeout(() => setSaid(result.current), 300)
     return () => window.clearTimeout(timer)
   }, [typed, loaded, unavailable])
+  const filter = filters && !noDecks && (
+    <ProductFilter products={choices} chosen={product} mobile={mobile} onChoose={choose} />
+  )
   const content = (
     <>
       {trash && <TrashNote />}
-      {filters && !noDecks && <ProductFilter products={choices} chosen={product} mobile={mobile} onChoose={choose} />}
       {unavailable && (
         <div className="mt-8" role="alert">
           <Card
@@ -474,6 +477,7 @@ export function Home({
     return (
       <MobileHome
         section={section}
+        filter={filter}
         email={listing?.account.email ?? ""}
         query={query}
         onSearch={search}
@@ -485,13 +489,14 @@ export function Home({
   return (
     <DeckBrowser
       title={sectionTitles[section]}
+      filter={filter}
       active={section}
       account={listing?.account ?? { email: "" }}
       firstVisit={firstVisit}
       view={listView ? "list" : "grid"}
       links={{
-        grid: addressOf(sectionPaths[section], { list: false, query, product }),
-        list: addressOf(sectionPaths[section], { list: true, query, product }),
+        grid: addressOf(sectionPaths[section], { ...address, list: false }),
+        list: addressOf(sectionPaths[section], { ...address, list: true }),
       }}
       search={{ value: query, onChange: search }}
       starred={listing === null ? undefined : starredFiles(listing.decks, listing.trash)}
