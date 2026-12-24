@@ -22,10 +22,43 @@ function following(since: DoomRemote["since"]) {
     apply: () => true,
     tell: () => undefined,
   })
-  return { stop, resync, leave, start: () => shown.follow(stop.signal) }
+  return { stop, resync, leave, reportSelection: shown.reportSelection, start: () => shown.follow(stop.signal) }
 }
 
 afterEach(() => vi.useRealTimers())
+
+describe("telling the server the selection", () => {
+  it("lets the first read finish, then says each new selection once before it waits with it", async () => {
+    const asked: { readonly wait: boolean | undefined; readonly ids: unknown; readonly signal: AbortSignal }[] = []
+    let firstRead = () => {}
+    const client = following(async (body, signal) => {
+      asked.push({ wait: body.wait, ids: body.selection?.ids, signal: signal! })
+      await new Promise<void>((resolve, reject) => {
+        if (asked.length === 1) firstRead = resolve
+        else if (body.wait !== true) resolve()
+        signal!.addEventListener("abort", () => reject(signal!.reason), { once: true })
+      })
+      return caught
+    })
+    const slide = doom.nodeId("s:3")
+    const layer = doom.nodeId("s:4")
+    const done = client.start()
+    client.reportSelection({ slide, ids: [] })
+    expect(asked.map(({ wait, signal }) => [wait, signal.aborted])).toEqual([[false, false]])
+    firstRead()
+    await vi.waitFor(() => expect(asked).toHaveLength(3))
+    client.reportSelection({ slide, ids: [] })
+    expect(asked[1]).toMatchObject({ wait: false, ids: [] })
+    expect(asked[2]).toMatchObject({ wait: true, ids: [], signal: { aborted: false } })
+    client.reportSelection({ slide, ids: [layer] })
+    await vi.waitFor(() => expect(asked).toHaveLength(5))
+    expect(asked[2]?.signal.aborted).toBe(true)
+    expect(asked[3]).toMatchObject({ wait: false, ids: [layer] })
+    expect(asked[4]).toMatchObject({ wait: true, ids: [layer], signal: { aborted: false } })
+    client.stop.abort()
+    expect(await done).toBe("stopped")
+  })
+})
 
 describe("following a deck after errors", () => {
   it("leaves once the server says the person no longer has access", async () => {

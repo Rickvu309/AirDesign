@@ -120,6 +120,7 @@ function ShownDeck({
   const card = fitHeight !== undefined && !fullscreen
   const layers =
     picked !== null && picked.slide === slide ? picked.layers.filter((id) => doom.slideOf(view, id) === slide) : []
+  useEffect(() => client.reportSelection(slide && { slide, ids: layers }))
   const name = doom.deckName(view)
   const choose = (index: number) => {
     const next = slides[index]

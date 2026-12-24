@@ -12,6 +12,7 @@ import { outsideAgentToken } from "./aira-panel.mjs"
 import { followEditedSlide } from "./parts/follow-edited-slide.mjs"
 import { mcpCaller } from "./parts/mcp-caller.mjs"
 import { outdatedView } from "./parts/outdated-view.mjs"
+import { selectionRead } from "./parts/selection-read.mjs"
 import { slideNotes } from "./parts/slide-notes.mjs"
 import { streamedInput } from "./parts/streamed-input.mjs"
 
@@ -146,7 +147,7 @@ export default async function drive(kit) {
             }),
           )
       }
-      const relay = { name: params.name, endedByHost: false }
+      const relay = { name: params.name, rev: params.arguments.rev, endedByHost: false }
       relayed.push(relay)
       const ended = new AbortController()
       response.on("close", () => {
@@ -277,8 +278,8 @@ export default async function drive(kit) {
       `The agent's screenshot() was answered by the chat view with one ${String(Math.round((images[0].data.length * 3) / 4 / 1024))} KB JPEG of the slide; its picture's sky reads rgb(${String(sky.r)},${String(sky.g)},${String(sky.b)}) and sun rgb(${String(sun.r)},${String(sun.g)},${String(sun.b)}).`,
     )
 
+    const selection = await selectionRead({ page, view, deck, slide, layer: growth, relayed, note, agent })
     await pickBar(painted, bar)
-    await expect(view.locator(`[data-view-selected="${growth}"]`)).toBeVisible()
     await expect
       .poll(async () => (await seenBy("view")).contexts)
       .toEqual([
@@ -295,6 +296,7 @@ export default async function drive(kit) {
     await expect(view.locator("[data-view-selection]")).toContainText("Growth")
     await capture("chat-view-selected")
     note(`A click on the Growth bar selected layer ${growth} and sent ui/update-model-context with it.`)
+    await selection.chosen()
 
     await verifyChatDeckNavigation({
       page,
@@ -314,6 +316,7 @@ export default async function drive(kit) {
       tell,
       edit: (script) => execute(agent, { deck, script }),
     })
+    await selection.cleared()
     await view.getByRole("link", { name: deckViewCopy.openInAirDesign }).click()
     await expect.poll(async () => (await seenBy("view")).opened).toEqual([`${origin}/s/${deck}`])
     const sizes = (await seenBy("view")).sizes
