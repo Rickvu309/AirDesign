@@ -55,7 +55,8 @@ async function unreadable(db: Sql, deck: DeckId, email: string) {
   return (await deckRole(db, deck, email)) === undefined ? refused("owner") : undefined
 }
 
-const digestOf = (bytes: Uint8Array): StoredPicture => storedPicture(createHash("sha256").update(bytes).digest("hex"))
+export const digestOf = (bytes: Uint8Array): StoredPicture =>
+  storedPicture(createHash("sha256").update(bytes).digest("hex"))
 
 export function namedBytes(
   bytes: Uint8Array | undefined,

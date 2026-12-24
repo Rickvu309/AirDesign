@@ -5,10 +5,11 @@ import { drawingOf } from "@/editing/figure-draws"
 import { type FigurePose, type LiveFigure, afterPaint, isStudio, loadFigures, poseProps } from "@/editing/figure-turn"
 import { intentWrites } from "./editor-intents"
 import { tellRefusal } from "./refusal-told"
+import { storePictures, storedWrites } from "./stored-pictures"
 import type { EditorClient } from "./use-deck"
 
 type Origin = doom.Props["origin"]
-type Client = Pick<EditorClient, "view" | "push" | "subscribe">
+type Client = Pick<EditorClient, "deck" | "view" | "push" | "subscribe">
 
 export function figureWrites(view: doom.Doom, mint: () => doom.NodeId, block: doom.NodeId, pose: FigurePose) {
   const node = view.nodes.get(block)
@@ -85,19 +86,29 @@ function lastWriterOf(view: doom.Doom, cells: readonly (readonly [doom.NodeId | 
   return undefined
 }
 
-function settle(client: Client, block: doom.NodeId, origin: Origin, print: unknown, opened: boolean) {
+function settling(client: Client, block: doom.NodeId, origin: Origin, print: unknown, opened: boolean) {
   const view = client.view()
   const wanted = waitingFor(view, block)
-  if (print === undefined || wanted === undefined || !doom.sameValue(wanted, origin)) return
+  if (print === undefined || wanted === undefined || !doom.sameValue(wanted, origin)) return undefined
   const marked = lastWriterOf(view, [
     [pictureOf(view, block)?.id, "fills"],
     [block, "origin"],
   ])
-  if (!opened && (marked === undefined || !mine.has(marked))) return
+  if (!opened && (marked === undefined || !mine.has(marked))) return undefined
   keptDrawing(origin, print)
   const writes = redrawBlocks(view, [block])
-  const follows = lastWriterOf(view, [[block, "origin"]])
-  if (doom.isRefusal(writes) || writes.length === 0) return
+  return doom.isRefusal(writes) || writes.length === 0 ? undefined : { view, writes }
+}
+
+async function settle(client: Client, ...turn: [doom.NodeId, Origin, unknown, boolean]) {
+  const drawn = settling(client, ...turn)
+  if (drawn === undefined) return
+  await storePictures(client.deck, drawn.writes)
+  const settled = settling(client, ...turn)
+  if (settled === undefined) return
+  const { view } = settled
+  const writes = storedWrites(client.deck, view, settled.writes)
+  const follows = lastWriterOf(view, [[turn[0], "origin"]])
   const pushed = client.push(writes, follows === undefined ? {} : { follows })
   if (pushed.ok && "once" in pushed) mine.add(pushed.once)
 }
@@ -108,7 +119,7 @@ function finish(client: Client, block: doom.NodeId, origin: Origin, opened = fal
   return Promise.all([printOf(origin), loadFigures()])
     .then(async ([print, loaded]) => {
       await nextTask()
-      if (loaded) settle(client, block, origin, print, opened)
+      if (loaded) await settle(client, block, origin, print, opened)
     })
     .catch(() => undefined)
 }

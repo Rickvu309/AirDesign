@@ -66,6 +66,14 @@ export const mediaUrl = (bytes: Uint8Array): string | null => shownUrl(deviceAss
 
 const missingRetry = 30_000
 
+const drawn = new Map<string, Uint8Array>()
+const drawnKept = 8
+
+export function shareDrawn(asset: string, bytes: Uint8Array): void {
+  if (drawn.size >= drawnKept) drawn.delete(drawn.keys().next().value!)
+  drawn.set(asset, bytes)
+}
+
 export type AssetUrls = {
   readonly assetUrl: (asset: string) => string | undefined
   readonly keepUrl: (asset: string, bytes: Uint8Array) => void
@@ -113,7 +121,7 @@ export function useAssetUrls(deck: string, view: doom.Doom, source = deviceAsset
   }, [])
 
   useEffect(() => {
-    const wanted = assetsIn(view).filter((asset) => !asked.current.has(asset))
+    const wanted = assetsIn(view).filter((asset) => !asked.current.has(asset) && !urls.current.has(asset))
     if (wanted.length === 0) return
     for (const asset of wanted) asked.current.add(asset)
     void source.read(deck, wanted, keepUrl).then((found) => {
@@ -122,6 +130,15 @@ export function useAssetUrls(deck: string, view: doom.Doom, source = deviceAsset
     })
   }, [deck, view, source, keepUrl, retries])
 
-  const assetUrl = useMemo(() => (asset: string) => urls.current.get(asset), [version])
+  const assetUrl = useMemo(
+    () => (asset: string) => {
+      const known = urls.current.get(asset)
+      const bytes = known === undefined ? drawn.get(asset) : undefined
+      const made = bytes === undefined ? null : shownUrl(source, bytes)
+      if (made !== null) urls.current.set(asset, made)
+      return made ?? known
+    },
+    [version, source],
+  )
   return { assetUrl, keepUrl }
 }

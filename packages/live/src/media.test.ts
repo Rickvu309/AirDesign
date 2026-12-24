@@ -1,7 +1,7 @@
 import { deckRoutes } from "@airdesign/catalog"
 import { afterEach, beforeEach, expect, it, vi } from "vitest"
 import { installIndexedDb, installParts } from "./browser-fixtures.js"
-import { deleteDatabase, flushMedia, keepMedia, ownMedia, readMedia } from "./index.js"
+import { deleteDatabase, flushMedia, keepMedia, ownMedia, placeMedia, readMedia } from "./index.js"
 
 const bytes = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 1, 2, 3])
 
@@ -197,4 +197,40 @@ it("keeps a picture carried from another deck without counting it as this device
   const sha256 = await keepMedia("deck-into", bytes, false)
   expect(await ownMedia("deck-into")).toEqual(new Set())
   expect((await readMedia("deck-into", [sha256])).get(sha256)).toEqual(bytes)
+})
+
+it("names a drawn picture only once the server has it, and leaves nothing queued when it does not", async () => {
+  installParts()
+  const sha256 = await hashOf(bytes)
+  const waiting = () => new AbortController().signal
+  server((call) =>
+    call.path === deckRoutes.mediaUpload.path ? Response.json(signed) : new Response(null, { status: 500 }),
+  )
+  expect(await placeMedia("drawn", bytes, waiting())).toBeUndefined()
+  server(() => Response.json({ ok: false, refusal: "missing" }))
+  expect(await placeMedia("drawn", bytes, waiting())).toBeUndefined()
+  const queued = server(() => new Response(null, { status: 500 }))
+  expect(await flushMedia("drawn")).toEqual({ ok: true, refused: 0 })
+  expect(queued).toEqual([])
+  const sent = server((call) =>
+    call.path === deckRoutes.mediaUpload.path ? Response.json(signed) : new Response(null, { status: 200 }),
+  )
+  expect(await placeMedia("drawn", bytes, waiting())).toBe(sha256)
+  const after = sent.length
+  expect((await readMedia("drawn", [sha256])).get(sha256)).toEqual(bytes)
+  expect(sent).toHaveLength(after)
+})
+
+it("gives up on a drawn picture's upload when its time is up", async () => {
+  installParts()
+  vi.stubGlobal(
+    "fetch",
+    (_path: string, init?: RequestInit) =>
+      new Promise((_resolve, reject) => {
+        const { signal } = init ?? {}
+        if (signal?.aborted) reject(signal.reason)
+        signal?.addEventListener("abort", () => reject(signal.reason))
+      }),
+  )
+  await expect(placeMedia("slow", bytes, AbortSignal.timeout(10))).rejects.toThrow()
 })

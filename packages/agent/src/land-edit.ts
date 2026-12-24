@@ -10,6 +10,7 @@ import { type Problems, layoutOf } from "./problems-answer.js"
 import type { DeckHost, Opened } from "./deck-host.js"
 import { deckMeasure } from "./deck-measure.js"
 import { onceIds } from "./once-ids.js"
+import { storedPictures } from "./stored-pictures.js"
 
 function rootsInFold(fold: doom.Doom, client: string): readonly doom.NodeId[] {
   const mine = [...fold.nodes.values()].filter((node) => node.id.startsWith(`${client}:`) && node.type !== "slideRow")
@@ -323,7 +324,8 @@ export async function landEdit(
         note: "Another run changed this property after your run started, so nothing landed. Read it with get in a separate call, then send the edit without runId to start a new run.",
       })
   }
-  const pinned = { ...compiled.edit, writes: compiled.edit.writes.map((write) => pinnedTo(opened.fold, write)) }
+  const writes = await storedPictures(host, opened, compiled.edit.writes)
+  const pinned = { ...compiled.edit, writes: writes.map((write) => pinnedTo(opened.fold, write)) }
   const edit = pinned.writes.some((write) => write.rebuildDrop !== undefined)
     ? { ...pinned, readBase: opened.fold.rev }
     : pinned

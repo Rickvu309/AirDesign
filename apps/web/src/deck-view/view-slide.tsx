@@ -3,6 +3,7 @@ import { SlidePaint, useDoomSlide } from "@airdesign/render"
 import { useLayoutEffect, useMemo, useRef, useState, type MouseEvent, type PointerEvent, type RefObject } from "react"
 import { hitChain } from "@/editing/hit-test"
 import { geometryOf, type Placed } from "@/editing/slide-geometry"
+import { useHeldFigures } from "@/editing/use-held-figures"
 import { cn } from "@/lib/class-names"
 
 export type Room = { readonly width: number; readonly height: number }
@@ -81,6 +82,7 @@ export function ViewSlide({
   readonly className?: string | false
 }) {
   const painted = useDoomSlide(view, slide)
+  const paintUrl = useHeldFigures(view, assetUrl)
   const { size } = doom.deckOf(view)
   const geometry = useMemo(() => geometryOf(painted.nodes ?? []), [painted.nodes])
   const [hovered, setHovered] = useState<doom.NodeId | null>(null)
@@ -111,7 +113,7 @@ export function ViewSlide({
         background={painted.background}
         size={size}
         width={width}
-        assetUrl={assetUrl}
+        assetUrl={paintUrl}
         iconsReady={painted.ready}
       />
       <svg className="pointer-events-none absolute inset-0 size-full overflow-visible" aria-hidden="true">

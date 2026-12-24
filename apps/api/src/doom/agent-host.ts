@@ -261,6 +261,12 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
   const kept = new Map<DeckId, Set<StoredPicture>>()
   const fetching = new Set<Promise<unknown>>()
   const freshOf = (deck: DeckId) => kept.get(deck) ?? kept.set(deck, new Set()).get(deck)!
+  const landedMedia = (deck: DeckId, edit: unknown) => {
+    const fresh = kept.get(deck)
+    if (fresh === undefined || fresh.size === 0) return
+    const written = JSON.stringify(edit)
+    for (const sha256 of fresh) if (written.includes(sha256)) fresh.delete(sha256)
+  }
   const guarded =
     <Args extends unknown[], Result>(run: (...args: Args) => Promise<Result>) =>
     async (...args: Args): Promise<Result | DoomRefusal> => {
@@ -286,6 +292,7 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
         undefined,
         limits.stored,
       )
+      if (landed.ok) landedMedia(deck, edit)
       return decoded(landed) ?? (landed.ok ? ({ ok: true, deck, rev: landed.rev } as const) : refusal("server"))
     }),
     run: guarded(async (deck, run) => {

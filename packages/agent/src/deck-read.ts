@@ -1,6 +1,6 @@
 import { readForAgent } from "./agent-read.js"
 import * as doom from "@airdesign/doom"
-import { quote, startRules, styleOf } from "@airdesign/taste"
+import { placedPictures, quote, startRules, styleOf } from "@airdesign/taste"
 
 import { answered, refused, type Answer } from "./answer.js"
 import { deckDefinitions } from "./deck-redraw.js"
@@ -76,9 +76,9 @@ export function readAnswer(opened: Opened, query: Query, laid?: Laid): Answer {
   const { theme, language, size } = doom.deckOf(opened.fold)
   const definitions = deckDefinitions(opened.fold)
   const named = styleOf(theme)
-  const pictures = doom
-    .deckPictures(opened.fold)
-    .map(({ asset, name }) => (name === "" ? { image: asset } : { image: asset, name }))
+  const pictures = placedPictures(opened.fold).map(({ asset, name }) =>
+    name === "" ? { image: asset } : { image: asset, name },
+  )
   const product = doom.deckProduct(opened.fold)
   const note = [
     lead(opened, slides.length),

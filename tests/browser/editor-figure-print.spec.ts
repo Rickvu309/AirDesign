@@ -1,4 +1,5 @@
 import { expect } from "@playwright/test"
+import { editorCopy } from "../../apps/web/src/copy/editor-copy"
 import { forward, test } from "./api-stack"
 import { openEditor, savedNode } from "./editor-deck"
 import {
@@ -120,9 +121,13 @@ test("a later turn in a second tab survives the first tab's delayed print", asyn
   await other.locator("[data-editor-ready]").waitFor()
   await other.locator('[data-slide-entry="2"]').click()
   await selectFigure(other, figure)
+  await other.getByRole("button", { name: editorCopy.panelDesign, exact: true }).click()
+  const angle = other.locator('[data-figure-row] [data-control="angle"] input')
+  await expect(angle).toHaveValue(/^32/)
   const answer = await waitingTurn(page, figure)
+  await expect(angle).toHaveValue(/^[-−]4/)
   await dragGrip(other, -60)
-  const later = { azimuth: 62, elevation: 20 }
+  const later = { azimuth: 26, elevation: 20 }
   await expect.poll(() => cameraOf(stack, opened, figure), { timeout: 30_000 }).toEqual(later)
   const node = page.locator(`[data-slide-box] [data-node="${figure}"]`)
   const left = () => node.evaluate((element: HTMLElement) => element.style.left)

@@ -47,18 +47,29 @@ async function partOf(sha256: string): Promise<Uint8Array | "refused" | "failed"
   }
 }
 
-async function sendMedia(deck: string, sha256: string): Promise<"sent" | "refused" | "failed"> {
+async function sendMedia(deck: string, sha256: string, signal?: AbortSignal): Promise<"sent" | "refused" | "failed"> {
   const bytes = await partOf(sha256)
   if (typeof bytes === "string") return bytes
   const signed = deckRoutes.mediaUpload.result(
-    await post(deckRoutes.mediaUpload.path, { deck, bytes: bytes.byteLength, sha256 }),
+    await post(deckRoutes.mediaUpload.path, { deck, bytes: bytes.byteLength, sha256 }, signal),
   )
   if (!signed.ok) return lastingRefusals.has(signed.refusal) ? "refused" : "failed"
   const headers = Object.fromEntries(
     Object.entries(signed.headers).filter(([name]) => name.toLowerCase() !== "content-length"),
   )
-  const put = await fetch(signed.url, { method: "PUT", headers, body: owned(bytes) })
+  const put = await fetch(signed.url, {
+    method: "PUT",
+    headers,
+    body: owned(bytes),
+    ...(signal === undefined ? {} : { signal }),
+  })
   return put.ok || put.status === 412 ? "sent" : "failed"
+}
+
+export async function placeMedia(deck: string, bytes: Uint8Array, signal: AbortSignal): Promise<string | undefined> {
+  const sha256 = await putPart(bytes)
+  await listed(heldKey(deck), sha256)
+  return (await sendMedia(deck, sha256, signal)) === "sent" ? sha256 : undefined
 }
 
 export async function flushMedia(deck: string): Promise<{ readonly ok: boolean; readonly refused: number }> {

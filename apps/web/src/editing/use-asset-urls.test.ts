@@ -1,9 +1,10 @@
 import * as doom from "@airdesign/doom"
 import { logoCorpus, testTheme } from "@airdesign/doom/testing"
-import { act, createElement } from "react"
+import { act, createElement, useCallback } from "react"
 import type { Root } from "react-dom/client"
 import { afterAll, afterEach, beforeAll, expect, it, vi } from "vitest"
 import { mediaUrl, useAssetUrls, type AssetSource } from "./use-asset-urls"
+import { useHeldFigures } from "./use-held-figures"
 
 type Buffers = { resolveObjectURL(url: string): Blob | undefined }
 
@@ -119,4 +120,43 @@ it("shows each picture as it arrives, before the rest have loaded", async () => 
   const opened = await show(pictured(first, second), source)
   expect(opened.shown.assetUrl(first)).toBe("blob:first")
   expect(opened.shown.assetUrl(second)).toBeUndefined()
+})
+
+it("keeps painting a figure's last picture until its new one arrives, and never holds a placed photo", async () => {
+  const slideOf = (figure: string, photo: string) => {
+    const image = (asset: string) => ({
+      type: "shape" as const,
+      props: { fills: [{ kind: "image", asset, fit: "fill" }] },
+    })
+    const drawn = {
+      type: "frame" as const,
+      props: { origin: { block: "figure", props: {} } },
+      children: [image(figure)],
+    }
+    return doom.doomFromTree({ theme: testTheme, slides: [{ children: [drawn, image(photo)] }] } as never).doom
+  }
+  const [turned, swapped] = ["c".repeat(64), "d".repeat(64)]
+  const urls = new Map([
+    [first, "blob:figure"],
+    [second, "blob:photo"],
+  ])
+  const painted = { url: (_asset: string): string | undefined => undefined }
+  function Probe(props: { readonly view: doom.Doom; readonly known: ReadonlyMap<string, string> }) {
+    painted.url = useHeldFigures(
+      props.view,
+      useCallback((asset: string) => props.known.get(asset), [props.known]),
+    )
+    return null
+  }
+  const mount = createRoot(document.createElement("div"))
+  root = mount
+  const paint = (view: doom.Doom, known: ReadonlyMap<string, string>) =>
+    act(async () => mount.render(createElement(Probe, { view, known })))
+  await paint(slideOf(first, second), urls)
+  const next = slideOf(turned, swapped)
+  await paint(next, urls)
+  expect(painted.url(turned)).toBe("blob:figure")
+  expect(painted.url(swapped)).toBeUndefined()
+  await paint(next, new Map([...urls, [turned, "blob:turned"]]))
+  expect(painted.url(turned)).toBe("blob:turned")
 })

@@ -6,7 +6,7 @@ import type { Sql } from "../platform/pool.js"
 import { chargedSql } from "./account-room.js"
 import { nodeRows, writeNodesSql } from "./doom-rows.js"
 import { deckMedia } from "./deck-media.js"
-import { mediaKey } from "./media.js"
+import { digestOf, mediaKey } from "./media.js"
 import { viewKeys } from "./picture-view.js"
 
 const cloneSql = `
@@ -152,6 +152,34 @@ function named(edit: doom.Edit, source: doom.Doom, name: string | undefined): do
   }
 }
 
+type Drawn = { readonly asset: string; readonly sha256: StoredPicture; readonly bytes: Uint8Array }
+
+const drawnPicture = ([asset, bytes]: readonly [string, Uint8Array]): Drawn => ({
+  asset,
+  sha256: digestOf(bytes),
+  bytes,
+})
+
+async function writeDrawn(
+  db: Sql,
+  store: OriginalStore | undefined,
+  drawn: readonly Drawn[],
+  keyOf: (sha256: StoredPicture) => string,
+  email: string,
+  before: readonly Copied[],
+): Promise<readonly Copied[]> {
+  if (store === undefined || drawn.length === 0) return []
+  const made = drawn.map(({ sha256, bytes }) => ({ key: keyOf(sha256), sha256, bytes: bytes.byteLength, views: 0 }))
+  await db.query(unqueueSql, [made.map(({ key }) => key)])
+  try {
+    for (const { sha256, bytes } of drawn) await store.write(keyOf(sha256), bytes)
+  } catch (error) {
+    await dropCopies(db, [...before, ...made], email)
+    throw error
+  }
+  return made
+}
+
 export async function cloneDeck(
   db: Sql,
   store: OriginalStore | undefined,
@@ -159,15 +187,27 @@ export async function cloneDeck(
   into: CloneInto,
   purpose?: CloneFor,
 ): Promise<{ readonly ok: true; readonly deck: DeckId } | Refused> {
-  const edit = named(doom.liveClone(from.fold), from.fold, into.name)
+  const cloned = named(doom.liveClone(from.fold), from.fold, into.name)
+  const drawn = store === undefined ? [] : [...doom.embeddedPictures(cloned.writes)].map(drawnPicture)
+  const edit = {
+    ...cloned,
+    writes: doom.withStoredPictures(
+      doom.emptyDoom,
+      cloned.writes,
+      new Map(drawn.map((each) => [each.asset, each.sha256])),
+    ),
+  }
   const read = doom.readEdit({ once: edit.once, author: edit.author, writes: edit.writes }, doom.emptyDoom)
   if (doom.isRefusal(read)) return { ok: false, refusal: "payload" }
   const landed = doom.applyEdit(doom.emptyDoom, { ...read, rev: doom.rev(1) })
   if (doom.isRefusal(landed)) return { ok: false, refusal: "payload" }
   if (into.room !== undefined && !(await into.room(0))) return { ok: false, refusal: "limit" }
   const sources = await from.media([...deckMedia(landed)].flatMap((asset) => readStoredPicture(asset) ?? []))
-  const copied = await copyObjects(db, store, sources, (sha) => mediaKey(into.email, into.deck, sha), into.email)
-  if (!Array.isArray(copied)) return copied as Refused
+  const keyOf = (sha: StoredPicture) => mediaKey(into.email, into.deck, sha)
+  const held = await copyObjects(db, store, sources, keyOf, into.email)
+  if (!Array.isArray(held)) return held as Refused
+  const unheld = drawn.filter(({ sha256 }) => !held.some((each: Copied) => each.sha256 === sha256))
+  const copied: readonly Copied[] = [...held, ...(await writeDrawn(db, store, unheld, keyOf, into.email, held))]
   if (into.room !== undefined && copied.length > 0 && !(await into.room(copiedBytes(copied)))) {
     await dropCopies(db, copied, into.email)
     return { ok: false, refusal: "limit" }
