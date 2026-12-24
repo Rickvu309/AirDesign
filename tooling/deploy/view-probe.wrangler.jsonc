@@ -1,0 +1,13 @@
+{
+  "name": "airdesign-view-probe",
+  "main": "view-probe.mjs",
+  "compatibility_date": "2026-11-09",
+  "workers_dev": true,
+  "no_bundle": true,
+  "find_additional_modules": true,
+  "rules": [{ "type": "ESModule", "globs": ["view-probe-page.mjs"] }],
+  "secrets": {
+    "required": ["KEY"],
+  },
+  "kv_namespaces": [{ "binding": "RESULTS" }],
+}
