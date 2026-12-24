@@ -53,6 +53,7 @@ type TemplateRow = {
   readonly slide_count: number
   readonly slide_outline: readonly string[]
   readonly theme_summary: object
+  readonly product: doom.Product
   readonly use_count: number
   readonly published_rev: number | null
   readonly published_at: Date | null
@@ -62,7 +63,7 @@ type TemplateRow = {
 type ListedRow = TemplateRow & { readonly preview_fold: unknown }
 
 const columns = `t.id, t.deck, t.owner, t.author_name, t.author_handle, t.name, t.description, t.tags, t.visibility,
-  t.slide_count, t.slide_outline, t.theme_summary, t.use_count, t.published_rev, t.published_at,
+  t.slide_count, t.slide_outline, t.theme_summary, t.product, t.use_count, t.published_rev, t.published_at,
   (select rev from deck.doom where id = t.deck) as rev`
 
 const readableSql = `
@@ -163,6 +164,7 @@ export function templateSummary(row: TemplateRow, email: string) {
     slideCount: row.slide_count,
     slideOutline: [...row.slide_outline],
     themeSummary: row.theme_summary,
+    product: row.product,
     useCount: row.use_count,
     publishedAt: row.published_at?.toISOString() ?? null,
     publishedRev: row.published_rev,

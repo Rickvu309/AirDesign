@@ -76,6 +76,7 @@ PlacementRules
 Point
 Pressed
 ProblemRules
+Product
 PropName
 Props
 RedactName
@@ -160,6 +161,7 @@ deckNode
 deckOf
 deckParts
 deckPictures
+deckProduct
 deckTexts
 deepestLayer
 definitionKey
@@ -274,6 +276,7 @@ placeBox
 placesOf
 presetHolds
 presetOutline
+products
 propOf
 props
 readColor

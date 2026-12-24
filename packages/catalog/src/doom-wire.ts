@@ -265,7 +265,11 @@ const screenshotsKept = decode((body, deck) =>
 )
 
 const readDoomCreate = readInput(
-  z.strictObject({ deck: deckInput, source: z.enum(["web", "aira"]).optional() }),
+  z.strictObject({
+    deck: deckInput,
+    source: z.enum(["web", "aira"]).optional(),
+    product: z.enum(doom.products).optional(),
+  }),
   inputRefusal,
 )
 

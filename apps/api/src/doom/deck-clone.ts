@@ -11,8 +11,8 @@ import { viewKeys } from "./picture-view.js"
 
 const cloneSql = `
 with inserted as (
-  insert into deck.doom (id, owner, name, rev, runs, elements, slides, stored)
-  values ($1, $2, $3, 1, '{}'::jsonb, $4, $5, octet_length($7::jsonb::text))
+  insert into deck.doom (id, owner, name, rev, runs, elements, slides, stored, product)
+  values ($1, $2, $3, 1, '{}'::jsonb, $4, $5, octet_length($7::jsonb::text), $12)
   on conflict (id) do nothing
   returning id, rev
 ),
@@ -31,8 +31,8 @@ used as (
   update deck.template set use_count = use_count + 1 where id = $10 and exists (select 1 from inserted)
 ),
 made as (
-  insert into deck.template (id, deck, owner, author_name, author_handle, name, tags, slide_count, slide_outline)
-  select m.id, landed.id, $2, m.author_name, m.author_handle, m.name, m.tags, m.slide_count, m.slide_outline
+  insert into deck.template (id, deck, owner, author_name, author_handle, name, tags, slide_count, slide_outline, product)
+  select m.id, landed.id, $2, m.author_name, m.author_handle, m.name, m.tags, m.slide_count, m.slide_outline, $12
   from landed, jsonb_to_record($11::jsonb) as m(
     id text, author_name text, author_handle text, name text, tags text[], slide_count integer, slide_outline jsonb
   )
@@ -186,6 +186,7 @@ export async function cloneDeck(
       JSON.stringify(copied),
       purpose !== undefined && "used" in purpose ? purpose.used : null,
       purpose !== undefined && "made" in purpose ? JSON.stringify(purpose.made) : null,
+      doom.deckProduct(landed),
     ])
     if (inserted.rows.length > 0) return { ok: true, deck: into.deck }
   } catch (error) {

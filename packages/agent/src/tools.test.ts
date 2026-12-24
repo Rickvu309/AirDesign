@@ -93,7 +93,7 @@ describe("createDeck and get_app_state", () => {
     const listed = await by.call("get_app_state", {})
     expect(listed.fields).toEqual({
       ok: true,
-      decks: [{ deck: made.deck, name: "Blank deck", rev: made.rev }],
+      decks: [{ deck: made.deck, name: "Blank deck", product: "deck", rev: made.rev }],
       openDeck: null,
       version: productVersion,
       note: "No deck is open in an AirDesign tab.",

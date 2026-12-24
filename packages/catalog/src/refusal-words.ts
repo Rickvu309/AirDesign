@@ -52,6 +52,7 @@ const fieldForms = {
   "slide-or-frame": "A slide or a frame.",
   "deck-look": "A name, nameFollows, language, size, theme, colors or fonts.",
   "variables-intent": "Set the deck size with variables({ size: { w, h } }).",
+  "product-fixed": "A file keeps the product it was made as.",
   "destination-slide": "a destination slide id",
   "after-sibling": "Another sibling, or null to put it first. Leave it out to put it last.",
   "same-parent": "Layers that share one parent.",

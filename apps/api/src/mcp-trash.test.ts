@@ -56,7 +56,9 @@ describe("a trashed deck through mcp", () => {
       expect((await ask(base, "POST", deckRoutes.trash.path, { deck: thrown.deck }, cookie)).json).toMatchObject({
         ok: true,
       })
-      expect((await tool("get_app_state", {})).decks).toEqual([{ deck: kept.deck, name: "Kept", rev: kept.rev }])
+      expect((await tool("get_app_state", {})).decks).toEqual([
+        { deck: kept.deck, name: "Kept", product: "deck", rev: kept.rev },
+      ])
       expect(await tool("execute", { deck: thrown.deck, script: "get()" })).toMatchObject({
         ok: false,
         refusal: "deck",

@@ -51,6 +51,7 @@ type ExpectCode =
   | "slide-or-frame"
   | "deck-look"
   | "variables-intent"
+  | "product-fixed"
   | "destination-slide"
   | "after-sibling"
   | "same-parent"

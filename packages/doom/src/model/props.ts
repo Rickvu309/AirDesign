@@ -59,6 +59,9 @@ import { bindable } from "./variables.js"
 export const nodeTypes = ["deck", "slideRow", "slide", "frame", "shape"] as const
 export type NodeType = (typeof nodeTypes)[number]
 
+export const products = ["deck", "page"] as const
+export type Product = (typeof products)[number]
+
 export type Origin = {
   readonly block: string
   readonly v?: number
@@ -105,6 +108,7 @@ export type Props = {
   readonly skipped: boolean
   readonly theme: Theme
   readonly size: { readonly w: Px; readonly h: Px }
+  readonly product: Product
   readonly nameFollows: boolean
   readonly language: string
   readonly origin: Origin
@@ -122,7 +126,7 @@ export type PropSpec<K extends PropName> = {
 }
 
 export const accepts = {
-  deck: ["type", "name", "theme", "size", "nameFollows", "language", "definitions", "values"],
+  deck: ["type", "name", "theme", "size", "product", "nameFollows", "language", "definitions", "values"],
   slideRow: ["type", "parent", "name", "hidden"],
   slide: ["type", "parent", "name", "hidden", "fills", "layout", "notes", "transition", "skipped"],
   frame: [
@@ -280,6 +284,7 @@ export const props: { readonly [K in PropName]: PropSpec<K> } = {
   skipped: spec(boolean),
   theme: spec(readTheme),
   size: spec(readDeckSize),
+  product: spec(literal(products)),
   nameFollows: spec(boolean),
   language: spec(readLanguage),
   origin: spec(readOrigin),

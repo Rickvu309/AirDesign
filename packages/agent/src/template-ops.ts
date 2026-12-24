@@ -26,6 +26,7 @@ function listedTemplate(summary: TemplateSummary) {
     tags: summary.tags,
     author: summary.author,
     visibility: summary.visibility,
+    ...(summary.product === undefined ? {} : { product: summary.product }),
     slides: summary.slideCount,
     uses: summary.useCount,
     mine: summary.mine,

@@ -203,7 +203,7 @@ export function doomRouteList<Visit extends DoomVisit>(http: DoomHttp<Visit>): r
         visit.options.deck,
         parsed,
         email,
-        {},
+        parsed.product === undefined ? {} : { product: parsed.product },
         () => visit.options.track(email, { event: "deck_created", properties: { source: parsed.source ?? "web" } }),
         () => roomForDeck(visit.options.deck, email, accountLimitsOf(visit.options)),
       ),

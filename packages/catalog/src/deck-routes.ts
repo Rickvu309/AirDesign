@@ -1,4 +1,4 @@
-import { limits } from "@airdesign/doom"
+import { type Product, limits, products } from "@airdesign/doom"
 import * as z from "zod/v4"
 import { creditsRoutes } from "./credits-routes.js"
 import { oauthRoutes } from "./oauth-routes.js"
@@ -92,6 +92,7 @@ type Listed = {
   readonly edited: string
   readonly created: string
   readonly starred?: boolean
+  readonly product?: Product
   readonly doom: { readonly rev: number }
 }
 type ListedTrash = Listed & { readonly trashed: string }
@@ -104,6 +105,7 @@ function listed(raw: unknown): raw is Listed & Record<string, unknown> {
     typeof raw.edited === "string" &&
     typeof raw.created === "string" &&
     (raw.starred === undefined || typeof raw.starred === "boolean") &&
+    (raw.product === undefined || products.some((product) => product === raw.product)) &&
     recordAnswer(raw.doom) &&
     wholeAnswer(raw.doom.rev)
   )

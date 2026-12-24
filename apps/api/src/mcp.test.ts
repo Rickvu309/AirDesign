@@ -190,7 +190,7 @@ describe("mcp route", () => {
       expect(row).toMatchObject({ rev: first.rev, name: "Board" })
 
       const listed = await tool(client, "get_app_state", {})
-      expect(listed.answer.decks).toEqual([{ deck: first.deck, name: "Board", rev: first.rev }])
+      expect(listed.answer.decks).toEqual([{ deck: first.deck, name: "Board", product: "deck", rev: first.rev }])
 
       const landed = await tool(client, "execute", {
         deck: first.deck,

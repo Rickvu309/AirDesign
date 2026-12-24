@@ -118,7 +118,15 @@ const deckPeople = z.object({
   present: z.string().nullable().optional(),
 })
 const sharedDecks = z.object({
-  decks: z.array(z.object({ deck: deckId, name: z.string(), edited: when, role: z.enum(deckRoles) })),
+  decks: z.array(
+    z.object({
+      deck: deckId,
+      name: z.string(),
+      product: z.enum(doom.products).optional(),
+      edited: when,
+      role: z.enum(deckRoles),
+    }),
+  ),
 })
 
 const themeSummary = z.object({
@@ -137,6 +145,7 @@ const templateSummary = z.object({
   slideCount: z.number(),
   slideOutline: z.array(z.string()),
   themeSummary,
+  product: z.enum(doom.products).optional(),
   useCount: z.number(),
   publishedAt: when.nullable(),
   publishedRev: z.number().nullable(),

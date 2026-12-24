@@ -127,7 +127,12 @@ export function memoryDecks(
       }),
     list: async () => ({
       ok: true,
-      decks: [...decks].map(([deck, fold]) => ({ deck, name: doom.deckName(fold), rev: fold.rev })),
+      decks: [...decks].map(([deck, fold]) => ({
+        deck,
+        name: doom.deckName(fold),
+        product: doom.deckProduct(fold),
+        rev: fold.rev,
+      })),
     }),
     create: async (asked, theme, _format, once) => {
       const name = asked ?? starts.deckName

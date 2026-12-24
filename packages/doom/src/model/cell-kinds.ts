@@ -33,6 +33,7 @@ export const cellKinds = {
   skipped: "detaches",
   theme: "whole",
   size: "detaches",
+  product: "detaches",
   nameFollows: "detaches",
   language: "detaches",
   origin: "link",

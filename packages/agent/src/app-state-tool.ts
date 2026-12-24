@@ -11,7 +11,7 @@ export async function appStateTool(raw: unknown, host: DeckHost): Promise<Answer
   if (!parsed.ok) return refused(parsed.refusal)
   const listed = await host.list(parsed.cursor, deckPage)
   if (!listed.ok) return hostRefused(listed)
-  const decks = listed.decks.map(({ deck, name, rev }) => ({ deck, name, rev }))
+  const decks = listed.decks.map(({ deck, name, product, rev }) => ({ deck, name, product, rev }))
   const tab = host.openTab?.()
   const opened = tab === undefined ? undefined : await host.open(tab.deck)
   const titles = [...decks.map(({ deck }) => deck), ...(opened?.ok === true ? [opened.deck] : [])]
@@ -27,6 +27,7 @@ export async function appStateTool(raw: unknown, host: DeckHost): Promise<Answer
       ? {
           deck: opened.deck,
           name: doom.deckName(opened.fold),
+          product: doom.deckProduct(opened.fold),
           rev: opened.rev,
           ...(tab.selection === undefined ? {} : { selection: tab.selection }),
         }

@@ -21,7 +21,12 @@ import * as doom from "@airdesign/doom"
 import type { NamedImages } from "./named-image.js"
 import type { Truth } from "./redraw-truth.js"
 
-type DeckSummary = { readonly deck: DeckId; readonly name: string; readonly rev: number }
+type DeckSummary = {
+  readonly deck: DeckId
+  readonly name: string
+  readonly product: doom.Product
+  readonly rev: number
+}
 
 export type OpenTab = { readonly deck: DeckId; readonly selection?: TabSelection | undefined }
 

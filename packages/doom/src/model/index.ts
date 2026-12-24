@@ -43,7 +43,7 @@ export {
   readDefinitionKey,
   withDefinition,
 } from "./deck-definitions.js"
-export { type DeckLook, deckName, deckOf, deckTexts } from "./deck-of.js"
+export { type DeckLook, deckName, deckOf, deckProduct, deckTexts } from "./deck-of.js"
 export {
   type DeckValues,
   type ValueChanges,
@@ -232,12 +232,14 @@ export { type ImageCrop, type Natural, coverCrop, cropSides, cropWindow } from "
 export {
   type Bound,
   type NodeType,
+  type Product,
   type PropName,
   type Props,
   type WriteKey,
   accepts,
   holds,
   nodeTypes,
+  products,
   props,
   readDeckSize,
   storedShape,

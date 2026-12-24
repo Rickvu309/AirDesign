@@ -79,7 +79,15 @@ export function readAnswer(opened: Opened, query: Query, laid?: Laid): Answer {
     .deckPictures(opened.fold)
     .map(({ asset, name }) => (name === "" ? { image: asset } : { image: asset, name }))
   const note = [lead(opened, slides.length), ...(laid === undefined ? [] : readProblemsNote(laid))].join(" ")
-  const start = { ok: true, deck: opened.deck, rev: opened.rev, name: doom.deckName(opened.fold), size, slides }
+  const start = {
+    ok: true,
+    deck: opened.deck,
+    rev: opened.rev,
+    name: doom.deckName(opened.fold),
+    product: doom.deckProduct(opened.fold),
+    size,
+    slides,
+  }
   const rest = {
     style: named?.style.id ?? null,
     ...(named?.variant === undefined ? {} : { variant: named.variant }),

@@ -212,7 +212,7 @@ it("discovers authorization from only the MCP address and calls a tool with its 
     expect(listed.isError).not.toBe(true)
     expect(listed.structuredContent).toEqual({
       ok: true,
-      decks: [{ deck: "discovery", name: "Blank deck", rev: 1 }],
+      decks: [{ deck: "discovery", name: "Blank deck", product: "deck", rev: 1 }],
       openDeck: null,
       version: productVersion,
       note: "No deck is open in an AirDesign tab.",

@@ -59,8 +59,8 @@ const askedHeldSql = openWith(askedOnces, callerRole, heldNodes("$5"))
 
 const insertSql = `
 with inserted as (
-  insert into deck.doom (id, owner, name, rev, runs, elements, slides, stored)
-  values ($1, $2, $3, $4, $5::jsonb, $6, $7, octet_length($9::jsonb::text))
+  insert into deck.doom (id, owner, name, rev, runs, elements, slides, stored, product)
+  values ($1, $2, $3, $4, $5::jsonb, $6, $7, octet_length($9::jsonb::text), $11)
   on conflict (id) do nothing
   returning id, rev
 ),
@@ -173,6 +173,7 @@ export async function createDoom(
       edit.once,
       JSON.stringify(doom.readEdit({ once: edit.once, author: edit.author, writes: edit.writes }, doom.emptyDoom)),
       JSON.stringify(nodeRows(started, started.nodes.keys())),
+      doom.deckProduct(started),
     ])
     if (inserted.rows.length > 0) created?.()
   }
@@ -385,7 +386,7 @@ export async function doomRev(db: Sql, deck: DeckId, email: string) {
 }
 
 const listSql = `
-select id, name, rev, (extract(epoch from created) * 1000000)::bigint::text as made from deck.doom
+select id, name, rev, product, (extract(epoch from created) * 1000000)::bigint::text as made from deck.doom
 where owner = $1 and trashed is null
   and ($2::bigint is null or ((extract(epoch from created) * 1000000)::bigint, id) < ($2::bigint, $3::text))
 order by created desc, id desc
@@ -401,7 +402,12 @@ export async function listDoom(
 ): Promise<
   | {
       readonly ok: true
-      readonly decks: readonly { readonly deck: DeckId; readonly name: string; readonly rev: number }[]
+      readonly decks: readonly {
+        readonly deck: DeckId
+        readonly name: string
+        readonly product: doom.Product
+        readonly rev: number
+      }[]
       readonly next?: string
     }
   | DoomRefusal
@@ -409,11 +415,15 @@ export async function listDoom(
   const cursor = after === undefined ? [null, null] : cursorShape.exec(after)?.slice(1)
   if (cursor === undefined) return refusal("cursor")
   const found = (
-    await db.query<{ id: string; name: string; rev: number; made: string }>(listSql, [email, ...cursor, limit + 1])
+    await db.query<{ id: string; name: string; product: doom.Product; rev: number; made: string }>(listSql, [
+      email,
+      ...cursor,
+      limit + 1,
+    ])
   ).rows
   const decks = found.slice(0, limit).flatMap((row) => {
     const id = readDeckId(row.id)
-    return id.ok ? [{ deck: id.deck, name: row.name, rev: row.rev }] : []
+    return id.ok ? [{ deck: id.deck, name: row.name, product: row.product, rev: row.rev }] : []
   })
   const last = found.length > limit ? found[limit - 1] : undefined
   return { ok: true, decks, ...(last === undefined ? {} : { next: `${last.made}_${last.id}` }) }

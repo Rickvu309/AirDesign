@@ -1,4 +1,5 @@
 import { templateLimits, type DeckId } from "@airdesign/catalog"
+import type { Product } from "@airdesign/doom"
 
 import {
   mailboxOf,
@@ -81,7 +82,7 @@ returning email, xmax = 0 as fresh`
 const wakeSql = "select pg_notify('deck', id || ':' || rev::text) from deck.doom where id = $1"
 const linkSql = "update deck.doom set link_access = $3, link_role = $4 where id = $1 and owner = $2 returning id"
 const sharedSql = `
-select d.id, d.name, d.edited, deck.deck_role(d.id, $1) as role
+select d.id, d.name, d.product, d.edited, deck.deck_role(d.id, $1) as role
 from deck.deck_share s join deck.doom d on d.id = s.deck_id
 where s.email = $1 and d.owner <> $1 and d.trashed is null
 order by d.edited desc, d.id desc
@@ -181,9 +182,18 @@ export async function linkDeck(
 }
 
 export async function sharedDecks(db: Sql, email: string) {
-  const { rows } = await db.query<{ id: DeckId; name: string; edited: Date; role: Invitee }>(sharedSql, [email])
+  const { rows } = await db.query<{ id: DeckId; name: string; edited: Date; role: Invitee; product: Product }>(
+    sharedSql,
+    [email],
+  )
   return {
     ok: true,
-    decks: rows.map((row) => ({ deck: row.id, name: row.name, edited: row.edited.toISOString(), role: row.role })),
+    decks: rows.map((row) => ({
+      deck: row.id,
+      name: row.name,
+      product: row.product,
+      edited: row.edited.toISOString(),
+      role: row.role,
+    })),
   } as const
 }
