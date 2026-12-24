@@ -40,6 +40,7 @@ export type Plan = {
   ops: number
   read: boolean
   shared?: boolean
+  account?: boolean
   readonly intents: doom.Intent[]
   readonly intentOps: { readonly op: number; readonly verb: Verb }[]
   readonly detached: Map<doom.NodeId, number>

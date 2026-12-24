@@ -3,6 +3,8 @@ import { useEffect, useState } from "react"
 import { toast } from "@/components/ui/toast"
 import { AddCreditsDialog } from "./admin-add-credits"
 import { showAdded } from "./admin-credits"
+import { withHandled } from "./admin-feedback-lists"
+import { sampleFeedback, sampleFeedbackHard } from "./admin-feedback-sample"
 import {
   sampleOverview,
   sampleOverviewEmpty,
@@ -36,21 +38,35 @@ import { AdminView, type AdminPageData } from "./admin-page"
 
 const viewer = "Ana Ruiz"
 
-function sample(page: AdminPageData, services = sampleServices, people = sampleOverview.people) {
+function sample(
+  page: AdminPageData,
+  services = sampleServices,
+  people = sampleOverview.people,
+  open = sampleOverview.openFeedback,
+) {
   return function AdminScreen() {
     const [hideTeam, setHideTeam] = useState(true)
+    const [shown, setShown] = useState(page)
     return (
       <AdminView
         people={people}
+        openFeedback={open}
         database={{ state: "live", again: () => undefined }}
         services={services}
         again={() => undefined}
-        page={page}
+        page={shown}
         viewer={viewer}
         hideTeam={hideTeam}
         onHideTeam={setHideTeam}
         navigate={() => undefined}
         desk={sampleDesk}
+        onHandled={(id, handled) =>
+          setShown((held) =>
+            held.view === "feedback" && typeof held.feedback === "object"
+              ? { ...held, feedback: withHandled(held.feedback, id, handled) }
+              : held,
+          )
+        }
       />
     )
   }
@@ -103,11 +119,12 @@ export const screens = {
   "/screens/s95-01-admin-overview": sample(overview),
   "/screens/s95-02-admin-overview-sources-off": sample(overview, sampleServicesOff),
   "/screens/s95-03-admin-overview-unreachable": sample(overview, sampleServicesUnreachable),
-  "/screens/s95-04-admin-overview-empty": sample(overviewPage(sampleOverviewEmpty), sampleServicesEmpty, 0),
+  "/screens/s95-04-admin-overview-empty": sample(overviewPage(sampleOverviewEmpty), sampleServicesEmpty, 0, 0),
   "/screens/s95-05-admin-people": sample({ view: "people", people: samplePeople }),
   "/screens/s95-06-admin-people-empty": sample(
     { view: "people", people: { people: [], hidden: 0 } },
     sampleServicesEmpty,
+    0,
     0,
   ),
   "/screens/s95-07-admin-person": sample({ view: "person", person: samplePerson, services: samplePersonServices }),
@@ -123,6 +140,22 @@ export const screens = {
   "/screens/s95-10-admin-add-credits": AddCredits,
   "/screens/s95-11-admin-credits-added": CreditsAdded,
   "/screens/s95-12-admin-overview-waiting": sample(overview, sampleServicesWaiting),
+  "/screens/s95-15-admin-feedback": sample({ view: "feedback", feedback: sampleFeedback, links: sampleServices.links }),
+  "/screens/s95-16-admin-feedback-hard-words": sample({
+    view: "feedback",
+    feedback: sampleFeedbackHard,
+    links: sampleServices.links,
+  }),
+  "/screens/s95-17-admin-feedback-empty": sample(
+    {
+      view: "feedback",
+      feedback: { hidden: 0, open: { total: 0, items: [] }, handled: { total: 0, items: [] } },
+      links: sampleServices.links,
+    },
+    sampleServicesEmpty,
+    0,
+    0,
+  ),
   "/screens/s95-13-admin-overview-30-days": sample(overviewPage(sampleOverviewMonth)),
   "/screens/s95-14-admin-overview-90-days": sample(overviewPage(sampleOverviewQuarter)),
   "/screens/s95-30-admin-health": sample(health(sampleHealthServices)),

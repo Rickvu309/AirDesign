@@ -1,5 +1,6 @@
 import * as z from "zod/v4"
 import { adminCreditHistory } from "./admin-credits.js"
+import { adminFeedbackItem } from "./admin-feedback.js"
 import { readAdminHealthAsk } from "./admin-health.js"
 import { adminDataPaths } from "./admin-paths.js"
 import { adminDefaultPeriod, adminPeriods } from "./admin-period.js"
@@ -53,13 +54,7 @@ function build() {
   })
 
   const sender = z.enum(["person", "agent"])
-  const feedback = z.strictObject({
-    at: when,
-    email: z.string().max(254),
-    words: z.string().max(4_000),
-    from: sender,
-    issue: z.string().max(200).nullable(),
-  })
+  const feedback = adminFeedbackItem()
 
   const need = z.union([
     z.strictObject({ kind: z.literal("feedback"), at: when, words, from: sender, count }),
@@ -129,6 +124,7 @@ function build() {
     hideTeam: z.boolean(),
     hidden: count,
     needsYou: z.strictObject({ total: count, people: z.array(personNeeds).max(20) }),
+    openFeedback: count,
     feedback: z.array(feedback).max(20),
   })
 
@@ -151,7 +147,7 @@ function build() {
     activity: z.array(activity).max(200),
     feedback: z.array(feedback).max(20),
   })
-  const linear = z.strictObject({ links: z.array(z.strictObject({ issue: z.string().max(200), link })).max(20) })
+  const linear = z.strictObject({ links: z.array(z.strictObject({ issue: z.string().max(200), link })).max(400) })
   const overviewServices = {
     sentry: source(sentryIssues),
     posthog: source(product),
@@ -239,6 +235,7 @@ function readAdminPersonAsk(raw: unknown) {
 export const adminRoutes = {
   overview: { path: adminDataPaths.overview, method: "POST", read: readAdminOverviewAsk },
   people: { path: adminDataPaths.people, method: "POST", read: readAdminAsk },
+  feedback: { path: adminDataPaths.feedback, method: "POST", read: readAdminAsk },
   person: { path: adminDataPaths.person, method: "POST", read: readAdminPersonAsk },
   health: { path: adminDataPaths.health, method: "POST", read: readAdminHealthAsk },
 } as const

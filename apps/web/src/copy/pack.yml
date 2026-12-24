@@ -5,6 +5,7 @@ dependencies:
   - apps/web/src/lib
 public:
   - admin-copy.ts
+  - admin-feedback-copy.ts
   - admin-health-copy.ts
   - account-copy.ts
   - agent-runs-copy.ts
@@ -48,5 +49,5 @@ public:
   - text-copy.ts
   - undo-copy.ts
   - usage-copy.ts
-max_public_names: 225
+max_public_names: 248
 max_lines: 3060

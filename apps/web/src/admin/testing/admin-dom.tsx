@@ -92,6 +92,9 @@ export function loader(
       asked.push(`person ${String(hideTeam)} ${email}`)
       return person
     },
+    handleFeedback: async () => undefined,
+    feedback: async () => undefined,
+    feedbackLinks: async () => undefined,
     health: async () => {
       asked.push("health")
       return overview && sampleHealth

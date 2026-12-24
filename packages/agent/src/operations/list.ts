@@ -11,6 +11,7 @@ import { findings } from "./findings.js"
 import { floorPlan } from "./floor-plan.js"
 import { get } from "./get.js"
 import { group } from "./group.js"
+import { handleFeedback } from "./handle-feedback.js"
 import { icons } from "./icons.js"
 import { importModel } from "./import-model.js"
 import { insert } from "./insert.js"
@@ -50,6 +51,7 @@ export const operations = {
   floorPlan,
   get,
   group,
+  handleFeedback,
   icons,
   importModel,
   insert,

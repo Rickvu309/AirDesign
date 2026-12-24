@@ -1,4 +1,6 @@
 import {
+  type AdminFeedback,
+  type AdminFeedbackItem,
   type AdminHealth,
   type AdminOverview,
   type AdminPeople,
@@ -10,8 +12,9 @@ import { Button } from "@/components/ui/button"
 import { PageToaster } from "@/components/ui/page-notice"
 import { Skeleton } from "@/components/ui/skeleton"
 import { adminCopy } from "@/copy/admin-copy"
+import { AdminFeedbackPage } from "./admin-feedback"
 import { AdminFrame } from "./admin-frame"
-import type { AdminCreditDesk } from "./admin-load"
+import type { AdminDesk } from "./admin-load"
 import { adminText, type AdminNavigate } from "./admin-nav"
 import { AdminHealthView, type Database, type HealthServices } from "./admin-health"
 import { AdminOverviewView } from "./admin-overview"
@@ -19,7 +22,7 @@ import { AdminHeader } from "./admin-parts"
 import { AdminPeopleView } from "./admin-people"
 import { AdminPeriodControl } from "./admin-period"
 import { AdminPersonPage } from "./admin-person"
-import type { OverviewServices, PersonServices } from "./admin-services"
+import type { IssueLinks, OverviewServices, PersonServices } from "./admin-services"
 import { AdminStorageView, type StorageSignals } from "./admin-storage"
 
 type Asked<Data> = Data | "loading" | "failed"
@@ -32,6 +35,7 @@ export type AdminPageData =
       readonly onDays: (days: AdminPeriod) => void
     }
   | { readonly view: "people"; readonly people: Asked<AdminPeople> }
+  | { readonly view: "feedback"; readonly feedback: Asked<AdminFeedback>; readonly links: IssueLinks }
   | { readonly view: "health"; readonly health: Asked<AdminHealth>; readonly services: HealthServices }
   | { readonly view: "storage"; readonly storage: Asked<AdminStorage>; readonly signals: StorageSignals }
   | { readonly view: "person"; readonly person: Asked<AdminPersonView>; readonly services: PersonServices }
@@ -60,6 +64,7 @@ function Failed({ words = adminCopy.pageFailed, again }: { words?: string; again
 
 export function AdminView({
   people,
+  openFeedback,
   database,
   services,
   page,
@@ -69,8 +74,10 @@ export function AdminView({
   onHideTeam,
   navigate,
   desk,
+  onHandled,
 }: {
   people: number | undefined
+  openFeedback: number | undefined
   database: Database
   services: OverviewServices
   page: AdminPageData
@@ -79,12 +86,16 @@ export function AdminView({
   hideTeam: boolean
   onHideTeam: (next: boolean) => void
   navigate: AdminNavigate
-  desk?: AdminCreditDesk | undefined
+  desk: AdminDesk
+  onHandled: (id: string, handled: AdminFeedbackItem["handled"]) => void
 }) {
   const team = { hideTeam, onHideTeam }
   return (
     <AdminFrame
       people={people}
+      openFeedback={
+        page.view === "feedback" && typeof page.feedback === "object" ? page.feedback.open.total : openFeedback
+      }
       database={database.state}
       services={services}
       viewer={viewer}
@@ -118,6 +129,21 @@ export function AdminView({
           <Failed again={again} />
         ) : (
           <AdminPeopleView data={page.people} {...team} navigate={navigate} />
+        )
+      ) : page.view === "feedback" ? (
+        page.feedback === "loading" ? (
+          <Waiting />
+        ) : page.feedback === "failed" ? (
+          <Failed again={again} />
+        ) : (
+          <AdminFeedbackPage
+            data={page.feedback}
+            links={page.links}
+            {...team}
+            navigate={navigate}
+            desk={desk}
+            onHandled={onHandled}
+          />
         )
       ) : page.view === "health" ? (
         page.health === "loading" ? (

@@ -244,7 +244,7 @@ type AgentHostDeps = {
   readonly deckExported?: (made: { readonly slides: number; readonly format: ExportFormat }) => void
   readonly accountLimits?: AccountLimits | undefined
   readonly agent: AgentKey
-  readonly admin?: (email: string) => Pick<DeckHost, "admin" | "adminCredits"> | undefined
+  readonly admin?: (email: string) => Pick<DeckHost, "admin" | "adminCredits" | "adminFeedback"> | undefined
   readonly reach?: {
     readonly aira: boolean
     readonly connected?: number | undefined

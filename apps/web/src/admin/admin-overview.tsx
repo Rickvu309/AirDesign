@@ -1,4 +1,10 @@
-import type { AdminConversations, AdminOverview, AdminPeriod, AdminSentryIssues } from "@airdesign/catalog"
+import {
+  adminPaths,
+  type AdminConversations,
+  type AdminOverview,
+  type AdminPeriod,
+  type AdminSentryIssues,
+} from "@airdesign/catalog"
 import { Check, LoaderCircle, X } from "lucide-react"
 import {
   adminBarsTitle,
@@ -13,11 +19,12 @@ import {
   adminToolShare,
   adminWhen,
 } from "@/copy/admin-copy"
+import { adminFeedbackCopy, adminHandledBy } from "@/copy/admin-feedback-copy"
 import { cn } from "@/lib/class-names"
 import { Funnel, PeriodChart } from "./admin-charts"
 import { Figures } from "./admin-figures"
 import { AdminHeader, AdminHideTeam, AdminLink, AdminPanel, AdminQuiet, AdminTag } from "./admin-parts"
-import { adminRow, adminText, type AdminNavigate } from "./admin-nav"
+import { adminRow, adminText, followLink, type AdminNavigate } from "./admin-nav"
 import { NeedsYou } from "./admin-needs"
 import { AdminPeriodControl } from "./admin-period"
 import { AdminServicePanel, type IssueLinks, type OverviewServices } from "./admin-services"
@@ -70,9 +77,10 @@ export function FeedbackList({
   return (
     <ul>
       {feedback.map((item) => (
-        <li key={`${item.at}${item.email}`} className={adminRow}>
+        <li key={item.id} className={adminRow}>
           <div className="min-w-0">
             <p
+              dir="auto"
               className={cn(adminText.body, "whitespace-pre-line [overflow-wrap:anywhere]", clamped && "line-clamp-3")}
             >
               {item.words}
@@ -80,6 +88,9 @@ export function FeedbackList({
             <p className={cn(adminText.dense, "mt-0.5 [overflow-wrap:anywhere]")}>
               {adminFeedbackFrom(item.email, item.from, item.at)}
             </p>
+            {item.handled === null ? null : (
+              <p className={cn(adminText.dense, "mt-0.5 [overflow-wrap:anywhere]")}>{adminHandledBy(item.handled)}</p>
+            )}
           </div>
           {item.issue === null ? null : (
             <span className={cn("shrink-0", !links.has(item.issue) && "invisible")}>
@@ -258,7 +269,20 @@ export function AdminOverviewView({
         </AdminServicePanel>
       </div>
       <div className="mt-3 grid grid-cols-2 gap-3 max-lg:grid-cols-1">
-        <AdminPanel title={adminCopy.feedback} tag={adminCopy.database}>
+        <AdminPanel
+          title={adminCopy.feedback}
+          count={data.openFeedback === 0 ? undefined : adminOpenCount(data.openFeedback)}
+          tag={adminCopy.database}
+          action={
+            <a
+              href={adminPaths.feedback}
+              onClick={followLink(navigate)}
+              className="text-[length:var(--type-dense)] leading-ui-tight text-tint-text hover:underline"
+            >
+              {adminFeedbackCopy.seeAll}
+            </a>
+          }
+        >
           <FeedbackList feedback={data.feedback} links={services.links} clamped />
         </AdminPanel>
         <AdminServicePanel

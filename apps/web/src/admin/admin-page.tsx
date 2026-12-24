@@ -1,12 +1,15 @@
-import { useEffect, useState, type ReactNode } from "react"
+import type { AdminFeedback } from "@airdesign/catalog"
+import { useEffect, useRef, useState, type ReactNode } from "react"
 import { useAccountProfile } from "@/account/account-profile"
 import {
   useAnswer,
+  useFeedbackLinks,
   useHealthServices,
   useOverviewServices,
   usePersonServices,
   useStorageSignals,
 } from "./admin-answers"
+import { withHandled } from "./admin-feedback-lists"
 import { adminLoader, type AdminLoader } from "./admin-load"
 import { adminRoute } from "./admin-nav"
 import { adminPeriodAddress, readAdminPeriod } from "./admin-period"
@@ -37,6 +40,12 @@ export function AdminPage({
   const health = useAnswer(route?.view === "health" ? "health" : null, () => load.health(), false)
   const healthServices = useHealthServices(load, route?.view === "health")
   const overview = useAnswer(`${String(hideTeam)} ${String(days)}`, () => load.overview(hideTeam, days), true)
+  const feedback = useAnswer(route?.view === "feedback" ? String(hideTeam) : null, () => load.feedback(hideTeam), true)
+  const heldFeedback = useRef<AdminFeedback>(undefined)
+  useEffect(() => {
+    heldFeedback.current = feedback.last
+  }, [feedback.last])
+  const links = useFeedbackLinks(load, hideTeam, feedback.last)
   const personServices = usePersonServices(load, hideTeam, email, person.last?.feedback)
   const services = useOverviewServices(load, hideTeam, days, overview.last?.feedback)
   const periodAddress =
@@ -52,24 +61,27 @@ export function AdminPage({
   const storage = useAnswer(onStorage ? "storage" : null, () => load.storage(), true)
   const storageSignals = useStorageSignals(load, onStorage && services.posthog.source.state !== "waiting")
   if (route === undefined) return notFound
-  const asked = { overview, people, person, health, storage }[route.view]
-  if ([overview, people, person, health, storage].every((answer) => answer.last === undefined))
+  const asked = { overview, people, feedback, person, health, storage }[route.view]
+  if ([overview, people, feedback, person, health, storage].every((answer) => answer.last === undefined))
     return overview.state === "loading" || asked.state === "loading" ? null : notFound
   const page: AdminPageData =
     route.view === "overview"
       ? { view: "overview", overview: overview.state, days, onDays: setDays }
       : route.view === "people"
         ? { view: "people", people: people.state }
-        : route.view === "health"
-          ? { view: "health", health: health.state, services: healthServices }
-          : route.view === "storage"
-            ? { view: "storage", storage: storage.state, signals: storageSignals }
-            : { view: "person", person: person.state, services: personServices }
+        : route.view === "feedback"
+          ? { view: "feedback", feedback: feedback.state, links }
+          : route.view === "health"
+            ? { view: "health", health: health.state, services: healthServices }
+            : route.view === "storage"
+              ? { view: "storage", storage: storage.state, signals: storageSignals }
+              : { view: "person", person: person.state, services: personServices }
   return (
     <AdminView
       people={overview.last?.people}
+      openFeedback={overview.last?.openFeedback}
       database={{
-        state: overview.state === "loading" ? "waiting" : overview.state === "failed" ? "unanswered" : "live",
+        state: overview.failed ? "unanswered" : overview.state === "loading" ? "waiting" : "live",
         again: overview.again,
       }}
       services={services}
@@ -80,6 +92,15 @@ export function AdminPage({
       onHideTeam={setHideTeam}
       navigate={follow}
       desk={load}
+      onHandled={(id, handled) => {
+        feedback.revise((held) => withHandled(held, id, handled))
+        const open = heldFeedback.current && withHandled(heldFeedback.current, id, handled).open.total
+        overview.revise((held) => ({
+          ...held,
+          openFeedback: open ?? held.openFeedback,
+          feedback: handled === null ? held.feedback : held.feedback.filter((item) => item.id !== id),
+        }))
+      }}
     />
   )
 }

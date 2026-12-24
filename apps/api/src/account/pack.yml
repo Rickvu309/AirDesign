@@ -9,6 +9,7 @@ public:
     [
       account-counts.ts,
       feedback.ts,
+      feedback-desk.ts,
       linear-feedback.ts,
       account-route.ts,
       account.ts,
@@ -21,10 +22,11 @@ public:
   testing: [testing/read-sign-in-mail.ts]
 owns_tables:
   - session.feedback
+  - session.feedback_change
   - session.account
   - session.access
   - session.code
   - session.sent
   - session.caller_log
 max_public_names: 50
-max_lines: 1290
+max_lines: 1490

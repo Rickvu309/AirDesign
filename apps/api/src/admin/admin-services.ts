@@ -1,6 +1,7 @@
 import type {
   AdminAgentAnswer,
   AdminAgentAsk,
+  AdminLinkedFeedback,
   AdminOverviewAnswer,
   AdminHealthAnswer,
   AdminOverviewServices,
@@ -11,18 +12,20 @@ import type {
   AdminStorageAnswer,
 } from "@airdesign/catalog"
 
-import { accountRows, feedbackRows } from "../account/account-counts.js"
+import { accountRows } from "../account/account-counts.js"
+import { feedbackRows } from "../account/feedback-desk.js"
 import { accountId } from "../signals/signals.js"
 import {
+  adminFeedback,
   adminOverview,
   adminPeople,
   adminPerson,
-  feedbackShown,
+  hiddenTeam,
   isAdmin,
-  shownTo,
   type AdminDeps,
   type AdminDesk,
 } from "./admin-data.js"
+import { feedbackShown } from "./admin-feedback.js"
 import { adminHealth, healthAsks } from "./admin-health.js"
 import {
   githubOverview,
@@ -58,11 +61,18 @@ function personAsks(desk: AdminDesk, email: string): Asks<AdminPersonServices> {
   }
 }
 
-function linksOf(desk: AdminDesk, feedback: Feedback) {
-  return linearLinks(
-    desk,
-    feedback.flatMap((row) => (row.issue === null ? [] : [row.issue])),
+const linksAtOnce = 50
+
+async function linksOf(desk: AdminDesk, feedback: Feedback): Promise<ReadonlyMap<string, string>> {
+  const issues = feedback.flatMap((row) => (row.issue === null ? [] : [row.issue]))
+  const batches = Array.from({ length: Math.ceil(issues.length / linksAtOnce) }, (_, at) =>
+    linearLinks(desk, issues.slice(at * linksAtOnce, (at + 1) * linksAtOnce)),
   )
+  return new Map((await Promise.all(batches)).flatMap((batch) => [...batch]))
+}
+
+async function linkList(desk: AdminDesk, feedback: Feedback) {
+  return { links: [...(await linksOf(desk, feedback))].map(([issue, link]) => ({ issue, link })) }
 }
 
 async function linked<Row extends { issue: string | null }>(desk: AdminDesk, feedback: readonly Row[]) {
@@ -76,11 +86,16 @@ export async function adminService(deps: AdminDeps, viewer: string | undefined, 
   if (ask.view === "health") return healthAsks(desk)[ask.service]()
   if (ask.email !== undefined && (await accountRows(deps.session, ask.email)).length === 0) return "not-found"
   if (ask.service === "storage") return posthogStorage(desk)
+  if (ask.service === "feedback-links") {
+    const page = await adminFeedback(deps, viewer, ask)
+    return page === "not-found" ? page : linkList(desk, [...page.open.items, ...page.handled.items])
+  }
   if (ask.service === "linear") {
-    const kept = shownTo(desk, ask)
-    const sent = await feedbackRows(deps.session, ask.email)
-    const shown = feedbackShown(desk, ask.email === undefined ? sent.filter((row) => kept(row.email)) : sent, 1)
-    return { links: [...(await linksOf(desk, shown))].map(([issue, link]) => ({ issue, link })) }
+    const whose =
+      ask.email === undefined
+        ? { without: hiddenTeam(desk, ask), handled: false, most: 20 }
+        : { email: ask.email, most: 20 }
+    return linkList(desk, feedbackShown(desk, await feedbackRows(deps.session, whose), 1))
   }
   return ask.email === undefined ? overviewAsks(desk, ask)[ask.service]() : personAsks(desk, ask.email)[ask.service]()
 }
@@ -150,6 +165,18 @@ async function wholeStorage(
   return page === "not-found" ? page : { ...page, posthog }
 }
 
+async function wholeFeedback(
+  deps: AdminDeps,
+  desk: AdminDesk,
+  viewer: string | undefined,
+  ask: { readonly hideTeam: boolean },
+): Promise<AdminLinkedFeedback | "not-found"> {
+  const page = await adminFeedback(deps, viewer, ask)
+  if (page === "not-found") return page
+  const [open, handled] = await Promise.all([linked(desk, page.open.items), linked(desk, page.handled.items)])
+  return { ...page, open: { ...page.open, items: open }, handled: { ...page.handled, items: handled } }
+}
+
 export function adminReads(given: Omit<AdminDeps, "desk">, desk: AdminDesk | undefined) {
   return (email: string) => {
     if (!isAdmin(desk, email)) return undefined
@@ -159,10 +186,12 @@ export function adminReads(given: Omit<AdminDeps, "desk">, desk: AdminDesk | und
         ? wholePerson(deps, desk, email, ask)
         : ask.view === "people"
           ? adminPeople(deps, email, ask)
-          : ask.view === "health"
-            ? wholeHealth(deps, desk, email)
-            : ask.view === "storage"
-              ? wholeStorage(deps, desk, email)
-              : wholeOverview(deps, desk, email, ask)
+          : ask.view === "feedback"
+            ? wholeFeedback(deps, desk, email, ask)
+            : ask.view === "health"
+              ? wholeHealth(deps, desk, email)
+              : ask.view === "storage"
+                ? wholeStorage(deps, desk, email)
+                : wholeOverview(deps, desk, email, ask)
   }
 }
