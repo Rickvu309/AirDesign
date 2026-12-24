@@ -8,6 +8,7 @@ import type {
   AdminPersonAnswer,
   AdminPersonServices,
   AdminServiceAsk,
+  AdminStorageAnswer,
 } from "@airdesign/catalog"
 
 import { accountRows, feedbackRows } from "../account/account-counts.js"
@@ -30,9 +31,11 @@ import {
   linearLinks,
   posthogOverview,
   posthogPerson,
+  posthogStorage,
   sentryOverview,
   sentryPerson,
 } from "./admin-sources.js"
+import { adminStorage } from "./admin-storage.js"
 
 type Asks<Services> = { readonly [Name in keyof Omit<Services, "linear">]: () => Promise<Services[Name]> }
 type OverviewAsk = { readonly hideTeam: boolean; readonly days: AdminPeriod }
@@ -72,6 +75,7 @@ export async function adminService(deps: AdminDeps, viewer: string | undefined, 
   if (!isAdmin(desk, viewer)) return "not-found"
   if (ask.view === "health") return healthAsks(desk)[ask.service]()
   if (ask.email !== undefined && (await accountRows(deps.session, ask.email)).length === 0) return "not-found"
+  if (ask.service === "storage") return posthogStorage(desk)
   if (ask.service === "linear") {
     const kept = shownTo(desk, ask)
     const sent = await feedbackRows(deps.session, ask.email)
@@ -137,6 +141,15 @@ async function wholeHealth(
   return { ...page, sentry, posthog, github, intercom, linear }
 }
 
+async function wholeStorage(
+  deps: AdminDeps,
+  desk: AdminDesk,
+  viewer: string | undefined,
+): Promise<AdminStorageAnswer | "not-found"> {
+  const [page, posthog] = await Promise.all([adminStorage(deps, viewer), posthogStorage(desk)])
+  return page === "not-found" ? page : { ...page, posthog }
+}
+
 export function adminReads(given: Omit<AdminDeps, "desk">, desk: AdminDesk | undefined) {
   return (email: string) => {
     if (!isAdmin(desk, email)) return undefined
@@ -148,6 +161,8 @@ export function adminReads(given: Omit<AdminDeps, "desk">, desk: AdminDesk | und
           ? adminPeople(deps, email, ask)
           : ask.view === "health"
             ? wholeHealth(deps, desk, email)
-            : wholeOverview(deps, desk, email, ask)
+            : ask.view === "storage"
+              ? wholeStorage(deps, desk, email)
+              : wholeOverview(deps, desk, email, ask)
   }
 }

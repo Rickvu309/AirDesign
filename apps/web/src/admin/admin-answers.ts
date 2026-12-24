@@ -3,6 +3,7 @@ import { useEffect, useEffectEvent, useState } from "react"
 import type { AdminLoader } from "./admin-load"
 import type { HealthServices } from "./admin-health"
 import type { AdminService, IssueLinks, OverviewServices, PersonServices } from "./admin-services"
+import type { StorageSignals } from "./admin-storage"
 
 type Settled<Data> = { readonly key: string; readonly data: Data | undefined }
 
@@ -97,6 +98,10 @@ export function useHealthServices(load: AdminLoader, shown: boolean): HealthServ
     intercom: served(useAnswer(key, ask("intercom"), false)),
     linear: served(useAnswer(key, ask("linear"), false)),
   }
+}
+
+export function useStorageSignals(load: AdminLoader, ready: boolean): StorageSignals {
+  return served(useAnswer(ready ? "storage" : null, () => load.storageSignals(), true))
 }
 
 export function usePersonServices(

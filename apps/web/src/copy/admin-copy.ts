@@ -125,8 +125,100 @@ export const adminCopy = {
   noCreditHistory: "No credits added yet.",
   spent: "They already spent these credits, so there’s nothing left to take back.",
   entryGone: "This addition is no longer on file. Reload the page to see the current history.",
+  storage: "Storage",
+  team: "team",
+  today: "today",
+  checkingGrowth: "checking earlier readings",
+  growthUnknown: "earlier readings are not available",
+  uploadedFiles: "Uploaded files",
+  eventsMonth: "PostHog events, last 30 days",
+  askingEvents: "asking PostHog",
+  eventsOff: "PostHog isn’t connected",
+  eventsUnknown: "Couldn’t read this from PostHog",
+  databaseParts: "What fills the database",
+  databaseByDay: "Database size by day",
+  editHistory: "Edit history",
+  everythingElse: "Everything else",
+  noReadings: "No earlier reading yet. The server stores one each day, so growth shows from tomorrow.",
+  insideStorage: "Worth watching",
+  pastUndo: "Edits undo can’t reach",
+  pastUndoNote: "Older than undo goes back. Part of the edit history.",
+  picturesInEdits: "Pictures inside edits",
+  picturesNote: "An edit to a layer like this stores its whole picture again.",
+  picturesInLayers: "Pictures inside layers",
+  picturesLayersNote: "Drawn into the layer itself, not uploaded as a file.",
+  unusedFiles: "Uploaded files no layer shows",
+  unusedNote: "Undo may still need them.",
+  mostStored: "Accounts that store most",
+  nothingStored: "No one stores anything yet.",
+  eventsByName: "PostHog events by name",
+  noEvents: "No events in the last 30 days.",
+  storageFailed: "Unable to read storage. The count stops if it takes too long. Try again in a minute.",
   creditFailed: "Unable to change credits. Check your connection and try again.",
 } as const
+
+const tableNames: Readonly<Record<string, string>> = {
+  doom: "Files",
+  doom_edit: adminCopy.editHistory,
+  doom_node: "Layers",
+  media: "List of uploaded files",
+  template: "Templates",
+  account: "Accounts",
+  deck_share: "Shared files",
+  aira_turn: "Aira turns",
+  feedback: "Feedback",
+  oauth_client: "Connected agent apps",
+  oauth_token: "Agent sign-ins",
+}
+
+const counted = new Intl.NumberFormat("en")
+const oneDecimal = new Intl.NumberFormat("en", { maximumFractionDigits: 1 })
+const sizeUnits = ["B", "kB", "MB", "GB", "TB"]
+
+export function adminTable(name: string): string {
+  return tableNames[name.slice(name.indexOf(".") + 1)] ?? name
+}
+
+export function adminCounted(count: number): string {
+  return counted.format(count)
+}
+
+export function adminSize(bytes: number): string {
+  const unit = Math.min(sizeUnits.length - 1, bytes < 1 ? 0 : Math.floor(Math.log10(bytes) / 3))
+  const size = bytes / 1000 ** unit
+  return `${(size < 10 ? oneDecimal : counted).format(size < 10 ? size : Math.round(size))} ${sizeUnits[unit]!}`
+}
+
+export function adminRows(count: number): string {
+  return `${counted.format(count)} ${count === 1 ? "row" : "rows"}`
+}
+
+export function adminStorageRead(at: string, took: number): string {
+  return `Counted ${adminStamp(at)}, in ${oneDecimal.format(Math.max(0.1, took / 1000))} seconds. Counted again after 15 minutes.`
+}
+
+export function adminGrowth(since: { readonly day: string; readonly bytes: number } | null): string {
+  if (since === null) return "no earlier reading yet"
+  const { day, bytes } = since
+  return bytes === 0
+    ? `the same as on ${adminDate(day)}`
+    : `${bytes > 0 ? "+" : "−"}${adminSize(Math.abs(bytes))} since ${adminDate(day)}`
+}
+
+export function adminSizeDay(day: string, size: { readonly database: number; readonly edits: number } | null): string {
+  return size === null
+    ? `${adminDate(day)}: no reading`
+    : `${adminDate(day)}: ${adminSize(size.database)}, of which edit history ${adminSize(size.edits)}`
+}
+
+export function adminFilesNote(files: number): string {
+  return `${counted.format(files)} ${files === 1 ? "file" : "files"}, kept outside the database`
+}
+
+export function adminEventsNote(total: number, free: number, at: string): string {
+  const share = (total / free) * 100
+  return `${share > 0 && share < 0.1 ? "under 0.1" : oneDecimal.format(share)}% of the ${counted.format(free)} free each month, read ${adminWhen(at)}`
+}
 
 type AdminNeedLine =
   | { readonly kind: "feedback"; readonly from: "person" | "agent"; readonly count: number }

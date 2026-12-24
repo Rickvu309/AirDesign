@@ -20,6 +20,9 @@ import {
   sampleServicesUnreachable,
   sampleServicesWaiting,
   sampleDesk,
+  sampleStorage,
+  sampleStorageSignals,
+  sampleStorageSignalsFirst,
 } from "./admin-sample"
 import {
   sampleHealth,
@@ -126,4 +129,28 @@ export const screens = {
   "/screens/s95-31-admin-health-trouble": sample(health(sampleHealthServicesTrouble)),
   "/screens/s95-32-admin-health-waiting": sample(health(sampleHealthServicesWaiting), sampleServicesWaiting),
   "/screens/s95-33-admin-health-off": sample(health(sampleHealthServicesOff), sampleServicesOff),
+  "/screens/s95-20-admin-storage": sample({ view: "storage", storage: sampleStorage, signals: sampleStorageSignals }),
+  "/screens/s95-21-admin-storage-first-day": sample({
+    view: "storage",
+    storage: sampleStorage,
+    signals: sampleStorageSignalsFirst,
+  }),
+  "/screens/s95-22-admin-storage-unreachable": sample({
+    view: "storage",
+    storage: sampleStorage,
+    signals: {
+      source: { state: "unreachable", reason: "down", worked: "2026-12-22T21:10:00Z" },
+      again: () => undefined,
+    },
+  }),
+  "/screens/s95-23-admin-storage-failed": sample({
+    view: "storage",
+    storage: "failed",
+    signals: sampleStorageSignals,
+  }),
+  "/screens/s95-24-admin-storage-waiting": sample({
+    view: "storage",
+    storage: sampleStorage,
+    signals: { source: { state: "waiting" }, again: () => undefined },
+  }),
 }

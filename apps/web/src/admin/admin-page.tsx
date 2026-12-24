@@ -1,6 +1,12 @@
 import { useEffect, useState, type ReactNode } from "react"
 import { useAccountProfile } from "@/account/account-profile"
-import { useAnswer, useHealthServices, useOverviewServices, usePersonServices } from "./admin-answers"
+import {
+  useAnswer,
+  useHealthServices,
+  useOverviewServices,
+  usePersonServices,
+  useStorageSignals,
+} from "./admin-answers"
 import { adminLoader, type AdminLoader } from "./admin-load"
 import { adminRoute } from "./admin-nav"
 import { adminPeriodAddress, readAdminPeriod } from "./admin-period"
@@ -42,9 +48,12 @@ export function AdminPage({
     navigate(next)
     if (next === path && periodAddress !== null) window.history.replaceState(null, "", periodAddress)
   }
+  const onStorage = route?.view === "storage"
+  const storage = useAnswer(onStorage ? "storage" : null, () => load.storage(), true)
+  const storageSignals = useStorageSignals(load, onStorage && services.posthog.source.state !== "waiting")
   if (route === undefined) return notFound
-  const asked = { overview, people, person, health }[route.view]
-  if ([overview, people, person, health].every((answer) => answer.last === undefined))
+  const asked = { overview, people, person, health, storage }[route.view]
+  if ([overview, people, person, health, storage].every((answer) => answer.last === undefined))
     return overview.state === "loading" || asked.state === "loading" ? null : notFound
   const page: AdminPageData =
     route.view === "overview"
@@ -53,7 +62,9 @@ export function AdminPage({
         ? { view: "people", people: people.state }
         : route.view === "health"
           ? { view: "health", health: health.state, services: healthServices }
-          : { view: "person", person: person.state, services: personServices }
+          : route.view === "storage"
+            ? { view: "storage", storage: storage.state, signals: storageSignals }
+            : { view: "person", person: person.state, services: personServices }
   return (
     <AdminView
       people={overview.last?.people}

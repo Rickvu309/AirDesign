@@ -34,7 +34,8 @@ vi.stubGlobal(
 const { createRoot } = await import("react-dom/client")
 const { AdminPage } = await import("../admin-page")
 const { NotFoundPage } = await import("@/decks/not-found-page")
-const { sampleCreditHistory, samplePersonServices, sampleServices } = await import("../admin-sample")
+const { sampleCreditHistory, samplePersonServices, sampleServices, sampleStorage, sampleStorageSignals } =
+  await import("../admin-sample")
 const { sampleHealth, sampleHealthServices } = await import("../admin-health-sample")
 
 const host = window.document.querySelector("div")!
@@ -98,6 +99,14 @@ export function loader(
     healthService: async (service) => {
       asked.push(`health ${service}`)
       return overview && (healthServices[service].source as never)
+    },
+    storage: async () => {
+      asked.push("storage")
+      return overview && sampleStorage
+    },
+    storageSignals: async () => {
+      asked.push("storage signals")
+      return overview && (sampleStorageSignals.source as never)
     },
     service: async (service, hideTeam, days) => {
       asked.push(`${service} ${String(hideTeam)} ${String(days)}`)

@@ -47,6 +47,7 @@ export type AdminOptions = {
   readonly allowance?: number | undefined
   readonly fetch?: AdminFetch
   readonly wait?: number
+  readonly countWait?: number
 }
 
 export type AdminDesk = SourceDesk & {
@@ -56,6 +57,7 @@ export type AdminDesk = SourceDesk & {
   readonly allowance: number
   readonly commit: string | undefined
   readonly started: number
+  readonly countWait: number
 }
 
 export type AdminDeps = {
@@ -95,6 +97,7 @@ export function openAdminDesk(
     allowance: cap !== undefined && Number.isFinite(cap) && cap >= 0 ? Math.floor(cap) : allowance,
     commit: knownCommit(commit),
     started: now(),
+    countWait: options.countWait ?? 5_000,
   }
 }
 

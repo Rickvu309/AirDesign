@@ -3,6 +3,7 @@ import { adminHealthServices, type AdminHealthAnswer, type AdminHealthServices }
 import { adminDataPaths } from "./admin-paths.js"
 import { adminDefaultPeriod, adminPeriods, type AdminPeriod } from "./admin-period.js"
 import { adminServiceShapes, type AdminOverview, type AdminPeople, type AdminPersonView } from "./admin-routes.js"
+import type { AdminStorageAnswer } from "./admin-storage.js"
 import { emailInput, fieldRefusal } from "./wire.js"
 
 type Shapes = ReturnType<typeof adminServiceShapes>
@@ -15,13 +16,19 @@ type Linked<Page extends { feedback: { issue: string | null }[] }, Services> = O
   }
 export type AdminOverviewAnswer = Linked<AdminOverview, AdminOverviewServices>
 export type AdminPersonAnswer = Linked<AdminPersonView, AdminPersonServices>
-export type AdminAgentAnswer = AdminOverviewAnswer | AdminPeople | AdminPersonAnswer | AdminHealthAnswer
+export type AdminAgentAnswer =
+  | AdminOverviewAnswer
+  | AdminPeople
+  | AdminPersonAnswer
+  | AdminHealthAnswer
+  | AdminStorageAnswer
 
 export type AdminServiceAsk =
   | { readonly view: "health"; readonly service: keyof AdminHealthServices }
   | ({ readonly view?: undefined; readonly hideTeam: boolean } & (
       | { readonly service: keyof AdminOverviewServices; readonly email?: undefined; readonly days: AdminPeriod }
       | { readonly service: keyof AdminPersonServices; readonly email: string }
+      | { readonly service: "storage"; readonly email?: undefined }
     ))
 
 function build() {
@@ -34,6 +41,7 @@ function build() {
     }),
     z.strictObject({ service: z.enum(["sentry", "posthog", "intercom", "linear"]), hideTeam, email: emailInput }),
     z.strictObject({ service: z.enum(adminHealthServices), view: z.literal("health") }),
+    z.strictObject({ service: z.literal("storage"), hideTeam }),
   ])
 }
 
