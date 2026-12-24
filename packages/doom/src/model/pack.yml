@@ -34,7 +34,7 @@ door:
         readDefinitionKey,
         withDefinition,
       ]
-    deck-of.ts: [DeckLook, deckName, deckOf, deckTexts]
+    deck-of.ts: [DeckLook, deckName, deckOf, deckProduct, deckTexts]
     deck-values.ts:
       [
         DeckValues,
@@ -148,7 +148,22 @@ door:
     parent-landing.ts: [ParentFate, parentLanding]
     path-scale.ts: [scalePath]
     picture-crop.ts: [ImageCrop, Natural, coverCrop, cropSides, cropWindow]
-    props.ts: [Bound, NodeType, PropName, Props, WriteKey, accepts, holds, nodeTypes, props, readDeckSize, storedShape]
+    props.ts:
+      [
+        Bound,
+        NodeType,
+        Product,
+        PropName,
+        Props,
+        WriteKey,
+        accepts,
+        holds,
+        nodeTypes,
+        products,
+        props,
+        readDeckSize,
+        storedShape,
+      ]
     read-kit.ts:
       [
         FieldFault,

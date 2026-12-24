@@ -113,7 +113,7 @@ describe("a deck shared by email", () => {
     const later = await stack.signIn(email)
     expect(await open(later, deck)).toMatchObject({ ok: true, role: "can-edit" })
     expect((await stack.post(shareRoutes.shared.path, {}, later)).decks).toEqual([
-      { deck, name: expect.any(String), edited: expect.any(String), role: "can-edit" },
+      { deck, name: expect.any(String), product: "deck", edited: expect.any(String), role: "can-edit" },
     ])
     expect((await stack.post(deckRoutes.list.path, {}, later)).decks).toEqual([])
   })

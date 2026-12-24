@@ -207,6 +207,8 @@ function write(
     if (guarded?.has(id) || (key === "parent" && guarded !== undefined && holdsAny(work, id, guarded)))
       return refuse("person", id, key)
   }
+  if (key === "product" && !work.created.has(id))
+    return { ...refuse("shape", id, key), field: key, expect: { code: "product-fixed" } }
   const cell = cellOf(key)
   const was = doom.revs.get(id)?.get(key)
   if (was !== undefined) {

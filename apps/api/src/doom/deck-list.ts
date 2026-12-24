@@ -1,4 +1,5 @@
 import type { DeckId } from "@airdesign/catalog"
+import type { Product } from "@airdesign/doom"
 
 import type { Sql } from "../platform/pool.js"
 
@@ -8,6 +9,7 @@ type Listed = {
   readonly edited: string
   readonly created: string
   readonly starred: boolean
+  readonly product: Product
   readonly doom: { readonly rev: number }
 }
 
@@ -20,6 +22,7 @@ type ListRow = {
   readonly created: Date
   readonly trashed: Date | null
   readonly starred: boolean
+  readonly product: Product
   readonly rev: number
 }
 
@@ -56,7 +59,7 @@ const expireSql = deletedDoomSql("owner = $1 and trashed < now() - interval '30 
 const deleteSql = deletedDoomSql("owner = $1 and id = any($2::text[]) and trashed is not null")
 
 const listSql = `
-select id, name, edited, created, trashed, starred, rev
+select id, name, edited, created, trashed, starred, product, rev
 from deck.doom
 where owner = $1
 order by edited desc, created desc, id
@@ -84,6 +87,7 @@ function listed(row: ListRow): Listed {
     edited: row.edited.toISOString(),
     created: row.created.toISOString(),
     starred: row.starred,
+    product: row.product,
     doom: { rev: row.rev },
   }
 }

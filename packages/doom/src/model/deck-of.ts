@@ -2,6 +2,7 @@ import { childrenOf, deckNode } from "./doom-walk.js"
 import type { NodeId } from "./ids.js"
 import type { Doom } from "./doom.js"
 import type { DeckValues } from "./deck-values.js"
+import type { Product } from "./props.js"
 import type { Theme } from "./theme.js"
 
 export type DeckLook = {
@@ -21,6 +22,8 @@ export function deckOf(doom: Doom): DeckLook {
     ...(deck.values === undefined ? {} : { values: deck.values }),
   }
 }
+
+export const deckProduct = (doom: Doom): Product => deckNode(doom)?.product ?? "deck"
 
 export const deckName = (doom: Doom): string => deckNode(doom)?.name ?? ""
 

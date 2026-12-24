@@ -345,6 +345,7 @@ export const redactionRules = {
   skipped: "keep",
   theme: themeRule,
   size: "keep",
+  product: "keep",
   nameFollows: "keep",
   language: "keep",
   origin: "drop",
