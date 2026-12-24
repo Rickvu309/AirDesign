@@ -37,7 +37,8 @@ export const adminCopy = {
   live: "live",
   off: "not connected",
   unreachable: "couldn't reach",
-  sentryUnreachable: "Couldn't reach Sentry",
+  checking: "checking",
+  tryAgain: "Try again",
   hideTeam: "Hide team and test accounts",
   open: "Open",
   activePeople: "Active this week",
@@ -232,10 +233,6 @@ export function adminHidden(count: number): string {
   return `${adminCopy.hideTeam} (${count})`
 }
 
-export function adminUnresolved(count: number): string {
-  return `${count} unresolved`
-}
-
 export function adminOpenCount(count: number): string {
   return `${count} open`
 }
@@ -274,6 +271,10 @@ export function adminOff(source: string): { before: string; after: string } {
 
 export function adminUnreachable(source: string): string {
   return `Couldn't reach ${source}. The rest of the page is current.`
+}
+
+export function adminAsking(source: string): string {
+  return `Asking ${source}`
 }
 
 export function adminPeopleCount(count: number): string {

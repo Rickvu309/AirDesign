@@ -1,12 +1,4 @@
-import type {
-  AdminActivity,
-  AdminAgentAnswer,
-  AdminAgentAsk,
-  AdminOverview,
-  AdminPeople,
-  AdminPerson,
-  AdminPersonView,
-} from "@airdesign/catalog"
+import type { AdminActivity, AdminOverview, AdminPeople, AdminPerson, AdminPersonView } from "@airdesign/catalog"
 import { allowance } from "@airdesign/usage"
 
 import { smokeEmail } from "../account/account.js"
@@ -18,19 +10,7 @@ import { adminCredits } from "../usage/credit-grants.js"
 import { spentSince, weekSpends } from "../usage/usage-counts.js"
 import type { Sql } from "../platform/pool.js"
 import type { AdminSettings } from "../platform/start-settings.js"
-import { accountId } from "../signals/signals.js"
-import {
-  githubOverview,
-  intercomOverview,
-  intercomPerson,
-  posthogOverview,
-  posthogPerson,
-  sentryOverview,
-  sentryPerson,
-  type AdminFetch,
-  linearLinks,
-  type SourceDesk,
-} from "./admin-sources.js"
+import { type AdminFetch, type SourceDesk } from "./admin-sources.js"
 import { clipped, needsYou, needWindows } from "./admin-needs.js"
 
 export type AdminOptions = {
@@ -49,7 +29,7 @@ export type AdminDesk = SourceDesk & {
   readonly allowance: number
 }
 
-type AdminDeps = {
+export type AdminDeps = {
   readonly session: Sql
   readonly deck: Sql
   readonly desk: AdminDesk | undefined
@@ -121,23 +101,18 @@ function mostUsed(rows: readonly AgentRow[]): string[] {
     .map(([name]) => name.slice(0, 120))
 }
 
-async function feedbackShown(
-  desk: SourceDesk,
-  sent: readonly FeedbackRow[],
-  most: number,
-): Promise<AdminOverview["feedback"]> {
-  const rows = sent.slice(0, 20)
-  const links = await linearLinks(
-    desk,
-    rows.flatMap((row) => (row.linear_issue === null ? [] : [row.linear_issue])),
-  )
-  return rows.map((row) => ({
+export function feedbackShown(desk: SourceDesk, sent: readonly FeedbackRow[], most: number): AdminOverview["feedback"] {
+  return sent.slice(0, 20).map((row) => ({
     at: row.at.toISOString(),
     email: row.email,
     words: clipped(row.text, most),
     from: row.sender,
-    link: row.linear_issue === null ? null : (links.get(row.linear_issue) ?? null),
+    issue: desk.settings.linear === undefined ? null : row.linear_issue,
   }))
+}
+
+export function shownTo(desk: AdminDesk, ask: AdminAsk) {
+  return (email: string) => !ask.hideTeam || !desk.team.has(email.toLowerCase())
 }
 
 async function decksBy(db: Sql, monday: number, owner?: string): Promise<Map<string, DeckTotals>> {
@@ -191,41 +166,21 @@ export async function adminOverview(
   const month = monthStart(now)
   const first = monday - (shownWeeks - 1) * week
   const team = (email: string) => desk.team.has(email.toLowerCase())
-  const kept = (email: string) => !ask.hideTeam || !team(email)
-  const sent = feedbackRows(deps.session).then((rows) => rows.filter((row) => kept(row.email)))
+  const kept = shownTo(desk, ask)
   const history = new Date(now - needWindows.history)
-  const [
-    all,
-    decks,
-    aira,
-    agents,
-    said,
-    feedback,
-    edited,
-    turnDays,
-    failures,
-    spends,
-    sentry,
-    posthog,
-    github,
-    intercom,
-  ] = await Promise.all([
+  const [all, decks, aira, agents, said, edited, turnDays, failures, spends] = await Promise.all([
     accountRows(deps.session),
     decksBy(deps.deck, monday),
     airaBy(deps.session, month),
     liveAgents(deps.session),
-    sent,
-    sent.then((rows) => feedbackShown(desk, rows, 300)),
+    feedbackRows(deps.session),
     ownerDays(deps.deck, history),
     airaActiveDays(deps.session, history),
     airaFailures(deps.session, new Date(now - needWindows.recent)),
     weekSpends(deps.session, new Date(monday)),
-    sentryOverview(desk),
-    posthogOverview(desk, ask.hideTeam),
-    githubOverview(desk),
-    intercomOverview(desk),
   ])
   const people = all.filter((account) => kept(account.email))
+  const feedback = said.filter((row) => kept(row.email))
   const counted = new Set(people.map((account) => account.email))
   const ownDecks = [...decks.values()].filter((row) => kept(row.owner))
   const grants = agents.filter((row) => kept(row.principal))
@@ -269,7 +224,7 @@ export async function adminOverview(
         lastActive: lastSeen(account, decks.get(account.email), aira.get(account.email)),
         madeDeck: (decks.get(account.email)?.made ?? 0) > 0,
       })),
-      feedback: said,
+      feedback,
       failures,
       spends: spends.map((row) => ({ ...row, spent: count(row.spent) })),
       activeDays: daysBy([
@@ -277,11 +232,7 @@ export async function adminOverview(
         ...turnDays.map((row) => ({ who: row.email, day: row.day })),
       ]),
     }),
-    feedback,
-    sentry,
-    posthog,
-    github,
-    intercom,
+    feedback: feedbackShown(desk, feedback, 300),
   }
 }
 
@@ -355,17 +306,14 @@ export async function adminPerson(
     new Date(now).getUTCMonth(),
     new Date(now).getUTCDate() - (activityDays - 1),
   )
-  const [decks, aira, agents, feedback, credits, ledger, days, sentry, posthog, intercom] = await Promise.all([
+  const [decks, aira, agents, feedback, credits, ledger, days] = await Promise.all([
     decksBy(deps.deck, monday, email),
     airaBy(deps.session, monthStart(now), email),
     liveAgents(deps.session, email),
-    feedbackRows(deps.session, email).then((rows) => feedbackShown(desk, rows, 4_000)),
+    feedbackRows(deps.session, email),
     adminCredits(deps.session, email),
     spentSince(deps.session, email, new Date(monday)),
     activity(deps, email, since),
-    sentryPerson(desk, email),
-    posthogPerson(desk, desk.userSecret === undefined ? undefined : accountId(desk.userSecret, email)),
-    intercomPerson(desk, email),
   ])
   return {
     person: personRow(
@@ -383,23 +331,6 @@ export async function adminPerson(
     },
     agents: agents.slice(0, 20).map((row) => ({ name: row.name.slice(0, 120), connected: when(row.connected) })),
     activity: days,
-    feedback,
-    sentry,
-    posthog,
-    intercom,
+    feedback: feedbackShown(desk, feedback, 4_000),
   }
-}
-
-function adminAnswer(
-  deps: AdminDeps,
-  viewer: string | undefined,
-  ask: AdminAgentAsk,
-): Promise<AdminAgentAnswer | "not-found"> {
-  if (ask.view === "person") return adminPerson(deps, viewer, ask)
-  return ask.view === "people" ? adminPeople(deps, viewer, ask) : adminOverview(deps, viewer, ask)
-}
-
-export function adminReads(deps: Omit<AdminDeps, "desk">, desk: AdminDesk | undefined) {
-  return (email: string) =>
-    isAdmin(desk, email) ? (ask: AdminAgentAsk) => adminAnswer({ ...deps, desk }, email, ask) : undefined
 }

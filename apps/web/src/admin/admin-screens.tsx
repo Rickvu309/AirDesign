@@ -1,4 +1,3 @@
-import type { AdminOverview } from "@airdesign/catalog"
 import { useEffect, useState } from "react"
 import { toast } from "@/components/ui/toast"
 import { AddCreditsDialog } from "./admin-add-credits"
@@ -6,37 +5,48 @@ import { showAdded } from "./admin-credits"
 import {
   sampleOverview,
   sampleOverviewEmpty,
-  sampleOverviewOff,
-  sampleOverviewUnreachable,
   samplePeople,
   samplePerson,
   samplePersonCredited,
   samplePersonQuiet,
+  samplePersonServices,
+  samplePersonServicesQuiet,
+  sampleServices,
+  sampleServicesEmpty,
+  sampleServicesOff,
+  sampleServicesUnreachable,
+  sampleServicesWaiting,
   sampleDesk,
 } from "./admin-sample"
 import { AdminView, type AdminPageData } from "./admin-page"
 
 const viewer = "Ana Ruiz"
 
-function sample(overview: AdminOverview, page: AdminPageData, desk = sampleDesk) {
+function sample(page: AdminPageData, services = sampleServices, people = sampleOverview.people) {
   return function AdminScreen() {
     const [hideTeam, setHideTeam] = useState(true)
     return (
       <AdminView
-        overview={overview}
+        people={people}
+        services={services}
+        again={() => undefined}
         page={page}
         viewer={viewer}
         hideTeam={hideTeam}
         onHideTeam={setHideTeam}
         navigate={() => undefined}
-        desk={desk}
+        desk={sampleDesk}
       />
     )
   }
 }
 
-const PersonCredited = sample(sampleOverview, { view: "person", person: samplePersonCredited })
-const PersonBare = sample(sampleOverview, { view: "person", person: samplePerson })
+const PersonCredited = sample({
+  view: "person",
+  person: samplePersonCredited,
+  services: samplePersonServices,
+})
+const PersonBare = sample({ view: "person", person: samplePerson, services: samplePersonServices })
 
 function AddCredits() {
   return (
@@ -66,19 +76,34 @@ function CreditsAdded() {
   return <PersonCredited />
 }
 
+const overview: AdminPageData = { view: "overview", overview: sampleOverview }
+
 export const screens = {
-  "/screens/s95-01-admin-overview": sample(sampleOverview, { view: "overview" }),
-  "/screens/s95-02-admin-overview-sources-off": sample(sampleOverviewOff, { view: "overview" }),
-  "/screens/s95-03-admin-overview-unreachable": sample(sampleOverviewUnreachable, { view: "overview" }),
-  "/screens/s95-04-admin-overview-empty": sample(sampleOverviewEmpty, { view: "overview" }),
-  "/screens/s95-05-admin-people": sample(sampleOverview, { view: "people", people: samplePeople }),
-  "/screens/s95-06-admin-people-empty": sample(sampleOverviewEmpty, {
-    view: "people",
-    people: { people: [], hidden: 0 },
+  "/screens/s95-01-admin-overview": sample(overview),
+  "/screens/s95-02-admin-overview-sources-off": sample(overview, sampleServicesOff),
+  "/screens/s95-03-admin-overview-unreachable": sample(overview, sampleServicesUnreachable),
+  "/screens/s95-04-admin-overview-empty": sample(
+    { view: "overview", overview: sampleOverviewEmpty },
+    sampleServicesEmpty,
+    0,
+  ),
+  "/screens/s95-05-admin-people": sample({ view: "people", people: samplePeople }),
+  "/screens/s95-06-admin-people-empty": sample(
+    { view: "people", people: { people: [], hidden: 0 } },
+    sampleServicesEmpty,
+    0,
+  ),
+  "/screens/s95-07-admin-person": sample({ view: "person", person: samplePerson, services: samplePersonServices }),
+  "/screens/s95-08-admin-person-quiet": sample(
+    { view: "person", person: samplePersonQuiet, services: samplePersonServicesQuiet },
+    sampleServicesOff,
+  ),
+  "/screens/s95-09-admin-person-loading": sample({
+    view: "person",
+    person: "loading",
+    services: samplePersonServices,
   }),
-  "/screens/s95-07-admin-person": sample(sampleOverview, { view: "person", person: samplePerson }),
-  "/screens/s95-08-admin-person-quiet": sample(sampleOverviewOff, { view: "person", person: samplePersonQuiet }),
-  "/screens/s95-09-admin-person-loading": sample(sampleOverview, { view: "person", person: "loading" }),
   "/screens/s95-10-admin-add-credits": AddCredits,
   "/screens/s95-11-admin-credits-added": CreditsAdded,
+  "/screens/s95-12-admin-overview-waiting": sample(overview, sampleServicesWaiting),
 }

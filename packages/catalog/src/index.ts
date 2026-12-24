@@ -197,13 +197,10 @@ export {
 export {
   adminRoutes,
   adminSources,
-  readAdminAsk,
   readAdminOverview,
   readAdminPeople,
   readAdminPerson,
-  readAdminPersonAsk,
   type AdminActivity,
-  type AdminAgentAnswer,
   type AdminConversations,
   type AdminNeed,
   type AdminOverview,
@@ -217,6 +214,17 @@ export {
   type AdminShipping,
   type AdminSource,
 } from "./admin-routes.js"
+export {
+  adminServiceRoute,
+  readOverviewService,
+  readPersonService,
+  type AdminAgentAnswer,
+  type AdminOverviewAnswer,
+  type AdminOverviewServices,
+  type AdminPersonAnswer,
+  type AdminPersonServices,
+  type AdminServiceAsk,
+} from "./admin-service.js"
 export { adminPaths } from "./admin-paths.js"
 export {
   adminCreditRoutes,

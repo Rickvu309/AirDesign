@@ -1,20 +1,19 @@
-import type { AdminSource } from "@airdesign/catalog"
 import { ArrowUpRight } from "lucide-react"
 import type { ReactNode } from "react"
 import { Switch } from "@/components/ui/switch"
-import { adminCopy, adminHidden, adminOff, adminUnreachable } from "@/copy/admin-copy"
+import { adminCopy, adminHidden } from "@/copy/admin-copy"
 import { cn } from "@/lib/class-names"
 import { adminText } from "./admin-nav"
 
 export function AdminTag({ children }: { children: ReactNode }) {
   return (
-    <span className="rounded-[var(--shape-segment)] bg-muted px-1.5 py-0.5 text-[length:var(--type-caption)] leading-4 text-quiet">
+    <span className="rounded-[var(--shape-segment)] bg-muted px-1.5 py-0.5 text-[length:var(--type-caption)] leading-4 whitespace-nowrap text-quiet">
       {children}
     </span>
   )
 }
 
-export function AdminLink({ href, children }: { href: string; children: ReactNode }) {
+export function AdminLink({ href, children }: { href: string | undefined; children: ReactNode }) {
   return (
     <a
       href={href}
@@ -34,6 +33,7 @@ export function AdminPanel({
   tag,
   link,
   action,
+  steady = false,
   className,
   children,
 }: {
@@ -42,17 +42,25 @@ export function AdminPanel({
   tag: string
   link?: string | undefined
   action?: ReactNode
+  steady?: boolean
   className?: string
   children: ReactNode
 }) {
   return (
     <section className={cn("min-w-0 rounded-[var(--shape-card)] border border-line bg-background p-5", className)}>
       <header className="mb-3 flex items-center gap-2">
-        <h2 className="text-[length:var(--type-section)] leading-5 font-semibold text-foreground">{title}</h2>
+        <h2
+          className={cn(
+            "min-w-0 text-[length:var(--type-section)] leading-5 font-semibold text-foreground",
+            steady && "truncate",
+          )}
+        >
+          {title}
+        </h2>
         {count === undefined ? null : <AdminTag>{count}</AdminTag>}
         <div className="ms-auto flex items-center gap-2">
-          <AdminTag>{tag}</AdminTag>
           {link === undefined ? null : <AdminLink href={link}>{adminCopy.open}</AdminLink>}
+          <AdminTag>{tag}</AdminTag>
           {action}
         </div>
       </header>
@@ -63,39 +71,6 @@ export function AdminPanel({
 
 export function AdminQuiet({ children }: { children: ReactNode }) {
   return <p className={adminText.dense}>{children}</p>
-}
-
-export function AdminSourceBody<Data>({
-  name,
-  source,
-  children,
-}: {
-  name: string
-  source: AdminSource<Data>
-  children: (data: Data) => ReactNode
-}) {
-  if (source.state === "live") return children(source.data)
-  if (source.state === "unreachable")
-    return (
-      <p role="status" className={adminText.dense}>
-        {adminUnreachable(name)}
-      </p>
-    )
-  const words = adminOff(name)
-  return (
-    <p className={cn(adminText.dense, "rounded-lg border border-dashed border-line p-3 leading-5")}>
-      {words.before}{" "}
-      {source.settings.map((setting, index) => (
-        <span key={setting}>
-          {index > 0 ? " and " : null}
-          <code className="rounded-[var(--shape-swatch)] bg-muted px-1 font-mono text-[length:var(--type-caption)] text-foreground">
-            {setting}
-          </code>
-        </span>
-      ))}{" "}
-      {words.after}
-    </p>
-  )
 }
 
 export function AdminTile({ label, value, note }: { label: string; value: ReactNode; note?: ReactNode }) {

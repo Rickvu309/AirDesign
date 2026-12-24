@@ -1,7 +1,7 @@
-import { adminCreditRoutes, adminRoutes } from "@airdesign/catalog"
+import { adminCreditRoutes, adminRoutes, adminServiceRoute } from "@airdesign/catalog"
 import { describe, expect, it } from "vitest"
 import { adminLoader } from "./admin-load"
-import { sampleCreditHistory, sampleOverview, samplePeople, samplePerson } from "./admin-sample"
+import { sampleCreditHistory, sampleOverview, samplePeople, samplePerson, sampleServices } from "./admin-sample"
 
 function answering(body: unknown, status = 200) {
   const sent: { path: string; body: unknown; method: string | undefined }[] = []
@@ -24,6 +24,18 @@ describe("admin requests", () => {
       { path: adminRoutes.overview.path, body: { hideTeam: true }, method: "POST" },
       { path: adminRoutes.people.path, body: { hideTeam: false }, method: "POST" },
       { path: adminRoutes.person.path, body: { hideTeam: true, email: "ana@example.com" }, method: "POST" },
+    ])
+  })
+  it("asks one service at a time and refuses another service's answer", async () => {
+    const sentry = sampleServices.sentry.source
+    const { sent, load } = answering(sentry)
+    expect(await load.service("sentry", true)).toEqual(sentry)
+    expect(await load.personService("sentry", true, "ana@example.com")).toEqual(sentry)
+    expect(await load.service("github", true)).toBeUndefined()
+    expect(sent.map(({ path, body }) => [path, body])).toEqual([
+      [adminServiceRoute.path, { service: "sentry", hideTeam: true }],
+      [adminServiceRoute.path, { service: "sentry", hideTeam: true, email: "ana@example.com" }],
+      [adminServiceRoute.path, { service: "github", hideTeam: true }],
     ])
   })
   it("answers nothing for a refusal, a missing page, a malformed answer or a lost connection", async () => {

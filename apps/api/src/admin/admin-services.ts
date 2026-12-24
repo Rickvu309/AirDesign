@@ -1,0 +1,129 @@
+import type {
+  AdminAgentAnswer,
+  AdminAgentAsk,
+  AdminOverviewAnswer,
+  AdminOverviewServices,
+  AdminPersonAnswer,
+  AdminPersonServices,
+  AdminServiceAsk,
+} from "@airdesign/catalog"
+
+import { accountRows, feedbackRows } from "../account/account-counts.js"
+import { accountId } from "../signals/signals.js"
+import {
+  adminOverview,
+  adminPeople,
+  adminPerson,
+  feedbackShown,
+  isAdmin,
+  shownTo,
+  type AdminDeps,
+  type AdminDesk,
+} from "./admin-data.js"
+import {
+  githubOverview,
+  intercomOverview,
+  intercomPerson,
+  linearLinks,
+  posthogOverview,
+  posthogPerson,
+  sentryOverview,
+  sentryPerson,
+} from "./admin-sources.js"
+
+type Asks<Services> = { readonly [Name in keyof Omit<Services, "linear">]: () => Promise<Services[Name]> }
+type Feedback = readonly { readonly issue: string | null }[]
+
+function overviewAsks(desk: AdminDesk, hideTeam: boolean): Asks<AdminOverviewServices> {
+  return {
+    sentry: () => sentryOverview(desk),
+    posthog: () => posthogOverview(desk, hideTeam),
+    github: () => githubOverview(desk),
+    intercom: () => intercomOverview(desk),
+  }
+}
+
+function personAsks(desk: AdminDesk, email: string): Asks<AdminPersonServices> {
+  return {
+    sentry: () => sentryPerson(desk, email),
+    posthog: () => posthogPerson(desk, desk.userSecret === undefined ? undefined : accountId(desk.userSecret, email)),
+    intercom: () => intercomPerson(desk, email),
+  }
+}
+
+function linksOf(desk: AdminDesk, feedback: Feedback) {
+  return linearLinks(
+    desk,
+    feedback.flatMap((row) => (row.issue === null ? [] : [row.issue])),
+  )
+}
+
+async function linked<Row extends { issue: string | null }>(desk: AdminDesk, feedback: readonly Row[]) {
+  const links = await linksOf(desk, feedback)
+  return feedback.map(({ issue, ...row }) => ({ ...row, link: issue === null ? null : (links.get(issue) ?? null) }))
+}
+
+export async function adminService(deps: AdminDeps, viewer: string | undefined, ask: AdminServiceAsk) {
+  const desk = deps.desk
+  if (!isAdmin(desk, viewer)) return "not-found"
+  if (ask.email !== undefined && (await accountRows(deps.session, ask.email)).length === 0) return "not-found"
+  if (ask.service === "linear") {
+    const kept = shownTo(desk, ask)
+    const sent = await feedbackRows(deps.session, ask.email)
+    const shown = feedbackShown(desk, ask.email === undefined ? sent.filter((row) => kept(row.email)) : sent, 1)
+    return { links: [...(await linksOf(desk, shown))].map(([issue, link]) => ({ issue, link })) }
+  }
+  return ask.email === undefined
+    ? overviewAsks(desk, ask.hideTeam)[ask.service]()
+    : personAsks(desk, ask.email)[ask.service]()
+}
+
+async function wholeOverview(
+  deps: AdminDeps,
+  desk: AdminDesk,
+  viewer: string | undefined,
+  hideTeam: boolean,
+): Promise<AdminOverviewAnswer | "not-found"> {
+  const page = await adminOverview(deps, viewer, { hideTeam })
+  if (page === "not-found") return page
+  const asks = overviewAsks(desk, hideTeam)
+  const [feedback, sentry, posthog, github, intercom] = await Promise.all([
+    linked(desk, page.feedback),
+    asks.sentry(),
+    asks.posthog(),
+    asks.github(),
+    asks.intercom(),
+  ])
+  return { ...page, feedback, sentry, posthog, github, intercom }
+}
+
+async function wholePerson(
+  deps: AdminDeps,
+  desk: AdminDesk,
+  viewer: string | undefined,
+  ask: { readonly hideTeam: boolean; readonly email: string },
+): Promise<AdminPersonAnswer | "not-found"> {
+  const page = await adminPerson(deps, viewer, ask)
+  if (page === "not-found") return page
+  const asks = personAsks(desk, page.person.email)
+  const [feedback, sentry, posthog, intercom] = await Promise.all([
+    linked(desk, page.feedback),
+    asks.sentry(),
+    asks.posthog(),
+    asks.intercom(),
+  ])
+  return { ...page, feedback, sentry, posthog, intercom }
+}
+
+export function adminReads(given: Omit<AdminDeps, "desk">, desk: AdminDesk | undefined) {
+  return (email: string) => {
+    if (!isAdmin(desk, email)) return undefined
+    const deps = { ...given, desk }
+    return (ask: AdminAgentAsk): Promise<AdminAgentAnswer | "not-found"> =>
+      ask.view === "person"
+        ? wholePerson(deps, desk, email, ask)
+        : ask.view === "people"
+          ? adminPeople(deps, email, ask)
+          : wholeOverview(deps, desk, email, ask.hideTeam)
+  }
+}

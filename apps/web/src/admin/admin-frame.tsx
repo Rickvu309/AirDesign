@@ -1,4 +1,4 @@
-import { adminPaths, adminSources, type AdminOverview } from "@airdesign/catalog"
+import { adminPaths, adminSources } from "@airdesign/catalog"
 import { LayoutGrid, Users } from "lucide-react"
 import type { ReactNode } from "react"
 import { AirdesignMark } from "@/components/ui/airdesign-mark"
@@ -6,29 +6,34 @@ import { adminCopy } from "@/copy/admin-copy"
 import { cn } from "@/lib/class-names"
 import { followLink, type AdminNavigate } from "./admin-nav"
 import { AdminAvatar } from "./admin-parts"
+import type { OverviewServices } from "./admin-services"
 
-type SourceState = "live" | "off" | "unreachable"
+type SourceState = "live" | "off" | "unreachable" | "waiting"
 
 const stateWords: Record<SourceState, string> = {
   live: adminCopy.live,
   off: adminCopy.off,
   unreachable: adminCopy.unreachable,
+  waiting: adminCopy.checking,
 }
 
 const stateDot: Record<SourceState, string> = {
   live: "bg-positive",
   off: "border border-faint",
   unreachable: "bg-negative",
+  waiting: "bg-faint/50",
 }
 
 export function AdminFrame({
-  overview,
+  people,
+  services,
   viewer,
   active,
   navigate,
   children,
 }: {
-  overview: AdminOverview
+  people: number | undefined
+  services: OverviewServices
   viewer: string | null
   active: "overview" | "people"
   navigate: AdminNavigate
@@ -37,11 +42,11 @@ export function AdminFrame({
   const follow = followLink(navigate)
   const sources: { name: string; state: SourceState }[] = [
     { name: adminCopy.database, state: "live" },
-    ...adminSources.map((source) => ({ name: adminCopy.sourceNames[source], state: overview[source].state })),
+    ...adminSources.map((source) => ({ name: adminCopy.sourceNames[source], state: services[source].source.state })),
   ]
   const nav = [
     { id: "overview", href: adminPaths.overview, label: adminCopy.overview, icon: LayoutGrid, count: undefined },
-    { id: "people", href: adminPaths.people, label: adminCopy.people, icon: Users, count: overview.people },
+    { id: "people", href: adminPaths.people, label: adminCopy.people, icon: Users, count: people },
   ] as const
   return (
     <div className="flex min-h-dvh bg-canvas max-md:flex-col">

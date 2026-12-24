@@ -1,0 +1,96 @@
+import type { AdminOverviewServices, AdminPersonServices } from "@airdesign/catalog"
+import { useEffect, useEffectEvent, useState } from "react"
+import type { AdminLoader } from "./admin-load"
+import type { AdminService, IssueLinks, OverviewServices, PersonServices } from "./admin-services"
+
+type Settled<Data> = { readonly key: string; readonly data: Data | undefined }
+
+export type Answer<Data> = {
+  readonly state: Data | "loading" | "failed"
+  readonly last: Data | undefined
+  readonly again: () => void
+}
+
+export function useAnswer<Data extends object>(
+  key: string | null,
+  run: () => Promise<Data | undefined>,
+  keepStale: boolean,
+): Answer<Data> {
+  const [turn, setTurn] = useState(0)
+  const [settled, setSettled] = useState<Settled<Data> | null>(null)
+  const [last, setLast] = useState<Data | undefined>(undefined)
+  const ask = useEffectEvent(run)
+  useEffect(() => {
+    if (key === null) return
+    let live = true
+    void ask().then((data) => {
+      if (!live) return
+      setSettled({ key, data })
+      if (data !== undefined) setLast(data)
+    })
+    return () => {
+      live = false
+      setSettled(null)
+    }
+  }, [key, turn])
+  return {
+    state: settled?.key === key ? (settled.data ?? "failed") : ((keepStale ? last : undefined) ?? "loading"),
+    last,
+    again: () => setTurn((past) => past + 1),
+  }
+}
+
+type Source = { readonly state: "live" | "off" | "unreachable" }
+
+function served<Data extends Source>(answer: Answer<Data>): AdminService<Data | { readonly state: "unreachable" }> {
+  const { state, again } = answer
+  const source =
+    state === "loading"
+      ? ({ state: "waiting" } as const)
+      : state === "failed"
+        ? ({ state: "unreachable" } as const)
+        : state
+  return { source, again }
+}
+
+const noLinks: IssueLinks = new Map()
+
+function linked(answer: Answer<AdminOverviewServices["linear"]>): IssueLinks {
+  return typeof answer.state === "string"
+    ? noLinks
+    : new Map(answer.state.links.map(({ issue, link }) => [issue, link]))
+}
+
+type Feedback = readonly { readonly issue: string | null }[] | undefined
+
+function issuesIn(feedback: Feedback): string | null {
+  const issues = (feedback ?? []).flatMap(({ issue }) => (issue === null ? [] : [issue]))
+  return issues.length === 0 ? null : issues.join(" ")
+}
+
+export function useOverviewServices(load: AdminLoader, hideTeam: boolean, feedback: Feedback): OverviewServices {
+  return {
+    sentry: served(useAnswer("sentry", () => load.service("sentry", hideTeam), true)),
+    posthog: served(useAnswer(`posthog ${String(hideTeam)}`, () => load.service("posthog", hideTeam), false)),
+    github: served(useAnswer("github", () => load.service("github", hideTeam), true)),
+    intercom: served(useAnswer("intercom", () => load.service("intercom", hideTeam), true)),
+    links: linked(useAnswer(issuesIn(feedback), () => load.service("linear", hideTeam), true)),
+  }
+}
+
+export function usePersonServices(
+  load: AdminLoader,
+  hideTeam: boolean,
+  email: string | null,
+  feedback: Feedback,
+): PersonServices {
+  function ask<Name extends keyof AdminPersonServices>(name: Name) {
+    return () => load.personService(name, hideTeam, email ?? "")
+  }
+  return {
+    sentry: served(useAnswer(email, ask("sentry"), false)),
+    posthog: served(useAnswer(email, ask("posthog"), false)),
+    intercom: served(useAnswer(email, ask("intercom"), false)),
+    links: linked(useAnswer(email === null ? null : issuesIn(feedback), ask("linear"), true)),
+  }
+}

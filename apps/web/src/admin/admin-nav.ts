@@ -1,4 +1,4 @@
-import { adminPaths, type AdminSource } from "@airdesign/catalog"
+import { adminPaths } from "@airdesign/catalog"
 import type { MouseEvent } from "react"
 
 export type AdminNavigate = (path: string) => void
@@ -31,10 +31,6 @@ export function followLink(navigate: AdminNavigate) {
     event.preventDefault()
     navigate(event.currentTarget.getAttribute("href") ?? adminPaths.overview)
   }
-}
-
-export function sourceLink<Data>(source: AdminSource<Data>): string | undefined {
-  return source.state === "live" ? source.link : undefined
 }
 
 export function displayName(person: { name: string; email: string }): string {
