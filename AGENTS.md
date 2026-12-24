@@ -96,7 +96,7 @@ Most changes need no doc. Agents read the code.
 - A rule a check holds lives in a `<name>.rule.md` beside that check: a `# <rule>` line, then what holds it. `pnpm rules <word>` finds it. A new check brings its own file, so two PRs never edit one list. When a rule changes, rewrite its file; never append a second account.
 - `CHECKS.md` holds only the rules a reviewer holds.
 - Do not write prose that lists fields, files or flows. Anything that can drift will drift, and no check will notice. Put a fact where an agent acts on it: a command's output, a check's message or a `.rule.md`.
-- `docs/glossary.md` defines shared vocabulary; it is not a feature index. `docs/packs.md` is generated. Regenerate it; never edit it by hand.
+- `docs/glossary.md` defines shared vocabulary; it is not a feature index.
 - Fix a repeated mistake with code or a check, not a new line here. Agents skipped the hooks five times in one day while this file forbade it.
 
 ## Plans and the owner
@@ -118,7 +118,7 @@ Most changes need no doc. Agents read the code.
 - `specs/` - TLA+ models. `tests/` - their replays, the browser specs and the journeys.
 - `.agents/skills` - `verify-airdesign` and `show-airdesign`.
 
-`docs/packs.md` draws every pack and its layer. A pack imports another only through what its `pack.yml` makes public, when that pack enforces privacy.
+`pnpm check:boundaries` draws every pack and its layer in `test-results/packs.md`, which is never committed. A pack imports another only through what its `pack.yml` makes public, when that pack enforces privacy.
 
 ## Code taste
 

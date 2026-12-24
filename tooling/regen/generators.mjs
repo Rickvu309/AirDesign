@@ -1,10 +1,9 @@
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { docs, loadWorkspace, runCli } from "ts-packwerk"
+import { runCli } from "ts-packwerk"
 import YAML from "yaml"
 import { worktreeFiles } from "../shared/git-files.mjs"
-import { packsPage } from "../boundaries/packs-check.mjs"
 import { timingRecords, timingRefusals, firstUnitTimings } from "../timings/timings.mjs"
 import { readCeiling, todoCount } from "../boundaries/todo-ceiling.mjs"
 import { unitSecondsFile } from "../test-selection/unit-test-files.mjs"
@@ -100,15 +99,6 @@ const ceilingText = (ctx) => {
   return fs.readFileSync(file, "utf8")
 }
 
-const packsStale = async (ctx) => {
-  ceilingText(ctx)
-  const workspace = await loadWorkspace(ctx.root)
-  if (workspace.problems.length > 0) throw new RegenError(`pack config problem: ${workspace.problems[0]}`)
-  const file = path.join(ctx.root, packsPage)
-  const same = fs.existsSync(file) && fs.readFileSync(file, "utf8") === docs(workspace)
-  return same ? [] : [{ file: packsPage, why: "differs from what the pack.yml files draw" }]
-}
-
 const todoCeilingStale = (ctx) => {
   const ceiling = readCeiling(ceilingText(ctx))
   const count = todoCount(ctx.root)
@@ -169,23 +159,6 @@ const timingStale = (ctx) => {
 }
 
 export const generators = [
-  {
-    name: "packs-page",
-    check: "package-boundaries",
-    writes: [packsPage],
-    whole: [packsPage],
-    inputs: [
-      "**/pack.yml",
-      "**/pack_todo.yml",
-      "packwerk.yml",
-      "apps/*/src/**/*.{ts,tsx}",
-      "packages/*/src/**/*.{ts,tsx}",
-    ],
-    command: ["pnpm", "exec", "ts-packwerk", "docs", "--out", packsPage],
-    safe: true,
-    stale: packsStale,
-    fix: (ctx) => runCommand(ctx, ["pnpm", "exec", "ts-packwerk", "docs", "--out", packsPage]),
-  },
   {
     name: "doors",
     check: "package-boundaries",

@@ -28,7 +28,6 @@ for (const file of [
   "apps/site/src/landing/product-demo/editor-demo-art.html",
   "apps/web/src/editor/revenue-slide-art.ts",
   "apps/site/public/mark.svg",
-  "docs/packs.md",
   "packages/doom/src/index.ts",
 ]) {
   same(`${file} is not written by agents`, authored(file), false)
