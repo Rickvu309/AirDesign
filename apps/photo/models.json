@@ -1,0 +1,20 @@
+[
+  {
+    "file": "ben2.onnx",
+    "from": "https://huggingface.co/PramaLLC/BEN2/resolve/e48a20765fb421d19dcdb0bf3cc61e802ca5ec8f/BEN2_Base.onnx",
+    "bytes": 222932053,
+    "sha256": "22cea62108ff53b7ccc20f7a008bf30494228d84b1687f29ecbe76936a998101"
+  },
+  {
+    "file": "lucida.onnx",
+    "from": "https://huggingface.co/PinkPixel/lucida-onnx/resolve/42f92b377898f217c3c0d58f42613e3c58e9583c/model.onnx",
+    "bytes": 932148927,
+    "sha256": "12a739f1ab50370e113fd200925ca8e03368da782109488b4fa1b81aba5e6321"
+  },
+  {
+    "file": "lama.onnx",
+    "from": "https://huggingface.co/Carve/LaMa-ONNX/resolve/c3c0c9e468934d62e79c329e35d82dd09ff8c444/lama_fp32.onnx",
+    "bytes": 208044816,
+    "sha256": "1faef5301d78db7dda502fe59966957ec4b79dd64e16f03ed96913c7a4eb68d6"
+  }
+]

@@ -16,4 +16,5 @@ blob-report/
 packages/taste/gold/**/*.gold.json.*
 packages/taste/gold/**/*.answers.json.*
 /data/
+apps/photo/models/
 .env

@@ -1,0 +1,170 @@
+import { once } from "node:events"
+import type { AddressInfo } from "node:net"
+import type { Server } from "node:http"
+import { afterEach, expect, test } from "vitest"
+
+import { photoServer, type PhotoServerOptions } from "./photo-server.ts"
+import type { PhotoAsk, PhotoDone } from "./photo-wire.ts"
+
+const servers: Server[] = []
+
+async function serve(options: Partial<PhotoServerOptions> = {}) {
+  const asked: PhotoAsk[] = []
+  const lines: string[] = []
+  const server = photoServer({
+    secret: "right",
+    work: async (ask) => {
+      asked.push(ask)
+      return { png: Buffer.from("a png") }
+    },
+    write: (line) => lines.push(line),
+    now: () => 0,
+    ...options,
+  })
+  servers.push(server)
+  await once(server.listen(0, "127.0.0.1"), "listening")
+  const base = `http://127.0.0.1:${String((server.address() as AddressInfo).port)}`
+  const post = (path: string, body: string | FormData = "picture", secret = "right", signal?: AbortSignal) =>
+    fetch(`${base}${path}`, {
+      method: "POST",
+      body,
+      headers: { "x-photo-secret": secret },
+      ...(signal && { signal }),
+    })
+  return { asked, lines, base, post }
+}
+
+afterEach(() => {
+  for (const server of servers.splice(0)) {
+    server.closeAllConnections()
+    server.close()
+  }
+})
+
+const held = () => {
+  const waiting: ((done: PhotoDone) => void)[] = []
+  const begun: (() => void)[] = []
+  const signals: AbortSignal[] = []
+  const work = (_: PhotoAsk, signal: AbortSignal) =>
+    new Promise<PhotoDone>((resolve) => {
+      waiting.push(resolve)
+      signals.push(signal)
+      begun.shift()?.()
+    })
+  const started = () => new Promise<void>((resolve) => begun.push(resolve))
+  return { waiting, signals, work, started }
+}
+
+test("a cut-out is asked with its subject and box, and answered as a PNG", async () => {
+  const { asked, post } = await serve()
+  const answer = await post("/cut-out?subject=glass&box=0.1,0.2,0.3,0.4")
+  expect([answer.status, answer.headers.get("content-type"), await answer.text()]).toEqual([200, "image/png", "a png"])
+  expect(asked).toEqual([
+    { op: "cut-out", subject: "glass", box: { x: 0.1, y: 0.2, w: 0.3, h: 0.4 }, image: Buffer.from("picture") },
+  ])
+})
+
+test("an erase carries its image and mask", async () => {
+  const { asked, post } = await serve()
+  const form = new FormData()
+  form.set("image", new Blob(["the image"]), "image.jpg")
+  form.set("mask", new Blob(["the mask"]), "mask.png")
+  expect((await post("/erase", form)).status).toBe(200)
+  const [ask] = asked
+  expect(ask?.op === "erase" && [ask.image, ask.mask].map((bytes) => Buffer.from(bytes).toString())).toEqual([
+    "the image",
+    "the mask",
+  ])
+})
+
+test("a wrong or missing secret is refused before any work", async () => {
+  const { asked, base, post } = await serve()
+  expect((await post("/cut-out", "picture", "wrong")).status).toBe(401)
+  expect((await post("/erase", "picture", "")).status).toBe(401)
+  expect((await fetch(`${base}/cut-out`, { method: "POST", body: "picture" })).status).toBe(401)
+  expect(asked).toEqual([])
+})
+
+test.each([
+  "/cut-out?subject=dog",
+  "/cut-out?box=1,2",
+  "/cut-out?box=0,0,,1",
+  "/cut-out?box=0.5,0,0.6,1",
+  "/cut-out?box=0,0,0,1",
+  "/erase",
+])("%s with a body that does not fit is refused as 400", async (path) => {
+  const { asked, post } = await serve()
+  expect((await post(path)).status).toBe(400)
+  expect(asked).toEqual([])
+})
+
+test("a body over the limit is refused as 413, with or without its length named", async () => {
+  const { asked, base, post } = await serve({ bodyBytes: 10 })
+  expect((await post("/cut-out", "x".repeat(11))).status).toBe(413)
+  const unnamed = await fetch(`${base}/cut-out`, {
+    method: "POST",
+    headers: { "x-photo-secret": "right" },
+    body: new Blob(["x".repeat(11)]).stream(),
+    duplex: "half",
+  } as RequestInit)
+  expect(unnamed.status).toBe(413)
+  expect(asked).toEqual([])
+})
+
+test.each([
+  ["subject", 422],
+  ["size", 413],
+  ["picture", 400],
+  ["mask", 400],
+] as const)("work refused for its %s answers %i with a reason in words", async (refusal, status) => {
+  const { post } = await serve({ work: async () => ({ refusal }) })
+  const answer = await post("/cut-out")
+  expect(answer.status).toBe(status)
+  expect(await answer.json()).toEqual({ error: expect.stringMatching(/\w+ .*\.$/) })
+})
+
+test("when every place is taken the next ask gets 429, health still answers, and a place comes free", async () => {
+  const { waiting, work, started } = held()
+  const { base, post } = await serve({ work, places: 2 })
+  const begun = [started(), started()]
+  const first = [post("/cut-out"), post("/cut-out")]
+  await Promise.all(begun)
+  expect((await post("/cut-out")).status).toBe(429)
+  expect(await (await fetch(`${base}/health`)).json()).toEqual({ ok: true })
+  for (const resolve of waiting) resolve({ png: Buffer.from("done") })
+  expect((await Promise.all(first)).map(({ status }) => status)).toEqual([200, 200])
+  const again = started()
+  const next = post("/cut-out")
+  await again
+  waiting.at(-1)?.({ png: Buffer.from("done") })
+  expect((await next).status).toBe(200)
+})
+
+test("an asker who hangs up stops the work", async () => {
+  const { signals, work, started } = held()
+  const { post } = await serve({ work })
+  const left = new AbortController()
+  const begun = started()
+  const answer = post("/cut-out", "picture", "right", left.signal)
+  await begun
+  const [signal] = signals
+  const stopped = new Promise((resolve) => signal?.addEventListener("abort", resolve))
+  left.abort()
+  await expect(answer).rejects.toThrow()
+  await stopped
+  expect(signal?.aborted).toBe(true)
+})
+
+test("the log names the path, the answer and the time, and nothing of the picture or the box", async () => {
+  const { lines, post } = await serve()
+  await (await post("/cut-out?box=0.1,0.2,0.3,0.4", "private")).text()
+  expect(lines).toEqual(["/cut-out 200 0 ms"])
+})
+
+test("a failed job is a 500 that keeps the cause in the log only", async () => {
+  const { lines, post } = await serve({ work: async () => ({ failed: "child ended" }) })
+  const answer = await post("/cut-out")
+  expect(answer.status).toBe(500)
+  expect(await answer.text()).not.toContain("child ended")
+  expect(lines[0]).toBe("/cut-out failed: child ended")
+})

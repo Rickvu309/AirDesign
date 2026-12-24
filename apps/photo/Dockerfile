@@ -1,0 +1,25 @@
+FROM node:24.24.0-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8 AS models
+WORKDIR /models
+COPY apps/photo/fetch-models.mjs apps/photo/models.json ./
+RUN ["node", "fetch-models.mjs", "/models/files"]
+
+FROM node:24.24.0-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8 AS build
+WORKDIR /src
+RUN npm install --global --no-fund --no-audit pnpm@12.10.1
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
+COPY patches patches
+COPY apps/photo apps/photo
+RUN pnpm install --frozen-lockfile --ignore-scripts --filter @airdesign/photo
+RUN pnpm --filter @airdesign/photo build
+RUN pnpm --filter @airdesign/photo deploy --prod --legacy --ignore-scripts --config.allow-unused-patches=true /app/apps/photo
+RUN find /app/apps/photo -path "*/onnxruntime-node/bin/napi-v6/*" -prune ! -path "*/napi-v6/linux" -exec rm -r {} +
+
+FROM node:24.24.0-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
+ENV NODE_ENV=production PHOTO_MODELS=/models
+COPY --from=models /models/files /models
+COPY --from=build /app/apps/photo /app/apps/photo
+USER node
+WORKDIR /app/apps/photo
+EXPOSE 3100
+HEALTHCHECK --interval=5s --timeout=3s --start-period=20s --retries=3 CMD ["node", "-e", "fetch(`http://127.0.0.1:${process.env.PORT || 3100}/health`).then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+CMD ["node", "--enable-source-maps", "dist/start.js"]
