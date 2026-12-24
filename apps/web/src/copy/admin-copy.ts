@@ -76,9 +76,24 @@ export const adminCopy = {
   airaCost: "Aira cost",
   theirAgents: "Their agents",
   beforeDates: "before dates were kept",
-  newestFirst: "newest activity first",
   nobody: "No one has signed up yet.",
   copyEmail: "Copy email",
+  stage: "Stage",
+  stages: { new: "New", active: "Active", quiet: "Quiet", "never-started": "Never started" },
+  stageMeans: {
+    new: "Signed up in the last week",
+    active: "Here in the last 14 days",
+    quiet: "Made a file, then away for 14 days or more",
+    "never-started": "Signed up over a day ago and has no file",
+  },
+  everyone: "All",
+  usesAira: "Uses Aira",
+  hasAgent: "Has an agent",
+  activeDays: "Active days",
+  activeDaysMean: "Days active in the last 30",
+  sortBy: "Sort by",
+  nobodyFits: "No one fits these filters.",
+  clearFilters: "Clear filters",
   copied: "Copied",
   errorsMonth: "Errors, 30 days",
   activity: "Activity",
@@ -269,8 +284,12 @@ export function adminAsking(source: string): string {
   return `Asking ${source}`
 }
 
-export function adminPeopleCount(count: number): string {
-  return `${adminPlural(count, "person", "people")}, ${adminCopy.newestFirst}`
+export function adminPeopleCount(shown: number, all: number): string {
+  return shown === all ? adminPlural(all, "person", "people") : `${shown} of ${adminPlural(all, "person", "people")}`
+}
+
+export function adminCopyEmails(count: number): string {
+  return `Copy ${adminPlural(count, "email")}`
 }
 
 export function adminNoMatch(search: string): string {

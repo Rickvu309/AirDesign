@@ -286,8 +286,10 @@ describe("the admin views", () => {
     expect(read?.people[0]).toEqual({
       email: "bo@example.com",
       name: "Bo",
+      stage: "new",
       signedUp: new Date(monday + day).toISOString(),
       lastActive: new Date(monday + day).toISOString(),
+      activeDays: 2,
       decks: 1,
       slides: 4,
       airaTurns: 2,

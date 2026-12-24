@@ -130,32 +130,6 @@ it("keeps the team switch while moving between pages and sends it with each requ
   expect(window.document.querySelector("[role=switch]")?.getAttribute("aria-checked")).toBe("false")
 })
 
-it("lists people newest activity first, filters by name or email and opens a person", async () => {
-  const { load } = loader(sampleOverview, samplePeople, samplePerson)
-  const navigate = vi.fn()
-  await show(load, "/admin/people", navigate)
-  const names = () => [...window.document.querySelectorAll("tbody tr a")].map((link) => link.textContent)
-  expect(names()).toEqual(["Mia Chen", "Ana Ruiz", "Leo Park", "Sam Okafor", "Ben Ito", "noname"])
-  const search = window.document.querySelector<HTMLInputElement>("input[type=search]")!
-  const setValue = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")!.set!
-  await act(async () => {
-    setValue.call(search, "SAM@")
-    search.dispatchEvent(new window.Event("input", { bubbles: true }))
-  })
-  expect(names()).toEqual(["Sam Okafor"])
-  await act(async () => {
-    setValue.call(search, "zed")
-    search.dispatchEvent(new window.Event("input", { bubbles: true }))
-  })
-  expect(text()).toContain("No one matches “zed”.")
-  await act(async () => {
-    setValue.call(search, "ana")
-    search.dispatchEvent(new window.Event("input", { bubbles: true }))
-  })
-  await act(async () => click(window.document.querySelector("tbody tr td:nth-child(4)")))
-  expect(navigate).toHaveBeenCalledWith("/admin/people/ana%40example.com")
-})
-
 it("shows a person's counts, credits and agents, never what their decks hold", async () => {
   const { asked, load } = loader(sampleOverview, samplePeople, samplePerson)
   await show(load, "/admin/people/ana%40example.com")

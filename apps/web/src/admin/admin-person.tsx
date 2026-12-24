@@ -1,6 +1,4 @@
 import { adminPaths, type AdminActivity, type AdminPersonView } from "@airdesign/catalog"
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import {
   adminActivity,
@@ -19,7 +17,7 @@ import { AdminCreditsPanel } from "./admin-credits"
 import type { AdminCreditDesk } from "./admin-load"
 import { adminRow, adminText, displayName, followLink, type AdminNavigate } from "./admin-nav"
 import { ConversationList, FeedbackList, IssueList } from "./admin-overview"
-import { AdminAvatar, AdminPanel, AdminQuiet, AdminTile } from "./admin-parts"
+import { AdminAvatar, AdminCopy, AdminPanel, AdminQuiet, AdminTile } from "./admin-parts"
 import { AdminServicePanel, type PersonServices } from "./admin-services"
 
 const shownErrors = 2
@@ -29,22 +27,6 @@ function byDay(activity: readonly AdminActivity[]): [string, AdminActivity[]][] 
   const days = new Map<string, AdminActivity[]>()
   for (const line of activity) days.set(line.day, [...(days.get(line.day) ?? []), line])
   return [...days.entries()].sort(([a], [b]) => b.localeCompare(a))
-}
-
-function CopyEmail({ email }: { email: string }) {
-  const [copied, setCopied] = useState(false)
-  return (
-    <Button
-      type="button"
-      variant="outline"
-      size="sm"
-      onClick={() => void navigator.clipboard.writeText(email).then(() => setCopied(true))}
-      onBlur={() => setCopied(false)}
-      onMouseLeave={() => setCopied(false)}
-    >
-      <span aria-live="polite">{copied ? adminCopy.copied : adminCopy.copyEmail}</span>
-    </Button>
-  )
 }
 
 export function AdminPersonPage({
@@ -82,7 +64,7 @@ export function AdminPersonPage({
             {[person.email, adminSignedUp(person.signedUp), adminLastActive(person.lastActive)].join(", ")}
           </p>
         </div>
-        <CopyEmail email={person.email} />
+        <AdminCopy text={person.email} label={adminCopy.copyEmail} />
       </header>
       <div className="grid grid-cols-5 gap-3 max-lg:grid-cols-2">
         <AdminTile label={adminCopy.decks} value={person.decks} />

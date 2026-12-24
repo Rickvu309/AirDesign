@@ -8,8 +8,10 @@ function person(name: string, email: string, fields: Partial<Omit<AdminPerson, "
   return {
     name,
     email,
+    stage: "never-started",
     signedUp: null,
     lastActive: null,
+    activeDays: 0,
     decks: 0,
     slides: 0,
     airaTurns: 0,
@@ -24,8 +26,10 @@ export const samplePeople: AdminPeople = {
   hidden: 4,
   people: [
     person("Ben Ito", "ben@example.com", {
-      signedUp: "2026-12-14T03:00:00Z",
-      lastActive: "2026-12-14T15:44:00Z",
+      stage: "quiet",
+      signedUp: "2026-11-14T03:00:00Z",
+      lastActive: "2026-12-04T15:44:00Z",
+      activeDays: 6,
       decks: 8,
       slides: 45,
       airaTurns: 49,
@@ -33,6 +37,8 @@ export const samplePeople: AdminPeople = {
       agents: ["Claude"],
     }),
     person("Ana Ruiz", "ana@example.com", {
+      stage: "active",
+      activeDays: 17,
       lastActive: "2026-12-22T08:40:00Z",
       decks: 5,
       slides: 42,
@@ -41,6 +47,8 @@ export const samplePeople: AdminPeople = {
       agents: ["Claude Code", "Codex"],
     }),
     person("Mia Chen", "mia@example.com", {
+      stage: "new",
+      activeDays: 2,
       signedUp: "2026-12-22T02:00:00Z",
       lastActive: "2026-12-22T08:50:00Z",
       decks: 2,
@@ -50,6 +58,8 @@ export const samplePeople: AdminPeople = {
     }),
     person("Leo Park", "leo@example.com", { signedUp: "2026-12-21T04:00:00Z", lastActive: "2026-12-21T05:10:00Z" }),
     person("Sam Okafor", "sam@example.com", {
+      stage: "active",
+      activeDays: 9,
       lastActive: "2026-12-17T09:13:00Z",
       decks: 5,
       slides: 53,

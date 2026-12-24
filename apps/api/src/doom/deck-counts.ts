@@ -25,12 +25,12 @@ export async function deckTotals(db: Sql, monday: Date, owner?: string): Promise
   return found.rows
 }
 
-export async function ownerDays(db: Sql, first: Date): Promise<OwnerDay[]> {
+export async function ownerDays(db: Sql, first: Date, owner?: string): Promise<OwnerDay[]> {
   const found = await db.query<OwnerDay>(
     `select distinct d.owner, to_char(e.landed at time zone 'UTC', 'YYYY-MM-DD') as day
      from deck.doom_edit e join deck.doom d on d.id = e.deck
-     where e.landed >= $1`,
-    [first],
+     where e.landed >= $1 and ($2::text is null or d.owner = $2)`,
+    [first, owner ?? null],
   )
   return found.rows
 }
