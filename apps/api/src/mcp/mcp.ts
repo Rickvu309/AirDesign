@@ -5,6 +5,8 @@ import type { DeckHost, Session } from "@airdesign/agent"
 import { createServerHandler, type Origins, serverCard, type ViewHost } from "@airdesign/mcp"
 import { hostHeaderValidation, originValidation, toNodeHandler } from "@modelcontextprotocol/node"
 
+import type { AgentCalls } from "./agent-calls.js"
+
 type McpMount = {
   readonly hosts: readonly string[]
   readonly origins: Origins
@@ -13,6 +15,7 @@ type McpMount = {
   readonly toolCalled?: (tool: string) => (ok: boolean, refusal: string | undefined) => void
   readonly instrument?: (server: unknown) => void
   readonly listenUntil?: AbortSignal | undefined
+  readonly calls?: AgentCalls | undefined
 }
 
 function mcpRequest(req: IncomingMessage, body: Buffer) {
@@ -71,6 +74,7 @@ export async function serveMcp(
   )
   const endListening = (): void => void handler.close()
   mount.listenUntil?.addEventListener("abort", endListening, { once: true })
+  const answered = mount.calls?.follow(session, res)
   let failed = false
   const onerror = (error: Error): void => {
     failed = true
@@ -79,10 +83,14 @@ export async function serveMcp(
   try {
     await toNodeHandler(handler, { maxRequestBodySize: mount.bodyCap, onerror })(mcpRequest(req, body), res)
   } catch (error) {
-    if (!failed) throw error
+    if (!failed) {
+      failed = true
+      throw error
+    }
   } finally {
     mount.listenUntil?.removeEventListener("abort", endListening)
     await handler.close()
+    await answered?.(failed)
   }
 }
 

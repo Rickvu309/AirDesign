@@ -44,6 +44,7 @@ import { DeckScreenshots } from "./doom/deck-screenshots.js"
 import { DeckFollowers } from "./doom/deck-followers.js"
 import type { Accepted, PostRoute, SignedJson } from "./platform/json-route.js"
 import { mcpSession, serveMcp, serveServerCard } from "./mcp/mcp.js"
+import { AgentCalls } from "./mcp/agent-calls.js"
 import { Leaving } from "./platform/leaving.js"
 import { sameSecret } from "./platform/secrets.js"
 import { checkedResource } from "./platform/resource.js"
@@ -85,6 +86,7 @@ type ServedOptions = ApiOptions & {
   readonly fonts: FontSource
   readonly closing: Closing
   readonly leaving: Leaving
+  readonly calls: AgentCalls
   readonly followers: DeckFollowers
   readonly screenshots: DeckScreenshots
   readonly decks: DeckCache
@@ -361,6 +363,7 @@ async function mcpRoute(visit: Visit): Promise<void> {
       instrument: (server) => options.instrumentMcp?.(server, called.email, called.client),
       fail: (error) => answerThrow(visit, name, error),
       listenUntil: listensForChanges(body) ? options.leaving.signal : undefined,
+      calls: called.source === "mcp" ? options.calls : undefined,
     },
     req,
     res,
@@ -470,6 +473,7 @@ export function createApi(given: ApiOptions): Server {
     fonts: given.fonts ?? new FontSource(given.originals),
     closing: given.closing ?? new Closing({ db: given.session, listen: given.listen }),
     leaving: given.leaving ?? new Leaving(),
+    calls: new AgentCalls(given.deck, given.now ?? Date.now),
     followers: new DeckFollowers(given.now ?? Date.now),
     screenshots: new DeckScreenshots(),
     decks: new DeckCache(),

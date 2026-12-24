@@ -11,6 +11,7 @@ const holdNoAccount = [
   "deck.logo_file",
   "deck.logo_find",
   "deck.agent_reach",
+  "deck.agent_call",
 ]
 
 let admin = new Client()
