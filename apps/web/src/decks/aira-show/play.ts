@@ -3,7 +3,7 @@ import { openView, type Parts } from "./view"
 
 const longestFrame = 0.05
 
-export function playShow(parts: Parts) {
+export function playShow(parts: Parts, onEnd: () => void) {
   const { root } = parts
   let ticket = 0
   let time = 0
@@ -14,7 +14,10 @@ export function playShow(parts: Parts) {
     await document.fonts.ready
     if (phase !== "waiting") return
     const view = openView(parts)
-    if (!view) return
+    if (!view) {
+      onEnd()
+      return
+    }
     redraw = () => {
       view.measure()
       view.draw(time)
@@ -28,7 +31,10 @@ export function playShow(parts: Parts) {
       last = now
       view.draw(time)
       if (time < showEnds) ticket = window.requestAnimationFrame(step)
-      else phase = "ended"
+      else {
+        phase = "ended"
+        onEnd()
+      }
     }
     ticket = window.requestAnimationFrame(step)
   }

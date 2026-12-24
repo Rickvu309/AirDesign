@@ -12,6 +12,12 @@
   pointer-events: none;
 }
 
+[data-headline-picture] {
+  position: absolute;
+  bottom: 0;
+  pointer-events: none;
+}
+
 [data-aira-headline] > * {
   transition: opacity 200ms ease-out;
 }
