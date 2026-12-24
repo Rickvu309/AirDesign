@@ -3,7 +3,8 @@ import { fileURLToPath } from "node:url"
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { guide, guides, needs, piece, pieces, problemRules, style, styles, variablesOf } from "./index.js"
+import { guide, guides, piece, pieces, problemRules, style, styles, variablesOf } from "./index.js"
+import { needs } from "./variables/index.js"
 import { pieceFromFile } from "./pieces.js"
 import { testTheme } from "@airdesign/doom/testing"
 

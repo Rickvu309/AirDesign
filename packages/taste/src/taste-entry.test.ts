@@ -2,7 +2,9 @@ import { readdirSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 
 import * as taste from "./index.js"
-import type { Guide, Piece, Style } from "./index.js"
+import type { Guide } from "./guides.js"
+import type { Style } from "./index.js"
+import type { Piece } from "./pieces.js"
 
 describe("the taste entry", () => {
   it("lists with a plural, reads with a singular and looks back with Of, and nothing else", () => {
@@ -50,7 +52,6 @@ describe("the taste entry", () => {
       "modelFormats",
       "modelOf",
       "nearestOf",
-      "needs",
       "newDeckTheme",
       "numbersApart",
       "offeredStyles",

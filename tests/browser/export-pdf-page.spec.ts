@@ -4,7 +4,7 @@ import { PNG } from "pngjs"
 import { exportCopy } from "../../apps/web/src/copy/export-copy"
 import { templateCopy } from "../../apps/web/src/copy/template-copy"
 import { test, type Stack } from "./api-stack"
-import { accent, landNodes, landProps, openPageFile, spot, type Opened } from "./editor-deck"
+import { accent, landNodes, landProps, openPageFile, serveOriginals, spot, type Opened } from "./editor-deck"
 import { dialog, openExport, printTitles, recordPrints } from "./export-pdf-controls"
 import { studioProps } from "./figure-deck"
 import { pick, pictureIds } from "./logo-pictures"
@@ -89,6 +89,7 @@ for (const { format, name, paper } of [
   }) => {
     await page.emulateMedia({ reducedMotion: "reduce" })
     await recordPrints(page)
+    await serveOriginals(page, stack.originals)
     const opened = await openPageFile(page, context, stack, format)
     await pick(page, "jpeg-white-box.jpg")
     await expect.poll(() => pictureIds(page)).toHaveLength(1)
