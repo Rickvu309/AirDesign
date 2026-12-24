@@ -15,6 +15,8 @@ import { type LabelCover, labelCovers } from "./layout-label-covers.js"
 import { connectorStroke, lineLabel, type LayoutStroke, type LineLabel } from "./layout-line-placement.js"
 import { mapRect, type Spin, turn } from "./layout-spins.js"
 import type { ShapeRules } from "./slide-shape.js"
+import { type SafeArea, type SafeInsets, safeAreas, type Drawn } from "./safe-areas.js"
+import { filled, inkOf, painted, paintedArea } from "./layout-paint.js"
 import { judgeKids, type Placed } from "./layout-overlaps.js"
 import { apartFrom, bottom, clipped, contains, crossing, expanded, right, union } from "./layout-rects.js"
 import { spend, type Tally, wasStopped } from "../layout/index.js"
@@ -40,6 +42,7 @@ export type LayoutProblem = { readonly node: NodeId } & (
   | { readonly code: "line-crosses-text"; readonly with: NodeId; readonly part?: "bar" }
   | { readonly code: "rule-crosses-text"; readonly with: NodeId }
   | { readonly code: "off-slide"; readonly past: number; readonly whole: boolean }
+  | Omit<SafeArea, "node">
   | Omit<SmallText, "node">
   | { readonly code: "lone-word"; readonly extra: number }
   | { readonly code: "broken-word"; readonly word: string }
@@ -53,6 +56,8 @@ export type ProblemRules = {
   readonly thinRule?: number
   readonly imageScale?: number
   readonly shape?: ShapeRules
+  readonly loneWordScale?: number
+  readonly safe?: SafeInsets
 }
 
 const spill = 1
@@ -73,6 +78,7 @@ type Slide = {
   readonly strokes: LayoutStroke[]
   readonly areas: Map<string, Rect>
   readonly covers: LabelCover[]
+  readonly drawn: Map<string, Drawn>
   readonly tally: Tally
   readonly everyPair: boolean
   readonly fits: boolean
@@ -83,29 +89,6 @@ const onSlide = (slide: Slide, size: number) => (size * slide.size.h) / slide.ru
 const written = (line: ResolvedLine) => line.runs.some((run) => run.text.trim() !== "")
 
 const wordless = (node: Resolved): boolean => node.text === null || !node.text.lines.some(written)
-
-function inkOf(line: ResolvedLine, x: number, y: number): Rect {
-  const free = Math.max(0, line.w - line.ink)
-  const shift = line.align === "center" ? free / 2 : line.align === "right" ? free : 0
-  const left = line.label === undefined ? x + line.x + shift : x + line.label.x
-  const em = Math.min(line.h, Math.max(...line.runs.map((run) => run.size)))
-  return { x: left, y: y + line.y + (line.h - em) / 2, w: x + line.x + shift + line.ink - left, h: em }
-}
-
-const filled = (node: Resolved) => node.fills.some((paint) => paint.opacity > 0)
-const painted = (node: Resolved) => filled(node) || node.strokes.length > 0
-
-function paintedArea(node: Resolved, box: Rect): readonly Rect[] {
-  const sides = node.stroke?.sides
-  if (filled(node) || sides === undefined) return [box]
-  const { t = 0, r = 0, b = 0, l = 0 } = sides
-  return [
-    { x: box.x, y: box.y, w: box.w, h: t },
-    { x: right(box) - r, y: box.y, w: r, h: box.h },
-    { x: box.x, y: bottom(box) - b, w: box.w, h: b },
-    { x: box.x, y: box.y, w: l, h: box.h },
-  ].filter((strip) => strip.w > 0 && strip.h > 0)
-}
 
 function place(slide: Slide, node: Resolved, x: number, y: number, ancestors: readonly Spin[], faded = 1): Placed {
   const lineCount = node.text?.lines.length ?? 0
@@ -157,6 +140,12 @@ function place(slide: Slide, node: Resolved, x: number, y: number, ancestors: re
       ? union(paintedArea(node, box).map((area) => mapRect(chain, area)))
       : union(laid.flatMap((kid) => (kid.content === null ? kid.inks : [kid.content])))
   const bounds = node.clip ? frame : (union([frame, ...inks, ...laid.map((kid) => kid.bounds)]) ?? frame)
+  if (slide.rules.safe !== undefined && shown) {
+    const kids = node.children.flatMap((kid) => slide.drawn.get(kid.id) ?? [])
+    const paint = line ? [frame] : painted(node) ? paintedArea(node, box).map((area) => mapRect(chain, area)) : []
+    const { clip, mask } = node
+    slide.drawn.set(node.id, { id: node.id, frame, words: ownInk, painted: paint, clip, mask, kids })
+  }
   judgeOwn(slide, node, box, measured)
   judgeHeld(slide, node, box, laid)
   return { node, box, inks, content, bounds }
@@ -258,7 +247,7 @@ export function missingGlyphsIn(doom: Doom, id: NodeId, missing: MissingGlyphs):
 const unread = (slide: Slide, id: string) => missingGlyphsIn(slide.doom, id as NodeId, slide.missing).length > 0
 
 function judgeLoneWords(slide: Slide, id: NodeId, text: Text, lines: readonly ResolvedLine[], width: number): void {
-  const extra = loneWordExtra(slide.measure, slide.theme, text, lines, width)
+  const extra = loneWordExtra(slide.measure, slide.theme, text, lines, width, slide.rules.loneWordScale)
   if (extra !== undefined) slide.found.push({ code: "lone-word", node: id, extra })
 }
 
@@ -367,6 +356,7 @@ export function slideLayoutChecked(
     strokes: [],
     areas: new Map(),
     covers: [],
+    drawn: new Map(),
     tally,
     everyPair,
     fits,
@@ -379,6 +369,10 @@ export function slideLayoutChecked(
       found.push(...labelCovers(slide.covers, slide.areas, found, everyPair))
       judgeStrokes(slide)
       for (const top of tops) judgeEdges(slide, top)
+      if (rules.safe !== undefined) {
+        const drawn = layers.flatMap(({ id }) => slide.drawn.get(id) ?? [])
+        found.push(...safeAreas(drawn, size, rules.safe))
+      }
     }
   } catch (error) {
     if (wasStopped(error)) return { problems: "stopped", work: tally.work }

@@ -30,7 +30,10 @@ export function loneWordExtra(
   text: Text,
   lines: readonly ResolvedLine[],
   width: number,
+  scale = 1,
 ): number | undefined {
+  const step = Math.max(1, Math.round(widenStep * scale))
+  const room = Math.round(breathing * scale)
   const alone = paragraphsEndingAlone(text.chars, lines)
   if (alone.size === 0) return undefined
   const paras = text.chars.split("\n").map((_, at) => ({ ...text.paras[at], wrap: "pretty" as const }))
@@ -39,15 +42,15 @@ export function loneWordExtra(
   if (lone === undefined) return undefined
   const full = measure(text, theme, null).lines.find((line) => paragraphAt(text.chars, line.start) === lone)
   if (full === undefined) return 0
-  const most = Math.max(0, Math.ceil(full.x + full.ink + (text.padding?.r ?? 0) - width)) + breathing
+  const most = Math.max(0, Math.ceil(full.x + full.ink + (text.padding?.r ?? 0) - width)) + room
   const inset = (text.padding?.l ?? 0) + (text.padding?.r ?? 0)
   const clears = (extra: number) => {
     const laid = measure(text, theme, width + extra).lines
     return (
-      laid.every((line) => line.ink <= width + extra - inset - breathing) &&
+      laid.every((line) => line.ink <= width + extra - inset - room) &&
       [...paragraphsEndingAlone(text.chars, laid)].every((paragraph) => paragraph !== lone && alone.has(paragraph))
     )
   }
-  for (let extra = widenStep; extra < most; extra += widenStep) if (clears(extra)) return extra
+  for (let extra = step; extra < most; extra += step) if (clears(extra)) return extra
   return most
 }

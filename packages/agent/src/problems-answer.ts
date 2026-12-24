@@ -8,7 +8,7 @@ import {
   headlineProblems,
   iconProblems,
   lineProblems,
-  problemRules,
+  problemRulesOf,
   soundProblems,
   spareOf,
   staleNumbers,
@@ -59,6 +59,7 @@ const layoutCodes: ReadonlySet<string> = new Set([
   "overlap",
   "off-slide",
   "small-text",
+  "safe-area",
   "broken-word",
   "line-crosses-text",
   "line-behind-box",
@@ -272,7 +273,8 @@ async function checkSlide(
   spent(work - given)
   await turn.give()
   const { limit } = layoutChecked
-  const laid = doom.slideLayoutChecked(fold, slide, layers, measure, problemRules, missing, { limit })
+  const rules = problemRulesOf(look.size)
+  const laid = doom.slideLayoutChecked(fold, slide, layers, measure, rules, missing, { limit })
   spent(laid.work)
   if (laid.problems === "stopped") return dense
   await turn.give()
@@ -281,9 +283,9 @@ async function checkSlide(
   spent(tally.work)
   if (tally.work > tally.limit) return dense
   const shape =
-    problemRules.shape === undefined
+    rules.shape === undefined
       ? undefined
-      : doom.slideShape(fold, slide, layers, { ...problemRules.shape, spare: spareIn(fold) })
+      : doom.slideShape(fold, slide, layers, { ...rules.shape, spare: spareIn(fold) })
   const own = personsOwn(held)
   const band = shape?.band != null && !own ? [shape.band] : []
   const figures = shape === undefined || own ? [] : headlineProblems(fold, slide, layers, shape, look)
@@ -298,7 +300,7 @@ async function checkSlide(
       ...lines,
       ...accentBars(layers, look.theme, look.size).filter(({ certain }) => certain),
     ],
-    pictured: doom.pictureProblems(fold, new Map([[slide, layers]]), pictures.sizes, problemRules, pictures.unread),
+    pictured: doom.pictureProblems(fold, new Map([[slide, layers]]), pictures.sizes, rules, pictures.unread),
     unread: unread(),
     ...(shape === undefined ? {} : { shape }),
   }
@@ -353,8 +355,8 @@ async function scopedAll(fold: doom.Doom, checked: Checked, holds: Holds): Promi
     const layout: Problem[][] = []
     const pictured: Problem[][] = []
     const shapes = each.flatMap(({ shape }) => (shape === undefined ? [] : [shape]))
-    const bands =
-      problemRules.shape === undefined ? new Map() : doom.deckBands([...shapes, ...around], problemRules.shape)
+    const { shape: shaped } = problemRulesOf(doom.deckOf(fold).size)
+    const bands = shaped === undefined ? new Map() : doom.deckBands([...shapes, ...around], shaped)
     for (const check of each) {
       const band = check.shape === undefined ? undefined : bands.get(check.shape.slide)
       const layoutFound =

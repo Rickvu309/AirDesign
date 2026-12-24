@@ -6,9 +6,9 @@ import { textStyleNames, type TextStyleName } from "../model/index.js"
 
 const rules: ProblemRules = { onHeight: 1080, readable: 1 }
 
-function found(title: TreeNode) {
+function found(title: TreeNode, scaled: Partial<ProblemRules> = {}) {
   const grown = doomFromTree({ theme: plainTheme, slides: [{ children: [title] }] })
-  return { ids: grown.ids, problems: layoutProblems(grown.doom, grown.slides, measure, rules) }
+  return { ids: grown.ids, problems: layoutProblems(grown.doom, grown.slides, measure, { ...rules, ...scaled }) }
 }
 
 const wide = (style: TextStyleName, words: number) => ({
@@ -48,5 +48,20 @@ describe("lone words on a paragraph's last line", () => {
   it("leaves alone a paragraph that already wraps its last word with company", () => {
     const pretty = { style: "body" as const, paras: [{ wrap: "pretty" as const }] }
     expect(found(label("headline", "aaaa bbbb cccc", wide("body", 6), pretty)).problems).toEqual([])
+  })
+
+  it.each([
+    ["the room past the whole line", "aaaa bbbb cccc", 58, 82],
+    ["the step that first gives the word company", "aaaa bbbb cccc ddddd eeee", 64, 96],
+  ])("doubles %s at a lone word scale of 2, and takes 1 when none is given", (_, chars, once, twice) => {
+    const headline = label("headline", chars, { box: spot(100, 100, 120, 400) })
+    const extra = (scaled?: Partial<ProblemRules>) => {
+      const { ids, problems } = found(headline, scaled)
+      return problems.map((problem) => ({ ...problem, node: problem.node === ids.headline }))
+    }
+    const named = (px: number) => [{ code: "lone-word", node: true, extra: px }]
+    expect(extra()).toEqual(named(once))
+    expect(extra({ loneWordScale: 1 })).toEqual(extra())
+    expect(extra({ loneWordScale: 2 })).toEqual(named(twice))
   })
 })

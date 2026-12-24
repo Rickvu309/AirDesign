@@ -9,10 +9,10 @@ function layerName(fold: Doom, id: NodeId): string {
   return name === undefined || name === "" ? "a layer" : `${quote(name)}`
 }
 
-type ContentProblem = Exclude<LayoutProblem, { readonly code: "low-contrast" | "small-text" }>
+type ContentProblem = Exclude<LayoutProblem, { readonly code: "low-contrast" | "small-text" | "safe-area" }>
 
 export const causedByContent = (problem: LayoutProblem): problem is ContentProblem =>
-  problem.code !== "low-contrast" && problem.code !== "small-text"
+  problem.code !== "low-contrast" && problem.code !== "small-text" && problem.code !== "safe-area"
 
 export function problemWords(fold: Doom, problem: ContentProblem | LineProblem): string {
   const it = layerName(fold, problem.node)

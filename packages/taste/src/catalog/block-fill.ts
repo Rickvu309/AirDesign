@@ -3,12 +3,13 @@ import {
   type Resolved,
   type Theme,
   type TreeNode,
+  deckOf,
   resolveSlide,
   slideLayoutProblems,
 } from "@airdesign/doom"
 
 import fills from "../../files/blocks/fill.json" with { type: "json" }
-import { problemRules } from "../problem-rules.js"
+import { blockRulesOf } from "../problem-rules.js"
 import { fitMeasure } from "../variables/index.js"
 import { laidOut } from "./laid-out.js"
 
@@ -55,10 +56,9 @@ function placed(tree: TreeNode, deck: Deck, room: Room) {
   const box = { ...props.box!, x: 0, y: 0, ...(room.w === undefined ? {} : { w: room.w }) }
   const { doom, slides } = laidOut("fill", { ...tree, props: { ...props, box } }, deck)
   const [drawn] = resolveSlide(doom, slides[0]!, fit)
+  const rules = blockRulesOf(deckOf(doom).size)
   const faults = () =>
-    [...new Set(slideLayoutProblems(doom, slides[0]!, [drawn!], fit, problemRules).map(({ code }) => code))]
-      .sort()
-      .join(",")
+    [...new Set(slideLayoutProblems(doom, slides[0]!, [drawn!], fit, rules).map(({ code }) => code))].sort().join(",")
   return { drawn: drawn!, faults }
 }
 

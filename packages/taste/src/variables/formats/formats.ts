@@ -27,6 +27,8 @@ export type Format = {
   readonly safe?: { readonly top: number; readonly bottom: number }
 }
 
+type PageFormat = Format & { readonly text: { readonly smallest: number; readonly body: number } }
+
 type FormatName = "wide" | "standard"
 type BlockVariables = Readonly<Record<"base" | FormatName, VariableLayer>>
 
@@ -65,6 +67,8 @@ const deckFormat = (name: FormatName): Format => ({
 })
 
 type PageFile = {
+  readonly "text.smallest": number
+  readonly "text.body": number
   readonly "paper.w"?: number
   readonly "paper.h"?: number
   readonly "safe.top"?: number
@@ -74,12 +78,13 @@ type PageFile = {
   >
 }
 
-function pageFormat(name: string, blocks: FormatName, file: PageFile): Format {
+function pageFormat(name: string, blocks: FormatName, file: PageFile): PageFormat {
   const { variables: own, "paper.w": w, "paper.h": h, "safe.top": top, "safe.bottom": bottom } = file
   const variables = { ...blockLayer(blocks), ...own }
   const body = { w: own["layout.region.body.w"], h: own["layout.region.body.h"] }
   return {
     name,
+    text: { smallest: file["text.smallest"], body: file["text.body"] },
     size: { w: own["layout.slide.w"], h: own["layout.slide.h"], product: "page" },
     variables: { ...variables, ...heldInBody(variables, body) },
     ...(w === undefined || h === undefined ? {} : { paper: { w, h } }),
@@ -89,7 +94,7 @@ function pageFormat(name: string, blocks: FormatName, file: PageFile): Format {
 
 export const formats: readonly Format[] = [deckFormat("wide"), deckFormat("standard")]
 
-export const productFormats: Readonly<Record<Product, readonly Format[]>> = {
+export const productFormats: { readonly deck: readonly Format[]; readonly page: readonly PageFormat[] } = {
   deck: formats,
   page: [
     pageFormat("a4", "standard", a4),
@@ -98,4 +103,4 @@ export const productFormats: Readonly<Record<Product, readonly Format[]>> = {
     pageFormat("portrait", "standard", portrait),
     pageFormat("story", "standard", story),
   ],
-}
+} satisfies Record<Product, readonly Format[]>

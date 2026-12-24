@@ -1,6 +1,8 @@
 {
   "paper.w": 297,
   "paper.h": 420,
+  "text.smallest": 32,
+  "text.body": 56,
   "variables": {
     "layout.slide.w": 2000,
     "layout.slide.h": 2828,

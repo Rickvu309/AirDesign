@@ -6,7 +6,7 @@ import {
   growthOf,
   markProblems,
   placeholderProblems,
-  problemRules,
+  problemRulesOf,
   quote,
 } from "@airdesign/taste"
 
@@ -29,6 +29,7 @@ const worstFirst = [
   "placeholder",
   "panel-number",
   "off-slide",
+  "safe-area",
   "overflow",
   "overlap",
   "sound-cut",
@@ -124,10 +125,8 @@ async function answer(
     await turn.give()
     step = checking.next()
   }
-  const shaped = [
-    ...(problemRules.shape === undefined ? [] : doom.shapeProblems(laid.shapes ?? [], problemRules.shape)),
-    ...step.value,
-  ]
+  const { shape } = problemRulesOf(doom.deckOf(view).size)
+  const shaped = [...(shape === undefined ? [] : doom.shapeProblems(laid.shapes ?? [], shape)), ...step.value]
   const all = [
     ...laid.problems,
     ...(laid.advisories ?? []),
