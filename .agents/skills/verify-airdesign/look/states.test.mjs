@@ -111,4 +111,16 @@ describe("states", () => {
     expect(failures).toEqual([{ state: "second", error: "no alert" }])
     expect(reached.sort()).toEqual(["first", "third"])
   })
+
+  it("names a state that was reached and could not be captured", async () => {
+    const failures = await sweep(
+      [{ name: "tone-many", drive: async () => undefined }],
+      async () => ({ kit: {}, close: async () => undefined }),
+      async () => {
+        throw new Error("the picture timed out")
+      },
+      1,
+    )
+    expect(failures).toEqual([{ state: "tone-many", error: "the picture timed out" }])
+  })
 })

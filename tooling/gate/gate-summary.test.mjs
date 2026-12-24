@@ -1,7 +1,7 @@
 import { stepRunner } from "../check/check.mjs"
 import { failedCauses, failedSteps, failedTests } from "../shared/failed-tests.mjs"
 import { same } from "../shared/same.mjs"
-import { cappedLines, ciAlsoLine, gateEnd, rerunCommand } from "./gate-summary.mjs"
+import { cappedLines, ciAlsoLine, gateEnd, notRunLine, rerunCommand } from "./gate-summary.mjs"
 
 const text = (writes) => writes.map((write) => write.text).join("")
 const lines = (writes) => text(writes).trimEnd().split("\n")
@@ -70,10 +70,27 @@ same(
   "CI will also run: every part, because pnpm-lock.yaml changes how every part runs, 301 more unit test files",
 )
 
+const journeys = ".agents/skills/verify-airdesign/journeys"
+const states = ".agents/skills/verify-airdesign/look/states"
+same(
+  "edited specs, journeys and design states are counted with the command that runs them here",
+  notRunLine([
+    "tests/browser/home.spec.ts",
+    "tests/browser/share.spec.ts",
+    `${journeys}/deck-view.mjs`,
+    `${states}/deck-view.mjs`,
+    "tests/browser/grid-deck.ts",
+    `${journeys}/parts/streamed-input.mjs`,
+  ]),
+  "The gate did not run the 2 browser specs, 1 journey, 1 design state this diff edits. Run them here: pnpm prove --only browser-tests,journeys,look",
+)
+same("a diff that edits none of them says nothing", notRunLine(["apps/web/src/index.css"]), undefined)
+
 const passing = gateEnd({
   stamped: true,
   metricLine: "metric gate-duration  now 2.0  limit 60",
   ciLine: "CI will also run: nothing more",
+  notRun: notRunLine(["tests/browser/home.spec.ts"]),
   tree: "abcdef1234567890",
   seen: [{ name: "format", status: 0, held: false, seconds: "0.4", output: "" }],
 })
@@ -82,9 +99,10 @@ same(
   passing.filter((write) => write.stream === "error"),
   [],
 )
-same("a passing run ends on the verdict", lines(passing).slice(-4), [
+same("a passing run ends on the verdict", lines(passing).slice(-5), [
   "metric gate-duration  now 2.0  limit 60",
   "CI will also run: nothing more",
+  "The gate did not run the 1 browser spec this diff edits. Run them here: pnpm prove --only browser-tests,journeys,look",
   "Run pnpm sweep to list cleanup candidates.",
   "gate passed abcdef12: a commit with exactly these files may be pushed",
 ])

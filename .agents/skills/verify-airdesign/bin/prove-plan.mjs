@@ -1,5 +1,6 @@
 import path from "node:path"
 import { importersOf, scriptTestsReached } from "../../../../tooling/gate/reached-script-tests.mjs"
+import { journeyStep, statesCause, statesReached } from "./prove-drives.mjs"
 import { suitesFor } from "./suites.mjs"
 
 const skillPath = ".agents/skills/verify-airdesign/"
@@ -71,34 +72,36 @@ const specsStep = (changed, moved, replays) => {
   return { kind: "model-check", topics, replays: files, because: why }
 }
 
-const browserStep = (changed, browser) => {
+const browserStep = (changed, browser, limit) => {
   const touched = changed.filter((file) => /^tests\/browser\/[^/]+\.(ts|mts)$/.test(file))
   const specs = importersOf(browser, touched).filter((file) => file.endsWith(".spec.ts"))
   if (specs.length === 0) return undefined
   const repeat = specs.length > repeatLimit ? 1 : 5
+  const workers = repeat === 1 ? limit : 1
   const because =
     repeat === 1
       ? `${String(specs.length)} specs import the changed files, more than ${String(repeatLimit)}, so each runs once`
       : `${touched.join(", ")} changed`
-  return { kind: "browser-tests", specs, repeat, workers: 1, cpu: "200%", because }
+  return { kind: "browser-tests", specs, repeat, workers, cpu: `${String(200 * workers)}%`, because }
 }
 
-const lookStep = (changed, screens, states, copy) => {
+const lookStep = (changed, screens, states, copy, drives) => {
   const areas = lookAreas(changed, copy)
-  const named = changed.flatMap((file) => file.match(/look\/states\/([^/]+)\.mjs$/)?.[1] ?? [])
+  const reached = statesReached(changed, drives)
   const picked = states
     .filter(
       (state) =>
-        areas.has(everyState) || named.includes(state.name) || (state.design && areas.has(screens[state.design])),
+        areas.has(everyState) || reached.includes(state.name) || (state.design && areas.has(screens[state.design])),
     )
     .map((state) => state.name)
     .sort()
   if (picked.length === 0) return undefined
   const because = areas.has(everyState)
     ? "touched the theme or a shared component, which any page can show"
-    : areas.size > 0
-      ? `touched ${[...areas].sort().join(", ")}`
-      : `changed ${named.join(", ")}`
+    : [
+        ...(areas.size > 0 ? [`touched ${[...areas].sort().join(", ")}`] : []),
+        ...(reached.length > 0 ? [`changed ${statesCause(changed, drives)}`] : []),
+      ].join("; ")
   return { kind: "look", states: picked, because }
 }
 
@@ -121,10 +124,12 @@ export const proofPlan = ({
   scripts = {},
   reads = {},
   browser = {},
+  browserWorkers = 1,
+  drives = {},
   copy = {},
   rules = [],
 }) => {
-  const browserRun = browserStep(changed, browser)
+  const browserRun = browserStep(changed, browser, browserWorkers)
   const note =
     browserRun === undefined && changed.some(appCode)
       ? { kind: "note", text: "App code a person sees changed and no browser spec did. Write the failing spec first." }
@@ -135,7 +140,8 @@ export const proofPlan = ({
     specsStep(changed, moved, replays),
     browserRun,
     note,
-    lookStep(changed, screens, states, copy),
+    journeyStep(changed, drives),
+    lookStep(changed, screens, states, copy, drives),
     benchStep(changed),
   ].filter(Boolean)
   return { base, head, changed, steps, ciAlso: suitesFor(changed, rules).map((suite) => suite.name) }

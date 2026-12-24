@@ -6,8 +6,9 @@ import fc from "fast-check"
 import { describe, expect, it } from "vitest"
 import { testsFor, unitSecondsBudget } from "../../../../tooling/gate/gate.mjs"
 import { unrecordedSeconds } from "../../../../tooling/timings/spec-seconds.mjs"
+import { journeysRerun } from "./prove-drives.mjs"
 import { proofPlan } from "./prove-plan.mjs"
-import { budgetedUnitStep, lookResult, readFacts } from "./prove.mjs"
+import { budgetedUnitStep, lookResult, playwrightResult, readFacts } from "./prove.mjs"
 import { fixtureGit } from "../../../../tooling/shared/fixture-git.mjs"
 
 const rules = [
@@ -76,6 +77,13 @@ describe("proofPlan", () => {
       cpu: "200%",
     })
     expect(step(["tests/browser/design-panel.ts"], "browser-tests").specs).toEqual(["tests/browser/color.spec.ts"])
+  })
+
+  it("many reached specs run once on every worker the machine allows, and a few repeat on one", () => {
+    const names = Array.from({ length: 7 }, (_, at) => `tests/browser/spec-${String(at)}.spec.ts`)
+    const more = { browser: Object.fromEntries(names.map((name) => [name, []])), browserWorkers: 3 }
+    expect(step(names, "browser-tests", more)).toMatchObject({ repeat: 1, workers: 3, cpu: "600%" })
+    expect(step(names.slice(1), "browser-tests", more)).toMatchObject({ repeat: 5, workers: 1, cpu: "200%" })
   })
 
   it("a change to undo selects its unit test and its model when covered", () => {
@@ -265,6 +273,35 @@ describe("readFacts", () => {
   })
 })
 
+describe("playwrightResult", () => {
+  const rerun = (failed) => journeysRerun(failed)
+  const report = (names) => ({
+    stats: { expected: 2, unexpected: names.length },
+    suites: [{ specs: names.map((title) => ({ ok: false, file: "journeys.spec.ts", line: 96, title })) }],
+  })
+
+  it("counts passed of total and names the command that reruns only the failed journeys", () => {
+    expect(playwrightResult({ status: 1 }, report(["deck-view", "path-paint"]), "/run/journeys.log", rerun)).toEqual({
+      passed: false,
+      result: "FAILED 2/4",
+      rerun: `JOURNEYS_CHANGED='["deck-view","path-paint"]' pnpm test:journeys`,
+    })
+    expect(playwrightResult({ status: 0 }, report([]), "/run/journeys.log", rerun)).toEqual({
+      passed: true,
+      result: "PASSED 2/2",
+      rerun: undefined,
+    })
+  })
+
+  it("says FAILED when the build stops before any test", () => {
+    expect(playwrightResult({ status: 1 }, undefined, "/run/journeys.log", rerun)).toEqual({
+      passed: false,
+      result: "FAILED before any test ran: /run/journeys.log",
+      rerun: undefined,
+    })
+  })
+})
+
 describe("lookResult", () => {
   it("says FAILED when the sheet stops before it is written", () => {
     const stopped = { status: 1, output: "verify-airdesign sheet: ENOSPC: no space left on device\n" }
@@ -277,11 +314,11 @@ describe("lookResult", () => {
   it("names the states that failed and the findings of a written sheet", () => {
     const answer = (failed) => ({
       status: 0,
-      output: `${JSON.stringify({ count: 12, states: 180, failed, summary: "/run/sheet/sheet-00.png" })}\n`,
+      output: `${JSON.stringify({ count: 12, states: 180, failed, unreached: ["deck-gone", "decks-all"].slice(0, failed), summary: "/run/sheet/sheet-00.png" })}\n`,
     })
     expect(lookResult(answer(2), "/run/sheet", "/run/look.log.sheet")).toEqual({
       passed: false,
-      result: "FAILED 2 of 180 states, findings 12, sheet /run/sheet/sheet-00.png",
+      result: "FAILED 2 of 180 states (deck-gone, decks-all), findings 12, sheet /run/sheet/sheet-00.png",
     })
     expect(lookResult(answer(0), "/run/sheet", "/run/look.log.sheet")).toEqual({
       passed: true,

@@ -93,8 +93,8 @@ export async function sweep(selected, open, reached, lanes = sweepLanes(availabl
       const done = new Set()
       try {
         await visit(unit, kit, async (state, at) => {
-          done.add(state.name)
           await reached(state, at)
+          done.add(state.name)
         })
       } catch (error) {
         const message = String(error?.message ?? error).split("\n")[0]
