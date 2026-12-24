@@ -39,6 +39,11 @@ export const productWords = {
 } as const satisfies Readonly<Record<Product, ProductWords>>
 
 export const homeCopy = {
+  deckFullTitle: "Unable to start a new file",
+  deckFullBody:
+    "This account keeps as many files as this server allows. Move files you no longer need to Trash, delete them for good, then try again.",
+  making: "Making your file",
+  serverFailedBody: "AirDesign ran into a problem. Try again in a minute.",
   files: "Files",
   allFiles: "All files",
   trashNote: "Files here are removed for good after 30 days.",

@@ -12,8 +12,8 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { fileWords, homeCopy, productWords } from "@/copy/home-copy"
 import { productCopy, starredOf, unstarredOf } from "@/copy/product-copy"
 import { DeckBrowser } from "@/decks/deck-browser"
-import { discardOpening } from "@/decks/discard-opening"
-import { openingDeck } from "@/lib/first-request"
+import { discardOpenings } from "@/decks/discard-opening"
+import { openingDecks } from "@/lib/first-request"
 import { DeckCard, DeckGrid } from "@/decks/deck-card"
 import { clearGridShift, gridShift } from "@/decks/grid-shift"
 import { DeckActions, DeckRowMenu } from "@/decks/deck-menu"
@@ -167,16 +167,12 @@ export function Home({
       const result = await post(deckRoutes.list.path, {})
       if (ask !== asks.current) return
       if (result.ok) {
-        const noted = openingDeck()
-        if (!mobile && noted !== undefined) await discardOpening(noted)
-        const visible =
-          noted === undefined
-            ? result
-            : {
-                ...result,
-                decks: result.decks.filter((deck: Deck) => deck.deck !== noted),
-                trash: result.trash.filter((deck: Deck) => deck.deck !== noted),
-              }
+        const hidden = mobile ? new Set(openingDecks()) : await discardOpenings()
+        const visible = {
+          ...result,
+          decks: result.decks.filter((deck: Deck) => !hidden.has(deck.deck)),
+          trash: result.trash.filter((deck: Deck) => !hidden.has(deck.deck)),
+        }
         const next = mobile ? visible : await withDevice(visible)
         if (ask !== asks.current) return
         const change = () => setListing(next)

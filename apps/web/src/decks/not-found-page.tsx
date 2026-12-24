@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react"
-import { NotFound, type NotFoundKind } from "@/decks/not-found"
+import { NotFound, type FailedFile, type NotFoundKind } from "@/decks/not-found"
 import { loadAccount } from "@/account/account-load"
 import { signOut } from "@/account/sign-out"
 import { signInAddress } from "@/account/sign-in-address"
 
-export function NotFoundPage({ kind }: { kind: NotFoundKind }) {
+export function NotFoundPage({ kind, failed }: { kind: NotFoundKind; failed?: FailedFile }) {
   const [email, setEmail] = useState("")
   useEffect(() => {
     let live = true
@@ -17,5 +17,5 @@ export function NotFoundPage({ kind }: { kind: NotFoundKind }) {
       live = false
     }
   }, [])
-  return <NotFound live kind={kind} account={{ email }} onSignOut={() => void signOut()} />
+  return <NotFound live kind={kind} failed={failed} account={{ email }} onSignOut={() => void signOut()} />
 }
