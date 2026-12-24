@@ -131,7 +131,7 @@ export type Models = {
 
 export type Admitted = { readonly ok: true } | { readonly ok: false; readonly text: string }
 
-export type Writer = Pick<doom.Author, "kind" | "run">
+type Writer = Pick<doom.Author, "kind" | "run">
 
 export type DeckHost = {
   readonly account: string
