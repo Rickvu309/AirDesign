@@ -216,7 +216,7 @@ test("a tab that cannot keep its one-reload mark never reloads and says so inste
   expect(gate.hits).toBeGreaterThanOrEqual(4)
 })
 
-test("a page whose first script cannot load says so with a focused Reload button that brings it back", async ({
+test("a page whose first script stays out of reach tries three more times, then says so with a focused Reload button that brings it back", async ({
   page,
   context,
   stack,
@@ -224,12 +224,122 @@ test("a page whose first script cannot load says so with a focused Reload button
   const opened = await openEditor(page, context, stack)
   const gate = await cut(page, chunk("index"), Infinity)
   await page.goto(`/s/${opened.deck}`)
-  await expect(failure(page)).toBeVisible()
+  await expect(failure(page)).toBeVisible({ timeout: 20_000 })
   await expect(reloadButton(page)).toBeFocused()
+  expect(gate.hits).toBe(4)
   gate.limit = 0
   await page.keyboard.press("Enter")
   await page.locator(`[data-editor-ready="${opened.deck}"]`).waitFor()
   await expect(page.getByText(pageLoadCopy.failed)).toBeHidden()
+})
+
+const styled = (page: Page) => page.evaluate(() => getComputedStyle(document.body).fontFamily.includes("Inter"))
+const entryStyle = /\/assets\/index-[\w-]{8}\.css$/
+
+for (const missing of [
+  { name: "script", file: chunk("index") },
+  { name: "style sheet", file: entryStyle },
+])
+  test(`a page opened while a release replaces its first ${missing.name} opens by itself, and the next release gets every try again`, async ({
+    page,
+    context,
+    stack,
+  }) => {
+    const opened = await openEditor(page, context, stack)
+    for (const _ of ["one release", "the next release"]) {
+      const gate = await cut(page, missing.file, 2, "gone")
+      await page.goto(`/s/${opened.deck}`)
+      await expect.poll(() => gate.hits).toBe(2)
+      await expect.poll(() => styled(page)).toBe(true)
+      await page.locator(`[data-editor-ready="${opened.deck}"]`).waitFor()
+      await expect(failure(page)).toHaveCount(0)
+      expect(await page.evaluate(() => sessionStorage.getItem("airdesign.first-load-tries"))).toBeNull()
+    }
+  })
+
+test("a first style sheet that fails once the first script is ready to run still loads the page again", async ({
+  page,
+  context,
+  stack,
+}) => {
+  const opened = await openEditor(page, context, stack)
+  const late = { left: 2, served: 0 }
+  await page.route(
+    (url) => entryStyle.test(url.pathname),
+    async (route) => {
+      late.served += 1
+      if (late.left === 0) return route.fallback()
+      late.left -= 1
+      await page.waitForFunction(
+        () => {
+          const files = new Set(performance.getEntriesByType("resource").map(({ name }) => name))
+          const needed = [...document.querySelectorAll<HTMLLinkElement>('link[rel="modulepreload"]')]
+          const entry = document.querySelector<HTMLScriptElement>('script[type="module"][src]')
+          return entry !== null && files.has(entry.src) && needed.every(({ href }) => files.has(href))
+        },
+        undefined,
+        { polling: 20 },
+      )
+      await route.fulfill({ status: 404, body: "", headers: { "cache-control": "no-store" } })
+    },
+  )
+  await page.goto(`/s/${opened.deck}`, { waitUntil: "commit" })
+  await expect.poll(() => late.served, { timeout: 15_000 }).toBe(3)
+  await expect.poll(() => styled(page)).toBe(true)
+  await page.locator(`[data-editor-ready="${opened.deck}"]`).waitFor()
+  await expect(failure(page)).toHaveCount(0)
+})
+
+test("a page whose first style sheet stays out of reach hides the unstyled app and says so after three more tries", async ({
+  page,
+  context,
+  stack,
+}) => {
+  const opened = await openEditor(page, context, stack)
+  const gate = await cut(page, entryStyle, Infinity, "gone")
+  await page.goto(`/s/${opened.deck}`)
+  await expect(failure(page)).toBeVisible({ timeout: 20_000 })
+  await expect(reloadButton(page)).toBeFocused()
+  await expect(page.locator("#root")).toBeHidden()
+  expect(gate.hits).toBe(4)
+})
+
+test("a script something else adds to an open page and cannot load leaves the page alone", async ({
+  page,
+  context,
+  stack,
+}) => {
+  const opened = await openEditor(page, context, stack)
+  const seen = loads(page)
+  await page.reload()
+  await page.locator(`[data-editor-ready="${opened.deck}"]`).waitFor()
+  await page.evaluate(
+    () =>
+      new Promise((failed) => {
+        const added = document.createElement("script")
+        added.type = "module"
+        added.src = "/assets/added-by-an-extension.js"
+        added.addEventListener("error", failed)
+        document.head.append(added)
+      }),
+  )
+  expect(await page.evaluate(() => sessionStorage.getItem("airdesign.first-load-tries"))).toBeNull()
+  await expect(page.locator("#root")).toBeVisible()
+  await expect(failure(page)).toHaveCount(0)
+  expect(seen.count).toBe(1)
+})
+
+test("a page whose first script cannot load while the computer is offline says so at once", async ({
+  page,
+  context,
+  stack,
+}) => {
+  const opened = await openEditor(page, context, stack)
+  await page.addInitScript(() => Object.defineProperty(navigator, "onLine", { get: () => false }))
+  const gate = await cut(page, chunk("index"), Infinity)
+  await page.goto(`/s/${opened.deck}`)
+  await expect(failure(page)).toBeVisible()
+  expect(gate.hits).toBe(1)
 })
 
 test("a slow first script never shows the failure while it is still on its way", async ({ page, context, stack }) => {
