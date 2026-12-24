@@ -96,7 +96,7 @@ describe("createDeck and get_app_state", () => {
       decks: [{ deck: made.deck, name: "Blank deck", product: "deck", rev: made.rev }],
       openDeck: null,
       version: productVersion,
-      note: "No deck is open in an AirDesign tab.",
+      note: "No deck is open in AirDesign.",
     })
   })
 

@@ -194,7 +194,7 @@ it("signs Gemini in from HEAD /mcp to revoke, and keeps it connected across refr
     decks: [],
     openDeck: null,
     version: productVersion,
-    note: "No deck is open in an AirDesign tab.",
+    note: "No deck is open in AirDesign.",
   }
   for (const access of [first.access, second.access, third.access]) {
     expect(await listedDecks(access)).toEqual(empty)

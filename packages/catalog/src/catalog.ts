@@ -76,7 +76,7 @@ export const catalog = {
     title: "List decks",
     kind: "query",
     read: readAppState,
-    description: "List your decks and see the deck and selection in an open tab.",
+    description: "List your decks and see the deck and selection in an open tab or chat view.",
   },
   get_style: {
     title: "Read style",
