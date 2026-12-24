@@ -74,8 +74,8 @@ function codes(value: unknown): readonly string[] {
   )
 }
 
-function walker() {
-  const { host } = corpusHost("consulting")
+function walker(page?: string) {
+  const { host } = corpusHost("consulting", new Map(), page)
   let calls = 0
   const session: Session = { agent: "walk", mint: () => `w${String(calls)}` }
   return async (tool: string, args: unknown) => {
@@ -90,8 +90,8 @@ const kinds = findingKinds()
 
 type Walked = { readonly answers: readonly Record<string, unknown>[]; readonly all: ReadonlySet<string> }
 
-async function walkOnce(script: string, then: string | undefined): Promise<Walked> {
-  const call = walker()
+async function walkOnce(script: string, then: string | undefined, page: string | undefined): Promise<Walked> {
+  const call = walker(page)
   const { script: written, written: words } = seeded(`${prelude}\n${script}`, script.includes('"figure"'))
   const after = then === undefined ? undefined : seeded(`${prelude}\n${then}`, false)
   const deckName = `Plan${forged}`
@@ -114,11 +114,13 @@ async function walkOnce(script: string, then: string | undefined): Promise<Walke
 
 const walks = new Map<string, Promise<Walked>>()
 
-function walked({ script, then }: { readonly script: string; readonly then?: string }): Promise<Walked> {
-  const key = `${script}\n${then ?? ""}`
+type Walk = { readonly script: string; readonly then?: string; readonly page?: string }
+
+function walked({ script, then, page }: Walk): Promise<Walked> {
+  const key = `${page ?? ""}\n${script}\n${then ?? ""}`
   const known = walks.get(key)
   if (known !== undefined) return known
-  const started = walkOnce(script, then)
+  const started = walkOnce(script, then, page)
   walks.set(key, started)
   return started
 }

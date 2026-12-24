@@ -103,6 +103,10 @@ const follow: Record<string, Follow | string> = {
     const [, way, px] = note.match(/move it (down|up) (\d+) px/)!
     return `shift([nodeOf("${node!}")], ${String(signed(way!, px!))})`
   },
+  "safe-area": ({ node, note }) => {
+    const [, way, px] = note.match(/move it (down|up) (\d+) px/) ?? []
+    return px === undefined ? undefined : `shift([nodeOf("${node!}")], ${String(signed(way!, px))})`
+  },
   "small-text": ({ node, note }) => {
     const size = note.match(/set size: (\d+)/)![1]!
     const wide = note.match(/widen its box to (\d+) px/)?.[1]
@@ -324,8 +328,8 @@ describe("following a finding's fix raises no other finding", () => {
   it.for(faulty.filter(({ finds }) => finds!.includes("empty-band")))(
     "an edit to one slide words its band as findings() does: $name",
     { timeout: 300_000 },
-    async ({ script }) => {
-      const built = await corpusDeck()
+    async ({ page, script }) => {
+      const built = await corpusDeck("consulting", page)
       const before = await built(`${prelude}\n${script}`)
       if ("refused" in before) throw new Error(before.refused)
       for (const { node } of before.found.filter(({ code }) => code === "empty-band")) {
@@ -338,8 +342,8 @@ update({ target: first.id, box: { y: first.box.y + 1 } })`)
     },
   )
 
-  it.for(faulty)("$name", { timeout: 300_000 }, async ({ file, name, script }) => {
-    const built = await corpusDeck()
+  it.for(faulty)("$name", { timeout: 300_000 }, async ({ file, name, page, script }) => {
+    const built = await corpusDeck("consulting", page)
     const before = await built(`${prelude}\n${script}`)
     if ("refused" in before) throw new Error(`${file}: "${name}" was refused: ${before.refused}`)
     const had = new Set(before.found.map(keyOf))
