@@ -92,9 +92,15 @@ export async function islandFits(view) {
 
 export async function settledIsland(view) {
   await expect(view.locator("[data-island-layer][data-leaving]")).toHaveCount(0)
-  await view
-    .locator("[data-deck-view-island]")
-    .evaluate((island) => Promise.all(island.getAnimations({ subtree: true }).map((running) => running.finished)))
+  await view.locator("[data-deck-view-island]").evaluate(async (island) => {
+    const nextFrames = () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
+    const running = () => island.getAnimations({ subtree: true }).filter((each) => each.playState === "running")
+    await nextFrames()
+    while (running().length > 0) {
+      await Promise.allSettled(running().map((each) => each.finished))
+      await nextFrames()
+    }
+  })
   return islandFits(view)
 }
 
