@@ -13,7 +13,7 @@ export type PhotoServerOptions = {
 }
 
 const defaultPlaces = 4
-const defaultBodyBytes = 40_000_000
+const defaultBodyBytes = 60_000_000
 const uploadMs = 30_000
 
 const statusOf: Record<Refusal, number> = { picture: 400, mask: 400, size: 413, subject: 422 }
@@ -21,7 +21,7 @@ const statusOf: Record<Refusal, number> = { picture: 400, mask: 400, size: 413, 
 const wordsOf: Record<Refusal, string> = {
   picture: "The body is not a JPEG or PNG picture that can be read.",
   mask: "The mask is not a PNG of the same size as the image.",
-  size: "The picture has too many pixels.",
+  size: "The picture is too large: its longest side may be 4096 pixels.",
   subject: "No subject was found in the picture.",
 }
 
@@ -41,7 +41,7 @@ async function bodyOf(req: IncomingMessage, most: number): Promise<Buffer<ArrayB
   if (Number(req.headers["content-length"] ?? 0) > most) throw tooLarge()
   const pieces: Buffer[] = []
   let size = 0
-  for await (const piece of req as AsyncIterable<Buffer>) {
+  for await (const piece of req.iterator({ destroyOnReturn: false }) as AsyncIterable<Buffer>) {
     size += piece.length
     if (size > most) throw tooLarge()
     pieces.push(piece)
@@ -83,8 +83,8 @@ export function photoServer(options: PhotoServerOptions): Server {
   let taken = 0
 
   const say = (res: ServerResponse, status: number, value: object): void => {
-    const early = !res.req.complete
-    res.writeHead(status, { "content-type": "application/json", ...(early && { connection: "close" }) })
+    res.writeHead(status, { "content-type": "application/json" })
+    res.req.resume()
     res.end(JSON.stringify(value))
   }
 

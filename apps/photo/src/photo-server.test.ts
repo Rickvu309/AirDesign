@@ -1,7 +1,7 @@
 import { once } from "node:events"
-import type { AddressInfo } from "node:net"
+import { connect, type AddressInfo } from "node:net"
 import type { Server } from "node:http"
-import { afterEach, expect, test } from "vitest"
+import { afterEach, expect, onTestFinished, test } from "vitest"
 
 import { photoServer, type PhotoServerOptions } from "./photo-server.ts"
 import type { PhotoAsk, PhotoDone } from "./photo-wire.ts"
@@ -109,6 +109,33 @@ test("a body over the limit is refused as 413, with or without its length named"
   } as RequestInit)
   expect(unnamed.status).toBe(413)
   expect(asked).toEqual([])
+})
+
+test.each([
+  ["429", "right", "content-length: 40"],
+  ["401", "wrong", "content-length: 40"],
+  ["413", "right", "content-length: 60"],
+  ["413", "right", "transfer-encoding: chunked"],
+])("a %s given while the picture is still coming lets the rest arrive", async (status, secret, framing) => {
+  const { base } = await serve({ places: status === "429" ? 0 : 1, bodyBytes: 40 })
+  const line = connect(Number(new URL(base).port), "127.0.0.1").setEncoding("utf8")
+  onTestFinished(() => void line.destroy())
+  const chunked = framing.startsWith("transfer")
+  const sized = Number(framing.split(" ")[1])
+  const first = chunked ? `32\r\n${"x".repeat(50)}\r\n` : "x".repeat(10)
+  const rest = chunked ? "a\r\nxxxxxxxxxx\r\n0\r\n\r\n" : "x".repeat(sized - 10)
+  line.write(`POST /cut-out HTTP/1.1\r\nhost: photo\r\nx-photo-secret: ${secret}\r\n${framing}\r\n\r\n${first}`)
+  const [refused] = (await once(line, "data")) as [string]
+  expect(refused).toContain(`HTTP/1.1 ${status}`)
+  line.write(`${rest}GET /health HTTP/1.1\r\nhost: photo\r\n\r\n`)
+  const [next] = (await Promise.race([once(line, "data"), once(line, "close")])) as [unknown]
+  expect(next).toContain("HTTP/1.1 200")
+})
+
+test("the largest picture the caller keeps, unpacked as a PNG, is taken", async () => {
+  const { asked, post } = await serve()
+  expect((await post("/cut-out", "x".repeat(4_096 * 4_096 * 3 + 100_000))).status).toBe(200)
+  expect(asked).toHaveLength(1)
 })
 
 test.each([
