@@ -8,6 +8,7 @@ import type {
   AdminShipping,
   AdminSource,
   AdminStorageData,
+  AdminVisits,
 } from "@airdesign/catalog"
 
 import {
@@ -197,6 +198,42 @@ export function posthogStorage(desk: SourceDesk): Promise<AdminSource<AdminStora
         },
       },
       link: `${posthog?.host ?? ""}/project/${posthog?.project ?? ""}`,
+    }
+  })
+}
+
+const visitsQuery = `
+  select part.1 as kind, part.2 as name, count() as visits from (
+    select arrayJoin([('all', ''), ('site', if(site = '$direct', '', site)), ('page', page)]) as part from (
+      select replaceRegexpOne(lower(ifNull(toString(properties.$referring_domain), '$direct')), '^www[.]', '') as site,
+        ifNull(toString(properties.$pathname), '/') as page
+      from events
+      where event = '$pageview' and timestamp >= toDateTime({from})
+        and ifNull(toString(properties.$virt_is_bot), '') != 'true'
+    )
+    where not arrayExists(own -> site = own or endsWith(site, concat('.', own)), splitByChar(' ', {own}))
+  )
+  group by kind, name order by visits desc, name limit ${String(shown)} by kind`
+
+export function siteVisits(desk: SourceDesk, days: AdminPeriod): Promise<AdminSource<AdminVisits>> {
+  const posthog = desk.settings.posthog
+  return kept(desk, `posthog:visits:${String(days)}`, posthog ? undefined : posthogNames, async () => {
+    const found = await hogql(desk, visitsQuery, {
+      from: new Date(periodOf(desk.now(), days).from).toISOString(),
+      own: desk.origins.map((origin) => new URL(origin).host.replace(/^www\./, "")).join(" "),
+    })
+    const named = (kind: string) =>
+      found
+        .filter((row) => row[0] === kind)
+        .slice(0, shown)
+        .map((row) => ({ name: text(row[1]), visits: whole(row[2]) }))
+    return {
+      data: {
+        total: named("all")[0]?.visits ?? 0,
+        sites: named("site").map(({ name, visits }) => ({ site: name === "" ? null : name.slice(0, 120), visits })),
+        pages: named("page").map(({ name, visits }) => ({ page: name.slice(0, 200), visits })),
+      },
+      link: `${posthog?.host ?? ""}/project/${posthog?.project ?? ""}/web`,
     }
   })
 }

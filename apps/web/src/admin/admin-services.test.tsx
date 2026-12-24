@@ -10,7 +10,7 @@ it("shows the database's numbers while every service is still asked", async () =
   await show({ ...loader(sampleOverview).load, service: never })
   expect(text()).toContain("People who edited a deck, per day")
   expect(text()).toContain("The bar chart keeps its old colors")
-  expect(window.document.querySelectorAll("[data-service] [aria-busy]")).toHaveLength(4)
+  expect(window.document.querySelectorAll("[data-service] [aria-busy]")).toHaveLength(5)
   const states = [...window.document.querySelectorAll("[data-source-state]")].map((row) => row.textContent)
   expect(states).toEqual(["Databaselive", "Sentrychecking", "PostHogchecking", "GitHubchecking", "Intercomchecking"])
 })

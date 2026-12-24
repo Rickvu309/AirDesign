@@ -50,6 +50,12 @@ export const adminCopy = {
   barAfter: "Show the bar after",
   chooseBar: "Choose a bar to see who. The striped one is still counting.",
   nobodyNew: "No one signed up in this period.",
+  visitsTitle: "Visits to the site",
+  visitsNote: "One person can count more than once. Your team’s visits count too.",
+  visitSites: "Where they came from",
+  visitPages: "First page they opened",
+  homePage: "Home page",
+  noSite: "No referring site",
   funnelTitle: "From sign-up to their own agent",
   signedUp: "Signed up",
   madeDeck: "Made a deck",
@@ -331,6 +337,14 @@ export function adminPeriodName(days: number): string {
 
 export function adminExports(days: number): string {
   return `exports in ${adminPeriodName(days)}`
+}
+
+export function adminVisits(days: number): string {
+  return `visits in ${adminPeriodName(days)}`
+}
+
+export function adminNoVisits(days: number): string {
+  return `No visits in ${adminPeriodName(days)}.`
 }
 
 export function adminCompared(at: string, days: number): string {

@@ -85,6 +85,7 @@ function knownCommit(commit: string | undefined): string | undefined {
 export function openAdminDesk(
   options: AdminOptions | undefined,
   now: () => number,
+  origins: readonly string[],
   commit?: string,
 ): AdminDesk | undefined {
   if (options === undefined || options.settings.emails.length === 0) return undefined
@@ -93,6 +94,7 @@ export function openAdminDesk(
     settings: options.settings,
     fetch: options.fetch ?? fetch,
     now,
+    origins,
     wait: options.wait ?? 3_000,
     kept: new Map(),
     worked: new Map(),

@@ -99,6 +99,7 @@ async function needs(hideTeam: boolean) {
       fetch: () => Promise.reject(new Error("No outside service may be asked")),
     },
     () => now,
+    [],
   )
   const read = await adminOverview({ session: db, deck: db, desk }, "ana@example.com", { hideTeam, days: 7 })
   if (read === "not-found") throw new Error("The admin was refused")

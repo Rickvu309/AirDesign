@@ -78,6 +78,7 @@ it("asks for the period in the address, keeps a new one there and through a visi
     await act(async () => click(button("30 days")))
     expect(asked).toContain("overview true 30")
     expect(asked).toContain("posthog true 30")
+    expect(asked).toContain("visits true 30")
     expect(asked.filter((line) => line.startsWith("sentry"))).toHaveLength(1)
     expect(window.location.search).toBe("?days=30")
     window.history.pushState(null, "", "/admin/people")

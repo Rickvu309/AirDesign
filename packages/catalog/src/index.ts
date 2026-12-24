@@ -217,6 +217,7 @@ export {
   type AdminSentryIssues,
   type AdminShipping,
   type AdminStage,
+  type AdminVisits,
 } from "./admin-routes.js"
 export {
   adminServiceRoute,

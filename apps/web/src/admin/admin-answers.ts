@@ -100,6 +100,7 @@ export function useOverviewServices(
   return {
     sentry: served(useAnswer("sentry", ask("sentry"), true)),
     posthog: served(useAnswer(`posthog ${String(hideTeam)} ${String(days)}`, ask("posthog"), false)),
+    visits: served(useAnswer(`visits ${String(days)}`, ask("visits"), false)),
     github: served(useAnswer("github", ask("github"), true)),
     intercom: served(useAnswer("intercom", ask("intercom"), true)),
     links: linked(useAnswer(issuesIn(feedback), ask("linear"), true)),

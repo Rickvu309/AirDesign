@@ -153,7 +153,7 @@ it("counts once for two readers at the same moment", async () => {
 })
 
 it("stops a count that waits too long, and the next one works", async () => {
-  const desk = openAdminDesk({ ...options, countWait: 150 }, () => now)
+  const desk = openAdminDesk({ ...options, countWait: 150 }, () => now, [])
   const read = () => adminAgent(pools, desk)(admin)!.admin({ view: "storage", hideTeam: true })
   await db.query("begin")
   try {
@@ -188,7 +188,7 @@ it("still answers the count when the stored readings cannot be reached", async (
 })
 
 it("gives an admin's agent the same numbers in one call", async () => {
-  const desk = openAdminDesk(options, () => now)
+  const desk = openAdminDesk(options, () => now, [])
   const agent = adminAgent(pools, desk)(admin)!
   const { took: _took, ...page } = await storage()
   expect(await agent.admin({ view: "storage", hideTeam: true })).toMatchObject({

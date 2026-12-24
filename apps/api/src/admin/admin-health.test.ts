@@ -46,6 +46,7 @@ function asks(world: World, commit: string | undefined = running) {
       fetch,
     },
     () => now,
+    [],
     commit,
   )
   if (desk === undefined) throw new Error("No admin desk")

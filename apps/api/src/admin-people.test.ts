@@ -73,6 +73,7 @@ function deps() {
       fetch: () => Promise.reject(new Error("No outside service may be asked")),
     },
     () => now,
+    [],
   )
   return { session: db, deck: db, desk }
 }

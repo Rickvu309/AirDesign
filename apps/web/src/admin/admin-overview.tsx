@@ -28,6 +28,7 @@ import { AdminHeader, AdminHideTeam, AdminLink, AdminPanel, AdminQuiet, AdminTag
 import { adminRow, adminText, followLink, type AdminNavigate } from "./admin-nav"
 import { NeedsYou } from "./admin-needs"
 import { AdminPeriodControl } from "./admin-period"
+import { SiteVisits } from "./admin-visits"
 import { AdminServicePanel, type IssueLinks, type OverviewServices } from "./admin-services"
 
 type Feedback = AdminOverview["feedback"]
@@ -195,6 +196,7 @@ export function AdminOverviewView({
         className="transition-opacity duration-150 aria-busy:opacity-60 motion-reduce:transition-none"
       >
         <Figures data={data} />
+        <SiteVisits service={services.visits} days={days} />
         <div className="mt-3 grid grid-cols-[3fr_2fr] gap-3 max-lg:grid-cols-1">
           <AdminPanel title={adminBarsTitle(data.bars.length === data.period.days)} tag={adminCopy.database}>
             <PeriodChart key={data.bars[0]?.from} bars={data.bars} navigate={navigate} />

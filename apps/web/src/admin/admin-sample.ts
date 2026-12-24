@@ -11,6 +11,7 @@ import { sampleFeedback } from "./admin-feedback-sample"
 import type { AdminDesk } from "./admin-load"
 import type { StorageSignals } from "./admin-storage"
 import type { AdminService, OverviewServices, PersonServices } from "./admin-services"
+import { sampleVisits } from "./admin-visits-sample"
 
 const sentryLink = "https://sentry.example.com/issues/"
 
@@ -224,6 +225,7 @@ export const sampleServices: OverviewServices = {
       topTool: { name: "airdesign_execute", share: 0.61 },
     },
   }),
+  visits: served({ state: "live", link: "https://posthog.example.com/web", data: sampleVisits }),
   github: served({
     state: "live",
     data: {
@@ -244,6 +246,7 @@ export const sampleServicesOff: OverviewServices = {
   ...sampleServices,
   sentry: served({ state: "off", settings: ["SENTRY_READ_TOKEN", "SENTRY_ORG"] }),
   posthog: served({ state: "off", settings: ["POSTHOG_READ_KEY", "POSTHOG_PROJECT_ID"] }),
+  visits: served({ state: "off", settings: ["POSTHOG_READ_KEY", "POSTHOG_PROJECT_ID"] }),
   github: served({ state: "off", settings: ["GITHUB_REPO"] }),
   intercom: served({ state: "off", settings: ["INTERCOM_ACCESS_TOKEN"] }),
 }
@@ -252,6 +255,7 @@ export const sampleServicesUnreachable: OverviewServices = {
   ...sampleServices,
   sentry: served({ state: "unreachable", reason: "refused", worked: "2026-12-23T01:10:00Z" }),
   posthog: served({ state: "unreachable", reason: "slow", worked: "2026-12-23T01:10:00Z" }),
+  visits: served({ state: "unreachable", reason: "slow", worked: "2026-12-23T01:10:00Z" }),
   github: served({ state: "unreachable", reason: "unexpected", worked: "2026-12-23T01:10:00Z" }),
   intercom: served({
     state: "live",
@@ -269,6 +273,7 @@ const waiting = { source: { state: "waiting" }, again: () => undefined } as cons
 export const sampleServicesWaiting: OverviewServices = {
   sentry: waiting,
   posthog: waiting,
+  visits: waiting,
   github: waiting,
   intercom: waiting,
   links: new Map(),
@@ -277,6 +282,7 @@ export const sampleServicesWaiting: OverviewServices = {
 export const sampleServicesEmpty: OverviewServices = {
   sentry: served({ state: "live", data: { unresolved: 0, issues: [] } }),
   posthog: served({ state: "live", data: { exports: 0, formats: [], toolCalls: 0, topTool: null } }),
+  visits: served({ state: "live", data: { total: 0, sites: [], pages: [] } }),
   github: served({ state: "live", data: { deploy: null, checks: null } }),
   intercom: served({ state: "live", data: { open: 0, conversations: [] } }),
   links: new Map(),
