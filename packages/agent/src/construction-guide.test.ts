@@ -26,8 +26,8 @@ const details = ["steel", "stud"]
 
 describe("the construction recipes", () => {
   it("are reached from the studio index", () => {
-    const studio = guide("studio")?.markdown ?? ""
-    const index = guide("construction")?.markdown ?? ""
+    const studio = guide("studio", "deck")?.markdown ?? ""
+    const index = guide("construction", "deck")?.markdown ?? ""
     expect(studio).toContain("`construction`")
     for (const detail of details) expect(index).toContain(`construction-${detail}`)
   })
@@ -36,7 +36,7 @@ describe("the construction recipes", () => {
     "draws every label of the %s detail with no problems",
     { timeout: scriptLimits.ms },
     async (detail) => {
-      const page = guide(`construction-${detail}`)
+      const page = guide(`construction-${detail}`, "deck")
       expect(page?.listed).toBe(false)
       expect(page?.files[0]?.size).toBeLessThanOrEqual(12_000)
       const script = /\n```\n([\s\S]*?)\n```/.exec(page!.markdown)?.[1]

@@ -6,7 +6,8 @@ import { allowance } from "@airdesign/usage"
 import { Client } from "pg"
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest"
 
-import { airaMaxTokens, airaMessages, airaSystem, settleTurn, staleTurn, type AiraSettings } from "./aira/aira.js"
+import { airaMaxTokens, airaMessages, settleTurn, staleTurn, type AiraSettings } from "./aira/aira.js"
+import { airaSystems } from "./aira/aira-systems.js"
 import { Replay } from "./testing/aira-replay.js"
 import { ask, browser, cookieFrom, postgresInfo, serve } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail, type Sql } from "./index.js"
@@ -161,7 +162,7 @@ async function turnsOf(email: string): Promise<TurnRow[]> {
 
 function heldCeiling(messages: readonly ModelMessage[]): number {
   const input =
-    bytesOf(airaSystem) +
+    bytesOf(airaSystems.deck) +
     bytesOf(JSON.stringify(airaTools)) +
     bytesOf(JSON.stringify(airaMessages(deck, "deck", messages))) +
     64
@@ -406,7 +407,7 @@ describe("POST /aira/turn meters each turn of a run the browser drives", () => {
     const second = await turn(account, { deck, messages: next })
     expect(endOf(second)).toMatchObject({ ok: true, stop: "end_turn" })
     expect(replay.calls.at(-1)?.call).toMatchObject({
-      system: airaSystem,
+      system: airaSystems.deck,
       tools: airaTools,
       messages: airaMessages(deck, "deck", next as readonly ModelMessage[]),
     })
@@ -443,7 +444,7 @@ describe("POST /aira/turn pins the call and logs no person data", () => {
     expect(sent?.call).toEqual({
       model: "claude-sonnet-5-6",
       max_tokens: 32_000,
-      system: airaSystem,
+      system: airaSystems.deck,
       tools: airaTools,
       messages: airaMessages(deck, "deck", asked),
       metadata: { user_id: userId(account.email) },

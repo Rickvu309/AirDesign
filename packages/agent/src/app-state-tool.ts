@@ -4,7 +4,7 @@ import * as doom from "@airdesign/doom"
 import { answered, hostRefused, refused, type Answer } from "./answer.js"
 import { deckPage } from "./budget.js"
 import type { DeckHost } from "./deck-host.js"
-import { forAdmin } from "./instructions.js"
+import { forAdmin, productNotes } from "./instructions.js"
 
 export async function appStateTool(raw: unknown, host: DeckHost): Promise<Answer> {
   const parsed = readAppState(raw)
@@ -32,7 +32,10 @@ export async function appStateTool(raw: unknown, host: DeckHost): Promise<Answer
           ...(tab.selection === undefined ? {} : { selection: tab.selection }),
         }
       : null
-  const note = openDeck === null ? "No deck is open in AirDesign." : "A deck is open in AirDesign."
+  const note =
+    openDeck === null
+      ? "No deck is open in AirDesign."
+      : ["A deck is open in AirDesign.", ...productNotes[openDeck.product]].join(" ")
   return answered(forAdmin(note, host.admin !== undefined), {
     ok: true,
     decks,

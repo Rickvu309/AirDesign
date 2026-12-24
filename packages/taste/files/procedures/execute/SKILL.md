@@ -1,12 +1,23 @@
 ---
 name: execute
+{{deck}}
 description: "Run before your first `airdesign_execute` call: how to read and change a deck with it, the script, every operation, layer kinds, colours, text and layout."
+{{page}}
+description: "Run before your first `airdesign_execute` call: how to read and change a page with it, the script, every operation, layer kinds, colours, text and layout."
+{{end}}
 ---
 
+{{deck}}
 # Reading and changing decks with `airdesign_execute`
+{{page}}
+# Reading and changing pages with `airdesign_execute`
+
+The operations call a page file a deck and its page a slide. `get().slides[0]` is the id of the first page. An id from one call is a plain string in the next, and `names` in the answer gives the id of each layer you named.
+{{end}}
 
 `airdesign_execute` runs one JavaScript script against one deck. Send `{ deck, script, runId? }`. When the script ends, its deck edits land as one edit and one undo step. If it throws, no deck edit lands; share and template calls apply as they run.
 
+{{deck}}
 ## Create a deck
 
 `airdesign_get_app_state` lists your decks, with `cursor: next` for more, and the open deck and its selection when there is one.
@@ -23,18 +34,28 @@ A template is a deck someone published for reuse. These calls work with or witho
 
 One script can do both: `createDeck({ template: templates({ query: "pitch" })[0].id })`. Then change the copy's words to the person's content.
 
+{{end}}
 ## Share
 
 Only the person, in the editor, lets more people see a deck or template: `share()`, `shareLink` to `everyone`, `presentLink({ on: true })` and a wider template visibility are refused. Owner only; `deck` defaults to the open deck: `people({ deck? })`, `unshare({ deck?, email })`, `shareLink({ deck?, access: "restricted", role })`, `presentLink({ deck?, on: false })`. For a template: `people({ template })`, `unshare({ template, email })`, `templateAccess({ template, visibility: "restricted" })`, `publishTemplate({ template, name?, description?, tags? })`; `makeTemplate({ deck?, keepImages? })` copies the deck as a private template with placeholder words. Edits stay private until the next publish.
 
 ## The script
 
+{{deck}}
 - Each operation is a global function that takes one object of fields and answers at once. `insert` returns the new id, so one script can add a slide and fill it.
+{{page}}
+- Each operation is a global function that takes one object of fields and answers at once. `insert` returns the new id, so one script can add a frame and fill it.
+{{end}}
+{{deck}}
 - Compute sizes and positions with arithmetic, never by guess. `variables({})` gives the slide's margins and regions by name; every other size is yours to choose.
+{{page}}
+- Compute sizes and positions with arithmetic, never by guess. `variables({})` gives the page's safe area by four names: `layout.margin.side` for the left edge, then `layout.region.body.y`, `layout.region.body.w` and `layout.region.body.h`. Printing all of its names overflows the log.
+{{end}}
 - `print(...)` or `console.log(...)` adds a line to the answer's `logs`, up to 50. The value of the last expression comes back as `result`, cut at 20,000 characters, or 400,000 with a `limit`.
 - A refused operation throws an Error naming the operation's number and what to fix. Uncaught, no edit lands and the answer gives the line. An edit script may catch it and continue. A failed operation in a creation script creates no deck.
 - The sandbox has no network, files, modules, timers or `await`. A script runs at most 20 seconds and 64 MB, is at most 100,000 characters, and makes at most 500 changes. Split bigger work over several calls.
 
+{{deck}}
 ```
 const v = variables({});
 const left = v["layout.margin.side"];
@@ -64,6 +85,23 @@ text("caption", "Source: FY26 segment report", across(v["layout.region.source.y"
 screenshot({ target: s });
 get({ target: s }).problems
 ```
+{{page}}
+```
+const v = variables({ colors: { background: "#f4efe6", text: "#1d1a16", accent1: "#b83a1c" }, fonts: { heading: "Bricolage Grotesque", body: "Inter" } });
+const page = get().slides[0], { w: PW, h: PH } = get().size;
+const L = v["layout.margin.side"], W = v["layout.region.body.w"], T = v["layout.region.body.y"], H = v["layout.region.body.h"];
+const box = (id) => get({ target: id }).box;
+const art = insert({ parent: page, kind: "frame", name: "Art", clip: true, fill: "background", box: { x: 0, y: 0, w: PW, h: PH } });
+insert({ parent: art, kind: "shape", name: "Sun", shape: "ellipse", fill: "accent1", box: { x: PW * 0.3, y: PH * 0.5, w: PW, h: PW } });
+const first = PW / 8;
+const word = insert({ parent: page, kind: "text", name: "Message", text: "Open late", textStyle: "title", weight: "ExtraBold", size: first, lineHeight: 0.95, resize: "widthAndHeight", box: { x: L, y: T, w: W, h: first } });
+update({ target: word, size: Math.floor(first * W / box(word).w) });
+const body = Math.round(PW * 0.045);
+insert({ parent: page, kind: "text", name: "Support", text: "Thursdays\nuntil 22:00", textStyle: "body", weight: "SemiBold", size: body, box: { x: L, y: T + H - body * 3, w: W * 0.4, h: body * 3 } });
+screenshot({ target: page });
+get({ target: page }).problems
+```
+{{end}}
 
 ## Operations
 
@@ -96,14 +134,20 @@ get({ target: s }).problems
 
 ## Look fields
 
+{{deck}}
 Sizes are pixels on the deck's slide, 1920 by 1080 for 16:9. The `look` guide lists every field, value and limit, with theme colours, text styles and binding by name: read it before you design.
+{{page}}
+Sizes are pixels on the page, whose size is `get().size`. The `look` guide lists every field, value and limit, with theme colours, text styles and binding by name: read it before you design.
+{{end}}
 
 ## The answer
 
 - `names` gives the id of each layer named with `name`; other new ids are what their operations returned.
 - `problems` lists what is off on the slides the call touched, such as overflow, overlap, small text or low contrast, and how to fix each. Fix each one unless you or the person meant it.
 - Send `runId` with every later call in your turn, and to `airdesign_stop_run` when you are done.
+{{deck}}
 - To build faster, split the slides across parallel agents once the look is set: each agent starts its own run with its first call, keeps its own `runId`, changes only its own slides and stops its own run.
+{{end}}
 
 ## Refusals
 

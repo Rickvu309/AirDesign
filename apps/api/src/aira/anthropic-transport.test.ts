@@ -1,13 +1,14 @@
 import { airaTools, sentWithoutScreenshots, type ModelMessage, type ResultBlock } from "@airdesign/catalog"
 import { expect, it } from "vitest"
-import { airaSystem, type ModelCall } from "./aira.js"
+import { type ModelCall } from "./aira.js"
+import { airaSystems } from "./aira-systems.js"
 import { anthropicRequest } from "./anthropic-transport.js"
 
 const first: ModelMessage = { role: "user", content: "Build the board deck." }
 const call = {
   model: "claude-sonnet-5-5",
   max_tokens: 32_000,
-  system: airaSystem,
+  system: airaSystems.deck,
   tools: airaTools,
   messages: [first],
   metadata: { user_id: "test" },

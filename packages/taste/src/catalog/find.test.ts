@@ -11,7 +11,7 @@ import { examplesOf, findIndex, findScored, purposes, queryLength, shownOf, weak
 
 describe("find's index", () => {
   it("gives every unit a line on what it is for and words beyond its name", () => {
-    const bare = findIndex()
+    const bare = findIndex("deck")
       .units.filter(({ unit, weights }) => {
         const named = new Set(wordsOf(unit.name))
         return unit.for.trim() === "" || [...weights.keys()].every((word) => named.has(word))
@@ -21,14 +21,14 @@ describe("find's index", () => {
   })
 
   it("fits every unit alone in a find answer", () => {
-    const large = findIndex()
+    const large = findIndex("deck")
       .units.filter(({ unit }) => Buffer.byteLength(JSON.stringify(unit)) > 4_000)
       .map(({ unit }) => unit.name)
     expect(large).toEqual([])
   })
 
   it("keeps each synonym one word, pointing at words the catalog holds", () => {
-    const { rarity } = findIndex()
+    const { rarity } = findIndex("deck")
     const dead = Object.entries(findWords.synonyms).flatMap(([word, meant]) =>
       meant.flatMap(wordsOf).some((each) => !rarity.has(each)) || wordsOf(word).join() !== word ? [word] : [],
     )
@@ -36,12 +36,12 @@ describe("find's index", () => {
   })
 
   it("answers the same order every time", () => {
-    const once = findScored("compare two options side by side").map(({ unit }) => unit.name)
-    expect(findScored("compare two options side by side").map(({ unit }) => unit.name)).toEqual(once)
+    const once = findScored("compare two options side by side", "deck").map(({ unit }) => unit.name)
+    expect(findScored("compare two options side by side", "deck").map(({ unit }) => unit.name)).toEqual(once)
   })
 
   it("gives every block at least one purpose kind", () => {
-    const bare = findIndex()
+    const bare = findIndex("deck")
       .units.filter(({ unit, purposes: served }) => unit.kind === "block" && served.size === 0)
       .map(({ unit }) => unit.name)
     expect(bare).toEqual([])
@@ -49,7 +49,7 @@ describe("find's index", () => {
 
   it("uses every entry of the purpose words: each names a need, job or evidence line, and each purpose serves a block", () => {
     const lines = new Set<string>(Object.values(jobEvidence).flat())
-    const served = new Set(findIndex().units.flatMap(({ purposes: each }) => [...each]))
+    const served = new Set(findIndex("deck").units.flatMap(({ purposes: each }) => [...each]))
     const unused = Object.entries(purposes).flatMap(([purpose, held]) => [
       ...(served.has(purpose) ? [] : [purpose]),
       ...(held.needs ?? []).filter((need) => !Object.hasOwn(needs, need)),
@@ -64,17 +64,17 @@ describe("find's index", () => {
   it("reads only the start of a long query", () => {
     const start = "revenue by region for each quarter "
     const long = start.repeat(Math.ceil(100_000 / start.length))
-    const names = (query: string) => findScored(query).map(({ unit }) => unit.name)
+    const names = (query: string) => findScored(query, "deck").map(({ unit }) => unit.name)
     expect(names(long)).toEqual(names(long.slice(0, queryLength)))
   })
 
   it("calls an answer weak when the first hit covers under half the ask", () => {
-    expect(weakOf(findScored("funnel with stages"))).toBe(false)
-    expect(weakOf(findScored("a crossword puzzle about our revenue"))).toBe(true)
+    expect(weakOf(findScored("funnel with stages", "deck"))).toBe(false)
+    expect(weakOf(findScored("a crossword puzzle about our revenue", "deck"))).toBe(true)
   })
 
   it("gives the last slot to another kind only when it covers half the ask, and otherwise keeps the rank", () => {
-    const ranked = findScored("funnel with stages")
+    const ranked = findScored("funnel with stages", "deck")
     const shown = shownOf(ranked, 5)
     expect(shown.slice(0, 4)).toEqual(ranked.slice(0, 4))
     const [other] = ranked
@@ -102,7 +102,7 @@ describe("find's index", () => {
     const shared = [...given].flatMap(([ask, blocks]) =>
       blocks.length > 1 ? [`"${ask}" is given to ${blocks.join(" and ")}`] : [],
     )
-    const indexed = new Set(findIndex().units.map(({ unit }) => unit.name))
+    const indexed = new Set(findIndex("deck").units.map(({ unit }) => unit.name))
     const stray = Object.keys(findExamples).flatMap((name) =>
       indexed.has(name) ? [] : [`${name} in find-examples.json names no offered block or guide`],
     )
@@ -110,12 +110,12 @@ describe("find's index", () => {
   })
 
   it("keeps a piece's size beside what it is for", () => {
-    const cover = findIndex().units.find(({ unit }) => unit.name === "kit/logo-cover")!.unit
+    const cover = findIndex("deck").units.find(({ unit }) => unit.name === "kit/logo-cover")!.unit
     expect(cover.size).toBe("1440 by 600")
   })
 
   it("keeps a piece's placement in what it is for", () => {
-    const cover = findIndex().units.find(({ unit }) => unit.name === "kit/logo-cover")!.unit
+    const cover = findIndex("deck").units.find(({ unit }) => unit.name === "kit/logo-cover")!.unit
     expect(cover.for).toBe(
       "`Logo`, `Title`, `Audience` and `Date` open a deck for one client. Place it at `layout.margin.side` and `layout.region.title.y`.",
     )
@@ -125,7 +125,7 @@ describe("find's index", () => {
 describe("the fill-the-body guide and the blocks", () => {
   const questions = [...blockDefinitions.keys(), "question", "list", "agenda", "checklist", "decision tree"]
   it.each(questions)("never shows the fill-the-body guide among the hits find shows for %s", (query) => {
-    const shown = shownOf(findScored(query), 5)
+    const shown = shownOf(findScored(query, "deck"), 5)
     expect(shown.map(({ unit }) => unit.name)).not.toContain("fill-the-body")
   })
 })

@@ -1,0 +1,29 @@
+{
+  "name": "page-bench",
+  "prompt": "Work in AirDesign, in the page file already there. {brief} Finish the run when the page is done.",
+  "briefs": "briefs",
+  "setup": "node \"$TRIAL_TASK_DIR/../three-slides/stack.ts\" up && node \"$TRIAL_TASK_DIR/page.ts\" start",
+  "checks": [
+    { "name": "page read and pictured", "run": "node \"$TRIAL_TASK_DIR/page.ts\" read" },
+    { "name": "same file", "run": "node \"$TRIAL_TASK_DIR/page.ts\" \"same file\"" },
+    { "name": "format kept", "run": "node \"$TRIAL_TASK_DIR/page.ts\" \"format kept\"" },
+    { "name": "no blank page", "run": "node \"$TRIAL_TASK_DIR/page.ts\" \"no blank page\"" },
+    { "name": "clean findings", "run": "node \"$TRIAL_TASK_DIR/page.ts\" \"clean findings\"" }
+  ],
+  "teardown": "node \"$TRIAL_TASK_DIR/../three-slides/stack.ts\" down",
+  "primary": "tokensIn",
+  "stepMinutes": 20,
+  "pictureQuestion": "Two pictures are in this folder: A.png and B.png. Read both images.\nEach shows one finished page on a grey ground, made from the same brief. The grey ground is not part of the page.\nA demanding client asked for this page. Which one would they rather receive? Judge it at the size it is really used, not at the size of the picture: an A4 page is paper in the hand, a poster hangs on a wall and is read from a few steps away, and a square, portrait or story post is seen on a phone for a second or two. The better page has one message seen first, a clear order for everything after it, type that reads at that size, the brief's facts right, and nothing clipped, crowded or broken. It is composed for its own shape, not a slide turned on its side.\nIf neither is clearly better, call a tie.\nAnswer with one line of JSON and nothing else: {\"pick\": \"A\" or \"B\" or \"tie\", \"reason\": \"<one or two sentences>\"}",
+  "agent": {
+    "runner": "claude",
+    "model": "claude-opus-5-6",
+    "minutes": 30,
+    "tools": ["mcp__airdesign"],
+    "args": ["--effort", "medium", "--max-budget-usd", "30", "--max-turns", "150"],
+    "pass": ["ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL"]
+  },
+  "arms": {
+    "main": { "env": { "AIRDESIGN_REF": "origin/main" } },
+    "change": {}
+  }
+}

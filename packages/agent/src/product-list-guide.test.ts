@@ -11,7 +11,7 @@ let calls = 0
 const next = () => `list${String((calls += 1))}`
 
 const example = () =>
-  [...(guide("archetype-room")?.markdown ?? "").matchAll(/\n```\n([\s\S]*?)\n```/g)]
+  [...(guide("archetype-room", "deck")?.markdown ?? "").matchAll(/\n```\n([\s\S]*?)\n```/g)]
     .map((found) => found[1]!)
     .find((code) => code.includes("product-list"))
 

@@ -1,0 +1,1 @@
+Make an A3 poster for the launch of Ember, a palm-sized hand warmer that also charges a phone. It hangs in outdoor shops and train stations. Facts: warm in 20 seconds, 9 hours of heat, 10,000 mAh, 190 g, sand-cast aluminium body with a ribbed waist. On sale 14 November, 79 dollars, at emberwarm.example. Show the product itself in 3D.

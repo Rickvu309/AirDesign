@@ -5,7 +5,11 @@ description: "Run a labelled 3D science lesson from a studio recipe."
 
 # Study models
 
+{{deck}}
 Read one recipe with `airdesign_read_skill({ name: "study-heart" })`. Run its script after the cover. Each adds a slide with a claim and editable labels.
+{{page}}
+Read one recipe with `airdesign_read_skill({ name: "study-heart" })`. Its script is written for a slide 1920 wide: on a page, leave out the slide and the title it inserts, place the drawing on `get().slides[0]` in a `box` inside the page, set its words at or above the page's smallest size (`real-size`) and move the labels apart to fit. Each draws the subject and editable labels.
+{{end}}
 
 - Anatomy. Trace blood flow with `study-heart`, compare lobes with `study-brain`, follow light through `study-eye`, show a ball-and-socket joint with `study-hip`, follow an impulse to a synapse with `study-neuron`, trace filtrate through a kidney with `study-nephron`, follow food through `study-digestion` or slide the filaments of `study-sarcomere`.
 - Biology. Locate organelles in `study-animal-cell`, set a plant cell apart with `study-plant-cell`, show how pollen moves in `study-flower`, cut through a leaf with `study-leaf`, find both stages of photosynthesis in `study-chloroplast` or pair the bases of `study-dna`.

@@ -5,8 +5,16 @@ description: "Run this to draw a 2D wall elevation (mặt đứng nội thất),
 
 # Wall elevation
 
+{{deck}}
 Run this script in one execute call on a wide deck. For a single elevation, start on the first slide and skip the cover. Use a separate slide for any requested 3D view.
+{{page}}
+Run this script in one execute call.
+{{end}}
 
+{{page}}
+On a page, draw on the page you have, leave out any cover, title or new slide, and scale the drawing: its coordinates are for a slide 1920 wide.
+
+{{end}}
 Edit the first line. Choose media for a TV, wardrobe for fitted storage, bed for a headboard, run for kitchen cabinets or shrine for an altar wall. Use whole millimetres from the plan. W is the wall width, H the clear height and bay the width at each end. The centre takes the rest. The person is 1700 mm tall. Treat unmeasured sizes as proposals. Match the codes, names and colours to `finish-board`. Check where each leader lands with `screenshot`.
 
 ```

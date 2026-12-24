@@ -11,7 +11,7 @@ const host: DeckHost = memoryDecks(() => doom.doomFromTree({ theme: testTheme, s
 let calls = 0
 const next = () => `archetypes${String((calls += 1))}`
 
-const scriptOf = (name: string) => /\n```\n([\s\S]*?)\n```/.exec(guide(name)!.markdown)![1]!
+const scriptOf = (name: string) => /\n```\n([\s\S]*?)\n```/.exec(guide(name, "deck")!.markdown)![1]!
 
 type Part = {
   name: string
@@ -46,9 +46,9 @@ const pages = [
 
 describe("the archetypes", () => {
   it.each(pages)("sends a reader to %s from the studio index and the pages that read it", (name, from) => {
-    for (const page of from) expect(guide(page)?.markdown, page).toContain(`\`${name}\``)
-    expect(guide(name)?.listed).toBe(false)
-    expect(guide(name)?.markdown).toContain("Change these to make your subject:")
+    for (const page of from) expect(guide(page, "deck")?.markdown, page).toContain(`\`${name}\``)
+    expect(guide(name, "deck")?.listed).toBe(false)
+    expect(guide(name, "deck")?.markdown).toContain("Change these to make your subject:")
   })
 
   it(

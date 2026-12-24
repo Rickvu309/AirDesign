@@ -1,0 +1,1 @@
+Make a square post for a city library that shares one result: children who joined the summer reading club read 31 minutes a day in August, up from 12 minutes in June. July was 22 minutes. 640 children took part. Source: reading logs, summer 2026. Parents scroll past it on their phones.

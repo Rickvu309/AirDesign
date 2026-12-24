@@ -4,6 +4,9 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
 
+import { type Product, products } from "@airdesign/doom"
+
+import { forProduct, readBy } from "./for-product.js"
 import { blocks, guide, guides, needs } from "./index.js"
 import { offeredBlocks } from "./catalog/offered-blocks.js"
 import { families } from "./families/kit/index.js"
@@ -38,20 +41,26 @@ const sha256 = (bytes: Uint8Array) => `sha256:${createHash("sha256").update(byte
 const folders = guideFoldersIn(filesDir)
 const folderOf = (name: string) => folders.find((folder) => folder.split("/").at(-1) === name)!
 const skillFile = (name: string) => readFileSync(path.join(filesDir, folderOf(name), "SKILL.md"), "utf8")
-const linesOf = (name: string) => skillFile(name).trimEnd().split("\n").length
+const shownTo = (name: string, product: Product) => forProduct(skillFile(name), product)
+const linesOf = (name: string, product: Product) => shownTo(name, product).trimEnd().split("\n").length
+const foldersOf = (product: Product) => folders.filter((folder) => readBy(folder.split("/").at(-1)!, product))
 
-describe("guides", () => {
-  const all = guides()
+describe.each(products)("the guides a %s reads", (product) => {
+  const all = guides(product)
   const listed = all.map((each) => each.name)
   const kit = all.find(({ name }) => name === "kit")
 
   it("reads every SKILL.md folder as a guide named by its own folder, each name once", () => {
-    expect(listed).toEqual(folders.map((folder) => folder.split("/").at(-1)!).sort())
+    expect(listed).toEqual(
+      foldersOf(product)
+        .map((folder) => folder.split("/").at(-1)!)
+        .sort(),
+    )
     expect(new Set(listed).size).toBe(listed.length)
     expect(listed).toEqual(expect.arrayContaining(["air-mode", "execute", "look", "kit"]))
     for (const each of all) {
       expect(each.folder).toBe(folderOf(each.name).split("/")[0])
-      const raw = skillFile(each.name)
+      const raw = shownTo(each.name, product)
       expect(raw.startsWith(`---\nname: ${each.name}\n`)).toBe(true)
       expect(each.description.length).toBeGreaterThan(0)
       expect(each.description.length).toBeLessThanOrEqual(1024)
@@ -59,10 +68,10 @@ describe("guides", () => {
   })
 
   it("reads each guide body and fills the kit’s map of needs", () => {
-    for (const each of guides()) {
-      const raw = skillFile(each.name)
+    for (const each of all) {
+      const raw = shownTo(each.name, product)
       const body = raw.slice(raw.indexOf("\n---\n", 4) + 5).trim()
-      expect(guide(each.name)).toEqual(each)
+      expect(guide(each.name, product)).toEqual(each)
       if (each.name === "kit") {
         const [before, after] = body.replace("{{jobs}}", jobMap).split("{{needs}}")
         expect(each.markdown.startsWith(before!)).toBe(true)
@@ -78,7 +87,7 @@ describe("guides", () => {
 
   it.each(Object.entries(needs))("lists ungrouped %s blocks on their need page, one line each", (need, when) => {
     expect(listed).not.toContain(`kit/${need}`)
-    const page = guide(`kit/${need}`)
+    const page = guide(`kit/${need}`, product)
     expect(page?.description).toBe(when)
     const lines = page?.markdown.split("\n").filter((line) => line.startsWith("- `")) ?? []
     expect(lines).toEqual(
@@ -90,15 +99,15 @@ describe("guides", () => {
     expect(Object.keys(needs)).not.toContain(family)
     expect(blockCases.map(({ name }) => name)).not.toContain(family)
     expect(listed).not.toContain(`kit/${family}`)
-    const page = guide(`kit/${family}`)
+    const page = guide(`kit/${family}`, product)
     expect(page?.description).toBe(description)
     const lines = page?.markdown.split("\n").filter((line) => line.startsWith("- `")) ?? []
     expect(lines).toEqual(definitions.filter((block) => block.family === family).map(blockLine))
   })
 
   it("lists the bar and options table on their needs' pages", () => {
-    expect(guide("kit/prove")?.markdown).toContain("- `bar` (plot). Rank categories.")
-    expect(guide("kit/compare")?.markdown).toContain("- `options-table` (grid).")
+    expect(guide("kit/prove", product)?.markdown).toContain("- `bar` (plot). Rank categories.")
+    expect(guide("kit/compare", product)?.markdown).toContain("- `options-table` (grid).")
   })
 
   it.each(blockCases)("names $name separately from its need", ({ name, need }) => {
@@ -109,7 +118,7 @@ describe("guides", () => {
   it.each(blockCases)("opens $name's details without adding it to the skill listing", ({ name, props }) => {
     const detail = `kit/${name}`
     expect(listed).not.toContain(detail)
-    const markdown = guide(detail)?.markdown
+    const markdown = guide(detail, product)?.markdown
     expect(markdown).toContain("Minimum box")
     expect(markdown).toContain("Default box")
     for (const [key, { type, default: value }] of Object.entries(props)) {
@@ -123,7 +132,7 @@ describe("guides", () => {
   })
 
   it("serves each kit piece as its line from the kit guide, with the copy call that places it", () => {
-    const kit = guide("kit")?.markdown ?? ""
+    const kit = guide("kit", product)?.markdown ?? ""
     for (const name of [
       "cover",
       "logo-cover",
@@ -133,7 +142,7 @@ describe("guides", () => {
       "cloud-zone",
       "service-card",
     ]) {
-      const page = guide(`kit/${name}`)?.markdown ?? ""
+      const page = guide(`kit/${name}`, product)?.markdown ?? ""
       const line = kit.split("\n").find((each) => each.startsWith(`- \`kit/${name}\` (`))
       expect(line, name).toBeDefined()
       expect(page, name).toContain(line!.slice(2))
@@ -142,15 +151,16 @@ describe("guides", () => {
   })
 
   it("shows the bar's box bindings and refuses an inexact path", () => {
-    expect(guide("kit/bar")?.markdown).toContain("Width `layout.region.bar.w`, height `layout.region.body.h`")
-    expect(guide("kit/../bar")).toBeUndefined()
+    expect(guide("kit/bar", product)?.markdown).toContain("Width `layout.region.bar.w`, height `layout.region.body.h`")
+    expect(guide("kit/../bar", product)).toBeUndefined()
   })
 
   it("lists every file of a guide with the digest and size of its bytes", () => {
-    for (const each of guides()) {
+    for (const each of all) {
       expect(each.files[0]?.path).toBe("SKILL.md")
       for (const file of each.files) {
-        const bytes = readFileSync(path.join(filesDir, folderOf(each.name), file.path))
+        const written = readFileSync(path.join(filesDir, folderOf(each.name), file.path))
+        const bytes = file.path === "SKILL.md" ? Buffer.from(shownTo(each.name, product)) : written
         if (each.name === "kit" && file.path === "SKILL.md") {
           expect(new TextDecoder().decode(file.bytes)).toBe(
             bytes
@@ -168,16 +178,16 @@ describe("guides", () => {
         expect(file.digest).toBe(sha256(file.bytes))
       }
     }
-    expect(guide("kit")?.files.map((file) => file.path)).toContain("cover.json")
+    expect(guide("kit", product)?.files.map((file) => file.path)).toContain("cover.json")
   })
 
   it("holds no share circle and no standalone avoid or review guide", () => {
-    const names = guides().map((each) => each.name)
+    const names = all.map((each) => each.name)
     for (const gone of ["avoid", "review", "charts/donut"]) expect(names, gone).not.toContain(gone)
   })
 
   it("reads a guide only by its exact name", () => {
-    expect(guide("air-mode")?.name).toBe("air-mode")
+    expect(guide("air-mode", product)?.name).toBe("air-mode")
     for (const name of [
       "",
       "air-mode.md",
@@ -192,7 +202,7 @@ describe("guides", () => {
       "/etc/passwd",
       "missing",
     ])
-      expect(guide(name), name).toBeUndefined()
+      expect(guide(name, product), name).toBeUndefined()
   })
 
   it("lists only air-mode and the playbooks; every other guide is read by name", () => {
@@ -201,7 +211,7 @@ describe("guides", () => {
     )
     for (const each of all)
       expect(each.listed, each.name).toBe(each.folder === "air-mode" || each.folder === "playbooks")
-    expect(guide("kit/bar")?.listed).toBe(false)
+    expect(guide("kit/bar", product)?.listed).toBe(false)
   })
 
   it.each([
@@ -215,7 +225,7 @@ describe("guides", () => {
     expect(held.length).toBeGreaterThan(0)
     for (const each of held) {
       expect(each.description.startsWith(opening), each.name).toBe(true)
-      if (most > 0) expect(linesOf(each.name), each.name).toBeLessThanOrEqual(most)
+      if (most > 0) expect(linesOf(each.name, product), each.name).toBeLessThanOrEqual(most)
     }
   })
 
@@ -232,7 +242,9 @@ describe("guides", () => {
         /\n\n(`get\(\)` (checks it: problem `[a-z-]+`(, `[a-z-]+`)*( or `[a-z-]+`)?|does not check it yet, so check it yourself|leaves it to you: judge it on the screenshot)|`findings\(\)` advises on it: advisory `[a-z-]+`)\.$/,
       )
   })
+})
 
+describe("guides that differ by product", () => {
   it.each([
     ["12 words or fewer", "title-length"],
     ["40 words", "body-length"],
@@ -240,9 +252,55 @@ describe("guides", () => {
     ["zero baseline", "zero-baseline"],
     ["re-add every total", "recompute-totals"],
   ])("states the limit %j in the %s rule alone", (limit, owner) => {
-    const saying = all
+    const saying = guides("deck")
       .filter((each) => each.markdown.toLowerCase().includes(limit.toLowerCase()))
       .map((each) => each.name)
     expect(saying).toEqual([owner])
   })
+
+  it("gives a deck no page guide, and a page no guide that plans, titles or fills slides", () => {
+    const named = (product: Product) => guides(product).map(({ name }) => name)
+    const [deck, page] = [named("deck"), named("page")]
+    expect(page.filter((name) => !deck.includes(name)).sort()).toEqual(
+      ["new-page", "no-slide-furniture", "one-message", "page-edge", "real-size", "three-levels"].sort(),
+    )
+    expect(deck.filter((name) => !page.includes(name)).sort()).toEqual(
+      [
+        "action-title",
+        "body-length",
+        "deck-length",
+        "fill-the-body",
+        "from-template",
+        "interior-concept",
+        "live-or-read-alone",
+        "mood-board",
+        "new-deck",
+        "one-slide-one-claim",
+        "outline",
+        "readable-size",
+        "redesign-deck",
+        "title-length",
+        "titles-tell-the-story",
+      ].sort(),
+    )
+  })
+
+  it("leaves no product mark in any guide", () => {
+    for (const each of products.flatMap((product) => guides(product)))
+      expect(`${each.description}\n${each.markdown}`, each.name).not.toMatch(/\{\{(deck|page|end)\}\}/)
+  })
+})
+
+const slideSteps =
+  /after the cover|adds? a slide|first content slide|no later slide|below the title|\bsize\.\d+|skip the cover|separate slide/iu
+const prose = (text: string) => text.replaceAll(/```[\s\S]*?```/gu, "")
+
+it("never sends an agent on a page to a cover, another slide or a slide's own type size", () => {
+  const told = guides("page").flatMap(({ name, markdown }) =>
+    prose(markdown)
+      .split("\n")
+      .filter((line) => slideSteps.test(line))
+      .map((line) => `${name}: ${line.slice(0, 120)}`),
+  )
+  expect(told).toEqual([])
 })

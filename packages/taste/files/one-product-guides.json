@@ -1,0 +1,20 @@
+{
+  "deck": [
+    "action-title",
+    "body-length",
+    "deck-length",
+    "fill-the-body",
+    "from-template",
+    "interior-concept",
+    "live-or-read-alone",
+    "mood-board",
+    "new-deck",
+    "one-slide-one-claim",
+    "outline",
+    "readable-size",
+    "redesign-deck",
+    "title-length",
+    "titles-tell-the-story"
+  ],
+  "page": ["new-page", "no-slide-furniture", "one-message", "page-edge", "real-size", "three-levels"]
+}

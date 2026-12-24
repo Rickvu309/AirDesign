@@ -9,6 +9,10 @@ For a wet room or up to 10 m² use `small-room` with `board=true` to show the wh
 
 Run this wide House example as one slide. Two figures share the same materials. Lay physical samples on the left, lit from one side with real thickness and a soft shadow, and show the island at eye level in the light from the side window. Keep existing branding with `variables({})` in a styled deck.
 
+{{page}}
+On a page, draw on the page you have, leave out any cover, title or new slide, and scale the drawing: its coordinates are for a slide 1920 wide.
+
+{{end}}
 ```
 const v=variables({colors:{background:"#fcfaf5",background2:"#eae5dc",text:"#302d26",text2:"#655f54",accent1:"#805929",accent2:"#6b7259",accent3:"#bf9166"},fonts:{heading:"Spectral",body:"Be Vietnam Pro"}});
 const slide=insert({kind:"slide"});

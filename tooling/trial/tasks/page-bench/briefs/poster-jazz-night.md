@@ -1,0 +1,1 @@
+Make an A3 poster for Low Tide, a jazz night by the harbour. Friday 22 August, doors 19:30, music 20:15. The Marlow Quartet, then Ines Okafor on solo double bass. Pier 4 Boathouse, 12 Quay Road. Tickets 18, at the door 22. No photos of the band exist yet.

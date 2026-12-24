@@ -8,7 +8,7 @@ import tuned from "./find-asks/tuned.json" with { type: "json" }
 
 type Ask = { readonly ask: string; readonly kind?: string; readonly want: readonly string[] }
 
-const hitsFor = ({ ask, kind }: Ask) => shownOf(findScored(ask, kind as FindKind | undefined), 5)
+const hitsFor = ({ ask, kind }: Ask) => shownOf(findScored(ask, "deck", kind as FindKind | undefined), 5)
 
 function placed(asks: readonly Ask[]) {
   const at = asks.map((each) => {

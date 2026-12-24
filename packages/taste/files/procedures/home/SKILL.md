@@ -7,6 +7,10 @@ description: "Run this for a whole apartment or house deck, a client presentatio
 
 Adapt this 70 m² plan. Use metres, y down, and cm for shapes. Set limit in millions or null. List requested rooms in views. For four slides use two views. **Run each returned next script separately.** Check pictures. Rerun after edits.
 
+{{page}}
+This makes several slides. On a page, draw one view instead: `plan` for the layout or `archetype-room` for a room.
+
+{{end}}
 Use null for unknown prices. Fee, works and reserve are proposed allowances. See `room-spreads` for details.
 
 ```

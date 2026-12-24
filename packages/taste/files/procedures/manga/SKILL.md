@@ -21,6 +21,10 @@ Read `manga-colour` for a colour, manhwa or webtoon page, and `manga-ink` for ha
 
 Run this in `airdesign_execute`. It sets a portrait page size, so on an existing deck drop the `variables` line and use its size. `part` boxes are fractions of the panel; an inner edge follows a slanted side.
 
+{{page}}
+On a page, leave out the `variables({ size })` line, which would resize the file, and set `W` and `H` from `get().size`.
+
+{{end}}
 ```
 const W = 840, H = 1188, ink = "text", paper = "background";
 variables({ size: { w: W, h: H } });

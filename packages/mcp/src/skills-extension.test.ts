@@ -40,7 +40,7 @@ it("negotiates the skills extension and lists air-mode and the playbooks at thei
     expect(client.getServerCapabilities()?.extensions?.[SKILLS_EXTENSION_ID]).toEqual({})
     const listing = await new SkillsClient(client).list()
     expect(listing.invalid).toEqual([])
-    const listed = guides().filter((each) => each.listed)
+    const listed = guides("deck").filter((each) => each.listed)
     expect(listed.map((each) => each.name)).toContain("air-mode")
     expect(listing.skills.map((skill) => skill.uri).sort()).toEqual(
       listed.map((each) => `skill://${each.name}/SKILL.md`).sort(),
@@ -65,7 +65,7 @@ it("gets an unlisted guide by its skill URI and reads its SKILL.md with a matchi
 
     const verified = await new SkillsClient(client).read(skill)
     expect(verified.verified).toBe(true)
-    expect(verified.body?.trim()).toBe(guide("action-title")?.markdown)
+    expect(verified.body?.trim()).toBe(guide("action-title", "deck")?.markdown)
   })
 })
 

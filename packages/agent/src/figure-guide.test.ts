@@ -7,10 +7,10 @@ import { scriptLimits } from "./budget.js"
 import { callTool, type DeckHost } from "./index.js"
 import { memoryDecks } from "./testing/memory-decks.js"
 
-const markdown = guide("figure")?.markdown ?? ""
-const studio = guide("studio")?.markdown ?? ""
-const light = guide("studio-light")?.markdown ?? ""
-const page = (name: string) => `${guide(`studio-${name}`)?.markdown ?? ""}\n`
+const markdown = guide("figure", "deck")?.markdown ?? ""
+const studio = guide("studio", "deck")?.markdown ?? ""
+const light = guide("studio-light", "deck")?.markdown ?? ""
+const page = (name: string) => `${guide(`studio-${name}`, "deck")?.markdown ?? ""}\n`
 const host: DeckHost = {
   ...memoryDecks(() => doom.doomFromTree({ theme: testTheme, slides: [] }).doom),
   screenshots: async (_deck, _fold, slides) => new Map(slides.map((slide) => [slide, "QUFB"])),
@@ -371,7 +371,7 @@ describe("the figure guide", () => {
     expect(litParts).toBe(1)
   })
 
-  const study = guide("study")?.markdown ?? ""
+  const study = guide("study", "deck")?.markdown ?? ""
   const models = [
     "heart",
     "brain",
@@ -389,7 +389,7 @@ describe("the figure guide", () => {
     const name = `study-${model}`
     expect(studio).toContain("`study`")
     expect(study).toContain(name)
-    const page = guide(name)
+    const page = guide(name, "deck")
     expect(page?.listed).toBe(false)
     expect(page?.files[0]?.size).toBeLessThanOrEqual(12_000)
     const script = /\n```\n([\s\S]*?)\n```/.exec(page!.markdown)?.[1]
@@ -409,7 +409,7 @@ describe("the figure guide", () => {
     expect(visible).toEqual(labels)
   })
 
-  const products = guide("products")?.markdown ?? ""
+  const products = guide("products", "deck")?.markdown ?? ""
   const recipes = [
     "camera",
     "watch",
@@ -432,7 +432,7 @@ describe("the figure guide", () => {
     const name = `product-${model}`
     expect(studio).toContain("`products`")
     expect(products).toContain(name)
-    const page = guide(name)
+    const page = guide(name, "deck")
     expect(page?.listed).toBe(false)
     expect(page?.files[0]?.size).toBeLessThanOrEqual(12_000)
     const script = /\n```\n([\s\S]*?)\n```/.exec(page!.markdown)?.[1]

@@ -29,7 +29,8 @@
     "files/maps/*.json",
     "files/variables/**/*.json",
     "files/blocks/*.json",
-    "files/fonts/*.json"
+    "files/fonts/*.json",
+    "files/one-product-guides.json"
   ],
   "references": [{ "path": "../doom" }, { "path": "../fonts" }]
 }

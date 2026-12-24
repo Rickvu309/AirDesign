@@ -1,11 +1,19 @@
 ---
 name: look
+{{deck}}
 description: "Run before designing: everything a layer and a slide can take in `airdesign_execute`, with every value and limit. Fills, gradients, type, fonts, shapes, effects, frames, connectors, pictures."
+{{page}}
+description: "Run before designing: everything a layer and a page can take in `airdesign_execute`, with every value and limit. Fills, gradients, type, fonts, shapes, effects, frames, connectors, pictures."
+{{end}}
 ---
 
 # Everything you can use
 
+{{deck}}
 This is the whole surface. Every field below is yours to set on any layer, with raw values, whenever the design wants it. Sizes are pixels on the deck's slide: 1920 by 1080 for 16:9, 1440 by 1080 for 4:3. A field a kind does not take is refused with the list of fields it does take.
+{{page}}
+This is the whole surface. Every field below is yours to set on any layer, with raw values, whenever the design wants it. Sizes are pixels on the page, whose size is `get().size`. The operations call a page a slide, and it takes every field a slide does. A field a kind does not take is refused with the list of fields it does take.
+{{end}}
 
 ## Layer kinds and their fields
 
@@ -35,13 +43,24 @@ This is the whole surface. Every field below is yours to set on any layer, with 
 - `opacity`: 0 to 1.
 - `effect`: `soft`, `lifted`, `glow`, `none`, the theme's three shadows. `effectOpacity`: 0 to 1, how strong that shadow is.
 - `dropShadow` and `innerShadow`: `{ color, x, y, blur, spread, opacity? }` or `"none"`. `x`, `y` and `spread` run -1,000 to 1,000, `blur` 0 to 1,000. A `dropShadow` replaces the drop shadows of `effect`.
+{{deck}}
 - `blur`: 0 to 1,000, blurs the layer itself. A blurred ellipse with a gradient fill makes a soft glow or a colour wash behind other layers.
+{{page}}
+- `blur`: 0 to 1,000, blurs the layer on screen, but a screenshot and an exported file still show its hard edge. For a soft glow, fill an ellipse with a radial gradient whose last colour is exactly the colour behind it.
+{{end}}
 - `backgroundBlur`: 0 to 1,000, blurs what lies behind the layer, for frosted glass over a photo. The PDF leaves it out, so give the layer a fill that reads alone.
 - `mask: true` makes a layer the mask of the layers after it in its frame. `clip: true` on a frame cuts its children at its edge.
 
 ## Type
 
 - `textStyle`: `display`, `bigNumber`, `title`, `heading`, `body`, `body2`, `caption`, `label`. Each sets size, font, weight, line height and spacing together; read them in `variables({})` as `text.<style>`.
+{{page}}
+- These styles are sized for a slide. On a page, take `title` or `body` for its font, so a restyle still reaches the layer, and set `size`, `weight` and `lineHeight` over it.
+- To fit one line to a width, insert it with `resize: "widthAndHeight"`, read its `box` with `get({ target })`, and scale `size` by the ratio.
+- `heading` takes the body font; only `display`, `bigNumber` and `title` take the heading font.
+- `**bold**` shows only when the layer sets no `weight`; with one, use `ranges`. Some serif families draw old-style figures that dip below the line: look at a price or a date before you keep the font.
+- Overlap is measured on the line's box, not its ink, so big lines set close need a smaller `lineHeight`.
+{{end}}
 - Or set type directly, on top of a text style or without one:
   - `size`: 1 to 2,000.
   - `font`: any Google Fonts family by its name, 1,950 of them, such as `Inter`, `Fraunces`, `Space Grotesk`, `Instrument Serif`, `Bricolage Grotesque`, `Playfair Display`, `IBM Plex Sans`, `JetBrains Mono`, `Anton`, `Bebas Neue`. `variables({ fonts: { heading, body } })` sets the deck's two families.

@@ -24,13 +24,13 @@ it("sends an agent to draw where a job has evidence no offered block shows", () 
   const empty = jobs.filter((job) => jobEvidence[job].some((evidence) => blocksFor(evidence).length === 0))
   expect(empty).toEqual(["process"])
   for (const job of jobs)
-    expect(guide(`kit/jobs/${job}`)!.markdown.includes('{ name: "diagram" }'), job).toBe(empty.includes(job))
+    expect(guide(`kit/jobs/${job}`, "deck")!.markdown.includes('{ name: "diagram" }'), job).toBe(empty.includes(job))
 })
 
 it.each(jobs)("renders %s with every evidence group an offered block shows and the registered purposes", (job) => {
   const path = `kit/jobs/${job}`
-  expect(guide("kit")?.markdown).toContain(`\`${path}\``)
-  const page = guide(path)
+  expect(guide("kit", "deck")?.markdown).toContain(`\`${path}\``)
+  const page = guide(path, "deck")
   const choices = page?.markdown.split("## Choose by your evidence\n")[1]?.split("## Examples")[0]
   expect(choices).toBeDefined()
   const listed = jobEvidence[job].flatMap((evidence) => {
@@ -44,7 +44,7 @@ it.each(jobs)("renders %s with every evidence group an offered block shows and t
 })
 
 it.each(jobs)("builds both filled %s examples in every style and format", (job) => {
-  const examples = guide(`kit/jobs/${job}`)?.markdown.split("\n## Examples\n")[1] ?? ""
+  const examples = guide(`kit/jobs/${job}`, "deck")?.markdown.split("\n## Examples\n")[1] ?? ""
   const options = [...examples.matchAll(/```json\n([^`]+)\n```/g)].map(([, data]) => JSON.parse(data ?? ""))
   expect(options).toHaveLength(2)
   expect(new Set(options.map(({ block }) => block)).size).toBe(options.length)

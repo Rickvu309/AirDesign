@@ -36,6 +36,7 @@ describe("the taste entry", () => {
       "formats",
       "growthOf",
       "guide",
+      "guideCall",
       "guides",
       "headlineProblems",
       "hitsOf",
@@ -108,7 +109,7 @@ describe("the taste entry", () => {
       Style | undefined,
       ReturnType<typeof taste.styleText>,
     ] = [
-      taste.guide("air-mode"),
+      taste.guide("air-mode", "deck"),
       taste.piece("cover", taste.variablesOf(taste.style("neutral")!.theme, { w: 1920, h: 1080, product: "deck" })),
       taste.style("neutral"),
       taste.styleText("neutral"),

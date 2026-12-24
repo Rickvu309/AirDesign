@@ -1,9 +1,11 @@
-import { guide, guides, offeredStyles, style, styleText } from "@airdesign/taste"
+import { products } from "@airdesign/doom"
+import { guide, guides, offeredStyles, productFormats, style, styleText } from "@airdesign/taste"
 import { describe, expect, it } from "vitest"
 
 import { callTool, type DeckHost, type Session } from "./index.js"
 import { adminGuide, carriedGuides, carriedNote, carriedPages } from "./instructions.js"
 import { getStyleTool, readSkillTool } from "./skill-tools.js"
+import { agent } from "./testing/kit-copy.js"
 import { memoryDecks, started } from "./testing/memory-decks.js"
 
 function sessionFor(): Session {
@@ -27,13 +29,13 @@ describe("airdesign_read_skill and airdesign_get_style", () => {
     expect(index.ok).toBe(true)
     expect(index.skills.length).toBeGreaterThan(0)
     expect(index.skills.map((skill) => skill.name)).toEqual(
-      guides()
+      guides("deck")
         .filter((each) => each.folder === "air-mode" || each.folder === "playbooks")
         .map((each) => each.name),
     )
     expect(index.skills.map((skill) => skill.name)).not.toContain("execute")
     expect(index.text).toContain("Start with `air-mode`")
-    for (const each of guides().filter(({ name }) => name !== adminGuide)) {
+    for (const each of guides("deck").filter(({ name }) => name !== adminGuide)) {
       const read = await callTool("airdesign_read_skill", { name: each.name }, session, host)
       expect(read.ok, each.name).toBe(true)
     }
@@ -79,7 +81,7 @@ describe("airdesign_read_skill and airdesign_get_style", () => {
       ok: false,
       refusal: "field",
       field: "name",
-      available: guides()
+      available: guides("deck")
         .map((entry) => entry.name)
         .filter((name) => name !== adminGuide),
     })
@@ -212,23 +214,100 @@ describe("airdesign_read_skill and airdesign_get_style", () => {
   })
 
   it("opens a guide by a lenient name", () => {
-    expect(readSkillTool({ name: " execute.md " }, false).fields).toEqual({
+    expect(readSkillTool({ name: " execute.md " }, true).fields).toEqual({
       ok: true,
       name: "execute",
-      text: guide("execute")!.markdown,
+      text: guide("execute", "deck")!.markdown,
       note: "Skill execute.",
     })
   })
 
-  it("hands an outside agent every guide a deck needs when it reads one of them, and one guide otherwise", () => {
-    for (const name of carriedGuides) {
-      expect(readSkillTool({ name }, true).fields).toEqual({
+  it.each(products)("hands an agent on a %s every guide it needs when it reads one, else one", (on) => {
+    for (const name of carriedGuides[on]) {
+      expect(readSkillTool({ name: `${on}/${name}` }, false).fields).toEqual({
         ok: true,
         name,
-        text: carriedPages(),
-        note: `Skill ${name}. ${carriedNote}`,
+        text: carriedPages(on),
+        note: `Skill ${name}. ${carriedNote(on)}`,
       })
     }
-    expect(readSkillTool({ name: "compose" }, true).fields).toMatchObject({ text: guide("compose")!.markdown })
+    expect(readSkillTool({ name: `${on}/compose` }, false).fields).toMatchObject({
+      text: guide("compose", on)!.markdown,
+    })
   })
+
+  it("opens a page's guide by its own name or behind page/, and never lets an open page change what a deck reads", async () => {
+    const { call, decks, made } = agent(productFormats.page[0]!.size)
+    const { deck } = await made()
+    const open: DeckHost = { ...decks, openTab: () => ({ deck: deck as never }) as never }
+    const read = async (name?: string, host = open) =>
+      (await callTool("airdesign_read_skill", name === undefined ? {} : { name }, sessionFor(), host)).fields as {
+        readonly skills?: readonly { readonly name: string }[]
+        readonly text?: string
+      }
+    const listed = (await read()).skills?.map(({ name }) => name)
+    expect(listed).toContain("new-deck")
+    expect(listed).not.toContain("new-page")
+    expect((await read("air-mode")).text).toBe(carriedPages("deck"))
+    expect((await read("action-title")).text).toBe(guide("action-title", "deck")!.markdown)
+    expect((await read("compose")).text).toBe(guide("compose", "deck")!.markdown)
+    expect((await read("deck/compose")).text).toBe(guide("compose", "deck")!.markdown)
+    expect((await read("page/compose")).text).toBe(guide("compose", "page")!.markdown)
+    expect((await read("new-page")).text).toBe(carriedPages("page"))
+    expect((await read("page/air-mode")).text).toBe(carriedPages("page"))
+    expect((await read("real-size")).text).toBe(guide("real-size", "page")!.markdown)
+    const sent = expect.stringContaining("read `new-page` with airdesign_read_skill before you design")
+    expect((await call("execute", { deck, script: "get()" })).fields).toMatchObject({
+      result: { product: "page", note: sent },
+    })
+    expect((await callTool("airdesign_get_app_state", {}, sessionFor(), open)).fields).toMatchObject({ note: sent })
+  })
+
+  it("finds a page's guides in a page and a deck's in a deck, each by a name that opens it", async () => {
+    const guidesFound = async (size: { readonly w: number; readonly h: number } | undefined, query: string) => {
+      const { call, made } = agent(size as never)
+      const { deck } = await made()
+      const script = `find({ query: ${JSON.stringify(query)}, kind: "guide", limit: 20 }).found.map(({ use }) => use)`
+      return (await call("execute", { deck, script })).fields.result as readonly string[]
+    }
+    const [inPage, inDeck] = [productFormats.page[0]!.size, undefined]
+    expect((await guidesFound(inPage, "a poster for a jazz night"))[0]).toBe(
+      'airdesign_read_skill({ name: "page/new-page" })',
+    )
+    const calls = [...(await guidesFound(inPage, "new deck")), ...(await guidesFound(inPage, "title length outline"))]
+    for (const use of calls) expect(guide(/page\/([\w/-]+)/.exec(use)![1]!, "page"), use).toBeDefined()
+    expect(await guidesFound(inDeck, "new deck")).toContain('airdesign_read_skill({ name: "new-deck" })')
+    expect((await guidesFound(inDeck, "a poster for a jazz night")).join()).not.toContain("page")
+  })
+
+  it("points an empty search to the block guide of the open file's product", async () => {
+    const nextIn = async (size: { readonly w: number; readonly h: number } | undefined) => {
+      const { call, made } = agent(size as never)
+      const { deck } = await made()
+      return (
+        await call("execute", {
+          deck,
+          script: 'find({ query: "qqqq zzzz" }).next',
+        })
+      ).fields.result
+    }
+    expect(await nextIn(productFormats.page[0]!.size)).toContain('"page/kit"')
+    expect(await nextIn(undefined)).toContain('"kit"')
+  })
+
+  it("says nothing of a page when it reads a deck", async () => {
+    const { call, decks, made } = agent()
+    const { deck } = await made()
+    const open: DeckHost = { ...decks, openTab: () => ({ deck: deck as never }) as never }
+    const state = await callTool("airdesign_get_app_state", {}, sessionFor(), open)
+    expect(state.fields.note).toBe("A deck is open in AirDesign.")
+    expect(JSON.stringify((await call("execute", { deck, script: "get()" })).fields)).not.toContain("new-page")
+  })
+
+  it.each(["page/", "deck/new-page", "page/new-deck", "page/admin", "deck/admin", "PAGE/compose", "page/../execute"])(
+    "refuses %s",
+    (name) => {
+      expect(readSkillTool({ name }, true).fields).toMatchObject({ ok: false, field: "name" })
+    },
+  )
 })

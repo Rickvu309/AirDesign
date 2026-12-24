@@ -5,7 +5,8 @@ import { bytesOf } from "@airdesign/doom"
 import { Client } from "pg"
 import { afterAll, beforeAll, expect, it } from "vitest"
 
-import { airaMaxTokens, airaMessages, airaSystem } from "./aira/aira.js"
+import { airaMaxTokens, airaMessages } from "./aira/aira.js"
+import { airaSystems } from "./aira/aira-systems.js"
 import { Replay } from "./testing/aira-replay.js"
 import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail, type Sql } from "./index.js"
@@ -92,7 +93,7 @@ it("sends a read's screenshot to the model, holds a screenshot's token ceiling a
     bytesOf(JSON.stringify(airaMessages(deck, "deck", messages as readonly ModelMessage[]))) -
     data.length +
     screenshotTokenCeiling
-  const input = bytesOf(airaSystem) + bytesOf(JSON.stringify(airaTools)) + words + 64
+  const input = bytesOf(airaSystems.deck) + bytesOf(JSON.stringify(airaTools)) + words + 64
   const held = await admin.query<{ ceiling: string }>("select ceiling from session.aira_turn where email = $1", [email])
   expect(Number(held.rows[0]?.ceiling)).toBe(input * 2_500 + airaMaxTokens * 10_000)
   const long = [

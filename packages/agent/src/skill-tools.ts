@@ -1,3 +1,4 @@
+import { type Product, products } from "@airdesign/doom"
 import { guide, guides, offeredStyles, quote, styleText } from "@airdesign/taste"
 
 import { answered, refused, type Answer } from "./answer.js"
@@ -30,8 +31,8 @@ const nameIn = (raw: string): string => {
   return trimmed.endsWith(".md") ? trimmed.slice(0, -3) : trimmed
 }
 
-function skillIndex() {
-  const entries = guides()
+function skillIndex(product: Product) {
+  const entries = guides(product)
     .filter((each) => each.listed)
     .map(({ name, description }) => ({ name, when: description }))
   const markdown = [
@@ -44,30 +45,40 @@ function skillIndex() {
   return { markdown, skills: entries }
 }
 
-const carried: ReadonlySet<string> = new Set(carriedGuides)
+const carries = (product: Product, name: string) => (carriedGuides[product] as readonly string[]).includes(name)
 
-export function readSkillTool(raw: unknown, carry: boolean, admin = false): Answer {
+function productIn(name: string): readonly [string, Product] {
+  const said = products.find((product) => name.startsWith(`${product}/`))
+  if (said !== undefined) return [name.slice(said.length + 1), said]
+  return [name, products.find((product) => guide(name, product) !== undefined) ?? products[0]]
+}
+
+export function readSkillTool(raw: unknown, guided: boolean, admin = false): Answer {
   const parsed = readOptionalName(raw, "A skill name from the index.")
   if (!parsed.ok) return parsed.result
   if (parsed.name === undefined) {
-    const index = skillIndex()
+    const index = skillIndex(products[0])
     return answered("Call airdesign_read_skill with a skill name to read its guide.", {
       ok: true,
       skills: index.skills,
       text: index.markdown,
     })
   }
-  const name = nameIn(parsed.name)
-  const found = name === adminGuide && !admin ? undefined : guide(name)
+  const [name, product] = productIn(nameIn(parsed.name))
+  const found = name === adminGuide && !admin ? undefined : guide(name, product)
   if (found === undefined) {
-    const available = guides()
+    const available = guides(product)
       .map((entry) => entry.name)
       .filter((each) => each !== adminGuide)
     const note = `No skill named ${quote(parsed.name)}. Available skills: ${available.join(", ")}.`
     return refused("field", { field: "name", available, note })
   }
-  if (carry && carried.has(found.name)) {
-    return answered(`Skill ${found.name}. ${carriedNote}`, { ok: true, name: found.name, text: carriedPages() })
+  if (!guided && carries(product, found.name)) {
+    return answered(`Skill ${found.name}. ${carriedNote(product)}`, {
+      ok: true,
+      name: found.name,
+      text: carriedPages(product),
+    })
   }
   return answered(`Skill ${found.name}.`, { ok: true, name: found.name, text: found.markdown })
 }

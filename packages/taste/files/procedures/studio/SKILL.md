@@ -80,8 +80,14 @@ update({target, props:{camera:{azimuth:35,elevation:42,lens:85,target:"Balls",ap
 ```
 
 1. Check `findings({kind:"block",block:"figure",...figure})`.
+{{deck}}
 2. After the cover, add a slide with the claim in a `textStyle:"title"` text. Omit figure `title` and `box` to fill the free body.
+{{page}}
+2. Place it as steps 2 and 3 of `figure` say for a page: one page, a `box` inside it, a smooth outline and no slide or title.
+{{end}}
+{{deck}}
 3. Add `pins:[{on:partName,label}]` for three to seven visible parts.
+{{end}}
 4. Check `findings({target:slide})` and `screenshot({target:slide})` for joints, labels and focus.
 
 `figure-floating`: a part touches nothing. `figure-buried`: it hides in an opaque part. `figure-poking`: it pokes out of its holder. `figure-arrow-buried`: an arrow head is buried. `drawing-small`: advice when drawings fill under 45% of the body. `figure-pin-off`: a dot hides its part. `figure-view-blocked`: a plant or lamp fills the view.

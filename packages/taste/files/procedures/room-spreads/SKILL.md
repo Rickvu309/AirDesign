@@ -7,6 +7,10 @@ description: "Run these layouts for a project cover, a plan beside a room view, 
 
 Use House wide. On a new unbranded deck set the variables in the cover once. Keep existing colours and fonts with `variables({})`. For a plan or comparison set a short section at (120,76), a one-line title at (120,125) and start the body at 238. Write only client-facing words in text and table cells.
 
+{{page}}
+This makes several slides. On a page, draw one view instead: `plan` for the layout or `archetype-room` for a room.
+
+{{end}}
 ## One home
 
 In `home` the room helper takes the name, zone, floor, left, top, right, bottom, door, window and label position. Use metres. Set mark to [x,y]. Use distinct short room names. Leave clear space for it. For an irregular room list inside corners anticlockwise with y down as in `plan`. A view looks from one point toward another in those same coordinates. Stand clear of the door swing. In a bunk room face the long side from across the room. Set `bunk:true` on the bed and give its base and ladder a wood finish. Edit the one description and rebuild all affected pages together.

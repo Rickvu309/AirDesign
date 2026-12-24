@@ -52,7 +52,7 @@ async function toolCall(
       return told(result.ok, result)
     }
     case "read_skill":
-      return readSkillTool(raw, session.guided !== true, host.admin !== undefined)
+      return readSkillTool(raw, session.guided === true, host.admin !== undefined)
     case "get_style":
       return getStyleTool(raw)
     case "execute":

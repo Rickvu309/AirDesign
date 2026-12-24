@@ -7,7 +7,7 @@ import { scriptLimits } from "./budget.js"
 import { callTool, type DeckHost } from "./index.js"
 import { memoryDecks } from "./testing/memory-decks.js"
 
-const markdown = `${guide("studio-explain")?.markdown ?? ""}\n`
+const markdown = `${guide("studio-explain", "deck")?.markdown ?? ""}\n`
 const example = /\n```\n([\s\S]*?)\n```\n/.exec(markdown.split("## Show flow and turning")[1] ?? "")?.[1]
 const host: DeckHost = memoryDecks(() => doom.doomFromTree({ theme: testTheme, slides: [] }).doom)
 let calls = 0

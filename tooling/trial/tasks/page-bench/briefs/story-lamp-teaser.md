@@ -1,0 +1,1 @@
+Make a story that teases a new desk lamp called Heron: a thin folding arm on a round weighted base, in dark green, that turns on when you lift its head. It arrives on 3 March. Say nothing about price. Show the lamp in 3D.

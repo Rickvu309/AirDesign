@@ -19,7 +19,7 @@ type Probe = {
 
 const names = (over: NonNullable<Probe["over"]>): readonly string[] => {
   const library = blocks()
-  if (over === "guides") return guides().map(({ name }) => name)
+  if (over === "guides") return guides("deck").map(({ name }) => name)
   if (over === "styles") return styles.map(({ id }) => id)
   if (over === "blocks") return library.map(({ name }) => name)
   const jobs = [...new Set(library.flatMap((block) => block.jobs))]

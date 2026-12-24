@@ -96,10 +96,10 @@ it("keeps every guide's tool, operation, input and answer references on the agen
     return returned
   }
 
-  const listed = guides()
+  const listed = guides("deck")
   const kit = listed.find(({ name }) => name === "kit")?.markdown ?? ""
   const jobs = [...kit.matchAll(/\x60(kit\/jobs\/[a-z-]+)\x60/g)].map(([, name]) => {
-    const job = name === undefined ? undefined : guide(name)
+    const job = name === undefined ? undefined : guide(name, "deck")
     if (job === undefined) throw new Error(`Missing guide ${name}`)
     return job
   })

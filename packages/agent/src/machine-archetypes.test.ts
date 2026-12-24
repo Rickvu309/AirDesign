@@ -23,7 +23,7 @@ async function newDeck() {
 }
 
 const scriptsOf = (name: string) =>
-  [...guide(name)!.markdown.matchAll(/\n```\n([\s\S]*?)\n```/g)].map((found) => found[1]!)
+  [...guide(name, "deck")!.markdown.matchAll(/\n```\n([\s\S]*?)\n```/g)].map((found) => found[1]!)
 const scriptOf = (name: string, marker?: string) =>
   scriptsOf(name).find((script) => marker === undefined || script.includes(marker))!
 
@@ -53,16 +53,16 @@ async function drawn(name: string, from?: string, to?: string) {
 const archetypes = ["archetype-cutaway", "archetype-exploded", "archetype-linkage"]
 
 it("sends a reader with no recipe from the studio page to each machine archetype", () => {
-  const studio = guide("studio")!.markdown
+  const studio = guide("studio", "deck")!.markdown
   for (const name of archetypes) {
     expect(studio).toContain(`\`${name}\``)
-    expect(guide(name)?.listed).toBe(false)
-    expect(guide(name)?.files[0]?.size).toBeLessThanOrEqual(12_000)
+    expect(guide(name, "deck")?.listed).toBe(false)
+    expect(guide(name, "deck")?.files[0]?.size).toBeLessThanOrEqual(12_000)
   }
-  expect(guide("products")!.markdown).toContain("`archetype-exploded`")
-  expect(guide("mechanisms")!.markdown).toContain("`archetype-cutaway`")
-  expect(guide("mechanisms")!.markdown).toContain("`archetype-linkage`")
-  expect(guide("products")!.markdown).toContain("`archetype-linkage`")
+  expect(guide("products", "deck")!.markdown).toContain("`archetype-exploded`")
+  expect(guide("mechanisms", "deck")!.markdown).toContain("`archetype-cutaway`")
+  expect(guide("mechanisms", "deck")!.markdown).toContain("`archetype-linkage`")
+  expect(guide("products", "deck")!.markdown).toContain("`archetype-linkage`")
 })
 
 it.each(archetypes)("draws every label in the %s archetype", { timeout: scriptLimits.ms }, async (name) => {
@@ -112,7 +112,7 @@ it("opens the linkage page with the short lid script and keeps the drawbridge be
   const [first, second] = scriptsOf("archetype-linkage")
   expect(first).toContain("const lid=hinge(pivot,open);")
   expect(second).toContain("const open=55;")
-  expect(guide("archetype-linkage")!.description).toMatch(/\blid\b.*\bpedal\b/)
+  expect(guide("archetype-linkage", "deck")!.description).toMatch(/\blid\b.*\bpedal\b/)
 })
 
 it("draws every label in the drawbridge linkage", { timeout: scriptLimits.ms }, async () => {

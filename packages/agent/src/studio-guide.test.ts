@@ -7,7 +7,7 @@ import { scriptLimits } from "./budget.js"
 import { callTool, type DeckHost } from "./index.js"
 import { memoryDecks } from "./testing/memory-decks.js"
 
-const page = (name: string) => `${guide(name)?.markdown ?? ""}\n`
+const page = (name: string) => `${guide(name, "deck")?.markdown ?? ""}\n`
 const studio = page("studio")
 const fenced = (markdown: string, heading: string) =>
   /\n```\n([\s\S]*?)\n```\n/.exec(markdown.split(heading)[1] ?? "")?.[1]

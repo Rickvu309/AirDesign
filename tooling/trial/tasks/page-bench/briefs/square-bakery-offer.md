@@ -1,0 +1,1 @@
+Make a square social post for Crumb & Co, a neighbourhood bakery: every loaf is half price after 17:00, Monday to Friday, until it is gone. We would rather sell it than bin it. The shop is at 31 Mill Lane.

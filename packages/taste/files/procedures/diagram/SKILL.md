@@ -11,7 +11,11 @@ Engineers and product people read these by habit, so keep the form they expect. 
 
 1. List every part, link, direction and condition the person gave. Draw each once, and check the finished slide against the list. Add nothing they did not give, unless they asked for a typical example.
 2. Run the main path straight, left to right or top to bottom. Side work leaves it at a right angle.
+{{deck}}
 3. Put parts on a grid: one size for one kind, equal gaps, wide enough for the label on the line between them. Fill the slide below the title, and keep every word at `size.20` or more.
+{{page}}
+3. Put parts on a grid: one size for one kind, equal gaps, wide enough for the label on the line between them. Fill the space you give it, and keep every word at or above the smallest size for this page (`real-size`).
+{{end}}
 4. Join parts with `from` and `to` on their layers and `route: "elbow"`. A line never runs through a part, a word or a heading. When two lines meet one side, give each its own `along`.
 5. Say on each line what passes and how, such as "books a slot, HTTPS", on a clear stretch of its own line.
 6. Solid for a call someone waits for, dashed for an event, a copy or a failure path. Add a small key when both appear.

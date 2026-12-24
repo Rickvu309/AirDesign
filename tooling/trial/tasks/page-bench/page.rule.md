@@ -1,0 +1,3 @@
+# A page-bench run passes only when the person still has the one page file it started with, in its format, with words on every page, clean `findings()` and a picture of each page
+
+`page.ts start` makes that file through `/doom/create`, because no agent tool or screen offers a page yet. The brief's first word is its format, and an unknown one stops the setup and names the formats a page has. The size the server gave the new file is kept in `start.json`, and the finished page must still have it. A blank page has clean findings, so its own check fails it. `page.ts read` keeps the pictures even when another check fails, the first as `slide.jpg`, which `trial judge` reads with the task's `pictureQuestion`. `tooling/trial/tasks/page-bench/page.test.ts` holds the checks.

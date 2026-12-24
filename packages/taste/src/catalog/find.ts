@@ -4,6 +4,7 @@ import { needs } from "../variables/index.js"
 import { jobsOf, type SlideJob, slideJobDescriptions } from "../families/kit/index.js"
 import { guides } from "../guides.js"
 import { pieces } from "../pieces.js"
+import type { Product } from "@airdesign/doom"
 import { offeredStyles, styleText } from "../variables/index.js"
 import { drawGuide, drawnNames } from "./block-renames.js"
 import { offeredBlocks } from "./offered-blocks.js"
@@ -157,10 +158,10 @@ function blockUnits(): readonly Source[] {
   })
 }
 
-const kitGuide = () => guides().find((guide) => guide.name === "kit")?.markdown ?? ""
+const kitGuide = (product: Product) => guides(product).find((guide) => guide.name === "kit")?.markdown ?? ""
 
-function pieceUnits(): readonly Source[] {
-  const lines = kitGuide().split("\n")
+function pieceUnits(product: Product): readonly Source[] {
+  const lines = kitGuide(product).split("\n")
   return pieces().map(({ name }) => {
     const said = lines.find((line) => line.startsWith(`- \`kit/${name}\` (`)) ?? ""
     const line = said.replace(/^- `[^`]+` \([^)]*\)\. /, "")
@@ -198,15 +199,20 @@ function styleUnits(): readonly Source[] {
   })
 }
 
-function guideUnits(): readonly Source[] {
-  return guides()
+const prefixes = { deck: "", page: "page/" } as const satisfies Readonly<Record<Product, string>>
+
+export const guideCall = (name: string, product: Product) =>
+  `airdesign_read_skill({ name: ${quote(`${prefixes[product]}${name}`)} })`
+
+function guideUnits(product: Product): readonly Source[] {
+  return guides(product)
     .filter((guide) => guide.name !== "kit" && guide.name !== "execute")
     .map((guide) => ({
       unit: {
         kind: "guide" as const,
         name: guide.name,
         for: guide.description,
-        use: `airdesign_read_skill({ name: ${quote(guide.name)} })`,
+        use: guideCall(guide.name, product),
       },
       names: guide.name === drawGuide ? [guide.name, ...drawnNames] : [guide.name],
       words: [
@@ -237,21 +243,24 @@ type Index = {
   readonly purposeRarity: ReadonlyMap<string, number>
 }
 
-let built: Index | undefined
+const built = new Map<Product, Index>()
 
 const rarityOf = (counts: ReadonlyMap<string, number>, total: number) =>
   new Map([...counts].map(([word, count]) => [word, Math.log(1 + total / count)]))
 
-export function findIndex(): Index {
-  if (built !== undefined) return built
-  const units = [...blockUnits(), ...pieceUnits(), ...styleUnits(), ...guideUnits()].map(indexed)
+export function findIndex(product: Product): Index {
+  const kept = built.get(product)
+  if (kept !== undefined) return kept
+  const units = [...blockUnits(), ...pieceUnits(product), ...styleUnits(), ...guideUnits(product)].map(indexed)
   const holding = new Map<string, number>()
   const serving = new Map<string, number>()
   for (const { weights, purposes } of units) {
     for (const word of weights.keys()) holding.set(word, (holding.get(word) ?? 0) + 1)
     for (const purpose of purposes) serving.set(purpose, (serving.get(purpose) ?? 0) + 1)
   }
-  return (built = { units, rarity: rarityOf(holding, units.length), purposeRarity: rarityOf(serving, units.length) })
+  const index = { units, rarity: rarityOf(holding, units.length), purposeRarity: rarityOf(serving, units.length) }
+  built.set(product, index)
+  return index
 }
 
 type Asked = {
@@ -296,8 +305,8 @@ export function shownOf(hits: readonly Scored[], count: number): readonly Scored
   return [...lead, ...(other === undefined ? hits.slice(count - 1, count) : [other])]
 }
 
-export function findScored(query: string, kind?: FindKind): readonly Scored[] {
-  const { units, rarity, purposeRarity } = findIndex()
+export function findScored(query: string, product: Product, kind?: FindKind): readonly Scored[] {
+  const { units, rarity, purposeRarity } = findIndex(product)
   const { terms, purposes, lifted } = asked(query)
   const purposeful = new Set([...purposes.values()].flat())
   const rarest = Math.log(1 + units.length)

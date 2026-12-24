@@ -5,7 +5,11 @@ description: "Run a working machine for an engineering slide from a studio recip
 
 # Mechanism recipes
 
+{{deck}}
 Read one recipe with `airdesign_read_skill({ name: "mechanism-differential" })`. Run its script after the cover. Each adds a slide with a claim and labels, and its named numbers keep the parts moving together: change those, not single parts.
+{{page}}
+Read one recipe with `airdesign_read_skill({ name: "mechanism-differential" })`. Its script is written for a slide 1920 wide: on a page, leave out the slide and the title it inserts, place the drawing on `get().slides[0]` in a `box` inside the page, set its words at or above the page's smallest size (`real-size`) and move the labels apart to fit. Each draws the subject and labels, and its named numbers keep the parts moving together: change those, not single parts.
+{{end}}
 
 - Gears. An open differential: `mechanism-differential`. A manual gearbox: `mechanism-gearbox`.
 - Engines and pumps. One four-stroke cylinder: `mechanism-piston-engine`. A centrifugal pump: `mechanism-centrifugal-pump`. A turbofan: `mechanism-turbofan`.

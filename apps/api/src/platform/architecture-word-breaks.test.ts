@@ -9,7 +9,7 @@ const served = new FontSource(undefined)
 const architecture = new Set(
   blocks()
     .map(({ name }) => name)
-    .filter((name) => guide(`kit/${name}`)!.markdown.includes("\n## Fit\n")),
+    .filter((name) => guide(`kit/${name}`, "deck")!.markdown.includes("\n## Fit\n")),
 )
 
 const geist = { heading: "Geist", body: "Geist" }

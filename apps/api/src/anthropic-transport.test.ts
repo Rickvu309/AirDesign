@@ -6,7 +6,8 @@ import type { AddressInfo } from "node:net"
 import { airaTools, sentWithoutScreenshots, type ModelMessage, type ResultBlock } from "@airdesign/catalog"
 import { afterAll, beforeAll, expect, it, vi } from "vitest"
 
-import { airaMaxTokens, airaModel, airaSystem, type ModelCall } from "./aira/aira.js"
+import { airaMaxTokens, airaModel, type ModelCall } from "./aira/aira.js"
+import { airaSystems } from "./aira/aira-systems.js"
 import { failureOf, fixtureText, streamEvents } from "./testing/aira-replay.js"
 import { anthropicCount, anthropicRequest, anthropicTransport } from "./aira/anthropic-transport.js"
 
@@ -14,7 +15,7 @@ const fakeKey = "test-key-not-real"
 const call: ModelCall = {
   model: airaModel,
   max_tokens: airaMaxTokens,
-  system: airaSystem,
+  system: airaSystems.deck,
   tools: airaTools,
   messages: [
     { role: "user", content: "How should slide two open?" },
@@ -200,7 +201,7 @@ function chatAfter(before: ModelCall): ModelCall {
   }
 }
 
-const releasedGuide = (name: string) => airaSystem.replace(`<guide name="${name}">`, "$&\nOne more rule.")
+const releasedGuide = (name: string) => airaSystems.deck.replace(`<guide name="${name}">`, "$&\nOne more rule.")
 const swapped = (chat: ModelCall, answer: ModelMessage): ModelCall => ({
   ...chat,
   messages: chat.messages.map((message, at) => (at === 2 ? answer : message)),

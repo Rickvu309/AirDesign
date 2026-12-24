@@ -7,6 +7,7 @@ import { deckDefinitions } from "./deck-redraw.js"
 import { foundLines, mostAsked, resultChars } from "./budget.js"
 import type { Opened } from "./deck-host.js"
 import { type Laid, listed, readProblemsNote } from "./problems-answer.js"
+import { productNotes } from "./instructions.js"
 
 export function themeValues({ colors, fonts, textStyles }: doom.Theme) {
   const sizes = Object.fromEntries(Object.entries(textStyles).map(([name, style]) => [name, style.size]))
@@ -78,13 +79,18 @@ export function readAnswer(opened: Opened, query: Query, laid?: Laid): Answer {
   const pictures = doom
     .deckPictures(opened.fold)
     .map(({ asset, name }) => (name === "" ? { image: asset } : { image: asset, name }))
-  const note = [lead(opened, slides.length), ...(laid === undefined ? [] : readProblemsNote(laid))].join(" ")
+  const product = doom.deckProduct(opened.fold)
+  const note = [
+    lead(opened, slides.length),
+    ...productNotes[product],
+    ...(laid === undefined ? [] : readProblemsNote(laid)),
+  ].join(" ")
   const start = {
     ok: true,
     deck: opened.deck,
     rev: opened.rev,
     name: doom.deckName(opened.fold),
-    product: doom.deckProduct(opened.fold),
+    product,
     size: { w: size.w, h: size.h },
     slides,
   }

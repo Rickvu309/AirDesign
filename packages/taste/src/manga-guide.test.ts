@@ -8,7 +8,7 @@ import { soundProblems } from "./sound-problems.js"
 import { styles } from "./variables/index.js"
 
 const theme = styles.find((style) => style.id === "consulting")!.theme
-const markdown = guides().find((each) => each.name === "manga")?.markdown ?? ""
+const markdown = guides("deck").find((each) => each.name === "manga")?.markdown ?? ""
 const step = (word: string) => markdown.split("\n").find((line) => line.includes(`**${word}**`)) ?? ""
 const script = /```[a-z]*\n([\s\S]*?)```/.exec(markdown)?.[1] ?? ""
 
@@ -226,7 +226,8 @@ it("lays out the page to adapt with beats and a named direction", () => {
 })
 
 const colour =
-  /```[a-z]*\n([\s\S]*?)```/.exec(guides().find((each) => each.name === "manga-colour")?.markdown ?? "")?.[1] ?? ""
+  /```[a-z]*\n([\s\S]*?)```/.exec(guides("deck").find((each) => each.name === "manga-colour")?.markdown ?? "")?.[1] ??
+  ""
 
 it("passes the scene's one colour script to every backdrop, character and sound in the colour page", () => {
   const blocks = [...colour.matchAll(/^(?:add|over)\(p\d, "(backdrop|character|sound-effect)".*$/gm)]

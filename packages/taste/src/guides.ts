@@ -1,5 +1,7 @@
+import type { Product } from "@airdesign/doom"
 import { familyGuide, needGuide, needMap } from "./catalog/catalog-guides.js"
 import { blockGuide } from "./catalog/index.js"
+import { forProduct, readBy } from "./for-product.js"
 import { jobGuide } from "./job-guides.js"
 import { jobMap } from "./families/kit/index.js"
 import { filesDir, fs, nodePath } from "./variables/index.js"
@@ -47,15 +49,17 @@ function guideFile(path: string, bytes: Uint8Array): GuideFile {
 
 const listedFolders = ["air-mode", "playbooks"]
 
-function readFolder(root: string, folderPath: string): Guide {
+function readFolder(root: string, folderPath: string, product: Product): Guide {
   const dir = nodePath().join(root, folderPath)
   const paths = filesUnder(dir).sort((a, b) => (a === manifest ? -1 : b === manifest ? 1 : a < b ? -1 : 1))
   const files = paths.map((path) => {
     const bytes = new Uint8Array(fs().readFileSync(nodePath().join(dir, path)))
     return guideFile(path, bytes)
   })
-  const text = new TextDecoder().decode(files[0]!.bytes)
-  const name = folderPath.slice(folderPath.lastIndexOf("/") + 1)
+  const written = new TextDecoder().decode(files[0]!.bytes)
+  const text = forProduct(written, product)
+  if (text !== written) files[0] = guideFile(manifest, new TextEncoder().encode(text))
+  const name = nameOf(folderPath)
   const matched = frontmatterPattern.exec(text)
   if (matched === null || matched[1] !== name) {
     throw new Error(`${folderPath}/${manifest} must open with "name: ${name}" and a quoted description.`)
@@ -73,15 +77,18 @@ function readFolder(root: string, folderPath: string): Guide {
   }
 }
 
-const guideFolders = (root: string) =>
+const nameOf = (folder: string) => folder.slice(folder.lastIndexOf("/") + 1)
+
+const guideFolders = (root: string, product: Product) =>
   filesUnder(root)
     .filter((path) => path.endsWith(`/${manifest}`))
     .map((path) => path.slice(0, -manifest.length - 1))
+    .filter((folder) => readBy(nameOf(folder), product))
 
-export function guides(): readonly Guide[] {
+export function guides(product: Product): readonly Guide[] {
   const root = filesDir()
-  const read = guideFolders(root)
-    .map((folder) => readFolder(root, folder))
+  const read = guideFolders(root, product)
+    .map((folder) => readFolder(root, folder, product))
     .sort((a, b) => (a.name < b.name ? -1 : 1))
   const twice = read.find((each, index) => index > 0 && read[index - 1]!.name === each.name)
   if (twice !== undefined)
@@ -89,8 +96,8 @@ export function guides(): readonly Guide[] {
   return read
 }
 
-function pieceGuide(name: string) {
-  const kit = guide("kit")
+function pieceGuide(name: string, product: Product) {
+  const kit = guide("kit", product)
   const line = kit?.markdown.split("\n").find((each) => each.startsWith(`- \`kit/${name}\` (`))
   if (line === undefined) return undefined
   const said = line.slice(2)
@@ -106,16 +113,16 @@ function pieceGuide(name: string) {
   }
 }
 
-export function guide(name: string): Guide | undefined {
+export function guide(name: string, product: Product): Guide | undefined {
   if (!name.startsWith("kit/")) {
     const root = filesDir()
-    const folder = guideFolders(root).find((each) => each.slice(each.lastIndexOf("/") + 1) === name)
-    return folder === undefined ? undefined : readFolder(root, folder)
+    const folder = guideFolders(root, product).find((each) => nameOf(each) === name)
+    return folder === undefined ? undefined : readFolder(root, folder, product)
   }
   const page = name.slice("kit/".length)
   const detail = page.startsWith("jobs/")
     ? jobGuide(page.slice("jobs/".length))
-    : (needGuide(page) ?? blockGuide(page) ?? familyGuide(page) ?? pieceGuide(page))
+    : (needGuide(page) ?? blockGuide(page) ?? familyGuide(page) ?? pieceGuide(page, product))
   if (detail === undefined) return undefined
   const { description, markdown } = detail
   const text = `---\nname: ${page.slice(page.lastIndexOf("/") + 1)}\ndescription: ${JSON.stringify(description)}\n---\n\n${markdown}\n`

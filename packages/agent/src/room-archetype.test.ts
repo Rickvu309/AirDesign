@@ -14,7 +14,7 @@ const host: DeckHost = {
 let calls = 0
 const next = () => `room${String((calls += 1))}`
 
-const page = () => guide("archetype-room")?.markdown ?? ""
+const page = () => guide("archetype-room", "deck")?.markdown ?? ""
 const script = () => /\n```\n([\s\S]*?)\n```/.exec(page())?.[1] ?? ""
 
 const cutaway = () => script().replace("const eye=true;", "const eye=false;")
@@ -66,10 +66,10 @@ async function drawn(code: string): Promise<Drawn> {
 
 describe("the room archetype", () => {
   it("is read from the studio index, which air-mode names, inside the page cap", () => {
-    expect(guide("air-mode")?.markdown).toContain("`studio`")
-    expect(guide("studio")?.markdown).toContain("`archetype-room`")
-    expect(guide("archetype-room")?.listed).toBe(false)
-    expect(guide("archetype-room")?.files[0]?.size).toBeLessThanOrEqual(12_000)
+    expect(guide("air-mode", "deck")?.markdown).toContain("`studio`")
+    expect(guide("studio", "deck")?.markdown).toContain("`archetype-room`")
+    expect(guide("archetype-room", "deck")?.listed).toBe(false)
+    expect(guide("archetype-room", "deck")?.files[0]?.size).toBeLessThanOrEqual(12_000)
   })
 
   it.each([

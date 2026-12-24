@@ -140,7 +140,7 @@ describe("find", () => {
     const asks = JSON.stringify([
       ...blocks().map(({ purpose }) => purpose),
       ...styles.map(({ id }) => id),
-      ...guides().map(({ name }) => name),
+      ...guides("deck").map(({ name }) => name),
     ])
     const script = `${asks}.map((query) => [query, find({ query })]).filter(([, answer]) => answer.found.length < Math.min(5, answer.found.length + answer.more) || JSON.stringify(answer).length > ${String(foundBytes)}).map(([query]) => query)`
     const answer = await execute(script, deck)

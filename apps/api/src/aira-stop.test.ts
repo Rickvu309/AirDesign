@@ -9,7 +9,8 @@ import { bytesOf } from "@airdesign/doom"
 import { Client } from "pg"
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest"
 
-import { airaMaxTokens, airaMessages, airaSystem, settleTurn } from "./aira/aira.js"
+import { airaMaxTokens, airaMessages, settleTurn } from "./aira/aira.js"
+import { airaSystems } from "./aira/aira-systems.js"
 import { Closing } from "./aira/aira-closing.js"
 import { Replay } from "./testing/aira-replay.js"
 import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
@@ -169,7 +170,7 @@ async function closedAt(email: string, spent: number, outcome: string): Promise<
 
 function reserveOf(): number {
   const input =
-    bytesOf(airaSystem) +
+    bytesOf(airaSystems.deck) +
     bytesOf(JSON.stringify(airaTools)) +
     bytesOf(JSON.stringify(airaMessages(deck, "deck", asked))) +
     64

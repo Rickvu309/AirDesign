@@ -7,7 +7,7 @@ import { scriptLimits } from "./budget.js"
 import { callTool, type DeckHost } from "./index.js"
 import { memoryDecks } from "./testing/memory-decks.js"
 
-const index = guide("study")?.markdown ?? ""
+const index = guide("study", "deck")?.markdown ?? ""
 const host: DeckHost = {
   ...memoryDecks(() => doom.doomFromTree({ theme: testTheme, slides: [] }).doom),
   screenshots: async (_deck, _fold, slides) => new Map(slides.map((slide) => [slide, "QUFB"])),
@@ -46,7 +46,7 @@ const recipes = [
 it.each(recipes)("draws every label in the %s study recipe", { timeout: scriptLimits.ms }, async (model) => {
   const name = `study-${model}`
   expect(index).toContain(`\`${name}\``)
-  const page = guide(name)
+  const page = guide(name, "deck")
   expect(page?.listed).toBe(false)
   expect(page?.files[0]?.size).toBeLessThanOrEqual(12_000)
   const script = /\n```\n([\s\S]*?)\n```/.exec(page!.markdown)?.[1]
@@ -71,7 +71,7 @@ it.each(recipes)("draws every label in the %s study recipe", { timeout: scriptLi
 it("places the lens image where the thin lens equation puts it", { timeout: 2 * scriptLimits.ms }, async () => {
   const image = async (u: number) => {
     const script = /\n```\n([\s\S]*?)\n```/
-      .exec(guide("study-lens")!.markdown)![1]!
+      .exec(guide("study-lens", "deck")!.markdown)![1]!
       .replace("u = 75", `u = ${String(u)}`)
     const send = await newDeck()
     const made = await send(script)
@@ -86,7 +86,7 @@ it("places the lens image where the thin lens equation puts it", { timeout: 2 * 
 })
 
 it("pairs every base in the DNA recipe with its partner", { timeout: scriptLimits.ms }, async () => {
-  const script = /\n```\n([\s\S]*?)\n```/.exec(guide("study-dna")!.markdown)![1]!
+  const script = /\n```\n([\s\S]*?)\n```/.exec(guide("study-dna", "deck")!.markdown)![1]!
   const send = await newDeck()
   const made = await send(script)
   expect(made.ok, JSON.stringify(made.fields).slice(0, 900)).toBe(true)

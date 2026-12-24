@@ -6,7 +6,8 @@ import { allowance } from "@airdesign/usage"
 import { Client } from "pg"
 import { afterAll, beforeAll, beforeEach, expect, it } from "vitest"
 
-import { airaMaxTokens, airaMessages, airaSystem } from "./aira/aira.js"
+import { airaMaxTokens, airaMessages } from "./aira/aira.js"
+import { airaSystems } from "./aira/aira-systems.js"
 import { Replay } from "./testing/aira-replay.js"
 import { ask, browser, cookieFrom, postgresInfo, serve } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail } from "./index.js"
@@ -82,7 +83,7 @@ const turn = (account: { cookie: string }, base = bases.main) =>
   ask(base, "POST", "/aira/turn", { deck, messages: asked }, account.cookie, vietnam)
 
 const heldCeiling =
-  (bytesOf(airaSystem) +
+  (bytesOf(airaSystems.deck) +
     bytesOf(JSON.stringify(airaTools)) +
     bytesOf(JSON.stringify(airaMessages(deck, "deck", asked))) +
     64) *

@@ -14,7 +14,7 @@ const facts = await factsOf({
   tools: projectTools(catalog),
   appTools: Object.values(viewTools),
   inputSchemaOf: toolInputSchema,
-  guides: guides(),
+  guides: guides("deck"),
   settings,
   composeSets: Object.entries(composed)
     .filter(([, value]) => !String(value).includes("${"))

@@ -7,6 +7,7 @@ import type { NamedImages } from "./named-image.js"
 import type { Holds, Laid } from "./problems-answer.js"
 
 export type OperationContext = {
+  readonly product: doom.Product
   readonly view: doom.Doom
   readonly opened: Opened
   readonly node: (id: unknown, field: string) => doom.Node
@@ -76,7 +77,7 @@ export const defineAccountOperation = <const Name extends string, const Field ex
   operation: AccountOperation<Name, Field>,
 ): AccountOperation<Name, Field> => operation
 
-type DecklessContext = Pick<OperationContext, "refuse">
+type DecklessContext = Pick<OperationContext, "refuse" | "product">
 
 type OperationBase<Name extends string, Field extends string> = {
   readonly deck?: undefined

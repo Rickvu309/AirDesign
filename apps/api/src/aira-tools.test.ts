@@ -4,7 +4,7 @@ import { airaAskTool, airaPlanTool, countryHeader, mcpRoutes } from "@airdesign/
 import { Client as McpClient, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
 import { afterAll, beforeAll, expect, it } from "vitest"
 
-import { airaSystem } from "./aira/aira.js"
+import { airaSystems } from "./aira/aira-systems.js"
 import { Replay } from "./testing/aira-replay.js"
 import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail } from "./index.js"
@@ -118,8 +118,28 @@ it("gives Aira the system every agent had, with one line more for an admin", asy
     expect((await ask(main, "POST", "/aira/turn", body, cookie, { [countryHeader]: "VN" })).status).toBe(200)
     return replay.calls.at(-1)?.call.system
   }
-  expect(await systemFor(`aira${randomBytes(6).toString("hex")}@example.com`)).toBe(airaSystem)
+  expect(await systemFor(`aira${randomBytes(6).toString("hex")}@example.com`)).toBe(airaSystems.deck)
   const admin = await systemFor(adminEmail)
-  expect(admin?.startsWith(`${airaSystem}\n`)).toBe(true)
+  expect(admin?.startsWith(`${airaSystems.deck}\n`)).toBe(true)
   expect(admin).toContain("`admin` skill")
+})
+
+it("gives Aira the page guide in the owner's page, and the deck guide in a deck or in a page they cannot open", async () => {
+  const signedIn = () => signInByCode(main, mails, `aira${randomBytes(6).toString("hex")}@example.com`)
+  const [owner, stranger] = [await signedIn(), await signedIn()]
+  const create = async (product: "deck" | "page") => {
+    const made = `${product}${randomBytes(6).toString("hex")}`
+    expect((await ask(main, "POST", "/doom/create", { deck: made, product }, owner)).status).toBe(200)
+    return made
+  }
+  const systemIn = async (file: string, cookie: string) => {
+    replay.play({ name: "turn.sse" })
+    const body = { deck: file, messages: [{ role: "user", content: "Make a poster for our jazz night" }] }
+    expect((await ask(main, "POST", "/aira/turn", body, cookie, { [countryHeader]: "VN" })).status).toBe(200)
+    return replay.calls.at(-1)?.call.system
+  }
+  const page = await create("page")
+  expect(await systemIn(page, owner)).toBe(airaSystems.page)
+  expect(await systemIn(await create("deck"), owner)).toBe(airaSystems.deck)
+  expect(await systemIn(page, stranger)).toBe(airaSystems.deck)
 })
