@@ -8,10 +8,15 @@ export type Placed = {
   readonly box: Rect
   readonly inks: readonly Rect[]
   readonly content: Rect | null
+  readonly uncut: Rect | null
   readonly bounds: Rect
+  readonly worded: boolean
+  readonly painted: number
 }
 
-function crossed(back: Placed, front: Placed, tally: Tally, least: number): Rect | null {
+export type Hides = (words: Rect, from: number, to: number) => boolean
+
+function crossed(back: Placed, front: Placed, tally: Tally, least: number, hides: Hides): Rect | null {
   spend(tally, 30)
   const meets: Rect[] = []
   const add = (a: readonly Rect[], b: readonly Rect[]) => {
@@ -26,7 +31,13 @@ function crossed(back: Placed, front: Placed, tally: Tally, least: number): Rect
   if (front.content !== null) add(back.inks, [front.content])
   spend(tally, front.inks.length)
   const frontInk = union(front.inks)
-  if (back.content !== null && frontInk !== null && !contains(back.content, frontInk)) add(front.inks, [back.content])
+  if (back.content !== null && frontInk !== null && !contains(back.uncut ?? back.content, frontInk)) {
+    spend(tally, 4 * front.inks.length)
+    for (const ink of front.inks) {
+      const shared = meet(ink, back.content, least)
+      if (shared !== null && !hides(shared, back.painted, front.painted)) meets.push(shared)
+    }
+  }
   return union(meets)
 }
 
@@ -45,6 +56,7 @@ export function judgeKids(
   tally: Tally,
   everyPair: boolean,
   least: number,
+  hides: Hides,
 ): void {
   if (kids.every(({ inks }) => inks.length === 0)) return
   const reaches = kids.map(reach)
@@ -55,7 +67,7 @@ export function judgeKids(
       const front = kids[next]!
       const near = (back.inks.length > 0 || front.inks.length > 0) && !apart(reaches[at]!, reaches[next]!, least)
       if (!everyPair && !near) continue
-      const area = crossed(back, front, tally, least)
+      const area = crossed(back, front, tally, least, hides)
       if (area === null) continue
       spend(tally, 60)
       const [node, other] = back.inks.length > 0 ? [back.node.id, front.node.id] : [front.node.id, back.node.id]

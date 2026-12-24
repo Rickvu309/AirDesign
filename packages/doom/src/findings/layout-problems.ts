@@ -1,33 +1,54 @@
-import { arrowLabelClearance } from "../layout/index.js"
-import { splitsWord } from "../layout/index.js"
+import {
+  arrowLabelClearance,
+  barCrosses,
+  boxAroundWords,
+  charsByFace,
+  type Measure,
+  paragraphCuts,
+  resolveSlide,
+  routeCrosses,
+  slideBackground,
+  spend,
+  splitsWord,
+  strokeCrosses,
+  strokeRoute,
+  type Tally,
+  textArea,
+  wasStopped,
+} from "../layout/index.js"
 import { loneWordExtra } from "./lone-words.js"
 import { type SmallText, smallText } from "./small-text.js"
-import { charsByFace } from "../layout/index.js"
-import { deckOf } from "../model/index.js"
-import type { Doom, Write, WriteKey } from "../model/index.js"
-import { cellOf, themeGroupOf } from "../model/index.js"
-import { descendantsOf, propOf, slideOf, slidesOf } from "../model/index.js"
-import type { Rect } from "../model/index.js"
-import { readNodeId, type NodeId } from "../model/index.js"
-import { type Backing, type Contrast, lowContrast, slideBase } from "./layout-contrast.js"
-import { barCrosses, routeCrosses, strokeCrosses, strokeRoute } from "../layout/index.js"
+import {
+  cellOf,
+  deckOf,
+  descendantsOf,
+  type Doom,
+  type NodeId,
+  propOf,
+  readNodeId,
+  type Rect,
+  type Resolved,
+  type ResolvedLine,
+  type Rgb,
+  slideOf,
+  slidesOf,
+  type Text,
+  type Theme,
+  themeGroupOf,
+  type Write,
+  type WriteKey,
+} from "../model/index.js"
+import { type Backing, type Contrast, lowContrast, slideBase, type View } from "./layout-contrast.js"
 import { type LabelCover, labelCovers } from "./layout-label-covers.js"
 import { connectorStroke, lineLabel, type LayoutStroke, type LineLabel } from "./layout-line-placement.js"
+import { bendOf, blurred, everywhere, hides, shownOf, solid, squared, viewThrough } from "./layout-plates.js"
+import { heldSpills, spill } from "./layout-held.js"
 import { mapRect, type Spin, turn } from "./layout-spins.js"
 import type { ShapeRules } from "./slide-shape.js"
 import { type SafeArea, type SafeInsets, safeAreas, type Drawn } from "./safe-areas.js"
 import { filled, inkOf, painted, paintedArea } from "./layout-paint.js"
-import { judgeKids, type Placed } from "./layout-overlaps.js"
+import { type Hides, judgeKids, type Placed } from "./layout-overlaps.js"
 import { apartFrom, bottom, clipped, contains, crossing, expanded, right, union } from "./layout-rects.js"
-import { spend, type Tally, wasStopped } from "../layout/index.js"
-import type { Measure } from "../layout/index.js"
-import { boxAroundWords, textArea } from "../layout/index.js"
-import { resolveSlide, slideBackground } from "../layout/index.js"
-import type { Rgb } from "../model/index.js"
-import type { Resolved, ResolvedLine } from "../model/index.js"
-import type { Text } from "../model/index.js"
-import { paragraphCuts } from "../layout/index.js"
-import type { Theme } from "../model/index.js"
 
 export type LayoutProblem = { readonly node: NodeId } & (
   | {
@@ -61,7 +82,6 @@ export type ProblemRules = {
   readonly safe?: SafeInsets
 }
 
-const spill = 1
 const pastEdge = 1
 const barLabelClearance = 4
 
@@ -93,29 +113,65 @@ const written = (line: ResolvedLine) => line.runs.some((run) => run.text.trim() 
 
 const wordless = (node: Resolved): boolean => node.text === null || !node.text.lines.some(written)
 
-function place(slide: Slide, node: Resolved, x: number, y: number, ancestors: readonly Spin[], faded = 1): Placed {
+const hidesIn =
+  (slide: Slide): Hides =>
+  (words, from, to) => {
+    spend(slide.tally, 2 * (to - from))
+    return slide.backings.slice(from, to).some((backing) => hides(backing, words))
+  }
+
+function placeAll(
+  slide: Slide,
+  nodes: readonly Resolved[],
+  x: number,
+  y: number,
+  ancestors: readonly Spin[],
+  faded: number,
+  view: View,
+): readonly Placed[] {
+  let masked = view
+  return nodes.map((node) => {
+    const placed = place(slide, node, x, y, ancestors, faded, masked)
+    if (node.mask) masked = viewThrough(view, placed.bounds, false)
+    return placed
+  })
+}
+
+function place(
+  slide: Slide,
+  node: Resolved,
+  x: number,
+  y: number,
+  ancestors: readonly Spin[],
+  faded: number,
+  view: View,
+): Placed {
   const lineCount = node.text?.lines.length ?? 0
   spend(slide.tally, 10 + (lineCount === 0 ? 0 : 4 * (lineCount + 1) * slide.backings.length))
   const box = { x: x + node.box.x, y: y + node.box.y, w: node.box.w, h: node.box.h }
   const chain = [...ancestors, { rotation: node.box.rotation, cx: box.x + box.w / 2, cy: box.y + box.h / 2 }]
   const alpha = faded * node.opacity
   const shown = alpha > 0
+  const frame = mapRect(chain, box)
+  const upright = chain.every((spin) => spin.rotation % 90 === 0)
   if (shown && filled(node) && !node.mask) {
-    const upright = chain.every((spin) => spin.rotation % 90 === 0)
     const exact = upright && (node.geometry === null || node.geometry.kind === "rect")
-    slide.backings.push({ id: node.id, area: mapRect(chain, box), exact, paints: node.fills, alpha })
+    const bend = bendOf(node, frame, upright)
+    slide.backings.push({ id: node.id, area: frame, exact, bend, paints: node.fills, alpha, view })
   }
   const below = slide.backings.length
   const plate = lineLabel(node, box, chain)
-  slide.areas.set(node.id, plate?.box ?? mapRect(chain, box))
+  slide.areas.set(node.id, plate?.box ?? frame)
   const over = node.geometry?.kind === "line" ? node.geometry.over : undefined
   const labelled = readNodeId(node.id)
   if (shown && over !== undefined && labelled !== undefined) slide.covers.push({ line: labelled, over })
   const origin = node.box.fit?.origin
-  const laid = node.children.map((kid) =>
-    place(slide, kid, box.x - (origin?.x ?? 0), box.y - (origin?.y ?? 0), chain, alpha),
-  )
-  if (!slide.fits) judgeKids(slide.found, laid, slide.tally, slide.everyPair, leastCrossing(slide.rules))
+  const sharp = blurred(node) ? { ...view, square: false } : view
+  const inside = node.clip ? viewThrough(sharp, frame, upright && squared(node)) : sharp
+  const [left, top] = [box.x - (origin?.x ?? 0), box.y - (origin?.y ?? 0)]
+  const laid = placeAll(slide, node.children, left, top, chain, alpha, inside)
+  if (!slide.fits)
+    judgeKids(slide.found, laid, slide.tally, slide.everyPair, leastCrossing(slide.rules), hidesIn(slide))
   const measured = node.text !== null && !unread(slide, node.id)
   const lines = node.text === null || !measured ? [] : node.text.lines.filter(written)
   const inked = lines.map((line) => ({ ink: mapRect(chain, inkOf(line, box.x, box.y)), runs: line.runs }))
@@ -133,40 +189,30 @@ function place(slide: Slide, node: Resolved, x: number, y: number, ancestors: re
     if (stroke !== null) slide.strokes.push(stroke)
     placeRule(slide, id, node, box, chain)
   }
-  const inks = [...ownInk, ...laid.flatMap((kid) => kid.inks)]
+  const inks = node.mask ? [] : [...shownOf(ownInk, view), ...laid.flatMap((kid) => kid.inks)]
   spend(slide.tally, inks.length + laid.length)
-  const frame = mapRect(chain, box)
   const line = node.geometry?.kind === "line"
-  const content = line
-    ? null
-    : painted(node)
-      ? union(paintedArea(node, box).map((area) => mapRect(chain, area)))
-      : union(laid.flatMap((kid) => (kid.content === null ? kid.inks : [kid.content])))
-  const bounds = node.clip ? frame : (union([frame, ...inks, ...laid.map((kid) => kid.bounds)]) ?? frame)
+  const own = line || !painted(node) ? null : paintedArea(node, box).map((area) => mapRect(chain, area))
+  const content =
+    line || node.mask
+      ? null
+      : own !== null
+        ? union(shownOf(own, view))
+        : union(laid.flatMap((kid) => (kid.content === null ? kid.inks : [kid.content])))
+  const uncut = union(own ?? laid.flatMap((kid) => kid.uncut ?? [])) ?? union(ownInk)
+  const bounds = node.clip ? frame : (union([frame, ...ownInk, ...laid.map((kid) => kid.bounds)]) ?? frame)
   if (slide.rules.safe !== undefined && shown) {
     const kids = node.children.flatMap((kid) => slide.drawn.get(kid.id) ?? [])
-    const paint = line ? [frame] : painted(node) ? paintedArea(node, box).map((area) => mapRect(chain, area)) : []
+    const paint = line ? [frame] : (own ?? [])
     const { clip, mask } = node
     slide.drawn.set(node.id, { id: node.id, frame, words: ownInk, painted: paint, clip, mask, kids })
   }
   judgeOwn(slide, node, box, measured)
-  judgeHeld(slide, node, box, laid)
-  return { node, box, inks, content, bounds }
-}
-
-function judgeHeld(slide: Slide, node: Resolved, box: Rect, laid: readonly Placed[]): void {
-  const id = readNodeId(node.id)
-  const worded = laid.filter((kid) => kid.inks.length > 0).map((kid) => kid.box)
-  const layout = id === undefined ? undefined : propOf(slide.doom.nodes.get(id), "layout")
-  if (id === undefined || worded.length === 0 || layout === undefined || layout.mode === "none") return
-  const lane = layout.mode === "graph" ? { [layout.direction === "right" ? "t" : "l"]: 0 } : {}
-  const { t, r, b, l } = { ...layout.padding, ...lane }
-  const inner = { x: box.x + l, y: box.y + t, w: box.w - l - r, h: box.h - t - b }
-  const held = union([inner, ...worded]) ?? inner
-  const tall = { need: Math.ceil(held.h + t + b), room: Math.round(box.h) }
-  const wide = { need: Math.ceil(held.w + l + r), room: Math.round(box.w) }
-  if (tall.need > tall.room + spill) slide.found.push({ code: "overflow", node: id, ...tall })
-  if (wide.need > wide.room + spill) slide.found.push({ code: "overflow", node: id, ...wide, side: "w" })
+  if (id !== undefined)
+    for (const spilt of heldSpills(slide.doom, id, box, laid))
+      slide.found.push({ code: "overflow", node: id, ...spilt })
+  const worded = ownInk.length > 0 || laid.some((kid) => kid.worded)
+  return { node, box, inks, content, uncut, bounds, worded, painted: slide.backings.length }
 }
 
 function placeRule(slide: Slide, id: NodeId, node: Resolved, box: Rect, chain: readonly Spin[]): void {
@@ -190,8 +236,7 @@ function placeRule(slide: Slide, id: NodeId, node: Resolved, box: Rect, chain: r
   slide.strokes.push({ id, code: "rule-crosses-text", route, attached: new Set(), under: slide.backings.length })
 }
 
-const opaque = (backing: Backing) =>
-  backing.exact && backing.alpha >= 1 && backing.paints.some((paint) => paint.kind === "solid" && paint.opacity >= 1)
+const opaque = ({ exact, paints, alpha }: Backing) => exact && solid(paints, alpha)
 
 function judgeStrokes(slide: Slide): void {
   const reaches = slide.letters.map(({ inks, label }) =>
@@ -368,9 +413,9 @@ export function slideLayoutChecked(
     fits,
   }
   try {
-    const tops = layers.map((node) => place(slide, node, 0, 0, []))
+    const tops = placeAll(slide, layers, 0, 0, [], 1, everywhere)
     if (!fits) {
-      judgeKids(found, tops, tally, everyPair, leastCrossing(rules))
+      judgeKids(found, tops, tally, everyPair, leastCrossing(rules), hidesIn(slide))
       spend(tally, slide.covers.length + found.length)
       found.push(...labelCovers(slide.covers, slide.areas, found, everyPair))
       judgeStrokes(slide)

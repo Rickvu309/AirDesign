@@ -36,3 +36,13 @@
   script: |
     const s = slide()
     insert({ parent: s, kind: "block", block: "figure", box: { x: 80, y: 80, w: 920, h: 1190 }, ...{"parts":[{"name":"Body","material":"Brass","shape":{"kind":"loft","segments":128,"sections":[[0,20,16],[25,29.8995,23.0711],[50,34,26],[75,29.8995,23.0711],[100,20,16]]}}],"studio":{"materials":[{"name":"Brass","finish":"brass"}]}} })
+- name: a page ad whose words run under the part of a photo its mask shows
+  page: square
+  finds:
+    - overlap
+  script: |
+    const s = slide()
+    text(s, "title", "Open late", { x: 400, y: 360, w: 440, h: 120 })
+    const cut = insert({ parent: s, kind: "frame", box: { x: 600, y: 200, w: 400, h: 400 } })
+    insert({ parent: cut, kind: "shape", mask: true, fill: "text", box: { x: 0, y: 0, w: 400, h: 400 } })
+    insert({ parent: cut, kind: "shape", fill: { image: sharpPhoto }, box: { x: -600, y: -200, w: 1080, h: 1080 } })

@@ -20,7 +20,7 @@ door:
     link-back.ts: [blockRead]
     live-clone.ts: [deckPictures, imageAssets, liveClone, slideClone]
     lost-ends.ts: [leavingRoots, linesBack, lostEnds, mayHoldLineEnds, returningRoots]
-    move-to-slide.ts: [moveToSlide, slidePlace]
+    move-to-slide.ts: [moveToSlide, moveInto]
     rebuild-renames.ts: [labelRenamed, renamedBy]
     redo-run.ts: [Redoing, RunTurn, RunTurnJson, readRunTurn, redoRun]
     replant.ts: [worldMatrix]
