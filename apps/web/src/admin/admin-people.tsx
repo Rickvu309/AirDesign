@@ -1,5 +1,5 @@
 import type { AdminPeople, AdminPerson } from "@airdesign/catalog"
-import { ArrowDown, ArrowUp, Search } from "lucide-react"
+import { ArrowDownIcon, ArrowUpIcon, Search } from "lucide-react"
 import { useMemo, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -32,7 +32,7 @@ function phoneLook(column: PeopleColumn, sort: PeopleSort): string | undefined {
 
 function Head({ column, ask, onAsk }: { column: PeopleColumn; ask: PeopleAsk; onAsk: (next: PeopleAsk) => void }) {
   const sorted = ask.sort === column.sort
-  const Arrow = ask.direction === "up" ? ArrowUp : ArrowDown
+  const Arrow = ask.direction === "up" ? ArrowUpIcon : ArrowDownIcon
   return (
     <th
       scope="col"
