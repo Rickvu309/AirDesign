@@ -1,13 +1,12 @@
 import * as doom from "@airdesign/doom"
 import { embeddedPngArt, testTheme } from "@airdesign/doom/testing"
 import { expect, it, vi } from "vitest"
-import { sha256 } from "./sha256"
 import { storePictures, storedWrites } from "./stored-pictures"
 
 const placeMedia = vi.hoisted(() => vi.fn())
 vi.mock("@airdesign/live", () => ({ placeMedia }))
 
-const picture = sha256(doom.embeddedPng(embeddedPngArt)!)
+const picture = doom.sha256(doom.embeddedPng(embeddedPngArt)!)
 const image = (asset: string) => [{ kind: "image" as const, asset, fit: "fill" as const }]
 
 const showing = (asset: string) => {

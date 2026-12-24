@@ -276,6 +276,7 @@ export {
   doomFaces,
   embeddedPng,
   embeddedPngLimits,
+  sha256,
   emptyDoom,
   familyOf,
   firstPiece,

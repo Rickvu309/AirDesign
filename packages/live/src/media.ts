@@ -47,11 +47,15 @@ async function partOf(sha256: string): Promise<Uint8Array | "refused" | "failed"
   }
 }
 
-async function sendMedia(deck: string, sha256: string, signal?: AbortSignal): Promise<"sent" | "refused" | "failed"> {
+async function sendMedia(deck: string, sha256: string, drawing?: AbortSignal): Promise<"sent" | "refused" | "failed"> {
   const bytes = await partOf(sha256)
   if (typeof bytes === "string") return bytes
   const signed = deckRoutes.mediaUpload.result(
-    await post(deckRoutes.mediaUpload.path, { deck, bytes: bytes.byteLength, sha256 }, signal),
+    await post(
+      deckRoutes.mediaUpload.path,
+      { deck, bytes: bytes.byteLength, sha256, ...(drawing === undefined ? {} : { drawn: true }) },
+      drawing,
+    ),
   )
   if (!signed.ok) return lastingRefusals.has(signed.refusal) ? "refused" : "failed"
   const headers = Object.fromEntries(
@@ -61,7 +65,7 @@ async function sendMedia(deck: string, sha256: string, signal?: AbortSignal): Pr
     method: "PUT",
     headers,
     body: owned(bytes),
-    ...(signal === undefined ? {} : { signal }),
+    ...(drawing === undefined ? {} : { signal: drawing }),
   })
   return put.ok || put.status === 412 ? "sent" : "failed"
 }

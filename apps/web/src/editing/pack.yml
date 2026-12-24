@@ -26,6 +26,7 @@ public:
   - trace-spark.ts
   - use-asset-urls.ts
   - use-editing-now.ts
+  - use-held-figures.ts
   - use-slide-screenshots.ts
 max_public_names: 138
 max_lines: 2630

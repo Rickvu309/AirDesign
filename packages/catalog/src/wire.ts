@@ -136,16 +136,17 @@ export function readNamedDeck(raw: unknown): { ok: true; deck: DeckId } | FieldR
 
 export function readMediaUpload(
   raw: unknown,
-): { ok: true; deck: DeckId; bytes: number; sha256: StoredPicture } | FieldRefusal | DeckRefusal {
+): { ok: true; deck: DeckId; bytes: number; sha256: StoredPicture; drawn?: true } | FieldRefusal | DeckRefusal {
   const body = recordOf(raw)
-  if (body === undefined || !knownKeys(body, ["deck", "bytes", "sha256"]) || !Object.hasOwn(body, "deck"))
+  if (body === undefined || !knownKeys(body, ["deck", "bytes", "sha256", "drawn"]) || !Object.hasOwn(body, "deck"))
     return fieldRefusal
   const deck = readDeckId(body.deck)
   if (!deck.ok) return deckRefusal
   const bytes = whole(body.bytes)
   const sha256 = typeof body.sha256 === "string" ? readStoredPicture(body.sha256.toLowerCase()) : undefined
-  if (bytes === undefined || sha256 === undefined) return fieldRefusal
-  return { ok: true, deck: deck.deck, bytes, sha256 }
+  if (bytes === undefined || sha256 === undefined || (body.drawn !== undefined && body.drawn !== true))
+    return fieldRefusal
+  return { ok: true, deck: deck.deck, bytes, sha256, ...(body.drawn === true ? { drawn: true } : {}) }
 }
 
 export function readMediaRequest(

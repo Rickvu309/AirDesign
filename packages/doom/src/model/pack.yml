@@ -75,6 +75,7 @@ door:
         zeroBox,
       ]
     doom.ts: [Author, Doom, Edit, Landed, Node, RevisionKey, Run, RunUndo, Write, emptyDoom]
+    sha256.ts: [sha256]
     embedded-png.ts: [embeddedPng, embeddedPngLimits]
     fold-json.ts: [foldToJson, readFold, readLanded, readRuns, readStoredNode, revsToJson, runsToJson]
     geometry.ts:

@@ -1,4 +1,4 @@
-import { doomRoutes, templateRoutes } from "@airdesign/catalog"
+import { deckRoutes, doomRoutes, templateRoutes, type DeckId } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { embeddedPngArt, testTheme } from "@airdesign/doom/testing"
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
@@ -6,6 +6,7 @@ import { afterAll, beforeAll, expect, it } from "vitest"
 
 import { connected } from "./testing/filled-account.js"
 import { type Person, type SharingStack, sharingStack } from "./testing/sharing-stack.js"
+import { drawnRoom, dropMedia, keepMedia } from "./doom/media.js"
 
 let stack: SharingStack
 let author: Person
@@ -162,3 +163,67 @@ it("copies a deck that still holds its picture as text into a template by file, 
     await agent.close()
   }
 }, 120_000)
+
+it("stores a picture's bytes again when an earlier upload left its name without them", async () => {
+  const owner = await stack.person("again")
+  const agent = await agentOf(owner)
+  const { write } = stack.store
+  try {
+    stack.store.write = async () => {
+      throw new Error("store down")
+    }
+    const made = await agent.run(`createDeck({ name: "Down" }); ${small}`)
+    expect(made.ok, JSON.stringify(made).slice(0, 600)).toBe(true)
+    stack.store.write = write
+    const { asset } = await pictureOf(made.deck, owner)
+    expect(asset).toMatch(/^data:image/)
+    const name = doom.sha256(doom.embeddedPng(asset)!)
+    expect(await mediaOf(made.deck)).toEqual([name])
+
+    expect((await agent.run("copy({ target: get().slides[0] })", made.deck)).ok).toBe(true)
+    const shown = await stack.post(deckRoutes.media.path, { deck: made.deck, sha256: name }, owner)
+    expect(shown.ok, JSON.stringify(shown)).toBe(true)
+  } finally {
+    stack.store.write = write
+    await agent.close()
+  }
+}, 120_000)
+
+it("makes a template from a deck that holds a picture as text after its upload never arrived", async () => {
+  const deck = await stack.deckOf(author)
+  const bytes = doom.embeddedPng(embeddedPngArt)!
+  const name = doom.sha256(bytes)
+  const upload = { deck, bytes: bytes.length, sha256: name, drawn: true }
+  expect((await stack.post(deckRoutes.mediaUpload.path, upload, author)).ok).toBe(true)
+  expect((await stack.paintImage(author, deck, "n:1", embeddedPngArt)).ok).toBe(true)
+  const made = await stack.post(templateRoutes.make.path, { deck, keepImages: true }, author)
+  expect(made.ok, JSON.stringify(made)).toBe(true)
+  const copied = { deck: made.template.deck, sha256: name }
+  expect((await stack.post(deckRoutes.media.path, copied, author)).ok).toBe(true)
+}, 60_000)
+
+it("keeps a picture two runs drew when only one of them fails, and leaves half a deck's room for photos", async () => {
+  const deck = (await stack.deckOf(author)) as DeckId
+  const bytes = doom.embeddedPng(embeddedPngArt)!
+  const keep = () => keepMedia(stack.deck, deck, bytes, author.email, stack.store, undefined, true)
+  const first = await keep()
+  expect(first).toMatchObject({ ok: true, fresh: true })
+  expect(await keep()).toMatchObject({ ok: true, fresh: false })
+  const name = doom.sha256(bytes)
+  await dropMedia(stack.deck, deck, [name as never], author.email)
+  expect(await mediaOf(deck)).toEqual([name])
+
+  const full = (await stack.deckOf(author)) as DeckId
+  await stack.admin.query("insert into deck.media (key, deck, sha256, bytes) values ($1, $2, $3, $4)", [
+    `half/${full}`,
+    full,
+    "a".repeat(64),
+    doom.limits.bytes * drawnRoom,
+  ])
+  const upload = { deck: full, bytes: 1_000, sha256: "b".repeat(64) }
+  expect(await stack.post(deckRoutes.mediaUpload.path, { ...upload, drawn: true }, author)).toMatchObject({
+    ok: false,
+    refusal: "limit",
+  })
+  expect(await stack.post(deckRoutes.mediaUpload.path, upload, author)).toMatchObject({ ok: true })
+}, 60_000)

@@ -14,6 +14,7 @@ import { labelRenamed, renamedBy } from "../history/index.js"
 import { cellOf, drawnFresh, handOf, handWriteKey, keptByHand } from "../model/index.js"
 import type { Bound, ByKind, Cell, FieldProp, PropName, Props } from "../model/index.js"
 import type { Text } from "../model/index.js"
+import { samePaints } from "./same-paints.js"
 
 type Tree = {
   readonly doom: Doom
@@ -196,7 +197,7 @@ function guessed(prop: FieldProp, pair: Pair, wanted: unknown, older: Merge["old
     if (prop === "text") return mergedText(now as Text, was as Text, wanted as Text, inLayer(older, pair.current))
   }
   const redrawn = prop === "text" && !sameValue(was, propOf(pair.next, prop))
-  return sameValue(now, was) || redrawn ? wanted : now
+  return samePaints(now, was) || redrawn ? wanted : now
 }
 
 function heldText(marks: Hand, now: Text, drawn: Text): Text {
@@ -383,7 +384,7 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
   const editedByHand = (node: Node, was: Node | undefined, prop: (typeof handProps)[number]) => {
     const now = propOf(node, prop)
     const then = propOf(was, prop)
-    if (sameValue(now, then)) return false
+    if (samePaints(now, then)) return false
     return (
       prop !== "text" ||
       now === undefined ||

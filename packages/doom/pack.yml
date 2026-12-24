@@ -125,6 +125,7 @@ door:
         kindOf as layerKind,
         embeddedPng,
         embeddedPngLimits,
+        sha256,
         limits,
         lineArrowheads,
         lineIcon,

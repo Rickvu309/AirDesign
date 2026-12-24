@@ -202,12 +202,14 @@ export async function cloneDeck(
   const landed = doom.applyEdit(doom.emptyDoom, { ...read, rev: doom.rev(1) })
   if (doom.isRefusal(landed)) return { ok: false, refusal: "payload" }
   if (into.room !== undefined && !(await into.room(0))) return { ok: false, refusal: "limit" }
-  const sources = await from.media([...deckMedia(landed)].flatMap((asset) => readStoredPicture(asset) ?? []))
+  const names = new Set<string>(drawn.map(({ sha256 }) => sha256))
+  const sources = await from.media(
+    [...deckMedia(landed)].flatMap((asset) => (names.has(asset) ? [] : (readStoredPicture(asset) ?? []))),
+  )
   const keyOf = (sha: StoredPicture) => mediaKey(into.email, into.deck, sha)
   const held = await copyObjects(db, store, sources, keyOf, into.email)
   if (!Array.isArray(held)) return held as Refused
-  const unheld = drawn.filter(({ sha256 }) => !held.some((each: Copied) => each.sha256 === sha256))
-  const copied: readonly Copied[] = [...held, ...(await writeDrawn(db, store, unheld, keyOf, into.email, held))]
+  const copied: readonly Copied[] = [...held, ...(await writeDrawn(db, store, drawn, keyOf, into.email, held))]
   if (into.room !== undefined && copied.length > 0 && !(await into.room(copiedBytes(copied)))) {
     await dropCopies(db, copied, into.email)
     return { ok: false, refusal: "limit" }
