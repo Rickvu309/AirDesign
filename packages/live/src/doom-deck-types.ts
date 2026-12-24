@@ -1,4 +1,11 @@
-import type { DeckId, DoomRunTimes, DoomScreenshotsKept, DoomRefusal, SlideScreenshots } from "@airdesign/catalog"
+import type {
+  DeckId,
+  DoomRunTimes,
+  DoomScreenshotsKept,
+  DoomRefusal,
+  SlideScreenshots,
+  TabSelection,
+} from "@airdesign/catalog"
 import type * as doom from "@airdesign/doom"
 import type { DeckStatus } from "./doom-status.js"
 import type { DoomStorage } from "./doom-storage.js"
@@ -59,6 +66,7 @@ export type DoomView = {
   follow(signal: AbortSignal): Promise<Followed>
   reportScreenshots(rev: number, screenshots: SlideScreenshots): Promise<DoomScreenshotsKept>
   screenshotsWanted(): boolean
+  reportSelection(selection: TabSelection | undefined): void
   subscribe(listener: () => void): () => void
 }
 
@@ -91,7 +99,6 @@ export type DoomDeck = DoomView & {
   runTimes(runs: readonly string[]): Promise<RunTimes | undefined>
   sync(): Promise<Synced>
   catchUp(): Promise<{ readonly ok: boolean }>
-  reportSelection(selection: { readonly slide: doom.NodeId; readonly ids: readonly doom.NodeId[] } | undefined): void
 }
 
 export type Followed = "stopped" | "gone" | "newer"

@@ -42,6 +42,13 @@ function missingOf(shots: Shots): readonly NodeId[] {
 
 type OpenTab = { readonly deck: DeckId; readonly selection: TabSelection | undefined }
 
+type HeldTab = { readonly tab: OpenTab; readonly place: number }
+
+type AnsweredTabs = { readonly place: number; readonly count: number; readonly until: number }
+
+const tabKey = (email: string, { deck, selection }: OpenTab) =>
+  [email, deck, selection?.slide, ...(selection?.ids ?? [])].join("\n")
+
 type Wanted = { readonly until: number; readonly requests: Set<ReadonlySet<NodeId>> }
 
 export class DeckScreenshots {
@@ -49,7 +56,9 @@ export class DeckScreenshots {
   private readonly waiting = new Map<Shelf, Set<() => void>>()
   private readonly wanting = new Map<Shelf, Wanted>()
   private readonly painters = new Map<Shelf, Set<() => void>>()
-  private readonly tabs = new Map<string, Set<OpenTab>>()
+  private readonly tabs = new Map<string, Set<HeldTab>>()
+  private readonly answeredTabs = new Map<string, AnsweredTabs>()
+  private places = 0
   private readonly renewed = new Map<Shelf, number>()
   private readonly silent = new Map<Shelf, number>()
   private bytes = 0
@@ -87,19 +96,50 @@ export class DeckScreenshots {
   }
 
   openTab(email: string): OpenTab | undefined {
-    return [...(this.tabs.get(email) ?? [])].at(-1)
+    let last: HeldTab | undefined
+    for (const each of this.tabs.get(email) ?? []) if (last === undefined || each.place > last.place) last = each
+    return last?.tab
   }
 
-  watchTab(email: string, tab: OpenTab, signal: AbortSignal): void {
+  private placeOf(key: string): number {
+    for (const [each, { until }] of this.answeredTabs) {
+      if (until > this.now()) break
+      this.answeredTabs.delete(each)
+    }
+    const answered = this.answeredTabs.get(key)
+    if (answered === undefined) return (this.places += 1)
+    if (answered.count === 1) this.answeredTabs.delete(key)
+    else this.answeredTabs.set(key, { ...answered, count: answered.count - 1 })
+    return answered.place
+  }
+
+  chooseTab(email: string, tab: OpenTab): void {
+    this.tabAnswered(tabKey(email, tab), (this.places += 1))
+  }
+
+  private tabAnswered(key: string, place: number): void {
+    const before = this.answeredTabs.get(key)
+    this.answeredTabs.delete(key)
+    this.answeredTabs.set(key, {
+      place: Math.max(place, before?.place ?? 0),
+      count: (before?.count ?? 0) + 1,
+      until: this.now() + leaseGrace,
+    })
+  }
+
+  watchTab(email: string, tab: OpenTab, signal: AbortSignal, gone: AbortSignal): void {
     if (signal.aborted) return
+    const key = tabKey(email, tab)
+    const held = { tab, place: this.placeOf(key) }
     const tabs = this.tabs.get(email) ?? new Set()
-    tabs.add(tab)
+    tabs.add(held)
     this.tabs.set(email, tabs)
     signal.addEventListener(
       "abort",
       () => {
-        tabs.delete(tab)
+        tabs.delete(held)
         if (tabs.size === 0) this.tabs.delete(email)
+        if (!gone.aborted) this.tabAnswered(key, held.place)
       },
       { once: true },
     )
