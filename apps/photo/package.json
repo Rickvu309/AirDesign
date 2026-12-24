@@ -8,6 +8,7 @@
     "dist",
     "licenses",
     "models.json",
+    "birefnet.onnx.br",
     "fetch-models.mjs"
   ],
   "scripts": {

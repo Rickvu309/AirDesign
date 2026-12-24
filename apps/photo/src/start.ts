@@ -11,7 +11,7 @@ const idleMs = 60_000
 const jobMs = 85_000
 const mostThreads = 8
 
-const names: readonly ModelName[] = ["ben2", "lucida", "lama"]
+const names: readonly ModelName[] = ["birefnet", "ben2", "lucida", "lama"]
 const models = path.resolve(process.env.PHOTO_MODELS ?? fileURLToPath(new URL("../models", import.meta.url)))
 const secret = process.env.PHOTO_SECRET ?? ""
 const threads = Number(process.env.PHOTO_THREADS ?? Math.min(mostThreads, availableParallelism()))

@@ -61,7 +61,8 @@ function boxOf(value: string | null): Box | undefined {
 
 async function cutOutAsk(req: IncomingMessage, query: URLSearchParams, most: number): Promise<PhotoAsk> {
   const subject = query.get("subject") ?? "auto"
-  if (subject !== "auto" && subject !== "glass") throw new Refused(400, "subject is auto or glass.")
+  if (subject !== "auto" && subject !== "hair" && subject !== "glass")
+    throw new Refused(400, "subject is auto, hair or glass.")
   const box = boxOf(query.get("box"))
   return { op: "cut-out", subject, box, image: await bodyOf(req, most) }
 }

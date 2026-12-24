@@ -59,7 +59,7 @@ test("another model gets a new child, and the first one is gone before it starts
   const photo = worker()
   const first = said(await photo.ask(cut("a"), stays))
   const second = said(await photo.ask(cut("b", "glass"), stays))
-  expect([first.model, second.model]).toEqual(["ben2", "lucida"])
+  expect([first.model, second.model]).toEqual(["birefnet", "lucida"])
   expect(lives(first.pid)).toBe(false)
 })
 

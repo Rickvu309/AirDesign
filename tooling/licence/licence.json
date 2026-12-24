@@ -508,6 +508,11 @@
       "files": ["apps/photo/src/foreground.ts", "apps/photo/licenses/pymatting.txt"]
     },
     {
+      "name": "BiRefNet model by Zheng Peng (https://huggingface.co/ZhengPeng7/BiRefNet), its weights fetched when the photo service is built, its graph exported from the same files",
+      "licence": "MIT",
+      "files": ["apps/photo/birefnet.onnx.br", "apps/photo/licenses/BiRefNet.txt"]
+    },
+    {
       "name": "BEN2 base model by Prama LLC (https://huggingface.co/PramaLLC/BEN2), fetched when the photo service is built",
       "licence": "MIT",
       "files": ["apps/photo/licenses/BEN2.txt"]

@@ -5,6 +5,7 @@ public: []
 max_public_names: 0
 max_lines: 1110
 layout:
+  - birefnet.onnx.br
   - Dockerfile
   - Dockerfile.dockerignore
   - fetch-models.mjs

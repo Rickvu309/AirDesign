@@ -3,6 +3,7 @@ import { createReadStream, createWriteStream, existsSync, mkdirSync, readFileSyn
 import path from "node:path"
 import { Readable, Transform } from "node:stream"
 import { pipeline } from "node:stream/promises"
+import { createBrotliDecompress } from "node:zlib"
 
 const list = path.resolve(process.argv[3] ?? path.join(import.meta.dirname, "models.json"))
 const folder = path.resolve(process.argv[2] ?? path.join(import.meta.dirname, "models"))
@@ -13,13 +14,19 @@ async function sumOf(file) {
   return hash.digest("hex")
 }
 
-async function fetched({ file, from, bytes, sha256 }) {
+async function sourceOf({ file, from, packed }) {
+  if (packed !== undefined) return [createReadStream(path.join(path.dirname(list), packed)), createBrotliDecompress()]
+  const response = await fetch(from, { headers: { "user-agent": "model-fetch/1.0" } })
+  if (!response.ok || response.body === null) throw new Error(`${file}: the address answered ${response.status}`)
+  return [Readable.fromWeb(response.body)]
+}
+
+async function fetched(model) {
+  const { file, bytes, sha256 } = model
   const kept = path.join(folder, file)
   if (existsSync(kept) && (await sumOf(kept)) === sha256) return `${file} is already here`
   const part = `${kept}.part`
   try {
-    const response = await fetch(from, { headers: { "user-agent": "model-fetch/1.0" } })
-    if (!response.ok || response.body === null) throw new Error(`${file}: the address answered ${response.status}`)
     const hash = createHash("sha256")
     let size = 0
     const checked = new Transform({
@@ -29,11 +36,11 @@ async function fetched({ file, from, bytes, sha256 }) {
         next(size > bytes ? new Error(`${file}: more than the ${bytes} bytes named in models.json`) : null, piece)
       },
     })
-    await pipeline(Readable.fromWeb(response.body), checked, createWriteStream(part))
+    await pipeline(...(await sourceOf(model)), checked, createWriteStream(part))
     const sum = hash.digest("hex")
     if (sum !== sha256) throw new Error(`${file}: sha256 is ${sum}, models.json names ${sha256}`)
     renameSync(part, kept)
-    return `${file} fetched, ${size} bytes`
+    return `${file} ready, ${size} bytes`
   } finally {
     rmSync(part, { force: true })
   }

@@ -29,7 +29,7 @@ const pixels = async (ask: PhotoAsk, skip: TestContext["skip"]) => {
   ]
 }
 
-test.for(["auto", "glass"] as const)(
+test.for(["auto", "hair", "glass"] as const)(
   "the %s model cuts a ball from its ground",
   { timeout: 180_000 },
   async (subject, { skip }) => {

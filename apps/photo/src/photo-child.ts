@@ -6,7 +6,7 @@ const setup = JSON.parse(process.argv[2] ?? "") as ChildSetup
 
 let opened: Promise<Run> | undefined
 const run = () => (opened ??= openModel(setup))
-const engines = { matte: matteWith(setup.model === "lucida" ? "lucida" : "ben2", run), fill: fillWith(run) }
+const engines = { matte: matteWith(setup.model === "lama" ? "birefnet" : setup.model, run), fill: fillWith(run) }
 
 async function answer(ask: PhotoAsk): Promise<void> {
   const done = await photoWork(ask, engines).catch((error: unknown): PhotoDone => ({

@@ -15,7 +15,7 @@ export type PhotoRecipe = {
   readonly straighten?: number
   readonly light?: "auto" | { readonly [Slider in PhotoSlider]?: number }
   readonly look?: { readonly like: StoredPicture }
-  readonly cutOut?: { readonly subject?: "auto" | "glass"; readonly box?: PhotoBox }
+  readonly cutOut?: { readonly subject?: "auto" | "hair" | "glass"; readonly box?: PhotoBox }
   readonly erase?: readonly PhotoMark[]
 }
 
@@ -51,7 +51,7 @@ const photoRecipeInput = z.strictObject({
     .exactOptional(),
   look: z.strictObject({ like: storedPictureInput }).exactOptional(),
   cutOut: z
-    .strictObject({ subject: z.enum(["auto", "glass"]).exactOptional(), box: boxInput.exactOptional() })
+    .strictObject({ subject: z.enum(["auto", "hair", "glass"]).exactOptional(), box: boxInput.exactOptional() })
     .exactOptional(),
   erase: z.array(markInput).max(photoLimits.marks).exactOptional(),
 })
@@ -61,7 +61,7 @@ export const photoForms = {
   light: '"auto", or { exposure, contrast, warmth, saturation }, each from -100 to 100.',
   look: "{ like: the hash of another picture in this deck }.",
   cutOut:
-    '{ subject: "auto" or "glass", box: { x, y, w, h } around the subject }, both optional, the box in fractions of the picture from 0 to 1.',
+    '{ subject: "auto", "hair" or "glass", box: { x, y, w, h } around the subject }, both optional, the box in fractions of the picture from 0 to 1.',
   erase:
     "A list of up to 40 marks, each { box: { x, y, w, h } } or { points: [[x, y], ...], width }, in fractions of the original picture from 0 to 1.",
 } as const satisfies Record<keyof PhotoRecipe, string>

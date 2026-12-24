@@ -3,7 +3,7 @@ import { InferenceSession, Tensor } from "onnxruntime-node"
 
 import { cutOutSide, type Matte } from "./cut-out.ts"
 import { eraseSide, type Fill } from "./erase.ts"
-import type { ChildSetup } from "./photo-wire.ts"
+import type { ChildSetup, MatteModel } from "./photo-wire.ts"
 
 export type Run = (feeds: Record<string, Tensor>) => Promise<Float32Array>
 
@@ -26,12 +26,13 @@ export async function openModel({ model, models, threads }: ChildSetup): Promise
 
 type Scale = { readonly mean: readonly number[]; readonly spread: readonly number[] }
 
-const scales: Record<"ben2" | "lucida", Scale & { readonly input: string }> = {
+const scales: Record<MatteModel, Scale & { readonly input: string }> = {
+  birefnet: { input: "image", mean: [0.485, 0.456, 0.406], spread: [0.229, 0.224, 0.225] },
   ben2: { input: "input.1", mean: [0, 0, 0], spread: [1, 1, 1] },
   lucida: { input: "image", mean: [0.485, 0.456, 0.406], spread: [0.229, 0.224, 0.225] },
 }
 
-export function matteWith(model: "ben2" | "lucida", run: () => Promise<Run>): Matte {
+export function matteWith(model: MatteModel, run: () => Promise<Run>): Matte {
   const { input, mean, spread } = scales[model]
   return async (image) => {
     const each = image.length / 3

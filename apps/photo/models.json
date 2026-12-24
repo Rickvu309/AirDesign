@@ -1,5 +1,17 @@
 [
   {
+    "file": "birefnet.onnx",
+    "packed": "birefnet.onnx.br",
+    "bytes": 3941056,
+    "sha256": "d7aed392a755dfcbab47d32f79dddf07514198e1cf0c7ce6968f9fb098cefde2"
+  },
+  {
+    "file": "birefnet.safetensors",
+    "from": "https://huggingface.co/ZhengPeng7/BiRefNet/resolve/ee8863f3d5a45cee9a24359528309b5b8b8ced06/model.safetensors",
+    "bytes": 444473596,
+    "sha256": "9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154"
+  },
+  {
     "file": "ben2.onnx",
     "from": "https://huggingface.co/PramaLLC/BEN2/resolve/e48a20765fb421d19dcdb0bf3cc61e802ca5ec8f/BEN2_Base.onnx",
     "bytes": 222932053,
