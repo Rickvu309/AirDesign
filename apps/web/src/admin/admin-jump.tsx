@@ -2,7 +2,7 @@ import type { AdminPeople } from "@airdesign/catalog"
 import { Search, Users, type LucideIcon } from "lucide-react"
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react"
 import { Button } from "@/components/ui/button"
-import { Dialog, DialogOverlay, DialogPopup, DialogPortal, DialogTitle } from "@/components/ui/dialog"
+import { Dialog, DialogClose, DialogOverlay, DialogPopup, DialogPortal, DialogTitle } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import {
   adminJumpAll,
@@ -11,6 +11,7 @@ import {
   adminJumpNoAccount,
   adminJumpNothing,
 } from "@/copy/admin-jump-copy"
+import { productCopy } from "@/copy/product-copy"
 import { composing } from "@/lib/composing"
 import { jumpTo, type JumpPage, type JumpPeople } from "./admin-jump-search"
 import { displayName, personPath, type AdminNavigate } from "./admin-nav"
@@ -120,42 +121,47 @@ function JumpList({
 
   return (
     <>
-      <div
-        data-focus-ring
-        className="relative m-3 mb-1 flex shrink-0 items-center gap-2.5 rounded-lg bg-muted px-3 text-base"
-      >
-        <Search aria-hidden="true" className="size-4 shrink-0 text-quiet" />
-        <Input
-          ref={field}
-          variant="embedded"
-          type="text"
-          role="combobox"
-          aria-label={adminJumpCopy.title}
-          aria-autocomplete="list"
-          aria-expanded={rows.length > 0}
-          aria-controls={`${id}-list`}
-          aria-activedescendant={activeId}
-          autoComplete="off"
-          autoCapitalize="off"
-          spellCheck={false}
-          enterKeyHint="go"
-          placeholder={adminJumpCopy.field}
-          value={typed}
-          onChange={(event) => {
-            setTyped(event.target.value)
-            setActive(0)
-          }}
-          onKeyDown={onKeyDown}
-          className="h-10 w-full"
-        />
-        <span data-field-ring aria-hidden="true" />
+      <div className="m-3 mb-1 flex shrink-0 items-center max-md:my-1.5 max-md:me-0">
+        <div
+          data-focus-ring
+          className="relative flex min-w-0 flex-1 items-center gap-2.5 rounded-lg bg-muted px-3 text-base"
+        >
+          <Search aria-hidden="true" className="size-4 shrink-0 text-quiet" />
+          <Input
+            ref={field}
+            variant="embedded"
+            type="text"
+            role="combobox"
+            aria-label={adminJumpCopy.title}
+            aria-autocomplete="list"
+            aria-expanded={rows.length > 0}
+            aria-controls={`${id}-list`}
+            aria-activedescendant={activeId}
+            autoComplete="off"
+            autoCapitalize="off"
+            spellCheck={false}
+            enterKeyHint="go"
+            placeholder={adminJumpCopy.field}
+            value={typed}
+            onChange={(event) => {
+              setTyped(event.target.value)
+              setActive(0)
+            }}
+            onKeyDown={onKeyDown}
+            className="h-10 w-full"
+          />
+          <span data-field-ring aria-hidden="true" />
+        </div>
+        <DialogClose render={<Button type="button" variant="link" size="bare" className="mx-4 h-11 md:hidden" />}>
+          {productCopy.cancel}
+        </DialogClose>
       </div>
       <div
         id={`${id}-list`}
         role="listbox"
         tabIndex={-1}
         aria-label={adminJumpCopy.title}
-        className="min-h-0 overflow-y-auto overscroll-contain px-2 pb-2 empty:hidden"
+        className="min-h-0 overflow-y-auto overscroll-contain px-2 pb-2 empty:hidden max-md:pb-[45dvh]"
         onMouseDown={(event) => event.preventDefault()}
       >
         {groups.map((group, index) => (
@@ -175,7 +181,7 @@ function JumpList({
                     if (place !== at) setActive(place)
                   }}
                   onClick={() => choose(row.href)}
-                  className="flex min-h-9 cursor-default scroll-my-2 items-center gap-2.5 rounded-md px-2 py-1 text-[length:var(--type-body)] leading-5 text-foreground aria-selected:bg-muted max-md:min-h-11"
+                  className="flex min-h-9 cursor-default scroll-my-2 items-center gap-2.5 rounded-md px-2 py-1 text-[length:var(--type-body)] leading-5 text-foreground aria-selected:bg-muted max-md:min-h-12"
                 >
                   {row.show}
                 </div>
@@ -203,11 +209,13 @@ export function AdminJump({
   find,
   navigate,
   landing,
+  compact = false,
 }: {
   pages: readonly Page[]
   find: () => Promise<AdminPeople | undefined>
   navigate: AdminNavigate
   landing: RefObject<HTMLElement | null>
+  compact?: boolean
 }) {
   const [open, setOpen] = useState(false)
   const [people, setPeople] = useState<JumpPeople>("loading")
@@ -246,24 +254,35 @@ export function AdminJump({
 
   return (
     <>
-      <Button
-        type="button"
-        variant="outline-field"
-        size="choice"
-        aria-haspopup="dialog"
-        aria-keyshortcuts="Meta+K Control+K"
-        onClick={start}
-        className="mt-4 w-full justify-start max-md:h-10"
-      >
-        <Search aria-hidden="true" className="text-quiet" />
-        <span className="flex-1 text-start font-normal text-quiet">{adminJumpCopy.find}</span>
-        <kbd
-          aria-hidden="true"
-          className="font-sans text-[length:var(--type-caption)] font-normal text-faint max-md:hidden"
+      {compact ? (
+        <Button
+          type="button"
+          variant="quiet"
+          size="icon"
+          aria-haspopup="dialog"
+          aria-label={adminJumpCopy.find}
+          onClick={start}
+          className="size-11"
         >
-          {onMac() ? adminJumpCopy.keys.mac : adminJumpCopy.keys.other}
-        </kbd>
-      </Button>
+          <Search aria-hidden="true" className="size-5.5" />
+        </Button>
+      ) : (
+        <Button
+          type="button"
+          variant="outline-field"
+          size="choice"
+          aria-haspopup="dialog"
+          aria-keyshortcuts="Meta+K Control+K"
+          onClick={start}
+          className="mt-4 w-full justify-start"
+        >
+          <Search aria-hidden="true" className="text-quiet" />
+          <span className="flex-1 text-start font-normal text-quiet">{adminJumpCopy.find}</span>
+          <kbd aria-hidden="true" className="font-sans text-[length:var(--type-caption)] font-normal text-faint">
+            {onMac() ? adminJumpCopy.keys.mac : adminJumpCopy.keys.other}
+          </kbd>
+        </Button>
+      )}
       <Dialog
         open={open}
         onOpenChange={setOpen}

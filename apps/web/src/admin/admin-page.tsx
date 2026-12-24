@@ -11,6 +11,7 @@ import {
   useStorageSignals,
 } from "./admin-answers"
 import { withHandled } from "./admin-feedback-lists"
+import { useKeptPlace } from "./admin-kept-place"
 import { adminLoader, type AdminLoader } from "./admin-load"
 import { adminRoute } from "./admin-nav"
 import { adminPeriodAddress, readAdminPeriod } from "./admin-period"
@@ -65,7 +66,9 @@ export function AdminPage({
   useEffect(() => {
     if (periodAddress !== null) window.history.replaceState(window.history.state, "", periodAddress)
   }, [periodAddress])
-  const follow = (next: string) => {
+  const { back, leave } = useKeptPlace(path)
+  const follow = (asked: string) => {
+    const next = leave(asked)
     if (route?.view !== "person") keepTrail([])
     const [address = next, search] = next.split("?")
     navigate(address)
@@ -117,6 +120,7 @@ export function AdminPage({
       page={page}
       again={asked.again}
       viewer={viewer}
+      back={back}
       hideTeam={hideTeam}
       onHideTeam={setHideTeam}
       navigate={follow}

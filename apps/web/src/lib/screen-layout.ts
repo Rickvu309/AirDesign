@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useState, useSyncExternalStore } from "react"
 
 export type ScreenLayout = "editor" | "aira"
 
@@ -73,4 +73,16 @@ export function useScreenLayout(): ScreenLayout {
     return watchScreenLayout(window, setLayout)
   }, [])
   return layout
+}
+
+export function useMediaQuery(query: string): boolean {
+  return useSyncExternalStore(
+    (changed) => {
+      const list = window.matchMedia?.(query)
+      list?.addEventListener("change", changed)
+      return () => list?.removeEventListener("change", changed)
+    },
+    () => window.matchMedia?.(query).matches ?? false,
+    () => false,
+  )
 }

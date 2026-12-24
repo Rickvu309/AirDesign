@@ -5,6 +5,7 @@ import { adminHealthCopy, adminPause, adminPauseCause, adminPauseDay, adminPause
 import { cn } from "@/lib/class-names"
 import { adminText } from "./admin-nav"
 import { AdminQuiet } from "./admin-parts"
+import { useScrub } from "./admin-scrub"
 
 type Delays = Extract<AdminHealthServices["posthog"], { state: "live" }>["data"]
 
@@ -14,6 +15,7 @@ const shownPauses = 3
 
 export function PauseChart({ data }: { data: Delays }) {
   const [picked, setPicked] = useState<string | null>(null)
+  const scrub = useScrub((at) => setPicked(data.days[at]?.day ?? null))
   const days = useRef<HTMLUListElement>(null)
   useEffect(() => {
     const list = days.current
@@ -51,7 +53,12 @@ export function PauseChart({ data }: { data: Delays }) {
                 <div key={tick} className="h-px bg-line" />
               ))}
             </div>
-            <ul ref={days} aria-label={adminHealthCopy.pausesTitle} className="relative flex h-full items-end">
+            <ul
+              ref={days}
+              aria-label={adminHealthCopy.pausesTitle}
+              {...scrub}
+              className="relative flex h-full touch-pan-y items-end"
+            >
               {data.days.map((each) => (
                 <li
                   key={each.day}

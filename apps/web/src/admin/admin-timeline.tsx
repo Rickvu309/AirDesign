@@ -171,6 +171,7 @@ function Services({ services }: { services: PersonServices }) {
           type="button"
           variant="outline"
           size="sm"
+          className="relative max-md:after:absolute max-md:after:-inset-2"
           onClick={() => {
             for (const name of failed) services[name].again()
           }}
@@ -217,7 +218,7 @@ export function TimelinePanel({ timeline: stored, services }: { timeline: AdminT
             type="button"
             variant="outline"
             size="sm"
-            className="self-start"
+            className="self-start max-md:h-11"
             onClick={() => setShown(shown + moreShown)}
           >
             {timelineCopy.earlier}

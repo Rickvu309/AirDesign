@@ -55,7 +55,13 @@ function ShortList<Row>({ rows, children }: { rows: readonly Row[]; children: (s
         {children(all ? rows : rows.slice(0, shownAtFirst))}
       </div>
       {all || rows.length <= shownAtFirst ? null : (
-        <Button type="button" variant="outline" size="sm" className="mt-3" onClick={showAll}>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          className="relative mt-3 max-md:after:absolute max-md:after:-inset-2"
+          onClick={showAll}
+        >
           {adminShowMore(rows.length, rows.length)}
         </Button>
       )}

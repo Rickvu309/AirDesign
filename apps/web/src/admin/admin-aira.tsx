@@ -18,7 +18,7 @@ import { adminCopy, adminMoney } from "@/copy/admin-copy"
 import { cn } from "@/lib/class-names"
 import { AiraCostChart, ModelSwatch } from "./admin-aira-chart"
 import { modelColors } from "./admin-aira-scale"
-import { adminText, displayName, followLink, personPath, type AdminNavigate } from "./admin-nav"
+import { adminReach, adminText, displayName, followLink, personPath, type AdminNavigate } from "./admin-nav"
 import { AdminHeader, AdminHideTeam, AdminPanel, AdminQuiet, AdminTag, AdminTile } from "./admin-parts"
 import { AdminPeriodControl } from "./admin-period"
 
@@ -108,12 +108,12 @@ function Costliest({ data, navigate }: { data: AdminAira; navigate: AdminNavigat
         <Row
           key={person.email}
           name={
-            <span className="flex items-center gap-2">
+            <span className="relative flex items-center gap-2">
               <a
                 href={personPath(person.email)}
                 onClick={follow}
                 title={person.email}
-                className="max-w-44 truncate font-medium hover:underline"
+                className={cn(adminReach, "max-w-44 truncate font-medium hover:underline")}
               >
                 {displayName(person)}
               </a>

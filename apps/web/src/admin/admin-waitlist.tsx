@@ -3,7 +3,7 @@ import { useState } from "react"
 import { adminCopy, adminCopyEmails, adminDay } from "@/copy/admin-copy"
 import { adminWaitingCount, adminWaitlistCopy } from "@/copy/admin-waitlist-copy"
 import { cn } from "@/lib/class-names"
-import { adminText, displayName, followLink, personPath, type AdminNavigate } from "./admin-nav"
+import { adminReach, adminText, displayName, followLink, personPath, type AdminNavigate } from "./admin-nav"
 import {
   AdminAvatar,
   AdminChoice,
@@ -39,7 +39,7 @@ function waitingOn(rows: readonly AdminWaitingRow[], filter: ListFilter): AdminW
 function Person({ row, navigate }: { row: AdminWaitingRow; navigate: AdminNavigate }) {
   const name = displayName({ name: row.account?.name ?? "", email: row.email })
   return (
-    <div className="flex items-center gap-3">
+    <div className="relative flex items-center gap-3">
       <span className="max-md:hidden">
         <AdminAvatar name={name} />
       </span>
@@ -50,7 +50,7 @@ function Person({ row, navigate }: { row: AdminWaitingRow; navigate: AdminNaviga
           <a
             href={personPath(row.email)}
             onClick={followLink(navigate)}
-            className="block truncate font-medium hover:underline"
+            className={cn(adminReach, "block truncate font-medium hover:underline")}
           >
             {name}
           </a>
@@ -109,6 +109,7 @@ export function AdminWaitlistView({
             </AdminChoice>
           ))}
         </AdminChoices>
+
         {shown.length === 0 ? null : (
           <div className="ms-auto">
             <AdminCopy text={emails} label={adminCopyEmails(shown.length)} />

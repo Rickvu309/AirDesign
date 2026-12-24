@@ -196,7 +196,7 @@ test("the shipped Node and Chromium engines agree on styled glyphs and line offs
     "rolldown-runtime",
     "preload-helper",
     "limits",
-    "action-pill",
+    "screen-layout",
     "source",
     "changing-writes",
     "line-ends",

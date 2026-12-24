@@ -4,7 +4,7 @@ import { adminChangeBy, adminChangesCopy, adminChangeTitle } from "@/copy/admin-
 import { adminQuote, adminWhen } from "@/copy/admin-copy"
 import { adminShownOf } from "@/copy/admin-feedback-copy"
 import { cn } from "@/lib/class-names"
-import { adminText, displayName, followLink, personPath, type AdminNavigate } from "./admin-nav"
+import { adminReach, adminText, displayName, followLink, personPath, type AdminNavigate } from "./admin-nav"
 import { AdminAvatar, AdminHeader, AdminPanel, AdminQuiet } from "./admin-parts"
 
 function ChangeRow({ change, navigate }: { change: AdminChange; navigate: AdminNavigate }) {
@@ -15,13 +15,13 @@ function ChangeRow({ change, navigate }: { change: AdminChange; navigate: AdminN
       data-change={change.id}
       className="grid grid-cols-[13rem_minmax(0,1fr)_auto] gap-x-6 gap-y-3 border-b border-line py-4 first:pt-1.5 last:border-b-0 last:pb-0 max-lg:grid-cols-[minmax(0,1fr)_auto]"
     >
-      <div className="flex min-w-0 items-center gap-3 self-start">
+      <div className="relative flex min-w-0 items-center gap-3 self-start">
         <AdminAvatar name={name} />
         <div className="min-w-0">
           <a
             href={personPath(change.email)}
             onClick={followLink(navigate)}
-            className={cn(adminText.body, "block truncate font-medium hover:underline")}
+            className={cn(adminText.body, adminReach, "block truncate font-medium hover:underline")}
           >
             {name}
           </a>

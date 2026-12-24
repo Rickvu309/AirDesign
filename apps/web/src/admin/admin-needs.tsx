@@ -91,7 +91,7 @@ export function NeedsYou({ needsYou, navigate }: { needsYou: AdminOverview["need
         </ul>
       )}
       {all || needsYou.people.length <= shownAtFirst ? null : (
-        <Button type="button" variant="outline" size="sm" className="mt-3" onClick={showAll}>
+        <Button type="button" variant="outline" size="sm" className="mt-3 max-md:h-11" onClick={showAll}>
           {adminShowMore(needsYou.people.length, needsYou.total)}
         </Button>
       )}

@@ -83,6 +83,7 @@ function History({
               type="button"
               variant="link"
               size="bare"
+              className="max-md:-my-3 max-md:h-11"
               disabled={taking !== null}
               onClick={() => onTakeBack(entry.id)}
             >
@@ -99,6 +100,7 @@ export function AdminCreditsPanel({ data, desk }: { data: AdminPersonView; desk:
   const name = displayName(data.person)
   const email = data.person.email
   const [money, setMoney] = useState<AdminCredits>({ credits: data.credits, creditHistory: data.creditHistory })
+  const [leaving, setLeaving] = useState(false)
   const [adding, setAdding] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [problem, setProblem] = useState("")
@@ -133,7 +135,7 @@ export function AdminCreditsPanel({ data, desk }: { data: AdminPersonView; desk:
     setBusy(false)
     if (result.kind !== "done") return setProblem(trouble(result))
     setMoney(result)
-    setAdding(null)
+    setLeaving(true)
     const entry = result.creditHistory.find((each) => each.kind === "added")
     if (entry === undefined) return
     const undo = desk.once()
@@ -149,8 +151,10 @@ export function AdminCreditsPanel({ data, desk }: { data: AdminPersonView; desk:
           <Button
             type="button"
             size="sm"
+            className="max-md:h-11"
             onClick={() => {
               setProblem("")
+              setLeaving(false)
               setAdding(desk.once())
             }}
           >
@@ -198,6 +202,7 @@ export function AdminCreditsPanel({ data, desk }: { data: AdminPersonView; desk:
           balance={money.credits}
           problem={problem}
           busy={busy}
+          leaving={leaving}
           onAdd={(ask) => void add(ask)}
           onClose={() => {
             setProblem("")

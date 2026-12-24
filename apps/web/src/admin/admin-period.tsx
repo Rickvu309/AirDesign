@@ -16,7 +16,7 @@ export function AdminPeriodControl({ days, onDays }: { days: AdminPeriod; onDays
     <div
       role="group"
       aria-label={adminCopy.period}
-      className="flex h-9 items-center gap-1 rounded-[var(--shape-card)] border border-line bg-background p-1"
+      className="flex h-9 items-center gap-1 rounded-[var(--shape-card)] border border-line bg-background p-1 max-md:h-11 max-md:w-full"
     >
       {adminPeriods.map((each) => (
         <Button
@@ -26,6 +26,7 @@ export function AdminPeriodControl({ days, onDays }: { days: AdminPeriod; onDays
           size="compact"
           aria-pressed={each === days}
           onClick={() => onDays(each)}
+          className="max-md:h-full max-md:flex-1"
         >
           {adminPeriodName(each)}
         </Button>

@@ -17,5 +17,5 @@ public:
   - slide-numbering.ts
   - slide-address.ts
   - testing/opened-as.ts
-max_public_names: 53
+max_public_names: 59
 max_lines: 940

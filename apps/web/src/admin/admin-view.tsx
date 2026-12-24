@@ -1,4 +1,5 @@
 import {
+  adminPaths,
   type AdminAgents,
   type AdminAgentUse,
   type AdminAira,
@@ -25,7 +26,7 @@ import { AdminFeedbackPage } from "./admin-feedback"
 import { AdminAiraView } from "./admin-aira"
 import { AdminFrame } from "./admin-frame"
 import type { AdminDesk } from "./admin-load"
-import { adminText, type AdminNavigate } from "./admin-nav"
+import { adminText, displayName, type AdminNavigate } from "./admin-nav"
 import { AdminHealthView, type Database, type HealthServices } from "./admin-health"
 import { AdminOverviewView } from "./admin-overview"
 import { AdminHeader } from "./admin-parts"
@@ -81,7 +82,7 @@ function Failed({ words = adminCopy.pageFailed, again }: { words?: string; again
       <p role="alert" className={adminText.dense}>
         {words}
       </p>
-      <Button type="button" variant="outline" size="sm" className="mt-3" onClick={again}>
+      <Button type="button" variant="outline" size="sm" className="mt-3 max-md:h-11" onClick={again}>
         {adminCopy.tryAgain}
       </Button>
     </div>
@@ -96,6 +97,7 @@ export function AdminView({
   page,
   again,
   viewer,
+  back = adminPaths.people,
   hideTeam,
   onHideTeam,
   navigate,
@@ -109,6 +111,7 @@ export function AdminView({
   page: AdminPageData
   again: () => void
   viewer: string | null
+  back?: string
   hideTeam: boolean
   onHideTeam: (next: boolean) => void
   navigate: AdminNavigate
@@ -126,6 +129,10 @@ export function AdminView({
       services={services}
       viewer={viewer}
       active={page.view === "person" ? "people" : page.view}
+      inside={
+        page.view !== "person" ? undefined : typeof page.person === "object" ? displayName(page.person.person) : ""
+      }
+      back={back}
       navigate={navigate}
       findPeople={() => desk.people(false)}
     >

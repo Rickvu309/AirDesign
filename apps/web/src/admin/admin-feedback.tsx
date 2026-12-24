@@ -19,7 +19,7 @@ import {
 import { cn } from "@/lib/class-names"
 import { replyLink } from "./admin-feedback-reply"
 import type { AdminFeedbackDesk } from "./admin-load"
-import { adminText, displayName, followLink, personPath, type AdminNavigate } from "./admin-nav"
+import { adminReach, adminText, displayName, followLink, personPath, type AdminNavigate } from "./admin-nav"
 import type { IssueLinks } from "./admin-services"
 import { AdminAvatar, AdminHeader, AdminHideTeam, AdminLink, AdminPanel, AdminQuiet } from "./admin-parts"
 
@@ -48,7 +48,7 @@ function HandledWords({ text }: { text: string }) {
         type="button"
         variant="link"
         size="bare"
-        className="mt-1"
+        className="mt-1 max-md:h-11"
         aria-expanded={whole}
         onClick={() => setWhole(!whole)}
       >
@@ -78,13 +78,13 @@ function FeedbackRow({
       data-feedback={item.id}
       className="grid grid-cols-[13rem_minmax(0,1fr)_auto] grid-rows-[auto_1fr] gap-x-6 gap-y-3 border-b border-line py-4 first:pt-1.5 last:border-b-0 last:pb-0 max-xl:grid-cols-[minmax(0,1fr)_auto] max-xl:grid-rows-none"
     >
-      <div className="row-span-2 flex min-w-0 items-center gap-3 self-start max-xl:row-span-1">
+      <div className="relative row-span-2 flex min-w-0 items-center gap-3 self-start max-xl:row-span-1">
         <AdminAvatar name={name} />
         <div className="min-w-0">
           <a
             href={personPath(item.email)}
             onClick={followLink(navigate)}
-            className={cn(adminText.body, "block truncate font-medium hover:underline")}
+            className={cn(adminText.body, adminReach, "block truncate font-medium hover:underline")}
           >
             {name}
           </a>
@@ -129,18 +129,19 @@ function FeedbackRow({
         <a
           href={replyLink(item)}
           aria-label={adminReplyTo(name)}
-          className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
+          className={cn(buttonVariants({ variant: "outline", size: "sm" }), "max-md:h-11 max-md:flex-1")}
         >
           <Mail aria-hidden="true" />
           {adminFeedbackCopy.reply}
         </a>
-        <span className={cn("flex transition-opacity", busy && "opacity-50")}>
+        <span className={cn("flex transition-opacity max-md:flex-1", busy && "opacity-50")}>
           {handled === null ? (
             <Button
               type="button"
               variant="outline"
               size="sm"
               data-feedback-change
+              className="max-md:h-11 max-md:flex-1"
               aria-label={adminMarkFrom(name)}
               aria-busy={busy}
               onClick={() => onChange(item, true)}
@@ -154,6 +155,7 @@ function FeedbackRow({
               variant="outline"
               size="sm"
               data-feedback-change
+              className="max-md:h-11 max-md:flex-1"
               aria-label={adminReopenFrom(name)}
               aria-busy={busy}
               onClick={() => onChange(item, false)}

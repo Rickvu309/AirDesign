@@ -25,7 +25,7 @@ import { cn } from "@/lib/class-names"
 import { Funnel, PeriodChart } from "./admin-charts"
 import { Figures } from "./admin-figures"
 import { AdminHeader, AdminHideTeam, AdminLink, AdminPanel, AdminQuiet, AdminTag } from "./admin-parts"
-import { adminRow, adminText, followLink, type AdminNavigate } from "./admin-nav"
+import { adminRow, adminReach, adminText, followLink, type AdminNavigate } from "./admin-nav"
 import { NeedsYou } from "./admin-needs"
 import { AdminPeriodControl } from "./admin-period"
 import { SiteVisits } from "./admin-visits"
@@ -43,13 +43,13 @@ function IssueList({ data, rows }: { data: AdminSentryIssues; rows: number }) {
     <ul>
       {data.issues.slice(0, rows).map((issue) => (
         <li key={issue.link} className={adminRow}>
-          <div className="min-w-0">
+          <div className="relative min-w-0">
             <a
               href={issue.link}
               target="_blank"
               rel="noreferrer"
               title={issue.title}
-              className={cn(adminText.body, "block truncate hover:underline")}
+              className={cn(adminText.body, adminReach, "block truncate hover:underline")}
             >
               {issue.title}
             </a>
@@ -116,13 +116,13 @@ function ConversationList({ data, rows }: { data: AdminConversations; rows: numb
   return (
     <ul>
       {data.conversations.slice(0, rows).map((item) => (
-        <li key={item.link} className={adminRow}>
+        <li key={item.link} className={cn(adminRow, "relative")}>
           <a
             href={item.link}
             target="_blank"
             rel="noreferrer"
             title={item.title}
-            className={cn(adminText.body, "min-w-0 truncate hover:underline")}
+            className={cn(adminText.body, adminReach, "min-w-0 truncate hover:underline")}
           >
             {item.title}
           </a>
@@ -159,11 +159,11 @@ export function ShipRow({
       >
         <Icon aria-hidden="true" className="size-2.5" strokeWidth={3} />
       </span>
-      <div className="min-w-0">
+      <div className="relative min-w-0">
         {link === undefined ? (
           <div className={adminText.body}>{title}</div>
         ) : (
-          <a href={link} target="_blank" rel="noreferrer" className={cn(adminText.body, "hover:underline")}>
+          <a href={link} target="_blank" rel="noreferrer" className={cn(adminText.body, adminReach, "hover:underline")}>
             {title}
           </a>
         )}
@@ -297,7 +297,7 @@ export function AdminOverviewView({
             <a
               href={adminPaths.feedback}
               onClick={followLink(navigate)}
-              className="text-[length:var(--type-dense)] leading-ui-tight whitespace-nowrap text-tint-text hover:underline"
+              className="relative text-[length:var(--type-dense)] leading-ui-tight whitespace-nowrap text-tint-text hover:underline max-md:after:absolute max-md:after:-inset-x-2 max-md:after:-inset-y-3.5"
             >
               {adminFeedbackCopy.seeAll}
             </a>

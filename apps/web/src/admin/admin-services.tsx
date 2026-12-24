@@ -109,7 +109,7 @@ export function AdminServicePanel<Data>({
               type="button"
               variant="outline"
               size="sm"
-              className="mt-3"
+              className="relative mt-3 max-md:after:absolute max-md:after:-inset-2"
               aria-label={adminTryAgain(name)}
               onClick={(event) => {
                 event.currentTarget.closest<HTMLElement>("[data-service]")?.focus()

@@ -1,19 +1,7 @@
-import { useSyncExternalStore } from "react"
+import { useMediaQuery } from "@/lib/screen-layout"
 
 const compactQuery = "(width < 80rem)"
 const fingerQuery = "(pointer: coarse)"
-
-function useMediaQuery(query: string): boolean {
-  return useSyncExternalStore(
-    (changed) => {
-      const list = window.matchMedia?.(query)
-      list?.addEventListener("change", changed)
-      return () => list?.removeEventListener("change", changed)
-    },
-    () => window.matchMedia?.(query).matches ?? false,
-    () => false,
-  )
-}
 
 export function useCompactEditor(): boolean {
   return useMediaQuery(compactQuery)

@@ -38,7 +38,8 @@ export function modelColors(models: readonly Model[]): ReadonlyMap<Model, ModelF
   return colors
 }
 
-export function labelledDays(count: number): (at: number) => boolean {
+export function labelledDays(count: number, narrow = false): (at: number) => boolean {
   const every = count <= 7 ? 1 : count <= 30 ? 5 : 15
-  return (at) => (count - 1 - at) % every === 0
+  const step = narrow && count > 7 ? every * 2 : every
+  return (at) => (count - 1 - at) % step === 0
 }
