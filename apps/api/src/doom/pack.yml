@@ -35,6 +35,7 @@ public:
   - redact-template.ts
   - share-mail.ts
   - share-route.ts
+  - space-counts.ts
   - spend-once.ts
   - streamed-json.ts
   - streamed-open.ts

@@ -37,6 +37,19 @@ const events = [
     event: "truth_broken",
     properties: { invariant: "redraw-keeps-hand", kind: "changed", block: "butterfly", count: 2 },
   },
+  {
+    event: "space_used",
+    properties: {
+      database: 349_000_000,
+      edits: 204_000_000,
+      layers: 128_000_000,
+      edits_past_undo: 182_000_000,
+      pictures_in_edits: 90_000_000,
+      pictures_in_layers: 60_000_000,
+      originals: 60_000_000,
+      originals_unused: 1_000_000,
+    },
+  },
 ] satisfies readonly Signal[]
 
 afterEach(() => {
@@ -45,7 +58,7 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-it("sends exactly the fifteen personless event payloads, each with the commit and version it was built from", () => {
+it("sends exactly the sixteen personless event payloads, each with the commit and version it was built from", () => {
   const fetch = vi.fn<typeof globalThis.fetch>().mockResolvedValue(new Response())
   vi.stubGlobal("fetch", fetch)
   const timeout = vi.spyOn(AbortSignal, "timeout")
