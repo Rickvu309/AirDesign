@@ -41,6 +41,7 @@ public:
   - shared-deck-copy.ts
   - shortcut-copy.ts
   - slide-list-copy.ts
+  - slide-notes-copy.ts
   - slide-view-copy.ts
   - story-ideas-copy.ts
   - template-copy.ts

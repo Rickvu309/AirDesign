@@ -23,6 +23,7 @@ import { appUrl } from "./app-url"
 import type { ChatHost, HostContext, Shown, Viewed } from "./chat-host"
 import { DeckStage } from "./deck-stage"
 import { OpenLink, opener } from "./open-link"
+import type { Reviewed } from "./note-message"
 import { SlidePager } from "./slide-pager"
 import { useViewDeck } from "./use-view-deck"
 import { fitWidth, stepOf, useRoom, ViewSlide } from "./view-slide"
@@ -33,6 +34,7 @@ export type Shell = {
   readonly openLink?: (url: string) => void
   readonly fitHeight?: (height: number) => void
   readonly tellModel?: (viewed: Viewed) => void
+  readonly say?: (text: string) => Promise<boolean>
   readonly closed?: AbortSignal
   readonly displayMode?: HostContext["displayMode"]
   readonly canFullscreen?: boolean
@@ -107,12 +109,13 @@ function ShownDeck({
   const slides = doom.slidesOf(view).map((slide) => slide.id)
   const [chosen, setChosen] = useState<doom.NodeId | undefined>(undefined)
   const [picked, setPicked] = useState<Picked | null>(null)
+  const [reviewed, setReviewed] = useState<Reviewed>({ notes: [], made: 0, last: "none" })
   useEffect(() => {
     if (shown.slide !== undefined) setChosen(shown.slide as doom.NodeId)
   }, [shown])
   const at = Math.max(0, chosen === undefined ? 0 : slides.indexOf(chosen))
   const slide = slides[at]
-  const { tellModel, fitHeight, requestDisplayMode } = shell
+  const { tellModel, say, fitHeight, requestDisplayMode } = shell
   const fullscreen = shell.displayMode === "fullscreen"
   const card = fitHeight !== undefined && !fullscreen
   const layers =
@@ -126,11 +129,11 @@ function ShownDeck({
     tellModel?.({ deck: id, slide: next, slideNumber: slideNumber(index), selected: [] })
   }
   const pick =
-    tellModel === undefined || slide === undefined
+    (tellModel ?? (card ? undefined : say)) === undefined || slide === undefined
       ? undefined
       : (layers: readonly doom.NodeId[]) => {
           setPicked(layers.length === 0 ? null : { slide, layers })
-          tellModel({ deck: id, slide, slideNumber: slideNumber(at), selected: layers })
+          tellModel?.({ deck: id, slide, slideNumber: slideNumber(at), selected: layers })
         }
 
   return (
@@ -160,6 +163,7 @@ function ShownDeck({
           choose={choose}
           layers={layers}
           pick={pick}
+          review={say === undefined ? undefined : { reviewed, setReviewed, say }}
           assetUrl={assets.assetUrl}
           openLink={shell.openLink}
           insets={fullscreen ? padding(shell.safeAreaInsets) : undefined}
