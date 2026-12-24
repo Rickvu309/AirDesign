@@ -3,7 +3,7 @@ import { styles } from "@airdesign/taste"
 import { scrubbed } from "@airdesign/catalog"
 import { randomBytes } from "node:crypto"
 import type { Server } from "node:http"
-import type { Socket } from "node:net"
+import { setDefaultAutoSelectFamilyAttemptTimeout, type Socket } from "node:net"
 
 import { linearFeedback } from "./account/linear-feedback.js"
 import { anthropicCount, anthropicJson, anthropicTransport } from "./aira/anthropic-transport.js"
@@ -24,6 +24,8 @@ import { watchThread } from "./signals/thread-watch.js"
 import { truthTally } from "./signals/truth-tally.js"
 import { pexelsSearch } from "./platform/pexels.js"
 
+const connectAttemptWait = 2_000
+
 type Environment = Readonly<Record<string, string | undefined>>
 
 export type Started = {
@@ -42,6 +44,7 @@ export function startApi(
 ): Started | StartRefusal {
   const settings = readStartSettings(env)
   if ("refusal" in settings) return settings
+  setDefaultAutoSelectFamilyAttemptTimeout(connectAttemptWait)
   const {
     sessionUrl,
     deckUrl,
