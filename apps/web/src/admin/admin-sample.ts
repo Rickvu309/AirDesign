@@ -6,6 +6,7 @@ import type {
   AdminPerson,
   AdminPersonView,
   AdminStorage,
+  AdminReturning,
 } from "@airdesign/catalog"
 import { sampleFeedback } from "./admin-feedback-sample"
 import type { AdminDesk } from "./admin-load"
@@ -89,6 +90,62 @@ function sampleBar(on: string, names: readonly string[], to = on): AdminBar {
   return { from: on, to, partial: false, people: who.length, who }
 }
 
+const sampleReturning: AdminReturning = {
+  weeks: [
+    {
+      from: "2026-12-21",
+      people: 2,
+      back: [1],
+      who: [
+        { email: "mia@example.com", name: "Mia Chen", weeks: [0] },
+        { email: "leo@example.com", name: "Leo Park", weeks: [] },
+      ],
+    },
+    {
+      from: "2026-12-14",
+      people: 2,
+      back: [2, 1],
+      who: [
+        { email: "ben@example.com", name: "Ben Ito", weeks: [0, 1] },
+        { email: "kai@example.com", name: "Kai Lind", weeks: [0] },
+      ],
+    },
+  ],
+  agentSplit: { connected: [{ people: 1, back: 1 }], none: [{ people: 1, back: 1 }] },
+  earlier: 0,
+  undated: 7,
+}
+
+const wholeShares = (people: number, back: readonly number[]) =>
+  back.map((count, at) => ({ people: people - at * 3, back: count }))
+
+const sampleReturningMany: AdminReturning = {
+  weeks: [
+    { from: "2026-12-21", people: 6, stays: [4] },
+    { from: "2026-12-14", people: 14, stays: [12, 6] },
+    { from: "2026-12-07", people: 9, stays: [8, 5, 3] },
+    { from: "2026-11-30", people: 21, stays: [17, 9, 8, 4] },
+    { from: "2026-11-23", people: 4, stays: [3, 1, 1, 0, 1] },
+    { from: "2026-11-09", people: 12, stays: [9, 4, 3, 3, 1, 1, 0] },
+    { from: "2026-11-02", people: 3, stays: [2, 0, 0, 1, 0, 0, 0, 0] },
+  ].map(({ from, people, stays }) => ({
+    from,
+    people,
+    back: stays,
+    who: Array.from({ length: people }, (_, person) => ({
+      email: `person${String(person + 1)}@example.com`,
+      name: `Person ${String(person + 1)}`,
+      weeks: stays.flatMap((count, week) => (person < count ? [week] : [])),
+    })),
+  })),
+  agentSplit: {
+    connected: wholeShares(26, [25, 15, 11, 7, 2, 1, 0]),
+    none: wholeShares(37, [26, 10, 4, 1, 0, 0, 0]),
+  },
+  earlier: 18,
+  undated: 7,
+}
+
 export const sampleOverview: AdminOverview = {
   at: "2026-12-23T03:34:00Z",
   people: 11,
@@ -123,6 +180,7 @@ export const sampleOverview: AdminOverview = {
     { ...sampleBar("2026-12-23", ["ana"]), partial: true },
   ],
   funnel: { signedUp: 2, madeDeck: 1, usedAira: 1, connected: 0, undated: 0 },
+  returning: sampleReturning,
   hideTeam: true,
   hidden: 4,
   needsYou: {
@@ -306,6 +364,7 @@ export const sampleOverviewEmpty: AdminOverview = {
   airaCostWithTeam: 0,
   bars: sampleOverview.bars.map((bar) => ({ ...bar, people: 0, who: [] })),
   funnel: { signedUp: 0, madeDeck: 0, usedAira: 0, connected: 0, undated: 0 },
+  returning: { weeks: [], agentSplit: { connected: [], none: [] }, earlier: 0, undated: 0 },
   hideTeam: true,
   hidden: 0,
   needsYou: { total: 0, people: [] },
@@ -339,6 +398,7 @@ export const sampleOverviewMonth: AdminOverview = {
     ...sampleBar(everyDay("2026-11-24", at), sampleNames.slice(0, count)),
     partial: at === 29,
   })),
+  returning: sampleReturningMany,
   funnel: { signedUp: 34, madeDeck: 25, usedAira: 19, connected: 11, undated: 0 },
 }
 

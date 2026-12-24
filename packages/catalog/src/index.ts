@@ -259,6 +259,7 @@ export {
   type AdminAgentUse,
 } from "./admin-agents.js"
 export { adminPaths } from "./admin-paths.js"
+export { adminReturnWeeks, type AdminReturnRow, type AdminReturning } from "./admin-returning.js"
 export { adminDefaultPeriod, adminPeriods, type AdminPeriod } from "./admin-period.js"
 export {
   adminCreditRoutes,
