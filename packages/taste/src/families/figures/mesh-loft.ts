@@ -3,6 +3,7 @@ import { steadySlopes } from "@airdesign/doom"
 import { counts } from "../../tree/index.js"
 import type { Point } from "./camera.js"
 import { figureFacts } from "./facts.js"
+import { triangleRoom } from "./mesh-default-edge.js"
 import { type Emit, type Vertex, cross, meshFacts, radiansPer, refuse, sub, unit } from "./mesh-math.js"
 
 const loftFacts = counts({
@@ -13,7 +14,7 @@ const loftFacts = counts({
   twistFields: 6,
   roundPower: 2,
   mostPower: 8,
-  smoothTriangles: 18_000,
+  smoothTriangles: 40_000,
   thirds: 3,
 })
 
@@ -111,7 +112,7 @@ function bendOf(leaving: readonly number[], along: readonly number[], arriving: 
   return angle(leaving, along) + angle(along, arriving)
 }
 
-function smoothed(sections: readonly Section[], segments: number): readonly Section[] {
+function smoothed(sections: readonly Section[], segments: number, room: number): readonly Section[] {
   const rows = sections.map((section) => measures.map((key) => section[key]))
   const gaps = rows.slice(1).map((row, at) => Math.hypot(...row.map((value, key) => value - rows[at]![key]!)))
   const reached = gaps.reduce<number[]>((sums, gap) => [...sums, sums.at(-1)! + gap], [0])
@@ -122,7 +123,7 @@ function smoothed(sections: readonly Section[], segments: number): readonly Sect
     return Math.sqrt(gap * bendOf(slopesAt(at), along, slopesAt(at + 1)))
   })
   const bent = bends.reduce((sum, bend) => sum + bend, 0)
-  const rings = loftFacts.smoothTriangles / (2 * segments)
+  const rings = Math.min(loftFacts.smoothTriangles, room / loftFacts.thirds) / (2 * segments)
   return sections.flatMap((section, at) => {
     const gap = gaps[at]
     if (gap === undefined) return [section]
@@ -195,7 +196,7 @@ const shorter = (a: Point, b: Point, c: Point, d: Point) => Math.hypot(...sub(c,
 export function loft(shape: Readonly<Record<string, unknown>>, segments: number, emit: Emit) {
   if (shape.smooth !== undefined && typeof shape.smooth !== "boolean") refuse("loft smooth is true or false")
   const sections = sectionsOf(shape)
-  const given = shape.smooth === true ? smoothed(sections, segments) : sections
+  const given = shape.smooth === true ? smoothed(sections, segments, triangleRoom()) : sections
   const power = powerOf(shape)
   const round = power === loftFacts.roundPower && given.every((section) => section.rx === section.ry)
   const triangles = 2 * segments * stations(given).length

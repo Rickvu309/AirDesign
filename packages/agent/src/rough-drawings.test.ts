@@ -157,7 +157,7 @@ describe("a 3D body on a page", { timeout: scriptLimits.ms }, () => {
     expect((await on(poster, figure(parts))).codes).toEqual([])
   })
 
-  it("holds six smooth bodies at 128 segments", async () => {
+  it("holds eight smooth bodies at 128 segments", async () => {
     const shape = {
       kind: "loft",
       segments: 128,
@@ -168,7 +168,7 @@ describe("a 3D body on a page", { timeout: scriptLimits.ms }, () => {
         [20, 9, 9],
       ],
     }
-    const parts = Array.from({ length: 6 }, (_, at) => ({
+    const parts = Array.from({ length: 8 }, (_, at) => ({
       name: `Body ${String(at)}`,
       material: "Ice",
       at: [at * 30, 0, 0],
