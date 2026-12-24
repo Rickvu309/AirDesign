@@ -38,6 +38,8 @@ const look = ${JSON.stringify(hostLook)}
 const answers = new Map()
 let asked = 0
 window.host = {}
+const unloads = {}
+window.unloadView = (name) => unloads[name]()
 window.frameView = (name, { takesContext = true, takesMessages = false, streams = false, modes = ["inline", "fullscreen"] } = {}) => {
   const frame = document.createElement("iframe")
   frame.id = name
@@ -47,6 +49,10 @@ window.frameView = (name, { takesContext = true, takesMessages = false, streams 
   const seen = { init: null, heard: [], calls: [], pending: [], cancelled: [], contexts: [], opened: [], sizes: [], modes: [], messages: [], refuseMessages: false }
   window.host[name] = seen
   const held = new Map()
+  unloads[name] = () => {
+    frame.remove()
+    for (const stop of held.values()) stop.abort()
+  }
   const send = (message) => frame.contentWindow.postMessage(message, "*")
   window.addEventListener("message", async (event) => {
     if (event.source !== frame.contentWindow) return

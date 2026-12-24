@@ -12,7 +12,7 @@ export type HostLine = {
   readonly listen: (heard: (message: Message) => void) => () => void
 }
 
-export type Shown = { readonly deck: string; readonly slide?: string }
+export type Shown = { readonly deck: string; readonly slide?: string; readonly rev?: number }
 
 export type Viewed = {
   readonly deck: string
@@ -54,7 +54,7 @@ export type ChatHost = {
   readonly callTool: (name: string, args: object, signal?: AbortSignal) => Promise<unknown>
   readonly openLink: (url: string) => void
   readonly sizeTo: (size: Size) => void
-  readonly tellModel?: (viewed: Viewed) => void
+  readonly tellModel?: (viewed: Viewed | null) => void
   readonly say?: (text: string) => Promise<boolean>
   readonly requestDisplayMode: (mode: (typeof viewModes)[number]) => Promise<DisplayMode | undefined>
   readonly state: () => HostState
@@ -141,12 +141,25 @@ function slideOf(raw: unknown): string | undefined {
   return typeof fields?.slide === "string" ? fields.slide : undefined
 }
 
+function answerOf(result: Readonly<Record<string, unknown>> | undefined): unknown {
+  if (result?.structuredContent !== undefined) return result.structuredContent
+  const blocks: unknown[] = Array.isArray(result?.content) ? result.content : []
+  try {
+    return JSON.parse(String(recordOf(blocks.at(-1))?.text))
+  } catch {
+    return undefined
+  }
+}
+
 function selectedWords(selected: readonly string[]): string {
   if (selected.length === 0) return ""
   return ` and has selected ${selected.length === 1 ? "layer" : "layers"} ${selected.join(", ")}`
 }
 
-export function modelContextOf(viewed: Viewed) {
+const nothingViewed = { content: [], structuredContent: {} }
+
+export function modelContextOf(viewed: Viewed | null) {
+  if (viewed === null) return nothingViewed
   const { deck, slide, slideNumber, selected } = viewed
   return {
     content: [
@@ -231,10 +244,15 @@ export async function connectChatHost(line: HostLine, signal?: AbortSignal): Pro
       named = deckOf(fields?.arguments)
       if (named !== undefined) show({ deck: named })
     } else if (message.method === "ui/notifications/tool-result") {
-      const result = fields?.structuredContent
+      const result = answerOf(fields)
       const deck = deckOf(result) ?? named
       const slide = slideOf(result)
-      show(deck === undefined ? null : slide === undefined ? { deck } : { deck, slide })
+      const rev = numberOf(recordOf(result)?.rev)
+      show(
+        deck === undefined
+          ? null
+          : { deck, ...(slide === undefined ? {} : { slide }), ...(rev === undefined ? {} : { rev }) },
+      )
     } else if (message.method === "ui/notifications/tool-cancelled" && state.shown === undefined) show(null)
   })
   const close = () => closing.abort()
@@ -284,8 +302,8 @@ export async function connectChatHost(line: HostLine, signal?: AbortSignal): Pro
   line.post({ jsonrpc: "2.0", method: "ui/notifications/initialized", params: {} })
   const capabilities = recordOf(initialized?.hostCapabilities)
   const takesContext = capabilities?.updateModelContext !== undefined
-  let told = ""
-  const tellModel = (viewed: Viewed) => {
+  let told = JSON.stringify(nothingViewed)
+  const tellModel = (viewed: Viewed | null) => {
     const context = modelContextOf(viewed)
     const said = JSON.stringify(context)
     if (said === told) return

@@ -91,7 +91,9 @@ export function deckView(host: ViewHost, origin: string) {
                 ui: {
                   csp: { connectDomains: domains, resourceDomains: domains },
                   prefersBorder: true,
+                  preferredDisplayMode: "fullscreen",
                 },
+                "openai/ui": { availableDisplayModes: ["inline", "fullscreen"], preferredDisplayMode: "inline" },
                 "openai/widgetDomain": origin,
               },
             },

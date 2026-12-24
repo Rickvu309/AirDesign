@@ -23,6 +23,7 @@ export type Review = {
   readonly reviewed: Reviewed
   readonly setReviewed: Dispatch<SetStateAction<Reviewed>>
   readonly say: (text: string) => Promise<boolean>
+  readonly held: boolean | undefined
 }
 
 const labelLimit = 40
@@ -211,9 +212,11 @@ export function SlideNotes({
     const listen = (event: globalThis.KeyboardEvent) => onEscape(event)
     document.addEventListener("keydown", listen, true)
     document.addEventListener("click", away, true)
+    document.documentElement.dataset.noting = ""
     return () => {
       document.removeEventListener("keydown", listen, true)
       document.removeEventListener("click", away, true)
+      delete document.documentElement.dataset.noting
     }
   }, [shown, setReviewed])
   const pinned: ({ readonly note: SlideNote } & Spot)[] = []
@@ -307,7 +310,7 @@ export function SlideNotes({
 export function SendNotes({
   deck,
   view,
-  review: { reviewed, setReviewed, say },
+  review: { reviewed, setReviewed, say, held },
 }: {
   readonly deck: { readonly id: string; readonly name: string }
   readonly view: doom.Doom
@@ -340,7 +343,7 @@ export function SendNotes({
           <Button
             variant="ghost"
             size="sm"
-            disabled={last === "sending"}
+            disabled={held || last === "sending"}
             focusableWhenDisabled
             onClick={(event) => void send(event.currentTarget)}
           >

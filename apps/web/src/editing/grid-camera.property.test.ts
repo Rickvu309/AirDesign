@@ -1,7 +1,7 @@
 import fc from "fast-check"
 import { nodeId } from "@airdesign/doom"
 import { expect, it } from "vitest"
-import { gridShown, keptGridShows } from "./grid-camera"
+import { fittedGrid, gridShown, keptGridShows, narrowRoomColumns } from "./grid-camera"
 import { gridLayout } from "./grid-layout"
 
 const groups = fc.array(fc.integer({ min: 0, max: 12 }), { minLength: 1, maxLength: 5 }).map((sizes) => {
@@ -43,4 +43,37 @@ it("always leaves at least one slide in view after a resize, a pan or a zoom, an
     ),
     { numRuns: 500 },
   )
+})
+
+it("fits slides at least as large in a narrow room as the wide room's columns would, and leaves a wide room's columns alone", () => {
+  fc.assert(
+    fc.property(groups, slide, room, (grouped, size, shown) => {
+      const columns = narrowRoomColumns(grouped, size, shown)
+      if (shown.width * 3 >= shown.height * 4) expect(columns).toBeUndefined()
+      expect(fittedGrid(gridLayout(grouped, size, columns), shown).scale).toBeGreaterThanOrEqual(
+        fittedGrid(gridLayout(grouped, size), shown).scale,
+      )
+    }),
+  )
+})
+
+it("lays seven slides two across in a panel beside a chat, twice as large as four across", () => {
+  const seven = [Array.from({ length: 7 }, (_, index) => nodeId(`s:${String(index)}`))]
+  const wide = { width: 1920, height: 1080 }
+  const panel = { width: 480, height: 820 }
+  const columns = narrowRoomColumns(seven, wide, panel)
+  expect(columns).toBe(2)
+  expect(fittedGrid(gridLayout(seven, wide, columns), panel).scale).toBeGreaterThan(
+    2 * fittedGrid(gridLayout(seven, wide), panel).scale,
+  )
+})
+
+it("does not shrink the slides while a panel is dragged wider, until it reaches four by three", () => {
+  const seven = [Array.from({ length: 7 }, (_, index) => nodeId(`s:${String(index)}`))]
+  const wide = { width: 1920, height: 1080 }
+  const scales = [600, 700, 740, 760, 860, 960].map((width) => {
+    const panel = { width, height: 740 }
+    return fittedGrid(gridLayout(seven, wide, narrowRoomColumns(seven, wide, panel)), panel).scale
+  })
+  expect(scales).toEqual(scales.toSorted((one, other) => one - other))
 })

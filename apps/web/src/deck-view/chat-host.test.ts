@@ -4,6 +4,7 @@ import { testTheme } from "@airdesign/doom/testing"
 import { describe, expect, it, vi } from "vitest"
 import { connectChatHost, modelContextOf, type HostLine } from "./chat-host"
 import { chatAssets, chatDoomRemote } from "./chat-remote"
+import { newestCopy } from "./newest-copy"
 
 type Sent = { readonly jsonrpc: "2.0"; readonly id?: number; readonly method?: string; readonly params?: unknown }
 
@@ -88,12 +89,12 @@ describe("the deck view's line to the chat that shows it", () => {
       content: [],
       structuredContent: { ok: true, deck: "d1", rev: 3, slide: "s3" },
     })
-    expect(chat.state().shown).toEqual({ deck: "d1", slide: "s3" })
+    expect(chat.state().shown).toEqual({ deck: "d1", slide: "s3", rev: 3 })
     host.tell("ui/notifications/tool-result", {
       content: [],
       structuredContent: { ok: true, deck: "d1", rev: 4, screenshots: ["s2", "s3"], slide: "s3" },
     })
-    expect(shown).toEqual([{ deck: "d1" }, { deck: "d1", slide: "s3" }, { deck: "d1", slide: "s2" }])
+    expect(shown).toEqual([{ deck: "d1" }, { deck: "d1", slide: "s3", rev: 3 }, { deck: "d1", slide: "s2", rev: 4 }])
   })
 
   it("words the slide in view and the person's selection for the model", () => {
@@ -306,7 +307,7 @@ describe("the deck view's line to the chat that shows it", () => {
   it("lets go of every held call before it answers the chat's teardown, and calls nothing after", async () => {
     const host = fakeHost((sent) => (sent.method === "tools/call" ? unanswered : {}))
     const chat = await connectChatHost(host.line)
-    const remote = chatDoomRemote(chat)
+    const remote = chatDoomRemote(chat, newestCopy())
     const held = remote.since({ deck: "d1", rev: 1, wait: true }, new AbortController().signal)
     const opening = remote.open({ deck: "d1" })
     const calls = host.sent.flatMap((each) => (each.method === "tools/call" ? [each.id] : []))
@@ -348,7 +349,7 @@ describe("the deck view's line to the chat that shows it", () => {
       const call = sent.params as { name: string }
       return sent.method === "tools/call" ? { content: [], structuredContent: answers[call.name] } : {}
     })
-    const remote = chatDoomRemote(await connectChatHost(host.line))
+    const remote = chatDoomRemote(await connectChatHost(host.line), newestCopy())
     expect(await remote.open({ deck: "d1" })).toMatchObject({ ok: true, deck: "d1", rev: fold.rev })
     expect(await remote.since({ deck: "d1", rev: fold.rev, wait: true })).toEqual(
       doomRoutes.since.result(answers[viewTools.since]),
@@ -394,7 +395,7 @@ describe("the deck view's line to the chat that shows it", () => {
 
   it("asks the chat to end a held wait when the view stops following", async () => {
     const host = fakeHost((sent) => (sent.method === "tools/call" ? unanswered : {}))
-    const remote = chatDoomRemote(await connectChatHost(host.line))
+    const remote = chatDoomRemote(await connectChatHost(host.line), newestCopy())
     const stop = new AbortController()
     const held = remote.since({ deck: "d1", rev: 1, wait: true }, stop.signal)
     const call = host.sent.at(-1)

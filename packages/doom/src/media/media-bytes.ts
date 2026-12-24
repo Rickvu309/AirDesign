@@ -1,20 +1,8 @@
-import { limits } from "../model/index.js"
-import { type PixelSize, fourcc, overPixelLimit, rasterSize, rasterType } from "./raster-size.js"
-import { cleanSvg } from "./svg-clean.js"
-
-export { type PixelSize, overPixelLimit }
+import { fourcc, overPixelLimit, rasterSize, rasterType } from "./raster-size.js"
 
 export const mediaTypes = ["image/png", "image/jpeg", "image/gif", "image/webp", "image/svg+xml"] as const
 
 export type MediaType = (typeof mediaTypes)[number]
-
-type MediaRefusal = "type" | "size"
-
-export type AcceptedMedia = PixelSize & {
-  readonly bytes: Uint8Array
-  readonly type: MediaType
-  readonly alpha: boolean
-}
 
 const svgPrefix = 1024
 
@@ -60,12 +48,6 @@ export function mediaTypeOf(bytes: Uint8Array): MediaType | null {
   return rasterType(bytes) ?? (isSvg(bytes) ? "image/svg+xml" : null)
 }
 
-export function mediaSize(bytes: Uint8Array): PixelSize | null {
-  if (mediaTypeOf(bytes) !== "image/svg+xml") return rasterSize(bytes)
-  const svg = cleanSvg(bytes)
-  return svg.ok ? svg.size : null
-}
-
 function pngAlpha(bytes: Uint8Array, view: DataView): boolean {
   if (bytes[25] === 4 || bytes[25] === 6) return true
   let at = 8
@@ -109,17 +91,4 @@ export function shownRaster(stored: Uint8Array): ShownRaster | null {
   if (type === null) return null
   const size = rasterSize(stored)
   return size === null || overPixelLimit(size) ? null : { bytes: stored, type }
-}
-
-export function acceptedMedia(raw: Uint8Array): AcceptedMedia | MediaRefusal {
-  const type = mediaTypeOf(raw)
-  if (type === null) return "type"
-  if (raw.byteLength >= limits.media) return "size"
-  const svg = type === "image/svg+xml" ? cleanSvg(raw) : undefined
-  if (svg?.ok === false) return svg.refusal
-  const bytes = svg?.bytes ?? raw
-  const size = svg?.size ?? mediaSize(bytes)
-  if (size === null) return "type"
-  if (overPixelLimit(size)) return "size"
-  return { bytes, type, width: size.width, height: size.height, alpha: mediaAlpha(bytes) }
 }

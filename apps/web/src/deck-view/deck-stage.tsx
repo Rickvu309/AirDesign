@@ -16,6 +16,7 @@ import { EditorIcon } from "@/components/ui/editor-icons"
 import { deckViewCopy } from "@/copy/deck-view-copy"
 import { zoomCopy } from "@/copy/product-copy"
 import { slideViewCopy } from "@/copy/slide-view-copy"
+import { narrowRoomColumns } from "@/editing/grid-camera"
 import { gridLayout, gridMove } from "@/editing/grid-layout"
 import { reducedMotion } from "@/editing/trace-spark"
 import { cn } from "@/lib/class-names"
@@ -172,13 +173,14 @@ export function DeckStage({
   const refocus = useRef<"switch" | "stage" | null>(null)
   const stepped = useRef(false)
   const { size } = doom.deckOf(view)
+  const groups = useMemo(() => doom.slideGroups(view).map((group) => group.slides), [view])
+  const columns = useMemo(
+    () => narrowRoomColumns(groups, { width: size.w, height: size.h }, room),
+    [groups, size.w, size.h, room],
+  )
   const layout = useMemo(
-    () =>
-      gridLayout(
-        doom.slideGroups(view).map((group) => group.slides),
-        { width: size.w, height: size.h },
-      ),
-    [view, size.w, size.h],
+    () => gridLayout(groups, { width: size.w, height: size.h }, columns),
+    [groups, size.w, size.h, columns],
   )
   const slide = slides[at]
   const many = slides.length > 1

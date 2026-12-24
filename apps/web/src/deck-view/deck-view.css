@@ -132,7 +132,7 @@
 .deck-view-outdated {
   position: fixed;
   z-index: 3;
-  bottom: 52px;
+  bottom: calc(52px + var(--deck-view-covered, 0px));
   left: 50%;
   display: flex;
   flex-wrap: wrap;
@@ -151,10 +151,28 @@
   box-shadow: var(--deck-view-island-shadow);
 }
 
-.deck-view-outdated > a {
+:root[data-noting] [data-view-resting] {
+  top: calc(64px + var(--deck-view-above, 0px));
+  bottom: auto;
+}
+
+.deck-view-outdated ~ .deck-view-outdated {
+  display: none;
+}
+
+.deck-view-outdated > :is(a, button) {
+  position: relative;
+  color: inherit;
+  font: inherit;
   font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+.deck-view-outdated > :is(a, button)::after {
+  position: absolute;
+  inset: -12px -8px;
+  content: "";
 }
 
 .deck-view-island-layer {

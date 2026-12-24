@@ -43,6 +43,8 @@ export async function slideNotes({
       height: `${String(height)}px`,
     })
   await unfaulted(expect(view.locator(`[data-deck-view-ready="${deck}"]`)).toBeVisible({ timeout: 30_000 }))
+  await frame.evaluate((element) => element.scrollIntoView({ block: "center" }))
+  await button(deckViewCopy.useThisView).click()
   await button(deckViewCopy.fullscreen).click()
   await button(slideViewCopy.deck.slidesView).click()
   await view.locator(`[data-view-thumb="${slide}"]`).click()
