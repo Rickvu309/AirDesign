@@ -28,6 +28,7 @@ const afterPr = defineCheckSteps([{ ...row, verdict: "warn-after-pr" }])
 for (const [event, warns] of [
   ["", false],
   ["pull_request", false],
+  ["merge_group", true],
   ["push", true],
 ])
   assert.equal(afterPr.warns("planted", event), warns, `warn-after-pr on ${event || "this machine"}`)

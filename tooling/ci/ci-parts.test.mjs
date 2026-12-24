@@ -209,7 +209,7 @@ same(
     .every((step) => step.if?.includes("steps.work.outputs.needed == 'true'")),
   true,
 )
-for (const event of ["pull_request", "push"]) {
+for (const event of ["pull_request", "merge_group", "push"]) {
   for (const part of ["source", "scripts", "design", "browser", "pdf"]) {
     for (const shard of ["", "1/4"]) {
       const needed = part !== "design" || event === "pull_request"

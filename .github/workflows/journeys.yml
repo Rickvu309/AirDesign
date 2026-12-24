@@ -53,8 +53,8 @@ jobs:
       - if: "!cancelled() && inputs.self-host == 'true'"
         id: walk
         uses: ./.github/actions/self-host-walk
-        continue-on-error: true
+        continue-on-error: ${{ github.event_name != 'merge_group' }}
       - if: "!cancelled() && steps.walk.outcome == 'failure'"
         run: |
-          echo "::error title=self-host walk::the self-host walk failed. It blocks nothing in ci; its step above and the self-host-walk artifact say why."
+          echo "::error title=self-host walk::the self-host walk failed. It blocks a merge queue run and not a pull request; its step above and the self-host-walk artifact say why."
           echo "self-host walk: failed" >> "$GITHUB_STEP_SUMMARY"

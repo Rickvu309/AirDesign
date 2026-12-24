@@ -208,6 +208,15 @@ same("push to main has an empty range and passes", step("push").status, 0)
 same("a local check before the commit passes", step(undefined).status, 0)
 same("a pull_request that judged nothing fails", step("pull_request").status, 1)
 
+const squash = "Add a thing (#7)\n\n* Add a thing.\n\nCo-authored-by: Jane Doe <jane@example.com>"
+setHead(commit(squash, [base], ownerLine, github))
+same("a merge queue run takes the trailer GitHub adds to a squash", step("merge_group").status, 0)
+same("a pull request with that trailer is still refused", step("pull_request").status, 1)
+setHead(commit("Add a thing (#7)", [base], bot, github))
+same("a merge queue run refuses a bot author", step("merge_group").status, 1)
+setHead(base)
+same("a merge_group run that judged nothing fails", step("merge_group").status, 1)
+
 const oldFault = commit(trailer, [], bot)
 const afterFault = commit("Later.", [oldFault])
 setMain(afterFault)

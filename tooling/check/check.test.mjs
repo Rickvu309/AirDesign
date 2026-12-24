@@ -332,8 +332,8 @@ await runCheck({
 if (allEvents.join() !== "format,lock,unit-tests,release")
   throw new Error("--all must finish checks after preflight fails")
 
-for (const eventName of [undefined, "", "pull_request", "push"]) {
-  const afterPullRequest = eventName === "push"
+for (const eventName of [undefined, "", "pull_request", "merge_group", "push"]) {
+  const afterPullRequest = eventName === "merge_group" || eventName === "push"
   for (const name of everyStep) {
     const shouldWarn = warningSteps.includes(name) || (name === "file-growth" && afterPullRequest)
     const result = await runCheck({
