@@ -115,7 +115,11 @@ export default async function drive(kit) {
   )
 
   const present = (await kit.post(shareRoutes.people, { deck }, cookie)).json.present
-  const guest = await kit.context.browser().newContext({ baseURL: kit.origin, viewport: { width: 1280, height: 800 } })
+  const guest = await kit.context.browser().newContext({
+    baseURL: kit.origin,
+    viewport: { width: 1280, height: 800 },
+    reducedMotion: "no-preference",
+  })
   const watcher = await guest.newPage()
   await watcher.goto(`/p/${present}`)
   await slideIs(watcher, 1)
