@@ -1,16 +1,22 @@
-import { cleanSvg, limits, mediaSize, mediaTypeOf, type Doom } from "@airdesign/doom"
+import { cleanSvg, jpegOrientation, limits, mediaSize, mediaTypeOf, type Doom } from "@airdesign/doom"
 import { pptxFile, type Picture, type PptxSlide } from "@airdesign/pptx"
 import { iconSvg } from "@airdesign/render/icon-svg"
 import sharp from "sharp"
 
 const iconScale = 4
 const drawnSide = 1024
+const jpegQuality = 90
 const kept = { "image/png": "png", "image/jpeg": "jpeg", "image/gif": "gif" } as const
 
 async function drawn(bytes: Uint8Array, w: number, h: number): Promise<Uint8Array> {
   const size = [w, h].map((side) => Math.max(1, Math.round(side)))
   const image = sharp(bytes, { limitInputPixels: limits.pixels }).resize(size[0], size[1], { fit: "fill" })
   return new Uint8Array(await image.png().toBuffer())
+}
+
+async function upright(jpeg: Uint8Array): Promise<Uint8Array> {
+  const image = sharp(jpeg, { limitInputPixels: limits.pixels, failOn: "none" }).autoOrient()
+  return new Uint8Array(await image.jpeg({ quality: jpegQuality, chromaSubsampling: "4:4:4" }).toBuffer())
 }
 
 async function assetPicture(bytes: Uint8Array | undefined): Promise<Picture | null> {
@@ -26,6 +32,7 @@ async function assetPicture(bytes: Uint8Array | undefined): Promise<Picture | nu
   const size = mediaSize(bytes)
   if (size === null) return null
   const { width: w, height: h } = size
+  if (jpegOrientation(bytes) !== 1) return { bytes: await upright(bytes), type: "jpeg", w, h }
   if (type in kept) return { bytes, type: kept[type as keyof typeof kept], w, h }
   return { bytes: await drawn(bytes, w, h), type: "png", w, h }
 }

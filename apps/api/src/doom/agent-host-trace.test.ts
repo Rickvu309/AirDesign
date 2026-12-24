@@ -110,6 +110,12 @@ it("cuts a panel from the picture as a person sees it, turned by its orientation
   expect(await traces.traceImage!(mine, rotated, 30, { x: 0, y: 0, w: 60, h: 20 })).toBeUndefined()
 }, 60_000)
 
+it("tells an agent the size of a turned photo as a person sees it", async () => {
+  const images = await host().images!(mine, [rotated, sha256])
+  expect(images.get(rotated)).toMatchObject({ ok: true, width: 20, height: 60 })
+  expect(images.get(sha256)).toMatchObject({ ok: true, width: 200, height: 100 })
+})
+
 it("traces nothing for a panel outside the picture or not whole pixels, the same answer as a picture it cannot read", async () => {
   const traces = host()
   const panels = [
