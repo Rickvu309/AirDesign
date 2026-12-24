@@ -1,6 +1,6 @@
+import { useState } from "react"
 import { signOut } from "@/account/sign-out"
-import { AiraTile } from "@/components/ui/aira-tile"
-import { productCopy } from "@/copy/product-copy"
+import { AiraHeadline } from "@/decks/aira-headline"
 import { DecksShell } from "@/decks/decks-shell"
 import { DescribeDeck } from "@/decks/describe-deck"
 import { useShellAccount, type ShellAccount } from "@/decks/shell-account"
@@ -8,7 +8,7 @@ import { handFirstRequest, peekFirstRequest } from "@/lib/first-request"
 
 export function AiraStart({
   account,
-  initial,
+  initial = "",
   onDescribe,
   onNavigate,
 }: {
@@ -17,6 +17,7 @@ export function AiraStart({
   onDescribe: (text: string) => void
   onNavigate?: (path: string) => void
 }) {
+  const [begun, setBegun] = useState(initial.trim() !== "")
   return (
     <div className="screen-frame reflow-frame">
       <DecksShell
@@ -25,12 +26,10 @@ export function AiraStart({
       >
         <div
           data-aira-start
-          className="flex h-full flex-col items-center justify-center bg-[radial-gradient(520px_240px_at_50%_52%,var(--blue-tint),transparent_72%)] pb-24 max-md:justify-start max-md:bg-none max-md:pt-10 max-md:pb-8"
+          onFocus={() => setBegun(true)}
+          className="flex h-full flex-col items-center justify-center overflow-clip md:[overflow-clip-margin:80px] bg-[radial-gradient(520px_240px_at_50%_52%,var(--blue-tint),transparent_72%)] pb-24 max-md:justify-start max-md:bg-none max-md:pt-10 max-md:pb-8"
         >
-          <AiraTile large />
-          <h1 className="mt-6 mb-9 text-center text-[length:var(--type-display)] leading-[var(--leading-display)] font-semibold tracking-[-0.035em] text-foreground max-md:text-[length:var(--type-title)]">
-            {productCopy.storyHeadline}
-          </h1>
+          <AiraHeadline still={begun} />
           <DescribeDeck initial={initial} onDescribe={onDescribe} />
         </div>
       </DecksShell>

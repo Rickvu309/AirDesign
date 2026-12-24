@@ -28,6 +28,7 @@ Third-party material in this repository keeps its own licence. Each entry names 
 - Tinos font, fetched and served at run time. Licence: OFL-1.1. Files: apps/api/fonts/Tinos-LICENSE.txt.
 - Noto Sans Arabic and Noto Sans Devanagari samples, used only by tests. Licence: OFL-1.1. Files: tests/fixtures/fonts/Noto-OFL.txt.
 - Map outlines from Natural Earth (public domain) and the Office for National Statistics (Open Government Licence v3.0, with the attribution the file gives). Licence: PD, OGL-UK-3.0. Files: packages/taste/files/maps/README.md, packages/taste/files/maps/uk.json, packages/taste/files/maps/world.json.
+- Outline of the word "want" in Newsreader italic, drawn in the Aira headline. Licence: OFL-1.1. Files: apps/web/src/decks/aira-show/want-art-OFL.txt, apps/web/src/decks/aira-show/want-art.ts.
 - Pictures used only by tests, each with its author, source and licence. Licence: per file. Files: tests/browser/fixtures/sample-pictures.json.
 - Pale blue clouds photo on the credits waitlist, by Cuvii on Unsplash (https://unsplash.com/photos/soft-white-clouds-against-a-pale-blue-sky-dmQhktXQ0ew). Licence: Unsplash License. Files: apps/web/src/credits/waitlist-clouds.jpg.
 

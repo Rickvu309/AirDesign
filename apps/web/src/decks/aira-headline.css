@@ -1,0 +1,26 @@
+[data-aira-headline] {
+  container-type: inline-size;
+}
+
+[data-headline-show] {
+  position: absolute;
+  left: 50%;
+  z-index: 1;
+  max-width: none;
+  translate: -50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+[data-aira-headline] > * {
+  transition: opacity 200ms ease-out;
+}
+
+[data-showing] > * {
+  opacity: 0;
+  transition: none;
+}
+
+[data-showing] > [data-headline-show] {
+  opacity: 1;
+}
