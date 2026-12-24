@@ -1,36 +1,36 @@
 {
   "block": "character",
-  "definition": "sha256:64a7321ff39b3224fd2aea15d2632e1f9e9c5e3a91114ac43f04ed6920830ad9",
+  "definition": "sha256:e8d9c64f151d26998de49c5f47558d1b3ca66f70d52c41bdc39f53edb6f26e50",
   "checklist": "sha256:955eb2478a8d8e5ad55fc0fd5d53d5636ee13ef97449881fd31d2e9f61797bd3",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-15",
+  "date": "2026-12-24",
   "images": {
-    "house": "sha256:37d3303d34dbe400fcc3298bca4c7d252552313547752d8b65355fd6aead2bac"
+    "house": "sha256:825ebe028f2df66bafd3a4734458d4a00266793ed3b0652a058985a2ff3409a0"
   },
   "answers": {
     "house": {
       "character-head-count": {
         "answer": "yes",
-        "evidence": "Skull top sits near y≈305 under the dark bob and the chin near y≈405, so one head is about 100 px. The figure runs to the loafer soles at y≈948, about 6.5 heads, which fits this uniformed teen."
+        "evidence": "The schoolgirl's head runs from the skull top near y 305 to the chin near y 405, about 100 px, and her full figure runs from there to the shoe soles near y 945, about 6.4 heads, which matches a teen's 6.5."
       },
       "character-head-unit": {
         "answer": "yes",
-        "evidence": "Both arms hang straight. The sleeve creases at the elbows sit around y≈600, just above the sweater hem and waist at y≈630. The shirt cuffs and wrists sit around y≈650, close to the figure's midpoint of about y≈622."
+        "evidence": "Her arms hang beside the sweater. The cuffed wrists sit near y 650, just below the figure's midpoint near y 625, and the elbows fall about halfway between the shoulders (y 430) and the wrists, level with the natural waist above the sweater hem."
       },
       "character-joints-bend": {
         "answer": "yes",
-        "evidence": "Both arms hang straight beside the sweater, and both legs stand straight with small knee marks near y≈800. No elbow or knee is pushed past straight into a reverse bend."
+        "evidence": "She stands straight with both arms hanging almost straight and both legs straight, with small knee tick marks near y 800. No elbow or knee bends backward past straight."
       },
       "character-line-weight": {
         "answer": "yes",
-        "evidence": "A thick dark contour wraps the sweater, sleeves, fists and pleated skirt. Inside the figure, the three buttons, the bow tie, the collar curve, the sleeve creases and the knee ticks are drawn in thin lines, so the silhouette stands out."
+        "evidence": "A thick dark navy stroke outlines the sweater, sleeves, hands, skirt and legs, while the knee ticks, the collar and bow, the cuffs, the sleeve folds and the sock tops are drawn in thin lines, so the silhouette reads first."
       },
       "character-limbs-joined": {
         "answer": "yes",
-        "evidence": "The sleeves grow out of the sweater's continuous shoulder outline, and each fist closes into its shirt cuff. Both legs emerge from under the skirt hem with their side lines meeting it, and there is no open stroke at the shoulders, elbows, hips or knees."
+        "evidence": "The sleeves run out of the sweater's shoulder outline in one closed line, the hands come out from under the cuffs, and the legs come out from under the pleated skirt hem with continuous outlines through the knees. Only short thin fold ticks sit at the elbows."
       }
     }
   },
@@ -479,6 +479,38 @@
           "character-limbs-joined": {
             "answer": "yes",
             "evidence": "The sleeves flow from the sweater shoulders in one continuous outline and the hands close onto the cuffs. Both legs start cleanly at the skirt hem and run unbroken down to the loafers, with no gaps or loose line ends."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:64a7321ff39b3224fd2aea15d2632e1f9e9c5e3a91114ac43f04ed6920830ad9",
+      "checklist": "sha256:955eb2478a8d8e5ad55fc0fd5d53d5636ee13ef97449881fd31d2e9f61797bd3",
+      "images": {
+        "house": "sha256:37d3303d34dbe400fcc3298bca4c7d252552313547752d8b65355fd6aead2bac"
+      },
+      "date": "2026-12-15",
+      "answers": {
+        "house": {
+          "character-head-count": {
+            "answer": "yes",
+            "evidence": "Skull top sits near y≈305 under the dark bob and the chin near y≈405, so one head is about 100 px. The figure runs to the loafer soles at y≈948, about 6.5 heads, which fits this uniformed teen."
+          },
+          "character-head-unit": {
+            "answer": "yes",
+            "evidence": "Both arms hang straight. The sleeve creases at the elbows sit around y≈600, just above the sweater hem and waist at y≈630. The shirt cuffs and wrists sit around y≈650, close to the figure's midpoint of about y≈622."
+          },
+          "character-joints-bend": {
+            "answer": "yes",
+            "evidence": "Both arms hang straight beside the sweater, and both legs stand straight with small knee marks near y≈800. No elbow or knee is pushed past straight into a reverse bend."
+          },
+          "character-line-weight": {
+            "answer": "yes",
+            "evidence": "A thick dark contour wraps the sweater, sleeves, fists and pleated skirt. Inside the figure, the three buttons, the bow tie, the collar curve, the sleeve creases and the knee ticks are drawn in thin lines, so the silhouette stands out."
+          },
+          "character-limbs-joined": {
+            "answer": "yes",
+            "evidence": "The sleeves grow out of the sweater's continuous shoulder outline, and each fist closes into its shirt cuff. Both legs emerge from under the skirt hem with their side lines meeting it, and there is no open stroke at the shoulders, elbows, hips or knees."
           }
         }
       }

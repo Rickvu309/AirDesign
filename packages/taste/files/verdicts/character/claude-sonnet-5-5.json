@@ -1,39 +1,14 @@
 {
   "block": "character",
-  "definition": "sha256:64a7321ff39b3224fd2aea15d2632e1f9e9c5e3a91114ac43f04ed6920830ad9",
+  "definition": "sha256:e8d9c64f151d26998de49c5f47558d1b3ca66f70d52c41bdc39f53edb6f26e50",
   "checklist": "sha256:955eb2478a8d8e5ad55fc0fd5d53d5636ee13ef97449881fd31d2e9f61797bd3",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-15",
-  "images": {
-    "house": "sha256:37d3303d34dbe400fcc3298bca4c7d252552313547752d8b65355fd6aead2bac"
-  },
-  "answers": {
-    "house": {
-      "character-head-count": {
-        "answer": "yes",
-        "evidence": "Skull top to chin is about 105 px (y≈300–405) on a figure about 650 px tall (y≈297–948), so roughly 6.2 heads. That fits a teen schoolgirl near the 6.5 guide."
-      },
-      "character-head-unit": {
-        "answer": "yes",
-        "evidence": "Arms hang straight. The elbow creases sit around y≈600, close to the sweater hem and waist at y≈630. The cuffs and wrists are at y≈655, just below the figure's halfway line at y≈622."
-      },
-      "character-joints-bend": {
-        "answer": "yes",
-        "evidence": "The pose is a straight standing front view. Arms hang straight and both legs are straight with small knee marks. Nothing bends past straight, and there is no hyperextension at the elbows or knees."
-      },
-      "character-line-weight": {
-        "answer": "yes",
-        "evidence": "The outer contour of the sweater, sleeves, hands and skirt is a thick dark outline. Interior lines such as the bow, buttons, cuff lines, pleat edges and knee marks are much thinner. The legs' outer lines are lighter than the torso's, but still heavier than the interior detail."
-      },
-      "character-limbs-joined": {
-        "answer": "yes",
-        "evidence": "Each sleeve runs from the shoulder in one closed outline down to a cuff, with the hand outlined directly below it. The legs hang from under the skirt hem with no loose ends, and the neck joins the collar. I see no visible gaps at the shoulders, hips, elbows or knees."
-      }
-    }
-  },
+  "date": "2026-12-24",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:f8502789c9e4199c3b3c587a1c27de16de26a2519c4e47e24d0d9af947f99328",
@@ -354,6 +329,80 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:64a7321ff39b3224fd2aea15d2632e1f9e9c5e3a91114ac43f04ed6920830ad9",
+      "checklist": "sha256:955eb2478a8d8e5ad55fc0fd5d53d5636ee13ef97449881fd31d2e9f61797bd3",
+      "images": {
+        "house": "sha256:37d3303d34dbe400fcc3298bca4c7d252552313547752d8b65355fd6aead2bac"
+      },
+      "date": "2026-12-24",
+      "answers": {
+        "house": {
+          "character-head-count": {
+            "answer": "yes",
+            "evidence": "Skull top to chin is about 105 px (y≈300–405) on a figure about 650 px tall (y≈297–948), so roughly 6.2 heads. That fits a teen schoolgirl near the 6.5 guide."
+          },
+          "character-head-unit": {
+            "answer": "yes",
+            "evidence": "Arms hang straight. The elbow creases sit around y≈600, close to the sweater hem and waist at y≈630. The cuffs and wrists are at y≈655, just below the figure's halfway line at y≈622."
+          },
+          "character-joints-bend": {
+            "answer": "yes",
+            "evidence": "The pose is a straight standing front view. Arms hang straight and both legs are straight with small knee marks. Nothing bends past straight, and there is no hyperextension at the elbows or knees."
+          },
+          "character-line-weight": {
+            "answer": "yes",
+            "evidence": "The outer contour of the sweater, sleeves, hands and skirt is a thick dark outline. Interior lines such as the bow, buttons, cuff lines, pleat edges and knee marks are much thinner. The legs' outer lines are lighter than the torso's, but still heavier than the interior detail."
+          },
+          "character-limbs-joined": {
+            "answer": "yes",
+            "evidence": "Each sleeve runs from the shoulder in one closed outline down to a cuff, with the hand outlined directly below it. The legs hang from under the skirt hem with no loose ends, and the neck joins the collar. I see no visible gaps at the shoulders, hips, elbows or knees."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "house",
+          "rule": "character-head-count",
+          "reasons": [
+            "The drawing changed when path edges stopped snapping to points they never touch. claude-opus-5-5 and gpt-6.3-astra judged the new drawing, so this answer on the old one no longer applies."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "character-head-unit",
+          "reasons": [
+            "The drawing changed when path edges stopped snapping to points they never touch. claude-opus-5-5 and gpt-6.3-astra judged the new drawing, so this answer on the old one no longer applies."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "character-joints-bend",
+          "reasons": [
+            "The drawing changed when path edges stopped snapping to points they never touch. claude-opus-5-5 and gpt-6.3-astra judged the new drawing, so this answer on the old one no longer applies."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "character-line-weight",
+          "reasons": [
+            "The drawing changed when path edges stopped snapping to points they never touch. claude-opus-5-5 and gpt-6.3-astra judged the new drawing, so this answer on the old one no longer applies."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "character-limbs-joined",
+          "reasons": [
+            "The drawing changed when path edges stopped snapping to points they never touch. claude-opus-5-5 and gpt-6.3-astra judged the new drawing, so this answer on the old one no longer applies."
+          ],
+          "settledBy": []
+        }
+      ]
     }
   ]
 }
