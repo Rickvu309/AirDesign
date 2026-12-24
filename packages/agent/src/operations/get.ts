@@ -45,11 +45,13 @@ async function nodeRead(at: OperationContext, target: unknown, limit: unknown) {
   const nodes = readNodes(at.view, node, laid.boxes, photos)
   if (at.view.nodes.size >= layoutChecked.turn) await handBack()
   const box = laid.boxes?.get(node.id) ?? doom.propOf(node, "box")
+  const name = doom.propOf(node, "name")
   const origin = doom.propOf(node, "origin")
   return {
     id: node.id,
     ...(origin === undefined ? {} : { origin }),
     kind: kindWords(node),
+    ...(name === undefined ? {} : { name }),
     ...(box === undefined ? {} : { box: { x: box.x, y: box.y, w: box.w, h: box.h } }),
     ...(node.type === "slide" ? {} : { parent: doom.parentOf(node)?.id }),
     children: doom.childrenOf(at.view, node.id).map((child) => child.id),

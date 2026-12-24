@@ -121,6 +121,7 @@ door:
         identity as identityMatrix,
         inKindTable,
         invert as invertMatrix,
+        multiply as multiplyMatrix,
         isLaidOut,
         isLive,
         isRefusal,
@@ -372,6 +373,8 @@ door:
     src/media/index.ts:
       [
         AcceptedMedia,
+        MarkupElement,
+        MarkupFault,
         MediaType,
         PixelSize,
         acceptedMedia,
@@ -383,6 +386,7 @@ door:
         mediaSize,
         mediaTypeOf,
         mediaTypes,
+        readMarkup,
         shownRaster,
         svgSignature,
         svgToInk,

@@ -30,11 +30,13 @@ function distance(p: Point, a: Point, b: Point) {
 const clear = (p: Point, rings: readonly (readonly Point[])[], margin: number) =>
   rings.every((ring) => ring.every((a, i) => distance(p, a, ring[(i + 1) % ring.length]!) > margin))
 
-const expected: Record<PathOperation, (a: boolean, b: boolean) => boolean> = {
-  union: (a, b) => a || b,
-  intersect: (a, b) => a && b,
-  subtract: (a, b) => a && !b,
-  exclude: (a, b) => a !== b,
+const odd = (winding: number) => winding % 2 !== 0
+const expected: Record<PathOperation, (a: number, b: number) => boolean> = {
+  union: (a, b) => a !== 0 || b !== 0,
+  intersect: (a, b) => a !== 0 && b !== 0,
+  subtract: (a, b) => a !== 0 && b === 0,
+  exclude: (a, b) => (a !== 0) !== (b !== 0),
+  parity: (a, b) => odd(a) !== odd(b),
 }
 
 for (const integer of [true, false])
@@ -43,14 +45,14 @@ for (const integer of [true, false])
       fc.property(
         shape(integer),
         shape(integer),
-        fc.constantFrom<PathOperation>("union", "intersect", "subtract", "exclude"),
+        fc.constantFrom<PathOperation>("union", "intersect", "subtract", "exclude", "parity"),
         fc.array(point(integer ? 12 : 100, false), { minLength: 40, maxLength: 40 }),
         (a, b, operation, samples) => {
           const result = ringsOf(combinePaths(operation, [written(a), written(b)]))
           const margin = integer ? 0.05 : 0.5
           for (const p of samples) {
             if (!clear(p, [...a, ...b], margin)) continue
-            const want = expected[operation](windingAt(a, p) !== 0, windingAt(b, p) !== 0)
+            const want = expected[operation](windingAt(a, p), windingAt(b, p))
             expect(windingAt(result, p) !== 0, JSON.stringify({ p, operation })).toBe(want)
           }
         },

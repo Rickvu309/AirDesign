@@ -394,6 +394,7 @@ function viewed(plan: Plan): Opened {
 
 export function contextOf(plan: Plan, op: number, verb: Verb): OperationContext {
   return {
+    account: plan.host.account,
     get view() {
       return plan.view
     },

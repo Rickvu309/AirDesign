@@ -9,6 +9,7 @@ import { type Checked, type Holds, type Laid, checkedOf, scoped } from "./proble
 type ReadNode = {
   readonly id: doom.NodeId
   readonly kind: string
+  readonly name?: string
   readonly role?: string
   readonly parent: doom.NodeId | undefined
   readonly box?: {
@@ -37,6 +38,7 @@ function readNode(view: doom.Doom, node: doom.Node, boxes: Laid["boxes"], photos
     .map((asset) => photos.get(asset))
     .findLast((recipe) => recipe !== undefined)
   const role = doom.propOf(node, "role")
+  const name = doom.propOf(node, "name")
   const box = boxes?.get(node.id) ?? doom.propOf(node, "box")
   const text = doom.propOf(node, "text")
   const fill = paintWords(doom.propOf(node, "fills") ?? [])
@@ -46,6 +48,7 @@ function readNode(view: doom.Doom, node: doom.Node, boxes: Laid["boxes"], photos
   return {
     id: node.id,
     kind: doom.layerKind(node),
+    ...(name === undefined ? {} : { name }),
     ...(role === undefined ? {} : { role }),
     parent: doom.parentOf(node)?.id,
     ...(box === undefined ? {} : { box: { x: box.x, y: box.y, w: box.w, h: box.h, rotation: box.rotation } }),

@@ -1,8 +1,9 @@
 import type { Point } from "../model/index.js"
-import { ringArea, type Ring, type Subpath } from "./flatten.js"
+import { ringArea, type Ring, type Spend, type Subpath } from "./flatten.js"
 
 export type Join = "round" | "miter" | "bevel"
 export type Cap = "round" | "butt" | "square"
+export type Piece = { readonly ring: Ring; readonly along: number }
 type Ends = { readonly join: Join; readonly cap: Cap; readonly miterLimit: number }
 
 const at = (p: Point, d: Point, k: number) => ({ x: p.x + d.x * k, y: p.y + d.y * k })
@@ -56,9 +57,57 @@ function joint(out: Ring[], v: Point, d1: Point, d2: Point, half: number, ends: 
   else out.push(positive([v, p1, p2]))
 }
 
-export function band(lines: readonly Subpath[], half: number, ends: Ends, tolerance: number): Ring[] {
-  const out: Ring[] = []
+function smoothBends(
+  points: readonly Point[],
+  dirs: readonly Point[],
+  closed: boolean,
+  half: number,
+  tolerance: number,
+): (Point | undefined)[] {
+  const count = dirs.length
+  const bends: (Point | undefined)[] = points.map(() => undefined)
+  const room = dirs.map((_, i) => {
+    const [a, b] = [points[i]!, points[(i + 1) % points.length]!]
+    return Math.hypot(b.x - a.x, b.y - a.y)
+  })
+  for (let i = closed ? 0 : 1; i < count; i++) {
+    const before = (i + count - 1) % count
+    const [d1, d2] = [dirs[before]!, dirs[i]!]
+    const dot = d1.x * d2.x + d1.y * d2.y
+    if (dot <= 0) continue
+    const grow = 1 / (1 + dot)
+    const lost = half * Math.sqrt((1 - dot) * grow)
+    if (half * (Math.sqrt(2 * grow) - 1) > tolerance || lost >= room[before]! || lost >= room[i]!) continue
+    room[before]! -= lost
+    room[i]! -= lost
+    bends[i] = { x: -(d1.y + d2.y) * grow, y: (d1.x + d2.x) * grow }
+  }
+  return bends
+}
+
+function edgeAt(p: Point, d: Point, bend: Point | undefined, half: number): readonly [Point, Point] {
+  const normal = bend ?? { x: -d.y, y: d.x }
+  return [at(p, normal, half), at(p, normal, -half)]
+}
+
+export function band(
+  lines: readonly Subpath[],
+  half: number,
+  ends: Ends,
+  tolerance: number,
+  spend: Spend,
+  ribbons: boolean,
+): Piece[] {
+  const pieces: Piece[] = []
+  let passed = 0
   for (const line of lines) {
+    const out: Ring[] = []
+    const place = (along: number) => {
+      for (const ring of out.splice(0)) {
+        spend(300 * ring.length)
+        pieces.push({ ring, along: passed + along })
+      }
+    }
     const points = line.points.filter(
       (p, i) => i === 0 || p.x !== line.points[i - 1]!.x || p.y !== line.points[i - 1]!.y,
     )
@@ -68,6 +117,8 @@ export function band(lines: readonly Subpath[], half: number, ends: Ends, tolera
       if (ends.cap !== "butt") {
         cap(out, points[0]!, { x: 1, y: 0 }, half, ends.cap, tolerance)
         cap(out, points[0]!, { x: -1, y: 0 }, half, ends.cap, tolerance)
+        place(0)
+        passed += 1
       }
       continue
     }
@@ -80,19 +131,30 @@ export function band(lines: readonly Subpath[], half: number, ends: Ends, tolera
       const length = Math.hypot(b.x - a.x, b.y - a.y)
       return { x: (b.x - a.x) / length, y: (b.y - a.y) / length }
     })
-    dirs.forEach((d, i) => {
-      const a = points[i]!,
-        b = points[(i + 1) % n]!
-      const normal = { x: -d.y, y: d.x }
-      out.push(positive([at(a, normal, half), at(b, normal, half), at(b, normal, -half), at(a, normal, -half)]))
-    })
-    for (let i = closed ? 0 : 1; i < (closed ? n : n - 1); i++)
+    const bends = ribbons ? smoothBends(points, dirs, closed, half, tolerance) : []
+    for (let i = 0; i < count;) {
+      const first = i
+      const ribbon = [edgeAt(points[i]!, dirs[i]!, bends[i], half)]
+      do {
+        i += 1
+        ribbon.push(edgeAt(points[i % n]!, dirs[i - 1]!, bends[i % n], half))
+      } while (i < count && bends[i] !== undefined)
+      out.push(positive([...ribbon.map(([left]) => left), ...ribbon.map(([, right]) => right).reverse()]))
+      place(first)
+    }
+    for (let i = closed ? 0 : 1; i < (closed ? n : n - 1); i++) {
+      if (bends[i] !== undefined) continue
       joint(out, points[i]!, dirs[(i + count - 1) % count]!, dirs[i]!, half, ends, tolerance)
+      place(i)
+    }
     if (!closed) {
       const back = dirs[0]!
       cap(out, points[0]!, { x: -back.x, y: -back.y }, half, ends.cap, tolerance)
+      place(0)
       cap(out, points.at(-1)!, dirs.at(-1)!, half, ends.cap, tolerance)
+      place(count - 1)
     }
+    passed += count
   }
-  return out
+  return pieces
 }

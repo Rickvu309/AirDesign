@@ -3,6 +3,7 @@ import { withinBudget } from "@airdesign/taste/testing"
 import { expect, it } from "vitest"
 
 import { budgeted, CallRefused, handBackIfDrawn, owedRest, unlessRefused } from "./call-budget.js"
+import { untilAnswered } from "./hand-back.js"
 
 const threadMs = () => {
   const { user, system } = process.threadCpuUsage()
@@ -96,4 +97,23 @@ it("never lets two calls' long stretches run back to back: each waits out the re
   await other
   expect(started).toHaveLength(9)
   for (let at = 1; at < started.length; at += 1) expect(started[at]!.turns).toBeGreaterThan(started[at - 1]!.turns)
+})
+
+it("stops drawing for a script that was already answered, so the next call finds the thread free", async () => {
+  await turn()
+  let over = false
+  let drawn = 0
+  const drawings = untilAnswered(
+    () => over,
+    () =>
+      budgeted(async () => {
+        for (; drawn < 50; drawn += 1) {
+          drawing(2)
+          await handBackIfDrawn()
+          over = drawn === 3
+        }
+      }),
+  )
+  await expect(drawings).rejects.toThrow("already answered")
+  expect(drawn).toBe(4)
 })

@@ -1,5 +1,6 @@
 export { callTool, type Session } from "./call-tool.js"
-export { budgeted, charged, threadMs } from "./call-budget.js"
+export { budgeted, charged } from "./call-budget.js"
+export { threadMs } from "./thread-ms.js"
 export { printsAwayNow, printsOf } from "./studio-prints.js"
 export { type Answer, refused } from "./answer.js"
 export { guide, guides } from "@airdesign/taste"

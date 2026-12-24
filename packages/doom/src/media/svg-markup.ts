@@ -10,11 +10,22 @@ type MarkupBounds = { readonly elements: number; readonly depth: number }
 
 export type MarkupRefusal = "type" | "size"
 
+type FaultyTag = { readonly name: string; readonly id?: string | undefined }
+
+export type MarkupFault = {
+  readonly why: "attribute" | "entity" | "repeated" | "mismatched" | "unclosed" | "extra" | "other"
+  readonly tag?: FaultyTag | undefined
+  readonly attribute?: string | undefined
+  readonly closing?: string | undefined
+  readonly near: string
+}
+
 const nameStart = /[A-Za-z_]/
 const namePart = /[A-Za-z0-9_.:-]/
 const space = /[ \t\r\n]/
 const declaredOnly = /^<!DOCTYPE[ \t\r\n]+[A-Za-z_][^<>[\]]*>/
 
+const badEntity = /&(?!(?:lt|gt|amp|quot|apos|#x[0-9a-fA-F]{1,6}|#[0-9]{1,7});)/
 const named: Readonly<Record<string, string>> = { lt: "<", gt: ">", amp: "&", quot: '"', apos: "'" }
 
 function decoded(raw: string): string | null {
@@ -43,10 +54,21 @@ function decoded(raw: string): string | null {
 
 class Reader {
   at = 0
+  fault: MarkupFault | undefined
   readonly text: string
 
   constructor(text: string) {
     this.text = text
+  }
+
+  tagAt(from: number, name: string): FaultyTag {
+    const rest = this.text.slice(from + 1).split(/[<>]/, 1)[0]!
+    return { name, id: /\sid\s*=\s*["']([^"']+)["']/.exec(rest)?.[1] }
+  }
+
+  fail(why: MarkupFault["why"], from: number, more: Omit<MarkupFault, "why" | "near"> = {}): null {
+    this.fault ??= { why, ...more, near: this.text.slice(from, from + 48) }
+    return null
   }
 
   starts(token: string): boolean {
@@ -100,8 +122,11 @@ function prolog(reader: Reader): boolean {
 }
 
 function startTag(reader: Reader): { element: MarkupElement; closed: boolean } | null {
+  const from = reader.at - 1
   const name = reader.name()
-  if (name === null) return null
+  if (name === null) return reader.fail("other", from)
+  const fail = (why: MarkupFault["why"], at: number, attribute?: string) =>
+    reader.fail(why, at, { tag: reader.tagAt(from, name), attribute })
   const attributes: (readonly [string, string])[] = []
   const seen = new Set<string>()
   for (;;) {
@@ -115,33 +140,53 @@ function startTag(reader: Reader): { element: MarkupElement; closed: boolean } |
       reader.at += 1
       return { element: { name, attributes, children: [] }, closed: false }
     }
-    if (reader.at === before) return null
+    if (reader.at === before) return fail("attribute", before, attributes.at(-1)?.[0])
+    const start = reader.at
     const attribute = reader.name()
-    if (attribute === null || seen.has(attribute)) return null
+    if (attribute === null) return fail("attribute", start, attributes.at(-1)?.[0])
+    if (seen.has(attribute)) return fail("repeated", start, attribute)
     seen.add(attribute)
     reader.skipSpace()
-    if (!reader.starts("=")) return null
+    if (!reader.starts("=")) return fail("attribute", start, attribute)
     reader.at += 1
     reader.skipSpace()
     const quote = reader.text[reader.at]
-    if (quote !== '"' && quote !== "'") return null
+    if (quote !== '"' && quote !== "'") return fail("attribute", start, attribute)
     reader.at += 1
     const raw = reader.through(quote)
-    const value = raw === null ? null : decoded(raw)
-    if (value === null) return null
+    if (raw === null || raw.includes("<")) return fail("attribute", start, attribute)
+    const value = decoded(raw)
+    if (value === null) return fail("entity", start, attribute)
     attributes.push([attribute, value])
   }
 }
 
-export function readMarkup(text: string, bounds: MarkupBounds): MarkupElement | MarkupRefusal {
+export function readMarkup(
+  text: string,
+  bounds: MarkupBounds,
+  told?: (fault: MarkupFault) => void,
+): MarkupElement | MarkupRefusal {
   const reader = new Reader(text)
+  const read = readRoot(reader, bounds)
+  if (read === "type") told?.(reader.fault ?? { why: "other", near: text.slice(reader.at, reader.at + 48) })
+  return read
+}
+
+function readRoot(reader: Reader, bounds: MarkupBounds): MarkupElement | MarkupRefusal {
+  const { text } = reader
   if (!prolog(reader) || !reader.starts("<")) return "type"
   const open: MarkupElement[] = []
+  const tagOf = (element: MarkupElement | undefined): FaultyTag | undefined =>
+    element && { name: element.name, id: element.attributes.find(([name]) => name === "id")?.[1] }
   let root: MarkupElement | undefined
   let elements = 0
   while (reader.at < text.length) {
     if (root !== undefined && open.length === 0) {
-      if (!skipMisc(reader) || reader.at < text.length) return "type"
+      if (!skipMisc(reader) || reader.at < text.length) {
+        const closing = /^<\/([\w:.-]+)/.exec(text.slice(reader.at, reader.at + 80))?.[1]
+        if (closing !== undefined) reader.fail("extra", reader.at, { closing })
+        return "type"
+      }
       break
     }
     if (reader.starts("<!--")) {
@@ -155,10 +200,14 @@ export function readMarkup(text: string, bounds: MarkupBounds): MarkupElement | 
       if (inside === null || parent === undefined) return "type"
       parent.children.push({ text: inside })
     } else if (reader.starts("</")) {
+      const from = reader.at
       reader.at += 2
       const name = reader.name()
       reader.skipSpace()
-      if (name === null || !reader.starts(">") || open.pop()?.name !== name) return "type"
+      const last = open.pop()
+      if (name !== null && last !== undefined && last.name !== name)
+        reader.fail("mismatched", from, { tag: tagOf(last), closing: name })
+      if (name === null || !reader.starts(">") || last?.name !== name) return "type"
       reader.at += 1
     } else if (reader.starts("<")) {
       reader.at += 1
@@ -178,12 +227,16 @@ export function readMarkup(text: string, bounds: MarkupBounds): MarkupElement | 
       const raw = text.slice(reader.at, end < 0 ? text.length : end)
       const parent = open.at(-1)
       const words = decoded(raw)
+      if (parent !== undefined && words === null)
+        reader.fail("entity", reader.at + Math.max(0, raw.search(badEntity)), { tag: tagOf(parent) })
       if (parent === undefined || words === null || raw.includes("]]>")) return "type"
       parent.children.push({ text: words })
       reader.at += raw.length
     }
   }
-  return root !== undefined && open.length === 0 ? root : "type"
+  if (root !== undefined && open.length === 0) return root
+  reader.fail("unclosed", 0, { tag: tagOf(open.at(-1)) })
+  return "type"
 }
 
 const escaped = (text: string): string =>

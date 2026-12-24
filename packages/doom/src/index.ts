@@ -172,6 +172,8 @@ export {
 } from "./layout/index.js"
 export {
   type AcceptedMedia,
+  type MarkupElement,
+  type MarkupFault,
   type MediaType,
   type PixelSize,
   acceptedMedia,
@@ -183,6 +185,7 @@ export {
   mediaSize,
   mediaTypeOf,
   mediaTypes,
+  readMarkup,
   shownRaster,
   svgSignature,
   svgToInk,
@@ -313,6 +316,7 @@ export {
   lookWrite,
   misbinding,
   mixedStop,
+  multiply as multiplyMatrix,
   namedColor,
   nodeId,
   nodeKinds,

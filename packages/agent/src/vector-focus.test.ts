@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { expect, it } from "vitest"
-import type { Segment } from "./vector-path.js"
+import type { Segment } from "./path-box.js"
 import { readTone, toneLayers } from "./vector-tone.js"
 
 const square = doom.pathSegments("M0 0H200V200H0Z")

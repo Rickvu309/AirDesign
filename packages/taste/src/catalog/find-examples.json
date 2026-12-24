@@ -319,6 +319,11 @@
     "Show the parts of a pump as a machine a student can study, taken apart",
     "Isometric technical illustration of a gearbox with every part named"
   ],
+  "illustrate": [
+    "Draw a person repotting a plant",
+    "Draw an animal, such as a fox or a bird",
+    "Illustrate a hand holding a phone"
+  ],
   "figure-panels": [
     "Scientific chart set with lettered panels and a shared caption",
     "Lettered maps of temperature and tree cover from the paper",

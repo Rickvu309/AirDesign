@@ -1,0 +1,8 @@
+export const black = "#000000"
+export const white = "#ffffff"
+export const twoFifths = "#666666"
+export const teal = "#008080"
+export const shortNavy = "#123"
+export const navy = "#112233"
+export const grey = "#808080"
+export const navyBlue = "#000080"

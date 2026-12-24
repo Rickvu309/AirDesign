@@ -17,6 +17,7 @@ export type ScriptEnd =
       readonly message?: string
       readonly line?: number
       readonly working?: string
+      readonly slowest?: string
       readonly logs: readonly string[]
     }
 
@@ -177,10 +178,11 @@ export function scriptPool(verbs: readonly string[]) {
       }
       const crashed = () => finish({ ok: false, stop: "crash", logs }, false)
       let working: string | undefined
-      const timer = setTimeout(
-        () => finish({ ok: false, stop: "time", ...(working === undefined ? {} : { working }), logs }, false),
-        ms,
-      )
+      let slowest: string | undefined
+      const timer = setTimeout(() => {
+        const during = working === undefined ? {} : { working, ...(slowest === undefined ? {} : { slowest }) }
+        finish({ ok: false, stop: "time", ...during, logs }, false)
+      }, ms)
       worker.once("error", crashed)
       worker.once("exit", crashed)
       port1.on("message", (message: FromScript) => {
@@ -194,9 +196,13 @@ export function scriptPool(verbs: readonly string[]) {
           return
         }
         working = message.verb
+        slowest = undefined
         void untilAnswered(
           () => settled,
           () => operation(message.verb, message.json === undefined ? undefined : JSON.parse(message.json)),
+          (part) => {
+            slowest = part
+          },
         )
           .catch((error: unknown): OpAnswer => ({ ok: false, message: `${message.verb} failed: ${String(error)}` }))
           .then((answer) => {

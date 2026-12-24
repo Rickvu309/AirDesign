@@ -177,6 +177,30 @@
     {
       "file": "packages/doom/src/paths/path-ops.test.ts",
       "reason": "a manga torso outline drawn by our character block, kept as the case that empties offsetPath at a coarse tolerance"
+    },
+    {
+      "file": "packages/taste/files/procedures/illustrate-animals/SKILL.md",
+      "reason": "fox and cat heads, drawn by us as path code for this guide"
+    },
+    {
+      "file": "packages/taste/files/procedures/illustrate-hands/SKILL.md",
+      "reason": "five hands and what they hold, drawn by us as path code for this guide"
+    },
+    {
+      "file": "packages/taste/files/procedures/illustrate-people/SKILL.md",
+      "reason": "an arm, two heads and two figures, drawn by us as path code for this guide"
+    },
+    {
+      "file": "plugins/airdesign/skills/illustrate-animals/SKILL.md",
+      "reason": "fox and cat heads, drawn by us as path code for this guide"
+    },
+    {
+      "file": "plugins/airdesign/skills/illustrate-hands/SKILL.md",
+      "reason": "five hands and what they hold, drawn by us as path code for this guide"
+    },
+    {
+      "file": "plugins/airdesign/skills/illustrate-people/SKILL.md",
+      "reason": "an arm, two heads and two figures, drawn by us as path code for this guide"
     }
   ],
   "pictures": [

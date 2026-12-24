@@ -9,6 +9,7 @@ export type Placed = {
   readonly inks: readonly Rect[]
   readonly content: Rect | null
   readonly uncut: Rect | null
+  readonly parts: readonly Rect[]
   readonly bounds: Rect
   readonly worded: boolean
   readonly painted: number
@@ -28,15 +29,27 @@ function crossed(back: Placed, front: Placed, tally: Tally, least: number, hides
       }
   }
   add(back.inks, front.inks)
-  if (front.content !== null) add(back.inks, [front.content])
+  const covered = (words: readonly Rect[], content: Rect, { parts }: Placed) => {
+    if (parts.length === 0) return add(words, [content])
+    spend(tally, 4 * words.length)
+    add(
+      words.filter((ink) => meet(ink, content, least) !== null),
+      parts,
+    )
+  }
+  if (front.content !== null) covered(back.inks, front.content, front)
   spend(tally, front.inks.length)
   const frontInk = union(front.inks)
   if (back.content !== null && frontInk !== null && !contains(back.uncut ?? back.content, frontInk)) {
     spend(tally, 4 * front.inks.length)
-    for (const ink of front.inks) {
-      const shared = meet(ink, back.content, least)
-      if (shared !== null && !hides(shared, back.painted, front.painted)) meets.push(shared)
-    }
+    const near = front.inks.filter((ink) => meet(ink, back.content!, least) !== null)
+    const parts = back.parts.length === 0 ? [back.content] : back.parts
+    spend(tally, 4 * near.length * parts.length)
+    for (const ink of near)
+      for (const part of parts) {
+        const shared = meet(ink, part, least)
+        if (shared !== null && !hides(shared, back.painted, front.painted)) meets.push(shared)
+      }
   }
   return union(meets)
 }

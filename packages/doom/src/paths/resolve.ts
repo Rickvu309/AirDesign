@@ -1,5 +1,5 @@
 import type { Point } from "../model/index.js"
-import type { Ring } from "./flatten.js"
+import { free, type Ring, type Spend } from "./flatten.js"
 
 type Edge = { ax: number; ay: number; bx: number; by: number; owner: number }
 type Merged = { ax: number; ay: number; bx: number; by: number; delta: Int32Array }
@@ -37,48 +37,63 @@ function covered(e: Segment, cell: number, margin: number, visit: (key: number) 
   }
 }
 
-function crossings(edges: readonly Edge[], cuts: number[][], cell: number) {
+function crossings(edges: readonly Edge[], cuts: number[][], cell: number, spend: Spend) {
   const cells = new Map<number, number[]>()
   edges.forEach((e, i) =>
     covered(e, cell, 1, (key) => {
+      spend(200)
       const list = cells.get(key)
       if (list) list.push(i)
       else cells.set(key, [i])
     }),
   )
-  const seen = new Set<number>()
+  const left = Float64Array.from(edges, (e) => Math.min(e.ax, e.bx)),
+    right = Float64Array.from(edges, (e) => Math.max(e.ax, e.bx)),
+    top = Float64Array.from(edges, (e) => Math.min(e.ay, e.by)),
+    bottom = Float64Array.from(edges, (e) => Math.max(e.ay, e.by))
+  const crossed = new Set<number>()
   for (const list of cells.values())
-    for (let p = 0; p < list.length; p++)
+    for (let p = 0; p < list.length; p++) {
+      spend(2 * (list.length - p))
+      const i = list[p]!
+      const e = edges[i]!
+      const x0 = left[i]!,
+        x1 = right[i]!,
+        y0 = top[i]!,
+        y1 = bottom[i]!
       for (let q = p + 1; q < list.length; q++) {
-        const i = list[p]!,
-          j = list[q]!
-        const pair = i * edges.length + j
-        if (seen.has(pair)) continue
-        seen.add(pair)
-        const e = edges[i]!,
-          f = edges[j]!
+        const j = list[q]!
+        if (left[j]! > x1 || right[j]! < x0 || top[j]! > y1 || bottom[j]! < y0) continue
+        spend(30)
+        const f = edges[j]!
         const o1 = orient(e.ax, e.ay, e.bx, e.by, f.ax, f.ay)
         const o2 = orient(e.ax, e.ay, e.bx, e.by, f.bx, f.by)
         if (o1 === 0 || o2 === 0 || o1 > 0 === o2 > 0) continue
         const o3 = orient(f.ax, f.ay, f.bx, f.by, e.ax, e.ay)
         const o4 = orient(f.ax, f.ay, f.bx, f.by, e.bx, e.by)
         if (o3 === 0 || o4 === 0 || o3 > 0 === o4 > 0) continue
+        const pair = i * edges.length + j
+        if (crossed.has(pair)) continue
+        crossed.add(pair)
+        spend(800)
         const t = o3 / (o3 - o4)
         const x = Math.round(e.ax + (e.bx - e.ax) * t)
         const y = Math.round(e.ay + (e.by - e.ay) * t)
         cuts[i]!.push(x, y)
         cuts[j]!.push(x, y)
       }
+    }
 }
 
-const liesOn = (e: Segment, offset: number) => Math.abs(offset) <= hair * Math.hypot(e.bx - e.ax, e.by - e.ay)
-const entersCell = (e: Segment, offset: number) => 2 * Math.abs(offset) < Math.abs(e.bx - e.ax) + Math.abs(e.by - e.ay)
+const onLine = (e: Segment) => hair * Math.hypot(e.bx - e.ax, e.by - e.ay)
+const inCell = (e: Segment) => (Math.abs(e.bx - e.ax) + Math.abs(e.by - e.ay) - 1) / 2
 
-function snaps(edges: readonly Edge[], cuts: number[][], cell: number, catches: typeof liesOn) {
+function snaps(edges: readonly Edge[], cuts: number[][], cell: number, within: typeof onLine, spend: Spend) {
   const columns = Math.floor(span / cell) + 4
   const seen = new Set<number>()
   const cells = new Map<number, number[]>()
   const add = (x: number, y: number) => {
+    spend(550)
     const key = spot(x, y)
     if (seen.has(key)) return
     seen.add(key)
@@ -94,8 +109,10 @@ function snaps(edges: readonly Edge[], cuts: number[][], cell: number, catches: 
   for (const list of cuts) for (let i = 0; i < list.length; i += 2) add(list[i]!, list[i + 1]!)
   edges.forEach((e, index) => {
     const length2 = (e.bx - e.ax) ** 2 + (e.by - e.ay) ** 2
+    const most = within(e)
     covered(e, cell, 1, (key) => {
       const list = cells.get(key)
+      spend(170 + 6 * (list?.length ?? 0))
       if (!list) return
       for (let k = 0; k < list.length; k += 2) {
         const x = list[k]!,
@@ -103,16 +120,19 @@ function snaps(edges: readonly Edge[], cuts: number[][], cell: number, catches: 
         if ((x === e.ax && y === e.ay) || (x === e.bx && y === e.by)) continue
         const t = ((x - e.ax) * (e.bx - e.ax) + (y - e.ay) * (e.by - e.ay)) / length2
         if (t <= 0 || t >= 1) continue
-        if (catches(e, orient(e.ax, e.ay, e.bx, e.by, x, y))) cuts[index]!.push(x, y)
+        if (Math.abs(orient(e.ax, e.ay, e.bx, e.by, x, y)) > most) continue
+        spend(300)
+        cuts[index]!.push(x, y)
       }
     })
   })
 }
 
-function pieces(edges: readonly Edge[], cuts: number[][]): Edge[] {
+function pieces(edges: readonly Edge[], cuts: number[][], spend: Spend): Edge[] {
   const out: Edge[] = []
   edges.forEach((e, index) => {
     const list = cuts[index]!
+    spend(700 + 300 * list.length)
     const stops: { t: number; x: number; y: number }[] = [
       { t: 0, x: e.ax, y: e.ay },
       { t: 1, x: e.bx, y: e.by },
@@ -136,32 +156,33 @@ function pieces(edges: readonly Edge[], cuts: number[][]): Edge[] {
   return out
 }
 
-function rounded(exact: readonly Edge[]): Edge[] {
+function rounded(exact: readonly Edge[], spend: Spend): Edge[] {
   const cuts = exact.map((): number[] => [])
-  snaps(exact, cuts, cellSize(exact), liesOn)
-  return pieces(exact, cuts).flatMap((e) => {
+  snaps(exact, cuts, cellSize(exact), onLine, spend)
+  return pieces(exact, cuts, spend).flatMap((e) => {
     const [ax, ay, bx, by] = [Math.round(e.ax), Math.round(e.ay), Math.round(e.bx), Math.round(e.by)]
     return ax === bx && ay === by ? [] : [{ ax, ay, bx, by, owner: e.owner }]
   })
 }
 
-function planar(raw: readonly Edge[]): Edge[] {
+function planar(raw: readonly Edge[], spend: Spend): Edge[] {
   let edges = raw
   for (let round = 0; round < 8; round++) {
     const cuts = edges.map((): number[] => [])
     const cell = cellSize(edges)
-    crossings(edges, cuts, cell)
-    snaps(edges, cuts, cell, entersCell)
-    const split = pieces(edges, cuts)
+    crossings(edges, cuts, cell, spend)
+    snaps(edges, cuts, cell, inCell, spend)
+    const split = pieces(edges, cuts, spend)
     if (split.length === edges.length) break
     edges = split
   }
   return [...edges]
 }
 
-function merge(edges: readonly Edge[], owners: number): Merged[] {
+function merge(edges: readonly Edge[], owners: number, spend: Spend): Merged[] {
   const map = new Map<number, Map<number, Merged>>()
   for (const e of edges) {
+    spend(400)
     const forward = e.ax < e.bx || (e.ax === e.bx && e.ay < e.by)
     const [ax, ay, bx, by] = forward ? [e.ax, e.ay, e.bx, e.by] : [e.bx, e.by, e.ax, e.ay]
     let from = map.get(spot(ax, ay))
@@ -171,6 +192,7 @@ function merge(edges: readonly Edge[], owners: number): Merged[] {
     }
     let m = from.get(spot(bx, by))
     if (!m) {
+      spend(800 + 25 * owners)
       m = { ax, ay, bx, by, delta: new Int32Array(owners) }
       from.set(spot(bx, by), m)
     }
@@ -179,10 +201,20 @@ function merge(edges: readonly Edge[], owners: number): Merged[] {
   return [...map.values()].flatMap((from) => [...from.values()].filter((m) => m.delta.some((d) => d !== 0)))
 }
 
-function windings(edges: readonly Merged[], owners: number, cell: number) {
+function windings(edges: readonly Merged[], owners: number, cell: number, spend: Spend) {
   const rows = new Map<number, number[]>()
+  const low = Float64Array.from(edges, (e) => Math.min(e.ay, e.by)),
+    high = Float64Array.from(edges, (e) => Math.max(e.ay, e.by)),
+    right = Float64Array.from(edges, (e) => Math.max(e.ax, e.bx)),
+    x = Float64Array.from(edges, (e) => e.ax),
+    y = Float64Array.from(edges, (e) => e.ay),
+    slope = Float64Array.from(edges, (e) => (e.by === e.ay ? 0 : (e.bx - e.ax) / (e.by - e.ay))),
+    turns = new Int32Array(edges.length * owners)
   edges.forEach((e, i) => {
-    for (let row = Math.floor(Math.min(e.ay, e.by) / cell); row <= Math.floor(Math.max(e.ay, e.by) / cell); row++) {
+    const sign = e.by > e.ay ? 1 : -1
+    for (let k = 0; k < owners; k++) turns[i * owners + k] = sign * e.delta[k]!
+    for (let row = Math.floor(low[i]! / cell); row <= Math.floor(high[i]! / cell); row++) {
+      spend(100)
       const list = rows.get(row)
       if (list) list.push(i)
       else rows.set(row, [i])
@@ -192,20 +224,19 @@ function windings(edges: readonly Merged[], owners: number, cell: number) {
     const px = (e.ax + e.bx) / 2,
       py = (e.ay + e.by) / 2
     const w = new Int32Array(owners)
-    for (const i of rows.get(Math.floor(py / cell)) ?? []) {
-      if (i === self) continue
-      const f = edges[i]!
-      if (f.ay > py === f.by > py) continue
-      const x = f.ax + ((py - f.ay) * (f.bx - f.ax)) / (f.by - f.ay)
-      if (x <= px) continue
-      const sign = f.by > f.ay ? 1 : -1
-      for (let k = 0; k < owners; k++) w[k]! += sign * f.delta[k]!
+    const row = rows.get(Math.floor(py / cell)) ?? []
+    spend(400 + 25 * owners + 3 * row.length)
+    for (const i of row) {
+      if (low[i]! > py || high[i]! <= py || right[i]! < px - 1 || i === self) continue
+      if (x[i]! + (py - y[i]!) * slope[i]! <= px) continue
+      spend(40 + 8 * owners)
+      for (let k = 0; k < owners; k++) w[k]! += turns[i * owners + k]!
     }
     return w
   })
 }
 
-function chain(arcs: Arc[]): number[][] {
+function chain(arcs: Arc[], spend: Spend): number[][] {
   const out: number[][] = []
   const leaving = new Map<number, number[]>()
   arcs.forEach((a, i) => {
@@ -228,7 +259,9 @@ function chain(arcs: Arc[]): number[][] {
       }
       let best = -1,
         bestTurn = -Infinity
-      for (const next of leaving.get(arc.to) ?? []) {
+      const ways = leaving.get(arc.to) ?? []
+      spend(200 + 50 * ways.length)
+      for (const next of ways) {
         const n = arcs[next]!
         if (n.used) continue
         const turn = Math.atan2(arc.dx * n.dy - arc.dy * n.dx, arc.dx * n.dx + arc.dy * n.dy)
@@ -245,7 +278,11 @@ function chain(arcs: Arc[]): number[][] {
   return out
 }
 
-export function resolve(operands: readonly (readonly Ring[])[], inside: (w: Int32Array) => boolean): Ring[] {
+export function resolve(
+  operands: readonly (readonly Ring[])[],
+  inside: (w: Int32Array) => boolean,
+  spend: Spend = free,
+): Ring[] {
   let left = Infinity,
     top = Infinity,
     right = -Infinity,
@@ -264,6 +301,7 @@ export function resolve(operands: readonly (readonly Ring[])[], inside: (w: Int3
   const exact: Edge[] = []
   operands.forEach((rings, owner) => {
     for (const ring of rings) {
+      spend(400 * ring.length)
       const grid = ring.map((p) => [(p.x - left) * scale, (p.y - top) * scale] as const)
       for (let i = 0; i < grid.length; i++) {
         const [ax, ay] = grid[i]!
@@ -272,8 +310,8 @@ export function resolve(operands: readonly (readonly Ring[])[], inside: (w: Int3
       }
     }
   })
-  const edges = merge(planar(rounded(exact)), operands.length)
-  const counts = windings(edges, operands.length, cellSize(edges))
+  const edges = merge(planar(rounded(exact, spend), spend), operands.length, spend)
+  const counts = windings(edges, operands.length, cellSize(edges) / 8, spend)
   const ids = new Map<number, number>()
   const xy: number[] = []
   const id = (x: number, y: number) => {
@@ -301,7 +339,7 @@ export function resolve(operands: readonly (readonly Ring[])[], inside: (w: Int3
       (flat ? e.bx > e.ax : e.by > e.ay) === upward ? [e.ax, e.ay, e.bx, e.by] : [e.bx, e.by, e.ax, e.ay]
     arcs.push({ from: id(ax, ay), to: id(bx, by), dx: bx - ax, dy: by - ay, used: false })
   })
-  return chain(arcs).flatMap((ring) => {
+  return chain(arcs, spend).flatMap((ring) => {
     const kept = ring.filter((v, i) => {
       const a = ring[(i + ring.length - 1) % ring.length]!
       const b = ring[(i + 1) % ring.length]!

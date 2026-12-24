@@ -7,6 +7,7 @@ import type { NamedImages } from "./named-image.js"
 import type { Holds, Laid } from "./problems-answer.js"
 
 export type OperationContext = {
+  readonly account: string
   readonly product: doom.Product
   readonly view: doom.Doom
   readonly opened: Opened
