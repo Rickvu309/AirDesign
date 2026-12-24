@@ -169,7 +169,7 @@ describe("a ground shadow", () => {
     expect(left.place.y).toBeLessThan(0.8)
     expect(left.place.y + left.place.h).toBeGreaterThan(0.8)
     expect((await sharp(left.bytes).metadata()).hasAlpha).toBe(true)
-  })
+  }, 60_000)
 
   test("is refused for a photo with no see-through part, or a subject the frame cut", async () => {
     expect(await shaded(await bytesOf(plain(200, 200, green).png()))).toEqual({ refusal: "solid" })

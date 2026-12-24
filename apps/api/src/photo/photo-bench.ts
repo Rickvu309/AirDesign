@@ -8,7 +8,7 @@ import type { Sql } from "../platform/pool.js"
 import { busy, DrawingBudget, PictureWorker, pictureLimits, spent } from "../platform/svg-draw.js"
 import type { Finished, FinishAsk, PhotoAsk, Place, Shaded, ShadowAsk, Upright } from "./photo-asks.js"
 import { KeptAnswers } from "./photo-kept.js"
-import type { PhotoService } from "./photo-service.js"
+import type { PhotoService, Served } from "./photo-service.js"
 
 export const photoRefusals = {
   owner: "This deck belongs to another account, or you can only view it.",
@@ -53,13 +53,24 @@ export const photoBudget = new DrawingBudget({})
 
 const refused = (refusal: PhotoRefused["refusal"]): PhotoRefused => ({ ok: false, refusal })
 
-function late(ms: number): { readonly over: Promise<"waiting">; readonly stop: () => void } {
+function late(ms: number): {
+  readonly over: Promise<"waiting">
+  readonly left: () => boolean
+  readonly stop: () => void
+} {
   let timer: NodeJS.Timeout | undefined
+  let left = false
   const over = new Promise<"waiting">((resolve) => {
-    timer = setTimeout(() => resolve("waiting"), Math.max(0, ms))
+    timer = setTimeout(
+      () => {
+        left = true
+        resolve("waiting")
+      },
+      Math.max(0, ms),
+    )
     timer.unref()
   })
-  return { over, stop: () => clearTimeout(timer) }
+  return { over, left: () => left, stop: () => clearTimeout(timer) }
 }
 
 export class PhotoBench {
@@ -90,6 +101,7 @@ export class PhotoBench {
     original: StoredPicture,
     bytes: Uint8Array,
     { erase, cutOut }: PhotoRecipe,
+    left: () => boolean,
   ): Promise<Pick<FinishAsk, "source" | "cut" | "shape"> | PhotoRefused> {
     const { service } = this
     if (erase === undefined && cutOut === undefined) return { source: bytes }
@@ -97,16 +109,19 @@ export class PhotoBench {
     const upright = await this.asked<Upright>(lane, { kind: "upright", bytes, marks: erase })
     if ("ok" in upright) return upright
     const { mask } = upright
+    const served = async (key: string, ask: () => Promise<Served>): Promise<Served> => {
+      const answer = await this.answers.get(key, ask)
+      if (!answer.ok && left()) this.answers.miss(key, answer)
+      return answer
+    }
     const erased =
       mask === undefined
         ? undefined
-        : await this.answers.get(JSON.stringify([original, erase]), () => service.erase(upright.bytes, mask))
+        : await served(JSON.stringify([original, erase]), () => service.erase(upright.bytes, mask))
     if (erased?.ok === false) return erased
     const source = erased?.bytes ?? upright.bytes
     if (cutOut === undefined) return { source, shape: bytes }
-    const cut = await this.answers.get(JSON.stringify([original, erase ?? [], cutOut]), () =>
-      service.cutOut(source, cutOut),
-    )
+    const cut = await served(JSON.stringify([original, erase ?? [], cutOut]), () => service.cutOut(source, cutOut))
     return cut.ok ? { source, cut: cut.bytes } : cut
   }
 
@@ -127,7 +142,7 @@ export class PhotoBench {
     }
     if (Object.keys(recipe).length === 0) return untouched()
     const wait = late(ms)
-    const cleaned = await Promise.race([this.cleaned(email, original, bytes, recipe), wait.over])
+    const cleaned = await Promise.race([this.cleaned(email, original, bytes, recipe, wait.left), wait.over])
     wait.stop()
     if (cleaned === "waiting") return refused("waiting")
     if ("ok" in cleaned) return cleaned

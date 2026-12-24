@@ -1,10 +1,15 @@
 import type { Served } from "./photo-service.js"
 
 const mostBytes = 64_000_000
+const mostAsked = 8
+const mostMissed = 1_000
+
+type Refused = Extract<Served, { readonly ok: false }>
 
 export class KeptAnswers {
   private readonly kept = new Map<string, Uint8Array>()
   private readonly asked = new Map<string, Promise<Served>>()
+  private readonly missed = new Map<string, Refused>()
   private bytes = 0
 
   get(key: string, ask: () => Promise<Served>): Promise<Served> {
@@ -14,8 +19,20 @@ export class KeptAnswers {
       this.kept.set(key, known)
       return Promise.resolve({ ok: true, bytes: known })
     }
-    const running = this.asked.get(key) ?? this.start(key, ask)
-    return running
+    const missed = this.missed.get(key)
+    if (missed !== undefined) {
+      this.missed.delete(key)
+      return Promise.resolve(missed)
+    }
+    const running = this.asked.get(key)
+    if (running !== undefined) return running
+    if (this.asked.size >= mostAsked) return Promise.resolve({ ok: false, refusal: "busy" })
+    return this.start(key, ask)
+  }
+
+  miss(key: string, refused: Refused): void {
+    this.missed.set(key, refused)
+    if (this.missed.size > mostMissed) this.missed.delete(this.missed.keys().next().value!)
   }
 
   private start(key: string, ask: () => Promise<Served>): Promise<Served> {

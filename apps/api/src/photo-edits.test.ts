@@ -9,7 +9,8 @@ import sharp from "sharp"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
 import { dropMedia } from "./doom/media.js"
-import { photoService } from "./photo/photo-service.js"
+import { PhotoBench } from "./photo/photo-bench.js"
+import { photoService, type Served } from "./photo/photo-service.js"
 import { type Answer, type Person, type SharingStack, sharingStack } from "./testing/sharing-stack.js"
 
 const haze = readFileSync(new URL("./photo/testing/haze.png", import.meta.url))
@@ -201,5 +202,55 @@ describe("the route a tab edits a photo with", () => {
     await stack.post(deckRoutes.photo.path, { deck, sha256: original, recipe }, owner)
     await dropMedia(stack.deck, deck as DeckId, [original as StoredPicture], owner.email)
     expect(await bytesOf(original)).toBeDefined()
+  }, 60_000)
+})
+
+describe("a photo service that answers late", () => {
+  async function late() {
+    const { owner, deck, original } = await opened()
+    const answers: ((served: Served) => void)[] = []
+    const slow = () => new Promise<Served>((resolve) => answers.push(resolve))
+    const bench = new PhotoBench({ cutOut: slow, erase: slow })
+    const visit = { db: stack.deck, email: owner.email, store: stack.store, stores: Number.POSITIVE_INFINITY }
+    const cut = (x: number, ms: number) =>
+      bench.bake(
+        visit,
+        {
+          deck: deck as DeckId,
+          sha256: original as StoredPicture,
+          recipe: { cutOut: { box: { x: x / 100, y: 0, w: 0.5, h: 0.5 } } },
+        },
+        ms,
+      )
+    return { answers, cut }
+  }
+
+  it("tells the next call why the photo failed, then asks the service again", async () => {
+    const { answers, cut } = await late()
+    const first = cut(0, 500)
+    await expect.poll(() => answers.length).toBe(1)
+    expect(await first).toMatchObject({ ok: false, refusal: "waiting" })
+    answers[0]!({ ok: false, refusal: "subject" })
+    expect(await cut(0, 5_000)).toMatchObject({ ok: false, refusal: "subject" })
+    expect(answers).toHaveLength(1)
+    const again = cut(0, 5_000)
+    await expect.poll(() => answers.length).toBe(2)
+    answers[1]!({ ok: false, refusal: "busy" })
+    expect(await again).toMatchObject({ ok: false, refusal: "busy" })
+    const retried = cut(0, 5_000)
+    await expect.poll(() => answers.length).toBe(3)
+    answers[2]!({ ok: false, refusal: "service" })
+    expect(await retried).toMatchObject({ ok: false, refusal: "service" })
+  }, 60_000)
+
+  it("answers busy past eight photos at the service at once", async () => {
+    const { answers, cut } = await late()
+    for (let x = 0; x < 8; x += 1) {
+      const asked = cut(x, 500)
+      await expect.poll(() => answers.length).toBe(x + 1)
+      expect(await asked).toMatchObject({ refusal: "waiting" })
+    }
+    expect(await cut(9, 1_000)).toMatchObject({ ok: false, refusal: "busy" })
+    expect(answers).toHaveLength(8)
   }, 60_000)
 })
