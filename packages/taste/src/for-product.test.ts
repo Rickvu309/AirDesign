@@ -11,6 +11,8 @@ it("keeps what both products read and only the passage for the one asked", () =>
 
 it("keeps each one-product guide to the product that names it", () => {
   expect([readBy("new-page", "page"), readBy("new-page", "deck")]).toEqual([true, false])
+  expect([readBy("ad", "page"), readBy("ad", "deck")]).toEqual([true, false])
+  expect([readBy("new-ad", "page"), readBy("new-ad", "deck")]).toEqual([true, false])
   expect([readBy("new-deck", "page"), readBy("new-deck", "deck")]).toEqual([false, true])
   expect([readBy("look", "page"), readBy("look", "deck")]).toEqual([true, true])
 })

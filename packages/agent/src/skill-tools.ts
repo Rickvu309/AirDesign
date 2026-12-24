@@ -3,7 +3,7 @@ import { guide, guides, offeredStyles, quote, styleText } from "@airdesign/taste
 
 import { answered, refused, type Answer } from "./answer.js"
 import type { DeckHost } from "./deck-host.js"
-import { adminGuide, carriedGuides, carriedNote, carriedPages, openFileNotes } from "./instructions.js"
+import { adminGuide, bundledGuides, bundledNote, bundledPages, openFileNotes } from "./instructions.js"
 import { offeredStyle, retiredNote } from "./style-choice.js"
 
 function readOptionalName(
@@ -46,7 +46,7 @@ function skillIndex(product: Product) {
   return { markdown, skills: entries }
 }
 
-const carries = (product: Product, name: string) => (carriedGuides[product] as readonly string[]).includes(name)
+const bundles = (product: Product, name: string) => (bundledGuides[product] as readonly string[]).includes(name)
 
 function productIn(name: string): readonly [string, Product] {
   const said = products.find((product) => name.startsWith(`${product}/`))
@@ -74,11 +74,11 @@ export function readSkillTool(raw: unknown, guided: boolean, admin = false): Ans
     const note = `No skill named ${quote(parsed.name)}. Available skills: ${available.join(", ")}.`
     return refused("field", { field: "name", available, note })
   }
-  if (!guided && carries(product, found.name)) {
-    return answered(`Skill ${found.name}. ${carriedNote(product)}`, {
+  if (!guided && bundles(product, found.name)) {
+    return answered(`Skill ${found.name}. ${bundledNote(product)}`, {
       ok: true,
       name: found.name,
-      text: carriedPages(product),
+      text: bundledPages(product),
     })
   }
   return answered(`Skill ${found.name}.`, { ok: true, name: found.name, text: found.markdown })

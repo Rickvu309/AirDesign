@@ -16,5 +16,5 @@
     "title-length",
     "titles-tell-the-story"
   ],
-  "page": ["new-page", "no-slide-furniture", "one-message", "page-edge", "real-size", "three-levels"]
+  "page": ["ad", "new-ad", "new-page", "no-slide-furniture", "one-message", "page-edge", "real-size", "three-levels"]
 }

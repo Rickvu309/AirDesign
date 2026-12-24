@@ -263,7 +263,16 @@ describe("guides that differ by product", () => {
     const named = (product: Product) => guides(product).map(({ name }) => name)
     const [deck, page] = [named("deck"), named("page")]
     expect(page.filter((name) => !deck.includes(name)).sort()).toEqual(
-      ["new-page", "no-slide-furniture", "one-message", "page-edge", "real-size", "three-levels"].sort(),
+      [
+        "ad",
+        "new-ad",
+        "new-page",
+        "no-slide-furniture",
+        "one-message",
+        "page-edge",
+        "real-size",
+        "three-levels",
+      ].sort(),
     )
     expect(deck.filter((name) => !page.includes(name)).sort()).toEqual(
       [

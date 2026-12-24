@@ -3,7 +3,7 @@ import { guide, guides, offeredStyles, productFormats, style, styleText } from "
 import { describe, expect, it } from "vitest"
 
 import { callTool, type DeckHost, type Session } from "./index.js"
-import { adminGuide, carriedGuides, carriedNote, carriedPages, openFileNotes } from "./instructions.js"
+import { adminGuide, bundledGuides, bundledNote, bundledPages, openFileNotes } from "./instructions.js"
 import { getStyleTool, readSkillTool } from "./skill-tools.js"
 import { agent } from "./testing/kit-copy.js"
 import { memoryDecks, started } from "./testing/memory-decks.js"
@@ -223,12 +223,12 @@ describe("airdesign_read_skill and airdesign_get_style", () => {
   })
 
   it.each(products)("hands an agent on a %s every guide it needs when it reads one, else one", (on) => {
-    for (const name of carriedGuides[on]) {
+    for (const name of bundledGuides[on]) {
       expect(readSkillTool({ name: `${on}/${name}` }, false).fields).toEqual({
         ok: true,
         name,
-        text: carriedPages(on),
-        note: `Skill ${name}. ${carriedNote(on)}`,
+        text: bundledPages(on),
+        note: `Skill ${name}. ${bundledNote(on)}`,
       })
     }
     expect(readSkillTool({ name: `${on}/compose` }, false).fields).toMatchObject({
@@ -248,15 +248,18 @@ describe("airdesign_read_skill and airdesign_get_style", () => {
     const listed = (await read()).skills?.map(({ name }) => name)
     expect(listed).toContain("new-deck")
     expect(listed).not.toContain("new-page")
-    expect((await read("air-mode")).text).toBe(carriedPages("deck"))
+    expect((await read("air-mode")).text).toBe(bundledPages("deck"))
     expect((await read("action-title")).text).toBe(guide("action-title", "deck")!.markdown)
     expect((await read("compose")).text).toBe(guide("compose", "deck")!.markdown)
     expect((await read("deck/compose")).text).toBe(guide("compose", "deck")!.markdown)
     expect((await read("page/compose")).text).toBe(guide("compose", "page")!.markdown)
-    expect((await read("new-page")).text).toBe(carriedPages("page"))
-    expect((await read("page/air-mode")).text).toBe(carriedPages("page"))
+    expect((await read("new-page")).text).toBe(bundledPages("page"))
+    expect((await read("page/air-mode")).text).toBe(bundledPages("page"))
     expect((await read("real-size")).text).toBe(guide("real-size", "page")!.markdown)
-    const sent = expect.stringContaining("read `new-page` with airdesign_read_skill before you design")
+    for (const name of ["new-ad", "ad"]) expect((await read(name)).text).toBe(guide(name, "page")!.markdown)
+    const sent = expect.stringMatching(
+      /read `new-page` with airdesign_read_skill before you design.*For an ad, read `new-ad` as well/,
+    )
     expect((await call("execute", { deck, script: "get()" })).fields).toMatchObject({
       result: { product: "page", note: sent },
     })
@@ -285,6 +288,11 @@ describe("airdesign_read_skill and airdesign_get_style", () => {
       expect(await noteOf("air-mode", false, missing)).toBe(await noteOf("air-mode", false, decks))
     },
   )
+
+  it("sends an outside agent beside an open page to new-ad for an ad, and an outside bundle keeps to four guides", () => {
+    expect(openFileNotes.page[0]).toContain("read `new-page` instead, and `new-ad` as well for an ad")
+    expect(bundledGuides.page).toEqual(["air-mode", "new-page", "execute", "look"])
+  })
 
   it("finds a page's guides in a page and a deck's in a deck, each by a name that opens it", async () => {
     const guidesFound = async (size: { readonly w: number; readonly h: number } | undefined, query: string) => {

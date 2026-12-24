@@ -17,7 +17,7 @@ const playbooks = {
     "restyle",
     "review-deck",
   ],
-  page: ["add-exhibit", "edit-slides", "new-page", "restyle", "review-deck"],
+  page: ["add-exhibit", "edit-slides", "new-ad", "new-page", "restyle", "review-deck"],
 }
 
 describe.each(products)("guide links on a %s", (product) => {
@@ -95,10 +95,12 @@ describe.each(products)("guide links on a %s", (product) => {
   })
 })
 
-it("sends a poster, a menu and a post to new-page, and never names new-deck to a page", () => {
+it("sends an ad to new-ad and a menu to new-page, and never names new-deck to a page", () => {
   const page = guides("page")
   const air = page.find(({ name }) => name === "air-mode")!.markdown
-  expect(air).toContain("A poster, flyer, one-pager, spec sheet, menu or social post, new or to rework → `new-page`.")
+  expect(air).toContain(
+    "An ad, or anything that sells a product, a shop, an offer, an event or a service → `new-ad`. A flyer with much to read, one-pager, spec sheet, menu, notice or any other page, new or to rework → `new-page`.",
+  )
   expect(page.filter(({ markdown }) => markdown.includes("new-deck")).map(({ name }) => name)).toEqual([])
 })
 
@@ -106,10 +108,10 @@ it("says nothing of pages to a deck", () => {
   const deck = guides("deck")
   const own = new Set(deck.map(({ name }) => name))
   const pageOnly = guides("page").flatMap(({ name }) => (own.has(name) ? [] : [name]))
-  expect(pageOnly).toContain("new-page")
+  expect(pageOnly).toEqual(expect.arrayContaining(["ad", "new-ad", "new-page"]))
   for (const { name, markdown } of deck)
     expect(
-      pageOnly.filter((each) => markdown.includes(each)),
+      pageOnly.filter((each) => new RegExp(`(?<![\\w-])${each}(?![\\w-])`).test(markdown)),
       name,
     ).toEqual([])
   expect(deck.find(({ name }) => name === "air-mode")!.markdown).not.toMatch(/poster|flyer|social post/i)
