@@ -33,13 +33,13 @@ import {
   editDoom,
   landedAt,
   lastAgentRead,
-  listDoom,
   openDoom,
   rememberAgentRead,
   runDoom,
   runPositions,
   writersAt,
 } from "./doom-deck.js"
+import { listDoom } from "./deck-pages.js"
 import { runUndoRevs, withDoomWrite } from "./doom-write.js"
 import { accountLimitsOf, type AccountLimits } from "../platform/account-limits.js"
 import { roomForCopies, roomForDeck } from "./account-room.js"

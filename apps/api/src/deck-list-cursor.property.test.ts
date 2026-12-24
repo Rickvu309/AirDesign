@@ -2,7 +2,7 @@ import { deckRoutes } from "@airdesign/catalog"
 import fc from "fast-check"
 import { afterAll, beforeAll, expect, it } from "vitest"
 
-import { listDoom } from "./doom/doom-deck.js"
+import { listDoom } from "./doom/deck-pages.js"
 import { type SharingStack, sharingStack } from "./testing/sharing-stack.js"
 
 type Between = { readonly kind: "edit" | "trash" | "delete" | "create"; readonly pick: number }
