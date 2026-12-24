@@ -56,7 +56,7 @@ export function AdminView({
       navigate={navigate}
     >
       {page.view === "overview" ? (
-        <AdminOverviewView data={overview} hideTeam={hideTeam} onHideTeam={onHideTeam} />
+        <AdminOverviewView data={overview} hideTeam={hideTeam} onHideTeam={onHideTeam} navigate={navigate} />
       ) : page.view === "people" ? (
         page.people === "loading" ? (
           <Waiting />

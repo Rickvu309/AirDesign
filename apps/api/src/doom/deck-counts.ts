@@ -8,7 +8,7 @@ export type DeckTotals = {
   readonly slides: number
   readonly edited: Date | null
 }
-export type OwnerWeek = { readonly owner: string; readonly week: number }
+export type OwnerDay = { readonly owner: string; readonly day: string }
 export type EditDay = { readonly day: string; readonly agent: string | null; readonly count: number }
 export type DeckDay = { readonly day: string; readonly count: number }
 
@@ -25,11 +25,11 @@ export async function deckTotals(db: Sql, monday: Date, owner?: string): Promise
   return found.rows
 }
 
-export async function ownerWeeks(db: Sql, first: Date): Promise<OwnerWeek[]> {
-  const found = await db.query<OwnerWeek>(
-    `select d.owner, floor(extract(epoch from e.landed - $1::timestamptz) / 604800)::int as week
+export async function ownerDays(db: Sql, first: Date): Promise<OwnerDay[]> {
+  const found = await db.query<OwnerDay>(
+    `select distinct d.owner, to_char(e.landed at time zone 'UTC', 'YYYY-MM-DD') as day
      from deck.doom_edit e join deck.doom d on d.id = e.deck
-     where e.landed >= $1 group by 1, 2`,
+     where e.landed >= $1`,
     [first],
   )
   return found.rows
