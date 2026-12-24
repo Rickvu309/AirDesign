@@ -16,9 +16,9 @@ What each agent host gives the model from one MCP tool answer, measured with `to
 
 It runs as a Cloudflare Worker with no sign-in and holds nothing of AirDesign's. The `KEY` secret is part of its address, and any other address answers 404.
 
-1. From `tooling/deploy`, run `wrangler deploy --config view-probe.wrangler.jsonc`, then `wrangler secret put KEY --config view-probe.wrangler.jsonc` with a random value.
+1. Write `KEY=<random value>` to a file outside the repository. From `apps/web`, run `pnpm exec wrangler deploy --config ../../tooling/deploy/view-probe.wrangler.jsonc --secrets-file <that file>`.
 2. Add `https://<worker address>/<KEY>/mcp` to the chat app as a custom connector with no sign-in.
-3. In a new chat, send "Run the AirDesign view probe" and follow the view. When it says everything is saved, reload the page.
-4. Open the same chat in the desktop app and on a phone.
-5. Read `https://<worker address>/<KEY>/results`. A visit's `spoken` words that a `heard` entry of the same run repeats are the ones that reached the model.
+3. In a new chat, send "Run the AirDesign view probe" and tap through the view. When it says everything measured so far is saved, reload the page and wait for it to say so again.
+4. Repeat step 3 in the desktop app and on a phone, each in a new chat. A reopened chat cannot show streamed input.
+5. Wait a minute, because the store can lag, then read `https://<worker address>/<KEY>/results`. A visit's `spoken` words that a `heard` entry of the same run repeats are the ones that reached the model.
 6. Delete the Worker and its KV namespace.

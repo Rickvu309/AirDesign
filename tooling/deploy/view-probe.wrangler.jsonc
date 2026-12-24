@@ -3,7 +3,9 @@
   "main": "view-probe.mjs",
   "compatibility_date": "2026-11-09",
   "workers_dev": true,
-  "keep_names": false,
+  "no_bundle": true,
+  "find_additional_modules": true,
+  "rules": [{ "type": "ESModule", "globs": ["view-probe-page.mjs"] }],
   "secrets": {
     "required": ["KEY"],
   },

@@ -1,12 +1,12 @@
 export function measureView({ save, holds, sizes, heights, settle, patience }) {
   const words = {
-    start: "Measuring this chat app. This takes about two minutes. You can tap the button right away.",
+    start: "Measuring this chat app. This takes about two minutes, and you can tap the button meanwhile.",
     open: "Open the larger view",
     send: "Send the test message",
     asked: "What happened to the message?",
-    done: "Thank you. Leave this open until it says everything is saved.",
+    done: "Thank you. Leave this open until it says it is saved.",
     saving: "Measuring and saving…",
-    saved: "Everything is saved.",
+    saved: "Everything measured so far is saved.",
     unsaved: "The results could not be saved. Copy them and send them to whoever asked you to run this.",
     copy: "Copy results",
     copied: "Copied",
@@ -32,6 +32,7 @@ export function measureView({ save, holds, sizes, heights, settle, patience }) {
     openaiGlobals: Object.keys(window.openai ?? {}),
     partials: { count: 0 },
     contextChanges: [],
+    otherContextChanges: 0,
     heard: [],
     holds: {},
     sizes: {},
@@ -68,6 +69,13 @@ export function measureView({ save, holds, sizes, heights, settle, patience }) {
     return height
   }
   const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+  const resized = async () => {
+    for (let tries = 0; tries < 8; tries += 1) {
+      const before = innerHeight
+      await pause(settle)
+      if (innerHeight === before) return
+    }
+  }
 
   const kept = (read) => {
     try {
@@ -92,10 +100,12 @@ export function measureView({ save, holds, sizes, heights, settle, patience }) {
   }
 
   const saveByFetch = () =>
-    fetch(save, { method: "POST", headers: { "content-type": "text/plain" }, body: JSON.stringify(visit) }).then(
-      (answer) => (answer.ok ? "saved" : `status ${String(answer.status)}`),
-      String,
-    )
+    fetch(save, {
+      method: "POST",
+      headers: { "content-type": "text/plain" },
+      body: JSON.stringify(visit),
+      signal: AbortSignal.timeout(patience),
+    }).then((answer) => (answer.ok ? "saved" : `status ${String(answer.status)}`), String)
   const saveByTool = async () => {
     const { result, error } = await callTool("view_probe_save", { visit })
     return result !== undefined && result.isError !== true ? "saved" : JSON.stringify(error ?? result)
@@ -110,7 +120,7 @@ export function measureView({ save, holds, sizes, heights, settle, patience }) {
       if (byFetch !== "saved") {
         const byTool = await saveByTool()
         visit.savedBy.tool = byTool
-        if (byTool !== "saved") return false
+        if (byTool !== "saved" && !unsaved) return false
       }
       await pause(settle * 2)
     }
@@ -118,13 +128,19 @@ export function measureView({ save, holds, sizes, heights, settle, patience }) {
   }
   const note = (fields = {}) => {
     Object.assign(visit, fields)
+    results.value = JSON.stringify(visit)
     unsaved = true
     saving ??= keepSaving().then((worked) => {
       saving = undefined
-      return worked
+      if (visit.finished === undefined) return
+      status.textContent = worked ? words.saved : words.unsaved
+      fit()
     })
     return saving
   }
+  window.addEventListener("pagehide", () => {
+    if (unsaved || saving !== undefined) navigator.sendBeacon(save, JSON.stringify(visit))
+  })
 
   const button = (label, press, className = "") => {
     const made = element("button", { type: "button", textContent: label, className })
@@ -132,7 +148,6 @@ export function measureView({ save, holds, sizes, heights, settle, patience }) {
     return made
   }
   const showResults = () => {
-    results.value = JSON.stringify(visit)
     const copied = element("span", { role: "status" })
     const copy = button(words.copy, async () => {
       const written = await Promise.resolve()
@@ -165,8 +180,8 @@ export function measureView({ save, holds, sizes, heights, settle, patience }) {
       content: [{ type: "text", text: `The word in the view's text is ${spoken.content}.` }],
       structuredContent: { structured_word: spoken.structured },
     }
-    visit.modelContext = await ask("ui/update-model-context", shared, 3000)
-    void note()
+    const sharing = ask("ui/update-model-context", shared).then((answer) => note({ modelContext: answer }))
+    await Promise.race([sharing, pause(settle * 5)])
     const run = visit.run ?? "unknown"
     const text = `This is the AirDesign view probe, run ${run}. The view has shared two words with you beside this message. If this chat has a way to read what a view shares, use it first. Then call view_probe_heard with run "${run}", message_word "${spoken.message}", and the content_word and structured_word the view shared. Leave out any word you cannot see. Do not guess.`
     const said = { role: "user", content: [{ type: "text", text }] }
@@ -181,7 +196,7 @@ export function measureView({ save, holds, sizes, heights, settle, patience }) {
     offerMessage()
     const answer = await ask("ui/request-display-mode", { mode: "fullscreen" })
     large = answer.result?.mode === "fullscreen"
-    await pause(settle)
+    await resized()
     void note({ larger: { ...answer, width: innerWidth, height: innerHeight } })
   }
   const offerLarger = () =>
@@ -214,7 +229,9 @@ export function measureView({ save, holds, sizes, heights, settle, patience }) {
     },
     "ui/notifications/host-context-changed": (change) => {
       if (change?.theme !== undefined) document.documentElement.style.colorScheme = change.theme
-      if (visit.contextChanges.length < 40)
+      if (change?.displayMode !== undefined) large = change.displayMode === "fullscreen"
+      if (change?.displayMode === undefined && change?.containerDimensions === undefined) visit.otherContextChanges += 1
+      else if (visit.contextChanges.length < 40)
         visit.contextChanges.push({ at: since(), ...withoutLook(change), width: innerWidth, height: innerHeight })
       void note()
     },
@@ -239,27 +256,40 @@ export function measureView({ save, holds, sizes, heights, settle, patience }) {
       if (large) break
       spacer.style.height = `${String(height)}px`
       post({ method: "ui/notifications/size-changed", params: { width: innerWidth, height } })
-      await pause(settle)
+      await resized()
       if (!large) visit.heights[height] = innerHeight
     }
     spacer.style.height = "0"
     const asked = fit()
-    await pause(settle)
+    await resized()
     if (!large) visit.heights.fitted = { asked, given: innerHeight }
   }
-  const measureHolds = () =>
-    Promise.all(
+  const received = ({ ms, result, error }) => ({
+    ms,
+    error,
+    failed: result?.isError,
+    fields: Object.keys(result ?? {}),
+    text: JSON.stringify(result?.content ?? null).slice(0, 200),
+  })
+  const measureHolds = () => {
+    let queued = 0
+    return Promise.all(
       holds.map(async (seconds) => {
-        const { ms, result, error } = await callTool("view_probe_hold", { seconds }, seconds * 1000 + patience)
-        const { arrived, finished } = result?.structuredContent ?? {}
-        visit.holds[seconds] = { ms, arrived, finished, error, failed: result?.isError, hidden: document.hidden }
+        queued += seconds * 1000
+        const answer = await callTool("view_probe_hold", { seconds }, queued + patience)
+        const { arrived, finished } = answer.result?.structuredContent ?? {}
+        visit.holds[seconds] = { ...received(answer), arrived, finished, hidden: document.hidden }
         void note()
       }),
     )
+  }
   const measureSizes = async () => {
     for (const characters of sizes) {
-      const { ms, result, error } = await callTool("view_probe_size", { characters })
-      visit.sizes[characters] = { ms, received: result?.structuredContent?.filler?.length ?? null, error }
+      const answer = await callTool("view_probe_size", { characters })
+      visit.sizes[characters] = {
+        ...received(answer),
+        characters: answer.result?.structuredContent?.filler?.length ?? null,
+      }
       void note()
     }
   }
@@ -269,6 +299,7 @@ export function measureView({ save, holds, sizes, heights, settle, patience }) {
       .then(() => "allowed", String)
 
   const measure = async () => {
+    remember()
     void note()
     const opened = await ask("ui/initialize", {
       protocolVersion: "2026-01-26",
@@ -280,17 +311,17 @@ export function measureView({ save, holds, sizes, heights, settle, patience }) {
     Object.assign(visit, { host, hostContext: withoutLook(hostContext), hostError: opened.error, connected: since() })
     post({ method: "ui/notifications/initialized", params: {} })
     large = hostContext?.displayMode === "fullscreen"
-    if (large) offerMessage()
-    else offerLarger()
     visit.webAssembly = await allowed(() =>
       WebAssembly.instantiate(new Uint8Array([0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00])),
     )
-    void note()
     if (!large) await measureHeights()
+    if (large) offerMessage()
+    else offerLarger()
+    fit()
     void note()
-    await Promise.all([measureHolds(), measureSizes()])
-    const worked = await note({ finished: since() })
-    status.textContent = worked ? words.saved : words.unsaved
+    await measureSizes()
+    await measureHolds()
+    void note({ finished: since() })
     showResults()
   }
   void measure()

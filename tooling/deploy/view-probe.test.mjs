@@ -27,7 +27,7 @@ function probe() {
 }
 
 const worker = readFileSync(new URL("view-probe.wrangler.jsonc", import.meta.url), "utf8")
-same("the bundler adds no name helper, which the page would not have", worker.includes('"keep_names": false'), true)
+same("the page's source ships as written, with no bundler changing it", worker.includes('"no_bundle": true'), true)
 
 const status = async (send, url, init) => (await send(url, init)).status
 
@@ -76,10 +76,19 @@ const until = async (what, ready) => {
   }
 }
 
-async function chat({ reachable = true, silent = [] } = {}) {
-  const served = probe()
+async function chat({
+  served = probe(),
+  reachable = true,
+  silent = [],
+  changes = [],
+  strips = false,
+  contextDelay = 0,
+  kept,
+  copies = true,
+} = {}) {
   const started = await served.rpc("tools/call", { name: "view_probe_start", arguments: { story: "Once" } })
   const asked = []
+  const copied = []
   const answers = {
     "ui/initialize": () => ({
       hostInfo: { name: "stand-in" },
@@ -87,28 +96,46 @@ async function chat({ reachable = true, silent = [] } = {}) {
       hostContext: { displayMode: "inline", styles: { variables: { "--a": "b" } } },
     }),
     "ui/request-display-mode": () => ({ mode: "fullscreen" }),
-    "ui/update-model-context": () => ({}),
-    "ui/message": () => ({}),
-    "tools/call": (params) => served.rpc("tools/call", params),
+    "ui/update-model-context": () => pause(contextDelay, {}),
+    "ui/message": () => ({ sent: true }),
+    "tools/call": async (params) => {
+      const { structuredContent, ...result } = await served.rpc("tools/call", params)
+      return strips ? result : { ...result, structuredContent }
+    },
   }
-  const page = viewPage(`${home}/save`, { holds: [0.01], sizes: [50], heights: [200], settle: 1, patience: 50 })
+  const page = viewPage(`${home}/save`, { holds: [0.01, 0.02], sizes: [50], heights: [200], settle: 1, patience: 200 })
   const { window } = new JSDOM(page, {
     url: "https://view.test/",
     runScripts: "dangerously",
     beforeParse(view) {
       const tell = (message) =>
         view.dispatchEvent(new view.MessageEvent("message", { source: view, data: { jsonrpc: "2.0", ...message } }))
-      view.fetch = (url, init) => (reachable ? served.send(url, init) : Promise.reject(new TypeError("blocked")))
+      if (kept !== undefined) view.localStorage.setItem("airdesign-view-probe", kept)
+      view.fetch = (url, init) => {
+        if (reachable === "hangs")
+          return new Promise((_resolve, reject) =>
+            init.signal.addEventListener("abort", () => reject(new Error("timed out"))),
+          )
+        return reachable ? served.send(url, { ...init, signal: undefined }) : Promise.reject(new TypeError("blocked"))
+      }
+      view.AbortSignal.timeout ??= (ms) => AbortSignal.timeout(ms)
+      view.navigator.sendBeacon = (url, body) => void served.send(url, { method: "POST", body })
+      Object.defineProperty(view.navigator, "clipboard", {
+        value: { writeText: async (text) => (copies ? void copied.push(text) : Promise.reject(new Error("denied"))) },
+      })
       view.crypto.randomUUID ??= () => crypto.randomUUID()
-      view.WebAssembly ??= WebAssembly
+      view.WebAssembly = { instantiate: async (bytes) => WebAssembly.instantiate(Uint8Array.from(bytes)) }
       view.postMessage = (message) => {
         asked.push(message)
+        if (message.method === "ui/notifications/size-changed") view.innerHeight = Math.min(message.params.height, 150)
+        if (message.method === "ui/request-display-mode") Object.assign(view, { innerWidth: 700, innerHeight: 900 })
         if (silent.includes(message.method)) return
         queueMicrotask(async () => {
           if (message.method === "ui/notifications/initialized") {
             tell({ method: "ui/notifications/tool-input-partial", params: { arguments: { story: "On" } } })
             tell({ method: "ui/notifications/tool-input", params: { arguments: { story: "Once" } } })
             tell({ method: "ui/notifications/tool-result", params: { content: started.content } })
+            for (const params of changes) tell({ method: "ui/notifications/host-context-changed", params })
           }
           const answer = answers[message.method]
           if (answer !== undefined) tell({ id: message.id, result: await answer(message.params) })
@@ -117,77 +144,126 @@ async function chat({ reachable = true, silent = [] } = {}) {
     },
   })
   const { document } = window
+  const labelled = (label) => [...document.querySelectorAll("button")].find((each) => each.textContent === label)
   const press = async (label) => {
-    const find = () => [...document.querySelectorAll("button")].find((each) => each.textContent === label)
-    await until(label, find)
-    find().click()
+    await until(label, () => labelled(label))
+    labelled(label).click()
   }
-  const finished = async () => {
-    await until("the end", () => document.querySelector("textarea") !== null)
-    return JSON.parse(document.querySelector("textarea").value)
+  const says = (words) => until(words, () => document.querySelector("#root > p").textContent.includes(words))
+  const shown = () => JSON.parse(document.querySelector("textarea").value)
+  const visitWhere = async (what, ready) => {
+    let found
+    await until(what, async () => {
+      found = (await served.results()).visits.at(-1)
+      return found !== undefined && ready(found)
+    })
+    return found
   }
   return {
-    ...served,
-    asked,
-    document,
-    press,
-    finished,
+    ...{ ...served, asked, copied, press, says, shown, visitWhere, window },
     run: started.structuredContent.run,
     close: () => window.close(),
   }
 }
 
-const whole = await chat()
+const whole = await chat({ changes: [{ safeAreaInsets: { top: 1 } }, { containerDimensions: { width: 700 } }] })
 await whole.press("Open the larger view")
 await whole.press("Send the test message")
 await whole.press("It asked me first")
-await whole.finished()
-const { visits } = await whole.results()
-const [visit] = visits
-same("one mount keeps one visit", visits.length, 1)
+await whole.says("saved")
+const visit = await whole.visitWhere("every answer", (each) => each.messageOutcome && each.message && each.finished)
+same("one mount keeps one visit", (await whole.results()).visits.length, 1)
 same("the visit names its run", visit.run, whole.run)
 same("it says which part of the result carried the run", visit.toolResult.runIn, { content: whole.run })
 same("it counts the partial inputs", visit.partials.count, 1)
 same("it times the held call", visit.holds["0.01"].finished >= visit.holds["0.01"].arrived, true)
-same("it reads how much of an answer arrived", visit.sizes["50"].received, 50)
+same("it reads how much of an answer arrived", visit.sizes["50"].characters, 50)
 same("it says WebAssembly ran", visit.webAssembly, "allowed")
-same("it keeps the larger view's answer", visit.larger.result, { mode: "fullscreen" })
+same("it reads the height the chat gave, not the one it asked for", visit.heights["200"], 150)
+same(
+  "it reads the larger size",
+  [visit.larger.result.mode, visit.larger.width, visit.larger.height],
+  ["fullscreen", 700, 900],
+)
 same("it keeps what the person saw", visit.messageOutcome, "asked")
-const spoken = whole.asked.find((message) => message.method === "ui/message").params.content[0].text
+same("it keeps the chat's answer to the message", visit.message.result, { sent: true })
+same("it keeps the chat's answer to the shared words", visit.modelContext.result, {})
+same("it keeps a change of size and counts the rest", [visit.contextChanges.length, visit.otherContextChanges], [1, 1])
+const asks = (method) => whole.asked.find((message) => message.method === method).params
+const { text } = asks("ui/message").content[0]
 same(
   "the message holds its own word and not the shared ones",
-  [
-    spoken.includes(visit.spoken.message),
-    spoken.includes(visit.spoken.content),
-    spoken.includes(visit.spoken.structured),
-  ],
+  [visit.spoken.message, visit.spoken.content, visit.spoken.structured].map((word) => text.includes(word)),
   [true, false, false],
 )
+const shared = asks("ui/update-model-context")
+same(
+  "each shared word travels in its own part",
+  [shared.content[0].text.includes(visit.spoken.content), shared.structuredContent.structured_word],
+  [true, visit.spoken.structured],
+)
+await whole.press("Copy results")
+await until("the copy", () => whole.copied.length === 1)
+same("Copy gives the answers made after measuring", JSON.parse(whole.copied[0]).messageOutcome, "asked")
 await whole.rpc("tools/call", {
   name: "view_probe_heard",
   arguments: { run: whole.run, message_word: visit.spoken.message },
 })
 const [heard] = (await whole.results()).heard
 same("the model's answer is kept beside it", [heard.run, heard.message_word], [whole.run, visit.spoken.message])
+
+const kept = whole.window.localStorage.getItem("airdesign-view-probe")
+same("the view leaves its name in storage", kept, `${whole.run} ${visit.visit}`)
+const reloaded = await chat({ served: whole, kept })
+const again = await reloaded.visitWhere("the reload", (each) => each.visit !== visit.visit)
+same("a reload is a second visit that found the first", again.survived.localStorage.value, kept)
+reloaded.close()
 whole.close()
 
 const walled = await chat({ reachable: false })
-await walled.finished()
-const [carried] = (await walled.results()).visits
+const carried = await walled.visitWhere("a visit", (each) => each.finished)
 same("a view that cannot reach the probe saves through the chat", carried.savedBy.fetch, "TypeError: blocked")
 walled.close()
 
+const hanging = await chat({ reachable: "hangs" })
+await hanging.visitWhere("a visit saved through the chat while the direct save hangs", (each) => each.finished)
+hanging.close()
+
 const deaf = await chat({ silent: ["ui/initialize", "tools/call"] })
-const unanswered = await deaf.finished()
+const unanswered = await deaf.visitWhere("a visit in a chat that never answers", (each) => each.finished)
 same("a chat that never answers still ends", unanswered.holds["0.01"].error, "no answer")
-same("and its visit is kept", (await deaf.results()).visits.length, 1)
 deaf.close()
 
-const cut = await chat({ reachable: false, silent: ["tools/call"] })
-await cut.finished()
+const stripped = await chat({ strips: true })
+const bare = await stripped.visitWhere("a visit without structured answers", (each) => each.finished)
 same(
-  "with no way to save, the person is told to copy",
-  cut.document.querySelector("#root > p").textContent.includes("Copy them"),
-  true,
+  "an answer that lost its structured part is not read as a size limit",
+  [bare.sizes["50"].characters, bare.sizes["50"].fields.includes("structuredContent"), bare.sizes["50"].error],
+  [null, false, undefined],
 )
+stripped.close()
+
+const slow = await chat({ contextDelay: 40 })
+await slow.press("Open the larger view")
+await slow.press("Send the test message")
+await slow.visitWhere("a late answer to the shared words", (each) => each.modelContext?.result !== undefined)
+slow.close()
+
+const cut = await chat({ reachable: false, silent: ["tools/call"], copies: false })
+await cut.says("Copy them")
+await cut.press("Open the larger view")
+await cut.press("Send the test message")
+await cut.press("Nothing happened")
+await cut.press("Copy results")
+await until("the refused copy", () => cut.shown().clipboard === "Error: denied")
+same("the shown results hold the latest answers", cut.shown().messageOutcome, "nothing")
 cut.close()
+
+const left = await chat()
+await left.press("Open the larger view")
+await left.press("Send the test message")
+await left.press("It was sent")
+left.window.dispatchEvent(new left.window.Event("pagehide"))
+left.window.fetch = () => new Promise(() => {})
+await left.visitWhere("the last tap of a closed view", (each) => each.messageOutcome === "sent")
+left.close()
