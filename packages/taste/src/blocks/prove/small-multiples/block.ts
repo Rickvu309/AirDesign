@@ -1,7 +1,7 @@
 import { advise, BlockPropertyError, names, type Series, series, text, keysOf, counts } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, gridFrame, noPadding, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
-import { niceTicks, type Ticks } from "../../../tree/index.js"
+import { niceTicks, tickKey, type Ticks } from "../../../tree/index.js"
 import {
   axisTicks,
   chartFrame,
@@ -220,7 +220,9 @@ export const smallMultiples = defineBlock({
             spacing: "inside-edge",
             emphasis: "muted",
             ticks: axisTicks(ticks).flatMap((tick, i) =>
-              tiers >= rules.crowded && i % 2 === 1 ? [] : [{ ...tick, text: `${tick.text}${suffix}` }],
+              tiers >= rules.crowded && i % 2 === 1
+                ? []
+                : [{ ...tick, text: `${tick.text}${suffix}`, key: `Row ${String(row + 1)}: ${tickKey(tick.at)}` }],
             ),
           }),
         ],

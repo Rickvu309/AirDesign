@@ -32,11 +32,10 @@ const acrossTicks = (cuts: readonly number[], closeCuts: number) => {
     if (at - kept.at(-1)! >= closeCuts && ticks.high - at >= closeCuts) kept.push(at)
   }
   kept.push(ticks.high)
-  return kept.map((at, index) => ({
-    at,
-    text: `${String(Math.round(at * fixedFacts.percentPerWhole))}%`,
-    name: `Across tick ${String(index + 1)}`,
-  }))
+  return kept.map((at, index) => {
+    const text = `${String(Math.round(at * fixedFacts.percentPerWhole))}%`
+    return { at, text, name: `Across tick ${String(index + 1)}`, key: text }
+  })
 }
 const advice = "Combine small groups or components as Other, or use stacked columns when only the shares matter."
 

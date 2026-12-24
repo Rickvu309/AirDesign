@@ -115,7 +115,7 @@ door:
     map-geography.ts:
       [MapBounds, MapRegion, radiansOfDegrees, ukMapAttribution, ukMapLicence, ukRegions, worldCountries]
     measure-property.ts: [Measure, measures]
-    nice-ticks.ts: [Ticks, niceTickStep, niceTicks]
+    nice-ticks.ts: [Ticks, niceTickStep, niceTicks, tickKey]
     number-property.ts: [number]
     number-units.ts: [joinNumberUnits]
     part-node.ts: [PartNode, asPart, keepNumberUnits, partNamesOf]

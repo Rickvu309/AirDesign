@@ -16,6 +16,7 @@ import {
   variablesOf,
 } from "../index.js"
 import { handEditItems } from "./hand-edit-fixtures.js"
+import { isRow, itemFields, itemWith, stringsIn } from "./item-values.js"
 import { sampleOf } from "./samples.js"
 
 const { theme } = styles[0]!
@@ -99,13 +100,6 @@ function refusedOr<T>(draw: () => T): T | undefined {
   }
 }
 
-const stringsIn = (value: unknown): readonly string[] =>
-  typeof value === "string"
-    ? [value]
-    : typeof value === "object" && value !== null
-      ? Object.values(value).flatMap(stringsIn)
-      : []
-
 type Change = {
   readonly change: string
   readonly base: readonly unknown[]
@@ -139,8 +133,6 @@ function changesOf(list: readonly unknown[], header: number): readonly (Move | R
     ...compoundRenames(list, header),
   ]
 }
-
-const isRow = (value: unknown): value is readonly unknown[] => Array.isArray(value)
 
 function tableRenames(list: readonly unknown[], header: number): readonly Rename[] {
   const [head, ...rows] = list
@@ -181,14 +173,6 @@ function tableRenames(list: readonly unknown[], header: number): readonly Rename
       .toReversed(),
   ]
 }
-
-function itemWith(item: unknown, field: string, value: unknown): unknown {
-  if (isRow(item)) return item.map((cell, at) => (String(at) === field ? value : cell))
-  return typeof item === "object" && item !== null ? { ...item, [field]: value } : value
-}
-
-const itemFields = (item: unknown): readonly (readonly [string, unknown])[] =>
-  typeof item === "object" && item !== null ? Object.entries(item) : [["", item]]
 
 function compoundRenames(list: readonly unknown[], header: number): readonly Rename[] {
   const items = list.slice(header)
@@ -245,6 +229,8 @@ function drawnOnceAlone(fold: doom.Doom, words: string, others: ReadonlySet<stri
   )
 }
 
+const drawnWhole = (fold: doom.Doom, words: string) => plain(textOf(holdersOf(fold, words)[0]!)!) === plain(words)
+
 export const typedWords = "Typed by hand"
 
 export function checkHandEdit(
@@ -287,7 +273,8 @@ export function checkHandEdit(
         words.trim() !== "" &&
         !others.has(words) &&
         drawnOnceAlone(before, words, others) &&
-        drawnOnceAlone(fresh, words, others),
+        drawnOnceAlone(fresh, words, others) &&
+        drawnWhole(before, words) === drawnWhole(fresh, words),
     )
   }
   for (const item of change.moved) {
