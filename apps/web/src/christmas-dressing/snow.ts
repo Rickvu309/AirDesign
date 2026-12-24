@@ -1,5 +1,5 @@
 import type { SnowyGround } from "@/christmas/season"
-import { approach } from "@/aira/aira-figure"
+import { approach } from "@/motion/springs"
 import { clamp, type Point } from "@/motion/motion"
 import { inks } from "./christmas-inks-art"
 

@@ -111,28 +111,3 @@ export function EditorIcon({
     />
   )
 }
-
-export function SparkIcon({ size = 14, className, tone }: { size?: number; className?: string; tone?: IconTone }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width={size}
-      height={size}
-      className={cn("shrink-0", tone && tones[tone], className)}
-      aria-hidden="true"
-    >
-      <path
-        d="M4.5 20.5 9.4 10.2M19.5 20.5 14.6 10.2"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        fill="currentColor"
-        d="M12 1.6c.43 2.37 1.63 3.57 4 4-2.37.43-3.57 1.63-4 4-.43-2.37-1.63-3.57-4-4 2.37-.43 3.57-1.63 4-4z"
-      />
-    </svg>
-  )
-}

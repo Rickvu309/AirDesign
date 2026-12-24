@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button"
-import { EditorIcon, SparkIcon } from "@/components/ui/editor-icons"
+import { AiraIcon } from "@/aira-body/aira-icon"
+import { EditorIcon } from "@/components/ui/editor-icons"
 
 export function PanelSwitch({
   active,
@@ -24,7 +25,7 @@ export function PanelSwitch({
         className="gap-1.5"
         {...(onPick === undefined ? {} : { onClick: () => onPick("agent") })}
       >
-        <SparkIcon size={14} tone={agent ? "accent" : "quiet"} />
+        <AiraIcon size={14} className={agent ? "text-primary" : "text-quiet"} oneColour={!agent} />
         Agent
       </Button>
       <Button

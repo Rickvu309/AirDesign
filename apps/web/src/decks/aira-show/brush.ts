@@ -1,9 +1,8 @@
+import { starPath } from "@/aira-body/shape"
 import type { Pose } from "./character"
 import { easeInOut, type Point } from "@/motion/motion"
 import type { FlyingLetter, Piece } from "./pieces"
 import { baseline, fontOf, type Glyph, type Pen, type Stage } from "./stage"
-
-const starPath = "M0-4c.43 2.37 1.63 3.57 4 4-2.37.43-3.57 1.63-4 4-.43-2.37-1.63-3.57-4-4 2.37-.43 3.57-1.63 4-4z"
 
 const arts = new Map<string, Path2D>()
 export function fillArt(pen: Pen, path: string) {

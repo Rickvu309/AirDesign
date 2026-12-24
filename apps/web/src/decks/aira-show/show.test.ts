@@ -3,12 +3,14 @@ import { homeCopy } from "@/copy/home-copy"
 import { productCopy } from "@/copy/product-copy"
 import { poseAt } from "./character"
 import { drawShow, showEnds } from "./show"
+import { createShowHands } from "./show-hands"
 import { buildStage, middle, type Pen } from "./stage"
 
 const inks = {
   paper: "paper",
   ink: "ink",
   blue: "blue",
+  hands: "hands",
   soft: "soft",
   crowd: "crowd",
   coral: "coral",
@@ -42,7 +44,7 @@ const stage = buildStage(recorder().pen, { font: "Inter", inks, floor: 556, home
 
 function wordsAt(time: number) {
   const { pen, words } = recorder()
-  drawShow(pen, stage, time)
+  drawShow(pen, stage, time, createShowHands())
   return words.toSorted().join("")
 }
 
@@ -82,4 +84,34 @@ it("starts Aira on the icon's own place", () => {
 
 it("draws every frame of the show", () => {
   for (let time = 0; time <= showEnds; time += 1 / 30) expect(() => wordsAt(time)).not.toThrow()
+})
+
+function handsPlayed(frames: number) {
+  const hands = createShowHands()
+  const { pen } = recorder()
+  const places: { x: number; y: number }[][] = []
+  pen.translate = (x, y) => places.at(-1)?.push({ x, y })
+  for (let frame = 0; frame <= showEnds * frames; frame++) {
+    const time = frame / frames
+    hands.follow(poseAt(stage, time), time)
+    places.push([])
+    hands.drawBehind(pen, "hands")
+    hands.drawInFront(pen, "hands")
+  }
+  return places
+}
+
+it("keeps two hands within reach of Aira in every frame", () => {
+  const lost = handsPlayed(60).filter((places, frame) => {
+    const { star, size } = poseAt(stage, frame / 60)
+    return places.length !== 2 || places.some(({ x, y }) => Math.hypot(x - star.x, y - star.y) > 17 * size)
+  })
+  expect(lost).toEqual([])
+})
+
+it("rests the hands on the icon's own hands", () => {
+  const [left, right] = handsPlayed(60).at(-1) ?? []
+  const { star, size } = poseAt(stage, showEnds)
+  expect((left!.x - star.x) / size).toBeCloseTo(-8.3, 1)
+  expect((right!.x - star.x) / size).toBeCloseTo(8.4, 1)
 })

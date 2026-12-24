@@ -2,7 +2,7 @@ import { clamp, type Point } from "@/motion/motion"
 import type { Figure, Ground, Leap } from "./figure"
 import type { Ledge } from "./ledge"
 import type { Landing, Props } from "./props"
-import { limit, smooth } from "./springs"
+import { limit, smooth } from "@/motion/springs"
 
 export const onLedge = 1.3
 export const atHome = 40 / 24

@@ -1,6 +1,6 @@
 import { clamp, lerp } from "@/motion/motion"
 import type { AiraBody, Costume } from "@/christmas/season"
-import { limit, pull, spring, stepTime } from "@/aira/aira-figure"
+import { limit, pull, spring, stepTime } from "@/motion/springs"
 import { inks } from "./christmas-inks-art"
 import { createSnow } from "./snow"
 

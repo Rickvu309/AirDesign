@@ -8,7 +8,7 @@ import { createLedge } from "./ledge"
 import { createProps, type Props, type Slide } from "./props"
 import { cuesBetween, activeRow, isWorking, type Cue, type Scene } from "./scene"
 import { slideKinds } from "./slide-art"
-import { stepTime } from "./springs"
+import { stepTime } from "@/motion/springs"
 import { readStage } from "./stage-dom"
 import { atHome, createMoves, homeFeet, onLedge, type Act, type TypedWord, type World } from "./stage-world"
 

@@ -1,5 +1,5 @@
 import { lerp, mixInk } from "@/motion/motion"
-import { fullTurn, quarterTurn, spring, type Spring } from "./springs"
+import { fullTurn, quarterTurn, spring, type Spring } from "@/motion/springs"
 
 export const slideWidth = 44
 export const slideHeight = 25
@@ -11,6 +11,7 @@ export type Inks = {
   readonly ink: string
   readonly edge: string
   readonly paper: string
+  readonly hands: string
 }
 type Tone = "blue" | "middle" | "pale" | "ink"
 export type Method = "head" | "boot" | "push" | "ball"

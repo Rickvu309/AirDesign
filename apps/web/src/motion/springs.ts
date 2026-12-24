@@ -1,4 +1,4 @@
-import { clamp, lerp } from "@/motion/motion"
+import { clamp, lerp } from "./motion"
 
 export const fullTurn = Math.PI * 2
 export const quarterTurn = Math.PI / 2

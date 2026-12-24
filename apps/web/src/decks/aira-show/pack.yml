@@ -1,5 +1,6 @@
 layer: feature
 dependencies:
+  - apps/web/src/aira-body
   - apps/web/src/christmas
   - apps/web/src/copy
   - apps/web/src/motion

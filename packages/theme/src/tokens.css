@@ -28,6 +28,7 @@
   --faint: #909090;
   --navy: #0f2433;
   --claude: #d97757;
+  --aira-hands: #ff58ae;
   --ink: #181818;
   --blue-tint: #eef4fe;
   --panel-track: #f5f5f5;
@@ -417,6 +418,7 @@
   --color-positive-text: var(--positive-text);
   --color-negative: var(--negative);
   --color-claude: var(--claude);
+  --color-aira-hands: var(--aira-hands);
   --color-ink: var(--ink);
   --color-stage: var(--stage);
   --color-menu-dark: var(--menu-dark);

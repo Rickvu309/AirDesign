@@ -1,5 +1,6 @@
 layer: platform
 public:
   - motion.ts
-max_public_names: 13
-max_lines: 50
+  - springs.ts
+max_public_names: 23
+max_lines: 65

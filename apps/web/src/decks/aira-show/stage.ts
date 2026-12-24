@@ -26,6 +26,7 @@ export type Inks = {
   readonly paper: string
   readonly ink: string
   readonly blue: string
+  readonly hands: string
   readonly soft: string
   readonly crowd: string
   readonly coral: string
