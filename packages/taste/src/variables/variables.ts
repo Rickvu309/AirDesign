@@ -54,7 +54,24 @@ const format = (name: FormatName, variables: typeof wide | typeof standard): For
 
 export const formats: readonly Format[] = [format("wide", wide), format("standard", standard)]
 
-const formatOf = ({ w, h }: Size) => formats.find(({ size }) => size.w === w && size.h === h) ?? formats[0]!
+const offShape = ({ w, h }: Size, { size }: Format) => Math.abs(w / h - size.w / size.h)
+const blockExtent = /^(?:layout\.region|sizing)\.\w+\.([wh])$/
+const downSlide = ["title.y", "body.y", "body.h", "source.y"].map((name) => `layout.region.${name}`)
+
+function sizedLayers({ w, h }: Size): readonly VariableLayer[] {
+  const { size, variables } = formats.toSorted((a, b) => offShape({ w, h }, a) - offShape({ w, h }, b))[0]!
+  const own = { "layout.slide.w": w, "layout.slide.h": h }
+  if (w === size.w && h === size.h) return [variables, own]
+  const margin = Math.round((Number(variables["layout.margin.side"]) * w) / size.w)
+  const down = Object.fromEntries(downSlide.map((name) => [name, Math.round((Number(variables[name]) * h) / size.h)]))
+  const body = { w: w - 2 * margin, h: down["layout.region.body.h"]! }
+  const past = Object.entries({ ...baseVariables, ...variables }).flatMap(([name, value]) => {
+    const most = body[blockExtent.exec(name)?.[1] as "w" | "h"]
+    return typeof value === "number" && value > most ? [[name, most]] : []
+  })
+  const sides = { "layout.margin.side": margin, "layout.region.body.w": body.w }
+  return [variables, { ...own, ...Object.fromEntries(past), ...down, ...sides }]
+}
 
 const fallback = style("neutral")!
 
@@ -65,8 +82,7 @@ export function variableLayersOf(theme: Theme, size: Size, values: DeckValues = 
   const variant = found?.style.variants.find(({ name }) => name === found.variant)
   return [
     baseVariables,
-    formatOf(size).variables,
-    { "layout.slide.w": size.w, "layout.slide.h": size.h },
+    ...sizedLayers(size),
     (found?.style ?? fallback).variables,
     variant?.variables ?? {},
     fitServes(theme) ? servedWidths : {},
