@@ -230,6 +230,7 @@ export {
   type AdminPersonServices,
   type AdminServiceAsk,
 } from "./admin-service.js"
+export { readAdminAira, type AdminAira } from "./admin-aira.js"
 export type { AdminReason, AdminSource } from "./admin-source.js"
 export {
   adminDelayDays,

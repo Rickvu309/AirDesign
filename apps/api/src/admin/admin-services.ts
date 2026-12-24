@@ -17,6 +17,7 @@ import { feedbackRows } from "../account/feedback-desk.js"
 import { accountId } from "../signals/signals.js"
 import {
   adminFeedback,
+  adminAiraView,
   adminOverview,
   adminPeople,
   adminPerson,
@@ -188,10 +189,12 @@ export function adminReads(given: Omit<AdminDeps, "desk">, desk: AdminDesk | und
           ? adminPeople(deps, email, ask)
           : ask.view === "feedback"
             ? wholeFeedback(deps, desk, email, ask)
-            : ask.view === "health"
-              ? wholeHealth(deps, desk, email)
-              : ask.view === "storage"
-                ? wholeStorage(deps, desk, email)
-                : wholeOverview(deps, desk, email, ask)
+            : ask.view === "aira"
+              ? adminAiraView(deps, email, ask)
+              : ask.view === "health"
+                ? wholeHealth(deps, desk, email)
+                : ask.view === "storage"
+                  ? wholeStorage(deps, desk, email)
+                  : wholeOverview(deps, desk, email, ask)
   }
 }

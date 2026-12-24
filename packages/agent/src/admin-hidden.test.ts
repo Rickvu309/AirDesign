@@ -56,6 +56,15 @@ describe("the admin operation", () => {
     expect(nobody.fields).toMatchObject({ ok: false, refusal: "field", field: "email" })
   })
 
+  it("reads Aira's view for the period it is asked for", async () => {
+    const { call, asked } = agent(true)
+    await call("execute", { script: `[admin({ view: "aira" }), admin({ view: "aira", days: 90, hideTeam: false })]` })
+    expect(asked).toEqual([
+      { view: "aira", days: 7, hideTeam: true },
+      { view: "aira", days: 90, hideTeam: false },
+    ])
+  })
+
   it("compares the overview over the period it is asked for, and refuses a period or a view that has none", async () => {
     const { call, asked } = agent(true)
     await call("execute", { script: `admin({ view: "overview", days: 90 })` })
@@ -67,6 +76,7 @@ describe("the admin operation", () => {
 
   it.each([
     `admin({ view: "overview" })`,
+    `admin({ view: "aira" })`,
     `admin({ view: "health" })`,
     `typeof admin`,
     `Object.keys(globalThis).includes("admin")`,

@@ -1,4 +1,5 @@
 import * as z from "zod/v4"
+import { readAdminAiraAsk } from "./admin-aira.js"
 import { adminCreditHistory } from "./admin-credits.js"
 import { adminFeedbackItem } from "./admin-feedback.js"
 import { readAdminHealthAsk } from "./admin-health.js"
@@ -237,5 +238,6 @@ export const adminRoutes = {
   people: { path: adminDataPaths.people, method: "POST", read: readAdminAsk },
   feedback: { path: adminDataPaths.feedback, method: "POST", read: readAdminAsk },
   person: { path: adminDataPaths.person, method: "POST", read: readAdminPersonAsk },
+  aira: { path: adminDataPaths.aira, method: "POST", read: readAdminAiraAsk },
   health: { path: adminDataPaths.health, method: "POST", read: readAdminHealthAsk },
 } as const

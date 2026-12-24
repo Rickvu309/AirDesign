@@ -1,4 +1,5 @@
 import * as z from "zod/v4"
+import type { AdminAira } from "./admin-aira.js"
 import { adminHealthServices, type AdminHealthAnswer, type AdminHealthServices } from "./admin-health.js"
 import { adminDataPaths } from "./admin-paths.js"
 import type { AdminFeedback, AdminFeedbackItem } from "./admin-feedback.js"
@@ -23,6 +24,7 @@ export type AdminAgentAnswer =
   | AdminPeople
   | AdminPersonAnswer
   | AdminLinkedFeedback
+  | AdminAira
   | AdminHealthAnswer
   | AdminStorageAnswer
 

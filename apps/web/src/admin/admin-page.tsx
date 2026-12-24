@@ -46,10 +46,14 @@ export function AdminPage({
     heldFeedback.current = feedback.last
   }, [feedback.last])
   const links = useFeedbackLinks(load, hideTeam, feedback.last)
+  const airaKey = route?.view === "aira" ? `${String(hideTeam)} ${String(days)}` : null
+  const aira = useAnswer(airaKey, () => load.aira(hideTeam, days), true)
   const personServices = usePersonServices(load, hideTeam, email, person.last?.feedback)
   const services = useOverviewServices(load, hideTeam, days, overview.last?.feedback)
   const periodAddress =
-    route?.view === "overview" && overview.last !== undefined ? adminPeriodAddress(path, days) : null
+    (route?.view === "overview" && overview.last !== undefined) || (route?.view === "aira" && aira.last !== undefined)
+      ? adminPeriodAddress(path, days)
+      : null
   useEffect(() => {
     if (periodAddress !== null) window.history.replaceState(window.history.state, "", periodAddress)
   }, [periodAddress])
@@ -61,8 +65,8 @@ export function AdminPage({
   const storage = useAnswer(onStorage ? "storage" : null, () => load.storage(), true)
   const storageSignals = useStorageSignals(load, onStorage && services.posthog.source.state !== "waiting")
   if (route === undefined) return notFound
-  const asked = { overview, people, feedback, person, health, storage }[route.view]
-  if ([overview, people, feedback, person, health, storage].every((answer) => answer.last === undefined))
+  const asked = { overview, people, feedback, person, aira, health, storage }[route.view]
+  if ([overview, people, feedback, person, aira, health, storage].every((answer) => answer.last === undefined))
     return overview.state === "loading" || asked.state === "loading" ? null : notFound
   const page: AdminPageData =
     route.view === "overview"
@@ -71,11 +75,13 @@ export function AdminPage({
         ? { view: "people", people: people.state }
         : route.view === "feedback"
           ? { view: "feedback", feedback: feedback.state, links }
-          : route.view === "health"
-            ? { view: "health", health: health.state, services: healthServices }
-            : route.view === "storage"
-              ? { view: "storage", storage: storage.state, signals: storageSignals }
-              : { view: "person", person: person.state, services: personServices }
+          : route.view === "aira"
+            ? { view: "aira", aira: aira.state, days, onDays: setDays }
+            : route.view === "health"
+              ? { view: "health", health: health.state, services: healthServices }
+              : route.view === "storage"
+                ? { view: "storage", storage: storage.state, signals: storageSignals }
+                : { view: "person", person: person.state, services: personServices }
   return (
     <AdminView
       people={overview.last?.people}

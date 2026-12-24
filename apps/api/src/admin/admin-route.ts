@@ -2,7 +2,15 @@ import { adminRoutes, adminServiceRoute, adminStorageRoute } from "@airdesign/ca
 
 import { adminCreditRouteList } from "./admin-credit-route.js"
 import { adminFeedbackRoute } from "./admin-feedback-route.js"
-import { adminFeedback, adminOverview, adminPeople, adminPerson, isAdmin, type AdminDeps } from "./admin-data.js"
+import {
+  adminAiraView,
+  adminFeedback,
+  adminOverview,
+  adminPeople,
+  adminPerson,
+  isAdmin,
+  type AdminDeps,
+} from "./admin-data.js"
 import { adminHealth } from "./admin-health.js"
 import { adminService } from "./admin-services.js"
 import { adminStorage } from "./admin-storage.js"
@@ -54,6 +62,7 @@ export function adminRouteList<Visit extends AdminVisit>(http: AdminHttp<Visit>)
     view(adminRoutes.people, adminPeople),
     view(adminRoutes.feedback, adminFeedback),
     view(adminRoutes.person, adminPerson),
+    view(adminRoutes.aira, adminAiraView),
     view(adminRoutes.health, adminHealth),
     view(adminStorageRoute, adminStorage),
     view(adminServiceRoute, adminService),
