@@ -82,9 +82,10 @@ describe("the route table is the only way in", () => {
       work.done()
     }
   }
-  serve().catch((error: unknown) => {
+  const served = serve().catch((error: unknown) => {
     answerThrow(context, name, error)
   })
+  context.options.leaving.track(req, res, served)
 }`
 
   it("handle dispatches from the table and has no other branch", async () => {
