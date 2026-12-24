@@ -51,6 +51,7 @@ function deskOf(answer: Results | "down", userSecret: string | undefined = secre
       },
     },
     () => wednesday,
+    [],
   )
   return { asked, desk: desk as AdminDesk }
 }

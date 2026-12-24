@@ -154,7 +154,7 @@ it("answers the running version at once and each service's health on its own", a
 })
 
 it("gives an admin's agent the page's version and every service's health", async () => {
-  const desk = openAdminDesk(options, () => now, commit)
+  const desk = openAdminDesk(options, () => now, [], commit)
   const answer = await adminAgent(pools, desk)(admin)?.admin({ view: "health", hideTeam: true })
   const page = readAdminHealth((await post(adminRoutes.health.path, {})).json)
   const services: Record<string, unknown> = {}
@@ -167,7 +167,7 @@ it("answers everyone who is not an admin, and an unknown person, what an unknown
   const shape = ({ status, text }: { status: number; text: string }) => ({ status, text })
   const missing = shape(await post("/admin/data/nothing-here", { hideTeam: true }))
   expect(missing.status).toBe(404)
-  for (const name of ["sentry", "posthog", "github", "intercom", "linear", "agents"])
+  for (const name of ["sentry", "posthog", "visits", "github", "intercom", "linear", "agents"])
     expect(shape(await service({ service: name }, person))).toEqual(missing)
   for (const name of adminHealthServices)
     expect(shape(await post(adminServiceRoute.path, { service: name, view: "health" }, person))).toEqual(missing)
@@ -190,7 +190,7 @@ it("answers what agents use as its own service, and the same to an admin's agent
   })
   const agent = adminAgent(
     pools,
-    openAdminDesk(options, () => now),
+    openAdminDesk(options, () => now, []),
   )(admin)?.admin
   expect(await agent?.({ view: "agents", ...ask })).toEqual({ ...page, posthog: use })
   down.add("us.posthog.com")
@@ -206,7 +206,7 @@ it("refuses a service it does not have", async () => {
 it("gives an admin's agent every service in the one overview call", async () => {
   const agent = adminAgent(
     pools,
-    openAdminDesk(options, () => now),
+    openAdminDesk(options, () => now, ["https://site.example", "https://app.example"]),
   )(admin)?.admin
   const overview = await agent?.({ view: "overview", days: 7, hideTeam: true })
   expect(Object.keys(overview ?? {}).at(-1)).toBe("bars")
@@ -215,6 +215,7 @@ it("gives an admin's agent every service in the one overview call", async () => 
     feedback: [{ email: person, link: linearLink }],
     sentry: { state: "live" },
     posthog: { state: "live" },
+    visits: { state: "live", data: { total: 0, sites: [], pages: [] } },
     github: { state: "live" },
     intercom: { state: "off" },
   })

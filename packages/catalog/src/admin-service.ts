@@ -45,7 +45,7 @@ function build() {
   const days = z.literal(adminPeriods).default(adminDefaultPeriod)
   return z.union([
     z.strictObject({
-      service: z.enum(["sentry", "posthog", "github", "intercom", "linear"]),
+      service: z.enum(["sentry", "posthog", "visits", "github", "intercom", "linear"]),
       hideTeam,
       days,
     }),

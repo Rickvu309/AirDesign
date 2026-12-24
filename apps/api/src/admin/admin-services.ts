@@ -39,6 +39,7 @@ import {
   posthogStorage,
   sentryOverview,
   sentryPerson,
+  siteVisits,
 } from "./admin-sources.js"
 import { adminStorage } from "./admin-storage.js"
 
@@ -50,6 +51,7 @@ function overviewAsks(desk: AdminDesk, { hideTeam, days }: OverviewAsk): Asks<Ad
   return {
     sentry: () => sentryOverview(desk),
     posthog: () => posthogOverview(desk, hideTeam, days),
+    visits: () => siteVisits(desk, days),
     github: () => githubOverview(desk),
     intercom: () => intercomOverview(desk),
   }
@@ -113,14 +115,15 @@ async function wholeOverview(
   if (page === "not-found") return page
   const { bars, ...totals } = page
   const asks = overviewAsks(desk, ask)
-  const [feedback, sentry, posthog, github, intercom] = await Promise.all([
+  const [feedback, sentry, posthog, visits, github, intercom] = await Promise.all([
     linked(desk, page.feedback),
     asks.sentry(),
     asks.posthog(),
+    asks.visits(),
     asks.github(),
     asks.intercom(),
   ])
-  return { ...totals, feedback, sentry, posthog, github, intercom, bars }
+  return { ...totals, feedback, sentry, posthog, visits, github, intercom, bars }
 }
 
 async function wholePerson(

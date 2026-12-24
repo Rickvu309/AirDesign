@@ -47,6 +47,12 @@ function build() {
     topTool: z.strictObject({ name: z.string().max(120), share: z.number().min(0).max(1) }).nullable(),
   })
 
+  const visits = z.strictObject({
+    total: count,
+    sites: z.array(z.strictObject({ site: z.string().max(120).nullable(), visits: count })).max(5),
+    pages: z.array(z.strictObject({ page: z.string().max(200), visits: count })).max(5),
+  })
+
   const shipping = z.strictObject({
     deploy: z.strictObject({ at: when, title: words, ok: z.boolean(), link }).nullable(),
     checks: z.strictObject({ passed: count, total: count, link }).nullable(),
@@ -155,6 +161,7 @@ function build() {
   const overviewServices = {
     sentry: source(sentryIssues),
     posthog: source(product),
+    visits: source(visits),
     github: source(shipping),
     intercom: source(conversations),
     linear,
@@ -180,6 +187,7 @@ function build() {
     activity,
     sentryIssues,
     product,
+    visits,
     shipping,
     conversations,
     personProduct,
@@ -204,6 +212,7 @@ export type AdminPersonView = z.infer<Shapes["personView"]>
 export type AdminActivity = z.infer<Shapes["activity"]>
 export type AdminSentryIssues = z.infer<Shapes["sentryIssues"]>
 export type AdminProduct = z.infer<Shapes["product"]>
+export type AdminVisits = z.infer<Shapes["visits"]>
 export type AdminShipping = z.infer<Shapes["shipping"]>
 export type AdminConversations = z.infer<Shapes["conversations"]>
 export type AdminPersonProduct = z.infer<Shapes["personProduct"]>

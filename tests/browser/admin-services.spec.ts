@@ -43,6 +43,14 @@ const full = {
     data: { unresolved: 48, issues: five.map((each) => ({ ...issue, title: long, where: long, link: each.link })) },
   },
   posthog: { ...live, data: { exports: 14, formats: three, toolCalls: 412, topTool: { name: long, share: 0.61 } } },
+  visits: {
+    ...live,
+    data: {
+      total: 2140,
+      sites: five.map((each) => ({ site: `${long}${each.at}`, visits: 428 })),
+      pages: five.map((each) => ({ page: `/${long}${each.at}`, visits: 428 })),
+    },
+  },
   github: {
     ...live,
     data: {
@@ -149,7 +157,7 @@ for (const [size, viewport] of Object.entries(sizes)) {
       release.overview()
       await page.goto("/admin")
       await expect(page.getByText(adminBarsTitle(true))).toBeVisible()
-      await expect(page.locator("[data-service] [aria-busy]")).toHaveCount(4)
+      await expect(page.locator("[data-service] [aria-busy]")).toHaveCount(5)
       const before = await places(page)
       release.services()
       await expect(page.locator("[data-source-state=waiting]")).toHaveCount(0)

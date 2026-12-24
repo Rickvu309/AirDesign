@@ -92,6 +92,7 @@ async function overview(days: AdminPeriod, hideTeam = true) {
       team: ["team@example.com"],
     },
     () => now,
+    [],
   )
   const read = await adminOverview({ session: db, deck: db, desk }, "ana@example.com", { hideTeam, days })
   if (read === "not-found") throw new Error("The admin was refused")

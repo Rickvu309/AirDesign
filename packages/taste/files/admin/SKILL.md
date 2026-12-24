@@ -52,6 +52,8 @@ Each of `people` holds one `stage`, and so does `person` in one person's view:
 
 `activeDays` counts the days of the last 30 on which their files were edited or they asked Aira. `decks`, `slides`, `airaTurns` and `airaCost` count all time.
 
+`visits` counts how often someone opened the site from outside AirDesign in the period, with no number for the time before, bots left out. `sites` are the sites that sent them, where `site: null` means no site was named, and `pages` are the first pages they opened. The site keeps no visitor id, so say "visits", never "people": one person can count twice, and the team counts too, even with `hideTeam`.
+
 `needsYou` lists up to 20 people to help, most urgent first, and `total` counts them all. Each person's `needs` say why:
 
 - `feedback`: they or their agent (`from`) wrote in the last 7 days and no admin has marked it handled. `words` holds the start of the newest; view `"feedback"` has all of it.

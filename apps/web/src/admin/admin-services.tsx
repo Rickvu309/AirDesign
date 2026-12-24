@@ -67,6 +67,7 @@ function Off({ name, settings }: { name: string; settings: readonly string[] }) 
 export function AdminServicePanel<Data>({
   title,
   name,
+  part = name,
   service: { source, again },
   count,
   height,
@@ -74,6 +75,7 @@ export function AdminServicePanel<Data>({
 }: {
   title: string
   name: (typeof adminSources)[number]
+  part?: string
   service: AdminService<AdminSource<Data>>
   count?: (data: Data) => string
   height: string
@@ -89,7 +91,7 @@ export function AdminServicePanel<Data>({
       tag={spoken}
       link={live?.link}
     >
-      <div tabIndex={-1} className={cn(height, "outline-none")} data-service={name}>
+      <div tabIndex={-1} className={cn(height, "outline-none")} data-service={part}>
         {source.state === "live" ? (
           children(source.data)
         ) : source.state === "off" ? (
