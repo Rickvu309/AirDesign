@@ -6,7 +6,7 @@ import { pathToFileURL } from "node:url"
 import { listenForInterrupt } from "./interruptions.mjs"
 import { load, loadLine } from "./load.mjs"
 import { inChildren } from "./prove-block-children.mjs"
-import { savedRun } from "./prove-block-saved.mjs"
+import { notForMany, savedRun } from "./prove-block-saved.mjs"
 
 const boxes = ["Input", "Sizes", "Styles", "Hard data", "Old decks", "Bound", "Views"]
 const views = "prove-views.mjs"
@@ -101,7 +101,7 @@ const viewsBox = (repo, many) => async (name) => {
     return {
       box: "Views",
       status: "NOT RUN",
-      evidence: `not run for many blocks, since each run starts two app stacks: ${rerun(name, "Views")}`,
+      evidence: `${notForMany}, since each run starts two app stacks: ${rerun(name, "Views")}`,
     }
   const ran = await output(
     "node",

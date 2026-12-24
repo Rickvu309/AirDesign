@@ -40,7 +40,7 @@ export async function proveBlock(name, views, only, onBox) {
     ? { box: "Input", status: "FAIL", evidence: "rows null: throws", seconds: 1 }
     : { box: "Input", status: "PASS", evidence: "ok", seconds: 1 }
   onBox(input)
-  if (name === process.env.CANNOT) return [{ box: process.env.BOX ?? "Styles", status: "NOT RUN", evidence: "could not run: no network" }]
+  if (name === process.env.CANNOT) return [{ box: "Views", status: "NOT RUN", evidence: process.env.WHY }]
   if (name === process.env.HELD) {
     process.stderr.write("holding " + name)
     await new Promise(() => setInterval(() => {}, 1000))
@@ -198,21 +198,22 @@ it("does not lend a stopped run to another box or another list of blocks", async
   expect(proved()).toHaveLength(2)
 })
 
-it.each(["Styles", "Views"])(
-  "proves again a block whose %s could not run, and keeps what a cut write left whole",
-  async (box) => {
-    const run = prove(four, { CANNOT: "area", BOX: box, HELD: "column" })
-    await run.sees("2/4 bar")
-    await run.sees("holding column")
-    run.child.kill("SIGKILL")
-    await run.ended
-    proved()
-    const stopped = path.join(folder, "tmp/prove/stopped")
-    appendFileSync(path.join(stopped, readdirSync(stopped)[0]), '{"name":"column","bo')
-    await prove(four).ended
-    expect(proved()).toEqual(["area", "column", "donut"])
-  },
-)
+it.each([
+  ["proves again a block whose box could not run", "could not run: no network", ["area", "column", "donut"]],
+  ["proves again a block whose views could not start", "could not start: no browser", ["area", "column", "donut"]],
+  ["keeps a block whose views are left out on purpose", "not run for many blocks, since", ["column", "donut"]],
+])("%s, and what a cut write left whole", async (_what, why, rest) => {
+  const run = prove(four, { CANNOT: "area", WHY: why, HELD: "column" })
+  await run.sees("2/4 bar")
+  await run.sees("holding column")
+  run.child.kill("SIGKILL")
+  await run.ended
+  proved()
+  const stopped = path.join(folder, "tmp/prove/stopped")
+  appendFileSync(path.join(stopped, readdirSync(stopped)[0]), '{"name":"column","bo')
+  await prove(four).ended
+  expect(proved()).toEqual(rest)
+})
 
 it("saves nothing proved after the tree changes under the run", async () => {
   const run = prove(four, { WAITS: "bar", HELD: "column" })
