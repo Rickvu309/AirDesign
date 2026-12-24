@@ -3,7 +3,7 @@ import { guide, guides, offeredStyles, productFormats, style, styleText } from "
 import { describe, expect, it } from "vitest"
 
 import { callTool, type DeckHost, type Session } from "./index.js"
-import { adminGuide, carriedGuides, carriedNote, carriedPages } from "./instructions.js"
+import { adminGuide, carriedGuides, carriedNote, carriedPages, openFileNotes } from "./instructions.js"
 import { getStyleTool, readSkillTool } from "./skill-tools.js"
 import { agent } from "./testing/kit-copy.js"
 import { memoryDecks, started } from "./testing/memory-decks.js"
@@ -262,6 +262,29 @@ describe("airdesign_read_skill and airdesign_get_style", () => {
     })
     expect((await callTool("airdesign_get_app_state", {}, sessionFor(), open)).fields).toMatchObject({ note: sent })
   })
+
+  it.each(products)(
+    "sends an outside agent that reads a deck's guide beside an open %s to that file's guides",
+    async (on) => {
+      const { decks, made } = agent(on === "page" ? productFormats.page[0]!.size : undefined)
+      const { deck } = await made()
+      const open: DeckHost = { ...decks, openTab: () => ({ deck: deck as never }) as never }
+      const noteOf = async (name: string, guided: boolean, host: DeckHost) =>
+        (await callTool("airdesign_read_skill", { name }, { ...sessionFor(), guided }, host)).fields.note
+      const sent = { deck: "", page: ` ${openFileNotes.page[0]}` }[on]
+      for (const name of ["air-mode", " air-mode.md ", "new-deck", "compose"])
+        expect(await noteOf(name, false, open), name).toBe(`${String(await noteOf(name, false, decks))}${sent}`)
+      for (const name of ["new-page", "page/air-mode", "deck/air-mode"])
+        expect(await noteOf(name, false, open), name).toBe(await noteOf(name, false, decks))
+      expect(await noteOf("air-mode", true, open)).toBe(await noteOf("air-mode", true, decks))
+      const same = guides(on).find(
+        ({ name, markdown }) => name !== "admin" && products.every((each) => guide(name, each)?.markdown === markdown),
+      )!
+      const missing: DeckHost = { ...decks, openTab: () => ({ deck: "missing" as never }) as never }
+      expect(await noteOf(same.name, false, open)).toBe(await noteOf(same.name, false, decks))
+      expect(await noteOf("air-mode", false, missing)).toBe(await noteOf("air-mode", false, decks))
+    },
+  )
 
   it("finds a page's guides in a page and a deck's in a deck, each by a name that opens it", async () => {
     const guidesFound = async (size: { readonly w: number; readonly h: number } | undefined, query: string) => {
