@@ -190,6 +190,26 @@ export function memoryDecks(
       const fold = decks.get(read.deck)!
       return { ok: true, deck: read.deck, rev: fold.rev, fold }
     },
+    createFromDeck: async (from, asked, once) => {
+      const source = decks.get(from)
+      if (source === undefined) return { ok: false, refusal: "missing" }
+      const read = readDeckId(`d${shortHash(once)}`)
+      if (!read.ok) return refusal("deck")
+      const copy = doom.applyEdit(doom.emptyDoom, { ...doom.liveClone(source), rev: doom.rev(1) })
+      if (doom.isRefusal(copy)) return refusal("payload")
+      decks.set(read.deck, copy)
+      bases.set(read.deck, copy)
+      if (asked !== undefined) {
+        const named = await edit(read.deck, {
+          once: "name",
+          author: { kind: "person", id: "start" },
+          writes: [{ node: deckNode(copy), prop: "name", value: asked }],
+        })
+        if (!named.ok) return named
+      }
+      const fold = decks.get(read.deck)!
+      return { ok: true, deck: read.deck, rev: fold.rev, fold }
+    },
     open: async (deck) => {
       const fold = decks.get(deck)
       return fold === undefined

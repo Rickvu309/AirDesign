@@ -166,6 +166,11 @@ export type DeckHost = {
     name: string | undefined,
     once: string,
   ) => Promise<Opened | TemplateMissing | TemplateImagesGone | DoomRefusal>
+  readonly createFromDeck: (
+    from: DeckId,
+    name: string | undefined,
+    once: string,
+  ) => Promise<Opened | TemplateMissing | TemplateImagesGone | DoomRefusal>
   readonly sharing?: (ask: ShareAsk) => Promise<Shared>
   readonly admin?: (ask: AdminAgentAsk) => Promise<AdminAgentAnswer | "not-found">
   readonly adminCredits?: (ask: AdminCreditAsk) => Promise<AdminCreditAnswer | "not-found">

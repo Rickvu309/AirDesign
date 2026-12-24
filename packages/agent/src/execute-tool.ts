@@ -2,7 +2,7 @@ import { readExecute, readNamedDeck } from "@airdesign/catalog"
 import { summaryCut } from "./summary-cut.js"
 import * as doom from "@airdesign/doom"
 
-import { answered, doomRefused, hostRefused, refused, told, unadmitted, type Answer } from "./answer.js"
+import { answered, doomRefused, hostRefused, refused, told, type Answer } from "./answer.js"
 import { mostAsked, resultChars, shotsPerCall } from "./budget.js"
 import { contactSheets, shotsWithDeck } from "./contact-sheets.js"
 import { resultOf } from "./script-result.js"
@@ -24,7 +24,7 @@ import { withOtherRuns } from "./other-runs.js"
 import { scriptPool, type OpAnswer } from "./script-pool.js"
 import { laterFaults } from "./later-faults.js"
 import { stopped } from "./script-stop.js"
-import { templateImagesMissing, templateMissing } from "./template-ops.js"
+import { makeDeck } from "./make-deck.js"
 import { crossed, fetchedOf, marked, noted, withFetched } from "./person-hold.js"
 
 export const scriptFunctions: readonly string[] = verbs
@@ -162,24 +162,9 @@ function lastEditedSlide(plan: Plan, { after, edit }: doom.IntentEdit): doom.Nod
   return undefined
 }
 
-async function create(creation: Creation, once: string, host: DeckHost) {
-  if (creation.template === undefined) return host.create(creation.name, creation.theme, creation.format, once)
-  return host.createFromTemplate(creation.template, creation.name, once)
-}
-
 type Input = Extract<ReturnType<typeof readExecute>, { readonly ok: true }>
 
 const deckFirst = "The deck is made before this operation runs."
-
-async function makeDeck(creation: Creation, once: string, host: DeckHost): Promise<Answer | Opened> {
-  const refusal = await unadmitted(host, "deck")
-  if (refusal !== undefined) return refusal
-  const deck = await create(creation, once, host)
-  if (!deck.ok && deck.refusal === "missing") return refused("field", { field: "template", note: templateMissing })
-  if (!deck.ok && deck.refusal === "images") return refused("field", { field: "template", note: templateImagesMissing })
-  if (!deck.ok) return hostRefused(deck)
-  return deck
-}
 
 async function createdFields(creation: Creation, deck: Opened) {
   await wordsAhead(

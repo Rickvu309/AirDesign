@@ -265,6 +265,7 @@ describe("guides that differ by product", () => {
     expect(page.filter((name) => !deck.includes(name)).sort()).toEqual(
       [
         "ad",
+        "every-size",
         "new-ad",
         "new-page",
         "no-slide-furniture",

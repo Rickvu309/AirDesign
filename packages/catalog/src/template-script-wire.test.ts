@@ -50,3 +50,26 @@ describe("createDeck with a template", () => {
     })
   })
 })
+
+describe("createDeck from a file", () => {
+  it("takes a file id and a name", () => {
+    expect(readCreateDeck({ from: "d123", name: "Hush One, Feed 1440x1800" })).toEqual({
+      ok: true,
+      from: "d123",
+      name: "Hush One, Feed 1440x1800",
+    })
+    expect(readCreateDeck({ from: "../d" })).toMatchObject({ refusal: "field", field: "from", fault: "form" })
+  })
+
+  it.each([
+    ["style", { style: "neutral" }],
+    ["format", { format: "wide" }],
+    ["template", { template: "tabc123" }],
+  ])("refuses a %s beside a file", (field, more) => {
+    expect(readCreateDeck({ from: "d123", ...more })).toMatchObject({
+      refusal: "field",
+      field,
+      note: expect.stringContaining("without style, format or template"),
+    })
+  })
+})

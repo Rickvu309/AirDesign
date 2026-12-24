@@ -8,6 +8,7 @@ import show from "../../../files/variables/by-need/show.json" with { type: "json
 import state from "../../../files/variables/by-need/state.json" with { type: "json" }
 import core from "../../../files/variables/core.json" with { type: "json" }
 import a4 from "../../../files/variables/formats/a4.json" with { type: "json" }
+import banner from "../../../files/variables/formats/banner.json" with { type: "json" }
 import portrait from "../../../files/variables/formats/portrait.json" with { type: "json" }
 import poster from "../../../files/variables/formats/poster.json" with { type: "json" }
 import square from "../../../files/variables/formats/square.json" with { type: "json" }
@@ -123,4 +124,10 @@ export function nearestPage(asked: Size) {
     (a, b) => shapeGap(asked, a.size) - shapeGap(asked, b.size) || sizeGap(asked, a.size) - sizeGap(asked, b.size),
   )[0]!
   return { format, grown: short(asked) / short(format.size), sameShape: shapeGap(asked, format.size) === 0 }
+}
+
+export function smallestWords(asked: Size): number {
+  const { format, grown, sameShape } = nearestPage(asked)
+  const smallest = format.text.smallest * grown
+  return format.paper !== undefined && sameShape ? smallest : Math.max(smallest, banner["text.smallest"])
 }

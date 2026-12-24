@@ -74,3 +74,5 @@ A story keeps every word clear of its top 270 and bottom 380 pixels. When a size
 ## 6. The client looks
 
 Take the full screenshot and the 320 pixel one, and answer in words before you change anything: What do I see first, second, third? What would I tell a friend this ad says? Whose is it? Could it be a slide, a template or a rival's? What would an awards juror mock? Then fix the worst answer by changing the idea, the crop or the scale, not by adding things. If the honest score out of ten is under eight, go back to step 2 with another idea and build that; one full rebuild is normal. Then take something away. Look once more at 1:1 where the eye lands: a drawn thing must be whole, never sliced by a word or a panel, and two letters never touch by accident. Last, check each fact against the list, fix every other `problem`, and read `findings()`. The one crossing of type and hero that you made on purpose stays, reported as `overlap`; every other finding goes.
+
+When the person wants the ad in more sizes, finish this one first, then read `every-size`.

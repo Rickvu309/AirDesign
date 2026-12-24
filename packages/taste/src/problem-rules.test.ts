@@ -1,7 +1,8 @@
 import type { ProductSize } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { problemRules, problemRulesOf, productFormats } from "./index.js"
+import { newDeckTheme, problemRules, problemRulesOf, productFormats } from "./index.js"
+import { pageLook } from "./variables/index.js"
 
 const pages = productFormats.page
 const page = (w: number, h: number): ProductSize => ({ w, h, product: "page" })
@@ -55,6 +56,31 @@ describe("the rules a file is judged by", () => {
     ["a phone page taller than a story", page(1080, 2340), smallest.story],
   ])("reads %s by the format it is held as", (_, size, least) => {
     expect(problemRulesOf(size).readable).toBe(least)
+  })
+
+  it.each([
+    [300, 250],
+    [320, 50],
+    [728, 90],
+    [160, 600],
+    [300, 600],
+    [320, 480],
+    [970, 250],
+  ])("holds words on a %i by %i banner to 10 px, in the check and in what a block draws", (w, h) => {
+    const size = page(w, h)
+    expect(problemRulesOf(size).readable).toBe(10)
+    const scale = 0.25
+    const drawn = Object.entries(pageLook(newDeckTheme, size, undefined, scale).variables)
+    const sizes = drawn.flatMap(([name, value]) => (name.startsWith("size.") ? [Number(value) * scale] : []))
+    expect(Math.min(...sizes)).toBe(10)
+  })
+
+  it.each([
+    ["a square of 640", page(640, 640), (28 * 640) / 1080],
+    ["1200 by 628", page(1200, 628), (28 * 628) / 1080],
+    ["A4 in points", page(595, 842), (16 * 595) / 1414],
+  ])("leaves the smallest words on %s as they were", (_, size, least) => {
+    expect(problemRulesOf(size).readable).toBeCloseTo(least, 10)
   })
 
   it.each([

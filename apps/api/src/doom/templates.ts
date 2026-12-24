@@ -11,7 +11,7 @@ import { styleOf } from "@airdesign/taste"
 
 import type { OriginalStore } from "../platform/original-store.js"
 import { type Sql, withLock } from "../platform/pool.js"
-import { type Held, cleanFold, cloneDeck, copiedBytes, copyObjects, dropCopies } from "./deck-clone.js"
+import { type Held, cleanFold, cloneDeck, copiedBytes, copyObjects, dropCopies, mediaOf } from "./deck-clone.js"
 import { deckMedia } from "./deck-media.js"
 import { type PeopleOf, type Tell, inviteOnce } from "./deck-share.js"
 import { openDoom, openSql } from "./doom-deck.js"
@@ -71,8 +71,6 @@ select ${columns} from deck.template t
 where t.id = $1 and deck.can_read_template(t.id, $2) and (t.owner = $2 or t.published_fold is not null)`
 
 const ofDeckSql = `select ${columns} from deck.template t where t.deck = $1 and deck.deck_role(t.deck, $2) is not null`
-
-const deckMediaSql = "select sha256, key, bytes from deck.media where deck = $1 and sha256 = any($2::text[])"
 
 const ownedSql = `select ${columns} from deck.template t where t.id = $1 and t.owner = $2`
 
@@ -229,7 +227,7 @@ export async function makeTemplate(
       made.store,
       {
         fold: redaction.doom,
-        media: async (assets) => (await db.query<Held>(deckMediaSql, [parsed.deck, assets])).rows,
+        media: mediaOf(db, parsed.deck),
       },
       { deck: made.mint() as DeckId, email, ...(made.room === undefined ? {} : { room: made.room }) },
       {

@@ -3,7 +3,7 @@ import type { ProblemRules, Product, ProductSize } from "@airdesign/doom"
 import fills from "../files/blocks/fill.json" with { type: "json" }
 import core from "../files/variables/core.json" with { type: "json" }
 import wide from "../files/variables/formats/wide.json" with { type: "json" }
-import { nearestPage } from "./variables/index.js"
+import { nearestPage, smallestWords } from "./variables/index.js"
 
 export const problemRules: ProblemRules = {
   onHeight: wide["layout.slide.h"],
@@ -38,7 +38,7 @@ function pageRules(asked: Size): ProblemRules {
   const covered = safe !== undefined && asked.h > asked.w && sameShape
   return {
     onHeight: asked.h,
-    readable: core["size.16"] * scale,
+    readable: smallestWords(asked),
     contrast: {
       min: core["layout.quality.minContrast"],
       large: { size: core["size.40"] * scale, min: core["layout.quality.largeTextMinContrast"] },
