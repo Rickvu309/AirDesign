@@ -15,6 +15,7 @@ import {
   placed,
 } from "./brush"
 import { bodyOf, poseAt } from "./character"
+import type { ShowHands } from "./show-hands"
 import { at, between, clamp, during, easeInOut, easeOut, hump, lerp, mixInk, spring, type Point } from "@/motion/motion"
 import {
   barPiece,
@@ -277,7 +278,7 @@ function drawSparks(pen: Pen, { inks }: Stage, time: number) {
   }
 }
 
-export function drawShow(pen: Pen, stage: Stage, time: number, costume?: Costume) {
+export function drawShow(pen: Pen, stage: Stage, time: number, hands: ShowHands, costume?: Costume) {
   if (time < cue.surf) drawLetters(pen, stage, time)
   if (time < 8.4) drawGain(pen, stage, time)
   if (time > cue.crowd && time < 12.2) drawCrowd(pen, stage, time)
@@ -290,7 +291,10 @@ export function drawShow(pen: Pen, stage: Stage, time: number, costume?: Costume
   if (guides > 0) drawGuides(pen, stage, guides)
   drawSparks(pen, stage, time)
   const pose = poseAt(stage, time)
+  hands.follow(pose, time)
+  hands.drawBehind(pen, stage.inks.hands)
   drawAira(pen, pose, stage.inks.blue)
+  hands.drawInFront(pen, stage.inks.hands)
   costume?.draw(pen, bodyOf(pose))
   drawHandAtWork(pen, stage, time)
 }

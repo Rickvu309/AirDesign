@@ -2,6 +2,7 @@ import type { Costume } from "@/christmas/season"
 import { clamp, easeInOut, lerp, mixInk } from "@/motion/motion"
 import { bodyOf, poseAt } from "./character"
 import { drawShow } from "./show"
+import { createShowHands } from "./show-hands"
 import { baseline, buildStage, letterSize, middle, type Inks } from "./stage"
 
 const wide = 1240
@@ -20,6 +21,7 @@ function inksOf(pen: CanvasRenderingContext2D, style: CSSStyleDeclaration): Inks
   return {
     paper,
     blue,
+    hands: token("--aira-hands"),
     ink: token("--foreground"),
     soft: mixInk(paper, blue, 0.3),
     crowd: token("--dot"),
@@ -79,9 +81,11 @@ export function openView(parts: Parts) {
   const { pen, canvas } = found
   let frame = frameOf(found)
   let drawn = 0
+  let hands = createShowHands()
   return {
     measure: () => {
       frame = frameOf(found)
+      hands = createShowHands()
     },
     draw: (time: number, costume: Costume | undefined) => {
       const { stage, scale, fit } = frame
@@ -91,7 +95,7 @@ export function openView(parts: Parts) {
       pen.setTransform(1, 0, 0, 1, 0, 0)
       pen.clearRect(0, 0, canvas.width, canvas.height)
       pen.setTransform(zoom, 0, 0, zoom, canvas.width / 2 - middle * zoom, above * scale - stage.floor * zoom)
-      drawShow(pen, stage, time, costume)
+      drawShow(pen, stage, time, hands, costume)
     },
   }
 }

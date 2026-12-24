@@ -1,6 +1,8 @@
+import { createHands, type HandWishes } from "@/aira-body/hands"
+import { starPath } from "@/aira-body/shape"
 import type { AiraBody } from "@/christmas/season"
 import { clamp, hump, lerp, mixInk, type Point } from "@/motion/motion"
-import { easeOutCubic, fullTurn, limit, pull, quarterTurn, smooth, spring } from "./springs"
+import { easeOutCubic, fullTurn, limit, pull, quarterTurn, smooth, spring } from "@/motion/springs"
 
 const leg = 11.41
 const halfLeg = leg / 2
@@ -9,7 +11,6 @@ const hipHalf = 2.6
 const standing = 10.3
 const neck = 4.6
 export const gravity = 1500
-const starPath = "M0-4c.43 2.37 1.63 3.57 4 4-2.37.43-3.57 1.63-4 4-.43-2.37-1.63-3.57-4-4 2.37-.43 3.57-1.63 4-4z"
 
 export type Ground = {
   readonly left: number
@@ -58,6 +59,7 @@ const restingWish = () => ({
   hollow: 0,
   grip: 26,
   look: undefined as Point | undefined,
+  hands: undefined as HandWishes | undefined,
 })
 
 const newFoot = (side: -1 | 1) => ({
@@ -101,10 +103,11 @@ const leapPoses: Record<LeapPose, (part: number, way: number) => readonly [Point
   },
 }
 
-type FigureInks = { readonly blue: string; readonly paper: string }
+type FigureInks = { readonly blue: string; readonly paper: string; readonly hands: string }
 
 export function createFigure(start: Ground, startUnit: number) {
   const star = new Path2D(starPath)
+  const hands = createHands()
   const it = {
     x: 0,
     y: 0,
@@ -169,6 +172,7 @@ export function createFigure(start: Ground, startUnit: number) {
     it.height.at = standing
     floor.speed = it.height.speed = scale.speed = 0
     it.head = { x: it.x, y: it.y - neck * unit, speedX: 0, speedY: 0 }
+    hands.letGo()
     for (const foot of it.feet) {
       foot.up = false
       foot.x = it.x + foot.side * stance * unit
@@ -177,6 +181,7 @@ export function createFigure(start: Ground, startUnit: number) {
   }
 
   function shift(x: number, y: number) {
+    hands.shift(x, y)
     it.x += x
     it.goal += x
     it.y += y
@@ -480,11 +485,24 @@ export function createFigure(start: Ground, startUnit: number) {
     pull(tilt, lean.at + wish.tilt + lookX.at * 0.26 + drag, 4.2, 0.4, dt)
   }
 
+  const bearer = () => ({
+    x: it.x,
+    y: it.y,
+    unit: scale.at,
+    spin: spin + lean.at * 0.7,
+    turn: turn.at,
+    speed: it.speedX,
+    inAir: it.flight !== undefined,
+    star: it.head,
+    feet: it.feet,
+  })
+
   function step(dt: number) {
     pull(scale, it.unit, 3.4, 0.85, dt)
     if (it.flight) stepInAir(it.flight, dt)
     else stepOnGround(dt)
     stepHead(dt)
+    hands.step(dt, bearer(), it.wish.hands)
     pull(size, it.wish.size, 5, 0.42, dt)
     pull(it.squash, 0, 5.4, 0.3, dt)
     it.squash.at = clamp(it.squash.at, -0.32, 0.38)
@@ -522,11 +540,13 @@ export function createFigure(start: Ground, startUnit: number) {
     pen.stroke()
   }
 
-  function draw(pen: CanvasRenderingContext2D, { blue, paper }: FigureInks) {
+  function draw(pen: CanvasRenderingContext2D, { blue, paper, hands: pink }: FigureInks) {
     const dim = clamp(pale.at) * 0.45
     const back = turn.at >= 0 ? 0 : 1
     const narrow = Math.min(1, Math.abs(turn.at))
     pen.lineCap = pen.lineJoin = "round"
+    const mitts = mixInk(pink, paper, dim)
+    hands.drawBehind(pen, bearer(), mitts)
     drawLeg(pen, back, mixInk(blue, paper, dim + narrow * 0.34))
     drawLeg(pen, back === 0 ? 1 : 0, mixInk(blue, paper, dim))
     const tone = mixInk(blue, paper, dim * 1.1)
@@ -549,10 +569,12 @@ export function createFigure(start: Ground, startUnit: number) {
     pen.fillStyle = tone
     pen.fill(star)
     pen.restore()
+    hands.drawInFront(pen, bearer(), mitts)
   }
 
   const calm = () =>
     !it.flight &&
+    hands.calm() &&
     settling.every(([each, slow]) => Math.abs(each.speed) < slow) &&
     Math.abs(it.speedX) + Math.hypot(it.head.speedX, it.head.speedY) < 1.2 &&
     it.feet.every((foot, index) => {

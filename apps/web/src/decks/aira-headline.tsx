@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useMemo, useRef } from "react"
+import { AiraIcon } from "@/aira-body/aira-icon"
 import { useChristmas } from "@/christmas/season"
-import { SparkIcon } from "@/components/ui/editor-icons"
 import { productCopy } from "@/copy/product-copy"
 import { playShow } from "@/decks/aira-show/play"
 import "./aira-headline.css"
@@ -40,7 +40,7 @@ export function AiraHeadline({
   return (
     <div ref={root} data-aira-headline className="relative z-1 flex w-full flex-col items-center">
       <span data-hat="aira" className="text-primary">
-        <SparkIcon size={40} />
+        <AiraIcon size={40} />
       </span>
       <h1
         ref={words}

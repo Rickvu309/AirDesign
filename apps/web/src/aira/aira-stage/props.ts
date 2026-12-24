@@ -1,7 +1,7 @@
 import { clamp, hump, lerp, mixInk, type Point } from "@/motion/motion"
 import type { Ledge } from "./ledge"
 import { drawBar, drawCard, layParts, slideHeight, slideWidth, type Inks, type LaidPart } from "./slide-art"
-import { approach, easeOutCubic, fullTurn, pull, smooth, spring } from "./springs"
+import { approach, easeOutCubic, fullTurn, pull, smooth, spring } from "@/motion/springs"
 
 const trailLasts = 1.5
 const rowOfBricks = 50

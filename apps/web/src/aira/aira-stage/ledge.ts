@@ -1,6 +1,6 @@
 import { clamp } from "@/motion/motion"
 import { gravity } from "./figure"
-import { pull, spring } from "./springs"
+import { pull, spring } from "@/motion/springs"
 
 const inset = 20
 const corner = 14

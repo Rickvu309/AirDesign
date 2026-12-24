@@ -1,0 +1,11 @@
+layer: platform
+dependencies:
+  - apps/web/src/lib
+  - apps/web/src/motion
+enforce_folder_privacy: true
+public:
+  - aira-icon.tsx
+  - hands.ts
+  - shape.ts
+max_public_names: 11
+max_lines: 270

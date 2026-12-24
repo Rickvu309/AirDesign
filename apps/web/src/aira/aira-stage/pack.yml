@@ -1,5 +1,6 @@
 layer: feature
 dependencies:
+  - apps/web/src/aira-body
   - apps/web/src/christmas
   - apps/web/src/motion
 enforce_folder_privacy: true
@@ -7,6 +8,5 @@ public:
   - aira-stage.tsx
   - figure.ts
   - scene.ts
-  - springs.ts
-max_public_names: 26
+max_public_names: 15
 max_lines: 3360

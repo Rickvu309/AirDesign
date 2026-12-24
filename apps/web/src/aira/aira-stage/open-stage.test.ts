@@ -139,6 +139,13 @@ test("typing into the last bow puts the slides away and comes to rest", () => {
   expect(play(3)).toBe(0)
 })
 
+test("the hands come to rest after the wave on the welcome screen", () => {
+  open()
+  expect(play(1)).toBeGreaterThan(0)
+  play(5)
+  expect(play(3)).toBe(0)
+})
+
 test("reduced motion asks for no frame in any state", () => {
   const { show } = open(true)
   show({ draft: words })

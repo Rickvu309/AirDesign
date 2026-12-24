@@ -7,7 +7,7 @@ import { showMessenger } from "@/account/messenger"
 import { useMessengerState } from "@/account/use-messenger"
 import { useId, useRef, useState, type ReactNode } from "react"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
-import { SparkIcon } from "@/components/ui/editor-icons"
+import { AiraIcon } from "@/aira-body/aira-icon"
 import { Input } from "@/components/ui/input"
 import { DeckGlyph } from "@/decks/deck-glyph"
 import { accountName } from "@/decks/account-name"
@@ -53,7 +53,7 @@ const sections: {
 type SectionGlyph = (typeof sections)[number]["glyph"]
 
 function SectionIcon({ glyph, size }: { glyph: SectionGlyph; size: number }) {
-  return glyph === "spark" ? <SparkIcon size={size} /> : <DeckGlyph name={glyph} size={size} />
+  return glyph === "spark" ? <AiraIcon size={size} /> : <DeckGlyph name={glyph} size={size} />
 }
 
 const settingsMenu = [

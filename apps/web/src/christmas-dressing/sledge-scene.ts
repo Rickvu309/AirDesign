@@ -1,4 +1,5 @@
-import { approach, createFigure, fullTurn, gravity, limit, pull, smooth, spring, stepTime } from "@/aira/aira-figure"
+import { createFigure, gravity } from "@/aira/aira-figure"
+import { approach, fullTurn, limit, pull, smooth, spring, stepTime } from "@/motion/springs"
 import { sledgePicture } from "@/christmas/season"
 import { at, clamp, lerp, type Point } from "@/motion/motion"
 import { inks, party } from "./christmas-inks-art"
@@ -234,7 +235,7 @@ export function openSledge(canvas: HTMLCanvasElement, quiet: () => boolean, rand
       pen.restore()
     }
     for (const gift of given) if (!gift.down) drawGift(pen, gift)
-    figure.draw(pen, { blue: inks.blue, paper: inks.snow })
+    figure.draw(pen, { blue: inks.blue, paper: inks.snow, hands: inks.pink })
     costume.draw(pen, figure.body())
     pen.restore()
     snow.draw(pen, ground)

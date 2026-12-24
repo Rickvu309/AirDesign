@@ -1,6 +1,7 @@
+import { raisedHands, wavingHands } from "@/aira-body/hands"
 import { clamp, hump, lerp } from "@/motion/motion"
 import type { Holds } from "./holds"
-import { stepTime } from "./springs"
+import { stepTime } from "@/motion/springs"
 import { atHome, type Act, type Moves, type TypedWord, type World } from "./stage-world"
 
 const bricksWanted = 9
@@ -30,7 +31,10 @@ export function createActs(world: World, moves: Moves, holds: Holds) {
       yield* leap({ x: home.left, ground: home, unit: atHome, up: 26, spin: 1, pose: "tuck", pull: 2500, coil: 0.14 })
     figure.quarters++
     yield* during(0.3, () => {
-      Object.assign(figure.wish, { size: 1.22, headY: -0.6 })
+      Object.assign(figure.wish, { size: 1.22, headY: -0.6, hands: wavingHands(time.now) })
+    })
+    yield* during(0.9, () => {
+      figure.wish.hands = wavingHands(time.now)
     })
   }
 
@@ -90,6 +94,7 @@ export function createActs(world: World, moves: Moves, holds: Holds) {
   function* takeWords(words: readonly TypedWord[]): Act {
     still.hold = () => {
       Object.assign(figure.wish, { stance: 1.1, crouch: 0.08 })
+      if (figure.flight === undefined && Math.abs(figure.speedX) < 30) figure.wish.hands = raisedHands(time.now)
     }
     const quick = said.requests > 1 ? 0.68 : 1
     const fromHome = figure.ground === home

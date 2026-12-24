@@ -196,7 +196,7 @@ export default defineConfig(({ command }) => ({
                   },
                   {
                     name: "season",
-                    test: /\/(?:web\/src\/christmas\/season|web\/src\/motion\/motion|catalog\/dist\/(?:src\/)?christmas)\.[jt]s$/,
+                    test: /\/(?:web\/src\/christmas\/season|web\/src\/motion\/(?:motion|springs)|web\/src\/aira-body\/(?:hands|shape)|catalog\/dist\/(?:src\/)?christmas)\.[jt]s$/,
                     includeDependenciesRecursively: false,
                   },
                   {

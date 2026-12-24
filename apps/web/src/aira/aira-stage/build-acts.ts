@@ -1,9 +1,10 @@
+import { raisedHands } from "@/aira-body/hands"
 import { clamp, lerp, type Point } from "@/motion/motion"
 import type { Ground } from "./figure"
 import type { Holds } from "./holds"
 import type { Brick, Slide } from "./props"
 import type { Method } from "./slide-art"
-import { easeOutCubic, smooth, stepTime } from "./springs"
+import { easeOutCubic, smooth, stepTime } from "@/motion/springs"
 import { createBallGround, onLedge, type Act, type Moves, type World } from "./stage-world"
 
 export function createBuildActs(world: World, moves: Moves, holds: Holds) {
@@ -123,6 +124,11 @@ export function createBuildActs(world: World, moves: Moves, holds: Holds) {
         brick.turn = -0.05 * heave
         figure.goal = brick.x + 23.5
         Object.assign(figure.wish, { lean: -0.5, headX: -1.4, headY: 1.6, crouch: 0.2, turn: -1, size: 0.94 })
+        const palm = { x: brick.x + brick.width / 2 + 2, y: brick.y }
+        figure.wish.hands = [
+          { holds: { x: palm.x, y: palm.y - 4 }, angle: Math.PI, open: 0.6 },
+          { holds: { x: palm.x, y: palm.y + 3 }, angle: Math.PI, open: 0.6 },
+        ]
         yield
       }
       figure.effort = 0
@@ -319,7 +325,7 @@ export function createBuildActs(world: World, moves: Moves, holds: Holds) {
     figure.quarters++
     yield* leap({ x: figure.x, up: 5, pose: "tuck", coil: 0.05 })
     yield* during(0.6, () => {
-      figure.wish.size = 1.12
+      Object.assign(figure.wish, { size: 1.12, hands: raisedHands(time.now) })
     })
   }
 
@@ -363,7 +369,7 @@ export function createBuildActs(world: World, moves: Moves, holds: Holds) {
     figure.quarters += 2
     ledge.ripple(middle)
     yield* during(0.8 * quick, () => {
-      Object.assign(figure.wish, { size: 1.4, stance: 1.12, headY: -0.8 })
+      Object.assign(figure.wish, { size: 1.4, stance: 1.12, headY: -0.8, hands: raisedHands(time.now) })
     })
     for (const card of cards)
       props.carry(card, {

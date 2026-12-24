@@ -36,6 +36,7 @@ export function readStage(canvas: HTMLCanvasElement, pen: CanvasRenderingContext
         blue,
         ink,
         paper,
+        hands: hexOf("--aira-hands"),
         middle: mixInk(blue, paper, 0.34),
         pale: mixInk(blue, paper, 0.62),
         edge: mixInk(hexOf("--line"), ink, 0.14),
