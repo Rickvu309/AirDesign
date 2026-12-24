@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
 import { expect, it } from "vitest"
 
+import type { SlideShot } from "./deck-host.js"
 import { callTool, type DeckHost, type Session } from "./index.js"
 import { memoryDecks } from "./testing/memory-decks.js"
 
@@ -18,14 +19,14 @@ const estimate = doom.measureWith({})
 type Painted = Parameters<NonNullable<DeckHost["screenshots"]>>
 type Answer = Record<string, any>
 
-async function opened(size?: Size) {
+async function opened(size?: Size, answer: (at: number) => SlideShot = (at) => `picture-${String(at)}`) {
   const painted: { slides: Painted[2]; width: Painted[3]; view: Painted[4] }[] = []
   const host: DeckHost = {
     ...memoryDecks(() => start(size)),
     measure: async () => ({ measure: estimate, missing: new Map() }),
     screenshots: async (_deck, _fold, slides, width, view) => {
       painted.push({ slides, width, view })
-      return new Map(slides.map((slide) => [slide, `picture-${String(painted.length)}`]))
+      return new Map(slides.map((slide) => [slide, answer(painted.length)]))
     },
     sheet: async () => "sheet",
   }
@@ -93,6 +94,40 @@ it("counts each zoomed view against the 4 a call takes, and takes more with limi
     "Screenshots of the first 4 views asked for only. Ask for the rest in another call.",
   )
   expect((await run(six(", limit: 6"))).screenshots).toHaveLength(6)
+})
+
+const areas = (slide: string) =>
+  `for (let at = 0; at < 10; at += 1) screenshot({ target: "${slide}", zoom: { x: at * 100, y: 0, w: 50, h: 50 }, limit: 10 })`
+
+it("stops asking for views of a slide the server refused, and says why once", async () => {
+  const { run, painted, slide } = await opened(undefined, () => ({ failure: "refused", note: "Too heavy." }))
+  const answer = await run(areas(slide))
+  expect(painted).toHaveLength(1)
+  expect(String(answer.fields.note).split("Too heavy.")).toHaveLength(2)
+  await run(`screenshot({ target: "${slide}" }); ${areas(slide)}`)
+  expect(painted).toHaveLength(2)
+})
+
+it("still paints the other slides after one is refused", async () => {
+  const { run, painted, slide } = await opened(undefined, (at) =>
+    at === 1 ? { failure: "refused", note: "Too heavy." } : "picture",
+  )
+  const answer = await run(
+    `const next = insert({ kind: "slide" })
+    screenshot({ target: "${slide}", grid: true })
+    screenshot({ target: "${slide}", zoom: { x: 0, y: 0, w: 50, h: 50 } })
+    screenshot({ target: next, grid: true })`,
+  )
+  expect(painted).toHaveLength(2)
+  expect(answer.screenshots).toEqual(["picture"])
+})
+
+it("goes on to the next view when only one view was refused", async () => {
+  const { run, painted, slide } = await opened(undefined, (at) =>
+    at === 1 ? { failure: "refused", note: "Off the slide.", viewOnly: true } : "picture",
+  )
+  expect((await run(areas(slide))).screenshots).toHaveLength(9)
+  expect(painted).toHaveLength(10)
 })
 
 it("keeps the contact sheet of the whole deck beside a zoomed view", async () => {

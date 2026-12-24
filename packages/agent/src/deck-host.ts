@@ -57,7 +57,10 @@ export type RunLog = {
   readonly undone?: DoomUndoneTurn
 }
 
-export type SlideShot = string | { readonly failure: "fonts" } | { readonly failure: "refused"; readonly note: string }
+export type SlideShot =
+  | string
+  | { readonly failure: "fonts" }
+  | { readonly failure: "refused"; readonly note: string; readonly viewOnly?: true }
 
 export type Shot = {
   readonly slide: doom.NodeId

@@ -125,8 +125,69 @@ describe("a zoomed screenshot", () => {
     expect([grey(640, 640) < 40, grey(20, 20) > 200]).toEqual([true, true])
   })
 
-  it("sends an agent to a smaller width or the whole slide, not to an open tab, when a view cannot be painted", async () => {
-    const small = new ServerPictures({ ...pictureLimits, ms: 1 })
+  const line = (arrow: string, weight: number, words?: string) =>
+    ({
+      type: "shape",
+      props: {
+        box: box(600, 300, 100, 0),
+        geometry: {
+          kind: "line",
+          start: { x: 600, y: 300 },
+          end: { x: 700, y: 300 },
+          route: "straight",
+          arrows: [arrow, arrow],
+        },
+        strokes: [solid("text")],
+        stroke: { weight, align: "center", dash: "solid" },
+        ...(words === undefined ? {} : { text: doom.textFromMarkdown(words, "body") }),
+      },
+    }) as doom.TreeNode
+  const outlined = (rotation: number) =>
+    ({
+      type: "shape",
+      props: {
+        box: box(600, 300, 40, 40, rotation),
+        geometry: { kind: "rect" },
+        fills: [],
+        strokes: [solid("text")],
+        stroke: { weight: 30, align: "outside", dash: "solid" },
+      },
+    }) as doom.TreeNode
+  const shadowed = (x: number, y: number, blur: number, spread: number) =>
+    ({
+      type: "shape",
+      props: {
+        box: box(600, 300, 40, 40),
+        geometry: { kind: "rect" },
+        fills: [solid("text")],
+        effects: [{ kind: "dropShadow", color: { var: "text" }, x, y, blur, spread }],
+      },
+    }) as doom.TreeNode
+
+  it.each([
+    ["an arrow of weight 3", line("arrow", 3)],
+    ["a line with round ends of weight 12", line("circle", 12)],
+    ["a line with filled heads of weight 12", line("triangle", 12)],
+    ["a line with crow's feet of weight 12", line("one-or-many", 12)],
+    ["a line with a label", line("none", 2, "Label")],
+    ["a 30 px outside stroke", outlined(0)],
+    ["a turned 30 px outside stroke", outlined(45)],
+    ["a hard shadow far to one side", shadowed(60, -50, 0, 20)],
+    ["a soft shadow", shadowed(0, 30, 40, 0)],
+  ])("holds all of %s, with clear paper on every side", async (_, node) => {
+    const deck = deckOf([node])
+    const { row, height, width, grey } = await seen(await paint(deck, { zoom: deck.layers[0]! }))
+    const edges = [
+      ...row(0),
+      ...row(height - 1),
+      ...Array.from({ length: height }, (_, y) => [grey(0, y), grey(width - 1, y)]).flat(),
+    ]
+    expect(Math.min(...edges)).toBeGreaterThan(235)
+    expect(Math.min(...Array.from({ length: height }, (_, y) => Math.min(...row(y))))).toBeLessThan(60)
+  })
+
+  it("sends an agent to a smaller width only when the picture has too many bytes", async () => {
+    const heavy = new ServerPictures({ ...pictureLimits, ms: 1 })
     const { fold, slide } = deckOf([shape(box(0, 0, 50, 50))])
     const request = {
       account: "one@example.com",
@@ -135,11 +196,20 @@ describe("a zoomed screenshot", () => {
       slide,
       sources: { fonts, asset: async () => undefined },
     }
-    const shot = await small.paint({ ...request, view: { grid: true } })
-    await small.close()
+    const shot = await heavy.paint({ ...request, view: { grid: true } })
+    await heavy.close()
     expect(shot).toMatchObject({
       failure: "refused",
-      note: expect.stringMatching(/smaller width, or take the whole slide\.$/),
+      note: expect.stringMatching(/too heavy for the server to paint \(painting took over 0\.001 s\)/),
+    })
+    expect(shot).not.toMatchObject({ note: expect.stringContaining("smaller width") })
+    const large = new ServerPictures(pictureLimits, new URL("./testing/large-picture-child.ts", import.meta.url))
+    const made = await large.paint({ ...request, view: { grid: true } })
+    await large.close()
+    expect(made).toEqual({
+      failure: "refused",
+      viewOnly: true,
+      note: `No screenshot of ${slide}: the picture is too detailed for the size limit. Ask for a smaller width.`,
     })
   })
 
@@ -164,6 +234,7 @@ describe("a zoomed screenshot", () => {
     const deck = deckOf([shape(box(2400, 300, 40, 40))])
     expect(await paint(deck, { zoom: deck.layers[0]! })).toEqual({
       failure: "refused",
+      viewOnly: true,
       note: `No screenshot of ${deck.layers[0]!}: no part of it shows on the slide. Use get for its box, or take the whole slide.`,
     })
   })

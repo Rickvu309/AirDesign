@@ -48,6 +48,37 @@ function placed(
   return undefined
 }
 
+function strokeReach({ geometry, stroke, strokes }: doom.Resolved): number {
+  if (stroke === null || strokes.length === 0 || stroke.sides !== undefined) return 0
+  const { weight, align } = stroke
+  if (geometry?.kind === "line")
+    return Math.max(
+      ...geometry.arrows.map((kind) => (weight + (kind === "none" ? 0 : doom.arrowhead(kind, weight).width)) / 2),
+    )
+  if (geometry?.kind === "path" || align === "center") return weight / 2
+  return align === "outside" ? weight : 0
+}
+
+function inkOf({ node, at }: NonNullable<ReturnType<typeof placed>>): ScreenshotArea {
+  const { geometry, fills, effects } = node
+  const { w, h } = node.box
+  const grown = (by: number, x = 0, y = 0) => ({ x: x - by, y: y - by, w: w + 2 * by, h: h + 2 * by })
+  const line = geometry?.kind === "line" ? geometry : undefined
+  const casts = fills.length > 0 && line === undefined
+  const shadows = effects.flatMap((effect) =>
+    casts && effect.kind === "dropShadow" ? [grown(Math.max(0, effect.spread) + effect.blur, effect.x, effect.y)] : [],
+  )
+  const parts = [grown(strokeReach(node)), ...shadows, ...(line?.label === undefined ? [] : [line.label])]
+  const points = parts.flatMap((part) =>
+    [part.x, part.x + part.w].flatMap((x) =>
+      [part.y, part.y + part.h].map((y) => doom.applyMatrix(at.matrix, { x, y })),
+    ),
+  )
+  const [xs, ys] = [points.map(({ x }) => x), points.map(({ y }) => y)]
+  const [x, y] = [Math.min(...xs), Math.min(...ys)]
+  return { x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y }
+}
+
 function zoomedOn(
   zoom: NonNullable<ScreenshotView["zoom"]>,
   nodes: readonly doom.Resolved[],
@@ -56,13 +87,10 @@ function zoomedOn(
   if (typeof zoom !== "string") return clamped(zoom, size)
   const found = placed(nodes, zoom, null)
   if (found === undefined) return undefined
-  const { left, top, right, bottom } = found.at.bounds
-  const box = { x: left, y: top, w: right - left, h: bottom - top }
-  const reach = (found.node.stroke?.weight ?? 0) / 2
-  if (clamped({ x: left - reach, y: top - reach, w: box.w + 2 * reach, h: box.h + 2 * reach }, size) === undefined)
-    return undefined
-  const margin = reach + Math.max(zoomLook.least, Math.max(box.w, box.h) * zoomLook.margin)
-  return clamped({ x: left - margin, y: top - margin, w: box.w + 2 * margin, h: box.h + 2 * margin }, size)
+  const { x, y, w, h } = inkOf(found)
+  if (clamped({ x, y, w, h }, size) === undefined) return undefined
+  const margin = Math.max(zoomLook.least, Math.max(w, h) * zoomLook.margin)
+  return clamped({ x: x - margin, y: y - margin, w: w + 2 * margin, h: h + 2 * margin }, size)
 }
 
 export function areaOf(

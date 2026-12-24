@@ -42,6 +42,9 @@ async function wholeSlides(
   return { shots, sheeted }
 }
 
+const refusesSlide = (shot: SlideShot | undefined) =>
+  typeof shot === "object" && shot.failure === "refused" && shot.viewOnly !== true
+
 export async function shotsWithDeck(
   paint: Paint,
   now: Now,
@@ -53,16 +56,23 @@ export async function shotsWithDeck(
   const { shots, sheeted } = await wholeSlides(paint, now, whole, deck, width)
   if (shots === "no painter" || sheeted === "no painter") return "no painter"
   const taken = new Map<Shot, SlideShot | undefined>()
+  const refused = new Map([...shots].filter(([, shot]) => refusesSlide(shot)))
   for (const shot of wanted) {
     const { slide, view: asked } = shot
     if (asked === undefined) {
       taken.set(shot, shots.get(slide))
       continue
     }
+    if (refused.has(slide)) {
+      taken.set(shot, refused.get(slide))
+      continue
+    }
     const { width: pixels, ...view } = asked
     const painted = await paint(now.deck, now.fold, [slide], pixels, view)
     if (painted === "no painter") return "no painter"
-    taken.set(shot, painted.get(slide))
+    const made = painted.get(slide)
+    if (refusesSlide(made)) refused.set(slide, made)
+    taken.set(shot, made)
   }
   return { shots: taken, sheeted }
 }

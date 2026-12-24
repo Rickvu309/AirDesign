@@ -38,7 +38,10 @@ export type PictureSources = {
   readonly asset: (sha256: StoredPicture) => Promise<Uint8Array | undefined>
 }
 
-type ServerShot = string | { readonly failure: "fonts" } | { readonly failure: "refused"; readonly note: string }
+type ServerShot =
+  | string
+  | { readonly failure: "fonts" }
+  | { readonly failure: "refused"; readonly note: string; readonly viewOnly?: true }
 
 export type PictureRequest = {
   readonly account: string
@@ -93,17 +96,23 @@ const unpainted = (slide: doom.NodeId): ServerShot => ({
 })
 const outside = (layer: string): ServerShot => ({
   failure: "refused",
+  viewOnly: true,
   note: `No screenshot of ${layer}: no part of it shows on the slide. Use get for its box, or take the whole slide.`,
 })
-const unviewed = (slide: doom.NodeId): ServerShot => ({
+const oversized = (slide: doom.NodeId): ServerShot => ({
   failure: "refused",
-  note: `No zoomed or ruled screenshot of ${slide}: the server could not paint it. Ask for a smaller width, or take the whole slide.`,
+  viewOnly: true,
+  note: `No screenshot of ${slide}: the picture is too detailed for the size limit. Ask for a smaller width.`,
+})
+const unviewed = (slide: doom.NodeId, why: Exclude<Halt, "busy">): ServerShot => ({
+  failure: "refused",
+  note: `No zoomed or ruled screenshot of ${slide}: ${why === "lost" ? "the server could not paint it" : `it is too heavy for the server to paint (${why.heavy})`}. Use get for measured boxes and problems, or take the whole slide while it is open in an AirDesign tab.`,
 })
 const shotHalted = (slide: doom.NodeId, why: Halt, view: ScreenshotView | undefined): ServerShot =>
   why === "busy"
     ? busy(slide)
     : view !== undefined
-      ? unviewed(slide)
+      ? unviewed(slide, why)
       : why === "lost"
         ? unpainted(slide)
         : heavy(slide, why.heavy)
@@ -184,6 +193,7 @@ export class ServerPictures {
           } else if ("failure" in made && made.failure === "fonts") resolve({ failure: "fonts" })
           else if ("failure" in made && made.failure === "outside")
             resolve(outside(typeof view?.zoom === "string" ? view.zoom : slide))
+          else if ("failure" in made && made.failure === "bytes") resolve(oversized(slide))
           else resolve(shotHalted(slide, "lost", view))
         },
         halt: (why) => resolve(shotHalted(slide, why, view)),
