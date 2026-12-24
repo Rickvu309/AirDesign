@@ -38,6 +38,7 @@ const upDown = ["ArrowDown", "ArrowUp", "End", "Home"]
 const controlKeys: Readonly<Record<string, readonly string[]>> = {
   "apps/web/src/admin/admin-aira-chart.tsx": ["ArrowLeft", "ArrowRight"],
   "apps/web/src/admin/admin-charts.tsx": ["ArrowLeft", "ArrowRight"],
+  "apps/web/src/admin/admin-jump.tsx": ["ArrowDown", "ArrowUp", "Enter", "k"],
   "apps/web/src/admin/admin-returning.tsx": arrows,
   "apps/web/src/aira/aira-composer.tsx": ["Enter"],
   "apps/web/src/deck-view/agent-changes.tsx": [" ", "Enter"],
