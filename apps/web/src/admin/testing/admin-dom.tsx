@@ -79,8 +79,8 @@ export function loader(
       asked.push(`take ${JSON.stringify(ask)}`)
       return { kind: "refused", refusal: "spent" }
     },
-    overview: async (hideTeam) => {
-      asked.push(`overview ${String(hideTeam)}`)
+    overview: async (hideTeam, days) => {
+      asked.push(`overview ${String(hideTeam)} ${String(days)}`)
       return overview
     },
     people: async (hideTeam) => {
@@ -99,8 +99,8 @@ export function loader(
       asked.push(`health ${service}`)
       return overview && (healthServices[service].source as never)
     },
-    service: async (service, hideTeam) => {
-      asked.push(`${service} ${String(hideTeam)}`)
+    service: async (service, hideTeam, days) => {
+      asked.push(`${service} ${String(hideTeam)} ${String(days)}`)
       return overview && (answersOf(services)[service] as never)
     },
     personService: async (service, _hideTeam, email) => {
@@ -121,6 +121,11 @@ export async function show(load: AdminLoader, path = "/admin", navigate: (path: 
   await act(async () =>
     root.render(<AdminPage notFound={<NotFoundPage kind="address" />} path={path} navigate={navigate} load={load} />),
   )
+}
+
+export async function leave() {
+  await act(async () => root.unmount())
+  root = createRoot(host)
 }
 
 export const panel = (name: string) => window.document.querySelector(`[data-service="${name}"]`)

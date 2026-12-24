@@ -16,7 +16,7 @@ import {
 } from "../../apps/web/src/admin/admin-health-sample.ts"
 import type { HealthServices } from "../../apps/web/src/admin/admin-health.tsx"
 import type { OverviewServices, PersonServices } from "../../apps/web/src/admin/admin-services.tsx"
-import { adminCopy } from "../../apps/web/src/copy/admin-copy.ts"
+import { adminBarsTitle, adminCopy } from "../../apps/web/src/copy/admin-copy.ts"
 import { adminHealthCopy } from "../../apps/web/src/copy/admin-health-copy.ts"
 import { productCopy } from "../../apps/web/src/copy/product-copy.ts"
 import { test } from "./deck-test"
@@ -138,7 +138,7 @@ for (const [size, viewport] of Object.entries(sizes)) {
       const release = await serveAdmin(page, services)
       release.overview()
       await page.goto("/admin")
-      await expect(page.getByText(adminCopy.weeksTitle)).toBeVisible()
+      await expect(page.getByText(adminBarsTitle(true))).toBeVisible()
       await expect(page.locator("[data-service] [aria-busy]")).toHaveCount(4)
       const before = await places(page)
       release.services()

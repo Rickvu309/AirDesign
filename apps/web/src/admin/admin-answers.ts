@@ -1,4 +1,4 @@
-import type { AdminHealthServices, AdminOverviewServices, AdminPersonServices } from "@airdesign/catalog"
+import type { AdminHealthServices, AdminOverviewServices, AdminPeriod, AdminPersonServices } from "@airdesign/catalog"
 import { useEffect, useEffectEvent, useState } from "react"
 import type { AdminLoader } from "./admin-load"
 import type { HealthServices } from "./admin-health"
@@ -67,13 +67,21 @@ function issuesIn(feedback: Feedback): string | null {
   return issues.length === 0 ? null : issues.join(" ")
 }
 
-export function useOverviewServices(load: AdminLoader, hideTeam: boolean, feedback: Feedback): OverviewServices {
+export function useOverviewServices(
+  load: AdminLoader,
+  hideTeam: boolean,
+  days: AdminPeriod,
+  feedback: Feedback,
+): OverviewServices {
+  function ask<Name extends keyof AdminOverviewServices>(name: Name) {
+    return () => load.service(name, hideTeam, days)
+  }
   return {
-    sentry: served(useAnswer("sentry", () => load.service("sentry", hideTeam), true)),
-    posthog: served(useAnswer(`posthog ${String(hideTeam)}`, () => load.service("posthog", hideTeam), false)),
-    github: served(useAnswer("github", () => load.service("github", hideTeam), true)),
-    intercom: served(useAnswer("intercom", () => load.service("intercom", hideTeam), true)),
-    links: linked(useAnswer(issuesIn(feedback), () => load.service("linear", hideTeam), true)),
+    sentry: served(useAnswer("sentry", ask("sentry"), true)),
+    posthog: served(useAnswer(`posthog ${String(hideTeam)} ${String(days)}`, ask("posthog"), false)),
+    github: served(useAnswer("github", ask("github"), true)),
+    intercom: served(useAnswer("intercom", ask("intercom"), true)),
+    links: linked(useAnswer(issuesIn(feedback), ask("linear"), true)),
   }
 }
 

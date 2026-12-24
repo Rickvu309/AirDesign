@@ -1,4 +1,11 @@
-import type { AdminCreditEntry, AdminOverview, AdminPeople, AdminPerson, AdminPersonView } from "@airdesign/catalog"
+import type {
+  AdminBar,
+  AdminCreditEntry,
+  AdminOverview,
+  AdminPeople,
+  AdminPerson,
+  AdminPersonView,
+} from "@airdesign/catalog"
 import type { AdminCreditDesk } from "./admin-load"
 import type { AdminService, OverviewServices, PersonServices } from "./admin-services"
 
@@ -71,25 +78,48 @@ export const samplePeople: AdminPeople = {
   ],
 }
 
+function sampleBar(on: string, names: readonly string[], to = on): AdminBar {
+  const who = samplePeople.people
+    .filter((each) => names.some((name) => each.email === `${name}@example.com`))
+    .map(({ email, name }) => ({ email, name }))
+  return { from: on, to, partial: false, people: who.length, who }
+}
+
 export const sampleOverview: AdminOverview = {
   at: "2026-12-23T03:34:00Z",
   people: 11,
-  newPeople: 2,
-  active: 2,
   decks: 27,
-  newDecks: 5,
   connected: 5,
   agents: ["Claude", "Claude Code", "Codex"],
-  airaCost: { month: "2026-12", people: 8_960_000_000, all: 32_170_000_000 },
-  weeks: [
-    { monday: "2026-11-16", people: 0, partial: false },
-    { monday: "2026-11-23", people: 1, partial: false },
-    { monday: "2026-11-30", people: 5, partial: false },
-    { monday: "2026-12-07", people: 2, partial: false },
-    { monday: "2026-12-14", people: 3, partial: false },
-    { monday: "2026-12-21", people: 2, partial: true },
+  period: {
+    days: 7,
+    from: "2026-12-17T00:00:00Z",
+    before: { from: "2026-12-10T00:00:00Z", to: "2026-12-16T03:34:00Z" },
+  },
+  figures: {
+    signedUp: { value: 2, before: 1, people: 1, line: [0, 0, 0, 0, 1, 1, 0] },
+    active: { value: 4, before: 4, people: 4, line: [1, 0, 0, 0, 2, 3, 1] },
+    madeDecks: { value: 5, before: 8, people: 2, line: [1, 0, 0, 0, 1, 3, 0] },
+    connected: { value: 1, before: null, people: 0, line: [0, 0, 1, 0, 0, 0, 0] },
+    airaCost: {
+      value: 2_140_000_000,
+      before: 1_620_000_000,
+      people: 3,
+      line: [310_000_000, 0, 0, 0, 420_000_000, 1_290_000_000, 120_000_000],
+    },
+  },
+  airaCostWithTeam: 9_870_000_000,
+  bars: [
+    sampleBar("2026-12-17", ["sam"]),
+    sampleBar("2026-12-18", []),
+    sampleBar("2026-12-19", []),
+    sampleBar("2026-12-20", []),
+    sampleBar("2026-12-21", ["ana", "leo"]),
+    sampleBar("2026-12-22", ["ana", "leo", "mia"]),
+    { ...sampleBar("2026-12-23", ["ana"]), partial: true },
   ],
-  funnel: { signedUp: 11, madeDeck: 8, usedAira: 6, connected: 5 },
+  funnel: { signedUp: 2, madeDeck: 1, usedAira: 1, connected: 0, undated: 0 },
+  hideTeam: true,
   hidden: 4,
   needsYou: {
     total: 5,
@@ -256,21 +286,80 @@ export const sampleServicesEmpty: OverviewServices = {
   links: new Map(),
 }
 
+const quietFigure = { value: 0, before: null, people: 0, line: [0, 0, 0, 0, 0, 0, 0] }
+
 export const sampleOverviewEmpty: AdminOverview = {
   ...sampleOverview,
   people: 0,
-  newPeople: 0,
-  active: 0,
   decks: 0,
-  newDecks: 0,
   connected: 0,
   agents: [],
-  airaCost: { month: "2026-12", people: 0, all: 0 },
-  weeks: sampleOverview.weeks.map((week) => ({ ...week, people: 0 })),
-  funnel: { signedUp: 0, madeDeck: 0, usedAira: 0, connected: 0 },
+  figures: {
+    signedUp: quietFigure,
+    active: quietFigure,
+    madeDecks: quietFigure,
+    connected: quietFigure,
+    airaCost: quietFigure,
+  },
+  airaCostWithTeam: 0,
+  bars: sampleOverview.bars.map((bar) => ({ ...bar, people: 0, who: [] })),
+  funnel: { signedUp: 0, madeDeck: 0, usedAira: 0, connected: 0, undated: 0 },
+  hideTeam: true,
   hidden: 0,
   needsYou: { total: 0, people: [] },
   feedback: [],
+}
+
+const monthDays = [0, 1, 0, 2, 3, 1, 0, 0, 2, 4, 3, 2, 0, 1, 2, 5, 4, 3, 0, 0, 2, 3, 6, 4, 1, 0, 0, 2, 3, 1]
+const sampleNames = ["ana", "ben", "leo", "mia", "sam", "noname"]
+const everyDay = (from: string, at: number) => new Date(Date.parse(from) + at * 86_400_000).toISOString().slice(0, 10)
+
+export const sampleOverviewMonth: AdminOverview = {
+  ...sampleOverview,
+  people: 128,
+  decks: 310,
+  connected: 41,
+  airaCostWithTeam: 61_200_000_000,
+  period: {
+    days: 30,
+    from: "2026-11-24T00:00:00Z",
+    before: { from: "2026-10-25T00:00:00Z", to: "2026-11-23T03:34:00Z" },
+  },
+  figures: {
+    signedUp: { value: 34, before: 21, people: 21, line: monthDays },
+    active: { value: 26, before: 31, people: 26, line: monthDays },
+    madeDecks: { value: 88, before: 88, people: 24, line: monthDays.map((each) => each * 2) },
+    connected: { value: 12, before: 9, people: 9, line: monthDays.map((each) => Math.floor(each / 2)) },
+    airaCost: { value: 48_300_000_000, before: 44_100_000_000, people: 18, line: monthDays },
+  },
+  bars: monthDays.map((count, at) => ({
+    ...sampleBar(everyDay("2026-11-24", at), sampleNames.slice(0, count)),
+    partial: at === 29,
+  })),
+  funnel: { signedUp: 34, madeDeck: 25, usedAira: 19, connected: 11, undated: 0 },
+}
+
+export const sampleOverviewQuarter: AdminOverview = {
+  ...sampleOverview,
+  period: {
+    days: 90,
+    from: "2026-09-25T00:00:00Z",
+    before: { from: "2026-06-27T00:00:00Z", to: "2026-09-24T03:34:00Z" },
+  },
+  figures: {
+    ...sampleOverviewEmpty.figures,
+    signedUp: { value: 4, before: null, people: 0, line: [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 1] },
+    active: { value: 9, before: null, people: 0, line: [0, 0, 0, 0, 0, 0, 1, 0, 1, 5, 2, 3, 4] },
+    madeDecks: { value: 27, before: null, people: 0, line: [0, 0, 0, 0, 0, 0, 1, 0, 2, 9, 2, 8, 5] },
+  },
+  bars: [0, 0, 0, 0, 0, 0, 1, 0, 1, 5, 2, 3, 4].map((count, at) => {
+    const from = everyDay("2026-09-24", at * 7)
+    return {
+      ...sampleBar(at === 0 ? "2026-09-25" : from, sampleNames.slice(0, count), everyDay(from, 6)),
+      partial: at === 12,
+    }
+  }),
+  funnel: { signedUp: 4, madeDeck: 3, usedAira: 2, connected: 1, undated: 7 },
 }
 
 export const samplePerson: AdminPersonView = {

@@ -14,6 +14,14 @@ export async function liveAgents(db: Sql, email?: string): Promise<AgentRow[]> {
   return found.rows
 }
 
+export async function firstConnections(db: Sql): Promise<{ readonly principal: string; readonly connected: Date }[]> {
+  const found = await db.query<{ principal: string; connected: Date }>(
+    `select principal, min(connected) as connected from session.oauth_grant
+     where connected is not null group by principal`,
+  )
+  return found.rows
+}
+
 export async function connectedDays(
   db: Sql,
   email: string,

@@ -40,7 +40,7 @@ describe("the admin operation", () => {
     })
     expect(answer.fields.result).toEqual([overview, overview])
     expect(asked).toEqual([
-      { view: "overview", hideTeam: true },
+      { view: "overview", days: 7, hideTeam: true },
       { view: "person", email: "ana@example.com", hideTeam: false },
     ])
   })
@@ -53,6 +53,15 @@ describe("the admin operation", () => {
     expect(stray.fields).toMatchObject({ ok: false, refusal: "field", field: "email", fault: "form" })
     const nobody = await call("execute", { script: `admin({ view: "person", email: "bo@example.com" })` })
     expect(nobody.fields).toMatchObject({ ok: false, refusal: "field", field: "email" })
+  })
+
+  it("compares the overview over the period it is asked for, and refuses a period or a view that has none", async () => {
+    const { call, asked } = agent(true)
+    await call("execute", { script: `admin({ view: "overview", days: 90 })` })
+    expect(asked).toEqual([{ view: "overview", days: 90, hideTeam: true }])
+    for (const script of [`admin({ view: "overview", days: 14 })`, `admin({ view: "people", days: 7 })`])
+      expect((await call("execute", { script })).fields).toMatchObject({ ok: false, refusal: "field", field: "days" })
+    expect(asked).toHaveLength(1)
   })
 
   it.each([

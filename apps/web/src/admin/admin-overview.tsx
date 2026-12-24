@@ -1,34 +1,30 @@
-import type { AdminConversations, AdminOverview, AdminSentryIssues } from "@airdesign/catalog"
+import type { AdminConversations, AdminOverview, AdminPeriod, AdminSentryIssues } from "@airdesign/catalog"
 import { Check, LoaderCircle, X } from "lucide-react"
 import {
+  adminBarsTitle,
   adminChecks,
+  adminCompared,
   adminCopy,
-  adminCostTitle,
   adminDay,
+  adminExports,
   adminFeedbackFrom,
-  adminMoney,
   adminOpenCount,
   adminPlural,
-  adminStamp,
-  adminThisWeek,
   adminToolShare,
   adminWhen,
-  adminWithOwnUse,
 } from "@/copy/admin-copy"
 import { cn } from "@/lib/class-names"
-import { Funnel, WeekChart } from "./admin-charts"
-import { AdminHeader, AdminHideTeam, AdminLink, AdminPanel, AdminQuiet, AdminTag, AdminTile } from "./admin-parts"
+import { Funnel, PeriodChart } from "./admin-charts"
+import { Figures } from "./admin-figures"
+import { AdminHeader, AdminHideTeam, AdminLink, AdminPanel, AdminQuiet, AdminTag } from "./admin-parts"
 import { adminRow, adminText, type AdminNavigate } from "./admin-nav"
 import { NeedsYou } from "./admin-needs"
+import { AdminPeriodControl } from "./admin-period"
 import { AdminServicePanel, type IssueLinks, type OverviewServices } from "./admin-services"
 
 type Feedback = AdminOverview["feedback"]
 
 const shownRows = 5
-
-function growth(count: number) {
-  return <span className={count > 0 ? "text-positive-text" : undefined}>{adminThisWeek(count)}</span>
-}
 
 export function IssueList({ data, rows }: { data: AdminSentryIssues; rows: number }) {
   if (data.issues.length === 0) return <AdminQuiet>{adminCopy.noErrors}</AdminQuiet>
@@ -161,44 +157,40 @@ export function ShipRow({
 export function AdminOverviewView({
   data,
   services,
+  days,
+  onDays,
   hideTeam,
   onHideTeam,
   navigate,
 }: {
   data: AdminOverview
   services: OverviewServices
+  days: AdminPeriod
+  onDays: (days: AdminPeriod) => void
   hideTeam: boolean
   onHideTeam: (next: boolean) => void
   navigate: AdminNavigate
 }) {
   return (
     <>
-      <AdminHeader title={adminCopy.overview} note={adminStamp(data.at)}>
+      <AdminHeader title={adminCopy.overview} note={adminCompared(data.at, data.period.days)}>
+        <AdminPeriodControl days={days} onDays={onDays} />
         <AdminHideTeam hideTeam={hideTeam} hidden={data.hidden} onHideTeam={onHideTeam} />
       </AdminHeader>
       <NeedsYou needsYou={data.needsYou} navigate={navigate} />
-      <div className="grid grid-cols-5 gap-3 max-lg:grid-cols-2">
-        <AdminTile label={adminCopy.people} value={data.people} note={growth(data.newPeople)} />
-        <AdminTile label={adminCopy.activePeople} value={data.active} note={adminCopy.editedDeck} />
-        <AdminTile label={adminCopy.decksMade} value={data.decks} note={growth(data.newDecks)} />
-        <AdminTile
-          label={adminCopy.connectedAgent}
-          value={data.connected}
-          note={data.agents.length === 0 ? adminCopy.noneYet : data.agents.join(", ")}
-        />
-        <AdminTile
-          label={adminCostTitle(data.airaCost.month)}
-          value={adminMoney(data.airaCost.people)}
-          note={adminWithOwnUse(data.airaCost.all)}
-        />
-      </div>
-      <div className="mt-3 grid grid-cols-[3fr_2fr] gap-3 max-lg:grid-cols-1">
-        <AdminPanel title={adminCopy.weeksTitle} tag={adminCopy.database}>
-          <WeekChart weeks={data.weeks} />
-        </AdminPanel>
-        <AdminPanel title={adminCopy.funnelTitle} tag={adminCopy.database}>
-          <Funnel funnel={data.funnel} />
-        </AdminPanel>
+      <div
+        aria-busy={days !== data.period.days || hideTeam !== data.hideTeam}
+        className="transition-opacity duration-150 aria-busy:opacity-60 motion-reduce:transition-none"
+      >
+        <Figures data={data} />
+        <div className="mt-3 grid grid-cols-[3fr_2fr] gap-3 max-lg:grid-cols-1">
+          <AdminPanel title={adminBarsTitle(data.bars.length === data.period.days)} tag={adminCopy.database}>
+            <PeriodChart key={data.bars[0]?.from} bars={data.bars} navigate={navigate} />
+          </AdminPanel>
+          <AdminPanel title={adminCopy.funnelTitle} tag={adminCopy.database}>
+            <Funnel funnel={data.funnel} />
+          </AdminPanel>
+        </div>
       </div>
       <div className="mt-3 grid grid-cols-[1.2fr_1fr_1fr] gap-3 max-lg:grid-cols-1">
         <AdminServicePanel
@@ -216,7 +208,7 @@ export function AdminOverviewView({
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <div className={adminText.figure}>{product.exports}</div>
-                  <div className={adminText.dense}>{adminCopy.exports}</div>
+                  <div className={adminText.dense}>{adminExports(days)}</div>
                 </div>
                 <div>
                   <div className={adminText.figure}>{product.toolCalls}</div>

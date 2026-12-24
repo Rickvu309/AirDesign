@@ -1,5 +1,6 @@
 import type {
   AdminConversations,
+  AdminPeriod,
   AdminPersonProduct,
   AdminProduct,
   AdminSentryIssues,
@@ -20,14 +21,10 @@ import {
   type Json,
   type SourceDesk,
 } from "./admin-ask.js"
+import { periodOf } from "./admin-figures.js"
 
 const fresh = 7 * 86_400_000
 const shown = 5
-
-function weekStart(now: number): number {
-  const day = new Date(now)
-  return Date.UTC(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate() - ((day.getUTCDay() + 6) % 7))
-}
 
 const sentryNames = ["SENTRY_READ_TOKEN", "SENTRY_ORG", "SENTRY_PROJECTS"]
 export const posthogNames = ["POSTHOG_READ_KEY", "POSTHOG_PROJECT_ID"]
@@ -116,22 +113,26 @@ export async function hogql(desk: SourceDesk, query: string, values: Json): Prom
 
 const teamOut = "and toString(properties.internal) != 'true'"
 
-export function posthogOverview(desk: SourceDesk, hideTeam: boolean): Promise<AdminSource<AdminProduct>> {
+export function posthogOverview(
+  desk: SourceDesk,
+  hideTeam: boolean,
+  days: AdminPeriod,
+): Promise<AdminSource<AdminProduct>> {
   const posthog = desk.settings.posthog
-  return kept(desk, `posthog:${String(hideTeam)}`, posthog ? undefined : posthogNames, async () => {
-    const values = { monday: new Date(weekStart(desk.now())).toISOString() }
+  return kept(desk, `posthog:${String(hideTeam)}:${String(days)}`, posthog ? undefined : posthogNames, async () => {
+    const values = { from: new Date(periodOf(desk.now(), days).from).toISOString() }
     const team = hideTeam ? teamOut : ""
     const [counts, tools] = await Promise.all([
       hogql(
         desk,
         `select countIf(event = 'deck_exported'), countIf(event = 'mcp_tool_called') from events
-         where event in ('deck_exported', 'mcp_tool_called') and timestamp >= toDateTime({monday}) ${team}`,
+         where event in ('deck_exported', 'mcp_tool_called') and timestamp >= toDateTime({from}) ${team}`,
         values,
       ),
       hogql(
         desk,
         `select toString(properties.tool), count() from events
-         where event = 'mcp_tool_called' and timestamp >= toDateTime({monday}) ${team}
+         where event = 'mcp_tool_called' and timestamp >= toDateTime({from}) ${team}
          group by 1 order by 2 desc limit 1`,
         values,
       ),

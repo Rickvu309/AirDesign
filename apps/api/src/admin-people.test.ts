@@ -91,7 +91,7 @@ it("gives each person their stage and the days they were active in the last 30, 
 })
 
 it("agrees with Needs you about someone whose decks are gone but who worked with Aira", async () => {
-  const read = await adminOverview(deps(), "ana@example.com", { hideTeam: true })
+  const read = await adminOverview(deps(), "ana@example.com", { hideTeam: true, days: 7 })
   if (read === "not-found") throw new Error("The admin was refused")
   const flo = read.needsYou.people.find((each) => each.email === "flo@example.com")
   expect(flo?.needs.map((need) => need.kind)).toEqual(["quiet"])

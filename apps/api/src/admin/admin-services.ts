@@ -4,6 +4,7 @@ import type {
   AdminOverviewAnswer,
   AdminHealthAnswer,
   AdminOverviewServices,
+  AdminPeriod,
   AdminPersonAnswer,
   AdminPersonServices,
   AdminServiceAsk,
@@ -34,12 +35,13 @@ import {
 } from "./admin-sources.js"
 
 type Asks<Services> = { readonly [Name in keyof Omit<Services, "linear">]: () => Promise<Services[Name]> }
+type OverviewAsk = { readonly hideTeam: boolean; readonly days: AdminPeriod }
 type Feedback = readonly { readonly issue: string | null }[]
 
-function overviewAsks(desk: AdminDesk, hideTeam: boolean): Asks<AdminOverviewServices> {
+function overviewAsks(desk: AdminDesk, { hideTeam, days }: OverviewAsk): Asks<AdminOverviewServices> {
   return {
     sentry: () => sentryOverview(desk),
-    posthog: () => posthogOverview(desk, hideTeam),
+    posthog: () => posthogOverview(desk, hideTeam, days),
     github: () => githubOverview(desk),
     intercom: () => intercomOverview(desk),
   }
@@ -76,20 +78,19 @@ export async function adminService(deps: AdminDeps, viewer: string | undefined, 
     const shown = feedbackShown(desk, ask.email === undefined ? sent.filter((row) => kept(row.email)) : sent, 1)
     return { links: [...(await linksOf(desk, shown))].map(([issue, link]) => ({ issue, link })) }
   }
-  return ask.email === undefined
-    ? overviewAsks(desk, ask.hideTeam)[ask.service]()
-    : personAsks(desk, ask.email)[ask.service]()
+  return ask.email === undefined ? overviewAsks(desk, ask)[ask.service]() : personAsks(desk, ask.email)[ask.service]()
 }
 
 async function wholeOverview(
   deps: AdminDeps,
   desk: AdminDesk,
   viewer: string | undefined,
-  hideTeam: boolean,
+  ask: OverviewAsk,
 ): Promise<AdminOverviewAnswer | "not-found"> {
-  const page = await adminOverview(deps, viewer, { hideTeam })
+  const page = await adminOverview(deps, viewer, ask)
   if (page === "not-found") return page
-  const asks = overviewAsks(desk, hideTeam)
+  const { bars, ...totals } = page
+  const asks = overviewAsks(desk, ask)
   const [feedback, sentry, posthog, github, intercom] = await Promise.all([
     linked(desk, page.feedback),
     asks.sentry(),
@@ -97,7 +98,7 @@ async function wholeOverview(
     asks.github(),
     asks.intercom(),
   ])
-  return { ...page, feedback, sentry, posthog, github, intercom }
+  return { ...totals, feedback, sentry, posthog, github, intercom, bars }
 }
 
 async function wholePerson(
@@ -147,6 +148,6 @@ export function adminReads(given: Omit<AdminDeps, "desk">, desk: AdminDesk | und
           ? adminPeople(deps, email, ask)
           : ask.view === "health"
             ? wholeHealth(deps, desk, email)
-            : wholeOverview(deps, desk, email, ask.hideTeam)
+            : wholeOverview(deps, desk, email, ask)
   }
 }

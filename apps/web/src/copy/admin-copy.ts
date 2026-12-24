@@ -20,7 +20,9 @@ const stamp = new Intl.DateTimeFormat("en-GB", {
   timeZoneName: "short",
 })
 const wholeDollars = new Intl.NumberFormat("en", { style: "currency", currency: "USD", maximumFractionDigits: 0 })
-const monthName = new Intl.DateTimeFormat("en", { month: "long", timeZone: "UTC" })
+const wholeShare = new Intl.NumberFormat("en", { style: "percent" })
+const fineShare = new Intl.NumberFormat("en", { style: "percent", maximumSignificantDigits: 1 })
+const shareOf = (by: number) => (Math.abs(by) < 0.01 ? fineShare : wholeShare)
 
 export const adminCopy = {
   admin: "Admin",
@@ -37,13 +39,16 @@ export const adminCopy = {
   tryAgain: "Try again",
   hideTeam: "Hide team and test accounts",
   open: "Open",
-  activePeople: "Active this week",
+  period: "Period",
+  activePeople: "Active people",
   editedDeck: "edited a deck",
   decksMade: "Decks made",
-  connectedAgent: "Connected their agent",
-  noneYet: "none yet",
-  weeksTitle: "People who edited a deck, per week",
-  soFar: "so far",
+  connectedAgent: "Connected an agent",
+  teamCounted: "team counted",
+  barBefore: "Show the bar before",
+  barAfter: "Show the bar after",
+  chooseBar: "Choose a bar to see who. The striped one is still counting.",
+  nobodyNew: "No one signed up in this period.",
   funnelTitle: "From sign-up to their own agent",
   signedUp: "Signed up",
   madeDeck: "Made a deck",
@@ -53,7 +58,6 @@ export const adminCopy = {
   noErrors: "No unresolved errors.",
   isNew: "new",
   product: "Product",
-  exports: "PDF exports this week",
   toolCalls: "agent tool calls",
   topTool: "Most used agent tool",
   noTool: "No agent tool calls yet.",
@@ -228,16 +232,53 @@ export function adminStamp(iso: string): string {
   return stamp.format(Date.parse(iso))
 }
 
-export function adminCostTitle(month: string): string {
-  return `Aira cost in ${monthName.format(Date.parse(`${month}-01T00:00:00Z`))}`
+export function adminPeriodName(days: number): string {
+  return `${days} days`
 }
 
-export function adminWithOwnUse(nanodollars: number): string {
-  return `${adminMoney(nanodollars)} with your own use`
+export function adminExports(days: number): string {
+  return `PDF exports in ${adminPeriodName(days)}`
 }
 
-export function adminThisWeek(count: number): string {
-  return count > 0 ? `+${count} this week` : "none new this week"
+export function adminCompared(at: string, days: number): string {
+  return `${adminStamp(at)}. Compared with the ${adminPeriodName(days)} before, up to the same time of day.`
+}
+
+export function adminWithTeam(nanodollars: number): string {
+  return `${adminMoney(nanodollars)} with the team`
+}
+
+export function adminNow(count: number): string {
+  return `${count} now`
+}
+
+export function adminConnectedNow(count: number): string {
+  return `${count} connected now`
+}
+
+export function adminInAll(count: number): string {
+  return `${count} in all`
+}
+
+export type AdminTrend =
+  | { readonly kind: "unknown" | "same" }
+  | { readonly kind: "difference" | "share"; readonly by: number }
+
+export function adminChange(trend: AdminTrend, words: (value: number) => string): string {
+  switch (trend.kind) {
+    case "unknown":
+      return "No earlier data"
+    case "same":
+      return "No change"
+    case "difference":
+      return `${trend.by > 0 ? "+" : "−"}${words(Math.abs(trend.by))}`
+    case "share":
+      return `${trend.by > 0 ? "+" : "−"}${shareOf(trend.by).format(Math.abs(trend.by))}`
+  }
+}
+
+export function adminBefore(value: string): string {
+  return `from ${value}`
 }
 
 export function adminHidden(count: number): string {
@@ -260,8 +301,35 @@ export function adminFunnelNote(signedUp: number, madeDeck: number, connected: n
   return `${madeDeck} of ${signedUp} made a deck. ${connected} connected their own agent.`
 }
 
-export function adminWeekBar(day: string, people: number, partial: boolean): string {
-  return `Week of ${adminDate(day)}: ${adminPlural(people, "person", "people")}${partial ? ` ${adminCopy.soFar}` : ""}`
+export function adminUndated(count: number): string {
+  return `${count === 1 ? "1 more person" : `${count} more people`} signed up before dates were kept.`
+}
+
+type AdminBarLine = {
+  readonly from: string
+  readonly to: string
+  readonly people: number
+  readonly partial: boolean
+}
+
+function barSpan({ from, to }: AdminBarLine): string {
+  return from === to ? adminDate(from) : `${adminDate(from)} to ${adminDate(to)}`
+}
+
+export function adminBarName(bar: AdminBarLine): string {
+  return `${barSpan(bar)}: ${adminPlural(bar.people, "person", "people")}${bar.partial ? " so far" : ""}`
+}
+
+export function adminBarPeople(bar: AdminBarLine): string {
+  return bar.people === 0 ? `No one edited a deck, ${barSpan(bar)}` : adminBarName(bar)
+}
+
+export function adminMorePeople(count: number): string {
+  return `and ${count} more`
+}
+
+export function adminBarsTitle(everyDay: boolean): string {
+  return `People who edited a deck, per ${everyDay ? "day" : "week"}`
 }
 
 export function adminChecks(passed: number, total: number): string {
