@@ -7,6 +7,7 @@ import type { IntercomSecrets } from "./account/intercom-token.js"
 import type { AiraSettings } from "./aira/aira.js"
 import type { Closing } from "./aira/aira-closing.js"
 import type { FontSource } from "./platform/font-source.js"
+import type { Leaving } from "./platform/leaving.js"
 import type { DeckListen } from "./platform/listen.js"
 import type { Sender } from "./platform/mail.js"
 import type { InviteMails } from "./platform/mail-limit.js"
@@ -50,6 +51,7 @@ export type ApiOptions = {
   readonly viewHold?: number
   readonly aira?: AiraSettings
   readonly closing?: Closing
+  readonly leaving?: Leaving
   readonly forwardSecret?: string
   readonly inviteMails?: InviteMails
   readonly track?: Track

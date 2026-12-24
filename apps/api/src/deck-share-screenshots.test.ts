@@ -3,6 +3,7 @@ import { afterAll, beforeAll, expect, it } from "vitest"
 
 import { doomViewHost } from "./doom/doom-route.js"
 import type { DeckScreenshots } from "./doom/deck-screenshots.js"
+import { Leaving } from "./platform/leaving.js"
 import type { DeckListen } from "./platform/listen.js"
 import { type Person, type SharingStack, sharingStack } from "./testing/sharing-stack.js"
 
@@ -53,7 +54,14 @@ function wantingScreenshots() {
   } as unknown as DeckListen
   return {
     leases,
-    options: { deck: stack.deck, listen, screenshots, track: () => undefined, countClient: () => undefined },
+    options: {
+      deck: stack.deck,
+      listen,
+      leaving: new Leaving(),
+      screenshots,
+      track: () => undefined,
+      countClient: () => undefined,
+    },
   }
 }
 

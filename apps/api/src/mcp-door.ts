@@ -1,6 +1,7 @@
 import type { IncomingMessage, ServerResponse } from "node:http"
 import { installPagePath, readHost } from "@airdesign/catalog"
 import { redirect, sendJson } from "./http-response.js"
+import { parsedJson } from "./parsed-json.js"
 
 const unservedMethod = "This address does not answer that method."
 const unreadHost = "The request host could not be read."
@@ -41,4 +42,9 @@ export async function answeredAtMcpDoor({ req, res, body, options }: Asked): Pro
   res.setHeader("cache-control", "no-store")
   redirect(res, options.siteOrigin + installPagePath)
   return true
+}
+
+export function listensForChanges(body: Buffer): boolean {
+  const sent = parsedJson(body)
+  return typeof sent === "object" && sent !== null && "method" in sent && sent.method === "subscriptions/listen"
 }
