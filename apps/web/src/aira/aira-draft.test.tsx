@@ -121,6 +121,7 @@ it("marks a reply undone when its run is undone elsewhere, with no view of its o
           undo={async () => "refused"}
           undoneRun={() => undone}
           runSlides={{
+            size: () => ({ w: 1920, h: 1080 }),
             numberOf: () => undefined,
             paint: () => null,
             select: () => undefined,

@@ -57,7 +57,6 @@ export function ChatDeckView() {
   const remote = useMemo(() => (chat === null ? null : chatDoomRemote(chat)), [chat])
   const source = useMemo(() => (chat === null ? undefined : chatAssets(chat)), [chat])
   const { displayMode, availableDisplayModes, safeAreaInsets } = context
-  const fullscreen = displayMode === "fullscreen"
   const canFullscreen = availableDisplayModes?.includes("fullscreen") ?? false
   const shell = useMemo<Shell>(
     () =>
@@ -82,7 +81,7 @@ export function ChatDeckView() {
     chat.sizeTo({ width: Math.ceil(window.innerWidth), height: quietHeight })
   }, [chat, shown])
 
-  if (remote === null || shown === undefined) return <OpeningDeck insets={fullscreen ? safeAreaInsets : undefined} />
+  if (remote === null || shown === undefined) return <OpeningDeck />
   if (shown === null) return <NoDeck />
   return <DeckView key={shown.deck} shown={shown} remote={remote} shell={shell} source={source} />
 }

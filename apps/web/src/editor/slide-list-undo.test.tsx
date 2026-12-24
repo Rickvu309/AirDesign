@@ -67,7 +67,7 @@ function Harness({ deck }: { deck: Deck }) {
       setCurrent(held[0] === undefined ? 0 : held[0] + 1)
       return { picked: copies, order }
     },
-    thumbHeight: 101,
+    size: { w: 1920, h: 1080 },
     live: stillDeck,
     thumb: () => null,
   }

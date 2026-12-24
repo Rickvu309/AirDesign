@@ -1,11 +1,12 @@
 import type { Run, RunRow } from "@airdesign/catalog"
+import { act } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
-import { expect, it } from "vitest"
+import { expect, it, onTestFinished, vi } from "vitest"
 import { airaCopy, airaFileCopy } from "@/copy/aira-copy"
 import { productCopy } from "@/copy/product-copy"
 import { ExchangeView } from "./aira-reply"
 import { AiraPlanDock } from "./aira-plan-dock"
-import type { RunSlides } from "./aira-run-views"
+import { AiraPlan, AiraRunSummary, type RunSlides } from "./aira-run-views"
 import { openedAs } from "@/lib/testing/opened-as"
 
 const rows: readonly RunRow[] = [
@@ -40,6 +41,7 @@ const rows: readonly RunRow[] = [
 const run: Run = { brief: { audience: "Board", answer: "Renewals drove growth", style: "Quiet" }, rows }
 
 const slides: RunSlides = {
+  size: () => ({ w: 1920, h: 1080 }),
   numberOf: (slide) => Number(slide.split(":")[1]),
   paint: (slide) => <i data-painted={slide} />,
   select: () => undefined,
@@ -100,6 +102,88 @@ it("puts each slide's thumbnail on its row, stamps only a looked-at slide, and d
   expect(rows[1]).not.toContain("data-aira-stamp")
   expect(rows[2]).not.toContain("data-painted")
   expect(view.match(/data-aira-stamp/gu)).toHaveLength(1)
+})
+
+const story = { w: 1080, h: 1920 }
+const a4 = { w: 1414, h: 2000 }
+const square = { w: 1080, h: 1080 }
+const wideDeck = { w: 1920, h: 1080 }
+const classicDeck = { w: 1440, h: 1080 }
+
+it.each([
+  { name: "a Story", size: story, picture: 17, frame: "width:19px;height:32px" },
+  { name: "an A4 page", size: a4, picture: 22, frame: "width:24px;height:33px" },
+  { name: "a Square", size: square, picture: 31, frame: "width:33px;height:33px" },
+  { name: "a wide deck", size: wideDeck, picture: 42, frame: undefined },
+  { name: "a 4:3 deck", size: classicDeck, picture: 42, frame: undefined },
+])("frames $name whole on its plan row, before and after its slide exists", ({ size, picture, frame }) => {
+  const view = renderToStaticMarkup(
+    openedAs(
+      size.h < size.w ? "deck" : "page",
+      <AiraPlan
+        run={run}
+        slides={{ ...slides, size: () => size, paint: (_, width) => <i data-width={width} /> }}
+        onExpand={undefined}
+      />,
+    ),
+  )
+  expect(view.match(/data-width="[^"]*"/gu)).toEqual(Array(2).fill(`data-width="${String(picture)}"`))
+  const frames = [...view.matchAll(/<span class="aira-plan-thumb[^"]*"(?: style="([^"]*)")?/gu)].map(
+    ([, style]) => style,
+  )
+  expect(frames).toEqual(Array(6).fill(frame))
+})
+
+it.each([
+  { name: "a Story", size: story, picture: 42 },
+  { name: "an A4 page", size: a4, picture: 53 },
+  { name: "a Square", size: square, picture: 75 },
+  { name: "a wide deck", size: wideDeck, picture: 101 },
+  { name: "a 4:3 deck", size: classicDeck, picture: 101 },
+])("deals $name no taller than a 4:3 slide", async ({ size, picture }) => {
+  const name = "jsdom"
+  const { JSDOM } = (await import(name)) as {
+    JSDOM: new (html: string) => { window: Window & typeof globalThis }
+  }
+  const { window } = new JSDOM("<!doctype html><html><body></body></html>")
+  Object.defineProperty(window.HTMLElement.prototype, "clientWidth", { value: 326 })
+  for (const [key, value] of Object.entries({
+    window,
+    document: window.document,
+    HTMLElement: window.HTMLElement,
+    Element: window.Element,
+    Node: window.Node,
+    ResizeObserver: class {
+      observe() {}
+      disconnect() {}
+    },
+    IS_REACT_ACT_ENVIRONMENT: true,
+  }))
+    vi.stubGlobal(key, value)
+  const { createRoot } = await import("react-dom/client")
+  const host = document.createElement("div")
+  const root = createRoot(host)
+  onTestFinished(async () => {
+    await act(async () => root.unmount())
+    window.close()
+    vi.unstubAllGlobals()
+  })
+  await act(async () =>
+    root.render(
+      openedAs(
+        size.h < size.w ? "deck" : "page",
+        <AiraRunSummary
+          run={run}
+          stopped={false}
+          slides={{ ...slides, size: () => size, paint: (_, width) => <i data-width={width} /> }}
+          changed={["s:1"]}
+        >
+          {null}
+        </AiraRunSummary>,
+      ),
+    ),
+  )
+  expect(host.querySelector("[data-width]")?.getAttribute("data-width")).toBe(String(picture))
 })
 
 it("builds the first planned row once no row is being checked, and dashes nothing after the run", () => {

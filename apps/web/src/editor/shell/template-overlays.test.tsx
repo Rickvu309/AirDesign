@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server"
 import { expect, it, vi } from "vitest"
 import type { ExportFlow } from "@/export/export-flow"
+import { sampleDeck } from "@/samples/sample-slides"
 import { TemplateOverlays, type TemplateMode } from "./template-overlays"
 
 vi.mock("@airdesign/render", () => ({ DoomSlide: () => <i /> }))
@@ -10,7 +11,7 @@ const exporting = {
   dismissExported: () => undefined,
   control: {
     openDialog: () => undefined,
-    target: { live: { view: () => ({}), subscribe: () => () => undefined }, slides: ["s:1"] },
+    target: { live: { view: () => sampleDeck.doom, subscribe: () => () => undefined }, slides: ["s:1"] },
   },
 } as unknown as ExportFlow
 

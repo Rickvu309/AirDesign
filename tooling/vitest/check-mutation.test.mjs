@@ -1,4 +1,3 @@
-import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import { parse } from "yaml"
 import {
@@ -8,6 +7,7 @@ import {
   fellReport,
   holdsNoCode,
   linkedPaths,
+  linkedPathsIn,
   raisedRecords,
   ratchetLines,
   ratchetVerdict,
@@ -281,9 +281,7 @@ same(
 )
 same(
   "the repo's linked skill folders are among them",
-  linkedPaths(execFileSync("git", ["ls-files", "-s"], { encoding: "utf8" })).includes(
-    "/.claude/skills/verify-airdesign",
-  ),
+  linkedPathsIn(process.cwd()).includes("/.claude/skills/verify-airdesign"),
   true,
 )
 

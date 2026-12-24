@@ -57,7 +57,7 @@ afterAll(() => {
 
 function Notes(props: { readonly text: string }) {
   const [text, setText] = useState(props.text)
-  return createElement(NotesBar, { text, onEdit: setText })
+  return createElement(NotesBar, { text, onEdit: setText, startsOpen: true })
 }
 
 function rendered(text: string) {
@@ -131,7 +131,8 @@ it("shows the notes it is given while the field has the focus", () => {
   const host = window.document.createElement("div")
   window.document.body.append(host)
   root = createRoot(host)
-  const shown = (text: string) => root?.render(createElement(NotesBar, { text, onEdit: () => undefined }))
+  const shown = (text: string) =>
+    root?.render(createElement(NotesBar, { text, onEdit: () => undefined, startsOpen: true }))
   act(() => shown("Talk"))
   expect(field(host).value).toBe("Talk")
   field(host).focus()
@@ -213,7 +214,7 @@ it("keeps static notes read-only and cancels a drag without toggling", () => {
   const host = window.document.createElement("div")
   window.document.body.append(host)
   root = createRoot(host)
-  act(() => root?.render(createElement(NotesBar, { text: "Read only" })))
+  act(() => root?.render(createElement(NotesBar, { text: "Read only", startsOpen: true })))
   expect(field(host).readOnly).toBe(true)
   pointer(host, "pointerdown", 400)
   pointer(host, "pointermove", 280)
@@ -233,7 +234,7 @@ it("starts with a compact notes field", () => {
   const host = window.document.createElement("div")
   window.document.body.append(host)
   root = createRoot(host)
-  act(() => root?.render(createElement(NotesBar, { text: "" })))
+  act(() => root?.render(createElement(NotesBar, { text: "", startsOpen: true })))
   expect(handle(host).ariaExpanded).toBe("true")
   expect(field(host).closest("[data-notes-bar]")?.getAttribute("style")).toContain("160px")
 })

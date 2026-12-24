@@ -5,11 +5,15 @@ import { checkedCount } from "@/aira/aira-run"
 import { Button } from "@/components/ui/button"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { cn } from "@/lib/class-names"
+import { pictureWidth } from "@/editing/picture-width"
 import { MessageResponse } from "@/components/ai-elements/message"
 import { useOpenProduct } from "@/lib/open-product"
 import "./aira-run-views.css"
 
+type PageSize = { readonly w: number; readonly h: number }
+
 export type RunSlides = {
+  readonly size: () => PageSize
   readonly numberOf: (slide: string) => number | undefined
   readonly paint: (slide: string, width: number) => ReactNode
   readonly select: (slide: string) => void
@@ -21,6 +25,15 @@ const unwatched = () => () => undefined
 
 export function useWatched(subscribe: RunSlides["subscribe"], read: () => string): void {
   useSyncExternalStore(subscribe ?? unwatched, read, read)
+}
+
+function useSlideSize(slides: RunSlides | undefined): PageSize | undefined {
+  const size = slides?.size()
+  useWatched(slides?.subscribe, () => {
+    const now = slides?.size()
+    return now === undefined ? "" : `${String(now.w)}x${String(now.h)}`
+  })
+  return size
 }
 
 const planLimit = 6
@@ -62,6 +75,7 @@ function PlanRow({
   row,
   number,
   slides,
+  size,
   building,
   live,
   fresh,
@@ -70,6 +84,7 @@ function PlanRow({
   readonly row: RunRow
   readonly number: number
   readonly slides: RunSlides | undefined
+  readonly size: PageSize | undefined
   readonly building: boolean
   readonly live: boolean
   readonly fresh: boolean
@@ -81,6 +96,7 @@ function PlanRow({
   const flashes = useLandsLive(looked, fresh)
   const lands = useLandsLive(stamped, fresh)
   const shown = slide === undefined ? undefined : slides?.numberOf(slide)
+  const picture = size === undefined ? rowThumbWidth : pictureWidth(rowThumbWidth, size)
   return (
     <li
       data-plan-state={state}
@@ -91,7 +107,14 @@ function PlanRow({
       data-row-enter={enter === undefined ? undefined : ""}
       style={enter === undefined ? undefined : ({ "--row-index": enter } as CSSProperties)}
     >
-      <span className="aira-plan-thumb relative flex">
+      <span
+        className="aira-plan-thumb relative flex justify-self-center"
+        style={
+          size === undefined || picture === rowThumbWidth
+            ? undefined
+            : { width: picture + 2, height: Math.round((picture * size.h) / size.w) + 2 }
+        }
+      >
         {slide === undefined || shown === undefined || slides === undefined ? (
           <span aria-hidden="true" className="aira-plan-empty" />
         ) : (
@@ -104,7 +127,7 @@ function PlanRow({
             onClick={() => slides.select(slide)}
           >
             <div aria-hidden="true" className="pointer-events-none relative">
-              {slides.paint(slide, rowThumbWidth)}
+              {slides.paint(slide, picture)}
               {flashes ? <span className="aira-look-flash absolute inset-0 bg-white" data-aira-look /> : null}
             </div>
           </Button>
@@ -136,6 +159,7 @@ function PlanRows({
   rows,
   start,
   slides,
+  size,
   live,
   entering,
   lookedAtOpen,
@@ -144,6 +168,7 @@ function PlanRows({
   readonly rows: readonly RunRow[]
   readonly start: number
   readonly slides: RunSlides | undefined
+  readonly size: PageSize | undefined
   readonly live: boolean
   readonly entering: boolean
   readonly lookedAtOpen: ReadonlySet<string>
@@ -157,6 +182,7 @@ function PlanRows({
           row={row}
           number={start + index}
           slides={slides}
+          size={size}
           building={row.key === building}
           live={live}
           fresh={!lookedAtOpen.has(row.key)}
@@ -182,7 +208,8 @@ export function AiraPlan({
   const [expanded, setExpanded] = useState(false)
   const [entering] = useState(live)
   const [lookedAtOpen] = useState(() => new Set(run.rows.flatMap(({ key, looked }) => (looked ? [key] : []))))
-  const rows = { run, slides, live, lookedAtOpen }
+  const size = useSlideSize(slides)
+  const rows = { run, slides, size, live, lookedAtOpen }
   return (
     <section aria-label={airaCopy.plan} className={cn(runCard, "flex flex-col gap-1.5 p-2.5")} data-aira-plan-rows>
       <header className="mb-0.5 flex min-w-0 items-baseline gap-2">
@@ -257,6 +284,7 @@ function ReceiptSlides({
 }) {
   const product = useOpenProduct()
   const { grid, cardWidth } = useCardWidth()
+  const size = useSlideSize(slides)
   useWatched(slides?.subscribe, () => slides?.changed(changed).join(" ") ?? "")
   if (slides === undefined) return null
   const titles = new Map(run.rows.flatMap(({ slide, title }) => (slide === undefined ? [] : [[slide, title]])))
@@ -268,25 +296,28 @@ function ReceiptSlides({
     })
     .toSorted((one, other) => one.number - other.number)
   if (dealt.length === 0) return null
+  const picture = cardWidth === undefined || size === undefined ? cardWidth : pictureWidth(cardWidth, size)
   return (
     <>
       <div ref={grid} className="aira-deal grid grid-cols-3 gap-2" data-aira-dealt-slides>
         {dealt.map(({ slide, number }, at) => (
-          <span key={slide} className="aira-deal-card relative flex" style={dealFrom(at, dealt.length)}>
-            <Button
-              type="button"
-              variant="slide-preview"
-              size="bare"
-              aria-label={airaFileCopy[product].openRunSlide(number)}
-              data-aira-slide={slide}
-              onClick={() => slides.select(slide)}
-            >
-              <div aria-hidden="true" className="pointer-events-none">
-                {cardWidth === undefined ? null : slides.paint(slide, cardWidth)}
-              </div>
-            </Button>
-            <span aria-hidden="true" className="aira-deal-number">
-              {number}
+          <span key={slide} className="aira-deal-card flex" style={dealFrom(at, dealt.length)}>
+            <span className={cn("relative flex", picture === cardWidth ? "flex-1" : "mx-auto")}>
+              <Button
+                type="button"
+                variant="slide-preview"
+                size="bare"
+                aria-label={airaFileCopy[product].openRunSlide(number)}
+                data-aira-slide={slide}
+                onClick={() => slides.select(slide)}
+              >
+                <div aria-hidden="true" className="pointer-events-none">
+                  {picture === undefined ? null : slides.paint(slide, picture)}
+                </div>
+              </Button>
+              <span aria-hidden="true" className="aira-deal-number">
+                {number}
+              </span>
             </span>
           </span>
         ))}

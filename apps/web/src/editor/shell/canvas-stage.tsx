@@ -285,6 +285,8 @@ export function CanvasStage({
                   selected={selected.ids}
                   hovered={hover}
                   marquee={marquee}
+                  drawingText={tool === "text"}
+                  covers={!placed}
                   editing={session !== null}
                   crop={crop}
                   cropUrl={cropUrl}

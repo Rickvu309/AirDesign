@@ -48,6 +48,10 @@ function padding(insets: HostContext["safeAreaInsets"]) {
   return { paddingTop: top, paddingRight: right, paddingBottom: bottom, paddingLeft: left }
 }
 
+const tallestSheet = 560
+
+const sheetMargin = 32
+
 type Picked = { readonly slide: doom.NodeId; readonly layers: readonly doom.NodeId[] }
 
 function Selection({
@@ -219,13 +223,13 @@ function DeckCard({
     chooseSlide(index)
   }
   const { size } = doom.deckOf(view)
-  const wide = room?.width
+  const tall = size.h >= size.w
+  const whole = Math.round(((room?.width ?? 0) * size.h) / size.w)
   const many = slides.length > 1
 
   useLayoutEffect(() => {
-    if (wide === undefined) return
-    fitHeight(Math.round((wide * size.h) / size.w) + (bar.current?.offsetHeight ?? 0))
-  }, [fitHeight, wide, size.w, size.h])
+    if (whole > 0) fitHeight((tall ? Math.min(whole, tallestSheet) : whole) + (bar.current?.offsetHeight ?? 0))
+  }, [fitHeight, whole, tall])
 
   const clear = () => {
     restoreStage()
@@ -248,7 +252,8 @@ function DeckCard({
     if (next !== at) choose(next)
   }
 
-  const width = room === null ? 0 : fitWidth(room, size, { x: 0, top: 0, bottom: 0 })
+  const sheet = tall && room !== null && room.height < whole
+  const width = room === null ? 0 : fitWidth(room, size, sheet ? sheetMargin : 0)
   return (
     <div
       className="deck-view flex h-dvh flex-col"
@@ -267,7 +272,15 @@ function DeckCard({
         }}
       >
         {slide !== undefined && width > 0 ? (
-          <ViewSlide view={view} slide={slide} width={width} assetUrl={assetUrl} picked={layers} onPick={pick} />
+          <ViewSlide
+            view={view}
+            slide={slide}
+            width={width}
+            assetUrl={assetUrl}
+            picked={layers}
+            onPick={pick}
+            className={sheet && "deck-view-paper"}
+          />
         ) : null}
       </main>
       <div ref={bar} className="deck-view-bar flex h-10 shrink-0 items-center gap-1 border-t pr-1.5 pl-3">
@@ -368,16 +381,11 @@ function Unavailable({ retried, onRetry }: { readonly retried: boolean; readonly
   )
 }
 
-export function OpeningDeck({ insets }: { readonly insets: HostContext["safeAreaInsets"] }) {
+export function OpeningDeck() {
   return (
-    <div className="deck-view flex h-dvh flex-col" style={padding(insets)} role="status" aria-busy="true">
+    <div className="deck-view" role="status" aria-busy="true">
       <span className="sr-only">{deckViewCopy.opening}</span>
-      <div
-        className="deck-view-stage-placeholder flex min-h-0 flex-1 items-center justify-center overflow-hidden p-4"
-        aria-hidden="true"
-      >
-        <Skeleton className="aspect-video" />
-      </div>
+      <Skeleton className="h-dvh" />
     </div>
   )
 }
@@ -405,8 +413,7 @@ function OpenDeck({
         {opening.outdated && <OutdatedPill id={shown.deck} shell={shell} />}
       </>
     )
-  if (opening.status === "loading")
-    return <OpeningDeck insets={shell.displayMode === "fullscreen" ? shell.safeAreaInsets : undefined} />
+  if (opening.status === "loading") return <OpeningDeck />
   if (opening.status === "unavailable") return <Unavailable retried={retried} onRetry={onRetry} />
   return opening.status === "newer" ? (
     <Away

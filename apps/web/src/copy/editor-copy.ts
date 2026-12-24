@@ -1,6 +1,7 @@
 import { forEachProduct } from "./product-words.ts"
 
 export const editorCopy = {
+  coveredByApp: "Covered by app controls",
   tools: "Tools",
   toolMove: "Move",
   toolHand: "Hand tool",

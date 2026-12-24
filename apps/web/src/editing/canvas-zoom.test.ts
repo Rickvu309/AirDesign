@@ -70,6 +70,17 @@ describe("canvas zoom", () => {
     expect(notesWidth(room, { width: 300, height: 300 })).toBe(600)
   })
 
+  it("keeps presenter notes wide enough to write in under a tall page, and as wide as the slide in a deck", () => {
+    const short = { width: 900, height: 297 }
+    expect(notesWidth(short, { width: 167, height: 297 })).toBe(297)
+    expect(notesWidth(short, { width: 210, height: 297 })).toBe(297)
+    expect(notesWidth(short, { width: 297, height: 297 })).toBe(297)
+    expect(notesWidth({ width: 240, height: 297 }, { width: 167, height: 297 })).toBe(240)
+    for (const width of [1920, 1440]) expect(notesWidth(short, { width, height: 1080 })).toBe(Math.min(900, width))
+    expect(notesWidth(short, { width: 528, height: 297 })).toBe(528)
+    expect(notesWidth(short, { width: 396, height: 297 })).toBe(396)
+  })
+
   it("widens presenter notes with a zoomed-in slide up to the room's width", () => {
     expect(notesWidth(room, { width: 700, height: 700 })).toBe(700)
     expect(notesWidth(room, { width: 1600, height: 900 })).toBe(800)

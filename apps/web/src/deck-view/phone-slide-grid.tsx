@@ -4,10 +4,12 @@ import { Button } from "@/components/ui/button"
 import { slideViewCopy } from "@/copy/slide-view-copy"
 import { cn } from "@/lib/class-names"
 import { slideNumber } from "@/lib/slide-numbering"
-import { useRoom, ViewSlide } from "./view-slide"
+import { fitWidth, useRoom, ViewSlide } from "./view-slide"
 import { useOpenProduct } from "@/lib/open-product"
 
 const gap = 12
+const padding = 16
+const numberHeight = 20
 const columnsAt = (width: number) => (width >= 560 ? 3 : 2)
 
 export function PhoneSlideGrid({
@@ -26,9 +28,11 @@ export function PhoneSlideGrid({
   const product = useOpenProduct()
   const [list, room] = useRoom("grid")
   const current = useRef<HTMLButtonElement>(null)
-  const inner = room === null ? 0 : room.width - 2 * 16
+  const inner = room === null ? 0 : room.width - 2 * padding
   const columns = columnsAt(inner)
   const width = Math.max(0, Math.floor((inner - gap * (columns - 1)) / columns))
+  const rowRoom = room === null ? 0 : room.height - 2 * padding - numberHeight
+  const picture = fitWidth({ width, height: Math.max(width, rowRoom) }, doom.deckOf(view).size)
   useLayoutEffect(() => {
     if (width > 0) current.current?.scrollIntoView({ block: "nearest" })
   }, [width])
@@ -41,7 +45,11 @@ export function PhoneSlideGrid({
     >
       <ol className="grid" style={{ gridTemplateColumns: `repeat(${String(columns)}, minmax(0, 1fr))`, gap }}>
         {slides.map((slide, index) => (
-          <li key={slide} className="flex flex-col gap-1">
+          <li
+            key={slide}
+            className="mx-auto flex w-full flex-col gap-1"
+            style={picture < width ? { maxWidth: picture } : undefined}
+          >
             <span className="relative block">
               <span
                 className={cn(
@@ -53,7 +61,7 @@ export function PhoneSlideGrid({
                   <ViewSlide
                     view={view}
                     slide={slide}
-                    width={width}
+                    width={picture}
                     assetUrl={assetUrl}
                     picked={[]}
                     onPick={undefined}

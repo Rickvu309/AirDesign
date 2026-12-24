@@ -1,6 +1,6 @@
-import type * as doom from "@airdesign/doom"
+import * as doom from "@airdesign/doom"
 import { DoomSlide } from "@airdesign/render"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, type CSSProperties } from "react"
 import { cn } from "@/lib/class-names"
 
 export function TemplateSlideFrame({
@@ -16,6 +16,8 @@ export function TemplateSlideFrame({
   readonly rounded?: string
   readonly assetUrl?: ((asset: string) => string | undefined) | undefined
 }) {
+  const { size } = doom.deckOf(view)
+  const ratio = size.w / size.h
   const host = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(0)
 
@@ -35,11 +37,13 @@ export function TemplateSlideFrame({
   return (
     <div
       ref={host}
+      data-template-slide=""
       className={cn(
-        "relative aspect-video w-full overflow-hidden bg-white outline-1 -outline-offset-1 outline-black/10",
+        "relative w-full overflow-hidden bg-white outline-1 -outline-offset-1 outline-black/10",
         rounded,
         className,
       )}
+      style={{ aspectRatio: ratio, "--page-ratio": ratio } as CSSProperties}
     >
       {width > 0 ? (
         <DoomSlide doom={view} slide={slide} width={width} {...(assetUrl === undefined ? {} : { assetUrl })} />

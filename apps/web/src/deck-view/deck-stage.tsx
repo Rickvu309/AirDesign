@@ -34,7 +34,7 @@ const looks: readonly Look[] = ["grid", "slide"]
 
 const zoomStep = { in: 1.25, out: 0.8 } as const
 
-const previewWidth = 56
+const previewRoom = { width: 56, height: 42 }
 
 const previewGap = 6
 
@@ -261,8 +261,9 @@ export function DeckStage({
     return () => document.removeEventListener("keydown", listen)
   }, [])
 
+  const previewWidth = fitWidth(previewRoom, size)
   const previewHeight = Math.round(((previewWidth * size.h) / size.w) * 2) / 2
-  const width = room === null ? 0 : fitWidth(room, size, { x: room.width < 640 ? 24 : 40, top: 64, bottom: 28 })
+  const width = room === null ? 0 : fitWidth(room, size, room.width < 640 ? 48 : 80, size.h < size.w ? 92 : 108)
   const [firstLayer] = layers
   const layerName =
     firstLayer !== undefined && layers.length === 1 ? doom.propOf(view.nodes.get(firstLayer), "name") : undefined
@@ -335,7 +336,11 @@ export function DeckStage({
       <span
         aria-hidden="true"
         className="deck-view-ring"
-        style={{ height: previewHeight + 4, transform: `translateX(${String(at * (previewWidth + previewGap))}px)` }}
+        style={{
+          width: previewWidth,
+          height: previewHeight,
+          transform: `translateX(${String(at * (previewWidth + previewGap))}px)`,
+        }}
       />
       {slides.map((each, index) => (
         <div key={each} className="relative flex-none">

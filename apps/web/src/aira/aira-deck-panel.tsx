@@ -72,6 +72,7 @@ export const AiraDeckPanel = memo(function AiraDeckPanel({
   const runSlides = useMemo((): RunSlides => {
     const byId = new Map(slides.map((slide, at) => [String(slide), { slide, number: at + 1 }]))
     return {
+      size: () => doom.deckOf(deck.view()).size,
       numberOf: (slide) => byId.get(slide)?.number,
       paint: (id, width) => {
         const slide = byId.get(id)?.slide
