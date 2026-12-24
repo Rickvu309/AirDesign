@@ -1,6 +1,7 @@
 layer: feature
 dependencies:
   - apps/web/src/copy
+  - apps/web/src/motion
 enforce_folder_privacy: true
 public:
   - play.ts

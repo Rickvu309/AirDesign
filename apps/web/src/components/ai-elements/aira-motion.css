@@ -17,14 +17,12 @@
   --aira-handoff-delay: 60ms;
   --aira-morph-delay: 60ms;
   --aira-viewfinder-hold: 120ms;
-  --aira-stamp-delay: 220ms;
-  --aira-nudge-delay: 380ms;
+  --aira-stamp-delay: 860ms;
+  --aira-nudge-delay: 1020ms;
 
-  --aira-loop-twinkle: 1200ms;
   --aira-loop-sheen: 1100ms;
   --aira-loop-orbit: 1100ms;
   --aira-loop-nib: 500ms;
-  --aira-loop-unplugged: 1600ms;
   --aira-loop-pulse: 1400ms;
 }
 

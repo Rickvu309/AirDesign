@@ -1,0 +1,5 @@
+layer: platform
+public:
+  - motion.ts
+max_public_names: 13
+max_lines: 50

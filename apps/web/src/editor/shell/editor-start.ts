@@ -1,5 +1,5 @@
 import type * as doom from "@airdesign/doom"
-import type { AiraStart } from "@/aira/aira-panel"
+import type { AiraStart } from "@/aira/aira-start"
 import type { GeneralAccess } from "@/copy/template-copy"
 import type { Saving } from "@/editing/save-shown"
 import type { ShownPanel } from "./kept-panel"

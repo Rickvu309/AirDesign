@@ -88,8 +88,6 @@ describe("a dropped reply", () => {
     expect(waiting).toEqual({ phase: "reconnecting" })
     const markup = view(exchange([], "working"), waiting?.phase)
     expect(markup).toContain(airaCopy.reconnecting)
-    expect(markup).toContain('data-aira-mark="unplugged"')
-    expect(markup).toContain("data-aira-spark")
   })
 
   it("clears the reconnecting line as soon as the call answers again", () => {
@@ -103,25 +101,16 @@ describe("a dropped reply", () => {
   })
 })
 
-describe("the status mark", () => {
+describe("the status line", () => {
   const running = { kind: "tool", id: "t1", name: "airdesign_execute", state: "working" } satisfies AiraStep
 
-  it("is the Aira mark, its star twinkling only while Aira thinks", () => {
-    for (const phase of ["waiting", "next"] as const) {
-      const markup = view(exchange([], "working"), phase)
-      expect(markup).toContain('data-aira-mark="aira"')
-      expect(markup).toContain('d="M4.5 20.5 9.4 10.2"')
-      expect(markup).toContain('d="M19.5 20.5 14.6 10.2"')
-      expect(markup).toMatch(/data-aira-mark="aira"[^>]*data-moving/u)
-      expect(markup).toContain("data-aira-star")
-      expect(markup).not.toContain("halo")
-    }
-    expect(view(exchange([], "stopped"))).not.toContain("data-aira-mark")
+  it("is words alone while Aira works, since Aira itself stands on the message box", () => {
+    for (const phase of ["waiting", "next", "reconnecting"] as const)
+      expect(view(exchange([], "working"), phase)).toMatch(/data-aira-activity="[a-z]+"><span class="aira-phase-roll/u)
   })
 
-  it("keeps one busy signal: a running step's spinner hides the mark", () => {
-    const tool = view(exchange([running], "working"), "tool")
-    expect(tool).not.toContain("data-aira-mark")
+  it("keeps one busy signal: a running step's spinner takes the line's place", () => {
+    expect(view(exchange([running], "working"), "tool")).not.toContain("data-aira-activity")
     const markup = renderToStaticMarkup(
       openedAs(
         "deck",
@@ -135,7 +124,7 @@ describe("the status mark", () => {
         />,
       ),
     )
-    expect(markup).toMatch(/data-aira-mark="aira"[^>]*data-moving/u)
+    expect(markup).toContain('data-aira-activity="next"')
     expect(marks(markup)).not.toContain("progress")
   })
 

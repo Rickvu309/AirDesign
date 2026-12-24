@@ -3,7 +3,6 @@ import { EditorIcon } from "@/components/ui/editor-icons"
 import { ConversationEmptyState } from "@/components/ai-elements/conversation"
 import { airaCopy, airaFileCopy, airaStarters } from "@/copy/aira-copy"
 import { productCopy } from "@/copy/product-copy"
-import { AiraTile } from "@/components/ui/aira-tile"
 import { useOpenProduct } from "@/lib/open-product"
 import type { Product } from "@airdesign/doom"
 
@@ -61,7 +60,11 @@ export function AiraWelcome({
     )
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-3 pt-3 pb-4" data-aira-welcome>
-      <ConversationEmptyState icon={<AiraTile large />} title={productCopy.agentName} description={description}>
+      <ConversationEmptyState
+        icon={<span aria-hidden="true" className="size-10" data-aira-home />}
+        title={productCopy.agentName}
+        description={description}
+      >
         {starters === null ? null : <div className="mt-2 flex w-full max-w-62 flex-col gap-1.5">{starters}</div>}
       </ConversationEmptyState>
     </div>

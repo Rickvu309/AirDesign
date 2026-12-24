@@ -105,7 +105,7 @@ export function AiraComposer({
   }
   return (
     <form
-      className="flex shrink-0 flex-col px-3 pb-3"
+      className="relative flex shrink-0 flex-col px-3 pb-3"
       onSubmit={(event) => {
         event.preventDefault()
         setKeyed(false)

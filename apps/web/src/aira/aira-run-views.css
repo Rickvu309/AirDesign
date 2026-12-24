@@ -153,7 +153,7 @@
   }
 
   [data-stamp-landed] .aira-stamp {
-    animation: aira-receipt-fade var(--aira-quiet) var(--aira-ease-out) var(--aira-stamp-delay) both;
+    animation: aira-receipt-fade var(--aira-quiet) var(--aira-ease-out) both;
   }
 
   [data-dealt] :is(.aira-deal-card, .aira-deal-line) {

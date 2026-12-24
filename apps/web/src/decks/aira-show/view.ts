@@ -1,4 +1,4 @@
-import { clamp, easeInOut, lerp, mixInk } from "./motion"
+import { clamp, easeInOut, lerp, mixInk } from "@/motion/motion"
 import { drawShow } from "./show"
 import { baseline, buildStage, letterSize, middle, type Inks } from "./stage"
 
