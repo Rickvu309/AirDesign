@@ -6,7 +6,7 @@ type Merged = { ax: number; ay: number; bx: number; by: number; delta: Int32Arra
 type Arc = { from: number; to: number; dx: number; dy: number; used: boolean }
 
 const span = 1e7
-const near = 2
+const hair = 1e-3
 const spot = (x: number, y: number) => x * 16_777_216 + y
 
 const orient = (ax: number, ay: number, bx: number, by: number, cx: number, cy: number) =>
@@ -71,7 +71,10 @@ function crossings(edges: readonly Edge[], cuts: number[][], cell: number) {
       }
 }
 
-function snaps(edges: readonly Edge[], cuts: number[][], cell: number) {
+const liesOn = (e: Segment, offset: number) => Math.abs(offset) <= hair * Math.hypot(e.bx - e.ax, e.by - e.ay)
+const entersCell = (e: Segment, offset: number) => 2 * Math.abs(offset) < Math.abs(e.bx - e.ax) + Math.abs(e.by - e.ay)
+
+function snaps(edges: readonly Edge[], cuts: number[][], cell: number, catches: typeof liesOn) {
   const columns = Math.floor(span / cell) + 4
   const seen = new Set<number>()
   const cells = new Map<number, number[]>()
@@ -91,7 +94,7 @@ function snaps(edges: readonly Edge[], cuts: number[][], cell: number) {
   for (const list of cuts) for (let i = 0; i < list.length; i += 2) add(list[i]!, list[i + 1]!)
   edges.forEach((e, index) => {
     const length2 = (e.bx - e.ax) ** 2 + (e.by - e.ay) ** 2
-    covered(e, cell, near + 1, (key) => {
+    covered(e, cell, 1, (key) => {
       const list = cells.get(key)
       if (!list) return
       for (let k = 0; k < list.length; k += 2) {
@@ -100,8 +103,7 @@ function snaps(edges: readonly Edge[], cuts: number[][], cell: number) {
         if ((x === e.ax && y === e.ay) || (x === e.bx && y === e.by)) continue
         const t = ((x - e.ax) * (e.bx - e.ax) + (y - e.ay) * (e.by - e.ay)) / length2
         if (t <= 0 || t >= 1) continue
-        const o = orient(e.ax, e.ay, e.bx, e.by, x, y)
-        if (o * o <= near * near * length2) cuts[index]!.push(x, y)
+        if (catches(e, orient(e.ax, e.ay, e.bx, e.by, x, y))) cuts[index]!.push(x, y)
       }
     })
   })
@@ -134,13 +136,22 @@ function pieces(edges: readonly Edge[], cuts: number[][]): Edge[] {
   return out
 }
 
+function rounded(exact: readonly Edge[]): Edge[] {
+  const cuts = exact.map((): number[] => [])
+  snaps(exact, cuts, cellSize(exact), liesOn)
+  return pieces(exact, cuts).flatMap((e) => {
+    const [ax, ay, bx, by] = [Math.round(e.ax), Math.round(e.ay), Math.round(e.bx), Math.round(e.by)]
+    return ax === bx && ay === by ? [] : [{ ax, ay, bx, by, owner: e.owner }]
+  })
+}
+
 function planar(raw: readonly Edge[]): Edge[] {
   let edges = raw
   for (let round = 0; round < 8; round++) {
     const cuts = edges.map((): number[] => [])
     const cell = cellSize(edges)
     crossings(edges, cuts, cell)
-    snaps(edges, cuts, cell)
+    snaps(edges, cuts, cell, entersCell)
     const split = pieces(edges, cuts)
     if (split.length === edges.length) break
     edges = split
@@ -250,18 +261,18 @@ export function resolve(operands: readonly (readonly Ring[])[], inside: (w: Int3
   const extent = Math.max(right - left, bottom - top)
   if (!Number.isFinite(extent) || extent <= 0) return []
   const scale = span / extent
-  const raw: Edge[] = []
+  const exact: Edge[] = []
   operands.forEach((rings, owner) => {
     for (const ring of rings) {
-      const grid = ring.map((p) => [Math.round((p.x - left) * scale), Math.round((p.y - top) * scale)] as const)
+      const grid = ring.map((p) => [(p.x - left) * scale, (p.y - top) * scale] as const)
       for (let i = 0; i < grid.length; i++) {
         const [ax, ay] = grid[i]!
         const [bx, by] = grid[(i + 1) % grid.length]!
-        if (ax !== bx || ay !== by) raw.push({ ax, ay, bx, by, owner })
+        if (ax !== bx || ay !== by) exact.push({ ax, ay, bx, by, owner })
       }
     }
   })
-  const edges = merge(planar(raw), operands.length)
+  const edges = merge(planar(rounded(exact)), operands.length)
   const counts = windings(edges, operands.length, cellSize(edges))
   const ids = new Map<number, number>()
   const xy: number[] = []
