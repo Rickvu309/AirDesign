@@ -26,6 +26,7 @@ export function usePresentCubes(
   const latest = useRef(shown)
   const show = useRef<CubeShow | null>(null)
   const asked = useRef<Promise<CubeShow | null> | null>(null)
+  const taken = useRef(false)
   const arrived = useRef<number | null>(null)
   const slideNow = shown?.(at)
   const mark = slideNow === undefined ? "" : cubeMark(slideNow)
@@ -108,9 +109,8 @@ export function usePresentCubes(
       stop = () => watch.disconnect()
     }
     let press: Press | null = null
-    let taken = false
     const down = (event: PointerEvent) => {
-      taken = false
+      taken.current = false
       if (event.target instanceof Element && event.target.closest("[data-show-controls]") !== null) return
       const hit = event.button === 0 ? show.current?.hit(event.clientX, event.clientY) : null
       if (hit === null || hit === undefined) return
@@ -122,7 +122,7 @@ export function usePresentCubes(
       const [dx, dy] = [event.clientX - press.x, event.clientY - press.y]
       if (!press.turned) {
         if (Math.hypot(dx, dy) < pressReach) return
-        press.turned = taken = true
+        press.turned = taken.current = true
         show.current?.hold()
       }
       show.current?.swing(dx, dy, (event.timeStamp - press.at) / 1000)
@@ -135,13 +135,13 @@ export function usePresentCubes(
       if (root.hasPointerCapture(event.pointerId)) root.releasePointerCapture(event.pointerId)
       if (turned) show.current?.release(stillPreferred())
       else if (event.type === "pointerup" && !stillPreferred()) {
-        taken = true
+        taken.current = true
         show.current?.burst(hit)
       }
     }
     const click = (event: MouseEvent) => {
-      if (!taken) return
-      taken = false
+      if (!taken.current) return
+      taken.current = false
       event.stopPropagation()
       event.preventDefault()
     }

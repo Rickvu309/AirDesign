@@ -76,8 +76,12 @@ function shareOf(share: number): string {
 function noteOf(shares: readonly number[]): string {
   const rounded = shares.map((share) => Math.round(share * whole.percent))
   const total = rounded.reduce((sum, percent) => sum + percent, 0)
-  const odd = rounded.some((percent, at) => (percent === 0 || percent === whole.percent) && shares[at]! % 1 !== 0)
-  return odd || total === whole.percent ? "" : `Shares add up to ${String(total)}% because of rounding.`
+  const tiny = shares.filter((share, at) => share > 0 && rounded[at] === 0).length
+  const nearly = shares.filter((share, at) => share < 1 && rounded[at] === whole.percent).length
+  if (total === whole.percent || (total - nearly < whole.percent && total + tiny > whole.percent)) return ""
+  return tiny + nearly > 0
+    ? "Shares may not add up to 100% because of rounding."
+    : `Shares add up to ${String(total)}% because of rounding.`
 }
 
 function itemsOf({ shape, items, focus: chosen, suffix }: Given) {

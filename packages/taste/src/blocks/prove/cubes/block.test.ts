@@ -62,6 +62,13 @@ describe("the cubes", () => {
     expect(uneven.text("Part: Big").chars).toContain(">99%")
     expect(uneven.text("Part: Tiny").chars).toContain("<1%")
     expect(uneven.has("Note")).toBe(false)
+    for (const values of [
+      [4, 206, 206, 206, 378],
+      [4, 204, 204, 204, 384],
+    ]) {
+      const items = values.map((value, at) => [`Part ${String(at)}`, value])
+      expect(drawn("cubes", { shape: "ring", items }).text("Note").chars).toContain("may not add up")
+    }
   })
 
   it("draws every ring part above nothing and gives its hundred steps away whole", () => {

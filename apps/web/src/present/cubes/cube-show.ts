@@ -45,6 +45,7 @@ export class CubeShow {
     if (still || (scene === undefined && old === null)) {
       this.#swing = atRest()
       this.#on = next === null || scene === undefined ? null : { ...next, swarm: resting(scene) }
+      if (this.#on === null) this.#restore()
       this.#settle()
       return
     }
@@ -117,8 +118,15 @@ export class CubeShow {
 
   end() {
     cancelAnimationFrame(this.#frame)
-    for (const each of [this.#hidden, this.#quiet]) for (const show of each.values()) show()
+    this.#restore()
     this.#painter.end()
+  }
+
+  #restore() {
+    for (const each of [this.#hidden, this.#quiet]) {
+      for (const show of each.values()) show()
+      each.clear()
+    }
   }
 
   #point(x: number, y: number) {

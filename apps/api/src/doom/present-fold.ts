@@ -21,12 +21,13 @@ type Unpainted = {
 
 const pinLabel = "Part"
 
-function untouched(source: doom.Doom, block: doom.NodeId): boolean {
-  return doom
-    .childrenOf(source, block)
-    .flatMap(({ id }) => doom.childrenOf(source, id))
-    .filter((node) => doom.propOf(node, "geometry")?.kind === "path")
-    .every((node) => shown(node) && Object.keys(doom.propOf(node, "hand") ?? {}).length === 0)
+function cubeRoom(source: doom.Doom, block: doom.NodeId): { readonly w: number; readonly h: number } | undefined {
+  const plot = doom.childrenOf(source, block).find((node) => doom.propOf(node, "layout")?.mode === "plot")
+  const box = doom.propOf(plot, "box")
+  if (plot === undefined || box === undefined || !shown(plot)) return undefined
+  const drawn = doom.childrenOf(source, plot.id).filter((node) => doom.propOf(node, "geometry")?.kind === "path")
+  const untouched = drawn.every((node) => shown(node) && Object.keys(doom.propOf(node, "hand") ?? {}).length === 0)
+  return drawn.length > 0 && untouched ? { w: box.w, h: box.h } : undefined
 }
 
 function turnedScene(origin: doom.Props["origin"]): doom.Props["origin"] | undefined {
@@ -41,8 +42,9 @@ function turnedScene(origin: doom.Props["origin"]): doom.Props["origin"] | undef
 }
 
 function liveScene(source: doom.Doom, block: doom.NodeId, origin: doom.Props["origin"]) {
-  if (origin.block === "cubes") return untouched(source, block) ? cubesDrawn(origin) : undefined
-  return turnedScene(origin)
+  if (origin.block !== "cubes") return turnedScene(origin)
+  const room = cubeRoom(source, block)
+  return room === undefined ? undefined : cubesDrawn(origin, doom.deckOf(source), room)
 }
 
 const seen = (paints: readonly doom.Paint[] | undefined) => paints?.filter((paint) => paint.visible !== false)
