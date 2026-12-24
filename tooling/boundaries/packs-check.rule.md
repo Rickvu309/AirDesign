@@ -1,6 +1,6 @@
 # Every file has a home in a pack, and each pack's door and size stay within the budgets in its pack.yml
 
-`tooling/boundaries/packs-check.mjs` runs `ts-packwerk check` in the `package-boundaries` step, with `homes: true` in `packwerk.yml`.
+`tooling/boundaries/packs-check.mjs` runs `ts-packwerk check` in the `package-boundaries` step, with `homes: true` in `packwerk.yml`. It also writes `test-results/packs.md`, the page that draws every pack, and fails when that page cannot be built. Git ignores the page and the layout of `docs/pack.yml` refuses a committed one, so two pull requests never conflict in it; CI keeps it as the `packs` download.
 
 - home: a file no nested `pack.yml` holds belongs to the root `pack.yml`, whose `layout` names each file allowed outside a pack, so any other file fails `layout` with where it could go. A config file a tool needs at the root, or in a dot folder such as `.railway`, gets one line in that `layout` in the same pull request; ordinary source goes in a pack, as `ts-packwerk where <file>` says.
 - `max_public_names` caps how many names a pack's door exports, so a pack's surface grows only on purpose and in sight.

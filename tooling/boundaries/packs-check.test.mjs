@@ -1,17 +1,12 @@
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs"
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { runCli } from "ts-packwerk"
 import { checkPacks, findingLine } from "./packs-check.mjs"
 import { same } from "../shared/same.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
-same("the packs pass their rules and the page is current", await checkPacks(root), { status: 0, lines: [] })
-same("a stale page fails", await checkPacks(root, { page: "COMMANDS.md" }), {
-  status: 1,
-  lines: ["COMMANDS.md is stale; run ts-packwerk docs --out COMMANDS.md"],
-})
+same("the packs pass their rules and the page builds", await checkPacks(root), { status: 0, lines: [] })
 
 const finding = (fromPack, file) => ({
   rule: "layout",
@@ -69,16 +64,7 @@ write("packwerk.yml", 'include: ["**/*.ts"]\nbudget_headroom: 0.1\n')
 write("package.json", "{}\n")
 write("kit/pack.yml", "max_lines: 1\n")
 write("kit/a.ts", "export const a = 1\n\nexport const b = 2\n")
-const refresh = async () => {
-  const out = []
-  const status = await runCli(["docs", "--out", "packs.md", "--root", folder], {
-    out: (line) => out.push(line),
-    err: (line) => out.push(line),
-  })
-  if (status !== 0) throw new Error(out.join("\n"))
-}
-await refresh()
-const first = await checkPacks(folder, { page: "packs.md" })
+const first = await checkPacks(folder)
 const raised = first.lines.find((line) => line.includes("raise max_lines to "))
 const number = raised?.match(/raise max_lines to (\d+)/)?.[1]
 const drift = first.lines.find((line) => line.includes("budget_drift"))
@@ -88,8 +74,7 @@ same("the drift finding names that same limit", drift?.match(/set it to about (\
 same("a limit below its count is described as sitting below it", count !== undefined, true)
 const driftLine = async (limit) => {
   write("kit/pack.yml", `max_lines: ${limit}\n`)
-  await refresh()
-  return (await checkPacks(folder, { page: "packs.md" })).lines.find((line) => line.includes("budget_drift"))
+  return (await checkPacks(folder)).lines.find((line) => line.includes("budget_drift"))
 }
 same(
   "a limit equal to its count is described as sitting at it",
@@ -102,11 +87,18 @@ same(
   true,
 )
 write("kit/pack.yml", `max_lines: ${number}\n`)
-await refresh()
-same("following the printed max_lines advice passes the next check", await checkPacks(folder, { page: "packs.md" }), {
+same("following the printed max_lines advice passes the next check", await checkPacks(folder), {
   status: 0,
   lines: [],
 })
+same(
+  "the check writes a page that names the pack",
+  readFileSync(path.join(folder, "test-results/packs.md"), "utf8").includes('["kit"]'),
+  true,
+)
+rmSync(path.join(folder, "test-results/packs.md"))
+mkdirSync(path.join(folder, "test-results/packs.md"))
+same("a page that cannot be built fails", (await checkPacks(folder)).status, 1)
 rmSync(folder, { recursive: true, force: true })
 
 console.log("packs-check tests passed")

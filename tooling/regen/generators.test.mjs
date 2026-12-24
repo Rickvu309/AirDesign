@@ -21,11 +21,10 @@ test("no two generators write the same file", () => {
   assert.equal(new Set(files).size, files.length)
 })
 
-test("the packs page, the lockfile and the feature index are safe, and the changelog and the timing records need a decision", () => {
+test("the doors, the lockfile and the feature index are safe, and the changelog and the timing records need a decision", () => {
   assert.deepEqual(
     generators.map(({ name, safe }) => [name, safe]),
     [
-      ["packs-page", true],
       ["doors", true],
       ["todo-ceiling", true],
       ["feature-index", true],
@@ -44,7 +43,6 @@ test("the packs page, the lockfile and the feature index are safe, and the chang
 })
 
 test("whole lists only files a clean check proves regen would leave as they are, never one it writes in part or checks loosely", () => {
-  assert.ok(wholeOutputs.includes("docs/packs.md"))
   assert.ok(wholeOutputs.includes("packages/taste/src/parts/list.ts"))
   assert.ok(wholeOutputs.includes("packages/doom/src/index.ts"))
   assert.ok(wholeOutputs.includes("packages/agent/src/operations/list.ts"))
@@ -177,17 +175,15 @@ test("a ceiling line that is gone is a decision with no command that would not h
   }
 })
 
-test("a missing packwerk.yml is one plain refusal from each generator that reads it", async () => {
+test("a missing packwerk.yml is one plain refusal", async () => {
   const root = repo(0, 0)
   fs.rmSync(path.join(root, "packwerk.yml"))
   try {
-    for (const name of ["todo-ceiling", "packs-page"])
-      await assert.rejects(
-        async () => byName(name).stale({ root, base: "origin/main" }),
-        (error) =>
-          error instanceof RegenError && /^packwerk\.yml is missing\. Restore it: git checkout /.test(error.message),
-        name,
-      )
+    await assert.rejects(
+      async () => byName("todo-ceiling").stale({ root, base: "origin/main" }),
+      (error) =>
+        error instanceof RegenError && /^packwerk\.yml is missing\. Restore it: git checkout /.test(error.message),
+    )
   } finally {
     fs.rmSync(root, { recursive: true, force: true })
   }

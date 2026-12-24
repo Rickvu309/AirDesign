@@ -120,6 +120,14 @@ jobs:
           path: test-results/unit-seconds.json
           retention-days: 7
           if-no-files-found: ignore
+      - if: "!cancelled() && steps.work.outputs.needed == 'true' && matrix.part == 'source' && !matrix.shard"
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        continue-on-error: true
+        timeout-minutes: 2
+        with:
+          name: packs
+          path: test-results/packs.md
+          retention-days: 7
       - if: success() && steps.work.outputs.needed == 'true' && matrix.specCache && needs.changes.outputs.model-check == 'true' && steps.work-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         continue-on-error: true
