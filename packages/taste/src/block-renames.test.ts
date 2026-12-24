@@ -39,7 +39,7 @@ function resized(fold: doom.Doom, size: doom.Props["size"]): doom.Doom {
     starts: startRules,
     measure,
   })
-  const stepped = session.step({ op: "variables", size, theme }, false).next()
+  const stepped = session.step({ op: "variables", size: { w: size.w, h: size.h }, theme }, false).next()
   if (!stepped.done || doom.isRefusal(stepped.value)) throw new Error(JSON.stringify(stepped.value))
   const done = session.finish()
   if (doom.isRefusal(done)) throw new Error(JSON.stringify(done))

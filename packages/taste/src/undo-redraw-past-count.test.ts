@@ -9,7 +9,7 @@ import { drawingUpTo } from "./tree/index.js"
 import { stepsOf } from "./tree/testing.js"
 
 const { theme } = style("consulting")!
-const size = { w: 1_920, h: 1_080 }
+const size = { w: 1_920, h: 1_080, product: "deck" } as const
 const steps = (count: number) => Array.from({ length: count }, (_, at) => [`s${String(at)}`, at % 2 === 0 ? 3 : -2])
 
 beforeAll(async () => {
