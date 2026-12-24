@@ -216,8 +216,8 @@ test("the shipped Node and Chromium engines agree on styled glyphs and line offs
   expect(wasmName).toBeDefined()
   const wasm = await readFile(`${dist}/${wasmName}`)
   expect(createHash("sha256").update(wasm).digest("hex")).toBe(fontLayoutRevision.icuBreakerSha256)
-  expect(wasm.length).toBeLessThanOrEqual(2_700_000)
-  expect(gzipSync(wasm).length).toBeLessThanOrEqual(1_200_000)
+  expect(wasm.length).toBeLessThanOrEqual(1_700_000)
+  expect(gzipSync(wasm).length).toBeLessThanOrEqual(470_000)
   for (const notice of ["HarfBuzz.txt", "ICU.txt", "bidi-js.txt", "musl.txt"])
     expect(await readFile(`${dist}/font-layout-licenses/${notice}`)).toEqual(
       await readFile(`packages/fonts/licenses/${notice}`),
@@ -323,7 +323,7 @@ test("the shipped Node and Chromium engines agree on styled glyphs and line offs
       const memory = observeWasmMemory()
       const started = performance.now()
       const { createFontLayout } = await import(`/assets/${chunk}`)
-      const layout = await createFontLayout()
+      const layout = await createFontLayout(["burmese", "khmer", "lao", "thai"])
       const chromiumCold = performance.now() - started
       const fixtureCache = new Map<string, Uint8Array<ArrayBuffer>>()
       const read = async (name: string) => {

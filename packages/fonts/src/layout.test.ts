@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises"
 import { expect, test, vi } from "vitest"
 import { createFontLayout } from "./layout.js"
 import { LayoutFaces } from "./layout-faces.js"
-import { fontRevision, loadFontLayout, servedFontName, servedLayout } from "./index.js"
+import { dictionariesFor, fontRevision, loadFontLayout, servedFontName, servedLayout } from "./index.js"
 
 const narrow = new URL("../../../apps/api/fonts/LiberationSansNarrow-Regular.ttf", import.meta.url)
 
@@ -410,4 +410,69 @@ test("sets tabular figures at one width when the run asks and the font has them"
   }
   expect(advance("1111")).not.toBe(advance("0000"))
   expect(advance("1111", "tabular")).toBe(advance("0000", "tabular"))
+})
+
+const scripts = [
+  { script: "burmese", text: "မြန်မာဘာသာစကားသည်အရေးကြီးသည်", ends: [0, 10, 14, 17, 25, 28] },
+  { script: "khmer", text: "ភាសាខ្មែរមានប្រវត្តិយូរអង្វែង", ends: [0, 9, 12, 20, 29] },
+  { script: "lao", text: "ພາສາລາວເປັນພາສາທາງການ", ends: [0, 4, 7, 11, 15, 21] },
+  { script: "thai", text: "กำไรเพิ่มขึ้นที่สำคัญ", ends: [0, 4, 9, 13, 16, 21] },
+] as const
+
+test("text names only the dictionaries its scripts need", () => {
+  expect(dictionariesFor("Revenue 42% · Tiếng Việt, 東京都, 안녕하세요, مرحبا, नमस्ते 🫠")).toEqual([])
+  for (const { script, text } of scripts) expect(dictionariesFor(`Revenue ${text}`)).toEqual([script])
+  expect(dictionariesFor(scripts.map(({ text }) => text).join(" "))).toEqual(scripts.map(({ script }) => script))
+})
+
+test("until its dictionary arrives, text breaks where the browser finds words", async () => {
+  vi.resetModules()
+  const { createFontLayout } = await import("./layout.js")
+  const layout = await createFontLayout([])
+  const endsOf = (text: string) => layout.breaks({ text, locale: "und" }).opportunities
+  const segment = vi.spyOn(Intl.Segmenter.prototype, "segment").mockImplementation((input) => {
+    const words = [0, 5].map((index) => ({ index, input, segment: "" }))
+    return Object.assign(words, { containing: () => words[0]! })
+  })
+  try {
+    for (const { text } of scripts) expect(endsOf(text)).toEqual([0, 5, text.length])
+    expect(endsOf("Revenue")).toEqual([0, 7])
+    for (const [at, { script }] of scripts.entries()) {
+      expect(await createFontLayout([script])).toBe(layout)
+      for (const [other, { text, ends }] of scripts.entries())
+        expect(endsOf(text)).toEqual(other <= at ? ends : [0, 5, text.length])
+    }
+  } finally {
+    segment.mockRestore()
+  }
+})
+
+test("no line starts with a sentence mark while a dictionary is on its way", async () => {
+  vi.resetModules()
+  const { createFontLayout } = await import("./layout.js")
+  const layout = await createFontLayout([])
+  for (const text of ["မြန်မာဘာသာစကားသည်၊အရေးကြီးသည်။", "ភាសាខ្មែរ៖មានប្រវត្តិ។យូរអង្វែង៕"]) {
+    const { opportunities } = layout.breaks({ text, locale: "und" })
+    expect(opportunities.length).toBeGreaterThan(4)
+    expect(opportunities.filter((at) => /[၊။។៕៖]/u.test(text.charAt(at)))).toEqual([])
+  }
+})
+
+test("a dictionary that failed to load is read again", async () => {
+  vi.resetModules()
+  const { createFontLayout } = await import("./layout.js")
+  const layout = await createFontLayout([])
+  const compile = vi.spyOn(WebAssembly, "compile").mockRejectedValueOnce(new Error("offline"))
+  try {
+    await expect(createFontLayout(["thai"])).rejects.toThrow("offline")
+    await expect(createFontLayout(["thai"])).resolves.toBe(layout)
+  } finally {
+    compile.mockRestore()
+  }
+  expect(layout.breaks({ text: scripts[3].text, locale: "und" }).opportunities).toEqual(scripts[3].ends)
+})
+
+test("on disk every dictionary comes with the engine", async () => {
+  const layout = await loadFontLayout()
+  for (const { text, ends } of scripts) expect(layout.breaks({ text, locale: "und" }).opportunities).toEqual(ends)
 })

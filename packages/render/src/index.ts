@@ -1,10 +1,10 @@
+export { deckLocale } from "./deck-locale.js"
 export { Filmstrip } from "./filmstrip.js"
 export { masksOf, type Silhouette, silhouetteIn } from "./silhouette.js"
 export { TextLines } from "./node-text.js"
 export { DoomSlide, SlidePaint, sameSlideView, useDoomSlide, useSlideViews } from "./doom-slide.js"
 export {
   bakeFontState,
-  deckLocale,
   measureDoom,
   pendingDoomFonts,
   prepareDoomFonts,

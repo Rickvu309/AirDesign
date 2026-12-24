@@ -3,7 +3,7 @@ import { hanLanguage } from "@airdesign/fonts"
 import { testTheme } from "@airdesign/doom/testing"
 import fc from "fast-check"
 import { describe, expect, it } from "vitest"
-import { deckLocale } from "./doom-layout.js"
+import { deckLocale } from "./deck-locale.js"
 
 const words = ["まとめ", "東京本社", "營收報告", "매출", "Revenue", "Summary"] as const
 const spot = { x: 100, y: 100, w: 600, h: 100, rotation: 0, flipH: false, flipV: false }

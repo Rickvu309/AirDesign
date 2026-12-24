@@ -1,4 +1,5 @@
 import type { FontLayout } from "./layout-contract.js"
+import type { DictionaryScript } from "./script-fonts.js"
 
 const character = 0
 const line = 2
@@ -8,15 +9,36 @@ export type Breaker = {
   readonly graphemes: (text: string) => readonly number[]
   readonly script: (codepoint: number) => string | undefined
   readonly properties: (codepoint: number) => number
+  readonly addDictionary: (script: DictionaryScript, dictionary: WebAssembly.Module) => Promise<void>
 }
 
-async function instantiateIcu(imports: WebAssembly.Imports): Promise<WebAssembly.Instance> {
-  const asset = new URL("../wasm/icu-breaks.wasm", import.meta.url)
-  if (asset.protocol === "file:") {
-    const { readFile } = process.getBuiltinModule("node:fs/promises")
-    return (await WebAssembly.instantiate(await readFile(asset), imports)).instance
-  }
-  return (await WebAssembly.instantiateStreaming(fetch(asset), imports)).instance
+const breaksUrl = new URL("../wasm/icu-breaks.wasm", import.meta.url)
+const dictionaryUrls = {
+  burmese: new URL("../wasm/icu-burmese.wasm", import.meta.url),
+  khmer: new URL("../wasm/icu-khmer.wasm", import.meta.url),
+  lao: new URL("../wasm/icu-lao.wasm", import.meta.url),
+  thai: new URL("../wasm/icu-thai.wasm", import.meta.url),
+} satisfies Record<DictionaryScript, URL>
+
+export const localDictionaries: readonly DictionaryScript[] =
+  breaksUrl.protocol === "file:" ? ["burmese", "khmer", "lao", "thai"] : []
+
+async function compile(asset: URL): Promise<WebAssembly.Module> {
+  if (asset.protocol !== "file:")
+    return WebAssembly.compileStreaming(fetch(asset, { signal: AbortSignal.timeout(30_000) }))
+  const { readFile } = process.getBuiltinModule("node:fs/promises")
+  return WebAssembly.compile(await readFile(asset))
+}
+
+export const readDictionary = (script: DictionaryScript): Promise<WebAssembly.Module> => compile(dictionaryUrls[script])
+
+const spaceless = /[\p{Script=Khmer}\p{Script=Lao}\p{Script=Myanmar}\p{Script=Thai}]/u
+
+const dictionaryOf: Readonly<Record<string, DictionaryScript>> = {
+  Khmr: "khmer",
+  Laoo: "lao",
+  Mymr: "burmese",
+  Thai: "thai",
 }
 
 function wasmFunction(value: WebAssembly.ExportValue | undefined): (...args: number[]) => unknown {
@@ -27,7 +49,7 @@ function wasmFunction(value: WebAssembly.ExportValue | undefined): (...args: num
 
 export async function loadBreaker(): Promise<Breaker> {
   let memory: WebAssembly.Memory
-  const { exports } = await instantiateIcu({
+  const { exports } = await WebAssembly.instantiate(await compile(breaksUrl), {
     env: { emscripten_notify_memory_growth: () => undefined },
     wasi_snapshot_preview1: {
       fd_close: () => 8,
@@ -73,12 +95,28 @@ export async function loadBreaker(): Promise<Breaker> {
 
   const graphemeCache = new Map<string, readonly number[]>()
   const lineCache = new Map<string, readonly number[]>()
+  const added = new Set<DictionaryScript>()
+  const scriptOf = (codepoint: number): string | undefined => {
+    const tag = Number(script(codepoint))
+    return tag === 0 ? undefined : String.fromCharCode(tag >>> 24, (tag >>> 16) & 255, (tag >>> 8) & 255, tag & 255)
+  }
+  function lineBreaks(text: string, locale: string): readonly number[] {
+    const offsets = breaks(line, text, locale)
+    if (added.size === 4 || !spaceless.test(text)) return offsets
+    const unread = (at: number) => {
+      const dictionary = dictionaryOf[scriptOf(text.charCodeAt(at)) ?? ""]
+      return dictionary !== undefined && !added.has(dictionary)
+    }
+    const startsLine = (at: number) => at > 0 && unread(at - 1) && unread(at) && !/\p{P}/u.test(text.charAt(at))
+    const words = Array.from(new Intl.Segmenter("und", { granularity: "word" }).segment(text), ({ index }) => index)
+    return [...new Set([...offsets, ...words.filter(startsLine)])].sort((a, b) => a - b)
+  }
   function cachedBreaks(type: number, text: string, locale: string) {
     const cache = type === character ? graphemeCache : lineCache
     const key = type === character ? text : locale.length + ":" + locale + text
     const cached = cache.get(key)
     if (cached !== undefined) return cached
-    const offsets = breaks(type, text, locale)
+    const offsets = type === line ? lineBreaks(text, locale) : breaks(type, text, locale)
     if (text.length <= 4096) {
       if (cache.size >= 64) cache.clear()
       cache.set(key, offsets)
@@ -94,10 +132,12 @@ export async function loadBreaker(): Promise<Breaker> {
         throw new Error("Phrase line breaking is unavailable")
       return { graphemes: graphemes(text), opportunities: cachedBreaks(line, text, locale) }
     },
-    script(codepoint: number) {
-      const tag = Number(script(codepoint))
-      return tag === 0 ? undefined : String.fromCharCode(tag >>> 24, (tag >>> 16) & 255, (tag >>> 8) & 255, tag & 255)
-    },
+    script: scriptOf,
     properties: (codepoint: number) => Number(properties(codepoint)),
+    async addDictionary(script, dictionary) {
+      await WebAssembly.instantiate(dictionary, { env: { memory } })
+      added.add(script)
+      lineCache.clear()
+    },
   }
 }

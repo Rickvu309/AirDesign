@@ -16,7 +16,7 @@ vi.mock("@airdesign/fonts", async () => {
   }
 })
 
-const { deckLocale } = await import("./doom-layout.js")
+const { deckLocale } = await import("./deck-locale.js")
 
 const spot = (x: number) => ({ x, y: 100, w: 600, h: 100, rotation: 0, flipH: false, flipV: false })
 

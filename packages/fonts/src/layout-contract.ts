@@ -4,7 +4,7 @@ export const fontLayoutRevision = {
   bidiJsPackage: "1.1.0",
   icuReferencePackage: "0.4.0",
   icuWasmSha256: "4017a9d417b52f7b18a9e5b15813484324a2830377b03227c4e6b1396cdac190",
-  icuBreakerSha256: "2cff0a59a1d6f81218392b47b2971c36d86468d0036c1c450fee4e6f168007ad",
+  icuBreakerSha256: "bc42793eaa5d95a19400dcb289163671c578601f2ab44616e9cc36c55852d817",
   unicode: "16.0.0",
 } as const
 
