@@ -4,7 +4,7 @@ import path from "node:path"
 import { failedTests } from "../shared/failed-tests.mjs"
 import { drillGreenRerun } from "./green-rerun-drill.mjs"
 import { fileAddedBetween, greenRerun, rerunCommand, rerunLine, rerunResult } from "./green-rerun.mjs"
-import { replayVariable } from "../shared/property-seed.mjs"
+import { replayVariable, seedCommitVariable } from "../shared/property-seed.mjs"
 import { logs, root, same } from "./red-main-replay.mjs"
 
 const replay = { seed: -1896601759, path: "90:0:0:0:0:0:2:2:2:2:3:4:4:4:2:2:1:2:1:1:3:3:1:1:1" }
@@ -149,6 +149,17 @@ same("a failed install leaves the test unrun, with the reason", broken({ at: "a"
   at: "a".repeat(40),
   why: `pnpm install --frozen-lockfile failed at ${"a".repeat(40)}: ERR_PNPM_FETCH_404`,
 })
+const seeds = []
+const seededRerun = greenRerun({
+  root,
+  home,
+  run: (command, args, { env }) => {
+    if (command === "node") seeds.push(env[seedCommitVariable])
+    return { status: 0, output: "" }
+  },
+})
+seededRerun({ at: green, test: { ...connector, replay: undefined }, red: "c".repeat(40) })
+same("a property that printed no seed is tried at green with the red commit's seed", seeds, ["c".repeat(40)])
 fs.rmSync(home, { recursive: true, force: true })
 
 const drillCalls = []

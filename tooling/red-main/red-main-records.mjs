@@ -27,7 +27,7 @@ const keep = ({ repository, io, each, log, event }) => {
 
 const listed = (urls) => [...new Set(urls)].join(", ")
 
-const recordedLine = ({ repository, event, races, old, suspect }) => {
+const recordedLine = ({ repository, event, races, old, suspect, unread }) => {
   const parts = [
     ...(races.length === 0 ? [] : [`races, recorded in ${listed(races)}`]),
     ...(old.length === 0
@@ -35,6 +35,8 @@ const recordedLine = ({ repository, event, races, old, suspect }) => {
       : [`old faults that fail the same way at the last green commit too, recorded in ${listed(old)}`]),
   ]
   const head = `ci failed on main in run ${runUrl(repository, event.id)}`
+  if (unread !== undefined)
+    return `${head} on ${parts.join(" and ")}, and on a failure the bot could not judge: ${unread}. The bot reverts nothing. A person or agent reads the log.`
   return suspect
     ? `${head} on ${parts.join(" and ")}. The bot reverts nothing for them.`
     : `${head} only on ${parts.join(" and ")}. The bot reverts nothing. The next push to main runs ci again.`
@@ -67,7 +69,8 @@ export const recordRun = ({ repository, io, judged, event, ended = false }) => {
     }
     urls[each.verdict].push(done.url)
   }
-  io.redMain(recordedLine({ repository, event, races: urls.race, old: urls.old, suspect }), ended)
+  const unread = judged.verdict === "unknown" ? judged.why : undefined
+  io.redMain(recordedLine({ repository, event, races: urls.race, old: urls.old, suspect, unread }), ended)
   return { failed: false }
 }
 
