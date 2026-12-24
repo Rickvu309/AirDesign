@@ -41,20 +41,29 @@ export function text(value: unknown, fallback = ""): string {
 
 const cut = "[Filtered]"
 const secrets = [
-  /\b[a-z][a-z0-9+.-]*:\/\/[^\s/@]+@[^\s"'<>]+/gi,
-  /\b(?:postgres(?:ql)?|mysql|mongodb|rediss?|amqps?):\/\/[^\s"'<>]+/gi,
   /\b(?:sk|pk|rk|phx|phc|phs|gh[opsu]|github_pat|glpat|lin_api|sntrys|sntryu|xox[abprs]|whsec)[_-][\w-]{6,}/gi,
   /\bA(?:KIA|SIA)[A-Z0-9]{16}\b/g,
   /\beyJ[\w-]+(?:\.[\w-]+)*/g,
   /(?<![\w-])(?=[\w-]*\d)(?=[\w-]*[a-z])[\w-]{32,}/gi,
-  /(?<![\w.])(?:\/[\w.@-]+)+:\d+(?::\d+)?/g,
-  /\b[a-z][a-z0-9+.-]*:\/\/[a-z0-9_-]+(?=[:/\s"'<>]|$)[^\s"'<>]*/gi,
-  /\b(?:localhost|(?:[a-z0-9_-]+\.)+(?:internal|local|lan|svc|cluster))\b(?::\d+)?/gi,
   /(?<![\w.])\d{1,3}(?:\.\d{1,3}){3}(?![\w.])(?::\d+)?/g,
   /(?<![\w:])(?:::1|f[cde][0-9a-f]{2}:[0-9a-f:]+)(?![\w:])/gi,
 ]
 const secretWord =
   /((?:token|secret|password|passwd|cookie|authorization|api[_-]?key)["']?\s*[=:]\s*)(?:(?:bearer|basic)\s+\S+|"[^"]*"?|'[^']*'?|[^\s,}]+)/gi
+
+const innerNames = [".internal", ".local", ".lan", ".svc", ".cluster"]
+
+function isInner(word: string): boolean {
+  const [scheme = "", ...rest] = word.split("://")
+  const [host = ""] = rest.join("://").split(/[/?#]/)
+  if (rest.length > 0 && (host.includes("@") || !host.includes("."))) return true
+  if (rest.length > 0 && /(?:postgres|postgresql|mysql|mongodb|redis|rediss|amqp|amqps)$/i.test(scheme)) return true
+  if (word.includes("/") && /:\d/.test(word.slice(word.indexOf("/")))) return true
+  return word
+    .toLowerCase()
+    .split(/[^\w.-]/)
+    .some((name) => name === "localhost" || innerNames.some((inner) => name.endsWith(inner)))
+}
 
 function withoutStack(line: string): string {
   const parts = line.split(/\sat\s/i)
@@ -69,7 +78,8 @@ export function shownWords(value: unknown, fallback = ""): string {
     .split(/[\r\n]/)
     .find((line) => line.trim() !== "")
   const words = scrubbedText(withoutStack(first ?? fallback).trim()).replace(secretWord, `$1${cut}`)
-  return secrets.reduce((left, secret) => left.replace(secret, cut), words) || fallback
+  const outer = words.replace(/[^\s"'<>,]+/g, (word) => (isInner(word) ? cut : word))
+  return secrets.reduce((left, secret) => left.replace(secret, cut), outer) || fallback
 }
 
 export function whole(value: unknown): number {
