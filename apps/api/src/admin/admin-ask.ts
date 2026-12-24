@@ -42,26 +42,61 @@ export function text(value: unknown, fallback = ""): string {
 const cut = "[Filtered]"
 const secrets = [
   /\b(?:sk|pk|rk|phx|phc|phs|gh[opsu]|github_pat|glpat|lin_api|sntrys|sntryu|xox[abprs]|whsec)[_-][\w-]{6,}/gi,
+  /\bre_\w{16,}/g,
   /\bA(?:KIA|SIA)[A-Z0-9]{16}\b/g,
   /\beyJ[\w-]+(?:\.[\w-]+)*/g,
   /(?<![\w-])(?=[\w-]*\d)(?=[\w-]*[a-z])[\w-]{32,}/gi,
-  /(?<![\w.])\d{1,3}(?:\.\d{1,3}){3}(?![\w.])(?::\d+)?/g,
+  /(?<![\w.])\d{1,3}(?:\.\d{1,3}){3}(?!\.?\w)(?::\d+)?/g,
   /(?<![\w:])(?:::1|f[cde][0-9a-f]{2}:[0-9a-f:]+)(?![\w:])/gi,
 ]
-const secretWord =
-  /((?:token|secret|password|passwd|cookie|authorization|api[_-]?key)["']?\s*[=:]\s*)(?:(?:bearer|basic)\s+\S+|"[^"]*"?|'[^']*'?|[^\s,}]+)/gi
-
+const secretName =
+  /token|secret|passw|passphrase|pwd|^pass$|cookie|credential|authorization|session|signature|(?:api|private|access|encryption|signing)[_-]?key/i
+const lostHost = /\b(ENOTFOUND|EAI_AGAIN|ECONN[A-Z]+|ETIMEDOUT|EHOSTUNREACH|ENETUNREACH)\s+\S+/g
 const innerNames = [".internal", ".local", ".lan", ".svc", ".cluster"]
+const codeFile = /\.(?:[cm]?[jt]sx?|py)\b/i
+
+function withoutNamedSecret(line: string): string {
+  for (const { index } of line.matchAll(/[=:]/g)) {
+    const words: string[] = line.slice(Math.max(0, index - 80), index).match(/[\w-]+/g) ?? []
+    const last = words.at(-1) ?? ""
+    const name = /^key$/i.test(last) ? words.slice(-2).join("_") : last
+    if (secretName.test(name) && !/(?:error|exception|tokens)$/i.test(name)) return `${line.slice(0, index + 1)} ${cut}`
+  }
+  return line
+}
+
+function withoutOtherAddress(line: string): string {
+  for (const { index } of line.matchAll(/:\/\//g)) {
+    const scheme =
+      line
+        .slice(Math.max(0, index - 40), index)
+        .match(/[a-z0-9+.-]+/gi)
+        ?.at(-1) ?? ""
+    if (!/^https?$/i.test(scheme)) return `${line.slice(0, index - scheme.length)}${cut}`
+  }
+  return line
+}
+
+function isInnerAddress(word: string): boolean {
+  const start = word.indexOf("://")
+  if (start === -1) return false
+  const [host = ""] = word.slice(start + 3).split(/[/?#]/)
+  return host.includes("@") || !host.includes(".")
+}
 
 function isInner(word: string): boolean {
-  const [scheme = "", ...rest] = word.split("://")
-  const [host = ""] = rest.join("://").split(/[/?#]/)
-  if (rest.length > 0 && (host.includes("@") || !host.includes("."))) return true
-  if (rest.length > 0 && /(?:postgres|postgresql|mysql|mongodb|redis|rediss|amqp|amqps)$/i.test(scheme)) return true
+  if (
+    isInnerAddress(word) ||
+    (codeFile.test(word) && /[/\\]|:\d/.test(word)) ||
+    /^\(?[a-z][\w-]*:\d{4,5}\b/i.test(word)
+  )
+    return true
   if (word.includes("/") && /:\d/.test(word.slice(word.indexOf("/")))) return true
+  if (word.includes(":") && word.indexOf(":") < word.lastIndexOf("@")) return true
   return word
     .toLowerCase()
     .split(/[^\w.-]/)
+    .map((name) => (name.endsWith(".") ? name.slice(0, -1) : name))
     .some((name) => name === "localhost" || innerNames.some((inner) => name.endsWith(inner)))
 }
 
@@ -77,9 +112,12 @@ export function shownWords(value: unknown, fallback = ""): string {
   const first = text(value)
     .split(/[\r\n]/)
     .find((line) => line.trim() !== "")
-  const words = scrubbedText(withoutStack(first ?? fallback).trim()).replace(secretWord, `$1${cut}`)
-  const outer = words.replace(/[^\s"'<>,]+/g, (word) => (isInner(word) ? cut : word))
-  return secrets.reduce((left, secret) => left.replace(secret, cut), outer) || fallback
+  const line = withoutOtherAddress(withoutNamedSecret(withoutStack(first ?? fallback).trim()))
+  const outer = line
+    .replace(lostHost, `$1 ${cut}`)
+    .replace(/\S+/g, (word) => (isInnerAddress(word) ? cut : word))
+    .replace(/[^\s"'<>,]+/g, (word) => (isInner(word) ? cut : word))
+  return scrubbedText(secrets.reduce((left, secret) => left.replace(secret, cut), outer)) || fallback
 }
 
 export function whole(value: unknown): number {

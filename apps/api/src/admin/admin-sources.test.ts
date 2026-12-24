@@ -209,6 +209,26 @@ describe("admin sources", () => {
     ["fetch http://api:8080/decks failed", /8080|\/\/api/],
     ["TypeError: x at open (/app/server.js:12:3)", /server\.js|12:3/],
     ["\n\n  Error: late words", /^\s/],
+    ["Bad API key: notreal", /notreal/],
+    ['Refused {"api.key":"notreal"}', /notreal/],
+    ["bad env ENCRYPTION_KEY=notreal", /notreal/],
+    ['Refused {"sessionId":"notreal"}', /notreal/],
+    ["bad env AWS_SECRET_ACCESS_KEY=notreal", /notreal/],
+    ['Refused {"secretKey":"notreal","passwordHash":"alsonot"}', /notreal|alsonot/],
+    ['Upstream said {\\"password\\":\\"notreal\\"}', /notreal/],
+    ["Could not reach api.railway.internal. Retrying", /railway/],
+    ["Could not reach 10.0.0.5. Retrying", /10\.0/],
+    ["connect ECONNREFUSED db:5432", /db/],
+    ["getaddrinfo ENOTFOUND postgres", /postgres/],
+    ["connect ECONNREFUSED ::1:5432", /5432/],
+    ["cache redis:6379 is gone", /redis/],
+    ["Authorization: Token notreal123", /notreal/],
+    ["sent Cookie: a=b; sid=notreal", /notreal|sid/],
+    ['password="hunter2 two" end', /hunter2|two/],
+    ["postgres://bo:p'w@h.example.com/x", /p'w|example/],
+    ["login bo:notreal@db.example.com:5432", /notreal/],
+    ["Error in server.js:12:3", /server/],
+    ['File "/app/main.py", line 12', /main/],
   ])("shows %j without its secret, address or stack", async (title, hidden) => {
     const raw = { ...issue("api", "3", "2026-11-01T00:00:00Z"), title, culprit: "openDeck(editor)" }
     const answer = await sentryOverview(desk(async () => json([raw])))
@@ -221,6 +241,10 @@ describe("admin sources", () => {
   it.each([
     "TypeError: Cannot read properties of undefined (reading 'slides') at line 3",
     "Export failed at 12:30:45 because the font was missing",
+    "TokenExpiredError: the link is too old",
+    "Unable to read https://fonts.example.com/family/Inter today",
+    "max_tokens: 5000 is over the limit",
+    "Unexpected token < in the answer",
   ])("leaves the ordinary words of %j alone", async (title) => {
     const answer = await sentryOverview(
       desk(async () => json([{ ...issue("api", "3", "2026-11-01T00:00:00Z"), title, culprit: "GET /fonts/family" }])),
