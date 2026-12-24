@@ -15,6 +15,7 @@ export type Session = {
   readonly guided?: boolean
   readonly mint: () => string
   once?: string | undefined
+  onceFor?: (raw: unknown) => Promise<string>
   said?: ReturnType<typeof person.said>
 }
 
@@ -55,8 +56,11 @@ async function toolCall(
       return session.guided === true ? readSkillTool(raw, true, host.admin !== undefined) : readSkillBeside(raw, host)
     case "get_style":
       return getStyleTool(raw)
-    case "execute":
-      return executeTool(raw, { id: session.agent, name: session.name }, once, host, pendingFonts)
+    case "execute": {
+      const known = session.once ?? (await session.onceFor?.(raw).catch(() => null))
+      if (known === null) return refused("store")
+      return executeTool(raw, { id: session.agent, name: session.name }, known ?? once, host, pendingFonts)
+    }
     case "stop_run":
       return stopRunTool(raw, session.agent, once, host)
     case "undo_run":

@@ -100,7 +100,7 @@ describe("database migrations", () => {
         [names],
       )
       if (found.rows[0]?.waiting === names.length) return
-      if (Date.now() - started > 4000) throw new Error("the runs did not wait for the lock")
+      if (Date.now() - started > 4000) throw new Error("no run waited")
       await new Promise((resolve) => setTimeout(resolve, 20))
     }
   }
@@ -163,6 +163,7 @@ describe("database migrations", () => {
     ] as const
     const deckRights = [
       ["account_format", noDelete],
+      ["agent_call", full],
       ["agent_reach", "SELECT"],
       ["agent_read", noUpdate],
       ["agent_run_read", "INSERT SELECT"],

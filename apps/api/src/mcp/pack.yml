@@ -4,5 +4,6 @@ dependencies:
   - packages/mcp#runtime
 public:
   - mcp.ts
-max_public_names: 4
-max_lines: 130
+  - agent-calls.ts
+max_public_names: 5
+max_lines: 240

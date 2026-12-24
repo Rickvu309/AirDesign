@@ -9,6 +9,7 @@ import { Client } from "pg"
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest"
 
 import { startApi } from "./start-api.js"
+import { address, grant } from "./testing/agents-drive.js"
 import { ask, postgresInfo, type PostgresInfo } from "./testing/harness.js"
 import { childEnvFrom, printed, reportedPort, spawnEntry, stopped, untilHealth } from "./testing/start-entry.js"
 
@@ -73,14 +74,12 @@ describe("a release that replaces the API while work is in progress", () => {
     return { child, base: `http://127.0.0.1:${String(port)}` }
   }
 
-  async function agentOn({ base }: Api, latest = false): Promise<Agent> {
+  async function agentOn({ base }: Api, latest = false, headers: Record<string, string> = { cookie }): Promise<Agent> {
     const agent = new Agent(
       { name: "airdesign-test", version: "0.0.0" },
       latest ? { versionNegotiation: { mode: "auto" } } : {},
     )
-    await agent.connect(
-      new StreamableHTTPClientTransport(new URL(`${base}/mcp`), { requestInit: { headers: { cookie } } }),
-    )
+    await agent.connect(new StreamableHTTPClientTransport(new URL(`${base}/mcp`), { requestInit: { headers } }))
     agents.push(agent)
     return agent
   }
@@ -183,6 +182,34 @@ describe("a release that replaces the API while work is in progress", () => {
     expect(await savedRev()).toBe(before + 2)
     expect((await post(next, "/doom/edit", named("Kept", "swap-save"))).json).toMatchObject({ ok: true })
     expect(await savedRev()).toBe(before + 2)
+  }, 30_000)
+
+  it("edits once when the server dies after the edit and before the answer, and the agent tries again", async () => {
+    address.base = old.base
+    const headers = { authorization: `Bearer ${await grant({ email, cookie }, "swap")}` }
+    const before = await savedRev()
+    const agent = await agentOn(old, false, headers)
+    await locker.query("begin")
+    await locker.query("lock table deck.doom_edit in share mode")
+    const call = agent.callTool({ name: "airdesign_execute", arguments: { deck, script: addSlide } }).then(
+      () => "answered",
+      () => "lost",
+    )
+    await untilBlocked(1)
+    old.child.kill("SIGSTOP")
+    await locker.query("commit")
+    await vi.waitFor(async () => expect(await savedRev()).toBe(before + 1), 5_000)
+    old.child.kill("SIGKILL")
+    expect(await call).toBe("lost")
+
+    const again = await agentOn(next, false, headers)
+    const retried = await again.callTool({ name: "airdesign_execute", arguments: { deck, script: addSlide } })
+    expect(retried.structuredContent).toMatchObject({
+      ok: true,
+      rev: before + 1,
+      note: `This call landed before, at rev ${String(before + 1)}.`,
+    })
+    expect(await savedRev()).toBe(before + 1)
   }, 30_000)
 
   it("finishes an Aira turn, and the next server takes the next one at once", async () => {
