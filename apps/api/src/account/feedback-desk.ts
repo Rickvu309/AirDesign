@@ -63,6 +63,7 @@ export function markFeedback(
     readonly id: string
     readonly handled: boolean
     readonly by: string
+    readonly agent: boolean
     readonly once: string
     readonly now: number
   },
@@ -81,9 +82,35 @@ export function markFeedback(
     if (last?.repeated === true || (now !== null) === ask.handled) return now
     const at = new Date(ask.now)
     await client.query(
-      "insert into session.feedback_change (feedback, once, at, handled, admin) values ($1, $2, $3, $4, $5)",
-      [ask.id, once, at, ask.handled, ask.by],
+      "insert into session.feedback_change (feedback, once, at, handled, admin, by_agent) values ($1, $2, $3, $4, $5, $6)",
+      [ask.id, once, at, ask.handled, ask.by, ask.agent],
     )
     return ask.handled ? { at, by: ask.by } : null
   })
+}
+
+type FeedbackChangeRow = {
+  readonly id: string
+  readonly at: Date
+  readonly admin: string
+  readonly by_agent: boolean | null
+  readonly email: string
+  readonly handled: boolean
+  readonly text: string
+}
+
+export async function feedbackChanges(
+  db: Sql,
+  most: number,
+): Promise<{ readonly total: number; readonly rows: readonly FeedbackChangeRow[] }> {
+  const [counted, found] = await Promise.all([
+    db.query<{ total: number }>("select count(*)::int as total from session.feedback_change"),
+    db.query<FeedbackChangeRow>(
+      `select c.id, c.at, c.admin, c.by_agent, f.email, c.handled, f.text
+       from session.feedback_change c join session.feedback f on f.id = c.feedback
+       order by c.at desc, c.id desc limit $1`,
+      [most],
+    ),
+  ])
+  return { total: counted.rows[0]?.total ?? 0, rows: found.rows }
 }

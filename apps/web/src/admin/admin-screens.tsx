@@ -5,6 +5,7 @@ import { AddCreditsDialog } from "./admin-add-credits"
 import { showAdded } from "./admin-credits"
 import { withHandled } from "./admin-feedback-lists"
 import { sampleFeedback, sampleFeedbackHard } from "./admin-feedback-sample"
+import { sampleChanges } from "./admin-changes-sample"
 import { sampleAira, sampleAiraEmpty } from "./admin-aira-sample"
 import {
   sampleAgents,
@@ -211,6 +212,13 @@ export const screens = {
   "/screens/s95-28-admin-agents-empty": sample(
     agentsPage(sampleAgentUseEmpty, sampleAgentsEmpty),
     sampleServicesEmpty,
+    0,
+  ),
+  "/screens/s95-34-admin-changes": sample({ view: "changes", changes: sampleChanges }),
+  "/screens/s95-35-admin-changes-empty": sample(
+    { view: "changes", changes: { total: 0, items: [] } },
+    sampleServicesEmpty,
+    0,
     0,
   ),
 }

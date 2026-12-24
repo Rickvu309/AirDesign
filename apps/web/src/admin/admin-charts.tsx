@@ -8,13 +8,12 @@ import {
   adminCopy,
   adminDate,
   adminFunnelNote,
-  adminMorePeople,
   adminShare,
   adminUndated,
 } from "@/copy/admin-copy"
 import { cn } from "@/lib/class-names"
-import { adminText, displayName, followLink, personPath, type AdminNavigate } from "./admin-nav"
-import { AdminAvatar, AdminQuiet } from "./admin-parts"
+import { adminText, type AdminNavigate } from "./admin-nav"
+import { AdminQuiet, PeopleNamed } from "./admin-parts"
 
 const partialFill =
   "border border-primary bg-[repeating-linear-gradient(135deg,var(--primary)_0_1.5px,transparent_1.5px_6px)]"
@@ -22,27 +21,11 @@ const manyBars = 14
 const steps: Readonly<Record<string, number>> = { ArrowLeft: -1, ArrowRight: 1 }
 
 function BarPeople({ bar, navigate }: { bar: AdminBar; navigate: AdminNavigate }) {
-  const follow = followLink(navigate)
   const more = bar.people - bar.who.length
   return (
     <>
       <p className={cn(adminText.body, "font-medium")}>{adminBarPeople(bar)}</p>
-      <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
-        {bar.who.map((person) => (
-          <li key={person.email} className="min-w-0">
-            <a
-              href={personPath(person.email)}
-              title={person.email}
-              onClick={follow}
-              className={cn(adminText.body, "flex min-w-0 items-center gap-2 hover:underline")}
-            >
-              <AdminAvatar name={displayName(person)} />
-              <span className="truncate">{displayName(person)}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      {more > 0 ? <p className={cn(adminText.dense, "mt-2")}>{adminMorePeople(more)}</p> : null}
+      <PeopleNamed who={bar.who} more={more} navigate={navigate} />
     </>
   )
 }

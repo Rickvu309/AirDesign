@@ -147,3 +147,15 @@ it("has nothing to compare with when the period before starts ahead of the first
   expect(funnel).toEqual({ signedUp: 4, madeDeck: 3, usedAira: 2, connected: 1, undated: 1 })
   expect(bars).toHaveLength(30)
 })
+
+it("follows people from the week they signed up, whatever the period, and counts who has no date", async () => {
+  const { returning } = await overview(7)
+  expect((await overview(90)).returning).toEqual(returning)
+  expect(returning.weeks.map(({ from, people, back }) => ({ from, people, back }))).toEqual([
+    { from: "2026-11-09", people: 2, back: [1] },
+    { from: "2026-10-26", people: 1, back: [0, 1, 0] },
+    { from: "2026-10-19", people: 1, back: [0, 0, 1, 1] },
+  ])
+  expect(returning).toMatchObject({ earlier: 0, undated: 1 })
+  expect((await overview(7, false)).returning.weeks[0]).toMatchObject({ people: 3, back: [2] })
+})

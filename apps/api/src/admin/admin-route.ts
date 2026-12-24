@@ -5,6 +5,7 @@ import { adminCreditRouteList } from "./admin-credit-route.js"
 import { adminFeedbackRoute } from "./admin-feedback-route.js"
 import {
   adminAiraView,
+  adminChanges,
   adminFeedback,
   adminOverview,
   adminPeople,
@@ -67,6 +68,7 @@ export function adminRouteList<Visit extends AdminVisit>(http: AdminHttp<Visit>)
     view(adminRoutes.aira, adminAiraView),
     view(adminRoutes.health, adminHealth),
     view(adminStorageRoute, adminStorage),
+    view(adminRoutes.changes, adminChanges),
     view(adminServiceRoute, adminService),
     ...adminCreditRouteList(http),
     adminFeedbackRoute(http),

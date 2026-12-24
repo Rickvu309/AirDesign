@@ -11,6 +11,7 @@ export type AdminRoute =
   | { readonly view: "health" }
   | { readonly view: "storage" }
   | { readonly view: "agents" }
+  | { readonly view: "changes" }
   | { readonly view: "person"; readonly email: string }
 
 export function adminRoute(path: string): AdminRoute | undefined {
@@ -21,6 +22,7 @@ export function adminRoute(path: string): AdminRoute | undefined {
   if (path === adminPaths.health) return { view: "health" }
   if (path === adminPaths.storage) return { view: "storage" }
   if (path === adminPaths.agents) return { view: "agents" }
+  if (path === adminPaths.changes) return { view: "changes" }
   if (!path.startsWith(adminPaths.person)) return undefined
   const rest = path.slice(adminPaths.person.length)
   if (rest === "" || rest.includes("/")) return undefined

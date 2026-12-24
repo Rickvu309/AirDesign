@@ -1,3 +1,4 @@
+import { adminWho } from "./admin-changes-copy"
 import { creditAmount } from "./credits-copy"
 
 const dollars = new Intl.NumberFormat("en", { style: "currency", currency: "USD" })
@@ -61,6 +62,17 @@ export const adminCopy = {
   madeDeck: "Made a deck",
   usedAira: "Used Aira",
   connectedOwn: "Connected their own agent",
+  whoComesBack: "Who comes back, by the week they signed up",
+  signedUpIn: "Signed up",
+  chooseWeek:
+    "A dot is a person, filled if they edited a deck that week. Dashed weeks are still running. Choose a week to see who.",
+  noReturning: "No one has signed up this week or in the seven before.",
+  agentSplit: "With and without their own agent",
+  withAgent: "With",
+  withoutAgent: "Without",
+  noWholeWeek: "This fills in once the first sign-up week is over.",
+  byAgentNote:
+    "People who edited a deck, themselves or through an agent, out of those whose week is over. Someone who stays longer also has more time to connect an agent.",
   errors: "Errors",
   noErrors: "No unresolved errors.",
   isNew: "new",
@@ -300,11 +312,11 @@ export function adminAdded(cents: number, name: string): string {
 }
 
 export function adminAddedBy(by: string): string {
-  return `Added by ${by}`
+  return `Added by ${adminWho(by)}`
 }
 
 export function adminTakenBackBy(by: string): string {
-  return `Taken back by ${by}`
+  return `Taken back by ${adminWho(by)}`
 }
 
 export function adminCreditLeft(cents: number): string {
@@ -429,6 +441,50 @@ export function adminBarName(bar: AdminBarLine): string {
 
 export function adminBarPeople(bar: AdminBarLine): string {
   return bar.people === 0 ? `No one edited a deck, ${barSpan(bar)}` : adminBarName(bar)
+}
+
+export function adminWeekSince(weeks: number): string {
+  return weeks === 0 ? "Same week" : `+${adminPlural(weeks, "week")}`
+}
+
+type AdminWeekLine = {
+  readonly signedUp: string
+  readonly from: string
+  readonly to: string
+  readonly people: number
+  readonly back: number
+  readonly partial: boolean
+}
+
+export function adminWeekEdited(week: AdminWeekLine): string {
+  const span = barSpan({ ...week, people: week.back })
+  return `${week.back} of ${week.people} edited a deck, ${span}${week.partial ? " so far" : ""}`
+}
+
+export function adminWeekName(week: AdminWeekLine): string {
+  return `Signed up in the week of ${adminDate(week.signedUp)}: ${adminWeekEdited(week)}`
+}
+
+export function adminWeekMissed(partial: boolean): string {
+  return partial ? "Not yet" : "Did not"
+}
+
+export function adminOutOf(back: number, people: number): string {
+  return `${back} of ${people}`
+}
+
+export function adminPercent(back: number, people: number): string {
+  return wholeShare.format(back / people)
+}
+
+export function adminLeftOut(undated: number, earlier: number): string {
+  const lines = [
+    undated === 0
+      ? null
+      : `${adminPlural(undated, "person", "people")} signed up before dates were kept and ${undated === 1 ? "is" : "are"} left out.`,
+    earlier === 0 ? null : `${adminPlural(earlier, "person", "people")} signed up before the weeks shown.`,
+  ]
+  return lines.filter((line) => line !== null).join(" ")
 }
 
 export function adminMorePeople(count: number): string {

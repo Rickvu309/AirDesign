@@ -46,6 +46,7 @@ export function AdminPage({
   const healthServices = useHealthServices(load, route?.view === "health")
   const overview = useAnswer(shownPeriod, () => load.overview(hideTeam, days), true)
   const feedback = useAnswer(route?.view === "feedback" ? String(hideTeam) : null, () => load.feedback(hideTeam), true)
+  const changes = useAnswer(route?.view === "changes" ? "changes" : null, () => load.changes(), true)
   const heldFeedback = useRef<AdminFeedback>(undefined)
   useEffect(() => {
     heldFeedback.current = feedback.last
@@ -69,8 +70,12 @@ export function AdminPage({
   const storage = useAnswer(onStorage ? "storage" : null, () => load.storage(), true)
   const storageSignals = useStorageSignals(load, onStorage && services.posthog.source.state !== "waiting")
   if (route === undefined) return notFound
-  const asked = { overview, people, agents, feedback, person, aira, health, storage }[route.view]
-  if ([overview, people, agents, feedback, person, aira, health, storage].every((answer) => answer.last === undefined))
+  const asked = { overview, people, agents, feedback, person, aira, health, storage, changes }[route.view]
+  if (
+    [overview, people, agents, feedback, person, aira, health, storage, changes].every(
+      (answer) => answer.last === undefined,
+    )
+  )
     return overview.state === "loading" || asked.state === "loading" ? null : notFound
   const page: AdminPageData =
     route.view === "overview"
@@ -87,7 +92,9 @@ export function AdminPage({
                 ? { view: "storage", storage: storage.state, signals: storageSignals }
                 : route.view === "agents"
                   ? { view: "agents", agents: agents.state, use: agentUse, days, onDays: setDays }
-                  : { view: "person", person: person.state, services: personServices }
+                  : route.view === "changes"
+                    ? { view: "changes", changes: changes.state }
+                    : { view: "person", person: person.state, services: personServices }
   return (
     <AdminView
       people={overview.last?.people}
@@ -103,8 +110,16 @@ export function AdminPage({
       hideTeam={hideTeam}
       onHideTeam={setHideTeam}
       navigate={follow}
-      desk={load}
+      desk={{
+        ...load,
+        takeBack: async (ask) => {
+          const result = await load.takeBack(ask)
+          changes.again()
+          return result
+        },
+      }}
       onHandled={(id, handled) => {
+        changes.again()
         feedback.revise((held) => withHandled(held, id, handled))
         const open = heldFeedback.current && withHandled(heldFeedback.current, id, handled).open.total
         overview.revise((held) => ({

@@ -17,6 +17,7 @@ import { feedbackRows } from "../account/feedback-desk.js"
 import { accountId } from "../signals/signals.js"
 import { agentsUse, wholeAgents } from "./admin-agents.js"
 import {
+  adminChanges,
   adminFeedback,
   adminAiraView,
   adminOverview,
@@ -113,7 +114,7 @@ async function wholeOverview(
 ): Promise<AdminOverviewAnswer | "not-found"> {
   const page = await adminOverview(deps, viewer, ask)
   if (page === "not-found") return page
-  const { bars, ...totals } = page
+  const { returning, bars, ...totals } = page
   const asks = overviewAsks(desk, ask)
   const [feedback, sentry, posthog, visits, github, intercom] = await Promise.all([
     linked(desk, page.feedback),
@@ -123,7 +124,7 @@ async function wholeOverview(
     asks.github(),
     asks.intercom(),
   ])
-  return { ...totals, feedback, sentry, posthog, visits, github, intercom, bars }
+  return { ...totals, feedback, sentry, posthog, visits, github, intercom, returning, bars }
 }
 
 async function wholePerson(
@@ -202,6 +203,8 @@ export function adminReads(given: Omit<AdminDeps, "desk">, desk: AdminDesk | und
                   ? wholeStorage(deps, desk, email)
                   : ask.view === "agents"
                     ? wholeAgents(deps, desk, email, ask)
-                    : wholeOverview(deps, desk, email, ask)
+                    : ask.view === "changes"
+                      ? adminChanges(deps, email)
+                      : wholeOverview(deps, desk, email, ask)
   }
 }

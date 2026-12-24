@@ -259,6 +259,7 @@ export {
   type AdminAgentUse,
 } from "./admin-agents.js"
 export { adminPaths } from "./admin-paths.js"
+export { adminReturnWeeks, type AdminReturnRow, type AdminReturning } from "./admin-returning.js"
 export { adminDefaultPeriod, adminPeriods, type AdminPeriod } from "./admin-period.js"
 export {
   adminCreditRoutes,
@@ -275,6 +276,7 @@ export {
   type AdminFeedbackAnswer,
   type AdminFeedbackItem,
 } from "./admin-feedback.js"
+export { readAdminChanges, type AdminChange, type AdminChanges } from "./admin-changes.js"
 export { adminFeedbackFields, readAdminFeedbackAsk, type AdminFeedbackAsk } from "./admin-feedback-ask.js"
 export { adminAskFields, readAdminAgentAsk, type AdminAgentAsk } from "./admin-agent-ask.js"
 export { adminCreditFields, readAdminCreditAsk, type AdminCreditAsk } from "./admin-credits-ask.js"

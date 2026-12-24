@@ -12,6 +12,7 @@ const overview = admin({ view: "overview" })
 const month = admin({ view: "overview", days: 30 })
 const people = admin({ view: "people" })
 const feedback = admin({ view: "feedback" })
+const changes = admin({ view: "changes" })
 const ana = admin({ view: "person", email: "ana@example.com" })
 const aira = admin({ view: "aira", days: 90 })
 const agents = admin({ view: "agents", days: 30 })
@@ -29,18 +30,19 @@ const storage = admin({ view: "storage" })
 ]
 ```
 
-- `view`: `"overview"` for who needs a hand, totals, the period's `figures`, `bars` and `funnel`, open feedback and the linked services; `"people"` for every person; `"feedback"` for every message sent from the app; `"person"` for one person's account, credits with their `creditHistory`, usage, activity and services; `"aira"` for what Aira costs, how often it fails and how long it takes; `"agents"` for what agents call and what refuses them; `"health"` for whether AirDesign works right now; `"storage"` for the space AirDesign uses.
+- `view`: `"overview"` for who needs a hand, totals, the period's `figures`, `bars` and `funnel`, open feedback and the linked services; `"people"` for every person; `"feedback"` for every message sent from the app; `"person"` for one person's account, credits with their `creditHistory`, usage, activity and services; `"aira"` for what Aira costs, how often it fails and how long it takes; `"agents"` for what agents call and what refuses them; `"health"` for whether AirDesign works right now; `"storage"` for the space AirDesign uses; `"changes"` for what admins did.
 - `email`: the person to read, with `view: "person"` only.
 - `days`: `7`, the default, `30` or `90`, with `view: "overview"`, `"aira"` or `"agents"` only.
-- `hideTeam`: `true`, the default, leaves the team out and counts them in `hidden`. Send `false` to count the team too. It changes nothing in `"health"` or `"storage"`.
+- `hideTeam`: `true`, the default, leaves the team out and counts them in `hidden`. Send `false` to count the team too. It changes nothing in `"health"`, `"storage"` or `"changes"`.
 
 It answers counts and dates, never a deck's words or pictures. Money, such as `airaCost` and the `week` allowance, is in nanodollars: divide by 1,000,000,000 for dollars. A linked service answers `state` `"live"` with `data`, `"off"` with the `settings` it needs, or `"unreachable"`. An unreachable one says why in `reason`: its key was `"refused"`, it was too `"slow"`, it `"limited"` how often we ask, its answer was `"unexpected"`, or it was `"down"`. `worked` is when it last answered, or `null` when it has not since the server started.
 
 The overview covers `period.days` whole UTC days that end now, and compares them with the same length of time directly before, `period.before`. Today is not over, so both stop at the same time of day.
 
 - `figures`: `signedUp`, `active` (people who edited a deck), `madeDecks`, `connected` (people who connected their first agent) and `airaCost`. Each has `value`, `before`, a `line` with one number for each bar, and `people`, how many people stand behind the smaller of the two. `before` is `null` when nothing was recorded that early: say there is no earlier data. When `people` is under 10, give the plain difference, not a percentage.
-- `bars`: people who edited a deck, per day, or per week for 90 days. `who` names up to 50 of them. `bars` can be long and an answer is cut at 20,000 characters, so return the fields you need, such as `month.bars.map((bar) => bar.people)`, not the whole overview.
+- `bars`: people who edited a deck, per day, or per week for 90 days. `who` names up to 50 of them. `bars` and `returning` can be long and an answer is cut at 20,000 characters, so return the fields you need, such as `month.bars.map((bar) => bar.people)`, not the whole overview.
 - `funnel`: only people who signed up in the period, and what they have done since. `undated` counts people who signed up before dates were kept, when the period reaches that far.
+- `returning`: who comes back, the same for every period. `weeks` has a row for each week, Monday to Sunday UTC, in which someone signed up, newest first: this week and the seven before it. `people` signed up that week, and `back[n]` of them edited a deck `n` weeks later, themselves or through an agent. The last number in `back` is for the week still running, so call it "so far". `who` names up to 50 of them with the `weeks` each edited in. `agentSplit` adds up the weeks that are over, for people who `connected` their own agent and for those with `none`: staying longer also gives more time to connect one, so it does not show that an agent makes people stay. Under 10 people, give counts, not a percentage. `undated` people signed up before dates were kept and `earlier` ones before those eight weeks; neither is in the rows.
 - `people`, `decks` and `connected` at the top level are what there is now: a deck in the trash and an agent that was disconnected are not in them, so a figure can be higher. A deck deleted for good, or in the trash for 30 days, leaves every count, so older periods can read a little low.
 
 Each of `people` holds one `stage`, and so does `person` in one person's view:
@@ -114,6 +116,12 @@ The whole list can be long, so return only the fields and items you need, such a
 - `originals`: uploaded files, kept outside the database, with `unused` for those no layer shows. Undo may still need them, so never call them safe to delete.
 - `people`: the 20 accounts that store most.
 - `posthog`: with `state` `"live"`, `data.at` says when it was read, and `data.readings` holds one stored reading a day, for up to 30 days, to compare `database` with. It has no day before today when none is stored yet. `data.events` covers the last 30 days: `names` holds only the 12 most sent, `total` counts every event, and `free` is the allowance for a month.
+
+## Changes
+
+`admin({ view: "changes" })` answers what admins did, newest first: a `total` and up to 200 `items`. Each has a `kind` (`"credits added"`, `"credits taken back"`, `"feedback handled"` or `"feedback reopened"`), when (`at`), the admin (`by`, empty once that admin deletes their account), and the `email` and `name` of the person it was for. `agent` is `true` when the admin's agent did it, `false` when they did it by hand, and null for a change made before this was kept. Credits add `cents` and `note`; feedback adds the start of its `words`.
+
+Nothing edits or deletes a change. A person's changes go when their account is deleted.
 
 ## Credits
 

@@ -1,5 +1,6 @@
 import type {
   AdminActivity,
+  AdminChanges,
   AdminFeedback,
   AdminAira,
   AdminOverview,
@@ -40,9 +41,11 @@ import type { Sql } from "../platform/pool.js"
 import type { AdminSettings } from "../platform/start-settings.js"
 import type { AdminFetch, SourceDesk } from "./admin-ask.js"
 import { adminAira } from "./admin-aira.js"
-import { barsOf, dayOf, figureOf, periodOf } from "./admin-figures.js"
+import { barsOf, dayOf, figureOf, periodOf, weekStart } from "./admin-figures.js"
+import { changesPage } from "./admin-changes.js"
 import { feedbackPage, feedbackShown } from "./admin-feedback.js"
 import { needsYou, needWindows } from "./admin-needs.js"
+import { returningOf, returningSince } from "./admin-returning.js"
 import { stageOf } from "./admin-stage.js"
 
 export type AdminOptions = {
@@ -110,11 +113,6 @@ export function openAdminDesk(
 
 export function isAdmin(desk: AdminDesk | undefined, email: string | undefined): desk is AdminDesk {
   return desk !== undefined && email !== undefined && desk.admins.has(email.toLowerCase())
-}
-
-function weekStart(now: number): number {
-  const at = new Date(now)
-  return Date.UTC(at.getUTCFullYear(), at.getUTCMonth(), at.getUTCDate() - ((at.getUTCDay() + 6) % 7))
 }
 
 function count(value: unknown): number {
@@ -253,7 +251,7 @@ export async function adminOverview(
     firstConnections(deps.session),
     feedbackRows(deps.session, { without, handled: false, most: 200 }),
     feedbackTotals(deps.session, { without }),
-    ownerDays(deps.deck, new Date(Math.min(history.getTime(), period.before.from))),
+    ownerDays(deps.deck, new Date(Math.min(history.getTime(), period.before.from, returningSince(now)))),
     airaActiveDays(deps.session, history),
     airaFailures(deps.session, new Date(now - needWindows.recent)),
     weekSpends(deps.session, new Date(weekStart(now))),
@@ -357,6 +355,12 @@ export async function adminOverview(
     }),
     openFeedback: totals.open,
     feedback: feedbackShown(desk, said.slice(0, 20), 300),
+    returning: returningOf({
+      now,
+      people: people.map((account) => ({ email: account.email, name: account.name, signedUp: account.created })),
+      edits: edited,
+      connected: everConnected,
+    }),
   }
 }
 
@@ -487,4 +491,8 @@ export async function adminAiraView(
   ask: AdminAsk & { readonly days: AdminPeriod },
 ): Promise<AdminAira | "not-found"> {
   return isAdmin(deps.desk, viewer) ? adminAira(deps.session, deps.desk, ask) : "not-found"
+}
+
+export async function adminChanges(deps: AdminDeps, viewer: string | undefined): Promise<AdminChanges | "not-found"> {
+  return isAdmin(deps.desk, viewer) ? changesPage(deps.session) : "not-found"
 }

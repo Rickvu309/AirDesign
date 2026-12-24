@@ -2,9 +2,9 @@ import { ArrowUpRight } from "lucide-react"
 import { useState, type ReactNode } from "react"
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
-import { adminCopy, adminHidden } from "@/copy/admin-copy"
+import { adminCopy, adminHidden, adminMorePeople } from "@/copy/admin-copy"
 import { cn } from "@/lib/class-names"
-import { adminText } from "./admin-nav"
+import { adminText, displayName, followLink, personPath, type AdminNavigate } from "./admin-nav"
 
 export function AdminTag({ children }: { children: ReactNode }) {
   return (
@@ -157,5 +157,37 @@ export function AdminAvatar({ name, size = "small" }: { name: string; size?: "sm
     >
       {name.charAt(0).toUpperCase()}
     </span>
+  )
+}
+
+export function PeopleNamed({
+  who,
+  more,
+  navigate,
+}: {
+  who: readonly { readonly email: string; readonly name: string }[]
+  more: number
+  navigate: AdminNavigate
+}) {
+  const follow = followLink(navigate)
+  return (
+    <>
+      <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
+        {who.map((person) => (
+          <li key={person.email} className="min-w-0">
+            <a
+              href={personPath(person.email)}
+              title={person.email}
+              onClick={follow}
+              className={cn(adminText.body, "flex min-w-0 items-center gap-2 hover:underline")}
+            >
+              <AdminAvatar name={displayName(person)} />
+              <span className="truncate">{displayName(person)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      {more > 0 ? <p className={cn(adminText.dense, "mt-2")}>{adminMorePeople(more)}</p> : null}
+    </>
   )
 }

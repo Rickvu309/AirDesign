@@ -8,6 +8,7 @@ import { adminDefaultPeriod, adminPeriods } from "./admin-period.js"
 import { adminPeriodShape } from "./admin-shapes.js"
 import { adminLink, adminSource as source } from "./admin-source.js"
 import type { ExportFormat } from "./export-file.js"
+import { adminReturning } from "./admin-returning.js"
 import { fieldRefusal } from "./wire.js"
 
 const formatNames = { pdf: "pdf", pptx: "pptx", png: "png" } as const satisfies {
@@ -136,6 +137,7 @@ function build() {
     needsYou: z.strictObject({ total: count, people: z.array(personNeeds).max(20) }),
     openFeedback: count,
     feedback: z.array(feedback).max(20),
+    returning: adminReturning(),
   })
 
   const people = z.strictObject({ people: z.array(person).max(5_000), hidden: count })
@@ -250,6 +252,7 @@ export const adminRoutes = {
   agents: { path: adminDataPaths.agents, method: "POST", read: readAdminPeriodAsk },
   people: { path: adminDataPaths.people, method: "POST", read: readAdminAsk },
   feedback: { path: adminDataPaths.feedback, method: "POST", read: readAdminAsk },
+  changes: { path: adminDataPaths.changes, method: "POST", read: readAdminAsk },
   person: { path: adminDataPaths.person, method: "POST", read: readAdminPersonAsk },
   aira: { path: adminDataPaths.aira, method: "POST", read: readAdminAiraAsk },
   health: { path: adminDataPaths.health, method: "POST", read: readAdminHealthAsk },

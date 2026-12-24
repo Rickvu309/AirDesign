@@ -11,10 +11,11 @@ export async function changeCredits(
   desk: AdminDesk | undefined,
   viewer: string | undefined,
   ask: AdminCreditAsk,
+  agent: boolean,
 ): Promise<AdminCreditAnswer | "not-found"> {
   if (!isAdmin(desk, viewer) || viewer === undefined) return "not-found"
   const email = ask.email.toLowerCase()
-  const given = { email, by: viewer.toLowerCase(), once: ask.once, now: desk.now() }
+  const given = { email, by: viewer.toLowerCase(), agent, once: ask.once, now: desk.now() }
   const done =
     "entry" in ask
       ? await takeBackCredits(session, { ...given, entry: ask.entry })
@@ -30,8 +31,8 @@ export function adminAgent(deps: { readonly session: Sql; readonly deck: Sql }, 
     if (admin === undefined || desk === undefined) return undefined
     return {
       admin,
-      adminCredits: (ask: AdminCreditAsk) => changeCredits(deps.session, desk, email, ask),
-      adminFeedback: (ask: AdminFeedbackAsk) => handleFeedback(deps.session, desk.now(), email, ask),
+      adminCredits: (ask: AdminCreditAsk) => changeCredits(deps.session, desk, email, ask, true),
+      adminFeedback: (ask: AdminFeedbackAsk) => handleFeedback(deps.session, desk.now(), email, ask, true),
     }
   }
 }
