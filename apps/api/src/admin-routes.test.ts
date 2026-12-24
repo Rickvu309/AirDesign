@@ -420,7 +420,7 @@ describe.each(["aira", "grant"] as const)("an agent over %s", (caller) => {
           renamed(await call("execute", { script: script.replace("admin", "nimda") })),
         )
       expect(await call("read_skill", { name: "admin" })).toEqual(renamed(await call("read_skill", { name: "nimda" })))
-      expect((await call("get_app_state", {})).note).toBe("No deck is open in an AirDesign tab.")
+      expect((await call("get_app_state", {})).note).toBe("No deck is open in AirDesign.")
     }
   })
 })

@@ -113,8 +113,8 @@ function ShownDeck({
   const { tellModel, fitHeight, requestDisplayMode } = shell
   const fullscreen = shell.displayMode === "fullscreen"
   const card = fitHeight !== undefined && !fullscreen
-  const layers =
-    picked !== null && picked.slide === slide ? picked.layers.filter((id) => doom.slideOf(view, id) === slide) : []
+  const layers = picked && picked.slide === slide ? picked.layers.filter((id) => doom.slideOf(view, id) === slide) : []
+  useEffect(() => client.reportSelection(slide && { slide, ids: layers }))
   const name = doom.deckName(view)
   const choose = (index: number) => {
     const next = slides[index]
@@ -127,7 +127,7 @@ function ShownDeck({
     tellModel === undefined || slide === undefined
       ? undefined
       : (layers: readonly doom.NodeId[]) => {
-          setPicked(layers.length === 0 ? null : { slide, layers })
+          setPicked({ slide, layers })
           tellModel({ deck: id, slide, slideNumber: slideNumber(at), selected: layers })
         }
 

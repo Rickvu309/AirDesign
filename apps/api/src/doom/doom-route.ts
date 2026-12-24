@@ -98,7 +98,7 @@ async function heldSince(
       first = first === null ? caught.role : first
       if (caught.edits.length > 0 || caught.role !== first || owed(options, parsed, email))
         return withScreenshots(options, parsed, email, caught)
-      options.screenshots.watchTab(email, { deck: parsed.deck, selection: parsed.selection }, hold)
+      options.screenshots.watchTab(email, { deck: parsed.deck, selection: parsed.selection }, hold, gone)
       const wanted = await Promise.race([woken, jobs])
       if (signal.aborted) return undefined
       if (wanted) return { ...caught, screenshots: true as const }
@@ -116,6 +116,12 @@ type Since = Parsed<typeof doomRoutes.since.read> & { readonly paints: boolean }
 
 async function painting(options: DoomOptions, parsed: Parsed<typeof doomRoutes.since.read>, email: string) {
   return { ...parsed, paints: await canEditDeck(options.deck, email, parsed.deck) }
+}
+
+function sinceNow(options: DoomOptions, parsed: Since, email: string) {
+  const { deck, selection } = parsed
+  if (selection !== undefined) options.screenshots.chooseTab(email, { deck, selection })
+  return unheldSince(options, parsed, email)
 }
 
 async function unheldSince(options: DoomOptions, parsed: Since, email: string) {
@@ -161,10 +167,14 @@ export function doomViewHost(options: DoomOptions, email: string, hold = viewHol
     since: (raw: unknown, signal: AbortSignal) =>
       answerRead(doomRoutes.since.read, fromChat(options, email, raw), async (read) => {
         const parsed = await painting(options, read, email)
-        const held =
-          parsed.wait === true
-            ? await heldSince(options, parsed, email, AbortSignal.any([signal, AbortSignal.timeout(hold)]), signal)
-            : undefined
+        if (parsed.wait !== true) return sinceNow(options, parsed, email)
+        const held = await heldSince(
+          options,
+          parsed,
+          email,
+          AbortSignal.any([signal, AbortSignal.timeout(hold)]),
+          signal,
+        )
         return held ?? unheldSince(options, parsed, email)
       }),
     screenshots: (raw: unknown) =>
@@ -227,7 +237,7 @@ export function doomRouteList<Visit extends DoomVisit>(http: DoomHttp<Visit>): r
     }),
     deckRoute(doomRoutes.since, async (visit, read, email) => {
       const parsed = await painting(visit.options, read, email)
-      if (parsed.wait !== true) return unheldSince(visit.options, parsed, email)
+      if (parsed.wait !== true) return sinceNow(visit.options, parsed, email)
       const signal = http.gone(visit.res)
       const caught = await heldSince(visit.options, parsed, email, signal)
       return signal.aborted || visit.res.writableEnded || visit.res.destroyed ? undefined : caught

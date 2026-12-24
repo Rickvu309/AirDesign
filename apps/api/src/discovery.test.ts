@@ -215,7 +215,7 @@ it("discovers authorization from only the MCP address and calls a tool with its 
       decks: [{ deck: "discovery", name: "Blank deck", product: "deck", rev: 1 }],
       openDeck: null,
       version: productVersion,
-      note: "No deck is open in an AirDesign tab.",
+      note: "No deck is open in AirDesign.",
     })
     const read = await sdk.callTool({ name: "airdesign_execute", arguments: { deck: "discovery", script: "get()" } })
     expect(read.isError).not.toBe(true)

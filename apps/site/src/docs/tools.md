@@ -60,7 +60,7 @@ Input:
 
 ## airdesign_get_app_state
 
-**List decks.** List your decks and see the deck and selection in an open tab.
+**List decks.** List your decks and see the deck and selection in an open tab or chat view.
 
 Input:
 

@@ -61,7 +61,7 @@ describe("projectTools", () => {
       name: "airdesign_get_app_state",
       op: "get_app_state",
       title: "List decks",
-      description: "List your decks and see the deck and selection in an open tab.",
+      description: "List your decks and see the deck and selection in an open tab or chat view.",
       readOnlyHint: true,
       destructiveHint: false,
       idempotentHint: true,

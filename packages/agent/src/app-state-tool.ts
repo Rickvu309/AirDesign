@@ -32,7 +32,7 @@ export async function appStateTool(raw: unknown, host: DeckHost): Promise<Answer
           ...(tab.selection === undefined ? {} : { selection: tab.selection }),
         }
       : null
-  const note = openDeck === null ? "No deck is open in an AirDesign tab." : "A deck is open in an AirDesign tab."
+  const note = openDeck === null ? "No deck is open in AirDesign." : "A deck is open in an AirDesign tab."
   return answered(forAdmin(note, host.admin !== undefined), {
     ok: true,
     decks,

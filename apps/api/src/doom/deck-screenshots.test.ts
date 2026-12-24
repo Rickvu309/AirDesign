@@ -2,7 +2,7 @@ import { readDeckId, type SlideScreenshots } from "@airdesign/catalog"
 import { screenshotsWantedMilliseconds } from "@airdesign/catalog"
 import { nodeId, type NodeId } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
-import { DeckScreenshots, type Shelf, shelfOf, silentFor } from "./deck-screenshots.js"
+import { DeckScreenshots, leaseGrace, type Shelf, shelfOf, silentFor } from "./deck-screenshots.js"
 
 function deckOf(name: string): Shelf {
   const read = readDeckId(name)
@@ -322,5 +322,72 @@ describe("the slides an agent has asked to see", () => {
     screenshots.keep(deck, 1, report([[first, "a"]], [image(first, "a")]))
     expect(await taking).toEqual(new Map([[first, "QUFB"]]))
     painter.abort()
+  })
+})
+
+describe("the open tab an agent reads", () => {
+  const account = "owner@example.com"
+  const read = readDeckId("deck")
+  if (!read.ok) throw new Error("deck")
+  const tab = (ids: readonly NodeId[], slide = first) => ({ deck: read.deck, selection: { slide, ids } })
+
+  function shelf() {
+    const clock = { now: 0 }
+    const screenshots = new DeckScreenshots(undefined, () => clock.now)
+    const hold = (shown: ReturnType<typeof tab>) => {
+      const answered = new AbortController()
+      const gone = new AbortController()
+      screenshots.watchTab(account, shown, AbortSignal.any([answered.signal, gone.signal]), gone.signal)
+      return { answer: () => answered.abort(), leave: () => gone.abort() }
+    }
+    const choose = (shown: ReturnType<typeof tab>) => {
+      screenshots.chooseTab(account, shown)
+      return hold(shown)
+    }
+    return { clock, hold, choose, selection: () => screenshots.openTab(account)?.selection }
+  }
+
+  it("stays the one the person selected in last when idle tabs ask again", () => {
+    const { hold, selection } = shelf()
+    const idle = [hold(tab([])), hold(tab([]))]
+    hold(tab([second]))
+    for (const each of idle) each.answer()
+    for (const _ of idle) hold(tab([]))
+    expect(selection()).toEqual({ slide: first, ids: [second] })
+  })
+
+  it("clears at once though the chat never cancels the wait that held the selection", () => {
+    const { hold, selection } = shelf()
+    hold(tab([])).answer()
+    hold(tab([]))
+    hold(tab([second]))
+    hold(tab([]))
+    expect(selection()).toEqual({ slide: first, ids: [] })
+  })
+
+  it("names a layer selected again right after an edit, though the chat never cancelled the first wait", () => {
+    const { hold, choose, selection } = shelf()
+    const waits = [choose(tab([second])), choose(tab([]))]
+    for (const each of waits) each.answer()
+    hold(tab([]))
+    choose(tab([second]))
+    expect(selection()).toEqual({ slide: first, ids: [second] })
+  })
+
+  it("falls back to the tab still open when the one selected in closes", () => {
+    const { hold, selection } = shelf()
+    hold(tab([], second))
+    const chosen = hold(tab([second]))
+    chosen.leave()
+    expect(selection()).toEqual({ slide: second, ids: [] })
+  })
+
+  it("counts a tab that comes back after its place lapsed as the newest", () => {
+    const { clock, hold, selection } = shelf()
+    hold(tab([])).answer()
+    hold(tab([second]))
+    clock.now = leaseGrace
+    hold(tab([]))
+    expect(selection()).toEqual({ slide: first, ids: [] })
   })
 })

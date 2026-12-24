@@ -49,13 +49,15 @@ export function followDoom({
   now = Date.now,
 }: Following) {
   let held: AbortController | undefined
-  const selectionChanged = Symbol()
-  const linkBack = Symbol()
+  let waiting: AbortController | undefined
+  let chose = false
+  const askAgain = Symbol()
   let selection: Parameters<DoomRemote["since"]>[0]["selection"]
   function reportSelection(next: typeof selection): void {
-    if (next?.slide === selection?.slide && next?.ids === selection?.ids) return
+    if (doom.sameValue(next, selection)) return
     selection = next
-    held?.abort(selectionChanged)
+    chose = true
+    waiting?.abort(askAgain)
   }
 
   let screenshotsUntil = 0
@@ -70,36 +72,41 @@ export function followDoom({
     const online = () => {
       wait = false
       back.abort()
-      held?.abort(linkBack)
+      held?.abort(askAgain)
     }
     globalThis.addEventListener?.("online", online, { signal })
     const backoff = async () => {
       wait = false
       const woken = back.signal
       await pause(retry, AbortSignal.any([signal, woken]))
-      retry = woken.aborted ? retryMilliseconds : Math.min(retry * 2, maxRetryMilliseconds)
-      if (woken.aborted) back = new AbortController()
+      if (woken.aborted) {
+        retry = retryMilliseconds
+        back = new AbortController()
+      } else retry = Math.min(retry * 2, maxRetryMilliseconds)
     }
     while (!signal.aborted) {
       const known = role()
       const request = new AbortController()
       held = request
+      const waits = wait && !chose
+      chose = false
+      waiting = waits ? request : undefined
       try {
         const answer = await remote.since(
           {
             deck,
             rev: revision(),
-            wait,
-            ...(selection === undefined ? {} : { selection }),
-            ...(screenshotsWanted() ? { screenshots: true } : {}),
-            ...(known === undefined ? {} : { role: known }),
+            wait: waits,
+            ...(selection && { selection }),
+            ...(screenshotsWanted() && { screenshots: true }),
+            ...(known && { role: known }),
           },
           AbortSignal.any([signal, request.signal]),
         )
         if (signal.aborted) return "stopped"
-        if (!answer.ok && (answer.refusal === "deck" || answer.refusal === "owner")) return await leave()
-        if (!answer.ok && answer.refusal === "newer") return "newer"
         if (!answer.ok) {
+          if (answer.refusal === "deck" || answer.refusal === "owner") return await leave()
+          if (answer.refusal === "newer") return "newer"
           if (answer.refusal === "cursor") await resync()
           await backoff()
           continue
@@ -118,7 +125,7 @@ export function followDoom({
         send?.()
       } catch {
         if (signal.aborted) return "stopped"
-        if (request.signal.reason === selectionChanged || request.signal.reason === linkBack) continue
+        if (request.signal.reason === askAgain) continue
         await backoff()
       }
     }
