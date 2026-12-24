@@ -61,6 +61,9 @@ export const linkedPaths = (stagedFiles) =>
     return mode === "120000" && file !== undefined ? [`/${file}`] : []
   })
 
+export const linkedPathsIn = (cwd) =>
+  linkedPaths(execFileSync("git", ["ls-files", "-s"], { cwd, encoding: "utf8", maxBuffer: 64 * 2 ** 20 }))
+
 export const addedRanges = (diff) => {
   const ranges = new Map()
   let file
@@ -131,7 +134,7 @@ export const runMutants = async ({
   process.chdir(cwd)
   process.env[mutationTestsVariable] = JSON.stringify(tests)
   try {
-    const linked = linkedPaths(execFileSync("git", ["ls-files", "-s"], { cwd, encoding: "utf8" }))
+    const linked = linkedPathsIn(cwd)
     const mutants = await new Stryker(
       strykerOptions({
         mutate,
