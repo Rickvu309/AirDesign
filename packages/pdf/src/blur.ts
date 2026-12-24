@@ -112,7 +112,14 @@ function soften(shot: Pixels, step: number, grid: Grid, deviation: number): Pixe
   return { width, height, rgba }
 }
 
-export async function softened(input: PdfInput, write: (layer: PdfInput) => Promise<Uint8Array>): Promise<Softened> {
+const masksAll = ({ children }: Resolved): boolean =>
+  children[0]?.mask === true && children.slice(1).every(({ mask }) => !mask)
+
+export async function softened(
+  input: PdfInput,
+  write: (layer: PdfInput) => Promise<Uint8Array>,
+  flatMasks = false,
+): Promise<Softened> {
   const pictures = new Map<string, Pixels>()
   const page = { x: 0, y: 0, ...input.size }
 
@@ -167,7 +174,7 @@ export async function softened(input: PdfInput, write: (layer: PdfInput) => Prom
         continue
       }
       const matrix = doom.artMatrix(parent, unflipped(node.box))
-      if (deviationOf(node) === 0) {
+      if (deviationOf(node) === 0 && !(flatMasks && masksAll(node))) {
         out.push({ ...node, children: await each(node.children, insideOf(matrix, node.box)) })
         continue
       }

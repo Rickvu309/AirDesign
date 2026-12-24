@@ -15,12 +15,12 @@ const scale = (value: number) => String(Number(value.toFixed(6)))
 
 const reachOf = ({ w, h }: PdfInput["size"]) => 4 * (w + h)
 
-export function softLayers(input: PdfInput, extent = reachOf(input.size)): Promise<Softened> {
-  return softened(input, (layer) => writePdf(layer, extent))
+export function softLayers(input: PdfInput): Promise<Softened> {
+  return softened(input, (layer) => writePdf(layer, reachOf(input.size)), true)
 }
 
 export async function writePdf(asked: PdfInput, extent = reachOf(asked.size)): Promise<Uint8Array> {
-  const soft = await softLayers(asked, extent)
+  const soft = await softened(asked, (layer) => writePdf(layer, extent))
   const input = { ...asked, slides: soft.slides }
   const objects = new PdfObjects()
   const catalog = objects.ref()

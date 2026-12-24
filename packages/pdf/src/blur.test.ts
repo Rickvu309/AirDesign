@@ -2,7 +2,8 @@ import type * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import { blueHex, greenHex, redHex } from "./testing/colors-art.js"
 import { pngOf } from "./testing/png-art.js"
-import { box, node, openPdf, show, solid } from "./testing/read-pdf.js"
+import { box, input, node, openPdf, show, solid } from "./testing/read-pdf.js"
+import { softLayers } from "./write-pdf.js"
 import { textNode } from "./testing/text-fonts.js"
 
 const white = [255, 255, 255]
@@ -110,6 +111,24 @@ describe("a blurred layer", () => {
     expect(at(22, 100)[1]).toBeGreaterThan(60)
     expect([at(17, 100), at(247, 75), at(303, 75), at(275, 103)]).toEqual([white, white, white, white])
     expect(near(at(290, 90), [255, 0, 0], 24)).toBe(true)
+  })
+
+  it("becomes one picture with the mask it lies in, for a file that holds no masks", async () => {
+    const shade = node("shade", { box: box(40, 0, 100, 100), fills: [solid(redHex)], effects: soft(20) })
+    const mask = node("mask", { box: box(0, 0, 80, 80), mask: true, fills: [solid(greenHex)] })
+    const held = node("held", { type: "frame", box: box(100, 50, 80, 80), children: [mask, shade] })
+    const { slides, pictures } = await softLayers(input([{ nodes: [held] }]))
+    const [frame] = slides[0]!.nodes
+    expect(frame!.children).toMatchObject([{ type: "shape", fills: [{ kind: "image", asset: "blur:held" }] }])
+    const [{ box: shown }] = frame!.children as [doom.Resolved]
+    const { width, height, rgba } = pictures.get("blur:held")!
+    const alpha = (x: number, y: number) => {
+      const at = Math.floor(((y - shown.y) * height) / shown.h) * width + Math.floor(((x - shown.x) * width) / shown.w)
+      return rgba[at * 4 + 3]
+    }
+    expect([alpha(75, 40), alpha(81, 40), alpha(75, 81), alpha(10, 40)]).toEqual([255, 0, 0, 0])
+    expect(alpha(40, 40)).toBeGreaterThan(90)
+    expect(alpha(40, 40)).toBeLessThan(170)
   })
 
   it("turns with its layer and softens the layer's own shadow with it", async () => {
