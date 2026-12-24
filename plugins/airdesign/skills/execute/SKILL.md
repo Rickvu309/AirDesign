@@ -5,23 +5,29 @@ description: "Run before your first `airdesign_execute` call: how to read and ch
 
 # Reading and changing decks with `airdesign_execute`
 
-`airdesign_execute` runs one JavaScript script against one deck. Send `{ deck, script, runId? }`. When the script ends, its deck edits land as one edit and one undo step. If it throws, no deck edit lands; share and template calls apply as they run.
+`airdesign_execute` runs one JavaScript script against one deck or page. Send `{ deck, script, runId? }`. When the script ends, its deck edits land as one edit and one undo step. If it throws, no deck edit lands; share and template calls apply as they run.
 
-## Create a deck
+## Create a deck or a page
 
-`airdesign_get_app_state` lists your decks, with `cursor: next` for more, and the open deck and its selection when there is one.
+`airdesign_get_app_state` lists your decks and pages, with `cursor: next` for more, and any open one with its selection.
 
-To start a new deck, omit `deck` and `runId` and send the script `createDeck({ name: "Quarterly review" })`, once per script. Fields are optional; `format` is `"standard"` for 4:3 or `"wide"` for 16:9, and defaults to the person's slide size. The answer gives the new deck id and its first slide id for later calls. Read the `air-mode` guide before designing.
+Make a page for one designed sheet, such as a poster, flyer, social post or ad. A page's `deck` is its file id, and its slides are its pages. To turn a deck into a page, make a new page from its main point.
 
-To copy a file the person owns, omit `deck` and `runId` and send `createDeck({ from: "<deck id>", name? })`. The rest of the script edits the copy, which keeps every layer, layer id, picture, style and size, and the original stays as it was. `style`, `format` and `template` are refused beside `from`.
+To start one, omit `deck` and `runId` and send `createDeck({ name: "Quarterly review" })`, once per script. The answer gives the new id and its first slide id. Read `air-mode` before designing a deck and `page/new-page` before a page. Optional fields:
+
+- `format` for a deck: `"wide"` (1920 by 1080) or `"standard"` (1440 by 1080). The default is the person's own.
+- `product: "page"` makes a page, with `format` `"portrait"` (1080 by 1350, the default), `"square"` (1080 by 1080), `"story"` (1080 by 1920), `"a4"` (1414 by 2000) or `"poster"` (2000 by 2828, A3).
+- `size: { w, h }` in whole pixels replaces `format`.
+
+To copy a file the person owns, start with `createDeck({ from: "<deck id>", name? })`. The rest of the script edits the copy, which keeps every layer, layer id, picture, style and size, and the original stays as it was. Only `name` goes beside `from`.
 
 ## Start from a template
 
-A template is a deck someone published for reuse. These calls work with or without `deck`:
+A template is a deck or page someone published for reuse. These calls work with or without `deck`:
 
-- `templates({ query?, scope?, limit? })` lists templates as `{ id, name, description, tags, author, visibility, slides, uses, mine, published }`. `scope` is `mine`, `shared` (invited by their owner), `community` or `all` (the default, all three). `query` finds words in the name, description or tags. `limit` is 1 to 20, 10 by default.
+- `templates({ query?, scope?, limit? })` lists templates as `{ id, name, description, tags, author, visibility, product, slides, uses, mine, published }`. `scope` is `mine`, `shared` (invited by their owner), `community` or `all` (the default, all three). `query` finds words in the name, description or tags. `limit` is 1 to 20, 10 by default.
 - `template({ id })` reads one, adding its slide titles as `outline` and its `fonts`, `colors` and `size`. A template shared with Everyone opens by the id in its `/t/<id>` link.
-- `createDeck({ template, name? })` copies a template and its images into a new deck of your own. The template brings its own style and slide size, so `style` and `format` are refused beside it. A template you cannot open, one not yet published, or one whose images are missing is refused, and no deck is made.
+- `createDeck({ template, name? })` copies a template and its images into a new file. Only `name` goes beside `template`. A template you cannot open, one not yet published, or one whose images are missing is refused, and no deck is made.
 
 One script can do both: `createDeck({ template: templates({ query: "pitch" })[0].id })`. Then change the copy's words to the person's content.
 
@@ -34,7 +40,7 @@ Only the person, in the editor, lets more people see a deck or template: `share(
 - Each operation is a global function that takes one object of fields and answers at once. `insert` returns the new id, so one script can add a slide and fill it.
 - Compute sizes and positions with arithmetic, never by guess. `variables({})` gives the slide's margins and regions by name; every other size is yours to choose.
 - `print(...)` or `console.log(...)` adds a line to the answer's `logs`, up to 50. The value of the last expression comes back as `result`, cut at 20,000 characters, or 400,000 with a `limit`.
-- A refused operation throws an Error naming the operation's number and what to fix. Uncaught, no edit lands and the answer gives the line. An edit script may catch it and continue. A failed operation in a creation script creates no deck.
+- A refused operation throws an Error naming the operation's number and what to fix. Uncaught, no edit lands and the answer gives the line. An edit script may catch it and continue. If one after `createDeck` fails, the file may exist: send any `deck` id the answer gives, without `createDeck`.
 - The sandbox has no network, files, modules, timers or `await`. A script runs at most 20 seconds and 64 MB, is at most 100,000 characters, and makes at most 500 changes. Split bigger work over several calls.
 
 ```
@@ -87,7 +93,7 @@ get({ target: s }).problems
 - `variables({ style?, variant?, colors?, fonts?, values?, name?, nameFollows?, language?, size? })` applies edits and returns the deck's variables. Read values by name, such as `v["text.body"].fontSize`. `values: { "radius.card": 12 }` keeps a listed name's value across styles, `null` clears it, and `.values` reads the deck's own. The result also holds `colors`, `fonts` and `sizes`. Read a style and its variants with `airdesign_get_style {name: <style>}`. Set theme colours with `colors` (theme name to `#rrggbb`; `accent1` to `accent6` and `link` also take `brand:<name>` for its logo's colour, made readable) and typefaces with `fonts: { heading?, body? }`. Set `size: { w, h }`: 1440 by 1080 for 4:3, 1920 by 1080 for 16:9.
 - `get(...)` reads the script's current deck:
   - `get({ target })` returns `{ id, kind, name, box, parent, children, nodes, layers, problems }` for a slide or layer. Compute positions from `nodes`, the subtree in tree order with `{ id, kind, name, role, parent, box, text, textStyle, fill, color, children }`. Boxes use the deck's fonts.
-  - `get()` returns `{ name, size, slides, style, theme, pictures, layers, problems }`, with `size` as `{ w, h }`. If given `next`, continue with `get({ cursor: next })`. An applied variant adds `variant`. Custom themes have null `style`. `theme` holds `{ colors, fonts, sizes }`.
+  - `get()` returns `{ name, product, size, slides, style, theme, pictures, layers, problems }`, with `size` as `{ w, h }`. If given `next`, continue with `get({ cursor: next })`. An applied variant adds `variant`. Custom themes have null `style`. `theme` holds `{ colors, fonts, sizes }`.
   - `get({ find: "words" })` finds layers by line. `layers` lists id, kind, `@x,y`, size and look per line, in the field names `update` takes.
   - A drawn part keeps its `<g id>` as `name`: `nodes.find((n) => n.name === "Head")`.
   - `limit` reads more: slides for `get()`, up to 3,000 lines for `find` or 500 problems for `target`.

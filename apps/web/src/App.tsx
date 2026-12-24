@@ -76,7 +76,7 @@ function useRoute() {
   function navigate(next: string) {
     if (!messengerRoute(new URL(next, window.location.origin).pathname)) updateMessenger(false)
     window.history.pushState(null, "", next)
-    setRoute({ path: next, layout, fromAira: false })
+    setRoute({ path: currentPath(), layout, fromAira: false })
   }
   return { path, layout, fromAira, navigate }
 }

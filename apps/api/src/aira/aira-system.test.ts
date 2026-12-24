@@ -26,6 +26,14 @@ it.each([
   },
 )
 
+it.each(["deck", "page"] as const)(
+  "tells Aira on a %s to make a new file when the person asks for the other product",
+  (product) => {
+    expect(airaSystems[product]).toContain("makes decks and pages")
+    expect(airaSystems[product]).toContain('createDeck({ name, product: "page", format })')
+  },
+)
+
 it("names no deck in the system prompt, so every deck shares it, and names the deck in the first message", () => {
   expect(airaSystems.deck).not.toMatch(/The deck for this conversation/)
   const asked = airaMessages("deckone", "deck", [

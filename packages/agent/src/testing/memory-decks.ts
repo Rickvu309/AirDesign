@@ -134,7 +134,7 @@ export function memoryDecks(
         rev: fold.rev,
       })),
     }),
-    create: async (asked, theme, _format, once) => {
+    create: async ({ name: asked, theme }, once) => {
       const name = asked ?? starts.deckName.deck
       const read = readDeckId(`d${shortHash(once)}`)
       if (!read.ok) return refusal("deck")

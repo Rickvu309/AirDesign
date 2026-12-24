@@ -1,3 +1,4 @@
+import type { FormatOf } from "@airdesign/catalog"
 import type { Product } from "@airdesign/doom"
 
 const counted = new Intl.NumberFormat("en")
@@ -53,4 +54,18 @@ export const homeCopy = {
   makeFirstFile: "Make your first file",
   renameFailed: "Couldn’t rename file",
   headlineShow: { opening: "What do you", styled: "want", closing: "to", answer: "launch?", hand: "You" },
+  newPage: "New page",
+  makes: (name: string) => `What to make: ${name}`,
+  pageOf: (size: string) => `${size} page`,
+  chose: { deck: "Make this a deck.", page: "Make this a page." },
 } as const
+
+type PageSizeWords = { readonly name: string; readonly size: string }
+
+export const pageSizeWords = {
+  portrait: { name: "Portrait", size: "1080 × 1350 px" },
+  square: { name: "Square", size: "1080 × 1080 px" },
+  story: { name: "Story", size: "1080 × 1920 px" },
+  a4: { name: "A4", size: "210 × 297 mm" },
+  poster: { name: "Poster", size: "297 × 420 mm" },
+} as const satisfies Readonly<Record<FormatOf<"page">, PageSizeWords>>

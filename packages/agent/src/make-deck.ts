@@ -4,9 +4,9 @@ import type { Creation } from "./operation.js"
 import { templateImagesMissing, templateMissing } from "./template-ops.js"
 
 async function create(creation: Creation, once: string, host: DeckHost) {
-  if (creation.from !== undefined) return host.createFromDeck(creation.from, creation.name, once)
-  if (creation.template === undefined) return host.create(creation.name, creation.theme, creation.format, once)
-  return host.createFromTemplate(creation.template, creation.name, once)
+  if (creation.from !== undefined) return host.createFromDeck(creation.from, creation.start.name, once)
+  if (creation.template === undefined) return host.create(creation.start, once)
+  return host.createFromTemplate(creation.template, creation.start.name, once)
 }
 
 const copyRefused = {

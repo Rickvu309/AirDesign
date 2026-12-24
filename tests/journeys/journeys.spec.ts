@@ -86,6 +86,7 @@ for (const name of [
   "usage-page",
   "account-name",
   "slide-size",
+  "new-page",
   "block-round-trip",
   "sign-in-mail",
   "sign-in-pages",

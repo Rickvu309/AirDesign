@@ -58,7 +58,7 @@ it("retries pending reports across two workers and reconciles a lost issue-creat
   expect(description).toBe(
     [
       `Email: ${email}`,
-      "Deck: d1",
+      "File: d1",
       "Page: editor",
       "Commit: abc123",
       "From: agent",

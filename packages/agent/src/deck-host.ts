@@ -11,10 +11,10 @@ import type {
   DoomUndoneTurn,
   ExportFormat,
   FeedbackResult,
+  FileFormat,
   PhotoRecipe,
   person,
   ScreenshotView,
-  SlideFormat,
   StoredPicture,
   TabSelection,
   ShareAsk,
@@ -31,6 +31,14 @@ type DeckSummary = {
   readonly product: doom.Product
   readonly rev: number
   readonly copiedFrom?: string
+}
+
+export type DeckStart = {
+  readonly name?: string | undefined
+  readonly theme?: doom.Theme | undefined
+  readonly product?: doom.Product | undefined
+  readonly format?: FileFormat | undefined
+  readonly size?: { readonly w: number; readonly h: number } | undefined
 }
 
 export type OpenTab = { readonly deck: DeckId; readonly selection?: TabSelection | undefined }
@@ -214,12 +222,7 @@ export type DeckHost = {
   readonly withUndo: <T>(deck: DeckId, undo: (host: UndoHost) => Promise<T>) => Promise<T | DoomRefusal>
   readonly list: (cursor: string | undefined, limit: number) => Promise<Listed | DoomRefusal>
   readonly openTab?: () => OpenTab | undefined
-  readonly create: (
-    name: string | undefined,
-    theme: doom.Theme | undefined,
-    format: SlideFormat | undefined,
-    once: string,
-  ) => Promise<Opened | DoomRefusal>
+  readonly create: (start: DeckStart, once: string) => Promise<Opened | DoomRefusal>
   readonly templates: (asked: TemplatesAsked) => Promise<TemplatesFound | DoomRefusal>
   readonly template: (id: string) => Promise<TemplateFound | TemplateMissing | DoomRefusal>
   readonly createFromTemplate: (

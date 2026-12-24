@@ -14,8 +14,10 @@ export function themeValues({ colors, fonts, textStyles }: doom.Theme) {
   return { colors, fonts, sizes }
 }
 
+const fileWords: Readonly<Record<doom.Product, string>> = { deck: "Deck", page: "Page" }
+
 const lead = (opened: Opened, count: number) =>
-  `Deck ${opened.deck} ${quote(doom.deckName(opened.fold))}${doom.deckNameFollows(opened.fold, startRules) ? " (nameFollows: named by slide 1's title)" : ""} at rev ${String(opened.rev)}, ${String(count)} slides. Change it with airdesign_execute.`
+  `${fileWords[doom.deckProduct(opened.fold)]} ${opened.deck} ${quote(doom.deckName(opened.fold))}${doom.deckNameFollows(opened.fold, startRules) ? " (nameFollows: named by slide 1's title)" : ""} at rev ${String(opened.rev)}, ${String(count)} slides. Change it with airdesign_execute.`
 
 function foundAnswer(opened: Opened, find: string, limit = foundLines): Answer {
   const slides = doom.slidesOf(opened.fold).map((slide) => slide.id)

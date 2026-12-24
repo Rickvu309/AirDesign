@@ -199,7 +199,7 @@ test("Match look takes another photo of the deck, and Compare shows the original
   const { opened } = await openPhoto(page, context, stack)
   await clickSlide(page, 20, 1060)
   const id = await drop(page, lighthouse, 960)
-  const asset = async () => ((await savedNode(stack, opened, id)) as Fills).fills?.at(-1)?.asset
+  const asset = async () => ((await savedNode(stack, opened, id)) as Fills | undefined)?.fills?.at(-1)?.asset
   await expect.poll(asset).toMatch(/^[0-9a-f]{64}$/)
   const original = await asset()
   await clickSlide(page, 960, 540)

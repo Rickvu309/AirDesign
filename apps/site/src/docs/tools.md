@@ -22,7 +22,7 @@ The server also lists `airdesign_view_open`, `airdesign_view_since`, `airdesign_
 
 ## airdesign_execute
 
-**Edit deck.** Create, read or edit a deck with JavaScript. Edits land as one undo step. Read airdesign_read_skill with name "execute" for operations and examples.
+**Edit file.** Create, read or edit a deck or page with JavaScript. Edits land as one undo step. Read airdesign_read_skill with name "execute" for operations.
 
 Input:
 
@@ -35,7 +35,7 @@ Input:
   "additionalProperties": false,
   "properties": {
     "deck": {
-      "description": "Deck id. Omit for a createDeck script.",
+      "description": "Deck or page id. Omit for createDeck.",
       "type": "string",
       "pattern": "^[A-Za-z0-9_-]{1,64}$"
     },
@@ -60,7 +60,7 @@ Input:
 
 ## airdesign_get_app_state
 
-**List decks.** List your decks and see the deck and selection in an open tab or chat view.
+**List files.** List decks and pages, and the file and selection in an open tab or chat.
 
 Input:
 
@@ -204,7 +204,7 @@ Input:
 | Guide | When to read it |
 | --- | --- |
 | `add-exhibit` | Read when the person gives data, a process or a system to show on a slide. |
-| `air-mode` | AirDesign's way of making slides. Read it before any deck work: it sends you to one playbook and holds what every slide needs. |
+| `air-mode` | AirDesign's way of making slides and pages. Read it before any deck or page work: it sends you to one playbook and holds what every slide needs. |
 | `edit-slides` | Read when the person asks to change one or more named slides. |
 | `from-template` | Read when the person names a template to build a deck from, by its name or its link. |
 | `interior-concept` | Read when the person asks for a multi-slide interior concept deck or a client presentation for a home or apartment. |

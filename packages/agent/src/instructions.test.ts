@@ -10,9 +10,9 @@ it("guides agents through slide edits with execute, without the old tools or lin
   expect(instructions).not.toMatch(/Chart a series|clustered-chart|kind component|grammar 1/)
 })
 
-it("sends an outside agent to air-mode once, which brings every guide a deck needs", () => {
+it("sends an outside agent to one guide, air-mode for a deck or new-page for a page, which brings the rest", () => {
   expect(instructions).toContain(
-    "Before designing, read `air-mode` with airdesign_read_skill: it brings every guide a deck needs at once.",
+    "Before designing, read `air-mode`, or `new-page` for a page, with airdesign_read_skill: each brings the rest.",
   )
   expect(instructions).not.toContain("Read the `execute` guide")
   expect(guide("air-mode", "deck")?.markdown).toContain("# Air mode")
@@ -20,7 +20,9 @@ it("sends an outside agent to air-mode once, which brings every guide a deck nee
 
 it("names guides as guides and reserves skill for the tool name", () => {
   expect(instructions).not.toMatch(/\bskills?\b/i)
-  expect(carriedInstructions("deck").split("<guide")[0]).toMatch(/^AirDesign makes slide decks\.\n/)
+  expect(carriedInstructions("deck").split("<guide")[0]).toMatch(
+    /^AirDesign makes slide decks and pages, such as posters\.\n/,
+  )
   expect(carriedInstructions("deck").split("<guide")[0]).not.toMatch(/\bskills?\b/i)
 })
 

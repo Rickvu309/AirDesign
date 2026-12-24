@@ -18,8 +18,10 @@ export const { productCopy, starOf, unstarOf } = createRequire(import.meta.url)(
   "../../../../apps/web/src/copy/product-copy.ts",
 )
 
-export const { fileWords, homeCopy } = createRequire(import.meta.url)("../../../../apps/web/src/copy/home-copy.ts")
-export const { airaCopy, airaFileCopy, airaStarters, airaStepWords } = createRequire(import.meta.url)(
+export const { fileWords, homeCopy, pageSizeWords, productWords } = createRequire(import.meta.url)(
+  "../../../../apps/web/src/copy/home-copy.ts",
+)
+export const { airaCopy, airaFileCopy, airaStarters, airaStepWords, silentStep } = createRequire(import.meta.url)(
   "../../../../apps/web/src/copy/aira-copy.ts",
 )
 export const { templateCopy, templateFileCopy } = createRequire(import.meta.url)(
@@ -79,3 +81,4 @@ export const { presentCopy } = createRequire(import.meta.url)("../../../../apps/
 export const { showtimeCopy, showtimeTopics } = createRequire(import.meta.url)(
   "../../../../apps/web/src/copy/showtime-copy.ts",
 )
+export const { placeholderRoles } = createRequire(import.meta.url)("../../../../apps/web/src/copy/placeholder-copy.ts")

@@ -44,7 +44,7 @@ describe("the page bench task", () => {
   })
 
   it("names the formats a page has when a brief starts with none of them", () => {
-    expect(() => formatOf("banner-spring-sale")).toThrow("a4, poster, square, portrait, story")
+    expect(() => formatOf("banner-spring-sale")).toThrow("portrait, square, story, a4, poster")
     expect(() => formatOf("a4x-menu")).toThrow('brief "a4x-menu"')
   })
 

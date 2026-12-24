@@ -8,6 +8,7 @@ import type {
 } from "@airdesign/catalog"
 import type * as doom from "@airdesign/doom"
 import type { DeckStatus } from "./doom-status.js"
+import type { FileStart } from "./doom-remote.js"
 import type { DoomStorage } from "./doom-storage.js"
 import type { Slices } from "./turn-replay.js"
 
@@ -105,6 +106,7 @@ export type Followed = "stopped" | "gone" | "newer"
 
 export type DoomOptions = {
   readonly source?: "aira"
+  readonly start?: FileStart
   readonly once?: () => string
   readonly client?: string
   readonly storage?: DoomStorage

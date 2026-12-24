@@ -35,6 +35,7 @@ Driving commands are in `../SKILL.md`; `V` is `.agents/skills/verify-airdesign/b
 - [Speaker notes](./speaker-notes.md)
 - [Slide paint](./slide-paint.md): `path-paint`, `path-seams`
 - [Slide size](./slide-size.md): `slide-size`
+- [New page](./new-page.md): `new-page`
 - [Export a PDF](./export-pdf.md)
 - [Export a PowerPoint file](./export-pptx.md)
 - [Export as PNG](./export-png.md)

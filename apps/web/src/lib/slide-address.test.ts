@@ -26,6 +26,11 @@ describe("the slide in the editor address", () => {
     expect(deckAddressOf({ search: "", hash: "" }, "deck")).toBe("/s/deck")
   })
 
+  it("drops the product and size a new page was asked for", () => {
+    expect(deckAddressOf({ search: "?product=page&format=portrait", hash: "" }, "page")).toBe("/s/page")
+    expect(deckAddressOf({ search: "?product=page&node-id=a%3A3", hash: "" }, "page")).toBe("/s/page?node-id=a%3A3")
+  })
+
   it("replaces the address without dropping history state", () => {
     const history = {
       state: { step: 1 },

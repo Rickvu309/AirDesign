@@ -24,7 +24,7 @@ export function serverInfo({ app, site }: Origins) {
     name: "app.airdesign/studio",
     title: "AirDesign",
     version: productVersion,
-    description: "Make and edit slide decks without doing the design work.",
+    description: "Make and edit slide decks and pages without doing the design work.",
     websiteUrl: site,
     icons: [
       { src: new URL("/favicon-art.svg", app).href, mimeType: "image/svg+xml", sizes: ["any"] },

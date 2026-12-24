@@ -11,24 +11,21 @@ async function readCreation(fields: unknown, host: AccountHost): Promise<Creatio
     const { ok: _ok, refusal, ...detail } = parsed
     return refused(refusal, detail)
   }
-  if (parsed.from !== undefined)
-    return { name: parsed.name, theme: undefined, format: undefined, template: undefined, from: parsed.from }
+  if (parsed.from !== undefined) return { start: { name: parsed.name }, from: parsed.from }
   if (parsed.template !== undefined) {
     const found = await host.template(parsed.template)
     if (found.ok && found.template.publishedRev === null)
       return refused("field", { field: "template", note: templatePublishFirst })
-    if (found.ok) return { name: parsed.name, theme: undefined, format: undefined, template: parsed.template }
+    if (found.ok) return { start: { name: parsed.name }, template: parsed.template }
     return found.refusal === "missing"
       ? refused("field", { field: "template", note: templateMissing })
       : hostRefused(found)
   }
   const chosen = styleChoice(parsed.style, undefined)
   if ("refusal" in chosen) return chosen.refusal
+  const { name, product, format, size } = parsed
   return {
-    name: parsed.name,
-    theme: chosen.theme,
-    format: parsed.format,
-    template: undefined,
+    start: { name, theme: chosen.theme, product, format, size },
     ...(chosen.note === undefined ? {} : { retired: chosen.note }),
   }
 }

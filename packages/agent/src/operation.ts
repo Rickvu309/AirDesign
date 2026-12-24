@@ -1,8 +1,17 @@
-import type { DeckId, ExportFormat, PhotoRecipe, ScreenshotView, SlideFormat, StoredPicture } from "@airdesign/catalog"
+import type { DeckId, ExportFormat, PhotoRecipe, ScreenshotView, StoredPicture } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import { refused, type Answer } from "./answer.js"
-import type { DeckHost, Opened, PhotoEdited, PhotoShade, PhotoShadow, TraceCrop, TraceResult } from "./deck-host.js"
+import type {
+  DeckHost,
+  DeckStart,
+  Opened,
+  PhotoEdited,
+  PhotoShade,
+  PhotoShadow,
+  TraceCrop,
+  TraceResult,
+} from "./deck-host.js"
 import type { NamedImages } from "./named-image.js"
 import type { Holds, Laid } from "./problems-answer.js"
 
@@ -52,10 +61,8 @@ export type AccountHost = Pick<
 >
 
 export type Creation = {
-  readonly name: string | undefined
-  readonly theme: doom.Theme | undefined
-  readonly format: SlideFormat | undefined
-  readonly template: string | undefined
+  readonly start: DeckStart
+  readonly template?: string
   readonly from?: DeckId
   readonly retired?: string
 }

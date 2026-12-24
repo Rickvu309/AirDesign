@@ -40,6 +40,7 @@ export const grammar = [
   "sign in [as <email>]           the proof account drive@example.com unless named; steps that need it sign in first",
   "new deck [style <id>] [format wide|standard]",
   "                               a blank deck from Home's New deck; with a style or format, the agent's createDeck makes it",
+  "new page <format>              a blank page portrait, square, story, a4 or poster, at the address Home's New sends",
   "open last|<deck>|/<path>       reopen this run's last deck, a deck by id, or an app path ({deck} is the open deck)",
   "slide <n>                      show slide n",
   "click [<role>] <name>          a control by its full accessible name or its exact words; also click slide <n>, click layer <name>",
@@ -132,6 +133,7 @@ const parsers = [
     /^new deck(?: style (\S+))?(?: format (wide|standard))?$/,
     (m) => ({ verb: "new-deck", ...(m[1] ? { style: m[1] } : {}), ...(m[2] ? { format: m[2] } : {}) }),
   ],
+  [/^new page (a4|poster|square|portrait|story)$/, (m) => ({ verb: "new-page", format: m[1] })],
   [/^open (\S+)$/, (m) => ({ verb: "open", to: m[1] })],
   [/^slide (\d+)$/, (m) => ({ verb: "click", target: { kind: "slide", n: Number(m[1]) }, button: "left", count: 1 })],
   [

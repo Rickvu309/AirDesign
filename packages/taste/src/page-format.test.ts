@@ -17,11 +17,11 @@ const { theme } = style("neutral")!
 const pages = productFormats.page
 const phone = { x: 80, y: 80, w: 920 }
 const table = {
+  portrait: { size: { w: 1080, h: 1350 }, body: { ...phone, h: 1190 }, paper: undefined },
+  square: { size: { w: 1080, h: 1080 }, body: { ...phone, h: 920 }, paper: undefined },
+  story: { size: { w: 1080, h: 1920 }, body: { ...phone, y: 270, h: 1270 }, paper: undefined },
   a4: { size: { w: 1414, h: 2000 }, body: { x: 120, y: 120, w: 1174, h: 1760 }, paper: { w: 210, h: 297 } },
   poster: { size: { w: 2000, h: 2828 }, body: { x: 160, y: 160, w: 1680, h: 2508 }, paper: { w: 297, h: 420 } },
-  square: { size: { w: 1080, h: 1080 }, body: { ...phone, h: 920 }, paper: undefined },
-  portrait: { size: { w: 1080, h: 1350 }, body: { ...phone, h: 1190 }, paper: undefined },
-  story: { size: { w: 1080, h: 1920 }, body: { ...phone, y: 270, h: 1270 }, paper: undefined },
 }
 
 function regions(size: doom.ProductSize) {

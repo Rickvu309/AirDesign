@@ -1,3 +1,5 @@
+import { searchAfterNewFile } from "@/lib/new-file"
+
 const key = "node-id"
 
 export function slideAddressRead(search: string): string | null {
@@ -25,7 +27,7 @@ export function keepSizesAddress(
 }
 
 export function deckAddressOf(at: { readonly search: string; readonly hash: string }, deck: string): string {
-  return `/s/${deck}${at.search}${at.hash}`
+  return `/s/${deck}${searchAfterNewFile(at.search)}${at.hash}`
 }
 
 export function replaceDeckAddress(

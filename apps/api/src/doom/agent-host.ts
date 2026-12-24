@@ -268,23 +268,14 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
       writers: (deck, revs) => writersAt(db, deck, revs),
     },
     list: guarded(async (cursor, limit) => listDoom(db, email, cursor, limit)),
-    create: guarded(async (name, theme, format, once) => {
+    create: guarded(async (start, once) => {
       const id = deckFor(once)
       if (!id.ok) return refusal("deck")
       return madeHere(
         opened(
           id.deck,
-          await createDoom(
-            db,
-            { deck: id.deck, onces: [] },
-            email,
-            {
-              ...(name === undefined ? {} : { name }),
-              ...(theme === undefined ? {} : { theme }),
-              ...(format === undefined ? {} : { format }),
-            },
-            deps.deckCreated,
-            () => roomForDeck(db, email, limits),
+          await createDoom(db, { deck: id.deck, onces: [] }, email, start, deps.deckCreated, () =>
+            roomForDeck(db, email, limits),
           ),
         ),
       )

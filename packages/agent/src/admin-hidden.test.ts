@@ -104,7 +104,7 @@ describe("the admin operation", () => {
   it("tells an admin's agent of the admin skill in the app state, and every other agent what it always heard", async () => {
     const plain = await agent(false).call("get_app_state", {})
     const own = await agent(true).call("get_app_state", {})
-    expect(plain.fields.note).toBe("No deck is open in AirDesign.")
+    expect(plain.fields.note).toBe("No deck or page is open in AirDesign.")
     expect(own).toEqual({ ...plain, fields: { ...plain.fields, note: expect.stringContaining("`admin` skill") } })
     expect(String(own.fields.note).startsWith(`${String(plain.fields.note)}\n`)).toBe(true)
   })

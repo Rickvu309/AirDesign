@@ -82,7 +82,7 @@ it("shows its server card to anyone before sign-in, with the MCP address and the
     name: "app.airdesign/studio",
     title: "AirDesign",
     version: rootVersion,
-    description: "Make and edit slide decks without doing the design work.",
+    description: "Make and edit slide decks and pages without doing the design work.",
     websiteUrl: siteOrigin,
     icons: [{ src: "https://app.example/favicon-art.svg" }, { src: "https://app.example/apple-touch-icon.png" }],
   })

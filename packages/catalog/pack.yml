@@ -4,6 +4,7 @@ public:
   - src/export-file.ts
   - src/icon-names.ts
   - src/icon-search.ts
+  - src/page-format.ts
   - src/product-nouns.ts
   - src/testing/icon-corpus.ts
   - src/undo-copy.ts

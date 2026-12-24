@@ -91,8 +91,8 @@ describe("a page file made through the server", () => {
     expect(await stack.post(accountRoutes.format.path, { format: "standard" }, owner)).toMatchObject({ ok: true })
     expect(doom.deckOf(await opened((await create({})).deck)).size).toEqual({ w: 1440, h: 1080, product: "deck" })
     expect(doom.deckOf(await opened((await create({ product: "page" })).deck)).size).toEqual({
-      w: 1414,
-      h: 2000,
+      w: 1080,
+      h: 1350,
       product: "page",
     })
   })
@@ -100,7 +100,7 @@ describe("a page file made through the server", () => {
   it.each([
     [{ format: "a4" }, "wide, standard"],
     [{ format: "letter" }, "wide, standard"],
-    [{ product: "page", format: "wide" }, "a4, poster, square, portrait, story"],
+    [{ product: "page", format: "wide" }, "portrait, square, story, a4, poster"],
   ] as const)("refuses a format the file's product lacks and names the ones it has: %j", async (asked, form) => {
     const { deck, answer } = await create(asked)
     expect(answer).toMatchObject({ ok: false, refusal: "field", field: "format", fault: "form", form })

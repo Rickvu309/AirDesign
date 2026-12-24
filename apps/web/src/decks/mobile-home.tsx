@@ -47,7 +47,12 @@ export function MobileHome({
           </div>
           {email !== "" && (
             <DropdownMenu>
-              <DropdownMenuTrigger type="button" aria-label={settingsCopy.account} variant="account-avatar">
+              <DropdownMenuTrigger
+                type="button"
+                aria-label={settingsCopy.account}
+                variant="account-avatar"
+                className="shrink-0"
+              >
                 <span
                   aria-hidden="true"
                   data-hat="person"

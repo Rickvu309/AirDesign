@@ -1,7 +1,6 @@
 import { productDefaults } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react"
-import { peekFirstRequest } from "@/lib/first-request"
 import { replaceDeckAddress } from "@/lib/slide-address"
 import { TemplateOverlays, templatePills, useTemplateMode, useTemplateStart } from "./shell/index"
 import { HeadRow, HeadRule, PanelHead } from "./slide-list/index"
@@ -55,7 +54,7 @@ import { useSlideIds } from "./shell/index"
 import { useGridHistoryKeys } from "./grid/index"
 import { addAfterKey, useSlideStrip } from "./slide-list/index"
 import type { Tool } from "./canvas-gestures/index"
-import { useDeckSize, useDoomDeck, type EditorClient, type OpenOptions } from "./deck-session/index"
+import { useDeckSize, useDoomDeck, useNewFile, type EditorClient, type OpenOptions } from "./deck-session/index"
 import { useSaveNotice } from "@/editing/save-shown"
 import { useEditingNow } from "@/editing/use-editing-now"
 import { slideNumber } from "@/lib/slide-numbering"
@@ -498,10 +497,10 @@ export function Editor({
   readonly open?: OpenOptions
   readonly start?: EditorStart | undefined
 }) {
-  const [request] = useState(() => (id === null ? peekFirstRequest() : undefined))
+  const { request, asked } = useNewFile(id)
   const measuring = useRef<doom.Measure | null>(null)
   const opening = useDoomDeck(id, {
-    ...(request === undefined ? {} : { source: "aira" }),
+    ...asked,
     arrived: (made) => replaceDeckAddress(window.history, window.location, made),
     measure: () => measuring.current,
     ...open,

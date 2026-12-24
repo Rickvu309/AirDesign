@@ -165,6 +165,7 @@ test("every feature the hand-kept list named is in the index, in the order a per
     ["navigate-zoom-pan", "move-resize"],
     ["design-panel", "slide-background"],
     ["slide-paint", "slide-size"],
+    ["slide-size", "new-page"],
     ["aira-turn", "connected-agents"],
   ])
     assert.ok(at(before) >= 0 && at(before) < at(after), `${before} comes before ${after}`)

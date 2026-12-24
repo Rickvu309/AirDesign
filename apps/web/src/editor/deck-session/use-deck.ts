@@ -14,6 +14,7 @@ import { useDoomSlice, type LiveView } from "@/lib/doom-slice"
 import { discardOpening } from "@/decks/discard-opening"
 import { forgetOpeningDeck, noteOpeningDeck } from "@/lib/first-request"
 import { reloadOnce } from "@/lib/newer-build"
+import type { NewFile } from "@/lib/new-file"
 import { loadDeckBlocks } from "./deck-blocks"
 import { finishFigures } from "./figure-writes"
 import { storedWrites } from "./stored-pictures"
@@ -67,6 +68,7 @@ export type Opening =
 
 export type OpenOptions = {
   readonly source?: "aira"
+  readonly start?: NewFile
   readonly remote?: DoomRemote
   readonly storage?: DoomStorage
   readonly mint?: () => string
@@ -112,7 +114,7 @@ export function useDoomDeck(id: string | null, options: OpenOptions = {}): Openi
     const stop = new AbortController()
     const fresh = id === null
     const mint = latest.current.mint ?? crypto.randomUUID.bind(crypto)
-    const { storage, source } = latest.current
+    const { storage, source, start } = latest.current
     const deck = id ?? retry.deck ?? mint()
     if (fresh) noteOpeningDeck(deck)
     const fail = (why: FailedOpening["why"], again: { readonly deck?: string } = { deck }) =>
@@ -131,6 +133,7 @@ export function useDoomDeck(id: string | null, options: OpenOptions = {}): Openi
     const kept = {
       ...(storage === undefined ? {} : { storage }),
       ...(source === undefined ? {} : { source }),
+      ...(start === undefined ? {} : { start }),
       measure: () => latest.current.measure?.() ?? null,
       refit: storedRefit(deck),
       redraw: storedRedraw(deck),

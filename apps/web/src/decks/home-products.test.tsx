@@ -232,6 +232,38 @@ it("shows every deck when an address asks for pages and the person has none", as
   await show("all-decks", "?product=page")
   expect(files()).toEqual(["Board update", "Seed pitch"])
   expect(filter()).toBeNull()
+  expect(host.querySelector('a[aria-label="Grid view"]')?.getAttribute("href")).toBe("/all")
+  expect(host.querySelector('a[aria-label="List view"]')?.getAttribute("href")).toBe("/all?view=list")
+})
+
+it("drops a hidden choice from the filter and the address together when a person searches", async () => {
+  decks = [board, pitch]
+  trash = []
+  await show("all-decks", "?product=page")
+  const field = host.querySelector<HTMLInputElement>('input[type="search"]')
+  await act(async () => {
+    Object.getOwnPropertyDescriptor(page.HTMLInputElement.prototype, "value")?.set?.call(field, "a")
+    field?.dispatchEvent(new page.Event("input", { bubbles: true }))
+  })
+  decks = [board, poster]
+  await act(async () => page.dispatchEvent(new page.Event("focus")))
+  expect(page.location.search).toBe("?q=a")
+  expect(chosen()).toBe("All")
+})
+
+it("shows all files again when a person presses Escape on the filter", async () => {
+  decks = [board, poster]
+  trash = []
+  await show("all-decks", "?product=page")
+  const pages = [...(filter()?.querySelectorAll("button") ?? [])].find((each) => each.textContent === "Pages")
+  await act(async () => {
+    pages?.focus()
+    pages?.dispatchEvent(new page.KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }))
+  })
+  expect(files()).toEqual(["Board update", "Launch poster"])
+  expect(chosen()).toBe("All")
+  expect(page.location.search).toBe("")
+  expect(document.activeElement).toBe(pages)
 })
 
 it("marks a page in Trash, and marks it again on Home once it is restored", async () => {

@@ -1,6 +1,7 @@
 import { act } from "react"
 import { createRoot, type Root } from "react-dom/client"
 import { afterAll, afterEach, beforeAll, expect, it, vi } from "vitest"
+import { homeCopy, productWords } from "@/copy/home-copy"
 import { productCopy } from "@/copy/product-copy"
 import { storyIdeas } from "@/copy/story-ideas-copy"
 import { AiraPage } from "@/decks/aira-page"
@@ -94,6 +95,9 @@ it("speaks of what a person makes, and marks a starred page, for a person with d
   await show()
   const poster = host.querySelector('a[href="/s/poster"]')
   expect(poster?.querySelector("[data-product-mark]")?.getAttribute("aria-label")).toBe("Page")
+  const choice = host.querySelector("[data-file-choice]")
+  expect(choice?.getAttribute("aria-label")).toBe(homeCopy.makes(productWords.deck.mark))
+  choice?.remove()
   const labels = [...host.querySelectorAll("[aria-label]")]
     .filter((each) => !each.hasAttribute("data-product-mark"))
     .map((each) => each.getAttribute("aria-label"))
@@ -108,6 +112,18 @@ it("hands an idea's words to the editor and opens a new deck on Enter", async ()
   })
   expect(peekFirstRequest()).toBe(storyIdeas[0].words)
   expect(opened).toEqual(["/s"])
+})
+
+it("opens a new page in the size the words name", async () => {
+  await show()
+  const idea = [...host.querySelectorAll<HTMLButtonElement>("[data-story-idea]")].find((each) =>
+    each.textContent?.includes("poster"),
+  )
+  await act(async () => idea?.click())
+  expect(host.querySelector("[data-file-choice]")?.getAttribute("data-file-choice")).toBe("poster")
+  await act(async () => host.querySelector<HTMLButtonElement>('button[type="submit"]')?.click())
+  expect(peekFirstRequest()).toBe("A poster for our launch")
+  expect(opened).toEqual(["/s?product=page&format=poster"])
 })
 
 it("offers the words again, and drops the half-opened deck, when the editor was left before it opened", async () => {

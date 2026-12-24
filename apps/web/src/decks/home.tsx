@@ -14,6 +14,7 @@ import { AllFiles, AllFilesSkeleton, NoFiles } from "@/decks/all-files"
 import { namedIn, starredIn, withDevice, type Deck, type Listing } from "@/decks/home-listing"
 import { DeckBrowser } from "@/decks/deck-browser"
 import { discardOpenings } from "@/decks/discard-opening"
+import { startNewFile } from "@/decks/start-new-file"
 import { openingDecks } from "@/lib/first-request"
 import { DeckCard, DeckGrid } from "@/decks/deck-card"
 import { clearGridShift, gridShift } from "@/decks/grid-shift"
@@ -136,7 +137,6 @@ export function Home({
   const [typed, setTyped] = useState<string | null>(() => (query.trim() === "" ? null : query))
   const [asked, setAsked] = useState(() => addressRead(window.location.search).product)
   const listView = !mobile && addressRead(window.location.search).list
-  const address: DeckAddress = { list: listView, query, product: asked }
   const wall = section === "all-decks" && !listView
   const grid = useRef<HTMLDivElement>(null)
   const listed = listing !== null || unavailable
@@ -204,6 +204,7 @@ export function Home({
     setSaid("")
     setQuery(next)
     setTyped(next)
+    setAsked(address.product)
     keepAddress({ ...address, query: next })
   }
 
@@ -244,6 +245,7 @@ export function Home({
   const choices = productsIn(everyFile)
   const filters = !trash && choices.length > 1
   const product = filters ? asked : undefined
+  const address: DeckAddress = { list: listView, query, product: listing === null ? asked : product }
   function shown(of: Product | undefined): Deck[] {
     const made = of === undefined ? held : held.filter((deck) => productOf(deck) === of)
     const ordered = trash ? made : section === "recents" && !searching ? recentDecks(made) : allDecks(made)
@@ -477,7 +479,7 @@ export function Home({
         onOpen: wall && searching && best !== undefined ? () => navigate(deckPath(best)) : undefined,
       }}
       starred={listing === null ? undefined : starredFiles(listing.decks, listing.trash)}
-      newDeck={{ onBlank: () => navigate("/s") }}
+      newDeck={{ onNew: startNewFile(navigate) }}
       onSignOut={() => void signOut()}
       onNavigate={navigate}
       trailing={

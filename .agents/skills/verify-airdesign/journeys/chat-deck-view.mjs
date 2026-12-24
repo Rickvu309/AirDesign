@@ -351,7 +351,7 @@ export default async function drive(kit) {
     await unfaulted(expect(listedView.locator(`[data-deck-view-ready="${deck}"]`)).toBeVisible())
     await ask("listed", "ui/resource-teardown", {})
     await page.locator("#listed").evaluate((frame) => frame.remove())
-    note("List decks returned the open deck and its advertised view rendered it.")
+    note("List files returned the open deck and its advertised view rendered it.")
 
     await plainChat({ page, deck, slide, bar, origin, seenBy, unfaulted, note })
 

@@ -46,7 +46,7 @@ describe("createServer", () => {
       name: "app.airdesign/studio",
       title: "AirDesign",
       version: rootVersion,
-      description: "Make and edit slide decks without doing the design work.",
+      description: "Make and edit slide decks and pages without doing the design work.",
       websiteUrl: "https://site.example",
       icons: [
         { src: "https://studio.example/favicon-art.svg", mimeType: "image/svg+xml", sizes: ["any"] },

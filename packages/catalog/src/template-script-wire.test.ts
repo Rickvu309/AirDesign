@@ -62,14 +62,16 @@ describe("createDeck from a file", () => {
   })
 
   it.each([
+    ["product", { product: "page" }],
     ["style", { style: "neutral" }],
     ["format", { format: "wide" }],
+    ["size", { size: { w: 1080, h: 1350 } }],
     ["template", { template: "tabc123" }],
   ])("refuses a %s beside a file", (field, more) => {
     expect(readCreateDeck({ from: "d123", ...more })).toMatchObject({
       refusal: "field",
       field,
-      note: expect.stringContaining("without style, format or template"),
+      note: expect.stringContaining("without product, style, format, size or template"),
     })
   })
 })

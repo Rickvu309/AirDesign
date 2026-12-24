@@ -102,7 +102,7 @@ export const productCopy = {
   disconnectFailed: "Unable to disconnect. Check your connection and try again.",
   newDeck: "New deck",
   describeDeck: "Describe what you want to make",
-  describeDeckExample: "The quarter in five numbers, for the board",
+  describeDeckExample: "A deck for the board, or a poster for our launch",
   storyHeadline: "What do you want to make?",
   moreIdeas: "More ideas",
   makeDeck: "Make it",
