@@ -4,6 +4,7 @@ import { createServer } from "node:http"
 import { createRequire } from "node:module"
 import path from "node:path"
 import { expect } from "@playwright/test"
+import { deckFormat, stampedFormat } from "../../../../packages/catalog/src/deck-format.ts"
 import { chatHostPage, strictPolicy } from "../bin/chat-host.mjs"
 import { fakeOrigins } from "../bin/site.mjs"
 import { pickBar, verifyChatDeckNavigation } from "../bin/verify-chat-deck-navigation.mjs"
@@ -424,7 +425,7 @@ export default async function drive(kit) {
       slide,
       origin,
       deploy: () => {
-        formatRaise = 1
+        formatRaise = deckFormat + 1 - stampedFormat
       },
       edit: (script) => execute(agent, { deck, script }),
       seenBy,

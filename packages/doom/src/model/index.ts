@@ -109,6 +109,7 @@ export {
   readGeometry,
   readPathData,
 } from "./geometry.js"
+export { gradientMiddle, mixedStop, straightStops } from "./gradient-stops.js"
 export { fontSamples, graphemes } from "./graphemes.js"
 export { blockMark, drawnFresh, handOf, handWriteKey, marksAfter } from "./hand-marks.js"
 export { type NodeId, type Rev, nodeId, readNodeId, readRev, rev } from "./ids.js"
@@ -202,6 +203,7 @@ export {
   type ColorVar,
   type Effect,
   type EffectStyleName,
+  type GradientStop,
   type Hex,
   type ImagePaint,
   type IntentColor,

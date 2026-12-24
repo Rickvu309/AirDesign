@@ -144,9 +144,9 @@ const fieldScopes: FieldScopes = {
   sizing: { minW: "width", maxW: "width", minH: "height", maxH: "height" },
   radius: "radius",
   opacity: "opacity",
-  fills: { opacity: "opacity", color: "fill", stops: { at: "gradientStop" } },
+  fills: { opacity: "opacity", color: "fill", stops: { at: "gradientStop", opacity: "opacity" } },
   effects: { color: "effect" },
-  strokes: { opacity: "opacity", color: "stroke", stops: { at: "gradientStop" } },
+  strokes: { opacity: "opacity", color: "stroke", stops: { at: "gradientStop", opacity: "opacity" } },
   stroke: { weight: "strokeWidth", sides: "strokeWidth", dash: "dash" },
   geometry: { gap: "gap" },
 }

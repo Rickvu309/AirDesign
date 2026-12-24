@@ -1,5 +1,5 @@
-import type * as doom from "@airdesign/doom"
-import { Content, type Matrix, num, rgb } from "./content.js"
+import * as doom from "@airdesign/doom"
+import { type Area, Content, type Matrix, num, rgb } from "./content.js"
 import { pathOps } from "./svg-path.js"
 
 type Gradient = Extract<doom.ResolvedPaint, { kind: "gradient" }>
@@ -7,12 +7,33 @@ type Point = readonly [number, number]
 
 const fine = (value: number) => String(Math.round(value * 1e6) / 1e6)
 
-function stopsOf(gradient: Gradient) {
+function placed(stops: Gradient["stops"]) {
   let floor = 0
-  return gradient.stops.map(({ at, color }) => {
-    floor = Math.max(floor, Math.min(1, Math.max(0, at)))
-    return { at: floor, color }
+  return stops.map((stop) => {
+    floor = Math.max(floor, Math.min(1, Math.max(0, stop.at)))
+    return { ...stop, at: floor }
   })
+}
+
+export const fades = (paint: doom.ResolvedPaint): paint is Gradient =>
+  paint.kind === "gradient" && paint.stops.some(({ opacity = 1 }) => opacity < 1)
+
+export function opacityAt(gradient: Gradient, w: number, h: number): (x: number, y: number) => number {
+  const stops = placed(gradient.stops)
+  const { center = doom.gradientMiddle, radius = doom.gradientMiddle } = gradient
+  const { dx, dy, length } = lineAcross(gradient, w, h)
+  const along = (x: number, y: number) =>
+    gradient.shape === "radial"
+      ? Math.hypot((x / w - center.x) / radius.x, (y / h - center.y) / radius.y)
+      : ((x - w / 2) * dx + (y - h / 2) * dy) / length + 0.5
+  return (x, y) => {
+    const t = along(x, y)
+    const next = stops.findIndex(({ at }) => at > t)
+    if (next === 0) return stops[0]!.opacity ?? 1
+    if (next === -1) return stops.at(-1)!.opacity ?? 1
+    const [from, to] = [stops[next - 1]!, stops[next]!]
+    return doom.mixedStop(from, to, (t - from.at) / (to.at - from.at)).opacity ?? 1
+  }
 }
 
 export function stitched<S extends { readonly at: number }>(stops: readonly S[], value: (stop: S) => string): string {
@@ -25,47 +46,56 @@ export function stitched<S extends { readonly at: number }>(stops: readonly S[],
   return `<< /FunctionType 3 /Domain [0 1] /Functions [${pieces.map(segment).join(" ")}] /Bounds [${bounds.join(" ")}] /Encode [${pieces.map(() => "0 1").join(" ")}] >>`
 }
 
-function shadingOf(gradient: Gradient, line: (t: number) => Point, circle: Point | null): string {
-  const domain = `/Function ${stitched(stopsOf(gradient), (stop) => rgb(stop.color))} /Extend [true true]`
-  if (circle !== null) {
-    const [cx, cy] = circle
-    return `<< /ShadingType 3 /ColorSpace /DeviceRGB /Coords [${fine(cx)} ${fine(cy)} 0 ${fine(cx)} ${fine(cy)} 0.5] ${domain} >>`
-  }
+type Line = (t: number) => Point
+
+function shadingOf(gradient: Gradient, line: Line, space: "RGB" | "Gray"): string {
+  const stops = placed(doom.straightStops(gradient.stops))
+  const value = (stop: (typeof stops)[number]) => (space === "RGB" ? rgb(stop.color) : num(stop.opacity ?? 1))
+  const domain = `/Function ${stitched(stops, value)} /Extend [true true]`
+  if (gradient.shape === "radial")
+    return `<< /ShadingType 3 /ColorSpace /Device${space} /Coords [0.5 0.5 0 0.5 0.5 0.5] ${domain} >>`
   const [ax, ay] = line(0)
   const [bx, by] = line(1)
-  return `<< /ShadingType 2 /ColorSpace /DeviceRGB /Coords [${[ax, ay, bx, by].map(fine).join(" ")}] ${domain} >>`
+  return `<< /ShadingType 2 /ColorSpace /Device${space} /Coords [${[ax, ay, bx, by].map(fine).join(" ")}] ${domain} >>`
 }
 
-function paintShading(
-  content: Content,
-  gradient: Gradient,
-  space: Matrix,
-  line: (t: number) => Point,
-  radial: boolean,
-) {
-  const ref = content.resources.objects.ref()
-  content.resources.objects.put(ref, shadingOf(gradient, line, radial ? [0.5, 0.5] : null))
-  const name = content.resources.shading(ref)
-  content.transform(space).op(`${name} sh`)
+function paintShading(content: Content, shading: string): Content {
+  const { objects } = content.resources
+  const ref = objects.ref()
+  objects.put(ref, shading)
+  return content.op(`${content.resources.shading(ref)} sh`)
+}
+
+const masked = (content: Content, mask: Content, area?: Area) =>
+  content.op(`${content.resources.softMask("Luminosity", mask, area)} gs`)
+
+function radialSpace({ center, radius }: Gradient, { x, y, w, h }: Area): Matrix {
+  const { x: cx, y: cy } = center ?? doom.gradientMiddle
+  const { x: rx, y: ry } = radius ?? doom.gradientMiddle
+  return [w * rx * 2, 0, 0, h * ry * 2, x + (cx - rx) * w, y + (cy - ry) * h]
+}
+
+function lineAcross({ angle }: Gradient, w: number, h: number) {
+  const radians = (angle * Math.PI) / 180
+  const dx = Math.cos(radians)
+  const dy = Math.sin(radians)
+  return { dx, dy, length: Math.abs(w * dx) + Math.abs(h * dy) }
 }
 
 export function paintGradientFill(content: Content, gradient: Gradient, shape: string, w: number, h: number): void {
   if (w <= 0 || h <= 0) return
-  const radians = (gradient.angle * Math.PI) / 180
-  const dx = Math.cos(radians)
-  const dy = Math.sin(radians)
-  const length = Math.abs(w * dx) + Math.abs(h * dy)
+  const { dx, dy, length } = lineAcross(gradient, w, h)
+  const line: Line = (t) => [w / 2 + dx * (t - 0.5) * length, h / 2 + dy * (t - 0.5) * length]
   content.saved(() => {
     content.alpha(gradient.opacity).op(`0 0 ${num(w)} ${num(h)} re W n ${shape} W n`)
-    if (gradient.shape === "radial") paintShading(content, gradient, [w, 0, 0, h, 0, 0], () => [0, 0], true)
-    else
+    const shaded = (on: Content, space: Parameters<typeof shadingOf>[2]) =>
       paintShading(
-        content,
-        gradient,
-        [1, 0, 0, 1, 0, 0],
-        (t) => [w / 2 + dx * (t - 0.5) * length, h / 2 + dy * (t - 0.5) * length],
-        false,
+        gradient.shape === "radial" ? on.transform(radialSpace(gradient, { x: 0, y: 0, w, h })) : on,
+        shadingOf(gradient, line, space),
       )
+    if (fades(gradient))
+      masked(content, shaded(new Content(content.resources), "Gray"), { x: -1, y: -1, w: w + 2, h: h + 2 })
+    shaded(content, "RGB")
   })
 }
 
@@ -93,7 +123,7 @@ function cubicRange(a: number, b: number, c: number, d: number): [number, number
   return [Math.min(...values), Math.max(...values)]
 }
 
-export function opsBounds(ops: string): { x: number; y: number; w: number; h: number } | null {
+export function opsBounds(ops: string): Area | null {
   const xs: number[] = []
   const ys: number[] = []
   let pen: Point = [0, 0]
@@ -136,14 +166,16 @@ export function paintGradientStroke(content: Content, gradient: Gradient, d: str
   ]
   const [ax, ay] = turn([0, 0])
   const [bx, by] = turn([1, 0])
+  const line: Line = (t) => [ax + (bx - ax) * t, ay + (by - ay) * t]
+  const space =
+    gradient.shape === "radial"
+      ? radialSpace(gradient, bounds)
+      : ([bounds.w, 0, 0, bounds.h, bounds.x, bounds.y] as const)
+  const faded = () =>
+    paintShading(masked(new Content(content.resources), mask).transform(space), shadingOf(gradient, line, "Gray"))
   content.saved(() => {
-    content.op(`${content.resources.softMask("Luminosity", mask)} gs`).alpha(gradient.opacity)
-    paintShading(
-      content,
-      gradient,
-      [bounds.w, 0, 0, bounds.h, bounds.x, bounds.y],
-      (t) => [ax + (bx - ax) * t, ay + (by - ay) * t],
-      gradient.shape === "radial",
-    )
+    masked(content, fades(gradient) ? faded() : mask)
+    content.alpha(gradient.opacity).transform(space)
+    paintShading(content, shadingOf(gradient, line, "RGB"))
   })
 }

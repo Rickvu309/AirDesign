@@ -4,6 +4,8 @@ import { type PdfObjects, type Ref, refText } from "./objects.js"
 
 export type Matrix = readonly [number, number, number, number, number, number]
 
+export type Area = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
+
 export const num = (value: number): string => {
   const rounded = Math.round(value * 1000) / 1000
   return rounded === 0 ? "0" : String(rounded)
@@ -17,7 +19,7 @@ export class Resources {
   private readonly xobjects = new Map<Ref, string>()
   private readonly shadings = new Map<Ref, string>()
   private readonly fonts = new Map<Ref, string>()
-  private readonly extent: number
+  private readonly everywhere: Area
   readonly objects: PdfObjects
   readonly library: Library
   readonly ref: Ref
@@ -25,7 +27,7 @@ export class Resources {
   constructor(library: Library, extent: number) {
     this.library = library
     this.objects = library.objects
-    this.extent = extent
+    this.everywhere = { x: -extent, y: -extent, w: 2 * extent, h: 2 * extent }
     this.ref = this.objects.ref()
   }
 
@@ -70,12 +72,12 @@ export class Resources {
     return named(this.fonts, ref, "F")
   }
 
-  private form(content: Content, group: string): Ref {
+  private form(content: Content, group: string, area = this.everywhere): Ref {
     const ref = this.objects.ref()
-    const e = num(this.extent)
+    const box = [area.x, area.y, area.x + area.w, area.y + area.h].map(num).join(" ")
     this.objects.stream(
       ref,
-      `/Type /XObject /Subtype /Form /BBox [-${e} -${e} ${e} ${e}] /Group << /S /Transparency${group} >> /Resources ${refText(this.ref)}`,
+      `/Type /XObject /Subtype /Form /BBox [${box}] /Group << /S /Transparency${group} >> /Resources ${refText(this.ref)}`,
       content.text(),
     )
     return ref
@@ -85,8 +87,8 @@ export class Resources {
     return this.xobject(this.form(content, ""))
   }
 
-  softMask(kind: "Alpha" | "Luminosity", content: Content): string {
-    const form = this.form(content, kind === "Luminosity" ? " /CS /DeviceRGB" : "")
+  softMask(kind: "Alpha" | "Luminosity", content: Content, area?: Area): string {
+    const form = this.form(content, kind === "Luminosity" ? " /CS /DeviceRGB" : "", area)
     return this.state(`/SMask << /Type /Mask /S /${kind} /G ${refText(form)} >>`)
   }
 

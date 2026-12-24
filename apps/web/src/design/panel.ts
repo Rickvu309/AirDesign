@@ -46,7 +46,7 @@ export type PanelControl = {
 }
 
 export type PanelGradient = {
-  readonly stops: readonly { readonly pos: number; readonly color: Color }[]
+  readonly stops: readonly { readonly pos: number; readonly color: Color; readonly opacity?: number }[]
   readonly shade:
     | { readonly linear: { readonly angle: number; readonly scaled: boolean } }
     | {

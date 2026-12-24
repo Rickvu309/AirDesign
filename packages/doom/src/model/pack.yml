@@ -93,6 +93,7 @@ door:
         readGeometry,
         readPathData,
       ]
+    gradient-stops.ts: [gradientMiddle, mixedStop, straightStops]
     graphemes.ts: [fontSamples, graphemes]
     ids.ts: [NodeId, Rev, nodeId, readNodeId, readRev, rev]
     intent-arrow.ts: [arrowField, startArrowField]
@@ -129,6 +130,7 @@ door:
         ColorVar,
         Effect,
         EffectStyleName,
+        GradientStop,
         Hex,
         ImagePaint,
         IntentColor,

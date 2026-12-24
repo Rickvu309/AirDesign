@@ -28,6 +28,7 @@ FadeStep
 FontFace
 FontWidths
 Geometry
+GradientStop
 Grown
 Hex
 ImageCrop
@@ -189,6 +190,7 @@ fontFace
 fontSamples
 freedEnds
 freedTops
+gradientMiddle
 graphemes
 groupWrites
 grownTree
@@ -245,6 +247,7 @@ mediaTypeOf
 mediaTypes
 misbinding
 missingGlyphsIn
+mixedStop
 moveToSlide
 namedColor
 noPlaceholders
@@ -350,6 +353,7 @@ staleBindings
 steadySlopes
 storedFace
 storedShape
+straightStops
 strokeDash
 styleWrite
 surfaceOf

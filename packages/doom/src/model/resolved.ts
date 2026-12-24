@@ -1,6 +1,6 @@
 import type { Arrow, Geometry } from "./geometry.js"
 import type { TableGeometry } from "./kinds.js"
-import type { ImagePaint, Hex, Px, StrokeStyle } from "./paint.js"
+import type { GradientPlace, GradientStop, ImagePaint, Hex, Px, StrokeStyle } from "./paint.js"
 import type { PathBounds } from "./path-scale.js"
 import type { Props } from "./props.js"
 
@@ -71,13 +71,13 @@ export type ResolvedText = {
 
 export type ResolvedPaint =
   | { readonly kind: "solid"; readonly color: Hex; readonly opacity: number }
-  | {
+  | ({
       readonly kind: "gradient"
       readonly shape: "linear" | "radial"
       readonly angle: number
-      readonly stops: readonly { readonly at: number; readonly color: Hex }[]
+      readonly stops: readonly GradientStop<Hex>[]
       readonly opacity: number
-    }
+    } & GradientPlace)
   | (Omit<ImagePaint, "recolor"> & { readonly recolor?: Hex; readonly opacity: number })
 
 export type ResolvedEffect =

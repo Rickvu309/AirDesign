@@ -10,11 +10,22 @@ function strokeRef(paint: Paint, id: string): string {
   return "none"
 }
 
+function radialTransform({ center, radius }: Extract<Paint, { kind: "gradient" }>): string | undefined {
+  if (center === undefined && radius === undefined) return undefined
+  const { x: cx, y: cy } = center ?? doom.gradientMiddle
+  const { x: rx, y: ry } = radius ?? doom.gradientMiddle
+  return `translate(${String(cx)} ${String(cy)}) scale(${String(rx * 2)} ${String(ry * 2)}) translate(-0.5 -0.5)`
+}
+
 function StrokeGradient({ paint, id }: { readonly paint: Paint; readonly id: string }) {
   if (paint.kind !== "gradient") return null
-  const stops = paint.stops.map((stop, at) => <stop key={at} offset={stop.at} stopColor={stop.color} />)
+  const stops = doom
+    .straightStops(paint.stops)
+    .map((stop, at) => <stop key={at} offset={stop.at} stopColor={stop.color} stopOpacity={stop.opacity} />)
   return paint.shape === "radial" ? (
-    <radialGradient id={id}>{stops}</radialGradient>
+    <radialGradient id={id} gradientTransform={radialTransform(paint)}>
+      {stops}
+    </radialGradient>
   ) : (
     <linearGradient id={id} gradientTransform={`rotate(${String(paint.angle)} 0.5 0.5)`}>
       {stops}

@@ -27,7 +27,7 @@ export function contrastRatio(one: Rgb, other: Rgb): number {
   return (light! + 0.05) / (dark! + 0.05)
 }
 
-const hexOf = (parts: readonly number[]): Hex =>
+export const hexOf = (parts: readonly number[]): Hex =>
   `#${parts
     .map((part) =>
       Math.round(Math.max(0, Math.min(255, part)))
