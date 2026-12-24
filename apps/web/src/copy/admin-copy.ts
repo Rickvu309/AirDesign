@@ -61,6 +61,16 @@ export const adminCopy = {
   madeDeck: "Made a deck",
   usedAira: "Used Aira",
   connectedOwn: "Connected their own agent",
+  whoComesBack: "Who comes back, by the week they signed up",
+  signedUpIn: "Signed up",
+  chooseWeek:
+    "Each dot is a person, filled if they edited a deck that week. Choose a week to see who. Dashed weeks are still running.",
+  noReturning: "No one has signed up in the last eight weeks.",
+  agentSplit: "With and without their own agent",
+  withAgent: "With",
+  withoutAgent: "Without",
+  noWholeWeek: "This fills in once the first sign-up week is over.",
+  byAgentNote: "People who edited a deck, out of those whose week is over.",
   errors: "Errors",
   noErrors: "No unresolved errors.",
   isNew: "new",
@@ -429,6 +439,50 @@ export function adminBarName(bar: AdminBarLine): string {
 
 export function adminBarPeople(bar: AdminBarLine): string {
   return bar.people === 0 ? `No one edited a deck, ${barSpan(bar)}` : adminBarName(bar)
+}
+
+export function adminWeekSince(weeks: number): string {
+  return weeks === 0 ? "Same week" : `+${adminPlural(weeks, "week")}`
+}
+
+type AdminWeekLine = {
+  readonly signedUp: string
+  readonly from: string
+  readonly to: string
+  readonly people: number
+  readonly back: number
+  readonly partial: boolean
+}
+
+export function adminWeekEdited(week: AdminWeekLine): string {
+  const span = barSpan({ ...week, people: week.back })
+  return `${week.back} of ${week.people} edited a deck, ${span}${week.partial ? " so far" : ""}`
+}
+
+export function adminWeekName(week: AdminWeekLine): string {
+  return `Signed up in the week of ${adminDate(week.signedUp)}: ${adminWeekEdited(week)}`
+}
+
+export function adminWeekMissed(partial: boolean): string {
+  return partial ? "Not yet" : "Did not"
+}
+
+export function adminOutOf(back: number, people: number): string {
+  return `${back} of ${people}`
+}
+
+export function adminPercent(back: number, people: number): string {
+  return wholeShare.format(back / people)
+}
+
+export function adminLeftOut(undated: number, earlier: number): string {
+  const lines = [
+    undated === 0
+      ? null
+      : `${adminPlural(undated, "person", "people")} signed up before dates were kept and ${undated === 1 ? "is" : "are"} left out.`,
+    earlier === 0 ? null : `${adminPlural(earlier, "person", "people")} signed up more than eight weeks ago.`,
+  ]
+  return lines.filter((line) => line !== null).join(" ")
 }
 
 export function adminMorePeople(count: number): string {

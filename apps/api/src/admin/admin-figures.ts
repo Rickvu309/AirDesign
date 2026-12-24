@@ -12,6 +12,11 @@ type Happened = { readonly who: string; readonly at: number; readonly amount: nu
 
 export const dayOf = (at: number) => new Date(at).toISOString().slice(0, 10)
 
+export function weekStart(now: number): number {
+  const at = new Date(now)
+  return Date.UTC(at.getUTCFullYear(), at.getUTCMonth(), at.getUTCDate() - ((at.getUTCDay() + 6) % 7))
+}
+
 export function periodOf(now: number, days: AdminPeriod): Period {
   const from = Math.floor(now / day) * day - (days - 1) * day
   return { days, from, before: { from: from - days * day, to: now - days * day } }
