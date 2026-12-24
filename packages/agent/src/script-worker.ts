@@ -37,7 +37,6 @@ export type FromScript =
 const quickjs = await newQuickJSWASMModuleFromVariant(import("@jitl/quickjs-wasmfile-release-sync"))
 
 const shown = (value: unknown) => (typeof value === "string" ? value : (JSON.stringify(value) ?? String(value)))
-const replyTries = 1000
 const counted = (count: number) => count.toLocaleString("en")
 const cut = (text: string, chars: number) =>
   text.length <= chars ? text : `${text.slice(0, chars)}… (cut at ${counted(chars)} characters)`
@@ -114,13 +113,9 @@ function sandbox(start: ScriptStart): Sandbox {
       send({ kind: "op", verb, json: textOf(arg) })
       const until = performance.now() + start.limits.spinMs
       while (Atomics.load(job.flag, 0) === 0 && performance.now() < until);
-      Atomics.wait(job.flag, 0, 0)
+      while (Atomics.load(job.flag, 0) === 0) Atomics.wait(job.flag, 0, 0)
       Atomics.store(job.flag, 0, 0)
-      let reply = receiveMessageOnPort(job.port)?.message as OpReply | undefined
-      for (let tries = replyTries; reply === undefined && tries > 0; tries -= 1) {
-        Atomics.wait(job.flag, 0, 0, 1)
-        reply = receiveMessageOnPort(job.port)?.message as OpReply | undefined
-      }
+      const reply = receiveMessageOnPort(job.port)?.message as OpReply | undefined
       if (reply === undefined) throw new Error(`${verb} got no answer.`)
       if (!reply.ok) throw new Error(reply.message)
       return intoScript(reply)

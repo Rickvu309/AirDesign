@@ -1,6 +1,6 @@
 import { availableParallelism } from "node:os"
 
-import { beforeAll, describe, expect, it } from "vitest"
+import { beforeAll, describe, expect, it, vi } from "vitest"
 
 import { resultChars, scriptLimits } from "./budget.js"
 import { handBack } from "./hand-back.js"
@@ -143,6 +143,33 @@ describe("script pool", () => {
     const looping = await runScript("while (true) {}", "account-c", 300)
     expect(looping).toMatchObject({ ok: false, stop: "time" })
     expect(looping).not.toHaveProperty("working")
+  })
+
+  it("keeps waiting for an operation's answer when the wake for the last answer lands late, over and over", async () => {
+    const wake = vi.spyOn(Atomics, "notify")
+    try {
+      let ended = false
+      let operations = 0
+      const late: Operation = async (verb) => {
+        operations += 1
+        if (operations === 1) return { ok: true, value: verb }
+        const flag = wake.mock.calls[0]![0]
+        let woken = 0
+        while (woken < 2_000 && !ended) {
+          woken += Atomics.notify(flag, 0)
+          await new Promise((resolve) => setImmediate(resolve))
+        }
+        return { ok: true, value: "answered" }
+      }
+      const end = await scripts
+        .run({ account: "account-a", script: "insert({})\ninsert({})", operation: late })
+        .finally(() => {
+          ended = true
+        })
+      expect(end).toEqual({ ok: true, result: "answered", logs: [] })
+    } finally {
+      wake.mockRestore()
+    }
   })
 
   it("stops an operation at its next hand-back once its script ran past the time cap", async () => {
