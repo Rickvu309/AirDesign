@@ -252,6 +252,7 @@ export const adminRoutes = {
   agents: { path: adminDataPaths.agents, method: "POST", read: readAdminPeriodAsk },
   people: { path: adminDataPaths.people, method: "POST", read: readAdminAsk },
   feedback: { path: adminDataPaths.feedback, method: "POST", read: readAdminAsk },
+  changes: { path: adminDataPaths.changes, method: "POST", read: readAdminAsk },
   person: { path: adminDataPaths.person, method: "POST", read: readAdminPersonAsk },
   aira: { path: adminDataPaths.aira, method: "POST", read: readAdminAiraAsk },
   health: { path: adminDataPaths.health, method: "POST", read: readAdminHealthAsk },

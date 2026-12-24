@@ -105,6 +105,7 @@ export function loader(
     handleFeedback: async () => undefined,
     feedback: async () => undefined,
     feedbackLinks: async () => undefined,
+    changes: async () => undefined,
     aira: async (hideTeam, days) => {
       asked.push(`aira ${String(hideTeam)} ${String(days)}`)
       return aira

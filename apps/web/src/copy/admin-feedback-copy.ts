@@ -1,3 +1,4 @@
+import { adminWho } from "./admin-changes-copy"
 import { adminDay, adminWhen } from "./admin-copy"
 
 export const adminFeedbackCopy = {
@@ -34,7 +35,7 @@ export function adminFeedbackSource({ from, page, version }: Sent): string {
 }
 
 export function adminHandledBy(handled: { readonly at: string; readonly by: string }): string {
-  return `Handled by ${handled.by}, ${adminWhen(handled.at)}`
+  return `Handled by ${adminWho(handled.by)}, ${adminWhen(handled.at)}`
 }
 
 export function adminShownOf(shown: number, total: number): string {

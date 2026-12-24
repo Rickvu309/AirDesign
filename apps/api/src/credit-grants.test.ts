@@ -33,8 +33,9 @@ async function person(cents?: number) {
 }
 
 const add = (email: string, cents: number, once: string, note?: string) =>
-  addCredits(db, { email, cents, by, once, now, ...(note === undefined ? {} : { note }) })
-const takeBack = (email: string, entry: string, once: string) => takeBackCredits(db, { email, entry, by, once, now })
+  addCredits(db, { email, cents, by, agent: false, once, now, ...(note === undefined ? {} : { note }) })
+const takeBack = (email: string, entry: string, once: string) =>
+  takeBackCredits(db, { email, entry, by, agent: false, once, now })
 const balance = async (email: string) => (await readCredits(db, email)).credits.cents
 const firstAdded = async (email: string) =>
   (await adminCredits(db, email)).creditHistory.find((entry) => entry.kind === "added")!.id

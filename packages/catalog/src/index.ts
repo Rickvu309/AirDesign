@@ -276,6 +276,7 @@ export {
   type AdminFeedbackAnswer,
   type AdminFeedbackItem,
 } from "./admin-feedback.js"
+export { readAdminChanges, type AdminChange, type AdminChanges } from "./admin-changes.js"
 export { adminFeedbackFields, readAdminFeedbackAsk, type AdminFeedbackAsk } from "./admin-feedback-ask.js"
 export { adminAskFields, readAdminAgentAsk, type AdminAgentAsk } from "./admin-agent-ask.js"
 export { adminCreditFields, readAdminCreditAsk, type AdminCreditAsk } from "./admin-credits-ask.js"

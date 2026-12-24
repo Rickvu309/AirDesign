@@ -25,7 +25,7 @@ export function adminCreditRouteList<Visit extends AdminVisit>(http: AdminHttp<V
         return
       }
       const { ok: _ok, ...ask } = parsed
-      const answer = await changeCredits(visit.options.session, desk, signed.email, ask)
+      const answer = await changeCredits(visit.options.session, desk, signed.email, ask, false)
       if (answer === "not-found") {
         visit.res.removeHeader("set-cookie")
         http.notFound(visit.res)

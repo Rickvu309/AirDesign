@@ -15,5 +15,5 @@ owns_tables:
   - session.aira_spend
   - session.credits
   - session.credit_history
-max_public_names: 24
+max_public_names: 27
 max_lines: 500

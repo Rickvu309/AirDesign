@@ -2,7 +2,17 @@ import * as z from "zod/v4"
 import { adminDefaultPeriod, adminPeriods, type AdminPeriod } from "./admin-period.js"
 import { emailInput, fieldRefusal, fieldRefusalOf, readInput } from "./wire.js"
 
-const adminViews = ["overview", "people", "person", "feedback", "aira", "agents", "health", "storage"] as const
+const adminViews = [
+  "overview",
+  "people",
+  "person",
+  "feedback",
+  "aira",
+  "agents",
+  "health",
+  "storage",
+  "changes",
+] as const
 
 const agentForms = {
   view: adminViews.join(", "),
@@ -36,6 +46,7 @@ export type AdminAgentAsk =
   | { readonly view: "feedback"; readonly hideTeam: boolean }
   | { readonly view: "health"; readonly hideTeam: boolean }
   | { readonly view: "storage"; readonly hideTeam: boolean }
+  | { readonly view: "changes"; readonly hideTeam: boolean }
   | { readonly view: "person"; readonly email: string; readonly hideTeam: boolean }
 
 export function readAdminAgentAsk(raw: unknown) {

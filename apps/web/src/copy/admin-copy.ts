@@ -1,3 +1,4 @@
+import { adminWho } from "./admin-changes-copy"
 import { creditAmount } from "./credits-copy"
 
 const dollars = new Intl.NumberFormat("en", { style: "currency", currency: "USD" })
@@ -311,11 +312,11 @@ export function adminAdded(cents: number, name: string): string {
 }
 
 export function adminAddedBy(by: string): string {
-  return `Added by ${by}`
+  return `Added by ${adminWho(by)}`
 }
 
 export function adminTakenBackBy(by: string): string {
-  return `Taken back by ${by}`
+  return `Taken back by ${adminWho(by)}`
 }
 
 export function adminCreditLeft(cents: number): string {

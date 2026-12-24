@@ -28,7 +28,7 @@ export function adminFeedbackRoute<Visit extends AdminVisit>(http: AdminHttp<Vis
         http.sendJson(visit.res, 400, ask)
         return
       }
-      const answer = await handleFeedback(visit.options.session, desk.now(), signed.email, ask)
+      const answer = await handleFeedback(visit.options.session, desk.now(), signed.email, ask, false)
       visit.res.setHeader("cache-control", "no-store")
       http.sendJson(visit.res, answer.ok ? 200 : 409, answer)
     },

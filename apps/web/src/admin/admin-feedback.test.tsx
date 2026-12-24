@@ -98,6 +98,7 @@ async function show(
       return linksHeld ? new Promise<undefined>(() => undefined) : { links }
     },
     feedback: reads ?? (async () => (feedback === sampleFeedback ? server : feedback)),
+    changes: async () => undefined,
     handleFeedback: async (ask: (typeof asked)[number]) => {
       asked.push(ask)
       const answered = await answer(ask)
