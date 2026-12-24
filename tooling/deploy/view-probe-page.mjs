@@ -133,7 +133,9 @@ export function measureView({ save, holds, sizes, heights, settle, patience }) {
     saving ??= keepSaving().then((worked) => {
       saving = undefined
       if (visit.finished === undefined) return
-      status.textContent = worked ? words.saved : words.unsaved
+      const said = worked ? words.saved : words.unsaved
+      if (status.textContent === said) return
+      status.textContent = said
       fit()
     })
     return saving
@@ -231,8 +233,8 @@ export function measureView({ save, holds, sizes, heights, settle, patience }) {
       if (change?.theme !== undefined) document.documentElement.style.colorScheme = change.theme
       if (change?.displayMode !== undefined) large = change.displayMode === "fullscreen"
       if (change?.displayMode === undefined && change?.containerDimensions === undefined) visit.otherContextChanges += 1
-      else if (visit.contextChanges.length < 40)
-        visit.contextChanges.push({ at: since(), ...withoutLook(change), width: innerWidth, height: innerHeight })
+      else visit.contextChanges.push({ at: since(), ...withoutLook(change), width: innerWidth, height: innerHeight })
+      if (visit.contextChanges.length > 40) visit.contextChanges.shift()
       void note()
     },
   }

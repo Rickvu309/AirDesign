@@ -82,6 +82,7 @@ async function chat({
   silent = [],
   changes = [],
   strips = false,
+  echoes = false,
   contextDelay = 0,
   kept,
   copies = true,
@@ -137,6 +138,8 @@ async function chat({
             tell({ method: "ui/notifications/tool-result", params: { content: started.content } })
             for (const params of changes) tell({ method: "ui/notifications/host-context-changed", params })
           }
+          if (echoes && message.method === "ui/notifications/size-changed")
+            tell({ method: "ui/notifications/host-context-changed", params: { containerDimensions: message.params } })
           const answer = answers[message.method]
           if (answer !== undefined) tell({ id: message.id, result: await answer(message.params) })
         })
@@ -242,6 +245,15 @@ same(
   [null, false, undefined],
 )
 stripped.close()
+
+const echoing = await chat({ echoes: true })
+await echoing.visitWhere("a visit in a chat that answers each resize", (each) => each.finished)
+await echoing.says("saved")
+await pause(50)
+const resizes = echoing.asked.length
+await pause(100)
+same("a chat that answers each resize is not resized forever", echoing.asked.length, resizes)
+echoing.close()
 
 const slow = await chat({ contextDelay: 40 })
 await slow.press("Open the larger view")
