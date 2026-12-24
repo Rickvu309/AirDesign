@@ -2,6 +2,7 @@ import {
   adminCreditRoutes,
   adminFeedbackChange,
   adminRoutes,
+  readAdminAira,
   readAdminCredits,
   readAdminFeedback,
   readAdminFeedbackAnswer,
@@ -15,6 +16,7 @@ import {
   readPersonService,
   readStorageSignals,
   adminServiceRoute,
+  type AdminAira,
   adminStorageRoute,
   type AdminCredits,
   type AdminFeedback,
@@ -64,6 +66,7 @@ export type AdminLoader = AdminDesk & {
   readonly overview: (hideTeam: boolean, days: AdminPeriod) => Promise<AdminOverview | undefined>
   readonly people: (hideTeam: boolean) => Promise<AdminPeople | undefined>
   readonly person: (hideTeam: boolean, email: string) => Promise<AdminPersonView | undefined>
+  readonly aira: (hideTeam: boolean, days: AdminPeriod) => Promise<AdminAira | undefined>
   readonly health: () => Promise<AdminHealth | undefined>
   readonly healthService: <Name extends keyof AdminHealthServices>(
     service: Name,
@@ -137,6 +140,7 @@ export function adminLoader(send: typeof fetch = fetch, random: () => number = M
     overview: (hideTeam, days) => post(adminRoutes.overview.path, { hideTeam, days }, readAdminOverview, send),
     people: (hideTeam) => post(adminRoutes.people.path, { hideTeam }, readAdminPeople, send),
     person: (hideTeam, email) => post(adminRoutes.person.path, { hideTeam, email }, readAdminPerson, send),
+    aira: (hideTeam, days) => post(adminRoutes.aira.path, { hideTeam, days }, readAdminAira, send),
     health: () => post(adminRoutes.health.path, {}, readAdminHealth, send),
     healthService: (service) =>
       post(adminServiceRoute.path, { service, view: "health" }, (raw) => readHealthService(service, raw), send),

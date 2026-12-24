@@ -12,6 +12,7 @@ public:
   - aira-limits.ts
   - aira-route.ts
   - aira-systems.ts
+  - aira-turn-counts.ts
   - aira-usage-route.ts
   - aira.ts
   - anthropic-transport.ts
@@ -19,5 +20,5 @@ public:
 owns_tables:
   - session.aira_turn
   - session.aira_ask
-max_public_names: 54
+max_public_names: 62
 max_lines: 2240

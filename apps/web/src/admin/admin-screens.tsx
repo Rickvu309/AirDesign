@@ -5,6 +5,7 @@ import { AddCreditsDialog } from "./admin-add-credits"
 import { showAdded } from "./admin-credits"
 import { withHandled } from "./admin-feedback-lists"
 import { sampleFeedback, sampleFeedbackHard } from "./admin-feedback-sample"
+import { sampleAira, sampleAiraEmpty } from "./admin-aira-sample"
 import {
   sampleOverview,
   sampleOverviewEmpty,
@@ -158,6 +159,13 @@ export const screens = {
   ),
   "/screens/s95-13-admin-overview-30-days": sample(overviewPage(sampleOverviewMonth)),
   "/screens/s95-14-admin-overview-90-days": sample(overviewPage(sampleOverviewQuarter)),
+  "/screens/s95-18-admin-aira": sample({ view: "aira", aira: sampleAira, days: 30, onDays: () => undefined }),
+  "/screens/s95-19-admin-aira-empty": sample(
+    { view: "aira", aira: sampleAiraEmpty, days: 30, onDays: () => undefined },
+    sampleServicesEmpty,
+    0,
+    0,
+  ),
   "/screens/s95-30-admin-health": sample(health(sampleHealthServices)),
   "/screens/s95-31-admin-health-trouble": sample(health(sampleHealthServicesTrouble)),
   "/screens/s95-32-admin-health-waiting": sample(health(sampleHealthServicesWaiting), sampleServicesWaiting),

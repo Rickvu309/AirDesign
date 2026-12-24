@@ -1,6 +1,7 @@
 import type {
   AdminActivity,
   AdminFeedback,
+  AdminAira,
   AdminOverview,
   AdminPeople,
   AdminPeriod,
@@ -38,6 +39,7 @@ import { spentSince, weekSpends } from "../usage/usage-counts.js"
 import type { Sql } from "../platform/pool.js"
 import type { AdminSettings } from "../platform/start-settings.js"
 import type { AdminFetch, SourceDesk } from "./admin-ask.js"
+import { adminAira } from "./admin-aira.js"
 import { barsOf, dayOf, figureOf, periodOf } from "./admin-figures.js"
 import { feedbackPage, feedbackShown } from "./admin-feedback.js"
 import { needsYou, needWindows } from "./admin-needs.js"
@@ -475,4 +477,12 @@ export async function adminFeedback(
     feedbackPage(deps.session, desk, hiddenTeam(desk, ask)),
   ])
   return { hidden: all.filter((account) => desk.team.has(account.email.toLowerCase())).length, ...page }
+}
+
+export async function adminAiraView(
+  deps: AdminDeps,
+  viewer: string | undefined,
+  ask: AdminAsk & { readonly days: AdminPeriod },
+): Promise<AdminAira | "not-found"> {
+  return isAdmin(deps.desk, viewer) ? adminAira(deps.session, deps.desk, ask) : "not-found"
 }

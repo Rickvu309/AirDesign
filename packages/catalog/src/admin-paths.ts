@@ -2,6 +2,7 @@ export const adminDataPaths = {
   overview: "/admin/data/overview",
   people: "/admin/data/people",
   person: "/admin/data/person",
+  aira: "/admin/data/aira",
   storage: "/admin/data/storage",
   service: "/admin/data/service",
   feedback: "/admin/data/feedback",
@@ -16,6 +17,7 @@ export const adminPaths = {
   people: "/admin/people",
   person: "/admin/people/",
   feedback: "/admin/feedback",
+  aira: "/admin/aira",
   health: "/admin/health",
   storage: "/admin/storage",
 } as const

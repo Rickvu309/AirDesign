@@ -6,6 +6,7 @@ dependencies:
 public:
   - admin-copy.ts
   - admin-feedback-copy.ts
+  - admin-aira-copy.ts
   - admin-health-copy.ts
   - account-copy.ts
   - agent-runs-copy.ts

@@ -1,6 +1,7 @@
 import {
   type AdminFeedback,
   type AdminFeedbackItem,
+  type AdminAira,
   type AdminHealth,
   type AdminOverview,
   type AdminPeople,
@@ -11,8 +12,10 @@ import {
 import { Button } from "@/components/ui/button"
 import { PageToaster } from "@/components/ui/page-notice"
 import { Skeleton } from "@/components/ui/skeleton"
+import { adminAiraCopy } from "@/copy/admin-aira-copy"
 import { adminCopy } from "@/copy/admin-copy"
 import { AdminFeedbackPage } from "./admin-feedback"
+import { AdminAiraView } from "./admin-aira"
 import { AdminFrame } from "./admin-frame"
 import type { AdminDesk } from "./admin-load"
 import { adminText, type AdminNavigate } from "./admin-nav"
@@ -36,6 +39,12 @@ export type AdminPageData =
     }
   | { readonly view: "people"; readonly people: Asked<AdminPeople> }
   | { readonly view: "feedback"; readonly feedback: Asked<AdminFeedback>; readonly links: IssueLinks }
+  | {
+      readonly view: "aira"
+      readonly aira: Asked<AdminAira>
+      readonly days: AdminPeriod
+      readonly onDays: (days: AdminPeriod) => void
+    }
   | { readonly view: "health"; readonly health: Asked<AdminHealth>; readonly services: HealthServices }
   | { readonly view: "storage"; readonly storage: Asked<AdminStorage>; readonly signals: StorageSignals }
   | { readonly view: "person"; readonly person: Asked<AdminPersonView>; readonly services: PersonServices }
@@ -144,6 +153,19 @@ export function AdminView({
             desk={desk}
             onHandled={onHandled}
           />
+        )
+      ) : page.view === "aira" ? (
+        page.aira === "loading" ? (
+          <Waiting />
+        ) : page.aira === "failed" ? (
+          <>
+            <AdminHeader title={adminAiraCopy.aira}>
+              <AdminPeriodControl days={page.days} onDays={page.onDays} />
+            </AdminHeader>
+            <Failed again={again} />
+          </>
+        ) : (
+          <AdminAiraView data={page.aira} days={page.days} onDays={page.onDays} {...team} navigate={navigate} />
         )
       ) : page.view === "health" ? (
         page.health === "loading" ? (

@@ -1,4 +1,4 @@
-import type { AdminCredits, AdminOverview, AdminPeople, AdminPersonView } from "@airdesign/catalog"
+import type { AdminAira, AdminCredits, AdminOverview, AdminPeople, AdminPersonView } from "@airdesign/catalog"
 import { act } from "react"
 import { afterAll, afterEach, vi } from "vitest"
 import type { HealthServices } from "../admin-health"
@@ -66,6 +66,7 @@ export function loader(
   person?: AdminPersonView,
   services: OverviewServices = sampleServices,
   healthServices: HealthServices = sampleHealthServices,
+  aira?: AdminAira,
 ) {
   const asked: string[] = []
   let onces = 0
@@ -95,6 +96,10 @@ export function loader(
     handleFeedback: async () => undefined,
     feedback: async () => undefined,
     feedbackLinks: async () => undefined,
+    aira: async (hideTeam, days) => {
+      asked.push(`aira ${String(hideTeam)} ${String(days)}`)
+      return aira
+    },
     health: async () => {
       asked.push("health")
       return overview && sampleHealth

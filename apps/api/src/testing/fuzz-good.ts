@@ -17,6 +17,7 @@ export const plainGoods: Readonly<Record<string, readonly Good[]>> = {
   "POST /admin/data/overview": [{ shape: "none", answers: 404 }],
   "POST /admin/data/people": [{ shape: "none", answers: 404 }],
   "POST /admin/data/person": [{ shape: "none", answers: 404 }],
+  "POST /admin/data/aira": [{ shape: "none", answers: 404 }],
   "POST /admin/data/storage": [{ shape: "none", answers: 404 }],
   "POST /admin/data/service": [{ shape: "none", answers: 404 }],
   "POST /admin/data/feedback": [{ shape: "none", answers: 404 }],
