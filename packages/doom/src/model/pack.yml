@@ -112,7 +112,7 @@ door:
     layer-kind.ts: [kindOf]
     layout.ts:
       [Align9, AxisPlace, GraphPlace, Layout, PlotPlace, Scale, Sizing, Track, readAlign, readCell, readTrack, sizeMode]
-    limits.ts: [bytesOf, firstPiece, limits]
+    limits.ts: [Product, bytesOf, firstPiece, limits, products]
     line-end-holder.ts: [holdsLineEnd]
     link.ts: [readLinkAddress, withScheme]
     linked-block.ts: [changedByHand, completedEdit, detachingWrites, freedSizing, handWrites, unmarkedHandEdit]
@@ -148,22 +148,7 @@ door:
     parent-landing.ts: [ParentFate, parentLanding]
     path-scale.ts: [scalePath]
     picture-crop.ts: [ImageCrop, Natural, coverCrop, cropSides, cropWindow]
-    props.ts:
-      [
-        Bound,
-        NodeType,
-        Product,
-        PropName,
-        Props,
-        WriteKey,
-        accepts,
-        holds,
-        nodeTypes,
-        products,
-        props,
-        readDeckSize,
-        storedShape,
-      ]
+    props.ts: [Bound, NodeType, PropName, Props, WriteKey, accepts, holds, nodeTypes, props, readDeckSize, storedShape]
     read-kit.ts:
       [
         FieldFault,

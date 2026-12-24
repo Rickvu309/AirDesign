@@ -168,7 +168,7 @@ export {
   readTrack,
   sizeMode,
 } from "./layout.js"
-export { bytesOf, firstPiece, limits } from "./limits.js"
+export { type Product, bytesOf, firstPiece, limits, products } from "./limits.js"
 export { holdsLineEnd } from "./line-end-holder.js"
 export { readLinkAddress, withScheme } from "./link.js"
 export {
@@ -232,14 +232,12 @@ export { type ImageCrop, type Natural, coverCrop, cropSides, cropWindow } from "
 export {
   type Bound,
   type NodeType,
-  type Product,
   type PropName,
   type Props,
   type WriteKey,
   accepts,
   holds,
   nodeTypes,
-  products,
   props,
   readDeckSize,
   storedShape,

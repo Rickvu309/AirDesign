@@ -163,7 +163,9 @@ export default async function drive(kit) {
   await expect
     .poll(() => call("get_app_state", {}))
     .toMatchObject({
-      decks: expect.arrayContaining([{ deck, name: expect.any(String), rev: expect.any(Number) }]),
+      decks: expect.arrayContaining([
+        { deck, name: expect.any(String), product: expect.any(String), rev: expect.any(Number) },
+      ]),
       openDeck: null,
     })
   note("Closing the newer tab returned the other deck. Leaving the editor then returned no open deck.")
