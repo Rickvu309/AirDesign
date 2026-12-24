@@ -45,6 +45,26 @@ const figureOnly: Plugin = {
   },
 }
 
+const iconDrawing = "?drawing"
+
+const iconDrawings: Plugin = {
+  name: "icon-drawings",
+  enforce: "pre",
+  apply: "build",
+  resolveId(source, importer) {
+    if (importer?.endsWith("/lucide-react/dist/esm/dynamicIconImports.mjs") !== true || !source.startsWith("./icons/"))
+      return
+    return `${path.resolve(path.dirname(importer), source)}${iconDrawing}`
+  },
+  load(id) {
+    if (!id.endsWith(iconDrawing)) return
+    const icon = readFileSync(id.slice(0, -iconDrawing.length), "utf8")
+    const drawing = /^const __iconData = \{$.*?^\};$/ms.exec(icon)?.[0]
+    if (drawing === undefined) this.error(`${id} holds no __iconData`)
+    return `${drawing}\nexport { __iconData }\n`
+  },
+}
+
 const onDemand = (): Plugin[] => [
   {
     name: "blocks-on-demand",
@@ -85,9 +105,11 @@ export default defineConfig(({ command }) => ({
     react(),
     tailwindcss(),
     ...onDemand(),
+    iconDrawings,
     packageSourceMaps,
     {
       name: "deck-view-bundle",
+      applyToEnvironment: ({ name }) => name === "deckView",
       generateBundle(_options, bundle) {
         const entry = Object.values(bundle).find((chunk) => chunk.type === "chunk" && chunk.facadeModuleId === deckView)
         if (entry === undefined) this.error("Missing deck-view.html entry")
@@ -139,10 +161,6 @@ export default defineConfig(({ command }) => ({
   build: {
     sourcemap: true,
     rolldownOptions: {
-      input: {
-        index: path.resolve(import.meta.dirname, "index.html"),
-        "deck-view": deckView,
-      },
       output: {
         chunkFileNames,
         codeSplitting: {
@@ -157,6 +175,27 @@ export default defineConfig(({ command }) => ({
       },
     },
   },
+  ...(command === "build" && {
+    environments: {
+      client: {
+        build: { rolldownOptions: { input: { index: path.resolve(import.meta.dirname, "index.html") } } },
+      },
+      deckView: {
+        consumer: "client",
+        build: {
+          emptyOutDir: false,
+          copyPublicDir: false,
+          rolldownOptions: { input: { "deck-view": deckView } },
+        },
+      },
+    },
+    builder: {
+      buildApp: async (builder) => {
+        await builder.build(builder.environments.client!)
+        await builder.build(builder.environments.deckView!)
+      },
+    },
+  }),
   resolve: {
     alias: {
       "@": path.resolve(import.meta.dirname, "./src"),
